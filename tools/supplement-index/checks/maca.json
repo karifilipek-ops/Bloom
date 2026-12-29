@@ -1,0 +1,474 @@
+{
+ "slug": "maca",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "26998182",
+   "who": "Miao 2015 (retracted 2016, compromised peer review); 40 male mice",
+   "in": "none of ours",
+   "effect_on_us": "none; not a human trial"
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "23675005",
+   "doi": null,
+   "how": "full_text",
+   "for": "Menopause Symptoms",
+   "confirms": false,
+   "note": "Methods, participants and results tables read. 22 to 10 is the average on placebo against the average on maca in the largest group (55 women), not a fall over time: that group started at 26.6. Gaps across the 6 groups run from 5.9 to 11.9 points. 168 started, 124 finished: confirmed."
+  },
+  {
+   "pmid": "23675006",
+   "doi": null,
+   "how": "full_text",
+   "for": "Menopause Symptoms; Thyroid Function",
+   "confirms": false,
+   "note": "Methods, participants and results tables read. Its 22 crossover women give the same figures as two groups of part II, down to the decimal, so they were counted twice. The other 12 were a bone scan pilot. T3 3.26 against 3.53, TSH unchanged: confirmed."
+  },
+  {
+   "pmid": "27548190",
+   "doi": "10.3390/ph9030049",
+   "how": "full_text",
+   "for": "Libido; Mood; Fatigue",
+   "confirms": true,
+   "note": "Desire not significant at low altitude; red maca p=0.03 at week 12 at high altitude."
+  },
+  {
+   "pmid": "20691074",
+   "doi": "10.1186/1472-6882-10-44",
+   "how": "full_text",
+   "for": "Libido; Erectile Function",
+   "confirms": true,
+   "note": "Zenico 1.10 (0.61 to 1.59), Brooks 0.70 (0.08 to 1.32), Stone not significant."
+  },
+  {
+   "pmid": "25954318",
+   "doi": "10.1155/2015/949036",
+   "how": "full_text",
+   "for": "Libido",
+   "confirms": true,
+   "note": "ASEX -3.84 vs -2.11, not significant; remission 9.5% vs 4.8%."
+  },
+  {
+   "pmid": "36593713",
+   "doi": "10.5534/wjmh.220112",
+   "how": "full_text",
+   "for": "Erectile Function; Testosterone",
+   "confirms": true,
+   "note": "33.17 to 47.17 vs 31.33 to 26.00 on a 75-point score. Testosterone gap p=0.444, unequal at the start."
+  },
+  {
+   "pmid": "41696741",
+   "doi": "10.1016/j.jtcme.2025.11.001",
+   "how": "full_text",
+   "for": "Erectile Function (newer review)",
+   "confirms": true,
+   "note": "2026 meta-analysis: only one maca trial (Zenico); calls the evidence insufficient. Changes nothing."
+  },
+  {
+   "pmid": "36110519",
+   "doi": "10.3389/fphar.2022.934740",
+   "how": "full_text",
+   "for": "Sperm Quality",
+   "confirms": true,
+   "note": "5 trials, WMD 2.22 (-2.94 to 7.37). D holds."
+  },
+  {
+   "pmid": "26421049",
+   "doi": "10.1155/2015/324369",
+   "how": "full_text",
+   "for": "Testosterone; Sperm Quality; Thyroid Function",
+   "confirms": true,
+   "note": "No significant change in hormones or semen."
+  },
+  {
+   "pmid": "38187794",
+   "doi": "10.29219/fnr.v67.10250",
+   "how": "full_text",
+   "for": "Endurance; Muscle Strength",
+   "confirms": true,
+   "note": "Shuttle run 96.88 vs 92.13 in 8 young players; grip no different."
+  },
+  {
+   "pmid": "39781531",
+   "doi": "10.7150/ijms.104812",
+   "how": "full_text",
+   "for": "Endurance",
+   "confirms": true,
+   "note": "Says outright the design was matched pairs, not random assignment. D either way."
+  },
+  {
+   "pmid": "29237937",
+   "doi": "10.4103/0366-6999.220314",
+   "how": "full_text",
+   "for": "Liver Injury",
+   "confirms": true,
+   "note": "Man, 30, one drink of 300 mL maca liquor (50% alcohol), ALT 1886, RUCAM 9."
+  },
+  {
+   "pmid": "29313251",
+   "doi": "10.1007/s13181-017-0649-x",
+   "how": "abstract",
+   "for": "Heavy Metals",
+   "confirms": true,
+   "note": "Blood lead 44 µg/dL, rose on maca powder, fell after stopping. PMC sends no full text."
+  },
+  {
+   "pmid": null,
+   "doi": "10.20513/2447-6595.2022v62n1e62596p1-5",
+   "how": "abstract",
+   "for": "Liver Injury",
+   "confirms": true,
+   "note": "Santos 2022: liver failure and transplant in a woman. Full paper blocked."
+  },
+  {
+   "pmid": null,
+   "doi": "10.33448/rsd-v15i12.52183",
+   "how": "abstract",
+   "for": "Liver Injury",
+   "confirms": true,
+   "note": "Assis 2026: man 29 and woman 50, maca plus other supplements, both recovered. Full paper blocked."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/menopause-symptoms/studies",
+   "now": 6,
+   "should_be": 5,
+   "why": "Parts II and III print the same scores and the same FSH and estrogen figures for the same two groups of 11 women. We count them as two trials. Mixed (2 benefit, 3 split) and C stay.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "23675005",
+     "doi": null,
+     "quote": "OPPMM 30.40 15.20 24.00 10.80 6.99 1.69 19.60 9.65 1.31 <0.001 / OMMPP 29.64 13.09 9.45 14.88 19.58 1.52 17.21 11.27 1.30 <0.001 (Table 7)"
+    },
+    {
+     "pmid": "23675006",
+     "doi": null,
+     "quote": "OPPMM 30.40 15.20 24.00 10.80 6.99 1.69 19.60 9.65 1.31 <0.001 / OMMPP 29.64 13.09 9.45 14.88 19.58 1.52 17.21 11.27 1.30 <0.001 (Table 6)"
+    },
+    {
+     "pmid": "23675006",
+     "doi": null,
+     "quote": "The study commenced with total of 34 subjects registered at the admission point: 22 in a crossover configuration Trial and 12 in a Pilot Bone Density Observation."
+    },
+    {
+     "pmid": "23675005",
+     "doi": null,
+     "quote": "according to four intermittent sequence of Placebo application during four month study as per Trial II & III (n=42)"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/menopause-symptoms/counted_trials",
+   "now": "Lists Meissner part II and part III as separate trials",
+   "should_be": [
+    {
+     "pmid": "23674976",
+     "who": "Meissner 2006: 20 women close to menopause",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23675005",
+     "who": "Meissner 2006, part II: 168 women early after menopause, 124 finished. Part III reports 22 of the same women again",
+     "result": "benefit"
+    },
+    {
+     "pmid": "18784609",
+     "who": "Brooks 2008: 14 women past menopause. Mood and sexual symptoms better",
+     "result": "split"
+    },
+    {
+     "pmid": "24931003",
+     "who": "Stojanovska 2015: 29 women past menopause. Depression better",
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "Takewaka 2019: 42 Japanese women close to menopause. Better only in some symptoms and subgroups. Link: https://doi.org/10.59566/ijbs.2019.15011",
+     "result": "split"
+    }
+   ],
+   "why": "Parts II and III print the same scores and the same FSH and estrogen figures for the same two groups of 11 women. We count them as two trials.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "23675005",
+     "doi": null,
+     "quote": "OPPMM 30.40 15.20 24.00 10.80 6.99 1.69 19.60 9.65 1.31 <0.001 / OMMPP 29.64 13.09 9.45 14.88 19.58 1.52 17.21 11.27 1.30 <0.001 (Table 7)"
+    },
+    {
+     "pmid": "23675006",
+     "doi": null,
+     "quote": "OPPMM 30.40 15.20 24.00 10.80 6.99 1.69 19.60 9.65 1.31 <0.001 / OMMPP 29.64 13.09 9.45 14.88 19.58 1.52 17.21 11.27 1.30 <0.001 (Table 6)"
+    },
+    {
+     "pmid": "23675006",
+     "doi": null,
+     "quote": "The study commenced with total of 34 subjects registered at the admission point: 22 in a crossover configuration Trial and 12 in a Pilot Bone Density Observation."
+    },
+    {
+     "pmid": "23675005",
+     "doi": null,
+     "quote": "according to four intermittent sequence of Placebo application during four month study as per Trial II & III (n=42)"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/menopause-symptoms/participants",
+   "now": 307,
+   "should_be": 273,
+   "why": "20 + 168 + 14 + 29 + 42. Part III's 22 are already in the 168, and its other 12 were a bone scan pilot, not a symptom test.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "23675005",
+     "doi": null,
+     "quote": "OPPMM 30.40 15.20 24.00 10.80 6.99 1.69 19.60 9.65 1.31 <0.001 / OMMPP 29.64 13.09 9.45 14.88 19.58 1.52 17.21 11.27 1.30 <0.001 (Table 7)"
+    },
+    {
+     "pmid": "23675006",
+     "doi": null,
+     "quote": "OPPMM 30.40 15.20 24.00 10.80 6.99 1.69 19.60 9.65 1.31 <0.001 / OMMPP 29.64 13.09 9.45 14.88 19.58 1.52 17.21 11.27 1.30 <0.001 (Table 6)"
+    },
+    {
+     "pmid": "23675006",
+     "doi": null,
+     "quote": "The study commenced with total of 34 subjects registered at the admission point: 22 in a crossover configuration Trial and 12 in a Pilot Bone Density Observation."
+    },
+    {
+     "pmid": "23675005",
+     "doi": null,
+     "quote": "according to four intermittent sequence of Placebo application during four month study as per Trial II & III (n=42)"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/menopause-symptoms/studies_basis",
+   "now": "Hand count of placebo-controlled trials of maca alone: 3 found a benefit, 3 were split. All 3 clear wins come from one research group tied to the maker. Its 2005 pilot isn't counted, because everyone took placebo first and maca second. People counts are those who started.",
+   "should_be": "Hand count of placebo-controlled trials of maca alone: 2 found a benefit, 3 were split. Both clear wins come from one research group tied to the maker. That group's third paper isn't counted, because it reports 22 of the same women again. Its 2005 pilot isn't counted either, because everyone took placebo first and maca second. People counts are those who started.",
+   "why": "Has to match c1.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "23675005",
+     "doi": null,
+     "quote": "OPPMM 30.40 15.20 24.00 10.80 6.99 1.69 19.60 9.65 1.31 <0.001 / OMMPP 29.64 13.09 9.45 14.88 19.58 1.52 17.21 11.27 1.30 <0.001 (Table 7)"
+    },
+    {
+     "pmid": "23675006",
+     "doi": null,
+     "quote": "OPPMM 30.40 15.20 24.00 10.80 6.99 1.69 19.60 9.65 1.31 <0.001 / OMMPP 29.64 13.09 9.45 14.88 19.58 1.52 17.21 11.27 1.30 <0.001 (Table 6)"
+    },
+    {
+     "pmid": "23675006",
+     "doi": null,
+     "quote": "The study commenced with total of 34 subjects registered at the admission point: 22 in a crossover configuration Trial and 12 in a Pilot Bone Density Observation."
+    },
+    {
+     "pmid": "23675005",
+     "doi": null,
+     "quote": "according to four intermittent sequence of Placebo application during four month study as per Trial II & III (n=42)"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows/menopause-symptoms/effect_number",
+   "now": "Maker-linked trials: the symptom score fell from 22 to 10 in one, and was 6 to 10 points lower than on placebo in another. The other trials found gains in mood, sexual problems or sleep only.",
+   "should_be": "Biggest maker-linked trial: the symptom score averaged 6 to 12 points lower on maca than on placebo (10 against 22 in its largest group). The other trials found gains in mood, sexual problems or sleep only.",
+   "why": "The 22 is the placebo average, not a starting score (that was 26.6), and the 'another' trial is the same women.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "23675005",
+     "doi": null,
+     "quote": "APMM 26.61 22.04 12.83 7.52 1.13 22.04 10.17 1.16 <0.001 (Table 4: admission, months 1 to 3, SED, Placebo, Maca)"
+    },
+    {
+     "pmid": "23675005",
+     "doi": null,
+     "quote": "OMMPM 25.27 14.59 9.64 17.77 11.32 1.47 17.77 11.85 1.25 <0.001 (Table 7: Placebo 17.77, Maca 11.85)"
+    },
+    {
+     "pmid": "23675005",
+     "doi": null,
+     "quote": "OPPMM 30.40 15.20 24.00 10.80 6.99 1.69 19.60 9.65 1.31 <0.001 / OMMPP 29.64 13.09 9.45 14.88 19.58 1.52 17.21 11.27 1.30 <0.001 (Table 7)"
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "where": "rows/menopause-symptoms/real_life",
+   "now": "In the biggest maker-linked trial, women's symptom scores roughly halved. Independent trials haven't shown a drop like that.",
+   "should_be": "In the biggest maker-linked trial, symptom scores were about a third to a half lower on maca than on placebo. Independent trials haven't shown a drop like that.",
+   "why": "'Roughly halved' fits only the best groups. Across the 6 groups the score on maca was 33% to 54% below the score on placebo.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "23675005",
+     "doi": null,
+     "quote": "APMM 26.61 22.04 12.83 7.52 1.13 22.04 10.17 1.16 <0.001 (Table 4: admission, months 1 to 3, SED, Placebo, Maca)"
+    },
+    {
+     "pmid": "23675005",
+     "doi": null,
+     "quote": "OMMPM 25.27 14.59 9.64 17.77 11.32 1.47 17.77 11.85 1.25 <0.001 (Table 7: Placebo 17.77, Maca 11.85)"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Scite check pending: the trial limit is used up until 2026-12-24. All DOIs match",
+   "verdict": "settled",
+   "note": "Every source compared with the whole Retraction Watch database on 2026-12-29; PubMed's retraction search was also run."
+  },
+  {
+   "line": "FDA public notification 'Peru Maca contains hidden drug ingredient' (June 2019, ",
+   "verdict": "accept",
+   "note": "Not cited. The hidden-drug warning on the page rests on other papers we could open."
+  },
+  {
+   "line": "Regulator pages (Germany's BfR 2007, Denmark's DTU 2020, Health Canada) were blo",
+   "verdict": "accept",
+   "note": "Nothing on the page relies on them."
+  },
+  {
+   "line": "NIH LiverTox reportedly rates maca an unlikely cause of liver injury (as cited i",
+   "verdict": "accept",
+   "note": "Page blocked. Caution rests on the case reports, and the row says how rare and unclear this is."
+  },
+  {
+   "line": "Liver Injury: the two Brazilian reports (Santos 2022, Assis 2026) were read as a",
+   "verdict": "accept",
+   "note": "Abstracts reread and they match. Dose and other substances in the transplant case stay unknown, and the page says only the summary was read. Caution stands either way."
+  },
+  {
+   "line": "Jiannine 2019 counts in Libido, Fatigue and Muscle Strength but has no DOI or PM",
+   "verdict": "accept",
+   "note": "A small trial with no DOI; the link needs one click by a person. No grade rests on it alone."
+  },
+  {
+   "line": "Shin 2023 (erections): the placebo group fell from 31 to 26 out of 75, which is ",
+   "verdict": "settled",
+   "note": "Confirmed in the full paper (p=0.0086 for the starting testosterone gap). The page says it."
+  },
+  {
+   "line": "Erectile Function: the 2-point cut-off is for the 30-point erection score. We fo",
+   "verdict": "matters",
+   "note": "The pooled gain is +1.13 of 25. The rubric has no line for erection scores. At half the noticeable change (about 0.8 to 1 point) it would count as small, moving D to C; at 2 points it stays trivial and D. Needs one house cut-off for all supplements. 'Too small to notice' is true either way."
+  },
+  {
+   "line": "Endurance: the Liu 2024 abstract says the men were assigned to groups, but the s",
+   "verdict": "settled",
+   "note": "Weng 2025, read in full: 'this design did not involve random assignment'. D with 4 trials or 3."
+  },
+  {
+   "line": "Paschoal 2026, Liu 2024, Takewaka 2019, Zenico, Brooks, Stojanovska, Alcalde and",
+   "verdict": "accept",
+   "note": "The full papers couldn't plausibly move these C and D grades."
+  },
+  {
+   "line": "Ito (erections), Poveda 2013 and Kim 2011 (sperm) were read only through reviews",
+   "verdict": "accept",
+   "note": "Their numbers come from the reviews, which were read in full for sperm."
+  },
+  {
+   "line": "An unpublished US trial in women past menopause (NCT02624648, 144 planned) and a",
+   "verdict": "accept",
+   "note": "Correct the note: NCT02624648 is Brazilian, not US, and tests sexual function, so it bears on Libido, not Menopause Symptoms. Registry status unknown since 2016, no results posted."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.jomh.org (Lee 2023, erection review)",
+   "would_settle": "Its certainty rating and the Ito figures behind +1.13",
+   "matters": false
+  },
+  {
+   "url": "https://periodicos.ufc.br (Santos 2022)",
+   "would_settle": "Dose and other substances in the liver transplant case",
+   "matters": true
+  },
+  {
+   "url": "https://rsdjournal.org (Assis 2026)",
+   "would_settle": "Which other supplements the two people took",
+   "matters": false
+  },
+  {
+   "url": "https://www.ncbi.nlm.nih.gov/books (LiverTox, maca)",
+   "would_settle": "NIH's likelihood rating for liver injury",
+   "matters": false
+  },
+  {
+   "url": "Scite read_fulltext",
+   "would_settle": "Full texts of closed papers; monthly limit reached until 2027-01-24",
+   "matters": false
+  }
+ ],
+ "grades": "all hold. Erectile Function D is a judgement that depends on a house cut-off (see unsure).",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Compared both papers' tables. Part III's two groups of 11 have the same scores at every visit as two groups in part II, and the same FSH and estrogen figures. Same town, same dates, and part II's own table is titled 'Trial II & III'. One set of women, so 5 trials: 2 benefit, 3 split. Still mixed, low consistency, so C.",
+   "evidence_pmids": [
+    "23675005",
+    "23675006"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "Follows from c1. The sizes of the other trials were rechecked in their abstracts: 14, 29 and 42.",
+   "evidence_pmids": [
+    "23675005",
+    "23675006",
+    "23674976",
+    "18784609",
+    "24931003"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "20 + 168 + 14 + 29 + 42 = 273. Part III's other 12 women had a bone scan pilot with FSH and estrogen only. That also made the Thyroid Function row wrong: only the 22 had thyroid tests, so its entry goes from 34 to 22 women and its total from 153 to 141. Its grade doesn't move.",
+   "evidence_pmids": [
+    "23675005",
+    "23675006"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "Matches c1. 'Every clearly positive trial' in grade_reason now says 'Both', since only two are left.",
+   "evidence_pmids": [
+    "23675005",
+    "23675006"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "partly",
+   "why": "22 is the placebo average, not a starting score, and the gaps do run from 5.9 to 11.9. But that is the Kupperman score only: on the Greene score 3 of 6 groups showed no clear difference, so the page now says so. And 10 against 22 comes from a group that all took placebo first and maca second, the design we refuse to count elsewhere. Used the fair comparison instead: after month 1, 14.09 on maca against 22.04 on placebo, from similar starts (27.5 and 26.6).",
+   "evidence_pmids": [
+    "23675005"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "partly",
+   "why": "33% to 54% lower is right, but only on the Kupperman score. Now says 'one symptom score' and that the second was less clear.",
+   "evidence_pmids": [
+    "23675005"
+   ]
+  }
+ ]
+}

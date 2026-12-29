@@ -1,0 +1,456 @@
+{
+ "slug": "multivitamin",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "1359211",
+   "who": "Chandra 1992 (Lancet), infections in 96 older adults, retracted 2016",
+   "in": "Cited by Macpherson 2013 (PMID 23255568), the deaths review behind All-Cause Mortality. We couldn't confirm it is one of the 21 pooled trials.",
+   "effect_on_us": "None. If pooled it is 96 of 91,074 people, and our count rests on three other trials. The infection review we use left it out."
+  },
+  {
+   "pmid": "11527656",
+   "who": "Chandra 2001 (Nutrition), thinking in older adults, retracted 2005",
+   "in": "None of our sources lean on it. Grima 2012 doesn't cite it.",
+   "effect_on_us": "None"
+  },
+  {
+   "pmid": null,
+   "who": "Chandra 2001 (Nutr Res, 10.1016/S0271-5317(01)00366-9), infections at 50 to 65, retracted 2016",
+   "in": "Not in our sources",
+   "effect_on_us": "None"
+  },
+  {
+   "pmid": "39566682",
+   "who": "Borgelt 2024, retracted for errors in the analysis",
+   "in": "Not cited. We use the corrected 2025 version (40252729).",
+   "effect_on_us": "None"
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "39964350",
+   "doi": "10.1093/jbmr/zjaf030",
+   "how": "full_text",
+   "for": "Fractures",
+   "confirms": false,
+   "note": "Our numbers match. It also describes a second trial we missed (c1)."
+  },
+  {
+   "pmid": "24849736",
+   "doi": "10.1007/s00774-014-0589-3",
+   "how": "abstract",
+   "for": "Fractures",
+   "confirms": false,
+   "note": "Second trial: no effect in women; in men clear only with follow-up after the pills."
+  },
+  {
+   "pmid": "30081527",
+   "doi": "10.3390/nu10081018",
+   "how": "full_text",
+   "for": "Blood Pressure",
+   "confirms": true,
+   "note": "Numbers match."
+  },
+  {
+   "pmid": "24268861",
+   "doi": "10.1016/j.ophtha.2013.09.038",
+   "how": "full_text",
+   "for": "Cataracts, Eye Disease",
+   "confirms": true,
+   "note": "872 against 945 cataracts, 0.91; macular numbers match."
+  },
+  {
+   "pmid": "37561385",
+   "doi": "10.1007/s11357-023-00882-7",
+   "how": "full_text",
+   "for": "Cancer Risk by sex",
+   "confirms": true,
+   "note": "Men 0.91 and women 1.00 match. Random effects for men: 0.88, 0.77 to 1.01."
+  },
+  {
+   "pmid": "37035889",
+   "doi": "10.1002/alz.13078",
+   "how": "full_text",
+   "for": "Cognition",
+   "confirms": true,
+   "note": "No clear change in mild impairment (0.91, 0.63 to 1.32) or dementia (0.76, 0.27 to 2.20); authors say power was low."
+  },
+  {
+   "pmid": "17474991",
+   "doi": "10.1186/1475-2891-6-10",
+   "how": "full_text",
+   "for": "Cognition, Memory",
+   "confirms": true,
+   "note": "No effect in 910 people. Names the retracted Chandra cognition trial as retracted."
+  },
+  {
+   "pmid": "26662928",
+   "doi": "10.1002/14651858.CD007950.pub3",
+   "how": "abstract",
+   "for": "Birth Defects",
+   "confirms": true,
+   "note": "0.31, 0.17 to 0.58; 5 trials, 6,708 births; high quality. Only 1 of the 5 trials was at low risk of bias. First-time defects alone rest on one trial."
+  },
+  {
+   "pmid": "35727272",
+   "doi": "10.1001/jama.2021.15650",
+   "how": "abstract",
+   "for": "Cancer Risk, All-Cause Mortality",
+   "confirms": true,
+   "note": "0.93, 0.87 to 0.99, 4 trials."
+  },
+  {
+   "pmid": "41264477",
+   "doi": "10.1093/ajh/hpaf224",
+   "how": "abstract",
+   "for": "Blood Pressure",
+   "confirms": true,
+   "note": "0.98, 0.90 to 1.06 matches."
+  },
+  {
+   "pmid": "38244989",
+   "doi": "10.1016/j.ajcnut.2023.12.011",
+   "how": "abstract",
+   "for": "Memory, Cognition",
+   "confirms": true,
+   "note": "0.07 and 0.06 match."
+  },
+  {
+   "pmid": "37244291",
+   "doi": "10.1016/j.ajcnut.2023.05.011",
+   "how": "abstract",
+   "for": "Memory",
+   "confirms": true,
+   "note": "Matches; no effect on the other tests."
+  },
+  {
+   "pmid": "16081445",
+   "doi": "10.1136/bmj.331.7512.324",
+   "how": "abstract",
+   "for": "Respiratory Infections",
+   "confirms": true,
+   "note": "No effect; matches."
+  },
+  {
+   "pmid": "22330823",
+   "doi": "10.3233/JAD-2011-111751",
+   "how": "abstract",
+   "for": "Memory",
+   "confirms": true,
+   "note": "Reference list has no retracted paper."
+  },
+  {
+   "pmid": "23255568",
+   "doi": "10.3945/ajcn.112.049304",
+   "how": "abstract",
+   "for": "All-Cause Mortality",
+   "confirms": true,
+   "note": "0.98, 0.94 to 1.02 matches. Reference list includes the retracted Chandra 1992."
+  },
+  {
+   "pmid": "8360932",
+   "doi": "10.1093/jnci/85.18.1492",
+   "how": "abstract",
+   "for": "All-Cause Mortality, Cancer Risk",
+   "confirms": true,
+   "note": "0.93, 0.75 to 1.16 matches."
+  },
+  {
+   "pmid": "35670139",
+   "doi": "10.1002/cncr.34344",
+   "how": "abstract",
+   "for": "All-Cause Mortality",
+   "confirms": true,
+   "note": "35 years on, the same Linxian trial still shows no effect on deaths (0.96, 0.89 to 1.03). Supports the D."
+  },
+  {
+   "pmid": "16756533",
+   "doi": "10.1111/j.1365-277X.2006.00694.x",
+   "how": "abstract",
+   "for": "Respiratory Infections",
+   "confirms": true,
+   "note": "States its results leave out the Chandra trials."
+  },
+  {
+   "pmid": "37526713",
+   "doi": "10.1001/jama.2023.12876",
+   "how": "abstract",
+   "for": "Birth Defects",
+   "confirms": true,
+   "note": "Dose matches."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/fractures/studies",
+   "now": "1",
+   "should_be": "2",
+   "why": "A second randomised trial counted broken bones: Wang 2015, the Linxian trial, 3,318 people for 6 years. The COSMOS paper we cite discusses it. Also add counted_trials {pmid 24849736, who 'Wang 2015 (Linxian)', result 'none'} and the paper to sources. The grade stays D.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "24849736",
+     "doi": "10.1007/s00774-014-0589-3",
+     "quote": "to determine the effect of multivitamin and mineral supplementation on fracture incidence among 3,318 participants from a nutritional intervention trial in Linxian, China."
+    },
+    {
+     "pmid": "39964350",
+     "doi": "10.1093/jbmr/zjaf030",
+     "quote": "in men, the MVM supplement decreased risk of clinical fracture (spine, forearm, hip, femur, tibia, fibula fracture) by 63% during the trial period, which was not statistically significant (HR 0.37, 95% CI 0.10-1.39)"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/fractures/participants",
+   "now": "21442",
+   "should_be": "24760",
+   "why": "21,442 in COSMOS plus 3,318 in Linxian.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "24849736",
+     "doi": "10.1007/s00774-014-0589-3",
+     "quote": "to determine the effect of multivitamin and mineral supplementation on fracture incidence among 3,318 participants from a nutritional intervention trial in Linxian, China."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/fractures/studies_basis",
+   "now": "Counted by hand: COSMOS, one very large trial.",
+   "should_be": "Counted by hand: COSMOS (21,442 people) and the Linxian trial in China (3,318 people).",
+   "why": "Goes with c1.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "24849736",
+     "doi": "10.1007/s00774-014-0589-3",
+     "quote": "to determine the effect of multivitamin and mineral supplementation on fracture incidence among 3,318 participants from a nutritional intervention trial in Linxian, China."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/fractures/grade_reason",
+   "now": "One very large trial found no fewer broken bones. The numbers leaned slightly the wrong way, but not clearly.",
+   "should_be": "Two trials found no clear drop in broken bones while people were taking the pills. In the much bigger one, the numbers leaned slightly the wrong way, but not clearly.",
+   "why": "Goes with c1. The large trial still decides the row.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "39964350",
+     "doi": "10.1093/jbmr/zjaf030",
+     "quote": "in men, the MVM supplement decreased risk of clinical fracture (spine, forearm, hip, femur, tibia, fibula fracture) by 63% during the trial period, which was not statistically significant (HR 0.37, 95% CI 0.10-1.39)"
+    },
+    {
+     "pmid": "24849736",
+     "doi": "10.1007/s00774-014-0589-3",
+     "quote": "In women, no significant effect of supplementation on fracture incidence was seen in any of the study periods."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows/fractures/counter_evidence",
+   "now": "none found after searching: multivitamin fracture randomized trial; COSMOS fractures; vitamin A fracture meta-analysis",
+   "should_be": "In the Chinese trial, men who got the multivitamin broke fewer bones once 10 years after the pills were counted too (hazard ratio 0.46, 0.24 to 0.89). There were only 57 broken bones in men, women saw no change, and the much bigger US trial didn't find it.",
+   "why": "The page says nothing points the other way, and something does. A visitor should see it with its limits.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "24849736",
+     "doi": "10.1007/s00774-014-0589-3",
+     "quote": "this protective effect was sustained and statistically significant when analysis included both the trial period and 5- or 10-year post-intervention follow-up"
+    },
+    {
+     "pmid": "39964350",
+     "doi": "10.1093/jbmr/zjaf030",
+     "quote": "years 0-16, HR 0.46, 95% CI 0.24-0.89, p = .02; 1.2% loss to follow-up post-intervention"
+    },
+    {
+     "pmid": "24849736",
+     "doi": "10.1007/s00774-014-0589-3",
+     "quote": "A total of 221 fractures (57 in men and 164 in women) occurred during the entire study period of 21 years and 9 months."
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "where": "rows/fractures/plain_english",
+   "now": "In the one big trial that counted broken bones, it didn't.",
+   "should_be": "In the biggest trial that counted broken bones, it didn't.",
+   "why": "It wasn't the only trial. Leave the first sentence as it is. Also change duration from '3.6 years' to '3.6 to 6 years'.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "24849736",
+     "doi": "10.1007/s00774-014-0589-3",
+     "quote": "to determine the effect of multivitamin and mineral supplementation on fracture incidence among 3,318 participants from a nutritional intervention trial in Linxian, China."
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "where": "rows/birth-defects/duration",
+   "now": "Start at least a month before pregnancy and keep going through the first two months",
+   "should_be": "Start at least a month before pregnancy and keep going through the first two to three months",
+   "why": "Two months is the short end of the advice. Someone following our line could stop up to a month before other guidance says to. Our vitamin B complex page already cites the first source.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "42942903",
+     "doi": "10.3390/nu18203332",
+     "quote": "starting at least one month before conception and continuing through the first two to three months of pregnancy."
+    },
+    {
+     "pmid": "26662928",
+     "doi": "10.1002/14651858.CD007950.pub3",
+     "quote": "Supplementation with folic acid is internationally recommended to women from the moment they are trying to conceive until 12 weeks of pregnancy."
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Cancer (7% fewer) and cataracts (9% fewer) clear our 5% line for things that hap",
+   "verdict": "accept",
+   "note": "Both stay C whichever word is used; the cataract numbers were confirmed in the full paper."
+  },
+  {
+   "line": "Eye Disease is a safety row resting on one trial in men. The rise in any macular",
+   "verdict": "accept",
+   "note": "Numbers confirmed in the full paper. COSMOS has not published its multivitamin eye result yet, so recheck when it does."
+  },
+  {
+   "line": "Stress is small with low agreement, not mixed, because the pooled number is clea",
+   "verdict": "accept",
+   "note": "A judgement call that doesn't change the C."
+  },
+  {
+   "line": "Mood, Stress and Blood Pressure: the pooled numbers come from reviews that inclu",
+   "verdict": "accept",
+   "note": "Already said on the page; no cleaner pooled number exists."
+  },
+  {
+   "line": "The Berocca trials used tablets with many B vitamins, vitamin C and a few minera",
+   "verdict": "accept",
+   "note": "Already said on the page."
+  },
+  {
+   "line": "Memory: the older review's gain for recall right away (0.32) is above our small ",
+   "verdict": "accept",
+   "note": "The large modern trials give 0.06 to 0.07, so D holds."
+  },
+  {
+   "line": "Fatigue: 4 of 6 trials found nothing, which is close to no effect. We kept it mi",
+   "verdict": "accept",
+   "note": "The pooled number is clear and small; the C already reflects the disagreement."
+  },
+  {
+   "line": "Scite check pending: the daily limit was used up on 2026-12-23. All DOIs matched",
+   "verdict": "settled",
+   "note": "Every source was compared with the whole Retraction Watch database on 2026-12-29."
+  },
+  {
+   "line": "Funding for the older eye trials (CTNS, Linxian) wasn't in the abstracts.",
+   "verdict": "accept",
+   "note": "Doesn't change a grade."
+  },
+  {
+   "line": "Heston 2026 is a one-author check of Amazon labels in a small journal. We read t",
+   "verdict": "accept",
+   "note": "Doesn't change a grade."
+  },
+  {
+   "line": "No source we opened compares men's and women's formulas directly, so Forms says ",
+   "verdict": "accept",
+   "note": "The page already says so."
+  },
+  {
+   "line": "We found no trial showing that people on GLP-1 medicines do better with a multiv",
+   "verdict": "accept",
+   "note": "The page already says so."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13207626/",
+   "would_settle": "How the US review rated certainty for cancer and deaths",
+   "matters": false
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8783750/",
+   "would_settle": "Which 5 folic acid trials were pooled; the abstract gives the number, count and rating",
+   "matters": false
+  }
+ ],
+ "grades": "all hold. Birth Defects B; Cancer Risk, Mood, Stress, Fatigue and Cataracts C; the rest D. No new study since the page was written moves a grade.",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Read Wang 2015 in full (it is free on PMC; step 1 had only the abstract). It is a randomized, double-blind, placebo-controlled trial of Centrum tablets plus beta-carotene, with 3,318 people for 6 years. Counted as none: during the pills neither men (0.37, 0.10 to 1.39) nor women (0.73, 0.29 to 1.81) had a clear drop, and nor did either over the full 22 years. Letter worked out again: no effect, still D, the same as calcium, vitamin D and vitamin K2.",
+   "evidence_pmids": [
+    "24849736",
+    "39964350"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "21,442 plus 3,318 randomized is 24,760.",
+   "evidence_pmids": [
+    "24849736",
+    "39964350"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "Applied, plus one line saying the Chinese trial gave two tablets and beta-carotene, and that breaks were recalled in interviews in 2006 and 2007.",
+   "evidence_pmids": [
+    "24849736",
+    "39964350"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "Both papers show no clear drop during the pills. The effect number now names which trial each figure is from, and real_life says 'in the bigger trial'.",
+   "evidence_pmids": [
+    "24849736",
+    "39964350"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "partly",
+   "why": "The later gain in men is real in Table 4 (0.46, 0.24 to 0.89) and belongs on the page. But the 57 breaks are from the whole 22 years. The 0.46 rests on 39: 13 against 26. Over the full follow-up it was no longer clear (0.70, 0.42 to 1.18), which the proposal left out. Reworded with the right numbers, the poor diets, and COSMOS men (1.11, 0.92 to 1.33).",
+   "evidence_pmids": [
+    "24849736",
+    "39964350"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "confirmed",
+   "why": "COSMOS was the biggest, not the only one. Duration is now 3.6 to 6 years.",
+   "evidence_pmids": [
+    "24849736",
+    "39964350"
+   ]
+  },
+  {
+   "id": "c7",
+   "verdict": "confirmed",
+   "why": "Cochrane's plain summary says folic acid is recommended until 12 weeks. Licata 2026, read in full, gives the US task force advice as the first 2 to 3 months. The task force's own page wouldn't open here, so its wording is second-hand. The critical weeks are earlier, so this only stops someone quitting short of the advice.",
+   "evidence_pmids": [
+    "26662928",
+    "42942903"
+   ]
+  }
+ ]
+}

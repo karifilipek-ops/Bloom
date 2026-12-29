@@ -1,7 +1,7 @@
 {
  "slug": "betaine",
  "name": "Betaine",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "Most lifters can skip it: any strength gain is small and unreliable, it doesn't clearly burn fat, and 6 g a day raises LDL cholesterol.",
@@ -1199,8 +1199,8 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 5,
-   "studies_basis": "Hand count of placebo-controlled trials that reported liver enzymes. Two were read through the EFSA 2017 review. Ashtary-Larky 2022 pooled them and found no effect.",
+   "studies": 6,
+   "studies_basis": "Hand count of controlled trials that reported liver enzymes. Five used a placebo. In the sixth, everyone drank wine daily and the comparison group got no supplement. Two were read through the EFSA 2017 review. Ashtary-Larky 2022 pooled them and found no effect.",
    "counted_trials": [
     {
      "pmid": "12399266",
@@ -1226,6 +1226,11 @@
      "pmid": "19824078",
      "who": "Abdelmalek 2009",
      "result": "none"
+    },
+    {
+     "pmid": "26771632",
+     "who": "Rajdl 2016",
+     "result": "none"
     }
    ],
    "participants": null,
@@ -1233,7 +1238,7 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "None of the 5 placebo-controlled trials found a difference in liver enzymes, and a 2022 review agrees.",
+   "grade_reason": "None of the 6 controlled trials found a difference in liver enzymes, and a 2022 review agrees.",
    "safety_label": null,
    "effect_number": "No clear effect on ALT, AST or GGT, the three common liver blood tests, in a 2022 review. Its summary gives no number.",
    "real_life": "No change on a routine liver blood test if yours is already normal.",
@@ -1286,6 +1291,18 @@
      "read": "full_text",
      "finding_quote": "asparagine aminotransferase, alanine aminotransferase and γ‐glutamyltransferase concentrations decreased in both groups without a significant difference between the groups.",
      "funding_or_coi": "The application came from DuPont, a betaine maker; the review was done by the European food safety authority."
+    },
+    {
+     "pmid": "26771632",
+     "doi": "10.3390/nu8010034",
+     "title": "Effect of Folic Acid, Betaine, Vitamin B₆, and Vitamin B12 on Homocysteine and Dimethylglycine Levels in Middle-Aged Men Drinking White Wine.",
+     "first_author": "Rajdl D",
+     "year": 2016,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There was no statistically significant difference in these parameters between study groups (wine-only group and supplementation groups).",
+     "funding_or_coi": null
     }
    ],
    "counter_evidence": "In 2026, pilot trials in people with fatty liver and high ALT saw ALT fall on 2, 4 and 8 g a day, but not on 1 g. No placebo group.",
@@ -1335,8 +1352,8 @@
    "applies_to": null,
    "effect": "moderate",
    "direction": "worsens",
-   "studies": 9,
-   "studies_basis": "Counted by hand: published trials of betaine in people without kidney failure where we know the LDL result. Olthof 2005 reports three trials together and LDL rose clearly in two. The third is counted as no clear rise. Ashtary-Larky 2022 gives the pooled number, but its summary doesn't say how many trials fed it.",
+   "studies": 10,
+   "studies_basis": "Counted by hand: published trials of betaine in people without kidney failure where we know the LDL result. Olthof 2005 reports three trials together and LDL rose clearly in two. The third is counted as no clear rise. In one trial everyone drank wine daily and the comparison group got no placebo. An unpublished trial at 4 g a day, described by the European food safety authority, is left out because its summary gives the rise in the betaine group but no clear comparison with placebo. Ashtary-Larky 2022 gives the pooled number, but its summary doesn't say how many trials fed it.",
    "counted_trials": [
     {
      "pmid": "12399266",
@@ -1382,6 +1399,11 @@
      "pmid": "36009767",
      "who": "Yang 2022",
      "result": "none"
+    },
+    {
+     "pmid": "26771632",
+     "who": "Rajdl 2016",
+     "result": "none"
     }
    ],
    "participants": null,
@@ -1389,7 +1411,7 @@
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Three of the 9 trials we counted saw a clear rise, all at 6 g a day. No trial at the usual 2.5 g has shown one.",
+   "grade_reason": "Three of the 10 trials we counted saw a clear rise, all at 6 g a day. An unpublished trial saw one at 4 g. No trial at the usual 2.5 g has shown one.",
    "safety_label": "Raises LDL at 6 g a day",
    "effect_number": "At 6 g a day: +14 mg/dL (95% CI 10 to 18). All doses combined in the largest review: +10.3 mg/dL (6.1 to 14.4).",
    "real_life": "At 6 g a day, about 14 points higher on a cholesterol test. At 2.5 g, no clear change so far.",
@@ -1400,15 +1422,15 @@
     },
     {
      "group": "1.5 to 3 g a day",
-     "finding": "LDL leaned up in two small trials, but not by enough to rule out chance."
+     "finding": "LDL leaned up in two small trials, but not by enough to rule out chance. A third, in men who drank wine every day, saw no difference."
     },
     {
      "group": "4 g a day",
-     "finding": "A gray zone. No clear change in healthy young adults after 6 months, but the European food safety authority says 4 g and up may raise LDL."
+     "finding": "A gray zone. No clear change in healthy young adults after 6 months. But LDL rose about 12 points in 3 months in an unpublished trial of 32 overweight people with metabolic syndrome, and the European food safety authority says 4 g and up may raise LDL."
     },
     {
      "group": "5 to 10 g a day",
-     "finding": "Not every trial saw a rise. College athletes on 5 g and people with prediabetes on about 10 g showed no clear LDL change."
+     "finding": "Not every trial saw a rise. College athletes on 5 g and people with prediabetes on about 10 g showed no clear LDL change, though total cholesterol did go up in the prediabetes trial."
     },
     {
      "group": "6 g a day",
@@ -1417,7 +1439,7 @@
    ],
    "dose": "Clear rise at 6 g a day",
    "duration": "2 to 12 weeks",
-   "plain_english": "At high doses, betaine raises LDL, the \"bad\" cholesterol. The clear rises all came at 6 g a day, more than double the usual 2.5 g. At the usual dose trials haven't shown a clear rise, but they were small and short. If your cholesterol is already high, ask your doctor first.",
+   "plain_english": "At high doses, betaine raises LDL, the \"bad\" cholesterol. The clearest rises came at 6 g a day, more than double the usual 2.5 g. One unpublished trial also saw a rise at 4 g, in overweight people with metabolic syndrome (a mix of risks like belly fat, high blood pressure and high blood sugar). At the usual dose trials haven't shown a clear rise, but they were small and short. If your cholesterol is already high, ask your doctor first.",
    "sources": [
     {
      "pmid": "15916468",
@@ -1528,6 +1550,18 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "5 g/day of betaine supplementation in collegiate athletes of Division I during the preparatory period had no negative effect on blood lipid profiles.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26771632",
+     "doi": "10.3390/nu8010034",
+     "title": "Effect of Folic Acid, Betaine, Vitamin B₆, and Vitamin B12 on Homocysteine and Dimethylglycine Levels in Middle-Aged Men Drinking White Wine.",
+     "first_author": "Rajdl D",
+     "year": 2016,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There was no statistically significant difference in these parameters between study groups (wine-only group and supplementation groups).",
      "funding_or_coi": null
     }
    ]
@@ -1920,11 +1954,10 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Scite check pending: the daily limit was used up on 2026-12-23. All DOIs were matched in OpenAlex, which showed no retractions.",
   "LDL is a Caution row by the lead's ruling, because the harm shows up above the usual dose. The usual dose rests on short, small trials: 2.5 g for 3 weeks (Zawieja 2022). LDL leaned up at 1.5 and 3 g (Olthof 2003 data in Olthof 2005) and at 3 g (Tiihonen 2016).",
   "Not counted for LDL: McGregor 2002 (kidney failure, compared with folic acid plus B6; LDL up 10.3% at 4 g a day, read secondhand in Zawieja 2022).",
   "Ashtary-Larky 2022 (both papers), Zawieja 2024 and McRae 2013 were read as abstracts only, so trial counts per outcome are ours.",
-  "Tiihonen 2016 and an unpublished DuPont trial in metabolic syndrome were read only through EFSA 2017.",
+  "Tiihonen 2016 and an unpublished DuPont trial in metabolic syndrome (4 g a day, LDL 3.74 to 4.06 mmol/L in the betaine group) were read only through EFSA 2017. EFSA doesn't say clearly whether the DuPont rise beat placebo, so that trial is on the page but not in the LDL count.",
   "Olthof 2005 pools three trials (Steenge 2003, Olthof 2003, Olthof 2006). EFSA 2017 says LDL rose clearly in two of them. Which two is only in a table we could not open, so two are counted as rises and the third as no clear rise.",
   "Grizales 2018's LDL result (no change) comes from the discussion in Zawieja 2022, not from its own abstract.",
   "Cholewa 2013 contradicts itself on lean mass: its change column says +2.4 kg, but its before and after averages (69.5 to 71.2 kg) give +1.7 kg. We show the reported change.",

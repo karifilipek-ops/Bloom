@@ -1,0 +1,460 @@
+{
+ "slug": "psyllium-husk",
+ "checked": "2026-12-29",
+ "retracted": [],
+ "opened": [
+  {
+   "pmid": "35816465",
+   "doi": "10.1093/ajcn/nqac184",
+   "how": "full_text",
+   "for": "Constipation",
+   "confirms": true,
+   "note": "1.82 (1.51 to 2.20, 3 trials) and +3.08 a week (0.61 to 5.54) match. No trial was at low risk of bias overall. 8 of the 16 fiber trials were high risk on departures from the plan, which includes Fenn and Yang."
+  },
+  {
+   "pmid": "34081625",
+   "doi": "10.18632/aging.203095",
+   "how": "full_text",
+   "for": "Constipation, Yang 2021",
+   "confirms": true,
+   "note": "Clear gain over placebo: 20% against 86% still had fewer than 3 bowel movements a week."
+  },
+  {
+   "pmid": "35354118",
+   "doi": "10.18632/aging.203991",
+   "how": "full_text",
+   "for": "Correction to Yang 2021",
+   "confirms": true,
+   "note": "Age range typo only."
+  },
+  {
+   "pmid": "31117218",
+   "doi": "10.3390/nu11051130",
+   "how": "full_text",
+   "for": "Constipation, Cheng 2019",
+   "confirms": true,
+   "note": "No gain over placebo at 3.5 g."
+  },
+  {
+   "pmid": "41366295",
+   "doi": "10.1186/s12263-025-00786-5",
+   "how": "full_text",
+   "for": "LDL Cholesterol, Triglycerides",
+   "confirms": false,
+   "note": "Numbers match. The line on doses under 10 g misleads: see c1."
+  },
+  {
+   "pmid": "10201553",
+   "doi": null,
+   "how": "abstract",
+   "for": "LDL Cholesterol under 10 g",
+   "confirms": false,
+   "note": "7 g a day beat placebo in a 340-person trial."
+  },
+  {
+   "pmid": "9497178",
+   "doi": "10.1093/ajcn/67.3.367",
+   "how": "abstract",
+   "for": "LDL Cholesterol under 10 g",
+   "confirms": true,
+   "note": "Only 10.2 g is reported as clearly better, against 3.4 and 6.8 g."
+  },
+  {
+   "pmid": "8172091",
+   "doi": "10.1093/ajcn/59.5.1055",
+   "how": "abstract",
+   "for": "LDL Cholesterol, dose and timing",
+   "confirms": false,
+   "note": "7.3 g in cereal lowered LDL 11%; 7.6 g between meals did nothing. 18 people."
+  },
+  {
+   "pmid": "30239559",
+   "doi": "10.1093/ajcn/nqy115",
+   "how": "abstract",
+   "for": "LDL Cholesterol",
+   "confirms": true,
+   "note": "28 trials, 1,924 people, moderate quality. Full paper blocked."
+  },
+  {
+   "pmid": "31919936",
+   "doi": "10.1002/ptr.6609",
+   "how": "abstract",
+   "for": "Blood Glucose",
+   "confirms": false,
+   "note": "Effect sizes match, but 8 trials and 395 people are the whole review. Heterogeneity 97 to 99%."
+  },
+  {
+   "pmid": "38844885",
+   "doi": "10.1186/s12902-024-01608-2",
+   "how": "full_text",
+   "for": "Blood Glucose",
+   "confirms": true,
+   "note": "-6.89 for everyone matches; moderate certainty. Says Xiao's blood sugar result had 6 studies."
+  },
+  {
+   "pmid": "26561625",
+   "doi": "10.3945/ajcn.115.106989",
+   "how": "abstract",
+   "for": "Blood Glucose",
+   "confirms": true,
+   "note": "-37.0 mg/dL in diabetes, nothing clear with normal blood sugar. Full paper blocked."
+  },
+  {
+   "pmid": "27733151",
+   "doi": "10.1186/s12937-016-0207-4",
+   "how": "abstract",
+   "for": "Blood Glucose",
+   "confirms": true,
+   "note": "163 to 119 matches."
+  },
+  {
+   "pmid": "42600900",
+   "doi": "10.1053/j.gastro.2026.07.027",
+   "how": "abstract",
+   "for": "IBS Symptoms",
+   "confirms": true,
+   "note": "1.53 (1.06 to 2.19) and 6 psyllium trials match. Full paper blocked."
+  },
+  {
+   "pmid": "19713235",
+   "doi": "10.1136/bmj.b3154",
+   "how": "full_text",
+   "for": "IBS Symptoms",
+   "confirms": true,
+   "note": "57% against 35%, 40% dropped out, 7 against 18 quit for intolerance: all match."
+  },
+  {
+   "pmid": "39470206",
+   "doi": "10.1002/14651858.CD002115.pub6",
+   "how": "abstract",
+   "for": "Constipation, update of the 2014 Cochrane review",
+   "confirms": true,
+   "note": "No separate psyllium number. Changes nothing."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/ldl-cholesterol/groups (Under 10 g a day)/finding",
+   "now": "No clear change, but that's from only 5 comparisons.",
+   "should_be": "Mixed. The newest review found no clear drop, from only 5 comparisons. But in a UK trial of 340 people with high cholesterol, 7 g a day beat placebo.",
+   "why": "The page tells visitors that under 10 g does nothing clear. A double-blind trial of 340 adults found 7 g a day worked (LDL down 8.7% from the end of the diet phase, 9.7% on 10.5 g). The review behind our line also took trials against active comparators: its table lists 7 g a day against guar gum twice, and a 4 g a day trial of a different plant (Plantago major). Which 5 comparisons it pooled isn't stated. The grade stays B.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "10201553",
+     "doi": null,
+     "quote": "Ispaghula at both doses produced significantly greater reductions in LDL cholesterol levels than did placebo (7.0 g/day versus placebo, P=0.009; 10.5 g/day versus placebo, P<0.001)."
+    },
+    {
+     "pmid": "41366295",
+     "doi": "10.1186/s12263-025-00786-5",
+     "quote": "both placebo-controlled and active comparator trials were considered."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/ldl-cholesterol/counter_evidence",
+   "now": "The newest review rated nearly every trial at high risk of bias and found no clear drop below 10 g a day. Its average is also smaller than the older ones (about 9 points against 13). One trial does point the other way on dose: 45 teenage boys saw a 6% drop on 6 g a day.",
+   "should_be": "The newest review rated nearly every trial at high risk of bias and found no clear drop below 10 g a day. Its average is also smaller than the older ones (about 9 points against 13). Single trials point the other way on dose: 7 g a day beat placebo in 340 adults, and 45 teenage boys saw a 6% drop on 6 g a day. In a small trial, about 7 g worked in cereal but not when taken between meals.",
+   "why": "Leaves out the largest direct test of a dose under 10 g. Add MacMahon 1998 and Wolever 1994 to counter_sources (both read as abstracts). Against it, Davidson 1998 reports a clear effect only at 10.2 g, not 3.4 or 6.8 g, so 'aim for about 10 g' still holds.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "10201553",
+     "doi": null,
+     "quote": "Ispaghula at both doses produced significantly greater reductions in LDL cholesterol levels than did placebo (7.0 g/day versus placebo, P=0.009; 10.5 g/day versus placebo, P<0.001)."
+    },
+    {
+     "pmid": "8172091",
+     "doi": "10.1093/ajcn/59.5.1055",
+     "quote": "We conclude that psyllium must be mixed with foods to have the maximum effect on serum cholesterol."
+    },
+    {
+     "pmid": "9497178",
+     "doi": "10.1093/ajcn/67.3.367",
+     "quote": "In the group consuming 10.2 g PSH/d, LDL cholesterol remained below baseline during treatment, with a value 5.3% below that of the control group at week 24"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/ldl-cholesterol/grade_reason",
+   "now": "Three separate reviews all find a real drop, and 28 trials is a lot. It isn't an A because the drop is modest, results vary between trials, and low doses didn't clearly work.",
+   "should_be": "Three separate reviews all find a real drop, and 28 trials is a lot. It isn't an A because the drop is modest, results vary between trials, and results at low doses are mixed.",
+   "why": "Must agree with c1.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "10201553",
+     "doi": null,
+     "quote": "Ispaghula at both doses produced significantly greater reductions in LDL cholesterol levels than did placebo (7.0 g/day versus placebo, P=0.009; 10.5 g/day versus placebo, P<0.001)."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "myths/0/reality",
+   "now": "Not likely. Trials typically used about 10 g a day, and the newest review found no clear drop below that. Five capsules have around 2.5 g.",
+   "should_be": "Not likely. Trials typically used about 10 g a day, and the lowest dose that beat placebo in a large adult trial was 7 g. Five capsules have around 2.5 g.",
+   "why": "'No clear drop below that' is contradicted by a 340-person trial. The verdict on a few capsules doesn't change. Add MacMahon 1998 as a source.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "10201553",
+     "doi": null,
+     "quote": "Ispaghula at both doses produced significantly greater reductions in LDL cholesterol levels than did placebo (7.0 g/day versus placebo, P=0.009; 10.5 g/day versus placebo, P<0.001)."
+    },
+    {
+     "pmid": "9497178",
+     "doi": "10.1093/ajcn/67.3.367",
+     "quote": "In the group consuming 10.2 g PSH/d, LDL cholesterol remained below baseline during treatment, with a value 5.3% below that of the control group at week 24"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows/blood-glucose/studies, participants, studies_basis",
+   "now": {
+    "studies": 8,
+    "participants": 395,
+    "studies_basis": "Xiao 2020: 8 trials in people with type 2 diabetes."
+   },
+   "should_be": {
+    "studies": 6,
+    "participants": 236,
+    "studies_basis": "Xiao 2020, trials in people with type 2 diabetes. The review has 8 trials in all (395 people). A later review (Gholami 2024) reports that 6 of them, with 236 people, were in its blood sugar result."
+   },
+   "why": "8 trials and 395 people are the whole review's totals. RUBRIC says never use those for one claim. The 6 comes from a second review describing Xiao, as Xiao itself is closed. Still over 4 trials with some concerns and moderate consistency, so B holds.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "38844885",
+     "doi": "10.1186/s12902-024-01608-2",
+     "quote": "the authors noted six studies, with 124 and 112 participants in the psyllium and control group, respectively, with overall results yielding a significant reduction in FBS levels and HbA1c"
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "where": "rows/blood-glucose/effect_number and grade_reason",
+   "now": {
+    "effect_number": "People with diabetes: fasting glucose -31.71 mg/dL (95% CI -50.04 to -13.38), HbA1c -0.91 points (-1.31 to -0.51), 8 trials. A second review: -37.0 mg/dL. Everyone pooled: -6.89 mg/dL (-10.62 to -3.16), 19 trials.",
+    "grade_reason": "8 trials in people with diabetes show a clear drop, and a second review agrees. The size of the drop varies a lot between trials, and most were small."
+   },
+   "should_be": {
+    "effect_number": "People with diabetes: fasting glucose -31.71 mg/dL (95% CI -50.04 to -13.38), HbA1c -0.91 points (-1.31 to -0.51), 6 trials. A second review: -37.0 mg/dL. Everyone pooled: -6.89 mg/dL (-10.62 to -3.16), 19 trials.",
+    "grade_reason": "6 trials in people with diabetes show a clear drop, and a second review agrees. The size of the drop varies a lot between trials, and most were small."
+   },
+   "why": "Must agree with c5. Only if c5 is accepted.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "38844885",
+     "doi": "10.1186/s12902-024-01608-2",
+     "quote": "the authors noted six studies, with 124 and 112 participants in the psyllium and control group, respectively, with overall results yielding a significant reduction in FBS levels and HbA1c"
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "where": "rows/heavy-metals/plain_english",
+   "now": "Lab tests have found lead in psyllium. In a Korean check of 432 supplements, psyllium husk was the biggest source of lead, although the levels stayed within Korea's limits. If you take it every day, pick a brand that shares a recent outside lab report for lead. That matters most if you're pregnant or giving it to a child.",
+   "should_be": "Lab tests have found lead in psyllium. A US testing company found it in all 9 products it reported on in 2024, and too much by its own limits in 4 of them. In a Korean check of 432 supplements, psyllium husk was the biggest source of lead, although the levels stayed within Korea's limits. If you take it every day, pick a brand that shares a recent outside lab report for lead. That matters most if you're pregnant or giving it to a child.",
+   "why": "A US visitor reads only that levels were within Korea's limits, which is more reassuring than what US tests showed. The open part of ConsumerLab's page was opened this time: 4 of 9 products failed its limits, up to 8.5 micrograms per 4 g of fiber, and lead was in all of them. It has no DOI or PMID, and the rest is for members only, so the lead must decide whether the page may name it. The grade stays Caution.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.consumerlab.com/reviews/psyllium-supplements-review/psyllium/",
+     "quote": "4 out of 9 were contaminated with excessive amounts of lead"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Check before launch: capsule size. Two studies used capsules of about 0.5 g (de ",
+   "verdict": "accept",
+   "note": "US label sites are blocked here. The page says 'in two studies' and tells people to check their own label."
+  },
+  {
+   "line": "Check before launch: the 2-hour gap from medicines comes from US product labels ",
+   "verdict": "matters",
+   "note": "Still no opened label for the 2-hour gap, and ConsumerLab's open page gives different advice: 'at least one hour before or four hours after'. A real US label would settle it. Until then, safer words are: 'Leave a gap of at least 2 hours either way, or longer after psyllium if your pharmacist says so.'"
+  },
+  {
+   "line": "Check before launch: the FDA's label rule on choking (21 CFR 201.319). fda.gov, ",
+   "verdict": "accept",
+   "note": "ecfr.gov is blocked too. The page makes no claim about the label rule, and gives the water, swallowing and emergency advice itself."
+  },
+  {
+   "line": "Scite check pending: the limit was used up. All DOIs were checked with OpenAlex ",
+   "verdict": "settled",
+   "note": "Every source was compared with the Retraction Watch database on 2026-12-29. The Yang 2021 correction was read in full: it only fixes an age range in the introduction (18 to 49, not 15 to 49)."
+  },
+  {
+   "line": "Lead: ConsumerLab's February 2024 page reports lead in every psyllium product te",
+   "verdict": "matters",
+   "note": "ConsumerLab's open summary now read: lead in all products, 4 of 9 over its limits. See c7. The lead decides whether a source with no DOI can be named on the page."
+  },
+  {
+   "line": "Lithium: two 1990 case letters exist (PMID 1968148 and 2399524) but have no abst",
+   "verdict": "accept",
+   "note": "The page only says to ask a pharmacist about lithium, which is right without a number."
+  },
+  {
+   "line": "Constipation: Ashraf 1997 is counted as a benefit from a Cochrane review's summa",
+   "verdict": "accept",
+   "note": "Without Ashraf 1997 it would be 5 of 7 trials with a benefit, still a B. The Cochrane review we cite for it was replaced in 2024 (PMID 39470206). Its abstract still lists psyllium but gives no separate number, and calls the evidence low certainty."
+  },
+  {
+   "line": "LDL at low doses: the 2025 review found no drop under 10 g a day (5 comparisons)",
+   "verdict": "settled",
+   "note": "See c1 to c4. A 340-person trial (MacMahon 1998, PMID 10201553) found 7 g a day beat placebo, so 'no clear change' under 10 g is wrong as it stands. The FDA text is still unopened and isn't used."
+  },
+  {
+   "line": "Body Weight: an expert could argue for no effect (D), since the largest credible",
+   "verdict": "accept",
+   "note": "The reviews split, so mixed and C fits the rubric. The words already say don't buy it for weight loss."
+  },
+  {
+   "line": "IBS: the number of people in the 6 psyllium trials isn't in the abstract, and we",
+   "verdict": "accept",
+   "note": "The full paper is open access, but its site is blocked here. Its reference list has six psyllium or ispaghula IBS trials: Ritchie 1979, Longstreth 1981, Golechha 1982, Prior 1987, Jalihal 1990 and Bijkerk 2009. That matches the count of 6, but it is our reading of the titles, not the paper's own list."
+  },
+  {
+   "line": "Polyps: one 3-year trial (Bonithon-Kopp 2000) saw more polyps come back on psyll",
+   "verdict": "accept",
+   "note": "The page gives the numbers, calls the result borderline and tells people with past polyps to ask first."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.gastrojournal.org/article/S0016-5085(26)07147-7/pdf",
+   "would_settle": "How many psyllium trials and people sit behind the IBS number, and its certainty",
+   "matters": true
+  },
+  {
+   "url": "https://www.sciencedirect.com/science/article/pii/S0002916522030076/pdf",
+   "would_settle": "LDL drop by dose in Jovanovski 2018",
+   "matters": true
+  },
+  {
+   "url": "https://www.sciencedirect.com/science/article/pii/S0002916523272354/pdf",
+   "would_settle": "Trials behind Gibb 2015's diabetes number",
+   "matters": false
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-201/subpart-G/section-201.319",
+   "would_settle": "FDA choking label rule",
+   "matters": false
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-E/section-101.81",
+   "would_settle": "FDA heart claim, 7 g of soluble fiber",
+   "matters": false
+  },
+  {
+   "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=metamucil",
+   "would_settle": "Grams per capsule and the gap from medicines",
+   "matters": true
+  },
+  {
+   "url": "https://medlineplus.gov/druginfo/meds/a601104.html",
+   "would_settle": "Gap from medicines",
+   "matters": true
+  },
+  {
+   "url": "https://www.mayoclinic.org/drugs-supplements/psyllium-oral-route/description/drg-20065811",
+   "would_settle": "Gap from medicines",
+   "matters": false
+  },
+  {
+   "url": "https://www.metamucil.com/en-us/products/psyllium-fiber-supplement-capsules/metamucil-3-in-1-fiber-capsules",
+   "would_settle": "Grams per capsule",
+   "matters": false
+  },
+  {
+   "url": "https://www.oehha.ca.gov/proposition-65/chemicals/lead-and-lead-compounds",
+   "would_settle": "California lead limit",
+   "matters": false
+  },
+  {
+   "url": "Scite read_fulltext (monthly limit used up)",
+   "would_settle": "Full text of Staudacher 2026 and Jovanovski 2018",
+   "matters": false
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "partly",
+   "why": "MacMahon 1998 (abstract, PubMed) does show 7 g beating placebo, and Gholami 2025 in full shows 5 comparisons under 10 g and does not say which. But the checker missed a trial pointing the other way: Flannery 2000 tested 6 g a day against a control group for 16 weeks and found no clear change (28 people finished). 'Mixed' holds, now with both trials. Grade stays B.",
+   "evidence_pmids": [
+    "10201553",
+    "41366295",
+    "11930385"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "partly",
+   "why": "All three quoted abstracts say what the check says. Applied with Flannery 2000 added, so the single trials are not shown as all pointing one way. MacMahon, Wolever and Flannery added to counter_sources. Davidson 1998 reports a clear effect only at 10.2 g and gives no result for 3.4 or 6.8 g, so it isn't cited.",
+   "evidence_pmids": [
+    "10201553",
+    "8172091",
+    "9497178",
+    "11930385"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "Follows from c1. Letter worked out again: small, 28 trials, moderate consistency, some concerns gives B.",
+   "evidence_pmids": [
+    "10201553",
+    "11930385"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "partly",
+   "why": "The old line was wrong to stop at 'no clear drop below that'. The proposed 'lowest dose that beat placebo in a large adult trial was 7 g' was refused: nobody has searched every trial to back a 'lowest'. Now gives both results, 7 g worked and 6 g didn't.",
+   "evidence_pmids": [
+    "10201553",
+    "11930385"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "PubMed's abstract shows 8 studies and 395 people are Xiao's whole review. Gholami 2024, read in full, says 6 studies with 124 and 112 people for the blood sugar result. That is second-hand, since Xiao is closed (OpenAlex, Scite limit reached), so studies_basis and unsure say so. Moderate effect, 6 trials, moderate consistency, some concerns: still B.",
+   "evidence_pmids": [
+    "31919936",
+    "38844885"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "confirmed",
+   "why": "Follows from c5. The pooled numbers themselves match both abstracts. The Triglycerides row had the same 8 attached to one result, so it now says 'from a review of 8 trials'.",
+   "evidence_pmids": [
+    "31919936",
+    "38844885"
+   ]
+  },
+  {
+   "id": "c7",
+   "verdict": "confirmed",
+   "why": "Opened ConsumerLab's free summary: products tested in 2024, sold across the US, lead in all of them, 4 of 9 psyllium products with too much by its limits, up to 8.5 micrograms per 4 g of fiber. Named in the text but not listed as a source, as on the shilajit page. Kept to four sentences, and grade_reason, groups, count note and counter evidence now agree. Count 0 and Caution stay.",
+   "evidence_pmids": [],
+   "evidence_other": [
+    "https://www.consumerlab.com/reviews/psyllium-supplements-review/psyllium/"
+   ]
+  }
+ ]
+}

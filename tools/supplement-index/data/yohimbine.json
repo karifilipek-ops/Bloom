@@ -1,7 +1,7 @@
 {
  "slug": "yohimbine",
  "name": "Yohimbine",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "Skip it for fat loss: that claim rests on one 3-week trial in 20 soccer players. This stimulant can set off panic and raise your blood pressure, it clashes with antidepressants, blood pressure medicine and other stimulants, and labels are often wrong.",
@@ -1625,7 +1625,7 @@
  "forms": [
   {
    "form": "Yohimbine HCl",
-   "what_we_know": "The purified version, and the kind nearly every trial on this page used. Don't count on the dose, though. In a 2016 test of 49 US yohimbe and yohimbine brands, only 11 listed an amount, and the real content ran from 23% to 147% of the label. In 2025, none of 12 sports supplements tested, some listing yohimbine, had an accurate label. A 2015 paper lists yohimbine HCl as a prescription drug in the US.",
+   "what_we_know": "The purified version, and the kind nearly every trial on this page used. Don't count on the dose, though. In a 2016 test of 49 US yohimbe and yohimbine brands, only 11 listed an amount, and the real content ran from 23% to 147% of the label. In 2025, a lab tested 12 sports supplements sold as containing an orchid called Eria jarensis. None had an accurate label, and yohimbine was one of the ingredients with a wrong amount. A 2015 paper lists yohimbine HCl as a prescription drug in the US.",
    "sources": [
     {
      "pmid": "26391406",
@@ -1648,7 +1648,7 @@
      "journal": "Clinical toxicology (Philadelphia, Pa.)",
      "type": "other",
      "read": "abstract",
-     "finding_quote": "None of the 12 Eria jarensis supplements analyzed were accurately labeled.",
+     "finding_quote": "None of the 12 Eria jarensis supplements analyzed were accurately labeled. The products contained inaccurately labeled quantities of caffeine, theobromine, hordenine, yohimbine, N,N-dimethylphenethylamine, and synephrine.",
      "funding_or_coi": null
     },
     {
@@ -1709,7 +1709,7 @@
   },
   {
    "form": "Fat burners and pre-workouts",
-   "what_we_know": "Often yohimbine or bark mixed with caffeine and other stimulants. That's where it gets riskier: one dose of a blend with caffeine, higenamine (another stimulant) and yohimbe bark raised the top blood pressure number by about 12 points in healthy young adults. An 8-week trial of the same three ingredients saw no lasting change. A 2025 test of 12 sports supplements, some listing yohimbine, found none with an accurate label.",
+   "what_we_know": "Often yohimbine or bark mixed with caffeine and other stimulants. That's where it gets riskier: one dose of a blend with caffeine, higenamine (another stimulant) and yohimbe bark raised the top blood pressure number by about 12 points in healthy young adults. An 8-week trial of the same three ingredients saw no lasting change. A 2025 test of 12 sports supplements sold as containing the orchid Eria jarensis found none with an accurate label. Four held a stimulant that wasn't listed at all.",
    "sources": [
     {
      "pmid": "24139127",
@@ -1744,7 +1744,7 @@
      "journal": "Clinical toxicology (Philadelphia, Pa.)",
      "type": "other",
      "read": "abstract",
-     "finding_quote": "None of the 12 Eria jarensis supplements analyzed were accurately labeled.",
+     "finding_quote": "Four of 12 products contained an undeclared stimulant.",
      "funding_or_coi": null
     }
    ]
@@ -2299,21 +2299,19 @@
   }
  ],
  "unsure": [
-  "Scite check pending: the daily limit was used up on 2026-12-23. OpenAlex matched every DOI and flagged no retractions. Papers with only a PMID (Greenway 1987, Kucio 1991, Sax 1991, Berlin 1986, Berlan 1991, Kennedy 1995, Henauer 1984) weren't checked for retraction.",
   "Yeragani 2003 and Gurguis 1997 share an author (Uhde), so some panic patients may be in both. Mizuki 1996 and Yeragani 2003 were read only as summaries, which give no size.",
   "Berlin 1991 (4, 8 and 12 mg): PubMed tags it double-blind and random, but neither its summary nor its tags mention a placebo, and the full text wasn't open. It isn't counted. If it had one, it would add a no-change trial to Blood Pressure and a split to Heart Rate. No grade would move.",
   "Phillips 2000 rated anxiety, but its summary only lists what changed, so it is counted as no change.",
   "Erectile Function: Susset 1989 and Sonda 1990 don't state a test against placebo in their summaries. Susset is counted as a benefit (34% responded, 3 men responded to placebo) and Sonda as none.",
   "Riley's trial is from 1989, and we read the 2010 reprint. Read only as a summary, which gives no numbers for the gain.",
   "Elkins 2026 (conference summary, resting metabolic rate and exercise, DOI 10.1249/01.mss.0001259276.92632.51) had no readable text, so there is no Metabolic Rate row.",
-  "Al-Kuraishy 2014 (20 students, 5 mg, cycling): the 2024 review says placebo, but the trial's own summary says results improved 'from baseline' and mentions no placebo. It has no DOI and the full text wasn't open. If a placebo is confirmed, Power Output has 4 trials with mixed results and becomes a C. Endurance goes to 3 trials.",
+  "Al-Kuraishy 2014 (20 students, 5 mg, cycling; Kerbala J Med): the 2024 review's text calls it a single-blind crossover and says power, distance, speed and time rose 'with YHM compared to PL'. The trial's own summary says results improved 'from baseline' and mentions no placebo, so it isn't counted. The full text wasn't open. If a placebo is confirmed, Power Output has 4 trials with mixed results and becomes a C. Endurance goes to 3 trials.",
   "Australia: a 2015 paper says yohimbine HCl is restricted there. We left it off the page until the regulator's own page (TGA) can be opened.",
   "US: we couldn't open an FDA page on whether yohimbine HCl can legally be sold as a supplement, so the page only gives the 2015 paper's prescription-drug line.",
   "Antidepressants: the two fluoxetine trials were read as summaries, which don't report side effects or blood pressure results.",
   "Berlin 1989 (letter titled 'does not facilitate weight loss') may be the 1986 trial again. Zahorska-Markiewicz 1986 (Polish) had no readable summary.",
-  "Williams 2022 says 2.5 mg, while the 2024 review by a related group lists 5 mg. We used the trial's own number.",
   "Older trials often just say 'yohimbine', without saying it was the HCl form. None describe bark.",
-  "Restrictions were read in papers, not in the laws themselves, because the regulator sites were blocked. Check the current anti-doping list before publishing."
+  "Restrictions were read in papers, not in the laws themselves, because the regulator sites were blocked. Check the current anti-doping list before publishing. On 2026-12-29 the WADA and USADA sites were still blocked. The 2027 list starts on January 1, 2027."
  ],
  "search_log": [
   {

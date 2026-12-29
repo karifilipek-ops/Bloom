@@ -1,7 +1,7 @@
 {
  "slug": "maca",
  "name": "Maca",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "A Peruvian root sold for sex drive, energy and hormones. It might lift your sex drive a little after 8 weeks or so, but the trials are small and split. It doesn't raise testosterone, and we'd skip it for performance.",
@@ -512,8 +512,8 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 6,
-   "studies_basis": "Hand count of placebo-controlled trials of maca alone: 3 found a benefit, 3 were split. All 3 clear wins come from one research group tied to the maker. Its 2005 pilot isn't counted, because everyone took placebo first and maca second. People counts are those who started.",
+   "studies": 5,
+   "studies_basis": "Hand count of placebo-controlled trials of maca alone: 2 found a benefit, 3 were split. Both clear wins come from one research group tied to the maker. That group's third paper isn't counted, because it reports 22 of the same women again. Its 2005 pilot isn't counted either, because everyone took placebo first and maca second. People counts are those who started.",
    "counted_trials": [
     {
      "pmid": "23674976",
@@ -522,12 +522,7 @@
     },
     {
      "pmid": "23675005",
-     "who": "Meissner 2006, part II: 168 women early after menopause, 124 finished",
-     "result": "benefit"
-    },
-    {
-     "pmid": "23675006",
-     "who": "Meissner 2006, part III: 34 women early after menopause, 22 in the main analysis",
+     "who": "Meissner 2006, part II: 168 women early after menopause, 124 finished. Part III reports 22 of the same women again",
      "result": "benefit"
     },
     {
@@ -546,15 +541,15 @@
      "result": "split"
     }
    ],
-   "participants": 307,
+   "participants": 273,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Every clearly positive trial is from one group with ties to the company selling the product. Many women dropped out, and placebo helped a lot too. The other trials saw gains only in some symptoms.",
+   "grade_reason": "Both clearly positive trials are from one group with ties to the company selling the product. Many women dropped out, and placebo helped a lot too. The other trials saw gains only in some symptoms.",
    "safety_label": null,
-   "effect_number": "Maker-linked trials: the symptom score fell from 22 to 10 in one, and was 6 to 10 points lower than on placebo in another. The other trials found gains in mood, sexual problems or sleep only.",
-   "real_life": "In the biggest maker-linked trial, women's symptom scores roughly halved. Independent trials haven't shown a drop like that.",
+   "effect_number": "Biggest maker-linked trial: on one symptom score, women averaged 6 to 12 points lower on maca than on placebo. In its largest groups it was 14 on maca and 22 on placebo after the first month. On its second score, 3 of 6 groups showed no clear difference. The other trials found gains in mood, sexual problems or sleep only.",
+   "real_life": "In the biggest maker-linked trial, one symptom score was about a third to a half lower on maca than on placebo. A second score was less clear. Independent trials haven't shown a drop like that.",
    "groups": [
     {
      "group": "Hot flashes and night sweats",
@@ -652,7 +647,7 @@
      "year": 2006,
      "journal": "International Journal of Biomedical Science",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "There was a distinctive placebo effect observed at the beginning of the study.",
      "funding_or_coi": "The trial tested one brand, Maca-GO. The lead author worked at a private company (TTD International) and later co-wrote a review with staff of the firm that sells Maca-GO."
     }
@@ -1089,11 +1084,11 @@
     },
     {
      "pmid": "23675006",
-     "who": "Meissner 2006, part III: 34 women past menopause. One hormone (T3) slightly lower in one group",
+     "who": "Meissner 2006, part III: 22 women past menopause. One hormone (T3) slightly lower in one group",
      "result": "split"
     }
    ],
-   "participants": 153,
+   "participants": 141,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "Likely Safe",
@@ -1417,7 +1412,7 @@
     "year": 2006,
     "journal": "International Journal of Biomedical Science",
     "type": "RCT",
-    "read": "abstract",
+    "read": "full_text",
     "finding_quote": "Two 500mg hard capsules with Maca-GO or Placebo were self-administered by participants twice daily with meals (total 2g/day).",
     "funding_or_coi": "The trial tested one brand, Maca-GO. The lead author worked at a private company (TTD International) and later co-wrote a review with staff of the firm that sells Maca-GO."
    }
@@ -2031,18 +2026,15 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Scite check pending: the trial limit is used up until 2026-12-24. All DOIs matched in OpenAlex and none were flagged as retracted. The four Meissner papers have no DOI and are cited by PMID.",
   "FDA public notification 'Peru Maca contains hidden drug ingredient' (June 2019, sildenafil) was seen only as a web search summary, because fda.gov is blocked here. It isn't cited. Open it before adding it.",
   "Regulator pages (Germany's BfR 2007, Denmark's DTU 2020, Health Canada) were blocked, so nothing on the page relies on them. Search summaries say BfR couldn't set a safe intake and Health Canada asks for more data on high blood pressure. No EFSA opinion on maca was found.",
   "NIH LiverTox reportedly rates maca an unlikely cause of liver injury (as cited in the Reddy 2024 abstract). The page itself was blocked.",
   "Liver Injury: the two Brazilian reports (Santos 2022, Assis 2026) were read as abstracts only. The full papers are free but blocked here. Read them for dose and what else was taken. Assis came out on 2026-12-11 and adds two cases the review didn't have.",
   "Jiannine 2019 counts in Libido, Fatigue and Muscle Strength but has no DOI or PMID. Its abstract was read in OpenAlex (https://openalex.org/W3197450841). The journal's own page was blocked here, so click that link once before publishing.",
-  "Shin 2023 (erections): the placebo group fell from 31 to 26 out of 75, which is unusual and inflates the gap. The groups also started with different testosterone.",
-  "Erectile Function: the 2-point cut-off is for the 30-point erection score. We found no published cut-off for the 25-point one.",
-  "Endurance: the Liu 2024 abstract says the men were assigned to groups, but the sister paper (Weng 2025) says they were matched, not randomized. Dropping it would leave 3 trials and the same D.",
+  "Erectile Function: the 2-point cut-off is for the 30-point erection score. We found no published cut-off for the 25-point one. The rubric has no line for erection scores either. The pooled gain is 1.13 points. If half of a noticeable change (about 1 point) were the line, it would count as small and the grade would be C, not D. This needs one house cut-off for every supplement.",
   "Paschoal 2026, Liu 2024, Takewaka 2019, Zenico, Brooks, Stojanovska, Alcalde and Valentová were read as abstracts only. Valentová doesn't give the size of the blood pressure or AST rise there.",
   "Ito (erections), Poveda 2013 and Kim 2011 (sperm) were read only through reviews.",
-  "An unpublished US trial in women past menopause (NCT02624648, 144 planned) and a finished badminton trial (NCT07082985, 12 people) could change Menopause Symptoms and Endurance."
+  "A Brazilian trial of maca for sexual function in women past menopause (NCT02624648, 144 planned) has posted no results and its registry status is unknown since 2016. It could change Libido. A finished badminton trial (NCT07082985, 12 people) could change Endurance."
  ],
  "search_log": [
   {
@@ -2159,6 +2151,11 @@
    "tool": "Scite verify_papers",
    "query": "All cited DOIs",
    "results": "daily limit reached, not checked"
+  },
+  {
+   "tool": "PubMed full text",
+   "query": "Meissner 2006 pilot, part II and part III compared table by table (pre-launch check)",
+   "results": "3 papers opened"
   }
  ]
 }

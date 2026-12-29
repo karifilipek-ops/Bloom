@@ -1,7 +1,7 @@
 {
  "slug": "beta-alanine",
  "name": "Beta-Alanine",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "Maybe worth a try if your training burns: it can help you hang on a few seconds longer in hard efforts of about 1 to 10 minutes, but it hasn't clearly made people finish faster, and it won't make you stronger, bigger or leaner.",
@@ -43,7 +43,7 @@
     },
     {
      "group": "Races and time trials",
-     "finding": "Split. An 800 m running trial, a 4 km cycling trial and a 10 km running trial got faster. A 5 km running trial and a 1-hour cycling trial found no clear difference."
+     "finding": "Split. An 800 m running trial, a 4 km cycling trial and a 10 km running trial got faster. Two other 4 km cycling trials, a 5 km running trial and a 1-hour cycling trial found no clear difference."
     }
    ],
    "dose": "4 to 6.4 g/day, split into small doses",
@@ -159,7 +159,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Against any benefit: a 2024 review pooled beta-alanine alone from 10 trials and found no clear effect (0.18, 95% CI -0.06 to 0.43), though its authors say it was likely too small to detect one. A 2025 network review found no endurance gain in athletes in training. Trials of 5,000 m running and 1-hour cycling found no clear difference. For a benefit: the 0.5 to 10 minute pool of 18 trials is clear of zero, but it mixes the two kinds of test.",
+   "counter_evidence": "Against any benefit: a 2024 review pooled beta-alanine alone from 10 trials and found no clear effect (0.18, 95% CI -0.06 to 0.43), though its authors say it was likely too small to detect one. For tests of 5 minutes or longer, a 2020 review found no clear gain even in lasting longer (0.25, 95% CI -0.01 to 0.51). A 2025 network review found no endurance gain in athletes in training. Trials of 5,000 m running and 1-hour cycling found no clear difference. For a benefit: the 0.5 to 10 minute pool of 18 trials is clear of zero, but it mixes the two kinds of test.",
    "counter_sources": [
     {
      "pmid": "38952910",
@@ -172,6 +172,18 @@
      "read": "abstract",
      "finding_quote": "No ergogenic effect was detected in this meta-analysis for BA (SMD = 0.18, 95% CI: -0.06; 0.43, p = 0.13",
      "funding_or_coi": "One author has had research funding, free product and other payments from Natural Alternatives International, which sells beta-alanine."
+    },
+    {
+     "pmid": "32824885",
+     "doi": "10.3390/nu12092490",
+     "title": "Effects of Beta-Alanine Supplementation on Physical Performance in Aerobic-Anaerobic Transition Zones: A Systematic Review and Meta-Analysis",
+     "first_author": "Huerta Ojeda",
+     "year": 2020,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "BA supplementation generated a small and non-significant effect for time on the TTE test (SMD, 0.25; 95% CI −0.01–0.51; p = 0.06)",
+     "funding_or_coi": null
     },
     {
      "pmid": "41323837",
@@ -207,6 +219,30 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "yet without affecting 1-h time-trial performance under laboratory conditions",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26652037",
+     "doi": "10.1080/17461391.2015.1120782",
+     "title": "The effect of β-alanine supplementation on cycling time trials of different length",
+     "first_author": "Bellinger",
+     "year": 2016,
+     "journal": "Eur J Sport Sci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "was likely to be beneficial to 4-km TT performance time (-7.8 ± 8.1 s; 94% likelihood), despite not being statistically different (p = 0.060)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27434084",
+     "doi": "10.1249/MSS.0000000000001050",
+     "title": "Additive Benefits of β-Alanine Supplementation and Sprint-Interval Training",
+     "first_author": "Bellinger",
+     "year": 2016,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "whereas 4- and 10-km TT performance improved to a similar magnitude in both groups",
      "funding_or_coi": null
     }
    ]
@@ -921,7 +957,7 @@
    "groups": [
     {
      "group": "Older adults",
-     "finding": "No extra strength when it was added to lifting, and no change in grip strength over 10 weeks in 100 adults around 70."
+     "finding": "No extra strength when it was added to lifting, and no change in grip strength over 10 weeks in adults around 70 (100 started, 79 finished)."
     }
    ],
    "dose": "1.6 to 6.4 g/day",
@@ -1512,14 +1548,14 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "5 of 7 trials, including the largest with 100 people, found no overall benefit, and a pooled look at reaction time found no effect. The 1 positive trial had 18 people.",
+   "grade_reason": "5 of 7 trials, including the largest (100 people started, 79 finished), found no overall benefit, and a pooled look at reaction time found no effect. The 1 positive trial had 18 people.",
    "safety_label": null,
    "effect_number": "No combined number exists for thinking overall. In the largest trial, scores on a standard thinking test did not differ from placebo (p = 0.19).",
    "real_life": "No clear boost in focus or thinking speed.",
    "groups": [
     {
      "group": "Older adults with low-normal scores or below",
-     "finding": "In the 100-person trial, those who started at 26 or below out of 30 improved more than placebo over 10 weeks. It's one subgroup, so it needs repeating."
+     "finding": "In the largest trial (79 people finished), those who started at 26 or below out of 30 improved more than placebo over 10 weeks. It's one subgroup, so it needs repeating."
     },
     {
      "group": "Soldiers",
@@ -1591,7 +1627,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "An 18-soldier trial found better mental math after 30 days, a 12-person trial reported thinking held up better after hard exercise (though only compared with the same people before), a military simulation found fewer reaction errors at 12 hours, and the 100-person trial found a gain in people with lower starting scores.",
+   "counter_evidence": "An 18-soldier trial found better mental math after 30 days, a 12-person trial reported thinking held up better after hard exercise (though only compared with the same people before), a military simulation found fewer reaction errors at 12 hours, and the largest trial found a gain in people with lower starting scores.",
    "counter_sources": [
     {
      "pmid": "25510839",
@@ -1819,7 +1855,7 @@
     "year": 2026,
     "journal": "Sports (Basel)",
     "type": "RCT",
-    "read": "abstract",
+    "read": "full_text",
     "finding_quote": "No significant differences were observed in performance variables (distance, speed, cadence, or heart rate; p ≥ 0.751).",
     "funding_or_coi": null
    }
@@ -2126,7 +2162,7 @@
   },
   {
    "claim": "One scoop before the gym does the job",
-   "reality": "One dose doesn't do much. In 85 cyclists, a single 10 g or 20 g dose didn't improve a 10-minute time trial. Those were test doses, far above the 2 g at a time we'd suggest, so don't copy them. It has to build up over weeks.",
+   "reality": "One day of it doesn't do much. In a trial that 75 cyclists finished, 10 g or 20 g split into four servings over one day didn't improve a 10-minute time trial. Those were test doses, well above the 4 to 6 g a day we'd suggest, so don't copy them. It has to build up over weeks.",
    "sources": [
     {
      "pmid": "42347476",
@@ -2136,7 +2172,7 @@
      "year": 2026,
      "journal": "Sports (Basel)",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "Acute β-alanine supplementation did not improve performance outcomes but may alter buffering-related physiological responses",
      "funding_or_coi": null
     }
@@ -2198,7 +2234,6 @@
   "Muscle Endurance: 17 of 30 trials found nothing. We call it mixed rather than no effect because 13 trials beat placebo on at least one test, and the one pooled review gives no clear number for reps.",
   "Pérez-Piñero 2024 says effort ratings did not change but prints p = 0.026. We followed the authors' wording and counted it as no benefit.",
   "Jaffe 2018, Askari 2018, Verity 2024, Qanbar 2024, Alabsi 2022, Halz 2022 and Uçar 2026 are not in PubMed. Askari and Qanbar were read in full and the rest as Consensus abstracts only.",
-  "Scite verify_papers could not be run: the account's call limit was reached. Retractions were checked in PubMed and OpenAlex instead (none found).",
   "The 2025 blood sugar meta-analysis pools carnosine and beta-alanine, so how much is due to beta-alanine is unknown.",
   "Dolan 2019 was read as an abstract only, so the size of the ALT rise in units is not known here.",
   "Long-term safety past 6 months, pregnancy, teens, and use with medicines: no direct trials found."

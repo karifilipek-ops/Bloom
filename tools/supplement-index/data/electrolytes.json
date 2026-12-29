@@ -1,7 +1,7 @@
 {
  "slug": "electrolytes",
  "name": "Electrolytes",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "For a normal gym workout you can skip them: water and food are enough. They earn their place after long, hot, sweaty sessions, when salt helps you hold on to the water you drink. Skip daily packets if your blood pressure is high.",
@@ -14,7 +14,7 @@
    "effect": "moderate",
    "direction": "improves",
    "studies": 29,
-   "studies_basis": "Counted by hand from PubMed: 29 trials where salt or mixed electrolytes were the planned difference, against water, a placebo or a low-salt version of the same drink. 15 found people held on to more fluid or kept more blood volume, 3 were split and 11 found no difference. Left out: sports drinks against water, because of the sugar; a trial of electrolyte tablets that also had some carbs (Pence 2020); and a trial where salt made people drink far more water (Morris 2015).",
+   "studies_basis": "Counted by hand from PubMed: 29 trials where salt or mixed electrolytes were the planned difference, against water, a placebo or a low-salt version of the same drink. 15 found people held on to more fluid or kept more blood volume, 3 were split and 11 found no difference. Left out: sports drinks against water, because of the sugar; a trial of electrolyte tablets that also had some carbs (Pence 2020); a sugar-free drink that also had amino acids and a sweetener (Rezaei 2026); and a trial where salt made people drink far more water (Morris 2015).",
    "participants": 881,
    "consistency": "moderate",
    "quality": "some_concerns",
@@ -31,7 +31,7 @@
     },
     {
      "group": "Drinking as much as you like",
-     "finding": "In 15 young adults, electrolyte water meant less urine than plain water, but they also drank less of it. Three hours later both were about even."
+     "finding": "Results differ. In 15 young adults, lightly salted water meant less urine than plain water, but they also drank less of it, so they ended up about even. In 20 adults, a saltier sugar-free drink did better: after 4 hours they had kept about 47% of it, against 25% of plain water. It also had amino acids and a sweetener that may have helped, and one of the researchers works for the company that makes it."
     },
     {
      "group": "A normal day, not sweating",
@@ -121,6 +121,18 @@
      "read": "abstract",
      "finding_quote": "Results were similar for both concentrations, suggesting that additional electrolytes are not necessary when in a rested state.",
      "funding_or_coi": "Paid for by the company that makes the tablets tested."
+    },
+    {
+     "pmid": "43030228",
+     "doi": "10.3390/nu18213601",
+     "title": "Novel Allulose- and Amino Acid-Containing Sugar-Free Electrolyte Beverage Improves Body Water Restoration in Ad Libitum Rehydration Following Exercise-Induced Dehydration",
+     "first_author": "Rezaei",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "At 4 h, fluid retention following SF-ORS (46.6 ± 23.1%) and SS-ORS (39.7 ± 24.0%) was higher than water (24.8 ± 29.3%, all p < 0.05)",
+     "funding_or_coi": "One author works for Liquid I.V., the company that makes the drinks tested. Funding statement not seen."
     }
    ],
    "counter_evidence": "At rest or during exercise the gain often disappears. A mix of electrolytes at sports-drink strength didn't reliably beat water in 19 adults, and after an hour of cycling in the heat, a sodium-potassium drink and coconut water did no better than water.",
@@ -157,7 +169,7 @@
      "year": 2026,
      "journal": "Nutrients",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "Cumulative fluid intake was greater in the W trial than in the CW, EW, and ECW trials.",
      "funding_or_coi": null
     },
@@ -419,7 +431,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Salt taken during exercise made no difference in a 3-hour bike time trial, an Ironman, 4-hour runs or a hot run to exhaustion. A 2026 test of a 1,000 mg sodium drink found no clear change in 15 km time.",
+   "counter_evidence": "Salt taken during exercise made no difference in a 3-hour bike time trial, an Ironman, 4-hour runs or a hot run to exhaustion. In a 2026 test, runners had about 3,000 mg of sodium (three high-sodium packets) before and during a 15 km run, with no clear change in their finish time.",
    "counter_sources": [
     {
      "pmid": "23731903",
@@ -996,7 +1008,7 @@
      "year": 2021,
      "journal": "Circulation",
      "type": "meta-analysis",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "the effect of sodium reduction on level of BP was more pronounced in participants with a higher BP level",
      "funding_or_coi": null
     }
@@ -1559,10 +1571,8 @@
   "Most trials had 6 to 14 people, and the hand counts depend on abstracts for most of them.",
   "The Endurance participant total leaves out Morris 2015, whose abstract doesn't give its size.",
   "Baker 2008 reports in its abstract that drink sodium did not affect performance, but gives no times by drink.",
-  "Both cramp trials used a rehydration drink with 18 g of sugar per liter, so they don't isolate electrolytes. They are counted because that drink is one of the forms on this page. The grade is D either way.",
-  "The blood pressure row rests mostly on diet trials, plus one 4-week trial of sodium capsules. We found no trial of daily packets lasting weeks.",
-  "We found no trial of electrolytes for lifting performance.",
-  "Scite check pending: its daily limit was used up on 2026-12-23. DOIs were checked with OpenAlex instead."
+  "The blood pressure row rests mostly on diet trials, plus one 4-week trial of sodium capsules. We found no trial of daily packets lasting weeks. Read in full on 2026-12-29: in Filippini 2021, 43 of the 85 trials gave sodium supplements after a low-salt diet and 38 changed the diet, so 'Most of the trials changed the salt in people's food' (plain_english and studies_basis) isn't right for those 85 and needs rewording. Grade and numbers aren't affected.",
+  "We found no trial of electrolytes for lifting performance."
  ],
  "search_log": [
   {

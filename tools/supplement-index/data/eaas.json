@@ -1,7 +1,7 @@
 {
  "slug": "eaas",
  "name": "EAAs (Essential Amino Acids)",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "If you lift and already eat enough protein, EAAs probably won't add anything. They beat BCAAs on paper, but protein powder has all nine essential amino acids too, and better proof.",
@@ -1540,7 +1540,7 @@
  ],
  "safety": {
   "upper_limit": "No health agency has set a limit for amino acid supplements. Researchers suggest staying under about 35 g a day of leucine for young adults and 30 g for older adults. A normal EAA serving has only a few grams. Lysine is the one to watch if you take several scoops: the same review found no problems up to 6 g a day but side effects at 7.5 g. In a common blend, 6 g of lysine is about 35 g of EAAs.",
-  "side_effects": "Bitter taste and mild stomach upset are the main complaints. Trials haven't shown serious harm, but most lasted 6 months or less and many didn't report side effects at all. One 6-month study in older adults checked kidney function and saw no change.",
+  "side_effects": "Bitter taste and mild stomach upset are the main complaints. Trials haven't shown serious harm, but most lasted 6 months or less and many didn't report side effects at all. One 6-month study in older adults on just 3 g a day found kidney function stayed steady on average. One person who already had kidney disease was taken off it as a precaution.",
   "interactions": "Levodopa (Parkinson's): several EAAs compete with it for a way into the brain. In a small 1984 study, a single dose of about 7 g for a 70 kg person of leucine, isoleucine or phenylalanine cancelled out its effect. Antidepressants that raise serotonin: high-dose tryptophan can rarely cause a dangerous serotonin overload with them. EAA blends usually contain only a tiny amount, but tell your doctor.",
   "talk_to_clinician_first": "Check first if you take levodopa or an antidepressant, or have kidney or liver disease. If you have PKU or maple syrup urine disease, don't take EAAs unless your care team says so, because your body can't break some of them down. We found no good safety research in pregnancy. If you compete in a tested sport, pick a product checked by an outside lab, since supplements can be contaminated.",
   "sources": [
@@ -1579,6 +1579,18 @@
     "read": "full_text",
     "finding_quote": "Where adverse events were reported, they were predominantly gastrointestinal or related to palatability.",
     "funding_or_coi": "Some of the authors work for Ajinomoto, which sells amino acids."
+   },
+   {
+    "pmid": "42038818",
+    "doi": "10.1093/jbmrpl/ziag052",
+    "title": "Effect of leucine-enriched essential amino acid supplementation combined with different exercise regimen on appendicular skeletal muscle mass and muscle performance in older adults: an open label randomized controlled trial.",
+    "first_author": "Thavonlun C",
+    "year": 2026,
+    "journal": "JBMR plus",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "Although this participant’s CKD stage remained unchanged, the estimated glomerular filtration rate decreased from 49 mL/min/1.73 m^2^ at baseline to 45 mL/min/1.73 m^2^ at month 3. The participant was withdrawn for safety.",
+    "funding_or_coi": null
    },
    {
     "pmid": "37800468",
@@ -1785,15 +1797,13 @@
  "unsure": [
   "No meta-analysis pools EAA-only trials for any row, so every count is by hand. A 2026 sarcopenia meta-analysis (PMID 41540398) mixes EAAs, BCAAs, leucine and HMB. Its EAA-only grip result was unclear (SMD 0.46, 95% CI -0.51 to 1.44).",
   "Muscle Mass depends on who counts. At-home adults only: 12 of 16 null, D. Plus the rehab-hospital trial: 12 of 17, still D. Plus all 8 patient trials we found: 15 of 24, which would be mixed, C. We didn't run a full search for patient trials.",
-  "Muscle Mass: Jeong 2026 calls EAAs plus lifting superior and its overall test was positive (p=0.003), but its group-by-group test wasn't, so we coded it none. Coding it split gives 11 of 16, still D. Tokuda 2023 recruited partly from a care center. Leaving it out gives 11 of 15, still D.",
+  "Muscle Mass: Tokuda 2023 recruited partly from a care center. Leaving it out gives 11 of 15, still D.",
   "Muscle Mass: Solerte 2008's daily dose isn't clear from its summary (8 g once a day or twice), so we don't give one.",
   "Muscle Soreness and Muscle Damage sit right at the two-thirds line for 'none' (5 of 7 and 4 of 6 null). If the cycling drink trial (Skillen 2008) turns out to be a full EAA mix, Muscle Damage becomes mixed, grade C.",
   "Nosaka 2006 and Sugita 2003 used 9 essential plus 3 non-essential amino acids. Negro 2018 added cysteine and tyrosine, and Jeong 2026 added arginine. We counted them because EAAs were the main ingredient.",
   "Hirashima 2025, Vieillevoye 2019 and Szych 2024 aren't in PubMed. We read long passages of the full papers, not every page. Hirashima's product was 84% BCAAs, so it's a borderline EAA product.",
   "Nosaka 2006 doesn't give its number of participants in the abstract, so participants for soreness and damage are approximate.",
-  "The 6-month kidney check is reported second-hand in a 2026 review. We didn't open that trial.",
   "Left out: a 105-person trial of seven of the nine EAAs that found one attention test improved at 6 g a day (PMID 33324669, run by the company that makes it). It isn't a full EAA blend.",
-  "Scite check pending: the daily limit was used up on 2026-12-23. All 47 DOIs matched the right paper in OpenAlex, with none flagged as retracted.",
   "The 2026 review of leucine-enriched EAAs (PMID 42797007) was written mostly by Ajinomoto staff. Ajinomoto sells amino acids and supplied or helped run several of the trials counted here.",
   "Bed-rest study (Paddon-Jones 2004) gave EAAs with 30 g of sugar, so EAAs alone may not explain it."
  ],

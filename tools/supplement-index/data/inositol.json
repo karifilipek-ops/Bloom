@@ -1,7 +1,7 @@
 {
  "slug": "inositol",
  "name": "Inositol",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "Worth asking about if you have PCOS: it may help with periods and insulin, though the trials are small. For mood, sleep and weight, there's little to back it. If you're pregnant or trying, see your doctor before you take it.",
@@ -516,7 +516,7 @@
      "year": 2023,
      "journal": "Frontiers in nutrition",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "the reduction in weight (p = 0.049) and systolic blood pressure (p = 0.006) in the MI group was significantly greater than in the placebo group",
      "funding_or_coi": null
     }
@@ -822,6 +822,30 @@
      "read": "abstract",
      "finding_quote": "there were no significant differences in gestational diabetes mellitus (24.8% vs. 22.6%, adjusted risk ratio [aRR] 1.22 [0.92-1.62])",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "40920409",
+     "doi": "10.1001/jama.2025.14399",
+     "title": "Myo-inositol to Prevent Pregnancy Complications: Valuable Evidence Amid Complex Etiologies.",
+     "first_author": "Hauspurg A",
+     "year": 2025,
+     "journal": "JAMA",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "The authors found no significant difference in the primary outcome of gestational diabetes, preeclampsia, or preterm birth",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41107518",
+     "doi": "10.1007/s00404-025-08208-y",
+     "title": "Author Correction: Effect of dietary myo-inositol supplementation on the insulin resistance and the prevention of gestational diabetes mellitus: an open-label, randomized controlled trial.",
+     "first_author": "Asimakopoulos G",
+     "year": 2025,
+     "journal": "Archives of gynecology and obstetrics",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "the value ‘higher’ should have read ‘lower’",
+     "funding_or_coi": null
     }
    ],
    "counter_evidence": "A 2026 commentary on the newest review says it still isn't clear who should take it, how much, or when to start. A 2023 review that favored inositol has been retracted, so we left it out.",
@@ -1046,7 +1070,7 @@
      "year": 2023,
      "journal": "Frontiers in nutrition",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "the reduction in weight (p = 0.049) and systolic blood pressure (p = 0.006) in the MI group was significantly greater than in the placebo group",
      "funding_or_coi": null
     }
@@ -2148,17 +2172,12 @@
   "The 2026 Cochrane review's trial list for pregnancy during IVF couldn't be opened, so its pregnancy odds ratio isn't quoted on the page.",
   "The Fertility count is a floor. Yazdanpanah 2025 has no pregnancy result of its own in its summary, so it's only in the pooled IVF figure from Garzon 2026. Abd El-Aziz 2026 says inositol had the highest pregnancy rates of its groups but gives no comparison figure, so it isn't counted. Several entries were read only as summaries or through a review.",
   "Trials that added inositol to metformin and reported periods turned up in the fertility search, not in a search of their own, so they're described in PCOS Symptoms but not counted.",
-  "Pourghasem 2019 is counted as split: its summary says ovary function wasn't clearly different, while Greff 2023 reports more regular cycles for a plain myo-inositol trial of 85 people that can only be this one, going by its study table. The full paper couldn't be opened.",
   "Garzon 2026 shows its trial results mainly in figures, so the exact trials behind its testosterone, glucose and BMI pools weren't checked one by one.",
   "Khan 2022 was opened as a summary only. It calls itself a prospective cohort study but says the girls were assigned at random. One review treats it as a cohort study, the other as a randomized trial. Its period result comes from the review.",
-  "Fitz 2024 has a published correction (39208274). It fixes a reference, not a result.",
-  "The Dutch trial (van der Wel 2025) was read as a summary. Its result for gestational diabetes alone isn't in the summary, so we count its combined result. Get that figure from the full paper before launch.",
+  "The Dutch trial (van der Wel 2025) was read as a summary. Its result for gestational diabetes alone isn't in the summary, so we count its combined result. Get that figure from the full paper before launch. The JAMA editorial on it (40920409), read in full, repeats only the combined result and says other pregnancy and newborn results didn't clearly differ. The free copy at Maastricht University is blocked from here. The grade stays C whatever the figure is.",
   "The 1996 mania case report was opened only as a PubMed record, with no summary. All we know is its title and that it was a case letter about a man.",
   "The number of people in the newest gestational diabetes review (4,765) is much larger than our own trial total, so it may include trials of mixes.",
-  "Asimakopoulos 2024 printed its two rates the wrong way round in the summary. A published correction exists, and we counted it as a benefit.",
-  "Whether high-dose D-chiro-inositol harms eggs is argued both ways. We left the claim off the page.",
-  "Scite check pending: its daily limit was used up. All cited papers were checked in OpenAlex on 2026-12-23 instead. All matched and none was marked retracted.",
-  "PubMed lists the 2011 severe PMS trial under Gianfranco C. OpenAlex shows the author is Gianfranco Carlomagno, so we used that.",
+  "Whether high-dose D-chiro-inositol harms eggs is argued both ways. We left the claim off the page. One of the trials behind the worry (Isabella 2012, 22587479) carries two journal notices of concern.",
   "We didn't find any lab testing of what's inside inositol products."
  ],
  "search_log": [
@@ -2241,6 +2260,11 @@
    "tool": "Consensus search",
    "query": "2 searches on inositol trials",
    "results": "Nothing extra that changed a grade"
+  },
+  {
+   "tool": "PubMed",
+   "query": "pre-launch second reading: retracted or warned inositol papers; inositol trials and reviews since August 2026",
+   "results": "No cited paper is retracted or under a notice of concern. Garzon 2026, Greff 2023, Delavar 2025, Fitz 2024 and Arefhosseini 2023 re-opened in full. A 2026 fertility treatment review (42868762) found steadier periods and no clear change in pregnancies, which fits the grades"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "slug": "turkesterone",
  "name": "Turkesterone",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "Skip it. Turkesterone is a plant compound sold as a natural steroid, but the few small human trials found no extra muscle. In the lab tests we found, most products held far less than the label promised.",
@@ -427,7 +427,7 @@
   }
  ],
  "dosing": {
-  "typical": "No dose has been shown to work. Makers suggest around 1,000 mg of extract a day. The main trial used 500 mg a day and found no benefit. A single 2,000 mg dose has been tested too, with no measurable effect.",
+  "typical": "No dose has been shown to work. Makers suggest around 1,000 mg of extract a day. The main trial used 500 mg a day and found no benefit. A single 2,000 mg dose has been tested too, with no clear effect.",
   "timing": "We found no trial comparing times of day, or before and after a workout. The longest trial ran 8 weeks, so nobody knows what months of daily use does. We found no trial of cycling on and off.",
   "with_food": "We found no trial that compared taking it with food and on an empty stomach.",
   "sources": [
@@ -825,13 +825,11 @@
  ],
  "unsure": [
   "Endurance is left out on purpose: we found no turkesterone trial that measured it, so the row would only repeat that.",
-  "Scite check pending: its limit was used up. All cited DOIs matched in OpenAlex and none were flagged as retracted.",
   "Domingues 2026 (Revista Brasileira de Nutrição Esportiva) has no DOI or PMID and the site was blocked, so we read only the abstract. It doesn't state the dose, whether groups were randomized, or whether fat, strength or testosterone were measured. It is counted in Muscle Mass and Liver Injury.",
   "Antonio 2024 was read as an abstract only. Its grip result comes from a 2025 Nova Southeastern University symposium abstract with no DOI. Sex drive, mood and sleep come from matching student abstracts (sex drive and mood: Jimenez Gonzalez, 30 people, arousal p = 0.064, orgasm p = 0.94, masturbation p = 0.69). They have no DOI, so Libido is a line inside Testosterone, not its own row.",
   "Two of the three muscle trials come from the same Nova Southeastern University group.",
   "Crisanti 2025 doesn't say how much turkesterone its product held, and didn't test it. The product name is Turk Builder; its current label lists ecdysterone too, so this may be a blend.",
   "None of the turkesterone trial papers we could read in full reports testing its product. With labels this unreliable, some people in the trials may have taken very little turkesterone. That weakens the null results.",
-  "The product count (12) is our own sum: Cohen 2023 (8 products, one sample each) plus Todorova 2026 (4). Six of Cohen's eight labels and all four of Todorova's stated an amount, counting '500 mg extract, 10% turkesterone' as 50 mg. Measured share of the promised amount: Cohen 0, 0, 0, 0.02, 0.1 and 0.2%; Todorova 1, 12, 67 and 110%. Brand names aren't given, so an overlap between the two studies can't be ruled out. Todorova 2023 (10.3390/pr11061786) tested 3 products that look like the same samples, so it isn't added.",
   "The World Anti-Doping Agency site was blocked. Search summaries say ecdysterone is still on the 2026 and 2027 watch lists. Check the 2027 list before launch.",
   "The liver case (Tan 2025) is a meeting abstract. It calls about 160 mg 'far exceeding' studied doses, which only makes sense if it means pure turkesterone rather than extract.",
   "A 2023 Reactions Weekly note lists cramps, nausea and diarrhea after turkesterone (10.1007/s40278-023-32255-y). We saw only the title, so the page mentions it in one line without a source link. It cites a 2022 toxicology congress.",

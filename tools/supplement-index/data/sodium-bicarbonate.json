@@ -1,10 +1,10 @@
 {
  "slug": "sodium-bicarbonate",
  "name": "Sodium Bicarbonate",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
- "one_liner": "Worth a try if you race or train all-out for about 1 to 10 minutes: plain baking soda can make you slightly faster, but upset stomachs are common and it won't make you stronger.",
+ "one_liner": "Worth a try if you race or train all-out for about 1 to 10 minutes: plain baking soda may make you slightly faster, but upset stomachs are common and it won't make you stronger.",
  "rows": [
   {
    "id": "endurance",
@@ -16,15 +16,19 @@
    "studies": 18,
    "studies_basis": "Lopes-Silva 2023 meta-analysis: 18 placebo-controlled studies of bicarbonate alone in cycling time trials (201 people for finish time). We use this one because it only counts finishing faster and its studies agree closely. An older review of 25 studies across several sports (Christensen 2017) gives a bigger number, but leaving out one study of 5 rowers cuts it in half, so it's a cross-check only. Running (11 trials), swimming and rowing are covered inside the row.",
    "participants": 201,
-   "consistency": "moderate",
+   "consistency": "low",
    "quality": "some_concerns",
-   "grade": "B",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "People finish timed races and rides a little faster, not just last longer at a set pace, and the cycling studies agree with each other. It isn't an A because the gain is small, sitting close to the line where it would be too small to matter, and running, swimming and rowing are less clear.",
+   "grade_reason": "People do finish timed races and rides a little faster, not just last longer at a set pace. But the gain is small and the reviews don't line up: cycling lands just over the line where it matters, and running lands just under it after corrections. In the cycling review, taking it at the same set time for everyone didn't clearly help.",
    "safety_label": null,
    "effect_number": "Cycling time trials: finish time SMD 0.22 (95% CI 0.02 to 0.43), which is small. Running: 0.32 (0.13 to 0.50), dropping to 0.18 (-0.01 to 0.36) after corrections. All hard efforts of 45 seconds to 8 minutes: 0.40 (0.27 to 0.54), but only 0.19 without one 1991 study of 5 rowers. All buffers and all exercise together: 0.17 (0.12 to 0.21).",
    "real_life": "In small studies of trained cyclists, 4 km rides came out about 4 to 10 seconds faster. When studies give a percentage, it's usually about 1% to 2%.",
    "groups": [
+    {
+     "group": "When you take it",
+     "finding": "In the cycling review, taking it at each rider's own best time, found with blood tests, made rides a little faster (SMD 0.34, 95% CI 0.07 to 0.61). The same set time for everyone didn't clearly help. A set time can still work: 21 women who took it 90 minutes before ran 10 km about 1% faster."
+    },
     {
      "group": "Runners",
      "finding": "11 trials (126 people) added up to little or no gain after corrections. The 8 trials in men only did find a small one (SMD 0.40). A newer trial in 21 women found a 10 km run about 32 seconds faster, or 1%."
@@ -52,7 +56,7 @@
    ],
    "dose": "0.2 to 0.3 g per kg of body weight",
    "duration": "One dose",
-   "plain_english": "This is what baking soda does best. In all-out efforts that last a few minutes, it can make you a little faster, usually by about 1% to 2%. It helps your blood soak up the acid that builds up when you push hard. The proof is best for cycling and shakier for running, swimming and rowing, and an upset stomach can cancel out the gain.",
+   "plain_english": "This is what baking soda does best. In all-out efforts that last a few minutes, it may make you a little faster, by about 1% to 2%, but it doesn't always work. It helps your blood soak up the acid that builds up when you push hard. The proof is best for cycling and shakier for running, swimming and rowing, and an upset stomach can cancel out the gain.",
    "sources": [
     {
      "pmid": "35633035",
@@ -211,7 +215,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2025 review of running found the benefit negligible after corrections, a 2025 review of 200 m swims found no effect, and a 2021 review found longer time to exhaustion but no clear gain in 5 time-trial studies. The 2017 review's own authors warn that leaving out one test of 5 rowers cuts their result in half and makes it unclear. Elite rowers also saw no gain.",
+   "counter_evidence": "A 2025 review of running found the benefit negligible after corrections, a 2025 review of 200 m swims found no effect, and a 2021 review found longer time to exhaustion but no clear gain in 5 time-trial studies. The 2017 review's own authors warn that leaving out one test of 5 rowers cuts their result in half and makes it unclear. Elite rowers also saw no gain. In the cycling review itself, taking it at the same set time for everyone didn't clearly help.",
    "counter_sources": [
     {
      "pmid": "28536531",
@@ -394,7 +398,7 @@
      "year": 2025,
      "journal": "Sports (Basel)",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "did not provide acute ergogenic effects on CP or KE strength endurance",
      "funding_or_coi": null
     },
@@ -991,7 +995,7 @@
      "year": 2025,
      "journal": "Sports (Basel)",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "No significant differences were found under any condition for RPE, EMG, and KE repetitions.",
      "funding_or_coi": null
     }
@@ -1284,6 +1288,10 @@
    "real_life": "One dose for a 154 lb person has about 5.75 g of sodium. That's more than double the 2.4 g the UK advises for a whole day.",
    "groups": [
     {
+     "group": "Heart rate",
+     "finding": "In the trial of 11 people, hearts beat about 10 times a minute faster after the dose, at rest and on the bike. Three other small trials of hard exercise found no difference, so it isn't settled."
+    },
+    {
      "group": "Smaller amounts every day",
      "finding": "Healthy adults who drank bicarbonate-rich mineral water for 1 to 7 weeks saw no rise in blood pressure (4 trials). That's far less than a sports dose: at most about 1.8 g of sodium a day in the trials that said."
     },
@@ -1308,7 +1316,7 @@
      "year": 2013,
      "journal": "Nutr Res",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "although a single, ergogenic dose of sodium bicarbonate does not appear to have acute, clinically important effects on resting or exercise BP, it does cause substantial gastrointestinal distress",
      "funding_or_coi": null
     },
@@ -1320,7 +1328,7 @@
      "year": 2025,
      "journal": "Sports (Basel)",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "Diastolic blood pressure was significantly (p = 0.03) greater with caffeine (79.2 mmHg; 95%CI: 74.6-83.7) than with sodium bicarbonate (72.7 mmHg; 95%CI: 67.5-77.9) and control (74.5 mmHg; 95%CI: 71.7-77.3).",
      "funding_or_coi": null
     },
@@ -1419,6 +1427,42 @@
      "read": "abstract",
      "finding_quote": "sodium bicarbonate supplementation does not adversely affect systolic BP in CKD",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "25750597",
+     "doi": "10.1186/s12970-015-0075-x",
+     "title": "Ergogenic effects of caffeine and sodium bicarbonate supplementation on intermittent exercise performance preceded by intense arm cranking exercise",
+     "first_author": "Marriott",
+     "year": 2015,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no difference in heart rate was observed between trials",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36051902",
+     "doi": "10.3389/fnut.2022.931671",
+     "title": "Effects of serial and acute enteric-coated sodium bicarbonate supplementation on anaerobic performance, physiological profile, and metabolomics in healthy young men",
+     "first_author": "Zhou",
+     "year": 2022,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no significant difference in HR and RPE among the three groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36311224",
+     "doi": "10.3389/fphys.2022.996381",
+     "title": "Acute enteric-coated sodium bicarbonate has negligible effect on anaerobic performance but affects metabolomics and attenuates the gastrointestinal response",
+     "first_author": "Zhou",
+     "year": 2022,
+     "journal": "Front Physiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no significant differences in physiological responses, such as BLA (F2.0, 33.0 = 0.191, p = 0.827, η2 = 0.011) and heart rate (F2, 33 = 0.418, p = 0.662, η2 = 0.025), between the three conditions.",
+     "funding_or_coi": null
     }
    ],
    "counter_evidence": "A 2024 review of kidney patients found slightly higher blood pressure with long-term bicarbonate, and large reviews show that eating less salt lowers blood pressure.",
@@ -1465,7 +1509,7 @@
  "dosing": {
   "typical": "0.2 to 0.3 g per kg of body weight, once, before the event. For a 154 lb (70 kg) person that's 14 to 21 g, or very roughly 3 to 4 teaspoons of baking soda. Use a kitchen scale, because the dose matters. Going above 0.3 g/kg at once doesn't work better and upsets more stomachs.",
   "timing": "60 to 180 minutes before you start. It works the same day, so you don't have to load it. In one study, stomach trouble was worst 90 minutes after a dose mixed in water, so taking it closer to 3 hours before may suit you better. Try it in training first, never for the first time on race day.",
-  "with_food": "Yes. Take it with a high-carb meal. In a test of 8 ways to take it, having it with food caused the least stomach trouble.",
+  "with_food": "Yes. Take it with a normal-size, high-carb meal, never on top of a huge one, because it makes gas in your stomach. In a test of 8 ways to take it, having it with food caused the least stomach trouble.",
   "sources": [
    {
     "pmid": "34503527",
@@ -1513,6 +1557,18 @@
     "type": "other",
     "read": "abstract",
     "finding_quote": "one teaspoon of baking soda provides approximately 59 m-equivalents (mEq) of bicarbonate",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "11096261",
+    "doi": "10.1159/000021363",
+    "title": "[Incidence of stomach ruptures after ingestion of sodium bicarbonate-containing or carbonated beverages]",
+    "first_author": "Gammelin",
+    "year": 2000,
+    "journal": "Forsch Komplementarmed Klass Naturheilkd",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "in rare cases bicarbonate preparations can cause rupture of the previously overdistended stomach",
     "funding_or_coi": null
    }
   ]
@@ -1724,8 +1780,8 @@
   }
  ],
  "safety": {
-  "upper_limit": "We didn't find an official limit for sports use. Sports scientists suggest 0.3 g per kg at once, because more adds side effects without adding speed. For a 154 lb person, that one dose already has about 5.75 g of sodium, more than double the 2.4 g the UK advises for a whole day. Taking sports doses often hasn't been studied well.",
-  "side_effects": "Stomach trouble is the big one: bloating, cramps, nausea, vomiting and diarrhea. Across running trials, about 30% of people had symptoms against 3% on placebo, and about 9% dropped out because of it. In one lab study, 10 of 11 people got diarrhea. Huge amounts can kill: they have ruptured stomachs and badly thrown off blood salts. Get emergency help for severe belly pain, constant vomiting, confusion or sudden weakness.",
+  "upper_limit": "We didn't find an official limit for sports use. Sports scientists suggest 0.3 g per kg at once, because more adds side effects without adding speed. For a 154 lb person, that one dose already has about 5.75 g of sodium, more than double the 2.4 g the UK advises for a whole day. For comparison, the recommended dose for indigestion is about half a teaspoon, so a sports dose is roughly 6 to 8 times that. Taking sports doses often hasn't been studied well.",
+  "side_effects": "Stomach trouble is the big one: bloating, cramps, nausea, vomiting and diarrhea. Across running trials, about 30% of people had symptoms against 3% on placebo, and about 9% dropped out because of it. In one lab study, 10 of 11 people got diarrhea. Huge amounts can kill, by bursting the stomach or badly throwing off blood salts. In rare cases a stomach has also burst when people took it for indigestion after a very big meal, because it makes gas. So never take it on an overfull stomach. Get emergency help for severe belly pain, constant vomiting, confusion or sudden weakness.",
   "interactions": "It makes your urine less acidic, which changes how fast some medicines leave your body. In a study of 6 healthy people, an older diabetes pill (chlorpropamide) cleared about four times faster. In rats, the decongestant pseudoephedrine stayed in the body longer. Ask a pharmacist if you take any daily medicine. Go easy on salty electrolyte drinks the same day, since they add even more sodium.",
   "talk_to_clinician_first": "Anyone with high blood pressure, heart, kidney or liver disease, or on a low-salt diet or daily medicine. Also anyone pregnant: one woman who ate large amounts of baking soda late in pregnancy developed a weakened heart and severe muscle breakdown.",
   "sources": [
@@ -1749,7 +1805,7 @@
     "year": 2013,
     "journal": "Nutr Res",
     "type": "RCT",
-    "read": "abstract",
+    "read": "full_text",
     "finding_quote": "10 of the 11 subjects (91%) experienced diarrhea, 64% experience bloating and thirst, and 45% experienced nausea after bicarbonate loading",
     "funding_or_coi": null
    },
@@ -1835,6 +1891,30 @@
     "type": "other",
     "read": "abstract",
     "finding_quote": "After delivery, it was discovered that the patient had a long history of consumption of large quantities of baking soda.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "36348449",
+    "doi": "10.1186/s40337-022-00677-9",
+    "title": "Binge-eating and sodium bicarbonate: a potent combination for gastric rupture in adults-two case reports and a review of literature",
+    "first_author": "Han",
+    "year": 2022,
+    "journal": "J Eat Disord",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Amongst the 36 cases, sodium bicarbonate ingestion was associated with 10 cases.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "6090255",
+    "doi": null,
+    "title": "Gas production after reaction of sodium bicarbonate and hydrochloric acid",
+    "first_author": "Fordtran",
+    "year": 1984,
+    "journal": "Gastroenterology",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "ingestion of the recommended dose of sodium bicarbonate (one-half teaspoon) would result in only small amounts of sudden gas release",
     "funding_or_coi": null
    }
   ]
@@ -2022,10 +2102,9 @@
   }
  ],
  "unsure": [
-  "Scite check pending: the daily limit was reached on 2026-12-23, so every cited DOI was checked against OpenAlex instead. All matched and none was marked retracted.",
   "Fatigue is graded D (No effect): 32 of 45 trials found no difference or felt harder, just over the two thirds the rule asks for. 13 found exercise felt at least partly easier. A 2026 review that pooled perceived fatigue (Eidiyan-Kakhki) has no summary we could open.",
   "Muscle Endurance moved from B to C on 2026-12-23. The 2020 pooled gain (0.37) is clear, but nobody has pooled the 8 newer trials, and most found nothing. Two of the five null trials used a single set or short holds, where a benefit is less likely. Hatami 2025 also tested reps, but its abstract doesn't say what bicarbonate did to them, so it isn't counted.",
-  "Endurance B is a close call on size: cycling finish time is 0.22 and our cut-off for too small to matter is 0.2. In percent, gains run about 1% to 2% against a 1% cut-off. The cycling review was read as an abstract only.",
+  "Endurance moved from B to C on 2026-12-29: cycling finish time pools at 0.22 and running at 0.18 after corrections, on either side of our 0.2 cut-off. The case for B: gains in percent run about 1% to 2% against a 1% cut-off. The cycling review was read as an abstract only, and its number for set-time dosing isn't in it.",
   "Sprint Performance: 2026 reviews disagree. Two soccer trials named in a review could not be found in PubMed. Owen 2019, found in OpenAlex and now counted, may be one of them.",
   "One counted fatigue trial (Specht 2026) reported its effort ratings in a conference abstract, not the main paper's abstract.",
   "These counted trials have no PubMed ID and were read as abstracts in OpenAlex. Sprints: Owen 2019, Barata 2025, Takarabe 2026. Fatigue: Michalica 2026, Fontanella 2020, Toledo 2020, Oliveira 2026, Uçar 2026, Carelli 2026.",
@@ -2033,7 +2112,8 @@
   "Fatigue: Swank 2002 was dropped because it looks like the same experiment as Swank 1989 (6 women, same rides and doses), reporting the recovery ratings. Krustrup 2015 found lower effort ratings partway through a run, but had no placebo, so it isn't counted.",
   "Blood Pressure could be argued as Caution because of the sodium load. It's Unclear because no trial has tested repeated sports doses, and the mineral water trials with smaller doses found no rise.",
   "Martin 2025 (citrate against bicarbonate) has a published correction (PMID 41130448) that we could not read in full.",
-  "No human study was found on bicarbonate with stimulant medicines or lithium. The pseudoephedrine point comes from rats."
+  "No human study was found on bicarbonate with stimulant medicines or lithium. The pseudoephedrine point comes from rats.",
+  "US antacid labels for baking soda may set a daily maximum and warn about a very full stomach. We couldn't confirm it, because every official site that prints them was blocked on 2026-12-29. So the page gives only the half-teaspoon dose from a 1984 study."
  ],
  "search_log": [
   {

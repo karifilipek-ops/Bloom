@@ -1,0 +1,448 @@
+{
+ "slug": "sodium-bicarbonate",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "34120108",
+   "who": "Review of soccer supplements (Ann Nutr Metab, 2021), retracted 2024",
+   "in": "none of ours",
+   "effect_on_us": "None. A narrative review, not a trial, and we don't cite it. Neither source shows a retracted human trial of oral bicarbonate for sport."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "35633035",
+   "doi": "10.1080/17461391.2022.2071171",
+   "how": "abstract",
+   "for": "Endurance B",
+   "confirms": false,
+   "note": "0.22 (0.02 to 0.43), 18 studies, 201 people all match. But the fixed-time protocol didn't help, and our page leaves that out. Full text not available to us."
+  },
+  {
+   "pmid": "41416636",
+   "doi": "10.1080/15502783.2025.2538606",
+   "how": "full_text",
+   "for": "Endurance B, stomach trouble",
+   "confirms": true,
+   "note": "11 trials, 126 people; 0.32, then 0.18 after corrections; authors' certainty moderate. Symptoms came from 6 of the 11 trials."
+  },
+  {
+   "pmid": "34503527",
+   "doi": "10.1186/s12970-021-00458-w",
+   "how": "full_text",
+   "for": "Dose, timing",
+   "confirms": true,
+   "note": "Dose and timing sections searched, not read end to end. 0.3 g per kg, nothing gained above it for one dose. Lists rowers who gained only with individual timing."
+  },
+  {
+   "pmid": "42696273",
+   "doi": "10.1080/15502783.2026.2724103",
+   "how": "full_text",
+   "for": "Timing",
+   "confirms": true,
+   "note": "Searched, not read end to end. Says standard timing may be enough, which cuts against c1."
+  },
+  {
+   "pmid": "23746564",
+   "doi": "10.1016/j.nutres.2013.04.009",
+   "how": "full_text",
+   "for": "Blood Pressure Unclear",
+   "confirms": true,
+   "note": "Numbers match; heart rate rise left off our page."
+  },
+  {
+   "pmid": "36348449",
+   "doi": "10.1186/s40337-022-00677-9",
+   "how": "full_text",
+   "for": "Stomach rupture warning",
+   "confirms": false,
+   "note": "10 rupture cases with bicarbonate, all after big meals; amounts mostly not given."
+  },
+  {
+   "pmid": "6090255",
+   "doi": null,
+   "how": "abstract",
+   "for": "Stomach rupture warning",
+   "confirms": false,
+   "note": "Half a teaspoon is safe on gas; larger amounts on a full stomach are the worry."
+  },
+  {
+   "pmid": "11096261",
+   "doi": "10.1159/000021363",
+   "how": "abstract",
+   "for": "Stomach rupture warning",
+   "confirms": false,
+   "note": "Rare, in an already overstretched stomach."
+  },
+  {
+   "pmid": "41650758",
+   "doi": "10.1016/j.ajem.2026.01.014",
+   "how": "abstract",
+   "for": "Poisoning cases",
+   "confirms": true,
+   "note": "78 cases, 60 g a day then 480 g: match."
+  },
+  {
+   "pmid": "42884622",
+   "doi": "10.3390/nu18193171",
+   "how": "full_text",
+   "for": "Caffeine stack myth",
+   "confirms": true,
+   "note": "Searched for the race-time results. No clear gain over either alone."
+  },
+  {
+   "pmid": "42783782",
+   "doi": "10.3390/metabo16090658",
+   "how": "abstract",
+   "for": "Newer evidence",
+   "confirms": true,
+   "note": "2026, 13 studies: bicarbonate alone 0.21 on all exercise tests. Same size as ours."
+  },
+  {
+   "pmid": "40619880",
+   "doi": "10.1080/15502783.2025.2524033",
+   "how": "abstract",
+   "for": "Newer evidence",
+   "confirms": true,
+   "note": "2025: bicarbonate against placebo 0.31 (-0.18 to 0.80), not clear, only about 5 small studies."
+  },
+  {
+   "pmid": "41483411",
+   "doi": "10.1007/s00421-025-06069-6",
+   "how": "abstract",
+   "for": "Newer evidence",
+   "confirms": true,
+   "note": "2026: 14 cyclists, 40 km 1.2% faster in thin air. One author works for Maurten."
+  },
+  {
+   "pmid": "42926128",
+   "doi": "10.1123/ijsnem.2026-0041",
+   "how": "abstract",
+   "for": "Endurance, women runners",
+   "confirms": true,
+   "note": "21 women, 10 km about 32 seconds faster at a fixed 90 minutes. Counts against c1."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/endurance/consistency (grade B to C)",
+   "now": "moderate",
+   "should_be": "low",
+   "kind": "grade",
+   "evidence": [
+    {
+     "pmid": "35633035",
+     "doi": "10.1080/17461391.2022.2071171",
+     "quote": "The standardized protocol did not improve the cycling time-trial performance parameters."
+    },
+    {
+     "pmid": "35633035",
+     "doi": "10.1080/17461391.2022.2071171",
+     "quote": "performance time (SMD: 0.22; 95% CI: 0.02-0.43; P = 0.03)"
+    },
+    {
+     "pmid": "41416636",
+     "doi": "10.1080/15502783.2025.2538606",
+     "quote": "After adjustment for publication bias, the benefit of SB on running performance became negligible and not statically significant (SMD = 0.18; 95% CI: −0.01, 0.36; p = 0.06; I^2^ = 0%)."
+    },
+    {
+     "pmid": "39841595",
+     "doi": "10.1080/15438627.2025.2456630",
+     "quote": "but no effect on 200 m time (SMD = 0.26, 95% CI -0.58 to 1.10)"
+    }
+   ],
+   "why": "RUBRIC input 4 says consistency is low when one good pool lands over the trivial line (0.2) and another under it, or the gain only clears the line in a subgroup. Both happen here. Cycling is 0.22 but running is 0.18 and unclear once corrected, and in the cycling review the gain came with individually timed doses, not a fixed time before the start. Small plus low gives C. Tart cherry is a C on the same rule. The case for keeping B: 4 newer cycling trials and one in women runners all found gains of about 1% to 2%, over the 1% line, and a 2026 expert review says a fixed time may be enough. If the second reader keeps B, c2 is still needed."
+  },
+  {
+   "id": "c2",
+   "where": "rows/endurance/groups (add one group)",
+   "now": "No mention that timing mattered in the review the grade rests on",
+   "should_be": {
+    "group": "When you take it",
+    "finding": "In the cycling review, taking it at each rider's own best time, found with blood tests, made rides a little faster (SMD 0.34, 95% CI 0.07 to 0.61). Taking it at the same set time for everyone didn't clearly help. Most people can't test this, so your gain may be smaller."
+   },
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "35633035",
+     "doi": "10.1080/17461391.2022.2071171",
+     "quote": "The standardized protocol did not improve the cycling time-trial performance parameters."
+    },
+    {
+     "pmid": "35633035",
+     "doi": "10.1080/17461391.2022.2071171",
+     "quote": "performance time (SMD: 0.34; 95% CI: 0.07-0.61, P = 0.01, I^2^ = 0%)"
+    }
+   ],
+   "why": "A visitor will take it at a set time (we tell them 60 to 180 minutes), which is the way that didn't show a gain in our main source. Our page leaves that out. The abstract gives no number for the fixed-time group, so none is given here."
+  },
+  {
+   "id": "c3",
+   "where": "rows/endurance/grade_reason",
+   "now": "People finish timed races and rides a little faster, not just last longer at a set pace, and the cycling studies agree with each other. It isn't an A because the gain is small, sitting close to the line where it would be too small to matter, and running, swimming and rowing are less clear.",
+   "should_be": "People do finish timed races and rides a little faster, not just last longer at a set pace. It's a C because the gain is small and the reviews don't line up: cycling lands just over the line where it matters, running lands just under it after corrections, and in cycling the gain showed up when doses were timed to each rider with blood tests.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "35633035",
+     "doi": "10.1080/17461391.2022.2071171",
+     "quote": "The standardized protocol did not improve the cycling time-trial performance parameters."
+    },
+    {
+     "pmid": "35633035",
+     "doi": "10.1080/17461391.2022.2071171",
+     "quote": "performance time (SMD: 0.22; 95% CI: 0.02-0.43; P = 0.03)"
+    },
+    {
+     "pmid": "41416636",
+     "doi": "10.1080/15502783.2025.2538606",
+     "quote": "After adjustment for publication bias, the benefit of SB on running performance became negligible and not statically significant (SMD = 0.18; 95% CI: −0.01, 0.36; p = 0.06; I^2^ = 0%)."
+    },
+    {
+     "pmid": "39841595",
+     "doi": "10.1080/15438627.2025.2456630",
+     "quote": "but no effect on 200 m time (SMD = 0.26, 95% CI -0.58 to 1.10)"
+    }
+   ],
+   "why": "Only if c1 is confirmed. The old sentence explains why it isn't an A."
+  },
+  {
+   "id": "c4",
+   "where": "safety/side_effects",
+   "now": "Huge amounts can kill: they have ruptured stomachs and badly thrown off blood salts.",
+   "should_be": "In rare cases it has burst a stomach that was already very full, because it makes gas, and some of those people died. So don't take it after a huge meal, and don't down it in one go. Very large amounts can also badly throw off your blood salts.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "6090255",
+     "doi": null,
+     "quote": "it seems likely that such injudicious ingestion of sodium bicarbonate, if taken when the stomach was distended with air, food, and liquid, could be an important factor in spontaneous gastric rupture."
+    },
+    {
+     "pmid": "6090255",
+     "doi": null,
+     "quote": "ingestion of the recommended dose of sodium bicarbonate (one-half teaspoon) would result in only small amounts of sudden gas release"
+    },
+    {
+     "pmid": "36348449",
+     "doi": "10.1186/s40337-022-00677-9",
+     "quote": "Amongst the 36 cases, sodium bicarbonate ingestion was associated with 10 cases."
+    },
+    {
+     "pmid": "11096261",
+     "doi": "10.1159/000021363",
+     "quote": "in rare cases bicarbonate preparations can cause rupture of the previously overdistended stomach."
+    }
+   ],
+   "why": "The page says only 'huge amounts' burst stomachs. The reports are mostly of people taking it for indigestion on a very full stomach, amount often unknown. Stomach size and gas are the risk, and our dosing tells people to take it with a meal. This is the most useful safety fix on the page. ('Down it in one go' rests on the gas-release study; drop that half if the second reader finds it too far.)"
+  },
+  {
+   "id": "c5",
+   "where": "dosing/with_food",
+   "now": "Yes. Take it with a high-carb meal. In a test of 8 ways to take it, having it with food caused the least stomach trouble.",
+   "should_be": "Yes. Take it with a normal-size, high-carb meal, never on top of a huge one, because it makes gas in your stomach. In a test of 8 ways to take it, having it with food caused the least stomach trouble.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "6090255",
+     "doi": null,
+     "quote": "it seems likely that such injudicious ingestion of sodium bicarbonate, if taken when the stomach was distended with air, food, and liquid, could be an important factor in spontaneous gastric rupture."
+    },
+    {
+     "pmid": "11096261",
+     "doi": "10.1159/000021363",
+     "quote": "in rare cases bicarbonate preparations can cause rupture of the previously overdistended stomach."
+    },
+    {
+     "pmid": "21719899",
+     "doi": "10.1123/ijsnem.21.3.189",
+     "quote": "When NaHCO3 was coingested with food, the greatest [HCO₃-] (30.9 mmol/kg) and pH (7.49) and lowest incidence of GI symptoms were observed."
+    }
+   ],
+   "why": "Tells people to eat with it but not that an overfull stomach is the known danger."
+  },
+  {
+   "id": "c6",
+   "where": "safety/upper_limit",
+   "now": "We didn't find an official limit for sports use.",
+   "should_be": "We didn't find an official limit for sports use. For comparison, the usual dose for an upset stomach is about half a teaspoon, so a sports dose is roughly 6 to 8 times that.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "6090255",
+     "doi": null,
+     "quote": "ingestion of the recommended dose of sodium bicarbonate (one-half teaspoon) would result in only small amounts of sudden gas release"
+    }
+   ],
+   "why": "A visitor should know how far a sports dose (3 to 4 teaspoons on our page) is above ordinary use. Baking soda sold as an antacid also has a daily maximum on its US label, but every site that prints it was blocked, so it isn't quoted here (see blocked)."
+  },
+  {
+   "id": "c7",
+   "where": "rows/blood-pressure/effect_number",
+   "now": "One dose of 0.3 g/kg in 11 adults: no change in the top number, bottom number 3.3 mmHg higher (plus or minus 1.1).",
+   "should_be": "One dose of 0.3 g/kg in 11 adults: no change in the top number, bottom number 3.3 mmHg higher (plus or minus 1.1), and heart rate about 10 beats a minute higher (plus or minus 2.4).",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "23746564",
+     "doi": "10.1016/j.nutres.2013.04.009",
+     "quote": "higher heart rate (main treatment effect, +10.1 ± 2.4 beats per minute, P = .002)"
+    }
+   ],
+   "why": "The same trial we quote found a 10-beat rise at rest, in exercise and in recovery. That is the size our house table calls clearly noticeable, and the page doesn't mention it. The grade stays Unclear."
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Scite check pending: the daily limit was reached on 2026-12-23, so every cited D",
+   "verdict": "settled",
+   "note": "Every source was compared with the whole Retraction Watch database on 2026-12-29."
+  },
+  {
+   "line": "Fatigue is graded D (No effect): 32 of 45 trials found no difference or felt har",
+   "verdict": "accept",
+   "note": "31 of 45 found no difference and 1 felt harder. The pooled ratings we could open (combat sports, basketball) agree. The Eidiyan-Kakhki review isn't in PubMed. D is honest."
+  },
+  {
+   "line": "Muscle Endurance moved from B to C on 2026-12-23. The 2020 pooled gain (0.37) is",
+   "verdict": "accept",
+   "note": "C already shows the disagreement. No newer pool of reps to failure turned up. Hatami 2025 re-read: its abstract gives no result for reps with bicarbonate."
+  },
+  {
+   "line": "Endurance B is a close call on size: cycling finish time is 0.22 and our cut-off",
+   "verdict": "matters",
+   "note": "See c1 and c2. Abstract only, but its own highlights say the fixed-time protocol did not improve cycling time trials. The full paper's fixed-time number would settle how firm that is."
+  },
+  {
+   "line": "Sprint Performance: 2026 reviews disagree. Two soccer trials named in a review c",
+   "verdict": "accept",
+   "note": "The count is shown as a floor (34+) and the grade is a C. A missing trial or two can't move it."
+  },
+  {
+   "line": "One counted fatigue trial (Specht 2026) reported its effort ratings in a confere",
+   "verdict": "accept",
+   "note": "One trial of 45. It can't move the D."
+  },
+  {
+   "line": "These counted trials have no PubMed ID and were read as abstracts in OpenAlex. S",
+   "verdict": "accept",
+   "note": "All read as abstracts in OpenAlex and named in the file. None decides a grade."
+  },
+  {
+   "line": "Sprint Performance and Fatigue counts are floors: one PubMed search each plus an",
+   "verdict": "accept",
+   "note": "Counts are labelled as floors and the reasons for leaving trials out are sound."
+  },
+  {
+   "line": "Fatigue: Swank 2002 was dropped because it looks like the same experiment as Swa",
+   "verdict": "accept",
+   "note": "Right calls under the rubric: count an experiment once, and no placebo means no count."
+  },
+  {
+   "line": "Blood Pressure could be argued as Caution because of the sodium load. It's Uncle",
+   "verdict": "accept",
+   "note": "Kahle 2013 now read in full: top number unchanged, bottom number up about 3. Its authors call that likely negligible for one dose in healthy adults aged 22 to 28. Unclear stands. See c7 for heart rate."
+  },
+  {
+   "line": "Martin 2025 (citrate against bicarbonate) has a published correction (PMID 41130",
+   "verdict": "accept",
+   "note": "The correction notice (PMID 41130448) has no abstract. It touches one sentence on the citrate form (12 seconds on a ride, 10 women), not a grade. The current abstract still says -11.6 seconds."
+  },
+  {
+   "line": "No human study was found on bicarbonate with stimulant medicines or lithium. The",
+   "verdict": "accept",
+   "note": "The page already says the point comes from an older diabetes pill and from rats, and sends people on daily medicine to a pharmacist."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://doi.org/10.1080/17461391.2022.2071171",
+   "would_settle": "The number for fixed-time dosing in cycling, which decides how firm the Endurance B to C change is. No free copy; Scite's monthly limit was used up.",
+   "matters": true
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-D/part-331",
+   "would_settle": "The US daily maximum, the lower one for people 60 and over, and the 'overly full stomach' label warning for baking soda as an antacid. Also refused: law.cornell.edu, medlineplus.gov, dailymed.nlm.nih.gov, api.fda.gov.",
+   "matters": true
+  },
+  {
+   "url": "https://doi.org/10.1007/s40279-020-01275-y",
+   "would_settle": "Certainty ratings for Muscle Strength (D) and Muscle Endurance (C). The numbers already match the abstract we quote.",
+   "matters": false
+  }
+ ],
+ "grades": "Endurance B to C (reviews land on both sides of the cut-off, and the cycling gain came with individually timed doses). All others hold; the C and D rows couldn't plausibly move from the full papers.",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Read the running review in full and the cycling abstract. Cycling 0.22 (0.02 to 0.43) sits just over the 0.2 line; the running review's own main result, 0.18 (-0.01 to 0.36), rated moderate certainty, sits under it. RUBRIC input 4 says that split makes consistency low, and small plus low is C. The best case for B is percent: single trials and the pooled swims run about 1% to 2%, over the 1% line. But neither main pool reports percent, and a 2021 pool of time trials and a 2025 swim pool weren't clear either. Same treatment as tart cherry; caffeine stays B because its trials agree and its gain is about 2.2%.",
+   "evidence_pmids": [
+    "35633035",
+    "41416636",
+    "39841595",
+    "33887823"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "partly",
+   "why": "Both quotes are in the abstract. 'Your gain may be smaller' was our guess: the abstract gives no set-time number, and the 2026 expert review (read) says set times may be enough for some forms. Replaced with the trial of 21 women who all took it 90 minutes before and ran about 1% faster.",
+   "evidence_pmids": [
+    "35633035",
+    "42696273",
+    "42926128"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "partly",
+   "why": "Rewritten for the C. The proposed 'the gain showed up when doses were timed' would hide that the overall cycling result was also clear, so it now says the same set time for everyone didn't clearly help. plain_english, one_liner and counter_evidence softened to agree.",
+   "evidence_pmids": [
+    "35633035",
+    "41416636"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "partly",
+   "why": "Case review read in full: 10 rupture cases with bicarbonate after big meals, several fatal, amount often not recorded. Added the overfull-stomach warning. Kept that huge amounts can kill, because the 2026 poisoning review we cite links massive doses to rupture. Dropped 'don't down it in one go': it rests on a lab beaker study, not on people.",
+   "evidence_pmids": [
+    "36348449",
+    "6090255",
+    "11096261"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "Rupture reports are of overfull stomachs, and our advice is to take it with food, so the page should say a normal-size meal.",
+   "evidence_pmids": [
+    "36348449",
+    "11096261",
+    "21719899"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "partly",
+   "why": "Half a teaspoon as the recommended dose is in the 1984 study and repeated in the 2022 case review; 3 to 4 teaspoons is 6 to 8 times that. 'Usual' changed to 'recommended', because the 1984 study found people actually take more.",
+   "evidence_pmids": [
+    "6090255",
+    "36348449"
+   ]
+  },
+  {
+   "id": "c7",
+   "verdict": "partly",
+   "why": "Trial read in full: heart rate +10 (standard error 2.4), at rest, on the bike and in recovery. But three other small placebo-controlled trials found no heart rate difference, so the bare number in the measured line would mislead. Added as a 'Heart rate' group with both sides. Grade stays Unclear.",
+   "evidence_pmids": [
+    "23746564",
+    "25750597",
+    "36311224",
+    "36051902"
+   ]
+  }
+ ]
+}

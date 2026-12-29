@@ -1,0 +1,412 @@
+{
+ "slug": "electrolytes",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "15867557",
+   "who": "Hew 2005 (retracted; blood sodium in Houston marathon runners, not a trial)",
+   "in": "none of ours. We couldn't see whether the Armstrong 2025 review of low blood sodium includes it",
+   "effect_on_us": "None. Our warning about drinking too much rests on several other sources."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "43179389",
+   "doi": "10.1007/s40279-026-02581-7",
+   "how": "abstract",
+   "for": "Hydration",
+   "confirms": true,
+   "note": "32 studies; 2.5% per 10 mmol/L after adjusting for carbs. Closed access"
+  },
+  {
+   "pmid": "28253022",
+   "doi": "10.1123/ijsnem.2016-0196",
+   "how": "abstract",
+   "for": "Hydration",
+   "confirms": true,
+   "note": "8 people, 70% vs 50% kept, urine 577 vs 981 mL"
+  },
+  {
+   "pmid": "8549573",
+   "doi": "10.1007/BF00240410",
+   "how": "abstract",
+   "for": "Hydration, Dosing",
+   "confirms": true,
+   "note": "-689 mL at 2 mmol/L, -2 mL at 52 mmol/L"
+  },
+  {
+   "pmid": "8897383",
+   "doi": "10.1097/00005768-199610000-00009",
+   "how": "abstract",
+   "for": "Hydration, Dosing",
+   "confirms": true,
+   "note": "supports drinking more than was lost, with enough sodium"
+  },
+  {
+   "pmid": "25162651",
+   "doi": "10.1519/JSC.0000000000000657",
+   "how": "abstract",
+   "for": "Hydration",
+   "confirms": true,
+   "note": "sugar-free; 1150 vs 1627 mL urine"
+  },
+  {
+   "pmid": "8001531",
+   "doi": "10.1007/BF01094790",
+   "how": "abstract",
+   "for": "Hydration",
+   "confirms": true,
+   "note": "counted as benefit, correct"
+  },
+  {
+   "pmid": "9612323",
+   "doi": "10.1152/ajprenal.1998.274.5.F868",
+   "how": "abstract",
+   "for": "Hydration",
+   "confirms": true,
+   "note": "counted as benefit, correct"
+  },
+  {
+   "pmid": "18463891",
+   "doi": "10.1007/s00421-008-0748-0",
+   "how": "abstract",
+   "for": "Hydration, Endurance",
+   "confirms": true,
+   "note": "less urine; no gain in time to exhaustion"
+  },
+  {
+   "pmid": "29893590",
+   "doi": "10.1123/ijsnem.2018-0047",
+   "how": "abstract",
+   "for": "Hydration",
+   "confirms": true,
+   "note": "at rest, 27 and 52 mmol/L beat 7 and 15"
+  },
+  {
+   "pmid": "36173481",
+   "doi": "10.1007/s00421-022-05025-y",
+   "how": "full_text",
+   "for": "Hydration",
+   "confirms": true,
+   "note": "plasma volume kept with more sodium; ride time the same"
+  },
+  {
+   "pmid": "41373963",
+   "doi": "10.3390/nu17233672",
+   "how": "abstract",
+   "for": "Hydration",
+   "confirms": true,
+   "note": "509 mL more fluid held"
+  },
+  {
+   "pmid": "42356233",
+   "doi": "10.3390/nu18121846",
+   "how": "full_text",
+   "for": "Hydration",
+   "confirms": true,
+   "note": "fluid recovered 45.4% vs 42.9%, about even as we say"
+  },
+  {
+   "pmid": "33023276",
+   "doi": "10.3390/nu12103030",
+   "how": "full_text",
+   "for": "Hydration, Myths",
+   "confirms": true,
+   "note": "18 adults, 2 g carbs a tablet, double dose no better"
+  },
+  {
+   "pmid": "34578811",
+   "doi": "10.3390/nu13092933",
+   "how": "full_text",
+   "for": "Hydration",
+   "confirms": true,
+   "note": "electrolytes alone 12 to 15% better than water, not statistically clear"
+  },
+  {
+   "pmid": "43030228",
+   "doi": "10.3390/nu18213601",
+   "how": "full_text",
+   "for": "Hydration, drinking to thirst",
+   "confirms": false,
+   "note": "new; clearer result for a sugar-free electrolyte packet than our group line. c2"
+  },
+  {
+   "pmid": "17218894",
+   "doi": "10.1249/01.mss.0000241639.97972.4a",
+   "how": "abstract",
+   "for": "Endurance",
+   "confirms": true,
+   "note": "57.9 vs 46.4 min in 6 of 8 men"
+  },
+  {
+   "pmid": "17463297",
+   "doi": "10.1152/japplphysiol.01203.2006",
+   "how": "abstract",
+   "for": "Endurance",
+   "confirms": true,
+   "note": "98.8 vs 78.7 min, 13 women"
+  },
+  {
+   "pmid": "23253191",
+   "doi": "10.1111/sms.12028",
+   "how": "abstract",
+   "for": "Endurance",
+   "confirms": true,
+   "note": "7.4% more power"
+  },
+  {
+   "pmid": "15776333",
+   "doi": "10.1055/s-2004-820989",
+   "how": "abstract",
+   "for": "Endurance",
+   "confirms": true,
+   "note": "about 7.8% better, not in the heat"
+  },
+  {
+   "pmid": "39591960",
+   "doi": "10.1123/ijsnem.2024-0125",
+   "how": "abstract",
+   "for": "Endurance",
+   "confirms": true,
+   "note": "1.55 min faster. Has an erratum (PMID 39848241) with no abstract, contents not seen"
+  },
+  {
+   "pmid": "25683094",
+   "doi": "10.1111/sms.12427",
+   "how": "abstract",
+   "for": "Endurance",
+   "confirms": true,
+   "note": "half-ironman, faster with salt capsules, p = 0.04"
+  },
+  {
+   "pmid": "42931572",
+   "doi": "10.3390/sports14100435",
+   "how": "full_text",
+   "for": "Endurance, Fatigue, Forms",
+   "confirms": false,
+   "note": "times and effort right, but about 3,000 mg of sodium was drunk, not 1,000. c1"
+  },
+  {
+   "pmid": "30899546",
+   "doi": "10.1136/bmjsem-2018-000478",
+   "how": "full_text",
+   "for": "Muscle Cramps",
+   "confirms": true,
+   "note": "+3.7 and +5.4 Hz vs -4.3 and -5.1 Hz; drink has 18 g/L glucose"
+  },
+  {
+   "pmid": "33722257",
+   "doi": "10.1186/s12970-021-00414-8",
+   "how": "full_text",
+   "for": "Muscle Cramps",
+   "confirms": true,
+   "note": "same direction, larger; same sugar problem"
+  },
+  {
+   "pmid": "31450591",
+   "doi": "10.3390/nu11092002",
+   "how": "full_text",
+   "for": "Cognition, Fatigue",
+   "confirms": true,
+   "note": "mixed by test, drink color mattered; split is fair"
+  },
+  {
+   "pmid": "34503773",
+   "doi": "10.1016/j.jtherbio.2021.103026",
+   "how": "abstract",
+   "for": "Cognition",
+   "confirms": true,
+   "note": "electrolytes alone no better than water"
+  },
+  {
+   "pmid": "33072795",
+   "doi": "10.3389/fnut.2020.549413",
+   "how": "full_text",
+   "for": "Fatigue, Hydration",
+   "confirms": true,
+   "note": "-0.42 at the top dose only. All 12 players took the drinks in the same order, so weaker than its title suggests; D holds with or without it"
+  },
+  {
+   "pmid": "33314019",
+   "doi": "10.1002/14651858.CD004022.pub5",
+   "how": "abstract",
+   "for": "Blood Pressure",
+   "confirms": true,
+   "note": "every number and range matches; high certainty in white adults, low to moderate in others"
+  },
+  {
+   "pmid": "33586450",
+   "doi": "10.1161/CIRCULATIONAHA.120.050371",
+   "how": "full_text",
+   "for": "Blood Pressure",
+   "confirms": true,
+   "note": "85 trials, 43 of them gave sodium supplements; steeper in people with high blood pressure"
+  },
+  {
+   "pmid": "25673113",
+   "doi": "10.1038/jhh.2015.3",
+   "how": "abstract",
+   "for": "Blood Pressure",
+   "confirms": true,
+   "note": "+7.5 points on 3,000 mg a day, 36 people"
+  },
+  {
+   "pmid": "12893712",
+   "doi": "10.1136/bjsm.37.4.300",
+   "how": "abstract",
+   "for": "Myths, Safety",
+   "confirms": true,
+   "note": "6 of 13 women low on the saltier drink"
+  },
+  {
+   "pmid": "25500372",
+   "doi": "10.1136/bmjopen-2014-006671",
+   "how": "abstract",
+   "for": "Headaches",
+   "confirms": true,
+   "note": "odds 0.69 on low salt"
+  },
+  {
+   "pmid": "41280657",
+   "doi": "10.2147/OAJSM.S556848",
+   "how": "full_text",
+   "for": "Safety",
+   "confirms": true,
+   "note": "warning signs match"
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/endurance/counter_evidence",
+   "now": "Salt taken during exercise made no difference in a 3-hour bike time trial, an Ironman, 4-hour runs or a hot run to exhaustion. A 2026 test of a 1,000 mg sodium drink found no clear change in 15 km time.",
+   "should_be": "Salt taken during exercise made no difference in a 3-hour bike time trial, an Ironman, 4-hour runs or a hot run to exhaustion. In a 2026 test, runners had about 3,000 mg of sodium from a popular high-sodium drink before and during a 15 km run, with no clear change in their finish time.",
+   "why": "One serving is 1,000 mg, but the runners had about three. A visitor would think one packet was tested.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "42931572",
+     "doi": "10.3390/sports14100435",
+     "quote": "This corresponded to approximately three total HSES servings and provided 3000 mg sodium, 600 mg potassium, and 180 mg magnesium across the experimental trial."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/hydration/groups/1/finding",
+   "now": "In 15 young adults, electrolyte water meant less urine than plain water, but they also drank less of it. Three hours later both were about even.",
+   "should_be": "Results differ. In 15 young adults, a weak electrolyte water meant less urine than plain water, but they also drank less of it, and three hours later both were about even. In 20 adults, a saltier sugar-free packet did better: after 4 hours they had kept about 47% of it, against 25% of water. That packet also had amino acids and a sweetener that may have helped.",
+   "why": "The line rests on one weak drink (19 mmol/L) and says it ends about even. A newer trial of a real sugar-free packet (46 mmol/L) found a clear gain. Not salt alone, so it must not join the 29 counted trials. The grade stays B.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "43030228",
+     "doi": "10.3390/nu18213601",
+     "quote": "At 4 h, fluid retention following SF-ORS (46.6 ± 23.1%) and SS-ORS (39.7 ± 24.0%) was higher than water (24.8 ± 29.3%, all p < 0.05)"
+    },
+    {
+     "pmid": "43030228",
+     "doi": "10.3390/nu18213601",
+     "quote": "because this study used commercially available products, we cannot isolate the independent contributions of allulose, specific amino acids, or their interaction"
+    },
+    {
+     "pmid": "42356233",
+     "doi": "10.3390/nu18121846",
+     "quote": "EW and ECW contained 19 mEq/L Na^+^."
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Hydration has no line in the RUBRIC cut-off table. We called it moderate from tr",
+   "verdict": "accept",
+   "note": "A judgement call. The three figures match their abstracts and the new review points the same way."
+  },
+  {
+   "line": "The Killick 2026 abstract doesn't say whether its sodium-potassium drink had sug",
+   "verdict": "accept",
+   "note": "Paper is closed and the abstract is silent on sugar. A null result either way; without it the count is 28 trials, still B, and Fatigue still D."
+  },
+  {
+   "line": "Not counted because the abstract gives no clear salt-only result: Nielsen 1986 a",
+   "verdict": "accept",
+   "note": "Three small old trials left out. They could not move a B resting on 29 trials."
+  },
+  {
+   "line": "Most trials had 6 to 14 people, and the hand counts depend on abstracts for most",
+   "verdict": "accept",
+   "note": "A true limit of this research. Every counted abstract we reopened matched its result, and 8 of the counted trials were checked in full text (searched for the key results, not read line by line)."
+  },
+  {
+   "line": "The Endurance participant total leaves out Morris 2015, whose abstract doesn't g",
+   "verdict": "accept",
+   "note": "Only the participant total is affected, and it is a floor."
+  },
+  {
+   "line": "Baker 2008 reports in its abstract that drink sodium did not affect performance,",
+   "verdict": "accept",
+   "note": "PMC gives only the abstract. It states plainly that drink sodium did not affect performance."
+  },
+  {
+   "line": "Both cramp trials used a rehydration drink with 18 g of sugar per liter, so they",
+   "verdict": "settled",
+   "note": "Both papers read in full: 18 g of glucose per liter. The page says so and the grade is D."
+  },
+  {
+   "line": "The blood pressure row rests mostly on diet trials, plus one 4-week trial of sod",
+   "verdict": "settled",
+   "note": "Filippini read in full: 43 of its 85 trials gave sodium supplements after a low-salt diet, so the page is on firm ground. Still none of daily packets."
+  },
+  {
+   "line": "We found no trial of electrolytes for lifting performance.",
+   "verdict": "accept",
+   "note": "A gap in the research, and the page says so."
+  },
+  {
+   "line": "Scite check pending: its daily limit was used up on 2026-12-23. DOIs were checke",
+   "verdict": "settled",
+   "note": "Every source was compared with the whole Retraction Watch database on 2026-12-29."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://doi.org/10.1007/s40279-026-02581-7",
+   "would_settle": "Which salt-only trials are in the 32 studies. Closed access, and the Scite monthly limit is used up",
+   "matters": false
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8094404/",
+   "would_settle": "Full Cochrane tables. The abstract already gives every number we show",
+   "matters": false
+  },
+  {
+   "url": "https://www.fda.gov/food/nutrition-education-resources-materials/sodium-your-diet",
+   "would_settle": "A second source for 2,300 mg and 3,400 mg. Frame 2019 already gives both",
+   "matters": false
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Read in full. One serving (1,000 mg sodium in 500 mL) before the run plus half a serving every 15 minutes, about three servings and 3,000 mg in all. Finish time 68.76 against 70.18 min, not clear (95% CI -3.60 to 0.77). Runners were ahead at 5 and 10 km, but finish time was the main outcome, so our line holds. Worded as 'three high-sodium packets'; 'popular' left out because the paper doesn't say it. Endurance stays C, 15 trials.",
+   "evidence_pmids": [
+    "42931572"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "partly",
+   "why": "Both papers read in full and the numbers hold: 46.6% against 24.8% kept (p = 0.002), and 45.4% against 42.9% recovered in the older trial. Changed the wording: 'packet' became 'drink', which is how it was served, and we added that one author works for Liquid I.V., which makes it. The checker missed that. Not added to the 29 counted trials, because the drink also had allulose and amino acids; now named among the trials left out. Hydration stays B.",
+   "evidence_pmids": [
+    "43030228",
+    "42356233"
+   ]
+  }
+ ],
+ "second_reader_notes": [
+  "The blood pressure line in unsure was marked settled, but the finding behind it contradicts the page. Filippini 2021 (PMID 33586450): 'administration of a sodium-containing supplement to 1 arm (n=43), or diet modification ... (n=38)'. The page says 'Most of the trials changed the salt in people's food, not packets'. No change was proposed, so none was made. Suggested: 'About half of the trials gave people extra sodium and the rest changed their food. None tested daily packets, but it's the same sodium.' The line stays in unsure. Caution holds either way."
+ ]
+}

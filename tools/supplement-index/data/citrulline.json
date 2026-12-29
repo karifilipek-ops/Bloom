@@ -1,7 +1,7 @@
 {
  "slug": "citrulline",
  "name": "Citrulline",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "It might get you a few extra reps in a workout, but the studies are split, and it won't add strength or muscle.",
@@ -14,7 +14,7 @@
    "effect": "mixed",
    "direction": "improves",
    "studies": 26,
-   "studies_basis": "Counted by hand: placebo-controlled trials of citrulline or citrulline malate that counted reps, rounds or work to fatigue. 6 beat placebo, 2 beat it on some tests only (Gough 2026 at the higher dose, Bayat 2025 for the upper body) and 18 found no clear difference. Pinto 2019 and Hodges 2024 are conference abstracts. Troncoso 2017 (push-ups, no difference) is left out because it doesn't say the order was random. The pooled numbers cover only part of these trials: Wang 2026 pooled single doses of citrulline malate and doesn't say how many trials were in that number.",
+   "studies_basis": "Counted by hand: placebo-controlled trials of citrulline or citrulline malate that counted reps, rounds or work to fatigue. 6 beat placebo, 2 beat it on some tests only (Gough 2026 at the higher dose, in its main analysis but not in the follow-up comparison, Bayat 2025 for the upper body) and 18 found no clear difference. Pinto 2019 and Hodges 2024 are conference abstracts. Troncoso 2017 (push-ups, no difference) is left out because it doesn't say the order was random. The pooled numbers cover only part of these trials: Wang 2026 pooled single doses of citrulline malate and doesn't say how many trials were in that number.",
    "counted_trials": [
     {
      "pmid": "40470618",
@@ -172,7 +172,7 @@
     },
     {
      "group": "Higher dose",
-     "finding": "In a small 2026 trial, 12 g of citrulline malate gave 20 leg press reps, against 17 with placebo. The 8 g dose didn't clearly help."
+     "finding": "In a 2026 trial with only 12 people, 12 g of citrulline malate gave about 20 leg press reps, against 17 with placebo, but the gap wasn't clear when the two were compared directly. The 8 g dose didn't clearly help either."
     }
    ],
    "dose": "6 to 12 g of citrulline malate, most often 8 g",
@@ -223,8 +223,8 @@
      "year": 2026,
      "journal": "Journal of functional morphology and kinesiology",
      "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "only increases in leg press repetitions were observed (estimated marginal means: placebo = 17; CM-MOD = 19; CM-HIGH = 20)",
+     "read": "full_text",
+     "finding_quote": "post hoc testing was unable to find a significant difference in repetitions between CM-HIGH and CM-MOD or placebo (20, 18, and 17 repetitions respectively)",
      "funding_or_coi": null
     },
     {
@@ -1846,7 +1846,7 @@
     },
     {
      "group": "Citrulline malate before cardio",
-     "finding": "In 6 trials, mostly in people with high blood pressure, one dose lowered the next day's average by about 9 points. The size of the drop is uncertain."
+     "finding": "A 2026 review put the top number about 9 points lower over the next day (range 1 to 17) and the bottom number about 7. But the trials are small, mostly from one lab, and some papers seem to describe the same people. In one we read in full, the day's top number averaged 125 with citrulline and 127 with placebo, too close to call."
     },
     {
      "group": "Watermelon",
@@ -1859,7 +1859,7 @@
    ],
    "dose": "3 to 11 g of L-citrulline a day",
    "duration": "1 to 16 weeks",
-   "plain_english": "Daily citrulline may bring blood pressure down a little. For someone with normal blood pressure, the change on a regular reading is tiny and uncertain. In small trials, mostly of people with high blood pressure, one dose of citrulline malate before cardio also lowered the next day's readings. It doesn't replace blood pressure medicine.",
+   "plain_english": "Daily citrulline may bring blood pressure down a little. For someone with normal blood pressure, the change on a regular reading is tiny and uncertain. One dose of citrulline malate before cardio may lower it more for a while afterward, but those trials are small, mostly from one lab, and mostly in people with high blood pressure. It doesn't replace blood pressure medicine.",
    "sources": [
     {
      "pmid": "31889969",
@@ -1920,6 +1920,42 @@
      "read": "abstract",
      "finding_quote": "24-h ambulatory systolic BP (WMD -8.80, -16.66 to -0.95)",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "31291417",
+     "doi": "10.5935/abc.20190115",
+     "title": "Inter-Individual Responses to Citrulline Malate Oral Supplementation on Post-Exercise Hypotension in Hypertensives: A 24-Hour Analysis.",
+     "first_author": "Casonatto J",
+     "year": 2019,
+     "journal": "Arquivos brasileiros de cardiologia",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "when absolute values were used for inter-group comparisons (Table 2), no statistical differences were found for systolic BP",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39385595",
+     "doi": "10.1080/19390211.2024.2414052",
+     "title": "Acute Effects of Citrulline Malate Supplementation on Nocturnal Blood Pressure Dipping After Exercise in Hypertensive Patients: A Randomized, Placebo-Controlled Trial.",
+     "first_author": "Domingues V",
+     "year": 2024,
+     "journal": "Journal of dietary supplements",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant differences in systolic blood pressure values were observed between the CM and PLA groups at rest, during wakefulness, sleep, or over a 24-h period.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1590/1678-98652018000600001",
+     "title": "Acute citrulline oral supplementation induces greater post-exercise hypotension response in hypertensive than normotensive individuals",
+     "first_author": "Grandolfi K",
+     "year": 2018,
+     "journal": "Revista de Nutrição",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the Hypertensive-Citrulline group showed a consistent systolic blood pressure reduction during the laboratorial phase",
+     "funding_or_coi": "Funded by Fundação Nacional de Desenvolvimento do Ensino Superior Particular, as listed in OpenAlex."
     }
    ],
    "counter_evidence": "A 2018 review of 5 trials found no drop, and so did a 2026 review in women past menopause. A 2019 review that reported a 7.5-point drop was later retracted, so we don't use it.",
@@ -2694,14 +2730,13 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Scite check pending: Scite's free quota ran out for the day (resets 2026-12-24), so verify_papers was not run. DOIs came straight from PubMed records, and all 70 were checked in OpenAlex instead: every one matched and none is flagged as retracted. Run Scite before this goes public.",
-  "Muscle Endurance could be read as small (Varvik 2021) or none (18 of 26 trials found nothing, Wang 2026 unclear). We chose mixed because the 2021 review found a clear pooled gain. It's close: without that review the rules would make it a D.",
+  "Muscle Endurance could be read as small (Varvik 2021) or none (18 of 26 trials found nothing, Wang 2026 unclear). We chose mixed because the 2021 review found a clear pooled gain. It's close: without that review the rules would make it a D. Its standardized gain is 0.196, a hair under our 0.2 trivial line, so we went by the reps (3 more, 6.4%). The full 2021 review (blocked so far) would show if the gain survives without Perez-Guisado 2010.",
   "Known only through review tables: Sharma 2014 and Hickner 2006. Naimah 2022, Jafari 2024, Grala 2021, Newbury 2024, Chappell 2024, Mayo 2023, Pornoori 2024, Sazesh 2025, Farkhani 2019, Koozehchian 2026 and Bayat 2026 were read as abstracts only. Read as conference abstracts: Estanislau 2020, Jensen 2016, Zybert 2015, Stapleton 2016, Pinto 2019, Hodges 2024, Joy 2015 and Bejarano 2026. Trials with no PubMed record have a DOI in counted_trials instead. Bejarano 2026 (OpenAlex W7123382085) and Sharma 2014 have neither.",
   "Blood Pressure uses 8 trials pooled in 2019. A new pooled analysis of L-citrulline alone, at rest, with the 2022 to 2026 trials would be better. Luo 2025 pools 15 trials but mixes in watermelon and arginine combinations.",
   "Blood Flow counts papers from one trial once. Maharaj 2022, Kang 2022 and Kang 2024 all carry registration NCT05227781, and Kang 2024 says its data are part of the Maharaj 2022 study. Kang 2025 and Figueroa 2025 both carry NCT06016478, and Kang 2025 says it is the same cohort. Trexler 2019 and 2020 may also share participants, but neither abstract says so, so they stay as two.",
   "Smeets 2022 pools Schwedhelm 2008 as part of a clear artery benefit, but that trial's own abstract says no treatment improved artery function over baseline.",
   "Ucar 2026 (Power Output) reported a significant period effect, so part of its gain could be practice.",
-  "The retracted Mahboobi 2019 blood pressure review (PMID 30206378, retraction note 31690817) is excluded. Older reviews may still quote it."
+  "Blood Pressure, one dose before cardio: the full text of Xiao 2026 (PMID 43097609) is blocked, so we don't know which reports are behind its 9-point figure. Casonatto 2016, Grandolfi 2018 and Casonatto 2019 give the same first-hour changes (-15.0 with citrulline, -6.3 with placebo), so the same people may be pooled more than once. It can't move the grade, which rests on daily use."
  ],
  "search_log": [
   {

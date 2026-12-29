@@ -1,7 +1,7 @@
 {
  "slug": "bcaas",
  "name": "BCAAs",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "If you already eat enough protein, you can skip these: they don't add muscle or strength, and the best you can expect is feeling a bit less sore.",
@@ -392,11 +392,11 @@
    "grade_reason": "Pooled together, 12 trials show less soreness. But reviews disagree on how much, several trials found nothing, and the better-blinded ones found less.",
    "safety_label": null,
    "effect_number": "SMD -1.34 (95% CI -1.93 to -0.74) at 24 hours and -1.75 (-2.70 to -0.81) at 48 hours. An earlier, larger review found less: about -0.3 to -0.9.",
-   "real_life": "In one typical trial, soreness two days later was 21 out of 100 with BCAAs and 32 with placebo. That is about 1 point on a 10-point scale, and roughly 1.4 is what people clearly notice.",
+   "real_life": "Trials differ a lot. Two days after hard exercise, soreness on a 10-point scale was about 1 point lower with BCAAs in one small trial, about 2.5 points lower in another, and no better in several others. Roughly 1.4 is what people clearly notice.",
    "groups": [
     {
      "group": "People already eating enough protein",
-     "finding": "Hardly tested. Most trials compared BCAAs with a sugar or sweetener drink, not with protein. In one trial with diets set at about 1.2 g of protein per kg a day, soreness ratings were lower at 48 and 72 hours, but strength and jumps didn't recover any better."
+     "finding": "Hardly tested. Most trials compared BCAAs with a sugar or sweetener drink, not with protein. In two small trials where people ate about 1.2 and 1.5 g of protein per kg a day, soreness was lower two and three days later, but strength didn't recover any better."
     },
     {
      "group": "Trained men",
@@ -455,7 +455,7 @@
      "year": 2018,
      "journal": "Nutrients",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "BCAA supplemented individuals reported less soreness (p < 0.01) at the 48 and 72 hr time-points.",
      "funding_or_coi": null
     },
@@ -1420,7 +1420,7 @@
      "year": 2018,
      "journal": "Nutrients",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "No significant difference between groups (p > 0.05) was detected for VJ or JS.",
      "funding_or_coi": null
     },
@@ -2055,7 +2055,7 @@
   "upper_limit": "No health agency has set an upper limit. Researchers suggest about 35 g a day of leucine for young adults and 30 g for older adults, based on very small, short studies. That's for leucine alone, not a BCAA blend.",
   "side_effects": "Side effects are poorly reported in the exercise trials we read. In people with liver disease, nausea and diarrhea were more common (12% vs 3%), but that result is very uncertain. Very high leucine doses raise ammonia in the blood.",
   "interactions": "Levodopa (Parkinson's): leucine and isoleucine compete with it for a way into the brain. In a small 1984 study, single doses of about 7 g for a 70 kg person of either one cancelled out its effect. We didn't find good research on other drugs, which doesn't mean there are no interactions.",
-  "talk_to_clinician_first": "Check first if you take levodopa, have maple syrup urine disease (you can't break BCAAs down), have ALS (lung function fell faster with BCAAs in one trial, possibly by chance), or have liver disease, kidney disease or diabetes. We found no good safety research in pregnancy.",
+  "talk_to_clinician_first": "Check first if you take levodopa, have maple syrup urine disease (you can't break BCAAs down), have ALS (one trial was stopped early with no benefit and 24 deaths on BCAAs against 13 on placebo; in another, lung function fell faster, possibly by chance), or have liver disease, kidney disease or diabetes. We found no good safety research in pregnancy.",
   "sources": [
    {
     "pmid": "37062432",
@@ -2116,6 +2116,18 @@
     "read": "abstract",
     "finding_quote": "Nausea and diarrhoea, considered as serious adverse events, occurred in 58 of 477 (12%) participants in the BCAAs group and 16 of 538 (3%) participants in the control intervention group (diets).",
     "funding_or_coi": "Review: no funding. Three included trials got their interventions from for-profit organisations."
+   },
+   {
+    "pmid": "8255440",
+    "doi": "10.1212/wnl.43.12.2466",
+    "title": "Branched-chain amino acids and amyotrophic lateral sclerosis: a treatment failure? The Italian ALS Study Group.",
+    "first_author": "Italian ALS Study Group",
+    "year": 1993,
+    "journal": "Neurology",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "There was an excess mortality in subjects randomized to active treatment (24 BCAA, 13 placebo) when a total of 126 ALS patients had been recruited.",
+    "funding_or_coi": null
    },
    {
     "pmid": "8909433",
@@ -2396,13 +2408,13 @@
   "Three counted reports aren't full journal papers: a 2003 Florida State University thesis, a 2006 conference abstract (Skillen) and a trial we only found listed in a 2022 review (Pancar). Leaving them out wouldn't change any letter.",
   "Muscle Strength could be called mixed (C) instead of none (D). Two of six trials were positive. We chose none because one is a 19-person pilot and the other has numbers that don't add up.",
   "Muscella 2024 is the strongest pro-BCAA trial, but its tables have oddities (nearly equal bench press gains called different, group sizes of 100 and 80, a placebo group losing muscle, no dropouts). These are our observations, not a published critique.",
-  "Muscella 2024 dose: the paper says five 1 g capsules a day. A 2025 review lists it as 7 to 10 g.",
   "Participant totals for Endurance, Power Output and Cognition are left blank because some abstracts don't give group sizes. Totals elsewhere are added up from the trials and include every study arm.",
-  "Robbins 2025: the abstract says fatigue rose 92% with placebo, but the full text gives a 5% rise (the 91% rise was for depression scores). We used the full text.",
   "Rahimi 2017 has a published correction we could not open.",
   "A 2009 conference abstract (Stoppani) reported large muscle gains from a BCAA product. It never appeared as a full paper that we could find, so it isn't counted.",
-  "Most sources were read as abstracts. Full texts read in whole or part: Salem 2024, Julea 2025, Martinho 2022, Muscella 2024, Luan 2025, Robbins 2025, Matsuda 2022, Khemtong 2022, Zhang 2024, Nielsen 2024, Meng 2025 and the Dieter 2016 letter.",
-  "Muscle Soreness is C and small. Reviews range from small to very large, and few trials checked how much protein people ate."
+  "Most sources were read as abstracts. Full texts read in whole or part: Salem 2024, Julea 2025, Martinho 2022, Muscella 2024, Luan 2025, Robbins 2025, Matsuda 2022, Khemtong 2022, Zhang 2024, VanDusseldorp 2018, Nielsen 2024, Meng 2025 and the Dieter 2016 letter.",
+  "Muscle Soreness is C and small. Reviews range from small to very large, and few trials checked how much protein people ate.",
+  "The ALS trial with more deaths on BCAAs (Italian ALS Study Group 1993) was read only as an abstract, which gives no test of whether the gap could be chance. A 2003 Cochrane review, since withdrawn, found no survival benefit and side effects much like the control.",
+  "The 1.5 g of protein per kg a day in Jackman 2010 comes from VanDusseldorp 2018. Jackman's own abstract only says diet was controlled to match what people normally ate."
  ],
  "search_log": [
   {

@@ -1,7 +1,7 @@
 {
  "slug": "l-tyrosine",
  "name": "L-Tyrosine",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "A stress supplement, not a daily focus pill. In the cold, after a night awake or while juggling tasks, big doses have held attention and memory together. Those doses were 7 to 11 g, not the 500 mg in a capsule.",
@@ -714,9 +714,9 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 6,
+   "studies": 5,
    "studies_min": true,
-   "studies_basis": "Our own count of placebo-controlled trials of tyrosine alone with a vigilance or alertness outcome in healthy adults. No meta-analysis covers it. This row is one outcome taken from the same body of 33 trials, most of which measured several outcomes at once, so the counts on the thinking rows overlap heavily and should not be added together.",
+   "studies_basis": "Our own count of placebo-controlled trials of tyrosine alone with a vigilance or alertness outcome in healthy adults. No meta-analysis covers it. Magill 2003 is left out of this row: its abstract lists visual vigilance among the tests that improved across the five drugs tested but does not say which tests tyrosine itself improved, and we could not open the full text. This row is one outcome taken from the same body of 33 trials, most of which measured several outcomes at once, so the counts on the thinking rows overlap heavily and should not be added together.",
    "counted_trials": [
     {
      "pmid": "7794222",
@@ -727,11 +727,6 @@
      "pmid": "10548261",
      "who": "Thomas 1999",
      "result": "none"
-    },
-    {
-     "pmid": "12887140",
-     "who": "Magill 2003",
-     "result": "benefit"
     },
     {
      "pmid": "25326727",
@@ -754,8 +749,8 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Three of six trials found people missing fewer signals on a monitoring task, and all three had people who were short of sleep or working in the heat. The other three found nothing, and no trial has tested whether a rested person feels more awake.",
-   "effect_number": "No pooled estimate exists. Of 6 trials, 3 found fewer missed signals or better vigilance and 3 found no change. The sleep loss benefit lasted about 3 hours.",
+   "grade_reason": "Two of five trials found people missing fewer signals on a monitoring task, and both had people who were short of sleep or working in the heat. The other three found nothing, and no trial has tested whether a rested person feels more awake.",
+   "effect_number": "No pooled estimate exists. Of 5 trials, 2 found fewer missed signals or better vigilance and 3 found no change. The sleep loss benefit lasted about 3 hours.",
    "safety_label": null,
    "real_life": "After a night awake, people on tyrosine missed fewer signals on a watch-keeping task. It is not a stimulant and it won't keep you up.",
    "groups": [
@@ -853,6 +848,18 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "No significant main effect of condition was found between TYR and PLA conditions for response time ... Both groups showed a similar decline in response time following the Stroop task.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12887139",
+     "doi": "10.1080/1028415031000120543",
+     "title": "A comparison of tyrosine against placebo, phentermine, caffeine, and D-amphetamine during sleep deprivation",
+     "first_author": "Waters",
+     "year": 2003,
+     "journal": "Nutritional Neuroscience",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Tyrosine (when compared to placebo) had no effect on any sleep related measure, but it did stimulate prolactin release.",
      "funding_or_coi": null
     }
    ]
@@ -1762,7 +1769,7 @@
  ],
  "safety": {
   "upper_limit": "There is no official limit. The one dose-ranging safety trial took 30 healthy men up to 4 g a day for 4 weeks with blood work, blood pressure and side effects no different from placebo, and called 4 g a day the highest intake with no observed problems. Single doses up to 400 mg per kg, about 30 g for a 75 kg (165 lb) person, have been given without reported harm. The 12 g a day used for an Antarctic winter is far above anything properly checked.",
-  "side_effects": "Mild and uncommon in the trials that asked. In the 4-week dose trial, the number of side effects on tyrosine matched placebo and none were serious. Cyclists given 300 mg per kg reported no more stomach upset, heartburn or nausea than on placebo. The one repeated psychological finding is that under severe stress, in a mock captivity trial, people on tyrosine rated themselves angrier.",
+  "side_effects": "Mild and uncommon in the trials that asked. In the 4-week dose trial, the number of side effects on tyrosine matched placebo and none were serious. In the one trial that asked, 12 cyclists on 300 mg per kg, about 24 g, reported no more stomach upset, heartburn or nausea than on placebo. The one repeated psychological finding is that under severe stress, in a mock captivity trial, people on tyrosine rated themselves angrier.",
   "interactions": "Levodopa for Parkinson's disease: tyrosine competes with levodopa for the same carrier out of the gut and into the brain, which is why protein timing matters for people on that medicine, so ask the neurologist before adding a supplement version. MAOI antidepressants such as phenelzine or tranylcypromine: never tested with tyrosine, and because these drugs leave people open to a blood pressure crisis from tyramine, a compound closely related to tyrosine, don't combine them without your prescriber. Thyroid medicine: tyrosine is the backbone the body builds thyroid hormone from, and in the Antarctic trial 12 g a day lowered thyroid stimulating hormone by about a quarter and nudged free T3 up, so anyone on levothyroxine or with an overactive thyroid should ask first. Hereditary tyrosinemia: this is the one condition where tyrosine is restricted on purpose, with a diet built to keep blood levels down, so a supplement works against the treatment. Any supplement can also be contaminated, so tested athletes should pick a batch certified for sport and check the current prohibited list themselves.",
   "talk_to_clinician_first": "Anyone with thyroid disease or on thyroid medicine, anyone with Parkinson's disease on levodopa, and anyone on an MAOI antidepressant. Anyone with hereditary tyrosinemia, or on a tyrosine-restricted diet or nitisinone for it, should not take it at all without their metabolic team: in that condition tyrosine has to be kept down, not added. Also ask if you are pregnant or breastfeeding, because no trial has looked. Over 60? One trial in that age group found memory got worse as the dose went up, and another found the oldest people were slower on part of a test. Kidney or liver disease is worth a mention too: the people who cleared tyrosine slowly in the drip-feed studies were patients with failing livers or on dialysis.",
   "sources": [
@@ -1787,7 +1794,7 @@
     "journal": "European Journal of Sport Science",
     "type": "RCT",
     "read": "full_text",
-    "finding_quote": "TYR supplementation was associated with an approximately 16% improvement in time-to-exhaustion (mean difference: 61.2 s) following MF induction in recreational cyclists. This performance benefit was accompanied by a moderate reduction in RPE slope",
+    "finding_quote": "No GI disturbances were reported by the cyclists and there was no statistical difference between experimental conditions (p > 0.05)",
     "funding_or_coi": null
    },
    {
@@ -2147,16 +2154,15 @@
   }
  ],
  "unsure": [
-  "Scite check pending: the daily limit was used up, so all DOIs were checked with OpenAlex resolve_references instead (50 of 50 exact, one retraction found); the sources added during the review fixes were confirmed through PubMed records opened in this session.",
-  "Jongkees 2017 (Cortex, 10.1016/j.cortex.2017.02.014, tyrosine plus tDCS, reported better N-back scores) is RETRACTED. It is excluded from the Cognition and Memory counts, and it is cited in several tyrosine reviews, so any secondary source that leans on it should be treated carefully.",
   "The 2023 endurance meta-analysis (Solon-Junior) was read as an abstract only. Our list of its 8 trials is inferred from the field and matches its 8 studies / 10 interventions, but the full text should be opened to confirm the list and the confidence intervals.",
-  "A systematic review and multilevel meta-analysis of tyrosine and cognition is registered on OSF (10.17605/osf.io/kw54p, Lin, 2026) but is a protocol with no results. Check for a published version before launch; it would replace several of our hand counts.",
   "Kishore 2021 (Defence Life Science Journal, 10 men) and Hase 2019 (Sport, Exercise and Performance Psychology, 49 people) have DOIs but no PubMed record, so their PMIDs are null and both are counted from their abstracts, which do report the result against placebo. Their publisher files (publications.drdo.gov.in, repository.essex.ac.uk) would not open from this session, so those hosts need allowing in the network settings before anyone can check the methods. Kishore 2021 may share its sample with Kishore 2013.",
   "Bilgin 2026 reports tyrosine alone cutting Stroop reaction times by 7 to 15 percent, far larger than anything else in this literature, in 24 players. The full text confirms the figure is for tyrosine alone against placebo, but an independent replication is still wanted before the Reaction Time row stays at C.",
   "McClintock 2022 (core temperature in cold water immersion, 14 military trainees) is a conference abstract only and is not counted in any row.",
   "Maresh 2001, 'Supplemental tyrosine and vigilance performance in a normoxic hypobaric environment', exists only as a PsycEXTRA dataset record we could not open, so it is not in the Alertness count.",
   "The Blood Pressure count is a floor. Colzato 2014, Steenbergen 2015 and Shurtleff 1994 all list blood pressure or heart rate among their measures but do not report the result in what we could open, so they are not counted.",
-  "No case report of harm from a tyrosine supplement was found, but the searches were PubMed only; poison center and FDA adverse event sources were not reachable from this session."
+  "No case report of harm from a tyrosine supplement was found, but the searches were PubMed only; poison center and FDA adverse event sources were not reachable from this session.",
+  "Magill 2003 is now excluded from the Alertness count because its abstract gives no tyrosine-specific vigilance result against placebo. The same abstract is the only basis for counting it a benefit in the Memory row (running memory) and in Cognition, so those two counts rest on the same wording; the full text is closed access and was not opened. Settle it before launch: if Magill comes out of Memory too, that row becomes 6 of 11 positive and still a C.",
+  "The 300 mg per kg gut-symptom sentence in side_effects is now sourced to Solon-Junior 2026 (12 cyclists, GI discomfort questionnaire, no difference from placebo). Tumilty 2020, which used 300 and 400 mg per kg, reports no gut symptoms at all and stays closed access, so nothing we opened covers tolerability at 400 mg per kg."
  ],
  "search_log": [
   {
@@ -2258,6 +2264,16 @@
    "tool": "OpenAlex get_work",
    "query": "10.14429/dlsj.6.15870 and 10.1037/spy0000144",
    "results": "full abstracts with between-group results for Kishore 2021 and Hase 2019; publisher PDFs unreachable from this session"
+  },
+  {
+   "tool": "PubMed get_full_text_article",
+   "query": "PMC13140883 (Solon-Junior 2026) and PMC13304972 (Matsumoto 2026), second-reader check",
+   "results": "Solon-Junior 2026 reports the Gastrointestinal Discomfort Questionnaire with no difference from placebo at 300 mg per kg in 12 cyclists; Matsumoto 2026 Table 3 confirms blood pressure and heart rate unchanged and lists TSH, T3, T4 and catecholamines as not measured"
+  },
+  {
+   "tool": "PubMed get_article_metadata",
+   "query": "12887140 (Magill 2003), 12887139 (Waters 2003), 25326727 (Coull 2015), 10548261 (Thomas 1999), 7794222 (Neri 1995)",
+   "results": "Magill's abstract names visual vigilance among the tests that improved with medication but gives no tyrosine-specific vigilance result; Waters 2003 confirms tyrosine changed no sleep measure; the other three vigilance results match the file"
   }
  ]
 }

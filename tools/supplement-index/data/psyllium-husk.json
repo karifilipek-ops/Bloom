@@ -1,7 +1,7 @@
 {
  "slug": "psyllium-husk",
  "name": "Psyllium Husk",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "Worth it if you're constipated or your LDL cholesterol is high. You need about 10 g a day, not a few capsules. Always drink a full glass of water with it, or it can swell and get stuck in your throat.",
@@ -20,7 +20,7 @@
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "Three separate reviews all find a real drop, and 28 trials is a lot. It isn't an A because the drop is modest, results vary between trials, and low doses didn't clearly work.",
+   "grade_reason": "Three separate reviews all find a real drop, and 28 trials is a lot. It isn't an A because the drop is modest, results vary between trials, and results at low doses are mixed.",
    "safety_label": null,
    "effect_number": "LDL -0.33 mmol/L, about -13 mg/dL (95% CI -0.38 to -0.27 mmol/L) at a median 10.2 g a day, 28 trials, moderate certainty. Newest review: -8.55 mg/dL (-12.92 to -4.19). Over 10 g a day: -11.06 (-15.52 to -6.60, 21 comparisons). Under 10 g a day: +1.99 (-1.29 to 5.28, 5 comparisons).",
    "real_life": "If your LDL is 160, about 10 g a day might bring it to somewhere around 147 to 151.",
@@ -31,7 +31,7 @@
     },
     {
      "group": "Under 10 g a day",
-     "finding": "No clear change, but that's from only 5 comparisons."
+     "finding": "Mixed. The newest review found no clear drop, from only 5 comparisons. But in a UK trial of 340 people with high cholesterol, 7 g a day beat placebo. In a small trial, 6 g a day didn't help."
     },
     {
      "group": "People already on a statin",
@@ -113,9 +113,33 @@
      "read": "full_text",
      "finding_quote": "Both the psyllium and potato starch were packed as 500 mg capsules",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "10201553",
+     "doi": "10.1177/174182679800500305",
+     "title": "Ispaghula husk in the treatment of hypercholesterolaemia: a double-blind controlled study",
+     "first_author": "MacMahon",
+     "year": 1998,
+     "journal": "J Cardiovasc Risk",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Ispaghula at both doses produced significantly greater reductions in LDL cholesterol levels than did placebo (7.0 g/day versus placebo, P=0.009; 10.5 g/day versus placebo, P<0.001).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11930385",
+     "doi": "10.1111/j.1745-7599.2000.tb00155.x",
+     "title": "Hypercholesterolemia: a look at low-cost treatment and treatment adherence",
+     "first_author": "Flannery",
+     "year": 2000,
+     "journal": "J Am Acad Nurse Pract",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "a daily dose of 6 grams of psyllium hydrophilic mucilloid did not significantly affect serum total cholesterol nor low-density lipoproteins in either men or women with hypercholesterolemia.",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The newest review rated nearly every trial at high risk of bias and found no clear drop below 10 g a day. Its average is also smaller than the older ones (about 9 points against 13). One trial does point the other way on dose: 45 teenage boys saw a 6% drop on 6 g a day.",
+   "counter_evidence": "The newest review rated nearly every trial at high risk of bias and found no clear drop below 10 g a day. Its average is also smaller than the older ones (about 9 points against 13). Single trials at lower doses disagree. In a trial of 340 adults, 7 g a day beat placebo, and 45 teenage boys saw a 6% drop on 6 g. But 6 g did nothing clear in a trial that 28 adults finished. In 18 people, about 7 g worked in cereal but not when taken between meals.",
    "counter_sources": [
     {
      "pmid": "41366295",
@@ -139,6 +163,42 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "a 0.12 mmol/l (6%) reduction in LDL cholesterol (p = 0.042)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10201553",
+     "doi": "10.1177/174182679800500305",
+     "title": "Ispaghula husk in the treatment of hypercholesterolaemia: a double-blind controlled study",
+     "first_author": "MacMahon",
+     "year": 1998,
+     "journal": "J Cardiovasc Risk",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Ispaghula at both doses produced significantly greater reductions in LDL cholesterol levels than did placebo (7.0 g/day versus placebo, P=0.009; 10.5 g/day versus placebo, P<0.001).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11930385",
+     "doi": "10.1111/j.1745-7599.2000.tb00155.x",
+     "title": "Hypercholesterolemia: a look at low-cost treatment and treatment adherence",
+     "first_author": "Flannery",
+     "year": 2000,
+     "journal": "J Am Acad Nurse Pract",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "a daily dose of 6 grams of psyllium hydrophilic mucilloid did not significantly affect serum total cholesterol nor low-density lipoproteins in either men or women with hypercholesterolemia.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "8172091",
+     "doi": "10.1093/ajcn/59.5.1055",
+     "title": "Method of administration influences the serum cholesterol-lowering effect of psyllium",
+     "first_author": "Wolever",
+     "year": 1994,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "We conclude that psyllium must be mixed with foods to have the maximum effect on serum cholesterol.",
      "funding_or_coi": null
     }
    ]
@@ -385,16 +445,16 @@
    "applies_to": "People with high blood sugar",
    "effect": "moderate",
    "direction": "improves",
-   "studies": 8,
-   "studies_basis": "Xiao 2020: 8 trials in people with type 2 diabetes.",
-   "participants": 395,
+   "studies": 6,
+   "studies_basis": "Xiao 2020, trials in people with type 2 diabetes. The whole review has 8 trials and 395 people, but a later review (Gholami 2024) reports that its blood sugar result came from 6 trials with 236 people. We couldn't open Xiao in full to check.",
+   "participants": 236,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "8 trials in people with diabetes show a clear drop, and a second review agrees. The size of the drop varies a lot between trials, and most were small.",
+   "grade_reason": "6 trials in people with diabetes show a clear drop, and a second review agrees. The size of the drop varies a lot between trials, and most were small.",
    "safety_label": null,
-   "effect_number": "People with diabetes: fasting glucose -31.71 mg/dL (95% CI -50.04 to -13.38), HbA1c -0.91 points (-1.31 to -0.51), 8 trials. A second review: -37.0 mg/dL. Everyone pooled: -6.89 mg/dL (-10.62 to -3.16), 19 trials.",
+   "effect_number": "People with diabetes: fasting glucose -31.71 mg/dL (95% CI -50.04 to -13.38), HbA1c -0.91 points (-1.31 to -0.51), 6 trials. A second review: -37.0 mg/dL. Everyone pooled: -6.89 mg/dL (-10.62 to -3.16), 19 trials.",
    "real_life": "In one 8-week trial of 40 people with diabetes, fasting sugar fell from 163 to 119 in the group that added 10.5 g a day.",
    "groups": [
     {
@@ -1178,7 +1238,7 @@
    "grade_override": null,
    "grade_reason": "The two newest reviews, one from 2024 and one from 2025, found no clear change in adults overall.",
    "safety_label": null,
-   "effect_number": "-5.29 mg/dL (95% CI -12.14 to 1.54), 23 comparisons. In type 2 diabetes: -19.18 (-31.76 to -6.60), 8 trials.",
+   "effect_number": "-5.29 mg/dL (95% CI -12.14 to 1.54), 23 comparisons. In type 2 diabetes: -19.18 (-31.76 to -6.60), from a review of 8 trials.",
    "real_life": "If high triglycerides are your problem, psyllium isn't the fix.",
    "groups": [
     {
@@ -1494,13 +1554,13 @@
    "effect": "small",
    "direction": "worsens",
    "studies": 0,
-   "studies_basis": "No trial or case report measures this, so the count is 0. It rests on one lab survey of 432 supplements in Korea (2026, abstract only). ConsumerLab, a US testing company, also reported in February 2024 that every psyllium product it tested contained lead, but that is a web page with no DOI, so it isn't used as a source.",
+   "studies_basis": "No trial or case report measures this, so the count is 0. It rests on one lab survey of 432 supplements in Korea (2026, abstract only). ConsumerLab's 2024 test of US psyllium products is a web page, not a research paper, so we name it but don't list it as a source. We could read only its free summary.",
    "participants": null,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "A lab survey found psyllium husk was the biggest source of lead among the supplements it checked. The amounts were within Korea's limits. We found no case reports of lead poisoning from psyllium.",
+   "grade_reason": "A Korean survey found psyllium husk was the biggest source of lead among the supplements it checked, though within Korea's limits. A US testing company found too much lead, by its own limits, in 4 of 9 psyllium products. We found no case reports of lead poisoning from psyllium.",
    "safety_label": "Lead found in some products",
    "effect_number": "432 supplements in Korea: 0.0011 to 0.9750 mg of lead per kg. Psyllium husk made up 55.47% of the estimated daily lead intake.",
    "real_life": "Psyllium is taken by the spoonful, not the milligram, so even a small trace adds up more than it would in a tiny pill.",
@@ -1508,11 +1568,15 @@
     {
      "group": "Supplements sold in Korea",
      "finding": "Psyllium husk made up more than half of the lead people would get from the products tested."
+    },
+    {
+     "group": "Psyllium sold in the US",
+     "finding": "ConsumerLab's 2024 test found up to 8.5 micrograms of lead per 4 g of fiber. The cleanest products had 1 microgram or less."
     }
    ],
    "dose": "Rises with every extra serving",
    "duration": "Builds up with daily use",
-   "plain_english": "Lab tests have found lead in psyllium. In a Korean check of 432 supplements, psyllium husk was the biggest source of lead, although the levels stayed within Korea's limits. If you take it every day, pick a brand that shares a recent outside lab report for lead. That matters most if you're pregnant or giving it to a child.",
+   "plain_english": "Lab tests have found lead in psyllium. In 2024 the US testing company ConsumerLab found it in every psyllium product it checked, and 4 of 9 went over its limits. In a Korean check of 432 supplements, psyllium husk was the biggest source of lead, although the levels stayed within Korea's limits. If you take it every day, pick a brand that shares a recent outside lab report for lead, above all if you're pregnant or giving it to a child.",
    "sources": [
     {
      "pmid": null,
@@ -1527,7 +1591,7 @@
      "funding_or_coi": "Funded by Korea's Ministry of Food and Drug Safety"
     }
    ],
-   "counter_evidence": "The same survey concluded that the levels were within Korean limits.",
+   "counter_evidence": "The Korean survey concluded that the levels were within Korean limits. In ConsumerLab's test, 5 of 9 psyllium products weren't flagged for too much lead.",
    "counter_sources": [
     {
      "pmid": null,
@@ -1954,7 +2018,7 @@
  "myths": [
   {
    "claim": "A few capsules a day will lower your cholesterol",
-   "reality": "Not likely. Trials typically used about 10 g a day, and the newest review found no clear drop below that. Five capsules have around 2.5 g.",
+   "reality": "Not likely. Trials typically used about 10 g a day. Results below that are mixed: 7 g worked in a trial of 340 people, but 6 g didn't in a small one. Five capsules have only around 2.5 g.",
    "sources": [
     {
      "pmid": "30239559",
@@ -1990,6 +2054,30 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "Both the psyllium and potato starch were packed as 500 mg capsules",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10201553",
+     "doi": "10.1177/174182679800500305",
+     "title": "Ispaghula husk in the treatment of hypercholesterolaemia: a double-blind controlled study",
+     "first_author": "MacMahon",
+     "year": 1998,
+     "journal": "J Cardiovasc Risk",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Ispaghula at both doses produced significantly greater reductions in LDL cholesterol levels than did placebo (7.0 g/day versus placebo, P=0.009; 10.5 g/day versus placebo, P<0.001).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11930385",
+     "doi": "10.1111/j.1745-7599.2000.tb00155.x",
+     "title": "Hypercholesterolemia: a look at low-cost treatment and treatment adherence",
+     "first_author": "Flannery",
+     "year": 2000,
+     "journal": "J Am Acad Nurse Pract",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "a daily dose of 6 grams of psyllium hydrophilic mucilloid did not significantly affect serum total cholesterol nor low-density lipoproteins in either men or women with hypercholesterolemia.",
      "funding_or_coi": null
     }
    ]
@@ -2106,16 +2194,15 @@
  "proposed_claims": [],
  "unsure": [
   "Check before launch: capsule size. Two studies used capsules of about 0.5 g (de Bock 2012) and 0.43 g (Ahlin 2021), but both were made for research. US store products were seen only in web search results, so open a few real labels.",
-  "Check before launch: the 2-hour gap from medicines comes from US product labels seen only in web search results. No study we found tested any gap.",
+  "Check before launch: the 2-hour gap from medicines comes from US product labels and drug guides seen only in web search results. ConsumerLab's page gives different advice: at least 1 hour before or 4 hours after psyllium. No study we found tested any gap. One opened US label would settle it.",
   "Check before launch: the FDA's label rule on choking (21 CFR 201.319). fda.gov, govinfo.gov, dailymed.nlm.nih.gov and law.cornell.edu are blocked in this session, so the page doesn't say what the FDA requires on labels.",
-  "Scite check pending: the limit was used up. All DOIs were checked with OpenAlex instead and none is retracted. Yang 2021 (counted, not cited) has a published correction we didn't read.",
-  "Lead: ConsumerLab's February 2024 page reports lead in every psyllium product tested, several over its own limit, but it has no DOI. The only citable source is a Korean survey read as an abstract, which doesn't give lead per psyllium product. An open copy would help.",
+  "Lead: the page names ConsumerLab's 2024 test (free summary read, 4 of 9 psyllium products over its limits), but it has no DOI and the results by brand are for members only. The only citable source is a Korean survey read as an abstract, which doesn't give lead per psyllium product. An open copy would help.",
   "Lithium: two 1990 case letters exist (PMID 1968148 and 2399524) but have no abstract, so the page only says to ask a pharmacist.",
   "Constipation: Ashraf 1997 is counted as a benefit from a Cochrane review's summary. Its own abstract doesn't mention a placebo, and only 7 of its 12 patients had confirmed constipation.",
-  "LDL at low doses: the 2025 review found no drop under 10 g a day (5 comparisons), while one trial in teenage boys saw a 6% drop on 6 g. The FDA allows a heart claim from 7 g of soluble fiber from psyllium a day, but we saw that text through web search only.",
   "Body Weight: an expert could argue for no effect (D), since the largest credible pool found none.",
   "IBS: the number of people in the 6 psyllium trials isn't in the abstract, and we couldn't list which 6 they are.",
-  "Polyps: one 3-year trial (Bonithon-Kopp 2000) saw more polyps come back on psyllium. Cochrane 2017 rates it low quality and says it could change with missing data. That review also saw more bowel cancer with fiber in 2 trials, but on low-quality evidence and mixed fibers, so the page leaves it out."
+  "Polyps: one 3-year trial (Bonithon-Kopp 2000) saw more polyps come back on psyllium. Cochrane 2017 rates it low quality and says it could change with missing data. That review also saw more bowel cancer with fiber in 2 trials, but on low-quality evidence and mixed fibers, so the page leaves it out.",
+  "Blood Glucose: the count of 6 trials and 236 people comes from Gholami 2024 describing Xiao 2020, because Xiao is closed. Its list of trials would settle it."
  ],
  "search_log": [
   {
@@ -2197,6 +2284,16 @@
    "tool": "Web",
    "query": "psyllium capsule grams, label directions, FDA 21 CFR 101.81 and 201.319, ConsumerLab psyllium lead 2024",
    "results": "Background only, not cited as sources"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(psyllium OR ispaghula) AND (LDL OR cholesterol) AND (dose-response OR dose OR low-dose) AND randomized controlled trial[pt]",
+   "results": "10 found; added Flannery 2000 (6 g a day, no clear change)"
+  },
+  {
+   "tool": "WebFetch",
+   "query": "consumerlab.com psyllium review, free summary",
+   "results": "lead in all products, 4 of 9 psyllium products over its limits, tested in 2024"
   }
  ]
 }

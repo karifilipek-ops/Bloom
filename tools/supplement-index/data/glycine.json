@@ -1,7 +1,7 @@
 {
  "slug": "glycine",
  "name": "Glycine",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "A cheap, sweet amino acid sold mostly for sleep. The early results look good, but they come from two tiny trials run with staff of a company that sells it.",
@@ -433,12 +433,12 @@
    "groups": [
     {
      "group": "People on dialysis",
-     "finding": "Against branched-chain amino acids rather than placebo, 14 g a day of glycine left fat-free mass index 0.27 units higher after 4 months."
+     "finding": "Against branched-chain amino acids rather than placebo, 14 g a day of glycine left fat-free mass index 0.27 kg/m2 higher on average over 4 months (95% CI 0.10 to 0.43), measured with a weak electric current. An x-ray body scan in the same trial found no clear difference (0.07 kg/m2, 95% CI -0.13 to 0.27), and the authors say it's unclear which part of fat-free mass changed."
     }
    ],
    "dose": "0.2 to 0.4 g per kg a day in the one placebo trial",
    "duration": "up to 7 days",
-   "plain_english": "We found no trial of glycine for muscle in healthy people who train. The only placebo-controlled one was in intensive care patients on ventilators, and it saw no clear difference in muscle. A dialysis trial found people kept more fat-free mass on glycine than on branched-chain amino acids, but with no placebo you can't tell whether glycine helped or the other one hurt. Collagen is a separate question, covered on our Collagen page.",
+   "plain_english": "We found no trial of glycine for muscle in healthy people who train. The only placebo-controlled one was in intensive care patients on ventilators, and it saw no clear difference in muscle. A dialysis trial found more fat-free mass on glycine than on branched-chain amino acids, but its x-ray scan showed no clear difference, and with no placebo you can't tell whether glycine helped or the other one hurt. Collagen is a separate question, covered on our Collagen page.",
    "sources": [
     {
      "pmid": "41109034",
@@ -460,9 +460,9 @@
      "year": 2021,
      "journal": "Journal of cachexia, sarcopenia and muscle",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "Unexpectedly, glycine improved fat-free mass index in HD patients, as compared with BCAA.",
-     "funding_or_coi": null
+     "funding_or_coi": "Paid for by the Swiss National Science Foundation, the Alfred and Alice Lachmann Foundation and Fresenius Kabi. The lead author has had grants and speaker fees from Fresenius Kabi. The funders had no role in the study, per the paper."
     },
     {
      "pmid": "39453231",
@@ -477,8 +477,20 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The dialysis result looks strongest, but it has no placebo group, so it can't show that glycine builds anything. In 45 young adults, one 30 g dose of free amino acids matching collagen, rich in glycine, didn't raise muscle building after lifting.",
+   "counter_evidence": "The dialysis result looks strongest, but it showed up on only one of the trial's two body measures, and there was no placebo group, so it can't show that glycine builds anything. In 45 young adults, one 30 g dose of free amino acids matching collagen, rich in glycine, didn't raise muscle building after lifting.",
    "counter_sources": [
+    {
+     "pmid": "34519439",
+     "doi": "10.1002/jcsm.12780",
+     "title": "Glycine increases fat-free mass in malnourished haemodialysis patients: a randomized double-blind crossover trial.",
+     "first_author": "Genton",
+     "year": 2021,
+     "journal": "Journal of cachexia, sarcopenia and muscle",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The fact that glycine had no impact on DXA-measured lean body mass, in contrast to BIA-measured fat-free mass, could be explained by fewer DXA than BIA measurements, which increases the variance.",
+     "funding_or_coi": "Paid for by the Swiss National Science Foundation, the Alfred and Alice Lachmann Foundation and Fresenius Kabi. The lead author has had grants and speaker fees from Fresenius Kabi. The funders had no role in the study, per the paper."
+    },
     {
      "pmid": "40523226",
      "doi": "10.1249/MSS.0000000000003788",
@@ -1171,14 +1183,10 @@
  "proposed_claims": [],
  "unsure": [
   "File 1999 (Cognition) was read from its abstract only. It is a double-blind, randomized crossover of Bioglycin in healthy adults, but the abstract does not name the placebo, the dose, the number of people or who paid, and no review we could open fills those in. Get the full paper. Without this trial, Cognition has three trials and would drop to D (too little research).",
-  "File 1999 is marked split, not benefit: recall improved in both age groups, focused and divided attention did not. This matches how Bannai 2012 and Yamadera 2007 are counted.",
   "Yamadera 2007 is open access, but this session's network can't reach the publisher. We have the direction from the abstract, not the minutes, so Falling Asleep has no number.",
   "Both Inagawa 2006 papers (the sleep trial and the 9 g safety study) were read as abstracts only. The number of people in the safety study isn't in its abstract.",
-  "Scite check pending: the daily limit was used up on 2026-12-23. Every cited DOI was matched in OpenAlex instead and none came back retracted. Re-check the two Sleep and Biological Rhythms papers first.",
   "Diaz-Flores 2013's blood sugar results come from the 2024 review, not the paper. The review gives directions only, no sizes.",
   "Blood Pressure was left out as a row: one randomized glycine trial reports it (top number down in men, Diaz-Flores 2013, p = 0.043).",
-  "No glycine trial reports a change in PSQI score. Bannai 2012 used the PSQI once, at the start (4.7).",
-  "The Collagen page this file points to (Joint Pain, Muscle Mass) has no data file yet.",
   "Nothing was found for joint pain or for healthy people who lift. That is searched and not found, not a null result."
  ],
  "search_log": [

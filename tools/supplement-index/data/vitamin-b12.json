@@ -1,7 +1,7 @@
 {
  "slug": "vitamin-b12",
  "name": "Vitamin B12",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "Fixes a shortage very well, and simple pills usually do the job. If your level is already normal, don't expect more energy, a sharper mind or better workouts.",
@@ -1037,20 +1037,20 @@
    "effect": "moderate",
    "direction": "improves",
    "studies": 21,
-   "studies_basis": "Sohouli 2024, a meta-analysis of 21 randomized trials of B12.",
+   "studies_basis": "Sohouli 2024, a meta-analysis of 21 randomized trials of B12. We couldn't open the full paper. Its reference list names 21 B12 trials, and five of them were in people on kidney dialysis.",
    "participants": 1625,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "21 trials pooled show a clear drop. It isn't an A because results vary: people who start low on B12 drop a lot, and others barely move.",
+   "grade_reason": "21 trials pooled show a clear drop. It isn't an A because results vary: people who start with high homocysteine or low B12 can drop a lot, and others barely move.",
    "safety_label": null,
    "effect_number": "-4.15 µmol/L (95% CI -4.86 to -3.45) vs control. After folic acid: 7% further drop (3% to 10%). B-vitamin mixes, 15 trials: heart attack RR 1.02 (0.95 to 1.10), death 1.01 (0.96 to 1.06), stroke 0.90 (0.82 to 0.99), which we turned into 46 vs 51 per 1,000.",
-   "real_life": "About 4 points on average. Expect the bigger drops if you start low, and less if your level is typical. You wouldn't feel it. Our Vitamin B-Complex page shows a smaller average, but it comes from a different group of people, so it doesn't mean B12 alone beats the mix.",
+   "real_life": "About 4 points on average, but many of those trials were in people low in B12 or on kidney dialysis, who often start high. If you're healthy with a typical level, expect less, maybe nothing. You wouldn't feel it. Our Vitamin B-Complex page shows a smaller average, but it comes from a different group of people, so it doesn't mean B12 alone beats the mix.",
    "groups": [
     {
      "group": "People low in B12",
-     "finding": "The biggest drops. In an Indian trial, just 2 mcg a day cut it by about 6 points in a year."
+     "finding": "Big drops. In an Indian trial, just 2 mcg a day cut it by about 6 points in a year."
     },
     {
      "group": "People already taking folic acid",
@@ -1097,7 +1097,7 @@
      "year": 2010,
      "journal": "Eur J Clin Nutr",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "Daily oral supplementation with physiological doses of B(12) is an effective community intervention to reduce tHcy.",
      "funding_or_coi": null
     },
@@ -1123,6 +1123,42 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Substantial long-term reductions in blood homocysteine levels with folic acid and vitamin B(12) supplementation did not have beneficial effects on vascular outcomes",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26997378",
+     "doi": "10.4103/1319-2442.178255",
+     "title": "Effect of Vitamin B12 supplementation on serum homocysteine in patients undergoing hemodialysis: A randomized controlled trial",
+     "first_author": "Tayebi",
+     "year": 2016,
+     "journal": "Saudi J Kidney Dis Transpl",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The median baseline levels of serum homocysteine in the intervention and control groups were 31.9 and 26.9 μmol/L, respectively",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12077735",
+     "doi": "10.1053/meta.2002.32800",
+     "title": "Hydroxocobalamin reduces hyperhomocysteinemia in end-stage renal disease",
+     "first_author": "Elian",
+     "year": 2002,
+     "journal": "Metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Patients with higher baseline plasma tHcy concentrations had the greatest response",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38432716",
+     "doi": "10.1016/j.ajcnut.2023.12.021",
+     "title": "Dosage exploration of combined B-vitamin supplementation in stroke prevention: a meta-analysis and systematic review",
+     "first_author": "Zhang",
+     "year": 2024,
+     "journal": "Am J Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "In contrast, no benefit of combined supplementation was found in fortified areas (RR: 1.04; 95% CI: 0.94, 1.16).",
      "funding_or_coi": null
     }
    ],
@@ -1160,7 +1196,7 @@
      "year": 2016,
      "journal": "Nutrients",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "Vitamin B12 and vitamin B₆ supplementation did not lead to a statistically significant change in homocysteine.",
      "funding_or_coi": null
     }
@@ -1659,20 +1695,24 @@
    "effect": "mixed",
    "direction": "neutral",
    "studies": 0,
-   "studies_basis": "We found no trial of B12 alone that tracked cancer. Seven trials of B12 with folic acid did (about 37,500 people; the two Norwegian ones were analyzed together), so they are described here but not counted.",
+   "studies_basis": "We found no trial of B12 alone that tracked cancer. At least eight trials of B12 with folic acid did (about 39,600 people; the two Norwegian ones were analyzed together), so they are described here but not counted. HOST's cancer result comes from the 2013 pool of 13 trials.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "Unclear",
    "grade_override": null,
-   "grade_reason": "We found no trial that tested B12 by itself for this. Three of the seven trials we found that mixed it with folic acid saw more cancer. Four saw no clear difference.",
+   "grade_reason": "We found no trial that tested B12 by itself for this. Three of the eight trials we could check that mixed it with folic acid saw more cancer. Five saw no clear difference.",
    "safety_label": "Not settled",
-   "effect_number": "Folic acid + B12: HR 1.21 (95% CI 1.03 to 1.41; two Norwegian trials, Ebbing 2009), HR 1.25 (1.00 to 1.53; B-PROOF), HR 0.97 (0.79 to 1.18; with B6, WAFACS), RR 0.86 (0.70 to 1.07; with B6, VITATOPS), HR 1.15 (0.85 to 1.55; with B6, SU.FOL.OM3), 11.2% vs 10.6% (SEARCH). Folic acid pool, 13 trials: RR 1.06 (0.99 to 1.13). Cohort, men over 55 mcg a day: HR 1.98 (1.32 to 2.97) for lung cancer.",
+   "effect_number": "Folic acid + B12: HR 1.21 (95% CI 1.03 to 1.41; two Norwegian trials, Ebbing 2009), HR 1.25 (1.00 to 1.53; B-PROOF), HR 0.97 (0.79 to 1.18; with B6, WAFACS), RR 0.86 (0.70 to 1.07; with B6, VITATOPS), HR 1.15 (0.85 to 1.55; with B6, SU.FOL.OM3), 11.2% vs 10.6% (SEARCH), RR 0.94 (99% CI 0.61 to 1.47; with B6, HOST). Folic acid pool, 13 trials: RR 1.06 (0.99 to 1.13). Colon and rectal cancer: HR 1.77 (1.08 to 2.90; B-PROOF); 13-trial pool RR 1.07 (99% CI 0.83 to 1.37). Cohort, men over 55 mcg a day: HR 1.98 (1.32 to 2.97) for lung cancer.",
    "real_life": "Put 13 folic acid trials together (49,621 people, many also taking B12) and 77 in 1,000 got cancer on the vitamins, against 73 in 1,000 on placebo. A gap that small could be chance. The two Norwegian trials, analyzed together, saw about 10 in 100 against 8 in 100.",
    "groups": [
     {
      "group": "Trials of B12 with folic acid",
-     "finding": "Three of seven trials found more cancer. The other four, including the two biggest, found no clear difference. Our Vitamin B-Complex page says Caution because they tested that mix, but they can't show what B12 does alone, so it's Unclear here."
+     "finding": "Three of eight trials found more cancer. The other five, including the two biggest, found no clear difference. Our Vitamin B-Complex page says Caution because they tested that mix, but they can't show what B12 does alone, so it's Unclear here."
+    },
+    {
+     "group": "Colon cancer in the trials",
+     "finding": "In one Dutch trial of older adults, 34 in 1,000 got colon or rectal cancer after taking folic acid and B12, against 20 in 1,000 on a dummy pill. An earlier pool of 13 folic acid trials found no clear rise."
     },
     {
      "group": "Men who smoke",
@@ -1683,7 +1723,7 @@
      "finding": "People born with slightly higher B12 had a little more colon cancer, but not more cancer overall."
     }
    ],
-   "dose": "20 to 1,000 mcg a day with folic acid in the trials",
+   "dose": "20 to 2,000 mcg a day with folic acid in the trials",
    "duration": "2 to 7 years",
    "plain_english": "The headlines come from real studies, but they don't show that B12 causes cancer. If you're low or vegan, this isn't a reason to skip it. If your level is fine, especially if you're a man who smokes, there's no proven upside to years of high doses.",
    "sources": [
@@ -1736,7 +1776,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Four trials of B12 with folic acid found no clear difference in cancer, including the two biggest (12,064 and 8,164 people). So did the pool of 13 folic acid trials.",
+   "counter_evidence": "Five trials of B12 with folic acid found no clear difference in cancer, including the two biggest (12,064 and 8,164 people). So did the pool of 13 folic acid trials.",
    "counter_sources": [
     {
      "pmid": "20571015",
@@ -1796,6 +1836,18 @@
      "type": "meta-analysis",
      "read": "full_text",
      "finding_quote": "had no significant effect on overall cancer incidence",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17848650",
+     "doi": "10.1001/jama.298.10.1163",
+     "title": "Effect of homocysteine lowering on mortality and vascular disease in advanced chronic kidney disease and end-stage renal disease: a randomized controlled trial",
+     "first_author": "Jamison",
+     "year": 2007,
+     "journal": "JAMA",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Participants received a daily capsule containing 40 mg of folic acid, 100 mg of pyridoxine hydrochloride (vitamin B6), and 2 mg of cyanocobalamin (vitamin B12) or a placebo.",
      "funding_or_coi": null
     }
    ]
@@ -2710,13 +2762,11 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Scite check pending: the daily limit was used up. DOIs were checked with OpenAlex instead.",
   "Ellis & Nasser 1973 has no abstract on PubMed. Its result was read from the abstract shown by Consensus, so there is no quote.",
   "Martínez-Noguera 2026 was read as an abstract through OpenAlex; the journal's site (mdpi.com) was blocked.",
-  "Cancer Risk is Unclear because no trial tested B12 alone. Of seven trials of folic acid mixes, three saw more cancer and four saw no clear difference. HOPE-2 and HOST also recorded cancer, but we could only see them inside the 13-trial folic acid pool. In VITATOPS, people with diabetes had more cancer on the vitamins and people without it had less, in an unplanned analysis.",
-  "Blood B12 is not in the cut-off table. Homocysteine is graded by the house line (3 is clearly noticeable): 4.15, with the whole range above 3, so moderate.",
+  "Cancer Risk: HOPE-2 and VITRO also recorded cancer with folic acid mixes, but we could only see them inside the 13-trial folic acid pool, so the count of eight is a minimum. In VITATOPS, people with diabetes had more cancer on the vitamins and people without it had less, in an unplanned analysis.",
+  "Blood B12 is not in the cut-off table. Homocysteine is graded by the house line (3 is clearly noticeable): 4.15, with the whole range above 3, so moderate. The review's full text is closed. Five of the 21 B12 trials in its reference list were in people on dialysis, and we can't see their weight. Without them the average could be smaller, but the grade is B whether the effect is moderate or small.",
   "Hill 2013, Kwok 2017 and Yaqub 1992 were read as abstracts only.",
-  "Insin 2026 reports p = 0.008 for 1 of 20 vs 4 of 20, which does not fit those counts.",
   "Crohn's disease without bowel surgery did not raise the risk of a shortage in one review (Battat 2014), and a 2025 review found no clear difference in B12 levels between people with celiac disease and others. Both are named as risks mainly when untreated or after surgery.",
   "We did not find a good study of whether B12 pills contain what the label says.",
   "Pregnancy: a Nepal trial saw slightly worse early infant motor scores with B12, while an Indian trial saw better mental scores with 250 than 50 mcg. Not settled."

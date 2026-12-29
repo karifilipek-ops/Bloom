@@ -1,7 +1,7 @@
 {
  "slug": "glucosamine",
  "name": "Glucosamine",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "If your joints are healthy, skip it: there's no solid proof glucosamine protects them. If you have knee arthritis, the best trials say you probably won't feel a difference. The results that look good come mostly from small trials and from one prescription brand, in studies its maker often paid for.",
@@ -1310,7 +1310,7 @@
    "grade_override": null,
    "grade_reason": "The two trials disagree. The one with a placebo saw a small rise, and a smaller one without a placebo saw none. Health records also link glucosamine to more glaucoma, but records can't prove the cause.",
    "safety_label": "May raise eye pressure a bit",
-   "effect_number": "Esfandiari 2017: 12.4 to 13.5 mmHg on glucosamine and 13.0 to 13.0 on placebo over 3 months (P = 0.002). A rise of 2 mmHg or more: 34.1% vs 12.5% (P = 0.023). Yuenyongviwat 2019: no difference over 6 months. FinnGen health records: HR 1.95 for glaucoma (no margin of error in the summary).",
+   "effect_number": "Esfandiari 2017: 12.4 to 13.5 mmHg on glucosamine and 13.0 to 13.0 on placebo over 3 months (P = 0.002). A rise of 2 mmHg or more: 34.1% vs 12.5% (P = 0.023). Yuenyongviwat 2019: no difference over 6 months. FinnGen health records: HR 1.95 (95% CI 1.73 to 2.21) for glaucoma.",
    "real_life": "Over 3 months, eye pressure went up about 1 point on glucosamine, from 12.4 to 13.5, and stayed at 13 on placebo. About 1 in 3 people on glucosamine had a rise of 2 points or more, against about 1 in 8 on placebo.",
    "groups": [
     {
@@ -1350,7 +1350,7 @@
      "year": 2024,
      "journal": "Journal of glaucoma",
      "type": "observational",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "It may be prudent for ophthalmologists to elicit any history of glucosamine use from their patients and advise them accordingly.",
      "funding_or_coi": null
     }
@@ -1377,7 +1377,7 @@
      "year": 2024,
      "journal": "Journal of glaucoma",
      "type": "observational",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "no significant association between glucosamine and IOP was detected in subjects with a diagnosis of glaucoma",
      "funding_or_coi": null
     }
@@ -1946,7 +1946,7 @@
   "upper_limit": "We found no official upper limit. The usual 1,500 mg a day has been used in trials for up to 3 years, with side effects about as common as on placebo. Up to 2,000 mg a day has been tested for 12 to 16 weeks. Above that, we know little.",
   "side_effects": "Most people do fine. Across trials, side effects were about as common on glucosamine as on placebo. It may raise eye pressure a little in some people. Rare problems include liver injury, kidney injury and allergic reactions.",
   "interactions": "Warfarin is the main one, because reports describe blood getting too thin. If you take diabetes medicine, check your sugar more often when you start. Trials don't show a rise, but people close to diabetes haven't been studied well. Glucosamine itself didn't come up as a banned substance in our reading, but we couldn't open the official anti-doping list. Any supplement can be contaminated or badly labeled, so if you're drug tested, check the current list and buy one certified by a sport testing program.",
-  "talk_to_clinician_first": "Ask first if you take warfarin or another blood thinner, or have diabetes, glaucoma or high eye pressure, kidney or liver disease, asthma, or a shellfish allergy. If you have glaucoma, tell your eye doctor you take it. If you're pregnant or breastfeeding, leave it alone: we searched and found no study showing it's safe then. Labels aren't always right either. One lab found the amounts matched in products that paired it with chondroitin, but the glucosamine wasn't the sulfate kind the label promised.",
+  "talk_to_clinician_first": "Ask first if you take warfarin or another blood thinner, or have diabetes, glaucoma or high eye pressure, kidney or liver disease, asthma, or a shellfish allergy. If you have glaucoma, tell your eye doctor you take it. If you're pregnant or breastfeeding, leave it alone unless your doctor says it's fine. The one study we found followed 54 women who took it while pregnant and saw no rise in birth defects, but that's too few to call it safe. We found no safety study in breastfeeding. Labels aren't always right either. One lab found the amounts matched in products that paired it with chondroitin, but the glucosamine wasn't the sulfate kind the label promised.",
   "sources": [
    {
     "pmid": "15846645",
@@ -2040,7 +2040,7 @@
     "year": 2024,
     "journal": "Journal of glaucoma",
     "type": "observational",
-    "read": "abstract",
+    "read": "full_text",
     "finding_quote": "It may be prudent for ophthalmologists to elicit any history of glucosamine use from their patients and advise them accordingly.",
     "funding_or_coi": null
    },
@@ -2114,6 +2114,30 @@
     "type": "other",
     "read": "abstract",
     "finding_quote": "1D NMR spectra revealed the presence of non-sulfated instead of sulfated glucosamine in the formulations and thus in disagreement with the claims declared on the label.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "17439379",
+    "doi": "10.1089/jwh.2006.0149",
+    "title": "Glucosamine use in pregnancy: an evaluation of pregnancy outcome.",
+    "first_author": "Sivojelezova A",
+    "year": 2007,
+    "journal": "Journal of women's health (2002)",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "These limited data suggest no increased risk for major malformations or other adverse fetal effects following the use of GLS during pregnancy.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "30000928",
+    "doi": null,
+    "title": "Glucosamine",
+    "first_author": "LactMed",
+    "year": 2021,
+    "journal": "LactMed (book chapter in PubMed)",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Although no studies exist on the use of glucosamine sulfate during breastfeeding, its use by a nursing mother is unlikely to adversely affect the breastfed infant.",
     "funding_or_coi": null
    }
   ]
@@ -2332,7 +2356,6 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Scite check pending: the daily limit was used up. OpenAlex matched every DOI checked and flagged no retractions. Entries with no DOI (PMIDs 28790224, 34602400, 12463294, 18756654, 7023675) were confirmed in PubMed only.",
   "Joint Pain sits on a line. The newest pool of all trials is about 9 points of 100 by our conversion (SMD times 25, the spread Wandel 2010 used), but it touches zero and vanishes once corrected for small trials. The large trials give 4 points, under our 5-point line. The lead ruled small effect, low consistency, C. The reviewer had argued for D.",
   "Cartilage Loss: Knapik 2018, Durmus 2012, Fransen 2015, Runhaar 2016 and Landsmeer 2016 were read as abstracts only.",
   "EFSA 2011 was read as an abstract only. We don't know which reports it shares with the FDA and WHO lists.",
@@ -2340,8 +2363,7 @@
   "We read Eriksen 2014 only as an abstract, so we couldn't check which recent trials are among its 25.",
   "GAIT's result for glucosamine alone in people with moderate to severe pain isn't in the abstract, and we couldn't open the full paper. We only say the abstract doesn't report a win.",
   "Seven of the 12 blood sugar trials come from a review partly paid for by a glucosamine maker. The five we read directly agree with it.",
-  "We couldn't open the WADA banned list from here, so the drug-testing advice stays general.",
-  "Wang 2022 (PMID 35924114) was left out because it's been retracted."
+  "We couldn't open the WADA banned list from here, so the drug-testing advice stays general."
  ],
  "search_log": [
   {
@@ -2528,6 +2550,16 @@
    "tool": "OpenAlex resolve_references",
    "query": "75 DOIs and PMIDs, then 13 more after the review",
    "results": "83 matched, 0 retracted, 5 without a DOI not found"
+  },
+  {
+   "tool": "PubMed",
+   "query": "glucosamine[tiab] AND (pregnancy[tiab] OR lactation[tiab] OR breastfeeding[tiab]) AND humans[mh]",
+   "results": "26, first 20 listed, one on safety in pregnancy found (PMID 17439379)"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "glucosamine AND (lactation OR breastfeeding) AND (LactMed OR infant) AND supplement",
+   "results": "2, one useful (LactMed, PMID 30000928): no studies exist in breastfeeding"
   }
  ]
 }

@@ -1,0 +1,238 @@
+{
+ "slug": "elderberry",
+ "checked": "2026-12-29",
+ "retracted": [],
+ "opened": [
+  {
+   "pmid": "33827515",
+   "doi": "10.1186/s12906-021-03283-5",
+   "how": "full_text",
+   "for": "Cold Duration, Inflammation",
+   "confirms": true,
+   "note": "Flu -2.68 days, 87 people, very low certainty; CRP 1.3 and 0.9; no cytokine storm studies found."
+  },
+  {
+   "pmid": "27023596",
+   "doi": "10.3390/nu8040182",
+   "how": "full_text",
+   "for": "Cold Duration, Respiratory Infections",
+   "confirms": true,
+   "note": "12 of 158 against 17 of 154; 4.75 against 6.88 days."
+  },
+  {
+   "pmid": "32929634",
+   "doi": "10.1007/s11606-020-06170-w",
+   "how": "abstract",
+   "for": "Cold Duration",
+   "confirms": true,
+   "note": "5.3 against 4.9 days, 87 people. The 7.3 against 5.1 subgroup figure is not in the abstract and could not be rechecked here."
+  },
+  {
+   "pmid": "42839197",
+   "doi": "10.1002/ptr.70464",
+   "how": "full_text",
+   "for": "Cold Duration",
+   "confirms": true,
+   "note": "Its elderberry evidence is Hawkins 2019 only, and it leaves out Macknin 2020."
+  },
+  {
+   "pmid": "32647531",
+   "doi": "10.1186/s12986-020-00471-x",
+   "how": "full_text",
+   "for": "Blood Glucose",
+   "confirms": true,
+   "note": "No effect on glucose. Exactly 30 people had elderberry alone; the row counts 65 and says the real number is lower."
+  },
+  {
+   "pmid": "37432227",
+   "doi": "10.3390/nu15092072",
+   "how": "full_text",
+   "for": "Blood Glucose",
+   "confirms": true,
+   "note": "9 people analysed, p=0.317, 19.5 g sugar per 6 oz."
+  },
+  {
+   "pmid": "39458549",
+   "doi": "10.3390/nu16203555",
+   "how": "full_text",
+   "for": "Blood Glucose",
+   "confirms": true,
+   "note": "18 people, 24% lower, but the placebo had about 15 g more sugar."
+  },
+  {
+   "pmid": "38673938",
+   "doi": "10.3390/ijms25084352",
+   "how": "full_text",
+   "for": "Inflammation",
+   "confirms": false,
+   "note": "It did compare with placebo; see c1. Standard CRP is not reported. Grade unaffected."
+  },
+  {
+   "pmid": "39233452",
+   "doi": "10.1002/acr2.11735",
+   "how": "full_text",
+   "for": "Inflammation, safety",
+   "confirms": true,
+   "note": "11 of 19 elderberry users had a flare or onset."
+  },
+  {
+   "pmid": "35602846",
+   "doi": "10.7759/cureus.24250",
+   "how": "full_text",
+   "for": "Liver Injury",
+   "confirms": true,
+   "note": "Aged 60, autoimmune thyroid disease, several years of use, kept on azathioprine."
+  },
+  {
+   "pmid": "38596626",
+   "doi": "10.3892/mco.2024.2734",
+   "how": "full_text",
+   "for": "Liver Injury",
+   "confirms": true,
+   "note": "Aged 65, enzymes normal by two weeks, pazopanib restarted at half dose."
+  },
+  {
+   "pmid": "19793846",
+   "doi": "10.3945/jn.109.113126",
+   "how": "abstract",
+   "for": "LDL, Glucose, Inflammation, Liver Injury",
+   "confirms": true,
+   "note": "52 women, 12 weeks, no significant change."
+  },
+  {
+   "pmid": "14749743",
+   "doi": "10.1038/sj.ejcn.1601773",
+   "how": "abstract",
+   "for": "LDL Cholesterol",
+   "confirms": true,
+   "note": "34 people, 2 weeks, change not significant; total cholesterol only."
+  },
+  {
+   "pmid": "42196994",
+   "doi": "10.3390/nu18101534",
+   "how": "full_text",
+   "for": "Newer evidence",
+   "confirms": true,
+   "note": "2026 narrative review that praises elderberry, but adds no new elderberry-only trial and pools nothing. Does not move a grade."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/inflammation/studies_basis",
+   "now": "In the second, only 12 of the 24 people gave blood, and the changes it reports are before and after, not against placebo.",
+   "should_be": "In the second, only 12 of the 24 people gave blood. One less common marker ended lower than on placebo, and most of the others didn't differ.",
+   "why": "The full paper does compare with placebo, so our sentence is factually wrong. The grade stays D: two small trials. The source's read field should become full_text.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "38673938",
+     "doi": "10.3390/ijms25084352",
+     "quote": "placebo–control levels were significantly higher than elderberry at 6 months [t (34.20) = 2.37, p = 0.02"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Scite check pending: its daily limit was used up. All cited DOIs matched in Open",
+   "verdict": "settled",
+   "note": "All sources compared with Retraction Watch on 2026-12-29: none listed."
+  },
+  {
+   "line": "Cold Duration mixes colds and flu, as the claim list defines it. Colds alone wou",
+   "verdict": "accept",
+   "note": "The page says four of five trials were flu and that colds alone would be too little research."
+  },
+  {
+   "line": "Kong 2009 isn't on PubMed. Its result comes from the Macknin 2020 and Wieland 20",
+   "verdict": "accept",
+   "note": "Wieland 2021 full text confirms: 64 people, individual symptoms, no overall duration, HerbalScience."
+  },
+  {
+   "line": "The two Zakay-Rones trials, Curtis 2009 and Murkovic 2004 were read as abstracts",
+   "verdict": "accept",
+   "note": "No free full text for these four. The page claims nothing beyond the abstracts and the Wieland review, and says neither fat trial found a clear change."
+  },
+  {
+   "line": "The COVID-19 trial (NCT05489770, 204 people, same syrup) has results on the regi",
+   "verdict": "matters",
+   "note": "Registry record confirms 204 people, completed, results posted, serious events 1/102 vs 0/102. Symptom results still unseen: the tool omits them and the site is blocked. The page makes no claim about the result, so nothing on it is wrong now."
+  },
+  {
+   "line": "NCT00375115 (about 100 people with flu planned, linked to the Sambucol maker) is",
+   "verdict": "settled",
+   "note": "Registry: completed 2009-09, 100 planned, Razei Bar as collaborator, no results posted. The page is right."
+  },
+  {
+   "line": "PRE-LAUNCH CHECK: ACTRN12615000506594 (Australian registry, Sambucol syrup withi",
+   "verdict": "matters",
+   "note": "Registry site blocked. Wieland 2021 says two finished Sambucol trials in colds or flu were unpublished then; we could not see which. No publication found in PubMed or OpenAlex. Cold Duration stays C unless a result appears, but a large unpublished cold trial is worth a line."
+  },
+  {
+   "line": "NCT05435144 (420 people planned, 13 weeks of daily capsules, maker-backed) is th",
+   "verdict": "accept",
+   "note": "Registry status is now unknown, 420 planned, no results. Nothing for the page to change."
+  },
+  {
+   "line": "The 1983 California poisoning report (CDC, PMID 6422238) couldn't be opened: cdc",
+   "verdict": "accept",
+   "note": "PubMed has the record without an abstract. The page gives no counts and says the cause isn't settled."
+  },
+  {
+   "line": "Weissman 2020, the first pancreatitis case report (PMID 31571105), has no abstra",
+   "verdict": "accept",
+   "note": "PubMed has it without an abstract. The page says only that reports exist and the cause is unproven."
+  },
+  {
+   "line": "The syrup's sugar content (70% glucose syrup) comes from the trial registry, whi",
+   "verdict": "accept",
+   "note": "Registry record confirms 70% glucose syrup and 29.4% elderberry juice. The page says the gummies were of all kinds."
+  },
+  {
+   "line": "Orhan 2024 was written by the American Botanical Council, and the samples it cou",
+   "verdict": "accept",
+   "note": "The page says a 2024 review of 695 samples counted about 1 in 6. It does not call that the rate on the average shelf."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://clinicaltrials.gov/api/v2/studies/NCT05489770",
+   "would_settle": "Symptom results of the 204-person COVID-19 trial",
+   "matters": true
+  },
+  {
+   "url": "https://www.anzctr.org.au/ACTRN12615000506594.aspx",
+   "would_settle": "Whether a 200-person Sambucol cold and flu trial finished and went unpublished",
+   "matters": true
+  },
+  {
+   "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/00000311.htm",
+   "would_settle": "Details of the 1983 California poisoning",
+   "matters": false
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7661609/",
+   "would_settle": "Recheck of the 7.3 against 5.1 day subgroup figure in Macknin 2020",
+   "matters": false
+  },
+  {
+   "url": "https://www.sciencedirect.com/science/article/pii/S0022316622066081/pdf",
+   "would_settle": "Exact blood fat, glucose and liver numbers in Curtis 2009",
+   "matters": false
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Read Curtis 2024 in full. It compares elderberry with placebo at each visit. At 6 months Factor D was lower on elderberry (p = 0.02). LDHA, A2M, vasorin and PCYOX1 did not differ, and LDHB leaned toward placebo (p = 0.08). So 'not against placebo' was wrong. The group line on older adults now says the same thing, the hand count result for this trial goes from none to split, and the source is marked full_text. Letter worked out again: two trials, too little research, still D. The line that inflammation signals 'stayed flat or dropped' in people was tested against Wieland 2021 in full and holds, so it stays.",
+   "evidence_pmids": [
+    "38673938",
+    "33827515"
+   ]
+  }
+ ],
+ "decisions_note": "Settled lines taken out of unsure: the Scite check, and NCT00375115 (registry record opened again: completed 2009-09, 100 planned, Razei Bar as partner, no results). Macknin 2020 reopened: PMC sends the abstract only, and Scite's monthly limit is used up, so the 7.3 against 5.1 day figure is still not rechecked. The abstract does say elderberry alone was 2 days worse than placebo alone."
+}

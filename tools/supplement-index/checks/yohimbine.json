@@ -1,0 +1,317 @@
+{
+ "slug": "yohimbine",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "39947542",
+   "who": "Liwei Liu 2025, GFAP molecules on tic disorder (retracted 7/29/2026)",
+   "in": "none of ours",
+   "effect_on_us": "The only Retraction Watch hit for the 'yohimb' pattern. It is an animal/clinical tic-disorder paper that uses yohimbine as a tool, is not cited anywhere in data/yohimbine.json, and sits in no review or hand count behind any row. Nothing moves."
+  },
+  {
+   "pmid": null,
+   "who": "PubMed retraction and expression-of-concern search",
+   "in": "none of ours",
+   "effect_on_us": "yohimbine[tiab] AND (hasretractionin OR hasexpressionofconcernin) AND humans[mh] returned 0 records, so no human yohimbine trial carries a notice. Every counted trial and both pooled reviews (Ernst 1998, the 2021 review) stand."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "23559222",
+   "doi": "10.1007/s00213-013-3088-7",
+   "how": "full_text",
+   "for": "Blood Pressure and Heart Rate (the numbers both rows show)",
+   "confirms": true,
+   "note": "Mean dose 30.2 mg (0.4 mg/kg). Systolic max net change vs placebo 11.65 mmHg, diastolic 5.7, pulse 7.09, and the paper says pulse 'increased steadily over the three hours'. The page's 'about 12 points', 'about 6' and 'about 7 beats... still climbing after 3 hours' all hold."
+  },
+  {
+   "pmid": "39728757",
+   "doi": "10.3390/neurolint16060131",
+   "how": "full_text",
+   "for": "30 mg medical maximum, WADA line, bark 0.2 to 15%, Williams and Al-Kuraishy second-hand results",
+   "confirms": true,
+   "note": "All three page claims are verbatim in the review. Its Table 1 lists Williams 2023 at 5 mg and Al-Kuraishy 2014 as PL vs YHM; the first is wrong (see below), the second is still unverifiable."
+  },
+  {
+   "pmid": null,
+   "doi": "10.3390/muscles1020009",
+   "how": "abstract",
+   "for": "Muscle Endurance, Power Output, Alertness dose (Williams 2022)",
+   "confirms": true,
+   "note": "OpenAlex record of the trial: 'double-blinded crossover design, resistance-trained males (n = 16)... yohimbine hydrochloride (YHM; 2.5 mg)'. The page's 2.5 mg is right and the 2024 review's 5 mg is the review's error. The abstract reports motivation, energy and fatigue, not alertness."
+  },
+  {
+   "pmid": "35118966",
+   "doi": "10.5152/tud.2021.21206",
+   "how": "abstract",
+   "for": "Erectile Function, the B grade",
+   "confirms": true,
+   "note": "PMC served no full text this run, only the abstract: yohimbine alone OR 2.08 (95% CI 1.30-3.32) for erectile function improvement, and no clear gain for 'improved sexual function' alone (P = .07). Matches the row."
+  },
+  {
+   "pmid": "9649257",
+   "doi": "10.1016/s0022-5347(01)63942-9",
+   "how": "abstract",
+   "for": "Erectile Function, the B grade",
+   "confirms": true,
+   "note": "Seven trials, OR 3.85 (CI 2.22 to 6.67), 'Overall methodological quality of these studies was satisfactory'. Supports small effect, moderate consistency, some concerns."
+  },
+  {
+   "pmid": "17214405",
+   "doi": "10.1080/15438620600987106",
+   "how": "abstract",
+   "for": "Body Fat, Body Weight, Muscle Strength, Power Output, Endurance (Ostojic 2006)",
+   "confirms": true,
+   "note": "9.3 to 7.1% body fat, placebo 9.2%, no change in body mass, muscle mass or any performance test. 20 mg a day for 21 days in 20 players, alongside resistance training."
+  },
+  {
+   "pmid": "1960007",
+   "doi": null,
+   "how": "abstract",
+   "for": "Body Fat, Body Weight (Sax 1991)",
+   "confirms": true,
+   "note": "47 men randomized, 33 finished, peak 43 mg a day, 6 months, CT fat distribution. 'Treatment with yohimbine had no effect on any variable in comparison with the control group.'"
+  },
+  {
+   "pmid": "1955308",
+   "doi": null,
+   "how": "abstract",
+   "for": "Body Weight (Kucio 1991)",
+   "confirms": true,
+   "note": "3.55 kg vs 2.21 kg over 3 weeks on 1,000 kcal, 20 women, 5 mg four times a day. Page's 7.8 lb vs 4.9 lb and 'about 3 lb extra' are correct conversions."
+  },
+  {
+   "pmid": "3795978",
+   "doi": null,
+   "how": "abstract",
+   "for": "Body Weight, Blood Pressure, Heart Rate (Berlin 1986)",
+   "confirms": true,
+   "note": "19 people, 18 mg a day, 8 weeks: no difference in body weight, blood pressure or heart rate."
+  },
+  {
+   "pmid": "2015726",
+   "doi": "10.1038/clpt.1991.42",
+   "how": "abstract",
+   "for": "Heart Rate group line (Berlin 1991, 12 mg)",
+   "confirms": true,
+   "note": "'Twelve milligrams of yohimbine moderately but significantly accelerated supine heart rate (mean maximal increase, 7 +/- 3 beats/min)' and at 4, 8 and 12 mg it 'did not modify blood pressure, standing heart rate'. The row's 'no placebo mentioned' caveat is fair: the abstract never names one."
+  },
+  {
+   "pmid": "20442348",
+   "doi": "10.1345/aph.1P060",
+   "how": "abstract",
+   "for": "Anxiety, Heart Rate, side effects (238 poison center cases)",
+   "confirms": true,
+   "note": "238 cases, 2000 to 2006, 98.7% herbal products, tachycardia 43%, anxiety/agitation 33%, and severe outcomes OR 5.81 (about 6 times). Every page figure checks out."
+  },
+  {
+   "pmid": "36115742",
+   "doi": "10.1016/j.ajem.2022.08.053",
+   "how": "abstract",
+   "for": "Blood Pressure real-life case",
+   "confirms": true,
+   "note": "39-year-old woman, sexual enhancement supplement labeled to contain yohimbine, 198/93 one hour later, basal ganglia hemorrhage, prescribed clonidine plus bupropion and desvenlafaxine, and 'lack of confirmatory testing of yohimbine content'. The page's version is accurate."
+  },
+  {
+   "pmid": "19640235",
+   "doi": "10.1080/15563650903081601",
+   "how": "abstract",
+   "for": "upper_limit, the 5 g bodybuilder",
+   "confirms": true,
+   "note": "5 g, repeated seizures, Glasgow Coma Score 3 'requiring orotracheal intubation'. 'Needed a breathing tube' is right."
+  },
+  {
+   "pmid": "19876857",
+   "doi": "10.1007/BF03178272",
+   "how": "abstract",
+   "for": "side_effects, priapism",
+   "confirms": true,
+   "note": "'Management required insertion of a proximal cavernosal spongiosum shunt (Quackles shunt) in the operating room.' The surgery line holds."
+  },
+  {
+   "pmid": "23846025",
+   "doi": "10.1093/jat/bkt057",
+   "how": "abstract",
+   "for": "upper_limit, three deaths",
+   "confirms": true,
+   "note": "Two deaths ruled acute yohimbine intoxication (7,400 and 5,400 ng/mL)."
+  },
+  {
+   "pmid": "33529997",
+   "doi": "10.1016/j.forsciint.2021.110705",
+   "how": "abstract",
+   "for": "upper_limit, three deaths",
+   "confirms": true,
+   "note": "Four poisonings, one death at 5,631 ng/mL, 'yohimbine poisoning appears to be the most likely cause of death'. Two plus one makes the page's three."
+  },
+  {
+   "pmid": "26391406",
+   "doi": "10.1002/dta.1849",
+   "how": "abstract",
+   "for": "Forms and the label myth",
+   "confirms": true,
+   "note": "49 brands, only 11 (22%) listed a quantity, most of those inaccurate at 23% to 147%, serving content from none detected to 12.1 mg. All as written."
+  },
+  {
+   "pmid": "40679500",
+   "doi": "10.1080/15563650.2025.2515242",
+   "how": "abstract",
+   "for": "Forms, the 2025 label test",
+   "confirms": false,
+   "note": "The 12 products were bought as Eria jarensis orchid supplements, not as yohimbine products. The abstract says they 'contained inaccurately labeled quantities of caffeine, theobromine, hordenine, yohimbine...' and that four contained an undeclared stimulant. It never says any label listed yohimbine (see c1, c2)."
+  },
+  {
+   "pmid": "42190597",
+   "doi": "10.1016/j.jpsychires.2026.05.033",
+   "how": "abstract",
+   "for": "Anxiety, newest evidence",
+   "confirms": true,
+   "note": "2026 meta-analysis of 123 panic provocation studies: yohimbine DOR 7.87 (95% CI 1.12 to 55.13), GRADE certainty very low. Already cited in the row and consistent with the Caution grade."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "forms/0/what_we_know",
+   "now": "In 2025, none of 12 sports supplements tested, some listing yohimbine, had an accurate label.",
+   "should_be": "In 2025, 12 sports supplements sold as containing the orchid Eria jarensis were tested, and none was accurately labeled: the yohimbine in them was one of the ingredients whose amount was wrong.",
+   "why": "The source tested products bought as Eria jarensis supplements, not products labeled as yohimbine, and it never says any label listed yohimbine. As written, a visitor reads it as a second test of yohimbine-labeled brands, which it isn't. The finding still belongs here (yohimbine quantities in those products were inaccurate), but as what it is.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "40679500",
+     "doi": "10.1080/15563650.2025.2515242",
+     "quote": "None of the 12 Eria jarensis supplements analyzed were accurately labeled. The products contained inaccurately labeled quantities of caffeine, theobromine, hordenine, yohimbine, N,N-dimethylphenethylamine, and synephrine."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "forms/2/what_we_know",
+   "now": "A 2025 test of 12 sports supplements, some listing yohimbine, found none with an accurate label.",
+   "should_be": "A 2025 test of 12 sports supplements sold as containing the orchid Eria jarensis found none with an accurate label, and yohimbine was one of the ingredients whose amount was wrong. Four of the 12 held a stimulant that wasn't on the label at all.",
+   "why": "Same source, same problem as c1: the products were not yohimbine-labeled, and the paper does not say their labels listed yohimbine. In the blends section the honest point is the undeclared stimulant, which the paper does state.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "40679500",
+     "doi": "10.1080/15563650.2025.2515242",
+     "quote": "Four of 12 products contained an undeclared stimulant. In addition, two of these products contained the United States Food and Drug Administration-prohibited stimulant 1,4-dimethylamylamine."
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Scite check pending: the daily limit was used up on 2026-12-23. OpenAlex matched",
+   "verdict": "settled",
+   "note": "Every source was compared with the whole Retraction Watch database on 2026-12-29 (retractions.py) and with PubMed's retraction and expression-of-concern flags. Neither finds a notice on any yohimbine human trial, including the PMID-only papers (Greenway 1987, Kucio 1991, Sax 1991, Berlin 1986, Berlan 1991, Kennedy 1995, Henauer 1984)."
+  },
+  {
+   "line": "Yeragani 2003 and Gurguis 1997 share an author (Uhde), so some panic patien",
+   "verdict": "accept",
+   "note": "Possible patient overlap can't be removed without the full papers. Even counting the two as one, Anxiety stays a Caution safety row with the same groups and warnings."
+  },
+  {
+   "line": "Berlin 1991 (4, 8 and 12 mg): PubMed tags it double-blind and random, but ne",
+   "verdict": "accept",
+   "note": "I reopened the abstract (PMID 2015726): it is tagged double-blind and random allocation but never names a placebo, so leaving it out of the counts is the conservative call. As the line says, counting it would move no grade."
+  },
+  {
+   "line": "Phillips 2000 rated anxiety, but its summary only lists what changed, so it ",
+   "verdict": "accept",
+   "note": "Only the abstract is reachable (no PMC copy) and it lists changed variables only. Counting it as no change is the cautious reading for a Caution row."
+  },
+  {
+   "line": "Erectile Function: Susset 1989 and Sonda 1990 don't state a test against pla",
+   "verdict": "accept",
+   "note": "Both abstracts reopened: Susset reports 34% full or partial response with 3 placebo responders, Sonda 33% on yohimbine alone vs 15% on placebo alone, neither with a between-group test. Even dropping Susset from the benefit column leaves 10 trials, small effect, moderate consistency, so the row stays B."
+  },
+  {
+   "line": "Riley's trial is from 1989, and we read the 2010 reprint. Read only as a sum",
+   "verdict": "accept",
+   "note": "No full text available through any tool this run. It is one of 11 trials and the B grade does not rest on its size."
+  },
+  {
+   "line": "Elkins 2026 (conference summary, resting metabolic rate and exercise, DOI 10",
+   "verdict": "accept",
+   "note": "Still no readable text, so there is still no Metabolic Rate row. Leaving the row out is the right call under the rubric."
+  },
+  {
+   "line": "Al-Kuraishy 2014 (20 students, 5 mg, cycling): the 2024 review says placebo,",
+   "verdict": "matters",
+   "note": "Not in PubMed (no record for the author with yohimbine) and not in OpenAlex, and the trial has no DOI, so the placebo question is still open. The 2024 review's Table 1 lists it as 'PL, YHM', but that same table misstates Williams' dose, so it is not reliable on its own. If a placebo is confirmed, Power Output becomes 4 trials with mixed results and a C, and Endurance goes to 3 trials. Finding the journal copy would settle it."
+  },
+  {
+   "line": "Australia: a 2015 paper says yohimbine HCl is restricted there. We left it o",
+   "verdict": "accept",
+   "note": "Regulator sites stay unreachable from this session, and the page is honest without the Australian line."
+  },
+  {
+   "line": "US: we couldn't open an FDA page on whether yohimbine HCl can legally be sol",
+   "verdict": "accept",
+   "note": "Still unopened. The page's narrower 'a 2015 paper lists yohimbine HCl as a prescription drug in the US' is supported by the source we did read."
+  },
+  {
+   "line": "Antidepressants: the two fluoxetine trials were read as summaries, which don",
+   "verdict": "accept",
+   "note": "No full text available. The page already says only that the combination has been tested under medical care with doses set by blood pressure, which is what the abstracts support."
+  },
+  {
+   "line": "Berlin 1989 (letter titled 'does not facilitate weight loss') may be the 1986",
+   "verdict": "accept",
+   "note": "Reopened: PMID 2595649 is a 1989 Therapie letter with no abstract in PubMed, so whether it reports the 1986 cohort again cannot be settled. Leaving it out of the Body Weight count (4 trials) is the safe choice; adding it as a second no-change trial would not move the D."
+  },
+  {
+   "line": "Williams 2022 says 2.5 mg, while the 2024 review by a related group lists 5 ",
+   "verdict": "settled",
+   "note": "The trial's own abstract (OpenAlex W4287219563) says 'yohimbine hydrochloride (YHM; 2.5 mg)'. The page's 2.5 mg is right; the 2024 review's table is wrong. Worth keeping a one-line note in the file so nobody 'corrects' it back."
+  },
+  {
+   "line": "Older trials often just say 'yohimbine', without saying it was the HCl form.",
+   "verdict": "accept",
+   "note": "A limit of the old literature that can't be removed. The Forms section already tells the visitor that no trial tested bark on its own."
+  },
+  {
+   "line": "Restrictions were read in papers, not in the laws themselves, because the reg",
+   "verdict": "matters",
+   "note": "The 'It's banned in sport' myth and the tested-athletes line rest on a 2024 review's reading of the WADA list, not on the list itself, which is reissued every January. The page hedges with 'Check the current list', but if the 2027 list adds yohimbine the myth would read as wrong. Someone should open the current WADA list before launch."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.mdpi.com/2813-0413/1/2/9",
+   "would_settle": "The full text of Williams 2022 (bench press reps to failure, exact rep counts, alertness wording).",
+   "matters": false
+  },
+  {
+   "url": "Scite read_fulltext (monthly account limit reached; account-level, not a page)",
+   "would_settle": "Body text of the MDPI and Elsevier papers that PMC does not serve, including Williams 2022 and Al-Kuraishy 2014 if indexed.",
+   "matters": false
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "partly",
+   "why": "Abstract opened again (PubMed and OpenAlex agree): the 12 products were bought as Eria jarensis supplements, none was accurately labeled, and yohimbine is named among the wrong amounts. So the old line hid what was tested. The proposed wording 'the yohimbine in them' suggested all 12 held yohimbine, which the abstract doesn't say, so the page now says only that yohimbine was one of the ingredients with a wrong amount. Source quote made longer to show it.",
+   "evidence_pmids": [
+    "40679500"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "Same abstract: 'Four of 12 products contained an undeclared stimulant.' The page now says what the products were and gives the four. The yohimbine amount is left to the HCl form so it isn't said twice. Source quote changed to match.",
+   "evidence_pmids": [
+    "40679500"
+   ]
+  }
+ ],
+ "second_reader_notes": [
+  "Williams 2022 dose settled: the trial's own abstract (OpenAlex W4287219563) says 2.5 mg. The 2024 review's 5 mg is wrong. Line taken out of unsure, with the Scite line.",
+  "Al-Kuraishy 2014 still open. The 2024 review (PMID 39728757, full text) gives results 'with YHM compared to PL', which RUBRIC.md would normally let us count from a review. It stays uncounted because the trial's own summary contradicts it and the same review gets another trial's dose wrong. Hosts for the paper (iasj.rdd.edu.iq, researchgate.net) are blocked here.",
+  "The current WADA list still couldn't be opened (wada-ama.org, usada.org blocked)."
+ ]
+}

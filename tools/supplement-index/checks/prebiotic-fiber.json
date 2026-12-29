@@ -1,0 +1,480 @@
+{
+ "slug": "prebiotic-fiber",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "24706266",
+   "who": "Shakeri 2014, synbiotic bread, type 2 diabetes (expression of concern)",
+   "in": "Wang 2019 (one of the 14 pooled for Blood Glucose, synbiotic v the same bacteria without inulin); cited by Talukdar 2024 (LDL, Body Weight)",
+   "effect_on_us": "It found no effect on fasting glucose or LDL, so it doesn't drive either drop. Wang's leave-one-out check found no single study drove the result. Both rows are already C. No change."
+  },
+  {
+   "pmid": "25196301",
+   "who": "Tajadadi-Ebrahimi 2014, synbiotic bread, type 2 diabetes (expression of concern)",
+   "in": "Cited by Talukdar 2024, McLoughlin 2017 and Zhang 2025. Not in Wang 2019's references under this title",
+   "effect_on_us": "A synbiotic (bacteria plus inulin) trial, not a prebiotic one. No effect on fasting glucose or CRP. McLoughlin and Zhang pool synbiotics separately from the prebiotic numbers we quote. No change."
+  },
+  {
+   "pmid": "26430929",
+   "who": "Bahmani 2016, synbiotic bread, type 2 diabetes (retracted)",
+   "in": "Cited by Talukdar 2024 (LDL, Body Weight); whether it is in either pool couldn't be read",
+   "effect_on_us": "A synbiotic (bacteria plus inulin) trial, not a prebiotic one. At most one small trial of 38 (LDL) or 36 (weight). LDL is C at very low certainty and weight is D. No grade effect."
+  },
+  {
+   "pmid": "23786900",
+   "who": "Asemi 2014, synbiotic food, type 2 diabetes (retracted)",
+   "in": "Cited by McLoughlin 2017 and Zhang 2025 (Inflammation)",
+   "effect_on_us": "A synbiotic (bacteria plus inulin) trial, not a prebiotic one. Both reviews pool synbiotics separately. No change."
+  },
+  {
+   "pmid": "25079465",
+   "who": "Taghizadeh 2014, synbiotic food, pregnancy (expression of concern)",
+   "in": "Cited by McLoughlin 2017",
+   "effect_on_us": "Same: synbiotic, pooled separately."
+  },
+  {
+   "pmid": "29649996",
+   "who": "Nasri 2018, synbiotic, polycystic ovary syndrome (expression of concern)",
+   "in": "Cited by Zhang 2025",
+   "effect_on_us": "Same."
+  },
+  {
+   "pmid": "28490394",
+   "who": "Zamani 2017, synbiotic, rheumatoid arthritis (expression of concern)",
+   "in": "Cited by Zhang 2025",
+   "effect_on_us": "Same."
+  },
+  {
+   "pmid": "29079990",
+   "who": "Farrokhian 2017, synbiotic, diabetes and heart disease (expression of concern)",
+   "in": "Cited by Zhang 2025",
+   "effect_on_us": "Same."
+  },
+  {
+   "pmid": "28786012",
+   "who": "Karamali 2017, synbiotic, gestational diabetes (expression of concern)",
+   "in": "Cited by Zhang 2025",
+   "effect_on_us": "Same."
+  },
+  {
+   "pmid": "34555852",
+   "who": "De Cosmi 2023, review of FOS (retracted)",
+   "in": "none of ours",
+   "effect_on_us": "None. No flagged trial tested a prebiotic on its own, and OpenAlex shows none in the reference list of Nagy 2023 (Gut Bacteria)."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "41156499",
+   "doi": "10.3390/nu17203246",
+   "how": "full_text",
+   "for": "Constipation",
+   "confirms": false,
+   "note": "0.99 is after dropping an outlier; all 5 trials give 0.84. The 'about 1 extra a week' holds."
+  },
+  {
+   "pmid": "31805963",
+   "doi": "10.1186/s12967-019-02159-0",
+   "how": "full_text",
+   "for": "Blood Glucose",
+   "confirms": false,
+   "note": "Number and range right. One trial is pooled twice, and trials outside Iran show no clear drop."
+  },
+  {
+   "pmid": "23641355",
+   "doi": "10.4093/dmj.2013.37.2.140",
+   "how": "abstract",
+   "for": "Blood Glucose",
+   "confirms": false,
+   "note": "Same trial as 24059649."
+  },
+  {
+   "pmid": "24059649",
+   "doi": "10.3109/09637486.2013.836738",
+   "how": "abstract",
+   "for": "Blood Glucose",
+   "confirms": false,
+   "note": "Same trial as 23641355."
+  },
+  {
+   "pmid": "24332524",
+   "doi": "10.1016/j.nut.2013.09.005",
+   "how": "abstract",
+   "for": "Blood Glucose",
+   "confirms": true,
+   "note": "Glucose fell; may share people with 26860809."
+  },
+  {
+   "pmid": "26860809",
+   "doi": "10.1016/j.ctim.2015.12.010",
+   "how": "abstract",
+   "for": "Blood Glucose",
+   "confirms": true,
+   "note": "27 v 22 women; possible overlap with 24332524, not proven."
+  },
+  {
+   "pmid": "35833477",
+   "doi": "10.1080/10408398.2022.2098246",
+   "how": "abstract",
+   "for": "Gut Bacteria (B)",
+   "confirms": true,
+   "note": "SMD, range, trials and people match. Closed paper; no certainty rating seen. Two BENEO authors not disclosed on our page."
+  },
+  {
+   "pmid": "29757343",
+   "doi": "10.1093/ajcn/nqy041",
+   "how": "abstract",
+   "for": "Gut Bacteria (B)",
+   "confirms": true,
+   "note": "SMD 0.64, 64 studies in all."
+  },
+  {
+   "pmid": "38309832",
+   "doi": "10.1016/j.ajcnut.2023.10.030",
+   "how": "abstract",
+   "for": "LDL Cholesterol; Body Weight",
+   "confirms": true,
+   "note": "All numbers and certainty ratings match. The full paper couldn't plausibly move a C at very low certainty or a D under the trivial line."
+  },
+  {
+   "pmid": "30949662",
+   "doi": "10.1093/ajcn/nqy376",
+   "how": "abstract",
+   "for": "IBS Symptoms",
+   "confirms": true,
+   "note": "54% v 63%, gas numbers match."
+  },
+  {
+   "pmid": "42600900",
+   "doi": "10.1053/j.gastro.2026.07.027",
+   "how": "abstract",
+   "for": "IBS Symptoms",
+   "confirms": true,
+   "note": "Psyllium the clear winner; GOS (2 trials) improved symptoms."
+  },
+  {
+   "pmid": "38401741",
+   "doi": "10.1053/j.gastro.2024.02.008",
+   "how": "abstract",
+   "for": "IBS Symptoms",
+   "confirms": true,
+   "note": "56%, 35%, 26% match."
+  },
+  {
+   "pmid": "28970147",
+   "doi": "10.1016/j.cgh.2017.09.043",
+   "how": "abstract",
+   "for": "IBS Symptoms",
+   "confirms": true,
+   "note": "3.4 v 2.4 matches."
+  },
+  {
+   "pmid": "38729390",
+   "doi": "10.1016/j.cgh.2024.03.047",
+   "how": "abstract",
+   "for": "IBS Symptoms",
+   "confirms": true,
+   "note": "21 people, pain and bloating worse with GOS."
+  },
+  {
+   "pmid": "37313992",
+   "doi": "10.1111/apt.17609",
+   "how": "abstract",
+   "for": "IBS Symptoms",
+   "confirms": true,
+   "note": "16/24 v 11/22 matches."
+  },
+  {
+   "pmid": "28525543",
+   "doi": "10.1093/ecco-jcc/jjx073",
+   "how": "abstract",
+   "for": "Bowel disease warning",
+   "confirms": true,
+   "note": "12 g fructans, more pain and bloating."
+  },
+  {
+   "pmid": "39800313",
+   "doi": "10.1016/j.tjnut.2025.01.003",
+   "how": "abstract",
+   "for": "Blood Glucose",
+   "confirms": true,
+   "note": "11 trials, no clear change."
+  },
+  {
+   "pmid": "28793992",
+   "doi": "10.3945/ajcn.117.156265",
+   "how": "abstract",
+   "for": "Inflammation",
+   "confirms": true,
+   "note": "14 of 29, CRP -0.60 match; synbiotics pooled apart."
+  },
+  {
+   "pmid": "40581234",
+   "doi": "10.1016/j.phrs.2025.107832",
+   "how": "abstract",
+   "for": "Inflammation",
+   "confirms": true,
+   "note": "CRP -0.81 matches; synbiotics pooled apart."
+  },
+  {
+   "pmid": "23887189",
+   "doi": "10.1159/000350312",
+   "how": "abstract",
+   "for": "Appetite",
+   "confirms": true,
+   "note": "11 and 5 of 15 adult trials match."
+  },
+  {
+   "pmid": "39173718",
+   "doi": "10.1016/j.jaci.2024.08.009",
+   "how": "abstract",
+   "for": "Pregnancy line",
+   "confirms": true,
+   "note": "652 women, 14.2 g, no safety difference."
+  },
+  {
+   "pmid": "25951913",
+   "doi": "10.1111/all.12645",
+   "how": "abstract",
+   "for": "Allergic Reactions",
+   "confirms": true,
+   "note": "3.5% estimate matches."
+  },
+  {
+   "pmid": "43030167",
+   "doi": "10.3390/nu18213538",
+   "how": "abstract",
+   "for": "Gut Bacteria (newer evidence)",
+   "confirms": true,
+   "note": "2026 trial of 3.5 g resistant potato starch: rise in Bifidobacterium reported. Fits our row."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/constipation/effect_number",
+   "now": "Chen 2025, constipated people, short-chain prebiotic sugars: SMD 0.99 (95% CI 0.58 to 1.28) for how often people go, which the authors put at about 1 extra a week, low certainty. Van der Schoot 2022: inulin-type fructans and GOS no clear effect; GOS +0.71 a week (0.07 to 1.34) in trials using the same unit. Psyllium in the same review: +3.08 a week (0.61 to 5.54).",
+   "should_be": "Chen 2025, constipated people, short-chain prebiotic sugars: SMD 0.84 (95% CI 0.41 to 1.28) for how often people go, 5 trials, low to moderate certainty. The authors put the gain at about 1 extra a week. Van der Schoot 2022: inulin-type fructans and GOS no clear effect; GOS +0.71 a week (0.07 to 1.34) in trials using the same unit. Psyllium in the same review: +3.08 a week (0.61 to 5.54).",
+   "why": "0.99 is what was left after the authors dropped a trial as an outlier; all 5 trials together give 0.84. The printed range for 0.99 isn't centered on it either. The outlier-free figure is quoted as if it were the main result. Grade C, 'about once more a week' and every other sentence stay.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "41156499",
+     "doi": "10.3390/nu17203246",
+     "quote": "Five studies reported defecation frequency in patients with constipation for both intervention and control groups. The random-effects model showed significant heterogeneity among these studies (SMD = 0.84, 95% CI: 0.41–1.28; I^2^ = 70.84%, p = 0.01)."
+    },
+    {
+     "pmid": "41156499",
+     "doi": "10.3390/nu17203246",
+     "quote": "after removing this study, four studies remained in the analysis"
+    },
+    {
+     "pmid": "41156499",
+     "doi": "10.3390/nu17203246",
+     "quote": "the overall certainty of evidence is low to moderate, primarily due to unexplained heterogeneity across studies"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/blood-glucose/studies (and studies_basis, participants)",
+   "now": "14; participants 563; Wang 2019: 14 randomized trials of inulin-type fibers in people with prediabetes or type 2 diabetes that measured fasting blood sugar.",
+   "should_be": "studies 13; participants 514; studies_basis: \"Wang 2019 pooled 14 results from inulin-type fiber trials in people with prediabetes or type 2 diabetes. Two of them (Gargari 2013 and Dehghan 2014) are the same 49 women reported twice, so we count 13. Two more papers from the same team may also share one group.\"",
+   "why": "Gargari 2013 and Dehghan 2014 (inulin) have the same team, 24 and 25 women, 10 g, 8 weeks, and the same glucose and HbA1c drops. The rubric counts each trial once. A second pair (oligofructose-enriched inulin, 27 v 25 and 27 v 22, same team) looks alike but isn't proven, so it isn't removed.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "31805963",
+     "doi": "10.1186/s12967-019-02159-0",
+     "quote": "Gargari [34], Iran 49 (24/25) 20–65 F-only 25–35 T2DM Inulin 10 g/days (60 days) Maltodextrin ↓FBG, FINS, HbA1c, HOMA-IR"
+    },
+    {
+     "pmid": "23641355",
+     "doi": "10.4093/dmj.2013.37.2.140",
+     "quote": "significant decreases in fasting plasma glucose (8.47%), glycosylated hemoglobin (10.43%)"
+    },
+    {
+     "pmid": "24059649",
+     "doi": "10.3109/09637486.2013.836738",
+     "quote": "Inulin-supplemented patients exhibited a significant decrease in FBS (8.5%), HbA1c (10.4%), fasting insulin (34.3%)"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/blood-glucose/grade_reason",
+   "now": "The average dropped enough to count, but only 5 of the 14 trials found a drop on their own. 4 of those 5 were done in Iran and only included women. Newer reviews mostly see no clear drop.",
+   "should_be": "The average dropped enough to count, but only 4 of the 13 trials found a drop on their own. 3 of those 4 came from one team in Iran and only included women. Across the whole review, trials outside Iran found no clear drop, and newer reviews mostly see none either.",
+   "why": "Follows from c2, and the review's own country split shows the average leans on the Iranian trials: outside Iran -0.10 mmol/L, range crossing zero (that split covers everyone, not only people with diabetes). Letter stays C.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "31805963",
+     "doi": "10.1186/s12967-019-02159-0",
+     "quote": "Gargari [34], Iran 49 (24/25) 20–65 F-only 25–35 T2DM Inulin 10 g/days (60 days) Maltodextrin ↓FBG, FINS, HbA1c, HOMA-IR"
+    },
+    {
+     "pmid": "31805963",
+     "doi": "10.1186/s12967-019-02159-0",
+     "quote": "Other countries 22 − 0.10 (− 0.22, 0.02) 0.116"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/blood-glucose/groups/0/finding",
+   "now": "About 11 mg/dL lower in the morning on average. 5 of 14 trials found a drop, 8 found no change and 1 didn't report it.",
+   "should_be": "About 11 mg/dL lower in the morning on average. 4 of 13 trials found a drop, 8 found no change and 1 didn't report it.",
+   "why": "Follows from c2.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "23641355",
+     "doi": "10.4093/dmj.2013.37.2.140",
+     "quote": "significant decreases in fasting plasma glucose (8.47%), glycosylated hemoglobin (10.43%)"
+    },
+    {
+     "pmid": "24059649",
+     "doi": "10.3109/09637486.2013.836738",
+     "quote": "Inulin-supplemented patients exhibited a significant decrease in FBS (8.5%), HbA1c (10.4%), fasting insulin (34.3%)"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows/gut-bacteria/sources/0/funding_or_coi and rows/gut-bacteria/grade_reason",
+   "now": "funding_or_coi null; grade_reason: 50 studies together show a clear rise in one well-known group of bacteria. It isn't an A because the size of the rise varies, and a separate review found no gain in the variety of bacteria.",
+   "should_be": "funding_or_coi: \"Two authors work for the BENEO-Institute, part of a company that makes chicory fiber.\" Add to grade_reason: \"Two authors of the main review work for a company that makes chicory fiber, but a separate review of all fibers also found a clear rise.\"",
+   "why": "This is the page's highest grade and its number comes from a review co-written by the maker's staff. The page tells visitors about the same company under Body Weight but not here. So 2018 (SMD 0.64) backs the direction, so B holds.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "35833477",
+     "doi": "10.1080/10408398.2022.2098246",
+     "quote": "BENEO-Institute, c/o BENEO GmbH, Obrigheim, (Germany)."
+    },
+    {
+     "pmid": "29757343",
+     "doi": "10.1093/ajcn/nqy041",
+     "quote": "Dietary fiber intervention resulted in higher abundance of Bifidobacterium spp. (standardized mean difference (SMD): 0.64; 95% CI: 0.42, 0.86; P < 0.00001)"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Scite check pending: its daily limit was used up on 2026-12-23. All cited DOIs w",
+   "verdict": "settled",
+   "note": "The task's rule: every source was compared with Retraction Watch on 2026-12-29."
+  },
+  {
+   "line": "Bloating moved from F to C after review. Most of the trials that got worse found",
+   "verdict": "accept",
+   "note": "A judgement call the reviewer already weighed. The row says the C doesn't mean it eases bloating."
+  },
+  {
+   "line": "Gut Bacteria is a B here and a D on Probiotics and Greens Powder. This row is Bi",
+   "verdict": "settled",
+   "note": "Different outcome measured, and all three rows say so."
+  },
+  {
+   "line": "Blood Glucose moved from B to C after review. In Wang 2019's own table, fasting ",
+   "verdict": "settled",
+   "note": "Checked in Wang 2019's table: 5, 8 and 1. One pair is the same trial, so it becomes 4, 8 and 1 of 13 (c2 to c4). C stays."
+  },
+  {
+   "line": "Chen 2025 gives two figures for constipated people: 0.99 in the abstract and 0.8",
+   "verdict": "settled",
+   "note": "Full text read: 0.84 is all 5 trials, 0.99 is after dropping an outlier. Quote 0.84 (c1)."
+  },
+  {
+   "line": "We couldn't open a citable source for how much fiber prebiotic sodas hold (a uni",
+   "verdict": "accept",
+   "note": "The page gives no range and tells people to read the can, which is honest."
+  },
+  {
+   "line": "Slavin 2011 and Causey 2000 look like the same 12 men, so they're counted once i",
+   "verdict": "accept",
+   "note": "Counting them once is the cautious choice, and one trial of 29 can't move the row."
+  },
+  {
+   "line": "Trials marked 'from a review' (2 in Constipation, 16 in Bloating) were not opene",
+   "verdict": "accept",
+   "note": "Allowed by the rubric. The Chen 2025 table gives between-group results for Sant'Anna 2015 and Wang 2013, both in favor. The Bloating ones weren't reopened; the row is a C on a clear split."
+  },
+  {
+   "line": "Gay-Crosier 2000 has no PubMed abstract; the opening paragraph was read through ",
+   "verdict": "settled",
+   "note": "The page uses it only as one of two inulin case reports."
+  },
+  {
+   "line": "Regular guar gum lowers LDL far more than the numbers here, but it isn't the bro",
+   "verdict": "settled",
+   "note": "A choice of scope, and guar gum isn't the product sold here."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://ajcn.nutrition.org/article/S0002-9165(23)66240-9/fulltext",
+   "would_settle": "Which trials are in the LDL and weight pools, including the retracted 26430929",
+   "matters": false
+  },
+  {
+   "url": "https://doi.org/10.1080/10408398.2022.2098246 (closed; Scite read_fulltext refused, monthly limit of 250 calls used up until 2027-01-24)",
+   "would_settle": "Spread between trials, risk of bias and healthy-adult result for the Gut Bacteria B",
+   "matters": false
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Full text: all 5 trials give 0.84 (0.41 to 1.28); 0.99 is left after one trial was dropped as an outlier. Certainty is stated as low to moderate. Number changed; C and 'about once more a week' stay.",
+   "evidence_pmids": [
+    "41156499"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "partly",
+   "why": "The repeat is real: Gargari 2013 and Dehghan 2014 match on team, 24 v 25 women, dose, length, and glucose, HbA1c, insulin and HOMA-IR drops. But the count is 12, not 13. Wang says one trial (ref 47, Roshanravan 2017, four groups) 'actually counted as 2 RCTs', and the paper with no fasting glucose (Guess, ref 38) isn't in the glucose pool. The arm sizes in Table 1 add up to 283 v 280 only that way. People: 563 less the 49 repeated and the 30 crossover people counted in both arms (Alles 20, Luo 10) = 484.",
+   "evidence_pmids": [
+    "31805963",
+    "23641355",
+    "24059649",
+    "28962046"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "partly",
+   "why": "4 of 12, not 4 of 13; 3 of those 4 come from one Tabriz team, women only. The 'trials outside Iran' sentence is refused: that split mixes in healthy people, who wouldn't be expected to drop, so it doesn't show what happens in people with diabetes. The letter stays C on low consistency.",
+   "evidence_pmids": [
+    "31805963",
+    "23641355",
+    "24059649",
+    "24332524",
+    "26860809"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "partly",
+   "why": "4 of 12 found a drop and 8 no change. The '1 didn't report it' goes, because that paper was never in the glucose pool.",
+   "evidence_pmids": [
+    "31805963",
+    "28962046"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "PubMed gives BENEO-Institute as the address of two authors, and OpenAlex also lists BENEO as a funder. So 2018 (0.64, 0.42 to 0.86) backs the direction, so B holds: moderate effect, 50 studies, moderate consistency.",
+   "evidence_pmids": [
+    "35833477",
+    "29757343"
+   ]
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
  "slug": "l-carnitine",
  "name": "L-Carnitine",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "Most people can skip it: it won't burn fat for you, build muscle or give you energy. It may ease soreness a little and take off about 2.5 lb if you're overweight. It also raises TMAO, a compound linked to heart disease.",
@@ -2324,7 +2324,7 @@
    "effect": "small",
    "direction": "improves",
    "studies": 7,
-   "studies_basis": "7 trials pooled for sperm movement in the Khaw 2020 review (8 trials in total). Most combined L-carnitine with acetyl-L-carnitine.",
+   "studies_basis": "7 trials pooled for sperm movement in the Khaw 2020 review (8 trials in total). Four used 1 g a day of plain L-carnitine. The other three used 3 g a day, mostly L-carnitine mixed with acetyl-L-carnitine.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
@@ -2348,7 +2348,7 @@
      "finding": "These trials did not test them."
     }
    ],
-   "dose": "About 2 g of L-carnitine plus 1 g of acetyl-L-carnitine a day",
+   "dose": "1 g of L-carnitine a day, or 2 g of it plus 1 g of acetyl-L-carnitine",
    "duration": "3 to 6 months",
    "plain_english": "In men with fertility problems, carnitine seems to help sperm move better. Whether that leads to a baby isn't clear. If you've been trying for a year, see a doctor before you buy a tub.",
    "sources": [
@@ -2455,9 +2455,9 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Two reviews found an average drop of about 5.5 to 6 points, just past our 5-point line for a change that matters. But it came mostly from doses above 2 g a day and from people with diabetes, and the usual dose did next to nothing.",
+   "grade_reason": "One large review found an average drop of about 5.5 points, just past our 5-point line for a change that matters. But the drop showed up above 2 g a day and in people with diabetes, and the usual dose did next to nothing.",
    "safety_label": null,
-   "effect_number": "All doses pooled: 5.5 mg/dL lower (95% CI 2.5 to 8.5). Another review: 6.3 lower (3.2 to 9.3). At 2 g a day or less, a 2023 review of reviews found 0.6 lower (0.1 to 1.1). Above 2 g: 11 lower (3 to 19).",
+   "effect_number": "All doses pooled: 5.5 mg/dL lower (95% CI 2.5 to 8.5). At 2 g a day or less, a 2023 review of reviews found 0.6 lower (0.1 to 1.1). In people with diabetes, at a bit over 2 g a day on average: 8 lower (4 to 11).",
    "real_life": "At the usual dose, your cholesterol test would look the same.",
    "groups": [
     {
@@ -2466,7 +2466,7 @@
     },
     {
      "group": "More than 2 g a day",
-     "finding": "About 11 points lower, but the range is wide."
+     "finding": "About 8 points lower in two reviews of people with diabetes. A bigger drop reported in women with PCOS (a hormone condition) came mostly from two trials that were later retracted, so we don't count it."
     },
     {
      "group": "People with diabetes",
@@ -2498,18 +2498,6 @@
      "funding_or_coi": "A correction was published in 2020 (PMID 31917021)."
     },
     {
-     "pmid": "31470778",
-     "doi": "10.2174/1381612825666190830154336",
-     "title": "The Effects of L-Carnitine Supplementation on Serum Lipids: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
-     "first_author": "Fathizadeh H",
-     "year": 2019,
-     "journal": "Current pharmaceutical design",
-     "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "these findings were not confirmed in our subgroup analyses",
-     "funding_or_coi": null
-    },
-    {
      "pmid": "37727632",
      "doi": "10.3389/fnut.2023.1214734",
      "title": "The effect of L-carnitine supplementation on lipid profile in adults: an umbrella meta-analysis on interventional meta-analyses.",
@@ -2529,13 +2517,25 @@
      "year": 2024,
      "journal": "Diabetology & metabolic syndrome",
      "type": "meta-analysis",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": null,
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Two reviews that pooled every dose found drops of 5.5 and 6.3 points, just past our 5-point line, so a higher grade is arguable for big doses. Going the other way, LDL went up on carnitine in a 6-month trial in people with metabolic syndrome.",
+   "counter_evidence": "A second review that pooled every dose found a drop of 6.3 points, but it cites a trial that was later retracted, so we don't lean on it. Going the other way, LDL went up on carnitine in a 6-month trial in people with metabolic syndrome.",
    "counter_sources": [
+    {
+     "pmid": "31470778",
+     "doi": "10.2174/1381612825666190830154336",
+     "title": "The Effects of L-Carnitine Supplementation on Serum Lipids: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Fathizadeh H",
+     "year": 2019,
+     "journal": "Current pharmaceutical design",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "these findings were not confirmed in our subgroup analyses",
+     "funding_or_coi": null
+    },
     {
      "pmid": "35366920",
      "doi": "10.1186/s12986-022-00661-9",
@@ -2547,6 +2547,18 @@
      "read": "full_text",
      "finding_quote": "Known L-C adverse effects recorded included: gastrointestinal symptoms, a fishy body odour, and occurrence of a seizure.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "36132218",
+     "doi": "10.7717/peerj.13992",
+     "title": "Effects of L-carnitine supplementation for women with polycystic ovary syndrome: a systematic review and meta-analysis.",
+     "first_author": "Mohd Shukri MF",
+     "year": 2022,
+     "journal": "PeerJ",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "LDL level in one group, which favored combination with LC (MD −25.00, 95% CI [−27.93 to −22.07]; P = 0.00001; one trial, n = 274",
+     "funding_or_coi": "Both of its big LDL drops come from trials retracted after it was published (PMID 30806102 and 31273783)."
     }
    ],
    "studies_min": true
@@ -3581,14 +3593,11 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Scite check pending: the Scite quota ran out before any DOI on this page could be checked. DOIs were checked against OpenAlex and PubMed notices instead, which may miss a retraction or correction.",
   "Blood Pressure row dropped on the lead's ruling after review: 22 trials, no clear change, and few buyers would look for it.",
   "Body Weight and Body Fat: no open review gives a trial count for each outcome, so both are hand counts of trials we could open or find (17 and 9). The true totals are higher. Askarpour 2020 and Talenezhad 2020 full texts were blocked.",
   "Body Weight: Samimi 2016 (PMID 26666519, 2.7 kg lost on 250 mg a day) is left out because the journal published an expression of concern in 2023 (PMID 36852455). Two Derosa trials added carnitine to a weight-loss drug, and one drug (sibutramine) has been pulled from the market. A second Derosa orlistat paper (PMID 21077943) looks like the same patients and is not counted.",
   "Body Weight: Stephens 2013 counts as a benefit because the control group gained weight on 160 g of extra carbs a day. Carnitine didn't cause a loss.",
   "Muscle Soreness: rule grade is B, moved to C by override. The full text of the 7-trial review was not open, so no pooled size is given.",
-  "Muscle Strength moved from D to C after review: Evans 2017 recoded as split and Stefan 2021 added.",
-  "LDL Cholesterol: two reviews of all doses give 5.5 and 6.3 mg/dL, which would make it C small. We grade the usual dose, where one review found no effect and another half a point. The trial count (44) is a floor worked out from arms.",
   "Endurance: Wall 2011 counts as a benefit from its abstract and a 2021 review's table. Its full text was not open.",
   "Testosterone: the 2025 review in infertile men gives a p-value but no size, and doesn't say how many of its 4 trials measured testosterone.",
   "Anti-doping: the rule on IV volume was cut because no anti-doping page could be opened. The site needs a line on tested sport from someone who can open the USADA or WADA page.",
@@ -3596,7 +3605,8 @@
   "The case reports on blood thinners (Bachmann 2004, Martinez 1993) have no abstract, so only their titles were read.",
   "Some trials pooled by the weight, cholesterol and blood sugar reviews used IV carnitine, dialysis patients or other forms. The summaries don't split every result by form.",
   "The 18-person thinking trial is known only through the Cochrane review, which used a conference abstract.",
-  "No good study of label accuracy for carnitine products was found."
+  "No good study of label accuracy for carnitine products was found.",
+  "LDL Cholesterol: the trial count (44) is a floor worked out from arms. That Liao 2021 (women with PCOS) pooled the two retracted trials is worked out from its trial sizes and reference list; its full text was closed."
  ],
  "search_log": [
   {

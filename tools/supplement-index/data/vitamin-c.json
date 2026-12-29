@@ -1,10 +1,10 @@
 {
  "slug": "vitamin-c",
  "name": "Vitamin C",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
- "one_liner": "Daily vitamin C shortens colds a little but won't stop you catching them, and starting once you're sick hasn't reliably helped; food or a cheap 200 mg pill covers most people.",
+ "one_liner": "Daily vitamin C may shorten colds a little, but it won't stop you catching them, and starting once you're sick hasn't reliably helped; food or a cheap 200 mg pill covers most people.",
  "rows": [
   {
    "id": "cold-duration",
@@ -16,18 +16,18 @@
    "studies": 15,
    "studies_basis": "At least 15 trials of daily vitamin C compared cold length with a control group, counted by hand (list in counted_trials). This is a floor: the 2013 Cochrane review pooled 31 comparisons (9,745 colds), but some trials gave more than one comparison. Trials that only started vitamin C after symptoms began answer a different question and are not counted here (7 comparisons, 3,249 colds, no consistent effect).",
    "participants": null,
-   "consistency": "moderate",
+   "consistency": "low",
    "quality": "some_concerns",
-   "grade": "B",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "Dozens of comparisons show slightly shorter colds in people who took it every day. For adults it barely clears our line of half a day: about 0.56 days in one review and 0.63 in another. If it slipped under, this would be a D. Starting once you're sick hasn't worked reliably.",
+   "grade_reason": "Reviews don't agree. The biggest one found colds about 0.56 days shorter in adults who took it every day, which barely clears our line of half a day. A newer one, looking at five comparisons of 1 g a day or more, found no change in how long the whole cold lasted. A third got about 0.6 days, but it mixed in trials that started once people were sick. Starting once you're sick hasn't worked reliably.",
    "safety_label": null,
-   "effect_number": "Daily use, adults: 8% shorter (95% CI 3% to 12%), about 0.56 days off a 7-day cold (0.2 to 0.8). A 2021 review of adults: 9% shorter (2% to 16%), about 0.6 days. Children: 14% shorter (7% to 21%). Started after symptoms: no consistent effect.",
-   "real_life": "If your colds usually last a week, that's roughly half a day less for an adult and a day less for a child.",
+   "effect_number": "Daily use, adults: 8% shorter (95% CI 3% to 12%), about 0.56 days off a 7-day cold (0.2 to 0.8). A 2021 review of adults, mixing daily use with starting once sick: 9% shorter (2% to 16%), about 0.6 days. A 2023 review of five comparisons at 1 g a day or more: no change in overall length. Children: 14% shorter (7% to 21%). Started after symptoms: no consistent effect.",
+   "real_life": "If your colds usually last a week, the biggest review points to roughly half a day less for an adult and a day less for a child.",
    "groups": [
     {
      "group": "Adults taking it daily",
-     "finding": "About half a day off a week-long cold. It could be as little as 5 hours or as much as 20."
+     "finding": "About half a day off a week-long cold in the biggest review. It could be as little as 5 hours or as much as 20. A smaller, newer review found no change in overall length."
     },
     {
      "group": "Starting it once you feel sick",
@@ -39,7 +39,7 @@
     },
     {
      "group": "How bad the cold feels",
-     "finding": "Reviews disagree. One found colds about 15% milder with at least 1 g a day. Another found no clear change."
+     "finding": "Reviews disagree. One found colds about 15% milder with at least 1 g a day. In the five comparisons it looked at most closely, the worst symptoms were 26% shorter but the whole cold was not. Another review found no clear change."
     },
     {
      "group": "COVID-19",
@@ -48,7 +48,7 @@
    ],
    "dose": "Usually 1 g a day or more, taken daily before getting sick",
    "duration": "Weeks to months",
-   "plain_english": "Taking vitamin C every day makes colds a little shorter. For an adult that's about half a day, which only just counts as worth having. The catch is that you have to be taking it before you get sick. Grabbing it at the first sneeze hasn't reliably helped, and that's how most people use it.",
+   "plain_english": "Taking vitamin C every day may make colds a little shorter. The biggest review found about half a day for adults, but a newer one found no change in how long the whole cold lasted. The catch is that you have to be taking it before you get sick. Grabbing it at the first sneeze hasn't reliably helped, and that's how most people use it.",
    "sources": [
     {
      "pmid": "23440782",
@@ -82,7 +82,7 @@
      "year": 2023,
      "journal": "BMC Public Health",
      "type": "meta-analysis",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "Compared to placebo, vitamin C significantly decreased the severity of the common cold by 15% (95% CI 9-21%).",
      "funding_or_coi": null
     },
@@ -111,8 +111,20 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Trials that started vitamin C after symptoms began mostly found nothing: 149 people (184 colds) on 1 to 3 g a day, and 1,524 volunteers (482 colds) on 10 g over two and a half days. A 1975 trial at the NIH also warned that people had guessed which pill they were on, which could explain the small effect. And the 2022 review that found shorter colds found no clear change in how bad they felt.",
+   "counter_evidence": "The 2023 review that found milder colds also looked at five comparisons in detail. The worst symptoms were shorter there, but the whole cold was not. Trials that started vitamin C after symptoms began mostly found nothing: 149 people (184 colds) on 1 to 3 g a day, and 1,524 volunteers (482 colds) on 10 g over two and a half days. A 1975 trial at the NIH also warned that people had guessed which pill they were on, which could explain the small effect. And the 2022 review that found shorter colds found no clear change in how bad they felt.",
    "counter_sources": [
+    {
+     "pmid": "38082300",
+     "doi": "10.1186/s12889-023-17229-8",
+     "title": "Vitamin C reduces the severity of common colds: a meta-analysis.",
+     "first_author": "Hemilä",
+     "year": 2023,
+     "journal": "BMC Public Health",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Vitamin C substantially decreased the severity of colds without influencing their overall duration.",
+     "funding_or_coi": null
+    },
     {
      "pmid": "34967304",
      "doi": "10.2174/2772432817666211230100723",
@@ -513,7 +525,7 @@
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "Twenty trials together show a small drop, but they were short and small. The two big long trials did not see fewer heart attacks or strokes.",
+   "grade_reason": "Twenty trials together show a small drop, but they were short and small, and the one five-year trial we found saw no drop. The two big long trials did not see fewer heart attacks or strokes.",
    "safety_label": null,
    "effect_number": "Systolic -3.0 mmHg (95% CI -4.7 to -1.3), 20 trials. High blood pressure: -3.2 (-5.2 to -1.2). Diabetes: -4.6 (-8.9 to -0.3). Older review of oral vitamin C only: -3.8 (-5.3 to -2.4), 29 trials.",
    "real_life": "About 3 points off the top number. Going from 130 to 127, for example.",
@@ -533,7 +545,7 @@
    ],
    "dose": "About 750 mg a day on average",
    "duration": "About 6 weeks",
-   "plain_english": "Vitamin C pills nudge blood pressure down a little. It's a small change, and most trials only ran for weeks, so nobody knows if it lasts. It doesn't replace blood pressure medicine.",
+   "plain_english": "Vitamin C pills nudge blood pressure down a little. It's a small change, and most trials only ran for weeks. The one five-year trial we found saw no benefit: 500 mg a day did no better than 50 mg. It doesn't replace blood pressure medicine.",
    "sources": [
     {
      "pmid": "37791386",
@@ -572,8 +584,20 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2024 comparison of vitamins in people with high blood pressure found that only vitamin E clearly beat placebo. A 3-month crossover trial in 40 older adults saw no change in clinic readings and about 2 points on a daytime monitor.",
+   "counter_evidence": "A five-year trial in 244 Japanese adults with a stomach condition found blood pressure rose about 6 points on both 500 mg and 50 mg a day. It compared two doses, with no dummy pill. A 2024 comparison of vitamins in people with high blood pressure found that only vitamin E clearly beat placebo. A 3-month crossover trial in 40 older adults saw no change in clinic readings and about 2 points on a daytime monitor.",
    "counter_sources": [
+    {
+     "pmid": "12468560",
+     "doi": "10.1161/01.hyp.0000038339.67450.60",
+     "title": "Lack of long-term effect of vitamin C supplementation on blood pressure.",
+     "first_author": "Kim",
+     "year": 2002,
+     "journal": "Hypertension",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "we observed no reduction in blood pressure with long-term moderate doses (500 mg/day) of vitamin C supplementation in a high-risk population for stomach cancer and stroke",
+     "funding_or_coi": null
+    },
     {
      "pmid": "38296289",
      "doi": "10.1136/bmjopen-2023-074511",
@@ -1915,7 +1939,7 @@
    "effect": "small",
    "direction": "worsens",
    "studies": 0,
-   "studies_basis": "No trial we found counted kidney stones. The risk comes from studies that followed about 197,000 US health workers for over 11 years. Nine studies that gave people vitamin C measured oxalate in urine, not stones. Case reports of kidney failure from oral vitamin C: 21.",
+   "studies_basis": "No trial we found counted kidney stones. The risk comes from studies that followed about 197,000 US health workers for over 11 years, plus a Swedish study of over 23,000 men, read through the US paper. Nine studies that gave people vitamin C measured oxalate in urine, not stones. Case reports of kidney failure from oral vitamin C: 21.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
@@ -1923,12 +1947,12 @@
    "grade_override": null,
    "grade_reason": "Large studies that followed people for years link 1,000 mg a day or more to extra stones in men, and vitamin C does raise the stone-forming oxalate in urine. No trial has counted stones. There are also 21 case reports of kidney failure, in people with kidney or gut problems.",
    "safety_label": "More stones in men at 1 g",
-   "effect_number": "Men, supplements of 1,000 mg a day or more: HR 1.19 (95% CI 1.01 to 1.40). Men, food and pills together: HR 1.29 (1.04 to 1.60) at 500 to 999 mg a day, HR 1.43 (1.15 to 1.79) at 1,000 mg or more. Women: no clear link. Urine oxalate +6.45 mg a day against placebo.",
-   "real_life": "Men getting 1,000 mg a day or more from supplements had about 19% more new kidney stones than men taking none.",
+   "effect_number": "Men, supplements of 1,000 mg a day or more: HR 1.19 (95% CI 1.01 to 1.40). Swedish men taking vitamin C pills, dose not known: HR 1.92 (1.33 to 2.77). Men, food and pills together: HR 1.29 (1.04 to 1.60) at 500 to 999 mg a day, HR 1.43 (1.15 to 1.79) at 1,000 mg or more. Women: no clear link. Urine oxalate +6.45 mg a day against placebo.",
+   "real_life": "In a big US study, men getting 1,000 mg a day or more from supplements had about 19% more new kidney stones than men taking none. In a Swedish study, men who took vitamin C pills had about twice as many.",
    "groups": [
     {
      "group": "Men, from pills",
-     "finding": "About 19% more stones at 1,000 mg a day and up. Below that, no clear link from pills alone."
+     "finding": "In the US study, about 19% more stones at 1,000 mg a day and up, and no clear link below that. A Swedish study of over 23,000 men found about twice as many stones in those taking vitamin C pills, but it didn't know their exact doses."
     },
     {
      "group": "Men, food and pills together",
@@ -1955,7 +1979,7 @@
      "year": 2016,
      "journal": "Am J Kidney Dis",
      "type": "observational",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "Total and supplemental vitamin C intake was significantly associated with higher risk for incident kidney stones in men, but not in women.",
      "funding_or_coi": null
     },
@@ -2008,7 +2032,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "An earlier study of 45,251 US men, followed for 6 years, found no link, even at 1,500 mg a day or more. A 2019 review that pooled four studies found more stones in men overall, but not at every dose.",
+   "counter_evidence": "An early look at the same US men, after 6 years, found no link. With longer follow-up, and after allowing for the rest of their diet, the link showed up. A 2019 review that pooled four studies found more stones in men overall, but not at every dose.",
    "counter_sources": [
     {
      "pmid": "8618271",
@@ -2647,7 +2671,7 @@
  "myths": [
   {
    "claim": "Does it boost your immune system?",
-   "reality": "Not in a way that keeps most people from getting sick. Your immune cells do need vitamin C, but they're already full at about 100 mg a day, which food can cover. Extra pills didn't stop most people catching colds. Taken every day, they shorten an adult's cold by about half a day.",
+   "reality": "Not in a way that keeps most people from getting sick. Your immune cells do need vitamin C, but they're already full at about 100 mg a day, which food can cover. Extra pills didn't stop most people catching colds. Taken every day, they may take about half a day off an adult's cold, though reviews disagree.",
    "sources": [
     {
      "pmid": "8623000",
@@ -2683,6 +2707,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "acute supplementation with a high dose of VC has little or no effect on the hormonal, interleukin-6, or immune response to prolonged exercise",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38082300",
+     "doi": "10.1186/s12889-023-17229-8",
+     "title": "Vitamin C reduces the severity of common colds: a meta-analysis.",
+     "first_author": "Hemilä",
+     "year": 2023,
+     "journal": "BMC Public Health",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Vitamin C substantially decreased the severity of colds without influencing their overall duration.",
      "funding_or_coi": null
     }
    ]
@@ -2731,7 +2767,7 @@
   },
   {
    "claim": "Take it as soon as you feel a cold coming",
-   "reality": "That's the way it works worst. The small benefit shows up in people who already take it every day. Trials that started at the first symptoms mostly found nothing.",
+   "reality": "That's the way it works worst. If there is a small benefit, it goes to people who already take it every day. Trials that started at the first symptoms mostly found nothing.",
    "sources": [
     {
      "pmid": "23440782",
@@ -2888,22 +2924,18 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Scite check pending: the call limit was used up (resets 2026-12-24 UTC). 131 references were checked in OpenAlex instead: all matched, none flagged as retracted.",
   "Cold Duration and Respiratory Infections use hand-counted floors (15+ and 18+) because the Cochrane review reports comparisons, not trials. Two results in the lists come from a review (Ritzel 1961, Coulehan 1974).",
-  "Cold Duration is a borderline B. Days were worked out from percentages on a 7-day cold: 8% is 0.56 days (0.2 to 0.8) and 9% is 0.63 days (0.1 to 1.1), against a line of 0.5. No pool we found lands under the line. Keya 2022 only gives a standardized number, so it cannot be turned into days.",
+  "Cold Duration went from B to C on 2026-12-29, a close call. The Cochrane 2013 adult pool is 8% (0.56 days on a 7-day cold, 0.2 to 0.8) against a line of 0.5. Hemilä 2023 found no change in overall length, but in only five comparisons picked for a clear effect on severe symptoms, and it gives no figure in its text. Abioye 2021 (9%) mixes daily use with treatment trials; its 1,000 to 2,000 mg group is 7% (0.1 to 14) and its 2,000 mg and up group 5% (not clear). The full Cochrane text would settle its adult trial list and spread.",
   "Gomez-Cabrera 2008 (PMID 18175748) could not be opened in full. Its abstract says 5 of the 14 men took vitamin C, while the 2012 review says 9 did, so the page only says 14 men. If the full text compares the two groups of men, Endurance and the training myth should be checked again.",
   "Uric Acid: the 2021 review of 16 trials needs its full text for the size of the drop. Some lab methods can misread uric acid when there is vitamin C in the blood.",
   "Inflammation: both pooled numbers include vitamin C by vein or from food. A pool of pills alone might land under the 0.3 line, which would make it a D.",
   "LDL Cholesterol: the abstract of Ashor 2016 does not give the overall number or the number of trials.",
   "Blood Flow was left out. A 2014 review pooled 44 trials (standardized 0.50) but mixed pills with vitamin C by vein. A 2015 review found a small gain from vitamin C alone taken for more than 2 weeks (0.25, 0.02 to 0.49), but its abstract does not give the route or the number of trials.",
   "Wound healing is only covered in Myths. A 2026 review counts four foot ulcer trials, but only one of them (Gunton 2021) gave vitamin C alone.",
-  "Kidney Stones: a second study of men (Thomas 2013, PMID 23381591) has no abstract and could not be opened, so it is not cited. It may be one of the four studies in the 2019 review.",
   "Funding statements for the two Ester-C and calcium ascorbate sources could not be seen on the journal pages. What is shown comes from OpenAlex and from the methods text.",
   "Hemoglobin and ferritin are not in the cut-off table either. No standardized number was available, so trivial rests on the authors calling the gain likely clinically insignificant.",
-  "Blood Glucose follows the site-wide rule for people with high blood sugar. Mason 2021 rated the HbA1c evidence very low.",
-  "Two meta-analyses on starting vitamin C at cold onset (Ran 2018 and Vorilhon 2019) were found marked as retracted and left out.",
-  "Heart Disease, Cancer Risk and All-Cause Mortality rest on one or two very large trials instead of four or more.",
-  "We did not find a trial on finger-stick meters after oral vitamin C; those reports involve vitamin C by vein."
+  "We did not find a trial on finger-stick meters after oral vitamin C; those reports involve vitamin C by vein.",
+  "Blood Pressure: no separate number for people with normal blood pressure. The full text of Juraschek 2012 or Lbban 2023 would settle whether B holds for a healthy adult: under 2 points there would make it doubtful. Lbban 2023 cites the five-year Kim 2002 trial, but we could not see whether it is in the pool."
  ],
  "search_log": [
   {
@@ -2965,6 +2997,11 @@
    "tool": "OpenAlex",
    "query": "resolve_references on 131 DOIs and PMIDs",
    "results": "All matched, none retracted"
+  },
+  {
+   "tool": "PubMed",
+   "query": "pre-launch second reading: vitamin C and blood pressure, long-term trials; vitamin C and cold duration",
+   "results": "Kim 2002 added; Hemilä 2023, Abioye 2021 and Ferraro 2016 read in full"
   }
  ]
 }

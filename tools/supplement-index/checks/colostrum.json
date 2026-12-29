@@ -1,0 +1,329 @@
+{
+ "slug": "colostrum",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "37835761",
+   "who": "Starkute 2023",
+   "in": "none of ours",
+   "effect_on_us": "None. A lab study of fermented colostrum, not a human trial."
+  },
+  {
+   "pmid": "35882375",
+   "who": "Cheng 2022",
+   "in": "none of ours",
+   "effect_on_us": "None. A carbohydrate drink before cesarean birth; colostrum there means the mother's own milk."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "27462401",
+   "doi": "10.1186/s13102-016-0047-8",
+   "how": "full_text",
+   "for": "Respiratory Infections",
+   "confirms": true,
+   "note": "Both rate ratios, 5 trials, 152 people, 10 to 53 each, 3 of 5 high risk of bias, 10 or 20 g a day. Without the swimmer trial it is still 0.64 (0.53 to 0.78)."
+  },
+  {
+   "pmid": "37111143",
+   "doi": "10.3390/nu15081925",
+   "how": "full_text",
+   "for": "Respiratory Infections, Diarrhea, Bloating",
+   "confirms": true,
+   "note": "6 vs 9 days, p = 0.21. Bloating 1 vs 1, p = 0.74. Diarrhea 1 vs 0, p = 0.24. Benefit only in medical students."
+  },
+  {
+   "pmid": "12923655",
+   "doi": "10.1007/s00394-003-0410-x",
+   "how": "abstract",
+   "for": "Respiratory Infections",
+   "confirms": true,
+   "note": "32% vs 48% in 174 men over 7 weeks; duration no different."
+  },
+  {
+   "pmid": "20601740",
+   "doi": "10.1123/ijsnem.20.3.224",
+   "how": "abstract",
+   "for": "Respiratory Infections",
+   "confirms": true,
+   "note": "25% vs 61%, p = .062."
+  },
+  {
+   "pmid": "24200515",
+   "doi": "10.1016/j.bbi.2013.10.032",
+   "how": "abstract",
+   "for": "Respiratory Infections",
+   "confirms": true,
+   "note": "53 men, fewer days and episodes."
+  },
+  {
+   "pmid": "28290057",
+   "doi": "10.1007/s00421-017-3582-4",
+   "how": "full_text",
+   "for": "Gut Barrier",
+   "confirms": true,
+   "note": "273% vs 148%, 18 men, crossover."
+  },
+  {
+   "pmid": "29574607",
+   "doi": "10.1007/s00394-018-1670-9",
+   "how": "full_text",
+   "for": "Gut Barrier, lactose",
+   "confirms": true,
+   "note": "407% vs 311%, 12 men, 30 C, 9% lactose."
+  },
+  {
+   "pmid": "21148400",
+   "doi": "10.1152/ajpgi.00281.2010",
+   "how": "abstract",
+   "for": "Gut Barrier",
+   "confirms": true,
+   "note": "Rise cut by 80%."
+  },
+  {
+   "pmid": "27357095",
+   "doi": "10.3945/ajcn.116.134403",
+   "how": "abstract",
+   "for": "Gut Barrier",
+   "confirms": true,
+   "note": "Rise cut by 70% at 14 days."
+  },
+  {
+   "pmid": "25068884",
+   "doi": "10.1139/apnm-2013-0583",
+   "how": "abstract",
+   "for": "Gut Barrier, Endurance",
+   "confirms": true,
+   "note": "No benefit, 15 men at 30 C."
+  },
+  {
+   "pmid": "29063949",
+   "doi": "10.1007/s00421-017-3743-5",
+   "how": "abstract",
+   "for": "Gut Barrier",
+   "confirms": true,
+   "note": "No benefit, 10 men at 40 C."
+  },
+  {
+   "pmid": "11352778",
+   "doi": null,
+   "how": "abstract",
+   "for": "Gut Barrier",
+   "confirms": true,
+   "note": "Helped 7 healthy men, not 15 long-term painkiller users."
+  },
+  {
+   "pmid": "12848392",
+   "doi": "10.1080/0264041031000101935",
+   "how": "abstract",
+   "for": "Power Output, Muscle Strength",
+   "confirms": true,
+   "note": "Both power numbers and ranges match."
+  },
+  {
+   "pmid": "12188088",
+   "doi": "10.1016/s1440-2440(02)80028-7",
+   "how": "abstract",
+   "for": "Recovery, Endurance",
+   "confirms": true,
+   "note": "4.6% vs 2.0%, 0.0 to 5.2, p = 0.05."
+  },
+  {
+   "pmid": "24281841",
+   "doi": "10.1123/ijsnem.2013-0182",
+   "how": "abstract",
+   "for": "Muscle Mass, Muscle Strength",
+   "confirms": true,
+   "note": "Leg press 24 vs 8 kg; the rest no different."
+  },
+  {
+   "pmid": "31123862",
+   "doi": "10.1007/s00394-019-02004-6",
+   "how": "full_text",
+   "for": "IGF-1 and doping warning",
+   "confirms": true,
+   "note": "No rise in blood IGF-1 in three studies, the 12-week one at 20 g a day. Says WADA advises athletes against it. Powder was Neovite."
+  },
+  {
+   "pmid": "35276997",
+   "doi": "10.3390/nu14030638",
+   "how": "full_text",
+   "for": "Doping warning",
+   "confirms": true,
+   "note": "Calls it not recommended by WADA, citing WADA's question page in January 2022. One table calls it illegal, which goes further than its own text."
+  },
+  {
+   "pmid": "12133885",
+   "doi": "10.1152/japplphysiol.00002.2002",
+   "how": "abstract",
+   "for": "IGF-1",
+   "confirms": true,
+   "note": "Rise against placebo; labeled IGF-1 was fragmented."
+  },
+  {
+   "pmid": "9338422",
+   "doi": "10.1152/jappl.1997.83.4.1144",
+   "how": "abstract",
+   "for": "IGF-1",
+   "confirms": true,
+   "note": "Rise in 9 men."
+  },
+  {
+   "pmid": "12093430",
+   "doi": "10.1016/s0899-9007(02)00800-6",
+   "how": "abstract",
+   "for": "Doping tests",
+   "confirms": true,
+   "note": "9 men, 60 g a day, 4 weeks, tests clean."
+  },
+  {
+   "pmid": "33396972",
+   "doi": "10.3390/nu13010118",
+   "how": "full_text",
+   "for": "Endurance (not on our page)",
+   "confirms": true,
+   "note": "20 basketball players aged 16 to 19 finished 24 weeks at 6.4 g a day. Treadmill times are listed but never compared between groups, and the groups started far apart (782 vs 643 s). Not a missed adult trial; even counted as a benefit, 8 of 11 would still find none, so D holds."
+  },
+  {
+   "pmid": "43215971",
+   "doi": "10.1080/15502783.2026.2779920",
+   "how": "abstract",
+   "for": "Endurance, newest review",
+   "confirms": true,
+   "note": "December 2026 basketball review says its placebo comparison favored colostrum for endurance. The only colostrum basketball trial with exercise tests we found is PMID 33396972. Doesn't move the D."
+  }
+ ],
+ "changes": [],
+ "unsure": [
+  {
+   "line": "Scite check pending: its limit was used up. All cited DOIs matched in OpenAlex a",
+   "verdict": "settled",
+   "note": "Every source was compared with the whole Retraction Watch database on 2026-12-29. Metadata re-read in PubMed for 16 trials shows no notices."
+  },
+  {
+   "line": "Respiratory Infections: the 2016 and 2022 pooled results would be 'moderate' und",
+   "verdict": "accept",
+   "note": "Jones 2016 read in full: 0.56 (0.43 to 0.72) and 0.62 (0.40 to 0.99) confirmed. The authors call the reduction small and say the range for episodes may not be worthwhile. Letter is C either way."
+  },
+  {
+   "line": "Hałasa 2022: only the abstract was available, so its list of 7 trials is unknown",
+   "verdict": "accept",
+   "note": "Still abstract only: publisher blocked here and Scite is out of calls. It is open access, so a browser can read the list of 7 trials. The pooled number is already flagged on the page as older than the newest trials, and low consistency holds the row at C."
+  },
+  {
+   "line": "WADA and USADA pages couldn't be opened from this session. Search previews sugge",
+   "verdict": "matters",
+   "note": "WADA and USADA pages blocked here. The page is honest because it reports dated papers. Davison 2020 and Escribano-Ott 2022 read in full, plus a 2020 basketball trial, all say WADA advises against or does not recommend it. A search summary (not opened) says USADA warns that colostrum can contain IGF-1, a banned substance, and quotes a WADA answer that colostrum is not specifically prohibited. The advice to ask first is right either way."
+  },
+  {
+   "line": "Serving size: 2 to 3 g comes from two company-registered studies opened on Clini",
+   "verdict": "settled",
+   "note": "NCT07756866 reopened: 3 g colostrum in two scoops, 35 people, single group, completed 2025-11-18, no results. Other brands may differ, and the page says two brands."
+  },
+  {
+   "line": "NCT07856979 (Bovita Labs, 140 people planned, placebo-controlled, gut comfort, h",
+   "verdict": "settled",
+   "note": "NCT07856979 reopened 2026-12-29: 140 planned, 16 weeks, not yet recruiting, verified September 2026, finish September 2028, 3 to 6 g, hair pull count included. All matches the page. A yearly recheck is routine."
+  },
+  {
+   "line": "Cesarone 2007 was read in full through Consensus. Days of illness in healthy peo",
+   "verdict": "accept",
+   "note": "Not reopened. The page's wording fits both numbers in the paper and says there were no described random groups or placebo."
+  },
+  {
+   "line": "Funding wasn't visible in the abstracts of most trials, so 'who paid' is only pa",
+   "verdict": "accept",
+   "note": "A limit of the papers. The student trial read in full: 234 entered, 158 analyzed, 21 left out for high scores, sachets made by Genactiv. All as stated."
+  },
+  {
+   "line": "Raymond Playford and Tania Marchbank, authors of early gut trials, were listed a",
+   "verdict": "accept",
+   "note": "Can't be settled from the papers opened. The gut row is already a C with low consistency and names company-supplied powders."
+  },
+  {
+   "line": "Muscle Mass and Muscle Strength: Kerksick 2007 compared colostrum with casein an",
+   "verdict": "accept",
+   "note": "Kerksick is one of 7 trials and none beat the comparison, so its small groups can't change the D."
+  },
+  {
+   "line": "Statements with no source of their own: capsule sizes, that many labels don't sa",
+   "verdict": "accept",
+   "note": "General statements and ordinary cautions. None is a number or a benefit claim."
+  },
+  {
+   "line": "TODO.md: Colostrum: check the WADA and USADA pages.",
+   "verdict": "matters",
+   "note": "Both sites blocked here. Same point as the WADA line above; one look in a normal browser would settle it."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.wada-ama.org/en/prohibited-list",
+   "would_settle": "WADA's current wording on colostrum. The page now dates its statement to papers from 2020 and 2022.",
+   "matters": true
+  },
+  {
+   "url": "https://www.usada.org/spirit-of-sport/igf-1-and-the-world-anti-doping-agency-prohibited-list/",
+   "would_settle": "USADA's own warning about IGF-1 in colostrum. Only the site was tried, through another address on it; this page came up in a search.",
+   "matters": true
+  },
+  {
+   "url": "https://www.sciencedirect.com/science/article/pii/S1756464622003863/pdf",
+   "would_settle": "Which 7 trials are in the 2022 review.",
+   "matters": false
+  },
+  {
+   "url": "https://www.tandfonline.com/doi/full/10.1080/15502783.2026.2779920",
+   "would_settle": "Which trial is behind the endurance result in basketball players.",
+   "matters": false
+  },
+  {
+   "url": "https://biotecnia.unison.mx/index.php/biotecnia/article/download/2781/1670",
+   "would_settle": "Details of the 2026 runner trial, known only from its abstract.",
+   "matters": false
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "none proposed",
+   "verdict": "nothing to apply",
+   "why": "The checker proposed no changes, so its 'all hold' was tested instead. Jones 2016 read in full again: 0.56 (0.43 to 0.72), 0.62 (0.40 to 0.99), 152 people, 3 of 5 trials at high risk of bias, all as on the page. Six other trials that carry a grade match their PubMed abstracts. Low consistency and serious concerns keep Respiratory Infections at C. No letter, count or number moves.",
+   "evidence_pmids": [
+    "27462401",
+    "12923655",
+    "20601740",
+    "24200515",
+    "12188088",
+    "12848392",
+    "24281841"
+   ]
+  },
+  {
+   "id": "doping wording",
+   "verdict": "holds as written",
+   "why": "Davison 2020, Escribano-Ott 2022 and Skarpańska-Stejnborn 2020 read in full. All three say WADA advises against colostrum or does not recommend it. WADA's own current wording is still unseen: usada.org is blocked here too. The third paper was added as a source because it is a 24-week trial with no rise in IGF-1, and Escribano-Ott is now marked as read in full.",
+   "evidence_pmids": [
+    "31123862",
+    "35276997",
+    "33396972"
+   ]
+  },
+  {
+   "id": "newer evidence",
+   "verdict": "no change",
+   "why": "All 20 PubMed hits for bovine colostrum in 2026 were looked at. None is a finished trial of swallowed colostrum for skin or hair in people. A cycling trial (Jones 2026) measured immune cells, not colds. The December 2026 basketball review favors colostrum for endurance but was seen only as an abstract. The basketball trial we could open gives treadmill times for girls and women aged 16 to 19 without comparing the groups, and they started far apart, so Endurance stays D.",
+   "evidence_pmids": [
+    "43215971",
+    "42249952",
+    "33396972"
+   ]
+  },
+  {
+   "id": "settled lines",
+   "verdict": "confirmed, 3 lines removed from unsure",
+   "why": "The Scite, serving size and Bovita trial lines came out. All three trial records were reopened: NCT05831527 is 2 g a day, NCT07756866 is 3 g in two scoops with 35 people, one group and no results, NCT07856979 plans 140 people, isn't recruiting yet and ends in September 2028. The page matches. The other 8 lines stay.",
+   "evidence_pmids": []
+  }
+ ]
+}

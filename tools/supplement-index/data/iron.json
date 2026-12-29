@@ -1,7 +1,7 @@
 {
  "slug": "iron",
  "name": "Iron",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "Worth it if a blood test says you're low: it fixes anemia and can ease tiredness. If your iron is normal, it won't give you energy, and too much can hurt you. Get a ferritin test first, and lock the pills away, because an overdose can kill a small child.",
@@ -150,25 +150,25 @@
    "applies_to": "People with low iron",
    "effect": "small",
    "direction": "improves",
-   "studies": 5,
-   "studies_basis": "Counted by hand: 5 placebo-controlled trials of iron pills that measured tiredness or energy. The main pooled result (Houston 2018) has only two of them, Verdon 2003 and Vaucher 2012. Its other two trials gave iron by vein, and it doesn't include Waldvogel 2012, the pill trial that found nothing. Left out of our count: a 2026 trial whose summary compares women only with their own starting point, and a trial that compared pills with an iron-rich diet and had no placebo.",
-   "participants": 774,
+   "studies": 6,
+   "studies_basis": "Counted by hand: at least 6 placebo-controlled trials of iron pills that measured tiredness or energy. The main pooled result (Houston 2018) has only two of them, Verdon 2003 and Vaucher 2012. Its other two trials gave iron by vein, and it doesn't include Elwood 1970 or Waldvogel 2012, two pill trials that found nothing. Left out of our count: a 2026 trial whose summary compares women only with their own starting point, a trial that compared pills with an iron-rich diet and had no placebo, and four older trials (1960 to 1969) whose tiredness results we couldn't read. One of those, Morrow 1968, found no difference from placebo for symptoms overall in 20 women.",
+   "participants": 821,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "Three of 5 placebo trials found less tiredness, one was split and one found nothing. The pooled gain is clear but small, and it mixes pills with iron by vein. All 5 pill trials were in women and teen girls.",
+   "grade_reason": "Three of the 6 placebo trials we could read found less tiredness, one was split and two found nothing. The pooled gain is clear but small, and it mixes pills with iron by vein. All 6 were in women and teen girls.",
    "safety_label": null,
    "effect_number": "Pills against placebo. Verdon 2003: 0.95 points better on a 10-point scale (95% CI 0.32 to 1.62). Vaucher 2012: fatigue down 47.7% vs 28.8% (difference 18.9 points, 95% CI 3.2 to 34.5). Waldvogel 2012: no difference (-0.15 points, 95% CI -0.9 to 0.6). Pills and iron by vein pooled, without Waldvogel: standardized effect 0.38 less fatigue (95% CI 0.23 to 0.52; 4 trials, 2 of each kind, 714 people with low iron and no anemia).",
    "real_life": "In one 12-week trial, tiredness dropped by 48% on iron and 29% on placebo. So iron helped, but more than half of that drop came without it.",
    "groups": [
     {
      "group": "Iron-deficiency anemia",
-     "finding": "Tiredness is a classic symptom, and iron pills are the usual first treatment. That's a job for your doctor, who should also find out why you're low."
+     "finding": "Tiredness is a classic symptom, and iron pills are the usual first treatment. One small 1970 trial of 47 women with anemia found no clear gain in tiredness over placebo, though. Treating anemia is a job for your doctor, who should also find out why you're low."
     },
     {
      "group": "Low iron stores, no anemia",
-     "finding": "This is where the placebo trials are. In 198 tired women with ferritin under 50 ng/mL, 80 mg a day beat placebo over 12 weeks."
+     "finding": "This is where most of the placebo trials are. In 198 tired women with ferritin under 50 ng/mL, 80 mg a day beat placebo over 12 weeks."
     },
     {
      "group": "Blood donors who weren't tired",
@@ -256,8 +256,44 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Waldvogel 2012: 4 weeks of iron didn't beat placebo in female blood donors with low iron who mostly weren't tired to begin with. Fiani 2025: the effect vanished once people with low iron were left out.",
+   "counter_evidence": "Elwood 1970: in 47 women with anemia, iron didn't clearly beat placebo for tiredness. Waldvogel 2012: 4 weeks of iron didn't beat placebo in female blood donors with low iron who mostly weren't tired to begin with. Fiani 2025: the effect vanished once people with low iron were left out.",
    "counter_sources": [
+    {
+     "pmid": "5448798",
+     "doi": "10.1136/bmj.3.5717.254",
+     "title": "Clinical trial of iron therapy of psychomotor function in anaemic women",
+     "first_author": "Elwood",
+     "year": 1970,
+     "journal": "British medical journal",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no evidence of any beneficial effect of a rise in haemoglobin level on psychomotor function or on symptoms.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25191562",
+     "doi": "10.1017/jns.2013.7",
+     "title": "Iron deficiency, cognition, mental health and fatigue in women of childbearing age: a systematic review",
+     "first_author": "Greig",
+     "year": 2013,
+     "journal": "Journal of nutritional science",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "One study, which recruited only anaemic women, found no evidence of benefits of Fe therapy on fatigue, measured by self-report",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "5650686",
+     "doi": "10.1177/003693306801300304",
+     "title": "A controlled trial of iron therapy in sideropenia",
+     "first_author": "Morrow",
+     "year": 1968,
+     "journal": "Scottish medical journal",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The incidence of all the symptoms studied fell and there was no significant difference between iron and placebo in producing improvement.",
+     "funding_or_coi": null
+    },
     {
      "pmid": "22272750",
      "doi": "10.1186/1741-7015-10-8",
@@ -308,8 +344,14 @@
      "pmid": "19474138",
      "who": "McClung 2009",
      "result": "split"
+    },
+    {
+     "pmid": "5448798",
+     "who": "Elwood 1970 (from a review)",
+     "result": "none"
     }
-   ]
+   ],
+   "studies_min": true
   },
   {
    "id": "endurance",
@@ -1693,7 +1735,7 @@
   },
   {
    "form": "Ferrous bisglycinate (\"gentle iron\")",
-   "what_we_know": "Worth trying if sulfate upsets your stomach. In pregnancy trials, it raised hemoglobin at least as well as other iron pills with about 64% fewer stomach complaints. It's often taken at a smaller dose, which may be part of why: one trial used 25 mg against 50 mg of sulfate. Outside pregnancy there's less proof, and a small dose has limits: 18 mg raised stores much less than 60 mg of sulfate.",
+   "what_we_know": "Worth trying if sulfate upsets your stomach. In a trial of 80 pregnant women, 25 mg a day prevented low iron about as well as 50 mg of sulfate, with fewer stomach complaints. The smaller dose may be part of why. A bigger review also found it gentler, but two of the trials it cites have since been retracted, so we don't use its number. Outside pregnancy there's less proof, and a small dose has limits: 18 mg raised stores much less than 60 mg of sulfate.",
    "sources": [
     {
      "pmid": "36728680",
@@ -2292,9 +2334,7 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Scite check pending: the daily limit was used up. All cited DOIs were checked in OpenAlex instead, and none is flagged as retracted.",
-  "Fatigue is a hand count of 5 pill trials. The newest review (Fiani 2025) has 12 randomized trials in all, but its summary doesn't say how many measured fatigue or used pills, so the true count may be higher.",
-  "Fatigue: McClung 2009 is marked split because the summary doesn't make clear whether better vigor was seen in everyone or only in those with anemia. Consistency is moderate because the pooled range is clear of no effect but the pill trials vary. No pooled result covers pills alone.",
+  "Fatigue is a hand count of 6 pill trials, and a floor. Four older trials are left out because we couldn't read their tiredness results: Beutler 1960, Elwood 1966, Elwood 1969 and Morrow 1968 (Morrow found no difference for symptoms overall). If they all found nothing, consistency would need another look. The newest review (Fiani 2025) has 12 randomized trials in all, but its summary doesn't say how many measured fatigue or used pills. No pooled result covers pills alone. A second pool of 6 trials in people without anemia (Yokoi 2017, PMID 28625177, summary only) agrees with the size we use: 0.33 (95% CI 0.17 to 0.48).",
   "Endurance uses the 2014 count of 20 trials. Newer reviews are smaller or don't give a performance count in the summary. The review mixes women with and without anemia.",
   "Birth Weight: the range only just clears no effect (0.99 at the edge), so one more trial could change the B. We only cover pills with iron alone, not iron with folic acid.",
   "Muscle Strength: a 2026 review lists the volleyball trial (Mielgo-Ayuso 2015) as randomized, but its own summary says players were balanced by iron status, and the follow-up paper says they were assigned by iron and strength levels with no placebo. We describe it but don't count it. Counting it would make 2 trials and the same D.",
@@ -2304,7 +2344,8 @@
   "Doctors disagree on the ferritin cutoff. We used under 30 ng/mL from JAMA 2025. Trials of tiredness used 50, sleep doctors use 75, and a 2026 JAMA review of restless legs says 100 or less.",
   "Verdon 2003, Vaucher 2012, the Cochrane reviews and most drug-interaction studies were read as abstracts only.",
   "The 4-hour gap for thyroid medicine rests on a review, a study of 16 pregnant women and one case report. We didn't open the drug label. We found no sourced number of hours for antibiotics, so the page says to ask a pharmacist.",
-  "The liver disease warning rests on a 2003 expert meeting about alcohol-related liver disease. We found no trial of iron pills in people with liver disease."
+  "The liver disease warning rests on a 2003 expert meeting about alcohol-related liver disease. We found no trial of iron pills in people with liver disease.",
+  "Bisglycinate: the 64% figure from Fischer 2023 was taken off the page because the review cites two trials retracted in 2026 (PMID 29843553 and 28073037). We couldn't open the full paper to see whether both were in the pool or what is left without them."
  ],
  "search_log": [
   {
@@ -2831,6 +2872,21 @@
    "tool": "OpenAlex resolve_references",
    "query": "DOIs cited on this page",
    "results": "All matched; none cited here is flagged as retracted. Sheikh 2017 (postpartum depression) is flagged as retracted and isn't used. The sources added after review were checked too, and all matched"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Elwood PC[Author] AND (iron OR anaemia OR haemoglobin) AND (symptoms OR therapy OR trial)",
+   "results": "36 hits; found Elwood 1970 (counted), and Elwood 1966 and 1969 (no summary, full text not available)"
+  },
+  {
+   "tool": "PubMed get_full_text_article",
+   "query": "Greig 2013 (PMC4153327)",
+   "results": "Read in full; lists Elwood 1970 as a placebo trial of 47 women and reports no benefit on fatigue"
+  },
+  {
+   "tool": "OpenAlex list_citations",
+   "query": "references of Fischer 2023 (10.1093/nutrit/nuac106), retracted works included",
+   "results": "48 references, two flagged as retracted: Abbas 2018 and Abdel Moety 2017"
   }
  ]
 }

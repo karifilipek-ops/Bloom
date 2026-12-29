@@ -1,7 +1,7 @@
 {
  "slug": "multivitamin",
  "name": "Multivitamin",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "Worth it if you could become pregnant (for the folic acid), have had weight loss surgery, or don't eat enough to cover the basics. If you eat reasonably well, it won't help you live longer or get stronger, and any memory gain is tiny.",
@@ -39,7 +39,7 @@
     }
    ],
    "dose": "A tablet with 400 to 800 mcg of folic acid a day",
-   "duration": "Start at least a month before pregnancy and keep going through the first two months",
+   "duration": "Start at least a month before pregnancy and keep going through the first two to three months",
    "plain_english": "This is the strongest reason to take one. If you could become pregnant, a daily tablet with folic acid greatly lowers the chance of serious defects of the baby's brain and spine. It's the folic acid that does this, so a plain folic acid pill works too. If a past pregnancy was affected, ask your doctor, since you may need a much higher dose.",
    "sources": [
     {
@@ -88,6 +88,18 @@
      "type": "guideline",
      "read": "abstract",
      "finding_quote": "High-dosage folic acid supplementation is recommended only for women who can become pregnant and have had a previous pregnancy affected by a neural tube defect or other folate-sensitive congenital anomaly.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42942903",
+     "doi": "10.3390/nu18203332",
+     "title": "Folic Acid Supplementation Adherence During Pregnancy: Evidence from a Cross-Sectional Survey in Italy.",
+     "first_author": "Licata",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "observational",
+     "read": "full_text",
+     "finding_quote": "starting at least one month before conception and continuing through the first two to three months of pregnancy.",
      "funding_or_coi": null
     }
    ],
@@ -1624,24 +1636,29 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 1,
-   "studies_basis": "Counted by hand: COSMOS, one very large trial.",
+   "studies": 2,
+   "studies_basis": "Counted by hand: COSMOS (21,442 people) and the Linxian trial in China (3,318 people). The Chinese trial gave two tablets plus beta-carotene, and asked people about broken bones years later.",
    "counted_trials": [
     {
      "pmid": "39964350",
      "who": "Crandall 2025 (COSMOS)",
      "result": "none"
+    },
+    {
+     "pmid": "24849736",
+     "who": "Wang 2015 (Linxian)",
+     "result": "none"
     }
    ],
-   "participants": 21442,
+   "participants": 24760,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "One very large trial found no fewer broken bones. The numbers leaned slightly the wrong way, but not clearly.",
+   "grade_reason": "Two trials found no clear drop in broken bones while people were taking the pills. In the much bigger one, the numbers leaned slightly the wrong way, but not clearly.",
    "safety_label": null,
-   "effect_number": "Hazard ratio 1.09 (95% CI 1.00 to 1.19) for any fracture; 1.06 (0.80 to 1.42) for hip fracture.",
-   "real_life": "Over 3.6 years, 101 of every 1,000 people on the multivitamin broke a bone, against 93 of every 1,000 on the dummy pill. That's close enough to be chance.",
+   "effect_number": "COSMOS: hazard ratio 1.09 (95% CI 1.00 to 1.19) for any fracture; 1.06 (0.80 to 1.42) for hip fracture. Linxian, during the 6 years on pills: 0.37 (0.10 to 1.39) in men and 0.73 (0.29 to 1.81) in women.",
+   "real_life": "In the bigger trial, 101 of every 1,000 people on the multivitamin broke a bone over 3.6 years, against 93 of every 1,000 on the dummy pill. That's close enough to be chance.",
    "groups": [
     {
      "group": "High vitamin A intake",
@@ -1649,8 +1666,8 @@
     }
    ],
    "dose": "One standard tablet a day",
-   "duration": "3.6 years",
-   "plain_english": "A multivitamin has some vitamin D and calcium, so it's easy to assume it protects your bones. In the one big trial that counted broken bones, it didn't.",
+   "duration": "3.6 to 6 years",
+   "plain_english": "A multivitamin has some vitamin D and calcium, so it's easy to assume it protects your bones. In the biggest trial that counted broken bones, it didn't.",
    "sources": [
     {
      "pmid": "39964350",
@@ -1663,10 +1680,34 @@
      "read": "full_text",
      "finding_quote": "These findings do not support the use of cocoa extract or MVM to decrease fracture risk in older individuals not selected for pre-existing osteoporosis.",
      "funding_or_coi": "The multivitamin (Centrum Silver) was supplied by Pfizer Consumer Healthcare, now Haleon. The trial's cocoa extract was supplied by Mars Edge."
+    },
+    {
+     "pmid": "24849736",
+     "doi": "10.1007/s00774-014-0589-3",
+     "title": "Multivitamin and mineral supplementation is associated with the reduction of fracture risk and hospitalization rate in Chinese adult males: a randomized controlled study.",
+     "first_author": "Wang",
+     "year": 2015,
+     "journal": "J Bone Miner Metab",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "In women, no significant effect of supplementation on fracture incidence was seen in any of the study periods.",
+     "funding_or_coi": "PubMed lists US National Institutes of Health support. The tablets were Centrum, made by Lederle."
     }
    ],
-   "counter_evidence": "none found after searching: multivitamin fracture randomized trial; COSMOS fractures; vitamin A fracture meta-analysis",
+   "counter_evidence": "In a trial in rural China, where diets were poor, men who got the multivitamin broke fewer bones once the 10 years after the pills were counted too: 13 men against 26. The gap wasn't clear over the full 22 years. Women saw no clear change, and the much bigger US trial didn't find it in men.",
    "counter_sources": [
+    {
+     "pmid": "24849736",
+     "doi": "10.1007/s00774-014-0589-3",
+     "title": "Multivitamin and mineral supplementation is associated with the reduction of fracture risk and hospitalization rate in Chinese adult males: a randomized controlled study.",
+     "first_author": "Wang",
+     "year": 2015,
+     "journal": "J Bone Miner Metab",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "this protective effect was sustained and statistically significant when analysis included both the trial period and 5- or 10-year post-intervention follow-up",
+     "funding_or_coi": "PubMed lists US National Institutes of Health support. The tablets were Centrum, made by Lederle."
+    },
     {
      "pmid": "28891953",
      "doi": "10.3390/ijerph14091043",
@@ -2810,7 +2851,6 @@
   "The Berocca trials used tablets with many B vitamins, vitamin C and a few minerals. That's narrower than a one-a-day, so the rows say the wins came from that brand.",
   "Memory: the older review's gain for recall right away (0.32) is above our small cut-off. We went with the two biggest trials.",
   "Fatigue: 4 of 6 trials found nothing, which is close to no effect. We kept it mixed because the older pooled number is clear (0.27).",
-  "Scite check pending: the daily limit was used up on 2026-12-23. All DOIs matched exactly in OpenAlex, none marked retracted.",
   "Funding for the older eye trials (CTNS, Linxian) wasn't in the abstracts.",
   "Heston 2026 is a one-author check of Amazon labels in a small journal. We read the abstract, which has the numbers we use, but the full text wouldn't open. It's used only for what labels say.",
   "No source we opened compares men's and women's formulas directly, so Forms says to check the iron line instead of saying how they usually differ.",
@@ -2896,6 +2936,11 @@
    "tool": "Consensus",
    "query": "2 searches: multivitamin trials; gummy vitamin label accuracy",
    "results": "1 label study used (Heston 2026)"
+  },
+  {
+   "tool": "PubMed",
+   "query": "second read, 2026-12-29: full text of the Linxian fracture trial (PMC5878018) and the COSMOS fracture paper (PMC12103720)",
+   "results": "1 missed fracture trial added"
   }
  ]
 }

@@ -1,0 +1,287 @@
+{
+ "slug": "inositol",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "18074942",
+   "who": "Gerli 2007 (retracted; PCOS)",
+   "in": "Greff 2023 (its BMI pool and its one pregnancy result against no other treatment) and the reference list of Zarezadeh 2022 (BMI)",
+   "effect_on_us": "None. Body Weight is a D and the page already says an older pool holds a retracted trial. By the group sizes in Greff's tables it isn't in the glucose or testosterone figures we quote."
+  },
+  {
+   "pmid": "18462730",
+   "who": "Papaleo 2009 (retracted; eggs in IVF)",
+   "in": "Fitz 2024",
+   "effect_on_us": "None. Fitz found no clear difference in pregnancy even with it in. It is in none of our counts."
+  },
+  {
+   "pmid": "26507336",
+   "who": "Pacchiarotti 2016 (retracted 2026; IVF)",
+   "in": "Fitz 2024",
+   "effect_on_us": "None, for the same reason."
+  },
+  {
+   "pmid": "21608442",
+   "who": "Unfer 2011 (expression of concern; myo- vs D-chiro-inositol in IVF)",
+   "in": "Fitz 2024, described alone and not pooled",
+   "effect_on_us": "None. We don't use that comparison."
+  },
+  {
+   "pmid": "20222840",
+   "who": "Raffone 2010 (expression of concern; against metformin)",
+   "in": "Fitz 2024 and Greff 2023, metformin comparisons of periods, ovulation and pregnancy",
+   "effect_on_us": "None. The result was no clear difference, and the row's letter rests on placebo-type trials."
+  },
+  {
+   "pmid": "28485095",
+   "who": "M. Jamilian 2017 (expression of concern; against metformin)",
+   "in": "Greff 2023, metformin comparisons of body hair (3 trials) and testosterone (4 trials)",
+   "effect_on_us": "None on any letter. This trial favoured inositol on both, so leaving it out would strengthen our line that metformin did better on hair, which Fitz 2024 also found."
+  },
+  {
+   "pmid": "28980870",
+   "who": "H. Jamilian 2017 (retracted; against metformin)",
+   "in": "Greff 2023, metformin comparison of BMI only",
+   "effect_on_us": "None. We don't quote it."
+  },
+  {
+   "pmid": "35251851",
+   "who": "Mishra 2022 (retracted 2026; berberine vs inositol vs metformin). Missing from the Retraction Watch file.",
+   "in": "Garzon 2026, included in the review but not in its pooled numbers",
+   "effect_on_us": "None."
+  },
+  {
+   "pmid": "15206484",
+   "who": "Gerli 2003 (expression of concern)",
+   "in": "Cited by Garzon 2026, apparently not pooled",
+   "effect_on_us": "None. The page already leaves it out."
+  },
+  {
+   "pmid": "36573918",
+   "who": "Bertrand 2023 (retracted review of gestational diabetes)",
+   "in": "none of ours; already left out",
+   "effect_on_us": "None."
+  },
+  {
+   "pmid": "24488919",
+   "who": "Malvasi 2014 (expression of concern; a pregnancy mix with manganese)",
+   "in": "none of ours",
+   "effect_on_us": "None."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "43091731",
+   "doi": "10.3390/ijms272210101",
+   "how": "full_text",
+   "for": "PCOS Symptoms, Fertility, Insulin Sensitivity, Testosterone, Blood Glucose, Body Weight",
+   "confirms": true,
+   "note": "All quoted numbers match, including irregular periods 0.298 (0.122 to 0.729; 149 people), HOMA-IR -0.972 (-1.538 to -0.405) and glucose -1.968 (-5.707 to 1.772)."
+  },
+  {
+   "pmid": "36703143",
+   "doi": "10.1186/s12958-023-01055-z",
+   "how": "full_text",
+   "for": "PCOS Symptoms, Testosterone, Blood Glucose, Insulin Sensitivity, side effects",
+   "confirms": true,
+   "note": "Matches: 1.76 (1.06 to 2.92; 85 people), testosterone -20.39 (-40.12 to -0.66), glucose -3.14 (-5.75 to -0.54), side effects 7% vs 53% on metformin."
+  },
+  {
+   "pmid": "41163174",
+   "doi": "10.1186/s13098-025-01980-6",
+   "how": "full_text",
+   "for": "Blood Pressure, Triglycerides, LDL",
+   "confirms": true,
+   "note": "Matches: top number -5.34 (-6.91 to -3.78; 7 trials, 282 people), triglycerides -29.80 (-48.16 to -11.44; 12 trials, 622 people). Pinitol trials are in it, as the page says."
+  },
+  {
+   "pmid": "36824177",
+   "doi": "10.3389/fnut.2023.1092544",
+   "how": "full_text",
+   "for": "Blood Pressure, Triglycerides, Insulin Sensitivity",
+   "confirms": true,
+   "note": "Top number -4.37 vs +0.83. Triglycerides fell less than on placebo in raw numbers but did better after adjustment, so split is right."
+  },
+  {
+   "pmid": "38163998",
+   "doi": "10.1210/clinem/dgad762",
+   "how": "full_text",
+   "for": "Comparison with metformin, Fertility",
+   "confirms": true,
+   "note": "30 trials; 13 more left out over integrity. Pregnancy vs folic acid 1.24 (0.90 to 1.73, not clear). Metformin better for hair and waist-hip ratio, more stomach side effects. Study table, methods and results text read; forest plots not seen."
+  },
+  {
+   "pmid": "41107518",
+   "doi": "10.1007/s00404-025-08208-y",
+   "how": "full_text",
+   "for": "Gestational Diabetes (Asimakopoulos 2024 correction)",
+   "confirms": true,
+   "note": "'Higher' should have read 'lower'. Counted correctly."
+  },
+  {
+   "pmid": "40920409",
+   "doi": "10.1001/jama.2025.14399",
+   "how": "full_text",
+   "for": "Gestational Diabetes (JAMA editorial on van der Wel 2025)",
+   "confirms": true,
+   "note": "56 of 224 vs 61 of 228 for the combined result, 0.93 (0.68 to 1.28). No figure for gestational diabetes alone."
+  },
+  {
+   "pmid": "43049177",
+   "doi": "10.1002/14651858.CD012378.pub3",
+   "how": "abstract",
+   "for": "Fertility",
+   "confirms": true,
+   "note": "Unsure about live birth, very low certainty. Fits our wording."
+  },
+  {
+   "pmid": "19499845",
+   "doi": null,
+   "how": "abstract",
+   "for": "PCOS Symptoms, Blood Pressure, Triglycerides",
+   "confirms": true,
+   "note": "16 of 23 vs 4 of 19 ovulated; blood pressure and triglycerides fell. Counted correctly."
+  },
+  {
+   "pmid": "15251831",
+   "doi": "10.4158/EP.8.6.417",
+   "how": "abstract",
+   "for": "PCOS Symptoms, Blood Pressure, Triglycerides",
+   "confirms": true,
+   "note": "6 of 10 vs 2 of 10 ovulated, P = 0.17, so none is right for periods; blood pressure and triglycerides fell."
+  }
+ ],
+ "changes": [],
+ "unsure": [
+  {
+   "line": "Costantino 2009 and Iuorno 2002 report some near-matching figures (insulin respo",
+   "verdict": "accept",
+   "note": "No notice on either paper in PubMed or the Retraction Watch file. The overlap is real: both print an insulin response of 5.335/5.535 +/- 1.792 after treatment, and the same P values for insulin, free testosterone, blood pressure and triglycerides. Leaving one out still gives C on all three rows. A letter to the journals is Tony's call; don't accuse on the page."
+  },
+  {
+   "line": "Artini 2013 and Genazzani 2008 have very similar summaries, including 10 women p",
+   "verdict": "accept",
+   "note": "No notice on either paper. Leaving one out changes no letter."
+  },
+  {
+   "line": "The 2026 Cochrane review's trial list for pregnancy during IVF couldn't be opene",
+   "verdict": "accept",
+   "note": "PubMed holds no full text of the review. Its summary gives odds 2.34 (1.07 to 5.11; 3 studies, 164 women, low certainty) for pregnancy in IVF and very low certainty for live birth, which fits our C and our wording."
+  },
+  {
+   "line": "The Fertility count is a floor. Yazdanpanah 2025 has no pregnancy result of its ",
+   "verdict": "accept",
+   "note": "The page already treats the count as a floor. No letter turns on it."
+  },
+  {
+   "line": "Trials that added inositol to metformin and reported periods turned up in the fe",
+   "verdict": "accept",
+   "note": "Described and openly not counted. Adding them can't lift a mixed, small-trial row above C."
+  },
+  {
+   "line": "Pourghasem 2019 is counted as split: its summary says ovary function wasn't clea",
+   "verdict": "settled",
+   "note": "Greff 2023's full text shows one plain myo-inositol trial of 85 people behind the 1.76 (1.06 to 2.92), and its study table lists cycle results for Pourghasem. Split is right."
+  },
+  {
+   "line": "Garzon 2026 shows its trial results mainly in figures, so the exact trials behin",
+   "verdict": "accept",
+   "note": "The full text confirms every pooled number we quote. Trials with a moderate integrity risk were kept out, and adding them back didn't change the conclusions."
+  },
+  {
+   "line": "Khan 2022 was opened as a summary only. It calls itself a prospective cohort stu",
+   "verdict": "accept",
+   "note": "Confirmed: Fitz 2024 lists it as a prospective cohort study and Garzon 2026 pools it as a randomized trial. The page says where the result comes from."
+  },
+  {
+   "line": "Fitz 2024 has a published correction (39208274). It fixes a reference, not a res",
+   "verdict": "settled",
+   "note": "The correction fixes a reference only."
+  },
+  {
+   "line": "The Dutch trial (van der Wel 2025) was read as a summary. Its result for gestati",
+   "verdict": "matters",
+   "note": "PubMed holds no full text and the other hosts are blocked. The JAMA editorial (40920409), read in full, repeats only the combined result (56 of 224 vs 61 of 228) and says no secondary outcome differed. The row stays C whatever the number is; it would only replace a combined figure with a direct one. The page already says the result is combined."
+  },
+  {
+   "line": "The 1996 mania case report was opened only as a PubMed record, with no summary. ",
+   "verdict": "accept",
+   "note": "One old case letter. The page claims no more than its title shows."
+  },
+  {
+   "line": "The number of people in the newest gestational diabetes review (4,765) is much l",
+   "verdict": "accept",
+   "note": "Its reference list includes trials of mixes, such as NiPPeR 2021, and doesn't include van der Wel 2025. Which were pooled is unseen. The row is C either way."
+  },
+  {
+   "line": "Asimakopoulos 2024 printed its two rates the wrong way round in the summary. A p",
+   "verdict": "settled",
+   "note": "The correction (41107518) was read in full: 'higher' should have read 'lower', so 14.9% on inositol vs 28.5%. Benefit is right."
+  },
+  {
+   "line": "Whether high-dose D-chiro-inositol harms eggs is argued both ways. We left the c",
+   "verdict": "accept",
+   "note": "The claim is not on the page."
+  },
+  {
+   "line": "Scite check pending: its daily limit was used up. All cited papers were checked ",
+   "verdict": "settled",
+   "note": "All sources were compared with the Retraction Watch file on 2026-12-29."
+  },
+  {
+   "line": "PubMed lists the 2011 severe PMS trial under Gianfranco C. OpenAlex shows the au",
+   "verdict": "settled",
+   "note": "The author is identified. No visitor effect."
+  },
+  {
+   "line": "We didn't find any lab testing of what's inside inositol products.",
+   "verdict": "accept",
+   "note": "A gap in the evidence, not an error."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://cris.maastrichtuniversity.nl (van der Wel 2025 PDF)",
+   "would_settle": "Gestational diabetes alone in the 464-person Dutch trial",
+   "matters": true
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12418221/",
+   "would_settle": "The same figure; same paper",
+   "matters": true
+  },
+  {
+   "url": "https://eutils.ncbi.nlm.nih.gov",
+   "would_settle": "Nothing on its own; the PubMed tool covered it",
+   "matters": false
+  },
+  {
+   "url": "Scite read_fulltext (monthly limit of 250 calls reached, resets 2027-01-24)",
+   "would_settle": "The Dutch trial's full text, perhaps",
+   "matters": true
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "none proposed",
+   "verdict": "confirmed",
+   "why": "No changes were proposed, so I tested 'all hold' instead. No PMID in our file is among the retracted or warned inositol papers PubMed lists. The deciding numbers match in Garzon 2026, Greff 2023, Delavar 2025, Fitz 2024 and Arefhosseini 2023, all re-opened in full. Every letter still follows from the rubric. The five lines marked settled hold up and were taken out of unsure; the rest stay. The check missed two papers that change nothing here: Minozzi 2008 (retracted, no comparison group) and Isabella 2012 (notices of concern, about eggs, a claim that isn't on the page). Newer reviews (42868762, 41792927) don't move a letter. Still open: gestational diabetes alone in the Dutch trial. Its full paper is blocked from here, and the row is C either way.",
+   "evidence_pmids": [
+    "43091731",
+    "36703143",
+    "41163174",
+    "38163998",
+    "36824177",
+    "40920409",
+    "41107518",
+    "39208274",
+    "43049177",
+    "42868762",
+    "41792927",
+    "18854115",
+    "22587479"
+   ]
+  }
+ ]
+}

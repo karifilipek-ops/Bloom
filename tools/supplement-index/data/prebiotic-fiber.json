@@ -1,7 +1,7 @@
 {
  "slug": "prebiotic-fiber",
  "name": "Prebiotic Fiber",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "Prebiotics are food for your gut bacteria, and probiotics are the live bacteria. Prebiotics reliably feed one helpful type, but that doesn't mean you'll feel any different. They may help mild constipation, though psyllium has better proof. More than about 10 g a day can make you gassy, and they can make IBS worse. Skip them for weight loss.",
@@ -22,7 +22,7 @@
    "grade_override": null,
    "grade_reason": "8 of 15 trials beat placebo, 6 were split and 1 found nothing, but most are small. One review sees a clear gain. A second found no clear gain in how often people go on inulin or FOS, and an unsettled one for GOS. The 2025 British dietitians' guideline sided with the second.",
    "safety_label": null,
-   "effect_number": "Chen 2025, constipated people, short-chain prebiotic sugars: SMD 0.99 (95% CI 0.58 to 1.28) for how often people go, which the authors put at about 1 extra a week, low certainty. Van der Schoot 2022: inulin-type fructans and GOS no clear effect; GOS +0.71 a week (0.07 to 1.34) in trials using the same unit. Psyllium in the same review: +3.08 a week (0.61 to 5.54).",
+   "effect_number": "Chen 2025, constipated people, short-chain prebiotic sugars: SMD 0.84 (95% CI 0.41 to 1.28) for how often people go, 5 trials, low to moderate certainty. The authors put the gain at about 1 extra a week. Van der Schoot 2022: inulin-type fructans and GOS no clear effect; GOS +0.71 a week (0.07 to 1.34) in trials using the same unit. Psyllium in the same review: +3.08 a week (0.61 to 5.54).",
    "real_life": "In a trial of 44 people with constipation, 12 g of inulin a day got them to 4 bowel movements a week, against 3 on placebo.",
    "groups": [
     {
@@ -54,8 +54,8 @@
      "year": 2025,
      "journal": "Nutrients",
      "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "NDO supplementation significantly increased stool frequency overall, with larger effects in constipated individuals (SMD 0.99, 95% CI 0.58-1.28)",
+     "read": "full_text",
+     "finding_quote": "The random-effects model showed significant heterogeneity among these studies (SMD = 0.84, 95% CI: 0.41–1.28; I^2^ = 70.84%, p = 0.01).",
      "funding_or_coi": null
     },
     {
@@ -699,7 +699,7 @@
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "50 studies together show a clear rise in one well-known group of bacteria. It isn't an A because the size of the rise varies, and a separate review found no gain in the variety of bacteria.",
+   "grade_reason": "50 studies together show a clear rise in one well-known group of bacteria. It isn't an A because the size of the rise varies, and a separate review found no gain in the variety of bacteria. Two authors of the main review work for a company that makes chicory fiber, but the separate review, which covered all fibers, also found a clear rise.",
    "safety_label": null,
    "effect_number": "Bifidobacterium: SMD 0.83 (95% CI 0.58 to 1.08), 50 studies, 2,525 people, 3 to 20 g a day. All fibers in healthy adults: 0.64 (0.42 to 0.86), from a review of 64 studies. Variety of bacteria (alpha diversity): no difference.",
    "real_life": "A stool test would probably show more Bifidobacterium. You may not notice anything different.",
@@ -731,7 +731,7 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "Chicory-derived inulin-type fructans at a dose of 3-20 g/day significantly increased Bifidobacterium abundance in participants with an age range from 0 to 83 years",
-     "funding_or_coi": null
+     "funding_or_coi": "Two authors work for the BENEO-Institute, part of a company that makes chicory fiber. OpenAlex lists BENEO as a funder."
     },
     {
      "pmid": "29757343",
@@ -781,21 +781,21 @@
    "applies_to": "People with high blood sugar",
    "effect": "small",
    "direction": "improves",
-   "studies": 14,
-   "studies_basis": "Wang 2019: 14 randomized trials of inulin-type fibers in people with prediabetes or type 2 diabetes that measured fasting blood sugar.",
-   "participants": 563,
+   "studies": 12,
+   "studies_basis": "Wang 2019 pooled 14 results on fasting blood sugar from inulin-type fibers in people with prediabetes or type 2 diabetes. They come from 12 separate trials. One trial of 49 women was published twice and pooled twice (Gargari 2013 and Dehghan 2014), and another had two inulin groups that were pooled separately (Roshanravan 2017).",
+   "participants": 484,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The average dropped enough to count, but only 5 of the 14 trials found a drop on their own. 4 of those 5 were done in Iran and only included women. Newer reviews mostly see no clear drop.",
+   "grade_reason": "The average dropped enough to count, but only 4 of the 12 trials found a drop on their own. 3 of those 4 came from one team in Iran and only included women. Newer reviews mostly see no clear drop.",
    "safety_label": null,
    "effect_number": "Prediabetes or type 2 diabetes: fasting glucose -0.60 mmol/L, about -11 mg/dL (95% CI -13 to -9); HbA1c -0.58 points (-0.83 to -0.32). Not clear in other groups. Prediabetes only, Hosseini 2025, 11 trials: no clear change.",
    "real_life": "A morning blood sugar of 150 might drop to about 139.",
    "groups": [
     {
      "group": "Type 2 diabetes or prediabetes",
-     "finding": "About 11 mg/dL lower in the morning on average. 5 of 14 trials found a drop, 8 found no change and 1 didn't report it."
+     "finding": "About 11 mg/dL lower in the morning on average. 4 of 12 trials found a drop and 8 found no clear change."
     },
     {
      "group": "Prediabetes alone",
@@ -820,6 +820,42 @@
      "type": "meta-analysis",
      "read": "full_text",
      "finding_quote": "In the prediabetes and type 2 diabetes (T2DM) population, a more significant reduction in FBG [weighted mean difference (WMD): - 0.60 mmol/l; 95% CI - 0.71, - 0.48 mmol/l; high rate]",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23641355",
+     "doi": "10.4093/dmj.2013.37.2.140",
+     "title": "Effects of high performance inulin supplementation on glycemic control and antioxidant status in women with type 2 diabetes.",
+     "first_author": "Pourghassem Gargari",
+     "year": 2013,
+     "journal": "Diabetes Metab J",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "there were significant decreases in fasting plasma glucose (8.47%), glycosylated hemoglobin (10.43%)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24059649",
+     "doi": "10.3109/09637486.2013.836738",
+     "title": "Inulin controls inflammation and metabolic endotoxemia in women with type 2 diabetes mellitus: a randomized-controlled clinical trial.",
+     "first_author": "Dehghan",
+     "year": 2014,
+     "journal": "Int J Food Sci Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Inulin-supplemented patients exhibited a significant decrease in FBS (8.5%), HbA1c (10.4%), fasting insulin (34.3%)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28962046",
+     "doi": "10.1055/s-0043-119089",
+     "title": "Effect of Butyrate and Inulin Supplementation on Glycemic Status, Lipid Profile and Glucagon-Like Peptide 1 Level in Patients with Type 2 Diabetes: A Randomized Double-Blind, Placebo-Controlled Trial.",
+     "first_author": "Roshanravan",
+     "year": 2017,
+     "journal": "Horm Metab Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The participants were randomly allocated, using randomized block procedure, to one of the four treatment groups",
      "funding_or_coi": null
     }
    ],
@@ -1952,16 +1988,12 @@
  },
  "proposed_claims": [],
  "unsure": [
-  "Scite check pending: its daily limit was used up on 2026-12-23. All cited DOIs were checked with OpenAlex instead (none flagged retracted), except 10.1590/S0212-16112012000100014 (Linetzky Waitzberg 2012), which OpenAlex doesn't have; its details are from PubMed.",
   "Bloating moved from F to C after review. Most of the trials that got worse found gas or general gut discomfort, not bloating itself, so an expert could also argue for a D on bloating alone.",
-  "Gut Bacteria is a B here and a D on Probiotics and Greens Powder. This row is Bifidobacterium numbers, and theirs is variety and overall make-up. All three rows now say so.",
-  "Blood Glucose moved from B to C after review. In Wang 2019's own table, fasting sugar fell in 5 of the 14 pooled trials, didn't change in 8 and wasn't reported in 1. The review's average is still over our 5 mg/dL line.",
-  "Chen 2025 gives two figures for constipated people: 0.99 in the abstract and 0.84 in the body. We quote the abstract.",
   "We couldn't open a citable source for how much fiber prebiotic sodas hold (a university page was blocked in this session), so the page gives no range. News reports of a July 2026 conference abstract say about 5 g a can, from 2 to 9 g. Add it if it's published.",
   "Slavin 2011 and Causey 2000 look like the same 12 men, so they're counted once in Bloating.",
   "Trials marked 'from a review' (2 in Constipation, 16 in Bloating) were not opened directly. No PMID was looked up for most of them.",
-  "Gay-Crosier 2000 has no PubMed abstract; the opening paragraph was read through Consensus.",
-  "Regular guar gum lowers LDL far more than the numbers here, but it isn't the broken-down kind sold as a prebiotic, so it's left out."
+  "Blood Glucose: two papers on oligofructose-enriched inulin from the same team (Dehghan 2014, 27 v 25 women, and Dehghan 2016, 27 v 22) may share people. Not proven, so both are counted. If they do, it's 3 of 11 trials and still a C.",
+  "Blood Glucose: Wang 2019's average counts the repeated trial of 49 women twice. Their re-run without three results, one of them that repeat, barely moved: -0.58 mmol/L (-0.86 to -0.31)."
  ],
  "search_log": [
   {

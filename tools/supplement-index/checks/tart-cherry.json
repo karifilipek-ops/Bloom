@@ -1,0 +1,323 @@
+{
+ "slug": "tart-cherry",
+ "checked": "2026-12-29",
+ "retracted": [],
+ "opened": [
+  {
+   "pmid": "41945263",
+   "doi": "10.1186/s40798-026-00993-3",
+   "how": "full_text",
+   "for": "Recovery, Muscle Soreness, Muscle Damage",
+   "confirms": true,
+   "note": "Trial numbers match: 11 strength, 16 soreness, 9 creatine kinase. Certainty very low for strength and soreness, low for creatine kinase at 24 and 48 hours."
+  },
+  {
+   "pmid": "42146083",
+   "doi": "10.3389/fnut.2026.1794292",
+   "how": "full_text",
+   "for": "Recovery, Muscle Soreness, Endurance",
+   "confirms": false,
+   "note": "Counts, funding and trial results match, but it lists Levers 2016 as a placebo trial that finished faster, which one endurance line leaves out (c1)."
+  },
+  {
+   "pmid": "27231439",
+   "doi": "10.1186/s12970-016-0133-z",
+   "how": "full_text",
+   "for": "Endurance, Kidney Function",
+   "confirms": false,
+   "note": "Placebo trial with a faster half-marathon. Groups were matched on race pace, so \"uneven groups\" is not a fair description (c1, c2). Creatinine rose less on cherry, as we say."
+  },
+  {
+   "pmid": "37809623",
+   "doi": "10.1016/j.heliyon.2023.e19987",
+   "how": "full_text",
+   "for": "Blood Pressure, Inflammation",
+   "confirms": true,
+   "note": "All numbers and trial counts match: systolic 9 trials and 330 people, CRP 7 trials and moderate certainty, high-sensitivity CRP 4 trials."
+  },
+  {
+   "pmid": "37679816",
+   "doi": "10.1186/s13075-023-03152-1",
+   "how": "full_text",
+   "for": "Gout Flares, Uric Acid",
+   "confirms": true,
+   "note": "282 men starting febuxostat, mix is 25% cherry powder, no difference in uric acid between groups. Right to leave it out of our counts."
+  },
+  {
+   "pmid": "42242852",
+   "doi": "10.6133/apjcn.202606_35(3).0008",
+   "how": "abstract",
+   "for": "Uric Acid",
+   "confirms": true,
+   "note": "Numbers match. PMC sends no full text and the journal site is blocked. Its reference list includes Wang 2023."
+  },
+  {
+   "pmid": "40964149",
+   "doi": "10.1002/fsn3.70923",
+   "how": "full_text",
+   "for": "Sleep Quality",
+   "confirms": true,
+   "note": "A 2025 review of 6 trials with no pooled number. It adds nothing that would move the D."
+  },
+  {
+   "pmid": "24290246",
+   "doi": "10.1053/j.ajkd.2013.09.021",
+   "how": "abstract",
+   "for": "Kidney Function",
+   "confirms": true,
+   "note": "Daily cherry concentrate, kidney injury and high potassium, better after stopping. Type of cherry not named."
+  },
+  {
+   "pmid": "30963415",
+   "doi": "10.1007/s13730-019-00396-2",
+   "how": "abstract",
+   "for": "Kidney Function",
+   "confirms": true,
+   "note": "Black cherry concentrate for a gout flare in a man with kidney disease."
+  },
+  {
+   "pmid": "31891407",
+   "doi": "10.1093/rheumatology/kez606",
+   "how": "abstract",
+   "for": "Uric Acid, Gout Flares",
+   "confirms": true,
+   "note": "No effect at any dose. PMC sends no full text."
+  },
+  {
+   "pmid": "23727631",
+   "doi": "10.1016/j.joca.2013.05.009",
+   "how": "abstract",
+   "for": "Joint Pain, Kidney Function",
+   "confirms": true,
+   "note": "No clear difference from placebo (P = 0.16), creatinine unaffected."
+  },
+  {
+   "pmid": "29862410",
+   "doi": "10.1039/c8fo00468d",
+   "how": "abstract",
+   "for": "Blood Pressure, Blood Glucose, LDL Cholesterol",
+   "confirms": true,
+   "note": "Glucose, LDL and triglyceride differences match."
+  },
+  {
+   "pmid": "35790450",
+   "doi": "10.1177/02601060221111230",
+   "how": "abstract",
+   "for": "Sleep Quality",
+   "confirms": true,
+   "note": "44 people, 30 days, no difference."
+  },
+  {
+   "pmid": "31986108",
+   "doi": "10.1080/07315724.2020.1713246",
+   "how": "abstract",
+   "for": "Endurance",
+   "confirms": true,
+   "note": "0.36 (0.07 to 0.64), 10 trials, 147 people. No free copy."
+  },
+  {
+   "pmid": "36038032",
+   "doi": "10.1016/j.ctim.2022.102883",
+   "how": "abstract",
+   "for": "Blood Glucose, LDL Cholesterol",
+   "confirms": true,
+   "note": "Numbers match."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/endurance/groups/0/finding",
+   "now": "One placebo trial found a clear gain (8 cyclists, capsules). A trial of capsules in a second group of 9 athletes, and one of juice against a sports drink, found none.",
+   "should_be": "Two placebo trials found a clear gain, one in 8 cyclists and one in 27 half-marathon runners, both on capsules. The runners' gain was less certain once their expected pace was counted. A trial of capsules in a second group of 9 athletes, and one of juice against a sports drink, found none.",
+   "why": "The page says only one placebo trial found a faster finish. A second one did: half-marathon runners finished in 103 minutes on cherry and 118 on placebo. The gap against their projected pace was not clear (p = 0.091), so the grade stays C.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "27231439",
+     "doi": "10.1186/s12970-016-0133-z",
+     "quote": "TC subjects had faster half-marathon split (p = 0.002) and race finish times (p = 0.001) corresponding to a quicker overall race pace compared to P."
+    },
+    {
+     "pmid": "42146083",
+     "doi": "10.3389/fnut.2026.1794292",
+     "quote": "Both split time and finish time were significantly faster in subjects with supplement than placebo"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/endurance/grade_reason",
+   "now": "Ten small trials pooled together point to a small gain. But in a 2026 review only 4 of 10 trials found one, and two of those four had a design problem: one had no placebo, the other had uneven groups.",
+   "should_be": "Ten small trials pooled together point to a small gain. But in a 2026 review only 4 of 10 trials found one, and two of those four are shaky: one had no placebo, and in the other the gain wasn't clear once each runner's expected pace was counted.",
+   "why": "\"Uneven groups\" is not what the paper shows. Runners were matched on race pace and projected finish times did not differ (p = 0.304). The real weakness is that the gain over projected pace was not clear.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "27231439",
+     "doi": "10.1186/s12970-016-0133-z",
+     "quote": "There was no difference in projected race finish times between groups (p = 0.304)."
+    },
+    {
+     "pmid": "27231439",
+     "doi": "10.1186/s12970-016-0133-z",
+     "quote": "The actual race pace was slower compared to the projected race pace in both groups (p <0.001), but the difference tended to be smaller (p = 0.091) in TC compared to P."
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Scite check pending: the daily limit was used up on 2026-12-23. All 65 DOIs matc",
+   "verdict": "settled",
+   "note": "Every source was compared with the whole Retraction Watch database on 2026-12-29. Its cherry entries and a PubMed search for flagged human cherry papers hold no tart cherry trial."
+  },
+  {
+   "line": "Our recovery and soreness counts start from Zhu 2026, which has a Cherry Marketi",
+   "verdict": "accept",
+   "note": "Read the Zhu 2026 trial tables again in full text: 7 of 14 strength trials and 6 of 22 soreness trials positive, 13 of 28 industry funded. The page already says who wrote it."
+  },
+  {
+   "line": "The two kidney case reports do not confirm tart cherry: one was black cherry, th",
+   "verdict": "accept",
+   "note": "Both abstracts opened. The page says one was black cherry and the other does not name the type. Both papers are indexed as aged 80 and over, both men had kidney disease, and both improved after stopping."
+  },
+  {
+   "line": "Muscle Soreness: two reviews show a small clear drop (Xu 2026, Hill 2021) and th",
+   "verdict": "accept",
+   "note": "Judgement call between mixed (C) and none (D). Two pooled reviews show a clear small drop, so mixed fits the rubric, and the page tells people not to buy it for soreness."
+  },
+  {
+   "line": "Recovery: pooled strength effects are large but very low certainty. Graded mixed",
+   "verdict": "accept",
+   "note": "Daab 2026 opened in full: strength pool is 11 trials and very low certainty at every time point. The letter is C either way."
+  },
+  {
+   "line": "Endurance: the 10-trial pool includes trials that measured performance after ear",
+   "verdict": "accept",
+   "note": "No free copy exists (OpenAlex lists it as closed). The row is already C with low consistency and 10 trials, and the page does not lean on the pooled number."
+  },
+  {
+   "line": "Sinclair 2026 (sleep) and Stretton 2023 were read as abstracts through Consensus",
+   "verdict": "accept",
+   "note": "Sinclair full text is free at lidsen.com but blocked here. A search result showed the same numbers as ours: 0.064 (-0.147 to 0.275), insomnia 0.732 (0.051 to 1.412), very low and low certainty. The 10-trial count was not re-seen. The letter would stay D."
+  },
+  {
+   "line": "Blood Glucose and LDL are hand counts and a floor. Some null results come from t",
+   "verdict": "accept",
+   "note": "Moosavian is free at ScienceDirect but Scite and the site were not available. Half a point of blood sugar is far under the 5 mg/dL trivial line, so a full read could not plausibly move either D."
+  },
+  {
+   "line": "Juice carbs: we could not open a store label or the USDA page directly. The tria",
+   "verdict": "accept",
+   "note": "Store listings seen again only through search: 25 g and 100 calories (Cheribundi), 31 g and 130 (R.W. Knudsen), 34 g and 120 (Ocean Spray), 35 g and 140 (Lucerne). All fall inside our 25 to 37 g and 100 to 160, and the page says to read the label. This also covers the TODO.md line."
+  },
+  {
+   "line": "Muscle Damage: Hooper 2021 says creatine kinase was lower on cherry at 3 hours t",
+   "verdict": "accept",
+   "note": "Conflict inside the paper. The page reports only the result right after exercise and that it had flipped by 3 hours."
+  },
+  {
+   "line": "Uric Acid: graded mixed, like Muscle Soreness, because the one pooled review sho",
+   "verdict": "matters",
+   "note": "See the Zhang 2026 line below. If that pool rests on the cherry and citrate mix, there is no clean pooled benefit, 13 of 17 trials found nothing, and the rubric points to none and a D. Three single trials did find a drop, so C is still defensible until the paper is read."
+  },
+  {
+   "line": "Several recovery and soreness trials were read as abstracts or through Zhu 2026.",
+   "verdict": "accept",
+   "note": "The Zhu and Daab trial tables, both opened in full, give the results of most of them. The row is C with low consistency either way."
+  },
+  {
+   "line": "Ortega and others: Zhu lists Gao 2024 as diet-restricted, but the paper mainly a",
+   "verdict": "settled",
+   "note": "It does not affect a number a visitor would act on. The diet group line uses the counts as Zhu reports them."
+  },
+  {
+   "line": "Gout Flares: the placebo trial registered as NCT03621215 (protocol: Lamb 2020) h",
+   "verdict": "accept",
+   "note": "The page says it stopped early because of COVID and that a modest benefit could have been missed."
+  },
+  {
+   "line": "Gout Flares: four trials that found nothing makes it \"none\" by the counting rule",
+   "verdict": "accept",
+   "note": "D either way, and the page says the trials were small."
+  },
+  {
+   "line": "Gout Flares: Schlesinger 2012 compared each group only with its own starting poi",
+   "verdict": "accept",
+   "note": "D either way, and the page says it was too few people to tell."
+  },
+  {
+   "line": "Uric Acid: Zhang 2026 was read as an abstract. It reports 392 people in 4 trials",
+   "verdict": "matters",
+   "note": "Now very likely, not just possible. Of the 78 references, the only controlled tart cherry trials big enough to reach 392 people include Wang 2023 (282 men, all starting febuxostat, cherry powder only 25% of the mix). Stamp (4 doses), Wang (2 comparisons), Martin 2019 and Gonzalez 2024 would also make exactly 8 comparisons. This is worked out, not seen. Table 1 or the forest plot of Zhang 2026 would settle it. It could move Uric Acid from C to D."
+  },
+  {
+   "line": "Uric Acid: Martin 2019 reports a 19.2% drop, but its own before and after number",
+   "verdict": "settled",
+   "note": "The page uses the mg/dL change, not the percentage."
+  },
+  {
+   "line": "Uric Acid: Schumacher 2013 and Howatson 2010 used a juice blend with apple juice",
+   "verdict": "accept",
+   "note": "A limit of the trials. The Forms section already warns that early trials used a blend with apple juice."
+  },
+  {
+   "line": "Recovery funding: industry money in Connolly 2006, Bowtell 2011, Bell 2015, Leve",
+   "verdict": "accept",
+   "note": "Funding rows checked against the Zhu table for the trials it covers and they match. The unconfirmed ones are described as unconfirmed."
+  },
+  {
+   "line": "Product quality testing of retail tart cherry supplements was not found.",
+   "verdict": "accept",
+   "note": "A gap in the research. The page already says batches vary widely and to pick one certified for sport."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13236459/",
+   "would_settle": "Which 4 trials Zhang 2026 pooled for uric acid, and whether the cherry and citrate mix is one of them",
+   "matters": true
+  },
+  {
+   "url": "https://apjcn.qdu.edu.cn/info/1331/5136.htm",
+   "would_settle": "The same Zhang 2026 paper on the journal site",
+   "matters": true
+  },
+  {
+   "url": "https://www.lidsen.com/journals/rpn/rpn-06-03-024/rpn.2603024.pdf",
+   "would_settle": "Trial list and count in the Sinclair 2026 sleep review",
+   "matters": false
+  },
+  {
+   "url": "https://www.rwknudsenfamily.com/products/organic-just-juice/organic-just-tart-cherry",
+   "would_settle": "Carbs and calories on a store label",
+   "matters": false
+  },
+  {
+   "url": "Scite read_fulltext (monthly limit reached until 2027-01-24)",
+   "would_settle": "Full text of Zhang 2026, Sinclair 2026, Moosavian 2022 and Norouzzadeh 2024",
+   "matters": true
+  }
+ ],
+ "grades": "All hold on what could be opened. Uric Acid (C) could become a D if Zhang 2026 turns out to rest on the cherry and citrate mix.",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "partly",
+   "why": "Read Levers 2016 and Zhu 2026 in full. The half-marathon trial was randomized, double-blind and placebo-controlled, and its cherry group finished faster (103 vs 118 minutes, p = 0.001), so leaving it out was wrong. But 'two trials found a clear gain' followed by 'less certain' contradicts itself: the smaller slowdown against projected pace was p = 0.091. Applied with the numbers and that limit. effect_number now carries the trial too, and real_life no longer calls the cycling trial 'the best result'. Count (10), effect (small), consistency (low) and grade C are unchanged.",
+   "evidence_pmids": [
+    "27231439",
+    "42146083"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "The paper says runners were matched on race pace, lean mass, body mass and age, then randomized, and projected pace did not differ (p = 0.304). Group sizes were unequal (16 and 11) after dropouts, but that is not the main weakness. The gain against projected pace was not clear (p = 0.091). Low consistency still gives a C.",
+   "evidence_pmids": [
+    "27231439"
+   ]
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
  "slug": "lions-mane",
  "name": "Lion's Mane",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "If you're young and healthy, save your money: lion's mane hasn't made people like you sharper overall. If you're older with mild memory problems, one small trial looked hopeful, but most of its authors work for a mushroom company, so don't count on it. The nerve growth claims about this mushroom come from cells and animals.",
@@ -680,7 +680,7 @@
    ],
    "dose": "1.5 to 2 g a day",
    "duration": "4 to 8 weeks",
-   "plain_english": "Lion's mane on its own hasn't calmed anxiety better than placebo. The best test so far gave it to young women who already felt anxious, and the placebo group improved about as much. A blend with reishi did look better in that trial, but that doesn't tell you about lion's mane alone.",
+   "plain_english": "Lion's mane on its own hasn't calmed anxiety better than placebo. The best test so far gave it to young women who already felt anxious, and the placebo group improved about as much. In that trial, a blend with reishi scored better than lion's mane alone, but the paper doesn't report it beating placebo on the main anxiety score.",
    "sources": [
     {
      "pmid": "42978868",
@@ -1431,10 +1431,10 @@
   }
  ],
  "safety": {
-  "upper_limit": "We found no official upper limit. The most tested in the trials we read was 10 g a day for 4 weeks, in 24 young adults. The longest was 49 weeks, at about 1 g a day of mycelium.",
+  "upper_limit": "We found no official upper limit. The most tested in the trials we read was 10 g a day for 4 weeks, and only 12 young adults took it (another 12 got placebo). The longest was 49 weeks, at about 1 g a day of mycelium.",
   "side_effects": "Most people in trials had no trouble. Mild stomach upset and loose stools are the usual complaints, and in one trial they were about as common on placebo (6 of 15 people) as on lion's mane (7 of 15). In a 49-week trial, three people on lion's mane quit over belly pain, nausea or a rash, and one did on placebo. Serious allergic reactions are the bigger worry, though only a couple have been reported. Get emergency help if you have hives, swelling or trouble breathing.",
   "interactions": "We found no human study on mixing it with medicine. If you take blood thinners, ask your doctor or pharmacist before you start. In the lab, one of its compounds makes clotting cells less sticky, and a 2026 review suggests care because the effects could add up. We found no published case of bleeding from it. The same review flags diabetes medicine, because it lowered blood sugar in animals.",
-  "talk_to_clinician_first": "Skip it if you're allergic to mushrooms. Ask a doctor first if you have asthma, another lung condition or serious allergies, take blood thinners or diabetes medicine, or have surgery coming up. Ask your care team if you're being treated for a blood disease or nerve pain, because one patient's nerve pain got worse on it. If you're pregnant or breastfeeding, leave the supplements alone: we found one safety study, in pregnant rats, which saw no harm but came from a company that makes it. We found none in people. New memory problems deserve a proper checkup, not just a mushroom.",
+  "talk_to_clinician_first": "Skip it if you're allergic to mushrooms. Ask a doctor first if you have asthma, another lung condition or serious allergies, take blood thinners or diabetes medicine, or have surgery coming up. Ask your care team if you're being treated for cancer, a blood disease or nerve pain, because one man's nerve pain left over from chemo got worse on it. If you're pregnant or breastfeeding, leave the supplements alone: we found one safety study, in pregnant rats, which saw no harm but came from a company that makes it. We found none in people. New memory problems deserve a proper checkup, not just a mushroom.",
   "sources": [
    {
     "pmid": "14714963",
@@ -1516,8 +1516,8 @@
     "year": 2025,
     "journal": "Supportive care in cancer : official journal of the Multinational Association of Supportive Care in Cancer",
     "type": "observational",
-    "read": "abstract",
-    "finding_quote": "One side effect was disclosed following Hericium prescription to a patient that developed leg edema and neuropathic pain exacerbation (probable causality according to the Naranjo scale and FDA algorithm).",
+    "read": "full_text",
+    "finding_quote": "Within a week, the patient developed non-pitting edema in the legs and worsening neuropathic pain. A comprehensive workup found no other cause, and symptoms resolved within 2 weeks of discontinuing the mushroom supplement.",
     "funding_or_coi": null
    },
    {
@@ -1531,6 +1531,30 @@
     "read": "abstract",
     "finding_quote": "no significant differences were observed in the fetal external, organ, and skeletal examinations.",
     "funding_or_coi": "Most authors work for Grape King Bio, a maker of lion's mane mycelium."
+   },
+   {
+    "pmid": "39223928",
+    "doi": "10.1177/10781552241280617",
+    "title": "Grade 3 cytolysis in a patient with metastatic colorectal cancer consuming a mushroom powder-based alternative therapy.",
+    "first_author": "Strobbe G",
+    "year": 2025,
+    "journal": "Journal of oncology pharmacy practice : official publication of the International Society of Oncology Pharmacy Practitioners",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Patients should also communicate their CAMs to healthcare professionals and be aware of the consequences of consuming these dietary supplements.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "36582308",
+    "doi": "10.70252/XZKO8571",
+    "title": "Four Weeks of Hericium erinaceus Supplementation Does Not Impact Markers of Metabolic Flexibility or Cognition.",
+    "first_author": "Grozier CD",
+    "year": 2022,
+    "journal": "International journal of exercise science",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "Participants were stratified into two groups, receiving either 10 g of HE per day or placebo for 4-weeks",
+    "funding_or_coi": "The supplier of the mushroom extract (Nammex) advised on the dose."
    }
   ]
  },
@@ -1711,21 +1735,19 @@
   }
  ],
  "unsure": [
-  "Scite check pending: its limit was used up. All cited DOIs matched in OpenAlex and none were flagged as retracted.",
   "Grade most open to dispute: Mood D. Three of 4 trials are null, but two of those were single doses. Counting only weeks of use leaves one null and one benefit, which would be Too little research, still D.",
   "Cognition tally: 1 benefit (Mori), 3 split (Saitsu, Docherty, Daoust), 4 none (Li, Grozier, La Monica, Surendran). Half found nothing, short of two thirds, so it stays mixed and C. If Saitsu were coded none, it would be 5 of 8 (63%), close enough to 'about two thirds' that a D could be argued.",
   "Mori 2009 was read as an abstract only. Its authors work for a mushroom company.",
   "Nagano 2010 and Grozier 2022 were read as long full-text passages, not the whole paper. Saitsu 2019 was read in full.",
   "Saitsu 2019: Table 1 shows 29.19 to 30.00 on lion's mane (+0.81) and 28.73 to 29.53 on placebo (+0.80). The paper's age-adjusted test of change over time between groups still gives p = 0.029. We can't square the two, so it is a split.",
-  "Menon 2025 reports a combined MMSE gain of 1.17 points from two trials. We didn't use it: it isn't a proper pooled analysis and compares before with after.",
   "Černelič-Bizjak 2024 (33 older adults, 8 weeks): the open copy OpenAlex points to is on sciencedirect.com, which this session's network blocks, and Consensus holds no text. The abstract and Barišić 2026 don't give a result against placebo, so it isn't counted. If the full text shows a win, Cognition becomes 9 trials and stays C.",
   "Okamura 2015 (sleep pilot in female students, 10.1016/j.pmu.2015.03.006) has no readable abstract, so it is not counted.",
-  "Daoust 2026 collected daily stress and focus ratings but its text reports no result for either.",
   "Finished but unpublished trials found on ClinicalTrials.gov: NCT07405957 (87 adults, fruiting body against fruiting body plus mycelium against placebo, 45 days), NCT07405632 (85 adults aged 30 to 50) and NCT04065061 (68 people, completed 2016). The first would test the fruiting body against mycelium argument directly.",
   "The severe reactions row rests on two reports. A third paper, on a work-related skin allergy (Maes 1999, 10.1111/j.1600-0536.1999.tb06073.x), was seen as a title only, so the page doesn't use it.",
   "The label study is not peer reviewed and comes from a seller. We found trade press reports of lab tests showing a lot of starch in grain-grown mushroom products, but no paper with a DOI, so the page doesn't give those numbers.",
   "The severe allergic reaction is cited through ALSUntangled 2024. The original meeting abstracts (10.1016/j.anai.2022.08.931 and 10.1016/j.reval.2024.103825) were seen as titles only.",
-  "Online posts about lost sex drive: we searched for a human case report and found only animal papers, so the page doesn't mention it."
+  "Online posts about lost sex drive: we searched for a human case report and found only animal papers, so the page doesn't mention it.",
+  "Strobbe 2025 (PMID 39223928), read as an abstract: liver injury in a woman with cancer taking a capsule with Agaricus blazei and lion's mane. Her doctors point to the Agaricus, so the page doesn't say lion's mane hurt anyone's liver and has no liver row."
  ],
  "search_log": [
   {
@@ -1807,6 +1829,11 @@
    "tool": "WebSearch",
    "query": "lion's mane product testing, starch, label accuracy",
    "results": "Used for leads only, not cited"
+  },
+  {
+   "tool": "PubMed, second reader 2026-12-29",
+   "query": "Hericium with chemotherapy, oncology or liver injury, case reports",
+   "results": "Only the two reports already in the safety sources (Levy Yurkovski 2025, Strobbe 2025)"
   }
  ]
 }

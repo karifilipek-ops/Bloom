@@ -1,7 +1,7 @@
 {
  "slug": "taurine",
  "name": "Taurine",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "Cheap and low risk for most healthy adults, but not a must-buy. It may lower blood pressure a little and might help you last longer in a hard effort, but it won't build strength, burn fat or sharpen your focus. Skip it if you have or have had leukemia, unless your cancer doctor says otherwise.",
@@ -714,7 +714,7 @@
    "direction": "improves",
    "studies": 6,
    "studies_min": true,
-   "studies_basis": "Counted by hand: randomized trials of daily taurine against placebo whose blood pressure result we could open. 2 beat placebo and 4 found no clear difference. In one of those 4, a week of 6 g lowered the top number by 9 points against 2.7 on placebo, but the two groups were not compared directly. Three small diabetes trials known only through a pooled review (Tao 2022, no change) are left out. The reviews behind the mmHg numbers cover more trials but do not say how many measured blood pressure, so 6 is a floor.",
+   "studies_basis": "Counted by hand: randomized trials of daily taurine against placebo whose blood pressure result we could open. 2 beat placebo and 4 found no clear difference. In one of those 4, a week of 6 g lowered the top number by 9 points against 2.7 on placebo, but the two groups were not compared directly. Three small diabetes trials known only through a pooled review (Tao 2022, no change) are left out. The reviews behind the mmHg numbers cover more trials but do not say how many measured blood pressure, so 6 is a floor. One more trial, in 29 healthy young men (Ra 2016), is left out because we couldn't see its own blood pressure result.",
    "counted_trials": [
     {
      "pmid": "26781281",
@@ -759,7 +759,7 @@
    "groups": [
     {
      "group": "Healthy people",
-     "finding": "The top number fell about 3 points, so it isn't only people with high readings."
+     "finding": "Not settled. One review puts the drop at about 3 points, but that seems to rest on a single trial of 29 young men lasting about two weeks. A three-week trial in 22 healthy young men found no change."
     },
     {
      "group": "High blood pressure",
@@ -776,7 +776,7 @@
    ],
    "dose": "1 to 6 g a day, most often 1.5 to 3 g",
    "duration": "From a single day to 12 weeks in most trials",
-   "plain_english": "Taurine may lower your blood pressure a little. It isn't only for people with high readings, since healthy people saw a small drop too. The results jump around a lot from trial to trial, so don't bank on it.",
+   "plain_english": "Taurine may lower your blood pressure a little. If yours is already normal, there's little to go on, because the few small trials in healthy young men don't give a clear answer. The results jump around a lot from trial to trial, so don't bank on it.",
    "sources": [
     {
      "pmid": "39148075",
@@ -849,6 +849,18 @@
      "read": "full_text",
      "finding_quote": "Compared to the placebo, taurine led to a significant reduction in systolic BP",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "27163699",
+     "doi": "10.1139/apnm-2015-0560",
+     "title": "Taurine supplementation attenuates delayed increase in exercise-induced arterial stiffness.",
+     "first_author": "Ra SG",
+     "year": 2016,
+     "journal": "Appl Physiol Nutr Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "we divided 29 young, healthy men into 2 groups",
+     "funding_or_coi": "Funded by the Japan Society for the Promotion of Science, as listed in Tzang 2024"
     }
    ],
    "counter_evidence": "A 2022 review of taurine in diabetes found no clear blood pressure change. Neither did a trial of 120 people with diabetes, one in 22 healthy young men, or a small one in people with liver disease.",
@@ -920,8 +932,8 @@
    "grade_override": null,
    "grade_reason": "Reviews find a small drop in people with diabetes or obesity, but the diabetes trials split: two found lower fasting sugar than placebo and three found no clear drop.",
    "safety_label": null,
-   "effect_number": "Diabetes, HbA1c: SMD -0.41 (95% CI -0.74 to -0.09), 5 trials. Overweight or obese adults, some with diabetes: fasting sugar -5.6 mg/dL (-10.1 to -1.1), or -7.1 (-12.5 to -1.7) at 3 g a day; HbA1c -0.37 points (-0.61 to -0.13) at 3 g a day.",
-   "real_life": "At 3 g a day, about 7 mg/dL off fasting sugar, like going from 150 to 143. That number comes from adults who were overweight or obese, and only some had diabetes.",
+   "effect_number": "Diabetes, HbA1c: SMD -0.41 (95% CI -0.74 to -0.09), 5 trials. Overweight or obese adults, most with diabetes: fasting sugar -5.6 mg/dL (-10.1 to -1.1), or -7.1 (-12.5 to -1.7) at 3 g a day; HbA1c -0.37 points (-0.61 to -0.13) at 3 g a day.",
+   "real_life": "At 3 g a day, about 7 mg/dL off fasting sugar, like going from 150 to 143. That number comes from adults who were overweight or obese, and about two in three of them had diabetes.",
    "groups": [
     {
      "group": "Normal blood sugar",
@@ -2212,10 +2224,9 @@
   "Ra 2015 (muscle soreness) has no abstract on PubMed; its result comes from the Kurtz 2021 review.",
   "The European Food Safety Authority opinion on taurine in energy drinks (2009) could not be opened from this session, so it is not cited.",
   "Whether the heat trials (Page 2019, Yu 2024, Li 2025, Cheng 2026) justify their own grade once larger trials exist.",
-  "Scite check pending: the daily limit was used up, so DOIs were checked with OpenAlex instead.",
-  "Moludi 2022 (blood sugar) has a published correction (10.1186/s12986-022-00697-x) that was not read.",
   "Islambulchilar 2015 (taurine during leukemia treatment): one person died, but the abstract does not say in which group or report relapse.",
-  "Kidney failure warning: read through Li 2025, which cites the original dialysis study."
+  "Kidney failure warning: read through Li 2025, which cites the original dialysis study.",
+  "Blood pressure in healthy people: Tzang 2024 (PMID 39148075) doesn't name the trials in its healthy subgroup in the text we could open. Its Table 1 lists only one healthy group (Ra 2016, 29 men), so the page says the drop 'seems to' rest on that trial. The review's supplement (Fig. S7) would settle it."
  ],
  "search_log": [
   {

@@ -1,7 +1,7 @@
 {
  "slug": "calcium",
  "name": "Calcium",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "Most people are better off getting calcium from food. Pills raise bone density by about 1%, but nobody has clearly shown they prevent broken bones, and there's an unsettled question about heart attacks. They make sense if your food falls well short, or if a doctor or midwife told you to take them. For PMS they're worth a try, though the proof is old and thin.",
@@ -559,8 +559,8 @@
    "grade_override": null,
    "grade_reason": "Two recent Cochrane reviews disagree, and the biggest trials show next to no difference.",
    "safety_label": null,
-   "effect_number": "Before 37 weeks: RR 0.80 (95% CI 0.65 to 0.99). Large trials only, in the other review: RR 0.97 (0.85 to 1.11)",
-   "real_life": "Pool every trial and early births drop by about a fifth. Look only at the four big trials and there's almost no drop.",
+   "effect_number": "Before 37 weeks: RR 0.80 (95% CI 0.65 to 0.99). In the other review: RR 0.83 (0.65 to 1.05), or 0.97 (0.85 to 1.11) in large trials only",
+   "real_life": "One review puts it at about a fifth fewer early births. The newest one found no clear drop, and next to none in the four big trials.",
    "groups": [
     {
      "group": "Births before 34 weeks",
@@ -569,7 +569,7 @@
    ],
    "dose": "Mostly more than 1,000 mg a day",
    "duration": "During pregnancy",
-   "plain_english": "Calcium might slightly lower the chance of an early birth, but the reviews don't agree. The gain shows up when small trials are included and fades in the big ones. It's a question for whoever is looking after your pregnancy.",
+   "plain_english": "Calcium might slightly lower the chance of an early birth, but the reviews don't agree. One found a drop that only just stands out from chance. A newer, stricter one found no clear drop, and almost none in the big trials. It's a question for whoever is looking after your pregnancy.",
    "sources": [
     {
      "pmid": "39560075",
@@ -596,7 +596,7 @@
      "funding_or_coi": "Part-funded by the World Health Organization"
     }
    ],
-   "counter_evidence": "Cluver 2025 (Cochrane) looked only at large trials and found little to no difference in births before 37 weeks.",
+   "counter_evidence": "Cluver 2025 (Cochrane) left out 20 older trials, 9 of them because the reviewers couldn't trust the data. The 6 that were left, with 15,074 women, showed no clear drop in births before 37 weeks (RR 0.83, 0.65 to 1.05), and the 4 large ones showed little to no difference. The good result in the other review is shaky too. In its 2015 version, all 13 trials together showed no clear drop, and the gain appeared only after 2 with unclear methods were taken out. That review also cites a trial of 524 women that reported far fewer early births and was retracted in November 2024. We couldn't confirm whether it's one of the 11.",
    "counter_sources": [
     {
      "pmid": "41330480",
@@ -607,8 +607,20 @@
      "journal": "Cochrane Database Syst Rev",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "high-certainty evidence from sensitivity analyses with only large trials (> 95% of participants in the main analyses), showed little to no difference in both pre-eclampsia and preterm delivery before 37 weeks",
+     "finding_quote": "The evidence is very uncertain about the effect of calcium on preterm delivery before 37 weeks (RR 0.83, 95% CI 0.65 to 1.05; 6 RCTs, 15,074 women; very low-certainty evidence)",
      "funding_or_coi": "Part-funded by the World Health Organization"
+    },
+    {
+     "pmid": "25922862",
+     "doi": "10.1002/14651858.CD007079.pub3",
+     "title": "Calcium supplementation (other than for preventing or treating hypertension) for improving pregnancy and infant outcomes.",
+     "first_author": "Buppasiri",
+     "year": 2015,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "preterm births less than 37 weeks' gestation (risk ratio (RR) 0.86, 95% confidence interval (CI) 0.70 to 1.05; 13 studies, 16,139 women; random-effects model)",
+     "funding_or_coi": null
     }
    ]
   },
@@ -901,14 +913,14 @@
    "applies_to": "Women with PMS",
    "effect": "small",
    "direction": "improves",
-   "studies": 5,
-   "studies_basis": "Counted by hand: 5 trials of calcium by itself against placebo. Shobeiri 2017 counts as split, because the scores it printed don't match its own statistics, so we can't tell how much calcium helped.",
+   "studies": 6,
+   "studies_basis": "Counted by hand: 6 trials of calcium by itself against placebo. Two 2016 papers by Samieipour (210 and 264 students from the same dorms) may be mostly the same women, so they count once. Shobeiri 2017 counts as split, because the scores it printed don't match its own statistics, so we can't tell how much calcium helped. Zafari 2014 is left out: everyone improved, placebo included, and its summary doesn't say whether calcium did better.",
    "participants": null,
    "consistency": "moderate",
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Three of five trials clearly beat placebo. A fourth has numbers that don't add up, and the fifth found little. Most were small, and the biggest is from 1998.",
+   "grade_reason": "Four of six trials clearly beat placebo. A fifth has numbers that don't add up, and the sixth found little. Most were small, and the biggest is from 1998.",
    "safety_label": null,
    "effect_number": "Largest trial (466 women): symptom scores fell 48% with calcium and 30% with placebo by the third cycle",
    "real_life": "In the biggest trial, symptoms dropped by about half with calcium and by about a third with placebo. So a good part of the relief would have come anyway.",
@@ -920,7 +932,7 @@
    ],
    "dose": "500 to 1,200 mg a day",
    "duration": "2 to 4 cycles",
-   "plain_english": "Calcium is worth a try for PMS, but the proof is old and thin. Three trials found it eased symptoms like pain, bloating and low mood more than placebo did. Give it two or three cycles, and stop if nothing changes.",
+   "plain_english": "Calcium is worth a try for PMS, but the proof is old and thin. Four trials found it eased symptoms like pain, bloating and low mood more than placebo did. Give it two or three cycles, and stop if nothing changes.",
    "sources": [
     {
      "pmid": "9731851",
@@ -990,8 +1002,44 @@
      "year": 2025,
      "journal": "Nutr Rev",
      "type": "systematic review",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "Treatment with vitamin B6, calcium, and zinc consistently had significant positive effects on the psychological symptoms of PMS.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.22038/ijp.2016.7345",
+     "title": "Comparing the Effects of Vitamin B1 and Calcium on Premenstrual Syndrome (PMS) among Female Students, Ilam-Iran",
+     "first_author": "Samieipour",
+     "year": 2016,
+     "journal": "Int J Pediatr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "both vitamin B1 and Calcium reduce physical symptoms of premenstrual syndrome, but in terms of reducing psychological symptoms Calcium was more effective",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30918875",
+     "doi": "10.5468/ogs.2019.62.2.73",
+     "title": "A systematic review of the role of vitamin D and calcium in premenstrual syndrome",
+     "first_author": "Abdi",
+     "year": 2019,
+     "journal": "Obstet Gynecol Sci",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "significant reductions in the mean total severity of PMS symptoms following both calcium and vitamin B1 supplementation compared to the placebo group (P<0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.9734/arrb/2014/7503",
+     "title": "Comparison of the Effect of Vit E, VitB6, Calcium and Omega-3 on the Treatment of Premenstrual Syndrome: A Clinical Randomized Trial",
+     "first_author": "Zafari",
+     "year": 2014,
+     "journal": "Annu Res Rev Biol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Severity of physical, mental and physical and mental symptoms in patients who received Vit E, VitB6, calcium, omega-3 and placebo reduced (p< 0.05)",
      "funding_or_coi": null
     }
    ],
@@ -1024,6 +1072,11 @@
     {
      "pmid": "19574172",
      "who": "Ghanbari 2009",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Samieipour 2016 (two papers, counted once)",
      "result": "benefit"
     },
     {
@@ -2204,14 +2257,12 @@
   "Preeclampsia: the 2025 Cochrane review reversed the 2018 one by dropping trials it couldn't trust. Its summary says how much calcium women ate made no difference, but its plain-language section says it has no information on that. An expert could argue for mixed.",
   "Heart Disease: reviews disagree on nearly the same trials. We couldn't check the funding of Yang 2020, Lewis 2015, Huo 2023 or Sim 2023 from the abstracts.",
   "Blood Pressure: the 18 trials include food with added calcium, and the abstract doesn't say how many.",
-  "Bone Density: the percentages pool all 51 supplement trials, 38 of which used calcium by itself.",
   "LDL Cholesterol: a 2017 review of 22 trials found about 5 mg/dL lower LDL, but it mixed in calcium plus vitamin D, so we left the row out until the calcium-only trials can be counted.",
-  "PMS Symptoms: a sixth trial, Shehata 2016, was retracted and is not counted. Ghanbari 2009's abstract gives no headcount.",
   "Cochrane reviews and several others were read as abstracts, because the full text wasn't available through our tools.",
-  "Scite check pending: the call limit was used up. All 87 papers were found in OpenAlex, with none flagged as retracted, and none carried a retraction notice in PubMed.",
   "Muscle Cramps: we read the 2008 trial in men as a summary only. It says \"cramps\" without saying which kind, and gives no numbers.",
-  "PMS Symptoms: Shobeiri 2017 prints starting scores of 10.59 and 8.41 as evenly matched, and first-cycle scores of 7.66 and 7.44 as clearly different. By our math it's the other way around.",
-  "Cancer Risk and Preterm Birth: the summaries we could open don't give the counts we'd need for a per-1,000 figure."
+  "Cancer Risk and Preterm Birth: the summaries we could open don't give the counts we'd need for a per-1,000 figure.",
+  "Preterm Birth: we couldn't open the full 2024 Cochrane review to see whether Kumar 2009 (524 women, retracted November 2024) is one of its 11 trials. If it is, the range could reach no effect without it, and with no clear pooled result left the row would move from C to D.",
+  "PMS Symptoms: open both Samieipour 2016 papers (same team, same dorms, average age 20.3 with the same spread in both) and Zafari 2014 in full. Separate studies or a direct win over placebo would raise the count, not the grade."
  ],
  "search_log": [
   {
@@ -2240,9 +2291,9 @@
    "results": "1 cancer review, 1 polyp review and 4 trial papers cited"
   },
   {
-   "tool": "PubMed",
+   "tool": "PubMed and OpenAlex",
    "query": "calcium and premenstrual syndrome",
-   "results": "5 trials counted by hand; 1 retracted trial, 1 trial with vitamin D and 1 repeat report left out"
+   "results": "6 trials counted by hand (one was published in two papers); 1 retracted trial, trials that added vitamin D and 1 repeat report left out, plus 1 trial with no direct comparison to placebo in its summary"
   },
   {
    "tool": "PubMed",

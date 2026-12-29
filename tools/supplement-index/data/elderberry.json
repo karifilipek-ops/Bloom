@@ -1,7 +1,7 @@
 {
  "slug": "elderberry",
  "name": "Elderberry",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "Don't count on it. Elderberry might shorten a cold or flu, but the good results come from tiny trials, mostly paid for by the makers, and the largest published flu trial found no benefit. Taking it daily hasn't been shown to keep you well. Never eat it raw.",
@@ -436,7 +436,7 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 2,
-   "studies_basis": "Counted by hand: two placebo trials measured markers of inflammation in blood. In the second, only 12 of the 24 people gave blood, and the changes it reports are before and after, not against placebo.",
+   "studies_basis": "Counted by hand: two placebo trials measured markers of inflammation in blood. In the second, only 12 of the 24 people gave blood. One less common marker ended lower than on placebo, and most of the others didn't differ.",
    "participants": 64,
    "consistency": "low",
    "quality": "some_concerns",
@@ -453,7 +453,7 @@
     },
     {
      "group": "Older adults with early memory problems",
-     "finding": "A few less common markers dropped over 6 months of juice, but only 12 people gave blood."
+     "finding": "After 6 months of juice, one less common marker was lower than on placebo, and most of the others weren't. Only 12 people gave blood."
     },
     {
      "group": "The \"cytokine storm\" worry",
@@ -488,7 +488,7 @@
      "year": 2024,
      "journal": "International journal of molecular sciences",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "Preliminary findings suggest elderberry juice may reduce low-grade inflammation compared to a placebo-control.",
      "funding_or_coi": null
     },
@@ -541,7 +541,7 @@
     {
      "pmid": "38673938",
      "who": "Curtis 2024, 12 older adults with early memory problems, 6 months",
-     "result": "none"
+     "result": "split"
     }
    ]
   },
@@ -957,7 +957,7 @@
     "year": 2024,
     "journal": "International journal of molecular sciences",
     "type": "RCT",
-    "read": "abstract",
+    "read": "full_text",
     "finding_quote": "Daily elderberry juice consumption in patients with MCI is feasible and well tolerated",
     "funding_or_coi": null
    }
@@ -1198,12 +1198,10 @@
   }
  ],
  "unsure": [
-  "Scite check pending: its daily limit was used up. All cited DOIs matched in OpenAlex and none were flagged as retracted.",
   "Cold Duration mixes colds and flu, as the claim list defines it. Colds alone would be one trial (29 colds) and a D for too little research. Flu alone would be four trials, still mixed and a C.",
   "Kong 2009 isn't on PubMed. Its result comes from the Macknin 2020 and Wieland 2021 papers, which say it reported symptoms, not total days sick.",
   "The two Zakay-Rones trials, Curtis 2009 and Murkovic 2004 were read as abstracts only. Murkovic's abstract gives total cholesterol, not LDL, and Curtis's gives no numbers for blood fats or glucose. The Curtis CRP figures come from the Wieland review.",
   "The COVID-19 trial (NCT05489770, 204 people, same syrup) has results on the registry but no journal paper that we found. It isn't counted because COVID-19 is neither a cold nor flu. PRE-LAUNCH CHECK: our registry tool shows only the safety counts (serious events 1 of 102 against 0 of 102, other events 19 against 16), not the symptom scores, so the page says only that results are posted. Search extracts of the hospital's page say there was no clear difference. The registry lists no maker as a partner, so the page doesn't claim one.",
-  "NCT00375115 (about 100 people with flu planned, linked to the Sambucol maker) is marked completed in 2009, but we found no published result. The page says so.",
   "PRE-LAUNCH CHECK: ACTRN12615000506594 (Australian registry, Sambucol syrup within 24 hours of getting sick, about 200 adults planned: 120 colds and 80 flu) is reportedly finished with no published result. The reviewer saw it only in search extracts and anzctr.org.au is blocked here. Nothing in PubMed or OpenAlex describes it, so it's not on the page. Someone should open the registry entry: it would be a second unpublished trial, and the largest one in colds.",
   "NCT05435144 (420 people planned, 13 weeks of daily capsules, maker-backed) is the test of daily use everyone needs. No results found.",
   "The 1983 California poisoning report (CDC, PMID 6422238) couldn't be opened: cdc.gov is blocked. PRE-LAUNCH CHECK: hospital counts and blood cyanide results are left off the page until someone reads it. Appenteng 2021 says cyanide was later disproven, but Rust 2023 still blames cyanide-type compounds.",

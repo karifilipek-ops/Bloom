@@ -1,7 +1,7 @@
 {
  "slug": "cla",
  "name": "CLA",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "Most people can skip it: CLA takes off about 1 lb of fat on average, and in the best-run trials almost none. The big fat loss was in mice. A few people have had serious liver injuries. Skip it if you have diabetes or liver trouble.",
@@ -1057,7 +1057,7 @@
    "quality": "serious_concerns",
    "grade": "D",
    "grade_reason": "It goes the wrong way, by about 4.5 mg/dL. That is just under our 5 mg/dL line for a change that matters, and it only shows up in people with health risks.",
-   "effect_number": "People at risk of heart disease: fasting glucose 4.49 mg/dL higher than placebo (95% CI 2.39 to 6.59), very low certainty. Trials of 12 weeks or more: 6.24 mg/dL higher. HbA1c, the 3-month average: no change. Healthy adults: no change (standardized difference 0.075, 95% CI -0.099 to 0.249).",
+   "effect_number": "People at risk of heart disease: fasting glucose 4.49 mg/dL higher than placebo (95% CI 2.39 to 6.59), very low certainty. Trials of 12 weeks or more: 6.24 mg/dL higher. Type 2 diabetes: 10.50 mg/dL higher, but not clear of zero (95% CI 0.57 lower to 21.58 higher, 5 comparisons). HbA1c, the 3-month average: no change. Healthy adults: no change (standardized difference 0.075, 95% CI -0.099 to 0.249).",
    "real_life": "You would not feel it. It could show up on a blood test if your sugar already runs high.",
    "groups": [
     {
@@ -1070,7 +1070,7 @@
     },
     {
      "group": "Type 2 diabetes",
-     "finding": "In 32 people, fasting sugar rose about 6% in 8 weeks on 3 g a day."
+     "finding": "In 32 people, fasting sugar rose about 6% in 8 weeks on 3 g a day. Across 5 comparisons in people with type 2 diabetes, that one included, it averaged about 10.5 mg/dL higher than placebo. Results varied a lot, so that could still be chance, and HbA1c, the 3-month average, did not change."
     }
    ],
    "dose": "About 3 to 4 g a day",
@@ -1570,7 +1570,7 @@
    "effect": "small",
    "direction": "worsens",
    "studies": 15,
-   "studies_basis": "At least 15 trials. A 2022 review (Haghighat) has 19 comparisons for each of the two main liver tests, ALT and AST, but a few trials tested two doses, so the true number is somewhere from 15 to 19. We could not open its trial list. On top of that there are 5 published case reports of liver injury, which are not counted as trials.",
+   "studies_basis": "At least 15 trials. A 2022 review (Haghighat) has 19 comparisons for each of the two main liver tests, ALT and AST, but a few trials tested two doses, so the true number is somewhere from 15 to 19. We could not open its trial list. On top of that there are 5 published case reports of liver injury on CLA, which are not counted as trials. A sixth report (2022) blamed a weight loss supplement that mixed CLA with collagen and hyaluronic acid. We could read only its title, so it is not one of the five.",
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "Caution",
@@ -2321,7 +2321,6 @@
   }
  ],
  "unsure": [
-  "Scite check pending: the daily limit was used up. All 63 DOIs were matched in OpenAlex on 2026-12-23 with no retractions. Four papers have no DOI and were checked only in PubMed (PMIDs 12173945, 17119522, 33815928, 22345346).",
   "Trial counts for Body Fat (30), Body Weight (41), Muscle Mass (17) and LDL (40) are floors. Fat and muscle are hand counts from summaries. Weight and LDL are comparisons minus extra arms, repeat papers, food trials and blends listed in the trial tables, because the reviews do not say which trials measured each outcome.",
   "Liver Injury: 19 is the number of comparisons for ALT and for AST, so it is a ceiling. The trial table (PMID 36270407) is not open access.",
   "Two of the five liver case reports were read only as summaries: Saffran 2024 does not say in its summary how long CLA was taken, and Thakkar 2022 is a conference abstract found in Consensus and not in PubMed. It names a CLA-safflower oil product.",
@@ -2331,7 +2330,8 @@
   "For three insulin trials (Eyjolfson 2004, Bulut 2013, Esmaeili Shahmirzadi 2019) the summary only gives a before and after change, so they count as no difference from placebo.",
   "Nazare 2007 (Metabolic Rate) reports a rise in resting burn within the CLA group only, so it counts as no difference from placebo.",
   "Pina 2016 and Hung 2012 are not in PubMed. They were read as summaries in Consensus.",
-  "We could not see funding for most single trials. The 6-month trial behind Gaullier 2007 and Syvertsen 2007 used Clarinol, a branded oil."
+  "We could not see funding for most single trials. The 6-month trial behind Gaullier 2007 and Syvertsen 2007 used Clarinol, a branded oil.",
+  "A sixth liver case report (Converse 2022, a conference abstract, DOI 10.1016/s0016-5085(22)63704-1) involved a blend of CLA, collagen and hyaluronic acid. Only its title could be read, so it is named in studies_basis but not listed as a source or counted. Age, sex and outcome are unknown."
  ],
  "search_log": [
   {

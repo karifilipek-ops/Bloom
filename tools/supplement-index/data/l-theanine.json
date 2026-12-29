@@ -1,7 +1,7 @@
 {
  "slug": "l-theanine",
  "name": "L-Theanine",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "Most people buy it to take the edge off caffeine, and that pairing is the use with the steadiest results, though the caffeine does most of the work. On its own, theanine shaves a few milliseconds off reaction tests and does little else.",
@@ -94,7 +94,7 @@
    "grade_override": null,
    "grade_reason": "Three reviews that pooled the trials agree that one dose speeds you up slightly. It isn't an A because the gain is small, only 3 of the 14 trials we counted beat placebo on their own, and one review rated this evidence as weak.",
    "safety_label": null,
-   "effect_number": "Matyus 2025, 5 trials, 148 adults: visual recognition reaction time 15.2 ms faster (95% CI 1.4 to 29.0 ms faster). Payne 2025: choice reaction time SMD 0.35 (95% CI 0.10 to 0.61), about 18 ms, at 100 and 400 mg; at 200 mg the interval includes no difference. Gerolymos 2026, 31 trials: choice reaction time SMD 0.51 (95% CI 0.25 to 0.77). Simple reaction time: 0.46 ms, no change.",
+   "effect_number": "Matyus 2025, 4 trials, 125 adults: visual recognition reaction time 15.2 ms faster (95% CI 1.4 to 29.0 ms faster), using the 400 mg results from the one trial that tested three doses. With that trial's 100 mg results instead, 9.3 ms and no clear difference. Simple reaction time in the same review: 0.46 ms, no change. Payne 2025: choice reaction time SMD 0.35 (95% CI 0.10 to 0.61), about 18 ms, at 100 and 400 mg; at 200 mg the interval includes no difference. Gerolymos 2026, a review of 31 trials in all: choice reaction time SMD 0.51 (95% CI 0.25 to 0.77).",
    "real_life": "You'd press the right button a hair sooner on a test that takes about a third of a second. You won't feel it, and nobody has shown it changes driving, gaming or lifting.",
    "groups": [
     {
@@ -2846,8 +2846,7 @@
   "Dose matters more than we can pin down. 50 mg did nothing, 400 mg did the most on attention accuracy, but one trial found its only placebo-corrected gain at 100 mg, and only two trials tested several doses head to head.",
   "Several of the positive trials, especially on sleep and cortisol, were funded by ingredient makers (Taiyo Kagaku for Suntheanine, Ethical Naturals for AlphaWave) or written by a tobacco company's wellbeing researchers. We flag each one but cannot correct for it.",
   "The 2004 product test that found D-theanine in five of six products is old. Nobody has repeated it, so current product purity is unknown.",
-  "No human pregnancy or breastfeeding data was found in targeted searching. The transfer evidence we cite is a rat lactation study; we found no primary human or animal source for placental transfer, so we do not state it.",
-  "Scite check pending: the Scite daily call limit was reached (it resets 2026-12-24 UTC), so the cited DOIs were checked with OpenAlex instead. 50 were checked in the first pass and 10 more in this one, including four that the first pass had cited without checking. Every one matched exactly, with no retraction notices. A few sources show a different year in OpenAlex (online ahead of print) than in PubMed, and we used the PubMed year."
+  "No human pregnancy or breastfeeding data was found in targeted searching. The transfer evidence we cite is a rat lactation study; we found no primary human or animal source for placental transfer, so we do not state it."
  ],
  "search_log": [
   {

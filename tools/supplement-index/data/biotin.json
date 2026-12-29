@@ -1,7 +1,7 @@
 {
  "slug": "biotin",
  "name": "Biotin",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "Most people can skip it: food covers what you need, and we found no good proof that extra biotin grows hair. If you do take it, it can hide a heart attack on a blood test or make your thyroid look overactive. Stop about 3 days before planned tests, and tell emergency staff you take it.",
@@ -490,13 +490,13 @@
    "effect": "small",
    "direction": "worsens",
    "studies": 3,
-   "studies_basis": "Three placebo trials in people with multiple sclerosis, pooled by Espiritu 2021, all at 300 mg (300,000 mcg) a day or more, about 30 times a strong hair pill. The abstract does not say how many of the three reported lab errors. At supplement doses the evidence is two small studies without a placebo group (6 and 10 healthy adults), lab tests, and case reports: we read 4, and the FDA had logged 92 suspected cases by 2019.",
+   "studies_basis": "Three placebo trials in people with multiple sclerosis, pooled by Espiritu 2021, all at 300 mg (300,000 mcg) a day, about 30 times a strong hair pill. All three reported lab errors on biotin. The review's summary counts more people on biotin than its three trials had (662 against about 500), so we use the count from one of the trials instead. At supplement doses the evidence is two small studies without a placebo group (6 and 10 healthy adults), lab tests, and case reports: we read 4, and the FDA had logged 92 suspected cases by 2019.",
    "participants": 889,
    "consistency": "high",
    "quality": "good",
    "grade": "Caution",
    "grade_reason": "Doses sold for hair skewed real blood tests in small studies of healthy adults, and high doses did it in placebo trials. The FDA had logged 92 suspected cases by 2019, and it linked one death to a missed heart attack signal. We read 4 case reports.",
-   "effect_number": "300 mg a day or more: lab errors in 31 of 662 people (4.7%) on biotin and none on placebo. 10 mg a day for 7 days in 6 adults: 9 of 23 tests that use biotin were off, against 0 of 14 that do not.",
+   "effect_number": "300 mg a day for a year: 5 of 103 people on biotin wrongly tested as having an overactive thyroid, against 0 of 51 on placebo. 10 mg a day for 7 days in 6 adults: 9 of 23 tests that use biotin were off, against 0 of 14 that do not.",
    "real_life": "A 64-year-old man on 10,000 mcg a day was treated for an overactive thyroid he didn't have. Five days after he stopped biotin, his results were normal.",
    "groups": [
     {
@@ -537,7 +537,7 @@
      "journal": "Multiple sclerosis and related disorders",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "31 patients (4.7%) were found to have laboratory test interference compared to zero event in the pooled placebo group",
+     "finding_quote": "high certainty of evidence suggesting an increased incidence of laboratory test interference when HDB is taken",
      "funding_or_coi": null
     },
     {
@@ -550,6 +550,30 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Despite use of mitigation strategies, MD1003 led to inaccurate laboratory results for tests using biotinylated antibodies.",
+     "funding_or_coi": "Funded by MedDay Pharmaceuticals, which made the high-dose biotin."
+    },
+    {
+     "pmid": "27589059",
+     "doi": "10.1177/1352458516667568",
+     "title": "MD1003 (high-dose biotin) for the treatment of progressive multiple sclerosis: A randomised, double-blind, placebo-controlled study.",
+     "first_author": "Tourbah A",
+     "year": 2016,
+     "journal": "Multiple sclerosis (Houndmills, Basingstoke, England)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Only one of the six patients with apparent biological hyperthyroidism during the double-blind phase was confirmed to have Basedow’s disease",
+     "funding_or_coi": "One author works at MedDay Pharmaceuticals, which made the high-dose biotin."
+    },
+    {
+     "pmid": "29808469",
+     "doi": "10.1007/s40263-018-0528-2",
+     "title": "MD1003 (High-Dose Pharmaceutical-Grade Biotin) for the Treatment of Chronic Visual Loss Related to Optic Neuritis in Multiple Sclerosis: A Randomized, Double-Blind, Placebo-Controlled Study.",
+     "first_author": "Tourbah A",
+     "year": 2018,
+     "journal": "CNS drugs",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "single cases of apparent hyperthyroidism due to the known biotin–thyroid assay interaction",
      "funding_or_coi": "Funded by MedDay Pharmaceuticals, which made the high-dose biotin."
     },
     {
@@ -1263,7 +1287,7 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Scite check pending: its limit was used up. All cited DOIs and PMIDs matched in OpenAlex and none were flagged as retracted.",
+  "Espiritu 2021 was only read as an abstract. It reports lab errors in 31 of 662 people on biotin, but its three trials had about 499 on biotin (331, 103 and 65), so the page does not use its count of errors. The full review would show how they were counted.",
   "FDA pages were blocked, so the FDA's words come from papers that describe the 2017 warning. A November 2019 update is left off the page because we could not open it.",
   "The NIH fact sheet was blocked. The 30 mcg US figure is sourced from papers instead, and the 40 mcg figure from the German, Austrian and Swiss guideline.",
   "We found no paper that lists biotin doses in gummies alone. The 30 to 10,000 mcg range covers 176 hair, skin and nail supplements of all types, sold in Houston in 2019. That paper also says nine products held more than 10,000 mcg, while its own table and range stop at 10,000, so we use 10,000 as the top.",

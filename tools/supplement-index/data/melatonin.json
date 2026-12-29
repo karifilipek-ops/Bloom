@@ -1,7 +1,7 @@
 {
  "slug": "melatonin",
  "name": "Melatonin",
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "Worth it for jet lag and a body clock that runs late. For ordinary bad sleep it buys you about 4 to 7 minutes, which most people won't notice.",
@@ -1118,8 +1118,8 @@
      "year": 2022,
      "journal": "PLoS One",
      "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Furthermore, melatonin alleviated the deterioration in physical performance (countermovement jump, five-jump test and 20-m sprint; p>0.05).",
+     "read": "full_text",
+     "finding_quote": "after the TC, 20m-Sp performance in the PLA group became lower (~ 7.84%) compared to the MEL group (p<0.001, d = 2.93)",
      "funding_or_coi": null
     },
     {
@@ -2604,16 +2604,9 @@
  "proposed_claims": [],
  "unsure": [
   "Falling Asleep sits right on our 5-minute line. Averages of 4.0 and 4.65 minutes land under it, 7.1 minutes (adults and children) and prolonged release alone (6.3) land over it, so it's graded small with low consistency: C, by the rule for pools on both sides of a line.",
-  "Cruz-Sanabria 2024 and Choi 2022 were read as abstracts. Their effect sizes in minutes, if reported, could move Falling Asleep or Sleep Duration.",
-  "The 2015 Medwave jet lag analysis pooled 11 trials, but only its abstract could be read, so its size isn't on the page.",
-  "The Cochrane jet lag review was read as an abstract (the current version on PubMed Central). PubMed's own copy of the abstract still says nine of ten trials; the current text says eight of ten.",
   "Natural Melatonin is Likely Safe for healthy adults at usual doses. A stricter reader could call it Unclear because of the possible drop in two of five patients on 10 mg.",
-  "Migraines counts 4 trials (the largest melatonin against placebo pool in Abouelmagd 2026), not the review's 9: one of the nine tested agomelatine and others had no placebo group.",
-  "Lee 2022 contradicts itself: its abstract gives 3.57 mmHg as the drop during sleep, while its results section gives 4.67 during sleep and 3.57 in the daytime. We used the results section.",
   "The heart failure study is a conference abstract read in full as an abstract. No peer-reviewed paper was found. It reports more hospital stays linked to heart failure (19.0%) than new heart failure diagnoses (4.6%) in the same group, which it doesn't explain.",
   "The 30 mg preeclampsia result (more small babies than past patients) comes from the 2026 risk review; the study's own abstract doesn't mention it.",
-  "Farjallah 2022 (Recovery) reports p > 0.05 beside a claimed performance benefit. It is counted as a benefit because the authors describe a better result than placebo.",
-  "Scite verify_papers was at its call limit, so cited DOIs were checked with OpenAlex: all matched exactly, none retracted.",
   "Four phase-one searches (shift work, drug interactions, glucose tolerance in MTNR1B carriers, pregnancy) were cut short. Those topics rest on the 2026 risk review, the 2026 AASM guideline, Liira 2014 and the trials opened directly."
  ],
  "search_log": [

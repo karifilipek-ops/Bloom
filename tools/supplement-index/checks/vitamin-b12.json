@@ -1,0 +1,621 @@
+{
+ "slug": "vitamin-b12",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "15741530",
+   "who": "Sato 2005 (folate and B12 after stroke, hip fractures; retracted)",
+   "in": "none of our counts. The Cochrane 2017 heart and stroke review (28816346) could not be opened beyond its abstract, so its trial list was not checked",
+   "effect_on_us": "None expected. Its outcome is hip fracture, which we don't grade, and the stroke line is about B-vitamin mixes and moves no letter."
+  },
+  {
+   "pmid": "12220694",
+   "who": "Sato 2002 (folic acid and B12, homocysteine after stroke; retracted)",
+   "in": "none of ours. Not in the reference list of Sohouli 2024 (37495210), our homocysteine review",
+   "effect_on_us": "None."
+  },
+  {
+   "pmid": "15792815",
+   "who": "Sato 2005 (B12 for carpal tunnel after stroke; retracted)",
+   "in": "none of ours. Not among the six studies in Karedath 2022. Sawangjit 2020 and Stein 2021 are closed and were not checked",
+   "effect_on_us": "None. Nerve Pain rests on one other trial and is a D."
+  },
+  {
+   "pmid": "36072896",
+   "who": "Wang 2022 (infrared plus B12 for diabetic nerves; retracted)",
+   "in": "none of ours. Newer than the 2020 and 2021 nerve reviews and not in Karedath 2022",
+   "effect_on_us": "None."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "26135351",
+   "doi": "10.3945/ajcn.115.110775",
+   "how": "full_text",
+   "for": "Vitamin B12 Levels A, Cognition D, Homocysteine B",
+   "confirms": true,
+   "note": "12 months: 641 on B12 vs 236 on placebo (231 was the B12 group's own start), so 'about 310 pg/mL on placebo' is really about 320: too small to matter. Homocysteine 17.1 to 14.2, placebo flat"
+  },
+  {
+   "pmid": "41487531",
+   "doi": "10.3389/fphar.2025.1602976",
+   "how": "full_text",
+   "for": "Vitamin B12 Levels A",
+   "confirms": true,
+   "note": "+402.6 pg/mL before/after, no difference by route. Mixes randomized and observational studies in deficient people; authors' certainty moderate for B12, low for homocysteine"
+  },
+  {
+   "pmid": "41754978",
+   "doi": "10.3390/pharmaceutics18020237",
+   "how": "full_text",
+   "for": "Vitamin B12 Levels A (metformin users)",
+   "confirms": true,
+   "note": "50 people, 1,000 mcg, 3 weeks: 90% vs 20% reached the upper-normal line"
+  },
+  {
+   "pmid": "21232119",
+   "doi": "10.1186/1471-2296-12-2",
+   "how": "full_text",
+   "for": "Vitamin B12 Levels A, counter on homocysteine",
+   "confirms": true,
+   "note": "B12 up, homocysteine not clearly changed at 1 month"
+  },
+  {
+   "pmid": "22659999",
+   "doi": "10.1007/s12603-012-0036-x",
+   "how": "full_text",
+   "for": "Vitamin B12 Levels A",
+   "confirms": true,
+   "note": "Crossover in 50 vegetarians, B12 clearly up; homocysteine 16.7 to 13.1"
+  },
+  {
+   "pmid": "20216560",
+   "doi": "10.1038/ejcn.2010.15",
+   "how": "full_text",
+   "for": "Homocysteine B",
+   "confirms": true,
+   "note": "2 mcg a day: down 5.9 in 12 months, placebo up 1.2 (not significant)"
+  },
+  {
+   "pmid": "26771632",
+   "doi": "10.3390/nu8010034",
+   "how": "full_text",
+   "for": "Homocysteine counter-evidence",
+   "confirms": true,
+   "note": "Healthy men drinking wine daily, 200 mcg: no significant change"
+  },
+  {
+   "pmid": "37495210",
+   "doi": "10.1093/nutrit/nuad091",
+   "how": "abstract",
+   "for": "Homocysteine B, the deciding review",
+   "confirms": true,
+   "note": "Closed. Numbers match. Its reference list in OpenAlex shows five dialysis trials (12077735, 12021520, 26997378, 19462276, 14656250)"
+  },
+  {
+   "pmid": "26997378",
+   "doi": "10.4103/1319-2442.178255",
+   "how": "abstract",
+   "for": "Homocysteine, who was in the pool",
+   "confirms": true,
+   "note": "140 dialysis patients, start about 27 to 32"
+  },
+  {
+   "pmid": "12077735",
+   "doi": "10.1053/meta.2002.32800",
+   "how": "abstract",
+   "for": "Homocysteine, who was in the pool",
+   "confirms": true,
+   "note": "24 dialysis patients, down 32%"
+  },
+  {
+   "pmid": "28816346",
+   "doi": "10.1002/14651858.CD006612.pub5",
+   "how": "abstract",
+   "for": "Heart attacks, deaths, strokes line",
+   "confirms": true,
+   "note": "All three risk ratios match; full text not served"
+  },
+  {
+   "pmid": "23352552",
+   "doi": "10.1016/S0140-6736(12)62001-7",
+   "how": "full_text",
+   "for": "Cancer Risk Unclear",
+   "confirms": false,
+   "note": "Pool matches, but it shows HOST also tracked cancer, which our count of seven misses"
+  },
+  {
+   "pmid": "30341095",
+   "doi": "10.1158/1055-9965.EPI-17-1198",
+   "how": "abstract",
+   "for": "Cancer Risk Unclear",
+   "confirms": false,
+   "note": "Overall cancer matches; its main conclusion on colon and rectal cancer is missing from the page"
+  },
+  {
+   "pmid": "28829668",
+   "doi": "10.1200/JCO.2017.72.7735",
+   "how": "abstract",
+   "for": "Cancer Risk, lung cancer in men",
+   "confirms": true,
+   "note": "77,118 people, HR 1.98 (1.32 to 2.97), worse in smokers"
+  },
+  {
+   "pmid": "18984888",
+   "doi": "10.1001/jama.2008.555",
+   "how": "full_text",
+   "for": "Cancer Risk, WAFACS",
+   "confirms": true,
+   "note": "HR 0.97 (0.79 to 1.18)"
+  },
+  {
+   "pmid": "42169581",
+   "doi": "10.31557/APJCP.2026.27.5.1747",
+   "how": "full_text",
+   "for": "Nerve Pain, chemo line",
+   "confirms": true,
+   "note": "1 of 20 vs 4 of 20 is right; the p-value comes from a repeated-measures model. Our 'too few to count on' is fair"
+  },
+  {
+   "pmid": "36457818",
+   "doi": "10.7759/cureus.31783",
+   "how": "full_text",
+   "for": "Nerve Pain D",
+   "confirms": true,
+   "note": "Only two trials behind its pain result, and four of its six gave B12 in mixes: can't lift a D"
+  },
+  {
+   "pmid": "32819927",
+   "doi": "10.1136/bmjopen-2019-033687",
+   "how": "full_text",
+   "for": "Forms, pills vs shots",
+   "confirms": true,
+   "note": "Over 90 in 100 at 8 weeks; 73.6% vs 80.4% at a year"
+  },
+  {
+   "pmid": "38231320",
+   "doi": "10.1007/s11845-023-03602-4",
+   "how": "full_text",
+   "for": "Myth on shots",
+   "confirms": true,
+   "note": "13 studies, no clear difference; some were not randomized"
+  },
+  {
+   "pmid": "20424250",
+   "doi": "10.1001/jama.2010.490",
+   "how": "abstract",
+   "for": "Kidney warning",
+   "confirms": true,
+   "note": "238 people, HR 2.0 (1.0 to 4.0), faster kidney decline"
+  },
+  {
+   "pmid": "29460813",
+   "doi": "10.1016/j.clnesp.2017.10.004",
+   "how": "abstract",
+   "for": "Fatigue D",
+   "confirms": true,
+   "note": "-8.1 vs -8.3; D can't move on 3 trials"
+  },
+  {
+   "pmid": "12542554",
+   "doi": "10.1046/j.1365-2796.2003.01067.x",
+   "how": "abstract",
+   "for": "Fatigue D",
+   "confirms": true,
+   "note": "Seven of eight health scores unchanged; only general health improved"
+  },
+  {
+   "pmid": "27823800",
+   "doi": "10.1016/j.clnu.2016.10.018",
+   "how": "abstract",
+   "for": "Cognition D, Memory D",
+   "confirms": true,
+   "note": "271 people, 27 months, no difference"
+  },
+  {
+   "pmid": "1324807",
+   "doi": "10.1016/0303-8467(92)90066-c",
+   "how": "abstract",
+   "for": "Nerve Pain D",
+   "confirms": true,
+   "note": "Symptoms better, nerve tests not, no pain score"
+  },
+  {
+   "pmid": "41461260",
+   "doi": "10.1016/j.tjnut.2025.101305",
+   "how": "abstract",
+   "for": "Pregnancy line",
+   "confirms": true,
+   "note": "Slightly worse infant motor scores with B12 in Nepal"
+  },
+  {
+   "pmid": "41850742",
+   "doi": null,
+   "how": "abstract",
+   "for": "Pregnancy line",
+   "confirms": true,
+   "note": "India: 250 mcg gave slightly better mental scores than 50 mcg, motor scores the same"
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/cancer-risk/studies_basis",
+   "now": "We found no trial of B12 alone that tracked cancer. Seven trials of B12 with folic acid did (about 37,500 people; the two Norwegian ones were analyzed together), so they are described here but not counted.",
+   "should_be": "We found no trial of B12 alone that tracked cancer. At least eight trials of B12 with folic acid did (about 39,600 people; the two Norwegian ones were analyzed together), so they are described here but not counted. HOST's cancer result comes from the 2013 pool of 13 trials.",
+   "why": "We say seven trials of B12 with folic acid tracked cancer. HOST did too (2,056 people with kidney disease; 40 mg folic acid, B6 and 2 mg B12) and found no rise, and the 13-trial pool we already cite gives its result. Our B-complex page now counts eight. Grade stays Unclear.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "23352552",
+     "doi": "10.1016/S0140-6736(12)62001-7",
+     "quote": "Even in the trial of 40 mg/day of folic acid there was no apparent increase in overall cancer incidence (65 vs 72 cancers, RR=0.94; 99% CI 0.61–1.47)."
+    },
+    {
+     "pmid": "23352552",
+     "doi": "10.1016/S0140-6736(12)62001-7",
+     "quote": "Although many of the trials used combinations of B-vitamins (vitamin B12 and vitamin B6 in addition to folic acid)"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/cancer-risk/grade_reason",
+   "now": "We found no trial that tested B12 by itself for this. Three of the seven trials we found that mixed it with folic acid saw more cancer. Four saw no clear difference.",
+   "should_be": "We found no trial that tested B12 by itself for this. Three of the eight trials we could check that mixed it with folic acid saw more cancer. Five saw no clear difference.",
+   "why": "We say seven trials of B12 with folic acid tracked cancer. HOST did too (2,056 people with kidney disease; 40 mg folic acid, B6 and 2 mg B12) and found no rise, and the 13-trial pool we already cite gives its result. Our B-complex page now counts eight. Grade stays Unclear.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "23352552",
+     "doi": "10.1016/S0140-6736(12)62001-7",
+     "quote": "Even in the trial of 40 mg/day of folic acid there was no apparent increase in overall cancer incidence (65 vs 72 cancers, RR=0.94; 99% CI 0.61–1.47)."
+    },
+    {
+     "pmid": "23352552",
+     "doi": "10.1016/S0140-6736(12)62001-7",
+     "quote": "Although many of the trials used combinations of B-vitamins (vitamin B12 and vitamin B6 in addition to folic acid)"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/cancer-risk/effect_number",
+   "now": "Folic acid + B12: HR 1.21 (95% CI 1.03 to 1.41; two Norwegian trials, Ebbing 2009), HR 1.25 (1.00 to 1.53; B-PROOF), HR 0.97 (0.79 to 1.18; with B6, WAFACS), RR 0.86 (0.70 to 1.07; with B6, VITATOPS), HR 1.15 (0.85 to 1.55; with B6, SU.FOL.OM3), 11.2% vs 10.6% (SEARCH). Folic acid pool, 13 trials: RR 1.06 (0.99 to 1.13). Cohort, men over 55 mcg a day: HR 1.98 (1.32 to 2.97) for lung cancer.",
+   "should_be": "Folic acid + B12: HR 1.21 (95% CI 1.03 to 1.41; two Norwegian trials, Ebbing 2009), HR 1.25 (1.00 to 1.53; B-PROOF), HR 0.97 (0.79 to 1.18; with B6, WAFACS), RR 0.86 (0.70 to 1.07; with B6, VITATOPS), HR 1.15 (0.85 to 1.55; with B6, SU.FOL.OM3), 11.2% vs 10.6% (SEARCH), RR 0.94 (99% CI 0.61 to 1.47; with B6, HOST). Folic acid pool, 13 trials: RR 1.06 (0.99 to 1.13). Colon and rectal cancer: HR 1.77 (1.08 to 2.90; B-PROOF); 13-trial pool RR 1.07 (99% CI 0.83 to 1.37). Cohort, men over 55 mcg a day: HR 1.98 (1.32 to 2.97) for lung cancer.",
+   "why": "We say seven trials of B12 with folic acid tracked cancer. HOST did too (2,056 people with kidney disease; 40 mg folic acid, B6 and 2 mg B12) and found no rise, and the 13-trial pool we already cite gives its result. Our B-complex page now counts eight. Grade stays Unclear. B-PROOF's own main conclusion is more colon and rectal cancer. This page cites the trial but never says so, and our B-complex page now does.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "23352552",
+     "doi": "10.1016/S0140-6736(12)62001-7",
+     "quote": "Even in the trial of 40 mg/day of folic acid there was no apparent increase in overall cancer incidence (65 vs 72 cancers, RR=0.94; 99% CI 0.61–1.47)."
+    },
+    {
+     "pmid": "23352552",
+     "doi": "10.1016/S0140-6736(12)62001-7",
+     "quote": "Although many of the trials used combinations of B-vitamins (vitamin B12 and vitamin B6 in addition to folic acid)"
+    },
+    {
+     "pmid": "30341095",
+     "doi": "10.1158/1055-9965.EPI-17-1198",
+     "quote": "B vitamins were significantly associated with a higher risk of colorectal cancer [43(3.4%) vs. 25(2.0%); HR 1.77; 95% CI, 1.08-2.90, P = 0.02]."
+    },
+    {
+     "pmid": "23352552",
+     "doi": "10.1016/S0140-6736(12)62001-7",
+     "quote": "no statistically significant effect of folic acid allocation on the incidence of colorectal cancer (221 vs 208; RR 1.07; 99%CI 0.83–1.37)"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/cancer-risk/groups/0/finding",
+   "now": "Three of seven trials found more cancer. The other four, including the two biggest, found no clear difference. Our Vitamin B-Complex page says Caution because they tested that mix, but they can't show what B12 does alone, so it's Unclear here.",
+   "should_be": "Three of eight trials found more cancer. The other five, including the two biggest, found no clear difference. Our Vitamin B-Complex page says Caution because they tested that mix, but they can't show what B12 does alone, so it's Unclear here.",
+   "why": "We say seven trials of B12 with folic acid tracked cancer. HOST did too (2,056 people with kidney disease; 40 mg folic acid, B6 and 2 mg B12) and found no rise, and the 13-trial pool we already cite gives its result. Our B-complex page now counts eight. Grade stays Unclear.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "23352552",
+     "doi": "10.1016/S0140-6736(12)62001-7",
+     "quote": "Even in the trial of 40 mg/day of folic acid there was no apparent increase in overall cancer incidence (65 vs 72 cancers, RR=0.94; 99% CI 0.61–1.47)."
+    },
+    {
+     "pmid": "23352552",
+     "doi": "10.1016/S0140-6736(12)62001-7",
+     "quote": "Although many of the trials used combinations of B-vitamins (vitamin B12 and vitamin B6 in addition to folic acid)"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows/cancer-risk/groups (add after item 0)",
+   "now": "nothing about colon cancer in the trials",
+   "should_be": {
+    "group": "Colon cancer in the trials",
+    "finding": "In one Dutch trial of older adults, 34 in 1,000 got colon or rectal cancer after taking folic acid and B12, against 20 in 1,000 on a dummy pill. An earlier pool of 13 folic acid trials found no clear rise."
+   },
+   "why": "B-PROOF's own main conclusion is more colon and rectal cancer. This page cites the trial but never says so, and our B-complex page now does. Wording is copied from the B-complex page.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "30341095",
+     "doi": "10.1158/1055-9965.EPI-17-1198",
+     "quote": "B vitamins were significantly associated with a higher risk of colorectal cancer [43(3.4%) vs. 25(2.0%); HR 1.77; 95% CI, 1.08-2.90, P = 0.02]."
+    },
+    {
+     "pmid": "23352552",
+     "doi": "10.1016/S0140-6736(12)62001-7",
+     "quote": "no statistically significant effect of folic acid allocation on the incidence of colorectal cancer (221 vs 208; RR 1.07; 99%CI 0.83–1.37)"
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "where": "rows/cancer-risk/counter_evidence",
+   "now": "Four trials of B12 with folic acid found no clear difference in cancer, including the two biggest (12,064 and 8,164 people). So did the pool of 13 folic acid trials.",
+   "should_be": "Five trials of B12 with folic acid found no clear difference in cancer, including the two biggest (12,064 and 8,164 people). So did the pool of 13 folic acid trials.",
+   "why": "We say seven trials of B12 with folic acid tracked cancer. HOST did too (2,056 people with kidney disease; 40 mg folic acid, B6 and 2 mg B12) and found no rise, and the 13-trial pool we already cite gives its result. Our B-complex page now counts eight. Grade stays Unclear.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "23352552",
+     "doi": "10.1016/S0140-6736(12)62001-7",
+     "quote": "Even in the trial of 40 mg/day of folic acid there was no apparent increase in overall cancer incidence (65 vs 72 cancers, RR=0.94; 99% CI 0.61–1.47)."
+    },
+    {
+     "pmid": "23352552",
+     "doi": "10.1016/S0140-6736(12)62001-7",
+     "quote": "Although many of the trials used combinations of B-vitamins (vitamin B12 and vitamin B6 in addition to folic acid)"
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "where": "rows/homocysteine/real_life",
+   "now": "About 4 points on average. Expect the bigger drops if you start low, and less if your level is typical. You wouldn't feel it. Our Vitamin B-Complex page shows a smaller average, but it comes from a different group of people, so it doesn't mean B12 alone beats the mix.",
+   "should_be": "About 4 points on average, but that review also drew on trials in people on kidney dialysis, whose levels start very high. Expect bigger drops if you're low on B12, and little or nothing if you're healthy and your level is typical. You wouldn't feel it. Our Vitamin B-Complex page shows a smaller average, but it comes from a different group of people, so it doesn't mean B12 alone beats the mix.",
+   "why": "The 21-trial review is closed, but its reference list holds five trials in people on dialysis, who start around 27 to 32 and can drop by about a third. We can't see how many were pooled, or their weight. The page blames the big average only on low B12, so a healthy reader would expect too much. B holds whether the effect is called moderate or small.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "37495210",
+     "doi": "10.1093/nutrit/nuad091",
+     "quote": "This review included a total of 21 RCTs (N = 1625 participants)."
+    },
+    {
+     "pmid": "26997378",
+     "doi": "10.4103/1319-2442.178255",
+     "quote": "The median baseline levels of serum homocysteine in the intervention and control groups were 31.9 and 26.9 μmol/L, respectively"
+    },
+    {
+     "pmid": "12077735",
+     "doi": "10.1053/meta.2002.32800",
+     "quote": "Hydroxocobalamin reduced plasma tHcy by an average of 32% (P <.005)"
+    },
+    {
+     "pmid": "26771632",
+     "doi": "10.3390/nu8010034",
+     "quote": "Vitamin B12 and vitamin B₆ supplementation did not lead to a statistically significant change in homocysteine."
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "where": "rows/homocysteine/grade_reason",
+   "now": "21 trials pooled show a clear drop. It isn't an A because results vary: people who start low on B12 drop a lot, and others barely move.",
+   "should_be": "21 trials pooled show a clear drop. It isn't an A because results vary: people who start with high homocysteine or low B12 can drop a lot, and others barely move.",
+   "why": "The 21-trial review is closed, but its reference list holds five trials in people on dialysis, who start around 27 to 32 and can drop by about a third. We can't see how many were pooled, or their weight. The page blames the big average only on low B12, so a healthy reader would expect too much. B holds whether the effect is called moderate or small.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "37495210",
+     "doi": "10.1093/nutrit/nuad091",
+     "quote": "This review included a total of 21 RCTs (N = 1625 participants)."
+    },
+    {
+     "pmid": "26997378",
+     "doi": "10.4103/1319-2442.178255",
+     "quote": "The median baseline levels of serum homocysteine in the intervention and control groups were 31.9 and 26.9 μmol/L, respectively"
+    },
+    {
+     "pmid": "12077735",
+     "doi": "10.1053/meta.2002.32800",
+     "quote": "Hydroxocobalamin reduced plasma tHcy by an average of 32% (P <.005)"
+    },
+    {
+     "pmid": "26771632",
+     "doi": "10.3390/nu8010034",
+     "quote": "Vitamin B12 and vitamin B₆ supplementation did not lead to a statistically significant change in homocysteine."
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "where": "rows/homocysteine/sources (add)",
+   "now": "The line in groups/2 that strokes were not lower \"in countries like the US\" has no source on this page",
+   "should_be": {
+    "pmid": "38432716",
+    "doi": "10.1016/j.ajcnut.2023.12.021",
+    "note": "copy this source from the vitamin-b-complex Stroke row"
+   },
+   "why": "The claim is right but none of the sources listed here shows it. Our B-complex page cites the one that does.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "38432716",
+     "doi": "10.1016/j.ajcnut.2023.12.021",
+     "quote": "In contrast, no benefit of combined supplementation was found in fortified areas (RR: 1.04; 95% CI: 0.94, 1.16)."
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Scite check pending: the daily limit was used up. DOIs were checked with OpenAle",
+   "verdict": "settled",
+   "note": "Every source was compared with the whole Retraction Watch database on 2026-12-29."
+  },
+  {
+   "line": "Ellis & Nasser 1973 has no abstract on PubMed. Its result was read from the abst",
+   "verdict": "accept",
+   "note": "No abstract on PubMed. It is a split 28-person study on two D rows, so it can't move a letter."
+  },
+  {
+   "line": "Martínez-Noguera 2026 was read as an abstract through OpenAlex; the journal's si",
+   "verdict": "accept",
+   "note": "The journal's site is still blocked. One 18-person trial is a D whatever the full text says, and the page tells people to be skeptical."
+  },
+  {
+   "line": "Cancer Risk is Unclear because no trial tested B12 alone. Of seven trials of fol",
+   "verdict": "settled",
+   "note": "The 13-trial pool, read in full, gives HOST on its own: 65 vs 72 cancers. Changes c1 to c4 and c6 add it. HOPE-2 has no separate overall result in the text, so the count is 'at least'. Unclear stays."
+  },
+  {
+   "line": "Blood B12 is not in the cut-off table. Homocysteine is graded by the house line ",
+   "verdict": "accept",
+   "note": "The review is closed. Its average is above the house line, but it drew on dialysis trials (c7, c8). The letter is B with either moderate or small."
+  },
+  {
+   "line": "Hill 2013, Kwok 2017 and Yaqub 1992 were read as abstracts only.",
+   "verdict": "accept",
+   "note": "Kwok 2017 and Yaqub 1992 abstracts read again and match. All three are closed. Hill is one of 13 trials on an A row; the other two sit on D rows."
+  },
+  {
+   "line": "Insin 2026 reports p = 0.008 for 1 of 20 vs 4 of 20, which does not fit those co",
+   "verdict": "settled",
+   "note": "Read in full. The p-value comes from a repeated-measures model, not the raw counts. We show only the counts and say too few to count on."
+  },
+  {
+   "line": "Crohn's disease without bowel surgery did not raise the risk of a shortage in on",
+   "verdict": "accept",
+   "note": "The page already limits both: untreated celiac disease, and Crohn's mostly after bowel surgery."
+  },
+  {
+   "line": "We did not find a good study of whether B12 pills contain what the label says.",
+   "verdict": "accept",
+   "note": "Nothing to find; the page makes no claim about label accuracy."
+  },
+  {
+   "line": "Pregnancy: a Nepal trial saw slightly worse early infant motor scores with B12, ",
+   "verdict": "accept",
+   "note": "Both 2026 abstracts read again and match. The page makes no promise in pregnancy and says to ask about the dose."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://doi.org/10.1093/nutrit/nuad091",
+   "would_settle": "how many of the 21 homocysteine trials were in dialysis patients, and the average without them. B holds either way; it could turn 'moderate' into 'small'",
+   "matters": true
+  },
+  {
+   "url": "https://www.mdpi.com/1661-3821/6/2/35",
+   "would_settle": "funding and details of the one power trial (a D)",
+   "matters": false
+  },
+  {
+   "url": "https://doi.org/10.1002/14651858.CD006612.pub5",
+   "would_settle": "whether the retracted Sato 2005 trial is in the stroke pool",
+   "matters": false
+  }
+ ],
+ "notes": [
+  "If c1 is applied, the B-complex Cancer Risk line saying this page 'describes seven of these eight trials' should say it describes the same eight.",
+  "PubMed 2026 searches found no new meta-analysis or large trial that changes the A or B row.",
+  "Scite's monthly limit ran out during this check, so it gave no full texts."
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "HOST (2,056 people; 40 mg folic acid, 100 mg B6, 2 mg B12) is in the pool's trial table with 137 cancers, and it is the only 40 mg trial, so 65 vs 72, RR 0.94 (99% CI 0.61 to 1.47) is its result. 37,532 + 2,056 = 39,588 people. Safety count stays 0 because none tested B12 alone, so Unclear holds and the B-complex page keeps its Caution.",
+   "evidence_pmids": [
+    "23352552",
+    "17848650"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "HOST (2,056 people; 40 mg folic acid, 100 mg B6, 2 mg B12) is in the pool's trial table with 137 cancers, and it is the only 40 mg trial, so 65 vs 72, RR 0.94 (99% CI 0.61 to 1.47) is its result. Three worse, five no clear difference.",
+   "evidence_pmids": [
+    "23352552",
+    "17848650"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "Every added number is verbatim in the pool's full text or the B-PROOF abstract. The dose line also had to move to 20 to 2,000 mcg, because HOST gave 2 mg of B12.",
+   "evidence_pmids": [
+    "23352552",
+    "30341095",
+    "17848650"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "Same count as c1 and c2. The two biggest trials are still SEARCH (12,064) and VITATOPS (8,164).",
+   "evidence_pmids": [
+    "23352552",
+    "17848650"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "43 (3.4%) vs 25 (2.0%), HR 1.77 (1.08 to 2.90), is the trial's own headline conclusion, and the page cited it only for overall cancer. The 2013 pool predates B-PROOF and found RR 1.07 (99% CI 0.83 to 1.37). Both belong together, as proposed.",
+   "evidence_pmids": [
+    "30341095",
+    "23352552"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "confirmed",
+   "why": "HOST is the fifth trial with no clear difference.",
+   "evidence_pmids": [
+    "23352552"
+   ]
+  },
+  {
+   "id": "c7",
+   "verdict": "partly",
+   "why": "The point holds and is firmer than proposed: the review's reference list names exactly 21 B12 trials, the same as its count, and five are in dialysis patients, starting around 20 to 32. But two of those five saw no drop from B12 (12021520, 14656250), so we can't say dialysis inflated the average. 'Little or nothing' in healthy people rests on one month in 23 men drinking wine daily, so it became 'less, maybe nothing'. Many of the other trials enrolled people low in B12, so both groups are named. 'The biggest drops' for people low in B12 became 'Big drops', since dialysis patients dropped as much.",
+   "evidence_pmids": [
+    "37495210",
+    "26997378",
+    "12077735",
+    "12021520",
+    "19462276",
+    "14656250",
+    "26771632"
+   ]
+  },
+  {
+   "id": "c8",
+   "verdict": "confirmed",
+   "why": "In the Indian trial, read in full, the drop tracked the starting homocysteine (r = -0.6), not the starting B12. Elian 2002 found the same. B stays: moderate or small effect, moderate consistency, 21 trials.",
+   "evidence_pmids": [
+    "20216560",
+    "12077735",
+    "26997378"
+   ]
+  },
+  {
+   "id": "c9",
+   "verdict": "confirmed",
+   "why": "Abstract opened: RR 1.04 (0.94 to 1.16) in fortified areas. It tested folic acid, B12 and B6 together, which is what the line says. Source added.",
+   "evidence_pmids": [
+    "38432716"
+   ]
+  }
+ ],
+ "second_reader_notes": [
+  "Sato 2005 (retracted) is not among the 2005 papers in the Cochrane 2017 reference list in OpenAlex, with retracted papers shown, so that open point is settled as far as we can see.",
+  "The placebo figure in Vitamin B12 Levels ('about 310') is nearer 320 (236 pmol/L). Too small to matter; not changed."
+ ]
+}

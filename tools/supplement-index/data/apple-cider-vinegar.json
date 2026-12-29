@@ -1,7 +1,7 @@
 {
  "slug": "apple-cider-vinegar",
  "name": "Apple Cider Vinegar",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "A sour kitchen staple that might take off about 2 lb. It lowers blood sugar mostly in people with type 2 diabetes. The study behind the big weight loss claims has been retracted.",
@@ -1492,9 +1492,9 @@
  ],
  "safety": {
   "upper_limit": "We found no official limit. Trials went up to about 4 tablespoons a day for a few weeks, always diluted. Sticking to 1 or 2 tablespoons a day keeps you where most of the research is.",
-  "side_effects": "Teeth: the acid can wear down enamel, even diluted (see Tooth Erosion above). Throat: a 15-year-old boy got sores along his whole food pipe after a month of drinking a pomegranate vinegar drink without enough water. An apple cider vinegar tablet has also injured someone's throat. Low potassium: one report links large amounts of cider vinegar to low potassium and weak bones, but we could only see its title. Low blood sugar: possible if you also take diabetes medicine. Pancreatitis: one case, in an 84-year-old woman after 30 days of vinegar gummies. Her doctors ruled out her water pill, but one case can't prove the gummies did it. The milder stuff is more common: nausea, burping, acid reflux and a sore throat.",
+  "side_effects": "Teeth: the acid can wear down enamel, even diluted (see Tooth Erosion above). Throat: a 15-year-old boy got sores along his whole food pipe after a month of drinking a pomegranate vinegar drink without enough water. An apple cider vinegar tablet has also injured someone's throat. Low potassium: one report links large amounts of cider vinegar to low potassium and weak bones, but we could only see its title. Low blood sugar: possible if you also take diabetes medicine. Pancreatitis: two cases. One was an 84-year-old woman after 30 days of vinegar gummies. Her report mentions an earlier one, in someone who took 2 tablespoons of vinegar a day for 2 weeks. Two cases can't prove the vinegar did it. The milder stuff is more common: nausea, burping, acid reflux and a sore throat.",
   "interactions": "Insulin and other diabetes medicine: vinegar can add to the drop, so your blood sugar could go too low. Water pills like furosemide or hydrochlorothiazide: both can lower potassium. Digoxin, a heart medicine: low potassium makes it riskier. The potassium warnings rest on that one report and on how these medicines work, not on trials, but they're worth taking seriously.",
-  "talk_to_clinician_first": "Anyone who takes insulin, diabetes medicine, water pills or digoxin, or who has kidney disease, low potassium, bad reflux or trouble swallowing. Skip it if you have diabetes with slow stomach emptying (gastroparesis). In 10 people with type 1 diabetes and that problem, 2 tablespoons a day slowed the stomach even more. If you're pregnant or breastfeeding, ask first, because we found no research on taking it daily.",
+  "talk_to_clinician_first": "Anyone who takes insulin, diabetes medicine, water pills or digoxin, or who has kidney disease, low potassium, bad reflux or trouble swallowing. Ask first if you're on a keto diet too, especially if you take metformin or have kidney trouble. One 43-year-old woman with type 2 diabetes who was on a keto diet and metformin, and regularly had large amounts of apple cider vinegar, ended up in the hospital with a dangerous buildup of acid in her blood. Her kidneys were also injured at the time, so the vinegar may have been only part of it. Skip it if you have diabetes with slow stomach emptying (gastroparesis). In 10 people with type 1 diabetes and that problem, 2 tablespoons a day slowed the stomach even more. If you're pregnant or breastfeeding, ask first, because we found no research on taking it daily.",
   "sources": [
    {
     "pmid": "33297831",
@@ -1615,6 +1615,18 @@
     "read": "full_text",
     "finding_quote": "patients with insulin-dependent diabetes should be aware of the risk for greater frequency of hypoglycemia",
     "funding_or_coi": "Same Arizona State University research group that ran several of the vinegar trials."
+   },
+   {
+    "pmid": "33014485",
+    "doi": "10.1155/2020/8861978",
+    "title": "Severe Metabolic Acidosis: A Case of Triple Hit with Ketogenic Diet, Vinegar, and Metformin in an Obese Patient",
+    "first_author": "Rana AM",
+    "year": 2020,
+    "journal": "Case Rep Nephrol",
+    "type": "case report",
+    "read": "full_text",
+    "finding_quote": "all these factors worked in concert to promote unrestricted ketogenesis which led to life-threatening anion gap acidosis",
+    "funding_or_coi": null
    }
   ]
  },
@@ -1759,8 +1771,6 @@
   }
  ],
  "unsure": [
-  "Scite check pending: its daily limit was used up. All cited DOIs matched in OpenAlex except Mohammadpourhodki 2018 (10.4172/0032-745x.1000316), which came from Consensus and isn't in OpenAlex under that DOI. None were flagged as retracted, except the 2024 Lebanese trial, which we name but never cite as evidence.",
-  "Retracted trial: Abou-Khalil 2024 (doi 10.1136/bmjnph-2023-000823, PMID 38966098), retracted 23 September 2025. Castagna 2025 still pools it and rated it low risk of bias. It isn't pooled in the umbrella review (Shahmohammadi 2026), Arjmandfard 2025, Hadi 2021, Tehrani 2025 or Sohouli 2022.",
   "Body Weight could be argued up. The umbrella review rates the certainty as high, but it pools two trials of other vinegars and many unblinded trials, and half of the 10 trials in Castagna had a high risk of bias.",
   "Kondo 2009: we couldn't open the full paper (this session's network settings block the journal site), so it counts only for weight and triglycerides, which its abstract reports. It isn't counted for blood sugar, LDL or insulin. The abstract also says only 'vinegar'. The reviews class it as apple cider vinegar. The same goes for Johnston 2005 and Johnston 2013.",
   "Hadi 2021 contradicts itself: its abstract says fasting blood sugar rose in healthy people, but its results section gives 3.53 mg/dL lower (0.37 to 6.70 lower). We used the results section. The non-diabetic LDL interval there also looks like a printing error, so we didn't use it.",
@@ -1771,8 +1781,7 @@
   "ConsumerLab's product tests reportedly found very different acetic acid levels in gummies and pills. We only saw that in web search results, so it isn't stated on the page.",
   "Blood Glucose is graded C because 5 of the 7 pooled diabetes trials had a high risk of bias and 4 weren't blinded. The authors rate the certainty as moderate. Going by that rating alone, the row would be a B.",
   "The trial Castagna 2025 lists as Roshan 2021 looks like Mahdavi-Roshan 2021, which is in its reference list and tested oxymel syrup, not apple cider vinegar. Castagna reports a clear weight loss, but the paper's abstract gives p = 0.053. If it were counted anyway, Body Weight would be 12 trials and still a C.",
-  "Hadi 2021 lists the placebo in Panetta 2013 as a diluted balsamic vinegar drink. If so, both groups got some vinegar, and its null results for LDL and triglycerides are weaker evidence.",
-  "Triglycerides aren't in the cut-off table. The row is 'mixed' because the trials split 4 to 3."
+  "The earlier pancreatitis case is known only from one sentence in Alvarez 2024. It is probably Varvarelis 2007 (PMID 17979912), which PubMed indexes as a case report under acetic acid and pancreatitis, but we couldn't open it, so the kind of vinegar and other causes are unknown to us."
  ],
  "search_log": [
   {

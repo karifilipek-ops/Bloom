@@ -1,7 +1,7 @@
 {
  "slug": "shilajit",
  "name": "Shilajit",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "A tar-like resin from mountain rock, sold for testosterone and energy. It may raise testosterone a little, but that rests on three trials of companies' own products, and two haven't been peer reviewed. It can also carry lead, so only buy a batch with an outside lab report.",
@@ -61,7 +61,7 @@
    ],
    "dose": "500 mg a day, split into two doses",
    "duration": "90 days",
-   "plain_english": "Shilajit may raise testosterone a little, but the proof is weak. There are only three trials, and two of them haven't been peer reviewed. All three tested a company's own product, and the maker paid for at least one. If you think yours is low, get a blood test first.",
+   "plain_english": "Shilajit may raise testosterone a little, but the proof is weak. There are only three trials, and two of them haven't been peer reviewed. All three tested a company's own product: the maker paid for one, and the brand's own staff are authors on the other two. If you think yours is low, get a blood test first.",
    "sources": [
     {
      "pmid": "26395129",
@@ -85,7 +85,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "total testosterone (+15.6% vs −3.8%; p=0.038, d=0.43)",
-     "funding_or_coi": "Tests one company's own branded resin, and lead author Divya Yadav also ran that brand's earlier pilot. Preprint, not peer reviewed. We couldn't open the full paper to see who paid."
+     "funding_or_coi": "Tests one company's own branded resin. The first and last authors are listed as staff of that company, Amaara Botanicals, in its earlier pilot study. Preprint, not peer reviewed. We couldn't open the full paper to see who paid."
     },
     {
      "pmid": null,
@@ -97,7 +97,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "significant increases in total testosterone (+46.1% vs. +10.0%; d=0.44, p=0.030)",
-     "funding_or_coi": "Tests one company's own branded resin, and lead author Divya Yadav also ran that brand's earlier pilot. Preprint, not peer reviewed. We couldn't open the full paper to see who paid."
+     "funding_or_coi": "Tests one company's own branded resin. The first and last authors are listed as staff of that company, Amaara Botanicals, in its earlier pilot study. Preprint, not peer reviewed. We couldn't open the full paper to see who paid."
     }
    ],
    "counter_evidence": "A 28-day pilot of the same resin, with no placebo group, saw no rise (394 to 383 ng/dL). A 2024 review of testosterone boosters found that most fail and called shilajit only \"possibly effective\", based on one trial.",
@@ -112,7 +112,7 @@
      "type": "other",
      "read": "full_text",
      "finding_quote": "LDH and total testosterone levels did not show statistically significant changes over the study period.",
-     "funding_or_coi": "Tests the TruBlk brand's own resin. No placebo group."
+     "funding_or_coi": "Tests the TruBlk brand's own resin, and four of the six authors work for the company that makes it. No placebo group."
     },
     {
      "pmid": "37697053",
@@ -194,7 +194,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "1RM leg press (+26.0% vs +18.4%; p=0.0003, d=0.74)",
-     "funding_or_coi": "Tests one company's own branded resin, and lead author Divya Yadav also ran that brand's earlier pilot. Preprint, not peer reviewed. We couldn't open the full paper to see who paid."
+     "funding_or_coi": "Tests one company's own branded resin. The first and last authors are listed as staff of that company, Amaara Botanicals, in its earlier pilot study. Preprint, not peer reviewed. We couldn't open the full paper to see who paid."
     }
    ],
    "counter_evidence": "The 2019 trial in 63 men is the counter-evidence: no gain in maximum strength at either dose.",
@@ -226,7 +226,7 @@
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Both trials look good, but they come from the same research group, test the same brand and haven't been peer reviewed. Neither picked people because they were tired.",
+   "grade_reason": "Both trials look good, but they test one brand, have that brand's own staff as authors and haven't been peer reviewed. Neither picked people because they were tired.",
    "safety_label": null,
    "effect_number": "Fatigue Severity Scale: -51.8% with resin vs -27.4% with placebo over 90 days (d -1.13). Effort during exercise also fell more (p = 0.002, size not given in the abstract).",
    "real_life": "In men with erection problems, tiredness scores fell by about half with resin and by about a quarter with placebo.",
@@ -254,7 +254,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "FSS scores decreasing by 51.8% vs. 27.4% from baseline, a large between-group effect at Day 90 (d=−1.13, p<0.0001)",
-     "funding_or_coi": "Tests one company's own branded resin, and lead author Divya Yadav also ran that brand's earlier pilot. Preprint, not peer reviewed. We couldn't open the full paper to see who paid."
+     "funding_or_coi": "Tests one company's own branded resin. The first and last authors are listed as staff of that company, Amaara Botanicals, in its earlier pilot study. Preprint, not peer reviewed. We couldn't open the full paper to see who paid."
     },
     {
      "pmid": null,
@@ -266,7 +266,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "All primary outcomes showed significantly steeper improvement in the active group",
-     "funding_or_coi": "Tests one company's own branded resin, and lead author Divya Yadav also ran that brand's earlier pilot. Preprint, not peer reviewed. We couldn't open the full paper to see who paid."
+     "funding_or_coi": "Tests one company's own branded resin. The first and last authors are listed as staff of that company, Amaara Botanicals, in its earlier pilot study. Preprint, not peer reviewed. We couldn't open the full paper to see who paid."
     }
    ],
    "counter_evidence": "none found after searching: shilajit AND fatigue; shilajit randomized trials in PubMed, OpenAlex and Consensus",
@@ -317,7 +317,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "In an exploratory semen-analysis subset (n=57), sperm concentration increased with TruBlk™ relative to placebo (δ=0.53, p<0.001)",
-     "funding_or_coi": "Tests one company's own branded resin, and lead author Divya Yadav also ran that brand's earlier pilot. Preprint, not peer reviewed. We couldn't open the full paper to see who paid."
+     "funding_or_coi": "Tests one company's own branded resin. The first and last authors are listed as staff of that company, Amaara Botanicals, in its earlier pilot study. Preprint, not peer reviewed. We couldn't open the full paper to see who paid."
     },
     {
      "pmid": "20078516",
@@ -447,7 +447,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "IIEF total score improved significantly more in the TruBlk™ group (+32.1% vs. +13.6%; d=0.67, p=0.005)",
-     "funding_or_coi": "Tests one company's own branded resin, and lead author Divya Yadav also ran that brand's earlier pilot. Preprint, not peer reviewed. We couldn't open the full paper to see who paid."
+     "funding_or_coi": "Tests one company's own branded resin. The first and last authors are listed as staff of that company, Amaara Botanicals, in its earlier pilot study. Preprint, not peer reviewed. We couldn't open the full paper to see who paid."
     }
    ],
    "counter_evidence": "none found after searching: shilajit AND (erectile OR sexual function)",
@@ -507,7 +507,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "sexual desire showed a smaller, non-significant improvement (d=0.44, p=0.109)",
-     "funding_or_coi": "Tests one company's own branded resin, and lead author Divya Yadav also ran that brand's earlier pilot. Preprint, not peer reviewed. We couldn't open the full paper to see who paid."
+     "funding_or_coi": "Tests one company's own branded resin. The first and last authors are listed as staff of that company, Amaara Botanicals, in its earlier pilot study. Preprint, not peer reviewed. We couldn't open the full paper to see who paid."
     },
     {
      "pmid": null,
@@ -588,7 +588,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "a modest improvement in VO₂max (+3.8% vs +2.9%; p=0.032, d=0.41)",
-     "funding_or_coi": "Tests one company's own branded resin, and lead author Divya Yadav also ran that brand's earlier pilot. Preprint, not peer reviewed. We couldn't open the full paper to see who paid."
+     "funding_or_coi": "Tests one company's own branded resin. The first and last authors are listed as staff of that company, Amaara Botanicals, in its earlier pilot study. Preprint, not peer reviewed. We couldn't open the full paper to see who paid."
     },
     {
      "pmid": null,
@@ -627,7 +627,7 @@
    "effect": "small",
    "direction": "worsens",
    "studies": 0,
-   "studies_basis": "The count is 0 because this rests on lab tests of products, not trials in people.",
+   "studies_basis": "The count is 0 because this rests on lab tests of products, not trials in people. ConsumerLab's 2024 test is a web page, not a research paper, so we name it but don't list it as a source.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
@@ -644,14 +644,14 @@
     },
     {
      "group": "Sold with no lab report",
-     "finding": "You're guessing, because tests go both ways. Samples from India and Pakistan had lead, arsenic and other metals above allowed limits, while 12 samples from a range of places were below safety limits. The US-made one from 2005 had lead just over the limit, even though its maker claimed good manufacturing or metal testing. Today's products may differ."
+     "finding": "You're guessing, because tests go both ways. Samples from India and Pakistan had lead, arsenic and other metals above allowed limits, while 12 samples from a range of places were below safety limits. The US-made one from 2005 had lead just over the limit, even though its maker claimed good manufacturing or metal testing. In 2024, the testing company ConsumerLab checked eight popular products. Metals were low if you took one dose a day, but some would go over strict lead limits if you took more than one."
     },
     {
      "group": "Batch tested",
      "finding": "This is the one to buy. The resin in a 2026 pilot study was tested for heavy metals and came in within safety limits, though the paper doesn't give the numbers."
     }
    ],
-   "dose": "Depends on the product, not the dose",
+   "dose": "Depends on the product and how much you take",
    "duration": "Builds up with daily use",
    "plain_english": "Shilajit seeps out of rock, so it can carry lead and other metals with it. A batch with a recent outside lab report can be low, and that's the kind to buy. Look for your jar's batch number and an actual number for lead, arsenic, cadmium and mercury, not just \"pass\".",
    "sources": [
@@ -764,7 +764,7 @@
      "type": "other",
      "read": "full_text",
      "finding_quote": "tested for heavy metals, microbial load, pesticides, aflatoxins, and polycyclic aromatic hydrocarbons (PAHs) within accepted safety limits",
-     "funding_or_coi": "Tests the TruBlk brand's own resin. No placebo group."
+     "funding_or_coi": "Tests the TruBlk brand's own resin, and four of the six authors work for the company that makes it. No placebo group."
     },
     {
      "pmid": "38393486",
@@ -808,7 +808,7 @@
     "type": "other",
     "read": "full_text",
     "finding_quote": "dissolved in approximately 200 mL of warm water and taken with meals",
-    "funding_or_coi": "Tests the TruBlk brand's own resin. No placebo group."
+    "funding_or_coi": "Tests the TruBlk brand's own resin, and four of the six authors work for the company that makes it. No placebo group."
    },
    {
     "pmid": "22557121",
@@ -869,7 +869,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Participants received 250 mg twice daily of standardised TruBlk™ Shilajit resin (≥60% fulvic acid; ≥10% shilarathenes™) or matched placebo for 90 days",
-     "funding_or_coi": "Tests one company's own branded resin, and lead author Divya Yadav also ran that brand's earlier pilot. Preprint, not peer reviewed. We couldn't open the full paper to see who paid."
+     "funding_or_coi": "Tests one company's own branded resin. The first and last authors are listed as staff of that company, Amaara Botanicals, in its earlier pilot study. Preprint, not peer reviewed. We couldn't open the full paper to see who paid."
     }
    ]
   },
@@ -1100,7 +1100,7 @@
     "type": "other",
     "read": "full_text",
     "finding_quote": "Seven participants (28%) reported mild, self-limiting adverse events",
-    "funding_or_coi": "Tests the TruBlk brand's own resin. No placebo group."
+    "funding_or_coi": "Tests the TruBlk brand's own resin, and four of the six authors work for the company that makes it. No placebo group."
    }
   ]
  },
@@ -1191,7 +1191,7 @@
      "type": "other",
      "read": "full_text",
      "finding_quote": "LDH and total testosterone levels did not show statistically significant changes over the study period.",
-     "funding_or_coi": "Tests the TruBlk brand's own resin. No placebo group."
+     "funding_or_coi": "Tests the TruBlk brand's own resin, and four of the six authors work for the company that makes it. No placebo group."
     }
    ]
   },
@@ -1221,8 +1221,7 @@
   }
  ],
  "unsure": [
-  "Scite check pending: its limit was used up. DOIs were checked in OpenAlex: all 26 we looked up matched and none were flagged as retracted. Martinez 2025 (PMID 40573153) and Sharma 2003 (PMID 22557121) weren't matched there by PMID, but PubMed lists both.",
-  "The two TruBlk trials are preprints from 2026 and were read as abstracts only (medrxiv.org was blocked). Who paid, the ng/dL values, how the sperm subset was picked and whether authors work for the brand still need checking.",
+  "The two TruBlk trials are preprints from 2026 and were read as abstracts only (medrxiv.org was blocked). Who paid, the ng/dL values, whether the groups started equal and how the sperm subset was picked still need checking. The authors' jobs come from the brand's January 2026 pilot (PMID 41613504), which lists Divya Yadav and Karan M Shah as staff of Amaara Botanicals. We haven't seen the preprints' own disclosures.",
   "Testosterone could be argued as D (too little research), since two of three trials are unreviewed and the third has unequal groups. We kept C because all three point the same way.",
   "Pandit 2016: the groups differed at the start (484 vs 582 ng/dL) and placebo fell to 445 with no explanation, so the 138 ng/dL gap at 90 days overstates the effect. It still counts as beating placebo because the paper tested that gap directly. We found no analysis that adjusts for the unequal start.",
   "Not shown to visitors: Patil 2023 prints 0.017 ± 0.0015% lead (170 ppm) for a purified shilajit powder, or about 170 mcg a day at the trial's 1,000 mg. It's a single table cell the authors never comment on, about 17 times the 10 ppm limit and 16 times Saper's shilajit. It could be a reporting error. Ask the authors. Because we doubt that table, its iron, magnesium and zinc figures aren't shown either.",
@@ -1232,7 +1231,7 @@
   "Bone Density: we only read the abstract, which gives no size and no funder. We couldn't confirm whether the extract was PrimaVie.",
   "Niranjan 2016 (40 people with type 2 diabetes, 12 weeks) reported better vessel function and lower LDL. It has no DOI or PMID and its site was blocked, so it isn't cited. Patil 2023 found no change in artery stiffness in 60 older adults with high blood pressure. We left cholesterol and blood vessel rows out.",
   "Sharma 2003 reports lower LDL and triglycerides at 2 g a day, but only compares before and after, in 30 students, and doesn't say people were randomized.",
-  "A search summary says ConsumerLab tested eight products in 2024 and found metals below levels of concern, and that Health Canada named shilajit in a 2005 metals warning. We couldn't open either, so neither is cited. Check before launch.",
+  "Health Canada reportedly named shilajit capsules in a 2005 metals warning. We only saw that in a search summary (site blocked), so it isn't cited.",
   "The World Anti-Doping Agency list was not opened (site blocked). Check before launch.",
   "Iron overload: we found no human case or trial. The advice rests on iron being found in tested samples and on who the women's trial excluded."
  ],
@@ -1276,6 +1275,16 @@
    "tool": "WebSearch",
    "query": "shilajit FDA or Health Canada warnings; independent metal tests; WADA status",
    "results": "Mostly sellers' blogs; no official page could be opened"
+  },
+  {
+   "tool": "OpenAlex get_work and PubMed",
+   "query": "author lists of both TruBlk preprints and of the pilot (PMID 41613504)",
+   "results": "Yadav is first and Shah last on both preprints, and both are on the pilot, where PubMed lists them as staff of Amaara Botanicals, the resin's maker"
+  },
+  {
+   "tool": "WebFetch",
+   "query": "consumerlab.com shilajit review page and 26 September 2024 news release",
+   "results": "Eight products: metals low at one dose a day, some over strict lead limits if taken more than once a day. Product results are for members only"
   }
  ]
 }

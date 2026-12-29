@@ -1,0 +1,398 @@
+{
+ "slug": "calcium",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "18851852",
+   "who": "Kumar 2009, 524 pregnant women, 2 g calcium vs placebo. Retracted Nov 2024",
+   "in": "Cited by Kongwattanakul 2024 (Preterm Birth main number); also by Woo Kinshella 2022, Zhu 2024 and Wright 2024 (Preeclampsia). Citation seen in OpenAlex; inclusion in the pools not confirmed",
+   "effect_on_us": "Preterm Birth: could push RR 0.80 (upper limit 0.99) to unclear. Grade C holds; wording needs c1 and c2. Preeclampsia: rests on Cluver 2025, which dropped 9 trials over trust, so D holds."
+  },
+  {
+   "pmid": "26808666",
+   "who": "Shehata 2016, calcium for PMS. Retracted",
+   "in": "Not counted by us, and not in Robinson 2025",
+   "effect_on_us": "None."
+  },
+  {
+   "pmid": "26467311",
+   "who": "Samimi 2016, calcium plus vitamin D in pregnancy. Expression of concern",
+   "in": "none of ours",
+   "effect_on_us": "None. Combined pill, small."
+  },
+  {
+   "pmid": "24962666",
+   "who": "Asemi 2014, calcium plus vitamin D in gestational diabetes. Expression of concern",
+   "in": "none of ours",
+   "effect_on_us": "None. Not an outcome on our page."
+  },
+  {
+   "pmid": "26119844",
+   "who": "Foroozanfard 2015, calcium and vitamin D in PCOS. Expression of concern",
+   "in": "Not seen in Cormick 2024's references (first 50 of 159 checked)",
+   "effect_on_us": "None likely. Body Weight already says next to nothing."
+  },
+  {
+   "pmid": "35990835",
+   "who": "Chen 2022, calcium plus vitamin D in pregnancy, 60 women. Retracted",
+   "in": "none of ours",
+   "effect_on_us": "None. Combined pill."
+  },
+  {
+   "pmid": "15664003",
+   "who": "Sato and colleagues, several bone trials with vitamin D, K or drugs. Retracted",
+   "in": "none of ours",
+   "effect_on_us": "None. Not calcium by itself."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "42161415",
+   "doi": "10.1136/bmj-2025-088050",
+   "how": "full_text",
+   "for": "Fractures, Falls",
+   "confirms": true,
+   "note": "All numbers match (fractures 0.91, 0.81 to 1.01, 11 trials, 9,067 people; falls 0.91, 2 trials). Moderate certainty."
+  },
+  {
+   "pmid": "26420598",
+   "doi": "10.1136/bmj.h4183",
+   "how": "full_text",
+   "for": "Bone Density",
+   "confirms": true,
+   "note": "Gains, trial counts and the food comparison match. No clear difference between calcium alone and calcium with vitamin D."
+  },
+  {
+   "pmid": "20671013",
+   "doi": "10.1136/bmj.c3691",
+   "how": "full_text",
+   "for": "Heart Disease",
+   "confirms": true,
+   "note": "RR 1.27 (1.01 to 1.59), 11 trials, 11,921 people, 14 extra heart attacks per 1,000 over 5 years. No trial had the heart as its main outcome."
+  },
+  {
+   "pmid": "33530332",
+   "doi": "10.3390/nu13020368",
+   "how": "full_text",
+   "for": "Heart Disease",
+   "confirms": true,
+   "note": "15% more, about 9 extra per 1,000; not clear for coronary disease without the WHI re-analysis; no funding. All match."
+  },
+  {
+   "pmid": "38684926",
+   "doi": "10.1093/nutrit/nuae043",
+   "how": "full_text",
+   "for": "PMS Symptoms",
+   "confirms": true,
+   "note": "Doesn't include the retracted Shehata 2016. Does include a calcium trial we missed (see c3)."
+  },
+  {
+   "pmid": "28217679",
+   "doi": "10.5468/ogs.2017.60.1.100",
+   "how": "full_text",
+   "for": "PMS Symptoms",
+   "confirms": true,
+   "note": "The mismatched scores we describe are in the paper (10.59 vs 8.41, P=0.741; 7.66 vs 7.44, P=0.012). 'Split' is fair."
+  },
+  {
+   "pmid": "24937025",
+   "doi": "10.1097/GME.0000000000000270",
+   "how": "full_text",
+   "for": "High Blood Calcium",
+   "confirms": true,
+   "note": "8.8% had a high reading; the group on calcium with placebo vitamin D had 1 of 19. Matches."
+  },
+  {
+   "pmid": "35014026",
+   "doi": "10.1002/14651858.CD010037.pub4",
+   "how": "abstract",
+   "for": "Blood Pressure",
+   "confirms": true,
+   "note": "Matches."
+  },
+  {
+   "pmid": "38721870",
+   "doi": "10.1002/14651858.CD012268.pub2",
+   "how": "abstract",
+   "for": "Body Weight",
+   "confirms": true,
+   "note": "Matches. No retracted paper in its reference list in OpenAlex."
+  },
+  {
+   "pmid": "41330480",
+   "doi": "10.1002/14651858.CD001059.pub6",
+   "how": "abstract",
+   "for": "Preeclampsia, Preterm Birth",
+   "confirms": false,
+   "note": "Preeclampsia matches. The preterm row wrongly says it looked only at large trials (c1)."
+  },
+  {
+   "pmid": "39560075",
+   "doi": "10.1002/14651858.CD007079.pub4",
+   "how": "abstract",
+   "for": "Preterm Birth",
+   "confirms": true,
+   "note": "RR 0.80, 11 trials, 15,379 women match. OpenAlex shows retracted Kumar 2009 in its references."
+  },
+  {
+   "pmid": "29677308",
+   "doi": "10.1001/jama.2017.21640",
+   "how": "abstract",
+   "for": "Kidney Stones",
+   "confirms": true,
+   "note": "3 trials of calcium alone, 1,259 people, no extra stones; matches."
+  },
+  {
+   "pmid": "37181938",
+   "doi": "10.1016/j.cdnut.2023.100046",
+   "how": "abstract",
+   "for": "Heart Disease",
+   "confirms": true,
+   "note": "Heart attack 1.15 (0.88 to 1.51) matches."
+  },
+  {
+   "pmid": "31625814",
+   "doi": "10.1080/07315724.2019.1649219",
+   "how": "abstract",
+   "for": "Heart Disease",
+   "confirms": true,
+   "note": "Heart attack, calcium alone, 1.21 (1.08 to 1.35) matches."
+  },
+  {
+   "pmid": "23601861",
+   "doi": "10.1017/S0007114513001050",
+   "how": "abstract",
+   "for": "Cancer Risk",
+   "confirms": true,
+   "note": "10 trials, 10,496 people, 0.95 (0.76 to 1.18) match."
+  },
+  {
+   "pmid": "27182169",
+   "doi": "10.3748/wjg.v22.i18.4594",
+   "how": "abstract",
+   "for": "Cancer Risk (polyps)",
+   "confirms": true,
+   "note": "0.87 (0.77 to 0.98), 4 trials, 1 in 20 match."
+  },
+  {
+   "pmid": "9731851",
+   "doi": "10.1016/s0002-9378(98)70377-1",
+   "how": "abstract",
+   "for": "PMS Symptoms",
+   "confirms": true,
+   "note": "48% vs 30%, 466 women match."
+  },
+  {
+   "pmid": "16636212",
+   "doi": "10.1001/archinte.166.8.869",
+   "how": "abstract",
+   "for": "Fractures",
+   "confirms": true,
+   "note": "10.2% vs 15.4% in the 56.8% who kept taking it; matches."
+  },
+  {
+   "pmid": "19001206",
+   "doi": "10.1001/archinte.168.20.2276",
+   "how": "abstract",
+   "for": "Muscle Cramps",
+   "confirms": true,
+   "note": "323 men, cramps unaffected; matches."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/preterm-birth/counter_evidence",
+   "now": "Cluver 2025 (Cochrane) looked only at large trials and found little to no difference in births before 37 weeks.",
+   "should_be": "Cluver 2025 (Cochrane) first dropped trials it couldn't trust. What was left, 6 trials with 15,074 women, showed no clear drop in births before 37 weeks (RR 0.83, 0.65 to 1.05). The large trials on their own showed little to no difference. The 2024 review also lists a trial of 524 women that reported far fewer early births and was retracted in November 2024, as that review came out. We couldn't confirm it was counted in the 11.",
+   "why": "The page says Cluver 'looked only at large trials'. It didn't: its main pool, with the untrustworthy trials removed, was already unclear. That, plus the retracted Kumar 2009 trial cited by the review our 0.80 comes from (upper limit 0.99), means the gain is shakier than the page tells a pregnant reader. If the full Cochrane text is opened, replace the last sentence with what it shows.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "41330480",
+     "doi": "10.1002/14651858.CD001059.pub6",
+     "quote": "The evidence is very uncertain about the effect of calcium on preterm delivery before 37 weeks (RR 0.83, 95% CI 0.65 to 1.05; 6 RCTs, 15,074 women; very low-certainty evidence)."
+    },
+    {
+     "pmid": "39560075",
+     "doi": "10.1002/14651858.CD007079.pub4",
+     "quote": "average risk ratio (RR) 0.80, 95% confidence interval (CI) 0.65 to 0.99; 11 trials, 15,379 women; moderate-certainty evidence"
+    },
+    {
+     "pmid": "18851852",
+     "doi": "10.1016/j.ijgo.2008.08.027",
+     "quote": "OR, 0.51; 95% CI, 0.28-0.93"
+    },
+    {
+     "pmid": "39558631",
+     "doi": "10.1002/ijgo.16012",
+     "quote": "(Not a quote from the notice.) Retraction notice for PMID 18851852; Retraction Watch reasons include 'Unreliable Data' and 'Duplication of Data'"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/preterm-birth/plain_english",
+   "now": "Calcium might slightly lower the chance of an early birth, but the reviews don't agree. The gain shows up when small trials are included and fades in the big ones. It's a question for whoever is looking after your pregnancy.",
+   "should_be": "Calcium might slightly lower the chance of an early birth, but the reviews don't agree. The gain only just shows up when every trial is counted. It isn't clear once the trials reviewers couldn't trust are left out, and it nearly disappears in the big ones. It's a question for whoever is looking after your pregnancy.",
+   "why": "Follows c1. 'The gain shows up when small trials are included' is not what the 2025 review found once it removed trials it couldn't trust.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "41330480",
+     "doi": "10.1002/14651858.CD001059.pub6",
+     "quote": "high-certainty evidence from sensitivity analyses with only large trials (> 95% of participants in the main analyses), showed little to no difference in both pre-eclampsia and preterm delivery before 37 weeks"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/pms-symptoms/studies, studies_basis, counted_trials, grade_reason, plain_english",
+   "now": "studies 5. Counted by hand: 5 trials of calcium by itself against placebo. Shobeiri 2017 counts as split, because the scores it printed don't match its own statistics, so we can't tell how much calcium helped. | Three of five trials clearly beat placebo. A fourth has numbers that don't add up, and the fifth found little. Most were small, and the biggest is from 1998. | Three trials found it eased symptoms like pain, bloating and low mood more than placebo did.",
+   "should_be": "studies 7. Add Samieipour 2016 (210 students, calcium vs vitamin B1 vs placebo) and Samieipour 2016 (264 students, four groups) to counted_trials as 'benefit'. grade_reason: 'Five of seven trials beat placebo, but two of those came from the same team in the same year and may overlap. One more has numbers that don't add up, and one found little. Most were small, and the biggest is from 1998.' plain_english: change 'Three trials' to 'Most trials'. Grade stays C.",
+   "why": "Our hand count says 5 trials of calcium by itself against placebo. Two more exist and neither is indexed in PubMed; Robinson 2025, one of our own sources, includes the 264-student one. Both favour calcium, so our count leans slightly against it. Quality stays serious_concerns, so the letter doesn't move. If the second reader judges them to be one study reported twice, use 6 and 'Four of six'.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.22038/ijp.2016.7345",
+     "quote": "group 1 received one pill containing 100 milligrams vitamin B1, group 2 received Calcium pills and group 3 received placebo"
+    },
+    {
+     "pmid": null,
+     "doi": "10.22038/ijp.2016.7345",
+     "quote": "both vitamin B1 and Calcium reduce physical symptoms of premenstrual syndrome, but in terms of reducing psychological symptoms Calcium was more effective"
+    },
+    {
+     "pmid": null,
+     "doi": "no DOI; https://eprints.medilam.ac.ir/id/eprint/1352/ (OpenAlex W2788513736)",
+     "quote": "comparison of the severity of PMS symptoms between intervention groups and the placebo groupafter intervention revealed that,there was a significant difference in this respect (P < 0. 001)"
+    },
+    {
+     "pmid": "38684926",
+     "doi": "10.1093/nutrit/nuae043",
+     "quote": "n = 264 female students with PMS residing in the Ilam University dormitories were randomly allocated to 4 treatments"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Bone Density: the gain sits right at our 1% line, so an expert could call it too",
+   "verdict": "accept",
+   "note": "A judgement call. The full Tai 2015 paper supports how the page puts it."
+  },
+  {
+   "line": "Preeclampsia: the 2025 Cochrane review reversed the 2018 one by dropping trials ",
+   "verdict": "accept",
+   "note": "The abstract says baseline intake didn't change the findings. The page already says this is still argued over and points to a doctor."
+  },
+  {
+   "line": "Heart Disease: reviews disagree on nearly the same trials. We couldn't check the",
+   "verdict": "accept",
+   "note": "The reviews really do disagree, and the page says so. Funding for those four stays unknown and isn't claimed."
+  },
+  {
+   "line": "Blood Pressure: the 18 trials include food with added calcium, and the abstract ",
+   "verdict": "accept",
+   "note": "D holds either way: the drop is about 1.4 points."
+  },
+  {
+   "line": "Bone Density: the percentages pool all 51 supplement trials, 38 of which used ca",
+   "verdict": "settled",
+   "note": "Full Tai 2015 paper: no clear difference between calcium alone and calcium with vitamin D."
+  },
+  {
+   "line": "LDL Cholesterol: a 2017 review of 22 trials found about 5 mg/dL lower LDL, but i",
+   "verdict": "accept",
+   "note": "Row was left out, so nothing on the page depends on it."
+  },
+  {
+   "line": "PMS Symptoms: a sixth trial, Shehata 2016, was retracted and is not counted. Gha",
+   "verdict": "settled",
+   "note": "Shehata isn't counted, and Robinson 2025 doesn't include it either. Two missed trials found instead, see c3."
+  },
+  {
+   "line": "Cochrane reviews and several others were read as abstracts, because the full tex",
+   "verdict": "matters",
+   "note": "Only for Kongwattanakul 2024 (PMC11574946): the full text would show whether retracted Kumar 2009 is in the 11 trials and what happens to 0.80 without it. Abstracts are enough for the rest."
+  },
+  {
+   "line": "Scite check pending: the call limit was used up. All 87 papers were found in Ope",
+   "verdict": "settled",
+   "note": "Every source was compared with the Retraction Watch database on 2026-12-29."
+  },
+  {
+   "line": "Muscle Cramps: we read the 2008 trial in men as a summary only. It says \"cramps\"",
+   "verdict": "accept",
+   "note": "The abstract confirms cramps weren't affected. D holds."
+  },
+  {
+   "line": "PMS Symptoms: Shobeiri 2017 prints starting scores of 10.59 and 8.41 as evenly m",
+   "verdict": "settled",
+   "note": "Read in full: the printed numbers are as we describe, and 'split' is right."
+  },
+  {
+   "line": "Cancer Risk and Preterm Birth: the summaries we could open don't give the counts",
+   "verdict": "accept",
+   "note": "No figure is claimed on the page."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11574946/",
+   "would_settle": "Whether retracted Kumar 2009 is among the 11 preterm trials in Kongwattanakul 2024, and its weight",
+   "matters": true
+  },
+  {
+   "url": "https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD007079.pub4/full",
+   "would_settle": "Same",
+   "matters": true
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12672055/",
+   "would_settle": "Which 9 trials Cluver 2025 dropped over trust, and its low-calcium-diet results",
+   "matters": false
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "partly",
+   "why": "Confirmed: Cluver 2025 did not look 'only at large trials'. Its main pool, RR 0.83 (0.65 to 1.05), was already unclear. Reworded, because only 9 of the 20 dropped trials went over trust; the other 11 no longer met the entry rules. Kumar 2009 is in the 2024 review's reference list in OpenAlex and its retraction notice is real, but the full text gave nothing, so the page says we couldn't confirm it is one of the 11. Added the review's 2015 version: all 13 trials gave 0.86 (0.70 to 1.05), and the same 0.80 (11 trials, 15,379 women) came only after 2 were removed. Effect mixed with low consistency is still a C.",
+   "evidence_pmids": [
+    "41330480",
+    "39560075",
+    "25922862",
+    "18851852",
+    "39558631"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "partly",
+   "why": "The old sentence was wrong, but so was the new one: the gain does not show up 'when every trial is counted'. With all 13 trials in the 2015 version it was unclear, and the 0.80 rests on 11. Rewrote plain_english, and real_life too, which had the same mistake ('Pool every trial'). Added the 0.83 to effect_number.",
+   "evidence_pmids": [
+    "41330480",
+    "25922862",
+    "39560075"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "partly",
+   "why": "Both Samieipour papers exist and favor calcium over placebo (264 students: calcium 61.2 to 29.9, placebo 61.5 to 53.9, in Abdi 2019). They come from the same team, year and dorms, with the same average age and spread (20.32 and 8.92; 20.3 and 8.9), so they count once: 6 trials, 4 wins, not 7 and 5. Zafari 2014 (calcium, placebo and three other groups) also turned up; left out because no result against placebo could be seen, and the page says so. Not counted: Adeli 2026 (PMID 42151944), which chose women by period pain, not PMS. Quality stays serious_concerns, so the grade stays C.",
+   "evidence_pmids": [
+    "30918875",
+    "33312465",
+    "38684926",
+    "42151944"
+   ]
+  }
+ ],
+ "second_reader_notes": [
+  "Preterm Birth sits close to a D. Preeclampsia is a D on the same 2025 review, and the only clear pooled number here (0.80, upper end 0.99) may include a retracted trial.",
+  "Scite's monthly limit was used up, and Cochrane, doi.org, jpp.mums.ac.ir and clinmedkaz.org can't be reached from this session. İlçioğlu 2025 (10.23950/jcmk/15827), a pooled review of 6 calcium trials for PMS, was seen as an abstract only: calcium beat control (p=0.002) with wide spread between trials."
+ ]
+}
