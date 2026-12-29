@@ -265,7 +265,10 @@ const CASES = {
   async "the dotted line is under the rank, not under their number"() {
     const t = await open(), p = t.page, line = (sel) => p.evaluate((q) => { const c = getComputedStyle(document.querySelector(q), "::after"); return c.content === "none" ? "" : c.borderBottomStyle; }, sel);
     await t.bench(315); eq(await line(".rk-pct"), "dotted", "under the share"); eq(await line(".rk-num"), "", "not under the weight");
-    await p.click("#rk-score"); eq(await p.evaluate(() => document.activeElement.id), "rk-score", "a tap still changes the weight"); await t.done("underline");
+    await p.click("#rk-score"); eq(await p.evaluate(() => document.activeElement.id), "rk-score", "a tap still changes the weight");
+    // a very strong result: YOU stands right under the share, and the line keeps clear of the word
+    await t.back(); await t.start("pull_ups"); await p.click("#sex [data-value=m]"); await p.fill("#value", "30"); await p.click("#rk-submit"); await t.results();
+    const gap = await p.evaluate(() => { const e = document.querySelector(".rk-pct"), line = e.getBoundingClientRect().bottom - parseFloat(getComputedStyle(e, "::after").bottom); return document.querySelector("#rk-chart svg").getBoundingClientRect().top + 17.2 - 10 - line; }); ok(gap >= 6, "the line is clear of YOU: " + gap); await t.done("underline");
   },
   async "Back, then Forward at once: the form that opens again works"() {
     const t = await open({ context: { reducedMotion: "no-preference" } }), p = t.page; await t.bench(); await p.waitForTimeout(700);
