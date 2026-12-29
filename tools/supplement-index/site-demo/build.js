@@ -15,7 +15,7 @@ const list = F.pilot.map((d, i) => {
   fs.writeFileSync(path.join(HERE, "data", d.id + ".json"), JSON.stringify({ ...d, line: F.desc[d.id], note: F.notes[d.id], rows: d.rows.map(row) }));
   return { id: d.id, name: d.name, ...tag(d.id, i), n: d.trials, q: [...d.forms.map((f) => f.f), ...(d.terms || [])], r: rows.map((r) => [r.id, r.grade, EFFECTS.indexOf(r.effect), r.studies, (r.studies_min ? 1 : 0) + (r.direction === "worsens" ? 2 : 0)]) };
 }).concat(F.upcoming.map((d, i) => ({ id: d.id, name: d.name, ...tag(d.id, i), q: d.terms, question: d.question })));
-const X = { claims, list, plot: ["caffeine", "ashwagandha", "bcaas", "creatine"], first: 5, yTop: 6, yStep: 1, xScale: 92, demo: F.plotDemo, context: F.context };
+const X = { claims, list, plot: ["caffeine", "ashwagandha", "bcaas", "creatine"], first: 5, xScale: 92, demo: Object.fromEntries(Object.entries(F.plotDemo).map(([k, t]) => [k, { ...t, high: t.backed / 6 }])), context: F.context };
 const open = `<script>
 /* the screen asked for, handed to the page the way a reload would */
 var SX_DATA = "/tools/supplement-index/site-demo/data/", scene = ${JSON.stringify(F.scenes)}.find(function (s) { return s.key === new URLSearchParams(location.search).get("frame"); });

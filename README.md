@@ -83,6 +83,8 @@ one screen per supplement (`#creatine`). Built from Tony's approved design 04 (D
 
 "Human studies" on the index is one PubMed count per supplement, never a sum of its outcomes. A "+" means that search found fewer studies than
 a single outcome's review pooled, so the larger number is shown as a minimum. "Supported outcomes" are benefits graded A or B; safety questions aren't counted.
+The graph shows 18 well-known supplements (`AROUND` in `build-site.js`). Height is the strength of a supplement's three best benefits (grade times effect
+size, without blood markers), so one big, well-proven benefit counts for more than many small ones.
 
 ## Where Do You Rank?
 

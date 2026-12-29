@@ -14,6 +14,15 @@ const SAME = { "depression-symptoms": "depression" };      // one outcome that t
 const rank = (r) => [r.type === "safety" ? 1 : 0, r.effect === "too_little_research" ? 1 : 0, "FABCD".indexOf(r.grade), -r.studies];
 const byRank = (a, b) => { const x = rank(a), y = rank(b); for (let i = 0; i < 4; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; };
 const short = (name) => name.replace(/\s*\(.*\)$/, "");
+// How high a supplement stands on the index's graph: its three best benefits, each one its grade times the size of its effect.
+// Three, so that one large, well proven benefit counts for more than a row of small ones. Blood and stool markers aren't benefits.
+// Changing a weight or the number three moves the others about, but creatine came first with all eight sets that were tried (Dec 2026).
+const GRADE = { A: 3, B: 2, C: 1 }, SIZE = { large: 3, moderate: 2, small: 1, mixed: 0.5 }, MARKER = /^(A blood (test|marker)|A stress hormone|Measured in stool)/;
+const strength = (rows) => rows.filter((r) => r.direction !== "worsens" && !MARKER.test(r.applies_to || "")).map((r) => (GRADE[r.grade] || 0) * (SIZE[r.effect] || 0)).sort((a, b) => b - a).slice(0, 3).reduce((a, b) => a + b, 0);
+const HIGH = 13.5;      // the top of the graph; the most any could get is 27
+// The graph shows some well-known supplements, the weak ones too, not all 62 (Tony, 2026-12-29): the four with names, and these.
+// Picked from the well-known ones so that no dot sits under another or under a name: look at the graph again after changing one.
+const AROUND = ["fish-oil", "zinc", "probiotics", "multivitamin", "protein-powder", "iron", "vitamin-d", "glutamine", "apple-cider-vinegar", "collagen", "calcium", "l-theanine", "lions-mane", "turkesterone"];
 // One entry per paper: the research names a paper once for every number taken from it.
 const src = (list, not) => {
   const seen = {}, out = [];
@@ -49,7 +58,7 @@ for (const slug of order) {
   const most = Math.max(...good.map((r) => r.studies)), floor = most > n;
   const forms = d.forms.map((f) => f.form.replace(/\s*\(.*?\)/g, ""));
   if (!words.tag || !(words.tone >= 0 && words.tone < 5)) throw new Error(slug + ": no tag or tone in site-copy.json");
-  list.push({ id: slug, name: short(d.name), t: words.tag, c: words.tone, n: floor ? most : n, ...(floor ? { f: 1 } : {}), q: [...new Set([d.name, ...words.aliases])], fq: [...new Set(forms)], sq: d.rows.filter((r) => r.type === "safety").map((r) => safety[r.claim] || (safety[r.claim] = Object.keys(safety).length + 1) && safety[r.claim]).map((n) => n - 1),
+  list.push({ id: slug, name: short(d.name), t: words.tag, c: words.tone, n: floor ? most : n, ...(floor ? { f: 1 } : {}), h: Math.round(strength(good) / HIGH * 1000) / 1000, q: [...new Set([d.name, ...words.aliases])], fq: [...new Set(forms)], sq: d.rows.filter((r) => r.type === "safety").map((r) => safety[r.claim] || (safety[r.claim] = Object.keys(safety).length + 1) && safety[r.claim]).map((n) => n - 1),
     r: good.map((r) => [r.id, r.grade, EFFECTS.indexOf(r.effect), r.studies, (r.studies_min ? 1 : 0) + (r.direction === "worsens" ? 2 : 0), ...(r.applies_to ? [r.applies_to] : [])]) });
   files[slug] = { id: slug, line: words.summary, note: words.dose_note, updated: d.updated,
     rows: rows.map((r) => {
@@ -65,11 +74,13 @@ for (const slug of order) {
     safety: part(slug, "safety", d.safety, ["upper_limit", "side_effects", "interactions", "talk_to_clinician_first"]),
     forms: d.forms.map((f, i) => ({ f: f.form, w: text.line(slug + "/forms/" + i, f.what_we_know), s: src(f.sources) })), myths: d.myths.map((m, i) => ({ c: m.claim, r: text.line(slug + "/myths/" + i, m.reality), s: src(m.sources) })) };
 }
+for (const id of AROUND) if (!list.some((d) => d.id === id)) throw new Error("the graph names " + id);
+if (Math.max(...list.map((d) => d.h)) > 1) throw new Error("a supplement stands above the top of the graph: raise HIGH");
 if (text.unused().length) throw new Error("site-text.json: nothing uses " + text.unused().join(", "));
 const month = new Date(counts.searched + "T00:00:00Z").toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
-const backed = Math.max(...list.map((d) => d.r.filter((r) => r[1] === "A" || r[1] === "B").length)), far = Math.max(...list.map((d) => d.n));
+const far = Math.max(...list.map((d) => d.n));
 const X = { claims, safety: Object.keys(safety), list, plot: ["caffeine", "ashwagandha", "bcaas", "creatine"], first: 5, searched: month,
-  yTop: Math.max(6, 2 * Math.ceil(backed / 2)), yStep: backed > 6 ? 2 : 1, xScale: Math.round(276 / Math.max(3, Math.ceil(Math.log10(far) * 10) / 10) * 100) / 100 };
+  around: AROUND, xScale: Math.round(276 / Math.max(3, Math.ceil(Math.log10(far) * 10) / 10) * 100) / 100 };
 
 const out = { "data/index.js": "// Built from tools/supplement-index/ by build-site.js: don't edit it here.\nwindow.SX_INDEX = " + JSON.stringify(X) + ";\n" };
 for (const s of order) out["data/" + s + ".json"] = JSON.stringify(files[s]) + "\n";
@@ -86,4 +97,4 @@ for (const [f, text] of Object.entries(out)) {
   if (!process.argv.includes("--check")) { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, text); }
 }
 if (process.argv.includes("--check")) { if (old.length) { console.error("Out of date, run node tools/supplement-index/build-site.js: " + old.join(", ")); process.exit(1); } console.log("up to date"); }
-else console.log(list.length + " supplements, " + Object.keys(claims).length + " outcomes, " + old.length + " files written; axes to " + X.yTop + " and " + far);
+else console.log(list.length + " supplements, " + Object.keys(claims).length + " outcomes, " + old.length + " files written; studies axis to " + far);
