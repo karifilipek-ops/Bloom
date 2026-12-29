@@ -506,7 +506,7 @@
    "claim": "Cognition",
    "type": "benefit",
    "applies_to": null,
-   "effect": "trivial",
+   "effect": "mixed",
    "direction": "improves",
    "studies": 6,
    "studies_basis": "Counted by hand: 6 trials of a full multivitamin (vitamins and minerals together). 2 found a benefit, 3 found none and 1 was split. COSMOS counts once, though it ran three thinking studies. A floor, because the abstract of the Grima 2012 review doesn't name its 10 trials. Pills with herbs, guarana or fish oil, and vitamin-only pills, are left out.",
@@ -546,9 +546,9 @@
    "participants": 12549,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "D",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "COSMOS found a real but very small gain. An earlier trial that tested men over 12 years found none, and no trial shows fewer cases of dementia.",
+   "grade_reason": "The two big trials disagree. COSMOS found a very small gain in overall thinking, and a trial that followed men for 12 years found none. No trial shows fewer cases of dementia.",
    "safety_label": null,
    "effect_number": "COSMOS, three sub-studies pooled: 0.07 standard deviations better overall thinking (95% CI 0.03 to 0.11). Physicians' Health Study II: -0.01 (-0.04 to 0.02). COSMOS-Mind: 110 new cases of mild cognitive impairment and 14 of dementia, no difference by group.",
    "real_life": "The COSMOS team says the gain equals about 2 years less mental aging over 2 to 3 years. That sounds bigger than it is: it's about a third of the smallest gain we'd call worth noticing.",
@@ -580,7 +580,7 @@
    ],
    "dose": "One standard tablet a day",
    "duration": "4 weeks to 12 years",
-   "plain_english": "This is the most talked-about reason to take one after 60. The COSMOS trial did find slightly better test scores, but the gain is too small to notice, and a longer trial in 5,947 older men found nothing. Nobody has shown it prevents dementia. The maker of Centrum supplied the COSMOS pills, and most people tested were white and had been to college.",
+   "plain_english": "This is the most talked-about reason to take one after 60, and the evidence is split. The COSMOS trial found slightly better test scores, too small to notice, and a longer trial in 5,947 older men found nothing. Nobody has shown it prevents dementia. The maker of Centrum supplied the COSMOS pills, and most people tested were white and had been to college.",
    "sources": [
     {
      "pmid": "38244989",
@@ -676,7 +676,7 @@
    "claim": "Memory",
    "type": "benefit",
    "applies_to": null,
-   "effect": "trivial",
+   "effect": "mixed",
    "direction": "improves",
    "studies": 4,
    "studies_basis": "Counted by hand: 4 trials of a full multivitamin with a memory result we could read. One found a benefit (COSMOS, its three sub-studies counted once) and three found none. It's a floor, because the older Grima 2012 review doesn't name in its abstract which of its 10 trials tested memory.",
@@ -706,9 +706,9 @@
    "participants": 12288,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "D",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "COSMOS saw a tiny gain in memory across three groups of older adults. The other three trials saw none, including one that followed men for 12 years.",
+   "grade_reason": "The trials disagree. COSMOS saw a tiny gain in memory across three groups of older adults. The other three trials saw none, including one that followed men for 12 years.",
    "safety_label": null,
    "effect_number": "COSMOS pooled: 0.06 standard deviations (95% CI 0.03 to 0.10). Physicians' Health Study II: -0.005 (-0.04 to 0.03). Older review of small trials: 0.32 (0.09 to 0.56) for recall right away, -0.14 (-0.43 to 0.14) for recall after a delay.",
    "real_life": "In one COSMOS memory test, people were asked to recall 10 words after 40 minutes and remembered about 3. By our math, a gain this size is about a tenth of one word.",
@@ -728,7 +728,7 @@
    ],
    "dose": "One standard tablet a day",
    "duration": "12 weeks to 12 years",
-   "plain_english": "A daily multivitamin gave older adults a slightly better memory score in the COSMOS trial. The gain is real but tiny, about a tenth of a word on a 10-word list. An older review of small trials found more for repeating a list straight back, but nothing after a delay. The two biggest trials don't back that up.",
+   "plain_english": "The evidence is split. In the COSMOS trial a daily multivitamin gave older adults a tiny memory gain, about a tenth of a word on a 10-word list. A 12-year trial in older men found nothing. An older review of small trials found a gain for repeating a list straight back, but nothing after a delay.",
    "sources": [
     {
      "pmid": "38244989",
@@ -1527,8 +1527,8 @@
    "claim": "Blood Pressure",
    "type": "benefit",
    "applies_to": null,
-   "effect": "trivial",
-   "direction": "improves",
+   "effect": "none",
+   "direction": "neutral",
    "studies": 3,
    "studies_basis": "Counted by hand: 3 trials of a full multivitamin. A floor, because we couldn't confirm the pills in every trial. The Li 2018 review pooled 12 trials, but many tested something else: minerals only, vitamins only, antioxidant mixes, or pills with herbs.",
    "counted_trials": [
@@ -1554,10 +1554,10 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "The average drop in an older review is about 1 point, under the 2 points we'd call worth having. COSMOS, the biggest trial, found no drop and no fewer cases of high blood pressure.",
+   "grade_reason": "No proven drop. COSMOS, by far the biggest trial of a real multivitamin, found no lower blood pressure and no fewer cases of high blood pressure. An older review found about 1 point, but many of its trials tested other products.",
    "safety_label": null,
    "effect_number": "Li 2018 review, 8 trials of mixed products. Top number: -1.31 mmHg (95% CI -2.48 to -0.14); bottom number: -0.71 mmHg (-1.43 to 0.00). COSMOS: hazard ratio 0.98 (0.90 to 1.06) for new high blood pressure.",
-   "real_life": "A drop from 130 to about 129. In COSMOS, 229 of every 1,000 people on the multivitamin got high blood pressure over 3.4 years, against 236 of every 1,000 on the dummy pill.",
+   "real_life": "In COSMOS, 229 of every 1,000 people on the multivitamin got high blood pressure over 3.4 years, against 236 of every 1,000 on the dummy pill.",
    "groups": [
     {
      "group": "People with high blood pressure",
@@ -1574,7 +1574,7 @@
    ],
    "dose": "One standard tablet a day",
    "duration": "6 months to 6 years",
-   "plain_english": "A multivitamin moves blood pressure by about one point, which is too little to matter. In the biggest trial it didn't stop people from getting high blood pressure.",
+   "plain_english": "A multivitamin doesn't lower your blood pressure in any way we can count on. In the biggest trial, blood pressure didn't drop overall and just as many people got high blood pressure. An older review found about 1 point, but it mixed in many other products.",
    "sources": [
     {
      "pmid": "30081527",

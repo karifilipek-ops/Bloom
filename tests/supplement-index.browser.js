@@ -143,7 +143,7 @@ const PARTS = {
     ok(!await p.locator(".sx-jar, .sx-shelf").count(), "no pixel jars");
     const night = (s) => p.evaluate((s) => { const n = document.querySelector(s), c = n && n.querySelector(".sky-pane"); if (!c || !c.width) return 0; const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; let k = 0; for (let i = 0; i < d.length; i += 4) if (d[i] + d[i + 1] + d[i + 2] > 170) k++; return k; }, s);
     const starry = async (s) => { for (let i = 0; i < 12; i++) { if (await night(s) > 3) return true; await p.waitForTimeout(150); } return false; };
-    ok(await starry("#sx-home .sx-rank-card"), "stars behind the graph"); ok(await p.locator("#sx-choices .sx-diritem > .sky-pane").count() === 10, "and behind every dark button");
+    ok(await starry("#sx-home .sx-rank-card"), "stars behind the graph"); ok(await starry("#sx-choices .sx-dirlist"), "and on the dark buttons"); ok(await p.evaluate(() => getComputedStyle(document.querySelector("#sx-choices .sx-dirlist")).backgroundColor === getComputedStyle(document.querySelector(".sx-main-island")).backgroundColor), "with the light between them as it was");
     // More supplements: the page and the rows stay exactly where they are
     const more = p.locator("[data-do=expand]"); await more.scrollIntoViewIfNeeded(); await p.evaluate(() => { document.querySelector("#sx-choices .sx-diritem").__same = 1; }); const y = await p.evaluate(() => scrollY);
     const ys = await p.evaluate(async () => { const out = []; document.querySelector("[data-do=expand]").click(); for (let i = 0; i < 40; i++) { await new Promise((r) => requestAnimationFrame(r)); out.push(scrollY); } return out; });

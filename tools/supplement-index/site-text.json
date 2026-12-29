@@ -123,10 +123,6 @@
   "was": "If you lift: about 12 lb (5.2 kg) more on squat and 5 lb (2.2 kg) more on bench than lifting with a placebo. A 2024 review of adults under 50 found more: about 25 lb (11 kg) for legs and 10 lb (4 kg) for upper body.",
   "now": "If you lift: about 12 lb (5.2 kg) more on squat and 5 lb (2.2 kg) more on bench than lifting with a placebo. A 2024 review of adults under 50 found more: about 25 lb (11 kg) for legs and 10 lb (4.4 kg) for upper body."
  },
- "creatine/power-output/counter_evidence": {
-  "was": "Results differ a lot between studies (I² 71% for jumps), and women did not show a clear gain. The 2026 review of young men also warned that its jump result was unreliable for the same reason.",
-  "now": "Results differ a lot between studies, jumps included, and women did not show a clear gain. The 2026 review of young men also warned that its jump result was unreliable for the same reason."
- },
  "creatine/sprint-performance/counter_evidence": {
   "was": "A 2024 review of 17 swimming studies found no benefit for single sprints (SMD -0.05) or repeated ones (SMD -0.11).",
   "now": "A 2024 review of 17 swimming studies found no benefit for single sprints or repeated ones."
@@ -200,8 +196,8 @@
   "now": "No change on the scale. A second review, of 9 trials, put it at 0.00 kg, give or take about 0.4 kg."
  },
  "fish-oil/cognition/counter_evidence": {
-  "was": "A 2025 review of 58 trials reports a large gain (SMD 1.00, 95% CI 0.65 to 1.35, low certainty). None of its own subgroups comes close to that: the highest is 0.46, and healthy people are at 0.07. A 2024 review saw possible gains in planning and focus in people over 40.",
-  "now": "A 2025 review of 58 trials reports a large gain, rated low certainty. None of its own subgroups comes close to that: the best one saw less than half as much, and healthy people saw no clear change. A 2024 review saw possible gains in planning and focus in people over 40."
+  "was": "A 2023 review of 15 trials found no clear change on the same 30-point test: 0.04 points (95% CI -0.08 to 0.16). A 2025 review of 58 trials reports a large gain (SMD 1.00, 95% CI 0.65 to 1.35, low certainty), but none of its own subgroups comes close: the highest is 0.46, and healthy people are at 0.07.",
+  "now": "A 2023 review of 15 trials found no clear change on the same 30-point test. A 2025 review of 58 trials reports a large gain, rated low certainty, but none of its own subgroups comes close: the best one saw less than half as much, and healthy people saw no clear change."
  },
  "fish-oil/depression/counter_evidence": {
   "was": "A December 2026 analysis of 9 selected trials found g -0.08 (95% CI -0.48 to 0.32). VITAL-DEP found no prevention benefit.",
@@ -232,12 +228,12 @@
   "now": "A 2023 review of older adults noted 3 trials where thigh muscle grew, but it was too little data to combine. Another found 0.33 kg more lean mass, which could be chance."
  },
  "fish-oil/muscle-strength/counter_evidence": {
-  "was": "One review found +1.17 kg grip strength in healthy people in studies of aging (95% CI 0.27 to 2.08), and another found stronger legs in older adults. A small lifting trial and an exercise review also lean positive.",
-  "now": "One review found 1.17 kg more grip strength in healthy people in studies of aging, and another found stronger legs in older adults. A small lifting trial and an exercise review also lean positive."
+  "was": "A 2023 review of healthy adults found a very small gain (SMD 0.12). Another found +1.17 kg grip strength (95% CI 0.27 to 2.08), and a third found stronger legs in older adults. A small lifting trial and an exercise review also lean positive.",
+  "now": "A 2023 review of healthy adults found a very small gain. Another found 1.17 kg more grip strength, and a third found stronger legs in older adults. A small lifting trial and an exercise review also lean positive."
  },
  "fish-oil/muscle-strength/studies_basis": {
-  "was": "Newest meta-analysis in healthy adults (PMID 42735611): 8 trials of muscle strength.",
-  "now": "The newest review that combined trials in healthy adults: 8 trials of muscle strength."
+  "was": "Newest meta-analysis in healthy adults (PMID 42735611): 8 trials of muscle strength. More trials exist in adults over 55, but we could not check how many overlap, so 8 is a minimum.",
+  "now": "The newest review that combined trials in healthy adults: 8 trials of muscle strength. More trials exist in adults over 55, so there are probably more."
  },
  "fish-oil/preterm-birth/counter_evidence": {
   "was": "A review of 26 trials with 20,124 women found RR 0.92 (95% CI 0.85 to 1.01), not significant. ORIP found no drop in very early births. Cochrane's own check using only its more careful trials was no longer clear: RR 0.92 (95% CI 0.83 to 1.02).",
@@ -463,14 +459,6 @@
   "was": "Drummond 2024 pooled 19 studies and found no performance benefit, with only glutathione peroxidase rising; the authors still concluded melatonin improves post-exercise recovery. The muscle damage trials are small and largely from the same research groups as the recovery row.",
   "now": "Drummond 2024 pooled 19 studies and found no performance benefit, with only glutathione peroxidase, an antioxidant enzyme, rising; the authors still concluded melatonin improves post-exercise recovery. The muscle damage trials are small and largely from the same research groups as the recovery trials in the Effects tab."
  },
- "melatonin/sleep-duration/counter_evidence": {
-  "was": "Under a random-effects model, which allows for differences between trials, the 2013 result was no longer significant (8.5 minutes, 95% CI minus 4.0 to 21.0). Choi 2022 also found no significant change in total sleep time in adults with chronic insomnia.",
-  "now": "When the math allowed for differences between trials, the 2013 result could have been chance (8.5 more minutes, with a likely range from 4.0 fewer to 21.0 more). Choi 2022 also found no clear change in total sleep time in adults with chronic insomnia."
- },
- "melatonin/sleep-quality/counter_evidence": {
-  "was": "Ferracioli-Oda 2013 found a statistically significant improvement in overall sleep quality (SMD 0.22), right at the bottom of what counts as a small effect, and two prolonged-release trials in over-55s found better sleep quality ratings. Choi 2022 found no significant gain in sleep efficiency in adults with chronic insomnia.",
-  "now": "Ferracioli-Oda 2013 found an improvement in overall sleep quality that was unlikely to be chance, right at the bottom of what counts as a small effect, and two slow-release trials in over-55s found better sleep quality ratings. Choi 2022 found no clear gain in sleep efficiency (the share of time in bed spent asleep) in adults with chronic insomnia."
- },
  "multivitamin/all-cause-mortality/studies_basis": {
   "was": "Counted by hand: 3 trials of a full multivitamin (vitamins and minerals together) that reported deaths. A minimum, because the Macpherson 2013 review of 21 trials (91,074 people) also includes mixes of just a few nutrients and its abstract doesn't say which are which.",
   "now": "Counted by hand: 3 trials of a full multivitamin (vitamins and minerals together) that reported deaths. This is a minimum, because the Macpherson 2013 review of 21 trials (91,074 people) also includes mixes of just a few nutrients and its summary doesn't say which are which."
@@ -484,12 +472,12 @@
   "now": "In one big trial, people on the multivitamin reported stomach or gut bleeding 17% more often, but bruised slightly less."
  },
  "multivitamin/blood-pressure/grade_reason": {
-  "was": "The average drop in an older review is about 1 point, under the 2 points we'd call worth having. COSMOS, the biggest trial, found no drop and no fewer cases of high blood pressure.",
-  "now": "The average drop in an older review is about 1 point, under the 2 points we'd call worth having. The biggest trial found no drop and no fewer cases of high blood pressure."
+  "was": "No proven drop. COSMOS, by far the biggest trial of a real multivitamin, found no lower blood pressure and no fewer cases of high blood pressure. An older review found about 1 point, but many of its trials tested other products.",
+  "now": "No proven drop. By far the biggest trial of a real multivitamin found no lower blood pressure and no fewer cases of high blood pressure. An older review found about 1 point, but many of its trials tested other products."
  },
  "multivitamin/blood-pressure/real_life": {
-  "was": "A drop from 130 to about 129. In COSMOS, 229 of every 1,000 people on the multivitamin got high blood pressure over 3.4 years, against 236 of every 1,000 on the dummy pill.",
-  "now": "A drop from 130 to about 129. In the biggest trial, 229 of every 1,000 people on the multivitamin got high blood pressure over 3.4 years, against 236 of every 1,000 on the dummy pill."
+  "was": "In COSMOS, 229 of every 1,000 people on the multivitamin got high blood pressure over 3.4 years, against 236 of every 1,000 on the dummy pill.",
+  "now": "In the biggest trial, 229 of every 1,000 people on the multivitamin got high blood pressure over 3.4 years, against 236 of every 1,000 on the dummy pill."
  },
  "multivitamin/cancer-risk/counter_evidence": {
   "was": "COSMOS, the newest big trial, found no clear drop in cancer. The US Preventive Services Task Force says the evidence isn't enough to judge.",
@@ -504,12 +492,12 @@
   "now": "A trial in older men found no benefit over 12 years. Its authors note that the men may have been too well nourished to gain anything. A 2026 study within the large trial that did find a tiny gain saw no change in three blood markers linked to brain disease. In one part of that trial, people who did develop mild memory problems had declined less the year before if they took the multivitamin."
  },
  "multivitamin/cognition/grade_reason": {
-  "was": "COSMOS found a real but very small gain. An earlier trial that tested men over 12 years found none, and no trial shows fewer cases of dementia.",
-  "now": "One large trial found a real but very small gain. An earlier trial that tested men over 12 years found none, and no trial shows fewer cases of dementia."
+  "was": "The two big trials disagree. COSMOS found a very small gain in overall thinking, and a trial that followed men for 12 years found none. No trial shows fewer cases of dementia.",
+  "now": "The two big trials disagree. One found a very small gain in overall thinking, and one that followed men for 12 years found none. No trial shows fewer cases of dementia."
  },
  "multivitamin/cognition/plain_english": {
-  "was": "This is the most talked-about reason to take one after 60. The COSMOS trial did find slightly better test scores, but the gain is too small to notice, and a longer trial in 5,947 older men found nothing. Nobody has shown it prevents dementia. The maker of Centrum supplied the COSMOS pills, and most people tested were white and had been to college.",
-  "now": "This is the most talked-about reason to take one after 60. One large trial did find slightly better test scores, but the gain is too small to notice, and a longer trial in 5,947 older men found nothing. Nobody has shown it prevents dementia. The maker of Centrum supplied the pills for that large trial, and most people tested were white and had been to college."
+  "was": "This is the most talked-about reason to take one after 60, and the evidence is split. The COSMOS trial found slightly better test scores, too small to notice, and a longer trial in 5,947 older men found nothing. Nobody has shown it prevents dementia. The maker of Centrum supplied the COSMOS pills, and most people tested were white and had been to college.",
+  "now": "This is the most talked-about reason to take one after 60, and the evidence is split. One large trial found slightly better test scores, too small to notice, and a longer trial in 5,947 older men found nothing. Nobody has shown it prevents dementia. The maker of Centrum supplied the pills for that first trial, and most people tested were white and had been to college."
  },
  "multivitamin/cognition/real_life": {
   "was": "The COSMOS team says the gain equals about 2 years less mental aging over 2 to 3 years. That sounds bigger than it is: it's about a third of the smallest gain we'd call worth noticing.",
@@ -540,12 +528,12 @@
   "now": "An online study within one large trial says the gain equals 3.1 years less memory aging, and an older review of small trials found a larger gain for recall right away. The two biggest trials don't back up the larger number."
  },
  "multivitamin/memory/grade_reason": {
-  "was": "COSMOS saw a tiny gain in memory across three groups of older adults. The other three trials saw none, including one that followed men for 12 years.",
-  "now": "One large trial saw a tiny gain in memory across three groups of older adults. The other three trials saw none, including one that followed men for 12 years."
+  "was": "The trials disagree. COSMOS saw a tiny gain in memory across three groups of older adults. The other three trials saw none, including one that followed men for 12 years.",
+  "now": "The trials disagree. One large trial saw a tiny gain in memory across three groups of older adults. The other three trials saw none, including one that followed men for 12 years."
  },
  "multivitamin/memory/plain_english": {
-  "was": "A daily multivitamin gave older adults a slightly better memory score in the COSMOS trial. The gain is real but tiny, about a tenth of a word on a 10-word list. An older review of small trials found more for repeating a list straight back, but nothing after a delay. The two biggest trials don't back that up.",
-  "now": "A daily multivitamin gave older adults a slightly better memory score in one large trial. The gain is real but tiny, about a tenth of a word on a 10-word list. An older review of small trials found more for repeating a list straight back, but nothing after a delay. The two biggest trials don't back that up."
+  "was": "The evidence is split. In the COSMOS trial a daily multivitamin gave older adults a tiny memory gain, about a tenth of a word on a 10-word list. A 12-year trial in older men found nothing. An older review of small trials found a gain for repeating a list straight back, but nothing after a delay.",
+  "now": "The evidence is split. In one large trial, a daily multivitamin gave older adults a tiny memory gain, about a tenth of a word on a 10-word list. A 12-year trial in older men found nothing. An older review of small trials found a gain for repeating a list straight back, but nothing after a delay."
  },
  "multivitamin/memory/real_life": {
   "was": "In one COSMOS memory test, people were asked to recall 10 words after 40 minutes and remembered about 3. By our math, a gain this size is about a tenth of one word.",
@@ -706,14 +694,6 @@
  "vitamin-d/all-cause-mortality/counter_evidence": {
   "was": "A 2023 review of 80 trials found slightly fewer deaths (OR 0.95), but it also counted trials that added calcium or used prescription forms of vitamin D.",
   "now": "A 2023 review of 80 trials found slightly fewer deaths (about 5% lower odds), but it also counted trials that added calcium or used prescription forms of vitamin D."
- },
- "vitamin-d/blood-glucose/counter_evidence": {
-  "was": "In a two-year VITAL substudy, 2,000 IU a day had no effect on blood sugar measures, whatever the starting level.",
-  "now": "In a two-year study within one large trial, 2,000 IU a day had no effect on blood sugar measures, whatever the starting level."
- },
- "vitamin-d/bone-density/counter_evidence": {
-  "was": "A 2023 review of 39 trials found small gains at the spine (SMD 0.06) and hip neck (SMD 0.25), nothing at the total hip or whole body, and a loss at the forearm (SMD -0.16). An earlier pool of 23 trials found a small gain (0.8%) at one hip site only. A trial reanalysis found real benefit in women who started at 30 nmol/L or below.",
-  "now": "A 2023 review of 39 trials found small gains at the spine and the neck of the hip, nothing at the total hip or whole body, and a loss at the forearm. An earlier pool of 23 trials found a small gain (0.8%) at one hip site only. A trial reanalysis found real benefit in women whose vitamin D blood level started at 30 nmol/L or below."
  },
  "vitamin-d/cancer-mortality/counter_evidence": {
   "was": "For a benefit: two pooled analyses found clear drops, 12% (Guo 2023) and 15% (Zhang 2019). Against: two 2022 reviews found none (RR 0.93, 0.84 to 1.03, and RR 0.96, 0.80 to 1.16), and an Australian trial of 21,315 people on monthly doses did not either (HR 1.15, 0.96 to 1.39).",

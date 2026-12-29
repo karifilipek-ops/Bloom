@@ -173,7 +173,7 @@
    "claim": "Erectile Function",
    "type": "benefit",
    "applies_to": null,
-   "effect": "trivial",
+   "effect": "too_little_research",
    "direction": "improves",
    "studies": 3,
    "studies_basis": "Hand count: 3 placebo-controlled trials of maca alone. Two are pooled in Lee 2023 (Zenico and Ito, 79 people analyzed). Shin 2023 came out later. Ito was read only through that review. The cut-off of 2 points for mild problems is from Rosen 2011 and is for the related 30-point erection score, not the 25-point one.",
@@ -199,7 +199,7 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "The average gain was about 1 point on a 25-point scale. Men with mild problems need about 2 on a similar scale to notice, so that's too small to matter. A third trial saw far more, but its placebo group got worse and three of its authors list a company as their employer.",
+   "grade_reason": "Too few trials to call. Only 3 small ones exist. Two of them combined show a gain of about 1 point on a 25-point scale. A third saw far more, but its placebo group got worse and three of its authors list a company as their employer.",
    "safety_label": null,
    "effect_number": "Pooled from 2 trials: +1.13 points over placebo on a 25-point erection score (95% CI 0.64 to 1.61). Shin 2023, on a 75-point score: 33.2 to 47.2 on maca, 31.3 to 26.0 on placebo.",
    "real_life": "Men with mild erection problems gained 1.6 points on maca and 0.5 on placebo, out of 25. You probably wouldn't notice a gap that small.",
@@ -215,7 +215,7 @@
    ],
    "dose": "1.2 to 5 g a day",
    "duration": "8 to 12 weeks",
-   "plain_english": "Maca is sold as a natural Viagra, and it isn't close. Two of 3 small trials found better erections than placebo, but the average gain was only about 1 point on a 25-point scale. Erection trouble can also be an early sign of heart disease, so see a doctor before you self-treat.",
+   "plain_english": "Maca is sold as a natural Viagra, but there's too little research to say it works. Two of 3 small trials found better erections than placebo, and the average gain was only about 1 point on a 25-point scale. Erection trouble can also be an early sign of heart disease, so see a doctor before you self-treat.",
    "sources": [
     {
      "pmid": null,

@@ -1872,6 +1872,189 @@
      "funding_or_coi": null
     }
    ]
+  },
+  {
+   "id": "recovery",
+   "claim": "Recovery",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 14,
+   "studies_min": true,
+   "studies_basis": "Counted by hand from trials that measured strength or jumps in the hours or days after hard exercise, BCAAs against placebo or carbs. Benefit in 4, split in 2, no benefit in 8. Mostly counted from abstracts, so the real number could be higher.",
+   "counted_trials": [
+    {
+     "pmid": "20601741",
+     "who": "Shimomura 2010",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28177706",
+     "who": "Waldron 2017",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26853239",
+     "who": "Gee 2016",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "doi": "10.4172/2473-6449.1000115",
+     "who": "Dorrell 2016",
+     "result": "benefit"
+    },
+    {
+     "pmid": "18156664",
+     "who": "Greer 2007 (leg-curl strength at 48 hours yes, leg-extension strength no)",
+     "result": "split"
+    },
+    {
+     "pmid": "22569039",
+     "who": "Howatson 2012 (strength yes, jump height no)",
+     "result": "split"
+    },
+    {
+     "pmid": "19997002",
+     "who": "Jackman 2010",
+     "result": "none"
+    },
+    {
+     "pmid": "25886707",
+     "who": "Fouré 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "27468258",
+     "who": "Kephart 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "30275356",
+     "who": "VanDusseldorp 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "31468208",
+     "who": "Estoche 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "36297014",
+     "who": "Khemtong 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "36105122",
+     "who": "Tsuchiya 2022 (BCAA-only group)",
+     "result": "none"
+    },
+    {
+     "pmid": "40231445",
+     "who": "Meng 2025",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Eight of 14 small trials found no faster return of strength or jump height, four found one and two were split. The one review that combined trials shows no clear effect.",
+   "safety_label": null,
+   "effect_number": "Strength and power 24 to 48 hours after hard exercise: SMD 0.08 to 0.21, not significant (Doma 2021). 4 of 14 trials found a benefit, 2 were split and 8 found none.",
+   "real_life": "You may feel a bit less sore, but you probably won't be stronger or more explosive the next day.",
+   "groups": [
+    {
+     "group": "People who eat enough protein",
+     "finding": "In a trial where men ate about 1.2 g of protein per kg a day, the authors called any help with strength likely negligible."
+    },
+    {
+     "group": "Trained lifters",
+     "finding": "The clearest gains came from small trials in trained men. In one, strength was about 92% of normal a day later with BCAAs and about 87% with placebo."
+    }
+   ],
+   "dose": "Varies",
+   "duration": "Varies, from one dose to a couple of weeks",
+   "plain_english": "Bouncing back faster is a big reason people buy BCAAs. Most trials found strength and jump height came back at the same speed with or without them. A few small trials in trained lifters did see a boost, so it isn't settled. If you already eat enough protein, don't expect much.",
+   "sources": [
+    {
+     "pmid": "34612716",
+     "doi": "10.1139/apnm-2021-0110",
+     "title": "The effect of branched-chain amino acid on muscle damage markers and performance following strenuous exercise: a systematic review and meta-analysis.",
+     "first_author": "Doma K",
+     "year": 2021,
+     "journal": "Applied physiology, nutrition, and metabolism = Physiologie appliquee, nutrition et metabolisme",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "no significant differences were identified between the BCAA and placebo conditions for muscle performance at 24 or 48 hours post-exercise (SMD = 0.08 ≤ d ≤ 0.21; p > 0.05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38241335",
+     "doi": "10.1080/27697061.2023.2297899",
+     "title": "Branched-Chain Amino Acids Supplementation and Post-Exercise Recovery: An Overview of Systematic Reviews.",
+     "first_author": "Salem A",
+     "year": 2024,
+     "journal": "Journal of the American Nutrition Association",
+     "type": "umbrella review",
+     "read": "abstract",
+     "finding_quote": "BCAA supplementation has no effect on lactate dehydrogenase, myoglobin, and muscle performance recovery.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31468208",
+     "doi": "10.1007/s00726-019-02776-5",
+     "title": "Branched-chain amino acids do not improve muscle recovery from resistance exercise in untrained young adults.",
+     "first_author": "Estoche JM",
+     "year": 2019,
+     "journal": "Amino acids",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The results indicate that BCAA supplementation does not improve muscle recovery from RE in untrained young adults.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30275356",
+     "doi": "10.3390/nu10101389",
+     "title": "Effect of Branched-Chain Amino Acid Supplementation on Recovery Following Acute Eccentric Exercise.",
+     "first_author": "VanDusseldorp TA",
+     "year": 2018,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "when consumed with a diet consisting of ~1.2 g/kg/day protein, the attenuation of muscular performance decrements or corresponding plasma CK levels are likely negligible",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Four small trials found strength or jumps came back faster, and two more found it on one test but not another. Two flipped results would make this a C.",
+   "counter_sources": [
+    {
+     "pmid": "28177706",
+     "doi": "10.1139/apnm-2016-0569",
+     "title": "The effects of acute branched-chain amino acid supplementation on recovery from a single bout of hypertrophy exercise in resistance-trained athletes.",
+     "first_author": "Waldron M",
+     "year": 2017,
+     "journal": "Applied physiology, nutrition, and metabolism = Physiologie appliquee, nutrition et metabolisme",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Acute supplementation of BCAAs (0.087 g/kg) increased the rate of recovery in isometric strength, CMJ height, and perceived muscle soreness compared with placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22569039",
+     "doi": "10.1186/1550-2783-9-20",
+     "title": "Exercise-induced muscle damage is reduced in resistance-trained males by branched chain amino acids: a randomized, double-blind, placebo controlled study.",
+     "first_author": "Howatson G",
+     "year": 2012,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the recovery of MVC was greater in the BCAA group (P<0.05). The VJ, TC and CC were not different between groups.",
+     "funding_or_coi": null
+    }
+   ]
   }
  ],
  "medical_notes": [

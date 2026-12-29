@@ -1812,16 +1812,16 @@
    "participants": 1571,
    "consistency": "moderate",
    "quality": "serious_concerns",
-   "grade": "D",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "The drop is about 3 points, too small to matter, and the reviewers rated the evidence very low certainty.",
+   "grade_reason": "The drop is real in the numbers but only about 3 points, which is tiny. The reviewers rated the evidence very low certainty, and a 2025 review found no clear drop.",
    "safety_label": null,
    "effect_number": "3.2 mg/dL lower (95% CI 1.2 to 5.3)",
    "real_life": "For example 130 down to about 127 mg/dL. Too small to matter on its own.",
    "groups": [],
    "dose": "Usually 300 mg a day or more",
    "duration": "12 weeks or longer",
-   "plain_english": "Magnesium may nudge LDL (the bad cholesterol) down by about 3 points. That's tiny, and the evidence is shaky. Don't buy it for your cholesterol.",
+   "plain_english": "Magnesium may nudge LDL (the bad cholesterol) down by about 3 points. That's tiny, the evidence is shaky, and another recent review found no clear drop. Don't buy it for your cholesterol.",
    "sources": [
     {
      "pmid": "42588058",
@@ -1832,12 +1832,24 @@
      "journal": "Nutrients",
      "type": "meta-analysis",
      "read": "full_text",
-     "finding_quote": "Very low-certainty evidence was detected for TG and LDL-C.",
+     "finding_quote": "Mg supplementation considerably decreased TG (WMD: −9.24 mg/dL, 95% CI: −16.87 to −1.61) and LDL-C levels (WMD: −3.21 mg/dL, 95% CI: −5.27, −1.15) in comparison with the placebo group",
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "In prediabetes there was no clear change in LDL, and a 24 week trial in overweight adults found no change in blood fats.",
+   "counter_evidence": "A 2025 review found no clear change in LDL (1.7 mg/dL higher, and the true number could be anywhere from 0.8 lower to 4.2 higher). In prediabetes there was no clear change in LDL, and a 24 week trial in overweight adults found no change in blood fats.",
    "counter_sources": [
+    {
+     "pmid": "39905454",
+     "doi": "10.1186/s12937-025-01085-w",
+     "title": "The effect of magnesium supplementation on serum concentration of lipid profile: an updated systematic review and dose-response meta-analysis on randomized controlled trials.",
+     "first_author": "Hariri",
+     "year": 2025,
+     "journal": "Nutrition journal",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The pooled estimates showed no significant differences in serum levels of TC, TG, and LDL-C between the magnesium group and comparison group",
+     "funding_or_coi": null
+    },
     {
      "pmid": "41641401",
      "doi": "10.1007/s40200-025-01853-9",
@@ -2014,6 +2026,359 @@
      "funding_or_coi": null
     }
    ]
+  },
+  {
+   "id": "triglycerides",
+   "claim": "Triglycerides",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "trivial",
+   "direction": "improves",
+   "studies": 37,
+   "studies_basis": "Newest meta-analysis (Mohammadi, 2026): 41 comparisons for triglycerides. Counting each trial once and leaving out magnesium in water gives at least 37 separate trials.",
+   "participants": 2328,
+   "consistency": "moderate",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "The drop is real in the numbers but only about 9 points, just under the 10 we count as noticeable. The reviewers rated the evidence very low certainty, and another review found no clear change.",
+   "safety_label": null,
+   "effect_number": "9.2 mg/dL lower (95% CI 1.6 to 16.9)",
+   "real_life": "For example 150 down to about 141 mg/dL. Too small to matter on its own.",
+   "groups": [
+    {
+     "group": "High triglycerides at the start (150 mg/dL or more)",
+     "finding": "The drop was bigger in this group in the 2026 review."
+    },
+    {
+     "group": "Prediabetes",
+     "finding": "About 15 mg/dL lower in a review of 5 trials."
+    }
+   ],
+   "dose": "Usually 300 mg a day or more",
+   "duration": "12 weeks or longer",
+   "plain_english": "Magnesium may lower triglycerides (a fat in your blood) by about 9 points. That's a tiny change, and a second review found no clear drop. If yours are high, talk to your doctor about what works better.",
+   "sources": [
+    {
+     "pmid": "42588058",
+     "doi": "10.3390/nu18152435",
+     "title": "Comprehensive Effects of Magnesium Supplementation on Cardiometabolic Risk Factors: A Systematic Review and Dose-Response Meta-Analysis",
+     "first_author": "Mohammadi",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Mg supplementation considerably decreased TG (WMD: −9.24 mg/dL, 95% CI: −16.87 to −1.61) and LDL-C levels (WMD: −3.21 mg/dL, 95% CI: −5.27, −1.15) in comparison with the placebo group",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2025 review found no clear change (2.1 mg/dL lower, and the true number could be anywhere from 6.4 lower to 2.2 higher). A 24 week trial in overweight adults found no change in blood fats.",
+   "counter_sources": [
+    {
+     "pmid": "39905454",
+     "doi": "10.1186/s12937-025-01085-w",
+     "title": "The effect of magnesium supplementation on serum concentration of lipid profile: an updated systematic review and dose-response meta-analysis on randomized controlled trials.",
+     "first_author": "Hariri",
+     "year": 2025,
+     "journal": "Nutrition journal",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The pooled estimates showed no significant differences in serum levels of TC, TG, and LDL-C between the magnesium group and comparison group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28273891",
+     "doi": "10.1038/s41598-017-00205-9",
+     "title": "Effects of long-term magnesium supplementation on endothelial function and cardiometabolic risk markers: A randomized controlled trial in overweight/obese adults",
+     "first_author": "Joris",
+     "year": 2017,
+     "journal": "Scientific reports",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no effects on serum lipids, plasma glucose, insulin sensitivity, and low-grade systemic inflammation were observed",
+     "funding_or_coi": null
+    }
+   ],
+   "studies_min": true
+  },
+  {
+   "id": "hdl-cholesterol",
+   "claim": "HDL Cholesterol",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "trivial",
+   "direction": "improves",
+   "studies": 36,
+   "studies_basis": "Newest meta-analysis (Mohammadi, 2026): 40 comparisons for HDL. Counting each trial once and leaving out magnesium in water gives at least 36 separate trials.",
+   "participants": 2402,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Two reviews agree on a real rise, but it's only 1 to 2 points, which is tiny. The single trials disagree with each other a lot.",
+   "safety_label": null,
+   "effect_number": "1.45 mg/dL higher (95% CI 0.37 to 2.54)",
+   "real_life": "For example 50 up to about 51 mg/dL. Too small to notice.",
+   "groups": [
+    {
+     "group": "Prediabetes",
+     "finding": "About 4 mg/dL higher in a review of 5 trials, still small."
+    }
+   ],
+   "dose": "Usually 300 mg a day or more",
+   "duration": "12 weeks or longer",
+   "plain_english": "Magnesium may lift HDL (the good cholesterol) by 1 to 2 points. That's tiny, and it isn't shown to protect your heart. It's not a reason to buy it.",
+   "sources": [
+    {
+     "pmid": "42588058",
+     "doi": "10.3390/nu18152435",
+     "title": "Comprehensive Effects of Magnesium Supplementation on Cardiometabolic Risk Factors: A Systematic Review and Dose-Response Meta-Analysis",
+     "first_author": "Mohammadi",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "HDL-C levels significantly increased following Mg supplementation (WMD: 1.45 mg/dL, 95% CI: 0.37, 2.54).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39905454",
+     "doi": "10.1186/s12937-025-01085-w",
+     "title": "The effect of magnesium supplementation on serum concentration of lipid profile: an updated systematic review and dose-response meta-analysis on randomized controlled trials.",
+     "first_author": "Hariri",
+     "year": 2025,
+     "journal": "Nutrition journal",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "However, magnesium significantly increased HDL-C (WMD = 1.21 mg/dl, 95% CI: 0.58 to 1.85, P < 0.001, I^2^ = 99.5).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 24 week trial of 350 mg a day in overweight adults found no change in blood fats.",
+   "counter_sources": [
+    {
+     "pmid": "28273891",
+     "doi": "10.1038/s41598-017-00205-9",
+     "title": "Effects of long-term magnesium supplementation on endothelial function and cardiometabolic risk markers: A randomized controlled trial in overweight/obese adults",
+     "first_author": "Joris",
+     "year": 2017,
+     "journal": "Scientific reports",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no effects on serum lipids, plasma glucose, insulin sensitivity, and low-grade systemic inflammation were observed",
+     "funding_or_coi": null
+    }
+   ],
+   "studies_min": true
+  },
+  {
+   "id": "preeclampsia",
+   "claim": "Preeclampsia",
+   "type": "benefit",
+   "applies_to": "Pregnant people",
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 7,
+   "studies_basis": "Yuan 2022: 7 randomized trials of magnesium pills in pregnancy.",
+   "participants": 2653,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "One review found about a quarter fewer cases, but not in women at ordinary risk. A Cochrane review found no clear drop and said the evidence is too weak.",
+   "safety_label": null,
+   "effect_number": "RR 0.76 (95% CI 0.59 to 0.98), 7 trials. Ordinary-risk women: RR 0.91 (0.67 to 1.25). Cochrane 2014: RR 0.87 (0.58 to 1.32), 3 trials",
+   "real_life": "On paper about a quarter fewer cases. For women at ordinary risk, there's no clear drop.",
+   "groups": [
+    {
+     "group": "Women at ordinary risk",
+     "finding": "No clear drop."
+    },
+    {
+     "group": "Trials that included high-risk women",
+     "finding": "About half as many cases."
+    },
+    {
+     "group": "Severe preeclampsia",
+     "finding": "No clear drop, from only 2 trials."
+    }
+   ],
+   "dose": "Varied between trials",
+   "duration": "During pregnancy",
+   "plain_english": "Preeclampsia is dangerous high blood pressure in pregnancy. Magnesium pills might lower the risk for women who are already at high risk, but reviews disagree, and there's no clear gain at ordinary risk. Don't start it on your own: ask your midwife or doctor. The magnesium drip hospitals use is a different thing.",
+   "sources": [
+    {
+     "pmid": "34775542",
+     "doi": "10.1007/s12011-021-02976-9",
+     "title": "Oral Magnesium Supplementation for the Prevention of Preeclampsia: a Meta-analysis or Randomized Controlled Trials",
+     "first_author": "Yuan",
+     "year": 2022,
+     "journal": "Biological Trace Element Research",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "oral magnesium supplementation during pregnancy significantly reduced the risk of preeclampsia (risk ratio [RR]: 0.76, 95% confidence interval [CI]: 0.59 to 0.98, P = 0.04)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The Cochrane review of 10 pregnancy trials found no clear drop in preeclampsia. Only 2 of its trials were high quality, and those 2 showed no difference.",
+   "counter_sources": [
+    {
+     "pmid": "24696187",
+     "doi": "10.1002/14651858.CD000937.pub2",
+     "title": "Magnesium supplementation in pregnancy",
+     "first_author": "Makrides",
+     "year": 2014,
+     "journal": "Cochrane Database of Systematic Reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "There is not enough high-quality evidence to show that dietary magnesium supplementation during pregnancy is beneficial.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "endurance",
+   "claim": "Endurance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 8,
+   "studies_basis": "Counted by hand: 8 controlled trials of magnesium alone that measured endurance. Six found no gain, one was worse on fitness, one was better. Trials of magnesium mixed with other ingredients and trials in heart patients are left out.",
+   "counted_trials": [
+    {
+     "pmid": "2133623",
+     "who": "Rüddel 1990",
+     "result": "none"
+    },
+    {
+     "pmid": "1299490",
+     "who": "Terblanche 1992",
+     "result": "none"
+    },
+    {
+     "pmid": "9794094",
+     "who": "Golf 1998",
+     "result": "benefit"
+    },
+    {
+     "pmid": "11252079",
+     "who": "Finstad 2001",
+     "result": "none"
+    },
+    {
+     "pmid": "24149738",
+     "who": "Kass 2013",
+     "result": "none"
+    },
+    {
+     "pmid": "24015935",
+     "who": "Setaro 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "31624951",
+     "who": "Steward 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "40077784",
+     "who": "Bomar 2025",
+     "result": "worse"
+    }
+   ],
+   "participants": 164,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Six of 8 trials found no gain, and one found slightly worse fitness. All of them were small, with 9 to 32 people.",
+   "safety_label": null,
+   "effect_number": "No pooled number. 10 km cycling time in the newest trial: 1,282 seconds with magnesium, 1,281 with placebo.",
+   "real_life": "Zero difference over a 10 km bike time trial. No difference in a marathon either.",
+   "groups": [
+    {
+     "group": "Marathon runners",
+     "finding": "No faster over 42 km in 20 runners."
+    },
+    {
+     "group": "Fitness test (VO2max)",
+     "finding": "Slightly lower on magnesium in the newest trial: 41.3 against 44.4 on placebo."
+    },
+    {
+     "group": "Triathletes",
+     "finding": "Faster swim, bike and run times in one 1998 trial of 23 people using magnesium orotate."
+    }
+   ],
+   "dose": "About 200 to 500 mg a day",
+   "duration": "1 week to 14 weeks",
+   "plain_english": "Magnesium won't make you run, ride or swim for longer or faster if you already get enough. Most trials found no difference, and one found fitness dipped slightly. If a blood test says you're low, fix that for your health, not for your times.",
+   "sources": [
+    {
+     "pmid": "40077784",
+     "doi": "10.3390/nu17050915",
+     "title": "Short-Term Magnesium Supplementation Has Modest Detrimental Effects on Cycle Ergometer Exercise Performance and Skeletal Muscle Mitochondria and Negligible Effects on the Gut Microbiota: A Randomized Crossover Clinical Trial",
+     "first_author": "Bomar",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The 10 km time trial was unaffected (1282 ± 126 vs. 1281 ± 97 s; p = 0.89).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11252079",
+     "doi": "10.1097/00005768-200103000-00024",
+     "title": "The effects of magnesium supplementation on exercise performance.",
+     "first_author": "Finstad",
+     "year": 2001,
+     "journal": "Medicine and science in sports and exercise",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Four weeks of 212 mg.d-1 Mg oxide supplementation improves resting [iMg] levels but not performance or recovery in physically active women.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31624951",
+     "doi": "10.1007/s00421-019-04238-y",
+     "title": "One week of magnesium supplementation lowers IL-6, muscle soreness and increases post-exercise blood glucose in response to downhill running",
+     "first_author": "Steward",
+     "year": 2019,
+     "journal": "European journal of applied physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "did not improve performance or functional measures of recovery",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "1299490",
+     "doi": "10.1123/ijsn.2.2.154",
+     "title": "Failure of magnesium supplementation to influence marathon running performance or recovery in magnesium-replete subjects.",
+     "first_author": "Terblanche",
+     "year": 1992,
+     "journal": "International journal of sport nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "had no measurable effect on 42-km marathon running performance",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One small 1998 trial of 23 triathletes found faster times with magnesium orotate, a form most pills don't use.",
+   "counter_sources": [
+    {
+     "pmid": "9794094",
+     "doi": "10.1023/a:1007708918683",
+     "title": "On the significance of magnesium in extreme physical stress.",
+     "first_author": "Golf",
+     "year": 1998,
+     "journal": "Cardiovascular drugs and therapy",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Swimming, cycling, and running times decreased in the Mg-orotate group compared with the controls.",
+     "funding_or_coi": null
+    }
+   ],
+   "studies_min": true
   }
  ],
  "medical_notes": [

@@ -1,7 +1,7 @@
 {
  "slug": "berberine",
  "name": "Berberine",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "Don't buy it to lose weight. \"Nature's Ozempic\" averages about 2 lb, and the largest careful trial found no loss at all. It can lower blood sugar and cholesterol a bit if yours are high, but it clashes with a lot of medicines. Skip it if you're pregnant, trying to be, or breastfeeding.",
@@ -54,8 +54,8 @@
    "participants": 1003,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "D",
-   "grade_reason": "The average is under 1 kg (2 lb), too small to matter. Four of the seven trials we could check did find a little more loss, but the largest and most careful one found none. In one review, the four trials with fewer flaws also averaged zero.",
+   "grade": "C",
+   "grade_reason": "Real but tiny: the average loss is under 1 kg (2 lb), but it's more than chance would explain. Four of the seven trials we could check found a little more loss, but the largest and most careful one found none. In one review, the four trials with fewer flaws also averaged zero.",
    "effect_number": "Pooled: -0.88 kg (95% CI -1.36 to -0.39) in Elahi Vahed 2026; -0.84 kg (-1.34 to -0.34) in Zamani 2022, which includes barberry. Zamani's four trials without a high risk of bias: +0.07 kg (-0.76 to 0.91). Largest placebo trial: +0.05 kg (-0.74 to 0.84) at 6 months. Semaglutide 2.4 mg vs placebo for comparison: -12.7 kg (-13.7 to -11.7) at 68 weeks.",
    "real_life": "Berberine averages about 2 lb over a few months. In its main 68-week trial, weekly semaglutide (the drug in Ozempic and Wegovy) took off about 28 lb more than placebo.",
    "groups": [
@@ -82,7 +82,7 @@
    ],
    "dose": "900 to 1,500 mg a day in most trials",
    "duration": "8 weeks to 6 months",
-   "plain_english": "Berberine is sold as \"nature's Ozempic,\" and it isn't close. Reviews, some of which mix in barberry, put the average loss at about 2 lb. In the largest careful trial, 337 adults with obesity took it for 6 months and lost no more than people on placebo. If you're buying it to lose weight, save your money.",
+   "plain_english": "Berberine is sold as \"nature's Ozempic,\" and it isn't close. The average loss in reviews, some of which mix in barberry, is real but tiny: about 2 lb. In the largest careful trial, 337 adults with obesity took it for 6 months and lost no more than people on placebo.",
    "sources": [
     {
      "pmid": "41543854",
@@ -658,17 +658,17 @@
   {
    "id": "hdl-cholesterol",
    "claim": "HDL Cholesterol",
-   "effect": "trivial",
-   "direction": "improves",
+   "effect": "none",
+   "direction": "neutral",
    "studies": 15,
    "studies_basis": "Trials of berberine against placebo that measured HDL, from a 2023 review (Blais 2023).",
    "participants": 1471,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "D",
-   "grade_reason": "The average change is about 2 mg/dL, too small to matter, and other good trials found none.",
+   "grade_reason": "No proven rise. The average is about 2 mg/dL, but that could be no rise at all, and the newest review found no clear effect. The largest careful trial saw no change either.",
    "effect_number": "+0.06 mmol/L, about +2 mg/dL (95% CI 0 to +4), 15 trials.",
-   "real_life": "An HDL of 45 mg/dL would become about 47.",
+   "real_life": "An HDL of 45 mg/dL would stay about 45 to 47.",
    "groups": [
     {
      "group": "Women",
@@ -685,7 +685,7 @@
    ],
    "dose": "900 to 1,500 mg a day",
    "duration": "1 to 6 months",
-   "plain_english": "HDL is the \"good\" cholesterol, and berberine barely moves it. The average rise is about 2 mg/dL, which you'd never notice and which isn't worth buying a supplement for.",
+   "plain_english": "HDL is the \"good\" cholesterol, and berberine doesn't reliably raise it. The average in one review was about 2 mg/dL, and that could be chance. Women may see a small rise, and men don't.",
    "sources": [
     {
      "pmid": "36941490",
@@ -724,7 +724,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "In 84 men, HDL was slightly lower on berberine than on placebo after 12 weeks.",
+   "counter_evidence": "Older reviews from 2013 and 2018 found a small clear rise of about 2 to 3 mg/dL, and so did a 2022 review that mixes in barberry. A 2024 review found a rise only for blends, not for berberine alone. In 84 men, HDL was slightly lower on berberine than on placebo after 12 weeks.",
    "counter_sources": [
     {
      "pmid": "34444711",
@@ -736,6 +736,30 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "Men randomized to berberine had larger reductions in total cholesterol (-0.39 mmol/L, 95% confidence interval (CI) -0.70 to -0.08) and high-density lipoprotein cholesterol (-0.07 mmol/L, 95% CI -0.13 to -0.01) after 12 weeks.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30466986",
+     "doi": "10.1016/j.phymed.2018.09.212",
+     "title": "Efficacy and safety of berberine for dyslipidaemias: A systematic review and meta-analysis of randomized clinical trials.",
+     "first_author": "Ju J",
+     "year": 2018,
+     "journal": "Phytomedicine",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Berberine also increased the level of high-density lipoprotein cholesterol (HDL-C) when used alone (MD = 0.08 mmol/l 95% CI [0.03, 0.12], p = 0.001).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37183391",
+     "doi": "10.1080/19390211.2023.2212762",
+     "title": "Impact of Berberine or Berberine Combination Products on Lipoprotein, Triglyceride and Biological Safety Marker Concentrations in Patients with Hyperlipidemia: A Systematic Review and Meta-Analysis.",
+     "first_author": "Hernandez AV",
+     "year": 2024,
+     "journal": "J Diet Suppl",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Products with berberine alone had less robust effects on TC (MD -12.08 mg/dL [95%CI: -21.79 to -2.37]), LDL (MD -9.26 mg/dL [95%CI: -20.31 to 1.78]), and HDL (MD 1.38 mg/dL [95%CI: -1.27 to 4.03])",
      "funding_or_coi": null
     }
    ],

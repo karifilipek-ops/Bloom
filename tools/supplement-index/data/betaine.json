@@ -1029,21 +1029,11 @@
    "claim": "Testosterone",
    "type": "benefit",
    "applies_to": null,
-   "effect": "trivial",
-   "direction": "improves",
-   "studies": 4,
-   "studies_basis": "No pooled number exists. Hand count of placebo-controlled trials that measured testosterone.",
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 2,
+   "studies_basis": "No pooled number exists. Hand count of placebo-controlled trials in adults that measured testosterone: one in men, one in women. Two small trials in teenage boys are described in the groups and not counted, because puberty moves testosterone by itself.",
    "counted_trials": [
-    {
-     "pmid": "33663545",
-     "who": "Nobari 2021",
-     "result": "benefit"
-    },
-    {
-     "pmid": "35599921",
-     "who": "Arazi 2022",
-     "result": "benefit"
-    },
     {
      "pmid": "37409757",
      "who": "Zawieja 2023",
@@ -1060,7 +1050,7 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "The one trial in adult men found a rise too small to matter, and the one in women found none. The two big jumps were in teenage boys.",
+   "grade_reason": "Too few trials to call. One trial in adult men found a small rise, one in women found none, and the two big jumps were in small groups of teenage boys.",
    "safety_label": null,
    "effect_number": "Adult men: about 30 ng/dL more than placebo (up 7%). Women: no change.",
    "real_life": "For a grown man, about 30 ng/dL. We don't count a change as noticeable until about 100.",
@@ -1080,7 +1070,7 @@
    ],
    "dose": "2 to 5 g a day",
    "duration": "2 to 14 weeks",
-   "plain_english": "Don't buy it as a testosterone booster. The one trial in adult men found a bump of about 7%, too small to notice, and they gained no extra muscle. The dramatic numbers you may see quoted come from small trials in teenage boys.",
+   "plain_english": "Too early to call, so don't buy it as a testosterone booster. The one trial in adult men found a bump of about 7% over 3 weeks, and they gained no extra muscle. The dramatic numbers you may see quoted come from small trials in teenage boys.",
    "sources": [
     {
      "pmid": "37409757",

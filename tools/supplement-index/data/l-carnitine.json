@@ -2567,24 +2567,24 @@
    "id": "blood-glucose",
    "claim": "Blood Glucose",
    "type": "benefit",
-   "applies_to": null,
-   "effect": "trivial",
+   "applies_to": "People with high blood sugar",
+   "effect": "mixed",
    "direction": "improves",
-   "studies": 38,
-   "studies_basis": "38 trials in the Mansouri Zarandi 2026 meta-analysis.",
-   "participants": 2523,
-   "consistency": "moderate",
+   "studies": 19,
+   "studies_basis": "The people with diabetes or prediabetes in the Mansouri Zarandi 2026 meta-analysis: 19 results. The whole review has 38 trials of fasting blood sugar in all kinds of adults.",
+   "participants": null,
+   "consistency": "low",
    "quality": "serious_concerns",
-   "grade": "D",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "The average drop is about 3 points, too small to matter, and it wasn't clear in people without diabetes.",
+   "grade_reason": "In people with high blood sugar, a 2022 review found a clear drop of about 7 points, while the newest review found about 4 and couldn't rule out chance. Many of the trials were weak. People without diabetes saw no clear change.",
    "safety_label": null,
-   "effect_number": "Fasting blood sugar 2.9 mg/dL lower (95% CI 0.6 to 5.2). HbA1c, a 3-month average: 0.26 points lower (0.01 to 0.51).",
-   "real_life": "About 3 points on a fasting test, less than it moves from one day to the next.",
+   "effect_number": "Diabetes or prediabetes, fasting blood sugar: 4.1 mg/dL lower (95% CI 8.4 lower to 0.1 higher), 19 results, in the 2026 review; 6.6 lower (3.2 to 9.9), 17 results, in a 2022 review of people with diabetes. Everyone pooled: 2.9 lower (0.6 to 5.2). HbA1c, a 3-month average, everyone pooled: 0.26 points lower (0.01 to 0.51).",
+   "real_life": "If it works, a fasting reading of 140 becomes about 133 to 136.",
    "groups": [
     {
      "group": "People without diabetes",
-     "finding": "No clear change."
+     "finding": "No clear change: 1.4 mg/dL lower (4.0 lower to 1.2 higher) in the 2022 review."
     },
     {
      "group": "People with diabetes",
@@ -2597,7 +2597,7 @@
    ],
    "dose": "Usually 1 to 3 g a day",
    "duration": "Weeks to months",
-   "plain_english": "On average, blood sugar drops a hair. If you're healthy, it won't change anything. If you have diabetes, a small drop is possible, but it's no stand-in for your meds.",
+   "plain_english": "If your blood sugar is normal, don't expect carnitine to change it. If it's high, it might bring it down a few points, but it doesn't replace your medicine. One review found a clear drop in people with diabetes, and a newer one couldn't rule out chance.",
    "sources": [
     {
      "pmid": "43229263",
@@ -2608,7 +2608,7 @@
      "journal": "Nutrition & metabolism",
      "type": "meta-analysis",
      "read": "full_text",
-     "finding_quote": null,
+     "finding_quote": "carnitine supplementation was associated with a modest, statistically significant reduction in FBS compared with control (WMD: -2.92 mg/dL; 95% CI: -5.20 to -0.64",
      "funding_or_coi": null
     },
     {
@@ -2620,11 +2620,11 @@
      "journal": "Frontiers in nutrition",
      "type": "meta-analysis",
      "read": "full_text",
-     "finding_quote": null,
+     "finding_quote": "diabetic patients [WMD = −6.55 mg/dl; 95% CI, −9.92 to −3.18",
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2022 review of 41 trials found a drop of about 7 points in people with diabetes.",
+   "counter_evidence": "Everyone pooled together, the drop is small but clear, about 3 points across 38 trials. The newest review rates the certainty as low.",
    "counter_sources": [
     {
      "pmid": "36704801",
@@ -2635,7 +2635,7 @@
      "journal": "Frontiers in nutrition",
      "type": "meta-analysis",
      "read": "full_text",
-     "finding_quote": null,
+     "finding_quote": "diabetic patients [WMD = −6.55 mg/dl; 95% CI, −9.92 to −3.18",
      "funding_or_coi": null
     }
    ]

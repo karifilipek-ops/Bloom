@@ -1,0 +1,3038 @@
+{
+ "items": [
+  {
+   "slug": "magnesium",
+   "claim": "LDL Cholesterol",
+   "now": "D/trivial",
+   "examine": "Not visible in the searches.",
+   "verdict": "change",
+   "new": {
+    "id": "ldl-cholesterol",
+    "claim": "LDL Cholesterol",
+    "type": "benefit",
+    "applies_to": null,
+    "effect": "trivial",
+    "direction": "improves",
+    "studies": 26,
+    "studies_basis": "Newest meta-analysis (Mohammadi, 2026): 30 comparisons for LDL. Leaving out extra groups from the same trial and trials that used magnesium in water gives at least 26 separate trials.",
+    "participants": 1571,
+    "consistency": "moderate",
+    "quality": "serious_concerns",
+    "grade": "C",
+    "grade_override": null,
+    "grade_reason": "The drop is real in the numbers but only about 3 points, which is tiny. The reviewers rated the evidence very low certainty, and a 2025 review found no clear drop.",
+    "safety_label": null,
+    "effect_number": "3.2 mg/dL lower (95% CI 1.2 to 5.3)",
+    "real_life": "For example 130 down to about 127 mg/dL. Too small to matter on its own.",
+    "groups": [],
+    "dose": "Usually 300 mg a day or more",
+    "duration": "12 weeks or longer",
+    "plain_english": "Magnesium may nudge LDL (the bad cholesterol) down by about 3 points. That's tiny, the evidence is shaky, and another recent review found no clear drop. Don't buy it for your cholesterol.",
+    "sources": [
+     {
+      "pmid": "42588058",
+      "doi": "10.3390/nu18152435",
+      "title": "Comprehensive Effects of Magnesium Supplementation on Cardiometabolic Risk Factors: A Systematic Review and Dose-Response Meta-Analysis",
+      "first_author": "Mohammadi",
+      "year": 2026,
+      "journal": "Nutrients",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "Mg supplementation considerably decreased TG (WMD: −9.24 mg/dL, 95% CI: −16.87 to −1.61) and LDL-C levels (WMD: −3.21 mg/dL, 95% CI: −5.27, −1.15) in comparison with the placebo group",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "A 2025 review found no clear change in LDL (1.7 mg/dL higher, and the true number could be anywhere from 0.8 lower to 4.2 higher). In prediabetes there was no clear change in LDL, and a 24 week trial in overweight adults found no change in blood fats.",
+    "counter_sources": [
+     {
+      "pmid": "39905454",
+      "doi": "10.1186/s12937-025-01085-w",
+      "title": "The effect of magnesium supplementation on serum concentration of lipid profile: an updated systematic review and dose-response meta-analysis on randomized controlled trials.",
+      "first_author": "Hariri",
+      "year": 2025,
+      "journal": "Nutrition journal",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "The pooled estimates showed no significant differences in serum levels of TC, TG, and LDL-C between the magnesium group and comparison group",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "41641401",
+      "doi": "10.1007/s40200-025-01853-9",
+      "title": "Impact of oral magnesium supplementation on glycemic and cardiometabolic outcomes in prediabetic adults: a systematic review and meta-analysis",
+      "first_author": "Basit",
+      "year": 2026,
+      "journal": "Journal of diabetes and metabolic disorders",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "Blood pressure, adiposity measures, LDL-C, and hs-CRP showed no significant changes.",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "28273891",
+      "doi": "10.1038/s41598-017-00205-9",
+      "title": "Effects of long-term magnesium supplementation on endothelial function and cardiometabolic risk markers: A randomized controlled trial in overweight/obese adults",
+      "first_author": "Joris",
+      "year": 2017,
+      "journal": "Scientific reports",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "no effects on serum lipids, plasma glucose, insulin sensitivity, and low-grade systemic inflammation were observed",
+      "funding_or_coi": null
+     }
+    ],
+    "studies_min": true
+   },
+   "why": "The newest review pooled at least 26 trials and found LDL about 3 points lower, with a range that is clear of zero, so it's a real but tiny drop and moves to a C under the new rule. Examine's grade for LDL wasn't visible, so this change comes from the rule and the studies alone.",
+   "evidence": [
+    {
+     "pmid": "42588058",
+     "doi": "10.3390/nu18152435",
+     "quote": "Mg supplementation considerably decreased TG (WMD: −9.24 mg/dL, 95% CI: −16.87 to −1.61) and LDL-C levels (WMD: −3.21 mg/dL, 95% CI: −5.27, −1.15) in comparison with the placebo group"
+    },
+    {
+     "pmid": "42588058",
+     "doi": "10.3390/nu18152435",
+     "quote": "Very low-certainty evidence was detected for TG and LDL-C."
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Checked in PubMed: LDL -3.21 mg/dL (-5.27 to -1.15), clear of zero and under our 5-point line, very low certainty. The review warns of missing unfavourable trials and one trial it leans on, so C is as high as it goes. I did not recount the 'at least 26' trials myself. Examine's LDL grade wasn't visible to me either."
+  },
+  {
+   "slug": "magnesium",
+   "claim": "Triglycerides",
+   "now": "no row",
+   "examine": "Listed on the page, grade not visible.",
+   "verdict": "add",
+   "new": {
+    "id": "triglycerides",
+    "claim": "Triglycerides",
+    "type": "benefit",
+    "applies_to": null,
+    "effect": "trivial",
+    "direction": "improves",
+    "studies": 37,
+    "studies_basis": "Newest meta-analysis (Mohammadi, 2026): 41 comparisons for triglycerides. Counting each trial once and leaving out magnesium in water gives at least 37 separate trials.",
+    "participants": 2328,
+    "consistency": "moderate",
+    "quality": "serious_concerns",
+    "grade": "C",
+    "grade_override": null,
+    "grade_reason": "The drop is real in the numbers but only about 9 points, just under the 10 we count as noticeable. The reviewers rated the evidence very low certainty, and another review found no clear change.",
+    "safety_label": null,
+    "effect_number": "9.2 mg/dL lower (95% CI 1.6 to 16.9)",
+    "real_life": "For example 150 down to about 141 mg/dL. Too small to matter on its own.",
+    "groups": [
+     {
+      "group": "High triglycerides at the start (150 mg/dL or more)",
+      "finding": "The drop was bigger in this group in the 2026 review."
+     },
+     {
+      "group": "Prediabetes",
+      "finding": "About 15 mg/dL lower in a review of 5 trials."
+     }
+    ],
+    "dose": "Usually 300 mg a day or more",
+    "duration": "12 weeks or longer",
+    "plain_english": "Magnesium may lower triglycerides (a fat in your blood) by about 9 points. That's a tiny change, and a second review found no clear drop. If yours are high, talk to your doctor about what works better.",
+    "sources": [
+     {
+      "pmid": "42588058",
+      "doi": "10.3390/nu18152435",
+      "title": "Comprehensive Effects of Magnesium Supplementation on Cardiometabolic Risk Factors: A Systematic Review and Dose-Response Meta-Analysis",
+      "first_author": "Mohammadi",
+      "year": 2026,
+      "journal": "Nutrients",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "Mg supplementation considerably decreased TG (WMD: −9.24 mg/dL, 95% CI: −16.87 to −1.61) and LDL-C levels (WMD: −3.21 mg/dL, 95% CI: −5.27, −1.15) in comparison with the placebo group",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "A 2025 review found no clear change (2.1 mg/dL lower, and the true number could be anywhere from 6.4 lower to 2.2 higher). A 24 week trial in overweight adults found no change in blood fats.",
+    "counter_sources": [
+     {
+      "pmid": "39905454",
+      "doi": "10.1186/s12937-025-01085-w",
+      "title": "The effect of magnesium supplementation on serum concentration of lipid profile: an updated systematic review and dose-response meta-analysis on randomized controlled trials.",
+      "first_author": "Hariri",
+      "year": 2025,
+      "journal": "Nutrition journal",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "The pooled estimates showed no significant differences in serum levels of TC, TG, and LDL-C between the magnesium group and comparison group",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "28273891",
+      "doi": "10.1038/s41598-017-00205-9",
+      "title": "Effects of long-term magnesium supplementation on endothelial function and cardiometabolic risk markers: A randomized controlled trial in overweight/obese adults",
+      "first_author": "Joris",
+      "year": 2017,
+      "journal": "Scientific reports",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "no effects on serum lipids, plasma glucose, insulin sensitivity, and low-grade systemic inflammation were observed",
+      "funding_or_coi": null
+     }
+    ],
+    "studies_min": true
+   },
+   "why": "Pooled together, trials show triglycerides (a blood fat) about 9 points lower, with a range that is clear of zero but just under our 10-point line, so it's a tiny drop. A second recent review found no clear change, so a C is as high as it goes.",
+   "evidence": [
+    {
+     "pmid": "42588058",
+     "doi": "10.3390/nu18152435",
+     "quote": "Mg supplementation considerably decreased TG (WMD: −9.24 mg/dL, 95% CI: −16.87 to −1.61) and LDL-C levels (WMD: −3.21 mg/dL, 95% CI: −5.27, −1.15) in comparison with the placebo group"
+    },
+    {
+     "pmid": "42588058",
+     "doi": "10.3390/nu18152435",
+     "quote": "Very low-certainty evidence was detected for TG and LDL-C."
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Checked: -9.24 mg/dL (-16.87 to -1.61), just under our 10-point line, very low certainty. A second small review (5 trials, 384 people) found a drop of 14.57. C holds. I did not recount the trials."
+  },
+  {
+   "slug": "magnesium",
+   "claim": "HDL Cholesterol",
+   "now": "no row",
+   "examine": "D, no effect.",
+   "verdict": "add",
+   "new": {
+    "id": "hdl-cholesterol",
+    "claim": "HDL Cholesterol",
+    "type": "benefit",
+    "applies_to": null,
+    "effect": "trivial",
+    "direction": "improves",
+    "studies": 36,
+    "studies_basis": "Newest meta-analysis (Mohammadi, 2026): 40 comparisons for HDL. Counting each trial once and leaving out magnesium in water gives at least 36 separate trials.",
+    "participants": 2402,
+    "consistency": "moderate",
+    "quality": "some_concerns",
+    "grade": "C",
+    "grade_override": null,
+    "grade_reason": "Two reviews agree on a real rise, but it's only 1 to 2 points, which is tiny. The single trials disagree with each other a lot.",
+    "safety_label": null,
+    "effect_number": "1.45 mg/dL higher (95% CI 0.37 to 2.54)",
+    "real_life": "For example 50 up to about 51 mg/dL. Too small to notice.",
+    "groups": [
+     {
+      "group": "Prediabetes",
+      "finding": "About 4 mg/dL higher in a review of 5 trials, still small."
+     }
+    ],
+    "dose": "Usually 300 mg a day or more",
+    "duration": "12 weeks or longer",
+    "plain_english": "Magnesium may lift HDL (the good cholesterol) by 1 to 2 points. That's tiny, and it isn't shown to protect your heart. It's not a reason to buy it.",
+    "sources": [
+     {
+      "pmid": "42588058",
+      "doi": "10.3390/nu18152435",
+      "title": "Comprehensive Effects of Magnesium Supplementation on Cardiometabolic Risk Factors: A Systematic Review and Dose-Response Meta-Analysis",
+      "first_author": "Mohammadi",
+      "year": 2026,
+      "journal": "Nutrients",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "HDL-C levels significantly increased following Mg supplementation (WMD: 1.45 mg/dL, 95% CI: 0.37, 2.54).",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "39905454",
+      "doi": "10.1186/s12937-025-01085-w",
+      "title": "The effect of magnesium supplementation on serum concentration of lipid profile: an updated systematic review and dose-response meta-analysis on randomized controlled trials.",
+      "first_author": "Hariri",
+      "year": 2025,
+      "journal": "Nutrition journal",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "However, magnesium significantly increased HDL-C (WMD = 1.21 mg/dl, 95% CI: 0.58 to 1.85, P < 0.001, I^2^ = 99.5).",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "A 24 week trial of 350 mg a day in overweight adults found no change in blood fats.",
+    "counter_sources": [
+     {
+      "pmid": "28273891",
+      "doi": "10.1038/s41598-017-00205-9",
+      "title": "Effects of long-term magnesium supplementation on endothelial function and cardiometabolic risk markers: A randomized controlled trial in overweight/obese adults",
+      "first_author": "Joris",
+      "year": 2017,
+      "journal": "Scientific reports",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "no effects on serum lipids, plasma glucose, insulin sensitivity, and low-grade systemic inflammation were observed",
+      "funding_or_coi": null
+     }
+    ],
+    "studies_min": true
+   },
+   "why": "Two recent reviews both find HDL (the good cholesterol) up by a little over 1 point, with ranges clear of zero. Examine calls that no effect; we call it a tiny improvement, and we agree it's too small to notice.",
+   "evidence": [
+    {
+     "pmid": "42588058",
+     "doi": "10.3390/nu18152435",
+     "quote": "HDL-C levels significantly increased following Mg supplementation (WMD: 1.45 mg/dL, 95% CI: 0.37, 2.54)."
+    },
+    {
+     "pmid": "39905454",
+     "doi": "10.1186/s12937-025-01085-w",
+     "quote": "However, magnesium significantly increased HDL-C (WMD = 1.21 mg/dl, 95% CI: 0.58 to 1.85, P < 0.001, I^2^ = 99.5)."
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Checked: +1.45 mg/dL (0.37 to 2.54), clear of zero and far under our 5-point line, low certainty. C under the new rule. Examine shows a D with no effect in my search. I did not recount the trials."
+  },
+  {
+   "slug": "magnesium",
+   "claim": "Preeclampsia",
+   "now": "no row",
+   "examine": "A in our earlier notes; blank in one later search.",
+   "verdict": "add",
+   "new": {
+    "id": "preeclampsia",
+    "claim": "Preeclampsia",
+    "type": "benefit",
+    "applies_to": "Pregnant people",
+    "effect": "mixed",
+    "direction": "improves",
+    "studies": 7,
+    "studies_basis": "Yuan 2022: 7 randomized trials of magnesium pills in pregnancy.",
+    "participants": 2653,
+    "consistency": "low",
+    "quality": "some_concerns",
+    "grade": "C",
+    "grade_override": null,
+    "grade_reason": "One review found about a quarter fewer cases, but not in women at ordinary risk. A Cochrane review found no clear drop and said the evidence is too weak.",
+    "safety_label": null,
+    "effect_number": "RR 0.76 (95% CI 0.59 to 0.98), 7 trials. Ordinary-risk women: RR 0.91 (0.67 to 1.25). Cochrane 2014: RR 0.87 (0.58 to 1.32), 3 trials",
+    "real_life": "On paper about a quarter fewer cases. For women at ordinary risk, there's no clear drop.",
+    "groups": [
+     {
+      "group": "Women at ordinary risk",
+      "finding": "No clear drop: RR 0.91 (0.67 to 1.25)."
+     },
+     {
+      "group": "Trials that included high-risk women",
+      "finding": "About half as many cases: RR 0.54 (0.35 to 0.83)."
+     },
+     {
+      "group": "Severe preeclampsia",
+      "finding": "No clear drop, from only 2 trials."
+     }
+    ],
+    "dose": "Varied between trials",
+    "duration": "During pregnancy",
+    "plain_english": "Preeclampsia is dangerous high blood pressure in pregnancy. Magnesium pills might lower the risk for women who are already at high risk, but reviews disagree, and there's no clear gain at ordinary risk. Don't start it on your own: ask your midwife or doctor. The magnesium drip hospitals use is a different thing.",
+    "sources": [
+     {
+      "pmid": "34775542",
+      "doi": "10.1007/s12011-021-02976-9",
+      "title": "Oral Magnesium Supplementation for the Prevention of Preeclampsia: a Meta-analysis or Randomized Controlled Trials",
+      "first_author": "Yuan",
+      "year": 2022,
+      "journal": "Biological Trace Element Research",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "oral magnesium supplementation during pregnancy significantly reduced the risk of preeclampsia (risk ratio [RR]: 0.76, 95% confidence interval [CI]: 0.59 to 0.98, P = 0.04)",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "The Cochrane review of 10 pregnancy trials found no clear drop in preeclampsia. Only 2 of its trials were high quality, and those 2 showed no difference.",
+    "counter_sources": [
+     {
+      "pmid": "24696187",
+      "doi": "10.1002/14651858.CD000937.pub2",
+      "title": "Magnesium supplementation in pregnancy",
+      "first_author": "Makrides",
+      "year": 2014,
+      "journal": "Cochrane Database of Systematic Reviews",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "There is not enough high-quality evidence to show that dietary magnesium supplementation during pregnancy is beneficial.",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "One review of 7 trials found fewer cases, but only when higher-risk women were included, and the Cochrane review found no clear drop. Examine rates this near the top; we can't, because reviews disagree and women with ordinary risk saw no clear gain.",
+   "evidence": [
+    {
+     "pmid": "34775542",
+     "doi": "10.1007/s12011-021-02976-9",
+     "quote": "oral magnesium supplementation during pregnancy significantly reduced the risk of preeclampsia (risk ratio [RR]: 0.76, 95% confidence interval [CI]: 0.59 to 0.98, P = 0.04)"
+    },
+    {
+     "pmid": "34775542",
+     "doi": "10.1007/s12011-021-02976-9",
+     "quote": "oral magnesium supplementation did not significantly reduce the risk of preeclampsia in normal pregnant women (RR: 0.91, 95% CI: 0.67 to 1.25, P = 0.57)"
+    },
+    {
+     "pmid": "24696187",
+     "doi": "10.1002/14651858.CD000937.pub2",
+     "quote": "There is not enough high-quality evidence to show that dietary magnesium supplementation during pregnancy is beneficial."
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Checked: the newer review has RR 0.76 from 7 trials (2,653 women) and Cochrane has 0.87 from 3 trials, not clear. A real split, so mixed and C."
+  },
+  {
+   "slug": "magnesium",
+   "claim": "Endurance",
+   "now": "no row",
+   "examine": "C, moderate improvement (shown as \"aerobic exercise metrics\").",
+   "verdict": "add",
+   "new": {
+    "id": "endurance",
+    "claim": "Endurance",
+    "type": "benefit",
+    "applies_to": null,
+    "effect": "none",
+    "direction": "neutral",
+    "studies": 8,
+    "studies_basis": "Counted by hand: 8 controlled trials of magnesium alone that measured endurance. Six found no gain, one was worse on fitness, one was better. Trials of magnesium mixed with other ingredients and trials in heart patients are left out.",
+    "counted_trials": [
+     {
+      "pmid": "2133623",
+      "who": "Rüddel 1990",
+      "result": "none"
+     },
+     {
+      "pmid": "1299490",
+      "who": "Terblanche 1992",
+      "result": "none"
+     },
+     {
+      "pmid": "9794094",
+      "who": "Golf 1998",
+      "result": "benefit"
+     },
+     {
+      "pmid": "11252079",
+      "who": "Finstad 2001",
+      "result": "none"
+     },
+     {
+      "pmid": "24149738",
+      "who": "Kass 2013",
+      "result": "none"
+     },
+     {
+      "pmid": "24015935",
+      "who": "Setaro 2014",
+      "result": "none"
+     },
+     {
+      "pmid": "31624951",
+      "who": "Steward 2019",
+      "result": "none"
+     },
+     {
+      "pmid": "40077784",
+      "who": "Bomar 2025",
+      "result": "worse"
+     }
+    ],
+    "participants": 164,
+    "consistency": "moderate",
+    "quality": "some_concerns",
+    "grade": "D",
+    "grade_override": null,
+    "grade_reason": "Six of 8 trials found no gain, and one found slightly worse fitness. All of them were small, with 9 to 32 people.",
+    "safety_label": null,
+    "effect_number": "No pooled number. 10 km cycling time in the newest trial: 1,282 seconds with magnesium, 1,281 with placebo.",
+    "real_life": "Zero difference over a 10 km bike time trial. No difference in a marathon either.",
+    "groups": [
+     {
+      "group": "Marathon runners",
+      "finding": "No faster over 42 km in 20 runners."
+     },
+     {
+      "group": "Fitness test (VO2max)",
+      "finding": "Slightly lower on magnesium in the newest trial: 41.3 against 44.4 on placebo."
+     },
+     {
+      "group": "Triathletes",
+      "finding": "Faster swim, bike and run times in one 1998 trial of 23 people using magnesium orotate."
+     }
+    ],
+    "dose": "About 200 to 500 mg a day",
+    "duration": "1 week to 14 weeks",
+    "plain_english": "Magnesium won't make you run, ride or swim for longer or faster if you already get enough. Most trials found no difference, and one found fitness dipped slightly. If a blood test says you're low, fix that for your health, not for your times.",
+    "sources": [
+     {
+      "pmid": "40077784",
+      "doi": "10.3390/nu17050915",
+      "title": "Short-Term Magnesium Supplementation Has Modest Detrimental Effects on Cycle Ergometer Exercise Performance and Skeletal Muscle Mitochondria and Negligible Effects on the Gut Microbiota: A Randomized Crossover Clinical Trial",
+      "first_author": "Bomar",
+      "year": 2025,
+      "journal": "Nutrients",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "The 10 km time trial was unaffected (1282 ± 126 vs. 1281 ± 97 s; p = 0.89).",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "11252079",
+      "doi": "10.1097/00005768-200103000-00024",
+      "title": "The effects of magnesium supplementation on exercise performance.",
+      "first_author": "Finstad",
+      "year": 2001,
+      "journal": "Medicine and science in sports and exercise",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "Four weeks of 212 mg.d-1 Mg oxide supplementation improves resting [iMg] levels but not performance or recovery in physically active women.",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "31624951",
+      "doi": "10.1007/s00421-019-04238-y",
+      "title": "One week of magnesium supplementation lowers IL-6, muscle soreness and increases post-exercise blood glucose in response to downhill running",
+      "first_author": "Steward",
+      "year": 2019,
+      "journal": "European journal of applied physiology",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "did not improve performance or functional measures of recovery",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "1299490",
+      "doi": "10.1123/ijsn.2.2.154",
+      "title": "Failure of magnesium supplementation to influence marathon running performance or recovery in magnesium-replete subjects.",
+      "first_author": "Terblanche",
+      "year": 1992,
+      "journal": "International journal of sport nutrition",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "had no measurable effect on 42-km marathon running performance",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "One small 1998 trial of 23 triathletes found faster times with magnesium orotate, a form most pills don't use.",
+    "counter_sources": [
+     {
+      "pmid": "9794094",
+      "doi": "10.1023/a:1007708918683",
+      "title": "On the significance of magnesium in extreme physical stress.",
+      "first_author": "Golf",
+      "year": 1998,
+      "journal": "Cardiovascular drugs and therapy",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "Swimming, cycling, and running times decreased in the Mg-orotate group compared with the controls.",
+      "funding_or_coi": null
+     }
+    ],
+    "studies_min": true
+   },
+   "why": "We found 8 trials of runners, cyclists, swimmers and other active people: 6 found no gain, 1 found people did slightly worse, and 1 small trial from 1998 found faster times. Examine shows a C with a moderate improvement, but the trials we opened don't back that up.",
+   "evidence": [
+    {
+     "pmid": "40077784",
+     "doi": "10.3390/nu17050915",
+     "quote": "The 10 km time trial was unaffected (1282 ± 126 vs. 1281 ± 97 s; p = 0.89)."
+    },
+    {
+     "pmid": "11252079",
+     "doi": "10.1097/00005768-200103000-00024",
+     "quote": "Four weeks of 212 mg.d-1 Mg oxide supplementation improves resting [iMg] levels but not performance or recovery in physically active women."
+    },
+    {
+     "pmid": "31624951",
+     "doi": "10.1007/s00421-019-04238-y",
+     "quote": "did not improve performance or functional measures of recovery"
+    },
+    {
+     "pmid": "1299490",
+     "doi": "10.1123/ijsn.2.2.154",
+     "quote": "had no measurable effect on 42-km marathon running performance"
+    },
+    {
+     "pmid": "9794094",
+     "doi": "10.1023/a:1007708918683",
+     "quote": "Swimming, cycling, and running times decreased in the Mg-orotate group compared with the controls."
+    }
+   ],
+   "second": "fixed",
+   "second_note": "D stands: I opened all 8 trial abstracts and only one small 1998 trial found faster times. The last sentence hinted that low people would get faster, with no source, so I reworded it."
+  },
+  {
+   "slug": "magnesium",
+   "claim": "Constipation",
+   "now": "B/moderate",
+   "examine": "A in our earlier notes.",
+   "verdict": "keep",
+   "why": "It does work, but only 7 studies with 690 people were in the newest review, and it takes at least 10 trials to earn our A. The same review found better stool frequency in 4 of the 7 and stopped short of recommending it, so B is fair.",
+   "evidence": [
+    {
+     "pmid": "42923351",
+     "doi": "10.7759/cureus.116715",
+     "quote": "Four of seven studies showed statistically significant between-group improvements in stool frequency."
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "B holds. The newest review pools 7 studies and 690 people, only 5 of them randomized. That is under 10, so it can't be the A Examine shows."
+  },
+  {
+   "slug": "magnesium",
+   "claim": "Depression Symptoms",
+   "now": "C/small",
+   "examine": "B in our earlier notes.",
+   "verdict": "keep",
+   "why": "The pooled drop looks big, but it comes from 6 small trials and few of them were well run. That holds it at a C, a letter under Examine.",
+   "evidence": [
+    {
+     "pmid": "38213402",
+     "doi": "10.3389/fpsyt.2023.1333261",
+     "quote": "a significant decline in depression scores due to intervention with magnesium supplements [standardized mean difference (SMD): -0.919, 95% CI: -1.443 to -0.396, p = 0.001]"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "C holds. One pool of 7 small trials (325 people) shows a big drop, but the trials are few, small and weak. Examine's B is one letter up and I don't see the evidence for it."
+  },
+  {
+   "slug": "magnesium",
+   "claim": "Blood Glucose",
+   "now": "C/small",
+   "examine": "B, small improvement.",
+   "verdict": "keep",
+   "why": "We agree on the size: a small drop, mostly in people with high blood sugar. We stay a letter lower because the newest reviews of diabetes and prediabetes disagree on whether the drop is clear.",
+   "evidence": [
+    {
+     "pmid": "42588058",
+     "doi": "10.3390/nu18152435",
+     "quote": "fasting blood glucose (WMD: -3.60 mg/dL; 95% CI: -6.13, -1.06)"
+    },
+    {
+     "pmid": "41641401",
+     "doi": "10.1007/s40200-025-01853-9",
+     "quote": "Magnesium supplementation showed a non-significant reduction in FPG (MD - 4.13 mg/dL)."
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "C holds. Reviews of people with diabetes disagree, which is low consistency under our rules. Vitamin D Blood Glucose now gets the same treatment."
+  },
+  {
+   "slug": "magnesium",
+   "claim": "Sleep Quality",
+   "now": "C/mixed",
+   "examine": "Not visible for sleep quality. Insomnia signs and symptoms: D, no effect.",
+   "verdict": "keep",
+   "why": "The newest review of 12 trials says results point different ways: some people report slightly better sleep, but recordings of sleep are inconsistent. That's a mixed C, a little kinder than Examine's D for insomnia.",
+   "evidence": [
+    {
+     "pmid": "42661485",
+     "doi": "10.1080/19390211.2026.2719670",
+     "quote": "It may provide modest benefits for selected subjective outcomes in some adults, but the findings are inconsistent, and the certainty of the evidence is low or very low."
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "C holds. The newest review (12 trials) says results point different ways, which is a mixed C. Examine's D is for insomnia."
+  },
+  {
+   "slug": "magnesium",
+   "claim": "Migraines",
+   "now": "C/mixed",
+   "examine": "Migraine length: D, no effect. How often and how bad: grade not visible.",
+   "verdict": "keep",
+   "why": "Two 2026 reviews find no clear drop in how often migraines come, while a 2025 one finds about 2.5 fewer attacks. That's a real split, so it stays a mixed C.",
+   "evidence": [
+    {
+     "pmid": "42985988",
+     "doi": "10.1111/head.70268",
+     "quote": "Magnesium showed no detected benefit across outcomes"
+    },
+    {
+     "pmid": "39404918",
+     "doi": "10.1007/s10072-024-07794-0",
+     "quote": "Magnesium supplementation reduced migraine attacks (mean difference (MD) = -2.51)"
+    },
+    {
+     "pmid": "42707444",
+     "doi": "10.3389/fnut.2026.1911863",
+     "quote": "Only magnesium significantly lowered severity"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "C holds. The newest pool is not clear on number of attacks (-0.82, range -2.03 to 0.13) but clear on how bad they are."
+  },
+  {
+   "slug": "magnesium",
+   "claim": "Blood Pressure",
+   "now": "B/small",
+   "examine": "B in our earlier notes, the same as ours.",
+   "verdict": "keep",
+   "why": "The newest review finds the top number about 2.5 points lower, which is just past our line for a small effect. Examine and our page agree.",
+   "evidence": [
+    {
+     "pmid": "42588058",
+     "doi": "10.3390/nu18152435",
+     "quote": "systolic blood pressure (WMD: -2.50 mmHg; 95% CI: -4.08, -0.91)"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "B holds and Examine shows the same."
+  },
+  {
+   "slug": "vitamin-d",
+   "claim": "Cognition",
+   "now": "D/trivial",
+   "examine": "Grade not visible in three searches (memory and working memory are listed with no grade shown; attention shows D, no effect). The only \"moderate improvement\" with a B we could see was for Hashimoto's disease, which may be what you remember.",
+   "verdict": "change",
+   "new": {
+    "id": "cognition",
+    "claim": "Cognition",
+    "type": "benefit",
+    "applies_to": null,
+    "effect": "trivial",
+    "direction": "improves",
+    "studies": 24,
+    "studies_basis": "Chen 2024: 24 trials, all of which tested some kind of thinking skill, average age 65. Its abstract does not say how many of them fed the overall-thinking number.",
+    "participants": 7557,
+    "consistency": "low",
+    "quality": "some_concerns",
+    "grade": "C",
+    "grade_override": null,
+    "grade_reason": "The largest pool of trials finds a real gain, but far too small to notice, and the biggest trials find none. A smaller review found more, but with huge uncertainty.",
+    "safety_label": null,
+    "effect_number": "Hedges' g 0.13 (p = 0.008) for overall thinking; no effect on specific skills such as attention",
+    "real_life": "Too small to notice day to day.",
+    "groups": [
+     {
+      "group": "People who start out low",
+      "finding": "Bigger effect in one review: g 0.48. But a 2025 trial in 620 adults aged 50 and over with low levels and early memory problems found nothing."
+     },
+     {
+      "group": "Vulnerable groups, such as people with memory problems",
+      "finding": "g 0.41 in the same review."
+     },
+     {
+      "group": "Healthy older adults",
+      "finding": "No slower decline over 2 to 3 years in VITAL (about 4,200 people)."
+     },
+     {
+      "group": "Dementia",
+      "finding": "No fewer cases over about 4 years in 2,492 healthy older adults."
+     },
+     {
+      "group": "Adults 60 and over",
+      "finding": "A separate review of 9 trials found a bigger gain, SMD 0.66, but it could be almost anything from nothing to large (95% CI 0.02 to 1.30)."
+     }
+    ],
+    "dose": "2,000 IU a day in the largest vitamin D trials",
+    "duration": "A few months to about 8 years",
+    "plain_english": "Added up, the trials show a very small boost in thinking, a bit bigger in people who start out low. It's too small to notice, and the biggest and most careful trials found no difference. Most of the people tested were older, about 65 on average, so there's little to say about younger adults.",
+    "sources": [
+     {
+      "pmid": "37418225",
+      "doi": "10.1007/s11065-023-09598-z",
+      "title": "Effects of Vitamin D Supplementation on Cognitive Outcomes: A Systematic Review and Meta-Analysis.",
+      "first_author": "Chen",
+      "year": 2024,
+      "journal": "Neuropsychol Rev",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "vitamin D significantly influenced global cognition (Hedges' g = 0.128, p = .008) but not specific cognitive domains",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "42100929",
+      "doi": "10.1093/nutrit/nuaf284",
+      "title": "Effects of Vitamin D Supplementation on Cognitive Function in Older Adults: A Grading of Recommendations Assessment, Development, and Evaluation (GRADE) Methodology-Assessed Systematic Review and Meta-Analysis of Randomized Clinical Trials.",
+      "first_author": "Behrouzi",
+      "year": 2026,
+      "journal": "Nutr Rev",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "compared with controls, vitamin D significantly improved global cognition (SMD, 0.66; 95% CI, 0.02-1.30; P = .04)",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "Large trials found no effect on decline (VITAL), dementia (Finnish Vitamin D Trial) or test scores (VitaMIND, in people with low levels). A review of 20 trials concluded the evidence does not support it.",
+    "counter_sources": [
+     {
+      "pmid": "34853363",
+      "doi": "10.1038/s41598-021-02485-8",
+      "title": "Effect of vitamin D on cognitive decline: results from two ancillary studies of the VITAL randomized trial.",
+      "first_author": "Kang",
+      "year": 2021,
+      "journal": "Sci Rep",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "The pooled mean difference in annual rate of decline (MD) for vitamin D3 versus placebo was 0.01 (95% CI - 0.01, 0.02; p = 0.39).",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "40480279",
+      "doi": "10.1016/j.jamda.2025.105711",
+      "title": "Impact of Vitamin D Supplementation on Cognition in Adults With Mild to Moderate Vitamin D Deficiency: Outcomes From the VitaMIND Randomized Controlled Trial.",
+      "first_author": "Corbett",
+      "year": 2025,
+      "journal": "J Am Med Dir Assoc",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "Vitamin D supplementation produced no measurable improvement in cognitive outcomes in older adults with mild to moderate vitamin D deficiency.",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "34806158",
+      "doi": "10.1007/s40263-021-00876-z",
+      "title": "Vitamin D Supplementation and Cognition in Adults: A Systematic Review of Randomized Controlled Trials.",
+      "first_author": "Beauchet",
+      "year": 2021,
+      "journal": "CNS Drugs",
+      "type": "systematic review",
+      "read": "abstract",
+      "finding_quote": "This systematic review of RCTs does not support a role for vitamin D supplementation in enhancing cognition in adults.",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "40243375",
+      "doi": "10.1093/gerona/glaf077",
+      "title": "The Effect of Vitamin D3 Supplementation on the Incidence of Diagnosed Dementia Among Healthy Older Adults-The Finnish Vitamin D Trial.",
+      "first_author": "Lönnroos",
+      "year": 2025,
+      "journal": "J Gerontol A Biol Sci Med Sci",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "Five-year, medium-dose or high-dose vitamin D3 supplementation did not affect the dementia incidence in this largely vitamin D-sufficient older population.",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "33170239",
+      "doi": "10.1001/jama.2020.16909",
+      "title": "Effect of Vitamin D Supplementation, Omega-3 Fatty Acid Supplementation, or a Strength-Training Exercise Program on Clinical Outcomes in Older Adults: The DO-HEALTH Randomized Clinical Trial.",
+      "first_author": "Bischoff-Ferrari",
+      "year": 2020,
+      "journal": "JAMA",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "No effects were found on the outcomes of SPPB, MoCA, and incidence of nonvertebral fractures",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "The biggest pool of 24 trials finds a real but tiny gain in overall thinking, so under the new rule this goes from a D to a C. It doesn't reach a B, because the largest and most careful trials found no difference and one review's bigger number could be almost anything.",
+   "evidence": [
+    {
+     "pmid": "37418225",
+     "doi": "10.1007/s11065-023-09598-z",
+     "quote": "vitamin D significantly influenced global cognition (Hedges' g = 0.128, p = .008) but not specific cognitive domains"
+    },
+    {
+     "pmid": "42100929",
+     "doi": "10.1093/nutrit/nuaf284",
+     "quote": "compared with controls, vitamin D significantly improved global cognition (SMD, 0.66; 95% CI, 0.02-1.30; P = .04)"
+    },
+    {
+     "pmid": "40480279",
+     "doi": "10.1016/j.jamda.2025.105711",
+     "quote": "Vitamin D supplementation produced no measurable improvement in cognitive outcomes in older adults with mild to moderate vitamin D deficiency."
+    }
+   ],
+   "second": "fixed",
+   "second_note": "C stands: 24 trials, 7,557 people, g 0.128, p = 0.008, so real but tiny. Not a B: VITAL, VitaMIND and the Finnish trial found nothing, and the other review's range runs from 0.02 to 1.30. The row said almost everyone tested was over 60, but the source only gives an average age of 65, so I fixed that. Examine's cognition grade wasn't visible in two more searches. The B with a moderate improvement showed up next to other conditions, not cognition."
+  },
+  {
+   "slug": "vitamin-d",
+   "claim": "Sleep Quality",
+   "now": "D/trivial",
+   "examine": "Not visible in the searches.",
+   "verdict": "change",
+   "new": {
+    "id": "sleep-quality",
+    "claim": "Sleep Quality",
+    "type": "benefit",
+    "applies_to": null,
+    "effect": "trivial",
+    "direction": "improves",
+    "studies": 9,
+    "studies_basis": "Counted by hand: the 4 trials that used the standard sleep questionnaire in Abboud 2022 (Ghaderi 2017, Majid 2018 and Mirzaei 2018 better; Mason 2016 no difference), plus 5 more we opened. Larsen 2021, Rajabi-Naeeni 2021, Miao 2024 and Charoenporn 2024 found no difference from vitamin D alone. Alipouri 2023 was split: vitamin D helped when added to exercise, with no gain reported for vitamin D alone. The Women's Health Initiative is left out because it tested calcium and vitamin D together. The two pooled results use only 3 and 5 trials.",
+    "counted_trials": [
+     {
+      "pmid": "28642082",
+      "who": "Ghaderi 2017",
+      "result": "benefit"
+     },
+     {
+      "pmid": "28475473",
+      "who": "Majid 2018",
+      "result": "benefit"
+     },
+     {
+      "pmid": "30159280",
+      "who": "Mirzaei 2018 (from a review)",
+      "result": "benefit"
+     },
+     {
+      "pmid": "27687537",
+      "who": "Mason 2016",
+      "result": "none"
+     },
+     {
+      "pmid": "34473420",
+      "who": "Rajabi-Naeeni 2021",
+      "result": "none"
+     },
+     {
+      "pmid": "34881361",
+      "who": "Larsen 2021",
+      "result": "none"
+     },
+     {
+      "pmid": "38366270",
+      "who": "Miao 2024",
+      "result": "none"
+     },
+     {
+      "pmid": "39072958",
+      "who": "Charoenporn 2024",
+      "result": "none"
+     },
+     {
+      "pmid": "37146906",
+      "who": "Alipouri 2023",
+      "result": "split"
+     }
+    ],
+    "participants": null,
+    "consistency": "low",
+    "quality": "some_concerns",
+    "grade": "C",
+    "grade_override": null,
+    "grade_reason": "The best pooled result is a real but tiny gain of about 1.3 points on a 21-point sleep score, under the 1.5 we count as noticeable. It only just clears zero, and 5 of the 9 trials found no difference.",
+    "safety_label": null,
+    "effect_number": "PSQI -1.32 points (95% CI -2.55 to -0.09), pooled from 5 trials; an often-quoted pool of only 3 trials says -2.33 (-3.09 to -1.57)",
+    "real_life": "About 1.3 points better on a 21-point sleep score, on average. A 3-trial review that gets quoted a lot says 2.3 points.",
+    "groups": [
+     {
+      "group": "Poor sleepers",
+      "finding": "Better sleep scores than placebo in one trial of 89 people."
+     },
+     {
+      "group": "Adults with low vitamin D",
+      "finding": "No change in sleep length, insomnia or daytime sleepiness over 4 months (189 people)."
+     },
+     {
+      "group": "Overweight women after menopause",
+      "finding": "No benefit over 12 months, and those whose levels rose most slept slightly worse (218 women)."
+     },
+     {
+      "group": "People with prediabetes",
+      "finding": "No clear gain from vitamin D on its own over 24 weeks."
+     }
+    ],
+    "dose": "Varied; the positive trials mostly used 50,000 IU every week or two",
+    "duration": "8 to 12 weeks in the positive trials",
+    "plain_english": "Vitamin D may improve sleep a tiny bit, but probably not in a way you'd notice. The trials that found better sleep were small and in people with sleep trouble or other health problems. Five of the 9 trials found no difference.",
+    "sources": [
+     {
+      "pmid": "35268051",
+      "doi": "10.3390/nu14051076",
+      "title": "Vitamin D Supplementation and Sleep: A Systematic Review and Meta-Analysis of Intervention Studies.",
+      "first_author": "Abboud",
+      "year": 2022,
+      "journal": "Nutrients",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "a statistically significant decrease in the Pittsburgh Sleep Quality Index with VDS compared with placebo (mean difference, −2.33 (95% CI, −3.09, −1.57); p < 0.001; I2 = 0%)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "28475473",
+      "doi": "10.1080/1028415X.2017.1317395",
+      "title": "The effect of vitamin D supplement on the score and quality of sleep in 20-50 year-old people with sleep disorders compared with control group.",
+      "first_author": "Majid",
+      "year": 2018,
+      "journal": "Nutr Neurosci",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "at the end of the study sleep score (PSQI) reduced significantly in vitamin recipients as compared with placebo recipients (P < 0.05)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "35578558",
+      "doi": "10.1177/02601060221082367",
+      "title": "The effect of vitamin D on sleep quality: A systematic review and meta-analysis.",
+      "first_author": "Mirzaei-Azandaryani",
+      "year": 2022,
+      "journal": "Nutr Health",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "The results of the meta-analysis showed that the use of vitamin D supplementation significantly improves sleep quality (MD: -1.32; 95%CI: -2.55 to -0.09; P = 0.04).",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "Five of the 9 trials found no difference in sleep from vitamin D on its own, and in one of the positive ones both groups were also taking a sleep-inducing medicine. One of the five gave 189 people with low levels vitamin D or a dummy pill for 4 months and saw no change in sleep length, insomnia or daytime sleepiness. In a 12-month trial, women whose vitamin D rose the most reported worse sleep.",
+    "counter_sources": [
+     {
+      "pmid": "34881361",
+      "doi": "10.1016/j.sleepx.2021.100040",
+      "title": "No improvement of sleep from vitamin D supplementation: insights from a randomized controlled trial.",
+      "first_author": "Larsen",
+      "year": 2021,
+      "journal": "Sleep Med X",
+      "type": "RCT",
+      "read": "full_text",
+      "finding_quote": "After four months, we found no statistically significant differences between the intervention groups in any of the assessed sleep outcomes",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "27687537",
+      "doi": "10.1016/j.ypmed.2016.09.035",
+      "title": "Repletion of vitamin D associated with deterioration of sleep quality among postmenopausal women.",
+      "first_author": "Mason",
+      "year": 2016,
+      "journal": "Prev Med",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "a greater magnitude of change in serum 25(OH)D was associated with an increased need to take medications to sleep (p_trend_=0.01) and overall worse sleep quality (p_trend_<0.01)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "39072958",
+      "doi": "10.1111/pcn.13716",
+      "title": "Effects of an 8-week high-dose vitamin D supplementation on fatigue and neuropsychiatric manifestations in post-COVID syndrome: A randomized controlled trial.",
+      "first_author": "Charoenporn",
+      "year": 2024,
+      "journal": "Psychiatry Clin Neurosci",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "No significant differences were observed in PSQI, DASS-depression, TMT, IL-6, or CRP levels.",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "38366270",
+      "doi": "10.1007/s00394-024-03345-7",
+      "title": "Effects of vitamin D and/or calcium intervention on sleep quality in individuals with prediabetes: a post hoc analysis of a randomized controlled trial.",
+      "first_author": "Miao",
+      "year": 2024,
+      "journal": "Eur J Nutr",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "the total PSQI score in vitamin D + calcium group was lower compared to the preintervention levels",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "A pool of 5 trials found sleep scores about 1.3 points better out of 21, and the range only just clears zero, so it counts as a tiny improvement. Five of the 9 trials found no difference, so it can't go higher than a C.",
+   "evidence": [
+    {
+     "pmid": "35578558",
+     "doi": "10.1177/02601060221082367",
+     "quote": "The results of the meta-analysis showed that the use of vitamin D supplementation significantly improves sleep quality (MD: -1.32; 95%CI: -2.55 to -0.09; P = 0.04)."
+    },
+    {
+     "pmid": "34881361",
+     "doi": "10.1016/j.sleepx.2021.100040",
+     "quote": "After four months, we found no statistically significant differences between the intervention groups in any of the assessed sleep outcomes"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Checked: 1.32 points better on the 0 to 21 sleep score (-2.55 to -0.09), 5 trials. Clear of zero, under our 1.5-point line, so tiny and C. I found no newer pool of vitamin D alone."
+  },
+  {
+   "slug": "vitamin-d",
+   "claim": "Blood Glucose",
+   "now": "D/trivial",
+   "examine": "B, small improvement (shown for type 2 diabetes).",
+   "verdict": "change",
+   "new": {
+    "id": "blood-glucose",
+    "claim": "Blood Glucose",
+    "type": "benefit",
+    "applies_to": "People with high blood sugar",
+    "effect": "small",
+    "direction": "improves",
+    "studies": 39,
+    "studies_basis": "Chen 2024: 39 trials in people with type 2 diabetes. Its abstract does not say how many of the 39 measured fasting sugar. In an earlier review, 35 of 46 trials did.",
+    "participants": 2982,
+    "consistency": "low",
+    "quality": "some_concerns",
+    "grade": "C",
+    "grade_override": null,
+    "grade_reason": "Most reviews of type 2 diabetes find a small drop, but a 2025 review of 9 trials found no clear one, and neither did two reviews that included people with obesity. Results vary a lot between trials, and unfavourable ones may be missing.",
+    "safety_label": null,
+    "effect_number": "Type 2 diabetes: fasting glucose -0.49 mmol/L (95% CI -0.69 to -0.28), about -9 mg/dL. An earlier review: -5.0 mg/dL (-6.8 to -3.3), 35 trials. A 2025 review: -2.6 mg/dL (-5.5 to 0.3), 9 trials, not clear. Without diabetes: about -2 mg/dL (40 trials)",
+    "real_life": "With type 2 diabetes, morning blood sugar fell somewhere between 3 and 9 mg/dL, depending on the review. With normal blood sugar the change was about 2 mg/dL, too small to matter.",
+    "groups": [
+     {
+      "group": "Normal blood sugar",
+      "finding": "Only about 2 mg/dL lower (0.11 mmol/L) across 40 trials of people without diabetes. A two-year US trial found no change at all."
+     },
+     {
+      "group": "People with prediabetes",
+      "finding": "A drop too: SMD -0.38 (-0.59 to -0.16) across 25 studies."
+     },
+     {
+      "group": "Low vitamin D",
+      "finding": "The drop was clear in people who started out deficient (about 7 mg/dL) and not clear in those who didn't."
+     },
+     {
+      "group": "Trials from Brazil, Europe and the US",
+      "finding": "No overall change in fasting sugar across 12 trials of people with obesity or type 2 diabetes. Doses up to 2,000 IU a day did lower it."
+     }
+    ],
+    "dose": "Varied; the biggest drops came from high doses",
+    "duration": "8 to 48 weeks in most trials",
+    "plain_english": "If your blood sugar is normal, don't expect a change. If you have type 2 diabetes, vitamin D may lower it a little, mostly if your vitamin D is low, but it doesn't replace your medicine. Reviews don't agree on it, so don't count on it. Tell your doctor before adding high doses.",
+    "sources": [
+     {
+      "pmid": "39355942",
+      "doi": "10.1111/dom.15941",
+      "title": "Efficacy of vitamin D supplementation on glycaemic control in type 2 diabetes: An updated systematic review and meta-analysis of randomized controlled trials",
+      "first_author": "Chen",
+      "year": 2024,
+      "journal": "Diabetes, Obesity & Metabolism",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "Results showed a significant decline in the vitamin D group, as shown by the FBG weighted mean difference (WMD; -0.49 [95% confidence interval {CI}: -0.69 to -0.28] mmol/L)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "36647067",
+      "doi": "10.1186/s12902-022-01209-x",
+      "title": "What is the impact of vitamin D supplementation on glycemic control in people with type-2 diabetes: a systematic review and meta-analysis of randomized controlled trails.",
+      "first_author": "Farahmand",
+      "year": 2023,
+      "journal": "BMC endocrine disorders",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "Analyses for assessing changes in FPG found a significant reduction in the intervention group after vitamin D supplementation, the WMD (95%CI) was -5.02 mg/dl (-6.75,-3.28) with P < 0.001.",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "39290798",
+      "doi": "10.1155/2024/9960656",
+      "title": "The Effect of Vitamin D Supplementation on Glycemic Control and Cardiovascular Risk Factors in Type 2 Diabetes: An Updated Systematic Review and Meta-Analysis of Clinical Trials.",
+      "first_author": "Afraie",
+      "year": 2024,
+      "journal": "Journal of diabetes research",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "mean FBS (SMD: -0.28; 95% CI: -0.40, -0.15; I _square_: 70.13%; p value < 0.001)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "30627160",
+      "doi": "10.1155/2018/7908764",
+      "title": "Effects of Vitamin D Supplementation on Glucose and Insulin Homeostasis and Incident Diabetes among Nondiabetic Adults: A Meta-Analysis of Randomized Controlled Trials.",
+      "first_author": "Tang",
+      "year": 2018,
+      "journal": "Int J Endocrinol",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "Vitamin D supplementation significantly reduced fasting glucose by 0.11 mmol/L",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "34960022",
+      "doi": "10.3390/nu13124464",
+      "title": "Effect of Vitamin D Supplementation on Glycemic Control in Prediabetes: A Meta-Analysis.",
+      "first_author": "Zhang",
+      "year": 2021,
+      "journal": "Nutrients",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "vitamin D supplementation resulted in a vast improvement in FBG (standardized mean difference (SMD) = -0.38; 95%CI: -0.59, -0.16)",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "A 2025 review of 9 trials in type 2 diabetes found no clear drop in fasting sugar. A review of 25 trials in people with obesity or metabolic problems found no change, and neither did one of 12 trials from Brazil, Europe and the US. In a two-year US trial, 2,000 IU a day had no effect on blood sugar measures.",
+    "counter_sources": [
+     {
+      "pmid": "40806075",
+      "doi": "10.3390/nu17152489",
+      "title": "The Impact of Vitamin D Supplementation on Fasting Plasma Glucose, Insulin Sensitivity, and Inflammation in Type 2 Diabetes Mellitus: A Systematic Review and Meta-Analysis.",
+      "first_author": "Probosari",
+      "year": 2025,
+      "journal": "Nutrients",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "the overall pooled mean difference was −2.61 (95% CI: −5.53 to 0.32; p = 0.08), indicating no significant difference in FPG levels between the experimental and control groups",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "40682197",
+      "doi": "10.1186/s13098-025-01799-1",
+      "title": "Effect of vitamin D supplementation on body composition, lipid profile, and glycemic indices in patients with obesity-associated metabolic syndrome: a systematic review and meta-analysis.",
+      "first_author": "Ge",
+      "year": 2025,
+      "journal": "Diabetology & metabolic syndrome",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "Overall, vitamin D supplementation did not significantly affect triglycerides (TG), total cholesterol (TC), HDL-C, LDL-C, fasting plasma glucose (FPG)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "38992391",
+      "doi": "10.1016/j.jsbmb.2024.106582",
+      "title": "Effects of vitamin D supplementation on metabolic syndrome parameters in patients with obesity or diabetes in Brazil, Europe, and the United States: A systematic review and meta-analysis",
+      "first_author": "Oliveira",
+      "year": 2024,
+      "journal": "The Journal of Steroid Biochemistry and Molecular Biology",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "These results indicate that vitamin D supplementation does not improve patients' metabolic parameters",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "40199888",
+      "doi": "10.1038/s41467-025-58721-6",
+      "title": "Vitamin D supplementation vs. placebo and incident type 2 diabetes in an ancillary study of the randomized Vitamin D and Omega-3 Trial.",
+      "first_author": "Tobias",
+      "year": 2025,
+      "journal": "Nat Commun",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "vitamin D had no effect on glycemic traits at 2 years",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "Our row graded people without diabetes, where the drop is only 2 points. Our own rule says to grade people with high blood sugar when they clearly gain and others barely do. There most reviews find a small drop, about 5 to 9 points, but a 2025 review found no clear one, so it goes to a C and not the B Examine shows.",
+   "evidence": [
+    {
+     "pmid": "39355942",
+     "doi": "10.1111/dom.15941",
+     "quote": "Results showed a significant decline in the vitamin D group, as shown by the FBG weighted mean difference (WMD; -0.49 [95% confidence interval {CI}: -0.69 to -0.28] mmol/L)"
+    },
+    {
+     "pmid": "36647067",
+     "doi": "10.1186/s12902-022-01209-x",
+     "quote": "Analyses for assessing changes in FPG found a significant reduction in the intervention group after vitamin D supplementation, the WMD (95%CI) was -5.02 mg/dl (-6.75,-3.28) with P < 0.001."
+    },
+    {
+     "pmid": "30627160",
+     "doi": "10.1155/2018/7908764",
+     "quote": "Vitamin D supplementation significantly reduced fasting glucose by 0.11 mmol/L"
+    },
+    {
+     "pmid": "38992391",
+     "doi": "10.1016/j.jsbmb.2024.106582",
+     "quote": "These results indicate that vitamin D supplementation does not improve patients' metabolic parameters"
+    },
+    {
+     "pmid": "40806075",
+     "doi": "10.3390/nu17152489",
+     "quote": "the overall pooled mean difference was −2.61 (95% CI: −5.53 to 0.32; p = 0.08), indicating no significant difference in FPG levels between the experimental and control groups"
+    },
+    {
+     "pmid": "40682197",
+     "doi": "10.1186/s13098-025-01799-1",
+     "quote": "Overall, vitamin D supplementation did not significantly affect triglycerides (TG), total cholesterol (TC), HDL-C, LDL-C, fasting plasma glucose (FPG)"
+    }
+   ],
+   "second": "fixed",
+   "second_note": "B lowered to C. The first reader missed a 2025 review of 9 trials in type 2 diabetes with no clear drop (-2.61 mg/dL, -5.53 to 0.32). The 46-trial review lands right on our 5-point line, with huge spread, signs of missing trials and a clear drop only in deficient people. One pool over the line and one under it is low consistency, which gives a C, the same as magnesium Blood Glucose. I also removed the claim that short trials did better: for fasting sugar the full text shows the opposite."
+  },
+  {
+   "slug": "vitamin-d",
+   "claim": "Bone Density",
+   "now": "D/trivial",
+   "examine": "B, small improvement (bone mineral density).",
+   "verdict": "change",
+   "new": {
+    "id": "bone-density",
+    "claim": "Bone Density",
+    "type": "benefit",
+    "applies_to": null,
+    "effect": "trivial",
+    "direction": "improves",
+    "studies": 41,
+    "studies_basis": "Bolland 2018 (Lancet Diabetes Endocrinol): 41 of its 81 trials measured bone density. A few compared higher with lower doses instead of placebo.",
+    "participants": null,
+    "consistency": "moderate",
+    "quality": "good",
+    "grade": "C",
+    "grade_override": null,
+    "grade_reason": "There is a real gain at the spine and the neck of the hip, but it is under 1%, which is tiny. Other sites showed nothing, and one lost a little. People who start out severely low are the exception.",
+    "safety_label": null,
+    "effect_number": "Between -0.16% and +0.76% depending on the bone site, over 1 to 5 years. Hip neck: +0.8% (95% CI 0.2 to 1.4) in 23 trials. A 2023 review of 39 trials: spine SMD 0.06 (0.01 to 0.12), hip neck SMD 0.25 (0.09 to 0.41)",
+    "real_life": "Less than a 1% difference at any site. Too small to matter for bone strength.",
+    "groups": [
+     {
+      "group": "Severely low vitamin D (30 nmol/L or 12 ng/mL and under)",
+      "finding": "About 2% better at the spine and hip over 2 years, but from only 46 people in one trial; a second trial backs up the same cutoff."
+     },
+     {
+      "group": "Very high doses",
+      "finding": "Over 3 years, forearm bone density fell 1.2% on 400 IU a day, 2.4% on 4,000 IU and 3.5% on 10,000 IU."
+     }
+    ],
+    "dose": "Varied; higher doses did no better than lower ones",
+    "duration": "1 to 5 years",
+    "plain_english": "Surprising, but topping up with vitamin D barely changes your bones if you already have a normal level. The gain is under 1%. Being severely low is a different story, and there a supplement seems to help. Huge doses for stronger bones may even backfire.",
+    "sources": [
+     {
+      "pmid": "30293909",
+      "doi": "10.1016/S2213-8587(18)30265-1",
+      "title": "Effects of vitamin D supplementation on musculoskeletal health: a systematic review, meta-analysis, and trial sequential analysis.",
+      "first_author": "Bolland",
+      "year": 2018,
+      "journal": "Lancet Diabetes Endocrinol",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "In pooled analyses, there were no clinically relevant between-group differences in bone mineral density at any site (range -0·16% to 0·76% over 1-5 years).",
+      "funding_or_coi": "Health Research Council of New Zealand"
+     },
+     {
+      "pmid": "36308775",
+      "doi": "10.1093/nutrit/nuac068",
+      "title": "Effect of supplemental vitamin D3 on bone mineral density: a systematic review and meta-analysis",
+      "first_author": "Kazemian",
+      "year": 2023,
+      "journal": "Nutrition Reviews",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "Results of meta-analysis showed a beneficial effect of vitamin D3 at the lumbar spine (standardized mean difference [SMD] = 0.06; 95%CI, 0.01-0.12) and femoral neck (SMD = 0.25; 95%CI, 0.09-0.41).",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "24119980",
+      "doi": "10.1016/S0140-6736(13)61647-5",
+      "title": "Effects of vitamin D supplements on bone mineral density: a systematic review and meta-analysis.",
+      "first_author": "Reid",
+      "year": 2014,
+      "journal": "Lancet",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "Results of our meta-analysis showed a small benefit at the femoral neck (weighted mean difference 0·8%, 95% CI 0·2-1·4)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "28692172",
+      "doi": "10.1111/joim.12651",
+      "title": "Effect of monthly high-dose vitamin D on bone density in community-dwelling older adults substudy of a randomized controlled trial.",
+      "first_author": "Reid",
+      "year": 2017,
+      "journal": "J Intern Med",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "Exploratory analyses suggest meaningful benefit in those with baseline 25-hydroxyvitamin D ≤ 30 nmol L^-1^",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "31454046",
+      "doi": "10.1001/jama.2019.11889",
+      "title": "Effect of High-Dose Vitamin D Supplementation on Volumetric Bone Density and Bone Strength: A Randomized Clinical Trial.",
+      "first_author": "Burt",
+      "year": 2019,
+      "journal": "JAMA",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "mean percent change in volumetric BMD of -1.2% (400 IU group), -2.4% (4000 IU group), and -3.5% (10 000 IU group)",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "The 2023 review of 39 trials found nothing at the total hip or whole body, and a loss at the forearm (SMD -0.16). The earlier pool of 23 trials found a gain at one hip site only. A trial reanalysis found real benefit in women who started at 30 nmol/L or below.",
+    "counter_sources": [
+     {
+      "pmid": "29665087",
+      "doi": "10.1002/jbmr.3442",
+      "title": "25-Hydroxyvitamin D Threshold for the Effects of Vitamin D Supplements on Bone Density: Secondary Analysis of a Randomized Controlled Trial.",
+      "first_author": "Macdonald",
+      "year": 2018,
+      "journal": "J Bone Miner Res",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "significant treatment effects were apparent at both the spine and hip in those with baseline 25OHD ≤30 nmol/L, but no significant effects were apparent in those with baseline 25OHD above this level",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "36308775",
+      "doi": "10.1093/nutrit/nuac068",
+      "title": "Effect of supplemental vitamin D3 on bone mineral density: a systematic review and meta-analysis",
+      "first_author": "Kazemian",
+      "year": 2023,
+      "journal": "Nutrition Reviews",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "No significant effect of vitamin D3 supplementation on whole-body or total hip BMD was observed",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "Reviews find a real gain at the hip neck and spine, but it's under 1%, so it moves from a D to a C as a tiny improvement. We stay a letter under Examine because the largest review calls the differences too small to matter, and the forearm and whole body didn't gain.",
+   "evidence": [
+    {
+     "pmid": "36308775",
+     "doi": "10.1093/nutrit/nuac068",
+     "quote": "Results of meta-analysis showed a beneficial effect of vitamin D3 at the lumbar spine (standardized mean difference [SMD] = 0.06; 95%CI, 0.01-0.12) and femoral neck (SMD = 0.25; 95%CI, 0.09-0.41)."
+    },
+    {
+     "pmid": "24119980",
+     "doi": "10.1016/S0140-6736(13)61647-5",
+     "quote": "Results of our meta-analysis showed a small benefit at the femoral neck (weighted mean difference 0·8%, 95% CI 0·2-1·4)"
+    },
+    {
+     "pmid": "30293909",
+     "doi": "10.1016/S2213-8587(18)30265-1",
+     "quote": "In pooled analyses, there were no clinically relevant between-group differences in bone mineral density at any site (range -0·16% to 0·76% over 1-5 years)."
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Checked: gains of -0.16% to 0.76% across 41 trials, clear at the spine and hip neck and not elsewhere. Under our 1% line, so tiny and C."
+  },
+  {
+   "slug": "vitamin-d",
+   "claim": "Blood Pressure",
+   "now": "D/none",
+   "examine": "C, small improvement.",
+   "verdict": "change",
+   "why": "In 27 trials of the general public the change was exactly zero, but the newest and biggest review found a drop of about 2.8 points, mainly in people 55 and over, and people with high blood pressure and low vitamin D gained too. Reviews really do point different ways, so it's a mixed C, not a flat no.",
+   "evidence": [
+    {
+     "pmid": "31922371",
+     "doi": "10.5888/pcd17.190307",
+     "quote": "there was no significant reduction in systolic blood pressure (WMD, -0.00 mm Hg; 95% CI, -0.71 to 0.71) or diastolic blood pressure (WMD, 0.19 mm Hg; 95% CI, -0.29 to 0.67)"
+    },
+    {
+     "pmid": "42521227",
+     "doi": "10.6133/apjcn.202608_35(4).0007",
+     "quote": "systolic blood pressure (SBP) by 2.79 mm Hg (95% CI: -4.65, -0.94)"
+    },
+    {
+     "pmid": "38441080",
+     "doi": "10.1016/j.jand.2023.10.013",
+     "quote": "Vitamin D supplementation did not reduce SBP signiﬁcantly (MD = -1.06 mm Hg; 95% CI -2.43 to 0.30 mm Hg; P = .127)"
+    },
+    {
+     "pmid": "38164948",
+     "doi": "10.1097/HJH.0000000000003646",
+     "quote": "The data showed that Vitamin D significantly decreased SBP levels; however, it did not affect DBP levels."
+    },
+    {
+     "pmid": "37612170",
+     "doi": "10.1016/j.clinthera.2023.07.020",
+     "quote": "systolic blood pressure was significantly reduced after the intervention based on WMD effect size analysis (ES_WMD_ = -0.69 mm Hg; 95% CI, -1.35 to -0.04"
+    }
+   ],
+   "new": {
+    "id": "blood-pressure",
+    "claim": "Blood Pressure",
+    "type": "benefit",
+    "applies_to": null,
+    "effect": "mixed",
+    "direction": "improves",
+    "studies": 27,
+    "studies_basis": "Zhang 2020: 27 trials in the general public. A 2026 review had 45 trials, but its abstract doesn't say how many measured blood pressure.",
+    "participants": 3810,
+    "consistency": "low",
+    "quality": "some_concerns",
+    "grade": "C",
+    "grade_override": null,
+    "grade_reason": "Reviews point different ways. In 27 trials of the general public the change was zero, but a newer and bigger review found a small drop, mainly in people 55 and over.",
+    "safety_label": null,
+    "effect_number": "Systolic (top number): 0.00 mmHg (95% CI -0.71 to 0.71) in 27 trials of the general public; -2.79 mmHg (-4.65 to -0.94) in a 2026 review",
+    "real_life": "No change for the average person in one review, about 3 points lower on the top number in another.",
+    "groups": [
+     {
+      "group": "Adults 55 and over",
+      "finding": "The drop in the 2026 review showed up in this age group."
+     },
+     {
+      "group": "High blood pressure plus low vitamin D",
+      "finding": "Systolic pressure fell in a pool of 11 trials; diastolic did not."
+     },
+     {
+      "group": "Healthy adults 70 and over",
+      "finding": "No clear change over 3 years: -0.8 mmHg (99% CI -2.1 to 0.5) in 2,157 people."
+     }
+    ],
+    "dose": "Varied",
+    "duration": null,
+    "plain_english": "Reviews don't agree. For the average person, vitamin D did nothing to blood pressure. A newer review found a drop of about 3 points, mainly in people 55 and over, and people with both high blood pressure and low vitamin D may gain too. Don't count on it, and it doesn't replace your medicine.",
+    "sources": [
+     {
+      "pmid": "42521227",
+      "doi": "10.6133/apjcn.202608_35(4).0007",
+      "title": "Does vitamin D supplementation modulate metabolic risk factors of cardiovascular disease? A systematic review and meta-analysis of clinical trials.",
+      "first_author": "Abumweis",
+      "year": 2026,
+      "journal": "Asia Pac J Clin Nutr",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "systolic blood pressure (SBP) by 2.79 mm Hg (95% CI: -4.65, -0.94)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "38164948",
+      "doi": "10.1097/HJH.0000000000003646",
+      "title": "Effect of Vitamin D supplementation on blood pressure in hypertensive individuals with hypovitaminosis D: a systematic review and meta-analysis.",
+      "first_author": "Serra",
+      "year": 2024,
+      "journal": "J Hypertens",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "The data showed that Vitamin D significantly decreased SBP levels; however, it did not affect DBP levels.",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "37612170",
+      "doi": "10.1016/j.clinthera.2023.07.020",
+      "title": "The Impact of Vitamin D Supplementation on Improving Blood Pressure: Evidence Obtained From an Umbrella Meta-analysis.",
+      "first_author": "Meng",
+      "year": 2023,
+      "journal": "Clin Ther",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "systolic blood pressure was significantly reduced after the intervention based on WMD effect size analysis (ES_WMD_ = -0.69 mm Hg; 95% CI, -1.35 to -0.04",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "In 27 trials of the general public the change was exactly zero. In 2,157 healthy adults aged 70 and over, 2,000 IU a day for 3 years made no clear difference.",
+    "counter_sources": [
+     {
+      "pmid": "31922371",
+      "doi": "10.5888/pcd17.190307",
+      "title": "Effect of Vitamin D on Blood Pressure and Hypertension in the General Population: An Update Meta-Analysis of Cohort Studies and Randomized Controlled Trials.",
+      "first_author": "Zhang",
+      "year": 2020,
+      "journal": "Prev Chronic Dis",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "there was no significant reduction in systolic blood pressure (WMD, -0.00 mm Hg; 95% CI, -0.71 to 0.71) or diastolic blood pressure (WMD, 0.19 mm Hg; 95% CI, -0.29 to 0.67)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "33170239",
+      "doi": "10.1001/jama.2020.16909",
+      "title": "Effect of Vitamin D Supplementation, Omega-3 Fatty Acid Supplementation, or a Strength-Training Exercise Program on Clinical Outcomes in Older Adults: The DO-HEALTH Randomized Clinical Trial.",
+      "first_author": "Bischoff-Ferrari",
+      "year": 2020,
+      "journal": "JAMA",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "the differences in mean change in systolic BP with vitamin D vs no vitamin D and with omega-3s vs no omega-3s were both -0.8 (99% CI, -2.1 to 0.5) mm Hg",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "second": "fixed",
+   "second_note": "I disagree with the keep. 'No effect' rests on one 2020 pool, while the newest and largest one (-2.79 mmHg, -4.65 to -0.94) is clear and over our 2-point line, an umbrella review finds a tiny clear drop, and a review of people with high blood pressure and low vitamin D finds a drop. We already call that same pattern mixed for vitamin D Triglycerides and Inflammation. It stays off a B because the general public, healthy over-70s and women after menopause saw no clear change. Examine shows a C."
+  },
+  {
+   "slug": "vitamin-d",
+   "claim": "Anxiety",
+   "now": "no row",
+   "examine": "B, small improvement.",
+   "verdict": "add",
+   "new": {
+    "id": "anxiety",
+    "claim": "Anxiety",
+    "type": "benefit",
+    "applies_to": null,
+    "effect": "mixed",
+    "direction": "improves",
+    "studies": 7,
+    "studies_basis": "Ghaemi 2024: 7 of its 31 trials measured anxiety. At least 4 more trials came out later or weren't in it.",
+    "participants": 641,
+    "consistency": "low",
+    "quality": "some_concerns",
+    "grade": "C",
+    "grade_override": null,
+    "grade_reason": "Trials point different ways. Seven of them pooled show no clear change, and healthy adults gained nothing. But 5 small trials in people with a health problem, most of them low in vitamin D, found less anxiety.",
+    "safety_label": null,
+    "effect_number": "SMD -0.33 per 1,000 IU a day (95% CI -0.92 to 0.25), 7 trials, not clear",
+    "real_life": "No change in healthy adults. In people with depression and low vitamin D, scores fell about 2 points in two trials.",
+    "groups": [
+     {
+      "group": "Healthy adults",
+      "finding": "No change in 2 trials: 152 women over 6 months, and 128 young adults over 6 weeks."
+     },
+     {
+      "group": "Depression",
+      "finding": "Split. Two trials in people who were also low in vitamin D found less anxiety, by 2.2 points on a scale that runs to 56 and by 1.8 points on a shorter one. A third, in 46 people on antidepressants, found no difference."
+     },
+     {
+      "group": "Women with type 2 diabetes, anxiety and low vitamin D",
+      "finding": "Less anxiety than placebo after 16 weeks in one trial of 51 women."
+     },
+     {
+      "group": "Adults in their 70s with prediabetes",
+      "finding": "Less anxiety after a year in one trial of 90 people, but the comparison group got no dummy pill."
+     },
+     {
+      "group": "Long COVID",
+      "finding": "Less anxiety after 8 weeks in one trial of 80 people."
+     },
+     {
+      "group": "Women with PMS",
+      "finding": "No clear change in anxiety in a 2026 review."
+     }
+    ],
+    "dose": "From 50,000 IU once a month to 5,000 IU a day",
+    "duration": "6 weeks to 6 months",
+    "plain_english": "If you're healthy, vitamin D probably won't calm your anxiety: two trials in healthy adults found nothing. In people who are low in vitamin D and already unwell, trials are split. Some found less anxiety and some didn't. It doesn't replace treatment.",
+    "sources": [
+     {
+      "pmid": "32945627",
+      "doi": "10.1002/brb3.1760",
+      "title": "Vitamin D supplementation improves anxiety but not depression symptoms in patients with vitamin D deficiency.",
+      "first_author": "Zhu",
+      "year": 2020,
+      "journal": "Brain and behavior",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "Vitamin D supplementation could improve the anxiety symptoms but not depressive symptoms in depressive patients with low VD level after the 6-month intervention.",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "42489742",
+      "doi": "10.1007/s00394-026-04061-0",
+      "title": "The impact of vitamin D supplementation on depression and anxiety in young individuals with depression and vitamin D insufficiency/deficiency.",
+      "first_author": "Lee",
+      "year": 2026,
+      "journal": "European journal of nutrition",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "anxiety was reduced in the RVD group (B = - 1.78, 95% CI [- 3.35, - 0.32], p = 0.026)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "30820304",
+      "doi": "10.4103/ijpvm.IJPVM_174_18",
+      "title": "Effect of Vitamin D Supplement on Mood Status and Inflammation in Vitamin D Deficient Type 2 Diabetic Women with Anxiety: A Randomized Clinical Trial.",
+      "first_author": "Fazelian",
+      "year": 2019,
+      "journal": "International journal of preventive medicine",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "Anxiety score changes were significantly lower in vitamin D group than the controls (P = 0.001).",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "36295786",
+      "doi": "10.3390/metabo12100884",
+      "title": "Vitamin D Alleviates Anxiety and Depression in Elderly People with Prediabetes: A Randomized Controlled Study.",
+      "first_author": "Zaromytidou",
+      "year": 2022,
+      "journal": "Metabolites",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "in a high-risk population, a weekly vitamin D supplementation scheme was effective in alleviating anxiety and depression symptoms",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "39072958",
+      "doi": "10.1111/pcn.13716",
+      "title": "Effects of an 8-week high-dose vitamin D supplementation on fatigue and neuropsychiatric manifestations in post-COVID syndrome: A randomized controlled trial.",
+      "first_author": "Charoenporn",
+      "year": 2024,
+      "journal": "Psychiatry Clin Neurosci",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "Significant improvements were found in the vitamin D group for CFQ (coefficient -3.5, P = 0.024), DASS-anxiety (-2.0, P = 0.011)",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "Seven pooled trials show no clear change. Two trials in healthy adults, one in people with irritable bowel and one in people on antidepressants found no gain over placebo, and neither did a review of women with PMS.",
+    "counter_sources": [
+     {
+      "pmid": "39552387",
+      "doi": "10.1017/S0033291724001697",
+      "title": "The effect of vitamin D supplementation on depression: a systematic review and dose-response meta-analysis of randomized controlled trials.",
+      "first_author": "Ghaemi",
+      "year": 2024,
+      "journal": "Psychol Med",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "Vitamin D_3_ supplementation had no significant effects on anxiety symptoms.",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "30197783",
+      "doi": "10.1017/jns.2018.14",
+      "title": "Effect of vitamin D supplementation on depressive symptoms and psychological wellbeing in healthy adult women: a double-blind randomised controlled clinical trial.",
+      "first_author": "Choukri",
+      "year": 2018,
+      "journal": "Journal of nutritional science",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "We found no evidence of lower depression (P = 0·339), lower anxiety (P = 0·862)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "22073146",
+      "doi": "10.1371/journal.pone.0025966",
+      "title": "Effects of vitamin D supplementation on cognitive and emotional functioning in young adults--a randomised controlled trial.",
+      "first_author": "Dean",
+      "year": 2011,
+      "journal": "PloS one",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "vitamin D supplementation does not influence cognitive or emotional functioning in healthy young adults",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "33013260",
+      "doi": "10.17179/excli2020-2247",
+      "title": "Effects of vitamin D3 supplementation on clinical symptoms, quality of life, serum serotonin (5-hydroxytryptamine), 5-hydroxy-indole acetic acid, and ratio of 5-HIAA/5-HT in patients with diarrhea-predominant irritable bowel syndrome: A randomized clinical trial.",
+      "first_author": "Khalighi Sikaroudi",
+      "year": 2020,
+      "journal": "EXCLI journal",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "There were no significant differences in abdominal bloating, HADs-anxiety, serum 5-HT, 5-HIAA, and 5-HIAA/5-HT between the two groups at the end of the study.",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "38482853",
+      "doi": "10.1017/S0033291724000539",
+      "title": "The protective effect of vitamin D supplementation as adjunctive therapy to antidepressants on brain structural and functional connectivity of patients with major depressive disorder: a randomized controlled trial.",
+      "first_author": "Zhao",
+      "year": 2024,
+      "journal": "Psychological medicine",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "Both VD and NVD groups showed significant improvement in depression and anxiety symptoms but with no significant differences between the two groups.",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "42355996",
+      "doi": "10.3390/jcm15124828",
+      "title": "Efficacy of Vitamin D Supplementation to Alleviate Premenstrual Syndrome Symptoms: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+      "first_author": "Zainab",
+      "year": 2026,
+      "journal": "J Clin Med",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "No significant effects were observed for anxiety, craving, or water retention.",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "Seven trials pooled together show no clear effect, and two in healthy adults found nothing. But 5 small trials in people who were unwell, most of them low in vitamin D, did find less anxiety, so the evidence is split: a mixed C. Examine's B needs a clear overall gain, and there isn't one.",
+   "evidence": [
+    {
+     "pmid": "39552387",
+     "doi": "10.1017/S0033291724001697",
+     "quote": "Vitamin D_3_ supplementation had no significant effects on anxiety symptoms."
+    },
+    {
+     "pmid": "30197783",
+     "doi": "10.1017/jns.2018.14",
+     "quote": "We found no evidence of lower depression (P = 0·339), lower anxiety (P = 0·862)"
+    },
+    {
+     "pmid": "22073146",
+     "doi": "10.1371/journal.pone.0025966",
+     "quote": "vitamin D supplementation does not influence cognitive or emotional functioning in healthy young adults"
+    },
+    {
+     "pmid": "32945627",
+     "doi": "10.1002/brb3.1760",
+     "quote": "Vitamin D supplementation could improve the anxiety symptoms but not depressive symptoms in depressive patients with low VD level after the 6-month intervention."
+    },
+    {
+     "pmid": "42489742",
+     "doi": "10.1007/s00394-026-04061-0",
+     "quote": "anxiety was reduced in the RVD group (B = - 1.78, 95% CI [- 3.35, - 0.32], p = 0.026)"
+    },
+    {
+     "pmid": "30820304",
+     "doi": "10.4103/ijpvm.IJPVM_174_18",
+     "quote": "Anxiety score changes were significantly lower in vitamin D group than the controls (P = 0.001)."
+    },
+    {
+     "pmid": "36295786",
+     "doi": "10.3390/metabo12100884",
+     "quote": "in a high-risk population, a weekly vitamin D supplementation scheme was effective in alleviating anxiety and depression symptoms"
+    },
+    {
+     "pmid": "39072958",
+     "doi": "10.1111/pcn.13716",
+     "quote": "Significant improvements were found in the vitamin D group for CFQ (coefficient -3.5, P = 0.024), DASS-anxiety (-2.0, P = 0.011)"
+    },
+    {
+     "pmid": "33013260",
+     "doi": "10.17179/excli2020-2247",
+     "quote": "There were no significant differences in abdominal bloating, HADs-anxiety, serum 5-HT, 5-HIAA, and 5-HIAA/5-HT between the two groups at the end of the study."
+    },
+    {
+     "pmid": "38482853",
+     "doi": "10.1017/S0033291724000539",
+     "quote": "Both VD and NVD groups showed significant improvement in depression and anxiety symptoms but with no significant differences between the two groups."
+    }
+   ],
+   "second": "fixed",
+   "second_note": "Changed from D to a mixed C. The pool checks out in the full text (SMD -0.33, -0.92 to 0.25), but it is too wide to prove 'no effect', and the row said only three trials found less anxiety. I found two more it missed: 90 older adults with prediabetes (2022, no placebo) and 80 people with long COVID (2024, with placebo). I also found two more with no gain. Five for and at least four against is a real split. Magnesium Anxiety stays D because 11 of its 13 trials found no gain. Not a B: no pool shows a clear gain."
+  },
+  {
+   "slug": "vitamin-d",
+   "claim": "Period Pain",
+   "now": "no row",
+   "examine": "C, small improvement (menstrual cramps, seen on their PMS page).",
+   "verdict": "add",
+   "new": {
+    "id": "period-pain",
+    "claim": "Period Pain",
+    "type": "benefit",
+    "applies_to": "Women with period pain",
+    "effect": "moderate",
+    "direction": "improves",
+    "studies": 11,
+    "studies_basis": "Lin 2024: 11 randomized trials.",
+    "participants": 687,
+    "consistency": "moderate",
+    "quality": "some_concerns",
+    "grade": "B",
+    "grade_override": null,
+    "grade_reason": "Eleven trials agree on a clear drop in pain. It is not higher because the trials vary a lot, some were not blinded, most were done in one country, and most used very high doses.",
+    "safety_label": null,
+    "effect_number": "1.64 points lower on a 0 to 10 pain scale (95% CI 1.00 to 2.27; 11 trials; I² = 79%). Daily doses only: 1.06 lower (0.26 to 1.86)",
+    "real_life": "For example pain of 6 out of 10 down to between 4 and 5. With daily pills, down to about 5.",
+    "groups": [
+     {
+      "group": "Ordinary period cramps",
+      "finding": "About 1.9 points lower out of 10."
+     },
+     {
+      "group": "Endometriosis and other causes",
+      "finding": "No clear drop in 3 trials."
+     },
+     {
+      "group": "Daily pills",
+      "finding": "A smaller drop, about 1 point. Big monthly doses gave about 2.3."
+     },
+     {
+      "group": "Needing painkillers",
+      "finding": "No clear drop."
+     }
+    ],
+    "dose": "Mostly 50,000 IU a week or 300,000 IU once a month, far above the 4,000 IU a day limit",
+    "duration": "2 to 6 months",
+    "plain_english": "Vitamin D looks surprisingly good for ordinary period cramps. But most trials used very high weekly or monthly doses, well above the 4,000 IU a day limit, so don't copy them without a doctor. With daily pills the drop was smaller. It hasn't been shown to help endometriosis.",
+    "sources": [
+     {
+      "pmid": "38613122",
+      "doi": "10.3390/nu16071089",
+      "title": "Vitamin D Supplementation for Patients with Dysmenorrhoea: A Meta-Analysis with Trial Sequential Analysis of Randomised Controlled Trials",
+      "first_author": "Lin",
+      "year": 2024,
+      "journal": "Nutrients",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "Vitamin D supplementation significantly decreased pain intensity in patients with dysmenorrhoea compared with controls",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "37447156",
+      "doi": "10.3390/nu15132830",
+      "title": "Effect of Vitamin D Supplementation on Primary Dysmenorrhea: A Systematic Review and Meta-Analysis of Randomized Clinical Trials.",
+      "first_author": "Chen",
+      "year": 2023,
+      "journal": "Nutrients",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "The results of the quantitative analysis showed a significantly lower degree of pain in the vit. D versus placebo in those with dysmenorrhea (SMD: -1.404, 95% CI: -2.078 to -0.731).",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "Another review of 8 trials only saw the drop when the dose averaged more than 50,000 IU a week. In the 11-trial review, 3 trials were not blinded, 7 were from Iran, and women did not clearly need fewer painkillers.",
+    "counter_sources": [
+     {
+      "pmid": "37447156",
+      "doi": "10.3390/nu15132830",
+      "title": "Effect of Vitamin D Supplementation on Primary Dysmenorrhea: A Systematic Review and Meta-Analysis of Randomized Clinical Trials.",
+      "first_author": "Chen",
+      "year": 2023,
+      "journal": "Nutrients",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "pain lessened when the average weekly dose of vit. D was over 50,000 IU",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "Eleven trials found period pain about 1.6 points lower on a 10-point scale, and a second review agrees, which is enough for a B. That's a letter above Examine, but most trials used doses far above the daily limit, so the page has to say so.",
+   "evidence": [
+    {
+     "pmid": "38613122",
+     "doi": "10.3390/nu16071089",
+     "quote": "Vitamin D supplementation significantly decreased pain intensity in patients with dysmenorrhoea compared with controls"
+    },
+    {
+     "pmid": "38613122",
+     "doi": "10.3390/nu16071089",
+     "quote": "In subgroup analyses, vitamin D supplement reduced primary dysmenorrhoea pain but not secondary dysmenorrhoea pain."
+    },
+    {
+     "pmid": "37447156",
+     "doi": "10.3390/nu15132830",
+     "quote": "pain lessened when the average weekly dose of vit. D was over 50,000 IU"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Checked in the full text, and a second pool of 8 trials (695 women) agrees. A 2025 review of 5 registered trials also finds less pain in ordinary period pain (-1.12, -2.16 to -0.07), at low certainty. The 11 trials vary a lot, so it's a B and not an A, the same as zinc."
+  },
+  {
+   "slug": "vitamin-d",
+   "claim": "LDL Cholesterol",
+   "now": "no row",
+   "examine": "Not visible in the searches.",
+   "verdict": "add",
+   "new": {
+    "id": "ldl-cholesterol",
+    "claim": "LDL Cholesterol",
+    "type": "benefit",
+    "applies_to": null,
+    "effect": "trivial",
+    "direction": "improves",
+    "studies": 41,
+    "studies_basis": "Dibaba 2019: 41 trials of vitamin D and blood fats. Its abstract does not say how many of the 41 fed the LDL number.",
+    "participants": 3434,
+    "consistency": "low",
+    "quality": "some_concerns",
+    "grade": "C",
+    "grade_override": null,
+    "grade_reason": "The largest pool shows a real but tiny drop that only just clears zero. Reviews in people with obesity or diabetes found no clear change.",
+    "safety_label": null,
+    "effect_number": "SMD -0.12 (95% CI -0.23 to -0.01), 41 trials. A 2026 review: 0.14 mmol/L lower (0.06 to 0.22), about 5 mg/dL",
+    "real_life": "At best about 5 points lower, for example 130 down to 125 mg/dL.",
+    "groups": [
+     {
+      "group": "Adults 55 and over",
+      "finding": "The 2026 review saw the drop in this age group, not in younger adults."
+     },
+     {
+      "group": "Obesity with metabolic problems",
+      "finding": "No clear change across a review of 25 trials."
+     }
+    ],
+    "dose": "Varied",
+    "duration": "Mostly under 6 months",
+    "plain_english": "Vitamin D may lower LDL (the bad cholesterol) by a few points at most, and several reviews found no drop at all. Don't take it for your cholesterol.",
+    "sources": [
+     {
+      "pmid": "31407792",
+      "doi": "10.1093/nutrit/nuz037",
+      "title": "Effect of vitamin D supplementation on serum lipid profiles: a systematic review and meta-analysis.",
+      "first_author": "Dibaba",
+      "year": 2019,
+      "journal": "Nutrition reviews",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "total cholesterol = -0.17 (-0.28 to -0.06); LDL cholesterol = -0.12 (-0.23 to -0.01); triglycerides = -0.12 (-0.25 to 0.01); and HDL cholesterol = -0.19 (-0.44 to 0.06)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "42521227",
+      "doi": "10.6133/apjcn.202608_35(4).0007",
+      "title": "Does vitamin D supplementation modulate metabolic risk factors of cardiovascular disease? A systematic review and meta-analysis of clinical trials.",
+      "first_author": "Abumweis",
+      "year": 2026,
+      "journal": "Asia Pac J Clin Nutr",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "Vitamin D supplementation significantly reduced low-density lipoprotein cholesterol (LDL-C) by 0.136 mmol/L (95% CI: -0.215, -0.056)",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "A 2025 review of 25 trials in people with obesity and metabolic problems found no clear change in any blood fat. So did a review of 12 trials from Brazil, Europe and the US.",
+    "counter_sources": [
+     {
+      "pmid": "40682197",
+      "doi": "10.1186/s13098-025-01799-1",
+      "title": "Effect of vitamin D supplementation on body composition, lipid profile, and glycemic indices in patients with obesity-associated metabolic syndrome: a systematic review and meta-analysis.",
+      "first_author": "Ge",
+      "year": 2025,
+      "journal": "Diabetology & metabolic syndrome",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "Overall, vitamin D supplementation did not significantly affect triglycerides (TG), total cholesterol (TC), HDL-C, LDL-C",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "38992391",
+      "doi": "10.1016/j.jsbmb.2024.106582",
+      "title": "Effects of vitamin D supplementation on metabolic syndrome parameters in patients with obesity or diabetes in Brazil, Europe, and the United States: A systematic review and meta-analysis",
+      "first_author": "Oliveira",
+      "year": 2024,
+      "journal": "The Journal of Steroid Biochemistry and Molecular Biology",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "These results indicate that vitamin D supplementation does not improve patients' metabolic parameters",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "The biggest pool, 41 trials, finds a tiny drop in LDL that is just clear of zero, and a 2026 review puts it at about 5 points. Several smaller reviews find nothing, so it's a C with a tiny decrease.",
+   "evidence": [
+    {
+     "pmid": "31407792",
+     "doi": "10.1093/nutrit/nuz037",
+     "quote": "total cholesterol = -0.17 (-0.28 to -0.06); LDL cholesterol = -0.12 (-0.23 to -0.01); triglycerides = -0.12 (-0.25 to 0.01); and HDL cholesterol = -0.19 (-0.44 to 0.06)"
+    },
+    {
+     "pmid": "42521227",
+     "doi": "10.6133/apjcn.202608_35(4).0007",
+     "quote": "Vitamin D supplementation significantly reduced low-density lipoprotein cholesterol (LDL-C) by 0.136 mmol/L (95% CI: -0.215, -0.056)"
+    },
+    {
+     "pmid": "40682197",
+     "doi": "10.1186/s13098-025-01799-1",
+     "quote": "Overall, vitamin D supplementation did not significantly affect triglycerides (TG), total cholesterol (TC), HDL-C, LDL-C"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Checked: SMD -0.12 (-0.23 to -0.01) in the biggest pool, and two other reviews find a drop of about 4 to 5 mg/dL. Clear of zero but tiny, and other reviews find nothing, so C."
+  },
+  {
+   "slug": "vitamin-d",
+   "claim": "Triglycerides",
+   "now": "no row",
+   "examine": "Listed on the page, grade not visible.",
+   "verdict": "add",
+   "new": {
+    "id": "triglycerides",
+    "claim": "Triglycerides",
+    "type": "benefit",
+    "applies_to": null,
+    "effect": "mixed",
+    "direction": "improves",
+    "studies": 41,
+    "studies_basis": "Dibaba 2019: 41 trials of vitamin D and blood fats. Its abstract does not say how many of the 41 fed the triglyceride number.",
+    "participants": 3434,
+    "consistency": "low",
+    "quality": "some_concerns",
+    "grade": "C",
+    "grade_override": null,
+    "grade_reason": "Reviews point different ways. The largest pool is not clear, two smaller ones found a drop, and two others found none.",
+    "safety_label": null,
+    "effect_number": "SMD -0.12 (95% CI -0.25 to 0.01), 41 trials, not clear. Overweight women: 6.1 mg/dL lower (3.3 to 9.0). Metabolic syndrome: 12.6 mg/dL lower (4.0 to 21.2), 7 trials",
+    "real_life": "For most people, no clear change. At best about 6 to 13 mg/dL lower, when under 150 is normal.",
+    "groups": [
+     {
+      "group": "Women who are overweight",
+      "finding": "About 6 mg/dL lower, and more when triglycerides were 150 or higher at the start."
+     },
+     {
+      "group": "Metabolic syndrome (several heart risks at once)",
+      "finding": "About 13 mg/dL lower in one review of 7 trials. A larger review of 25 trials found no clear change."
+     }
+    ],
+    "dose": "Varied",
+    "duration": "Mostly under 6 months",
+    "plain_english": "It's not clear that vitamin D lowers triglycerides (a fat in your blood). Some reviews found a small drop in people who are overweight or have high levels, and others found nothing. It's not a reason to buy it.",
+    "sources": [
+     {
+      "pmid": "31407792",
+      "doi": "10.1093/nutrit/nuz037",
+      "title": "Effect of vitamin D supplementation on serum lipid profiles: a systematic review and meta-analysis.",
+      "first_author": "Dibaba",
+      "year": 2019,
+      "journal": "Nutrition reviews",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "total cholesterol = -0.17 (-0.28 to -0.06); LDL cholesterol = -0.12 (-0.23 to -0.01); triglycerides = -0.12 (-0.25 to 0.01); and HDL cholesterol = -0.19 (-0.44 to 0.06)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "39873663",
+      "doi": "10.1093/nutrit/nuae226",
+      "title": "Effect of Vitamin D Supplementation on Lipid Profile in Overweight or Obese Women: A Meta-analysis and Systematic Review of Randomized Controlled Trials.",
+      "first_author": "Hu",
+      "year": 2025,
+      "journal": "Nutrition reviews",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "Vitamin D supplementation resulted in significant reductions in TG (WMD: -6.13 mg/dL; 95% CI: -8.99 to -3.28; P = .000)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "42004716",
+      "doi": "10.7717/peerj.21086",
+      "title": "Effect of vitamin D supplementation on blood lipids in patients with metabolic syndrome: a meta-analysis.",
+      "first_author": "Wang",
+      "year": 2026,
+      "journal": "PeerJ",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "vitamin D supplementation significantly reduced triglyceride levels (MD = -12.64, 95% CI [-21.23∼-4.04], P = 0.004)",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "A 2025 review of 25 trials in people with obesity and metabolic problems found no clear change, and neither did a review of 12 trials from Brazil, Europe and the US.",
+    "counter_sources": [
+     {
+      "pmid": "40682197",
+      "doi": "10.1186/s13098-025-01799-1",
+      "title": "Effect of vitamin D supplementation on body composition, lipid profile, and glycemic indices in patients with obesity-associated metabolic syndrome: a systematic review and meta-analysis.",
+      "first_author": "Ge",
+      "year": 2025,
+      "journal": "Diabetology & metabolic syndrome",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "Overall, vitamin D supplementation did not significantly affect triglycerides (TG), total cholesterol (TC), HDL-C, LDL-C",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "38992391",
+      "doi": "10.1016/j.jsbmb.2024.106582",
+      "title": "Effects of vitamin D supplementation on metabolic syndrome parameters in patients with obesity or diabetes in Brazil, Europe, and the United States: A systematic review and meta-analysis",
+      "first_author": "Oliveira",
+      "year": 2024,
+      "journal": "The Journal of Steroid Biochemistry and Molecular Biology",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "These results indicate that vitamin D supplementation does not improve patients' metabolic parameters",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "The biggest pool of trials has a range that touches zero, so there's no proven drop for most people. Two smaller reviews did find a drop, in overweight women and in people with several heart risks at once, so it's a mixed C.",
+   "evidence": [
+    {
+     "pmid": "31407792",
+     "doi": "10.1093/nutrit/nuz037",
+     "quote": "total cholesterol = -0.17 (-0.28 to -0.06); LDL cholesterol = -0.12 (-0.23 to -0.01); triglycerides = -0.12 (-0.25 to 0.01); and HDL cholesterol = -0.19 (-0.44 to 0.06)"
+    },
+    {
+     "pmid": "39873663",
+     "doi": "10.1093/nutrit/nuae226",
+     "quote": "Vitamin D supplementation resulted in significant reductions in TG (WMD: -6.13 mg/dL; 95% CI: -8.99 to -3.28; P = .000)"
+    },
+    {
+     "pmid": "42004716",
+     "doi": "10.7717/peerj.21086",
+     "quote": "vitamin D supplementation significantly reduced triglyceride levels (MD = -12.64, 95% CI [-21.23∼-4.04], P = 0.004)"
+    },
+    {
+     "pmid": "40682197",
+     "doi": "10.1186/s13098-025-01799-1",
+     "quote": "Overall, vitamin D supplementation did not significantly affect triglycerides (TG), total cholesterol (TC), HDL-C, LDL-C"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Checked: the biggest pool touches zero (-0.25 to 0.01), two smaller reviews find a drop and two find none. Dropping one odd trial makes the biggest pool clear (-0.15, -0.24 to -0.06), which is one more reason it is mixed and not a flat no."
+  },
+  {
+   "slug": "vitamin-d",
+   "claim": "HDL Cholesterol",
+   "now": "no row",
+   "examine": "Not visible in the searches.",
+   "verdict": "add",
+   "new": {
+    "id": "hdl-cholesterol",
+    "claim": "HDL Cholesterol",
+    "type": "benefit",
+    "applies_to": null,
+    "effect": "none",
+    "direction": "neutral",
+    "studies": 41,
+    "studies_basis": "Dibaba 2019: 41 trials of vitamin D and blood fats. Its abstract does not say how many of the 41 fed the HDL number.",
+    "participants": 3434,
+    "consistency": "moderate",
+    "quality": "some_concerns",
+    "grade": "D",
+    "grade_override": null,
+    "grade_reason": "The largest pool and two other reviews found no clear change. One review in overweight women found a tiny rise.",
+    "safety_label": null,
+    "effect_number": "SMD -0.19 (95% CI -0.44 to 0.06), 41 trials, not clear",
+    "real_life": "No clear change on a blood test.",
+    "groups": [
+     {
+      "group": "Women who are overweight",
+      "finding": "About 1.5 mg/dL higher in one review, too small to notice."
+     }
+    ],
+    "dose": "Varied",
+    "duration": "Mostly under 6 months",
+    "plain_english": "Vitamin D doesn't clearly change HDL (the good cholesterol). One review in overweight women saw it rise by 1 or 2 points, which is too small to matter.",
+    "sources": [
+     {
+      "pmid": "31407792",
+      "doi": "10.1093/nutrit/nuz037",
+      "title": "Effect of vitamin D supplementation on serum lipid profiles: a systematic review and meta-analysis.",
+      "first_author": "Dibaba",
+      "year": 2019,
+      "journal": "Nutrition reviews",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "total cholesterol = -0.17 (-0.28 to -0.06); LDL cholesterol = -0.12 (-0.23 to -0.01); triglycerides = -0.12 (-0.25 to 0.01); and HDL cholesterol = -0.19 (-0.44 to 0.06)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "40682197",
+      "doi": "10.1186/s13098-025-01799-1",
+      "title": "Effect of vitamin D supplementation on body composition, lipid profile, and glycemic indices in patients with obesity-associated metabolic syndrome: a systematic review and meta-analysis.",
+      "first_author": "Ge",
+      "year": 2025,
+      "journal": "Diabetology & metabolic syndrome",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "Overall, vitamin D supplementation did not significantly affect triglycerides (TG), total cholesterol (TC), HDL-C, LDL-C",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "A 2025 review in women who are overweight found HDL about 1.5 mg/dL higher.",
+    "counter_sources": [
+     {
+      "pmid": "39873663",
+      "doi": "10.1093/nutrit/nuae226",
+      "title": "Effect of Vitamin D Supplementation on Lipid Profile in Overweight or Obese Women: A Meta-analysis and Systematic Review of Randomized Controlled Trials.",
+      "first_author": "Hu",
+      "year": 2025,
+      "journal": "Nutrition reviews",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "a significant increase in HDL-C concentrations (WMD: 1.54 mg/dL; 95% CI: 0.57 to 2.52; P = .002)",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "The biggest pool, 41 trials, finds no clear change in HDL, and two other reviews agree. One review in overweight women found a rise of about 1.5 points, which is too small and too narrow to change the grade.",
+   "evidence": [
+    {
+     "pmid": "31407792",
+     "doi": "10.1093/nutrit/nuz037",
+     "quote": "total cholesterol = -0.17 (-0.28 to -0.06); LDL cholesterol = -0.12 (-0.23 to -0.01); triglycerides = -0.12 (-0.25 to 0.01); and HDL cholesterol = -0.19 (-0.44 to 0.06)"
+    },
+    {
+     "pmid": "40682197",
+     "doi": "10.1186/s13098-025-01799-1",
+     "quote": "Overall, vitamin D supplementation did not significantly affect triglycerides (TG), total cholesterol (TC), HDL-C, LDL-C"
+    },
+    {
+     "pmid": "39873663",
+     "doi": "10.1093/nutrit/nuae226",
+     "quote": "a significant increase in HDL-C concentrations (WMD: 1.54 mg/dL; 95% CI: 0.57 to 2.52; P = .002)"
+    }
+   ],
+   "second": "fixed",
+   "second_note": "D stands: -0.19 (-0.44 to 0.06), not clear, and still not clear without the odd trial out. The review in overweight women is from 2025, not 2024, so I fixed the year."
+  },
+  {
+   "slug": "vitamin-d",
+   "claim": "Inflammation",
+   "now": "no row",
+   "examine": "Not visible in the searches.",
+   "verdict": "add",
+   "new": {
+    "id": "inflammation",
+    "claim": "Inflammation",
+    "type": "benefit",
+    "applies_to": null,
+    "effect": "mixed",
+    "direction": "improves",
+    "studies": 24,
+    "studies_basis": "Mazidi 2018: 24 trials that measured CRP, a blood marker of inflammation.",
+    "participants": null,
+    "consistency": "low",
+    "quality": "some_concerns",
+    "grade": "C",
+    "grade_override": null,
+    "grade_reason": "A review of 24 trials found no clear drop in CRP, and neither did one in overweight people. An overview of 23 reviews did find a drop, in people with various health conditions.",
+    "safety_label": null,
+    "effect_number": "CRP 0.26 mg/L lower (95% CI 0.75 lower to 0.22 higher), 24 trials, not clear. Women after menopause: 0.65 mg/L lower (0.37 to 0.93), 7 studies",
+    "real_life": "No clear change for most people. Women after menopause saw a drop of about 0.65 mg/L, when under 3 is usual.",
+    "groups": [
+     {
+      "group": "Women after menopause",
+      "finding": "CRP about 0.65 mg/L lower in a review of 7 studies."
+     },
+     {
+      "group": "People who are overweight",
+      "finding": "No change in 11 trials with 504 people."
+     }
+    ],
+    "dose": "Varied",
+    "duration": "Weeks to months",
+    "plain_english": "Vitamin D might lower inflammation a little in some people, but reviews disagree. The gains show up mostly in people who already have a health problem. If you're healthy, don't expect to feel anything.",
+    "sources": [
+     {
+      "pmid": "36206958",
+      "doi": "10.1016/j.phrs.2022.106484",
+      "title": "Efficacy of vitamin D supplementation as an adjunct therapy for improving inflammatory and oxidative stress biomarkers: An umbrella meta-analysis.",
+      "first_author": "Moslemi",
+      "year": 2022,
+      "journal": "Pharmacological research",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "vitamin D supplementation significantly reduced serum C-reactive protein (CRP) (ES = -0.42; 95% CI: -0.55, -0.29, p < 0.001)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "38441080",
+      "doi": "10.1016/j.jand.2023.10.013",
+      "title": "The Effects of Vitamin D Supplementation on C-Reactive Protein and Systolic and Diastolic Blood Pressure in Postmenopausal Women: A Meta-Analysis and Systematic Review of Randomized Controlled Trials.",
+      "first_author": "Jiang",
+      "year": 2024,
+      "journal": "Journal of the Academy of Nutrition and Dietetics",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "significant effect of vitamin D supplementation on CRP (MD = -0.65 mg/L; 95% CI -0.93 to -0.37 mg/L; P < .001)",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "A review of 24 trials found no clear drop in CRP, and another inflammation marker (IL-6) went up slightly. A 2024 review of 11 trials in overweight people found no change.",
+    "counter_sources": [
+     {
+      "pmid": "32153865",
+      "doi": "10.1186/s40795-017-0207-6",
+      "title": "Impact of vitamin D supplementation on C-reactive protein; a systematic review and meta-analysis of randomized controlled trials.",
+      "first_author": "Mazidi",
+      "year": 2018,
+      "journal": "BMC nutrition",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "Pooling the data together indicated a non-significant decrease in CRP level following administration of vitamin D",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "39002359",
+      "doi": "10.1016/j.nutres.2024.06.005",
+      "title": "Vitamin D supplementation does not alter inflammatory markers in overweight and obese individuals: A systematic review and meta-analysis of randomized controlled trials.",
+      "first_author": "Gouveia",
+      "year": 2024,
+      "journal": "Nutrition research (New York, N.Y.)",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "The VitD supplementation did not influence C-reactive protein (mean difference [MD]: 0.01; 95% confidence interval [CI] -0.37, 0.39; P = .97)",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "A review of 24 trials found no clear drop in CRP, the usual blood marker for inflammation, while an overview of 23 reviews and one in women after menopause did find a drop. Good reviews point different ways, so it's a mixed C.",
+   "evidence": [
+    {
+     "pmid": "32153865",
+     "doi": "10.1186/s40795-017-0207-6",
+     "quote": "Pooling the data together indicated a non-significant decrease in CRP level following administration of vitamin D"
+    },
+    {
+     "pmid": "36206958",
+     "doi": "10.1016/j.phrs.2022.106484",
+     "quote": "vitamin D supplementation significantly reduced serum C-reactive protein (CRP) (ES = -0.42; 95% CI: -0.55, -0.29, p < 0.001)"
+    },
+    {
+     "pmid": "38441080",
+     "doi": "10.1016/j.jand.2023.10.013",
+     "quote": "significant effect of vitamin D supplementation on CRP (MD = -0.65 mg/L; 95% CI -0.93 to -0.37 mg/L; P < .001)"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Checked all four reviews: two find a drop and two find none, including 11 trials in people who are overweight. Mixed and C."
+  },
+  {
+   "slug": "vitamin-d",
+   "claim": "Eczema",
+   "now": "no row",
+   "examine": "Not visible in the searches.",
+   "verdict": "add",
+   "new": {
+    "id": "eczema",
+    "claim": "Eczema",
+    "type": "benefit",
+    "applies_to": "People with eczema",
+    "effect": "small",
+    "direction": "improves",
+    "studies": 11,
+    "studies_basis": "Nielsen 2024: 11 trials treating eczema people already had.",
+    "participants": 686,
+    "consistency": "low",
+    "quality": "some_concerns",
+    "grade": "C",
+    "grade_override": null,
+    "grade_reason": "The pooled gain is small but clear. Only 3 of the 11 trials found it by themselves, and it was not clear in trials of 3 months or longer.",
+    "safety_label": null,
+    "effect_number": "SMD -0.41 (95% CI -0.67 to -0.16), 11 trials. Trials of 3 months or longer: -0.14 (-0.47 to 0.19), not clear",
+    "real_life": "A small easing of the skin score, too small in most single trials to notice. It may not last past 3 months.",
+    "groups": [
+     {
+      "group": "Severe eczema",
+      "finding": "No clear gain."
+     },
+     {
+      "group": "Preventing eczema in babies",
+      "finding": "Taking it while pregnant did not clearly lower the odds of the child getting eczema."
+     },
+     {
+      "group": "Adults",
+      "finding": "Most people tested were children, with an average age of about 12."
+     }
+    ],
+    "dose": "1,000 to 5,000 IU a day",
+    "duration": "4 to 12 weeks",
+    "plain_english": "Vitamin D may ease eczema a little, mostly in children, on top of normal skin care. Most single trials didn't show a clear gain, and the longer ones showed none. Children need lower doses than adults, so ask a doctor first.",
+    "sources": [
+     {
+      "pmid": "39683522",
+      "doi": "10.3390/nu16234128",
+      "title": "Vitamin D Supplementation for Treating Atopic Dermatitis in Children and Adults: A Systematic Review and Meta-Analysis",
+      "first_author": "Nielsen",
+      "year": 2024,
+      "journal": "Nutrients",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "Vitamin D supplementation significantly reduced AD severity compared with the control group (standardized mean difference = −0.41, 95% CI: −0.67 to −0.16, I^2^ = 58%, p < 0.01).",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "Only 3 of the 11 trials found a clear gain by themselves. In trials of 3 months or longer, and in severe eczema, the gain was not clear.",
+    "counter_sources": [
+     {
+      "pmid": "39683522",
+      "doi": "10.3390/nu16234128",
+      "title": "Vitamin D Supplementation for Treating Atopic Dermatitis in Children and Adults: A Systematic Review and Meta-Analysis",
+      "first_author": "Nielsen",
+      "year": 2024,
+      "journal": "Nutrients",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "Significant improvement in AD symptoms following vitamin D supplementation was found in 27% (3/11) of studies",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "41204244",
+      "doi": "10.1186/s12887-025-06268-2",
+      "title": "Association between prenatal vitamin D supplementation and respiratory diseases in children: a systematic review and meta-analysis.",
+      "first_author": "Shen",
+      "year": 2025,
+      "journal": "BMC pediatrics",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "vitamin D supplementation in pregnant women was associated with non-significant effects on eczema (RR: 0.95; 95% CI: 0.83, 1.10; P = 0.524, I^2^ = 0.0%)",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "Pooled together, 11 trials show eczema easing by a small amount. Only 3 of the 11 found a clear gain by themselves, and longer trials and people with severe eczema saw no clear gain, so it's a C.",
+   "evidence": [
+    {
+     "pmid": "39683522",
+     "doi": "10.3390/nu16234128",
+     "quote": "Vitamin D supplementation significantly reduced AD severity compared with the control group (standardized mean difference = −0.41, 95% CI: −0.67 to −0.16, I^2^ = 58%, p < 0.01)."
+    },
+    {
+     "pmid": "39683522",
+     "doi": "10.3390/nu16234128",
+     "quote": "Significant improvement in AD symptoms following vitamin D supplementation was found in 27% (3/11) of studies"
+    }
+   ],
+   "second": "fixed",
+   "second_note": "C stands: SMD -0.41 (-0.67 to -0.16), 11 trials, checked in the full text, and not clear in longer trials. I added that most single trials' gaps were below what people notice, about 9 points on the skin score, so it reads the same way as our probiotics row."
+  },
+  {
+   "slug": "vitamin-d",
+   "claim": "Migraines",
+   "now": "no row",
+   "examine": "Not visible in the searches.",
+   "verdict": "add",
+   "new": {
+    "id": "migraines",
+    "claim": "Migraines",
+    "type": "benefit",
+    "applies_to": "People with migraine",
+    "effect": "mixed",
+    "direction": "improves",
+    "studies": 4,
+    "studies_basis": "Counted by hand: 4 placebo-controlled trials of vitamin D alone that we could open. Three small ones were better, the big one was not. A 2021 review counted 6, and trials mixing vitamin D with a drug or a probiotic are left out.",
+    "counted_trials": [
+     {
+      "pmid": "30182753",
+      "who": "Gazerani 2019",
+      "result": "benefit"
+     },
+     {
+      "pmid": "31897949",
+      "who": "Ghorbani 2020",
+      "result": "benefit"
+     },
+     {
+      "pmid": "35733373",
+      "who": "Kotb Elmala 2022",
+      "result": "benefit"
+     },
+     {
+      "pmid": "33444588",
+      "who": "Rist 2021",
+      "result": "none"
+     }
+    ],
+    "participants": 1216,
+    "consistency": "low",
+    "quality": "some_concerns",
+    "grade": "C",
+    "grade_override": null,
+    "grade_reason": "Three small trials found fewer headaches. The only large one found no difference, though it asked people to look back over 5 years instead of keeping a diary.",
+    "safety_label": null,
+    "effect_number": "Small trials pooled: 2.7 fewer attacks a month (95% CI 1.7 to 3.8), 6 trials, 301 people. Large trial: migraines came less often for 69.0% on vitamin D and 68.4% on placebo",
+    "real_life": "In the small trials, about 2 fewer headache days a month. In the big one, no difference.",
+    "groups": [
+     {
+      "group": "Children",
+      "finding": "Fewer attacks when added to a migraine drug, in 56 children."
+     },
+     {
+      "group": "How long and how bad attacks are",
+      "finding": "No clear change when the small trials are pooled."
+     }
+    ],
+    "dose": "2,000 to 5,000 IU a day",
+    "duration": "12 to 24 weeks in the trials that worked",
+    "plain_english": "Vitamin D might mean a few fewer migraine days, but the good results come from small trials. A much bigger one found no difference in middle-aged and older adults. It makes sense if your level is low, but don't swap it for a migraine medicine that works.",
+    "sources": [
+     {
+      "pmid": "30182753",
+      "doi": "10.1080/03007995.2018.1519503",
+      "title": "A randomized, double-blinded, placebo-controlled, parallel trial of vitamin D_3_ supplementation in adult patients with migraine.",
+      "first_author": "Gazerani",
+      "year": 2019,
+      "journal": "Current medical research and opinion",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "D3-Vitamin was superior to placebo in reducing migraine days in migraine patients.",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "31897949",
+      "doi": "10.1007/s10072-019-04220-8",
+      "title": "Vitamin D3 might improve headache characteristics and protect against inflammation in migraine: a randomized clinical trial.",
+      "first_author": "Ghorbani",
+      "year": 2020,
+      "journal": "Neurological sciences : official journal of the Italian Neurological Society and of the Italian Society of Clinical Neurophysiology",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "vitamin D3 supplemented group experienced significantly lower headache days per month (4.71)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "35733373",
+      "doi": "10.1177/08830738221092882",
+      "title": "The Impact of Vitamin D_3_ Supplementation to Topiramate Therapy on Pediatric Migraine Prophylaxis.",
+      "first_author": "Kotb Elmala",
+      "year": 2022,
+      "journal": "Journal of child neurology",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "Vitamin D_3_ supplementation to topiramate was more effective than the placebo group in the reduction of monthly frequency",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "34879503",
+      "doi": "10.1016/j.ajem.2021.07.062",
+      "title": "Vitamin D supplementation for the treatment of migraine: A meta-analysis of randomized controlled studies.",
+      "first_author": "Hu",
+      "year": 2021,
+      "journal": "The American journal of emergency medicine",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "headache attacks per month (MD = -2.74; 95% CI = -3.82 to -1.67; P < 0.00001)",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "In a US trial, 1,032 people with a history of migraine took 2,000 IU a day or a placebo. Both groups improved by the same amount.",
+    "counter_sources": [
+     {
+      "pmid": "33444588",
+      "doi": "10.1016/j.amjmed.2020.11.023",
+      "title": "Effect of Vitamin D and/or Marine n-3 Fatty Acid Supplementation on Changes in Migraine Frequency and Severity.",
+      "first_author": "Rist",
+      "year": 2021,
+      "journal": "The American journal of medicine",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "Neither vitamin D nor marine n-3 fatty acid supplementation, compared to placebo, affected migraine frequency or severity among middle-aged or older adults.",
+      "funding_or_coi": null
+     }
+    ],
+    "studies_min": true
+   },
+   "why": "Three small trials found fewer headache days or attacks, and reviews that pool the small trials agree. The one big trial, with 1,032 people, found no difference at all, so it's a mixed C.",
+   "evidence": [
+    {
+     "pmid": "30182753",
+     "doi": "10.1080/03007995.2018.1519503",
+     "quote": "D3-Vitamin was superior to placebo in reducing migraine days in migraine patients."
+    },
+    {
+     "pmid": "31897949",
+     "doi": "10.1007/s10072-019-04220-8",
+     "quote": "vitamin D3 supplemented group experienced significantly lower headache days per month (4.71)"
+    },
+    {
+     "pmid": "33444588",
+     "doi": "10.1016/j.amjmed.2020.11.023",
+     "quote": "Neither vitamin D nor marine n-3 fatty acid supplementation, compared to placebo, affected migraine frequency or severity among middle-aged or older adults."
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Checked: 4 trials, 1,216 people. The small ones found fewer attacks and the one with 1,032 people found nothing (69.0% against 68.4%). A 2026 review also finds fewer attacks, but from only 2 small trials. Mixed and C."
+  },
+  {
+   "slug": "vitamin-d",
+   "claim": "Preeclampsia",
+   "now": "no row",
+   "examine": "Not visible in the searches.",
+   "verdict": "add",
+   "new": {
+    "id": "preeclampsia",
+    "claim": "Preeclampsia",
+    "type": "benefit",
+    "applies_to": "Pregnant people",
+    "effect": "mixed",
+    "direction": "improves",
+    "studies": 22,
+    "studies_basis": "Yang 2025: 22 trials counted preeclampsia by any definition. Only 6 used a strict one.",
+    "participants": 4981,
+    "consistency": "low",
+    "quality": "some_concerns",
+    "grade": "C",
+    "grade_override": null,
+    "grade_reason": "Counting every trial, there were about a third fewer cases. With a strict definition there was no clear drop, and the strictest review couldn't trust many of the trials.",
+    "safety_label": null,
+    "effect_number": "Any definition: RR 0.65 (95% CI 0.49 to 0.86), 22 trials. Strict definition: RR 0.81 (0.43 to 1.53), 6 trials",
+    "real_life": "On paper about a third fewer cases, but the most careful numbers can't confirm it.",
+    "groups": [
+     {
+      "group": "Strictly defined cases",
+      "finding": "No clear drop in 6 trials with 1,483 women."
+     }
+    ],
+    "dose": "Typically around 2,000 IU a day",
+    "duration": "During pregnancy",
+    "plain_english": "Preeclampsia is dangerous high blood pressure in pregnancy. Some reviews say vitamin D cuts the risk, but the strictest ones can't confirm it. If you've been told to take vitamin D while pregnant, keep taking it, and ask your midwife or doctor about the dose.",
+    "sources": [
+     {
+      "pmid": "38950419",
+      "doi": "10.1093/nutrit/nuae065",
+      "title": "The Effects of Vitamin D Supplementation During Pregnancy on Maternal, Neonatal, and Infant Health: A Systematic Review and Meta-analysis.",
+      "first_author": "Yang",
+      "year": 2025,
+      "journal": "Nutrition reviews",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "However, in our sensitivity analysis (Table S8), which included trials regardless of outcome definitions, we found a beneficial effect of supplementation on risk of preeclampsia",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "39716171",
+      "doi": "10.1186/s12884-024-07081-y",
+      "title": "Efficacy of vitamin D supplementation on the incidence of preeclampsia: a systematic review and meta-analysis.",
+      "first_author": "Moghib",
+      "year": 2024,
+      "journal": "BMC pregnancy and childbirth",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "Vitamin D supplementation significantly reduced the risk of preeclampsia by 44.8% (RR = 0.55, 95% CI [0.43, 0.71], P < 0.0001) and preterm labor by 30% (RR = 0.70, 95% CI [0.51, 0.96], P = 0.0286).",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "41923026",
+      "doi": "10.1186/s12884-026-08994-6",
+      "title": "Vitamin D supplementation during pregnancy and maternal and neonatal outcomes: results from a quantitative umbrella meta-analysis.",
+      "first_author": "Lin",
+      "year": 2026,
+      "journal": "BMC pregnancy and childbirth",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "Vitamin D supplementation lowered the risk of GDM (RR = 0.68, 95%CI: 0.53 to 0.88), preeclampsia (RR = 0.62, 95%CI: 0.56 to 0.69), PTD (RR = 0.77, 95%CI: 0.65 to 0.90), LBW (RR = 0.67, 95%CI: 0.54 to 0.84)",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "The Cochrane review set aside 20 of its earlier trials because it couldn't be sure they were trustworthy, and called the evidence that was left very uncertain. The 2025 review found no clear drop when it used only strictly defined cases.",
+    "counter_sources": [
+     {
+      "pmid": "38950419",
+      "doi": "10.1093/nutrit/nuae065",
+      "title": "The Effects of Vitamin D Supplementation During Pregnancy on Maternal, Neonatal, and Infant Health: A Systematic Review and Meta-analysis.",
+      "first_author": "Yang",
+      "year": 2025,
+      "journal": "Nutrition reviews",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "In our primary analysis, we found no effect of vitamin D supplementation on the risk of preeclampsia",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "39077939",
+      "doi": "10.1002/14651858.CD008873.pub5",
+      "title": "Vitamin D supplementation for women during pregnancy.",
+      "first_author": "Palacios",
+      "year": 2024,
+      "journal": "The Cochrane database of systematic reviews",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "supplementation with vitamin D alone compared to no intervention or a placebo resulted in very uncertain evidence on pre-eclampsia, gestational diabetes, preterm birth, or nephritic syndrome",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "Reviews that count every trial find about a third to a half fewer cases, but the ones that only use strictly defined cases or trials that pass a trust check find no clear drop. That split makes it a mixed C.",
+   "evidence": [
+    {
+     "pmid": "38950419",
+     "doi": "10.1093/nutrit/nuae065",
+     "quote": "However, in our sensitivity analysis (Table S8), which included trials regardless of outcome definitions, we found a beneficial effect of supplementation on risk of preeclampsia"
+    },
+    {
+     "pmid": "38950419",
+     "doi": "10.1093/nutrit/nuae065",
+     "quote": "In our primary analysis, we found no effect of vitamin D supplementation on the risk of preeclampsia"
+    },
+    {
+     "pmid": "39077939",
+     "doi": "10.1002/14651858.CD008873.pub5",
+     "quote": "supplementation with vitamin D alone compared to no intervention or a placebo resulted in very uncertain evidence on pre-eclampsia, gestational diabetes, preterm birth, or nephritic syndrome"
+    },
+    {
+     "pmid": "39716171",
+     "doi": "10.1186/s12884-024-07081-y",
+     "quote": "Vitamin D supplementation significantly reduced the risk of preeclampsia by 44.8% (RR = 0.55, 95% CI [0.43, 0.71], P < 0.0001) and preterm labor by 30% (RR = 0.70, 95% CI [0.51, 0.96], P = 0.0286)."
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Checked: several reviews find fewer cases, but Cochrane set aside 20 studies it couldn't trust and calls what's left very uncertain. Mixed and C."
+  },
+  {
+   "slug": "vitamin-d",
+   "claim": "Gestational Diabetes",
+   "now": "no row",
+   "examine": "Not visible in the searches.",
+   "verdict": "add",
+   "new": {
+    "id": "gestational-diabetes",
+    "claim": "Gestational Diabetes",
+    "type": "benefit",
+    "applies_to": "Pregnant people",
+    "effect": "mixed",
+    "direction": "improves",
+    "studies": 12,
+    "studies_basis": "Yang 2025: 12 trials.",
+    "participants": 1992,
+    "consistency": "low",
+    "quality": "some_concerns",
+    "grade": "C",
+    "grade_override": null,
+    "grade_reason": "Twelve trials together show about a third fewer cases, but not clearly in healthy women. The strictest review calls the evidence very uncertain.",
+    "safety_label": null,
+    "effect_number": "RR 0.65 (95% CI 0.49 to 0.86), 12 trials. Healthy women only: RR 0.74 (0.43 to 1.26), 6 trials",
+    "real_life": "On paper about a third fewer cases. For healthy women it could be chance.",
+    "groups": [
+     {
+      "group": "Healthy pregnant women",
+      "finding": "No clear drop in 6 trials with 1,283 women."
+     }
+    ],
+    "dose": "Typically around 2,000 IU a day",
+    "duration": "During pregnancy",
+    "plain_english": "Vitamin D may lower the odds of diabetes that starts in pregnancy, but it's not settled. In healthy women the drop could be chance, and some trials in this field weren't trustworthy. Ask your midwife or doctor before taking more than a normal prenatal vitamin has.",
+    "sources": [
+     {
+      "pmid": "38950419",
+      "doi": "10.1093/nutrit/nuae065",
+      "title": "The Effects of Vitamin D Supplementation During Pregnancy on Maternal, Neonatal, and Infant Health: A Systematic Review and Meta-analysis.",
+      "first_author": "Yang",
+      "year": 2025,
+      "journal": "Nutrition reviews",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "We found that prenatal vitamin D supplementation decreased the risk of GDM by 35% (RR, 0.65 [95% CI, 0.49-0.86]; n = 12 trials and 1992 participants).",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "41923026",
+      "doi": "10.1186/s12884-026-08994-6",
+      "title": "Vitamin D supplementation during pregnancy and maternal and neonatal outcomes: results from a quantitative umbrella meta-analysis.",
+      "first_author": "Lin",
+      "year": 2026,
+      "journal": "BMC pregnancy and childbirth",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "Vitamin D supplementation lowered the risk of GDM (RR = 0.68, 95%CI: 0.53 to 0.88), preeclampsia (RR = 0.62, 95%CI: 0.56 to 0.69), PTD (RR = 0.77, 95%CI: 0.65 to 0.90), LBW (RR = 0.67, 95%CI: 0.54 to 0.84)",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "There was no clear drop when only healthy pregnant women were counted. The Cochrane review set aside 20 of its earlier trials because it couldn't be sure they were trustworthy, and called the rest very uncertain.",
+    "counter_sources": [
+     {
+      "pmid": "38950419",
+      "doi": "10.1093/nutrit/nuae065",
+      "title": "The Effects of Vitamin D Supplementation During Pregnancy on Maternal, Neonatal, and Infant Health: A Systematic Review and Meta-analysis.",
+      "first_author": "Yang",
+      "year": 2025,
+      "journal": "Nutrition reviews",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "we found no effect on GDM when the analysis was limited to generally healthy pregnant women (RR, 0.74 [95% CI, 0.43-1.26]; n = 6 trials and 1283 participants)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "39077939",
+      "doi": "10.1002/14651858.CD008873.pub5",
+      "title": "Vitamin D supplementation for women during pregnancy.",
+      "first_author": "Palacios",
+      "year": 2024,
+      "journal": "The Cochrane database of systematic reviews",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "supplementation with vitamin D alone compared to no intervention or a placebo resulted in very uncertain evidence on pre-eclampsia, gestational diabetes, preterm birth, or nephritic syndrome",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "Twelve trials together show about a third fewer cases, but there was no clear drop when only healthy pregnant women were counted. The Cochrane review, which removed trials it couldn't trust, calls the evidence very uncertain, so it's a mixed C.",
+   "evidence": [
+    {
+     "pmid": "38950419",
+     "doi": "10.1093/nutrit/nuae065",
+     "quote": "We found that prenatal vitamin D supplementation decreased the risk of GDM by 35% (RR, 0.65 [95% CI, 0.49-0.86]; n = 12 trials and 1992 participants)."
+    },
+    {
+     "pmid": "38950419",
+     "doi": "10.1093/nutrit/nuae065",
+     "quote": "we found no effect on GDM when the analysis was limited to generally healthy pregnant women (RR, 0.74 [95% CI, 0.43-1.26]; n = 6 trials and 1283 participants)"
+    },
+    {
+     "pmid": "39077939",
+     "doi": "10.1002/14651858.CD008873.pub5",
+     "quote": "supplementation with vitamin D alone compared to no intervention or a placebo resulted in very uncertain evidence on pre-eclampsia, gestational diabetes, preterm birth, or nephritic syndrome"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Checked: same split as preeclampsia. Newer reviews find fewer cases and Cochrane calls it very uncertain. Mixed and C."
+  },
+  {
+   "slug": "vitamin-d",
+   "claim": "Preterm Birth",
+   "now": "no row",
+   "examine": "D, no effect. Same as ours.",
+   "verdict": "add",
+   "new": {
+    "id": "preterm-birth",
+    "claim": "Preterm Birth",
+    "type": "benefit",
+    "applies_to": "Pregnant people",
+    "effect": "none",
+    "direction": "neutral",
+    "studies": 18,
+    "studies_basis": "Yang 2025: 18 trials.",
+    "participants": 8446,
+    "consistency": "moderate",
+    "quality": "some_concerns",
+    "grade": "D",
+    "grade_override": null,
+    "grade_reason": "Eighteen trials together show no difference. Some other reviews did find a drop, but the strictest review calls the evidence very uncertain.",
+    "safety_label": null,
+    "effect_number": "RR 1.01 (95% CI 0.85 to 1.19), 18 trials",
+    "real_life": "No difference in how many babies came early.",
+    "groups": [],
+    "dose": "Typically around 2,000 IU a day",
+    "duration": "During pregnancy",
+    "plain_english": "Vitamin D hasn't been shown to prevent early births. Eighteen trials together found no difference. If you've been told to take it while pregnant, keep taking it: this is only about early birth.",
+    "sources": [
+     {
+      "pmid": "38950419",
+      "doi": "10.1093/nutrit/nuae065",
+      "title": "The Effects of Vitamin D Supplementation During Pregnancy on Maternal, Neonatal, and Infant Health: A Systematic Review and Meta-analysis.",
+      "first_author": "Yang",
+      "year": 2025,
+      "journal": "Nutrition reviews",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "No effect of vitamin D on the risk of preterm birth, small-for-gestational age, or low birth weight infants was found.",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "A 2024 review found about 30% fewer cases of labor starting early, and an overview of older reviews found about 23% fewer early births. The Cochrane review calls the evidence very uncertain.",
+    "counter_sources": [
+     {
+      "pmid": "39716171",
+      "doi": "10.1186/s12884-024-07081-y",
+      "title": "Efficacy of vitamin D supplementation on the incidence of preeclampsia: a systematic review and meta-analysis.",
+      "first_author": "Moghib",
+      "year": 2024,
+      "journal": "BMC pregnancy and childbirth",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "Vitamin D supplementation significantly reduced the risk of preeclampsia by 44.8% (RR = 0.55, 95% CI [0.43, 0.71], P < 0.0001) and preterm labor by 30% (RR = 0.70, 95% CI [0.51, 0.96], P = 0.0286).",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "41923026",
+      "doi": "10.1186/s12884-026-08994-6",
+      "title": "Vitamin D supplementation during pregnancy and maternal and neonatal outcomes: results from a quantitative umbrella meta-analysis.",
+      "first_author": "Lin",
+      "year": 2026,
+      "journal": "BMC pregnancy and childbirth",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "Vitamin D supplementation lowered the risk of GDM (RR = 0.68, 95%CI: 0.53 to 0.88), preeclampsia (RR = 0.62, 95%CI: 0.56 to 0.69), PTD (RR = 0.77, 95%CI: 0.65 to 0.90), LBW (RR = 0.67, 95%CI: 0.54 to 0.84)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "39077939",
+      "doi": "10.1002/14651858.CD008873.pub5",
+      "title": "Vitamin D supplementation for women during pregnancy.",
+      "first_author": "Palacios",
+      "year": 2024,
+      "journal": "The Cochrane database of systematic reviews",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "supplementation with vitamin D alone compared to no intervention or a placebo resulted in very uncertain evidence on pre-eclampsia, gestational diabetes, preterm birth, or nephritic syndrome",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "Eighteen trials with 8,446 women show no difference in babies born early. Examine says the same.",
+   "evidence": [
+    {
+     "pmid": "38950419",
+     "doi": "10.1093/nutrit/nuae065",
+     "quote": "No effect of vitamin D on the risk of preterm birth, small-for-gestational age, or low birth weight infants was found."
+    },
+    {
+     "pmid": "39077939",
+     "doi": "10.1002/14651858.CD008873.pub5",
+     "quote": "supplementation with vitamin D alone compared to no intervention or a placebo resulted in very uncertain evidence on pre-eclampsia, gestational diabetes, preterm birth, or nephritic syndrome"
+    }
+   ],
+   "second": "fixed",
+   "second_note": "D stands: RR 1.01 (0.85 to 1.19), 18 trials, 8,446 women, and Examine shows a D too. The 30% figure is for early labor, not early births, so I fixed the wording."
+  },
+  {
+   "slug": "vitamin-d",
+   "claim": "Birth Weight",
+   "now": "no row",
+   "examine": "D, no effect. Same as ours.",
+   "verdict": "add",
+   "new": {
+    "id": "birth-weight",
+    "claim": "Birth Weight",
+    "type": "benefit",
+    "applies_to": "Pregnant people",
+    "effect": "none",
+    "direction": "neutral",
+    "studies": 13,
+    "studies_basis": "Yang 2025: 13 trials counted babies born under a healthy weight. 40 trials measured average weight.",
+    "participants": 5044,
+    "consistency": "moderate",
+    "quality": "some_concerns",
+    "grade": "D",
+    "grade_override": null,
+    "grade_reason": "No clear drop in babies born too small. Average weight went up by only about 50 grams.",
+    "safety_label": null,
+    "effect_number": "Born too small: RR 0.95 (95% CI 0.76 to 1.19), 13 trials. Average weight: 53 grams higher (16 to 90), 40 trials",
+    "real_life": "About 50 grams (2 ounces) heavier on average, and no clear change in how many babies were born too small.",
+    "groups": [
+     {
+      "group": "Small for their stage of pregnancy",
+      "finding": "No clear drop: RR 0.92 (0.75 to 1.13), 9 trials."
+     }
+    ],
+    "dose": "Typically around 2,000 IU a day",
+    "duration": "During pregnancy",
+    "plain_english": "Vitamin D doesn't clearly stop babies being born too small. They were about 50 grams heavier on average, about the weight of one egg. If you've been told to take it while pregnant, keep taking it.",
+    "sources": [
+     {
+      "pmid": "38950419",
+      "doi": "10.1093/nutrit/nuae065",
+      "title": "The Effects of Vitamin D Supplementation During Pregnancy on Maternal, Neonatal, and Infant Health: A Systematic Review and Meta-analysis.",
+      "first_author": "Yang",
+      "year": 2025,
+      "journal": "Nutrition reviews",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "No effect of vitamin D on the risk of preterm birth, small-for-gestational age, or low birth weight infants was found.",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "An overview of older reviews found about a third fewer babies born too small. The Cochrane review says it may help, but a rise in risk can't be ruled out.",
+    "counter_sources": [
+     {
+      "pmid": "41923026",
+      "doi": "10.1186/s12884-026-08994-6",
+      "title": "Vitamin D supplementation during pregnancy and maternal and neonatal outcomes: results from a quantitative umbrella meta-analysis.",
+      "first_author": "Lin",
+      "year": 2026,
+      "journal": "BMC pregnancy and childbirth",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "Vitamin D supplementation lowered the risk of GDM (RR = 0.68, 95%CI: 0.53 to 0.88), preeclampsia (RR = 0.62, 95%CI: 0.56 to 0.69), PTD (RR = 0.77, 95%CI: 0.65 to 0.90), LBW (RR = 0.67, 95%CI: 0.54 to 0.84)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "39077939",
+      "doi": "10.1002/14651858.CD008873.pub5",
+      "title": "Vitamin D supplementation for women during pregnancy.",
+      "first_author": "Palacios",
+      "year": 2024,
+      "journal": "The Cochrane database of systematic reviews",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "It may also reduce the risk of low birthweight; however, the upper CI suggests that an increase in risk cannot be ruled out.",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "Thirteen trials show no clear drop in babies born too small, which is the result that matters. Babies were about 50 grams heavier on average, too little to matter, and Examine also has this as a D.",
+   "evidence": [
+    {
+     "pmid": "38950419",
+     "doi": "10.1093/nutrit/nuae065",
+     "quote": "No effect of vitamin D on the risk of preterm birth, small-for-gestational age, or low birth weight infants was found."
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Checked: no fewer small babies, RR 0.95 (0.76 to 1.19), 13 trials. Average weight did rise 53 g (16 to 90) in 40 trials. We grade this claim by small babies, so D. If the average were the main result, the new rule would make it a tiny C, so that choice needs to be the same on every supplement."
+  },
+  {
+   "slug": "vitamin-d",
+   "claim": "Respiratory Infections",
+   "now": "D/none",
+   "examine": "D, the same letter as ours.",
+   "verdict": "keep",
+   "why": "The biggest pool of trials has a range that touches no effect, so it isn't a proven benefit, even a tiny one. Examine agrees.",
+   "evidence": [
+    {
+     "pmid": "39993397",
+     "doi": "10.1016/S2213-8587(24)00348-6",
+     "quote": "the intervention did not statistically significantly affect overall ARI risk (OR 0·94 [95% CI 0·88-1·00], p=0·057; 40 studies; 61 589 participants"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "D holds. The biggest and newest pool finds no clear drop in infections."
+  },
+  {
+   "slug": "vitamin-d",
+   "claim": "All-Cause Mortality",
+   "now": "D/none",
+   "examine": "D, the same letter as ours.",
+   "verdict": "keep",
+   "why": "Large trials show no clear drop in deaths. Examine agrees.",
+   "evidence": [
+    {
+     "pmid": "31405892",
+     "doi": "10.1136/bmj.l4673",
+     "quote": "Vitamin D supplementation was not associated with all cause mortality (risk ratio 0.98, 95% confidence interval 0.95 to 1.02, I^2^=0%)"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "D holds. No clear drop in deaths overall."
+  },
+  {
+   "slug": "vitamin-d",
+   "claim": "Depression Symptoms",
+   "now": "C/small",
+   "examine": "Not visible in the searches.",
+   "verdict": "keep",
+   "why": "Trials show a small drop in symptoms, mostly in short trials and in people who already have depression, and longer trials found no clear drop. That fits the C we have.",
+   "evidence": [
+    {
+     "pmid": "39552387",
+     "doi": "10.1017/S0033291724001697",
+     "quote": "Each 1000 IU/day vitamin D_3_ supplementation slightly reduced depressive symptoms in individuals with and without depression"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "C holds. The pool shows a small clear drop (-0.32, -0.43 to -0.22), but it isn't clear in trials longer than 24 weeks."
+  }
+ ]
+}

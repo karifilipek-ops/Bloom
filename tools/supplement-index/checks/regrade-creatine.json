@@ -1,0 +1,1022 @@
+{
+ "items": [
+  {
+   "slug": "creatine",
+   "claim": "Endurance",
+   "now": "D/none",
+   "examine": "Grade not visible in search. Examine keeps this apart from muscular endurance and anaerobic capacity.",
+   "verdict": "keep",
+   "new": null,
+   "why": "Every review that combined the trials found no gain in long, steady efforts, and fitness (VO2max) rose slightly less on creatine. Examine's better grades are for reps to failure and short hard efforts, which are separate claims, so this one stays.",
+   "evidence": [
+    {
+     "pmid": "36877404",
+     "doi": "10.1007/s40279-023-01823-2",
+     "quote": "Creatine monohydrate supplementation was shown to be ineffective on endurance performance in a trained population."
+    },
+    {
+     "pmid": "30935142",
+     "doi": "10.3390/nu11040757",
+     "quote": "creatine supplementation did not present beneficial effects on aerobic performance tests (SMD, -0.05; 95% confidence interval (CI), -0.37 to 0.28; p = 0.78)"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Agree. Trained people: SMD -0.07 in one review; the 2025 review found no clear change in endurance (-0.46, -1.25 to 0.32) or VO2max (0.11, -0.43 to 0.64)."
+  },
+  {
+   "slug": "creatine",
+   "claim": "Muscle Endurance",
+   "now": "no row",
+   "examine": "Muscular Endurance is listed on the creatine page; its grade and size were not visible in search. The owner reads B, small improvement.",
+   "verdict": "add",
+   "new": {
+    "id": "muscle-endurance",
+    "claim": "Muscle Endurance",
+    "type": "benefit",
+    "applies_to": null,
+    "effect": "small",
+    "direction": "improves",
+    "studies": 40,
+    "studies_basis": "Counted by hand: 40 placebo-controlled trials of creatine by itself that measured reps to failure, repeated hard sets or how long a muscle could hold, in healthy people. 9 beat placebo, 6 were split and 25 did not clearly beat it. In 8 of those 25, reps or hold time rose in the creatine group but the summary gives no direct win over placebo. It's a floor. Left out: single doses taken just before the test, patients, mixes with other active ingredients, and two trials whose result against placebo we could not see (Sousa-Silva 2023, Chun 2026).",
+    "participants": null,
+    "consistency": "low",
+    "quality": "some_concerns",
+    "grade": "C",
+    "grade_override": null,
+    "grade_reason": "Combined, the trials show a small gain in upper-body reps but no clear gain in legs. One at a time, 25 of 40 small trials did not clearly beat placebo.",
+    "safety_label": null,
+    "effect_number": "Upper body: SMD 0.43 (95% CI 0.09 to 0.77) in a 2026 review. Legs: no clear change (p > 0.05). An older review of 100 studies, covering strength and all other tests together: 0.42 for upper-body exercise, 0.21 for legs.",
+    "real_life": "In trials that reported it, from about 1 extra rep on a set to about 5 across a whole test.",
+    "groups": [
+     {
+      "group": "Upper body",
+      "finding": "The clearest gain. In a 2023 trial of 50 trained men, 7 days of creatine gave 14.8 bench press reps against 13.6 on placebo in the first set."
+     },
+     {
+      "group": "Legs",
+      "finding": "No clear gain when the trials were combined in 2026."
+     },
+     {
+      "group": "Older adults",
+      "finding": "Mostly no gain. In one trial, men around 70 gained more leg reps than the placebo group but not more bench reps. Two others were split, and three found no difference."
+     }
+    ],
+    "dose": "About 20 g/day for 5 to 7 days, or 2 to 8 g/day for weeks",
+    "duration": "Mostly 3 days to 12 weeks",
+    "plain_english": "Creatine may get you an extra rep or two on hard sets, mainly on upper-body lifts like the bench press. For legs it isn't clear, and many small trials found no difference. No trial found it worse. This is about hard sets, not long runs or rides.",
+    "sources": [
+     {
+      "pmid": "42384726",
+      "doi": "10.1080/15502783.2026.2695133",
+      "title": "Effects of combined versus single supplementation of creatine and beta-alanine on aerobic and anerobic performance: a systematic review and network meta-analysis",
+      "first_author": "Bai",
+      "year": 2026,
+      "journal": "J Int Soc Sports Nutr",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "UME (SMD = 0.43; p = 0.01) versus placebo",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "12945830",
+      "doi": "10.1123/ijsnem.13.2.198",
+      "title": "Effect of creatine supplementation on body composition and performance: a meta-analysis",
+      "first_author": "Branch",
+      "year": 2003,
+      "journal": "Int J Sport Nutr Exerc Metab",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "for upper-body exercise (0.42 +/- 0.07, p<.0001) compared to lower (0.21 +/- 0.02) and total body (0.13 +/- 0.04) exercise",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "43092893",
+      "doi": "10.3390/nu18223776",
+      "title": "Creatine Supplementation Across Health and Performance Outcomes: An Umbrella Review of Systematic Reviews and Meta-Analyses",
+      "first_author": "Almeida",
+      "year": 2026,
+      "journal": "Nutrients",
+      "type": "systematic review",
+      "read": "full_text",
+      "finding_quote": "creatine supplementation improved repeated-sprint mean power, jumping performance, repeated-sprint ability, upper-limb muscular endurance, and Wingate peak and mean power",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "18059577",
+      "doi": "10.1139/H07-072",
+      "title": "Effect of in-season creatine supplementation on body composition and performance in rugby union football players",
+      "first_author": "Chilibeck",
+      "year": 2007,
+      "journal": "Appl Physiol Nutr Metab",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "greater increase in the number of repetitions for combined bench press and leg press tests compared with the placebo group (+5.8+/-1.4 vs. +0.9+/-2.0 repetitions; p<0.05)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "36771365",
+      "doi": "10.3390/nu15030657",
+      "title": "Effects of Creatine Supplementation after 20 Minutes of Recovery in a Bench Press Exercise Protocol in Moderately Physically Trained Men",
+      "first_author": "Maicas-Pérez",
+      "year": 2023,
+      "journal": "Nutrients",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "The CR group performed a significantly higher number of repetitions in Set 1 (CR = 14.8 repetitions, PLA = 13.6 repetitions, p = 0.006) and Set 2 (CR = 8 repetitions, PLA = 6.7 repetitions, p = 0.006)",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "Taken one at a time, 25 of 40 trials did not clearly beat placebo. None found creatine worse. Leg endurance did not clearly improve in the 2026 review, and a later review of reviews rated that review's methods as critically low.",
+    "counter_sources": [
+     {
+      "pmid": "42384726",
+      "doi": "10.1080/15502783.2026.2695133",
+      "title": "Effects of combined versus single supplementation of creatine and beta-alanine on aerobic and anerobic performance: a systematic review and network meta-analysis",
+      "first_author": "Bai",
+      "year": 2026,
+      "journal": "J Int Soc Sports Nutr",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "Agility and LME outcomes remained unaffected (p > 0.05)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "19387397",
+      "doi": "10.1519/JSC.0b013e3181a2ed11",
+      "title": "Effects of creatine monohydrate and polyethylene glycosylated creatine supplementation on muscular strength, endurance, and power output",
+      "first_author": "Herda",
+      "year": 2009,
+      "journal": "J Strength Cond Res",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "neither CM nor PEG creatine supplementation improved peak power output (CVJ or PP), MP, or muscle endurance (REPBP or REPLP)",
+      "funding_or_coi": null
+     }
+    ],
+    "counted_trials": [
+     {
+      "pmid": "9475647",
+      "who": "Kreider 1998",
+      "result": "benefit"
+     },
+     {
+      "pmid": "10997950",
+      "who": "Burke 2000",
+      "result": "benefit"
+     },
+     {
+      "pmid": "10362451",
+      "who": "Urbanski 1999",
+      "result": "benefit"
+     },
+     {
+      "pmid": "12423177",
+      "who": "Warber 2002",
+      "result": "benefit"
+     },
+     {
+      "pmid": "18059577",
+      "who": "Chilibeck 2007",
+      "result": "benefit"
+     },
+     {
+      "pmid": "31403610",
+      "who": "Van Cutsem 2020",
+      "result": "benefit"
+     },
+     {
+      "pmid": "32599716",
+      "who": "Mills 2020",
+      "result": "benefit"
+     },
+     {
+      "pmid": "36771365",
+      "who": "Maicas-Pérez 2023",
+      "result": "benefit"
+     },
+     {
+      "pmid": "41579075",
+      "who": "Salem 2025",
+      "result": "benefit"
+     },
+     {
+      "pmid": "10408325",
+      "who": "Rawson 1999, older men",
+      "result": "split"
+     },
+     {
+      "pmid": "11740307",
+      "who": "Chrusch 2001, older men",
+      "result": "split"
+     },
+     {
+      "pmid": "23897021",
+      "who": "Camic 2014",
+      "result": "split"
+     },
+     {
+      "pmid": "27034623",
+      "who": "Galvan 2016",
+      "result": "split"
+     },
+     {
+      "pmid": "41702723",
+      "who": "Ammar 2026",
+      "result": "split"
+     },
+     {
+      "pmid": "9805101",
+      "who": "Bermon 1998, older adults",
+      "result": "none"
+     },
+     {
+      "pmid": "10918084",
+      "who": "Jakobi 2000, young men",
+      "result": "none"
+     },
+     {
+      "pmid": "11374116",
+      "who": "Jakobi 2001, older men",
+      "result": "none"
+     },
+     {
+      "pmid": "11689738",
+      "who": "Bemben 2001",
+      "result": "none"
+     },
+     {
+      "pmid": "11726250",
+      "who": "Stevenson 2001",
+      "result": "none"
+     },
+     {
+      "pmid": "12173947",
+      "who": "Wilder 2002",
+      "result": "none"
+     },
+     {
+      "pmid": "17194243",
+      "who": "Ferguson 2006",
+      "result": "none"
+     },
+     {
+      "pmid": "16888454",
+      "who": "Baker-Fulco 2006",
+      "result": "none"
+     },
+     {
+      "pmid": "17436778",
+      "who": "Armentano 2007",
+      "result": "none"
+     },
+     {
+      "pmid": "19387397",
+      "who": "Herda 2009",
+      "result": "none"
+     },
+     {
+      "pmid": "26439785",
+      "who": "Trexler 2016",
+      "result": "none"
+     },
+     {
+      "pmid": "27523919",
+      "who": "Johannsmeyer 2016, more training volume in men only",
+      "result": "split"
+     },
+     {
+      "pmid": "29244743",
+      "who": "Dalton 2017",
+      "result": "none"
+     },
+     {
+      "pmid": "30820517",
+      "who": "Chami 2019, older adults",
+      "result": "none"
+     },
+     {
+      "pmid": "31973185",
+      "who": "Vieira 2020",
+      "result": "none"
+     },
+     {
+      "pmid": "33802283",
+      "who": "Feuerbacher 2021",
+      "result": "none"
+     },
+     {
+      "pmid": "33759701",
+      "who": "Pakulak 2022",
+      "result": "none"
+     },
+     {
+      "pmid": "40537085",
+      "who": "Roberts 2025",
+      "result": "none"
+     },
+     {
+      "pmid": "9216554",
+      "who": "Volek 1997, gain inside creatine group only",
+      "result": "none"
+     },
+     {
+      "pmid": "9715740",
+      "who": "Maganaris 1998, gain inside creatine group only",
+      "result": "none"
+     },
+     {
+      "pmid": "11828245",
+      "who": "Izquierdo 2002, gain inside creatine group only",
+      "result": "none"
+     },
+     {
+      "pmid": "19033611",
+      "who": "Little 2008, gain inside creatine group only",
+      "result": "none"
+     },
+     {
+      "pmid": "20591625",
+      "who": "Rawson 2011, gain inside creatine group only",
+      "result": "none"
+     },
+     {
+      "pmid": "24840857",
+      "who": "de Salles Painelli 2014, gain inside creatine group only",
+      "result": "none"
+     },
+     {
+      "pmid": "33073449",
+      "who": "Abdalla 2020, gain inside creatine group only",
+      "result": "none"
+     },
+     {
+      "pmid": "38747788",
+      "who": "Furtado 2024, gain inside creatine group only",
+      "result": "none"
+     }
+    ],
+    "studies_min": true
+   },
+   "why": "We had no row for this and should have. Combined, the trials show a small gain in upper-body reps, so creatine may well help here. It's a C and not the B the owner read on Examine, because legs did not clearly improve, 25 of 40 trials did not clearly beat placebo, and the one recent review that combined them was rated critically low for its methods.",
+   "evidence": [
+    {
+     "pmid": "42384726",
+     "doi": "10.1080/15502783.2026.2695133",
+     "quote": "UME (SMD = 0.43; p = 0.01) versus placebo"
+    },
+    {
+     "pmid": "42384726",
+     "doi": "10.1080/15502783.2026.2695133",
+     "quote": "Agility and LME outcomes remained unaffected (p > 0.05)"
+    },
+    {
+     "pmid": "12945830",
+     "doi": "10.1123/ijsnem.13.2.198",
+     "quote": "for upper-body exercise (0.42 +/- 0.07, p<.0001) compared to lower (0.21 +/- 0.02) and total body (0.13 +/- 0.04) exercise"
+    },
+    {
+     "pmid": "14636102",
+     "doi": "10.1519/1533-4287(2003)017<0822:eocsar>2.0.co;2",
+     "quote": "the average increase in weightlifting performance (maximal repetitions at a given percent of maximal strength) following creatine supplementation plus resistance training was 14% greater"
+    }
+   ],
+   "second": "fixed",
+   "second_note": "The row belongs on the page, but B drops to C (close call). Bai 2026 checked: upper body 0.43 (0.09 to 0.77), legs not clear, and no pool of both together. Our rules say a gain that is only clear in one part has low consistency, which gives C. Caffeine and beetroot keep their B because their pool of all the trials is clear. Beta-alanine and citrulline, with a similar share of trials finding nothing, are also C. Trial list: Jakobi 2000 was labelled older men but tested young men, the older-men trial (Jakobi 2001, no effect) was missing and is added, and Johannsmeyer 2016 is split (men on creatine did more training volume). Now 40 trials: 9 better, 6 split, 25 no clear win. The older review's 0.42 covers all performance tests, not reps, so the row now says that. If a new review shows a clear gain for upper and lower body together, this becomes a B."
+  },
+  {
+   "slug": "creatine",
+   "claim": "Sprint Performance",
+   "now": "B/moderate",
+   "examine": "Anaerobic Capacity: B, small improvement (visible). No separate sprint grade was visible.",
+   "verdict": "keep",
+   "new": null,
+   "why": "Repeated short sprints improve by a moderate amount in the main review, and three newer or related reviews agree on the direction. Our letter matches Examine's B for anaerobic capacity, and we already call the effect a step bigger than they do.",
+   "evidence": [
+    {
+     "pmid": "36041731",
+     "doi": "10.1123/ijsnem.2022-0072",
+     "quote": "creatine supplementation may increase mean power output during repeated sprint tests, although the absence of corresponding effects on peak power and fatigue means that more research"
+    },
+    {
+     "pmid": "42384726",
+     "doi": "10.1080/15502783.2026.2695133",
+     "quote": "Cr supplementation significantly improved sprint performance (SMD = -0.64; p = 0.04), jump performance (SMD = 0.33; p = 0.002), RSA (SMD = -0.78; p = 0.01)"
+    },
+    {
+     "pmid": "40717998",
+     "doi": "10.3389/fnut.2025.1636970",
+     "quote": "Creatine also reduced sprint time (SMD = -0.42, 95% CI - 0.68 to -0.16; SUCRA = 94.57%; moderate-certainty evidence)"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Agree. Average power over repeated sprints 0.61, and two newer reviews show faster sprints (-0.64, -1.27 to -0.01, and -0.42, -0.68 to -0.16). Swimmers and peak sprint power show no clear gain, so B and not A. Same letter as Examine's anaerobic capacity."
+  },
+  {
+   "slug": "creatine",
+   "claim": "Power Output",
+   "now": "B/small",
+   "examine": "Search results put Power Output in the A group (page legend dated September 30, 2026: 'A Power Output + 1 more'), not B. Size not visible. The owner reads B, large improvement.",
+   "verdict": "change",
+   "new": {
+    "id": "power-output",
+    "claim": "Power Output",
+    "type": "benefit",
+    "applies_to": null,
+    "effect": "small",
+    "direction": "improves",
+    "studies": 23,
+    "studies_basis": "Kazeminasab 2025 meta-analysis: 23 studies measured vertical jump and 12 measured peak power on an all-out bike test (Wingate). The larger set is shown.",
+    "participants": null,
+    "consistency": "moderate",
+    "quality": "some_concerns",
+    "grade": "B",
+    "grade_override": null,
+    "grade_reason": "Jumps and all-out bike power both improve. The jump gain is small, bike power gains more, and results vary a lot from study to study.",
+    "safety_label": null,
+    "effect_number": "Vertical jump: +1.48 cm (95% CI 0.30 to 2.66), SMD 0.33. Peak power on an all-out bike test: +47.8 watts (15.6 to 80.1). In athletes in training: SMD 0.62 (0.20 to 1.03) for peak bike power.",
+    "real_life": "About half an inch (1.5 cm) on your jump, and a noticeable bump in all-out bike power.",
+    "groups": [
+     {
+      "group": "Athletes in training",
+      "finding": "A bigger, moderate gain on all-out bike tests: SMD 0.62 for peak power (0.20 to 1.03), and 0.74 for average power with very low certainty."
+     },
+     {
+      "group": "Upper body",
+      "finding": "We found no recent review that combined upper-body power by itself."
+     },
+     {
+      "group": "Women",
+      "finding": "No clear gain in power yet, but only 5 jump studies and 3 bike studies were women only. A 2026 review of women found a small average gain across all kinds of performance tests, with low certainty."
+     },
+     {
+      "group": "Young men",
+      "finding": "Peak bike power rose by 71 watts on average in a 2026 review (95% CI 38 to 104, 12 trials). The authors rated that result high certainty."
+     },
+     {
+      "group": "8 g a day or less",
+      "finding": "No clear gain on jumps (-0.48 cm, -1.20 to 0.24) or bike power (+27 watts, -8 to 62). Studies above 8 g a day did show gains (+2.79 cm and +93 watts), but many lasted only days. These are different studies side by side, so dose may not be the whole reason."
+     }
+    ],
+    "dose": "From 3 to 5 g/day for weeks up to about 20 g/day for a few days. Gains were clearest above 8 g/day.",
+    "duration": "Mostly under 8 weeks",
+    "plain_english": "Creatine helps with short, explosive efforts. Your jump goes up a little and your all-out bike power goes up more. The gains were clearest in studies using more than 8 g a day. Women haven't shown a clear gain yet, partly because few studies looked at them.",
+    "sources": [
+     {
+      "pmid": "40944139",
+      "doi": "10.3390/nu17172748",
+      "title": "The Effects of Creatine Supplementation on Upper- and Lower-Body Strength and Power: A Systematic Review and Meta-Analysis",
+      "first_author": "Kazeminasab",
+      "year": 2025,
+      "journal": "Nutrients",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "Based on 35 intervention arms (23 studies), creatine supplementation combined with exercise training resulted in significantly greater main effect increases in vertical jump [WMD = 1.48 cm (95% CI: 0.30 to 2.66), p = 0.01]",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "42027564",
+      "doi": "10.3389/fnut.2026.1800546",
+      "title": "Creatine supplementation in young men under resistance versus non-resistance training: a systematic review and meta-analysis of strength, performance, and lean mass",
+      "first_author": "Gu",
+      "year": 2026,
+      "journal": "Front Nutr",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "Wingate peak and mean power both increased in both contexts (peak power +71.27 W; mean power +39.69 W), with no evidence that training context modified these results.",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "42384726",
+      "doi": "10.1080/15502783.2026.2695133",
+      "title": "Effects of combined versus single supplementation of creatine and beta-alanine on aerobic and anerobic performance: a systematic review and network meta-analysis",
+      "first_author": "Bai",
+      "year": 2026,
+      "journal": "J Int Soc Sports Nutr",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "Cr supplementation significantly improved sprint performance (SMD = -0.64; p = 0.04), jump performance (SMD = 0.33; p = 0.002)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "41323837",
+      "doi": "10.1002/fsn3.71243",
+      "title": "Dietary Supplement Strategies During Conditioning Training in Athletes: A Network Meta-Analysis of Peak and Mean Anaerobic Power, VO_2_max, and Endurance Performance",
+      "first_author": "Deng",
+      "year": 2025,
+      "journal": "Food Sci Nutr",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "creatine (0.62; 0.20-1.03; 62.5%; moderate)",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "Results differ a lot between studies, and women did not show a clear gain. The 2026 review of young men warned that its jump result was unreliable for the same reason, and has since published a correction that made it a bit smaller (2.7 cm). A 2026 review of 119 supplement studies found only a small gain in power per kg (0.36 W/kg), and some of its results faded in extra checks.",
+    "counter_sources": [
+     {
+      "pmid": "42027564",
+      "doi": "10.3389/fnut.2026.1800546",
+      "title": "Creatine supplementation in young men under resistance versus non-resistance training: a systematic review and meta-analysis of strength, performance, and lean mass",
+      "first_author": "Gu",
+      "year": 2026,
+      "journal": "Front Nutr",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "this estimate should be interpreted with caution due to high heterogeneity",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "42821324",
+      "doi": "10.1080/15502783.2026.2740221",
+      "title": "Effects of dietary supplements on lower-limb power and jump performance in physically active individuals and athletes: a systematic review and Bayesian network meta-analysis",
+      "first_author": "Sun",
+      "year": 2026,
+      "journal": "J Int Soc Sports Nutr",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "The MD in RPP for creatine was 0.36 W·kg^−1^ (95% CrI: 0.03–0.66).",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "Creatine clearly raises power, but the size depends on the test: small for jumps (about 0.3), small to moderate for bike sprints in the big reviews (about 0.6 in athletes), and large (above 1) only in small sets of combat athletes and soccer players. So the letter and the word small stay, and the row now shows the bigger bike result that we were leaving out.",
+   "evidence": [
+    {
+     "pmid": "40944139",
+     "doi": "10.3390/nu17172748",
+     "quote": "significantly greater main effect increases in Wingate peak power [WMD = 47.81 Watts (95% CI: 15.55 to 80.06), p = 0.004]"
+    },
+    {
+     "pmid": "41323837",
+     "doi": "10.1002/fsn3.71243",
+     "quote": "creatine (0.62; 0.20-1.03; 62.5%; moderate)"
+    },
+    {
+     "pmid": "42384726",
+     "doi": "10.1080/15502783.2026.2695133",
+     "quote": "jump performance (SMD = 0.33; p = 0.002)"
+    },
+    {
+     "pmid": "40717998",
+     "doi": "10.3389/fnut.2025.1636970",
+     "quote": "creatine (SMD = 0.30, 95% CI 0.07-0.53; SUCRA = 76.06%; moderate-certainty evidence) significantly enhanced jump performance"
+    },
+    {
+     "pmid": "42027564",
+     "doi": "10.3389/fnut.2026.1800546",
+     "quote": "Wingate peak and mean power both increased in both contexts (peak power +71.27 W; mean power +39.69 W), with no evidence that training context modified these results."
+    },
+    {
+     "pmid": "42821324",
+     "doi": "10.1080/15502783.2026.2740221",
+     "quote": "The MD in RPP for creatine was 0.36 W·kg^−1^ (95% CrI: 0.03–0.66)."
+    },
+    {
+     "pmid": "39747536",
+     "doi": "10.1038/s41598-024-84359-3",
+     "quote": "creatine (SMD: 1.1, 95% CrI: 0.45, 1.7)"
+    },
+    {
+     "pmid": "30935142",
+     "doi": "10.3390/nu11040757",
+     "quote": "creatine demonstrated a large and significant effect on Wingate test performance (SMD, 2.26; 95% CI, 1.40⁻3.11; p <0.001)"
+    }
+   ],
+   "second": "fixed",
+   "second_note": "B and small stand. Opened Kazeminasab, Gu and its correction, Bai, Deng and Sun: jump +1.48 cm (0.30 to 2.66), SMD 0.30 to 0.33 in three reviews; peak bike power +47.8 W (15.6 to 80.1) and +71 W (38 to 104), SMD 0.62 in athletes. Above 1 only in combat athletes, from few trials. Results vary a lot, so consistency is moderate and it can't be an A. Same result, same grade as caffeine. Fixed: took out 'especially if you train', because in Kazeminasab the studies that added training were the ones without a clear bike gain (+27 W, -15 to 70); added a women-only review, the range for young men and the published correction."
+  },
+  {
+   "slug": "creatine",
+   "claim": "Body Fat",
+   "now": "D/none",
+   "examine": "C, small decrease (visible).",
+   "verdict": "keep",
+   "new": null,
+   "why": "The two biggest reviews found no clear change in kilos of fat (Wang 2026: 35 studies; Pashayee-Khamene 2024: +0.05 kg), and only a 12-study review found a drop, of 0.73 kg. Body fat percentage does dip a fraction in most reviews, which is likely what Examine is counting, but that is mostly because lean mass goes up, so our answer stays no fat loss.",
+   "evidence": [
+    {
+     "pmid": "42765482",
+     "doi": "10.1080/15502783.2026.2718316",
+     "quote": "No significant difference emerged for fat mass (g = −0.10, p = 0.14)."
+    },
+    {
+     "pmid": "39042054",
+     "doi": "10.1080/15502783.2024.2380058",
+     "quote": "Pooled data from 62 effect sizes demonstrated no significant effect of creatine supplementation on fat mass (WMD: 0.05 kg; 95% CI: −0.24 to 0.35; p = 0.703)"
+    },
+    {
+     "pmid": "39042054",
+     "doi": "10.1080/15502783.2024.2380058",
+     "quote": "while reducing body fat percentage (WMD: -0.28 %; 95% CI: -0.47 to -0.09; I^2^ = 0%)"
+    },
+    {
+     "pmid": "37892421",
+     "doi": "10.3390/nu15204343",
+     "quote": "a very small reduction in body fat percentage without a corresponding decrease in absolute fat mass"
+    },
+    {
+     "pmid": "41433021",
+     "doi": "10.1080/15502783.2025.2586523",
+     "quote": "without significant effects on FM, BMI, and BFP"
+    },
+    {
+     "pmid": "39074168",
+     "doi": "10.1519/JSC.0000000000004862",
+     "quote": "reduced body fat percentage by -0.88% (95% CI -1.66 to -0.11) and body fat mass by -0.73 kg (95% CI -1.34 to -0.11)"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Agree, and this is the keep furthest from what the owner expected. In kilos of fat, four of five reviews cross zero: Wang 2026 (g -0.10, -0.23 to 0.03, 35 studies), Pashayee-Khamene +0.05 kg (-0.24 to 0.35), Ashtary-Larky +0.15 kg (-0.24 to 0.54), Candow -0.18 kg (p = 0.76). Only the 12-study review is clear (-0.73, -1.34 to -0.11). Body fat percentage does fall slightly in most reviews, but Wang puts that down to more lean mass. So the new 'tiny decrease' C does not apply, because the main range crosses no effect. Green tea gets its C from body fat percentage, but it doesn't add muscle, so its percentage isn't moved that way."
+  },
+  {
+   "slug": "creatine",
+   "claim": "Depression Symptoms",
+   "now": "C/small",
+   "examine": "Search results put Depression Symptoms in the B group (page legend dated September 30, 2026: 'B Depression Symptoms + 9 more'), and an Examine+ preview showed C from 6 studies. No A was visible. Size not visible. The owner reads A, moderate improvement.",
+   "verdict": "keep",
+   "new": null,
+   "why": "The only review that combined the trials (11 trials, 1,093 people) found a drop of about 2 points, less than the 3 that matter, and rated its own evidence very low. In people with diagnosed depression or bipolar disorder, 2 of 5 trials clearly beat placebo and 3 did not, so an A is not something the studies support today.",
+   "evidence": [
+    {
+     "pmid": "41189312",
+     "doi": "10.1017/S0007114525105588",
+     "quote": "average effects were not clinically important and the true effect may be trivial or null"
+    },
+    {
+     "pmid": "41189312",
+     "doi": "10.1017/S0007114525105588",
+     "quote": "subgroup analyses and trim-and-fill adjustments indicated substantial bias favouring creatine"
+    },
+    {
+     "pmid": "41558805",
+     "doi": "10.1177/07067437251408171",
+     "quote": "psychotherapy augmentation (k = 1, cognitive behavioural therapy (CBT) + CrM outperforming CBT + placebo) in MDD, and as pharmacotherapy augmentation in bipolar depression (k = 1, no difference vs placebo augmentation)"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Agree: C, not A. Eckert 2025 is still the only combined result: SMD -0.34 (-0.68 to -0.00), 11 trials, very low certainty, and no effect in the trials at low risk of bias (0.06, -0.38 to 0.49). In people with a diagnosis, Lyoo 2012 and Sherpa 2025 beat placebo; Toniolo 2018, Kondo 2016 and one more add-on trial did not on their main scale."
+  },
+  {
+   "slug": "creatine",
+   "claim": "Cognition",
+   "now": "C/mixed",
+   "examine": "Listed, grade not visible in search.",
+   "verdict": "keep",
+   "new": null,
+   "why": "No newer combined result has appeared, and a November 2026 review of reviews still finds gains only on some tests. The 2026 trials are already in our count and they still disagree, so mixed is right.",
+   "evidence": [
+    {
+     "pmid": "39070254",
+     "doi": "10.3389/fnut.2024.1424972",
+     "quote": "no significant improvements were found on overall cognitive function or executive function"
+    },
+    {
+     "pmid": "43092893",
+     "doi": "10.3390/nu18223776",
+     "quote": "Cognitive findings suggested improvements in selected measures of memory, attention, and processing speed"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Agree. The newest combined result (Xu 2024, later corrected) counts some people more than once, and the 2026 review of reviews adds no new number. The trials still split."
+  },
+  {
+   "slug": "creatine",
+   "claim": "Memory",
+   "now": "D/none",
+   "examine": "Overall memory: grade not visible in search. An Examine+ preview showed working memory at B from 12 studies.",
+   "verdict": "keep",
+   "new": null,
+   "why": "Nothing newer replaces the corrected analysis, where the memory gain stopped being clear once people were no longer counted twice. The positive numbers still being quoted come from the reviews with that counting problem.",
+   "evidence": [
+    {
+     "pmid": "42039906",
+     "doi": "10.3389/fnut.2026.1716285",
+     "quote": "When Prokopidis and colleagues re-analyzed their data using an appropriate method, the overall effect of creatine on memory reported in their 2023 study was no longer significant, except in older adults."
+    },
+    {
+     "pmid": "43092893",
+     "doi": "10.3390/nu18223776",
+     "quote": "Cognitive findings suggested improvements in selected measures of memory, attention, and processing speed"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Agree. The corrected memory result is 0.19 (-0.07 to 0.46), which is not clear."
+  },
+  {
+   "slug": "creatine",
+   "claim": "Recovery",
+   "now": "no row",
+   "examine": "No recovery grade was visible in search.",
+   "verdict": "add",
+   "new": {
+    "id": "recovery",
+    "claim": "Recovery",
+    "type": "benefit",
+    "applies_to": null,
+    "effect": "none",
+    "direction": "neutral",
+    "studies": 10,
+    "studies_basis": "Counted by hand: 10 placebo-controlled trials that measured strength, jumping or performance in the hours or days after hard exercise. 4 beat placebo, 1 was split and 5 found no difference. It's a floor. Two reviews that combined trials (2021 and 2022) found no clear difference in strength at any time they checked.",
+    "participants": null,
+    "consistency": "low",
+    "quality": "some_concerns",
+    "grade": "D",
+    "grade_override": null,
+    "grade_reason": "Two reviews combined the trials and neither found strength coming back faster. Half of the 10 trials we counted found no difference either.",
+    "safety_label": null,
+    "effect_number": "Strength after hard exercise: no clear difference at any of 5 times in a 2021 review, or at 24 and 48 hours in a 2022 review (SMD -0.48 and 0.29, both p > 0.05).",
+    "real_life": "Don't expect to be ready to train again sooner.",
+    "groups": [
+     {
+      "group": "After about a month of creatine",
+      "finding": "More promising: 3 of 3 small trials found stronger muscles than placebo after a damaging workout. Two are from one lab, with authors from a drug company, and both came out after the reviews."
+     },
+     {
+      "group": "After about a week or less of creatine",
+      "finding": "Most found no difference: 5 of 7 trials. The two that found faster recovery had only 10 and 14 men."
+     },
+     {
+      "group": "Pro cyclists",
+      "finding": "No benefit during a hard 6-day training camp."
+     }
+    ],
+    "dose": "Varied, from 3 g/day for a month to 20 to 40 g/day for 5 days",
+    "duration": "3 to 35 days",
+    "plain_english": "Creatine hasn't been shown to help you bounce back faster after a hard workout. When trials were combined, strength came back at the same pace as on placebo. A few small trials in people who had taken it for about a month did find a benefit, so this could change.",
+    "sources": [
+     {
+      "pmid": "33631721",
+      "doi": "10.1123/ijsnem.2020-0282",
+      "title": "The Effect of Creatine Supplementation on Markers of Exercise-Induced Muscle Damage: A Systematic Review and Meta-Analysis of Human Intervention Trials",
+      "first_author": "Northeast",
+      "year": 2021,
+      "journal": "Int J Sport Nutr Exerc Metab",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "Creatine supplementation did not alter muscle strength, muscle soreness, range of motion, or inflammation at each of the five follow-up times after exercise",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "35218552",
+      "doi": "10.1007/s40279-022-01640-z",
+      "title": "The Paradoxical Effect of Creatine Monohydrate on Muscle Damage Markers: A Systematic Review and Meta-Analysis",
+      "first_author": "Doma",
+      "year": 2022,
+      "journal": "Sports Med",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "There were no inter-group differences in muscle force measures for the acute training responses at 24 and 48 h",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "26930603",
+      "doi": "10.1002/mus.25091",
+      "title": "Creatine supplementation does not alter neuromuscular recovery after eccentric exercise",
+      "first_author": "Boychuk",
+      "year": 2016,
+      "journal": "Muscle Nerve",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "CR supplementation before and during recovery from ECC had no effect on strength, voluntary activation, or indicators of muscle damage.",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "38606895",
+      "doi": "10.1080/15502783.2024.2340574",
+      "title": "High-dose short-term creatine supplementation without beneficial effects in professional cyclists: a randomized controlled trial",
+      "first_author": "Barranco-Gil",
+      "year": 2024,
+      "journal": "J Int Soc Sports Nutr",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "High-dose short-term creatine supplementation seems to exert no consistent beneficial effects on recovery, body composition or performance indicators during a strenuous training period in professional cyclists.",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "Four small trials did find faster recovery than placebo. In the largest, 40 people took creatine for 33 days, and strength was higher right after exercise and 48 hours later (p = 0.036 and 0.047).",
+    "counter_sources": [
+     {
+      "pmid": "40507040",
+      "doi": "10.3390/nu17111772",
+      "title": "The Effects of Creatine Monohydrate Supplementation on Recovery from Eccentric Exercise-Induced Muscle Damage: A Double-Blind, Randomized, Placebo-Controlled Trial Considering Sex and Age Differences",
+      "first_author": "Yamaguchi",
+      "year": 2025,
+      "journal": "Nutrients",
+      "type": "RCT",
+      "read": "full_text",
+      "finding_quote": "The creatine supplementation group (CRE) demonstrated a significantly quicker recovery of MVC than the placebo group (PLA).",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "38542807",
+      "doi": "10.3390/nu16060896",
+      "title": "The Effect of Prior Creatine Intake for 28 Days on Accelerated Recovery from Exercise-Induced Muscle Damage: A Double-Blind, Randomized, Placebo-Controlled Trial",
+      "first_author": "Yamaguchi",
+      "year": 2024,
+      "journal": "Nutrients",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "A similar difference was detected in maximum voluntary contraction at 0, 48, 96, and 168 h post exercise (p = 0.017-0.047).",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "19490606",
+      "doi": "10.1186/1550-2783-6-13",
+      "title": "Creatine supplementation enhances muscle force recovery after eccentrically-induced muscle damage in healthy individuals",
+      "first_author": "Cooke",
+      "year": 2009,
+      "journal": "J Int Soc Sports Nutr",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "The Cr-supplemented group had significantly greater isokinetic (10% higher) and isometric (21% higher) knee extension strength during recovery from exercise-induced muscle damage.",
+      "funding_or_coi": null
+     }
+    ],
+    "counted_trials": [
+     {
+      "pmid": "19490606",
+      "who": "Cooke 2009",
+      "result": "benefit"
+     },
+     {
+      "pmid": "38542807",
+      "who": "Yamaguchi 2024",
+      "result": "benefit"
+     },
+     {
+      "pmid": "40507040",
+      "who": "Yamaguchi 2025",
+      "result": "benefit"
+     },
+     {
+      "pmid": "41579075",
+      "who": "Salem 2025",
+      "result": "benefit"
+     },
+     {
+      "pmid": "24150561",
+      "who": "Rosene 2009",
+      "result": "split"
+     },
+     {
+      "pmid": "11710402",
+      "who": "Rawson 2001",
+      "result": "none"
+     },
+     {
+      "pmid": "18076246",
+      "who": "Rawson 2007",
+      "result": "none"
+     },
+     {
+      "pmid": "24150075",
+      "who": "McKinnon 2012",
+      "result": "none"
+     },
+     {
+      "pmid": "26930603",
+      "who": "Boychuk 2016",
+      "result": "none"
+     },
+     {
+      "pmid": "38606895",
+      "who": "Barranco-Gil 2024",
+      "result": "none"
+     }
+    ],
+    "studies_min": true
+   },
+   "why": "Buyers ask this, and we only had soreness. Two reviews that combined the trials found strength did not come back faster, and 5 of our 10 trials found nothing. Small trials after about a month of creatine look better, and the row says so, but they are not enough to outweigh that yet.",
+   "evidence": [
+    {
+     "pmid": "33631721",
+     "doi": "10.1123/ijsnem.2020-0282",
+     "quote": "Creatine supplementation did not alter muscle strength, muscle soreness, range of motion, or inflammation at each of the five follow-up times after exercise"
+    },
+    {
+     "pmid": "35218552",
+     "doi": "10.1007/s40279-022-01640-z",
+     "quote": "There were no inter-group differences in muscle force measures for the acute training responses at 24 and 48 h"
+    },
+    {
+     "pmid": "40507040",
+     "doi": "10.3390/nu17111772",
+     "quote": "The creatine supplementation group (CRE) demonstrated a significantly quicker recovery of MVC than the placebo group (PLA)."
+    },
+    {
+     "pmid": "24150561",
+     "doi": null,
+     "quote": "maximal isometric force was greater for the creatine group versus placebo for the chronic (30 days) bout"
+    }
+   ],
+   "second": "fixed",
+   "second_note": "Adding the row is right, but C/mixed becomes D/none. Our rule: when every combined result shows no clear effect and at least half the trials found nothing, it is none. Northeast 2021 is null at all 5 times, Doma 2022 (left out by the first reader) is null at 24 and 48 hours, and 5 of 10 trials found nothing. BCAAs have the same pattern and the same D. All 10 trials opened and their results match. The month-long trials (Yamaguchi 2024 and 2025, Rosene 2009) are real and newer than the pools, so they are named in the row. A new review that includes them could move this up."
+  },
+  {
+   "slug": "creatine",
+   "claim": "Muscle Damage",
+   "now": "no row",
+   "examine": "Creatine Kinase: C, moderate decrease (visible).",
+   "verdict": "add",
+   "new": {
+    "id": "muscle-damage",
+    "claim": "Muscle Damage",
+    "type": "benefit",
+    "applies_to": null,
+    "effect": "mixed",
+    "direction": "neutral",
+    "studies": 16,
+    "studies_basis": "Doma 2022 meta-analysis covers 23 studies, and 16 of them measured creatine kinase, the main muscle enzyme that leaks into blood.",
+    "participants": null,
+    "consistency": "low",
+    "quality": "some_concerns",
+    "grade": "C",
+    "grade_override": null,
+    "grade_reason": "The blood marker was lower on creatine 2 days after one hard session, but higher after weeks of training.",
+    "safety_label": null,
+    "effect_number": "Creatine kinase 48 hours after one hard session: SMD -1.06 (95% CI -1.97 to -0.14) in a 2021 review, with no clear drop at other times. Another review also found drops at 72 and 96 hours. After weeks of training, damage markers were higher on creatine at 24 hours (SMD 0.95, p = 0.04).",
+    "real_life": "This is a blood test result. It doesn't reliably mean less soreness or a faster comeback.",
+    "groups": [
+     {
+      "group": "After one hard session",
+      "finding": "Markers were lower 2 to 4 days later (SMD -1.09), but not clearly once an outlier study was removed (-0.65, p = 0.14)."
+     },
+     {
+      "group": "After weeks of training",
+      "finding": "Markers were higher on creatine, possibly because people trained harder."
+     }
+    ],
+    "dose": "Mostly about 20 g/day for 5 to 7 days, or 3 to 5 g/day for weeks",
+    "duration": "5 days to 14 weeks",
+    "plain_english": "Mixed. After one brutal workout, a blood marker of muscle damage was often lower two days later. After weeks of training it was higher, maybe because creatine lets you train harder. Either way, people didn't reliably feel less sore.",
+    "sources": [
+     {
+      "pmid": "35218552",
+      "doi": "10.1007/s40279-022-01640-z",
+      "title": "The Paradoxical Effect of Creatine Monohydrate on Muscle Damage Markers: A Systematic Review and Meta-Analysis",
+      "first_author": "Doma",
+      "year": 2022,
+      "journal": "Sports Med",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "CrM appears to minimise exercise-induced muscle damage as an acute training response, although this trend is reversed as a chronic training response",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "33631721",
+      "doi": "10.1123/ijsnem.2020-0282",
+      "title": "The Effect of Creatine Supplementation on Markers of Exercise-Induced Muscle Damage: A Systematic Review and Meta-Analysis of Human Intervention Trials",
+      "first_author": "Northeast",
+      "year": 2021,
+      "journal": "Int J Sport Nutr Exerc Metab",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "Creatine attenuated creatine kinase activity at 48-hr postexercise (standardized mean difference: -1.06; 95% confidence interval [-1.97, -0.14]; p = .02) but at no other time points.",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "34472118",
+      "doi": "10.1111/jfbc.13916",
+      "title": "Creatine supplementation effect on recovery following exercise-induced muscle damage: A systematic review and meta-analysis of randomized controlled trials",
+      "first_author": "Jiaming",
+      "year": 2021,
+      "journal": "J Food Biochem",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "Pooled data showed that creatine significantly reduced creatine kinase (CK) concentration overall (WMD = -30.94; 95% CI: -53.19, -8.69; p = .006)",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "In an 8-week lifting trial, damage markers rose more on creatine than on placebo. The 2021 review found no change in strength, soreness or inflammation.",
+    "counter_sources": [
+     {
+      "pmid": "29722252",
+      "doi": "10.23736/S0022-4707.18.08406-2",
+      "title": "Creatine monohydrate supplementation during eight weeks of progressive resistance training increases strength in as little as two weeks without reducing markers of muscle damage",
+      "first_author": "Kaviani",
+      "year": 2019,
+      "journal": "J Sports Med Phys Fitness",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "Indeed, muscle damage markers increased in the Cr compared to placebo group (P<0.05).",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "Three reviews combined these trials: the blood marker was lower two days after a single hard workout, but one of them found it higher after weeks of training. We give the same C as Examine, and call it mixed rather than a decrease because of that reversal.",
+   "evidence": [
+    {
+     "pmid": "33631721",
+     "doi": "10.1123/ijsnem.2020-0282",
+     "quote": "Creatine attenuated creatine kinase activity at 48-hr postexercise (standardized mean difference: -1.06; 95% confidence interval [-1.97, -0.14]; p = .02) but at no other time points."
+    },
+    {
+     "pmid": "35218552",
+     "doi": "10.1007/s40279-022-01640-z",
+     "quote": "indirect muscle damage markers were significantly greater in the CrM group at 24 h post-exercise (SMD 0.95; p = 0.04) for the chronic training response"
+    }
+   ],
+   "second": "fixed",
+   "second_note": "C/mixed stands and matches Examine's C for creatine kinase. Opened Northeast, Doma (full text) and Jiaming: numbers, the 16 of 23 studies and the 14-week maximum all match, and the reversal after weeks of training is real. Kaviani's 8-week trial also checked. One fix: the row said there was no clear drop at other times, but Jiaming found drops at 72 and 96 hours too, so that is now stated."
+  }
+ ]
+}

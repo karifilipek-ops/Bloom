@@ -280,9 +280,9 @@
    "participants": null,
    "consistency": "moderate",
    "quality": "good",
-   "grade": "D",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "93 trials show a real drop in fat, but it averages about 1.5 lb. That is too small for most people to notice.",
+   "grade_reason": "93 trials show a real drop in fat, but it averages about 1.5 lb. That's too small for most people to notice.",
    "safety_label": null,
    "effect_number": "Fat mass: -0.66 kg (95% CI -0.91 to -0.41). Body fat: -0.66 percentage points (-1.03 to -0.28, 68 trials). Morton 2018, with lifting: -0.41 kg (-0.70 to -0.13).",
    "real_life": "About 1.5 lb (0.7 kg) less fat than placebo.",
@@ -1278,28 +1278,24 @@
    "id": "blood-glucose",
    "claim": "Blood Glucose",
    "type": "benefit",
-   "applies_to": null,
+   "applies_to": "People with high blood sugar",
    "effect": "trivial",
    "direction": "improves",
-   "studies": 34,
-   "studies_basis": "Mohammadi 2023 meta-analysis of milk proteins (whey, casein and milk protein): 34 trials measured fasting blood sugar.",
+   "studies": 12,
+   "studies_basis": "Mohammadi 2023 meta-analysis of milk proteins (whey, casein and milk protein): 12 results in people who started with fasting blood sugar over 100 mg/dL. The whole review has 34 trials of fasting blood sugar.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "D",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "34 trials show a drop in fasting blood sugar of about 2 points, which the authors call too small to matter.",
+   "grade_reason": "Real but tiny: people who started with high fasting blood sugar saw a clear drop of about 4.5 points, just under our 5-point line. People with normal blood sugar saw no clear change. The authors call the effect too small to matter.",
    "safety_label": null,
-   "effect_number": "Fasting glucose: -1.83 mg/dL (95% CI -3.28 to -0.38). HbA1c, a 3-month average: +0.01 points (-0.14 to 0.16), no change.",
-   "real_life": "Fasting blood sugar about 2 mg/dL lower. That won't change a lab result.",
+   "effect_number": "Fasting blood sugar over 100 mg/dL to start: -4.48 mg/dL (95% CI -8.09 to -0.87), 12 results. Everyone pooled: -1.83 (-3.28 to -0.38), 34 trials. HbA1c, a 3-month average: +0.01 points (-0.14 to 0.16), no change.",
+   "real_life": "A fasting reading of 115 becomes about 110.",
    "groups": [
     {
      "group": "Fasting sugar under 100 mg/dL",
-     "finding": "No clear change."
-    },
-    {
-     "group": "Fasting sugar over 100 mg/dL",
-     "finding": "-4.48 mg/dL."
+     "finding": "No clear change: 1.3 mg/dL lower (2.9 lower to 0.4 higher), 28 results."
     },
     {
      "group": "Whey right before a meal",
@@ -1308,7 +1304,7 @@
    ],
    "dose": "Varied",
    "duration": "Varied",
-   "plain_english": "Daily protein powder barely moves your fasting blood sugar. Drinking whey right before a meal is a different story: it makes the sugar spike after that meal clearly smaller. Nobody has shown yet that doing that every day pays off long term.",
+   "plain_english": "If your blood sugar is normal, don't expect protein powder to change it. If it's high, daily use lowers your fasting number by a tiny amount, and it doesn't replace your medicine. Drinking whey right before a meal is a different story: it makes the sugar spike after that meal clearly smaller. Nobody has shown yet that doing that every day pays off long term.",
    "sources": [
     {
      "pmid": "37798798",
@@ -1363,16 +1359,20 @@
    "participants": 1177,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "D",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "18 studies show a drop of less than 2 points in the top number and no clear change in the bottom one.",
+   "grade_reason": "18 studies show a real drop in the top number, but by less than 2 points. The bottom number didn't clearly change.",
    "safety_label": null,
    "effect_number": "Top number: -1.54 mmHg (95% CI -2.85 to -0.23). Bottom number: -0.27 mmHg (-1.14 to 0.59), not clear. A 2026 review of milk proteins found -1.99 mmHg (-3.16 to -0.82) for the top number.",
    "real_life": "About 1.5 points off the top number. A home monitor won't show it.",
    "groups": [
     {
      "group": "People with high blood pressure",
-     "finding": "About 2.7 points lower (1.9 to 3.5) with whey, casein, soy or similar proteins. That review covered people with metabolic disease."
+     "finding": "About 2.7 points lower (1.9 to 3.5) with whey, casein, milk or soy protein pooled together. That review covered people with metabolic disease."
+    },
+    {
+     "group": "People with metabolic disease",
+     "finding": "Whey on its own: about 2.2 points lower (0.5 to 3.9)."
     }
    ],
    "dose": "Varied",
@@ -1437,19 +1437,19 @@
    "claim": "LDL Cholesterol",
    "type": "benefit",
    "applies_to": null,
-   "effect": "trivial",
+   "effect": "mixed",
    "direction": "improves",
    "studies": 15,
    "studies_basis": "Amirani 2020 meta-analysis: 15 trials of whey measured LDL. It is the only review of protein against a control group that we could open with a separate LDL count. Newer reviews pooled 20 to 65 trials for all blood fats, but their summaries don't say how many measured LDL. A few of the 15 used very small whey doses or food instead of a scoop of powder, so the true count for powder is slightly lower.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "D",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "The newest review found a drop of about 3 points, under our 5 point cutoff, and it shrank when the weaker trials were taken out. Two other large reviews found no clear change.",
+   "grade_reason": "The reviews disagree. The newest found a drop of about 3 points in overweight adults, and it shrank when the weaker trials were taken out. Two other large reviews found no clear change.",
    "safety_label": null,
    "effect_number": "LDL: -3.45 mg/dL (95% CI -5.77 to -1.13) with whey, casein, milk or soy protein in overweight adults (Khosravi 2026, 32 trials in the review).",
-   "real_life": "About 3 points off LDL, the bad cholesterol. You wouldn't notice it on a lab report.",
+   "real_life": "At best about 3 points off LDL, the bad cholesterol. You wouldn't notice it on a lab report.",
    "groups": [
     {
      "group": "Soy instead of other proteins",
@@ -1462,7 +1462,7 @@
    ],
    "dose": "Varied",
    "duration": "Varied",
-   "plain_english": "Protein powder might nudge LDL, the bad cholesterol, down by about 3 points. That's tiny, and some big reviews found nothing. Soy does slightly better than other proteins, but don't buy a powder for your cholesterol.",
+   "plain_english": "It's not settled whether protein powder lowers LDL, the bad cholesterol. One review found about 3 points, and two other big ones found nothing. Soy does slightly better than other proteins, but don't buy a powder for your cholesterol.",
    "sources": [
     {
      "pmid": "42632112",

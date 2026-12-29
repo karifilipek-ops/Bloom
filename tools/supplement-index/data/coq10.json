@@ -264,22 +264,22 @@
    "studies": 42,
    "studies_basis": "Karimi 2025 pooled 43 trials for the top number. One of its entries is a second report of the Q-SYMBIO trial, so we count 42. We added up the people in its table ourselves, about 2,400. A few trials tested CoQ10 with other ingredients.",
    "participants": 2400,
-   "consistency": "low",
+   "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "C",
+   "grade": "B",
    "grade_override": null,
-   "grade_reason": "The average drop is about 3.5 points, but it isn't clear in healthy people. The strictest review kept only two small trials and found no clear drop.",
+   "grade_reason": "Three reviews find a clear drop of about 3 to 5 points in the top number. It isn't an A because the drop is small, trials vary a lot, and it isn't clear in healthy people.",
    "safety_label": null,
    "effect_number": "Top number: 3.5 mmHg lower (95% CI 1.7 to 5.3), 43 trials. Healthy people: 2.4 lower (95% CI 7.9 lower to 3.0 higher), not clear. People with a health condition: 3.5 lower (95% CI 1.5 to 5.5). Bottom number: 0.8 lower (95% CI 2.2 lower to 0.5 higher), not clear. Cochrane, 2 trials of 50 people with high blood pressure: 3.7 lower (95% CI 8.9 lower to 1.5 higher), not clear.",
    "real_life": "About 3 to 4 points off the top number on average. If your blood pressure is already fine, don't expect a change.",
    "groups": [
     {
      "group": "Healthy people",
-     "finding": "No clear drop."
+     "finding": "No clear drop. A 2026 review of trials in athletes found none either."
     },
     {
      "group": "People with diabetes, heart problems or similar",
-     "finding": "The top number fell about 3 to 5 points in two reviews."
+     "finding": "The top number fell about 3 to 5 points in three reviews. A fourth, in people with diabetes or prediabetes, couldn't tell either way from 5 trials."
     },
     {
      "group": "High blood pressure, in the strictest review",
@@ -292,7 +292,7 @@
    ],
    "dose": "100 to 200 mg a day in most trials",
    "duration": "More than 8 weeks. Shorter trials showed no clear drop",
-   "plain_english": "CoQ10 may take a few points off the top number, mainly in people who already have a health problem. The big drops you'll see quoted come from old, loose studies. When reviewers got strict, there was hardly anything left to go on. Don't trade blood pressure medicine for it.",
+   "plain_english": "CoQ10 takes a few points off the top number, mainly in people who already have a health problem. If your blood pressure is fine, don't expect a change. The big drops you'll see quoted come from old, loose studies. Don't trade blood pressure medicine for it.",
    "sources": [
     {
      "pmid": "40495903",
@@ -303,7 +303,7 @@
      "journal": "International journal of cardiology. Cardiovascular risk and prevention",
      "type": "meta-analysis",
      "read": "full_text",
-     "finding_quote": "its impact on diastolic blood pressure and heart rate appears minimal",
+     "finding_quote": "CoQ10 administration significantly reduced systolic BP by a WMD of −3.48 mmHg (95 % CI: −5.27 to −1.70, p < 0.01), though with substantial heterogeneity",
      "funding_or_coi": "The authors report no funding and no conflicts."
     },
     {
@@ -353,9 +353,21 @@
      "read": "abstract",
      "finding_quote": "coenzyme Q10 does not have a clinically significant effect on blood pressure",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "39904656",
+     "doi": "10.1016/j.clinthera.2024.12.010",
+     "title": "Effects of Coenzyme Q10 Supplementation on Metabolic Indicators in Patients with Type 2 Diabetes: A Systematic Review and Meta-Analysis.",
+     "first_author": "Li",
+     "year": 2025,
+     "journal": "Clinical therapeutics",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "CoQ10supplementation reduced SBP (WMD: -3.86 mmHg, 95% CI: -6.01 to -1.71",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Cochrane 2016 found no clear effect in its two usable trials. Young 2012 gave 30 people with high blood pressure CoQ10 and placebo in turn and found no clear drop.",
+   "counter_evidence": "Cochrane 2016 found no clear effect in its two usable trials, though the average drop was about the same size (3.7 points). A 2026 review in people with diabetes or prediabetes averaged a bigger drop, nearly 10 points, but from 5 trials so shaky that it could be nothing. A 2026 review in athletes found no change. The main review also saw signs that small trials with poor results went unpublished. Young 2012 gave 30 people with high blood pressure CoQ10 and placebo in turn and found no clear drop.",
    "counter_sources": [
     {
      "pmid": "22113168",
@@ -367,6 +379,30 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "any effects are likely to be smaller than reported in previous meta-analyses",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42642774",
+     "doi": "10.1186/s40360-025-01002-1",
+     "title": "The effect of CoQ10 supplementation on cardiovascular risk factors in patients with prediabetes and type 2 diabetes mellitus: a grade-assessed systematic review and dose-response meta-analysis.",
+     "first_author": "Rezagholizadeh",
+     "year": 2026,
+     "journal": "BMC pharmacology & toxicology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "CoQ10 supplementation did not significantly affect total cholesterol, low-density lipoprotein, systolic and diastolic blood pressure, and malondialdehyde",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42798689",
+     "doi": "10.1007/s13205-026-05076-4",
+     "title": "The effects of coenzyme Q10 supplementation on exercise-induced oxidative stress and related physiological outcomes in athletes: a systematic review and meta-analysis.",
+     "first_author": "Lu S",
+     "year": 2026,
+     "journal": "3 Biotech",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Supplementary pooled analyses were likewise neutral for blood pressure",
      "funding_or_coi": null
     }
    ]
@@ -1290,9 +1326,9 @@
    "participants": 2205,
    "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "D",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "Two big reviews both found a drop of 3 to 4 points, under our 5-point line for a change that matters.",
+   "grade_reason": "Real but tiny: two big reviews both found a clear drop of 3 to 4 points, under our 5-point line for a change that matters.",
    "safety_label": null,
    "effect_number": "4.0 mg/dL lower (95% CI 1.0 to 7.0), 50 comparisons. A second review: 3.0 mg/dL lower (95% CI 0.8 to 5.3).",
    "real_life": "3 or 4 points on a cholesterol test. Your doctor wouldn't change anything over it.",
@@ -1304,7 +1340,7 @@
    ],
    "dose": "Mostly 100 to 200 mg a day",
    "duration": "4 weeks to 6 months",
-   "plain_english": "CoQ10 nudges LDL, the \"bad\" cholesterol, down by 3 or 4 points. That's too little to matter. It's no stand-in for a statin.",
+   "plain_english": "CoQ10 does lower LDL, the \"bad\" cholesterol, but only by 3 or 4 points. That's a tiny change, and it's no stand-in for a statin.",
    "sources": [
     {
      "pmid": "42192187",
@@ -1359,12 +1395,12 @@
    "participants": 1861,
    "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "D",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "Two big reviews both landed under our 10-point line for a change that matters.",
+   "grade_reason": "Real but tiny: two big reviews both found a clear drop, and both landed under our 10-point line for a change that matters.",
    "safety_label": null,
    "effect_number": "5.7 mg/dL lower (95% CI 0.8 to 10.6), 42 comparisons. A second review: 9.1 mg/dL lower (95% CI 4.1 to 14.0). People with diabetes or prediabetes: 19 mg/dL lower (95% CI 8 to 31), 12 trials.",
-   "real_life": "6 to 9 points on a blood test. You'd never know.",
+   "real_life": "6 to 9 points on a blood test. You wouldn't feel it.",
    "groups": [
     {
      "group": "People with diabetes or prediabetes",
@@ -1377,7 +1413,7 @@
    ],
    "dose": "Mostly 100 to 200 mg a day",
    "duration": "4 weeks to 6 months",
-   "plain_english": "Triglycerides are fats in your blood, and CoQ10 barely moves them. People with diabetes may see more, but the trials behind that are weak. If yours are high, see our Fish Oil page for something that lowers them more.",
+   "plain_english": "Triglycerides are fats in your blood, and CoQ10 lowers them by a tiny amount. People with diabetes may see more, but the trials behind that are weak. If yours are high, see our Fish Oil page for something that lowers them more.",
    "sources": [
     {
      "pmid": "42192187",

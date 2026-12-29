@@ -10,6 +10,7 @@ const T = __dirname, SITE = path.join(T, "../../supplement-research-index"), rea
 const order = read("order.json"), counts = read("counts.json"), copy = read("site-copy.json");
 
 const EFFECTS = ["none", "trivial", "small", "moderate", "large", "mixed", "too_little_research"], SAFE = ["Harm", "Caution", "Unclear", "Likely Safe", "Safe"];
+const SHOWN = { Endurance: "Cardio Endurance" };      // "Endurance" beside "Muscle Endurance" left Tony asking why it was graded so low (2026-12-29)
 const SAME = { "depression-symptoms": "depression" };      // one outcome that two researchers gave different ids
 const rank = (r) => [r.type === "safety" ? 1 : 0, r.effect === "too_little_research" ? 1 : 0, "FABCD".indexOf(r.grade), -r.studies];
 const byRank = (a, b) => { const x = rank(a), y = rank(b); for (let i = 0; i < 4; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; };
@@ -43,7 +44,7 @@ for (const slug of order) {
   const d = read("data/" + slug + ".json"), words = copy[slug], n = counts.counts[slug] && counts.counts[slug].human_rcts;
   if (!words) throw new Error(slug + ": no text in site-copy.json");
   if (!Number.isInteger(n)) throw new Error(slug + ": no study total in counts.json");
-  const rows = d.rows.map((r) => ({ ...r, id: SAME[r.id] || r.id })).sort(byRank);
+  const rows = d.rows.map((r) => ({ ...r, id: SAME[r.id] || r.id, claim: SHOWN[r.claim] || r.claim })).sort(byRank);
   // "lead" in site-copy.json: of the outcomes that share the best grade, the one people take it for comes first.
   if (words.lead) { const top = rows.findIndex((r) => r.grade !== "F"), at = rows.findIndex((r) => r.id === words.lead); if (at < 0 || rows[at].type !== "benefit" || rows[at].grade !== rows[top].grade) throw new Error(slug + ": lead " + words.lead); rows.splice(top, 0, rows.splice(at, 1)[0]); }
   const good = rows.filter((r) => r.type === "benefit");

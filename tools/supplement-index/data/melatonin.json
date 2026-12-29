@@ -191,16 +191,16 @@
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "D",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "The average gain is 8 to 13 minutes a night, under the 15 minutes we need to call an effect worthwhile. It also disappears under stricter statistics, and recordings of actual sleep barely moved.",
+   "grade_reason": "Real but tiny: two reviews find 8 to 13 more minutes a night, more than chance would explain but under our 15-minute line. It's shaky, because one of them is no longer clear under stricter statistics, and recordings of actual sleep barely moved.",
    "safety_label": null,
    "effect_number": "8.3 more minutes a night (95% CI 1.7 to 14.8, 13 trials) in people with sleep disorders, and 12.8 minutes (95% CI 2.9 to 22.8) in mostly healthy or insomnia-only sleepers",
-   "real_life": "Call it 10 extra minutes on a good reading of the evidence. You'd get more from going to bed a quarter of an hour earlier.",
+   "real_life": "Call it 10 extra minutes a night. You'd get more from going to bed a quarter of an hour earlier.",
    "groups": [
     {
      "group": "Asked versus measured",
-     "finding": "People reported about 12 extra minutes, but recordings showed 0.3 minutes (95% CI minus 11.2 to 11.9)."
+     "finding": "People reported about 12 extra minutes, but recordings showed 0.3 minutes."
     },
     {
      "group": "Adults with insomnia",
@@ -208,16 +208,16 @@
     },
     {
      "group": "Children and teenagers with trouble falling asleep",
-     "finding": "About 23 minutes more sleep a night than with placebo (0.38 hours, 95% CI 0.09 to 0.66)."
+     "finding": "About 23 minutes more sleep a night than with placebo."
     },
     {
      "group": "Night shift workers",
-     "finding": "24 more minutes of daytime sleep after a night shift (95% CI 9.8 to 38.9, 7 trials, 263 people) and 17 more minutes at night (3 trials, 234 people). The evidence was rated low quality, and 10 mg did no better than 1 mg."
+     "finding": "24 more minutes of daytime sleep after a night shift (7 trials, 263 people) and 17 more minutes at night (3 trials, 234 people). The evidence was rated low quality, and 10 mg did no better than 1 mg."
     }
    ],
    "dose": "1 to 10 mg in the shift work trials. In a 2024 analysis the gain peaked at about 4 mg a day.",
    "duration": "Single nights to a few weeks",
-   "plain_english": "Expect about 8 to 13 more minutes of sleep a night, which is too little to feel. When sleep was recorded instead of self-reported, the gain was close to zero. Night shift workers are the exception worth knowing about: they slept about 24 minutes longer during the day, though that evidence is low quality.",
+   "plain_english": "Melatonin adds a tiny amount of sleep, about 8 to 13 minutes a night. When sleep was recorded instead of self-reported, the gain was close to zero. Night shift workers are the exception worth knowing about: they slept about 24 minutes longer during the day, though that evidence is low quality.",
    "sources": [
     {
      "pmid": "23691095",
@@ -268,7 +268,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Under a random-effects model, which allows for differences between trials, the 2013 result was no longer significant (8.5 minutes, 95% CI minus 4.0 to 21.0). Choi 2022 also found no significant change in total sleep time in adults with chronic insomnia.",
+   "counter_evidence": "With a stricter method that allows for differences between trials, the 2013 result could be chance. Choi 2022 also found no significant change in total sleep time in adults with chronic insomnia.",
    "counter_sources": [
     {
      "pmid": "36179487",
@@ -296,20 +296,20 @@
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "D",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "The average change is 1.24 points on a 21-point sleep questionnaire, and we call anything under 1.5 too small to matter. In people with sleep disorders, the closest to a typical buyer, it was only 0.67 points.",
+   "grade_reason": "The improvement is real but tiny: 1.24 points on a 21-point sleep questionnaire, and we call anything under 1.5 tiny. In people with sleep disorders, the closest to a typical buyer, it was only 0.67 points.",
    "safety_label": null,
    "effect_number": "PSQI 1.24 points lower (95% CI 0.71 to 1.77) on a 0 to 21 scale, 23 trials, I-squared 81%; overall sleep quality SMD 0.22 (95% CI 0.12 to 0.32) in 19 trials",
    "real_life": "About one point on a 21-point questionnaire. Most people would not notice that as better sleep.",
    "groups": [
     {
      "group": "People with sleep disorders",
-     "finding": "PSQI 0.67 points better (95% CI 0.37 to 0.98), the smallest of the three disease subgroups."
+     "finding": "0.67 points better on the sleep questionnaire, the smallest of the three disease subgroups."
     },
     {
      "group": "People with respiratory or metabolic disease",
-     "finding": "PSQI 2.20 and 2.74 points better, which is where most of the pooled benefit comes from."
+     "finding": "2.20 and 2.74 points better on the sleep questionnaire, which is where most of the average gain comes from."
     },
     {
      "group": "Insomnia patients over 55 on prolonged release 2 mg",
@@ -318,7 +318,7 @@
    ],
    "dose": "2 to 5 mg at night in most trials",
    "duration": "3 weeks to 6 months",
-   "plain_english": "This is the gap between what melatonin is sold for and what it does. Across 23 trials it moved sleep quality scores by about one point out of 21, and those trials were in people with other illnesses, not healthy adults. If your sleep is broken for another reason, like pain, alcohol, stress or sleep apnea, melatonin isn't the fix.",
+   "plain_english": "Melatonin does improve sleep quality, but only by a tiny amount. Across 23 trials it moved sleep scores by about one point out of 21, and those trials were in people with other illnesses, not healthy adults. If your sleep is broken for another reason, like pain, alcohol, stress or sleep apnea, melatonin isn't the fix.",
    "sources": [
     {
      "pmid": "33417003",
@@ -369,7 +369,7 @@
      "funding_or_coi": "Two authors are employees of Neurim Pharmaceuticals, which sells prolonged-release melatonin"
     }
    ],
-   "counter_evidence": "Ferracioli-Oda 2013 found a statistically significant improvement in overall sleep quality (SMD 0.22), right at the bottom of what counts as a small effect, and two prolonged-release trials in over-55s found better sleep quality ratings. Choi 2022 found no significant gain in sleep efficiency in adults with chronic insomnia.",
+   "counter_evidence": "Ferracioli-Oda 2013 found a statistically significant improvement in overall sleep quality that sits right at the bottom of what counts as a small effect, and two prolonged-release trials in over-55s found better sleep quality ratings. Choi 2022 found no significant gain in sleep efficiency in adults with chronic insomnia.",
    "counter_sources": [
     {
      "pmid": "23691095",

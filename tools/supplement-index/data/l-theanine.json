@@ -280,8 +280,8 @@
    "claim": "Cognition",
    "type": "benefit",
    "applies_to": null,
-   "effect": "trivial",
-   "direction": "improves",
+   "effect": "none",
+   "direction": "neutral",
    "studies": 14,
    "studies_basis": "Hand count of placebo-controlled trials of theanine on its own that tested memory, attention accuracy or executive function. Brain-wave and brain-scan findings are described but not counted as benefits, because a change in alpha waves is not something a person notices. Trials in children and teenagers with ADHD are kept in the groups below rather than in this count, which is for a healthy adult. Caffeine combination trials are counted only where they had a theanine-only arm tested against the control.",
    "counted_trials": [
@@ -361,10 +361,10 @@
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Ten of the 14 trials found no difference from placebo, and two found theanine worse. The one clear average gain, on a hard attention test, is too small to matter.",
+   "grade_reason": "No proven gain. Ten of the 14 trials found no difference from placebo, and two found theanine worse. The one clear average gain, on a hard attention test, comes from two small trials at one dose and is too small to matter.",
    "safety_label": null,
-   "effect_number": "Payne 2025: accuracy on the demanding attention task improved at 400 mg by 1.21 percentage points (95% CI 0.75 to 1.67), SMD 0.17. Matyus 2025: no effect on the Stroop test, congruent words 37.4 ms faster (95% CI 86.4 ms faster to 11.6 ms slower), incongruent words no effect and rated very low certainty.",
-   "real_life": "The only gain that holds up is about one extra right answer in a hundred on one hard attention test.",
+   "effect_number": "Payne 2025: accuracy on a demanding attention task improved at 400 mg by 1.21 percentage points (95% CI 0.75 to 1.67), from 2 trials. At 100 and 200 mg, no clear gain. Matyus 2025, Stroop test: no clear change.",
+   "real_life": "The one clear gain is about one extra right answer in a hundred on one hard attention test.",
    "groups": [
     {
      "group": "With caffeine",
@@ -381,7 +381,7 @@
    ],
    "dose": "50 to 400 mg in a single dose. The only clear pooled accuracy gain was at 400 mg.",
    "duration": "Single dose in most trials. The longest standalone trials ran 4 weeks (200 mg), 28 days (400 mg) and 12 weeks (100 mg).",
-   "plain_english": "Theanine is sold for focus, and on its own the trials don't back that up. Most found nothing, and two found it made a task worse. Paired with caffeine it does better, but the caffeine does most of that.",
+   "plain_english": "Theanine is sold for focus, and on its own the trials don't back that up. Most found nothing for memory or attention, and two found it made a task worse. It may speed up your reactions by a hair, which we grade by itself under Reaction Time. Paired with caffeine it does better, but the caffeine does most of that.",
    "sources": [
     {
      "pmid": "41227106",
@@ -1367,8 +1367,8 @@
    "claim": "Sleep Quality",
    "type": "benefit",
    "applies_to": null,
-   "effect": "trivial",
-   "direction": "improves",
+   "effect": "none",
+   "direction": "neutral",
    "studies": 8,
    "studies_basis": "Hand count of placebo-controlled trials of theanine on its own that rated sleep quality, by questionnaire or by a sleep tracker. The published meta-analysis pools 12 trials for sleep quality, but most of those gave theanine inside a blend, so we did not take its count as ours. Trials in children with ADHD, in people with generalized anxiety disorder and in cancer patients are counted but kept separate in the groups below.",
    "counted_trials": [
@@ -1418,7 +1418,7 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "No trial of theanine alone in healthy adults clearly beat placebo. The best one came out 1.34 points ahead, under the 1.5 we need. A review's better-looking average comes mostly from blends.",
+   "grade_reason": "No proven gain in healthy adults: none of the five trials of theanine alone clearly beat placebo. The best one was 1.34 points ahead on a 21-point questionnaire, which could be chance. A review's better-looking average comes mostly from blends.",
    "safety_label": null,
    "effect_number": "Hidese 2019, the best standalone trial in healthy adults: total sleep questionnaire score fell 1.37 points on theanine and 0.03 on placebo, a gap of 1.34 points on a 0 to 21 scale (p = 0.073). Bulman 2025 pooled 12 trials, most of them blends, and found subjective sleep quality improved by SMD 0.43 (95% CI 0.04 to 0.83). Sleep duration did not change.",
    "real_life": "In boys with ADHD, more of their time in bed was spent asleep. In stressed adults who took it for 28 days, measured sleep went down, not up.",
@@ -1446,7 +1446,7 @@
    ],
    "dose": "200 to 450 mg in the evening in the trials that found anything. 50 and 100 mg did nothing.",
    "duration": "A single night up to 6 weeks.",
-   "plain_english": "Sleep is theanine's other big selling point, and it doesn't hold up in healthy adults. The best trial found a gain of about 1.3 points on a 21-point sleep questionnaire, which is too small to notice and could be chance. The two clear wins were in boys with ADHD and in cancer patients.",
+   "plain_english": "Sleep is theanine's other big selling point, and it doesn't hold up in healthy adults. None of the five trials of theanine alone clearly beat a placebo. The best one was about 1.3 points ahead on a 21-point sleep questionnaire, and that could be chance. The two clear wins were in boys with ADHD and in cancer patients.",
    "sources": [
     {
      "pmid": "40056718",

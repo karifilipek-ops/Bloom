@@ -1399,7 +1399,7 @@
    "id": "iron-levels",
    "claim": "Iron Levels",
    "type": "benefit",
-   "applies_to": null,
+   "applies_to": "People taking iron pills for low iron",
    "effect": "trivial",
    "direction": "improves",
    "studies": 10,
@@ -1407,12 +1407,12 @@
    "participants": 1782,
    "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "D",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "Ten trials in people low in iron. Adding vitamin C to iron pills raised blood counts by an amount too small to matter.",
+   "grade_reason": "Real but tiny: in ten trials of people treating low iron, adding vitamin C to iron pills raised blood counts and iron stores by a clear but very small amount.",
    "safety_label": null,
    "effect_number": "Hemoglobin +0.14 g/dL (95% CI 0.08 to 0.20); ferritin +3.23 µg/L (1.63 to 4.84)",
-   "real_life": "In a trial of 440 adults with anemia, iron alone worked just as well as iron plus vitamin C.",
+   "real_life": "About 0.14 g/dL more hemoglobin, the blood count doctors check for anemia. In a trial of 440 adults with anemia, iron alone worked just as well as iron plus vitamin C.",
    "groups": [
     {
      "group": "Iron from plant foods",
@@ -1425,7 +1425,7 @@
    ],
    "dose": "Taken together with iron pills",
    "duration": "Weeks to months",
-   "plain_english": "Vitamin C does help you absorb iron from a plant-based meal. But that hasn't turned into better iron levels. People treating low iron did about as well on iron pills alone, so you don't need to add vitamin C or buy a combo pill.",
+   "plain_english": "If you take iron pills for low iron, adding vitamin C raises your levels by a tiny amount. You'll do about as well on the iron alone, so there's no need to buy a combo pill. Vitamin C does help you absorb iron from a plant-based meal, but over months that hasn't clearly raised iron stores.",
    "sources": [
     {
      "pmid": "40765927",

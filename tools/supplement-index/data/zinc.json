@@ -16,11 +16,11 @@
    "studies": 8,
    "studies_basis": "Trials of taking zinc once you're already sick. The 2024 Cochrane review has 19 of them (14 used lozenges), but only 8 (972 people) could be combined for how many days a cold lasted, so we count 8. We could not open its full text to list them.",
    "participants": 972,
-   "consistency": "low",
+   "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "C",
+   "grade": "B",
    "grade_override": null,
-   "grade_reason": "The average looks good, but the trials disagree a lot, low doses did nothing, and Cochrane has low confidence in the result. A 2020 trial of a store-bought lozenge found no benefit.",
+   "grade_reason": "Three reviews, which share some of the same trials, find that taking zinc once you're sick ends a cold about 2 to 3 days sooner. It isn't an A because the trials disagree a lot, low doses did nothing, and Cochrane has low confidence in the result. A 2020 trial of a store-bought lozenge found no benefit.",
    "safety_label": null,
    "effect_number": "2.37 days shorter (95% CI 4.21 to 0.53 shorter; 8 trials, 972 people; I² = 97%; low certainty)",
    "real_life": "If the average is right, a week-long cold ends about 2 days sooner. Expect a bad taste: in the lozenge trial that failed, about 6 in 10 people on zinc had side effects, against 3 in 10 on the dummy lozenge.",
@@ -56,7 +56,7 @@
    ],
    "dose": "Lozenges adding up to about 80 to 90 mg of zinc a day. That is about twice the daily limit of 40 mg, so stop when the cold does",
    "duration": "Only the few days you have the cold",
-   "plain_english": "Zinc lozenges might shorten a cold, but don't bank on it. The average is about 2 days off a week-long cold, yet some trials saw a big gain and others saw nothing. This is about letting high-dose lozenges dissolve in your mouth once you're sick, not a daily pill. Skip zinc nasal sprays and gels: they have been linked to lasting loss of smell.",
+   "plain_english": "Zinc lozenges can shorten a cold, but it's not a sure thing. The average is about 2 days off a week-long cold, yet some trials saw a big gain and others saw nothing. This is about letting high-dose lozenges dissolve in your mouth once you're sick, not a daily pill. Skip zinc nasal sprays and gels: they have been linked to lasting loss of smell.",
    "sources": [
     {
      "pmid": "38719213",
@@ -107,7 +107,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "For a better grade: three separate reviews of adults land at about 2 to 3 days shorter, and high-dose lozenge trials look strongest. For a worse grade: the 2020 trial found nothing, even though it was run by a researcher whose own reviews favor lozenges and used close to the dose that is supposed to work. The zinc taste also makes it hard to keep people from guessing what they got.",
+   "counter_evidence": "The 2020 trial found nothing, even though it was run by a researcher whose own reviews favor lozenges and used close to the dose that is supposed to work. Trials of low-dose lozenges found nothing either, and children saw no clear benefit. The zinc taste also makes it hard to keep people from guessing what they got.",
    "counter_sources": [
     {
      "pmid": "31980506",
@@ -851,12 +851,12 @@
    "participants": null,
    "studies_min": true,
    "consistency": "moderate",
-   "quality": "serious_concerns",
+   "quality": "some_concerns",
    "grade": "C",
-   "grade_override": null,
-   "grade_reason": "Several reviews of people with type 2 diabetes find a clear drop in fasting sugar. But the trials are small and vary a lot, and a 2024 review rated most of the proof low or very low. In a big 2022 comparison, the benefit was gone once weaker trials were taken out.",
+   "grade_override": "The rules give a B. Held at a C by Tony's rule (RUBRIC.md, 2026-12): it only holds for people with high blood sugar, which isn't why people buy zinc. Berberine and psyllium are bought for blood sugar, so they keep a B.",
+   "grade_reason": "Several reviews of people with type 2 diabetes find a clear drop in fasting sugar. It stays at a C because it only holds for people with high blood sugar, the trials are small and vary a lot, and reviewers disagree on how solid they are.",
    "safety_label": null,
-   "effect_number": "Fasting glucose −26.52 mg/dL (95% CI −35.13 to −17.91; the 7 stronger trials). 2024 review: −23.32 mg/dL (−33.81 to −12.83) and HbA1c −0.47 (−0.71 to −0.23). 2026 review, mixed groups: −4.35 mg/dL (−10.80 to 2.11; 5 trials).",
+   "effect_number": "Fasting glucose −26.52 mg/dL (95% CI −35.13 to −17.91; the 7 stronger trials). 2024 review: −23.32 mg/dL (−33.81 to −12.83) and HbA1c −0.47 (−0.71 to −0.23). 2026 review, mixed groups: −4.35 mg/dL (−10.80 to 2.11; 5 trials), and no clear change in a second set of 5 trials.",
    "real_life": "In type 2 diabetes, two reviews of zinc alone put the drop in fasting sugar at about 23 to 27 mg/dL. A broader review that included other people found about 14. If you take diabetes medicine, talk to your doctor before adding zinc.",
    "groups": [
     {
@@ -878,7 +878,7 @@
    ],
    "dose": "About 26 mg a day on average (4 to 150 mg)",
    "duration": "6 weeks to 12 months",
-   "plain_english": "If your blood sugar is normal, don't expect zinc to change it. If it's high, zinc may help bring it down, but it doesn't replace your medicine. Several reviews found a clear drop in people with type 2 diabetes. The trials behind them are small and often weak, so your own drop may well be smaller.",
+   "plain_english": "If your blood sugar is normal, don't expect zinc to change it. If it's high, zinc can help bring it down, but it doesn't replace your medicine. Several reviews found a clear drop in people with type 2 diabetes. The trials behind them are small and some are weak, so your own drop may well be smaller.",
    "sources": [
     {
      "pmid": "35946077",
@@ -901,7 +901,7 @@
      "journal": "Critical reviews in food science and nutrition",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "Zinc supplementation significantly reduced glycemic indices",
+     "finding_quote": "The certainty of the evidence was rated as moderate to high. Zinc supplementation significantly reduced glycemic indices",
      "funding_or_coi": null
     },
     {
@@ -929,7 +929,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2026 review found no clear change in fasting sugar or HbA1c, but from only 5 and 4 trials, some in pregnancy or prediabetes and some mixing zinc with other nutrients. A 2024 review of 23 trials found a clear drop but rated most of the proof low or very low. In a large 2022 comparison of supplements, zinc's benefit was gone once weaker trials were taken out, and another 2022 review did not list zinc among the add-ons that helped.",
+   "counter_evidence": "A 2026 review found no clear change in fasting sugar or HbA1c, but from two sets of 5 trials for fasting sugar and 4 for HbA1c. Some were in pregnancy or prediabetes, and some mixed zinc with other nutrients. A 2024 review of 23 trials found a clear drop but rated most of the proof low or very low. A large 2022 comparison found zinc lowered fasting sugar, with low certainty. Once weaker trials were taken out, vitamin D was the only supplement that helped every sugar marker. Another 2022 review did not list zinc among the add-ons that helped.",
    "counter_sources": [
     {
      "pmid": "42594341",

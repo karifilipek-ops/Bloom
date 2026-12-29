@@ -1,7 +1,7 @@
 {
  "slug": "fenugreek",
  "name": "Fenugreek",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "A curry spice sold as a testosterone booster, but it barely moves testosterone. It may help a little with body fat and sex drive, mostly in company-funded trials, and two small trials found less period pain. Skip it if you're pregnant. Ask a doctor first if you have liver disease or a peanut allergy, or take medicine for blood sugar or blood thinning.",
@@ -18,9 +18,9 @@
    "participants": 637,
    "consistency": "moderate",
    "quality": "serious_concerns",
-   "grade": "D",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "Pooled together, eight trials in men show a slight rise in total testosterone and no clear change in free testosterone. In one trial of lifters the gap over placebo was only about 14 ng/dL, and it could be chance. One maker-funded trial in 120 older men did find a rise. Most trials used the maker's product or money, and the review rated the evidence very low.",
+   "grade_reason": "Real on paper but tiny: six trials in men, combined, show a slight rise in total testosterone that is only just more than chance would explain, and no clear change in free testosterone. In one trial of lifters the gap over placebo was only about 14 ng/dL, and it could be chance. One maker-funded trial in 120 older men did find a rise. Most trials used the maker's product or money, and the review rated the evidence very low.",
    "safety_label": null,
    "effect_number": "No review gives a ng/dL figure against placebo, so we can't show one. Pooled total testosterone in blood: SMD 0.25 (95% CI 0.02 to 0.48). Free testosterone: SMD 0.08 (-0.48 to 0.63), no clear change. Best single trial with ng/dL: about 14 ng/dL more than placebo (up 48 against up 34, 55 men), not a clear difference.",
    "real_life": "In 55 men who lifted for 8 weeks, testosterone went from 405 to 453 ng/dL on fenugreek and from 388 to 421 on placebo. You'd likely need a gap of around 100 to notice anything.",
@@ -44,7 +44,7 @@
    ],
    "dose": "500 to 600 mg a day of seed extract in most trials",
    "duration": "8 to 12 weeks",
-   "plain_english": "Fenugreek is in a lot of testosterone boosters, but don't expect much. In the one lifting trial with clean numbers, men on fenugreek gained only about 14 ng/dL more than men on placebo, far too little to feel. Free testosterone, the part your body can actually use, didn't clearly change.",
+   "plain_english": "Fenugreek is in a lot of testosterone boosters, and at best it gives a tiny rise. In the one lifting trial with clean numbers, men on fenugreek gained only about 14 ng/dL more than men on placebo, far too little to feel. Free testosterone, the part your body can actually use, didn't clearly change.",
    "sources": [
     {
      "pmid": "42688439",

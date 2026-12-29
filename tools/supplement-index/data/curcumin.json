@@ -1204,7 +1204,7 @@
    "claim": "Anxiety",
    "type": "benefit",
    "applies_to": null,
-   "effect": "mixed",
+   "effect": "small",
    "direction": "improves",
    "studies": 15,
    "studies_basis": "Alsanie 2026: 15 trials that measured anxiety, 12 of them in the group the review calls healthy. An older review (Fathi 2024) pooled 8 trials with 567 people.",
@@ -1213,10 +1213,10 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "On paper the average effect is huge, bigger than you'd expect from a spice extract. Results swing wildly between trials, so we don't trust the size.",
+   "grade_reason": "Three reviews all find less anxiety, but they are far apart on how much: two found a huge drop and one found a very small one. Results swing wildly between trials and the proof is rated weak, so we don't trust the big numbers.",
    "safety_label": null,
-   "effect_number": "Standardized effect -1.67 (95% CI -2.42 to -0.93), 15 trials. In healthy people: -0.83.",
-   "real_life": "We can't put an honest number on it. Some trials found much less anxiety and others found nothing.",
+   "effect_number": "Standardized effect -1.67 (95% CI -2.42 to -0.93), 15 trials, I² 96%. In healthy people: -0.83. In people with long-term illnesses, a separate review: -0.22 (95% CI -0.40 to -0.05).",
+   "real_life": "We can't put an honest number on it. The reviews run from a change you'd barely notice to one that looks too big to be true.",
    "groups": [
     {
      "group": "Women after menopause",
@@ -1233,7 +1233,7 @@
    ],
    "dose": "80 mg a day of high-absorption forms, up to 1,000 mg of plain curcumin",
    "duration": "4 to 12 weeks",
-   "plain_english": "A few reviews say curcumin eases anxiety a lot, but the trials behind them disagree so much that the average doesn't mean much. It might help a little. Don't count on it, and don't use it in place of treatment that works.",
+   "plain_english": "Curcumin might ease anxiety a little. The reviews all find some benefit, but the trials behind them disagree so much that the big averages don't mean much. The steadiest review found only a very small change. Don't count on it, and don't use it in place of treatment that works.",
    "sources": [
     {
      "pmid": "42859601",
@@ -1269,6 +1269,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "It seems that curcumin can improve the mental health and quality of life of primiparous women postpartum",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40918536",
+     "doi": "10.3389/fphar.2025.1638645",
+     "title": "Potential therapeutic benefits of curcumin in depression or anxiety induced by chronic diseases: a systematic review of mechanistic and clinical evidence.",
+     "first_author": "Yuan",
+     "year": 2025,
+     "journal": "Frontiers in pharmacology",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "anxiety symptoms (SMD: −0.22, P = 0.01, 95% CI: −0.40 to −0.05, I^2^ = 0%)",
      "funding_or_coi": null
     }
    ],
@@ -1861,9 +1873,9 @@
    "participants": 3691,
    "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "D",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "The drop is real on average, but it's under 2 pounds, which is too small to see or feel.",
+   "grade_reason": "Real but tiny: two big reviews both found a clear drop, but it's under 2 pounds, which is too small to see or feel.",
    "safety_label": null,
    "effect_number": "-0.82 kg (95% CI -1.30 to -0.35), about 1.8 lb. Second review: -0.59 kg (-0.81 to -0.36), about 1.3 lb.",
    "real_life": "That's about 1 to 2 pounds over 1 to 9 months.",
@@ -1883,7 +1895,7 @@
    ],
    "dose": "50 to 3,000 mg a day",
    "duration": "4 to 36 weeks",
-   "plain_english": "Curcumin isn't a fat burner. Across 60 trials people lost under 2 pounds more than with a placebo, and many of them had obesity, diabetes or fatty liver.",
+   "plain_english": "Curcumin does take off a little weight, but only a little. Across 60 trials people lost under 2 pounds more than with a placebo, and many of them had obesity, diabetes or fatty liver. Don't buy it as a fat burner.",
    "sources": [
     {
      "pmid": "36882287",

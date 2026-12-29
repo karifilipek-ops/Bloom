@@ -177,7 +177,7 @@
   }
   var T = null;   // where draw() paints: null = the page sky, or a night window { cx, ox, oy, w, h } (device px on screen)
   function px(x, y) { // art pixel -> device rect, snapped so neighbours never gap or overlap
-    var x0 = Math.round(x * cell), y0 = Math.round(y * cell), w = Math.round((x + 1) * cell) - x0, h = Math.round((y + 1) * cell) - y0;
+    var c = T ? T.cell : cell, x0 = Math.round(x * c), y0 = Math.round(y * c), w = Math.round((x + 1) * c) - x0, h = Math.round((y + 1) * c) - y0;
     if (!T) { cx.fillRect(x0, y0, w, h); return; }
     x0 -= T.ox; y0 -= T.oy;                                   // the same screen position, inside the window's own canvas
     if (x0 + w <= 0 || y0 + h <= 0 || x0 >= T.w || y0 >= T.h) return;
@@ -414,9 +414,11 @@
   // The site's dark boxes (a calculator's main result, the TDEE daily target, the Habits panels) are windows onto
   // the same sky at night: each gets its own canvas, painted with the stars that sit behind it on screen right
   // now. So the stars keep their place while the box scrolls over them, exactly as the page sky does.
-  var PANE_SEL = ".goal-target, .results:not(:has(.goal-target)) .big.main, .rk-hero, .hb-game, .hb-device, .sx-rank-card, .sx-compare-panel, .sx-data, .sx-diritem";
-  var TALL = ".sx-compare-panel, .sx-data";      // longer than a screen: their canvas is a screen high at most, and stays in view as they go by
-  var panes = [], scanDue = true, lastHoles = 0, night = null, nx = null;
+  var PANE_SEL = ".goal-target, .results:not(:has(.goal-target)) .big.main, .rk-hero, .hb-game, .hb-device, .sx-rank-card, .sx-compare-panel, .sx-data, .sx-dirlist";
+  // Longer than a screen: one canvas, a screen high at most, that stays in view as they go by. It holds one dot per CSS pixel,
+  // which the pixel stars look the same in, and a phone paints it nine times faster. (.sx-dirlist lays it over a list of dark buttons: sx.css.)
+  var TALL = ".sx-compare-panel, .sx-data, .sx-dirlist";
+  var panes = [], scanDue = true, lastHoles = 0;
   function scan() {
     scanDue = false;
     var els;
@@ -434,13 +436,13 @@
         if (tall) {
           hold = document.createElement("div"); hold.className = "sky-tall"; hold.setAttribute("aria-hidden", "true");
           hold.style.cssText = c.style.cssText + ";overflow:clip";
-          c.style.cssText = "position:sticky;top:0;width:100%;height:min(100%,100vh);display:block";
+          c.style.cssText = "position:sticky;top:0;width:100%;height:min(100%,100vh);display:block;image-rendering:pixelated";
           el.appendChild(hold);
         }
         hold.appendChild(c);
         c.__cx = c.getContext("2d", { alpha: false });
       }
-      if (!el.__skyPane || el.__skyPane.c !== c) el.__skyPane = { el: el, c: c, w: 0, h: 0, x: -1, y: -1, rel: null };
+      if (!el.__skyPane || el.__skyPane.c !== c) el.__skyPane = { el: el, c: c, k: tall ? 1 : 0, w: 0, h: 0, x: -1, y: -1, rel: null };
       return el.__skyPane;
     });
     lastHoles = 0;
@@ -461,34 +463,18 @@
     if (scanDue) scan();
     if (!panes.length) return;
     var vw = window.innerWidth, vh = window.innerHeight, now = Date.now(), fresh = now - lastHoles > 600;
-    var on = [], i, p, r;
-    for (i = 0; i < panes.length; i++) {
-      p = panes[i]; r = p.c.getBoundingClientRect();
+    for (var i = 0; i < panes.length; i++) {
+      var p = panes[i], r = p.c.getBoundingClientRect(), k = p.k || dpr;
       if (!r.width || !r.height || r.bottom <= 0 || r.top >= vh || r.right <= 0 || r.left >= vw) continue;
-      on.push([p, r]);
-    }
-    // Several boxes on screen (a list of dark buttons): the night is painted once, a screenful, and each takes its own piece of it.
-    var many = on.length > 2;
-    if (many && !night) { night = document.createElement("canvas"); nx = night.getContext("2d", { alpha: false }); }
-    if (many && (night.width !== W || night.height !== H)) { night.width = W; night.height = H; }
-    var go = [], cut = [];
-    for (i = 0; i < on.length; i++) {
-      p = on[i][0]; r = on[i][1];
-      var w = Math.round(r.width * dpr), h = Math.round(r.height * dpr), moved = r.left !== p.x || r.top !== p.y;
+      var w = Math.round(r.width * k), h = Math.round(r.height * k), moved = r.left !== p.x || r.top !== p.y;
       if (w !== p.w || h !== p.h) { p.c.width = p.w = w; p.c.height = p.h = h; moved = true; p.rel = null; }
       var b = p.el.getBoundingClientRect();
       if (!p.rel || fresh) paneHoles(p, b);
       if (!all && !moved && !fresh) continue;
       p.x = r.left; p.y = r.top;
-      T = { cx: p.c.__cx, ox: Math.round(r.left * dpr), oy: Math.round(r.top * dpr), w: w, h: h,
-        holes: p.rel.filter(function (q) { return b.top + q[3] > 0 && b.top + q[1] < vh; }).map(function (q) { return [Math.floor((b.left + q[0]) / P) - 1, Math.floor((b.top + q[1]) / P) - 1, Math.ceil((b.left + q[2]) / P), Math.ceil((b.top + q[3]) / P)]; }) };
-      if (many) { go.push(p); cut = cut.concat(T.holes); p.ox = T.ox; p.oy = T.oy; T = null; continue; }
+      T = { cx: p.c.__cx, cell: P * k, ox: Math.round(r.left * k), oy: Math.round(r.top * k), w: w, h: h,
+        holes: p.rel.filter(function (q) { return b.top + q[3] > 0 && b.top + q[1] < vh; }).map(function (q) { var g = p.k ? 5 : 0;      /* beside a name in a list, a star reads as a full stop */ return [Math.floor((b.left + q[0]) / P) - 1 - g, Math.floor((b.top + q[1]) / P) - 1, Math.ceil((b.left + q[2]) / P) + g, Math.ceil((b.top + q[3]) / P)]; }) };
       try { draw(t); } finally { T = null; }
-    }
-    if (go.length) {
-      T = { cx: nx, ox: 0, oy: 0, w: W, h: H, holes: cut };
-      try { draw(t); } finally { T = null; }
-      go.forEach(function (p) { p.c.__cx.fillStyle = "rgb(" + NIGHT.bg + ")"; p.c.__cx.fillRect(0, 0, p.w, p.h); p.c.__cx.drawImage(night, -p.ox, -p.oy); });
     }
     if (fresh) lastHoles = now;
   }

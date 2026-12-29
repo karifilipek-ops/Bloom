@@ -1,4 +1,4 @@
-# Supplement Research Index: grading rules (v1.3)
+# Supplement Research Index: grading rules (v1.4)
 
 Status: method approved by Tony on 2026-12-23. Being used for the 62 launch supplements in `order.json`. Internal; `tools/` never deploys.
 Replaces v0.2, which split "does it help" from "how sure are we" and confused readers.
@@ -99,7 +99,10 @@ Record five inputs; `validate.py` works out the letter from them.
 
 Letter:
 - worsens -> F
-- none, trivial, or too_little_research -> D (checked first, so a trivial worsening is a D, not an F)
+- none, too_little_research, a trivial worsening, or a trivial benefit from fewer than 4 studies -> D (checked first)
+- a trivial benefit from 4 or more studies -> C. The main pooled 95% range has to be clear of no effect; if it isn't, the effect is `none`, not `trivial`.
+  (v1.4, 2026-12-29. Until then every trivial benefit was a D, the same letter as "does nothing". Tony caught it, and it made up most of the
+  two-letter gaps with Examine.)
 - mixed, or low consistency, or serious_concerns, or fewer than 4 studies -> C
 - 10+ studies, high consistency, moderate or large effect -> A
 - everything else -> B
@@ -114,6 +117,7 @@ grade covers ("Healthy adults at usual doses"), or to stop a blood-test row read
 Grade the typical buyer: a generally healthy adult. If a claim only makes sense in a group (joint pain in rheumatoid arthritis, migraines),
 name it in `applies_to`. If only a subgroup benefits, grade the general result and put the subgroup in `groups` with its own numbers.
 When a benefit only holds in a special situation or group that isn't why people buy it, hold the claim at a C (Tony, 2026-12: melatonin for anxiety, tested only before operations; zinc for diarrhea, only in children where low zinc is common).
+The same rule holds zinc and probiotics at a C for blood glucose: it only works in people with high blood sugar, who don't buy them for that (berberine and psyllium are bought for it, and keep a B).
 Not when a benefit has simply only been tested in one place: zinc for period pain stays a B (Tony, 2026-12-29), and the page says the trials were done where low zinc is more common.
 Never let a result in deficient or ill people read as a result for everyone.
 Blood Glucose, same rule on every supplement: when 4 or more trials pooled in people with diabetes or high blood sugar show a clear drop and people with

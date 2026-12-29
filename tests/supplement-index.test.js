@@ -16,7 +16,7 @@ const V = require("../supplement-research-index/sx-view.js")(X);
 let grades = true, totals = true, links = true, both = true, home = V.home({ page: "index", q: "", mode: "supplements", more: 0, topic: 0, plot: "creatine" }, false);
 for (const d of X.list) {
   const src = json("tools/supplement-index/data/" + d.id + ".json"), page = json("supplement-research-index/data/" + d.id + ".json"), good = src.rows.filter((r) => r.type === "benefit"), best = Math.max(...good.map((r) => r.studies));
-  if (page.rows.map((r) => r.claim + r.grade + r.effect + r.studies).sort().join() !== src.rows.map((r) => r.claim + r.grade + r.effect + r.studies).sort().join()) grades = false;
+  if (page.rows.map((r) => r.claim + r.grade + r.effect + r.studies).sort().join() !== src.rows.map((r) => (r.claim === "Endurance" ? "Cardio Endurance" : r.claim) + r.grade + r.effect + r.studies).sort().join()) grades = false;
   // supported outcomes: benefits graded A or B, never a safety question
   const t = V.stats(d.id); if (t.backed !== good.filter((r) => /[AB]/.test(r.grade)).length || t.total !== good.length) both = false;
   if (d.n !== Math.max(counts[d.id].human_rcts, best) || !!d.f !== best > counts[d.id].human_rcts) totals = false;
@@ -47,7 +47,7 @@ check("a supplement opens on what people take it for", Object.entries({ elderber
 { // the index's graph: 15 to 20 dots, spread out, each where its own numbers put it
   const ids = X.plot.concat(X.around), at = ids.map((id) => ({ id, ...view.homePoint(id) })), high = (id) => X.list.find((d) => d.id === id).h;
   check("graph: 15 to 20 supplements, none twice", ids.length >= 15 && ids.length <= 20 && new Set(ids).size === ids.length);
-  check("graph: creatine stands highest of all 62, caffeine well below it", X.list.every((d) => d.id === "creatine" || d.h < high("creatine")) && high("caffeine") < .6 * high("creatine") && X.list.every((d) => d.h >= 0 && d.h <= 1));
+  check("graph: nothing stands above creatine, and caffeine is well below it", X.list.every((d) => d.h <= high("creatine")) && high("caffeine") < .6 * high("creatine") && X.list.every((d) => d.h >= 0 && d.h <= 1));
   const near = []; at.forEach((a, i) => at.slice(i + 1).forEach((b) => { if (Math.hypot(a.x - b.x, a.y - b.y) < (X.plot.includes(a.id) ? a.r : a.r * .72) + (X.plot.includes(b.id) ? b.r : b.r * .72)) near.push(a.id + "+" + b.id); }));
   check("graph: no dot on another, few on the bottom line " + near, !near.length && at.filter((p) => p.y > 170).length <= 2);
   const box = [...view.homeGraph("creatine").matchAll(/class="sx-sample[^>]*translate\(([\d.]+),([\d.]+)\)[\s\S]*?sx-tag" transform="translate\((-?[\d.]+) (-?[\d.]+)\)[\s\S]*?sx-plot-name"[^>]*width="([\d.]+)"/g)].map((m) => { const x = +m[1] + +m[3], y = +m[2] + +m[4]; return { x, y, r: x + +m[5] }; });

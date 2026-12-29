@@ -871,18 +871,18 @@
    "applies_to": null,
    "grade_override": null,
    "safety_label": null,
-   "effect": "trivial",
+   "effect": "mixed",
    "direction": "improves",
    "studies": 5,
    "studies_min": true,
    "studies_basis": "The fasting glucose pool in Garzon 2026 (women with PCOS), which only kept trials that passed a research honesty check. A floor: pregnancy trials and broader reviews are described in the row. The broader reviews include pinitol, a related but different compound.",
    "participants": 352,
-   "consistency": "moderate",
+   "consistency": "low",
    "quality": "serious_concerns",
-   "grade": "D",
-   "grade_reason": "In women with PCOS, who make up all five counted trials, the drop averages about 2 to 5 mg/dL, depending on which trials are included. That's too small to notice. Bigger drops come from reviews that lean on weaker trials and mix in pinitol, a different compound.",
+   "grade": "C",
+   "grade_reason": "The reviews disagree. The strictest one, in women with PCOS, found about 2 mg/dL and couldn't rule out no change. Others in PCOS and in pregnancy found a clear drop of about 3. Bigger drops come from reviews that lean on weaker trials and mix in pinitol, a different compound.",
    "effect_number": "Fasting glucose in women with PCOS: -2.0 mg/dL (95% CI -5.7 to 1.8; 5 trials, very low certainty); without the D-chiro-inositol blends, -4.5 (-7.3 to -1.8); an earlier review -3.1 (-5.8 to -0.5). In pregnancy: -3.2 (-4.5 to -2.0; 7 trials). Healthy people: -2.0 (-5.0 to 1.0; 2 trials).",
-   "real_life": "Fasting blood sugar drops by about 2 to 5 mg/dL. You wouldn't notice that.",
+   "real_life": "If it works, fasting blood sugar drops by about 2 to 5 mg/dL. You wouldn't notice that.",
    "groups": [
     {
      "group": "People with type 2 diabetes",
@@ -899,7 +899,7 @@
    ],
    "dose": "About 1 to 4 g of myo-inositol a day",
    "duration": "2 to 6 months",
-   "plain_english": "Inositol barely moves fasting blood sugar. In women with PCOS the drop is a few points at most, and it isn't clear at all in healthy people. It doesn't replace diabetes medicine.",
+   "plain_english": "It's not settled whether inositol lowers fasting blood sugar. In women with PCOS some reviews find a drop of a few points and the strictest one can't rule out nothing. It isn't clear in healthy people. It doesn't replace diabetes medicine.",
    "sources": [
     {
      "pmid": "43091731",

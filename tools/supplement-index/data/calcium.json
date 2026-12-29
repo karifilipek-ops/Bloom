@@ -272,12 +272,12 @@
    "participants": 3140,
    "consistency": "high",
    "quality": "good",
-   "grade": "D",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "The drop is real and the trials agree, but it's under 2 points, which is too small for one person to notice.",
+   "grade_reason": "Real but tiny: 18 trials agree on a drop that isn't chance, but it's under 2 points.",
    "safety_label": null,
    "effect_number": "Top number -1.37 mmHg (95% CI -2.08 to -0.66); bottom number -1.45 mmHg (-2.23 to -0.67)",
-   "real_life": "Think 120 going to about 119. A home monitor wouldn't pick that up.",
+   "real_life": "Think 120 going to about 119. That's real, but a home monitor wouldn't pick it up.",
    "groups": [
     {
      "group": "People who already have high blood pressure",
@@ -294,7 +294,7 @@
    ],
    "dose": "Mostly 1,000 to 1,500 mg a day",
    "duration": "Varied",
-   "plain_english": "Extra calcium lowers blood pressure by about 1 point. That's real, but too small to feel or to treat high blood pressure with. Don't swap it for your medicine.",
+   "plain_english": "Extra calcium does lower blood pressure, but only by about 1 point. That's too small to feel or to treat high blood pressure with. Don't swap it for your medicine.",
    "sources": [
     {
      "pmid": "35014026",

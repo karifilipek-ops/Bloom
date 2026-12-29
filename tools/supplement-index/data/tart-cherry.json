@@ -1130,8 +1130,8 @@
    "claim": "Blood Glucose",
    "type": "benefit",
    "applies_to": null,
-   "effect": "trivial",
-   "direction": "improves",
+   "effect": "none",
+   "direction": "neutral",
    "studies": 14,
    "studies_min": true,
    "studies_basis": "Counted by hand: tart cherry trials with a placebo or control drink that measured blood sugar. 1 benefit, 1 worse, 12 none. One of the 14 measured HbA1c, the 3-month average. Left out a study in women with diabetes that had no control group. The one clear pooled number comes from Moosavian 2022, whose abstract does not say how many of its 10 trials measured blood sugar.",
@@ -1212,10 +1212,10 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "One review found a drop of half a point, which is far too small to matter. A later review found no effect. Of the 14 trials we counted, 12 found no difference, one found lower blood sugar and one found it higher.",
+   "grade_reason": "No effect. Of the 14 trials we counted, 12 found no difference, one found lower blood sugar and one found it higher. The newest review found no effect. An older one found a drop of half a point.",
    "safety_label": null,
-   "effect_number": "Fasting blood sugar: 0.51 mg/dL lower (95% CI 0.06 to 0.98).",
-   "real_life": "If your fasting reading is 90 mg/dL, half a point would make it 89.5.",
+   "effect_number": "Newest review (2024): no significant effect on blood sugar. Older review (2022): fasting blood sugar 0.51 mg/dL lower (95% CI 0.06 to 0.98).",
+   "real_life": "If your fasting reading is 90 mg/dL, expect it to stay about 90.",
    "groups": [
     {
      "group": "Adults 65 to 80 on juice",
@@ -1228,7 +1228,7 @@
    ],
    "dose": "Juice, 8 to 16 oz a day, or 60 mL of concentrate",
    "duration": "Up to 12 weeks",
-   "plain_english": "Tart cherry doesn't meaningfully change your blood sugar. The bigger thing to know is that juice and concentrate are sugary: about 50 g of carbs a day in the usual concentrate dose, and 50 to 74 g in two glasses of juice. If you watch your blood sugar, that matters more than anything the cherries do.",
+   "plain_english": "Tart cherry doesn't change your blood sugar. The bigger thing to know is that juice and concentrate are sugary: about 50 g of carbs a day in the usual concentrate dose, and 50 to 74 g in two glasses of juice. If you watch your blood sugar, that matters more than anything the cherries do.",
    "sources": [
     {
      "pmid": "36038032",

@@ -748,11 +748,11 @@
     }
    ],
    "participants": null,
-   "consistency": "low",
+   "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "C",
+   "grade": "B",
    "grade_override": null,
-   "grade_reason": "Reviews agree on a drop of about 4 points in the top number, but the trials swing widely, from nothing to 15 points. Pooled diabetes trials found no clear change. And only 2 of the 6 trials we could check beat placebo.",
+   "grade_reason": "Three recent reviews find a clear drop, about 4 points in the top number. It isn't an A because the drop is small, trials swing widely, and a review of diabetes trials found no clear change. Only 2 of the 6 trials we could check beat placebo, but three of the four that didn't had 22 people or fewer.",
    "safety_label": null,
    "effect_number": "Top number: -4.0 mmHg (95% CI -7.3 to -0.7; I-squared 85%) in Tzang 2024 and -4.4 (-7.3 to -1.5) in Nie 2026. Bottom number: -1.4 (-2.5 to -0.4) and -2.5 (-4.0 to -1.1).",
    "real_life": "About 4 points off the top number, such as 128 down to 124. You wouldn't feel it, and it doesn't replace blood pressure medicine.",
@@ -771,12 +771,16 @@
     },
     {
      "group": "Diabetes",
-     "finding": "No drop when trials were pooled. A newer trial in 165 people did find a drop with 2.4 g a day."
+     "finding": "No drop when trials were combined. A newer trial in 165 people did find a drop with 2.4 g a day."
+    },
+    {
+     "group": "Heart disease",
+     "finding": "The top number fell about 10 points in people with heart failure. In a mixed group with other illnesses it went up about 5 points. Ask your doctor first if you have a heart condition."
     }
    ],
    "dose": "1 to 6 g a day, most often 1.5 to 3 g",
    "duration": "From a single day to 12 weeks in most trials",
-   "plain_english": "Taurine may lower your blood pressure a little. If yours is already normal, there's little to go on, because the few small trials in healthy young men don't give a clear answer. The results jump around a lot from trial to trial, so don't bank on it.",
+   "plain_english": "Taurine lowers blood pressure a little, about 4 points off the top number on average. If yours is already normal, there's little to go on, because the few small trials in healthy young men don't give a clear answer. Results jump around from trial to trial, so yours may not budge.",
    "sources": [
     {
      "pmid": "39148075",
@@ -787,7 +791,7 @@
      "journal": "Nutr J",
      "type": "meta-analysis",
      "read": "full_text",
-     "finding_quote": "Taurine significantly reduced SBP in healthy individuals, heart failure patients, and those with other diseases, while significantly lowered DBP in hypertensive patients",
+     "finding_quote": "a significant decrease in SBP with taurine compared to the control group (WMD: -3.999 mm Hg, 95% CI: -7.293 to -0.706, p = 0.017",
      "funding_or_coi": null
     },
     {
@@ -863,7 +867,7 @@
      "funding_or_coi": "Funded by the Japan Society for the Promotion of Science, as listed in Tzang 2024"
     }
    ],
-   "counter_evidence": "A 2022 review of taurine in diabetes found no clear blood pressure change. Neither did a trial of 120 people with diabetes, one in 22 healthy young men, or a small one in people with liver disease.",
+   "counter_evidence": "A 2022 review of taurine in diabetes found no clear blood pressure change. Neither did a trial of 120 people with diabetes, one in 22 healthy young men, or a small one in people with liver disease. In one review, a mixed group of people with other illnesses saw their top number go up about 5 points. One of the pooled reviews may include a small heart failure study that was later retracted, but its authors say leaving out any single trial didn't change the result.",
    "counter_sources": [
     {
      "pmid": "35769396",

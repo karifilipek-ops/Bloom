@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks data/*.json against SCHEMA.md and RUBRIC.md v1.3. Usage: python3 validate.py [--dir DIR] [slug ...]"""
+"""Checks data/*.json against SCHEMA.md and RUBRIC.md v1.4. Usage: python3 validate.py [--dir DIR] [slug ...]"""
 import argparse, json, re, sys, pathlib
 H = pathlib.Path(__file__).parent
 ap = argparse.ArgumentParser(); ap.add_argument("--dir", default=H / "data"); ap.add_argument("slugs", nargs="*"); A = ap.parse_args()
@@ -11,7 +11,8 @@ TOP = ["slug","name","updated","rubric","status","one_liner","rows","dosing","fo
 ROW = ["id","claim","type","applies_to","effect","direction","studies","studies_basis","participants","consistency","quality","grade","grade_override","grade_reason","safety_label","effect_number","real_life","groups","dose","duration","plain_english","sources","counter_evidence","counter_sources"]
 BANNED = re.compile(r"[()&/,+]|\b(and|or|in|with|for|lower|higher|better|less|fewer|more|preventing|improved|reduced|lab)\b", re.I)
 def letter(r):
-    if r["effect"] in ("none", "trivial", "too_little_research"): return "D"
+    if r["effect"] in ("none", "too_little_research"): return "D"
+    if r["effect"] == "trivial": return "C" if r["direction"] == "improves" and r["studies"] >= 4 else "D"
     if r["direction"] == "worsens": return "F"
     if r["effect"] == "mixed" or r["consistency"] == "low" or r["quality"] == "serious_concerns" or r["studies"] < 4: return "C"
     if r["studies"] >= 10 and r["consistency"] == "high" and r["effect"] in ("moderate", "large"): return "A"

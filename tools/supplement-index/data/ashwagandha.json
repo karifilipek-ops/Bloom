@@ -1799,10 +1799,10 @@
    "claim": "Muscle Strength",
    "type": "benefit",
    "applies_to": null,
-   "effect": "mixed",
+   "effect": "moderate",
    "direction": "improves",
-   "studies": 10,
-   "studies_basis": "Counted by hand: published placebo-controlled trials of ashwagandha on its own that tested strength. The pooled number comes from Lee 2026, which could only combine 3 lifting trials (161 people).",
+   "studies": 11,
+   "studies_basis": "Counted by hand: published placebo-controlled trials of ashwagandha on its own that tested strength. The pooled numbers come from Huang 2026 (its summary doesn't say how many of its 17 trials tested strength), Zhu 2026 (4 trials, 223 people) and Lee 2026 (3 lifting trials, 161 people).",
    "counted_trials": [
     {
      "pmid": "26609282",
@@ -1853,6 +1853,11 @@
      "pmid": "41599843",
      "who": "Coope 2026",
      "result": "none"
+    },
+    {
+     "pmid": "43239312",
+     "who": "Kari 2026 (grip)",
+     "result": "none"
     }
    ],
    "participants": null,
@@ -1860,10 +1865,10 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "3 of 10 trials clearly beat placebo. When a 2026 review pooled the 3 lifting trials, the gain vanished under a stricter test, and makers funded or supplied all three.",
+   "grade_reason": "Three 2026 reviews find a clear average gain, but the proof is weak. Only 3 of 11 trials clearly beat placebo, and a fourth 2026 review can't rule out chance.",
    "safety_label": null,
-   "effect_number": "Bench press: SMD 0.60 (95% CI 0.20 to 1.01), roughly 4 kg (1 to 6 kg). Lower body: SMD 0.52 (95% CI 0.19 to 0.86). Neither holds up under a stricter small-sample test.",
-   "real_life": "Maybe 9 lb (4 kg) more on your bench after 8 to 12 weeks of lifting. Or maybe nothing.",
+   "effect_number": "Strength overall: SMD 0.67 (95% CI 0.23 to 1.11) in the newest review and 0.58 (0.12 to 1.04) in another. A third review found 0.48 (-0.04 to 1.01), not clear. Bench press alone: 0.60 (0.20 to 1.01), roughly 4 kg (1 to 6 kg), which doesn't hold up under a stricter small-sample test.",
+   "real_life": "Maybe 9 lb (4 kg) more on your bench after 8 to 12 weeks of lifting, if the early trials hold up.",
    "groups": [
     {
      "group": "Men who already lift for fun",
@@ -1871,17 +1876,33 @@
     },
     {
      "group": "Trained athletes",
-     "finding": "No clear strength gain in pro female footballers over 28 days or team athletes over 42 days."
+     "finding": "No clear strength gain in pro female footballers over 28 days or team athletes over 42 days. No grip gain in male handball players over 8 weeks."
     },
     {
-     "group": "People who don't train",
-     "finding": "No clear gain."
+     "group": "Beginners who lift",
+     "finding": "The biggest gain of any trial: bench up 46 kg against 26 kg in 8 weeks. That looks too good to be true."
+    },
+    {
+     "group": "Stressed adults not on a lifting plan",
+     "finding": "No clear gain in grip strength in two trials (30 days and 12 weeks)."
     }
    ],
    "dose": "500 to 600 mg a day of extract, with lifting",
    "duration": "8 to 12 weeks",
-   "plain_english": "It might add a little strength if you lift, but the proof is shaky. The best-looking result came from beginners and seems too good to be true. If strength is your goal, creatine has far better evidence.",
+   "plain_english": "If you lift, it may add some strength, and the average gain looks decent. But the proof is shaky: most single trials found no clear gain, and the best-looking result came from beginners and seems too good to be true. If strength is your goal, creatine has far better evidence.",
    "sources": [
+    {
+     "pmid": "43241276",
+     "doi": "10.1080/15502783.2026.2756711",
+     "title": "Ashwagandha supplementation and exercise performance: a three-level meta-analysis.",
+     "first_author": "Huang Z",
+     "year": 2026,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Significant improvements were observed in aerobic endurance (g = 0.65, 95% CI [0.37, 0.92]) and strength (g = 0.67, 95% CI [0.23, 1.11])",
+     "funding_or_coi": null
+    },
     {
      "pmid": "42738987",
      "doi": "10.3390/nu18172815",
@@ -1905,6 +1926,18 @@
      "read": "full_text",
      "finding_quote": "bench press (S500: +12.8 ± 8.2 kg vs. PLA: +8.0 ± 6.0 kg, p = 0.048)",
      "funding_or_coi": "Sensoril extract from its maker, Natreon."
+    },
+    {
+     "pmid": "26609282",
+     "doi": "10.1186/s12970-015-0104-9",
+     "title": "Examining the effect of Withania somnifera supplementation on muscle strength and recovery: a randomized controlled trial.",
+     "first_author": "Wankhede S",
+     "year": 2015,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "significantly greater increases in muscle strength on the bench-press exercise (Placebo: 26.4 kg, 95% CI, 19.5, 33.3 vs. Ashwagandha: 46.0 kg, 95% CI 36.6, 55.5; p = 0.001)",
+     "funding_or_coi": "KSM-66 extract from its maker, Ixoreal Biomed."
     },
     {
      "pmid": "42199854",
@@ -1931,7 +1964,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The review's own verdict is that ashwagandha isn't proven to improve results from lifting. A 2023 trial claims big gains in its summary, but its tables show no clear difference (bench +11.0 kg against +8.9 kg).",
+   "counter_evidence": "One of the reviews that found a gain still says ashwagandha isn't proven to improve results from lifting, and makers funded or supplied all 3 of its trials. Another 2026 review's average could be chance. A 2023 trial claims big gains in its summary, but its tables show no clear difference (bench +11.0 kg against +8.9 kg).",
    "counter_sources": [
     {
      "pmid": "42738987",
@@ -1968,6 +2001,30 @@
      "read": "full_text",
      "finding_quote": "1RM Bench Press (kg) Male 10.7 (8.5) 8.8 (7.4) 0.440 Female 11.2 (6.1) 9.0 (5.2) 0.226 Total 11.0 (7.3) 8.9 (6.3) 0.176",
      "funding_or_coi": "KSM-66 extract from its maker, Ixoreal Biomed."
+    },
+    {
+     "pmid": "42356302",
+     "doi": "10.3390/nu18121915",
+     "title": "Effects of Withania somnifera (Ashwagandha) Supplementation on Exercise Performance: A Systematic Review and Three-Level Meta-Analysis.",
+     "first_author": "Li X",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Strength outcomes showed a positive point estimate but did not reach conventional statistical significance (g = 0.48, 95% CI [−0.04, 1.01], p = 0.068; moderate certainty).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43239312",
+     "doi": "10.3390/sports14120576",
+     "title": "Effects of Eight Weeks of Ashwagandha Supplementation on Short-Distance Sprint, Change-of-Direction, and Jump Performance in Competitive Male Handball Players.",
+     "first_author": "Kari AL",
+     "year": 2026,
+     "journal": "Sports (Basel, Switzerland)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no significant Group × Time interactions were observed for body mass, body mass index (BMI), blood pressure, handgrip strength, SJ, or CMJ",
+     "funding_or_coi": null
     }
    ]
   },
