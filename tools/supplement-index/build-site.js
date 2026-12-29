@@ -20,10 +20,10 @@ const short = (name) => name.replace(/\s*\(.*\)$/, "");
 // Changing a weight or the number three moves the others about, but creatine came first with all eight sets that were tried (Dec 2026).
 const GRADE = { A: 3, B: 2, C: 1 }, SIZE = { large: 3, moderate: 2, small: 1, mixed: 0.5 }, MARKER = /^(A blood (test|marker)|A stress hormone|Measured in stool)/;
 const strength = (rows) => rows.filter((r) => r.direction !== "worsens" && !MARKER.test(r.applies_to || "")).map((r) => (GRADE[r.grade] || 0) * (SIZE[r.effect] || 0)).sort((a, b) => b - a).slice(0, 3).reduce((a, b) => a + b, 0);
-const HIGH = 13.5;      // the top of the graph; the most any could get is 27
+const HIGH = 17;      // the top of the graph; the most any could get is 27
 // The graph shows some well-known supplements, the weak ones too, not all 62 (Tony, 2026-12-29): the four with names, and these.
 // In order of preference: the first 14 that sit clear of the names and of each other are drawn, so a new grade can't push a dot under a name.
-const AROUND = ["fish-oil", "zinc", "probiotics", "multivitamin", "protein-powder", "iron", "vitamin-d", "glutamine", "apple-cider-vinegar", "collagen", "calcium", "l-theanine", "lions-mane", "turkesterone", "magnesium", "melatonin", "beta-alanine", "vitamin-c", "vitamin-b12", "curcumin", "berberine", "citrulline", "electrolytes", "coq10", "pre-workout", "eaas", "greens-powder", "nac"];
+const AROUND = ["fish-oil", "zinc", "probiotics", "multivitamin", "protein-powder", "iron", "vitamin-d", "glutamine", "apple-cider-vinegar", "collagen", "calcium", "l-theanine", "lions-mane", "turkesterone", "magnesium", "melatonin", "beta-alanine", "vitamin-c", "vitamin-b12", "curcumin", "berberine", "citrulline", "electrolytes", "coq10", "pre-workout", "eaas", "greens-powder", "nac", "psyllium-husk", "beetroot", "taurine", "hmb", "tart-cherry", "rhodiola", "glucosamine"];
 // One entry per paper: the research names a paper once for every number taken from it.
 const src = (list, not) => {
   const seen = {}, out = [];
@@ -45,6 +45,7 @@ for (const slug of order) {
   if (!words) throw new Error(slug + ": no text in site-copy.json");
   if (!Number.isInteger(n)) throw new Error(slug + ": no study total in counts.json");
   const rows = d.rows.map((r) => ({ ...r, id: SAME[r.id] || r.id, claim: SHOWN[r.claim] || r.claim })).sort(byRank);
+  { const k = rows.findIndex((r) => r.id === "sleep-deprivation"), c = rows.findIndex((r) => r.id === "cognition"); if (k > c && c >= 0) rows.splice(c + 1, 0, rows.splice(k, 1)[0]); }      // told together (Tony, 2026-12-29)
   // "lead" in site-copy.json: of the outcomes that share the best grade, the one people take it for comes first.
   if (words.lead) { const top = rows.findIndex((r) => r.grade !== "F"), at = rows.findIndex((r) => r.id === words.lead); if (at < 0 || rows[at].type !== "benefit" || rows[at].grade !== rows[top].grade) throw new Error(slug + ": lead " + words.lead); rows.splice(top, 0, rows.splice(at, 1)[0]); }
   const good = rows.filter((r) => r.type === "benefit");
@@ -93,12 +94,17 @@ const X = { claims, safety: Object.keys(safety), list, plot: ["caffeine", "ashwa
   }
   if (X.around.length < 12) throw new Error("the graph has room for only " + X.around.length + " unnamed dots");
 }
+// The list and the research files carry a stamp of their own contents in their address. A phone that kept yesterday's copy then asks for today's:
+// an old list under a new page once cut the list from ten rows to five on the way back from Goals (Tony, 2026-12-29).
+const stamp = require("crypto").createHash("sha256").update(JSON.stringify([X, files])).digest("hex").slice(0, 10); X.v = stamp;
 const out = { "data/index.js": "// Built from tools/supplement-index/ by build-site.js: don't edit it here.\nwindow.SX_INDEX = " + JSON.stringify(X) + ";\n" };
 for (const s of order) out["data/" + s + ".json"] = JSON.stringify(files[s]) + "\n";
 const V = require(path.join(SITE, "sx-view.js"))(JSON.parse(JSON.stringify(X)));
 const page = fs.readFileSync(path.join(SITE, "index.html"), "utf8"), MARK = /(<!-- first screen:[^>]*-->)[\s\S]*?(<!-- \/first screen -->)/;
 if (!MARK.test(page)) throw new Error("index.html has lost its first-screen marks");
-out["index.html"] = page.replace(MARK, (_, a, b) => a + V.home({ page: "index", q: "", mode: "supplements", more: 0, topic: 0, plot: "creatine" }, true) + b);
+const LIST = /(<script src="\/supplement-research-index\/data\/index\.js)(?:\?v=\w+)?"/;
+if (!LIST.test(page)) throw new Error("index.html has lost its link to data/index.js");
+out["index.html"] = page.replace(LIST, (_, a) => a + "?v=" + stamp + '"').replace(MARK, (_, a, b) => a + V.home({ page: "index", q: "", mode: "supplements", more: 0, topic: 0, plot: "creatine" }, true) + b);
 
 const old = [];
 for (const [f, text] of Object.entries(out)) {

@@ -22,7 +22,7 @@
   function load(id) {
     if (!files[id]) {
       var f = files[id] = { d: null };
-      f.wait = fetch(DATA + id + ".json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) { f.d = d; return d; });
+      f.wait = fetch(DATA + id + ".json" + (V.X.v ? "?v=" + V.X.v : "")).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) { f.d = d; return d; });
       f.wait.catch(function () { delete files[id]; });     // try again next time
     }
     return files[id].wait;

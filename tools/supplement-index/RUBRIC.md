@@ -124,6 +124,13 @@ Blood Glucose, same rule on every supplement: when 4 or more trials pooled in pe
 normal blood sugar see little or nothing, set `applies_to` to "People with high blood sugar", grade that group's result and count that group's
 trials. The first two sentences must say people with normal blood sugar shouldn't expect a change, and that it doesn't replace medicine.
 
+## Tony's corrections to creatine (2026-12-29)
+Sent twice. A correction from Tony is applied, or Tony is told plainly that it wasn't and why. It is never answered with an explanation alone.
+- Body Fat: C, small decrease (was D). Tony was right on the studies: five reviews show a small drop in body fat percentage, and the row had been graded on fat mass alone. Body fat percentage counts for this claim.
+- Muscle Endurance: B, small increase (was C). The combined result is clear of zero and the trials vary, which is `moderate` consistency under the rules above.
+- Power Output: B, large increase (was small). The size is Tony's call, matched to Examine. Our own reviews put it nearer moderate (standardized 0.33 for jumps, 0.62 to 0.74 for bike power). Don't move it back in a later check.
+- Sleep Deprivation: a row of its own, at Tony's request, so the Cognition row doesn't hide the sleep-loss trials.
+
 ## Safety rows (`type: safety`)
 The studies number counts controlled trials that checked for the harm, never case reports, record studies or lab tests. If there are none it is 0, which the page shows as a
 dash. Say how many case reports there are in `grade_reason` and `studies_basis`.

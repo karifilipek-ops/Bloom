@@ -33,6 +33,6 @@ window.sxReady.then(function () {
   document.documentElement.dataset.ready = "true";
 });</script>`;
 const page = fs.readFileSync(path.join(SITE, "index.html"), "utf8").replace("</title>", "</title><meta name=\"robots\" content=\"noindex\">")
-  .replace(/(<!-- first screen:[^>]*-->)[\s\S]*?(<!-- \/first screen -->)/, "").replace('<script src="/supplement-research-index/data/index.js"></script>', "<script>window.SX_INDEX = " + JSON.stringify(X) + ";</script>")
+  .replace(/(<!-- first screen:[^>]*-->)[\s\S]*?(<!-- \/first screen -->)/, "").replace(/<script src="\/supplement-research-index\/data\/index\.js[^"]*"><\/script>/, () => "<script>window.SX_INDEX = " + JSON.stringify(X) + ";</script>")
   .replace(/<script src="\/supplement-research-index\/sx-view.js"/, (m) => open + "\n  " + m).replace("</body>", after + "\n</body>");
 fs.writeFileSync(path.join(HERE, "index.html"), page); console.log("demo: " + F.scenes.length + " screens");

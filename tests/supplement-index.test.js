@@ -44,6 +44,10 @@ check("no paper is listed twice for one outcome" + (twice.length ? ": " + twice.
 const view = require("../supplement-research-index/sx-view.js")(X), found = (q, re) => [...view.directory(q, "both").matchAll(re || /data-do="open:([a-z0-9-]+)"/g)].map((m) => m[1]), worries = (q) => found(q, /data-do="open:([a-z0-9-]+):safety"[^>]*>[\s\S]*?sx-dir-count">Safety</g);
 check("search: goals come before safety questions, and both spellings of pre-workout find the same", (() => { const h = view.directory("muscle", "both"); return h.indexOf("goal:muscle-strength") < h.indexOf(":safety") && found("pre workout").join() === found("preworkout").join() && found("preworkout")[0] === "pre-workout"; })());
 check("a supplement opens on what people take it for", Object.entries({ elderberry: "cold-duration", "tongkat-ali": "testosterone", melatonin: "jet-lag", collagen: "skin-aging", bcaas: "muscle-soreness", caffeine: "endurance", iron: "iron-levels", creatine: "muscle-strength" }).every(([id, claim]) => view.firstRow(JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "../supplement-research-index/data/" + id + ".json"), "utf8")), "").id === claim));
+{ // Tony's corrections to creatine, 2026-12-29: a later check of the research must not move them back
+  const rows = json("supplement-research-index/data/creatine.json").rows, says = (id) => { const r = rows.find((x) => x.id === id); return r && r.grade + " " + view.effect(r); };
+  for (const [id, want] of [["body-fat", "C Small decrease"], ["muscle-endurance", "B Small increase"], ["power-output", "B Large increase"], ["sprint-performance", "B Moderate improvement"], ["sleep-deprivation", "C Moderate improvement"]]) check("creatine " + id + ": " + want, says(id) === want);
+}
 { // the index's graph: 15 to 20 dots, spread out, each where its own numbers put it
   const ids = X.plot.concat(X.around), at = ids.map((id) => ({ id, ...view.homePoint(id) })), high = (id) => X.list.find((d) => d.id === id).h;
   check("graph: 15 to 20 supplements, none twice", ids.length >= 15 && ids.length <= 20 && new Set(ids).size === ids.length);

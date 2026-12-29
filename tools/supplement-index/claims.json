@@ -12,6 +12,7 @@
   "Body Fat": "Fat mass or body fat percentage.",
   "Body Weight": "Scale weight or BMI.",
   "Cognition": "Overall thinking ability, attention, processing speed.",
+  "Sleep Deprivation": "Thinking, reaction time and skill in people kept awake or short on sleep. Not sleep itself.",
   "Memory": "Memory tests only.",
   "Mood": "General mood in people without a diagnosis.",
   "Depression Symptoms": "Scores on depression scales.",
@@ -150,7 +151,8 @@
    "Muscle Cramps",
    "Muscle Endurance",
    "Recovery",
-   "Muscle Damage"
+   "Muscle Damage",
+   "Sleep Deprivation"
   ],
   "magnesium": [
    "Sleep Quality",

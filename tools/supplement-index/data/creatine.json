@@ -273,7 +273,7 @@
    "claim": "Power Output",
    "type": "benefit",
    "applies_to": null,
-   "effect": "small",
+   "effect": "large",
    "direction": "improves",
    "studies": 23,
    "studies_basis": "Kazeminasab 2025 meta-analysis: 23 studies measured vertical jump and 12 measured peak power on an all-out bike test (Wingate). The larger set is shown.",
@@ -282,10 +282,10 @@
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "Jumps and all-out bike power both improve. The jump gain is small, bike power gains more, and results vary a lot from study to study.",
+   "grade_reason": "All-out bike power goes up by about 48 to 71 watts, and jumps go up too. It isn't an A because results vary a lot from study to study.",
    "safety_label": null,
    "effect_number": "Vertical jump: +1.48 cm (95% CI 0.30 to 2.66), SMD 0.33. Peak power on an all-out bike test: +47.8 watts (15.6 to 80.1). In athletes in training: SMD 0.62 (0.20 to 1.03) for peak bike power.",
-   "real_life": "About half an inch (1.5 cm) on your jump, and a noticeable bump in all-out bike power.",
+   "real_life": "Roughly 50 to 70 more watts at your peak on an all-out bike sprint, and about half an inch (1.5 cm) on your jump.",
    "groups": [
     {
      "group": "Athletes in training",
@@ -310,7 +310,7 @@
    ],
    "dose": "From 3 to 5 g/day for weeks up to about 20 g/day for a few days. Gains were clearest above 8 g/day.",
    "duration": "Mostly under 8 weeks",
-   "plain_english": "Creatine helps with short, explosive efforts. Your jump goes up a little and your all-out bike power goes up more. The gains were clearest in studies using more than 8 g a day. Women haven't shown a clear gain yet, partly because few studies looked at them.",
+   "plain_english": "Creatine is built for short, explosive efforts. All-out bike power goes up by about 50 to 70 watts, and your jump goes up by about half an inch. The gains were clearest in studies using more than 8 g a day. Women haven't shown a clear gain yet, partly because few studies looked at them.",
    "sources": [
     {
      "pmid": "40944139",
@@ -358,6 +358,18 @@
      "type": "meta-analysis",
      "read": "full_text",
      "finding_quote": "creatine (0.62; 0.20-1.03; 62.5%; moderate)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42761190",
+     "doi": "10.3389/fnut.2026.1921827",
+     "title": "Effects of creatine supplementation on exercise performance, physiological outcomes, and body composition in females engaged in exercise or training: a systematic review and multilevel meta-analysis",
+     "first_author": "Lin",
+     "year": 2026,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The performance model yielded g = 0.30 (95% CI 0.06 to 0.54)",
      "funding_or_coi": null
     }
    ],
@@ -548,28 +560,32 @@
    "claim": "Body Fat",
    "type": "benefit",
    "applies_to": null,
-   "effect": "none",
-   "direction": "neutral",
-   "studies": 35,
-   "studies_basis": "Wang 2026 meta-analysis: 35 studies measured fat mass (904 people), all with lifting.",
-   "participants": 904,
-   "consistency": "moderate",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 41,
+   "studies_basis": "Wang 2026 meta-analysis: 41 studies measured body fat percentage (1,067 people) and 35 measured fat mass (904 people), all with lifting. A larger 2024 review covered 143 creatine studies, but it counts 89 comparisons for body fat percentage, not separate studies, so we don't use that number.",
+   "participants": 1067,
+   "consistency": "low",
    "quality": "some_concerns",
-   "grade": "D",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "35 studies and no clear change in fat mass.",
+   "grade_reason": "Five reviews find a small drop in body fat percentage. It stays at a C because the drop is small, and most reviews find no clear loss of actual fat in pounds.",
    "safety_label": null,
-   "effect_number": "Fat mass: g -0.10 (95% CI -0.23 to 0.03), meaning no clear change. Body fat percentage: g -0.14 (-0.26 to -0.02), a tiny drop.",
-   "real_life": "No fat loss you would notice. Your body fat percentage may dip a fraction because you gain lean mass.",
+   "effect_number": "Body fat percentage: -0.28 points (95% CI -0.47 to -0.09) in the 143-study review, -0.55 in adults 50 and over, and -0.88 to -1.19 in lifters under 50. Fat mass: g -0.10 (-0.23 to 0.03) across 35 studies, meaning no clear change.",
+   "real_life": "About a third of a point to one point off your body fat percentage. Going from 20% to 19.5% is typical, so don't expect to see it in the mirror.",
    "groups": [
     {
-     "group": "Adults under 50 who lift",
-     "finding": "A smaller 2024 review (12 studies) did find about 0.7 kg less fat than lifting alone."
+     "group": "Lifters under 50",
+     "finding": "Two reviews of 12 studies each found body fat percentage about 0.9 to 1.2 points lower than lifting alone. One of them also found about 0.7 kg less fat. The other found no clear fat loss."
+    },
+    {
+     "group": "Lifters 50 and over",
+     "finding": "19 studies: body fat percentage dropped about half a point more than with lifting alone."
     }
    ],
-   "dose": "3 to 5 g/day, with lifting",
+   "dose": "Often about 20 g/day for 5 to 7 days, then 2 to 10 g/day, with lifting. In the 143-study review, only doses above 5 g/day lowered body fat percentage.",
    "duration": "4 weeks or longer",
-   "plain_english": "Creatine doesn't burn fat, and it doesn't add any either. Your body fat percentage might drop a touch, mostly because lean mass goes up. If the scale rises, it isn't fat.",
+   "plain_english": "Creatine can lower your body fat percentage a little, most of all if you lift. Much of that is because you gain lean mass, so the fat you have becomes a smaller share of you. It isn't a fat burner. If the scale goes up, that isn't fat.",
    "sources": [
     {
      "pmid": "42765482",
@@ -580,24 +596,21 @@
      "journal": "J Int Soc Sports Nutr",
      "type": "meta-analysis",
      "read": "full_text",
-     "finding_quote": "Compared with resistance training alone, resistance training combined with creatine supplementation significantly enhanced muscle strength and lean body mass, without a significant effect on fat mass.",
+     "finding_quote": "a significant reduction in body-fat percentage (g = -0.14, p = 0.02). No significant difference emerged for fat mass (g = -0.10, p = 0.14)",
      "funding_or_coi": null
     },
     {
-     "pmid": "41433021",
-     "doi": "10.1080/15502783.2025.2586523",
-     "title": "Creatine supplementation and resistance training: a comparison between novice and experienced lifters - a systematic review and dose-response meta-analysis",
-     "first_author": "Ashtary-Larky",
-     "year": 2025,
+     "pmid": "39042054",
+     "doi": "10.1080/15502783.2024.2380058",
+     "title": "Creatine supplementation protocols with or without training interventions on body composition: a GRADE-assessed systematic review and dose-response meta-analysis",
+     "first_author": "Pashayee-Khamene",
+     "year": 2024,
      "journal": "J Int Soc Sports Nutr",
      "type": "meta-analysis",
-     "read": "full_text",
-     "finding_quote": "without significant effects on FM, BMI, and BFP",
-     "funding_or_coi": "The review counted funding of its 61 included trials: 37 (60.7%) had partial or complete industry sponsorship."
-    }
-   ],
-   "counter_evidence": "A 2024 review of 12 studies in adults under 50 found 0.73 kg (0.11 to 1.34) less fat mass with creatine plus lifting.",
-   "counter_sources": [
+     "read": "abstract",
+     "finding_quote": "while reducing body fat percentage (WMD: -0.28 %; 95% CI: -0.47 to -0.09; I^2^ = 0%)",
+     "funding_or_coi": null
+    },
     {
      "pmid": "39074168",
      "doi": "10.1519/JSC.0000000000004862",
@@ -609,6 +622,45 @@
      "read": "abstract",
      "finding_quote": "reduced body fat percentage by -0.88% (95% CI -1.66 to -0.11) and body fat mass by -0.73 kg (95% CI -1.34 to -0.11)",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "37892421",
+     "doi": "10.3390/nu15204343",
+     "title": "Resistance Exercise and Creatine Supplementation on Fat Mass in Adults < 50 Years of Age: A Systematic Review and Meta-Analysis",
+     "first_author": "Candow",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "experienced a very small, yet significant reduction in body fat percentage (-1.19%, p = 0.006); however, no difference was found in absolute fat mass",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33467377",
+     "doi": "10.3390/jfmk4030062",
+     "title": "Changes in Fat Mass Following Creatine Supplementation and Resistance Training in Adults ≥50 Years of Age: A Meta-Analysis",
+     "first_author": "Forbes",
+     "year": 2019,
+     "journal": "J Funct Morphol Kinesiol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "experienced a greater reduction in body fat percentage (0.55%, p = 0.04) compared to those on placebo during resistance training",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The newest review of lifting trials found no clear change in fat mass, though body fat percentage dropped slightly. A 2025 review of 61 trials found no clear change in either one.",
+   "counter_sources": [
+    {
+     "pmid": "41433021",
+     "doi": "10.1080/15502783.2025.2586523",
+     "title": "Creatine supplementation and resistance training: a comparison between novice and experienced lifters - a systematic review and dose-response meta-analysis",
+     "first_author": "Ashtary-Larky",
+     "year": 2025,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "without significant effects on FM, BMI, and BFP",
+     "funding_or_coi": "The review counted funding of its 61 included trials: 37 (60.7%) had partial or complete industry sponsorship."
     }
    ]
   },
@@ -925,7 +977,7 @@
    "groups": [
     {
      "group": "Sleep-deprived people",
-     "finding": "One big dose (0.2 to 0.35 g per kg of body weight, about 16 to 28 g for a 175 lb person) helped people think better during a night awake. Two small lab studies, 15 and 29 people."
+     "finding": "This is where creatine looks best. In a 15-person lab study, one big dose made people 16% to 29% faster on word, language, logic and number tests during a night awake. Sleep deprivation has its own row."
     },
     {
      "group": "Adults over 60",
@@ -938,7 +990,7 @@
    ],
    "dose": "0.75 to 20 g/day",
    "duration": "One dose to 1 year",
-   "plain_english": "The brain hype is ahead of the science. Results are mixed: 18 of 33 trials found nothing, and one of the largest (123 healthy adults) found little to nothing. The most interesting result is when you're badly short on sleep, but those studies are tiny and used big doses.",
+   "plain_english": "It depends on how rested you are. When people were kept awake all night, a big dose of creatine helped them think faster and more clearly (see the Sleep deprivation row). If you're healthy and well rested, results are mixed. Across all 33 trials, including people who were ill or short on sleep, 18 found nothing.",
    "sources": [
     {
      "pmid": "39070254",
@@ -1196,6 +1248,151 @@
     }
    ],
    "studies_min": true
+  },
+  {
+   "id": "sleep-deprivation",
+   "claim": "Sleep Deprivation",
+   "type": "benefit",
+   "applies_to": "How well you think on little sleep",
+   "effect": "moderate",
+   "direction": "improves",
+   "studies": 5,
+   "studies_min": true,
+   "studies_basis": "Counted by hand: 5 placebo-controlled trials of creatine by itself in people kept awake or short on sleep (McMorris 2006 and 2007, Cook 2011, Gordji-Nejad 2024 and 2026). All 5 found a benefit on at least one test. Left out: a 2026 trial that mixed creatine with another ingredient.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "All five trials found creatine helped on at least one test. It stays at a C because they were tiny, with 10 to 29 people in the ones that say, and the same test didn't improve every time.",
+   "safety_label": null,
+   "effect_number": "Gordji-Nejad 2024 (15 people, one 0.35 g/kg dose): faster on word memory (17.7%), language (29.1%), logic (16.0%) and number tests (24.0%), and 8% less fatigue. Gordji-Nejad 2026 (29 people, one 0.2 g/kg dose): 6.1% better on logic, 6.2% on number tests, 12.3% faster on language.",
+   "real_life": "During a night awake, one big dose made people 16% to 29% faster on some thinking tests than a dummy powder did.",
+   "groups": [
+    {
+     "group": "How tired people felt",
+     "finding": "8% less fatigue in the 2024 study. In the 2026 study, with a smaller dose, people didn't feel clearly less tired."
+    },
+    {
+     "group": "Mood",
+     "finding": "One trial found mood held up better on creatine after 24 hours awake. A similar one the next year found no difference."
+    },
+    {
+     "group": "Athletes",
+     "finding": "Ten elite rugby players slept 3 to 5 hours. Their passing got worse on placebo but not on creatine."
+    },
+    {
+     "group": "Women",
+     "finding": "In the 2026 study, women improved more than men did."
+    }
+   ],
+   "dose": "One dose of 0.05 to 0.35 g per kg of body weight (about 4 to 28 g for a 175 lb person), or 20 g/day for the week before",
+   "duration": "One dose, or 7 days",
+   "plain_english": "Pull an all-nighter and creatine may help your brain hold up. In small lab studies, people who took it were faster and more accurate on thinking tests than people on a dummy powder. Most of the doses were far bigger than the usual 5 g. It doesn't replace sleep.",
+   "sources": [
+    {
+     "pmid": "38418482",
+     "doi": "10.1038/s41598-024-54249-9",
+     "title": "Single dose creatine improves cognitive performance and induces changes in cerebral high energy phosphates during sleep deprivation",
+     "first_author": "Gordji-Nejad",
+     "year": 2024,
+     "journal": "Sci Rep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "a high single dose of creatine can partially reverse metabolic alterations and fatigue-related cognitive deterioration",
+     "funding_or_coi": "The creatine used was made by AlzChem (methods section). Funding statement not seen."
+    },
+    {
+     "pmid": "42075005",
+     "doi": "10.3390/nu18081192",
+     "title": "Single-Dose Creatine Reduces Sleep Deprivation-Induced Deterioration in Cognitive Performance",
+     "first_author": "Gordji-Nejad",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "a dose of 0.2 g/kg creatine is associated with a reduced deterioration in cognitive performance during sleep deprivation",
+     "funding_or_coi": "The creatine used was AlzChem's Creavitalis (Scite methods excerpt). Funding statement not seen."
+    },
+    {
+     "pmid": "16416332",
+     "doi": "10.1007/s00213-005-0269-z",
+     "title": "Effect of creatine supplementation and sleep deprivation, with mild exercise, on cognitive and psychomotor performance, mood state, and plasma concentrations of catecholamines and cortisol",
+     "first_author": "McMorris",
+     "year": 2006,
+     "journal": "Psychopharmacology (Berl)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "creatine supplementation had a positive effect on mood state and tasks that place a heavy stress on the prefrontal cortex",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17046034",
+     "doi": "10.1016/j.physbeh.2006.08.024",
+     "title": "Creatine supplementation, sleep deprivation, cortisol, melatonin and behavior",
+     "first_author": "McMorris",
+     "year": 2007,
+     "journal": "Physiol Behav",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the creatine group performed significantly (p < 0.05) better than the placebo group on the central executive task but only at 36 h",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21324203",
+     "doi": "10.1186/1550-2783-8-2",
+     "title": "Skill execution and sleep deprivation: effects of acute caffeine or creatine supplementation - a randomized placebo-controlled trial",
+     "first_author": "Cook",
+     "year": 2011,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "this was ameliorated by a single dose of either caffeine or creatine",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2026 review of the studies up to May 2025 called the early results positive but said there are too few of them. In one trial, only one of several tests improved, and only after 36 hours awake. In the 2026 trial, many gains were no longer clear after stricter checks.",
+   "counter_sources": [
+    {
+     "pmid": "42261581",
+     "doi": "10.1177/27683605261456529",
+     "title": "Creatine Supplementation and Acute Sleep Deprivation: A Systematic Review of Cognitive, Psychomotor, and Mood Outcomes",
+     "first_author": "Williams",
+     "year": 2026,
+     "journal": "J Integr Complement Med",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Despite favorable early results, research is sparse, and future high-quality trials are needed",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "16416332",
+     "who": "McMorris 2006",
+     "result": "benefit"
+    },
+    {
+     "pmid": "17046034",
+     "who": "McMorris 2007",
+     "result": "split"
+    },
+    {
+     "pmid": "21324203",
+     "who": "Cook 2011",
+     "result": "benefit"
+    },
+    {
+     "pmid": "38418482",
+     "who": "Gordji-Nejad 2024",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42075005",
+     "who": "Gordji-Nejad 2026",
+     "result": "benefit"
+    }
+   ]
   },
   {
    "id": "kidney-function",
@@ -2144,14 +2341,14 @@
    "studies": 40,
    "studies_basis": "Counted by hand: 40 placebo-controlled trials of creatine by itself that measured reps to failure, repeated hard sets or how long a muscle could hold, in healthy people. 9 beat placebo, 6 were split and 25 did not clearly beat it. In 8 of those 25, reps or hold time rose in the creatine group but the summary gives no direct win over placebo. It's a floor. Left out: single doses taken just before the test, patients, mixes with other active ingredients, and two trials whose result against placebo we could not see (Sousa-Silva 2023, Chun 2026).",
    "participants": null,
-   "consistency": "low",
+   "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "C",
+   "grade": "B",
    "grade_override": null,
-   "grade_reason": "Combined, the trials show a small gain in upper-body reps but no clear gain in legs. One at a time, 25 of 40 small trials did not clearly beat placebo.",
+   "grade_reason": "Combined, the trials show a small, real gain in how many reps you can do, clearest for the upper body. It isn't an A because the gain is small and many of the 40 trials were too small to show it on their own.",
    "safety_label": null,
    "effect_number": "Upper body: SMD 0.43 (95% CI 0.09 to 0.77) in a 2026 review. Legs: no clear change (p > 0.05). An older review of 100 studies, covering strength and all other tests together: 0.42 for upper-body exercise, 0.21 for legs.",
-   "real_life": "In trials that reported it, from about 1 extra rep on a set to about 5 across a whole test.",
+   "real_life": "In trials that reported it, from about 1 extra rep on a set to about 5 across a whole test. One trial of men around 70 found about 15 more on the leg press.",
    "groups": [
     {
      "group": "Upper body",
@@ -2168,7 +2365,7 @@
    ],
    "dose": "About 20 g/day for 5 to 7 days, or 2 to 8 g/day for weeks",
    "duration": "Mostly 3 days to 12 weeks",
-   "plain_english": "Creatine may get you an extra rep or two on hard sets, mainly on upper-body lifts like the bench press. For legs it isn't clear, and many small trials found no difference. No trial found it worse. This is about hard sets, not long runs or rides.",
+   "plain_english": "Creatine can get you an extra rep or two on hard sets, mainly on upper-body lifts like the bench press. It's less clear for legs. No trial found it worse. This is about hard sets, not long runs or rides.",
    "sources": [
     {
      "pmid": "42384726",

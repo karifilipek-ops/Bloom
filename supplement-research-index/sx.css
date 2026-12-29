@@ -575,6 +575,7 @@ html body.clean.sx .seg.sx-kinds button { flex:1 1 0;min-height:52px;font:400 23
   .sx.sx .sx-mxtop { margin-inline:-8px;padding-inline:8px }
   .sx.sx .sx-compare-panel .sx-mxrow { grid-template-columns:minmax(0,1fr) repeat(4,53px) }
   .sx.sx .sx-compare-panel .sx-mxname { font-size:1.25rem }
+  .sx.sx .sx-compare-panel .sx-mhead, .sx.sx .sx-matrix-head > span { font-size:.92rem }
 }
 @container (max-width:345px) {
   .sx.sx .sx-compare-panel .sx-mxrow { grid-template-columns:minmax(0,1fr) repeat(4,48px) }

@@ -58,7 +58,7 @@ const label = r => toSentence(r.claim)
 const worse = r => r.direction === 'worsens' && ['small', 'moderate', 'large'].includes(r.effect)
 // What the size is the size of: did it go up, go down, or get better? "Moderate" alone left people asking "moderate what?" (Tony, Dec 2026).
 const UP = 'Muscle Strength|Muscle Mass|Power Output|Muscle Endurance|Bone Density|Testosterone|Vitamin D Levels|Vitamin B12 Levels|Iron Levels|HDL Cholesterol|Metabolic Rate|Blood Flow|Milk Supply|Sleep Duration|Hair Growth|Nail Strength|Skin Hydration|Libido|Birth Weight|Alertness|Gut Bacteria|Fertility'.split('|')
-const BETTER = 'Sprint Performance|Endurance|Cardio Endurance|Cognition|Memory|Insulin Sensitivity|Sleep Quality|Quality of Life|Mood|Falling Asleep|Reaction Time|Recovery|Erectile Function|Gut Barrier|Hydration|Sperm Quality|Tendon Health'.split('|')
+const BETTER = 'Sprint Performance|Endurance|Cardio Endurance|Cognition|Memory|Insulin Sensitivity|Sleep Quality|Quality of Life|Mood|Falling Asleep|Reaction Time|Recovery|Erectile Function|Gut Barrier|Hydration|Sperm Quality|Tendon Health|Sleep Deprivation'.split('|')
 const change = r => { const w = r.direction === 'worsens'; return BETTER.includes(r.claim) ? (w ? 'decline' : 'improvement') : UP.includes(r.claim) !== w ? 'increase' : 'decrease' }
 const SIZES = { trivial: 'Tiny', small: 'Small', moderate: 'Moderate', large: 'Large', mixed: 'Studies disagree', none: 'No effect', too_little_research: 'Too few studies' }
 const sized = r => ['trivial', 'small', 'moderate', 'large'].includes(r.effect)
@@ -79,13 +79,13 @@ const PLOTTED = EFFECTS.slice(0, 5)
 const plotted = r => PLOTTED.includes(r.effect) && !worse(r)                 // a result that gets worse has no place on a scale of help
 const BATCH = 10
 const goalAliases = {
- 'blood-flow': 'pump circulation nitric oxide', 'muscle-mass': 'growth build muscle size lean mass hypertrophy muscle gain', 'muscle-strength': 'stronger strong weight lifting gym bench squat', 'body-fat': 'fat loss lose fat weight loss cutting burn burner burning belly', 'sleep-quality': 'insomnia better sleep sleeping aid', 'blood-glucose': 'blood sugar diabetes', 'muscle-soreness': 'recovery doms sore', 'cognition': 'focus brain health thinking fog concentration', 'blood-pressure': 'hypertension heart health', 'memory': 'brain', 'endurance': 'running cardio stamina', 'triglycerides': 'lipids blood fats', 'hair-growth': 'balding loss thinning',
+ 'blood-flow': 'pump circulation nitric oxide', 'muscle-mass': 'growth build muscle size lean mass hypertrophy muscle gain', 'muscle-strength': 'stronger strong weight lifting gym bench squat', 'body-fat': 'fat loss lose fat weight loss cutting burn burner burning belly', 'sleep-quality': 'insomnia better sleep sleeping aid', 'blood-glucose': 'blood sugar diabetes', 'muscle-soreness': 'recovery doms sore', 'cognition': 'focus brain health thinking fog concentration', 'sleep-deprivation': 'mental fatigue tired tiredness all nighter no sleep lack of sleep short on sleep', 'blood-pressure': 'hypertension heart health', 'memory': 'brain', 'endurance': 'running cardio stamina', 'triglycerides': 'lipids blood fats', 'hair-growth': 'balding loss thinning',
  'body-weight': 'weight loss lose weight', 'falling-asleep': 'insomnia sleep', 'sleep-duration': 'insomnia', 'ldl-cholesterol': 'bad cholesterol heart health', 'heart-disease': 'heart health', 'testosterone': 'hormones booster boost', 'erectile-function': 'erections ed', 'libido': 'sex drive', 'stress': 'cortisol calm relief stressed', 'alertness': 'energy focus', 'fatigue': 'energy tired tiredness', 'ibs-symptoms': 'gut health stomach digestion digestive', 'bloating': 'gut health stomach gas bloated digestion digestive', 'constipation': 'gut health digestion digestive', 'diarrhea': 'gut health digestion digestive', 'depression': 'mood', 'cold-duration': 'flu immune immunity system', 'respiratory-infections': 'colds flu immune immunity system sick', 'joint-pain': 'knee joints sore arthritis', 'power-output': 'explosive jump', 'sprint-performance': 'speed', 'period-pain': 'cramps', 'skin-aging': 'wrinkles', 'bone-density': 'osteoporosis bones'
 }
 const FILLER = 'the for to of on in with my me is are does do what which that how can best good top help helps get getting more take taking supplement supplements safe women men'.split(' ')
 const popular = ['muscle-strength', 'muscle-mass', 'sleep-quality', 'muscle-soreness', 'blood-pressure']
 const topics = [
- ['Training', ['muscle-strength', 'muscle-mass', 'muscle-soreness', 'body-fat'], ['Strength', 'Mass', 'Soreness', 'Fat loss']],
+ ['Training', ['muscle-strength', 'muscle-mass', 'muscle-soreness', 'body-fat'], ['Strength', 'Mass', 'Soreness', 'Fat']],
  ['Health', ['blood-pressure', 'blood-glucose', 'ldl-cholesterol', 'body-weight'], ['BP', 'Glucose', 'LDL', 'Weight']],
  ['Mind', ['sleep-quality', 'memory', 'cognition', 'anxiety'], ['Sleep', 'Memory', 'Thinking', 'Anxiety']]
 ]
@@ -131,11 +131,11 @@ return function (X) {
  function homeGraph(sel) {
   const point = key => {
    // Every name stands the same way: centred over its own dot, just clear of it.
-   const on = sel === key, t = stats(key), name = dict[key].name, p = homePoint(key), w = homeName(key), tx = -w / 2, ty = -(p.r + (on ? 6 : 0) + 14)
+   const on = sel === key, t = stats(key), name = dict[key].name, p = homePoint(key), w = homeName(key), tx = -w / 2, tall = on ? 12 : 9, ty = -(p.r + (on ? 8 : 2) + tall)
    const say = esc(`${name}${X.demo && X.demo[key] ? ', sample only' : ''}, ${least(t.trials, t.floor)} studies, ${t.backed} of ${t.total} supported outcomes`)
    return `<g class="sx-sample${on ? ' sx-chosen' : ''}" transform="translate(${num(p.x)},${num(p.y)})" tabindex="0" role="button" data-do="${on ? 'open' : 'pin'}:${key}" aria-label="${on ? 'Open' : 'Highlight'} ${say}">
 <circle r="18" fill="transparent"/>${on ? halo(p.r) : `<circle class="sx-other-dot" r="${num(p.r)}"/>`}
-<g class="sx-tag" transform="translate(${num(tx)} ${num(ty)})"><rect x="-2" y="-15" width="${num(w + 4)}" height="30" fill="transparent"/><rect class="sx-plot-name" y="-12" rx="5" width="${num(w)}" height="24"/><text class="sx-dot-label" y="5.6" x="${num(w / 2)}" text-anchor="middle">${esc(name)}</text></g></g>`
+<g class="sx-tag" transform="translate(${num(tx)} ${num(ty)})"><rect x="-2" y="-15" width="${num(w + 4)}" height="30" fill="transparent"/><rect class="sx-plot-name" y="-${tall}" rx="5" width="${num(w)}" height="${tall * 2}"/><text class="sx-dot-label" y="5.6" x="${num(w / 2)}" text-anchor="middle">${esc(name)}</text></g></g>`
   }
   const backdrop = X.context
    ? X.context.map(([x, y, r, a]) => [scaleX(x), scaleY(y / 6), r, a])
@@ -172,7 +172,7 @@ ${homeGraph(sel)}
   if (both || kind === 'supplements') {
    let list = X.list
    if (asked) {
-    const w = words(q).join(''), rank = d => { const n = normalize(d.name); return n.startsWith(w) ? 0 : n.includes(w) || d.names.some(t => t.startsWith(w)) ? 1 : 2 }
+    const w = words(q).join(''), rank = d => { const n = normalize(d.name); return n.startsWith(w) ? 0 : n.includes(w) || d.names.some(t => t.startsWith(w)) ? 1 : words(q).some(x => x.length > 2 && n.startsWith(x)) ? 2 : 3 }
     // A goal's own words ("sleep") lead to the goal, not to whichever supplement has a product named after it.
     const goalToo = goals.some(k => hit(goalFind[k], q))
     list = X.list.filter(d => hit(goalToo ? d.names : d.all, q))
@@ -219,9 +219,10 @@ ${homeGraph(sel)}
   let name = ''
   if (on) {
    // over its dot, like the names on the index's graph; under it when there is no room above, or another dot stands there
-   const w = label(r).length * 7.2 + 15, tx = Math.max(80, Math.min(344 - w, c.x - w / 2)), up = c.y - 27, down = c.y + 27
-   const covers = y => pts.some(v => { const p = dotPoint(d, v); return v !== r && p.x > tx - 5 && p.x < tx + w + 5 && Math.abs(p.y - y) < 17 })
-   const ty = up > 6 && (!covers(up) || covers(down) || down > 142) ? up : down
+   const w = label(r).length * 7.2 + 15, up = c.y - 27, down = c.y + 27, at = k => Math.max(80, Math.min(344 - w, c.x - w * k))
+   // centred if it can be, slid along its dot or set beside it if that would hide another one, and hiding as few as possible if there is no clear place
+   const hides = (tx, y) => pts.filter(v => { const p = dotPoint(d, v); return v !== r && p.x > tx - 5 && p.x < tx + w + 5 && Math.abs(p.y - y) < 17 }).length
+   const [tx, ty] = [.5, .3, .7, .1, .9].flatMap(k => [[at(k), up], [at(k), down]]).filter(p => p[1] === up ? up > 6 : down <= 142).concat([[c.x + 14, c.y], [c.x - w - 14, c.y]].filter(p => p[0] >= 80 && p[0] + w <= 344)).map(p => [hides(...p), p]).reduce((a, b) => b[0] < a[0] ? b : a)[1]
    name = `<g class="sx-sample sx-chosen sx-focus-name sx-tag" data-do="read:${r.id}" transform="translate(${num(tx)},${num(ty)})" role="button" aria-label="Read about ${esc(label(r))}" tabindex="0"><rect class="sx-plot-name" y="-11.5" rx="5" width="${num(w)}" height="23"/><text class="sx-dot-label" x="${num(w / 2)}" y="5.5" text-anchor="middle">${esc(label(r))}</text></g>`
   }
   return `<svg class="sx-scatter" role="group" viewBox="0 0 346 201" aria-label="${esc(d.name)} outcomes by effect size and number of studies"><g class="sx-gridlines" aria-hidden="true">${['None', 'Tiny', 'Small', 'Moderate', 'Large'].map((n, i) => `<path d="M82 ${154 - i * 34}H327"/><text x="70" y="${159 - i * 34}" text-anchor="end">${n}</text>`).join('')}${[0, 1, 2, 3, 4].map(i => `<path class="sx-minor" d="M${82 + i * 245 / 4} 18V154"/><text x="${82 + i * 245 / 4}" y="175" text-anchor="middle">${max * i / 4}</text>`).join('')}<path d="M82 18V154H327" class="sx-axis-line"/></g>
