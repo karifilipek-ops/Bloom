@@ -1,23 +1,19 @@
-# Before anything goes public
-- Re-run Scite `verify_papers` on every file whose `unsure` says "Scite check pending" (limit was hit 2026-12-23; first: beetroot).
-- Clear every `unsure` line. Final retraction check across all 62. Final `compare.py` read, claim by claim.
-- Protein Powder: read Consumer Reports' 2025 lead test at the source (site is blocked from here) before deciding whether to mention it.
-- Recounts against the "must beat the comparison group" rule (see RECOUNT.md): all 13 done 2026-12-23.
-- Retractions: every PMID on the 62 pages was compared on 2026-12-23 with PubMed lists of 381 retracted and 158 expression-of-concern papers (supplement searches, not every retraction). Only match: Besselink 2008 (probiotics, concern), already noted. DOI-only sources weren't covered, so the Scite pass is still needed.
-- HMB Recovery: open Correia 2018 in full. A direct win over placebo could return the row to C.
-- HMB Muscle Strength: Arazi 2015, Asadi 2017, Hajsalimi 2019 and Ansari 2022 report gains but sit outside the pooled number. Look for a newer review that includes them.
-- Tongkat Ali: the NIH LiverTox page (PMID 39527684) wouldn't open. Open it and check it against the Liver Injury row.
-- Alpha-GPC: Cruse 2018 (thesis, encompass.eku.edu/etd/518) was read from its abstract only. Open the full text and check mood, reaction errors and push-up force. Also look for published results of the Korean dementia-prevention trials reported in the press in 2026.
-- Rhodiola: Jia and Zhao marathon papers weren't found (known only from Wang 2025's table); Whig 2022 (mania case) seen by title only. Duncan 2015 and Zheng 2023 read as abstracts.
-- Glycine: File 1999 read as an abstract; open the full paper for the placebo, dose and number of people. Cognition's C depends on it.
-- Fish oil Inflammation: Kavyani 2022 read as an abstract only (paywalled). Find out who it covered and whether the products were prescription.
-- Tart cherry: the low and high ends of the juice carbs and calories (25 to 37 g, 100 to 160) come from store labels and USDA figures seen only in search results. Open a label or the USDA entry and confirm.
-- Greens powder: search results mention US Salmonella outbreaks tied to greens and moringa powders (2025 and 2026). The CDC and FDA pages would not open here, so nothing about them is on the page. Open them and decide whether the page needs a line.
-- Pre-Workout: open Bobos 2020 in full (a clear interval would return Power Output to C) and fix the Prins 2018 link. Look for the Winkels 2026 results.
-- Boron: open Naghii 1997 and Nielsen 1999 in full, the Pietrzkowski 2018 correction, and the NIH upper limit page.
-- Colostrum: check the WADA and USADA pages. 5-HTP: Health Canada monograph. Vitamin B-Complex: the Australian B6 notice (25 Nov 2025) and the US task force folic acid page. NAC: the FDA policy page. Also read Venter 2026 (5-HTP) in full.
-- CoQ10: the Chinese IVF trials are known mostly through reviews. Open them, and Kuai 2026.
-- Beetroot Blood Flow: 5 trials count as "none" because their abstracts give no direct placebo comparison (Lee 2015, Nogueira Soares 2021, Morishima 2022, Alvares 2025, Darvish 2024). Full papers could change that.
-- Magnesium Muscle Soreness: open Reno 2022 in full for a direct comparison with placebo.
-- Vitamin D Muscle Strength: Latham 2003, Levis 2017 and Jhaveri 2023 results are unconfirmed.
-- Creatine Memory: read the Prokopidis reply (10.1093/nutrit/nuac111) for the corrected average.
+# Still open (nothing here blocks the page; each page is honest without it)
+The research checks finished on 2026-12-29: 62 supplements, each read by a checker and a separate second reader (`CHECK.md`, records in `checks/`). All 7,273 citations were compared with the whole
+Retraction Watch database that day. No grade rests on a retracted paper.
+
+## Look again on a date
+- NAC: the FDA's proposed rule takes comments until 2027-01-19. A final rule would change the "FDA banned it" myth and the safety text.
+- WADA: the 2027 list starts 2027-01-01. wada-ama.org shows automated visitors a browser check, so nobody has read it. Someone should look for HMB, turkesterone, yohimbine, colostrum and tribulus on it in a normal browser.
+
+## Sites that turn automated visitors away (open by hand if a grade is questioned)
+- Vitamin K2 Muscle Cramps: the corrected Tan 2024 (JAMA Internal Medicine). If the corrected numbers still show a clear drop, it can go back to a C.
+- Protein Powder: Consumer Reports' October 2025 lead test. Not mentioned on the page.
+- Glutamine Muscle Damage: Nomura 2014 and Sasaki 2013 in full. Both would have to beat placebo directly for a C.
+- Alpha-GPC Mood: a C that rests on one thesis (Cruse 2018) read from its summary.
+- Tart Cherry Uric Acid: Zhang 2026's own trial table. Calcium Preterm Birth: the Cochrane 2024 forest plot. Neither would lift the D.
+- Tongkat Ali: the NIH LiverTox page (PMID 39527684) against the Liver Injury row.
+
+## Papers read only as a summary that could move one close grade
+Pre-Workout Power Output (Bobos 2020), Glycine Cognition (File 1999), Fish Oil Inflammation (Kavyani 2022), Magnesium Muscle Soreness (Reno 2022), Beetroot Blood Flow (5 trials counted as none),
+HMB Muscle Strength (four trials outside the pooled number). Everything else is in each supplement's `unsure` list and check record.
