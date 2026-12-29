@@ -197,6 +197,25 @@
   // so a tester sees one entry per tool. 
   if (window.BM_ACCOUNTS_ON) Array.prototype.forEach.call(document.querySelectorAll("[data-guests]"), function (el) { el.hidden = true; });
 
+  // The "sign in" button, top right, from the first frame. auth.js draws it, but auth.js arrives after the page has: the
+  // button used to vanish and pop back in on every page change. Drawn here only when it's certain (the live site, accounts
+  // on, nobody signed in on this browser); auth.js takes this same element over (renderAccount) and fills its menu, and
+  // opens it then if it was tapped first. Its look before auth.css is in day.css, so only pages with the sky.
+  if (window.BM_ACCOUNTS_ON && window.BM_PUBLIC_HOST && !HABITS_PAGE && !/^\/(lab|tools)\//.test(location.pathname) &&
+      document.body && document.getElementById("sky") && !sessionHint() && !document.querySelector(".bm-acct")) {
+    var pill = document.createElement("div");
+    pill.className = "bm-acct ph-no-capture"; pill.setAttribute("data-early", "");
+    var pTpl = document.createElement("template");           // a <template>, as for the header below
+    pTpl.innerHTML = '<button type="button" class="bm-acct-btn" aria-expanded="false" aria-controls="bm-acct-menu">sign in</button><div class="bm-acct-menu" id="bm-acct-menu" hidden></div>';
+    pill.appendChild(pTpl.content);
+    pill.firstChild.onclick = function () { pill.setAttribute("data-tapped", ""); };
+    document.body.appendChild(pill);
+    var dropPill = function () { if (pill.hasAttribute("data-early") && pill.parentNode) pill.parentNode.removeChild(pill); };
+    // no sign-in after all (accounts off, or auth.js didn't load): never a button that does nothing
+    document.addEventListener("bm:auth-ready", function () { if (!(window.BMAuth && window.BMAuth.enabled)) dropPill(); }, { once: true });
+    document.addEventListener("error", function (e) { if (e.target && e.target.tagName === "SCRIPT" && /\/auth\.js$/.test(e.target.src)) dropPill(); }, true);
+  }
+
   var here = location.pathname.replace(/index\.html$/, "");
   if (here.slice(-1) !== "/") here += "/";
 

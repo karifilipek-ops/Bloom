@@ -967,9 +967,14 @@
   function renderAccount() {
     if (!authKnown) return;
     if (!acct) {
-      acct = el("div", "bm-acct ph-no-capture");
-      acct.innerHTML = '<button type="button" class="bm-acct-btn" aria-expanded="false" aria-controls="bm-acct-menu"></button><div class="bm-acct-menu" id="bm-acct-menu" hidden></div>';
-      document.body.appendChild(acct);
+      acct = document.querySelector(".bm-acct[data-early]");   // layout.js drew it with the page
+      var tapped = !!acct && acct.hasAttribute("data-tapped");
+      if (acct) { acct.removeAttribute("data-early"); acct.removeAttribute("data-tapped"); acct.firstChild.onclick = null; }
+      else {
+        acct = el("div", "bm-acct ph-no-capture");
+        acct.innerHTML = '<button type="button" class="bm-acct-btn" aria-expanded="false" aria-controls="bm-acct-menu"></button><div class="bm-acct-menu" id="bm-acct-menu" hidden></div>';
+        document.body.appendChild(acct);
+      }
       var btn = acct.querySelector(".bm-acct-btn"), menu = acct.querySelector(".bm-acct-menu");
       acct.open = function (on) { menu.hidden = !on; btn.setAttribute("aria-expanded", on ? "true" : "false"); };
       btn.addEventListener("click", function (e) {
@@ -1012,6 +1017,7 @@
       menu.innerHTML = "";
       acctSignIn = mountSignIn(menu, { context: "menu", note: HABITS ? "Sign in to use Habits." : "Sign in to see and save results to your profile." });
     }
+    if (tapped && !user) acct.open(true);                // tapped before this file was here
   }
 
   // ---------- toast ----------

@@ -123,6 +123,7 @@ how many people you beat on a bell curve, then try a What If. Built from Tony's 
 | `tests/steppers.browser.js` | The "- value +" buttons on every calculator: a tap is one step, holding keeps going, and scrolling with a thumb on one changes nothing |
 | `tests/answers.browser.js` | Every calculator: switching units converts what's typed, a changed answer clears the old result, Back brings answers and result back (`calc.js` keeps them in the tab; not on Fiber, and 1-Rep Max keeps its own), nothing is wider than a phone. Plus the 1-Rep Max page's strength levels against their own table, its errors and its Back button, no TDEE target below BMR, and a TDEE that adds up (BMR + steps + workouts, with digesting food as 10% of the total). Add a new calculator to its list |
 | `tests/fiber-save.browser.js` | Fiber's Save to profile: each mode from a signed-out result through a simulated sign-in, with the answers, the saved record and Profile's Saved results checked |
+| `tests/account-button.browser.js` | The "sign in" button on the live site: there from the first frame and through a page change, the same before and after `auth.js` takes it over, and an early tap still opens it |
 | `tests/where-do-you-rank.browser.js` | The whole visit in a browser, with a fake Supabase: `node tests/where-do-you-rank.browser.js` |
 
 Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitemap.xml`, `tools/spacing-check.js`,
