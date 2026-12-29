@@ -393,23 +393,6 @@ hr.rule { border-top-color: var(--panel-edge); }
 
 /* ---------- Home page ---------- */
 main.home { width: 100%; max-width: 480px; margin: 0 auto; padding: max(30px, env(safe-area-inset-top)) 24px 44px; --gap: 34px; }
-/* The Stat Screen hero: one figure and five example stats in a night box, the site's dark card (the rank card's fill, 18px
-   corners like the panel under it, the lavender lip). sky.js paints the night sky inside it, index.html draws the figure
-   on a canvas; the .hero-stage picture is the fallback, in the same place. */
-.hero-box {
-  position: relative; box-sizing: border-box; margin-top: var(--gap); aspect-ratio: 400 / 272; border-radius: 18px;
-  background: linear-gradient(75deg, #26243f, #1d1b30 72%); box-shadow: 0 5px 0 var(--accent-lip);
-}
-.hero-box > .sky-pane { mix-blend-mode: lighten; opacity: .5; }
-.hero-box .hero-stage { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; }
-.hero-box .hero-stage text { font-family: var(--vt-native); letter-spacing: 1px; }
-.hero-box .hero-stage .hs-l { fill: #bab4dc; font-size: 20px; }
-.hero-box .hero-stage .hs-v { fill: #fcfbff; font-size: 38px; letter-spacing: 0; }
-.hero-box .hero-stage .hs-u { fill: #bab4dc; font-size: 20px; }
-.hero-box .hero-stage .hl { fill: none; stroke: #77719f; stroke-width: 1.25; stroke-linecap: round; stroke-dasharray: none; opacity: 1; }
-.hero-box .hero-stage .hd { fill: #83e5f6; }
-.hero-box .hero-stage .hm-fig { fill: #2b2947; stroke: #a49ed0; stroke-width: 5px; stroke-linejoin: round; opacity: 1; }
-
 /* Typing (home tagline, calculator subtitles): a terminal-style block cursor sitting on the next letter.
    The cursor is that letter's own cell (letter hidden, cell filled), so it always lines up exactly and the
    line never reflows; at the very end it becomes a zero-width block after the last letter. */
@@ -523,7 +506,6 @@ html.nav-in {
   html.nav-in main.wrap > *,
   html.nav-in .hero.sm > *,
   html.nav-in main.home > .brand > p,
-  html.nav-in main.home > .hero-box,
   html.nav-in main.home > .panel,
   html.from-home .site-header .nav {
     animation: bm-step-in var(--in-dur) var(--in-ease) var(--in-at, .9s) backwards;
@@ -536,9 +518,8 @@ html.nav-in .hero.sm > h1        { --in-at: .54s; }
 html.nav-in main.wrap > .lede    { --in-at: .64s; }
 html.nav-in main.wrap > .lede-sub { --in-at: .72s; }
 html.nav-in main.wrap > .calc    { --in-at: .8s; }
-html.nav-in main.home > .brand > p { --in-at: .34s; }            /* home: the title stays put; tagline, figures, panel */
-html.nav-in main.home > .hero-box  { --in-at: .46s; }
-html.nav-in main.home > .panel     { --in-at: .6s; }
+html.nav-in main.home > .brand > p { --in-at: .34s; }            /* home: the title stays put; tagline, panel */
+html.nav-in main.home > .panel     { --in-at: .46s; }
 html.nav-in.nav-again main.wrap > * { --in-at: .5s; }          /* Back or Forward: they may land anywhere on the page, so it all enters together */
 @keyframes bm-step-in { from { opacity: 0; translate: 0 16px; } }
 
@@ -578,7 +559,6 @@ html.icon-back::view-transition-new(root) { animation: bm-fade-in .26s ease .2s 
 html.icon-back::view-transition-group(brand), html.icon-back::view-transition-group(navtab) { animation-duration: .45s; }
 html.icon-back::view-transition-old(navtab):only-child { animation-duration: .3s; }
 html.icon-back main.home > .brand > p { animation: bm-fade-in .28s ease .18s backwards; }   /* after the calculator has cleared (200ms), in place before the icon lands */
-html.icon-back main.home > .hero-box { animation: bm-fade-in .28s ease .18s backwards; }
 html.icon-back main.home > .panel { animation: bm-fade-in .27s ease .18s backwards; }
 
 /* The header icon's float (3px up, 3px down, every 3.2s) is run by handoff.js on the icon itself, so it can be
@@ -1192,7 +1172,6 @@ html.bm-a::view-transition-old(bm-surface), html.bm-a::view-transition-new(bm-su
 html.bm-a::view-transition-group(bm-surface) { z-index: 2; box-sizing: border-box; background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 18px; overflow: hidden; }
 html.bm-a::view-transition-group(*.bma) { z-index: 3; }
 html.bm-a::view-transition-group(brand), html.bm-a::view-transition-group(navtab) { z-index: 4; }
-html.bm-a::view-transition-group(bm-figs) { z-index: 1; }                               /* the home page's night box goes behind the surface, never over its edge */
 html.bm-a::view-transition-group(bm-icon), html.bm-a::view-transition-group(bm-lift) { z-index: 10; }
 html.bm-a::view-transition-group(bm-hicon), html.bm-a::view-transition-group(bm-title), html.bm-a::view-transition-group(bm-lede), html.bm-a::view-transition-group(bm-lede2) { z-index: 1; }   /* the calculator's header lives behind the surface */
 /* Keep the actual brand link or heading as the only live group. */
