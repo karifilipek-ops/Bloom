@@ -238,7 +238,7 @@ html.sx-locked { overflow: hidden; }
 @media(hover:hover) {
   .sx .sx-diritem:hover, .sx .sx-iconbtn.sx-raised:hover, .sx .sx-backbtn:hover { border-color:var(--sx-focus);box-shadow:0 2px 0 var(--sx-focus);transform:translateY(-1px) }
   .sx .sx-data-row:hover, .sx .sx-matchrow:hover, .sx .sx-goalitem:hover, .sx .sx-mhead:hover, .sx .sx-mxname:hover, .sx .sx-tilebadge:hover, .sx .sx-safeRow:hover { background-color:var(--sx-wash) }
-  .sx .sx-guide:hover, .sx .sx-reference:hover { text-decoration:underline }
+  .sx button.sx-guide:hover, .sx .sx-reference:hover { text-decoration:underline }
   .sx .sx-tabs button:hover { color:var(--sx-ink) }
   .sx .sx-softbtn:hover { filter:brightness(.96) }
 }

@@ -57,4 +57,14 @@ check("a supplement opens on what people take it for", Object.entries({ elderber
 check("search: a worry finds the supplements with that safety question, and says that is what it is", worries("hair loss").join() === "creatine" && worries("creatine hair").join() === "creatine" && worries("kidneys").includes("creatine") && worries("acne").includes("protein-powder") && worries("sleep").join() === "pre-workout" && !worries("creatine").length);
 check("search: a word finds what begins with it, not what contains it", found("fish").join() === "fish-oil" && !found("sleep").length && !found("testosterone").length && found("caffiene")[0] === "caffeine" && found("vitc")[0] === "vitamin-c" && found("omega 3")[0] === "fish-oil" && found("5htp")[0] === "5-htp" && found("melatonin sleep").join() === "melatonin");
 
+{ // a first-time visitor typed these and got nothing, or got Yohimbine for "burn fat" and Tribulus for "testosterone booster" (2026-12-29)
+  const first = (q) => (view.directory(q, "both").match(/data-do="([^"]+)"/) || [])[1];
+  const asked = { "burn fat": "goal:body-fat", "fat burner": "goal:body-fat", "lose belly fat": "goal:body-fat", "testosterone booster": "goal:testosterone", "best for sleep": "goal:sleep-quality", "what helps with sleep": "goal:sleep-quality", "get stronger": "goal:muscle-strength", immunity: "goal:cold-duration", "immune system": "goal:cold-duration", knees: "goal:joint-pain", "brain fog": "goal:cognition", "magnesium for sleep": "open:magnesium", "electrolytes for cramps": "open:electrolytes", "vitamin d for bones": "open:vitamin-d", "omega 3 for heart": "open:fish-oil", "is creatine safe": "open:creatine" };
+  const off = Object.keys(asked).filter((q) => first(q) !== asked[q]);
+  check("search: everyday wording finds the goal or the supplement" + (off.length ? ": " + off.map((q) => q + " -> " + first(q)).join(", ") : ""), !off.length);
+  check("search: \"vitamins\" lists the vitamins, and no benefit is promised where nothing was reviewed", ["vitamin-d", "vitamin-c", "vitamin-b12", "multivitamin"].every((id) => found("vitamins").includes(id)) && !first("hangover"));
+  check("a mouse over a panel never underlines all of its text", !/[^n]\.sx-guide:hover/.test(read("supplement-research-index/sx.css")));
+  check("nothing visitors read calls the grades a draft", !/draft (grade|research)/i.test(["guide", "indexinfo"].map((kind) => view.sheet({ kind }, { page: "index", mode: "supplements" }).body).join("") + home + read("supplement-research-index/index.html")));
+}
+
 console.log("\n" + passed + " passed, " + failed + " failed"); process.exit(failed ? 1 : 0);
