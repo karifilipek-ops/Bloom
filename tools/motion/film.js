@@ -13,6 +13,7 @@ const openTool = async (p) => { await p.goto(BASE + RANK); await sleep(p, 2600);
 const openForm = async (p, id = "squat", cat = "strength") => { await openTool(p); if (cat !== "strength") { await p.click("#rk-tab-" + cat); await sleep(p, 500); } await p.click(`[data-test=${id}]`); await sleep(p, 700); };
 // A lift's weight and reps are the ruler and the stepper (rank-lift.js): the exact weight is typed on its number.
 const lift = async (p, lb) => { const w = "#rk-lift [data-part=weight]"; if (await p.locator(".rk-exact").isHidden()) { if (/not set/.test(await p.getAttribute(w, "aria-valuetext"))) await p.press(w, "Enter"); await p.press(w, "Enter"); } await p.fill(".rk-exact", String(lb)); await p.press("#rk-lift [data-part=reps]", "Home"); };
+const slide = async (p, from, to, n, gap) => { const b = await p.locator("#rk-lift [data-part=weight]").boundingBox(), x = b.x + b.width / 2, y = b.y + b.height / 2; await p.mouse.move(x + from, y); await p.mouse.down(); for (let i = 1; i <= n; i++) { await p.mouse.move(x + from + (to - from) * i / n, y); await sleep(p, gap); } await p.mouse.up(); };
 const fill = async (p) => { await p.click("#sex [data-value=m]"); await lift(p, 315); await sleep(p, 200); };
 const openResult = async (p) => { await openForm(p); await fill(p); await p.click("#rk-submit"); await sleep(p, 2600); };
 const openTwo = async (p) => { await openResult(p); await p.click("[data-test=deadlift]"); await sleep(p, 600); await lift(p, 405); await p.click("#rk-submit"); await sleep(p, 2600); };
@@ -21,6 +22,9 @@ const openMax = async (p, lift = "bench") => { await p.goto(BASE + "/1-rep-max-c
 const SCENES = {
   "rank:open": { before: async () => {}, act: (p) => p.goto(BASE + RANK), ms: 2600 },      // the example draws itself
   "rank:sheet": { before: openTool, act: (p) => p.click("[data-test=squat]"), ms: 700 },
+  "rank:weight-drag": { before: openForm, act: (p) => slide(p, 40, -60, 30, 16), ms: 500 },      // the ruler and its number: slowly
+  "rank:weight-flick": { before: openForm, act: (p) => slide(p, 120, -120, 9, 6), ms: 700 },
+  "rank:weight-plus": { before: async (p) => { await openForm(p); await lift(p, 95); await p.focus("#rk-lift [data-part=weight]"); await sleep(p, 300); }, act: (p) => p.click("#rk-lift [data-part='w+']"), ms: 300 },      // 95 to 100
   "rank:close": { before: openForm, act: (p) => p.click("#rk-entry .rk-x"), ms: 600 },
   "rank:category": { before: openTool, act: (p) => p.click("#rk-tab-body"), ms: 500 },
   "rank:error": { before: openForm, act: (p) => p.click("#rk-submit"), ms: 500 },
