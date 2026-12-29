@@ -2259,7 +2259,7 @@
   },
   {
    "claim": "It's banned in sport",
-   "reality": "Not as of a 2024 review, which says it isn't on the World Anti-Doping Agency's banned list. The bigger risk is an undeclared stimulant in the same tub.",
+   "reality": "Not as far as we can tell. A 2024 review says it isn't on the World Anti-Doping Agency's banned list, and a 2025 paper also counts it as not prohibited. The list is updated every year, so check the current one. The bigger risk is an undeclared stimulant in the same tub.",
    "sources": [
     {
      "pmid": "39728757",
@@ -2272,6 +2272,18 @@
      "read": "full_text",
      "finding_quote": "At this time, YHM is not banned from sports competitions and is not on the World Anti-doping Agency’s prohibited substance list.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "41048238",
+     "doi": "10.5114/biolsport.2025.150047",
+     "title": "\"Brain doping\" substances: prohibited or not in sports?",
+     "first_author": "Pokrywka A",
+     "year": 2025,
+     "journal": "Biology of Sport",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "classified as ‘not prohibited’ even if they were not explicitly described as permitted by sources such as Global DRO or NADAmed, but had been evaluated at least indirectly. Examples include compounds such as dimethylaminoethanol (DMAE), huperzine A, vinpocetine, and yohimbine.",
+     "funding_or_coi": "Done with the support of the Polish Anti-Doping Agency."
     },
     {
      "pmid": "40679500",
@@ -2311,7 +2323,7 @@
   "Antidepressants: the two fluoxetine trials were read as summaries, which don't report side effects or blood pressure results.",
   "Berlin 1989 (letter titled 'does not facilitate weight loss') may be the 1986 trial again. Zahorska-Markiewicz 1986 (Polish) had no readable summary.",
   "Older trials often just say 'yohimbine', without saying it was the HCl form. None describe bark.",
-  "Restrictions were read in papers, not in the laws themselves, because the regulator sites were blocked. Check the current anti-doping list before publishing. On 2026-12-29 the WADA and USADA sites were still blocked. The 2027 list starts on January 1, 2027."
+  "Restrictions were read in papers, not in the laws themselves, because the regulator sites were blocked. The World Anti-Doping Agency's list still couldn't be opened on 2026-12-29. The newest paper we found (2025) counts yohimbine as not prohibited, but only indirectly, from a US anti-doping guide. The 2027 list starts on January 1, 2027: look for yohimbine on it before launch."
  ],
  "search_log": [
   {
@@ -2353,6 +2365,11 @@
    "tool": "OpenAlex",
    "query": "yohimbine obesity, fat, weight, exercise; DOI check with resolve_references",
    "results": "No further readable human trials. All DOIs matched, none flagged as retracted"
+  },
+  {
+   "tool": "Europe PMC",
+   "query": "(yohimbine OR tribulus OR colostrum) AND 2025 or 2026 Prohibited List",
+   "results": "1 hit: a 2025 paper (PMID 41048238, full text) lists yohimbine as not prohibited"
   }
  ]
 }

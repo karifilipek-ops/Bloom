@@ -154,6 +154,15 @@
    "for": "Memory",
    "confirms": false,
    "note": "Kamioka 2025, 21 e-sports players, 2 weeks. Reports a working-memory gain after 1 g; the abstract doesn't say it beat placebo. The page hides this from visitors: see c1 and c2."
+  },
+  {
+   "pmid": null,
+   "doi": null,
+   "url": "https://encompass.eku.edu/etd/518",
+   "how": "abstract",
+   "for": "Mood, Reaction Time, Muscle Strength, Power Output",
+   "confirms": true,
+   "note": "Cruse 2018 thesis, full summary on the university's page. PDF refused with a browser check."
   }
  ],
  "changes": [
@@ -186,6 +195,28 @@
      "quote": "1g of α-GPC significantly increased the rate of correct responses in a 3-back task, a cognitive task involving working memory, after ingestion."
     }
    ]
+  },
+  {
+   "id": "n1",
+   "where": "rows/power-output/counter_evidence",
+   "now": "Barzanjeh 2022 found about 14% more peak power in a bike sprint after one 1,000 mg dose. The 4-week volleyball trial used the same daily dose and found nothing, so the dose alone doesn't explain it. Nobody has repeated the sprint test.",
+   "should_be": "Barzanjeh 2022 found about 14% more peak power in a bike sprint after one 1,000 mg dose. The 4-week volleyball trial used the same daily dose and found nothing, so the dose alone doesn't explain it. Nobody has repeated the sprint test. The Cruse 2018 thesis also claims 12% more upper body power. But the only upper body gain its summary reports against placebo is in push-up force, which we count under Muscle Strength.",
+   "why": "The page counts this thesis as finding no extra power, while its own summary claims a 12% power gain. A visitor who looks it up should not find that unexplained. Count (7) and grade (D) don't change.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://encompass.eku.edu/etd/518",
+     "quote": "A-GPC supplementation showed a 12% increase in upper body power output, and 12% improvement in accuracy during the reaction-time test."
+    },
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://encompass.eku.edu/etd/518",
+     "quote": "increased levels of peak force production during the plyometric push-up when compared to placebo with significance of (p=0.014)"
+    }
+   ]
   }
  ],
  "unsure": [
@@ -201,8 +232,8 @@
   },
   {
    "line": "The Cruse 2018 thesis (Eastern Kentucky University, encompass.eku.edu/etd/518) i",
-   "verdict": "matters",
-   "note": "Full thesis blocked at EKU and CORE. Mood C depends on it: without it Mood is D. A search snippet also mentions a 12% gain in upper-body power; if that was against placebo, Power Output becomes 5 of 7 null, not 6, and stays D."
+   "verdict": "accept",
+   "note": "The full author summary was read on the university's page 2026-12-29 and gives mood, push-up force and errors directly against placebo, so Mood C holds. The PDF is still blocked: it would add effect sizes and the jump and grip numbers. The 12% power claim names no comparison; now explained on the page (n1)."
   },
   {
    "line": "The Kamioka 2025 e-sports trial (21 people) couldn't be opened in full. It could",
@@ -247,14 +278,14 @@
  ],
  "blocked": [
   {
-   "url": "https://encompass.eku.edu/etd/518",
-   "would_settle": "Cruse 2018: mood, reaction errors, push-up force and power against placebo (Mood C or D)",
-   "matters": true
+   "url": "https://encompass.eku.edu/cgi/viewcontent.cgi?article=1516&context=etd",
+   "would_settle": "Cruse 2018 PDF: size of the mood gain, and the jump and grip numbers. The summary page itself now opens and settles the comparisons with placebo.",
+   "matters": false
   },
   {
    "url": "https://core.ac.uk/download/232639816.pdf",
    "would_settle": "Second copy of Cruse 2018",
-   "matters": true
+   "matters": false
   },
   {
    "url": "https://www.asiae.co.kr/en/article/2026070117244432209",
@@ -282,7 +313,7 @@
    "matters": false
   }
  ],
- "grades": "all hold (Mood C rests on Cruse 2018, read only from its summary)",
+ "grades": "all hold (Mood C rests on Cruse 2018, read from its full summary)",
  "decisions": [
   {
    "id": "c1",
@@ -306,6 +337,15 @@
    ],
    "evidence_dois": [
     "10.51015/jdl.2025.5.5"
+   ]
+  },
+  {
+   "id": "n1",
+   "verdict": "confirmed",
+   "why": "Read the full summary on the university's page. The 12% claim is in the discussion with no comparison named; the results list only push-up peak force. Counting the thesis as none or split leaves 6 or 5 of 7 with no benefit (86% or 71%), so D either way. Also checked with nothing to change: mood beat placebo (p = 0.023), so Mood stays 2 none, 1 split, 1 benefit, mixed and C; fewer wrong answers than placebo (p = 0.014), no speed result, so Reaction Time stays split and D; push-up force (p = 0.014) stays split and Muscle Strength C. Many tests with no correction, which the page already says.",
+   "evidence_pmids": [],
+   "evidence_urls": [
+    "https://encompass.eku.edu/etd/518"
    ]
   }
  ]

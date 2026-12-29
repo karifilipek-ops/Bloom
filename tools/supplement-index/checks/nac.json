@@ -470,13 +470,44 @@
      "quote": "In the first and second cycles, ovulation and pregnancy rates in patients treated with NAC were slightly higher than those received metformin."
     }
    ]
+  },
+  {
+   "id": "n1",
+   "where": "myths, 'The FDA banned it'",
+   "now": "No, it's still widely sold without a prescription, but its status is odd. NAC is an approved drug, so under US law it doesn't officially count as a supplement. The FDA has chosen to only lightly enforce that.",
+   "should_be": "No change",
+   "why": "Checked against the FDA and the Federal Register. All three sentences are right as of 2026-12-29.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.fda.gov/food/hfp-constituent-updates/fda-releases-final-guidance-enforcement-discretion-certain-nac-products",
+     "quote": "NAC is excluded from the dietary supplement definition under the FD&C Act because NAC was approved as a new drug before it was marketed as a dietary supplement or as a food",
+     "read": "full_text"
+    },
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.fda.gov/food/hfp-constituent-updates/fda-releases-final-guidance-enforcement-discretion-certain-nac-products",
+     "quote": "This guidance explains our intent to exercise enforcement discretion with respect to the sale and distribution of certain NAC-containing products that are labeled as dietary supplements.",
+     "read": "full_text"
+    },
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.federalregister.gov/api/v1/documents/2026-23351.json",
+     "quote": "This action, if finalized, would allow products containing NAC to be lawfully marketed as dietary supplements",
+     "read": "full_text"
+    }
+   ]
   }
  ],
  "unsure": [
   {
    "line": "FDA status: www.fda.gov and public-inspection.federalregister.gov couldn't be op",
-   "verdict": "matters",
-   "note": "Pages still blocked. Search results say the rule is only a proposal, with comments due January 19, 2027. The myth is still true as written. Look at it again just before launch."
+   "verdict": "settled",
+   "note": "n1. The myth is right as of 2026-12-29. Look again after January 19, 2027, when comments close."
   },
   {
    "line": "The Poison Control, 911 and 988 numbers are standard US numbers added from gener",
@@ -533,12 +564,14 @@
   {
    "url": "https://www.federalregister.gov/api/v1/documents/2026-23351.json",
    "would_settle": "exact wording and status of the FDA's proposed NAC rule",
-   "matters": true
+   "matters": false,
+   "settled": "Opened 2026-12-29 (n1). The full rule text is still behind a browser check, but the record gives the status and the abstract."
   },
   {
    "url": "https://www.fda.gov/food/hfp-constituent-updates/fda-releases-final-guidance-enforcement-discretion-certain-nac-products",
    "would_settle": "the FDA's 2022 light-enforcement policy, in its own words",
-   "matters": true
+   "matters": false,
+   "settled": "Opened 2026-12-29 (n1)."
   }
  ],
  "grades": "all hold (C for PCOS Symptoms: mixed, low consistency, serious concerns, whichever way the new trials are counted)",
@@ -616,6 +649,16 @@
    "why": "Myth now matches the row: 'metformin clearly beat it in two head-to-head trials, while three others found no clear winner.'",
    "evidence_pmids": [
     "28698075"
+   ]
+  },
+  {
+   "id": "n1",
+   "verdict": "confirmed",
+   "why": "Page stands, nothing edited. The record's type is 'Proposed Rule' with no effective date and comments due January 19, 2027. A search of the Federal Register for the ingredient's name returns nothing newer, so there is no final rule. The optional sentence about the proposal was left out: nobody is misled without it, and it would go out of date.",
+   "evidence_pmids": [],
+   "evidence_urls": [
+    "https://www.fda.gov/food/hfp-constituent-updates/fda-releases-final-guidance-enforcement-discretion-certain-nac-products",
+    "https://www.federalregister.gov/api/v1/documents/2026-23351.json"
    ]
   }
  ]

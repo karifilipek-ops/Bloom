@@ -272,23 +272,131 @@
      "quote": "4 out of 9 were contaminated with excessive amounts of lead"
     }
    ]
+  },
+  {
+   "id": "n1",
+   "where": "forms/2/what_we_know",
+   "now": "Handy, but tiny doses. At about half a gram each, as in two studies, 5 capsules give you around 2.5 g. One study found that 12 g took 28 capsules, too many for people to swallow every day. Check the grams on your own label.",
+   "should_be": "Handy, but tiny doses. The US store-brand capsules we checked hold about half a gram each, so 5 give you around 2.5 g. Swallow them one at a time with a full glass of water. Those labels stop at 5 capsules, up to 3 times a day, or about 8 g, so powder is the easier way to reach 10 g. One study found that 12 g took 28 capsules, too many for people to swallow every day. Check the grams on your own label.",
+   "why": "The page says 10 g is 20 or more capsules without saying that labels stop at 15 a day, one at a time. Choking is the page's most serious risk.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/2aaf5d99-6d28-4fa6-b3c5-52dcfc94dac0.xml",
+     "quote": "Adults 12 years and older: 5 capsules with at least 8 oz. of liquid (swallow 1 capsule at a time) at the first sign of irregularity. Can be taken up to 3 times daily."
+    },
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/2aaf5d99-6d28-4fa6-b3c5-52dcfc94dac0.xml",
+     "quote": "Psyllium husk approximately 0.52 g"
+    }
+   ]
+  },
+  {
+   "id": "n1b",
+   "where": "rows/ldl-cholesterol/plain_english",
+   "now": "Psyllium lowers LDL, the \"bad\" cholesterol, by roughly 9 to 13 points. The catch is the dose: trials typically used about 10 g a day. That's around 3 servings of a typical powder, or 20 or more capsules. A few capsules a day is far less than what was tested.",
+   "should_be": "Psyllium lowers LDL, the \"bad\" cholesterol, by roughly 9 to 13 points. The catch is the dose: trials typically used about 10 g a day. That's around 3 servings of a typical powder, or 20 or more capsules, which is more than capsule labels allow in a day. A few capsules a day is far less than what was tested.",
+   "why": "Must agree with n1.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/2aaf5d99-6d28-4fa6-b3c5-52dcfc94dac0.xml",
+     "quote": "Adults 12 years and older: 5 capsules with at least 8 oz. of liquid (swallow 1 capsule at a time) at the first sign of irregularity. Can be taken up to 3 times daily."
+    }
+   ]
+  },
+  {
+   "id": "n1c",
+   "where": "rows/blood-glucose/dose",
+   "now": "About 10 to 15 g a day, before meals: about 3 to 4 servings of powder, or roughly 20 to 30 capsules",
+   "should_be": "About 10 to 15 g a day, before meals: about 3 to 4 servings of powder. Capsule labels stop at about 8 g a day",
+   "why": "Read as advice to take 20 to 30 capsules, up to twice the label's daily maximum.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/2aaf5d99-6d28-4fa6-b3c5-52dcfc94dac0.xml",
+     "quote": "Adults 12 years and older: 5 capsules with at least 8 oz. of liquid (swallow 1 capsule at a time) at the first sign of irregularity. Can be taken up to 3 times daily."
+    }
+   ]
+  },
+  {
+   "id": "n1d",
+   "where": "rows/choking/plain_english",
+   "now": "Psyllium swells into a thick gel, and without enough water it can block your throat or bowel. Take every dose, capsules too, with a full glass of water, and skip it if you have trouble swallowing. Get emergency help if you have chest pain, vomiting, or trouble swallowing or breathing after taking it. Do the same for belly pain and swelling, vomiting, or if you can't pass stool or gas.",
+   "should_be": "Psyllium swells into a thick gel, and without enough water it can block your throat or bowel. Take every dose with a full glass of water, swallow capsules one at a time, and skip it if you have trouble swallowing. Get emergency help if you have chest pain, vomiting, or trouble swallowing or breathing after taking it. Do the same for belly pain and swelling, vomiting, or if you can't pass stool or gas.",
+   "why": "The label's own step against choking on capsules belongs in the choking row.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/2aaf5d99-6d28-4fa6-b3c5-52dcfc94dac0.xml",
+     "quote": "Adults 12 years and older: 5 capsules with at least 8 oz. of liquid (swallow 1 capsule at a time) at the first sign of irregularity. Can be taken up to 3 times daily."
+    }
+   ]
+  },
+  {
+   "id": "n1e",
+   "where": "dosing/typical",
+   "now": "For cholesterol or constipation, aim for about 10 g of psyllium a day, or a little more. That's about 3 servings of a typical powder, at 3.4 g in a rounded teaspoon. Capsules in two studies held only about half a gram each. Brands differ, so check the grams on your own label. Start with one serving a day and add more over a week or two, so your gut can get used to it.",
+   "should_be": "For cholesterol or constipation, aim for about 10 g of psyllium a day, or a little more. That's about 3 servings of a typical powder, at 3.4 g in a rounded teaspoon. The US store-brand capsules we checked hold only about half a gram each. Brands differ, so check the grams on your own label. Start with one serving a day and add more over a week or two, so your gut can get used to it.",
+   "why": "Real store labels replace two capsules made for research. Must agree with n1.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/2aaf5d99-6d28-4fa6-b3c5-52dcfc94dac0.xml",
+     "quote": "Psyllium husk approximately 0.52 g"
+    }
+   ]
+  },
+  {
+   "id": "n1f",
+   "where": "safety/upper_limit",
+   "now": "There's no official limit. Trials often used 7 to 20 g a day. In one, 15 g a day for 3 months didn't lower people's vitamin and mineral levels.",
+   "should_be": "We found no official limit. For constipation, US labels we checked stop at 3 Metamucil packets a day (about 10 g) or 15 store-brand capsules (about 8 g). Trials often used 7 to 20 g a day. In one, 15 g a day for 3 months didn't lower people's vitamin and mineral levels.",
+   "why": "'There's no official limit' leaves out that every label opened sets a daily maximum.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/a9824f73-5ea2-4a65-a926-3a57561441b8.xml",
+     "quote": "1 packet in 8 oz of liquid at the first sign of irregularity. Can be taken up to 3 times daily."
+    },
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/2aaf5d99-6d28-4fa6-b3c5-52dcfc94dac0.xml",
+     "quote": "Adults 12 years and older: 5 capsules with at least 8 oz. of liquid (swallow 1 capsule at a time) at the first sign of irregularity. Can be taken up to 3 times daily."
+    }
+   ]
   }
  ],
  "unsure": [
   {
    "line": "Check before launch: capsule size. Two studies used capsules of about 0.5 g (de ",
-   "verdict": "accept",
-   "note": "US label sites are blocked here. The page says 'in two studies' and tells people to check their own label."
+   "verdict": "settled",
+   "note": "Five US store-brand labels opened on DailyMed: about 0.52 g each. The page now uses them."
   },
   {
    "line": "Check before launch: the 2-hour gap from medicines comes from US product labels ",
-   "verdict": "matters",
-   "note": "Still no opened label for the 2-hour gap, and ConsumerLab's open page gives different advice: 'at least one hour before or four hours after'. A real US label would settle it. Until then, safer words are: 'Leave a gap of at least 2 hours either way, or longer after psyllium if your pharmacist says so.'"
+   "verdict": "settled",
+   "note": "Two Metamucil and five store-brand labels opened: all say 2 hours before or after. The page's sentence stands. ConsumerLab's longer gap is one site's advice, not label advice."
   },
   {
    "line": "Check before launch: the FDA's label rule on choking (21 CFR 201.319). fda.gov, ",
    "verdict": "accept",
-   "note": "ecfr.gov is blocked too. The page makes no claim about the label rule, and gives the water, swallowing and emergency advice itself."
+   "note": "Rule text still unopened, but seven real labels carry the choking warning and the page's advice matches them."
   },
   {
    "line": "Scite check pending: the limit was used up. All DOIs were checked with OpenAlex ",
@@ -359,13 +467,13 @@
   },
   {
    "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=metamucil",
-   "would_settle": "Grams per capsule and the gap from medicines",
-   "matters": true
+   "would_settle": "Settled: DailyMed opened on 2026-12-29 and seven labels were read in full.",
+   "matters": false
   },
   {
    "url": "https://medlineplus.gov/druginfo/meds/a601104.html",
-   "would_settle": "Gap from medicines",
-   "matters": true
+   "would_settle": "Gap from medicines. Settled from seven DailyMed labels.",
+   "matters": false
   },
   {
    "url": "https://www.mayoclinic.org/drugs-supplements/psyllium-oral-route/description/drg-20065811",
@@ -454,6 +562,39 @@
    "evidence_pmids": [],
    "evidence_other": [
     "https://www.consumerlab.com/reviews/psyllium-supplements-review/psyllium/"
+   ]
+  },
+  {
+   "id": "n1",
+   "verdict": "partly",
+   "why": "All seven labels opened again: 0.52 g a capsule, 5 at a time, one by one, up to 3 times a day, so 15 capsules or 7.8 g. All five capsules carry the same imprint, so they look like one product under five names. The number 'five' was dropped because it would read as five separate checks.",
+   "evidence_pmids": [],
+   "evidence_other": [
+    "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/2aaf5d99-6d28-4fa6-b3c5-52dcfc94dac0.xml",
+    "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/a581116a-392d-4ac3-ae15-4318506a7b2a.xml",
+    "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/32a2ffe1-8785-4241-847b-8b139d9b803d.xml",
+    "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/55f98d3f-f282-4f19-b373-0b59640d274d.xml",
+    "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/22e927bd-5734-424e-8870-1aaa18f1265e.xml"
+   ]
+  },
+  {
+   "id": "n1b to n1f",
+   "verdict": "confirmed",
+   "why": "The first reader changed only the Capsules entry. The LDL text, the blood sugar dose, the Choking row, the dose line and the limit had to say the same thing. No grade, count or trial number moves.",
+   "evidence_pmids": [],
+   "evidence_other": [
+    "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/2aaf5d99-6d28-4fa6-b3c5-52dcfc94dac0.xml",
+    "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/a9824f73-5ea2-4a65-a926-3a57561441b8.xml"
+   ]
+  },
+  {
+   "id": "water, choking, gap from medicines",
+   "verdict": "no change",
+   "why": "Metamucil: 'Take this product 2 or more hours before or after other drugs.' All five capsule labels: at least 2 hours either side of a prescribed medicine. The page's 2 hours, full glass of water and warning signs all match.",
+   "evidence_pmids": [],
+   "evidence_other": [
+    "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/a9824f73-5ea2-4a65-a926-3a57561441b8.xml",
+    "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/2aaf5d99-6d28-4fa6-b3c5-52dcfc94dac0.xml"
    ]
   }
  ]

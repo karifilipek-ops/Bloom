@@ -6,7 +6,7 @@
    "pmid": "39466236",
    "who": "Tan 2024 (retracted and replaced 2025)",
    "in": "Muscle Cramps, one of our two counted trials",
-   "effect_on_us": "Grade stays C. The page must stop calling our numbers the corrected ones (c1 to c3)."
+   "effect_on_us": "Muscle Cramps moved from C to D (n1). The page no longer shows its numbers."
   },
   {
    "pmid": "15465502",
@@ -208,6 +208,76 @@
      "quote": "In the end, four studies (424 participants) were included in the analysis."
     }
    ]
+  },
+  {
+   "id": "n1",
+   "where": "rows/muscle-cramps/grade (with effect, direction)",
+   "now": "C, moderate, improves",
+   "should_be": "D, too_little_research, neutral",
+   "why": "The C rested on the retracted version of a paper, which our rules say never to use.",
+   "kind": "grade",
+   "evidence": [
+    {
+     "pmid": "40314950",
+     "doi": "10.1001/jamainternmed.2025.2160",
+     "quote": "Notice of Retraction and Replacement. Tan and Zhu. Vitamin K2 in Managing Nocturnal Leg Cramps: A Randomized Clinical Trial."
+    },
+    {
+     "pmid": "35203045",
+     "doi": "10.1016/j.nut.2022.111608",
+     "quote": "Nineteen patients in the vitamin K2-initial group and 20 in the placebo-initial group completed the protocol"
+    }
+   ]
+  },
+  {
+   "id": "n2",
+   "where": "rows/muscle-cramps/effect_number and real_life",
+   "now": "Night leg cramps, 199 adults: 0.96 a week on K2 against 3.63 on placebo after 8 weeks, difference 2.67 fewer (published 95% CI 2.49 to 2.86). From the published spread of the data we work out a range nearer 2.1 to 3.2. These numbers are probably from before the 2025 correction. | In the version of the main study we could read, night cramps in adults 65 and over dropped from about 2.6 a week to 1 with K2. On placebo they went from 2.7 to 3.6. The corrected numbers may be different.",
+   "should_be": "No number we can rely on. The main trial's figures (199 adults) were retracted, and we couldn't read the corrected ones. The dialysis trial found fewer cramps, but its summary gives no sizes. | null",
+   "why": "Retracted figures gave visitors a size nobody currently stands behind.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "40314950",
+     "doi": "10.1001/jamainternmed.2025.2160",
+     "quote": "Notice of Retraction and Replacement. Tan and Zhu. Vitamin K2 in Managing Nocturnal Leg Cramps: A Randomized Clinical Trial."
+    }
+   ]
+  },
+  {
+   "id": "n3",
+   "where": "rows/muscle-cramps/plain_english and grade_reason",
+   "now": "Be careful with this one. The main study was retracted in 2025 after questions about its data, then replaced with a corrected version we couldn't open. The version we read, probably the one from before the correction, says K2 cut leg cramps at night in older adults by a lot. Its capsules were custom made by a company called Sungen, and nobody outside that research group has repeated it. For cramps in the gym or on a run, we found nothing. | The main paper was retracted after questions about its data and replaced with a corrected version we couldn't open. In the version we read, its results look more exact than its own numbers allow. Both trials found fewer cramps, but there are only two, from one research group. It needs repeating by someone else.",
+   "should_be": "Headlines about K2 stopping leg cramps at night come from one study of older adults that was retracted in 2025 after questions about its data. A corrected version replaced it, but we couldn't read it, so we don't count on the result. The only other trial was small, in people on dialysis, and from the same research group. For cramps in the gym or on a run, we found nothing. | Only two trials, both from one research group. The main one was retracted after questions about its data, and we couldn't read the corrected version. The other was small and in people on dialysis. It needs repeating by someone else.",
+   "why": "Must agree with the D and not pass on the retracted result.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "40314950",
+     "doi": "10.1001/jamainternmed.2025.2160",
+     "quote": "Notice of Retraction and Replacement. Tan and Zhu. Vitamin K2 in Managing Nocturnal Leg Cramps: A Randomized Clinical Trial."
+    },
+    {
+     "pmid": "35203045",
+     "doi": "10.1016/j.nut.2022.111608",
+     "quote": "Nineteen patients in the vitamin K2-initial group and 20 in the placebo-initial group completed the protocol"
+    }
+   ]
+  },
+  {
+   "id": "n4",
+   "where": "rows/muscle-cramps/groups/0/finding, studies_basis, counter_evidence, sources; unsure",
+   "now": "About 1 cramp a week with 180 mcg a day against 3.6 on placebo, over 8 weeks in 199 people, in the version we read. | Counted by hand: both randomized trials we found. One was in older adults with leg cramps at night, the other in people on dialysis. Both came from the same research group. The night cramps paper was retracted and replaced with a corrected version in 2025. We count that trial once. We couldn't open the corrected version, so its result comes from the copy we could read.",
+   "should_be": "One trial of 199 people reported fewer cramps on 180 mcg a day. That version was retracted, and we couldn't read the corrected one. Its capsules were custom made by a company called Sungen. | Counted by hand: both randomized trials we found. One was in older adults with leg cramps at night, the other in people on dialysis. Both came from the same research group. The night cramps paper was retracted and replaced with a corrected version in 2025. We count that trial once, but we couldn't read the corrected version, so its result doesn't count toward the grade.",
+   "why": "Keeps the row consistent once the retracted figures are gone.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "40314950",
+     "doi": "10.1001/jamainternmed.2025.2160",
+     "quote": "Notice of Retraction and Replacement. Tan and Zhu. Vitamin K2 in Managing Nocturnal Leg Cramps: A Randomized Clinical Trial."
+    }
+   ]
   }
  ],
  "unsure": [
@@ -218,8 +288,8 @@
   },
   {
    "line": "Tan 2024 (night leg cramps) was retracted and replaced in JAMA Internal Medicine",
-   "verdict": "matters",
-   "note": "Reason partly known now (data and results concerns, retract and replace). Still unconfirmed whether our numbers are the old or the corrected ones. The replacement article would settle it. See c1 to c3."
+   "verdict": "accept",
+   "note": "The corrected numbers still can't be seen. The row no longer leans on them and is a D, see n1. It can go back to a C if the corrected version is read and holds up."
   },
   {
    "line": "Ma 2022 gives two different pooled fracture results: RR 0.96 in the abstract and",
@@ -276,12 +346,14 @@
   {
    "url": "https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/2825457",
    "would_settle": "Whether the Tan 2024 cramp numbers on our page are the corrected ones, and whether the tight interval is still there. The journal site refused another address, so this page itself was not tried",
-   "matters": true
+   "matters": true,
+   "settled": "2026-12-29: not needed for the D. Still the way to move it back up."
   },
   {
    "url": "https://doi.org/10.1001/jamainternmed.2025.2160",
    "would_settle": "Exactly why Tan 2024 was retracted and what changed. The journal site is blocked in this session, so this link itself wasn't tried",
-   "matters": true
+   "matters": true,
+   "settled": "2026-12-29: PubMed has the notice without any text."
   },
   {
    "url": "https://doi.org/10.1111/jth.12203",
@@ -289,7 +361,7 @@
    "matters": false
   }
  ],
- "grades": "all hold",
+ "grades": "Muscle Cramps C to D (2026-12-29, second round); all others hold",
  "decisions": [
   {
    "id": "c1",
@@ -333,6 +405,44 @@
    "evidence_pmids": [
     "31076817",
     "32965511"
+   ]
+  },
+  {
+   "id": "n1",
+   "verdict": "confirmed",
+   "why": "PubMed lists the notice with no abstract and no separate replacement paper. The free copy has no mention of a retraction or replacement, so it can't be taken as the corrected one. RUBRIC.md, evidence rule 4: never use retracted papers. That leaves one trial that 39 dialysis patients finished, from the same group: 0 to 3 trials with no clear answer, so too little research and a D, as on Electrolytes with two small trials.",
+   "evidence_pmids": [
+    "40314950",
+    "39466236",
+    "35203045"
+   ]
+  },
+  {
+   "id": "n2",
+   "verdict": "confirmed",
+   "why": "The dialysis trial's summary gives no sizes, so there is no number left to show.",
+   "evidence_pmids": [
+    "39466236",
+    "35203045"
+   ]
+  },
+  {
+   "id": "n3",
+   "verdict": "confirmed",
+   "why": "The trial protocol calls the dialysis trial 'our previous study', so one research group is right.",
+   "evidence_pmids": [
+    "40314950",
+    "35203045",
+    "36908924"
+   ]
+  },
+  {
+   "id": "n4",
+   "verdict": "confirmed",
+   "why": "Applied. The line on who made the capsules moved here, because two other rows refer to it. The retracted paper moved from the main sources to the other side, and the text now says fairly that a corrected version exists.",
+   "evidence_pmids": [
+    "39466236",
+    "40314950"
    ]
   }
  ]

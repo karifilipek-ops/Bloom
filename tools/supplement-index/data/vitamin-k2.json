@@ -1307,10 +1307,10 @@
    "claim": "Muscle Cramps",
    "type": "benefit",
    "applies_to": null,
-   "effect": "moderate",
-   "direction": "improves",
+   "effect": "too_little_research",
+   "direction": "neutral",
    "studies": 2,
-   "studies_basis": "Counted by hand: both randomized trials we found. One was in older adults with leg cramps at night, the other in people on dialysis. Both came from the same research group. The night cramps paper was retracted and replaced with a corrected version in 2025. We count that trial once. We couldn't open the corrected version, so its result comes from the copy we could read.",
+   "studies_basis": "Counted by hand: both randomized trials we found. One was in older adults with leg cramps at night, the other in people on dialysis. Both came from the same research group. The night cramps paper was retracted and replaced with a corrected version in 2025. We count that trial once, but we couldn't read the corrected version, so its result doesn't count toward the grade.",
    "counted_trials": [
     {
      "pmid": "35203045",
@@ -1326,16 +1326,16 @@
    "participants": 238,
    "consistency": "low",
    "quality": "serious_concerns",
-   "grade": "C",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "The main paper was retracted after questions about its data and replaced with a corrected version we couldn't open. In the version we read, its results look more exact than its own numbers allow. Both trials found fewer cramps, but there are only two, from one research group. It needs repeating by someone else.",
+   "grade_reason": "Only two trials, both from one research group. The main one was retracted after questions about its data, and we couldn't read the corrected version. The other was small and in people on dialysis. It needs repeating by someone else.",
    "safety_label": null,
-   "effect_number": "Night leg cramps, 199 adults: 0.96 a week on K2 against 3.63 on placebo after 8 weeks, difference 2.67 fewer (published 95% CI 2.49 to 2.86). From the published spread of the data we work out a range nearer 2.1 to 3.2. These numbers are probably from before the 2025 correction.",
-   "real_life": "In the version of the main study we could read, night cramps in adults 65 and over dropped from about 2.6 a week to 1 with K2. On placebo they went from 2.7 to 3.6. The corrected numbers may be different.",
+   "effect_number": "No number we can rely on. The main trial's figures (199 adults) were retracted, and we couldn't read the corrected ones. The dialysis trial found fewer cramps, but its summary gives no sizes.",
+   "real_life": null,
    "groups": [
     {
      "group": "Adults 65 and over with night leg cramps",
-     "finding": "About 1 cramp a week with 180 mcg a day against 3.6 on placebo, over 8 weeks in 199 people, in the version we read."
+     "finding": "One trial of 199 people reported fewer cramps on 180 mcg a day. That version was retracted, and we couldn't read the corrected one. Its capsules were custom made by a company called Sungen."
     },
     {
      "group": "People on dialysis",
@@ -1348,20 +1348,8 @@
    ],
    "dose": "180 mcg of MK-7 a day for night cramps, 360 mcg in the dialysis trial",
    "duration": "4 to 8 weeks",
-   "plain_english": "Be careful with this one. The main study was retracted in 2025 after questions about its data, then replaced with a corrected version we couldn't open. The version we read, probably the one from before the correction, says K2 cut leg cramps at night in older adults by a lot. Its capsules were custom made by a company called Sungen, and nobody outside that research group has repeated it. For cramps in the gym or on a run, we found nothing.",
+   "plain_english": "Headlines about K2 stopping leg cramps at night come from one study of older adults that was retracted in 2025 after questions about its data. A corrected version replaced it, but we couldn't read it, so we don't count on the result. The only other trial was small, in people on dialysis, and from the same research group. For cramps in the gym or on a run, we found nothing.",
    "sources": [
-    {
-     "pmid": "39466236",
-     "doi": "10.1001/jamainternmed.2024.5726",
-     "title": "Vitamin K2 in Managing Nocturnal Leg Cramps: A Randomized Clinical Trial.",
-     "first_author": "Tan J",
-     "year": 2024,
-     "journal": "JAMA internal medicine",
-     "type": "RCT",
-     "read": "full_text",
-     "finding_quote": "The between-group difference was statistically significant (difference, -2.67; 95% CI, -2.86 to -2.49; P < .001).",
-     "funding_or_coi": "Capsules custom made by Sungen Biotech."
-    },
     {
      "pmid": "35203045",
      "doi": "10.1016/j.nut.2022.111608",
@@ -1387,8 +1375,21 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The retraction and replacement notice is the main strike against it. We found no trial with a negative result. Search: \"vitamin K2\" AND \"muscle cramps\", 4 records; and (vitamin K2 OR menaquinone OR MK-7) AND (nocturnal leg cramps OR muscle cramps), 7 records.",
-   "counter_sources": []
+   "counter_evidence": "In its favor: the journal published a corrected version of the retracted study, so this isn't proof that K2 doesn't work, and the dialysis trial found fewer cramps. We found no trial with a negative result. Search: \"vitamin K2\" AND \"muscle cramps\", 4 records; and (vitamin K2 OR menaquinone OR MK-7) AND (nocturnal leg cramps OR muscle cramps), 7 records.",
+   "counter_sources": [
+    {
+     "pmid": "39466236",
+     "doi": "10.1001/jamainternmed.2024.5726",
+     "title": "Vitamin K2 in Managing Nocturnal Leg Cramps: A Randomized Clinical Trial.",
+     "first_author": "Tan J",
+     "year": 2024,
+     "journal": "JAMA internal medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The between-group difference was statistically significant (difference, -2.67; 95% CI, -2.86 to -2.49; P < .001).",
+     "funding_or_coi": "Capsules custom made by Sungen Biotech."
+    }
+   ]
   },
   {
    "id": "endurance",
@@ -2268,7 +2269,7 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Tan 2024 (night leg cramps) was retracted and replaced in JAMA Internal Medicine on 2 May 2025 (notice PMID 40314950). Retraction Watch gives concerns about data and results, and an investigation by a third party, as reasons. We couldn't open the notice or the replacement. Our numbers match PubMed and PMC11581596, which carry no sign of the correction, and web search summaries say an April 2025 critique, from before the notice, attacked the same interval (2.49 to 2.86). So they are probably the pre-correction numbers. Our own sum from the reported spread gives about 2.1 to 3.2. If the corrected paper no longer shows a clear benefit, Muscle Cramps falls from a C to a D. Opening jamanetwork.com/journals/jamainternalmedicine/fullarticle/2825457 would settle it.",
+  "Tan 2024 (night leg cramps) was retracted and replaced in JAMA Internal Medicine on 2 May 2025 (notice PMID 40314950). Retraction Watch gives concerns about data and results, and an investigation by a third party, as reasons. We couldn't open the notice or the replacement. Our numbers match PubMed and PMC11581596, which carry no sign of the correction, and web search summaries say an April 2025 critique, from before the notice, attacked the same interval (2.49 to 2.86). So they are probably the pre-correction numbers. Our own sum from the reported spread gives about 2.1 to 3.2. Muscle Cramps went from C to D on 2026-12-29, because our rules don't let a retracted version carry a grade. If the corrected version is read and still shows a clear drop, it can go back to C. Opening jamanetwork.com/journals/jamainternalmedicine/fullarticle/2825457 would settle it.",
   "Ma 2022 gives two different pooled fracture results: RR 0.96 in the abstract and 0.56 (0.28 to 1.11) in the text. Neither is clear, so the grade doesn't depend on it.",
   "Mott 2019 pools K1 with K2. Its authors corrected it in 2020 (PMID 32965511) to take out the Yamaguchi study (Ishida 2004, retracted in 2025). We couldn't see whether that changed the fracture figure, so the 28% on file is from the original version. It is used only as evidence against our D, which it couldn't lift.",
   "Su 2019 (PMID 30734066) also reports a pooled spine fracture figure. We couldn't see which five trials it used, and it came out before the Yamaguchi study was retracted, so the page no longer quotes it. We still use its side-effect result.",

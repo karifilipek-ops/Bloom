@@ -396,7 +396,8 @@
   {
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10331582/",
    "would_settle": "Fischer 2023: whether both retracted trials are in the pool, and the result without them",
-   "matters": true
+   "matters": false,
+   "settled": "2026-12-29: both retracted trials are in the results tables. The result without them is still unseen, but the page doesn't use the number."
   },
   {
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3414597/",
@@ -498,6 +499,16 @@
    "evidence_pmids": [
     "5448798",
     "25191562"
+   ]
+  },
+  {
+   "id": "fischer-2023",
+   "verdict": "confirmed",
+   "why": "No change was proposed and none is needed. Both retracted trials (Abdel Moety 2017, Abbas 2018) are in the review's results and tables, and both report fewer stomach complaints. Checked through Europe PMC's full-text phrase search: the exact wording and numbers matched, altered versions did not. The page itself showed a browser check, so the paper was not read end to end. We could not see the forest plot or any result without them. The page already warns about this and gives no number from the review, and no grade rests on it.",
+   "evidence_pmids": [
+    "36728680",
+    "28073037",
+    "29843553"
    ]
   }
  ]

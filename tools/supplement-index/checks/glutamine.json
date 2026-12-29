@@ -223,6 +223,26 @@
      "quote": "Baseline 301.39 ± 53.61 301.63 ± 57.97 Treatment endpoint 181.39± 47.73 296.06± 62.30"
     }
    ]
+  },
+  {
+   "id": "n1",
+   "where": "rows/muscle-damage/counter_evidence",
+   "now": "Two small trials found lower muscle enzymes than the comparison group: pro basketball players over 20 days and pentathletes over 7 days. In three trials of combat athletes, enzymes rose on placebo but not on glutamine, though none showed a real gap between the groups.",
+   "should_be": "Two small trials found lower muscle enzymes than the comparison group: pro basketball players over 20 days and pentathletes over 7 days. In three trials of combat athletes, enzymes rose on placebo but not on glutamine, though nothing we could read shows it clearly beat placebo.",
+   "why": "Added by the second reader. Two of the three papers were read only as abstracts, so we can't say there was no gap, only that none is reported in what we read.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.32216/hirosakiigaku.64.2-4_144",
+     "quote": "levels of all myogenic enzymes tended to be increased from pre-camp to post-camp in the control group"
+    },
+    {
+     "pmid": "23348981",
+     "doi": "10.1002/bio.2474",
+     "quote": "Though myogenic enzymes increased significantly after ULE (P < 0.001), the glutamine group remained unchanged by supplementation during ULE."
+    }
+   ]
   }
  ],
  "unsure": [
@@ -344,7 +364,7 @@
   {
    "line": "Muscle Damage moved from C to D when we stopped counting before-to-after changes",
    "verdict": "matters",
-   "note": "Tritto 2018 read in full: only within-group contrasts, so it stays 'none'. Sasaki 2013 and Nomura 2014 still unread. If both show a direct win over placebo, 7 of 12 would be null and D could become C. The Nomura PDF (Japanese, free) would settle half of it."
+   "note": "Tritto 2018 read in full: only within-group contrasts, so it stays 'none'. Nomura 2014 tried again 2026-12-29 by two readers, still blocked at its storage host. Nomura alone can't move the letter (8 of 12 is still two thirds). It takes Nomura and Sasaki 2013 both to reach 7 of 12 and a C."
   },
   {
    "line": "Lee 2016 (pentathletes) had no placebo, only a group that took nothing. It's in ",
@@ -380,7 +400,7 @@
  "blocked": [
   {
    "url": "https://hirosaki.repo.nii.ac.jp/record/3765/files/HirosakiMedJ_64%282-4%29_144.pdf",
-   "would_settle": "Whether Nomura 2014 compared muscle enzymes directly with placebo (Muscle Damage, D or C). Not tried itself: doi.org for the same paper was refused.",
+   "would_settle": "Whether Nomura 2014 compared muscle enzymes directly with placebo (Muscle Damage; only together with Sasaki 2013 could it move D to C). Tried 2026-12-29: the link hands over to nrjjxl1nnwb4.compat.objectstorage.ap-tokyo-1.oraclecloud.com, which this session's network doesn't allow.",
    "matters": true
   },
   {
@@ -449,6 +469,18 @@
    "why": "Read Zhou 2019 in full. Table 2: placebo 301.63 at the start and 296.06 at the end, glutamine 181.39 at the end. Table 3 agrees (placebo changed by -5.58). The abstract's '301 vs. 181' is really the starting score. Grade stays C with 2 trials. 301 appears nowhere else on the page.",
    "evidence_pmids": [
     "30108163"
+   ]
+  },
+  {
+   "id": "n1",
+   "verdict": "confirmed",
+   "why": "Both abstracts reopened. Neither gives a direct comparison of muscle enzymes with placebo. Nomura's direct comparisons are for white blood cells only. Nomura stays none, 9 of 12, D. The full paper stayed blocked, so the point itself is not settled.",
+   "evidence_pmids": [
+    "23348981"
+   ],
+   "evidence_dois": [
+    "10.32216/hirosakiigaku.64.2-4_144",
+    "10.1002/bio.2474"
    ]
   }
  ]

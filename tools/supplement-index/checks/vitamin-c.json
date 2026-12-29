@@ -236,6 +236,56 @@
      "quote": "a cohort of 45,251 men 40 to 75 years old with no history of kidney calculi"
     }
    ]
+  },
+  {
+   "id": "n1",
+   "where": "rows/blood-pressure/groups/2",
+   "now": "{\"group\": \"Healthy people\", \"finding\": \"We found no separate number, so the drop may be smaller for you.\"}",
+   "should_be": "{\"group\": \"People without high blood pressure\", \"finding\": \"About 3 points off the top number, across 18 trials in an older review. That review included people with diabetes or heart disease, and many of its trials added other vitamins, so it may be less for you.\"}",
+   "why": "A separate number exists. The page told healthy readers there was none.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "22492364",
+     "doi": "10.3945/ajcn.111.027995",
+     "quote": "No | 18 | -3.11 | -4.52, -1.71 (Table 2, hypertension subgroup)"
+    }
+   ]
+  },
+  {
+   "id": "n2",
+   "where": "rows/blood-pressure/effect_number",
+   "now": "Systolic -3.0 mmHg (95% CI -4.7 to -1.3), 20 trials. High blood pressure: -3.2 (-5.2 to -1.2). Diabetes: -4.6 (-8.9 to -0.3). Older review of oral vitamin C only: -3.8 (-5.3 to -2.4), 29 trials.",
+   "should_be": "Systolic -3.0 mmHg (95% CI -4.7 to -1.3), 20 trials. High blood pressure: -3.2 (-5.2 to -1.2). Diabetes: -4.6 (-8.9 to -0.3). Older review of vitamin C by mouth: -3.8 (-5.3 to -2.4), 29 trials, many with other vitamins added. Vitamin C alone: -2.6 (-3.8 to -1.4), 16 trials.",
+   "why": "'Vitamin C only' was wrong: many of the 29 trials used a mix.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "22492364",
+     "doi": "10.3945/ajcn.111.027995",
+     "quote": "Fifteen trials used vitamin C alone in their intervention arms, whereas 13 trials used a combination of vitamins and minerals"
+    },
+    {
+     "pmid": "22492364",
+     "doi": "10.3945/ajcn.111.027995",
+     "quote": "administered as the only intervention | Yes | 16 | -2.59 | -3.81, -1.38 (Table 2)"
+    }
+   ]
+  },
+  {
+   "id": "n3",
+   "where": "rows/blood-pressure/studies_basis; unsure",
+   "now": "Lbban 2023: 20 trials of vitamin C on its own, all measuring blood pressure. Several were in people with high blood pressure or diabetes, and its abstract gives no separate number for healthy people. An earlier review counted 29 trials, all of pills or other vitamin C taken by mouth.",
+   "should_be": "Lbban 2023: 20 trials of vitamin C on its own, all measuring blood pressure. Several were in people with high blood pressure or diabetes, and its abstract gives no separate number for healthy people. An earlier review counted 29 trials of vitamin C taken by mouth, about half of them on its own, and gives a separate result for people without high blood pressure.",
+   "why": "The old line hid that the 29 trials include mixes.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "22492364",
+     "doi": "10.3945/ajcn.111.027995",
+     "quote": "Fifteen trials used vitamin C alone in their intervention arms, whereas 13 trials used a combination of vitamins and minerals"
+    }
+   ]
   }
  ],
  "unsure": [
@@ -251,8 +301,8 @@
   },
   {
    "line": "Cold Duration is a borderline B. Days were worked out from percentages on a 7-da",
-   "verdict": "matters",
-   "note": "Its reasons no longer hold: the 9% pool isn't daily use only, and Hemila 2023 found overall length unchanged. See c1 to c3. The Cochrane full text would help."
+   "verdict": "settled",
+   "note": "The Cochrane text supports the C: about half a day, slipping to 0.49 days in the stricter version."
   },
   {
    "line": "Gomez-Cabrera 2008 (PMID 18175748) could not be opened in full. Its abstract say",
@@ -321,25 +371,28 @@
   },
   {
    "line": "(new) Blood Pressure: no separate number for people with normal blood pressure",
-   "verdict": "matters",
-   "note": "The page is open about it. Juraschek 2012 or Lbban 2023 in full would settle whether B holds for a healthy adult."
+   "verdict": "settled",
+   "note": "Juraschek 2012: about 3.1 points in 18 trials of people without high blood pressure. B holds. See n1."
   }
  ],
  "blocked": [
   {
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078152/",
    "would_settle": "Cochrane 2013: adult-only trial list, spread and bias ratings, for the B or C on Cold Duration",
-   "matters": true
+   "matters": false,
+   "settled": "2026-12-29: spread and the stricter result confirmed. C holds."
   },
   {
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3325833/",
    "would_settle": "Juraschek 2012: the blood pressure drop in people with normal blood pressure. Under 2 points there would make the general-adult grade doubtful",
-   "matters": true
+   "matters": false,
+   "settled": "2026-12-29: about 3.1 points without high blood pressure. B holds."
   },
   {
    "url": "https://figshare.com/articles/journal_contribution/24241426",
    "would_settle": "Lbban 2023: the same question, and whether Kim 2002 is already in its pool",
-   "matters": true
+   "matters": false,
+   "settled": "2026-12-29: no longer decides the grade, see n1. Whether Kim 2002 is in the pool is still unseen."
   },
   {
    "url": "Scite read_fulltext, PMID 23381591 (monthly call limit reached, resets 2027-01-24)",
@@ -399,6 +452,39 @@
    "evidence_pmids": [
     "26463139",
     "8618271"
+   ]
+  },
+  {
+   "id": "n1",
+   "verdict": "partly",
+   "why": "The number holds: the 18-trial row comes straight after the high blood pressure row (13 trials, -4.85) and before the diabetes rows. Checked through Europe PMC's full-text phrase search: the exact wording and numbers matched, altered versions did not. The page itself showed a browser check, so the paper was not read end to end. Three points is over our 2-point line, so B holds. Reworded, because we can't see that the 18 trials themselves held the people with diabetes or heart disease, only that the review did.",
+   "evidence_pmids": [
+    "22492364"
+   ]
+  },
+  {
+   "id": "n2",
+   "verdict": "confirmed",
+   "why": "Checked through Europe PMC's full-text phrase search: the exact wording and numbers matched, altered versions did not. The page itself showed a browser check, so the paper was not read end to end. Vitamin C alone still clears 2 points.",
+   "evidence_pmids": [
+    "22492364"
+   ]
+  },
+  {
+   "id": "n3",
+   "verdict": "partly",
+   "why": "Text applied. The source stays marked as read in abstract, because I could only confirm sentences and table rows.",
+   "evidence_pmids": [
+    "22492364"
+   ]
+  },
+  {
+   "id": "cold-duration",
+   "verdict": "confirmed",
+   "why": "No change was proposed and C holds. The adult result (7.7%, 3.7% to 12%), the lack of clear spread and the 7% after leaving out two trials all match. 7% of a 7-day cold is 0.49 days, just under our half-day line, and a newer review found no change in overall length: small with low consistency, a C.",
+   "evidence_pmids": [
+    "23440782",
+    "38082300"
    ]
   }
  ]

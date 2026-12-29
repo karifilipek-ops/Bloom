@@ -87,10 +87,6 @@
   "was": "We found no trial of calcium by itself that reported high blood calcium. This row rests on 8 case reports we opened and 2 reviews.",
   "now": "We found no trial of calcium by itself that reported high blood calcium. This warning rests on 8 case reports we opened and 2 reviews."
  },
- "calcium/preterm-birth/counter_evidence": {
-  "was": "Cluver 2025 (Cochrane) left out 20 older trials, 9 of them because the reviewers couldn't trust the data. The 6 that were left, with 15,074 women, showed no clear drop in births before 37 weeks (RR 0.83, 0.65 to 1.05), and the 4 large ones showed little to no difference. The good result in the other review is shaky too. In its 2015 version, all 13 trials together showed no clear drop, and the gain appeared only after 2 with unclear methods were taken out. That review also cites a trial of 524 women that reported far fewer early births and was retracted in November 2024. We couldn't confirm whether it's one of the 11.",
-  "now": "Cluver 2025 (Cochrane) left out 20 older trials, 9 of them because the reviewers couldn't trust the data. The 6 that were left, with 15,074 women, showed no clear drop in births before 37 weeks (17% lower risk, which could be chance), and the 4 large ones showed little to no difference. The good result in the other review is shaky too. In its 2015 version, all 13 trials together showed no clear drop, and the gain appeared only after 2 with unclear methods were taken out. That review also cites a trial of 524 women that reported far fewer early births and was retracted in November 2024. We couldn't confirm whether it's one of the 11."
- },
  "citrulline/endurance/counter_evidence": {
   "was": "Two trials of about a week of L-citrulline found better cycling. One of them had company employees as authors. A 2025 trial in 36 badminton players also found a better shuttle run score after a week. A 2026 review of citrulline malate also found a small gain from single doses (g 0.32), but it fell to 0.09 (95% CI -0.20 to 0.38) once unusual results were removed.",
   "now": "Two trials of about a week of L-citrulline found better cycling. One of them had company employees as authors. A 2025 trial in 36 badminton players also found a better shuttle run score after a week. A 2026 review of citrulline malate also found a small gain from single doses, but it shrank and was no longer clear once unusual results were removed."
@@ -302,10 +298,6 @@
  "greens-powder/endurance/studies_basis": {
   "was": "We searched PubMed, OpenAlex and ClinicalTrials.gov for greens powder blends tested on running, cycling, fitness tests or time trials, and didn't find one.",
   "now": "We searched two databases of published research and a trial registry for greens powder blends tested on running, cycling, fitness tests or time trials, and didn't find one."
- },
- "greens-powder/food-poisoning/studies_basis": {
-  "was": "No trial would test this, so the count is 0. The row rests on three outbreak investigations by health agencies (35 people from a greens-type meal shake, 94 linked to sprouted chia powder, 8 linked to moringa capsules) and a lab test of 8 algae and greens samples.",
-  "now": "No trial would test this, so the count is 0. This caution rests on three outbreak investigations by health agencies (35 people from a greens-type meal shake, 94 linked to sprouted chia powder, 8 linked to moringa capsules) and a lab test of 8 algae and greens samples."
  },
  "greens-powder/heavy-metals/studies_basis": {
   "was": "No trial has measured this in people, so the count is 0. The row rests on lab tests of store products: a Korean survey of health foods (Kim 2013) and a Spanish study of spirulina (Rubio 2021). We searched for a metal survey of finished greens powder blends and didn't find one. No case reports of metal poisoning from a greens powder turned up.",

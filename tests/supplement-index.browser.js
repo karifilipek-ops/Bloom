@@ -43,7 +43,7 @@ const PARTS = {
     ok(Math.abs(await p.evaluate(() => scrollY) - y) < 3, "Back: at the same height"); ok(await p.evaluate(() => document.activeElement.dataset.do) === to, "Back: the focus is on the grade that was pressed");
     await p.locator("[data-do=allgoals]").click(); ok(await open1(p, "#sx-sheet"), "All goals"); const groups = await p.locator("#sx-sheet .sx-goalitem").count(); ok(groups >= 5, "All goals lists outcomes");
     await p.fill("#sx-pq", "sleep"); ok(/Sleep/.test(await p.locator("#sx-popup").innerText()), "All goals: search"); await p.locator("#sx-popup button").first().click(); await until(p, () => /Compare supplements/i.test(document.querySelector("#sx-sheet").innerText)); await settled(p);
-    await p.locator("#sx-sheet [data-do^='open:']").first().click(); ok(await open1(p, "#sx-profile #sx-data"), "comparison: a row opens the supplement"); ok(!await p.locator("#sx-sheet").evaluate((n) => n.open), "and the sheet is gone");
+    await p.locator("#sx-sheet [data-do^='open:']").first().click(); ok(await open1(p, "#sx-profile #sx-data"), "comparison: a row opens the supplement"); ok(await until(p, () => !document.querySelector("#sx-sheet").open), "and the sheet is gone");      // (it finishes sliding out just after the page under it has changed)
   },
   async profile(p, ok) {
     for (const id of ["creatine", "vitamin-d", "caffeine", "turkesterone", "probiotics"]) {

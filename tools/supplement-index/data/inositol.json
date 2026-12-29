@@ -708,7 +708,7 @@
     },
     {
      "pmid": "40920401",
-     "who": "464 women with PCOS; gestational diabetes, preeclampsia or early birth counted together (van der Wel 2025)",
+     "who": "464 women with PCOS (van der Wel 2025)",
      "result": "none"
     },
     {
@@ -717,18 +717,18 @@
      "result": "none"
     }
    ],
-   "studies_basis": "Hand count of trials that started inositol in pregnancy and compared who got gestational diabetes. The newest review pooled 12 trials. The Dutch trial (van der Wel 2025) is counted on its combined result, because its summary gives no figure for gestational diabetes alone. Not counted: NiPPeR 2021 (a mix with probiotics and vitamins, described in the groups) and EMmY 2022 (a UK pilot whose summary gives no gestational diabetes result). The number of people leaves out Celentano 2020, whose summary doesn't state it.",
+   "studies_basis": "Hand count of trials that started inositol in pregnancy and compared who got gestational diabetes. The newest review pooled 12 trials. The Dutch trial (van der Wel 2025) is counted on its own figure for gestational diabetes. Not counted: NiPPeR 2021 (a mix with probiotics and vitamins, described in the groups) and EMmY 2022 (a UK pilot whose summary gives no gestational diabetes result). The number of people leaves out Celentano 2020, whose summary doesn't state it.",
    "participants": 2415,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
-   "grade_reason": "Ten of 13 trials found fewer cases, but most were small, in several the women knew what they were taking, and six of the ten positive trials come from two research teams. The newest large trial, against placebo, found no benefit on a combined count of problems.",
-   "effect_number": "Pooled: 44% lower risk (12 trials, 4,765 women). Cochrane 2023: risk ratio 0.53 (95% CI 0.31 to 0.90; 6 trials, 1,140 women, low to very low certainty). Newest large trial, gestational diabetes, preeclampsia or preterm birth combined: 25.0% vs 26.8%, risk ratio 0.93 (0.68 to 1.28).",
+   "grade_reason": "Ten of 13 trials found fewer cases, but most were small, in several the women knew what they were taking, and six of the ten positive trials come from two research teams. The newest large trial, against placebo, found no benefit.",
+   "effect_number": "Pooled: 44% lower risk (12 trials, 4,765 women). Cochrane 2023: risk ratio 0.53 (95% CI 0.31 to 0.90; 6 trials, 1,140 women, low to very low certainty). Newest large trial, gestational diabetes alone: 17.0% vs 15.8% on placebo, risk ratio 1.07 (0.71 to 1.63).",
    "real_life": "Trials disagree. In an Italian trial of women with obesity, about 140 in 1,000 got gestational diabetes on inositol, against 336 in 1,000 without it. In an Irish trial of a low-dose blend, it was 233 in 1,000 on inositol, against 183 without it.",
    "groups": [
     {
      "group": "Pregnant women with PCOS",
-     "finding": "No benefit in the newest large trial (464 women in the Netherlands, 2 g twice a day). It counted gestational diabetes, preeclampsia and early birth together: 250 in 1,000 on inositol, 268 on placebo. Its summary doesn't give gestational diabetes alone."
+     "finding": "No benefit in the newest large trial (464 women in the Netherlands, 2 g twice a day). Gestational diabetes: 170 in 1,000 on inositol, 158 on placebo. Counting preeclampsia and early birth as well: 250 in 1,000 against 268, no clear difference."
     },
     {
      "group": "Pregnant women with overweight, obesity or a family history of diabetes",
@@ -749,7 +749,7 @@
    ],
    "dose": "2 g of myo-inositol twice a day in most trials",
    "duration": "From about 12 weeks of pregnancy until the diabetes test or birth",
-   "plain_english": "Small trials suggest inositol cuts the risk of gestational diabetes. But a large, careful trial in women with PCOS found no benefit when it counted gestational diabetes, preeclampsia and early births together. So this isn't settled. If you're pregnant or trying, ask your doctor before you take it.",
+   "plain_english": "Small trials suggest inositol cuts the risk of gestational diabetes. But a large, careful trial in women with PCOS found no benefit: about 1 in 6 got it, with inositol or with a dummy pill. So this isn't settled. If you're pregnant or trying, ask your doctor before you take it.",
    "sources": [
     {
      "pmid": "42242341",
@@ -2174,7 +2174,6 @@
   "Trials that added inositol to metformin and reported periods turned up in the fertility search, not in a search of their own, so they're described in PCOS Symptoms but not counted.",
   "Garzon 2026 shows its trial results mainly in figures, so the exact trials behind its testosterone, glucose and BMI pools weren't checked one by one.",
   "Khan 2022 was opened as a summary only. It calls itself a prospective cohort study but says the girls were assigned at random. One review treats it as a cohort study, the other as a randomized trial. Its period result comes from the review.",
-  "The Dutch trial (van der Wel 2025) was read as a summary. Its result for gestational diabetes alone isn't in the summary, so we count its combined result. Get that figure from the full paper before launch. The JAMA editorial on it (40920409), read in full, repeats only the combined result and says other pregnancy and newborn results didn't clearly differ. The free copy at Maastricht University is blocked from here. The grade stays C whatever the figure is.",
   "The 1996 mania case report was opened only as a PubMed record, with no summary. All we know is its title and that it was a case letter about a man.",
   "The number of people in the newest gestational diabetes review (4,765) is much larger than our own trial total, so it may include trials of mixes.",
   "Whether high-dose D-chiro-inositol harms eggs is argued both ways. We left the claim off the page. One of the trials behind the worry (Isabella 2012, 22587479) carries two journal notices of concern.",

@@ -199,6 +199,26 @@
      "quote": "Four of 12 products contained an undeclared stimulant. In addition, two of these products contained the United States Food and Drug Administration-prohibited stimulant 1,4-dimethylamylamine."
     }
    ]
+  },
+  {
+   "id": "n1",
+   "where": "myths/5/reality",
+   "now": "Not as of a 2024 review, which says it isn't on the World Anti-Doping Agency's banned list. The bigger risk is an undeclared stimulant in the same tub.",
+   "should_be": "Not as far as we can tell. A 2024 review says it isn't on the World Anti-Doping Agency's banned list, and a 2025 paper also counts it as not prohibited. The list is updated every year, so check the current one. The bigger risk is an undeclared stimulant in the same tub.",
+   "why": "This entry gave a 2024 answer without telling athletes to check the current list, as the safety section does. The list is reissued every year and a new one starts on January 1, 2027.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "41048238",
+     "doi": "10.5114/biolsport.2025.150047",
+     "quote": "Nevertheless, the Prohibited List is updated annually and covers a wide range of substances and drugs"
+    },
+    {
+     "pmid": "41048238",
+     "doi": "10.5114/biolsport.2025.150047",
+     "quote": "classified as ‘not prohibited’ even if they were not explicitly described as permitted by sources such as Global DRO or NADAmed, but had been evaluated at least indirectly. Examples include compounds such as dimethylaminoethanol (DMAE), huperzine A, vinpocetine, and yohimbine."
+    }
+   ]
   }
  ],
  "unsure": [
@@ -275,7 +295,7 @@
   {
    "line": "Restrictions were read in papers, not in the laws themselves, because the reg",
    "verdict": "matters",
-   "note": "The 'It's banned in sport' myth and the tested-athletes line rest on a 2024 review's reading of the WADA list, not on the list itself, which is reissued every January. The page hedges with 'Check the current list', but if the 2027 list adds yohimbine the myth would read as wrong. Someone should open the current WADA list before launch."
+   "note": "WADA's list still unread. A 2025 paper agrees with the 2024 review, though indirectly. The myth now also says to check the current list. One look at the 2027 list in a normal browser would settle it."
   }
  ],
  "blocked": [
@@ -288,6 +308,11 @@
    "url": "Scite read_fulltext (monthly account limit reached; account-level, not a page)",
    "would_settle": "Body text of the MDPI and Elsevier papers that PMC does not serve, including Williams 2022 and Al-Kuraishy 2014 if indexed.",
    "matters": false
+  },
+  {
+   "url": "https://www.wada-ama.org/en/prohibited-list",
+   "would_settle": "Whether yohimbine is on the 2026 or 2027 list.",
+   "matters": true
   }
  ],
  "grades": "all hold",
@@ -306,6 +331,24 @@
    "why": "Same abstract: 'Four of 12 products contained an undeclared stimulant.' The page now says what the products were and gives the four. The yohimbine amount is left to the HCl form so it isn't said twice. Source quote changed to match.",
    "evidence_pmids": [
     "40679500"
+   ]
+  },
+  {
+   "id": "n1",
+   "verdict": "confirmed",
+   "why": "Second reader's own change. The 2025 paper, read in full, puts yohimbine in its 'non prohibited' table, but judged it indirectly from a USADA guide, so the page says 'as far as we can tell' and points to the current list.",
+   "evidence_pmids": [
+    "41048238",
+    "39728757"
+   ]
+  },
+  {
+   "id": "WADA list 2026 and 2027",
+   "verdict": "still open",
+   "why": "Tried again on 2026-12-29 (last round): wada-ama.org still answers with a browser check. Copies of the 2026 list on asiarugby.com and segas.gr, and the 2027 notice on world.rugby, are blocked by this session's network settings.",
+   "evidence_pmids": [
+    "39728757",
+    "41048238"
    ]
   }
  ],

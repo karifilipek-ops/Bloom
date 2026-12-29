@@ -1131,10 +1131,10 @@
    "claim": "Recovery",
    "type": "benefit",
    "applies_to": null,
-   "effect": "none",
+   "effect": "mixed",
    "direction": "neutral",
    "studies": 9,
-   "studies_basis": "Counted by hand, because pooled reviews only cover blood markers. Placebo-controlled trials of HMB alone that measured how strength, work capacity or readiness came back after hard exercise. Better than placebo in 3: Wilson 2013, Tsuchiya 2019, Tsuchiya 2021. No benefit in 6: Paddon-Jones 2001, Wilson 2009, Henning 2010 (a conference abstract), Gonzalez 2014, Correia 2018, Tritto 2019. Correia 2018 says work capacity was back to normal within 24 hours on HMB and not on placebo, but its summary doesn't compare the two groups directly, so it counts as no benefit. We couldn't open the full paper. Left out: mixes, one trial that compared HMB only with whey protein, and Tartibian 2023, which found wrestlers felt more recovered but hasn't been peer reviewed.",
+   "studies_basis": "Counted by hand, because pooled reviews only cover blood markers. Placebo-controlled trials of HMB alone that measured how strength, work capacity or readiness came back after hard exercise. Better than placebo in 3: Wilson 2013, Tsuchiya 2019, Tsuchiya 2021. Split in 1: Correia 2018 beat placebo on work capacity, meaning total work over 30 hard leg extensions, but not on jump height or top strength. No benefit in 5: Paddon-Jones 2001, Wilson 2009, Henning 2010 (a conference abstract), Gonzalez 2014, Tritto 2019. Left out: mixes, one trial that compared HMB only with whey protein, and Tartibian 2023, which found wrestlers felt more recovered but hasn't been peer reviewed.",
    "counted_trials": [
     {
      "pmid": "23286834",
@@ -1154,7 +1154,7 @@
     {
      "pmid": "29420925",
      "who": "Correia 2018",
-     "result": "none"
+     "result": "split"
     },
     {
      "pmid": "11915779",
@@ -1186,12 +1186,12 @@
    "participants": 203,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "D",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "Six of nine small trials found recovery was no faster than on placebo, and no review has pooled them. This is a close call: one more good trial could lift it to a C.",
+   "grade_reason": "Nine small trials that disagree, and no review has pooled them. Three beat placebo, one beat it on one test out of three, and five found no difference.",
    "safety_label": null,
-   "effect_number": "No pooled number exists. 3 of 9 trials beat placebo.",
-   "real_life": "Most trials saw no difference. In the best one, 20 untrained men's arm strength was still down 26% three days after a brutal workout with HMB and down 49% with placebo.",
+   "effect_number": "No pooled number exists. Of 9 trials, 3 beat placebo, 1 was split and 5 found no difference.",
+   "real_life": "Five of nine trials saw no difference. In the best one, 20 untrained men's arm strength was still down 26% three days after a brutal workout with HMB and down 49% with placebo.",
    "groups": [
     {
      "group": "People new to lifting",
@@ -1199,12 +1199,12 @@
     },
     {
      "group": "Trained lifters",
-     "finding": "Three of four trials found no benefit over placebo. In the other, 20 lifters felt more ready to train two days after a hard session."
+     "finding": "Two of four trials found no benefit over placebo. In one of the others, 20 lifters felt more ready to train two days after a hard session. In the other, 23 trained men took one 3 g dose or a placebo before a brutal jump workout. The HMB group's legs could do more total work for the next three days, but jump height and top strength came back just as fast on placebo."
     }
    ],
    "dose": "1.5 to 3 g a day",
    "duration": "A single dose to 12 weeks",
-   "plain_english": "HMB probably won't get you back to full strength sooner. Most small trials found recovery was no faster than with placebo, and people don't feel less sore either way. The one bright spot is people new to lifting who took it for at least 2 weeks before a brutal workout, but both of those studies come from one lab.",
+   "plain_english": "HMB might help you bounce back a little sooner, but don't count on it. Five of nine small trials found recovery was no faster than with placebo, and people don't feel less sore either way. The best results are in people new to lifting who took it for at least 2 weeks before a brutal workout, but both of those studies come from one lab.",
    "sources": [
     {
      "pmid": "30859862",
@@ -1250,12 +1250,12 @@
      "year": 2018,
      "journal": "Applied physiology, nutrition, and metabolism = Physiologie appliquee, nutrition et metabolisme",
      "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "However, HMB-FA did not affect the time-course of muscle swelling, MVIT, and CMJ recovery.",
-     "funding_or_coi": null
+     "read": "full_text",
+     "finding_quote": "WC was significantly lower on PLA compared to HMB-FA 24 hours (p = 0.039), 48 hours (p = 0.021), and 72 hours (p = 0.048) after exercise protocol.",
+     "funding_or_coi": "The authors report no conflicts of interest."
     }
    ],
-   "counter_evidence": "Three small trials did find faster recovery: two in untrained men, where arm strength came back sooner, and one where lifters felt more ready to train. That last one (Wilson 2013) comes from the same lab as the publicly questioned 2014 study. A single dose may also help work capacity, but that trial doesn't say it beat placebo.",
+   "counter_evidence": "Five of the nine trials found no benefit, and the good results have limits. Two come from one lab. A third (Wilson 2013) comes from the same lab as the publicly questioned 2014 study. In the fourth (Correia 2018), one dose beat placebo on work capacity but not on jump height or top strength.",
    "counter_sources": [
     {
      "pmid": "30589391",
@@ -1927,7 +1927,7 @@
  ],
  "dosing": {
   "typical": "3 g a day, usually split into three 1 g doses. That's what nearly every trial used. Doubling it to 6 g did not build more strength or muscle.",
-  "timing": "Not well tested. The trials that found faster recovery mostly used it for at least 2 weeks. If you take it before a workout, reviewers suggest 60 to 120 minutes ahead for calcium HMB and 30 to 60 minutes for free acid.",
+  "timing": "Not well tested. Of the four trials that found some faster recovery, two used it for at least 2 weeks, one for a couple of days and one as a single dose. If you take it before a workout, reviewers suggest 60 to 120 minutes ahead for calcium HMB and 30 to 60 minutes for free acid.",
   "with_food": "Either is fine. Many trials gave 1 g with each meal, and we found no good comparison with an empty stomach.",
   "sources": [
    {
@@ -2360,8 +2360,8 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Power Output, Endurance, Muscle Soreness, Recovery, Muscle Damage, Testosterone and Kidney Function counts were done by hand, partly from abstracts. Another reader could land one or two higher or lower. Recovery is the one letter that could move.",
-  "Recovery sits right on the line. Six of nine trials found nothing, and our rule calls two thirds \"no effect\", so it moved from C to D. That turns on Correia 2018 (only compared with before, from its abstract) and Henning 2010 (15 people, a conference abstract). If the full Correia paper shows HMB beat placebo, Recovery goes back to C. A second route was found on 2026-12-29: the same author's 2017 thesis (University of Brasília, repositorio.unb.br, 10482/24888) looks like the same experiment, but that site is blocked here too. It also measured soreness, so check the Muscle Soreness count at the same time.",
+  "Power Output, Endurance, Muscle Soreness, Recovery, Muscle Damage, Testosterone and Kidney Function counts were done by hand, partly from abstracts. Another reader could land one or two higher or lower.",
+  "Recovery is a C with 5 of 9 trials finding nothing, under the two-thirds line for no effect. Two more flat trials would take it to 7 of 11 (64%), three more to 8 of 12 and a D. Correia 2018 was read in full as the accepted manuscript, not the printed version. Its overall group result looks misprinted (the F value fits p = 0.06, not the 0.041 given), so we rest on its group by time result and the three time points. The same author's 2017 thesis (University of Brasília, repositorio.unb.br, 10482/24888) looks like the same experiment and also measured soreness, which the paper doesn't mention. That site is blocked here, so check it for the Muscle Soreness count.",
   "Wilson 2013 (short-term recovery) comes from the same lab but was not part of the published critique, so it stays in the Recovery, Muscle Damage and Testosterone counts. Removing it changes no grade.",
   "Endurance could be argued as small improvement on the 2024 review alone. We chose mixed because the 2025 review found no clear gain, time to exhaustion didn't clearly beat placebo, and none of the trials report a race time in what we could read.",
   "Not counted in Endurance: Miramonti 2016 (a fatigue threshold rose more with HMB) has the same design and lab as Robinson 2014, so the people probably overlap. Ferreira 2016 (kayak) was read as an abstract, and its result against placebo comes from a review whose lead author works with the company that makes HMB.",

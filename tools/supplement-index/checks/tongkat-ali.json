@@ -138,6 +138,14 @@
    "for": "Testosterone, Sperm Quality",
    "confirms": false,
    "note": "New August 2026 conference abstract, 90 infertile men, no testosterone change (c1, c2)."
+  },
+  {
+   "pmid": null,
+   "doi": "10.24377/ljmu.t.00015104",
+   "how": "full_text",
+   "for": "Fatigue, Stress, Libido, Erectile Function",
+   "confirms": true,
+   "note": "Chapter 5. No difference from placebo on any of the four at 2 or 8 weeks."
   }
  ],
  "changes": [
@@ -262,6 +270,129 @@
      "quote": "Tongkat Ali supplementation did not affect mood (i.e., total mood disturbance score)"
     }
    ]
+  },
+  {
+   "id": "n1",
+   "where": "rows/fatigue/studies, participants, counted_trials, dose",
+   "now": "4 trials, 415 people, 50 to 300 mg",
+   "should_be": "5 trials, 436 people, Chan 2021 thesis (8 weeks) counted as none, 50 to 600 mg",
+   "why": "The full thesis compares tiredness with placebo directly.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.24377/ljmu.t.00015104",
+     "quote": "Also there is no significant differences between EL and PLA after 8 weeks of supplementation, t (19) = -0.098, p = 0.923"
+    }
+   ]
+  },
+  {
+   "id": "n2",
+   "where": "rows/fatigue/studies_basis, grade_reason, effect_number",
+   "now": {
+    "studies_basis": "Hand count of placebo-controlled trials of tongkat ali alone that scored tiredness or energy: 1 found a benefit, 3 found nothing over placebo. Two more trials scored tiredness but aren't counted, because we couldn't see that result against placebo: the Chan thesis summary reports a short-term improvement without comparing it with placebo, and the text of Antonio 2024 gives only the overall mood score, which didn't change.",
+    "grade_reason": "Three of four trials found no difference from placebo. The fourth found a huge drop in tiredness in older men with low testosterone. Its placebo group didn't improve at all, which is unusual, and two of its authors work for the extract's maker.",
+    "effect_number": "Older men with low testosterone: fatigue score 57.9 to 29.2 with 200 mg vs 57.9 to 58.5 with placebo (scale 9 to 63). No difference from placebo in the other three trials."
+   },
+   "should_be": {
+    "studies_basis": "Hand count of placebo-controlled trials of tongkat ali alone that scored tiredness or energy: 1 found a benefit, 4 found nothing over placebo. Only the 8-week part of the Chan thesis is counted, because its 2-week part likely overlaps another paper. In those 2 weeks tiredness fell just as much on placebo. One more trial scored tiredness but isn't counted, because the text of Antonio 2024 gives only the overall mood score, which didn't change.",
+    "grade_reason": "Four of five trials found no difference from placebo. The fifth found a huge drop in tiredness in older men with low testosterone. Its placebo group didn't improve at all, which is unusual, and two of its authors work for the extract's maker.",
+    "effect_number": "Older men with low testosterone: fatigue score 57.9 to 29.2 with 200 mg vs 57.9 to 58.5 with placebo (scale 9 to 63). No difference from placebo in the other four trials."
+   },
+   "why": "The page said the result against placebo couldn't be seen.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.24377/ljmu.t.00015104",
+     "quote": "Also there is no significant differences between EL and PLA after 8 weeks of supplementation, t (19) = -0.098, p = 0.923"
+    },
+    {
+     "pmid": null,
+     "doi": "10.24377/ljmu.t.00015104",
+     "quote": "There was no significant difference between EL and PLA at post-test, t (14) = 0.260, p = 0.798"
+    }
+   ]
+  },
+  {
+   "id": "n3",
+   "where": "rows/stress/studies, participants, counted_trials, dose",
+   "now": "2 trials, 201 people, 50 to 200 mg",
+   "should_be": "3 trials, 222 people, Chan 2021 thesis (8 weeks) counted as none, 50 to 600 mg",
+   "why": "The full thesis compares tension with placebo directly.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.24377/ljmu.t.00015104",
+     "quote": "Between group analysis shows no significant difference between EL and PLA at post test, t (19) = -1.994, p = 0.061"
+    }
+   ]
+  },
+  {
+   "id": "n4",
+   "where": "rows/stress/studies_basis, grade_reason, effect_number, plain_english",
+   "now": {
+    "studies_basis": "Hand count of placebo-controlled trials of tongkat ali alone that scored tension, the closest measure to stress. A third trial tested it with a multivitamin and is described, not counted. Two more trials scored tension but aren't counted, because we couldn't see a tension result against placebo: the Chan thesis summary reports an improvement without comparing it with placebo, and the text of Antonio 2024 gives only the overall mood score, which didn't change.",
+    "grade_reason": "One 4-week trial found people felt less tense and one 12-week trial found no difference from placebo. The company that makes the extract paid for both.",
+    "effect_number": "Tension score 11% lower than placebo after 4 weeks in one trial; no difference between groups in the other.",
+    "plain_english": "One small trial suggests tongkat ali may take the edge off when you're stressed. A larger, longer trial in women didn't see it. We need a trial the maker isn't paying for."
+   },
+   "should_be": {
+    "studies_basis": "Hand count of placebo-controlled trials of tongkat ali alone that scored tension, the closest measure to stress. Another trial tested it with a multivitamin and is described, not counted. Only the 8-week part of the Chan thesis is counted, because its 2-week part likely overlaps another paper. Tension fell with tongkat ali but didn't clearly beat placebo. One more trial scored tension but isn't counted, because the text of Antonio 2024 gives only the overall mood score, which didn't change.",
+    "grade_reason": "One 4-week trial found people felt less tense. A 12-week trial and a small 8-week one found no clear difference from placebo. The company that makes the extract paid for the first two.",
+    "effect_number": "Tension score 11% lower than placebo after 4 weeks in one trial; no clear difference between groups in the other two.",
+    "plain_english": "One small trial suggests tongkat ali may take the edge off when you're stressed. A larger, longer trial in women didn't see it, and a small one in young men found no clear win over placebo. We need a bigger trial the maker isn't paying for."
+   },
+   "why": "Follows n3. The thesis was paid for by two universities, so 'the maker paid for both' needed to fit three trials.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.24377/ljmu.t.00015104",
+     "quote": "Between group analysis shows no significant difference between EL and PLA at post test, t (19) = -1.994, p = 0.061"
+    },
+    {
+     "pmid": null,
+     "doi": "10.24377/ljmu.t.00015104",
+     "quote": "University College and Liverpool John Moores University for providing the funding for my work and research study in the UK and Malaysia."
+    }
+   ]
+  },
+  {
+   "id": "n5",
+   "where": "rows/erectile-function/grade_reason",
+   "now": "Only three trials, with no clear answer. One beat placebo, but the gain was small: scores rose about 1.4 points on a 30-point scale, in men who mostly had no problem. The other two improved, but we can't confirm either beat placebo. A review that pooled two trials found no clear effect.",
+   "should_be": "Only three trials, with no clear answer. One beat placebo, but the gain was small: scores rose about 1.4 points on a 30-point scale, in men who mostly had no problem. The other two improved, but one didn't beat placebo and we can't confirm the other did. A review that pooled two trials found no clear effect.",
+   "why": "The thesis answers this for one of the two trials.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.24377/ljmu.t.00015104",
+     "quote": "However, no significant differences in erection score between EL and PLA at post-test, t (19) = 0.506, p = 0.619"
+    }
+   ]
+  },
+  {
+   "id": "n6",
+   "where": "sources: Chan thesis in libido, erectile-function, stress, fatigue; unsure/5",
+   "now": "read: abstract, quotes about gains within the group",
+   "should_be": "read: full_text, quotes comparing with placebo, funding added; source added to stress and fatigue; unsure/5 removed",
+   "why": "The old libido quote wasn't about desire.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.24377/ljmu.t.00015104",
+     "quote": "Between group analysis also showed no significant difference between EL and PLA at post-test, t (19) = 0.671, p = 0.510"
+    },
+    {
+     "pmid": null,
+     "doi": "10.24377/ljmu.t.00015104",
+     "quote": "However, no significant differences in erection score between EL and PLA at post-test, t (19) = 0.506, p = 0.619"
+    }
+   ]
   }
  ],
  "unsure": [
@@ -308,7 +439,7 @@
   {
    "line": "Fatigue could be argued as mixed because the one positive trial is large in effe",
    "verdict": "accept",
-   "note": "Three of four found nothing in the full papers. The odd one is shown in groups."
+   "note": "Four of five found nothing in the full papers. The odd one is shown in groups."
   },
   {
    "line": "Fatigue: Ismail 2012 contradicts itself on its energy score. It first says vital",
@@ -317,8 +448,8 @@
   },
   {
    "line": "Chan thesis was read as an abstract plus passages. Its 8-week erection gain is c",
-   "verdict": "matters",
-   "note": "The full thesis could settle erections, desire, tension and fatigue against placebo. A clear fatigue benefit would make 2 of 5 and could move Fatigue from D to C; tension could move Stress. Site blocked."
+   "verdict": "settled",
+   "note": "Settled 2026-12-29, second round: full thesis opened. No win over placebo on erections, desire, tension or tiredness at 2 or 8 weeks. Fatigue D and Stress D hold."
   },
   {
    "line": "Lim 2017, Ooi 2015 and the cyclist trial were also read only through other paper",
@@ -368,11 +499,6 @@
    "matters": true
   },
   {
-   "url": "https://researchonline.ljmu.ac.uk/id/eprint/15104/1/2021kaiquinphd.pdf",
-   "would_settle": "Chan thesis against placebo: erections, desire, tension, fatigue. Could move Fatigue or Stress from D to C",
-   "matters": true
-  },
-  {
    "url": "https://repositorio.udesc.br/handle/UDESC/3871",
    "would_settle": "Whether tongkat ali alone beat placebo on erections in Leitão 2021",
    "matters": true
@@ -388,7 +514,7 @@
    "matters": false
   }
  ],
- "grades": "all hold (Muscle Strength C is close to No effect; Fatigue D and Stress D depend in part on the full Chan thesis)",
+ "grades": "all hold (Muscle Strength C is close to No effect; Fatigue D and Stress D now confirmed with the full Chan thesis)",
  "decisions": [
   {
    "id": "c1",
@@ -432,6 +558,60 @@
    "evidence_pmids": [
     "doi:10.24377/ljmu.t.00015104",
     "doi:10.3390/app14114372"
+   ]
+  },
+  {
+   "id": "n1",
+   "verdict": "confirmed",
+   "why": "Read chapter 5 of the thesis. At 8 weeks tiredness didn't differ from placebo (p = 0.923; group by time p = 0.516). Now 4 of 5 trials with no benefit, so none and D. Also widened the dose range to 600 mg, which the first reader missed.",
+   "evidence_pmids": [],
+   "evidence_dois": [
+    "10.24377/ljmu.t.00015104"
+   ]
+  },
+  {
+   "id": "n2",
+   "verdict": "confirmed",
+   "why": "At 2 weeks tiredness fell 11.09% on tongkat ali and 11.41% on placebo (p = 0.798). Only the 8-week phase is counted, as in the Testosterone row.",
+   "evidence_pmids": [],
+   "evidence_dois": [
+    "10.24377/ljmu.t.00015104"
+   ]
+  },
+  {
+   "id": "n3",
+   "verdict": "confirmed",
+   "why": "Tension fell within the tongkat ali group (p = 0.004) but not against placebo (p = 0.061; group by time p = 0.563), and placebo started higher (70.2 vs 64.5). A gain inside one group is none. Three trials with no clear answer: too little research, D. Dose range widened to 600 mg.",
+   "evidence_pmids": [],
+   "evidence_dois": [
+    "10.24377/ljmu.t.00015104"
+   ]
+  },
+  {
+   "id": "n4",
+   "verdict": "confirmed",
+   "why": "Applied, with plain English kept to what the test shows: no clear win over placebo.",
+   "evidence_pmids": [],
+   "evidence_dois": [
+    "10.24377/ljmu.t.00015104"
+   ]
+  },
+  {
+   "id": "n5",
+   "verdict": "confirmed",
+   "why": "Erections at 8 weeks: p = 0.619 against placebo, group by time p = 0.512. Count and D unchanged.",
+   "evidence_pmids": [],
+   "evidence_dois": [
+    "10.24377/ljmu.t.00015104"
+   ]
+  },
+  {
+   "id": "n6",
+   "verdict": "partly",
+   "why": "Quotes, read level and university funding applied. The donation is stated only for the extract used in the cell study, so the funding line says exactly that. The Chan source in the testosterone, strength and muscle rows was not rechecked and is left as it was.",
+   "evidence_pmids": [],
+   "evidence_dois": [
+    "10.24377/ljmu.t.00015104"
    ]
   }
  ]

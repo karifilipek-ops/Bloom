@@ -2343,20 +2343,24 @@
    "claim": "Heavy Metals",
    "type": "safety",
    "applies_to": null,
-   "effect": "too_little_research",
-   "direction": "neutral",
+   "effect": "small",
+   "direction": "worsens",
    "studies": 0,
-   "studies_basis": "No human trials, so the count is 0. One lab study we could open tested marine collagen supplements (Cammilleri 2025, 4 brands plus one lab-made extract, 120 samples). We found none we could open on cow or pig powders.",
+   "studies_basis": "No human trials, so the count is 0. This caution rests on two sets of product tests: a 2025 report by the US nonprofit Clean Label Project (160 protein powders, collagen among them) and one lab study of marine collagen (Cammilleri 2025, 4 brands plus one lab-made extract, 120 samples). The report is on the group's own website, not in a science journal, so we name it but don't list it as a source. The group also certifies protein powder brands.",
    "participants": null,
    "consistency": "low",
-   "quality": "some_concerns",
-   "grade": "Unclear",
+   "quality": "serious_concerns",
+   "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "In the one lab study we could open, every fish collagen sample had some lead and arsenic, but all were under European limits. Cow and pig powders, the most common kind, are the gap. That's too little testing to call it safe or risky.",
-   "safety_label": "Traces in fish collagen",
-   "effect_number": "Fish collagen: lead 0.138 mg/kg on average, arsenic 0.591 mg/kg (EU limit for lead in supplements 3 mg/kg). 10 g a day works out to about 1.4 micrograms of lead.",
+   "grade_reason": "In a 2025 US report, 26% of collagen powders were over California's strict warning level for lead. The report wasn't published in a science journal and doesn't say how far over they were. In a separate lab study, the fish collagen had some lead and arsenic too, but all of it was under European limits.",
+   "safety_label": "Lead found in some products",
+   "effect_number": "US powders over California's warning level for lead: 26% of collagen, 28% of whey, 77% of plant-based. Fish collagen: lead 0.138 mg/kg on average, arsenic 0.591 mg/kg (EU limit for lead in supplements 3 mg/kg). 10 g a day works out to about 1.4 micrograms of lead.",
    "real_life": "By our math, 10 g a day of the fish collagen tested holds about 1.4 micrograms of lead. No amount of lead is known to be good for you.",
    "groups": [
+    {
+     "group": "Collagen powders sold in the US",
+     "finding": "26% were over California's warning level for lead in a 2025 report. It doesn't say how far over they were, or whether the collagen came from cows, pigs or fish."
+    },
     {
      "group": "Fish collagen",
      "finding": "Lead and arsenic in every sample from three brands, all under European limits."
@@ -2372,7 +2376,7 @@
    ],
    "dose": "Rises with every scoop",
    "duration": "Matters most with daily use for years",
-   "plain_english": "Collagen comes from skin, scales and bones, which can carry traces of metals. The fish collagen we have results for was under European limits, but only four brands were tested. Pick a powder with an outside lab's test results for lead, arsenic and cadmium, especially if you take it every day or you're pregnant.",
+   "plain_english": "Some collagen powders contain lead. In a 2025 US report, about 1 in 4 were over California's warning level, which is a strict one. That's about the same as whey and much better than plant protein powders. Pick a powder with an outside lab's test results for lead, arsenic and cadmium, especially if you take it every day or you're pregnant.",
    "sources": [
     {
      "pmid": "40292256",
@@ -2383,7 +2387,7 @@
      "journal": "Open Med (Wars)",
      "type": "other",
      "read": "full_text",
-     "finding_quote": "None of the samples exceeded EU regulatory limits, and ADDs were consistently below TDIs, indicating safety for consumption at recommended doses.",
+     "finding_quote": "the supplements analysed showed alarming Pb levels probably related to the fish used for the collagen production",
      "funding_or_coi": null
     },
     {
@@ -2399,7 +2403,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The same authors call the lead levels alarming in their conclusion, even though every sample passed.",
+   "counter_evidence": "The fish and jellyfish collagen in the lab study was all under European limits, and the authors call it safe at the recommended dose, though they also call the lead levels alarming. The 2025 US report itself says whey and collagen powders that aren't chocolate flavored had the least lead.",
    "counter_sources": [
     {
      "pmid": "40292256",
@@ -2410,7 +2414,7 @@
      "journal": "Open Med (Wars)",
      "type": "other",
      "read": "full_text",
-     "finding_quote": "the supplements analysed showed alarming Pb levels probably related to the fish used for the collagen production",
+     "finding_quote": "None of the samples exceeded EU regulatory limits, and ADDs were consistently below TDIs, indicating safety for consumption at recommended doses.",
      "funding_or_coi": null
     }
    ]
@@ -3085,7 +3089,7 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Heavy metals: the Clean Label Project tests of US collagen powders (a 2020 paper and a 2024-25 report) couldn't be opened, so they aren't cited. Search snippets suggest a share of powders were over California's lead limit. If confirmed, Heavy Metals should probably move from Unclear to Caution.",
+  "Heavy Metals: Caution rests mainly on the Clean Label Project's 2025 report, opened in full. It has no DOI, isn't peer reviewed, and doesn't give the number of collagen powders, their lead amounts, the serving size used or the animal source. Its product list names about two dozen products with collagen in the name, without results for each. California's level in micrograms isn't on the page because we couldn't open an official source for it. The group's 2020 collagen paper wasn't opened and isn't cited.",
   "The full text of Myung 2025 (the skin review split by funding) wasn't available, so the number of independent and high-quality trials is unknown. A 2026 letter (Hermann, 10.1016/j.amjmed.2026.05.005) questions the review, but only its title could be seen.",
   "Goldman 2026 and Kirmse 2024 (Ger J Sports Med) were read as abstracts through Consensus, not PubMed. Full text wouldn't open.",
   "The Khan bone trial is counted from Sun 2025, whose numbers don't always match between its own sections.",
@@ -3191,6 +3195,11 @@
    "tool": "Consensus search",
    "query": "collagen supplementation evidence, skin, joints, muscle",
    "results": "1 of 3 allowed searches used; Goldman 2026 and Kirmse 2024 read as abstracts"
+  },
+  {
+   "tool": "curl",
+   "query": "cleanlabelproject.org: 2024-25 protein powder report (PDF), study page and list of products tested",
+   "results": 3
   }
  ]
 }

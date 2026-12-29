@@ -263,6 +263,21 @@
      "quote": "The free fat mass included muscle, organs, bone, and body water"
     }
    ]
+  },
+  {
+   "id": "n1",
+   "where": "safety/interactions",
+   "now": "Diabetes medicine: it may lower blood sugar further. Blood pressure medicine: it may add to the drop. Statins: a 71-year-old man on atorvastatin had severe muscle breakdown 2 weeks after adding 500 mg a day. Warfarin: two people had a sudden jump in their clotting test (INR), which means a higher risk of bleeding, after using a blend of tribulus, oats and ginseng over the past month. We can't tell which ingredient did it, so ask your doctor first. Antidepressants: there are a few reports of side effects with citalopram, escitalopram and trazodone. Tested athletes: a 2022 review says it isn't on the banned list, but steroids have been found in some tribulus products. Check the current list and only use a batch certified for sport.",
+   "should_be": "Diabetes medicine: it may lower blood sugar further. Blood pressure medicine: it may add to the drop. Statins: a 71-year-old man on atorvastatin had severe muscle breakdown 2 weeks after adding 500 mg a day. Warfarin: two people had a sudden jump in their clotting test (INR), which means a higher risk of bleeding, after using a blend of tribulus, oats and ginseng over the past month. We can't tell which ingredient did it, so ask your doctor first. Antidepressants: there are a few reports of side effects with citalopram, escitalopram and trazodone. Tested athletes: a 2026 paper says it wasn't on the 2025 banned list, but steroids have been found in some tribulus products. Check the current list and only use a batch certified for sport.",
+   "why": "The claim rested on a 2022 review. A newer paper names the list it checked.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "41599865",
+     "doi": "10.3390/nu18020253",
+     "quote": "As Tt is absent in the 2025 World Anti-Doping Agency (WADA) Prohibited List [28,39], it is likely to be viewed by athletes as a harmless performance-enhancer."
+    }
+   ]
   }
  ],
  "unsure": [
@@ -330,6 +345,11 @@
    "line": "NEW: Hooshmand Moghadam 2019, tribulus and lifting in obese men with diabetes",
    "verdict": "accept",
    "note": "Possible extra trial for Erectile Function (openalex W3009493848). No abstract available and the site refused. A fourth trial would still leave consistency low, so C holds."
+  },
+  {
+   "line": "The World Anti-Doping Agency's own list couldn't be opened. The page rests on a",
+   "verdict": "matters",
+   "note": "One look at the 2027 list in a normal browser would settle it. The page dates its claim and sends athletes to the current list."
   }
  ],
  "blocked": [
@@ -367,6 +387,11 @@
    "url": "Scite read_fulltext (monthly limit reached, resets 2027-01-24)",
    "would_settle": "Full text of GamalEl Din 2019 and Suharyani 2026",
    "matters": false
+  },
+  {
+   "url": "https://www.wada-ama.org/en/prohibited-list",
+   "would_settle": "Whether tribulus is on the 2026 or 2027 list.",
+   "matters": true
   }
  ],
  "grades": "all hold",
@@ -440,6 +465,22 @@
    "why": "Read in full: the 69.8 to 70.3 and 70.9 to 71.1 kg figures are 'free fat mass', defined as muscle, organs, bone and body water.",
    "evidence_pmids": [
     "34836225"
+   ]
+  },
+  {
+   "id": "n1",
+   "verdict": "confirmed",
+   "why": "Second reader's own find. Paper read in full: tribulus is absent from the 2025 list and WADA has not prohibited it. This is a paper's reading of the list, one to two editions old, so the page keeps 'Check the current list'.",
+   "evidence_pmids": [
+    "41599865"
+   ]
+  },
+  {
+   "id": "WADA list 2026 and 2027",
+   "verdict": "still open",
+   "why": "Tried again on 2026-12-29 (last round): wada-ama.org still answers with a browser check. Copies of the 2026 list on asiarugby.com and segas.gr, and the 2027 notice on world.rugby, are blocked by this session's network settings. A paper gets as far as the 2025 list.",
+   "evidence_pmids": [
+    "41599865"
    ]
   }
  ]

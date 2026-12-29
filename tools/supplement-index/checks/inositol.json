@@ -151,7 +151,68 @@
    "note": "6 of 10 vs 2 of 10 ovulated, P = 0.17, so none is right for periods; blood pressure and triglycerides fell."
   }
  ],
- "changes": [],
+ "changes": [
+  {
+   "id": "n1",
+   "where": "rows/gestational-diabetes/effect_number",
+   "now": "Pooled: 44% lower risk (12 trials, 4,765 women). Cochrane 2023: risk ratio 0.53 (95% CI 0.31 to 0.90; 6 trials, 1,140 women, low to very low certainty). Newest large trial, gestational diabetes, preeclampsia or preterm birth combined: 25.0% vs 26.8%, risk ratio 0.93 (0.68 to 1.28).",
+   "should_be": "Pooled: 44% lower risk (12 trials, 4,765 women). Cochrane 2023: risk ratio 0.53 (95% CI 0.31 to 0.90; 6 trials, 1,140 women, low to very low certainty). Newest large trial, gestational diabetes alone: 17.0% vs 15.8% on placebo, risk ratio 1.07 (0.71 to 1.63).",
+   "why": "The row is about gestational diabetes, and the direct figure is now known.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "40920401",
+     "doi": "10.1001/jama.2025.13668",
+     "quote": "Gestational diabetes | 38 (17.0) | 36 (15.8) | 1.2 (-5.7 to 8.0) | 1.07 (0.71 to 1.63) (Table 2)"
+    }
+   ]
+  },
+  {
+   "id": "n2",
+   "where": "rows/gestational-diabetes/groups/0/finding",
+   "now": "No benefit in the newest large trial (464 women in the Netherlands, 2 g twice a day). It counted gestational diabetes, preeclampsia and early birth together: 250 in 1,000 on inositol, 268 on placebo. Its summary doesn't give gestational diabetes alone.",
+   "should_be": "No benefit in the newest large trial (464 women in the Netherlands, 2 g twice a day). Gestational diabetes: 170 in 1,000 on inositol, 158 on placebo. Counting preeclampsia and early birth as well: 250 in 1,000 against 268, no clear difference.",
+   "why": "The direct result is the one a reader needs.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "40920401",
+     "doi": "10.1001/jama.2025.13668",
+     "quote": "Gestational diabetes | 38 (17.0) | 36 (15.8) | 1.2 (-5.7 to 8.0) | 1.07 (0.71 to 1.63) (Table 2)"
+    }
+   ]
+  },
+  {
+   "id": "n3",
+   "where": "rows/gestational-diabetes/plain_english and grade_reason",
+   "now": "Small trials suggest inositol cuts the risk of gestational diabetes. But a large, careful trial in women with PCOS found no benefit when it counted gestational diabetes, preeclampsia and early births together. So this isn't settled. If you're pregnant or trying, ask your doctor before you take it. | Ten of 13 trials found fewer cases, but most were small, in several the women knew what they were taking, and six of the ten positive trials come from two research teams. The newest large trial, against placebo, found no benefit on a combined count of problems.",
+   "should_be": "Small trials suggest inositol cuts the risk of gestational diabetes. But a large, careful trial in women with PCOS found no benefit: about 1 in 6 got it, with inositol or with a dummy pill. So this isn't settled. If you're pregnant or trying, ask your doctor before you take it. | Ten of 13 trials found fewer cases, but most were small, in several the women knew what they were taking, and six of the ten positive trials come from two research teams. The newest large trial, against placebo, found no benefit.",
+   "why": "The trial found nothing for gestational diabetes itself, not only on the combined count.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "40920401",
+     "doi": "10.1001/jama.2025.13668",
+     "quote": "Gestational diabetes | 38 (17.0) | 36 (15.8) | 1.2 (-5.7 to 8.0) | 1.07 (0.71 to 1.63) (Table 2)"
+    }
+   ]
+  },
+  {
+   "id": "n4",
+   "where": "rows/gestational-diabetes/studies_basis and counted_trials; unsure",
+   "now": "Hand count of trials that started inositol in pregnancy and compared who got gestational diabetes. The newest review pooled 12 trials. The Dutch trial (van der Wel 2025) is counted on its combined result, because its summary gives no figure for gestational diabetes alone. Not counted: NiPPeR 2021 (a mix with probiotics and vitamins, described in the groups) and EMmY 2022 (a UK pilot whose summary gives no gestational diabetes result). The number of people leaves out Celentano 2020, whose summary doesn't state it.",
+   "should_be": "Hand count of trials that started inositol in pregnancy and compared who got gestational diabetes. The newest review pooled 12 trials. The Dutch trial (van der Wel 2025) is counted on its own figure for gestational diabetes. Not counted: NiPPeR 2021 (a mix with probiotics and vitamins, described in the groups) and EMmY 2022 (a UK pilot whose summary gives no gestational diabetes result). The number of people leaves out Celentano 2020, whose summary doesn't state it.",
+   "why": "Keeps the count explanation true.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "40920401",
+     "doi": "10.1001/jama.2025.13668",
+     "quote": "Gestational diabetes | 38 (17.0) | 36 (15.8) | 1.2 (-5.7 to 8.0) | 1.07 (0.71 to 1.63) (Table 2)"
+    }
+   ]
+  }
+ ],
  "unsure": [
   {
    "line": "Costantino 2009 and Iuorno 2002 report some near-matching figures (insulin respo",
@@ -200,8 +261,8 @@
   },
   {
    "line": "The Dutch trial (van der Wel 2025) was read as a summary. Its result for gestati",
-   "verdict": "matters",
-   "note": "PubMed holds no full text and the other hosts are blocked. The JAMA editorial (40920409), read in full, repeats only the combined result (56 of 224 vs 61 of 228) and says no secondary outcome differed. The row stays C whatever the number is; it would only replace a combined figure with a direct one. The page already says the result is combined."
+   "verdict": "settled",
+   "note": "Gestational diabetes alone: 17.0% vs 15.8%, no benefit. C holds. See n1 to n4."
   },
   {
    "line": "The 1996 mania case report was opened only as a PubMed record, with no summary. ",
@@ -243,12 +304,14 @@
   {
    "url": "https://cris.maastrichtuniversity.nl (van der Wel 2025 PDF)",
    "would_settle": "Gestational diabetes alone in the 464-person Dutch trial",
-   "matters": true
+   "matters": false,
+   "settled": "2026-12-29: answered from the PMC copy's text, see n1."
   },
   {
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12418221/",
    "would_settle": "The same figure; same paper",
-   "matters": true
+   "matters": false,
+   "settled": "2026-12-29: 17.0% vs 15.8%, see n1."
   },
   {
    "url": "https://eutils.ncbi.nlm.nih.gov",
@@ -258,7 +321,8 @@
   {
    "url": "Scite read_fulltext (monthly limit of 250 calls reached, resets 2027-01-24)",
    "would_settle": "The Dutch trial's full text, perhaps",
-   "matters": true
+   "matters": false,
+   "settled": "2026-12-29: no longer needed."
   }
  ],
  "grades": "all hold",
@@ -281,6 +345,38 @@
     "41792927",
     "18854115",
     "22587479"
+   ]
+  },
+  {
+   "id": "n1",
+   "verdict": "confirmed",
+   "why": "Checked through Europe PMC's full-text phrase search: the exact wording and numbers matched, altered versions did not. The page itself showed a browser check, so the paper was not read end to end.",
+   "evidence_pmids": [
+    "40920401"
+   ]
+  },
+  {
+   "id": "n2",
+   "verdict": "confirmed",
+   "why": "17.0% and 15.8% are 170 and 158 in 1,000. The combined figures are in the abstract.",
+   "evidence_pmids": [
+    "40920401"
+   ]
+  },
+  {
+   "id": "n3",
+   "verdict": "confirmed",
+   "why": "17.0% and 15.8% are both about 1 in 6. Still 10 of 13 trials with fewer cases against a good placebo trial with none: mixed, C.",
+   "evidence_pmids": [
+    "40920401"
+   ]
+  },
+  {
+   "id": "n4",
+   "verdict": "partly",
+   "why": "Text applied and the result stays none. The source stays marked as read in abstract, because I could only confirm the table row.",
+   "evidence_pmids": [
+    "40920401"
    ]
   }
  ]

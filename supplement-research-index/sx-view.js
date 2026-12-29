@@ -232,7 +232,7 @@ ${homeGraph(sel)}
  const choices = S => { const h = directory(S.q, S.mode, S.more); return typeof h === 'function' ? h(S.topic, S.gmore) : h }
  const searchBox = (id, q, what = 'supplements or goals', hint = 'Supplement or goal') => `<label class="sx-find">${icon('search', 22)}<input aria-label="Search ${what}" type="search" id="${id}" value="${esc(q)}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="${hint}"></label>`
  const kinds = S => tab('mode:supplements', 'Supplements', S.mode === 'supplements') + tab('mode:goals', 'Goals', S.mode === 'goals')
- const footer = `${infoLink('How grades work')}<span>Draft research · For education only</span>`
+ const footer = `${infoLink('How grades work')}<span>For education only</span>`
  const home = (S, before) => `<div class="sx-titleblock" data-step="1"><h1 id="sx-title" tabindex="-1">Supplement Research Index</h1></div>
 <div class="sx-combined-layout"><div class="sx-overview" id="sx-overview" data-step="2">${homePlot(S.plot, before)}</div>
 <div class="sx-island sx-main-island" id="sx-dir" data-step="3">${searchBox('sx-q', S.q)}<div class="sx-tabs sx-kinds" id="sx-kinds" role="group" aria-label="Browse by"${S.q.trim() ? ' hidden' : ''}>${kinds(S)}</div><div id="sx-choices">${choices(S)}</div></div></div><footer data-step="4">${footer}</footer>`

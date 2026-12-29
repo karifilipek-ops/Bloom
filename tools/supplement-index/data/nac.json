@@ -2661,7 +2661,7 @@
   }
  ],
  "unsure": [
-  "FDA status: www.fda.gov and public-inspection.federalregister.gov couldn't be opened from this session. PRE-LAUNCH CHECK: web search results mention a 2022 FDA enforcement policy and a November 2026 proposed rule (Federal Register document 2026-23351, docket FDA-2025-N-2699) that would make NAC a lawful supplement. We couldn't open either one, so the page mentions neither. It rests only on Winterlind 2024 and Steen 2026. Open both pages before publishing, because a final rule would change the FDA myth.",
+  "FDA status: correct as of 2026-12-29. The FDA's page and the Federal Register record were both opened. NAC is still excluded from the legal definition of a supplement, the 2022 light-enforcement policy stands, and the rule that would change this (91 FR 73717, docket FDA-2025-N-2699) is only proposed, with comments open until January 19, 2027. Check again after that date: a final rule would make the FDA myth wrong. The page doesn't mention the proposal.",
   "The Poison Control, 911 and 988 numbers are standard US numbers added from general knowledge, not from a cited paper.",
   "Bronchitis count: Cai 2026 pooled 11 trials for flare-ups but its text doesn't say which of its 14 trials those are. Two reviews contain older trials it left out, so 12 is a floor.",
   "Liver Enzymes has no cut-off in RUBRIC.md. It was graded on whether trials beat their comparison group. Counting every liver condition together would give about 4 trials with a benefit and 5 without, which would be Mixed and C.",
@@ -2759,6 +2759,11 @@
    "tool": "PubMed",
    "query": "(acetylcysteine OR \"N-acetyl cysteine\") AND (\"polycystic ovary\" OR PCOS) AND (randomized OR trial)",
    "results": 39
+  },
+  {
+   "tool": "curl",
+   "query": "federalregister.gov record 2026-23351, all Federal Register documents naming N-acetyl-L-cysteine, and the FDA's 2022 NAC guidance page",
+   "results": 3
   }
  ]
 }

@@ -291,6 +291,88 @@
     }
    ],
    "why": "The same trial we quote found a 10-beat rise at rest, in exercise and in recovery. That is the size our house table calls clearly noticeable, and the page doesn't mention it. The grade stays Unclear."
+  },
+  {
+   "id": "n1",
+   "where": "safety/upper_limit",
+   "now": "We didn't find an official limit for sports use. Sports scientists suggest 0.3 g per kg at once, because more adds side effects without adding speed. For a 154 lb person, that one dose already has about 5.75 g of sodium, more than double the 2.4 g the UK advises for a whole day. For comparison, the recommended dose for indigestion is about half a teaspoon, so a sports dose is roughly 6 to 8 times that. Taking sports doses often hasn't been studied well.",
+   "should_be": "We didn't find an official limit for sports use. Sports scientists suggest 0.3 g per kg at once, because more adds side effects without adding speed. For a 154 lb person, that one dose already has about 5.75 g of sodium, more than double the 2.4 g the UK advises for a whole day. For comparison, the dose for indigestion is half a teaspoon. The Arm & Hammer label stops at 7 of those in 24 hours, or 3 if you're over 60, and the other US labels we read are about the same or lower. So one sports dose is about a whole day's maximum, or 2 to 3 times the maximum for people over 60. Taking sports doses often hasn't been studied well.",
+   "why": "The page recommends 14 to 21 g at once without saying that US antacid labels cap a whole day at about 14 to 17 g, or 7 to 8 g for older people.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/643fe204-4a7b-00e4-e053-2a91aa0aef06.xml",
+     "quote": "do not take more than the following amounts in 24 hours: seven 1/2 teaspoons three 1/2 teaspoons if you are over 60 years"
+    },
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/aeaa34f6-216d-49f3-8393-c7bda96a3e32.xml",
+     "quote": "Do not take more than six, 1/2 tsp. per person up to 60 years old, or three 1/2 tsp. per person 60 years or older in a 24 hour period."
+    },
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/28cdf049-acdb-4098-a5ca-e86257c81954.xml",
+     "quote": "adults 60 years of age and over: 1-2 tablets every 4 hours, not more than 12 tablets in 24 hours"
+    }
+   ]
+  },
+  {
+   "id": "n1b",
+   "where": "safety/talk_to_clinician_first",
+   "now": "Anyone with high blood pressure, heart, kidney or liver disease, or on a low-salt diet or daily medicine. Also anyone pregnant: one woman who ate large amounts of baking soda late in pregnancy developed a weakened heart and severe muscle breakdown.",
+   "should_be": "Anyone with high blood pressure, heart, kidney or liver disease, or on a low-salt diet or daily medicine. Anyone 60 or older too, because most US labels cut the daily maximum by about half at that age. Also anyone pregnant: one woman who ate large amounts of baking soda late in pregnancy developed a weakened heart and severe muscle breakdown.",
+   "why": "Same finding as n1. The advice to ask first belongs in the list of who should ask.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/28cdf049-acdb-4098-a5ca-e86257c81954.xml",
+     "quote": "Do not take more than 24 tablets for adults up to 60 years of age (or 12 tablets for adults 60 years of age and older) in a 24-hour period"
+    }
+   ]
+  },
+  {
+   "id": "n2",
+   "where": "dosing/typical (first reader had it in dosing/with_food)",
+   "now": "0.2 to 0.3 g per kg of body weight, once, before the event. For a 154 lb (70 kg) person that's 14 to 21 g, or very roughly 3 to 4 teaspoons of baking soda. Use a kitchen scale, because the dose matters. Going above 0.3 g/kg at once doesn't work better and upsets more stomachs.",
+   "should_be": "0.2 to 0.3 g per kg of body weight, once, before the event. For a 154 lb (70 kg) person that's 14 to 21 g, or very roughly 3 to 4 teaspoons of baking soda. Use a kitchen scale, because the dose matters. Going above 0.3 g/kg at once doesn't work better and upsets more stomachs. If you use the powder, stir it until it's completely dissolved before you drink it. US labels warn that taking it undissolved can cause serious injury. They use half a glass of water for just half a teaspoon, so a sports dose needs a lot more water.",
+   "why": "The page suggests 3 to 4 teaspoons of powder and never says to dissolve it. The labels print this as an injury warning for a half-teaspoon dose.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/643fe204-4a7b-00e4-e053-2a91aa0aef06.xml",
+     "quote": "STOMACH WARNING: TO AVOID SERIOUS INJURY, DO NOT TAKE UNTIL POWDER IS COMPLETELY DISSOLVED. IT IS VERY IMPORTANT NOT TO TAKE THIS PRODUCT WHEN OVERLY FULL FROM FOOD OR DRINK."
+    },
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/643fe204-4a7b-00e4-e053-2a91aa0aef06.xml",
+     "quote": "add 1/2 teaspoon to 1/2 glass (4 fl. oz.) of water every 2 hours, or as directed by physician. Dissolve completely in water."
+    }
+   ]
+  },
+  {
+   "id": "n2b",
+   "where": "forms/0/what_we_know",
+   "now": "The cheapest way by far, at about $0.15 a dose, and it's the same ingredient as the pricey products. It tastes salty and is the roughest on your stomach. Take it with a meal and give it time.",
+   "should_be": "The cheapest way by far, at about $0.15 a dose, and it's the same ingredient as the pricey products. It tastes salty and is the roughest on your stomach. Dissolve it fully, take it with a meal and give it time.",
+   "why": "So the powder entry agrees with n2.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/aeaa34f6-216d-49f3-8393-c7bda96a3e32.xml",
+     "quote": "Dissolve completely in water before drinking."
+    }
+   ]
   }
  ],
  "unsure": [
@@ -353,6 +435,11 @@
    "line": "No human study was found on bicarbonate with stimulant medicines or lithium. The",
    "verdict": "accept",
    "note": "The page already says the point comes from an older diabetes pill and from rats, and sends people on daily medicine to a pharmacist."
+  },
+  {
+   "line": "US antacid labels for baking soda may set a daily maximum and warn about a very f",
+   "verdict": "settled",
+   "note": "Six labels opened in full on DailyMed on 2026-12-29. Maximum, lower maximum from about 60, and stomach warning are now on the page."
   }
  ],
  "blocked": [
@@ -363,8 +450,8 @@
   },
   {
    "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-D/part-331",
-   "would_settle": "The US daily maximum, the lower one for people 60 and over, and the 'overly full stomach' label warning for baking soda as an antacid. Also refused: law.cornell.edu, medlineplus.gov, dailymed.nlm.nih.gov, api.fda.gov.",
-   "matters": true
+   "would_settle": "Settled another way: DailyMed opened, and six US labels give the daily maximum, the lower one for older people and the stomach warning. The rule itself is still unopened.",
+   "matters": false
   },
   {
    "url": "https://doi.org/10.1007/s40279-020-01275-y",
@@ -442,6 +529,57 @@
     "25750597",
     "36311224",
     "36051902"
+   ]
+  },
+  {
+   "id": "n1",
+   "verdict": "partly",
+   "why": "All six labels opened again. Arm & Hammer 7 half teaspoons, or 3 over 60; Humco 6 or 3; Rugby and Gendose tablets 15.6 g or 7.8 g; Vitamex 3 for everyone. At 656 mg of sodium each, a half teaspoon is about 2.4 g, so 14 to 21 g is 0.8 to 1.5 times the under-60 maximum and about 2 to 3 times the older one. Reworded to name one label a visitor can check, and the ask-a-doctor advice moved to its own section.",
+   "evidence_pmids": [],
+   "evidence_other": [
+    "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/643fe204-4a7b-00e4-e053-2a91aa0aef06.xml",
+    "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/aeaa34f6-216d-49f3-8393-c7bda96a3e32.xml",
+    "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/28cdf049-acdb-4098-a5ca-e86257c81954.xml"
+   ]
+  },
+  {
+   "id": "n1b",
+   "verdict": "confirmed",
+   "why": "Five of six labels give a lower maximum for older people (about half). They differ on 'over 60' or '60 and older', so the advice uses the safer one.",
+   "evidence_pmids": [],
+   "evidence_other": [
+    "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/643fe204-4a7b-00e4-e053-2a91aa0aef06.xml",
+    "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/aeaa34f6-216d-49f3-8393-c7bda96a3e32.xml",
+    "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/28cdf049-acdb-4098-a5ca-e86257c81954.xml"
+   ]
+  },
+  {
+   "id": "n2",
+   "verdict": "partly",
+   "why": "Three powder labels say to dissolve it completely, two as a capital-letter stomach warning. Moved to the dose line, where a visitor measures it out. 'Skipping either step' dropped, since the overfull stomach is already covered. Added the water: the label's half glass is for half a teaspoon.",
+   "evidence_pmids": [],
+   "evidence_other": [
+    "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/643fe204-4a7b-00e4-e053-2a91aa0aef06.xml",
+    "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/aeaa34f6-216d-49f3-8393-c7bda96a3e32.xml",
+    "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/5195cab5-bdda-2ddf-e063-6394a90ac9fe.xml"
+   ]
+  },
+  {
+   "id": "n2b",
+   "verdict": "confirmed",
+   "why": "Follows from n2.",
+   "evidence_pmids": [],
+   "evidence_other": [
+    "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/aeaa34f6-216d-49f3-8393-c7bda96a3e32.xml"
+   ]
+  },
+  {
+   "id": "gap from medicines",
+   "verdict": "no change",
+   "why": "None of the six labels gives a number of hours. Five say to ask a doctor or pharmacist if you take a prescription drug, the sixth to ask a doctor. The page already says to ask a pharmacist.",
+   "evidence_pmids": [],
+   "evidence_other": [
+    "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/28cdf049-acdb-4098-a5ca-e86257c81954.xml"
    ]
   }
  ]

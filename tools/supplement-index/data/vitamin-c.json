@@ -519,7 +519,7 @@
    "effect": "small",
    "direction": "improves",
    "studies": 20,
-   "studies_basis": "Lbban 2023: 20 trials of vitamin C on its own, all measuring blood pressure. Several were in people with high blood pressure or diabetes, and its abstract gives no separate number for healthy people. An earlier review counted 29 trials, all of pills or other vitamin C taken by mouth.",
+   "studies_basis": "Lbban 2023: 20 trials of vitamin C on its own, all measuring blood pressure. Several were in people with high blood pressure or diabetes, and its abstract gives no separate number for healthy people. An earlier review counted 29 trials of vitamin C taken by mouth, about half of them on its own, and gives a separate result for people without high blood pressure.",
    "participants": 890,
    "consistency": "moderate",
    "quality": "some_concerns",
@@ -527,7 +527,7 @@
    "grade_override": null,
    "grade_reason": "Twenty trials together show a small drop, but they were short and small, and the one five-year trial we found saw no drop. The two big long trials did not see fewer heart attacks or strokes.",
    "safety_label": null,
-   "effect_number": "Systolic -3.0 mmHg (95% CI -4.7 to -1.3), 20 trials. High blood pressure: -3.2 (-5.2 to -1.2). Diabetes: -4.6 (-8.9 to -0.3). Older review of oral vitamin C only: -3.8 (-5.3 to -2.4), 29 trials.",
+   "effect_number": "Systolic -3.0 mmHg (95% CI -4.7 to -1.3), 20 trials. High blood pressure: -3.2 (-5.2 to -1.2). Diabetes: -4.6 (-8.9 to -0.3). Older review of vitamin C by mouth: -3.8 (-5.3 to -2.4), 29 trials, many with other vitamins added. Vitamin C alone: -2.6 (-3.8 to -1.4), 16 trials.",
    "real_life": "About 3 points off the top number. Going from 130 to 127, for example.",
    "groups": [
     {
@@ -539,8 +539,8 @@
      "finding": "About 5 points off the top number, though it could be much less."
     },
     {
-     "group": "Healthy people",
-     "finding": "We found no separate number, so the drop may be smaller for you."
+     "group": "People without high blood pressure",
+     "finding": "About 3 points off the top number, across 18 trials in an older review. That review included people with diabetes or heart disease, and many of its trials added other vitamins, so it may be less for you."
     }
    ],
    "dose": "About 750 mg a day on average",
@@ -2925,7 +2925,7 @@
  "proposed_claims": [],
  "unsure": [
   "Cold Duration and Respiratory Infections use hand-counted floors (15+ and 18+) because the Cochrane review reports comparisons, not trials. Two results in the lists come from a review (Ritzel 1961, Coulehan 1974).",
-  "Cold Duration went from B to C on 2026-12-29, a close call. The Cochrane 2013 adult pool is 8% (0.56 days on a 7-day cold, 0.2 to 0.8) against a line of 0.5. Hemilä 2023 found no change in overall length, but in only five comparisons picked for a clear effect on severe symptoms, and it gives no figure in its text. Abioye 2021 (9%) mixes daily use with treatment trials; its 1,000 to 2,000 mg group is 7% (0.1 to 14) and its 2,000 mg and up group 5% (not clear). The full Cochrane text would settle its adult trial list and spread.",
+  "Cold Duration went from B to C on 2026-12-29, a close call. The Cochrane 2013 adult pool is 8% (0.56 days on a 7-day cold, 0.2 to 0.8) against a line of 0.5. Hemilä 2023 found no change in overall length, but in only five comparisons picked for a clear effect on severe symptoms, and it gives no figure in its text. Abioye 2021 (9%) mixes daily use with treatment trials; its 1,000 to 2,000 mg group is 7% (0.1 to 14) and its 2,000 mg and up group 5% (not clear). The full Cochrane text puts the adult result at 7.7% (3.7 to 12) with no clear spread between trials, and at about 7% (0.49 days) once two trials are left out, right at our line. So it stays a C.",
   "Gomez-Cabrera 2008 (PMID 18175748) could not be opened in full. Its abstract says 5 of the 14 men took vitamin C, while the 2012 review says 9 did, so the page only says 14 men. If the full text compares the two groups of men, Endurance and the training myth should be checked again.",
   "Uric Acid: the 2021 review of 16 trials needs its full text for the size of the drop. Some lab methods can misread uric acid when there is vitamin C in the blood.",
   "Inflammation: both pooled numbers include vitamin C by vein or from food. A pool of pills alone might land under the 0.3 line, which would make it a D.",
@@ -2935,7 +2935,7 @@
   "Funding statements for the two Ester-C and calcium ascorbate sources could not be seen on the journal pages. What is shown comes from OpenAlex and from the methods text.",
   "Hemoglobin and ferritin are not in the cut-off table either. No standardized number was available, so trivial rests on the authors calling the gain likely clinically insignificant.",
   "We did not find a trial on finger-stick meters after oral vitamin C; those reports involve vitamin C by vein.",
-  "Blood Pressure: no separate number for people with normal blood pressure. The full text of Juraschek 2012 or Lbban 2023 would settle whether B holds for a healthy adult: under 2 points there would make it doubtful. Lbban 2023 cites the five-year Kim 2002 trial, but we could not see whether it is in the pool."
+  "Blood Pressure: Lbban 2023 cites the five-year Kim 2002 trial, but we could not see whether it is in the pool."
  ],
  "search_log": [
   {

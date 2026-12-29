@@ -40,7 +40,7 @@
    ],
    "dose": "About 10 g of psyllium a day, split before meals",
    "duration": "About 4 weeks or more",
-   "plain_english": "Psyllium lowers LDL, the \"bad\" cholesterol, by roughly 9 to 13 points. The catch is the dose: trials typically used about 10 g a day. That's around 3 servings of a typical powder, or 20 or more capsules. A few capsules a day is far less than what was tested.",
+   "plain_english": "Psyllium lowers LDL, the \"bad\" cholesterol, by roughly 9 to 13 points. The catch is the dose: trials typically used about 10 g a day. That's around 3 servings of a typical powder, or 20 or more capsules, which is more than capsule labels allow in a day. A few capsules a day is far less than what was tested.",
    "sources": [
     {
      "pmid": "30239559",
@@ -470,7 +470,7 @@
      "finding": "No clear change."
     }
    ],
-   "dose": "About 10 to 15 g a day, before meals: about 3 to 4 servings of powder, or roughly 20 to 30 capsules",
+   "dose": "About 10 to 15 g a day, before meals: about 3 to 4 servings of powder. Capsule labels stop at about 8 g a day",
    "duration": "6 to 12 weeks",
    "plain_english": "If your blood sugar is normal, don't expect a change. If you have type 2 diabetes it can lower it, but it doesn't replace your medicine. The gel slows how fast sugar from a meal gets into your blood. If you take diabetes medicine, talk to your doctor first, because the two together could take you too low.",
    "sources": [
@@ -1334,7 +1334,7 @@
    ],
    "dose": "Any dose without enough water",
    "duration": "Minutes to hours for the throat",
-   "plain_english": "Psyllium swells into a thick gel, and without enough water it can block your throat or bowel. Take every dose, capsules too, with a full glass of water, and skip it if you have trouble swallowing. Get emergency help if you have chest pain, vomiting, or trouble swallowing or breathing after taking it. Do the same for belly pain and swelling, vomiting, or if you can't pass stool or gas.",
+   "plain_english": "Psyllium swells into a thick gel, and without enough water it can block your throat or bowel. Take every dose with a full glass of water, swallow capsules one at a time, and skip it if you have trouble swallowing. Get emergency help if you have chest pain, vomiting, or trouble swallowing or breathing after taking it. Do the same for belly pain and swelling, vomiting, or if you can't pass stool or gas.",
    "sources": [
     {
      "pmid": "17450664",
@@ -1609,7 +1609,7 @@
   }
  ],
  "dosing": {
-  "typical": "For cholesterol or constipation, aim for about 10 g of psyllium a day, or a little more. That's about 3 servings of a typical powder, at 3.4 g in a rounded teaspoon. Capsules in two studies held only about half a gram each. Brands differ, so check the grams on your own label. Start with one serving a day and add more over a week or two, so your gut can get used to it.",
+  "typical": "For cholesterol or constipation, aim for about 10 g of psyllium a day, or a little more. That's about 3 servings of a typical powder, at 3.4 g in a rounded teaspoon. The US store-brand capsules we checked hold only about half a gram each. Brands differ, so check the grams on your own label. Start with one serving a day and add more over a week or two, so your gut can get used to it.",
   "timing": "Mix each serving into at least 8 oz (a full glass) of water and drink it right away, before it turns to gel. Never swallow it dry. Split the day's amount over 2 or 3 servings instead of taking it all at once.",
   "with_food": "Take it just before meals if you want help with cholesterol, blood sugar or hunger. That's how many of those trials did it. For constipation, any time of day is fine as long as you drink enough.",
   "sources": [
@@ -1762,7 +1762,7 @@
   },
   {
    "form": "Capsules",
-   "what_we_know": "Handy, but tiny doses. At about half a gram each, as in two studies, 5 capsules give you around 2.5 g. One study found that 12 g took 28 capsules, too many for people to swallow every day. Check the grams on your own label.",
+   "what_we_know": "Handy, but tiny doses. The US store-brand capsules we checked hold about half a gram each, so 5 give you around 2.5 g. Swallow them one at a time with a full glass of water. Those labels stop at 5 capsules, up to 3 times a day, or about 8 g, so powder is the easier way to reach 10 g. One study found that 12 g took 28 capsules, too many for people to swallow every day. Check the grams on your own label.",
    "sources": [
     {
      "pmid": "22848584",
@@ -1852,7 +1852,7 @@
   }
  ],
  "safety": {
-  "upper_limit": "There's no official limit. Trials often used 7 to 20 g a day. In one, 15 g a day for 3 months didn't lower people's vitamin and mineral levels.",
+  "upper_limit": "We found no official limit. For constipation, US labels we checked stop at 3 Metamucil packets a day (about 10 g) or 15 store-brand capsules (about 8 g). Trials often used 7 to 20 g a day. In one, 15 g a day for 3 months didn't lower people's vitamin and mineral levels.",
   "side_effects": "The common ones are mild: bloating, gas and feeling full. The serious one is a blocked throat or bowel, which a full glass of water with each dose helps prevent. The Choking row lists the warning signs.",
   "interactions": "Psyllium may keep some medicines from being absorbed fully, though few have been tested. Labels usually say to take pills at least 2 hours before or after it. That gap is standard label advice, not a tested number. In small tests it made little or no difference to digoxin (a heart medicine) and levothyroxine (a thyroid medicine). Ask your pharmacist if you take one where small changes matter, like lithium or a blood thinner. With diabetes medicine, your sugar could drop too low.",
   "talk_to_clinician_first": "Don't take it if you have trouble swallowing, a narrowed throat or gut, or a bowel blockage. Ask first if you have Parkinson's disease, take diabetes medicine or have had bowel polyps. In one 3-year trial, polyps came back in 29% of people on a small dose, 3.5 g a day, against 20% on placebo. That's a borderline result from a single trial, and it's about polyps, not cancer. Also see a doctor about constipation with bleeding, strong pain or weight loss, or that comes on suddenly.",
@@ -2193,9 +2193,7 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Check before launch: capsule size. Two studies used capsules of about 0.5 g (de Bock 2012) and 0.43 g (Ahlin 2021), but both were made for research. US store products were seen only in web search results, so open a few real labels.",
-  "Check before launch: the 2-hour gap from medicines comes from US product labels and drug guides seen only in web search results. ConsumerLab's page gives different advice: at least 1 hour before or 4 hours after psyllium. No study we found tested any gap. One opened US label would settle it.",
-  "Check before launch: the FDA's label rule on choking (21 CFR 201.319). fda.gov, govinfo.gov, dailymed.nlm.nih.gov and law.cornell.edu are blocked in this session, so the page doesn't say what the FDA requires on labels.",
+  "The FDA's label rule on choking (21 CFR 201.319) wasn't opened, so the page doesn't say what the FDA requires. Seven US labels opened on DailyMed all carry the same choking warning, and the page's advice matches it.",
   "Lead: the page names ConsumerLab's 2024 test (free summary read, 4 of 9 psyllium products over its limits), but it has no DOI and the results by brand are for members only. The only citable source is a Korean survey read as an abstract, which doesn't give lead per psyllium product. An open copy would help.",
   "Lithium: two 1990 case letters exist (PMID 1968148 and 2399524) but have no abstract, so the page only says to ask a pharmacist.",
   "Constipation: Ashraf 1997 is counted as a benefit from a Cochrane review's summary. Its own abstract doesn't mention a placebo, and only 7 of its 12 patients had confirmed constipation.",
@@ -2294,6 +2292,11 @@
    "tool": "WebFetch",
    "query": "consumerlab.com psyllium review, free summary",
    "results": "lead in all products, 4 of 9 psyllium products over its limits, tested in 2024"
+  },
+  {
+   "tool": "DailyMed",
+   "query": "psyllium labels, opened in full: Metamucil packets a9824f73 and 12d030b0; store-brand capsules Target a581116a, Meijer 32a2ffe1, Sam's West 2aaf5d99, Publix 55f98d3f, Raritan 22e927bd",
+   "results": "Packets 3.4 g, up to 3 a day. Capsules about 0.52 g, 5 at a time swallowed one by one, up to 3 times a day. 8 oz of water, choking warning, 2 hours from other medicines. All five capsules carry the same imprint (RP119), so they look like one capsule under five names"
   }
  ]
 }

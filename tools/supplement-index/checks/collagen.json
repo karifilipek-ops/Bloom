@@ -424,6 +424,59 @@
      "quote": "None of the samples exceeded EU regulatory limits"
     }
    ]
+  },
+  {
+   "id": "n1",
+   "where": "rows/heavy-metals: grade, effect, direction, quality, safety_label, grade_reason, studies_basis, effect_number, plain_english, counter_evidence, groups (one added)",
+   "now": {
+    "effect": "too_little_research",
+    "direction": "neutral",
+    "quality": "some_concerns",
+    "grade": "Unclear",
+    "safety_label": "Traces in fish collagen",
+    "studies_basis": "No human trials, so the count is 0. One lab study we could open tested marine collagen supplements (Cammilleri 2025, 4 brands plus one lab-made extract, 120 samples). We found none we could open on cow or pig powders.",
+    "grade_reason": "In the one lab study we could open, every fish collagen sample had some lead and arsenic, but all were under European limits. Cow and pig powders, the most common kind, are the gap. That's too little testing to call it safe or risky.",
+    "effect_number": "Fish collagen: lead 0.138 mg/kg on average, arsenic 0.591 mg/kg (EU limit for lead in supplements 3 mg/kg). 10 g a day works out to about 1.4 micrograms of lead.",
+    "plain_english": "Collagen comes from skin, scales and bones, which can carry traces of metals. The fish collagen we have results for was under European limits, but only four brands were tested. Pick a powder with an outside lab's test results for lead, arsenic and cadmium, especially if you take it every day or you're pregnant.",
+    "counter_evidence": "The same authors call the lead levels alarming in their conclusion, even though every sample passed."
+   },
+   "should_be": {
+    "effect": "small",
+    "direction": "worsens",
+    "quality": "serious_concerns",
+    "grade": "Caution",
+    "safety_label": "Lead found in some products",
+    "studies_basis": "No human trials, so the count is 0. This caution rests on two sets of product tests: a 2025 report by the US nonprofit Clean Label Project (160 protein powders, collagen among them) and one lab study of marine collagen (Cammilleri 2025, 4 brands plus one lab-made extract, 120 samples). The report is on the group's own website, not in a science journal, so we name it but don't list it as a source. The group also certifies protein powder brands.",
+    "grade_reason": "In a 2025 US report, 26% of collagen powders were over California's strict warning level for lead. The report wasn't published in a science journal and doesn't say how far over they were. In a separate lab study, the fish collagen had some lead and arsenic too, but all of it was under European limits.",
+    "effect_number": "US powders over California's warning level for lead: 26% of collagen, 28% of whey, 77% of plant-based. Fish collagen: lead 0.138 mg/kg on average, arsenic 0.591 mg/kg (EU limit for lead in supplements 3 mg/kg). 10 g a day works out to about 1.4 micrograms of lead.",
+    "plain_english": "Some collagen powders contain lead. In a 2025 US report, about 1 in 4 were over California's warning level, which is a strict one. That's about the same as whey and much better than plant protein powders. Pick a powder with an outside lab's test results for lead, arsenic and cadmium, especially if you take it every day or you're pregnant.",
+    "counter_evidence": "The fish and jellyfish collagen in the lab study was all under European limits, and the authors call it safe at the recommended dose, though they also call the lead levels alarming. The 2025 US report itself says whey and collagen powders that aren't chocolate flavored had the least lead.",
+    "groups_added": [
+     {
+      "group": "Collagen powders sold in the US",
+      "finding": "26% were over California's warning level for lead in a 2025 report. It doesn't say how far over they were, or whether the collagen came from cows, pigs or fish."
+     }
+    ]
+   },
+   "why": "US collagen powders have been tested, and about a quarter were over a lead warning level. The page said fish collagen was all there was and called the risk unknown.",
+   "kind": "grade",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://cleanlabelproject.org/protein-study/",
+     "quote": "Percentage of Protein Powders Testing Over Prop 65 Lead levels ... 26% Collagen Protein Powders",
+     "read": "full_text",
+     "note": "The '...' skips the other types' figures. The PDF shows the same 26% in its graphics on pages 3 and 5."
+    },
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://cleanlabelproject.org/wp-content/uploads/CleanLabelProject_ProteinStudyWhitepaper_010625.pdf",
+     "quote": "Based on our study, the products with the least lead are whey or collagen based protein powders that are not chocolate flavored.",
+     "read": "full_text"
+    }
+   ]
   }
  ],
  "unsure": [
@@ -434,8 +487,8 @@
   },
   {
    "line": "Heavy metals: the Clean Label Project tests of US collagen powders (a 2020 paper",
-   "verdict": "matters",
-   "note": "Still can't open cleanlabelproject.org (host blocked). A web search summary gives 26% of collagen powders over California's lead level in the 2025 report, and 4 of 30 products in 2020. That isn't an opened source. If the report confirms it, Unclear should become Caution, as on nearly every other Heavy Metals row, and the page's 'gap' on cow and pig powders closes."
+   "verdict": "settled",
+   "note": "n1. The 2025 report confirms 26%, so Caution. The 2020 paper wasn't opened and isn't used."
   },
   {
    "line": "The full text of Myung 2025 (the skin review split by funding) wasn't available,",
@@ -487,7 +540,8 @@
   {
    "url": "https://cleanlabelproject.org/wp-content/uploads/CleanLabelProject_ProteinStudyWhitepaper_010625.pdf",
    "would_settle": "Share of US collagen powders over California's lead level; Heavy Metals Unclear or Caution",
-   "matters": true
+   "matters": false,
+   "settled": "Opened 2026-12-29 (n1): 26%. Unclear became Caution."
   },
   {
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10316718/",
@@ -505,7 +559,7 @@
    "matters": false
   }
  ],
- "grades": "all hold (Joint Pain C needs a corrected reason; Heavy Metals would go Unclear to Caution if the Clean Label report could be opened)",
+ "grades": "Heavy Metals: Unclear to Caution (n1). All others hold; Joint Pain C has its corrected reason.",
  "decisions": [
   {
    "id": "c1",
@@ -632,6 +686,19 @@
    "why": "The paper compares only with EU limits (3 mg/kg for lead). The fish collagen line inside the row had the same gap and now says European too.",
    "evidence_pmids": [
     "40292256"
+   ]
+  },
+  {
+   "id": "n1",
+   "verdict": "confirmed",
+   "why": "26% is in the PDF twice and on the study page. By the rubric, Unclear is for something nobody has measured; this has been measured, and a quarter over a legal warning level is 'a signal not yet settled', so Caution. All eight other Heavy Metals rows are Caution on the same kind of product tests, psyllium on 4 of 9 products over a testing company's limits. Quality set to serious concerns: not peer reviewed, no amounts, no serving size, and the group sells certification. Changed from the proposal: 'far better' to 'much better', the report's weak points said in the row, and counter_evidence rewritten, since what speaks against a Caution is that fish collagen passed. The report never gives the animal source, so it doesn't close the cow and pig gap as the check file expected.",
+   "evidence_pmids": [
+    "40292256"
+   ],
+   "evidence_urls": [
+    "https://cleanlabelproject.org/wp-content/uploads/CleanLabelProject_ProteinStudyWhitepaper_010625.pdf",
+    "https://cleanlabelproject.org/protein-study/",
+    "https://cleanlabelproject.org/protein-powder-v2-category-tested-products/"
    ]
   }
  ]

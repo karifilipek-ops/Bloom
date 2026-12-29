@@ -5,8 +5,8 @@
   {
    "pmid": "18851852",
    "who": "Kumar 2009, 524 pregnant women, 2 g calcium vs placebo. Retracted Nov 2024",
-   "in": "Cited by Kongwattanakul 2024 (Preterm Birth main number); also by Woo Kinshella 2022, Zhu 2024 and Wright 2024 (Preeclampsia). Citation seen in OpenAlex; inclusion in the pools not confirmed",
-   "effect_on_us": "Preterm Birth: could push RR 0.80 (upper limit 0.99) to unclear. Grade C holds; wording needs c1 and c2. Preeclampsia: rests on Cluver 2025, which dropped 9 trials over trust, so D holds."
+   "in": "Cited by Kongwattanakul 2024 (Preterm Birth main number); also by Woo Kinshella 2022, Zhu 2024 and Wright 2024 (Preeclampsia). Citation seen in OpenAlex; inclusion in the pools not confirmed Update 2026-12-29: confirmed as one of Kongwattanakul's 11 preterm trials.",
+   "effect_on_us": "Preterm Birth moved from C to D (n1). Preeclampsia rests on Cluver 2025, which left Kumar out, so its D holds."
   },
   {
    "pmid": "26808666",
@@ -274,6 +274,116 @@
      "quote": "n = 264 female students with PMS residing in the Ilam University dormitories were randomly allocated to 4 treatments"
     }
    ]
+  },
+  {
+   "id": "n1",
+   "where": "rows/preterm-birth/grade (with effect, direction, studies, participants, consistency, studies_basis)",
+   "now": "C, mixed, improves, 11 studies, 15379 people, low consistency",
+   "should_be": "D, none, neutral, 6 studies, 15074 people, moderate consistency. Cluver 2025 (Cochrane): 6 trials of calcium against placebo that counted births before 37 weeks. A 2024 Cochrane review counted 11, but one of those has been retracted.",
+   "why": "The only clear pooled drop includes a retracted trial. Without it no pooled result is clear of no effect.",
+   "kind": "grade",
+   "evidence": [
+    {
+     "pmid": "39560075",
+     "doi": "10.1002/14651858.CD007079.pub4",
+     "quote": "Eleven studies reported this outcome (Belizan 1991; Boggess 1997; Crowther 1999; Kumar 2009;"
+    },
+    {
+     "pmid": "41330480",
+     "doi": "10.1002/14651858.CD001059.pub6",
+     "quote": "RR 0.83, 95% CI 0.65 to 1.05; 6 RCTs, 15,074 women; very low-certainty evidence"
+    }
+   ]
+  },
+  {
+   "id": "n2",
+   "where": "rows/preterm-birth/effect_number",
+   "now": "Before 37 weeks: RR 0.80 (95% CI 0.65 to 0.99). In the other review: RR 0.83 (0.65 to 1.05), or 0.97 (0.85 to 1.11) in large trials only",
+   "should_be": "Before 37 weeks: RR 0.83 (95% CI 0.65 to 1.05), 6 trials. Large trials only: RR 0.97 (0.85 to 1.11), 4 trials. A 2024 review's 0.80 (0.65 to 0.99) includes a retracted trial",
+   "why": "The headline number rested partly on a retracted trial.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "39560075",
+     "doi": "10.1002/14651858.CD007079.pub4",
+     "quote": "Eleven studies reported this outcome (Belizan 1991; Boggess 1997; Crowther 1999; Kumar 2009;"
+    },
+    {
+     "pmid": "41330480",
+     "doi": "10.1002/14651858.CD001059.pub6",
+     "quote": "RR 0.97, 95% CI 0.85 to 1.11; 4 RCTs, 14,429 women; high-certainty evidence"
+    }
+   ]
+  },
+  {
+   "id": "n3",
+   "where": "rows/preterm-birth/real_life",
+   "now": "One review puts it at about a fifth fewer early births. The newest one found no clear drop, and next to none in the four big trials.",
+   "should_be": "About 17 fewer early births per 1,000 pregnancies on paper, but it could be anywhere from 35 fewer to 5 more. In the four big trials it was about 3 fewer.",
+   "why": "'A fifth fewer' came from the pool with the retracted trial.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "41330480",
+     "doi": "10.1002/14651858.CD001059.pub6",
+     "quote": "resulting in 17 fewer preterm deliveries per 1000 mothers (from 35 fewer to 5 more"
+    },
+    {
+     "pmid": "41330480",
+     "doi": "10.1002/14651858.CD001059.pub6",
+     "quote": "resulting in 3 fewer preterm deliveries before 37 weeks per 1000 mothers (from 15 fewer to 11 more"
+    }
+   ]
+  },
+  {
+   "id": "n4",
+   "where": "rows/preterm-birth/groups/0/finding",
+   "now": "No difference in 3 trials (RR 1.03, 0.79 to 1.35).",
+   "should_be": "No clear difference in 4 trials with 13,787 women.",
+   "why": "The newer review has a larger and cleaner figure for births before 34 weeks.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "41330480",
+     "doi": "10.1002/14651858.CD001059.pub6",
+     "quote": "The pooled effect was RR 0.93 (95% CI 0.71 to 1.22; P = 0.60; I2 = 35%; 4 RCTs, 13,787 women"
+    }
+   ]
+  },
+  {
+   "id": "n5",
+   "where": "rows/preterm-birth/plain_english and grade_reason",
+   "now": "Calcium might slightly lower the chance of an early birth, but the reviews don't agree. One found a drop that only just stands out from chance. A newer, stricter one found no clear drop, and almost none in the big trials. It's a question for whoever is looking after your pregnancy. | Two recent Cochrane reviews disagree, and the biggest trials show next to no difference.",
+   "should_be": "Calcium hasn't been shown to prevent early births. The newest and strictest review found no clear drop, and almost none in the big trials. A slightly earlier one did find a drop, but it included a trial that has since been retracted. If you've been told to take calcium in pregnancy, keep taking it, and ask your midwife or doctor if you're unsure. | The newest review found no clear drop, and its four big trials show little to no difference. A 2024 review did find a drop, but it included a trial that has since been retracted.",
+   "why": "The page presented the two reviews as an even split.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "39560075",
+     "doi": "10.1002/14651858.CD007079.pub4",
+     "quote": "Eleven studies reported this outcome (Belizan 1991; Boggess 1997; Crowther 1999; Kumar 2009;"
+    },
+    {
+     "pmid": "41330480",
+     "doi": "10.1002/14651858.CD001059.pub6",
+     "quote": "as it had been retracted by the journal (Kumar 2009"
+    }
+   ]
+  },
+  {
+   "id": "n6",
+   "where": "rows/preterm-birth/counter_evidence and sources; unsure",
+   "now": "Cluver 2025 (Cochrane) left out 20 older trials, 9 of them because the reviewers couldn't trust the data. The 6 that were left, with 15,074 women, showed no clear drop in births before 37 weeks (RR 0.83, 0.65 to 1.05), and the 4 large ones showed little to no difference. The good result in the other review is shaky too. In its 2015 version, all 13 trials together showed no clear drop, and the gain appeared only after 2 with unclear methods were taken out. That review also cites a trial of 524 women that reported far fewer early births and was retracted in November 2024. We couldn't confirm whether it's one of the 11.",
+   "should_be": "A 2024 Cochrane review of 11 trials found about a fifth fewer births before 37 weeks. But one of the 11, a trial of 524 women that reported far fewer early births, was retracted in November 2024. By our own estimate, the drop is no longer clear without it. In the 2015 version of that review, all 13 trials together showed no clear drop, and the gain appeared only after 2 with unclear methods were taken out.",
+   "why": "It is now known that the retracted trial is in the pool.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "39560075",
+     "doi": "10.1002/14651858.CD007079.pub4",
+     "quote": "Eleven studies reported this outcome (Belizan 1991; Boggess 1997; Crowther 1999; Kumar 2009;"
+    }
+   ]
   }
  ],
  "unsure": [
@@ -314,8 +424,8 @@
   },
   {
    "line": "Cochrane reviews and several others were read as abstracts, because the full tex",
-   "verdict": "matters",
-   "note": "Only for Kongwattanakul 2024 (PMC11574946): the full text would show whether retracted Kumar 2009 is in the 11 trials and what happens to 0.80 without it. Abstracts are enough for the rest."
+   "verdict": "settled",
+   "note": "Kumar 2009 is in the 11 trials. Preterm Birth moved to D, see n1. Abstracts are enough for the rest."
   },
   {
    "line": "Scite check pending: the call limit was used up. All 87 papers were found in Ope",
@@ -335,27 +445,30 @@
   {
    "line": "Cancer Risk and Preterm Birth: the summaries we could open don't give the counts",
    "verdict": "accept",
-   "note": "No figure is claimed on the page."
+   "note": "Preterm Birth now has numbers per 1,000. No figure is claimed for Cancer Risk."
   }
  ],
  "blocked": [
   {
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11574946/",
    "would_settle": "Whether retracted Kumar 2009 is among the 11 preterm trials in Kongwattanakul 2024, and its weight",
-   "matters": true
+   "matters": false,
+   "settled": "2026-12-29: Kumar 2009 is one of the 11 trials. The forest plot is still unseen, so the result without it is our own estimate."
   },
   {
    "url": "https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD007079.pub4/full",
    "would_settle": "Same",
-   "matters": true
+   "matters": false,
+   "settled": "2026-12-29: answered another way, see n1."
   },
   {
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12672055/",
    "would_settle": "Which 9 trials Cluver 2025 dropped over trust, and its low-calcium-diet results",
-   "matters": false
+   "matters": false,
+   "settled": "2026-12-29: figures for early births confirmed. The list of 9 dropped trials wasn't needed."
   }
  ],
- "grades": "all hold",
+ "grades": "Preterm Birth C to D (2026-12-29, second round); all others hold",
  "decisions": [
   {
    "id": "c1",
@@ -388,6 +501,61 @@
     "33312465",
     "38684926",
     "42151944"
+   ]
+  },
+  {
+   "id": "n1",
+   "verdict": "confirmed",
+   "why": "Kumar 2009 is listed in the results sentence of the 11 trials. Checked through Europe PMC's full-text phrase search: the exact wording and numbers matched, altered versions did not. The page itself showed a browser check, so the paper was not read end to end. The Cluver figures are in its abstract. Removing Kumar by my own sum gives 0.82 to 0.86 with the upper end between 1.03 and 1.07, whichever spread between trials is assumed. By RUBRIC.md an effect whose range isn't clear of no effect is none, so D, like Preeclampsia on the same review.",
+   "evidence_pmids": [
+    "39560075",
+    "41330480",
+    "18851852",
+    "39558631"
+   ]
+  },
+  {
+   "id": "n2",
+   "verdict": "confirmed",
+   "why": "All figures are in the two abstracts.",
+   "evidence_pmids": [
+    "41330480",
+    "39560075"
+   ]
+  },
+  {
+   "id": "n3",
+   "verdict": "confirmed",
+   "why": "Checked through Europe PMC's full-text phrase search: the exact wording and numbers matched, altered versions did not. The page itself showed a browser check, so the paper was not read end to end.",
+   "evidence_pmids": [
+    "41330480"
+   ]
+  },
+  {
+   "id": "n4",
+   "verdict": "confirmed",
+   "why": "The 0.93 result sits under the before-34-weeks heading, just ahead of the before-28-weeks one. Checked through Europe PMC's full-text phrase search: the exact wording and numbers matched, altered versions did not. The page itself showed a browser check, so the paper was not read end to end. The visitor line leaves out the statistics.",
+   "evidence_pmids": [
+    "41330480"
+   ]
+  },
+  {
+   "id": "n5",
+   "verdict": "partly",
+   "why": "Applied with changes. 'The one review that found a drop' was wrong: the 2018 Cochrane review also reported fewer early births. The 2024 review is called slightly earlier, not older, and the text is cut to four sentences.",
+   "evidence_pmids": [
+    "39560075",
+    "41330480",
+    "30277579"
+   ]
+  },
+  {
+   "id": "n6",
+   "verdict": "partly",
+   "why": "Applied, with our estimate in plain words and no range. The sources stay marked as read in abstract, because I could only confirm sentences from the full papers, not read them.",
+   "evidence_pmids": [
+    "39560075",
+    "18851852"
    ]
   }
  ],

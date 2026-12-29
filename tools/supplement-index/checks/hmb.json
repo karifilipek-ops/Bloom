@@ -138,6 +138,14 @@
    "for": "Endurance",
    "confirms": false,
    "note": "Belongs in the count (c2)."
+  },
+  {
+   "pmid": "29420925",
+   "doi": "10.1139/apnm-2017-0867",
+   "how": "full_text",
+   "for": "Recovery",
+   "confirms": false,
+   "note": "Accepted manuscript from the University of Toronto repository. HMB beat placebo on work capacity, not on jump, strength or swelling."
   }
  ],
  "changes": [
@@ -230,18 +238,183 @@
      "quote": "Asadi et al., 2017 [10] Japan Randomized controlled trial (RCT) Double blinded (DB)"
     }
    ]
+  },
+  {
+   "id": "n1",
+   "where": "rows/recovery/effect and grade",
+   "now": "effect none, grade D",
+   "should_be": "effect mixed, grade C",
+   "why": "Correia 2018, read in full, beat placebo on work capacity. Trials with no benefit fall from 6 of 9 to 5 of 9, under the two-thirds line.",
+   "kind": "grade",
+   "evidence": [
+    {
+     "pmid": "29420925",
+     "doi": "10.1139/apnm-2017-0867",
+     "quote": "WC was significantly lower on PLA compared to HMB-FA 24 hours (p = 0.039), 48 hours (p = 0.021), and 72 hours (p = 0.048) after exercise protocol."
+    }
+   ]
+  },
+  {
+   "id": "n2",
+   "where": "rows/recovery/counted_trials (Correia 2018)",
+   "now": "none",
+   "should_be": "split",
+   "why": "Beat placebo on work capacity, not on jump height, top strength or swelling.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "29420925",
+     "doi": "10.1139/apnm-2017-0867",
+     "quote": "WC was significantly lower on PLA compared to HMB-FA 24 hours (p = 0.039), 48 hours (p = 0.021), and 72 hours (p = 0.048) after exercise protocol."
+    },
+    {
+     "pmid": "29420925",
+     "doi": "10.1139/apnm-2017-0867",
+     "quote": "No significant HMB-FA effects were noted for muscle swelling, muscle strength, and muscle performance after a high-intensity exercise."
+    }
+   ]
+  },
+  {
+   "id": "n3",
+   "where": "rows/recovery/studies_basis",
+   "now": "Counted by hand, because pooled reviews only cover blood markers. Placebo-controlled trials of HMB alone that measured how strength, work capacity or readiness came back after hard exercise. Better than placebo in 3: Wilson 2013, Tsuchiya 2019, Tsuchiya 2021. No benefit in 6: Paddon-Jones 2001, Wilson 2009, Henning 2010 (a conference abstract), Gonzalez 2014, Correia 2018, Tritto 2019. Correia 2018 says work capacity was back to normal within 24 hours on HMB and not on placebo, but its summary doesn't compare the two groups directly, so it counts as no benefit. We couldn't open the full paper. Left out: mixes, one trial that compared HMB only with whey protein, and Tartibian 2023, which found wrestlers felt more recovered but hasn't been peer reviewed.",
+   "should_be": "Counted by hand, because pooled reviews only cover blood markers. Placebo-controlled trials of HMB alone that measured how strength, work capacity or readiness came back after hard exercise. Better than placebo in 3: Wilson 2013, Tsuchiya 2019, Tsuchiya 2021. Split in 1: Correia 2018 beat placebo on work capacity, meaning total work over 30 hard leg extensions, but not on jump height or top strength. No benefit in 5: Paddon-Jones 2001, Wilson 2009, Henning 2010 (a conference abstract), Gonzalez 2014, Tritto 2019. Left out: mixes, one trial that compared HMB only with whey protein, and Tartibian 2023, which found wrestlers felt more recovered but hasn't been peer reviewed.",
+   "why": "It said the paper couldn't be opened and gave no comparison between groups.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "29420925",
+     "doi": "10.1139/apnm-2017-0867",
+     "quote": "WC was significantly lower on PLA compared to HMB-FA 24 hours (p = 0.039), 48 hours (p = 0.021), and 72 hours (p = 0.048) after exercise protocol."
+    }
+   ]
+  },
+  {
+   "id": "n4",
+   "where": "rows/recovery/grade_reason",
+   "now": "Six of nine small trials found recovery was no faster than on placebo, and no review has pooled them. This is a close call: one more good trial could lift it to a C.",
+   "should_be": "Nine small trials that disagree, and no review has pooled them. Three beat placebo, one beat it on one test out of three, and five found no difference.",
+   "why": "Follows n1 and n2.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "29420925",
+     "doi": "10.1139/apnm-2017-0867",
+     "quote": "WC was significantly lower on PLA compared to HMB-FA 24 hours (p = 0.039), 48 hours (p = 0.021), and 72 hours (p = 0.048) after exercise protocol."
+    }
+   ]
+  },
+  {
+   "id": "n5",
+   "where": "rows/recovery/effect_number and real_life",
+   "now": "No pooled number exists. 3 of 9 trials beat placebo. | Most trials saw no difference. In the best one, 20 untrained men's arm strength was still down 26% three days after a brutal workout with HMB and down 49% with placebo.",
+   "should_be": "No pooled number exists. Of 9 trials, 3 beat placebo, 1 was split and 5 found no difference. | Five of nine trials saw no difference. In the best one, 20 untrained men's arm strength was still down 26% three days after a brutal workout with HMB and down 49% with placebo.",
+   "why": "Follows n2.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "29420925",
+     "doi": "10.1139/apnm-2017-0867",
+     "quote": "WC was significantly lower on PLA compared to HMB-FA 24 hours (p = 0.039), 48 hours (p = 0.021), and 72 hours (p = 0.048) after exercise protocol."
+    }
+   ]
+  },
+  {
+   "id": "n6",
+   "where": "rows/recovery/groups/1 (Trained lifters)",
+   "now": "Three of four trials found no benefit over placebo. In the other, 20 lifters felt more ready to train two days after a hard session.",
+   "should_be": "Two of four trials found no benefit over placebo. In one of the others, 20 lifters felt more ready to train two days after a hard session. In the other, 23 trained men took one 3 g dose or a placebo before a brutal jump workout. The HMB group's legs could do more total work for the next three days, but jump height and top strength came back just as fast on placebo.",
+   "why": "'Three of four found no benefit' is no longer right.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "29420925",
+     "doi": "10.1139/apnm-2017-0867",
+     "quote": "WC was significantly lower on PLA compared to HMB-FA 24 hours (p = 0.039), 48 hours (p = 0.021), and 72 hours (p = 0.048) after exercise protocol."
+    },
+    {
+     "pmid": "29420925",
+     "doi": "10.1139/apnm-2017-0867",
+     "quote": "No significant HMB-FA effects were noted for muscle swelling, muscle strength, and muscle performance after a high-intensity exercise."
+    }
+   ]
+  },
+  {
+   "id": "n7",
+   "where": "rows/recovery/plain_english",
+   "now": "HMB probably won't get you back to full strength sooner. Most small trials found recovery was no faster than with placebo, and people don't feel less sore either way. The one bright spot is people new to lifting who took it for at least 2 weeks before a brutal workout, but both of those studies come from one lab.",
+   "should_be": "HMB might help you bounce back a little sooner, but don't count on it. Five of nine small trials found recovery was no faster than with placebo, and people don't feel less sore either way. The best results are in people new to lifting who took it for at least 2 weeks before a brutal workout, but both of those studies come from one lab.",
+   "why": "The old lead matched a D.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "29420925",
+     "doi": "10.1139/apnm-2017-0867",
+     "quote": "WC was significantly lower on PLA compared to HMB-FA 24 hours (p = 0.039), 48 hours (p = 0.021), and 72 hours (p = 0.048) after exercise protocol."
+    }
+   ]
+  },
+  {
+   "id": "n8",
+   "where": "rows/recovery/counter_evidence",
+   "now": "Three small trials did find faster recovery: two in untrained men, where arm strength came back sooner, and one where lifters felt more ready to train. That last one (Wilson 2013) comes from the same lab as the publicly questioned 2014 study. A single dose may also help work capacity, but that trial doesn't say it beat placebo.",
+   "should_be": "Five of the nine trials found no benefit, and the good results have limits. Two come from one lab. A third (Wilson 2013) comes from the same lab as the publicly questioned 2014 study. In the fourth (Correia 2018), one dose beat placebo on work capacity but not on jump height or top strength.",
+   "why": "It said the trial doesn't claim to beat placebo. The full paper does.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "29420925",
+     "doi": "10.1139/apnm-2017-0867",
+     "quote": "WC was significantly lower on PLA compared to HMB-FA 24 hours (p = 0.039), 48 hours (p = 0.021), and 72 hours (p = 0.048) after exercise protocol."
+    }
+   ]
+  },
+  {
+   "id": "n9",
+   "where": "dosing/timing",
+   "now": "Not well tested. The trials that found faster recovery mostly used it for at least 2 weeks. If you take it before a workout, reviewers suggest 60 to 120 minutes ahead for calcium HMB and 30 to 60 minutes for free acid.",
+   "should_be": "Not well tested. Of the four trials that found some faster recovery, two used it for at least 2 weeks, one for a couple of days and one as a single dose. If you take it before a workout, reviewers suggest 60 to 120 minutes ahead for calcium HMB and 30 to 60 minutes for free acid.",
+   "why": "Two of the four trials with a gain, not most, ran for at least 2 weeks.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "29420925",
+     "doi": "10.1139/apnm-2017-0867",
+     "quote": "WC was significantly lower on PLA compared to HMB-FA 24 hours (p = 0.039), 48 hours (p = 0.021), and 72 hours (p = 0.048) after exercise protocol."
+    },
+    {
+     "pmid": "29420925",
+     "doi": "10.1139/apnm-2017-0867",
+     "quote": "Wilson et al. (2013b) have applied two days with 3g/day of HMB-FA divided equally into three servings"
+    }
+   ]
+  },
+  {
+   "id": "n10",
+   "where": "rows/recovery/sources (Correia 2018), unsure/0, unsure/1",
+   "now": "read: abstract",
+   "should_be": "read: full_text, new quote and conflict line; unsure lines rewritten",
+   "why": "The quote should be the one the count rests on.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "29420925",
+     "doi": "10.1139/apnm-2017-0867",
+     "quote": "The authors report no conflicts of interest associated with this manuscript."
+    }
+   ]
   }
  ],
  "unsure": [
   {
    "line": "Power Output, Endurance, Muscle Soreness, Recovery, Muscle Damage, Testosterone ",
    "verdict": "accept",
-   "note": "Hand counts. Endurance corrected in c1 and c2. Only Recovery's letter is close."
+   "note": "Hand counts. Endurance corrected in c1 and c2, Recovery in n1 to n10."
   },
   {
    "line": "Recovery sits right on the line. Six of nine trials found nothing, and our rule ",
-   "verdict": "matters",
-   "note": "Still open. The full Correia paper has a free copy (University of Toronto repository) but that site is blocked here. The abstract says work capacity 'decreased similarly in both groups' and gives only within-group recovery, while its conclusion claims a benefit. If the full paper shows a direct win over placebo, 4 of 9 beat placebo and Recovery goes D to C."
+   "verdict": "settled",
+   "note": "Settled 2026-12-29, second round: full paper opened. HMB beat placebo on work capacity at 24, 48 and 72 hours, so Correia is a split and Recovery is a C."
   },
   {
    "line": "Wilson 2014 and Lowery 2016 are left out of every count. They were challenged in",
@@ -251,7 +424,7 @@
   {
    "line": "Wilson 2013 (short-term recovery) comes from the same lab but was not part of th",
    "verdict": "accept",
-   "note": "No notice in the Retraction Watch file. Removing it leaves Recovery at 2 of 8, still D."
+   "note": "No notice in the Retraction Watch file. Removing it leaves Recovery at 2 benefit, 1 split, 5 none, still C."
   },
   {
    "line": "Endurance could be argued as small improvement on the 2024 review alone. We chos",
@@ -330,8 +503,8 @@
   },
   {
    "line": "TODO: HMB Recovery: open Correia 2018 in full.",
-   "verdict": "matters",
-   "note": "Same as above: blocked site."
+   "verdict": "settled",
+   "note": "Settled 2026-12-29, second round: full paper opened. HMB beat placebo on work capacity at 24, 48 and 72 hours, so Correia is a split and Recovery is a C."
   },
   {
    "line": "TODO: HMB Muscle Strength: Arazi 2015, Asadi 2017, Hajsalimi 2019 and Ansari 2022",
@@ -341,22 +514,23 @@
  ],
  "blocked": [
   {
-   "url": "https://utoronto.scholaris.ca/bitstreams/99e17122-467c-4d4b-b54c-6ec4bb758803/download",
-   "would_settle": "Whether HMB beat placebo in Correia 2018; could move Recovery from D to C",
-   "matters": true
-  },
-  {
    "url": "https://www.wada-ama.org/en/prohibited-list",
    "would_settle": "Whether HMB is on the 2027 banned list or monitoring program",
-   "matters": true
+   "matters": true,
+   "note": "Tried again 2026-12-29 by two readers: the site returns an empty page. Someone should open the 2027 list and monitoring program in a browser and search for HMB."
   },
   {
    "url": "https://doi.org/10.1093/jn/130.8.1937",
    "would_settle": "Whether Nissen 2000 tested kidney markers in more trials (Likely Safe to Safe at best)",
    "matters": false
+  },
+  {
+   "url": "https://repositorio.unb.br (10482/24888)",
+   "would_settle": "Whether the 2017 thesis behind Correia 2018 gives a soreness result, one more trial for Muscle Soreness",
+   "matters": false
   }
  ],
- "grades": "all hold (Recovery D is on the line and depends on the full Correia 2018 paper)",
+ "grades": "Recovery D to C (n1). All others hold.",
  "decisions": [
   {
    "id": "c1",
@@ -391,6 +565,88 @@
    "evidence_pmids": [
     "32456217",
     "29207472"
+   ]
+  },
+  {
+   "id": "n1",
+   "verdict": "confirmed",
+   "why": "Opened the full manuscript. The group by time result is clear (F = 3.979, p = 0.019) and Figure 2 marks all three time points as different from HMB. Rubric redone: 3 benefit, 1 split, 5 none is 56% with no benefit and no pooled result, so mixed, low consistency, C. Without Wilson 2013 it is 5 of 8 (63%), still C. Same letter as the other pages with split recovery trials (NAC, EAAs, collagen, curcumin). One flaw: the overall group p of 0.041 doesn't fit its own F value, which gives about 0.06, so nothing rests on it.",
+   "evidence_pmids": [
+    "29420925"
+   ]
+  },
+  {
+   "id": "n2",
+   "verdict": "confirmed",
+   "why": "One of three performance tests beat placebo. Jump height (p = 0.588) and top strength (p = 0.814) didn't. That is a split by our rule.",
+   "evidence_pmids": [
+    "29420925"
+   ]
+  },
+  {
+   "id": "n3",
+   "verdict": "confirmed",
+   "why": "Applied, with a plain gloss of work capacity (30 maximal knee extensions).",
+   "evidence_pmids": [
+    "29420925"
+   ]
+  },
+  {
+   "id": "n4",
+   "verdict": "confirmed",
+   "why": "Applied as proposed.",
+   "evidence_pmids": [
+    "29420925"
+   ]
+  },
+  {
+   "id": "n5",
+   "verdict": "partly",
+   "why": "Count applied. The p values were left out because they mean nothing to a visitor; they are in the source quote. The real-life line now says five of nine, because 'most' was too strong.",
+   "evidence_pmids": [
+    "29420925"
+   ]
+  },
+  {
+   "id": "n6",
+   "verdict": "confirmed",
+   "why": "All four trained trials checked against the count list. Reworded lightly.",
+   "evidence_pmids": [
+    "29420925",
+    "23286834"
+   ]
+  },
+  {
+   "id": "n7",
+   "verdict": "partly",
+   "why": "New lead applied, but as 'don't count on it': the direct win is one test in 23 men.",
+   "evidence_pmids": [
+    "29420925"
+   ]
+  },
+  {
+   "id": "n8",
+   "verdict": "confirmed",
+   "why": "Applied with lighter wording.",
+   "evidence_pmids": [
+    "29420925"
+   ]
+  },
+  {
+   "id": "n9",
+   "verdict": "confirmed",
+   "why": "Two Tsuchiya trials ran 2 weeks or more, Wilson 2013 two days (as Correia describes it), Correia one dose 60 minutes before.",
+   "evidence_pmids": [
+    "29420925",
+    "23286834"
+   ]
+  },
+  {
+   "id": "n10",
+   "verdict": "partly",
+   "why": "Source and unsure lines updated. TODO.md is outside this step's files, so its HMB Recovery line is left for the lead. The paper never mentions soreness, so the thesis note stays open for that count.",
+   "evidence_pmids": [
+    "29420925"
    ]
   }
  ],

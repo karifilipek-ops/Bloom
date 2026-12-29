@@ -176,7 +176,7 @@
   {
    "line": "The World Anti-Doping Agency site was blocked. Search summaries say ecdysterone ",
    "verdict": "accept",
-   "note": "WADA's own site is still blocked. A certifier's page (BSCG), written November 2026, says ecdysterone is on the 2026 and 2027 watch lists and turkesterone is on neither. That matches the page, which also tells athletes to check the current list."
+   "note": "WADA's own site still shows a browser check. BSCG's article, reopened by the second reader, covers the 2027 lists and matches the page, which also tells athletes to check the current list."
   },
   {
    "line": "The liver case (Tan 2025) is a meeting abstract. It calls about 160 mg 'far exce",
@@ -244,6 +244,17 @@
    "why": "Opened the full paper. Table 3: IGF-1 went from 89.4 to 147.9 ng/mL at 3 hours on 2,000 mg and stayed at 72 to 73 on placebo. None of it passed the test for chance in 11 men (condition p = 0.178, time p = 0.227, interaction p = 0.547). So something was measured, but nothing clear. It is a blood marker after one dose, so no grade, count or other sentence moves.",
    "evidence_pmids": [
     "40757520"
+   ]
+  },
+  {
+   "id": "WADA list 2026 and 2027",
+   "verdict": "no change",
+   "why": "Tried again on 2026-12-29 (last round): wada-ama.org still answers with a browser check. Copies of the 2026 list on asiarugby.com and segas.gr, and the 2027 notice on world.rugby, are blocked by this session's network settings. The BSCG article was opened again (dated December 15, 2026): 'The related compound ecdysterone appears on the WADA Monitoring Program for 2026 and 2027.' and 'Turkesterone is not named in either Monitoring Program.' The safety text and the 'banned in sport' myth both match.",
+   "evidence_pmids": [
+    "41976134"
+   ],
+   "evidence_other": [
+    "https://www.bscg.org/blogs/single/is-turkesterone-allowed-in-drug-tested-sport-what-to-verify"
    ]
   }
  ]

@@ -268,6 +268,23 @@
      "quote": "the FDA is updating its interim reference levels (IRLs) for lead from food to 2.2 μg/day for children and 8.8 μg/day for females of childbearing age"
     }
    ]
+  },
+  {
+   "id": "n1",
+   "where": "rows/heavy-metals",
+   "now": "Caution, no mention of the Consumer Reports test",
+   "should_be": "No change",
+   "why": "The Consumer Reports article couldn't be opened (HTTP 403), so nothing from it can go on the page.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://cleanlabelproject.org/wp-content/uploads/CleanLabelProject_ProteinStudyWhitepaper_010625.pdf",
+     "quote": "Plant-based protein powders were the most contaminated, containing five times more cadmium than their whey-based counterparts.",
+     "read": "full_text"
+    }
+   ]
   }
  ],
  "unsure": [
@@ -396,7 +413,8 @@
   {
    "url": "https://www.consumerreports.org/lead/protein-powders-and-shakes-contain-high-levels-of-lead-a4206364640/",
    "would_settle": "The October 2025 lead test: how many powders were over its limit and its advice on daily use",
-   "matters": true
+   "matters": true,
+   "note": "Tried again twice on 2026-12-29: HTTP 403. Someone has to open it in a normal browser and paste the text."
   },
   {
    "url": "https://advocacy.consumerreports.org/press_release/consumer-reports-investigation-finds-two-thirds-of-protein-powders-and-shakes-tested-contained-high-levels-of-lead-in-a-single-serving/",
@@ -448,6 +466,15 @@
    "evidence_pmids": [
     "41655677",
     "35690180"
+   ]
+  },
+  {
+   "id": "n1",
+   "verdict": "refused",
+   "why": "Tried the article once myself: 403. The 70% of 23 products in this file comes from search summaries only and stays off the page. The Clean Label Project report was opened and agrees with the row (77% of plant-based and 28% of whey powders over California's lead level), so nothing on the page is wrong without either. Caution holds.",
+   "evidence_pmids": [],
+   "evidence_urls": [
+    "https://cleanlabelproject.org/wp-content/uploads/CleanLabelProject_ProteinStudyWhitepaper_010625.pdf"
    ]
   }
  ],

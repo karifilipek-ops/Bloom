@@ -1507,7 +1507,7 @@
   }
  ],
  "dosing": {
-  "typical": "0.2 to 0.3 g per kg of body weight, once, before the event. For a 154 lb (70 kg) person that's 14 to 21 g, or very roughly 3 to 4 teaspoons of baking soda. Use a kitchen scale, because the dose matters. Going above 0.3 g/kg at once doesn't work better and upsets more stomachs.",
+  "typical": "0.2 to 0.3 g per kg of body weight, once, before the event. For a 154 lb (70 kg) person that's 14 to 21 g, or very roughly 3 to 4 teaspoons of baking soda. Use a kitchen scale, because the dose matters. Going above 0.3 g/kg at once doesn't work better and upsets more stomachs. If you use the powder, stir it until it's completely dissolved before you drink it. US labels warn that taking it undissolved can cause serious injury. They use half a glass of water for just half a teaspoon, so a sports dose needs a lot more water.",
   "timing": "60 to 180 minutes before you start. It works the same day, so you don't have to load it. In one study, stomach trouble was worst 90 minutes after a dose mixed in water, so taking it closer to 3 hours before may suit you better. Try it in training first, never for the first time on race day.",
   "with_food": "Yes. Take it with a normal-size, high-carb meal, never on top of a huge one, because it makes gas in your stomach. In a test of 8 ways to take it, having it with food caused the least stomach trouble.",
   "sources": [
@@ -1576,7 +1576,7 @@
  "forms": [
   {
    "form": "Baking soda in water",
-   "what_we_know": "The cheapest way by far, at about $0.15 a dose, and it's the same ingredient as the pricey products. It tastes salty and is the roughest on your stomach. Take it with a meal and give it time.",
+   "what_we_know": "The cheapest way by far, at about $0.15 a dose, and it's the same ingredient as the pricey products. It tastes salty and is the roughest on your stomach. Dissolve it fully, take it with a meal and give it time.",
    "sources": [
     {
      "pmid": "42499192",
@@ -1780,10 +1780,10 @@
   }
  ],
  "safety": {
-  "upper_limit": "We didn't find an official limit for sports use. Sports scientists suggest 0.3 g per kg at once, because more adds side effects without adding speed. For a 154 lb person, that one dose already has about 5.75 g of sodium, more than double the 2.4 g the UK advises for a whole day. For comparison, the recommended dose for indigestion is about half a teaspoon, so a sports dose is roughly 6 to 8 times that. Taking sports doses often hasn't been studied well.",
+  "upper_limit": "We didn't find an official limit for sports use. Sports scientists suggest 0.3 g per kg at once, because more adds side effects without adding speed. For a 154 lb person, that one dose already has about 5.75 g of sodium, more than double the 2.4 g the UK advises for a whole day. For comparison, the dose for indigestion is half a teaspoon. The Arm & Hammer label stops at 7 of those in 24 hours, or 3 if you're over 60, and the other US labels we read are about the same or lower. So one sports dose is about a whole day's maximum, or 2 to 3 times the maximum for people over 60. Taking sports doses often hasn't been studied well.",
   "side_effects": "Stomach trouble is the big one: bloating, cramps, nausea, vomiting and diarrhea. Across running trials, about 30% of people had symptoms against 3% on placebo, and about 9% dropped out because of it. In one lab study, 10 of 11 people got diarrhea. Huge amounts can kill, by bursting the stomach or badly throwing off blood salts. In rare cases a stomach has also burst when people took it for indigestion after a very big meal, because it makes gas. So never take it on an overfull stomach. Get emergency help for severe belly pain, constant vomiting, confusion or sudden weakness.",
   "interactions": "It makes your urine less acidic, which changes how fast some medicines leave your body. In a study of 6 healthy people, an older diabetes pill (chlorpropamide) cleared about four times faster. In rats, the decongestant pseudoephedrine stayed in the body longer. Ask a pharmacist if you take any daily medicine. Go easy on salty electrolyte drinks the same day, since they add even more sodium.",
-  "talk_to_clinician_first": "Anyone with high blood pressure, heart, kidney or liver disease, or on a low-salt diet or daily medicine. Also anyone pregnant: one woman who ate large amounts of baking soda late in pregnancy developed a weakened heart and severe muscle breakdown.",
+  "talk_to_clinician_first": "Anyone with high blood pressure, heart, kidney or liver disease, or on a low-salt diet or daily medicine. Anyone 60 or older too, because most US labels cut the daily maximum by about half at that age. Also anyone pregnant: one woman who ate large amounts of baking soda late in pregnancy developed a weakened heart and severe muscle breakdown.",
   "sources": [
    {
     "pmid": "41416636",
@@ -2112,8 +2112,7 @@
   "Fatigue: Swank 2002 was dropped because it looks like the same experiment as Swank 1989 (6 women, same rides and doses), reporting the recovery ratings. Krustrup 2015 found lower effort ratings partway through a run, but had no placebo, so it isn't counted.",
   "Blood Pressure could be argued as Caution because of the sodium load. It's Unclear because no trial has tested repeated sports doses, and the mineral water trials with smaller doses found no rise.",
   "Martin 2025 (citrate against bicarbonate) has a published correction (PMID 41130448) that we could not read in full.",
-  "No human study was found on bicarbonate with stimulant medicines or lithium. The pseudoephedrine point comes from rats.",
-  "US antacid labels for baking soda may set a daily maximum and warn about a very full stomach. We couldn't confirm it, because every official site that prints them was blocked on 2026-12-29. So the page gives only the half-teaspoon dose from a 1984 study."
+  "No human study was found on bicarbonate with stimulant medicines or lithium. The pseudoephedrine point comes from rats."
  ],
  "search_log": [
   {
@@ -2200,6 +2199,11 @@
    "tool": "OpenAlex",
    "query": "recount: every counted trial with a PMID for Sprint Performance, Fatigue and Blood Pressure",
    "results": "no retractions"
+  },
+  {
+   "tool": "DailyMed",
+   "query": "sodium bicarbonate antacid labels, opened in full: Arm & Hammer 643fe204, Humco aeaa34f6, Rugby 28cdf049 and e73b5871, Gendose f6e4af32, Vitamex 5195cab5",
+   "results": "Daily maximum 6 or 7 half teaspoons, 3 from about age 60 (tablets 15.6 g and 7.8 g). Vitamex: 3 half teaspoons for everyone. Dissolve fully, not on an overfull stomach. No label gives an hour gap from medicines"
   }
  ]
 }

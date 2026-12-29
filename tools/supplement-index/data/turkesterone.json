@@ -830,7 +830,7 @@
   "Two of the three muscle trials come from the same Nova Southeastern University group.",
   "Crisanti 2025 doesn't say how much turkesterone its product held, and didn't test it. The product name is Turk Builder; its current label lists ecdysterone too, so this may be a blend.",
   "None of the turkesterone trial papers we could read in full reports testing its product. With labels this unreliable, some people in the trials may have taken very little turkesterone. That weakens the null results.",
-  "The World Anti-Doping Agency site was blocked. Search summaries say ecdysterone is still on the 2026 and 2027 watch lists. Check the 2027 list before launch.",
+  "The World Anti-Doping Agency's own lists couldn't be opened. A certifier's article (BSCG, December 15, 2026) says turkesterone is on neither the 2026 nor the 2027 banned list or watch list, and that ecdysterone is on both watch lists. The page agrees. BSCG sells product testing, so a look at the 2027 list itself is still worth it.",
   "The liver case (Tan 2025) is a meeting abstract. It calls about 160 mg 'far exceeding' studied doses, which only makes sense if it means pure turkesterone rather than extract.",
   "A 2023 Reactions Weekly note lists cramps, nausea and diarrhea after turkesterone (10.1007/s40278-023-32255-y). We saw only the title, so the page mentions it in one line without a source link. It cites a 2022 toxicology congress.",
   "A 2026 case of dangerously low platelets (10.1080/09581596.2026.2698168) followed 'multiple dietary supplements'. The summary doesn't name turkesterone, so it is left off the page.",
@@ -903,6 +903,11 @@
    "tool": "WebSearch",
    "query": "ecdysterone WADA monitoring program 2026 2027; turkesterone label tests; human trials",
    "results": "Used for leads only, not cited"
+  },
+  {
+   "tool": "WebFetch",
+   "query": "bscg.org article on turkesterone in drug-tested sport",
+   "results": "Turkesterone not on the 2026 or 2027 banned or watch list, ecdysterone on both watch lists"
   }
  ]
 }

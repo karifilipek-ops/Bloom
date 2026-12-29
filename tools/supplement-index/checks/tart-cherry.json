@@ -164,6 +164,46 @@
      "quote": "The actual race pace was slower compared to the projected race pace in both groups (p <0.001), but the difference tended to be smaller (p = 0.091) in TC compared to P."
     }
    ]
+  },
+  {
+   "id": "n1",
+   "where": "rows/uric-acid/grade (with effect, direction)",
+   "now": "C, mixed, improves",
+   "should_be": "D, none, neutral",
+   "why": "The only pooled drop leans on a cherry and citrate mix. 13 of 17 trials of cherry itself found nothing. Added by the second reader; the first reader could not open the paper and proposed nothing.",
+   "kind": "grade",
+   "evidence": [
+    {
+     "pmid": "42242852",
+     "doi": "10.6133/apjcn.202606_35(3).0008",
+     "quote": "Four randomized trials (eight comparisons; 392 participants) were included."
+    },
+    {
+     "pmid": "37679816",
+     "doi": "10.1186/s13075-023-03152-1",
+     "quote": "SUA levels declined in all three groups as well, with no significant differences observed between the groups."
+    }
+   ]
+  },
+  {
+   "id": "n2",
+   "where": "rows/uric-acid/grade_reason, plain_english, studies_basis, effect_number, sources; unsure",
+   "now": "The evidence disagrees. The one pooled review, of 4 trials, found a drop that only just counts as real. Most single trials, 13 of 17, found nothing, including all four in people with gout. | Don't count on tart cherry to bring your uric acid down. Most trials found no difference, including all four in people who actually have gout. A few in people without gout did see a drop, so it isn't a flat no. It doesn't replace gout medicine, so keep taking yours.",
+   "should_be": "Most single trials, 13 of 17, found nothing, including all four in people with gout. The one pooled review found a small drop, but its biggest trial tested cherry mixed with citrate, in men starting a gout drug. | Don't count on tart cherry to bring your uric acid down. Most trials found no difference, including all four in people who actually have gout. A few small ones in people without gout did see a drop, but they're the exception. It doesn't replace gout medicine, so keep taking yours.",
+   "why": "Must agree with the D and say what was in the pooled review.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "42242852",
+     "doi": "10.6133/apjcn.202606_35(3).0008",
+     "quote": "Four randomized trials (eight comparisons; 392 participants) were included."
+    },
+    {
+     "pmid": "37679816",
+     "doi": "10.1186/s13075-023-03152-1",
+     "quote": "SUA levels declined in all three groups as well, with no significant differences observed between the groups."
+    }
+   ]
   }
  ],
  "unsure": [
@@ -219,8 +259,8 @@
   },
   {
    "line": "Uric Acid: graded mixed, like Muscle Soreness, because the one pooled review sho",
-   "verdict": "matters",
-   "note": "See the Zhang 2026 line below. If that pool rests on the cherry and citrate mix, there is no clean pooled benefit, 13 of 17 trials found nothing, and the rubric points to none and a D. Three single trials did find a drop, so C is still defensible until the paper is read."
+   "verdict": "settled",
+   "note": "Now none and a D, see n1."
   },
   {
    "line": "Several recovery and soreness trials were read as abstracts or through Zhu 2026.",
@@ -249,8 +289,8 @@
   },
   {
    "line": "Uric Acid: Zhang 2026 was read as an abstract. It reports 392 people in 4 trials",
-   "verdict": "matters",
-   "note": "Now very likely, not just possible. Of the 78 references, the only controlled tart cherry trials big enough to reach 392 people include Wang 2023 (282 men, all starting febuxostat, cherry powder only 25% of the mix). Stamp (4 doses), Wang (2 comparisons), Martin 2019 and Gonzalez 2024 would also make exactly 8 comparisons. This is worked out, not seen. Table 1 or the forest plot of Zhang 2026 would settle it. It could move Uric Acid from C to D."
+   "verdict": "settled",
+   "note": "The mix is in the pool, seen through a text search of the paper. See n1."
   },
   {
    "line": "Uric Acid: Martin 2019 reports a 19.2% drop, but its own before and after number",
@@ -277,12 +317,14 @@
   {
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13236459/",
    "would_settle": "Which 4 trials Zhang 2026 pooled for uric acid, and whether the cherry and citrate mix is one of them",
-   "matters": true
+   "matters": false,
+   "settled": "2026-12-29: the four trials were identified through a text search. The table itself is still unseen."
   },
   {
    "url": "https://apjcn.qdu.edu.cn/info/1331/5136.htm",
    "would_settle": "The same Zhang 2026 paper on the journal site",
-   "matters": true
+   "matters": false,
+   "settled": "2026-12-29: as above."
   },
   {
    "url": "https://www.lidsen.com/journals/rpn/rpn-06-03-024/rpn.2603024.pdf",
@@ -297,10 +339,11 @@
   {
    "url": "Scite read_fulltext (monthly limit reached until 2027-01-24)",
    "would_settle": "Full text of Zhang 2026, Sinclair 2026, Moosavian 2022 and Norouzzadeh 2024",
-   "matters": true
+   "matters": false,
+   "settled": "2026-12-29: Zhang 2026 no longer needed for a grade."
   }
  ],
- "grades": "All hold on what could be opened. Uric Acid (C) could become a D if Zhang 2026 turns out to rest on the cherry and citrate mix.",
+ "grades": "Uric Acid C to D (2026-12-29, second round); all others hold on what could be opened.",
  "decisions": [
   {
    "id": "c1",
@@ -317,6 +360,27 @@
    "why": "The paper says runners were matched on race pace, lean mass, body mass and age, then randomized, and projected pace did not differ (p = 0.304). Group sizes were unequal (16 and 11) after dropouts, but that is not the main weakness. The gain against projected pace was not clear (p = 0.091). Low consistency still gives a C.",
    "evidence_pmids": [
     "27231439"
+   ]
+  },
+  {
+   "id": "n1",
+   "verdict": "confirmed",
+   "why": "Europe PMC's search of Zhang 2026's tables and results finds Martin, Stamp, Gonzalez and Wang, and none of ten other cherry trial names. Its text also mentions citrate and febuxostat, which only Wang 2023 used. Without Wang's 282 men the other three can't reach 392 people. The names were seen through search, not by reading the table. Of the three left, only Martin found a drop, and my rough pool of them is not clear of no effect (about -0.2 to -0.3, upper end above zero). With 13 of 17 trials finding nothing and no clear pooled benefit of cherry itself, RUBRIC.md gives none and a D.",
+   "evidence_pmids": [
+    "42242852",
+    "37679816",
+    "31037275",
+    "31891407",
+    "39408358"
+   ]
+  },
+  {
+   "id": "n2",
+   "verdict": "confirmed",
+   "why": "Wording follows from n1. Muscle Soreness stays mixed, because two reviews of cherry trials there show a clear drop.",
+   "evidence_pmids": [
+    "42242852",
+    "37679816"
    ]
   }
  ]

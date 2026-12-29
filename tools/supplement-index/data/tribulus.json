@@ -1788,7 +1788,7 @@
  "safety": {
   "upper_limit": "We didn't find an official safe upper limit. Most trials stayed at 1,500 mg a day of extract or less, for no more than 4 months. Staying under that doesn't guarantee safety, because the serious reports don't point to a clear cutoff.",
   "side_effects": "Mostly stomach pain or reflux. Rare but serious: a 36-year-old man had an erection that lasted 72 hours, needed surgery, and was left with lasting sexual problems. Get emergency care for any erection that lasts over 4 hours. Blood tests also showed serious muscle breakdown in a 44-year-old man after 2 weeks of use. His doctors blamed tribulus, and it cleared within 10 days of stopping. Stop and get medical help for bad muscle pain or weakness, or dark urine. A young lifter also grew breast tissue while taking a tribulus product.",
-  "interactions": "Diabetes medicine: it may lower blood sugar further. Blood pressure medicine: it may add to the drop. Statins: a 71-year-old man on atorvastatin had severe muscle breakdown 2 weeks after adding 500 mg a day. Warfarin: two people had a sudden jump in their clotting test (INR), which means a higher risk of bleeding, after using a blend of tribulus, oats and ginseng over the past month. We can't tell which ingredient did it, so ask your doctor first. Antidepressants: there are a few reports of side effects with citalopram, escitalopram and trazodone. Tested athletes: a 2022 review says it isn't on the banned list, but steroids have been found in some tribulus products. Check the current list and only use a batch certified for sport.",
+  "interactions": "Diabetes medicine: it may lower blood sugar further. Blood pressure medicine: it may add to the drop. Statins: a 71-year-old man on atorvastatin had severe muscle breakdown 2 weeks after adding 500 mg a day. Warfarin: two people had a sudden jump in their clotting test (INR), which means a higher risk of bleeding, after using a blend of tribulus, oats and ginseng over the past month. We can't tell which ingredient did it, so ask your doctor first. Antidepressants: there are a few reports of side effects with citalopram, escitalopram and trazodone. Tested athletes: a 2026 paper says it wasn't on the 2025 banned list, but steroids have been found in some tribulus products. Check the current list and only use a batch certified for sport.",
   "talk_to_clinician_first": "Don't take it if you have liver or kidney disease, or if you're pregnant or breastfeeding, since we found no safety trials there. Talk to a doctor first if you take any regular medicine, have diabetes, have a prostate or hormone-related condition, or have ever had an erection that wouldn't go down.",
   "sources": [
    {
@@ -1850,6 +1850,18 @@
     "read": "full_text",
     "finding_quote": "TT has not been listed as a banned substance by the World Anti-Doping Agency (WADA)",
     "funding_or_coi": null
+   },
+   {
+    "pmid": "41599865",
+    "doi": "10.3390/nu18020253",
+    "title": "Awareness and Risk Behaviors Associated with Tribulus terrestris (Tt), Dietary Supplements, and Anabolic Steroids: Evidence from an Italian Questionnaire-Based Study.",
+    "first_author": "Minutillo A",
+    "year": 2026,
+    "journal": "Nutrients",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "As Tt is absent in the 2025 World Anti-Doping Agency (WADA) Prohibited List [28,39], it is likely to be viewed by athletes as a harmless performance-enhancer.",
+    "funding_or_coi": "Funded by the Italian Ministry of Health."
    },
    {
     "pmid": "25114736",
@@ -2121,7 +2133,8 @@
   "Delafroz 2019 was read only as an abstract. The full paper (in Persian) would show how big the testosterone and blood sugar changes were and whether any of the men had diabetes.",
   "Umar 2025 (20 athletes, testosterone no different) is not counted: tribulus came together with lifting, and the abstract does not say whether the control group lifted. Counting it would make Testosterone 9 of 14 with no difference, still a D.",
   "Hooshmand Moghadam 2019 (tribulus and lifting in obese men with diabetes) may be a fourth trial for Erectile Function. We could not open it, even as an abstract. The grade would stay a C.",
-  "The 44-year-old with muscle breakdown (Chen 2013) comes from a conference abstract that does not list his medicines, so we can't say whether he was on a statin."
+  "The 44-year-old with muscle breakdown (Chen 2013) comes from a conference abstract that does not list his medicines, so we can't say whether he was on a statin.",
+  "The World Anti-Doping Agency's own list couldn't be opened. The page rests on a 2026 paper that checked the 2025 list. The 2027 list starts on January 1, 2027: look for tribulus on it before launch."
  ],
  "search_log": [
   {
@@ -2218,6 +2231,11 @@
    "tool": "OpenAlex",
    "query": "tribulus AND testosterone AND (elderly OR \"older men\" OR \"middle-aged\") AND (training OR exercise)",
    "results": 6
+  },
+  {
+   "tool": "PubMed",
+   "query": "tribulus AND (WADA OR \"World Anti-Doping Agency\" OR \"prohibited list\" OR doping), 2023 on",
+   "results": "3 hits. Used Minutillo 2026 (full text): not on the 2025 list"
   }
  ]
 }

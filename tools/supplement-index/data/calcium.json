@@ -548,56 +548,29 @@
    "claim": "Preterm Birth",
    "type": "benefit",
    "applies_to": "Pregnant people",
-   "effect": "mixed",
-   "direction": "improves",
-   "studies": 11,
-   "studies_basis": "Kongwattanakul 2024 (Cochrane): 11 trials counted births before 37 weeks. Some of the same trials are in the 2025 review that disagrees.",
-   "participants": 15379,
-   "consistency": "low",
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 6,
+   "studies_basis": "Cluver 2025 (Cochrane): 6 trials of calcium against placebo that counted births before 37 weeks. A 2024 Cochrane review counted 11, but one of those has been retracted.",
+   "participants": 15074,
+   "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "C",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "Two recent Cochrane reviews disagree, and the biggest trials show next to no difference.",
+   "grade_reason": "The newest review found no clear drop, and its four big trials show little to no difference. A 2024 review did find a drop, but it included a trial that has since been retracted.",
    "safety_label": null,
-   "effect_number": "Before 37 weeks: RR 0.80 (95% CI 0.65 to 0.99). In the other review: RR 0.83 (0.65 to 1.05), or 0.97 (0.85 to 1.11) in large trials only",
-   "real_life": "One review puts it at about a fifth fewer early births. The newest one found no clear drop, and next to none in the four big trials.",
+   "effect_number": "Before 37 weeks: RR 0.83 (95% CI 0.65 to 1.05), 6 trials. Large trials only: RR 0.97 (0.85 to 1.11), 4 trials. A 2024 review's 0.80 (0.65 to 0.99) includes a retracted trial",
+   "real_life": "About 17 fewer early births per 1,000 pregnancies on paper, but it could be anywhere from 35 fewer to 5 more. In the four big trials it was about 3 fewer.",
    "groups": [
     {
      "group": "Births before 34 weeks",
-     "finding": "No difference in 3 trials (RR 1.03, 0.79 to 1.35)."
+     "finding": "No clear difference in 4 trials with 13,787 women."
     }
    ],
    "dose": "Mostly more than 1,000 mg a day",
    "duration": "During pregnancy",
-   "plain_english": "Calcium might slightly lower the chance of an early birth, but the reviews don't agree. One found a drop that only just stands out from chance. A newer, stricter one found no clear drop, and almost none in the big trials. It's a question for whoever is looking after your pregnancy.",
+   "plain_english": "Calcium hasn't been shown to prevent early births. The newest and strictest review found no clear drop, and almost none in the big trials. A slightly earlier one did find a drop, but it included a trial that has since been retracted. If you've been told to take calcium in pregnancy, keep taking it, and ask your midwife or doctor if you're unsure.",
    "sources": [
-    {
-     "pmid": "39560075",
-     "doi": "10.1002/14651858.CD007079.pub4",
-     "title": "Calcium supplementation (other than for preventing or treating hypertension) for improving pregnancy and infant outcomes.",
-     "first_author": "Kongwattanakul",
-     "year": 2024,
-     "journal": "Cochrane Database Syst Rev",
-     "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "average risk ratio (RR) 0.80, 95% confidence interval (CI) 0.65 to 0.99; 11 trials, 15,379 women; moderate-certainty evidence",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "41330480",
-     "doi": "10.1002/14651858.CD001059.pub6",
-     "title": "Calcium supplementation during pregnancy for preventing hypertensive disorders and related problems.",
-     "first_author": "Cluver",
-     "year": 2025,
-     "journal": "Cochrane Database Syst Rev",
-     "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "high-certainty evidence from sensitivity analyses with only large trials (> 95% of participants in the main analyses), showed little to no difference in both pre-eclampsia and preterm delivery before 37 weeks",
-     "funding_or_coi": "Part-funded by the World Health Organization"
-    }
-   ],
-   "counter_evidence": "Cluver 2025 (Cochrane) left out 20 older trials, 9 of them because the reviewers couldn't trust the data. The 6 that were left, with 15,074 women, showed no clear drop in births before 37 weeks (RR 0.83, 0.65 to 1.05), and the 4 large ones showed little to no difference. The good result in the other review is shaky too. In its 2015 version, all 13 trials together showed no clear drop, and the gain appeared only after 2 with unclear methods were taken out. That review also cites a trial of 524 women that reported far fewer early births and was retracted in November 2024. We couldn't confirm whether it's one of the 11.",
-   "counter_sources": [
     {
      "pmid": "41330480",
      "doi": "10.1002/14651858.CD001059.pub6",
@@ -609,6 +582,21 @@
      "read": "abstract",
      "finding_quote": "The evidence is very uncertain about the effect of calcium on preterm delivery before 37 weeks (RR 0.83, 95% CI 0.65 to 1.05; 6 RCTs, 15,074 women; very low-certainty evidence)",
      "funding_or_coi": "Part-funded by the World Health Organization"
+    }
+   ],
+   "counter_evidence": "A 2024 Cochrane review of 11 trials found about a fifth fewer births before 37 weeks. But one of the 11, a trial of 524 women that reported far fewer early births, was retracted in November 2024. By our own estimate, the drop is no longer clear without it. In the 2015 version of that review, all 13 trials together showed no clear drop, and the gain appeared only after 2 with unclear methods were taken out.",
+   "counter_sources": [
+    {
+     "pmid": "39560075",
+     "doi": "10.1002/14651858.CD007079.pub4",
+     "title": "Calcium supplementation (other than for preventing or treating hypertension) for improving pregnancy and infant outcomes.",
+     "first_author": "Kongwattanakul",
+     "year": 2024,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "average risk ratio (RR) 0.80, 95% confidence interval (CI) 0.65 to 0.99; 11 trials, 15,379 women; moderate-certainty evidence",
+     "funding_or_coi": null
     },
     {
      "pmid": "25922862",
@@ -2260,8 +2248,8 @@
   "LDL Cholesterol: a 2017 review of 22 trials found about 5 mg/dL lower LDL, but it mixed in calcium plus vitamin D, so we left the row out until the calcium-only trials can be counted.",
   "Cochrane reviews and several others were read as abstracts, because the full text wasn't available through our tools.",
   "Muscle Cramps: we read the 2008 trial in men as a summary only. It says \"cramps\" without saying which kind, and gives no numbers.",
-  "Cancer Risk and Preterm Birth: the summaries we could open don't give the counts we'd need for a per-1,000 figure.",
-  "Preterm Birth: we couldn't open the full 2024 Cochrane review to see whether Kumar 2009 (524 women, retracted November 2024) is one of its 11 trials. If it is, the range could reach no effect without it, and with no clear pooled result left the row would move from C to D.",
+  "Cancer Risk: the summaries we could open don't give the counts we'd need for a per-1,000 figure.",
+  "Preterm Birth: went from C to D on 2026-12-29. Kumar 2009 (retracted November 2024) is one of the 11 trials behind the 2024 Cochrane result of 0.80. That review gives no result without it. Our own estimate, worked back from the pooled numbers, is about 0.83 (0.67 to 1.04). We couldn't see the forest plot to do it exactly.",
   "PMS Symptoms: open both Samieipour 2016 papers (same team, same dorms, average age 20.3 with the same spread in both) and Zafari 2014 in full. Separate studies or a direct win over placebo would raise the count, not the grade."
  ],
  "search_log": [

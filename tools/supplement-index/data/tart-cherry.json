@@ -1336,11 +1336,11 @@
    "claim": "Uric Acid",
    "type": "benefit",
    "applies_to": null,
-   "effect": "mixed",
-   "direction": "improves",
+   "effect": "none",
+   "direction": "neutral",
    "studies": 17,
    "studies_min": true,
-   "studies_basis": "Counted by hand: tart cherry trials with a placebo or control group that measured uric acid in blood. 3 benefit, 1 split, 13 none. Four were in people with gout. Left out a cherry and citrate mix (Wang 2023) and a two-dose study with no placebo (Bell 2014). The one pooled review (Zhang 2026) had 4 trials.",
+   "studies_basis": "Counted by hand: tart cherry trials with a placebo or control group that measured uric acid in blood. 3 benefit, 1 split, 13 none. Four were in people with gout. Left out a cherry and citrate mix (Wang 2023) and a two-dose study with no placebo (Bell 2014). The one pooled review (Zhang 2026) had 4 trials, and one was that mix.",
    "counted_trials": [
     {
      "pmid": "31037275",
@@ -1431,11 +1431,11 @@
    "participants": 565,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "C",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "The evidence disagrees. The one pooled review, of 4 trials, found a drop that only just counts as real. Most single trials, 13 of 17, found nothing, including all four in people with gout.",
+   "grade_reason": "Most single trials, 13 of 17, found nothing, including all four in people with gout. The one pooled review found a small drop, but its biggest trial tested cherry mixed with citrate, in men starting a gout drug.",
    "safety_label": null,
-   "effect_number": "Standardized: -0.22 (95% CI -0.43 to -0.01), 4 trials that varied a lot (Zhang 2026). Single trials: 1.0 mg/dL lower on juice, against 0.1 higher on placebo (Martin 2019); 2.6 mg/dL lower on a 500 mg extract (Jäger 2026); no difference from placebo in people with gout at 28 days or 12 months.",
+   "effect_number": "Standardized: -0.22 (95% CI -0.43 to -0.01), 4 trials that varied a lot, one of them a cherry and citrate mix (Zhang 2026). Single trials: 1.0 mg/dL lower on juice, against 0.1 higher on placebo (Martin 2019); 2.6 mg/dL lower on a 500 mg extract (Jäger 2026); no difference from placebo in people with gout at 28 days or 12 months.",
    "real_life": "In the best juice trial, uric acid went from about 6.4 to 5.4 mg/dL, which is a drop worth having. Most other trials saw nothing like it.",
    "groups": [
     {
@@ -1469,7 +1469,7 @@
    ],
    "dose": "Juice: 8 to 16 oz a day. Concentrate: 15 to 60 mL a day. Capsules: 480 to 3,600 mg a day.",
    "duration": "1 day to 12 months",
-   "plain_english": "Don't count on tart cherry to bring your uric acid down. Most trials found no difference, including all four in people who actually have gout. A few in people without gout did see a drop, so it isn't a flat no. It doesn't replace gout medicine, so keep taking yours.",
+   "plain_english": "Don't count on tart cherry to bring your uric acid down. Most trials found no difference, including all four in people who actually have gout. A few small ones in people without gout did see a drop, but they're the exception. It doesn't replace gout medicine, so keep taking yours.",
    "sources": [
     {
      "pmid": "42242852",
@@ -1553,6 +1553,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "These results indicate that diurnal fluctuations may partly explain the beneficial acute effects of cherry consumption on uric acid metabolism",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37679816",
+     "doi": "10.1186/s13075-023-03152-1",
+     "title": "Efficacy and safety of tart cherry supplementary citrate mixture on gout patients: a prospective, randomized, controlled study.",
+     "first_author": "Wang",
+     "year": 2023,
+     "journal": "Arthritis research & therapy",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "SUA levels declined in all three groups as well, with no significant differences observed between the groups.",
      "funding_or_coi": null
     }
    ],
@@ -2710,12 +2722,12 @@
   "Blood Glucose and LDL are hand counts and a floor. Some null results come from the table in Koziara 2026, not the papers themselves. Hagele 2026 and Gonzalez 2024 measured blood sugar only as part of a routine blood panel. The two pooled reviews were read as abstracts.",
   "Juice carbs: we could not open a store label or the USDA page directly. The trial that listed a store juice (Gao 2024) works out to about 33 to 35 g and 162 calories per 8 oz. Search results showed three store labels at 25 g and 100 calories (Cheribundi), 29 g and 120 calories (Antioxidant Solutions) and 31 g and 130 calories (R.W. Knudsen), and a site republishing USDA data at 37 g per 269 g cup, or 59 calories per 100 g. The page gives the full range.",
   "Muscle Damage: Hooper 2021 says creatine kinase was lower on cherry at 3 hours too, but its own table shows the opposite (297 on cherry, 269 on placebo). We report only the result right after exercise.",
-  "Uric Acid: graded mixed, like Muscle Soreness, because the one pooled review shows a drop and 13 of 17 trials found nothing. \"None\" is defensible, which would make it a D.",
+  "Uric Acid: went from C to D on 2026-12-29. 13 of 17 trials found nothing, and the one pooled drop leans on a cherry and citrate mix, so there is no clear pooled benefit of cherry itself. An expert could still call it mixed, because three small trials found a drop.",
   "Several recovery and soreness trials were read as abstracts or through Zhu 2026. Kirkbride 2018 is an unpublished thesis.",
   "Gout Flares: the placebo trial registered as NCT03621215 (protocol: Lamb 2020) has no journal paper. It stopped early because of COVID with 38 of a planned 120 people. We found its results in Lamb 2023, a PhD thesis read in passages, not in full.",
   "Gout Flares: four trials that found nothing makes it \"none\" by the counting rule. The trials are small, so \"too little research\" is defensible. The letter is D either way.",
   "Gout Flares: Schlesinger 2012 compared each group only with its own starting point, so it counts as \"none\". It is a small pilot in a little-known journal.",
-  "Uric Acid: Zhang 2026 was read as an abstract. It reports 392 people in 4 trials, more than most tart cherry trials would add up to, so it may include the cherry and citrate mix (282 men). Its lower edge only just clears zero. If the mix is in there, the pooled drop is shakier than it looks.",
+  "Uric Acid: Zhang 2026 was read as an abstract. A text search of the full paper shows its results tables name Martin, Stamp, Gonzalez and Wang, and the only Wang trial of cherry in people in its reference list is the citrate mix (282 men). The other three are too small to reach its 392 people. Our rough sum without the mix is not clear of no effect. The table itself would confirm it.",
   "Uric Acid: Schumacher 2013 and Howatson 2010 used a juice blend with apple juice. The Singh 2020 paper says cherry extract; Lamb 2023 lists it as tart cherry.",
   "Recovery funding: industry money in Connolly 2006, Bowtell 2011, Bell 2015, Levers 2015, Beals 2017, Brown 2019, Hooper 2021, Wangdi 2022, Gao 2024 (all per Zhu 2026), Squires 2024 and 2026 (Iprona) and Hagele 2026 (Increnovo). Other or no funding: Howatson 2010, McCormick 2016, Lamb 2019, Ortega 2023. Not stated or not confirmed: Bell 2016, Kirkbride 2018, Quinlan 2020, Abbott 2020, Morehen 2021, Difranco 2022, Yu 2024, Sabou 2026.",
   "Product quality testing of retail tart cherry supplements was not found."
