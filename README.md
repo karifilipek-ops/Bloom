@@ -77,7 +77,8 @@ how many people you beat on a bell curve, then try a What If. Built from Tony's 
 | `assets/js/rank-tests.js` | The 13 tests: which group each answer is compared with, units, limits, formats and all the wording |
 | `assets/js/rank-chart.js` | The curve and its labels, as SVG for the page and on a canvas for the share cards. Its colours are at the top (`C`, `LEFT`, `RIGHT`); the example on the home is `landing()`. Both graphs keep one height, whatever the scroll |
 | `assets/js/rank-share.js` | The two share cards: story 1080 × 1920, sticker 1080 × 1080 with see-through corners. Every position is in `LOOK` |
-| `assets/js/rank-lift.js` | The weight ruler and rep stepper on Bench Press, Squat and Deadlift. How it feels (drag, flick, snap, hold) is `FEEL`, at the top |
+| `assets/js/rank-lift.js` | The weight ruler and rep stepper on Bench Press, Squat and Deadlift. How it feels (drag, flick, snap, hold, roll) is `FEEL`, at the top |
+| `assets/js/haptics.js` | The ticks in the hand as the weight changes. Android: every mark. iPhone: the - and + only; ticks while dragging are a trial, on with `?haptics=drag`, until somebody has tried it on a real iPhone. Its comments say why |
 | `assets/js/rank.js`, `assets/css/rank.css` | The page itself; every rule is scoped to `body.rank`. The picker is section 1 of the CSS and `drawPicker()` |
 | `assets/icons/rank/`, `assets/icons/where-do-you-rank.svg`, `assets/img/og/where-do-you-rank.png` | Icons and share image |
 | `tools/rank/world-params.json` | Every number the ranks come from, with its sources: change ranks here |
