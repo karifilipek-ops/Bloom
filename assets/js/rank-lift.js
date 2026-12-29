@@ -347,7 +347,7 @@
       part[id].addEventListener("pointerdown", function (e) { since = e.timeStamp; dead = this.getAttribute("aria-disabled") === "true"; }, true);
       Haptics.button(part[id], function () { return dead || performance.now() - since > FEEL.hold; });
     });
-    Haptics.strip(part.weight);
+    Haptics.strip(part.weight, function (e) { down.call(part.weight, e); });
     function stop() { finish(); close(); rest(); render(); }
     global.addEventListener("blur", finish);
     document.addEventListener("visibilitychange", function () { if (document.hidden) finish(); });
