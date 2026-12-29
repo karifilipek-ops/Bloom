@@ -205,6 +205,7 @@
     nm(p, "bm-surface");
     [].forEach.call(p.children, function (c, i) { nm(c, "bm-g" + i); });
     nm(document.querySelector("main.home > .brand > p"), "bm-tag");
+    nm(document.querySelector("main.home > .brand > .home-crest"), "bm-crest");
     nm(document.querySelector("main.home > .brand > h1"), "brand");
     return true;
   }
@@ -488,10 +489,12 @@
     }
     for (var i = 0; i < 12; i++) { ride("bm-g" + i, true, true); ride("bm-f" + i, false, true); }
     ride(pageName(st.path), false, false, true);         // the rest of the calculator sits under the panel, so it follows the bottom edge: the panel is taller at the home end, and the next section must never show through behind it
-    // the tagline recedes, keeping its place under the wordmark
-    var tg = rest("bm-tag");
-    if (tg) play("bm-tag", function (r) {
-      return { transform: tr(tg.left, tg.top + r.mark.top + r.mark.height - homeMark.top - homeMark.height), opacity: String(r.tag) };
+    // the tagline and the bell curve recede, keeping their place under the wordmark
+    ["bm-tag", "bm-crest"].forEach(function (n) {
+      var tg = rest(n); if (!tg) return;
+      play(n, function (r) {
+        return { transform: tr(tg.left, tg.top + r.mark.top + r.mark.height - homeMark.top - homeMark.height), opacity: String(r.tag) };
+      });
     });
     // the calculator's menu
     var nv = rest("navtab");
