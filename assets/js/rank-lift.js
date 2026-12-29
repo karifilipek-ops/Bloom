@@ -62,19 +62,21 @@
     return snap(go.start - (go.dx / FEEL.pitch + on) * s.step, s);
   }
 
-  // ---------- the drawing: 400 x 240 ----------
+  // ---------- the drawing: 400 x 252 ----------
+  // From Tony's layout (29 Dec 2026): the four keys stand in two columns, and each number is centered between its own two.
+  var KEY = { left: 49, right: 351, weight: 48, reps: 209, half: 24.5 };
   var C = { ink: "#fcfbff", sub: "#c9c8e5", grid: "#555574", track: "#40405e", faint: "#77779c", accent: "#83e5f6", inset: "#353450", on: "#1d1d36", wrong: "#ff9385" };      // wrong: the coral the rank card already uses
   function line(x, y, x2, y2, color, w, opacity) { return '<line x1="' + x + '" y1="' + y + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + color + '" stroke-width="' + w + '" opacity="' + (opacity == null ? 1 : opacity) + '"/>'; }
   function text(x, y, t, size, color, anchor, opacity) { return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anchor || "middle") + '" fill="' + color + '" font-size="' + size + '" opacity="' + (opacity == null ? 1 : opacity) + '">' + t + "</text>"; }
   function button(x, y, sign, down, off) {
     var color = down ? C.on : C.ink; if (down) y += 2;
-    return '<g opacity="' + (off ? 0.32 : 1) + '"><rect x="' + (x - 20) + '" y="' + (y - 20) + '" width="40" height="40" rx="10" fill="' + (down ? C.accent : C.inset) + '" stroke="' + (down ? C.accent : C.grid) + '" stroke-width="1.2"/>' +
-      '<path d="M' + (x - 7.6) + " " + y + "h15.2" + (sign > 0 ? "M" + x + " " + (y - 7.6) + "v15.2" : "") + '" stroke="' + color + '" stroke-width="2.4" stroke-linecap="round"/></g>';
+    return '<g opacity="' + (off ? 0.32 : 1) + '"><rect x="' + (x - KEY.half) + '" y="' + (y - KEY.half) + '" width="' + 2 * KEY.half + '" height="' + 2 * KEY.half + '" rx="13" fill="' + (down ? C.accent : C.inset) + '" stroke="' + (down ? C.accent : C.grid) + '" stroke-width="1.2"/>' +
+      '<path d="M' + (x - 9.3) + " " + y + "h18.6" + (sign > 0 ? "M" + x + " " + (y - 9.3) + "v18.6" : "") + '" stroke="' + color + '" stroke-width="2.4" stroke-linecap="round"/></g>';
   }
   // The big number and its unit, centered together: where it starts, its size, and its baseline.
   function big(t) {
-    var n = Math.max(1, t.length), z = Math.min(76, 220 / (0.4 * n + 0.324)), unit = z * 0.405;
-    return { size: z, unit: unit, x: 200 - (n * z * 0.4 + unit * 0.8 + 6) / 2, y: 48 + z * 20 / 76, wide: n * z * 0.4 };
+    var n = Math.max(1, t.length), z = Math.min(78, 220 / (0.4 * n + 0.324)), unit = z * 0.405;
+    return { size: z, unit: unit, x: 200 - (n * z * 0.4 + unit * 0.8 + 6) / 2, y: 48 + z * 21 / 78, wide: n * z * 0.4 };
   }
   /* The weight's own layout: a place for every digit, that no weight on the ruler moves. Three places before the point; after it, as many as a
      mark can have (kg goes in 2.5s, so 105 is 105.0). It is big()'s arithmetic, so a three-figure weight stands where it always has. */
@@ -87,18 +89,19 @@
   // Everything but the weight, which is Wheels'. at: the weight under the marker. pressed: the button that is down. wrong: "weight", "reps" or both, "weight reps"
   function draw(s, at, pressed, wrong) {
     var lo = lowest(s), hi = highest(s), pos = at / s.step, svg, j, x, seen, tenth;
-    svg = button(53, 48, -1, pressed === "w-", s.weight <= lo) + button(347, 48, 1, pressed === "w+", s.weight >= hi);
+    svg = button(KEY.left, KEY.weight, -1, pressed === "w-", s.weight <= lo) + button(KEY.right, KEY.weight, 1, pressed === "w+", s.weight >= hi);
     for (j = Math.floor(pos) - 12; j <= Math.floor(pos) + 12; j++) {
       if (j * s.step < lo - 1e-8 || j * s.step > hi + 1e-8) continue;
-      x = 200 + (j - pos) * FEEL.pitch; seen = clamp((184 - Math.abs(200 - x)) / 44, 0, 1);
+      x = 200 + (j - pos) * FEEL.pitch; seen = clamp((190 - Math.abs(200 - x)) / 44, 0, 1);
       if (!seen) continue;
       tenth = j % 5 === 0;
-      svg += line(x, tenth ? 91 : 104.63, x, 120, tenth ? C.sub : C.faint, tenth ? 2 : 1.6, seen);
-      if (tenth) svg += text(x, 145, format(j * s.step), 19, Math.abs(x - 200) < 1 ? C.accent : C.sub, "middle", seen);
+      svg += line(x, tenth ? 94 : 107.4, x, 123, tenth ? C.sub : C.faint, tenth ? 2 : 1.6, seen);
+      if (tenth) svg += text(x, 148.5, format(j * s.step), 20, Math.abs(x - 200) < 1 ? C.accent : C.sub, "middle", seen);
     }
-    svg += '<rect x="198.5" y="85" width="3" height="40" rx="1.5" fill="' + C.accent + '"/><path d="M194 81h12l-6 7Z" fill="' + C.accent + '"/>';
-    svg += line(24, 163, 376, 163, C.track, 1.25) + text(33, 207, "REPS", 23, C.sub, "start");
-    return svg + button(213, 201, -1, pressed === "r-", s.reps <= 1) + text(280, 215, s.reps, 53, tone(s.repsSet, /reps/.test(wrong))) + button(347, 201, 1, pressed === "r+", s.reps >= MAX_REPS);
+    svg += '<rect x="198.5" y="88" width="3" height="40" rx="1.5" fill="' + C.accent + '"/><path d="M194 84h12l-6 7Z" fill="' + C.accent + '"/>';
+    svg += line(24.5, 166.5, 375.5, 166.5, C.track, 1.25) + button(KEY.left, KEY.reps, -1, pressed === "r-", s.reps <= 1) + button(KEY.right, KEY.reps, 1, pressed === "r+", s.reps >= MAX_REPS);
+    // "6 reps" centered as one; the word has a fixed place, so 9 to 10 grows to the left and nothing else moves
+    return svg + text(185.4, 222.5, s.reps, 54, tone(s.repsSet, /reps/.test(wrong)), "end") + text(191.4, 222.5, s.reps === 1 ? "rep" : "reps", 28, s.repsSet ? C.sub : C.faint, "start");
   }
 
   // ---------- the weight, a wheel to each digit ----------
@@ -171,7 +174,7 @@
     var shown = s.weight, glide = null;      // shown: the weight the big number says. glide: the ruler moving by itself, and where to
     var calm = global.matchMedia("(prefers-reduced-motion: reduce)");
     host.classList.add("rk-lift"); host.setAttribute("role", "group"); host.setAttribute("aria-label", "Weight lifted and reps");
-    host.innerHTML = '<svg viewBox="0 0 400 240" aria-hidden="true" focusable="false"><g></g><g></g></svg>' +
+    host.innerHTML = '<svg viewBox="0 0 400 252" aria-hidden="true" focusable="false"><g></g><g></g></svg>' +
       '<button type="button" data-part="w-" aria-label="Decrease weight"></button><button type="button" data-part="number"></button>' +
       '<div tabindex="0" role="slider" aria-label="Weight lifted" data-part="weight"></div><button type="button" data-part="w+" aria-label="Increase weight"></button>' +
       '<button type="button" data-part="r-" aria-label="Decrease reps"></button><div tabindex="0" role="spinbutton" aria-label="Reps" data-part="reps" aria-valuemin="1" aria-valuemax="' + MAX_REPS + '"></div><button type="button" data-part="r+" aria-label="Increase reps"></button>' +
@@ -218,7 +221,7 @@
       onEdit(Object.assign({}, s), field);
     }
     function rest() { cancelAnimationFrame(frame); glide = null; at = s.weight; }
-    // The number is chosen before the ruler finishes moving, so a quick "See where I rank" sends the final one.
+    // The number is chosen before the ruler finishes moving, so a quick "See my rank" sends the final one.
     // follow: the big number counts through the marks on the way. felt: and they are felt.
     function settle(ms, follow, felt) {
       if (at === s.weight || calm.matches) { glide = null; at = s.weight; }
