@@ -28,10 +28,12 @@ TMP="$(mktemp -d "${TMPDIR:-/tmp}/bm-rehearsal.XXXXXX")"
 trap 'rm -rf "$TMP"' EXIT
 TEST_MODE="${REHEARSE_TEST_MODE:-}"   # the session's local test on a stand-in Postgres (no Supabase refs, cron stand-in)
 
-declare -A RESULT
+# Results by check id. Plain variables (R_L7_2 for L7.2): the bash that comes with a Mac is 3.2 and has no "declare -A".
+result() { printf -v "R_$(printf %s "$1" | tr -c 'A-Za-z0-9' _)" '%s' "$2"; }
+result_of() { local v; v="R_$(printf %s "$1" | tr -c 'A-Za-z0-9' _)"; printf %s "${!v:-not run}"; }
 NOTE=""
-pass() { RESULT[$1]="PASS"; echo "  PASS  [$1] $2"; }
-fail() { RESULT[$1]="FAIL"; echo "  FAIL  [$1] $2"; finish 1; }
+pass() { result "$1" "PASS"; echo "  PASS  [$1] $2"; }
+fail() { result "$1" "FAIL"; echo "  FAIL  [$1] $2"; finish 1; }
 say() { echo; echo "== $*"; }
 
 table() {
@@ -52,7 +54,7 @@ table() {
     "9|setup-all.sql refuses with STAGING ONLY; nothing changed"
     "26|verify_production.sql every row ok"
   )
-  for r in "${rows[@]}"; do echo "| ${r%%|*} | ${r#*|} | ${RESULT[${r%%|*}]:-not run} |"; done
+  for r in "${rows[@]}"; do echo "| ${r%%|*} | ${r#*|} | $(result_of "${r%%|*}") |"; done
   [ -n "$NOTE" ] && echo "Note: $NOTE"
 }
 finish() { table; exit "$1"; }
@@ -174,7 +176,7 @@ if diff "$TMP/verify.txt" supabase/ops/verify_production.platform.expected > "$T
 else
   cat "$TMP/verify.diff"
   if [ -n "$TEST_MODE" ] && ! grep -E '^<' "$TMP/verify.diff" | grep -vqE '^< (extension: (pg_cron|pg_net|vault)|storage: )'; then
-    RESULT[26]="PASS (local: extension/storage rows n/a)"; echo "  PASS  [26] only the extension and storage rows differ (they can't exist on a local stand-in)"
+    result 26 "PASS (local: extension/storage rows n/a)"; echo "  PASS  [26] only the extension and storage rows differ (they can't exist on a local stand-in)"
   else fail 26 "verify rows differ (above)"; fi
 fi
 

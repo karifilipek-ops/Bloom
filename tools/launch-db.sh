@@ -42,9 +42,11 @@ OUT="${LAUNCH_DB_OUT:-$HOME/bodymath-launch-$(date -u +%Y-%m-%d)}"
 TMP="$(mktemp -d "${TMPDIR:-/tmp}/bm-launch.XXXXXX")"
 trap 'rm -rf "$TMP"' EXIT
 
-declare -A RESULT
-pass() { RESULT[$1]="PASS"; echo "  PASS  [$1] $2"; }
-fail() { RESULT[$1]="FAIL"; echo "  FAIL  [$1] $2"; finish 1; }
+# Results by check id. Plain variables (R_L7_2 for L7.2): the bash that comes with a Mac is 3.2 and has no "declare -A".
+result() { printf -v "R_$(printf %s "$1" | tr -c 'A-Za-z0-9' _)" '%s' "$2"; }
+result_of() { local v; v="R_$(printf %s "$1" | tr -c 'A-Za-z0-9' _)"; printf %s "${!v:-not run}"; }
+pass() { result "$1" "PASS"; echo "  PASS  [$1] $2"; }
+fail() { result "$1" "FAIL"; echo "  FAIL  [$1] $2"; finish 1; }
 say() { echo; echo "== $*"; }
 table() {
   echo
@@ -64,7 +66,7 @@ table() {
     "L7.7b|Preflight AFTER: every table that existed before holds the same number of rows"
     "L7.13|Weight date guard refuses a weigh-in dated after tomorrow (rolled back)"
   )
-  for r in "${rows[@]}"; do echo "| ${r%%|*} | ${r#*|} | ${RESULT[${r%%|*}]:-not run} |"; done
+  for r in "${rows[@]}"; do echo "| ${r%%|*} | ${r#*|} | $(result_of "${r%%|*}") |"; done
   echo "Saved in: $OUT"
 }
 finish() { table; exit "$1"; }
@@ -181,7 +183,7 @@ P -A -t -F '|' -f supabase/ops/verify_production.sql | cut -d'|' -f1-3 > "$TMP/v
 if diff "$TMP/verify.txt" supabase/ops/verify_production.platform.expected > "$TMP/verify.diff"; then pass L7.7 "every row ok, no diff"
 else
   cat "$TMP/verify.diff"
-  if [ -n "$TEST_MODE" ] && ! grep -E '^<' "$TMP/verify.diff" | grep -vqE '^< (extension: (pg_cron|pg_net|vault)|storage: )'; then RESULT[L7.7]="PASS (local: extension/storage rows n/a)"; echo "  PASS  [L7.7] local: only extension/storage rows differ"
+  if [ -n "$TEST_MODE" ] && ! grep -E '^<' "$TMP/verify.diff" | grep -vqE '^< (extension: (pg_cron|pg_net|vault)|storage: )'; then result L7.7 "PASS (local: extension/storage rows n/a)"; echo "  PASS  [L7.7] local: only extension/storage rows differ"
   else fail L7.7 "verify rows differ (above)"; fi
 fi
 
@@ -196,7 +198,7 @@ while IFS= read -r line; do grep -qxF "$line" "$OUT/preflight-after.txt" || lost
 say "11: weight date guard"
 out=$(P -c "begin; insert into public.weight_log (user_id, logged_on, weight, unit) select id, current_date + 2, 80, 'kg' from auth.users limit 1; rollback;" 2>&1)
 if printf '%s' "$out" | grep -q 'weigh-in date is in the future'; then pass L7.13 "refused: weigh-in date is in the future"
-elif [ "$(P1 "select count(*) from auth.users")" = "0" ]; then RESULT[L7.13]="n/a (no account yet)"; echo "  n/a   [L7.13] no account exists to test with"
+elif [ "$(P1 "select count(*) from auth.users")" = "0" ]; then result L7.13 "n/a (no account yet)"; echo "  n/a   [L7.13] no account exists to test with"
 else printf '%s\n' "$out" | mask | tail -2; fail L7.13 "the future weigh-in was not refused with the expected message"; fi
 
 say "Done: the production database is ready for the launch PR."

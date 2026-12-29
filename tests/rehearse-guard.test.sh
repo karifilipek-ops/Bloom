@@ -15,5 +15,8 @@ check 2 "empty target refused" REHEARSAL_DB_URL=""
 check 3 "launch-db: staging refused" PROD_DB_URL="postgresql://postgres.$S:secretpw@aws-0-us-east-1.pooler.supabase.com:5432/postgres"
 check 3 "launch-db: a project that is not production refused" PROD_DB_URL="postgresql://postgres.abcdefghijklmnopqrst:secretpw@aws-0-us-east-2.pooler.supabase.com:5432/postgres"
 check 2 "launch-db: empty connection string refused" PROD_DB_URL=""
+# Tony runs these with the bash that comes with a Mac (3.2): nothing newer may slip in
+new=$(grep -nE '^[^#]*(mapfile|readarray|(declare|local) -[A-Za-z]*[Ang]|\$\{[A-Za-z_]+(,|\^)|&>>|coproc)' tools/launch-db.sh tools/rehearse.sh)
+if [ -z "$new" ]; then pass=$((pass+1)); echo "  ok   both scripts run on a Mac's own bash 3.2"; else fail=$((fail+1)); echo "  FAIL needs a newer bash than a Mac has: $new"; fi
 echo "$pass passed, $fail failed"
 [ "$fail" = 0 ]
