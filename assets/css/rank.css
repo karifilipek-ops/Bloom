@@ -111,14 +111,14 @@ html body.clean.rank main #rk-entry .field-invalid > :is(label, .label), html bo
 html body.clean.rank main #rk-entry .field.rk-row { grid-column: auto; }
 html body.clean.rank main #rk-entry .field.rk-row:has(+ .rk-row[hidden]) { grid-column: 1 / -1; }
 /* a pair on one track; the one that is picked is a chip in it. The button is as tall as the track, the chip is drawn inside it. */
-html body.clean.rank main #rk-entry .rk-row .seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; width: auto; margin: 0; padding: 0; border: 0; border-radius: 12px; background: #ebebf5; box-shadow: none; }
-html body.clean.rank main #rk-entry .rk-row .seg button { position: relative; z-index: 0; min-width: 0; min-height: 44px; padding: 0 2px 3px; border: 0; border-radius: 12px; background: none; box-shadow: none; transform: none; color: #555573; font-size: 21px; letter-spacing: 0; text-transform: none; white-space: nowrap; }
-html body.clean.rank main #rk-entry .rk-row .seg button::before { content: ""; display: block; position: absolute; z-index: -1; inset: 3px 0 3px 3px; width: auto; height: auto; margin: 0; border: 1px solid transparent; border-radius: 9px; background: none; box-shadow: none; transform: none; }
-html body.clean.rank main #rk-entry .rk-row .seg button:last-child::before { inset: 3px 3px 3px 0; }
-html body.clean.rank main #rk-entry .rk-row .seg button::after { content: none; }
-html body.clean.rank main #rk-entry .rk-row .seg button[aria-pressed="true"] { color: #393270; }
-html body.clean.rank main #rk-entry .rk-row .seg button[aria-pressed="true"]::before { border-color: #968ad9; background: #e1ddff; }
-@media (hover: hover) { html body.clean.rank main #rk-entry .rk-row .seg button[aria-pressed="false"]:hover::before { background: #e2e2f0; } }
+html body.clean.rank main #rk-entry :is(.rk-row, .rk-row ~ .field) .seg:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; width: auto; margin: 0; padding: 0; border: 0; border-radius: 12px; background: #ebebf5; box-shadow: none; }
+html body.clean.rank main #rk-entry :is(.rk-row, .rk-row ~ .field) .seg button { position: relative; z-index: 0; min-width: 0; min-height: 44px; padding: 0 2px 3px; border: 0; border-radius: 12px; background: none; box-shadow: none; transform: none; color: #555573; font-size: 21px; letter-spacing: 0; text-transform: none; white-space: nowrap; }
+html body.clean.rank main #rk-entry :is(.rk-row, .rk-row ~ .field) .seg button::before { content: ""; display: block; position: absolute; z-index: -1; inset: 3px 0 3px 3px; width: auto; height: auto; margin: 0; border: 1px solid transparent; border-radius: 9px; background: none; box-shadow: none; transform: none; }
+html body.clean.rank main #rk-entry :is(.rk-row, .rk-row ~ .field) .seg button:last-child::before { inset: 3px 3px 3px 0; }
+html body.clean.rank main #rk-entry :is(.rk-row, .rk-row ~ .field) .seg button::after { content: none; }
+html body.clean.rank main #rk-entry :is(.rk-row, .rk-row ~ .field) .seg button[aria-pressed="true"] { color: #393270; }
+html body.clean.rank main #rk-entry :is(.rk-row, .rk-row ~ .field) .seg button[aria-pressed="true"]::before { border-color: #968ad9; background: #e1ddff; }
+@media (hover: hover) { html body.clean.rank main #rk-entry :is(.rk-row, .rk-row ~ .field) .seg button[aria-pressed="false"]:hover::before { background: #e2e2f0; } }
 html body.clean.rank main #rk-entry .field-invalid.rk-row .seg { box-shadow: 0 0 0 2px var(--err); background: #fff8f9; }
 /* a barbell set: the weight ruler and rep stepper (rank-lift.js draws them; 400 x 252, scaled to the form's width).
    Tony's approved "01D, option C", laid out as he drew it on 29 Dec 2026. The things to press are clear zones over the drawing. */
@@ -402,6 +402,6 @@ html body.clean.rank.rk-leaving main #results { display: none; }
 
 /* Windows High Contrast drops backgrounds and shadows, which is how a chosen tab or unit is shown */
 @media (forced-colors: active) {
-  html body.clean.rank main #rk-entry .rk-row .seg button[aria-pressed="true"]::before { border: 0; background: none; }
+  html body.clean.rank main #rk-entry :is(.rk-row, .rk-row ~ .field) .seg button[aria-pressed="true"]::before { border: 0; background: none; }
   body.rank .rk-tab[aria-selected="true"], html body.clean.rank main :is(.seg.seg-tab, .rk-tabs) button[aria-pressed="true"], body.rank .rk-test[aria-current], body.rank .rk-kinds::before, body.rank .rk-bar i { forced-color-adjust: none; background: Highlight; color: HighlightText; }
 }
