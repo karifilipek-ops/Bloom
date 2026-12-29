@@ -470,6 +470,17 @@
       return { node: node, source: source, base: source ? br.from : br.to, offset: offset,
         origin: (B.left - child.left) + "px " + (B.top - child.top + offset) + "px" };
     });
+    // The two marks can have a different star and gap (the Supplement Research Index's header). Then the letters of one would
+    // lie beside those of the other while they blend, so both take on the same shape on the way: star and word, each as a
+    // share of its mark's width, go from the old page's to the new one's during the blend.
+    var S = startMark.getBoundingClientRect(), shape = null;
+    var share = function (n, box, end) { var c = n.getBoundingClientRect(); return { l: (c.left - box.left) / end.width, w: c.width / end.width, m: (c.top + c.height / 2 - box.top) / end.height }; };
+    if (startMark.children.length === 2 && mark.children.length === 3) {
+      shape = [0, 1].map(function (i) { return { a: share(startMark.children[i], S, br.from), b: share(mark.children[i], B, br.to) }; });
+      if (!shape.every(function (s) { return s.a.w && s.b.w; }) || shape.every(function (s) { return Math.abs(s.a.l - s.b.l) + Math.abs(s.a.w - s.b.w) < .004; })) shape = null;
+    }
+    // where a piece whose own share is `own` has to go at p: how much to stretch, and how far to move as a share of the mark (d across, e down)
+    function fit(s, own, p) { var l = s.a.l + (s.b.l - s.a.l) * p, w = s.a.w + (s.b.w - s.a.w) * p, k = w / own.w; return { k: k, d: l - k * own.l, e: s.a.m + (s.b.m - s.a.m) * p - own.m }; }
     // Cache the local drawing size. The group transform times the local scale
     // always equals the original path, including during the blend. No resize,
     // layout read, bitmap switch or second easing curve as the wordmark settles.
@@ -484,12 +495,20 @@
       return { transform: "translate(" + r.mark.left.toFixed(5) + "px," + y.toFixed(5) +
         "px) scale(" + sx.toFixed(7) + "," + sy.toFixed(7) + ")" };
     });
-    parts.forEach(function (part) {
+    parts.forEach(function (part, i) {
       var k = rows.map(function (r) {
         var sx = r.ink.w / part.base.width, sy = r.ink.h / part.base.height;
+        var f = shape && !part.source ? fit(shape[i], shape[i].b, r.ink.p) : { k: 1, d: 0, e: 0 }, tall = i ? 1 : f.k;      // the star grows both ways, the word only gives way sideways
         return { offset: r.offset, opacity: part.source ? 1 - r.ink.p : r.ink.p,
-          transformOrigin: part.origin, scale: sx.toFixed(7) + " " + sy.toFixed(7),
-          translate: "0px " + (-part.offset * sy).toFixed(5) + "px" };
+          transformOrigin: part.origin, scale: (sx * f.k).toFixed(7) + " " + (sy * tall).toFixed(7),
+          translate: (f.d * r.ink.w).toFixed(5) + "px " + (-part.offset * sy + (tall === 1 ? 0 : (shape[i].b.m * part.base.height - part.offset) * sy * (1 - tall)) + (i ? 0 : f.e * r.ink.h)).toFixed(5) + "px" };
+      });
+      if (shape && part.source) [].forEach.call(part.node.children, function (c, j) {
+        var x = S.left - c.getBoundingClientRect().left, b = c.animate(rows.map(function (r) {
+          var f = fit(shape[j], shape[j].a, r.ink.p);
+          return { offset: r.offset, transformOrigin: x + "px 50%", scale: f.k.toFixed(7) + " " + (j ? 1 : f.k).toFixed(7), translate: (f.d * br.from.width).toFixed(5) + "px " + (j ? 0 : f.e * br.from.height).toFixed(5) + "px" };
+        }), { duration: M.duration, easing: "linear", fill: "both" });
+        markFX.push(b); b.startTime = t0;
       });
       var a = part.node.animate(k, { duration: M.duration, easing: "linear", fill: "both" });
       markFX.push(a);
@@ -532,12 +551,15 @@
     var at = function (r) { return back ? 1 - r.offset : r.offset; };   // t: 0 = home, 1 = calculator
     var startRow = rows.reduce(function (a, r) { return Math.abs(at(r) - .24) < Math.abs(at(a) - .24) ? r : a; });
     var dist = Math.max(0, startRow.panel.top - headB.top) + 2;   // far enough that the whole header starts out of sight behind the edge
+    // On a wide screen the Index's graph stands beside the surface, so nothing covers its title, which is about where the
+    // home page's tagline is: the title waits until the tagline has gone, or the two would show through each other.
+    var beside = look && Math.abs(calcPanel.top - headB.top) < 40;
     ["bm-hicon", "bm-title", "bm-lede", "bm-lede2"].forEach(function (n) {
       var R = rest(n); if (!R) return;
       var wide = n === "bm-hicon" && R.width > calcPanel.width - 40 && Math.abs(R.left + R.width / 2 - calcPanel.left - calcPanel.width / 2) < 40;      // (on a wide screen the Index has its graph beside the surface, not behind it)
       play(n, function (r) {
         var t = at(r), y = R.top + dist * (1 - M.smooth((t - .24) / (.87 - .24)));
-        var k = { transform: tr(R.left, y), opacity: String(M.smooth(look && look.one ? (t - .5) / .3 : (t - .25) / (.56 - .25))) }, side = Math.max(0, r.panel.left - R.left, R.left + R.width - r.panel.left - r.panel.width);
+        var k = { transform: tr(R.left, y), opacity: String(M.smooth(beside && n === "bm-title" ? (t - .43) / .27 : look && look.one ? (t - .5) / .3 : (t - .25) / (.56 - .25))) }, side = Math.max(0, r.panel.left - R.left, R.left + R.width - r.panel.left - r.panel.width);
         if (wide) k.clipPath = "inset(-20px " + px(side + Math.min(5, side)) + ")";      // a card as wide as the surface must not stick out of its sides while it is behind it
         return k;
       });

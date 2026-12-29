@@ -13,5 +13,6 @@ html.bm-a-sri body main.home > .brand > h1 .bm-source svg{width:.52em;height:.52
 /* Back from the Supplement Research Index on the same trip: the wordmark leaves at the size its header has (sx.css). */
 html.bm-a-sx .bm-source{font-family:"VT323 Native",monospace;font-size:2rem;gap:9px;text-shadow:2px 2px 0 #a8a4d060;letter-spacing:.005em}
 html.bm-a-sx body main.home > .brand > h1 .bm-source svg{width:18px;height:auto}
+@media(max-width:370px){html.bm-a-sx .bm-source{gap:6px}}
 @media(max-width:345px){html.bm-a-sx .bm-source{font-size:1.62rem}}
 @media(min-width:540px){html.bm-a-sx .bm-source{font-size:2.45rem}}

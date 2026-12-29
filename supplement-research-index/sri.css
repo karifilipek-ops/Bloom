@@ -118,8 +118,10 @@ html.bm-a .wordmark{animation-play-state:paused;position:relative;isolation:isol
 html.bm-a .wordmark>*{mix-blend-mode:plus-lighter}
 html.bm-a .bm-source{
  position:absolute;left:0;top:0;display:inline-flex;align-items:center;pointer-events:none;font-style:normal;white-space:nowrap;
- width:max-content;opacity:0;transform-origin:0 0;font-size:min(13.12vw,54px);gap:.288em;text-shadow:max(2px,.06em) max(2px,.06em) 0 #bcb2f6
+ width:max-content;opacity:0;transform-origin:0 0;font-size:var(--fs-home,min(15.4vw,64px));gap:.288em;text-shadow:max(2px,.06em) max(2px,.06em) 0 #bcb2f6
 }
+/* that copy pokes past the side of a phone's screen: clipped, or the phone widens the page and the browser drops the trip (day.css) */
+html.bm-a-in main[data-sri-page] header.brand{overflow-x:clip}
 html.bm-a .wordmark .bm-source svg{width:.504em;height:.504em;margin:0}
 html.bm-a::view-transition-group(sky){animation-duration:0s}
 html.bm-a::view-transition-old(sky){animation:sri-out .25s ease both}
