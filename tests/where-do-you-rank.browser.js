@@ -99,7 +99,7 @@ async function theirs(width) {      // "YOU, TOP 11%" stayed over real results (
     const box = (e) => e.getBoundingClientRect(), hero = box(document.getElementById("rk-hero")), [you, top] = [...document.querySelectorAll("#rk-demo .rk-demo-l")].map(box), sq = box(document.querySelector("#rk-demo .rk-sq")), off = (a, b) => a.right <= b.left || b.right <= a.left || a.bottom <= b.top + 3 || b.bottom <= a.top + 3;
     const path = document.querySelector("#rk-demo .rk-line"), at = path.getScreenCTM(), n = path.getTotalLength(); let hit = 0; for (let i = 0; i <= 300; i++) { const q = path.getPointAtLength(n * i / 300).matrixTransform(at); if (q.x > top.left && q.x < top.right && q.y > top.top + 3 && q.y < top.bottom - 3) hit++; }
     const line = document.getElementById("rk-lede"), r = document.createRange(); r.selectNodeContents(line); const h = document.getElementById("rk-hero").offsetHeight;
-    return [[you, top].every((b) => b.left >= hero.left + 4 && b.right <= hero.right - 4 && b.top >= hero.top), off(you, top), off(sq, top), hit === 0, r.getClientRects().length === 1, h === 236].join(); });
+    return [[you, top].every((b) => b.left >= hero.left + 4 && b.right <= hero.right - 4 && b.top >= hero.top), off(you, top), off(sq, top), hit === 0, r.getClientRects().length === 1, h === 276].join(); });
   const good = "true,true,true,true,true,true";
     const t = await open({ context: { viewport: { width, height: 844 } } }), p = t.page; await p.goto(URL_); const first = await card(p); eq([first.line, first.words].join(), "Find out how many people you beat.,YOU,TOP 11%", "a first visit: the example");
     const go = async (id, sex, put, line, tab) => { await t.start(id); await p.click(`#sex [data-value=${sex}]`); for (const k in put) await p.fill(k, put[k]); await p.click("#rk-submit"); await t.results(); if (tab) await p.click("#rk-who [data-among='']"); const c = await corner(p); await t.back(); await p.waitForTimeout(60); const now = await card(p); eq([now.line, now.words, now.private].join(), [line, "YOU", c, true].join(), width + " " + id + ": theirs"); ok(now.said.includes("Your last result, " + line.slice(5)) && now.said.toUpperCase().includes(c), "and said: " + now.said); eq(await clear(p), good, `${width} ${id} ${c}: on the card, nothing on top of anything`); return c; };
@@ -248,35 +248,24 @@ const CASES = {
     await t.to("squat"); await p.fill("#value", "315"); await p.click("#rk-submit"); await t.closed(); await t.pick("bench_press"); await p.waitForFunction(() => /^Bench/.test(document.getElementById("rk-result-h").textContent)); eq(await now(), gen + " / 250 / Vs gen pop", "another test and back: the comparison and the What If are as they were");
     await p.click("#rk-change"); await p.fill("#value", "205"); await p.click("#rk-submit"); await t.closed(); ok(/^Better than .* who lift \/ 205 \/ Vs lifters$/i.test(await now()), "a new number opens on lifters, with the What If on it: " + await now()); await t.done("own answers");
   },
-  async "the graph grows as the page scrolls, and nothing under it moves"() {
-    const move = { context: { reducedMotion: "no-preference", viewport: { width: 390, height: 700 } } };
-    const at = (p, sel, below) => p.evaluate(([a, b]) => { const r = (q) => document.querySelector(q).getBoundingClientRect(); return { h: Math.round(r(a).height), under: r(b).top, y: scrollY }; }, [sel, below]);
-    // every frame of a wheel scroll down and back: how tall the graph is, and where the thing under it stands
-    const film = async (p, sel, below) => {
-      await p.evaluate(([a, b]) => { window.F = []; window.filming = true; const r = (q) => document.querySelector(q).getBoundingClientRect(); (function t() { F.push([scrollY, r(a).height, r(b).top]); if (filming) requestAnimationFrame(t); })(); }, [sel, below]);
-      await p.mouse.move(200, 400); for (const by of [5, -5]) for (let i = 0; i < 12; i++) { await p.mouse.wheel(0, by); await p.waitForTimeout(30); }
-      await p.waitForTimeout(200); return p.evaluate(() => { filming = false; return F; });
+  async "the graph keeps one size, and the page only scrolls"() {
+    const t = await open({ context: { reducedMotion: "no-preference", viewport: { width: 390, height: 700 } } }), p = t.page;
+    // every frame of a wheel scroll down and back: how tall the graph is, and where the thing under it stands on the page
+    const film = async (sel, below, high, what) => {
+      await p.evaluate(([a, b]) => { window.F = []; window.filming = true; const r = (q) => document.querySelector(q).getBoundingClientRect(); (function f() { F.push([scrollY, r(a).height, document.querySelector(a + " svg").getBoundingClientRect().height, r(b).top + scrollY]); if (filming) requestAnimationFrame(f); })(); }, [sel, below]);
+      await p.mouse.move(200, 400); for (const by of [10, -10]) for (let i = 0; i < 12; i++) { await p.mouse.wheel(0, by); await p.waitForTimeout(30); }
+      await p.waitForTimeout(200); const F = await p.evaluate(() => { filming = false; return F; });
+      ok(Math.max(...F.map((x) => x[0])) > 60, what + ": the page scrolled"); ok(F.every((x) => x[1] === high && Math.abs(x[2] - high) < 0.5), `${what}: always ${high}px tall: ` + JSON.stringify([...new Set(F.map((x) => x[1] + "/" + x[2]))]));
+      ok(F.every((x) => Math.abs(x[3] - F[0][3]) < 0.6), what + ": what is under it keeps its place on the page");
     };
-    const steady = (F, low, what) => { const g = F.filter((x) => x[1] > low && x[1] < low + 40), off = Math.max(0, ...g.map((x) => Math.abs(x[2] - F[0][2])));
-      ok(g.length > 8, `${what}: it grows a little at a time (${g.length} frames)`); ok(off < 1, `${what}: what is under it holds still (${off.toFixed(2)}px)`); eq(Math.round(F[F.length - 1][1]), low, `${what}: back at the top it is its usual size`); };
-    const t = await open(move), p = t.page; await p.goto(URL_); await p.waitForTimeout(2600);
-    steady(await film(p, "#rk-demo", "#rk-picker"), 124, "the example");
-    await t.bench(315); await p.waitForTimeout(2300);
-    steady(await film(p, "#rk-chart", ".rk-if"), 133, "a result");
-    // grown: the slider still works, and its marker stands on the taller curve
-    await p.evaluate(() => scrollTo(0, 60)); await p.waitForTimeout(200); eq((await at(p, "#rk-chart", ".rk-if")).h, 173, "40px taller");
-    const box = await p.locator("#rk-range").boundingBox(); await p.mouse.move(box.x + box.width * 0.5, box.y + box.height / 2); await p.mouse.down(); await p.mouse.move(box.x + box.width * 0.3, box.y + box.height / 2, { steps: 8 });
-    await p.mouse.up(); await p.waitForTimeout(500); let now = await at(p, "#rk-chart", ".rk-if"); eq(now.h, 173, "dragging the slider keeps it tall"); eq(now.y, 60, "and the page where it was");
-    const what = () => p.evaluate(() => { const s = document.querySelector("#rk-chart svg"), d = s.querySelector(".rk-drop"); return { v: document.getElementById("rk-what").value, in: s.getBoundingClientRect().height <= document.getElementById("rk-chart").getBoundingClientRect().height + 1, drop: !!d }; });
-    const w = await what(); ok(w.v !== "315" && w.in, "the What If is on the graph: " + JSON.stringify(w));
-    await p.evaluate(() => scrollTo(0, 20)); await p.waitForTimeout(200); eq((await what()).v, w.v, "scrolling keeps the What If"); eq((await at(p, "#rk-chart", ".rk-if")).h, 153, "at the size for that place");
-    // their own result on the tool's home grows the same way, and its words keep their side
-    await t.back(); await p.waitForTimeout(700); ok(/^Your /.test(await t.text("#rk-lede")), "their own graph is on the home"); const words = () => p.evaluate(() => [...document.querySelectorAll("#rk-demo text")].map((x) => x.getAttribute("x")).join()), rest = await words();
-    steady(await film(p, "#rk-demo", "#rk-picker"), 124, "their own graph"); await p.evaluate(() => scrollTo(0, 60)); await p.waitForTimeout(200); eq((await at(p, "#rk-demo", "#rk-picker")).h, 164, "their own graph, 40px taller"); eq(await words(), rest, "its words stay where they were");
-    // another test, and a refresh, start at the top at the usual size
-    await p.evaluate(() => scrollTo(0, 60)); await t.to("squat"); await p.fill("#value", "315"); await p.click("#rk-submit"); await t.results(); await p.waitForTimeout(2300); now = await at(p, "#rk-chart", ".rk-if"); eq(now.h + " " + now.y, "133 0", "the next result opens at the top");
-    await p.evaluate(() => scrollTo(0, 60)); await p.waitForTimeout(200); await p.reload(); await p.waitForTimeout(1500); now = await at(p, "#rk-chart", ".rk-if"); eq(now.h, 133 + Math.min(40, now.y), "after a refresh the size fits the place"); await t.done("grow");
-    const u = await open(), q = u.page; await u.bench(315); await q.evaluate(() => scrollTo(0, 60)); await q.waitForTimeout(200); eq((await at(q, "#rk-chart", ".rk-if")).h, 133, "reduced motion: it stays its usual size"); await u.done("grow calm");
+    await p.goto(URL_); await p.waitForTimeout(2600); await film("#rk-demo", "#rk-picker", 164, "the example");
+    await t.bench(315); await p.waitForTimeout(2300); await film("#rk-chart", ".rk-if", 173, "a result");
+    await t.back(); await p.waitForTimeout(700); await film("#rk-demo", "#rk-picker", 164, "their own graph"); await t.done("one size");
+  },
+  async "the dotted line is under the rank, not under their number"() {
+    const t = await open(), p = t.page, line = (sel) => p.evaluate((q) => { const c = getComputedStyle(document.querySelector(q), "::after"); return c.content === "none" ? "" : c.borderBottomStyle; }, sel);
+    await t.bench(315); eq(await line(".rk-pct"), "dotted", "under the share"); eq(await line(".rk-num"), "", "not under the weight");
+    await p.click("#rk-score"); eq(await p.evaluate(() => document.activeElement.id), "rk-score", "a tap still changes the weight"); await t.done("underline");
   },
   async "Back, then Forward at once: the form that opens again works"() {
     const t = await open({ context: { reducedMotion: "no-preference" } }), p = t.page; await t.bench(); await p.waitForTimeout(700);
@@ -372,7 +361,7 @@ const CASES = {
       const l = await p.$$eval("#rk-demo .rk-demo-l", (n) => n.map((e) => { const c = getComputedStyle(e), b = e.getBoundingClientRect(), a = document.querySelector(".rk-hero-in").getBoundingClientRect(); return { text: e.textContent, style: [/VT323/.test(c.fontFamily), c.fontSize, c.fontWeight, c.letterSpacing].join(), color: c.fill, inside: b.left > a.left && b.right < a.right && b.bottom < a.bottom }; }));
       eq(l.map((x) => x.text).join(), "YOU,TOP 11%", "the labels at " + width); ok(l.every((x) => x.style === "true,20px,400,0.8px" && x.inside), "VT323 20px 400 0.8px, both: " + JSON.stringify(l)); eq(l[1].color, "rgb(255, 255, 255)", "TOP 11% is white"); ok(l[0].color !== l[1].color, "YOU isn't");
       ok(/example, not your result/.test(await p.getAttribute("#rk-demo", "aria-label")), "said to be an example"); eq(await p.evaluate(() => BMSaveSource.snapshot()), null, "and not a result");
-      if (width === 390) { const b = await p.locator("#rk-hero").boundingBox(); ok(Math.abs(b.x - 14) <= 1 && Math.abs(b.width - 362) <= 1 && Math.abs(b.height - 236) <= 8, "the card's place: " + JSON.stringify(b)); }
+      if (width === 390) { const b = await p.locator("#rk-hero").boundingBox(); ok(Math.abs(b.x - 14) <= 1 && Math.abs(b.width - 362) <= 1 && Math.abs(b.height - 276) <= 8, "the card's place: " + JSON.stringify(b)); }
       ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "nothing sideways at " + width); await t.done("example " + width); }
     const t = await open({ context: { reducedMotion: "no-preference" } }), p = t.page; await p.goto(URL_); await p.waitForTimeout(3600); eq(await p.locator("#rk-demo [opacity='0']").count(), 0, "it draws itself and ends finished"); await t.done("example draws");
   },
@@ -656,7 +645,7 @@ const CASES = {
     for (const [width, height] of [[390, 844], [320, 640], [1280, 900]]) {
       const t = await open({ context: { viewport: { width, height } } }), p = t.page; await t.bench(225); await p.evaluate(() => scrollTo(0, 0)); await p.waitForFunction(() => !document.body.classList.contains("rk-hush"));
       const [back, change, share, method] = await p.evaluate(() => ["rk-back", "rk-change", "rk-share", "rk-method"].map((id) => { const r = document.getElementById(id).getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, m: (r.top + r.bottom) / 2, lines: document.getElementById(id).lastElementChild ? document.getElementById(id).lastElementChild.getClientRects().length : 1 }; }));
-      ok(Math.abs(back.m - change.m) < 1 && back.r + 20 <= change.l && back.lines === 1 && change.lines === 1, width + ": beside Back to all tests, one line each"); ok(change.t >= share.b && change.b <= method.m, width + ": right under Share"); ok(Math.abs(change.r - method.r) < 1.5, width + ": in line with the row below"); if (width === 390) ok(change.b < 844 - 60, "clear of the bottom of a phone: " + change.b);
+      ok(Math.abs(back.m - change.m) < 1 && back.r + 20 <= change.l && back.lines === 1 && change.lines === 1, width + ": beside Back to all tests, one line each"); ok(change.t >= share.b && change.b <= method.m, width + ": right under Share"); ok(Math.abs(change.r - method.r) < 1.5, width + ": in line with the row below"); if (width === 390) ok(change.b < 844 - 40, "clear of the bottom of a phone: " + change.b);      // 40, not 60: the graph is 40px taller for good (Tony, 28 Dec 2026)
       for (const y of [change.m - 20, change.m + 9]) eq(await p.evaluate(([x, y]) => { scrollTo(0, 0); const e = document.elementFromPoint(x, y); return e && e.closest("button") && e.closest("button").id; }, [(change.l + change.r) / 2, y]), y < height ? "rk-change" : null, width + ": a finger hits it");
       await p.click("#rk-change"); await p.waitForSelector("#rk-entry[open]"); eq([await p.inputValue("#value"), await p.inputValue("#reps")].join(), "225,1", "and opens on their answers"); await t.done("Change my details at " + width);
     }

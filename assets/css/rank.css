@@ -11,23 +11,16 @@ html body.clean.rank main { --rk-cyan: #83e5f6; --rk-you: #83e5f6; --rk-what: #f
 html body.clean.rank main.wrap { padding-left: 14px; padding-right: 14px; }
 html body.clean.rank.rk-hush { pointer-events: none; }      /* a double tap, anywhere on the page: see hush() in rank.js */
 
-/* The graph grows as the page scrolls: see stretch() in rank.js. main stays put for the 40px of .rk-gap meanwhile. */
-body.rank .rk-hold { display: flow-root; }
-body.rank .rk-hold > main.wrap { display: flow-root; position: sticky; margin-top: calc(var(--grow, 0px) * -1); }
-body.rank .rk-gap { height: 40px; }
-body.rank.rk-flat .rk-gap { height: 0; }
-@media (prefers-reduced-motion: reduce) { body.rank .rk-gap { height: 0; } }
-
 /* ---------- 1. the home card and the picker ---------- */
 html body.clean.rank main .rk-hero.hero.sm {
-  position: relative; box-sizing: border-box; height: calc(236px + var(--grow, 0px)); margin: 27px 0 25px; padding: 26px 0 0; border-radius: 16px; overflow: hidden; text-align: center;
+  position: relative; box-sizing: border-box; height: 276px; margin: 27px 0 25px; padding: 26px 0 0; border-radius: 16px; overflow: hidden; text-align: center;
   background: linear-gradient(75deg, #26243f, #1d1b30 72%); box-shadow: 0 5px 0 var(--accent-lip); overflow: visible;
 }
 body.rank .rk-hero > .sky-pane { mix-blend-mode: lighten; opacity: .6; }
 html body.clean.rank main .rk-hero h1 { margin: 0; color: #fff; font-family: var(--f-type); font-size: 33px; line-height: 28px; letter-spacing: .1px; text-shadow: .075em .06em 0 #655d9f; outline: 0; }
 html body.clean.rank main #rk-lede { margin: 9px 0 0; color: #e6e2f8; font-family: var(--f-type); font-size: 17.5px; line-height: 20px; letter-spacing: -.1px; }
 /* the example's grid is drawn here, so the card is whole before the scripts have run */
-body.rank .rk-demo { height: calc(124px + var(--grow, 0px)); margin-top: 15px; background: linear-gradient(#403e59 0 0) 0 32px, linear-gradient(#403e59 0 0) 0 calc(51.8px + var(--grow, 0px) * .25), linear-gradient(#403e59 0 0) 0 calc(71.7px + var(--grow, 0px) * .5), linear-gradient(#403e59 0 0) 0 calc(91.5px + var(--grow, 0px) * .75), linear-gradient(#403e59 0 0) 0 calc(111.4px + var(--grow, 0px)); background-size: 100% 1px; background-repeat: no-repeat; background-origin: content-box; background-clip: content-box; padding: 0 16.8px; box-sizing: border-box; }
+body.rank .rk-demo { height: 164px; margin-top: 15px; background: linear-gradient(#403e59 0 0) 0 32px, linear-gradient(#403e59 0 0) 0 61.8px, linear-gradient(#403e59 0 0) 0 91.7px, linear-gradient(#403e59 0 0) 0 121.5px, linear-gradient(#403e59 0 0) 0 151.4px; background-size: 100% 1px; background-repeat: no-repeat; background-origin: content-box; background-clip: content-box; padding: 0 16.8px; box-sizing: border-box; }
 body.rank .rk-demo svg { display: block; margin: 0 -16.8px; }
 body.rank .rk-demo .rk-demo-l { font-family: var(--f-type); font-size: 20px; font-weight: 400; letter-spacing: .8px; }      /* YOU and TOP 11%: one style */
 @media (max-width: 359px) { html body.clean.rank main .rk-hero h1 { font-size: 30px; } html body.clean.rank main #rk-lede { font-size: 16.5px; } }
@@ -218,20 +211,19 @@ html body.clean.rank main #rk-score {
   --n: 3; box-sizing: content-box; width: calc(var(--n) * 1ch + 4px); min-height: 0; height: 44px; margin: 0 2px 0 0; padding: 0; border: 0; border-radius: 6px; background: none; box-shadow: none;
   color: #fff; font-family: var(--f-type); font-size: var(--size, 36px); line-height: 44px; letter-spacing: 0; text-align: left; text-shadow: .05em .05em 0 #8077c4; outline: 0;
 }
-/* the percent across from it: the same figures, but nothing to tap, so no dotted line */
+/* the percent across from it: the same figures, and the dotted line is under this one: the rank is what they came for (Tony, 28 Dec 2026) */
 html body.clean.rank main .rk-best { flex: none; margin: 0; text-align: right; }
 body.rank .rk-best .rk-k { margin-left: auto; margin-right: -.08em; }
 body.rank .rk-pct { position: relative; display: block; width: fit-content; margin-left: auto; color: #fff; font-family: var(--f-type); font-size: var(--size, 36px); line-height: 44px; height: 44px; letter-spacing: 0; white-space: nowrap; text-shadow: .05em .05em 0 #8077c4; }
+body.rank .rk-pct::after { content: ""; position: absolute; left: 1px; right: 0; bottom: -2px; border-bottom: 2px dotted #8077c4; }
 body.rank #rk-pct, body.rank .rk-lay i { display: flex; align-items: center; height: 44px; }      /* so the rolling figures lie exactly on the real ones, at any text size */
-/* tap the number to change it: the dotted line says so */
+/* their number: a tap changes it */
 body.rank .rk-num { position: relative; display: inline-flex; align-items: baseline; border-radius: 6px; cursor: text; }
 body.rank .rk-num::before { content: ""; position: absolute; inset: -4px auto -4px -8px; width: max(100% + 16px, 60px); }      /* at least 52px to a finger */
-body.rank .rk-num::after { content: ""; position: absolute; left: 1px; right: 0; bottom: -2px; border-bottom: 2px dotted #8077c4; }
-body.rank .rk-num:hover::after { border-bottom-color: var(--rk-ring); }
 html body.clean.rank main #rk-score, body.rank .rk-su { position: relative; }
 body.rank .rk-su { color: #d9d5ee; font-family: var(--f-type); font-size: 19px; line-height: 1; }
 body.rank .rk-su:not(:empty) { margin-left: 6px; }
-body.rank .rk-chart { position: relative; height: calc(133px + var(--grow, 0px)); margin-top: -3px; pointer-events: none; }
+body.rank .rk-chart { position: relative; height: 173px; margin-top: -3px; pointer-events: none; }
 body.rank .rk-chart svg { display: block; overflow: visible; }
 body.rank .rk-chart text { font-family: var(--f-type); }
 body.rank .rk-tick { font-size: 15.5px; fill: #d9d5ee; }
