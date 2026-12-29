@@ -1073,6 +1073,14 @@ html body main.home .brand p { margin-top: 12px; font-size: calc(var(--fs-home) 
 html body main.home > .panel { margin-top: 0; padding: 22px 18px 14px; }   /* the curve above has its own space built in */
 /* The bell curve (crest.mjs): as wide as a phone's screen, 428px at most, and centred past the column's 24px sides. */
 html body main.home .home-crest { --w: min(100% + 48px, 428px); display: block; width: var(--w); height: auto; aspect-ratio: 428 / 66; margin-inline: calc((100% - var(--w)) / 2); pointer-events: none; }
+/* phones: the wordmark leads, the tagline is a step below it (not its full width), and the curve has air on both sides.
+   Visible gaps, letters not boxes: about 18px title to tagline, 25 to the curve, 20 to the panel (tests/home-header.browser.js) */
+@media (max-width: 560px) {
+  :root { --fs-home: min(14vw, 60px); }
+  html body main.home .brand p { margin-top: 4px; font-size: clamp(var(--fs-s), 5.6vw, var(--fs-m)); }
+  html body main.home .home-crest { margin-top: 10px; }
+  html body main.home > .panel { margin-top: 12px; }
+}
 html body main.home .ph h2 { text-shadow: none; }   /* a section name, a step below the page's one big title */
 /* two lines a name: the longest one, "How Long Should", sets the size on phones */
 html body main.home .tile { font-family: var(--f-type); font-size: clamp(17px, calc(((100cqw - 10px) / 2 - 26px) / 6.2), 22px); letter-spacing: .01em; line-height: 1; padding: 46px 12px 11px; min-height: 96px; }
