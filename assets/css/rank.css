@@ -20,9 +20,8 @@ body.rank .rk-hero > .sky-pane { mix-blend-mode: lighten; opacity: .6; }
 html body.clean.rank main .rk-hero h1 { margin: 0; color: #fff; font-family: var(--f-type); font-size: 33px; line-height: 28px; letter-spacing: .1px; text-shadow: .075em .06em 0 #655d9f; outline: 0; }
 html body.clean.rank main #rk-lede { margin: 9px 0 0; color: #e6e2f8; font-family: var(--f-type); font-size: 17.5px; line-height: 20px; letter-spacing: -.1px; }
 /* the example's grid is drawn here, so the card is whole before the scripts have run */
-body.rank .rk-demo { height: 164px; margin-top: 15px; background: linear-gradient(#403e59 0 0) 0 32px, linear-gradient(#403e59 0 0) 0 61.8px, linear-gradient(#403e59 0 0) 0 91.7px, linear-gradient(#403e59 0 0) 0 121.5px, linear-gradient(#403e59 0 0) 0 151.4px; background-size: 100% 1px; background-repeat: no-repeat; background-origin: content-box; background-clip: content-box; padding: 0 16.8px; box-sizing: border-box; }
+body.rank .rk-demo { height: 164px; margin-top: 15px; background: linear-gradient(#403e59 0 0) 0 32px, linear-gradient(#403e59 0 0) 0 71.8px, linear-gradient(#403e59 0 0) 0 111.6px, linear-gradient(#403e59 0 0) 0 151.4px; background-size: 100% 1px; background-repeat: no-repeat; background-origin: content-box; background-clip: content-box; padding: 0 16.8px; box-sizing: border-box; }
 body.rank .rk-demo svg { display: block; margin: 0 -16.8px; }
-body.rank .rk-demo .rk-demo-l { font-family: var(--f-type); font-size: 20px; font-weight: 400; letter-spacing: .8px; }      /* YOU and TOP 11%: one style */
 @media (max-width: 359px) { html body.clean.rank main .rk-hero h1 { font-size: 30px; } html body.clean.rank main #rk-lede { font-size: 16.5px; } }
 /* arriving from another page, the card comes in as one piece (day.css moves the usual icon and title one by one) */
 @media (prefers-reduced-motion: no-preference) { html.nav-in body.rank main.wrap > .hero.sm.rk-hero { animation: bm-step-in var(--in-dur) var(--in-ease) .5s backwards; } }
@@ -94,49 +93,62 @@ body.rank .rk-bottom-body { flex: 0 1 auto; min-height: 0; margin: 0 -18px; padd
 body.rank .rk-bottom-foot { flex: none; display: flex; flex-direction: column; padding-top: 16px; }
 
 /* the entry form */
-html body.clean.rank main #rk-entry .fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 15px 10px; }
+/* From Tony's layout (29 Dec 2026): sex and the unit side by side under their names, everything on one 16px margin. */
+body.rank #rk-entry .rk-bottom-in { padding: 0 16px max(24px, env(safe-area-inset-bottom)); }
+body.rank #rk-entry .rk-bottom-top { gap: 7px; padding: 18px 0 6px; }
+body.rank #rk-entry .rk-grab { top: 10px; width: 36px; }
+html body.clean.rank #rk-entry h2 { font-size: 26px; }
+body.rank #rk-entry .rk-x { position: relative; width: 32px; height: 32px; margin: 6px 0; border-radius: 50%; background: #ebebf5; }
+body.rank #rk-entry .rk-x::before { content: ""; position: absolute; inset: -8px; }      /* 48px to touch */
+body.rank #rk-entry .rk-x:hover { background: #dfdff0; }
+body.rank #rk-entry .rk-bottom-body { margin: 0 -16px; padding: 2px 16px 4px; }
+body.rank #rk-entry .rk-bottom-foot { padding-top: 16px; }
+html body.clean.rank main #rk-entry .fields { display: grid; grid-template-columns: minmax(0, 1fr) 136px; gap: 16px 12px; }
 html body.clean.rank main #rk-entry .field { grid-column: 1 / -1; width: auto; max-width: none; margin: 0; }
-html body.clean.rank main #rk-entry .field :is(label, .label) { margin: 0 0 8px; font-size: 19px; line-height: 20px; letter-spacing: 0; text-align: left; }
-html body.clean.rank main #rk-entry .rk-row { display: grid; grid-template-columns: 71px minmax(0, 1fr); align-items: center; }
-html body.clean.rank main #rk-entry .rk-row .label { margin: 0; white-space: nowrap; }
-html body.clean.rank main #rk-entry [data-field="units"] { grid-template-columns: minmax(0, 1fr) auto; }
-html body.clean.rank main #rk-entry .seg.seg-tab { display: flex; gap: 0; width: auto; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
-html body.clean.rank main #rk-entry .seg.seg-tab button { min-width: 44px; min-height: 44px; padding: 2px 9px 0; border: 1px solid transparent; border-radius: 10px; background: none; box-shadow: none; color: #5d5a78; font-size: 19px; letter-spacing: 0; text-transform: none; }
-html body.clean.rank main #rk-entry .seg.seg-tab button[aria-pressed="true"] { border-color: #c3bbf3; background: #e9e6fc; color: #37307a; }
-html body.clean.rank main #rk-entry .seg.seg-tab button::after { content: none; }
-html body.clean.rank main #rk-entry .rk-row .seg:not(.seg-tab) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; padding: 3px; border: 0; border-radius: 12px; background: #e6e7f3; box-shadow: none; }
-html body.clean.rank main #rk-entry .rk-row .seg:not(.seg-tab) button { min-height: 44px; min-width: 0; padding: 2px 4px 0; border: 1px solid #cdcfe6; border-radius: 9px; background: #fafaff; box-shadow: none; color: #5d5a78; font-size: 18.5px; letter-spacing: .04em; }
-html body.clean.rank main #rk-entry .rk-row .seg:not(.seg-tab) button[aria-pressed="true"] { border-color: #a79ceb; background: #e9e6fc; color: #37307a; }
-html body.clean.rank main #rk-entry .rk-row .seg:not(.seg-tab) button::before { content: none; }
-/* a barbell set: the weight ruler and rep stepper (rank-lift.js draws them; 400 x 240, scaled to the form's width).
-   Tony's approved "01D, option C", Dec 2026. The things to press are clear zones over the drawing. */
+html body.clean.rank main #rk-entry .field :is(label, .label) { margin: 0 0 4px 1px; color: #555573; font-size: 19px; line-height: 20px; letter-spacing: 0; text-align: left; }
+html body.clean.rank main #rk-entry .field-invalid > :is(label, .label), html body.clean.rank main #rk-entry .field-invalid > .unit-row :is(label, .label) { color: var(--err); }
+html body.clean.rank main #rk-entry .field.rk-row { grid-column: auto; }
+html body.clean.rank main #rk-entry .field.rk-row:has(+ .rk-row[hidden]) { grid-column: 1 / -1; }
+/* a pair on one track; the one that is picked is a chip in it. The button is as tall as the track, the chip is drawn inside it. */
+html body.clean.rank main #rk-entry :is(.rk-row, .rk-row ~ .field) .seg:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; width: auto; margin: 0; padding: 0; border: 0; border-radius: 12px; background: #ebebf5; box-shadow: none; }
+html body.clean.rank main #rk-entry :is(.rk-row, .rk-row ~ .field) .seg button { position: relative; z-index: 0; min-width: 0; min-height: 44px; padding: 0 2px 3px; border: 0; border-radius: 12px; background: none; box-shadow: none; transform: none; color: #555573; font-size: 21px; letter-spacing: 0; text-transform: none; white-space: nowrap; }
+html body.clean.rank main #rk-entry :is(.rk-row, .rk-row ~ .field) .seg button::before { content: ""; display: block; position: absolute; z-index: -1; inset: 3px 0 3px 3px; width: auto; height: auto; margin: 0; border: 1px solid transparent; border-radius: 9px; background: none; box-shadow: none; transform: none; }
+html body.clean.rank main #rk-entry :is(.rk-row, .rk-row ~ .field) .seg button:last-child::before { inset: 3px 3px 3px 0; }
+html body.clean.rank main #rk-entry :is(.rk-row, .rk-row ~ .field) .seg button::after { content: none; }
+html body.clean.rank main #rk-entry :is(.rk-row, .rk-row ~ .field) .seg button[aria-pressed="true"] { color: #393270; }
+html body.clean.rank main #rk-entry :is(.rk-row, .rk-row ~ .field) .seg button[aria-pressed="true"]::before { border-color: #968ad9; background: #e1ddff; }
+@media (hover: hover) { html body.clean.rank main #rk-entry :is(.rk-row, .rk-row ~ .field) .seg button[aria-pressed="false"]:hover::before { background: #e2e2f0; } }
+html body.clean.rank main #rk-entry .field-invalid.rk-row .seg { box-shadow: 0 0 0 2px var(--err); background: #fff8f9; }
+/* a barbell set: the weight ruler and rep stepper (rank-lift.js draws them; 400 x 252, scaled to the form's width).
+   Tony's approved "01D, option C", laid out as he drew it on 29 Dec 2026. The things to press are clear zones over the drawing. */
 html body.clean.rank main .rk-lift {
-  position: relative; width: 100%; border-radius: 15px; background: #201f37; color: #fcfbff; box-shadow: 0 5px 0 #9286da; isolation: isolate;
+  position: relative; width: 100%; border-radius: 16px; background: #201f37; color: #fcfbff; box-shadow: 0 4px 0 #9286da; isolation: isolate;
   font: 400 16px/1 var(--f-type); letter-spacing: normal; text-transform: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
 }
-html body.clean.rank main .field-invalid .rk-lift { box-shadow: 0 0 0 2px var(--err), 0 5px 0 2px #9286da; }
-body.rank .rk-lift > svg { display: block; width: 100%; height: auto; aspect-ratio: 400 / 240; pointer-events: none; }
+html body.clean.rank main .field-invalid .rk-lift { box-shadow: 0 0 0 2px var(--err), 0 4px 0 2px #9286da; }
+body.rank .rk-lift > svg { display: block; width: 100%; height: auto; aspect-ratio: 400 / 252; pointer-events: none; }
 html body.clean.rank main .rk-lift .rk-zone {
   -webkit-appearance: none; appearance: none; position: absolute; display: block; box-sizing: border-box; width: max(44px, 15%); height: max(44px, 25%); min-width: 0; min-height: 0; margin: 0; padding: 0; transform: translate(-50%, -50%);
   border: 0; border-radius: 8px; background: transparent; box-shadow: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
 html body.clean.rank main .rk-lift .rk-zone:focus-visible { outline: 2px solid #83e5f6; outline-offset: -2px; }
 html body.clean.rank main .rk-lift .rk-zone[aria-disabled="true"] { cursor: default; }
-html body.clean.rank main .rk-lift [data-part="w-"] { left: 13.25%; top: 20%; }
-html body.clean.rank main .rk-lift [data-part="w+"] { left: 86.75%; top: 20%; }
-html body.clean.rank main .rk-lift [data-part="r-"] { left: 53.25%; top: 83.75%; }
-html body.clean.rank main .rk-lift [data-part="r+"] { left: 86.75%; top: 83.75%; }
-html body.clean.rank main .rk-lift [data-part="number"] { left: 50%; top: 17.5%; width: 56%; height: 28%; cursor: text; }
-html body.clean.rank main .rk-lift [data-part="weight"] { left: 0; top: max(calc(20% + 22px), 32.5%); bottom: 32.1%; width: 100%; height: auto; transform: none; cursor: grab; touch-action: pan-y pinch-zoom; }
+html body.clean.rank main .rk-lift [data-part="w-"] { left: 12.25%; top: 19.05%; }
+html body.clean.rank main .rk-lift [data-part="w+"] { left: 87.75%; top: 19.05%; }
+html body.clean.rank main .rk-lift [data-part="r-"] { left: 12.25%; top: 82.94%; }
+html body.clean.rank main .rk-lift [data-part="r+"] { left: 87.75%; top: 82.94%; }
+html body.clean.rank main .rk-lift [data-part="number"] { left: 50%; top: 17%; width: 56%; height: 28%; cursor: text; }
+html body.clean.rank main .rk-lift [data-part="weight"], html body.clean.rank main .rk-lift .rk-feel { left: 0; top: max(calc(19.05% + 22px), 32%); bottom: 34.5%; width: 100%; height: auto; transform: none; cursor: grab; touch-action: pan-y pinch-zoom; }
 html body.clean.rank main .rk-lift [data-part="weight"]:active { cursor: grabbing; }
-html body.clean.rank main .rk-lift [data-part="reps"] { left: 70%; top: 83.75%; width: max(44px, 16.8%); cursor: ew-resize; touch-action: pan-y pinch-zoom; }
+html body.clean.rank main .rk-lift [data-part="reps"] { left: 50%; top: 82.94%; width: 56%; cursor: ew-resize; touch-action: pan-y pinch-zoom; }
 /* an exact weight, typed where the number stands (its place and size come from rank-lift.js) */
 html body.clean.rank main .rk-lift .rk-exact { position: absolute; box-sizing: border-box; min-width: 0; min-height: 0; margin: 0; border: 0; border-radius: 6px; background: #201f37; color: #fcfbff; caret-color: #83e5f6; box-shadow: 0 0 0 2px #83e5f6; outline: 0; font-family: var(--f-type); font-weight: 400; letter-spacing: 0; text-align: left; -webkit-user-select: text; user-select: text; }
 html body.clean.rank main .rk-lift .rk-exact[hidden] { display: none; }
 body.rank .rk-lift .rk-exact::selection { background: #83e5f6; color: #1d1d36; }
 @media (forced-colors: active) { html body.clean.rank main .rk-lift { forced-color-adjust: none; outline: 1px solid CanvasText; } }
 html body.clean.rank main #rk-entry .actions { margin: 0; }
-html body.clean.rank main #rk-entry .actions .btn { width: 100%; min-height: 46px; margin: 0; padding: 3px 10px 0; border-radius: 12px; font-size: 22px; letter-spacing: .1em; }
+html body.clean.rank main #rk-entry .actions .btn { flex: 1 1 100%; width: 100%; max-width: none; min-height: 52px; margin: 0; padding: 0 10px 3px; border-radius: 16px; box-shadow: 0 4px 0 var(--accent-lip); font-size: 26px; letter-spacing: 0; text-transform: none; }
+html body.clean.rank main #rk-entry .actions .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--accent-lip); }
 html body.clean.rank main #rk-entry .form-error { order: -1; box-sizing: border-box; margin: 0 0 12px; text-align: center; overflow: hidden; }      /* over the button, which stays where it is */
 html body.clean.rank main #rk-entry .form-error.rk-held { display: flex; align-items: center; justify-content: center; }
 html body.clean.rank main #rk-entry .form-error.rk-held[hidden] { display: flex !important; visibility: hidden; }      /* answered: its room stays, or the form would drop under the finger */
@@ -178,7 +190,6 @@ body.rank .rk-nw { white-space: nowrap; }
 html body.clean.rank main .rk-nounit input { padding-left: 14px; padding-right: 14px; }
 html body.clean.rank main #rk-entry .rk-lean { margin: 12px 0 0; text-align: center; font-family: var(--f-type); font-size: 20px; line-height: 24px; letter-spacing: .02em; color: var(--ink); }
 html body.clean.rank main #rk-entry .rk-how { grid-column: 1 / -1; margin: 0; text-align: left; font-family: var(--f-type); font-size: 17px; line-height: 19px; letter-spacing: 0; color: var(--ink-soft); }
-html body.clean.rank main #rk-entry .field-invalid .seg:not(.seg-tab) button[aria-pressed="false"] { border: 2px solid var(--err); background: #fff8f9; }
 
 /* ---------- 3. the result ---------- */
 html body.clean.rank main .calc .results.calc-sec { box-sizing: border-box; width: 100%; min-width: 0; max-width: 600px; margin-inline: auto; }      /* on a wide screen the result keeps the design's proportions */
@@ -225,7 +236,7 @@ body.rank .rk-su { color: #d9d5ee; font-family: var(--f-type); font-size: 19px; 
 body.rank .rk-su:not(:empty) { margin-left: 6px; }
 body.rank .rk-chart { position: relative; height: 173px; margin-top: -3px; pointer-events: none; }
 body.rank .rk-chart svg { display: block; overflow: visible; }
-body.rank .rk-chart text { font-family: var(--f-type); }
+body.rank :is(.rk-chart, .rk-demo) text { font-family: var(--f-type); }
 body.rank .rk-tick { font-size: 15.5px; fill: #d9d5ee; }
 body.rank .rk-youl { font-size: 16px; letter-spacing: .02em; fill: var(--rk-you); }
 /* The What If starts on YOU and comes out of it. */
@@ -390,5 +401,6 @@ html body.clean.rank.rk-leaving main #results { display: none; }
 
 /* Windows High Contrast drops backgrounds and shadows, which is how a chosen tab or unit is shown */
 @media (forced-colors: active) {
+  html body.clean.rank main #rk-entry :is(.rk-row, .rk-row ~ .field) .seg button[aria-pressed="true"]::before { border: 0; background: none; }
   body.rank .rk-tab[aria-selected="true"], html body.clean.rank main :is(.seg.seg-tab, .rk-tabs) button[aria-pressed="true"], body.rank .rk-test[aria-current], body.rank .rk-kinds::before, body.rank .rk-bar i { forced-color-adjust: none; background: Highlight; color: HighlightText; }
 }

@@ -8,7 +8,7 @@ const fs = require("fs");
 const BASE = process.env.BASE || "http://localhost:8765", OUT = process.argv[2], ONLY = process.argv[3] ? process.argv[3].split(",") : null, WIDTH = +process.argv[4] || 390;
 const RANK = "/where-do-you-rank/";
 const sleep = (p, ms) => p.waitForTimeout(ms);
-const openHome = async (p, path) => { await p.goto(BASE + "/"); await sleep(p, 2500); await p.locator(`main.home .tiles a.tile[href="${path}"]`).scrollIntoViewIfNeeded(); await sleep(p, 300); };
+const openHome = async (p, path) => { await p.goto(BASE + "/"); await sleep(p, 2500); await p.locator(`main.home > .panel a[href="${path}"]`).scrollIntoViewIfNeeded(); await sleep(p, 300); };
 const openTool = async (p) => { await p.goto(BASE + RANK); await sleep(p, 2600); };
 const goHome = (p) => p.locator(".site-header a.alltools:not([hidden])").evaluate((n) => n.click());      // (on the Supplement Research Index it only shows for a keyboard)
 const SX = "/supplement-research-index/", openIndex = async (p) => { await p.goto(BASE + SX); await sleep(p, 2600); }, openOne = async (p) => { await openIndex(p); await p.click('#sx-dir [data-do="open:creatine"]'); await sleep(p, 2200); };
@@ -22,6 +22,7 @@ const openTwo = async (p) => { await openResult(p); await p.click("[data-test=de
 const creep = async (p) => { await p.mouse.move(200, 500); for (let i = 0; i < 16; i++) { await p.mouse.wheel(0, 5); await sleep(p, 40); } };
 const openMax = async (p, lift = "bench") => { await p.goto(BASE + "/1-rep-max-calculator/"); await sleep(p, 1800); await p.click(`[data-name=lift] [data-value=${lift}]`); await p.fill("#weight", "225"); await p.click('[data-name=reps] [data-value="5"]'); await sleep(p, 300); };
 const SCENES = {
+  "home:open": { before: async () => {}, act: (p) => p.goto(BASE + "/"), ms: 4200 },      // the panel arrives and the tagline types itself
   "rank:open": { before: async () => {}, act: (p) => p.goto(BASE + RANK), ms: 2600 },      // the example draws itself
   "rank:sheet": { before: openTool, act: (p) => p.click("[data-test=squat]"), ms: 700 },
   "rank:weight-drag": { before: openForm, act: (p) => slide(p, 40, -60, 30, 16), ms: 500 },      // the ruler and its number: slowly
@@ -41,7 +42,7 @@ const SCENES = {
   "rank:home-scroll": { before: openTool, act: creep, ms: 1500 },
   "rank:own-scroll": { before: async (p) => { await openResult(p); await p.click("#rk-back"); await sleep(p, 1200); }, act: creep, ms: 1200 },      // their own result on the tool's home
   "rank:all-tests-scrolled": { before: async (p) => { await openResult(p); await creep(p); await sleep(p, 300); }, act: (p) => p.click("#rk-back"), ms: 1000 },
-  "rank:leave-scrolled": { before: async (p) => { await openHome(p, RANK); await p.click(`main.home .tiles a.tile[href="${RANK}"]`); await sleep(p, 2600); await creep(p); await sleep(p, 300); }, act: (p) => p.goBack(), ms: 1400 },
+  "rank:leave-scrolled": { before: async (p) => { await openHome(p, RANK); await p.click(`main.home > .panel a[href="${RANK}"]`); await sleep(p, 2600); await creep(p); await sleep(p, 300); }, act: (p) => p.goBack(), ms: 1400 },
   "rank:slider": { before: openResult, act: async (p) => { const b = await p.locator("#rk-range").boundingBox(), y = b.y + 24; const x = (f) => b.x + 12 + (b.width - 24) * f; await p.mouse.move(x(0.82), y); await p.mouse.down(); for (let i = 0; i <= 70; i++) await p.mouse.move(x(0.95 - 0.8 * i / 70), y); await p.mouse.up(); }, ms: 300 },
   "rank:fat-ask": { before: async (p) => { await openForm(p, "ffmi", "body"); await p.click(".bf-guide summary"); await sleep(p, 300); await p.locator("#bf-sex").scrollIntoViewIfNeeded(); await sleep(p, 300); }, act: (p) => p.click("#bf-sex [data-value=m]"), ms: 900 },
   "rank:height": { before: async (p) => { await openForm(p, "height", "body"); await p.click("#sex [data-value=m]"); await p.click('.rk-hb[data-dir="1"]'); await sleep(p, 300); }, act: (p) => p.click("#rk-submit"), ms: 2300 },
@@ -87,10 +88,10 @@ const SCENES = {
   "rank:home": { before: openResult, act: (p) => p.click(".site-header a[href='/']"), ms: 1400 },
 };
 const scene = (n) => { const m = n.match(/^(trip|back|direct|fwd):(\/.*)$/); if (!m) return SCENES[n]; const path = m[2];
-  if (m[1] === "fwd") return { before: async (p) => { await openHome(p, path); await p.click(`main.home .tiles a.tile[href="${path}"]`); await sleep(p, 2200); await p.evaluate(() => scrollTo(0, 900)); await sleep(p, 500); await p.goBack(); await sleep(p, 2200); }, act: (p) => p.goForward(), ms: 1800 };      // scrolled down, browser Back, then Forward
+  if (m[1] === "fwd") return { before: async (p) => { await openHome(p, path); await p.click(`main.home > .panel a[href="${path}"]`); await sleep(p, 2200); await p.evaluate(() => scrollTo(0, 900)); await sleep(p, 500); await p.goBack(); await sleep(p, 2200); }, act: (p) => p.goForward(), ms: 1800 };      // scrolled down, browser Back, then Forward
   if (m[1] === "direct") return { before: async (p) => { await p.goto(BASE + path); await sleep(p, 2200); }, act: goHome, ms: 1500 };      // opened from a shared link, then home
-  return m[1] === "trip" ? { before: (p) => openHome(p, path), act: (p) => p.click(`main.home .tiles a.tile[href="${path}"]`), ms: 1500 }
-    : { before: async (p) => { await openHome(p, path); await p.click(`main.home .tiles a.tile[href="${path}"]`); await sleep(p, 2200); }, act: goHome, ms: 1500 }; };
+  return m[1] === "trip" ? { before: (p) => openHome(p, path), act: (p) => p.click(`main.home > .panel a[href="${path}"]`), ms: 1500 }
+    : { before: async (p) => { await openHome(p, path); await p.click(`main.home > .panel a[href="${path}"]`); await sleep(p, 2200); }, act: goHome, ms: 1500 }; };
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });

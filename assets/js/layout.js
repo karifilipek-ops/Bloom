@@ -41,7 +41,7 @@
   }
 
   var CALCULATORS = [
-    ["/calorie-calculator-tdee/", "Calorie (TDEE) Calculator"],
+    ["/calorie-calculator-tdee/", "Calorie Calculator"],
     ["/protein-calculator-1/", "Protein Calculator"],
     ["/fiber-calculator/", "Fiber Calculator"],
     ["/vo2-max-calculator/", "VO2 Max Calculator"],
@@ -56,7 +56,7 @@
   // Anything marked data-accounts (e.g. the tracker's home page tile) appears only while accounts are on.
   if (window.BM_ACCOUNTS_ON) Array.prototype.forEach.call(document.querySelectorAll("[data-accounts]"), function (el) { el.hidden = false; });
   // Anything marked data-guests (a Coming soon teaser for a tool testers already have) is hidden while accounts are on,
-  // so a tester sees one entry per tool. The home filter and handoff.js apply the same two rules.
+  // so a tester sees one entry per tool. 
   if (window.BM_ACCOUNTS_ON) Array.prototype.forEach.call(document.querySelectorAll("[data-guests]"), function (el) { el.hidden = true; });
 
   var here = location.pathname.replace(/index\.html$/, "");
@@ -1329,7 +1329,6 @@
       });
       seq.forEach(function (s) {
         if (!s[0].animate) return;
-        if (!calm && s[0].matches("main.home > .hero-box") && s[0].querySelector("canvas[data-bm-sky-duo]")) return;   // Sky Duo draws its own entrance
         s[0].animate(
           calm ? [{ opacity: 0 }, { opacity: 1 }]
                : [{ opacity: 0, translate: "0 16px" }, { opacity: 1, translate: "0 0" }],

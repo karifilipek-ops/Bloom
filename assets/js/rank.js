@@ -232,7 +232,7 @@
     owing = null; foldNow(); freeRoom();
     drawEntry(); sheets.entry.open(still); entry.querySelector(".rk-bottom-body").scrollTop = 0;
   }
-  // Closed without "See where I rank": a result keeps the answers it came from. A test without one keeps what was typed so
+  // Closed without "See my rank": a result keeps the answers it came from. A test without one keeps what was typed so
   // far, except a lift, whose weight and reps go back to what they were (Tony, Dec 2026).
   function undo() {
     stopWaiting(); lift.stop();
@@ -472,7 +472,7 @@
     trail(320); hush(700); $("bf-hint").focus({ preventScroll: true });      // the pictures took the buttons' place: neither a second tap nor a held key may pick one
   });
   // The examples open up under their button and the form moves with them, so the pictures and their percentages are on
-  // screen: on a phone all but the tops of the first row were under "See where I rank" (Dec 2026). They fold away the same way.
+  // screen: on a phone all but the tops of the first row were under "See my rank" (Dec 2026). They fold away the same way.
   var guide = entry.querySelector(".bf-guide"), folding = null, trailing = 0;
   function follow() {              // as much of the pictures as fits, from their button down
     var area = entry.querySelector(".rk-bottom-body"), a = area.getBoundingClientRect(), g = guide.getBoundingClientRect(), by = Math.min(g.bottom - a.bottom + 8, g.top - a.top - 6);
@@ -518,7 +518,7 @@
   $("value").addEventListener("input", function () { if (test.kind === "ffmi") drawLean(); });
 
   // The one thing to know before answering. "Data & method" has the rest.
-  function drawHow() { $("rk-how").textContent = test.hint; $("rk-how").dataset.test = test.id; }
+  function drawHow() { $("rk-how").textContent = test.hint; $("rk-how").dataset.test = test.id; $("rk-how").hidden = test.kind === "lift"; }      // the keys stop at 1 and 12: only a screen reader is told
 
   // Everything typed so far, kept before the form is redrawn or another test is picked.
   function keep() {
@@ -715,7 +715,7 @@
   entry.addEventListener("input", function (e) { if (e.target !== $("bf")) clearError(); });      // the slider: setFat
 
   var waiting = "";       // the test whose numbers a submit is waiting for
-  function stopWaiting() { waiting = ""; $("rk-submit").removeAttribute("aria-busy"); $("rk-submit").textContent = "See where I rank"; }
+  function stopWaiting() { waiting = ""; $("rk-submit").removeAttribute("aria-busy"); $("rk-submit").textContent = "See my rank"; }
   form.addEventListener("submit", function (e) {
     e.preventDefault(); settle();
     if (!sheets.entry.on) { e.stopImmediatePropagation(); return; }      // Enter on the What If slider submits the form too
@@ -1384,11 +1384,11 @@
       var b = T.best(s.test, s.now), which = s.test.name + (s.test.crowd ? " vs " + (s.among || "gen pop") : "");
       lede.textContent = "Your " + which;
       demo.setAttribute("aria-label", "Your last result, " + which + ": a bell curve with a mark that says you, " + b.word.toLowerCase() + " " + b.share + ".");
-      demo.innerHTML = Chart.yoursSvg(demoPlan = Chart.yours(Chart.plan(model(false), demo.clientWidth), (b.word + " " + b.share).toUpperCase()));
+      demo.innerHTML = Chart.svg(demoPlan = Chart.yours(Chart.plan(model(false), demo.clientWidth), (b.word + " " + b.share).toUpperCase()), "rk0");
       return;
     }
     lede.textContent = sample.line; demo.setAttribute("aria-label", sample.said);
-    demo.innerHTML = Chart.landingSvg(demoPlan = Chart.landing(demo.clientWidth));
+    demo.innerHTML = Chart.svg(demoPlan = Chart.landing(demo.clientWidth), "rk0");
   }
   function playDemo(wait) {        // the example only: their own result had its reveal when it arrived
     if (calm.matches || !demoPlan || shown || (kept && kept.done.length)) return;
