@@ -74,13 +74,17 @@ async function setup(b, o = {}) {
   await fake(ctx, STG, stgDb, reqs);
   await ctx.route("**/api/habits/env", (r) => { envAsked.push(r.request().url()); if (o.env === 404) return r.fulfill({ status: 404, body: "" }); r.fulfill({ contentType: "application/javascript", body: o.env === false ? ENV_OFF : ENV_ON }); });
   await ctx.route("**/ingest/**", (r) => r.fulfill({ status: 204, body: "" }));
-  // the live host and the production alias, served from the local copy
+  // the live host and the production alias, served from the local copy, with the accounts switch off (the rollback)
   for (const host of ["https://www.bodymath.io", "https://trainbloom-calculators.vercel.app", PREVIEW]) await ctx.route(host + "/**", async (route) => {
     const url = new URL(route.request().url());
     if (url.pathname.startsWith("/api/habits/env")) return route.fallback();
     if (url.pathname.startsWith("/ingest/")) return route.fulfill({ status: 204, body: "" });
     // a request still in flight when its test closes the context is dropped quietly; any other error still fails the run
-    try { await route.fulfill({ response: await route.fetch({ url: BASE + url.pathname + url.search }) }); }
+    try {
+      const res = await route.fetch({ url: BASE + url.pathname + url.search });
+      if (url.pathname === "/assets/js/layout.js" && host !== PREVIEW) await route.fulfill({ response: res, body: (await res.text()).replace(/var ACCOUNTS_LIVE = (true|false);/, "var ACCOUNTS_LIVE = false;") });
+      else await route.fulfill({ response: res });
+    }
     catch (e) { if (!(e && /TargetClosed/.test(e.name || "")) && !/has been closed|Target closed|context disposed/i.test(String(e && e.message))) throw e; }
   });
   await ctx.addInitScript(({ s, signed, stale, shell, uid }) => {

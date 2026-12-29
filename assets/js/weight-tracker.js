@@ -92,6 +92,7 @@
     if (box) box.style.minHeight = box.offsetHeight + "px";
     try { drawPage(); } finally { if (box) box.style.minHeight = ""; }
   }
+  var landed = null, early = false, tapped = null;         // the landing on screen; drawn ahead of sign-in; the button tapped meanwhile
   function drawPage() {
     if (!A || !A.enabled) {
       root.innerHTML = '<div class="pf-box pf-center"><p>' + esc(C.notAvailable) + "</p></div>";   // the header's "Back to all tools" is the way back
@@ -103,7 +104,13 @@
     if (S.mode === "account" && M) return renderMember();
     if (M) M.unshell();
     root.classList.toggle("wt-landing-m", LAND && !!M);
-    if (LAND) { res = demoDays(); resKey = null; root.innerHTML = landing(); afterRender(); return; }
+    if (LAND) {
+      res = demoDays(); resKey = null;
+      var h0 = landing();
+      if (h0 === landed && root.querySelector(".wt-example")) return;   // already there, drawn before sign-in was known
+      landed = h0; root.innerHTML = h0; afterRender(); return;
+    }
+    landed = null;
     recompute();
     var n = S.entries.length, h = "";
     h += '<header class="wt-head"><h1>' + esc(C.title) + '</h1><p class="wt-intro">' + esc(C.intro) + "</p></header>";
@@ -875,7 +882,8 @@
 
   // ---------- events ----------
   root.addEventListener("click", function (e) {
-    var b = e.target.closest && e.target.closest("button"); if (!b || !A) return;
+    var b = e.target.closest && e.target.closest("button"); if (!b) return;
+    if (!A) { if (early && b.dataset.act) tapped = b.dataset.act; return; }   // sign-in is still loading: done as soon as it's here
     var act = b.dataset.act;
     if (b.dataset.unit && b.dataset.unit !== unit) { unit = b.dataset.unit; S.saveSettings({ preferred_unit: unit }).catch(function () {}); keepDrafts(); render(); restoreDrafts(); return; }
     if (act === "use-unit" && b.dataset.useunit) {        // "Use kg": the unit label changes, the typed number stays
@@ -1070,7 +1078,7 @@
       unit = S.settings.preferred_unit || (S.entries.length ? S.entries[S.entries.length - 1].unit : "lb");
       if (S.mode === "account") return P.loadProfile(A).then(function (p) { charSpec = window.BMCharacters.normalize(p.character || {}); profName = p.display_name || (A.firstName && A.firstName()) || ""; }).catch(function () {});
       charSpec = null;
-    }).then(function () { if (!same()) return; loaded = true; render(); hkApply(); }, function (e) {
+    }).then(function () { if (!same()) return; loaded = true; render(); hkApply(); if (tapped) { var t = root.querySelector('[data-act="' + tapped + '"]'); tapped = null; if (t) t.click(); } }, function (e) {
       if (e && e.stale) return;
       // couldn't load: say so, with a way to try again (a quiet refresh never comes here). A member gets the Weight
       // tab's frame (its card and button styles live under the members shell); anyone else the tracker's own box.
@@ -1113,10 +1121,16 @@
     if (uid === lastUser) return;
     lastUser = uid; load();
   }
+  // Signed out, with nothing saved here: the example is certain, so it is on the page from the first frame (the page's
+  // render hold waits for this script) and the trip from home has a card to land on. handoff.js has the rule.
+  if (M && window.BMTrackerExample && window.BMTrackerExample()) {
+    early = LAND = true; shownDay = today(); res = demoDays();
+    root.classList.add("wt-landing-m"); landed = landing(); root.innerHTML = landed; afterRender();
+  }
   P.whenAuth(function (auth) {
     A = auth;
     if (!A || !A.enabled) return render();
-    P.loading(root);
+    if (!early) P.loading(root);
     document.addEventListener("bm:auth-change", onAuth);
     document.addEventListener("bm:weighins-uploaded", function () { load(); });
     if (A.known()) onAuth();

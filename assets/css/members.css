@@ -310,7 +310,7 @@ dialog.mb-sheet { --mb-ink: #1d1b2e; --mb-action: #bcb2f6; --mb-action-edge: #1d
 .bm-chip small { font-size: 19px; color: var(--mb-muted); letter-spacing: .05em; }
 .bm-google.bm-google-wide { display: flex; width: 100%; min-height: 56px; justify-content: center; align-items: center; gap: 12px; margin: 18px 0 0; border-radius: 28px; font-size: 18px; }
 .bm-sheetfoot { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 0; }
-/* the directory's My tools (members only, under the eight tools) */
+/* the directory's My tools (members who have Habits, under the last group of tools) */
 .mb-mytools { margin: 22px 0 4px; --mb-ink: #1d1b2e; --mb-muted: #4d5170; }
 .mb-mytools .mb-k { font-size: 21px; }
 .mb-mtgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
@@ -342,7 +342,6 @@ body.hb-member .hb-head { display: none; }
 .mb-hbseg { margin: 0 0 18px; }
 .mb-hbseg a { flex: 1; min-height: 48px; display: grid; place-items: center; border-radius: 9px; font-family: var(--vt-native); font-size: 21px; letter-spacing: .05em; color: #4d5170; text-decoration: none; }
 .mb-hbseg a[aria-current="page"] { background: #fff; color: #1d1b2e; box-shadow: 0 2px 0 #c9cbe6; }
-html.mb-on main.home .tile[data-accounts] { display: none !important; }   /* Weight lives under My tools */
 html.mb-on .pf-title.mb-title { text-align: left; }
 html.mb-on #pf-avatar.pf-stage { height: 150px; }
 
@@ -442,6 +441,7 @@ html.mb-on .site-header .brand-mark { view-transition-name: none; }
 ::view-transition-group(mb-head) { animation: none; z-index: 51; }
 /* the leaving header stays on top of the arriving one (they match); it covers the moment before the new page draws its own */
 ::view-transition-old(mb-head), ::view-transition-new(mb-head) { animation: none; }
+html.mb-on:has(main.home)::view-transition-old(mb-head) { animation: bm-fade-out .18s ease both; }   /* home has no such header (its wordmark glides on by itself: members.js) */
 
 /* ---------- Habits for existing testers (fixes page 7, mockups 30 and 35) ---------- */
 /* the TEST marker sits at the left of the header line, so the wordmark and title keep their places */

@@ -6,7 +6,7 @@
 // the protein scene) and 1RM keeps its deadlift sprite; and the home page keeps its three sections and its
 // stylesheets; and the pop-up footer Tiny's shadow sits under his feet, and holds still with reduced motion (peek).
 // At phone and desktop widths: signed out at the live site's address (https://www.bodymath.io, answered from BASE: the
-// public host, where accounts are off from the first frame and guests see the weight teaser), and, with the member
+// public host, signed out: the real Trending Weight Tracker tile, its teaser hidden; page-trips.browser.js measures that trip), and, with the member
 // harness (when this tree has it), signed in on its stand-in database, where home must really be signed in (html.mb-on,
 // My tools) with the member tab bar on arrival and on every return.
 // Run against a local server: BASE=http://localhost:8765 node tests/site-trips.browser.js
@@ -25,7 +25,7 @@ const SCENE = { "/calorie-calculator-tdee/": "calorie", "/protein-calculator-1/"
   "/how-long-should-i-diet-calculator/": "diet", "/fiber-calculator/": "protein" };
 const V4 = CALCS.filter((p) => p !== "/1-rep-max-calculator/" && p !== "/where-do-you-rank/");
 // The index-style pages (main[data-sri-page]): the Supplement Research Index and the Coming soon teasers. Each comes back
-// with bm-a-sri. The weight teaser is for guests only (data-guests): signed in, the real tracker replaces it.
+// with bm-a-sri. The weight teaser (data-guests) shows only while accounts are off: the real tracker replaces it.
 const SOON = [
   { p: "/supplement-research-index/", name: "the Supplement Research Index" },
   { p: "/coming-soon/habit-tracker/", name: "the Habit Tracker teaser" },
@@ -77,13 +77,14 @@ async function settled(page, label, where) {
   const left = await page.evaluate(() => document.documentElement.className.split(/\s+/).filter((c) => /^bm-a(-|$)/.test(c)));
   ok(ended && !left.length, `${label}: ${where}, the trip ends with no bm-a* class left on <html>` + (left.length ? ` (${left.join(" ")} still on${ended ? "" : " after 8 s"})` : ""));
 }
-// Signed in, home is the member's Calculators tab. Once sign-in is known (My tools drawn, and members.js has confirmed
-// the first-frame mb-pre away), <html> has mb-on and there is exactly one tab bar, with Calculators the current page.
+// Signed in, home is the member's Calculators tab. Once sign-in is known (members.js has confirmed the
+// first-frame mb-pre away), <html> has mb-on and there is exactly one tab bar, with Calculators the current page.
 async function memberHome(page, label, where) {
-  const known = await page.waitForFunction(() => !!document.querySelector(".mb-mytools") && !document.documentElement.classList.contains("mb-pre"), null, { timeout: 8000 }).then(() => true, () => false);
+  const known = await page.waitForFunction(() => document.documentElement.classList.contains("mb-on") && !document.documentElement.classList.contains("mb-pre"), null, { timeout: 8000 }).then(() => true, () => false);
   const s = await page.evaluate(() => ({ on: document.documentElement.classList.contains("mb-on"), bars: document.querySelectorAll(".mb-tabs").length,
     tabs: [...document.querySelectorAll(".mb-tabs .mb-tab")].map((a) => [a.textContent.trim(), a.getAttribute("href"), a.getAttribute("aria-current")]) }));
-  ok(known && s.on, `${label}: ${where}, home is signed in (html.mb-on, My tools)`);
+  ok(known && s.on, `${label}: ${where}, home is signed in (html.mb-on)`);
+  ok(await page.isVisible('main.home a.tile[href="/trending-weight-tracker/"]') && !(await page.locator(".mb-mytools").count()), `${label}: ${where}, the same tools as everyone (the tracker tile, no My tools block without Habits)`);
   const right = s.bars === 1 && JSON.stringify(s.tabs) === JSON.stringify(TABS);
   ok(right, `${label}: ${where}, the member tab bar reads Profile, Weight, Calculators, with Calculators current` + (right ? "" : ` (${s.bars} bar(s): ${JSON.stringify(s.tabs)})`));
 }
@@ -185,8 +186,9 @@ async function round(browser, o) {
     await home();
     const tile = page.locator(`main.home .soon-list a.soon[href="${t.p}"]`);
     const there = (await tile.count()) === 1;
-    if (t.guests && o.signedIn) {
-      ok(!there || (await tile.evaluate((el) => el.hidden) && !(await tile.isVisible())), `${label}: ${t.name} is hidden (guests only: members have the real tracker)`);
+    if (t.guests) {
+      ok(!there || (await tile.evaluate((el) => el.hidden) && !(await tile.isVisible())), `${label}: ${t.name} is hidden, and the real tracker tile is there (${o.signedIn ? "signed in" : "signed out"})`);
+      ok(await page.isVisible('main.home a.tile[href="/trending-weight-tracker/"]'), `${label}: home shows the Trending Weight Tracker tile`);
       continue;
     }
     const shown = there && await tile.isVisible();

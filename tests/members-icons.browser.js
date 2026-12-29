@@ -6,7 +6,7 @@
 //   - every row has an icon, and every icon is an assets/icons/*.svg that exists: an <img src="/assets/icons/x.svg">
 //     or an inline BMMembers.lic svg (data-ic="x", the 992 box, the art of assets/js/line-icons.js's entry for x);
 //   - Current goals comes before Your stats (Tony, P12), and their headings still say so.
-// The follow-up (Tony: all icons) adds home's My tools rows (Weight and Habits, from members.js's own tab art, so home
+// The follow-up (Tony: all icons) adds home's My tools row (Habits, from members.js's own tab art, so home
 // loads no line-icons.js), gives both Download rows the download icon, Withdraw photo consent the camera and Health
 // data consent the heart, so the Settings list has one lock (Privacy & support).
 // Colour: an inline tool icon takes its context's colour (currentColor) unless it stands for a tool. Every icon checked
@@ -75,7 +75,7 @@ function survey([scopes, fileMap]) {
     const mapSrc = await (await p.request.get(m.BASE + "/assets/js/line-icons.js")).text();
     const fileMap = (() => { const window = {}; new Function("window", mapSrc)(window); return window.BMLineIcons; })();
     // the icon each of these rows must draw (Tony's follow-up: a download icon for downloads; no second lock in Settings)
-    const EXPECT = { "Health data consent: On · Withdraw": "heart", "Download my data": "download", "Download all photos": "download", "Withdraw photo consent": "camera", "Weight": "weight", "Habits": "habit" };
+    const EXPECT = { "Health data consent: On · Withdraw": "heart", "Download my data": "download", "Download all photos": "download", "Withdraw photo consent": "camera", "Habits": "habit" };
     const seen = {};
     for (const [screen, url, scopes] of SCREENS) {
       console.log(screen + " (" + url + ")");
@@ -92,7 +92,7 @@ function survey([scopes, fileMap]) {
         ok(sc.n > 0, screen + ": " + sel + " is on the page");
         ok(sc.n > 0 && sc.pixel === 0, screen + ": no pixel glyph left in " + sel + " (" + sc.pixel + " crispEdges or 8x8/12x12 svg)");
       }
-      ok(r.rows.length >= 2 || (screen === "Saved results" && r.rows.length >= 1), screen + ": " + r.rows.length + " rows checked");
+      ok(r.rows.length >= 2 || (/^(Saved results|Home)$/.test(screen) && r.rows.length >= 1), screen + ": " + r.rows.length + " rows checked");
       for (const row of r.rows) {
         const tag = screen + " · " + row.label + ": ";
         if (row.kind === "img") {

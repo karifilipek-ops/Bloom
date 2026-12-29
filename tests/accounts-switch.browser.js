@@ -23,12 +23,12 @@ const SESSION = { access_token: b64({ alg: "HS256", typ: "JWT" }) + "." + b64({ 
 
 // The public hosts get layout.js with the switch forced on or off (`live`), so both the launched site and the rollback
 // are covered whatever the repo ships; live undefined serves layout.js as shipped.
-async function setup(b, live) {
+async function setup(b, live, guest) {
   const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } });
   const sb = [], errors = [];
   // Left in the browser by an older version of the site: an old setting, and a production sign-in. A page that
   // turned accounts on would use that session and contact production, so "zero Supabase requests" can fail.
-  await ctx.addInitScript((s) => { try { if (!sessionStorage.getItem("seeded")) { localStorage.setItem("bm.accounts", "1"); localStorage.setItem("sb-ibuoklisbfeomrtjedui-auth-token", JSON.stringify(s)); sessionStorage.setItem("seeded", "1"); } } catch (e) {} }, SESSION);
+  await ctx.addInitScript((s) => { try { if (!sessionStorage.getItem("seeded")) { localStorage.setItem("bm.accounts", "1"); if (s) localStorage.setItem("sb-ibuoklisbfeomrtjedui-auth-token", JSON.stringify(s)); sessionStorage.setItem("seeded", "1"); } } catch (e) {} }, guest ? null : SESSION);
   await ctx.route(/^https:\/\/[^/]*supabase\.co\//, (route) => {
     const r = route.request();
     sb.push(r.method() + " " + r.url());
@@ -102,7 +102,7 @@ async function offCase(b, label, start, second) {
     const shipped = /var ACCOUNTS_LIVE = true;/.test(require("fs").readFileSync(require("path").join(__dirname, "../assets/js/layout.js"), "utf8"));
     console.log("the live site exactly as the repo ships it (switch " + (shipped ? "on" : "off") + ")");
     {
-      const { ctx, page, authJs } = await setup(b);
+      const { ctx, page, authJs } = await setup(b, undefined, true);   // a new visitor, signed out
       await page.goto(HOSTS.www + "/", { waitUntil: "load" });
       const s = await state(page);
       const see = (q) => page.locator(q).isVisible().catch(() => false);

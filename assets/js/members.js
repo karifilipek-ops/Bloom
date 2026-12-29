@@ -312,6 +312,23 @@
     try { if (html.length < 900000) sessionStorage.setItem(snapKey(), JSON.stringify({ uid: s.uid, t: Date.now(), html: html })); else sessionStorage.removeItem(snapKey()); } catch (e) { try { sessionStorage.removeItem(snapKey()); } catch (x) {} }
   }
   window.addEventListener("pageswap", capture);
+  // Between home and a member screen the wordmark changes size, so there it is its own piece ("brand", as on home) and
+  // glides from one to the other. As part of the header layer it stayed on screen on top of home's own for a moment.
+  function markMoves(on) {
+    var mark = document.documentElement.classList.contains("mb-on") && document.querySelector(".site-header .brand-mark");
+    if (mark) mark.style.viewTransitionName = on ? "brand" : "";
+  }
+  function isHome(url) { try { return !!url && /^\/(index\.html)?$/.test(new URL(url).pathname); } catch (e) { return false; } }
+  window.addEventListener("pageswap", function (e) {
+    if (e.viewTransition && e.activation && e.activation.entry && isHome(e.activation.entry.url)) markMoves(true);
+  });
+  window.addEventListener("pagereveal", function (e) {
+    var from = window.navigation && navigation.activation && navigation.activation.from;
+    markMoves(false);                                     // back from the browser's memory: as it was
+    if (!e.viewTransition || !from || !isHome(from.url)) return;
+    markMoves(true);
+    var done = function () { markMoves(false); }; e.viewTransition.finished.then(done, done);
+  });
   window.addEventListener("pagehide", capture);
   function restore(uid) {
     var r = rootEl(), snap = null; if (!r) return;
@@ -816,7 +833,8 @@
     run = null;
   }
 
-  // ---------- the calculator directory (home page, mockup 9): the eight tools stay together; members get My tools ----------
+  // ---------- the calculator directory (home page): members see the same home as everyone, tracker tile included, plus
+  // the tab bar. My tools (Habits) is added only for whoever has Habits, so nothing arrives late for anyone else ----------
   function homeTools(A) {
     var tiles = document.querySelector("main.home .tiles");
     if (!tiles) return;
@@ -827,16 +845,15 @@
     memberAllowed(A).then(function (m) { if (!m.member) { if (box) box.remove(); box = null; unshell(); return; } homeMember(A); });
   }
   function homeMember(A) {
-    var tiles = document.querySelector("main.home .tiles"), box = document.querySelector(".mb-mytools");
+    var groups = document.querySelectorAll("main.home .tiles"), tiles = groups[groups.length - 1];
     shell(A, { tab: "calc" });
-    function draw(habits) {
+    function draw() {
+      var box = document.querySelector(".mb-mytools");    // asked as it is drawn: two sign-in events can both be waiting for the answer
       if (!box) { box = document.createElement("div"); box.className = "mb-mytools"; tiles.insertAdjacentElement("afterend", box); }
       box.innerHTML = '<div class="mb-kline"><h2 class="mb-k">My tools</h2><span class="mb-small">Free with an account</span></div><div class="mb-mtgrid">' +
-        '<a class="mb-mt" href="/trending-weight-tracker/">' + tic("weight", 20) + "<span>Weight</span>" + ICON.chev + "</a>" +
-        (habits ? '<a class="mb-mt" href="/habits/">' + tic("habits", 20) + "<span>Habits</span>" + ICON.chev + "</a>" : "") + "</div>";
+        '<a class="mb-mt" href="/habits/">' + tic("habits", 20) + "<span>Habits</span>" + ICON.chev + "</a></div>";
     }
-    draw(false);
-    habitsAllowed(A).then(function (ok) { if (ok) draw(true); });
+    habitsAllowed(A).then(function (ok) { if (ok) return draw(); var old = document.querySelector(".mb-mytools"); if (old) old.remove(); });
   }
   if (document.querySelector("main.home .tiles")) {
     var onA = function () { homeTools(window.BMAuth); };

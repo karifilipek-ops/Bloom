@@ -228,9 +228,9 @@ async function tabWalk(p, label, max) {
     h = await h1s(slow.page);
     ok(h.length === 1 && (await slow.page.getAttribute("#profile", "aria-busy")) === "true" && (await slow.page.title()) === "Current goals | Bodymath.io", "loading: one h1 (" + h.join(" / ") + "), #profile aria-busy, the view's title");
     await slow.ctx.close();
-    // not available: the accounts switch off (the live host)
+    // not available: the live host with the accounts switch off (the rollback)
     const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
-    await ctx.route("https://www.bodymath.io/**", async (route) => { const u = new URL(route.request().url()); if (u.pathname.startsWith("/ingest/")) return route.fulfill({ status: 204, body: "" }); route.fulfill({ response: await route.fetch({ url: BASE + u.pathname + u.search }) }); });
+    await ctx.route("https://www.bodymath.io/**", async (route) => { const u = new URL(route.request().url()); if (u.pathname.startsWith("/ingest/")) return route.fulfill({ status: 204, body: "" }); const res = await route.fetch({ url: BASE + u.pathname + u.search }); if (u.pathname === "/assets/js/layout.js") return route.fulfill({ response: res, body: (await res.text()).replace(/var ACCOUNTS_LIVE = (true|false);/, "var ACCOUNTS_LIVE = false;") }); route.fulfill({ response: res }); });
     const n = await ctx.newPage();
     for (const path of ["/profile/", "/profile/character/"]) {
       await n.goto("https://www.bodymath.io" + path); await sleep(1600);

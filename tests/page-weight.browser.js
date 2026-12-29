@@ -2,8 +2,10 @@
 // assets/js/layout.js loads members.css and members.js only where accounts can be on (BM_ACCOUNTS_ON), and only on
 // pages whose layout.js tag says data-members. Where accounts are off it loads the small assets/js/auth-off.js in place
 // of auth.js (tests/accounts-switch.browser.js checks which file each host gets).
+//   0. The public site as it ships, accounts on: a signed-out visitor pays for the sign-in and saving code, and no more than
+//      the ACCOUNTS budget below on top of the accounts-off page; no part of it needs the database.
 //   1. The public hosts (www.bodymath.io, bodymath.io, trainbloom-calculators.vercel.app), served from the local copy,
-//      with accounts off: home and every calculator make no request for members.css or members.js, even in a browser
+//      with the accounts switch off (the rollback): home and every calculator make no request for members.css or members.js, even in a browser
 //      that holds a member's sign-in and member shell; and each page stays within its budget against main (below).
 //   2. Where accounts can be on (localhost with a stand-in staging database): a member's first frame still has the
 //      member code in and the member chrome drawn (no flash), and a signed-out visitor's first frame doesn't wait for it.
@@ -24,14 +26,14 @@ const PAGES = ["/", "/calorie-calculator-tdee/", "/protein-calculator-1/", "/fib
 const HOSTS = ["https://www.bodymath.io", "https://bodymath.io", "https://trainbloom-calculators.vercel.app"];
 const MEMBERS = /^\/assets\/(css\/members\.css|js\/members\.js)$/;
 
-// Main's first-party requests and bytes per page (origin/main cd99ad60, 2026-12-23: re-measured after main's Where Do You Rank?, 1-Rep Max taking in Strength Standards, and the TDEE and calculator fixes; before that f8e8f523): measured with MEASURE=1 against
+// Main's first-party requests and bytes per page (origin/main 9ba0772a, 2026-12-29, re-measured after the home page sections and the rank tool changes; before that cd99ad60, 2026-12-23, after main's Where Do You Rank?, 1-Rep Max taking in Strength Standards, and the TDEE and calculator fixes; before that f8e8f523): measured with MEASURE=1 against
 // `git archive origin/main` served by python3 -m http.server (the same page loads as this test makes: 390x844, reduced
 // motion, www.bodymath.io, every request to the page's own host but /ingest/, uncompressed bytes as served).
 const MAIN = {
-  "/": [28, 483128], "/calorie-calculator-tdee/": [23, 713482], "/protein-calculator-1/": [23, 694663],
-  "/fiber-calculator/": [23, 490065], "/vo2-max-calculator/": [15, 440602], "/1-rep-max-calculator/": [16, 448269],
-  "/muscle-gain-potential-calculator/": [15, 430252], "/how-long-should-i-diet-calculator/": [15, 432870],
-  "/where-do-you-rank/": [34, 761649],
+  "/": [28, 455444], "/calorie-calculator-tdee/": [23, 720234], "/protein-calculator-1/": [23, 700965],
+  "/fiber-calculator/": [23, 497988], "/vo2-max-calculator/": [15, 446904], "/1-rep-max-calculator/": [16, 454571],
+  "/muscle-gain-potential-calculator/": [15, 446031], "/how-long-should-i-diet-calculator/": [15, 439172],
+  "/where-do-you-rank/": [36, 817340],
 };
 // The budget: main plus what this branch adds on purpose to every one of these pages with accounts off. One request:
 // the error monitor (assets/js/monitor.js, 9,089 B). Bytes: the monitor and the growth of layout.js (about +8.5 KB) and
@@ -42,7 +44,11 @@ const EXTRA_REQUESTS = 1, EXTRA_BYTES = 56 * 1024;
 
 // One page load on a public host name, served from the local copy. Returns the first-party requests made by the time
 // the page has loaded and the network has been quiet for a moment.
-async function weigh(b, host, p, seed) {
+// What accounts add for a signed-out visitor (measured 2026-12-29: 7-8 more requests, 239-252 KB uncompressed, about 80 KB
+// compressed: auth.js, signin.js, members.js and their styles). Room for small edits, not for another file of that size.
+const ACCOUNTS = { requests: 9, bytes: 272 * 1024 };
+
+async function weigh(b, host, p, seed, off) {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, reducedMotion: "reduce" });
   const own = [], elsewhere = [], errors = [];
   await ctx.route("**/*", async (route) => {
@@ -50,7 +56,8 @@ async function weigh(b, host, p, seed) {
     if (u.origin !== host) { elsewhere.push(u.href); return route.abort(); }
     if (u.pathname.startsWith("/ingest/")) return route.fulfill({ status: 204, body: "" });   // PostHog (proxied there)
     const res = await route.fetch({ url: BASE + u.pathname + u.search });
-    const body = await res.body();
+    let body = await res.body();
+    if (off && u.pathname === "/assets/js/layout.js") body = Buffer.from(body.toString().replace(/var ACCOUNTS_LIVE = (true|false);/, "var ACCOUNTS_LIVE = false;"));
     own.push({ path: u.pathname, bytes: body.length });
     return route.fulfill({ response: res, body });
   });
@@ -106,9 +113,18 @@ async function frameAndSheet(page) {
   const b = await chromium.launch();
   try {
     if (process.env.MEASURE) {
-      for (const p of PAGES) { const w = await weigh(b, HOSTS[0], p); console.log(JSON.stringify(p) + ": [" + w.requests + ", " + w.bytes + "],"); }
+      for (const p of PAGES) { const w = await weigh(b, HOSTS[0], p, null, !process.env.ON); console.log(JSON.stringify(p) + ": [" + w.requests + ", " + w.bytes + "],"); }
       return;
     }
+
+    console.log("0. The public site as it ships (accounts on), signed out");
+    await Promise.all([0, 1, 2].map(async (k) => { for (const p of PAGES.filter((x, i) => i % 3 === k)) {
+      const w = await weigh(b, HOSTS[0], p), [mr, mb] = MAIN[p], r = mr + EXTRA_REQUESTS + ACCOUNTS.requests, y = mb + EXTRA_BYTES + ACCOUNTS.bytes;
+      ok(w.on === true && !w.errors.length, `www.bodymath.io${p}: accounts on, no page errors` + (w.errors.length ? " (" + w.errors[0] + ")" : ""));
+      ok(!w.elsewhere.some((x) => /supabase\.co/.test(x)), `www.bodymath.io${p}: signed out, nothing is asked of the database`);
+      ok(w.requests <= r, `www.bodymath.io${p}: ${w.requests} first-party requests, budget ${r}`);
+      ok(w.bytes <= y, `www.bodymath.io${p}: ${w.bytes} B, budget ${y}`);
+    } }));
 
     console.log("1. The public hosts with accounts off: no members code, and within budget against main");
     for (const host of HOSTS) {
@@ -116,7 +132,7 @@ async function frameAndSheet(page) {
       // www: a first visit (the budget); the other two: a browser holding a member's sign-in and this tab's member shell
       const seed = host === HOSTS[0] ? null : returningMember;
       for (const p of PAGES) {
-        const w = await weigh(b, host, p, seed);
+        const w = await weigh(b, host, p, seed, true);
         const mem = w.own.filter((r) => MEMBERS.test(r.path)).map((r) => r.path);
         ok(w.on === false && mem.length === 0, `${name}${p}${seed ? " (a member's browser)" : ""}: accounts off and no request for members.css or members.js` + (mem.length ? " (" + mem.join(", ") + ")" : ""));
         ok(!w.errors.length, `${name}${p}: no page errors` + (w.errors.length ? " (" + w.errors[0] + ")" : ""));
@@ -145,7 +161,7 @@ async function frameAndSheet(page) {
       const atOnce = (ff, nav) => /\bmb-pre\b/.test(ff.html || "") && ff.nav === nav && (ff.shown || []).length > 0 && ff.shown.every((x) => x.o === 1);
       ok(atOnce(s.ff, "navigate"), `member, home from Profile in this tab: the first frame (mb-pre) shows main's content at once (${opacities(s.ff)})`);
       await sleep(1500);
-      ok(await m.page.isVisible(".mb-mytools") && await m.page.isVisible("nav.mb-tabs"), "member, home: My tools and the tab bar once sign-in is known");
+      ok(await m.page.isVisible('main.home a.tile[href="/trending-weight-tracker/"]') && await m.page.isVisible("nav.mb-tabs"), "member, home: the tracker tile and the tab bar once sign-in is known");
       await m.page.reload({ waitUntil: "load" });
       s = await frameAndSheet(m.page);
       ok(atOnce(s.ff, "reload"), `member, home reloaded: the first frame (mb-pre) shows main's content at once, not fading in (${s.ff.nav}: ${opacities(s.ff)})`);

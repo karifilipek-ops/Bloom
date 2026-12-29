@@ -38,9 +38,10 @@ const dbRules = { weight_log: (row, op) => {
 
   console.log("1. Access states");
   {
-    // a) the live site: accounts switch off. No member shell, no save controls, profile not available.
+    // a) the live site with the accounts switch off (the rollback). No member shell, no save controls, profile not available.
+    // The launched site is covered by production-mode.browser.js and accounts-switch.browser.js.
     const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
-    await ctx.route("https://www.bodymath.io/**", async (route) => { const u = new URL(route.request().url()); if (u.pathname.startsWith("/ingest/")) return route.fulfill({ status: 204, body: "" }); route.fulfill({ response: await route.fetch({ url: BASE + u.pathname + u.search }) }); });
+    await ctx.route("https://www.bodymath.io/**", async (route) => { const u = new URL(route.request().url()); if (u.pathname.startsWith("/ingest/")) return route.fulfill({ status: 204, body: "" }); const res = await route.fetch({ url: BASE + u.pathname + u.search }); if (u.pathname === "/assets/js/layout.js") return route.fulfill({ response: res, body: (await res.text()).replace(/var ACCOUNTS_LIVE = (true|false);/, "var ACCOUNTS_LIVE = false;") }); route.fulfill({ response: res }); });
     const p = await ctx.newPage(); const errs = []; p.on("pageerror", (e) => errs.push(e.message));
     await p.goto("https://www.bodymath.io/profile/"); await sleep(1800);
     ok(/aren.t available yet/i.test(await p.textContent("body")) && !(await p.locator(".mb-tabs").count()), "live host: profile not available, no tab bar");
@@ -61,7 +62,7 @@ const dbRules = { weight_log: (row, op) => {
     ok(tabs.join(",") === "Profile,Weight,Calculators", "beta, Habits tables unavailable: tabs " + tabs.join(", "));
     ok(!(await m.page.locator("a[href='/habits/']").count()), "beta: no link to Habits anywhere on the profile");
     await m.page.goto(m.BASE + "/"); await sleep(1800);
-    ok(await m.page.locator(".mb-mytools").count() === 1 && !(await m.page.locator(".mb-mytools a[href='/habits/']").count()), "beta: directory shows My tools (Weight), no Habits");
+    ok(await m.page.isVisible("main.home a.tile[href='/trending-weight-tracker/']") && !(await m.page.locator(".mb-mytools").count()), "member without Habits: home shows the Trending Weight Tracker tile like everyone's, no My tools block");
     ok(!(await m.page.locator("nav.mb-tabs a[href='/habits/']").count()) && await m.page.locator(HABIT_TEASER).isVisible(), "beta: no Habits tab, so home still shows the Habit Tracker teaser");
     ok(!m.errors.length, "beta: no page errors " + m.errors.join("; "));
     await m.ctx.close();
@@ -410,7 +411,7 @@ const dbRules = { weight_log: (row, op) => {
       const r = await p.evaluate(() => ({ hl: window.__hl, y: scrollY, left: document.querySelectorAll(".pf-hl").length })); await m.ctx.close(); return r;
     };
     const protein = async (p) => { await p.fill("#weight", "187"); await p.click("#form button[type=submit]"); };
-    const muscle = async (p) => { await p.fill("#height-ft", "5"); await p.fill("#height-in", "10"); await p.fill("#weight", "180"); await p.fill("#wrist", "7"); await p.fill("#ankle", "9"); await p.click('#years button[data-value="0"]'); await p.click("#form button[type=submit]"); };   // main asks how long you've trained, no default
+    const muscle = async (p) => { await p.fill("#height-ft", "5"); await p.fill("#height-in", "10"); await p.fill("#weight", "180"); await p.fill("#wrist", "7"); await p.fill("#ankle", "9"); await p.fill("#bf", "20"); await p.click('#years button[data-value="0"]'); await p.click("#form button[type=submit]"); };   // main asks how long you've trained, no default
     const seen = (h) => h && h.top >= 0 && h.bottom <= h.vis;
     let r = await viewSaved({ width: 390, height: 844 }, "/protein-calculator-1/", protein);
     let h = r.hl[0];
