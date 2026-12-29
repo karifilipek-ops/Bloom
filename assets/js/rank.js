@@ -581,7 +581,7 @@
   });
 
   function askSet(gaps) {
-    var need = gaps.join(), shown = gaps.filter(function (n) { return HALF[n]; }).map(function (n) { return lift.part(HALF[n]).getAttribute("aria-valuetext").split(",")[0].replace(" ", "\u00a0"); }).join(" for ");
+    var need = gaps.join(), shown = gaps.filter(function (n) { return HALF[n]; }).map(function (n) { return lift.says(HALF[n]).replace(" ", "\u00a0"); }).join(" for ");
     var what = { "value,reps": gaps[0] === "sex" ? "enter the weight you lifted and your reps." : "enter the weight and reps.", value: "enter the weight you lifted.", reps: "enter how many reps you did." }[need.replace(/^sex,?/, "")], e;
     e = new T.Problem(gaps[0], !what ? "Choose male or female." : gaps[0] === "sex" ? "Choose male or female, then " + what
       : what.replace("e", "E") + " If " + shown + " is right, tap " + (gaps.length > 1 ? "the weight." : "it."));

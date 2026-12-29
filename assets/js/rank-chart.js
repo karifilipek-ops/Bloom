@@ -159,7 +159,8 @@
     you.label = you.x;
     var out = { width: width, height: base + 12.2, top: top, base: base, L: L, R: R, line: line, curve: d, area: d + "L" + R + " " + base + "L" + L + " " + base + "Z", you: you, stem: 21 };
     out.guides = [];      // rank.css draws them, so the card has them before the scripts have run
-    out.what = { leader: [[you.x + 7, you.y - 5.2], [you.x + 35, you.y - 26.6]], seen: 1 };
+    var reach = Math.min(35, R - you.x - 70);      // on a phone under 360 wide the line is shorter, so "TOP 11%" (62 long) ends where the hill does
+    out.what = { leader: [[you.x + 7, you.y - 5.2], [you.x + reach, you.y - 26.6]], seen: 1 };
     return out;
   }
   function landingSvg(p) {

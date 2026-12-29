@@ -358,7 +358,8 @@
       set: function (next, slide) { finish(); typing = false; exact.hidden = true; var from = at; s = Object.assign({}, next); rest(); if (slide) { at = from; settle(FEEL.settle); } else render(); },
       stop: stop,
       wrong: function (field) { if (wrong !== field) { wrong = field; ink(true); } },
-      part: function (field) { return part[field]; }
+      part: function (field) { return part[field]; },
+      says: function (field) { return field === "weight" ? places(s.weight, s).trim() + " " + s.unit : s.reps + (s.reps === 1 ? " rep" : " reps"); }      // as it stands on the screen
     };
   }
 
