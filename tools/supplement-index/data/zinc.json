@@ -1,7 +1,7 @@
 {
  "slug": "zinc",
  "name": "Zinc",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "Worth it if you're low in zinc. It may also ease period pain, and lozenges might shorten a cold. It won't raise testosterone if you already get enough. High doses for months can drain your copper, and years of them may carry a prostate cancer risk.",
@@ -1329,9 +1329,9 @@
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "B",
-   "grade_override": null,
-   "grade_reason": "Many trials agree and reviewers rate the proof as moderate, but the size of the gain varies a lot from place to place.",
+   "grade": "C",
+   "grade_override": "The rules give a B. Tony lowered it one letter (2026-12-29) because it only holds for children in places where low zinc is common, which isn't who buys zinc.",
+   "grade_reason": "Many trials agree and reviewers rate the proof as moderate. It stays at a C because it only holds for children in places where low zinc is common, and the size of the gain varies a lot from place to place.",
    "safety_label": null,
    "effect_number": "13.27 hours shorter (95% CI 17.66 to 8.89 hours shorter; moderate certainty)",
    "real_life": "About half a day less diarrhea. In malnourished children it was about a full day (26 hours).",
@@ -1355,7 +1355,7 @@
    ],
    "dose": "20 mg a day is the standard for children. 5 or 10 mg worked about as well with less vomiting",
    "duration": "10 to 14 days",
-   "plain_english": "This is one of zinc's best-proven uses, but it's for children in places where low zinc is common. There it shortens diarrhea by about half a day, though it also makes more of them vomit. For a well-fed child or an adult with a stomach bug, there's no good reason to expect the same. Fluids come first, and a doctor should guide zinc for a child.",
+   "plain_english": "The proof here is good, but only for children in places where low zinc is common. There it shortens diarrhea by about half a day, though it also makes more of them vomit. For a well-fed child or an adult with a stomach bug, there's no good reason to expect the same. Fluids come first, and a doctor should guide zinc for a child.",
    "sources": [
     {
      "pmid": "39641338",
