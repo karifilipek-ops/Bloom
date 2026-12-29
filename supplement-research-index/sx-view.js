@@ -15,44 +15,6 @@ const paths={
  grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
 }
 function icon(id,w=20){return `<svg class="sx-ico" aria-hidden="true" width="${w}" height="${w}" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${paths[id]}</svg>`}
-const shape=(p,c='#302b4a')=>`<path fill="${c}" d="${p}"/>`
-const square=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`
-const palette={
- 'creatine':['#bcb2fa','#e5e0ff','#8e7be2','#6554bf'],
- 'magnesium':['#78d7c6','#c2f8e8','#40b1ad','#297980'],
- 'vitamin-d':['#ffcc61','#fff0a3','#f29937','#b66223'],
- 'bcaas':['#fa93ac','#ffd1dc','#db6791','#b34471'],
- 'fish-oil':['#86c6ff','#d7efff','#598dea','#365cab']
-}
-const ink='#2b2846'
-function bottle(id){
- const options=Object.keys(palette)
- const theme=[...id].reduce((n,a)=>n+a.charCodeAt(0),0)%options.length
- const [c,hi,lo,deep]=palette[id]||palette[options[theme]], tub=id==='creatine'||id==='protein-powder', bag=id==='bcaas'||['collagen','beta-alanine','citrulline','electrolytes','greens-powder','prebiotic-fiber','glutamine','eaas'].includes(id), vitamin=id==='vitamin-d', oil=id==='fish-oil'
- const w=tub?32:bag?30:vitamin?20:oil?24:26, x=22-w/2, cap=tub?28:vitamin?14:bag?24:20,top=tub?10:bag?6:vitamin?1:4, lid=22-cap/2, y=top+10
- const emblems={
-  caffeine:shape('M-6 -3h12v7H4v2h-8V4h-2zM6 -2h2v5H6zM-3 -7h2v3h-2zM1 -7h2v3H1z')+square(-4,-1,8,4,'#fff'),
-  ashwagandha:shape('M-5 3v-5h2v-2h3v-1h3v-1h3v5H5v3H3v2H0v1h-4v2h-3V5h2z')+shape('M-4 3h2V1h2v-2h2v-2h2v2H2v2H0v2h-2v2h-2z','#fff'),
-  creatine:shape("M-1 -7h2v2h2v2h2v2h2v2H5v2H3v2H1v2h-2V5h-2V3h-2V1h-2v-2h2v-2h2v-2h2z")+shape('M-1 -5h2v2h2v2h2v2H3v2H1v2h-2V3h-2V1h-2v-2h2v-2h2z','white')+shape('M-1 -3h2v6h-2zM-3 -1h6v2h-6z'),
-  magnesium:shape('M-1 -6h3v2H0v5h2v1h4v2H4v1H2v1h-5V5h-2V3h-1v-6h2v-2h3z')+shape('M-2 -4h1v6h2v1h2v1h-6V3h-1v-5h1v-2zM4 -6h1v3h-1zM3 -5h3v1H3z','white'),
-  'vitamin-d':shape('M-2 -3h4v1h1v4H2v1h-4V2h-1v-4h1zM-1 -6h2v2h-2zM-1 4h2v2h-2zM4 -1h2v2H4zM-6 -1h2v2h-2zM-5 -5h2v2h-2zM3 -5h2v2H3zM3 3h2v2H3zM-5 3h2v2h-2z')+square(-1,-1,2,2,'white'),
-  bcaas:shape('M1 -7h5L1 -1h5L-3 8l2-7h-5z')+shape('M2 -5h1l-4 5h4l-4 4 1-4h-3z','white'),
-  'fish-oil':shape("M-7 -1h1v-1h1v-1h2v-1h4v1h2v1h1v1h1v-2h2v6H5V1H4v1H3v1H1v1h-4V3h-2V2h-1V1h-1z")+square(-4,-1,2,2,'#fff')+square(-1,1,3,1,hi)
- }
- let art=shape(`M${x} 43h${w}v2h-3v1H${x+3}v-1h-3z`,'#8884b24d')
- if(bag){
- art+=shape('M8 6h28v3h-1v18h1v4h1v11H7V31h1v-4h1V9H8z')+shape('M10 8h24v2h-1v18h1v4h1v8H9v-8h1v-4h1V10h-1z',c)+shape('M10 8h24v2H10zM11 13h22v2H11zM11 16h3v11h-1v5h-2v4H9v-4h1v-4h1z',hi)+shape('M11 11h22v1H11zM30 15h3v13h1v4h1v8H9v-3h22v-5h-1z',lo)+shape('M10 38h24v2H10z',deep)
- }else{
- const shade=oil?'#e48b3e':'#d2d0e9', shell=oil?'#ffd387':'#fff'
- art+=square(lid,top,cap,7,ink)+square(lid+2,top+2,cap-4,3,'#615e7e')
- for(let k=lid+4;k<lid+cap-2;k+=4)art+=square(k,top+2,2,3,ink)
- art+=shape(`M${lid+1} ${top+6}h${cap-2}v2h2v2h${w/2-cap/2-1}v${40-y}h-2v2H${x+2}v-2h-2V${y}h${w/2-cap/2+1}v-2h2z`,ink)
- art+=square(x+2,y+1,w-4,39-y,shell)+square(lid+3,top+7,cap-6,4,shell)+square(lid+1,top+9,cap-2,2,shell)+square(x+2,38,w-4,2,shade)+square(x+w-5,y+1,3,39-y,shade)+square(x+w-6,top+9,2,3,shade)
- art+=square(x+2,Math.min(y+4,22),w-4,36-Math.min(y+4,22),c)+square(x+2,Math.min(y+4,22),3,36-Math.min(y+4,22),hi)+square(x+w-6,Math.min(y+4,22),4,36-Math.min(y+4,22),lo)+square(x+w-4,Math.min(y+4,22),2,36-Math.min(y+4,22),deep)
- if(!tub)art+=square(x+6,y+6,4,1,hi)
- }
- return `<svg class="sx-jar" viewBox="0 0 44 48" shape-rendering="crispEdges" aria-hidden="true">${art}<g transform="translate(22 ${tub?29:bag?26:vitamin?26:27})">${emblems[id]||emblems[options[theme]]}</g></svg>`
-}
 const symbol={
  'muscle-strength':'<path d="M7 12h10M3 10v4m18-4v4"/><rect x="4" y="6" width="3.8" height="12" rx="1.3"/><rect x="16.2" y="6" width="3.8" height="12" rx="1.3"/>',
  'muscle-mass':'<path d="M7 14c3 1 7 0 8-4l-1-4h-3l-1-3 5-1 3 2 3 13c-4 4-11 5-17 3l-1-5c0-4 5-6 8-3"/>',
@@ -82,6 +44,8 @@ function effectMark(r){
 }const halo = r => `<circle class="sx-halo" r="${+(r + 6).toFixed(2)}"/><circle class="sx-selected-dot" r="${+r.toFixed(2)}"/>`
 
 const esc = v => String(v ?? '').replace(/[&<>"']/g, x => '&#' + x.charCodeAt(0) + ';')
+// Buttons that share one box: the lavender knob behind them slides to the one that is picked (sx.css), as in "40 high-fiber foods".
+const tabs = (id, label, items, at, cls = '') => `<div class="sx-tabs${cls ? ' ' + cls : ''}" id="${id}" role="group" aria-label="${esc(label)}" style="--n:${items.length};--at:${at}">${items.map(([act, n], i) => tab(act, n, i === at)).join('')}</div>`
 const btn = (act, label, cls = '', attr = '') => `<button type="button" data-do="${act}"${cls ? ` class="${cls}"` : ''}${attr ? ' ' + attr : ''}>${label}</button>`
 const tab = (act, n, on) => btn(act, n, '', `aria-pressed="${!!on}"`)
 const icBtn = (act, ic, title, cls = '') => btn(act, icon(ic, 21), 'sx-iconbtn' + (cls ? ' ' + cls : ''), `aria-label="${title}"`)
@@ -92,9 +56,15 @@ const nstud = r => r.studies ? least(r.studies, r.min) + (r.studies === 1 && !r.
 const toSentence = s => s.replace(/[A-Z][a-z]+/g, w => w.toLowerCase()).replace(/^./, w => w.toUpperCase())
 const label = r => toSentence(r.claim)
 const worse = r => r.direction === 'worsens' && ['small', 'moderate', 'large'].includes(r.effect)
-const effect = r => r.type === 'safety' ? r.safety_label : worse(r) ? 'Gets worse' : ({ small: 'Small', moderate: 'Moderate', large: 'Large', mixed: 'Mixed', trivial: r.direction === 'worsens' ? 'Tiny rise' : 'Negligible', none: 'No effect', too_little_research: 'Too few studies' })[r.effect]
+// What the size is the size of: did it go up, go down, or get better? "Moderate" alone left people asking "moderate what?" (Tony, Dec 2026).
+const UP = 'Muscle Strength|Muscle Mass|Power Output|Muscle Endurance|Bone Density|Testosterone|Vitamin D Levels|Vitamin B12 Levels|Iron Levels|HDL Cholesterol|Metabolic Rate|Blood Flow|Milk Supply|Sleep Duration|Hair Growth|Nail Strength|Skin Hydration|Libido|Birth Weight|Alertness|Gut Bacteria|Fertility'.split('|')
+const BETTER = 'Sprint Performance|Endurance|Cardio Endurance|Cognition|Memory|Insulin Sensitivity|Sleep Quality|Quality of Life|Mood|Falling Asleep|Reaction Time|Recovery|Erectile Function|Gut Barrier|Hydration|Sperm Quality|Tendon Health'.split('|')
+const change = r => { const w = r.direction === 'worsens'; return BETTER.includes(r.claim) ? (w ? 'decline' : 'improvement') : UP.includes(r.claim) !== w ? 'increase' : 'decrease' }
+const SIZES = { trivial: 'Tiny', small: 'Small', moderate: 'Moderate', large: 'Large', mixed: 'Studies disagree', none: 'No effect', too_little_research: 'Too few studies' }
+const sized = r => ['trivial', 'small', 'moderate', 'large'].includes(r.effect)
+const effect = r => r.type === 'safety' ? r.safety_label : SIZES[r.effect] + (sized(r) && r.claim ? ' ' + change(r) : '')
 const gradeClass = g => 'sx-g' + g.replace(/ /g, '')
-const grade = r => r.effect === 'too_little_research' && r.grade === 'D' && r.type !== 'safety' ? '<span class="sx-badge sx-gD" aria-label="Grade D, too few studies">?</span>' : `<span class="sx-badge ${gradeClass(r.grade)}" aria-label="${r.type === 'safety' ? 'Safety' : 'Grade'} ${r.grade}">${r.grade}</span>`
+const grade = r => `<span class="sx-badge ${gradeClass(r.grade)}" aria-label="${r.type === 'safety' ? 'Safety' : 'Grade'} ${r.grade}">${r.grade}</span>`
 const meter = r => !['large', 'moderate', 'small'].includes(r.effect) || r.type === 'safety' || worse(r) ? '' : `<span class="sx-meter" aria-hidden="true">${[1, 2, 3].map(n => `<i${n <= ({ small: 1, moderate: 2, large: 3 })[r.effect] ? ' class="sx-on"' : ''}></i>`).join('')}</span>`
 // the abbreviation at the head of a supplement's row: one of five tints, and longer ones a little smaller
 const tag = d => `<span class="sx-abbr sx-tone${d.c || 0}${(d.t || '').length > 5 ? ' sx-long' : (d.t || '').length > 3 ? ' sx-mid' : ''}" aria-hidden="true">${esc(d.t || '')}</span>`
@@ -108,7 +78,7 @@ const rowOf = (d, id) => d.rows.find(r => r.id === id)
 const EFFECTS = ['none', 'trivial', 'small', 'moderate', 'large', 'mixed', 'too_little_research']
 const PLOTTED = EFFECTS.slice(0, 5)
 const plotted = r => PLOTTED.includes(r.effect) && !worse(r)                 // a result that gets worse has no place on a scale of help
-const BATCH = 5
+const BATCH = 10
 const goalAliases = {
  'blood-flow': 'pump circulation nitric oxide', 'muscle-mass': 'growth build muscle size lean mass hypertrophy muscle gain', 'muscle-strength': 'stronger strong weight lifting gym bench squat', 'body-fat': 'fat loss lose fat weight loss cutting burn burner burning belly', 'sleep-quality': 'insomnia better sleep sleeping aid', 'blood-glucose': 'blood sugar diabetes', 'muscle-soreness': 'recovery doms sore', 'cognition': 'focus brain health thinking fog concentration', 'blood-pressure': 'hypertension heart health', 'memory': 'brain', 'endurance': 'running cardio stamina', 'triglycerides': 'lipids blood fats', 'hair-growth': 'balding loss thinning',
  'body-weight': 'weight loss lose weight', 'falling-asleep': 'insomnia sleep', 'sleep-duration': 'insomnia', 'ldl-cholesterol': 'bad cholesterol heart health', 'heart-disease': 'heart health', 'testosterone': 'hormones booster boost', 'erectile-function': 'erections ed', 'libido': 'sex drive', 'stress': 'cortisol calm relief stressed', 'alertness': 'energy focus', 'fatigue': 'energy tired tiredness', 'ibs-symptoms': 'gut health stomach digestion digestive', 'bloating': 'gut health stomach gas bloated digestion digestive', 'constipation': 'gut health digestion digestive', 'diarrhea': 'gut health digestion digestive', 'depression': 'mood', 'cold-duration': 'flu immune immunity system', 'respiratory-infections': 'colds flu immune immunity system sick', 'joint-pain': 'knee joints sore arthritis', 'power-output': 'explosive jump', 'sprint-performance': 'speed', 'period-pain': 'cramps', 'skin-aging': 'wrinkles', 'bone-density': 'osteoporosis bones'
@@ -154,14 +124,15 @@ return function (X) {
 
  // ---------- the home graph ----------
  const XS = X.xScale                                // a tenfold step in studies, in drawing units
- const scaleX = n => 46 + XS * Math.log10(n), scaleY = h => 174 - 156 * h      // h: from 0 to 1, how strong its best benefits are (build-site.js)
+ const scaleX = n => 46 + XS * Math.log10(n), scaleY = h => 174 - 140 * h      // h: from 0 to 1, how strong its best benefits are (build-site.js)
  const radius = t => 2.22 * Math.sqrt(t.total)
  const num = v => +v.toFixed(2)
  function homePoint(id) { const t = stats(id); return { x: scaleX(t.trials), y: scaleY(t.high), r: radius(t) } }
+ const homeName = id => dict[id].name.length * 7.6 + 8      // how wide a name on the graph is
  function homeGraph(sel) {
   const point = key => {
-   const on = sel === key, t = stats(key), name = dict[key].name, p = homePoint(key), w = name.length * 7.6 + 14
-   const left = -w - p.r - 10, above = p.x + left < 50, tx = above ? (X.demo ? -w / 2 : 2 - w) : left, ty = above ? -p.r - 20 : ({ caffeine: X.demo ? -10 : 1, creatine: 0, ashwagandha: -2, bcaas: X.demo ? -10 : 0 })[key]
+   // Every name stands the same way: centred over its own dot, just clear of it.
+   const on = sel === key, t = stats(key), name = dict[key].name, p = homePoint(key), w = homeName(key), tx = -w / 2, ty = -(p.r + (on ? 6 : 0) + 14)
    const say = esc(`${name}${X.demo && X.demo[key] ? ', sample only' : ''}, ${least(t.trials, t.floor)} studies, ${t.backed} of ${t.total} supported outcomes`)
    return `<g class="sx-sample${on ? ' sx-chosen' : ''}" transform="translate(${num(p.x)},${num(p.y)})" tabindex="0" role="button" data-do="${on ? 'open' : 'pin'}:${key}" aria-label="${on ? 'Open' : 'Highlight'} ${say}">
 <circle r="18" fill="transparent"/>${on ? halo(p.r) : `<circle class="sx-other-dot" r="${num(p.r)}"/>`}
@@ -172,8 +143,8 @@ return function (X) {
    : X.around.map((id, i) => { const p = homePoint(id); return [p.x, p.y, p.r * .72, [.5, .62, .44, .56, .4, .66][i % 6]] })
   const c = homePoint(sel)
   return `<svg class="sx-scatter" viewBox="0 0 346 224" role="group" aria-label="${X.demo ? 'Sample plot' : 'Plot'} of human studies and strength of benefits">
-<g class="sx-gridlines" aria-hidden="true">${[0, .2, .4, .6, .8, 1].map((h, i) => `<path d="M46 ${num(scaleY(h))}H322"${i % 2 ? ' class="sx-minor"' : ''}/>`).join('')}<text x="40" y="179" text-anchor="end">Low</text><text x="40" y="23" text-anchor="end">High</text>${[1, 10, 100, 1000].map(n => `<path d="M${num(scaleX(n))} 11V174" class="sx-minor"/><text x="${num(scaleX(n))}" y="196" text-anchor="middle">${fmt(n)}</text>`).join('')}<path class="sx-axis-line" d="M46 8V174H322"/></g>
-<text class="sx-axis-title" aria-hidden="true" transform="translate(11,94) rotate(-90)" text-anchor="middle">Strength of benefits</text><text class="sx-axis-title" aria-hidden="true" x="184" y="219" text-anchor="middle">Human studies</text>
+<g class="sx-gridlines" aria-hidden="true">${[0, .2, .4, .6, .8, 1].map((h, i) => `<path d="M46 ${num(scaleY(h))}H322"${i % 2 ? ' class="sx-minor"' : ''}/>`).join('')}<text x="40" y="179" text-anchor="end">Low</text><text x="40" y="39" text-anchor="end">High</text>${[1, 10, 100, 1000].map(n => `<path d="M${num(scaleX(n))} 26V174" class="sx-minor"/><text x="${num(scaleX(n))}" y="196" text-anchor="middle">${fmt(n)}</text>`).join('')}<path class="sx-axis-line" d="M46 24V174H322"/></g>
+<text class="sx-axis-title" aria-hidden="true" transform="translate(11,104) rotate(-90)" text-anchor="middle">Strength of benefits</text><text class="sx-axis-title" aria-hidden="true" x="184" y="219" text-anchor="middle">Human studies</text>
 <g class="sx-context" fill="#98d7ec" aria-hidden="true" pointer-events="none">${backdrop.map(([x, y, r, a]) => `<circle cx="${num(x)}" cy="${num(y)}" r="${num(r)}" opacity="${a}"/>`).join('')}</g>
 <path class="sx-guide-line" d="M46 ${num(c.y)}H${num(c.x)}V174"/>${X.plot.filter(k => k !== sel).map(point).join('')}${point(sel)}</svg>`
  }
@@ -214,32 +185,31 @@ ${homeGraph(sel)}
      const a = words(q).join(''); if (!worry.length) list = X.list.filter(d => d.names.some(t => near(a, t))); if (!worry.length && !list.length) guess = goals.filter(k => tokens([X.claims[k]]).some(t => near(a, t)))
     }
     if (!X.demo) list = list.map((d, i) => [rank(d), i, d]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2])
-   } else list = X.list.slice(0, kind === 'both' ? X.first : X.first + extra)
+   } else list = X.list.slice(0, kind === 'both' ? 5 : X.first + extra)
    supp = list.map(d => entry(d)).join('')
    if (supp && !asked && kind !== 'both') supp += moreRows(X.list.length - X.first, extra)
   }
   if (both || kind === 'onlygoals') gl = popular.concat(goals.filter(k => !popular.includes(k))).filter(k => X.claims[k] && (guess.length ? guess.includes(k) : hit(goalFind[k], q))).map(goalItem).join('')
   return (supp ? (both ? '<h3 class="sx-eyebrow">Supplements</h3>' : '') + '<div class="sx-dirlist">' + supp + '</div>' : '') + (gl ? (both ? '<h3 class="sx-eyebrow">Goals</h3>' : '') + '<div class="sx-goallist">' + gl + '</div>' : '') + (worry.length ? '<h3 class="sx-eyebrow">Safety</h3><div class="sx-dirlist">' + worry.map(d => entry(d, 1)).join('') + '</div>' : '') || EMPTY
  }
- function matrixRows(topic, extra) {
+ function matrixRows(topic) {
   const [, keys] = topics[topic], cell = (d, k) => d.rows.find(r => r.id === k)
   const count = (d, g) => keys.filter(k => { const r = cell(d, k); return r && g.includes(r.grade) }).length
   const all = done.filter(d => X.demo || keys.some(k => cell(d, k))).sort((a, b) => count(b, 'AB') - count(a, 'AB') || count(b, 'A') - count(a, 'A') || count(b, 'C') - count(a, 'C'))
-  return { all: all.length, html: all.slice(0, X.first + extra).map(d => `<div class="sx-mxrow">${btn('open:' + d.id, bottle(d.id) + '<span>' + esc(d.name) + '</span>', 'sx-mxname')}${keys.map(k => { const r = cell(d, k); return r ? btn('open:' + d.id + ':' + k, grade(r), 'sx-tilebadge', `aria-label="${esc(d.name)}, ${esc(X.claims[k])}, grade ${r.grade}, ${effect(r)}${r.applies_to ? ', ' + esc(r.applies_to) : ''}"`) : '<span class="sx-unrated" role="img" aria-label="Not reviewed">–</span>' }).join('')}</div>`).join('') }
+  return all.map(d => `<div class="sx-mxrow" data-id="${d.id}">${btn('open:' + d.id, tag(d) + '<span>' + esc(d.name).replace(/\S*-\S*/g, '<span class="sx-one">$&</span>') + '</span>', 'sx-mxname')}${keys.map(k => { const r = cell(d, k); return r ? btn('open:' + d.id + ':' + k, grade(r), 'sx-tilebadge', `aria-label="${esc(d.name)}, ${esc(X.claims[k])}, grade ${r.grade}, ${effect(r)}${r.applies_to ? ', ' + esc(r.applies_to) : ''}"`) : '<span class="sx-unrated" role="img" aria-label="Not reviewed">–</span>' }).join('')}</div>`).join('')
  }
- function matrix(topic, extra) {
-  const [, keys, labels] = topics[topic]
-  return `<div class="sx-mxrow sx-matrix-head"><span>Supplement</span>${keys.map((k, i) => btn('goal:' + k, `${glyph(k)}<span>${labels[i]}</span>`, 'sx-mhead', `aria-label="Compare ${esc(X.claims[k])}"`)).join('')}</div>${matrixRows(topic, extra).html}`
- }
- const goalPanel = (topic, extra) => `<div class="sx-dark-surface sx-compare-panel"><div class="sx-tabs" id="sx-topics" role="group" aria-label="Goal type">${topics.map(([t], i) => tab('topic:' + i, t, i === topic)).join('')}</div><div class="sx-matrix" id="sx-matrix">${matrix(topic, extra)}</div>
-<div class="sx-matrix-guide">${infoLink('Grade key')}<span>? Too few studies</span><span>– Unreviewed</span></div></div><div id="sx-matrix-more">${X.demo ? '' : moreRows(matrixRows(topic, 0).all - X.first, extra)}</div>${btn('allgoals', icon('grid', 18) + 'All ' + goals.length + ' goals', 'sx-softbtn sx-all-link')}`
- const choices = S => { const h = directory(S.q, S.mode, S.more); return typeof h === 'function' ? h(S.topic, S.gmore) : h }
+ const matrixHead = topic => { const [, keys, labels] = topics[topic]; return `<span>Supplement</span>${keys.map((k, i) => btn('goal:' + k, `${glyph(k)}<span>${labels[i]}</span>`, 'sx-mhead', `aria-label="Compare ${esc(X.claims[k])}"`)).join('')}` }
+ // Every supplement graded for the group, not a first few (Tony, Dec 2026). The group and the four names stay on top while the list goes by.
+ const goalPanel = topic => `${btn('allgoals', icon('grid', 18) + 'All ' + goals.length + ' goals', 'sx-softbtn sx-all-link')}<div class="sx-dark-surface sx-compare-panel"><div class="sx-mxtop">${tabs('sx-topics', 'Goal type', topics.map(([t], i) => ['topic:' + i, t]), topic)}<div class="sx-mxrow sx-matrix-head" id="sx-mxhead">${matrixHead(topic)}</div></div><div class="sx-matrix" id="sx-matrix">${matrixRows(topic)}</div>
+<div class="sx-matrix-guide">${infoLink('Grade key')}<span>– Not reviewed</span></div></div>`
+ const choices = S => { const h = directory(S.q, S.mode, S.more); return typeof h === 'function' ? h(S.topic) : h }
  const searchBox = (id, q, what = 'supplements or goals', hint = 'Supplement or goal') => `<label class="sx-find">${icon('search', 22)}<input aria-label="Search ${what}" type="search" id="${id}" value="${esc(q)}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="${hint}"></label>`
- const kinds = S => tab('mode:supplements', 'Supplements', S.mode === 'supplements') + tab('mode:goals', 'Goals', S.mode === 'goals')
+ // the calculators' own two-way choice (Male / Female): .seg in the site's day.css
+ const kinds = S => `<div class="seg sx-kinds" id="sx-kinds" role="group" aria-label="Browse by"${S.q.trim() ? ' hidden' : ''}>${tab('mode:supplements', 'Supplements', S.mode === 'supplements')}${tab('mode:goals', 'Goals', S.mode === 'goals')}</div>`
  const footer = `${infoLink('How grades work')}<span>For education only</span>`
  const home = (S, before) => `<div class="sx-titleblock" data-step="1"><h1 id="sx-title" tabindex="-1">Supplement Research Index</h1></div>
 <div class="sx-combined-layout"><div class="sx-overview" id="sx-overview" data-step="2">${homePlot(S.plot, before)}</div>
-<div class="sx-island sx-main-island" id="sx-dir" data-step="3">${searchBox('sx-q', S.q)}<div class="sx-tabs sx-kinds" id="sx-kinds" role="group" aria-label="Browse by"${S.q.trim() ? ' hidden' : ''}>${kinds(S)}</div><div id="sx-choices">${choices(S)}</div></div></div><footer data-step="4">${footer}</footer>`
+<div class="sx-island sx-main-island" id="sx-dir" data-step="3">${searchBox('sx-q', S.q)}${kinds(S)}<div id="sx-choices">${choices(S)}</div></div></div><footer data-step="4">${footer}</footer>`
 
  // ---------- one supplement ----------
  const plotMax = d => { const p = benefits(d).filter(plotted); return p.length ? 20 * Math.ceil(Math.max(...p.map(r => r.studies)) / 20) || 20 : 20 }
@@ -249,7 +219,10 @@ ${homeGraph(sel)}
   const dot = v => { const p = dotPoint(d, v); return `<g class="sx-sample${v === r ? ' sx-chosen' : ''}" data-do="dot:${v.id}" transform="translate(${num(p.x)},${num(p.y)})" role="button" tabindex="0" aria-label="${esc(label(v))}, ${effect(v)}, ${nstud(v)}"><circle r="14" fill="transparent"/>${v === r ? halo(6.5) : '<circle r="4.7" class="sx-other-dot"/>'}</g>` }
   let name = ''
   if (on) {
-   const w = label(r).length * 7.2 + 15, tx = Math.max(80, Math.min(340 - w, c.x > 207 ? c.x - w - 8 : c.x + 9)), ty = c.y < 45 ? c.y + 17 : c.y - 17
+   // over its dot, like the names on the index's graph; under it when there is no room above, or another dot stands there
+   const w = label(r).length * 7.2 + 15, tx = Math.max(80, Math.min(344 - w, c.x - w / 2)), up = c.y - 27, down = c.y + 27
+   const covers = y => pts.some(v => { const p = dotPoint(d, v); return v !== r && p.x > tx - 5 && p.x < tx + w + 5 && Math.abs(p.y - y) < 17 })
+   const ty = up > 6 && (!covers(up) || covers(down) || down > 142) ? up : down
    name = `<g class="sx-sample sx-chosen sx-focus-name sx-tag" data-do="read:${r.id}" transform="translate(${num(tx)},${num(ty)})" role="button" aria-label="Read about ${esc(label(r))}" tabindex="0"><rect class="sx-plot-name" y="-11.5" rx="5" width="${num(w)}" height="23"/><text class="sx-dot-label" x="${num(w / 2)}" y="5.5" text-anchor="middle">${esc(label(r))}</text></g>`
   }
   return `<svg class="sx-scatter" role="group" viewBox="0 0 346 201" aria-label="${esc(d.name)} outcomes by effect size and number of studies"><g class="sx-gridlines" aria-hidden="true">${['None', 'Tiny', 'Small', 'Moderate', 'Large'].map((n, i) => `<path d="M82 ${154 - i * 34}H327"/><text x="70" y="${159 - i * 34}" text-anchor="end">${n}</text>`).join('')}${[0, 1, 2, 3, 4].map(i => `<path class="sx-minor" d="M${82 + i * 245 / 4} 18V154"/><text x="${82 + i * 245 / 4}" y="175" text-anchor="middle">${max * i / 4}</text>`).join('')}<path d="M82 18V154H327" class="sx-axis-line"/></g>
@@ -273,20 +246,20 @@ ${homeGraph(sel)}
   return `<div class="sx-extras">${d.forms.length ? '<h3 class="sx-eyebrow">Forms compared</h3>' + d.forms.map(f => accordion(f.f, f.w, f.s)).join('') : ''}${d.myths.length ? '<h3 class="sx-eyebrow">Common myths</h3>' + d.myths.map(m => accordion('“' + m.c.replace(/\.$/, '') + '”', m.r, m.s)).join('') : ''}</div>`
  }
  const panel = (d, S) => S.part === 'effects' ? table(d, rowOf(d, S.focus), S.claim) : practical(d, S.part)
- const profile = (d, S) => `<div class="sx-profile-layout"><div class="sx-summary"><div class="sx-profile-intro" data-step="1"><div class="sx-shelf sx-one" aria-hidden="true">${bottle(d.id)}</div><div><h1 id="sx-name" tabindex="-1">${esc(dict[d.id].name)}</h1><p>${esc(d.line)}</p></div></div>${detailPlot(d, rowOf(d, S.focus))}</div>
-<div class="sx-island sx-data sx-dark-surface" id="sx-data" data-step="3"><div class="sx-tabs sx-section-tabs" id="sx-parts" role="group" aria-label="${esc(dict[d.id].name)}">${Object.entries(PARTS).map(([k, n]) => tab('part:' + k, n, S.part === k)).join('')}</div><div id="sx-panel">${panel(d, S)}</div></div></div><footer data-step="4">${footer}</footer>`
+ const profile = (d, S) => `<div class="sx-profile-layout"><div class="sx-summary"><div class="sx-profile-intro" data-step="1">${tag(dict[d.id])}<div><h1 id="sx-name" tabindex="-1">${esc(dict[d.id].name)}</h1><p>${esc(d.line)}</p></div></div>${detailPlot(d, rowOf(d, S.focus))}</div>
+<div class="sx-island sx-data sx-dark-surface" id="sx-data" data-step="3">${tabs('sx-parts', dict[d.id].name, Object.entries(PARTS).map(([k, n]) => ['part:' + k, n]), Object.keys(PARTS).indexOf(S.part), 'sx-section-tabs')}<div id="sx-panel">${panel(d, S)}</div></div></div><footer data-step="4">${footer}</footer>`
 
  // ---------- the sheets ----------
- const effectGuide = () => `<p>More filled bars mean a larger average change. The letter grade also takes the strength of the evidence into account.</p><div class="sx-key sx-effect-key">${[['large', 'Three bars. The average effect was large.'], ['moderate', 'Two bars. For example, improved strength with creatine.'], ['small', 'One bar. For example, the extra muscle gained with creatine.'], ['trivial', 'A change too small to matter in practice.'], ['none', 'Studies found no clear effect.'], ['mixed', 'The studies disagree.'], ['too_little_research', 'There isn’t enough evidence to estimate an effect.']].concat(X.demo ? [] : [['moderate', 'The outcome moved the wrong way. The bars show by how much.', 'worsens']]).map(([e, t, direction]) => `<div>${effectMark({ effect: e, direction })}<span>${effect({ effect: e, direction })}<small>${t}</small></span></div>`).join('')}</div>`
- const guide = () => `<p>Each grade applies to one outcome. It combines the amount of research, how well the findings agree, and the size of the effect.</p><div class="sx-key">${[['A', 'Many studies agree on at least a moderate benefit.'], ['B', 'Good support, with a smaller or less consistent benefit.'], ['C', 'Early, small or conflicting results.'], ['D', 'No meaningful benefit found, or too little research to judge. Check the effect label.'], ['F', 'Evidence suggests the outcome gets worse.']].map(([g, t]) => '<div>' + grade({ grade: g }) + t + '</div>').join('')}</div>${field('Effect size', `Small, moderate and large describe the average change. “Mixed” means studies disagree. “No effect” means no clear benefit was found. ${X.demo ? 'In Compare, a' : 'A'} question mark highlights a D grade caused by too few studies. A dash marks an unreviewed outcome.`)}${field('Study counts', 'Several outcomes can come from the same studies. Each row shows the count for that outcome only. Open the research for how it was counted.' + (X.demo ? '' : ' A plus sign means there are at least that many.'))}${field('Safety', 'Safety questions have their own labels and apply to the groups and doses studied.' + (X.demo ? '' : ' Caution covers anything from mild side effects to rare, deadly ones, so read the line under each question.'))}<p class="sx-fineprint">These ${X.demo ? 'draft grades are part of the Bodymath pilot. They' : 'grades'} are for education only.</p>`
+ const effectGuide = () => `<p>The effect says how much an outcome changed on average, and which way: an increase, a decrease or an improvement. More filled bars mean a bigger change. The letter grade also takes the strength of the evidence into account.</p><div class="sx-key sx-effect-key">${[['large', 'Three bars.'], ['moderate', 'Two bars. For example, a moderate increase in muscle strength with creatine.'], ['small', 'One bar. For example, a small increase in muscle mass with creatine.'], ['trivial', 'A real change, but too small for most people to notice.'], ['none', 'Studies found no clear change.'], ['mixed', 'Some studies found a benefit and others didn’t.'], ['too_little_research', 'There isn’t enough research to say.']].map(([e, t]) => `<div>${effectMark({ effect: e })}<span>${effect({ effect: e })}<small>${t}</small></span></div>`).join('')}${X.demo ? '' : `<div>${effectMark({ effect: 'moderate', direction: 'worsens' })}<span>Red bars<small>The change went the wrong way.</small></span></div>`}</div>`
+ const guide = () => `<p>Each grade applies to one outcome. It combines the amount of research, how well the findings agree, and the size of the effect.</p><div class="sx-key">${[['A', 'Many studies agree on at least a moderate benefit.'], ['B', 'Good support, with a smaller or less consistent benefit.'], ['C', 'Early, tiny or conflicting results.'], ['D', 'No benefit found, or too little research to judge. The effect says which.'], ['F', 'Evidence suggests the outcome gets worse.']].map(([g, t]) => '<div>' + grade({ grade: g }) + t + '</div>').join('')}</div>${field('Effect size', 'Tiny, small, moderate and large describe the average change. “Studies disagree” means some found a benefit and others didn’t. “No effect” means no clear benefit was found. A dash in the goals table marks an outcome we haven’t reviewed.')}${field('Study counts', 'Several outcomes can come from the same studies. Each row shows the count for that outcome only. Open the research for how it was counted.' + (X.demo ? '' : ' A plus sign means there are at least that many.'))}${field('Safety', 'Safety questions have their own labels and apply to the groups and doses studied.' + (X.demo ? '' : ' Caution covers anything from mild side effects to rare, deadly ones, so read the line under each question.'))}<p class="sx-fineprint">These ${X.demo ? 'draft grades are part of the Bodymath pilot. They' : 'grades'} are for education only.</p>`
  const indexInfo = () => `<p>This ${X.demo ? 'sample ' : ''}chart compares how much a supplement has been studied with how strong its benefits are. Select a labeled dot to see its counts, then select it again to open its entry.</p>${field('Human studies', 'Farther right means more studies. Each step on this scale is ten times the previous one. ' + (X.demo ? 'Pilot totals are reported trial counts and have not been independently checked for duplicate studies.' : `Totals come from one PubMed search per supplement for randomized human trials with its name in the title (${X.searched}). It misses some trials, and follow-up papers from one trial can count more than once. A plus sign means we found more trials for a single benefit than that search did, so we show the higher number.`))}${field('Strength of benefits', X.demo ? 'Higher dots have more outcomes graded A or B.' : 'Higher dots have stronger benefits. We take each supplement’s three best and weigh each one by its grade and the size of its effect, so one big, well-proven benefit counts for more than many small ones. Some only apply to certain people, and blood markers aren’t counted. High is a little above the best score here, not a perfect score.')}${field('Supported outcomes', 'The number at the top right counts every benefit graded A or B, however small. It includes lab measurements.')}${field('Dot size', 'Larger dots mean more outcomes reviewed. Safety questions are counted separately.')}${X.demo ? field('Sample data', 'Creatine and BCAAs use the pilot figures. Caffeine, ashwagandha and the faint background dots illustrate the layout only.') : field('Faint dots', `To keep the chart easy to read, it shows ${X.plot.length + X.around.length} well-known supplements. All ${done.length} are in the list.`)}<div class="sx-total-table"><div><span>${X.demo ? 'Pilot entry' : 'Supplement'}</span><span>Studies</span><span>A or B</span></div>${done.map(d => { const t = totals(d); return btn('open:' + d.id, `<span>${esc(d.name)}</span><span>${least(t.trials, t.floor)}</span><span>${t.backed} of ${t.total}</span>`) }).join('')}</div>`
  const compare = id => { const p = pairs(id); return `<div class="sx-compare-heading"><h2>${esc(goalName(id))}</h2>${infoLink()}</div><div class="sx-matchlist">${p.map(([d, r]) => btn('open:' + d.id + ':' + id, `${grade(r)}<span class="sx-bodyname">${esc(d.name)}<small>${nstud(r)}${r.applies_to ? ' · ' + esc(r.applies_to) : ''}</small></span><span class="sx-effect">${meter(r)}${effect(r)}</span>${icon('more', 18)}`, 'sx-matchrow')).join('')}</div>${p.length < done.length ? `<p class="sx-footnote">Showing ${p.length} of ${done.length} supplements. The others haven’t been reviewed for this outcome.</p>` : ''}` }
- const pending = d => `<div class="sx-planned-entry">${bottle(d.id)}<p>Review pending</p></div>${field('Research question', d.question)}${d.q && d.q.length ? field('Related searches', d.q.slice(0, 5).join(' · ')) : ''}<p class="sx-footnote">Study counts and grades will appear here once the review is complete.</p>`
+ const pending = d => `<div class="sx-planned-entry">${tag(d)}<p>Review pending</p></div>${field('Research question', d.question)}${d.q && d.q.length ? field('Related searches', d.q.slice(0, 5).join(' · ')) : ''}<p class="sx-footnote">Study counts and grades will appear here once the review is complete.</p>`
  const readPart = (r, i) => i === 0
   ? `<p>${esc(r.plain_english)}</p>${field('In practice', r.real_life)}${field('Why this grade', r.grade_reason)}${field('Caveats', r.counter_evidence)}`
   : i === 1 ? field('Measured effect', r.effect_number) + field('How studies were counted', r.studies_basis) + field('Participants', r.participants && fmt(r.participants)) + field('Dose studied', r.dose) + field('Duration', r.duration) + r.groups.map(g => accordion(g.group, g.finding)).join('')
   : `<p class="sx-footnote">Reviews can include many individual studies.</p>${links(r.s)}${r.cs.length ? '<h3>Other findings</h3>' + links(r.cs) : ''}`
- const read = (r, i) => `<div class="sx-rsummary">${grade(r)}<span>${effect(r)}${r.type !== 'safety' && !worse(r) && ['small', 'moderate', 'large'].includes(r.effect) ? ' effect' : ''} · ${nstud(r)}</span></div>${r.applies_to ? '<p class="sx-subtle">' + esc(r.applies_to) + '</p>' : ''}<div class="sx-tabs" id="sx-subs" role="group" aria-label="Research details">${['Summary', 'Numbers', 'Sources'].map((n, k) => tab('sub:' + k, n, i === k)).join('')}</div><div class="sx-readcopy" id="sx-read">${readPart(r, i)}</div>`
+ const read = (r, i) => `<div class="sx-rsummary">${grade(r)}<span>${effect(r)} · ${nstud(r)}</span></div>${r.effect === 'mixed' && r.type !== 'safety' ? '<p class="sx-subtle">Some studies found a benefit and others didn’t.</p>' : ''}${r.applies_to ? '<p class="sx-subtle">' + esc(r.applies_to) + '</p>' : ''}${tabs('sx-subs', 'Research details', ['Summary', 'Numbers', 'Sources'].map((n, k) => ['sub:' + k, n]), i)}<div class="sx-readcopy" id="sx-read">${readPart(r, i)}</div>`
  // what a sheet holds: { over, title, body, dark }
  function sheet(s, S, d) {
   const name = d && dict[d.id].name, site = 'Supplement Research Index'
@@ -294,7 +267,7 @@ ${homeGraph(sel)}
    case 'pending': return { over: site, title: dict[s.id].name, body: pending(dict[s.id]) }
    case 'dots': return { over: name, title: 'Select an outcome', dark: 1, body: '<div class="sx-dotlist">' + nearby(d, rowOf(d, s.id)).map(x => btn('pick:' + x.id, '<span>' + esc(label(x)) + '<small>' + effect(x) + ' · ' + nstud(x) + '</small></span>' + grade(x), 'sx-safeRow')).join('') + '</div>' }
    case 'indexinfo': return { over: site, title: 'Research vs. benefits', body: indexInfo() }
-   case 'plotinfo': return { over: site, title: 'Reading the chart', dark: 1, body: `<p>Each dot represents one outcome. Higher dots show larger effects. Dots farther right have more studies.</p><p>Tap a dot to identify an outcome. Select the highlighted name to open its research. Nearby dots can share one picker.</p><p>${X.demo ? 'Mixed and under-researched results have' : 'Outcomes that are mixed, got worse or have too few studies have'} no single effect size to plot. You’ll find them in the table.</p>` }
+   case 'plotinfo': return { over: site, title: 'Reading the chart', dark: 1, body: `<p>Each dot represents one outcome. Higher dots show larger effects. Dots farther right have more studies.</p><p>Tap a dot to identify an outcome. Select the highlighted name to open its research. Nearby dots can share one picker.</p><p>${X.demo ? 'Mixed and under-researched results have' : 'Outcomes that got worse, or where studies disagree or are too few, have'} no single effect size to plot. You’ll find them in the table.</p>` }
    case 'effectskey': return { over: site, title: 'Effect size', dark: 1, body: effectGuide() }
    case 'guide': return { over: site, title: 'How grades work', dark: S.page === 'profile' || S.mode === 'goals', body: guide() }
    case 'search': return { over: site, title: 'Search the index', body: searchBox('sx-pq', s.q || '') + '<div id="sx-popup">' + directory(s.q || '', 'both') + '</div>' }
@@ -306,6 +279,6 @@ ${homeGraph(sel)}
  }
  const sheetHTML = v => `<div class="sx-modal-head"><div><div class="sx-eyebrow">${esc(v.over)}</div><h2 id="sx-sheet-title" tabindex="-1">${esc(v.title)}</h2></div>${icBtn('close', 'close', 'Close', 'sx-raised')}</div><div class="sx-modal-body" tabindex="0">${v.body}</div>`
 
- return { X, dict, done, topics, BATCH, stats, least, home, homePlot, homeGraph, homePoint, homeOrigin: { x: 46, y: 174 }, detailOrigin: { x: 82, y: 154 }, choices, directory, matrix, matrixRows, moreRows, kinds, footer, profile, detailGraph, dotPoint, panel, table, firstRow, nearby, rowOf, readPart, sheet, sheetHTML, icon, label, effect, benefits, claims: X.claims }
+ return { X, dict, done, topics, BATCH, stats, least, home, homePlot, homeGraph, homePoint, homeOrigin: { x: 46, y: 174 }, detailOrigin: { x: 82, y: 154 }, choices, directory, homePoint, homeName, matrixHead, matrixRows, moreRows, entries: (a, b) => X.list.slice(a, b).map(d => entry(d)).join(''), kinds, footer, profile, detailGraph, dotPoint, panel, table, firstRow, nearby, rowOf, readPart, sheet, sheetHTML, icon, label, effect, benefits, claims: X.claims }
 }
 })

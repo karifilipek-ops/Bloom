@@ -13,8 +13,8 @@
 
   // ---------- what is on screen ----------
   // The index keeps its search, tab, goals and open rows for as long as the page lives; a supplement keeps its tab and outcome.
-  var S = { page: "index", q: "", mode: "supplements", more: 0, gmore: 0, topic: 0, plot: "creatine", id: "", part: "effects", focus: "", claim: "" };
-  var INDEX = ["q", "mode", "more", "gmore", "topic", "plot"], PROFILE = ["id", "part", "focus", "claim"], at = "";      // at: what was pressed last, to come back to
+  var S = { page: "index", q: "", mode: "supplements", more: 0, topic: 0, plot: "creatine", id: "", part: "effects", focus: "", claim: "" };
+  var INDEX = ["q", "mode", "more", "topic", "plot"], PROFILE = ["id", "part", "focus", "claim"], at = "";      // at: what was pressed last, to come back to
   function pick(o, keys) { var r = {}; keys.forEach(function (k) { r[k] = o[k]; }); return r; }
 
   // ---------- the research files ----------
@@ -37,25 +37,34 @@
   function wide() { return main.clientWidth >= 860; }
   function focusOn(n) { if (n) n.focus({ preventScroll: true }); }
 
-  // One thing takes another's place: what was there fades (100 ms), what comes fades in (200 ms), and what stands below slides
-  // instead of jumping. The same as a change of category in rank.js.
+  // One tab's contents take another's place: they slide off towards the side they came from while they fade (120 ms), the next
+  // slide in from the other side (300 ms), and the box under them grows or shrinks to fit, all as the lavender knob slides over.
+  // The clock and curve are those of "40 high-fiber foods" (fiber-foods.js). way: 1 to a tab on the right, -1 to one on the left.
   var turning = null;
   // While a sheet is open the browser leaves the page behind it dead to taps. A part that starts to fade just after the sheet has
   // closed can stay that way (Chromium on a busy phone, Dec 2026); any change to its own style has the browser look again.
   function wake(n) { n.style.setProperty("--woken", String(performance.now())); }
-  function turn(area, change, slide) {
+  var GLIDE = "cubic-bezier(.22, .72, .2, 1)";
+  function turn(area, change, way) {
     if (turning) turning();
     if (calm.matches || !area.animate) { change(); skyMeasure(); return; }
-    var from = area.offsetHeight, out = area.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 100, easing: "ease-in", fill: "forwards" });
+    var from = area.offsetHeight, out = area.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateX(" + -14 * way + "px)" }], { duration: 120, easing: "ease-in", fill: "forwards" });
     var timer = setTimeout(arrive, 400);       // the fade says when it is done; this is only for a page too busy to run it
     turning = arrive; out.finished.then(function () { if (turning === arrive) arrive(); }, function () {});
     function arrive() {
       if (turning !== arrive) return;
       turning = null; clearTimeout(timer); change(); out.cancel(); wake(area);
-      area.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: "ease-out" });
-      if (slide) grow(area, from);
+      area.animate([{ opacity: 0, transform: "translateX(" + 12 * way + "px)" }, { opacity: 1, transform: "none" }], { duration: 300, easing: GLIDE });
+      grow(area, from, 360);
       skyMeasure();
     }
+  }
+  function buttons(strip) { return [].slice.call(strip.querySelectorAll("button")); }
+  function pressed(strip) { return buttons(strip).findIndex(function (b) { return b.getAttribute("aria-pressed") === "true"; }); }
+  // Picks a button in a strip, and returns which way that was from the one before.
+  function press(strip, to) {
+    var was = pressed(strip); buttons(strip).forEach(function (b, k) { b.setAttribute("aria-pressed", String(k === to)); });
+    strip.style.setProperty("--at", to); return to < was ? -1 : 1;
   }
   function grow(area, from, ms) {
     var to = area.offsetHeight, clip = "inset(0 -12px -8px)"; if (calm.matches || !area.animate || Math.abs(to - from) < 2) return null;
@@ -66,46 +75,79 @@
   function drawChoices() { $("sx-choices").innerHTML = V.choices(S); $("sx-kinds").hidden = !!S.q.trim(); }
   function setMode(m) {
     if (S.mode === m && !S.q) return;
-    S.mode = m; S.q = ""; $("sx-q").value = ""; hush(700);      // the page may slide up under the finger
-    $("sx-kinds").innerHTML = V.kinds(S); focusOn($("sx-kinds").querySelector('[aria-pressed="true"]'));
-    turn($("sx-choices"), function () {
-      drawChoices();
-      if (m === "goals" && !wide()) bring($("sx-dir"));
-    }, true);
+    S.mode = m; S.q = ""; $("sx-q").value = "";
+    turn($("sx-choices"), drawChoices, press($("sx-kinds"), m === "goals" ? 1 : 0));      // the page itself stays where it is
     save();
   }
   function bring(n) { n.scrollIntoView({ block: "nearest", behavior: calm.matches ? "instant" : "smooth" }); }
+  // Training, Health, Mind: the movement of "40 high-fiber foods" (glide() in fiber-foods.js). A supplement that is in both groups
+  // travels to its new place and its grades settle; the others fade out and in where they stand.
+  var gliding = [];
+  function stopGlide() {
+    gliding.splice(0).forEach(function (a) { a.cancel(); });
+    [].forEach.call(document.querySelectorAll(".sx-ghost"), function (n) { n.remove(); });
+    var m = $("sx-matrix"); if (m) m.classList.remove("sx-gliding");
+  }
+  function run1(n, frames, ms, wait, fill) {
+    var a = n.animate(frames, { duration: ms, delay: wait || 0, easing: GLIDE, fill: fill || "backwards" }); gliding.push(a);
+    function end() { var i = gliding.indexOf(a); if (i >= 0) gliding.splice(i, 1); if (!gliding.length) stopGlide(); }
+    a.finished.then(end, end); return a;
+  }
   function setTopic(i) {
     if (S.topic === i) return;
-    S.topic = i; S.gmore = 0;
-    [].forEach.call($("sx-topics").children, function (b, k) { b.setAttribute("aria-pressed", String(k === i)); });
-    turn($("sx-matrix"), function () { $("sx-matrix").innerHTML = V.matrix(i, 0); goalMore(); }, true);
-    save();
+    settle(); stopGlide();
+    var list = $("sx-matrix"), head = $("sx-mxhead"), panel = list.closest(".sx-compare-panel"), under = head.getBoundingClientRect().bottom, was = {};
+    function rows() { return [].slice.call(list.querySelectorAll(".sx-mxrow")); }
+    rows().forEach(function (n) { var b = n.getBoundingClientRect(); was[n.dataset.id] = { n: n, y: b.top, on: b.bottom > under && b.top < innerHeight }; });      // where each one is on the screen
+    S.topic = i; press($("sx-topics"), i);
+    head.innerHTML = V.matrixHead(i); list.innerHTML = V.matrixRows(i);
+    var past = panel.getBoundingClientRect().top; if (past < 0) window.scrollBy({ top: past, behavior: "instant" });      // scrolled down the list: back to its top, as there
+    if (!calm.matches && list.animate) {
+      var lt = list.getBoundingClientRect().top, vh = innerHeight, seen = function (y) { return y + lt < vh + 60 && y > -120; }, settleIn = [{ opacity: .1, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }];
+      var now = rows().map(function (n) { return n.getBoundingClientRect().top - lt; });
+      list.classList.add("sx-gliding");
+      [].forEach.call(head.querySelectorAll(".sx-mhead"), function (n) { run1(n, settleIn, 300, 45); });
+      rows().forEach(function (n, k) {
+        var y = now[k], old = was[n.dataset.id], dy = old && old.y - lt - y; if (old) old.kept = old.on && Math.abs(dy) < 330;
+        if (!seen(y) && !(old && old.kept)) return;
+        if (!old || !old.kept) return run1(n, [{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], 320, 70);
+        if (dy) { run1(n, [{ zIndex: 2 }, { zIndex: 2 }], 480); run1(n, [{ transform: "translateY(" + dy + "px)" }, { transform: "none" }], 480); }
+        [].slice.call(n.children, 1).forEach(function (c) { run1(c, settleIn, 300, 60); });
+      });
+      Object.keys(was).forEach(function (id) {
+        var o = was[id]; if (o.kept || !o.on) return;
+        o.n.classList.add("sx-ghost"); o.n.inert = true; o.n.setAttribute("aria-hidden", "true"); o.n.removeAttribute("data-id"); o.n.style.top = o.y - lt + "px"; list.appendChild(o.n);
+        run1(o.n, [{ opacity: 1 }, { opacity: 0, transform: "translateY(-8px)" }], 120, 0, "both");
+      });
+    }
+    skyMeasure(); save();
   }
-  function goalMore() { $("sx-matrix-more").innerHTML = V.X.demo ? "" : V.moreRows(V.matrixRows(S.topic, 0).all - V.X.first, S.gmore); }
-  // Five more rows open up under the ones that are there; "Show less" folds them away again.
+  // Ten more rows open up under the ones that are there; "Show less" folds them away again. The rows and the button that are on the
+  // page stay on it: replacing them all sent iPhones back to the top (Tony, Dec 2026).
   var shutting = null;
-  function setMore(open) {
-    if (turning) turning();
-    var goals = S.mode === "goals", key = goals ? "gmore" : "more", before = S[key], area = goals ? $("sx-matrix") : $("sx-choices"), rowSel = goals ? ".sx-mxrow:not(.sx-matrix-head)" : ".sx-diritem";
-    var total = goals ? V.matrixRows(S.topic, 0).all : V.X.list.length, from = area.offsetHeight;
-    S[key] = open ? Math.min(total - V.X.first, before + V.BATCH) : 0;
-    function draw() { if (goals) { area.innerHTML = V.matrix(S.topic, S.gmore); goalMore(); } else drawChoices(); skyMeasure(); }
-    hush(500);                     // new rows appear where the button was
+  function setMore(open, keys) {
+    if (turning) turning(); if (shutting) shutting();
+    var area = $("sx-choices"), list = area.querySelector(".sx-dirlist"), foot = area.querySelector(".sx-more-rows"), shown = V.X.first + S.more, total = V.X.list.length, from = area.offsetHeight;
+    S.more = open ? Math.min(total - V.X.first, S.more + V.BATCH) : 0;
+    hush(650);                     // new rows appear where the button was
+    function feet() {              // the two buttons under the list, only touched when one has to come or go
+      var box = document.createElement("div"); box.innerHTML = V.moreRows(total - V.X.first, S.more); var want = box.firstChild;
+      var more = foot.querySelector(".sx-expand-list"), less = foot.querySelector(".sx-shrink-list");
+      if (!more !== !want.querySelector(".sx-expand-list")) { if (more) more.remove(); else foot.prepend(want.querySelector(".sx-expand-list")); }
+      if (!less !== !want.querySelector(".sx-shrink-list")) { if (less) less.remove(); else foot.append(want.querySelector(".sx-shrink-list")); }
+    }
     if (open) {
-      draw();
-      var fresh = [].slice.call(area.querySelectorAll(rowSel), V.X.first + before);
-      grow(area, from);
-      if (!calm.matches) fresh.forEach(function (n) { if (n.animate) n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" }); });
-      if (fresh[0]) focusOn(fresh[0].matches("button") ? fresh[0] : fresh[0].querySelector("button"));
+      foot.insertAdjacentHTML("beforebegin", V.entries(shown, V.X.first + S.more)); feet();
+      var fresh = [].slice.call(list.querySelectorAll(".sx-diritem"), shown);
+      if (!calm.matches) { grow(area, from, 380); fresh.forEach(function (n, k) { if (n.animate) n.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 300, delay: 26 * k, easing: GLIDE, fill: "backwards" }); }); }
+      if (keys || !foot.querySelector(".sx-expand-list")) focusOn(fresh[0]);      // a finger keeps its place; a keyboard goes on from the first new row
+      skyMeasure();
     } else {
       // what goes fades first, like everything else that is replaced here; then the box closes over the space
-      var going = [].slice.call(area.querySelectorAll(rowSel), V.X.first).concat([].slice.call($("sx-dir").querySelectorAll(".sx-more-rows"))), shut = function () {
+      var going = [].slice.call(list.querySelectorAll(".sx-diritem"), V.X.first), shut = function () {
         if (shutting !== shut) return;
-        shutting = null; if (S.mode !== (goals ? "goals" : "supplements") || S[key] || S.page !== "index") return;
-        draw(); grow(area, from);
-        var m = $("sx-dir").querySelector(".sx-more-rows"); if (m && m.animate && !calm.matches) m.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: "ease-out" });
-        focusOn($("sx-dir").querySelector(".sx-expand-list")); bring($("sx-dir"));
+        shutting = null; going.forEach(function (n) { n.remove(); }); feet(); grow(area, from, 380); skyMeasure();
+        focusOn(foot.querySelector(".sx-expand-list")); bring($("sx-dir"));
       };
       shutting = shut;
       if (calm.matches || !area.animate) shut();
@@ -213,11 +255,10 @@
   // ---------- one supplement ----------
   function setPart(p) {
     if (S.part === p) return;
-    var data = $("sx-data"), past = data.getBoundingClientRect().top < 0;
-    S.part = p;
-    [].forEach.call($("sx-parts").children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.do === "part:" + p)); });
-    if ($("sx-panel").contains(document.activeElement)) focusOn($("sx-parts").querySelector('[aria-pressed="true"]'));      // pressed inside what is about to go
-    turn($("sx-panel"), function () { $("sx-panel").innerHTML = V.panel(D, S); if (past) data.scrollIntoView({ block: "start", behavior: "instant" }); });
+    var data = $("sx-data"), strip = $("sx-parts"), past = data.getBoundingClientRect().top < 0;
+    S.part = p; var way = press(strip, buttons(strip).findIndex(function (b) { return b.dataset.do === "part:" + p; }));
+    if ($("sx-panel").contains(document.activeElement)) focusOn(strip.querySelector('[aria-pressed="true"]'));      // pressed inside what is about to go
+    turn($("sx-panel"), function () { $("sx-panel").innerHTML = V.panel(D, S); if (past) data.scrollIntoView({ block: "start", behavior: "instant" }); }, way);
     save();
   }
   // An answer opens up under its question, and folds away again.
@@ -319,7 +360,7 @@
   // What is leaving fades (130 ms), the page changes while nothing is showing, and what is arriving rises into place
   // (340 ms). The wordmark stays where it is.
   var pending = null;
-  function settle() { if (pending) pending(); if (turning) turning(); }          // something else is about to happen: finish the change now
+  function settle() { if (pending) pending(); if (turning) turning(); if (shutting) shutting(); }          // something else is about to happen: finish the change now
   // A second tap on the button that was here must not press what took its place.
   var hushT = 0, hushTo = 0;
   function hush(ms) {
@@ -439,11 +480,10 @@
   function setSub(i) {             // Summary, Numbers, Sources
     if ((info.sub || 0) === i) return;
     var from = box.offsetHeight, area = $("sx-read"); info = Object.assign({}, info, { sub: i }); if (here().sheet) history.replaceState(Object.assign({}, here(), { sheet: info }), "");
-    [].forEach.call($("sx-subs").children, function (b, k) { b.setAttribute("aria-pressed", String(k === i)); });
     turn(area, function () {
       area.innerHTML = V.readPart(V.rowOf(D, info.id), i); box.querySelector(".sx-modal-body").scrollTop = 0;
       var to = box.offsetHeight; if (!calm.matches && Math.abs(to - from) > 2) box.animate([{ height: from + "px" }, { height: to + "px" }], { duration: 300, easing: EASE });
-    });
+    }, press($("sx-subs"), i));
   }
 
   // ---------- the header's two buttons on a supplement's screen ----------
@@ -471,7 +511,7 @@
       case "pending": return ask({ kind: "pending", id: id });
       case "mode": return setMode(id);
       case "topic": return setTopic(+id);
-      case "expand": return setMore(true);
+      case "expand": return setMore(true, keys);
       case "collapse": return setMore(false);
       case "part": return setPart(id);
       case "dot": if (V.nearby(D, V.rowOf(D, id)).length > 1) return ask({ kind: "dots", id: id }); return S.focus === id ? ask({ kind: "read", id: id }) : mark(id, keys);
@@ -488,7 +528,7 @@
     if (e.key === "Enter" && !e.isComposing && e.target.matches && e.target.matches(".sx-find input") && e.target.value.trim()) {      // the first match
       e.preventDefault(); var first = (e.target.id === "sx-q" ? $("sx-choices") : $("sx-popup")).querySelector("button"); if (first) first.click();
     }
-    var strip = e.target.closest && e.target.closest(".sx-tabs"), all = strip && [].slice.call(strip.children), i = all ? all.indexOf(e.target) : -1, n = all && all.length;      // Left, Right, Home and End move along a strip of tabs
+    var strip = e.target.closest && e.target.closest(".sx-tabs, .sx-kinds"), all = strip && buttons(strip), i = all ? all.indexOf(e.target) : -1, n = all && all.length;      // Left, Right, Home and End move along a strip of tabs
     var to = i < 0 ? null : { ArrowRight: i + 1, ArrowLeft: i - 1 + n, Home: 0, End: n - 1 }[e.key];
     if (to != null) { e.preventDefault(); var name = all[to % n].dataset.do; all[to % n].focus(); all[to % n].click(); setTimeout(function () { var again = document.querySelector('[data-do="' + name + '"]'); if (again && document.activeElement !== again) focusOn(again); }, 0); }
   });

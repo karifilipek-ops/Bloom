@@ -13,18 +13,18 @@ const text = (p, s) => p.locator(s).first().innerText();
 const PARTS = {
   async index(p, ok) {
     await p.goto(URL_); await settled(p);
-    ok((await p.locator("#sx-choices .sx-diritem").allInnerTexts()).map((t) => t.split("\n").filter(Boolean)[1] || t).length === 5, "five supplements to begin with");
-    await p.click("[data-do=expand]"); ok(await until(p, () => document.querySelectorAll("#sx-choices .sx-diritem").length === 10), "More supplements: five more");
+    ok((await p.locator("#sx-choices .sx-diritem").allInnerTexts()).map((t) => t.split("\n").filter(Boolean)[1] || t).length === 10, "ten supplements to begin with");
+    await p.click("[data-do=expand]"); ok(await until(p, () => document.querySelectorAll("#sx-choices .sx-diritem").length === 20), "More supplements: ten more");
     for (let i = 0; i < 12 && await p.locator("[data-do=expand]").count(); i++) await p.click("[data-do=expand]");
     ok(await p.locator("#sx-choices .sx-diritem").count() === X.list.length, "all " + X.list.length + " can be reached");
-    await p.click("[data-do=collapse]"); ok(await until(p, () => document.querySelectorAll("#sx-choices .sx-diritem").length === 5), "Show less: five again");
+    await p.click("[data-do=collapse]"); ok(await until(p, () => document.querySelectorAll("#sx-choices .sx-diritem").length === 10), "Show less: ten again");
     ok(await until(p, () => document.activeElement.dataset.do === "expand"), "Show less leaves the focus on More supplements");
     const find = async (q) => { await p.fill("#sx-q", q); return p.locator("#sx-choices").innerText(); };
     ok(/Turkesterone/.test(await find("turk")), "search: a row that is folded away"); ok(/Fish Oil/.test(await find("omega-3")), "search: another name");
     ok(/Sleep quality/i.test(await find("sleep")), "search: a goal"); ok(/No matches yet/.test(await find("zzzz")), "search: nothing found says so");
     await find("ashw"); await p.press("#sx-q", "Enter"); ok(await open1(p, "#sx-profile #sx-data") && /ashwagandha/.test(p.url()), "search: Enter opens the first match");
     await p.goBack(); await settled(p); ok(await p.inputValue("#sx-q") === "ashw", "Back: the search is still there");
-    await p.fill("#sx-q", ""); ok(await p.locator("#sx-choices .sx-diritem").count() === 5, "clearing the search brings the list back");
+    await p.fill("#sx-q", ""); ok(await p.locator("#sx-choices .sx-diritem").count() === 10, "clearing the search brings the list back");
     const n = await text(p, "#sx-n-trials"); await p.locator('[data-do="pin:caffeine"]').first().dispatchEvent("click"); ok(n !== "250" && await until(p, () => document.querySelector("#sx-n-trials").innerText === "250"), "graph: the first tap picks the dot and its totals");
     ok(!/caffeine/.test(p.url()), "graph: the first tap doesn't leave"); await p.locator('#sx-home .sx-scatter [data-do$=":caffeine"]').first().dispatchEvent("click"); ok(await until(p, () => /caffeine/.test(location.href)), "graph: the second tap opens it");
   },
@@ -32,14 +32,14 @@ const PARTS = {
     await p.goto(URL_); await settled(p); await p.click('[data-do="mode:goals"]'); ok(await open1(p, "#sx-matrix"), "Goals opens the table");
     for (const i of [0, 1, 2]) {
       await p.click(`[data-do="topic:${i}"]`); await until(p, (i) => document.querySelector(`[data-do="topic:${i}"]`).getAttribute("aria-pressed") === "true", i); await settled(p);
-      const heads = await p.locator("#sx-matrix [data-do^='goal:']").evaluateAll((l) => l.map((n) => n.dataset.do));
+      const heads = await p.locator("#sx-mxhead [data-do^='goal:']").evaluateAll((l) => l.map((n) => n.dataset.do));
       ok(heads.length === 4 && await p.locator("#sx-matrix .sx-tilebadge").count() > 5, "group " + (i + 1) + ": four outcomes with grades");
     }
-    await p.click('[data-do="topic:1"]'); await settled(p); await p.click("[data-do=expand]"); await settled(p); await p.waitForTimeout(600); const rows = await p.locator("#sx-matrix .sx-mxrow").count();
+    await p.click('[data-do="topic:1"]'); await settled(p); const rows = await p.locator("#sx-matrix .sx-mxrow").count();
     const cell = p.locator("#sx-matrix .sx-tilebadge").nth(9), to = await cell.getAttribute("data-do"); await cell.scrollIntoViewIfNeeded(); const y = await p.evaluate(() => scrollY); await cell.click(); await until(p, (t) => location.href.includes(t), to.split(":")[1]); await settled(p);
     ok(await p.locator(".sx-data-row").first().getAttribute("data-do") === "outcome:" + to.split(":")[2] && await p.locator(".sx-data-row").first().evaluate((n) => n.classList.contains("sx-active")), "a grade opens that supplement with its outcome first and picked");
     await p.goBack(); await settled(p);
-    ok(await p.locator('[data-do="topic:1"]').getAttribute("aria-pressed") === "true" && await p.locator("#sx-matrix .sx-mxrow").count() === rows, "Back: the same group, with the rows still open");
+    ok(await p.locator('[data-do="topic:1"]').getAttribute("aria-pressed") === "true" && await p.locator("#sx-matrix .sx-mxrow").count() === rows, "Back: the same group, with all its rows");
     ok(Math.abs(await p.evaluate(() => scrollY) - y) < 3, "Back: at the same height"); ok(await p.evaluate(() => document.activeElement.dataset.do) === to, "Back: the focus is on the grade that was pressed");
     await p.locator("[data-do=allgoals]").click(); ok(await open1(p, "#sx-sheet"), "All goals"); const groups = await p.locator("#sx-sheet .sx-goalitem").count(); ok(groups >= 5, "All goals lists outcomes");
     await p.fill("#sx-pq", "sleep"); ok(/Sleep/.test(await p.locator("#sx-popup").innerText()), "All goals: search"); await p.locator("#sx-popup button").first().click(); await until(p, () => /Compare supplements/i.test(document.querySelector("#sx-sheet").innerText)); await settled(p);
@@ -75,10 +75,10 @@ const PARTS = {
     await p.goto(URL_ + "#magnesium"); ok(await open1(p, "#sx-profile #sx-data") && /Magnesium/.test(await text(p, "#sx-profile h1, #sx-profile h2")), "a shared link opens the supplement"); await settled(p);
     await p.click("[data-do=index]"); ok(await open1(p, "#sx-home #sx-dir") && !/#/.test(p.url()), "Index, from a shared link"); await settled(p);
     await p.goto(URL_ + "?x=1#not-a-supplement"); ok(await open1(p, "#sx-home #sx-dir"), "an unknown address shows the index"); await settled(p);
-    await p.goto(URL_); await settled(p); await p.click("[data-do=expand]"); await settled(p); await p.waitForTimeout(600); const row = p.locator('[data-do="open:beetroot"]').first(); await row.scrollIntoViewIfNeeded(); const y = await p.evaluate(() => scrollY); await row.click(); await open1(p, "#sx-profile #sx-data"); await settled(p); ok(await p.evaluate(() => scrollY) === 0, "a supplement starts at its top");
-    await p.evaluate(() => scrollTo(0, 120)); await p.reload(); ok(await open1(p, "#sx-profile #sx-data") && /#beetroot/.test(p.url()), "refresh stays on the supplement"); await settled(p);
-    await p.click("[data-do=index]"); await open1(p, "#sx-home #sx-dir"); await settled(p); ok(await p.locator("#sx-choices .sx-diritem").count() === 10 && Math.abs(await p.evaluate(() => scrollY) - y) < 3, "Index: the open rows and the height are back, even after a refresh");
-    ok(await p.evaluate(() => document.activeElement.dataset.do) === "open:beetroot", "with the focus on the row"); await p.goForward(); ok(await open1(p, "#sx-profile #sx-data"), "Forward"); await settled(p);
+    await p.goto(URL_); await settled(p); await p.click("[data-do=expand]"); await settled(p); await p.waitForTimeout(600); const row = p.locator('[data-do="open:betaine"]').first(); await row.scrollIntoViewIfNeeded(); const y = await p.evaluate(() => scrollY); await row.click(); await open1(p, "#sx-profile #sx-data"); await settled(p); ok(await p.evaluate(() => scrollY) === 0, "a supplement starts at its top");
+    await p.evaluate(() => scrollTo(0, 120)); await p.reload(); ok(await open1(p, "#sx-profile #sx-data") && /#betaine/.test(p.url()), "refresh stays on the supplement"); await settled(p);
+    await p.click("[data-do=index]"); await open1(p, "#sx-home #sx-dir"); await settled(p); ok(await p.locator("#sx-choices .sx-diritem").count() === 20 && Math.abs(await p.evaluate(() => scrollY) - y) < 3, "Index: the open rows and the height are back, even after a refresh");
+    ok(await p.evaluate(() => document.activeElement.dataset.do) === "open:betaine", "with the focus on the row"); await p.goForward(); ok(await open1(p, "#sx-profile #sx-data"), "Forward"); await settled(p);
     await p.click(".site-header .brand-mark"); ok(await until(p, () => location.pathname === "/"), "the logo goes to all tools"); await p.waitForTimeout(1500);
     await p.goBack(); ok(await open1(p, "#sx-profile #sx-data") && await settled(p), "Back from all tools: the supplement");
   },
@@ -115,8 +115,8 @@ const PARTS = {
     for (const h of ["#%", "#%E0%A4", "#nothing-like-it"]) { await p.goto(URL_ + "?g" + h.length + h); ok(await until(p, () => !document.documentElement.classList.contains("sx-wait") && history.state && history.state.sx === "index" && !document.querySelector(".sx-before"), null, 4000), "the address " + h + ": the index, whole"); }
     // Typed before the script had arrived
     await p.route("**/sx.js", async (r) => { await new Promise((f) => setTimeout(f, 1200)); return r.fallback(); }); await p.goto(URL_ + "?h", { waitUntil: "commit" }); await p.locator("#sx-q").fill("zinc"); ok(await until(p, () => /Zinc/.test(document.querySelector("#sx-choices").textContent), null, 6000), "typed before the script was there: found once it is"); await p.unroute("**/sx.js");
-    // A tap on More while the goals are still changing
-    await p.goto(URL_ + "?i"); await settled(p); await p.click('[data-do="mode:goals"]'); await settled(p); await p.evaluate(() => { document.querySelector('[data-do="topic:1"]').click(); document.querySelector("[data-do=expand]").click(); }); await settled(p); ok(await p.locator("#sx-matrix .sx-mxrow").count() === 11, "another group and More at once: ten rows");
+    // A tap on another group while one is still changing
+    await p.goto(URL_ + "?i"); await settled(p); await p.click('[data-do="mode:goals"]'); await settled(p); await p.evaluate(() => { document.querySelector('[data-do="topic:1"]').click(); document.querySelector('[data-do="topic:2"]').click(); }); await settled(p); ok(await p.locator('[data-do="topic:2"]').getAttribute("aria-pressed") === "true" && await p.locator(".sx-ghost").count() === 0 && await p.evaluate(() => { const l = [...document.querySelectorAll("#sx-matrix .sx-mxrow")].map((n) => n.dataset.id); return l.length > 20 && new Set(l).size === l.length; }), "two groups at once: the last one, each supplement once");
     // The browser reports the closing of a sheet late, and a tab was pressed meanwhile: the tab stays, also after a reload
     await p.goto(URL_ + "?l#creatine"); await settled(p); await p.locator(".sx-data-row").first().click(); await open1(p, "#sx-sheet"); await settled(p); await p.waitForTimeout(600);
     await p.evaluate(() => { const back = history.back.bind(history); history.back = () => setTimeout(back, 1300); }); await p.click("#sx-sheet [data-do=close]"); await until(p, () => !document.querySelector("#sx-sheet").open); await p.waitForTimeout(400); await p.click('[data-do="part:more"]'); await p.waitForTimeout(1500); await settled(p);
@@ -131,6 +131,43 @@ const PARTS = {
     await p.goto(URL_ + "?worry"); await settled(p); await p.fill("#sx-q", "hair loss"); await p.click('[data-do="open:creatine:safety"]'); await until(p, () => location.hash === "#creatine"); await settled(p); ok(await p.locator('[data-do="part:safety"]').getAttribute("aria-pressed") === "true" && /Hair loss/i.test(await p.locator("#sx-panel").innerText()), "hair loss: Creatine, on its safety questions");
     // Focus after pressing something that goes away
     await p.goto(URL_ + "?j#creatine"); await settled(p); await p.focus('[data-do="part:dose"]'); await p.keyboard.press("Enter"); await settled(p); await p.focus('#sx-panel [data-do="part:safety"]'); await p.keyboard.press("Enter"); await settled(p); ok(await p.evaluate(() => document.activeElement.dataset.do) === "part:safety", "See safety: the focus is on the Safety tab");
+  },
+  // What Tony found on his phone (2026-12-29), so that none of it comes back.
+  async notes(p, ok) {
+    await p.goto(URL_); await settled(p);
+    const pts = await p.evaluate(() => { const box = (n) => { const r = n.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; }; return { names: [...document.querySelectorAll("#sx-home .sx-sample")].map((n) => ({ on: n.classList.contains("sx-chosen"), dot: box(n.querySelector(".sx-other-dot, .sx-selected-dot")), tag: box(n.querySelector(".sx-plot-name")) })), rest: [...document.querySelectorAll("#sx-home .sx-context circle")].map(box) }; });
+    const mid = (b) => (b[0] + b[2]) / 2, over = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+    ok(pts.names.length === 4 && pts.names.every((n) => Math.abs(mid(n.dot) - mid(n.tag)) < 1.5 && n.dot[1] - n.tag[3] > 0 && n.dot[1] - n.tag[3] < 12), "graph: every name stands centred right over its own dot");
+    ok(!pts.names.some((n) => pts.rest.some((d) => over(n.tag, d)) || pts.names.some((m) => m !== n && (over(n.tag, m.dot) || over(n.tag, m.tag)))), "graph: no name on another dot"); ok(pts.rest.length + 4 >= 15 && pts.rest.length + 4 <= 20, "graph: 15 to 20 dots");
+    ok(await p.evaluate(() => [...document.querySelectorAll("#sx-kinds button")].every((b) => b.closest(".seg") && parseFloat(getComputedStyle(b).fontSize) >= 20 && b.offsetHeight >= 48 && b.scrollWidth <= b.clientWidth)), "Supplements and Goals: the site's own buttons, with text big enough to read");
+    ok(!await p.locator(".sx-jar, .sx-shelf").count(), "no pixel jars");
+    const night = (s) => p.evaluate((s) => { const n = document.querySelector(s), c = n && n.querySelector(".sky-pane"); if (!c || !c.width) return 0; const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; let k = 0; for (let i = 0; i < d.length; i += 4) if (d[i] + d[i + 1] + d[i + 2] > 170) k++; return k; }, s);
+    const starry = async (s) => { for (let i = 0; i < 12; i++) { if (await night(s) > 3) return true; await p.waitForTimeout(150); } return false; };
+    ok(await starry("#sx-home .sx-rank-card"), "stars behind the graph"); ok(await p.locator("#sx-choices .sx-diritem > .sky-pane").count() === 10, "and behind every dark button");
+    // More supplements: the page and the rows stay exactly where they are
+    const more = p.locator("[data-do=expand]"); await more.scrollIntoViewIfNeeded(); await p.evaluate(() => { document.querySelector("#sx-choices .sx-diritem").__same = 1; }); const y = await p.evaluate(() => scrollY);
+    const ys = await p.evaluate(async () => { const out = []; document.querySelector("[data-do=expand]").click(); for (let i = 0; i < 40; i++) { await new Promise((r) => requestAnimationFrame(r)); out.push(scrollY); } return out; });
+    ok(ys.every((v) => Math.abs(v - y) < 1), "More supplements: the page never moves"); ok(await p.evaluate(() => document.querySelector("#sx-choices .sx-diritem").__same === 1), "and the rows that were there are not replaced"); await settled(p);
+    // Goals
+    await p.goto(URL_ + "?n"); await settled(p); await p.evaluate(() => scrollTo(0, 200)); const y2 = await p.evaluate(() => scrollY); await p.evaluate(() => document.querySelector('[data-do="mode:goals"]').click()); await settled(p); ok(Math.abs(await p.evaluate(() => scrollY) - y2) < 1, "Goals: the page stays where it is");
+    for (const i of [0, 1, 2]) {
+      await p.click(`[data-do="topic:${i}"]`); await settled(p); const keys = await p.locator("#sx-mxhead [data-do^='goal:']").evaluateAll((l) => l.map((n) => n.dataset.do.slice(5))), want = X.list.filter((d) => d.r && d.r.some((r) => keys.includes(r.id || r[0]))).length, got = await p.locator("#sx-matrix .sx-mxrow").count();
+      ok(got > 20 && (!want || got === want) && !await p.locator("#sx-choices [data-do=expand]").count(), "group " + (i + 1) + ": every supplement graded for it, " + got);
+      const o = await p.evaluate(() => { const b = [...document.querySelectorAll("#sx-mxhead .sx-mhead span")].map((n) => n.getBoundingClientRect()), rows = [...document.querySelectorAll("#sx-matrix .sx-mxrow")]; return { heads: b.every((r, k) => !k || r.left - b[k - 1].right >= 1.5), white: [...document.querySelectorAll("#sx-mxhead svg")].every((n) => getComputedStyle(n).color === "rgb(255, 255, 255)"), names: rows.filter((r) => { const g = document.createRange(); g.selectNodeContents(r.querySelector(".sx-mxname > span:last-child")); return g.getBoundingClientRect().right > r.children[1].querySelector(".sx-badge, :scope")?.getBoundingClientRect().left - 3 && r.children[1].querySelector(".sx-badge"); }).map((r) => r.dataset.id) }; });
+      ok(o.heads, "group " + (i + 1) + ": the names over the columns don't touch"); ok(o.white, "group " + (i + 1) + ": white icons"); ok(!o.names.length, "group " + (i + 1) + ": no name runs into its grades " + o.names);
+    }
+    ok(await starry("#sx-choices .sx-compare-panel"), "stars behind the goals"); ok(!/\?|too few/i.test(await p.locator(".sx-compare-panel").innerText()), "no note about a mark that isn't used");
+    // A supplement: which way it went, and tabs that slide
+    for (const id of ["creatine", "caffeine", "vitamin-d"]) {
+      await p.goto(URL_ + "?n2#" + id); await open1(p, "#sx-profile #sx-data"); await settled(p); const eff = await p.locator("#sx-profile .sx-data-row .sx-effect").allInnerTexts(), bad = eff.map((t) => t.replace(/\s+/g, " ").trim()).filter((t) => !/^((Tiny|Small|Moderate|Large) (increase|decrease|improvement|decline)|Studies disagree|No effect|Too few studies)$/.test(t));
+      ok(eff.length > 5 && !bad.length, id + ": every effect says which way it went " + bad);
+      ok(await p.evaluate(() => [...document.querySelectorAll("#sx-profile .sx-data-row")].every((r) => { const g = document.createRange(); g.selectNodeContents(r.querySelector(".sx-effect")); return g.getBoundingClientRect().right <= r.querySelector(".sx-badge").getBoundingClientRect().left - 3; })), id + ": the effect keeps clear of the grade");
+    }
+    ok(await starry("#sx-profile .sx-data"), "stars behind a supplement's table");
+    if (!(await p.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches))) for (const [part, w] of [["dose", 1], ["effects", -1]]) {
+      const o = await p.evaluate(async (part) => { const n = document.querySelector("#sx-panel"), out = []; document.querySelector(`[data-do="part:${part}"]`).click(); for (let i = 0; i < 60; i++) { await new Promise((r) => requestAnimationFrame(r)); const s = getComputedStyle(n); out.push([+s.opacity, s.transform === "none" ? 0 : new DOMMatrix(s.transform).e, n.offsetHeight]); } return out; }, part); await settled(p);
+      ok(o.some((v) => v[0] < .5) && o.at(-1)[0] === 1 && o.some((v) => v[1] * w > 2) && o.some((v) => v[1] * w < -1) && new Set(o.map((v) => v[2])).size > 5, "the " + part + " tab: out to one side, in from the other, and the box follows");
+    }
   },
   async busy(p, ok) {             // on a slow phone, a tab pressed just after a sheet has closed: what it shows takes taps (see wake() in sx.js)
     await p.goto(URL_ + "#probiotics"); await settled(p); await p.waitForTimeout(500); const c = await p.context().newCDPSession(p); await c.send("Emulation.setCPUThrottlingRate", { rate: 6 });

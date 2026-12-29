@@ -13,7 +13,7 @@ const order = json("tools/supplement-index/order.json"), counts = json("tools/su
 check("every approved supplement is listed once, in order", X.list.map((d) => d.id).join() === order.join());
 check("nothing from the design's sample data is on the page", !X.demo && !X.context && !/site-demo|"question"/.test(read("supplement-research-index/index.html") + read("supplement-research-index/data/index.js")));
 const V = require("../supplement-research-index/sx-view.js")(X);
-let grades = true, totals = true, links = true, both = true, home = V.home({ page: "index", q: "", mode: "supplements", more: 0, gmore: 0, topic: 0, plot: "creatine" }, false);
+let grades = true, totals = true, links = true, both = true, home = V.home({ page: "index", q: "", mode: "supplements", more: 0, topic: 0, plot: "creatine" }, false);
 for (const d of X.list) {
   const src = json("tools/supplement-index/data/" + d.id + ".json"), page = json("supplement-research-index/data/" + d.id + ".json"), good = src.rows.filter((r) => r.type === "benefit"), best = Math.max(...good.map((r) => r.studies));
   if (page.rows.map((r) => r.claim + r.grade + r.effect + r.studies).sort().join() !== src.rows.map((r) => r.claim + r.grade + r.effect + r.studies).sort().join()) grades = false;

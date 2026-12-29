@@ -22,7 +22,7 @@ var SX_DATA = "/tools/supplement-index/site-demo/data/", scene = ${JSON.stringif
 if (scene) {
   var d = scene.dlg, rows = scene.id && ${JSON.stringify(Object.fromEntries(F.pilot.map((d) => [d.id, d.rows.filter((r) => r.type === "benefit").map((r) => r.id)])))}[scene.id];
   history.replaceState({ sx: scene.id ? "profile" : "index", y: 0, at: "", depth: 0, up: -1,
-    index: { q: scene.q || "", mode: scene.topic === undefined ? "supplements" : "goals", more: scene.more || 0, gmore: 0, topic: scene.topic || 0, plot: scene.pin || "creatine" },
+    index: { q: scene.q || "", mode: scene.topic === undefined ? "supplements" : "goals", more: scene.more || 0, topic: scene.topic || 0, plot: scene.pin || "creatine" },
     profile: scene.id ? { id: scene.id, part: scene.part || "effects", focus: scene.row || rows[0], claim: scene.row || "" } : null,
     sheet: d ? { kind: d[0], id: d[1], sub: d[2] } : null }, "", scene.id ? "#" + scene.id : location.pathname + location.search);
 }</script>`;

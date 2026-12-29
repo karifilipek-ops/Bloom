@@ -21,8 +21,8 @@ const GRADE = { A: 3, B: 2, C: 1 }, SIZE = { large: 3, moderate: 2, small: 1, mi
 const strength = (rows) => rows.filter((r) => r.direction !== "worsens" && !MARKER.test(r.applies_to || "")).map((r) => (GRADE[r.grade] || 0) * (SIZE[r.effect] || 0)).sort((a, b) => b - a).slice(0, 3).reduce((a, b) => a + b, 0);
 const HIGH = 13.5;      // the top of the graph; the most any could get is 27
 // The graph shows some well-known supplements, the weak ones too, not all 62 (Tony, 2026-12-29): the four with names, and these.
-// Picked from the well-known ones so that no dot sits under another or under a name: look at the graph again after changing one.
-const AROUND = ["fish-oil", "zinc", "probiotics", "multivitamin", "protein-powder", "iron", "vitamin-d", "glutamine", "apple-cider-vinegar", "collagen", "calcium", "l-theanine", "lions-mane", "turkesterone"];
+// In order of preference: the first 14 that sit clear of the names and of each other are drawn, so a new grade can't push a dot under a name.
+const AROUND = ["fish-oil", "zinc", "probiotics", "multivitamin", "protein-powder", "iron", "vitamin-d", "glutamine", "apple-cider-vinegar", "collagen", "calcium", "l-theanine", "lions-mane", "turkesterone", "magnesium", "melatonin", "beta-alanine", "vitamin-c", "vitamin-b12", "curcumin", "berberine", "citrulline", "electrolytes", "coq10", "pre-workout", "eaas", "greens-powder", "nac"];
 // One entry per paper: the research names a paper once for every number taken from it.
 const src = (list, not) => {
   const seen = {}, out = [];
@@ -79,15 +79,25 @@ if (Math.max(...list.map((d) => d.h)) > 1) throw new Error("a supplement stands 
 if (text.unused().length) throw new Error("site-text.json: nothing uses " + text.unused().join(", "));
 const month = new Date(counts.searched + "T00:00:00Z").toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
 const far = Math.max(...list.map((d) => d.n));
-const X = { claims, safety: Object.keys(safety), list, plot: ["caffeine", "ashwagandha", "bcaas", "creatine"], first: 5, searched: month,
-  around: AROUND, xScale: Math.round(276 / Math.max(3, Math.ceil(Math.log10(far) * 10) / 10) * 100) / 100 };
+const X = { claims, safety: Object.keys(safety), list, plot: ["caffeine", "ashwagandha", "bcaas", "creatine"], first: 10, searched: month,
+  around: [], xScale: Math.round(276 / Math.max(3, Math.ceil(Math.log10(far) * 10) / 10) * 100) / 100 };
 
+{
+  const V = require(path.join(SITE, "sx-view.js"))(JSON.parse(JSON.stringify(X))), names = X.plot.map((id) => ({ ...V.homePoint(id), w: V.homeName(id) })), out = [];
+  for (const id of AROUND) {
+    const p = V.homePoint(id), r = p.r * 0.72 + 3;
+    const under = names.some((n) => Math.hypot(n.x - p.x, n.y - p.y) < r + n.r + 7 || (Math.abs(n.x - p.x) < n.w / 2 + r && p.y + r > n.y - n.r - 33 && p.y - r < n.y - n.r - 1));
+    if (!under && !out.some((q) => Math.hypot(q.x - p.x, q.y - p.y) < r + q.r * 0.72 + 3)) { out.push(p); X.around.push(id); }
+    if (X.around.length === 14) break;
+  }
+  if (X.around.length < 12) throw new Error("the graph has room for only " + X.around.length + " unnamed dots");
+}
 const out = { "data/index.js": "// Built from tools/supplement-index/ by build-site.js: don't edit it here.\nwindow.SX_INDEX = " + JSON.stringify(X) + ";\n" };
 for (const s of order) out["data/" + s + ".json"] = JSON.stringify(files[s]) + "\n";
 const V = require(path.join(SITE, "sx-view.js"))(JSON.parse(JSON.stringify(X)));
 const page = fs.readFileSync(path.join(SITE, "index.html"), "utf8"), MARK = /(<!-- first screen:[^>]*-->)[\s\S]*?(<!-- \/first screen -->)/;
 if (!MARK.test(page)) throw new Error("index.html has lost its first-screen marks");
-out["index.html"] = page.replace(MARK, (_, a, b) => a + V.home({ page: "index", q: "", mode: "supplements", more: 0, gmore: 0, topic: 0, plot: "creatine" }, true) + b);
+out["index.html"] = page.replace(MARK, (_, a, b) => a + V.home({ page: "index", q: "", mode: "supplements", more: 0, topic: 0, plot: "creatine" }, true) + b);
 
 const old = [];
 for (const [f, text] of Object.entries(out)) {
