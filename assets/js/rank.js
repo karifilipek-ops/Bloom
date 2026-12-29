@@ -1384,11 +1384,11 @@
       var b = T.best(s.test, s.now), which = s.test.name + (s.test.crowd ? " vs " + (s.among || "gen pop") : "");
       lede.textContent = "Your " + which;
       demo.setAttribute("aria-label", "Your last result, " + which + ": a bell curve with a mark that says you, " + b.word.toLowerCase() + " " + b.share + ".");
-      demo.innerHTML = Chart.yoursSvg(demoPlan = Chart.yours(Chart.plan(model(false), demo.clientWidth), (b.word + " " + b.share).toUpperCase()));
+      demo.innerHTML = Chart.svg(demoPlan = Chart.yours(Chart.plan(model(false), demo.clientWidth), (b.word + " " + b.share).toUpperCase()), "rk0");
       return;
     }
     lede.textContent = sample.line; demo.setAttribute("aria-label", sample.said);
-    demo.innerHTML = Chart.landingSvg(demoPlan = Chart.landing(demo.clientWidth));
+    demo.innerHTML = Chart.svg(demoPlan = Chart.landing(demo.clientWidth), "rk0");
   }
   function playDemo(wait) {        // the example only: their own result had its reveal when it arrived
     if (calm.matches || !demoPlan || shown || (kept && kept.done.length)) return;
