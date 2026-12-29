@@ -1,0 +1,395 @@
+{
+ "slug": "creatine",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "35310686",
+   "who": "Zhu 2022",
+   "in": "none of ours",
+   "effect_on_us": "None. Creatine phosphate around heart valve surgery, not the supplement."
+  },
+  {
+   "pmid": "35991139",
+   "who": "Li 2022",
+   "in": "none of ours",
+   "effect_on_us": "None. Creatine phosphate sodium for children with heart inflammation, not the supplement."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "42765482",
+   "doi": "10.1080/15502783.2026.2718316",
+   "how": "full_text",
+   "for": "Muscle Strength, Muscle Mass, Body Fat",
+   "confirms": true,
+   "note": "Counts, effects and trim-and-fill figures match. 41 of 63 trials low risk of bias; certainty low to moderate. No effect at ages 45 to 59, but only 108 people and the authors call it exploratory."
+  },
+  {
+   "pmid": "40944139",
+   "doi": "10.3390/nu17172748",
+   "how": "full_text",
+   "for": "Power Output, Muscle Strength",
+   "confirms": false,
+   "note": "Main numbers match. The page leaves out that jump and bike power showed no clear gain at 8 g/day or less, and that squat rose without training."
+  },
+  {
+   "pmid": "42712402",
+   "doi": "10.3389/fnut.2026.1919884",
+   "how": "full_text",
+   "for": "Muscle Strength, over 60",
+   "confirms": true,
+   "note": "g 0.31 (0.18 to 0.45) confirmed."
+  },
+  {
+   "pmid": "42245548",
+   "doi": "10.3389/fnut.2026.1854605",
+   "how": "full_text",
+   "for": "Power Output, correction to Gu 2026",
+   "confirms": true,
+   "note": "Two trials removed. The +71 watts we quote didn't change; the jump result, which we call unreliable, went from 2.87 to 2.70 cm."
+  },
+  {
+   "pmid": "42039214",
+   "doi": "10.3389/fimmu.2026.1840983",
+   "how": "full_text",
+   "for": "Inflammation, correction to de Camargo 2026",
+   "confirms": true,
+   "note": "Author affiliations only."
+  },
+  {
+   "pmid": "42507286",
+   "doi": "10.1007/s11255-026-05287-x",
+   "how": "full_text",
+   "for": "Kidney Function",
+   "confirms": true,
+   "note": "26 trials, 1,036 people, all figures match. 4 trials past 6 months, 2 in dialysis, none in kidney disease off dialysis."
+  },
+  {
+   "pmid": "40265319",
+   "doi": "10.1080/15502783.2025.2495229",
+   "how": "full_text",
+   "for": "Hair Loss, Testosterone",
+   "confirms": true,
+   "note": "38 finished, 37 had hair measured. No difference on any hair measure or DHT. Men only; family history not recorded."
+  },
+  {
+   "pmid": "40198156",
+   "doi": "10.1080/15502783.2025.2488937",
+   "how": "full_text",
+   "for": "Muscle Cramps, side effects",
+   "confirms": true,
+   "note": "0.52% against 0.07% of people (p = 0.085), 20 against 6 studies (p = 0.008)."
+  },
+  {
+   "pmid": "36644912",
+   "doi": "10.1093/nutrit/nuac111",
+   "how": "abstract",
+   "for": "Memory",
+   "confirms": false,
+   "note": "The corrected analysis. D holds, but the page shows subgroup numbers from before the correction."
+  },
+  {
+   "pmid": "36041731",
+   "doi": "10.1123/ijsnem.2022-0072",
+   "how": "abstract",
+   "for": "Sprint Performance",
+   "confirms": true,
+   "note": "0.61 (p = 0.002) over 14 trials confirmed. The free copy's site is blocked, so range and bias rating are unseen."
+  },
+  {
+   "pmid": "41189312",
+   "doi": "10.1017/S0007114525105588",
+   "how": "abstract",
+   "for": "Depression Symptoms",
+   "confirms": true,
+   "note": "Closed paper. Very low certainty and 2.2 points confirmed; C holds."
+  },
+  {
+   "pmid": "42761190",
+   "doi": "10.3389/fnut.2026.1921827",
+   "how": "abstract",
+   "for": "Newer evidence, women",
+   "confirms": true,
+   "note": "2026 review: small gains (performance g 0.30, 0.06 to 0.54), low certainty. Fits the page."
+  },
+  {
+   "pmid": "41901084",
+   "doi": "10.3390/nu18060909",
+   "how": "abstract",
+   "for": "Newer evidence, Muscle Strength",
+   "confirms": true,
+   "note": "2026 network review in trained athletes: SMD 0.46 (0.29 to 0.63). Slightly under the moderate line; the row already warns the true effect may be small."
+  },
+  {
+   "pmid": "42826085",
+   "doi": "10.1080/15502783.2026.2735569",
+   "how": "abstract",
+   "for": "Newer evidence, Sprint Performance",
+   "confirms": true,
+   "note": "Soccer only, no pooling: inconsistent, very low certainty. Doesn't move the B."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/memory/effect_number",
+   "now": "No clear effect once the double counting is fixed. The number people quote is SMD 0.31 (95% CI 0.18 to 0.44) from Xu 2024, which European regulators said can't be relied on.",
+   "should_be": "No clear effect once the double counting is fixed: SMD 0.19 (95% CI -0.07 to 0.46). The number people quote is SMD 0.31 (95% CI 0.18 to 0.44) from Xu 2024, which European regulators said can't be relied on.",
+   "why": "The authors' reply gives the corrected average, which the page says exists but doesn't show. Closes the TODO.md line. Grade stays D: not clear of zero and under the 0.2 trivial line. Add the reply to this row's sources (read from its summary).",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "36644912",
+     "doi": "10.1093/nutrit/nuac111",
+     "quote": "After correction, our overall analysis showed that creatine monohydrate does not improve overall memory performance (standardized mean difference [SMD], 0.19; 95% confidence interval [CI], –0.07, 0.46; I2 = 4%; P = 0.15)"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/memory/groups/0/finding (Adults 66 to 76)",
+   "now": "The most promising group: a large effect (SMD 0.88, 0.22 to 1.55), but from only 2 studies.",
+   "should_be": "The most promising group: a large effect (SMD 0.80, 0.25 to 1.34), but from only 2 studies.",
+   "why": "0.88 is the figure from before the authors fixed their double counting. The corrected figure is 0.80.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "36644912",
+     "doi": "10.1093/nutrit/nuac111",
+     "quote": "its effects were prominent in older adults (aged 66–76 years; SMD, 0.80; 95%CI, 0.25–1.34; I2 = 0%; P = 0.004)"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/memory/groups/1/finding (Adults 11 to 31)",
+   "now": "No benefit (SMD 0.03, -0.14 to 0.20).",
+   "should_be": "No benefit (SMD 0.02, -0.27 to 0.31).",
+   "why": "Same reason: the figure shown is from before the correction.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "36644912",
+     "doi": "10.1093/nutrit/nuac111",
+     "quote": "young adults (aged 11–31 years) did not benefit from creatine monohydrate (SMD, 0.02; 95%CI, –0.27, 0.31; I2 = 0%, P = 0.90)"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/power-output/dose",
+   "now": "3 to 5 g/day, or about 20 g/day for a short loading phase",
+   "should_be": "Clearest above 8 g/day, such as a loading phase. At 8 g/day or less, the gains weren't clear.",
+   "why": "The review behind this row found no clear jump or bike-power gain at 8 g/day or less. Listing 3 to 5 g/day as the dose for this result isn't supported by it. Grade stays B: the overall pools are clear of zero.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "40944139",
+     "doi": "10.3390/nu17172748",
+     "quote": "high-dose creatine maintenance (>8 g/day) [WMD = 2.79 cm (95% CI: 0.81 to 4.76), p = 0.006, 16 interventions], whereas low-dose creatine maintenance (≤8 g/day) did not [WMD = −0.48 cm (95% CI: −1.20 to 0.24), p = 0.19"
+    },
+    {
+     "pmid": "40944139",
+     "doi": "10.3390/nu17172748",
+     "quote": "whereas low-dose creatine maintenance (≤8 g/day) did not show a significant effect [WMD = 27.27 Watts (95% CI: −7.65 to 62.19), p = 0.12, 12 interventions]"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows/power-output/groups (add one)",
+   "now": "no group about dose",
+   "should_be": {
+    "group": "Usual dose (8 g/day or less)",
+    "finding": "No clear gain on jumps (-0.48 cm, -1.20 to 0.24) or bike power (+27 watts, -8 to 62). Higher doses did show gains: +2.79 cm and +93 watts."
+   },
+   "why": "Most buyers take 3 to 5 g/day, and the row promises them a higher jump without saying that dose didn't show one.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "40944139",
+     "doi": "10.3390/nu17172748",
+     "quote": "high-dose creatine maintenance (>8 g/day) [WMD = 93.17 Watts (95% CI: 33.33 to 153.02), p = 0.002, 9 interventions], whereas low-dose creatine maintenance (≤8 g/day) did not show a significant effect"
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "where": "rows/muscle-strength/groups/3/finding (People who don't lift)",
+   "now": "No bench press gain from creatine alone (-0.69 kg, 95% CI -1.64 to 0.24).",
+   "should_be": "Mixed. No bench press gain from creatine alone (-0.69 kg, 95% CI -1.64 to 0.24), but squat went up (+12.4 kg, 3.9 to 20.8) in just 4 comparisons.",
+   "why": "The same review found a squat gain without training, and the page shows only the bench result that went the other way. A second review (Gu 2026, young men) also found squat gains without lifting.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "40944139",
+     "doi": "10.3390/nu17172748",
+     "quote": "without training [WMD = 12.36 kg (95% CI: 3.89 to 20.83), p = 0.004, 4 interventions]"
+    },
+    {
+     "pmid": "42245548",
+     "doi": "10.3389/fnut.2026.1854605",
+     "quote": "squat 1RM improved in both contexts, whereas leg press 1RM showed no significant overall effect"
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "where": "rows/muscle-strength/plain_english (last sentence)",
+   "now": "It won't do much if you don't train.",
+   "should_be": "If you don't train, the results are mixed, so don't count on it.",
+   "why": "Goes with c6: the flat statement is contradicted by the review's own squat result.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "40944139",
+     "doi": "10.3390/nu17172748",
+     "quote": "without training [WMD = 12.36 kg (95% CI: 3.89 to 20.83), p = 0.004, 4 interventions]"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Muscle Strength is graded A by the rules, but it is close: corrected for small-s",
+   "verdict": "accept",
+   "note": "Results sections of the full paper read. 0.54 and 0.55 are just over the 0.5 moderate line; corrected for missing small studies they are 0.36 and 0.35; certainty low to moderate. A follows the rubric's main-pooled-result rule and the row already says the true effect may be small."
+  },
+  {
+   "line": "Memory (19) and Cognition (33) are hand counts, and many of the same trials appe",
+   "verdict": "settled",
+   "note": "Corrected average found: 0.19 (-0.07 to 0.46), under the trivial line and not clear. D holds. The older-adult result (0.80) rests on 2 studies and stays in groups."
+  },
+  {
+   "line": "Newer small trials of soreness and hair may exist beyond the reviews used and ar",
+   "verdict": "accept",
+   "note": "One 2026 search found no new hair trial. Soreness is a D that small trials couldn't plausibly move."
+  },
+  {
+   "line": "Muscle Cramps: marked Safe because the share of people with cramps was not clear",
+   "verdict": "accept",
+   "note": "Results of the full Kreider 2025 paper checked: 67 of 12,839 people against 9 of 13,452, p = 0.085. The page shows both the people count and the study count, so it is honest either way."
+  },
+  {
+   "line": "Endurance: 13 performance studies were used rather than the 19 VO2max trials, be",
+   "verdict": "accept",
+   "note": "A choice of outcome. Both results are on the page and both give a D."
+  },
+  {
+   "line": "No clean figure for how much of the early lean mass gain is water was found.",
+   "verdict": "accept",
+   "note": "A limit of the research. The page says part of the gain is water without giving a share."
+  },
+  {
+   "line": "Kidney reviews partly disagree on the creatinine-based filtration estimate: it f",
+   "verdict": "accept",
+   "note": "de Souza Almeida 2026 read in full: every number matches, and the estimate fell only with creatinine-based methods. The page explains the quirk."
+  },
+  {
+   "line": "The corrected memory analysis is known only through the 2026 commentary.",
+   "verdict": "settled",
+   "note": "The authors' reply (PMID 36644912, 10.1093/nutrit/nuac111) was found with its full summary. See c1 to c3."
+  },
+  {
+   "line": "Industry disclosure for the big safety paper (Kreider 2025) could not be read. A",
+   "verdict": "accept",
+   "note": "The PubMed Central text has no disclosure section. Internal note only; nothing on the page claims the paper is independent."
+  },
+  {
+   "line": "Under-18s are listed under talk to a clinician as a precaution; adolescent safet",
+   "verdict": "accept",
+   "note": "A 2026 review of 5 adolescent studies (PMID 42124755, summary only) saw no consistent short-term safety signal and asked for longer studies. Keeping the precaution is right."
+  },
+  {
+   "line": "Blood Glucose (10), Inflammation (7), Bone Density (13) and Testosterone (10) ar",
+   "verdict": "accept",
+   "note": "The counts are floors, shown with a plus. D for blood sugar holds: no pooled change."
+  },
+  {
+   "line": "Inflammation moved from D to C by the rules, because fewer than half of its 7 tr",
+   "verdict": "accept",
+   "note": "C follows the count rule and the row tells people not to count on it. The review's 2026 correction only fixes author affiliations."
+  },
+  {
+   "line": "Several trials in the six recounted rows were read as abstracts only. The Testos",
+   "verdict": "accept",
+   "note": "These rows are D or C, and a full read of single small trials couldn't plausibly move them."
+  },
+  {
+   "line": "TODO.md: Creatine Memory: read the Prokopidis reply (10.1093/nutrit/nuac111) for t",
+   "verdict": "settled",
+   "note": "Read. Corrected average 0.19 (-0.07 to 0.46). See c1 to c3."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://research.stmarys.ac.uk/id/eprint/5543/1/IJSNEM%20-%20Submitted%20Revision%20-%20July%202022.pdf",
+   "would_settle": "The range and bias rating behind the Sprint Performance B (0.61)",
+   "matters": false
+  }
+ ],
+ "grades": "all hold (Muscle Strength A is the closest: 0.54 and 0.55 against a 0.5 line)",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "The reply's own summary (OpenAlex; PubMed has none) gives 0.19 (-0.07 to 0.46). Not clear of zero and under the 0.2 line, so effect stays none and the grade stays D. Reply added to the row's sources as an abstract.",
+   "evidence_pmids": [
+    "36644912"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "0.88 (0.22 to 1.55) is the 2023 figure from before the fix; the reply gives 0.80 (0.25 to 1.34). The original paper, read in full, confirms this rests on 2 studies (Alves 2013, McMorris 2007).",
+   "evidence_pmids": [
+    "36644912",
+    "35984306"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "0.03 (-0.14 to 0.20) is the figure from before the fix; the reply gives 0.02 (-0.27 to 0.31).",
+   "evidence_pmids": [
+    "36644912",
+    "35984306"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "partly",
+   "why": "The subgroup numbers are right, but the proposed text overreached. The low-dose group includes trials that loaded at 20 g first and ones using 3 g or less, no test between doses is reported, and a 2026 review of trials of 2 weeks or longer found a jump gain (SMD 0.33). The dose line now gives the range tested and says gains were clearest above 8 g/day; one sentence added to plain_english. Grade stays B: both overall results are clear of zero.",
+   "evidence_pmids": [
+    "40944139",
+    "42384726"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "partly",
+   "why": "Numbers match the full text. Group added, but not named 'Usual dose', and with a line saying these are different studies side by side, so dose may not be the whole reason.",
+   "evidence_pmids": [
+    "40944139"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "partly",
+   "why": "The squat gain without training is real (+12.36 kg, 4 comparisons), but the proposal left out leg press, which showed no gain without training (-4.02 kg, -9.82 to 1.76). Both added. Group renamed: several of these trials were in trained people, so 'People who don't lift' was wrong. Gu's 'non-RT' trials are mostly athletes in other training and the authors urge caution, so they aren't cited as proof for people who don't train.",
+   "evidence_pmids": [
+    "40944139",
+    "42027564",
+    "42245548"
+   ]
+  },
+  {
+   "id": "c7",
+   "verdict": "confirmed",
+   "why": "The flat 'won't do much' doesn't fit the squat result, while bench and leg press showed nothing. Now: 'Without lifting, the results are mixed, so don't count on it.' ('Lifting' rather than 'train', because that is what the review compared.)",
+   "evidence_pmids": [
+    "40944139"
+   ]
+  }
+ ]
+}

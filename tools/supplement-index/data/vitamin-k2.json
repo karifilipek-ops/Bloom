@@ -1,7 +1,7 @@
 {
  "slug": "vitamin-k2",
  "name": "Vitamin K2",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "Most people can skip it. K2 may slow calcium build-up in arteries on scans, but it hasn't been shown to prevent heart attacks or broken bones, and you don't need it just because you take vitamin D. If you take warfarin, avoid it unless your doctor says otherwise.",
@@ -444,7 +444,7 @@
      "funding_or_coi": "Jiangsu province research grants; no conflicts declared."
     }
    ],
-   "counter_evidence": "Shiraki 2000 found fewer fractures with MK-4. A 2019 review of K1 and K2 together found 28% lower odds of a clinical fracture, but the result was no longer clear in the better trials alone, and it was published before the Yamaguchi study was retracted. The 2022 pool also turned positive when the largest trial was taken out, which isn't a good reason to believe it.",
+   "counter_evidence": "Shiraki 2000 found fewer fractures with MK-4. A 2019 review of K1 and K2 together found 28% lower odds of a clinical fracture, but the result was no longer clear in the better trials alone, and the authors corrected the review in 2020 to take out the Yamaguchi study, which has since been retracted. We couldn't see whether the fracture figure changed. The 2022 pool also turned positive when the largest trial was taken out, which isn't a good reason to believe it.",
    "counter_sources": [
     {
      "pmid": "10750566",
@@ -480,6 +480,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Fewer women in the vitamin K group had clinical fractures (nine versus 20, p = 0.04)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32965511",
+     "doi": "10.1007/s00198-020-05586-8",
+     "title": "Correction to Effect of vitamin K on bone mineral density and fractures in adults: an updated systematic review and meta-analysis of randomised controlled trials.",
+     "first_author": "Mott A",
+     "year": 2020,
+     "journal": "Osteoporosis international",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "we issue here an adjustment to all meta-analysis estimates that contained this work within our systematic review",
      "funding_or_coi": null
     }
    ]
@@ -573,7 +585,7 @@
    "grade_override": null,
    "grade_reason": "Ten of 14 trials found nothing, mostly in people with kidney disease or diabetes. But two newer scan trials saw calcium build up more slowly, and one 3-year trial in healthy women found less stiff arteries. That's a real split.",
    "safety_label": null,
-   "effect_number": "Coronary calcium score, pooled K1 and K2: 17 points less increase (95% CI 0.6 to 34, Li 2023, 14 trials in the review). K2 alone, 360 mcg for 2 years: median 135 to 184, against 145 to 214 on placebo (P = 0.02). K2 plus D3: 52 points less increase (95% CI 24 to 79).",
+   "effect_number": "Coronary calcium score, pooled K1 and K2: 17 points less increase (95% CI 0.6 to 34, Li 2023, 4 trials, 424 people). K2 alone, 360 mcg for 2 years: median 135 to 184, against 145 to 214 on placebo (P = 0.02). K2 plus D3: 52 points less increase (95% CI 24 to 79).",
    "real_life": "A heart calcium score counts the calcium a scan sees in your heart's arteries. In a 2-year trial it rose from about 135 to 184 with K2, and from 145 to 214 on placebo. So it slowed. It didn't stop or reverse.",
    "groups": [
     {
@@ -645,7 +657,7 @@
      "year": 2023,
      "journal": "Frontiers in nutrition",
      "type": "meta-analysis",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "VK supplementation has a significant effect on CAC scores, slowing down the progression of CAC [I2 = 34%, MD= -17.37, 95% CI (-34.18, -0.56), p = 0.04]",
      "funding_or_coi": null
     },
@@ -1298,7 +1310,7 @@
    "effect": "moderate",
    "direction": "improves",
    "studies": 2,
-   "studies_basis": "Counted by hand: both randomized trials we found. One was in older adults with leg cramps at night, the other in people on dialysis. Both came from the same research group. The night cramps paper was retracted and replaced with a corrected version in 2025. We count the corrected version once.",
+   "studies_basis": "Counted by hand: both randomized trials we found. One was in older adults with leg cramps at night, the other in people on dialysis. Both came from the same research group. The night cramps paper was retracted and replaced with a corrected version in 2025. We count that trial once. We couldn't open the corrected version, so its result comes from the copy we could read.",
    "counted_trials": [
     {
      "pmid": "35203045",
@@ -1307,7 +1319,7 @@
     },
     {
      "pmid": "39466236",
-     "who": "Tan 2024 (corrected 2025)",
+     "who": "Tan 2024 (retracted and replaced 2025)",
      "result": "benefit"
     }
    ],
@@ -1316,14 +1328,14 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The main paper was retracted and replaced with a corrected version, and we couldn't read the notice that says why. In that corrected version its results still look more exact than its own numbers allow. Both trials found fewer cramps, but there are only two, from one research group. It needs repeating by someone else.",
+   "grade_reason": "The main paper was retracted after questions about its data and replaced with a corrected version we couldn't open. In the version we read, its results look more exact than its own numbers allow. Both trials found fewer cramps, but there are only two, from one research group. It needs repeating by someone else.",
    "safety_label": null,
-   "effect_number": "Night leg cramps, 199 adults: 0.96 a week on K2 against 3.63 on placebo after 8 weeks, difference 2.67 fewer (published 95% CI 2.49 to 2.86). From the published spread of the data we work out a range nearer 2.1 to 3.2.",
-   "real_life": "In the corrected version of the main study, night cramps in adults 65 and over dropped from about 2.6 a week to 1 with K2. On placebo they went from 2.7 to 3.6.",
+   "effect_number": "Night leg cramps, 199 adults: 0.96 a week on K2 against 3.63 on placebo after 8 weeks, difference 2.67 fewer (published 95% CI 2.49 to 2.86). From the published spread of the data we work out a range nearer 2.1 to 3.2. These numbers are probably from before the 2025 correction.",
+   "real_life": "In the version of the main study we could read, night cramps in adults 65 and over dropped from about 2.6 a week to 1 with K2. On placebo they went from 2.7 to 3.6. The corrected numbers may be different.",
    "groups": [
     {
      "group": "Adults 65 and over with night leg cramps",
-     "finding": "About 1 cramp a week with 180 mcg a day against 3.6 on placebo, over 8 weeks in 199 people."
+     "finding": "About 1 cramp a week with 180 mcg a day against 3.6 on placebo, over 8 weeks in 199 people, in the version we read."
     },
     {
      "group": "People on dialysis",
@@ -1336,7 +1348,7 @@
    ],
    "dose": "180 mcg of MK-7 a day for night cramps, 360 mcg in the dialysis trial",
    "duration": "4 to 8 weeks",
-   "plain_english": "Be careful with this one. The main study was retracted in 2025 and replaced with a corrected version, and we couldn't read the notice that explains why. The corrected version says K2 cut leg cramps at night in older adults by a lot. Its capsules were custom made by a company called Sungen, and nobody outside that research group has repeated it. For cramps in the gym or on a run, we found nothing.",
+   "plain_english": "Be careful with this one. The main study was retracted in 2025 after questions about its data, then replaced with a corrected version we couldn't open. The version we read, probably the one from before the correction, says K2 cut leg cramps at night in older adults by a lot. Its capsules were custom made by a company called Sungen, and nobody outside that research group has repeated it. For cramps in the gym or on a run, we found nothing.",
    "sources": [
     {
      "pmid": "39466236",
@@ -2256,10 +2268,9 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Scite check pending: the daily limit was used up. All 80 cited DOIs matched in OpenAlex with none flagged as retracted, though it doesn't flag Tan 2024, which PubMed lists as retracted and republished.",
-  "Tan 2024 (night leg cramps) was retracted and replaced in JAMA Internal Medicine in 2025 (PMID 40314950). We couldn't open the notice, so we don't know why it was retracted or exactly what changed. The published interval (2.49 to 2.86) is far tighter than the reported spread and group sizes allow; our own sum gives about 2.1 to 3.2. A web search snippet of a DynaMed commentary raised similar doubts, but we couldn't open it, so the page doesn't cite it.",
+  "Tan 2024 (night leg cramps) was retracted and replaced in JAMA Internal Medicine on 2 May 2025 (notice PMID 40314950). Retraction Watch gives concerns about data and results, and an investigation by a third party, as reasons. We couldn't open the notice or the replacement. Our numbers match PubMed and PMC11581596, which carry no sign of the correction, and web search summaries say an April 2025 critique, from before the notice, attacked the same interval (2.49 to 2.86). So they are probably the pre-correction numbers. Our own sum from the reported spread gives about 2.1 to 3.2. If the corrected paper no longer shows a clear benefit, Muscle Cramps falls from a C to a D. Opening jamanetwork.com/journals/jamainternalmedicine/fullarticle/2825457 would settle it.",
   "Ma 2022 gives two different pooled fracture results: RR 0.96 in the abstract and 0.56 (0.28 to 1.11) in the text. Neither is clear, so the grade doesn't depend on it.",
-  "Mott 2019 pools K1 with K2 and was published before the Yamaguchi study (Ishida 2004) was retracted in 2025. We couldn't confirm which retracted trials its fracture result still includes.",
+  "Mott 2019 pools K1 with K2. Its authors corrected it in 2020 (PMID 32965511) to take out the Yamaguchi study (Ishida 2004, retracted in 2025). We couldn't see whether that changed the fracture figure, so the 28% on file is from the original version. It is used only as evidence against our D, which it couldn't lift.",
   "Su 2019 (PMID 30734066) also reports a pooled spine fracture figure. We couldn't see which five trials it used, and it came out before the Yamaguchi study was retracted, so the page no longer quotes it. We still use its side-effect result.",
   "Zhang 2023 (60 people finished) and Zhang 2025 (102 people entered) share registration ChiCTR1800019663, the city, the dose, the yogurt and the 6-month length, but their group sizes differ. We count them as one trial. If they turn out to be two, Blood Glucose would have 7 trials: 3 benefit, 1 split and 3 none, and still be a C.",
   "Olivares-Ochoa 2026 gives only the 46 people who finished, so the Blood Glucose head count is approximate.",

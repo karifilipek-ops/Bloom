@@ -4,6 +4,8 @@ Read first: `RUBRIC.md` (the grading rules; they win every argument), `SCHEMA.md
 
 ## Checker (step 1). You change nothing in `data/`; you write `checks/<slug>.json`
 1. **Retracted trials inside the reviews.** Run `python3 -I retractions.py <rw.csv> <slug>`. Keep only human trials of this supplement for an outcome on our page.
+   Then ask PubMed too, because that file misses some notices (it missed a zinc trial): `<supplement>[tiab] AND (hasretractionin OR hasexpressionofconcernin) AND humans[mh]`.
+   Our own sources have already been compared with both (2026-12-29): the only warned one is a probiotics safety trial, PMID 18279948.
    For each, find out whether a review (or a hand count, see `counted_trials`) behind one of our rows includes it. If it does: does the number, count or grade
    still hold without it (a sensitivity analysis, a small share of the weight, a newer review without it)? Papers under an expression of concern count too.
 2. **The study that decides each grade, read in full.** For each row find the one or two sources its effect, number and count rest on. If they were read

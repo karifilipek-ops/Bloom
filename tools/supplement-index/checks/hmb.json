@@ -1,0 +1,401 @@
+{
+ "slug": "hmb",
+ "checked": "2026-12-29",
+ "retracted": [],
+ "opened": [
+  {
+   "pmid": "32456217",
+   "doi": "10.3390/nu12051523",
+   "how": "full_text",
+   "for": "Muscle Mass, Muscle Strength, Body Fat",
+   "confirms": true,
+   "note": "All three pooled numbers and people counts match. Text says 11 trials for lean mass, but Table 2 shows two without body composition, so our 9 is right. Asadi is in the review (c4)."
+  },
+  {
+   "pmid": "38090973",
+   "doi": "10.1519/JSC.0000000000004690",
+   "how": "full_text",
+   "for": "Endurance",
+   "confirms": true,
+   "note": "0.58 and 0.38 match. Gave Knitter's result (c2)."
+  },
+  {
+   "pmid": "31936727",
+   "doi": "10.3390/nu12010193",
+   "how": "full_text",
+   "for": "Endurance",
+   "confirms": false,
+   "note": "HMB alone beat placebo on one of three thresholds (c1)."
+  },
+  {
+   "pmid": "28708126",
+   "doi": "10.3390/nu9070753",
+   "how": "full_text",
+   "for": "Endurance, Power Output, Body Fat",
+   "confirms": false,
+   "note": "Power, fat and lean mass numbers match. The 753/751 line hides unequal starts (c3)."
+  },
+  {
+   "pmid": "26225130",
+   "doi": "10.1186/s12970-015-0092-9",
+   "how": "full_text",
+   "for": "Endurance, Body Fat",
+   "confirms": true,
+   "note": "Time to exhaustion is not reported as better than placebo."
+  },
+  {
+   "pmid": "41323837",
+   "doi": "10.1002/fsn3.71243",
+   "how": "full_text",
+   "for": "Endurance, Power Output",
+   "confirms": true,
+   "note": "0.29 (-0.44 to 1.03) and 0.60 (0.28 to 0.94) match."
+  },
+  {
+   "pmid": "42821324",
+   "doi": "10.1080/15502783.2026.2740221",
+   "how": "full_text",
+   "for": "Power Output",
+   "confirms": true,
+   "note": "64.7 W (19 to 111), 2 studies. Falls to 50 W (-16 to 117) without Durkalec-Michalski 2017, which fits our mixed and C."
+  },
+  {
+   "pmid": "39385778",
+   "doi": "10.3389/fnut.2024.1451282",
+   "how": "full_text",
+   "for": "LDL Cholesterol",
+   "confirms": true,
+   "note": "Numbers match. Authors rate certainty moderate."
+  },
+  {
+   "pmid": "31952174",
+   "doi": "10.3390/biom10010140",
+   "how": "full_text",
+   "for": "Testosterone, Muscle Damage",
+   "confirms": true,
+   "note": "Split and none confirmed."
+  },
+  {
+   "pmid": "29207472",
+   "doi": "10.3390/nu9121316",
+   "how": "full_text",
+   "for": "Kidney Function",
+   "confirms": true,
+   "note": "Creatinine and urea unchanged."
+  },
+  {
+   "pmid": "39699070",
+   "doi": "10.1080/15502783.2024.2434734",
+   "how": "full_text",
+   "for": "Safety, Recovery",
+   "confirms": true,
+   "note": "Describes Correia as positive but gives no comparison with placebo."
+  },
+  {
+   "pmid": "39511743",
+   "doi": "10.1002/dta.3826",
+   "how": "full_text",
+   "for": "safety/interactions",
+   "confirms": true,
+   "note": "Not on the banned list; authors ask for monitoring."
+  },
+  {
+   "pmid": "29420925",
+   "doi": "10.1139/apnm-2017-0867",
+   "how": "abstract",
+   "for": "Recovery",
+   "confirms": true,
+   "note": "Only within-group recovery is shown."
+  },
+  {
+   "pmid": "10917905",
+   "doi": "10.1093/jn/130.8.1937",
+   "how": "abstract",
+   "for": "Kidney Function, LDL",
+   "confirms": true,
+   "note": "No kidney tests named."
+  },
+  {
+   "pmid": "29676656",
+   "doi": "10.1080/07315724.2018.1451789",
+   "how": "abstract",
+   "for": "Muscle Damage",
+   "confirms": true,
+   "note": "No open copy. Number matches."
+  },
+  {
+   "pmid": "30859862",
+   "doi": "10.1123/ijsnem.2018-0337",
+   "how": "abstract",
+   "for": "Muscle Mass, Strength, Recovery, Soreness",
+   "confirms": true,
+   "note": "Numbers match."
+  },
+  {
+   "pmid": "11007567",
+   "doi": "10.1152/jappl.2000.89.4.1340",
+   "how": "abstract",
+   "for": "Endurance",
+   "confirms": false,
+   "note": "Belongs in the count (c2)."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/endurance/counted_trials (Fernández-Landa 2020), studies_basis, grade_reason, counter_evidence, counter_sources, sources",
+   "now": "Fernández-Landa 2020 marked 'none'; counter_evidence: teen volleyball players and young soccer players saw no endurance benefit, and in elite rowers and trained wrestlers HMB alone did no better than placebo.",
+   "should_be": {
+    "counted_trials": "Fernández-Landa 2020 (31936727): 'split'",
+    "studies_basis": "Counted by hand, even though a 2024 review pooled 11 studies (279 people). That review counts the same Polish athletes twice (the 58 in a 2016 paper look like the 16 and 42 in the 2015 and 2017 papers) and includes a rugby study that wasn't clearly randomized. It also misses McIntosh 2018 and Durkalec-Michalski 2026. Our count: randomized trials of HMB alone that measured aerobic fitness, effort thresholds or a running test. Something improved in 8: Vukovich 2001, Lamboley 2007, Robinson 2014, Durkalec-Michalski 2015, 2017 and 2026, Ferreira 2016, and Fernández-Landa 2020. No benefit in 4: Knitter 2000, Portal 2011, Abad-Colil 2017, Tavangar 2020. Worse in 1: McIntosh 2018. Knitter's result comes from the 2024 review and Ferreira's from a 2025 review (Rathmacher). Four of the 8 are marked split because another main measure, such as VO2max or time to exhaustion, didn't beat placebo. (this text already includes c2)",
+    "grade_reason": "with c2: 'Eight of the 13 small trials we counted improved at least one lab fitness score'. Rest unchanged.",
+    "counter_evidence": "The 2025 review compared six supplements and found no clear endurance or VO2max gain from HMB. Elite rugby players got worse on a shuttle run with HMB, and teen volleyball players, young soccer players and trained wrestlers saw no endurance benefit. In elite rowers (7 people per group), HMB alone beat placebo on one of three effort levels in a rowing test. On the other side, one early study of 8 cyclists found they took longer to hit their limit with HMB. In the 2026 trial, trained men on HMB also gained more time to exhaustion in the last 3 weeks, but not over the full 6.",
+    "sources": "In the Fernández-Landa 2020 source set read to full_text. Fernández-Landa 2024 review: read to full_text."
+   },
+   "why": "The page tells visitors HMB alone did no better than placebo in these rowers. The full paper reports a clear gain over placebo in power at 8 mmol/L lactate, though not at the other two thresholds (and only in percent change). That is a split under our rule. Letter stays C.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "31936727",
+     "doi": "10.3390/nu12010193",
+     "quote": "there were significantly greater increases in favor of the CrMG (+5 ± 2%); HMBG (+6 ± 3%) and CrM-HMBG (+15 ± 5%) compared to the PLG (−1 ± 3%) at T1 to T2 for W8"
+    },
+    {
+     "pmid": "31936727",
+     "doi": "10.3390/nu12010193",
+     "quote": "However, there were no significant differences in the group-by-time for WAT and W4."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/endurance/studies, participants, counted_trials",
+   "now": "12 trials, 323 people, Knitter 2000 not counted",
+   "should_be": {
+    "studies": 13,
+    "participants": 336,
+    "counted_trials": "add {\"pmid\":\"11007567\",\"who\":\"Knitter 2000 (from a review)\",\"result\":\"none\"}"
+   },
+   "why": "The 2024 review could now be read in full. It includes 11 studies, 4 with no endurance benefit over placebo, and reference 32 is Knitter 2000 (13 runners, randomized). Our rule counts a trial when an opened review gives its result against placebo. The review's reference numbers were matched to names from its alphabetical list and the text around refs 18, 32, 35, 36 and 45, because the tables aren't in the copy we read. Letter stays C.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "38090973",
+     "doi": "10.1519/JSC.0000000000004690",
+     "quote": "Only 4 of the investigations could not find improvements in any of the endurance performance markers that the authors had analyzed (1,32,35,39)."
+    },
+    {
+     "pmid": "11007567",
+     "doi": "10.1152/jappl.2000.89.4.1340",
+     "quote": "Each pair was randomly assigned a treatment of either HMB (3 g/day) or a placebo."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/endurance/effect_number",
+   "now": "After 12 weeks, combat athletes lasted 753 seconds on a bike test with HMB and 751 with placebo.",
+   "should_be": "Lasting longer: no clear gain. Over 12 weeks, combat athletes added about 30 seconds on a bike test with HMB and 5 with placebo, but finished level (753 and 751 seconds). In the biggest trial (90 men, 6 weeks), trained men added 24 seconds with HMB and 5 with placebo, not a clear difference start to finish. Finishing faster: no trial we found reports it. All endurance tests pooled: SMD 0.58 (95% CI 0.28 to 0.87) in the 2024 review, or 0.38 without the studies that looked out of line. The 2025 review got 0.29 (-0.44 to 1.03), which could be chance.",
+   "why": "Giving only the end times hides that the HMB phase started 27 seconds lower (719 against 746). The paper reports the gain as clear against the start, not against placebo, and end values didn't differ (p = 0.567). So 'no clear gain' still holds, but the visitor should see both gains, as the next sentence already does for the 90-man trial.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "28708126",
+     "doi": "10.3390/nu9070753",
+     "quote": "in relation to the pre-investigation value, after HMB supplementation, a significant increase in Tref (+30 s_HMB_, p = 0.023)"
+    },
+    {
+     "pmid": "28708126",
+     "doi": "10.3390/nu9070753",
+     "quote": "Tref (s) Pre 0.623 719 ± 114 0.023 746 ± 139 0.851 0.567"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/muscle-strength/counter_evidence",
+   "now": "Four small trials that aren't in our main number (16 to 40 people each) also reported bigger strength gains than placebo, on leg press, bench press or both in three of them.",
+   "should_be": "In a 12-week trial of 44 trained men, leg press rose 48 kg with free acid HMB and 30 kg with placebo, but bench press didn't differ. The publicly questioned 2014 trial claimed 77 kg against 25 kg on three lifts combined. Three small trials that aren't in our main number (20 to 40 people each) also reported bigger strength gains than placebo, on both leg press and bench press in two of them. None is large enough to outweigh the combined result.",
+   "why": "One of the four, Asadi 2017 (16 men), is in the Jakubowski 2020 analysis we use as the main number (Table 2, reference 10, bench press and leg press listed). Saying it sits outside double-counts it as evidence against our grade. Keep Asadi in counter_sources as a single trial. If wanted, add: 'One 16-person trial inside the pool also found a bigger leg press gain.' No grade change.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "32456217",
+     "doi": "10.3390/nu12051523",
+     "quote": "No asymmetry was detected when considering the remaining studies [2,4,5,6,8,9,10,12,37,38,39]"
+    },
+    {
+     "pmid": "32456217",
+     "doi": "10.3390/nu12051523",
+     "quote": "Asadi et al., 2017 [10] Japan Randomized controlled trial (RCT) Double blinded (DB)"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Power Output, Endurance, Muscle Soreness, Recovery, Muscle Damage, Testosterone ",
+   "verdict": "accept",
+   "note": "Hand counts. Endurance corrected in c1 and c2. Only Recovery's letter is close."
+  },
+  {
+   "line": "Recovery sits right on the line. Six of nine trials found nothing, and our rule ",
+   "verdict": "matters",
+   "note": "Still open. The full Correia paper has a free copy (University of Toronto repository) but that site is blocked here. The abstract says work capacity 'decreased similarly in both groups' and gives only within-group recovery, while its conclusion claims a benefit. If the full paper shows a direct win over placebo, 4 of 9 beat placebo and Recovery goes D to C."
+  },
+  {
+   "line": "Wilson 2014 and Lowery 2016 are left out of every count. They were challenged in",
+   "verdict": "settled",
+   "note": "Neither is in the Retraction Watch file. Jakubowski 2020 confirms it removed Wilson 2014, so our main numbers don't lean on it."
+  },
+  {
+   "line": "Wilson 2013 (short-term recovery) comes from the same lab but was not part of th",
+   "verdict": "accept",
+   "note": "No notice in the Retraction Watch file. Removing it leaves Recovery at 2 of 8, still D."
+  },
+  {
+   "line": "Endurance could be argued as small improvement on the 2024 review alone. We chos",
+   "verdict": "accept",
+   "note": "Full text of the 2024 review now read: it falls from 0.58 to 0.38 after removing 2 outliers, shows signs of publication bias for VO2max, and seems to count the same athletes twice. Mixed and C hold."
+  },
+  {
+   "line": "The 2024 endurance review (Fernández-Landa) was read as an abstract only: the fr",
+   "verdict": "settled",
+   "note": "Full text opened through Scite. 11 studies; the reference numbers fit our guessed list. The improvement list never mentions Knitter, so it is one of the 4 with no benefit. Which measure Knitter used is still not shown."
+  },
+  {
+   "line": "Not counted in Endurance: Miramonti 2016 (a fatigue threshold rose more with HMB",
+   "verdict": "accept",
+   "note": "Overlap judgement. Counting either way leaves C."
+  },
+  {
+   "line": "Muscle Damage could be argued as small improvement, since the 2018 pooled result",
+   "verdict": "accept",
+   "note": "The 2018 review still has no open copy. 16 of 23 trials found nothing, so mixed and C hold whichever trials it pooled."
+  },
+  {
+   "line": "Power, strength and creatine kinase have no cut-off line in the rubric.",
+   "verdict": "accept",
+   "note": "Scale gap only. These rows rest on ranges that include zero or on split trials."
+  },
+  {
+   "line": "Bideshki 2025 (testosterone): its study table lists three papers from the same P",
+   "verdict": "settled",
+   "note": "The 2016 paper's abstract describes 58 athletes; the 2025 ISSN paper lists them as combat athletes plus 16 rowers, matching 42 plus 16."
+  },
+  {
+   "line": "O'Connor 2007 and Crowe 2003 describe the same rugby league players (so does O'C",
+   "verdict": "accept",
+   "note": "Leaving out unclear randomization follows our rule. The 2024 review also flags O'Connor and Crowe's data as illogical and drops it from its corrected result."
+  },
+  {
+   "line": "The LDL count of 8 (not the review's 10) is worked out from its tables, not a li",
+   "verdict": "accept",
+   "note": "The review's tables confirm 12 LDL effect sizes and +0.13 (-3.02 to 3.28), moderate certainty. A count of 8 or 9 changes nothing."
+  },
+  {
+   "line": "Two trials print testosterone units that look wrong: Durkalec-Michalski 2015 (51",
+   "verdict": "accept",
+   "note": "Table 3 of Fernández-Landa 2020 does print ng/dL with values near 5. The page gives percentages only, which is honest."
+  },
+  {
+   "line": "Fernández-Landa 2020 says two things about HMB alone and testosterone. The abstr",
+   "verdict": "accept",
+   "note": "Confirmed in full text: the Figure 1 sentence lists HMB alone as different from placebo, the abstract doesn't. Split is right. Grade holds."
+  },
+  {
+   "line": "Kidney Function: Nissen 2000 (nine studies) could lift this to Safe if its full ",
+   "verdict": "accept",
+   "note": "Journal site blocked, only the abstract seen. Likely Safe is the careful answer without it."
+  },
+  {
+   "line": "The 2022 testosterone review (Zhao) also lists Slater 2001. Its abstract doesn't",
+   "verdict": "accept",
+   "note": "One more null at most. D holds."
+  },
+  {
+   "line": "The World Anti-Doping Agency list itself was not opened. The banned-list stateme",
+   "verdict": "accept",
+   "note": "The official 2027 list (in force 1 January 2027) could not be opened: the site is blocked here. Camuto 2025, read in full, places HMB among substances not yet on the list, and the page already tells athletes to check the current list. Someone should search the official PDF for HMB before launch."
+  },
+  {
+   "line": "Scite check pending: its limit was used up. DOIs were checked in OpenAlex: all f",
+   "verdict": "settled",
+   "note": "Every source was compared with the Retraction Watch database on 2026-12-29."
+  },
+  {
+   "line": "Read as abstracts only among the trials added in the recount: Faramarzi 2009, Ts",
+   "verdict": "accept",
+   "note": "None decides a letter: D and C rows hold if any one of these flips."
+  },
+  {
+   "line": "TODO: HMB Recovery: open Correia 2018 in full.",
+   "verdict": "matters",
+   "note": "Same as above: blocked site."
+  },
+  {
+   "line": "TODO: HMB Muscle Strength: Arazi 2015, Asadi 2017, Hajsalimi 2019 and Ansari 2022",
+   "verdict": "accept",
+   "note": "Asadi is already inside the pool (c4). No newer review in young lifters with the other three turned up in the 2026 PubMed search. Three small trials (80 people) against a pool of 248 don't move the D."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://utoronto.scholaris.ca/bitstreams/99e17122-467c-4d4b-b54c-6ec4bb758803/download",
+   "would_settle": "Whether HMB beat placebo in Correia 2018; could move Recovery from D to C",
+   "matters": true
+  },
+  {
+   "url": "https://www.wada-ama.org/en/prohibited-list",
+   "would_settle": "Whether HMB is on the 2027 banned list or monitoring program",
+   "matters": true
+  },
+  {
+   "url": "https://doi.org/10.1093/jn/130.8.1937",
+   "would_settle": "Whether Nissen 2000 tested kidney markers in more trials (Likely Safe to Safe at best)",
+   "matters": false
+  }
+ ],
+ "grades": "all hold (Recovery D is on the line and depends on the full Correia 2018 paper)",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Full paper: at 8 mmol/L lactate HMB alone rose 6% against -1% on placebo, with no difference at the other two thresholds. The 2025 position stand also lists HMB alone as better than placebo in this trial. So split. Added that both groups finished at 314 W. Grade stays C.",
+   "evidence_pmids": [
+    "31936727",
+    "39699070"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "The 2024 review's text lists ref 32 among 4 trials with no endurance benefit. Its reference list in alphabetical order puts Knitter 2000 at 32, and refs 1, 12-14, 18, 34, 35, 39 and 45 fit too. Randomized, 13 people. Now 13 trials, 336 people. Still 4 of 13 null, so mixed and C.",
+   "evidence_pmids": [
+    "38090973",
+    "11007567"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "Table 3: 719 to 753 s on HMB, 746 to 751 s on placebo. The gain is reported only against the start, and end values don't differ (p = 0.567). 'No clear gain' holds, and the visitor now sees both gains.",
+   "evidence_pmids": [
+    "28708126"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "Asadi 2017 is in Table 2 of the pooled review with both lifts, so it isn't outside our main number. The other three have 20, 20 and 40 people, and two of them name leg press and bench press. Grade stays D.",
+   "evidence_pmids": [
+    "32456217",
+    "29207472"
+   ]
+  }
+ ],
+ "second_reader_notes": [
+  "Correia 2018 (Recovery) is still not open. A web search found the author's 2017 thesis at www.repositorio.unb.br/bitstream/10482/24888/1/2017_AnaLuizaMatiasCorreia.pdf. That host is blocked here. The search summaries disagree on how many people it had (20 against 23 in the paper), so nothing was used from it.",
+  "A web search for the WADA 2027 list and monitoring program found no mention of HMB, but the documents themselves could not be opened."
+ ]
+}

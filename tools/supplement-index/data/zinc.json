@@ -847,7 +847,7 @@
    "effect": "moderate",
    "direction": "improves",
    "studies": 9,
-   "studies_basis": "Trials of zinc alone that measured fasting blood sugar in people with type 2 diabetes: 9 in a 2023 review, 7 of them at low risk of bias. A 2024 review has 22 placebo trials (1,442 people), but its summary doesn't say how many measured fasting sugar, so we count the 9 we can confirm.",
+   "studies_basis": "Trials of zinc alone that measured fasting blood sugar in people with diabetes: 9 in a 2023 review, 7 of them at low risk of bias. One of those 7, in people with foot ulcers, now has a warning from its journal. The 3 that took only people with type 2 diabetes don't include it, and they show the same drop (about 28 mg/dL). A 2024 review has 22 placebo trials (1,442 people), but its summary doesn't say how many measured fasting sugar, so we count the 9 we can confirm.",
    "participants": null,
    "studies_min": true,
    "consistency": "moderate",
@@ -1001,6 +1001,18 @@
      "type": "other",
      "read": "abstract",
      "finding_quote": "Fasting glucose and glycated haemoglobin were assessed without significant improvements",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39164926",
+     "doi": "10.1111/wrr.13214",
+     "title": "Expression of Concern: The Effects of Zinc Supplementation on Wound Healing and Metabolic Status in Patients with Diabetic Foot Ulcer: A Randomized, Double-blind, Placebo-controlled Trial",
+     "first_author": "Wound Repair and Regeneration (journal notice)",
+     "year": 2024,
+     "journal": "Wound repair and regeneration : official publication of the Wound Healing Society [and] the European Tissue Repair Society",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Expression of Concern: The Effects of Zinc Supplementation on Wound Healing and Metabolic Status in Patients with Diabetic Foot Ulcer",
      "funding_or_coi": null
     }
    ]
@@ -1324,9 +1336,9 @@
    "applies_to": "Children where low zinc is common",
    "effect": "small",
    "direction": "improves",
-   "studies": 38,
-   "studies_basis": "A 2024 review made for the World Health Organization: 38 trials in children with diarrhea.",
-   "participants": null,
+   "studies": 20,
+   "studies_basis": "A 2024 review made for the World Health Organization. It has 38 trials in children, and 20 of them (6,249 children) measured how long diarrhea lasted, so we count 20. The review's text says 24, but its tables list 20.",
+   "participants": 6249,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "C",
@@ -1365,7 +1377,7 @@
      "year": 2024,
      "journal": "Journal of global health",
      "type": "meta-analysis",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "a reduction in the duration of diarrhoea (mean difference (MD) = -13.27 hours; 95% CI = -17.66, -8.89; moderate certainty of evidence)",
      "funding_or_coi": null
     },
@@ -1619,51 +1631,51 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 1,
-   "studies_basis": "Counted by hand: placebo trials of zinc pills. We could confirm one. A 1981 trial in patchy hair loss (Ead) has no summary we could open, so it is not counted.",
+   "studies_basis": "Counted by hand: placebo trials of zinc pills. We count one (Sharquie 2014, patchy hair loss). Left out: a trial in women with PCOS (Jamilian 2016), because its journal has published a warning about its data; a 2017 trial in women with hair loss (Siavash), because it had no placebo group; and a 1981 trial in patchy hair loss (Ead), because it has no summary we could open.",
    "counted_trials": [
     {
-     "pmid": "26315303",
-     "who": "Jamilian 2016",
+     "pmid": null,
+     "who": "Sharquie 2014, 67 people with patchy hair loss who finished",
      "result": "benefit"
     }
    ],
-   "participants": null,
+   "participants": 67,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Only one small trial with a result we could read, and it was in women with PCOS.",
+   "grade_reason": "Only one small placebo trial we can count, and it was in patchy hair loss, not ordinary thinning. It looked good, but a third of the people dropped out, and a 2019 review of treatments says the evidence doesn't support zinc.",
    "safety_label": null,
-   "effect_number": "Women with PCOS: hair loss eased in 41.7% on zinc and 12.5% on placebo (48 women).",
+   "effect_number": "Patchy hair loss: full regrowth after 3 months in 59% on zinc and 10% on placebo (67 people finished, out of 100 who started).",
    "real_life": "We found no placebo trial of zinc pills for ordinary age-related hair thinning.",
    "groups": [
     {
-     "group": "Women with PCOS (a hormone condition)",
-     "finding": "50 mg a day for 8 weeks eased hair loss in about 4 in 10 women, against about 1 in 10 on placebo (48 women)."
+     "group": "Patchy hair loss (alopecia areata)",
+     "finding": "In one trial, hair grew back fully in 59% on zinc and 10% on placebo after 3 months. This kind of hair loss often grows back by itself, and a 2019 review of treatments says the evidence does not support zinc pills."
     },
     {
-     "group": "Alopecia areata (patchy hair loss)",
-     "finding": "A review of treatments says the evidence does not support zinc pills."
+     "group": "Women with PCOS (a hormone condition)",
+     "finding": "One trial (48 women, 50 mg a day for 8 weeks) reported less hair loss on zinc. Its journal has since published a warning about the trial's data, so we don't rely on it."
     }
    ],
-   "dose": "50 mg a day",
-   "duration": "8 weeks",
-   "plain_english": "Zinc is in lots of hair pills, but the research is almost empty. One small trial helped women whose hair loss came with PCOS. For ordinary thinning hair, we don't know. If your hair is falling out fast, get checked for a cause first.",
+   "dose": "None we'd suggest. The trial used 5 mg of zinc sulfate per kg of body weight, which for most adults is well over the 40 mg daily limit for zinc",
+   "duration": "3 months",
+   "plain_english": "Zinc is in lots of hair pills, but the research is almost empty. One small trial helped people with patchy hair loss, an immune condition, but many dropped out and the dose was high. For ordinary thinning hair, we don't know. If your hair is falling out fast, get checked for a cause first.",
    "sources": [
     {
-     "pmid": "26315303",
-     "doi": "10.1007/s12011-015-0480-7",
-     "title": "Effects of Zinc Supplementation on Endocrine Outcomes in Women with Polycystic Ovary Syndrome: a Randomized, Double-Blind, Placebo-Controlled Trial",
-     "first_author": "Jamilian",
-     "year": 2016,
-     "journal": "Biological trace element research",
+     "pmid": null,
+     "doi": "10.4172/2155-9554.1000150",
+     "title": "Oral Zinc Sulphate in Treatment of Alopecia Areata (Double Blind; Cross-Over Study)",
+     "first_author": "Sharquie",
+     "year": 2014,
+     "journal": "Journal of Clinical & Experimental Dermatology Research",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "After 8 weeks of intervention, alopecia (41.7 vs. 12.5%, P = 0.02) decreased compared with the placebo.",
+     "finding_quote": "In group A, at the end of third month, complete hair re-growth with terminal hairs have been obtained in 22 (59.45%) patients.",
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2019 review of alopecia areata treatments advises against relying on zinc.",
+   "counter_evidence": "A 2019 review of alopecia areata treatments says the evidence does not support zinc. A small trial in women with PCOS found less hair loss, but its journal published a warning about its data in 2020. In a 2017 trial with no placebo group, hair got thicker on zinc, but density rose least on zinc and most on minoxidil.",
    "counter_sources": [
     {
      "pmid": "30191561",
@@ -1675,6 +1687,42 @@
      "type": "systematic review",
      "read": "abstract",
      "finding_quote": "Evidence does not support the use of oral zinc sulphate, alefacept and efalizumab.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26315303",
+     "doi": "10.1007/s12011-015-0480-7",
+     "title": "Effects of Zinc Supplementation on Endocrine Outcomes in Women with Polycystic Ovary Syndrome: a Randomized, Double-Blind, Placebo-Controlled Trial",
+     "first_author": "Jamilian",
+     "year": 2016,
+     "journal": "Biological trace element research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "After 8 weeks of intervention, alopecia (41.7 vs. 12.5%, P = 0.02) decreased compared with the placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28616431",
+     "doi": "10.4103/jrpp.JRPP_17_17",
+     "title": "Comparing the Effects of Zinc Sulfate, Calcium Pantothenate, Their Combination and Minoxidil Solution Regimens on Controlling Hair Loss in Women: A Randomized Controlled Trial",
+     "first_author": "Siavash",
+     "year": 2017,
+     "journal": "Journal of Research in Pharmacy Practice",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Hair density increments were more obvious in the minoxidil, then pantothenate, after that combination and finally zinc group, respectively.",
+     "funding_or_coi": "Research Council of the School of Medicine, Isfahan University of Medical Sciences"
+    },
+    {
+     "pmid": null,
+     "doi": "10.1111/j.1346-8138.2011.01476.x",
+     "title": "Advances in the management of alopecia areata",
+     "first_author": "Ito",
+     "year": 2011,
+     "journal": "The Journal of Dermatology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Spontaneous remission occurs in up to 80% of patients with limited patchy alopecia areata (AA) within 1 year.",
      "funding_or_coi": null
     }
    ]
@@ -2803,14 +2851,15 @@
   }
  ],
  "unsure": [
-  "Scite check pending: the daily limit was used up. Every DOI we cite was matched in OpenAlex, which showed no retractions. Papers without a DOI were matched in PubMed.",
   "Cold Duration: graded on the pooled average (2.4 days, moderate) with low consistency. \"Mixed\" would also be fair. The letter is C either way.",
   "Cold Duration: we could not open the full Cochrane review, so we cannot list its 8 pooled trials or say whether the 2020 lozenge trial is one of them.",
-  "Blood Glucose: a C, because most of the proof is rated low or very low. One comparison of many trials found that the benefit went away once weaker trials were removed.",
+  "Blood Glucose: two 2024 reviews rate the same kind of proof differently. Nazari calls most of it low or very low, Ghaedi (whose number we show) calls it moderate to high. We went with the stricter one, which gives a C. Reading it as moderate would give a B.",
+  "Blood Glucose: Momen-Heravi 2017 (PMID 28395131, foot ulcers) has an expression of concern from 2024. It is one of the 7 stronger trials in Wang 2023: 4 of those 7 did not name the type of diabetes, and only 4 such trials exist in that review, this one included. We could not read the notice's wording.",
   "Cancer Risk: the per 1,000 figures are our own rough sum from the average rate in the study and its relative risks, not numbers the study gives.",
+  "Diarrhea: the 2024 review gives 24 trials for how long diarrhea lasted in its text and 20 in its summary table, with the same 6,249 children. Its breakdowns by setting, income level and length of treatment also add up to 20, so we count 20.",
   "Eye Disease: the review gives no per 1,000 figure for zinc by itself, so ours is a worked example, not a measured rate.",
   "Loss of smell: a reviewer pointed us to an FDA page with a count of reports. We could not open it, so we do not give a number.",
-  "Hair Growth: a 1981 placebo trial in patchy hair loss (Ead) exists, but we could not open its results.",
+  "Hair Growth: Sharquie 2014 (patchy hair loss) was read as a summary only, in a journal PubMed does not list, and a third of the people dropped out. Jamilian 2016 (PCOS) has an expression of concern from 2020 and is not counted. A 1981 placebo trial in patchy hair loss (Ead) exists, but we could not open its results.",
   "ZMA: we could not open the 2000 football trial (Brilla and Conte) or confirm who paid for it.",
   "ZMA and sleep: at least 15 of the 69 men in the biggest trial were also in an earlier 16-man paper, so those are not separate trials.",
   "Period Pain: a B by the rules, but the average is unusually large, small negative trials may be missing, and all trials come from three countries.",
@@ -2999,6 +3048,16 @@
    "tool": "OpenAlex",
    "query": "resolve_references on the DOIs cited",
    "results": "108 of 108 matched exactly, 0 retracted"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "(oral zinc OR zinc sulfate OR zinc supplementation) AND (alopecia OR hair loss OR telogen effluvium) AND (placebo OR double blind OR randomized)",
+   "results": "21 hits; found Sharquie 2014 and Siavash 2017"
+  },
+  {
+   "tool": "Retraction Watch and Scite",
+   "query": "every source on the page, plus zinc trials inside the reviews",
+   "results": "none of our sources retracted; expressions of concern on Jamilian 2016 and Momen-Heravi 2017"
   }
  ]
 }
