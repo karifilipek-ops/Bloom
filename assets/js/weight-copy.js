@@ -96,7 +96,7 @@ window.BM_WEIGHT_COPY = {
   noGoal: "No goal set. The tracker works fine without one.",
   modes: { lose: "Lose", gain: "Gain", maintain: "Maintain" },
   modeLabel: "I want to",
-  modeLocked: function (label) { return "Set by your calorie goal (" + label + "). Change it in the TDEE calculator."; },
+  modeLocked: function (label) { return "Set by your calorie goal (" + label + "). Change it in the Calorie Calculator."; },
   calorieGoalNames: { cut: "lose weight", bulk: "bulk", recomp: "recomp" },
   target: "Target weight",
   step: "Milestone every",

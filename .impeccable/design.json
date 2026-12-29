@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-29T16:35:48+00:00",
+  "generatedAt": "2026-12-29T17:21:52+00:00",
   "title": "Design System: Bodymath.io",
   "extensions": {
     "colorMeta": {
@@ -1295,7 +1295,7 @@
       "kind": "card",
       "refersTo": "home-tile",
       "description": "Level-select tile: pixel arrow, icon slot, name at the bottom; turns lavender when tapped.",
-      "html": "<div class=\"ds-tiles\"><a class=\"ds-tile ds-hot\" href=\"#\"><svg class=\"ds-tile-ar\" width=\"10\" height=\"10\" viewBox=\"0 0 5 5\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z\"/></svg>TDEE / Calorie<br>Calculator</a><a class=\"ds-tile\" href=\"#\"><svg class=\"ds-tile-ar\" width=\"10\" height=\"10\" viewBox=\"0 0 5 5\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z\"/></svg>Protein<br>Calculator</a></div>",
+      "html": "<div class=\"ds-tiles\"><a class=\"ds-tile ds-hot\" href=\"#\"><svg class=\"ds-tile-ar\" width=\"10\" height=\"10\" viewBox=\"0 0 5 5\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z\"/></svg>Calorie<br>Calculator</a><a class=\"ds-tile\" href=\"#\"><svg class=\"ds-tile-ar\" width=\"10\" height=\"10\" viewBox=\"0 0 5 5\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z\"/></svg>Protein<br>Calculator</a></div>",
       "css": ".ds-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 360px; } .ds-tile { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 104px; box-sizing: border-box; padding: 48px 11px 12px; border-radius: 12px; background: #fff; border: 1px solid #d5d8ee; box-shadow: 0 4px 0 #c8cce8; color: #1d1b2e; text-decoration: none; font-family: \"VT323\", \"Courier New\", monospace; font-size: 20px; line-height: 1.02; transition: transform .08s ease, box-shadow .08s ease, border-color .15s; } .ds-tile-ar { position: absolute; top: 12px; left: 12px; color: #9a9eba; } .ds-tile:hover { border-color: #aeb3dc; } .ds-tile:focus-visible { outline: 2px solid #bcb2f6; outline-offset: 2px; } .ds-tile:active { transform: translateY(3px); box-shadow: 0 1px 0 #c8cce8; } .ds-tile.ds-hot { background: #bcb2f6; border-color: #aa9ff0; box-shadow: 0 4px 0 #8c80dc; } .ds-tile.ds-hot .ds-tile-ar { color: #1d1b2e; }"
     },
     {
