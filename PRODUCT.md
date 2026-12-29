@@ -36,23 +36,25 @@ Four things together that a generic calculator site (calculator.net, Legion and 
 
 - Visitors usually arrive one-handed on a phone, from a reel, a link-in-bio or a search result. They want an answer within seconds.
 - Every calculator page goes: inputs → result (answer first) → what the result means → "Next up" card to a related calculator → FAQ. The FAQ answers also feed search structured data, so the visible FAQ is what Google reads.
-- After launch, signed-in users can save results to their profile, see their character and track weight trends over time. Members who have Habits can also track their daily habits.
+- Signed-in users can save results to their profile, see their character and track weight trends over time. Members who have Habits can also track their daily habits.
 - Tony's reels are where people learn the ideas; the site is where they apply them to their own numbers.
 
 ## Capabilities and Constraints
 
 **Live calculators (8):** Calorie (TDEE), Protein, Fiber, VO2 Max, One-Rep Max (with your strength level), Muscle Gain Potential, How Long to Diet, Where Do You Rank?. Their URLs match the old Wix site and must keep working. The Creatine calculator was retired on 2026-12-21: its URL redirects to the home page and the page is kept in `archive/creatine-calculator/`. The Strength Standards calculator joined the One-Rep Max page on 2026-12-23: its URL redirects there and the old page is kept in `archive/strength-standards-calculator/`.
 
-**Built but held behind the launch switch** (`ACCOUNTS_LIVE` in `assets/js/layout.js`):
-- Continue with Google accounts and saved results
+**Optional account** (`ACCOUNTS_LIVE` in `assets/js/layout.js`). No calculator needs one:
+- Sign in with Google or an email code, and saved results
 - The profile, with a chosen character in the observatory room
-- The Trending Weight Tracker
+- The Trending Weight Tracker, which also works without an account (weigh-ins then stay on the device)
+
+**Built but held behind their own switch** (`PHOTOS_LIVE`): progress photos and body measurements.
 
 **Built, rolled out by its mode: Habits** (`/habits/`; the app is named "Bodymath Habits", the member tab "Habits"). A habit tracker for signed-in members:
 - Daily habits on chosen weekdays, either done/not done or an amount toward a daily target, and weekly goals (sessions per week, with "Pause this week"). A day can be skipped.
 - XP and levels for habits done on their day, badges and lifetime stats on Progress, archiving a habit, and a CSV download of your habit data.
 - "Today" is the account's own day, from its time zone. It can be added to the Home Screen.
-- Who may use it is set in the database (`habit_config.mode`: off, testers, members or everyone). Production is installed with mode off, and until the launch deploy www.bodymath.io sends `/habits/` to the home page. The steps are the "Habits rollout" section of `docs/launch-runbook.md`. It stays noindex.
+- Who may use it is set in the database (`habit_config.mode`: off, testers, members or everyone). Production is installed with mode off, and until the Habits launch deploy www.bodymath.io sends `/habits/` to the home page. The steps are the "Habits rollout" section of `docs/launch-runbook.md`. It stays noindex.
 - Push reminders are built but off (Track A). How to turn them on is in the README.
 
 **Private preview:** Supplement Check (`/supplement-check/`). It shows what independent testing evidence exists for a supplement. It is unlinked and noindex until launch (`supplement-check/docs/launch.md`). Its wording is deliberately hedged: being tested doesn't mean safe, and having no listing doesn't mean untested. It says it isn't affiliated with any certifier. Keep that hedging.

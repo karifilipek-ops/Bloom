@@ -74,7 +74,7 @@
     "F1.2": [
       {
         "suite": "photos-access",
-        "name": "uninvited: the styled 'Members beta' card shows"
+        "name": "uninvited: the styled 'Not open yet' card shows"
       },
       {
         "suite": "photos-access",
@@ -184,7 +184,7 @@
       },
       {
         "suite": "photos-access",
-        "name": "uninvited: the card says progress photos are invite-only"
+        "name": "uninvited: the card says progress photos aren't open to this account"
       }
     ],
     "F1.6": [
@@ -5638,7 +5638,7 @@
       },
       {
         "suite": "photos-access",
-        "name": "uninvited: the card says progress photos are invite-only"
+        "name": "uninvited: the card says progress photos aren't open to this account"
       },
       {
         "suite": "photos-access",

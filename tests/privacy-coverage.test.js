@@ -14,9 +14,8 @@ function ok(cond, msg) { if (cond) { pass++; console.log("  ok  ", msg); } else 
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 const list = (xs) => (xs.length ? ": " + xs.join(", ") : "");
 
-// The privacy page under test. The rewrite is a draft until Tony signs it off; sign-off copies it to
-// privacy/index.html, and this constant then becomes "privacy/index.html" (the only line to change).
-const PRIVACY_PAGE = "docs/drafts/privacy.html";
+// The privacy page under test: the published page (the launch change copied it from docs/drafts/privacy.html).
+const PRIVACY_PAGE = "privacy/index.html";
 const HEALTH_PAGE = "consumer-health-data/index.html";
 const LEGAL_PAGES = [PRIVACY_PAGE, "terms/index.html", HEALTH_PAGE];
 

@@ -790,7 +790,7 @@
     var btn = function (label, act) { return '<button type="button" class="mb-btn bm-savebtn" data-act="' + act + '">' + BOOKMARK + "<span>" + label + "</span></button>"; };
     var html;
     if (user && memberState === "not") {               // signed in, not in the invite-only beta: the result stays, nothing is saved
-      card.innerHTML = '<p class="bm-save-free">Saving is part of the members beta, which is invite-only for now. This calculator stays free.</p>';
+      card.innerHTML = '<p class="bm-save-free">Saving isn&rsquo;t open to this account yet. This calculator stays free.</p>';
       return;
     }
     if (user && memberState === "unknown") {           // the membership check failed: nothing is saved until it answers

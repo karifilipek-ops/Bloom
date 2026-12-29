@@ -32,7 +32,6 @@ const sb = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/js/legal.js"), "utf8"), sb);
 const L = sb.window.BMLegal;
 const WANT = [["Privacy", L.PRIVACY_URL], ["Health data", L.HEALTH_DATA_URL], ["Terms", L.TERMS_URL]];
-const PRIVACY_DRAFT = "docs/drafts/privacy.html";   // published at /privacy/ at sign-off
 
 const CALCS = ["/calorie-calculator-tdee/", "/protein-calculator-1/", "/vo2-max-calculator/", "/1-rep-max-calculator/",
   "/muscle-gain-potential-calculator/", "/how-long-should-i-diet-calculator/", "/where-do-you-rank/"];
@@ -237,16 +236,15 @@ async function tabReaches(page) {
   }
 
   console.log("3. axe-core (WCAG 2.2 AA) on the legal pages, main content");
-  for (const [label, p, draft] of [["/terms/", "/terms/"], ["/consumer-health-data/", "/consumer-health-data/"], ["privacy rewrite (" + PRIVACY_DRAFT + " at /privacy/)", "/privacy/", true]]) {
+  for (const [label, p] of [["/terms/", "/terms/"], ["/consumer-health-data/", "/consumer-health-data/"], ["/privacy/", "/privacy/"]]) {
     for (const [w, h] of [[390, 844], [1280, 900]]) {
       const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, reducedMotion: "reduce" });
       await ctx.route("**/ingest/**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: "{}" }));
       await ctx.route("**/api/habits/env", (r) => r.fulfill({ contentType: "application/javascript", body: "window.BM_HABITS_ENV=null;" }));
-      if (draft) await ctx.route(BASE + "/privacy/", (r) => r.fulfill({ contentType: "text/html; charset=utf-8", body: fs.readFileSync(path.join(ROOT, PRIVACY_DRAFT)) }));
       const page = await ctx.newPage();
       await page.goto(BASE + p, { waitUntil: "load" });
       await settle(page);
-      if (draft) ok(await page.locator("p.draft-note").count() === 1 && /Version/.test(await page.locator("p.updated").innerText()), "the privacy route serves the rewrite");
+      ok(!(await page.locator("p.draft-note").count()) && !(await page.locator('meta[name="robots"][content*="noindex"]').count()) && /Version/.test(await page.locator("p.updated").innerText()), label + " is published: its version, no draft note, not noindex");
       await page.addScriptTag({ content: AXE });
       const res = await page.evaluate(() => window.axe.run({ include: [["main"]] }, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] } })
         .then((r) => ({ v: r.violations.map((v) => v.id + " (" + v.nodes.length + "): " + v.nodes.slice(0, 2).map((n) => n.target.join(" ")).join(" | ")), passes: r.passes.length })));

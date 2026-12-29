@@ -33,12 +33,12 @@ const CALCS = [["/calorie-calculator-tdee/", { weight: "180" }], ["/protein-calc
     await m.ctx.route("**/auth/v1/authorize**", (r) => { const u = new URL(r.request().url()); r.fulfill({ status: 302, headers: { location: u.searchParams.get("redirect_to") + "?code=simulated" } }); });
     await p.goto(m.BASE + "/calorie-calculator-tdee/"); await sleep(1200); await p.fill("#weight", "190"); await p.click("#form button[type=submit]"); await sleep(1200);
     await p.click(".bm-save [data-act=save]"); await sleep(900); await p.click("dialog.mb-sheet[open] .bm-google"); await sleep(3500);
-    ok(/invite-only/i.test(await p.textContent(".bm-save")) && !(await p.locator(".bm-save button").count()), "a save started signed out, then signed in uninvited: the card says it's invite-only, no button");
+    ok(/open to this account/i.test(await p.textContent(".bm-save")) && !(await p.locator(".bm-save button").count()), "a save started signed out, then signed in uninvited: the card says it isn't open to this account, no button");
     ok(!m.db.saved_results.length && !m.log.some((x) => x.m === "POST" && /saved_results/.test(x.path)), "nothing was sent to the account");
     ok(/[\d,]+/.test(await p.textContent("#g-cal")), "the calculator itself still works");
     for (const u of ["/profile/", "/trending-weight-tracker/", "/profile/?view=results"]) {
       await p.goto(m.BASE + u); await sleep(1800);
-      const tx = await p.textContent("main"); ok(/invite-only/i.test(tx) && !(await p.locator(".mb-tabs").count()), u + ": invite-only screen, no member tabs" + (/invite-only/i.test(tx) ? "" : " [" + tx.replace(/\s+/g, " ").slice(0, 120) + "]"));
+      const tx = await p.textContent("main"); ok(/open to this account/i.test(tx) && !(await p.locator(".mb-tabs").count()), u + ": not-open screen, no member tabs" + (/open to this account/i.test(tx) ? "" : " [" + tx.replace(/\s+/g, " ").slice(0, 120) + "]"));
     }
     { const foot = () => p.evaluate(() => { const f = document.querySelector(".site-footer"), v = (s) => { const e = f && f.querySelector(s); return !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== "hidden"; }; return { name: v(".by-name"), handle: v(".by-ig") }; });
       const onInvite = await foot();
@@ -46,7 +46,7 @@ const CALCS = [["/calorie-calculator-tdee/", { weight: "180" }], ["/protein-calc
       const onCalc = await foot();
       ok(onInvite.name && !onInvite.handle && onCalc.handle, "A6: the uninvited screen's footer keeps 'Built by Tony' without the handle; a calculator's footer still has it " + JSON.stringify({ onInvite, onCalc })); }
     await p.goto(m.BASE + "/profile/"); await sleep(1800);
-    ok((await p.textContent(".mb-invite .mb-note")).replace(/\s+/g, " ").trim() === "Your profile, weight tracker, measurements and progress photos are invite-only while we test them. Your account isn\u2019t on the list yet.",
+    ok((await p.textContent(".mb-invite .mb-note")).replace(/\s+/g, " ").trim() === "The profile, weight tracker, measurements and progress photos aren\u2019t open to this account yet.",
       "/profile/: the invite copy names the profile, weight tracker, measurements and progress photos");
     await p.goto(m.BASE + "/"); await sleep(1800);
     ok(!(await p.locator(".mb-mytools, .mb-tabs").count()), "home: no My tools, no tabs");
@@ -111,7 +111,7 @@ const CALCS = [["/calorie-calculator-tdee/", { weight: "180" }], ["/protein-calc
     await p.click("dialog.mb-sheet[open] button[type=submit]"); await sleep(1500);
     ok(m.db.weight_log.length === before && /hasn.t been saved|wasn.t|Try again/i.test(await p.textContent("dialog.mb-sheet[open]")), "revoked mid-session: the weigh-in isn't saved and never looks saved");
     await p.reload(); await sleep(2200);
-    ok(/invite-only/i.test(await p.textContent("main")) && !(await p.locator(".mb-tabs").count()), "after reload: invite-only, no tabs, nothing of theirs shown");
+    ok(/open to this account/i.test(await p.textContent("main")) && !(await p.locator(".mb-tabs").count()), "after reload: not open, no tabs, nothing of theirs shown");
     m.setMember("11111111-2222-3333-4444-555555555555", true);
     await p.reload(); await sleep(2200);
     await p.click("#mb-wcard [data-act=log]"); await sleep(900); await p.fill("dialog.mb-sheet[open] input[name=w]", "205.2");

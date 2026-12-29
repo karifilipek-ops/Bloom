@@ -13,8 +13,8 @@ const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 const list = (xs) => (xs.length ? ": " + xs.join("; ") : "");
 function tracked(...specs) { return execFileSync("git", ["ls-files", "-z", "--", ...specs], { cwd: ROOT, encoding: "utf8" }).split("\0").filter(Boolean); }
 
-// Same page constant as tests/privacy-coverage.test.js: the draft until sign-off copies it to privacy/index.html.
-const PRIVACY_PAGE = "docs/drafts/privacy.html";
+// Same page constant as tests/privacy-coverage.test.js: the published page.
+const PRIVACY_PAGE = "privacy/index.html";
 const TERMS_PAGE = "terms/index.html";
 
 const ENT = { amp: "&", nbsp: " ", rsquo: "'", lsquo: "'", rdquo: '"', ldquo: '"', middot: "\u00b7", ndash: "-", mdash: "-", gt: ">", lt: "<", quot: '"' };

@@ -321,91 +321,25 @@
       "permanent": true
     },
     {
-      "source": "/trending-weight-tracker",
+      "source": "/coming-soon/trending-weight-tracker",
       "has": [
         {
           "type": "host",
           "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
         }
       ],
-      "destination": "/",
+      "destination": "/trending-weight-tracker/",
       "permanent": false
     },
     {
-      "source": "/trending-weight-tracker/",
+      "source": "/coming-soon/trending-weight-tracker/",
       "has": [
         {
           "type": "host",
           "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
         }
       ],
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/trending-weight-tracker/:path+",
-      "has": [
-        {
-          "type": "host",
-          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
-        }
-      ],
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/trending-weight-tracker/:path+/",
-      "has": [
-        {
-          "type": "host",
-          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
-        }
-      ],
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/profile",
-      "has": [
-        {
-          "type": "host",
-          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
-        }
-      ],
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/profile/",
-      "has": [
-        {
-          "type": "host",
-          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
-        }
-      ],
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/profile/:path+",
-      "has": [
-        {
-          "type": "host",
-          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
-        }
-      ],
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/profile/:path+/",
-      "has": [
-        {
-          "type": "host",
-          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
-        }
-      ],
-      "destination": "/",
+      "destination": "/trending-weight-tracker/",
       "permanent": false
     },
     {

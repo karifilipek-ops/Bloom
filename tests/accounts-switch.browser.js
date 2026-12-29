@@ -21,7 +21,9 @@ const SESSION = { access_token: b64({ alg: "HS256", typ: "JWT" }) + "." + b64({ 
   refresh_token: "r1", token_type: "bearer", expires_in: 3600, expires_at: now + 3600,
   user: { id: UID, aud: "authenticated", role: "authenticated", email: "member@example.com", app_metadata: {}, user_metadata: {}, created_at: new Date().toISOString() } };
 
-async function setup(b) {
+// The public hosts get layout.js with the switch forced on or off (`live`), so both the launched site and the rollback
+// are covered whatever the repo ships; live undefined serves layout.js as shipped.
+async function setup(b, live) {
   const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } });
   const sb = [], errors = [];
   // Left in the browser by an older version of the site: an old setting, and a production sign-in. A page that
@@ -39,7 +41,9 @@ async function setup(b) {
     await ctx.route(h + "/**", async (route) => {
       const url = new URL(route.request().url());
       if (url.pathname.startsWith("/ingest/")) return route.fulfill({ status: 204, body: "" });
-      route.fulfill({ response: await route.fetch({ url: BASE + url.pathname + url.search }) });
+      const res = await route.fetch({ url: BASE + url.pathname + url.search });
+      if (live !== undefined && url.pathname === "/assets/js/layout.js" && h !== HOSTS.preview) return route.fulfill({ response: res, body: (await res.text()).replace(/var ACCOUNTS_LIVE = (true|false);/, "var ACCOUNTS_LIVE = " + live + ";") });
+      route.fulfill({ response: res });
     });
   }
   const page = await ctx.newPage();
@@ -65,7 +69,7 @@ async function state(page) {
 
 async function offCase(b, label, start, second) {
   console.log(label);
-  const { ctx, page, sb, errors, authJs } = await setup(b);
+  const { ctx, page, sb, errors, authJs } = await setup(b, false);
   await page.goto(start, { waitUntil: "load" });
   let s = await state(page);
   ok(s.on === false, "BM_ACCOUNTS_ON is false");
@@ -90,10 +94,24 @@ async function offCase(b, label, start, second) {
 (async () => {
   const b = await chromium.launch();
   try {
-    await offCase(b, "the live site, with the old test switch in the address and an old setting left in the browser", HOSTS.www + "/?accounts=1", HOSTS.www + "/protein-calculator-1/?accounts=1");
-    await offCase(b, "the production alias, with the old test switch in the address", HOSTS.alias + "/?accounts=1", HOSTS.alias + "/profile/");
-    await offCase(b, "the live site without www", HOSTS.apex + "/", HOSTS.apex + "/calorie-calculator-tdee/");
+    await offCase(b, "switch off (the rollback): the live site, with the old test switch in the address and an old setting left in the browser", HOSTS.www + "/?accounts=1", HOSTS.www + "/protein-calculator-1/?accounts=1");
+    await offCase(b, "switch off: the production alias, with the old test switch in the address", HOSTS.alias + "/?accounts=1", HOSTS.alias + "/profile/");
+    await offCase(b, "switch off: the live site without www", HOSTS.apex + "/", HOSTS.apex + "/calorie-calculator-tdee/");
     await offCase(b, "a preview link", HOSTS.preview + "/?accounts=1", HOSTS.preview + "/protein-calculator-1/");
+
+    const shipped = /var ACCOUNTS_LIVE = true;/.test(require("fs").readFileSync(require("path").join(__dirname, "../assets/js/layout.js"), "utf8"));
+    console.log("the live site exactly as the repo ships it (switch " + (shipped ? "on" : "off") + ")");
+    {
+      const { ctx, page, authJs } = await setup(b);
+      await page.goto(HOSTS.www + "/", { waitUntil: "load" });
+      const s = await state(page);
+      const see = (q) => page.locator(q).isVisible().catch(() => false);
+      const tile = await see('a.tile[href="/trending-weight-tracker/"]'), soon = await see('a.soon[data-preview-tile="trending-weight-tracker"]');
+      ok(s.on === shipped && s.enabled === shipped && authJs.length === 1 && authJs[0].endsWith(shipped ? "/auth.js" : "/auth-off.js"), "accounts are " + (shipped ? "on" : "off") + " (" + authJs.join(", ") + ")");
+      ok(tile === shipped && soon === !shipped, "home shows " + (shipped ? "the real Trending Weight Tracker, not its teaser" : "the tracker's teaser, not the tool"));
+      ok(await see('a.soon[data-preview-tile="habit-tracker"]') && await see('a.soon[href="/supplement-research-index/"]'), "the Habit Tracker and Supplement Research Index are still Coming soon");
+      await ctx.close();
+    }
 
     // On the members branch the local copy is a test host: it uses the staging database that /api/habits/env names,
     // and with no staging settings accounts are off (it never falls back to production).

@@ -23,7 +23,7 @@ function needsConsent(t, method, list, rows, uid) {
 }
 // live: true (H7) puts the page on the live site: www.bodymath.io served from BASE, /api/habits/env answering like
 // HABITS_MODE=live ({enabled, live}; env: null answers 404 like HABITS_MODE=off), the production project's URL answered
-// by the stand-in, and layout.js with ACCOUNTS_LIVE flipped on (accountsLive: false keeps it off).
+// by the stand-in, and layout.js with ACCOUNTS_LIVE on (accountsLive: false turns it off).
 const LIVE_BASE = "https://www.bodymath.io", PROD_SB = "https://ibuoklisbfeomrtjedui.supabase.co", PROD_KEY = "sb-ibuoklisbfeomrtjedui-auth-token";
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
 const wait = (ms) => new Promise((res) => setTimeout(res, ms));
@@ -526,7 +526,7 @@ async function member(browser, o = {}) {
       if (u.pathname === "/api/habits/env") return route.fallback();
       const res = await route.fetch({ url: BASE + u.pathname + u.search });
       let body = await res.body();
-      if (u.pathname === "/assets/js/layout.js" && o.accountsLive !== false) body = Buffer.from(body.toString("utf8").replace("var ACCOUNTS_LIVE = false;", "var ACCOUNTS_LIVE = true;"));
+      if (u.pathname === "/assets/js/layout.js" ) body = Buffer.from(body.toString("utf8").replace(/var ACCOUNTS_LIVE = (true|false);/, "var ACCOUNTS_LIVE = " + (o.accountsLive !== false) + ";"));
       if (u.pathname === "/assets/js/layout.js" && o.xpOn) body = Buffer.from(body.toString("utf8").replace("var XP_LIVE = false;", "var XP_LIVE = true;"));   // the launch deploy's XP switch
       return route.fulfill({ response: res, body });
     });

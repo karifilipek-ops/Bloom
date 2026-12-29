@@ -44,7 +44,7 @@ function fresh(seed, o) {
   return standIn(Object.assign({ uid: "9a9a9a9a-0000-4000-8000-000000000001", email: "new-person@example.com", seed: seed || (() => ({ profiles: [], saved_results: [], weight_log: [] })) }, o || {}));
 }
 
-// o (P10, optional): sb (stand-in options), signedIn (false: start signed out), accountsLive (false: layout.js as shipped)
+// o (P10, optional): sb (stand-in options), signedIn (false: start signed out), accountsLive (false: layout.js with the switch off, the rollback)
 async function setup(b, seed, o) {
   o = o || {};
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, acceptDownloads: true });
@@ -61,8 +61,8 @@ async function setup(b, seed, o) {
     if (url.pathname.startsWith("/ingest/")) return route.fulfill({ status: 204, body: "" });
     const res = await route.fetch({ url: BASE + url.pathname + url.search });
     if (url.pathname === "/assets/js/layout.js") {
-      const src = await res.text(), on = o.accountsLive === false ? src : src.replace(/var ACCOUNTS_LIVE = false;/, "var ACCOUNTS_LIVE = true;");
-      if (on !== src) switched++;
+      const src = await res.text(), want = o.accountsLive === false ? "false" : "true", on = src.replace(/var ACCOUNTS_LIVE = (true|false);/, "var ACCOUNTS_LIVE = " + want + ";");
+      if (/var ACCOUNTS_LIVE = true;/.test(on)) switched++;
       return route.fulfill({ response: res, body: on });
     }
     route.fulfill({ response: res });
@@ -81,9 +81,9 @@ const visible = (p) => p.evaluate(() => document.body ? document.body.innerText 
 // ===== X5b walk: constants and helpers =====
 // ---- one-line switches, flipped by the PR that ships each change ----
 // X5 Phase 7 (the launch PR): the members-beta / invite-only / test copy is gone from the client.
-const LAUNCH_COPY_FLIPPED = false;
+const LAUNCH_COPY_FLIPPED = true;
 // X5 Phase 7 (the launch PR): the tracker landing is indexable and listed in sitemap.xml.
-const LAUNCH_INDEX_FLIPPED = false;
+const LAUNCH_INDEX_FLIPPED = true;
 // P1: the sign-in component (email code, Terms + Privacy links, the age line from BMLegal.MIN_AGE).
 const P1_SIGNIN_SHIPPED = true;
 // X6: the health-consent sheet (BMAuth.healthConsent). Read from auth.js's public API so the walk follows the branch:
@@ -383,7 +383,7 @@ const PREFLIP_COPY = [
   } catch (e) { ok(false, "error: " + (e && e.message || e)); }
   await q.ctx.close();
 
-  // P10 with the switch OFF (as shipped): ?accounts=1 on www turns nothing on and clears an old bm.accounts override
+  // P10 with the switch OFF (the rollback): ?accounts=1 on www turns nothing on and clears an old bm.accounts override
   console.log("P10. Switch off on www: ?accounts=1 has no effect and removes bm.accounts");
   const z = await setup(b, null, { accountsLive: false });
   try {

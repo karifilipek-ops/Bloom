@@ -53,7 +53,7 @@
   // ---------- the original Current goals and Your stats (as before the members redesign) ----------
   // Stats are "entered" (a number the person typed: weight, body fat) or "estimated" (calculated: TDEE, 1RM, strength,
   // VO2 max). Tapping one shows its history. Weigh-ins come from BMWeightStore, the same store as the Weight tab.
-  var SRC = { tdee: "Calorie Calculator", protein: "Protein calculator", vo2_max: "VO2 max calculator", one_rep_max: "1RM calculator",
+  var SRC = { tdee: "Calorie calculator", protein: "Protein calculator", vo2_max: "VO2 max calculator", one_rep_max: "1RM calculator",
     strength_standards: "Strength standards", muscle_gain: "Muscle gain calculator", creatine: "Creatine calculator", diet_length: "Diet length calculator" };
   var LIFT = { squat: "squat", bench: "bench", deadlift: "deadlift" };
   function decimals(v) { return Math.abs(v - Math.round(v)) < 1e-9 ? 0 : 1; }

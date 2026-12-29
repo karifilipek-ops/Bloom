@@ -802,7 +802,7 @@ async function layout(p, scope) {
     await p.fill("input[name=up-date]", iso(9)); await p.dispatchEvent("input[name=up-date]", "change"); await sleep(100);
     await p.click('[data-act="up-save"]'); await until(async () => !!(await p.$(".mb-invite")));
     const inv = await text(p, "#photos");
-    ok(await p.isVisible(".mb-card") && /Members beta/.test(inv) && !(await p.$("dialog.pp-sheet[open]")) && !/Check your connection/.test(inv + (await text(p, "body"))),
+    ok(await p.isVisible(".mb-card") && /Not open yet/.test(inv) && !(await p.$("dialog.pp-sheet[open]")) && !/Check your connection/.test(inv + (await text(p, "body"))),
       "a 403 on the save call when member_me says not a member: the invite screen, the sheet closed, never 'Check your connection'");
     ok(!/Add photos/.test(inv), "the invite screen offers no upload");
     ok(!errors.length, "no page errors" + (errors.length ? ": " + errors.join("; ") : ""));

@@ -171,8 +171,8 @@
   // not on the "couldn't check" variant, where we don't know yet.
   function inviteOnly(root, error, A) {
     unshell();
-    root.innerHTML = '<div class="mb-page mb-invite"><section class="mb-card mb-main mb-center"><h1 class="mb-title" style="text-align:center;margin-top:4px">Members beta</h1>' +
-      '<p class="mb-note">' + (error ? "We couldn&rsquo;t check your account just now. Check your connection and try again." : "Your profile, weight tracker, measurements and progress photos are invite-only while we test them. Your account isn&rsquo;t on the list yet.") + "</p>" +
+    root.innerHTML = '<div class="mb-page mb-invite"><section class="mb-card mb-main mb-center"><h1 class="mb-title" style="text-align:center;margin-top:4px">Not open yet</h1>' +
+      '<p class="mb-note">' + (error ? "We couldn&rsquo;t check your account just now. Check your connection and try again." : "The profile, weight tracker, measurements and progress photos aren&rsquo;t open to this account yet.") + "</p>" +
       (error ? '<button type="button" class="mb-btn" data-act="mb-reload">Try again</button>' : "") +
       '<a class="mb-btn' + (error ? " mb-ghost" : "") + '" href="/">Use the calculators</a>' +
       (error ? "" : '<p class="mb-center"><button type="button" class="mb-link mb-danger mb-invdel" data-act="acct-delete">' + INVITE_DELETE + "</button></p>") +

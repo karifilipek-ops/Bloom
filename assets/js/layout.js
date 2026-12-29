@@ -4,7 +4,7 @@
   // false: accounts, profile and the Trending Weight Tracker are off everywhere except local development (localhost).
   //        No URL override. Member features are tested on the members branch staging host.
   // true:  on for everyone on the live site.
-  var ACCOUNTS_LIVE = false;
+  var ACCOUNTS_LIVE = true;
   // ===================== LAUNCH SWITCH (progress photos and body measurements) ==================================
   // false: photos and measurements stay on the test site only (auth.js A.photos). No URL parameter or localStorage
   //        key turns them on. vercel.json redirects /progress-photos and /body-measurements on the public hosts

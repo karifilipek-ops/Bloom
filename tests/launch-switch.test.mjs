@@ -116,6 +116,11 @@ console.log("2. ACCOUNTS_LIVE vs /profile and /trending-weight-tracker");
   const on = layoutSwitch("ACCOUNTS_LIVE");
   ok(on !== null, "layout.js declares ACCOUNTS_LIVE as true or false" + (on === null ? " (not found)" : ` (${on})`));
   if (on !== null) checkSwitch("ACCOUNTS_LIVE", on, [["/profile", "character"], ["/trending-weight-tracker", "x"]]);
+  // The tracker's Coming soon page: once the tool is live, an old link to it opens the tool instead.
+  for (const host of LIVE) for (const p of ["/coming-soon/trending-weight-tracker", "/coming-soon/trending-weight-tracker/"]) {
+    const r = firstRedirect(host, p);
+    ok(on ? r !== null && r.dest === "/trending-weight-tracker/" && r.status === 307 : r === null, `${host}${p} ${on ? "-> 307 the live tracker" : "is served while the tracker is off"}`);
+  }
 }
 
 console.log("3. PHOTOS_LIVE vs /progress-photos and /body-measurements");

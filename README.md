@@ -37,9 +37,9 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000.
 
-Under this server most pages log one expected 404 for `/api/habits/env`, in the browser console and the server log. Off the public hosts, `assets/js/layout.js` (and `/habits/` itself) asks the host for its staging database settings before sign-in starts. A plain static server has none, so accounts turn off ("accounts are off on this host") and the calculators work without Save, as on the live site. The request isn't skipped on localhost on purpose: the browser suites answer it with Playwright routes (`tests/members-harness.js` and others) and `node tools/habits-dev-server.mjs` serves it, and a page that never asked would never get their answer.
+Under this server most pages log one expected 404 for `/api/habits/env`, in the browser console and the server log. Off the public hosts, `assets/js/layout.js` (and `/habits/` itself) asks the host for its staging database settings before sign-in starts. A plain static server has none, so accounts turn off ("accounts are off on this host") and the calculators work without Save. The request isn't skipped on localhost on purpose: the browser suites answer it with Playwright routes (`tests/members-harness.js` and others) and `node tools/habits-dev-server.mjs` serves it, and a page that never asked would never get their answer.
 
-Accounts are off on the live site, the production alias and main preview links. Member features are tested on the members branch staging host.
+Accounts, the profile and the Trending Weight Tracker are on for the live site (`ACCOUNTS_LIVE` in `assets/js/layout.js`); progress photos, body measurements and Habits are not. Main preview links have no accounts. Member features are tested on the members branch staging host.
 
 ## Running the tests
 
@@ -278,7 +278,7 @@ days, XP and levels, badges and lifetime stats on Progress, archiving, and a CSV
 
 - **Built; who gets it is set by the database's mode.** `habit_config.mode` is `off`, `testers`, `members` or
   `everyone`; the member tab and the directory link show only to accounts the mode lets in. Production is installed
-  with mode `off`, and until the launch deploy www.bodymath.io sends `/habits/` to `/` (vercel.json). On the public
+  with mode `off`, and until the Habits launch deploy www.bodymath.io sends `/habits/` to `/` (vercel.json). On the public
   hosts the API follows `HABITS_MODE` (`api/_lib/habits.mjs`): with `HABITS_MODE=off` every `/api/habits/*` request
   answers 404; with it unset (which means `staging`), `/api/habits/env` answers 200 with
   `{enabled: false, reason: "host"}` and `/api/habits/device`, `/api/habits/test` and `/api/habits/dispatch` answer

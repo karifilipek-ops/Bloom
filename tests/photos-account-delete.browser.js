@@ -207,7 +207,7 @@ async function afterTry(p) {
       const ctx = await lb.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
       await F.install(ctx, PROD, db, UID);
       await ctx.route("**/ingest/**", (r) => r.fulfill({ status: 204, body: "" }));
-      await ctx.route("**/assets/js/layout.js", (r) => r.fulfill({ contentType: "application/javascript", body: LAYOUT.replace(/var ACCOUNTS_LIVE = false;/, "var ACCOUNTS_LIVE = true;").replace(/var PHOTOS_LIVE = false;/, "var PHOTOS_LIVE = " + photos + ";") }));
+      await ctx.route("**/assets/js/layout.js", (r) => r.fulfill({ contentType: "application/javascript", body: LAYOUT.replace(/var ACCOUNTS_LIVE = (?:true|false);/, "var ACCOUNTS_LIVE = true;").replace(/var PHOTOS_LIVE = false;/, "var PHOTOS_LIVE = " + photos + ";") }));
       await ctx.addInitScript((s) => { window.__BM_ANALYTICS_TEST = true; if (!sessionStorage.getItem("seeded")) { localStorage.setItem("sb-ibuoklisbfeomrtjedui-auth-token", JSON.stringify(s)); sessionStorage.setItem("seeded", "1"); } }, F.session(UID, "t@example.com"));
       const p = await ctx.newPage(); const errors = []; p.on("pageerror", (e) => errors.push(e.message));
       await p.goto("http://" + HOST + "/profile/?view=settings"); await sleep(3000);

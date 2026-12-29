@@ -35,9 +35,9 @@ async function noNavigation(p, ms, fn) {
   { const reqs = [];
     const { ctx, p, errors } = await H.open(b, Object.assign({}, SEED, { dbOpts: { member: false }, wait: 2500, before: async (c) => c.on("request", (q) => reqs.push(q.url())) }));
     const card = await p.$eval(".mb-invite .mb-card", (e) => getComputedStyle(e).backgroundColor).catch(() => "");
-    ok(!!card && card !== "rgba(0, 0, 0, 0)" && card !== "transparent", "uninvited: the styled 'Members beta' card shows (members.css loaded, background " + card + ")");
+    ok(!!card && card !== "rgba(0, 0, 0, 0)" && card !== "transparent", "uninvited: the styled 'Not open yet' card shows (members.css loaded, background " + card + ")");
     const tx = await text(p, "#photos");
-    ok(/progress photos/i.test(tx) && /invite-only/i.test(tx), "uninvited: the card says progress photos are invite-only");
+    ok(/progress photos/i.test(tx) && /open to this account/i.test(tx), "uninvited: the card says progress photos aren't open to this account");
     ok(!(await p.$('#photos [data-act="add"]')) && !/Add photos/.test(tx), "uninvited: no 'Add photos' control");
     ok(!reqs.some((u) => /\/storage\/v1\//.test(u)), "uninvited: no Storage request");
     ok(!reqs.some((u) => /\/rest\/v1\/progress_photo/.test(u)), "uninvited: the photo tables are never read");
@@ -184,7 +184,7 @@ async function noNavigation(p, ms, fn) {
     // local server through the route (the page still runs on https://trainbloom-calculators.vercel.app)
     if (HSTS.test(host)) await ctx.route("https://" + host + "/**", async (r) => { const u = new URL(r.request().url()); r.fulfill({ response: await r.fetch({ url: BASE + u.pathname + u.search }) }); });
     await ctx.route("**/ingest/**", (r) => r.fulfill({ status: 204, body: "" }));
-    if (o.flags) await ctx.route("**/assets/js/layout.js", (r) => r.fulfill({ contentType: "application/javascript", body: LAYOUT.replace(/var ACCOUNTS_LIVE = false;/, "var ACCOUNTS_LIVE = " + !!o.flags.accounts + ";").replace(/var PHOTOS_LIVE = false;/, "var PHOTOS_LIVE = " + !!o.flags.photos + ";") }));
+    if (o.flags) await ctx.route("**/assets/js/layout.js", (r) => r.fulfill({ contentType: "application/javascript", body: LAYOUT.replace(/var ACCOUNTS_LIVE = (?:true|false);/, "var ACCOUNTS_LIVE = " + !!o.flags.accounts + ";").replace(/var PHOTOS_LIVE = false;/, "var PHOTOS_LIVE = " + !!o.flags.photos + ";") }));
     await ctx.addInitScript((s) => { if (!sessionStorage.getItem("seeded")) { localStorage.setItem("sb-ibuoklisbfeomrtjedui-auth-token", JSON.stringify(s)); sessionStorage.setItem("seeded", "1"); } }, F.session(UID, "t@example.com"));
     const p = await ctx.newPage(); const errors = []; p.on("pageerror", (e) => errors.push(e.message));
     await p.goto(origin(host) + (o.path || "/progress-photos/")); await sleep(3000);
