@@ -20,9 +20,8 @@ body.rank .rk-hero > .sky-pane { mix-blend-mode: lighten; opacity: .6; }
 html body.clean.rank main .rk-hero h1 { margin: 0; color: #fff; font-family: var(--f-type); font-size: 33px; line-height: 28px; letter-spacing: .1px; text-shadow: .075em .06em 0 #655d9f; outline: 0; }
 html body.clean.rank main #rk-lede { margin: 9px 0 0; color: #e6e2f8; font-family: var(--f-type); font-size: 17.5px; line-height: 20px; letter-spacing: -.1px; }
 /* the example's grid is drawn here, so the card is whole before the scripts have run */
-body.rank .rk-demo { height: 164px; margin-top: 15px; background: linear-gradient(#403e59 0 0) 0 32px, linear-gradient(#403e59 0 0) 0 61.8px, linear-gradient(#403e59 0 0) 0 91.7px, linear-gradient(#403e59 0 0) 0 121.5px, linear-gradient(#403e59 0 0) 0 151.4px; background-size: 100% 1px; background-repeat: no-repeat; background-origin: content-box; background-clip: content-box; padding: 0 16.8px; box-sizing: border-box; }
+body.rank .rk-demo { height: 164px; margin-top: 15px; background: linear-gradient(#403e59 0 0) 0 32px, linear-gradient(#403e59 0 0) 0 71.8px, linear-gradient(#403e59 0 0) 0 111.6px, linear-gradient(#403e59 0 0) 0 151.4px; background-size: 100% 1px; background-repeat: no-repeat; background-origin: content-box; background-clip: content-box; padding: 0 16.8px; box-sizing: border-box; }
 body.rank .rk-demo svg { display: block; margin: 0 -16.8px; }
-body.rank .rk-demo .rk-demo-l { font-family: var(--f-type); font-size: 20px; font-weight: 400; letter-spacing: .8px; }      /* YOU and TOP 11%: one style */
 @media (max-width: 359px) { html body.clean.rank main .rk-hero h1 { font-size: 30px; } html body.clean.rank main #rk-lede { font-size: 16.5px; } }
 /* arriving from another page, the card comes in as one piece (day.css moves the usual icon and title one by one) */
 @media (prefers-reduced-motion: no-preference) { html.nav-in body.rank main.wrap > .hero.sm.rk-hero { animation: bm-step-in var(--in-dur) var(--in-ease) .5s backwards; } }
@@ -237,7 +236,7 @@ body.rank .rk-su { color: #d9d5ee; font-family: var(--f-type); font-size: 19px; 
 body.rank .rk-su:not(:empty) { margin-left: 6px; }
 body.rank .rk-chart { position: relative; height: 173px; margin-top: -3px; pointer-events: none; }
 body.rank .rk-chart svg { display: block; overflow: visible; }
-body.rank .rk-chart text { font-family: var(--f-type); }
+body.rank :is(.rk-chart, .rk-demo) text { font-family: var(--f-type); }
 body.rank .rk-tick { font-size: 15.5px; fill: #d9d5ee; }
 body.rank .rk-youl { font-size: 16px; letter-spacing: .02em; fill: var(--rk-you); }
 /* The What If starts on YOU and comes out of it. */
