@@ -41,7 +41,7 @@
   }
 
   var CALCULATORS = [
-    ["/calorie-calculator-tdee/", "Calorie (TDEE) Calculator"],
+    ["/calorie-calculator-tdee/", "Calorie Calculator"],
     ["/protein-calculator-1/", "Protein Calculator"],
     ["/fiber-calculator/", "Fiber Calculator"],
     ["/vo2-max-calculator/", "VO2 Max Calculator"],

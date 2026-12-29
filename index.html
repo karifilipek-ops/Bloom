@@ -50,7 +50,7 @@
       <section class="group" aria-labelledby="g-nutrition">
         <div class="ph"><h2 id="g-nutrition">Nutrition</h2><i aria-hidden="true"></i><span class="sq" aria-hidden="true"></span></div>
         <div class="tiles">
-          <a class="tile hot" href="/calorie-calculator-tdee/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/tdee.svg" alt="">TDEE / Calorie<br>Calculator</a>
+          <a class="tile hot" href="/calorie-calculator-tdee/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/tdee.svg" alt="">Calorie<br>Calculator</a>
           <a class="tile" href="/protein-calculator-1/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/protein.svg" alt="">Protein<br>Calculator</a>
           <a class="tile" href="/fiber-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/fiber.svg" alt="">Fiber<br>Calculator</a>
           <a class="tile" href="/how-long-should-i-diet-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/diet.svg" alt="">How Long Should<br>You Diet?</a>
@@ -81,7 +81,7 @@
   </main>
 
   <script>
-  // The tool you tap lights up in the purple the TDEE tile starts in, as the page heads to it.
+  // The tool you tap lights up in the purple the first tile starts in, as the page heads to it.
   (function () {
     var tools = document.querySelectorAll("main.home > .panel a[href]");
     function pick(el) { tools.forEach(function (o) { o.classList.toggle("hot", o === el); }); }

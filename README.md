@@ -6,7 +6,7 @@
 
 ```
 index.html                              Home (calculator grid)
-calorie-calculator-tdee/index.html      TDEE / calorie calculator
+calorie-calculator-tdee/index.html      Calorie Calculator (TDEE)
 protein-calculator-1/index.html         Protein calculator
 vo2-max-calculator/index.html           VO2 max calculator
 1-rep-max-calculator/index.html         One-rep max, then your strength level (was its own page until Dec 2026)
