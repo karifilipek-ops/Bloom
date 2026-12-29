@@ -73,7 +73,7 @@ let x = 177.8; for (let i = 0; i < 50; i++) { const fi = F.cmToFtIn(x); x = F.ft
 ok(Math.abs(x - 177.8) < 1e-9, "50 cm <-> ft/in round trips stay exact");
 eq(F.cmToFtIn(177.8).ft, 5, "177.8 cm is 5 ft"); ok(Math.abs(F.cmToFtIn(177.8).inches - 10) < 1e-9, "and 10 in");
 
-// ---------- the food list: fiber-calculator/foods.csv, shown as supplied ----------
+// ---------- the food list: fiber-calculator/foods.csv, shown as written ----------
 const foods = L.readFoods(csv);
 const names = list => list.map(f => f.food);
 eq(foods.length, 40, "40 foods");
@@ -81,17 +81,25 @@ eq(new Set(names(foods)).size, 40, "40 different names");
 eq(L.COLUMNS, ["food", "serving_size", "calories", "fiber_g", "fiber_g_per_100_cal"], "the CSV's five columns");
 // The page shows the CSV's own values: every field round-trips from the raw file, nothing recalculated.
 const raw = csv.trim().split(/\r?\n/).slice(1).map(l => l.split(","));
-eq(foods.map(f => [f.food, f.serving_size, f.calories, f.fiber_g, f.fiber_g_per_100_cal]), raw, "every record is the CSV row, unchanged");
+eq(foods.map(f => [f.food, f.serving_size, f.calories, f.fiber_g, f.fiber_g_per_100_cal]), raw.map(r => r.slice(0, 5)), "every record is the CSV row, unchanged");
+// Every row says where it comes from, adds up, and uses the same portion as the foods it sits beside.
+ok(raw.every(r => r.length === 7 && (/^USDA \d+$/.test(r[5]) ? Number(r[6]) > 0 : r[5] === "label" && r[6] === "")), "every row has a USDA record and a weight, or a label");
+eq(raw.filter(r => r[5] === "label").map(r => r[0]).sort(), ["Cauliflower rice", "Mission Carb Balance", "OLIPOP Vintage Cola", "Thomas' Light English muffin"], "the four label rows, which the Sources say");
+ok(raw.every(r => Math.abs(100 * r[3] / r[2] - r[4]) <= 0.25 + 25 / r[2] + 0.05 * r[4]), "fiber per 100 calories fits the serving's own numbers");
+const portion = n => foods.find(f => f.food === n).serving_size;
+ok(["Navy beans", "Green peas", "Split peas", "Lentils", "Black beans", "Pinto beans", "Lima beans", "Chickpeas", "Kidney beans", "Refried beans", "Edamame"].every(n => portion(n).startsWith("1/2 cup")), "beans, peas and lentils: half a cup");
+ok(["Artichoke hearts", "Broccoli", "Turnip greens", "Collard greens", "Carrots", "Cauliflower rice"].every(n => portion(n).startsWith("1 cup")), "other vegetables: a cup");
+ok(["Chia seeds", "Almonds", "Sunflower seeds", "Pistachios"].every(n => portion(n).startsWith("1 oz")), "nuts and seeds: an ounce");
 // Per serving (the default): CSV order holds for ties, ranking runs most first.
 const bySrv = L.rank(foods, "serving");
 eq(names(bySrv), names(foods), "per serving keeps the CSV order (the file is already in that order)");
-eq(bySrv.slice(0, 4).map(f => [f.food, L.show(f.fiber_g)]), [["Mission Carb-Smart Tortilla", "15"], ["Navy beans", "9.5"], ["OLIPOP", "9"], ["Green peas", "9"]], "per serving starts Mission 15, Navy beans 9.5, OLIPOP 9, Green peas 9");
-eq([bySrv[39].food, L.show(bySrv[39].fiber_g)], ["Kiwi", "2.5"], "per serving ends with Kiwi 2.5");
+eq(bySrv.slice(0, 4).map(f => [f.food, L.show(f.fiber_g)]), [["Mission Carb Balance", "15"], ["Chia seeds", "10"], ["Artichoke hearts", "9.5"], ["Navy beans", "9.5"]], "per serving starts Mission 15, Chia 10, Artichoke 9.5, Navy beans 9.5");
+eq([bySrv[39].food, L.show(bySrv[39].fiber_g)], ["Cauliflower rice", "2"], "per serving ends with Cauliflower rice 2");
 ok(bySrv.every((f, i) => i === 0 || Number(bySrv[i - 1].fiber_g) >= Number(f.fiber_g)), "per serving descending");
 // Per 100 cal
 const byCal = L.rank(foods, "cal");
-eq(byCal.slice(0, 3).map(f => [f.food, L.show(f.fiber_g_per_100_cal)]), [["Mission Carb-Smart Tortilla", "21.5"], ["OLIPOP", "18"], ["Turnip greens", "17.5"]], "per 100 cal starts Mission 21.5, OLIPOP 18, Turnip greens 17.5");
-eq([byCal[39].food, L.show(byCal[39].fiber_g_per_100_cal)], ["Pistachios", "1.5"], "per 100 cal ends with Pistachios 1.5");
+eq(byCal.slice(0, 3).map(f => [f.food, L.show(f.fiber_g_per_100_cal)]), [["Mission Carb Balance", "21.5"], ["OLIPOP Vintage Cola", "18"], ["Turnip greens", "17.5"]], "per 100 cal starts Mission 21.5, OLIPOP 18, Turnip greens 17.5");
+eq([byCal[39].food, L.show(byCal[39].fiber_g_per_100_cal)], ["Pistachios", "2"], "per 100 cal ends with Pistachios 2");
 ok(byCal.every((f, i) => i === 0 || Number(byCal[i - 1].fiber_g_per_100_cal) >= Number(f.fiber_g_per_100_cal)), "per 100 cal descending");
 // Ties keep the CSV order in both modes.
 for (const [m, col, list] of [["serving", "fiber_g", bySrv], ["cal", "fiber_g_per_100_cal", byCal]]) {

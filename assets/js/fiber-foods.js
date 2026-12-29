@@ -1,6 +1,7 @@
 // High Fiber Foods (/fiber-calculator/): the ranked list of 40 foods under the calculator.
-// The only data source is /fiber-calculator/foods.csv (preloaded by the page), shipped exactly as supplied:
+// The only data source is /fiber-calculator/foods.csv (preloaded by the page):
 // food, serving_size, calories, fiber_g, fiber_g_per_100_cal. Values are shown as written, never recalculated.
+// Its last two columns, source and grams, say where each row comes from (README, "Updating the food data").
 // "Per serving" (the default) ranks by fiber_g, "Per 100 cal" by fiber_g_per_100_cal, most first; equal values
 // keep the CSV order. Bars are value / the largest value. Tapping a row shows its serving details.
 // Switching metric plays the approved "01 Glide" motion (Bodymath-Glide v1.0): the selected background slides,
@@ -119,7 +120,7 @@
         var info = el("div", "fbl-details");
         info.id = id;
         info.hidden = true;
-        info.appendChild(document.createTextNode(f.serving_size + " \u00B7 " + f.calories + " cal"));
+        info.appendChild(document.createTextNode(servingText(f.serving_size) + " \u00B7 " + f.calories + " cal"));
         info.appendChild(document.createElement("br"));
         info.appendChild(document.createTextNode(show(f.fiber_g) + " g per serving \u00B7 " + show(f.fiber_g_per_100_cal) + " g per 100 cal"));
 

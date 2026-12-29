@@ -10,7 +10,7 @@
   var C = { card: "#1d1b2e", guide: "#403e59", curve: "#83e5f6", rest: "#bcb2f6", you: "#83e5f6", demo: "#ff9385", what: "#ffffff", tick: "#d9d5ee" };
   // How strong each side is: its line, its fill at the top and at the base, its dots.
   var LEFT = { line: 1, top: 0.6, base: 0.07, dots: 0.27 }, RIGHT = { line: 0.62, top: 0.1, base: 0.03, dots: 0.13 };
-  var TOP = 37.7, FLOOR = 109.7, EDGE = 19;                   // px, from the approved Category Tabs design at 390 wide
+  var TOP = 37.7, FLOOR = 149.7, EDGE = 19;                   // px, from the approved Category Tabs design at 390 wide, with the hill 40px taller (Tony, 28 Dec 2026)
   var CHAR = 5.85;                                            // width of one character of the What If label (14.5px VT323)
 
   var STEM = 23;                                              // where YOU's line starts, under the word
@@ -81,6 +81,7 @@
     var half = w.len / 2, y = w.y - 25;
     p.line.forEach(function (q) { y = Math.min(y, q[1] - 13 + 2.6 * Math.max(0, Math.abs(q[0] - w.c) - half - 3), q[1] - 25 + 2.6 * Math.abs(q[0] - w.x)); });
     w.ly = Math.max(10, y);
+    w.base = p.base;
     w.box = { a: w.c - half, b: w.c + half, t: w.ly - 7.5, u: w.ly + 6 }; w.textX = w.box.a; w.textY = w.ly + 4.4;
     var foot = clamp(w.x, w.c - Math.max(0, half - 8), w.c + Math.max(0, half - 8));
     // It starts at the diamond's tip, or at the edge of YOU's square while the What If is inside it.
@@ -94,7 +95,7 @@
   }
   function ghostParts(w) {
     return {
-      ".rk-drop": { d: "M" + w.x.toFixed(2) + " " + (w.y + 9).toFixed(2) + "V" + Math.max(w.y + 9, FLOOR).toFixed(2), "stroke-opacity": w.drop.toFixed(3) },
+      ".rk-drop": { d: "M" + w.x.toFixed(2) + " " + (w.y + 9).toFixed(2) + "V" + Math.max(w.y + 9, w.base).toFixed(2), "stroke-opacity": w.drop.toFixed(3) },
       ".rk-lead": { d: "M" + w.leader.map(function (q) { return q[0].toFixed(2) + " " + q[1].toFixed(2); }).join("L"), "stroke-opacity": (w.lead === 0 ? 0 : w.seen).toFixed(3) },
       ".rk-dia": { d: "M" + w.x.toFixed(2) + " " + (w.y - w.r).toFixed(2) + "l" + w.r + " " + w.r + "l" + -w.r + " " + w.r + "l" + -w.r + " " + -w.r + "Z", "stroke-opacity": w.r > 0.4 ? 1 : 0 },
       ".rk-whatl": { x: w.textX.toFixed(2), y: w.textY.toFixed(2), opacity: w.seen.toFixed(3) }      // the whole label, with its dark outline: that would cut into the word YOU
@@ -148,17 +149,18 @@
 
   // ---------- the example on the tool's home screen ----------
   // A plain bell with one mark on its way down, and "TOP 11%": where that spot is on such a bell. Nobody's result.
-  // Its measurements are from the approved home screen, 362px wide; on a wider card only the hill gets wider.
+  // Its measurements are from the approved home screen, 362px wide, with the hill 40px taller; on a wider card only the hill gets wider.
   function landing(width) {
-    var L = 16.8, R = width - 16.8, top = 32.4, base = 111.8, line = [], n = 240;
+    var L = 16.8, R = width - 16.8, top = 32.4, base = 151.8, line = [], n = 240;
     function x(f) { return L + f * (R - L); }
     function y(f) { return base - Math.exp(-Math.pow((f - 0.438) / 0.1675, 2) / 2) * (base - top); }
     for (var i = 0; i <= n; i++) line.push([x(i / n), y(i / n)]);
     var d = line.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(2) + " " + p[1].toFixed(2); }).join(""), you = { x: x(0.647), y: y(0.647) };
     you.label = you.x;
-    var out = { width: width, height: 124, top: top, base: base, L: L, R: R, line: line, curve: d, area: d + "L" + R + " " + base + "L" + L + " " + base + "Z", you: you, stem: 21 };
+    var out = { width: width, height: base + 12.2, top: top, base: base, L: L, R: R, line: line, curve: d, area: d + "L" + R + " " + base + "L" + L + " " + base + "Z", you: you, stem: 21 };
     out.guides = [];      // rank.css draws them, so the card has them before the scripts have run
-    out.what = { leader: [[you.x + 7, you.y - 5.2], [you.x + 35, you.y - 26.6]], seen: 1 };
+    var reach = Math.min(35, R - you.x - 70);      // on a phone under 360 wide the line is shorter, so "TOP 11%" (62 long) ends where the hill does
+    out.what = { leader: [[you.x + 7, you.y - 5.2], [you.x + reach, you.y - 26.6]], seen: 1 };
     return out;
   }
   function landingSvg(p) {
@@ -174,7 +176,7 @@
   // The words sit up and to the right of YOU like the example's, or to the left, wherever they clear the curve and the card's
   // edge. At the ends of the scale neither does, and they go beside the word YOU, above the hill.
   function yours(p, text) {
-    var L = 16.8, R = p.width - 16.8, top = 32.4, base = 111.8, wide = text.length * 8.8;
+    var L = 16.8, R = p.width - 16.8, top = 32.4, base = 151.8, wide = text.length * 8.8;
     function fit(q) { return [L + (q[0] - p.L) / (p.R - p.L) * (R - L), base - (p.base - q[1]) / (p.base - p.top) * (base - top)]; }
     var line = p.line.map(fit), at = fit([p.you.x, p.you.y]), x = at[0], y = at[1], label = clamp(x, L + 13, R - 13), ty = Math.max(14.6, y - 24.2), words = null, leader = null;
     [1, -1].forEach(function (side) {
@@ -188,7 +190,7 @@
     });
     if (!words) words = { x: label + 24 + wide <= R + 4 ? label + 24 : label - 24 - wide, y: 14.6 };
     var d = line.map(function (q, i) { return (i ? "L" : "M") + q[0].toFixed(2) + " " + q[1].toFixed(2); }).join("");
-    return { width: p.width, height: 124, top: top, base: base, L: L, R: R, line: line, curve: d, area: d + "L" + line[line.length - 1][0].toFixed(2) + " " + base + "L" + line[0][0].toFixed(2) + " " + base + "Z", guides: [], you: { x: x, y: y, label: label }, words: words, leader: leader, text: text };
+    return { width: p.width, height: base + 12.2, top: top, base: base, L: L, R: R, line: line, curve: d, area: d + "L" + line[line.length - 1][0].toFixed(2) + " " + base + "L" + line[0][0].toFixed(2) + " " + base + "Z", guides: [], you: { x: x, y: y, label: label }, words: words, leader: leader, text: text };
   }
   function yoursSvg(p) {
     var x = p.you.x, y = p.you.y, w = p.leader;

@@ -75,14 +75,16 @@ how many people you beat on a bell curve, then try a What If. Built from Tony's 
 | `where-do-you-rank/data/*.json` | One file per test, generated. Never edit by hand |
 | `assets/js/rank-engine.js` | The scoring: a result in, the share of people below, level and above out (`window.BodymathRank`, or `require` in Node) |
 | `assets/js/rank-tests.js` | The 13 tests: which group each answer is compared with, units, limits, formats and all the wording |
-| `assets/js/rank-chart.js` | The curve and its labels, as SVG for the page and on a canvas for the share cards. Its colours are at the top (`C`, `LEFT`, `RIGHT`); the example on the home is `landing()` |
+| `assets/js/rank-chart.js` | The curve and its labels, as SVG for the page and on a canvas for the share cards. Its colours are at the top (`C`, `LEFT`, `RIGHT`); the example on the home is `landing()`. Both graphs keep one height, whatever the scroll |
 | `assets/js/rank-share.js` | The two share cards: story 1080 × 1920, sticker 1080 × 1080 with see-through corners. Every position is in `LOOK` |
+| `assets/js/rank-lift.js` | The weight ruler and rep stepper on Bench Press, Squat and Deadlift. How it feels (drag, flick, snap, hold, roll) is `FEEL`, at the top |
+| `assets/js/haptics.js` | The ticks in the hand as the weight changes. Android: every mark. iPhone: the - and + only; ticks while dragging are a trial, on with `?haptics=drag`, until somebody has tried it on a real iPhone. Its comments say why |
 | `assets/js/rank.js`, `assets/css/rank.css` | The page itself; every rule is scoped to `body.rank`. The picker is section 1 of the CSS and `drawPicker()` |
 | `assets/icons/rank/`, `assets/icons/where-do-you-rank.svg`, `assets/img/og/where-do-you-rank.png` | Icons and share image |
 | `tools/rank/world-params.json` | Every number the ranks come from, with its sources: change ranks here |
 | `tools/rank/world-model.mjs`, `tools/rank/build-data.mjs` | Add the world up from those numbers, and write the data files |
 | `tools/rank/make-golden.py` | The same sums written a second time in Python, as a check on the first |
-| `tests/rank-engine.test.js`, `tests/rank-tests.test.js` | In `npm test`: the data against the Python version, common sense (a 315 squat beats nearly everyone), and every group, limit and format |
+| `tests/rank-engine.test.js`, `tests/rank-tests.test.js`, `tests/rank-lift.test.js` | In `npm test`: the data against the Python version, common sense (a 315 squat beats nearly everyone), every group, limit and format, and the ruler's arithmetic |
 | `tests/page-trips.browser.js` | Home into every tool and back, piece by piece, with slow scripts too. `tools/motion/film.js` makes frame sheets of the same movements |
 | `tests/steppers.browser.js` | The "- value +" buttons on every calculator: a tap is one step, holding keeps going, and scrolling with a thumb on one changes nothing |
 | `tests/answers.browser.js` | Every calculator: switching units converts what's typed, a changed answer clears the old result, Back brings answers and result back (`calc.js` keeps them in the tab; not on Fiber, and 1-Rep Max keeps its own), nothing is wider than a phone. Plus the 1-Rep Max page's strength levels against their own table, its errors and its Back button, no TDEE target below BMR, and a TDEE that adds up (BMR + steps + workouts, with digesting food as 10% of the total). Add a new calculator to its list |
@@ -169,6 +171,11 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
   frame and is see-through while the figures roll over it (drawn from `data-n`, hidden from screen readers). Tapping it mid-roll ends the reveal. With reduced motion the finished card shows at once.
 - **Lifts are entered as weight × reps**, like the 1-Rep Max calculator, with the same formula (Brzycki) and whole-number rounding.
   More than one rep is labelled "Est 1RM"; a true single is "1RM".
+- **The weight ruler and rep stepper** (`rank-lift.js`, Tony's approved "01D, option C", Dec 2026) is how they are entered. The ruler moves in 5 lb or 2.5 kg marks, from 10 lb / 2.5 kg to the record
+  the What If stops at (`loads()` in `rank-tests.js`); reps are 1 to 12. `#value` and `#reps` are still in the form, hidden, as its record, so checking, converting, saving and ranking don't know the ruler exists.
+  It opens on a suggestion, drawn dim, that doesn't count until it is moved or tapped, the way Height does. Setting the weight takes the reps shown beside it too; setting the reps doesn't take the weight. Tapping the big number types an exact weight, and a weight between two marks stays exactly as it was
+  until the weight itself is moved. A thumb that scrolls the page from on top of it changes nothing. Closing the form without an answer forgets the set, or goes back to the one behind the result.
+  Pressing the button too soon asks for everything missing in one note, sex included, which shortens as it is answered.
 - **Saving.** The Save button presses the site's own save card (`BMAuth.saveResult()`). The page hands over its own
   result through `window.BMSaveSource`; rows are saved as `rank`, and the profile shows the latest under "Where you
   rank". It appears only while accounts are on; until then Share fills the row.
@@ -185,7 +192,7 @@ site's components (sections, segmented buttons, weight stepper and unit tab, res
 | File | What it does |
 |---|---|
 | `fiber-calculator/index.html` | The page: form, results, High Fiber Foods block, FAQ, head tags |
-| `fiber-calculator/foods.csv` | The only copy of the food data (40 foods), exactly as supplied in Bodymath-Fiber-v2 |
+| `fiber-calculator/foods.csv` | The only copy of the food data (40 foods), with the USDA record or label behind each row |
 | `assets/js/fiber-math.js` | Pure math, no DOM: targets, maintenance, unit conversion (`window.BloomFiber`, or `require` in Node) |
 | `assets/js/fiber.js` | The form and results |
 | `assets/js/fiber-foods.js` | The food list (loads `foods.csv` once; CSV parsing and ranking are exported for the tests) |
@@ -204,7 +211,10 @@ is unchanged), `sitemap.xml` and `tools/spacing-check.js`.
   calculator list as `fiber`, so it sends `calculator_used` and `calculator_error` with the calculator's name only,
   never what was entered or the result.
 - **Updating the food data.** Edit `fiber-calculator/foods.csv` only (columns `food, serving_size, calories,
-  fiber_g, fiber_g_per_100_cal`). The page shows the values as written and never recalculates them; it only drops
+  fiber_g, fiber_g_per_100_cal, source, grams`). `source` is the food's FDC ID in USDA FoodData Central (SR Legacy) and
+  `grams` the weight of the serving; four rows come from package labels instead. Calories are rounded to 1 and fiber to
+  0.5 from the unrounded USDA values. Portions match so foods compare fairly: beans, peas and lentils 1/2 cup cooked,
+  other vegetables 1 cup, nuts and seeds 1 oz, fruit 1 cup or 1 medium piece. The page shows the values as written and never recalculates them; it only drops
   trailing zeros (`15.0` shows as 15) and shows 1/2, 1/4 and 1 1/2 as fraction glyphs in the serving line.
   "Per serving" ranks by `fiber_g`, "Per 100 cal" by `fiber_g_per_100_cal`, most first, with ties in file order;
   bars are each value over the largest. If you add or remove foods, update the "40" in the panel title, the

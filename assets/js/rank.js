@@ -232,10 +232,11 @@
     owing = null; foldNow(); freeRoom();
     drawEntry(); sheets.entry.open(still); entry.querySelector(".rk-bottom-body").scrollTop = 0;
   }
-  // Closed without "See where I rank": a result keeps the answers it came from. A test without one keeps what was typed so far.
+  // Closed without "See where I rank": a result keeps the answers it came from. A test without one keeps what was typed so
+  // far, except a lift, whose weight and reps go back to what they were (Tony, Dec 2026).
   function undo() {
-    stopWaiting();
-    if (!done[test.id]) return keep();
+    stopWaiting(); lift.stop();
+    if (!done[test.id]) { if (test.kind === "lift") A.by[test.id] = before.mine; else keep(); return; }
     A.units = before.units; B.store("seg.units", A.units); A.sex = before.sex; A.height = before.height; A.by[test.id] = before.mine;
   }
 
@@ -316,8 +317,8 @@
   function drawEntry() {
     var m = mine(), lift = test.kind === "lift", work = test.kind === "ffmi", unit = entryUnit();
     var on = {
-      variant: !!test.variant, reps: lift, time: test.kind === "time",
-      height: test.kind === "height" || work, bf: work, value: test.kind !== "time" && test.kind !== "height",
+      variant: !!test.variant, lift: lift, time: test.kind === "time",
+      height: test.kind === "height" || work, bf: work, value: !lift && test.kind !== "time" && test.kind !== "height",
       sex: true, units: lift || work || test.kind === "length" || test.kind === "height"
     };
     entry.querySelectorAll("[data-field]").forEach(function (el) { el.hidden = !on[el.dataset.field]; });
@@ -351,7 +352,7 @@
     tab.children[0].textContent = work ? "lb, ft" : tall ? "ft" : length ? "in" : "lb"; tab.children[1].textContent = work ? "kg, cm" : tall || length ? "cm" : "kg";
 
     // height, time
-    drawHeight(); if (work) drawFat();
+    drawHeight(); if (work) drawFat(); if (lift) drawLift(eg[A.units === "metric" ? 1 : 0], step[A.units === "metric" ? 1 : 0]);
     $("t-h-wrap").hidden = !test.hours;
     var t = m.time || {}, egs = { one_mile: ["", 8, "00"], run_5k: ["", 28, "00"] }[test.id] || [];
     ["h", "m", "s"].forEach(function (k, i) { $("t-" + k).value = t[k] || ""; $("t-" + k).placeholder = egs[i] === "" ? "0" : egs[i]; });
@@ -360,6 +361,22 @@
     clearError();
   }
   function sameKind(a, b) { var w = { lb: 1, kg: 1, "in": 2, cm: 2 }; return a === b || (w[a] && w[a] === w[b]); }
+
+  // ---------- a barbell set: the weight ruler and rep stepper (rank-lift.js) ----------
+  // The two hidden boxes, #value and #reps, are still the form's record of it. Like height, both numbers start as a
+  // suggestion and don't count until they are the visitor's: moved, or tapped where they stand.
+  var HALF = { value: "weight", reps: "reps" };      // the form's name for each half of the set, and the ruler's
+  var EASY_REPS = 5, liftAt = "", lift = RankLift.mount($("rk-lift"), { weight: 185, reps: EASY_REPS, unit: "lb", step: 5, min: 10, max: 785 }, function (now, field) {
+    if (field === "weight") $("value").value = now.weightSet ? RankLift.format(now.weight) : "";
+    mine().reps = $("reps").value = now.repsSet ? now.reps : "";      // a weight brings its reps with it
+    if (owing || $("rk-error")) clearError();
+  });
+  function drawLift(eg, step) {
+    var unit = weightUnit(), w = parseFloat($("value").value), r = +$("reps").value, ends = T.loads(test, A.sex, unit), same = liftAt === test.id + unit;
+    if (!(r >= 1 && r <= RankLift.MAX_REPS && r === Math.round(r))) { r = 0; mine().reps = $("reps").value = ""; }
+    liftAt = test.id + unit;
+    lift.set({ weight: w > 0 ? w : eg, weightSet: w > 0, reps: r || EASY_REPS, repsSet: r > 0, unit: unit, step: step, min: ends[0], max: ends[1] }, same && sheets.entry && sheets.entry.on);
+  }
 
   // ---------- height: one "- 5'9" +" bar, an inch (or a centimeter) a step, as on the Fiber Calculator ----------
   // It starts at the average for the sex picked (CDC: men about 5'9", women about 5'4") and follows a change of sex
@@ -522,7 +539,6 @@
     else mine()[name] = v;
     drawEntry();
   });
-  $("reps").addEventListener("input", function () { mine().reps = $("reps").value; });
   // Time boxes: pasting or typing 24:30 into one box fills them all, and a full box moves on to the next.
   // `run`: the seconds carry straight on from the minutes, so the digits read as one number: 830 is 8:30, 9000 is 90:00.
   var run = false;
@@ -564,16 +580,25 @@
     });
   });
 
+  function askSet(gaps) {
+    var need = gaps.join(), shown = gaps.filter(function (n) { return HALF[n]; }).map(function (n) { return lift.says(HALF[n]).replace(" ", "\u00a0"); }).join(" for ");
+    var what = { "value,reps": gaps[0] === "sex" ? "enter the weight you lifted and your reps." : "enter the weight and reps.", value: "enter the weight you lifted.", reps: "enter how many reps you did." }[need.replace(/^sex,?/, "")], e;
+    e = new T.Problem(gaps[0], !what ? "Choose male or female." : gaps[0] === "sex" ? "Choose male or female, then " + what
+      : what.replace("e", "E") + " If " + shown + " is right, tap " + (gaps.length > 1 ? "the weight." : "it."));
+    e.fields = gaps; return e;
+  }
   function noHeight() { return new T.Problem("height", "Set your height. If " + $("height").textContent + " is right, tap it."); }
-  // Muscle Mass needs three things. Whatever is still missing is asked for at once, so nobody is told off twice.
+  // Muscle Mass needs three things, and so does a lift. Whatever is still missing is asked for at once, so nobody is told off twice.
   function missing() {
-    var out = [];
+    var out = test.kind === "lift" && !A.sex ? ["sex"] : [];
     if (!(parseFloat($("value").value) > 0)) out.push("value");
+    if (test.kind === "lift") return mine().reps ? out : out.concat("reps");
     if (!A.height) out.push("height");
     if (!mine().fat) out.push("bf");
     return out;
   }
   function askFor(gaps) {
+    if (test.kind === "lift") return askSet(gaps);
     var weigh = gaps[0] === "value", tall = $("height").textContent, fat = fatNow() + "%", e;
     if (gaps.length === 1) e = weigh ? new T.Problem("value", "Enter your weight.") : gaps[0] === "height" ? noHeight() : new T.Problem("bf", "Set your body fat. If " + fat + " is right, tap it.");
     else if (weigh) e = new T.Problem("value", "Enter your weight, then set your " + (gaps.length === 3 ? "height and body fat." : gaps[1] === "height" ? "height." : "body fat."));
@@ -603,8 +628,6 @@
       }
     } else score = value;
     if (test.kind === "lift") {
-      if (!(value > 0)) throw new T.Problem("value", "Enter the weight you lifted.");
-      if (m.reps === "" || $("reps").validity.badInput) throw new T.Problem("reps", "Enter how many reps you did.");
       if (+m.reps !== Math.round(+m.reps)) throw new T.Problem("reps", "Enter whole reps only.");
       if (+m.reps < 1) throw new T.Problem("reps", "Enter at least 1 rep.");
       if (!(+m.reps <= 12)) throw new T.Problem("reps", "Use a set of 1 to 12 reps. The estimate is too rough past that.");
@@ -622,9 +645,10 @@
   var edited = null;               // an FFMI changed on the results page, on its way back from signing in
   function submitEntry() {         // -> the result, or null when something has to be fixed first
     var refs = files[test.id].refs, m = mine(), was = edited;
-    edited = null; keep();
+    edited = null; lift.stop(); keep();
     try {
       // checked in the order the form asks. The limits are the same for men and women.
+      var gaps = test.kind === "lift" ? missing() : []; if (gaps.length) throw askFor(gaps);
       if (!A.sex) throw new T.Problem("sex", "Choose male or female.");
       // lifters or runners first, then everyone. On the way back from signing in: whichever they were looking at.
       var among = wish && wish.test === test.id && wish.among !== test.crowd ? "" : test.crowd || "";
@@ -639,14 +663,15 @@
     }
   }
   function problem(e, quiet) {     // quiet: the note they are already answering, now shorter. Nothing scrolls under their finger
-    var id = e.field;
-    B.error(entry, e.message, id);
+    var id = e.field, half = test.kind === "lift" ? HALF : {}, set = half[id];
+    function box(n) { return half[n] ? lift.part(half[n]) : $(n); }
+    B.error(entry, e.message, set ? "rk-lift" : id); lift.wrong((e.fields || [id]).map(function (n) { return half[n] || ""; }).join(" ").trim());
     owing = e.fields && (quiet || e.fields.length > 1) ? { test: test.id, note: e.message } : null;
-    (e.fields || []).forEach(function (n) { if (n !== id) { $(n).closest(".field").classList.add("field-invalid"); $(n).setAttribute("aria-invalid", "true"); $(n).setAttribute("aria-describedby", (($(n).getAttribute("aria-describedby") || "") + " rk-error").trim()); } });
-    var el = $(id);
+    (e.fields || []).forEach(function (n) { if (n !== id) { var f = box(n); f.closest(".field").classList.add("field-invalid"); f.setAttribute("aria-invalid", "true"); f.setAttribute("aria-describedby", ((f.getAttribute("aria-describedby") || "") + " rk-error").trim()); } });
+    var el = box(id);
     if (!el) return;
     if (el.matches(".seg")) el = el.querySelector("button");
-    if (el.tagName === "INPUT" || id === "height") el.setAttribute("aria-invalid", "true");
+    if (el.tagName === "INPUT" || id === "height" || set) el.setAttribute("aria-invalid", "true");
     showError(el, quiet);
   }
   // The message sits by the button, which is always on screen, and the field scrolls into view above it. Focus stays where
@@ -665,7 +690,7 @@
     var gaps = owing && owing.test === test.id ? missing() : [], left = gaps.length ? askFor(gaps) : null;
     if (left && left.message === owing.note) return;
     owing = null;
-    B.error(entry, "");
+    B.error(entry, ""); lift.wrong("");
     entry.querySelectorAll("[aria-invalid]").forEach(function (n) { n.removeAttribute("aria-invalid"); });
     entry.querySelectorAll('[aria-describedby~="rk-error"]').forEach(function (n) {
       var rest = n.getAttribute("aria-describedby").replace(/\s*\brk-error\b/, "").trim();

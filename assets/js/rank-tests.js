@@ -149,6 +149,9 @@
     var g = ref.d.valid_range, r = REACH[ref.d.protocol_id][unit][ref.d.group.sex === "male" ? 0 : 1], lo = E.convert(g[0], ref.unit, unit), hi = E.convert(g[1], ref.unit, unit);
     return [r[0] === null ? lo : Math.max(lo, r[0]), r[1] === null ? hi : Math.min(hi, r[1])];
   }
+  // The ends of the weight ruler: from the lightest mark a single can be ranked at, to the record. A set that comes to more
+  // than the record is refused when it is submitted, as ever.
+  function loads(test, sex, unit) { return [unit === "kg" ? 2.5 : 10, REACH[test.id][unit][sex === "f" ? 1 : 0][1]]; }
   function rangeText(test, ref, unit) {      // "10 to 1100 lb"
     var g = limits(ref, unit), step = unit === "lb" || unit === "kg" ? 5 : 1;
     var lo = Math.ceil(g[0] / step - 1e-9) * step, hi = Math.floor(g[1] * 10 + 1e-9) / 10;      // the top is a record, and says exactly what the slider and the form go to (97.5, not 97)
@@ -356,7 +359,7 @@
     TESTS: TESTS, BY_ID: BY_ID, CATEGORIES: CATEGORIES, Problem: Problem,
     whom: whom, groups: groups, pickGroup: pickGroup, stack: stack, unitOf: unitOf, stepOf: stepOf, cardLabel: cardLabel, shareLabel: shareLabel, beside: beside, labelled: labelled, oneRepMax: oneRepMax,
     clock: clock, readClock: readClock, feet: feet, readFeet: readFeet, show: show, full: full, suffix: suffix, read: read,
-    limits: limits, rangeText: rangeText, check: check, rank: rank, bump: bump, axis: axis, reach: reach,
+    limits: limits, loads: loads, rangeText: rangeText, check: check, rank: rank, bump: bump, axis: axis, reach: reach,
     whole: whole, phrase: phrase, best: best, caption: caption, onYou: onYou, thenLine: thenLine, thenSaid: thenSaid,
     SOURCE_LINE: SOURCE_LINE, about: about, crowdWho: crowdWho, crowdHow: crowdHow, round: round
   };
