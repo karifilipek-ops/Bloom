@@ -125,8 +125,12 @@ console.log("P1: one sign-in component, one in-app rule");
 hits = p1grep(/signInHTML/);
 ok(!hits.length, "no signInHTML string surfaces left (BMAuth.mountSignIn only)" + (hits.length ? " (" + hits.join(", ") + ")" : ""));
 hits = p1grep(/Instagram\|FBAN/).sort();
-ok(hits.length === 2 && hits[0] === "assets/js/auth-off.js" && hits[1] === "assets/js/auth.js",
-  "the in-app browser regex exists only in auth.js and its accounts-off stand-in auth-off.js (" + hits.join(", ") + ")");
+ok(hits.join() === "assets/js/auth-off.js,assets/js/auth.js,assets/js/handoff.js",
+  "the in-app browser regex exists only in auth.js, its accounts-off stand-in auth-off.js and handoff.js (" + hits.join(", ") + ")");
+// handoff.js asks before auth.js has loaded (which screen the tracker will open with), so it carries the same rule: the
+// whole condition must be auth.js's, apart from line breaks and the variable's name.
+const rule = (src) => { const m = src.match(/\/Instagram\|FBAN[\s\S]*?\/Safari\\\/\/(?=\.test)/); return m ? m[0].replace(/\s+/g, "").replace(/\bUA\b/g, "ua") : null; };
+ok(!!rule(read("assets/js/auth.js")) && rule(read("assets/js/auth.js")) === rule(read("assets/js/handoff.js")), "handoff.js's in-app rule is auth.js's");
 const auth = read("assets/js/auth.js"), authOff = read("assets/js/auth-off.js");
 // One rule in two files: auth-off.js (loaded by layout.js instead of auth.js while accounts are off) carries a copy of
 // auth.js's in-app lines, from "var UA =" to stub(), and the two copies must stay byte for byte the same.

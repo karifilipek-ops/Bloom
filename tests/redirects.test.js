@@ -66,7 +66,9 @@ for (const p of aliasPaths) {
     `${ALIAS}${p} -> 308 https://www.bodymath.io${p}` + (r ? "" : " (not redirected)") + (r && r.dest !== "https://www.bodymath.io" + p ? ` (got ${r.status} ${r.dest})` : ""));
 }
 
-console.log("3. The live site keeps its pages and sends member pages home while accounts are off");
+// Which way it should be follows the one accounts switch (layout.js ACCOUNTS_LIVE), so a half-done flip fails either way.
+const ON = /var ACCOUNTS_LIVE\s*=\s*true;/.test(fs.readFileSync(path.join(__dirname, "../assets/js/layout.js"), "utf8"));
+console.log("3. The live site keeps its pages, and " + (ON ? "serves the member pages (accounts are on)" : "sends member pages home while accounts are off"));
 for (const host of LIVE) {
   for (const p of ["/", "/protein-calculator-1/", "/fiber-calculator/", "/supplement-research-index/"]) {
     ok(firstRedirect(host, p) === null, `${host}${p} is served (no redirect)`);
@@ -74,6 +76,7 @@ for (const host of LIVE) {
   for (const p of ["/profile", "/profile/", "/profile/character", "/profile/character/",
     "/trending-weight-tracker", "/trending-weight-tracker/", "/trending-weight-tracker/x/"]) {
     const r = firstRedirect(host, p);
+    if (ON) { ok(r === null, `${host}${p} is served (no redirect)`); continue; }
     ok(r && r.status === 307 && r.dest === "/", `${host}${p} -> 307 /` + (r ? (r.dest === "/" ? "" : ` (got ${r.status} ${r.dest})`) : " (not redirected)"));
   }
 }

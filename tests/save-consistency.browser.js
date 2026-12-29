@@ -26,6 +26,7 @@ const CASES = [
   { path: "/vo2-max-calculator/", seg: { method: "resting" }, fill: { age: "30", rhr: "17" }, change: ["age", "40"], head: "#r-vo2" },
   { path: "/muscle-gain-potential-calculator/", seg: { years: "0" }, fill: { "height-ft": "5", "height-in": "10", weight: "180", wrist: "7", ankle: "8.75", bf: "20" }, change: ["weight", "200"], head: "#r-pct" },
   { path: "/how-long-should-i-diet-calculator/", fill: { weight: "180", goal: "12" }, change: ["weight", "200"], head: "#r-weeks" },
+  { path: "/fiber-calculator/", fill: { kcal: "2500" }, change: ["kcal", "3000"], head: "#r-target" },
 ];
 
 async function setup(browser, o = {}) {

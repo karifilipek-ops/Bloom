@@ -21,6 +21,7 @@
   var CALC = {
     tdee: { name: "Calorie goal", url: "/calorie-calculator-tdee/", icon: "tdee", group: "nutrition" },
     protein: { name: "Protein goal", url: "/protein-calculator-1/", icon: "protein", group: "nutrition" },
+    fiber: { name: "Fiber target", url: "/fiber-calculator/", icon: "fiber", group: "nutrition" },
     creatine: { name: "Creatine dose", group: "nutrition" },   // retired 2026-12-21 (see archive/creatine-calculator/): no page or icon; kept so past saves keep their label
     diet_length: { name: "Diet length", url: "/how-long-should-i-diet-calculator/", icon: "diet", group: "nutrition" },
     one_rep_max: { name: "1RM", url: "/1-rep-max-calculator/", icon: "1rm", group: "training" },
@@ -37,6 +38,7 @@
     var v = { key: r.calculator, label: c.name, icon: c.icon, url: c.url, date: new Date(r.calculated_at), row: r, value: "", unit: "", based: "" };
     if (r.calculator === "tdee") { if (!(R.g_cal || R.r_tdee)) return null; v.value = R.g_cal || R.r_tdee; v.unit = "cal"; v.long = "cal / day"; v.based = [R.g_rate, R.g_sub].filter(Boolean).join(" · "); }
     if (r.calculator === "protein") { if (!R.r_opt) return null; v.value = R.r_opt; v.unit = "g"; v.long = "g / day"; v.based = "Your target from the protein calculator"; }
+    if (r.calculator === "fiber") { if (!R.r_target) return null; v.value = R.r_target; v.unit = "g"; v.long = "g / day"; v.based = R.r_range ? "Optimal range " + R.r_range + "\u00a0g/day" : "The adult minimum"; }
     if (r.calculator === "one_rep_max") { if (!R.r_1rm) return null; v.label = (i.lift && i.lift !== "other" ? cap(i.lift) + " 1RM" : "1RM"); v.lift = i.lift;
       v.value = R.r_1rm; v.unit = unitOf(i); v.long = unitOf(i); v.based = i.weight != null ? "Estimated 1-rep max from " + i.weight + " " + unitOf(i) + " × " + (i.reps || 1) + (+i.reps === 1 ? " rep" : " reps") : ""; }
     if (r.calculator === "vo2_max") { if (!R.r_vo2) return null; v.value = R.r_vo2; v.based = R.r_rating || ""; }
@@ -357,7 +359,7 @@
   var STAT_LIC = { bodyfat: "bodyfat", tdee: "tdee", onerm: "1rm", strength: "strength", vo2: "vo2" };
 
   // ---------- the brief highlight on a value just saved (a calculator save, or a weigh-in) ----------
-  // Calculators without a row here (muscle gain, creatine, diet length) point at History (all saved results).
+  // Calculators without a row here (fiber, muscle gain, creatine, diet length) point at History (all saved results).
   var HL_FOR = { tdee: "g:calories", protein: "g:protein", one_rep_max: "s:onerm", strength_standards: "s:strength", vo2_max: "s:vo2", rank: "x:rank" }, HL_MS = 2600;
   function showHighlight() {
     if (!hl) return;
@@ -560,6 +562,7 @@
     if (i.weight != null && r.calculator !== "one_rep_max") inputs.push(i.weight + " " + unitOf(i));
     if (i.bf != null) inputs.push(i.bf + "% body fat");
     if (i.age != null) inputs.push("age " + i.age);
+    if (r.calculator === "fiber" && i.kcal) inputs.push(P.fmtNum(i.kcal) + " cal / day");
     var sh = M.sheet('<div class="mb-big" style="margin-top:18px">' + esc(v.value) + (v.long ? "<small>" + esc(v.long) + "</small>" : "") + "</div>" +
       '<p class="mb-note">Saved ' + esc(P.day(v.date, true)) + (v.based ? " · " + esc(v.based) : "") + "</p>" +
       (inputs.length ? '<p class="mb-note">Based on ' + esc(inputs.join(" · ")) + "</p>" : "") +

@@ -89,6 +89,7 @@
   var CALCULATORS = {
     "/calorie-calculator-tdee/": "tdee",
     "/protein-calculator-1/": "protein",
+    "/fiber-calculator/": "fiber",
     "/vo2-max-calculator/": "vo2_max",
     "/1-rep-max-calculator/": "one_rep_max",
     "/muscle-gain-potential-calculator/": "muscle_gain",
@@ -491,7 +492,7 @@
   document.addEventListener("bm:health-consent", function (e) { if (e.detail && e.detail.on) unblockQueue("consent"); });   // X6's I agree
 
   // ---------- reading a calculation off the page ----------
-  // A page can hand over its own calculation instead (window.BMSaveSource, used by "Where Do You Rank?" and the 1-Rep Max page):
+  // A page can hand over its own calculation instead (window.BMSaveSource, used by "Where Do You Rank?", 1-Rep Max and Fiber):
   // snapshot() -> { inputs, results }, and resume(inputs) -> a promise that settles once the form is refilled.
   function snapshot() {
     var own = window.BMSaveSource && window.BMSaveSource.snapshot();
@@ -537,6 +538,7 @@
   var PLACE = {
     tdee: ":scope > #g-note",                   // end of "Find your daily target" (the profile's calorie goal), above the activity table
     protein: ":scope > #r-basis",               // the protein targets and the line under them
+    fiber: ":scope > #r-basis",                 // the target, its range and the line saying what it's based on
     vo2_max: ":scope > #r-method",              // VO2 max, rating meter and stats (before the norms table)
     one_rep_max: ":scope > #lvl",               // the 1RM and the strength level (before the percentage table)
     muscle_gain: ":scope > #r-extra",           // the potential number and gauge (before the tables and timeline)
@@ -689,17 +691,18 @@
   // ---------- members beta (window.BMMembers on the page): "Save my calorie goal", a sign-in sheet when signed out ----------
   var BETA = !!window.BMMembers;
   var SAVE_WORDS = { tdee: ["Save my calorie goal", "Save your calorie goal", "Calories", "Calorie goal saved"], protein: ["Save my protein goal", "Save your protein goal", "Protein", "Protein goal saved"],
-    one_rep_max: ["Save my lift", "Save your lift", "1RM", "Lift saved"] };
+    fiber: ["Save my fiber target", "Save your fiber target", "Fiber", "Fiber target saved"], one_rep_max: ["Save my lift", "Save your lift", "1RM", "Lift saved"] };
   var BOOKMARK = '<svg viewBox="0 0 8 8" width="20" height="20" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 0h6v8h-1v-1h-1v-1h-2v1h-1v1h-1zM2 1v5h1v-1h2v1h1v-5z"/></svg>';
   function words() { return SAVE_WORDS[calculator] || ["Save this result", "Save this result", "Result", "Result saved"]; }
   function chipValue(card) {
     var r = (card._snap || snapshot()).results;
     if (calculator === "tdee") return (r.g_cal || r.r_tdee || "") + " cal / day";
     if (calculator === "protein") return (r.r_opt || "") + " g / day";
+    if (calculator === "fiber") return (r.r_target || "") + " g / day";
     if (calculator === "one_rep_max") return (r.r_1rm || "");
     var k = Object.keys(r)[0]; return k ? String(r[k]).slice(0, 40) : "";
   }
-  var ICONS = { tdee: "tdee", protein: "protein", one_rep_max: "1rm", vo2_max: "vo2", strength_standards: "strength", muscle_gain: "muscle", diet_length: "diet", rank: "where-do-you-rank" };
+  var ICONS = { tdee: "tdee", protein: "protein", fiber: "fiber", one_rep_max: "1rm", vo2_max: "vo2", strength_standards: "strength", muscle_gain: "muscle", diet_length: "diet", rank: "where-do-you-rank" };
   // The sign-in sheet after Save while signed out (assets/js/signin.js draws it). The result waits in bm.saveQueue.
   function saveSheet(card, row) {
     var w = words();
