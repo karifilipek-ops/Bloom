@@ -341,9 +341,9 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 12,
+   "studies": 11,
    "studies_min": true,
-   "studies_basis": "Our own count of placebo-controlled trials of tyrosine alone with a memory test as an outcome (delayed matching to sample, running memory, N-back, reference-back) in healthy adults. No meta-analysis covers this outcome. The retracted 2017 Cortex trial, which reported better N-back scores, is excluded. This row is one outcome taken from the same body of 33 trials, most of which measured several outcomes at once, so the counts on the thinking rows overlap heavily and should not be added together. Hase 2019 is counted from its abstract; its publisher file would not open from here.",
+   "studies_basis": "Our own count of placebo-controlled trials of tyrosine alone with a memory test as an outcome (delayed matching to sample, running memory, N-back, reference-back) in healthy adults. No meta-analysis covers this outcome. The retracted 2017 Cortex trial, which reported better N-back scores, is excluded. This row is one outcome taken from the same body of 33 trials, most of which measured several outcomes at once, so the counts on the thinking rows overlap heavily and should not be added together. Magill 2003 is left out: its abstract says tyrosine improved several tests but not whether memory was one of them, and we could not open the full text. Hase 2019 is counted from its abstract; its publisher file would not open from here.",
    "counted_trials": [
     {
      "pmid": "8029265",
@@ -358,11 +358,6 @@
     {
      "pmid": "10230711",
      "who": "Deijen 1999",
-     "result": "benefit"
-    },
-    {
-     "pmid": "12887140",
-     "who": "Magill 2003",
      "result": "benefit"
     },
     {
@@ -411,8 +406,8 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Seven of 12 trials found better memory, and the clearest ones were in the cold or on a hard version of a task. But the trials are tiny, several come from the same two labs, and the one trial in people over 60 went the other way, with worse memory at higher doses.",
-   "effect_number": "No pooled estimate exists. Of 12 trials: 7 found a benefit, 2 found it only in part of the sample, 2 found nothing, 1 found worse memory. Trials ran 8 to 49 people.",
+   "grade_reason": "Six of 11 trials found better memory, and the clearest ones were in the cold or on a hard version of a task. But the trials are tiny, several come from the same two labs, and the one trial in people over 60 went the other way, with worse memory at higher doses.",
+   "effect_number": "No pooled estimate exists. Of 11 trials: 6 found a benefit, 2 found it only in part of the sample, 2 found nothing, 1 found worse memory. Trials ran 8 to 49 people.",
    "safety_label": null,
    "real_life": "In the clearest cold-water trial, people scored 18 percent lower on a memory matching task than in the warm; on tyrosine they scored like their warm day.",
    "groups": [
@@ -2161,7 +2156,7 @@
   "Maresh 2001, 'Supplemental tyrosine and vigilance performance in a normoxic hypobaric environment', exists only as a PsycEXTRA dataset record we could not open, so it is not in the Alertness count.",
   "The Blood Pressure count is a floor. Colzato 2014, Steenbergen 2015 and Shurtleff 1994 all list blood pressure or heart rate among their measures but do not report the result in what we could open, so they are not counted.",
   "No case report of harm from a tyrosine supplement was found, but the searches were PubMed only; poison center and FDA adverse event sources were not reachable from this session.",
-  "Magill 2003 is now excluded from the Alertness count because its abstract gives no tyrosine-specific vigilance result against placebo. The same abstract is the only basis for counting it a benefit in the Memory row (running memory) and in Cognition, so those two counts rest on the same wording; the full text is closed access and was not opened. Settle it before launch: if Magill comes out of Memory too, that row becomes 6 of 11 positive and still a C.",
+  "Magill 2003: the abstract says tyrosine improved several tests without naming them. It counts as a benefit in Cognition and is left out of Memory and Alertness. The full text is closed access and was not opened.",
   "The 300 mg per kg gut-symptom sentence in side_effects is now sourced to Solon-Junior 2026 (12 cyclists, GI discomfort questionnaire, no difference from placebo). Tumilty 2020, which used 300 and 400 mg per kg, reports no gut symptoms at all and stays closed access, so nothing we opened covers tolerability at 400 mg per kg."
  ],
  "search_log": [

@@ -58,6 +58,7 @@ Record five inputs; `validate.py` works out the letter from them.
    | Insulin Sensitivity (HOMA-IR score) | 1, house rule | 0.3 |
    | Muscle Mass (kg lean mass, alongside the standardized effect) | 1.5, house rule | 0.3 |
    | Endurance, time trials (%) | 2, house rule | 1 |
+   | Erectile Function (points on the 25 to 30-point erection score) | 5, what men with moderate problems need to notice | 2, what men with mild problems need |
    | Anxiety, Hamilton scale (0 to 56) | 3, house rule, matched to the depression line | 1.5 |
    | Anxiety, sliding scale (0 to 100) | 10, house rule, matched to the pain line | 5 |
    | Sleep Duration (minutes a night) | 30, house rule | 15 |

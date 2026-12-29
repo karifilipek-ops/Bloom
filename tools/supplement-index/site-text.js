@@ -24,7 +24,7 @@ const measured = (t) => t && (/\bSMD\b/.test(t) ? end(t) + " SMD is a score for 
 const LOOKED_UP = /\bScite\b|before publishing|No DOI|Record taken from PubMed|title and index record|^Not checked|funding not checked|we have not (?:read|opened) it/i;
 const WHERE = [/\s*\((?:Scite )?methods (?:section|excerpt)\)/gi, /\s*\((?:author )?affiliations? (?:from|in) (?:OpenAlex|the PubMed record)\)/gi, /\s*\((?:PubMed publication type|per abstract|per OpenAlex|stated in (?:the )?(?:abstract|full text))\)/gi, /,? (?:per|according to) (?:OpenAlex(?: affiliations)?|PubMed|the author affiliations)(?=[.;,]|$)/gi, / in OpenAlex\b/gi, /, PMID \d+(?=\))/g, /; contents not opened/gi, /; we have not (?:read|opened) it/gi];
 function funding(t) {
-  const f = [], k = []; t = (t || "").replace(/OpenAlex lists (.+?) as funder/, "$1 is listed as funder");
+  const f = [], k = []; t = (t || "").replace(/OpenAlex lists (.+?) as (?:a )?funder/, "$1 is listed as funder");
   for (let s of sentences(WHERE.reduce((x, re) => x.replace(re, ""), t || ""))) {
     if (/\bcorrections?\b/i.test(s) && !/fund|patent|advisory|disclos/i.test(s)) { if (!/author(?:'s name|.? affiliations)/i.test(s)) k.push(end(cap(tidy(s.replace(/\s*\((?:PMID|10\.)[^)]*\)/g, ""))))); continue; }
     if (LOOKED_UP.test(s)) continue;
