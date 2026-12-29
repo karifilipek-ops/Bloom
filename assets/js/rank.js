@@ -368,7 +368,7 @@
   var HALF = { value: "weight", reps: "reps" };      // the form's name for each half of the set, and the ruler's
   var EASY_REPS = 5, liftAt = "", lift = RankLift.mount($("rk-lift"), { weight: 185, reps: EASY_REPS, unit: "lb", step: 5, min: 10, max: 785 }, function (now, field) {
     if (field === "weight") $("value").value = now.weightSet ? RankLift.format(now.weight) : "";
-    else mine().reps = $("reps").value = now.repsSet ? now.reps : "";
+    mine().reps = $("reps").value = now.repsSet ? now.reps : "";      // a weight brings its reps with it
     if (owing || $("rk-error")) clearError();
   });
   function drawLift(eg, step) {
@@ -581,14 +581,16 @@
   });
 
   function askSet(gaps) {
-    var shown = gaps.map(function (n) { return lift.part(HALF[n]).getAttribute("aria-valuetext").split(",")[0].replace(" ", "\u00a0"); }).join(" or "), e;
-    e = new T.Problem(gaps[0], (gaps.length > 1 ? "Enter the weight you lifted and your reps." : gaps[0] === "value" ? "Enter the weight you lifted." : "Enter how many reps you did.") + " If " + shown + " is right, tap it.");
+    var need = gaps.join(), shown = gaps.filter(function (n) { return HALF[n]; }).map(function (n) { return lift.part(HALF[n]).getAttribute("aria-valuetext").split(",")[0].replace(" ", "\u00a0"); }).join(" for ");
+    var what = { "value,reps": gaps[0] === "sex" ? "enter the weight you lifted and your reps." : "enter the weight and reps.", value: "enter the weight you lifted.", reps: "enter how many reps you did." }[need.replace(/^sex,?/, "")], e;
+    e = new T.Problem(gaps[0], !what ? "Choose male or female." : gaps[0] === "sex" ? "Choose male or female, then " + what
+      : what.replace("e", "E") + " If " + shown + " is right, tap " + (gaps.length > 1 ? "the weight." : "it."));
     e.fields = gaps; return e;
   }
   function noHeight() { return new T.Problem("height", "Set your height. If " + $("height").textContent + " is right, tap it."); }
-  // Muscle Mass needs three things, and a lift two. Whatever is still missing is asked for at once, so nobody is told off twice.
+  // Muscle Mass needs three things, and so does a lift. Whatever is still missing is asked for at once, so nobody is told off twice.
   function missing() {
-    var out = [];
+    var out = test.kind === "lift" && !A.sex ? ["sex"] : [];
     if (!(parseFloat($("value").value) > 0)) out.push("value");
     if (test.kind === "lift") return mine().reps ? out : out.concat("reps");
     if (!A.height) out.push("height");
@@ -626,7 +628,6 @@
       }
     } else score = value;
     if (test.kind === "lift") {
-      var gaps = missing(); if (gaps.length) throw askFor(gaps);
       if (+m.reps !== Math.round(+m.reps)) throw new T.Problem("reps", "Enter whole reps only.");
       if (+m.reps < 1) throw new T.Problem("reps", "Enter at least 1 rep.");
       if (!(+m.reps <= 12)) throw new T.Problem("reps", "Use a set of 1 to 12 reps. The estimate is too rough past that.");
@@ -647,6 +648,7 @@
     edited = null; lift.stop(); keep();
     try {
       // checked in the order the form asks. The limits are the same for men and women.
+      var gaps = test.kind === "lift" ? missing() : []; if (gaps.length) throw askFor(gaps);
       if (!A.sex) throw new T.Problem("sex", "Choose male or female.");
       // lifters or runners first, then everyone. On the way back from signing in: whichever they were looking at.
       var among = wish && wish.test === test.id && wish.among !== test.crowd ? "" : test.crowd || "";
@@ -661,12 +663,12 @@
     }
   }
   function problem(e, quiet) {     // quiet: the note they are already answering, now shorter. Nothing scrolls under their finger
-    var id = e.field;
-    var set = test.kind === "lift" && HALF[id];
-    B.error(entry, e.message, set ? "rk-lift" : id); lift.wrong(set ? (e.fields || [id]).map(function (n) { return HALF[n]; }).join(" ") : "");
+    var id = e.field, half = test.kind === "lift" ? HALF : {}, set = half[id];
+    function box(n) { return half[n] ? lift.part(half[n]) : $(n); }
+    B.error(entry, e.message, set ? "rk-lift" : id); lift.wrong((e.fields || [id]).map(function (n) { return half[n] || ""; }).join(" ").trim());
     owing = e.fields && (quiet || e.fields.length > 1) ? { test: test.id, note: e.message } : null;
-    (e.fields || []).forEach(function (n) { if (n !== id) { var f = set ? lift.part(HALF[n]) : $(n); f.closest(".field").classList.add("field-invalid"); f.setAttribute("aria-invalid", "true"); f.setAttribute("aria-describedby", ((f.getAttribute("aria-describedby") || "") + " rk-error").trim()); } });
-    var el = set ? lift.part(set) : $(id);
+    (e.fields || []).forEach(function (n) { if (n !== id) { var f = box(n); f.closest(".field").classList.add("field-invalid"); f.setAttribute("aria-invalid", "true"); f.setAttribute("aria-describedby", ((f.getAttribute("aria-describedby") || "") + " rk-error").trim()); } });
+    var el = box(id);
     if (!el) return;
     if (el.matches(".seg")) el = el.querySelector("button");
     if (el.tagName === "INPUT" || id === "height" || set) el.setAttribute("aria-invalid", "true");

@@ -79,6 +79,7 @@
 
   // ---------- the control ----------
   // host: an empty element. first: { weight, weightSet, reps, repsSet, unit, step, min, max }. onEdit(state, "weight" | "reps"): the visitor changed it.
+  // Setting the weight takes the reps shown under it too: people who did 5 were told to enter their reps with a 5 on the screen (Dec 2026).
   function mount(host, first, onEdit) {
     var s = Object.assign({}, first), at = s.weight, press = null, timer = 0, frame = 0, typing = false, wrong = "";
     var calm = global.matchMedia("(prefers-reduced-motion: reduce)");
@@ -103,7 +104,8 @@
     function off(id, yes) { part[id].setAttribute("aria-disabled", yes ? "true" : "false"); }
     function put(field, value) {      // theirs from now on, even when it is the number that was suggested
       if (s[field] === value && s[field + "Set"]) return;
-      s[field] = value; s[field + "Set"] = true; onEdit(Object.assign({}, s), field);
+      s[field] = value; s[field + "Set"] = true; if (field === "weight") s.repsSet = true;
+      onEdit(Object.assign({}, s), field);
     }
     function rest() { cancelAnimationFrame(frame); at = s.weight; }
     // The number is chosen before the ruler finishes moving, so a quick "See where I rank" sends the final one.
@@ -174,7 +176,7 @@
       var p = finish(); if (p.button && (p.left || e.timeStamp) - p.since > 1000) return;      // a real hold, let go into a scroll: keep it
       var field = p.id.charAt(0) === "w" ? "weight" : "reps", set = field + "Set";
       if (s[field] === p.was[field] && s[set] === p.was[set]) return;
-      s[field] = p.was[field]; s[set] = p.was[set]; rest(); render(); onEdit(Object.assign({}, s), field);
+      s = p.was; rest(); render(); onEdit(Object.assign({}, s), field);
     }
 
     // ---------- a weight between the marks: tap the number and type it ----------

@@ -172,9 +172,9 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
   More than one rep is labelled "Est 1RM"; a true single is "1RM".
 - **The weight ruler and rep stepper** (`rank-lift.js`, Tony's approved "01D, option C", Dec 2026) is how they are entered. The ruler moves in 5 lb or 2.5 kg marks, from 10 lb / 2.5 kg to the record
   the What If stops at (`loads()` in `rank-tests.js`); reps are 1 to 12. `#value` and `#reps` are still in the form, hidden, as its record, so checking, converting, saving and ranking don't know the ruler exists.
-  It opens on a suggestion, drawn dim, that doesn't count until it is moved or tapped, the way Height does. Tapping the big number types an exact weight, and a weight between two marks stays exactly as it was
+  It opens on a suggestion, drawn dim, that doesn't count until it is moved or tapped, the way Height does. Setting the weight takes the reps shown beside it too; setting the reps doesn't take the weight. Tapping the big number types an exact weight, and a weight between two marks stays exactly as it was
   until the weight itself is moved. A thumb that scrolls the page from on top of it changes nothing. Closing the form without an answer forgets the set, or goes back to the one behind the result.
-  Pressing the button with both numbers untouched asks for both in one note, which shortens as they are answered.
+  Pressing the button too soon asks for everything missing in one note, sex included, which shortens as it is answered.
 - **Saving.** The Save button presses the site's own save card (`BMAuth.saveResult()`). The page hands over its own
   result through `window.BMSaveSource`; rows are saved as `rank`, and the profile shows the latest under "Where you
   rank". It appears only while accounts are on; until then Share fills the row.
