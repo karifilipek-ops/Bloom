@@ -575,6 +575,10 @@
   // ----- arriving -----
   function land(e) {
     var vt = e && e.viewTransition, st = null, el = null, h = head();
+    // "Built by Tony" is no part of any trip (it sits under the layers), so when it is on the screen it would snap in at the end: it fades in instead
+    if (vt && !still) vt.ready.then(function () { return vt.finished; }).then(function () {
+      var ft = document.querySelector(".site-footer"); if (ft && ft.animate) ft.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: "ease-out" });
+    }).catch(function () {});
     // This page's content gets its own layer in the transition (sky.js does the same; this is in time even when
     // that script is not): without it the content sits under the sky until the transition is over.
     var m = document.querySelector("main");
