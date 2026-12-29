@@ -1,7 +1,7 @@
 {
  "slug": "vitamin-b-complex",
  "name": "Vitamin B-Complex",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "If you eat normally, it probably won't give you more energy. It lowers homocysteine, but that hasn't meant fewer heart attacks. Check the label for B6: too much for months can damage your nerves.",
@@ -78,7 +78,7 @@
      "year": 2019,
      "journal": "Nutrients",
      "type": "meta-analysis",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "B vitamin supplementation benefited stress (n = 958, SMD = 0.23, 95% CI = 0.02, 0.45, p = 0.03)",
      "funding_or_coi": null
     },
@@ -192,7 +192,7 @@
    "direction": "improves",
    "studies": 5,
    "studies_min": true,
-   "studies_basis": "Our own count: Carroll 2000, Schlebusch 2000, Kennedy 2010, White 2015 and Hallert 2009. The first four tested Berocca and are on the Multivitamin page too. We took its well-being result from the 2019 review.",
+   "studies_basis": "Our own count: Carroll 2000, Schlebusch 2000, Kennedy 2010, White 2015 and Hallert 2009. The first four tested Berocca and are on the Multivitamin page too. Hallert counts as split because the 2019 review says its gain showed up only in people who started out low.",
    "counted_trials": [
     {
      "pmid": "10907676",
@@ -217,7 +217,7 @@
     {
      "pmid": "19154566",
      "who": "Hallert 2009",
-     "result": "benefit"
+     "result": "split"
     }
    ],
    "participants": 718,
@@ -225,9 +225,9 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Four of five trials saw a gain and one was split. But four tested Berocca, and the other was in people with celiac disease. In a larger review, one mood questionnaire often improved and another never did.",
+   "grade_reason": "Three of five trials saw a gain and two were split. But four tested Berocca, and the other was in people with celiac disease. In a larger review, one mood questionnaire often improved and another never did.",
    "safety_label": null,
-   "effect_number": "Young 2019: 3 of 5 trials positive on the General Health Questionnaire, 0 of 5 on total POMS score (mostly multivitamins). White 2015: low-mood subscale better (P = 0.018), total mood no different. Hallert 2009: well-being better, P < 0.01.",
+   "effect_number": "Young 2019: 3 of 5 trials positive on the General Health Questionnaire, 0 of 5 on total POMS score (mostly multivitamins). White 2015: low-mood subscale better (P = 0.018), total mood no different. Hallert 2009: well-being better (P < 0.01), but the 2019 review says only in the 23 people who started out low.",
    "real_life": "The men in one trial reported more get-up-and-go after 33 days on Berocca. That's a rating on a form, not a changed life.",
    "groups": [
     {
@@ -244,7 +244,7 @@
     },
     {
      "group": "People with celiac disease",
-     "finding": "57 adults finished 6 months of folic acid, B6 and B12 or a dummy pill. Well-being improved on the vitamins. People with celiac disease can run low on B vitamins, so this may not apply to you."
+     "finding": "57 adults finished 6 months of folic acid, B6 and B12 or a dummy pill. Well-being improved on the vitamins, but only in the 23 who felt worst at the start. People with celiac disease can run low on B vitamins, so this may not apply to you."
     }
    ],
    "dose": "One high-B tablet a day, or 800 mcg folic acid with 500 mcg B12 and 3 mg B6",
@@ -737,7 +737,7 @@
      "year": 2019,
      "journal": "Nutrients",
      "type": "meta-analysis",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "there was no effect on anxiety (n = 562, SMD = 0.03, 95% CI = -0.13, 0.20, p = 0.71)",
      "funding_or_coi": null
     },
@@ -776,7 +776,7 @@
      "year": 2019,
      "journal": "Nutrients",
      "type": "meta-analysis",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "there was no effect on anxiety (n = 562, SMD = 0.03, 95% CI = -0.13, 0.20, p = 0.71)",
      "funding_or_coi": null
     },
@@ -1760,8 +1760,9 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "worsens",
-   "studies": 7,
-   "studies_basis": "Seven trials of folic acid with B12 (some with B6) that tracked cancer. Two Norwegian trials were analyzed together, so there are six results. The Vitamin B12 page describes the same seven trials but does not count them, because none tested B12 alone.",
+   "studies": 8,
+   "studies_min": true,
+   "studies_basis": "At least eight trials of folic acid with B12 (most with B6) that tracked cancer. Two Norwegian trials were analyzed together, so there are seven results. HOST's cancer result comes from the 2013 pool. HOPE-2 and VITRO tracked cancer too, but we found no overall result for either on its own. VISP did as well, but it compared a high dose with a low one, so it isn't counted. The Vitamin B12 page describes seven of these eight trials but does not count them, because none tested B12 alone.",
    "counted_trials": [
     {
      "pmid": "19920236",
@@ -1797,16 +1798,21 @@
      "pmid": "20571015",
      "who": "SEARCH 2010",
      "result": "none"
+    },
+    {
+     "pmid": "17848650",
+     "who": "Jamison 2007 (HOST, from a review)",
+     "result": "none"
     }
    ],
-   "participants": 37500,
+   "participants": 39600,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Three of seven trials of folic acid with B12, some with B6 too, saw more cancer and four didn't. A separate study linked years of high-dose B6 or B12 to lung cancer in men, most of all in smokers. It isn't settled, but smokers have a reason to be careful.",
+   "grade_reason": "Of the eight trials of folic acid with B12 we could check, most with B6 too, three saw more cancer and five didn't. A separate study linked years of high-dose B6 or B12 to lung cancer in men, most of all in smokers. It isn't settled, but smokers have a reason to be careful.",
    "safety_label": "Possible risk for smokers",
-   "effect_number": "Any cancer: HR 1.21 (95% CI 1.03 to 1.41; two Norwegian trials), 1.25 (1.00 to 1.53; B-PROOF), 0.97 (0.79 to 1.18; WAFACS), RR 0.86 (0.70 to 1.07; VITATOPS), HR 1.15 (0.85 to 1.55; SU.FOL.OM3), 11.2% vs 10.6% (SEARCH). Folic acid pool, 13 trials: RR 1.06 (0.99 to 1.13). Lung cancer in men, 10 years: B6 over 20 mg a day HR 1.82 (1.25 to 2.65), B12 over 55 mcg a day HR 1.98 (1.32 to 2.97).",
+   "effect_number": "Any cancer: HR 1.21 (95% CI 1.03 to 1.41; two Norwegian trials), 1.25 (1.00 to 1.53; B-PROOF), 0.97 (0.79 to 1.18; WAFACS), RR 0.86 (0.70 to 1.07; VITATOPS), HR 1.15 (0.85 to 1.55; SU.FOL.OM3), 11.2% vs 10.6% (SEARCH), RR 0.94 (99% CI 0.61 to 1.47; HOST). Folic acid pool, 13 trials: RR 1.06 (0.99 to 1.13). B-PROOF, colon and rectal cancer: HR 1.77 (1.08 to 2.90); 13-trial pool RR 1.07 (99% CI 0.83 to 1.37). Lung cancer in men, 10 years: B6 over 20 mg a day HR 1.82 (1.25 to 2.65), B12 over 55 mcg a day HR 1.98 (1.32 to 2.97).",
    "real_life": "In the two Norwegian trials, 100 in 1,000 people got cancer on folic acid and B12, against 84 in 1,000 without, over about 6 years. Pool 13 folic acid trials and the gap shrinks to 77 against 73 in 1,000, which could be chance.",
    "groups": [
     {
@@ -1823,14 +1829,18 @@
     },
     {
      "group": "Why our Vitamin B12 page says Unclear",
-     "finding": "It covers the same trials. They tested the mix, never B12 on its own, so they're a caution about B-complexes but can't settle anything about B12 alone."
+     "finding": "It covers most of the same trials. They tested the mix, never B12 on its own, so they're a caution about B-complexes but can't settle anything about B12 alone."
     },
     {
      "group": "Lung cancer in the trials",
      "finding": "The extra cancers in Norway were mostly lung cancers, in people given folic acid with B12. B6 wasn't to blame there. The pool of 13 trials found no rise in lung cancer."
+    },
+    {
+     "group": "Colon cancer in the trials",
+     "finding": "In one Dutch trial of older adults, 34 in 1,000 got colon or rectal cancer after taking folic acid and B12, against 20 in 1,000 on a dummy pill. An earlier pool of 13 folic acid trials found no clear rise."
     }
    ],
-   "dose": "400 to 2,500 mcg folic acid with B12 in the trials; high-dose B6 or B12 in the US study",
+   "dose": "400 to 2,500 mcg folic acid with B12 in most trials, 40,000 mcg in one; high-dose B6 or B12 in the US study",
    "duration": "2 to 10 years",
    "plain_english": "For most people, the evidence doesn't show that B vitamins cause cancer. But if you smoke or used to, especially if you're a man, there's a warning sign with years of high doses and no proven upside. A basic multivitamin wasn't linked to it. If a doctor treats you for a shortage, keep going.",
    "sources": [
@@ -1869,9 +1879,33 @@
      "read": "abstract",
      "finding_quote": "Allocation to B vitamins was associated with a higher risk of overall cancer [171 (13.6%) vs. 143 (11.3%)",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "17848650",
+     "doi": "10.1001/jama.298.10.1163",
+     "title": "Effect of homocysteine lowering on mortality and vascular disease in advanced chronic kidney disease and end-stage renal disease: a randomized controlled trial",
+     "first_author": "Jamison",
+     "year": 2007,
+     "journal": "JAMA",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Participants received a daily capsule containing 40 mg of folic acid, 100 mg of pyridoxine hydrochloride (vitamin B6), and 2 mg of cyanocobalamin (vitamin B12) or a placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22240654",
+     "doi": "10.1136/bmjopen-2011-000653",
+     "title": "Cancer risk with folic acid supplements: a systematic review and meta-analysis",
+     "first_author": "Wien",
+     "year": 2012,
+     "journal": "BMJ Open",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "A meta-analysis of 10 RCTs showed a borderline significant increase in frequency of overall cancer in the folic acid group compared to controls.",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A pool of 13 folic acid trials (49,621 people) found no clear rise in cancer overall or in lung cancer. Four of the seven trials here agree. In a large study of women, high-dose B6 users had slightly less lung cancer.",
+   "counter_evidence": "A pool of 13 folic acid trials (49,621 people) found no clear rise in cancer overall or in lung cancer. Five of the eight trials here agree. In a large study of women, high-dose B6 users had slightly less lung cancer.",
    "counter_sources": [
     {
      "pmid": "23352552",
@@ -1881,7 +1915,7 @@
      "year": 2013,
      "journal": "Lancet",
      "type": "meta-analysis",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "there was no significant effect of folic acid supplementation on the incidence of cancer of the large intestine, prostate, lung, breast, or any other specific site.",
      "funding_or_coi": null
     },
@@ -2549,15 +2583,13 @@
  "unsure": [
   "Fatigue: graded No effect because 4 of 5 trials saw no gain, but the trials conflict and an expert could call it mixed.",
   "Homocysteine: the newest pool (heart patients) gives -2.36, so it is Small here, while the Vitamin B12 page says Moderate (-4.15). Large single trials fall between 2.3 and 4.8. The letter is the same.",
-  "Stroke: kept at small, C. Two pools clear the 5% line (both 10% fewer), three can't rule out no effect, and the drop is missing where flour is fortified. For US readers alone it would be No effect. The 2026 pool says its own exploratory check didn't confirm the flour difference.",
+  "Stroke: kept at small, C. Two pools clear the 5% line (both 10% fewer), three can't rule out no effect, and the drop is missing where flour is fortified. For US readers alone it would be No effect. The 2026 pool says its own exploratory check didn't confirm the flour difference. A 2026 network pool (PMID 41615868, abstract only) puts folic acid, B6 and B12 together at 0.86 (0.77 to 0.95). It isn't counted among the five reviews on the page; the letter stays C.",
   "Mood: Schlebusch 2000 is counted here but only under Stress on the Multivitamin page. The two pages should be matched.",
-  "Cancer Risk: Caution here and Unclear on the Vitamin B12 page, from the same seven trials, because they tested the mix and never B12 alone. In the US study of men, the lung cancer link was at least as strong for B12 as for B6.",
-  "Australian and UK B6 limits come from the full texts of Chan 2026 and Staiger 2026. The regulator's final notice (25 November 2025) turned up only in search results: tga.gov.au doesn't open for us. Check it before launch.",
+  "Cancer Risk: Caution here and Unclear on the Vitamin B12 page, mostly from the same trials, because they tested the mix and never B12 alone. In the US study of men, the lung cancer link was at least as strong for B12 as for B6. The B12 page still says seven trials; this page now says eight, adding HOST.",
+  "Cancer Risk: HOPE-2 (5,522 people) and VITRO (701) tracked cancer, but no paper we could open gives either trial's overall result. HOPE-2 had 50 against 37 colon and rectal cancers (PMID 26131763). The count is a floor.",
   "Vitamin B6 may also lower phenytoin and phenobarbital levels. The only report we found is a 1976 letter with no readable text (PMID 55569), so the page doesn't say it.",
-  "Pregnancy: the advice to start at least a month before comes from the US task force, as quoted in a 2026 paper. We couldn't open the task force's own page.",
   "Endurance: Read 1983 (PMID 6632856) tested a B-complex on endurance but has no readable abstract, so it is not counted.",
-  "Scite check pending: its daily limit was used up on 2026-12-23. All DOIs were checked with OpenAlex instead: every one matched, none flagged as retracted.",
-  "Several trials were read as abstracts only, including most of the heart and cognition trials."
+  "Some trials were read as abstracts only, including most of the heart and cognition trials. Cochrane 2017, Clarke 2010, SEARCH, B-PROOF and Hallert 2009 were closed to us."
  ],
  "search_log": [
   {

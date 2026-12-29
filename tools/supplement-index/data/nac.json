@@ -1,7 +1,7 @@
 {
  "slug": "nac",
  "name": "NAC (N-Acetylcysteine)",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "Worth asking your doctor about if you have chronic bronchitis or COPD, where it slightly cuts flare-ups. For lifting, hangovers or \"liver detox,\" save your money. It's a real hospital medicine for acetaminophen (Tylenol) overdose, but an overdose needs the emergency room, not a supplement.",
@@ -641,9 +641,9 @@
    "applies_to": "Women with PCOS",
    "effect": "mixed",
    "direction": "improves",
-   "studies": 5,
+   "studies": 11,
    "studies_min": true,
-   "studies_basis": "Hand count of trials that compared NAC with placebo or no NAC and that still stand. It's a floor. Left out: three PCOS trials that journals have retracted (Nasr 2010, Maged 2015, El Sharkwy 2019), one with a 2021 editor's note (Badawy 2007), and trials that only compared NAC with metformin.",
+   "studies_basis": "Hand count of trials that compared NAC with placebo or no NAC and that still stand: seven found a benefit and four didn't. It's a floor. Left out: three PCOS trials that journals have retracted (Nasr 2010, Maged 2015, El Sharkwy 2019), one with a 2021 editor's note (Badawy 2007), one whose own paper disagrees on whether 150 women took part in all or in each group (Alalfy 2019, which favored NAC), and trials that only compared NAC with another medicine such as metformin. Aubead 2025 gives percentages and no total, so its 192 women are worked out from those. Dabbaghi Ghaleh 2016 has no PubMed ID or DOI, so it is counted but not listed as a source.",
    "counted_trials": [
     {
      "pmid": "15705376",
@@ -669,28 +669,58 @@
      "pmid": "39415242",
      "who": "Fang 2024: 230 women on fertility medicine, no placebo pill (pregnancy)",
      "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Teimouri 2020: 317 women on letrozole, no placebo pill (pregnancy)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Aubead 2025: about 192 women on letrozole (ovulation, pregnancy)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28835936",
+     "who": "Behrouzi Lak 2017: 97 women on fertility medicine having insemination, no placebo pill (pregnancy)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Ghomian 2018: 66 women on clomiphene, no placebo pill (pregnancy)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Waseem 2021: 60 women on clomiphene, no placebo pill (ovulation)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Dabbaghi Ghaleh 2016: 40 women on letrozole, no placebo pill (ovulation, pregnancy)",
+     "result": "none"
     }
    ],
-   "participants": 750,
+   "participants": 1522,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "C",
-   "grade_reason": "Single trials look good, but the reviews don't agree with them: hormones didn't clearly change against placebo. Several trials behind the good headlines have been retracted, and in two head-to-head trials metformin did far better.",
-   "effect_number": "Against placebo: testosterone SMD 0.43 (95% CI -0.20 to 1.07), and no clear change in FSH, LH or estradiol (Viña 2025, 22 studies). Pregnancy OR 1.55 (0.98 to 2.47), ovulation OR 1.77 (0.76 to 4.14) (Devi 2020). The 2025 review includes trials that have been retracted.",
+   "grade_reason": "Trials are split, and so are the reviews. A 2020 review of 15 trials found no clear gain in ovulation or pregnancies, and hormones didn't clearly change against placebo. Several trials behind the good headlines have been retracted, and metformin did far better in two of the five head-to-head trials we found that tracked ovulation.",
+   "effect_number": "Against placebo: no clear change in FSH, LH or estradiol. Testosterone, with placebo and other medicines pooled together: SMD 0.43 (95% CI -0.20 to 1.07), no clear change (Viña 2025, 22 studies). Pregnancy OR 1.55 (0.98 to 2.47), ovulation OR 1.77 (0.76 to 4.14) (Devi 2020). The 2025 review includes trials that have been retracted.",
    "real_life": "In 150 women who hadn't responded to clomiphene, about 49% ovulated with NAC added and about 1% with a placebo added. Don't bank on that, though: in a later trial of similar women, only 20% ovulated with NAC, against 69% with metformin.",
    "groups": [
     {
-     "group": "Added to fertility medicine, against placebo",
-     "finding": "Three placebo trials found more ovulation, and all three found more pregnancies too."
+     "group": "Added to fertility treatment, against the treatment alone or with a placebo",
+     "finding": "Split. Of 11 trials, six found more pregnancies and one found better eggs and embryos. Four found no clear difference, including one of 97 women having insemination."
     },
     {
      "group": "Against metformin",
-     "finding": "Worse in two trials: 20% against 69% ovulated in one, and 7% against 52% in the other."
+     "finding": "Mixed. Much worse in two trials: 20% against 69% ovulated in one, and 7% against 52% in the other. Three others found no clear winner: NAC came out slightly ahead in one of 108 women, and in the largest of the three (169 women) 23% got pregnant on NAC and 35% on metformin, a gap that could be chance."
     }
    ],
    "dose": "1,200 to 1,800 mg a day",
    "duration": "5 days a cycle, or up to about 6 weeks or three treatment cycles",
-   "plain_english": "NAC might help a bit when it's added to ovulation medicine, but don't pick it over standard treatment. Metformin clearly beat it in two head-to-head trials of women who hadn't responded to clomiphene. The research also has a trust problem, because several of the trials have been retracted. If you want to get pregnant, see a fertility doctor first.",
+   "plain_english": "NAC might help a bit when it's added to ovulation medicine, but don't pick it over standard treatment. Metformin clearly beat it in two head-to-head trials of women who hadn't responded to clomiphene, though three other trials found no clear winner. The research also has a trust problem, because several of the trials have been retracted. If you want to get pregnant, see a fertility doctor first.",
    "sources": [
     {
      "pmid": "39861414",
@@ -799,10 +829,142 @@
      "read": "abstract",
      "finding_quote": "Statement of Retraction: The adjuvant effect of metformin and N-acetylcysteine to clomiphene citrate in induction of ovulation in patients with Polycystic Ovary Syndrome",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "39415242",
+     "doi": "10.1186/s13048-024-01528-8",
+     "title": "N-acetylcysteine supplementation improves endocrine-metabolism profiles and ovulation induction efficacy in polycystic ovary syndrome",
+     "first_author": "Fang YQ",
+     "year": 2024,
+     "journal": "Journal of ovarian research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "significantly greater clinical pregnancy rates per OI cycle and cumulative clinical pregnancy rates per patient (p < 0.005)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.15296/ijwhr.2021.13",
+     "title": "Comparison of the Effect of Letrozole Alone With Letrozole Plus N-Acetylcysteine on Pregnancy Rate in Patients With Polycystic Ovarian Syndrome: A Randomized Clinical Trial",
+     "first_author": "Teimouri B",
+     "year": 2020,
+     "journal": "International Journal of Women's Health and Reproduction Sciences",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the pregnancy rate was 14.6% (n = 23) and 7.5% (n = 12) in the intervention and control groups, respectively (P = 0.046)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.24200/jogcr.10.9.667",
+     "title": "Combination of N-Acetylcysteine and letrozole in Induction of Ovulation for Infertile Women with Polycystic Ovarian Syndrome",
+     "first_author": "Aubead NM",
+     "year": 2025,
+     "journal": "Journal of Obstetrics, Gynecology and Cancer Research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Pregnancy success was significantly higher (P=0.029) in group A than in group B (17 vs. 7), respectively",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28835936",
+     "doi": "10.29252/ijrm.15.4.203",
+     "title": "N-acetyl cysteine in ovulation induction of PCOS women underwent intrauterine insemination: An RCT",
+     "first_author": "Behrouzi Lak T",
+     "year": 2017,
+     "journal": "International journal of reproductive biomedicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "there was no significant difference between two groups regarding pregnancy rate (p=0.09)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.15296/ijwhr.2019.31",
+     "title": "Comparison of Pregnancy Rate in Patients With Polycystic Ovary Syndrome Treated With Clomiphene Alone and in Combination With N-acetyl Cysteine: A Randomized Clinical Trial",
+     "first_author": "Ghomian N",
+     "year": 2018,
+     "journal": "International Journal of Women's Health and Reproduction Sciences",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the addition of NAC to clomiphene treatment was not associated with an increased chance of pregnancy in patients with PCOS-related infertility",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.53350/pjmhs211561253",
+     "title": "Comparison of Clomiphene Citrate Plus N-Acetyl Cysteine and Clomiphene Citrate Alone for Induction of Ovulation in Polycystic Ovary Syndrome",
+     "first_author": "Waseem S",
+     "year": 2021,
+     "journal": "Pakistan Journal of Medical and Health Sciences",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "This study could not find any clinical superiority for clomiphene citrate plus N-acetyl cysteine versus clomiphene citrate alone in term of ovulation rate",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Two small trials found NAC did about as well as metformin on extra hair and irregular periods, or better on blood sugar and cholesterol. So metformin's lead is clearest for ovulation.",
+   "counter_evidence": "Three head-to-head trials found no clear winner between NAC and metformin on ovulation or pregnancies, and a 2020 review of 10 trials found no clear difference in pregnancies. Two small trials found NAC did about as well as metformin on extra hair and irregular periods, or better on blood sugar and cholesterol. A 2026 review of 8 trials says NAC does raise ovulation and pregnancy rates, but we could only read its summary.",
    "counter_sources": [
+    {
+     "pmid": "28698075",
+     "doi": "10.1016/j.jogoh.2017.07.004",
+     "title": "Comparison of metformin and N-acetyl cysteine, as an adjuvant to clomiphene citrate, in clomiphene-resistant women with polycystic ovary syndrome",
+     "first_author": "Nemati M",
+     "year": 2017,
+     "journal": "Journal of gynecology obstetrics and human reproduction",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "In the first and second cycles, ovulation and pregnancy rates in patients treated with NAC were slightly higher than those received metformin",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.4103/injms.injms_373_26",
+     "title": "Metformin versus N-acetylcysteine Combined with Clomiphene Citrate for Improving Insulin Resistance in Infertile Women with Polycystic Ovary Syndrome: A Randomized Controlled Trial",
+     "first_author": "Saxena P",
+     "year": 2026,
+     "journal": "Indian Journal of Medical Specialities",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Clinical pregnancy rates were higher with metformin (34.9% vs. 22.9%), although the difference was not statistically significant",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.33545/gynae.2018.v2.i3c.90",
+     "title": "Comparison of N-acetyl cysteine with metformin on clinical profile in anovulatory infertile women with PCOS",
+     "first_author": "Abhilashi K",
+     "year": 2018,
+     "journal": "International Journal of Clinical Obstetrics and Gynaecology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Both treatments led to significant improvement in menstrual pattern and ovulation. The efficacy of the two drugs was equal.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31749393",
+     "doi": "10.1080/09513590.2019.1689553",
+     "title": "Comparison of the efficacy between NAC and metformin in treating PCOS patients: a meta-analysis.",
+     "first_author": "Song Y",
+     "year": 2020,
+     "journal": "Gynecological endocrinology : the official journal of the International Society of Gynecological Endocrinology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "there was no significant difference in pregnancy rate, serum LH level, fasting insulin, and LH/FSH ratio",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.66060/ajfer.v1i4.26",
+     "title": "N-Acetylcysteine for Improving Fertility and Metabolic Outcome in Polycystic Ovary Syndrome: A Systematic Review and Meta-Analysis",
+     "first_author": "Chusna SM",
+     "year": 2026,
+     "journal": "Asian Journal of Fertility Endocrinology and Reproduction",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "NAC-based interventions significantly improved pregnancy rates and ovulation rates",
+     "funding_or_coi": null
+    },
     {
      "pmid": "26654154",
      "doi": "10.3109/09513590.2015.1115974",
@@ -2239,7 +2401,7 @@
   },
   {
    "claim": "It's a proven fertility booster",
-   "reality": "The proof is shakier than it looks. At least four NAC fertility trials in women have been retracted, and the biggest one in men carries a formal warning. In women with PCOS, metformin clearly beat it in two head-to-head trials. It may help when added to ovulation medicine, so bring it up with your fertility doctor and don't go it alone.",
+   "reality": "The proof is shakier than it looks. At least four NAC fertility trials in women have been retracted, and the biggest one in men carries a formal warning. In women with PCOS, metformin clearly beat it in two head-to-head trials, while three others found no clear winner. It may help when added to ovulation medicine, so bring it up with your fertility doctor and don't go it alone.",
    "sources": [
     {
      "pmid": "37422702",
@@ -2287,6 +2449,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Metformin alone is an effective drug in inducing ovulation in clomiphene citrate-resistant polycystic ovary syndrome, whereas N-acetyl cysteine alone is not",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28698075",
+     "doi": "10.1016/j.jogoh.2017.07.004",
+     "title": "Comparison of metformin and N-acetyl cysteine, as an adjuvant to clomiphene citrate, in clomiphene-resistant women with polycystic ovary syndrome",
+     "first_author": "Nemati M",
+     "year": 2017,
+     "journal": "Journal of gynecology obstetrics and human reproduction",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "In the first and second cycles, ovulation and pregnancy rates in patients treated with NAC were slightly higher than those received metformin",
      "funding_or_coi": null
     }
    ]
@@ -2487,17 +2661,18 @@
   }
  ],
  "unsure": [
-  "Scite check pending: the daily limit was used up. Cited DOIs were checked in OpenAlex instead (see search log).",
   "FDA status: www.fda.gov and public-inspection.federalregister.gov couldn't be opened from this session. PRE-LAUNCH CHECK: web search results mention a 2022 FDA enforcement policy and a November 2026 proposed rule (Federal Register document 2026-23351, docket FDA-2025-N-2699) that would make NAC a lawful supplement. We couldn't open either one, so the page mentions neither. It rests only on Winterlind 2024 and Steen 2026. Open both pages before publishing, because a final rule would change the FDA myth.",
   "The Poison Control, 911 and 988 numbers are standard US numbers added from general knowledge, not from a cited paper.",
   "Bronchitis count: Cai 2026 pooled 11 trials for flare-ups but its text doesn't say which of its 14 trials those are. Two reviews contain older trials it left out, so 12 is a floor.",
   "Liver Enzymes has no cut-off in RUBRIC.md. It was graded on whether trials beat their comparison group. Counting every liver condition together would give about 4 trials with a benefit and 5 without, which would be Mixed and C.",
   "OCD, Cravings and PCOS Symptoms have no cut-off in RUBRIC.md either, so the standardized effect rule was used.",
   "Muscle Damage: the text of Sadowski 2024 says 5 of its studies gave NAC by mouth and 15 by vein, but its own table shows roughly the reverse. We followed the table, which lists all six creatine kinase trials as oral.",
-  "Barekat 2016 and Fang 2024 had no placebo pill. Ramadan 2026 and Oliveira 2019 were open-label.",
+  "Barekat 2016 and Fang 2024 had no placebo pill, and neither did five of the PCOS trials added on 2026-12-29 (see counted_trials). Ramadan 2026 and Oliveira 2019 were open-label.",
   "Badawy 2007 (PCOS) carries a 2021 editor's note whose text we couldn't read, so it was left out and not called retracted.",
   "Sadowski 2026 in Scientific Reports has no PubMed ID that we could find. It was read as an abstract through OpenAlex and Consensus.",
-  "Whether NAC is allowed under current WADA rules wasn't confirmed, so the page doesn't say."
+  "Whether NAC is allowed under current WADA rules wasn't confirmed, so the page doesn't say.",
+  "PCOS Symptoms: the two trials where metformin clearly beat NAC (Abu Hashim 2010, Elnashar 2007) still stand, but Retraction Watch lists several other fertility trials by the same first authors as retracted. If either one falls, the metformin lines need rewriting.",
+  "Dabbaghi Ghaleh 2016 (letrozole plus NAC, 40 women, no benefit) was read as an abstract through OpenAlex and has no PubMed ID or DOI we could find, so it is counted but not cited."
  ],
  "search_log": [
   {
@@ -2574,6 +2749,16 @@
    "tool": "OpenAlex",
    "query": "resolve_references on the cited DOIs (all matched, none flagged as retracted; the retracted trials are cited only through their notices)",
    "results": 99
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "works with acetylcysteine in the title about polycystic and (letrozole or metformin or clomiphene or placebo) - second reader's trial sweep",
+   "results": 51
+  },
+  {
+   "tool": "PubMed",
+   "query": "(acetylcysteine OR \"N-acetyl cysteine\") AND (\"polycystic ovary\" OR PCOS) AND (randomized OR trial)",
+   "results": 39
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "slug": "coq10",
  "name": "CoQ10",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "Most healthy people can skip it: it won't make you fitter, and it hasn't clearly given healthy people more energy. It's worth a talk with your doctor if you get migraines or have heart failure. For statin muscle pain, the trials disagree and the most careful one found nothing.",
@@ -1299,7 +1299,7 @@
    "groups": [
     {
      "group": "People with diabetes or prediabetes",
-     "finding": "A 2026 review of 20 trials found no clear change."
+     "finding": "11 trials in a 2026 review found no clear change."
     }
    ],
    "dose": "Mostly 100 to 200 mg a day",
@@ -1507,9 +1507,9 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The average drop is small and the trials vary a lot. All of them were in people with a health problem.",
+   "grade_reason": "The average drop is small, the trials vary a lot, and in the newest review it nearly disappears without one small trial. All the trials were in people with a health problem.",
    "safety_label": null,
-   "effect_number": "CRP: 0.44 mg/L lower (95% CI 0.09 to 0.79), 15 comparisons. A 2017 review: 0.35 mg/L lower (95% CI 0.05 to 0.64). For scale, our line for a change that matters is 0.3.",
+   "effect_number": "CRP: 0.44 mg/L lower (95% CI 0.09 to 0.79), 15 comparisons. Leave out one trial of 70 women with diabetes and it's 0.09 lower (95% CI 0.25 lower to 0.07 higher), not clear. A 2017 review: 0.35 mg/L lower (95% CI 0.05 to 0.64). For scale, our line for a change that matters is 0.3.",
    "real_life": "A small dip on a blood test. We found nothing showing you'd feel it.",
    "groups": [
     {
@@ -1519,7 +1519,7 @@
    ],
    "dose": "60 to 400 mg a day",
    "duration": "8 weeks to 6 months",
-   "plain_english": "CRP is a blood marker that goes up when your body is inflamed. CoQ10 lowered it a little in people with diabetes, heart disease and similar problems. We can't promise the same for healthy people. A lower number also hasn't been shown to mean fewer illnesses.",
+   "plain_english": "CRP is a blood marker that goes up when your body is inflamed. CoQ10 lowered it a little in people with diabetes, heart disease and similar problems, but in the newest review most of that drop comes from one small trial. We can't promise the same for healthy people. A lower number also hasn't been shown to mean fewer illnesses.",
    "sources": [
     {
      "pmid": "42192187",
@@ -1555,6 +1555,18 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "This meta-analysis provides evidence for CoQ10 supplementation to reduce the level of inflammatory mediators in the general population",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29365333",
+     "doi": "10.1055/s-0043-124183",
+     "title": "Effects of Coenzyme Q10 Supplementation on Serum Values of Gamma-glutamyl transferase, Pseudocholinesterase, Bilirubin, Ferritin, and High-Sensitivity C-Reactive Protein in Women with Type 2 Diabetes.",
+     "first_author": "Gholami M",
+     "year": 2019,
+     "journal": "Experimental and clinical endocrinology & diabetes : official journal, German Society of Endocrinology [and] German Diabetes Association",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "to evaluate the effects of CoQ10 supplementation on serum values of gamma-glutamyl transferase (GGT), pseudocholinesterase (PchE), bilirubin, ferritin, and high-sensitivity c-reactive protein (hs-CRP)",
      "funding_or_coi": null
     }
    ],
@@ -2183,21 +2195,16 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Scite check pending: the daily Scite limit ran out. DOIs were checked in OpenAlex and against PubMed notices instead, which may miss a correction.",
   "Heart failure has no row (medical use in serious illness, lead's ruling). It is covered in talk_to_clinician_first. The hospital result of Q-SYMBIO isn't firm: P = 0.033 in the 2014 abstract, but 8% vs 14%, P = 0.067, in the European paper, so we only mention deaths.",
   "Q-SYMBIO: we confirmed the capsules were Pharma Nord's from the open European subgroup paper. The main paper's funding statement is behind a paywall, so cash funding is not confirmed either way.",
-  "Blood Pressure: Karimi 2025 counts the Q-SYMBIO European subgroup as a separate trial from Q-SYMBIO. We assumed both sit in the 43 trials for the top number and removed one. The people total is our own sum from its table.",
   "Sperm Quality: Safarinejad 2009 (PMID 19447425) and 2012 (PMID 22704112) carry expressions of concern (PMIDs 36626312 and 36626336), so neither is counted or cited. The abstract of Balercia 2009 doesn't print the comparison with placebo; we took the authors' conclusion.",
-  "Sperm Quality: Bakri 2026 says 9 trials in the abstract and lists 8 in its table.",
   "Muscle Pain: the abstract of Caso 2007 gives only within-group results (pain down 40% on CoQ10, up 9% on vitamin E). If the full paper shows a clear gap between groups, it moves from none to benefit and the tally becomes 5 of 9. The grade would not change.",
   "Muscle Pain: Dohlmann 2022 reports no effect, but Kovacic 2025 calculates a small clear benefit (0.5 points) from its data. We went with the trial's own conclusion.",
   "Migraines: Dahri 2019 (45 women) and Dahri 2023 (84 women) may be one project or two. Counting both would make 4 trials, still a C.",
   "Endurance and Muscle Damage lean on abstracts, because the full reviews were not open. Counts may be low.",
   "Prices weren't checked. The page says so.",
-  "Blood Glucose: we dropped the numbers from Liang 2022 (PMID 35958521). It pools a trial that was later retracted (Gholnari 2018, PMID 29111905) and one under an expression of concern (Samimi 2017, PMID 27911471). The main review, Rezagholizadeh 2026, lists neither.",
   "Fertility: the separate results of 7 Chinese trials were not readable, only their pooled result. If any of them showed a clear gain alone, the tally changes but the grade stays C.",
   "Fertility: not counted, because we could only read the abstract. Kuai 2026 (doi 10.23977/medbm.2026.040120, 240 women) reports 81% pregnant on one branded ubiquinol against 18% untreated, which is hard to believe, and gives no test for that gap. Dawoud 2024 (doi 10.7196/sajog.2024.v30i1.1595, 168 women) names no pregnancy result. Chandra 2026 (doi 10.33545/gynae.2026.v10.i4u.2681) was published with its results section left as a placeholder.",
-  "Fertility: Caballero 2016 is a conference abstract, and its result (odds ratio 1.24, 95% CI 0.34 to 4.45) comes from Shang 2024.",
   "Preeclampsia (1 trial, 235 women) is covered under safety and has no row. Add one if the lead wants it: D, too little research."
  ],
  "search_log": [

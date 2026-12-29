@@ -1,0 +1,406 @@
+{
+ "slug": "coq10",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "33620550",
+   "who": "Farsi 2021 (retracted 2022, duplication; ulcerative colitis)",
+   "in": "Blood Pressure: Karimi 2025 lists 'Farsi et al. (2021)', 86 people. The numbers most likely come from its sister paper (PMID 33996654, not in either notice list), because the retracted abstract reports no blood pressure and the sister does. We did not see Karimi's reference entry, so this is an inference.",
+   "effect_on_us": "1 of about 42 trials. We saw no result with it left out. C stays, since consistency is already low. No change."
+  },
+  {
+   "pmid": "30251010",
+   "who": "Fallah 2018 (expression of concern 2020, not retracted)",
+   "in": "Inflammation: Zhang 2026 pools the sister report, Fallah 2019 (PMID 30774846, same size, dose and patients, no notice of its own). Liu 2022 (second LDL and triglycerides review) and Collares 2026 cite the 2018 paper.",
+   "effect_on_us": "60 of 776 people in the CRP pool. C stays, D stays. No change."
+  },
+  {
+   "pmid": "26385228",
+   "who": "Raygan 2015 (expression of concern 2020, not retracted)",
+   "in": "Cited by Fan 2017 (our 2017 CRP number) and Liu 2022. Can't tell if it was pooled: both are closed to us. Not in Zhang 2026 or Rezagholizadeh 2026.",
+   "effect_on_us": "No letter rests on it."
+  },
+  {
+   "pmid": "27911471",
+   "who": "Samimi 2017 (expression of concern 2023, not retracted)",
+   "in": "Cited by Liu 2022. Not in Zhang 2026 or Rezagholizadeh 2026.",
+   "effect_on_us": "No letter rests on it. The page already dropped Liang 2022 partly because of it."
+  },
+  {
+   "pmid": "29111905",
+   "who": "Gholnari 2018 (retracted 2024)",
+   "in": "Not in Zhang 2026, Karimi 2025 or Rezagholizadeh 2026. Not checked in Liu 2022 or Collares 2026.",
+   "effect_on_us": "Already handled: Liang 2022's numbers were dropped."
+  },
+  {
+   "pmid": "24813752",
+   "who": "El Refaeey 2014 (retracted 2023)",
+   "in": "none of ours; the page already leaves it out of Fertility, and neither Lin 2024 nor Shang 2024 lists it",
+   "effect_on_us": "none"
+  },
+  {
+   "pmid": "19447425",
+   "who": "Safarinejad 2009 (expression of concern)",
+   "in": "none; already left out and disclosed. Bakri 2026 also left out two trials over unresolved journal concerns.",
+   "effect_on_us": "none"
+  },
+  {
+   "pmid": "22704112",
+   "who": "Safarinejad 2012 (expression of concern)",
+   "in": "none; already left out and disclosed",
+   "effect_on_us": "none"
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "42192187",
+   "doi": "10.1155/jdr/5587445",
+   "how": "full_text",
+   "for": "Inflammation, LDL, Triglycerides",
+   "confirms": true,
+   "note": "Numbers match. New: the CRP drop depends on one trial (c1 to c3). LDL holds when any one trial is left out; triglycerides don't, already a D."
+  },
+  {
+   "pmid": "40495903",
+   "doi": "10.1016/j.ijcrp.2025.200424",
+   "how": "full_text",
+   "for": "Blood Pressure",
+   "confirms": true,
+   "note": "-3.48 (-5.27 to -1.70), 43 trials, matches its results text. The abstract says -3.44 and Table 2 -3.34: the paper disagrees with itself slightly, no difference to a visitor. Lists Mortensen 2014 and 2019 separately, as we assumed."
+  },
+  {
+   "pmid": "42642774",
+   "doi": "10.1186/s40360-025-01002-1",
+   "how": "full_text",
+   "for": "Blood Glucose, LDL and Triglycerides groups",
+   "confirms": true,
+   "note": "All match except LDL, which rests on 11 trials, not 20 (c4)."
+  },
+  {
+   "pmid": "42510537",
+   "doi": "10.3390/antiox15070806",
+   "how": "full_text",
+   "for": "Inflammation, Blood Pressure, healthy older adults",
+   "confirms": true,
+   "note": "No difference in CRP or blood pressure."
+  },
+  {
+   "pmid": "40878114",
+   "doi": "10.5534/wjmh.250159",
+   "how": "full_text",
+   "for": "Sperm Quality",
+   "confirms": true,
+   "note": "CoQ10 alone: 4.93 (-2.22 to 12.09) and 1.43 (-8.51 to 11.38). Pregnancy result comes from two carnitine mixes with 20 and 40 mg. All match."
+  },
+  {
+   "pmid": "39019217",
+   "doi": "10.1016/j.advnut.2024.100273",
+   "how": "full_text",
+   "for": "Fertility",
+   "confirms": true,
+   "note": "CoQ10 pregnancy OR 2.22 (1.57 to 3.14), 6 trials, 666 women. Caballero OR 1.24 (0.34 to 4.45). Match."
+  },
+  {
+   "pmid": "39129455",
+   "doi": "10.1080/07853890.2024.2389469",
+   "how": "full_text",
+   "for": "Fertility",
+   "confirms": true,
+   "note": "OR 1.84 (1.33 to 2.53), 6 trials, all in China, none blinded. One trial, Xu 2023, is 900 of the 1,529 women. Match."
+  },
+  {
+   "pmid": "33402403",
+   "doi": "10.1136/bmjopen-2020-039358",
+   "how": "full_text",
+   "for": "Migraines",
+   "confirms": true,
+   "note": "-1.52 (-2.40 to -0.65), 5 trials, 259 people. Match."
+  },
+  {
+   "pmid": "36091835",
+   "doi": "10.3389/fphar.2022.883251",
+   "how": "full_text",
+   "for": "Fatigue",
+   "confirms": true,
+   "note": "CoQ10 alone -0.552 (-0.863 to -0.241); healthy -0.351 (-0.756 to 0.053); two of three healthy trials paid for by Kaneka. Match."
+  },
+  {
+   "pmid": "28179205",
+   "doi": "10.1016/j.phrs.2017.01.032",
+   "how": "abstract",
+   "for": "Inflammation, 2017 review",
+   "confirms": true,
+   "note": "-0.35 (-0.64 to -0.05). Match."
+  },
+  {
+   "pmid": "36337001",
+   "doi": "10.1210/clinem/dgac585",
+   "how": "abstract",
+   "for": "LDL, second review",
+   "confirms": true,
+   "note": "-3.03 (-5.25 to -0.81). Match."
+  },
+  {
+   "pmid": "29365333",
+   "doi": "10.1055/s-0043-124183",
+   "how": "abstract",
+   "for": "Gholami 2018, the trial that carries the CRP result",
+   "confirms": true,
+   "note": "70 women finished. Its abstract lists sugar, LDL and ferritin as lower on CoQ10 and doesn't mention CRP, one more reason for care."
+  },
+  {
+   "pmid": "36130103",
+   "doi": "10.1093/advances/nmac100",
+   "how": "abstract",
+   "for": "Blood Pressure, second review",
+   "confirms": true,
+   "note": "-4.77 (-6.57 to -2.97). Match."
+  },
+  {
+   "pmid": "42798689",
+   "doi": "10.1007/s13205-026-05076-4",
+   "how": "abstract",
+   "for": "Endurance, Muscle Damage",
+   "confirms": true,
+   "note": "VO2max SMD 0.03, 7 studies. No full text open."
+  },
+  {
+   "pmid": "41630501",
+   "doi": "10.1080/10408398.2026.2624477",
+   "how": "abstract",
+   "for": "Blood Glucose",
+   "confirms": true,
+   "note": "Agrees with the page."
+  },
+  {
+   "pmid": "42985988",
+   "doi": "10.1111/head.70268",
+   "how": "abstract",
+   "for": "Migraines",
+   "confirms": true,
+   "note": "Agrees with the page."
+  },
+  {
+   "pmid": "17723077",
+   "doi": "10.1592/phco.27.9.1237",
+   "how": "abstract",
+   "for": "Blood clots and warfarin",
+   "confirms": true,
+   "note": "171 warfarin patients, OR 3.69 (1.88 to 7.24). Match."
+  },
+  {
+   "pmid": "17493470",
+   "doi": "10.1016/j.amjcard.2006.12.063",
+   "how": "abstract",
+   "for": "Muscle Pain, Caso 2007",
+   "confirms": true,
+   "note": "Within-group results only. Full text not open."
+  },
+  {
+   "pmid": "",
+   "doi": "10.23977/medbm.2026.040120",
+   "how": "abstract",
+   "for": "Fertility, Kuai 2026",
+   "confirms": true,
+   "note": "81% vs 18% as the page's notes say. Not in PubMed. Rightly left out."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/inflammation/effect_number",
+   "now": "CRP: 0.44 mg/L lower (95% CI 0.09 to 0.79), 15 comparisons. A 2017 review: 0.35 mg/L lower (95% CI 0.05 to 0.64). For scale, our line for a change that matters is 0.3.",
+   "should_be": "CRP: 0.44 mg/L lower (95% CI 0.09 to 0.79), 15 comparisons. Leave out one trial of 70 women with diabetes and it's 0.09 lower (95% CI 0.25 lower to 0.07 higher), not clear. A 2017 review: 0.35 mg/L lower (95% CI 0.05 to 0.64). For scale, our line for a change that matters is 0.3.",
+   "why": "Our main review says its CRP result stops being clear, and falls below our 0.3 line, when one trial is left out. The page shows the headline number as if it were stable.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "42192187",
+     "doi": "10.1155/jdr/5587445",
+     "quote": "For CRP, the pooled estimate lost statistical significance when omitting Gholami et al. (WMD = −0.09 mg/L; 95% CI: −0.25, 0.07) [63]."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/inflammation/grade_reason",
+   "now": "The average drop is small and the trials vary a lot. All of them were in people with a health problem.",
+   "should_be": "The average drop is small, the trials vary a lot, and without one small trial it nearly disappears. All of them were in people with a health problem.",
+   "why": "This is the biggest reason to doubt the drop and the reason line doesn't give it. C stays: both full pools clear 0.3 and consistency is already low.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "42192187",
+     "doi": "10.1155/jdr/5587445",
+     "quote": "For CRP, the pooled estimate lost statistical significance when omitting Gholami et al. (WMD = −0.09 mg/L; 95% CI: −0.25, 0.07) [63]."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/inflammation/plain_english",
+   "now": "CRP is a blood marker that goes up when your body is inflamed. CoQ10 lowered it a little in people with diabetes, heart disease and similar problems. We can't promise the same for healthy people. A lower number also hasn't been shown to mean fewer illnesses.",
+   "should_be": "CRP is a blood marker that goes up when your body is inflamed. CoQ10 lowered it a little in people with diabetes, heart disease and similar problems, but most of that drop comes from one small trial. We can't promise the same for healthy people. A lower number also hasn't been shown to mean fewer illnesses.",
+   "why": "Most visitors read only this line, and it says CoQ10 lowered CRP with no hint that one trial carries the result.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "42192187",
+     "doi": "10.1155/jdr/5587445",
+     "quote": "For CRP, the pooled estimate lost statistical significance when omitting Gholami et al. (WMD = −0.09 mg/L; 95% CI: −0.25, 0.07) [63]."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/ldl-cholesterol/groups/0/finding",
+   "now": "A 2026 review of 20 trials found no clear change.",
+   "should_be": "11 trials in a 2026 review found no clear change.",
+   "why": "20 is the size of the whole review. Only 11 of its trials measured LDL.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "42642774",
+     "doi": "10.1186/s40360-025-01002-1",
+     "quote": "Overall effect 11 -6.93 (-19.74, 5.88) 0.289"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Scite check pending: the daily Scite limit ran out. DOIs were checked in OpenAle",
+   "verdict": "settled",
+   "note": "Every source was compared with Retraction Watch and PubMed notices on 2026-12-29."
+  },
+  {
+   "line": "Heart failure has no row (medical use in serious illness, lead's ruling). It is ",
+   "verdict": "accept",
+   "note": "Lead's ruling. Covered under who should ask a doctor."
+  },
+  {
+   "line": "Q-SYMBIO: we confirmed the capsules were Pharma Nord's from the open European su",
+   "verdict": "accept",
+   "note": "The page doesn't claim cash funding."
+  },
+  {
+   "line": "Blood Pressure: Karimi 2025 counts the Q-SYMBIO European subgroup as a separate ",
+   "verdict": "settled",
+   "note": "Opened Karimi 2025: its table lists Mortensen 2014 (420) and Mortensen 2019 (231) separately, so 42 is right. The people total is still our own sum."
+  },
+  {
+   "line": "Sperm Quality: Safarinejad 2009 (PMID 19447425) and 2012 (PMID 22704112) carry e",
+   "verdict": "accept",
+   "note": "Both still under concern. Bakri 2026 also dropped two trials for journal concerns."
+  },
+  {
+   "line": "Sperm Quality: Bakri 2026 says 9 trials in the abstract and lists 8 in its table",
+   "verdict": "settled",
+   "note": "Opened Bakri 2026: the paper contradicts itself, 9 in the abstract and 8 in its table. The page's numbers are the CoQ10-only ones, from 4 and 3 trials."
+  },
+  {
+   "line": "Muscle Pain: the abstract of Caso 2007 gives only within-group results (pain dow",
+   "verdict": "accept",
+   "note": "Abstract re-read, still within-group only, full paper closed. Letter wouldn't change."
+  },
+  {
+   "line": "Muscle Pain: Dohlmann 2022 reports no effect, but Kovacic 2025 calculates a smal",
+   "verdict": "accept",
+   "note": "Mixed and C either way."
+  },
+  {
+   "line": "Migraines: Dahri 2019 (45 women) and Dahri 2023 (84 women) may be one project or",
+   "verdict": "accept",
+   "note": "C either way, and the page says the papers may overlap."
+  },
+  {
+   "line": "Endurance and Muscle Damage lean on abstracts, because the full reviews were not",
+   "verdict": "accept",
+   "note": "Lu 2026 has no open full text. A 2026 trial in 40 older adults (PMID 41604113) also found no VO2max gain."
+  },
+  {
+   "line": "Prices weren't checked. The page says so.",
+   "verdict": "accept",
+   "note": "The page says so."
+  },
+  {
+   "line": "Blood Glucose: we dropped the numbers from Liang 2022 (PMID 35958521). It pools ",
+   "verdict": "settled",
+   "note": "Opened Rezagholizadeh 2026: its table lists neither trial."
+  },
+  {
+   "line": "Fertility: the separate results of 7 Chinese trials were not readable, only thei",
+   "verdict": "accept",
+   "note": "Opened both reviews; neither prints the seven results outside a picture of the chart, and the trials aren't in PubMed. C stays: unblinded, and the 4 readable trials show no clear gain."
+  },
+  {
+   "line": "Fertility: not counted, because we could only read the abstract. Kuai 2026 (doi ",
+   "verdict": "accept",
+   "note": "Kuai abstract re-read, PDF refused. Leaving it out is right."
+  },
+  {
+   "line": "Fertility: Caballero 2016 is a conference abstract, and its result (odds ratio 1",
+   "verdict": "settled",
+   "note": "Opened Shang 2024, Table 4: 1.24 (0.34 to 4.45), 78 women, 1 trial."
+  },
+  {
+   "line": "Preeclampsia (1 trial, 235 women) is covered under safety and has no row. Add on",
+   "verdict": "accept",
+   "note": "Covered under safety. A D row would add nothing a visitor can use."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.clausiuspress.com/assets/default/article/2026/12/12/article_1797078013.pdf",
+   "would_settle": "Kuai 2026's own numbers and funding",
+   "matters": false
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12150111/",
+   "would_settle": "Which Farsi 2021 paper Karimi 2025 pooled (reference 32), and any leave-one-out result",
+   "matters": false
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Opened Zhang 2026 in full. Section 3.7 gives -0.09 (-0.25 to 0.07) without Gholami. Its table lists two Gholami trials, and only the one with 35 women per group measured CRP, so '70 women with diabetes' is right (PMID 29365333, abstract).",
+   "evidence_pmids": [
+    "42192187",
+    "29365333"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "partly",
+   "why": "True of the newest review only. Fan 2017 came out before the Gholami trial and still found 0.35 mg/L lower, so the line now says 'in the newest review'. Worked the letter out again: one pool over the 0.3 line and one under it without that trial is 'small' with low consistency, so C. 'Mixed' would also be a C.",
+   "evidence_pmids": [
+    "42192187",
+    "28179205"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "partly",
+   "why": "Same evidence and same limit: 0.44 falls to 0.09 without one trial in Zhang 2026, but the older review doesn't depend on it. Added 'in the newest review'.",
+   "evidence_pmids": [
+    "42192187",
+    "28179205"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "Opened Rezagholizadeh 2026 in full. Table 3 lists 11 studies for LDL: -6.93 (-19.74 to 5.88). 20 is the size of the whole review. The blood sugar and triglycerides rows already use the right counts (18 and 12). LDL stays a D.",
+   "evidence_pmids": [
+    "42642774"
+   ]
+  }
+ ],
+ "second_reader_notes": [
+  "The five lines marked settled were checked again before they were removed: Karimi 2025 lists Mortensen 2014 and 2019 separately, Bakri 2026 says both 9 and 8, Rezagholizadeh 2026 lists neither Gholnari nor Samimi, and Shang 2024 Table 4 gives 1.24 (0.34 to 4.45). The Scite line follows CHECK.md.",
+  "Karimi 2025 section 3.5 says its blood pressure result stayed stable when any one trial was left out, so the retracted Farsi 2021 paper can't be carrying the C. This answers part of the blocked item on PMC12150111."
+ ]
+}

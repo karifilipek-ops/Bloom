@@ -1,0 +1,312 @@
+{
+ "slug": "alpha-gpc",
+ "checked": "2026-12-29",
+ "retracted": [],
+ "opened": [
+  {
+   "pmid": "29042830",
+   "doi": "10.1186/s12970-017-0196-5",
+   "how": "full_text",
+   "for": "Power Output, Muscle Strength, Reaction Time",
+   "confirms": true,
+   "note": "No difference from placebo. 48 men in all, but one of the four groups of 12 took caffeine, so 36 bear on alpha-GPC. Null either way."
+  },
+  {
+   "pmid": "26582972",
+   "doi": "10.1186/s12970-015-0103-x",
+   "how": "full_text",
+   "for": "Muscle Strength",
+   "confirms": true,
+   "note": "13 men; lower body +98.8 vs -39.0 N, p=0.044; upper body p=0.127."
+  },
+  {
+   "pmid": "36235623",
+   "doi": "10.3390/nu14193970",
+   "how": "full_text",
+   "for": "Power Output",
+   "confirms": true,
+   "note": "12 women; 465 vs 407 W and 338 vs 304 W."
+  },
+  {
+   "pmid": "39683633",
+   "doi": "10.3390/nu16234240",
+   "how": "full_text",
+   "for": "Cognition, Memory, Reaction Time, Mood, Power Output, Muscle Strength",
+   "confirms": true,
+   "note": "Stroop +13.0 / +10.8 vs +5.2; N-Back null; mood p=0.649; bench force overall p=0.159 (630 mg vs placebo p=0.043 in an uncorrected follow-up); growth hormone null."
+  },
+  {
+   "pmid": "34207484",
+   "doi": "10.3390/nu13062091",
+   "how": "full_text",
+   "for": "Mood",
+   "confirms": true,
+   "note": "39 analysed, 400 mg at bedtime; motivation better at night only, anxiety no effect."
+  },
+  {
+   "pmid": null,
+   "doi": "10.1186/1550-2783-12-S1-P41",
+   "how": "full_text",
+   "for": "Cognition, Reaction Time, Mood, Power Output",
+   "confirms": true,
+   "note": "Conference abstract, all there is. 20 people, nothing against placebo."
+  },
+  {
+   "pmid": "39300341",
+   "doi": "10.1186/s12877-024-05366-7",
+   "how": "full_text",
+   "for": "Cognition and Memory (patients)",
+   "confirms": true,
+   "note": "ADAS-cog -2.34 vs -0.97, p=0.048; MoCA p=0.105; memory domain p=0.034; delayed recall p=0.844."
+  },
+  {
+   "pmid": "36683513",
+   "doi": "10.3233/JAD-221189",
+   "how": "full_text",
+   "for": "Cognition (patients)",
+   "confirms": true,
+   "note": "MD 3.50 (0.36 to 6.63), I2 98%."
+  },
+  {
+   "pmid": "34817582",
+   "doi": "10.1001/jamanetworkopen.2021.36008",
+   "how": "full_text",
+   "for": "Stroke",
+   "confirms": true,
+   "note": "HR 1.46, matched 1.43; matched events 13.0% vs 9.3%. The 2026 correction is already in the text; numbers unchanged."
+  },
+  {
+   "pmid": "40155153",
+   "doi": "10.1016/j.tjpad.2025.100059",
+   "how": "full_text",
+   "for": "Dementia, Stroke (other side)",
+   "confirms": true,
+   "note": "AD HR 0.899, vascular 0.832, stroke 0.83/0.85. Its stroke-type codes look swapped (I61 called ischemic), so our ischemic/hemorrhagic labels in effect_number follow the paper but may be reversed. The two numbers are nearly equal, so no change."
+  },
+  {
+   "pmid": "39548376",
+   "doi": "10.1186/s12877-024-05531-y",
+   "how": "full_text",
+   "for": "Dementia",
+   "confirms": true,
+   "note": "People who already have dementia; not evidence for healthy people. Not needed on the page."
+  },
+  {
+   "pmid": "42131868",
+   "doi": "10.2903/j.efsa.2026.10008",
+   "how": "abstract",
+   "for": "Safety",
+   "confirms": true,
+   "note": "203.7 mg a day judged safe above age 3, including pregnancy. Full text also searched for pregnancy, stroke and side effects: matches."
+  },
+  {
+   "pmid": "12637119",
+   "doi": "10.1016/s0149-2918(03)90023-3",
+   "how": "abstract",
+   "for": "Cognition (patients)",
+   "confirms": true,
+   "note": "Matches."
+  },
+  {
+   "pmid": "24898643",
+   "doi": "10.3233/JAD-140150",
+   "how": "abstract",
+   "for": "Cognition (patients)",
+   "confirms": true,
+   "note": "Matches."
+  },
+  {
+   "pmid": "39703111",
+   "doi": "10.1111/dom.16131",
+   "how": "abstract",
+   "for": "Cognition (patients)",
+   "confirms": true,
+   "note": "Matches."
+  },
+  {
+   "pmid": "33855653",
+   "doi": "10.1007/s40266-021-00852-8",
+   "how": "abstract",
+   "for": "Cognition (patients)",
+   "confirms": true,
+   "note": "Matches; no benefit."
+  },
+  {
+   "pmid": "2071257",
+   "doi": null,
+   "how": "abstract",
+   "for": "Memory",
+   "confirms": true,
+   "note": "Matches."
+  },
+  {
+   "pmid": null,
+   "doi": "10.71781/25961",
+   "how": "abstract",
+   "for": "Power Output",
+   "confirms": true,
+   "note": "French summary; no effect on jumps. Matches."
+  },
+  {
+   "pmid": null,
+   "doi": "10.51015/jdl.2025.5.5",
+   "how": "abstract",
+   "for": "Memory",
+   "confirms": false,
+   "note": "Kamioka 2025, 21 e-sports players, 2 weeks. Reports a working-memory gain after 1 g; the abstract doesn't say it beat placebo. The page hides this from visitors: see c1 and c2."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/memory/plain_english",
+   "now": "We found one memory trial in healthy people under normal conditions, and alpha-GPC didn't help. The better-known results come from older people with memory disease. Those don't carry over to you.",
+   "should_be": "We found one memory trial in healthy people that gave a clear answer, and alpha-GPC didn't help. A second small trial, in 21 e-sports players, reported better scores on a short memory test, but its summary doesn't say it beat placebo. The better-known results come from older people with memory disease. Those don't carry over to you.",
+   "why": "The page says we found one trial and it didn't help, while our own notes know of a second that reports a gain. A visitor should hear about it. It stays uncounted and D holds either way (3 trials or fewer).",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.51015/jdl.2025.5.5",
+     "quote": "1g of α-GPC significantly increased the rate of correct responses in a 3-back task, a cognitive task involving working memory, after ingestion."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/memory/grade_reason",
+   "now": "Only one small trial tested memory in healthy people under normal conditions, and it found no difference.",
+   "should_be": "Only one small trial in healthy people gave a clear result against placebo, and it found no difference.",
+   "why": "\"Only one small trial tested memory\" isn't true: Kamioka 2025 tested it too. Goes with c1.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.51015/jdl.2025.5.5",
+     "quote": "1g of α-GPC significantly increased the rate of correct responses in a 3-back task, a cognitive task involving working memory, after ingestion."
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Scite check pending: the daily limit was used up on 2026-12-23. All DOIs and PMI",
+   "verdict": "settled",
+   "note": "Every source was compared with Retraction Watch on 2026-12-29; PubMed notices and the csv show nothing for alpha-GPC."
+  },
+  {
+   "line": "South Korea ordered large placebo trials of choline alfoscerate in mild cognitiv",
+   "verdict": "matters",
+   "note": "Both registry records reopened 2026-12-29: no results posted, no paper in PubMed or OpenAlex. A web search summary again says the July 2026 press reported a missed main goal; the news pages are blocked, so nothing can be quoted. Cognition still tells visitors that patient trials 'look better'. A paper or a press page opened by hand would settle it. The Cognition grade is for healthy people and stays D."
+  },
+  {
+   "line": "The Cruse 2018 thesis (Eastern Kentucky University, encompass.eku.edu/etd/518) i",
+   "verdict": "matters",
+   "note": "Full thesis blocked at EKU and CORE. Mood C depends on it: without it Mood is D. A search snippet also mentions a 12% gain in upper-body power; if that was against placebo, Power Output becomes 5 of 7 null, not 6, and stays D."
+  },
+  {
+   "line": "The Kamioka 2025 e-sports trial (21 people) couldn't be opened in full. It could",
+   "verdict": "accept",
+   "note": "J-STAGE full text is blocked; abstract read. It can't move a D (3 trials or fewer). c1 and c2 tell visitors about it."
+  },
+  {
+   "line": "St-Arnaud 2018 was read only as a summary (French). Its registry entry (NCT02886",
+   "verdict": "accept",
+   "note": "Thesis blocked; summary is clear on jumps. One more thinking trial couldn't lift Cognition above D."
+  },
+  {
+   "line": "Two finished trials with no results posted yet: NCT07267845 (81 active adults, 3",
+   "verdict": "accept",
+   "note": "Both registry records reopened 2026-12-29: completed, no results posted. Nothing to add until they publish; worth a recheck in 2027."
+  },
+  {
+   "line": "Maldonado 2019 was read only as a summary. It is the single trial behind Muscle ",
+   "verdict": "accept",
+   "note": "Abstract reread and matches. One trial is a D whatever the full paper says."
+  },
+  {
+   "line": "Ziegenfuss 2008 and Parker 2015 are conference abstracts that never became full ",
+   "verdict": "accept",
+   "note": "Can't be removed; the page labels them as conference abstracts."
+  },
+  {
+   "line": "The 50% powder filler (silica, starch or mannitol) is described only on sellers'",
+   "verdict": "accept",
+   "note": "The page says only 'filler', which is honest."
+  },
+  {
+   "line": "Sport status rests on a 2025 review (Pokrywka) that relied on certification bodi",
+   "verdict": "accept",
+   "note": "The page's wording is no stronger than the review it cites."
+  },
+  {
+   "line": "Lee 2021 correction (JAMA Netw Open, Sept 2026, 10.1001/jamanetworkopen.2026.394",
+   "verdict": "settled",
+   "note": "PubMed erratum 42783376 confirmed and already applied in the PMC text; hazard ratios unchanged."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://encompass.eku.edu/etd/518",
+   "would_settle": "Cruse 2018: mood, reaction errors, push-up force and power against placebo (Mood C or D)",
+   "matters": true
+  },
+  {
+   "url": "https://core.ac.uk/download/232639816.pdf",
+   "would_settle": "Second copy of Cruse 2018",
+   "matters": true
+  },
+  {
+   "url": "https://www.asiae.co.kr/en/article/2026070117244432209",
+   "would_settle": "Press report of the Korean trials' missed main goal",
+   "matters": true
+  },
+  {
+   "url": "https://www.jstage.jst.go.jp/article/jdl/5/0/5_2025.5.5/_article/-char/en",
+   "would_settle": "Kamioka 2025: whether the memory gain beat placebo",
+   "matters": false
+  },
+  {
+   "url": "https://core.ac.uk/download/368322774.pdf",
+   "would_settle": "Isaacs 2019 thesis, alpha-GPC and huperzine A on memory and power: whether any group took alpha-GPC alone",
+   "matters": false
+  },
+  {
+   "url": "https://umontreal.scholaris.ca",
+   "would_settle": "St-Arnaud 2018 full thesis (thinking test)",
+   "matters": false
+  },
+  {
+   "url": "https://rucore.libraries.rutgers.edu",
+   "would_settle": "Maldonado 2019 full thesis (size of the difference)",
+   "matters": false
+  }
+ ],
+ "grades": "all hold (Mood C rests on Cruse 2018, read only from its summary)",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "partly",
+   "why": "Kamioka's abstract was opened through OpenAlex: it does report more correct 3-back answers after 1 g and doesn't give the result against placebo, so visitors should hear of it. Two fixes to the wording. 'Under normal conditions' stays, because Canal 1991 (healthy people given scopolamine) also gave a clear answer, a positive one. The 21 people came from 'e-sports clubs and other groups', so not all are called players. Counter evidence, studies_basis and the source list were brought into line. Count stays 1, grade stays D.",
+   "evidence_pmids": [
+    "39683633",
+    "2071257"
+   ],
+   "evidence_dois": [
+    "10.51015/jdl.2025.5.5"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "partly",
+   "why": "True that a second trial tested memory. Applied with 'under normal conditions' kept, for the same reason as c1. Grade stays D: 0 to 3 trials with no clear answer.",
+   "evidence_pmids": [
+    "39683633",
+    "2071257"
+   ],
+   "evidence_dois": [
+    "10.51015/jdl.2025.5.5"
+   ]
+  }
+ ]
+}

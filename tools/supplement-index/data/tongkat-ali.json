@@ -1,7 +1,7 @@
 {
  "slug": "tongkat-ali",
  "name": "Tongkat Ali",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "A Southeast Asian root sold as a testosterone booster. It may raise testosterone a little in men who start low, but healthy lifters shouldn't count on a lasting boost or bigger lifts. European regulators couldn't confirm any dose is safe, because of possible DNA damage.",
@@ -13,8 +13,8 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 12,
-   "studies_basis": "Hand count of placebo-controlled trials of tongkat ali alone that measured testosterone in blood or saliva: 6 found a rise, 6 didn't. George 2013 reports the same men as Ismail 2012, so it isn't added. The first 2 weeks of the Chan thesis likely overlap Chan 2021, so only its 8-week phase is counted. Two are known only from other papers that give their result against placebo: Lim 2017 (in Leisegang 2022) and a trial in endurance cyclists (in Talbott 2013). Talbott also mentions trials in dieters, but gives no clear result against placebo, so they're left out. The pooled result there covers 5 trials and 232 men. The people count is those who started, without the cyclists, whose number isn't given.",
+   "studies": 13,
+   "studies_basis": "Hand count of controlled trials that measured testosterone in blood or saliva and could show what tongkat ali does on its own: 6 found a rise, 7 didn't. One of the 7, Suyono 2026, is known only from a conference abstract. It had no placebo-only group: it compared tongkat ali, vitamins, or both, using dummy pills. Its abstract reports no significant change in any group and doesn't give a direct comparison between them. George 2013 reports the same men as Ismail 2012, so it isn't added. The first 2 weeks of the Chan thesis likely overlap Chan 2021, so only its 8-week phase is counted. Two are known only from other papers that give their result against placebo: Lim 2017 (in Leisegang 2022) and a trial in endurance cyclists (in Talbott 2013). Talbott also mentions trials in dieters, but gives no clear result against placebo, so they're left out. The pooled result there covers 5 trials and 232 men. The people count is those who started, without the cyclists, whose number isn't given. It includes all 33 people in Antonio 2024, though only some of them gave saliva.",
    "counted_trials": [
     {
      "pmid": "34262417",
@@ -58,7 +58,7 @@
     },
     {
      "pmid": null,
-     "who": "Antonio 2024, 33 trained adults, saliva free testosterone",
+     "who": "Antonio 2024, 33 trained adults, saliva free testosterone (only some gave saliva)",
      "result": "none"
     },
     {
@@ -75,14 +75,19 @@
      "pmid": "41283187",
      "who": "Muniandy 2025, 138 women aged 40 to 55",
      "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Suyono 2026, 90 infertile men with normal testosterone, 12 weeks, compared with vitamins (conference abstract)",
+     "result": "none"
     }
    ],
-   "participants": 600,
+   "participants": 690,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Six of 12 trials found a rise and six didn't. The clearest rises are in men who start low, but the biggest of those trials moved it by only 22 to 30 ng/dL. The 37% rise you may see quoted is one saliva test in stressed adults, paid for by the extract's maker. The maker was involved in several other trials too, and there are signs that flat results went unpublished.",
+   "grade_reason": "Six of 13 trials found a rise and seven didn't. The clearest rises are in men who start low, but the biggest of those trials moved it by only 22 to 30 ng/dL. The 37% rise you may see quoted is one saliva test in stressed adults, paid for by the extract's maker. The maker was involved in several other trials too, and there are signs that flat results went unpublished.",
    "safety_label": null,
    "effect_number": "Men starting under 300 ng/dL: +22 ng/dL (100 mg) and +30 ng/dL (200 mg) vs placebo over 12 weeks; about +145 in a small 6-month trial. Healthy young men: about +144 at 2 weeks, but 14 ng/dL below their starting level after 8 weeks. Pooled: SMD 1.35 (95% CI 0.57 to 2.14), I² 87%; healthy men alone 0.76 (-0.54 to 2.06), not clear.",
    "real_life": "In the biggest trial, men who started around 190 ng/dL gained about 22 to 30 ng/dL more than men on placebo. You'd likely need a rise of around 100 to notice anything.",
@@ -101,11 +106,15 @@
     },
     {
      "group": "People who lift or play sport",
-     "finding": "Three small trials (67 people) found no change in saliva testosterone. Two others, which we only know from other papers, did report a rise: one in 20 trained men and one in endurance cyclists."
+     "finding": "Three small trials (fewer than 70 people) found no change in saliva testosterone. Two others, which we only know from other papers, did report a rise: one in 20 trained men and one in endurance cyclists."
     },
     {
      "group": "Mostly healthy men aged 30 to 55",
      "finding": "No change over 12 weeks at 300 mg a day in 109 men, who started around 460 to 540 ng/dL on average."
+    },
+    {
+     "group": "Infertile men with normal testosterone",
+     "finding": "In a trial of 90 men who started at 350 to 600 ng/dL, no clear change over 12 weeks with tongkat ali alone or added to vitamins. So far we only have a conference summary."
     },
     {
      "group": "Stressed adults",
@@ -203,6 +212,18 @@
      "read": "full_text",
      "finding_quote": "the female reproductive hormone profiling revealed no significant changes in hormone levels across the study groups from baseline to week 12",
      "funding_or_coi": "Sponsored by Biotropics, the company that makes Physta."
+    },
+    {
+     "pmid": null,
+     "doi": "10.1093/ejendo/lvag096.1600",
+     "title": "ECE_1115 - Longitudinal effects of Eurycoma longifolia extract and multivitamin supplementation on reproductive hormone profiles in infertile men: a randomized controlled trial",
+     "first_author": "Suyono SS",
+     "year": 2026,
+     "journal": "European Journal of Endocrinology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No statistically significant changes in serum testosterone were observed at either 6 or 12 weeks across the intervention groups.",
+     "funding_or_coi": "Conference abstract. The trial registry (NCT06100432) lists Dexa Medica Group as a collaborator."
     }
    ],
    "counter_evidence": "The 2022 meta-analysis reads the evidence as positive overall, and a 2024 review calls it possibly effective in healthy men and in men with low testosterone. We weigh that lower because the pooled result for healthy men wasn't clear, the trials disagreed a lot, and the three trials we could read in people who train found nothing. A trial in cyclists, known only from a maker-funded paper, reported 16% more testosterone than placebo.",
@@ -385,10 +406,10 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Only three trials, with no clear answer. One beat placebo by a small amount, about 1.4 points on a 30-point score, in men who mostly had no problem. The other two improved, but we can't confirm either beat placebo. A review that pooled two trials found no clear effect.",
+   "grade_reason": "Only three trials, with no clear answer. One beat placebo, but the gain was small: scores rose about 1.4 points on a 30-point scale, in men who mostly had no problem. The other two improved, but we can't confirm either beat placebo. A review that pooled two trials found no clear effect.",
    "safety_label": null,
    "effect_number": "Pooled: +0.91 points on a 25-point erection score (95% CI -1.50 to 3.33), not clear. Men with worse starting scores: +2.15 (1.03 to 3.27).",
-   "real_life": "In the largest trial, the average score went from 25.4 to 26.8 out of 30. Both count as no erection problem.",
+   "real_life": "In the largest trial, the average score with tongkat ali went from 25.4 to 26.8 out of 30. Both count as no erection problem.",
    "groups": [
     {
      "group": "Men whose scores start lower",
@@ -476,7 +497,7 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 1,
-   "studies_basis": "Hand count: one placebo-controlled trial measured sperm (36 of its 109 men gave both samples). A 2010 study in infertile men had no placebo group, so it isn't counted. A placebo-controlled trial in 90 infertile men (NCT06100432) hasn't reported yet.",
+   "studies_basis": "Hand count: one placebo-controlled trial measured sperm (36 of its 109 men gave both samples). A 2010 study in infertile men had no placebo group, so it isn't counted. A trial in 90 infertile men (NCT06100432, tongkat ali against vitamins) reported hormones in a 2026 conference abstract (Suyono 2026, listed under Testosterone). We found no sperm results, so it isn't counted.",
    "counted_trials": [
     {
      "pmid": "23243445",
@@ -505,7 +526,7 @@
    ],
    "dose": "300 mg a day of extract",
    "duration": "12 weeks",
-   "plain_english": "We can't say yet. The \"44% better sperm\" claim comes from 11 men who started low, and men on placebo who started low improved too. A bigger trial in infertile men is underway.",
+   "plain_english": "We can't say yet. The \"44% better sperm\" claim comes from 11 men who started low, and men on placebo who started low improved too. A bigger trial in infertile men has shared its hormone results, which were flat, but we couldn't find its sperm results yet.",
    "sources": [
     {
      "pmid": "23243445",
@@ -544,7 +565,7 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 2,
-   "studies_basis": "Hand count of placebo-controlled trials of tongkat ali alone that scored tension, the closest measure to stress. A third trial tested it with a multivitamin and is described, not counted.",
+   "studies_basis": "Hand count of placebo-controlled trials of tongkat ali alone that scored tension, the closest measure to stress. A third trial tested it with a multivitamin and is described, not counted. Two more trials scored tension but aren't counted, because we couldn't see a tension result against placebo: the Chan thesis summary reports an improvement without comparing it with placebo, and the text of Antonio 2024 gives only the overall mood score, which didn't change.",
    "counted_trials": [
     {
      "pmid": "23705671",
@@ -645,7 +666,7 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 6,
-   "studies_basis": "Hand count of placebo-controlled trials of tongkat ali alone that measured cortisol in blood or saliva: 2 found a drop, 4 found nothing. One of the two, in endurance cyclists, is known only from Talbott 2013, and its size isn't given, so it isn't in the people count. No review has pooled them that we could find.",
+   "studies_basis": "Hand count of placebo-controlled trials of tongkat ali alone that measured cortisol in blood or saliva: 2 found a drop, 4 found nothing. One of the two, in endurance cyclists, is known only from Talbott 2013, and its size isn't given, so it isn't in the people count. The count includes all 33 people in Antonio 2024, though only some of them gave saliva. No review has pooled them that we could find.",
    "counted_trials": [
     {
      "pmid": "23705671",
@@ -669,7 +690,7 @@
     },
     {
      "pmid": null,
-     "who": "Antonio 2024, 33 trained adults, saliva test",
+     "who": "Antonio 2024, 33 trained adults, saliva test (only some gave saliva)",
      "result": "none"
     },
     {
@@ -686,7 +707,7 @@
    "grade_reason": "Four of six trials found no difference in cortisol, including the largest. One that found a drop was paid for by the extract's maker. The other, in cyclists, we only know from that same paper.",
    "safety_label": null,
    "effect_number": "No pooled number exists. 16% lower than placebo in one trial of stressed adults and 32% lower in one of cyclists; no clear difference in the other four.",
-   "real_life": "In 33 people who already train, 400 mg a day for 4 weeks didn't lower cortisol compared with placebo.",
+   "real_life": "In 18 rugby players, 400 mg a day for a week didn't lower cortisol compared with placebo.",
    "groups": [
     {
      "group": "Moderately stressed adults",
@@ -694,7 +715,7 @@
     },
     {
      "group": "People who train",
-     "finding": "No change in three small trials (67 people) at 400 mg a day. A trial in endurance cyclists, described in another paper, reported 32% lower cortisol than placebo."
+     "finding": "No change in three small trials (fewer than 70 people) at 400 mg a day. A trial in endurance cyclists, described in another paper, reported 32% lower cortisol than placebo."
     }
    ],
    "dose": "100 to 400 mg a day of extract",
@@ -1087,7 +1108,7 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 4,
-   "studies_basis": "Hand count of placebo-controlled trials of tongkat ali alone that scored tiredness or energy: 1 found a benefit, 3 found nothing over placebo.",
+   "studies_basis": "Hand count of placebo-controlled trials of tongkat ali alone that scored tiredness or energy: 1 found a benefit, 3 found nothing over placebo. Two more trials scored tiredness but aren't counted, because we couldn't see that result against placebo: the Chan thesis summary reports a short-term improvement without comparing it with placebo, and the text of Antonio 2024 gives only the overall mood score, which didn't change.",
    "counted_trials": [
     {
      "pmid": "34262417",
@@ -1939,24 +1960,22 @@
   }
  ],
  "unsure": [
-  "Scite check pending: its limit was used up. DOIs were checked in OpenAlex: 38 of 39 matched and none were flagged as retracted. Ang 2003 (lead) had no OpenAlex DOI match but PubMed lists it.",
   "All trial counts are by hand, some from abstracts. Another reader could land one or two higher or lower.",
-  "Testosterone quality is marked serious concerns because of maker funding, publication bias (Begg p = 0.024 in Leisegang 2022), saliva tests and tiny groups. It doesn't change the letter: mixed results give C anyway.",
   "Muscle Strength sits close to the line. We count 6 of 10 trials with no benefit (60%), which is mixed. Counting the 6-week rugby paper separately from Razali 2021 gives 7 of 11 (64%), and leaving out the grip result for the women's trial gives 7 of 10. Either could tip it to No effect. Zakaria 2023 measured force after a muscle-damaging workout, found nothing, and isn't counted.",
   "The two rugby strength papers (3 weeks, 2021; 6 weeks, 2020) list 16 players with identical age, height and weight, so we treat them as the same men. We read only their abstracts.",
-  "Ismail 2012 and George 2013 report the same men. George says back and leg strength rose more than with placebo, but its numbers are before and after within each group (about +14 kg vs +11 kg). Ismail reports no difference between groups on any physical test, so strength counts as none.",
-  "Muscle Mass moved from D to C because two positive trials known only second-hand now count. Both are described in one maker-funded paper (Talbott 2013).",
   "Hamzah 2003 is a conference abstract we couldn't open. Papers quoting it disagree on 5 or 8 weeks of training. We treat the 2009 women's study and Md Yusof 2015 as one trial: same first author, 31 women aged 45 to 59, 100 mg for 12 weeks.",
   "Fatigue could be argued as mixed because the one positive trial is large in effect. We grade the healthy adult and put that trial in groups.",
-  "Fatigue: Ismail 2012 contradicts itself on its energy score. It first says vitality 'showed significant improvements', then that the change was not statistically significant. We counted it as none.",
-  "Chan thesis was read as an abstract plus passages. Its 8-week erection gain is clear only within the group, so it counts as none. Its low-count sexual desire result is inferred from not being listed among the improved scores.",
+  "Chan thesis was read as an abstract plus passages. Its 8-week erection gain is clear only within the group, so it counts as none. Its low-count sexual desire result is inferred from not being listed among the improved scores. It also scored tension and tiredness: a clear win over placebo there could move Fatigue or Stress from D to C. The university site was blocked.",
   "Lim 2017, Ooi 2015 and the cyclist trial were also read only through other papers. Leisegang 2022 lists Lim's testosterone in mmol/L, which must be a unit slip, so we use only the direction and p value. Razali 2021 has no DOI or PMID, so it is counted but can't be listed as a source.",
   "NIH LiverTox has a tongkat ali page (PMID 39527684, updated Oct 2024) that a search summary says rates it a possible rare cause of liver injury (score D). The site was blocked here, so it isn't cited. Check it before launch.",
   "Singapore's health regulator reported tadalafil in 'XP Tongkat Ali Supreme' in 2009. That's a web notice with no DOI, so it isn't cited. We found no FDA notice naming tongkat ali in two searches.",
   "The World Anti-Doping Agency list was not opened. Check before launch.",
   "We could not confirm that LJ100 and Physta are the same extract. Trade press says LJ100 was made with Biotropics.",
   "The unpublished 12-month rat study with liver and kidney effects is known only from one line in the 2021 European opinion.",
-  "Peri's liver case with a mixed product was read about in Kaliounji 2024 only, not opened."
+  "Peri's liver case with a mixed product was read about in Kaliounji 2024 only, not opened.",
+  "Suyono 2026 (90 infertile men) is counted for testosterone from a conference abstract only. The abstract says no significant change in any group but gives no direct comparison between groups, and starting testosterone was lower in the vitamin group. Leaving it out gives 6 of 12, still mixed and a C. Look for the full paper and its sperm results.",
+  "Antonio 2024 took saliva from only a subset. The number is in a table we couldn't open, so the hormone rows say fewer than 70 people for the three small trials.",
+  "A 2025 conference abstract (Khaleghi, doi 10.14309/01.ajg.0001149460.78054.4b) reports severe liver injury in a 70-year-old man on a testosterone booster with ashwagandha, tongkat ali and ginseng. He also drank heavily and may have had an iron disorder, and the authors point to ashwagandha. Like the Peri case, it's a mix, so it isn't one of our two cases."
  ],
  "search_log": [
   {
@@ -1993,6 +2012,11 @@
    "tool": "OpenAlex resolve_references",
    "query": "39 cited references",
    "results": "38 matched, 0 retracted"
+  },
+  {
+   "tool": "PubMed, OpenAlex, WebSearch (2026-12-29)",
+   "query": "newer trials and reviews of tongkat ali since mid 2025; results of NCT06100432",
+   "results": "Suyono 2026 conference abstract (hormones only); no sperm results found"
   }
  ]
 }

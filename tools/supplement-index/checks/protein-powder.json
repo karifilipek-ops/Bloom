@@ -1,0 +1,455 @@
+{
+ "slug": "protein-powder",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "17086017",
+   "who": "Pins 2006",
+   "in": "none of ours",
+   "effect_on_us": "Retracted for falsified data; whey peptides, blood pressure and LDL. Not in the text of Amirani 2020, Mohammadi 2023 or Mohammadi 2025, and no review we cite is among the reviews OpenAlex lists as citing it. Closed reviews' tables couldn't be read directly. Both rows are D already."
+  },
+  {
+   "pmid": "29468748",
+   "who": "Karamali 2018",
+   "in": "none of ours seen",
+   "effect_on_us": "Expression of concern. Soy inside a diet for women with PCOS, not powder. Our reviews aren't among the reviews OpenAlex lists as citing it. Khosravi 2026 is too new to be sure, but LDL is D either way."
+  },
+  {
+   "pmid": "34284269",
+   "who": "Rao 2021",
+   "in": "none of ours",
+   "effect_on_us": "Retracted as a duplicate of the same data in another journal, not for bad data. Single-meal test in PCOS. None of our reviews is among the works OpenAlex lists as citing it."
+  },
+  {
+   "pmid": "26998184",
+   "who": "Sun 2015",
+   "in": "none of ours",
+   "effect_on_us": "Retracted for compromised peer review. Not in our Endurance count or in the text of Xiao 2025 or Zhao 2026."
+  },
+  {
+   "pmid": "39085724",
+   "who": "Suzuki 2024",
+   "in": "none of ours",
+   "effect_on_us": "Retracted. A whey peptide and mood, which isn't on our page."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "35187864",
+   "doi": "10.1002/jcsm.12922",
+   "how": "full_text",
+   "for": "Muscle Mass, Muscle Strength",
+   "confirms": true,
+   "note": "0.22 (62 trials, moderate certainty), 0.21 (47 trials, low) and the protein-intake subgroups match. Authors call the bench press effect trivial."
+  },
+  {
+   "pmid": "41635649",
+   "doi": "10.1155/tsm2/5557511",
+   "how": "full_text",
+   "for": "Muscle Mass, Muscle Strength",
+   "confirms": true,
+   "note": "New 2026 network review, 78 trials. Whey against placebo: lean mass 0.16 (0.54 kg), strength 0.15 (2.21 kg). Clear but small; the kg values support small."
+  },
+  {
+   "pmid": "42947921",
+   "doi": "10.3389/fnut.2026.1946052",
+   "how": "full_text",
+   "for": "Muscle Strength",
+   "confirms": true,
+   "note": "New 2026 review, 23 trials in young adults: bench 2.63 kg, squat 7.40 kg, very mixed trials. Used in c2."
+  },
+  {
+   "pmid": "41454445",
+   "doi": "10.1080/19390211.2025.2604679",
+   "how": "abstract",
+   "for": "Muscle Mass, Muscle Strength",
+   "confirms": true,
+   "note": "No units in the summary; the paper is closed."
+  },
+  {
+   "pmid": "28698222",
+   "doi": "10.1136/bjsports-2017-097608",
+   "how": "abstract",
+   "for": "Muscle Mass, Muscle Strength",
+   "confirms": true,
+   "note": "Main numbers match. Has a 2020 correction whose text wasn't opened."
+  },
+  {
+   "pmid": "41470822",
+   "doi": "10.3390/nu17243877",
+   "how": "full_text",
+   "for": "Body Fat, Body Weight",
+   "confirms": true,
+   "note": "114 weight trials and the high certainty rating match. Searched, not read end to end."
+  },
+  {
+   "pmid": "37798798",
+   "doi": "10.1186/s12937-023-00878-1",
+   "how": "full_text",
+   "for": "Blood Glucose",
+   "confirms": true,
+   "note": "-1.83, HbA1c 0.01 and -4.48 over 100 mg/dL match."
+  },
+  {
+   "pmid": "32958070",
+   "doi": "10.1186/s12944-020-01384-7",
+   "how": "full_text",
+   "for": "LDL Cholesterol",
+   "confirms": true,
+   "note": "15 LDL trials and -8.47 match. The retracted Pins trial is not in it."
+  },
+  {
+   "pmid": "42632112",
+   "doi": "10.1093/nutrit/nuag107",
+   "how": "abstract",
+   "for": "LDL Cholesterol",
+   "confirms": true,
+   "note": "-3.45 matches, weaker without high-risk trials. Closed. D can't move."
+  },
+  {
+   "pmid": "37419751",
+   "doi": "10.1016/j.numecd.2023.05.025",
+   "how": "abstract",
+   "for": "Blood Pressure",
+   "confirms": true,
+   "note": "-1.54 and -0.27 match. Full text closed. D: the drop is under 2 mmHg."
+  },
+  {
+   "pmid": "36513777",
+   "doi": "10.1038/s41430-022-01250-y",
+   "how": "full_text",
+   "for": "Recovery, Muscle Soreness",
+   "confirms": true,
+   "note": "Strength effects at 24, 48, 72 and 96 hours match."
+  },
+  {
+   "pmid": "40851900",
+   "doi": "10.3389/fnut.2025.1663860",
+   "how": "full_text",
+   "for": "Endurance",
+   "confirms": true,
+   "note": "0.45 (5 trials) and -0.02 (10 trials) match."
+  },
+  {
+   "pmid": "41433039",
+   "doi": "10.1080/15502783.2025.2605338",
+   "how": "full_text",
+   "for": "Endurance, Recovery",
+   "confirms": true,
+   "note": "Protein alone beat placebo on endurance (0.37), but the authors tie gains to unmatched calories, as our page says."
+  },
+  {
+   "pmid": "30383278",
+   "doi": "10.1093/jn/nxy197",
+   "how": "full_text",
+   "for": "Kidney Function",
+   "confirms": true,
+   "note": "0.11 (19 trials, very low certainty) and 0.19 match."
+  },
+  {
+   "pmid": "41655677",
+   "doi": "10.1016/j.envres.2026.123988",
+   "how": "abstract",
+   "for": "Heavy Metals",
+   "confirms": true,
+   "note": "All numbers match. Full text closed. Per-scoop lead worked out for c1 and c3."
+  },
+  {
+   "pmid": "33005567",
+   "doi": "10.1016/j.toxrep.2020.08.001",
+   "how": "full_text",
+   "for": "Heavy Metals",
+   "confirms": true,
+   "note": "Its risk score leaves lead out. Estimated blood lead peaked at 2.24 mcg/dL, under the 5 used as the limit."
+  },
+  {
+   "pmid": "35690180",
+   "doi": "10.1016/j.yrtph.2022.105202",
+   "how": "abstract",
+   "for": "Heavy Metals",
+   "confirms": true,
+   "note": "FDA benchmarks for lead from food, used in c1 and c3."
+  },
+  {
+   "pmid": "41239695",
+   "doi": "10.1097/MD.0000000000045970",
+   "how": "full_text",
+   "for": "Heavy Metals",
+   "confirms": true,
+   "note": "34 Indian whey powders; contamination 38% in medical brands, 25% in the rest."
+  },
+  {
+   "pmid": "40703701",
+   "doi": "10.1017/jns.2025.10024",
+   "how": "full_text",
+   "for": "Heavy Metals",
+   "confirms": true,
+   "note": "None of the Hungarian powders over the legal limit."
+  },
+  {
+   "pmid": "38291989",
+   "doi": "10.1111/1346-8138.17109",
+   "how": "abstract",
+   "for": "Acne",
+   "confirms": true,
+   "note": "49 men, 6 months, numbers match. Full text closed."
+  },
+  {
+   "pmid": "38633058",
+   "doi": "10.1155/2024/2158229",
+   "how": "full_text",
+   "for": "Acne",
+   "confirms": true,
+   "note": "47% against 27.7%; adjusted odds ratio 2.94 (1.11 to 7.82)."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/heavy-metals/plain_english (and add Flannery 2022 to its sources)",
+   "now": "Some protein powders contain small amounts of lead, cadmium and arsenic. Plant-based ones tend to have more lead and cadmium than whey. One scoop a day looks fine for most adults, but pick a brand that gets tested by an outside lab, especially if you use plant protein or several scoops a day.",
+   "should_be": "Some protein powders contain small amounts of lead, cadmium and arsenic. Plant-based ones tend to have more lead and cadmium than whey. In one 2026 test, a 30 g scoop of plant powder averaged about 5 mcg of lead, against about 2 mcg for dairy. The FDA's benchmark for women who could get pregnant is 8.8 mcg a day from all food, and for children it's 2.2. Pick a brand that gets tested by an outside lab, especially if you're pregnant, buying for a kid, using plant protein or having several scoops a day.",
+   "why": "Worked out from Chen 2026: 30 g at 0.18 mg/kg is 5.4 mcg, at 0.06 is 1.8 mcg, and at 0.60 is 18 mcg. The page says one scoop looks fine for most adults but never says who it may not be fine for, and gives no lead amount per scoop. An average plant scoop is over the children's benchmark and more than half of the one for women who could get pregnant. The 2020 risk score behind our reassurance leaves lead out and models it separately. The shilajit page already uses this benchmark. Caution stays.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "41655677",
+     "doi": "10.1016/j.envres.2026.123988",
+     "quote": "plant-derived products exhibited higher mean Pb (0.18 mg/kg) and Cd (0.05 mg/kg) levels compared to dairy-derived products (0.06 and 0.01 mg/kg, respectively; P < 0.01)."
+    },
+    {
+     "pmid": "35690180",
+     "doi": "10.1016/j.yrtph.2022.105202",
+     "quote": "the FDA is updating its interim reference levels (IRLs) for lead from food to 2.2 μg/day for children and 8.8 μg/day for females of childbearing age"
+    },
+    {
+     "pmid": "33005567",
+     "doi": "10.1016/j.toxrep.2020.08.001",
+     "quote": "Since there is no RfD for Pb, it was not included in the HQ analysis."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/muscle-strength/counter_evidence (first part), counter_sources",
+   "now": "On the better side, a 2026 review of lifters aged 18 to 30 found whey clearly helped bench press (8.87, 95% CI 5.95 to 11.79) and squat (9.60, 5.61 to 13.60). Its abstract gives no units and we couldn't read the full paper, so we don't lean on it. On the other side, Morton 2018 found no effect on strength measured on a lab machine (SMD 0.04, -0.09 to 0.16), and a 2018 review of healthy older adults found no leg strength gain, even with lifting (SMD 0.03). In a 2025 trial of 30 trained adults, going from 1.0 to 1.6 g/kg of protein a day for 6 weeks did not improve strength.",
+   "should_be": "On the better side, a 2026 review of 23 trials in healthy young adults found clear gains with protein: 2.63 kg on bench press (95% CI 0.77 to 4.49) and 7.40 kg on squat (2.15 to 12.66), though results varied a lot between trials. On the other side, Morton 2018 found no effect on strength measured on a lab machine (SMD 0.04, -0.09 to 0.16), and a 2018 review of healthy older adults found no leg strength gain, even with lifting (SMD 0.03). In a 2025 trial of 30 trained adults, going from 1.0 to 1.6 g/kg of protein a day for 6 weeks did not improve strength.",
+   "why": "We print two Davis 2026 numbers with no units and tell the reader we couldn't read the paper. Zhang 2026 was read in full, is newer, and gives the same two lifts in kg. In counter_sources, swap the Davis entry for Zhang 2026 (this row only; Davis stays on Muscle Mass). The B doesn't change.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "42947921",
+     "doi": "10.3389/fnut.2026.1946052",
+     "quote": "bench press (WMD: 2.63 kg, 95% CI: 0.77-4.49, p = 0.006) and squat strength (WMD: 7.40 kg, 95% CI: 2.15-12.66, p = 0.006)"
+    },
+    {
+     "pmid": "42947921",
+     "doi": "10.3389/fnut.2026.1946052",
+     "quote": "although heterogeneity was high across studies"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/heavy-metals/grade_reason",
+   "now": "Lab tests keep finding lead, cadmium and arsenic in some powders. Plant-based ones have more lead and cadmium. At one scoop a day the estimated exposure mostly stays under safety limits.",
+   "should_be": "Lab tests keep finding lead, cadmium and arsenic in some powders. Plant-based ones have more lead and cadmium. At one scoop a day the estimated exposure mostly stays under safety limits, but one plant powder in a 2026 test had about 18 mcg of lead in a 30 g scoop, twice the FDA's daily benchmark for women who could get pregnant.",
+   "why": "Worked out from Chen 2026: 30 g at 0.18 mg/kg is 5.4 mcg, at 0.06 is 1.8 mcg, and at 0.60 is 18 mcg. 'Mostly' hides that a single scoop of the worst product goes well past the benchmark. Goes with c1.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "41655677",
+     "doi": "10.1016/j.envres.2026.123988",
+     "quote": "a brown rice and cocoa-flavored product emerged as an outlier (Pb 0.60 mg/kg; Cd 0.15 mg/kg; As 0.30 mg/kg)"
+    },
+    {
+     "pmid": "35690180",
+     "doi": "10.1016/j.yrtph.2022.105202",
+     "quote": "the FDA is updating its interim reference levels (IRLs) for lead from food to 2.2 μg/day for children and 8.8 μg/day for females of childbearing age"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Muscle Strength is close to D: SMD 0.21 sits just above the 0.20 cutoff for triv",
+   "verdict": "accept",
+   "note": "B holds. 0.21 is over the line, one-rep max gains are 2 to 3 kg in three reviews (Morton 2018, Drummond 2026, Zhang 2026), and caffeine has the same grade at 0.19. Whey alone against placebo is 0.15 (Drummond 2026), so it stays close."
+  },
+  {
+   "line": "Muscle Mass uses Nunes 2022 (62 trials). That review counts extra protein from p",
+   "verdict": "accept",
+   "note": "The review pools powder and food and gives no powder-only count. studies_basis says so."
+  },
+  {
+   "line": "The 1.6 g/kg ceiling comes from Morton 2018, where the breakpoint had a 95% CI o",
+   "verdict": "accept",
+   "note": "The page already calls 1.6 g/kg a best guess and prints the 1.0 to 2.2 range."
+  },
+  {
+   "line": "Li 2026 (network meta-analysis, PMID 42625626) reports +1.24 kg lean mass for wh",
+   "verdict": "accept",
+   "note": "Leaving it out is safe: B and the direction don't change, and Drummond 2026 gives whey 0.54 kg over placebo."
+  },
+  {
+   "line": "Body Fat is a statistically solid result graded D by the house 1 kg cutoff. An e",
+   "verdict": "accept",
+   "note": "House cutoff. The row shows the full number and the larger loss in people with obesity."
+  },
+  {
+   "line": "Body Fat, Body Weight, Blood Glucose, Blood Pressure and Bone Density rest on mi",
+   "verdict": "accept",
+   "note": "studies_basis names milk proteins. A limit of the research."
+  },
+  {
+   "line": "Recovery (39+), Muscle Soreness (45+) and Endurance (19+) are hand counts, liste",
+   "verdict": "accept",
+   "note": "Counts are shown as floors (39+, 45+, 19+) and the page explains what is left out."
+  },
+  {
+   "line": "Endurance: Ormsbee 2018 measured aerobic fitness, but its abstract doesn't give ",
+   "verdict": "accept",
+   "note": "One trial with no readable result can't move the C."
+  },
+  {
+   "line": "Muscle Soreness: Farup 2014 is marked none, because whey never beat the comparis",
+   "verdict": "accept",
+   "note": "None either way for our counting rule, and the D doesn't depend on it."
+  },
+  {
+   "line": "Endurance: the C comes from the pooled time to exhaustion result (5 trials). Of ",
+   "verdict": "accept",
+   "note": "The rubric makes a time to exhaustion gain without a time trial gain mixed, so C. Xiao 2025 full text: 0.45 (5 trials, moderate certainty) and -0.02 (10 trials)."
+  },
+  {
+   "line": "Recovery: 25 of 39 trials found nothing or did worse, close to the two thirds th",
+   "verdict": "accept",
+   "note": "25 of 39 is 64%, under two thirds, and Pearson 2023 full text shows clear pooled strength gains at 24, 48, 72 and 96 hours. C holds."
+  },
+  {
+   "line": "Recovery and Muscle Soreness: Isenmann 2019 (good news) and Greer 2014 (no diffe",
+   "verdict": "accept",
+   "note": "Follows the counting rule. Two or three trials can't move either letter."
+  },
+  {
+   "line": "Morton 2018 gives two lean mass numbers for trained lifters: 1.05 kg (pooled sub",
+   "verdict": "settled",
+   "note": "Read in the full text by the researcher, not re-opened here (the 0.75 is in the abstract). The page uses the pooled subgroup. The 2020 journal correction was seen as a PubMed notice only; its text wasn't opened."
+  },
+  {
+   "line": "Davis 2026 reports whey gains on bench press (8.87) and squat (9.60) without uni",
+   "verdict": "settled",
+   "note": "Davis 2026 is still closed. Zhang 2026 (full text, 23 trials) gives the same lifts in kg, so c2 replaces the Davis strength numbers."
+  },
+  {
+   "line": "Kidney Function comes from trials of higher protein diets in general. Few of the",
+   "verdict": "accept",
+   "note": "Devries 2018 full text: 28 trials, change in filtration very low certainty, end value low. The page says no harm seen, not harm ruled out, and that most trials were short."
+  },
+  {
+   "line": "Heavy Metals: the 5 papers are product tests and risk estimates, so studies is 0",
+   "verdict": "matters",
+   "note": "Consumer Reports still can't be opened. Search summaries of news stories say about 70% of 23 products went over its limit of 0.5 mcg a day and plant powders averaged about nine times the lead of dairy. That is much stricter than the FDA benchmark in c1. The Caution stands; the report could sharpen the advice on daily use."
+  },
+  {
+   "line": "Acne: Caution follows the rule for case reports of real harm, and a case-control",
+   "verdict": "accept",
+   "note": "Caution fits. Muhaidat 2024 full text: the link held after adjusting (odds ratio 2.94, 1.11 to 7.82). No newer trial of protein powder and acne turned up."
+  },
+  {
+   "line": "Mohammadi 2023 prints two different totals for the blood sugar pool (1,731 peopl",
+   "verdict": "accept",
+   "note": "No participant number is shown, so nothing false is on the page."
+  },
+  {
+   "line": "Scite check pending: its daily limit was used up. Every source was checked with ",
+   "verdict": "settled",
+   "note": "Every source was compared with the whole Retraction Watch database on 2026-12-29."
+  },
+  {
+   "line": "Funding was not visible for many abstracts. An empty funding field means not see",
+   "verdict": "accept",
+   "note": "A limit of reading summaries. Null means not seen."
+  },
+  {
+   "line": "Hidden doping substances in protein powder were not researched in depth. Athlete",
+   "verdict": "accept",
+   "note": "The page tells drug-tested athletes to buy a product tested by an outside lab."
+  },
+  {
+   "line": "LDL Cholesterol: the study count (15) comes from Amirani 2020 and the headline n",
+   "verdict": "accept",
+   "note": "The mix of sources is stated in studies_basis and effect_number. D either way: 3.45 is under 5."
+  },
+  {
+   "line": "LDL Cholesterol: Amirani 2020's 15 trials include two 4.3 g whey mixed diets, a ",
+   "verdict": "accept",
+   "note": "studies_basis says a few of the 15 weren't scoops of powder. D doesn't depend on it."
+  },
+  {
+   "line": "TODO.md: Protein Powder: read Consumer Reports' 2025 lead test at the source",
+   "verdict": "matters",
+   "note": "Same as the Heavy Metals line above. Needs consumerreports.org allowed in the network settings, or someone to paste the report."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.consumerreports.org/lead/protein-powders-and-shakes-contain-high-levels-of-lead-a4206364640/",
+   "would_settle": "The October 2025 lead test: how many powders were over its limit and its advice on daily use",
+   "matters": true
+  },
+  {
+   "url": "https://advocacy.consumerreports.org/press_release/consumer-reports-investigation-finds-two-thirds-of-protein-powders-and-shakes-tested-contained-high-levels-of-lead-in-a-single-serving/",
+   "would_settle": "The same results in the press release",
+   "matters": true
+  },
+  {
+   "url": "https://www.opb.org/article/2025/10/16/consumer-reports-finds-lead-in-popular-protein-powders/",
+   "would_settle": "Outside experts on how worrying the result is",
+   "matters": false
+  },
+  {
+   "url": "https://doi.org/10.1016/j.envres.2026.123988",
+   "would_settle": "Whether Chen 2026's risk score includes lead",
+   "matters": false
+  },
+  {
+   "url": "https://doi.org/10.1080/19390211.2025.2604679",
+   "would_settle": "Units for the Davis 2026 lifts (c2 makes this unnecessary)",
+   "matters": false
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "partly",
+   "why": "The sums hold (0.18 mg/kg x 30 g = 5.4 mcg, 0.06 = 1.8) and the benchmarks are verbatim in Flannery 2022, so the page now says who should be pickier and gives the lead per scoop. Two things refused: dropping 'One scoop a day looks fine for most adults', which still holds (Bandara 2020 in full: blood lead peaked at 2.35 mcg/dL at three servings; Chen 2026: risk score 0.45 at 30 g), and putting every number in plain_english, which would be too long. The numbers went into a new group line. Marked as our own math. Caution stays.",
+   "evidence_pmids": [
+    "41655677",
+    "35690180",
+    "33005567"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "partly",
+   "why": "Zhang 2026 read in full and the numbers match, but squat rests on 12 trials, not 23, and three comparisons past 12 weeks show no squat gain. Both now said. Davis 2026 still has no units in its summary, so the swap is right. Drummond 2026 (68 strength trials, whey 2.21 kg, SMD 0.15) added to the same field as the strongest evidence the other way, so the text doesn't only get rosier. The B isn't changed here, but see the first unsure line.",
+   "evidence_pmids": [
+    "42947921",
+    "41454445",
+    "41635649"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "0.60 mg/kg x 30 g = 18 mcg, 2.05 times 8.8, and the product is a brown rice and cocoa powder. Marked as our own math and kept to two sentences.",
+   "evidence_pmids": [
+    "41655677",
+    "35690180"
+   ]
+  }
+ ],
+ "second_reader_notes": "Morton 2018's 2020 correction was opened (PMID 32943392): it only adds an author's ties to Dymatize, already on the page, and changes no numbers. site-text.json holds a hand-worded copy of muscle-strength/counter_evidence, so build-site.js will stop until that line is updated."
+}

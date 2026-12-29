@@ -1,7 +1,7 @@
 {
  "slug": "protein-powder",
  "name": "Protein Powder",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "Handy if you lift and your food leaves you short on protein. If you already eat plenty, another scoop won't do much.",
@@ -216,19 +216,31 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "On the better side, a 2026 review of lifters aged 18 to 30 found whey clearly helped bench press (8.87, 95% CI 5.95 to 11.79) and squat (9.60, 5.61 to 13.60). Its abstract gives no units and we couldn't read the full paper, so we don't lean on it. On the other side, Morton 2018 found no effect on strength measured on a lab machine (SMD 0.04, -0.09 to 0.16), and a 2018 review of healthy older adults found no leg strength gain, even with lifting (SMD 0.03). In a 2025 trial of 30 trained adults, going from 1.0 to 1.6 g/kg of protein a day for 6 weeks did not improve strength.",
+   "counter_evidence": "On the better side, a 2026 review of healthy young adults who lifted found more strength with protein: 2.63 kg on bench press (95% CI 0.77 to 4.49, 23 trials) and 7.40 kg on squat (2.15 to 12.66, 12 trials). Results varied a lot between trials, and the squat gain didn't show up in the few tests that ran past 12 weeks. On the other side, a 2026 review of 68 strength trials put whey only about 2.21 kg ahead of placebo (SMD 0.15, 0.03 to 0.27). Morton 2018 found no effect on strength measured on a lab machine (SMD 0.04, -0.09 to 0.16), and a 2018 review of healthy older adults found no leg strength gain, even with lifting (SMD 0.03). In a 2025 trial of 30 trained adults, going from 1.0 to 1.6 g/kg of protein a day for 6 weeks did not improve strength.",
    "counter_sources": [
     {
-     "pmid": "41454445",
-     "doi": "10.1080/19390211.2025.2604679",
-     "title": "The Impact of Whey and Soy Protein Supplementation on Resistance Training in Young Adults: A Systematic Review and Meta-Analysis",
-     "first_author": "Davis",
+     "pmid": "42947921",
+     "doi": "10.3389/fnut.2026.1946052",
+     "title": "Protein supplementation and resistance training-induced strength gains in young adults: a meta-analysis",
+     "first_author": "Zhang",
      "year": 2026,
-     "journal": "J Diet Suppl",
+     "journal": "Front Nutr",
      "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "whey protein significantly improved bench press (mean difference [MD] 8.87; 95% CI: 5.95-11.79) and squat performance (MD 9.60; 95% CI: 5.61-13.60), with low to no heterogeneity.",
+     "read": "full_text",
+     "finding_quote": "bench press (WMD: 2.63 kg, 95% CI: 0.77–4.49, p = 0.006) and squat strength (WMD: 7.40 kg, 95% CI: 2.15–12.66, p = 0.006)",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "41635649",
+     "doi": "10.1155/tsm2/5557511",
+     "title": "Which Protein-Based Dietary Supplements Most Effectively Enhance Fat-Free Mass and Strength Gains in Healthy Adults Undergoing Resistance Training? A Network Meta-Analysis",
+     "first_author": "Drummond",
+     "year": 2026,
+     "journal": "Transl Sports Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "WP also showed a significant improvement compared to placebo (SMD = 0.15; 95% CI: 0.03 to 0.27; p = 0.0145)",
+     "funding_or_coi": "No specific grant. The authors declare no conflicts of interest."
     },
     {
      "pmid": "30475963",
@@ -1669,7 +1681,7 @@
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Lab tests keep finding lead, cadmium and arsenic in some powders. Plant-based ones have more lead and cadmium. At one scoop a day the estimated exposure mostly stays under safety limits.",
+   "grade_reason": "Lab tests keep finding lead, cadmium and arsenic in some powders, and plant-based ones have more lead and cadmium. At one scoop a day the estimated exposure mostly stays under safety limits, but by our math one plant powder in a 2026 test had about 18 mcg of lead in a 30 g scoop, twice the FDA's daily benchmark for women who could get pregnant.",
    "safety_label": "Lead, cadmium, arsenic in some",
    "effect_number": "Average lead in 30 products from China: 0.18 mg/kg in plant powders against 0.06 in dairy ones. Risk score (1 or more is a concern): 0.45 at 30 g a day and 0.90 at 90 g a day. The heaviest-exposure estimate reached 1.28. Arsenic and cadmium drive most of that score.",
    "real_life": "One scoop a day of a tested whey is low risk. Several scoops of an untested plant powder is where it adds up.",
@@ -1677,6 +1689,10 @@
     {
      "group": "Plant-based powders",
      "finding": "About 3 times the lead and 5 times the cadmium of dairy powders in a 2026 study. One brown rice and cocoa powder was far above the rest."
+    },
+    {
+     "group": "Pregnant, could be, or a child",
+     "finding": "The FDA's benchmark for lead from all food is 8.8 mcg a day for women who could get pregnant and 2.2 for children. By our math, a 30 g scoop in the 2026 test averaged about 5 mcg for plant powders and 2 for dairy ones."
     },
     {
      "group": "Mass gainers",
@@ -1693,7 +1709,7 @@
    ],
    "dose": "Rises with every extra scoop",
    "duration": "Estimated for daily use",
-   "plain_english": "Some protein powders contain small amounts of lead, cadmium and arsenic. Plant-based ones tend to have more lead and cadmium than whey. One scoop a day looks fine for most adults, but pick a brand that gets tested by an outside lab, especially if you use plant protein or several scoops a day.",
+   "plain_english": "Some protein powders contain small amounts of lead, cadmium and arsenic, and plant-based ones tend to have more lead and cadmium than whey. One scoop a day looks fine for most adults. Lead matters more if you're pregnant, could be, or are buying for a child: an average scoop of plant powder in a 2026 test held more lead than the FDA's daily benchmark for children. Pick a brand that gets tested by an outside lab, especially then, or if you use plant protein or several scoops a day.",
    "sources": [
     {
      "pmid": "41655677",
@@ -1715,7 +1731,7 @@
      "year": 2020,
      "journal": "Toxicol Rep",
      "type": "other",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "the highest HI levels (which approached 1) were found in 'mass gain' type protein powder supplements, whereas the lowest calculated HI levels were in whey protein powders.",
      "funding_or_coi": "The authors work for a consulting firm (Cardno ChemRisk)."
     },
@@ -1727,7 +1743,7 @@
      "year": 2020,
      "journal": "Toxicol Rep",
      "type": "other",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "We noted that the protein powder HI was mainly driven by the As or Cd content in each product.",
      "funding_or_coi": "The authors work for a consulting firm (Cardno ChemRisk)."
     },
@@ -1754,6 +1770,42 @@
      "read": "abstract",
      "finding_quote": "Heavy‑metal outliers (cadmium, arsenic, copper), aflatoxin, and progesterone appeared more frequently in pharmaceutical brands",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "33005567",
+     "doi": "10.1016/j.toxrep.2020.08.001",
+     "title": "A human health risk assessment of heavy metal ingestion among consumers of protein powder supplements",
+     "first_author": "Bandara",
+     "year": 2020,
+     "journal": "Toxicol Rep",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Since there is no RfD for Pb, it was not included in the HQ analysis.",
+     "funding_or_coi": "The authors work for a consulting firm (Cardno ChemRisk)."
+    },
+    {
+     "pmid": "35690180",
+     "doi": "10.1016/j.yrtph.2022.105202",
+     "title": "Updated interim reference levels for dietary lead to support FDA's Closer to Zero action plan",
+     "first_author": "Flannery",
+     "year": 2022,
+     "journal": "Regul Toxicol Pharmacol",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "the FDA is updating its interim reference levels (IRLs) for lead from food to 2.2 μg/day for children and 8.8 μg/day for females of childbearing age",
+     "funding_or_coi": "Written by US Food and Drug Administration staff."
+    },
+    {
+     "pmid": "41655677",
+     "doi": "10.1016/j.envres.2026.123988",
+     "title": "Heavy metal and Microplastic exposure from sports protein Supplements: Integrated health risk modeling and scenario analysis",
+     "first_author": "Chen",
+     "year": 2026,
+     "journal": "Environ Res",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "a brown rice and cocoa-flavored product emerged as an outlier (Pb 0.60 mg/kg; Cd 0.15 mg/kg; As 0.30 mg/kg)",
+     "funding_or_coi": null
     }
    ],
    "counter_evidence": "The 2020 risk analysis concluded that typical use would not harm health. Its authors work for a consulting firm. A 2025 test of 22 Hungarian powders found none over the legal limits.",
@@ -1778,7 +1830,7 @@
      "year": 2020,
      "journal": "Toxicol Rep",
      "type": "other",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "our results suggest that the typical intake of dietary supplements would not result in adverse health effects due to heavy metals.",
      "funding_or_coi": "The authors work for a consulting firm (Cardno ChemRisk)."
     }
@@ -2376,7 +2428,7 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Muscle Strength is close to D: SMD 0.21 sits just above the 0.20 cutoff for trivial, and Nunes 2022 rates the evidence low certainty.",
+  "Muscle Strength is close to D, or to C: SMD 0.21 for the lower body sits just above the 0.20 cutoff for trivial, bench press is 0.18, and Nunes 2022 rates the evidence low certainty. Drummond 2026 puts whey against placebo at 0.15. The rubric says consistency is low when one good pool lands over the trivial line and another under it, which would make this a C. B rests on the 2 to 3 kg gain on a one-rep max in three reviews. Caffeine has the same grade at 0.18 to 0.20, so settle both together.",
   "Muscle Mass uses Nunes 2022 (62 trials). That review counts extra protein from powder and, in some trials, food. Separate counts for powder alone are not given.",
   "The 1.6 g/kg ceiling comes from Morton 2018, where the breakpoint had a 95% CI of 1.03 to 2.20 and was not statistically significant (p = 0.079). Nunes 2022 found the clearest gains at or above 1.6.",
   "Li 2026 (network meta-analysis, PMID 42625626) reports +1.24 kg lean mass for whey. It was left out because its study table mislabels some trials, such as whey against rice, as placebo-controlled.",
@@ -2388,13 +2440,10 @@
   "Endurance: the C comes from the pooled time to exhaustion result (5 trials). Of the 19 trials counted one by one, 17 found nothing. An expert could argue for D. Two one-week training camp trials are left out for being too short: Hansen 2015 found a faster 4 km run, Larsen 2019 found no difference.",
   "Recovery: 25 of 39 trials found nothing or did worse, close to the two thirds that would point to D. The pooled strength benefit at some time points keeps it at C.",
   "Recovery and Muscle Soreness: Isenmann 2019 (good news) and Greer 2014 (no difference) are left out, because their protein and carb drinks were only compared with nothing or a calorie-free drink. Shenoy 2016 (soy) reports a benefit but only tested changes within each group, so it's marked none.",
-  "Morton 2018 gives two lean mass numbers for trained lifters: 1.05 kg (pooled subgroup, used on the page) and 0.75 kg (from a regression on training status).",
-  "Davis 2026 reports whey gains on bench press (8.87) and squat (9.60) without units in its abstract. Check the full text before using them.",
   "Kidney Function comes from trials of higher protein diets in general. Few of them used powder, and some enrolled people with type 2 diabetes. Devries 2018 rates the certainty very low for change in filtration and low for the end value. A Caution for long-term unknowns could be argued.",
-  "Heavy Metals: the 5 papers are product tests and risk estimates, so studies is 0. The October 2025 Consumer Reports test of protein powders is missing: the report could not be opened from this session. Open it before this page goes public.",
+  "Heavy Metals: the 5 papers are product tests and risk estimates, so studies is 0. The October 2025 Consumer Reports test of protein powders is missing: its site can't be opened from here. The lead per scoop is our own math from Chen 2026's averages for products sold in China, read as a summary only, and that summary doesn't say whether its risk score counts lead. Bandara 2020's score leaves lead out and models it separately.",
   "Acne: Caution follows the rule for case reports of real harm, and a case-control study points the same way. The single trial found no worsening. The trial's control group also took a supplement.",
   "Mohammadi 2023 prints two different totals for the blood sugar pool (1,731 people, and groups adding to 1,847), so no participant number is given.",
-  "Scite check pending: its daily limit was used up. Every source was checked with OpenAlex and PubMed instead, and no retractions were found.",
   "Funding was not visible for many abstracts. An empty funding field means not seen, never none.",
   "Hidden doping substances in protein powder were not researched in depth. Athletes who are drug-tested need certified products.",
   "LDL Cholesterol: the study count (15) comes from Amirani 2020 and the headline number from Khosravi 2026, because Khosravi's summary doesn't give a separate LDL count. Soy against other proteins (-4.76 mg/dL) sits just under the 5 mg/dL cutoff.",
@@ -2530,6 +2579,11 @@
    "tool": "OpenAlex",
    "query": "recount: every counted trial with a PMID for Recovery, Muscle Soreness, Endurance and Acne",
    "results": "no retractions"
+  },
+  {
+   "tool": "PubMed",
+   "query": "second reader, 2026-12-29: opened PMIDs 41655677, 35690180, 33005567, 42947921, 41454445, 41635649, 28698222 and 32943392",
+   "results": "numbers confirmed; Zhang 2026, Drummond 2026, Bandara 2020 and the Morton 2018 correction read in full"
   }
  ]
 }

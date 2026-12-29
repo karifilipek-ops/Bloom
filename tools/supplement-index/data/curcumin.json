@@ -1,7 +1,7 @@
 {
  "slug": "curcumin",
  "name": "Curcumin (turmeric extract)",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "May ease knee arthritis pain a little. For healthy people it does little you'd notice, and in rare cases it injures the liver.",
@@ -1070,8 +1070,8 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 19,
-   "studies_basis": "Musazadeh 2026: 19 placebo-controlled trials, 8 in people diagnosed with depression and 11 in others. In some, curcumin was added to an antidepressant. A second 2026 review counts 25 trials.",
+   "studies": 18,
+   "studies_basis": "Musazadeh 2026: 18 controlled trials, 7 in people diagnosed with depression and 11 in others. The review says 19, but one of those tested thinking, not mood. Most used a placebo. At least two compared curcumin plus an antidepressant with the antidepressant alone. A second 2026 review counts 25 trials.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
@@ -1079,8 +1079,8 @@
    "grade_override": null,
    "grade_reason": "Pooled trials look good, but the review's own authors say weaker studies drive most of the benefit. On a standard doctor-rated scale there was no clear effect.",
    "safety_label": null,
-   "effect_number": "Diagnosed depression: standardized effect -0.76 (95% CI -1.22 to -0.30). Higher-quality studies only: -0.39 (-0.68 to -0.10). Hamilton scale: -0.71 points (-2.79 to 1.36), not a clear change.",
-   "real_life": "In the better trials the gain over placebo was modest. In one of them it took more than a month to show.",
+   "effect_number": "Main group of 8 trials, 7 of them in diagnosed depression: standardized effect -0.76 (95% CI -1.22 to -0.30). The two trials in that group the review counts as higher quality: -0.39 (-0.68 to -0.10). Hamilton scale, 3 trials: standardized effect -0.71 (-2.79 to 1.36), not a clear change.",
+   "real_life": "In the two trials a 2026 review counts as higher quality, the gain over placebo was modest. In one of them it took more than a month to show.",
    "groups": [
     {
      "group": "Diagnosed with depression",
@@ -1097,7 +1097,7 @@
    ],
    "dose": "500 to 1,500 mg a day",
    "duration": "5 weeks to 12 months",
-   "plain_english": "Curcumin may take a little off low mood, but the best studies show a smaller effect than the headlines. It's an add-on at most, not a replacement for treatment. If you're feeling depressed, talk to someone who can treat it.",
+   "plain_english": "Curcumin may take a little off low mood, but two of the more careful trials show a smaller effect than the headlines. It's an add-on at most, not a replacement for treatment. If you're feeling depressed, talk to someone who can treat it.",
    "sources": [
     {
      "pmid": "42472817",
@@ -1158,9 +1158,45 @@
      "read": "abstract",
      "finding_quote": "After 12 months, the curcumin group exhibited significantly improved depression severity (p = 0.000001).",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "25091591",
+     "doi": "10.1002/ptr.5211",
+     "title": "Investigation of the efficacy of adjunctive therapy with bioavailability-boosted curcuminoids in major depressive disorder.",
+     "first_author": "Panahi",
+     "year": 2015,
+     "journal": "Phytother Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "standard antidepressive therapy plus curcuminoids-piperine combination (1000-10 mg/day; n=61) or standard antidepressive therapy alone (n=50) for a period of 6 weeks",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23832433",
+     "doi": "10.1002/ptr.5025",
+     "title": "Efficacy and safety of curcumin in major depressive disorder: a randomized controlled trial.",
+     "first_author": "Sanmukhani",
+     "year": 2014,
+     "journal": "Phytother Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the mean change in HAM-D17 score at the end of six weeks was comparable in all three groups (P = 0.77)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1007/s13596-023-00737-8",
+     "title": "Improving cognitive function with intermittent dose escalation of curcumin extract in chemotherapy-induced cognitive impairment patients: a randomized controlled trial",
+     "first_author": "Laksmidewi",
+     "year": 2024,
+     "journal": "Oriental Pharmacy and Experimental Medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Cognitive function was evaluated pre- and post-therapy using the AFI questionnaire, Stroop test, and MoCA-Ina.",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The same 2026 review found no clear change on the Hamilton scale, and the effect shrank by about half when only higher-quality studies were pooled.",
+   "counter_evidence": "The same 2026 review found no clear change on the Hamilton scale, and the effect was about half as big in the two trials it counts as higher quality.",
    "counter_sources": []
   },
   {
@@ -1271,9 +1307,9 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 10,
-   "studies_basis": "Yu 2025: 10 placebo-controlled trials, two of them in people with Alzheimer's disease and the rest in healthy or overweight adults, most over 60. Another 2025 review of 9 trials found better overall thinking, but it included people with Alzheimer's, schizophrenia and chemotherapy side effects.",
-   "participants": 531,
+   "studies": 9,
+   "studies_basis": "Yu 2025: 9 placebo-controlled trials, two of them in people with Alzheimer's disease and the rest in healthy or overweight adults, most over 60. The review says 10, but it lists one Australian trial twice. Another 2025 review of 9 trials found better overall thinking, but it included people with Alzheimer's, schizophrenia and chemotherapy side effects.",
+   "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
@@ -1351,6 +1387,30 @@
      "read": "abstract",
      "finding_quote": "One hour after administration curcumin significantly improved performance on sustained attention and working memory tasks, compared with placebo.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "33097947",
+     "doi": "10.1093/jn/nxaa299",
+     "title": "Evaluation of Cognitive Performance following Fish-Oil and Curcumin Supplementation in Middle-Aged and Older Adults with Overweight or Obesity.",
+     "first_author": "Kuszewski",
+     "year": 2020,
+     "journal": "J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "in males only, performance of a verbal memory test compared with placebo (Z-score: 0.2 ± 0.1 vs. -0.5 ± 0.2, P = 0.039)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32977404",
+     "doi": "10.3390/nu12102902",
+     "title": "An Exploratory Analysis of Changes in Mental Wellbeing Following Curcumin and Fish Oil Supplementation in Middle-Aged and Older Adults",
+     "first_author": "Kuszewski",
+     "year": 2020,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "This is an analysis of secondary outcomes from our previously published clinical trial",
+     "funding_or_coi": "Blackmores Institute supplied the supplements."
     }
    ],
    "counter_evidence": "Two placebo trials in healthy older adults, one of 12 weeks and one of 12 months, found no real improvement.",
@@ -3076,15 +3136,14 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "The Scite retraction check is still to do because the daily limit was used up (it resets on 2026-12-24 UTC). OpenAlex and PubMed show no retraction on any cited paper.",
-  "Joint Pain is a C because we read a gap of 0.72 against 1.77 points between good reviews, with opposite conclusions, as low consistency. Read as moderate, it would be a B.",
   "PubMed Central sends only the summary of the Cochrane review, so we couldn't see why it left trials out. Its 9 trials were done in Australia, Belgium, India and Thailand, so none of the placebo trials from Iran, Japan or Armenia in Feng 2022 are in it.",
   "Blood Glucose is a C because the review's authors call the disagreement very serious and the prediabetes trials showed no clear drop. With moderate consistency it would be a B.",
   "Two trials (Juniarsyah 2024 and Ghojazadeh 2022) are counted from a 2026 review that calls a result favorable only when it beat the comparison group. One (Nakhostin-Roohi 2016) is counted from a 2024 review. None of the three is in PubMed, so we haven't read them.",
   "The country and risk-of-bias sentence leaves out 'a few research groups' because no review we opened measures that.",
   "Regulator pages (US LiverTox, France's ANSES, Australia's TGA) were blocked from this session. What they say is taken from the 2026 US Pharmacopeia safety review, which we read in full.",
   "The number of trials that measured CRP in the largest review isn't in its summary, so the Inflammation count uses an older review.",
-  "Some trial reports did not state funding in the summary we read, so industry money is probably under-reported here."
+  "Some trial reports did not state funding in the summary we read, so industry money is probably under-reported here.",
+  "Depression Symptoms: the 2026 review rates the 227-person diabetes trial (Yaikwawong 2024) low risk of bias in one table, but its split by quality counts it as low quality. So the -0.39 comes from two trials only, and that split isn't firm. The C doesn't rest on it."
  ],
  "search_log": [
   {

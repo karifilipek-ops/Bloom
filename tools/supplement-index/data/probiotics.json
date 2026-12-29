@@ -1,7 +1,7 @@
 {
  "slug": "probiotics",
  "name": "Probiotics",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "Worth buying for one main job: cutting your odds of diarrhea while you take antibiotics. Results belong to one strain at one dose, so an average of many products can't tell you if your bottle works. Match the strain on the label to one that was tested. Skip them for weight loss, muscle or blood pressure.",
@@ -1098,8 +1098,8 @@
    "grade_override": null,
    "grade_reason": "In people with type 2 diabetes, several reviews agree on a drop that's big enough to count. It isn't higher because the trials used different strains and doses, the evidence is rated low quality, and Bifidobacterium alone didn't clearly work.",
    "safety_label": null,
-   "effect_number": "Type 2 diabetes: fasting glucose -13.3 mg/dL (95% CI -18.3 to -8.2) and HbA1c -0.44 points (-0.59 to -0.28), 32 trials. A 2025 review of 54 trials that also covers fiber products: -8.0 mg/dL. Normal blood sugar: about -2.7 mg/dL, not clear.",
-   "real_life": "With type 2 diabetes, morning blood sugar fell about 13 mg/dL more than with placebo. With normal blood sugar the change was under 3 mg/dL and could be chance.",
+   "effect_number": "Type 2 diabetes: fasting glucose -13.3 mg/dL (95% CI -18.3 to -8.2) and HbA1c -0.44 points (-0.59 to -0.28), 32 trials. A 2025 review, probiotics alone: -7.9 mg/dL (-12.8 to -3.0) across 29 comparisons and HbA1c -0.19 points (-0.31 to -0.08) across 22. Normal blood sugar: about -2.7 mg/dL, not clear.",
+   "real_life": "With type 2 diabetes, morning blood sugar fell about 8 to 13 mg/dL more than with placebo. With normal blood sugar the change was under 3 mg/dL and could be chance.",
    "groups": [
     {
      "group": "Normal blood sugar",
@@ -1115,7 +1115,7 @@
     }
    ],
    "dose": "Varies by product; no best strain or dose is known",
-   "duration": "Weeks to months; longer trials saw bigger drops",
+   "duration": "Weeks to months. Reviews disagree on whether taking it longer lowers it more",
    "plain_english": "If your blood sugar is normal, don't expect a change. If you have type 2 diabetes, a probiotic may lower it a little, but it doesn't replace your medicine. No best strain is known, so nobody can tell you which bottle to buy. Tell your doctor before adding one, since your readings could shift.",
    "sources": [
     {
@@ -1138,8 +1138,32 @@
      "year": 2025,
      "journal": "J Clin Endocrinol Metab",
      "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "MTTs intervention decreased fasting plasma glucose (MD = -7.97 mg/dL [95% CI = -10.82, -5.12]; P < .00001)",
+     "read": "full_text",
+     "finding_quote": "Probiotic 29 −7.88 [−12.80, −2.97]",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40782191",
+     "doi": "10.1007/s12602-025-10644-w",
+     "title": "Effects of Probiotic and Synbiotic Supplementation on Glycemic Indices in Adult Individuals with Prediabetes and Type 2 Diabetes Mellitus: A Grade-Assessed Systematic Review and Dose-Response Meta-analysis of RCTs.",
+     "first_author": "Setayesh",
+     "year": 2026,
+     "journal": "Probiotics Antimicrob Proteins",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The findings of this meta-regression revealed no significant correlation between the duration of the trials and changes in FBG (p = 0.298)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42213651",
+     "doi": "10.1371/journal.pone.0348907",
+     "title": "Probiotics, synbiotics and berberine in Type 2 diabetes mellitus: A systematic review, meta-analysis, and molecular dynamics simulation study.",
+     "first_author": "Shadin",
+     "year": 2026,
+     "journal": "PLoS One",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "pooled mean difference of −0.80 mmol/L (95% CI: −1.28 to −0.33; p = 0.0047) in favor of probiotics",
      "funding_or_coi": null
     },
     {
@@ -2728,20 +2752,18 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Scite check pending: the limit is used up until 2026-12-24. Every DOI on the page was matched in OpenAlex or PubMed instead, with none marked retracted. PROPATRIA (Besselink 2008) carries an expression of concern, and Goodoory 2023, Apisitwittaya 2026 and Patro-Golab 2015 carry corrections; we could not read what the corrections changed.",
+  "Goodoory 2023 (IBS, bloating), Apisitwittaya 2026 (LDL) and Patro-Golab 2015 (yogurt) carry corrections we couldn't read. The LDL average (5.83) sits close to the 5 mg/dL line, so a changed number there could move that row from C to D.",
   "Diarrhea stays a B. The 42-trial result is clear and holds against placebo and without the high-bias trials, but the 6 low-bias trials alone and the biggest trial show no clear effect. We scored that as moderate consistency; a stricter reader could say low, which makes it a C.",
   "Cold and preeclampsia numbers per 1,000 come from single trials (Berggren 2011 and SPRING 2019). The results tables of the two Cochrane reviews and of McDougall 2024 (11 trials) weren't available through our tools, so we couldn't give per-1,000 numbers for the pooled results.",
   "Blood Pressure is graded on capsules and powders only (Zhao 2023). The review calls this group \"probiotic powder\", but its table shows 8 capsule trials and 8 powder trials. That moved the grade from C to D.",
-  "Blood Glucose is a B because reviews of people with type 2 diabetes agree on the direction and all clear 5 mg/dL. The main review mixes pills with yogurt and other food. A 2021 review (Jafarabadi, 14 trials) found pills alone lowered it clearly and foods didn't, while a 2023 review (Li, 30 trials) found foods did better, so the size of the drop from a pill isn't settled. Strains and doses vary so much that a stricter reader could call it a C.",
+  "Blood Glucose is a close B. For B: probiotics alone lower fasting glucose by more than 5 mg/dL in Hejazi 2024 (13.3), Zhou 2025 (7.9), Shadin 2026 (about 14) and Setayesh 2026 (6.3, prediabetes included). For C: in Zhou's table, which mixes in fiber products and stool transplants, the drop comes from the Iranian trials (15.0); trials in Europe, the Americas and the Western Pacific show no clear drop, and trials of 12 weeks or more only 1.3. Several trials behind the averages carry a retraction or a journal's concern (Raygan 2019, Khalili 2019, Asemi 2013, Tajabadi-Ebrahimi 2014, Shakeri 2014, Mohseni 2018, Mafi 2018), and no review reports a result without all of them. Setayesh leaves out three of the seven and says no single trial changes its result. The main review also mixes pills with yogurt and other food, and reviews disagree on which does more.",
   "IBS, constipation, bloating and eczema have no line in the cut-off table. We used each scale's own meaningful change: 50 of 500 for IBS and 8.7 of 103 for eczema.",
   "Eczema is graded trivial (D). A reader who weighs the adult-only reviews (4.5 to 5.9 points) more heavily could call it small with low consistency (C).",
   "Cold Duration falls between the two cut-offs (0.5 and 1.5 days), but the low end of its range (0.33 days) is under the trivial line and the evidence is rated low certainty.",
-  "Vaginal Infections is graded on bacterial vaginosis coming back, with the count from Chieng 2022 because its full text could be read. A newer review (Gardella 2026) agrees for products used in the vagina, but its summary gives no trial count for them. The yeast trials are a separate, weaker set.",
   "Blood Infections counts 40 randomized trials in premature babies from the summary of Feldman 2025. The summary doesn't say how many of the 8 cases came from trials.",
   "In the PS128 trial the two groups didn't start equal, so the gap in riding time is probably exaggerated.",
   "Bloating is a hand count from abstracts. Trials of probiotics with added fiber were left out, including a 350-person trial of DS-01 that found a benefit.",
   "The Suez 2018 study after antibiotics was read only as a summary, so the number of people per group isn't on the page.",
-  "Zhang 2025 gives 50 probiotic trials for depression in its table and 49 in its text.",
   "We didn't find a tested answer on how many hours to leave between an antibiotic and a bacterial probiotic, so the page doesn't give one."
  ],
  "search_log": [
@@ -3139,6 +3161,16 @@
    "tool": "PubMed search_articles",
    "query": "probiotics type 2 diabetes fasting glucose meta-analysis by delivery form",
    "results": "1 hit"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotics AND type 2 diabetes AND fasting glucose AND meta-analysis[pt], from 2025/06",
+   "results": "6 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "(probiotic*[tiab] OR synbiotic*[tiab]) AND diabet*[tiab] AND (hasretractionin OR hasexpressionofconcernin)",
+   "results": "18 hits"
   }
  ]
 }

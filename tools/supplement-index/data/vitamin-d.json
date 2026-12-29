@@ -1,7 +1,7 @@
 {
  "slug": "vitamin-d",
  "name": "Vitamin D",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "Worth taking if your level is low or you get little sun; if you already have enough, trials show extra vitamin D does very little.",
@@ -211,7 +211,7 @@
      "finding": "No clear extra benefit; starting level did not change the result in the 2025 analysis."
     }
    ],
-   "dose": "Daily, weekly and monthly doses; none stood out in 2025",
+   "dose": "Daily, weekly and monthly doses. Daily looked a little better in 2025, but the authors couldn't confirm a real difference between them",
    "duration": null,
    "plain_english": "You've probably heard vitamin D keeps colds and flu away. A 2021 analysis found a small benefit, but when the same team added newer trials in 2025 it was no longer clear. If it helps at all, it's by so little you'd never notice.",
    "sources": [
@@ -223,12 +223,12 @@
      "year": 2025,
      "journal": "Lancet Diabetes Endocrinol",
      "type": "meta-analysis",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "the intervention did not statistically significantly affect overall ARI risk (OR 0·94 [95% CI 0·88-1·00], p=0·057; 40 studies; 61 589 participants",
      "funding_or_coi": "Authors state no funding"
     }
    ],
-   "counter_evidence": "The 2021 version of this analysis did find a small protective effect, strongest with daily doses (OR 0.78). The 2025 update no longer saw that dosing difference.",
+   "counter_evidence": "The 2021 version of this analysis did find a small protective effect, strongest with daily doses (OR 0.78). In the 2025 update, daily trials on their own still showed a drop, but a smaller one (OR 0.84, 0.73 to 0.97), and the authors found no clear difference between dosing plans.",
    "counter_sources": [
     {
      "pmid": "33798465",
@@ -629,7 +629,7 @@
    "groups": [
     {
      "group": "People who already have symptoms",
-     "finding": "Bigger drop: SMD -0.57 (-0.69 to -0.44) per 1,000 IU a day, across 15 trials."
+     "finding": "Bigger drop: SMD -0.57 (-0.69 to -0.44) per 1,000 IU a day, across 15 trials. One of the 15 was retracted in 2021, and we have no figure without it."
     },
     {
      "group": "Adults 50 and over without depression",
@@ -664,7 +664,7 @@
      "year": 2024,
      "journal": "Psychol Med",
      "type": "meta-analysis",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "The effect was more pronounced in those with depressive symptoms (SMD: -0.57, 95% CI -0.69 to -0.44; n = 15).",
      "funding_or_coi": null
     }
@@ -2346,7 +2346,7 @@
     },
     {
      "group": "People with prediabetes",
-     "finding": "A somewhat larger drop: SMD -0.38 (-0.59 to -0.16) across 29 studies."
+     "finding": "A somewhat larger drop: SMD -0.38 (-0.59 to -0.16) across 25 studies."
     },
     {
      "group": "People with type 2 diabetes",
@@ -2389,7 +2389,7 @@
      "year": 2021,
      "journal": "Nutrients",
      "type": "meta-analysis",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "vitamin D supplementation resulted in a vast improvement in FBG (standardized mean difference (SMD) = -0.38; 95%CI: -0.59, -0.16)",
      "funding_or_coi": null
     }
@@ -2694,7 +2694,7 @@
    "quality": "good",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Four reviews find no clear drop overall and two find 12 to 16% fewer cancer deaths. Daily dosing looks better than big occasional doses, which keeps the question open.",
+   "grade_reason": "Four reviews find no clear drop overall and two find 12 to 15% fewer cancer deaths. Daily dosing looks better than big occasional doses, which keeps the question open.",
    "safety_label": null,
    "effect_number": "RR 0.94 (95% CI 0.86 to 1.02) overall; daily dosing RR 0.88 (0.78 to 0.98); big infrequent doses RR 1.07 (0.91 to 1.24)",
    "real_life": "About 2 in 100 people died of cancer during these trials. A 6% drop would be roughly 1 fewer death per 1,000 people.",
@@ -2765,7 +2765,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "For a benefit: two pooled analyses found clear drops, 12% (Guo 2023) and 16% (Zhang 2019). Against: two 2022 reviews found none (RR 0.93, 0.84 to 1.03, and RR 0.96, 0.80 to 1.16), and an Australian trial of 21,315 people on monthly doses did not either (HR 1.15, 0.96 to 1.39).",
+   "counter_evidence": "For a benefit: two pooled analyses found clear drops, 12% (Guo 2023) and 15% (Zhang 2019). Against: two 2022 reviews found none (RR 0.93, 0.84 to 1.03, and RR 0.96, 0.80 to 1.16), and an Australian trial of 21,315 people on monthly doses did not either (HR 1.15, 0.96 to 1.39).",
    "counter_sources": [
     {
      "pmid": "35352965",
@@ -2787,8 +2787,20 @@
      "year": 2019,
      "journal": "BMJ",
      "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "Vitamin D supplementation statistically significantly reduced the risk of cancer death (0.84, 0.74 to 0.95, 0%).",
+     "read": "full_text",
+     "finding_quote": "Vitamin D supplementation statistically significantly reduced the risk of cancer death (0.85, 0.74 to 0.97, 0%).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32963015",
+     "doi": "10.1136/bmj.m2329",
+     "title": "Association between vitamin D supplementation and mortality: systematic review and meta-analysis (correction)",
+     "first_author": "Zhang",
+     "year": 2020,
+     "journal": "BMJ",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "the risk ratio and 95% confidence interval of cancer mortality changed from 0.84 (95% confidence interval 0.74 to 0.95) to 0.85 (0.74 to 0.97).",
      "funding_or_coi": null
     },
     {
@@ -2812,14 +2824,14 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 52,
-   "studies_basis": "Zhang 2019 (BMJ): 52 trials of vitamin D alone.",
-   "participants": 75454,
+   "studies": 50,
+   "studies_basis": "Zhang 2019 (BMJ), as corrected in 2020: 50 trials of vitamin D alone.",
+   "participants": 74655,
    "consistency": "moderate",
    "quality": "good",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "No clear effect across 52 trials. A very small benefit may exist in people 75 and over.",
+   "grade_reason": "No clear effect across 50 trials. A very small benefit may exist in people 75 and over.",
    "safety_label": null,
    "effect_number": "RR 0.98 (95% CI 0.95 to 1.02)",
    "real_life": "Living longer: no difference you could count on.",
@@ -2841,8 +2853,20 @@
      "year": 2019,
      "journal": "BMJ",
      "type": "meta-analysis",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "Vitamin D supplementation was not associated with all cause mortality (risk ratio 0.98, 95% confidence interval 0.95 to 1.02, I^2^=0%)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32963015",
+     "doi": "10.1136/bmj.m2329",
+     "title": "Association between vitamin D supplementation and mortality: systematic review and meta-analysis (correction)",
+     "first_author": "Zhang",
+     "year": 2020,
+     "journal": "BMJ",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "two studies were included twice by mistake in the outcome of all cause mortality, which resulted in the double counting of some participants.",
      "funding_or_coi": null
     },
     {
@@ -2905,21 +2929,21 @@
    "applies_to": "Women with PMS",
    "effect": "moderate",
    "direction": "improves",
-   "studies": 5,
-   "studies_basis": "Zainab 2026: 5 trials.",
-   "participants": 436,
+   "studies": 3,
+   "studies_basis": "Zainab 2026: 3 trials gave an overall PMS score. The review has 5 trials with 436 women in all.",
+   "participants": 148,
    "consistency": "moderate",
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Five small trials show a decent-sized drop in symptoms, but the authors rate the certainty as very low.",
+   "grade_reason": "Three small trials show a decent-sized drop in symptoms, but it stops being clear if one is left out, and another trial found no clear difference from a dummy pill. The review's authors rate the certainty as very low.",
    "safety_label": null,
    "effect_number": "SMD -0.78 (95% CI -1.30 to -0.26)",
-   "real_life": "A noticeable drop in symptom scores on paper, but only 436 women have been studied.",
+   "real_life": "A noticeable drop in symptom scores on paper, but it comes from only 148 women.",
    "groups": [],
    "dose": "Varied",
    "duration": null,
-   "plain_english": "Early trials look promising for PMS, both for physical symptoms and low mood. But there are only five, and they're small. Worth a try if you're low anyway, just don't count on it.",
+   "plain_english": "Early trials look promising for PMS, both for physical symptoms and low mood. But the overall result rests on three small trials, and it stops being clear if you leave one out. Another trial, in 130 women who were low in vitamin D, found no clear difference from a dummy pill. Don't count on it.",
    "sources": [
     {
      "pmid": "42355996",
@@ -2929,13 +2953,26 @@
      "year": 2026,
      "journal": "J Clin Med",
      "type": "meta-analysis",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "Vitamin D significantly reduced total PMS severity (SMD: -0.78, 95% CI: -1.30, -0.26, I^2^ = 58.22%)",
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "none found after searching: vitamin D premenstrual syndrome meta-analysis. The same review found no effect on anxiety, cravings or water retention.",
-   "counter_sources": []
+   "counter_evidence": "A 2019 trial in 130 women who were low in vitamin D found no clear difference from a dummy pill on 14 PMS symptoms. It isn't part of the overall score. One of the three trials that are part of it compared vitamin D with an online lifestyle course, not a dummy pill. The review also found no clear effect on anxiety, cravings or water retention.",
+   "counter_sources": [
+    {
+     "pmid": "31104056",
+     "doi": "10.1159/000500016",
+     "title": "The Effect of Vitamin D Supplement Consumption on Premenstrual Syndrome in Vitamin D-Deficient Young Girls: A Randomized, Double-Blind, Placebo-Controlled Clinical Trial.",
+     "first_author": "Abdollahi",
+     "year": 2019,
+     "journal": "Complement Med Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no significant difference between the 2 groups with regard to 14 symptoms of PMS after 12 weeks of intervention",
+     "funding_or_coi": null
+    }
+   ]
   }
  ],
  "medical_notes": [
@@ -3639,7 +3676,7 @@
      "year": 2025,
      "journal": "Lancet Diabetes Endocrinol",
      "type": "meta-analysis",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "the intervention did not statistically significantly affect overall ARI risk (OR 0·94 [95% CI 0·88-1·00], p=0·057; 40 studies; 61 589 participants",
      "funding_or_coi": "Authors state no funding"
     },
@@ -3660,7 +3697,6 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Type 2 Diabetes Risk: grading the newest pool alone gives B. We graded C because none of its 4 trials was clear on its own, VITAL found no clear effect in ordinary adults, and an older pool found nothing. The Tobias 2025 abstract gives 5,205 people for the 4-trial pool; its text gives 25,154, which fits the trials. We used the text figure.",
   "Cancer Mortality: C because reviews disagree, but four of six find no clear drop, so D is arguable. Someone who trusts the daily-dosing subgroup could argue B.",
   "All-Cause Mortality and Blood Pressure: a newer, broader review shows a small benefit for each (OR 0.95 for deaths; -2.79 mmHg systolic). We used the reviews closest to vitamin D alone in ordinary adults. C is arguable for both.",
   "Hand counts (Fatigue 4, Mood 10, Quality of Life 14, Sleep Quality 9, Muscle Strength 34, Muscle Mass 22) come from our own searches or from a review's trial table. A few trials may be missing. For Muscle Strength we confirmed the result of 31 of the 34.",
@@ -3668,16 +3704,14 @@
   "Two trials get counted on a judgment call. Hew-Butler 2022 (muscle mass) contradicts itself: its text says no difference, its summary says placebo gained more. Sakalli 2012 (quality of life) says vitamin D helped, but only compared each group with its own starting point.",
   "Body Weight: 12 is a deliberate low count from a 2014 review. The 2020 review the BMI number comes from has 20 trials but does not say how many measured BMI.",
   "Fractures: the BMJ 2026 abstract gives 92,045 people and its table and text give 92,415. We used the table figure; the quote shows the abstract figure.",
-  "High Calcium: participants (12,113) is the sum of the two group sizes given with the 0.21% and 0.63% rates.",
   "Severe deficiency is barely tested. \"No effect\" on this page mostly means \"no effect in people who had enough or were mildly low\".",
-  "Published corrections exist for these cited papers: Demay 2024, Jolliffe 2025, Zhang 2019, Neale 2022, Burt 2019, Sanders 2010 and Nowak 2016. None is a retraction. We did not read the correction notices, so check them before publishing these numbers.",
+  "Correction notices exist for Demay 2024, Jolliffe 2025, Neale 2022, Burt 2019 and Sanders 2010, and we couldn't open them. None is a retraction. The Zhang 2019 correction was read and applied on 2026-12-29.",
   "Ray 2026 (fatigue and mood in 100 perimenopausal women, both better) was left out because Scite lists its journal as predatory.",
-  "Abumweis 2026 (used against the Blood Pressure grade and in Blood Glucose) is on PubMed and doi.org, but Scite has no record of it yet, so its status there could not be checked.",
   "Drug interactions rest on one 2013 review covering studies up to 2010. Needs a better source before publication.",
-  "The US 4,000 IU limit comes from a 2026 paper describing it, not from the original report.",
   "Unit conversions (nmol/L to ng/mL, testosterone to ng/dL, glucose to mg/dL, BMI to pounds) are our own arithmetic. So is the \"1 fewer cancer death per 1,000\" figure.",
   "Cognition is D because the pooled gain (g 0.13) is too small to notice. People who start out low may gain more (g 0.48), but a 620-person trial in people with low levels found nothing. Chen 2024's abstract does not say how many of its 24 trials fed the overall number.",
-  "Anxiety has no row yet. A 2024 review found no significant effect, but its summary does not say how many trials measured anxiety. Cholesterol and inflammation are missing for the same reason."
+  "Anxiety has no row yet. Ghaemi 2024 pooled 7 trials (641 people) and found no clear effect (SMD -0.33, -0.92 to 0.25; low certainty), so it would be a D. Cholesterol and inflammation have no row either.",
+  "Depression Symptoms: Sepehrmanesh 2016 (40 people) was retracted in 2021. It is one of the 15 trials behind the \"already have symptoms\" line (Ghaemi 2024). We couldn't open Mikola 2023, our main review of 41 trials, to see if it is counted there too."
  ],
  "search_log": [
   {
@@ -4214,6 +4248,16 @@
    "tool": "OpenAlex resolve_references",
    "query": "Recount: retraction check of 73 trials behind the Fatigue, Mood, Sleep Quality, Muscle Strength, Muscle Mass and Quality of Life counts",
    "results": "73 matched, 0 retracted"
+  },
+  {
+   "tool": "PubMed",
+   "query": "vitamin D premenstrual syndrome randomized (2026-12-29)",
+   "results": "18; Abdollahi 2019 opened, no clear difference from placebo"
+  },
+  {
+   "tool": "PubMed",
+   "query": "vitamin D[tiab] AND (depression OR depressive OR psychological OR mental)[tiab] AND (hasretractionin OR hasexpressionofconcernin) (2026-12-29)",
+   "results": "4; only Sepehrmanesh 2016 is a trial of vitamin D for depression"
   }
  ]
 }

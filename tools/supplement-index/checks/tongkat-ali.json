@@ -1,0 +1,438 @@
+{
+ "slug": "tongkat-ali",
+ "checked": "2026-12-29",
+ "retracted": [],
+ "opened": [
+  {
+   "pmid": "36013514",
+   "doi": "10.3390/medicina58081047",
+   "how": "full_text",
+   "for": "Testosterone",
+   "confirms": true,
+   "note": "1.35 (0.57 to 2.14), healthy men 0.76 (-0.54 to 2.06), 5 trials, 232 men, I2 87%, and every ng/dL figure we quote match. Authors flag publication bias."
+  },
+  {
+   "pmid": "34262417",
+   "doi": "10.29219/fnr.v65.5647",
+   "how": "full_text",
+   "for": "Testosterone, Cortisol, Muscle Strength, Fatigue, Liver Injury",
+   "confirms": true,
+   "note": "+22 and +30 ng/dL vs placebo, strength 60 to 63 kg (p 0.01), fatigue 57.9 to 29.2 vs 57.9 to 58.5, cortisol no difference. All match."
+  },
+  {
+   "pmid": "23243445",
+   "doi": "10.1155/2012/429268",
+   "how": "full_text",
+   "for": "Testosterone, Libido, Erectile Function, Sperm Quality, Muscle Strength, Fatigue, Liver Injury",
+   "confirms": false,
+   "note": "All match except that the 1.4-point erection gain is before to after in one group, not a gap from placebo (c3)."
+  },
+  {
+   "pmid": "23705671",
+   "doi": "10.1186/1550-2783-10-28",
+   "how": "full_text",
+   "for": "Testosterone, Stress, Cortisol, Fatigue, second-hand trials",
+   "confirms": true,
+   "note": "37%, 16%, 11% and the cyclist, lifter and women trials are as described."
+  },
+  {
+   "pmid": "41283187",
+   "doi": "10.12998/wjcc.v13.i31.109113",
+   "how": "full_text",
+   "for": "Testosterone, Libido, Stress, Fatigue, Liver Injury",
+   "confirms": true,
+   "note": "No between-group mood difference; sexual score better at 100 mg on a simple test only; 138 randomized, 112 finished."
+  },
+  {
+   "pmid": "37398958",
+   "doi": "10.5114/biolsport.2023.119290",
+   "how": "full_text",
+   "for": "Testosterone, Cortisol",
+   "confirms": true,
+   "note": "No change in saliva testosterone or cortisol, 18 players, 7 days."
+  },
+  {
+   "pmid": "31367282",
+   "doi": "10.4103/ijpvm.IJPVM_404_17",
+   "how": "full_text",
+   "for": "Muscle Strength",
+   "confirms": true,
+   "note": "No added strength. Describes Ooi 2015 as we do."
+  },
+  {
+   "pmid": null,
+   "doi": "10.3390/app14114372",
+   "how": "full_text",
+   "for": "Testosterone, Cortisol, Muscle Strength, Muscle Mass",
+   "confirms": false,
+   "note": "Text read through Scite, without the tables. Only a subset gave saliva, so 33 is not the hormone number (c4)."
+  },
+  {
+   "pmid": "25013692",
+   "doi": null,
+   "how": "full_text",
+   "for": "Liver Injury",
+   "confirms": true,
+   "note": "13 men, crossover, liver tests unchanged."
+  },
+  {
+   "pmid": "38646387",
+   "doi": "10.7759/cureus.56639",
+   "how": "full_text",
+   "for": "Liver Injury",
+   "confirms": true,
+   "note": "ALT 876, 4 days in the hospital, symptoms a week after starting."
+  },
+  {
+   "pmid": "41080360",
+   "doi": "10.7759/cureus.92024",
+   "how": "full_text",
+   "for": "Safety: heart rhythm",
+   "confirms": true,
+   "note": "Age 71, 668 mg, 2 days, settled within 24 hours."
+  },
+  {
+   "pmid": "34987621",
+   "doi": "10.2903/j.efsa.2021.6937",
+   "how": "abstract",
+   "for": "Safety: no safe dose set",
+   "confirms": true,
+   "note": "DNA damage finding and conclusion confirmed. Full text was read in the earlier pass."
+  },
+  {
+   "pmid": "26365449",
+   "doi": "10.1016/j.ctim.2015.07.009",
+   "how": "abstract",
+   "for": "Erectile Function",
+   "confirms": true,
+   "note": "0.91 (-1.50 to 3.33) and 2.15 (1.03 to 3.27) match. A D the full paper could not move."
+  },
+  {
+   "pmid": "33541567",
+   "doi": "10.1016/j.maturitas.2020.12.002",
+   "how": "abstract",
+   "for": "Erectile Function",
+   "confirms": true,
+   "note": "No comparison with placebo in the abstract. Full copy blocked."
+  },
+  {
+   "pmid": "33445146",
+   "doi": "10.1016/j.ctcp.2020.101301",
+   "how": "abstract",
+   "for": "Muscle Strength",
+   "confirms": true,
+   "note": "Knee flexion gain is within the combined group only, as we say."
+  },
+  {
+   "pmid": null,
+   "doi": "10.24377/ljmu.t.00015104",
+   "how": "abstract",
+   "for": "Testosterone, Libido, Erectile Function, Muscle Strength, Muscle Mass",
+   "confirms": false,
+   "note": "Also measured tension and fatigue, which our Stress and Fatigue rows do not mention (c5). Full thesis blocked."
+  },
+  {
+   "pmid": null,
+   "doi": "10.1093/ejendo/lvag096.1600",
+   "how": "abstract",
+   "for": "Testosterone, Sperm Quality",
+   "confirms": false,
+   "note": "New August 2026 conference abstract, 90 infertile men, no testosterone change (c1, c2)."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/testosterone: studies, participants, counted_trials, studies_basis, grade_reason, groups, sources",
+   "now": "12 trials, 600 people: \"Six of 12 trials found a rise and six didn't.\"",
+   "should_be": {
+    "studies": 13,
+    "participants": 690,
+    "counted_trials (add)": {
+     "pmid": null,
+     "who": "Suyono 2026, 90 infertile men with normal testosterone, 12 weeks, compared with vitamins",
+     "result": "none"
+    },
+    "studies_basis": "Hand count of controlled trials of tongkat ali alone that measured testosterone in blood or saliva: 6 found a rise, 7 didn't. One of the 7, Suyono 2026, is known only from a conference abstract and compared tongkat ali with vitamins (using dummy pills), not with placebo alone. George 2013 reports the same men as Ismail 2012, so it isn't added. The first 2 weeks of the Chan thesis likely overlap Chan 2021, so only its 8-week phase is counted. Two are known only from other papers that give their result against placebo: Lim 2017 (in Leisegang 2022) and a trial in endurance cyclists (in Talbott 2013). Talbott also mentions trials in dieters, but gives no clear result against placebo, so they're left out. The pooled result there covers 5 trials and 232 men. The people count is those who started, without the cyclists, whose number isn't given. It includes all 33 people in Antonio 2024, though only some of them gave saliva.",
+    "grade_reason": "Six of 13 trials found a rise and seven didn't. The clearest rises are in men who start low, but the biggest of those trials moved it by only 22 to 30 ng/dL. The 37% rise you may see quoted is one saliva test in stressed adults, paid for by the extract's maker. The maker was involved in several other trials too, and there are signs that flat results went unpublished.",
+    "groups (add)": {
+     "group": "Infertile men with normal testosterone",
+     "finding": "No clear change over 12 weeks in 90 men who started at 350 to 600 ng/dL, with tongkat ali alone or added to vitamins. So far this is only a conference summary."
+    },
+    "sources (add)": "Suyono SS, 2026, European Journal of Endocrinology (conference abstract), doi 10.1093/ejendo/lvag096.1600, read: abstract"
+   },
+   "why": "A new randomized trial, one of the larger ones and not run on the Physta product, found nothing. Leaving it out makes the evidence look more even than it is. 7 of 13 flat (54%) is still mixed and a C. Second reader: the control is vitamins, not placebo; the registry (NCT06100432) shows dummy pills and a vitamins-only arm against vitamins plus tongkat ali, which isolates tongkat ali. The abstract gives no between-group p value.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.1093/ejendo/lvag096.1600",
+     "quote": "No statistically significant changes in serum testosterone were observed at either 6 or 12 weeks across the intervention groups."
+    },
+    {
+     "pmid": null,
+     "doi": "10.1093/ejendo/lvag096.1600",
+     "quote": "90 infertile men aged 20-45 years with baseline serum testosterone levels of 350-600 ng/dL were randomized to receive Eurycoma longifolia extract, multivitamins (vitamin C, vitamin E, and β-carotene), or their combination for 12 weeks."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/sperm-quality/plain_english and studies_basis",
+   "now": "A bigger trial in infertile men is underway. / A placebo-controlled trial in 90 infertile men (NCT06100432) hasn't reported yet.",
+   "should_be": {
+    "plain_english (last sentence)": "A bigger trial in infertile men has shared its hormone results, which were flat, but we couldn't find its sperm results yet.",
+    "studies_basis (last sentence)": "A trial in 90 infertile men (NCT06100432, compared with vitamins) reported hormones in a 2026 conference abstract, but we found no sperm results, so it isn't counted."
+   },
+   "why": "The trial has finished and reported in part. It also has no placebo-only group: the registry lists tongkat ali, vitamins, or both. The match to the registry is by first author, university, 90 men, ages, testosterone range and vitamins. Grade stays D.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.1093/ejendo/lvag096.1600",
+     "quote": "daily supplementation with Eurycoma longifolia, multivitamins, or their combination was safe but did not result in statistically significant changes in serum testosterone or FSH levels over 12 weeks"
+    },
+    {
+     "pmid": null,
+     "doi": "10.1093/ejendo/lvag096.1600",
+     "quote": "Eighty-three participants completed the trial."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/erectile-function/grade_reason",
+   "now": "One beat placebo by a small amount, about 1.4 points on a 30-point score, in men who mostly had no problem.",
+   "should_be": "One beat placebo, but the gain was small: scores rose about 1.4 points on a 30-point scale, in men who mostly had no problem.",
+   "why": "1.4 points is the before-to-after rise in the tongkat ali group. The paper gives no size for the gap from placebo.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "23243445",
+     "doi": "10.1155/2012/429268",
+     "quote": "still within the score range of “no dysfunction” at score values of 25 to 30 (mean ± SE; Day 0: 25.365 ± 0.479; V4: 26.788 ± 0.443)"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/cortisol: real_life, groups (People who train), counted_trials (Antonio), studies_basis; rows/testosterone: groups (People who lift or play sport), counted_trials (Antonio)",
+   "now": "In 33 people who already train, 400 mg a day for 4 weeks didn't lower cortisol compared with placebo. / \"three small trials (67 people)\" in both rows",
+   "should_be": {
+    "cortisol real_life": "In 18 rugby players, 400 mg a day for a week didn't lower cortisol compared with placebo.",
+    "cortisol groups": "No change in three small trials (fewer than 70 people) at 400 mg a day. A trial in endurance cyclists, described in another paper, reported 32% lower cortisol than placebo.",
+    "testosterone groups": "Three small trials (fewer than 70 people) found no change in saliva testosterone. Two others, which we only know from other papers, did report a rise: one in 20 trained men and one in endurance cyclists.",
+    "counted_trials, both rows": "Antonio 2024, 33 trained adults (only some gave saliva)",
+    "cortisol studies_basis (add)": "The people count includes all 33 in Antonio 2024, though only some of them gave saliva."
+   },
+   "why": "Antonio took saliva from only part of the group, so 33 overstates the hormone result. The subset size is in a table we could not open. Results, counts and grades do not change. The strength and lean mass rows used everyone and stay as they are.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.3390/app14114372",
+     "quote": "In a subset of research participants, saliva samples were provided."
+    },
+    {
+     "pmid": "37398958",
+     "doi": "10.5114/biolsport.2023.119290",
+     "quote": "Salivary testosterone and cortisol concentrations did not change (P > 0.05) after the supplementation for both groups."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows/stress/studies_basis and rows/fatigue/studies_basis",
+   "now": "Neither row mentions that the Chan thesis (21 young men, 8 weeks) and Antonio 2024 also scored tension and fatigue.",
+   "should_be": {
+    "stress (add)": "Two more trials scored tension but aren't counted: the Chan thesis reports a drop with no clear comparison with placebo in its summary, and Antonio 2024 reports only the overall mood score.",
+    "fatigue (add)": "Two more trials scored tiredness but aren't counted: the Chan thesis gives no clear comparison with placebo in its summary, and Antonio 2024 reports only the overall mood score."
+   },
+   "why": "The rubric asks us to say when a trial is left out because no between-group result can be seen. Counts and grades stay.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.24377/ljmu.t.00015104",
+     "quote": "short-term supplementation of E. longifolia demonstrated an improvement in mood state domains, such as anger (5.12%) and fatigue (11.09%); long-term supplementation seemed to affect tension (8.19%) and anger (4.14%)"
+    },
+    {
+     "pmid": null,
+     "doi": "10.3390/app14114372",
+     "quote": "Tongkat Ali supplementation did not affect mood (i.e., total mood disturbance score)"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Scite check pending: its limit was used up. DOIs were checked in OpenAlex: 38 of",
+   "verdict": "settled",
+   "note": "All sources were compared with the whole Retraction Watch database on 2026-12-29."
+  },
+  {
+   "line": "All trial counts are by hand, some from abstracts. Another reader could land one",
+   "verdict": "accept",
+   "note": "A limit of hand counting. This pass added one trial (c1)."
+  },
+  {
+   "line": "Testosterone quality is marked serious concerns because of maker funding, public",
+   "verdict": "settled",
+   "note": "Confirmed in Leisegang full text: Begg p = 0.0243. C either way."
+  },
+  {
+   "line": "Muscle Strength sits close to the line. We count 6 of 10 trials with no benefit ",
+   "verdict": "accept",
+   "note": "Judgement call. The page already says one more flat trial could make it No effect. No new strength trial was found."
+  },
+  {
+   "line": "The two rugby strength papers (3 weeks, 2021; 6 weeks, 2020) list 16 players wit",
+   "verdict": "accept",
+   "note": "Same men is the cautious reading, and the page is honest with it."
+  },
+  {
+   "line": "Ismail 2012 and George 2013 report the same men. George says back and leg streng",
+   "verdict": "settled",
+   "note": "Ismail full text says no significant difference from placebo on any physical test, with a similar trend in both groups."
+  },
+  {
+   "line": "Muscle Mass moved from D to C because two positive trials known only second-hand",
+   "verdict": "settled",
+   "note": "Talbott full text gives both results against placebo, so the rubric counts them. The page says they are second-hand."
+  },
+  {
+   "line": "Hamzah 2003 is a conference abstract we couldn't open. Papers quoting it disagre",
+   "verdict": "accept",
+   "note": "The abstract cannot be opened. Later papers mostly say 5 weeks; the page gives 5 to 8."
+  },
+  {
+   "line": "Fatigue could be argued as mixed because the one positive trial is large in effe",
+   "verdict": "accept",
+   "note": "Three of four found nothing in the full papers. The odd one is shown in groups."
+  },
+  {
+   "line": "Fatigue: Ismail 2012 contradicts itself on its energy score. It first says vital",
+   "verdict": "settled",
+   "note": "Full text: vitality change was not statistically significant and the general analysis shows no group difference. None is right."
+  },
+  {
+   "line": "Chan thesis was read as an abstract plus passages. Its 8-week erection gain is c",
+   "verdict": "matters",
+   "note": "The full thesis could settle erections, desire, tension and fatigue against placebo. A clear fatigue benefit would make 2 of 5 and could move Fatigue from D to C; tension could move Stress. Site blocked."
+  },
+  {
+   "line": "Lim 2017, Ooi 2015 and the cyclist trial were also read only through other paper",
+   "verdict": "accept",
+   "note": "Leisegang gives p < 0.05 vs placebo for Lim, Chen 2019 describes Ooi, Talbott the cyclists. The page says they are second-hand."
+  },
+  {
+   "line": "NIH LiverTox has a tongkat ali page (PMID 39527684, updated Oct 2024) that a sea",
+   "verdict": "matters",
+   "note": "Still blocked, and PubMed tools do not return it. A possible-cause rating fits our Caution, but the page could list more or worse cases."
+  },
+  {
+   "line": "Singapore's health regulator reported tadalafil in 'XP Tongkat Ali Supreme' in 2",
+   "verdict": "accept",
+   "note": "The page warns about hidden erection drugs from indexed sources without citing this notice."
+  },
+  {
+   "line": "The World Anti-Doping Agency list was not opened. Check before launch.",
+   "verdict": "accept",
+   "note": "Not opened. The page tells tested athletes to check the current list and does not say it is allowed."
+  },
+  {
+   "line": "We could not confirm that LJ100 and Physta are the same extract. Trade press say",
+   "verdict": "accept",
+   "note": "The page says we could not confirm they are identical."
+  },
+  {
+   "line": "The unpublished 12-month rat study with liver and kidney effects is known only f",
+   "verdict": "accept",
+   "note": "Unpublished, and the page says so."
+  },
+  {
+   "line": "Peri's liver case with a mixed product was read about in Kaliounji 2024 only, no",
+   "verdict": "accept",
+   "note": "Kaliounji full text confirms the mix with saw palmetto and horny goat weed. It is not one of our two cases."
+  },
+  {
+   "line": "TODO.md: Tongkat Ali: the NIH LiverTox page (PMID 39527684) wouldn't open.",
+   "verdict": "matters",
+   "note": "Same as the LiverTox line above. ncbi.nlm.nih.gov is outside this session's network."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK608428/",
+   "would_settle": "NIH LiverTox rating and case list for Liver Injury (address guessed; look it up by PMID 39527684)",
+   "matters": true
+  },
+  {
+   "url": "https://researchonline.ljmu.ac.uk/id/eprint/15104/1/2021kaiquinphd.pdf",
+   "would_settle": "Chan thesis against placebo: erections, desire, tension, fatigue. Could move Fatigue or Stress from D to C",
+   "matters": true
+  },
+  {
+   "url": "https://repositorio.udesc.br/handle/UDESC/3871",
+   "would_settle": "Whether tongkat ali alone beat placebo on erections in Leitão 2021",
+   "matters": true
+  },
+  {
+   "url": "https://academic.oup.com/ejendo/article-pdf/195/Supplement_1/lvag096.1600/70540078/lvag096.1600.pdf",
+   "would_settle": "Between-group testosterone result in Suyono 2026. We read the abstract through OpenAlex",
+   "matters": false
+  },
+  {
+   "url": "https://www.mdpi.com/2076-3417/14/11/4372",
+   "would_settle": "How many people gave saliva in Antonio 2024, and tension and fatigue subscales",
+   "matters": false
+  }
+ ],
+ "grades": "all hold (Muscle Strength C is close to No effect; Fatigue D and Stress D depend in part on the full Chan thesis)",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "partly",
+   "why": "Abstract and registry opened. Randomized, dummy pills, and vitamins alone against vitamins plus tongkat ali does isolate the herb. No significant change at 6 or 12 weeks in any arm, so it can't be a benefit and counts as none: 13 trials, 6 up and 7 flat (54%), still mixed and C. Partly, because the abstract gives no direct comparison between groups; the count note and unsure now say so, instead of presenting it as a clean result against placebo.",
+   "evidence_pmids": [
+    "doi:10.1093/ejendo/lvag096.1600",
+    "NCT06100432"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "Same lead investigator, university, 90 men, ages 20 to 45, 350 to 600 ng/dL and the same vitamins as NCT06100432. Hormones are reported, sperm isn't, and a search found no sperm results. The registry shows no placebo-only group. Grade stays D.",
+   "evidence_pmids": [
+    "doi:10.1093/ejendo/lvag096.1600",
+    "NCT06100432"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "Full paper: 25.365 to 26.788 is the tongkat ali group from start to week 12. It beat placebo (P < 0.001) but the size of the gap isn't given. The real-life line had the same slip, so it now says 'with tongkat ali'. Grade stays D.",
+   "evidence_pmids": [
+    "23243445"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "Antonio's methods say only a subset gave saliva; the number isn't in the text. Zakaria read in full: 9 against 9 players, no change and no group-by-time effect for cortisol or testosterone, so it can carry the real-life line. Counts and grades don't move.",
+   "evidence_pmids": [
+    "37398958",
+    "doi:10.3390/app14114372"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "partly",
+   "why": "The thesis summary gives gains in tension and tiredness with no placebo comparison. For Antonio we could read the text but not the tables, so 'reports only the overall mood score' was too strong; the page data now says 'the text gives only the overall mood score'. Counts and grades stay.",
+   "evidence_pmids": [
+    "doi:10.24377/ljmu.t.00015104",
+    "doi:10.3390/app14114372"
+   ]
+  }
+ ]
+}

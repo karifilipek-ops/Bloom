@@ -1,7 +1,7 @@
 {
  "slug": "fish-oil",
  "name": "Fish Oil (Omega-3)",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "Worth it mainly if your triglycerides are high. For building muscle, losing fat or getting sharper, the research is weak or says no.",
@@ -349,7 +349,7 @@
      "funding_or_coi": "National Institutes of Health and others (per abstract)"
     }
    ],
-   "counter_evidence": "STRENGTH, a very large EPA+DHA trial, found no benefit on major heart events. A 2026 review of high-dose EPA only found fewer heart attacks after leaving STRENGTH out.",
+   "counter_evidence": "STRENGTH, a very large EPA+DHA trial, found no benefit on major heart events. A 2026 review of high-dose EPA only found fewer heart attacks after leaving STRENGTH out. Cochrane's pool of 23 trials, counting all heart attacks, fatal or not, found a smaller drop that was not clear: RR 0.95 (95% CI 0.88 to 1.03).",
    "counter_sources": [
     {
      "pmid": "33190147",
@@ -374,6 +374,18 @@
      "read": "abstract",
      "finding_quote": "Overall effects on recurrent myocardial infarction and revascularization were not statistically significant, but both became significant after exclusion of STRENGTH",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "32114706",
+     "doi": "10.1002/14651858.CD003177.pub5",
+     "title": "Omega-3 fatty acids for the primary and secondary prevention of cardiovascular disease",
+     "first_author": "Abdelhamid",
+     "year": 2020,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Meta-analyses suggested that increasing LCn3 fats resulted in a small reduction in total MI (RR 0.95, 95% CI 0.88 to 1.03",
+     "funding_or_coi": null
     }
    ]
   },
@@ -384,17 +396,17 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 71,
-   "studies_basis": "Zhang 2022 dose-response meta-analysis: 71 trials, all of blood pressure.",
-   "participants": 4973,
-   "consistency": "moderate",
+   "studies": 64,
+   "studies_basis": "Zhang 2022 dose-response meta-analysis: 71 trials with 4,973 people, of which 64 tested supplements and 7 used food. The number shown is the 64, and so is the measured drop. The group results cover all 71.",
+   "participants": null,
+   "consistency": "low",
    "quality": "some_concerns",
-   "grade": "B",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "Many trials agree on a small drop, but most were short and small, and Cochrane saw little or no effect in trials lasting a year or more.",
+   "grade_reason": "Trials averaging 10 weeks show a small drop, but longer ones show less. In 15 trials lasting a year or more, with over 34,000 people, Cochrane saw no change.",
    "safety_label": null,
-   "effect_number": "At 2 g/day EPA+DHA: top number -2.6 mmHg (95% CI -3.6 to -1.7), bottom number -1.6 mmHg (-2.3 to -1.0)",
-   "real_life": "About 2 to 3 points off the top number. You would not feel it, and a home cuff can easily wobble by more than that.",
+   "effect_number": "At 2 g/day EPA+DHA: top number -2.6 mmHg (95% CI -3.6 to -1.6), bottom number -1.8 mmHg (-2.5 to -1.1)",
+   "real_life": "About 2 to 3 points off the top number in short trials. You would not feel it, and a home cuff can easily wobble by more than that.",
    "groups": [
     {
      "group": "High blood pressure",
@@ -403,11 +415,19 @@
     {
      "group": "No high blood pressure",
      "finding": "Smaller drop at 2 g/day: top number -2.2 mmHg (95% CI -3.3 to -1.1, 55 trials)."
+    },
+    {
+     "group": "Trials of 12 weeks or longer",
+     "finding": "Smaller drop at 2 g/day: top number -1.3 mmHg (95% CI -2.4 to -0.2, 29 trials)."
+    },
+    {
+     "group": "Under 45",
+     "finding": "No clear drop in the top number at 2 g/day: -1.5 mmHg (95% CI -3.5 to 0.5, 21 trials). The bottom number did drop: -1.8 mmHg (95% CI -2.9 to -0.6, 22 trials)."
     }
    ],
    "dose": "2 to 3 g/day EPA+DHA. Going higher did not add more overall.",
    "duration": "Average 10 weeks",
-   "plain_english": "Fish oil nudges blood pressure down by a couple of points. The drop is about twice as big if yours is already high. It is a small bonus, not a replacement for blood pressure treatment.",
+   "plain_english": "In short trials, fish oil lowers blood pressure by a couple of points, and by more if yours is already high. Longer trials saw less, and trials lasting a year or more saw no drop at all. It does not replace blood pressure treatment.",
    "sources": [
     {
      "pmid": "35647665",
@@ -429,12 +449,12 @@
      "year": 2022,
      "journal": "Frontiers in nutrition",
      "type": "umbrella review",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "significant reductions in both systolic (ES = -1.19 mmHg; 95% CI: -1.76, -0.62, p < 0.001) and diastolic blood pressure",
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Cochrane, looking only at trials of 12 months or longer, found little or no effect on blood pressure.",
+   "counter_evidence": "Cochrane, looking only at trials of 12 months or longer, found no change in the top number: 0.02 mmHg (95% CI -0.32 to 0.35, 15 trials, over 34,000 people). A 2022 review of reviews put the average drop at 1.2 points, less than the 2 we count as mattering.",
    "counter_sources": [
     {
      "pmid": "32114706",
@@ -445,7 +465,7 @@
      "journal": "The Cochrane database of systematic reviews",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "Increasing LCn3 and ALA had little or no effect on serious adverse events, adiposity, lipids and blood pressure",
+     "finding_quote": "Meta-analysis suggested little or no effect of LCn3 on systolic (MD 0.02 mmHg, 95% CI −0.32 to 0.35",
      "funding_or_coi": null
     }
    ]
@@ -1067,7 +1087,7 @@
    "grade_override": null,
    "grade_reason": "Large pooled results show a change far too small to notice, and several reviews and a 2-year trial find none. The one review with a big number contradicts itself.",
    "safety_label": null,
-   "effect_number": "0.10 points on a 30-point thinking test (95% CI 0.03 to 0.16, 13 trials, 14,851 people). A 2025 overview: 0.16 points (0.01 to 0.32, 14 trials).",
+   "effect_number": "0.10 points on a 30-point thinking test (95% CI 0.03 to 0.16, 13 trials, 14,851 people). A 2025 overview: SMD 0.16 (95% CI 0.01 to 0.32, 14 trials), also too small to matter.",
    "real_life": "A tenth of a point on a 30-point test is not something you would notice.",
    "groups": [
     {
@@ -1077,6 +1097,10 @@
     {
      "group": "Older adults hoping to prevent decline",
      "finding": "No fewer cases of new cognitive impairment: RR 0.99 (95% CI 0.92 to 1.06, 33,296 people)."
+    },
+    {
+     "group": "Older adults with mild cognitive impairment",
+     "finding": "One review of 12 trials (1,124 people) found better overall thinking (SMD 0.51, 95% CI 0.12 to 0.91). Results varied a lot: half the trials found no clear gain, and neither did those lasting over 6 months."
     }
    ],
    "dose": "Varies",
@@ -1103,7 +1127,7 @@
      "year": 2025,
      "journal": "Nutrients",
      "type": "meta-analysis",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "statistically significant but modest improvement in MMSE scores (effect size: 0.16; 95% CI: 0.01-0.32)",
      "funding_or_coi": null
     },
@@ -1168,6 +1192,18 @@
      "type": "meta-analysis",
      "read": "full_text",
      "finding_quote": "Supplementation of n-3 PUFA may confer potential benefits to executive function among the middle-aged and elderly demographic",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36776054",
+     "doi": "10.3233/JAD-220863",
+     "title": "N-3 Polyunsaturated Fatty Acids in Elderly with Mild Cognitive Impairment: A Systemic Review and Meta-Analysis.",
+     "first_author": "Yang",
+     "year": 2024,
+     "journal": "J Alzheimers Dis",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Compared with placebo, n-3PUFAs supplements have benefits on global cognition [SMD = 0.51, 95% CI(0.12, 0.91), p = 0.01].",
      "funding_or_coi": null
     }
    ]
@@ -1361,9 +1397,9 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 23,
-   "studies_basis": "Bafkar 2024 dose-response meta-analysis: 23 trials.",
-   "participants": 2189,
+   "studies": 22,
+   "studies_basis": "Bafkar 2024 dose-response meta-analysis: 23 trials with 2,189 people, minus one that has since been retracted. The pooled number still includes it.",
+   "participants": null,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "C",
@@ -1492,20 +1528,20 @@
    "effect": "small",
    "direction": "improves",
    "studies": 30,
-   "studies_basis": "Senftleber 2017 meta-analysis: 30 trials had usable pain data, out of 42. They cover all types of arthritis: 22 in rheumatoid arthritis, 5 in osteoarthritis and 3 mixed.",
+   "studies_basis": "Senftleber 2017 meta-analysis: 30 trials had usable pain data, out of 42. They cover all types of arthritis: 22 in rheumatoid arthritis, 5 in osteoarthritis and 3 mixed. Two or three of them tested mussel oil, which did better than plain fish oil.",
    "participants": null,
-   "consistency": "moderate",
+   "consistency": "low",
    "quality": "some_concerns",
-   "grade": "B",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "Thirty trials point to a small drop in pain, and a 2025 review agrees for rheumatoid arthritis. Another review of that group is less convinced, and osteoarthritis results are split.",
+   "grade_reason": "The average drop is about 5 points out of 100, and reviews land on both sides of what we'd call a drop that matters. The main review rates its evidence low quality overall, and moderate for rheumatoid arthritis.",
    "safety_label": null,
    "effect_number": "SMD -0.24 (95% CI -0.42 to -0.07)",
    "real_life": "A small easing of pain on average. Some people will notice it, many will not.",
    "groups": [
     {
      "group": "Rheumatoid arthritis",
-     "finding": "Small drop: SMD -0.21 (95% CI -0.42 to -0.004, 22 trials)."
+     "finding": "Reviews disagree: a small drop in 22 trials (SMD -0.21, 95% CI -0.42 to -0.004), no clear drop in a review of 23 (SMD -0.16, 95% CI -0.40 to 0.09)."
     },
     {
      "group": "Osteoarthritis (wear and tear)",
@@ -1513,7 +1549,7 @@
     },
     {
      "group": "Krill oil for knee osteoarthritis",
-     "finding": "A 262-person trial found no difference from placebo."
+     "finding": "Reviews split: one found less pain on one scale in 4 trials (SMD -0.60, 95% CI -0.99 to -0.21), another found no clear change in 5 trials. The largest trial (262 people) found no difference from placebo."
     },
     {
      "group": "Older adults with long-term knee pain, about 1 g/day",
@@ -1522,7 +1558,7 @@
    ],
    "dose": "Varies",
    "duration": "Varies",
-   "plain_english": "If you have rheumatoid arthritis, fish oil may ease joint pain a little. For ordinary wear-and-tear arthritis the results are split, and the longest trial in people with sore knees found nothing. If your knees or shoulders just ache from lifting, these studies were not about you.",
+   "plain_english": "If you have rheumatoid arthritis, fish oil may ease joint pain a little, but reviews disagree. For ordinary wear-and-tear arthritis the results are split too, and the longest trial in people with sore knees found nothing. If your knees or shoulders just ache from lifting, these studies were not about you.",
    "sources": [
     {
      "pmid": "28067815",
@@ -1556,12 +1592,24 @@
      "year": 2025,
      "journal": "Front Med (Lausanne)",
      "type": "meta-analysis",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "The benefits were significant for rheumatoid arthritis, migraine, and other mixed chronic pain conditions, but not for osteoarthritis or mastalgia.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39960912",
+     "doi": "10.1097/MD.0000000000041566",
+     "title": "Krill oil for knee osteoarthritis: A meta-analysis of randomized controlled trials.",
+     "first_author": "Meng",
+     "year": 2025,
+     "journal": "Medicine (Baltimore)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "its efficacy in pain relief requires further investigation",
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A review of 23 rheumatoid arthritis trials found no clear drop in pain (SMD -0.16, 95% CI -0.40 to 0.09). The largest krill oil knee trial was null (it has a published correction to its text and a table). In VITAL, 5 years of about 1 g/day did nothing for knee pain in 1,398 older adults.",
+   "counter_evidence": "A review of 23 rheumatoid arthritis trials found no clear drop in pain (SMD -0.16, 95% CI -0.40 to 0.09). The largest krill oil knee trial was null (it has a published correction to its text and a table). In VITAL, 5 years of about 1 g/day did nothing for knee pain in 1,398 older adults. In the main review, the 19 trials of oil from whole fish showed no clear drop on their own (SMD -0.17, 95% CI -0.38 to 0.05).",
    "counter_sources": [
     {
      "pmid": "35900212",
@@ -1597,6 +1645,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "n-3 FA supplementation for a mean of 5.3 years does not reduce knee pain or improve function or stiffness in a large sample of US adults with chronic knee pain",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39126570",
+     "doi": "10.1007/s10787-024-01543-7",
+     "title": "Krill oil supplementation for knee pain: a systematic review and meta-analysis with trial sequential analysis of randomized controlled trials.",
+     "first_author": "Pimentel",
+     "year": 2024,
+     "journal": "Inflammopharmacology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Results showed no significant difference between krill oil and placebo for knee pain, knee stiffness, and lipid profiles.",
      "funding_or_coi": null
     }
    ]
@@ -1840,7 +1900,7 @@
      "funding_or_coi": "No specific funding; authors declare no conflicts"
     }
    ],
-   "counter_evidence": "A review of 26 trials with 20,124 women found RR 0.92 (95% CI 0.85 to 1.01), not significant. ORIP found no drop in very early births.",
+   "counter_evidence": "A review of 26 trials with 20,124 women found RR 0.92 (95% CI 0.85 to 1.01), not significant. ORIP found no drop in very early births. Cochrane's own check using only its more careful trials was no longer clear: RR 0.92 (95% CI 0.83 to 1.02).",
    "counter_sources": [
     {
      "pmid": "32942938",
@@ -1887,6 +1947,10 @@
    "effect_number": "+3.5 mg/dL at 2 g/day EPA+DHA (95% CI 1.1 to 5.9)",
    "real_life": "About 2 to 3% on a typical LDL of 120 mg/dL. Small, but it is the wrong direction.",
    "groups": [
+    {
+     "group": "People without high blood fats",
+     "finding": "Bigger rise: about 8 mg/dL at 2 g/day (95% CI 1 to 14, 10 trials)."
+    },
     {
      "group": "Healthy adults over 70, 1 g/day for 3 years",
      "finding": "LDL rose about 4 mg/dL more than without it (0.11 mmol/L, 95% CI 0.06 to 0.16)."
@@ -2305,7 +2369,7 @@
   }
  ],
  "dosing": {
-  "typical": "Count EPA+DHA, not capsule weight: add the two numbers on the back label. Clear effects on triglycerides and blood pressure show up at 2 to 3 g/day of EPA+DHA. The median US product gives 600 mg/day, so 2 g means more than three times the label dose.",
+  "typical": "Count EPA+DHA, not capsule weight: add the two numbers on the back label. The clear effect on triglycerides shows up at 2 to 3 g/day of EPA+DHA, and so does the small blood pressure drop seen in short trials. The median US product gives 600 mg/day, so 2 g means more than three times the label dose.",
   "timing": "No special time of day found. It works slowly, so think weeks. Soreness results were best after 6 weeks or more.",
   "with_food": "Yes, with a meal that contains some fat. This matters most for the common \"ethyl ester\" type, which absorbs poorly on an empty stomach.",
   "sources": [
@@ -2853,8 +2917,6 @@
   "Heart Disease could be D for ordinary capsules. It is C because prescription trials point different ways.",
   "Muscle Strength could be C. The newest review in healthy adults is flat, but reviews in older adults and exercisers lean positive.",
   "Body Fat rests on 8 trials in people dieting with overweight or obesity. We found no pooled fat-mass result for lean adults.",
-  "Counts for Triglycerides, LDL and HDL (86, 80, 87) are given as studies in the paper, out of 90 trials. We could not check them trial by trial.",
-  "In the 2023 lipid review, the text and the table give different LDL and HDL peaks. We used the table.",
   "The Inflammation count (50+) was done by hand from a 2014 review, so it misses newer trials. A 2026 review has 96 trials but its abstract gives no CRP-only count. We could not open the full 2022 review of reviews, so we don't know who it covered or whether the products were prescription.",
   "The Cognition (40+) and Memory (27) counts were done by hand from one review's study table, leaving out mixed formulas, fortified food, plant oils and repeat reports. That review's headline effect sizes look too large to trust and do not match its own subgroups.",
   "One of the 50 Inflammation trials (Derosa 2009) carries a published expression of concern. It has not been retracted, so it is still counted.",
@@ -2863,7 +2925,10 @@
   "Funding is null where we did not see it stated. That means unknown, not independent.",
   "Depression Symptoms: Cochrane says the average benefit is unlikely to be big enough to matter, so D is arguable. We kept C because its certainty is very low and the range includes a change that would matter.",
   "Muscle Soreness is C. The 2020 review itself calls the drop too small to matter in practice, so D is arguable.",
-  "Mild cognitive impairment: Examine lists a small benefit in this group. We have not checked those trials yet, so our Cognition row covers healthy and older adults only."
+  "Heart Attack is the closest B. Cochrane's drop (5%) sits right on our line and isn't clear, but it counts fatal heart attacks too, and three newer reviews find a clear drop.",
+  "The 30 Joint Pain trials include two or three of mussel oil. The review's text and table disagree on how many, so we kept 30.",
+  "LDL Cholesterol: in people without high blood fats the rise at 2 g/day (about 8 mg/dL, 10 trials) is over our 5 mg/dL line. The average across everyone is under it, so the row stays D.",
+  "Preterm Birth: some small pregnancy trials in Cochrane's review were later retracted. We could not open its trial-by-trial table to see if any are in the early-birth numbers."
  ],
  "search_log": [
   {
@@ -3005,6 +3070,11 @@
    "tool": "OpenAlex",
    "query": "retracted works among the references of Li 2014, Du 2015 and Shahinfar 2025",
    "results": "0 retracted"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "premenstrual syndrome trials among the references of Bafkar 2024",
+   "results": "1 (Sohrabi 2013), retracted"
   }
  ]
 }

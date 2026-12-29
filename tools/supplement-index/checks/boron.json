@@ -1,0 +1,200 @@
+{
+ "slug": "boron",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": null,
+   "who": "No human trial of boron as a supplement is retracted or under a concern, in Retraction Watch or PubMed",
+   "in": "none of ours",
+   "effect_on_us": "none"
+  },
+  {
+   "pmid": "35397103",
+   "who": "Xu 2023 (retracted; boric acid and bone loss in cells and mice)",
+   "in": "none of ours",
+   "effect_on_us": "none; Bone Density rests on one human trial"
+  },
+  {
+   "pmid": "37315601",
+   "who": "Bolan 2023 (retracted; review of boron pollution)",
+   "in": "none of ours",
+   "effect_on_us": "none"
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "24940052",
+   "doi": "10.2147/CIA.S64590",
+   "how": "full_text",
+   "for": "Joint Pain",
+   "confirms": true,
+   "note": "60 people, WOMAC 0 to 96, -13.73 (-19.28 to -8.19) at day 14. At day 7 it wasn't clear (P=0.06)"
+  },
+  {
+   "pmid": "33564230",
+   "doi": "10.2147/CIA.S293124",
+   "how": "full_text",
+   "for": "Joint Pain",
+   "confirms": true,
+   "note": "The 2021 correction to the 2014 trial covers author roles and funding, not the results. The funding wording itself isn't in the text PubMed gave"
+  },
+  {
+   "pmid": null,
+   "doi": "10.14283/jarcp.2018.7",
+   "how": "abstract",
+   "for": "Joint Pain",
+   "confirms": true,
+   "note": "120 people, both doses beat placebo from day 14 to day 90. No sizes given"
+  },
+  {
+   "pmid": null,
+   "doi": "10.5099/aj120200111",
+   "how": "abstract",
+   "for": "Joint Pain",
+   "confirms": true,
+   "note": "Only gives change from the start: WOMAC down 29%. The placebo comparison still comes from the maker's 2019 review, as the page file says"
+  },
+  {
+   "pmid": "28163961",
+   "doi": "10.5455/jice.20161204021549",
+   "how": "full_text",
+   "for": "Joint Pain and Inflammation",
+   "confirms": true,
+   "note": "Pain down 33.33%, 23.18% and 10.45%. CRP, ESR and IL-6 no different from placebo; IL-1 alpha and TNF alpha better. The ordinary boron was purified borax in a capsule (6 mg boron)"
+  },
+  {
+   "pmid": "25433580",
+   "doi": "10.1007/s12011-014-0155-9",
+   "how": "full_text",
+   "for": "Inflammation",
+   "confirms": true,
+   "note": "CRP 3.6 to 2.4, 3.6 to 2.7 and 3.5 to 3.0. Higher dose beat placebo (P=0.022), lower didn't (P=0.803)"
+  },
+  {
+   "pmid": "7889885",
+   "doi": "10.1289/ehp.94102s773",
+   "how": "full_text",
+   "for": "Testosterone, Muscle Mass, Muscle Strength",
+   "confirms": true,
+   "note": "19 lifters, 10 on boron and 9 on placebo, double-blind, 49 days"
+  },
+  {
+   "pmid": "25906949",
+   "doi": "10.1016/j.ctcp.2015.03.005",
+   "how": "abstract",
+   "for": "Period Pain",
+   "confirms": true,
+   "note": "58 against 55 students, 10 mg a day. No size given"
+  },
+  {
+   "pmid": "9197924",
+   "doi": "10.1007/BF02785299",
+   "how": "abstract",
+   "for": "Testosterone",
+   "confirms": true,
+   "note": "No placebo mentioned"
+  },
+  {
+   "pmid": "40792045",
+   "doi": "10.1002/fsn3.70777",
+   "how": "abstract",
+   "for": "Kidney stone myth",
+   "confirms": true,
+   "note": "No clear change in stone number or size against placebo"
+  },
+  {
+   "pmid": "42773491",
+   "doi": "10.3349/ymj.2026.0052",
+   "how": "full_text",
+   "for": "Kidney stone myth",
+   "confirms": true,
+   "note": "New 2026 review of drugs after shock wave treatment. Boron ranked well (OR 3.00, 1.19 to 7.69), but from one trial against tamsulosin, low certainty. It's about passing broken pieces, not dissolving stones, so the myth holds"
+  }
+ ],
+ "changes": [],
+ "unsure": [
+  {
+   "line": "Scite check pending: its daily limit was used up. DOIs were checked in OpenAlex:",
+   "verdict": "settled",
+   "note": "Every source was compared with the whole Retraction Watch database on 2026-12-29; none is flagged."
+  },
+  {
+   "line": "We couldn't open the US report that set 20 mg a day (the site was blocked). The ",
+   "verdict": "settled",
+   "note": "A web search summary of the NIH consumer fact sheet gives 20 mg for adults and 17 mg for ages 14 to 18, counting food, drinks and pills together. That matches the page. The fact sheet itself refused us (403), so it can't be cited yet."
+  },
+  {
+   "line": "Read as abstracts only: Ferrando 1993 (its 1994 twin was read in full), both Nag",
+   "verdict": "accept",
+   "note": "Tried again: Nikkhah, Naghii 1997, Reyes-Izquierdo, Pietrzkowski 2018 and Nielsen 1999 are still abstract or nothing through PubMed, OpenAlex and Scite. The page already says no size is known for period pain. None of them could lift a D past D on one trial, or move Joint Pain off C."
+  },
+  {
+   "line": "Nielsen 1999's symptom counts (21 worse, 10 better, 15 unchanged) add up to 46 i",
+   "verdict": "accept",
+   "note": "Full paper not readable anywhere we can reach. The page says plainly it can't blame boron. Stays a D either way."
+  },
+  {
+   "line": "Naghii 1997 (18 men, 10 mg a day): needs the full paper to confirm a placebo or ",
+   "verdict": "accept",
+   "note": "Full paper not readable. Either answer leaves Testosterone a D."
+  },
+  {
+   "line": "The reviewer found a 28% rise in free testosterone quoted for Naghii 2011 on sel",
+   "verdict": "settled",
+   "note": "A 2026 open review (10.3390/ijms27020692) prints the figures: 11.83 to 15.18 pg/mL, about 28% by our arithmetic. It's before against after in 8 men with no placebo, so the myth still stands as written."
+  },
+  {
+   "line": "Pietrzkowski 2018 has a correction naming the maker as funder, seen by the revie",
+   "verdict": "accept",
+   "note": "The 2021 notice exists in OpenAlex (10.14283/jarlife.2021.10) but its text can't be opened. The page already says the maker's own team ran this trial."
+  },
+  {
+   "line": "Period Pain: one positive trial of 113 people, kept as D like shilajit and bone ",
+   "verdict": "accept",
+   "note": "One small trial with no size we can read. D follows the rubric."
+  },
+  {
+   "line": "Joint Pain: Travers 1990 is known only through Newnham 1994, whose author sold b",
+   "verdict": "accept",
+   "note": "Dropping Travers 1990 leaves 4 trials and the same C, because the trials are weak. The page says who reported it. Hussain's results text gives a difference from placebo for pain and joint counts; its discussion says the joint counts didn't differ."
+  },
+  {
+   "line": "Meacham 1994 was single-blind and doesn't clearly describe how women were assign",
+   "verdict": "accept",
+   "note": "A limit of the only trial. Quality is already marked serious and the row is a D."
+  },
+  {
+   "line": "Scorei 2011's abstract claims a benefit against placebo, but its tables only tes",
+   "verdict": "accept",
+   "note": "Counting it as none is the rubric's rule. Inflammation stays mixed and C either way."
+  },
+  {
+   "line": "The online borax trend is known only from news search results from 2023, which c",
+   "verdict": "accept",
+   "note": "The page only says some people online drink it, which needs no figure."
+  },
+  {
+   "line": "We didn't confirm whether boron is on any sport's banned list.",
+   "verdict": "accept",
+   "note": "The page tells tested athletes to check the current list."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://ods.od.nih.gov/factsheets/Boron-HealthProfessional/",
+   "would_settle": "A first-hand source for the US limit of 20 mg a day",
+   "matters": false
+  },
+  {
+   "url": "https://www.jarlife.net/download.html?type=pdf&id=736",
+   "would_settle": "Who funded the 90-day knee trial",
+   "matters": false
+  },
+  {
+   "url": "https://www.jarlife.net/download.html?type=pdf&id=495",
+   "would_settle": "The size of the effect in the 90-day knee trial",
+   "matters": false
+  }
+ ],
+ "grades": "all hold"
+}

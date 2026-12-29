@@ -1,7 +1,7 @@
 {
  "slug": "rhodiola",
  "name": "Rhodiola",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "Optional at best. One dose may make hard cardio feel a little easier, but the proof for stress and tiredness is thin. Skip it if you're pregnant, breastfeeding or have ever had bipolar disorder or mania. Ask a doctor first if you take an antidepressant, blood pressure medicine or a blood thinner.",
@@ -429,7 +429,7 @@
    "groups": [
     {
      "group": "One dose before exercise",
-     "finding": "Two of three trials found a small gain: about 1.6% faster on a bike, and about 24 seconds longer before giving out. Twelve men got no faster over a 5 km run."
+     "finding": "Two of three trials found a small gain: about 1.6% faster on a bike, and about 24 seconds longer before giving out. In the third, twelve men ran 5 km about 3.5% faster, but that wasn't clear enough to rule out chance."
     },
     {
      "group": "Weeks of daily use: finishing faster",
@@ -539,8 +539,8 @@
      "year": 2015,
      "journal": "Journal of Caffeine Research",
      "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "This study supports the efficacy of caffeine, but not R.Rosea, as an ergogenic aid for time running performance.",
+     "read": "full_text",
+     "finding_quote": "although not significant, there was a 3.5% improvement following R.Rosea ingestion",
      "funding_or_coi": null
     }
    ]
@@ -1181,8 +1181,8 @@
    "grade_override": null,
    "grade_reason": "4 of 13 trials found clearly better scores, 4 were split and 5 found nothing. Several of the older positive trials used home-made scores or left out results. One of the newer wins used a Chinese capsule whose plant species nobody checked.",
    "safety_label": null,
-   "effect_number": "Simple reaction time: 21 ms faster than placebo in one trial and 60 ms in another (95% CI 40 to 80).",
-   "real_life": "In young men, 4 weeks at 600 mg a day sped up reactions by about 21 thousandths of a second. You probably would not notice that outside a lab.",
+   "effect_number": "Simple reaction time: 21 ms faster than at the start in one trial, with no gain on placebo, and 60 ms faster than placebo in another (95% CI 40 to 80).",
+   "real_life": "After 4 weeks at 600 mg a day, young men reacted about 21 thousandths of a second faster than before. A placebo group didn't improve. You probably would not notice that outside a lab.",
    "groups": [
     {
      "group": "Tired or stressed people",
@@ -1456,7 +1456,7 @@
    ],
    "dose": "400 mg of extract a day",
    "duration": "2 weeks to 3 months",
-   "plain_english": "Nobody knows yet if rhodiola calms anxiety. The trial people quote had no placebo, and a second one was split. It can also make some people jittery, which is the last thing you want.",
+   "plain_english": "Nobody knows yet if rhodiola calms anxiety. The trial people quote had no placebo, and a second one was split. Some people have also reported feeling nervous on it, and long use of 1,500 to 2,000 mg a day has been linked to agitation.",
    "sources": [
     {
      "pmid": "26502953",
@@ -1483,7 +1483,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "In 30 people with sleep apnea who took rhodiola alone for 3 months, anxiety scores went up. A 12-week depression trial had two people on rhodiola report nervousness.",
+   "counter_evidence": "In 30 people with sleep apnea who took rhodiola alone for 3 months, anxiety scores went up. In a 12-week depression trial, nervousness was no more common on rhodiola than on placebo: two people in each group.",
    "counter_sources": [
     {
      "pmid": "31623042",
@@ -1508,6 +1508,18 @@
      "read": "full_text",
      "finding_quote": "more subjects on sertraline reported adverse events (63.2%) than R. rosea (30.0%) or placebo (16.7%)",
      "funding_or_coi": "Product supplied by the Swedish Herbal Institute."
+    },
+    {
+     "pmid": "43174863",
+     "doi": "10.3390/nu18233896",
+     "title": "Rhodiola rosea (Golden Root): Phytochemical Composition, Pharmacological Mechanisms, Clinical Evidence and Biotechnological Approaches.",
+     "first_author": "Czarnek K",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "prolonged use of higher doses (1.5–2 g/day) has been associated with irritability, agitation and sleep disturbances",
+     "funding_or_coi": null
     }
    ]
   },
@@ -2107,18 +2119,16 @@
   }
  ],
  "unsure": [
-  "Scite check pending: the daily limit was used up on 2026-12-23. OpenAlex matched all 52 DOIs we sent exactly and flagged no retractions.",
   "Wang 2025 meta-analysis (PMID 41080184): its tables count the Noreen trial twice, include mixes with cordyceps or ginkgo and salidroside alone. We quote its numbers but do not lean on them.",
   "Several Chinese trials (Liu, Yun, Wang, Tao, Dou, Dai) call their product Rhodiola rosea, but used Tong Ren Tang capsules labelled only for salidroside. The species was not checked in the papers. Some gave the control group empty capsules.",
   "Yun 2024: the 5 km gain works out near 15%, which is not believable for 30 days of a supplement.",
-  "Koozehchian 2025: the summary compares rhodiola with taking nothing. We used the smaller comparison with placebo from the results section. The paper lists the extract as 3% salidroside and 1% rosavin, the reverse of the usual label.",
   "Gao 2020 (added to sertraline) calls its product only \"Rhodiola capsule\". Left out of the counts.",
   "The 2010 and 2022 case reports (PMID 20845605 and 35303403) were read only as a summary and a title. Their details were not checked. The 2022 one is marked \"abstract\" because the file format has no \"title only\" option.",
   "Darbinyan 2007 has a published correction (Nord J Psychiatry 2007;61(6):503) and Maniscalco 2015 has one too (PMID 37106312). We could not read either.",
   "Muscle Damage: Wang 2025 lists percentage changes for Cui, Jia, Zhao, Lin, Zheng and Skarpanska-Stejnborn. We looked each one up. Zheng reports a clear gap against its control group and a 2022 review gives one for Lin at 72 hours. A 2024 review lists no change for Skarpanska-Stejnborn. Cui reports only before and after. We could not find the Jia or Zhao papers.",
   "Abidov 2004: reviews disagree. A 2012 review lists the blood marker as the same in both groups, a 2024 review reports a lower value after 5 days. Counted as split.",
   "Yu 2019: its summary says rhodiola plus the breathing machine beat the machine alone. We count only the rhodiola-alone group, which had no untreated control and scored worse than before.",
-  "Duncan 2015 (5 km run) and Zheng 2023 were added during review. Both were read as summaries. Zheng does not mention a placebo."
+  "Zheng 2023 was added during review and read only as a summary, which does not mention a placebo."
  ],
  "search_log": [
   {

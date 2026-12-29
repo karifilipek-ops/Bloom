@@ -1,7 +1,7 @@
 {
  "slug": "alpha-gpc",
  "name": "Alpha-GPC",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "Don't expect much. Alpha-GPC is a form of choline sold for focus and strength, but the trials in healthy people are few, tiny and split. One huge Korean study linked it to more strokes and a second didn't, and neither can prove cause.",
@@ -700,13 +700,13 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 1,
-   "studies_basis": "One placebo-controlled trial of alpha-GPC alone gave healthy adults a memory test in a normal state. A 1991 trial that blocked memory with a drug first isn't counted. An e-sports trial (Kamioka 2025, 21 people) is left out because its summary doesn't give the result against placebo.",
+   "studies_basis": "One placebo-controlled trial of alpha-GPC alone gave healthy adults a memory test in a normal state and reported the result against placebo. A 1991 trial that blocked memory with a drug first isn't counted. An e-sports trial (Kamioka 2025, 21 people) is left out because its summary doesn't give the result against placebo.",
    "participants": 20,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Only one small trial tested memory in healthy people under normal conditions, and it found no difference.",
+   "grade_reason": "Only one small trial in healthy people under normal conditions gave a clear result against placebo, and it found no difference.",
    "safety_label": null,
    "effect_number": "N-Back test: no difference from placebo at 315 or 630 mg (no combined number exists).",
    "real_life": "Nothing shows it'll help you remember names or study for an exam.",
@@ -726,7 +726,7 @@
    ],
    "dose": "315 to 630 mg",
    "duration": "One dose",
-   "plain_english": "We found one memory trial in healthy people under normal conditions, and alpha-GPC didn't help. The better-known results come from older people with memory disease. Those don't carry over to you.",
+   "plain_english": "We found one memory trial in healthy people under normal conditions that gave a clear answer, and alpha-GPC didn't help. A second small trial reported better scores on a short memory test, but its summary doesn't say whether that beat placebo. The better-known results come from older people with memory disease, and those don't carry over to you.",
    "sources": [
     {
      "pmid": "39683633",
@@ -741,7 +741,7 @@
      "funding_or_coi": "Used GeniusPure alpha-GPC from NNB Nutrition, and the ethics protocol number carries the NNB name. We saw no funding statement in the text we read."
     }
    ],
-   "counter_evidence": "The 1991 scopolamine trial and one memory score in the 12-week trial of older adults point toward a benefit, but not in healthy people with a normal memory.",
+   "counter_evidence": "The 1991 scopolamine trial and one memory score in the 12-week trial of older adults point toward a benefit, but not in healthy people with a normal memory. Kamioka 2025 reported more correct answers on a memory test in 21 people from e-sports clubs and other groups, but its summary doesn't say whether that beat placebo.",
    "counter_sources": [
     {
      "pmid": "2071257",
@@ -766,6 +766,18 @@
      "read": "full_text",
      "finding_quote": "After 12 weeks of αGPC treatment, the ADAS-cog score decreased by 2.34 points, which was significantly greater than the change observed in the placebo group.",
      "funding_or_coi": "Tested SHCog capsules. One author works at the Suheung Technology Research Institute."
+    },
+    {
+     "pmid": null,
+     "doi": "10.51015/jdl.2025.5.5",
+     "title": "A Study on the Effectiveness of Glycerophosphocholine (α-GPC) as an e-Sports Supplement",
+     "first_author": "Kamioka Y",
+     "year": 2025,
+     "journal": "Journal of Digital Life",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "1g of α-GPC significantly increased the rate of correct responses in a 3-back task, a cognitive task involving working memory, after ingestion.",
+     "funding_or_coi": null
     }
    ],
    "counted_trials": [
@@ -1629,17 +1641,15 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Scite check pending: the daily limit was used up on 2026-12-23. All DOIs and PMIDs matched exact records in OpenAlex, none flagged as retracted.",
   "South Korea ordered large placebo trials of choline alfoscerate in mild cognitive impairment (NCT05041790, planned 418 people, no results posted). A sister trial in people with blood vessel damage is NCT05050604, also planned for 418. Korean news from July 2026, seen only as search summaries, says the main goal was missed across all patients, with a gain only in those who stuck to the plan (about 68% against 60% held steady or improved). We found no paper, posted registry result or company statement on 2026-12-23, so this isn't on the page. Check again before going public: it would weaken the patient results under Cognition.",
   "The Cruse 2018 thesis (Eastern Kentucky University, encompass.eku.edu/etd/518) is counted in Power Output, Muscle Strength, Reaction Time and Mood from its summary only. We read most of the summary directly, and the last lines, with the three results against placebo, through two web searches that agreed. The site itself is blocked here. It has no DOI or PMID, so it can't be a listed source. Its jump and grip results are never stated outright: we count them as no benefit because the summary lists what did beat placebo. Open the thesis and check. No grade changes if Power Output or Reaction Time is scored differently, but Mood would go back to D without it.",
-  "The Kamioka 2025 e-sports trial (21 people) couldn't be opened in full. It could add one trial to Cognition or Memory.",
+  "The Kamioka 2025 e-sports trial (21 people) couldn't be opened in full. It could add one trial to Cognition or Memory. Its summary was reread on 2026-12-29 and the page now mentions it. Free copy, blocked here: https://kyutech.repo.nii.ac.jp/record/2001897/files/10463003.pdf",
   "St-Arnaud 2018 was read only as a summary (French). Its registry entry (NCT02886130) also planned a thinking test, and we saw no result for it.",
   "Two finished trials with no results posted yet: NCT07267845 (81 active adults, 315 mg a day for 6 weeks, thinking tests, mood, bench throw and jump power, run by a supplement maker) and NCT07397273 (20 young men, one 900 mg dose, leg strength and bike sprint). They could move Power Output, Muscle Strength, Cognition, Reaction Time and Mood.",
   "Maldonado 2019 was read only as a summary. It is the single trial behind Muscle Mass and Body Fat, and the size of the difference isn't given.",
   "Ziegenfuss 2008 and Parker 2015 are conference abstracts that never became full papers as far as we found.",
   "The 50% powder filler (silica, starch or mannitol) is described only on sellers' pages, which can't be cited here. The page says 'filler' and cites the study showing alpha-GPC absorbs water.",
-  "Sport status rests on a 2025 review (Pokrywka) that relied on certification bodies. We didn't open the current WADA list itself.",
-  "Lee 2021 correction (JAMA Netw Open, Sept 2026, 10.1001/jamanetworkopen.2026.39482): stroke type codes were swapped in the methods text, plus an author note. Results unchanged."
+  "Sport status rests on a 2025 review (Pokrywka) that relied on certification bodies. We didn't open the current WADA list itself."
  ],
  "search_log": [
   {
@@ -1741,6 +1751,11 @@
    "tool": "WebSearch",
    "query": "alpha-GPC 50% vs 99% powder; Korean re-evaluation trial",
    "results": "Sellers' pages and news only; used for direction, not cited"
+  },
+  {
+   "tool": "OpenAlex get_work",
+   "query": "10.51015/jdl.2025.5.5 (Kamioka 2025)",
+   "results": "Abstract read: more correct 3-back answers after 1 g, no between-group result given"
   }
  ]
 }

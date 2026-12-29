@@ -1,7 +1,7 @@
 {
  "slug": "magnesium",
  "name": "Magnesium",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "Works for constipation and lowers high blood pressure a little. It doesn't help night cramps or gym gains, and the proof for sleep is thin. If your kidneys don't work well, ask a doctor before taking it.",
@@ -31,7 +31,7 @@
     },
     {
      "group": "Older adults with insomnia",
-     "finding": "Fell asleep about 17 minutes sooner than on placebo. That is only 3 small trials and 151 people."
+     "finding": "Fell asleep about 17 minutes sooner than on placebo, but that is only 2 small trials and 55 people. A third trial, in 100 people, found no difference in sleep quality."
     },
     {
      "group": "Lifters who already sleep fine",
@@ -74,7 +74,7 @@
      "year": 2021,
      "journal": "BMC complementary medicine and therapies",
      "type": "meta-analysis",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "Pooled analysis showed that post-intervention sleep onset latency time was 17.36 min less after magnesium supplementation compared to placebo (95% CI - 27.27 to - 7.44, p = 0.0006).",
      "funding_or_coi": null
     }
@@ -1384,14 +1384,14 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Fasting sugar drops a little, mostly in people with high blood sugar. It is not higher because results vary a lot, prediabetes trials saw no clear drop, and the 3-month average (HbA1c) barely moves.",
+   "grade_reason": "Fasting sugar drops a little, mostly in people with high blood sugar. It is not higher because results vary a lot, reviews of type 2 diabetes disagree, prediabetes trials saw no clear drop, and the 3-month average (HbA1c) barely moves.",
    "safety_label": null,
-   "effect_number": "Type 2 diabetes: fasting blood sugar about 10 mg/dL lower. All trials together: 3.6 mg/dL lower (95% CI 1.1 to 6.1). HbA1c 0.15 points lower (0.03 to 0.26, 27 comparisons)",
+   "effect_number": "All trials together: fasting blood sugar 3.6 mg/dL lower (95% CI 1.1 to 6.1). Type 2 diabetes: 7.1 lower at 360 mg a day in a 2022 review (0.2 to 14.0), 6.2 lower in a 2026 review (13.0 lower to 0.6 higher). HbA1c 0.15 points lower (0.03 to 0.26, 27 comparisons)",
    "real_life": "For example 110 down to about 106 mg/dL. A 0.15 point change in HbA1c is too small to replace treatment.",
    "groups": [
     {
      "group": "Type 2 diabetes",
-     "finding": "A 2025 review found fasting sugar about 10 mg/dL lower (20 comparisons), but HbA1c did not clearly change."
+     "finding": "Reviews disagree. A 2025 one found a clear drop in fasting sugar but gives no usable size. A 2022 one found about 7 mg/dL lower and called that weak evidence. A 2026 one found about 6, not a clear drop. HbA1c fell about 0.4 points in the 2026 review, but not clearly in the 2025 one. Both of those include 2 trials that journals have flagged with concerns."
     },
     {
      "group": "Prediabetes",
@@ -1404,7 +1404,7 @@
    ],
    "dose": "Usually 300 mg a day or more",
    "duration": "12 weeks or longer",
-   "plain_english": "If your blood sugar runs high, magnesium can bring it down a little after about three months. If your blood sugar is normal, there's no good sign it does anything. It's an extra, not a replacement for medication.",
+   "plain_english": "If your blood sugar runs high, magnesium may bring it down a little after about three months. If your blood sugar is normal, there's no good sign it does anything. It's an extra, not a replacement for medication.",
    "sources": [
     {
      "pmid": "42588058",
@@ -1426,13 +1426,37 @@
      "year": 2025,
      "journal": "Sultan Qaboos University medical journal",
      "type": "meta-analysis",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "reduced fasting blood glucose levels (WMD = -0.58, 95% CI: -0.87 to -0.28)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35045911",
+     "doi": "10.1017/S0007114521005201",
+     "title": "The effects of oral magnesium supplementation on glycaemic control in patients with type 2 diabetes: a systematic review and dose-response meta-analysis of controlled clinical trials",
+     "first_author": "Asbaghi",
+     "year": 2022,
+     "journal": "The British journal of nutrition",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "And in fasting blood sugar (FBS) at 360 mg/d was -7·11 mg/dl (95 % CI: -14·03, -0·19) suggesting minimal amelioration in FBS with weak evidence",
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "In prediabetes the drop in fasting sugar was not clear, and a 24 week trial of 350 mg a day in overweight adults changed nothing.",
+   "counter_evidence": "A 2026 review of diabetes trials found no clear drop in fasting sugar. In prediabetes the drop was not clear either, and a 24 week trial of 350 mg a day in overweight adults changed nothing.",
    "counter_sources": [
+    {
+     "pmid": "42426860",
+     "doi": "10.1186/s40795-026-01424-y",
+     "title": "Oral magnesium supplements and insulin resistance in individuals with diabetes and pre-diabetes: an updated systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Amiri",
+     "year": 2026,
+     "journal": "BMC nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The analysis of 12 effect sizes showed a non-significant decrease of FBG in the magnesium group compared to placebo",
+     "funding_or_coi": null
+    },
     {
      "pmid": "41641401",
      "doi": "10.1007/s40200-025-01853-9",
@@ -1485,7 +1509,7 @@
     },
     {
      "group": "Prediabetes only",
-     "finding": "5 trials: a clear improvement, but only 384 people."
+     "finding": "Reviews disagree. One found a clear improvement in 5 trials (384 people). Another found no clear improvement in 4 trials (300 people)."
     }
    ],
    "dose": "Usually 300 mg a day or more",
@@ -1527,7 +1551,7 @@
      "year": 2026,
      "journal": "BMC nutrition",
      "type": "meta-analysis",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "Magnesium supplementation does not appear to improve insulin resistance in individuals with diabetes or prediabetes significantly.",
      "funding_or_coi": null
     }
@@ -2899,13 +2923,13 @@
   "Constipation: US guideline authors were less sure about magnesium oxide than the British dietitians, who rated it moderate certainty. All 5 counted trials used a placebo, but 2 were in children (one with cerebral palsy) and 1 was in cancer patients on opioids. Without those last two groups the count would be 3 and the grade would be a C.",
   "The migraine count (10 trials) comes from a 2016 review. Newer reviews accept only 3 to 5 of them.",
   "The exact blood pressure number for people with normal blood pressure is not printed in the text we could read.",
-  "The 2025 review of type 2 diabetes never prints a unit for fasting glucose. Its baseline table is on the mmol/L scale, so we read 0.58 as mmol/L (about 10 mg/dL).",
+  "The 2025 review of type 2 diabetes (Maqrashi) prints no unit for its fasting sugar result (-0.58). We used to read it as mmol/L (about 10 mg/dL) and took that out: its blood magnesium result (0.69) is too big, and its blood pressure range (plus or minus 0.56) too narrow, to be raw units, so these look like standardized effects. Its forest plot (Fig 2A) would settle it, but we could not open the image.",
   "An older ZMA study with positive strength and testosterone results is often quoted by sellers. It is not in PubMed and we could not open it.",
   "Whether magnesium mainly helps people who eat too little of it. Several trials hint at this, few were designed to test it.",
-  "Corrections were published for Mah 2021, Hausenblas 2024, Lopresti 2025 and the headache guideline. We did not find any retraction, but could not read what changed in Hausenblas 2024.",
+  "Corrections were published for Mah 2021, Hausenblas 2024, Lopresti 2025 and the headache guideline. The Mah one was read and changed no result. We did not find any retraction, but could not read what changed in Hausenblas 2024.",
   "Who paid for several product trials. Where funding is blank, we did not see a statement.",
   "The percentage of actual magnesium in each form is our own calculation from the chemical formulas.",
-  "Blood Glucose is C. Fasting sugar fell only 3.6 mg/dL overall, but about 10 mg/dL in type 2 diabetes.",
+  "Blood Glucose is C. Fasting sugar fell only 3.6 mg/dL overall, which is under our 5 mg/dL line, and about 6 to 7 mg/dL in type 2 diabetes, which is just over it. Under the rubric that is small with low consistency. Two trials in the diabetes reviews (Talari 2019, Razzaghi 2018) carry expressions of concern, and no review tests its result without both.",
   "Cognition: the C rests on calling the trial quality a serious concern (two trials of one brand, one funded by its maker, one trial with no dummy pill, one with no starting score). With a milder quality rating it would be a B, which seems too high for 4 small trials.",
   "Muscle soreness: we could only read the summary of Reno 2022. It says magnesium did better than placebo, but the numbers it gives are before-and-after for each group, so we counted it as no benefit. If the full paper compares the groups directly, that would change. The grade would stay a D."
  ],
@@ -3079,6 +3103,11 @@
    "tool": "PubMed",
    "query": "magnesium[Title] AND (\"bone density\" OR \"bone mineral density\" OR \"bone mass\" OR osteoporosis) AND (supplementation OR oral) AND (randomized OR placebo OR trial)",
    "results": "29 hits (recount)"
+  },
+  {
+   "tool": "PubMed",
+   "query": "magnesium supplementation type 2 diabetes fasting glucose meta-analysis (2016 on)",
+   "results": "6 hits (second reader, 2026-12-29)"
   }
  ]
 }

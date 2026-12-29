@@ -1,7 +1,7 @@
 {
  "slug": "5-htp",
  "name": "5-HTP",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "Your body turns it straight into serotonin, a brain chemical tied to mood, sleep and appetite. The proof that it helps is thin and mostly old. The bigger issue is mixing: don't take it with antidepressants, tramadol or cough medicine with dextromethorphan.",
@@ -13,9 +13,9 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 10,
+   "studies": 12,
    "studies_min": true,
-   "studies_basis": "Counted by hand: controlled trials where 5-HTP was the only difference between groups and a depression scale was used. It's a floor. Several small placebo trials from the 1970s (van Praag 1972 and 1974, Matussek 1974, Roos 1976, Ayuso 1977) have no summary we could read. Participants are approximate. Left out: trials against another drug with no placebo group (Angst 1977, Pöldinger 1991, Jangid 2013), open trials, blends, and a trial in intensive care patients whose report contradicts itself on whether there was a placebo (Tincu 2022).",
+   "studies_basis": "Counted by hand: controlled trials where 5-HTP was the only difference between groups and a depression scale was used. It's a floor. A 2006 review (Turner) found 11 double-blind placebo trials: 5-HTP came out ahead in 7, clearly in only 5. We count the ones whose result against the comparison group we could read. Several other small trials from the 1970s (van Praag 1974, Matussek 1974, Roos 1976, Ayuso 1977) have no result we could read. Participants are approximate. Left out: a trial about preventing relapse (van Praag 1981), 5-HTP tested only as a mix with another drug (Rousseau 1987), trials against another drug with no placebo group (Angst 1977, Pöldinger 1991, Jangid 2013), open trials, blends, and a trial in intensive care patients whose report contradicts itself on whether there was a placebo (Tincu 2022).",
    "counted_trials": [
     {
      "pmid": "6448885",
@@ -35,6 +35,16 @@
     {
      "pmid": "6381336",
      "who": "Nardini 1983 (added to clomipramine; depressed patients)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "6384815",
+     "who": "Quadbeck 1984 (added to tryptophan; 16 depressed patients in the two groups compared)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "16023217",
+     "who": "van Praag 1972 (from a review: Turner 2006; 10 depressed patients)",
      "result": "benefit"
     },
     {
@@ -68,23 +78,27 @@
      "result": "none"
     }
    ],
-   "participants": 428,
+   "participants": 454,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The results split: 4 of the 10 trials we could confirm found a benefit and 6 didn't. Only 4 of the 10 were in people being treated for depression. All 4 were small, decades old and used 5-HTP alongside another drug.",
+   "grade_reason": "The results split: 6 of the 12 trials we could confirm found a benefit and 6 didn't. Only 6 of the 12 were in people being treated for depression. Those 6 were small and decades old, and at least 5 of them used 5-HTP alongside another drug or tryptophan.",
    "safety_label": null,
    "effect_number": "Pooled result, mostly without placebo groups: Hedges' g 1.11 (95% CI 0.53 to 1.69), I² = 76%, 7 investigations; remission rate 0.65 (0.55 to 0.78), 13 investigations (Javelle 2020). Cochrane: 5-HTP and tryptophan together, 2 trials, 64 people, odds ratio 4.10 (1.28 to 13.15). We found no usable figure in points against placebo.",
    "real_life": "In a 2013 trial, 73% of people on 5-HTP and 80% on Prozac (fluoxetine) got better over 8 weeks. Nobody got a placebo, so we can't tell how many would have improved anyway.",
    "groups": [
     {
      "group": "People with depression, no antidepressant",
-     "finding": "Two placebo trials. One found a benefit (10 people on each) and one didn't (21 against 19). Both also gave a second drug that keeps 5-HTP from being used up before it reaches the brain."
+     "finding": "Three placebo trials. Two found a benefit (10 people on each in one, 5 on each in the other) and one didn't (21 against 19). At least two also gave a second drug that keeps 5-HTP from being used up before it reaches the brain."
     },
     {
      "group": "People with depression, added to an antidepressant",
      "finding": "Two hospital trials, 30 and 26 people. Both did better with 5-HTP added. This mix can be dangerous outside a doctor's care."
+    },
+    {
+     "group": "People with depression, added to tryptophan",
+     "finding": "One 1984 trial with 8 people in each group. Adding 5-HTP did better than tryptophan alone. Both raise serotonin, so don't mix them on your own."
     },
     {
      "group": "People with Parkinson's",
@@ -169,6 +183,30 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "The patients treated with nialamide + l-5-HTP achieved a fuller recovery than those who were treated with nialamide alone.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16023217",
+     "doi": "10.1016/j.pharmthera.2005.06.004",
+     "title": "Serotonin a la carte: supplementation with the serotonin precursor 5-hydroxytryptophan",
+     "first_author": "Turner",
+     "year": 2006,
+     "journal": "Pharmacology & therapeutics",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "5 patients in the 5-HTP group showed a mean decrease in HAM-D of 35% versus a 6% increase for the placebo group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "6384815",
+     "doi": "10.1159/000118063",
+     "title": "Comparison of the antidepressant action of tryptophan, tryptophan/5-hydroxytryptophan combination and nomifensine",
+     "first_author": "Quadbeck",
+     "year": 1984,
+     "journal": "Neuropsychobiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Complex covariance analysis of the Hamilton and AMP ratings revealed a superiority of the combination both over tryptophan on its own and over nomifensine.",
      "funding_or_coi": null
     },
     {
@@ -356,7 +394,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "significant differences between each active 5-HTP group and its format-matched placebo group (p < 0.001)",
-     "funding_or_coi": "Not checked. Only the summary could be opened, and it does not mention funding."
+     "funding_or_coi": "Two of the five authors, including the first, are listed at NURA USA, a company that sells 5-HTP, on another paper from the same registered trial. We couldn't open this paper to see who paid for it."
     }
    ]
   },
@@ -538,7 +576,7 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The trials are small and point different ways: one clear win, one partial win and three without a clear edge. The clear win is a single new study, and without it this would be a D.",
+   "grade_reason": "The trials are small and point different ways: one clear win, one partial win and three without a clear edge. The clear win is a single new study, and two of its authors are linked to a company that sells 5-HTP. Without it this would be a D.",
    "safety_label": null,
    "effect_number": "Venter 2026: PSQI fell 1.60 points in both placebo groups; both 5-HTP groups did better (p < 0.001), but we could only open the summary, which leaves out their figures. Sutanto 2024: poor sleepers on 5-HTP −2.80 ± 1.10 (against their own start). Meloni 2022: sleep efficiency 70.1% vs 72% on placebo, no clear difference.",
    "real_life": "Older adults who slept badly said their sleep got better on 100 mg a day. But they knew if they were taking it, because the other group got no pill.",
@@ -570,7 +608,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Daily supplementation with 150 mg/day of 5-HTP is associated with significant improvement in mood and sleep quality in young adults",
-     "funding_or_coi": "Not checked. Only the summary could be opened, and it does not mention funding."
+     "funding_or_coi": "Two of the five authors, including the first, are listed at NURA USA, a company that sells 5-HTP, on another paper from the same registered trial. We couldn't open this paper to see who paid for it."
     },
     {
      "pmid": "38309227",
@@ -1427,7 +1465,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Both active 5-HTP groups demonstrated improvements in DASS-21, PSQI, and salivary cortisol outcomes by Day 25.",
-     "funding_or_coi": "Not checked. Only the summary could be opened, and it does not mention funding."
+     "funding_or_coi": "Two of the five authors, including the first, are listed at NURA USA, a company that sells 5-HTP, on another paper from the same registered trial. We couldn't open this paper to see who paid for it."
     }
    ],
    "counter_evidence": "With a helper drug, single doses of 100 to 300 mg raised cortisol, the opposite of what the young-adult trial saw.",
@@ -1910,7 +1948,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "No statistically significant differences in clinical response were observed between the active capsule and functional food bar delivery formats for DASS-21 or PSQI outcomes.",
-     "funding_or_coi": "Not checked. Only the summary could be opened, and it does not mention funding."
+     "funding_or_coi": "Two of the five authors, including the first, are listed at NURA USA, a company that sells 5-HTP, on another paper from the same registered trial. We couldn't open this paper to see who paid for it."
     }
    ]
   },
@@ -1926,7 +1964,7 @@
      "year": 2006,
      "journal": "Pharmacology & therapeutics",
      "type": "other",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "This conversion is controlled by the enzyme amino acid decarboxylase, which, in the periphery, can be blocked by peripheral decarboxylase inhibitors (PDIs) such as carbidopa.",
      "funding_or_coi": null
     },
@@ -1977,9 +2015,9 @@
  ],
  "safety": {
   "upper_limit": "We couldn't confirm an official limit. Trials have gone to 900 mg a day for 12 weeks, in 20 people or fewer. One man took 10 times the suggested dose of a powder by mistake, lost much of his memory for a while and was off work for 2 months. Weigh powders carefully or stick to capsules.",
-  "side_effects": "Nausea is the main one, along with stomach cramps, vomiting and diarrhea. It gets worse with bigger doses. In a 2026 trial, about 1 in 5 people had tiredness, nausea or vomiting after a single dose. It can also tip some people into feeling wired, sleepless and reckless (hypomania), as in one man after about a week on 5-HTP and SAMe. Another man, on the MAOI phenelzine, added 300 mg of 5-HTP, became manic in under two weeks and needed a hospital stay. He'd also been taking steroids, which may have played a part. Keep it away from pets: of 21 dogs that swallowed some, 19 got sick and 3 died.",
+  "side_effects": "Nausea is the main one, along with stomach cramps, vomiting and diarrhea. It gets worse with bigger doses. In a 2026 trial, about 1 in 5 people had tiredness, nausea or vomiting after a single dose. It can make some people drowsy, so see how it affects you before you drive, and don't mix it with alcohol or other things that make you sleepy. It can also tip some people into feeling wired, sleepless and reckless (hypomania), as in one man after about a week on 5-HTP and SAMe. Another man, on the MAOI phenelzine, added 300 mg of 5-HTP, became manic in under two weeks and needed a hospital stay. He'd also been taking steroids, which may have played a part. Keep it away from pets: of 21 dogs that swallowed some, 19 got sick and 3 died.",
   "interactions": "Don't mix it with antidepressants (SSRIs, SNRIs, tricyclics, trazodone or MAOIs), tramadol, methadone, fentanyl, meperidine, cough medicine with dextromethorphan, lithium, buspirone, linezolid, methylene blue, the muscle relaxant cyclobenzaprine, Parkinson's medicines with carbidopa, tryptophan or St. John's wort. If you use a triptan for migraine, ask first. Before surgery, the general advice for any supplement applies: tell your team what you take, about 2 weeks ahead, and ask when to stop. We found no study that tested this for 5-HTP. It can also throw off a 24-hour urine test for a rare tumor (the 5-HIAA test), so tell your doctor before you take one.",
-  "talk_to_clinician_first": "Anyone on the medicines above, or with bipolar disorder or scleroderma, a disease that hardens the skin. One patient on 5-HTP with carbidopa developed something like it. Skip it if you're pregnant or breastfeeding: we searched and found no human safety studies. See a doctor for muscle pain, swelling or thick, tight skin that starts after you begin taking it. If you have depression, get care first. 5-HTP isn't a replacement for treatment.",
+  "talk_to_clinician_first": "Anyone on the medicines above, or with bipolar disorder. Don't take it if you have scleroderma, a disease that hardens the skin. One patient on 5-HTP with carbidopa developed something like it. Skip it if you're pregnant or breastfeeding: we searched and found no human safety studies. See a doctor for muscle pain, swelling or thick, tight skin that starts after you begin taking it. If you have depression, get care first. 5-HTP isn't a replacement for treatment.",
   "sources": [
    {
     "pmid": "27692695",
@@ -2123,6 +2161,18 @@
     "type": "other",
     "read": "abstract",
     "finding_quote": "We report two patients with markedly elevated 24-h urine 5-hydroxyindoleacetic acid (5-HIAA) excretion due to over-the-counter (OTC) self-medication with 5-hydroxytryptophan (5-HTP).",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "301148",
+    "doi": "10.1111/j.1532-5415.1977.tb00640.x",
+    "title": "Neurotransmitter precursor amino acids in the treatment of multi-infarct dementia and Alzheimer's disease",
+    "first_author": "Meyer",
+    "year": 1977,
+    "journal": "Journal of the American Geriatrics Society",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Side effects of the PAA therapy were diarrhea, drowsiness, nausea, vomiting and agitation, all of which were controlled by reducing the dosage.",
     "funding_or_coi": null
    }
   ]
@@ -2335,19 +2385,17 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Scite check pending: the day's Scite limit was used up. DOIs were checked in OpenAlex instead (61 of 61 matched, none marked retracted). Eight PubMed-only papers have no DOI to check.",
-  "Turner 2006, the main review of placebo-controlled depression trials, could only be read as a summary because its free copy is on a site this session can't reach. Search snippets say it lists 27 studies, 11 of them double-blind with placebo, 7 favoring 5-HTP but only 5 clearly, and no serotonin syndrome in about 870 people. Not cited for those numbers. Reading it could raise the depression count.",
   "Body Weight and Appetite: the kilograms lost in the Italian trials aren't in the summaries. A secondary web page gives about 3.7 lb in the first 6 weeks and 7.3 lb in the second for Cangiano 1992, not confirmed against the paper. Body Weight is labeled mixed because of that. Getting the full papers could change it.",
-  "van Praag 1982 is counted from a table in Jacobsen 2016, so its entry carries that review's PMID.",
+  "van Praag 1982 is counted from a table in Jacobsen 2016 and van Praag 1972 from the text of Turner 2006, so each entry carries that review's PMID.",
   "Venter 2026 and Sanyaolu 2026 are in small journals not in PubMed and were read only as summaries. Venter is the only clear benefit for Mood, Stress and Sleep Quality. Sleep Quality would be a D without it; Mood and Stress stay a D either way.",
-  "Before launch: open the Venter 2026 paper (free at doi.org/10.17352/jfsnt.000059, but its site can't be reached from this session). Check who paid for it and any conflicts, and add its real scores. A reviewer saw search snippets giving day 25 DASS-21 totals of 19.28 and 19.73 on 5-HTP against 25.33 and 25.31 on placebo, and PSQI of 6.52 and 6.72. Not confirmed, so not on the page.",
-  "Before launch: check Health Canada's 5-HTP monograph. Its page couldn't be opened. A reviewer's search results suggest it sets daily ranges, a 300 mg cap on a single dose in one version, and says not to use it with scleroderma. Not confirmed, so not on the page.",
+  "Before launch: open the Venter 2026 paper (free at doi.org/10.17352/jfsnt.000059, but its site can't be reached from this session). Read its funding and conflict statement and add its real scores. Search extracts list two authors at NURA USA, a 5-HTP seller, on a mushroom paper with the same trial number (CTRI/2024/02/063100), and a registry copy names 'RA USA LLC' as lead sponsor, probably NURA cut short. So the 5-HTP and mushroom papers look like two reports of one trial, maybe with the same placebo groups. A reviewer saw search snippets giving day 25 DASS-21 totals of 19.28 and 19.73 on 5-HTP against 25.33 and 25.31 on placebo, and PSQI of 6.52 and 6.72. Not confirmed, so not on the page.",
+  "Before launch: open Health Canada's 5-HTP monograph (monograph id 111; its site is blocked here). Repeated search extracts of it say not to use 5-HTP with scleroderma, to be careful driving because of drowsiness, and to avoid alcohol. MedlinePlus extracts also list drowsiness. The page now says those things, without naming either site. A 300 mg cap on a single dose shows up in some extracts, but another version sets different amounts, so it's not on the page.",
   "Evans 2023: the trial registry (NCT05216406) says NURA provided the 5-HTP. A reviewer saw a university page saying NURA also paid for the trial through a grant. We couldn't open that page, so the page only says a company supplied it.",
   "Falling Asleep rests on a conference summary of 20 people. The full 2024 paper (30 people) may give a different result for minutes to fall asleep; only its summary was available.",
+  "Quadbeck 1984: the summary doesn't say whether both groups got the same amount of tryptophan, or how people were put into groups. Turner 2006 lists it as an add-on trial against placebo, so we count it. The letter is C with or without it.",
   "Mendlewicz 1980 and van Praag 1982 both gave a decarboxylase blocker only to the 5-HTP groups. We count them because the review and summary treat 5-HTP as the active part.",
   "Tincu 2022 (10.31925/farmacia.2022.2.18, 5-HTP in intensive care) says placebo in its summary but no treatment in its methods, and some percentages are impossible. Left out.",
   "Cummings 2021 (stopping supplements before surgery): we read only the summary, so we haven't seen whether it covers 5-HTP. The surgery line is general advice for supplements. The 2-week figure is when that visit usually happens, not a tested stopping time.",
-  "Preshaw 2008 (PMID 18390939) reports 5-HTP disturbing a urine test used to look for a rare tumor. We couldn't read its text, so the page cites Hallin 2013 instead, two cases with a readable summary.",
   "The sertraline case (Patel 2017) doesn't state how much 5-HTP the man took that day. The linezolid case (Ostabal Artigas 2015, PMID 25978918) is a letter in Spanish with no summary. We saw only its title and index record, so we can't say how sure the link was or how the patient did. An older 1986 report of delirium with 5-HTP (PMID 3486678) has no readable summary."
  ],
  "search_log": [
@@ -2450,6 +2498,31 @@
    "tool": "OpenAlex",
    "query": "EFSA opinion 10.2903/j.efsa.2011.2198",
    "results": "Summary read; full text not reachable from this session"
+  },
+  {
+   "tool": "Scite",
+   "query": "Full text of Turner 2006 (10.1016/j.pharmthera.2005.06.004)",
+   "results": "Text read through the results, dosing and safety sections; tables not shown"
+  },
+  {
+   "tool": "PubMed",
+   "query": "Quadbeck 1984 (6384815), van Praag 1972 (4556909)",
+   "results": "Quadbeck summary read; van Praag has no summary"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(5-hydroxytryptophan OR 5-HTP) AND (drowsiness OR sleepiness OR somnolence OR sedation) AND humans",
+   "results": "9, only Meyer 1977 relevant"
+  },
+  {
+   "tool": "WebSearch",
+   "query": "Health Canada 5-HTP monograph: scleroderma, drowsiness, alcohol, single dose; MedlinePlus 5-HTP",
+   "results": "Extracts only; the pages are blocked"
+  },
+  {
+   "tool": "WebSearch, OpenAlex",
+   "query": "Venter, Riddell and NURA USA; CTRI/2024/02/063100",
+   "results": "Extracts only: both authors listed at NURA USA on the mushroom paper from the same registered trial"
   }
  ]
 }

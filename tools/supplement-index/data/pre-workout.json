@@ -1,7 +1,7 @@
 {
  "slug": "pre-workout",
  "name": "Pre-Workout",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "Most of what you feel is the caffeine. In 8 small trials against plain caffeine, 6 found no clear difference, so coffee or a caffeine pill does nearly the same job for less. If you still want one, pick a tub that lists every dose, and skip it in the evening.",
@@ -14,7 +14,7 @@
    "effect": "mixed",
    "direction": "improves",
    "studies": 25,
-   "studies_basis": "Counted by hand from abstracts: randomized trials of a full pre-workout mix against placebo, or against a drink without the active ingredients. Nicoll 2023 is counted from its conclusion that performance improved; its abstract gives no numbers. Trials whose only comparison was a caffeinated drink (Kruszewski 2022, Ellerbroek 2019, Kedia 2014) are left out of the count and reported in the caffeine comparison. The 8 caffeine comparisons are Kruszewski 2022, Snyder 2024, Blake 2020, Lane 2019, Kaczka 2022, Prins 2018, Ellerbroek 2019 and Kedia 2014. A floor, because small sports-nutrition journals are not all in PubMed.",
+   "studies_basis": "Counted by hand from abstracts, and from the full paper where we could open it: randomized trials of a full pre-workout mix against placebo, or against a drink without the active ingredients. Nicoll 2023 is counted from its conclusion that performance improved; its abstract gives no numbers. Trials whose only comparison was a caffeinated drink (Kruszewski 2022, Ellerbroek 2019, Kedia 2014) are left out of the count and reported in the caffeine comparison. The 8 caffeine comparisons are Kruszewski 2022, Snyder 2024, Blake 2020, Lane 2019, Kaczka 2022, Prins 2018, Ellerbroek 2019 and Kedia 2014. A floor, because small sports-nutrition journals are not all in PubMed.",
    "counted_trials": [
     {
      "pmid": "38321990",
@@ -24,12 +24,12 @@
     {
      "pmid": "26962303",
      "who": "Jagim 2016",
-     "result": "benefit"
+     "result": "split"
     },
     {
      "pmid": "29311763",
      "who": "Cameron 2018",
-     "result": "benefit"
+     "result": "split"
     },
     {
      "pmid": "24149870",
@@ -148,7 +148,7 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Against placebo, 8 of 25 trials found extra reps or work, 7 found it on some exercises only and 10 found nothing. The one review that pooled these trials called most results inconclusive and the good ones low quality.",
+   "grade_reason": "Against placebo, 6 of 25 trials found extra reps or work, 9 found it on some exercises only and 10 found nothing. The one review that pooled these trials called most results inconclusive and the good ones low quality.",
    "safety_label": null,
    "effect_number": "No usable pooled number. Beyer 2024: 96.9 vs 89.5 total reps (p = 0.003). Jagim 2016: 9.8 vs 9.1 reps in the last set (d = 0.38). Against the same caffeine, Kruszewski 2022: 35.85 reps with the blend vs 36.85 with caffeine alone (p = 0.04).",
    "real_life": "In one of the better results, 20 people got about 97 reps across a whole upper-body workout, against about 90 on placebo. In a head-to-head on bench, 15 trained men got 36.9 reps from plain caffeine and 35.9 from the pre-workout.",
@@ -286,8 +286,8 @@
      "year": 2016,
      "journal": "J Int Soc Sports Nutr",
      "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "the practical significance of these performance related outcomes may be minimal due to the small effect sizes observed",
+     "read": "full_text",
+     "finding_quote": "No difference was observed in BS repetitions to failure (MIPS, 11.8 ± 3.9 vs. P, 11.0 ± 3.6 repetitions; p = 0.180, d = .21)",
      "funding_or_coi": "Authors declare no financial interest; product obtained independently"
     },
     {
@@ -773,12 +773,12 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 27,
-   "studies_basis": "Counted by hand from abstracts: randomized trials of a full pre-workout mix against placebo, or against a drink without the active ingredients. Ormsbee 2012 is counted as no difference because its gain was inside the supplement group only.",
+   "studies_basis": "Counted by hand from abstracts, and from the full paper where we could open it: randomized trials of a full pre-workout mix against placebo, or against a drink without the active ingredients. Ormsbee 2012 is counted as no difference because its gain was inside the supplement group only.",
    "counted_trials": [
     {
      "pmid": "38321990",
      "who": "Beyer 2024",
-     "result": "benefit"
+     "result": "split"
     },
     {
      "pmid": "24149870",
@@ -793,7 +793,7 @@
     {
      "pmid": "33182295",
      "who": "Kaczka 2020",
-     "result": "benefit"
+     "result": "split"
     },
     {
      "pmid": "32569125",
@@ -917,7 +917,7 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "17 of 27 trials found no extra power, 6 found a gain and 4 found it on one test only. Pooled results don't show a clear gain either. One review saw better upper-body power but rated its evidence low quality. Another found slightly higher jumps, but not when it kept only the better-run trials.",
+   "grade_reason": "17 of 27 trials found no extra power, 4 found a gain and 6 found it on some measures only. Pooled results don't show a clear gain either. One review saw better upper-body power but rated its evidence low quality. Another found slightly higher jumps, but not when it kept only the better-run trials.",
    "safety_label": null,
    "effect_number": "No clear pooled gain. Sun 2026: jump +1.79 cm (95% interval 0.33 to 3.24, 3 trials, not all pre-workouts), but 0.91 cm (-2.81 to 4.57) in the better-run trials; peak power not clear. Bobos 2020: upper-body power improved, low quality, interval not seen. Single trials: Martinez 2016 peak 782 vs 722 W, average 569 vs 535 W; Panayi 2022 peak 886 vs 854 W (p = 0.01).",
    "real_life": "In 13 people, one scoop raised average power in a 30-second all-out bike test from 535 to 569 watts. Their jump didn't change.",
@@ -1019,8 +1019,8 @@
      "year": 2024,
      "journal": "Front Nutr",
      "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "total number of repetitions completed significantly increased (p = 0.003) during the MIPS (96.90 ± 21.31 repetitions) trial compared to PLA (89.50 ± 18.37 repetitions)",
+     "read": "full_text",
+     "finding_quote": "There was no significant difference in bench press average power (t = 1.879, p = 0.76, d = 0.420) between MIPS (428.55 ± 241.11 W) and PLA (399.65 ± 231.76 W) trials.",
      "funding_or_coi": "Funded by SHIFTED LLC; one author is its Chief Scientific Officer"
     },
     {
@@ -1072,7 +1072,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Six trials found more power, including three on all-out bike tests.",
+   "counter_evidence": "Four trials found more power, including Panayi 2022 and Drwal 2024 on all-out bike sprints. Six more found it on some measures only.",
    "counter_sources": [
     {
      "pmid": "35519437",
@@ -1106,8 +1106,8 @@
      "year": 2020,
      "journal": "Int J Environ Res Public Health",
      "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Mean 3-RM was significantly greater in supplemented condition (p = 0.001).",
+     "read": "full_text",
+     "finding_quote": "During the Wingate test we observed (Table 2) that only the mean anaerobic power was significantly improved (p < 0.05).",
      "funding_or_coi": null
     },
     {
@@ -1118,8 +1118,8 @@
      "year": 2024,
      "journal": "Front Nutr",
      "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "total number of repetitions completed significantly increased (p = 0.003) during the MIPS (96.90 ± 21.31 repetitions) trial compared to PLA (89.50 ± 18.37 repetitions)",
+     "read": "full_text",
+     "finding_quote": "However, there was a significantly greater (t = 2.416, p = 0.026, d = 0.540) bench press peak power after consuming MIPS (695.10 ± 457.25 W) when compared to PLA (614.65 ± 401.91 W).",
      "funding_or_coi": "Funded by SHIFTED LLC; one author is its Chief Scientific Officer"
     },
     {
@@ -2044,8 +2044,8 @@
    "grade_override": null,
    "grade_reason": "13 of 14 trials found no extra fat loss compared with placebo. The other was a small 4-week trial paid for by the maker.",
    "safety_label": null,
-   "effect_number": "No pooled number. Puente-Fernández 2025: -1.4 vs -1.0 kg over 6 weeks, not different. Ormsbee 2013: body fat -1.2 vs -0.9 points, not different. Jung 2017, 80 men, 8 weeks: no difference. Spillane 2011: -0.8 vs +0.4 kg (p = 0.026).",
-   "real_life": "After 6 weeks of lifting, one group lost 3.1 lb of fat on a pre-workout. The other lost 2.2 lb on plain carbs. That gap could be chance.",
+   "effect_number": "No pooled number. Puente-Fernández 2025: -1.15 vs -0.88 kg over 6 weeks (p = 0.30), not different. Ormsbee 2013: body fat -1.2 vs -0.9 points, not different. Jung 2017, 80 men, 8 weeks: no difference. Spillane 2011: -0.8 vs +0.4 kg (p = 0.026).",
+   "real_life": "After 6 weeks of lifting, one group lost 2.5 lb of fat on a pre-workout. The other lost 1.9 lb on plain carbs. That gap could be chance.",
    "groups": [
     {
      "group": "Calories burned",
@@ -2064,8 +2064,8 @@
      "year": 2025,
      "journal": "J Int Soc Sports Nutr",
      "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "no significant differences between groups (PREW vs. COMP) were identified at post-intervention",
+     "read": "full_text",
+     "finding_quote": "no significant between-groups difference emerged upon adjustment for pre-intervention values for FM in kg (p = 0.302, d = −0.343) and percentage (p = 0.201, d = −0.42) values",
      "funding_or_coi": null
     },
     {
@@ -2731,17 +2731,17 @@
    "effect": "small",
    "direction": "improves",
    "studies": 7,
-   "studies_basis": "Counted by hand from abstracts: randomized trials of a full pre-workout mix against placebo, or against a drink without the active ingredients. Energy drinks in cans are not counted.",
+   "studies_basis": "Counted by hand from abstracts, and from the full paper where we could open it: randomized trials of a full pre-workout mix against placebo, or against a drink without the active ingredients. Energy drinks in cans are not counted. Beyer 2024 is counted as no difference: people were already 51 ms faster on the pre-workout day before they drank it, and the gap did not clearly change. Spradley 2012 was faster on 3 of 8 tests.",
    "counted_trials": [
     {
      "pmid": "38321990",
      "who": "Beyer 2024",
-     "result": "benefit"
+     "result": "none"
     },
     {
      "pmid": "22463603",
      "who": "Spradley 2012",
-     "result": "benefit"
+     "result": "split"
     },
     {
      "pmid": "35702476",
@@ -2770,11 +2770,11 @@
     }
    ],
    "participants": 123,
-   "consistency": "moderate",
+   "consistency": "low",
    "quality": "some_concerns",
-   "grade": "B",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "5 of 7 small trials found faster reactions than placebo, 1 found it on one test only and 1 found none. The gain is small.",
+   "grade_reason": "3 of 7 small trials found faster reactions than placebo, 2 found it on some tests only and 2 found none. The gain is small.",
    "safety_label": null,
    "effect_number": "No pooled number. Curtis 2022: 286 vs 306 ms (p = 0.037). Powers 2015: 0.53 vs 0.55 s. Lockwood 2025: 3.3% faster than water.",
    "real_life": "In 14 people, average reaction time went from 306 to 286 thousandths of a second. That's one fiftieth of a second.",
@@ -2785,12 +2785,12 @@
     },
     {
      "group": "One product had a banned stimulant",
-     "finding": "One of the 5 wins came from a product that contained DMAA, a stimulant now banned from US supplements."
+     "finding": "One of the 3 clear wins came from a product that contained DMAA, a stimulant now banned from US supplements."
     }
    ],
    "dose": "One scoop. The average top seller has about 254 mg of caffeine",
    "duration": "One dose, 30 to 55 minutes before",
-   "plain_english": "It speeds up your reactions a touch. The effect is real but tiny, and caffeine alone does it too: energy drinks were no faster than a plain drink with the same caffeine.",
+   "plain_english": "It might speed up your reactions a touch, but the trials are small and don't all agree. Caffeine alone does it too: energy drinks were no faster than a plain drink with the same caffeine.",
    "sources": [
     {
      "pmid": "35702476",
@@ -2812,8 +2812,8 @@
      "year": 2024,
      "journal": "Front Nutr",
      "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "total number of repetitions completed significantly increased (p = 0.003) during the MIPS (96.90 ± 21.31 repetitions) trial compared to PLA (89.50 ± 18.37 repetitions)",
+     "read": "full_text",
+     "finding_quote": "There was no significant trial×time interaction (F = 1.412, p = 0.256) for reaction time; however, there was a main effect of trial (F = 20.728, p < 0.001)",
      "funding_or_coi": "Funded by SHIFTED LLC; one author is its Chief Scientific Officer"
     },
     {
@@ -2824,8 +2824,8 @@
      "year": 2012,
      "journal": "Nutr Metab (Lond)",
      "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "alertness (SUP: 4.0 ± 0.7, PL: 3.5 ± 0.8), focus (SUP: 4.1 ± 0.6, PL: 3.5 ± 0.8)",
+     "read": "full_text",
+     "finding_quote": "It remains unknown as to why the single-tower and two-tower reaction times were not significantly different between groups, as they included both audio and visual cues.",
      "funding_or_coi": null
     },
     {
@@ -2865,7 +2865,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Beckner 2022 found reaction time improved after exercise whatever people drank.",
+   "counter_evidence": "Beckner 2022 found reaction time improved after exercise whatever people drank. In Beyer 2024, people were already faster on the pre-workout day before they drank it (775 vs 826 ms).",
    "counter_sources": [
     {
      "pmid": "32569125",
@@ -2878,6 +2878,18 @@
      "read": "abstract",
      "finding_quote": "There was no effect of supplement on mood states.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "38321990",
+     "doi": "10.3389/fnut.2024.1323408",
+     "title": "A single dose multi-ingredient pre-workout supplement enhances upper body resistance exercise performance",
+     "first_author": "Beyer",
+     "year": 2024,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There was no significant trial×time interaction (F = 1.412, p = 0.256) for reaction time; however, there was a main effect of trial (F = 20.728, p < 0.001)",
+     "funding_or_coi": "Funded by SHIFTED LLC; one author is its Chief Scientific Officer"
     }
    ]
   },
@@ -2888,8 +2900,8 @@
    "applies_to": null,
    "effect": "small",
    "direction": "worsens",
-   "studies": 19,
-   "studies_basis": "Counted by hand from abstracts: randomized trials of a full pre-workout mix against placebo, or against a drink without the active ingredients. For safety, Kedia 2014 (compared with the same caffeine) and Vogel 2015 (compared with no supplement) are also counted. In Goodwin 2026 some readings were higher but not after correcting for repeat testing. Kendall's size is not in the abstract, so it is not in the participant total.",
+   "studies": 22,
+   "studies_basis": "Counted by hand from abstracts, and from the full paper where we could open it: randomized trials of a full pre-workout mix against placebo, or against a drink without the active ingredients. For safety, Kedia 2014 (compared with the same caffeine) and Vogel 2015 (compared with no supplement) are also counted. In Goodwin 2026 some readings were higher but not after correcting for repeat testing. Kendall's size is not in the abstract, so it is not in the participant total. A floor, because some abstracts leave blood pressure out.",
    "counted_trials": [
     {
      "pmid": "24465156",
@@ -2985,25 +2997,40 @@
      "pmid": "25762869",
      "who": "Vogel 2015 (compared with no supplement)",
      "result": "none"
+    },
+    {
+     "pmid": "22463603",
+     "who": "Spradley 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "37242187",
+     "who": "Douligeris 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "38804451",
+     "who": "Douligeris 2024",
+     "result": "none"
     }
    ],
-   "participants": 411,
+   "participants": 471,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "4 of 19 trials saw blood pressure go up, all within hours of a dose. None of the trials that ran for about a week or longer found a lasting rise.",
+   "grade_reason": "4 of 22 trials saw blood pressure go up, all within hours of a dose. None of the trials that ran for about a week or longer found a lasting rise.",
    "safety_label": "Can raise it for a few hours",
    "effect_number": "Kedia 2014: top number +3.4 to +5.4 mmHg vs -1.2 to 0 with the same caffeine. Erickson 2020: 110 mmHg after two scoops, 106 after one, 104 on placebo. Conejos 2025: +8.3 / +4.2 mmHg. Jung 2017, Nelson 2019, Kendall 2014: no change in resting pressure over 4 to 8 weeks.",
    "real_life": "In 12 women, the top number averaged 104 on placebo, 106 after one scoop and 110 after two.",
    "groups": [
     {
      "group": "For a few hours after a dose",
-     "finding": "4 of 13 trials saw a rise. Where the top number went up, it was by about 3 to 8 points."
+     "finding": "4 of 15 trials saw a rise. Where the top number went up, it was by about 3 to 8 points."
     },
     {
      "group": "After weeks of daily use",
-     "finding": "None of 6 trials saw higher resting blood pressure, but all were in healthy people."
+     "finding": "None of 7 trials saw higher resting blood pressure, but all were in healthy people."
     },
     {
      "group": "Canned energy drinks",
@@ -3046,8 +3073,8 @@
      "year": 2018,
      "journal": "J Int Soc Sports Nutr",
      "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "accompanied by an increase in diastolic blood pressure",
+     "read": "full_text",
+     "finding_quote": "There was an overall main effect for condition regarding mean diastolic blood pressure following ingestion of the MIPS compared to the PLA",
      "funding_or_coi": null
     },
     {
@@ -3123,7 +3150,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "15 of 19 trials found no change in blood pressure.",
+   "counter_evidence": "18 of 22 trials found no change in blood pressure.",
    "counter_sources": [
     {
      "pmid": "28096757",
@@ -3172,8 +3199,45 @@
      "read": "abstract",
      "finding_quote": "No significant differences were observed between treatments in cycling TT performance, hemodynamic assessment, fasting blood panels, or self-reported side effects.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "37242187",
+     "doi": "10.3390/nu15102304",
+     "title": "The Effect of Acute Pre-Workout Supplement Ingestion on Basketball-Specific Performance of Well-Trained Athletes",
+     "first_author": "Douligeris",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "no significant changes were observed in resting blood pressure or heart rate between participants who consumed the PWS before exercise and those who consumed a placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38804451",
+     "doi": "10.3390/jfmk9020085",
+     "title": "Effects of Four Weeks of In-Season Pre-Workout Supplementation on Performance, Body Composition, Muscle Damage, and Health-Related Markers in Basketball Players: A Randomized Controlled Study",
+     "first_author": "Douligeris",
+     "year": 2024,
+     "journal": "J Funct Morphol Kinesiol",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No significant changes were observed in body mass, body fat, free-fat mass, or resting BP and HR between groups from pre- to post-evaluation",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22463603",
+     "doi": "10.1186/1743-7075-9-28",
+     "title": "Ingesting a pre-workout supplement containing caffeine, B-vitamins, amino acids, creatine, and beta-alanine before exercise delays fatigue while improving reaction time and muscular endurance",
+     "first_author": "Spradley",
+     "year": 2012,
+     "journal": "Nutr Metab (Lond)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Main effects for time were observed for systolic blood pressure, HR, leg press repetitions, energy, fatigue, alertness, focus",
+     "funding_or_coi": null
     }
-   ]
+   ],
+   "studies_min": true
   },
   {
    "id": "heart-rate",
@@ -3182,8 +3246,8 @@
    "applies_to": null,
    "effect": "small",
    "direction": "worsens",
-   "studies": 22,
-   "studies_basis": "Counted by hand from abstracts: randomized trials of a full pre-workout mix against placebo, or against a drink without the active ingredients. For safety, Kedia 2014 (compared with the same caffeine) and Vogel 2015 (compared with no supplement) are also counted. Case reports are not counted: a 2023 review lists 30 reports in 35 people, and 2 more describe strokes. Kendall's size is not in the abstract, so it is not in the participant total.",
+   "studies": 26,
+   "studies_basis": "Counted by hand from abstracts, and from the full paper where we could open it: randomized trials of a full pre-workout mix against placebo, or against a drink without the active ingredients. For safety, Kedia 2014 (compared with the same caffeine) and Vogel 2015 (compared with no supplement) are also counted. Case reports are not counted: a 2023 review lists 30 reports in 35 people, and 2 more describe strokes. Kendall's size is not in the abstract, so it is not in the participant total. Davenport 2020 is split: no difference in 30 minutes of steady riding, but a higher peak in the time trial (179 vs 172), where people also did more work. A floor, because some abstracts leave heart rate out.",
    "counted_trials": [
     {
      "pmid": "24465156",
@@ -3294,16 +3358,36 @@
      "pmid": "25762869",
      "who": "Vogel 2015 (compared with no supplement)",
      "result": "none"
+    },
+    {
+     "pmid": "22463603",
+     "who": "Spradley 2012",
+     "result": "worse"
+    },
+    {
+     "pmid": "32232597",
+     "who": "Davenport 2020",
+     "result": "split"
+    },
+    {
+     "pmid": "37242187",
+     "who": "Douligeris 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "38804451",
+     "who": "Douligeris 2024",
+     "result": "none"
     }
    ],
-   "participants": 463,
+   "participants": 536,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Only 2 of 22 trials measured a faster heart rate than with the comparison drink. But a pounding or racing heart is a common complaint among users, and there are rare case reports of heart attacks and dangerous rhythms, plus 2 of bleeding strokes.",
+   "grade_reason": "Only 3 of 26 trials measured a faster heart rate than with the comparison drink, and 1 more saw it only in an all-out ride. But a pounding or racing heart is a common complaint among users, and there are rare case reports of heart attacks and dangerous rhythms, plus 2 of bleeding strokes.",
    "safety_label": "Can make your heart race",
-   "effect_number": "Kedia 2014: 5 to 6 beats a minute higher than with the same caffeine, 1 to 2 hours after a dose, because it dropped on caffeine and held steady on the blend. Survey of 872 users: 23.4% reported heart symptoms such as palpitations. 2023 review: 30 case reports covering 35 patients.",
+   "effect_number": "Kedia 2014: 5 to 6 beats a minute higher than with the same caffeine, 1 to 2 hours after a dose, because it dropped on caffeine and held steady on the blend. Spradley 2012: 102 vs 94 beats a minute at one check. Survey of 872 users: 23.4% reported heart symptoms such as palpitations. 2023 review: 30 case reports covering 35 patients.",
    "real_life": "In a survey of 872 regular users, about 1 in 4 said they'd had a racing or pounding heart or something similar.",
    "groups": [
     {
@@ -3458,9 +3542,33 @@
      "read": "abstract",
      "finding_quote": "No significant differences were observed between treatments in cycling TT performance, hemodynamic assessment, fasting blood panels, or self-reported side effects.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "22463603",
+     "doi": "10.1186/1743-7075-9-28",
+     "title": "Ingesting a pre-workout supplement containing caffeine, B-vitamins, amino acids, creatine, and beta-alanine before exercise delays fatigue while improving reaction time and muscular endurance",
+     "first_author": "Spradley",
+     "year": 2012,
+     "journal": "Nutr Metab (Lond)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Interactions were observed at time point 3 (T3) for heart rate (HR) (SUP: 102 +/- 12, PL: 94 +/- 15; p < 0.05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32232597",
+     "doi": "10.1186/s40798-020-00246-x",
+     "title": "A Randomised, Placebo-Controlled, Crossover Study Investigating the Optimal Timing of a Caffeine-Containing Supplement for Exercise Performance",
+     "first_author": "Davenport",
+     "year": 2020,
+     "journal": "Sports Med Open",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "there were significant differences between conditions (P = 0.002) in line with the amount of work performed",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "20 of 22 trials found no change in measured heart rate. Two trials that also recorded the heart's electrical signal found no problem.",
+   "counter_evidence": "22 of 26 trials found no change in measured heart rate. Two trials that also recorded the heart's electrical signal found no problem.",
    "counter_sources": [
     {
      "pmid": "28096758",
@@ -3497,8 +3605,33 @@
      "read": "abstract",
      "finding_quote": "There were no differences in HR or RPE between trials.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "37242187",
+     "doi": "10.3390/nu15102304",
+     "title": "The Effect of Acute Pre-Workout Supplement Ingestion on Basketball-Specific Performance of Well-Trained Athletes",
+     "first_author": "Douligeris",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "no significant changes were observed in resting blood pressure or heart rate between participants who consumed the PWS before exercise and those who consumed a placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38804451",
+     "doi": "10.3390/jfmk9020085",
+     "title": "Effects of Four Weeks of In-Season Pre-Workout Supplementation on Performance, Body Composition, Muscle Damage, and Health-Related Markers in Basketball Players: A Randomized Controlled Study",
+     "first_author": "Douligeris",
+     "year": 2024,
+     "journal": "J Funct Morphol Kinesiol",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No significant changes were observed in body mass, body fat, free-fat mass, or resting BP and HR between groups from pre- to post-evaluation",
+     "funding_or_coi": null
     }
-   ]
+   ],
+   "studies_min": true
   },
   {
    "id": "anxiety",
@@ -3507,8 +3640,8 @@
    "applies_to": null,
    "effect": "too_little_research",
    "direction": "worsens",
-   "studies": 2,
-   "studies_basis": "The 2 trials of a full mix that gave a result for tension or anxiety, counted by hand. Trials that only reported mood overall (Outlaw 2014, Beckner 2022) are not counted. The 200 mg line comes from a 2026 review of caffeine and anxiety.",
+   "studies": 3,
+   "studies_basis": "The 3 trials of a full mix that gave a result for tension or anxiety, counted by hand. Trials that only reported mood overall (Outlaw 2014, Beckner 2022) are not counted. The 200 mg line comes from a 2026 review of caffeine and anxiety.",
    "counted_trials": [
     {
      "pmid": null,
@@ -3519,14 +3652,19 @@
      "pmid": "35702476",
      "who": "Curtis 2022",
      "result": "none"
+    },
+    {
+     "pmid": "33467333",
+     "who": "Lane 2019",
+     "result": "none"
     }
    ],
-   "participants": 32,
+   "participants": 55,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Only 2 small trials of a full pre-workout measured tension. One found more of it and one found no clear change. The rest of the proof comes from caffeine, where doses over 200 mg raised anxiety and smaller doses didn't. That evidence was rated very weak.",
+   "grade_reason": "Only 3 small trials of a full pre-workout measured tension or anxiety. One found more of it and two found no clear change. The rest of the proof comes from caffeine, where doses over 200 mg raised anxiety and smaller doses didn't. That evidence was rated very weak.",
    "safety_label": "More anxiety over 200 mg",
    "effect_number": "Conejos 2025: tension 16.7% higher than with water. Curtis 2022: tension score 8.6 vs 5.9 on placebo (p = 0.13). From caffeine trials: standardized effect 0.97 (95% CI 0.55 to 1.39) above 200 mg, -0.05 at or below 200 mg.",
    "real_life": "The average top seller has 254 mg of caffeine in a scoop, so one scoop already takes you past 200 mg.",
@@ -3546,7 +3684,7 @@
    ],
    "dose": "Mostly over 200 mg of caffeine at once",
    "duration": "Hours after a dose",
-   "plain_english": "A strong scoop can leave you tense or jittery. Most of the proof comes from caffeine: doses over 200 mg (about 2 cups of coffee) raised anxiety a lot, and smaller doses didn't. Only two small trials checked this with a full pre-workout, and one of them found more tension. If it makes you jittery, try half a scoop.",
+   "plain_english": "A strong scoop can leave you tense or jittery. Most of the proof comes from caffeine: doses over 200 mg (about 2 cups of coffee) raised anxiety a lot, and smaller doses didn't. Only three small trials checked this with a full pre-workout, and one of them found more tension. If it makes you jittery, try half a scoop.",
    "sources": [
     {
      "pmid": "43022033",
@@ -3607,9 +3745,21 @@
      "read": "full_text",
      "finding_quote": "Nearly half (44.3%) of all ingredients were included as part of a proprietary blend with undisclosed amounts of each ingredient.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "33467333",
+     "doi": "10.3390/jfmk4020018",
+     "title": "Effects of Supplementation of a Pre-workout on Power Maintenance in Lower Body and Upper Body Tasks in Women",
+     "first_author": "Lane",
+     "year": 2019,
+     "journal": "J Funct Morphol Kinesiol",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Utilizing a RMANOVA with LSD post hoc analysis for treatment there was no significant differences between the treatment groups, but there was a significant decrease in anxiety after the cycle sprints and bench press testing (p < 0.05).",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Curtis 2022 found no clear change in tension in 14 people.",
+   "counter_evidence": "Curtis 2022 found no clear change in tension in 14 people. Lane 2019 found no difference in anxiety from placebo or from the same caffeine in 23 women, but the dose was only 150 mg of caffeine.",
    "counter_sources": [
     {
      "pmid": "35702476",
@@ -3621,6 +3771,18 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "reaction time: treatment: 286 ± 28 ms, placebo: 306 ± 46 ms, p=0.0371",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33467333",
+     "doi": "10.3390/jfmk4020018",
+     "title": "Effects of Supplementation of a Pre-workout on Power Maintenance in Lower Body and Upper Body Tasks in Women",
+     "first_author": "Lane",
+     "year": 2019,
+     "journal": "J Funct Morphol Kinesiol",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Utilizing a RMANOVA with LSD post hoc analysis for treatment there was no significant differences between the treatment groups, but there was a significant decrease in anxiety after the cycle sprints and bench press testing (p < 0.05).",
      "funding_or_coi": null
     }
    ]
@@ -4705,8 +4867,7 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Scite check pending: the daily limit was used up. All 84 DOIs cited as sources were checked with OpenAlex instead: every one matched and none is marked retracted. One source has a PMID but no DOI.",
-  "Winkels 2026 (doi 10.1016/j.cdnut.2026.109330) compared a pre-workout with coffee and placebo. We could only open its aims, not its results, so it is not in the caffeine comparison. Read it before publishing.",
+  "Winkels 2026 (doi 10.1016/j.cdnut.2026.109330) compared a pre-workout with coffee and placebo. We could only open its aims, not its results, so it is not in the caffeine comparison. Still closed on 2026-12-29 (publisher page, Scite, PubMed Central). It also tested reaction time. It could change the \"6 of 8\" line.",
   "Prins 2018, one of the 8 caffeine comparisons, has no DOI or PMID, so the format cannot list it as a source. Its abstract was read through Consensus: more leg press reps than placebo with both drinks, and no difference between the pre-workout and the same 150 mg of caffeine. Its page (journalofexerciseandnutrition.com, article 31) could not be opened from here. Check the link before launch.",
   "In most of the 8 caffeine comparisons the caffeine dose was matched. The Snyder 2024 abstract does not say how much caffeine each drink had. In Kaczka 2022 the comparison drink was caffeine plus guarana.",
   "Muscle Strength, Power Output and Muscle Mass are D under the two-thirds rule (14 of 22, 17 of 27 and 10 of 15 found nothing), but only just. For power, the full text of Bobos 2020 is behind a paywall. If its interval for upper-body power is clear of zero, Power Output goes back to C. An expert could argue for a C, for strength and muscle, because trials of 4 to 8 weeks using mixes with creatine did find gains.",
@@ -4714,7 +4875,9 @@
   "Four of the 5 trials with a muscle gain (Shelmadine 2009, Spillane 2011, Ormsbee 2012, Schwarz 2019) were linked to the same company, going by their funding statements. The page does not name it.",
   "Kraemer 2007 (doi 10.1007/s00421-007-0535-3, 9 people, 7 days) found more reps and jump power from a multi-nutrient mix. It is left out because the abstract does not say it is a pre-workout.",
   "Most trials were read as abstracts, so funding is known only for those where we could open the statement.",
-  "DMAA wording: the 2013 US ban comes from Foley 2014, not from an FDA page."
+  "DMAA wording: the 2013 US ban comes from Foley 2014, not from an FDA page.",
+  "Heart Rate and Blood Pressure counts are floors. Full papers opened on 2026-12-29 added trials whose abstracts never mention either, so more may turn up.",
+  "Chen 2026 (doi 10.1186/s13102-026-02191-w), a creatine-based mix in 40 men for 4 weeks, reports more muscle but no more strength. Only the abstract could be read, and it doesn't say if the mix was taken as a pre-workout. If it was, Muscle Mass would be 10 of 16 with no gain, still a D."
  ],
  "search_log": [
   {
@@ -4791,6 +4954,11 @@
    "tool": "OpenAlex",
    "query": "84 cited DOIs checked with resolve_references",
    "results": "84 exact matches, 0 retracted"
+  },
+  {
+   "tool": "PubMed",
+   "query": "second reader, 2026-12-29: full text of Beyer 2024, Spradley 2012, Lane 2019, Douligeris 2023 and 2024, Puente-Fernández 2020 and 2025, Kaczka 2020, Cameron 2018, Jagim 2016, Davenport 2020, Collins 2017",
+   "results": "Reaction Time B to C; counts corrected on six rows; body fat pounds corrected"
   }
  ]
 }

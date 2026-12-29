@@ -1,0 +1,866 @@
+{
+ "slug": "vitamin-b-complex",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "33749643",
+   "who": "Bai 2021 (folic acid with DHA, older adults with mild memory trouble; retracted)",
+   "in": "Not in Zhang 2024 (39064642), read in full. Reference lists of Berg 2025 (40966571) and Wang 2022 (34432056) could not be opened.",
+   "effect_on_us": "None. Not in our counts, and Cognition is already No effect without it."
+  },
+  {
+   "pmid": "15741530",
+   "who": "Sato 2005 (folate and B12 after stroke, hip fractures; retracted)",
+   "in": "Not in Guo 2026 or Ren 2026. Not checked in Cochrane 2017 or Zhang 2024 (stroke pools), which are closed.",
+   "effect_on_us": "None. Its outcome is hip fracture, which we don't grade."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "41615824",
+   "doi": "10.1080/07853890.2026.2622208",
+   "how": "full_text",
+   "for": "Homocysteine B",
+   "confirms": true,
+   "note": "Number, spread and trial count match; heart patients only."
+  },
+  {
+   "pmid": "41830012",
+   "doi": "10.3390/nu18050842",
+   "how": "full_text",
+   "for": "Heart Disease D, Stroke C",
+   "confirms": true,
+   "note": "Heart attack 0.97 (0.91 to 1.03), stroke 0.91 (0.81 to 1.04)."
+  },
+  {
+   "pmid": "39064642",
+   "doi": "10.3390/nu16142199",
+   "how": "full_text",
+   "for": "Cognition D",
+   "confirms": true,
+   "note": "0.18 overall, 0.03 where flour is fortified. The retracted folic acid trial (Bai 2021) is not in it."
+  },
+  {
+   "pmid": "31527485",
+   "doi": "10.3390/nu11092232",
+   "how": "full_text",
+   "for": "Stress C, Mood C, Anxiety C",
+   "confirms": false,
+   "note": "Pools match. It reads Hallert 2009 as a gain only in people who started out low, against our Mood row."
+  },
+  {
+   "pmid": "23352552",
+   "doi": "10.1016/S0140-6736(12)62001-7",
+   "how": "full_text",
+   "for": "Cancer Risk Caution",
+   "confirms": false,
+   "note": "Pool matches. Shows HOST, HOPE-2 and VISP also recorded cancer, which our count misses."
+  },
+  {
+   "pmid": "22240654",
+   "doi": "10.1136/bmjopen-2011-000653",
+   "how": "full_text",
+   "for": "Cancer Risk Caution",
+   "confirms": true,
+   "note": "Older pool, 10 trials: 1.07 (1.00 to 1.14). Confirms HOST, HOPE-2 and VISP recorded cancer, but gives no figure for each."
+  },
+  {
+   "pmid": "20454891",
+   "doi": "10.1007/s00213-010-1870-3",
+   "how": "full_text",
+   "for": "Stress C, Mood C, Fatigue D",
+   "confirms": true,
+   "note": "Stress, general health and vigor better; total mood score only a trend."
+  },
+  {
+   "pmid": "37786445",
+   "doi": "10.7150/ijms.86738",
+   "how": "full_text",
+   "for": "Endurance D",
+   "confirms": true,
+   "note": "32 people; the pill also had vitamin E, taurine and inositol; the maker supplied it."
+  },
+  {
+   "pmid": "42503003",
+   "doi": "10.1111/imj.70589",
+   "how": "full_text",
+   "for": "Australian B6 rule",
+   "confirms": true,
+   "note": "Decision and dates match."
+  },
+  {
+   "pmid": "42942903",
+   "doi": "10.3390/nu18203332",
+   "how": "full_text",
+   "for": "Pregnancy timing",
+   "confirms": true,
+   "note": "Quotes the US task force's timing."
+  },
+  {
+   "pmid": "28816346",
+   "doi": "10.1002/14651858.CD006612.pub5",
+   "how": "abstract",
+   "for": "Stroke C",
+   "confirms": true,
+   "note": "Full text refused. Stroke 0.90 (0.82 to 0.99), heart attack 1.02."
+  },
+  {
+   "pmid": "20937919",
+   "doi": "10.1001/archinternmed.2010.348",
+   "how": "abstract",
+   "for": "Cancer Risk, Stroke",
+   "confirms": true,
+   "note": "Overall cancer 1.05 (0.98 to 1.13)."
+  },
+  {
+   "pmid": "30341095",
+   "doi": "10.1158/1055-9965.EPI-17-1198",
+   "how": "abstract",
+   "for": "Cancer Risk",
+   "confirms": false,
+   "note": "Overall cancer matches. Its main conclusion, more colon and rectal cancer, is missing from our page."
+  },
+  {
+   "pmid": "17848650",
+   "doi": "10.1001/jama.298.10.1163",
+   "how": "abstract",
+   "for": "Cancer Risk (HOST)",
+   "confirms": true,
+   "note": "40 mg folic acid, 100 mg B6, 2 mg B12; 2,056 people."
+  },
+  {
+   "pmid": "40966571",
+   "doi": "10.1093/nutrit/nuaf155",
+   "how": "abstract",
+   "for": "Cognition D",
+   "confirms": true,
+   "note": "0.11 (0.03 to 0.19): tiny."
+  },
+  {
+   "pmid": "41615868",
+   "doi": "10.1159/000550330",
+   "how": "abstract",
+   "for": "Stroke C, new 2026 pool",
+   "confirms": true,
+   "note": "0.86 (0.77 to 0.95) for the three together; letter holds."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/mood/counted_trials",
+   "now": [
+    {
+     "pmid": "10907676",
+     "who": "Carroll 2000",
+     "result": "benefit"
+    },
+    {
+     "pmid": "11234653",
+     "who": "Schlebusch 2000",
+     "result": "benefit"
+    },
+    {
+     "pmid": "20454891",
+     "who": "Kennedy 2010",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26529011",
+     "who": "White 2015",
+     "result": "split"
+    },
+    {
+     "pmid": "19154566",
+     "who": "Hallert 2009",
+     "result": "benefit"
+    }
+   ],
+   "should_be": [
+    {
+     "pmid": "10907676",
+     "who": "Carroll 2000",
+     "result": "benefit"
+    },
+    {
+     "pmid": "11234653",
+     "who": "Schlebusch 2000",
+     "result": "benefit"
+    },
+    {
+     "pmid": "20454891",
+     "who": "Kennedy 2010",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26529011",
+     "who": "White 2015",
+     "result": "split"
+    },
+    {
+     "pmid": "19154566",
+     "who": "Hallert 2009",
+     "result": "split"
+    }
+   ],
+   "why": "The 2019 review we already lean on, read in full, says this trial found no gain in its whole group, only in the 23 people who felt worst at the start. We count the same trial as split under Anxiety and Depression Symptoms, so Mood disagrees with our own page. Mood stays C.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "31527485",
+     "doi": "10.3390/nu11092232",
+     "quote": "Effect was only evident for individuals who had reduced psychological wellbeing at baseline (n = 23)."
+    },
+    {
+     "pmid": "31527485",
+     "doi": "10.3390/nu11092232",
+     "quote": "Both Gosney et al. [40] and Hallert et al. [39] failed to find significant effects of supplementation in their full cohorts"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/mood/grade_reason",
+   "now": "Four of five trials saw a gain and one was split. But four tested Berocca, and the other was in people with celiac disease. In a larger review, one mood questionnaire often improved and another never did.",
+   "should_be": "Three of five trials saw a gain and two were split. But four tested Berocca, and the other was in people with celiac disease. In a larger review, one mood questionnaire often improved and another never did.",
+   "why": "The 2019 review we already lean on, read in full, says this trial found no gain in its whole group, only in the 23 people who felt worst at the start. We count the same trial as split under Anxiety and Depression Symptoms, so Mood disagrees with our own page. Mood stays C.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "31527485",
+     "doi": "10.3390/nu11092232",
+     "quote": "Effect was only evident for individuals who had reduced psychological wellbeing at baseline (n = 23)."
+    },
+    {
+     "pmid": "31527485",
+     "doi": "10.3390/nu11092232",
+     "quote": "Both Gosney et al. [40] and Hallert et al. [39] failed to find significant effects of supplementation in their full cohorts"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/mood/effect_number",
+   "now": "Young 2019: 3 of 5 trials positive on the General Health Questionnaire, 0 of 5 on total POMS score (mostly multivitamins). White 2015: low-mood subscale better (P = 0.018), total mood no different. Hallert 2009: well-being better, P < 0.01.",
+   "should_be": "Young 2019: 3 of 5 trials positive on the General Health Questionnaire, 0 of 5 on total POMS score (mostly multivitamins). White 2015: low-mood subscale better (P = 0.018), total mood no different. Hallert 2009: well-being better (P < 0.01), but only in the 23 people who started out low.",
+   "why": "The 2019 review we already lean on, read in full, says this trial found no gain in its whole group, only in the 23 people who felt worst at the start. We count the same trial as split under Anxiety and Depression Symptoms, so Mood disagrees with our own page. Mood stays C.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "31527485",
+     "doi": "10.3390/nu11092232",
+     "quote": "Effect was only evident for individuals who had reduced psychological wellbeing at baseline (n = 23)."
+    },
+    {
+     "pmid": "31527485",
+     "doi": "10.3390/nu11092232",
+     "quote": "Both Gosney et al. [40] and Hallert et al. [39] failed to find significant effects of supplementation in their full cohorts"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/mood/groups/3/finding",
+   "now": "57 adults finished 6 months of folic acid, B6 and B12 or a dummy pill. Well-being improved on the vitamins. People with celiac disease can run low on B vitamins, so this may not apply to you.",
+   "should_be": "57 adults finished 6 months of folic acid, B6 and B12 or a dummy pill. Well-being improved on the vitamins, but only in the 23 who felt worst at the start. People with celiac disease can run low on B vitamins, so this may not apply to you.",
+   "why": "The 2019 review we already lean on, read in full, says this trial found no gain in its whole group, only in the 23 people who felt worst at the start. We count the same trial as split under Anxiety and Depression Symptoms, so Mood disagrees with our own page. Mood stays C.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "31527485",
+     "doi": "10.3390/nu11092232",
+     "quote": "Effect was only evident for individuals who had reduced psychological wellbeing at baseline (n = 23)."
+    },
+    {
+     "pmid": "31527485",
+     "doi": "10.3390/nu11092232",
+     "quote": "Both Gosney et al. [40] and Hallert et al. [39] failed to find significant effects of supplementation in their full cohorts"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows/cancer-risk/studies",
+   "now": 7,
+   "should_be": 8,
+   "why": "We say seven trials of the mix tracked cancer, but at least one more did: HOST, 2,056 people with kidney disease on the highest doses of all (40 mg folic acid, 100 mg B6, 2 mg B12), with no rise in cancer. HOPE-2 and VISP recorded it too, but no paper we could open gives their results one by one, so the count is a floor. Leaving them out makes the risk look more evenly split than it is. Caution stays.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "23352552",
+     "doi": "10.1016/S0140-6736(12)62001-7",
+     "quote": "Even in the trial of 40 mg/day of folic acid there was no apparent increase in overall cancer incidence (65 vs 72 cancers, RR=0.94; 99% CI 0.61–1.47)."
+    },
+    {
+     "pmid": "17848650",
+     "doi": "10.1001/jama.298.10.1163",
+     "quote": "Participants received a daily capsule containing 40 mg of folic acid, 100 mg of pyridoxine hydrochloride (vitamin B6), and 2 mg of cyanocobalamin (vitamin B12) or a placebo."
+    },
+    {
+     "pmid": "22240654",
+     "doi": "10.1136/bmjopen-2011-000653",
+     "quote": "HOST[24] and VISP,[25] did not report cancer data in the original publications, but such data are provided in a recent meta-analysis"
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "where": "rows/cancer-risk/studies_min",
+   "now": null,
+   "should_be": true,
+   "why": "We say seven trials of the mix tracked cancer, but at least one more did: HOST, 2,056 people with kidney disease on the highest doses of all (40 mg folic acid, 100 mg B6, 2 mg B12), with no rise in cancer. HOPE-2 and VISP recorded it too, but no paper we could open gives their results one by one, so the count is a floor. Leaving them out makes the risk look more evenly split than it is. Caution stays.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "23352552",
+     "doi": "10.1016/S0140-6736(12)62001-7",
+     "quote": "Even in the trial of 40 mg/day of folic acid there was no apparent increase in overall cancer incidence (65 vs 72 cancers, RR=0.94; 99% CI 0.61–1.47)."
+    },
+    {
+     "pmid": "17848650",
+     "doi": "10.1001/jama.298.10.1163",
+     "quote": "Participants received a daily capsule containing 40 mg of folic acid, 100 mg of pyridoxine hydrochloride (vitamin B6), and 2 mg of cyanocobalamin (vitamin B12) or a placebo."
+    },
+    {
+     "pmid": "22240654",
+     "doi": "10.1136/bmjopen-2011-000653",
+     "quote": "HOST[24] and VISP,[25] did not report cancer data in the original publications, but such data are provided in a recent meta-analysis"
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "where": "rows/cancer-risk/participants",
+   "now": 37500,
+   "should_be": 39500,
+   "why": "We say seven trials of the mix tracked cancer, but at least one more did: HOST, 2,056 people with kidney disease on the highest doses of all (40 mg folic acid, 100 mg B6, 2 mg B12), with no rise in cancer. HOPE-2 and VISP recorded it too, but no paper we could open gives their results one by one, so the count is a floor. Leaving them out makes the risk look more evenly split than it is. Caution stays.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "23352552",
+     "doi": "10.1016/S0140-6736(12)62001-7",
+     "quote": "Even in the trial of 40 mg/day of folic acid there was no apparent increase in overall cancer incidence (65 vs 72 cancers, RR=0.94; 99% CI 0.61–1.47)."
+    },
+    {
+     "pmid": "17848650",
+     "doi": "10.1001/jama.298.10.1163",
+     "quote": "Participants received a daily capsule containing 40 mg of folic acid, 100 mg of pyridoxine hydrochloride (vitamin B6), and 2 mg of cyanocobalamin (vitamin B12) or a placebo."
+    },
+    {
+     "pmid": "22240654",
+     "doi": "10.1136/bmjopen-2011-000653",
+     "quote": "HOST[24] and VISP,[25] did not report cancer data in the original publications, but such data are provided in a recent meta-analysis"
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "where": "rows/cancer-risk/counted_trials",
+   "now": [
+    {
+     "pmid": "19920236",
+     "who": "Ebbing 2009 (NORVIT)",
+     "result": "worse"
+    },
+    {
+     "pmid": "19920236",
+     "who": "Ebbing 2009 (WENBIT)",
+     "result": "worse"
+    },
+    {
+     "pmid": "30341095",
+     "who": "Oliai Araghi 2019 (B-PROOF)",
+     "result": "worse"
+    },
+    {
+     "pmid": "18984888",
+     "who": "Zhang 2008 (WAFACS)",
+     "result": "none"
+    },
+    {
+     "pmid": "22474057",
+     "who": "Hankey 2012 (VITATOPS)",
+     "result": "none"
+    },
+    {
+     "pmid": "22331983",
+     "who": "Andreeva 2012 (SU.FOL.OM3)",
+     "result": "none"
+    },
+    {
+     "pmid": "20571015",
+     "who": "SEARCH 2010",
+     "result": "none"
+    }
+   ],
+   "should_be": [
+    {
+     "pmid": "19920236",
+     "who": "Ebbing 2009 (NORVIT)",
+     "result": "worse"
+    },
+    {
+     "pmid": "19920236",
+     "who": "Ebbing 2009 (WENBIT)",
+     "result": "worse"
+    },
+    {
+     "pmid": "30341095",
+     "who": "Oliai Araghi 2019 (B-PROOF)",
+     "result": "worse"
+    },
+    {
+     "pmid": "18984888",
+     "who": "Zhang 2008 (WAFACS)",
+     "result": "none"
+    },
+    {
+     "pmid": "22474057",
+     "who": "Hankey 2012 (VITATOPS)",
+     "result": "none"
+    },
+    {
+     "pmid": "22331983",
+     "who": "Andreeva 2012 (SU.FOL.OM3)",
+     "result": "none"
+    },
+    {
+     "pmid": "20571015",
+     "who": "SEARCH 2010",
+     "result": "none"
+    },
+    {
+     "pmid": "17848650",
+     "who": "Jamison 2007 (HOST, from a review)",
+     "result": "none"
+    }
+   ],
+   "why": "We say seven trials of the mix tracked cancer, but at least one more did: HOST, 2,056 people with kidney disease on the highest doses of all (40 mg folic acid, 100 mg B6, 2 mg B12), with no rise in cancer. HOPE-2 and VISP recorded it too, but no paper we could open gives their results one by one, so the count is a floor. Leaving them out makes the risk look more evenly split than it is. Caution stays.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "23352552",
+     "doi": "10.1016/S0140-6736(12)62001-7",
+     "quote": "Even in the trial of 40 mg/day of folic acid there was no apparent increase in overall cancer incidence (65 vs 72 cancers, RR=0.94; 99% CI 0.61–1.47)."
+    },
+    {
+     "pmid": "17848650",
+     "doi": "10.1001/jama.298.10.1163",
+     "quote": "Participants received a daily capsule containing 40 mg of folic acid, 100 mg of pyridoxine hydrochloride (vitamin B6), and 2 mg of cyanocobalamin (vitamin B12) or a placebo."
+    },
+    {
+     "pmid": "22240654",
+     "doi": "10.1136/bmjopen-2011-000653",
+     "quote": "HOST[24] and VISP,[25] did not report cancer data in the original publications, but such data are provided in a recent meta-analysis"
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "where": "rows/cancer-risk/studies_basis",
+   "now": "Seven trials of folic acid with B12 (some with B6) that tracked cancer. Two Norwegian trials were analyzed together, so there are six results. The Vitamin B12 page describes the same seven trials but does not count them, because none tested B12 alone.",
+   "should_be": "At least eight trials of folic acid with B12 (most with B6) that tracked cancer. Two Norwegian trials were analyzed together, so there are seven results. HOST's cancer result comes from the 2013 pool. HOPE-2 and VISP tracked cancer too, but we found no separate result for either. The Vitamin B12 page describes seven of these trials but does not count them, because none tested B12 alone.",
+   "why": "We say seven trials of the mix tracked cancer, but at least one more did: HOST, 2,056 people with kidney disease on the highest doses of all (40 mg folic acid, 100 mg B6, 2 mg B12), with no rise in cancer. HOPE-2 and VISP recorded it too, but no paper we could open gives their results one by one, so the count is a floor. Leaving them out makes the risk look more evenly split than it is. Caution stays.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "23352552",
+     "doi": "10.1016/S0140-6736(12)62001-7",
+     "quote": "Even in the trial of 40 mg/day of folic acid there was no apparent increase in overall cancer incidence (65 vs 72 cancers, RR=0.94; 99% CI 0.61–1.47)."
+    },
+    {
+     "pmid": "17848650",
+     "doi": "10.1001/jama.298.10.1163",
+     "quote": "Participants received a daily capsule containing 40 mg of folic acid, 100 mg of pyridoxine hydrochloride (vitamin B6), and 2 mg of cyanocobalamin (vitamin B12) or a placebo."
+    },
+    {
+     "pmid": "22240654",
+     "doi": "10.1136/bmjopen-2011-000653",
+     "quote": "HOST[24] and VISP,[25] did not report cancer data in the original publications, but such data are provided in a recent meta-analysis"
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "where": "rows/cancer-risk/grade_reason",
+   "now": "Three of seven trials of folic acid with B12, some with B6 too, saw more cancer and four didn't. A separate study linked years of high-dose B6 or B12 to lung cancer in men, most of all in smokers. It isn't settled, but smokers have a reason to be careful.",
+   "should_be": "Of the eight trials of folic acid with B12 we could check, most with B6 too, three saw more cancer and five didn't. A separate study linked years of high-dose B6 or B12 to lung cancer in men, most of all in smokers. It isn't settled, but smokers have a reason to be careful.",
+   "why": "We say seven trials of the mix tracked cancer, but at least one more did: HOST, 2,056 people with kidney disease on the highest doses of all (40 mg folic acid, 100 mg B6, 2 mg B12), with no rise in cancer. HOPE-2 and VISP recorded it too, but no paper we could open gives their results one by one, so the count is a floor. Leaving them out makes the risk look more evenly split than it is. Caution stays.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "23352552",
+     "doi": "10.1016/S0140-6736(12)62001-7",
+     "quote": "Even in the trial of 40 mg/day of folic acid there was no apparent increase in overall cancer incidence (65 vs 72 cancers, RR=0.94; 99% CI 0.61–1.47)."
+    },
+    {
+     "pmid": "17848650",
+     "doi": "10.1001/jama.298.10.1163",
+     "quote": "Participants received a daily capsule containing 40 mg of folic acid, 100 mg of pyridoxine hydrochloride (vitamin B6), and 2 mg of cyanocobalamin (vitamin B12) or a placebo."
+    },
+    {
+     "pmid": "22240654",
+     "doi": "10.1136/bmjopen-2011-000653",
+     "quote": "HOST[24] and VISP,[25] did not report cancer data in the original publications, but such data are provided in a recent meta-analysis"
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "where": "rows/cancer-risk/counter_evidence",
+   "now": "A pool of 13 folic acid trials (49,621 people) found no clear rise in cancer overall or in lung cancer. Four of the seven trials here agree. In a large study of women, high-dose B6 users had slightly less lung cancer.",
+   "should_be": "A pool of 13 folic acid trials (49,621 people) found no clear rise in cancer overall or in lung cancer. So did a pool of 8 trials in 37,485 people at risk of heart disease, and five of the eight trials here. In a large study of women, high-dose B6 users had slightly less lung cancer.",
+   "why": "We say seven trials of the mix tracked cancer, but at least one more did: HOST, 2,056 people with kidney disease on the highest doses of all (40 mg folic acid, 100 mg B6, 2 mg B12), with no rise in cancer. HOPE-2 and VISP recorded it too, but no paper we could open gives their results one by one, so the count is a floor. Leaving them out makes the risk look more evenly split than it is. Caution stays. The added pool is Clarke 2010, already cited on this page for heart disease.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "23352552",
+     "doi": "10.1016/S0140-6736(12)62001-7",
+     "quote": "Even in the trial of 40 mg/day of folic acid there was no apparent increase in overall cancer incidence (65 vs 72 cancers, RR=0.94; 99% CI 0.61–1.47)."
+    },
+    {
+     "pmid": "17848650",
+     "doi": "10.1001/jama.298.10.1163",
+     "quote": "Participants received a daily capsule containing 40 mg of folic acid, 100 mg of pyridoxine hydrochloride (vitamin B6), and 2 mg of cyanocobalamin (vitamin B12) or a placebo."
+    },
+    {
+     "pmid": "22240654",
+     "doi": "10.1136/bmjopen-2011-000653",
+     "quote": "HOST[24] and VISP,[25] did not report cancer data in the original publications, but such data are provided in a recent meta-analysis"
+    },
+    {
+     "pmid": "20937919",
+     "doi": "10.1001/archinternmed.2010.348",
+     "quote": "There was no significant effect on the rate ratios (95% confidence intervals) for overall cancer incidence (1.05 [0.98-1.13])"
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "where": "rows/cancer-risk/effect_number",
+   "now": "Any cancer: HR 1.21 (95% CI 1.03 to 1.41; two Norwegian trials), 1.25 (1.00 to 1.53; B-PROOF), 0.97 (0.79 to 1.18; WAFACS), RR 0.86 (0.70 to 1.07; VITATOPS), HR 1.15 (0.85 to 1.55; SU.FOL.OM3), 11.2% vs 10.6% (SEARCH). Folic acid pool, 13 trials: RR 1.06 (0.99 to 1.13). Lung cancer in men, 10 years: B6 over 20 mg a day HR 1.82 (1.25 to 2.65), B12 over 55 mcg a day HR 1.98 (1.32 to 2.97).",
+   "should_be": "Any cancer: HR 1.21 (95% CI 1.03 to 1.41; two Norwegian trials), 1.25 (1.00 to 1.53; B-PROOF), 0.97 (0.79 to 1.18; WAFACS), RR 0.86 (0.70 to 1.07; VITATOPS), HR 1.15 (0.85 to 1.55; SU.FOL.OM3), 11.2% vs 10.6% (SEARCH), RR 0.94 (99% CI 0.61 to 1.47; HOST). Folic acid pool, 13 trials: RR 1.06 (0.99 to 1.13). B-PROOF, colon and rectal cancer: HR 1.77 (1.08 to 2.90); 13-trial pool RR 1.07 (99% CI 0.83 to 1.37). Lung cancer in men, 10 years: B6 over 20 mg a day HR 1.82 (1.25 to 2.65), B12 over 55 mcg a day HR 1.98 (1.32 to 2.97).",
+   "why": "We say seven trials of the mix tracked cancer, but at least one more did: HOST, 2,056 people with kidney disease on the highest doses of all (40 mg folic acid, 100 mg B6, 2 mg B12), with no rise in cancer. HOPE-2 and VISP recorded it too, but no paper we could open gives their results one by one, so the count is a floor. Leaving them out makes the risk look more evenly split than it is. Caution stays. The colon cancer figures belong to the next change.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "23352552",
+     "doi": "10.1016/S0140-6736(12)62001-7",
+     "quote": "Even in the trial of 40 mg/day of folic acid there was no apparent increase in overall cancer incidence (65 vs 72 cancers, RR=0.94; 99% CI 0.61–1.47)."
+    },
+    {
+     "pmid": "17848650",
+     "doi": "10.1001/jama.298.10.1163",
+     "quote": "Participants received a daily capsule containing 40 mg of folic acid, 100 mg of pyridoxine hydrochloride (vitamin B6), and 2 mg of cyanocobalamin (vitamin B12) or a placebo."
+    },
+    {
+     "pmid": "22240654",
+     "doi": "10.1136/bmjopen-2011-000653",
+     "quote": "HOST[24] and VISP,[25] did not report cancer data in the original publications, but such data are provided in a recent meta-analysis"
+    },
+    {
+     "pmid": "30341095",
+     "doi": "10.1158/1055-9965.EPI-17-1198",
+     "quote": "B vitamins were significantly associated with a higher risk of colorectal cancer [43(3.4%) vs. 25(2.0%); HR 1.77; 95% CI, 1.08-2.90, P = 0.02]."
+    },
+    {
+     "pmid": "23352552",
+     "doi": "10.1016/S0140-6736(12)62001-7",
+     "quote": "There was no statistically significant effect of folic acid allocation on the incidence of colorectal cancer (221 vs 208; RR 1.07; 99%CI 0.83–1.37)"
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "where": "rows/cancer-risk/dose",
+   "now": "400 to 2,500 mcg folic acid with B12 in the trials; high-dose B6 or B12 in the US study",
+   "should_be": "400 to 2,500 mcg folic acid with B12 in most trials, 40,000 mcg in one; high-dose B6 or B12 in the US study",
+   "why": "We say seven trials of the mix tracked cancer, but at least one more did: HOST, 2,056 people with kidney disease on the highest doses of all (40 mg folic acid, 100 mg B6, 2 mg B12), with no rise in cancer. HOPE-2 and VISP recorded it too, but no paper we could open gives their results one by one, so the count is a floor. Leaving them out makes the risk look more evenly split than it is. Caution stays.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "23352552",
+     "doi": "10.1016/S0140-6736(12)62001-7",
+     "quote": "Even in the trial of 40 mg/day of folic acid there was no apparent increase in overall cancer incidence (65 vs 72 cancers, RR=0.94; 99% CI 0.61–1.47)."
+    },
+    {
+     "pmid": "17848650",
+     "doi": "10.1001/jama.298.10.1163",
+     "quote": "Participants received a daily capsule containing 40 mg of folic acid, 100 mg of pyridoxine hydrochloride (vitamin B6), and 2 mg of cyanocobalamin (vitamin B12) or a placebo."
+    },
+    {
+     "pmid": "22240654",
+     "doi": "10.1136/bmjopen-2011-000653",
+     "quote": "HOST[24] and VISP,[25] did not report cancer data in the original publications, but such data are provided in a recent meta-analysis"
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "where": "rows/cancer-risk/groups/3/finding",
+   "now": "It covers the same trials. They tested the mix, never B12 on its own, so they're a caution about B-complexes but can't settle anything about B12 alone.",
+   "should_be": "It covers most of the same trials. They tested the mix, never B12 on its own, so they're a caution about B-complexes but can't settle anything about B12 alone.",
+   "why": "Follows from the count change: the Vitamin B12 page describes seven of these eight trials.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "23352552",
+     "doi": "10.1016/S0140-6736(12)62001-7",
+     "quote": "Even in the trial of 40 mg/day of folic acid there was no apparent increase in overall cancer incidence (65 vs 72 cancers, RR=0.94; 99% CI 0.61–1.47)."
+    },
+    {
+     "pmid": "17848650",
+     "doi": "10.1001/jama.298.10.1163",
+     "quote": "Participants received a daily capsule containing 40 mg of folic acid, 100 mg of pyridoxine hydrochloride (vitamin B6), and 2 mg of cyanocobalamin (vitamin B12) or a placebo."
+    },
+    {
+     "pmid": "22240654",
+     "doi": "10.1136/bmjopen-2011-000653",
+     "quote": "HOST[24] and VISP,[25] did not report cancer data in the original publications, but such data are provided in a recent meta-analysis"
+    }
+   ]
+  },
+  {
+   "id": "c15",
+   "where": "rows/cancer-risk/groups/5",
+   "now": null,
+   "should_be": {
+    "group": "Colon cancer in the trials",
+    "finding": "In one Dutch trial of older adults, 34 in 1,000 got colon or rectal cancer on folic acid and B12, against 20 in 1,000 on a dummy pill. The pool of 13 trials found no clear rise."
+   },
+   "why": "We already count this trial's rise in cancer overall but leave out its own main conclusion, more colon and rectal cancer. Our page mentions only lung cancer, so a visitor would think that was the only signal.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "30341095",
+     "doi": "10.1158/1055-9965.EPI-17-1198",
+     "quote": "B vitamins were significantly associated with a higher risk of colorectal cancer [43(3.4%) vs. 25(2.0%); HR 1.77; 95% CI, 1.08-2.90, P = 0.02]."
+    },
+    {
+     "pmid": "23352552",
+     "doi": "10.1016/S0140-6736(12)62001-7",
+     "quote": "There was no statistically significant effect of folic acid allocation on the incidence of colorectal cancer (221 vs 208; RR 1.07; 99%CI 0.83–1.37)"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Fatigue: graded No effect because 4 of 5 trials saw no gain, but the trials conf",
+   "verdict": "accept",
+   "note": "Letter holds. No newer B-vitamin fatigue trial changes it."
+  },
+  {
+   "line": "Homocysteine: the newest pool (heart patients) gives -2.36, so it is Small here,",
+   "verdict": "accept",
+   "note": "Guo 2026 read in full: -2.36 (-3.09 to -1.62), 11 trials, steady when any one trial is dropped, 11 of 13 trials low risk of bias. No newer pool found. B holds."
+  },
+  {
+   "line": "Stroke: kept at small, C. Two pools clear the 5% line (both 10% fewer), three ca",
+   "verdict": "accept",
+   "note": "Ren 2026 read in full: 0.91 (0.81 to 1.04), 11 trials. A new 2026 network pool (PMID 41615868) gives 0.86 (0.77 to 0.95) for folic acid with B6 and B12. That adds to the case for, but the trials still disagree, so C holds."
+  },
+  {
+   "line": "Mood: Schlebusch 2000 is counted here but only under Stress on the Multivitamin ",
+   "verdict": "accept",
+   "note": "A cross-page difference in how one outcome is filed; both pages say C for Mood. For the lead, if wanted."
+  },
+  {
+   "line": "Cancer Risk: Caution here and Unclear on the Vitamin B12 page, from the same sev",
+   "verdict": "accept",
+   "note": "The labels are right. The count of seven is not: see the cancer-risk count changes. The Vitamin B12 page says 'the seven trials we found', which stays true."
+  },
+  {
+   "line": "Australian and UK B6 limits come from the full texts of Chan 2026 and Staiger 20",
+   "verdict": "settled",
+   "note": "Chan 2026, read in full, gives the 25 November 2025 decision: from 1 June 2027, over 50 mg and under 200 mg a day is pharmacist-only. The regulator's own page is outside the allowed network. Same for the TODO line."
+  },
+  {
+   "line": "Vitamin B6 may also lower phenytoin and phenobarbital levels. The only report we",
+   "verdict": "accept",
+   "note": "The page already tells anyone on seizure medicine to ask a doctor first."
+  },
+  {
+   "line": "Pregnancy: the advice to start at least a month before comes from the US task fo",
+   "verdict": "settled",
+   "note": "Licata 2026 (PMID 42942903), read in full, quotes the 2023 US task force: 400 to 800 mcg, from at least 1 month before to 2 to 3 months in. The task force's own page is outside the allowed network. Same for the TODO line."
+  },
+  {
+   "line": "Endurance: Read 1983 (PMID 6632856) tested a B-complex on endurance but has no r",
+   "verdict": "accept",
+   "note": "No result to count."
+  },
+  {
+   "line": "Scite check pending: its daily limit was used up on 2026-12-23. All DOIs were ch",
+   "verdict": "settled",
+   "note": "Every source compared with the whole Retraction Watch database on 2026-12-29: none flagged."
+  },
+  {
+   "line": "Several trials were read as abstracts only, including most of the heart and cogn",
+   "verdict": "accept",
+   "note": "The deciding pools for homocysteine, heart, stroke, cognition, stress and cancer are now read in full. Cochrane 2017, Clarke 2010 and SEARCH are still abstracts only; their abstracts match what we say."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.tga.gov.au/news/safety-updates/vitamin-b6-pyridoxine-safety",
+   "would_settle": "the Australian B6 notice first hand; confirmed through Chan 2026",
+   "matters": false
+  },
+  {
+   "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/folic-acid-for-the-prevention-of-neural-tube-defects-preventive-medication",
+   "would_settle": "folic acid timing first hand; confirmed through Licata 2026",
+   "matters": false
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6483699/",
+   "would_settle": "which trials sit in the Cochrane stroke pool",
+   "matters": false
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Read the 2019 review in full. It says three times (text and table note) that Hallert found nothing in its whole group and a gain only in the 23 people who started out low. The trial's abstract says 'for patients with poor well-being' too, and we already call it split under Anxiety. By the rubric that is a split. 3 of 5 with 2 split is still mixed with low consistency: C.",
+   "evidence_pmids": [
+    "31527485",
+    "19154566"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "Read the 2019 review in full. It says three times (text and table note) that Hallert found nothing in its whole group and a gain only in the 23 people who started out low. The trial's abstract says 'for patients with poor well-being' too, and we already call it split under Anxiety. By the rubric that is a split. 3 of 5 with 2 split is still mixed with low consistency: C.",
+   "evidence_pmids": [
+    "31527485",
+    "19154566"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "partly",
+   "why": "The gain only in the low scorers holds, but the trial's own abstract gives P < 0.01 without tying it to those 23, and its full text is closed. The number line now says the limit comes from the 2019 review. The count note says why Hallert is split.",
+   "evidence_pmids": [
+    "31527485",
+    "19154566"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "Read the 2019 review in full. It says three times (text and table note) that Hallert found nothing in its whole group and a gain only in the 23 people who started out low. The trial's abstract says 'for patients with poor well-being' too, and we already call it split under Anxiety. By the rubric that is a split. 3 of 5 with 2 split is still mixed with low consistency: C.",
+   "evidence_pmids": [
+    "31527485",
+    "19154566"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "Vollset 2013, read in full, lists HOST (2,056 people, 40 mg folic acid) and gives its result: 65 against 72 cancers, RR 0.94. The JAMA abstract confirms folic acid with B6 and B12 against placebo. A result taken from an opened review counts under the rubric. The count is a floor.",
+   "evidence_pmids": [
+    "23352552",
+    "17848650",
+    "22240654"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "confirmed",
+   "why": "Vollset 2013, read in full, lists HOST (2,056 people, 40 mg folic acid) and gives its result: 65 against 72 cancers, RR 0.94. The JAMA abstract confirms folic acid with B6 and B12 against placebo. A result taken from an opened review counts under the rubric. The count is a floor.",
+   "evidence_pmids": [
+    "23352552",
+    "17848650",
+    "22240654"
+   ]
+  },
+  {
+   "id": "c7",
+   "verdict": "partly",
+   "why": "The eight trials add up to 39,588 people, so it rounds to 39,600, not 39,500.",
+   "evidence_pmids": [
+    "23352552",
+    "17848650",
+    "30341095"
+   ]
+  },
+  {
+   "id": "c8",
+   "verdict": "confirmed",
+   "why": "Vollset 2013, read in full, lists HOST (2,056 people, 40 mg folic acid) and gives its result: 65 against 72 cancers, RR 0.94. The JAMA abstract confirms folic acid with B6 and B12 against placebo. A result taken from an opened review counts under the rubric. The count is a floor.",
+   "evidence_pmids": [
+    "23352552",
+    "17848650",
+    "22240654"
+   ]
+  },
+  {
+   "id": "c9",
+   "verdict": "partly",
+   "why": "Eight trials and seven results hold. The proposal missed VITRO (701 people, folic acid with B6 and B12, 19 cancers in the 2013 pool). It also listed VISP like the others, but VISP compared a high dose with a low one, not with a dummy pill, so it can't count. The note now says both.",
+   "evidence_pmids": [
+    "23352552",
+    "22240654",
+    "16960155"
+   ]
+  },
+  {
+   "id": "c10",
+   "verdict": "confirmed",
+   "why": "Follows from the count. Six of the eight trials gave B6 to at least some people, so 'most' is right. HOST's dose was 40 mg.",
+   "evidence_pmids": [
+    "17848650",
+    "23352552"
+   ]
+  },
+  {
+   "id": "c11",
+   "verdict": "partly",
+   "why": "Five of eight is right and went in. The Clarke 2010 pool was left out: its trials come from the same collaboration and sit inside the 13-trial pool already named in that line, so it would count the same people twice.",
+   "evidence_pmids": [
+    "20937919",
+    "23352552"
+   ]
+  },
+  {
+   "id": "c12",
+   "verdict": "confirmed",
+   "why": "HOST 0.94 (99% CI 0.61 to 1.47), B-PROOF colon and rectal cancer 1.77 (1.08 to 2.90) and the pool's 1.07 (99% CI 0.83 to 1.37) all match the papers.",
+   "evidence_pmids": [
+    "23352552",
+    "30341095"
+   ]
+  },
+  {
+   "id": "c13",
+   "verdict": "confirmed",
+   "why": "Follows from the count. Six of the eight trials gave B6 to at least some people, so 'most' is right. HOST's dose was 40 mg.",
+   "evidence_pmids": [
+    "17848650",
+    "23352552"
+   ]
+  },
+  {
+   "id": "c14",
+   "verdict": "confirmed",
+   "why": "Follows from the count. Six of the eight trials gave B6 to at least some people, so 'most' is right. HOST's dose was 40 mg.",
+   "evidence_pmids": [
+    "17848650",
+    "23352552"
+   ]
+  },
+  {
+   "id": "c15",
+   "verdict": "confirmed",
+   "why": "It is the B-PROOF authors' own conclusion: 43 (3.4%) against 25 (2.0%). Worded as 'after taking', because people took the pills for 2 to 3 years and were followed longer, and as 'an earlier pool', because the 13 trials don't include B-PROOF. Caution and its label stay.",
+   "evidence_pmids": [
+    "30341095",
+    "23352552",
+    "26131763"
+   ]
+  }
+ ],
+ "second_reader_note": "All grades hold. Settled lines rechecked: the Australian decision in Chan 2026 (full text) and the pregnancy timing in Licata 2026 (abstract) both match the page."
+}

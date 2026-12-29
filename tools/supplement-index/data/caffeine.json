@@ -1,7 +1,7 @@
 {
  "slug": "caffeine",
  "name": "Caffeine",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "Good for a small, dependable boost in endurance, gym performance and alertness, at about 200 to 400 mg (2 to 4 cups of coffee) an hour before. The catch is sleep: a pre-workout dose can cost you sleep up to about 13 hours later.",
@@ -233,14 +233,14 @@
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "Several reviews agree on a small gain. But it shows up in some muscles and not others, and it's clearer in men than in women.",
+   "grade_reason": "Several reviews agree on a small gain. But it shows up in some muscles and not others, and trials vary.",
    "safety_label": null,
    "effect_number": "Standardized effect 0.19 across 27 maximum contraction trials, 0.18 (95% CI 0.14 to 0.21) across 9 meta-analyses, and 0.20 (95% CI 0.08 to 0.32) in 14 team-sport trials; bench press one-rep max 2.01 kg higher (95% CI 0.20 to 3.80, 7 trials)",
    "real_life": "About 4 lb (2 kg) more on your bench press max, averaged across 7 trials. The leg press trials found no clear gain.",
    "groups": [
     {
      "group": "Women",
-     "finding": "In the capsule trials, the gain was clear in men and not clear in women."
+     "finding": "Reviews disagree. In the capsule trials, the gain wasn't clear in women. But a 2026 review of 13 trials in women found a small gain, about the same size as in everyone else."
     },
     {
      "group": "Muscle group",
@@ -253,7 +253,7 @@
    ],
    "dose": "About 210 to 420 mg for a 154 lb person (3 to 6 mg per kg), or 2 to 4 cups of coffee. The high end worked best in the capsule trials",
    "duration": "One dose, 45 to 60 minutes before",
-   "plain_english": "Caffeine adds a little to your max, not a lot. The clearest gain is in the muscles that straighten your knee, at about 7%. Forearm and hamstring strength didn't improve. In trials of caffeine capsules, the gain was clear in men but not in women.",
+   "plain_english": "Caffeine adds a little to your max, not a lot. The clearest gain is in the muscles that straighten your knee, at about 7%. Forearm and hamstring strength didn't improve. Women seem to gain about as much as men, though one review of capsules didn't find that.",
    "sources": [
     {
      "pmid": "20019636",
@@ -326,6 +326,18 @@
      "read": "abstract",
      "finding_quote": "In the bench press exercise, caffeine supplementation improved strength resistance (WMD 0.87 (95% confidence interval (CI): 0.33, 1.41) repetitions, P = 0.001; 15 studies), and maximum strength (WMD 2.01 (95% CI: 0.20, 3.80) kg, P = 0.02; 7 studies)",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "42591203",
+     "doi": "10.3389/fphys.2026.1892370",
+     "title": "Acute caffeine supplementation and resistance exercise performance in female participants: a systematic review and three-level meta-analysis.",
+     "first_author": "Liang",
+     "year": 2026,
+     "journal": "Frontiers in Physiology",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Maximal strength showed a small mean effect (g = 0.17, 95% CI 0.06 to 0.29; low GRADE)",
+     "funding_or_coi": null
     }
    ],
    "counter_evidence": "The older review of 27 strength trials found the gain almost only in the muscles that straighten the knee. So caffeine may help some lifts and not others.",
@@ -352,7 +364,7 @@
    "effect": "small",
    "direction": "improves",
    "studies": 23,
-   "studies_basis": "23 muscular endurance trials in the dedicated strength and endurance meta-analysis. The standardized 0.30 comes from an umbrella of 9 meta-analyses, and the bench press repetitions from 15 trials.",
+   "studies_basis": "23 muscular endurance trials in the dedicated strength and endurance meta-analysis. The standardized 0.30 comes from the 4 meta-analyses in an umbrella review that measured muscle endurance, and the bench press repetitions from 15 trials.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
@@ -360,7 +372,7 @@
    "grade_override": null,
    "grade_reason": "Trials mostly agree on a small gain. But it depends on the kind of test, and leg press didn't clearly improve.",
    "safety_label": null,
-   "effect_number": "Standardized effect 0.28 across 23 trials, and 0.30 (95% CI 0.21 to 0.38) across 9 meta-analyses; bench press 0.87 more repetitions (95% CI 0.33 to 1.41, 15 trials); open end-point tests about 18% better (effect size 0.37)",
+   "effect_number": "Standardized effect 0.28 across 23 trials, and 0.30 (95% CI 0.21 to 0.38) across 4 meta-analyses; bench press 0.87 more repetitions (95% CI 0.33 to 1.41, 15 trials); open end-point tests about 18% better (effect size 0.37)",
    "real_life": "On bench press, about one extra rep per set taken to failure, averaged across 15 trials.",
    "groups": [
     {
@@ -1090,11 +1102,11 @@
    "studies": 6,
    "studies_basis": "6 articles with 18 chamber conditions in the 2011 meta-analysis of 24 hour energy expenditure.",
    "participants": null,
-   "consistency": "high",
+   "consistency": "low",
    "quality": "some_concerns",
-   "grade": "B",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "The trials agree that caffeine raises calorie burn. But there are only 6 studies, and the effect is small.",
+   "grade_reason": "The trials agree that caffeine raises calorie burn. But it only clears our 50 calorie line at doses above the 400 mg a day we call safe: at 200 to 400 mg the review's own dose figures give about 20 to 40 calories.",
    "safety_label": null,
    "effect_number": "24 hour energy expenditure 429 kJ higher on average across trials, about 103 kcal, a 4.8% rise (p < 0.001). Dose slope for caffeine alone 0.44 kJ per mg, which works out to about 21 kcal at 200 mg and 42 kcal at 400 mg",
    "real_life": "In one trial, people took 100 mg every 2 hours all day. Lean people burned about 150 extra calories, and people who used to have obesity burned about 80.",
@@ -2199,7 +2211,7 @@
  ],
  "dosing": {
   "typical": "For performance: about 210 to 420 mg for a 154 lb (70 kg) person, which is 3 to 6 mg per kg, or 2 to 4 cups of coffee. Start at the low end: it works almost as well for endurance, and the top end already uses up the 400 mg a day that's considered safe. For alertness: 100 to 200 mg. There's no good reason to go past 420 mg. About 630 mg (9 mg per kg) has only been tried in a handful of small time trials. Gains were the same as at 420 mg or slightly bigger, two trials in the heat found none, and side effects went up.",
-  "timing": "Take pills or coffee 45 to 60 minutes before you train. Gum works faster, so chew it within 15 minutes of starting. To protect your sleep, have your last cup of coffee about 9 hours before bed and your last pre-workout about 13 hours before.",
+  "timing": "Take pills or coffee 45 to 60 minutes before you train. Gum works faster, so chew it in the 15 minutes before you start, though the newest review of gum found timing made no clear difference. To protect your sleep, have your last cup of coffee about 9 hours before bed and your last pre-workout about 13 hours before.",
   "with_food": "Either is fine as far as we know. We didn't find a trial that compared caffeine with food against caffeine on an empty stomach. Stomach trouble was a common side effect, so if caffeine bothers yours, take less or have it with food.",
   "sources": [
    {
@@ -2345,6 +2357,18 @@
     "read": "abstract",
     "finding_quote": "Caff-gum was ergogenic when consumed within 15 min prior to initiating exercise (SMD = 0.27, 95%CI: 0.07-0.4; p = 0.01), but not when provided >15 min prior",
     "funding_or_coi": null
+   },
+   {
+    "pmid": "42714767",
+    "doi": "10.1186/s40798-026-01104-y",
+    "title": "Fast-Acting Caffeine Strategy: A Systematic Review and Meta-Analysis of the Ergogenic Effects of Caffeine Chewing Gum on Physical Performance.",
+    "first_author": "Miraftabi",
+    "year": 2026,
+    "journal": "Sports Medicine - Open",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "the timing of caffeine administration relative to exercise had no effect (p = 0.683)",
+    "funding_or_coi": null
    }
   ]
  },
@@ -2423,8 +2447,32 @@
   },
   {
    "form": "Caffeine gum",
-   "what_we_know": "Good if you're short on time. Across 14 studies, it gave trained people a small boost when they chewed it within 15 minutes of starting. Chewed earlier than that, it didn't clearly help. Aim for about 210 mg (3 mg per kg), since smaller doses didn't clearly work.",
+   "what_we_know": "Good if you're short on time. Across 25 studies, it gave a very small boost, mostly in trained people. Chewing it for 10 minutes clearly helped, and 5 minutes didn't. Most trials used about 140 to 280 mg (2 to 4 mg per kg). An older review found it worked best within 15 minutes of starting, but the newer one found timing made no clear difference.",
    "sources": [
+    {
+     "pmid": "42714767",
+     "doi": "10.1186/s40798-026-01104-y",
+     "title": "Fast-Acting Caffeine Strategy: A Systematic Review and Meta-Analysis of the Ergogenic Effects of Caffeine Chewing Gum on Physical Performance.",
+     "first_author": "Miraftabi",
+     "year": 2026,
+     "journal": "Sports Medicine - Open",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Caffeine gum produced a trivial but significant improvement in physical performance (SMD = 0.195, 95% CI [0.115, 0.275], p = 0.001; GRADE: low)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42714767",
+     "doi": "10.1186/s40798-026-01104-y",
+     "title": "Fast-Acting Caffeine Strategy: A Systematic Review and Meta-Analysis of the Ergogenic Effects of Caffeine Chewing Gum on Physical Performance.",
+     "first_author": "Miraftabi",
+     "year": 2026,
+     "journal": "Sports Medicine - Open",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "the timing of caffeine administration relative to exercise had no effect (p = 0.683)",
+     "funding_or_coi": null
+    },
     {
      "pmid": "35239468",
      "doi": "10.1080/17461391.2022.2049885",
@@ -2483,7 +2531,7 @@
   },
   {
    "form": "Paraxanthine",
-   "what_we_know": "Your body makes this when it breaks down caffeine. It's also sold as a caffeine alternative. Two small trials (12 and 13 people) found 200 mg helped with attention and reaction time. People who work for the company that sells it helped run both, and we found no independent trial.",
+   "what_we_know": "Your body makes this when it breaks down caffeine. It's also sold as a caffeine alternative. Two small trials (12 and 13 people) found 200 mg helped with attention and reaction time. People who work for the company that sells it helped run both. A 2026 trial by university teams gave 200 mg to 14 rowers, and it didn't clearly make them faster.",
    "sources": [
     {
      "pmid": "34836235",
@@ -2508,6 +2556,18 @@
      "read": "abstract",
      "finding_quote": "Results provide some evidence that pre-exercise PX ingestion improves prefrontal cortex function, attenuates attentional decline, mitigates cognitive fatigue, and improves reaction time and vigilance.",
      "funding_or_coi": "Several authors are employed by or consult for the company that sells the paraxanthine ingredient tested"
+    },
+    {
+     "pmid": "41918248",
+     "doi": "10.1080/15502783.2026.2650339",
+     "title": "Comparative effects of caffeine and paraxanthine on rowing performance and sleep quality: a randomized crossover study.",
+     "first_author": "Bingol Diedhiou",
+     "year": 2026,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the present findings do not support paraxanthine as a standalone ergogenic substitute for caffeine in terms of performance enhancement",
+     "funding_or_coi": null
     }
    ]
   }
@@ -2907,10 +2967,8 @@
  "unsure": [
   "Endurance is B, small, as signed off: about 2.2% faster time trials and a standardized 0.28 overall.",
   "Blood Pressure is a safety row graded Caution, by the lead's decision. The two pools of caffeine on its own disagree on size (4.16 mmHg in 2005, 1.94 in 2023), on either side of our 2 mmHg line.",
-  "Metabolic Rate: an earlier draft said a typical dose burns about 100 extra calories a day. That is the average across the review's trials. The review's own slope for caffeine alone, 0.44 kJ per mg, gives about 20 to 40 kcal at 200 to 400 mg. We kept small and B on the pooled 4.8%, but at a normal dose this could fairly be called trivial, which would make it a D. The rubric has no cut-off for this outcome.",
+  "Metabolic Rate is C, not B: the 103 kcal pooled average clears our 50 calorie line, but the same review's dose slope gives only about 20 to 40 kcal at 200 to 400 mg, so consistency is low. A reader who grades on the pooled average alone would say B, and one who grades on the normal dose alone would say D. The review's full text is paywalled, so we could not check the doses behind the average.",
   "Doses above 6 mg per kg: the five time trials at 9 mg per kg had 7 to 13 people each. One more (Acta Cir Bras 2005, 8 cyclists in the heat, no clear difference) has no DOI, so it is not cited.",
-  "Three benefit rows carry an F (Sleep Quality, Falling Asleep, Anxiety). That is what the rules give for anything that worsens an outcome by more than a trivial amount.",
-  "Scite check pending: its free call limit was reached until 2026-12-24. All cited DOIs were instead resolved through OpenAlex, which matched every one exactly and flagged no retractions.",
   "Sprint Performance stays B, now on the 2026 team-sport review: one-off sprints standardized -0.34 across 17 studies at high certainty, repeated sprints -0.34 across 18. Two older reviews found nothing for repeated sprints, so consistency is moderate. A reviewer who weights those nulls more heavily would grade C.",
   "Heart Rate counts 26 trials, from the submaximal exercise review whose heart rate analysis covered 207 participants. Neither that review nor the side-effect review reports how many trials contributed to each specific outcome, so no exact per-outcome count for palpitations exists in the literature we could open.",
   "Alertness and Reaction Time both count 31. The attention meta-analysis pooled one composite accuracy effect and one composite reaction time effect across the same 31 trials, so this is a per-outcome count, not a review total used twice. Sleep Quality and Falling Asleep both count 22 for the same reason: the sleep lab review pooled every measure from one set of 22 trials and gives no count per measure.",

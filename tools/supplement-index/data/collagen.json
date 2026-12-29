@@ -1,7 +1,7 @@
 {
  "slug": "collagen",
  "name": "Collagen",
- "updated": "2026-12-23",
+ "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
  "one_liner": "Maybe worth a try for sore knees, with modest hopes. The skin results look good until you leave out the trials paid for by companies, and for muscle, whey is the safer buy, because collagen isn't a complete protein.",
@@ -268,13 +268,13 @@
    "effect": "small",
    "direction": "improves",
    "studies": 16,
-   "studies_basis": "Hand count of placebo-controlled trials of hydrolyzed collagen alone, so a floor. The biggest pooled count (25 trials, Liang 2024) mixes peptides with undenatured type II collagen, a different product. Quality comes from that review's own rating, moderate certainty. Not counted: UC-II trials, trials with no placebo (Trč 2011), and cartilage extracts sold with chondroitin and hyaluronic acid in them (Chen 2023, 160 people, no difference at 24 weeks).",
+   "studies_basis": "Hand count of placebo-controlled trials of hydrolyzed collagen alone, so a floor. The biggest pooled count (25 trials, Liang 2024) mixes peptides with undenatured type II collagen, a different product. Quality comes from that review's own rating, moderate certainty. One counted product also had 80 mg of vitamin C in it (Carrillo-Norte 2025). Not counted: UC-II trials, a 2025 trial of UC-II and a small dose of peptides in one tablet (68 people, no difference), trials with no placebo (Trč 2011), and cartilage extracts sold with chondroitin and hyaluronic acid in them (Chen 2023, 160 people, no difference at 24 weeks).",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "C",
-   "grade_override": "The rules give a B. It drops one letter because at least 7 of the 11 winning trials had authors at a collagen company or a collagen research institute, and a 2026 critique found no independently funded placebo trial in the largest arthritis review. The two trials we found where we saw no maker link found nothing: 167 active older adults on peptides, and 216 people with knee arthritis on UC-II, a different product.",
-   "grade_reason": "11 of 16 trials beat placebo, 1 was split and 4 found nothing, which would earn a B. We marked it down because most of the winners are tied to collagen companies. Two trials where we saw no company tie, one on peptides and one on UC-II, both found nothing.",
+   "grade_override": "The rules give a B. It drops one letter because at least 9 of the 11 winning trials are tied to companies or institutes in the collagen business: 8 through their authors, and Carrillo-Norte 2025 through the product's maker, which the trial registry lists as a collaborator (NCT05149053). A 2026 critique also found no independently funded placebo trial in the largest arthritis review. Three trials by university hospital teams with no maker link we could see found nothing: 167 active older adults on peptides, about 54 people with knee arthritis on UC-II against 54 on placebo, and 68 people with knee arthritis on UC-II plus a small dose of peptides or a placebo. The other two winners are Benito-Ruiz 2009, where we saw no maker link but read only the abstract, and Bruyère 2012, which has one author at a company called Nutraveris.",
+   "grade_reason": "11 of 16 trials beat placebo, 1 was split and 4 found nothing, which would earn a B. We marked it down because at least 9 of the 11 winners are tied to companies or institutes in the collagen business. Three trials by university hospital teams with no such tie that we could see, including one of 167 active older adults, found nothing.",
    "safety_label": null,
    "effect_number": "All collagen products pooled, UC-II included: SMD -0.35 (95% CI -0.48 to -0.22), 25 trials, moderate certainty (Liang 2024). Knee arthritis, 'collagen-based supplements' that may include UC-II: 13.6 points better on a 0 to 100 pain scale (6.6 to 20.7), 11 trials, I² 88%. Peptides only, knee arthritis: SMD -0.58 (-0.98 to -0.18), 4 trials, all at high risk of bias (Lin 2023). Peptides only, active people: 21.9 vs 15.6 and 19.5 vs 13.9 points of improvement on 0 to 100.",
    "real_life": "In two trials of active young adults, pain dropped about 6 points out of 100 more with collagen than with a placebo. Our bar for a change you'd clearly notice is 10.",
@@ -289,11 +289,11 @@
     },
     {
      "group": "Undenatured type II (UC-II, 40 mg)",
-     "finding": "A different product. The best independent trial, in 216 people with knee arthritis, found it no better than placebo."
+     "finding": "A different product. The best independent trial found it no better than placebo in knee arthritis, with about 54 people in each group."
     },
     {
      "group": "Independent trials",
-     "finding": "Almost none. According to a 2026 critique, the largest arthritis review didn't rate a single placebo trial as independently funded. A publicly funded UC-II trial has come out since, and it found nothing."
+     "finding": "Few. According to a 2026 critique, the largest arthritis review didn't rate a single placebo trial as independently funded. Two newer Thai hospital trials found nothing: one of UC-II, and one of UC-II with a small dose of peptides, in 68 people. An older trial of 250 people with knee arthritis did find less pain on peptides, but we couldn't see who paid for it."
     }
    ],
    "dose": "5 to 10 g of peptides a day",
@@ -416,9 +416,9 @@
      "year": 2025,
      "journal": "Contemp Clin Trials Commun",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "the verum group exhibited significant reductions in VAS pain scores",
-     "funding_or_coi": null
+     "funding_or_coi": "The product's maker, NutraResearch, is listed as a collaborator and trial site on ClinicalTrials.gov (NCT05149053). The authors declare no competing interests."
     },
     {
      "pmid": "40507417",
@@ -428,9 +428,9 @@
      "year": 2025,
      "journal": "J Clin Med",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "WOMAC scores were significantly lower in comparing HCP and placebo",
-     "funding_or_coi": null
+     "funding_or_coi": "Sponsored by the product's seller, Sel Sanayi (NCT05369780), and one author works there."
     },
     {
      "pmid": "24852756",
@@ -466,7 +466,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "there was no significant difference between groups at 3 months (44.1% vs. 39.6%, p=0.53)",
-     "funding_or_coi": null
+     "funding_or_coi": "One author works for a company called Nutraveris (affiliation in OpenAlex)."
     },
     {
      "pmid": "37551682",
@@ -481,7 +481,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 167-person trial from a Dutch university hospital found pain fell 1.6 points out of 10 with collagen and 1.9 with placebo. A publicly funded trial of UC-II in 216 people with knee arthritis found nothing either. Two older arthritis trials and an 8-week trial of 90 adults found no clear pain benefit from hydrolyzed collagen. A 2026 critique says the largest review's pooled result falls just short of the size its own authors said would matter, and that UC-II trials drove most of it. A 160-person trial of a cartilage extract saw less pain at 14 days, but no difference at 24 weeks.",
+   "counter_evidence": "A 167-person trial from a Dutch university hospital found pain fell 1.6 points out of 10 with collagen and 1.9 with placebo. A publicly funded trial found nothing for UC-II either, with about 54 people with knee arthritis on it and 54 on placebo. A 68-person trial of UC-II with a small dose of peptides also found no difference. Two older arthritis trials and an 8-week trial of 90 adults found no clear pain benefit from hydrolyzed collagen. A 2026 critique says the largest review's pooled result falls just short of the size its own authors said would matter, and that UC-II trials drove most of it. A 160-person trial of a cartilage extract saw less pain at 14 days, but no difference at 24 weeks.",
    "counter_sources": [
     {
      "pmid": "31990581",
@@ -506,6 +506,18 @@
      "read": "full_text",
      "finding_quote": "At Week 24, no supplement demonstrated superiority over placebo.",
      "funding_or_coi": "Funded by a Thai university hospital, a medical association and a government drug maker."
+    },
+    {
+     "pmid": "40897777",
+     "doi": "10.1038/s41598-025-17505-0",
+     "title": "Efficacy of combined undenatured type II collagen and hydrolysed collagen supplementation in knee osteoarthritis: a randomised controlled trial.",
+     "first_author": "Yuenyongviwat V",
+     "year": 2025,
+     "journal": "Sci Rep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "no significant differences were observed between the groups in terms of pain intensity, functional outcomes, rescue medication consumption, or patient satisfaction (p > 0.05)",
+     "funding_or_coi": "The authors call it a manufacturer-independent trial. The funding statement wasn't in the copy we read."
     },
     {
      "pmid": null,
@@ -1711,7 +1723,7 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Four trials, and all four beat placebo on something. But the three on hair thickness have authors tied to companies or institutes in the collagen business, and in the fourth, plain calcium cut shedding too. None showed new hair growing.",
+   "grade_reason": "Four trials, and all four beat placebo on something. But the three on hair thickness have authors tied to companies or institutes in the collagen business, and in the fourth, calcium with vitamin D cut shedding too. None showed new hair growing.",
    "safety_label": null,
    "effect_number": "Hair thickness: +1.93 vs -0.99 micrometers in 16 weeks (Oesser 2020), and +0.014 vs +0.001 mm in 24 weeks (Kim 2026). Collagen plus vitamin C, not counted: hair count +27.6% vs placebo, not statistically significant (Reilly 2024).",
    "real_life": "Each hair may get a tiny bit thicker, by 0.003 to 0.013 mm more than placebo in two trials. Nobody has shown that collagen regrows hair.",
@@ -1722,7 +1734,7 @@
     },
     {
      "group": "Shedding",
-     "finding": "Less than placebo in one trial of women around menopause, but calcium alone did the same."
+     "finding": "Less than placebo in one trial of women around menopause, but calcium with vitamin D did the same."
     },
     {
      "group": "Hair count",
@@ -1777,7 +1789,7 @@
      "year": 2025,
      "journal": "Clin Pract",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "also significantly retarded hair shedding compared to the placebo (G01) group",
      "funding_or_coi": null
     }
@@ -1827,7 +1839,7 @@
     },
     {
      "pmid": "41002783",
-     "who": "Women around menopause, 5 g, 6 months; less shedding than placebo, but so did calcium alone (Duangjai 2025)",
+     "who": "Women around menopause, 5 g, 6 months; less shedding than placebo, but so did calcium with vitamin D (Duangjai 2025)",
      "result": "benefit"
     }
    ]
@@ -2273,13 +2285,13 @@
    "effect": "too_little_research",
    "direction": "worsens",
    "studies": 0,
-   "studies_basis": "No trial we found checked whether collagen causes stones. The worry comes from one controlled feeding study of gelatin that measured oxalate in urine.",
+   "studies_basis": "No trial we found checked whether collagen causes stones. The worry comes from one controlled feeding study of gelatin that measured oxalate in urine. A second one, in five men, found no clear rise.",
    "participants": null,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Collagen contains an amino acid your body partly turns into oxalate, which many kidney stones are made of. In a small feeding study, 30 g of gelatin raised oxalate in urine by 43% compared with whey. Whether that leads to stones is unknown.",
+   "grade_reason": "Collagen contains an amino acid your body partly turns into oxalate, which many kidney stones are made of. In a small feeding study, 30 g of gelatin raised oxalate in urine by 43% compared with whey. A later test in five men saw no clear rise. Whether collagen leads to stones is unknown.",
    "safety_label": "Care if you get kidney stones",
    "effect_number": "Urinary oxalate 43% higher on 30 g of gelatin than on 30 g of whey. Rises also seen at 5 and 10 g, not at 1 or 2 g (Knight 2006).",
    "real_life": "If you've never had a stone, this probably isn't a concern at one scoop a day. If you have, ask before you start.",
@@ -2310,8 +2322,21 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": null,
-   "counter_sources": []
+   "counter_evidence": "A 2019 study gave five healthy men 30 g of gelatin a day for 3 days, and oxalate in their urine didn't clearly change. The authors said the mixed makeup of their small group may be why.",
+   "counter_sources": [
+    {
+     "pmid": "31161522",
+     "doi": "10.1007/s11255-019-02186-2",
+     "title": "Theoretical and laboratory investigations of the effects of hydroxyproline ingestion on the metabolic and physicochemical risk factors for calcium oxalate kidney stone formation in a small group of healthy subjects.",
+     "first_author": "Rodgers A",
+     "year": 2019,
+     "journal": "Int Urol Nephrol",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Oxalate excretion and RSS CaOx did not change",
+     "funding_or_coi": null
+    }
+   ]
   },
   {
    "id": "heavy-metals",
@@ -2334,7 +2359,7 @@
    "groups": [
     {
      "group": "Fish collagen",
-     "finding": "Lead and arsenic in every sample from three brands, all under the limits."
+     "finding": "Lead and arsenic in every sample from three brands, all under European limits."
     },
     {
      "group": "Jellyfish collagen",
@@ -2347,7 +2372,7 @@
    ],
    "dose": "Rises with every scoop",
    "duration": "Matters most with daily use for years",
-   "plain_english": "Collagen comes from skin, scales and bones, which can carry traces of metals. The fish collagen we have results for was under the legal limits, but only four brands were tested. Pick a powder with an outside lab's test results for lead, arsenic and cadmium, especially if you take it every day or you're pregnant.",
+   "plain_english": "Collagen comes from skin, scales and bones, which can carry traces of metals. The fish collagen we have results for was under European limits, but only four brands were tested. Pick a powder with an outside lab's test results for lead, arsenic and cadmium, especially if you take it every day or you're pregnant.",
    "sources": [
     {
      "pmid": "40292256",
@@ -2515,7 +2540,7 @@
   },
   {
    "form": "Undenatured type II collagen (UC-II)",
-   "what_we_know": "A completely different product. It's a 40 mg capsule, not a 10 g scoop, and it's only sold for joints. Results are mixed: a 55-person trial found knees straightened better, a 74-person trial of active people found no overall difference, and the maker's own trial in 191 people with knee arthritis found less pain than placebo. An independent trial in 216 people with knee arthritis found it no better than placebo.",
+   "what_we_know": "A completely different product. It's a 40 mg capsule, not a 10 g scoop, and it's only sold for joints. Results are mixed: a 55-person trial found knees straightened better, a 74-person trial of active people found no overall difference, and the maker's own trial in 191 people with knee arthritis found less pain than placebo. An independent trial found it no better than placebo in knee arthritis, with about 54 people in each group.",
    "sources": [
     {
      "pmid": "24153020",
@@ -3060,17 +3085,16 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Scite check pending: its limit was used up. All cited DOIs matched in OpenAlex and none were flagged as retracted.",
   "Heavy metals: the Clean Label Project tests of US collagen powders (a 2020 paper and a 2024-25 report) couldn't be opened, so they aren't cited. Search snippets suggest a share of powders were over California's lead limit. If confirmed, Heavy Metals should probably move from Unclear to Caution.",
   "The full text of Myung 2025 (the skin review split by funding) wasn't available, so the number of independent and high-quality trials is unknown. A 2026 letter (Hermann, 10.1016/j.amjmed.2026.05.005) questions the review, but only its title could be seen.",
   "Goldman 2026 and Kirmse 2024 (Ger J Sports Med) were read as abstracts through Consensus, not PubMed. Full text wouldn't open.",
   "The Khan bone trial is counted from Sun 2025, whose numbers don't always match between its own sections.",
   "Statements with no source of their own: that marine collagen costs more, which animals collagen types and UC-II come from, what vegan collagen products contain, what blends contain, and that collagen is an ordinary food protein for tested athletes.",
   "Oesser 2020 (hair thickness, Nutrafoods) isn't in PubMed. Only its abstract was read, through OpenAlex.",
-  "Bongers 2020 (the 167-person knee trial with no effect) lists only university, hospital and sports-center authors, but its full funding statement couldn't be opened. The Joint Pain override leans on it.",
+  "Bongers 2020 (the 167-person knee trial with no effect) lists only university, hospital and sports-center authors, but its product was a maker's (Peptan) and its funding statement couldn't be opened. It's one of the three trials the Joint Pain override calls untied.",
+  "Who paid for two winning joint trials is still unseen: Benito-Ruiz 2009 and Bruyère 2012. A web search summary says Bruyère tested Genacol and was financed by Nutraveris (ISRCTN76960238), but the registry page couldn't be opened. If so, 10 of the 11 winners have a company tie. The grade stays C either way.",
   "Balshaw 2023 has a published correction (PMID 36876999) that we haven't read.",
-  "The 13.6-point knee arthritis number (Simental-Mendía 2025) was read as an abstract, so we can't say how many of its 11 trials used UC-II.",
-  "Funding was only visible for some trials. Null means not seen."
+  "The 13.6-point knee arthritis number (Simental-Mendía 2025) was read as an abstract, so we can't say how many of its 11 trials used UC-II."
  ],
  "search_log": [
   {
