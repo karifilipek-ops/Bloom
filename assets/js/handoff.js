@@ -1,7 +1,7 @@
 // Home <-> calculator page change ("Option A"; loaded in the <head> of the home page and the calculators).
 //
 // Tapping a tile: the home page's chooser panel becomes one continuous rounded surface that rises and turns into the
-// calculator's first panel, the wordmark shrinks and travels up into the calculator's header, the figures recede,
+// calculator's first panel, the wordmark shrinks and travels up into the calculator's header, the tagline recedes,
 // the tile's icon floats free and settles above the title, and the calculator's own controls appear inside the
 // rising surface. Back to a tile you can see, the same clock runs the other way. The motion math is BMOptionA below
 // (one state function, sampled once into keyframes); everything moves on the browser's own page transition, using the
@@ -34,7 +34,7 @@
     function state(ms, back) {
       var t = back ? 1 - clamp(ms / duration) : clamp(ms / duration);
       var e = function (a, b) { return smooth((t - a) / (b - a)); };
-      return { surface: e(0, .83), brand: e(.02, .90), flight: e(0, .89), figures: 1 - e(.02, .55), box: 1 - e(.02, .44), grid: 1 - e(.10, .46), fields: e(.38, .73),
+      return { surface: e(0, .83), brand: e(.02, .90), flight: e(0, .89), tag: 1 - e(.02, .55), grid: 1 - e(.10, .46), fields: e(.38, .73),
         nav: e(.70, .92), heading: e(.33, .77) * e(.64, .93), wave: e(.56, 1) };
     }
     function mix(a, b, p) { return a + (b - a) * p; }
@@ -162,7 +162,7 @@
 
   // ----- naming the pieces that move (both pages, both directions) -----
   // Each piece gets its own capture: the panel (only its rounded shell: everything inside is captured separately),
-  // the panel's contents, the wordmark, the figures and tagline, the calculator's title lines and its first panel's
+  // the panel's contents, the wordmark, the tagline, the calculator's title lines and its first panel's
   // contents. All of them carry the class "bma" so day.css can switch off the browser's own fades for them.
   var named = [];
   function nm(el, name) { if (!el) return; el.style.viewTransitionName = name; el.style.viewTransitionClass = "bma"; named.push(el); }
@@ -205,7 +205,6 @@
     nm(p, "bm-surface");
     [].forEach.call(p.children, function (c, i) { nm(c, "bm-g" + i); });
     nm(document.querySelector("main.home > .brand > p"), "bm-tag");
-    nm(document.querySelector("main.home > .hero-box"), "bm-figs");
     nm(document.querySelector("main.home > .brand > h1"), "brand");
     return true;
   }
@@ -489,12 +488,10 @@
     }
     for (var i = 0; i < 12; i++) { ride("bm-g" + i, true, true); ride("bm-f" + i, false, true); }
     ride(pageName(st.path), false, false, true);         // the rest of the calculator sits under the panel, so it follows the bottom edge: the panel is taller at the home end, and the next section must never show through behind it
-    // the tagline and the night box with the figure recede
-    [["bm-tag", 0, 1], ["bm-figs", 69, .92]].forEach(function (d) {
-      var R = rest(d[0]); if (!R) return;
-      play(d[0], function (r) { var k = 1 - (1 - d[2]) * r.surface;
-        var shift = d[0] === "bm-tag" ? r.mark.top + r.mark.height - homeMark.top - homeMark.height : -d[1] * r.surface;
-        return { transform: tr(R.left + R.width * (1 - k) / 2, R.top + shift + R.height * (1 - k) / 2) + " scale(" + k.toFixed(4) + ")", opacity: String(d[0] === "bm-tag" ? r.figures : r.box) }; });      // the night box is solid: it has cleared before the next page's header shows
+    // the tagline recedes, keeping its place under the wordmark
+    var tg = rest("bm-tag");
+    if (tg) play("bm-tag", function (r) {
+      return { transform: tr(tg.left, tg.top + r.mark.top + r.mark.height - homeMark.top - homeMark.height), opacity: String(r.tag) };
     });
     // the calculator's menu
     var nv = rest("navtab");

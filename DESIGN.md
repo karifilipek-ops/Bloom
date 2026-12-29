@@ -27,13 +27,6 @@ colors:
   coming-soon-ink: "#5f6384"
   coming-soon-marker: "#cfd0e0"
   coming-soon-marker-lip: "#adb0c8"
-  hero-night-light: "#26243f"
-  hero-night: "#1d1b30"
-  hero-figure: "#2b2947"
-  hero-wire: "#a49ed0"
-  hero-leader: "#77719f"
-  hero-label: "#bab4dc"
-  hero-pin: "#83e5f6"
   tile-arrow: "#9a9eba"
   quiet-edge: "#dcdde3"
   quiet-lip: "#cfd0d8"
@@ -323,7 +316,6 @@ A cool, low-contrast daylight palette: periwinkle sky, near-white surfaces, one 
 - **Outline Ink** (#242424): [Default] pixel marks and the outlines on meters, bars and pins.
 - **Quiet Edge / Quiet Lip / Quiet Hover / Quiet Line / Field Edge / FAQ Divider**: [Calculator] the neutral greys of the calculator cleanup (`body.clean`).
 - **Coming Soon Ink** (#5f6384) and its grey marker (#cfd0e0 over #adb0c8): [Default] the home page's "Coming soon" list, which stays quieter than the tools that work.
-- **Hero night set** (`hero-*` tokens): [Default] the home hero only. A dark box (#26243f to #1d1b30), a violet wireframe figure, soft lavender labels and cyan pins. They belong to that picture; don't use them as UI colors.
 - **Island Edge / Island Lip / Tile Edge / Tile Lip / Tab Lip / Tile Hover**: [Legacy] lavender-tinted edges still used on the home page, the header, the nav menu and the sign-in tab. New informational surfaces use neutral edges.
 
 ### Named Rules
@@ -400,7 +392,7 @@ Depth comes from flat tonal layering (sky → island → paper) plus one kind of
 - **Tab lip** (`0 3px 0 #c6cae6`): [Default] the nav tab, the sign-in tab.
 - **Selected ring** (`0 0 0 3px #bcb2f6`): [Default] selection, which is a state, not elevation.
 - **Menu float** (`0 5px 0 #bfc4e4, 0 16px 32px rgba(40, 36, 90, .14)`): [Default] the open nav dropdown only.
-- **Island lip** (`0 5px 0 #bfc4e4`): [Legacy] the home panel still has one, even though it holds information. (The home hero's lavender lip is the night panel's own, as on the rank card.) Don't copy it.
+- **Island lip** (`0 5px 0 #bfc4e4`): [Legacy] the home panel still has one, even though it holds information. Don't copy it.
 
 ## Shapes
 
@@ -477,7 +469,8 @@ Depth comes from flat tonal layering (sky → island → paper) plus one kind of
 - **Stack rows ("How you stack up by age"):** [Calculator] a flat panel under the result: one row per age band, a label, a 10px lavender bar on the segmented track colour, and the percentage. Never split by body weight (Tony, Dec 2026). The visitor's own band, when known, sits on Nebula Wash.
 - **Category tabs:** [Calculator] a strip of tabs on Orbit Track, 48px tall, in equal thirds with one-word labels (Strength, Cardio, Physique), with ARIA tabs and arrow keys, over a two-column grid of ordinary choice toggles.
 - **Sheet:** [Calculator] a native `<dialog>` for Data & method and the share image: Island fill, a caps title, a 48px close key, content scrolling inside. For side information only, never a step.
-- **Stat Screen hero:** [Default] (Tony, 29 Dec 2026) one male figure in the middle of a night box: 400 × 272 units scaled to the column, 18px corners, a 5px lavender lip, the site's own night sky inside. Five example stats, three on the left and two on the right halfway between them, all on the same 20-unit margin. Each is a label (20) over its number (38), joined to the figure by a solid thin line that leaves its cyan pin at 45° and then runs level under the label. They light up in a zig-zag and count up, then the tagline types itself out. Touching a stat lights the muscle behind it. A still SVG of the same picture sits underneath as the fallback. [Principle] Its canvas is backed at the screen's real pixel ratio and placed on whole screen pixels, and its type is drawn in screen pixels with every letter starting on a whole pixel, at a size snapped to VT323's grid (a multiple of 12.5px when within 7% of the design size, else a 2.5px step), so the same letter renders identically wherever it sits. Keep this when changing the hero's type.
+- **Home header:** [Default] (Tony, 29 Dec 2026) the wordmark and "the math your body runs on.", then straight into the tools: no picture between them, so every tool that works fits on a phone's first screen. The tagline types itself out once the page has faded in. The stat screen that used to sit here is kept in `archive/home-hero/`.
+- **Canvas type:** [Principle] a canvas that draws VT323 is backed at the screen's real pixel ratio and placed on whole screen pixels. Every letter starts on a whole pixel, at a size snapped to VT323's grid (a multiple of 12.5px when within 7% of the design size, else a 2.5px step), so the same letter looks identical wherever it sits.
 - **Footer scene:** [Principle] "Built by Tony / @trainbloom" beside a pixel scene specific to each calculator, which animates when it comes into view.
 - **The sky:** [Principle] a fixed canvas starfield on a 2px art grid. Stars twinkle in brightness steps and three depth layers drift with scroll. It continues across pages and holds still with reduced motion.
 
