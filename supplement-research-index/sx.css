@@ -28,6 +28,9 @@ html body.clean.sx .site-header .brand-mark {
 }
 html body.clean.sx .site-header .brand-mark svg { width: 18px; height: auto; margin: 0; }
 html body.clean.sx .site-header .brand-mark .io { color: var(--sx-faint); }
+/* On the way in, the home page's wordmark leaves at its own shape (day.css .bm-source), so its letters lie on this page's as one fades into the other. */
+html.bm-a-in body.clean.sx .site-header .brand-mark .bm-source { letter-spacing: normal; }
+html.bm-a-in body.clean.sx .site-header .brand-mark .bm-source svg { width: .504em; height: .504em; }
 .sx .sx-at { grid-row: 1; grid-column: 1; display: flex; }
 .sx .sx-at + .sx-at { grid-column: 3; justify-self: end; }
 /* The design's way back to every tool is the wordmark. The site's own "Back to all tools" link stays for a keyboard or a

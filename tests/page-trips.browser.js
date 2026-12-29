@@ -17,7 +17,11 @@ let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; if (process.env.VERBOSE) console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
 
 // In the page, as the transition starts: where each named piece will come to rest. After it: where the page really has it.
-const WATCH = () => addEventListener("pagereveal", (e) => {
+const WATCH = () => {
+// The wordmark: the copy of the old page's that fades out on the new page has the old one's shape, or two words show side by side.
+const mark = (m) => { const l = m.getBoundingClientRect(), k = m.offsetWidth ? l.width / m.offsetWidth : 1; return [...m.children].filter((c) => !c.matches(".bm-source")).flatMap((c) => { const r = c.getBoundingClientRect(); return [(r.left - l.left) / k, r.width / k]; }).map((n) => Math.round(n * 10) / 10); };
+addEventListener("pageswap", () => { const m = document.querySelector("main.home > .brand > h1, .site-header .brand-mark, main[data-sri-page] .wordmark"); if (m) sessionStorage.setItem("__mark", JSON.stringify(mark(m))); });
+addEventListener("pagereveal", (e) => {
   if (!e.viewTransition) return;
   const t = window.__trip = { kind: "", rest: {}, off: [], done: false };
   const box = (r) => [r.left, r.top, r.width, r.height].map((n) => Math.round(n * 10) / 10);
@@ -26,6 +30,8 @@ const WATCH = () => addEventListener("pagereveal", (e) => {
     t.kind = document.documentElement.classList.contains("bm-a") ? "A" : "plain";
     const pieces = named().map((n) => ({ n, name: n.style.viewTransitionName, was: box(n.getBoundingClientRect()) }));
     requestAnimationFrame(() => {        // handoff.js has set everything moving by now
+      const src = document.querySelector(".bm-source"), was = JSON.parse(sessionStorage.getItem("__mark") || "null");
+      if (!src || !was) t.off.push("the wordmark's outgoing copy was not measured"); else { const is = mark(src); if (is.some((v, i) => Math.abs(v - was[i]) > 1.2)) t.off.push("the wordmark leaves shaped " + was + ", but fades out as " + is + ": two words show"); }
       const riding = new Set(document.getAnimations().map((a) => a.effect && a.effect.pseudoElement).filter(Boolean));
       pieces.forEach((p) => { if (!riding.has("::view-transition-group(" + p.name + ")")) t.off.push(p.name + " never moves: it sits on top of the page being left"); });
     });
@@ -57,6 +63,7 @@ const WATCH = () => addEventListener("pagereveal", (e) => {
     }, 900));
   }).catch(() => { t.kind = "skipped"; t.done = true; });
 });
+};
 
 (async () => {
   const browser = await chromium.launch();
