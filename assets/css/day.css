@@ -41,6 +41,7 @@
   --fs-m: 22px;
   --fs-l: 25px;
   --fs-xl: 41.667px;
+  --fs-home: min(15.4vw, 64px);   /* the home wordmark; its tagline is a share of it, so the two stay one width */
 }
 
 html { background: var(--bg); }
@@ -1068,8 +1069,8 @@ html body.clean main .bf-guide summary { font-family: var(--f-type); font-size: 
 
 /* ----- home page: brand, figures, the calculator chooser ----- */
 html body main.home { --gap: 23px; padding-top: max(22px, env(safe-area-inset-top)); }
-html body main.home .brand p { margin-top: 10px; }
-html body main.home > .panel { margin-top: 24px; padding: 22px 18px 14px; }
+html body main.home .brand p { margin-top: 12px; font-size: calc(var(--fs-home) * .478); white-space: nowrap; }   /* runs from the sparkle to the end of ".io" */
+html body main.home > .panel { margin-top: 32px; padding: 22px 18px 14px; }
 html body main.home .ph h2 { text-shadow: none; }   /* a section name, a step below the page's one big title */
 /* two lines a name: the longest one, "How Long Should", sets the size on phones */
 html body main.home .tile { font-family: var(--f-type); font-size: clamp(17px, calc(((100cqw - 10px) / 2 - 26px) / 6.2), 22px); letter-spacing: .01em; line-height: 1; padding: 46px 12px 11px; min-height: 96px; }
@@ -1181,9 +1182,9 @@ html.bm-a::view-transition-new(brand) { opacity: 1; }
 /* one icon only: into a calculator the header's own icon flies (the tile's copy is hidden); back, the header's picture flies */
 html.bm-a-in::view-transition-old(bm-icon), html.bm-a-back::view-transition-new(bm-icon) { display: none; }
 
-/* the home wordmark, larger than the calculators' (theirs is unchanged): about 68% of a phone's width, at most 280px,
+/* the home wordmark, larger than the calculators' (theirs is unchanged): about 80% of a phone's width, at most 332px,
    its sparkle and spacing in proportion; a little lower, so the two marks are one shape at two sizes in one place */
-html body main.home > .brand > h1 { font-size: min(13.12vw, 54px); gap: .288em; }
+html body main.home > .brand > h1 { font-size: var(--fs-home); gap: .288em; }
 html body main.home > .brand > h1 svg { width: .504em; height: .504em; }
 html body main.home { padding-top: max(45px, env(safe-area-inset-top)); }
 /* the calculators' wordmark wears the home wordmark's pixel shadow (.06em, so it scales with the smaller mark):
@@ -1201,8 +1202,11 @@ html.bm-a .bm-source {
   pointer-events: none; font-style: normal; white-space: nowrap; width: max-content;
   opacity: 0; transform-origin: 0 0; font-size: var(--fs-xl); gap: 12px; text-shadow: var(--px-drop);
 }
+/* on its way in, that copy of the home wordmark is wider than the calculator's and pokes past the side of a phone's
+   screen. Clipped here, or the phone widens the page to fit it and the browser drops the whole trip ("viewport size changed"). */
+html.bm-a-in .site-header { overflow-x: clip; }   /* the Supplement Research Index has its own: sri.css */
 html.bm-a-back body main.home > .brand > h1 .bm-source svg { width: 21px; height: 21px; }
-html.bm-a-in .bm-source { font-size: min(13.12vw, 54px); gap: .288em; }
+html.bm-a-in .bm-source { font-size: var(--fs-home); gap: .288em; }
 html.bm-a-in .bm-source svg { width: .504em; height: .504em; }
 html.bm-a-back .bm-source svg { transform: translateZ(0); }
 /* Align the calculator center to the same CSS pixel as its captured box.

@@ -1,7 +1,7 @@
 // Films real movement on the site, frame by frame, into one picture per movement: look at these before anything goes live.
 //   python3 -m http.server 8765 (in the repo), then   node tools/motion/film.js <folder for the pictures> [only these] [width]
 //   e.g. node tools/motion/film.js /tmp/film trip:/fiber-calculator/,rank:calculate 390
-// CALM=1 films with reduced motion.
+// CALM=1 films with reduced motion. Under 500 wide it films on a phone's own screen, where a page behaves differently from a narrow window.
 // trip:<path>, back:<path>, fwd:<path> (browser Back then Forward) and direct:<path> (opened from a shared link, then home) work for every tool on the home page, so a new page can be laid beside an established one.
 const { chromium } = require("playwright");
 const fs = require("fs");
@@ -75,7 +75,7 @@ const scene = (n) => { const m = n.match(/^(trip|back|direct|fwd):(\/.*)$/); if 
   fs.mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch(), names = ONLY || Object.keys(SCENES).concat("trip:" + RANK, "trip:/1-rep-max-calculator/", "back:" + RANK, "back:/1-rep-max-calculator/");
   const one = async (name) => {
-    const s = scene(name), ctx = await browser.newContext({ viewport: s.size ? { width: s.size[0], height: s.size[1] } : { width: WIDTH, height: WIDTH > 700 ? 900 : 844 }, reducedMotion: process.env.CALM ? "reduce" : "no-preference" }), p = await ctx.newPage(); p.on("pageerror", (e) => console.log(name, "ERROR", e.message));
+    const s = scene(name), ctx = await browser.newContext({ viewport: s.size ? { width: s.size[0], height: s.size[1] } : { width: WIDTH, height: WIDTH > 700 ? 900 : 844 }, isMobile: WIDTH < 500, hasTouch: WIDTH < 500, reducedMotion: process.env.CALM ? "reduce" : "no-preference" }), p = await ctx.newPage(); p.on("pageerror", (e) => console.log(name, "ERROR", e.message));
     await p.route(/supabase|ingest/, (r) => r.abort());
     await s.before(p);
     const cdp = await ctx.newCDPSession(p), shots = [];
