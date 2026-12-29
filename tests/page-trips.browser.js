@@ -60,7 +60,7 @@ const WATCH = () => addEventListener("pagereveal", (e) => {
 
 (async () => {
   const browser = await chromium.launch();
-  const list = await (async () => { const c = await browser.newContext(), p = await c.newPage(); await serve(c); await p.goto(BASE + "/"); await p.waitForTimeout(500); const l = await p.$$eval("main.home .tiles a.tile[href]", (a) => a.filter((x) => !x.hidden && x.origin === location.origin).map((x) => x.pathname)); await c.close(); return l; })();
+  const list = await (async () => { const c = await browser.newContext(), p = await c.newPage(); await serve(c); await p.goto(BASE + "/"); await p.waitForTimeout(500); const l = await p.$$eval("main.home > .panel a[href]", (a) => a.filter((x) => !x.hidden && x.origin === location.origin).map((x) => x.pathname)); await c.close(); return l; })();
   const only = process.argv[2], part = (process.argv[3] || "").split("/").map(Number);      // a path, or "" and 1/2 for half the tools
   const jobs = []; list.filter((x, i) => !part[1] || i % part[1] === part[0] - 1).forEach((path) => { for (const late of [0, 700]) if (!only || path.includes(only)) jobs.push([path, late]); });
   const run = async ([path, late]) => {
@@ -70,7 +70,7 @@ const WATCH = () => addEventListener("pagereveal", (e) => {
     if (late) await p.route(/\/assets\/(js\/(?!handoff|layout|sky|analytics|auth)[^?]*\.m?js|icons\/[^?]*\.svg)/, async (r) => { await new Promise((f) => setTimeout(f, late)); await r.fallback().catch(() => {}); });
     await p.addInitScript(WATCH);
     await p.goto(BASE + "/"); await p.waitForTimeout(2500);
-    const tile = p.locator(`main.home .tiles a.tile[href="${path}"]`); await tile.scrollIntoViewIfNeeded(); await p.waitForTimeout(200);
+    const tile = p.locator(`main.home > .panel a[href="${path}"]`); await tile.scrollIntoViewIfNeeded(); await p.waitForTimeout(200);
     const trip = async (what) => {
       await p.waitForFunction(() => window.__trip && window.__trip.done, null, { timeout: 15000 }).catch(() => {});
       const t = await p.evaluate(() => window.__trip || { kind: "none", off: [] });

@@ -34,7 +34,7 @@
     function state(ms, back) {
       var t = back ? 1 - clamp(ms / duration) : clamp(ms / duration);
       var e = function (a, b) { return smooth((t - a) / (b - a)); };
-      return { surface: e(0, .83), brand: e(.02, .90), flight: e(0, .89), figures: 1 - e(.02, .55), grid: 1 - e(.10, .46), fields: e(.38, .73),
+      return { surface: e(0, .83), brand: e(.02, .90), flight: e(0, .89), figures: 1 - e(.02, .55), box: 1 - e(.02, .44), grid: 1 - e(.10, .46), fields: e(.38, .73),
         nav: e(.70, .92), heading: e(.33, .77) * e(.64, .93), wave: e(.56, 1) };
     }
     function mix(a, b, p) { return a + (b - a) * p; }
@@ -79,7 +79,7 @@
   })();
   function endTrip() { clearStartMark(); root.classList.remove("bm-a", "bm-a-in", "bm-a-back", "bm-a-sri"); TRIP = null; }
 
-  function home() { return document.querySelector("main.home .tiles"); }
+  function home() { return document.querySelector("main.home > .panel"); }
   // "Where Do You Rank?" has a dark card where the others have an icon and a title: the whole card is its header piece.
   // On one of its results there is no header piece. The What If panel, which stands about where the home page's own panel
   // does, becomes the surface: the panel of tests at the top would have to cross the whole home page to get there.
@@ -100,9 +100,9 @@
     var r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
     return r.width > 0 && r.height > 0 && x >= 0 && y >= 0 && x <= window.innerWidth && y <= window.innerHeight;
   }
-  function tileFor(path) {                               // by address, not position: filtering moves tiles around
+  function tileFor(path) {                               // by address: a calculator's tile or a Coming soon row
     var t = null;
-    [].forEach.call(document.querySelectorAll("main.home .tiles a.tile[href]"), function (a) { if (!t && !a.hidden && norm(a.pathname) === path) t = a; });
+    [].forEach.call(document.querySelectorAll("main.home > .panel a[href]"), function (a) { if (!t && !a.hidden && norm(a.pathname) === path) t = a; });
     return t;
   }
   function unname() { var h = head(); if (h) h.style.viewTransitionName = ""; }
@@ -233,12 +233,6 @@
     nm(document.querySelector("main[data-sri-page] .wordmark"), "brand");
     return true;
   }
-  function activeFilter() { var t = document.querySelector('.tabs .tab[aria-selected="true"]'); return t ? t.getAttribute("data-f") : "all"; }
-  function applyFilter(f) {                              // the home page's own filter (same rule as its tabs), set back before anything is measured
-    if (!f || f === "all" || !document.querySelector('.tabs .tab[data-f="' + f + '"]')) return;
-    [].forEach.call(document.querySelectorAll(".tabs .tab"), function (o) { o.setAttribute("aria-selected", o.getAttribute("data-f") === f ? "true" : "false"); });
-    [].forEach.call(document.querySelectorAll("main.home .tiles .tile"), function (el) { el.hidden = (el.hasAttribute("data-accounts") && !window.BM_ACCOUNTS_ON) || (el.hasAttribute("data-guests") && !!window.BM_ACCOUNTS_ON) || el.getAttribute("data-c") !== f; });
-  }
 
   // ----- leaving -----
   var lastLink = null;
@@ -263,7 +257,7 @@
         r = el.getBoundingClientRect();
         rec = { dir: "in", path: to, t: Date.now(), floatY: homeFloatY(), r: [r.left, r.top, r.width, r.height], a: homeParts() ? 1 : 0 };
         store.set(KEY, JSON.stringify(rec));
-        store.set("bmHomeTrip", JSON.stringify({ path: to, filter: activeFilter(), y: window.scrollY || 0, t: Date.now() }));   // for the way back
+        store.set("bmHomeTrip", JSON.stringify({ path: to, y: window.scrollY || 0, t: Date.now() }));   // for the way back
       }
     } else if (h && (to === null || to === "/") && seen(h)) {
       r = h.getBoundingClientRect();
@@ -271,13 +265,13 @@
       var here = norm(location.pathname), okTrip = ht && ht.path === here && Date.now() - ht.t < 6 * 3600 * 1000;
       var a = calcParts(h, "bm-hicon");
       store.set(KEY, JSON.stringify({ dir: "back", path: here, t: Date.now(), r: [r.left, r.top, r.width, r.height], a: a ? 1 : 0,
-        filter: okTrip ? ht.filter : null, y: okTrip ? ht.y : null }));
+        y: okTrip ? ht.y : null }));
     } else if (!h && (h = sriHead()) && (to === null || to === "/") && seen(h)) {
       r = h.getBoundingClientRect();
       var hs = null; try { hs = JSON.parse(store.get("bmHomeTrip") || "null"); } catch (err) {}
       var sp = norm(location.pathname), okSri = hs && hs.path === sp && Date.now() - hs.t < 6 * 3600 * 1000;
       store.set(KEY, JSON.stringify({ dir: "back", path: sp, k: "sri", t: Date.now(), r: [r.left, r.top, r.width, r.height], a: sriParts(h) ? 1 : 0,
-        filter: okSri ? hs.filter : null, y: okSri ? hs.y : null }));
+        y: okSri ? hs.y : null }));
     }
   });
 
@@ -495,12 +489,12 @@
     }
     for (var i = 0; i < 12; i++) { ride("bm-g" + i, true, true); ride("bm-f" + i, false, true); }
     ride(pageName(st.path), false, false, true);         // the rest of the calculator sits under the panel, so it follows the bottom edge: the panel is taller at the home end, and the next section must never show through behind it
-    // the tagline and figures recede
+    // the tagline and the night box with the figure recede
     [["bm-tag", 0, 1], ["bm-figs", 69, .92]].forEach(function (d) {
       var R = rest(d[0]); if (!R) return;
       play(d[0], function (r) { var k = 1 - (1 - d[2]) * r.surface;
         var shift = d[0] === "bm-tag" ? r.mark.top + r.mark.height - homeMark.top - homeMark.height : -d[1] * r.surface;
-        return { transform: tr(R.left + R.width * (1 - k) / 2, R.top + shift + R.height * (1 - k) / 2) + " scale(" + k.toFixed(4) + ")", opacity: String(r.figures) }; });
+        return { transform: tr(R.left + R.width * (1 - k) / 2, R.top + shift + R.height * (1 - k) / 2) + " scale(" + k.toFixed(4) + ")", opacity: String(d[0] === "bm-tag" ? r.figures : r.box) }; });      // the night box is solid: it has cleared before the next page's header shows
     });
     // the calculator's menu
     var nv = rest("navtab");
@@ -550,7 +544,6 @@
             else if (!h && (h = sriHead()) && seen(h) && sriParts(h)) el = h;
           }
           else {
-            applyFilter(st.filter);
             if (st.y != null && navType() !== "traverse") window.scrollTo(0, st.y);   // via the logo or "All calculators": back where you were
             // Its icon comes back with the grid. The tile itself can be below the screen (a tool opened from a shared link): the
             // page being left is already cut into pieces, so the trip has to run either way or the two pages smear together.
