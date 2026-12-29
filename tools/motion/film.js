@@ -13,23 +13,35 @@ const openTool = async (p) => { await p.goto(BASE + RANK); await sleep(p, 2600);
 const goHome = (p) => p.locator(".site-header a.alltools:not([hidden])").evaluate((n) => n.click());      // (on the Supplement Research Index it only shows for a keyboard)
 const SX = "/supplement-research-index/", openIndex = async (p) => { await p.goto(BASE + SX); await sleep(p, 2600); }, openOne = async (p) => { await openIndex(p); await p.click('#sx-dir [data-do="open:creatine"]'); await sleep(p, 2200); };
 const openForm = async (p, id = "squat", cat = "strength") => { await openTool(p); if (cat !== "strength") { await p.click("#rk-tab-" + cat); await sleep(p, 500); } await p.click(`[data-test=${id}]`); await sleep(p, 700); };
-const fill = async (p) => { await p.click("#sex [data-value=m]"); await p.fill("#value", "315"); await p.fill("#reps", "1"); await sleep(p, 200); };
+// A lift's weight and reps are the ruler and the stepper (rank-lift.js): the exact weight is typed on its number.
+const lift = async (p, lb) => { const w = "#rk-lift [data-part=weight]"; if (await p.locator(".rk-exact").isHidden()) { if (/not set/.test(await p.getAttribute(w, "aria-valuetext"))) await p.press(w, "Enter"); await p.press(w, "Enter"); } await p.fill(".rk-exact", String(lb)); await p.press("#rk-lift [data-part=reps]", "Home"); };
+const slide = async (p, from, to, n, gap) => { const b = await p.locator("#rk-lift [data-part=weight]").boundingBox(), x = b.x + b.width / 2, y = b.y + b.height / 2; await p.mouse.move(x + from, y); await p.mouse.down(); for (let i = 1; i <= n; i++) { await p.mouse.move(x + from + (to - from) * i / n, y); await sleep(p, gap); } await p.mouse.up(); };
+const fill = async (p) => { await p.click("#sex [data-value=m]"); await lift(p, 315); await sleep(p, 200); };
 const openResult = async (p) => { await openForm(p); await fill(p); await p.click("#rk-submit"); await sleep(p, 2600); };
-const openTwo = async (p) => { await openResult(p); await p.click("[data-test=deadlift]"); await sleep(p, 600); await p.fill("#value", "405"); await p.fill("#reps", "1"); await p.click("#rk-submit"); await sleep(p, 2600); };
+const openTwo = async (p) => { await openResult(p); await p.click("[data-test=deadlift]"); await sleep(p, 600); await lift(p, 405); await p.click("#rk-submit"); await sleep(p, 2600); };
+const creep = async (p) => { await p.mouse.move(200, 500); for (let i = 0; i < 16; i++) { await p.mouse.wheel(0, 5); await sleep(p, 40); } };
 const openMax = async (p, lift = "bench") => { await p.goto(BASE + "/1-rep-max-calculator/"); await sleep(p, 1800); await p.click(`[data-name=lift] [data-value=${lift}]`); await p.fill("#weight", "225"); await p.click('[data-name=reps] [data-value="5"]'); await sleep(p, 300); };
 const SCENES = {
   "rank:open": { before: async () => {}, act: (p) => p.goto(BASE + RANK), ms: 2600 },      // the example draws itself
   "rank:sheet": { before: openTool, act: (p) => p.click("[data-test=squat]"), ms: 700 },
+  "rank:weight-drag": { before: openForm, act: (p) => slide(p, 40, -60, 30, 16), ms: 500 },      // the ruler and its number: slowly
+  "rank:weight-flick": { before: openForm, act: (p) => slide(p, 120, -120, 9, 6), ms: 700 },
+  "rank:weight-plus": { before: async (p) => { await openForm(p); await lift(p, 95); await p.focus("#rk-lift [data-part=weight]"); await sleep(p, 300); }, act: (p) => p.click("#rk-lift [data-part='w+']"), ms: 300 },      // 95 to 100
   "rank:close": { before: openForm, act: (p) => p.click("#rk-entry .rk-x"), ms: 600 },
   "rank:category": { before: openTool, act: (p) => p.click("#rk-tab-body"), ms: 500 },
   "rank:error": { before: openForm, act: (p) => p.click("#rk-submit"), ms: 500 },
   "rank:calculate": { before: async (p) => { await openForm(p); await fill(p); }, act: (p) => p.click("#rk-submit"), ms: 2500 },
   "rank:calculate-scrolled": { size: [390, 600], before: async (p) => { await openTool(p); await p.evaluate(() => scrollTo(0, 260)); await p.click("[data-test=pull_ups]"); await sleep(p, 700); await p.click("#sex [data-value=m]"); await p.fill("#value", "12"); await sleep(p, 200); }, act: (p) => p.click("#rk-submit"), ms: 1200 },
-  "rank:next-test": { before: async (p) => { await openResult(p); await p.click("[data-test=deadlift]"); await sleep(p, 700); await p.fill("#value", "405"); await p.fill("#reps", "1"); }, act: (p) => p.click("#rk-submit"), ms: 2500 },
+  "rank:next-test": { before: async (p) => { await openResult(p); await p.click("[data-test=deadlift]"); await sleep(p, 700); await lift(p, 405); }, act: (p) => p.click("#rk-submit"), ms: 2500 },
   "rank:result-to-result": { before: openTwo, act: (p) => p.click("[data-test=squat]"), ms: 800 },
   "rank:result-category": { before: openResult, act: (p) => p.click("#rk-tab-cardio"), ms: 500 },
   "rank:crowd-then-drag": { before: openResult, act: async (p) => { const b = await p.locator("#rk-range").boundingBox(), y = b.y + 24, x = (f) => b.x + 12 + (b.width - 24) * f; await p.click("#rk-who button:last-child"); await p.mouse.move(x(0.5), y); await p.mouse.down(); for (let i = 0; i <= 30; i++) await p.mouse.move(x(0.5 - 0.3 * i / 30), y); await p.mouse.up(); }, ms: 300 },
   "rank:crowd": { before: openResult, act: (p) => p.click("#rk-who button:last-child"), ms: 600 },
+  "rank:scroll": { before: openResult, act: creep, ms: 1500 },      // nothing changes size: the page only scrolls
+  "rank:home-scroll": { before: openTool, act: creep, ms: 1500 },
+  "rank:own-scroll": { before: async (p) => { await openResult(p); await p.click("#rk-back"); await sleep(p, 1200); }, act: creep, ms: 1200 },      // their own result on the tool's home
+  "rank:all-tests-scrolled": { before: async (p) => { await openResult(p); await creep(p); await sleep(p, 300); }, act: (p) => p.click("#rk-back"), ms: 1000 },
+  "rank:leave-scrolled": { before: async (p) => { await openHome(p, RANK); await p.click(`main.home .tiles a.tile[href="${RANK}"]`); await sleep(p, 2600); await creep(p); await sleep(p, 300); }, act: (p) => p.goBack(), ms: 1400 },
   "rank:slider": { before: openResult, act: async (p) => { const b = await p.locator("#rk-range").boundingBox(), y = b.y + 24; const x = (f) => b.x + 12 + (b.width - 24) * f; await p.mouse.move(x(0.82), y); await p.mouse.down(); for (let i = 0; i <= 70; i++) await p.mouse.move(x(0.95 - 0.8 * i / 70), y); await p.mouse.up(); }, ms: 300 },
   "rank:fat-ask": { before: async (p) => { await openForm(p, "ffmi", "body"); await p.click(".bf-guide summary"); await sleep(p, 300); await p.locator("#bf-sex").scrollIntoViewIfNeeded(); await sleep(p, 300); }, act: (p) => p.click("#bf-sex [data-value=m]"), ms: 900 },
   "rank:height": { before: async (p) => { await openForm(p, "height", "body"); await p.click("#sex [data-value=m]"); await p.click('.rk-hb[data-dir="1"]'); await sleep(p, 300); }, act: (p) => p.click("#rk-submit"), ms: 2300 },
@@ -58,7 +70,7 @@ const SCENES = {
   "sx:supplement": { before: openIndex, act: (p) => p.click('#sx-dir [data-do="open:magnesium"]'), ms: 2200 },
   "sx:supplement-scrolled": { size: [390, 600], before: async (p) => { await openIndex(p); await p.click("[data-do=expand]"); await sleep(p, 900); }, act: (p) => p.click('#sx-dir [data-do="open:beetroot"]'), ms: 2200 },
   "sx:back": { before: openOne, act: (p) => p.click("[data-do=index]"), ms: 1000 },
-  "sx:pin": { before: openIndex, act: (p) => p.click('[data-do="pin:caffeine"]', { position: { x: 8, y: 12 } }), ms: 600 },
+  "sx:pin": { before: openIndex, act: (p) => p.click('[data-do="pin:caffeine"] .sx-tag'), ms: 600 },
   "sx:more": { before: openIndex, act: (p) => p.click("[data-do=expand]"), ms: 900 },
   "sx:less": { before: async (p) => { await openIndex(p); await p.click("[data-do=expand]"); await sleep(p, 900); }, act: (p) => p.click("[data-do=collapse]"), ms: 900 },
   "sx:goals": { before: openIndex, act: (p) => p.click('[data-do="mode:goals"]'), ms: 700 },

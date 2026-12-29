@@ -157,7 +157,7 @@ return function (X) {
  function homeGraph(sel) {
   const point = key => {
    const on = sel === key, t = stats(key), name = dict[key].name, p = homePoint(key), w = name.length * 7.6 + 14
-   const left = -w - p.r - 10, above = p.x + left < 50, tx = above ? -w / 2 : left, ty = above ? -p.r - 20 : ({ caffeine: X.demo ? -10 : 1, creatine: 0, ashwagandha: -2, bcaas: X.demo ? -10 : 0 })[key]
+   const left = -w - p.r - 10, above = p.x + left < 50, tx = above ? (X.demo ? -w / 2 : 2 - w) : left, ty = above ? -p.r - 20 : ({ caffeine: X.demo ? -10 : 1, creatine: 0, ashwagandha: -2, bcaas: X.demo ? -10 : 0 })[key]
    const say = esc(`${name}${X.demo && X.demo[key] ? ', sample only' : ''}, ${least(t.trials, t.floor)} studies, ${t.backed} of ${t.total} supported outcomes`)
    return `<g class="sx-sample${on ? ' sx-chosen' : ''}" transform="translate(${num(p.x)},${num(p.y)})" tabindex="0" role="button" data-do="${on ? 'open' : 'pin'}:${key}" aria-label="${on ? 'Open' : 'Highlight'} ${say}">
 <circle r="18" fill="transparent"/>${on ? halo(p.r) : `<circle class="sx-other-dot" r="${num(p.r)}"/>`}

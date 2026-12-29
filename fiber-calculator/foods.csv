@@ -1,41 +1,41 @@
-food,serving_size,calories,fiber_g,fiber_g_per_100_cal
-Mission Carb-Smart Tortilla,1 soft taco tortilla,70,15,21.5
-Navy beans,1/2 cup cooked,127,9.5,7.5
-OLIPOP,1 can Vintage Cola (355 mL),50,9,18
-Green peas,1 cup cooked,134,9,6.5
-Raspberries,1 cup,64,8,12.5
-Light English muffin,1 multigrain muffin,100,8,8
-Split peas,1/2 cup cooked,114,8,7
-Lentils,1/2 cup cooked,115,8,7
-Blackberries,1 cup,62,7.5,12.5
-Black beans,1/2 cup cooked,114,7.5,6.5
-Pinto beans,1/2 cup cooked,122,7.5,6.5
-Artichoke,1/2 cup cooked,45,7,16
-Lima beans,1/2 cup cooked,108,6.5,6
-Whole-wheat pasta,1 cup cooked spaghetti,174,6.5,3.5
-Chickpeas,1/2 cup cooked,134,6,4.5
-Broccoli,1 cup cooked from frozen,52,5.5,10.5
-Pear,1 medium,101,5.5,5.5
-Kidney beans,1/2 cup cooked,112,5.5,5
-Turnip greens,1 cup cooked,29,5,17.5
-Avocado,1/2 cup,120,5,4
-Apple,1 medium with skin,95,4.5,4.5
-Refried beans,1/2 cup canned,107,4.5,4
-Collard greens,1/2 cup cooked,32,4,12
-Cauliflower rice,1 1/2 cups,50,4,8
-Chia seeds,1 tbsp,58,4,7
-Edamame,26 g dry-roasted,100,4,4
-Sweet potato,1 medium baked in skin,103,4,3.5
-Carrots,1 cup chopped raw,52,3.5,7
-Blueberries,1 cup,83,3.5,4
-Dried figs,1/4 cup,93,3.5,4
-Popcorn,3 cups air-popped,93,3.5,4
-Potato,1 medium baked with skin,163,3.5,2
-Almonds,28 g,164,3.5,2
-Strawberries,1 cup halved,49,3,6
-Orange,1 medium,69,3,4.5
-Oatmeal,28 g dry,100,3,3
-Banana,1 medium,105,3,3
-Sunflower seeds,28 g dry-roasted kernels,165,3,2
-Pistachios,28 g dry-roasted,161,3,1.5
-Kiwi,1 medium peeled,46,2.5,5
+food,serving_size,calories,fiber_g,fiber_g_per_100_cal,source,grams
+Mission Carb Balance,1 soft taco tortilla,70,15.0,21.5,label,
+Chia seeds,1 oz (about 2 tbsp),138,10.0,7.0,USDA 170554,28.35
+Artichoke hearts,1 cup cooked,89,9.5,11.0,USDA 168386,168
+Navy beans,1/2 cup cooked,127,9.5,7.5,USDA 173746,91
+OLIPOP Vintage Cola,1 refrigerated can,50,9.0,18.0,label,
+Split peas,1/2 cup cooked,116,8.0,7.0,USDA 172429,98
+Thomas' Light English muffin,1 multigrain muffin,100,8.0,8.0,label,
+Raspberries,1 cup,64,8.0,12.5,USDA 167755,123
+Lentils,1/2 cup cooked,115,8.0,7.0,USDA 172421,99
+Pinto beans,1/2 cup cooked,122,7.5,6.5,USDA 175200,85.5
+Blackberries,1 cup,62,7.5,12.5,USDA 173946,144
+Collard greens,1 cup cooked,63,7.5,12.0,USDA 170407,190
+Black beans,1/2 cup cooked,114,7.5,6.5,USDA 173735,86
+Lima beans,1/2 cup cooked,108,6.5,6.0,USDA 174253,94
+Chickpeas,1/2 cup cooked,134,6.0,4.5,USDA 173757,82
+Kidney beans,1/2 cup cooked,112,5.5,5.0,USDA 173740,88.5
+Broccoli,1 cup cooked from frozen,52,5.5,10.5,USDA 169969,184
+Pear,1 medium,101,5.5,5.5,USDA 169118,178
+Turnip greens,1 cup cooked,29,5.0,17.5,USDA 170466,144
+Avocado,1/2 cup,120,5.0,4.0,USDA 171705,75
+Whole-wheat pasta,1 cup cooked spaghetti,174,4.5,2.5,USDA 168910,117
+Refried beans,1/2 cup canned,107,4.5,4.0,USDA 172438,119
+Green peas,1/2 cup cooked,67,4.5,6.5,USDA 170420,80
+Apple,1 medium with skin,95,4.5,4.5,USDA 171688,182
+Oatmeal,1/2 cup dry oats,153,4.0,2.5,USDA 173904,40.5
+Edamame,1/2 cup shelled and cooked,94,4.0,4.5,USDA 168411,77.5
+Potato,1 medium baked with skin,161,4.0,2.5,USDA 170093,173
+Sweet potato,1 medium baked in skin,103,4.0,3.5,USDA 168483,114
+Dried figs,1/4 cup,93,3.5,4.0,USDA 174665,37.25
+Carrots,1 cup chopped raw,52,3.5,7.0,USDA 170393,128
+Blueberries,1 cup,84,3.5,4.0,USDA 171711,148
+Almonds,1 oz (23 almonds),164,3.5,2.0,USDA 170567,28.35
+Popcorn,3 cups air-popped,93,3.5,3.5,USDA 167959,24
+Sunflower seeds,1 oz dry-roasted (about 1/4 cup),165,3.0,2.0,USDA 170563,28.35
+Orange,1 medium,69,3.0,4.5,USDA 169917,140
+Banana,1 medium,105,3.0,3.0,USDA 173944,118
+Strawberries,1 cup halved,49,3.0,6.5,USDA 167762,152
+Pistachios,1 oz dry-roasted (49 nuts),162,3.0,2.0,USDA 170185,28.35
+Kiwi,1 medium peeled,42,2.0,5.0,USDA 168153,69
+Cauliflower rice,1 cup,25,2.0,8.0,label,
