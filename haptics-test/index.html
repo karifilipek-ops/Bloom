@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>iPhone tick test</title>
+<!-- A throwaway page to find out which of these an iPhone lets you feel. On the branch's preview only: never merge it. -->
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px 16px 60px;background:#e8eaf8;color:#1f1b33;font:17px/1.45 -apple-system,system-ui,sans-serif;max-width:520px;margin-inline:auto}
+h1{font-size:26px;margin:0 0 6px}p{margin:0 0 10px}
+section{background:#fff;border-radius:16px;padding:16px;margin-top:14px}
+h2{font-size:18px;margin:0 0 4px}
+.try{display:flex;justify-content:center;align-items:center;min-height:76px;margin:10px 0}
+.plus{position:relative;width:76px;height:60px;border:0;border-radius:12px;background:#b9adf5;color:#1f1b33;font-size:30px;overflow:hidden}
+.pad{position:relative;width:100%;height:76px;border-radius:12px;background:#1f1b33 repeating-linear-gradient(90deg,#6fd9ee 0 2px,transparent 2px 24px);background-position-x:var(--x,0);overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ask{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ask button{min-height:48px;border:2px solid #b9adf5;border-radius:12px;background:#fff;color:#1f1b33;font:inherit}
+.ask button[aria-pressed=true]{background:#6a55c9;border-color:#6a55c9;color:#fff}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 ui-monospace,Menlo,monospace;margin:0}
+</style>
+</head>
+<body>
+<h1>iPhone tick test</h1>
+<p>Six things to try. After each one, say whether you felt a tick. Then screenshot the box at the bottom.</p>
+<p>First check Settings, Sounds &amp; Haptics, System Haptics is on.</p>
+<main></main>
+<section><h2>Screenshot this</h2><pre id="out"></pre></section>
+<script>history.replaceState(null, "", "?haptics=drag");      // so the real code turns its trial on</script>
+<script src="/assets/js/haptics.js"></script>
+<script>
+"use strict";
+var SLIDE = "Press and hold for a second, then slide slowly left and right.";
+var TESTS = [
+  { name: "Tap a switch", how: "Tap it a few times.", make: function (box, t) { var n = sw(""); box.appendChild(n); n.addEventListener("change", function () { t.asked++; draw(); }); } },
+  { name: "Tap a plus button", how: "Tap it a few times. This is the + on the site.", make: function (box, t) {
+      var b = document.createElement("button"); b.className = "plus"; b.type = "button"; b.textContent = "+"; box.appendChild(b);
+      b.addEventListener("click", function () { t.asked++; draw(); }); Haptics.button(b, function () { return false; }); } },
+  { name: "Slide across a big switch", how: "Press and hold for a second, then slide slowly from one end to the other and back.", make: function (box, t) {
+      var n = sw("width:260px;height:64px;touch-action:none"); box.appendChild(n); watch(n, t); } },
+  { name: "Ruler, method A", how: SLIDE + " This is the one on the site.", make: function (box, t) { var p = pad(box); Haptics.strip(p); slide(p, t, function () { Haptics.tick(true); }); } },
+  { name: "Ruler, method B", how: SLIDE, make: function (box, t) {
+      var p = pad(box), n = sw("position:absolute;top:0;height:100%;width:400%;left:0;opacity:.01;touch-action:pan-y"), right = false; p.appendChild(n);
+      // the finger is left of the middle to begin with; moving the switch under it carries it across
+      slide(p, t, function () { right = !right; n.style.left = right ? "-300%" : "0"; }, function () { right = false; n.checked = false; n.style.left = "0"; }); } },
+  { name: "Ruler, method C", how: SLIDE, make: function (box, t) {
+      var p = pad(box), n = sw("position:absolute;top:0;height:100%;width:400%;left:-230%;direction:rtl;touch-action:none"), rtl = true; p.style.touchAction = "none"; p.appendChild(n);
+      slide(p, t, function () { rtl = !rtl; n.style.direction = rtl ? "rtl" : "ltr"; }, function () { rtl = true; n.checked = false; n.style.direction = "rtl"; }); } }
+];
+function sw(css) { var n = document.createElement("input"); n.type = "checkbox"; n.setAttribute("switch", ""); n.setAttribute("aria-label", "Test switch"); n.style.cssText = "margin:0;" + css; return n; }
+function pad(box) { var p = document.createElement("div"); p.className = "pad"; box.appendChild(p); return p; }
+function watch(el, t) {
+  el.addEventListener("touchstart", function () { t.touches++; draw(); }, { passive: true });
+  el.addEventListener("touchmove", function () { t.moves++; draw(); }, { passive: true });
+  el.addEventListener("pointercancel", function () { t.cut++; draw(); });
+}
+// One mark every 24px, as on the ruler. rest() runs once the finger has gone.
+function slide(p, t, mark, rest) {
+  var from = null, last = 0, at = 0; watch(p, t);
+  p.addEventListener("pointerdown", function (e) { from = e.clientX - at; last = Math.round(at / 24); });
+  p.addEventListener("pointermove", function (e) {
+    if (from === null) return;
+    at = e.clientX - from; p.style.setProperty("--x", at + "px");
+    var now = Math.round(at / 24); if (now !== last) { last = now; t.asked++; mark(); draw(); }
+  });
+  ["touchend", "touchcancel"].forEach(function (k) { p.addEventListener(k, function () { from = null; if (rest) setTimeout(rest, 0); }, { passive: true }); });
+}
+var main = document.querySelector("main"), out = document.getElementById("out");
+TESTS.forEach(function (t, i) {
+  t.asked = t.touches = t.moves = t.cut = 0; t.felt = "?";
+  var s = document.createElement("section");
+  s.innerHTML = '<h2></h2><p></p><div class="try"></div><div class="ask"><button type="button" aria-pressed="false">Felt it</button><button type="button" aria-pressed="false">Nothing</button></div>';
+  s.children[0].textContent = (i + 1) + ". " + t.name; s.children[1].textContent = t.how;
+  var b = s.querySelectorAll(".ask button");
+  b.forEach(function (el, k) { el.addEventListener("click", function () { t.felt = k ? "NO" : "YES"; b.forEach(function (o) { o.setAttribute("aria-pressed", o === el); }); draw(); }); });
+  main.appendChild(s); t.make(s.querySelector(".try"), t);
+});
+function draw() {
+  var ua = navigator.userAgent, os = (ua.match(/OS (\d+[_\d]*) like/) || [])[1], v = (ua.match(/Version\/([\d.]+)/) || [])[1];
+  out.textContent = "iOS " + (os || "?").replace(/_/g, ".") + ", Safari " + (v || "not Safari") + "\nswitch: " + ("switch" in HTMLInputElement.prototype ? "yes" : "NO") + ", vibrate: " + (navigator.vibrate ? "yes" : "no") + "\n\n" +
+    TESTS.map(function (t, i) { return (i + 1) + ". felt " + t.felt + "  (marks " + t.asked + ", touches " + t.touches + ", moves " + t.moves + ", cut off " + t.cut + ")"; }).join("\n");
+}
+draw();
+</script>
+</body>
+</html>
