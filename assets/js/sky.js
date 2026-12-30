@@ -433,6 +433,7 @@
         el.style.isolation = "isolate";
         el.appendChild(c);
         c.__cx = c.getContext("2d", { alpha: false });
+        c.style.visibility = "hidden";                 // solid black until its first paint: the box's own night colour shows meanwhile
       }
       if (!el.__skyPane || el.__skyPane.c !== c) el.__skyPane = { el: el, c: c, w: 0, h: 0, x: -1, y: -1, rel: null };
       return el.__skyPane;
@@ -465,6 +466,7 @@
       T = { cx: p.c.__cx, ox: Math.round(r.left * dpr), oy: Math.round(r.top * dpr), w: w, h: h,
         holes: p.rel.map(function (q) { return [Math.floor((r.left + q[0]) / P) - 1, Math.floor((r.top + q[1]) / P) - 1, Math.ceil((r.left + q[2]) / P), Math.ceil((r.top + q[3]) / P)]; }) };
       try { draw(t); } finally { T = null; }
+      if (p.c.style.visibility) p.c.style.visibility = "";
     }
     if (fresh) lastHoles = now;
   }
