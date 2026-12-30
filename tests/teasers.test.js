@@ -24,7 +24,10 @@ check("the real tracker tile is still there and still for accounts only", /<a cl
 const weightTile = home.match(/<a [^>]*data-preview-tile="trending-weight-tracker"[^>]*>/)[0];
 const habitTile = home.match(/<a [^>]*data-preview-tile="habit-tracker"[^>]*>/)[0];
 check("weight teaser: guests only (testers keep the real tool)", /data-guests/.test(weightTile));
-check("habit teaser: shown to everyone (no real Habits entry on this branch)", !/data-guests/.test(habitTile));
+check("habit teaser: not marked data-guests in the page (members.js marks it for whoever gets the Habits tab)", !/data-guests/.test(habitTile));
+const membersJs = read("assets/js/members.js");
+check("members.js hides the habit teaser by the Habits tab's rule (drawTabs) and gives it back when the member chrome goes (unshell)",
+  /function drawTabs\(tab, habits\) \{\n\s*habitsTeaser\(habits\);/.test(membersJs) && /function unshell\(\) \{[^}]*habitsTeaser\(false\);/.test(membersJs));
 
 check("layout.js hides data-guests tiles while accounts are on", /querySelectorAll\("\[data-guests\]"\)[^\n]*el\.hidden = true/.test(read("assets/js/layout.js")));
 
@@ -34,7 +37,7 @@ for (const t of ["trending-weight-tracker", "habit-tracker"]) {
   const page = read("coming-soon/" + t + "/index.html");
   check(t + ": takes the shared home trip (data-sri-page, .sri-surface, handoff.js) and one sky", /data-sri-page/.test(page) && /class="sri-surface"/.test(page) && /\/assets\/js\/handoff\.js/.test(page) && (page.match(/sri-sky\.js/g) || []).length === 1);
   const scripts = [...page.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]).sort().join(" ");
-  check(t + ": only the trip, fallback and sky scripts (no account, calculator or data logic)", scripts === "/assets/js/handoff.js /coming-soon/teaser-trip.js /supplement-research-index/sri-sky.js");
+  check(t + ": only the trip, fallback, sky and error-monitor scripts (no account, calculator or data logic)", scripts === "/assets/js/handoff.js /assets/js/monitor.js /coming-soon/teaser-trip.js /supplement-research-index/sri-sky.js");
 }
 const weight = read("coming-soon/trending-weight-tracker/index.html");
 check("weight teaser keeps all six WHAT IT DOES rows", (weight.match(/<li>/g) || []).length === 6);

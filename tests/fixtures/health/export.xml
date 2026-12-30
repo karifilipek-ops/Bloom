@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic Apple Health export for tests/weight-import.test.js: no real person's data. -->
+<!DOCTYPE HealthData [
+<!ELEMENT HealthData (ExportDate,Me,(Record|Workout)*)>
+]>
+<HealthData locale="en_US">
+ <ExportDate value="2026-12-01 09:00:00 -0800"/>
+ <Me HKCharacteristicTypeIdentifierDateOfBirth="" HKCharacteristicTypeIdentifierBiologicalSex="HKBiologicalSexNotSet"/>
+ <Record type="HKQuantityTypeIdentifierBodyMass" sourceName="Scale" sourceVersion="2" device="&lt;&lt;HKDevice: 0x280a1>, name:Scale, manufacturer:Example>" unit="lb" creationDate="1999-12-31 08:00:00 -0800" startDate="1999-12-31 07:10:00 -0800" endDate="1999-12-31 07:10:00 -0800" value="190.2"/>
+ <Record type="HKQuantityTypeIdentifierBodyMass" sourceName="Scale" sourceVersion="2" device="<<HKDevice: 0x280a1>, name:Scale, manufacturer:Example, model:S1>" unit="lb" creationDate="2026-03-01 08:00:00 -0800" startDate="2026-03-01 07:10:00 -0800" endDate="2026-03-01 07:10:00 -0800" value="182.4"/>
+ <Record type="HKQuantityTypeIdentifierBodyMass" sourceName="Scale" sourceVersion="2" device="<<HKDevice: 0x280a1>, name:Scale>" unit="lb" creationDate="2026-03-01 21:00:00 -0800" startDate="2026-03-01 20:30:00 -0800" endDate="2026-03-01 20:30:00 -0800" value="184.0"/>
+ <Record type="HKQuantityTypeIdentifierStepCount" sourceName="Phone" unit="count" creationDate="2026-03-02 08:00:00 -0800" startDate="2026-03-02 07:00:00 -0800" endDate="2026-03-02 07:30:00 -0800" value="812"/>
+ <Record type="HKQuantityTypeIdentifierBodyMass" sourceName="Health" sourceVersion="17.0" unit="lb" creationDate="2026-03-02 08:00:00 -0800" startDate="2026-03-02 07:05:00 -0800" endDate="2026-03-02 07:05:00 -0800" value="181.6">
+  <MetadataEntry key="HKWasUserEntered" value="1"/>
+ </Record>
+ <Record type="HKQuantityTypeIdentifierBodyMass" sourceName="Other scale" sourceVersion="1" device="<<HKDevice: 0x2b0c3>, name:Other>" unit="kg" creationDate="2026-03-03 08:00:00 +0100" startDate="2026-03-03 07:00:00 +0100" endDate="2026-03-03 07:00:00 +0100" value="82.3"/>
+ <Record type="HKQuantityTypeIdentifierBodyMass" sourceName="Scale" unit="lb" creationDate="2026-03-04 08:00:00 -0800" startDate="2026-03-04 07:00:00 -0800" endDate="2026-03-04 07:00:00 -0800" value="5"/>
+ <Record type="HKQuantityTypeIdentifierBodyMass" sourceName="Scale" unit="lb" creationDate="2026-03-05 08:00:00 -0800" startDate="2026-03-05 07:00:00 -0800" endDate="2026-03-05 07:00:00 -0800" value="180.9"/>
+ <Record type="HKQuantityTypeIdentifierBodyFatPercentage" sourceName="Scale" unit="%" creationDate="2026-03-05 08:00:00 -0800" startDate="2026-03-05 07:00:00 -0800" endDate="2026-03-05 07:00:00 -0800" value="0.21"/>
+</HealthData>

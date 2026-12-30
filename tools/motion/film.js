@@ -1,11 +1,11 @@
 // Films real movement on the site, frame by frame, into one picture per movement: look at these before anything goes live.
 //   python3 -m http.server 8765 (in the repo), then   node tools/motion/film.js <folder for the pictures> [only these] [width]
 //   e.g. node tools/motion/film.js /tmp/film trip:/fiber-calculator/,rank:calculate 390
-// CALM=1 films with reduced motion. Under 500 wide it films on a phone's own screen, where a page behaves differently from a narrow window.
+// CALM=1 films with reduced motion. PUBLIC=1 serves the local copy under the live address, where accounts are on (the Trending Weight Tracker). Under 500 wide it films on a phone's own screen, where a page behaves differently from a narrow window.
 // trip:<path>, back:<path>, fwd:<path> (browser Back then Forward) and direct:<path> (opened from a shared link, then home) work for every tool on the home page, so a new page can be laid beside an established one.
 const { chromium } = require("playwright");
 const fs = require("fs");
-const BASE = process.env.BASE || "http://localhost:8765", OUT = process.argv[2], ONLY = process.argv[3] ? process.argv[3].split(",") : null, WIDTH = +process.argv[4] || 390;
+const LOCAL = process.env.BASE || "http://localhost:8765", LIVE = "https://www.bodymath.io", BASE = process.env.PUBLIC ? LIVE : LOCAL, OUT = process.argv[2], ONLY = process.argv[3] ? process.argv[3].split(",") : null, WIDTH = +process.argv[4] || 390;
 const RANK = "/where-do-you-rank/";
 const sleep = (p, ms) => p.waitForTimeout(ms);
 const openHome = async (p, path) => { await p.goto(BASE + "/"); await sleep(p, 2500); await p.locator(`main.home > .panel a[href="${path}"]`).scrollIntoViewIfNeeded(); await sleep(p, 300); };
@@ -87,12 +87,13 @@ const scene = (n) => { const m = n.match(/^(trip|back|direct|fwd):(\/.*)$/); if 
   const browser = await chromium.launch(), names = ONLY || Object.keys(SCENES).concat("trip:" + RANK, "trip:/1-rep-max-calculator/", "back:" + RANK, "back:/1-rep-max-calculator/");
   const one = async (name) => {
     const s = scene(name), ctx = await browser.newContext({ viewport: s.size ? { width: s.size[0], height: s.size[1] } : { width: WIDTH, height: WIDTH > 700 ? 900 : 844 }, isMobile: WIDTH < 500, hasTouch: WIDTH < 500, reducedMotion: process.env.CALM ? "reduce" : "no-preference" }), p = await ctx.newPage(); p.on("pageerror", (e) => console.log(name, "ERROR", e.message));
+    if (process.env.PUBLIC) await ctx.route(LIVE + "/**", async (r) => { const u = new URL(r.request().url()); await r.fulfill({ response: await r.fetch({ url: LOCAL + u.pathname + u.search }) }).catch(() => {}); });
     await p.route(/supabase|ingest/, (r) => r.abort());
     await s.before(p);
     const cdp = await ctx.newCDPSession(p), shots = [];
     cdp.on("Page.screencastFrame", (f) => { shots.push({ t: f.metadata.timestamp, d: f.data }); cdp.send("Page.screencastFrameAck", { sessionId: f.sessionId }).catch(() => {}); });
     await cdp.send("Page.startScreencast", { format: "jpeg", quality: 80, everyNthFrame: 1 }); await sleep(p, 120); const from = shots.length ? shots.at(-1).t : 0;
-    await s.act(p); await sleep(p, s.ms); await cdp.send("Page.stopScreencast").catch(() => {});
+    await s.act(p); await sleep(p, s.ms + (process.env.PUBLIC ? 1500 : 0)); await cdp.send("Page.stopScreencast").catch(() => {});
     let run = shots.filter((x) => x.t >= from); const gap = Math.max(1, Math.ceil(run.length / 36)); const kept = run.filter((x, i) => i % gap === 0 || i === run.length - 1), w = WIDTH > 700 ? 400 : 190;
     const sheet = await browser.newPage({ viewport: { width: 12 * (w + 6) + 6, height: 600 } });
     await sheet.setContent(`<body style="margin:6px;background:#fff;font:11px sans-serif;display:grid;grid-template-columns:repeat(${WIDTH > 700 ? 6 : 12},${w}px);gap:6px">` + kept.map((x) => `<div>${Math.round((x.t - run[0].t) * 1000)} ms<br><img width=${w} src="data:image/jpeg;base64,${x.d}"></div>`).join(""));

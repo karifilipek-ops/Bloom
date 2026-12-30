@@ -1,0 +1,40 @@
+target|f|t
+rls on profiles|f|t
+rls on saved_results|f|t
+rls on weight_log|f|t
+anon has no access to profiles|f|t
+anon has no access to saved_results|f|t
+anon has no access to weight_log|f|t
+own-rows policies on profiles|f|t
+own-rows policies on saved_results|f|t
+own-rows policies on weight_log|f|t
+delete_my_account is security definer with search_path pinned|f|t
+delete_my_account callable by authenticated, not by anon|f|t
+trigger bm_20_saved_results_cap enabled on saved_results|f|t
+saved_results_guard has search_path pinned|f|t
+constraint profiles_display_name_chars validated|f|t
+every function in public and bm_private pins search_path|f|t
+authenticated can call only the client_functions list|f|t
+rls: every public table has row level security|f|t
+rls: no public policy applies to anon|f|t
+grants: anon has no table, column or sequence privileges in public|f|t
+grants: anon EXECUTE set equals the anon_functions list|f|t
+grants: every client_functions entry exists and authenticated may call it|f|t
+views: no public view or materialized view readable by anon or authenticated unless security_invoker|f|t
+ops entry point: public.habit_ops_status|f|t
+ops entry point: public.ops_health|f|t
+ops entry point: public.ops_heartbeat|f|t
+ops entry point: public.ops_report|f|t
+ops entry point: public.ops_unauth_hit|f|t
+ops entry point: public.photo_orphans|f|t
+members: is_member_id() has the production body|f|t
+members: is_member() is is_member_id(auth.uid())|f|t
+habits: habit_config has one row|f|t
+staging-only: member_invites table absent|f|t
+staging-only: functions referencing member_invites absent|f|t
+staging-only: helpers member_me, member_access_status, member_invite, member_revoke absent|f|t
+staging-only: restrictive "members only" policies absent|f|t
+habits: every Habits policy is user_id = (select auth.uid()) and (select habit_access_ok())|f|t
+policies: none names habit_testers, member_invites or a tester helper|f|t
+grants: ops and bm_private closed to anon and authenticated|f|t
+consent: every health table carries bm_10_health_consent|f|t

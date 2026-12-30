@@ -22,6 +22,7 @@
   <link rel="preload" href="/assets/fonts/vt323-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/fonts.css">
+  <script src="/assets/js/monitor.js"></script>
   <script>/* Hold the page until fonts and icons are ready, then fade it in once (max 1.5s). Coming from another
      page of the site (fonts already loaded) it shows straight away and its pieces rise in one by one (day.css, "nav-in"). */
   (function(h){var s;try{s=sessionStorage.getItem("bmNav");sessionStorage.removeItem("bmNav")}catch(e){}window.bloomShow=function(){if(!h.classList.contains("loading"))return;h.classList.remove("loading");document.dispatchEvent(new Event("bloom:shown"))};if(s){h.classList.add("nav-in");if(s==="home")h.classList.add("from-home");return}h.classList.add("loading");setTimeout(function(){window.bloomShow()},1500)})(document.documentElement);</script>
@@ -103,7 +104,7 @@
         </div>
         <div class="field full">
           <span class="label">Your goal</span>
-          <div class="seg" data-name="goal">
+          <div class="seg seg-stack3" data-name="goal">
             <button data-value="cut" aria-pressed="true">Lose fat</button>
             <button data-value="maintain">Maintain</button>
             <button data-value="build">Build muscle</button>
@@ -139,7 +140,7 @@
         <p class="note" id="r-basis"></p>
         <a class="next-card" href="/fiber-calculator/">
           <div class="next-k">Next up:</div>
-          <span class="btn next-btn">Get my fiber target &#9656;</span>
+          <span class="btn next-btn">Get my fiber target &gt;</span>
         </a>
       </div>
     </form>
@@ -246,7 +247,7 @@
     </section>
   </main>
 
-  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/layout.js" data-members></script>
   <script src="/assets/js/sky.js"></script>
   <div id="sky-ready" hidden></div>
   <script src="/assets/js/calc.js"></script>

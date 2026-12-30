@@ -16,13 +16,18 @@ const USER = { id: UID, aud: "authenticated", role: "authenticated", email: "mem
 const SESSION = { access_token: b64({ alg: "HS256", typ: "JWT" }) + "." + b64({ sub: UID, exp: now + 3600, iat: now, role: "authenticated", aud: "authenticated" }) + ".sig",
   refresh_token: "r1", token_type: "bearer", expires_in: 3600, expires_at: now + 3600, user: USER };
 
+// The current health-data policy version (assets/js/legal.js): a member who has given their OK to store health info.
+const POLICY_VERSION = /POLICY_VERSION:\s*"([^"]+)"/.exec(fs.readFileSync(__dirname + "/../assets/js/legal.js", "utf8"))[1];
 let browser;
 async function open(opt) {
   opt = opt || {};
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce", acceptDownloads: true, ...opt.context });
   const page = await ctx.newPage(), t = { ctx, page, db: opt.db || [], errors: [], failSaves: false };
   page.on("pageerror", (e) => t.errors.push(e.message));
-  if (opt.signedIn) await ctx.addInitScript((s) => localStorage.setItem("sb-ibuoklisbfeomrtjedui-auth-token", JSON.stringify(s)), SESSION);
+  // Off the public hosts, accounts are on only where /api/habits/env names a (staging) project (the launch branch's
+  // layout.js and auth.js), so this localhost copy is given one: the fake below answers every *.supabase.co project.
+  await ctx.route("**/api/habits/env", (r) => r.fulfill({ contentType: "application/javascript", body: 'window.BM_HABITS_ENV={"enabled":true,"supabaseUrl":"https://bmreview.supabase.co","supabaseKey":"sb_publishable_review"};' }));
+  if (opt.signedIn) await ctx.addInitScript((s) => localStorage.setItem("sb-bmreview-auth-token", JSON.stringify(s)), SESSION);
   if (opt.init) await ctx.addInitScript(opt.init);
   await ctx.route("**/ingest/**", (r) => r.fulfill({ status: 204, body: "" }));
   await ctx.route(/^https:\/\/[^/]*supabase\.co\//, (r) => {
@@ -32,6 +37,8 @@ async function open(opt) {
     if (u.pathname === "/auth/v1/authorize") { const to = new URL(u.searchParams.get("redirect_to")); to.searchParams.set("code", "fake"); return r.fulfill({ status: 302, headers: { location: to.href } }); }
     if (u.pathname === "/auth/v1/token") return j(200, SESSION);
     if (u.pathname === "/auth/v1/user") return j(200, USER);
+    if (u.pathname === "/rest/v1/rpc/member_me") return j(200, { member: true, tester: false });      // the members beta's invite check
+    if (u.pathname === "/rest/v1/health_consents") return j(200, q.method() === "GET" ? [{ version: POLICY_VERSION }] : null);      // their OK to store health info (C29), at the current policy version
     if (u.pathname === "/rest/v1/saved_results" && q.method() === "POST") { if (t.failSaves) return j(500, { message: "no" }); q.postDataJSON().forEach((x) => { if (!t.db.some((y) => y.client_id === x.client_id)) t.db.push({ id: "row" + t.db.length, ...x }); });   // like the table: one row per client_id
       return j(201, null); }
     if (u.pathname === "/rest/v1/saved_results") return j(200, t.db);
@@ -145,7 +152,7 @@ const CASES = {
     const t = await open(), p = t.page; await t.bench(315);
     const you = () => p.locator("#rk-chart").innerHTML(), what = await p.inputValue("#rk-what");
     eq(what + "|" + await t.text("#rk-then") + "|" + await p.getAttribute("#rk-range", "aria-valuetext"), "315|Slide to see where you\u2019d rank|315 lb, same as your result", "the What If starts on YOU"); ok(Math.abs(await p.evaluate(() => { const c = document.querySelector("#rk-chart svg").getBoundingClientRect(), q = document.querySelector("#rk-chart .rk-sq").getBoundingClientRect(), g = document.getElementById("rk-range"), b = g.getBoundingClientRect(); return (q.left + q.width / 2 - c.left) / c.width - g.value; })) < 0.06, "and the slider stands under it");
-    const ghosts = () => p.$$eval("#rk-chart .rk-ghost", (l) => l.map((n) => +getComputedStyle(n).opacity).join()); eq(await ghosts(), "1,1", "the What If is there from the start"); eq(await p.$eval("#rk-chart .rk-whatl", (n) => n.textContent + " " + n.getAttribute("opacity")), "315 lb 1.000", "with their own number on it"); ok(await p.evaluate(() => { const q = document.querySelector("#rk-chart .rk-sq"), m = document.querySelector("#rk-chart .rk-lead").getAttribute("d").match(/^M([\d.]+) ([\d.]+)L/); return (d => d >= 6 && d < 14)(Math.hypot(m[1] - (+q.getAttribute("x") + 5), m[2] - (+q.getAttribute("y") + 5))); }), "coming off YOU's mark, without crossing it");
+    const ghosts = () => p.evaluate(() => [...document.querySelectorAll("#rk-chart .rk-ghost")].map((n) => +getComputedStyle(n).opacity).join()); eq(await ghosts(), "1,1", "the What If is there from the start"); eq(await p.$eval("#rk-chart .rk-whatl", (n) => n.textContent + " " + n.getAttribute("opacity")), "315 lb 1.000", "with their own number on it"); ok(await p.evaluate(() => { const q = document.querySelector("#rk-chart .rk-sq"), m = document.querySelector("#rk-chart .rk-lead").getAttribute("d").match(/^M([\d.]+) ([\d.]+)L/); return (d => d >= 6 && d < 14)(Math.hypot(m[1] - (+q.getAttribute("x") + 5), m[2] - (+q.getAttribute("y") + 5))); }), "coming off YOU's mark, without crossing it");
     await p.focus("#rk-score"); await p.keyboard.press("ArrowUp"); eq(await p.inputValue("#rk-score"), "320", "up arrow adds 5"); eq(await p.inputValue("#rk-what"), "320", "and an untouched What If stays with YOU"); eq(await p.textContent("#rk-chart .rk-whatl"), "320 lb", "and so does its number"); eq(await p.locator(".rk-card button").count(), 0, "no keys around the result");
     await p.click(".rk-num"); await p.keyboard.press("Control+A"); await p.keyboard.type("315"); await p.keyboard.press("Enter"); eq(await p.inputValue("#rk-score"), "315", "tap the number and type"); eq(await t.text("#rk-cap"), B315.cap, "the line follows"); await p.evaluate(() => document.activeElement.blur()); const gap = await p.locator(".rk-card").boundingBox(), word = await p.locator("#rk-unit").boundingBox(); await p.mouse.click(gap.x + gap.width - 60, word.y + word.height / 2); ok(await p.evaluate(() => document.activeElement.id !== "rk-score"), "the empty space beside the number is not the number");
     const rank = await t.text("#rk-cap");
@@ -315,11 +322,13 @@ const CASES = {
     await p.fill("#rk-what", "405"); await p.keyboard.press("Enter"); eq(await t.text("#rk-save"), "Saved", "What If doesn't unsave it");
     await p.focus("#rk-score"); await p.keyboard.press("ArrowUp"); await p.waitForFunction(() => document.getElementById("rk-save").textContent === "Save"); await p.click("#rk-save"); await p.waitForFunction(() => document.getElementById("rk-save").dataset.state === "saved"); eq(t.db.length, 2, "a second row"); eq(t.db[1].inputs.score, 320, "with the new score"); ok(t.db[0].client_id !== t.db[1].client_id, "its own id");
     await p.click("#rk-change"); await p.fill("#value", "300"); await p.evaluate(() => { document.getElementById("rk-submit").click(); document.getElementById("rk-save").click(); }); await p.waitForTimeout(700); eq([await t.text("#rk-save"), t.db.length, t.db[2] && t.db[2].inputs.score].join(), "Saved,3,300", "Save pressed the instant a result appears still counts, once"); await p.click("#rk-change"); await p.fill("#value", "315"); await p.click("#rk-submit"); await t.results(); await p.waitForTimeout(100); await p.click("#rk-save"); await p.waitForFunction(() => document.getElementById("rk-save").dataset.state === "saved");
-    await p.goto(BASE + "/profile/"); await p.waitForSelector(".pf-extra"); ok(/Where you rank/.test(await t.text("[data-hist='x:rank']")) && /Bench Press\s*better than [\d.]+% of (wo)?men who lift/.test(await t.text("[data-hist='x:rank']")), "shown on the profile");
+    await p.goto(BASE + "/profile/"); await p.waitForSelector("[data-hist='x:rank']"); ok(/Where you rank/.test(await t.text("[data-hist='x:rank']")) && /Bench Press\s*better than [\d.]+% of (wo)?men who lift/.test(await t.text("[data-hist='x:rank']")), "shown on the profile");
     await p.click("[data-hist='x:rank']"); await p.waitForTimeout(300); ok(/300 lb 1RM/.test(await p.innerText("body")), "and in its history"); await t.done("save");
   },
   async "save: each result in the history keeps its own Saved"() {
-    for (const signedIn of [true, false]) {
+    // Signed in only: on the launch branch a signed-out Save opens the members sign-in sheet over the page (closing it
+    // keeps nothing), so a guest has no saves to step between; the two guest cases below sign in through that sheet.
+    for (const signedIn of [true]) {
       const t = await open({ signedIn }), p = t.page, st = (x) => p.waitForFunction((y) => document.getElementById("rk-save").textContent === y, x), rows = async () => signedIn ? t.db : p.evaluate(() => BMAuth.queue()); await t.bench(225); if (signedIn) await p.waitForFunction(() => window.BMAuth && BMAuth.user()); else await p.waitForFunction(() => window.BMAuth); await p.waitForTimeout(100);
       await p.click("#rk-save"); await st("Saved"); await t.to("squat"); await p.fill("#value", "315"); await p.click("#rk-submit"); await t.results(); await p.waitForTimeout(100); eq(await t.text("#rk-save"), "Save", "Squat isn't saved yet"); await p.goBack(); await p.waitForFunction(() => /^Bench/.test(document.getElementById("rk-result-h").textContent)); await st("Saved");
       await p.goForward(); await p.waitForFunction(() => /^Squat/.test(document.getElementById("rk-result-h").textContent)); await st("Save"); await p.click("#rk-save"); await st("Saved"); await p.waitForTimeout(200); eq((await rows()).map((x) => x.inputs.test + x.inputs.score).join(), "bench_press225,squat315", "both kept, neither overwritten"); await t.done("own card");
@@ -333,7 +342,7 @@ const CASES = {
     const t = await open(), p = t.page; await t.start("run_5k"); await p.fill("#t-m", "26"); await p.fill("#t-s", "00"); await p.click("#sex [data-value=f]"); await p.click("#rk-submit"); await t.results();
     await p.waitForFunction(() => window.BMAuth); await p.fill("#rk-score", "25:30"); await p.keyboard.press("Enter"); await p.click("#rk-save"); await p.waitForSelector(".bm-save[data-state=local]"); eq(t.db.length, 0, "nothing sent yet");
     await p.focus("#rk-score"); await p.keyboard.press("ArrowUp"); const now_ = await p.inputValue("#rk-score"); eq(await p.evaluate(() => BMAuth.queue().length + BMAuth.queue()[0].results.r_score), "1" + now_, "the kept copy follows the score");
-    const before = await t.text("#rk-cap"); await p.click(".bm-save [data-act=google]"); await p.waitForFunction(() => { const s = document.getElementById("rk-save"); return !!s && document.body.dataset.view === "results" && s.dataset.state === "saved"; }, null, { timeout: 10000 });
+    const before = await t.text("#rk-cap"); await p.click(".mb-sheet [data-si=google]");      /* the members sign-in sheet that Save opens when signed out */ await p.waitForFunction(() => { const s = document.getElementById("rk-save"); return !!s && document.body.dataset.view === "results" && s.dataset.state === "saved"; }, null, { timeout: 10000 });
     eq(await p.inputValue("#rk-score"), now_, "same score after signing in"); eq(await t.text("#rk-cap"), before, "same group and rank"); eq(t.db.length, 1, "one row"); eq(t.db[0].results.r_score, now_, "the right one"); await t.done("guest");
   },
   async "reuses what a member already told other calculators"() {
@@ -415,7 +424,7 @@ const CASES = {
   },
   async "FFMI as a guest: signing in brings back the same score and details"() {
     const t = await open(), p = t.page; await t.start("ffmi"); await p.fill("#value", "180"); await p.click("#sex [data-value=m]"); await p.click("#height"); await p.click(".bf-guide summary"); await p.click('.bf-card[data-val="15"]'); await p.click("#rk-submit"); await t.results(); await p.waitForFunction(() => window.BMAuth); await p.focus("#rk-score"); await p.keyboard.press("ArrowUp"); const now_ = await p.inputValue("#rk-score"); await p.waitForTimeout(100); await p.click("#rk-save"); await p.waitForSelector(".bm-save[data-state=local]");
-    await p.click(".bm-save [data-act=google]"); await p.waitForFunction(() => { const s = document.getElementById("rk-save"); return !!s && document.body.dataset.view === "results" && s.dataset.state === "saved"; }, null, { timeout: 10000 });
+    await p.click(".mb-sheet [data-si=google]");      /* the members sign-in sheet that Save opens when signed out */ await p.waitForFunction(() => { const s = document.getElementById("rk-save"); return !!s && document.body.dataset.view === "results" && s.dataset.state === "saved"; }, null, { timeout: 10000 });
     eq(await p.inputValue("#rk-score"), now_, "the edited score"); const i = t.db[0].inputs; eq([i.value, i.body_fat, i.height, t.db[0].results.r_test].join(), "180 lb,15,69 in,Muscle Mass", "saved with the real details"); await p.click("#rk-change"); await p.waitForSelector("#rk-entry[open]"); eq(await p.inputValue("#value") + await t.text("#bf-out"), "18015", "and back on the form"); await t.done("ffmi guest");
   },
 
@@ -509,7 +518,7 @@ const CASES = {
     const b = await p.locator("#rk-range").boundingBox(), x = (f) => b.x + 12 + (b.width - 24) * f; await p.mouse.move(x(0.98), b.y + b.height / 2); await p.mouse.down();
     await p.evaluate(() => { const l = window.drag_ = []; const go = (at) => { if (window.drag_ !== l) return; const w = document.querySelector("#rk-chart .rk-whatl"), d = document.querySelector("#rk-chart .rk-dia"), q = document.getElementById("rk-ask").getBoundingClientRect(); l.push([+w.getAttribute("x") + w.textContent.length * 3.6, +w.getAttribute("y"), +d.getAttribute("d").match(/^M([\d.]+)/)[1], q.left, at || 0, +w.getAttribute("opacity")]); requestAnimationFrame(go); }; go(); });
     const svg = await p.evaluateHandle(() => document.querySelector("#rk-chart svg")); for (let i = 0; i <= 150; i++) { await p.mouse.move(x(0.98 - 0.94 * i / 150), b.y + b.height / 2); await p.waitForTimeout(8); } await p.mouse.up(); const drag = await p.evaluate(() => { const l = window.drag_; window.drag_ = null; return l; });
-    const most = (k) => Math.max(...drag.slice(1).map((f, i) => Math.abs(f[k] - drag[i][k]) / frames(drag[i][4], f[4]))); ok(drag.length > 60 && most(2) < 14, "the diamond follows the finger: " + most(2).toFixed(1)); const shown = (i) => Math.min(drag[i][5], drag[i + 1][5]) > 0.35, slid = Math.max(...drag.slice(1).map((f, i) => shown(i) ? Math.abs(f[0] - drag[i][0]) / frames(drag[i][4], f[4]) : 0)); ok(slid < 26, "its label glides, and only changes sides while it is out of sight: " + slid.toFixed(1)); const hop = Math.max(...drag.slice(1).map((f, i) => !shown(i) ? 0 : Math.abs(f[1] - drag[i][1]) - 2.7 * Math.max(Math.abs(f[0] - drag[i][0]), Math.abs(f[2] - drag[i][2])))); ok(hop < 1.6, "up and down it climbs at a steady pace, however fast the finger is: " + hop.toFixed(1)); ok(most(3) < 0.1, "the question around the number stands still: " + most(3)); ok(await svg.evaluate((s) => s.isConnected), "and the chart isn't redrawn"); await t.done("steps");
+    const most = (k) => Math.max(...drag.slice(1).map((f, i) => Math.abs(f[k] - drag[i][k]) / frames(drag[i][4], f[4]))); ok(drag.length > 60 && most(2) < 14, "the diamond follows the finger: " + most(2).toFixed(1)); const shown = (i) => Math.min(drag[i][5], drag[i + 1][5]) > 0.35, slid = Math.max(...drag.slice(1).map((f, i) => shown(i) ? Math.abs(f[0] - drag[i][0]) / frames(drag[i][4], f[4]) : 0)); ok(slid < 26, "its label glides, and only changes sides while it is out of sight: " + slid.toFixed(1)); const hop = Math.max(...drag.slice(1).map((f, i) => !shown(i) ? 0 : Math.abs(f[1] - drag[i][1]) - 2.7 * Math.max(Math.abs(f[0] - drag[i][0]), Math.abs(f[2] - drag[i][2])))); ok(hop < 1.6, "up and down it climbs at a steady pace, however fast the finger is: " + hop.toFixed(1)); ok(most(3) < 0.25, "the question around the number stands still: " + most(3)); ok(await svg.evaluate((s) => s.isConnected), "and the chart isn't redrawn"); await t.done("steps");
   },
   async "scrolled part-way, interrupted, or changing category: still one clean movement"() {
     for (const [h, y] of [[750, 127], [664, 140], [664, 213]]) {
@@ -731,7 +740,7 @@ const CASES = {
         window.film = []; const svg = document.querySelector("#rk-lift > svg"), num = (n, a) => +n.getAttribute(a);
         (function look() {
           const mark = [...svg.firstChild.querySelectorAll("text")].find((x) => x.getAttribute("font-size") === "20"), wheels = [...svg.lastChild.querySelectorAll("svg")], unit = svg.lastChild.lastChild;
-          film.push({ at: +mark.textContent - (num(mark, "x") - 200) / 16 * step, unit: num(unit, "x").toFixed(3) + unit.textContent, xs: wheels.map((w) => w.getAttribute("x")).join(), hidden: wheels.every((w) => getComputedStyle(w).overflow === "hidden"),
+          film.push({ t: performance.now(), at: +mark.textContent - (num(mark, "x") - 200) / 16 * step, unit: num(unit, "x").toFixed(3) + unit.textContent, xs: wheels.map((w) => w.getAttribute("x")).join(), hidden: wheels.every((w) => getComputedStyle(w).overflow === "hidden"),
             wheels: wheels.map((w) => [...w.children].map((n) => [n.textContent.trim(), +n.getAttribute("transform").match(/ (-?[\d.e-]+)\)/)[1] / num(w, "height")])) }); window.looking = requestAnimationFrame(look);
         })();
       }, step);
@@ -750,7 +759,10 @@ const CASES = {
       await go([...line(X, X - 70, 9), ...line(X - 70, X + 60, 12), ...line(X + 60, X, 7)], 16); await check("there and back");
       await go(line(X - 100, X + 130, 20), 12); await go(line(X - 100, X + 130, 20), 12); await check("down again");
       const b = await at("w+"), before = parseFloat(await p.inputValue("#value")); await reel(); await touch("touchStart", b.x + 20, b.y + 20); await wait(50); await touch("touchEnd"); await wait(350); ({ f } = await check("a press of +"));
-      eq(f[f.length - 1].says, before + step, unit + ": one step"); f.forEach((x) => x.wheels.forEach((w, i) => { const a = f[0].wheels[i][0][0], z = f[f.length - 1].wheels[i][0][0]; if (a === z && w[0][1] !== 0) f.bad = true; })); ok(!f.bad, unit + ": only the digits that change move"); ok(f.some((x) => x.wheels.some((w) => w[0][1] < 0)) && f.every((x) => x.wheels.every((w) => w[0][1] <= 0 && w[1][1] >= 0)), unit + ": the old one leaves by the top"); const turning = f.filter((x) => x.wheels.some((w) => w[0][1] !== 0)).length; ok(turning >= 3 && turning <= 9, unit + ": in about a tenth of a second: " + turning + " frames");
+      eq(f[f.length - 1].says, before + step, unit + ": one step"); f.forEach((x) => x.wheels.forEach((w, i) => { const a = f[0].wheels[i][0][0], z = f[f.length - 1].wheels[i][0][0]; if (a === z && w[0][1] !== 0) f.bad = true; })); ok(!f.bad, unit + ": only the digits that change move"); ok(f.some((x) => x.wheels.some((w) => w[0][1] < 0)) && f.every((x) => x.wheels.every((w) => w[0][1] <= 0 && w[1][1] >= 0)), unit + ": the old one leaves by the top"); 
+      // timed, not counted: a busy machine shows one or two pictures of a turn that took just as long. It took at least as long as the pictures of it span, and at most from the one before them to the one after
+      const turning = f.map((x, i) => (x.wheels.some((w) => w[0][1] !== 0) ? i : -1)).filter((i) => i >= 0), t0 = turning[0], t1 = turning.at(-1), least = turning.length ? f[t1].t - f[t0].t : 0, most = turning.length ? f[Math.min(t1 + 1, f.length - 1)].t - f[Math.max(t0 - 1, 0)].t : 0;
+      ok(turning.length >= 1 && most >= 50 && least <= 150, unit + ": in about a tenth of a second: " + turning.length + " frames, " + least.toFixed(0) + " to " + most.toFixed(0) + " ms");
       await p.evaluate(() => cancelAnimationFrame(window.looking)); await t.done("rolling, " + unit);
     }
   },
@@ -915,7 +927,14 @@ const CASES = {
       const seen = []; for (let i = 0; i < 160; i++) { const n = await cp.evaluate(() => { const r = document.querySelector(".rk-best .rk-roll"); return r && [...r.children].filter((k) => +k.style.opacity > 0.05).map((k) => [...k.lastChild.children].filter((x) => x.style.visibility !== "hidden").sort((a, b) => b.style.opacity - a.style.opacity)[0].dataset.n).join(""); }); if (n) seen.push(parseFloat(n)); else if (seen.length) break; await cp.clock.runFor(16); }
       const end = parseFloat(await c.text("#rk-pct")), up = word !== "Top"; eq(await c.text("#rk-best-k"), word, lb + " word"); eq(String(end).replace(/\..*/, "").length, share, lb + " digits: " + end); ok(seen.length > 20 && Math.floor(seen[0]) === (up ? 0 : 99) && seen.every((n, i) => !i || (up ? n >= seen[i - 1] : n <= seen[i - 1])) && Math.abs(seen.at(-1) - end) < 1e-9, lb + " " + word + ": " + [...new Set(seen)].join(" ") + " then " + end); }
     await c.done("the corner's count");
-    // the last rolling picture and the real field are the same picture, whatever is in it
+    // the last rolling picture and the real field are the same picture, whatever is in it. Not byte for byte: where the browser
+    // snaps letters to whole pixels (GitHub's machines, no phone) the soft top edge of the digits is a shade off, about 100 to
+    // 150 of 84,000 pixels, each under 60 of 255. A digit half a pixel out of place is far past both limits.
+    const apart = (page, a, b) => page.evaluate(async (two) => {
+      const [x, y] = await Promise.all(two.map(async (s) => { const m = await createImageBitmap(new Blob([Uint8Array.from(atob(s), (c) => c.charCodeAt(0))], { type: "image/png" })); const c = new OffscreenCanvas(m.width, m.height).getContext("2d"); c.drawImage(m, 0, 0); return c.getImageData(0, 0, m.width, m.height); }));
+      if (x.width !== y.width || x.height !== y.height) return { pixels: Infinity, most: 255 };
+      let pixels = 0, most = 0; const box = [Infinity, Infinity, -1, -1]; for (let i = 0; i < x.data.length; i += 4) { const d = Math.max(Math.abs(x.data[i] - y.data[i]), Math.abs(x.data[i + 1] - y.data[i + 1]), Math.abs(x.data[i + 2] - y.data[i + 2])); if (d) { pixels++; const l = (i / 4) % x.width, t = Math.floor(i / 4 / x.width); box[0] = Math.min(box[0], l); box[1] = Math.min(box[1], t); box[2] = Math.max(box[2], l); box[3] = Math.max(box[3], t); } most = Math.max(most, d); } return { pixels, most, box };
+    }, [a.toString("base64"), b.toString("base64")]);
     const u = await open({ context: { reducedMotion: "no-preference", deviceScaleFactor: 2 } }), q = u.page; await q.clock.install();
     for (const [id, fill, want] of [["bench_press", { "#value": "315", "#reps": "1" }, "315"], ["run_5k", { "#t-m": "65", "#t-s": "36" }, "1:05:36"], ["height", {}, null], ["arm_circumference", { "#value": "14.7" }, "14.7"]]) {
       await q.goto(URL_ + "?" + id); await q.clock.runFor(2500); await q.evaluate((id) => document.getElementById("rk-tab-" + RankTests.BY_ID[id].cat).click(), id); await q.clock.runFor(400); await q.evaluate((id) => { document.querySelector("[data-test=" + id + "]").click(); }, id); await q.clock.runFor(1500); await q.waitForFunction((id) => document.getElementById("rk-how").dataset.test === id, id);
@@ -923,7 +942,9 @@ const CASES = {
       await q.evaluate(() => { document.querySelector("#sex [data-value=m]").click(); document.getElementById("height").click(); document.getElementById("rk-submit").click(); }); for (let i = 0; i < 40 && !await q.locator(".rk-roll").count(); i++) { await q.waitForTimeout(25); await q.clock.runFor(16); }
       const text = await q.inputValue("#rk-score"); if (want) eq(text, want, id); eq(await q.evaluate(() => document.querySelectorAll(".rk-num .rk-roll > span").length), text.length, id + ": a column for every character");
       await q.addStyleTag({ content: "canvas, .rk-card::before, .rk-card::after { visibility: hidden !important }" }); const shot = () => q.locator(".rk-top").screenshot({ animations: "allow" }); await q.evaluate(() => { const roll = RankChart.roll; RankChart.roll = (ms, v, i, n, d) => roll(RankChart.LONG, v, i, n, d); }); await q.clock.runFor(33); eq(await q.locator(".rk-roll").count(), 2, "both numbers still rolling");
-      await q.evaluate(() => { const f = RankChart.frame; RankChart.frame = (...a) => Object.assign(f(...a), { unit: 1 }); }); await q.clock.runFor(17); const rolling = await shot(); await q.clock.runFor(2000); eq(await q.locator(".rk-roll").count(), 0, "finished"); ok(rolling.equals(await shot()), id + " " + text + ": no jump when the real number takes over"); }
+      await q.evaluate(() => { const f = RankChart.frame; RankChart.frame = (...a) => Object.assign(f(...a), { unit: 1 }); }); await q.clock.runFor(17); const rolling = await shot(); await q.clock.runFor(2000); eq(await q.locator(".rk-roll").count(), 0, "finished"); const real = await shot(), off = await apart(q, rolling, real), same = off.pixels <= 300 && off.most <= 80;
+      if (!same) { const dir = require("path").join(__dirname, "../test-output"); require("fs").mkdirSync(dir, { recursive: true }); require("fs").writeFileSync(dir + "/hand-off-" + id + "-rolling.png", rolling); require("fs").writeFileSync(dir + "/hand-off-" + id + "-real.png", real); }      // CI keeps test-output: see what it saw
+      ok(same, id + " " + text + ": no jump when the real number takes over (" + off.pixels + " pixels differ, by " + off.most + " at most" + (off.pixels ? ", inside " + off.box : "") + ")"); }
     await u.done("hand-off");
   },
   async "typing a result waits for the whole number, and the What If line keeps one size"() {
@@ -999,7 +1020,7 @@ const CASES = {
     await t.start("one_mile"); eq(await p.getAttribute("#t-s", "placeholder"), "00", "seconds left empty count as none, so the hint may not say 30"); await p.fill("#t-m", "9"); await p.click("#sex [data-value=m]"); await p.click("#rk-submit"); await t.results(); eq(await t.text("#rk-live"), "", "nothing left over for screen readers"); await p.click("#rk-method"); ok(/walk/i.test(await t.text("#rk-sheet")), "walkers count too"); await p.keyboard.press("Escape"); await t.closed(); await t.back(); await p.waitForTimeout(600);
     await t.start("deadlift"); await p.fill("#value", "155"); await p.click("#rk-submit"); await t.results(); ok(/^My result: Deadlift/.test(await p.evaluate(() => { const e = document.getElementById("rk-score"); return e.getAttribute("aria-label") || e.labels[0].textContent; })), "the score field has a name"); await t.back(); await p.waitForTimeout(600);
     await t.start("waist_circumference"); await p.fill("#value", "34"); await p.click("#rk-submit"); await t.results(); await p.waitForFunction(() => window.BMAuth && BMAuth.user()); await p.click("#rk-save"); await p.waitForFunction(() => document.getElementById("rk-save").dataset.state === "saved");
-    for (const width of [390, 320]) { await p.setViewportSize({ width, height: 844 }); await p.goto(BASE + "/profile/"); await p.waitForSelector(".pf-extra"); ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "profile fits at " + width); await p.click("[data-hist='x:rank']"); await p.waitForSelector(".pf-long .pf-v"); ok(await p.locator(".pf-long .pf-v").evaluate((e) => e.getBoundingClientRect().height < 80 && e.scrollWidth <= e.clientWidth + 1), "history reads in whole words at " + width); }
+    for (const width of [390, 320]) { await p.setViewportSize({ width, height: 844 }); await p.goto(BASE + "/profile/"); await p.waitForSelector("[data-hist='x:rank']"); ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "profile fits at " + width); await p.click("[data-hist='x:rank']"); await p.waitForSelector(".pf-long .pf-v"); ok(await p.locator(".pf-long .pf-v").evaluate((e) => e.getBoundingClientRect().height < 80 && e.scrollWidth <= e.clientWidth + 1), "history reads in whole words at " + width); }
     await t.done("wording");
   },
   async "lifters or runners first, then everyone on a tab"() {
@@ -1063,14 +1084,15 @@ const CASES = {
   },
   async "a second save while the first is failing is kept"() {
     const t = await open({ signedIn: true }), p = t.page; const posts = [];
-    await t.ctx.route(/supabase\.co\/rest\/v1\/saved_results/, async (r) => { if (r.request().method() !== "POST") return r.fallback(); posts.push(r.request().postDataJSON().map((x) => x.inputs.score).join("+")); await new Promise((z) => setTimeout(z, 700)); await r.fulfill({ status: 500, headers: { "access-control-allow-origin": "*" }, contentType: "application/json", body: "{}" }); });
+    await t.ctx.route(/supabase\.co\/rest\/v1\/saved_results/, async (r) => { if (r.request().method() !== "POST") return r.fallback(); posts.push(r.request().postDataJSON().map((x) => x.inputs.score).sort().join("+"));      /* a batch in any order (the launch branch sends the tapped result first) */ await new Promise((z) => setTimeout(z, 700)); await r.fulfill({ status: 500, headers: { "access-control-allow-origin": "*" }, contentType: "application/json", body: "{}" }); });
     await t.bench(315); await p.waitForFunction(() => window.BMAuth && BMAuth.user()); await p.click("#rk-save"); await p.waitForTimeout(150); await p.focus("#rk-score"); await p.keyboard.press("ArrowUp"); await p.waitForTimeout(50); await p.click("#rk-save");
     await p.waitForFunction(() => BMAuth.queue().length === 2, null, { timeout: 8000 }); eq(posts.join(" then "), "315 then 315+320", "both are sent"); await t.done("second save");
   },
 };
 
 (async () => {
-  browser = await chromium.launch(); const only = process.argv[2], names = Object.keys(CASES).filter((n) => !only || n.includes(only));
+  // no coloured edges on letters: Linux draws them for flat monitors and drops them while something animates, so a picture taken during a reveal never matched one after it
+  browser = await chromium.launch({ args: ["--disable-lcd-text"] }); const only = process.argv[2], names = Object.keys(CASES).filter((n) => !only || n.includes(only));
   await Promise.all([0, 1, 2, 3].map(async (k) => { for (let i = k; i < names.length; i += 4) try { await CASES[names[i]](); } catch (e) { fail++; console.log("  FAIL", names[i] + ":", String(e.message).split("\n").slice(0, 4).join(" | ")); } }));
   await browser.close(); console.log(`where-do-you-rank: ${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })();

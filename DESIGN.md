@@ -303,7 +303,7 @@ A cool, low-contrast daylight palette: periwinkle sky, near-white surfaces, one 
 - **Flare Red** (#c42b3c), with **Flare Wash** (#fdecee), **Flare Edge** (#efb3bb) and **Flare Field** (#fff8f9): [Default] functional feedback. Used for form errors and the warm tint on the "Try moving more first" callout.
 - **Supplement Check status set** (`status-*` tokens: certified green, lab blue, previous amber, claim violet, none slate, n/a grey): [Default] the meaning of each level is legal and editorial, so these stay on Supplement Check.
 - **Character palettes** (Tiny, Oobi, the footer scenes, customization swatches in `assets/js/characters.js`): [Principle] these belong to the art and are never repurposed as UI colors.
-- **Comet Violet** (#6f69d4): [Legacy] light-purple text on the @trainbloom footer handle and the VO2 "How to do the test" toggle. It measures 3.79:1 on the sky and fails AA (see Accessibility).
+- **Comet Violet** (#6f69d4): [Legacy] light-purple text on the VO2 "How to do the test" toggle. It measures 3.79:1 on the sky and fails AA (see Accessibility). The @trainbloom footer handle no longer uses it: it is Midnight Ink, underlined on hover (A4, fixed).
 
 ### Neutral
 - **Daylight Sky** (#e7ebf8): [Principle] the page background and the starfield base.
@@ -312,7 +312,7 @@ A cool, low-contrast daylight palette: periwinkle sky, near-white surfaces, one 
 - **Midnight Ink** (#1d1b2e): [Principle] all text, accent text included. It is also the fill of info popovers.
 - **Dusk Ink** (#4d5170): [Default] secondary copy. It passes AA on every surface.
 - **Haze** (#6c7090): [Default] units, hints, end labels and the ".io". It passes on Paper and Island only (4.5:1 and up) and fails on Sky, Orbit Track and Nebula Wash.
-- **Far Star** (#8d91ab): [Default] small decorative dots only (the one in the home "always free · no sign-up" line). Never text: it measures 2.60:1 on the sky.
+- **Far Star** (#8d91ab): [Default] small decorative dots only (the one in the home "always free · no sign-up needed" line). Never text: it measures 2.60:1 on the sky.
 - **Outline Ink** (#242424): [Default] pixel marks and the outlines on meters, bars and pins.
 - **Quiet Edge / Quiet Lip / Quiet Hover / Quiet Line / Field Edge / FAQ Divider**: [Calculator] the neutral greys of the calculator cleanup (`body.clean`).
 - **Coming Soon Ink** (#5f6384) and its grey marker (#cfd0e0 over #adb0c8): [Default] the home page's "Coming soon" list, which stays quieter than the tools that work.
@@ -453,6 +453,7 @@ Depth comes from flat tonal layering (sky → island → paper) plus one kind of
 ### Navigation
 - **Header:** [Default] the wordmark, centred, linking home, with a "Back to all tools" button under it (white, 10px radius, 3px lip, a line arrow ← in violet, VT323 sentence case at the secondary-action size, 40px tall with a 48px tap area). It stays narrower than the wordmark so it reads as a step below it. The bottom-of-page "Back to all tools" on the Coming soon and Supplement Research Index pages keeps the larger 49px size and uses the same arrow. It replaced the old "calculators" menu tab in Dec 2026; the home page lists every tool. Pages without the sky still use the old menu bar.
 - **Home sections:** [Default] (Tony, 29 Dec 2026) the home page has no header bar, because the tools are the navigation. One panel holds every tool in view, with no tabs or filter: Nutrition, Training, then Coming soon. Each section has its name in VT323 caps (22px), a 1px rule and a small square marker, then its tiles two to a row, 30px between sections. A tile left alone in the last row spans it. Future app-like areas may need persistent navigation (see Layout).
+- **Member tab bar:** [Default] the members' persistent navigation (Profile, Weight, Habits, Calculators): a white bar fixed to the bottom, opaque down through the home indicator (every member page is `viewport-fit=cover`), four equal cells, each the whole tap target (at least 48px). Each cell is a glyph from the tool icon family (26px box, Dusk Ink: Weight and Habits are `weight.svg` and `habit.svg`; Profile and Calculators are drawn in the same box, stroke and caps) over a 17px VT323 label. The selected tab has a 56 × 32 Starlight Lavender indicator with a 1.5px Midnight Ink edge behind its glyph (the selected range button's treatment, so it never relies on colour alone) and a Midnight Ink label; the others are Dusk Ink. A tap moves the indicator to the tapped tab at once (180ms, `cubic-bezier(.22, 1, .36, 1)`), before the next screen has loaded; between member screens the old screen clears in 180ms over the new one, and the Profile ↔ Weight card grow plays only from the card's own link and Back. With reduced motion the indicator jumps and the swap is instant.
 
 ### Signature components
 - **Home calculator tile:** [Default] a level-select tile. Pixel ↗ arrow top-left, line icon top-right, the name at the bottom. It turns lavender when tapped. Names take two lines from 360px up (17px to 22px with the tile's width).
@@ -527,7 +528,7 @@ Method: axe-core 4 with WCAG 2.2 AA tags, at 390px, on home, TDEE (with results)
 - axe found no issues other than color contrast.
 
 **Known gaps** (recorded, not fixed; fixing them changes existing interfaces, so it needs approval):
-1. **Comet Violet @trainbloom handle** on the sky: 3.79:1, on every page.
+1. ~~**Comet Violet @trainbloom handle** on the sky: 3.79:1, on every page.~~ Fixed (A4, approved by Tony): the handle is Midnight Ink on every page.
 2. **Haze text off Paper/Island:**
    - home typing tagline 4.04:1, on phones (20 to 22px; above 560px it is large text, which needs 3:1)
    - TDEE daily-target unit on Nebula Wash 4.16:1
