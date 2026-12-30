@@ -15,7 +15,7 @@
      keep    the same for a number with a point: 9.9 to 10.0 grows to the left of it, 9.3 to 9.25 to the right
      words   the number is one of these, by its place in the list           fixed  can't be typed
      name, group, what   what it is called: "Weight lifted", "Weight lifted and reps", "weight"          minReps (1), maxReps (12)
-     row     the stepper counts something else (reps still holds the number): { name: "Age", what: "age", word: "years old" }. It is a question of its
+     row     the stepper counts something else (reps still holds the number): { name, what, word }, an age and its unit, say. It is a question of its
              own, so setting the ruler doesn't set it, and it goes by quickly, dragged or held, and can be typed: there are a lot of ages */
 (function (global) {
   "use strict";
