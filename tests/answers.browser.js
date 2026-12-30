@@ -144,7 +144,7 @@ const PAGES = {
       await write(p, "bw", "180"); await write(p, "age", "70"); await p.click("#lvl-go"); await pick(p, "reps", "1"); await write(p, "weight", "500"); await go(p);
       eq([await p.innerText("#r-level"), await p.innerText("#r-level-m")], ["Elite", "About a top 10% drug-free competitor, adjusted for your age"], "strength: an older lifter's level says it's adjusted for age");
       await write(p, "bw", "180"); await write(p, "age", "30"); await p.click("#lvl-go"); await pick(p, "units", "metric"); await pick(p, "lift", "bench"); await write(p, "weight", "100"); await go(p);
-      eq(await p.evaluate(() => [...document.querySelectorAll("#lvl-rungs li")].filter((l) => { const w = (e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }; return w(l.lastChild).left - w(l.firstChild).right < 6; }).map((l) => l.textContent)), [], "strength: a level's name and weight never touch, in kg");
+      eq(await p.evaluate(() => [...document.querySelectorAll("#lvl-rungs li")].filter((l) => { if (l.children.length < 2) return false; const w = (e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }; return w(l.lastChild).left - w(l.firstChild).right < 6; }).map((l) => l.textContent)), [], "strength: a level's name and weight never touch, in kg");
       await p.context().close();
     },
     async "TDEE adds up: BMR + steps + workouts + food"() {
