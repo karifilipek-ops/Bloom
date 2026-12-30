@@ -372,7 +372,7 @@ window.Bloom = (function () {
         go.addEventListener("click", function () {
           var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
           field.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" });
-          (/^(INPUT|SELECT)$/.test(input.tagName) ? input : $("button", input) || input).focus({ preventScroll: true });
+          ($(".dial [role=slider]", field) || /^(INPUT|SELECT)$/.test(input.tagName) && input || $("button", input) || input).focus({ preventScroll: true });
         });
         box.appendChild(document.createTextNode(" ")); box.appendChild(go);
       }

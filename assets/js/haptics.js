@@ -1,4 +1,4 @@
-/* Bodymath: small taps in the hand, for a control that asks for them (the weight ruler, rank-lift.js). No sound, ever.
+/* Bodymath: small taps in the hand, for a control that asks for them (the ruler, dial.js). No sound, ever.
    It adds nothing to the page until a control calls it, and where a phone can't do it, every call here does nothing.
 
    Android: navigator.vibrate.
@@ -52,11 +52,12 @@
      finger is down is one tick. Felt on an iPhone with Safari 26.6 (Dec 2026). Its limits: Safari starts following the finger after 200ms, so
      a quick swipe is silent; every tick is alike; there is none once the finger has left.
      The switch is four strips wide and set so the finger is always right of its middle, or crossing the middle would tick by itself.
-     It lies beside el, not in it: a slider may hold no other control. down(e) hears of the finger, and is to capture it for el. */
+     It lies beside el, not in it: a slider may hold no other control. down(e) hears of the finger, and is to capture it for el.
+     True when it is there: it may also hold on to a finger that meant to scroll (follow() in dial.js). */
   function strip(el, down) {
     if (!switches) return;
     var box = doc.createElement("span"), n = hiddenSwitch(), left = true, since = 0;
-    box.className = "rk-feel"; box.setAttribute("aria-hidden", "true"); box.style.cssText = "position:absolute;overflow:hidden;opacity:0";
+    box.className = "dial-feel"; box.setAttribute("aria-hidden", "true"); box.style.cssText = "position:absolute;overflow:hidden;opacity:0";
     n.style.cssText = "all:revert;position:absolute;margin:0;top:0;left:-230%;width:400%;height:100%;touch-action:inherit;direction:rtl";
     function rest() { flip = null; n.checked = false; left = true; n.style.direction = "rtl"; }
     function turn() {
@@ -66,7 +67,7 @@
     box.addEventListener("pointerdown", function (e) { if (e.isPrimary) { since = global.performance.now(); flip = turn; } down(e); });
     box.addEventListener("contextmenu", function (e) { e.preventDefault(); });
     ["touchend", "touchcancel"].forEach(function (t) { n.addEventListener(t, function () { flip = null; setTimeout(rest, 0); }, { passive: true }); });
-    box.appendChild(n); el.after(box);
+    box.appendChild(n); el.after(box); return true;
   }
 
   var api = { FEEL: FEEL, allow: allow, tick: tick, button: button, strip: strip };

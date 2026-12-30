@@ -411,7 +411,9 @@ const dbRules = { weight_log: (row, op) => {
       const r = await p.evaluate(() => ({ hl: window.__hl, y: scrollY, left: document.querySelectorAll(".pf-hl").length })); await m.ctx.close(); return r;
     };
     const protein = async (p) => { await p.fill("#weight", "187"); await p.click("#form button[type=submit]"); };
-    const muscle = async (p) => { await p.fill("#height-ft", "5"); await p.fill("#height-in", "10"); await p.fill("#weight", "180"); await p.fill("#wrist", "7"); await p.fill("#ankle", "9"); await p.fill("#bf", "20"); await p.click('#years button[data-value="0"]'); await p.click("#form button[type=submit]"); };   // main asks how long you've trained, no default
+    // A box or a row of choices under a ruler (dial.js) is hidden and is set as the ruler does; tests/dial.browser.js works the rulers by hand.
+    const write = async (p, id, v) => { const b = p.locator("#" + id); if (await b.isVisible()) return b.fill(v); await b.evaluate((e, x) => { e.value = x; e.dispatchEvent(new Event("input", { bubbles: true })); }, v); };
+    const muscle = async (p) => { for (const [k, v] of [["height-ft", "5"], ["height-in", "10"], ["weight", "180"], ["wrist", "7"], ["ankle", "9"], ["bf", "20"]]) await write(p, k, v); await p.evaluate(() => document.querySelector('#years button[data-value="0"]').click()); await p.click("#form button[type=submit]"); };   // main asks how long you've trained, no default
     const seen = (h) => h && h.top >= 0 && h.bottom <= h.vis;
     let r = await viewSaved({ width: 390, height: 844 }, "/protein-calculator-1/", protein);
     let h = r.hl[0];

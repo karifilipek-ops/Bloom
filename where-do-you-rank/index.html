@@ -29,6 +29,7 @@
   <script src="/assets/js/handoff.js"></script>
   <link rel="stylesheet" href="/assets/css/site.css">
   <link rel="stylesheet" href="/assets/css/day.css">
+  <link rel="stylesheet" href="/assets/css/dial.css">
   <link rel="stylesheet" href="/assets/css/rank.css">
   <meta name="theme-color" content="#e7ebf8">
   <link rel="expect" href="#sky-ready" blocking="render">
@@ -75,7 +76,7 @@
             <div class="stepper" id="value-st"><button type="button" class="st-b" data-dir="-1" aria-label="Decrease">-</button><div class="unit-wrap"><input type="number" id="value" inputmode="decimal" min="0" step="any" aria-describedby="rk-how"><span class="u" id="value-u">lb</span></div><button type="button" class="st-b" data-dir="1" aria-label="Increase">+</button></div></div>
           <div class="field full" data-field="reps"><label for="reps">Reps</label>
             <div class="unit-wrap rk-plain"><input type="number" id="reps" inputmode="numeric" min="1" max="12" step="1" placeholder="e.g. 5" aria-describedby="rk-how"></div></div>
-          <!-- A barbell set: the weight ruler and rep stepper (rank-lift.js). The two boxes above hold what it says. -->
+          <!-- A barbell set: the weight ruler and rep stepper (dial.js). The two boxes above hold what it says. -->
           <div class="field full" data-field="lift"><div id="rk-lift" aria-describedby="rk-how"></div></div>
           <div class="field full" data-field="time" role="group" aria-labelledby="time-l"><span class="label" id="time-l">Time</span>
             <div class="rk-time"><div class="unit-wrap" id="t-h-wrap"><input type="text" id="t-h" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="Hours"><span class="u">hr</span></div><div class="unit-wrap"><input type="text" id="t-m" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="Minutes" aria-describedby="rk-how"><span class="u">min</span></div><div class="unit-wrap"><input type="text" id="t-s" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Seconds"><span class="u">sec</span></div></div></div>
@@ -156,7 +157,7 @@
   <script src="/assets/js/rank-chart.js"></script>
   <script src="/assets/js/rank-share.js"></script>
   <script src="/assets/js/haptics.js"></script>
-  <script src="/assets/js/rank-lift.js"></script>
+  <script src="/assets/js/dial.js"></script>
   <script src="/assets/js/rank.js"></script>
 </body>
 </html>

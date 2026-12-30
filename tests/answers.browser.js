@@ -27,8 +27,10 @@ const PAGES = {
       await (fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404, body: "" })).catch(() => {}); });
     p.on("pageerror", (e) => ok(false, dir + ": " + e.message)); await p.goto(base + "/" + dir + "/"); await p.waitForTimeout(700); await p.evaluate(() => Promise.all(["16px VT323", "16px Silkscreen"].map((f) => document.fonts.load(f)))); return p;
   };
-  const pick = (p, name, v) => p.click(`:is(.seg[data-name="${name}"], #${name}) button[data-value="${v}"]`);
-  const fill = async (p, o) => { for (const [k, v] of Object.entries(o)) await p.fill("#" + k, v); };
+  const pick = async (p, name, v) => { const b = p.locator(`:is(.seg[data-name="${name}"], #${name}) button[data-value="${v}"]`); await ((await b.isVisible()) || !(await b.evaluate((e) => e.closest(".field").querySelector(".dial"))) ? b.click() : b.evaluate((e) => e.click())); };
+  // A box under a ruler (dial.js) is hidden and is written in as the ruler does; tests/dial.browser.js works the rulers themselves by hand.
+  const write = async (p, id, v) => { const b = p.locator("#" + id); if (await b.isVisible()) return b.fill(v); await b.evaluate((e, x) => { e.value = x; e.dispatchEvent(new Event("input", { bubbles: true })); }, v); };
+  const fill = async (p, o) => { for (const [k, v] of Object.entries(o)) await write(p, k, v); };
   const read = (p, o) => p.evaluate((ids) => Object.fromEntries(ids.map((i) => [i, document.getElementById(i).value])), Object.keys(o));
   const go = async (p) => { await p.click('#form button[type="submit"]'); await p.waitForTimeout(60); };
   const shown = (p) => p.locator("#results").isVisible();
@@ -42,9 +44,9 @@ const PAGES = {
     await pick(p, "units", "imperial"); eq(await read(p, c.fill), c.fill, dir + ": and straight back, exactly as typed");
     await pick(p, "units", "metric"); eq(await read(p, c.metric), c.metric, dir + ": and to metric again"); await pick(p, "units", "imperial");
     const box = Object.keys(c.fill).find((k) => /weight|^bw/.test(k));
-    await go(p); await p.fill("#" + box, "190"); ok(!await shown(p), dir + ": typing a new number clears the old result");
+    await go(p); await write(p, box, "190"); ok(!await shown(p), dir + ": typing a new number clears the old result");
     await go(p); ok(await shown(p), dir + ": and the button brings a new one");
-    await p.fill("#" + box, ""); await go(p); ok(!await shown(p), dir + ": an error never sits above an old result");
+    await write(p, box, ""); await go(p); ok(!await shown(p), dir + ": an error never sits above an old result");
     await fill(p, c.fill);
     const sex = { "1-rep-max-calculator": ["reps", "5"], "fiber-calculator": ["sex", "female"] }[dir] || ["sex", "f"];
     await go(p); await pick(p, ...sex); ok(!await shown(p), dir + ": a different choice clears the old result");
@@ -96,7 +98,7 @@ const PAGES = {
     },
     async "strength: lift what the ladder says and you're at that level"() {
       const p = await open("1-rep-max-calculator"); let n = 0; const wrong = [];
-      await p.fill("#weight", "225"); await pick(p, "lift", "squat"); await pick(p, "reps", "1"); await go(p);
+      await write(p, "weight", "225"); await pick(p, "lift", "squat"); await pick(p, "reps", "1"); await go(p);
       for (const u of ["imperial", "metric"]) { await pick(p, "units", u); await go(p);
         for (const sex of ["m", "f"]) for (const bw of u === "metric" ? [48, 61, 75, 82, 104.5] : [105, 135, 150, 180, 233]) {
           const r = await p.evaluate(([sex, bw]) => { const $ = (i) => document.getElementById(i), q = (s) => document.querySelector(s), N = ["Beginner", "Novice", "Intermediate", "Advanced", "Elite"], out = [];
@@ -111,21 +113,21 @@ const PAGES = {
             return out; }, [sex, bw]);
           r.forEach((x) => { n++; if (!x[0]) wrong.push([u, sex, bw, ...x.slice(1)]); }); } }
       ok(n === 900 && !wrong.length, `strength: ${n} lifts on and just under the ladder's numbers, ${wrong.length} wrong ${JSON.stringify(wrong.slice(0, 3))}`);
-      const lvl = () => p.innerText("#r-level"); await pick(p, "units", "imperial"); await pick(p, "lift", "squat"); await p.fill("#weight", "225"); await go(p); await p.click("#lvl-edit"); await pick(p, "sex", "m"); await p.selectOption("#age", "1"); await p.fill("#bw", "180"); await p.click("#lvl-go");
+      const lvl = () => p.innerText("#r-level"); await pick(p, "units", "imperial"); await pick(p, "lift", "squat"); await write(p, "weight", "225"); await go(p); await p.click("#lvl-edit"); await pick(p, "sex", "m"); await p.selectOption("#age", "1"); await p.fill("#bw", "180"); await p.click("#lvl-go");
       eq(await lvl(), "Novice", "strength: 225 lb at 180"); await pick(p, "units", "metric"); await go(p); eq(await lvl(), "Novice", "strength: the same lift in kg"); eq(await p.inputValue("#bw"), "81.6", "strength: bodyweight follows the units"); await p.context().close();
     },
     async "strength: the questions, the level, and back"() {
       const p = await open("1-rep-max-calculator"), part = () => p.evaluate(() => ["lvl-none", "lvl-ask", "lvl-out"].filter((i) => !document.getElementById(i).hidden).join());
       const err = async (sel) => (await p.innerText(sel + " .form-error:not([hidden])")).trim(), F = "#form > .calc-sec";
       eq(await p.locator('#form [aria-pressed="true"]:not(.seg-tab *)').count(), 0, "strength: nothing is picked before you pick it");
-      await go(p); eq(await err(F), "Please pick your lift.", "1RM: no lift"); await pick(p, "lift", "other"); await go(p); eq(await err(F), "Please enter the weight you lifted.", "1RM: no weight");
-      await p.fill("#weight", "0"); await go(p); eq(await err(F), "Please enter a weight above 0.", "1RM: zero"); await p.fill("#weight", "225"); await go(p); eq(await err(F), "Please pick how many reps you did.", "1RM: no reps");
+      await go(p); eq(await err(F), "Please pick your lift.", "1RM: no lift"); await pick(p, "lift", "other"); await go(p); eq((await err(F)).replace(/\u00a0/g, " "), "Please enter the weight and reps. If 225 lb for 5 reps is right, tap the weight.", "1RM: no weight");
+      await write(p, "weight", "0"); await go(p); ok(/^Please enter the weight and reps\./.test(await err(F)), "1RM: zero"); await write(p, "weight", "225"); await go(p); ok(/^Please enter the weight and reps\./.test(await err(F)), "1RM: no reps");
       await pick(p, "reps", "5"); await go(p); eq(await part(), "lvl-none", "strength: Other says which lifts have levels");
-      await p.fill("#weight", "9999"); await go(p); ok(/too heavy to be right/.test(await err(F)) && !await shown(p), "1RM: an impossible weight is a typo");
-      for (const l of ["squat", "bench", "deadlift"]) { await pick(p, "lift", l); await p.fill("#weight", "1250"); await go(p); ok(!await shown(p), "1RM: 1,250 lb " + l + " is a typo"); } await pick(p, "lift", "other");
-      const bad = []; for (const [w, r] of [["185", "5"], ["315", "5"], ["405", "2"], ["95", "10"], ["132", "7"]]) { await p.fill("#weight", w); await pick(p, "reps", r); await go(p); const row = await p.innerText("#r-table tr.hl td"); if (row !== w + " lb") bad.push([w, r, row]); }
+      await write(p, "weight", "9999"); await go(p); ok(/too heavy to be right/.test(await err(F)) && !await shown(p), "1RM: an impossible weight is a typo");
+      for (const l of ["squat", "bench", "deadlift"]) { await pick(p, "lift", l); await write(p, "weight", "1250"); await go(p); ok(!await shown(p), "1RM: 1,250 lb " + l + " is a typo"); } await pick(p, "lift", "other");
+      const bad = []; for (const [w, r] of [["185", "5"], ["315", "5"], ["405", "2"], ["95", "10"], ["132", "7"]]) { await write(p, "weight", w); await pick(p, "reps", r); await go(p); const row = await p.innerText("#r-table tr.hl td"); if (row !== w + " lb") bad.push([w, r, row]); }
       eq(bad, [], "1RM: the table's row for your set says what you lifted");
-      await p.fill("#weight", "225"); await pick(p, "reps", "5"); await pick(p, "lift", "bench"); await go(p); eq([await part(), await p.innerText("#results .big.main .k")], ["lvl-ask", "BENCH 1-REP MAX"], "strength: a lift with levels asks about you");
+      await write(p, "weight", "225"); await pick(p, "reps", "5"); await pick(p, "lift", "bench"); await go(p); eq([await part(), await p.innerText("#results .big.main .k")], ["lvl-ask", "BENCH 1-REP MAX"], "strength: a lift with levels asks about you");
       await p.click("#lvl-go"); eq(await err("#lvl"), "Please pick male or female.", "strength: no gender, no level"); await pick(p, "sex", "m");
       await p.click("#lvl-go"); eq([await part(), await err("#lvl")], ["lvl-ask", "Please enter your bodyweight."], "strength: no bodyweight, no level");
       for (const x of ["5", "1000"]) { await p.fill("#bw", x); await p.click("#lvl-go"); ok(await part() === "lvl-ask" && /between 66 and 660 lb/.test(await p.innerText("#lvl .form-error")), "strength: " + x + " lb is a typo"); }
@@ -136,12 +138,12 @@ const PAGES = {
       await p.click("#lvl-go"); await p.click(".next-card"); await p.waitForURL("**/muscle-gain-potential-calculator/"); await p.waitForTimeout(500); await p.goBack(); await p.waitForTimeout(900);
       eq([await shown(p), await part(), await p.innerText("#r-1rm"), await p.innerText("#r-level"), await p.inputValue("#weight")], [true, "lvl-out", "253", "Beginner", "225"], "1RM: Back brings the result back");
       await p.reload(); await p.waitForTimeout(900); eq([await shown(p), await part(), await p.innerText("#lvl-who")], [true, "lvl-out", "Male, 180 lb, under 35"], "1RM: a reload keeps it too");
-      await p.evaluate(() => scrollTo(0, 60)); await p.click("#reps [data-value=\"3\"]"); await go(p); await p.waitForTimeout(900);
+      await p.evaluate(() => scrollTo(0, 60)); await pick(p, "reps", "3"); await go(p); await p.waitForTimeout(900);
       ok(await p.evaluate(() => { const r = document.getElementById("lvl-card").getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }), "1RM: calculating again brings the level into view too");
       await p.click("#lvl-edit"); await p.fill("#bw", "66"); await p.click("#lvl-go"); eq(await part(), "lvl-out", "strength: 66 lb, the smallest it names, is allowed");
-      await p.click("#lvl-edit"); await p.fill("#bw", "180"); await p.selectOption("#age", "0.74"); await p.click("#lvl-go"); await p.click("#reps [data-value=\"1\"]"); await p.fill("#weight", "500"); await go(p);
+      await p.click("#lvl-edit"); await p.fill("#bw", "180"); await p.selectOption("#age", "0.74"); await p.click("#lvl-go"); await pick(p, "reps", "1"); await write(p, "weight", "500"); await go(p);
       eq([await p.innerText("#r-level"), await p.innerText("#r-level-m")], ["Elite", "About the top 10% of drug-free competitive powerlifters, adjusted for your age"], "strength: an older lifter's level says it's adjusted for age");
-      await p.click("#lvl-edit"); await p.fill("#bw", "180"); await p.selectOption("#age", "1"); await p.click("#lvl-go"); await pick(p, "units", "metric"); await pick(p, "lift", "bench"); await p.fill("#weight", "100"); await go(p);
+      await p.click("#lvl-edit"); await p.fill("#bw", "180"); await p.selectOption("#age", "1"); await p.click("#lvl-go"); await pick(p, "units", "metric"); await pick(p, "lift", "bench"); await write(p, "weight", "100"); await go(p);
       eq(await p.evaluate(() => [...document.querySelectorAll("#lvl-rungs li")].filter((l) => { const w = (e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }; return w(l.lastChild).left - w(l.firstChild).right < 6; }).map((l) => l.textContent)), [], "strength: a level's name and weight never touch, in kg");
       await p.context().close();
     },
@@ -149,7 +151,7 @@ const PAGES = {
       const p = await open("calorie-calculator-tdee"), n = (id) => p.evaluate((i) => parseInt(document.getElementById(i).textContent.replace(/[^\d]/g, ""), 10), id);
       // [sex, lb, body fat, steps, hours]: worked out here from the formula on its own, everyday movement being 15% of BMR and digesting food 10% of the total.
       for (const [sex, w, bf, steps, tile, hrs] of [["m", 175, 20, 7000, "0.5", 0.5], ["m", 175, 20, 1000, "0.5", 0.5], ["f", 150, 28, 9000, "3", 3], ["m", 200, 10, 12000, "7.5", 7.5], ["m", 300, 42, 7000, "5.5", 5.5]]) {
-        await pick(p, "sex", sex); await p.fill("#weight", String(w)); await slide(p, "bf", bf); await slide(p, "steps", steps); await pick(p, "hours", await p.evaluate((h) => [...document.querySelectorAll(".seg[data-name=hours] button")][["0.5", "3", "5.5", "7.5"].indexOf(h)].dataset.value, tile)); await go(p);
+        await pick(p, "sex", sex); await write(p, "weight", String(w)); await slide(p, "bf", bf); await slide(p, "steps", steps); await pick(p, "hours", await p.evaluate((h) => [...document.querySelectorAll(".seg[data-name=hours] button")][["0.5", "3", "5.5", "7.5"].indexOf(h)].dataset.value, tile)); await go(p);
         const bmr = 370 + 9.82 * w * (1 - bf / 100), neat = bmr * 0.15 + steps * 0.0005 * w / 2.20462, eat = bmr / 32 * hrs, want = (bmr + neat + eat) / 0.9, who = `TDEE ${sex} ${w} lb ${tile} h`;
         ok(Math.abs(await n("r-tdee") - want) <= 1, `${who}: ${await n("r-tdee")}, want ${Math.round(want)}`);
         const bar = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll("#r-legend strong")].map((e) => [e.textContent.split(" ")[0], parseInt(e.textContent.split(" ")[1], 10)])));
@@ -169,7 +171,7 @@ const PAGES = {
         ok(await shown(p), d + ": a result to come back to"); await p.evaluate(() => scrollTo(0, document.getElementById("results").getBoundingClientRect().top + scrollY + 60)); const was = await all(p), y = await used();
         await p.goto(BASE + "/"); await p.goBack(); await p.waitForTimeout(900); eq(await all(p), was, d + ": after Back"); ok(Math.abs(await used() - y) < 3, `${d}: back at the same place ${y} ${await used()}`);
         await p.reload(); await p.waitForTimeout(900); eq(await all(p), was, d + ": after a refresh");
-        const box = Object.keys(c.fill).find((k) => /weight|^bw/.test(k)); await p.fill("#" + box, "77"); ok(!await shown(p), d + ": a changed answer still clears it"); const now = await all(p);
+        const box = Object.keys(c.fill).find((k) => /weight|^bw/.test(k)); await write(p, box, "77"); ok(!await shown(p), d + ": a changed answer still clears it"); const now = await all(p);
         await p.goto(BASE + "/"); await p.goBack(); await p.waitForTimeout(900); eq(await all(p), now, d + ": no result up, none brought back");
         await p.goto(BASE + "/"); await p.goto(BASE + "/" + d + "/"); await p.waitForTimeout(700); eq([await p.inputValue("#" + box), await shown(p)], ["", false], d + ": arriving by a link starts fresh"); await p.context().close();
       }));
@@ -180,7 +182,7 @@ const PAGES = {
       await p.addInitScript(() => addEventListener("pagereveal", (e) => { if (!e.viewTransition) return; const t = window.__seen = { over: [], done: false };
         const look = () => { const old = document.getAnimations().find((a) => a.effect && /view-transition-old\(page-/.test(a.effect.pseudoElement || "")); if (old && old.playState === "running" && old.effect.getComputedTiming().progress < 0.8) [...document.querySelectorAll("main.wrap > *:not(.hero)")].forEach((n) => { if (+getComputedStyle(n).opacity > 0.15) t.over.push(n.className); }); };
         e.viewTransition.ready.then(() => { const f = () => { look(); if (!t.done) requestAnimationFrame(f); }; f(); }, () => {}); e.viewTransition.finished.then(() => { t.done = true; }); }));
-      await p.goto(BASE + "/calorie-calculator-tdee/"); await p.waitForTimeout(1500); await p.fill("#weight", "150"); await go(p); await p.waitForTimeout(1200); await p.click("a.next-card"); await p.waitForTimeout(1800); await p.goBack(); await p.waitForTimeout(1800);
+      await p.goto(BASE + "/calorie-calculator-tdee/"); await p.waitForTimeout(1500); await write(p, "weight", "150"); await go(p); await p.waitForTimeout(1200); await p.click("a.next-card"); await p.waitForTimeout(1800); await p.goBack(); await p.waitForTimeout(1800);
       const t = await p.evaluate(() => window.__seen); ok(t && t.done && !t.over.length, "the old page clears before the new one shows " + JSON.stringify(t && [...new Set(t.over)])); ok(await shown(p) && await p.evaluate(() => [...document.querySelectorAll("main.wrap > *")].every((n) => +getComputedStyle(n).opacity === 1)), "and then all of it is there"); await ctx.close();
     },
     async "height is asked for once, in the units picked"() {
@@ -212,7 +214,7 @@ const PAGES = {
       // Muscle potential: the empty box is named, typos are caught, and the bar's tag stays whole at both ends
       { const D = { "height-ft": "5", "height-in": "10", weight: "180", wrist: "7", ankle: "9" }, err = async (p) => (await p.locator("#form .error, #form [role=alert]").allInnerTexts()).join(" ");
         for (const [o, say, m] of [[{ ankle: "" }, "ankle", "an empty ankle"], [{ wrist: "" }, "wrist", "an empty wrist"], [{ weight: "" }, "weight", "an empty weight"], [{ "height-ft": "", "height-in": "" }, "height", "an empty height"],
-          [{ "height-in": "" }, "inches", "blank inches"], [{ wrist: "17.5" }, "wrist", "a wrist in cm"], [{ ankle: "22.5" }, "ankle", "an ankle in cm"], [{ "height-ft": "9" }, "height", "9 feet tall"], [{ "height-in": "14" }, "inches", "14 inches"], [{ weight: "1000" }, "weight", "1000 lb"], [{}, "training", "no training years"]]) {
+          [{ "height-in": "" }, "height", "blank inches"], [{ wrist: "17.5" }, "wrist", "a wrist in cm"], [{ ankle: "22.5" }, "ankle", "an ankle in cm"], [{ "height-ft": "9" }, "height", "9 feet tall"], [{ "height-in": "14" }, "inches", "14 inches"], [{ weight: "1000" }, "weight", "1000 lb"], [{}, "training", "no training years"]]) {
           const p = await open("muscle-gain-potential-calculator"); await fill(p, { ...D, ...o, bf: "20" }); if (m !== "no training years") await pick(p, "years", "0"); await go(p); const t = (await err(p)).toLowerCase();
           ok(t.includes(say) && !await shown(p), "muscle: " + m + " is named, no result (" + t + ")"); await p.context().close(); }
         for (const w of [320, 390, 1280]) for (const [bf, lb, m] of [["8", "205", "at the maximum"], ["9", "190", "near it"], ["35", "130", "far below"]]) {
@@ -222,7 +224,7 @@ const PAGES = {
           eq(r, { one: true, inside: true, clear: true, cut: [], wide: 0, zero: false }, "muscle: the bar " + m + " at " + w); await p.context().close(); } }
       { const D = { "height-ft": "5", "height-in": "10", weight: "220", wrist: "7", ankle: "9" }, M = "muscle-gain-potential-calculator";
         let p = await open(M); await fill(p, { ...D, weight: "100" }); await slide(p, "bf", "60"); await pick(p, "years", "0"); await go(p); ok(!await shown(p), "muscle: 100 lb at 60% is questioned"); await p.context().close();
-        p = await open(M); await pick(p, "sex", "f"); await fill(p, { ...D, weight: "150" }); await slide(p, "bf", "4"); await pick(p, "years", "0"); eq(await p.evaluate(() => [document.getElementById("bf").value, document.getElementById("bf-out").textContent, document.getElementById("bf-low").textContent]), ["8", "8", "8%"], "muscle: a woman's slider starts at 8%"); await pick(p, "sex", "m"); await slide(p, "bf", "4"); await pick(p, "sex", "f"); eq(await p.innerText("#bf-out"), "8", "muscle: 4% as a man moves up to 8% as a woman"); await slide(p, "bf", "25"); await p.fill("#tbf", "5"); await go(p); ok(!await shown(p), "muscle: and a 5% target"); await p.fill("#tbf", "20"); await go(p); ok(await shown(p), "muscle: 25% to 20% is fine"); await p.context().close();
+        p = await open(M); await pick(p, "sex", "f"); await fill(p, { ...D, weight: "150" }); await slide(p, "bf", "4"); await pick(p, "years", "0"); eq(await p.evaluate(() => [document.getElementById("bf").value, document.getElementById("bf-out").textContent, document.getElementById("bf-low").textContent]), ["8", "8", "8%"], "muscle: a woman's slider starts at 8%"); await pick(p, "sex", "m"); await slide(p, "bf", "4"); await pick(p, "sex", "f"); eq(await p.innerText("#bf-out"), "8", "muscle: 4% as a man moves up to 8% as a woman"); await slide(p, "bf", "25"); await write(p, "tbf", "5"); await go(p); ok(!await shown(p), "muscle: and a 5% target"); await write(p, "tbf", "20"); await go(p); ok(await shown(p), "muscle: 25% to 20% is fine"); await p.context().close();
         for (const [y, bf, want] of [["0", "28", true], ["3", "28", false], ["0", "36", false]]) { p = await open(M); await fill(p, D); await slide(p, "bf", bf); await pick(p, "years", y); await go(p); eq(await p.locator("#r-check").isVisible(), want, `muscle: a heavy beginner is asked about body fat (${y}, ${bf}%)`); await p.context().close(); }
         // Body fat is the visitor's to set, as on Where Do You Rank: grey and not counted until it's moved, tapped where it stands or picked from the pictures
         const fat = (p) => p.evaluate(() => { const f = document.getElementById("bf"); return [f.closest(".field").classList.contains("is-unset"), document.getElementById("bf-out").textContent, document.querySelectorAll('.bf-card[aria-pressed="true"]').length]; });
@@ -235,7 +237,7 @@ const PAGES = {
         p = await open(M); await pick(p, "sex", "f"); await fill(p, D); await p.reload(); await p.waitForTimeout(900); eq(await fat(p), [true, "28", 0], "muscle: a refresh doesn't set it for them");
         await p.evaluate(() => { const b = document.getElementById("bf"), ev = (t) => b.dispatchEvent(new PointerEvent(t, { bubbles: true })); ev("pointerdown"); b.value = 40; b.dispatchEvent(new Event("input", { bubbles: true })); ev("pointercancel"); }); eq(await fat(p), [true, "28", 0], "muscle: a scroll that starts on it doesn't set it"); await p.context().close();
         // The target body fat changes the goal weight and nothing else
-        for (const s of ["m", "f"]) { const got = []; p = await open(M); await pick(p, "sex", s); await fill(p, { ...D, weight: "160", bf: "25" }); await pick(p, "years", "0"); for (const t of ["8", "10", "20", "40"]) { await p.fill("#tbf", t); await go(p); got.push(await p.evaluate(() => { const c = (n) => document.querySelectorAll("#r-table tr")[n].innerText; return [document.getElementById("r-left").textContent + document.getElementById("r-pct").textContent + c(1) + document.getElementById("r-timeline").textContent, parseFloat(c(0).match(/[\d.]+/)[0])]; })); }
+        for (const s of ["m", "f"]) { const got = []; p = await open(M); await pick(p, "sex", s); await fill(p, { ...D, weight: "160", bf: "25" }); await pick(p, "years", "0"); for (const t of ["8", "10", "20", "40"]) { await write(p, "tbf", t); await go(p); got.push(await p.evaluate(() => { const c = (n) => document.querySelectorAll("#r-table tr")[n].innerText; return [document.getElementById("r-left").textContent + document.getElementById("r-pct").textContent + c(1) + document.getElementById("r-timeline").textContent, parseFloat(c(0).match(/[\d.]+/)[0])]; })); }
           eq(new Set(got.map((g) => g[0])).size, 1, "muscle: a higher target isn't more muscle, " + s); ok(got.every((g, i) => !i || g[1] > got[i - 1][1]), "muscle: it's a heavier goal weight, " + s + " " + got.map((g) => g[1])); await p.context().close(); }
         // Calculate at the very bottom of the screen: the message comes up into view on every calculator, it isn't left below the edge
         for (const d of Object.keys(PAGES)) for (const h of [844, 420]) { p = await open(d); await p.setViewportSize({ width: 390, height: h }); for (const s of PAGES[d].set || []) await pick(p, ...s);
@@ -255,7 +257,7 @@ const PAGES = {
         for (const [k, v] of [["wrist", "11"], ["ankle", "15"]]) { p = await open(M); await fill(p, { ...D, bf: "20", [k]: v }); await pick(p, "years", "0"); await go(p); ok(!await shown(p) && (await p.innerText(".form-error.at-button")).includes("check your " + k), "muscle: a " + v + " in " + k + " is questioned"); await p.context().close(); }
         // An error about a box that's off the screen offers the way there; one that's in view doesn't
         p = await open(M); await go(p); await p.click(".err-go"); await p.waitForTimeout(300);
-        eq(await p.evaluate(() => { const r = document.getElementById("height-ft").getBoundingClientRect(); return [r.top > 0 && r.bottom < innerHeight, document.activeElement.id]; }), [true, "height-ft"], "muscle: Show me goes to the empty box");
+        eq(await p.evaluate(() => { const r = document.getElementById("height-dial").getBoundingClientRect(); return [r.top > 0 && r.bottom < innerHeight, document.activeElement.closest(".dial")?.id]; }), [true, "height-dial"], "muscle: Show me goes to the ruler that isn't set");
         await fill(p, { ...D, bf: "20" }); await go(p); eq(await p.locator(".err-go").count(), 0, "muscle: no Show me for a question that's in view"); await p.context().close();
         // "Get my calories" takes the body along, in either unit, and only that once
         for (const u of ["imperial", "metric"]) { p = await open(M); await pick(p, "units", "imperial"); await fill(p, D); await pick(p, "units", u); await pick(p, "sex", "f"); await slide(p, "bf", "33"); await pick(p, "years", "1"); await go(p); ok(await shown(p), "muscle: a result to carry on from, " + u);
@@ -263,15 +265,15 @@ const PAGES = {
           const got = () => p.evaluate(() => [document.getElementById("weight").value, document.getElementById("bf").value, document.getElementById("bf-out").textContent, document.querySelector('[data-name="sex"]').dataset.value, document.querySelector('[data-name="units"]').dataset.value, document.getElementById("results").hidden]);
           eq(await got(), [u === "metric" ? "99.8" : "220", "33", "33", "f", u, true], "calories: starts with the same body, " + u);
           await p.goto(BASE + "/calorie-calculator-tdee/"); await p.waitForTimeout(700); eq((await got())[0], "", "calories: opened by itself, it starts empty"); await p.context().close(); } }
-      for (const pg of ["muscle-gain-potential-calculator"]) { const p = await open(pg), vis = () => p.evaluate(() => [...document.querySelectorAll('[id^="height-"]')].filter((e) => e.offsetParent).map((e) => e.id).join());
-        await pick(p, "units", "imperial"); eq(await vis(), "height-ft,height-in", pg + ": feet and inches"); await pick(p, "units", "metric"); eq(await vis(), "height-cm", pg + ": only cm"); await p.context().close(); }
+      for (const pg of ["muscle-gain-potential-calculator"]) { const p = await open(pg), vis = () => p.getAttribute("#height-dial [role=slider]", "aria-valuetext");
+        await pick(p, "units", "imperial"); eq(await vis(), "5'9\", not set yet", pg + ": feet and inches"); await pick(p, "units", "metric"); eq(await vis(), "175 cm, not set yet", pg + ": only cm"); await p.context().close(); }
     },
     async "TDEE: no target below BMR"() {
       const p = await open("calorie-calculator-tdee"), n = (id) => p.evaluate((i) => { const e = document.getElementById(i); return parseInt((e.dataset.final || e.textContent).replace(/[^\d]/g, ""), 10); }, id), t = (id) => p.innerText("#" + id);
       let floors = 0, greys = 0, seen = 0; const bad = [];
       const state = () => p.evaluate(() => { const q = (i) => document.getElementById(i), vis = (i) => !q(i).hidden; return { b: [...document.querySelectorAll("#g-pace button")].map((b) => [b.textContent, b.disabled, b.getAttribute("aria-pressed") === "true"]), note: vis("g-low") ? q("g-low").textContent : "", tip: vis("g-tip") ? q("g-tip").textContent : "", rate: q("g-rate").textContent }; });
       for (const [sex, w, bf, steps, hours] of [["f", 155, 33, 4000, "0.5"], ["m", 185, 22, 8000, "3"], ["m", 200, 9, 14000, "7.5"], ["f", 98, 40, 1000, "0.5"], ["m", 320, 45, 1000, "0.5"], ["m", 180, 20, 7000, "5.5"], ["f", 110, 33, 3000, "0.5"]]) {
-        await pick(p, "sex", sex); await p.fill("#weight", String(w)); await slide(p, "bf", bf); await slide(p, "steps", steps); await pick(p, "hours", hours); await go(p); const bmr = await n("r-bmr"), tdee = await n("r-tdee"), who = [sex, w];
+        await pick(p, "sex", sex); await write(p, "weight", String(w)); await slide(p, "bf", bf); await slide(p, "steps", steps); await pick(p, "hours", hours); await go(p); const bmr = await n("r-bmr"), tdee = await n("r-tdee"), who = [sex, w];
         for (const goal of ["cut", "bulk", "recomp"]) { await pick(p, "goal", goal); const s0 = await state(), low = s0.b.filter((x) => x[1]).map((x) => x[0]);
           // What each pace asks for: the slowest is always there and stops at BMR; a faster one is greyed out exactly when it asks for less.
           const asks = goal === "cut" ? [0.5, 0.75, 1].map((r) => tdee - w * r / 100 * 500) : (goal === "bulk" ? [1.08, 1.15, 1.3] : [0.92, 1, 1.08]).map((k) => tdee * k);
@@ -292,7 +294,7 @@ const PAGES = {
       ok(floors && greys > 6 && seen > 30 && !bad.length, `TDEE: ${seen} targets, ${greys} paces greyed out, ${floors} at BMR, wrong: ${JSON.stringify(bad.slice(0, 4))}`);
       // Fast, then answers that make it too low: the fastest that fits takes its place, and Fast comes back when it fits again.
       const sel = async () => (await state()).b.filter((x) => x[2]).map((x) => x[0])[0] || "none";
-      await pick(p, "sex", "m"); await p.fill("#weight", "180"); await slide(p, "bf", 28); await slide(p, "steps", 1000); await pick(p, "hours", "7.5"); await go(p); await pick(p, "goal", "cut"); await p.click("#g-pace button >> nth=2"); const got = [await sel()];
+      await pick(p, "sex", "m"); await write(p, "weight", "180"); await slide(p, "bf", 28); await slide(p, "steps", 1000); await pick(p, "hours", "7.5"); await go(p); await pick(p, "goal", "cut"); await p.click("#g-pace button >> nth=2"); const got = [await sel()];
       for (const h of ["5.5", "3", "0.5", "7.5"]) { await pick(p, "hours", h); await go(p); got.push(await sel()); }
       eq(got, ["Fast", "Moderate", "Slow", "Slow", "Fast"], "TDEE: a pace that stops fitting steps down, and comes back");
       ok(!/(at your BMR to|right at it|pace slider)/i.test(await p.evaluate(() => document.querySelector("main, body").textContent)), "TDEE: the page never warns against the target it can give");

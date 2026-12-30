@@ -64,10 +64,12 @@ async function setup(browser, o = {}) {
   const page = await ctx.newPage(); const errors = []; page.on("pageerror", (e) => errors.push(e.message));
   return { ctx, page, posts, errors };
 }
+// A box or a row of choices under a ruler (dial.js) is hidden and is set as the ruler does; tests/dial.browser.js works the rulers by hand.
+const write = async (p, id, v) => { const b = p.locator("#" + id); if (await b.isVisible()) return b.fill(v); await b.evaluate((e, x) => { e.value = x; e.dispatchEvent(new Event("input", { bubbles: true })); }, v); };
 async function calc(page, c) {
   await page.goto(BASE + c.path); await page.waitForTimeout(900);
-  for (const [k, v] of Object.entries(c.seg || {})) await page.click(`.seg[data-name="${k}"] button[data-value="${v}"]`).catch(() => {});
-  for (const [k, v] of Object.entries(c.fill)) await page.fill("#" + k, v);
+  for (const [k, v] of Object.entries(c.seg || {})) { const b = page.locator(`.seg[data-name="${k}"] button[data-value="${v}"]`); await ((await b.isVisible()) ? b.click() : b.evaluate((e) => e.click())).catch(() => {}); }
+  for (const [k, v] of Object.entries(c.fill)) await write(page, k, v);
   await page.click('#form button[type="submit"], #form .calc-btn');
   await page.waitForTimeout(700);
   await page.evaluate(() => window.Bloom && window.Bloom.finishCount && window.Bloom.finishCount());
@@ -83,7 +85,7 @@ const saveBtn = (page) => page.locator('.bm-save button[data-act="save"], .bm-sa
     await calc(page, c);
     const shown = await head(page, c.head);
     const before = await page.$eval("#" + c.change[0], (e) => e.value);
-    await page.fill("#" + c.change[0], c.change[1]);
+    await write(page, c.change[0], c.change[1]);
     await page.waitForTimeout(300);
     // a Save that can be pressed: main's calc.js hides the whole result when an answer changes (2026-12-23), card included
     const btn = saveBtn(page); const can = await btn.count() && await btn.isVisible() && await btn.isEnabled();
