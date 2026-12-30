@@ -1546,3 +1546,6 @@
     Promise.all(waits).then(function () { requestAnimationFrame(function () { requestAnimationFrame(window.bloomShow); }); });
   }
 })();
+
+// An iPhone shows a pressed state (:active) only on a page that listens for touches. Nothing happens here, and nothing waits for it.
+document.addEventListener("touchstart", function () {}, { passive: true });

@@ -497,27 +497,32 @@
   function snapshot() {
     var own = window.BMSaveSource && window.BMSaveSource.snapshot();
     if (own) return { inputs: fit(own.inputs), results: fit(own.results) };
-    var form = document.getElementById("form"), results = document.getElementById("results");
-    var inputs = {}, out = {};
-    if (window.Bloom && window.Bloom.finishCount) window.Bloom.finishCount();   // never save a number mid count-up
-    if (form) {
-      form.querySelectorAll(".seg[data-name]").forEach(function (g) {
-        if (g.dataset.value != null) inputs[g.dataset.name] = g.dataset.value;
-      });
-      form.querySelectorAll("select[id]").forEach(function (e) { inputs[e.id] = e.value; });
-      form.querySelectorAll("input[id]").forEach(function (e) {
-        if (e.closest(".bm-save")) return;
-        if (e.type === "number" || e.type === "range") { if (e.value !== "") inputs[e.id] = parseFloat(e.value); }
-        else if (e.type === "checkbox") inputs[e.id] = e.checked;
-        else if (e.type === "date" && e.value) inputs[e.id] = e.value;   // a local calendar date, kept as typed (no time zone shift)
-      });
-    }
-    if (results) {
-      results.querySelectorAll('[id^="r-"], [id^="g-"]').forEach(function (e) {
-        if (e.tagName === "INPUT" || e.closest("[hidden]")) return;
-        var t = ((e.dataset && e.dataset.final) || e.textContent || "").replace(/\s+/g, " ").trim();
-        if (t) out[e.id.replace(/-/g, "_")] = t.slice(0, 600);
-      });
+    // Never save a number mid count-up. The card reads the result as soon as it is drawn, so the count has to go on afterwards.
+    var B = window.Bloom;
+    return B && B.finalNumbers ? B.finalNumbers(read) : read();
+    function read() {
+      var form = document.getElementById("form"), results = document.getElementById("results");
+      var inputs = {}, out = {};
+      if (form) {
+        form.querySelectorAll(".seg[data-name]").forEach(function (g) {
+          if (g.dataset.value != null) inputs[g.dataset.name] = g.dataset.value;
+        });
+        form.querySelectorAll("select[id]").forEach(function (e) { inputs[e.id] = e.value; });
+        form.querySelectorAll("input[id]").forEach(function (e) {
+          if (e.closest(".bm-save")) return;
+          if (e.type === "number" || e.type === "range") { if (e.value !== "") inputs[e.id] = parseFloat(e.value); }
+          else if (e.type === "checkbox") inputs[e.id] = e.checked;
+          else if (e.type === "date" && e.value) inputs[e.id] = e.value;   // a local calendar date, kept as typed (no time zone shift)
+        });
+      }
+      if (results) {
+        results.querySelectorAll('[id^="r-"], [id^="g-"]').forEach(function (e) {
+          if (e.tagName === "INPUT" || e.closest("[hidden]")) return;
+          var t = ((e.dataset && e.dataset.final) || e.textContent || "").replace(/\s+/g, " ").trim();
+          if (t) out[e.id.replace(/-/g, "_")] = t.slice(0, 600);
+        });
+      }
+      return { inputs: fit(inputs), results: fit(out) };
     }
     // Stay under the database's 8 KB limit: drop the longest text first (big tables), never the headline numbers.
     function fit(o) {
@@ -528,7 +533,6 @@
       }
       return o;
     }
-    return { inputs: fit(inputs), results: fit(out) };
   }
 
   // ---------- the "Save this to your profile" card, under each result ----------

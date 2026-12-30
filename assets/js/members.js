@@ -1,6 +1,6 @@
 // Members area (private beta): the shell shared by Profile, Weight and (allowlisted Habits testers only) Habits.
 //   BMMembers.shell(A, { tab, back })  compact header (wordmark + settings, back on inner screens) and the tab bar
-//   BMMembers.sheet(html, opts)        a bottom sheet (opens in 620 ms, closes in 610 ms)
+//   BMMembers.sheet(html, opts)        a bottom sheet (opens in 340 ms, closes in 240 ms)
 //   BMMembers.logWeight(opts)          the one weigh-in sheet used by Profile and Weight (BMWeightStore)
 //   BMMembers.habitsAllowed(A)         true when the database's Habits mode lets this account in (habit_me.access)
 // Nothing here runs for signed-out visitors or with the accounts switch off: pages call shell() once signed in.
@@ -426,7 +426,7 @@
         if (!o.returnFocus && opener && opener.focus && document.contains(opener)) opener.focus();
         if (o.onClose) o.onClose(val);
         if (o.returnFocus) o.returnFocus();
-      }, reduced ? 0 : 600);
+      }, reduced ? 0 : 230);
     }
     // A tap outside the panel closes it only when the press also started outside, and not in the first moments after
     // opening: the second tap of a double tap on the button that opened it lands on the backdrop and must not close it.

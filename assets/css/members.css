@@ -199,10 +199,10 @@ dialog.mb-sheet {
   background: #fff; color: var(--mb-ink); box-shadow: 0 -2px 0 #1d1b2e, 0 -12px 40px rgba(29, 27, 46, .18);
 }
 dialog.mb-sheet::backdrop { background: rgba(29, 27, 46, .34); }
-dialog.mb-sheet.mb-in { animation: mb-sheet-in 620ms cubic-bezier(.22, 1, .36, 1) both; }
-dialog.mb-sheet.mb-in::backdrop { animation: mb-fade 620ms ease both; }
-dialog.mb-sheet.mb-out { animation: mb-sheet-out 610ms cubic-bezier(.65, 0, .35, 1) both; }
-dialog.mb-sheet.mb-out::backdrop { animation: mb-fade 610ms ease reverse both; }
+dialog.mb-sheet.mb-in { animation: mb-sheet-in 340ms cubic-bezier(.22, 1, .36, 1) both; }      /* the pace of Where Do You Rank's sheet, so a sheet is one thing across the site */
+dialog.mb-sheet.mb-in::backdrop { animation: mb-fade 260ms ease-out both; }
+dialog.mb-sheet.mb-out { animation: mb-sheet-out 240ms cubic-bezier(.5, 0, .8, .4) both; }
+dialog.mb-sheet.mb-out::backdrop { animation: mb-fade 240ms ease-out reverse both; }
 @keyframes mb-sheet-in { from { transform: translateY(100%); } to { transform: none; } }
 @keyframes mb-sheet-out { from { transform: none; } to { transform: translateY(100%); } }
 @keyframes mb-fade { from { opacity: 0; } to { opacity: 1; } }
