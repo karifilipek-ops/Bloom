@@ -2,7 +2,7 @@
 // The saved record's inputs and results must belong to the same calculation (no stale pairing), on all 8 calculators.
 // Also: storage blocked, a failed write, a slow write and repeated taps. Supabase is replaced by a local stand-in.
 // Needs the site served on BASE (default http://localhost:8765). Run: node tests/save-consistency.browser.js
-const { chromium } = require("playwright");
+const { chromium } = require("playwright"), { shut } = require("./lib/orm-sheet.js");
 const BASE = process.env.BASE || "http://localhost:8765";
 // The local copy is a test host: it signs in to the staging project named by /api/habits/env (faked here), never to
 // production. Every case also checks that nothing went to the production project.
@@ -71,7 +71,7 @@ async function calc(page, c) {
   for (const [k, v] of Object.entries(c.seg || {})) { const b = page.locator(`.seg[data-name="${k}"] button[data-value="${v}"]`); await ((await b.isVisible()) ? b.click() : b.evaluate((e) => e.click())).catch(() => {}); }
   for (const [k, v] of Object.entries(c.fill)) await write(page, k, v);
   await page.click('#form button[type="submit"], #form .calc-btn');
-  await page.waitForTimeout(700);
+  await page.waitForTimeout(700); await shut(page);
   await page.evaluate(() => window.Bloom && window.Bloom.finishCount && window.Bloom.finishCount());
 }
 const head = (page, sel) => page.$eval(sel, (e) => (e.dataset.final || e.textContent).replace(/\s+/g, " ").trim()).catch(() => null);
@@ -103,7 +103,7 @@ const saveBtn = (page) => page.locator('.bm-save button[data-act="save"], .bm-sa
     const stale = await page.locator(".bm-save[data-state='stale'], .bm-save .bm-save-stale").count();
     ok(stale > 0, `${name}: the save card says the result is out of date`);
     // recalculate, then a save must carry the new input and the new result together
-    await page.click('#form button[type="submit"], #form .calc-btn'); await page.waitForTimeout(700);
+    await page.click('#form button[type="submit"], #form .calc-btn'); await page.waitForTimeout(700); await shut(page);
     await page.evaluate(() => window.Bloom && window.Bloom.finishCount && window.Bloom.finishCount());
     const shown2 = await head(page, c.head);
     const b2 = saveBtn(page); if (await b2.count()) { await b2.click(); await page.waitForTimeout(600); }

@@ -1,7 +1,7 @@
 // Browser test: what the calculators do with your answers. Switching units converts the numbers, a changed answer clears the
 // old result, the strength levels agree with the table, no calorie target goes below BMR, and no result widens a phone's page.
 //   npm ci, then node tests/answers.browser.js
-const { chromium } = require("playwright");
+const { chromium } = require("playwright"), { shut } = require("./lib/orm-sheet.js");
 const fs = require("fs"), path_ = require("path"), ROOT = path_.join(__dirname, ".."), BASE = "https://www.bodymath.io";
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; if (process.env.VERBOSE) console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
@@ -32,7 +32,7 @@ const PAGES = {
   const write = async (p, id, v) => { const b = p.locator("#" + id); if (await b.isVisible()) return b.fill(v); await b.evaluate((e, x) => { e.value = x; e.dispatchEvent(new Event("input", { bubbles: true })); }, v); };
   const fill = async (p, o) => { for (const [k, v] of Object.entries(o)) await write(p, k, v); };
   const read = (p, o) => p.evaluate((ids) => Object.fromEntries(ids.map((i) => [i, document.getElementById(i).value])), Object.keys(o));
-  const go = async (p) => { await p.click('#form button[type="submit"]'); await p.waitForTimeout(60); };
+  const go = async (p) => { await p.click('#form button[type="submit"]'); await p.waitForTimeout(60); await shut(p); };
   const shown = (p) => p.locator("#results").isVisible();
   const slide = (p, id, v) => p.evaluate(([i, x]) => { const e = document.getElementById(i); e.value = x; e.dispatchEvent(new Event("input", { bubbles: true })); }, [id, v]);
 
@@ -86,7 +86,7 @@ const PAGES = {
         for (const s of c.set || []) await pick(p, ...s); await fill(p, c.fill); const bad = [];
         for (const y of [0.15, 0.5, 0.85]) { await p.evaluate((f) => { const b = document.querySelector('#form button[type="submit"]').getBoundingClientRect(); window.scrollBy(0, b.top - innerHeight * f); }, y);
           await p.evaluate(() => document.querySelector('#form button[type="submit"]').click()); await p.waitForTimeout(80);
-          const v = await p.evaluate(() => { const r = (document.querySelector("#results .big.main .v") || document.querySelector("#results .v")).getBoundingClientRect(); return [Math.round(r.top), Math.round(r.bottom), innerHeight]; }); if (v[0] < 0 || v[1] > v[2]) bad.push([y, ...v]); }
+          const v = await p.evaluate(() => { const sheet = document.querySelector("#orm-sheet[open]"), e = sheet ? document.getElementById("orm-chart") : document.querySelector("#results .big.main .v") || document.querySelector("#results .v"), r = e.getBoundingClientRect(); if (sheet) { sheet.querySelector(".orm-x").click(); return [Math.round(r.top), Math.round(r.top + r.height * 0.42), innerHeight]; } return [Math.round(r.top), Math.round(r.bottom), innerHeight]; }); if (v[0] < 0 || v[1] > v[2]) bad.push([y, ...v]); }
         ok(!bad.length, `${d}: ${w}x${h} the number is on screen ${JSON.stringify(bad)}`); await p.context().close(); }
     },
     async "the distance unit on the 12-minute run"() {
@@ -110,7 +110,7 @@ const PAGES = {
               const rungs = [...document.querySelectorAll("#lvl-rungs li")].reverse().map((x) => parseFloat(x.lastChild.textContent.replace(/,/g, ""))).filter((x) => x), me = q("#lvl-rungs .me"), at = +$("lvl").style.getPropertyValue("--at") * (me && me.firstChild.textContent === "Untrained" ? 6 : 5);
               const step = Math.max(0, N.indexOf(want)), spot = at > step && at < step + 1 && (d !== under || !/^1 lb/.test(line) || at > step + 0.85);      // the "You" tag is inside its own step
               out.push([lvl === want && !/^0 /.test(line) && (d !== under || line.startsWith(-under + " ")) && String(rungs) === String(table[k]) && (me ? me.firstChild.textContent : "Untrained") === want && spot, l, table[k][i] + d, lvl, line, at]); })); });
-            return out; }, [sex, bw]);
+            return out; }, [sex, bw]); await shut(p);
           r.forEach((x) => { n++; if (!x[0]) wrong.push([u, sex, bw, ...x.slice(1)]); }); } }
       ok(n === 900 && !wrong.length, `strength: ${n} lifts on and just under the ladder's numbers, ${wrong.length} wrong ${JSON.stringify(wrong.slice(0, 3))}`);
       const lvl = () => p.innerText("#r-level"); await pick(p, "units", "imperial"); await pick(p, "lift", "squat"); await write(p, "weight", "225"); await go(p); await p.click("#lvl-edit"); await pick(p, "sex", "m"); await p.selectOption("#age", "1"); await p.fill("#bw", "180"); await p.click("#lvl-go");

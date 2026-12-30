@@ -1,7 +1,7 @@
 // Browser test: the rulers on 1-Rep Max and Muscle Gain Potential, worked by hand: dragged, tapped, typed in, by keyboard, across units, after an
 // error, after Back, and with a thumb that only meant to scroll. (The rank tool's ruler has its own tests in where-do-you-rank.browser.js.)
 //   npm ci, then node tests/dial.browser.js [part of a case's name]
-const { chromium } = require("playwright");
+const { chromium } = require("playwright"), { shut } = require("./lib/orm-sheet.js");
 const fs = require("fs"), path_ = require("path"), ROOT = path_.join(__dirname, ".."), BASE = "https://www.bodymath.io";
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; if (process.env.VERBOSE) console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
@@ -20,7 +20,7 @@ async function open(dir, o = {}) {
   return { p, ctx, at, touch, tap: (id, part) => p.click(sel(id, part)), key: (id, k, part = "weight") => p.press(sel(id, part), k),
     says: (id) => p.$$eval(`#${id}-dial [aria-valuetext]`, (l) => l.map((n) => n.getAttribute("aria-valuetext")).join(" | ")),
     boxes: () => p.evaluate(() => Object.fromEntries([...document.querySelectorAll("#form .dial ~ [hidden] input, #form .dial ~ [hidden] .seg")].map((e) => [e.id, e.value ?? e.dataset.value ?? ""]).filter((x) => x[1] !== ""))),
-    go: async () => { await p.click('#form button[type="submit"]'); await p.waitForTimeout(80); return ((await p.locator("#form > .calc-sec:last-of-type .form-error:visible, #form > .form-error:visible, #form .form-error:visible").first().textContent({ timeout: 300 }).catch(() => "")) || "").replace(/\u00a0/g, " ").replace(/\s*Show me$/, "").trim(); },
+    go: async () => { await p.click('#form button[type="submit"]'); await p.waitForTimeout(80); await shut(p); return ((await p.locator("#form > .calc-sec:last-of-type .form-error:visible, #form > .form-error:visible, #form .form-error:visible").first().textContent({ timeout: 300 }).catch(() => "")) || "").replace(/\u00a0/g, " ").replace(/\s*Show me$/, "").trim(); },
     swipe: async (id, by, n, gap = 16) => { const [x, y] = await at(id), t = Date.now() / 1000; await touch("touchStart", x, y, t); for (let i = 1; i <= n; i++) await touch("touchMove", x + by * i / n, y, t + i * gap / 1000); await touch("touchEnd", 0, 0, t + (n * gap + (gap > 10 ? 110 : 4)) / 1000); await p.waitForTimeout(60); } };      // slow: a pause before letting go, so it doesn't coast
 }
 const CASES = {
@@ -37,7 +37,7 @@ const CASES = {
     const t = await open(MAX); await t.p.click("[data-value=bench]"); eq(await t.go(), "Please enter the weight and reps. If 225 lb for 5 reps is right, tap the weight.", "both are asked for at once");
     await t.swipe("set", -39, 12); eq([await t.says("set"), await t.boxes()], ["240 lb | 5 reps", { weight: "240", reps: "5" }], "three marks along, and the reps come with it"); ok(await t.p.evaluate(() => buzz) >= 3, "with a tick for each");
     await t.tap("set", "r+"); await t.tap("set", "w-"); eq(await t.boxes(), { weight: "235", reps: "6" }, "+ and -"); for (let i = 0; i < 6; i++) await t.key("set", "ArrowRight", "reps"); eq((await t.boxes()).reps, "10", "ten reps at the most"); await t.key("set", "Home", "reps"); eq(await t.says("set"), "235 lb | 1 rep", "one at the least");
-    await t.tap("set", "number"); await t.p.fill("#set-dial .dial-exact", "227.5"); await t.p.keyboard.press("Enter"); await t.p.waitForTimeout(80); eq((await t.boxes()).weight, "227.5", "an exact weight is kept");
+    await t.tap("set", "number"); await t.p.fill("#set-dial .dial-exact", "227.5"); await t.p.keyboard.press("Enter"); await t.p.waitForTimeout(80); ok(await shut(t.p), "Enter calculates"); eq((await t.boxes()).weight, "227.5", "an exact weight is kept");
     await t.p.click("[data-name=units] [data-value=metric]"); eq([await t.says("set"), (await t.boxes()).weight], ["103.2 kg | 1 rep", "103.2"], "in kg"); await t.p.click("[data-name=units] [data-value=imperial]"); eq((await t.boxes()).weight, "227.5", "and back, as typed");
     eq(await t.go(), "", "it answers"); ok(await t.p.locator("#results").isVisible(), "with a result"); await t.ctx.close();
   },

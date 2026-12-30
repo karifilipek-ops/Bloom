@@ -20,7 +20,7 @@ const CALCS = [["/calorie-calculator-tdee/", { weight: "180" }], ["/protein-calc
       await p.goto(m.BASE + u); await sleep(900);
       for (const [k, v] of Object.entries(seg || {})) await p.evaluate(([k, v]) => { const b = document.querySelector(`.seg[data-name="${k}"] button[data-value="${v}"]`); if (b) b.click(); }, [k, v]);
       for (const [k, v] of Object.entries(fill)) await write(p, k, v);
-      await p.click("#form button[type=submit]"); await sleep(900);
+      await p.click("#form button[type=submit]"); await sleep(900); await require("./lib/orm-sheet.js").shut(p);
       if (await p.evaluate(() => { const e = document.querySelector("#results"); return !!e && !e.hidden && e.getBoundingClientRect().height > 50; })) n++;
     }
     ok(n === CALCS.length, "all " + CALCS.length + " calculators give a result signed out (" + n + "/" + CALCS.length + ")");   // six since Strength Standards joined 1-Rep Max (main, 2026-12-23)

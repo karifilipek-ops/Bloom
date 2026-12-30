@@ -30,6 +30,7 @@
   <link rel="stylesheet" href="/assets/css/site.css">
   <link rel="stylesheet" href="/assets/css/day.css">
   <link rel="stylesheet" href="/assets/css/dial.css">
+  <link rel="stylesheet" href="/assets/css/orm-sheet.css">
   <meta name="theme-color" content="#e7ebf8">
   <link rel="expect" href="#sky-ready" blocking="render">
   <script type="application/ld+json" data-seo>
@@ -230,6 +231,14 @@
     </section>
   </main>
 
+  <!-- The result, in a sheet (orm-sheet.mjs). The strength level, the save card and the table of reps stay on the page under it. -->
+  <dialog class="orm-sheet ph-no-capture" id="orm-sheet" aria-labelledby="orm-name"><div class="orm-in">
+    <div class="orm-top"><img id="orm-icon" src="/assets/icons/1rm.svg" alt="" width="26" height="26"><h2 id="orm-name" tabindex="-1" autofocus>Bench Press</h2><button type="button" class="orm-x" aria-label="Close"><svg viewBox="0 0 33 33" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M11 11l11 11M11 22l11-11"/></svg></button></div>
+    <canvas id="orm-chart" width="1104" height="843" role="slider" tabindex="0" aria-label="Reps" aria-orientation="horizontal" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1"></canvas>
+    <dl class="orm-two"><div><dt>Your set</dt><dd id="orm-set"></dd></div><div><dt>Est. 1RM</dt><dd id="orm-est"></dd></div></dl>
+    <button type="button" class="orm-save" id="orm-save" data-accounts hidden>Save result</button>
+  </div></dialog>
+
   <script src="/assets/js/layout.js" data-members></script>
   <script src="/assets/js/sky.js"></script>
   <div id="sky-ready" hidden></div>
@@ -237,6 +246,7 @@
   <script src="/assets/js/haptics.js"></script>
   <script src="/assets/js/dial.js"></script>
   <script src="/assets/js/dial-fields.js"></script>
+  <script src="/assets/js/orm-sheet.mjs" type="module"></script>
   <script>
     (function () {
       var B = Bloom;
@@ -260,8 +270,22 @@
 
       form.addEventListener("submit", function (e) { e.preventDefault(); calculate(); });
 
+      // The result comes up in a sheet (orm-sheet.mjs). `quiet`: put back as it was, on the page only.
+      var SHEET = { squat: ["Squat", "rank/squat"], bench: ["Bench Press", "1rm"], deadlift: ["Deadlift", "rank/deadlift"], other: ["Your Lift", "1rm"] };
+      var signedBack = false;                       // auth.js is putting a result back after signing in: its save card is what they came back to
+      function openSheet() {
+        var w = B.num("weight"), r = parseInt(reps(), 10), them = SHEET[lift()], all = [];
+        for (var i = 1; i <= 12; i++) all.push(orm * share(i));
+        OrmSheet.open({ name: them[0], icon: "/assets/icons/" + them[1] + ".svg", unit: unit().trim(), reps: r, values: all, texts: all.map(function (v) { return B.fmt(v); }),
+          set: w.toLocaleString("en-US", { maximumFractionDigits: 2 }) + unit() + " x " + r, closed: reveal });
+      }
+      function reveal() {                           // the sheet is down: bring the rest of the answer into view
+        var end = $($("lvl-out").hidden ? "lvl-h" : "lvl-card").getBoundingClientRect().bottom;
+        if (end > seen() || results.getBoundingClientRect().top < 0) results.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" });
+      }
+
       function calculate(quiet) {
-        var w = B.num("weight"), r = parseInt(reps(), 10);
+        var w = B.num("weight"), r = parseInt(reps(), 10), back = signedBack; signedBack = false;
         if (!lift()) return B.error(form, "Please pick your lift.", "lift");
         if (!(w > 0) || !r) return B.error(form, "Please enter the weight and reps. If " + set.says("weight").replace(" ", "\u00a0") + " for " + set.says("reps").replace(" ", "\u00a0") + " is right, tap the weight.", "weight");
         var max = w / share(r);                                         // Brzycki
@@ -274,8 +298,10 @@
             row[0] + "</td><td>" + Math.round(row[1] * 100) + "%</td></tr>";
         }).join("");
         // Once you've given your body details they count for every lift after that: no need to ask again.
-        B.show(results, quiet);
+        var sheet = !quiet && !back && !!window.OrmSheet;
+        B.show(results, quiet || sheet);
         level();
+        if (sheet) return openSheet();
         // Calculated again with the form still in view: your level is part of the answer, so bring both up, not only the new max.
         if (!quiet && !$("lvl-out").hidden && $("lvl-card").getBoundingClientRect().bottom > seen()) results.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" });
       }
@@ -423,7 +449,7 @@
           });
           ["weight", "bw", "age"].forEach(function (n) { if (i[n] != null) $(n).value = i[n]; });
           set.sync();
-          wantLevel = i.bw > 0;
+          wantLevel = i.bw > 0; signedBack = true;
           return Promise.resolve();
         }
       };
