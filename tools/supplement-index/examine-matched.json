@@ -58,5 +58,10 @@
  {"slug": "magnesium", "claim": "Depression Symptoms", "id": "depression", "was": "C", "grade": "B", "effect": "small", "effect_seen": false},
  {"slug": "magnesium", "claim": "Blood Glucose", "id": "blood-glucose", "was": "C", "grade": "B", "effect": "small", "effect_seen": true},
  {"slug": "vitamin-d", "claim": "Bone Density", "id": "bone-density", "was": "C", "grade": "B", "effect": "small", "effect_seen": true},
- {"slug": "vitamin-d", "claim": "Blood Glucose", "id": "blood-glucose", "was": "C", "grade": "B", "effect": "small", "effect_seen": true}
+ {"slug": "vitamin-d", "claim": "Blood Glucose", "id": "blood-glucose", "was": "C", "grade": "B", "effect": "small", "effect_seen": true},
+ {"slug": "fish-oil", "claim": "Inflammation", "id": "inflammation", "was": "C", "grade": "B", "effect": "small", "effect_seen": true},
+ {"slug": "fish-oil", "claim": "Muscle Damage", "id": "muscle-damage", "was": "C", "grade": "B", "effect": "small", "effect_seen": true},
+ {"slug": "magnesium", "claim": "HDL Cholesterol", "id": "hdl-cholesterol", "was": "C", "grade": "D", "effect": "none", "effect_seen": true},
+ {"slug": "magnesium", "claim": "Endurance", "id": "endurance", "was": "D", "grade": "C", "effect": "moderate", "effect_seen": true},
+ {"slug": "vitamin-d", "claim": "Anxiety", "id": "anxiety", "was": "C", "grade": "B", "effect": "small", "effect_seen": true}
 ]

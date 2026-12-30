@@ -52,9 +52,10 @@ check("a supplement opens on what people take it for", Object.entries({ elderber
   const rows = json("supplement-research-index/data/caffeine.json").rows;
   for (const id of ["endurance", "alertness"]) check("caffeine " + id + ": A, moderate", rows.some((r) => r.id === id && r.grade === "A" && r.effect === "moderate"));
 }
-{ // the sixty grades Tony matched to Examine, 2026-12-30
+{ // the grades Tony matched to Examine, 2026-12-30, and the two Tony kept
   const wrong = json("tools/supplement-index/examine-matched.json").filter((m) => { const r = json("supplement-research-index/data/" + m.slug + ".json").rows.find((r) => r.id === m.id); return !r || r.grade !== m.grade || r.effect !== m.effect; });
-  check("the sixty grades matched to Examine: " + wrong.map((m) => m.slug + "/" + m.id).join(", "), !wrong.length);
+  for (const [s, id, g] of [["bcaas", "endurance", "D"], ["vitamin-d", "period-pain", "B"]]) check(s + " " + id + " stays a " + g, json("supplement-research-index/data/" + s + ".json").rows.some((r) => r.id === id && r.grade === g));
+  check("the grades matched to Examine: " + wrong.map((m) => m.slug + "/" + m.id).join(", "), !wrong.length);
 }
 { // the index's graph: 15 to 20 dots, spread out, each where its own numbers put it
   const ids = X.plot.concat(X.around), at = ids.map((id) => ({ id, ...view.homePoint(id) })), high = (id) => X.list.find((d) => d.id === id).h;
