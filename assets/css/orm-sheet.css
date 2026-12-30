@@ -13,6 +13,7 @@ html.orm-locked { overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) {
   .orm-sheet[open] { animation: orm-up .34s cubic-bezier(.22, 1, .36, 1) backwards; }
   .orm-sheet[open]::backdrop { animation: orm-dim .26s ease-out backwards; }
+  .orm-sheet.orm-still[open], .orm-sheet.orm-still[open]::backdrop { animation: none; }
   .orm-sheet.orm-shutting[open] { animation: orm-down .24s cubic-bezier(.5, 0, .8, .4) forwards; pointer-events: none; }
   .orm-sheet.orm-shutting[open]::backdrop { animation: orm-undim .24s ease-in forwards; }
 }

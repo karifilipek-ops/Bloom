@@ -273,12 +273,14 @@
       // The result comes up in a sheet (orm-sheet.mjs). `quiet`: put back as it was, on the page only.
       var SHEET = { squat: ["Squat", "rank/squat"], bench: ["Bench Press", "1rm"], deadlift: ["Deadlift", "rank/deadlift"], other: ["Your Lift", "1rm"] };
       var signedBack = false;                       // auth.js is putting a result back after signing in: its save card is what they came back to
-      function openSheet() {
+      // Enter after typing an exact weight takes the weight; it doesn't calculate yet, with reps nobody has looked at.
+      $("set-dial").addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.matches(".dial-exact")) { e.preventDefault(); e.target.blur(); } });
+      window.OrmResult = function () {
         var w = B.num("weight"), r = parseInt(reps(), 10), them = SHEET[lift()], all = [];
         for (var i = 1; i <= 12; i++) all.push(orm * share(i));
-        OrmSheet.open({ name: them[0], icon: "/assets/icons/" + them[1] + ".svg", unit: unit().trim(), reps: r, values: all, texts: all.map(function (v) { return B.fmt(v); }),
-          set: w.toLocaleString("en-US", { maximumFractionDigits: 2 }) + unit() + " x " + r, closed: reveal });
-      }
+        return { name: them[0], icon: "/assets/icons/" + them[1] + ".svg", unit: unit().trim(), reps: r, values: all, texts: all.map(function (v) { return B.fmt(v); }),
+          set: w.toLocaleString("en-US", { maximumFractionDigits: 2 }) + unit() + " x " + r, closed: reveal };
+      };
       function reveal() {                           // the sheet is down: bring the rest of the answer into view
         var end = $($("lvl-out").hidden ? "lvl-h" : "lvl-card").getBoundingClientRect().bottom;
         if (end > seen() || results.getBoundingClientRect().top < 0) results.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" });
@@ -301,7 +303,7 @@
         var sheet = !quiet && !back && !!window.OrmSheet;
         B.show(results, quiet || sheet);
         level();
-        if (sheet) return openSheet();
+        if (sheet) return OrmSheet.open(window.OrmResult());
         // Calculated again with the form still in view: your level is part of the answer, so bring both up, not only the new max.
         if (!quiet && !$("lvl-out").hidden && $("lvl-card").getBoundingClientRect().bottom > seen()) results.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" });
       }

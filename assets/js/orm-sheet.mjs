@@ -15,9 +15,9 @@ function tell(rep) {
   canvas.setAttribute("aria-valuenow", rep);
   canvas.setAttribute("aria-valuetext", `${rep} ${rep === 1 ? "rep" : "reps"}: ${now.texts[rep - 1]} ${now.unit}, ${Math.round(now.values[rep - 1] / now.values[0] * 100)}% of your one-rep max`);
 }
-function start() {      // once per new result
+function start(still) {      // once per new result
   stop(); tell(1);
-  if (calm.matches) return drawFrame(canvas, view(1));
+  if (still || calm.matches) return drawFrame(canvas, view(1));
   drawFrame(canvas, view(1), 0); est.style.opacity = 0;
   let cancel = () => {}, fade = null;
   const timer = setTimeout(() => {
@@ -51,10 +51,22 @@ canvas.addEventListener("keydown", (e) => {
 });
 
 // ---------- the sheet: up from the bottom, and down again (the same moves as the rank tool's) ----------
-let on = false, going = 0, since = 0, pressed = false, then = null;
-function open(result) {
+// An open sheet is a step of its own in the browser's history, so Back closes it and stays in the tool.
+let on = false, going = 0, since = 0, pressed = false, then = null, dropping = 0, waiting = null;
+const step = () => !!(history.state && history.state.orm);
+function drop() { dropping = setTimeout(dropped, 800); history.back(); }
+function dropped() { clearTimeout(dropping); dropping = 0; const f = waiting; waiting = null; if (f) f(); }
+addEventListener("popstate", () => {
+  if (dropping) return void requestAnimationFrame(() => setTimeout(dropped, 0));      // our own step back; the browser puts the page's scroll back right after it
+  if (on && !step()) close(); else if (!on && step() && !results.hidden) open(window.OrmResult(), true);      // Back; and Forward again
+});
+let hushT = 0;
+function hush() { document.body.style.pointerEvents = "none"; clearTimeout(hushT); hushT = setTimeout(() => { document.body.style.pointerEvents = ""; }, 350); }      // a second tap on X must not press what was under it
+function open(result, still) {      // still: put back as it was, not a new result
+  if (dropping) { waiting = () => open(result, still); return; }
   if (going) finish();
-  now = result; on = true;
+  now = result; on = true; box.classList.toggle("orm-still", !!still);
+  if (!step()) history.pushState({ orm: 1 }, "");
   $("orm-icon").src = now.icon; $("orm-name").textContent = now.name;
   $("orm-set").textContent = now.set; est.textContent = now.texts[0] + " " + now.unit;
   for (const el of [$("orm-set"), est]) el.style.setProperty("--fit", Math.min(1, 12.3 / el.textContent.length));      // a long one is set smaller, on one line
@@ -62,23 +74,26 @@ function open(result) {
   label(); box.showModal(); box.firstElementChild.scrollTop = 0; since = performance.now();
   // the font is preloaded: this only waits if a slow connection hasn't brought it yet
   const mine = now; canvas.width = canvas.width;
-  Promise.race([document.fonts.load('24px "VT323 Native"'), new Promise((r) => setTimeout(r, 1500))]).then(() => { if (on && now === mine) start(); });
+  Promise.race([document.fonts.load('24px "VT323 Native"'), new Promise((r) => setTimeout(r, 1500))]).then(() => { if (on && now === mine) start(still); });
 }
 function close(after) {
   if (!on) return;
   on = false; press = null; then = after || now.closed;
+  if (step()) drop();
   if (calm.matches) return finish();
   box.classList.add("orm-shutting"); going = setTimeout(finish, 240);
 }
 function finish() {
   clearTimeout(going); going = 0; stop();
   if (box.open) box.close();
-  box.classList.remove("orm-shutting"); box.style.translate = ""; root.classList.remove("orm-locked");
-  const f = then; then = null; if (f) f();
+  box.classList.remove("orm-shutting"); box.style.translate = ""; root.classList.remove("orm-locked"); hush();
+  const f = then; then = null; if (f) { if (dropping) waiting = f; else f(); }
 }
 box.addEventListener("cancel", (e) => { if (e.target === box) { e.preventDefault(); close(); } });      // Escape
-box.addEventListener("close", (e) => { if (e.target === box && on) { on = false; then = now.closed; finish(); } });      // closed by the browser itself
-box.addEventListener("pointerdown", (e) => { pressed = e.target === box && e.timeStamp - since > 500; });      // not the second half of a double tap on Calculate
+box.addEventListener("close", (e) => { if (e.target === box && on) { on = false; then = now.closed; if (step()) drop(); finish(); } });      // closed by the browser itself
+// the second half of a double tap on Calculate is not a press on what has come up under it
+for (const kind of ["pointerdown", "click"]) box.addEventListener(kind, (e) => { if (e.timeStamp - since < 500 && (kind !== "click" || e.detail)) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+box.addEventListener("pointerdown", (e) => { pressed = e.target === box; });
 box.addEventListener("click", (e) => { if (e.target === box && pressed || e.target.closest(".orm-x")) close(); });
 const top = box.querySelector(".orm-top"); let from = null;      // pull it down by its top to close it
 top.addEventListener("pointerdown", (e) => { if (!e.button && !e.target.closest("button")) { from = { y: e.clientY, t: e.timeStamp, by: 0 }; top.setPointerCapture(e.pointerId); } });
@@ -119,3 +134,4 @@ new MutationObserver(() => {
 }).observe(results, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-state"] });
 
 window.OrmSheet = { open: (r) => { asked = false; open(r); } };
+if (step()) { if (!results.hidden) open(window.OrmResult(), true); else history.replaceState(null, ""); }      // reloaded with the sheet up
