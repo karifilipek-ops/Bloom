@@ -544,6 +544,57 @@ const dbRules = { weight_log: (row, op) => {
       ok(after.y === end.y && after.h === full, name + ": a redraw at the end of the page keeps the visitor's place (" + end.y + " -> " + after.y + ")");
       await m.ctx.close();
     }
+    // What reaches the screen, not what the page says: a finger scrolls while the page's scripts are kept busy, and in the
+    // painted frames the trend's end only ever moves with the finger. (Placed by script it rode up with the page for a
+    // frame and then stepped back, 1-13 px.) Again without the scroll as the clock (.wc-fit), as in an older browser.
+    {
+      const m = await member(b, { seed: "established" }), p = m.page, rd = await (await b.newContext()).newPage();
+      await p.goto(m.BASE + "/trending-weight-tracker/"); await p.waitForSelector("#wt-chart svg"); await sleep(2400);
+      const c = await m.ctx.newCDPSession(p); let sh = []; c.on("Page.screencastFrame", (f) => { sh.push([f.metadata.timestamp, f.data]); c.send("Page.screencastFrameAck", { sessionId: f.sessionId }).catch(() => {}); });
+      const end = await p.evaluate(() => { const r = document.querySelector("#wt-chart .wc-end").getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+      await p.evaluate(() => addEventListener("scroll", () => { const t = performance.now(); while (performance.now() - t < 90); }));
+      const T = (type, y) => c.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x: 195, y }] });
+      const drag = async (from, by) => {
+        sh = []; await c.send("Page.startScreencast", { format: "jpeg", quality: 90, everyNthFrame: 1 }); await sleep(150);
+        await T("touchStart", from); const all = []; for (let i = 1; i <= 60; i++) { all.push(T("touchMove", from + by * i / 60)); await sleep(10); } await Promise.all(all); await T("touchEnd"); await sleep(400); await c.send("Page.stopScreencast");
+        // the height of the trend's end dot in each frame: the middle of its purple in a 3 px column
+        const ys = await rd.evaluate(async ([l, x, y]) => { const out = []; for (const d of l) { const im = new Image(); im.src = "data:image/jpeg;base64," + d; await im.decode(); const k = im.width / 390, cv = document.createElement("canvas"); cv.width = 3; cv.height = im.height; const g = cv.getContext("2d"); g.drawImage(im, -Math.round(x * k) + 1, 0);
+          const px = g.getImageData(0, 0, 3, im.height).data; let n = 0, sum = 0; for (let r = Math.round((y - 80) * k); r < (y + 40) * k; r++) for (let q = 0; q < 3; q++) { const o = (r * 3 + q) * 4, w = Math.max(0, 110 - Math.abs(px[o] - 132) - Math.abs(px[o + 1] - 103) - Math.abs(px[o + 2] - 212)); n += w; sum += w * r; } out.push(sum / n / k); } return out; }, [sh.sort((u, v) => u[0] - v[0]).map((x) => x[1]), end[0], end[1]]);
+        const st = ys.slice(1).map((v, i) => (v - ys[i]) * Math.sign(by)), back = Math.max(0, ...st.map((v) => -v));
+        return { frames: st.filter((v) => Math.abs(v) > 0.2).length, moved: Math.abs(ys[ys.length - 1] - ys[0]), back };
+      };
+      for (const how of ["the scroll as its clock", "drawn by script only"]) {
+        if (how !== "the scroll as its clock") await p.addStyleTag({ content: ".wc-fit { animation: none !important; }" });
+        await p.evaluate(() => scrollTo(0, 0)); await sleep(400);
+        const dn = await drag(640, -76), up = await drag(400, 90);
+        ok([dn, up].every((x) => x.moved > 12 && x.frames >= 4 && x.back <= 1), "painted frames, " + how + ", scripts busy: the trend never steps back against the finger (down " + dn.frames + " frames, " + dn.back.toFixed(1) + " px back; up " + up.frames + ", " + up.back.toFixed(1) + " px)");
+      }
+      await rd.context().close(); await m.ctx.close();
+    }
+    {
+      // coming back to Weight after leaving it scrolled: the kept view, shown until the data is in, fits its card at every
+      // scroll place (it was stored grown, and its lower third was cut off by the dates)
+      const m = await member(b, { seed: "established" }), p = m.page;
+      const fit = () => p.evaluate(() => { const q = (s) => document.querySelector(s), l = q("#wt-chart path[data-pts]"), M = l.getScreenCTM(), top = q("#wt-chart svg").getBoundingClientRect().top, foot = q(".wt-foot").getBoundingClientRect().top; return { held: !!q(".mb-held"), y: scrollY, h: Math.round(foot + 30 - top), off: Math.abs(M.d * +l.dataset.base + M.f - foot) }; });
+      await p.goto(m.BASE + "/trending-weight-tracker/"); await p.waitForSelector("#wt-chart svg"); await sleep(2400); await to(p, 90);
+      await p.click('.mb-tab[href="/profile/"]'); await p.waitForURL("**/profile/"); await sleep(1800); m.setSlow(1500);
+      await p.click('.mb-tab[href="/trending-weight-tracker/"]'); await p.waitForURL("**/trending-weight-tracker/"); await sleep(900);
+      const a = await fit(); await to(p, 30); const c = await fit(); m.setSlow(0);
+      await p.waitForFunction(() => !document.querySelector(".mb-held"), null, { timeout: 20000 }); await sleep(200); const d = await fit();
+      ok(a.held && c.held && a.h === 160 && c.h === 190 && d.h === 190 && Math.max(a.off, c.off, d.off) < 1, "back on Weight while its data loads: the kept chart is whole, grows with the scroll, and the real one takes over at the same size (" + [a, c, d].map((x) => x.h + " px, " + x.off.toFixed(1) + " off").join("; ") + ")");
+      // the last card ends as far above "Built by Tony" as on Profile
+      const gap = async (u, last) => { await p.goto(m.BASE + u); await sleep(2000); await p.evaluate(() => scrollTo(0, 1e6)); await sleep(300); return p.evaluate((q) => [...document.querySelectorAll(".site-footer .by-name")].pop().getBoundingClientRect().top - [...document.querySelectorAll(q)].pop().getBoundingClientRect().bottom, last); };
+      const gw = await gap("/trending-weight-tracker/", ".mb-booklist"), gp = await gap("/profile/", "#profile .mb-page > :last-child");
+      ok(Math.abs(gw - gp) < 1, "Weight ends as far above the footer as Profile (" + gw.toFixed(1) + ", " + gp.toFixed(1) + " px)");
+      // Forward to Weight left part-scrolled: the cards under the chart come in when the moving card has passed (they waited
+      // for its 1.7 s limit, because the box around them, not the cards, lies under the grown chart)
+      await m.ctx.addInitScript(() => { window.__BM_GROW_LOG = []; });
+      await p.click("#mb-wcard a.mb-wtop"); await p.waitForURL("**/trending-weight-tracker/"); await sleep(2000); await to(p, 40); await p.goBack(); await sleep(2000); await p.goForward(); await sleep(2200);
+      const gl = await p.evaluate(() => window.__BM_GROW_LOG), le = gl.length ? gl[gl.length - 1].ms : 0;
+      ok(gl.length > 1 && gl[gl.length - 1].match && le >= 950 && le < 1500, "Forward to Weight at 40 px: the card grows into place and the cards below are in with it (ends at " + le + " ms)");
+      ok(!m.errors.length, "back on Weight: no page errors " + m.errors.join("; "));
+      await m.ctx.close();
+    }
     const m = await member(b, { signedIn: false, reduced: true }), p = m.page;
     await p.goto(m.BASE + "/trending-weight-tracker/"); await p.waitForSelector("#wt-chart svg"); await sleep(800);
     const a = await size(p), c = await to(p, 300);

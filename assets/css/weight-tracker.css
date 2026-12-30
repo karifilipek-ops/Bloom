@@ -412,7 +412,7 @@ html:not(.mb-on) .tracker input[type="date"]:focus-within { outline: 3px solid #
 /* v13: the trend chart grows as the page scrolls (the plot is squeezed by a transform; strokes stay crisp) */
 .wc-plot line, .wc-plot path, .wc-plot rect { vector-effect: non-scaling-stroke; }
 .wc .wc-label { transition: opacity .18s ease; }
-.wc .wc-label.wc-lblhide, .wc .wc-grid.wc-lblhide { opacity: 0; }
+.wc .wc-crowd .wc-odd { opacity: 0; }
 .wc .wc-grid { transition: opacity .18s ease; }
 .wc .wc-new .wc-label, .wc .wc-new .wc-grid, .wc-new .wc-hmin { transition: none; }
 .wc-hmin { transition: opacity .2s ease; }
@@ -426,7 +426,8 @@ html:not(.mb-on) .tracker input[type="date"]:focus-within { outline: 3px solid #
 .wt-slide, .wt-member .wt-rest { display: flow-root; }
 /* While the trend chart grows with the scroll (weight-chart.js, slide()) the card is drawn as two pieces: its body, which
    scrolls like any page, and its foot (dates, legend, ranges, the bottom edge), which is sticky with --wt-d of room and
-   slides down over the body's end. The rest of the page is sticky in the same way. No script moves either of them. */
+   slides down over the body's end. The rest of the page is sticky in the same way, and so is the plot (.wc-pin), which
+   stands on the foot; .wc-fit stretches it up to the body's top with the scroll as its clock. No script moves any of them. */
 .wt-trend.wt-grows { position: relative; isolation: isolate; border-color: transparent !important; background: none !important; box-shadow: none !important; }
 .wt-trend.wt-grows::before { content: ""; position: absolute; z-index: -1; inset: calc(-1 * var(--wt-bw)) calc(-1 * var(--wt-bw)) 24px; box-sizing: border-box; pointer-events: none;
   background: var(--paper, #fff); border: var(--wt-bw) solid var(--wt-edge); border-bottom: 0; border-radius: 17px 17px 0 0; }
@@ -437,7 +438,13 @@ html:not(.mb-on) .tracker input[type="date"]:focus-within { outline: 3px solid #
     linear-gradient(var(--paper, #fff), var(--paper, #fff)) calc(var(--wt-px) + var(--wt-gut)) 0 / 100% 12px no-repeat;
   border: solid var(--wt-edge); border-width: 0 var(--wt-bw) var(--wt-bw); border-radius: 0 0 17px 17px; box-shadow: 0 4px 0 var(--wt-lip); }
 .wt-below.wt-grows > .wt-rest { position: sticky; }
-.wt-grows .wt-chart > svg { will-change: transform; }    /* its own layer: a frame of growth repaints the plot and nothing else */
+.wt-grows .wc-pin { position: sticky; }
+.wc-fit { height: 100%; transform-origin: 0 100%; }
+.wc-fit > svg { transform-origin: 0 0; will-change: transform; }    /* its own layer: a frame of growth repaints the plot and nothing else */
+@supports (animation-timeline: scroll(root)) {
+  .wt-grows .wc-fit { animation: wt-grow linear both; animation-timeline: scroll(root block); animation-range: var(--wt-s0) calc(var(--wt-s0) + var(--wt-d)); }
+}
+@keyframes wt-grow { from { transform: scaleY(var(--wt-k)); } to { transform: scaleY(1); } }
 .wt-foot .wc-dates { display: block; overflow: visible; }
 
 /* v15: Apple Health sync */
