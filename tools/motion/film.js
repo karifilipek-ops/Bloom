@@ -70,6 +70,7 @@ const SCENES = {
   "muscle:height-drag": { before: (p) => openMuscle(p, "height-dial"), act: (p) => drag(p, "height-dial", -70, 30, 16), ms: 500 },      // 5'9" to 6'1": over 5'10" and the foot
   "muscle:wrist-flick": { before: (p) => openMuscle(p, "wrist-dial"), act: (p) => drag(p, "wrist-dial", 120, 9, 6), ms: 900 },
   "muscle:years-drag": { before: (p) => openMuscle(p, "years-dial"), act: (p) => drag(p, "years-dial", -130, 30, 16), ms: 500 }, "muscle:years-minus": { before: (p) => openMuscle(p, "years-dial"), act: (p) => p.click("#years-dial [data-part='w-']"), ms: 400 },
+  "muscle:ankle-ten": { before: async (p) => { await openMuscle(p, "ankle-dial"); await p.evaluate(() => { const a = document.getElementById("ankle"); a.value = "9.8"; a.dispatchEvent(new Event("input", { bubbles: true })); }); await sleep(p, 500); }, act: (p) => drag(p, "ankle-dial", -50, 30, 16), ms: 500 },      // over 10 in: the point stays put
   "muscle:units": { before: async (p) => { await openMuscle(p, "height-dial"); await p.click("#height-dial [data-part=number]"); await sleep(p, 300); }, act: (p) => p.click("[data-name=units] [data-value=metric]"), ms: 600 },
   "muscle:sex": { before: (p) => openMuscle(p, "tbf-dial"), act: (p) => p.evaluate(() => document.querySelector("[data-name=sex] [data-value=f]").click()), ms: 700 },      // the target goes 10 to 20 by itself
   "muscle:sex-height": { before: (p) => openMuscle(p, "height-dial"), act: (p) => p.click("[data-name=sex] [data-value=f]"), ms: 700 },      // the suggestions turn into a woman's
