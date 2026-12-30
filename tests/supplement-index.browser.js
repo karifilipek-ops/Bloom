@@ -164,8 +164,14 @@ const PARTS = {
     }
     ok(await starry("#sx-profile .sx-data"), "stars behind a supplement's table");
     if (!(await p.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches))) for (const [part, w] of [["dose", 1], ["effects", -1]]) {
-      const o = await p.evaluate(async (part) => { const n = document.querySelector("#sx-panel"), out = []; document.querySelector(`[data-do="part:${part}"]`).click(); for (let i = 0; i < 60; i++) { await new Promise((r) => requestAnimationFrame(r)); const s = getComputedStyle(n); out.push([+s.opacity, s.transform === "none" ? 0 : new DOMMatrix(s.transform).e, n.offsetHeight]); } return out; }, part); await settled(p);
-      ok(o.some((v) => v[0] < .5) && o.at(-1)[0] === 1 && o.some((v) => v[1] * w > 2) && o.some((v) => v[1] * w < -1) && new Set(o.map((v) => v[2])).size > 5, "the " + part + " tab: out to one side, in from the other, and the box follows");
+      // what the page asks the panel to do, and that each of it has run: a busy machine drops too many frames to catch it by eye
+      const o = await p.evaluate(async (part) => {
+        const n = document.querySelector("#sx-panel"), was = n.offsetHeight, did = [], real = Element.prototype.animate; Element.prototype.animate = function (k, o) { const a = real.call(this, k, o); if (this === n) did.push({ k, a, ms: o.duration }); return a; };
+        document.querySelector(`[data-do="part:${part}"]`).click(); for (const end = performance.now() + 6000; performance.now() < end && did.length < 3;) await new Promise((r) => setTimeout(r, 20));
+        await Promise.all(did.slice(1).map((d) => d.a.finished)); Element.prototype.animate = real; const x = (f) => +/translateX\((-?[\d.]+)px\)/.exec(f.transform)[1], [gone, came, box] = did.map((d) => d.k), s = getComputedStyle(n);
+        return { n: did.length, gone: [gone[0].opacity, gone[1].opacity, x(gone[1])], came: [came[0].opacity, came[1].opacity, x(came[0])], box: box.map((f) => parseFloat(f.height)), was, now: n.offsetHeight, ms: did.map((d) => d.ms), rest: [s.opacity, s.transform] };
+      }, part); await settled(p);
+      ok(o.n === 3 && o.gone[0] === 1 && o.gone[1] === 0 && o.gone[2] * w < -1 && o.came[0] === 0 && o.came[1] === 1 && o.came[2] * w > 2 && o.box[0] === o.was && o.box[1] === o.now && o.was !== o.now && o.ms.every((t) => t > 80 && t < 500) && o.rest.join() === "1,none", "the " + part + " tab: out to one side, in from the other, and the box follows " + JSON.stringify(o));
     }
   },
   async busy(p, ok) {             // on a slow phone, a tab pressed just after a sheet has closed: what it shows takes taps (see wake() in sx.js)
