@@ -442,6 +442,7 @@
     };
     if (!vt) {                                            // no page transition here: the old page is gone, and this one makes the end of the trip
       go(); if (grow) return;
+      if (pageMoves) { setTimeout(tidy, GO_MS); return; }   // a typed address, or a transition the browser left out: the page is simply there, never blank first
       var el = screenEl(); if (el && el.animate) el.animate([{ opacity: 0, translate: way * 28 + "px 0" }, { opacity: 1, translate: "0 0" }], { duration: GO_MS, easing: GO_EASE });
       setTimeout(tidy, GO_MS); return;
     }
