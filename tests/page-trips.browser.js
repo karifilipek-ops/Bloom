@@ -31,7 +31,8 @@ const WATCH = () => addEventListener("pagereveal", (e) => {
     });
     // What sits below the first panel never slides in behind it: on every frame it is at least as far below the panel's bottom edge as it ends up.
     const at = (g) => { const c = getComputedStyle(document.documentElement, "::view-transition-group(" + g + ")"), m = new DOMMatrixReadOnly(c.transform === "none" ? "" : c.transform); return { top: m.f, bottom: m.f + parseFloat(c.height) }; };
-    const gaps = []; let pg = null;
+    // The tool's title starts out of sight behind the panel's top edge: while it is still faint it never stands on home's own header.
+    const gaps = [], peeks = []; let pg = null;
     const riding = () => document.getAnimations().map((a) => a.effect && a.effect.pseudoElement).filter(Boolean);
     const gap = () => {
       if (t.done) return;
@@ -40,6 +41,7 @@ const WATCH = () => addEventListener("pagereveal", (e) => {
         pg = pg || (r.map((x) => (x.match(/^::view-transition-group\((page-(?!home\)).+)\)$/) || [])[1]).filter(Boolean))[0];
         const g = pg ? at(pg).top - at("bm-surface").bottom : NaN;
         if (isFinite(g)) gaps.push(Math.round(g));
+        if (r.includes("::view-transition-group(bm-title)")) { const o = +getComputedStyle(document.documentElement, "::view-transition-group(bm-title)").opacity; if (o > .03 && o < .3) peeks.push(Math.round(at("bm-surface").top - at("bm-title").top)); }
       }
       requestAnimationFrame(gap);
     };
@@ -48,6 +50,7 @@ const WATCH = () => addEventListener("pagereveal", (e) => {
       const end = document.documentElement.classList.contains("home") || location.pathname === "/" ? gaps[0] : gaps[gaps.length - 1];
       if (t.kind === "A" && gaps.length < 5) t.off.push("what is below the first panel was not measured (" + gaps.length + " frames)");
       if (gaps.length && Math.min(...gaps) < end - 3) t.off.push("what is below the first panel starts " + Math.round(end - Math.min(...gaps)) + "px too high, behind the panel");
+      if (Math.max(...peeks) > 16) t.off.push("the title shows " + Math.max(...peeks) + "px above the panel's edge while it is still fading: on top of home's header");
       pieces.forEach((p) => {
         const is = box(p.n.getBoundingClientRect());
         if (p.name === "bm-hicon") { is[1] = p.was[1]; }                                       // it floats

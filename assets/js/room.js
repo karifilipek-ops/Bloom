@@ -139,6 +139,12 @@
 
     var M = null, room = null, sprite = null, cur = null, token = 0, dead = false, settled = false;   // settled: the character has loaded (or couldn't)
     var me = { x: 620, y: 927, face: "front", hop: 0, moving: false };
+    // back on this tab he stands where he was left: the screen arrives as the copy of it (members.js), and he must not
+    // jump when the real room takes over. Kept with those copies, so signing out clears it.
+    var SPOT = "bm.mbSnap:room";
+    try { var at = JSON.parse(sessionStorage.getItem(SPOT) || "null"); if (at && free(at.x, at.y)) { me.x = at.x; me.y = at.y; me.face = at.face; } } catch (e) {}
+    function keepSpot() { try { sessionStorage.setItem(SPOT, JSON.stringify({ x: me.x, y: me.y, face: me.face })); } catch (e) {} }
+    window.addEventListener("pagehide", keepSpot);
     var path = [], auto = !reduced, wait = 1, marker = null, keys = new Set();
     var raf = 0, last = null, onScreen = true, hopOnce = false, starClock = 0, lastPaint = -1e9;
 
@@ -321,6 +327,7 @@
         el.removeEventListener("keydown", onKey); el.removeEventListener("keyup", onKeyUp); el.removeEventListener("blur", clearKeys);
         window.removeEventListener("blur", clearKeys); window.removeEventListener("scroll", cancelTap);
         document.removeEventListener("visibilitychange", onVis);
+        window.removeEventListener("pagehide", keepSpot);
         if (io) io.disconnect();
         if (el.parentNode) el.parentNode.removeChild(el);
       },
