@@ -312,6 +312,7 @@
       } catch (e) {}
     }
     copy.querySelectorAll("dialog, .mb-grow, .bm-toast").forEach(function (x) { x.remove(); });
+    if (window.BMWeightChart) window.BMWeightChart.rest(copy);   // the chart at its starting size: coming back starts at the top
     var html = copy.innerHTML;
     try { if (html.length < 900000) sessionStorage.setItem(snapKey(), JSON.stringify({ uid: s.uid, t: Date.now(), html: html })); else sessionStorage.removeItem(snapKey()); } catch (e) { try { sessionStorage.removeItem(snapKey()); } catch (x) {} }
   }
@@ -849,8 +850,8 @@
   // the card ends where the foot does, and a copy of it needs to know how far
   function footOf(card) { return card.classList.contains("wt-grows") ? card.querySelector(".wt-foot") : null; }
   function footStill(copy, card) {
-    var f = footOf(card), h = f && f.previousElementSibling.getBoundingClientRect();
-    if (f) copy.style.setProperty("--wt-g", Math.max(0, f.getBoundingClientRect().top - h.bottom).toFixed(2) + "px");
+    var pin = footOf(card) && card.querySelector(".wc-pin");
+    if (pin) copy.style.setProperty("--wt-g", Math.max(0, pin.getBoundingClientRect().top - pin.parentNode.getBoundingClientRect().top).toFixed(2) + "px");
     return copy;
   }
   // the card's outline: edge colour, lip depth and lip colour (the frame takes them over on the way)
@@ -999,7 +1000,7 @@
     var page = card.closest(".mb-page"), was = run.reveal; run.reveal = [];
     if (page) Array.prototype.forEach.call(page.children, function (el, i) {
       if (el === card || el.contains(card)) return;
-      var r = el.getBoundingClientRect();
+      var r = (el.classList.contains("wt-grows") ? el.firstElementChild : el).getBoundingClientRect();   // where its cards stand (sticky, weight-chart.js slide())
       run.reveal.push({ el: el, box: { x: r.left, y: r.top, w: r.width, h: r.height }, at: was[i] ? was[i].at : null });
     });
   }

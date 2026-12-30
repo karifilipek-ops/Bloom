@@ -162,15 +162,14 @@
     // slide() below). hold: on a page too short to scroll it stays at min instead of showing full size. The dates belong
     // to the card's foot, which stays still while the plot above it grows, so there the svg ends at the plot's floor.
     // The plot is drawn once at full height inside .wc-plot and squeezed with a transform; dots and labels are kept
-    // outside it and moved, so nothing gets stretched.
+    // outside it and moved, so nothing gets stretched. data-y on each of those: its place in the full-size chart.
     var ex = o.expand && o.expand.min < H && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ? o.expand : null;
     var SH = ex ? H - padB : H;
-    var svg = el("svg", { viewBox: "0 0 " + W + " " + SH, width: "100%", height: SH, role: "img", "aria-label": o.label || "Weight chart", preserveAspectRatio: "none" }, host);
-    var pl = el("g", { class: "wc-plot" }, svg), k = 1, ylab = [], dotL = [], hmin = [];
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + SH, width: "100%", height: SH, role: "img", "aria-label": o.label || "Weight chart", preserveAspectRatio: "none" }, ex ? pinFor(host) : host);
+    var pl = el("g", { class: "wc-plot" }, svg), hmin = 0, set = null;
     // the plot's layers, back to front: tints and fills, then every gridline, then the data. The lines cross the whole
     // plot over the fill and under the trend, its branches and its dots.
     var back = el("g", {}, pl), grid = el("g", {}, pl), data = el("g", {}, pl);
-    function ys(y) { return padT + k * (y - padT); }
 
     // a few quiet horizontal lines with weights, and three dates (start, middle, end) with faint verticals
     var step = niceStep(hi - lo, o.expand ? Math.max(5, Math.round((H - padT - padB) / 40)) : 5), stepPx = (H - padT - padB) * step / (hi - lo);
@@ -198,14 +197,14 @@
       }
       var ppv = (yB - yT) / (hi - lo), minor = step / 5 * ppv >= 7 ? step / 5 : step / 2 * ppv >= 7 ? step / 2 : 0;
       if (minor) for (var mv = Math.ceil(lo / minor) * minor; mv <= hi; mv += minor)
-        hmin.push(el("line", { x1: x0, x2: x1, y1: Y(mv), y2: Y(mv), class: "wc-fine wc-hmin" }, grid));
+        hmin = el("line", { x1: x0, x2: x1, y1: Y(mv), y2: Y(mv), class: "wc-fine wc-hmin" }, grid);
       var minorPx = minor * ppv;
     }
     for (var t = Math.ceil(lo / step) * step; t <= hi; t += step) {
-      var gl = el("line", { x1: padL, x2: W - padR, y1: Y(t), y2: Y(t), class: "wc-grid" }, grid);
-      var yl = el("text", { x: padL - 8, y: Y(t) + 5, class: "wc-label", "text-anchor": "end" }, svg);
+      var odd = Math.round(t / step) % 2 !== 0 ? " wc-odd" : "";   // every other one goes when they get crowded
+      el("line", { x1: padL, x2: W - padR, y1: Y(t), y2: Y(t), class: "wc-grid" + (o.quiet ? odd : "") }, grid);
+      var yl = el("text", { x: padL - 8, y: Y(t) + 5, class: "wc-label" + odd, "text-anchor": "end", "data-y": Y(t).toFixed(2) }, svg);
       yl.textContent = (+t.toFixed(1)).toFixed(step % 1 ? 1 : 0) + u;
-      ylab.push([yl, Y(t), Math.round(t / step) % 2 !== 0, gl]);
     }
     var ticks = fu ? [0, todayI, last] : n > 2 ? [0, Math.round((n - 1) / 2), n - 1] : n === 2 ? [0, 1] : [0];
     var tickLabel = function (i) { return fu && i === todayI ? fu.todayLabel : fu && i === last ? fu.endLabel : o.fmtDay(days[i].date); };
@@ -238,7 +237,7 @@
       if (d.weighin == null) return;
       var yt = Y(conv(d.smoothed)), yw = Y(conv(d.weighin));
       el("line", { x1: X(i), x2: X(i), y1: yt, y2: yw, class: "wc-branch" + (dense ? " thin" : "") }, data);
-      if (!dense) dotL.push([el("circle", { cx: X(i), cy: yw, r: o.softDots ? (n > 45 ? 1.6 : 2.3) : n > 45 ? 2 : 3, class: "wc-tip-dot" }, dg), yw]);
+      if (!dense) el("circle", { cx: X(i), cy: yw, r: o.softDots ? (n > 45 ? 1.6 : 2.3) : n > 45 ? 2 : 3, class: "wc-tip-dot", "data-y": yw.toFixed(2) }, dg);
     });
     if (tl) {                                            // the trend carried on a little at the current pace, fading out
       var tg = el("linearGradient", { id: id + "t", gradientUnits: "userSpaceOnUse", x1: X(n - 1), y1: 0, x2: X(last), y2: 0 }, defs);
@@ -279,9 +278,9 @@
         }
       });
     }
-    dotL.push([el("circle", { cx: X(n - 1), cy: Y(end), r: 3.5, class: "wc-end" }, svg), Y(end)]);
+    el("circle", { cx: X(n - 1), cy: Y(end), r: 3.5, class: "wc-end", "data-y": Y(end).toFixed(2) }, svg);
     if (n > 1 && o.startLabel) {                         // "Start X" in a small chip on top, on the side the trend isn't
-      var sg = el("g", { class: "wc-startchip" }, svg), up = Y(end) >= y0;
+      var sg = el("g", { class: "wc-startchip", "data-y": y0.toFixed(2) }, svg), up = Y(end) >= y0;
       var st = el("text", { x: W - padR - 6, y: 0, class: "wc-label wc-startlbl", "text-anchor": "end" }, sg); st.textContent = o.startLabel;
       var sb = st.getBBox(), sh = sb.height + 4, top = up ? y0 - 6 - sh : y0 + 6;
       top = Math.max(padT, Math.min(H - padB - sh, top));
@@ -296,16 +295,15 @@
 
     // tap / hover
     var cross = el("line", { y1: padT, y2: H - padB, class: "wc-cross", visibility: "hidden" }, pl);
-    var dotW = el("circle", { r: 4.5, class: "wc-hi-dot", visibility: "hidden" }, svg);
-    var dotT = el("circle", { r: 4.5, class: "wc-hi-trend", visibility: "hidden" }, svg);
+    var dotW = el("circle", { r: 4.5, class: "wc-hi-dot", visibility: "hidden", "data-y": 0 }, svg);
+    var dotT = el("circle", { r: 4.5, class: "wc-hi-trend", visibility: "hidden", "data-y": 0 }, svg);
     var tip = document.createElement("div"); tip.className = "wc-tip"; tip.hidden = true; host.appendChild(tip);
     var hit = el("rect", { x: padL, y: 0, width: (tl ? W - padR : X(n - 1) + 4) - padL, height: H, fill: "transparent", class: "wc-hit" }, pl);
-    var on = null;                                       // the day being read (its dots follow the chart as it grows)
-    function seat() { dotT.setAttribute("cy", ys(Y(conv(on.smoothed)))); if (on.weighin != null) dotW.setAttribute("cy", ys(Y(conv(on.weighin)))); }
+    function seat(dot, kg) { var y = Y(conv(kg)); dot.setAttribute("data-y", y.toFixed(2)); dot.setAttribute("cy", set ? set.y(y) : y); }
     function show(clientX) {
       var box = svg.getBoundingClientRect(), x = (clientX - box.left) * W / box.width;
-      var i = Math.max(0, Math.min(n - 1, Math.round((x - padL) / pastW * (fu ? n - 1 : last)))), d = on = days[i];
-      seat();
+      var i = Math.max(0, Math.min(n - 1, Math.round((x - padL) / pastW * (fu ? n - 1 : last)))), d = days[i];
+      seat(dotT, d.smoothed); if (d.weighin != null) seat(dotW, d.weighin);
       cross.setAttribute("x1", X(i)); cross.setAttribute("x2", X(i)); cross.setAttribute("visibility", "visible");
       dotT.setAttribute("cx", X(i)); dotT.setAttribute("visibility", "visible");
       if (d.weighin != null) { dotW.setAttribute("cx", X(i)); dotW.setAttribute("visibility", "visible"); }
@@ -317,35 +315,21 @@
       var px = X(i) / W * box.width, tw = tip.offsetWidth;
       tip.style.left = Math.max(0, Math.min(box.width - tw, px - tw / 2)) + "px";
     }
-    function hide() { on = null; cross.setAttribute("visibility", "hidden"); dotW.setAttribute("visibility", "hidden"); dotT.setAttribute("visibility", "hidden"); tip.hidden = true; }
+    function hide() { cross.setAttribute("visibility", "hidden"); dotW.setAttribute("visibility", "hidden"); dotT.setAttribute("visibility", "hidden"); tip.hidden = true; }
     hit.addEventListener("pointermove", function (e) { show(e.clientX); });
     hit.addEventListener("pointerdown", function (e) { show(e.clientX); });
     hit.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hide(); });
 
-    // One frame of growth, g px above the starting height. Inside the svg only: the plot's transform, and the places of
-    // the dots and weights that must keep their shape. Nothing outside it is touched and nothing is read.
-    function grow(g) {
-      var h = ex.min + g;
-      k = (h - padT - padB) / (H - padT - padB);
-      pl.setAttribute("transform", "translate(0 " + (padT * (1 - k)).toFixed(3) + ") scale(1 " + k.toFixed(5) + ")");
-      for (var q = 0; q < dotL.length; q++) dotL[q][0].setAttribute("cy", ys(dotL[q][1]).toFixed(2));
-      if (on) seat();
-      for (q = 0; q < ylab.length; q++) ylab[q][0].setAttribute("y", (ys(ylab[q][1]) + 5).toFixed(2));
-      if (sg) sg.setAttribute("transform", "translate(0 " + (ys(y0) - y0).toFixed(2) + ")");
-      var crowd = k * stepPx < 20, tight = hmin.length > 0 && k * (minorPx || 0) < 7;
-      if (crowd !== grow.crowd) for (grow.crowd = crowd, q = 0; q < ylab.length; q++) { ylab[q][0].classList.toggle("wc-lblhide", crowd && ylab[q][2]); if (o.quiet) ylab[q][3].classList.toggle("wc-lblhide", crowd && ylab[q][2]); }
-      if (tight !== grow.tight) svg.classList.toggle("wc-tight", grow.tight = tight);
-    }
     if (sliding && (ex || sliding.host === host)) { sliding.off(); sliding = null; }
     if (ex) {
-      // the fill runs on under the foot, so the plot meets it even in a frame the script was late for
-      if (o.area === "under" && n > 1) el("rect", { x: X(0), y: H - padB, width: X(n - 1) - X(0), height: H - ex.min, class: "wc-under wc-floor" }, back);
+      svg.setAttribute("data-grow", JSON.stringify({ min: ex.min, max: H, padT: padT, padB: padB, step: stepPx, minor: hmin ? minorPx : 0 }));
       ex.foot.querySelectorAll(".wc-dates").forEach(function (e) { e.remove(); });
       ex.foot.insertBefore(gx.parentNode, ex.foot.firstChild);
       svg.classList.add("wc-new");                             // a fresh chart shows its labels as they belong: they fade only while it grows
       requestAnimationFrame(function () { requestAnimationFrame(function () { svg.classList.remove("wc-new"); }); });
       ex.card.style.setProperty("--wt-gut", (padL - 4) + "px");   // the weights beside the plot: the lowest may reach past its floor
-      sliding = slide(host, ex, H - ex.min, ex.min - padB, grow);
+      set = grower(svg);
+      sliding = slide(host, ex, set);
       if (!ex.hold && !sliding.scrolls()) {                    // nothing to scroll: show it full size
         sliding.off(); sliding = null;
         ex.foot.querySelector(".wc-dates").remove();
@@ -392,22 +376,57 @@
     var p = iso.split("-"), d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]) + k * 864e5);
     return d.getUTCFullYear() + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d.getUTCDate()).padStart(2, "0");
   }
-  // A chart that grows with the scroll. The two movements anyone sees belong to the browser, not to a script: the top of
-  // the card moves with the finger like any page, and everything from the dates down (the card's foot, then the rest of
-  // the page) is position: sticky with exactly D px of room, so it stands still while the first D px go by and then
-  // scrolls on. The plot between them is all that is drawn per frame. (Moving the page itself from the scroll event put
-  // whatever was under the finger one or more frames behind it: that was the lag.)
+  // A chart that grows with the scroll. The movements anyone sees belong to the browser, not to a script, so they land in
+  // the same frame as the scroll: the top of the card moves with the finger like any page; everything from the dates down
+  // (the card's foot, then the rest of the page) is position: sticky with exactly D px of room, so it stands still while
+  // the first D px go by and then scrolls on; and the plot between them stands on the foot (.wc-pin, sticky in the same
+  // way) and is stretched upward from there by an animation whose clock is the scroll (.wc-fit, weight-tracker.css).
+  // (Moving the page from the scroll event put whatever was under the finger a frame behind it; drawing the plot from the
+  // scroll event let it ride up with the page for a frame and then step back.)
+  // A stretch alone would thin the lines and squash the numbers, so the script redraws the chart inside it at the height
+  // it has now, squeezed by as much as the stretch adds: the two cancel out, and a frame the script is late for shows a
+  // line a little too thick, in the right place. Where a scroll can't be a clock the script writes the stretch too: then
+  // the plot is a frame late, but as it stands on the foot it can only wait, never step back.
   // Nothing changes size: both places are laid out for the grown chart from the start, so the page's length never moves.
-  //   host   the plot's box: fixed at its starting height, the svg reaches down behind the foot
+  //   host   the plot's box: its starting height plus the room for .wc-pin to stand still in, which the foot is pulled up over
   //   ex     { card: the box around it all, foot: its lower part, below: the box holding the rest of the page (or null) }
+  function pinFor(host) {
+    var pin = document.createElement("div"), fit = document.createElement("div");
+    pin.className = "wc-pin"; fit.className = "wc-fit"; pin.appendChild(fit); host.appendChild(pin);
+    return fit;
+  }
+  // Draws a chart g px above its starting height: set(g). It works from the markup alone (data-grow, data-y), so it can
+  // also set the copy of this screen that is kept for coming back to it (members.js, capture and restore).
+  function grower(svg) {
+    var m = JSON.parse(svg.getAttribute("data-grow")), pl = svg.querySelector(".wc-plot"), moved = svg.querySelectorAll("[data-y]"), full = m.max - m.padT - m.padB, k = 1, crowd = null, tight = null;
+    function y(v) { return m.padT + k * (v - m.padT); }
+    function set(g) {
+      var floor = m.min + g - m.padB;
+      k = (floor - m.padT) / full;
+      pl.setAttribute("transform", "translate(0 " + (m.padT * (1 - k)).toFixed(3) + ") scale(1 " + k.toFixed(5) + ")");
+      moved.forEach(function (e) {
+        var v = +e.getAttribute("data-y");
+        if (e.tagName === "g") e.setAttribute("transform", "translate(0 " + (y(v) - v).toFixed(2) + ")");
+        else if (e.tagName === "text") e.setAttribute("y", (y(v) + 5).toFixed(2));
+        else e.setAttribute("cy", y(v).toFixed(2));
+      });
+      svg.parentNode.style.transform = "scaleY(" + k + ")";    // the stretch, up from the floor, where no animation does it
+      svg.style.transform = "matrix(1,0,0," + 1 / k + ",0," + (m.min - m.padB - floor / k) + ")";   // and out again
+      if (crowd !== k * m.step < 20) svg.classList.toggle("wc-crowd", crowd = k * m.step < 20);
+      if (tight !== (m.minor > 0 && k * m.minor < 7)) svg.classList.toggle("wc-tight", tight = m.minor > 0 && k * m.minor < 7);
+    }
+    set.y = y; set.rest = (m.min - m.padT - m.padB) / full;
+    return set;
+  }
   var sliding = null, seen = null, seenW = 0, seenH = 0;
-  function slide(host, ex, D, plotH, grow) {
+  function slide(host, ex, set) {
+    var m = JSON.parse(host.querySelector("[data-grow]").getAttribute("data-grow")), D = m.max - m.min, plotH = m.min - m.padB, pin = host.querySelector(".wc-pin");
     var card = ex.card, foot = ex.foot, below = ex.below, rest = below && below.firstElementChild, s0 = 0, cur = -1, due = false;
     var cs = getComputedStyle(card), pad = { x: cs.paddingLeft, b: cs.paddingBottom, w: cs.borderTopWidth };
     if (seenW !== window.innerWidth) { seenW = window.innerWidth; seenH = window.innerHeight || 800; }   // a phone's address bar sliding away is no reason to move
-    host.style.height = plotH + "px";
+    host.style.height = plotH + D + "px"; host.style.marginBottom = -D + "px"; pin.style.height = plotH + "px";
     [card, below].forEach(function (e) { if (e) { e.style.setProperty("--wt-d", D + "px"); e.classList.add("wt-grows"); } });
-    card.style.setProperty("--wt-px", pad.x); card.style.setProperty("--wt-pb", pad.b); card.style.setProperty("--wt-bw", pad.w);
+    card.style.setProperty("--wt-k", set.rest); card.style.setProperty("--wt-px", pad.x); card.style.setProperty("--wt-pb", pad.b); card.style.setProperty("--wt-bw", pad.w);
     function y() { return window.scrollY || window.pageYOffset || 0; }
     // Where an element is laid out on the page. While the page is still moving in (a transform on something around it),
     // its box on screen says otherwise: the whole-pixel layout position serves (a pixel early, so nothing
@@ -424,12 +443,13 @@
       seen = now;
       if (!calm && !again) again = setTimeout(function () { again = 0; settle(); }, 200);
       s0 = Math.max(0, top - seenH * 0.75);                    // starts once the chart is in the lower part of the screen
-      foot.style.top = (top + plotH - s0) + "px";
+      card.style.setProperty("--wt-s0", s0 + "px");
+      pin.style.top = (top - s0) + "px"; foot.style.top = (top + plotH - s0) + "px";
       if (rest) rest.style.top = (low - s0) + "px";
     }
     function draw() {
       var g = Math.max(0, Math.min(D, y() - s0));
-      if (g !== cur) grow(cur = g);
+      if (g !== cur) set(cur = g);
     }
     function onScroll() {
       if (due) return;
@@ -443,7 +463,7 @@
       off: function () {
         me = null; clearTimeout(again); if (ro) ro.disconnect();
         window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", settle);
-        host.style.height = foot.style.top = ""; if (rest) rest.style.top = "";
+        host.style.height = host.style.marginBottom = foot.style.top = ""; if (rest) rest.style.top = "";
         [card, below].forEach(function (e) { if (e) e.classList.remove("wt-grows"); });
       }
     };
@@ -455,5 +475,14 @@
   }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
-  window.BMWeightChart = { draw: draw, drawTrend: drawTrend, drawProjection: drawProjection };
+  // The kept copy of this screen (members.js): stored as it rests at the top of the page, and once it is back on screen it
+  // follows the scroll like the chart it stands for, until that one is drawn.
+  function rest(copy) { copy.querySelectorAll("svg[data-grow]").forEach(function (s) { grower(s)(0); }); }
+  var kept = document.querySelector(".mb-held .wt-grows svg[data-grow]");
+  if (kept) {
+    var kc = kept.closest(".wt-trend");
+    sliding = slide(kept.closest(".wt-chart"), { card: kc, foot: kc.querySelector(".wt-foot"), below: document.querySelector(".mb-held .wt-below") }, grower(kept));
+  }
+
+  window.BMWeightChart = { rest: rest, draw: draw, drawTrend: drawTrend, drawProjection: drawProjection };
 })();

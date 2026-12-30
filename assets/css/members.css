@@ -359,8 +359,10 @@ dialog.mb-sheet { --mb-ink: #1d1b2e; --mb-action: #bcb2f6; --mb-action-edge: #1d
 .mb-grow-old > *, .mb-grow-new > * { border-color: transparent !important; box-shadow: none !important; background: none !important; margin: -1px 0 0 -1px !important; }
 /* the Weight card in two pieces (weight-chart.js, slide()): in the frame both are clear, and the foot is where it was */
 .mb-growlayer { --wt-purple: #8467d4; }                                          /* the legend's marks, outside .tracker */
-.mb-growlayer .wt-grows::before, .mb-growlayer .wc-floor { display: none; }
+.mb-growlayer .wt-grows::before { display: none; }
 .mb-growlayer .wc-plotbg { fill: rgba(127, 120, 247, .065) !important; }          /* the same tint, see-through: the moving fill is behind it */
+.mb-growlayer .wc-pin { position: relative !important; top: var(--wt-g, 0px) !important; }
+.mb-growlayer .wc-fit { animation: none; }                                       /* a copy keeps the size it was taken at */
 .mb-growlayer .wt-foot { position: relative !important; top: var(--wt-g, 0px) !important; background: none !important; border-color: transparent !important; box-shadow: none !important; }
 .mb-grow-under { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
 svg.mb-grow-line { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; }
@@ -429,7 +431,8 @@ html.mb-on .wt-member .mb-wtcard .wt-ranges button { min-height: 48px; }
 .mb-msends { margin-top: 0; font-size: 18px; }
 /* the way into the Logbook: one row on the site's white list card, so it reads as tappable (Tony's iPhone test);
    a 48 px row keeps the card above the tabs on a 390 x 844 phone */
-.mb-booklist { margin: 0 0 10px; }
+.mb-booklist { margin: 0; }
+.mb-page:has(> .wt-below) { padding-bottom: 22px; }   /* as on Profile: the last card ends 64px above "Built by Tony" */
 .mb-booklist .mb-booklink { min-height: 48px; padding: 0; }
 
 /* Signed-out example (22): title, example, caption, button and note fit in the first view at 390 x 844 */
