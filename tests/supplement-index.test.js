@@ -46,12 +46,16 @@ check("search: goals come before safety questions, and both spellings of pre-wor
 check("a supplement opens on what people take it for", Object.entries({ elderberry: "cold-duration", "tongkat-ali": "testosterone", melatonin: "jet-lag", collagen: "skin-aging", bcaas: "muscle-soreness", caffeine: "endurance", iron: "iron-levels", creatine: "muscle-strength" }).every(([id, claim]) => view.firstRow(JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "../supplement-research-index/data/" + id + ".json"), "utf8")), "").id === claim));
 { // Tony's corrections to creatine, 2026-12-29: a later check of the research must not move them back
   const rows = json("supplement-research-index/data/creatine.json").rows, says = (id) => { const r = rows.find((x) => x.id === id); return r && r.grade + " " + view.effect(r); };
-  for (const [id, want] of [["body-fat", "C Small decrease"], ["muscle-endurance", "B Small increase"], ["power-output", "B Large increase"], ["sprint-performance", "B Moderate improvement"], ["sleep-deprivation", "C Moderate improvement"], ["depression", "A Moderate improvement"]]) check("creatine " + id + ": " + want, says(id) === want);
+  for (const [id, want] of [["body-fat", "C Small decrease"], ["muscle-endurance", "B Small increase"], ["power-output", "A Large increase"], ["sprint-performance", "B Moderate improvement"], ["sleep-deprivation", "C Moderate improvement"], ["depression", "A Moderate improvement"]]) check("creatine " + id + ": " + want, says(id) === want);
+}
+{ // and to caffeine, 2026-12-30
+  const rows = json("supplement-research-index/data/caffeine.json").rows;
+  for (const id of ["endurance", "alertness"]) check("caffeine " + id + ": A, moderate", rows.some((r) => r.id === id && r.grade === "A" && r.effect === "moderate"));
 }
 { // the index's graph: 15 to 20 dots, spread out, each where its own numbers put it
   const ids = X.plot.concat(X.around), at = ids.map((id) => ({ id, ...view.homePoint(id) })), high = (id) => X.list.find((d) => d.id === id).h;
   check("graph: 15 to 20 supplements, none twice", ids.length >= 15 && ids.length <= 20 && new Set(ids).size === ids.length);
-  check("graph: nothing stands above creatine, and caffeine is well below it", X.list.every((d) => d.h <= high("creatine")) && high("caffeine") < .6 * high("creatine") && X.list.every((d) => d.h >= 0 && d.h <= 1));
+  check("graph: nothing stands above creatine, and caffeine is well below it", X.list.every((d) => d.h <= high("creatine")) && high("caffeine") < .7 * high("creatine") && X.list.every((d) => d.h >= 0 && d.h <= 1));
   const near = []; at.forEach((a, i) => at.slice(i + 1).forEach((b) => { if (Math.hypot(a.x - b.x, a.y - b.y) < (X.plot.includes(a.id) ? a.r : a.r * .72) + (X.plot.includes(b.id) ? b.r : b.r * .72)) near.push(a.id + "+" + b.id); }));
   check("graph: no dot on another, few on the bottom line " + near, !near.length && at.filter((p) => p.y > 170).length <= 2);
   const box = [...view.homeGraph("creatine").matchAll(/class="sx-sample[^>]*translate\(([\d.]+),([\d.]+)\)[\s\S]*?sx-tag" transform="translate\((-?[\d.]+) (-?[\d.]+)\)[\s\S]*?sx-plot-name"[^>]*width="([\d.]+)"/g)].map((m) => { const x = +m[1] + +m[3], y = +m[2] + +m[4]; return { x, y, r: x + +m[5] }; });

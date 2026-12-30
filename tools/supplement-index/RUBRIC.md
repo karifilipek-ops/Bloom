@@ -128,8 +128,9 @@ trials. The first two sentences must say people with normal blood sugar shouldn'
 Sent twice. A correction from Tony is applied, or Tony is told plainly that it wasn't and why. It is never answered with an explanation alone.
 - Body Fat: C, small decrease (was D). Tony was right on the studies: five reviews show a small drop in body fat percentage, and the row had been graded on fat mass alone. Body fat percentage counts for this claim.
 - Muscle Endurance: B, small increase (was C). The combined result is clear of zero and the trials vary, which is `moderate` consistency under the rules above.
-- Power Output: B, large increase (was small). The size is Tony's call, matched to Examine. Our own reviews put it nearer moderate (standardized 0.33 for jumps, 0.62 to 0.74 for bike power). Don't move it back in a later check.
+- Power Output: A, large increase (was B, small). Tony's calls on 2026-12-29 and 2026-12-30, matched to Examine. Our own reviews put it nearer moderate (standardized 0.33 for jumps, 0.62 to 0.74 for bike power). Don't move it back in a later check.
 - Depression Symptoms: A, moderate improvement (was C, small). Tony's call on 2026-12-30, matched to Examine's row (7 studies, 307 people), after hearing that our rules give a C. The study count stays our own 11, and the row says where the grade comes from and what the largest review found.
+- Caffeine, 2026-12-30: Endurance and Alertness are an A, moderate (were B, small), matched to what search shows of Examine's aerobic exercise and attention rows. The size is Tony's call (our own reviews measure it as small), and the A follows from it. Don't move either back in a later check.
 - When Tony shows or quotes an Examine grade and asks for a match, apply it.
 - Sleep Deprivation: a row of its own, at Tony's request, so the Cognition row doesn't hide the sleep-loss trials.
 

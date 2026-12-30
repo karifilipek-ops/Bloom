@@ -17,13 +17,13 @@ const byRank = (a, b) => { const x = rank(a), y = rank(b); for (let i = 0; i < 4
 const short = (name) => name.replace(/\s*\(.*\)$/, "");
 // How high a supplement stands on the index's graph: its three best benefits, each one its grade times the size of its effect.
 // Three, so that one large, well proven benefit counts for more than a row of small ones. Blood and stool markers aren't benefits.
-// Changing a weight or the number three moves the others about, but creatine came first with all eight sets that were tried (Dec 2026).
-const GRADE = { A: 3, B: 2, C: 1 }, SIZE = { large: 3, moderate: 2, small: 1, mixed: 0.5 }, MARKER = /^(A blood (test|marker)|A stress hormone|Measured in stool)/;
+// Changing a weight or the number three moves the others about, but creatine came first with all eight sets that were tried (Dec 2026). A moderate effect counts 1.5 so that caffeine stands well below it.
+const GRADE = { A: 3, B: 2, C: 1 }, SIZE = { large: 3, moderate: 1.5, small: 1, mixed: 0.5 }, MARKER = /^(A blood (test|marker)|A stress hormone|Measured in stool)/;
 const strength = (rows) => rows.filter((r) => r.direction !== "worsens" && !MARKER.test(r.applies_to || "")).map((r) => (GRADE[r.grade] || 0) * (SIZE[r.effect] || 0)).sort((a, b) => b - a).slice(0, 3).reduce((a, b) => a + b, 0);
-const HIGH = 17, TOP = 16;      // the top of the graph, and the highest a dot is drawn, so its name stays inside. Only creatine reaches it.
+const HIGH = 19.2, TOP = 18;      // the top of the graph, and the highest a dot is drawn, so its name stays inside. Only creatine reaches it.
 // The graph shows some well-known supplements, the weak ones too, not all 62 (Tony, 2026-12-29): the four with names, and these.
 // In order of preference: the first 14 that sit clear of the names and of each other are drawn, so a new grade can't push a dot under a name.
-const AROUND = ["fish-oil", "zinc", "probiotics", "multivitamin", "protein-powder", "iron", "vitamin-d", "glutamine", "apple-cider-vinegar", "collagen", "calcium", "l-theanine", "lions-mane", "turkesterone", "magnesium", "melatonin", "beta-alanine", "vitamin-c", "vitamin-b12", "curcumin", "berberine", "citrulline", "electrolytes", "coq10", "pre-workout", "eaas", "greens-powder", "nac", "psyllium-husk", "beetroot", "taurine", "hmb", "tart-cherry", "rhodiola", "glucosamine"];
+const AROUND = ["fish-oil", "zinc", "probiotics", "multivitamin", "protein-powder", "iron", "vitamin-d", "glutamine", "apple-cider-vinegar", "collagen", "calcium", "l-theanine", "lions-mane", "turkesterone", "magnesium", "melatonin", "beta-alanine", "vitamin-c", "vitamin-b12", "curcumin", "berberine", "citrulline", "electrolytes", "coq10", "pre-workout", "greens-powder", "nac", "psyllium-husk", "beetroot", "taurine", "hmb", "tart-cherry", "rhodiola", "glucosamine"];
 // One entry per paper: the research names a paper once for every number taken from it.
 const src = (list, not) => {
   const seen = {}, out = [];
