@@ -2,6 +2,7 @@
 //   BMMembers.shell(A, { tab, back })  compact header (wordmark + settings, back on inner screens) and the tab bar
 //   BMMembers.sheet(html, opts)        a bottom sheet (opens in 620 ms, closes in 610 ms)
 //   BMMembers.logWeight(opts)          the one weigh-in sheet used by Profile and Weight (BMWeightStore)
+//   BMMembers.weightRuler(input, opts) the slider in it, for any weight that is logged (needs haptics.js and rank-lift.js)
 //   BMMembers.habitsAllowed(A)         true when the database's Habits mode lets this account in (habit_me.access)
 // Nothing here runs for signed-out visitors or with the accounts switch off: pages call shell() once signed in.
 (function () {
@@ -489,6 +490,38 @@
     return C.plausJump ? C.plausJump(f1(Math.abs(diff)) + " " + unit, f1(ref) + " " + unit, diff > 0) : "That’s " + f1(Math.abs(diff)) + " " + unit + (diff > 0 ? " above" : " below") + " your trend (" + f1(ref) + " " + unit + "). Save anyway?";
   }
 
+  // ---------- the weight ruler: how a weigh-in's weight is set, here and in weight-tracker.js's log form ----------
+  // input: a text field alone in a <div class="mb-ruler">. It stays the form's own record of the weight ("205.6", or empty);
+  // rank-lift.js draws the ruler round it (Tony's "Where Do You Rank?" one, in steps of 0.1), and typing in it still works.
+  // o: { unit, value (null: none yet, the ruler stands on a dim suggestion that doesn't count), last (a weigh-in: what to
+  // suggest), onEdit() }. Returns { set(value, unit), read() (the field was written to from outside), focus(), bad(id), good() }.
+  function weightRuler(input, o) {
+    var P = window.BMProfile, V = window.BMWeightValidate, L = window.RankLift, unit = o.unit, r1 = function (x) { return Math.round(x * 10) / 10; }, ruler = null, slider = null;
+    function state(v) {
+      var b = (V && V.BOUNDS[unit]) || { min: 20, max: 1499.9 }, near = o.last ? P.toUnit(+o.last.weight, o.last.unit, unit) : unit === "kg" ? 80 : 180;
+      return { body: true, weight: r1(v > 0 ? v : Math.max(b.min, Math.min(b.max, near))), weightSet: v > 0, unit: unit, step: 0.1, min: b.min, max: b.max };
+    }
+    if (L) {
+      ruler = L.mount(input.parentNode, state(o.value), function () { o.onEdit(); }, input, readWeight); slider = input.parentNode.querySelector("[role=slider]");
+      if (input.id) slider.setAttribute("data-draft", input.id + "-ruler");
+    } else input.addEventListener("input", function () { o.onEdit(); });      // its file didn't load: a plain field
+    // never the field: that would bring up the phone's keyboard
+    function focus() { (slider || input).focus({ preventScroll: true }); }
+    function good() { [input, slider].forEach(function (x) { if (x) { x.removeAttribute("aria-invalid"); x.removeAttribute("aria-describedby"); } }); if (ruler) ruler.wrong(""); }
+    return {
+      set: function (v, u) { unit = u || unit; if (ruler) ruler.set(state(v)); else input.value = v > 0 ? r1(v).toFixed(1) : ""; },
+      read: function () { if (ruler) ruler.set(state(readWeight(input.value))); },
+      focus: focus, good: good,
+      // refused, for the reason in the element with this id: a number goes back to the field it was typed in, none yet to the ruler
+      bad: function (id) {
+        var none = !input.value.trim();
+        [input, slider].forEach(function (x) { if (x) { x.setAttribute("aria-invalid", "true"); x.setAttribute("aria-describedby", id); } });
+        if (ruler) ruler.wrong("weight");
+        if (none) focus(); else input.focus();
+      }
+    };
+  }
+
   // ---------- the weigh-in sheet ----------
   // opts: { S (BMWeightStore, opened), A, date, mode: "log" | "first" | "edit", name, unit, onSaved(entry), onDeleted(date) }
   // Midnight: a new weigh-in opened yesterday and saved today (date untouched) lands on today; an edit keeps its day.
@@ -514,8 +547,9 @@
       '<input type="date" name="date" value="' + esc(date) + '" max="' + esc(P.todayISO()) + '" aria-label="Date"></label>' +
       '<div class="mb-wl"><span id="mb-wlab">Weight</span><div class="mb-seg" role="group" aria-label="Units">' +
       '<button type="button" data-u="lb" aria-pressed="' + (unit === "lb") + '">lb</button><button type="button" data-u="kg" aria-pressed="' + (unit === "kg") + '">kg</button></div></div>' +
-      '<div class="mb-step"><button type="button" data-step="-1" aria-label="Decrease">&minus;</button><label><input name="w" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" class="bm-num" aria-labelledby="mb-wlab" value="' +
-      (start === "" ? "" : esc((Math.round(+start * 10) / 10).toFixed(1))) + '" placeholder="0.0"><span class="mb-u">' + unit + '</span></label><button type="button" data-step="1" aria-label="Increase">+</button></div>' +
+      '<div class="mb-ruler"><input name="w" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" class="bm-num" maxlength="7" aria-label="Type your weight" value="' +
+      (start === "" ? "" : esc((Math.round(+start * 10) / 10).toFixed(1))) + '"></div>' +
+      (start === "" ? '<p class="mb-foot mb-how">' + esc(C.slideHint || "Slide, or tap the number to type.") + "</p>" : "") +
       '<div class="mb-nl"><label for="mb-note">Note</label><small>Optional</small></div>' +
       '<input id="mb-note" class="mb-note-in" name="note" maxlength="280" autocomplete="off" placeholder="Add a note…" value="' + esc(existing ? existing.note || "" : "") + '">' +
       '<p class="mb-err" id="mb-logerr" role="alert" hidden>This weigh-in hasn&rsquo;t been saved. Check your connection and try again.</p>' +
@@ -527,17 +561,34 @@
     var sh = sheet(html, { title: title, cls: "mb-logsheet" }), d = sh.el, f = d.querySelector("form"), busy = false;
     var w = f.querySelector('input[name="w"]'), dIn = f.querySelector('input[name="date"]'), useu = f.querySelector(".mb-useu");
     var err = f.querySelector(".mb-err"), btn = f.querySelector('button[type="submit"]'), delBtn = f.querySelector("[data-act=del]");
-    if (!reduced) setTimeout(function () { w.focus({ preventScroll: true }); }, 380);
+    var held = null;                                   // before a change of unit: the weight that was converted, so there and back is the same one
+    var ruler = weightRuler(w, { unit: unit, value: start === "" ? null : +start, onEdit: function () { held = null; clearWarn(); clearBad(); } });
+    ruler.focus();
+    // the message above Save: its room opens and closes instead of the sheet jumping (the ruler may be under a finger)
+    function slide(el, from, to) { if (!reduced && el.animate) return el.animate([from, to], { duration: 220, easing: "cubic-bezier(.22, 1, .36, 1)" }); }
+    function say(msg) {
+      var was = err.hidden; err.hidden = false; err.textContent = msg; if (!was) return;
+      f.querySelectorAll(".mb-errgap").forEach(function (g) { g.remove(); });
+      slide(err, { height: 0, paddingTop: 0, paddingBottom: 0, marginTop: 0, opacity: 0, overflow: "hidden" }, { height: err.offsetHeight + "px", opacity: 1, overflow: "hidden" });
+    }
+    function hush() {
+      var foot = function (x) { return x.getBoundingClientRect().bottom; }, shown = [err, useu].filter(function (x) { return !x.hidden; }).pop(), h = shown ? foot(shown) - foot(f.querySelector("#mb-note")) : 0, gap;
+      err.hidden = true; useu.hidden = true; if (!h || reduced || !err.animate) return;
+      gap = document.createElement("div"); gap.className = "mb-errgap"; err.before(gap);
+      slide(gap, { height: h + "px" }, { height: 0 }).onfinish = function () { gap.remove(); };
+    }
+    function clearBad() { if (w.hasAttribute("aria-invalid")) hush(); ruler.good(); }
     function label() { return S.find(date) ? "Update " + dayShort(date) + " weigh-in" : "Save weigh-in"; }
     // the plausibility prompt goes away on a second tap (it saves), a changed value, unit or date
     function clearWarn() {
       if (!warned) return;
-      warned = null; err.hidden = true; useu.hidden = true; btn.textContent = label();
+      warned = null; hush(); btn.textContent = label();
     }
     function setUnit(u, keepNumber) {
       if (u === unit) return;
-      var v = readWeight(w.value); if (v > 0 && !keepNumber) w.value = (Math.round(P.toUnit(v, unit, u) * 10) / 10).toFixed(1);
-      unit = u; f.querySelector(".mb-u").textContent = u;
+      var v = readWeight(w.value); if (!held) held = { value: v, unit: unit };
+      if (keepNumber) held = null; else v = P.toUnit(held.value, held.unit, u);
+      unit = u; ruler.set(v > 0 ? v : null, u); clearBad();
       f.querySelectorAll("[data-u]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.u === u ? "true" : "false"); });
       clearWarn();
     }
@@ -545,7 +596,7 @@
       date = iso; f.querySelector(".mb-dtext").textContent = dayWords(iso);
       clearWarn();
       var e = S.find(iso);
-      if (e) { w.value = (+e.weight).toFixed(1); setUnit(e.unit); f.note.value = e.note || ""; }
+      if (e) { setUnit(e.unit); held = null; ruler.set(+e.weight, e.unit); clearBad(); f.note.value = e.note || ""; }   // its own number: never converted
       btn.textContent = label();
       if (mode !== "edit") return;
       // edit mode: another date with no entry adds a new one (and the opened entry stays); Delete is for an entry only
@@ -557,24 +608,18 @@
     f.addEventListener("click", function (e) {
       var b = e.target.closest && e.target.closest("button"); if (!b) return;
       if (b.dataset.u) setUnit(b.dataset.u);
-      if (b.dataset.act === "use-unit" && b.dataset.useunit) { setUnit(b.dataset.useunit, true); w.focus(); return; }   // the label only: the number stays
-      if (b.dataset.step) {
-        var v = readWeight(w.value); if (!(v > 0)) v = last ? +last.weight : unit === "kg" ? 80 : 180;
-        w.value = Math.max(1, Math.round((v + 0.1 * +b.dataset.step) * 10) / 10).toFixed(1);
-        clearWarn();
-      }
+      if (b.dataset.act === "use-unit" && b.dataset.useunit) { setUnit(b.dataset.useunit, true); ruler.focus(); return; }   // the label only: the number stays
       if (b.dataset.act === "del") {
         // the entry this sheet opened on, unless the date picked since has its own entry
         var target = S.find(date) ? date : openedDate;
         if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Tap again to delete " + dayShort(target); return; }
         b.disabled = true;
-        if (!o.A || !o.A.user() || o.A.user().id !== openedBy) { err.hidden = false; err.textContent = "You signed in with a different account. Nothing was deleted; reload the page."; return; }
+        if (!o.A || !o.A.user() || o.A.user().id !== openedBy) { say("You signed in with a different account. Nothing was deleted; reload the page."); return; }
         if (!S.find(target)) { sh.close(); return; }       // nothing there to delete: no "Entry deleted."
         S.remove(target).then(function () { sh.close(); if (o.onDeleted) o.onDeleted(target); if (o.A) o.A.toast("Entry deleted."); },
-          function (er) { window.BMReport && window.BMReport("weight_delete", { stage: "delete", status: er && er.status }); b.disabled = false; err.hidden = false; err.textContent = errText(er, "That entry wasn’t deleted. Check your connection and try again."); });
+          function (er) { window.BMReport && window.BMReport("weight_delete", { stage: "delete", status: er && er.status }); b.disabled = false; say(errText(er, "That entry wasn’t deleted. Check your connection and try again.")); });
       }
     });
-    w.addEventListener("input", function () { clearWarn(); w.removeAttribute("aria-invalid"); w.removeAttribute("aria-describedby"); });   // changed: no longer marked invalid
     // the date picker's latest day is today, also when the sheet was opened yesterday
     function freshMax() { dIn.max = P.todayISO(); }
     dIn.addEventListener("focus", freshMax); dIn.addEventListener("pointerdown", freshMax);
@@ -584,8 +629,8 @@
       if (busy) return;                                  // one write per tap
       var V = window.BMWeightValidate, today = P.todayISO();
       var v = readWeight(w.value);
-      function bad(msg) { w.setAttribute("aria-invalid", "true"); w.setAttribute("aria-describedby", "mb-logerr"); w.focus(); err.hidden = false; err.textContent = msg; }
-      w.removeAttribute("aria-invalid"); w.removeAttribute("aria-describedby");
+      function bad(msg) { ruler.bad("mb-logerr"); say(msg); }
+      ruler.good();
       // opened before midnight, saved after: a new weigh-in on the untouched default day moves to today (an edit, or a
       // date picked on purpose, keeps its day). Today may already have an entry: say so and let the next tap replace it.
       if (mode !== "edit" && !dateTouched && date === openedDay && openedDay !== today) {
@@ -593,32 +638,32 @@
         date = today; f.querySelector(".mb-dtext").textContent = dayWords(today); warned = null; useu.hidden = true;
         var had = S.find(today);
         if (had) {
-          btn.textContent = label(); err.hidden = false;
-          err.textContent = C.replaces ? C.replaces((+had.weight).toFixed(1) + " " + had.unit) : "You already have " + (+had.weight).toFixed(1) + " " + had.unit + " for this date. Saving replaces it.";
+          btn.textContent = label();
+          say(C.replaces ? C.replaces((+had.weight).toFixed(1) + " " + had.unit) : "You already have " + (+had.weight).toFixed(1) + " " + had.unit + " for this date. Saving replaces it.");
           return;
         }
       }
       // the one weight rule (weight-validate.js, through BMAuth where that file isn't loaded): lb 44-1,499.9, kg 20-700
       var okW = V ? V.validWeight(v, unit) : !!(o.A && o.A.okWeight && o.A.okWeight(v, unit));
-      if (!okW) { clearWarn(); return bad(!String(w.value).trim() || !C.weightRange ? "Enter your weight." : C.weightRange(unit)); }
-      if (date > today) { err.hidden = false; err.textContent = "Pick today or an earlier day."; return; }
-      if (V && !V.okDate(date, today)) { err.hidden = false; err.textContent = C.errValidation || "Pick today or an earlier day."; return; }
+      if (!okW) { clearWarn(); return bad(!String(w.value).trim() || !C.weightRange ? C.setWeight || "Set your weight first." : C.weightRange(unit)); }
+      if (date > today) { say("Pick today or an earlier day."); return; }
+      if (V && !V.okDate(date, today)) { say(C.errValidation || "Pick today or an earlier day."); return; }
       // far from the trend, or the number reads right in the other unit: ask once (a second tap on the same value saves)
       var key = unit + "|" + Math.round(v * 10) / 10 + "|" + date;
       if (V && V.plausible && warned !== key) {
         var ref = weightRef(S, date), kgNew = unit === "kg" ? v : v * V.KG_PER_LB;
         var pl = ref ? V.plausible(kgNew, ref.kg, ref.swing, unit) : null;
         if (pl) {
-          warned = key; err.hidden = false; err.textContent = plausText(pl, v, unit, ref.kg);
+          warned = key; say(plausText(pl, v, unit, ref.kg));
           btn.textContent = C.saveAnyway || "Save anyway";
           var ub = useu.querySelector("button");
-          if (pl.kind === "unit") { ub.dataset.useunit = pl.suggestUnit; ub.textContent = C.useUnit ? C.useUnit(pl.suggestUnit) : "Use " + pl.suggestUnit; useu.hidden = false; }
+          if (pl.kind === "unit") { ub.dataset.useunit = pl.suggestUnit; ub.textContent = C.useUnit ? C.useUnit(pl.suggestUnit) : "Use " + pl.suggestUnit; useu.hidden = false; slide(useu, { height: 0, marginTop: 0, opacity: 0 }, { height: useu.offsetHeight + "px", opacity: 1 }); }
           else useu.hidden = true;
           return;
         }
       }
-      if (!o.A || !o.A.user() || o.A.user().id !== openedBy) { err.hidden = false; err.textContent = "You signed in with a different account. This weigh-in wasn’t saved; reload the page."; return; }
-      busy = true; btn.disabled = true; err.hidden = true; useu.hidden = true;
+      if (!o.A || !o.A.user() || o.A.user().id !== openedBy) { say("You signed in with a different account. This weigh-in wasn’t saved; reload the page."); return; }
+      busy = true; btn.disabled = true; hush();
       var prev = S.find(date);
       var entry = { date: date, weight: Math.round(v * 10) / 10, unit: unit, note: f.note.value.trim(), tags: prev ? prev.tags : [] };
       S.upsert(entry).then(function (saved) {
@@ -628,7 +673,7 @@
         busy = false; btn.disabled = false; warned = null;
         if (er && er.consentDeclined) return;              // "Not now" on the health sheet: auth.js's toast is the message; the entry stays
         window.BMReport && window.BMReport("weight_save", { stage: "save", status: er && er.status, code: er && er.code });
-        err.hidden = false; err.textContent = errText(er, "This weigh-in hasn’t been saved. Check your connection and try again.");
+        say(errText(er, "This weigh-in hasn’t been saved. Check your connection and try again."));
         var k = errKind(er);
         if (k === "future" || k === "validation") { btn.textContent = label(); return; }   // the same values would be refused again: fix, don't retry
         btn.textContent = "Try again";
@@ -997,6 +1042,6 @@
     });
   }
 
-  window.BMMembers = { memberAllowed: memberAllowed, inviteOnly: inviteOnly, deleteAccount: deleteAccount, deleteWarning: deleteWarning, openDelete: openDelete, DELETE_COPY: DELETE_COPY, early: early, holding: holding, announce: announce, shell: shell, unshell: unshell, sheet: sheet, logWeight: logWeight, weightRef: weightRef, plausText: plausText, errKind: errKind, errText: errText, habitsAllowed: habitsAllowed, growMark: growMark, growIn: growIn, ICON: ICON, lic: lic, setLeaveGuard: setLeaveGuard };
+  window.BMMembers = { memberAllowed: memberAllowed, inviteOnly: inviteOnly, deleteAccount: deleteAccount, deleteWarning: deleteWarning, openDelete: openDelete, DELETE_COPY: DELETE_COPY, early: early, holding: holding, announce: announce, shell: shell, unshell: unshell, sheet: sheet, logWeight: logWeight, weightRuler: weightRuler, weightRef: weightRef, plausText: plausText, errKind: errKind, errText: errText, habitsAllowed: habitsAllowed, growMark: growMark, growIn: growIn, ICON: ICON, lic: lic, setLeaveGuard: setLeaveGuard };
   early();
 })();

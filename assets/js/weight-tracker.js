@@ -320,8 +320,8 @@
       '<label class="wt-f"><span>' + esc(C.date) + '</span><input type="date" id="wt-date" value="' + esc(d) + '" max="' + esc(today()) + '"></label>' +
       '<div class="wt-f wt-f-w"><div class="wt-wlabel"><label for="wt-weight">' + esc(C.weight) + "</label>" +
       '<div class="wt-unitseg" role="group" aria-label="Units"><button type="button" data-unit="lb" aria-pressed="' + (unit === "lb") + '">lb</button><button type="button" data-unit="kg" aria-pressed="' + (unit === "kg") + '">kg</button></div></div>' +
-      '<input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" class="bm-num" id="wt-weight" value="' +
-      (e ? esc(fmt(goalUnitConv(e.weight, e.unit)).replace(/,/g, "")) : "") + '"></div></div>' +
+      '<div class="mb-ruler"><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" class="bm-num" id="wt-weight" maxlength="7" value="' +
+      (e ? esc(fmt(goalUnitConv(e.weight, e.unit)).replace(/,/g, "")) : "") + '"></div>' + (e ? "" : '<p class="wt-hint">' + esc(C.slideHint) + "</p>") + "</div></div>" +
       '<label class="wt-f wt-notes"><span>' + esc(C.notes) + '</span><textarea id="wt-notetext" rows="2" maxlength="280" placeholder="' + esc(C.notePlaceholder) + '">' + esc(note) + "</textarea></label>" +
       '<p class="wt-hint" id="wt-hint">' + (e ? esc(C.replaces(fmtW(goalUnitConv(e.weight, e.unit)))) : "") + "</p>" +
       (ui.notice ? '<p class="wt-notice">' + esc(C.notesNotice) + "</p>" : "") +
@@ -599,7 +599,17 @@
   }
 
   // ---------- charts and character after the HTML is in place ----------
+  // the log form's weight: the same ruler as the weigh-in sheet (members.js). It stands on the last weigh-in, dim, until it is set
+  var logRuler = null;
+  function mountRuler() {
+    var el = root.querySelector("#wt-weight"), form = el && el.closest("form"); logRuler = null; if (!el || !M) return;
+    logRuler = M.weightRuler(el, { unit: unit, value: V.parseWeight(el.value), last: S.entries[S.entries.length - 1], onEdit: function () {
+      clearWarn(); if (el.hasAttribute("aria-invalid")) { markBad(form, []); setErr(form, ""); }
+    } });
+  }
+  function focusLog() { if (logRuler) logRuler.focus(); else { var w = root.querySelector("#wt-weight"); if (w) w.focus(); } }
   function afterRender() {
+    mountRuler();
     var where = root.querySelector("[data-signin]");
     if (where && A.mountSignIn) A.mountSignIn(where, { context: "weight" });
     var notes = {};
@@ -645,14 +655,15 @@
   // one field's state for assistive tech: invalid fields point at the form's message
   function markBad(form, els) {
     var er = form.querySelector(".pf-err");
+    if (logRuler && form.dataset.form === "log") logRuler.good();
     form.querySelectorAll("input[aria-invalid]").forEach(function (x) { x.removeAttribute("aria-invalid"); x.removeAttribute("aria-describedby"); });
-    els.forEach(function (el) { if (!el) return; el.setAttribute("aria-invalid", "true"); if (er) { if (!er.id) er.id = "wt-err-" + form.dataset.form; el.setAttribute("aria-describedby", er.id); } });
+    els.forEach(function (el) { if (!el) return; el.setAttribute("aria-invalid", "true"); if (er) { if (!er.id) er.id = "wt-err-" + form.dataset.form; el.setAttribute("aria-describedby", er.id); if (logRuler && el.id === "wt-weight") logRuler.bad(er.id); } });
   }
   function saveLog(form) {
     var wEl = form.querySelector("#wt-weight"), date = form.querySelector("#wt-date").value, raw = wEl.value, w = V.parseWeight(raw);
     markBad(form, []);
     // the one weight rule (weight-validate.js): lb 44-1,499.9, kg 20-700 on the rounded value; dates 2000-01-01 to today
-    if (!String(raw).trim()) { markBad(form, [wEl]); return setErr(form, C.enterWeight); }
+    if (!String(raw).trim()) { markBad(form, [wEl]); return setErr(form, C.setWeight); }
     if (!V.validWeight(w, unit)) { markBad(form, [wEl]); return setErr(form, C.weightRange(unit)); }
     if (V.validDate(date) && date > today()) return setErr(form, C.futureDate);
     if (!V.okDate(date, today())) return setErr(form, C.errValidation);
@@ -885,10 +896,10 @@
     var b = e.target.closest && e.target.closest("button"); if (!b) return;
     if (!A) { if (early && b.dataset.act) tapped = b.dataset.act; return; }   // sign-in is still loading: done as soon as it's here
     var act = b.dataset.act;
-    if (b.dataset.unit && b.dataset.unit !== unit) { unit = b.dataset.unit; S.saveSettings({ preferred_unit: unit }).catch(function () {}); keepDrafts(); render(); restoreDrafts(); return; }
+    if (b.dataset.unit && b.dataset.unit !== unit) { unit = b.dataset.unit; S.saveSettings({ preferred_unit: unit }).catch(function () {}); keepDrafts(); convertDraft(); render(); restoreDrafts(); return; }
     if (act === "use-unit" && b.dataset.useunit) {        // "Use kg": the unit label changes, the typed number stays
       unit = b.dataset.useunit; S.saveSettings({ preferred_unit: unit }).catch(function () {});
-      keepDrafts(); render(); restoreDrafts(); var wu = root.querySelector("#wt-weight"); if (wu) wu.focus(); return;
+      keepDrafts(); render(); restoreDrafts(); focusLog(); return;
     }
     if (b.dataset.demo) { ui.demo = b.dataset.demo; render(); return; }
     if (b.dataset.range) { ui.range = b.dataset.range; render(); return; }
@@ -908,7 +919,7 @@
       ui.local = true; ui.logOpen = true; try { sessionStorage.setItem("bm.wtLocal", "1"); } catch (er) {}
       render();
       if (inApp()) { window.scrollTo(0, 0); inAppFocus(0); }   // the app-browser warning first
-      else { var tw = root.querySelector("#wt-weight"); if (tw) tw.focus(); }
+      else focusLog();
       return;
     }
     if (act === "sheet") { openSheet(b.dataset.date || null, S.entries.length ? null : "first"); return; }
@@ -933,7 +944,7 @@
     if (act === "hk-hide") { hkSet({ hide: true }); render(); return; }
     if (act === "hk-connect") { if (HK_LINK) location.href = HK_LINK; else A.toast(C.hkNoLink); return; }
     if (act === "copy") A.copyLink(b);
-    if (act === "log-open") { ui.logOpen = true; render(); var wi = root.querySelector("#wt-weight"); if (wi) wi.focus(); return; }
+    if (act === "log-open") { ui.logOpen = true; render(); focusLog(); return; }
     if (act === "log-close") { ui.logOpen = false; ui.editDate = null; render(); var lb = root.querySelector(".wt-logbtn"); if (lb) lb.focus(); return; }
     if (act === "row") { ui.openRow = ui.openRow === b.dataset.date ? null : b.dataset.date; ui.confirmDel = null; render(); var rb = root.querySelector('.wt-daybtn[data-date="' + b.dataset.date + '"]'); if (rb) rb.focus(); }
     if (act === "addrow") { keepDrafts(); ui.pastRows++; ui.pastOpen = true; render(); restoreDrafts(); }
@@ -949,7 +960,7 @@
     if (act === "goal-cancel") { ui.goalEdit = false; ui.formMode = null; render(); }
     if (act === "goal-clear") clearGoal();
     if (act === "edit" && S.mode === "account" && M) { openSheet(b.dataset.date); return; }
-    if (act === "edit") { ui.editDate = b.dataset.date; ui.logOpen = true; render(); var w = root.querySelector("#wt-weight"); if (w) { w.scrollIntoView({ block: "center" }); w.focus(); } }
+    if (act === "edit") { ui.editDate = b.dataset.date; ui.logOpen = true; render(); var w = root.querySelector("#wt-weight"); if (w) { w.scrollIntoView({ block: "center" }); focusLog(); } }
     if (act === "del") { ui.confirmDel = b.dataset.date; render(); }
     if (act === "del-no") { ui.confirmDel = null; render(); }
 
@@ -981,10 +992,19 @@
     var det = root.querySelector("details.wt-past"); if (det) d.open = det.open;
     ui.draft = d;
   }
+  // the unit was switched: a weight that was set stays the same weight, as in the weigh-in sheet (unit is already the new one).
+  // Switched straight back, it is the very number it was: rounding there and back would lose a tenth
+  var switched = null;
+  function convertDraft() {
+    var v = ui.draft.vals, was = v["wt-weight"], w = V.parseWeight(was); if (!(w > 0)) return;
+    v["wt-weight"] = switched && switched.to === was && switched.unit === unit ? switched.from : V.round1(P.toUnit(w, unit === "kg" ? "lb" : "kg", unit)).toFixed(1);
+    switched = { from: was, to: v["wt-weight"], unit: unit === "kg" ? "lb" : "kg" };
+  }
   function restoreDrafts() {
     var d = ui.draft; ui.draft = null; if (!d) return;
     var find = function (k) { return root.querySelector('[data-draft="' + k + '"]') || document.getElementById(k); };
     Object.keys(d.vals).forEach(function (k) { var el = find(k); if (el && root.contains(el)) el.value = d.vals[k]; });
+    if (logRuler && "wt-weight" in d.vals) logRuler.read();
     var det = root.querySelector("details.wt-past"); if (det && d.open) det.open = true;
     if (d.focus) {
       var f = find(d.focus);
@@ -1040,7 +1060,6 @@
     }
   });
   root.addEventListener("input", function (e) {
-    if (e.target.id === "wt-weight") clearWarn();
     // a field marked invalid (the log form, past rows, the goal form) is unmarked as soon as it is changed
     if (e.target.getAttribute && e.target.getAttribute("aria-invalid")) { e.target.removeAttribute("aria-invalid"); e.target.removeAttribute("aria-describedby"); }
   });

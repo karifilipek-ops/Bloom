@@ -222,20 +222,35 @@ dialog.mb-sheet.mb-out::backdrop { animation: mb-fade 610ms ease reverse both; }
 .mb-wl { display: flex; align-items: center; justify-content: space-between; margin: 12px 0 10px; font-family: var(--vt-native); font-size: 24px; letter-spacing: .03em; }
 .mb-wl .mb-seg { width: 142px; }
 .mb-wl .mb-seg button { min-height: 40px; font-size: 20px; }
-.mb-step { display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid #6c7090; border-radius: 14px; background: #f8f8fd; }
-.mb-step button { width: 64px; height: 64px; flex: none; border: 0; border-radius: 10px; background: #e6e3fa; font-size: 34px; color: var(--mb-ink); cursor: pointer; font-family: var(--vt-native); }
-.mb-step label { flex: 1; display: flex; align-items: baseline; justify-content: center; gap: 6px; font-family: var(--vt-native); }
-.mb-step input { width: 100%; max-width: 150px; text-align: right; border: 0; border-radius: 0; box-shadow: none; background: none; font-family: var(--vt-native); font-size: 44px; color: var(--mb-ink); padding: 0; min-height: 0; height: auto; -moz-appearance: textfield; appearance: textfield; }
-html body .mb-step input:focus { box-shadow: none; border: 0; }
-.mb-step input::-webkit-outer-spin-button, .mb-step input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-.mb-step input:focus { outline: none; }
-.mb-step:focus-within { border-color: var(--mb-good); box-shadow: 0 0 0 3px #e6e3fa; }
-/* W11 (A3a): the two focus rings the members-wide :focus-visible rule can't give. The weigh-in number has no outline of its
-   own (its box lights up), so the box gets the Midnight Ink ring while the number is focused; a date input's own fields
-   take the focus, where Chromium stops matching :focus-visible on the input, so it gets the ring on :focus-within */
-html.mb-on .mb-step:has(input:focus),
+/* the weight ruler (members.js weightRuler; rank-lift.js draws and moves it): Where Do You Rank's night panel, 400 x 146 scaled to
+   the form's width. The top part is the number, and a text field for it lies over it, unseen until it has the keyboard; the
+   rest is the ruler. Zones are percentages of the panel: 62 of its 146 for the number (48px at the narrowest). */
+.mb-ruler {
+  position: relative; box-sizing: border-box; width: 100%; min-height: 48px; margin: 0 0 4px; border-radius: 14px; background: #201f37; color: #fcfbff; box-shadow: 0 4px 0 #9286da; isolation: isolate;
+  font: 400 16px/1 var(--vt-native); letter-spacing: normal; text-transform: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+.mb-ruler > .sky-pane { mix-blend-mode: lighten; opacity: .6; }      /* sky.js paints an opaque night sky: only its stars, over the panel's own colour, as on Where Do You Rank */
+.mb-ruler > svg { display: block; width: 100%; height: auto; aspect-ratio: 400 / 146; pointer-events: none; }
+.mb-ruler [role="slider"], .mb-ruler .rk-feel { position: absolute; left: 0; right: 0; top: max(48px, 42.5%); bottom: 0; border-radius: 0 0 14px 14px; cursor: grab; touch-action: pan-y pinch-zoom; -webkit-tap-highlight-color: transparent; }
+.mb-ruler [role="slider"]:active { cursor: grabbing; }
+html body .mb-ruler.mb-ruler input.bm-num {
+  -webkit-appearance: none; appearance: none; box-sizing: border-box; width: 100%; height: 48px; min-width: 0; min-height: 48px; margin: 0; padding: 0; border: 0; border-radius: 8px; background: #201f37; color: #fcfbff; caret-color: #83e5f6; box-shadow: none;
+  font: 400 44px/48px var(--vt-native); letter-spacing: 0; text-align: center; -webkit-user-select: text; user-select: text;
+}
+html body .mb-ruler.mb-ruled input.bm-num { position: absolute; left: 22%; top: 0; width: 56%; height: max(48px, 42.5%); text-align: left; cursor: text; }
+html body .mb-ruler.mb-ruled:not(.is-typing) input.bm-num { opacity: 0; }
+html body .mb-ruler.is-typing input.bm-num { min-height: 0; border-radius: 6px; }      /* its place and size come from rank-lift.js: exactly over the number it stands for */
+html body .mb-ruler.is-typing input.bm-num[aria-invalid="true"] { color: #ff9385; }
+.mb-ruler input.bm-num::placeholder { color: #77779c; opacity: 1; }
+.mb-ruler input.bm-num::selection { background: #83e5f6; color: #1d1d36; }
+/* on the night panel the ring is the ruler's own cyan (11:1; Midnight Ink wouldn't show) */
+html body .mb-ruler.mb-ruler :is(input.bm-num, [role="slider"]):focus-visible { outline: 2px solid #83e5f6; outline-offset: -2px; }
+html body .mb-ruler.is-typing input.bm-num:focus { outline: 2px solid #83e5f6; outline-offset: 0; }
+@media (forced-colors: active) { .mb-ruler { forced-color-adjust: none; outline: 1px solid CanvasText; } }
+.mb-how { margin-top: 10px; }
+/* W11 (A3a): the focus ring the members-wide :focus-visible rule can't give: a date input's own fields take the focus, where
+   Chromium stops matching :focus-visible on the input, so it gets the ring on :focus-within */
 html.mb-on :is(.tracker, dialog.mb-sheet) input[type="date"]:focus-within { outline: 3px solid var(--mb-ink); outline-offset: 2px; }
-.mb-step .mb-u { font-size: 20px; color: var(--mb-muted); }
 .mb-nl { display: flex; justify-content: space-between; align-items: baseline; margin: 16px 0 8px; font-family: var(--vt-native); font-size: 24px; letter-spacing: .03em; }
 .mb-nl small { font-size: 18px; color: var(--mb-muted); letter-spacing: .04em; }
 .mb-note-in { width: 100%; min-height: 50px; padding: 12px 16px; border: 1px solid #c9cbe6; border-radius: 14px; font-family: var(--vt-native); font-size: 20px; letter-spacing: .03em; color: var(--mb-ink); background: #fff; }
@@ -252,8 +267,6 @@ html.mb-on :is(.tracker, dialog.mb-sheet) input[type="date"]:focus-within { outl
 @media (max-width: 360px) {
   .mb-big { font-size: 40px; }
   .mb-title { font-size: 33px; }
-  .mb-step button { width: 56px; height: 56px; }
-  .mb-step input { font-size: 40px; }
   .mb-btn { font-size: 20px; letter-spacing: .07em; }
 }
 
@@ -662,8 +675,8 @@ body.habits .mb-hbundo button { color: #1d1b2e; min-height: 48px; }
 
 /* ---------- focus ring (A3a; DESIGN.md gap 3): Midnight Ink, 3px, 2px out, on every member control ----------
    16.8:1 on white and about 15:1 on the sky, replacing the lavender ring (1.9:1) and the browser's thin default.
-   The weigh-in number keeps its box's own focus style (the whole box lights up). */
-html.mb-on body :is(a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):not(.mb-step input):focus-visible {
+   The weight ruler is a night panel and keeps its own cyan one. */
+html.mb-on body :is(a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):not(.mb-ruler *):focus-visible {
   outline: 3px solid var(--mb-ink); outline-offset: 2px;
 }
 
@@ -689,8 +702,6 @@ html.mb-on .site-header .brand-mark::after, .mb-hbtn::after, .pf-headlink::after
 /* "30 days" / "Logbook" / "Edit" on a card's first line: the trend link starts 6px below, so it grows upward */
 .mb-kline a { position: relative; }
 .mb-kline a::after { content: ""; position: absolute; top: -24px; bottom: -6px; left: min(0px, calc(50% - 24px)); right: min(0px, calc(50% - 24px)); }
-/* the weigh-in number field: borderless inside its box, so a 48px-tall field looks the same */
-html body dialog.mb-sheet .mb-step input { min-height: 48px; }
 /* ---------- A9a: where members find Progress photos and Measurements (body-entry.js; Tony picked direction 2) ---------- */
 /* check-in keys, two pressable keys right under the weight card */
 .a9a-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0 0; }
