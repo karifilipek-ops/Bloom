@@ -1,0 +1,420 @@
+{
+ "slug": "betaine",
+ "checked": "2026-12-29",
+ "retracted": [],
+ "opened": [
+  {
+   "pmid": "15916468",
+   "doi": "10.1371/journal.pmed.0020135",
+   "how": "full_text",
+   "for": "LDL Cholesterol",
+   "confirms": true,
+   "note": "+0.36 mmol/L (0.25 to 0.46) at 6 g, 151 people, seen by 2 weeks. Lower doses leaned up, not significant."
+  },
+  {
+   "pmid": "32625349",
+   "doi": "10.2903/j.efsa.2017.5057",
+   "how": "full_text",
+   "for": "LDL Cholesterol, upper limit",
+   "confirms": false,
+   "note": "Limit text matches. Also reports an LDL rise at 4 g that our row denies (c1 to c3)."
+  },
+  {
+   "pmid": "36005603",
+   "doi": "10.3390/metabo12080731",
+   "how": "full_text",
+   "for": "Homocysteine, LDL, Liver Enzymes",
+   "confirms": true,
+   "note": "17.1 to 15.6 and p = 0.009 against placebo. LDL, ALT and AST unchanged."
+  },
+  {
+   "pmid": "26771632",
+   "doi": "10.3390/nu8010034",
+   "how": "full_text",
+   "for": "Homocysteine, LDL, Liver Enzymes",
+   "confirms": false,
+   "note": "Homocysteine 'none' is right. LDL and liver results were not counted (c3, c5)."
+  },
+  {
+   "pmid": "16871332",
+   "doi": "10.1371/journal.pctr.0010010",
+   "how": "full_text",
+   "for": "Homocysteine, heart myth",
+   "confirms": true,
+   "note": "-1.2 with betaine, -2.0 with folic acid. Blood vessel function unchanged."
+  },
+  {
+   "pmid": "36501070",
+   "doi": "10.3390/nu14235040",
+   "how": "full_text",
+   "for": "Homocysteine",
+   "confirms": true,
+   "note": "No effect of betaine on the change, p = 0.184."
+  },
+  {
+   "pmid": "36009767",
+   "doi": "10.3390/biology11081140",
+   "how": "full_text",
+   "for": "Muscle Strength, Power, LDL",
+   "confirms": true,
+   "note": "No difference between groups on anything. LDL in 7 people a group."
+  },
+  {
+   "pmid": "37409757",
+   "doi": "10.1080/15502783.2023.2231411",
+   "how": "full_text",
+   "for": "Testosterone, Muscle Endurance, Power",
+   "confirms": true,
+   "note": "All numbers match."
+  },
+  {
+   "pmid": "40944155",
+   "doi": "10.3390/nu17172765",
+   "how": "full_text",
+   "for": "Endurance",
+   "confirms": true,
+   "note": "112.8 against 114.2 minutes, 21 cyclists, betaine maker sponsored."
+  },
+  {
+   "pmid": "33764214",
+   "doi": "10.1080/10408398.2021.1902938",
+   "how": "abstract",
+   "for": "Homocysteine, LDL",
+   "confirms": true,
+   "note": "-1.30 (-1.61 to -0.98) and +10.26 (6.14 to 14.38) match. Closed, so no certainty rating seen."
+  },
+  {
+   "pmid": "23997720",
+   "doi": "10.1016/j.jcm.2012.11.001",
+   "how": "abstract",
+   "for": "Homocysteine",
+   "confirms": true,
+   "note": "-1.23 (-1.61 to -0.85), 5 trials."
+  },
+  {
+   "pmid": "14652361",
+   "doi": "10.1093/jn/133.12.4135",
+   "how": "abstract",
+   "for": "Homocysteine",
+   "confirms": true,
+   "note": "12%, 15% and 20% lower than placebo match."
+  },
+  {
+   "pmid": "12730412",
+   "doi": "10.1093/jn/133.5.1291",
+   "how": "abstract",
+   "for": "Homocysteine",
+   "confirms": true,
+   "note": "-1.8 with betaine, -2.7 with folic acid."
+  },
+  {
+   "pmid": "12399266",
+   "doi": "10.1093/ajcn/76.5.961",
+   "how": "abstract",
+   "for": "LDL, Homocysteine, Body Fat",
+   "confirms": true,
+   "note": "LDL higher than control at 6 g; no extra fat loss."
+  },
+  {
+   "pmid": "20978525",
+   "doi": "10.1038/ejcn.2010.230",
+   "how": "abstract",
+   "for": "Homocysteine, LDL, Liver Enzymes",
+   "confirms": true,
+   "note": "No change at 4 g for 6 months. EFSA gives the numbers."
+  },
+  {
+   "pmid": "29860335",
+   "doi": "10.1210/jc.2018-00507",
+   "how": "abstract",
+   "for": "LDL",
+   "confirms": false,
+   "note": "Total cholesterol rose against placebo (c4)."
+  },
+  {
+   "pmid": "39514262",
+   "doi": "10.1080/02640414.2024.2423578",
+   "how": "abstract",
+   "for": "Muscle Strength, Power, Muscle Endurance",
+   "confirms": true,
+   "note": "0.47 (0.04 to 0.89) and the rest match. Closed. The C rests on our count too, so the full paper is unlikely to move it."
+  },
+  {
+   "pmid": "34743773",
+   "doi": "10.1017/S0007114521004062",
+   "how": "abstract",
+   "for": "Muscle Mass, Body Fat",
+   "confirms": true,
+   "note": "Neither is clear of zero. D holds."
+  },
+  {
+   "pmid": "37733077",
+   "doi": "10.1080/09637486.2023.2257906",
+   "how": "abstract",
+   "for": "Inflammation",
+   "confirms": true,
+   "note": "3 of 4 markers unchanged, IL-1b slightly down, I2 95%. D holds."
+  },
+  {
+   "pmid": "42498161",
+   "doi": "10.1016/j.clnesp.2026.103610",
+   "how": "abstract",
+   "for": "Testosterone",
+   "confirms": true,
+   "note": "No change in 36 women."
+  },
+  {
+   "pmid": "40758380",
+   "doi": "10.1097/HEP.0000000000001477",
+   "how": "abstract",
+   "for": "Liver Enzymes, side effects",
+   "confirms": true,
+   "note": "No placebo group; about 35% had mild stomach trouble."
+  },
+  {
+   "pmid": "41960847",
+   "doi": "10.20960/nh.05892",
+   "how": "abstract",
+   "for": "Newer evidence: Homocysteine, LDL",
+   "confirms": true,
+   "note": "2026 trial of 102 people: a betaine mix against B vitamins and folic acid, not betaine alone against placebo. Rightly not counted."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/ldl-cholesterol/plain_english",
+   "now": "The clear rises all came at 6 g a day, more than double the usual 2.5 g.",
+   "should_be": "The clearest rises came at 6 g a day, more than double the usual 2.5 g. One unpublished trial also saw a rise at 4 g, in overweight people with metabolic syndrome (a mix of belly fat, high blood pressure and high blood sugar).",
+   "why": "Not true as written: EFSA, a source we already cite, reports a significant LDL rise at 4 g a day. It is also why EFSA built its limit on 4 g, which our own upper_limit text says. A visitor at risk could read 4 to 5 g as clear. Keep the rest of the paragraph.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "32625349",
+     "doi": "10.2903/j.efsa.2017.5057",
+     "quote": "A significant increase in total and LDL‐cholesterol concentrations (0.5 and 0.32 mmol/L, respectively) was also seen in a study providing 4 g/day of betaine for 3 months in overweight subjects with metabolic syndrome"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/ldl-cholesterol/groups/2/finding (4 g a day)",
+   "now": "A gray zone. No clear change in healthy young adults after 6 months, but the European food safety authority says 4 g and up may raise LDL.",
+   "should_be": "A gray zone. No clear change in healthy young adults after 6 months. But LDL rose about 12 points in 3 months in an unpublished trial of 32 overweight people with metabolic syndrome, and the European food safety authority says 4 g and up may raise LDL.",
+   "why": "Says who is at risk at 4 g. 0.32 mmol/L is about 12 mg/dL. EFSA gives this as the change inside the betaine group (3.74 to 4.06 mmol/L), not the gap from placebo, so don't call it 'more than placebo'.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "32625349",
+     "doi": "10.2903/j.efsa.2017.5057",
+     "quote": "A significant increase in total and LDL‐cholesterol concentrations (0.5 and 0.32 mmol/L, respectively) was also seen in a study providing 4 g/day of betaine for 3 months in overweight subjects with metabolic syndrome"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/ldl-cholesterol/studies, counted_trials, studies_basis, grade_reason",
+   "now": "9 trials. 'Three of the 9 trials we counted saw a clear rise, all at 6 g a day. No trial at the usual 2.5 g has shown one.'",
+   "should_be": "10 trials: add {\"pmid\":\"26771632\",\"who\":\"Rajdl 2016\",\"result\":\"none\"}. grade_reason: 'Three of the 10 trials we counted saw a clear rise, all at 6 g a day. An unpublished trial saw one at 4 g. No trial at the usual 2.5 g has shown one.' Add to studies_basis: 'An unpublished trial at 4 g a day, described by the European food safety authority, is left out because we have no result against placebo.'",
+   "why": "Rajdl 2016 (3 g a day, 28 days) measured LDL against a wine-only control group and found no difference between groups. We already count it for Homocysteine. Stays Caution.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "26771632",
+     "doi": "10.3390/nu8010034",
+     "quote": "There was no statistically significant difference in these parameters between study groups (wine-only group and supplementation groups)."
+    },
+    {
+     "pmid": "32625349",
+     "doi": "10.2903/j.efsa.2017.5057",
+     "quote": "serum total and LDL cholesterol, serum apolipoprotein B concentrations which increased in the betaine group"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/ldl-cholesterol/groups/3/finding (5 to 10 g a day)",
+   "now": "Not every trial saw a rise. College athletes on 5 g and people with prediabetes on about 10 g showed no clear LDL change.",
+   "should_be": "Not every trial saw a rise. College athletes on 5 g and people with prediabetes on about 10 g showed no clear LDL change, though total cholesterol did go up in the prediabetes trial.",
+   "why": "Without it the line reads as reassurance at 10 g, when that trial's own abstract reports a cholesterol rise against placebo.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "29860335",
+     "doi": "10.1210/jc.2018-00507",
+     "quote": "Serum total cholesterol levels increased after betaine treatment compared with placebo (P = 0.032)."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows/liver-enzymes/studies, counted_trials, studies_basis, grade_reason",
+   "now": "5 trials. 'None of the 5 placebo-controlled trials found a difference in liver enzymes, and a 2022 review agrees.'",
+   "should_be": "6 trials: add {\"pmid\":\"26771632\",\"who\":\"Rajdl 2016\",\"result\":\"none\"}. grade_reason: 'None of the 6 controlled trials found a difference in liver enzymes, and a 2022 review agrees.' studies_basis: 'controlled trials' for 'placebo-controlled trials', and say one compared betaine with no supplement, not a placebo.",
+   "why": "Rajdl 2016 measured ALT and GGT in the same table and found no difference between groups. Stays D.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "26771632",
+     "doi": "10.3390/nu8010034",
+     "quote": "There was no statistically significant difference in these parameters between study groups (wine-only group and supplementation groups)."
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Scite check pending: the daily limit was used up on 2026-12-23. All DOIs were ma",
+   "verdict": "settled",
+   "note": "Compared with the whole Retraction Watch database on 2026-12-29. PubMed also shows no retracted or questioned human betaine trial."
+  },
+  {
+   "line": "LDL is a Caution row by the lead's ruling, because the harm shows up above the u",
+   "verdict": "accept",
+   "note": "The ruling fits RUBRIC. Zawieja 2022 read in full: LDL unchanged on 2.5 and 5 g (p = 0.295). The low-dose evidence is small and short, and the page says so."
+  },
+  {
+   "line": "Not counted for LDL: McGregor 2002 (kidney failure, compared with folic acid plu",
+   "verdict": "accept",
+   "note": "Kidney failure and a different comparison. Leaving it out is right; it points the same way as our Caution."
+  },
+  {
+   "line": "Ashtary-Larky 2022 (both papers), Zawieja 2024 and McRae 2013 were read as abstr",
+   "verdict": "accept",
+   "note": "Both Ashtary-Larky papers and Zawieja 2024 are closed, and McRae 2013 has no text in the PMC tool. Abstract numbers match our page. Our own counts say they are ours."
+  },
+  {
+   "line": "Tiihonen 2016 and an unpublished DuPont trial in metabolic syndrome were read on",
+   "verdict": "matters",
+   "note": "EFSA 2017 read again. The unpublished trial saw LDL rise at 4 g a day (3.74 to 4.06 mmol/L), but our page says every clear rise came at 6 g. See c1 to c3. Settled once those are applied."
+  },
+  {
+   "line": "Olthof 2005 pools three trials (Steenge 2003, Olthof 2003, Olthof 2006). EFSA 20",
+   "verdict": "accept",
+   "note": "Olthof 2005 and EFSA 2017 read; the table that names the two trials is an image we can't see. Two rises out of three is confirmed by EFSA, so the count doesn't depend on which."
+  },
+  {
+   "line": "Grizales 2018's LDL result (no change) comes from the discussion in Zawieja 2022",
+   "verdict": "accept",
+   "note": "The PMC tool sends no text and the publisher is blocked. Zawieja 2022 does say LDL did not change. The abstract adds that total cholesterol rose against placebo (c4)."
+  },
+  {
+   "line": "Cholewa 2013 contradicts itself on lean mass: its change column says +2.4 kg, bu",
+   "verdict": "accept",
+   "note": "The paper contradicts itself. The row is graded D on the pooled result, so either number leaves it the same."
+  },
+  {
+   "line": "Gao 2019 prints two different numbers for fat mass (-2.53 kg in the abstract, -2",
+   "verdict": "accept",
+   "note": "The paper contradicts itself. Not a number our Body Fat grade rests on; the 2022 pool (-0.57 kg, -2.14 to 0.99) is."
+  },
+  {
+   "line": "Testosterone: graded for adults (trivial). An expert could call it mixed because",
+   "verdict": "accept",
+   "note": "The adult trial read in full: +0.29 ng/mL (29 ng/dL), under the 50 line. Trivial is right for adults."
+  },
+  {
+   "line": "Anti-doping status: supplement sites say betaine is not on the WADA list, but we",
+   "verdict": "accept",
+   "note": "The page makes no claim, which is honest."
+  },
+  {
+   "line": "TMAO, a blood marker linked to heart disease, leaned up on betaine in one trial ",
+   "verdict": "accept",
+   "note": "One borderline result on a marker, not a health outcome. No warning can rest on it."
+  },
+  {
+   "line": "Muscle Endurance moved from C to D under the house rule for claims where the poo",
+   "verdict": "accept",
+   "note": "Follows the RUBRIC rule for a pooled result with no clear effect and at least half the trials finding nothing (6 of 11)."
+  },
+  {
+   "line": "Conference summaries only: Kraemer 2011 and Hsu 2021. Kraemer tested bench press",
+   "verdict": "accept",
+   "note": "Conference summaries count under RUBRIC when they give a result against placebo."
+  },
+  {
+   "line": "Waldman 2023 (abstract only) reports gains inside the betaine group but no diffe",
+   "verdict": "accept",
+   "note": "RUBRIC counts a gain inside the betaine group alone as none."
+  },
+  {
+   "line": "Abdelmalek 2009 (20 g a day for a year, fatty liver) says blood fats did not cha",
+   "verdict": "accept",
+   "note": "No LDL number to use, so leaving it out is right."
+  },
+  {
+   "line": "Machek 2022 measured homocysteine only after 2 weeks of supplements and after a ",
+   "verdict": "accept",
+   "note": "Both read in full. Machek: no effect of betaine on the change (p = 0.184), measured around exercise. Rajdl: significant trend inside the betaine group, no test against wine only. B holds on 5 of 9 or 5 of 7 with both pools clear."
+  },
+  {
+   "line": "Renteria 2022 (conference summary, 6 men) found no change in a very hard sprint ",
+   "verdict": "accept",
+   "note": "A sprint test in 6 men. Endurance stays a C either way."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://academic.oup.com/jcem/article/103/8/3038/5025795",
+   "would_settle": "Grizales 2018's LDL number at about 10 g a day (now secondhand).",
+   "matters": false
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1140947/",
+   "would_settle": "Which two of Olthof's three trials saw LDL rise (Table 3 is an image in the tool). The count is the same either way.",
+   "matters": false
+  },
+  {
+   "url": "Scite read_fulltext (monthly limit used up until 2027-01-24)",
+   "would_settle": "A second try at Grizales 2018.",
+   "matters": false
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "EFSA 2017 read in full: LDL rose at 4 g a day for 3 months in overweight people with metabolic syndrome. 'All at 6 g' was wrong. Applied with a slightly shorter gloss.",
+   "evidence_pmids": [
+    "32625349"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "EFSA 2017: 32 people, 3 months, LDL 3.74 to 4.06 mmol/L, which is 12 mg/dL. Given as the change in the betaine group, and the page doesn't say it beat placebo.",
+   "evidence_pmids": [
+    "32625349"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "Rajdl 2016 read in full: 3 g a day for 28 days, LDL no different from wine only (Table 5). 9 to 10 trials, still 3 rises, Caution stays. The 1.5 to 3 g line now mentions it. EFSA's wording on the 4 g trial is unclear about placebo, so studies_basis says that and it stays uncounted.",
+   "evidence_pmids": [
+    "26771632",
+    "32625349"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "Grizales 2018 abstract: total cholesterol up against placebo, p = 0.032. Zawieja 2022's discussion confirms LDL did not change.",
+   "evidence_pmids": [
+    "29860335",
+    "36005603"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "Rajdl 2016: ALT and GGT no different between groups. 5 to 6 trials, none found a change, effect none, so D stays.",
+   "evidence_pmids": [
+    "26771632"
+   ]
+  }
+ ],
+ "second_reader_note": "Not changed, because nobody proposed it: Liver Enzymes says only one fatty liver trial had a placebo group ('The one that did'). Tiihonen 2016 (3 g a day, 20 men with mild fatty liver, 12 weeks, read in EFSA 2017) had one too, and also found no difference. Same message, but the count in the sentence is off."
+}

@@ -15,6 +15,7 @@ how-long-should-i-diet-calculator/index.html
 fiber-calculator/                       Fiber calculator (see "Fiber Calculator" below)
 where-do-you-rank/                      Percentile rank on 13 tests (see "Where Do You Rank?" below)
 workout-tracker/index.html              Workout tracker (mobile-first, saves on device)
+supplement-research-index/              Supplement Research Index: 62 supplements graded on human research (see below)
 habits/                                 Bodymath Habits, the members' habit tracker (see "Habits" below)
 supplement-check/                       Supplement Check: has a supplement been independently tested? (see below)
 assets/css/site.css                     All styles (colors at the top in :root)
@@ -98,6 +99,27 @@ JSON in `supplement-check/data/`, generated from the NIH Dietary Supplement Labe
 - `supplement-check/docs/`: source availability report and data-access outreach drafts.
 - `vercel.json`: cache headers for the search data.
 
+## Supplement Research Index
+
+`/supplement-research-index/` compares 62 supplements on what human research shows: an index with a graph, a search and a table by goal, and
+one screen per supplement (`#creatine`). Built from Tony's approved design 04 (Dec 2026) with the page trips and motion of Where Do You Rank.
+
+| File | What it does |
+|---|---|
+| `supplement-research-index/index.html` | The page. The part between the `sx-home` marks is generated, so the first screen is there before any script |
+| `supplement-research-index/sx-view.js` | Draws every screen as HTML, in the browser and in Node: `SXView(data)` |
+| `supplement-research-index/sx.js`, `sx.css` | What happens when things are pressed, history, sheets and motion; every rule is scoped to `body.sx` |
+| `supplement-research-index/data/` | `index.js` (the list and the table of grades) and one file per supplement. Generated: never edit by hand |
+| `tools/supplement-index/` | The research itself (`data/`, `claims.json`, `RUBRIC.md`), PubMed totals (`counts.json`), and `site-copy.json`: each supplement's summary, other names, abbreviation and its tint |
+| `tools/supplement-index/build-site.js` | Writes the page's data and first screen. Run it after changing the research, the copy or `sx-view.js` |
+| `tools/supplement-index/site-demo/` | The design's 32 screens with its sample data, for comparing with the design. Never deployed |
+| `tests/supplement-index.test.js`, `tests/supplement-index.browser.js` | The page's data against the research; every way around the tool on a phone and a computer |
+
+"Human studies" on the index is one PubMed count per supplement, never a sum of its outcomes. A "+" means that search found fewer studies than
+a single outcome's review pooled, so the larger number is shown as a minimum. "Supported outcomes" are benefits graded A or B; safety questions aren't counted.
+The graph shows 18 well-known supplements (`AROUND` in `build-site.js`). Height is the strength of a supplement's three best benefits (grade times effect
+size, without blood markers), so one big, well-proven benefit counts for more than many small ones.
+
 ## Where Do You Rank?
 
 `/where-do-you-rank/` estimates how one result ranks against every adult of your sex on Earth. Pick one of 13 tests, enter a result, see
@@ -111,16 +133,22 @@ how many people you beat on a bell curve, then try a What If. Built from Tony's 
 | `assets/js/rank-tests.js` | The 13 tests: which group each answer is compared with, units, limits, formats and all the wording |
 | `assets/js/rank-chart.js` | The curve and its labels, as SVG for the page and on a canvas for the share cards. Its colours are at the top (`C`, `LEFT`, `RIGHT`); the home's graph is the same drawing, with `landing()` as its example and `yours()` as their own. Both graphs keep one height, whatever the scroll |
 | `assets/js/rank-share.js` | The two share cards: story 1080 × 1920, sticker 1080 × 1080 with see-through corners. Every position is in `LOOK` |
-| `assets/js/rank-lift.js` | The weight ruler and rep stepper on Bench Press, Squat and Deadlift, and the ruler a weigh-in is logged on (members.js `weightRuler`). How they feel (drag, flick, snap, hold, roll) is `FEEL`, at the top, and `BODY` for a weigh-in |
-| `assets/js/haptics.js` | The ticks in the hand as the weight changes. Android: every mark. iPhone: the - and +, and the marks while a finger drags slowly. Its comments say why |
+| `assets/js/weigh-ruler.js` | The ruler a weigh-in is logged on (members.js `weightRuler`): the look of `dial.js`, in steps of 0.1, with the form's own text field over its number. How it feels is `FEEL`, at the top. It is a file of its own so that neither can change the other |
+| `assets/js/dial.js` | The ruler for choosing a number, with or without the rep stepper: the rank tool's lifts, 1-Rep Max, and Muscle Gain Potential's height, wrist, ankle, target body fat and years, and 1-Rep Max's bodyweight and age. How it feels (drag, flick, snap, hold, roll) is `FEEL`, at the top. Its look is `assets/css/dial.css` |
+| `assets/js/dial-fields.js` | Which ruler each calculator question gets: range, marks, suggestion, wording. The page's own boxes stay in the form, hidden, and hold the answer. After changing either file run `node tools/dial/draw.js`, which draws the rulers into the pages' HTML (`npm test` checks) |
+| `assets/js/orm-result.mjs`, `assets/css/orm-result.css` | 1-Rep Max's graph at the top of "Your results": plays it once for each new result (after the page has glided to it) and lets a visitor pick a rep |
+| `assets/js/rep-chart.mjs` | The graph itself: Tony's approved renderer, as delivered (Dec 2026). Never edit its look, geometry or timing |
+| `assets/js/haptics.js` | The ticks in the hand as a ruler's number changes. Android: every mark. iPhone: the - and +, and the marks while a finger drags slowly. Its comments say why |
 | `assets/js/rank.js`, `assets/css/rank.css` | The page itself; every rule is scoped to `body.rank`. The picker is section 1 of the CSS and `drawPicker()` |
 | `assets/icons/rank/`, `assets/icons/where-do-you-rank.svg`, `assets/img/og/where-do-you-rank.png` | Icons and share image |
 | `tools/rank/world-params.json` | Every number the ranks come from, with its sources: change ranks here |
 | `tools/rank/world-model.mjs`, `tools/rank/build-data.mjs` | Add the world up from those numbers, and write the data files |
 | `tools/rank/make-golden.py` | The same sums written a second time in Python, as a check on the first |
-| `tests/rank-engine.test.js`, `tests/rank-tests.test.js`, `tests/rank-lift.test.js` | In `npm test`: the data against the Python version, common sense (a 315 squat beats nearly everyone), every group, limit and format, and the ruler's arithmetic |
+| `tests/rank-engine.test.js`, `tests/rank-tests.test.js`, `tests/dial.test.js` | In `npm test`: the data against the Python version, common sense (a 315 squat beats nearly everyone), every group, limit and format, and the ruler's arithmetic |
 | `tests/page-trips.browser.js` | Home into every tool and back, piece by piece, with slow scripts too. `tools/motion/film.js` makes frame sheets of the same movements |
 | `tests/steppers.browser.js` | The "- value +" buttons on every calculator: a tap is one step, holding keeps going, and scrolling with a thumb on one changes nothing |
+| `tests/dial.browser.js` | The rulers on 1-Rep Max and Muscle Gain Potential, worked by hand: drag, keys, typing, units, errors, Back, and a thumb that only meant to scroll |
+| `tests/orm-result.browser.js` | 1-Rep Max's graph: its words, one playback per result, every rep by touch, mouse and keys, sizes, and Save |
 | `tests/answers.browser.js` | Every calculator: switching units converts what's typed, a changed answer clears the old result, Back brings answers and result back (`calc.js` keeps them in the tab; not on Fiber, and 1-Rep Max keeps its own), nothing is wider than a phone. Plus the 1-Rep Max page's strength levels against their own table, its errors and its Back button, no TDEE target below BMR, and a TDEE that adds up (BMR + steps + workouts, with digesting food as 10% of the total). Add a new calculator to its list |
 | `tests/fiber-save.browser.js` | Fiber's Save to profile: each mode from a signed-out result through a simulated sign-in, with the answers, the saved record and Profile's Saved results checked |
 | `tests/account-button.browser.js` | The "sign in" button on the live site: there from the first frame and through a page change, the same before and after `auth.js` takes it over, and an early tap still opens it |
@@ -207,7 +235,7 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
   frame and is see-through while the figures roll over it (drawn from `data-n`, hidden from screen readers). Tapping it mid-roll ends the reveal. With reduced motion the finished card shows at once.
 - **Lifts are entered as weight × reps**, like the 1-Rep Max calculator, with the same formula (Brzycki) and whole-number rounding.
   More than one rep is labelled "Est 1RM"; a true single is "1RM".
-- **The weight ruler and rep stepper** (`rank-lift.js`, Tony's approved "01D, option C", laid out as he drew it on 29 Dec 2026) is how they are entered. The ruler moves in 5 lb or 2.5 kg marks, from 10 lb / 2.5 kg to the record
+- **The weight ruler and rep stepper** (`dial.js`, Tony's approved "01D, option C", laid out as he drew it on 29 Dec 2026) is how they are entered. The ruler moves in 5 lb or 2.5 kg marks, from 10 lb / 2.5 kg to the record
   the What If stops at (`loads()` in `rank-tests.js`); reps are 1 to 12. `#value` and `#reps` are still in the form, hidden, as its record, so checking, converting, saving and ranking don't know the ruler exists.
   It opens on a suggestion, drawn dim, that doesn't count until it is moved or tapped, the way Height does. Setting the weight takes the reps shown beside it too; setting the reps doesn't take the weight. Tapping the big number types an exact weight, and a weight between two marks stays exactly as it was
   until the weight itself is moved. A thumb that scrolls the page from on top of it changes nothing. Closing the form without an answer forgets the set, or goes back to the one behind the result.

@@ -1,0 +1,250 @@
+{
+ "slug": "melatonin",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "29275919",
+   "who": "Raygan 2017 (retracted Sep 2025; melatonin 10 mg, 12 weeks, type 2 diabetes with coronary heart disease)",
+   "in": "Lauritzen 2021 (PMID 34370338, DOI 10.1111/cen.14576), one of the two pooled analyses behind the Blood Glucose row. OpenAlex lists the retracted record (10.1016/j.clnu.2017.12.004, is_retracted true) in its reference list.",
+   "effect_on_us": "No change to the row. The retracted trial reported a benefit, and Lauritzen's pooled fasting glucose result is already 'no change' (g -0.07, 95% CI -0.22 to 0.08); dropping a positive trial can only push it further from a benefit. The row stays C / mixed."
+  },
+  {
+   "pmid": "29949232",
+   "who": "Ghaderi 2018, methadone maintenance trial (expression of concern, Addict Biol 2024; melatonin 10 mg, 12 weeks, PSQI -4.08)",
+   "in": "Fatemeh 2022 (PMID 33417003), the review the Sleep Quality grade rests on. OpenAlex lists the expression-of-concern record (10.1111/adb.12650) in Fatemeh 2022's reference list. It is also in the reference list of Dias 2026 (PMID 42070664), one of the Blood Glucose sources.",
+   "effect_on_us": "No change to either row. In Sleep Quality the warned trial is one of 23 and reports one of the largest PSQI benefits (-4.08 against a pooled -1.24), so removing it lowers the pooled change and keeps the row under the 1.5-point line: still D / trivial. In Blood Glucose, Dias 2026 found no significant reduction in fasting glucose either way."
+  },
+  {
+   "pmid": "12959427",
+   "who": "Niederhofer 2003, melatonin for insomnia in people with intellectual disability (retracted 2003, plagiarism)",
+   "in": "none of ours",
+   "effect_on_us": "none; not cited"
+  },
+  {
+   "pmid": "37854169",
+   "who": "Zhang 2023, melatonin in perimenopausal women (retracted; compromised peer review)",
+   "in": "none of ours",
+   "effect_on_us": "none; not cited, and published after Fatemeh 2022's June 2020 search"
+  },
+  {
+   "pmid": "30160043",
+   "who": "Taghavi Ardakani 2018, melatonin in children with atopic dermatitis (expression of concern)",
+   "in": "none of ours; it sits in paediatric atopic-dermatitis reviews we do not cite",
+   "effect_on_us": "none"
+  },
+  {
+   "pmid": "26507336",
+   "who": "Pacchiarotti 2016, myo-inositol with melatonin in IVF (retracted), and Carlomagno 2011 (PMID 21835536, retracted)",
+   "in": "none of ours",
+   "effect_on_us": "none; we have no fertility or IVF row"
+  },
+  {
+   "pmid": "0",
+   "who": "The rest of the Retraction Watch and PubMed hits for melatonin are lab, animal or plant studies (Zulfiqar, Cuzzocrea, Paterniti, Favero, Fan, Zhou, Kleszczynski, Skobowiat and others), plus non-trial human work (Togha migraine serum levels, Hussain myopia, Ozdemir HPV, Wang IVF markers)",
+   "in": "none of ours",
+   "effect_on_us": "none; the page cites no lab or animal work. Retraction Watch and PubMed searches were run as CHECK.md step 1 prescribes (29 Retraction Watch rows, 38 PubMed records, all read)."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "23691095",
+   "doi": "10.1371/journal.pone.0063773",
+   "how": "full_text",
+   "for": "Falling Asleep 7.1 minutes (15 trials) and Sleep Duration 8.3 minutes (13 trials)",
+   "confirms": true,
+   "note": "Both numbers and both trial counts match the paper: sleep latency WMD 7.06 min (95% CI 4.37 to 9.75, Q df=14 so 15 trials), total sleep time WMD 8.25 min (95% CI 1.74 to 14.75, Q df=12 so 13 trials). The row's two caveats also check out verbatim: random effects 8.48 min (95% CI -4.02 to 20.98, not significant) and objective measures 0.33 min (95% CI -11.19 to 11.87). The review itself says one included study was retracted and excluded, so its own screening was clean."
+  },
+  {
+   "pmid": "33319916",
+   "doi": "10.1002/14651858.CD009861.pub3",
+   "how": "full_text",
+   "for": "Anxiety 11.7 mm, 18 trials, 1,264 participants, moderate certainty",
+   "confirms": true,
+   "note": "Cochrane gives MD -11.69 (95% CI -13.80 to -9.59; 18 studies, 1264 participants; moderate certainty), and 'No studies were judged to be at low risk of bias for all domains', which is what the grade_reason says. The Caution about everyday anxiety is right: every pooled trial was surgical premedication. Tony's one-letter override to C holds."
+  },
+  {
+   "pmid": "11279722",
+   "doi": "10.1002/14651858.CD001520",
+   "how": "full_text",
+   "for": "Jet Lag: eight of ten trials, NNT 2, last search 2008",
+   "confirms": true,
+   "note": "The current Cochrane text says 'Eight of the ten trials', 'The estimated number needed to treat (NNT) is 2, based on the only two trials that gave the necessary data', and 'An updating search was carried out on 12/2/2008 but no new studies were identified'. It gives no pooled effect size, as the row says. Settles unsure line 3."
+  },
+  {
+   "pmid": "41627537",
+   "doi": "10.1007/s11916-025-01461-5",
+   "how": "full_text",
+   "for": "Migraines: 1.5 fewer headache days (2 trials), 38% higher response rate (4 trials), count of 4",
+   "confirms": true,
+   "note": "Headache days MD -1.54 (95% CI -2.50 to -0.58) from two placebo trials; response rate RR 1.38 (95% CI 1.11 to 1.70) from four. Monthly attack frequency against placebo was not significant overall (MD -0.75, 95% CI -1.80 to 0.29, I-squared 80%) and only became significant after dropping Alstadhaug 2010, which supports the row's 'mixed'. The nine trials include agomelatine (Farzin) and amitriptyline-only comparisons, so 4 is the right count. The review's discussion restates its own figures inconsistently (1.89 days, 2.52 points); the row uses the results-section numbers, which is correct."
+  },
+  {
+   "pmid": "39446608",
+   "doi": "10.1111/aogs.14951",
+   "how": "full_text",
+   "for": "Birth Outcomes: special care nursery 18.5% against 8.1%, RR 2.26 (95% CI 1.00 to 5.10)",
+   "confirms": true,
+   "note": "Table 3 matches exactly (p = 0.05), hypoglycemia itself 11.7% against 7.0% (p = 0.28), no perinatal deaths, 10 mg up to four doses, trial stopped early at 189 women. One detail the row does not say: almost all of those admissions were babies of mothers who already had diabetes in pregnancy (11 of 41 against 6 of 37), with 1 of 62 against 0 of 49 in mothers without diabetes. The row's Caution and its 'borderline, not settled' wording still hold, so this is not a change, just a sharper reason."
+  },
+  {
+   "pmid": "41515249",
+   "doi": "10.3390/nu18010134",
+   "how": "full_text",
+   "for": "Blood Pressure 2.34 mmHg (23 trials) and the fasting glucose disagreement",
+   "confirms": true,
+   "note": "SBP WMD -2.34 (95% CI -4.13 to -0.55), I-squared 69.7%, GRADE low; DBP not significant. FBG -11.63 mg/dL (95% CI -19.16 to -4.10) with high heterogeneity, and its subgroups put the drop in people with baseline fasting glucose at or under 100 mg/dL, not in people with high blood sugar, so the rubric's Blood Glucose 'high blood sugar' rule does not apply here. Leave-one-out did not change SBP or FBG. No retracted or warned trial found in its trial table or references."
+  },
+  {
+   "pmid": "41769636",
+   "doi": "10.3389/fnut.2026.1742464",
+   "how": "full_text",
+   "for": "Muscle Damage creatine kinase SMD 0.59, 7 trials, high certainty; Endurance time to exhaustion against time trial",
+   "confirms": true,
+   "note": "The GRADE table gives endurance performance SMD 0.58 (0.29 to 0.87) across 8 trials at high certainty, and the creatine kinase pool at high certainty with I-squared 0%. Funnel plots for lactate dehydrogenase and ASAT look asymmetrical, which is what the row's groups already say. The time-trial pool stays non-significant, so the rubric's endurance rule (only time to exhaustion improves, so mixed and low consistency) is applied correctly."
+  },
+  {
+   "pmid": "33417003",
+   "doi": "10.1007/s00415-020-10381-w",
+   "how": "abstract",
+   "for": "Sleep Quality PSQI -1.24, 23 trials, subgroups",
+   "confirms": true,
+   "note": "Abstract confirms -1.24 (95% CI -1.77 to -0.71), I-squared 80.7%, 23 RCTs, and the subgroups 2.20 (respiratory), 2.74 (metabolic) and 0.67 (sleep disorders). Full text is paywalled; Scite had no readable text and its monthly call limit was reached. A D row the full paper could not plausibly move."
+  },
+  {
+   "pmid": "36179487",
+   "doi": "10.1016/j.smrv.2022.101692",
+   "how": "abstract",
+   "for": "The counter-evidence that melatonin did nothing in adults",
+   "confirms": true,
+   "note": "Abstract: 24 RCTs; 'In adults group, melatonin was not significantly effective in improving sleep onset latency, total sleep time, and sleep efficiency', effective only in children and adolescents. It reports no minutes, so unsure line 1 stays as written. Full text is paywalled."
+  },
+  {
+   "pmid": "15649737",
+   "doi": "10.1016/j.smrv.2004.06.004",
+   "how": "abstract",
+   "for": "Falling Asleep 4.0 minutes and Sleep Duration 12.8 minutes",
+   "confirms": true,
+   "note": "Abstract gives 4.0 min (95% CI 2.5 to 5.4), sleep efficiency 2.2%, duration 12.8 min (95% CI 2.9 to 22.8), 17 studies, 284 subjects, and 3.9 min / 13.7 min in the 15 studies of healthy or insomnia-only sleepers. Matches the row and its groups."
+  },
+  {
+   "pmid": "21120122",
+   "doi": "10.1093/sleep/33.12.1605",
+   "how": "abstract",
+   "for": "Delayed body clock: 23 minutes faster",
+   "confirms": true,
+   "note": "23.27 minutes (95% CI 4.83 to 41.72), 5 adult and 4 child trials; endogenous melatonin onset advanced 1.18 h. The page calls this 'across trials in adults and children', which is accurate. PMC holds no full text for this one."
+  },
+  {
+   "pmid": "26731279",
+   "doi": "10.5867/medwave.2015.6343",
+   "how": "abstract",
+   "for": "The 2015 jet lag summary of 4 reviews and 11 trials",
+   "confirms": true,
+   "note": "Confirms 'four systematic reviews including 11 randomized trials' and 'the use of oral melatonin probably reduces symptoms associated with jet lag syndrome', with no pooled size. Unsure line 2 stands: no effect size exists to put on the page."
+  },
+  {
+   "pmid": "38888087",
+   "doi": "10.1111/jpi.12985",
+   "how": "abstract",
+   "for": "Dose peaking at about 4 mg and timing about 3 hours before bed",
+   "confirms": true,
+   "note": "OpenAlex abstract: 26 trials, 1689 observations, dose-response peaking at 4 mg/day, and 'advancing the timing of administration (3 h before the desired bedtime) and increasing the administered dose (4 mg/day)'. Results are standardized mean differences, not minutes, which is why it cannot move Falling Asleep. Its only free copy (Surrey repository) would not open here."
+  }
+ ],
+ "changes": [],
+ "unsure": [
+  {
+   "line": "Falling Asleep sits right on our 5-minute line. Averages of 4.0 and 4.65 minutes",
+   "verdict": "accept",
+   "note": "A judgement call the rubric already decides: pools land on both sides of the trivial line, so small effect with low consistency, which is a C either way. The page is honest about it."
+  },
+  {
+   "line": "Cruz-Sanabria 2024 and Choi 2022 were read as abstracts. Their effect sizes in m",
+   "verdict": "settled",
+   "note": "Neither can move a row. Choi 2022's abstract gives no minutes and its direction (nothing in adults) is already the row's counter-evidence; Cruz-Sanabria reports standardized effects and a dose-response curve, not minutes. Both full texts are paywalled (Surrey's open copy refused)."
+  },
+  {
+   "line": "The 2015 Medwave jet lag analysis pooled 11 trials, but only its abstract could",
+   "verdict": "settled",
+   "note": "Read the abstract again in full: it reports a GRADE summary, not a pooled size, so there is no number to add. Nothing to put on the page."
+  },
+  {
+   "line": "The Cochrane jet lag review was read as an abstract (the current version on PubM",
+   "verdict": "settled",
+   "note": "Opened the current Cochrane record through PubMed: 'Eight of the ten trials'. The page's eight of ten is right and PubMed's older nine-of-ten copy is stale."
+  },
+  {
+   "line": "Natural Melatonin is Likely Safe for healthy adults at usual doses. A stricter r",
+   "verdict": "accept",
+   "note": "Rubric-compliant: 1 to 3 trials measured it directly and none found harm is Likely Safe, and the 10 mg bipolar case is named inside the row. A reader is not misled."
+  },
+  {
+   "line": "Migraines counts 4 trials (the largest melatonin against placebo pool in Abouelm",
+   "verdict": "settled",
+   "note": "Confirmed from the full text: nine trials in all, but the placebo pools are 2 (headache days), 3 (monthly frequency), 4 (response rate); one trial tested agomelatine and others compared only with amitriptyline. 4 is the right count."
+  },
+  {
+   "line": "Lee 2022 contradicts itself: its abstract gives 3.57 mmHg as the drop during sle",
+   "verdict": "matters",
+   "note": "Still open. Scite's full text is spent for the month and PMC's web copy would not open, so the abstract-versus-results conflict could not be re-read this run. It only feeds a group line inside a C row, so no grade turns on it, but the 4.67 figure on the page rests on one reading of the paper."
+  },
+  {
+   "line": "The heart failure study is a conference abstract read in full as an abstract. No",
+   "verdict": "matters",
+   "note": "Still the weakest thing on the page, and still unpublished. Two 2026 commentaries I opened this run say so plainly: Savvidis 2026 (PMID 42394777) calls it 'a single, as-yet unpublished conference abstract that has not undergone peer review or independent validation', and Colitta 2026 (PMID 41764369) is a letter contesting it. The internal 19.0% against 4.6% gap is still unexplained. The row is already a Caution that says no trial has tested it, so nothing needs changing today, but a visitor's warning rests on an abstract."
+  },
+  {
+   "line": "The 30 mg preeclampsia result (more small babies than past patients) comes from",
+   "verdict": "accept",
+   "note": "The row already says this study had no proper comparison group, and the quote is from the 2026 risk review we opened in full. Hobson 2018's own abstract calling it safe is cited beside it, so the page is not leaning on one side."
+  },
+  {
+   "line": "Farjallah 2022 (Recovery) reports p > 0.05 beside a claimed performance benefit.",
+   "verdict": "matters",
+   "note": "Unresolved and it is a counted trial. Under RECOUNT.md's 'must beat the comparison group' rule, a p > 0.05 result is not a benefit; counting it as one is what holds Recovery at four of six trials. Recount would leave the row at C (6 trials, low consistency, tiny studies), so no grade moves, but the row's '4 of 6' sentence could be wrong."
+  },
+  {
+   "line": "Scite verify_papers was at its call limit, so cited DOIs were checked with OpenA",
+   "verdict": "settled",
+   "note": "Per CHECK.md, every source was compared with the whole Retraction Watch database on 2026-12-29, and I re-ran both the Retraction Watch file and the PubMed retraction and expression-of-concern search for melatonin this run. No cited source is retracted; the two warned trials sit inside reviews, and are listed above."
+  },
+  {
+   "line": "Four phase-one searches (shift work, drug interactions, glucose tolerance in MTN",
+   "verdict": "accept",
+   "note": "Each of those four topics rests on a source that was read in full (Nagl 2026, Wright 2026, Liira 2014 as an abstract with its own numbers). Nothing on the page depends on the cut-short searches."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8958662/",
+   "would_settle": "The Cochrane jet lag review's own pooled jet-lag scores, if it has any, and which two trials found nothing",
+   "matters": false
+  },
+  {
+   "url": "https://openresearch.surrey.ac.uk/view/delivery/44SUR_INST/12206980980002346/13207220410002346",
+   "would_settle": "Cruz-Sanabria 2024's effects in minutes, which is unsure line 1's open question for Falling Asleep and Sleep Duration",
+   "matters": true
+  },
+  {
+   "url": "https://doi.org/10.1111/jch.14482",
+   "would_settle": "Whether Lee 2022's asleep systolic drop is 4.67 or 3.57 mmHg (Scite's monthly call limit was reached, so read_fulltext could not be used)",
+   "matters": true
+  },
+  {
+   "url": "https://doi.org/10.1016/j.smrv.2022.101692",
+   "would_settle": "Choi 2022's adult results in minutes (paywalled; Scite has no readable text for it)",
+   "matters": false
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [],
+ "second_reader_notes": [
+  "The checker proposed no changes, so there was nothing to confirm, part-confirm or refuse. I re-opened the studies behind the grades myself instead of taking the check on trust; all 15 grades hold under RUBRIC.md and nothing a visitor sees was changed.",
+  "Lee 2022 (PMID 35388609, the open unsure line) is settled: PMC's full text says 'CR melatonin was used in three RCTs and reduced asleep SBP by -4.67 mm Hg (95% CI: -8.79 to -.55, I2 = 0%)' and gives -3.57 (-7.88 to .73) for daytime SBP. The published abstract mislabels the daytime figure as the asleep one. The page uses the results section, which is right, so the Blood Pressure group line stands and the unsure line is out.",
+  "Farjallah 2022 (PMID 36054089, the other open unsure line) is settled from PMC full text: after the training camp 20-m sprint in the placebo group 'became lower (~ 7.84%) compared to the MEL group (p<0.001, d = 2.93)'. That is a between-group result, so counting it a benefit meets RECOUNT.md and Recovery stays at 4 of 6 trials and a C. The source's read is now full_text and its quote is the results-section one, because the abstract's 'p>0.05' is the within-group test and reads like the opposite.",
+  "Retraction checks re-run independently: OpenAlex confirms Raygan 2017 (10.1016/j.clnu.2017.12.004, retracted Sep 2025) sits in Lauritzen 2021's reference list but not in Mohammadi 2025's, and PubMed confirms the Addict Biol expression of concern on Ghaderi 2018 (PMID 29949232). Neither moves a row, for the reasons the checker gives: the Blood Glucose row is already mixed with no reliable fasting-glucose drop, and the warned trial is one of 23 in Fatemeh 2022 with one of the largest benefits, so dropping it keeps Sleep Quality under the 1.5-point line.",
+  "Opened myself this run: Lee 2022 full text (PMC9106086), Farjallah 2022 full text (PMC9439208), Mohammadi 2025 full text (PMC12787795: SBP WMD -2.34, I2 69.7%, FBG subgroup is people with baseline FBG at or under 100 mg/dL, no Raygan trial in Table 1), Guo 2026 full text (PMC12946080: CK SMD 0.59, 95% CI 0.29 to 0.89, 7 trials, high certainty; endurance 8 trials but the time-trial studies found nothing, so the rubric's endurance rule is applied right), Abouelmagd 2026 full text (PMC12864225: headache days MD -1.54 from two placebo trials, response rate RR 1.38 from four, monthly frequency not significant at -0.75; nine trials in all, one of them agomelatine, so the count of 4 holds), the current Cochrane jet lag record (PMC8958662: 'Eight of the ten trials', NNT 2, search updated 12/2/2008 - PubMed's stale copy says nine, the page says eight), and the Choi 2022 and Cruz-Sanabria 2024 abstracts (neither reports minutes, so neither can move Falling Asleep or Sleep Duration).",
+  "compare.py lines up: Sleep Quality D/trivial at 1.24 points matches probiotics (0.59) and vitamin D (1.32) at D, and Blood Pressure C/small at 2.34 mmHg matches CoQ10 and psyllium at C.",
+  "Still open and worth Tony's eye: the Heart Failure Caution rests on an unpublished conference abstract (its 19.0% hospital stays against 4.6% new diagnoses is still unexplained), and the 30 mg preeclampsia line comes from the 2026 risk review rather than the study itself. Both stay in unsure."
+ ]
+}

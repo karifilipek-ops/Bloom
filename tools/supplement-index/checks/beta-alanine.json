@@ -1,0 +1,454 @@
+{
+ "slug": "beta-alanine",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "34120108",
+   "who": "Retracted narrative review of supplements for soccer players, 2021",
+   "in": "none of ours",
+   "effect_on_us": "None. It is not a trial. No retracted or questioned beta-alanine trial turned up in the Retraction Watch file or PubMed."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "38952910",
+   "doi": "10.5114/biolsport.2024.132997",
+   "how": "full_text",
+   "for": "Endurance",
+   "confirms": true,
+   "note": "0.18 (-0.06 to 0.43), 10 studies, 243 people. Authors do say it was likely underpowered."
+  },
+  {
+   "pmid": "32824885",
+   "doi": "10.3390/nu12092490",
+   "how": "full_text",
+   "for": "Endurance, Fatigue",
+   "confirms": true,
+   "note": "-0.36, 0.17 and 0.03 all match. But its own time-to-exhaustion pool was not clear either, 0.25 (-0.01 to 0.51), and the page leaves that out (c1). Table 1 lists two 4 km cycling trials with no gain (c2)."
+  },
+  {
+   "pmid": "22270875",
+   "doi": "10.1007/s00726-011-1200-z",
+   "how": "full_text",
+   "for": "Endurance",
+   "confirms": true,
+   "note": "15 papers; no benefit under 60 s; capacity improved, performance did not (P = 0.204)."
+  },
+  {
+   "pmid": "42370349",
+   "doi": "10.3389/fnut.2026.1857513",
+   "how": "full_text",
+   "for": "Endurance, Power Output, Body Fat",
+   "confirms": true,
+   "note": "0.49, 0.24 and -0.07 match, with 187, 86 and 141 women. Very low certainty for all outcomes."
+  },
+  {
+   "pmid": "41323837",
+   "doi": "10.1002/fsn3.71243",
+   "how": "full_text",
+   "for": "Endurance, Power Output",
+   "confirms": true,
+   "note": "Endurance -0.03 (-0.82 to 0.77). 0.58 and 0.75 match. The paper contradicts itself on peak power certainty: very low in the abstract, moderate in the results text. We print the cautious one."
+  },
+  {
+   "pmid": "39032921",
+   "doi": "10.1123/ijsnem.2024-0027",
+   "how": "abstract",
+   "for": "Endurance",
+   "confirms": true,
+   "note": "18 trials, 331 people, 0.39 (0.09 to 0.69), 0.55 for 4 to 10 minutes. Free copy is on a blocked site."
+  },
+  {
+   "pmid": "27797728",
+   "doi": "10.1136/bjsports-2016-096396",
+   "how": "abstract",
+   "for": "Endurance",
+   "confirms": true,
+   "note": "0.50 against 0.11 match, both for efforts of 0.5 to 10 minutes. PDF on a blocked site."
+  },
+  {
+   "pmid": "34098531",
+   "doi": "10.1123/ijsnem.2021-0038",
+   "how": "abstract",
+   "for": "Endurance",
+   "confirms": true,
+   "note": "7.7 s (1.3 to 14.3), individual data from 4 of 6 eligible studies."
+  },
+  {
+   "pmid": "42821324",
+   "doi": "10.1080/15502783.2026.2740221",
+   "how": "full_text",
+   "for": "Power Output",
+   "confirms": true,
+   "note": "40.96 W from 4 direct studies; 18.11 W (-36.68 to 70.80) in low-risk studies. Also stops being clear in several other checks. Low certainty. Fits low consistency and C."
+  },
+  {
+   "pmid": "40717998",
+   "doi": "10.3389/fnut.2025.1636970",
+   "how": "full_text",
+   "for": "Power Output, Sprint Performance",
+   "confirms": true,
+   "note": "0.41 (0.10 to 0.72) and -0.23 (-0.53 to 0.06) match."
+  },
+  {
+   "pmid": "41971372",
+   "doi": "10.3389/fnut.2026.1818755",
+   "how": "full_text",
+   "for": "Sprint Performance",
+   "confirms": true,
+   "note": "17 trials, 293 people from 16 in the evidence table, -0.018. No single trial changes it. Low certainty."
+  },
+  {
+   "pmid": "43155808",
+   "doi": "10.1186/s13102-026-02101-0",
+   "how": "full_text",
+   "for": "Sprint Performance",
+   "confirms": true,
+   "note": "0.34 (-0.01 to 0.68), 8 studies for repeated sprints; 0.33 overall, low certainty. D holds."
+  },
+  {
+   "pmid": "35813845",
+   "doi": "10.1080/15502783.2022.2079384",
+   "how": "full_text",
+   "for": "Muscle Mass, Body Fat",
+   "confirms": true,
+   "note": "10 trials, 276 people, 0.05 kg; 16 trials, 427 people, -0.06. Its text and tables disagree on certainty (low or very low for lean mass); D either way."
+  },
+  {
+   "pmid": "29713250",
+   "doi": "10.1186/s12970-018-0224-0",
+   "how": "full_text",
+   "for": "Muscle Strength, Power Output",
+   "confirms": true,
+   "note": "24 against 16 kg, p = 0.014, 26 finishers of 30. Jumps no different, so split on power is right."
+  },
+  {
+   "pmid": "36839281",
+   "doi": "10.3390/nu15040923",
+   "how": "full_text",
+   "for": "Cognition, Muscle Strength",
+   "confirms": true,
+   "note": "Results match, but 79 of 100 people finished (c3 to c5)."
+  },
+  {
+   "pmid": "29996843",
+   "doi": "10.1186/s12970-018-0238-7",
+   "how": "full_text",
+   "for": "Cognition",
+   "confirms": true,
+   "note": "Only before-and-after changes inside each group were tested for thinking, so \"none\" is right. This one mattered: a benefit here would make the row mixed."
+  },
+  {
+   "pmid": "24716994",
+   "doi": "10.1186/1550-2783-11-15",
+   "how": "full_text",
+   "for": "Cognition",
+   "confirms": true,
+   "note": "Serial subtraction p = 0.844 between groups."
+  },
+  {
+   "pmid": "25510839",
+   "doi": "10.1007/s00726-014-1896-7",
+   "how": "full_text",
+   "for": "Cognition",
+   "confirms": true,
+   "note": "Serial subtraction better than placebo, p = 0.022, 18 soldiers."
+  },
+  {
+   "pmid": "25875297",
+   "doi": "10.1371/journal.pone.0123857",
+   "how": "full_text",
+   "for": "Cognition",
+   "confirms": true,
+   "note": "No effect on Stroop times or accuracy, no brain carnosine rise."
+  },
+  {
+   "pmid": "42127019",
+   "doi": "10.1371/journal.pone.0346898",
+   "how": "full_text",
+   "for": "Muscle Endurance",
+   "confirms": true,
+   "note": "19.8 to 23.2 and 18.6 to 19.7 pull-ups match."
+  },
+  {
+   "pmid": "37766731",
+   "doi": "10.3389/fnut.2023.1213105",
+   "how": "full_text",
+   "for": "Kidney Function",
+   "confirms": true,
+   "note": "No between-group differences; urea rose in both groups; 19 of 20 finished."
+  },
+  {
+   "pmid": "39800667",
+   "doi": "10.1002/oby.24204",
+   "how": "full_text",
+   "for": "Kidney Function",
+   "confirms": true,
+   "note": "27 people, 3 months, low probability of any effect."
+  },
+  {
+   "pmid": "30552505",
+   "doi": "10.1007/s00394-018-1881-0",
+   "how": "abstract",
+   "for": "Kidney Function",
+   "confirms": true,
+   "note": "25 people, 24 weeks, no effect on any marker."
+  },
+  {
+   "pmid": "30980076",
+   "doi": "10.1093/advances/nmy115",
+   "how": "abstract",
+   "for": "Safety",
+   "confirms": true,
+   "note": "101 human studies; ALT effect size 0.274, within normal ranges. PMC sent no full text."
+  },
+  {
+   "pmid": "42384726",
+   "doi": "10.1080/15502783.2026.2695133",
+   "how": "abstract",
+   "for": "Power Output, myth on creatine",
+   "confirms": true,
+   "note": "52 trials, no added benefit from combining."
+  },
+  {
+   "pmid": "42347476",
+   "doi": "10.3390/sports14060252",
+   "how": "full_text",
+   "for": "Myth on one scoop",
+   "confirms": false,
+   "note": "The 10 g and 20 g were split into four servings over one day, and 75 of 85 people finished (c6)."
+  },
+  {
+   "pmid": "42413109",
+   "doi": "10.1519/JSC.0000000000005500",
+   "how": "abstract",
+   "for": "Muscle Endurance, Fatigue",
+   "confirms": true,
+   "note": "Abstract gives only within-group rep changes, so \"none\" follows our house rule although the authors call it a win."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/endurance/counter_evidence",
+   "now": "Against any benefit: a 2024 review pooled beta-alanine alone from 10 trials and found no clear effect (0.18, 95% CI -0.06 to 0.43), though its authors say it was likely too small to detect one. A 2025 network review found no endurance gain in athletes in training. Trials of 5,000 m running and 1-hour cycling found no clear difference. For a benefit: the 0.5 to 10 minute pool of 18 trials is clear of zero, but it mixes the two kinds of test.",
+   "should_be": "Against any benefit: a 2024 review pooled beta-alanine alone from 10 trials and found no clear effect (0.18, 95% CI -0.06 to 0.43), though its authors say it was likely too small to detect one. For tests of 5 minutes or longer, a 2020 review found no clear gain even in lasting longer (0.25, 95% CI -0.01 to 0.51). A 2025 network review found no endurance gain in athletes in training. Trials of 5,000 m running and 1-hour cycling found no clear difference. For a benefit: the 0.5 to 10 minute pool of 18 trials is clear of zero, but it mixes the two kinds of test.",
+   "why": "We quote this review's time trial result but not its unclear result for lasting longer, which is the half of the claim we present as working. Grade stays C.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "32824885",
+     "doi": "10.3390/nu12092490",
+     "quote": "BA supplementation generated a small and non-significant effect for time on the TTE test (SMD, 0.25; 95% CI −0.01–0.51; p = 0.06)"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/endurance/groups/Races and time trials/finding",
+   "now": "Split. An 800 m running trial, a 4 km cycling trial and a 10 km running trial got faster. A 5 km running trial and a 1-hour cycling trial found no clear difference.",
+   "should_be": "Split. An 800 m running trial, a 4 km cycling trial and a 10 km running trial got faster. Two other 4 km cycling trials, a 5 km running trial and a 1-hour cycling trial found no clear difference.",
+   "why": "The page names the one 4 km cycling win and leaves out two trials of the same distance, from the same research group, that found no difference.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "32824885",
+     "doi": "10.3390/nu12092490",
+     "quote": "4 km Time (s) post test: EG = 356.6 vs. CG = 357.8; p > 0.05"
+    },
+    {
+     "pmid": "32824885",
+     "doi": "10.3390/nu12092490",
+     "quote": "4 km Time (s) post test: EG = 339.7 vs. CG = 350.1; p > 0.05"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/cognition/grade_reason",
+   "now": "5 of 7 trials, including the largest with 100 people, found no overall benefit, and a pooled look at reaction time found no effect. The 1 positive trial had 18 people.",
+   "should_be": "5 of 7 trials, including the largest (100 people started, 79 finished), found no overall benefit, and a pooled look at reaction time found no effect. The 1 positive trial had 18 people.",
+   "why": "One in five dropped out, so the results come from 79 people, not 100. Grade unchanged.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "36839281",
+     "doi": "10.3390/nu15040923",
+     "quote": "A total of 79 participants completed the study (BA = 38 and PL = 41)."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/muscle-strength/groups/Older adults/finding",
+   "now": "No extra strength when it was added to lifting, and no change in grip strength over 10 weeks in 100 adults around 70.",
+   "should_be": "No extra strength when it was added to lifting, and no change in grip strength over 10 weeks in adults around 70 (100 started, 79 finished).",
+   "why": "One in five dropped out, so the results come from 79 people, not 100. Grade unchanged.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "36839281",
+     "doi": "10.3390/nu15040923",
+     "quote": "A total of 79 participants completed the study (BA = 38 and PL = 41)."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows/cognition/groups/Older adults with low-normal scores or below/finding",
+   "now": "In the 100-person trial, those who started at 26 or below out of 30 improved more than placebo over 10 weeks. It's one subgroup, so it needs repeating.",
+   "should_be": "In the largest trial (79 finishers), those who started at 26 or below out of 30 improved more than placebo over 10 weeks. It's one subgroup, so it needs repeating.",
+   "why": "One in five dropped out, so the results come from 79 people, not 100. Grade unchanged. If taken, change \"the 100-person trial\" in this row's counter_evidence to \"the largest trial\" as well.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "36839281",
+     "doi": "10.3390/nu15040923",
+     "quote": "A total of 79 participants completed the study (BA = 38 and PL = 41)."
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "where": "myths/3/reality",
+   "now": "One dose doesn't do much. In 85 cyclists, a single 10 g or 20 g dose didn't improve a 10-minute time trial. Those were test doses, far above the 2 g at a time we'd suggest, so don't copy them. It has to build up over weeks.",
+   "should_be": "One day of it doesn't do much. In a trial that 75 cyclists finished, 10 g or 20 g split into four servings over one day didn't improve a 10-minute time trial. Those were test doses, far above the 2 g at a time we'd suggest, so don't copy them. It has to build up over weeks.",
+   "why": "The page says a single 10 g or 20 g dose in 85 cyclists. Nobody took that much at once, and 10 of the 85 did not finish.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "42347476",
+     "doi": "10.3390/sports14060252",
+     "quote": "participants in the BAM group ingested four doses of 6.54 g of product (equivalent to 2.5 g of pure β-alanine per dose) at 75 min intervals"
+    },
+    {
+     "pmid": "42347476",
+     "doi": "10.3390/sports14060252",
+     "quote": "A total of 75 participants completed the study and were included in the final analyses"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Power Output: the pooled intervals (jumps, peak and average power) are clear of ",
+   "verdict": "accept",
+   "note": "Full text confirms it: the gain is unclear in low-bias trials and in several other checks, so low consistency and C stand."
+  },
+  {
+   "line": "The hand counts are listed trial by trial in counted_trials, but many were read ",
+   "verdict": "accept",
+   "note": "Opened the ones that could move a grade (Furst 2018 and three other cognition trials); they hold. No plausible recount of the rest moves Muscle Endurance or Power Output off C, or Fatigue off D."
+  },
+  {
+   "line": "Muscle Endurance: 17 of 30 trials found nothing. We call it mixed rather than no",
+   "verdict": "accept",
+   "note": "17 of 30 is under the two-thirds line for no effect, and 13 trials beat placebo on something. Mixed is the rubric answer."
+  },
+  {
+   "line": "Pérez-Piñero 2024 says effort ratings did not change but prints p = 0.026. We fo",
+   "verdict": "accept",
+   "note": "One trial of 22. Counting it as a benefit leaves 17 of 22 with none, still over two thirds."
+  },
+  {
+   "line": "Jaffe 2018, Askari 2018, Verity 2024, Qanbar 2024, Alabsi 2022, Halz 2022 and Uç",
+   "verdict": "accept",
+   "note": "None of them decides a grade alone."
+  },
+  {
+   "line": "Scite verify_papers could not be run: the account's call limit was reached. Retr",
+   "verdict": "settled",
+   "note": "Every source was compared with the whole Retraction Watch database on 2026-12-29."
+  },
+  {
+   "line": "The 2025 blood sugar meta-analysis pools carnosine and beta-alanine, so how much",
+   "verdict": "accept",
+   "note": "The page already says beta-alanine or its close relative carnosine."
+  },
+  {
+   "line": "Dolan 2019 was read as an abstract only, so the size of the ALT rise in units is",
+   "verdict": "accept",
+   "note": "PMC holds the paper but sends no full text, and the PMC site is blocked. The abstract supports what we print: a small rise, inside the normal range."
+  },
+  {
+   "line": "Long-term safety past 6 months, pregnancy, teens, and use with medicines: no dir",
+   "verdict": "accept",
+   "note": "The page says so in the safety section."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://clok.uclan.ac.uk/id/eprint/52373/1/52373%20Georgiou%20et%20al.%20AAM.pdf",
+   "would_settle": "Which of the 18 trials were races and which were go-until-you-quit tests. Row is already mixed and C.",
+   "matters": false
+  },
+  {
+   "url": "https://bjsm.bmj.com/content/bjsports/51/8/658.full.pdf",
+   "would_settle": "Number of tests behind 0.50 and 0.11.",
+   "matters": false
+  },
+  {
+   "url": "https://www.tandfonline.com/doi/pdf/10.1080/15502783.2026.2695133",
+   "would_settle": "Exact beta-alanine numbers for jumps and reps in Bai 2026.",
+   "matters": false
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6520041/",
+   "would_settle": "Size of the ALT rise in units.",
+   "matters": false
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Full text gives 0.25 (-0.01 to 0.51; p = 0.06) for time to exhaustion in tests of at least 5 minutes. The row is already mixed with low consistency, so it stays a C.",
+   "evidence_pmids": [
+    "32824885"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "Checked in the review's table and both trial abstracts. One was 7.8 s faster but not clear (p = 0.060); in the other both groups improved alike. Both added as sources.",
+   "evidence_pmids": [
+    "32824885",
+    "26652037",
+    "27434084"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "100 randomized, 79 finished (38 and 41), and the results are for those who finished. It is still the largest of the 7 trials. Grade stays D.",
+   "evidence_pmids": [
+    "36839281"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "Same trial. Grip strength did not differ between groups (interaction p = 0.773). Grade stays D.",
+   "evidence_pmids": [
+    "36839281"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "Same trial. The low-score subgroup gain is real in the paper (interaction p = 0.042). Wording made plainer, and counter_evidence changed to match.",
+   "evidence_pmids": [
+    "36839281"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "partly",
+   "why": "Four servings in one day and 75 finishers are both right. But each serving was 2.5 g or 5 g, so 'far above the 2 g at a time' no longer fitted. Now compared with the 4 to 6 g a day we suggest.",
+   "evidence_pmids": [
+    "42347476"
+   ]
+  }
+ ]
+}

@@ -256,7 +256,7 @@ window.Bloom = (function () {
   // button is pressed again, so an old number never sits under new answers. Controls inside the results (TDEE's goal and
   // pace) are part of the answer and don't count.
   function answers(results) {
-    return $$("input, select, .seg[data-name]", results.closest("form")).filter(function (e) { return !results.contains(e); })
+    return $$("input:not(.dial-exact), select, .seg[data-name]", results.closest("form")).filter(function (e) { return !results.contains(e); })
       .map(function (e) { return e.classList.contains("seg") ? e.dataset.value : e.value; }).join("|");
   }
   var shownFor = null;
@@ -372,7 +372,7 @@ window.Bloom = (function () {
         go.addEventListener("click", function () {
           var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
           field.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" });
-          (/^(INPUT|SELECT)$/.test(input.tagName) ? input : $("button", input) || input).focus({ preventScroll: true });
+          ($(".dial [role=slider]", field) || /^(INPUT|SELECT)$/.test(input.tagName) && input || $("button", input) || input).focus({ preventScroll: true });
         });
         box.appendChild(document.createTextNode(" ")); box.appendChild(go);
       }

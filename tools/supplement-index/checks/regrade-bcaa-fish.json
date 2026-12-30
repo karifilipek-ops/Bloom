@@ -1,0 +1,1960 @@
+{
+ "items": [
+  {
+   "slug": "bcaas",
+   "claim": "Muscle Mass",
+   "now": "D/none",
+   "examine": "Letter not visible in search. Examine text says effects on body composition are trivial or negligible.",
+   "verdict": "keep",
+   "why": "Seven of nine trials found no extra muscle, and none of the newer ones changes that. Examine says much the same in words, so we agree.",
+   "evidence": [
+    {
+     "pmid": "24620007",
+     "doi": "10.1177/0260106013510999",
+     "quote": "supplementation with 9 g/day of BCAA 30 min before and after exercise had no preferential effects on body composition and muscle performance."
+    },
+    {
+     "pmid": "36235655",
+     "doi": "10.3390/nu14194002",
+     "quote": "Although BCAAs tended to activate anabolic signals, the benefits on performance and body composition were negligible."
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "D is right by the rules: 7 of 9 trials null and no pool. Checked the row, its counts and the letter; did not reopen its trials."
+  },
+  {
+   "slug": "bcaas",
+   "claim": "Muscle Strength",
+   "now": "D/none",
+   "examine": "D (seen in an earlier search; not visible today).",
+   "verdict": "keep",
+   "why": "Four of six trials found no extra strength, and the two positive ones are a tiny pilot and a trial with odd numbers. We agree with Examine.",
+   "evidence": [
+    {
+     "pmid": "24620007",
+     "doi": "10.1177/0260106013510999",
+     "quote": "supplementation with 9 g/day of BCAA 30 min before and after exercise had no preferential effects on body composition and muscle performance."
+    },
+    {
+     "pmid": "9059905",
+     "doi": "10.1055/s-2007-972594",
+     "quote": "There was no change in aerobic (VO2max) (p > 0.75) and anaerobic capacities (Wingate test) (p > 0.81), and in muscular strength (p > 0.82)."
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "D is right: 4 of 6 trials null, no pool, and Examine gives D too. Checked the row and the letter; did not reopen its trials."
+  },
+  {
+   "slug": "bcaas",
+   "claim": "Muscle Soreness",
+   "now": "C/small",
+   "examine": "Letter not visible in search. Examine text says any soreness benefit is likely negligible if you already eat a high-protein diet.",
+   "verdict": "keep",
+   "why": "Pooled trials do show less soreness, but reviews disagree on how much and better-blinded trials found less. That is a fair C, and the page should keep saying it matters less if you eat enough protein.",
+   "evidence": [
+    {
+     "pmid": "38625669",
+     "doi": "10.1186/s40798-024-00686-9",
+     "quote": "a positive effect of BCAA supplementation on DOMS was found at 24 h (ES = − 1.34 (large); 95% CI − 1.93 to − 0.74; p < 0.001)"
+    },
+    {
+     "pmid": "28870476",
+     "doi": "10.1016/j.nut.2017.05.005",
+     "quote": "effects were not significant in any of the follow-up times for muscle soreness or lactate dehydrogenase."
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "C is right. The pools do show clearly less soreness, some of it large, but a 2017 pool and three trials found none and single-blind trials showed bigger effects than double-blind ones. Low consistency caps it at C."
+  },
+  {
+   "slug": "bcaas",
+   "claim": "Body Fat",
+   "now": "D/none",
+   "examine": "Letter not visible in search. Examine text says effects on body composition are trivial or negligible.",
+   "verdict": "keep",
+   "why": "Eight of nine trials found no extra fat loss, including the biggest one. Nothing we found argues for a higher grade.",
+   "evidence": [
+    {
+     "pmid": "33537760",
+     "doi": "10.1093/jn/nxaa414",
+     "quote": "The 3 groups demonstrated similar significant reductions in body weight (7.97%), fat mass (13.8%), and waist circumference (7.27%) after 16 wk of energy deficit."
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "D is right: 8 of 9 trials null and no pool. Checked the row and the letter; did not reopen its trials."
+  },
+  {
+   "slug": "bcaas",
+   "claim": "Endurance",
+   "now": "D/none",
+   "examine": "B, \"small improvement\" (Examine calls it Aerobic Exercise Metrics).",
+   "verdict": "keep",
+   "why": "Fifteen of 22 trials found no benefit, and a 2026 review of endurance athletes found no meaningful gain. Examine's label covers aerobic exercise measures in general, while ours only counts how long or how fast people went, and that does not support a B.",
+   "evidence": [
+    {
+     "pmid": "41655197",
+     "doi": "10.1080/00913847.2026.2627863",
+     "quote": "BCAA and leucine supplementation do not result in meaningful improvements in endurance performance or muscle recovery."
+    },
+    {
+     "pmid": "41346907",
+     "doi": "10.7759/cureus.96017",
+     "quote": "inconsistent evidence to support BCAAs having an ergogenic effect on strength and endurance"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Furthest from Examine (B) and I still agree with D. Fifteen of 22 trials null, no pool, and the 2026 review reports no meaningful improvement. Examine's label is a wider bundle of exercise measures."
+  },
+  {
+   "slug": "bcaas",
+   "claim": "Fatigue",
+   "now": "D/none",
+   "examine": "Letter not visible in search.",
+   "verdict": "keep",
+   "why": "Ten of 17 trials found no difference in how tired people felt, and the one pooled result is not clear. It is a close call, but it does not earn a C.",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.1007/s11332-019-00542-4",
+     "quote": "BCAA had no effect on central fatigue (SMD − 0.31, 95% CI − 0.72 to 0.09; p = 0.1"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "D stands: 10 of 17 trials null and the one pool crosses zero (-0.31, -0.72 to 0.09). That is 'none' by the rules, though it is close."
+  },
+  {
+   "slug": "bcaas",
+   "claim": "Power Output",
+   "now": "D/none",
+   "examine": "Letter not visible in search. Examine text says effects on performance are trivial or negligible.",
+   "verdict": "keep",
+   "why": "Ten of 18 trials found nothing, and the only pooled result shows no clear effect. We agree with what Examine says in words.",
+   "evidence": [
+    {
+     "pmid": "34612716",
+     "doi": "10.1139/apnm-2021-0110",
+     "quote": "no significant differences were identified between the BCAA and placebo conditions for muscle performance at 24 or 48 hours post-exercise (SMD = 0.08 ≤ d ≤ 0.21; p > 0.05)"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "D stands: 10 of 18 trials null and the only pool is unclear."
+  },
+  {
+   "slug": "bcaas",
+   "claim": "Muscle Damage",
+   "now": "C/small",
+   "examine": "B, \"moderate decrease\" (Creatine Kinase).",
+   "verdict": "keep",
+   "why": "The best review found a clear drop in this blood marker right after exercise and at 72 hours, but not at 24 or 48 hours, and a second marker did not change. That is too patchy for a B, and it did not come with faster recovery.",
+   "evidence": [
+    {
+     "pmid": "38625669",
+     "doi": "10.1186/s40798-024-00686-9",
+     "quote": "a positive effect of BCAA supplementation on DOMS was found at 24 h (ES = − 1.34 (large); 95% CI − 1.93 to − 0.74; p < 0.001)"
+    },
+    {
+     "pmid": "38241335",
+     "doi": "10.1080/27697061.2023.2297899",
+     "quote": "BCAA supplementation has no effect on lactate dehydrogenase, myoglobin, and muscle performance recovery."
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Examine gives B. I agree with our C: the main pool is clear right after exercise and at 72 hours but not at 24, 48 or 96 hours, and a second marker did not move."
+  },
+  {
+   "slug": "bcaas",
+   "claim": "Cognition",
+   "now": "C/mixed",
+   "examine": "Letter not visible in search.",
+   "verdict": "keep",
+   "why": "Eight small trials split three ways, with three helping, two mixed and three finding nothing. C as mixed is the honest label.",
+   "evidence": [
+    {
+     "pmid": "41194744",
+     "doi": "10.1080/1028415X.2025.2576621",
+     "quote": "Analysis showed that 5 studies found no significant changes in cognitive function after BCAA administration, while 3 reported improvements."
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "C as mixed fits 3 helped, 2 split, 3 null. Checked the row and the letter; did not reopen its trials."
+  },
+  {
+   "slug": "bcaas",
+   "claim": "Blood Glucose",
+   "now": "D/none",
+   "examine": "Letter not visible in search. Examine text calls the insulin effects unreliable.",
+   "verdict": "keep",
+   "why": "None of the five trials found a change in blood sugar control. That matches what Examine says in words.",
+   "evidence": [
+    {
+     "pmid": "33537760",
+     "doi": "10.1093/jn/nxaa414",
+     "quote": "Insulin sensitivity and metabolic profiles did not differ among the groups throughout the study period."
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "D is right: none of 5 trials moved it. Checked the row and the letter; did not reopen its trials."
+  },
+  {
+   "slug": "bcaas",
+   "claim": "Recovery",
+   "now": "not on our page",
+   "examine": "No recovery outcome was visible in search. Examine text says effects on performance are trivial or negligible.",
+   "verdict": "add",
+   "new": {
+    "id": "recovery",
+    "claim": "Recovery",
+    "type": "benefit",
+    "applies_to": null,
+    "effect": "none",
+    "direction": "neutral",
+    "studies": 14,
+    "studies_min": true,
+    "studies_basis": "Counted by hand from trials that measured strength or jumps in the hours or days after hard exercise, BCAAs against placebo or carbs. Benefit in 4, split in 2, no benefit in 8. Mostly counted from abstracts, so the real number could be higher.",
+    "counted_trials": [
+     {
+      "pmid": "20601741",
+      "who": "Shimomura 2010",
+      "result": "benefit"
+     },
+     {
+      "pmid": "28177706",
+      "who": "Waldron 2017",
+      "result": "benefit"
+     },
+     {
+      "pmid": "26853239",
+      "who": "Gee 2016",
+      "result": "benefit"
+     },
+     {
+      "pmid": null,
+      "doi": "10.4172/2473-6449.1000115",
+      "who": "Dorrell 2016",
+      "result": "benefit"
+     },
+     {
+      "pmid": "18156664",
+      "who": "Greer 2007 (leg-curl strength at 48 hours yes, leg-extension strength no)",
+      "result": "split"
+     },
+     {
+      "pmid": "22569039",
+      "who": "Howatson 2012 (strength yes, jump height no)",
+      "result": "split"
+     },
+     {
+      "pmid": "19997002",
+      "who": "Jackman 2010",
+      "result": "none"
+     },
+     {
+      "pmid": "25886707",
+      "who": "Fouré 2016",
+      "result": "none"
+     },
+     {
+      "pmid": "27468258",
+      "who": "Kephart 2016",
+      "result": "none"
+     },
+     {
+      "pmid": "30275356",
+      "who": "VanDusseldorp 2018",
+      "result": "none"
+     },
+     {
+      "pmid": "31468208",
+      "who": "Estoche 2019",
+      "result": "none"
+     },
+     {
+      "pmid": "36297014",
+      "who": "Khemtong 2022",
+      "result": "none"
+     },
+     {
+      "pmid": "36105122",
+      "who": "Tsuchiya 2022 (BCAA-only group)",
+      "result": "none"
+     },
+     {
+      "pmid": "40231445",
+      "who": "Meng 2025",
+      "result": "none"
+     }
+    ],
+    "participants": null,
+    "consistency": "low",
+    "quality": "some_concerns",
+    "grade": "D",
+    "grade_override": null,
+    "grade_reason": "Eight of 14 small trials found no faster return of strength or jump height, four found one and two were split. The one pooled result shows no clear effect.",
+    "safety_label": null,
+    "effect_number": "Strength and power 24 to 48 hours after hard exercise: SMD 0.08 to 0.21, not significant (Doma 2021). 4 of 14 trials found a benefit, 2 were split and 8 found none.",
+    "real_life": "You may feel a bit less sore, but you probably won't be stronger or more explosive the next day.",
+    "groups": [
+     {
+      "group": "People who eat enough protein",
+      "finding": "In a trial where men ate about 1.2 g of protein per kg a day, the authors called any help with strength likely negligible."
+     },
+     {
+      "group": "Trained lifters",
+      "finding": "The clearest gains came from small trials in trained men. In one, strength was about 92% of normal a day later with BCAAs and about 87% with placebo."
+     }
+    ],
+    "dose": "Varies",
+    "duration": "Varies, from one dose to a couple of weeks",
+    "plain_english": "Bouncing back faster is a big reason people buy BCAAs. Most trials found strength and jump height came back at the same speed with or without them. A few small trials in trained lifters did see a boost, so it isn't settled. If you already eat enough protein, don't expect much.",
+    "sources": [
+     {
+      "pmid": "34612716",
+      "doi": "10.1139/apnm-2021-0110",
+      "title": "The effect of branched-chain amino acid on muscle damage markers and performance following strenuous exercise: a systematic review and meta-analysis.",
+      "first_author": "Doma K",
+      "year": 2021,
+      "journal": "Applied physiology, nutrition, and metabolism = Physiologie appliquee, nutrition et metabolisme",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "no significant differences were identified between the BCAA and placebo conditions for muscle performance at 24 or 48 hours post-exercise (SMD = 0.08 ≤ d ≤ 0.21; p > 0.05)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "38241335",
+      "doi": "10.1080/27697061.2023.2297899",
+      "title": "Branched-Chain Amino Acids Supplementation and Post-Exercise Recovery: An Overview of Systematic Reviews.",
+      "first_author": "Salem A",
+      "year": 2024,
+      "journal": "Journal of the American Nutrition Association",
+      "type": "umbrella review",
+      "read": "abstract",
+      "finding_quote": "BCAA supplementation has no effect on lactate dehydrogenase, myoglobin, and muscle performance recovery.",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "31468208",
+      "doi": "10.1007/s00726-019-02776-5",
+      "title": "Branched-chain amino acids do not improve muscle recovery from resistance exercise in untrained young adults.",
+      "first_author": "Estoche JM",
+      "year": 2019,
+      "journal": "Amino acids",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "The results indicate that BCAA supplementation does not improve muscle recovery from RE in untrained young adults.",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "30275356",
+      "doi": "10.3390/nu10101389",
+      "title": "Effect of Branched-Chain Amino Acid Supplementation on Recovery Following Acute Eccentric Exercise.",
+      "first_author": "VanDusseldorp TA",
+      "year": 2018,
+      "journal": "Nutrients",
+      "type": "RCT",
+      "read": "full_text",
+      "finding_quote": "when consumed with a diet consisting of ~1.2 g/kg/day protein, the attenuation of muscular performance decrements or corresponding plasma CK levels are likely negligible",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "Four small trials found strength or jumps came back faster, and two more found it on one test but not another. Two flipped results would make this a C.",
+    "counter_sources": [
+     {
+      "pmid": "28177706",
+      "doi": "10.1139/apnm-2016-0569",
+      "title": "The effects of acute branched-chain amino acid supplementation on recovery from a single bout of hypertrophy exercise in resistance-trained athletes.",
+      "first_author": "Waldron M",
+      "year": 2017,
+      "journal": "Applied physiology, nutrition, and metabolism = Physiologie appliquee, nutrition et metabolisme",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "Acute supplementation of BCAAs (0.087 g/kg) increased the rate of recovery in isometric strength, CMJ height, and perceived muscle soreness compared with placebo",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "22569039",
+      "doi": "10.1186/1550-2783-9-20",
+      "title": "Exercise-induced muscle damage is reduced in resistance-trained males by branched chain amino acids: a randomized, double-blind, placebo controlled study.",
+      "first_author": "Howatson G",
+      "year": 2012,
+      "journal": "Journal of the International Society of Sports Nutrition",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "the recovery of MVC was greater in the BCAA group (P<0.05). The VJ, TC and CC were not different between groups.",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "Faster recovery is what BCAAs are sold for, and we had no row for it. Eight of 14 trials found no faster return of strength, and the pooled result is not clear, so it is a D.",
+   "evidence": [
+    {
+     "pmid": "34612716",
+     "doi": "10.1139/apnm-2021-0110",
+     "quote": "no significant differences were identified between the BCAA and placebo conditions for muscle performance at 24 or 48 hours post-exercise (SMD = 0.08 ≤ d ≤ 0.21; p > 0.05)"
+    },
+    {
+     "pmid": "38241335",
+     "doi": "10.1080/27697061.2023.2297899",
+     "quote": "BCAA supplementation has no effect on lactate dehydrogenase, myoglobin, and muscle performance recovery."
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Opened the pooled result (no clear effect at 24 or 48 hours), the review of reviews, and the abstracts of 13 of the 14 counted trials; the coding matches. Dorrell 2016 could not be opened and is the first reader's count. Eight of 14 found nothing and the pool is unclear, so none/D by the rules. Softened one sentence we have no source for ('the main reason')."
+  },
+  {
+   "slug": "fish-oil",
+   "claim": "Triglycerides",
+   "now": "A/moderate",
+   "examine": "A (seen on the omega-3 page; same letter for fish oil in our earlier notes).",
+   "verdict": "keep",
+   "why": "Dozens of trials agree and higher doses do more. Same grade as Examine.",
+   "evidence": [
+    {
+     "pmid": "37264945",
+     "doi": "10.1161/JAHA.123.029512",
+     "quote": "we found evidence of an approximately linear dose-response relationship for triglyceride and non-high-density lipoprotein cholesterol among the general population"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "A is right by the rules (86 trials, high consistency, large enough drop), and Examine gives A. Row checked only."
+  },
+  {
+   "slug": "fish-oil",
+   "claim": "Heart Disease",
+   "now": "C/mixed",
+   "examine": "Letter not visible. Examine text says fish oil does not seem to affect the rate of cardiovascular events.",
+   "verdict": "keep",
+   "why": "Ordinary doses land close to no effect, while some prescription-dose trials helped and others did not. C as mixed is already kinder than what Examine says in words.",
+   "evidence": [
+    {
+     "pmid": "32114706",
+     "doi": "10.1002/14651858.CD003177.pub5",
+     "quote": "cardiovascular events (RR 0.96, 95% CI 0.92 to 1.01; 140,482 participants; 17,619 people experienced events in 43 RCTs; high-certainty evidence)"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "C as mixed fits: 0.96 (0.92 to 1.01) in one pool and 0.95 (0.92 to 0.98) in another. Row checked only."
+  },
+  {
+   "slug": "fish-oil",
+   "claim": "Heart Attack",
+   "now": "B/small",
+   "examine": "Letter not visible in search.",
+   "verdict": "keep",
+   "why": "Three reviews find about 11 to 13% fewer heart attacks, with moderate certainty. That fits a B, with the page saying the drop is small in real numbers.",
+   "evidence": [
+    {
+     "pmid": "34505026",
+     "doi": "10.1016/j.eclinm.2021.100997",
+     "quote": "Omega-3 FA was associated with reducing non-fatal MI (-2.7 incident cases per 1000 person-years [-3.9, -1.4]; RR, 0.87 [0.81–0.93]; p = 0.0001; moderate certainty"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "B fits: 13% fewer non-fatal heart attacks (0.81 to 0.93, 20 trials), small effect. Cochrane's wider count is unclear and the row says so. Row checked only."
+  },
+  {
+   "slug": "fish-oil",
+   "claim": "Blood Pressure",
+   "now": "C/small",
+   "examine": "B, \"small improvement\" (omega-3 page; not visible on the fish oil page).",
+   "verdict": "keep",
+   "why": "Short trials show a drop of 1 to 3 points, but 15 longer trials with over 34,000 people showed none. We keep a C because the drop does not hold up over time.",
+   "evidence": [
+    {
+     "pmid": "35647665",
+     "doi": "10.1161/JAHA.121.025071",
+     "quote": "the optimal combined intake of omega-3 fatty acids for BP lowering is likely between 2 g/d and 3 g/d"
+    },
+    {
+     "pmid": "32114706",
+     "doi": "10.1002/14651858.CD003177.pub5",
+     "quote": "Meta-analysis suggested little or no effect of LCn3 on systolic (MD 0.02 mmHg, 95% CI −0.32 to 0.35"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Examine gives B on its omega-3 page. I agree with our C: about -2.6 points in short trials, but Cochrane's 15 trials of a year or more, over 34,000 people, show 0.02 (-0.32 to 0.35). Good evidence on both sides of the line that matters is low consistency."
+  },
+  {
+   "slug": "fish-oil",
+   "claim": "Inflammation",
+   "now": "C/small",
+   "examine": "B, \"small decrease\" (C-reactive protein).",
+   "verdict": "keep",
+   "why": "The drop is real, but it lands right around the line for what matters, and it halves once a trial with a mineral oil placebo is taken out. People who were overweight saw no clear change, so we stay at C.",
+   "evidence": [
+    {
+     "pmid": "38373008",
+     "doi": "10.1093/cvr/cvae034",
+     "quote": "omega-3 fatty acids [omega3FAs, -0.27 (-0.52 to -0.01)]"
+    },
+    {
+     "pmid": "40263171",
+     "doi": "10.1007/s10787-025-01744-8",
+     "quote": "The meta-analysis results did not show any significant reduction of CRP in overweight and obese participants"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Examine gives B. I agree with our C: the pools sit at 0.27 and 0.32 against a 0.3 line, and drop to 0.13 without the mineral oil trial."
+  },
+  {
+   "slug": "fish-oil",
+   "claim": "Muscle Soreness",
+   "now": "C/small",
+   "examine": "Letter not visible in search.",
+   "verdict": "keep",
+   "why": "Soreness drops by about 1 point out of 10, which is under what people clearly notice, and the trials are weak. C fits.",
+   "evidence": [
+    {
+     "pmid": "32382573",
+     "doi": "10.1155/2020/8062017",
+     "quote": "There is low-quality evidence that n-3 PUFA supplementation does not result in a clinically important reduction of muscle soreness after eccentric exercise."
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "C stands. The 2026 pool is larger on paper (g -0.75, -1.14 to -0.36), but the 2020 review of 12 trials puts it at about 1 point in 10 with low-quality evidence and calls it not important."
+  },
+  {
+   "slug": "fish-oil",
+   "claim": "Muscle Mass",
+   "now": "D/none",
+   "examine": "D, \"no effect\".",
+   "verdict": "keep",
+   "why": "Pooled trials show no extra muscle. Same grade as Examine.",
+   "evidence": [
+    {
+     "pmid": "34330453",
+     "doi": "10.1016/j.clnesp.2021.05.002",
+     "quote": "Omega-3 supplementation had no significant effect on lean body mass compared to placebo."
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "D is right: no pool is clear, including 0.07 (-0.02 to 0.17) in the 2023 review I opened. Examine gives D."
+  },
+  {
+   "slug": "fish-oil",
+   "claim": "Muscle Strength",
+   "now": "D/none",
+   "examine": "Letter for strength not visible. Examine gives a B, \"small improvement\", for functionality in elderly or injured people.",
+   "verdict": "change",
+   "new": {
+    "id": "muscle-strength",
+    "claim": "Muscle Strength",
+    "type": "benefit",
+    "applies_to": null,
+    "effect": "mixed",
+    "direction": "improves",
+    "studies": 8,
+    "studies_basis": "Newest meta-analysis in healthy adults (PMID 42735611): 8 trials of muscle strength. More trials exist in adults over 55, but we could not check how many overlap, so 8 is a minimum.",
+    "participants": null,
+    "consistency": "low",
+    "quality": "serious_concerns",
+    "grade": "C",
+    "grade_override": null,
+    "grade_reason": "Reviews point different ways. Eight trials in healthy adults average out to zero, while others find a gain, from tiny in one to modest leg strength in older adults. Three trials lasting 2 to 3 years found nothing.",
+    "safety_label": null,
+    "effect_number": "Healthy adults: SMD -0.02 (95% CI -0.38 to 0.34, 8 trials), very low certainty. Another review of healthy adults: 0.12 (0.01 to 0.24). Adults over 55, legs: 0.54 (0.33 to 0.75); upper body: 0.05 (-0.04 to 0.13).",
+    "real_life": "One review found about 1.2 kg more grip strength. That is a small gain, and other reviews did not see it.",
+    "groups": [
+     {
+      "group": "Adults over 55",
+      "finding": "Reviews disagree. One found better leg strength (SMD 0.54, 95% CI 0.33 to 0.75) but not upper body, and the leg gain faded in people who also lifted once a weaker trial was left out. Another found no clear change in grip strength."
+     },
+     {
+      "group": "The longest trials",
+      "finding": "Two 3-year trials in adults 70 and over, one with about 1,700 people and one with about 2,150, found no difference in grip strength or getting out of a chair."
+     },
+     {
+      "group": "Added to an exercise program",
+      "finding": "One review found a borderline gain in lower-body strength (SMD 0.42, 95% CI 0.01 to 0.84)."
+     },
+     {
+      "group": "Young lifters",
+      "finding": "One tiny trial (21 finishers, 10 weeks): bench press went up 17.7% vs 9.7%. Too small to rely on."
+     }
+    ],
+    "dose": "Varies",
+    "duration": "Weeks to 3 years",
+    "plain_english": "If you are young and healthy, fish oil does not clearly make you stronger. In people over 55, some reviews found stronger legs or a slightly better grip, and others found nothing. Two 3-year trials in older adults saw no difference. Do not buy it for your bench press.",
+    "sources": [
+     {
+      "pmid": "42735611",
+      "doi": "10.1016/j.nut.2026.113378",
+      "title": "Omega-3 supplementation shows no clear benefit for fat-free mass or muscle strength in healthy adults: a systematic review and meta-analysis of randomized controlled trials",
+      "first_author": "Silva",
+      "year": 2027,
+      "journal": "Nutrition (Burbank, Los Angeles County, Calif.)",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "Current evidence is insufficient to conclude that n-3 FAs supplementation improves FFM or muscle strength in healthy adults.",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "38488491",
+      "doi": "10.1210/clinem/dgae150",
+      "title": "Effects of Supplemental Vitamin D3, Omega-3 Fatty Acids on Physical Performance Measures in the VITamin D and OmegA-3 TriaL",
+      "first_author": "Chou",
+      "year": 2024,
+      "journal": "The Journal of clinical endocrinology and metabolism",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "Neither supplemental vitamin D3 nor marine omega-3 fatty acids for 2 years improved physical performance in this generally healthy adult population.",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "40054416",
+      "doi": "10.1016/j.jnha.2025.100528",
+      "title": "Effects of vitamin D3, omega-3 fatty acids and a simple home exercise program on change in physical activity among generally healthy and active older adults: The 3-year DO-HEALTH trial.",
+      "first_author": "Hussein",
+      "year": 2025,
+      "journal": "The journal of nutrition, health & aging",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "Vitamin D3, omega-3s or SHEP did not improve physical function.",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "A 2023 review of healthy adults found a very small gain (SMD 0.12). Another found +1.17 kg grip strength (95% CI 0.27 to 2.08), and a third found stronger legs in older adults. A small lifting trial and an exercise review also lean positive.",
+    "counter_sources": [
+     {
+      "pmid": "36811583",
+      "doi": "10.1016/j.advnut.2022.11.005",
+      "title": "The Influence of n-3PUFA Supplementation on Muscle Strength, Mass, and Function: A Systematic Review and Meta-Analysis",
+      "first_author": "Santo André",
+      "year": 2023,
+      "journal": "Advances in nutrition (Bethesda, Md.)",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "it showed a very small albeit significant positive effect on muscle strength (SMD = 0.12 [95% CI: 0.006, 0.24], P = 0.04)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "35684018",
+      "doi": "10.3390/nu14112221",
+      "title": "Effects of Omega-3 Supplementation Alone and Combined with Resistance Exercise on Skeletal Muscle in Older Adults: A Systematic Review and Meta-Analysis",
+      "first_author": "Cornish",
+      "year": 2022,
+      "journal": "Nutrients",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "Supplementing with ω-3 fatty acids may improve the lower-body strength and functionality in older adults.",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "33485255",
+      "doi": "10.1016/j.plefa.2021.102249",
+      "title": "Effect of n-3 polyunsaturated fatty acid supplementation on muscle mass and function with aging: A meta-analysis of randomized controlled trials^✰^",
+      "first_author": "Ma",
+      "year": 2021,
+      "journal": "Prostaglandins, leukotrienes, and essential fatty acids",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "n-3 PUFA supplementation significantly increased the grip strength (1.17 kg; 95% CI: 0.27, 2.08 kg)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "39848543",
+      "doi": "10.1016/j.clnesp.2025.01.022",
+      "title": "The combined effects of omega-3 polyunsaturated fatty acid supplementation and exercise training on body composition and cardiometabolic health in adults: A systematic review and meta-analysis",
+      "first_author": "Khalafi",
+      "year": 2025,
+      "journal": "Clinical nutrition ESPEN",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "lower-body muscular strength [SMD: 0.42 (95 % CI: 0.01 to 0.84), p = 0.04]",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "36822153",
+      "doi": "10.1080/15502783.2023.2174704",
+      "title": "The effect of fish oil supplementation on resistance training-induced adaptations",
+      "first_author": "Heileson",
+      "year": 2023,
+      "journal": "Journal of the International Society of Sports Nutrition",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "FOS improves absolute and relative 1RM upper-body and relative 1RM lower-body strength to a greater extent than that observed in the PL group of young, recreationally trained adults",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "37630768",
+      "doi": "10.3390/nu15163579",
+      "title": "The Effect of Long Chain n-3 Fatty Acid Supplementation on Muscle Strength in Older Adults: A Systematic Review and Meta-Analysis",
+      "first_author": "Timraz",
+      "year": 2023,
+      "journal": "Nutrients",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "supplementation with LCn-3 PUFA did not have a significant impact on grip strength",
+      "funding_or_coi": null
+     }
+    ],
+    "studies_min": true
+   },
+   "why": "Our D came from healthy adults only, where the average is zero, but several reviews in older adults and exercisers do find some gain. Reviews that disagree are a C under our own rules, not a D; it is not a B because the longest trials found nothing.",
+   "evidence": [
+    {
+     "pmid": "42735611",
+     "doi": "10.1016/j.nut.2026.113378",
+     "quote": "Current evidence is insufficient to conclude that n-3 FAs supplementation improves FFM or muscle strength in healthy adults."
+    },
+    {
+     "pmid": "35684018",
+     "doi": "10.3390/nu14112221",
+     "quote": "Supplementing with ω-3 fatty acids may improve the lower-body strength and functionality in older adults."
+    },
+    {
+     "pmid": "36811583",
+     "doi": "10.1016/j.advnut.2022.11.005",
+     "quote": "it showed a very small albeit significant positive effect on muscle strength (SMD = 0.12 [95% CI: 0.006, 0.24], P = 0.04)"
+    }
+   ],
+   "second": "fixed",
+   "second_note": "C holds: pools really do split (-0.02 unclear; 0.12, 0.54, 0.42 and +1.17 kg grip clear; 0.61 grip unclear). Even read as one tiny clear gain it would be C under v1.4. Added two missing papers: the 2023 review in healthy adults (0.12) and the 3-year DO-HEALTH trial (2,157 people, no gain). Corrected errors: the 1,700-person trial is not the biggest, only some of its people took omega-3, and 'weeks to 2 years' clashed with a 3-year trial."
+  },
+  {
+   "slug": "fish-oil",
+   "claim": "Body Fat",
+   "now": "D/none",
+   "examine": "D, \"no effect\".",
+   "verdict": "keep",
+   "why": "Pooled trials show no extra fat loss. Same grade as Examine.",
+   "evidence": [
+    {
+     "pmid": "40201561",
+     "doi": "10.1002/fsn3.70108",
+     "quote": "neither attenuates the decline in fat-free mass nor enhances the reduction in fat mass"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "D stands, with one thing to watch. One review of fish oil plus exercise found 1.05 kg less fat (0.22 to 1.88), but the two other pools are unclear and that review saw no change in its other body measures. The row already says so. Examine gives D."
+  },
+  {
+   "slug": "fish-oil",
+   "claim": "Body Weight",
+   "now": "D/none",
+   "examine": "Letter not visible in search.",
+   "verdict": "keep",
+   "why": "Two reviews find no clear change on the scale. Nothing newer changes that.",
+   "evidence": [
+    {
+     "pmid": "26571503",
+     "doi": "10.1371/journal.pone.0142652",
+     "quote": "Current evidence cannot support an exact anti-obesity role of n-3 polyunsaturated fatty acids (PUFAs) in overweight/obese subjects."
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "D is right: -0.07 (-0.21 to 0.07). Row checked only."
+  },
+  {
+   "slug": "fish-oil",
+   "claim": "Cognition",
+   "now": "D/trivial",
+   "examine": "C, \"small\", for age-related decline; B, \"small\", for mild cognitive impairment.",
+   "verdict": "change",
+   "new": {
+    "id": "cognition",
+    "claim": "Cognition",
+    "type": "benefit",
+    "applies_to": null,
+    "effect": "trivial",
+    "direction": "improves",
+    "studies": 40,
+    "studies_min": true,
+    "studies_basis": "Counted by hand from the study table in Shahinfar 2025: 54 of its 58 papers measured overall thinking, attention, speed or similar. We left out 12 that tested mixed formulas, fortified food or plant oil, and 2 that were second reports of a trial already counted, which leaves 40. Some of these trials were in people with memory problems or dementia. The table does not give each trial's result, so we confirmed which trials count, not how each one turned out. Newer trials exist, so the real number is higher.",
+    "participants": null,
+    "consistency": "low",
+    "quality": "some_concerns",
+    "grade": "C",
+    "grade_override": null,
+    "grade_reason": "The main pooled result is a real gain but a tiny one, far too small to notice. A smaller 2023 review of the same test was not clear, a 2-year trial found nothing, and the one review with a big number contradicts itself.",
+    "safety_label": null,
+    "effect_number": "0.10 points on a 30-point thinking test (95% CI 0.03 to 0.16, 13 trials, 14,851 people). A 2025 overview: SMD 0.16 (95% CI 0.01 to 0.32, 14 trials), also too small to matter.",
+    "real_life": "A tenth of a point on a 30-point test is not something you would notice.",
+    "groups": [
+     {
+      "group": "Healthy adults",
+      "finding": "No clear change in overall thinking in the newest review (SMD 0.07, 95% CI -0.02 to 0.16)."
+     },
+     {
+      "group": "Older adults hoping to prevent decline",
+      "finding": "No fewer cases of new cognitive impairment: RR 0.99 (95% CI 0.92 to 1.06, 33,296 people)."
+     },
+     {
+      "group": "Older adults with mild cognitive impairment",
+      "finding": "One review of 12 trials (1,124 people) found better overall thinking (SMD 0.51, 95% CI 0.12 to 0.91). Results varied a lot: half the trials found no clear gain, and neither did those lasting over 6 months."
+     }
+    ],
+    "dose": "Varies",
+    "duration": "Varies",
+    "plain_english": "Fish oil is sold as brain food, but the careful numbers are tiny. Big, long trials in older adults show almost no change in thinking. One 2025 review reports a huge boost, but its own breakdown doesn't back that up, and healthy people in it saw no clear change. If you are healthy, do not expect to feel sharper.",
+    "sources": [
+     {
+      "pmid": "32305302",
+      "doi": "10.1016/j.jamda.2020.02.022",
+      "title": "Omega-3, Omega-6, and Polyunsaturated Fat for Cognition: Systematic Review and Meta-analysis of Randomized Trials",
+      "first_author": "Brainard",
+      "year": 2020,
+      "journal": "Journal of the American Medical Directors Association",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "global cognition assessed using the Mini-Mental State Examination (MD 0.10, 95% CI 0.03-0.16, 13 RCTs, 14,851 participants, I^2^ 0%), all moderate-quality evidence",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "41010527",
+      "doi": "10.3390/nu17183002",
+      "title": "Omega-3 Polyunsaturated Fatty Acids and Cognitive Decline in Adults with Non-Dementia or Mild Cognitive Impairment: An Overview of Systematic Reviews.",
+      "first_author": "Barros",
+      "year": 2025,
+      "journal": "Nutrients",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "statistically significant but modest improvement in MMSE scores (effect size: 0.16; 95% CI: 0.01-0.32)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "37840364",
+      "doi": "10.1039/d3fo02959j",
+      "title": "The effect of n-3 polyunsaturated fatty acid supplementation on cognitive function outcomes in the elderly depends on the baseline omega-3 index",
+      "first_author": "He",
+      "year": 2023,
+      "journal": "Food & function",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "The overall effect demonstrated that n-3 PUFA supplementation exerted no improvement on global cognitive function.",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "26040902",
+      "doi": "10.1177/0269881115587958",
+      "title": "Omega-3 polyunsaturated fatty acid supplementation and cognition: A systematic review and meta-analysis",
+      "first_author": "Cooper",
+      "year": 2015,
+      "journal": "Journal of psychopharmacology (Oxford, England)",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "there is no evidence of an effect in the general population or those with neurodevelopmental disorders",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "42315445",
+      "doi": "10.1016/j.ebiom.2026.106316",
+      "title": "CNS target engagement of high-dose DHA supplementation in older adults at risk for dementia: a randomised, double-blind, placebo-controlled trial",
+      "first_author": "Yassine",
+      "year": 2026,
+      "journal": "EBioMedicine",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "No treatment differences were observed in brain volumes or cognitive performance over 24 months.",
+      "funding_or_coi": "National Institute on Aging and ADDF (per abstract)"
+     }
+    ],
+    "counter_evidence": "A 2023 review of 15 trials found no clear change on the same 30-point test: 0.04 points (95% CI -0.08 to 0.16). A 2025 review of 58 trials reports a large gain (SMD 1.00, 95% CI 0.65 to 1.35, low certainty), but none of its own subgroups comes close: the highest is 0.46, and healthy people are at 0.07.",
+    "counter_sources": [
+     {
+      "pmid": "40836005",
+      "doi": "10.1038/s41598-025-16129-8",
+      "title": "A systematic review and dose response meta analysis of Omega 3 supplementation on cognitive function",
+      "first_author": "Shahinfar",
+      "year": 2025,
+      "journal": "Scientific reports",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "The existing evidence suggests that omega-3 supplementation may lead to a modest improvement in cognitive function among adults.",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "38468309",
+      "doi": "10.1186/s12916-024-03296-0",
+      "title": "The influence of n-3 polyunsaturated fatty acids on cognitive function in individuals without dementia: a systematic review and dose-response meta-analysis",
+      "first_author": "Suh",
+      "year": 2024,
+      "journal": "BMC medicine",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "Supplementation of n-3 PUFA may confer potential benefits to executive function among the middle-aged and elderly demographic",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "36776054",
+      "doi": "10.3233/JAD-220863",
+      "title": "N-3 Polyunsaturated Fatty Acids in Elderly with Mild Cognitive Impairment: A Systemic Review and Meta-Analysis.",
+      "first_author": "Yang",
+      "year": 2024,
+      "journal": "J Alzheimers Dis",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "Compared with placebo, n-3PUFAs supplements have benefits on global cognition [SMD = 0.51, 95% CI(0.12, 0.91), p = 0.01].",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "Thirteen trials with almost 15,000 people show a gain of a tenth of a point on a 30-point test, which is real but tiny. Under the new rule that is a C, the same letter Examine gives for normal aging; its B only covers people who already have memory problems.",
+   "evidence": [
+    {
+     "pmid": "41010527",
+     "doi": "10.3390/nu17183002",
+     "quote": "statistically significant but modest improvement in MMSE scores (effect size: 0.16; 95% CI: 0.01-0.32)"
+    },
+    {
+     "pmid": "32305302",
+     "doi": "10.1016/j.jamda.2020.02.022",
+     "quote": "global cognition assessed using the Mini-Mental State Examination (MD 0.10, 95% CI 0.03-0.16, 13 RCTs, 14,851 participants, I^2^ 0%), all moderate-quality evidence"
+    }
+   ],
+   "second": "fixed",
+   "second_note": "C holds. The biggest pool is 0.10 points (0.03 to 0.16), 13 trials, 14,851 people, clear of zero and far below anything noticeable, so trivial/improves is C. Added the 2023 pool that does cross zero (0.04, -0.08 to 0.16), which the row left out by number; if that counted as a split the letter would still be C. Checked the 2025 review's numbers (1.00, top subgroup 0.46, healthy 0.07) in its full text. Swapped in the quote that carries the deciding number; the old one read like a flat no."
+  },
+  {
+   "slug": "fish-oil",
+   "claim": "Memory",
+   "now": "C/mixed",
+   "examine": "Letter not visible in search.",
+   "verdict": "keep",
+   "why": "Short-term memory looked better in one review, but remembering events and facts did not. C as mixed is right.",
+   "evidence": [
+    {
+     "pmid": "40836005",
+     "doi": "10.1038/s41598-025-16129-8",
+     "quote": "No statistically significant effect of omega-3 supplementation on episodic memory was observed (SMD: 0.27; 95%CI: -0.06, 0.59)"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "C as mixed fits: short-term memory clear, memory for events not. Row checked only."
+  },
+  {
+   "slug": "fish-oil",
+   "claim": "Depression Symptoms",
+   "now": "C/small",
+   "examine": "B in our earlier notes; not visible today.",
+   "verdict": "keep",
+   "why": "The average points to a small benefit, but Cochrane rates the evidence very low certainty and says the size may not matter to patients. That caps it at C under our rules.",
+   "evidence": [
+    {
+     "pmid": "34817851",
+     "doi": "10.1002/14651858.CD004692.pub5",
+     "quote": "Our primary analyses may suggest a small-to-modest, non-clinically beneficial effect of n-3PUFAs on depressive symptomology compared to placebo"
+    },
+    {
+     "pmid": "43175081",
+     "doi": "10.3390/nu18234116",
+     "quote": "the selected trials do not convincingly corroborate a clinically relevant average antidepressant benefit"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "C stands. The average is clear (-0.26, -0.41 to -0.11), but Cochrane calls the evidence very low certainty and too small to matter to patients, which caps it at C."
+  },
+  {
+   "slug": "fish-oil",
+   "claim": "Anxiety",
+   "now": "C/mixed",
+   "examine": "Letter not visible in search.",
+   "verdict": "keep",
+   "why": "One review finds a benefit at about 2 g a day with low certainty, and another finds none or slightly worse. C as mixed stays.",
+   "evidence": [
+    {
+     "pmid": "38890670",
+     "doi": "10.1186/s12888-024-05881-2",
+     "quote": "supplementation in a dose lower than 2 g/d did not affect anxiety symptoms"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "C as mixed fits two reviews that point opposite ways. Row checked only."
+  },
+  {
+   "slug": "fish-oil",
+   "claim": "Sleep Quality",
+   "now": "C/mixed",
+   "examine": "Letter not visible in search.",
+   "verdict": "keep",
+   "why": "Two reviews disagree and only a handful of trials exist. C stays.",
+   "evidence": [
+    {
+     "pmid": "39583980",
+     "doi": "10.3164/jcbn.24-36",
+     "quote": "Sleep efficiency was significantly higher in the omega-3 LC-PUFA group than in the control group, while sleep latency and total sleep duration did not differ significantly."
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "C as mixed fits two reviews that disagree. Row checked only."
+  },
+  {
+   "slug": "fish-oil",
+   "claim": "Joint Pain",
+   "now": "C/small",
+   "examine": "Letter not visible in search.",
+   "verdict": "keep",
+   "why": "Pain drops by about 5 points out of 100, right at the line for what matters, on mostly low-quality evidence. C stays.",
+   "evidence": [
+    {
+     "pmid": "28067815",
+     "doi": "10.3390/nu9010042",
+     "quote": "The evidence for using marine oil to alleviate pain in arthritis patients was overall of low quality, but of moderate quality in rheumatoid arthritis patients."
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "C stands: about 5 points in 100, with pools on both sides of that line. Row checked only."
+  },
+  {
+   "slug": "fish-oil",
+   "claim": "Dry Eyes",
+   "now": "C/mixed",
+   "examine": "Letter not visible. Examine text says there is no clear benefit.",
+   "verdict": "keep",
+   "why": "One review is very positive, but the largest careful trial found no benefit over placebo. C as mixed is fair.",
+   "evidence": [
+    {
+     "pmid": "29652551",
+     "doi": "10.1056/NEJMoa1709691",
+     "quote": "did not have significantly better outcomes than those who were assigned to receive placebo"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "C as mixed fits: one very positive review against a null large trial. Row checked only."
+  },
+  {
+   "slug": "fish-oil",
+   "claim": "ADHD Symptoms",
+   "now": "C/mixed",
+   "examine": "B, \"small improvement\".",
+   "verdict": "keep",
+   "why": "Cochrane is highly certain there is no effect on symptoms as parents rate them, while two other reviews land on the line between nothing and a little. That is a C at best, so we disagree with Examine here.",
+   "evidence": [
+    {
+     "pmid": "37058600",
+     "doi": "10.1002/14651858.CD007986.pub3",
+     "quote": "there was high-certainty evidence that PUFA had no effect on parent-rated total ADHD symptoms compared to placebo in the medium term"
+    },
+    {
+     "pmid": "42776218",
+     "doi": "10.1007/s00787-026-03196-z",
+     "quote": "a small, borderline statistically significant improvement in ADHD outcomes (g = - 0.24, 95% confidence interval - 0.48 to - 0.00)"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Examine gives B. I agree with our C: -0.16 (-0.34 to 0.01) in one review and -0.24 (-0.48 to 0.00) in another, so neither is safely clear of no effect."
+  },
+  {
+   "slug": "fish-oil",
+   "claim": "Preterm Birth",
+   "now": "B/small",
+   "examine": "Letter not visible. Examine text mentions a 14% drop in one meta-analysis.",
+   "verdict": "keep",
+   "why": "Cochrane finds about 11% fewer early births with high certainty, though a very large later trial saw no drop in very early births. B stays.",
+   "evidence": [
+    {
+     "pmid": "30480773",
+     "doi": "10.1002/14651858.CD003402.pub3",
+     "quote": "Omega-3 LCPUFA supplementation during pregnancy is an effective strategy for reducing the incidence of preterm birth, although it probably increases the incidence of post-term pregnancies."
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "B stands: 0.89 (0.81 to 0.97), 26 trials, high-quality evidence, small effect. Row checked only."
+  },
+  {
+   "slug": "fish-oil",
+   "claim": "LDL Cholesterol",
+   "now": "D/trivial",
+   "examine": "Letter not visible in search.",
+   "verdict": "keep",
+   "why": "LDL goes up slightly, so this is a tiny worsening, and the new rule for tiny benefits does not apply. It stays a D.",
+   "evidence": [
+    {
+     "pmid": "37264945",
+     "doi": "10.1161/JAHA.123.029512",
+     "quote": "DHA is more likely to be associated with an increase in LDL‐C compared with EPA alone"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "D stays: a tiny rise in LDL is a worsening, so the new rule does not reach it."
+  },
+  {
+   "slug": "fish-oil",
+   "claim": "HDL Cholesterol",
+   "now": "D/trivial",
+   "examine": "Not visible on the fish oil page. The DHA page shows A, \"moderate improvement\".",
+   "verdict": "change",
+   "new": {
+    "id": "hdl-cholesterol",
+    "claim": "HDL Cholesterol",
+    "type": "benefit",
+    "applies_to": null,
+    "effect": "trivial",
+    "direction": "improves",
+    "studies": 87,
+    "studies_basis": "Wang 2023 dose-response meta-analysis: 87 of its 90 trials reported HDL. The paper counts studies here, not treatment groups.",
+    "participants": null,
+    "consistency": "moderate",
+    "quality": "some_concerns",
+    "grade": "C",
+    "grade_override": null,
+    "grade_reason": "A real rise, but only a point or two, too small to matter to a person. Reviews agree on the direction, and Cochrane counts it as little or no effect.",
+    "safety_label": null,
+    "effect_number": "+1.7 mg/dL at 2 g/day EPA+DHA (95% CI 0.8 to 2.6)",
+    "real_life": "About 3% on a typical HDL of 50 mg/dL. Too small to matter much.",
+    "groups": [
+     {
+      "group": "Healthy adults over 70, 1 g/day for 3 years",
+      "finding": "HDL rose about 3 mg/dL more than without it (0.08 mmol/L, 95% CI 0.05 to 0.10)."
+     }
+    ],
+    "dose": "1 to 2 g/day EPA+DHA",
+    "duration": "Median 13 weeks, and seen at 3 years",
+    "plain_english": "HDL, the \"good\" cholesterol, goes up by a point or two. It is a real change but a tiny one, and it does not mean fewer heart problems. Not a reason to buy it.",
+    "sources": [
+     {
+      "pmid": "37264945",
+      "doi": "10.1161/JAHA.123.029512",
+      "title": "Association Between Omega-3 Fatty Acid Intake and Dyslipidemia: A Continuous Dose-Response Meta-Analysis of Randomized Controlled Trials",
+      "first_author": "Wang",
+      "year": 2023,
+      "journal": "Journal of the American Heart Association",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "The similar J‐shaped curve for the HDL‐C change indicated a limited increase",
+      "funding_or_coi": "Macau Science and Technology Development Fund; authors report no disclosures"
+     },
+     {
+      "pmid": "38199870",
+      "doi": "10.1016/j.jnha.2024.100037",
+      "title": "Effects of vitamin D, omega-3 and a simple strength exercise programme in cardiovascular disease prevention: The DO-HEALTH randomized controlled trial",
+      "first_author": "Gaengler",
+      "year": 2024,
+      "journal": "The journal of nutrition, health & aging",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "omega-3 increased HDL-cholesterol (difference in change over 3 years: 0.08 mmol/L, 95% CI 0.05-0.10)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "36641259",
+      "doi": "10.1016/j.clinthera.2022.12.009",
+      "title": "Does Omega-3 Fatty Acid Supplementation Have Favorable Effects on the Lipid Profile in Postmenopausal Women? A Systematic Review and Dose-response Meta-analysis of Randomized Controlled Trials",
+      "first_author": "Wang",
+      "year": 2023,
+      "journal": "Clinical therapeutics",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "LDL-C (WMD, 4.1 mg/dL; 95% CI, 1.80 to 6.36; P < 0.001) and HDL-C (WMD, 2.1 mg/dL; 95% CI, 0.97 to 3.2; P < 0.001) values increased.",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "Cochrane, using trials of a year or longer, reports little or no effect on blood fats other than triglycerides.",
+    "counter_sources": [
+     {
+      "pmid": "32114706",
+      "doi": "10.1002/14651858.CD003177.pub5",
+      "title": "Omega-3 fatty acids for the primary and secondary prevention of cardiovascular disease",
+      "first_author": "Abdelhamid",
+      "year": 2020,
+      "journal": "The Cochrane database of systematic reviews",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "Increasing LCn3 and ALA had little or no effect on serious adverse events, adiposity, lipids and blood pressure",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "Across 87 trials HDL goes up about 1.7 mg/dL, and the range is clear of zero, so it is real but tiny and becomes a C under the new rule. We do not follow Examine's A for DHA because a rise this small has not been shown to protect anyone.",
+   "evidence": [
+    {
+     "pmid": "37264945",
+     "doi": "10.1161/JAHA.123.029512",
+     "quote": "The similar J‐shaped curve for the HDL‐C change indicated a limited increase"
+    },
+    {
+     "pmid": "36641259",
+     "doi": "10.1016/j.clinthera.2022.12.009",
+     "quote": "LDL-C (WMD, 4.1 mg/dL; 95% CI, 1.80 to 6.36; P < 0.001) and HDL-C (WMD, 2.1 mg/dL; 95% CI, 0.97 to 3.2; P < 0.001) values increased."
+    },
+    {
+     "pmid": "32114706",
+     "doi": "10.1002/14651858.CD003177.pub5",
+     "quote": "Increasing LCn3 and ALA had little or no effect on serious adverse events, adiposity, lipids and blood pressure"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Checked in the full text table: 87 trials, +1.69 mg/dL (0.78 to 2.61) at 2 g/day and +1.36 (0.47 to 2.25) at 1 g/day; the 3 g/day figure is not clear. The 3-year trial and the postmenopausal review agree on direction. Under 5 mg/dL is trivial in the rubric, so C as a tiny improvement. Added the deciding paper, which was missing from the evidence list."
+  },
+  {
+   "slug": "fish-oil",
+   "claim": "All-Cause Mortality",
+   "now": "D/none",
+   "examine": "Letter not visible in search.",
+   "verdict": "keep",
+   "why": "Pooled trials show no clear drop in deaths. D stays.",
+   "evidence": [
+    {
+     "pmid": "32114706",
+     "doi": "10.1002/14651858.CD003177.pub5",
+     "quote": "all-cause mortality (risk ratio (RR) 0.97, 95% confidence interval (CI) 0.93 to 1.01; 143,693 participants; 11,297 deaths in 45 RCTs; high-certainty evidence)"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "D is right: 0.97 (0.93 to 1.01). Row checked only."
+  },
+  {
+   "slug": "fish-oil",
+   "claim": "Atrial Fibrillation",
+   "now": "Caution/small",
+   "examine": "Letter not visible. Examine text says the risk rises with dose.",
+   "verdict": "keep",
+   "why": "Trials agree the risk of an irregular heartbeat goes up, more at high doses. Our Caution label matches what Examine says.",
+   "evidence": [
+    {
+     "pmid": "42517224",
+     "doi": "10.1161/CIRCEP.125.014785",
+     "quote": "high-dose EPA/DHA treatment is associated with an increased risk of AF in patients at high cardiovascular disease risk, whereas low-dose EPA/DHA does not appear to increase AF risk"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Caution label, no letter to move. Row checked only."
+  },
+  {
+   "slug": "fish-oil",
+   "claim": "Bleeding",
+   "now": "Caution/small",
+   "examine": "Letter not visible in search.",
+   "verdict": "keep",
+   "why": "High-dose purified EPA slightly raises bleeding, while ordinary doses show little. Caution stays.",
+   "evidence": [
+    {
+     "pmid": "38742535",
+     "doi": "10.1161/JAHA.123.032390",
+     "quote": "Patients receiving high-dose purified EPA may incur additional bleeding risk, although its clinical significance is very modest."
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Caution label, no letter to move. Row checked only."
+  },
+  {
+   "slug": "fish-oil",
+   "claim": "Muscle Damage",
+   "now": "not on our page",
+   "examine": "B, \"small decrease\" (Creatine Kinase).",
+   "verdict": "add",
+   "new": {
+    "id": "muscle-damage",
+    "claim": "Muscle Damage",
+    "type": "benefit",
+    "applies_to": "A blood marker, not how you feel",
+    "effect": "mixed",
+    "direction": "improves",
+    "studies": 31,
+    "studies_basis": "Yaghoobi 2026: 31 of its 43 studies measured creatine kinase. Five of the 43 were not randomized and a few used krill or mussel oil, so the count of fish oil trials alone is a little lower.",
+    "participants": null,
+    "consistency": "low",
+    "quality": "some_concerns",
+    "grade": "C",
+    "grade_override": null,
+    "grade_reason": "Two reviews find a drop on average, but 18 of 31 studies found no difference. In one review the drop was only clear at 48 hours.",
+    "safety_label": null,
+    "effect_number": "Creatine kinase after muscle-damaging exercise: g -0.40 (95% CI -0.70 to -0.10, 7 trials). Another review: 146 IU/L lower (78 to 215). 13 of 31 studies found a drop and 18 found no difference.",
+    "real_life": "It's a number on a blood test. It doesn't tell you whether you'll train better tomorrow.",
+    "groups": [
+     {
+      "group": "Trained people",
+      "finding": "One review found no clear drop, but that rests on a single trial that gave one dose after exercise."
+     }
+    ],
+    "dose": "Varies, often 2 to 3 g/day EPA+DHA",
+    "duration": "Usually several weeks",
+    "plain_english": "Hard workouts leak a muscle enzyme called creatine kinase into your blood. Fish oil lowers it on average, but more than half of the studies saw no difference. A better blood test also doesn't mean you'll feel or perform better.",
+    "sources": [
+     {
+      "pmid": "42124047",
+      "doi": "10.3390/nu18091447",
+      "title": "Effects of LC n-3 PUFA Supplementation on Muscle Pain, Function, and Damage Markers in Healthy Young to Middle-Aged Adults Following Acute or Chronic Exercise: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+      "first_author": "Yaghoobi",
+      "year": 2026,
+      "journal": "Nutrients",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "Of the 31 studies measuring CK, 13 (42%) reported significant reductions in post-exercise CK concentrations following LC n-3 PUFA supplementation.",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "34760272",
+      "doi": "10.1002/fsn3.2598",
+      "title": "Effect of omega-3 fatty acids supplementation on indirect blood markers of exercise-induced muscle damage: Systematic review and meta-analysis of randomized controlled trials",
+      "first_author": "Xin",
+      "year": 2021,
+      "journal": "Food science & nutrition",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "The current meta-analysis indicated an efficacy of omega 3 in reducing CK, LDH, and Mb serum concentration among healthy individuals",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "The 2021 review warns that its own results are not reliable overall. The 2026 review pooled only 7 trials, all of which showed that omega-3 levels in the body rose.",
+    "counter_sources": [
+     {
+      "pmid": "34760272",
+      "doi": "10.1002/fsn3.2598",
+      "title": "Effect of omega-3 fatty acids supplementation on indirect blood markers of exercise-induced muscle damage: Systematic review and meta-analysis of randomized controlled trials",
+      "first_author": "Xin",
+      "year": 2021,
+      "journal": "Food science & nutrition",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "the outcomes in this meta‐analysis are not reliable overall.",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "Examine lists this blood marker and we did not have it, so we were missing an outcome. The average drop is real, but 18 of 31 studies found nothing, so it is a mixed C and not Examine's B.",
+   "evidence": [
+    {
+     "pmid": "42124047",
+     "doi": "10.3390/nu18091447",
+     "quote": "Of the 31 studies measuring CK, 13 (42%) reported significant reductions in post-exercise CK concentrations following LC n-3 PUFA supplementation."
+    },
+    {
+     "pmid": "34760272",
+     "doi": "10.1002/fsn3.2598",
+     "quote": "the outcomes in this meta‐analysis are not reliable overall."
+    }
+   ],
+   "second": "fixed",
+   "second_note": "C holds. Confirmed in full text: 13 of 31 studies found a drop and 18 did not; pool of 7 trials g -0.40 (-0.70 to -0.10); older review -146 IU/L, clear only at 48 hours. Average clear but most studies null is mixed or low consistency, C either way, and BCAAs' same marker is also C. Removed the claim that trained people get the least: it rested on one single-dose trial."
+  },
+  {
+   "slug": "fish-oil",
+   "claim": "Recovery",
+   "now": "not on our page",
+   "examine": "Not visible in search.",
+   "verdict": "add",
+   "new": {
+    "id": "recovery",
+    "claim": "Recovery",
+    "type": "benefit",
+    "applies_to": null,
+    "effect": "mixed",
+    "direction": "improves",
+    "studies": 25,
+    "studies_basis": "Yaghoobi 2026: 25 of its 43 studies measured strength, jumps, range of motion or similar after hard exercise. A few of the 43 were not randomized, so the count of randomized trials is a little lower.",
+    "participants": null,
+    "consistency": "low",
+    "quality": "some_concerns",
+    "grade": "C",
+    "grade_override": null,
+    "grade_reason": "Two reviews find a gain on average, but only 5 of the 13 studies that tested plain strength saw one. Just two labs ran six of the nine trials in the strength average, and a 2026 trial in older adults found no help.",
+    "safety_label": null,
+    "effect_number": "Strength after hard exercise: g 0.45 (95% CI 0.07 to 0.83, 9 trials). Athletes, recovery measures combined: SMD 0.40 (0.18 to 0.62). 15 of 25 studies found a benefit on at least one test.",
+    "real_life": "In a 5-week study of 20 rugby players, jump height went up 4.6% with fish oil in a protein drink and down 3.4% without it.",
+    "groups": [
+     {
+      "group": "Plain strength tests",
+      "finding": "5 of 13 studies found a benefit, 7 found no difference and 1 found it worse."
+     },
+     {
+      "group": "Dose",
+      "finding": "In one small trial of 2, 4 and 6 g of fish oil a day, only the 6 g group got its jump height back within an hour, but no dose clearly beat placebo at any one time."
+     },
+     {
+      "group": "Adults 65 to 85",
+      "finding": "In a 2026 trial of 43 people, strength came back no faster, and was about 10% lower than with placebo at 24 and 72 hours."
+     }
+    ],
+    "dose": "Varies, often 2 g/day or more EPA+DHA",
+    "duration": "Usually several weeks before the hard workout",
+    "plain_english": "Fish oil might help you bounce back after a tough workout, but you have to take it for weeks first. About 15 of 25 studies saw some benefit, often on just one test. For plain strength, most saw none. Promising, not proven.",
+    "sources": [
+     {
+      "pmid": "42124047",
+      "doi": "10.3390/nu18091447",
+      "title": "Effects of LC n-3 PUFA Supplementation on Muscle Pain, Function, and Damage Markers in Healthy Young to Middle-Aged Adults Following Acute or Chronic Exercise: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+      "first_author": "Yaghoobi",
+      "year": 2026,
+      "journal": "Nutrients",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "Of the 25 studies assessing functional recovery, 15 reported beneficial effects of LC n-3 PUFA supplementation",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "41901084",
+      "doi": "10.3390/nu18060909",
+      "title": "Comparative Effects of Dietary Protein, Creatine, and Omega-3 Supplementation on Muscle Strength, Endurance, and Recovery in Trained Athletes: A Systematic Review and Network Meta-Analysis",
+      "first_author": "Wang",
+      "year": 2026,
+      "journal": "Nutrients",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "omega-3 supplementation yielded the greatest benefits for recovery outcomes (SMD = 0.40, 95% CI: 0.18 to 0.62, SUCRA = 88.7%)",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "The main review calls the results unclear and the studies weak. A 2026 trial in 43 older adults found no better recovery, and strength was lower than with placebo at 24 and 72 hours.",
+    "counter_sources": [
+     {
+      "pmid": "42124047",
+      "doi": "10.3390/nu18091447",
+      "title": "Effects of LC n-3 PUFA Supplementation on Muscle Pain, Function, and Damage Markers in Healthy Young to Middle-Aged Adults Following Acute or Chronic Exercise: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+      "first_author": "Yaghoobi",
+      "year": 2026,
+      "journal": "Nutrients",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "The effect of LC n-3 PUFA supplementation on recovery outcomes was equivocal, with significant methodological limitations noted across the literature.",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "42998283",
+      "doi": "10.1093/ageing/afag323",
+      "title": "Eight-week omega-3 polyunsaturated fatty acid supplementation alters but does not attenuate exercise-induced muscle damage in older adults: a randomised controlled trial",
+      "first_author": "Li",
+      "year": 2026,
+      "journal": "Age and ageing",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "n-3 PUFA supplementation did not improve functional recovery, but different molecular response patterns were observed.",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "Buyers look for this and it was missing. Averages lean positive, but most studies of plain strength found nothing and a new trial found no help, so it is a mixed C.",
+   "evidence": [
+    {
+     "pmid": "42124047",
+     "doi": "10.3390/nu18091447",
+     "quote": "Of the 25 studies assessing functional recovery, 15 reported beneficial effects of LC n-3 PUFA supplementation"
+    },
+    {
+     "pmid": "42124047",
+     "doi": "10.3390/nu18091447",
+     "quote": "The effect of LC n-3 PUFA supplementation on recovery outcomes was equivocal, with significant methodological limitations noted across the literature."
+    }
+   ],
+   "second": "fixed",
+   "second_note": "C holds. Confirmed in full text: 15 of 25 helped on at least one test; plain strength 5 better, 7 no difference, 1 worse; pool g 0.45 (0.07 to 0.83); two labs ran six of the nine trials. Fixed two things: the dose trial's own summary says no group differences at any time point, so 'only 6 g helped' was too strong, and the 2026 trial did not just find no help, strength was lower at 24 and 72 hours."
+  },
+  {
+   "slug": "fish-oil",
+   "claim": "Period Pain",
+   "now": "not on our page",
+   "examine": "Listed on the fish oil page (primary dysmenorrhea), but the letter is not visible in search.",
+   "verdict": "add",
+   "new": {
+    "id": "period-pain",
+    "claim": "Period Pain",
+    "type": "benefit",
+    "applies_to": "Women with period pain",
+    "effect": "moderate",
+    "direction": "improves",
+    "studies": 12,
+    "studies_basis": "Snipe 2024: 12 studies in 881 women, 8 of them pooled for pain. Most compared fish oil with placebo, but at least two compared it with something else (ibuprofen in one, calcium in another).",
+    "participants": 881,
+    "consistency": "moderate",
+    "quality": "some_concerns",
+    "grade": "B",
+    "grade_override": null,
+    "grade_reason": "Three reviews find clearly less pain, and most of the studies agree. But the studies are small with weak methods, and Cochrane says no supplement for period pain has high-quality evidence behind it.",
+    "safety_label": null,
+    "effect_number": "Pain, standardized: d -1.02 (95% CI -1.53 to -0.51, 8 trials). Two other reviews: -1.08 (-1.87 to -0.28) and -0.82 (-1.21 to -0.43). In the one trial Cochrane used: 1.1 points lower on a 10-point scale (0.45 to 1.77, 120 women).",
+    "real_life": "About 1 point off a 10-point pain score in the best-checked trial, and often fewer painkillers.",
+    "groups": [
+     {
+      "group": "Painkillers",
+      "finding": "Most studies that tracked painkillers (86%) found women needed fewer of them."
+     },
+     {
+      "group": "Dose",
+      "finding": "In one review, lower doses worked better than higher ones."
+     }
+    ],
+    "dose": "300 to 1,800 mg/day EPA+DHA",
+    "duration": "Every day for 2 to 3 months",
+    "plain_english": "Fish oil taken every day looks like it eases period cramps. The pooled drop is big on paper, but the studies are small, so expect something more modest. Give it 2 or 3 months. If your periods are very painful or getting worse, see a doctor.",
+    "sources": [
+     {
+      "pmid": "37545015",
+      "doi": "10.1111/1747-0080.12835",
+      "title": "Omega-3 long chain polyunsaturated fatty acids as a potential treatment for reducing dysmenorrhoea pain: Systematic literature review and meta-analysis",
+      "first_author": "Snipe",
+      "year": 2024,
+      "journal": "Nutrition & dietetics : the journal of the Dietitians Association of Australia",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "Meta-analysis (n = 8 studies) showed a large effect of omega-3 long chain polyunsaturated fatty acids (d = -1.020, 95% confidence interval -1.53 to -0.51) at reducing dysmenorrhoea pain.",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "35059756",
+      "doi": "10.1007/s00228-021-03263-1",
+      "title": "The impact of omega-3 polyunsaturated fatty acids on primary dysmenorrhea: a systematic review and meta-analysis of randomized controlled trials",
+      "first_author": "Mohammadi",
+      "year": 2022,
+      "journal": "European journal of clinical pharmacology",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "could have a mild effect",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "One review calls the effect mild. Cochrane found only one usable fish oil trial and said the evidence was very limited.",
+    "counter_sources": [
+     {
+      "pmid": "27000311",
+      "doi": "10.1002/14651858.CD002124.pub2",
+      "title": "Dietary supplements for dysmenorrhoea",
+      "first_author": "Pattanittum",
+      "year": 2016,
+      "journal": "The Cochrane database of systematic reviews",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "There is no high quality evidence to support the effectiveness of any dietary supplement for dysmenorrhoea, and evidence of safety is lacking.",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "This is one of the better-tested uses of fish oil and it was missing from our page. Twelve small studies mostly point the same way, so it earns a B, the same as zinc for period pain.",
+   "evidence": [
+    {
+     "pmid": "37545015",
+     "doi": "10.1111/1747-0080.12835",
+     "quote": "Meta-analysis (n = 8 studies) showed a large effect of omega-3 long chain polyunsaturated fatty acids (d = -1.020, 95% confidence interval -1.53 to -0.51) at reducing dysmenorrhoea pain."
+    },
+    {
+     "pmid": "27000311",
+     "doi": "10.1002/14651858.CD002124.pub2",
+     "quote": "There is no high quality evidence to support the effectiveness of any dietary supplement for dysmenorrhoea, and evidence of safety is lacking."
+    }
+   ],
+   "second": "fixed",
+   "second_note": "B holds, but it is the closest call in the file. Three separate pools are clear of no effect (-1.02, -1.08, -0.82), the trial abstracts I opened mostly beat placebo, and zinc gets a B on fewer trials. It is not an A: small trials, weak methods. If the evidence were ever marked very low certainty it would drop to C. Fixed: '1 to 2 points' had support only for about 1 point; not every trial used a placebo; Examine does list this outcome, with no letter visible."
+  },
+  {
+   "slug": "fish-oil",
+   "claim": "Birth Weight",
+   "now": "not on our page",
+   "examine": "B, \"small increase\" (Infant Birth Weight).",
+   "verdict": "add",
+   "new": {
+    "id": "birth-weight",
+    "claim": "Birth Weight",
+    "type": "benefit",
+    "applies_to": "Pregnant people",
+    "effect": "small",
+    "direction": "improves",
+    "studies": 15,
+    "studies_basis": "Cochrane 2018: 15 trials counted babies born under 2,500 g (5.5 pounds). The review includes foods as well as supplements, so the supplement-only count may be slightly lower.",
+    "participants": 8449,
+    "consistency": "moderate",
+    "quality": "good",
+    "grade": "B",
+    "grade_override": null,
+    "grade_reason": "Cochrane rates this high quality, with about 10% fewer small babies. A newer review using similar trials found a similar drop, but right on the edge of chance.",
+    "safety_label": null,
+    "effect_number": "Born under 2,500 g: RR 0.90 (95% CI 0.82 to 0.99), 15 trials. Average birth weight: 49 g higher (28 to 70).",
+    "real_life": "About 140 in 1,000 babies were born small with omega-3, against 156 in 1,000 without. On average, babies weighed about 50 g (under 2 ounces) more.",
+    "groups": [
+     {
+      "group": "Small for how far along the pregnancy was",
+      "finding": "No difference: RR 1.01 (95% CI 0.90 to 1.13). The extra weight may come mostly from being born a little later."
+     },
+     {
+      "group": "Large babies",
+      "finding": "Possibly a few more, but not clear: RR 1.15 (95% CI 0.97 to 1.36)."
+     }
+    ],
+    "dose": "Often 400 to 1,000 mg/day, mostly DHA",
+    "duration": "From mid-pregnancy until birth or 34 weeks",
+    "plain_english": "Omega-3 in pregnancy means slightly fewer babies born too small. The gain is modest, and probably comes from babies staying in a little longer. Ask your doctor or midwife before starting.",
+    "sources": [
+     {
+      "pmid": "30480773",
+      "doi": "10.1002/14651858.CD003402.pub3",
+      "title": "Omega-3 fatty acid addition during pregnancy",
+      "first_author": "Middleton",
+      "year": 2018,
+      "journal": "The Cochrane database of systematic reviews",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "There was a reduced risk of low birthweight (LBW) babies (15.6% versus 14%; RR 0.90, 95% CI 0.82 to 0.99; 15 trials, 8449 participants; high-quality evidence)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "35348829",
+      "doi": "10.1007/s00404-022-06533-0",
+      "title": "Impact of n-3 polyunsaturated fatty acid intake in pregnancy on maternal health and birth outcomes: systematic review and meta-analysis from randomized controlled trails",
+      "first_author": "Abdelrahman",
+      "year": 2023,
+      "journal": "Archives of gynecology and obstetrics",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "38 comparisons (16,505 infants) had a significant increase in birth weight (MD = 49.19, 95% CI 28.47-69.91, p < 0.00001; I^2^ = 100%).",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "The newer review puts the drop in small babies right on the edge of chance (RR 0.88, 95% CI 0.78 to 1.00).",
+    "counter_sources": [
+     {
+      "pmid": "35348829",
+      "doi": "10.1007/s00404-022-06533-0",
+      "title": "Impact of n-3 polyunsaturated fatty acid intake in pregnancy on maternal health and birth outcomes: systematic review and meta-analysis from randomized controlled trails",
+      "first_author": "Abdelrahman",
+      "year": 2023,
+      "journal": "Archives of gynecology and obstetrics",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "14 comparisons (8,449 infants) had a borderline significance in increase in low birth weight (RR = 0.88, 95% CI 0.78-1.00, p = 0.05; I^2^ = 28%)",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "We were missing this outcome and Examine has it. Cochrane finds about 16 fewer small babies per 1,000 with high-quality evidence, so we land on the same B.",
+   "evidence": [
+    {
+     "pmid": "30480773",
+     "doi": "10.1002/14651858.CD003402.pub3",
+     "quote": "There was a reduced risk of low birthweight (LBW) babies (15.6% versus 14%; RR 0.90, 95% CI 0.82 to 0.99; 15 trials, 8449 participants; high-quality evidence)"
+    },
+    {
+     "pmid": "35348829",
+     "doi": "10.1007/s00404-022-06533-0",
+     "quote": "38 comparisons (16,505 infants) had a significant increase in birth weight (MD = 49.19, 95% CI 28.47-69.91, p < 0.00001; I^2^ = 100%)."
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Opened Cochrane: low birth weight RR 0.90 (0.82 to 0.99), 15.6% to 14%, 15 trials, 8,449 babies, high-quality evidence. Small-for-dates did not change, which keeps it at small. More than 10 trials but a small effect, so B, the same as iron for birth weight and the same as Examine."
+  },
+  {
+   "slug": "fish-oil",
+   "claim": "Blood Glucose",
+   "now": "not on our page",
+   "examine": "D (omega-3 page).",
+   "verdict": "add",
+   "new": {
+    "id": "blood-glucose",
+    "claim": "Blood Glucose",
+    "type": "benefit",
+    "applies_to": null,
+    "effect": "none",
+    "direction": "neutral",
+    "studies": 16,
+    "studies_basis": "Brown 2019: 16 trials of at least 24 weeks measured HbA1c, a 3-month average of blood sugar. 33 trials measured fasting sugar.",
+    "participants": 32798,
+    "consistency": "moderate",
+    "quality": "some_concerns",
+    "grade": "D",
+    "grade_override": null,
+    "grade_reason": "Large pooled trials show no change in the 3-month average and no fewer new cases of diabetes. One smaller review found lower fasting sugar, but not a better 3-month average.",
+    "safety_label": null,
+    "effect_number": "HbA1c: 0.02 points lower (95% CI -0.07 to 0.04), 16 trials. Fasting sugar: about 0.7 mg/dL higher (0.4 to 1.3), 33 trials. New diabetes: RR 1.00 (0.85 to 1.17), 58,643 people.",
+    "real_life": "Your blood sugar reading would look the same with or without it.",
+    "groups": [
+     {
+      "group": "Very high doses",
+      "finding": "Above 4.4 g a day, results hinted at slightly worse blood sugar, from only a few trials."
+     }
+    ],
+    "dose": "Varies",
+    "duration": "6 months or longer",
+    "plain_english": "Fish oil doesn't lower blood sugar, and it doesn't prevent type 2 diabetes. That comes from big trials lasting at least 6 months. It doesn't seem to harm blood sugar at normal doses either.",
+    "sources": [
+     {
+      "pmid": "31434641",
+      "doi": "10.1136/bmj.l4697",
+      "title": "Omega-3, omega-6, and total dietary polyunsaturated fat for prevention and treatment of type 2 diabetes mellitus: systematic review and meta-analysis of randomised controlled trials",
+      "first_author": "Brown",
+      "year": 2019,
+      "journal": "BMJ (Clinical research ed.)",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "Evidence suggests that increasing omega-3, omega-6, or total PUFA has little or no effect on prevention and treatment of type 2 diabetes mellitus.",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "A 2022 review found lower fasting sugar, but its trials varied a lot and HbA1c did not change.",
+    "counter_sources": [
+     {
+      "pmid": "33480268",
+      "doi": "10.1080/10408398.2021.1875977",
+      "title": "Omega-3 supplementation and diabetes: A systematic review and meta-analysis",
+      "first_author": "Delpino",
+      "year": 2022,
+      "journal": "Critical reviews in food science and nutrition",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "there was a significant effect on the reduction of fasting blood glucose [SMD: -0.48; CI95%: -0.76, -0.19; p = 0.01; I2 = 88%]",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "Large trials show no change in blood sugar and no fewer cases of diabetes. Same D as Examine gives omega-3.",
+   "evidence": [
+    {
+     "pmid": "31434641",
+     "doi": "10.1136/bmj.l4697",
+     "quote": "Evidence suggests that increasing omega-3, omega-6, or total PUFA has little or no effect on prevention and treatment of type 2 diabetes mellitus."
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Checked in the full text: long-term blood sugar -0.02% (-0.07 to 0.04), 16 trials, 32,798 people; diabetes RR 1.00 (0.85 to 1.17), 58,643 people. The tiny fasting rise (under 1%) is not a benefit. None/D."
+  },
+  {
+   "slug": "fish-oil",
+   "claim": "Stroke",
+   "now": "not on our page",
+   "examine": "Not visible in search.",
+   "verdict": "add",
+   "new": {
+    "id": "stroke",
+    "claim": "Stroke",
+    "type": "benefit",
+    "applies_to": null,
+    "effect": "none",
+    "direction": "neutral",
+    "studies": 31,
+    "studies_basis": "Cochrane 2020: 31 trials with 2,850 strokes.",
+    "participants": 138888,
+    "consistency": "moderate",
+    "quality": "some_concerns",
+    "grade": "D",
+    "grade_override": null,
+    "grade_reason": "With 138,888 people in 31 trials, stroke rates were the same with and without omega-3. One prescription product looked better, but only against a mineral oil placebo.",
+    "safety_label": null,
+    "effect_number": "RR 1.02 (95% CI 0.94 to 1.12), 31 trials",
+    "real_life": "About 20 in 1,000 people had a stroke in these trials, with or without omega-3.",
+    "groups": [
+     {
+      "group": "Prescription EPA (high dose)",
+      "finding": "Fewer strokes than a mineral oil placebo (HR 0.74, 95% CI 0.58 to 0.94), but not when compared with other placebo oils."
+     }
+    ],
+    "dose": "Varies",
+    "duration": "1 year or longer",
+    "plain_english": "Fish oil doesn't prevent strokes. This has been tested in almost 140,000 people, and the numbers were the same with or without it. One prescription version looked better, but the comparison was questionable.",
+    "sources": [
+     {
+      "pmid": "32114706",
+      "doi": "10.1002/14651858.CD003177.pub5",
+      "title": "Omega-3 fatty acids for the primary and secondary prevention of cardiovascular disease",
+      "first_author": "Abdelhamid",
+      "year": 2020,
+      "journal": "The Cochrane database of systematic reviews",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "stroke (RR 1.02, 95% CI 0.94 to 1.12; 138,888 participants; 2850 strokes in 31 RCTs; moderate-certainty evidence)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "35290840",
+      "doi": "10.1016/j.clnu.2022.02.022",
+      "title": "Dose-related meta-analysis for Omega-3 fatty acids supplementation on major adverse cardiovascular events",
+      "first_author": "Markozannes",
+      "year": 2022,
+      "journal": "Clinical nutrition (Edinburgh, Scotland)",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "not statistically significantly associated with reduced all-cause mortality, cardiac death, MI, or stroke",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "A 2022 review found fewer strokes on prescription EPA, but only against mineral oil, which may itself have raised risk.",
+    "counter_sources": [
+     {
+      "pmid": "35914996",
+      "doi": "10.1016/j.jjcc.2022.07.008",
+      "title": "Eicosapentaenoic Acid for Cardiovascular Events Reduction- Systematic Review and Network Meta-Analysis of Randomized Controlled Trials",
+      "first_author": "Yokoyama",
+      "year": 2022,
+      "journal": "Journal of cardiology",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "EPA reduces the risk of cardiovascular events only in comparison to mineral oil and not when compared with other placebo oils or controls",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "Fish oil is sold for the heart, so people will look for stroke, and it was missing. Thirty-one trials in almost 140,000 people show no effect, so it is a D.",
+   "evidence": [
+    {
+     "pmid": "32114706",
+     "doi": "10.1002/14651858.CD003177.pub5",
+     "quote": "stroke (RR 1.02, 95% CI 0.94 to 1.12; 138,888 participants; 2850 strokes in 31 RCTs; moderate-certainty evidence)"
+    },
+    {
+     "pmid": "35914996",
+     "doi": "10.1016/j.jjcc.2022.07.008",
+     "quote": "EPA reduces the risk of cardiovascular events only in comparison to mineral oil and not when compared with other placebo oils or controls"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Opened Cochrane: RR 1.02 (0.94 to 1.12), 31 trials, 138,888 people, 2,850 strokes, moderate certainty. The only fall is with one high-dose prescription EPA drug tested against mineral oil. None/D."
+  },
+  {
+   "slug": "fish-oil",
+   "claim": "Blood Flow",
+   "now": "not on our page",
+   "examine": "Letter not visible. An Examine study summary reports a gain in artery widening.",
+   "verdict": "add",
+   "new": {
+    "id": "blood-flow",
+    "claim": "Blood Flow",
+    "type": "benefit",
+    "applies_to": null,
+    "effect": "small",
+    "direction": "improves",
+    "studies": 32,
+    "studies_basis": "Arabi 2024: 32 trials of how far an arm artery widens (flow-mediated dilation).",
+    "participants": 2385,
+    "consistency": "low",
+    "quality": "some_concerns",
+    "grade": "C",
+    "grade_override": null,
+    "grade_reason": "A review of 32 trials finds arteries open slightly wider. Results vary a lot, an older review saw no clear effect in the blinded, placebo-controlled trials, and a 2026 review of EPA found none.",
+    "safety_label": null,
+    "effect_number": "Arteries opened 0.8 percentage points wider (95% CI 0.3 to 1.3), 32 trials. EPA in people at higher heart risk: 0.47 (-0.24 to 1.18), not clear.",
+    "real_life": "You wouldn't feel this. It is a lab test of the arm artery, and about half the gain seen with beetroot.",
+    "groups": [],
+    "dose": "Varies",
+    "duration": "4 to 48 weeks",
+    "plain_english": "Fish oil may help your arteries open up a tiny bit more. That is a lab measurement, not something you would feel, and it isn't proof of better workouts or a healthier heart. The stricter trials don't clearly show it.",
+    "sources": [
+     {
+      "pmid": "37859571",
+      "doi": "10.1111/eci.14109",
+      "title": "Omega-3 fatty acids and endothelial function: A GRADE-assessed systematic review and meta-analysis",
+      "first_author": "Arabi",
+      "year": 2024,
+      "journal": "European journal of clinical investigation",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "The pooled meta-analysis demonstrated a significant effect of omega-3 on FMD (WMD = 0.8%, 95% CI = 0.3-1.3, p = .001) and heterogeneity was significant (I^2^ = 82.5%, p < .001).",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "Counting only blinded trials with a placebo, a 2012 review found no clear effect. A 2026 review of EPA found none either, with very low certainty.",
+    "counter_sources": [
+     {
+      "pmid": "43044997",
+      "doi": "10.1016/j.vph.2026.107724",
+      "title": "Effect of eicosapentaenoic acid supplementation on endothelial dysfunction in subjects with moderate-to-high cardiovascular risk: A systematic review and meta-analysis",
+      "first_author": "Tirandi",
+      "year": 2026,
+      "journal": "Vascular pharmacology",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "EPA-containing interventions did not significantly improve endothelial function",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "23029372",
+      "doi": "10.1371/journal.pone.0046028",
+      "title": "Effect of fish oil supplementation on fasting vascular endothelial function in humans: a meta-analysis of randomized controlled trials",
+      "first_author": "Xin",
+      "year": 2012,
+      "journal": "PloS one",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "Sensitivity analysis including only double-blind, placebo-controlled studies indicated fish oil supplementation has no significant effect on endothelial function",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "The average gain is small and the stricter trials do not clearly show it. That makes it a C, and Examine's letter was not visible to compare.",
+   "evidence": [
+    {
+     "pmid": "37859571",
+     "doi": "10.1111/eci.14109",
+     "quote": "The pooled meta-analysis demonstrated a significant effect of omega-3 on FMD (WMD = 0.8%, 95% CI = 0.3-1.3, p = .001) and heterogeneity was significant (I^2^ = 82.5%, p < .001)."
+    },
+    {
+     "pmid": "23029372",
+     "doi": "10.1371/journal.pone.0046028",
+     "quote": "Sensitivity analysis including only double-blind, placebo-controlled studies indicated fish oil supplementation has no significant effect on endothelial function"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Pool of 32 trials: +0.8 points of artery widening (0.3 to 1.3), results vary a lot (I2 82.5%). The older review's blinded-only trials cross zero (0.54, -0.25 to 1.33). Small with low consistency is C."
+  },
+  {
+   "slug": "fish-oil",
+   "claim": "Liver Enzymes",
+   "now": "not on our page",
+   "examine": "Letter not visible. Examine text says effects on liver enzymes are inconsistent.",
+   "verdict": "add",
+   "new": {
+    "id": "liver-enzymes",
+    "claim": "Liver Enzymes",
+    "type": "benefit",
+    "applies_to": "People with fatty liver",
+    "effect": "mixed",
+    "direction": "improves",
+    "studies": 7,
+    "studies_min": true,
+    "studies_basis": "Zhou 2025: 7 trials measured AST and 6 measured ALT. A second 2025 review has 20 trials in all, but its abstract does not say how many measured liver enzymes, so 7 is a minimum.",
+    "participants": 439,
+    "consistency": "low",
+    "quality": "some_concerns",
+    "grade": "C",
+    "grade_override": null,
+    "grade_reason": "Reviews disagree. One found a small drop in AST but not ALT. A larger 2025 review found no change in either, only in a third test, GGT. An older review of reviews found all three improved.",
+    "safety_label": null,
+    "effect_number": "AST: SMD -0.29 (95% CI -0.48 to -0.10). ALT: -0.15 (-0.45 to 0.15), not clear. Review of reviews: ALT 6.7 IU/L lower (4.8 to 8.6).",
+    "real_life": "A slightly better blood test at most. It does not mean the liver itself has healed.",
+    "groups": [],
+    "dose": "Varies",
+    "duration": "Varies",
+    "plain_english": "These blood tests show how irritated the liver is. In people with fatty liver, some reviews find fish oil lowers them a little and others find nothing. The largest 2025 review saw no change in the two main tests and a small drop in a third.",
+    "sources": [
+     {
+      "pmid": "39927279",
+      "doi": "10.3389/fnut.2025.1524830",
+      "title": "Efficacy of fish oil supplementation on metabolic dysfunction-associated steatotic liver disease: a meta-analysis",
+      "first_author": "Zhou",
+      "year": 2025,
+      "journal": "Frontiers in nutrition",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "aspartate transaminase [AST, SMD: -0.29 (95% CI: -0.48 to -0.10)]",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "36692292",
+      "doi": "10.1111/1440-1681.13750",
+      "title": "Omega-3 polyunsaturated fatty acids in the treatment of non-alcoholic fatty liver disease: An umbrella systematic review and meta-analysis",
+      "first_author": "Musazadeh",
+      "year": 2023,
+      "journal": "Clinical and experimental pharmacology & physiology",
+      "type": "umbrella review",
+      "read": "abstract",
+      "finding_quote": "Intervention with omega-3 PUFAs improves ALT, AST, GGT, and liver fat in patients with NAFLD.",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "A 2025 review of 20 trials found no change in ALT, AST or liver scarring tests. It did find a small drop in GGT (5.4 IU/L, 95% CI 1.6 to 9.2), but with signs that positive trials are over-represented.",
+    "counter_sources": [
+     {
+      "pmid": "40441053",
+      "doi": "10.1016/j.clnu.2025.05.013",
+      "title": "Omega-3 polyunsaturated fatty acids and nonalcoholic fatty liver disease in adults: A meta-analysis of randomized controlled trials",
+      "first_author": "Kim",
+      "year": 2025,
+      "journal": "Clinical nutrition (Edinburgh, Scotland)",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "No significant effects were observed on AST, ALT, or hepatic fat measured by magnetic resonance spectroscopy (MRS) or MRI-proton density fat fraction (MRI-PDFF), hepatic stiffness, or histology.",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "Reviews flatly disagree here, so it is a mixed C. Examine says the same in words, calling the effects inconsistent.",
+   "evidence": [
+    {
+     "pmid": "40441053",
+     "doi": "10.1016/j.clnu.2025.05.013",
+     "quote": "No significant effects were observed on AST, ALT, or hepatic fat measured by magnetic resonance spectroscopy (MRS) or MRI-proton density fat fraction (MRI-PDFF), hepatic stiffness, or histology."
+    },
+    {
+     "pmid": "36692292",
+     "doi": "10.1111/1440-1681.13750",
+     "quote": "Intervention with omega-3 PUFAs improves ALT, AST, GGT, and liver fat in patients with NAFLD."
+    }
+   ],
+   "second": "fixed",
+   "second_note": "C as mixed holds. AST -0.29 (-0.48 to -0.10) but ALT unclear in one review, neither moved in the larger 2025 review, both moved in the review of reviews. The row said the 2025 review 'saw no change', but it did report a drop in a third enzyme (GGT -5.38, -9.16 to -1.61, publication bias noted), so I corrected that."
+  }
+ ]
+}

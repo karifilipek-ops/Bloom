@@ -34,7 +34,7 @@ const SHARDS = {
     "tests/signin.browser.js", "tests/weight.browser.js", "tests/weight-ruler.browser.js"],
   tools: ["tests/body.browser.js", "tests/muscle-map.browser.js", "tests/staging-site.browser.js",
     "tests/site-trips.browser.js", "tests/accounts-switch.browser.js",
-    "tests/page-trips.browser.js", "tests/home-header.browser.js", "tests/account-button.browser.js", "tests/steppers.browser.js", "tests/answers.browser.js",
+    "tests/page-trips.browser.js", "tests/home-header.browser.js", "tests/account-button.browser.js", "tests/steppers.browser.js", "tests/dial.browser.js", "tests/orm-result.browser.js", "tests/answers.browser.js",
     "tests/photos-focus.browser.js",
     "tests/photos-delete.browser.js",
     "tests/photos-account-delete.browser.js",
@@ -50,7 +50,7 @@ const SHARDS = {
     "tests/photos-reports.browser.js"],
   habits: ["tests/habits/browser.test.js", "tests/habits/paging.browser.js", "tests/habits/member.browser.js", "tests/habits/a11y.browser.js"],
   launch: ["tests/where-do-you-rank.browser.js",   // here, not tools: it runs alone (SERIAL), and launch has the room under its timeout
-    "tests/fonts.browser.js", "tests/analytics-scope.browser.js", "tests/production-mode.browser.js", "tests/monitor.browser.js", "tests/page-weight.browser.js", "tests/consent.browser.js", "tests/legal-links.browser.js",
+    "tests/fonts.browser.js", "tests/analytics-scope.browser.js", "tests/production-mode.browser.js", "tests/monitor.browser.js", "tests/page-weight.browser.js", "tests/consent.browser.js", "tests/legal-links.browser.js", "tests/supplement-index.browser.js",
     "tests/photos-csp.browser.js",
     "tests/photos-access.browser.js",
     "tests/photos-consent.browser.js",
@@ -84,7 +84,7 @@ const SECS = {
   body: 347, "site-trips": 266, "photos-delete": 74, "staging-site": 73, "photos-account-delete": 50, "photos-camera": 47, "muscle-map": 46,
   "photos-scale": 39, "photos-viewer": 39, "photos-sync": 37, "photos-measure": 34, "photos-export": 31, "accounts-switch": 28, "photos-loaders": 19,
   "photos-usage": 18, "photos-reports": 17, "photos-focus": 6,
-  "habits-member": 388, "habits-a11y": 95, "habits-browser": 66, "habits-paging": 4,
+  "habits-member": 388, "habits-a11y": 95, "habits-browser": 66, "habits-paging": 4, "supplement-index": 330,
   "photos-a11y": 348, "legal-links": 178, "production-mode": 150, consent: 129, "page-weight": 118, "analytics-scope": 100, "photos-consent": 89,
   "photos-access": 83, monitor: 81, fonts: 60, "photos-csp": 52, "no-network": 2, privacy: 1,
 };

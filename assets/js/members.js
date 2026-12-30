@@ -2,7 +2,7 @@
 //   BMMembers.shell(A, { tab, back })  compact header (wordmark + settings, back on inner screens) and the tab bar
 //   BMMembers.sheet(html, opts)        a bottom sheet (opens in 620 ms, closes in 610 ms)
 //   BMMembers.logWeight(opts)          the one weigh-in sheet used by Profile and Weight (BMWeightStore)
-//   BMMembers.weightRuler(input, opts) the slider in it, for any weight that is logged (needs haptics.js and rank-lift.js)
+//   BMMembers.weightRuler(input, opts) the slider in it, for any weight that is logged (needs haptics.js and weigh-ruler.js)
 //   BMMembers.habitsAllowed(A)         true when the database's Habits mode lets this account in (habit_me.access)
 // Nothing here runs for signed-out visitors or with the accounts switch off: pages call shell() once signed in.
 (function () {
@@ -653,14 +653,14 @@
 
   // ---------- the weight ruler: how a weigh-in's weight is set, here and in weight-tracker.js's log form ----------
   // input: a text field alone in a <div class="mb-ruler">. It stays the form's own record of the weight ("205.6", or empty);
-  // rank-lift.js draws the ruler round it (Tony's "Where Do You Rank?" one, in steps of 0.1), and typing in it still works.
+  // weigh-ruler.js draws the ruler round it (Tony's "Where Do You Rank?" one, in steps of 0.1), and typing in it still works.
   // o: { unit, value (null: none yet, the ruler stands on a dim suggestion that doesn't count), last (a weigh-in: what to
   // suggest), onEdit() }. Returns { set(value, unit), read() (the field was written to from outside), focus(), bad(id), good() }.
   function weightRuler(input, o) {
-    var P = window.BMProfile, V = window.BMWeightValidate, L = window.RankLift, unit = o.unit, r1 = function (x) { return Math.round(x * 10) / 10; }, ruler = null, slider = null;
+    var P = window.BMProfile, V = window.BMWeightValidate, L = window.WeighRuler, unit = o.unit, r1 = function (x) { return Math.round(x * 10) / 10; }, ruler = null, slider = null;
     function state(v) {
       var b = (V && V.BOUNDS[unit]) || { min: 20, max: 1499.9 }, near = o.last ? P.toUnit(+o.last.weight, o.last.unit, unit) : unit === "kg" ? 80 : 180;
-      return { body: true, weight: r1(v > 0 ? v : Math.max(b.min, Math.min(b.max, near))), weightSet: v > 0, unit: unit, step: 0.1, min: b.min, max: b.max };
+      return { weight: r1(v > 0 ? v : Math.max(b.min, Math.min(b.max, near))), weightSet: v > 0, unit: unit, step: 0.1, min: b.min, max: b.max };
     }
     if (L) {
       ruler = L.mount(input.parentNode, state(o.value), function () { o.onEdit(); }, input, readWeight); slider = input.parentNode.querySelector("[role=slider]");
@@ -668,7 +668,7 @@
     } else input.addEventListener("input", function () { o.onEdit(); });      // its file didn't load: a plain field
     // never the field: that would bring up the phone's keyboard
     function focus() { (slider || input).focus({ preventScroll: true }); }
-    function good() { [input, slider].forEach(function (x) { if (x) { x.removeAttribute("aria-invalid"); x.removeAttribute("aria-describedby"); } }); if (ruler) ruler.wrong(""); }
+    function good() { [input, slider].forEach(function (x) { if (x) { x.removeAttribute("aria-invalid"); x.removeAttribute("aria-describedby"); } }); if (ruler) ruler.wrong(false); }
     return {
       set: function (v, u) { unit = u || unit; if (ruler) ruler.set(state(v)); else input.value = v > 0 ? r1(v).toFixed(1) : ""; },
       read: function () { if (ruler) ruler.set(state(readWeight(input.value))); },
@@ -677,7 +677,7 @@
       bad: function (id) {
         var none = !input.value.trim();
         [input, slider].forEach(function (x) { if (x) { x.setAttribute("aria-invalid", "true"); x.setAttribute("aria-describedby", id); } });
-        if (ruler) ruler.wrong("weight");
+        if (ruler) ruler.wrong(true);
         if (none) focus(); else input.focus();
       }
     };

@@ -1,0 +1,491 @@
+{
+ "slug": "vitamin-c",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "26999688",
+   "who": "Maged 2016 (retracted 2026; 1 g a day in 200 women with gestational diabetes)",
+   "in": "none of ours, as far as we can see: Nosratabadi 2023 and Mason 2021 are type 2 diabetes only, and OpenAlex shows no retracted paper in the reference lists it holds for Ashor 2017, Mason 2021 or Nosratabadi 2023",
+   "effect_on_us": "none"
+  },
+  {
+   "pmid": null,
+   "who": "Jain 2002 (retracted; vitamins and trace elements for respiratory infection in the elderly, DOI 10.1016/s0271-5317(01)00369-4)",
+   "in": "Cited by Abioye 2021, Respiratory Infections and Cold Duration. It is a mix, not vitamin C alone, and Abioye handles mixes separately from the vitamin C pool",
+   "effect_on_us": "none on the vitamin C numbers (from the title and Abioye's text; its supplement tables were not seen)"
+  },
+  {
+   "pmid": null,
+   "who": "Chandra 1992, 2001 and 2002 (retracted; vitamin and mineral mixes)",
+   "in": "Cited by one or more of 15 other reviews we use; the lookup covered them together. Bjelakovic 2012 (antioxidants and death) is the likely one, not confirmed",
+   "effect_on_us": "none: our mortality grade rests on Sesso 2008, vitamin C alone"
+  },
+  {
+   "pmid": "30069463",
+   "who": "Ran 2018 (retracted meta-analysis)",
+   "in": "none of ours; already left out. Some of our reviews cite it, but a meta-analysis is not a pooled trial",
+   "effect_on_us": "none"
+  },
+  {
+   "pmid": "30465062",
+   "who": "Vorilhon 2019 (retracted meta-analysis in children)",
+   "in": "none of ours; already left out",
+   "effect_on_us": "none"
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "33472840",
+   "doi": "10.1136/bmjgh-2020-003176",
+   "how": "full_text",
+   "for": "Cold Duration, Respiratory Infections",
+   "confirms": false,
+   "note": "9% (2 to 16) and RR 0.96 are right. But the 24 duration trials include ones that started vitamin C once sick, so the 9% is not a daily-use number. I2 72%; bias 'some concerns' for all duration trials."
+  },
+  {
+   "pmid": "38082300",
+   "doi": "10.1186/s12889-023-17229-8",
+   "how": "full_text",
+   "for": "Cold Duration",
+   "confirms": false,
+   "note": "Severity 15% (9 to 21) is right. The paper also concludes that overall cold length did not change, in 5 comparisons picked for a clear effect on severe symptoms. The page doesn't say so."
+  },
+  {
+   "pmid": "23440782",
+   "doi": "10.1002/14651858.CD000980.pub4",
+   "how": "abstract",
+   "for": "Cold Duration, Respiratory Infections",
+   "confirms": true,
+   "note": "All numbers match the abstract. PMC and Scite gave no full text."
+  },
+  {
+   "pmid": "37791386",
+   "doi": "10.1080/09637486.2023.2264549",
+   "how": "abstract",
+   "for": "Blood Pressure",
+   "confirms": true,
+   "note": "20 trials, 890 people, -3.0 (-4.7 to -1.3) match. Free copy on Figshare could not be reached."
+  },
+  {
+   "pmid": "22492364",
+   "doi": "10.3945/ajcn.111.027995",
+   "how": "abstract",
+   "for": "Blood Pressure",
+   "confirms": true,
+   "note": "29 trials, -3.84; holds after adding 9 trials with estimated results. Full text not served by PMC or Scite."
+  },
+  {
+   "pmid": "41784995",
+   "doi": "10.1039/d5fo03679h",
+   "how": "abstract",
+   "for": "Blood Pressure",
+   "confirms": true,
+   "note": "-3.7 mmHg, 17 trials, low certainty; still the newest review found."
+  },
+  {
+   "pmid": "12468560",
+   "doi": "10.1161/01.hyp.0000038339.67450.60",
+   "how": "abstract",
+   "for": "Blood Pressure",
+   "confirms": false,
+   "note": "Five-year trial not on our page: 500 mg no better than 50 mg."
+  },
+  {
+   "pmid": "26463139",
+   "doi": "10.1053/j.ajkd.2015.09.005",
+   "how": "full_text",
+   "for": "Kidney Stones",
+   "confirms": true,
+   "note": "Every number checked in the tables. Also reports the Swedish study we could not open, and shows Curhan 1996 is an earlier look at the same group of men."
+  },
+  {
+   "pmid": "18997197",
+   "doi": "10.1001/jama.2008.600",
+   "how": "full_text",
+   "for": "Heart Disease, All-Cause Mortality",
+   "confirms": true,
+   "note": "HR 0.99 (0.89 to 1.11), deaths HR 1.07 (0.97 to 1.18), 10.8 against 10.9 events per 1,000 a year."
+  },
+  {
+   "pmid": "33472962",
+   "doi": "10.2337/dc20-1893",
+   "how": "abstract",
+   "for": "Blood Glucose",
+   "confirms": true,
+   "note": "HbA1c -0.54, very low certainty. C can't plausibly move."
+  },
+  {
+   "pmid": "37523928",
+   "doi": "10.1016/j.dsx.2023.102824",
+   "how": "abstract",
+   "for": "Blood Glucose",
+   "confirms": true,
+   "note": "22 trials, 1,447 people."
+  },
+  {
+   "pmid": "41687812",
+   "doi": "10.1016/j.clnesp.2026.102962",
+   "how": "abstract",
+   "for": "Muscle Soreness, Inflammation",
+   "confirms": true,
+   "note": "New 2026 review of 12 exercise trials. It pooled blood markers, not soreness. Changes nothing."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/cold-duration/grade (consistency)",
+   "now": "consistency moderate, grade B",
+   "should_be": "consistency low, grade C",
+   "why": "The B was kept on the stated ground that two pools of daily use land just over the half-day line and none lands under. Neither part holds now. The 9% pool mixes in trials that started once sick, and our own 2023 source found no change in overall cold length at 1 g a day or more. RUBRIC: a pool over the line and a pool under it means low consistency. Case for keeping B: the 2023 result is 5 comparisons, picked for their effect on severe symptoms, gives no overall-length figure in the text we could read, and its authors say it should not be compared directly with their 31-comparison Cochrane pool. The second reader should decide.",
+   "kind": "grade",
+   "evidence": [
+    {
+     "pmid": "38082300",
+     "doi": "10.1186/s12889-023-17229-8",
+     "quote": "Vitamin C substantially decreased the severity of colds without influencing their overall duration."
+    },
+    {
+     "pmid": "38082300",
+     "doi": "10.1186/s12889-023-17229-8",
+     "quote": "there was no evidence of effect on mild common cold symptoms with a narrow confidence interval"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/cold-duration/effect_number and grade_reason",
+   "now": "The 2021 review's 9% (0.63 days) is presented as daily use: 'in people who took it every day ... about 0.56 days in one review and 0.63 in another'",
+   "should_be": "effect_number: 'A 2021 review of adults, mixing daily use with starting once sick: 9% shorter (2% to 16%), about 0.6 days.' grade_reason: 'For adults who took it every day it barely clears our line of half a day: about 0.56 days. A second review got 0.63, but it mixed in trials that started once people were sick.'",
+   "why": "The review pools daily-use and after-symptoms trials. Its reference list has Audera 2001 and Tyrrell 1977, both treatment trials, and its Australian duration trials [48 49 72] fit the Carr papers plus Audera. The match of reference numbers is inferred: the numbered list was not in the text we got.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "33472840",
+     "doi": "10.1136/bmjgh-2020-003176",
+     "quote": "Included studies provided daily doses ranging from 0 mg to 3000 mg, with or without loading doses from 1500 mg to 8000 mg."
+    },
+    {
+     "pmid": "11700812",
+     "doi": "10.5694/j.1326-5377.2001.tb143618.x",
+     "quote": "Participants were instructed to commence medication when they had experienced early symptoms of a cold for four hours"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/cold-duration/counter_evidence (and the group 'How bad the cold feels')",
+   "now": "Cites the 2023 review only for colds being 15% milder",
+   "should_be": "Add: 'The 2023 review that found milder colds also looked at five comparisons in detail. The worst symptoms were shorter there, but the whole cold was not.'",
+   "why": "We cite this paper as support and leave out its finding against the row's own claim. Stands even if c1 is refused.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "38082300",
+     "doi": "10.1186/s12889-023-17229-8",
+     "quote": "vitamin C decreased the duration of severe common cold outcomes by 26% but had no effect on mild symptoms"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/blood-pressure/plain_english and counter_evidence",
+   "now": "most trials only ran for weeks, so nobody knows if it lasts",
+   "should_be": "plain_english: 'most trials only ran for weeks. The one five-year trial we found saw no benefit: 500 mg a day did no better than 50 mg.' Add Kim 2002 to counter_evidence and counter_sources, saying it was 244 Japanese adults with a stomach condition and compared two doses, with no dummy pill.",
+   "why": "A long trial exists and found nothing, so 'nobody knows' is wrong. B still holds: the pooled short-term drop is clear, and moderate consistency already allows for disagreement.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "12468560",
+     "doi": "10.1161/01.hyp.0000038339.67450.60",
+     "quote": "we observed no reduction in blood pressure with long-term moderate doses (500 mg/day) of vitamin C supplementation in a high-risk population for stomach cancer and stroke"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows/kidney-stones/effect_number, real_life and groups ('Men, from pills')",
+   "now": "About 19% more stones in men at 1,000 mg and up is the only figure for pills alone",
+   "should_be": "Keep the 19%. Add to groups 'Men, from pills' and effect_number: 'A Swedish study of over 23,000 men found about twice as many stones in those taking vitamin C pills (HR 1.92, 1.33 to 2.77), but had no exact doses.' Say it was read through Ferraro 2016.",
+   "why": "The page gives only the smaller risk. The Swedish result is reported in full in a source we already cite. Caution stays.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "26463139",
+     "doi": "10.1053/j.ajkd.2015.09.005",
+     "quote": "A recent analysis of over 23,000 Swedish men showed an increased risk associated with use of supplemental vitamin C (multivariable-adjusted HR, 1.92; 95% CI, 1.33–2.77) compared with no use."
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "where": "rows/kidney-stones/counter_evidence",
+   "now": "An earlier study of 45,251 US men, followed for 6 years, found no link, even at 1,500 mg a day or more.",
+   "should_be": "'An early look at the same US men, after 6 years, found no link. With longer follow-up the link showed up.' Keep the sentence on the 2019 review.",
+   "why": "It reads as an independent study that disagrees with the warning. It is the same Harvard group of male health workers, and the longer follow-up replaced it. The overlap is read from both papers: same recruitment year, age range and questionnaire.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "26463139",
+     "doi": "10.1053/j.ajkd.2015.09.005",
+     "quote": "We also updated our previous analyses of the NHS I and the HPFS cohorts to include 12 years of additional follow-up for each cohort, which provided greater statistical power."
+    },
+    {
+     "pmid": "8618271",
+     "doi": null,
+     "quote": "a cohort of 45,251 men 40 to 75 years old with no history of kidney calculi"
+    }
+   ]
+  },
+  {
+   "id": "n1",
+   "where": "rows/blood-pressure/groups/2",
+   "now": "{\"group\": \"Healthy people\", \"finding\": \"We found no separate number, so the drop may be smaller for you.\"}",
+   "should_be": "{\"group\": \"People without high blood pressure\", \"finding\": \"About 3 points off the top number, across 18 trials in an older review. That review included people with diabetes or heart disease, and many of its trials added other vitamins, so it may be less for you.\"}",
+   "why": "A separate number exists. The page told healthy readers there was none.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "22492364",
+     "doi": "10.3945/ajcn.111.027995",
+     "quote": "No | 18 | -3.11 | -4.52, -1.71 (Table 2, hypertension subgroup)"
+    }
+   ]
+  },
+  {
+   "id": "n2",
+   "where": "rows/blood-pressure/effect_number",
+   "now": "Systolic -3.0 mmHg (95% CI -4.7 to -1.3), 20 trials. High blood pressure: -3.2 (-5.2 to -1.2). Diabetes: -4.6 (-8.9 to -0.3). Older review of oral vitamin C only: -3.8 (-5.3 to -2.4), 29 trials.",
+   "should_be": "Systolic -3.0 mmHg (95% CI -4.7 to -1.3), 20 trials. High blood pressure: -3.2 (-5.2 to -1.2). Diabetes: -4.6 (-8.9 to -0.3). Older review of vitamin C by mouth: -3.8 (-5.3 to -2.4), 29 trials, many with other vitamins added. Vitamin C alone: -2.6 (-3.8 to -1.4), 16 trials.",
+   "why": "'Vitamin C only' was wrong: many of the 29 trials used a mix.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "22492364",
+     "doi": "10.3945/ajcn.111.027995",
+     "quote": "Fifteen trials used vitamin C alone in their intervention arms, whereas 13 trials used a combination of vitamins and minerals"
+    },
+    {
+     "pmid": "22492364",
+     "doi": "10.3945/ajcn.111.027995",
+     "quote": "administered as the only intervention | Yes | 16 | -2.59 | -3.81, -1.38 (Table 2)"
+    }
+   ]
+  },
+  {
+   "id": "n3",
+   "where": "rows/blood-pressure/studies_basis; unsure",
+   "now": "Lbban 2023: 20 trials of vitamin C on its own, all measuring blood pressure. Several were in people with high blood pressure or diabetes, and its abstract gives no separate number for healthy people. An earlier review counted 29 trials, all of pills or other vitamin C taken by mouth.",
+   "should_be": "Lbban 2023: 20 trials of vitamin C on its own, all measuring blood pressure. Several were in people with high blood pressure or diabetes, and its abstract gives no separate number for healthy people. An earlier review counted 29 trials of vitamin C taken by mouth, about half of them on its own, and gives a separate result for people without high blood pressure.",
+   "why": "The old line hid that the 29 trials include mixes.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "22492364",
+     "doi": "10.3945/ajcn.111.027995",
+     "quote": "Fifteen trials used vitamin C alone in their intervention arms, whereas 13 trials used a combination of vitamins and minerals"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Scite check pending: the call limit was used up (resets 2026-12-24 UTC). 131 ref",
+   "verdict": "settled",
+   "note": "All sources were compared with the whole Retraction Watch database on 2026-12-29."
+  },
+  {
+   "line": "Cold Duration and Respiratory Infections use hand-counted floors (15+ and 18+) b",
+   "verdict": "accept",
+   "note": "Counts are shown as floors and the page says so."
+  },
+  {
+   "line": "Cold Duration is a borderline B. Days were worked out from percentages on a 7-da",
+   "verdict": "settled",
+   "note": "The Cochrane text supports the C: about half a day, slipping to 0.49 days in the stricter version."
+  },
+  {
+   "line": "Gomez-Cabrera 2008 (PMID 18175748) could not be opened in full. Its abstract say",
+   "verdict": "accept",
+   "note": "Full text still closed. The page says only what could be read, and Endurance stays D either way."
+  },
+  {
+   "line": "Uric Acid: the 2021 review of 16 trials needs its full text for the size of the ",
+   "verdict": "accept",
+   "note": "Consistency is already low, so C holds whatever the 2021 number is, unless it is trivial."
+  },
+  {
+   "line": "Inflammation: both pooled numbers include vitamin C by vein or from food. A pool",
+   "verdict": "accept",
+   "note": "The page shows both numbers and a low consistency. We know of no pills-only pool."
+  },
+  {
+   "line": "LDL Cholesterol: the abstract of Ashor 2016 does not give the overall number or ",
+   "verdict": "accept",
+   "note": "The page says the number is missing. Mixed and C hold."
+  },
+  {
+   "line": "Blood Flow was left out. A 2014 review pooled 44 trials (standardized 0.50) but ",
+   "verdict": "accept",
+   "note": "Leaving it out misleads nobody."
+  },
+  {
+   "line": "Wound healing is only covered in Myths. A 2026 review counts four foot ulcer tri",
+   "verdict": "accept",
+   "note": "The one trial of vitamin C alone is described correctly."
+  },
+  {
+   "line": "Kidney Stones: a second study of men (Thomas 2013, PMID 23381591) has no abstrac",
+   "verdict": "settled",
+   "note": "Ferraro 2016, full text, gives its results: HR 1.92 (1.33 to 2.77) in over 23,000 Swedish men. See c5."
+  },
+  {
+   "line": "Funding statements for the two Ester-C and calcium ascorbate sources could not b",
+   "verdict": "accept",
+   "note": "Funding is a side note and the supply of pills is disclosed."
+  },
+  {
+   "line": "Hemoglobin and ferritin are not in the cut-off table either. No standardized num",
+   "verdict": "accept",
+   "note": "The authors' own words support trivial."
+  },
+  {
+   "line": "Blood Glucose follows the site-wide rule for people with high blood sugar. Mason",
+   "verdict": "settled",
+   "note": "Mason's abstract confirms very low certainty; serious concerns and C already reflect it."
+  },
+  {
+   "line": "Two meta-analyses on starting vitamin C at cold onset (Ran 2018 and Vorilhon 201",
+   "verdict": "settled",
+   "note": "Both confirmed retracted on PubMed; neither is used."
+  },
+  {
+   "line": "Heart Disease, Cancer Risk and All-Cause Mortality rest on one or two very large",
+   "verdict": "settled",
+   "note": "The rubric allows very large trials. Sesso 2008 checked in full."
+  },
+  {
+   "line": "We did not find a trial on finger-stick meters after oral vitamin C; those repor",
+   "verdict": "accept",
+   "note": "The page says those reports were vitamin C by vein."
+  },
+  {
+   "line": "(new) Blood Pressure: no separate number for people with normal blood pressure",
+   "verdict": "settled",
+   "note": "Juraschek 2012: about 3.1 points in 18 trials of people without high blood pressure. B holds. See n1."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078152/",
+   "would_settle": "Cochrane 2013: adult-only trial list, spread and bias ratings, for the B or C on Cold Duration",
+   "matters": false,
+   "settled": "2026-12-29: spread and the stricter result confirmed. C holds."
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3325833/",
+   "would_settle": "Juraschek 2012: the blood pressure drop in people with normal blood pressure. Under 2 points there would make the general-adult grade doubtful",
+   "matters": false,
+   "settled": "2026-12-29: about 3.1 points without high blood pressure. B holds."
+  },
+  {
+   "url": "https://figshare.com/articles/journal_contribution/24241426",
+   "would_settle": "Lbban 2023: the same question, and whether Kim 2002 is already in its pool",
+   "matters": false,
+   "settled": "2026-12-29: no longer decides the grade, see n1. Whether Kim 2002 is in the pool is still unseen."
+  },
+  {
+   "url": "Scite read_fulltext, PMID 23381591 (monthly call limit reached, resets 2027-01-24)",
+   "would_settle": "The Swedish kidney stone study first-hand; Ferraro 2016 reports its main numbers",
+   "matters": false
+  }
+ ],
+ "grades": "Cold Duration B to C proposed (close call, see c1); all others hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Tried to keep the B: the 2023 result is only 5 comparisons, picked for their effect on severe symptoms, and its authors warn against comparing it with their Cochrane pool. But it concludes outright that overall length did not change, at the dose the page gives. Abioye's own dose groups also land under half a day at that dose (7% at 1,000 to under 2,000 mg, about 0.49 days; 5% and not clear at 2,000 mg and up). Only 3 of our 15 counted trials are clean benefits. One pool just over the line and others under it means low consistency, so C. A close call.",
+   "evidence_pmids": [
+    "38082300",
+    "33472840",
+    "23440782"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "The review took any adult trial and did not separate daily use from treatment. Its reference list holds Audera 2001 and Tyrrell 1977, both treatment trials. One Australian study (its ref 72) counts for duration but not for risk, which fits Audera. The numbered list was not seen.",
+   "evidence_pmids": [
+    "33472840",
+    "11700812"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "Read in full. The same paper reports 26% shorter severe symptoms and no change in overall length.",
+   "evidence_pmids": [
+    "38082300"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "Abstract checked: 120 people on 50 mg and 124 on 500 mg for 5 years, up 5.73 and 5.88 points. No dummy pill, and the page says so. B stays: consistency is already moderate. grade_reason now mentions it too.",
+   "evidence_pmids": [
+    "12468560"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "Ferraro's discussion gives HR 1.92 (1.33 to 2.77) in over 23,000 Swedish men and says dose data were not available. Caution stays.",
+   "evidence_pmids": [
+    "26463139"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "partly",
+   "why": "Same group of men: health professionals aged 40 to 75, 1986 questionnaire. But longer follow-up alone did not bring the link out: before adjusting for diet the later paper shows none either (HR 0.98). The page now says longer follow-up and allowing for the rest of their diet.",
+   "evidence_pmids": [
+    "26463139",
+    "8618271"
+   ]
+  },
+  {
+   "id": "n1",
+   "verdict": "partly",
+   "why": "The number holds: the 18-trial row comes straight after the high blood pressure row (13 trials, -4.85) and before the diabetes rows. Checked through Europe PMC's full-text phrase search: the exact wording and numbers matched, altered versions did not. The page itself showed a browser check, so the paper was not read end to end. Three points is over our 2-point line, so B holds. Reworded, because we can't see that the 18 trials themselves held the people with diabetes or heart disease, only that the review did.",
+   "evidence_pmids": [
+    "22492364"
+   ]
+  },
+  {
+   "id": "n2",
+   "verdict": "confirmed",
+   "why": "Checked through Europe PMC's full-text phrase search: the exact wording and numbers matched, altered versions did not. The page itself showed a browser check, so the paper was not read end to end. Vitamin C alone still clears 2 points.",
+   "evidence_pmids": [
+    "22492364"
+   ]
+  },
+  {
+   "id": "n3",
+   "verdict": "partly",
+   "why": "Text applied. The source stays marked as read in abstract, because I could only confirm sentences and table rows.",
+   "evidence_pmids": [
+    "22492364"
+   ]
+  },
+  {
+   "id": "cold-duration",
+   "verdict": "confirmed",
+   "why": "No change was proposed and C holds. The adult result (7.7%, 3.7% to 12%), the lack of clear spread and the 7% after leaving out two trials all match. 7% of a 7-day cold is 0.49 days, just under our half-day line, and a newer review found no change in overall length: small with low consistency, a C.",
+   "evidence_pmids": [
+    "23440782",
+    "38082300"
+   ]
+  }
+ ]
+}

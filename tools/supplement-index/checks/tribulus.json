@@ -1,0 +1,487 @@
+{
+ "slug": "tribulus",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "23173650",
+   "who": "Iacono 2012, Tradamixina plus saw palmetto (a blend with tribulus) for urinary symptoms, retracted 2016",
+   "in": "none of ours",
+   "effect_on_us": "None. It is an uncontrolled study of a blend for an outcome we don't grade. The other three warned tribulus papers are lab or animal work."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "41696741",
+   "doi": "10.1016/j.jtcme.2025.11.001",
+   "how": "full_text",
+   "for": "Erectile Function, Testosterone",
+   "confirms": true,
+   "note": "Tribulus on erections: SMD 0.74 (-0.24 to 1.72), not significant. Testosterone: no difference. Its four tribulus trials include at least one blend (Sansalone, Tradamix)."
+  },
+  {
+   "pmid": "40219032",
+   "doi": "10.3390/nu17071275",
+   "how": "full_text",
+   "for": "Testosterone, Erectile Function",
+   "confirms": true,
+   "note": "215 to 273 ng/dL confirmed. Says 3 of 5 studies helped erections, but one of those had no control group."
+  },
+  {
+   "pmid": "24773615",
+   "doi": "10.1186/2008-2231-22-40",
+   "how": "full_text",
+   "for": "Libido",
+   "confirms": true,
+   "note": "The paper reports desire +0.71 (0.41 to 1.01), but its table contradicts its text on the desire scores. 'Split, desire score unclear' is right."
+  },
+  {
+   "pmid": "32736394",
+   "doi": "10.1055/s-0040-1712123",
+   "how": "full_text",
+   "for": "Libido, Testosterone (women)",
+   "confirms": true,
+   "note": "Got data from the Akhtari authors: desire 3.09 vs 2.86, not significant. p = 0.19 and 0.44, very low certainty and 6.6 ng/dL all match."
+  },
+  {
+   "pmid": "26902700",
+   "doi": "10.1055/s-0036-1571472",
+   "how": "abstract",
+   "for": "Libido",
+   "confirms": true,
+   "note": "PMC does not give out the full text. 10.2 vs 7.6 matches."
+  },
+  {
+   "pmid": "28364864",
+   "doi": "10.1016/j.maturitas.2017.01.011",
+   "how": "abstract",
+   "for": "Erectile Function, Libido",
+   "confirms": true,
+   "note": "2.70 (1.40 to 4.01) and p = 0.0038 match. Full paper closed."
+  },
+  {
+   "pmid": "30253697",
+   "doi": "10.1177/0391560318802160",
+   "how": "abstract",
+   "for": "Testosterone, Erectile Function, Liver Injury",
+   "confirms": true,
+   "note": "Only before-to-after figures shown. Full paper closed."
+  },
+  {
+   "pmid": "34836225",
+   "doi": "10.3390/nu13113969",
+   "how": "full_text",
+   "for": "Testosterone, Muscle Strength, Muscle Mass, Body Fat",
+   "confirms": false,
+   "note": "All figures match, but the 'muscle mass' is fat-free mass (c7)."
+  },
+  {
+   "pmid": "35954909",
+   "doi": "10.3390/ijerph19159533",
+   "how": "full_text",
+   "for": "Testosterone (Wilk, Poprzecki)",
+   "confirms": true,
+   "note": "Searched for the two trials we read only here. Matches."
+  },
+  {
+   "pmid": "38328764",
+   "doi": "10.14309/crj.0000000000001267",
+   "how": "full_text",
+   "for": "Liver Injury, Kidney Function",
+   "confirms": true,
+   "note": "Age, 2 months of use, bilirubin 48, creatinine 7.1, dialysis, 3 weeks in hospital and lamotrigine all match."
+  },
+  {
+   "pmid": "39012853",
+   "doi": "10.12659/AJCR.943492",
+   "how": "full_text",
+   "for": "Statin interaction",
+   "confirms": true,
+   "note": "71, atorvastatin, 500 mg, 2 weeks all match. Mentions an earlier rhabdomyolysis case."
+  },
+  {
+   "pmid": "33793146",
+   "doi": "10.1515/jcim-2020-0322",
+   "how": "abstract",
+   "for": "Blood Pressure",
+   "confirms": true,
+   "note": "7.7/5.5 against 1.9/0.2 matches."
+  },
+  {
+   "pmid": null,
+   "doi": "10.22059/jsb.2019.266395.1312",
+   "how": "abstract",
+   "for": "Testosterone, Blood Glucose",
+   "confirms": false,
+   "note": "Delafroz 2019, a randomized trial we missed (c1 to c4)."
+  },
+  {
+   "pmid": null,
+   "doi": null,
+   "how": "abstract",
+   "for": "Testosterone",
+   "confirms": false,
+   "note": "Umar 2025 (openalex W7220587447), missed, no difference (c1)."
+  },
+  {
+   "pmid": null,
+   "doi": "10.14309/00000434-201310001-01201",
+   "how": "abstract",
+   "for": "Safety",
+   "confirms": false,
+   "note": "Chen 2013, muscle breakdown with no statin mentioned (c5)."
+  },
+  {
+   "pmid": "22864323",
+   "doi": "10.5543/tkda.2012.45793",
+   "how": "abstract",
+   "for": "Safety",
+   "confirms": false,
+   "note": "Two warfarin cases on a blend (c6)."
+  },
+  {
+   "pmid": "42234880",
+   "doi": null,
+   "how": "abstract",
+   "for": "Kidney Function",
+   "confirms": true,
+   "note": "43-year-old, dialysis, recovered. Matches."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/testosterone/studies (with counted_trials, participants, studies_basis, grade_reason)",
+   "now": "12 trials: 8 none, 1 split, 3 benefit (men: 10, of which 7 none); 552 people; 'Eight of 12 trials found no difference from placebo.'",
+   "should_be": "14 trials: 9 none, 1 split, 4 benefit (men: 12, of which 8 none, 1 split, 3 benefit); 616 people. Add {pmid null, 'who':'44 men around 64, half of them lifting for 8 weeks (Delafroz 2019)','result':'benefit'} and {pmid null, 'who':'20 athletes aged 20 to 40, 8 weeks, against a control group (Umar 2025)','result':'none'}. Effect stays none and the grade stays D: 9 of 14 is just under two thirds, so rest it on the other half of the rule. More than half found nothing, and the two pooled results (Ho 2026, Suharyani 2026) found no difference, though both mix in blends.",
+   "why": "Two randomized trials were missed. Delafroz compared tribulus plus lifting with placebo plus lifting and saw a rise. Both read as abstracts only, and Umar does not say whether its control group trained.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.22059/jsb.2019.266395.1312",
+     "quote": "The results showed a significant difference between the ES group and the other groups in the testosterone and glucose variables (P<0.001). In other groups, there was no significant difference in these variables."
+    },
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://openalex.org/W7220587447",
+     "quote": "The study found that strength training combined with Tribulus Terrestris supplementation did not significantly affect testosterone levels (p=0.979)."
+    },
+    {
+     "pmid": "41696741",
+     "doi": "10.1016/j.jtcme.2025.11.001",
+     "quote": "Subgroup analysis indicated that ginseng had a significantly positive effect compared to controls (pSMD = 0.23, 95 % CI: 0.01–0.45, I2 = 0 %), whereas no difference was noted between Tribulus terrestris and controls."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/testosterone/groups (Active men aged 45 to 60)",
+   "now": "One trial of 14 men reported a rise compared with placebo over 12 weeks. We could only read about it in a review, so we do not know how big it was.",
+   "should_be": "Rename the group 'Men aged 45 and up who train'. 'Two small trials reported a rise compared with placebo, one in 14 men aged 45 to 60 over 12 weeks and one in men around 64 who lifted for 8 weeks. We could only read summaries, so we don't know how big either rise was.'",
+   "why": "The page tells older men there is one such trial. There are two.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.22059/jsb.2019.266395.1312",
+     "quote": "The results showed a significant difference between the ES group and the other groups in the testosterone and glucose variables (P<0.001). In other groups, there was no significant difference in these variables."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/testosterone/plain_english",
+   "now": "Save your money. Tribulus is sold as a natural testosterone booster, and in healthy men it doesn't boost it. In two small trials, athletes' levels held steady while the placebo group's dropped, but tribulus didn't push theirs up. If you think yours is low, get a blood test instead.",
+   "should_be": "Save your money. Tribulus is sold as a natural testosterone booster, but most trials found it doesn't boost it, including those in healthy young men and boxers. Two small trials in older men who train did report a rise, but we couldn't see how big. If you think yours is low, get a blood test instead.",
+   "why": "'In healthy men it doesn't boost it' is too flat once two small trials in older active men report a rise. The one-liner and the first myth say 'healthy men' too: 'healthy young men' is what the evidence supports.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.22059/jsb.2019.266395.1312",
+     "quote": "The results showed a significant difference between the ES group and the other groups in the testosterone and glucose variables (P<0.001). In other groups, there was no significant difference in these variables."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/blood-glucose/studies (with counted_trials, participants, studies_basis, grade_reason, groups, plain_english)",
+   "now": "2 trials: 1 benefit, 1 none; 170 people; 'If your blood sugar is normal, don't expect a change.'; 'No difference in the one trial that checked'",
+   "should_be": "3 trials: 2 benefit, 1 none; 214 people. Add Delafroz 2019 (44 men around 64) as a benefit. Grade stays D, too little research. New group 'Men around 64 who lift': 'One small trial saw lower blood sugar than on placebo after 8 weeks. We could only read a summary, which doesn't give the size or say if any had diabetes.' plain_english opening: 'Too early to call.' Keep the diabetes medicine warning as it is.",
+   "why": "Same missed trial. It reports glucose lower than in every other group, so 'don't expect a change' rests on one trial out of two.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.22059/jsb.2019.266395.1312",
+     "quote": "The results showed a significant difference between the ES group and the other groups in the testosterone and glucose variables (P<0.001). In other groups, there was no significant difference in these variables."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "safety/side_effects",
+   "now": "Mostly stomach pain or reflux. Rare but serious: a 36-year-old man had an erection that lasted 72 hours, needed surgery, and was left with lasting sexual problems. Get emergency care for any erection that lasts over 4 hours. A young lifter also grew breast tissue while taking a tribulus product.",
+   "should_be": "Add after the erection sentences: 'Severe muscle breakdown has been reported too, once in a 44-year-old man after 2 weeks of use. Stop and get medical help for bad muscle pain or weakness, or dark urine.'",
+   "why": "The page mentions muscle breakdown only for people on a statin. A second published case (Chen 2013, conference abstract) mentions no statin, so a visitor not on one is told nothing. The abstract does not list his medicines, so don't write that he took none.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.14309/00000434-201310001-01201",
+     "quote": "he had recently been using Bulgarian Tribulus herb for 2 weeks, creatine kinase was obtained, which was >10,000. With a presumed diagnosis of rhabdomyolysis caused by Bulgarian Tribulus, it was recommended that the patient stop this herb."
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "where": "safety/interactions",
+   "now": "Diabetes medicine: it may lower blood sugar further. Blood pressure medicine: it may add to the drop. Statins: a 71-year-old man on atorvastatin had severe muscle breakdown 2 weeks after adding 500 mg a day. Antidepressants: there are a few reports of side effects with citalopram, escitalopram and trazodone. Tested athletes: a 2022 review says it isn't on the banned list, but steroids have been found in some tribulus products. Check the current list and only use a batch certified for sport.",
+   "should_be": "Add: 'Warfarin: two people had a sudden jump in their clotting test (INR), which means a higher risk of bleeding, after a month on a blend of tribulus, oats and ginseng. We can't tell which ingredient did it, so ask your doctor first.'",
+   "why": "A bleeding risk with a blood thinner is missing from the list.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "22864323",
+     "doi": "10.5543/tkda.2012.45793",
+     "quote": "we will present two cases with a sudden rise in INR due to using combination of Tribulus terrestris, Avena sativa and Panax ginseng (Panax Clavis)."
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "where": "rows/muscle-mass/effect_number and real_life",
+   "now": "CrossFit men, muscle mass over 6 weeks: 69.8 to 70.3 kg on tribulus, 70.9 to 71.1 kg on placebo, not different. | In 30 CrossFit athletes, muscle went up by 0.5 kg on tribulus and 0.2 kg on placebo over 6 weeks. That gap could easily be chance.",
+   "should_be": "Call it lean mass (everything but fat), not muscle: 'CrossFit men, lean mass over 6 weeks: 69.8 to 70.3 kg on tribulus, 70.9 to 71.1 kg on placebo, not different.' and 'In 30 CrossFit athletes, lean mass (everything but fat) went up by 0.5 kg on tribulus and 0.2 kg on placebo over 6 weeks. That gap could easily be chance.'",
+   "why": "The trial measured fat-free mass, which includes organs, bone and water. Nobody of 80 kg carries 70 kg of muscle.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "34836225",
+     "doi": "10.3390/nu13113969",
+     "quote": "The free fat mass included muscle, organs, bone, and body water"
+    }
+   ]
+  },
+  {
+   "id": "n1",
+   "where": "safety/interactions",
+   "now": "Diabetes medicine: it may lower blood sugar further. Blood pressure medicine: it may add to the drop. Statins: a 71-year-old man on atorvastatin had severe muscle breakdown 2 weeks after adding 500 mg a day. Warfarin: two people had a sudden jump in their clotting test (INR), which means a higher risk of bleeding, after using a blend of tribulus, oats and ginseng over the past month. We can't tell which ingredient did it, so ask your doctor first. Antidepressants: there are a few reports of side effects with citalopram, escitalopram and trazodone. Tested athletes: a 2022 review says it isn't on the banned list, but steroids have been found in some tribulus products. Check the current list and only use a batch certified for sport.",
+   "should_be": "Diabetes medicine: it may lower blood sugar further. Blood pressure medicine: it may add to the drop. Statins: a 71-year-old man on atorvastatin had severe muscle breakdown 2 weeks after adding 500 mg a day. Warfarin: two people had a sudden jump in their clotting test (INR), which means a higher risk of bleeding, after using a blend of tribulus, oats and ginseng over the past month. We can't tell which ingredient did it, so ask your doctor first. Antidepressants: there are a few reports of side effects with citalopram, escitalopram and trazodone. Tested athletes: a 2026 paper says it wasn't on the 2025 banned list, but steroids have been found in some tribulus products. Check the current list and only use a batch certified for sport.",
+   "why": "The claim rested on a 2022 review. A newer paper names the list it checked.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "41599865",
+     "doi": "10.3390/nu18020253",
+     "quote": "As Tt is absent in the 2025 World Anti-Doping Agency (WADA) Prohibited List [28,39], it is likely to be viewed by athletes as a harmless performance-enhancer."
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Scite check pending: the daily limit was used up. All DOIs matched in OpenAlex w",
+   "verdict": "settled",
+   "note": "Every source was compared with the whole Retraction Watch database on 2026-12-29."
+  },
+  {
+   "line": "Suharyani 2026 (PMID 40360723) is not used for any number. We could only read th",
+   "verdict": "accept",
+   "note": "Full text refused (nature.com). Not used for any number. The abstract's testosterone result (no difference) agrees with our D, and its erection result could not lift that row past C while the pool contains blends."
+  },
+  {
+   "line": "Kaing 2013 is a conference abstract with no DOI or PMID. It is counted as no dif",
+   "verdict": "accept",
+   "note": "Conference abstract, and the page says so in the Beginners group. It counts as none in rows that are D either way."
+  },
+  {
+   "line": "Wilk 2012 was read only through the 2022 review, which gives a rise against the ",
+   "verdict": "accept",
+   "note": "The 2022 review lists Wilk as a randomized, placebo-controlled trial. A 2016 paper from the same group (doi 10.18276/cej.2016.1-06; 14 men aged 45 to 60, 12 weeks) looks like the same men, so don't count it again. Its PDF was refused. The grade doesn't depend on it."
+  },
+  {
+   "line": "GamalEl Din 2019 is counted as no difference in Testosterone and Erectile Functi",
+   "verdict": "accept",
+   "note": "No grade depends on it. As a benefit, testosterone would be 8 of 14 with no difference and still no pooled benefit (D), and erections would be 2 of 3, still under 4 trials (C). The 2025 review, read in full, says only that placebo showed no effect, not a test between groups. 215 to 273 is that review's figure."
+  },
+  {
+   "line": "Testosterone sits right on the two-thirds line (8 of 12). It stays D because the",
+   "verdict": "settled",
+   "note": "Still D with the two missed trials added (c1), because more than half found nothing and both pooled results show no difference. The 2026 Ho review, read in full, found none for tribulus."
+  },
+  {
+   "line": "Fernández-Lázaro 2021 testosterone units look misprinted; the 150 ng/dL gap assu",
+   "verdict": "settled",
+   "note": "Read in full: 6.86 to 5.34 against 5.76 to 5.75, printed as ng/dL, which is impossible for healthy men. As ng/mL the gap is 150 ng/dL. The page says it is our reading."
+  },
+  {
+   "line": "Kamenov 2017: we could not confirm whether the 2.70 points are on the 30-point e",
+   "verdict": "accept",
+   "note": "Full paper closed. The 2025 review calls the scale IIEF-5, but final scores of 23.2 and 20.5 fit the 30-point part better. The row is C either way."
+  },
+  {
+   "line": "Siddiqui 2021 (blood pressure) was read as an abstract only. It says both number",
+   "verdict": "accept",
+   "note": "Full paper closed. The abstract plainly says both numbers beat placebo, the page says it read only a summary, and the row is D either way."
+  },
+  {
+   "line": "Power Output is left out: one boxing trial saw slightly higher average power and",
+   "verdict": "accept",
+   "note": "A choice about which rows to show. Nothing wrong is said."
+  },
+  {
+   "line": "No row for LDL Cholesterol: better in women with diabetes, no difference in two ",
+   "verdict": "accept",
+   "note": "A choice about which rows to show. Nothing wrong is said."
+  },
+  {
+   "line": "Erection score is not in the cut-off table. We used published smallest noticeabl",
+   "verdict": "accept",
+   "note": "Published values, stated openly on the page."
+  },
+  {
+   "line": "NEW: Hooshmand Moghadam 2019, tribulus and lifting in obese men with diabetes",
+   "verdict": "accept",
+   "note": "Possible extra trial for Erectile Function (openalex W3009493848). No abstract available and the site refused. A fourth trial would still leave consistency low, so C holds."
+  },
+  {
+   "line": "The World Anti-Doping Agency's own list couldn't be opened. The page rests on a",
+   "verdict": "matters",
+   "note": "One look at the 2027 list in a normal browser would settle it. The page dates its claim and sends athletes to the current list."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.nature.com/articles/s41443-025-01086-7",
+   "would_settle": "Which trials and blends are in Suharyani 2026",
+   "matters": false
+  },
+  {
+   "url": "https://doaj.org/article/b03fa6be93384e698b05a2f531692599",
+   "would_settle": "How big the testosterone and glucose changes were in Delafroz 2019",
+   "matters": true
+  },
+  {
+   "url": "https://ijdld.tums.ac.ir/browse.php?a_id=5883&sid=1&slc_lang=en",
+   "would_settle": "Whether Hooshmand Moghadam 2019 had a placebo group and what it found on erections",
+   "matters": false
+  },
+  {
+   "url": "https://pakjmcr.com/index.php/1/article/download/191/182",
+   "would_settle": "Whether the control group in Umar 2025 also trained",
+   "matters": false
+  },
+  {
+   "url": "https://wnus.usz.edu.pl/cejssm/file/article/view/1230.pdf",
+   "would_settle": "Size of the testosterone rise in men aged 45 to 60",
+   "matters": true
+  },
+  {
+   "url": "https://ijkd.org/index.php/ijkd/article/download/8688/1859",
+   "would_settle": "Dose and length of use in the 43-year-old with kidney failure",
+   "matters": false
+  },
+  {
+   "url": "Scite read_fulltext (monthly limit reached, resets 2027-01-24)",
+   "would_settle": "Full text of GamalEl Din 2019 and Suharyani 2026",
+   "matters": false
+  },
+  {
+   "url": "https://www.wada-ama.org/en/prohibited-list",
+   "would_settle": "Whether tribulus is on the 2026 or 2027 list.",
+   "matters": true
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "partly",
+   "why": "Delafroz 2019 added: randomized, beat placebo plus lifting. Umar 2025 refused: tribulus came with lifting and the abstract doesn't say the control group lifted, so it doesn't clearly test tribulus itself. Now 13 trials (8 none, 1 split, 4 benefit), 596 people. Letter worked out again: more than half found nothing and both pooled results show no difference, so effect none, still D.",
+   "evidence_pmids": [
+    "41696741",
+    "40360723"
+   ],
+   "evidence_other": [
+    "10.22059/jsb.2019.266395.1312",
+    "https://openalex.org/W7220587447"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "Abstract reports a rise against the other groups, including placebo plus lifting. Added that only 11 men took tribulus.",
+   "evidence_pmids": [
+    "35954909"
+   ],
+   "evidence_other": [
+    "10.22059/jsb.2019.266395.1312"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "'Healthy men' was too broad with two trials reporting a rise in older men who train. Same fix in the one-liner, first myth, a group name and the dose line.",
+   "evidence_pmids": [
+    "35954909"
+   ],
+   "evidence_other": [
+    "10.22059/jsb.2019.266395.1312"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "Glucose was lower than in every other group, placebo plus lifting included. Now 3 trials, 214 people, no clear answer, still D. 'People with normal blood sugar' renamed 'Men without diabetes', which is what the trial had.",
+   "evidence_pmids": [
+    "23723641"
+   ],
+   "evidence_other": [
+    "10.22059/jsb.2019.266395.1312"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "partly",
+   "why": "The case is real, but the man had no symptoms, the diagnosis was 'presumed' and it cleared in 10 days. Worded as blood tests showing muscle breakdown that his doctors blamed on tribulus, not as a bare 'severe' case.",
+   "evidence_pmids": [],
+   "evidence_other": [
+    "10.14309/00000434-201310001-01201"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "confirmed",
+   "why": "Two patients on warfarin had very high INR after using the blend in the last month, with no diet or drug change reported. Page says it can't be pinned on tribulus.",
+   "evidence_pmids": [
+    "22864323"
+   ]
+  },
+  {
+   "id": "c7",
+   "verdict": "confirmed",
+   "why": "Read in full: the 69.8 to 70.3 and 70.9 to 71.1 kg figures are 'free fat mass', defined as muscle, organs, bone and body water.",
+   "evidence_pmids": [
+    "34836225"
+   ]
+  },
+  {
+   "id": "n1",
+   "verdict": "confirmed",
+   "why": "Second reader's own find. Paper read in full: tribulus is absent from the 2025 list and WADA has not prohibited it. This is a paper's reading of the list, one to two editions old, so the page keeps 'Check the current list'.",
+   "evidence_pmids": [
+    "41599865"
+   ]
+  },
+  {
+   "id": "WADA list 2026 and 2027",
+   "verdict": "still open",
+   "why": "Tried again on 2026-12-29 (last round): wada-ama.org still answers with a browser check. Copies of the 2026 list on asiarugby.com and segas.gr, and the 2027 notice on world.rugby, are blocked by this session's network settings. A paper gets as far as the 2025 list.",
+   "evidence_pmids": [
+    "41599865"
+   ]
+  }
+ ]
+}

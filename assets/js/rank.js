@@ -362,18 +362,18 @@
   }
   function sameKind(a, b) { var w = { lb: 1, kg: 1, "in": 2, cm: 2 }; return a === b || (w[a] && w[a] === w[b]); }
 
-  // ---------- a barbell set: the weight ruler and rep stepper (rank-lift.js) ----------
+  // ---------- a barbell set: the weight ruler and rep stepper (dial.js) ----------
   // The two hidden boxes, #value and #reps, are still the form's record of it. Like height, both numbers start as a
   // suggestion and don't count until they are the visitor's: moved, or tapped where they stand.
   var HALF = { value: "weight", reps: "reps" };      // the form's name for each half of the set, and the ruler's
-  var EASY_REPS = 5, liftAt = "", lift = RankLift.mount($("rk-lift"), { weight: 185, reps: EASY_REPS, unit: "lb", step: 5, min: 10, max: 785 }, function (now, field) {
-    if (field === "weight") $("value").value = now.weightSet ? RankLift.format(now.weight) : "";
+  var EASY_REPS = 5, liftAt = "", lift = Dial.mount($("rk-lift"), { weight: 185, reps: EASY_REPS, unit: "lb", step: 5, min: 10, max: 785 }, function (now, field) {
+    if (field === "weight") $("value").value = now.weightSet ? Dial.format(now.weight) : "";
     mine().reps = $("reps").value = now.repsSet ? now.reps : "";      // a weight brings its reps with it
     if (owing || $("rk-error")) clearError();
   });
   function drawLift(eg, step) {
     var unit = weightUnit(), w = parseFloat($("value").value), r = +$("reps").value, ends = T.loads(test, A.sex, unit), same = liftAt === test.id + unit;
-    if (!(r >= 1 && r <= RankLift.MAX_REPS && r === Math.round(r))) { r = 0; mine().reps = $("reps").value = ""; }
+    if (!(r >= 1 && r <= Dial.MAX_REPS && r === Math.round(r))) { r = 0; mine().reps = $("reps").value = ""; }
     liftAt = test.id + unit;
     lift.set({ weight: w > 0 ? w : eg, weightSet: w > 0, reps: r || EASY_REPS, repsSet: r > 0, unit: unit, step: step, min: ends[0], max: ends[1] }, same && sheets.entry && sheets.entry.on);
   }

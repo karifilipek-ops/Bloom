@@ -1,0 +1,346 @@
+{
+ "slug": "shilajit",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": null,
+   "who": "No human trial of shilajit is retracted or under a concern. Retraction Watch has no shilajit, mumijo or momiai entry",
+   "in": "none of ours",
+   "effect_on_us": "none"
+  },
+  {
+   "pmid": "20815797",
+   "who": "Mirza 2011 (expression of concern; humic acid as a carrier for an epilepsy drug, lab and rats)",
+   "in": "none of ours",
+   "effect_on_us": "none"
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "26395129",
+   "doi": "10.1111/and.12482",
+   "how": "abstract",
+   "for": "Testosterone",
+   "confirms": true,
+   "note": "Beat placebo at 90 days. Our file read the full paper earlier; Wiley is blocked today, so the 484/583 and 582/445 values weren't rechecked, except 484 (Keller cites 4.84 ng/mL)"
+  },
+  {
+   "pmid": null,
+   "doi": "10.64898/2026.07.27.26358996",
+   "how": "abstract",
+   "for": "Testosterone, Muscle Strength, Fatigue, Endurance",
+   "confirms": true,
+   "note": "All percentages and effect sizes match. Full text blocked"
+  },
+  {
+   "pmid": null,
+   "doi": "10.64898/2026.10.23.26366294",
+   "how": "abstract",
+   "for": "Testosterone, Erectile Function, Libido, Fatigue, Sperm Quality",
+   "confirms": true,
+   "note": "All numbers match. Full text blocked"
+  },
+  {
+   "pmid": "41613504",
+   "doi": "10.7759/cureus.102372",
+   "how": "full_text",
+   "for": "Testosterone counter-evidence, side effects, authors' employer",
+   "confirms": true,
+   "note": "394 to 383 ng/dL, 7 of 25 with mild events. Yadav, Shah, Gupta and Pandey work for the maker"
+  },
+  {
+   "pmid": "30728074",
+   "doi": "10.1186/s12970-019-0270-2",
+   "how": "full_text",
+   "for": "Muscle Strength",
+   "confirms": true,
+   "note": "No group effect in 63 men; the 9% vs 16% is from the stronger half only, 10 per group"
+  },
+  {
+   "pmid": "35933897",
+   "doi": "10.1016/j.phymed.2022.154334",
+   "how": "abstract",
+   "for": "Bone Density",
+   "confirms": true,
+   "note": "D; the full paper couldn't move one trial of 60"
+  },
+  {
+   "pmid": "20078516",
+   "doi": "10.1111/j.1439-0272.2009.00956.x",
+   "how": "abstract",
+   "for": "Sperm Quality",
+   "confirms": true,
+   "note": "+61.4% in 28 men, before and after"
+  },
+  {
+   "pmid": "18728265",
+   "doi": "10.1001/jama.300.8.915",
+   "how": "full_text",
+   "for": "Heavy Metals",
+   "confirms": true,
+   "note": "10.5 µg/g lead; 20.7% of 193 products; 75% claimed GMP or metal testing"
+  },
+  {
+   "pmid": "39827344",
+   "doi": "10.1186/s13065-025-01384-7",
+   "how": "full_text",
+   "for": "Heavy Metals",
+   "confirms": true,
+   "note": "5 of 6 supplements, up to 0.5 µg/g and 0.095 µg a tablet"
+  },
+  {
+   "pmid": "23710181",
+   "doi": "10.1155/2013/628397",
+   "how": "full_text",
+   "for": "Heavy Metals",
+   "confirms": true,
+   "note": "Shilajit 0.760 and 0.686 µg/g mercury"
+  },
+  {
+   "pmid": "34800280",
+   "doi": "10.1007/s12011-021-03014-4",
+   "how": "abstract",
+   "for": "Heavy Metals",
+   "confirms": true,
+   "note": "Matches"
+  },
+  {
+   "pmid": "38393486",
+   "doi": "10.1007/s12011-024-04109-4",
+   "how": "abstract",
+   "for": "Heavy Metals",
+   "confirms": true,
+   "note": "Matches"
+  },
+  {
+   "pmid": "42364294",
+   "doi": "10.1016/j.jtemb.2026.127913",
+   "how": "abstract",
+   "for": "Heavy Metals",
+   "confirms": true,
+   "note": "12 samples under toxicity thresholds"
+  },
+  {
+   "pmid": "30863761",
+   "doi": "10.12998/wjcc.v7.i5.623",
+   "how": "full_text",
+   "for": "Side effects",
+   "confirms": true,
+   "note": "400 to 800 mg a day; the severe reaction came the next day, with other possible triggers"
+  },
+  {
+   "pmid": "29933704",
+   "doi": "10.1080/09513590.2018.1480713",
+   "how": "abstract",
+   "for": "Side effects",
+   "confirms": true,
+   "note": "Matches"
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/testosterone/plain_english, last part of the third sentence",
+   "now": "All three tested a company's own product, and the maker paid for at least one.",
+   "should_be": "All three tested a company's own product. The maker paid for one, and people who work for the maker worked on the other two.",
+   "why": "The two newer trials aren't independent, and the page only hints at it. Both have the same first and last authors as the brand's pilot, where PubMed lists them as staff of the company that makes the resin",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "41613504",
+     "doi": "10.7759/cureus.102372",
+     "quote": "Research and Development, Amaara Botanicals Private Limited, Gurugram, IND. (PubMed affiliation of Divya Yadav and Karan M Shah). Participants received TruBlk™ Shilajit Resin (Amaara Botanicals Private Limited, Gurugram, India)"
+    },
+    {
+     "pmid": null,
+     "doi": "10.64898/2026.07.27.26358996",
+     "quote": "OpenAlex author list: Divya Yadav (first), Karan M Shah (last, corresponding)"
+    },
+    {
+     "pmid": null,
+     "doi": "10.64898/2026.10.23.26366294",
+     "quote": "OpenAlex author list: Divya Yadav (first), Karan M Shah (last, corresponding)"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "funding_or_coi on every use of DOI 10.64898/2026.07.27.26358996 and 10.64898/2026.10.23.26366294 (all rows and forms); and rows/fatigue/grade_reason",
+   "now": "Tests one company's own branded resin, and lead author Divya Yadav also ran that brand's earlier pilot. Preprint, not peer reviewed. We couldn't open the full paper to see who paid. | Both trials look good, but they come from the same research group, test the same brand and haven't been peer reviewed.",
+   "should_be": "Tests one company's own branded resin. The first and last authors are listed as staff of that company, Amaara Botanicals, in its earlier pilot study. Preprint, not peer reviewed. We couldn't open the full paper to see who paid. | Both trials look good, but people who work for the brand worked on them, and they haven't been peer reviewed.",
+   "why": "Same as c1. 'Same research group' reads as if it were an outside lab",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "41613504",
+     "doi": "10.7759/cureus.102372",
+     "quote": "Research and Development, Amaara Botanicals Private Limited, Gurugram, IND. (PubMed affiliation of Divya Yadav and Karan M Shah). Participants received TruBlk™ Shilajit Resin (Amaara Botanicals Private Limited, Gurugram, India)"
+    },
+    {
+     "pmid": null,
+     "doi": "10.64898/2026.07.27.26358996",
+     "quote": "OpenAlex author list: Divya Yadav (first), Karan M Shah (last, corresponding)"
+    },
+    {
+     "pmid": null,
+     "doi": "10.64898/2026.10.23.26366294",
+     "quote": "OpenAlex author list: Divya Yadav (first), Karan M Shah (last, corresponding)"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/heavy-metals/groups, 'Sold with no lab report' (last sentence)",
+   "now": "Today's products may differ.",
+   "should_be": "In 2024, the testing company ConsumerLab checked eight products. Metals were low if you take one dose a day, but some would pass strict lead limits if you take more than one.",
+   "why": "Our only lead figure for a finished product is from 2005. This is the newest shop test we could open. It warns about more than one dose a day, and the page says most trials used two (ConsumerLab means the label's serving). It has no DOI, so name it in the text only, as psyllium does",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": null,
+     "quote": "ConsumerLab, 26 Sep 2024: Lead, cadmium, arsenic and mercury levels for all products were beneath levels of concern if taken as single dose per day. https://www.consumerlab.com/news/shilajit-supplements-found-to-contain-high-amounts-of-fulvic-acid/09-26-2024/"
+    },
+    {
+     "pmid": null,
+     "doi": null,
+     "quote": "ConsumerLab review page: some products would exceed strict limits on lead if taken more than once per day. https://www.consumerlab.com/reviews/shilajit/shilajit-supplements/"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Scite check pending: its limit was used up. DOIs were checked in OpenAlex: all 2",
+   "verdict": "settled",
+   "note": "All our sources were compared with the whole Retraction Watch database on 2026-12-29"
+  },
+  {
+   "line": "The two TruBlk trials are preprints from 2026 and were read as abstracts only (m",
+   "verdict": "accept",
+   "note": "Part settled: PubMed lists the first and last authors as staff of Amaara Botanicals, which makes TruBlk (see c1, c2). ng/dL values and the sperm subset stay unknown because medrxiv.org is blocked; the page says the abstracts give no ng/dL and that sperm was a side test"
+  },
+  {
+   "line": "Testosterone could be argued as D (too little research), since two of three tria",
+   "verdict": "accept",
+   "note": "A judgement call. C follows the rubric: three trials all beat placebo, serious concerns, d 0.43 and 0.44 count as small. The page calls the proof weak"
+  },
+  {
+   "line": "Pandit 2016: the groups differed at the start (484 vs 582 ng/dL) and placebo fel",
+   "verdict": "accept",
+   "note": "The page shows both starting values and says we can't tell how much was shilajit. The full paper couldn't be reopened today (Wiley blocked)"
+  },
+  {
+   "line": "Not shown to visitors: Patil 2023 prints 0.017 ± 0.0015% lead (170 ppm) for a pu",
+   "verdict": "accept",
+   "note": "Rightly kept off the page. Only the authors can settle it, and Caution stands without it"
+  },
+  {
+   "line": "Saper 2008: the 10.5 ppm lead figure is from Table 3. The table marks its one sh",
+   "verdict": "accept",
+   "note": "Table 3 reread in full: shilajit 10.5 µg/g lead, marked rasa shastra, maker claims GMP or testing for metals. Our wording matches. The correction notice itself wasn't in what PubMed gave"
+  },
+  {
+   "line": "The FDA benchmark of 8.8 mcg covers females of childbearing age and 2.2 mcg cove",
+   "verdict": "accept",
+   "note": "The page says exactly who the two benchmarks cover"
+  },
+  {
+   "line": "Gummies: we read the abstract of one ShilAbsorb trial (66 active men, 60 days). ",
+   "verdict": "accept",
+   "note": "The page credits the mix, not shilajit, and doesn't count it"
+  },
+  {
+   "line": "Bone Density: we only read the abstract, which gives no size and no funder. We c",
+   "verdict": "accept",
+   "note": "PubMed has only the abstract, no free copy. One trial of 60 stays D whatever the size. The page says the abstract gives no size"
+  },
+  {
+   "line": "Niranjan 2016 (40 people with type 2 diabetes, 12 weeks) reported better vessel ",
+   "verdict": "accept",
+   "note": "Not on the page. The journal site is blocked, and it wouldn't change any row shown"
+  },
+  {
+   "line": "Sharma 2003 reports lower LDL and triglycerides at 2 g a day, but only compares ",
+   "verdict": "accept",
+   "note": "Before-and-after only, not on the page as a benefit"
+  },
+  {
+   "line": "A search summary says ConsumerLab tested eight products in 2024 and found metals",
+   "verdict": "settled",
+   "note": "ConsumerLab opened: eight products, low if taken once a day, some over strict lead limits if taken more often (see c3). It also notes another group's 'concerning' result in May 2026, with no product or amounts. Health Canada 2005 seen only as a search summary, site blocked; old, and it wouldn't change Caution"
+  },
+  {
+   "line": "The World Anti-Doping Agency list was not opened (site blocked). Check before la",
+   "verdict": "accept",
+   "note": "wada-ama.org is blocked. The page says to check the current list and use a certified batch, which is honest without it"
+  },
+  {
+   "line": "Iron overload: we found no human case or trial. The advice rests on iron being f",
+   "verdict": "accept",
+   "note": "The page gives it as caution, not as a proven harm"
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.medrxiv.org/content/10.64898/2026.07.27.26358996v1.full",
+   "would_settle": "Who paid, ng/dL values, whether the groups started equal",
+   "matters": true
+  },
+  {
+   "url": "https://www.medrxiv.org/content/10.64898/2026.10.23.26366294v1.full",
+   "would_settle": "Same, plus how the sperm subset was picked",
+   "matters": true
+  },
+  {
+   "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/and.12482",
+   "would_settle": "A second look at the starting values (already read in full for our file)",
+   "matters": false
+  },
+  {
+   "url": "https://www.canada.ca/en/news/archive/2005/07/health-canada-warns-consumers-not-use-certain-ayurvedic-medicinal-products.html",
+   "would_settle": "A 2005 warning naming shilajit capsules",
+   "matters": false
+  },
+  {
+   "url": "https://www.wada-ama.org/en/prohibited-list",
+   "would_settle": "Whether shilajit is banned in sport",
+   "matters": false
+  },
+  {
+   "url": "https://ijapr.in/index.php/ijapr/article/download/322/339",
+   "would_settle": "The 2016 diabetes trial, not on our page",
+   "matters": false
+  },
+  {
+   "url": "Scite read_fulltext (monthly limit reached until 2027-01-24)",
+   "would_settle": "The bone density paper and both preprints",
+   "matters": false
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "PubMed lists Yadav and Shah as staff of Amaara Botanicals, which makes TruBlk, in the January 2026 pilot. OpenAlex has the same two people as first and last (corresponding) authors of both preprints. Wording tightened to 'the brand's own staff are authors on the other two', in one sentence to stay within four. The preprints' own disclosure pages are blocked, so that limit stays in unsure. Grade stays C.",
+   "evidence_pmids": [
+    "41613504"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "Same evidence. Applied to every use of both preprints. Fatigue's reason now names the staff authors and one brand. The pilot's own funding line now says four of its six authors work for the maker (Yadav, Shah, Gupta, Pandey), so the notes agree. Grade stays D.",
+   "evidence_pmids": [
+    "41613504"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "partly",
+   "why": "Both ConsumerLab pages opened and say this. But 'some would pass strict lead limits' could be read as passing the test, so it now says 'go over'. The row's dose line said the risk depends on 'the product, not the dose', which this contradicts, so it now says both matter. The web page is named, not listed as a source. ConsumerLab says contamination 'was not an issue' at one dose a day; Caution still holds on the published tests.",
+   "evidence_pmids": []
+  }
+ ]
+}

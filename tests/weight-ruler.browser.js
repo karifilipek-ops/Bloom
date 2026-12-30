@@ -1,4 +1,4 @@
-// Browser test: the weight ruler a weigh-in is logged with (members.js weightRuler, drawn and moved by rank-lift.js) and
+// Browser test: the weight ruler a weigh-in is logged with (members.js weightRuler, drawn and moved by weigh-ruler.js) and
 // the site's touch rules: a double tap never zooms, a pinch does, and no field is small enough for an iPhone to zoom in on.
 //   Drags are real touches with the finger's own clock (CDP), as in where-do-you-rank.browser.js. A stand-in
 //   navigator.vibrate collects the ticks. Chromium only: how an iPhone ticks and zooms can't be tried here.

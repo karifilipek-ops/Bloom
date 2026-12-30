@@ -4,7 +4,7 @@
 //    main content, the footer is exactly what it is with the A11a block taken out of layout.js, and the Tiny V4 block
 //    is byte for byte the one tests/merge-guard.test.js pins (its md5).
 // 2. Both placements, each by serving layout.js with the FOOTER_LEGAL line rewritten (or as shipped, when it ships):
-//    signed out, at 390 and 1280, on home, the 8 calculators, the three legal pages and the Workout tracker (whose
+//    signed out, at 390 and 1280, on home, the tools, the three legal pages and the Workout tracker (whose
 //    shared footer is hidden, so layout.js puts its nav above the tab bar), the page shows Privacy, Health data and
 //    Terms, linking to BMLegal.PRIVACY_URL, HEALTH_DATA_URL and TERMS_URL (read from assets/js/legal.js). Each link
 //    resolves 200, is at least 48px tall, is visible after the entrance animations settle (not covered, not
@@ -34,14 +34,14 @@ const L = sb.window.BMLegal;
 const WANT = [["Privacy", L.PRIVACY_URL], ["Health data", L.HEALTH_DATA_URL], ["Terms", L.TERMS_URL]];
 
 const CALCS = ["/calorie-calculator-tdee/", "/protein-calculator-1/", "/vo2-max-calculator/", "/1-rep-max-calculator/",
-  "/muscle-gain-potential-calculator/", "/how-long-should-i-diet-calculator/", "/where-do-you-rank/"];
+  "/muscle-gain-potential-calculator/", "/how-long-should-i-diet-calculator/", "/where-do-you-rank/", "/supplement-research-index/"];
 // pages whose shared footer is hidden (lift.css) or absent: their own nav.bm-legal, no footer placement or scene
-// The Supplement Research Index and the coming-soon pages carry the links as static markup
-const STATIC_NAV = ["/supplement-research-index/", "/coming-soon/habit-tracker/", "/coming-soon/trending-weight-tracker/"];
+// The coming-soon pages carry the links as static markup
+const STATIC_NAV = ["/coming-soon/habit-tracker/", "/coming-soon/trending-weight-tracker/"];
 const OWN_NAV = ["/workout-tracker/"].concat(STATIC_NAV);
 const PAGES = ["/"].concat(CALCS, ["/privacy/", "/terms/", "/consumer-health-data/", "/workout-tracker/"], STATIC_NAV);
 // pages without layout.js: with the switch off they show no legal links, exactly as before A11a
-const NO_LAYOUT = ["/supplement-research-index/", "/coming-soon/habit-tracker/", "/coming-soon/trending-weight-tracker/"];
+const NO_LAYOUT = ["/coming-soon/habit-tracker/", "/coming-soon/trending-weight-tracker/"];
 const ALL_PAGES = PAGES.concat(NO_LAYOUT);
 const A11A_MARK = "  // Legal links in the footer (X6, A11a)";
 // The single footer Privacy link as A11b (claude/privacy-link) adds it, right after the Tiny V4 block.

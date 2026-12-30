@@ -1,0 +1,247 @@
+{
+ "slug": "l-theanine",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "34737849",
+   "who": "Ye 2021, L-theanine in cerebral ischemia-reperfusion injury (J Healthc Eng), retracted 18 Oct 2023",
+   "in": "none of ours",
+   "effect_on_us": "Not cited anywhere in our file. It is a 30-patient cerebral ischemia study whose outcomes (rADC on MRI, serum NSE, neurological function score) are not outcomes on our page, and it is not in the pooled outcomes of the reviews we lean on (Matyus cognition in healthy adults, Payne cognition/mood/sleep in healthy participants, Bulman sleep, Moshfeghinia mental disorders, Cotter sleep). Gerolymos 2026 pools stress, anxiety, depressive symptoms, fatigue, reaction time and attention, none of which this trial measured, but its trial list is paywalled, so inclusion cannot be ruled out by reading. Retraction Watch for l-theanine returns only this record and the PubMed hasretractionin/hasexpressionofconcernin search returns only this PMID, so no counted trial of ours is retracted or under an expression of concern."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "41227106",
+   "doi": "10.3390/jcm14217710",
+   "how": "full_text",
+   "for": "Reaction Time: the 15.2 ms pooled figure, its pool size and GRADE certainty",
+   "confirms": false,
+   "note": "MD -15.20 ms (CI -28.99 to -1.41) and GRADE Low confirmed, but the pool is four studies / 125 participants (five l-theanine arms, Dodd counted twice), not '5 trials, 148 adults'. 148 is the review total across all three endpoints. Simple RT MD -0.46 ms and Stroop MD -37.38 ms are Matyus's, GRADE very low."
+  },
+  {
+   "pmid": "40314930",
+   "doi": "10.1093/nutrit/nuaf054",
+   "how": "full_text",
+   "for": "Reaction Time and Cognition: Payne's theanine-alone numbers",
+   "confirms": true,
+   "note": "CR time first hour SMD -0.35 (-0.61,-0.10) re-expressed -18.17 ms; the 200 mg sensitivity pool -0.32 (-0.64, 0.01) does include no difference; RVIP accuracy 400 mg SMD 0.17, 1.21% (0.75, 1.67). Row text matches."
+  },
+  {
+   "pmid": "31623400",
+   "doi": "10.3390/nu11102362",
+   "how": "full_text",
+   "for": "Sleep Quality: the 1.34 point PSQI gap the D grade rests on",
+   "confirms": true,
+   "note": "Table 2: PSQI change -1.37 +/- 2.81 on theanine vs -0.03 +/- 2.08 on placebo, p = 0.073; sleep latency subscale p = 0.0499. Gap of 1.34 on a 0 to 21 scale is correct and sits under our 1.5 trivial line, so the D holds. SDS p = 0.084 and verbal fluency lower-half p = 0.002 also as written."
+  },
+  {
+   "pmid": "38846134",
+   "doi": "10.25259/IJPC_89_2023",
+   "how": "full_text",
+   "for": "Sleep Quality: the cancer-patient win counted as a benefit",
+   "confirms": true,
+   "note": "L-theanine 200 mg beat placebo on the Athens Insomnia Scale at day 7 and 14 (p < 0.005) and melatonin 3 mg beat theanine. 120 randomized, 7 dropouts."
+  },
+  {
+   "pmid": "34562208",
+   "doi": "10.1007/s40120-021-00284-x",
+   "how": "full_text",
+   "for": "Cortisol: the single-dose drop counted as a benefit",
+   "confirms": true,
+   "note": "Between-group p < 0.001 confirmed, but the absolute gap is small: change -2.35 +/- 2.23 on theanine vs -2.10 +/- 1.94 on placebo (within-group -42.4% vs -32.6%), n = 16. State anxiety and VAS stress showed no post-dose difference, as the row says."
+  },
+  {
+   "pmid": "38758503",
+   "doi": "10.1007/s40120-024-00624-7",
+   "how": "abstract",
+   "for": "the 400 mg, 28 day, 30 adult trial quoted in six rows",
+   "confirms": true,
+   "note": "Thirty healthy adults with moderate stress, 400 mg/day, 28 days; no between-group cortisol difference; decreased time asleep and reduced light sleep versus placebo. Dose, size and direction as the rows state."
+  },
+  {
+   "pmid": "16759779",
+   "doi": "10.1016/j.fct.2006.03.014",
+   "how": "abstract",
+   "for": "safety/upper_limit: the rat kidney tumour sentence",
+   "confirms": true,
+   "note": "Increased renal tubular cell adenomas in high-dose females only, judged more consistent with genetic predisposition than organ toxicity; NOAEL 4000 mg/kg/day."
+  },
+  {
+   "pmid": "22214254",
+   "doi": null,
+   "how": "abstract",
+   "for": "Sleep Quality and Falling Asleep: the ADHD trial",
+   "confirms": true,
+   "note": "98 boys, 400 mg/day Suntheanine, 6 weeks: higher sleep percentage and efficiency, sleep latency unchanged, parent questionnaire did not track the actigraphy."
+  },
+  {
+   "pmid": "36596553",
+   "doi": "10.3177/jnsv.68.540",
+   "how": "abstract",
+   "for": "Stress: whether Furushima is a blend we should not count",
+   "confirms": true,
+   "note": "The trial has a theanine-alone arm (200 mg) that beat placebo on salivary alpha-amylase at 15 min (p = 0.02), so counting it is consistent with the row's own basis. The 120 is the whole trial across three arms, not the theanine arm."
+  },
+  {
+   "pmid": "38975711",
+   "doi": "10.1080/10253890.2024.2375588",
+   "how": "abstract",
+   "for": "Stress and Anxiety: the shooter-drill trial counted as none",
+   "confirms": true,
+   "note": "Separate arms, theanine 200 mg n = 25 of 80; neither theanine nor tyrosine moved stress markers. Counted correctly as no effect; the 80 is the whole trial."
+  },
+  {
+   "pmid": "42410082",
+   "doi": "10.1038/s41380-026-03727-9",
+   "how": "abstract",
+   "for": "Reaction Time, Stress, Anxiety, Depression Symptoms: the 31-trial pooled numbers",
+   "confirms": true,
+   "note": "All four pooled figures quoted in our rows match the abstract (choice RT SMD 0.51, acute stress 0.31 driven by high risk of bias, depression 0.69 with one outlier excluded, psychotic anxiety 0.54, no serious adverse events). The trial counts behind each pool are still not readable: the paper is closed access and both routes to it failed."
+  },
+  {
+   "pmid": "40056718",
+   "doi": "10.1016/j.smrv.2025.102076",
+   "how": "abstract",
+   "for": "Sleep Quality and Falling Asleep pooled numbers",
+   "confirms": true,
+   "note": "Via OpenAlex: 19 articles, 897 participants; sleep onset latency SMD 0.15 (0.01, 0.29) n = 10; sleep quality SMD 0.43 (0.04, 0.83) n = 12; authors note the lack of studies on pure L-theanine. Full text behind sciencedirect, which the session cannot reach."
+  },
+  {
+   "pmid": "43242913",
+   "doi": "10.1016/j.jpsychires.2026.12.048",
+   "how": "abstract",
+   "for": "newer evidence check on the sleep and ADHD rows",
+   "confirms": true,
+   "note": "December 2026 systematic review of drugs for ADHD-related sleep problems: melatonin and ramelteon helped, while L-theanine and methylphenidate showed limited efficacy. Agrees with our D grades, so nothing changes."
+  },
+  {
+   "pmid": "42176572",
+   "doi": "10.1016/j.nutres.2026.04.007",
+   "how": "abstract",
+   "for": "newer evidence check on Reaction Time",
+   "confirms": true,
+   "note": "2026 esports trial, 15 athletes, caffeine + theanine versus caffeine alone, single-blind, no theanine-only arm, so it adds nothing to the theanine-alone count. Auditory reaction time improved versus caffeine alone; visual did not."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/reaction-time/effect_number",
+   "now": "Matyus 2025, 5 trials, 148 adults: visual recognition reaction time 15.2 ms faster (95% CI 1.4 to 29.0 ms faster).",
+   "should_be": "Matyus 2025, 4 trials, 125 adults (5 theanine arms): visual recognition reaction time 15.2 ms faster (95% CI 1.4 to 29.0 ms faster).",
+   "why": "The 15.2 ms pool is four trials and 125 participants. 148 is the review's total across all three endpoints, and the 5 in the GRADE table comes from Dodd contributing two theanine arms. As written it overstates how much evidence sits behind the one number the B grade leans on.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "41227106",
+     "doi": "10.3390/jcm14217710",
+     "quote": "A total of four studies involving 125 participants were included in the statistical analysis of the time required to process visual stimuli"
+    },
+    {
+     "pmid": "41227106",
+     "doi": "10.3390/jcm14217710",
+     "quote": "Two different l-theanine arms were used in the plots from the study by Dodd et al., so here we count this study as two."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/reaction-time/effect_number",
+   "now": "Gerolymos 2026, 31 trials: choice reaction time SMD 0.51 (95% CI 0.25 to 0.77). Simple reaction time: 0.46 ms, no change.",
+   "should_be": "Gerolymos 2026, 31 trials: choice reaction time SMD 0.51 (95% CI 0.25 to 0.77). Simple reaction time, Matyus 2025: 0.46 ms, no change.",
+   "why": "The 0.46 ms simple reaction time figure is Matyus's mean difference, not Gerolymos's. Sitting unattributed after the Gerolymos sentence it reads as a second result from the 31-trial review, which reports standardized effects and gives no simple reaction time figure in what we could read.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "41227106",
+     "doi": "10.3390/jcm14217710",
+     "quote": "The effects of l-theanine were non-significant on reaction time to a simple stimulus (MD: -0.46 ms; 95% [CI: -15.65; 14.73])"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Fatigue: Gerolymos 2026 pooled the trials and found no effect, but the review is",
+   "verdict": "accept",
+   "note": "No Fatigue row exists and Gerolymos's trial list is not readable. Its finding (no effect on fatigue) is already quoted as counter-evidence, and nothing a visitor sees turns on it."
+  },
+  {
+   "line": "Bulman 2025 (sleep) and Cotter 2026 (sleep) are both abstract only behind paywal",
+   "verdict": "accept",
+   "note": "Bulman's pooled numbers were re-confirmed from the OpenAlex abstract this run and match the rows. Both full texts are behind hosts this session cannot reach, so the trial-by-trial split cannot be checked; the rows already say most of that pool used blends."
+  },
+  {
+   "line": "Gerolymos 2026, the newest and largest meta-analysis, is abstract only. Its tria",
+   "verdict": "matters",
+   "note": "Still open and it is the one that could move a letter. The Depression Symptoms row grades D on a hand count of 3 while quoting a significant pooled SMD 0.69 from the same review. Settling it needs the trial count behind that pool, which is in the paywalled paper; nature.com and sciencedirect.com do not resolve here and the Scite monthly call limit is used up."
+  },
+  {
+   "line": "Buzdagli 2026 and Sangmanee 2025 report between-group results only for outcomes ",
+   "verdict": "accept",
+   "note": "Searched OpenAlex for both this run and neither is indexed, so neither can be opened from here. Both are counted as no effect, which is the conservative direction for a benefit count, and both are described in the rows as not reporting a theanine-versus-placebo result."
+  },
+  {
+   "line": "Ramani 2024 is a cannabidiol drink trial, but it has a theanine-only arm (24 peo",
+   "verdict": "accept",
+   "note": "The abstract does confirm a theanine-only arm (n = 24) against a calorie-matched placebo (n = 25) with no change in anxiety, fatigue or cognition, and it is counted as no effect. The missing dose is a real limit but the page is honest without it."
+  },
+  {
+   "line": "Dose matters more than we can pin down. 50 mg did nothing, 400 mg did the most o",
+   "verdict": "accept",
+   "note": "Payne's dose rows confirm the pattern the file describes (the 100 mg and 400 mg sensitivity pools clear no difference on choice reaction time, the 200 mg pool does not), and the dosing text already says so. Nothing further is resolvable without new trials."
+  },
+  {
+   "line": "Several of the positive trials, especially on sleep and cortisol, were funded by",
+   "verdict": "accept",
+   "note": "Funding is flagged on each affected source and in the rows. Confirmed again this run for Moulin and Evans (KGK Science, Ethical Naturals) and for Lyon and Hidese (Taiyo Kagaku)."
+  },
+  {
+   "line": "The 2004 product test that found D-theanine in five of six products is old. Nobo",
+   "verdict": "accept",
+   "note": "Nothing newer found; the forms text already says current purity is unknown."
+  },
+  {
+   "line": "No human pregnancy or breastfeeding data was found in targeted searching. The tr",
+   "verdict": "accept",
+   "note": "Second reader: the 'settled' note here was about the pending Scite check, not pregnancy. No human pregnancy data is a real gap that can't be closed, so the line stays in the data file."
+  },
+  {
+   "line": "Scite check pending: the Scite daily call limit was reached (it resets 2026-12-2",
+   "verdict": "settled",
+   "note": "Every source was compared with the whole Retraction Watch database on 2026-12-29. PubMed's retraction and concern search, run again by the second reader, returns only PMID 34737849, which we don't cite. Line removed from the data file."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.nature.com/articles/s41380-026-03727-9",
+   "would_settle": "How many trials sit behind Gerolymos 2026's depression pool (SMD 0.69) and its anxiety and stress pools, which is what the Depression Symptoms D grade and the Stress C grade turn on. The host does not resolve in this session and Scite's monthly read limit is exhausted.",
+   "matters": true
+  },
+  {
+   "url": "https://www.sciencedirect.com/science/article/pii/S1087079225000292",
+   "would_settle": "Which of Bulman 2025's 12 sleep-quality trials used pure L-theanine rather than a blend, i.e. whether a pure-theanine subgroup would change the Sleep Quality effect from trivial. The host does not resolve in this session.",
+   "matters": true
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "partly",
+   "why": "Read Matyus 2025 in full. The 15.2 ms pool is 4 trials and 125 people; 148 and 5 trials are the whole review, so the fix holds. '5 theanine arms' was left out: Dodd's two arms are the same 50 mg dose in two groups of caffeine users, which tells a reader nothing. One thing the proposal missed was added: 15.2 ms uses the 400 mg arm of Dassanayake 2023. With its 200 mg arm the pool is 14.84 ms (0.56 to 29.12), and with its 100 mg arm 9.26 ms and not significant (23.33 faster to 4.80 slower). Grade worked out again: small, 14 trials, moderate consistency, some concerns = B, unchanged. The 'about 15 thousandths of a second' line still holds, since Payne's separate pool gives about 18 ms.",
+   "evidence_pmids": [
+    "41227106"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "partly",
+   "why": "The 0.46 ms figure is Matyus's (95% CI 15.65 faster to 14.73 slower), so it now sits with Matyus's other number. The 'Gerolymos 2026, 31 trials' wording the proposal kept has the same fault as c1: the abstract gives 31 trials for the whole review and no count for choice reaction time. It now says 'a review of 31 trials in all'. The SMD 0.51 (0.25 to 0.77) matches the abstract. No effect on the grade.",
+   "evidence_pmids": [
+    "41227106",
+    "42410082"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,492 @@
+{
+ "slug": "tart-cherry",
+ "reviewed": "2026-12-23",
+ "visitor_conclusion": "Tart cherry juice or concentrate might help strength come back a bit sooner if I start days before a race or brutal session, but the evidence is shaky, and I shouldn't buy it for sleep, gout, soreness or blood pressure.",
+ "right_conclusion": true,
+ "blind_grades": [
+  {
+   "claim": "Recovery",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "moderate",
+   "my_studies": 14,
+   "why_if_different": "Same grade. I started from Zhu's 14 strength trials; the page's own count of 24 (8 benefit, 2 split, 14 none) is fuller and I accept it."
+  },
+  {
+   "claim": "Muscle Soreness",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 22,
+   "why_if_different": "Same grade. I counted Zhu's 22 trials; the page dropped a blend and added five more."
+  },
+  {
+   "claim": "Muscle Damage",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 11,
+   "why_if_different": "Same grade. I used the 11 trials in Zhu, the page uses the 9 pooled in Daab, which the rubric prefers."
+  },
+  {
+   "claim": "Sleep Quality",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 10,
+   "why_if_different": "Same grade and count."
+  },
+  {
+   "claim": "Endurance",
+   "ours": "C",
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 10,
+   "why_if_different": "Ours is right. I gave B from the clear 10-trial pool with I2 0%. Only 4 of 10 performance trials in the 2026 review were positive and two of those were weak designs, so low consistency and C is fair."
+  },
+  {
+   "claim": "Inflammation",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 11,
+   "why_if_different": "Same grade and count."
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 9,
+   "why_if_different": "Same grade and count. One older review of cherry juice shows a 3 mmHg drop, over the trivial line, but the newer nine-trial pool does not, so D stands."
+  },
+  {
+   "claim": "Blood Glucose",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "trivial",
+   "my_studies": 10,
+   "why_if_different": "Same grade. The study count on both sides is a whole-review total (see F6)."
+  },
+  {
+   "claim": "Uric Acid",
+   "ours": "C",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 10,
+   "why_if_different": "I gave D because about three quarters of trials found nothing. The one pooled result is clear and just over the 0.2 line, so C with low consistency is allowed by the rubric. I would accept C, but the effect label should be mixed (see F3)."
+  },
+  {
+   "claim": "Gout Flares",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 4,
+   "why_if_different": "Same grade. I called it too little research, the page calls it no effect. With four null trials the rubric supports the page."
+  },
+  {
+   "claim": "Joint Pain",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 3,
+   "why_if_different": "Same grade and count."
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 10,
+   "why_if_different": "Same grade. The study count is a whole-review total (see F6)."
+  },
+  {
+   "claim": "Cognition",
+   "ours": "D",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 3,
+   "why_if_different": "Ours is right. Three small trials with split results fit too little research, which is a D. I had used the fewer-than-4-trials rule for a C."
+  },
+  {
+   "claim": "Kidney Function",
+   "ours": "Caution",
+   "mine": "Caution",
+   "my_effect": "rare case reports in kidney disease; no harm in trials",
+   "my_studies": 3,
+   "why_if_different": "Same grade. I found three controlled trials with creatinine, the page found a fourth (Sinclair 2022)."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Forms (Juice) and Dose and safety (typical)",
+   "problem": "The page says an 8 oz glass of pure tart cherry juice has about 23 g of carbs, and two glasses about 46 g. The 23 g comes from the diluted drink made up for Martin 2019 (96 g per litre), not from juice people buy. Search results for store labels of 100% tart cherry juice show about 31 to 34 g and 130 to 140 calories per 8 oz, and a site republishing USDA data lists 37 g and 159 calories per 269 g cup. The page understates the sugar load by roughly a third, in the place people with diabetes are told to look. Juice calories are never given.",
+   "fix": "Change to about 31 to 37 g of carbs and 130 to 160 calories a glass, so roughly 62 to 74 g and 260 to 320 calories for two. Cite a USDA entry or product label, and say Martin's trial drink was weaker.",
+   "evidence_pmids": [
+    "31037275"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "medium",
+   "where": "Muscle Damage",
+   "problem": "The row says a 2026 review looked at 11 trials 'and not one found a difference', and the counter-evidence says 'None in favor'. That is true of the review's 11, but Hooper 2021, which the page counts under Recovery and Soreness, is outside that set and found lower creatine kinase on tart cherry extract right after exercise (296 vs 491) and at 3 hours.",
+   "fix": "Keep D. Put Hooper 2021 in the counter-evidence and say one small trial found lower levels in the first hours, with 13 men.",
+   "evidence_pmids": [
+    "34126996",
+    "42146083"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "Uric Acid: effect label",
+   "problem": "The effect reads 'Small' while the text says not to count on it, most trials found nothing, and it isn't a flat no. Muscle Soreness on the same page has the same pattern (about 80% null trials, some pooled results just clear) and is labelled 'Mixed'. The only pooled result covers 4 trials and barely clears zero.",
+   "fix": "Set the effect to mixed. The grade stays C.",
+   "evidence_pmids": [
+    "42242852",
+    "31891407",
+    "31037275"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Uric Acid groups and the 'cures gout' myth",
+   "problem": "'50 people tried four doses', '37 took it daily for 12 months', '14 took it for 4 months' and 'When 50 people with gout took concentrate' all count the comparison groups as cherry users. Stamp randomized 50 people to placebo or one of four doses. The page's own Gout Flares row shows only 9 of Schlesinger's 14 were on cherry.",
+   "fix": "Say 'in a trial of 50 people', 'a trial of 37' and 'a trial of 14, 9 of them on cherry'.",
+   "evidence_pmids": [
+    "31891407"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Blood Glucose, Blood Pressure and LDL: Chai 2018",
+   "problem": "The page says blood sugar 'went up' and that blood sugar and triglycerides 'rose at the same time'. The abstract only reports that both were higher than in the control group at the end. It names a treatment by time effect for systolic pressure and LDL alone, so a rise isn't shown.",
+   "fix": "Write 'ended about 8 mg/dL higher than the control group' in all of these places, or open the full text and quote the change from baseline.",
+   "evidence_pmids": [
+    "29862410"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Blood Glucose and LDL Cholesterol: study counts",
+   "problem": "Both rows show 10 studies, which is the total for the whole Moosavian review. The rubric says never to use a whole-review total, and the file's own notes admit the true counts may be lower. A visitor sees a firm 10.",
+   "fix": "Hand count the controlled trials that measured each one and list them in counted_trials. The grades won't change.",
+   "evidence_pmids": [
+    "36038032",
+    "38759306"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Kidney Function: main text",
+   "problem": "The visible reason says both men took 'cherry concentrate every day'. Only the expanded group line says one case was black cherry and the other report doesn't name the cherry. Neither is confirmed as tart cherry, which matters for judging the warning.",
+   "fix": "Add to the visible reason: 'One was black cherry and the other report doesn't say which kind.' Keep Caution.",
+   "evidence_pmids": [
+    "24290246",
+    "30963415"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "Dose and safety: side effects",
+   "problem": "A bigger set of dropouts is missing. In Schumacher 2013, which the page uses in three rows, four people left because of side effects during the cherry juice phase and three during placebo. The section instead lists single dropouts from 'two other trials' with no source given for them.",
+   "fix": "Add the Schumacher figures with the placebo comparison, and add sources for the other two trials.",
+   "evidence_pmids": [
+    "23727631",
+    "34275765"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "Bottom line against Dose and safety (timing)",
+   "problem": "The top line says it's worth a try if you're 'facing a brutal block'. The timing advice says daily use through a building phase isn't a clear win. A lifter reads a block as a building phase, so the two clash.",
+   "fix": "Change the top line to 'a race, a tournament or one brutal session' and leave training blocks to the timing advice.",
+   "evidence_pmids": [
+    "35119142"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "low",
+   "where": "Sleep Quality: example",
+   "problem": "'34 people with sleep trouble' leaves out that they all had overweight or obesity.",
+   "fix": "Add 'with overweight or obesity'.",
+   "evidence_pmids": [
+    "39683518"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "low",
+   "where": "Sleep Quality: size and melatonin",
+   "problem": "The gains in minutes (84 in 8 older adults with insomnia, 34 in 20 healthy adults) sit only in the group lines. The melatonin myth also skips Howatson 2012, which did find more melatonin in urine.",
+   "fix": "Put the 84 minutes and the 8 people in the main text, and mention the urine result beside the pooled result that found no change.",
+   "evidence_pmids": [
+    "28901958",
+    "22038497"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "low",
+   "where": "Myth: paid for by the cherry industry",
+   "problem": "13 of 28 trials with industry money is right, but the same table lists 4 more as not reporting who paid.",
+   "fix": "Add 'and 4 more didn't say who paid'.",
+   "evidence_pmids": [
+    "42146083"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Recovery",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Says it seems to improve exercise recovery, on low-quality evidence with few studies showing a clear benefit.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Muscle Soreness",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Says some studies found less soreness, not all.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Muscle Damage",
+   "our_grade": "D",
+   "their_grade": "D",
+   "their_view": "Creatine kinase listed as no effect.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Sleep Quality",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Says it may possibly improve sleep quality and also covers the null powder trial.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Endurance",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Only a proposed mechanism was visible.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Inflammation",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Its summary of a recovery meta-analysis reports no clear effect on inflammation.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Blood Pressure",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing visible.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Blood Glucose",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Warns that juice blends and concentrates can raise blood sugar.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Uric Acid",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Says it lowers uric acid in healthy people but not in people with gout.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Gout Flares",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Calls results conflicting: no effect over 28 days, fewer flares over 4 months in a second trial. Wants more evidence.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Joint Pain",
+   "our_grade": "D",
+   "their_grade": "C",
+   "their_view": "Moderate improvement in pain, for joint pain from aromatase inhibitors only. Our row covers three kinds of joint pain.",
+   "agree": "partly"
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing visible.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Cognition",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Listed as an outcome, but no grade was visible.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Kidney Function",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Flags a risk for people with chronic kidney disease, from case reports with other cherry concentrates.",
+   "agree": "yes"
+  }
+ ],
+ "overall": {
+  "accuracy": 8,
+  "clarity": 8,
+  "organization": 9,
+  "ready": "after fixes"
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Juice is now 25 to 37 g of carbs and 100 to 160 calories a glass, and 50 to 74 g and 200 to 320 calories for two, everywhere it appears. The low end is below the 31 g suggested because one store label (Cheribundi) shows 25 g. The cited source is Gao 2024, a trial that lists a store juice (about 33 to 35 g and 162 calories per 8 oz). Labels and USDA figures were read in search results only. The page says Martin 2019 used a weaker drink.",
+   "evidence_pmids": [
+    "39141644",
+    "31037275"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "partly",
+   "what": "Hooper 2021 is now in the reason, groups and counter-evidence, and the grade stays D. Disputed: the 3-hour result. The paper's own table shows creatine kinase at 297 on cherry and 269 on placebo at 3 hours, so only the result right after exercise favors cherry.",
+   "evidence_pmids": [
+    "34126996",
+    "42146083"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Effect is now mixed with low consistency, and the grade stays C. The reason is worded like Muscle Soreness.",
+   "evidence_pmids": [
+    "42242852",
+    "31891407",
+    "31037275"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "All the lines named now say \"a trial of\". The same fix was made in Gout Flares, Joint Pain, Blood Pressure, LDL and Cognition.",
+   "evidence_pmids": [
+    "31891407"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Blood Glucose, Blood Pressure and LDL now say blood sugar ended higher than in the control group, not that it rose.",
+   "evidence_pmids": [
+    "29862410"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Both rows are hand counted and shown as floors: Blood Glucose 14+ (1 better, 1 worse, 12 none) and LDL 9+ (2 better, 7 none). Blood Pressure stays at 9: the trial table in Norouzzadeh 2023 lists nine trials with systolic pressure.",
+   "evidence_pmids": [
+    "32789528",
+    "29862410",
+    "42221777",
+    "37809623"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "The visible reason now says one case was black cherry and the other report does not say which kind. Caution stays.",
+   "evidence_pmids": [
+    "24290246",
+    "30963415"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Added the Schumacher dropouts (4 on cherry, 3 on placebo). The other two single dropouts are now sourced: Kimble 2021, and Kuehl 2010, which does not say which drink the runner was on.",
+   "evidence_pmids": [
+    "23727631",
+    "34275765",
+    "33922493",
+    "20459662"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "The top line now names a race, a tournament or one brutal session. Training blocks are covered only in the timing advice.",
+   "evidence_pmids": [
+    "35119142"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Added \"and overweight or obesity\".",
+   "evidence_pmids": [
+    "39683518"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "The 84 minutes and the 8 people are in the main text, and the melatonin myth now gives the urine result beside the pooled one.",
+   "evidence_pmids": [
+    "28901958",
+    "22038497"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "Added that 4 more trials did not say who paid. The four are Abbott 2020, Morehen 2020, Quinlan 2020 and Bell 2016.",
+   "evidence_pmids": [
+    "42146083"
+   ]
+  },
+  {
+   "id": "Endurance",
+   "action": "disputed",
+   "what": "Kept at C, not B. The 10-trial pool is clear, but only 4 of 10 performance trials in the 2026 review found a gain and two of those had weak designs, so consistency is low. The reviewer agrees.",
+   "evidence_pmids": [
+    "31986108",
+    "42146083"
+   ]
+  },
+  {
+   "id": "Uric Acid",
+   "action": "disputed",
+   "what": "Kept at C, not D. 13 of 17 trials found nothing, but the one pooled review shows a clear small drop, so the result is mixed rather than none. The reviewer accepts C with the mixed label, now set.",
+   "evidence_pmids": [
+    "42242852"
+   ]
+  },
+  {
+   "id": "Cognition",
+   "action": "disputed",
+   "what": "Kept at D, not C. Three small trials with split results is too little research, which the rubric makes a D before other rules apply. The reviewer agrees.",
+   "evidence_pmids": [
+    "31287117",
+    "35109960",
+    "27989253"
+   ]
+  }
+ ]
+}

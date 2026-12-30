@@ -1,0 +1,283 @@
+{
+ "slug": "citrulline",
+ "grades": [
+  {
+   "claim": "Muscle Endurance",
+   "effect": "mixed",
+   "direction": "improves",
+   "consistency": "low",
+   "quality": "some_concerns",
+   "studies": 20,
+   "grade": "C",
+   "why": "Newest pool (20 studies) g 0.15 [-0.02,0.32], p=.09, low certainty; the 2021 pool of 8 found +3 reps (6.4%), p=.022. About two thirds of trials are null, but several decent ones are positive.",
+   "pmids": [
+    "42356270",
+    "34010809",
+    "20386132",
+    "40470618",
+    "43070796"
+   ]
+  },
+  {
+   "claim": "Muscle Strength",
+   "effect": "none",
+   "direction": "neutral",
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "studies": 9,
+   "grade": "D",
+   "why": "Pools are null: SMD 0.13 [-0.21,0.46] over 4 studies; strength/power g 0.10 [-0.08,0.27]. Most trials show nothing; grip strength in one small trial is the main contrary result. Study count is my hand count.",
+   "pmids": [
+    "34176406",
+    "42356270",
+    "29945625",
+    "39662304",
+    "27017895"
+   ]
+  },
+  {
+   "claim": "Power Output",
+   "effect": "mixed",
+   "direction": "improves",
+   "consistency": "low",
+   "quality": "some_concerns",
+   "studies": 12,
+   "grade": "C",
+   "why": "Small pooled gain (SMD 0.20 [0.01,0.39]; anaerobic g 0.28 [0.01,0.55]) that disappears without outliers. Real split between small positive trials and null ones. Hand count.",
+   "pmids": [
+    "30895562",
+    "42356270",
+    "41958907",
+    "40010353",
+    "39662304"
+   ]
+  },
+  {
+   "claim": "Sprint Performance",
+   "effect": "mixed",
+   "direction": "improves",
+   "consistency": "low",
+   "quality": "some_concerns",
+   "studies": 7,
+   "grade": "C",
+   "why": "No dedicated pool. Small trials split: some faster sprints, others no change in mean time or shuttle time. Hand count.",
+   "pmids": [
+    "38874989",
+    "42043075",
+    "40469872",
+    "40010353",
+    "26808848"
+   ]
+  },
+  {
+   "claim": "Endurance",
+   "effect": "none",
+   "direction": "neutral",
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "studies": 12,
+   "grade": "D",
+   "why": "Time to exhaustion SMD 0.03 [-0.27,0.33] and time to completion -0.07 [-0.39,0.26]; a 10-study pool is also unclear, and newer trials are null. One newer acute pool is positive (g 0.32 [0.02,0.63]) but not robust.",
+   "pmids": [
+    "37155582",
+    "36079738",
+    "42356270",
+    "40980088",
+    "39699639"
+   ]
+  },
+  {
+   "claim": "Fatigue",
+   "effect": "none",
+   "direction": "neutral",
+   "consistency": "low",
+   "quality": "some_concerns",
+   "studies": 18,
+   "grade": "D",
+   "why": "Effort rating unchanged in two pools (SMD -0.03 [-0.43,0.38]; g -0.25 [-0.80,0.29], 0.01 without the outlier). The positive 2020 pool (I2 82%) leans on one trial. About three quarters of trials null. Hand count.",
+   "pmids": [
+    "36079738",
+    "42356270",
+    "33308806",
+    "43070796"
+   ]
+  },
+  {
+   "claim": "Muscle Soreness",
+   "effect": "mixed",
+   "direction": "improves",
+   "consistency": "low",
+   "quality": "some_concerns",
+   "studies": 8,
+   "grade": "C",
+   "why": "Pool of 7: less soreness at 24 h (p=.04, I2 92%), nothing at 48 or 72 h. Trials go both ways and several used watermelon juice.",
+   "pmids": [
+    "33308806",
+    "20386132",
+    "30458655",
+    "43070796"
+   ]
+  },
+  {
+   "claim": "Blood Flow",
+   "effect": "mixed",
+   "direction": "improves",
+   "consistency": "low",
+   "quality": "some_concerns",
+   "studies": 14,
+   "grade": "C",
+   "why": "Weeks of use raise artery dilation about 1 to 2 points in few small trials, mostly people with raised risk; single doses and healthy adults are mostly null. Hand count of citrulline-only trials.",
+   "pmids": [
+    "41323997",
+    "34863321",
+    "43162158",
+    "41867246",
+    "37049398",
+    "36297080"
+   ]
+  },
+  {
+   "claim": "Blood Pressure",
+   "effect": "mixed",
+   "direction": "improves",
+   "consistency": "low",
+   "quality": "some_concerns",
+   "studies": 8,
+   "grade": "C",
+   "why": "Pools disagree on resting top number: -4.10 [-7.94,-0.26] (I2 73%, not robust), -2.62 [-5.89,0.66], -1.96 [-4.00,0.08], -0.28. About half the trials null; clearest drops are in people with raised pressure.",
+   "pmids": [
+    "30788274",
+    "31889969",
+    "43162158",
+    "30284051",
+    "37755854"
+   ]
+  },
+  {
+   "claim": "Erectile Function",
+   "effect": "too_little_research",
+   "direction": "improves",
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "studies": 1,
+   "grade": "D",
+   "why": "One trial of citrulline alone: 24 men, single-blind, fixed order, not randomized. The other added resveratrol on top of ED drugs.",
+   "pmids": [
+    "21195829",
+    "30150102"
+   ]
+  },
+  {
+   "claim": "Muscle Mass",
+   "effect": "none",
+   "direction": "neutral",
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "studies": 8,
+   "grade": "D",
+   "why": "Fat-free mass -0.22 kg [-1.69,1.24]; a second pool SMD -0.02 [-0.23,0.19].",
+   "pmids": [
+    "41097202",
+    "41786156",
+    "29945625"
+   ]
+  },
+  {
+   "claim": "Body Fat",
+   "effect": "trivial",
+   "direction": "improves",
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "studies": 12,
+   "grade": "D",
+   "why": "Fat mass -0.54 kg [-1.26,0.18] and body fat -0.24% [-0.76,0.28]; a second pool is just significant (SMD -0.21) but still under 1 kg.",
+   "pmids": [
+    "41097202",
+    "41786156"
+   ]
+  }
+ ],
+ "differences": [
+  {
+   "claim": "Muscle Strength",
+   "ours": "D, 16 studies",
+   "mine": "D, 9 studies",
+   "who_is_right": "ours",
+   "why": "Same letter. My hand count missed force and torque trials (Farney, Fick, Gills 2023, Gonzalez 2023 and others); their abstracts report no strength gain, as your list says.",
+   "pmids": [
+    "29176388",
+    "34470906",
+    "34319940",
+    "37489301",
+    "34579009",
+    "35010917"
+   ]
+  },
+  {
+   "claim": "Sprint Performance",
+   "ours": "C, 10 studies",
+   "mine": "C, 7 studies",
+   "who_is_right": "ours",
+   "why": "Same letter. I left out Stanelle, the taekwondo trial and the swimming trial; all three abstracts show no sprint gain.",
+   "pmids": [
+    "31860534",
+    "40474881",
+    "35457330"
+   ]
+  },
+  {
+   "claim": "Endurance",
+   "ours": "D, 15 studies",
+   "mine": "D, 12 studies",
+   "who_is_right": "ours",
+   "why": "Same letter. I started from a review's 9 trials (some on watermelon juice) and added 3; your trial-by-trial list is citrulline only and more complete.",
+   "pmids": [
+    "31860534",
+    "35457330",
+    "34013839",
+    "35053073"
+   ]
+  },
+  {
+   "claim": "Fatigue",
+   "ours": "D, 8 studies",
+   "mine": "D, 18 studies",
+   "who_is_right": "ours",
+   "why": "Same letter. The rubric takes the count from the newest good review for the outcome, which is 8. Mine added trials from other reviews by hand.",
+   "pmids": [
+    "42356270"
+   ]
+  },
+  {
+   "claim": "Muscle Soreness",
+   "ours": "C, 5 studies",
+   "mine": "C, 8 studies",
+   "who_is_right": "ours",
+   "why": "Same letter. My 8 used a review's 7, which includes watermelon juice trials; the rubric counts only the supplement itself.",
+   "pmids": [
+    "33308806",
+    "29057836"
+   ]
+  },
+  {
+   "claim": "Erectile Function",
+   "ours": "D, 0 studies",
+   "mine": "D, 1 study",
+   "who_is_right": "ours",
+   "why": "Same letter. The rubric counts randomized trials, and the one trial of citrulline alone doesn't describe random assignment.",
+   "pmids": [
+    "21195829"
+   ]
+  },
+  {
+   "claim": "Body Fat",
+   "ours": "D, 8 studies",
+   "mine": "D, 12 studies",
+   "who_is_right": "ours",
+   "why": "Same letter. Mine combined the fat mass and body fat percentage trials and took out watermelon; yours is the newest review's own fat mass count, as the rubric asks.",
+   "pmids": [
+    "41097202"
+   ]
+  }
+ ]
+}

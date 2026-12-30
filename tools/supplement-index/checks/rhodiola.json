@@ -1,0 +1,491 @@
+{
+ "slug": "rhodiola",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "35602107",
+   "who": "Agapouda 2022 (lab study of an extract)",
+   "in": "none of ours",
+   "effect_on_us": "None. PubMed also lists 9 retracted or questioned salidroside studies tagged as human; all 9 are cell or mouse work and none is ours. 12 more without the human tag were not opened one by one."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "25268730",
+   "doi": "10.1371/journal.pone.0108416",
+   "how": "full_text",
+   "for": "Fatigue",
+   "confirms": true,
+   "note": "Vitality worse than placebo by 17.3 points (3.9 to 30.6), p=0.011. 48 randomized, 40 analysed. Side effects equal."
+  },
+  {
+   "pmid": "25837277",
+   "doi": "10.1016/j.phymed.2015.01.010",
+   "how": "full_text",
+   "for": "Depression Symptoms, Anxiety, side effects",
+   "confirms": false,
+   "note": "Mood numbers and 30% v 17% v 63% confirmed (6 of 20 v 3 of 18 for placebo). Nervousness was 2, 2 and 2 people across the three groups, so the anxiety row misleads. See c1."
+  },
+  {
+   "pmid": "",
+   "doi": "10.1089/jcr.2015.0025",
+   "how": "full_text",
+   "for": "Endurance, Fatigue labels",
+   "confirms": false,
+   "note": "Read in full. Both 'none' labels right. But the men averaged 3.5% faster on rhodiola, not significant, so 'got no faster' is wrong. See c3."
+  },
+  {
+   "pmid": "30450257",
+   "doi": "10.1016/j.jshs.2016.05.005",
+   "how": "full_text",
+   "for": "Cognition, Power Output, Muscle Damage",
+   "confirms": false,
+   "note": "Labels hold. The 21 ms is the drop from their own start; after 4 weeks the two groups' times did not differ, only the change did. See c4."
+  },
+  {
+   "pmid": "42879451",
+   "doi": "10.1080/15502783.2026.2743154",
+   "how": "full_text",
+   "for": "Cognition, Fatigue",
+   "confirms": true,
+   "note": "Reaction time 60 ms faster (40 to 80), effort 1.40 lower, no difference in time to exhaustion."
+  },
+  {
+   "pmid": "41080184",
+   "doi": "10.3389/fnut.2025.1645346",
+   "how": "full_text",
+   "for": "Endurance, Muscle Damage",
+   "confirms": true,
+   "note": "Time trial -0.40 (-0.78 to -0.01), time to exhaustion 0.38 (0.07 to 0.69), creatine kinase -0.84 (-1.35 to -0.34)."
+  },
+  {
+   "pmid": "41374026",
+   "doi": "10.3390/nu17233736",
+   "how": "full_text",
+   "for": "Muscle Strength, Muscle Endurance",
+   "confirms": true,
+   "note": "Placebo comparisons confirmed: bench +3.62 kg (1.19 to 6.05) low dose, +2.36 (-0.06 to 4.77) high dose. Extract listed as 3% salidroside, 1% rosavin."
+  },
+  {
+   "pmid": "34209617",
+   "doi": "10.3390/ijerph18136953",
+   "how": "full_text",
+   "for": "Muscle Endurance, Power Output",
+   "confirms": true,
+   "note": "About 8% fewer total reps (p<0.001) and about 8% faster bar speed (p=0.049)."
+  },
+  {
+   "pmid": "42973831",
+   "doi": "",
+   "how": "full_text",
+   "for": "Power Output",
+   "confirms": true,
+   "note": "Max power 766.1 v 755.7 W."
+  },
+  {
+   "pmid": "43092968",
+   "doi": "10.3390/nu18223851",
+   "how": "full_text",
+   "for": "Power Output",
+   "confirms": true,
+   "note": "Peak power 904 v 868 W (p=0.001). Average power and total work the same."
+  },
+  {
+   "pmid": "42123940",
+   "doi": "10.3390/nu18091339",
+   "how": "full_text",
+   "for": "Fatigue, Muscle Strength labels",
+   "confirms": true,
+   "note": "Effort rating lower than control (p=0.0318). Neck strength did not differ from control for rhodiola alone."
+  },
+  {
+   "pmid": "41829897",
+   "doi": "10.3390/nu18050724",
+   "how": "full_text",
+   "for": "Endurance, Cognition labels",
+   "confirms": true,
+   "note": "Yo-Yo test better (p=0.046), faster reactions when tired (p=0.042). Tong Ren Tang capsules."
+  },
+  {
+   "pmid": "41373984",
+   "doi": "",
+   "how": "full_text",
+   "for": "Endurance label",
+   "confirms": true,
+   "note": "5 km run faster than control, p=0.027."
+  },
+  {
+   "pmid": "38544753",
+   "doi": "",
+   "how": "full_text",
+   "for": "Endurance label",
+   "confirms": true,
+   "note": "5 km faster than control in untrained men, p<0.05."
+  },
+  {
+   "pmid": "42738995",
+   "doi": "",
+   "how": "full_text",
+   "for": "Fatigue label",
+   "confirms": true,
+   "note": "Rhodiola alone: effort 7.75 v 7.58 control, no difference."
+  },
+  {
+   "pmid": "36771289",
+   "doi": "10.3390/nu15030582",
+   "how": "full_text",
+   "for": "Muscle Strength label",
+   "confirms": true,
+   "note": "Bench and squat 9.0% and 7.5% higher than the placebo group."
+  },
+  {
+   "pmid": "40005009",
+   "doi": "",
+   "how": "full_text",
+   "for": "Fatigue, Power Output",
+   "confirms": true,
+   "note": "Effort lower than control in week 4, p<0.01. Matching placebo capsules used."
+  },
+  {
+   "pmid": "40278391",
+   "doi": "",
+   "how": "full_text",
+   "for": "Power Output",
+   "confirms": true,
+   "note": "Punch force: rhodiola alone no better than control."
+  },
+  {
+   "pmid": "26464892",
+   "doi": "10.1155/2014/563043",
+   "how": "full_text",
+   "for": "Fatigue",
+   "confirms": true,
+   "note": "Effort lower at 30 minutes only, p=0.003."
+  },
+  {
+   "pmid": "43174863",
+   "doi": "10.3390/nu18233896",
+   "how": "full_text",
+   "for": "Safety, dosing, myth 1",
+   "confirms": true,
+   "note": "2026 review. Agrees on interactions, pregnancy, about 12 weeks, and irritability at 1.5 to 2 g a day. Nothing on mania."
+  },
+  {
+   "pmid": "37641937",
+   "doi": "10.1017/S0007114523001988",
+   "how": "full_text",
+   "for": "Safety, Muscle Damage (Abidov)",
+   "confirms": true,
+   "note": "Confirms Abidov: lower blood marker after 5 days, not at 5 hours."
+  },
+  {
+   "pmid": "22643043",
+   "doi": "10.1186/1472-6882-12-70",
+   "how": "full_text",
+   "for": "Fatigue, risk of bias",
+   "confirms": true,
+   "note": "Most trials unclear on nearly every bias check."
+  },
+  {
+   "pmid": "23443221",
+   "doi": "10.1519/JSC.0b013e31825d9799",
+   "how": "abstract",
+   "for": "Endurance, Fatigue",
+   "confirms": true,
+   "note": "18 people, 25.4 v 25.8 minutes, effort 6.0 v 6.6."
+  },
+  {
+   "pmid": "19016404",
+   "doi": "10.1055/s-0028-1088346",
+   "how": "abstract",
+   "for": "Fatigue",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": "26502953",
+   "doi": "10.1002/ptr.5486",
+   "how": "abstract",
+   "for": "Stress",
+   "confirms": true,
+   "note": "No placebo, as the page says."
+  },
+  {
+   "pmid": "17990195",
+   "doi": "10.1080/08039480701643290",
+   "how": "abstract",
+   "for": "Depression Symptoms",
+   "confirms": true,
+   "note": "Correction not readable."
+  },
+  {
+   "pmid": "15256690",
+   "doi": "10.1123/ijsnem.14.3.298",
+   "how": "abstract",
+   "for": "Endurance, Cognition",
+   "confirms": true,
+   "note": "16.8 to 17.2 minutes after one dose. Nothing after 4 weeks."
+  },
+  {
+   "pmid": "24055627",
+   "doi": "10.1016/j.bbi.2013.09.005",
+   "how": "abstract",
+   "for": "Endurance, Muscle Damage",
+   "confirms": true,
+   "note": "No difference on any measure, 48 marathon runners."
+  },
+  {
+   "pmid": "10839209",
+   "doi": "10.1016/S0944-7113(00)80078-1",
+   "how": "abstract",
+   "for": "Fatigue, Cognition",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": "11081987",
+   "doi": "10.1016/S0944-7113(00)80055-0",
+   "how": "abstract",
+   "for": "Fatigue, Cognition",
+   "confirms": true,
+   "note": "Benefit reported for the first two weeks."
+  },
+  {
+   "pmid": "12725561",
+   "doi": "10.1078/094471103321659780",
+   "how": "abstract",
+   "for": "Fatigue, Cognition",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": "31623042",
+   "doi": "10.13201/j.issn.1001-1781.2019.10.013",
+   "how": "abstract",
+   "for": "Anxiety",
+   "confirms": true,
+   "note": "Anxiety scores rose in the 30 on rhodiola alone. That group had no untreated control."
+  },
+  {
+   "pmid": "",
+   "doi": "10.37290/ctnr2641-452x.21:326-331",
+   "how": "abstract",
+   "for": "Fatigue, Muscle Damage",
+   "confirms": true,
+   "note": "Zheng 2023. Lower effort and creatine kinase than control. Placebo not mentioned."
+  },
+  {
+   "pmid": "25413939",
+   "doi": "10.1007/s40211-014-0124-8",
+   "how": "abstract",
+   "for": "Serotonin Syndrome Caution",
+   "confirms": true,
+   "note": "One case, age 68, on paroxetine. Erratum seen by title only."
+  },
+  {
+   "pmid": "20845605",
+   "doi": "",
+   "how": "abstract",
+   "for": "Safety case report",
+   "confirms": true,
+   "note": "Free copy blocked."
+  },
+  {
+   "pmid": "26613955",
+   "doi": "10.1007/s00228-015-1988-7",
+   "how": "abstract",
+   "for": "Blood pressure drug interaction",
+   "confirms": true,
+   "note": "13 volunteers."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/anxiety/counter_evidence",
+   "now": "In 30 people with sleep apnea who took rhodiola alone for 3 months, anxiety scores went up. A 12-week depression trial had two people on rhodiola report nervousness.",
+   "should_be": "In 30 people with sleep apnea who took rhodiola alone for 3 months, anxiety scores went up. In a 12-week depression trial, nervousness was no more common on rhodiola than on placebo: two people in each group.",
+   "why": "It reads as a harm of rhodiola, but two people on placebo reported nervousness too (Table 2).",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "25837277",
+     "doi": "10.1016/j.phymed.2015.01.010",
+     "quote": "Nervousness 2 2 2"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/anxiety/plain_english",
+   "now": "Nobody knows yet if rhodiola calms anxiety. The trial people quote had no placebo, and a second one was split. It can also make some people jittery, which is the last thing you want.",
+   "should_be": "Nobody knows yet if rhodiola calms anxiety. The trial people quote had no placebo, and a second one was split. High doses, 1,500 mg a day or more, have been linked to irritability and agitation, which is the last thing you want.",
+   "why": "In the 12-week placebo trial nervousness was equal, so a flat 'can make some people jittery' isn't shown at usual doses. The link we can source is for long use of high doses.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "25837277",
+     "doi": "10.1016/j.phymed.2015.01.010",
+     "quote": "Nervousness 2 2 2"
+    },
+    {
+     "pmid": "43174863",
+     "doi": "10.3390/nu18233896",
+     "quote": "prolonged use of higher doses (1.5–2 g/day) has been associated with irritability, agitation and sleep disturbances"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/endurance/groups/0/finding",
+   "now": "Two of three trials found a small gain: about 1.6% faster on a bike, and about 24 seconds longer before giving out. Twelve men got no faster over a 5 km run.",
+   "should_be": "Two of three trials found a small gain: about 1.6% faster on a bike, and about 24 seconds longer before giving out. In the third, twelve men ran 5 km about 3.5% faster, but that could easily be chance.",
+   "why": "Full paper now read. They were a little faster on average, just not enough to rule out chance. Label, count and grade stay the same.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "",
+     "doi": "10.1089/jcr.2015.0025",
+     "quote": "although not significant, there was a 3.5% improvement following R.Rosea ingestion"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/cognition/effect_number",
+   "now": "Simple reaction time: 21 ms faster than placebo in one trial and 60 ms in another (95% CI 40 to 80).",
+   "should_be": "Simple reaction time: 21 ms faster than at the start in one trial, with no gain on placebo, and 60 ms faster than placebo in another (95% CI 40 to 80).",
+   "why": "The 21 ms is a before-and-after change inside the rhodiola group, not a gap against placebo. The final times did not differ between groups, only the size of the change. Grade stays C.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "30450257",
+     "doi": "10.1016/j.jshs.2016.05.005",
+     "quote": "a significant improvement in A1 (shortening by 21.3 ms; 9.5%; p < 0.05) was observed in RR group, in contrast to nonsignificant change noted in PL group"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Scite check pending: the daily limit was used up on 2026-12-23. OpenAlex matched",
+   "verdict": "settled",
+   "note": "Every source was compared with the whole Retraction Watch database on 2026-12-29. None of ours is on it."
+  },
+  {
+   "line": "Wang 2025 meta-analysis (PMID 41080184): its tables count the Noreen trial twice",
+   "verdict": "accept",
+   "note": "We quote its numbers, don't grade on them, and they were confirmed in the full text."
+  },
+  {
+   "line": "Several Chinese trials (Liu, Yun, Wang, Tao, Dou, Dai) call their product Rhodio",
+   "verdict": "accept",
+   "note": "The papers don't say, and the page already tells visitors the capsules were never checked."
+  },
+  {
+   "line": "Yun 2024: the 5 km gain works out near 15%, which is not believable for 30 days ",
+   "verdict": "accept",
+   "note": "Confirmed in the full text that it beat control. One doubtful trial can't lift a C."
+  },
+  {
+   "line": "Koozehchian 2025: the summary compares rhodiola with taking nothing. We used the",
+   "verdict": "settled",
+   "note": "Full text read. The placebo comparisons and the 3% and 1% label are as we have them."
+  },
+  {
+   "line": "Gao 2020 (added to sertraline) calls its product only \"Rhodiola capsule\". Left o",
+   "verdict": "accept",
+   "note": "Left out of the counts, which is the careful choice."
+  },
+  {
+   "line": "The 2010 and 2022 case reports (PMID 20845605 and 35303403) were read only as a ",
+   "verdict": "accept",
+   "note": "Both copies are blocked here. The warnings are already on the cautious side and the page says the mania report was seen by title only."
+  },
+  {
+   "line": "Darbinyan 2007 has a published correction (Nord J Psychiatry 2007;61(6):503) and",
+   "verdict": "accept",
+   "note": "Neither is a retraction. The depression trials already disagree, so a corrected number wouldn't move the C, and the caution rests on a known risk."
+  },
+  {
+   "line": "Muscle Damage: Wang 2025 lists percentage changes for Cui, Jia, Zhao, Lin, Zheng",
+   "verdict": "accept",
+   "note": "Searched again, still no Jia or Zhao paper. The C holds without them."
+  },
+  {
+   "line": "Abidov 2004: reviews disagree. A 2012 review lists the blood marker as the same ",
+   "verdict": "accept",
+   "note": "Reviews agree there was a gap at 5 days and none at 5 hours. 'Split' is fair."
+  },
+  {
+   "line": "Yu 2019: its summary says rhodiola plus the breathing machine beat the machine a",
+   "verdict": "accept",
+   "note": "Summary read again and it says what we say. Counting only the rhodiola-alone group is a fair call."
+  },
+  {
+   "line": "Duncan 2015 (5 km run) and Zheng 2023 were added during review. Both were read a",
+   "verdict": "settled",
+   "note": "Duncan 2015 now read in full, see c3. Zheng's summary read again; no placebo is mentioned and one trial can't move a C."
+  },
+  {
+   "line": "Rhodiola: Jia and Zhao marathon papers weren't found (known only from Wang 2025's",
+   "verdict": "accept",
+   "note": "TODO.md line. Same answers as above: Jia, Zhao and Whig stay unread and can't move a grade. Duncan is now read in full."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.psychiatrist.com/pcc/mania-associated-with-rhodiola-rosea/",
+   "would_settle": "Details of the 2022 mania case",
+   "matters": false
+  },
+  {
+   "url": "https://www.lenus.ie/server/api/core/bitstreams/d2402ff1-284f-467d-8f4e-4efc86676f03/content",
+   "would_settle": "Details of the 2010 case report",
+   "matters": false
+  },
+  {
+   "url": "https://link.springer.com/content/pdf/10.1007/s40211-023-00465-0.pdf",
+   "would_settle": "What the Maniscalco 2015 erratum changed",
+   "matters": false
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Read Table 2 in the full paper. Nervousness was reported by 2 of 18 on placebo, 2 of 19 on sertraline and 2 of 20 on rhodiola, so it isn't a sign of harm.",
+   "evidence_pmids": [
+    "25837277"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "partly",
+   "why": "The equal counts in one 20-person arm don't rule out nerves, and the review quoted for the high-dose link also reports nervousness in open-label and observational studies at 400 mg a day and says no dose threshold can be set for several side effects. Tying it only to 1,500 mg or more would falsely reassure. The flat 'can make some people jittery' is now 'some people have also reported feeling nervous', plus the high-dose link as the review words it.",
+   "evidence_pmids": [
+    "43174863",
+    "25837277"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "partly",
+   "why": "The full paper says 3.5% faster but not significant, so 'got no faster' was wrong. It gives no exact p for rhodiola against placebo (only p > 0.05), so 'could easily be chance' went too far. Now 'wasn't clear enough to rule out chance'. Still counted as none: 4 of 13, 1 split, 8 none, grade C.",
+   "evidence_pmids": [],
+   "evidence_dois": [
+    "10.1089/jcr.2015.0025"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "Table 1: rhodiola went from 247.8 to 226.5 ms, placebo from 240.4 to 253.5 ms. Final times didn't differ between groups, but the relative change did (p < 0.05). So 21 ms is a change from the start. The 60 ms (40 to 80) is against placebo in Yarahmadi 2026. The 'in real life' line leaned on the same 21 ms, so it now says 'than before'. Still counted as split, grade C.",
+   "evidence_pmids": [
+    "30450257",
+    "42879451"
+   ]
+  }
+ ]
+}

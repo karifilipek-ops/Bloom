@@ -1,7 +1,7 @@
 // The home <-> tool trips (Option A, assets/js/handoff.js) and the pieces of main that the members branch must keep:
-// every calculator tile (all 8, Fiber included; Creatine retired in PR #9), the Supplement Research Index and the two Coming soon teasers start a
+// every tool's tile (the 8 calculators and the Supplement Research Index) and the two Coming soon teasers start a
 // trip in, with bm-a-in on <html> within 300 ms of the arriving page's start (handoff.js decides in the <head>, before
-// the first frame), and come back with one (the index and the teasers with bm-a-sri); every trip ends with no bm-a*
+// the first frame), and come back with one (the teasers with bm-a-sri); every trip ends with no bm-a*
 // class left on <html>; reduced motion turns the trip off; Tiny V4 draws on the 7 calculators that have it (Fiber with
 // the protein scene) and 1RM keeps its deadlift sprite; and the home page keeps its three sections and its
 // stylesheets; and the pop-up footer Tiny's shadow sits under his feet, and holds still with reduced motion (peek).
@@ -24,10 +24,11 @@ const SCENE = { "/calorie-calculator-tdee/": "calorie", "/protein-calculator-1/"
   "/muscle-gain-potential-calculator/": "muscle",
   "/how-long-should-i-diet-calculator/": "diet", "/fiber-calculator/": "protein" };
 const V4 = CALCS.filter((p) => p !== "/1-rep-max-calculator/" && p !== "/where-do-you-rank/");
-// The index-style pages (main[data-sri-page]): the Supplement Research Index and the Coming soon teasers. Each comes back
+// Every tool on a tile takes the same trip: the calculators and the Supplement Research Index (a tool since 2026-12, with no footer scene).
+const TOOLS = CALCS.concat("/supplement-research-index/");
+// The Coming soon teasers (main[data-sri-page]). Each comes back
 // with bm-a-sri. The weight teaser (data-guests) shows only while accounts are off: the real tracker replaces it.
 const SOON = [
-  { p: "/supplement-research-index/", name: "the Supplement Research Index" },
   { p: "/coming-soon/habit-tracker/", name: "the Habit Tracker teaser" },
   { p: "/coming-soon/trending-weight-tracker/", name: "the Trending Weight Tracker teaser", guests: true },
 ];
@@ -155,9 +156,9 @@ async function round(browser, o) {
 
   // The flight needs the calculator's header icon already loaded (handoff.js: "its picture must be here to fly"); on a
   // cold cache the first visit simply arrives without it, by design. Load each page once so every trip below can fly.
-  for (const p of CALCS.concat(SOON.map((t) => t.p))) await page.goto(origin + p, { waitUntil: "load" });
+  for (const p of TOOLS.concat(SOON.map((t) => t.p))) await page.goto(origin + p, { waitUntil: "load" });
 
-  for (const p of CALCS) {
+  for (const p of TOOLS) {
     await home();
     const tile = page.locator(`main.home .tiles a.tile[href="${p}"]`);
     const shown = await tile.isVisible();
@@ -174,14 +175,14 @@ async function round(browser, o) {
     await Promise.all([page.waitForURL(origin + "/"), page.click(".site-header .brand-mark")]);
     await page.waitForLoadState("load");
     ok(await seen(page, "bm-a-back"), `${label}: back from ${p} with the trip back (bm-a-back)`);
-    ok(!(await seen(page, "bm-a-sri")), `${label}: back from ${p} is not the index's trip`);
+    ok(!(await seen(page, "bm-a-sri")), `${label}: back from ${p} is not a teaser's trip`);
     await settled(page, label, `back from ${p}`);
     const y2 = await page.evaluate(() => window.scrollY);
     ok(typeof y === "number" && Math.abs(y2 - y) <= 2, `${label}: back from ${p}, scrolled where it was (${y} -> ${y2})`);
     if (o.signedIn) await memberHome(page, label, `back from ${p}`);
   }
 
-  // The index and the teasers: in on the tile, back on the page's floating wordmark, with bm-a-back bm-a-sri.
+  // The teasers: in on the tile, back on the page's floating wordmark, with bm-a-back bm-a-sri.
   for (const t of SOON) {
     await home();
     const tile = page.locator(`main.home .soon-list a.soon[href="${t.p}"]`);

@@ -1,0 +1,286 @@
+{
+ "slug": "bcaas",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "35528535",
+   "who": "Huang S 2022 (swimmers)",
+   "in": "none of ours",
+   "effect_on_us": "None. Retracted 2023-11-01. Not in Salem 2024's or Khemtong 2021's study tables, Martinho 2022's list, or our counts."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "38625669",
+   "doi": "10.1186/s40798-024-00686-9",
+   "how": "full_text",
+   "for": "Muscle Soreness and Muscle Damage",
+   "confirms": true,
+   "note": "All pooled numbers match. Study table: 12 trials (201 people) measured soreness, 14 (245) blood markers. Supplementary files not opened."
+  },
+  {
+   "pmid": "34072718",
+   "doi": "10.3390/nu13061880",
+   "how": "full_text",
+   "for": "Soreness in trained men",
+   "confirms": true,
+   "note": "Nine trials; soreness lower only before 24 hours (-0.95, -1.45 to -0.45)."
+  },
+  {
+   "pmid": "30275356",
+   "doi": "10.3390/nu10101389",
+   "how": "full_text",
+   "for": "Soreness when protein is controlled",
+   "confirms": true,
+   "note": "About 2.5 points less soreness at 48 and 72 h, no difference in strength or jumps. Basis for c2 and c3."
+  },
+  {
+   "pmid": "39453241",
+   "doi": "10.3390/sports12100275",
+   "how": "full_text",
+   "for": "Muscle Mass, Strength, Fatigue",
+   "confirms": true,
+   "note": "Dose is 5 x 1 g a day. The table oddities we list are real."
+  },
+  {
+   "pmid": "40860958",
+   "doi": "10.3390/dietetics4030032",
+   "how": "full_text",
+   "for": "Fatigue, Strength, Endurance",
+   "confirms": true,
+   "note": "Fatigue score -45% vs +5%; 91% rise is the depression score. n=19; groups unequal by sex."
+  },
+  {
+   "pmid": "36235655",
+   "doi": "10.3390/nu14194002",
+   "how": "full_text",
+   "for": "Power Output, Fatigue",
+   "confirms": true,
+   "note": "Confirms the Pancar and Areces results we list from it."
+  },
+  {
+   "pmid": "32269649",
+   "doi": "10.2478/hukin-2019-0099",
+   "how": "full_text",
+   "for": "Endurance, Muscle Damage",
+   "confirms": true,
+   "note": "50.4 vs 46.6 min to exhaustion; CK higher with BCAAs."
+  },
+  {
+   "pmid": "28349034",
+   "doi": "10.12965/jer.1732722.361",
+   "how": "full_text",
+   "for": "Fatigue, Power Output",
+   "confirms": true,
+   "note": "No pairwise difference in sprint power or effort rating; 9 finished."
+  },
+  {
+   "pmid": "41346907",
+   "doi": "10.7759/cureus.96017",
+   "how": "full_text",
+   "for": "Newest review of 22 trials",
+   "confirms": true,
+   "note": "Read in part (study table, discussion, conclusion). Supports soreness, not performance."
+  },
+  {
+   "pmid": "19997002",
+   "doi": "10.1249/MSS.0b013e3181c1b798",
+   "how": "abstract",
+   "for": "Soreness real-life example",
+   "confirms": true,
+   "note": "21 vs 32 mm at 48 h; strength loss the same."
+  },
+  {
+   "pmid": "8255440",
+   "doi": "10.1212/wnl.43.12.2466",
+   "how": "abstract",
+   "for": "ALS warning",
+   "confirms": false,
+   "note": "Not on the page: excess deaths with BCAAs. See c1."
+  },
+  {
+   "pmid": "8909433",
+   "doi": "10.1212/wnl.47.5.1220",
+   "how": "abstract",
+   "for": "ALS warning",
+   "confirms": true,
+   "note": "Matches what we say."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "safety/talk_to_clinician_first",
+   "now": "Check first if you take levodopa, have maple syrup urine disease (you can't break BCAAs down), have ALS (lung function fell faster with BCAAs in one trial, possibly by chance), or have liver disease, kidney disease or diabetes. We found no good safety research in pregnancy.",
+   "should_be": "Check first if you take levodopa, have maple syrup urine disease (you can't break BCAAs down), have ALS (one trial was stopped after more deaths with BCAAs than with placebo, 24 against 13, and lung function fell faster in another, though either could be chance), or have liver disease, kidney disease or diabetes. We found no good safety research in pregnancy.",
+   "why": "The ALS warning leaves out the more serious trial. An Italian trial (126 people, 12 g leucine, 6 g isoleucine and 6 g valine a day) reported excess deaths with BCAAs. Later pooled work (PMID 14583978) found no survival benefit and similar side effects to control, so 'could be chance' stays. Add PMID 8255440 to safety/sources (abstract read).",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "8255440",
+     "doi": "10.1212/wnl.43.12.2466",
+     "quote": "There was an excess mortality in subjects randomized to active treatment (24 BCAA, 13 placebo) when a total of 126 ALS patients had been recruited."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/muscle-soreness/real_life",
+   "now": "In one typical trial, soreness two days later was 21 out of 100 with BCAAs and 32 with placebo. That is about 1 point on a 10-point scale, and roughly 1.4 is what people clearly notice.",
+   "should_be": "Trials differ a lot. Soreness two days later was about 1 point lower on a 10-point scale in one small trial (21 against 32 out of 100) and about 2.5 points lower in another. Roughly 1.4 is what people clearly notice.",
+   "why": "'One typical trial' isn't supported: a second trial the row leans on found 4.59 against 7.14 out of 10 at 48 hours, above the 1.4 line. That trial's overall group-by-time test for soreness wasn't significant and it had 20 people, so the effect stays small and the grade stays C.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "19997002",
+     "doi": "10.1249/MSS.0b013e3181c1b798",
+     "quote": "A decrease in flexed muscle soreness was observed in SUP compared with PLA at 48 h (21 +/- 3 mm vs 32 +/- 3 mm, P = 0.02)"
+    },
+    {
+     "pmid": "30275356",
+     "doi": "10.3390/nu10101389",
+     "quote": "the BCAA group reported significantly less soreness (p < 0.01) at 48 hr (BCAA: 4.59 ± 1.42; PLCB: 7.14 ± 1.65 cm)"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/muscle-soreness/groups/0/finding",
+   "now": "Hardly tested. Most trials compared BCAAs with a sugar or sweetener drink, not with protein. In one trial with diets set at about 1.2 g of protein per kg a day, soreness ratings were lower at 48 and 72 hours, but strength and jumps didn't recover any better.",
+   "should_be": "Hardly tested. Most trials compared BCAAs with a sugar or sweetener drink, not with protein. In two small trials where people ate about 1.2 and 1.5 g of protein per kg a day, soreness was lower two and three days later, but strength didn't recover any better.",
+   "why": "The page says one trial set protein intake, but a second one the row already uses is described as controlled at 1.5 g per kg. The 1.5 comes from VanDusseldorp's paper, not from Jackman's own abstract. The plain_english line can stay: two small trials don't settle it.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "30275356",
+     "doi": "10.3390/nu10101389",
+     "quote": "Notably, daily protein intake in the Jackman study was controlled at 1.5 g/kg/day for subjects in both BCAA and placebo groups"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Eight of the ten study counts were done by hand, mostly from abstracts, because ",
+   "verdict": "accept",
+   "note": "Spot checks of the listed trials matched. One or two either way leaves the letters where they are, apart from the close calls below."
+  },
+  {
+   "line": "Muscle Mass, Muscle Strength and Body Fat include older trials whose abstracts d",
+   "verdict": "accept",
+   "note": "Spillane found nothing, so dropping it can't create a benefit. Muscle mass stays mostly 'none'; strength becomes 2 of 5 positive, which makes the close call in the strength line closer. Full text is closed access."
+  },
+  {
+   "line": "Endurance is called no effect (D) because 15 of 22 trials (about two thirds) fou",
+   "verdict": "accept",
+   "note": "15 of 22 is over two thirds with no pooled benefit. D fits the rubric."
+  },
+  {
+   "line": "Fatigue and Power Output moved from mixed (C) to no effect (D) in this recount. ",
+   "verdict": "accept",
+   "note": "True close calls, honestly stated. The trials we opened in full kept their result."
+  },
+  {
+   "line": "Three counted reports aren't full journal papers: a 2003 Florida State Universit",
+   "verdict": "accept",
+   "note": "No letter depends on them. The review listing Pancar was read in full and shows no jump or sprint benefit."
+  },
+  {
+   "line": "Muscle Strength could be called mixed (C) instead of none (D). Two of six trials",
+   "verdict": "accept",
+   "note": "A judgement call, but both positive trials are weak on reading them in full, and the page mentions them."
+  },
+  {
+   "line": "Muscella 2024 is the strongest pro-BCAA trial, but its tables have oddities (nea",
+   "verdict": "accept",
+   "note": "Confirmed in the full text. We say they are our own observations."
+  },
+  {
+   "line": "Muscella 2024 dose: the paper says five 1 g capsules a day. A 2025 review lists ",
+   "verdict": "settled",
+   "note": "The paper itself says five 1 g capsules a day. Its dose is 5 g."
+  },
+  {
+   "line": "Participant totals for Endurance, Power Output and Cognition are left blank beca",
+   "verdict": "accept",
+   "note": "Blank is better than a guess."
+  },
+  {
+   "line": "Robbins 2025: the abstract says fatigue rose 92% with placebo, but the full text",
+   "verdict": "settled",
+   "note": "Full text checked again: fatigue rose 5% with placebo, depression score 91%."
+  },
+  {
+   "line": "Rahimi 2017 has a published correction we could not open.",
+   "verdict": "accept",
+   "note": "PubMed has no text for the correction. It is only counter-evidence on a C row, so no letter depends on it."
+  },
+  {
+   "line": "A 2009 conference abstract (Stoppani) reported large muscle gains from a BCAA pr",
+   "verdict": "accept",
+   "note": "Rightly left out. Nothing newer found."
+  },
+  {
+   "line": "Most sources were read as abstracts. Full texts read in whole or part: Salem 202",
+   "verdict": "accept",
+   "note": "The main review and the key trials have now been read in full; the rest matched their abstracts."
+  },
+  {
+   "line": "Muscle Soreness is C and small. Reviews range from small to very large, and few ",
+   "verdict": "accept",
+   "note": "C and small hold. Khemtong 2021 and Salem 2024 disagree on size, which is why consistency is low. See c2 and c3."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://researchonline.jcu.edu.au (Doma 2021, free copy)",
+   "would_settle": "Full recovery results; the abstract already gives the main ones",
+   "matters": false
+  },
+  {
+   "url": "https://doi.org/10.1177/0260106013510999 (Spillane 2012; closed access, and Scite's monthly full-text limit is used up)",
+   "would_settle": "Whether groups were randomized",
+   "matters": false
+  },
+  {
+   "url": "https://academic.oup.com (Ooi 2021)",
+   "would_settle": "Full body composition tables; the abstract already gives the results",
+   "matters": false
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "partly",
+   "why": "The deaths (24 against 13) and the early stop are in the abstract, so the warning is added with its source. Left out 'either could be chance': the abstract never says that about the deaths, only the other trial's authors say it about lung function. The Cochrane review cited for the caveat has been withdrawn and reports no survival benefit; it doesn't explain the deaths.",
+   "evidence_pmids": [
+    "8255440",
+    "8909433",
+    "14583978",
+    "18425887"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "partly",
+   "why": "Both numbers hold (21 against 32 mm; 4.59 against 7.14 cm, full text), so 'one typical trial' goes. But naming only the two positive trials would oversell it: three others on this row found no difference, so the sentence now says so. The larger trial's overall group-by-time test wasn't significant. Effect stays small, consistency low, grade C.",
+   "evidence_pmids": [
+    "19997002",
+    "30275356",
+    "27468258",
+    "31468208",
+    "36297014"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "VanDusseldorp's full text gives 1.5 g per kg a day for both Jackman groups, twice, and its own groups ate 1.25 to 1.29. Neither trial found better strength recovery between groups. Jackman's own full text is closed, so the 1.5 is second-hand and noted in unsure.",
+   "evidence_pmids": [
+    "30275356",
+    "19997002"
+   ]
+  }
+ ]
+}

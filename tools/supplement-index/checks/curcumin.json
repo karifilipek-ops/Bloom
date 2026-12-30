@@ -1,0 +1,338 @@
+{
+ "slug": "curcumin",
+ "checked": "2026-12-29",
+ "retracted": [],
+ "opened": [
+  {
+   "pmid": "36252717",
+   "doi": "10.1016/j.amjmed.2022.09.026",
+   "how": "full_text",
+   "for": "liver warning",
+   "confirms": true,
+   "note": "Every number on the page matches: 10 of 1,798 cases, 5 in hospital, 1 death, 7 of 10 with the same gene."
+  },
+  {
+   "pmid": "42364655",
+   "doi": "10.1080/13880209.2026.2693375",
+   "how": "full_text",
+   "for": "liver, blood thinner and dose limit warnings",
+   "confirms": true,
+   "note": "Case reports, the INR rise on a blood thinner, the national warnings and the survey of 11.4 million users are all in it. LiverTox is quoted here as rating turmeric a well-supported cause of liver injury."
+  },
+  {
+   "pmid": "42005325",
+   "doi": "10.1002/fsn3.71748",
+   "how": "full_text",
+   "for": "Blood Glucose",
+   "confirms": true,
+   "note": "Numbers match, including the unclear result in prediabetes."
+  },
+  {
+   "pmid": "40044446",
+   "doi": "10.1093/nutrit/nuaf012",
+   "how": "full_text",
+   "for": "LDL Cholesterol and Triglycerides",
+   "confirms": true,
+   "note": "LDL -5.84, and no clear drop (-3.66, -10.89 to 3.58) once high-risk trials are left out. Triglycerides hold up at -12.56."
+  },
+  {
+   "pmid": "36261810",
+   "doi": "10.1186/s12906-022-03740-9",
+   "how": "full_text",
+   "for": "Joint Pain",
+   "confirms": true,
+   "note": "Numbers match."
+  },
+  {
+   "pmid": "43214720",
+   "doi": "10.1016/j.ocarto.2026.100910",
+   "how": "full_text",
+   "for": "Joint Pain, newer review not on the page",
+   "confirms": true,
+   "note": "10 curcumin trials against placebo, 974 people. Very low certainty, and no clear effect once small-study bias is allowed for. Supports C."
+  },
+  {
+   "pmid": "43051256",
+   "doi": "10.1002/14651858.CD014683.pub2",
+   "how": "abstract",
+   "for": "Joint Pain",
+   "confirms": true,
+   "note": "Only the summary could be read. The numbers match it."
+  },
+  {
+   "pmid": "39008500",
+   "doi": "10.1371/journal.pone.0299135",
+   "how": "full_text",
+   "for": "Muscle Soreness and muscle damage",
+   "confirms": true,
+   "note": "Numbers match."
+  },
+  {
+   "pmid": "37408367",
+   "doi": "10.1177/02601060231186439",
+   "how": "full_text",
+   "for": "Muscle Soreness counter-evidence",
+   "confirms": true,
+   "note": "No clear effect on soreness or creatine kinase at any time point in its main analysis, as the page says."
+  },
+  {
+   "pmid": "42472817",
+   "doi": "10.1186/s12991-026-00676-z",
+   "how": "full_text",
+   "for": "Depression Symptoms",
+   "confirms": false,
+   "note": "Numbers match, but the page describes the trial groups wrongly. See c4 and c5."
+  },
+  {
+   "pmid": "42859601",
+   "doi": "10.29219/fnr.v70.14735",
+   "how": "full_text",
+   "for": "Anxiety and Depression Symptoms",
+   "confirms": true,
+   "note": "Anxiety -1.67 from 15 trials, -0.83 in the 12 in healthy people. Its authors rate the anxiety evidence as low certainty."
+  },
+  {
+   "pmid": "40579315",
+   "doi": "10.1016/j.tjpad.2025.100248",
+   "how": "full_text",
+   "for": "Cognition",
+   "confirms": false,
+   "note": "Numbers match, but it lists one Australian trial twice. See c1 to c3."
+  },
+  {
+   "pmid": "42797011",
+   "doi": "10.3390/nu18183028",
+   "how": "full_text",
+   "for": "6 trials, 472 people",
+   "confirms": true,
+   "note": "Matches. The result stops being clear when a seventh trial with odd units is added, which fits a C."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/cognition/studies",
+   "now": 10,
+   "should_be": 9,
+   "why": "The review lists Kuszewski 2020 (a) and (b) as two trials. Both rows show the same 31 and 32 people, ages, dose and 16 weeks. The papers report one Australian trial, and we count each trial once.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "40579315",
+     "doi": "10.1016/j.tjpad.2025.100248",
+     "quote": "Ten human studies include 531 participants."
+    },
+    {
+     "pmid": "33097947",
+     "doi": "10.1093/jn/nxaa299",
+     "quote": "This trial was registered at the Australian and New Zealand Clinical Trial Register at https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=370788 as ACTRN12616000732482p."
+    },
+    {
+     "pmid": "32977404",
+     "doi": "10.3390/nu12102902",
+     "quote": "In a 16 week randomized, double-blind, placebo-controlled, 2 × 2 factorial design trial, we supplemented overweight or obese non-depressed adults (50-80 years) with curcumin (160 mg/day)"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/cognition/studies_basis",
+   "now": "Yu 2025: 10 placebo-controlled trials, two of them in people with Alzheimer's disease and the rest in healthy or overweight adults, most over 60. Another 2025 review of 9 trials found better overall thinking, but it included people with Alzheimer's, schizophrenia and chemotherapy side effects.",
+   "should_be": "Yu 2025: 9 placebo-controlled trials, two of them in people with Alzheimer's disease and the rest in healthy or overweight adults, most over 60. The review says 10, but it lists one Australian trial twice. Another 2025 review of 9 trials found better overall thinking, but it included people with Alzheimer's, schizophrenia and chemotherapy side effects.",
+   "why": "Has to match c1.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "40579315",
+     "doi": "10.1016/j.tjpad.2025.100248",
+     "quote": "Ten human studies include 531 participants."
+    },
+    {
+     "pmid": "33097947",
+     "doi": "10.1093/jn/nxaa299",
+     "quote": "This trial was registered at the Australian and New Zealand Clinical Trial Register at https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=370788 as ACTRN12616000732482p."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/cognition/participants",
+   "now": 531,
+   "should_be": null,
+   "why": "The 531 counts the 63 people in that Australian trial twice, and the review's own table does not add up to 531, so no exact total can be given.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "40579315",
+     "doi": "10.1016/j.tjpad.2025.100248",
+     "quote": "Ten human studies include 531 participants."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/depression-symptoms/studies_basis",
+   "now": "Musazadeh 2026: 19 placebo-controlled trials, 8 in people diagnosed with depression and 11 in others. In some, curcumin was added to an antidepressant. A second 2026 review counts 25 trials.",
+   "should_be": "Musazadeh 2026: 19 controlled trials, 7 in people diagnosed with depression and 12 in others. Most used a placebo. At least two compared curcumin plus an antidepressant with the antidepressant alone. A second 2026 review counts 25 trials.",
+   "why": "One of the 8 trials the review groups under depression was in people with obesity and type 2 diabetes. Two of the others (Sanmukhani 2014 and Panahi 2015) had no placebo: the comparison group took only an antidepressant.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "42472817",
+     "doi": "10.1186/s12991-026-00676-z",
+     "quote": "The pooled analyses of eight studies on patients with depression and obese adults with T2DM, revealed that curcumin supplementation has significant reducing effect on depression."
+    },
+    {
+     "pmid": "25091591",
+     "doi": "10.1002/ptr.5211",
+     "quote": "One hundred and eleven subjects were assigned to standard antidepressive therapy plus curcuminoids-piperine combination (1000-10 mg/day; n=61) or standard antidepressive therapy alone (n=50) for a period of 6 weeks."
+    },
+    {
+     "pmid": "23832433",
+     "doi": "10.1002/ptr.5025",
+     "quote": "60 patients diagnosed with MDD were randomized in a 1:1:1 ratio for six weeks observer-masked treatment with fluoxetine (20 mg) and curcumin (1000 mg) individually or their combination."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows/depression-symptoms/effect_number",
+   "now": "Diagnosed depression: standardized effect -0.76 (95% CI -1.22 to -0.30). Higher-quality studies only: -0.39 (-0.68 to -0.10). Hamilton scale: -0.71 points (-2.79 to 1.36), not a clear change.",
+   "should_be": "Main group of 8 trials, 7 of them in diagnosed depression: standardized effect -0.76 (95% CI -1.22 to -0.30). Higher-quality results only, all from two trials: -0.39 (-0.68 to -0.10). Hamilton scale: -0.71 (-2.79 to 1.36), not a clear change.",
+   "why": "The -0.76 is not only from people with diagnosed depression: 4 of its 13 comparisons are one trial in people with obesity and type 2 diabetes, measured at four times. The -0.39 comes from 3 comparisons in two trials by the same lead author (Lopresti 2014 and 2017). The Hamilton figure is given by the review as a standardized effect, not points.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "42472817",
+     "doi": "10.1186/s12991-026-00676-z",
+     "quote": "The finding of eight RCTs with 14 arms revealed a significant reduction on depression following curcumin administration (SMD: -0.76; 95% CI: -1.22, -0.30, p = 0.001; I^2^= 94.5%, p < 0.001)"
+    },
+    {
+     "pmid": "42472817",
+     "doi": "10.1186/s12991-026-00676-z",
+     "quote": "IDS-SR\t3\t-0.39 (-0.68, -0.10)"
+    },
+    {
+     "pmid": "42472817",
+     "doi": "10.1186/s12991-026-00676-z",
+     "quote": "HDRS\t3\t-0.71 (-2.79, 1.36)"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "The Scite retraction check is still to do because the daily limit was used up (i",
+   "verdict": "settled",
+   "note": "Every source was compared with the whole Retraction Watch database on 2026-12-29. None is retracted."
+  },
+  {
+   "line": "Joint Pain is a C because we read a gap of 0.72 against 1.77 points between good",
+   "verdict": "settled",
+   "note": "A third review (Bowden 2026, read in full) rates the evidence very low certainty and finds no clear effect after allowing for small-study bias. C is right."
+  },
+  {
+   "line": "PubMed Central sends only the summary of the Cochrane review, so we couldn't see",
+   "verdict": "accept",
+   "note": "Still only the summary. It would not change the C."
+  },
+  {
+   "line": "Blood Glucose is a C because the review's authors call the disagreement very ser",
+   "verdict": "accept",
+   "note": "The disagreement between trials is very large and the prediabetes result is unclear, so C holds."
+  },
+  {
+   "line": "Two trials (Juniarsyah 2024 and Ghojazadeh 2022) are counted from a 2026 review ",
+   "verdict": "accept",
+   "note": "Three small trials in a mixed picture. Leaving them out would not change the grade."
+  },
+  {
+   "line": "The country and risk-of-bias sentence leaves out 'a few research groups' because",
+   "verdict": "accept",
+   "note": "Nothing on the page is wrong without it."
+  },
+  {
+   "line": "Regulator pages (US LiverTox, France's ANSES, Australia's TGA) were blocked from",
+   "verdict": "accept",
+   "note": "LiverTox is still blocked. The safety review was read in full and its account matches the page."
+  },
+  {
+   "line": "The number of trials that measured CRP in the largest review isn't in its summar",
+   "verdict": "accept",
+   "note": "23 is shown as a floor, and the grade does not depend on it."
+  },
+  {
+   "line": "Some trial reports did not state funding in the summary we read, so industry mon",
+   "verdict": "accept",
+   "note": "It affects a side note, not a grade or a warning."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD014683.pub2/full",
+   "would_settle": "Which knee trials Cochrane left out, and why",
+   "matters": false
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13781522/",
+   "would_settle": "The same Cochrane review",
+   "matters": false
+  },
+  {
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK548561/",
+   "would_settle": "The LiverTox rating for turmeric in its own words",
+   "matters": false
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Both 2020 papers carry the same registration, ACTRN12616000732482, and the second (read in full) says it is an analysis of secondary outcomes from the same trial, with 31 on curcumin and 32 on placebo. The review's table lists both with the same people. One trial, so 9. Grade stays C (mixed, low consistency).",
+   "evidence_pmids": [
+    "40579315",
+    "33097947",
+    "32977404"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "Follows from c1. Both papers added to the row's sources.",
+   "evidence_pmids": [
+    "40579315",
+    "33097947",
+    "32977404"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "The 531 counts those 63 people twice, and the group sizes in the review's own table don't add up to 531 (about 521 with the repeat). No exact total can be given.",
+   "evidence_pmids": [
+    "40579315"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "partly",
+   "why": "The 7 is right, and both add-on trials lack a placebo in their own summaries; a second review also lists them as open-label. But '12 in others' is wrong. One of the 12, Laksmidewi 2024 (doi 10.1007/s13596-023-00737-8), is scored on the MoCA, a thinking test, and its summary lists only thinking tests. So the count is 18, not 19: 7 and 11. Grade stays C.",
+   "evidence_pmids": [
+    "42472817",
+    "25091591",
+    "23832433",
+    "42859601"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "partly",
+   "why": "All numbers match Table 4, and the Hamilton figure is a standardized effect, not points. But 'higher-quality results only' overstates it: the review rates the 227-person diabetes trial low risk in Table 2, then counts it as low quality in Table 4. The page now calls these the two trials the review counts as higher quality, and the summary, real-life and counter-evidence lines agree.",
+   "evidence_pmids": [
+    "42472817",
+    "39125295"
+   ]
+  }
+ ]
+}

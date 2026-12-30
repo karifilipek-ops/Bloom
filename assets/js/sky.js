@@ -20,7 +20,7 @@
   var root = document.documentElement;
   // The home page and the calculators have a quieter sky: the stars and the shooting stars, without the dotted
   // lines they used to run along or the planet at the bottom of the page. Every other page keeps all of it.
-  var QUIET = !!document.querySelector("main.home, body.clean main.wrap > header.hero.sm");
+  var QUIET = !!document.querySelector("main.home, body.clean main.wrap > header.hero.sm, body.sx");
 
   // One continuous sky across pages: the clock and the star scroll carry over from the page you came
   // from (sessionStorage), so moving between the home page and a calculator never restarts or jumps it.
@@ -35,7 +35,7 @@
   // (0 on the home page, 1 on a calculator) worked out from each star's fixed place, so it can never add up.
   var GAIN = QUIET ? [0.085, 0.4, 0.86] : [.06, .13, .22], FOCUS = [.5, .24];
   var RISE = [5, 25, 68];
-  var DEPTH_TO = document.querySelector("body.clean main.wrap > header.hero.sm > img.px, body.clean main.wrap > .rk-hero") ? 1 : 0;
+  var DEPTH_TO = document.querySelector("body.clean main.wrap > header.hero.sm > img.px, body.clean main.wrap > .rk-hero, body.sx") ? 1 : 0;
   // 0 ms is a valid timeline timestamp on the first paint. Only null means idle.
   var depth = DEPTH_TO, dAnim = null, dArmed = null;
   function tick() { return document.timeline && document.timeline.currentTime != null ? document.timeline.currentTime : performance.now(); }   // the page's animation clock: the icon's lift runs on it too
@@ -177,7 +177,7 @@
   }
   var T = null;   // where draw() paints: null = the page sky, or a night window { cx, ox, oy, w, h } (device px on screen)
   function px(x, y) { // art pixel -> device rect, snapped so neighbours never gap or overlap
-    var x0 = Math.round(x * cell), y0 = Math.round(y * cell), w = Math.round((x + 1) * cell) - x0, h = Math.round((y + 1) * cell) - y0;
+    var c = T ? T.cell : cell, x0 = Math.round(x * c), y0 = Math.round(y * c), w = Math.round((x + 1) * c) - x0, h = Math.round((y + 1) * c) - y0;
     if (!T) { cx.fillRect(x0, y0, w, h); return; }
     x0 -= T.ox; y0 -= T.oy;                                   // the same screen position, inside the window's own canvas
     if (x0 + w <= 0 || y0 + h <= 0 || x0 >= T.w || y0 >= T.h) return;
@@ -195,7 +195,7 @@
     return [x, y, x + el.offsetWidth, y + el.offsetHeight];
   }
   function measure() {
-    clears = [].map.call(document.querySelectorAll("[data-clear], .site-footer .by-wrap, .brand-mark, .nav-toggle, .site-header .alltools, .hero.sm img, .hero.sm h1, .lede, .lede-sub"), function (el) {
+    clears = [].map.call(document.querySelectorAll("[data-clear], .sx-titleblock h1, .sx-profile-intro > div, .site-footer .by-wrap, .brand-mark, .nav-toggle, .site-header .alltools, .hero.sm img, .hero.sm h1, .lede, .lede-sub"), function (el) {
       if (el.offsetParent !== undefined && !(el instanceof SVGElement)) {
         var pb = pageBox(el);
         if (el.matches(".hero.sm img")) { pb[1] -= 3; pb[3] += 3; }   // the header icon floats 3px either side of its place
@@ -208,6 +208,7 @@
     dirty = true;
   }
   function blocked(x, y) {
+    if (T && (x < T.box[0] || y < T.box[1] || x > T.box[2] || y > T.box[3])) return true;      // nowhere near this window
     for (var i = 0; i < holes.length; i++) {
       var h = holes[i];
       if (x >= h[0] && x <= h[2] && y >= h[1] && y <= h[3]) return true;
@@ -271,7 +272,7 @@
   function draw(t) {
     var g = T ? T.cx : cx, sy = window.scrollY || 0;
     if (T) {
-      g.fillStyle = "rgb(" + NIGHT.bg + ")"; g.fillRect(0, 0, T.w, T.h);
+      g.fillStyle = T.bg; g.fillRect(0, 0, T.w, T.h);
       holes = T.holes;                                        // keep stars off the window's own text
     } else {
       cx.fillStyle = gridPat || "rgb(" + BG + ")";
@@ -411,66 +412,86 @@
   }
 
   // ---------- night windows ----------
-  // The site's dark boxes (a calculator's main result, the TDEE daily target, the Habits panels, Your stats on
-  // Profile) are windows onto
+  // The site's dark boxes (a calculator's main result, the TDEE daily target, the Habits panels, Your stats on Profile, the rulers) are windows onto
   // the same sky at night: each gets its own canvas, painted with the stars that sit behind it on screen right
   // now. So the stars keep their place while the box scrolls over them, exactly as the page sky does.
-  var PANE_SEL = ".goal-target, .results:not(:has(.goal-target)) .big.main, .mb-night, .rk-hero, .mb-ruler, .hb-game, .hb-device, .pf-statlist";
-  var panes = [], scanDue = true, lastHoles = 0;
+  var PANE_SEL = ".goal-target, .results:not(:has(.goal-target)) .big.main, .mb-night, .mb-ruler, .pf-statlist, .rk-hero, .hb-game, .hb-device, .dial, .orm-night, .lvl-card, .tbl-night, .sx-rank-card, .sx-compare-panel, .sx-data, .sx-dirlist";
+  // Longer than a screen: one canvas, a screen high at most, that stays in view as they go by. It holds one dot per CSS pixel,
+  // which the pixel stars look the same in, and a phone paints it nine times faster. (.sx-dirlist lays it over a list of dark buttons: sx.css.)
+  var TALL = ".tbl-night, .sx-compare-panel, .sx-data, .sx-dirlist";
+  var panes = [], scanDue = true, lastHoles = 0, lastThird = 0;
   function scan() {
     scanDue = false;
     var els;
-    try { els = document.querySelectorAll(PANE_SEL); } catch (e) { els = document.querySelectorAll(".goal-target, .mb-night, .hb-game, .hb-device"); }
+    try { els = document.querySelectorAll(PANE_SEL); } catch (e) { els = document.querySelectorAll(".goal-target, .mb-night, .mb-ruler, .hb-game, .hb-device, .dial, .orm-night, .lvl-card, .tbl-night"); }
     panes = [].map.call(els, function (el) {
-      var c = el.__sky;
-      if (!c || c.parentNode !== el) {
+      var c = el.__sky, tall = el.matches(TALL), hold = el;
+      if (!c || !el.contains(c)) {
         c = el.__sky = document.createElement("canvas");
         c.className = "sky-pane"; c.setAttribute("aria-hidden", "true");
         var cs = getComputedStyle(el), b = parseFloat(cs.borderTopWidth) || 0;
         // over the box's own background and border, under everything in it
-        c.style.cssText = "position:absolute;left:" + -b + "px;top:" + -b + "px;width:calc(100% + " + 2 * b + "px);height:calc(100% + " + 2 * b + "px);border-radius:inherit;z-index:-1;pointer-events:none;display:block";
+        c.style.cssText = "position:absolute;left:" + -b + "px;top:" + -b + "px;width:calc(100% + " + 2 * b + "px);height:calc(100% + " + 2 * b + "px);border-radius:inherit;z-index:-1;pointer-events:none;display:block;visibility:hidden";      // until it is painted: an empty one is black, for a frame, on a box just shown
         if (cs.position === "static") el.style.position = "relative";
         el.style.isolation = "isolate";
-        el.appendChild(c);
+        if (tall) {
+          hold = document.createElement("div"); hold.className = "sky-tall"; hold.setAttribute("aria-hidden", "true");
+          hold.style.cssText = c.style.cssText + ";overflow:clip;visibility:visible";
+          c.style.cssText = "position:sticky;top:0;width:100%;height:min(100%,100vh);display:block;image-rendering:pixelated;visibility:hidden";
+          el.appendChild(hold);
+        }
+        hold.appendChild(c);
         c.__cx = c.getContext("2d", { alpha: false });
-        c.style.visibility = "hidden";                 // solid black until its first paint: the box's own night colour shows meanwhile
+        c.__bg = el.matches(".dial, .mb-ruler, .orm-night, .lvl-card, .tbl-night") ? cs.backgroundColor : "rgb(" + NIGHT.bg + ")";      // the panels of the rulers' own shade keep it
       }
-      if (!el.__skyPane || el.__skyPane.c !== c) el.__skyPane = { el: el, c: c, w: 0, h: 0, x: -1, y: -1, rel: null };
+      if (!el.__skyPane || el.__skyPane.c !== c) el.__skyPane = { el: el, c: c, k: tall ? 1 : 0, w: 0, h: 0, x: -1, y: -1, rel: null };
       return el.__skyPane;
     });
     lastHoles = 0;
   }
-  // where the box's own text sits (relative to the canvas), so no star lands on a letter
+  // where the box's own text sits (relative to the box), so no star lands on a letter
+  // (a wide berth on a panel that is all numbers: a star beside one is a decimal point)
   function paneHoles(p, r) {
-    var out = [], w = document.createTreeWalker(p.el, NodeFilter.SHOW_TEXT), n, rg = document.createRange();
+    var far = p.el.matches(".dial, .mb-ruler, .lvl-card") ? 24 : p.el.matches(".tbl-night") ? 14 : 0, tall = far / 4, out = [], w = document.createTreeWalker(p.el, NodeFilter.SHOW_TEXT), n, rg = document.createRange();
     while ((n = w.nextNode())) {
       if (!/\S/.test(n.nodeValue)) continue;
       rg.selectNodeContents(n);
       var qs = rg.getClientRects();
-      for (var i = 0; i < qs.length; i++) if (qs[i].width && qs[i].height) out.push([qs[i].left - r.left, qs[i].top - r.top, qs[i].right - r.left, qs[i].bottom - r.top]);
+      for (var i = 0; i < qs.length; i++) if (qs[i].width && qs[i].height) out.push([qs[i].left - r.left - far, qs[i].top - r.top - tall, qs[i].right - r.left + far, qs[i].bottom - r.top + tall]);
     }
+    [].forEach.call(p.el.querySelectorAll("[data-clear]"), function (e) {      // numbers drawn on a canvas: the page marks where they are
+      var q = e.getBoundingClientRect(); if (q.width && q.height) out.push([q.left - r.left, q.top - r.top, q.right - r.left, q.bottom - r.top]);
+    });
+    [].forEach.call(p.el.querySelectorAll(".sx-ico, .sx-effect-mark, .sx-badge"), function (g) { var q = g.getBoundingClientRect(); if (q.width) out.push([q.left - r.left, q.top - r.top, q.right - r.left, q.bottom - r.top]); });
     p.rel = out;
   }
   function drawPanes(t, all) {
     if (scanDue) scan();
     if (!panes.length) return;
     var vw = window.innerWidth, vh = window.innerHeight, now = Date.now(), fresh = now - lastHoles > 600;
+    // a ruler is on the move (dial.js): the windows that stand still take every third step, so the finger gets the rest
+    var rushed = performance.now() - (window.bmRulerMoved || -1e4) < 150, third = all && t !== lastThird && t - lastThird >= 120 || t < lastThird;
+    if (third) lastThird = t;
     for (var i = 0; i < panes.length; i++) {
-      var p = panes[i], r = p.c.getBoundingClientRect();
+      var p = panes[i], r = p.c.getBoundingClientRect(), k = p.k || dpr;
       if (!r.width || !r.height || r.bottom <= 0 || r.top >= vh || r.right <= 0 || r.left >= vw) continue;
-      var w = Math.round(r.width * dpr), h = Math.round(r.height * dpr), moved = r.left !== p.x || r.top !== p.y;
+      var w = Math.round(r.width * k), h = Math.round(r.height * k), moved = r.left !== p.x || r.top !== p.y;
       if (w !== p.w || h !== p.h) { p.c.width = p.w = w; p.c.height = p.h = h; moved = true; p.rel = null; }
-      if (!p.rel || fresh) paneHoles(p, r);
-      if (!all && !moved && !fresh) continue;
+      var b = p.el.getBoundingClientRect();
+      if (!p.rel || fresh) paneHoles(p, b);
+      if (!moved && (rushed ? !third : !all && !fresh)) continue;
       p.x = r.left; p.y = r.top;
-      T = { cx: p.c.__cx, ox: Math.round(r.left * dpr), oy: Math.round(r.top * dpr), w: w, h: h,
-        holes: p.rel.map(function (q) { return [Math.floor((r.left + q[0]) / P) - 1, Math.floor((r.top + q[1]) / P) - 1, Math.ceil((r.left + q[2]) / P), Math.ceil((r.top + q[3]) / P)]; }) };
+      T = { cx: p.c.__cx, cell: P * k, ox: Math.round(r.left * k), oy: Math.round(r.top * k), w: w, h: h, bg: p.c.__bg,
+        box: [r.left / P - 4, r.top / P - 4, r.right / P + 4, r.bottom / P + 4],
+        holes: p.rel.filter(function (q) { return b.top + q[3] > 0 && b.top + q[1] < vh; }).map(function (q) { var g = p.k ? 5 : 0;      /* beside a name in a list, a star reads as a full stop */ return [Math.floor((b.left + q[0]) / P) - 1 - g, Math.floor((b.top + q[1]) / P) - 1, Math.ceil((b.left + q[2]) / P) + g, Math.ceil((b.top + q[3]) / P)]; }) };
       try { draw(t); } finally { T = null; }
-      if (p.c.style.visibility) p.c.style.visibility = "";
+      if (!p.on) { p.on = true; p.c.style.visibility = ""; }
     }
     if (fresh) lastHoles = now;
   }
-  if (window.MutationObserver) new MutationObserver(function () { scanDue = true; }).observe(document.documentElement, { childList: true, subtree: true });
+  if (window.MutationObserver) new MutationObserver(function (all) {      // (a ruler redraws its picture with every frame of a drag: no new boxes in there)
+    if (!scanDue) scanDue = all.some(function (m) { return !m.target.closest || !m.target.closest("svg"); });
+  }).observe(document.documentElement, { childList: true, subtree: true });
 
   var lastStep = -1, lastY = -1;
   function frame() {

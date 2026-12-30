@@ -1,0 +1,290 @@
+{
+ "slug": "cla",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": null,
+   "who": "Yavari 2010",
+   "in": "none of ours",
+   "effect_on_us": "None. It is a paper about CLA isomers as trans fats, not a trial we or our reviews use. PubMed lists no retracted or questioned human CLA paper."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "37794481",
+   "doi": "10.1186/s12937-023-00876-3",
+   "how": "full_text",
+   "for": "Blood Glucose, Insulin Sensitivity, Liver Injury",
+   "confirms": true,
+   "note": "4.49 (2.39 to 6.59), 10 studies, very low certainty; 6.24 at 12+ weeks; HOMA-IR 0.34 (-0.11 to 0.81), 9 studies; AST 2.54 (0.06 to 5.01) all match. Diabetes subgroup 10.50 is missing from our page (c2)."
+  },
+  {
+   "pmid": "36438733",
+   "doi": "10.3389/fnut.2022.953012",
+   "how": "full_text",
+   "for": "LDL Cholesterol",
+   "confirms": true,
+   "note": "0.49 (-1.75 to 2.74), 66 comparisons, low certainty. The abstract prints -0.75, a typo: the text and Table 3 both say -1.75, as we do."
+  },
+  {
+   "pmid": "36911696",
+   "doi": "10.3389/fimmu.2023.1092077",
+   "how": "full_text",
+   "for": "Inflammation",
+   "confirms": true,
+   "note": "CRP 0.26 (0.00 to 0.52), 0.49 at 3 g or more, IL-6 -0.66, TNF-alpha -0.99 match. All three lose significance when single studies are left out, which fits mixed, low consistency and C."
+  },
+  {
+   "pmid": "26240766",
+   "doi": "10.1155/2015/807354",
+   "how": "full_text",
+   "for": "Liver Injury",
+   "confirms": true,
+   "note": "26-year-old, one week of use, recovered. Confirms the first three cases all started CLA within 30 days."
+  },
+  {
+   "pmid": "32560516",
+   "doi": "10.3390/nu12061811",
+   "how": "full_text",
+   "for": "Body Fat, Muscle Mass, Liver Injury",
+   "confirms": true,
+   "note": "74 women, 3 g for 12 weeks: fat down and lean mass up against placebo, liver enzymes no different."
+  },
+  {
+   "pmid": null,
+   "doi": "10.14309/01.ajg.0000869388.88023.1f",
+   "how": "abstract",
+   "for": "Liver Injury",
+   "confirms": true,
+   "note": "77-year-old woman, CLA-safflower oil, liver tests normal again after stopping."
+  },
+  {
+   "pmid": "38975608",
+   "doi": "10.1016/j.jceh.2024.101408",
+   "how": "abstract",
+   "for": "Liver Injury",
+   "confirms": true,
+   "note": "42-year-old woman, Gilbert's syndrome, transplant. No full text through the tool."
+  },
+  {
+   "pmid": "22345346",
+   "doi": null,
+   "how": "abstract",
+   "for": "Liver Injury",
+   "confirms": true,
+   "note": "63-year-old woman, transplant."
+  },
+  {
+   "pmid": "18720003",
+   "doi": "10.1007/s10620-008-0461-1",
+   "how": "abstract",
+   "for": "Liver Injury",
+   "confirms": true,
+   "note": "46-year-old woman, 14 days of use, recovered."
+  },
+  {
+   "pmid": "36270407",
+   "doi": "10.1016/j.phrs.2022.106518",
+   "how": "abstract",
+   "for": "Liver Injury",
+   "confirms": true,
+   "note": "19 effect sizes each for ALT and AST, no change. Full text closed."
+  },
+  {
+   "pmid": "37671495",
+   "doi": "10.1017/S0007114523001861",
+   "how": "abstract",
+   "for": "Body Fat, Body Weight, Muscle Mass",
+   "confirms": true,
+   "note": "Main numbers and the high-quality result match. No open copy this time, so the comparison counts and subgroup numbers were not checked again."
+  },
+  {
+   "pmid": "21990002",
+   "doi": "10.1007/s00394-011-0253-9",
+   "how": "abstract",
+   "for": "Body Fat, Body Weight",
+   "confirms": true,
+   "note": "1.33 kg fat and 0.70 kg weight, 7 trials, 4 with serious reporting flaws."
+  },
+  {
+   "pmid": "36048508",
+   "doi": "10.1093/nutrit/nuac060",
+   "how": "abstract",
+   "for": "Body Fat, Insulin Sensitivity",
+   "confirms": true,
+   "note": "Matches."
+  },
+  {
+   "pmid": "33815928",
+   "doi": null,
+   "how": "abstract",
+   "for": "LDL Cholesterol, lipoprotein(a)",
+   "confirms": true,
+   "note": "16.68 mg/L (5.43 to 27.93), 6 studies. The authors say it was sensitive to one study; 'rose a little' is still fair."
+  },
+  {
+   "pmid": "29288248",
+   "doi": "10.1038/s41430-017-0048-z",
+   "how": "abstract",
+   "for": "Inflammation",
+   "confirms": true,
+   "note": "CRP 0.89 and TNF-alpha 0.39 higher, 11 trials."
+  },
+  {
+   "pmid": "16531905",
+   "doi": "10.1249/01.mss.0000183860.42853.15",
+   "how": "abstract",
+   "for": "Body Fat, Muscle Mass, Muscle Strength",
+   "confirms": true,
+   "note": "Matches."
+  },
+  {
+   "pmid": "17449580",
+   "doi": "10.1093/jn/137.5.1188",
+   "how": "abstract",
+   "for": "Muscle Mass",
+   "confirms": true,
+   "note": "Lean mass up 0.64 kg at 6.4 g a day; the summary does not say it beat placebo, so 'none' follows the rubric. No grade depends on it."
+  },
+  {
+   "pmid": null,
+   "doi": "10.2903/j.efsa.2012.2700",
+   "how": "abstract",
+   "for": "safety/upper_limit",
+   "confirms": true,
+   "note": "3 g and 3.5 g, up to six months, not established beyond that or in type 2 diabetes."
+  },
+  {
+   "pmid": "39439191",
+   "doi": "10.1017/S0007114524001065",
+   "how": "abstract",
+   "for": "newer evidence",
+   "confirms": true,
+   "note": "2024 review, 14 trials in people at heart risk: weight 0.72 kg lower, no change in lipids or blood pressure. Changes nothing."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/liver-injury/studies_basis",
+   "now": "At least 15 trials. A 2022 review (Haghighat) has 19 comparisons for each of the two main liver tests, ALT and AST, but a few trials tested two doses, so the true number is somewhere from 15 to 19. We could not open its trial list. On top of that there are 5 published case reports of liver injury, which are not counted as trials.",
+   "should_be": "At least 15 trials. A 2022 review (Haghighat) has 19 comparisons for each of the two main liver tests, ALT and AST, but a few trials tested two doses, so the true number is somewhere from 15 to 19. We could not open its trial list. On top of that there are 5 published case reports of liver injury on CLA, which are not counted as trials. A sixth report (2022) involved a weight loss pill that mixed CLA with collagen and hyaluronic acid. We could read only its title.",
+   "why": "We missed a sixth published report. The product was a blend, so it should not join the five, but the page should not read as if five is the full list. Title only was readable (OpenAlex W4283023138): no age, sex or outcome, so nothing more can be said. The grade stays Caution, and 'five women' and 'two transplants' stay true for CLA alone.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.1016/s0016-5085(22)63704-1",
+     "quote": "CONJUGATED LINOLEIC ACID (CLA), COLLAGEN, AND HYALURONIC ACID BASED WEIGHT LOSS SUPPLEMENT INDUCES HEPATOTOXICITY: A CASE REPORT"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/blood-glucose/groups/2/finding",
+   "now": "In 32 people, fasting sugar rose about 6% in 8 weeks on 3 g a day.",
+   "should_be": "In 32 people, fasting sugar rose about 6% in 8 weeks on 3 g a day. Pooling 5 comparisons in people with diabetes, it ran about 10.5 mg/dL higher than placebo, though that could still be chance.",
+   "why": "The row's 4.5 mg/dL average hides a figure more than twice as big in the people most at risk. It is in Table 3 of the review we already cite. The range just crosses zero (0.57 lower to 21.58 higher), so it doesn't change the grade.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "37794481",
+     "doi": "10.1186/s12937-023-00876-3",
+     "quote": "T2DM\t5\t10.50 (-0.57, 21.58)\t0.063"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Scite check pending: the daily limit was used up. All 63 DOIs were matched in Op",
+   "verdict": "settled",
+   "note": "Every source was compared with the whole Retraction Watch database on 2026-12-29."
+  },
+  {
+   "line": "Trial counts for Body Fat (30), Body Weight (41), Muscle Mass (17) and LDL (40) ",
+   "verdict": "accept",
+   "note": "Counts are shown as floors with a plus sign and none is near a rubric cut-off (4 or 10 trials), so no grade depends on them."
+  },
+  {
+   "line": "Liver Injury: 19 is the number of comparisons for ALT and for AST, so it is a ce",
+   "verdict": "accept",
+   "note": "The review's full text is still closed. The row already says 'at least 15' and explains the 15 to 19 range. A different trial count would not change a Caution that rests on case reports."
+  },
+  {
+   "line": "Two of the five liver case reports were read only as summaries: Saffran 2024 doe",
+   "verdict": "accept",
+   "note": "Saffran 2024 has a PMC record but the tool returns no text and the PMC site is blocked here, so how long she took it, the product and the dose stay unknown. The page already says the reports do not all give a dose. The Thakkar abstract was opened in full through OpenAlex and matches the page (77-year-old woman, recovered after stopping)."
+  },
+  {
+   "line": "Asbaghi 2024 includes a couple of trials that mixed CLA with other ingredients (",
+   "verdict": "accept",
+   "note": "A few blends in a pool of 49 to 83 comparisons cannot be removed. The page says so, and the pooled effects are far below our line."
+  },
+  {
+   "line": "Muscle Mass is a close call: 0.27 kg sits just under the 0.3 kg line, and the hi",
+   "verdict": "accept",
+   "note": "The rubric grades the main pooled number: 0.27 kg is under 0.3 kg, so trivial and D. The page gives the 0.65 kg from the best-run trials next to it."
+  },
+  {
+   "line": "Insulin Sensitivity could be argued as a harm (Caution) because of the pure t10,",
+   "verdict": "accept",
+   "note": "The usual mix, which is what is sold, was no different from placebo in most trials. The diabetes warning is on the page four times."
+  },
+  {
+   "line": "For three insulin trials (Eyjolfson 2004, Bulut 2013, Esmaeili Shahmirzadi 2019)",
+   "verdict": "accept",
+   "note": "The rubric counts a before-to-after change as none. Counting all three as wins would still leave most of the 15 trials without a benefit."
+  },
+  {
+   "line": "Nazare 2007 (Metabolic Rate) reports a rise in resting burn within the CLA group",
+   "verdict": "accept",
+   "note": "Same rule. The authors' view is given in counter_evidence."
+  },
+  {
+   "line": "Pina 2016 and Hung 2012 are not in PubMed. They were read as summaries in Consen",
+   "verdict": "accept",
+   "note": "Abstract-only small trials that both found nothing. They cannot move a D."
+  },
+  {
+   "line": "We could not see funding for most single trials. The 6-month trial behind Gaulli",
+   "verdict": "accept",
+   "note": "Missing funding details cannot be recovered from abstracts. They do not change any number or warning."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11222940/",
+   "would_settle": "How long the 2024 transplant patient took CLA, the dose, and whether she took other weight loss pills too",
+   "matters": false
+  },
+  {
+   "url": "https://doi.org/10.1016/j.phrs.2022.106518",
+   "would_settle": "Exact number of trials with liver blood tests (15 to 19)",
+   "matters": false
+  },
+  {
+   "url": "https://doi.org/10.1016/s0016-5085(22)63704-1",
+   "would_settle": "Who the sixth liver case was and how it ended",
+   "matters": false
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "partly",
+   "why": "The OpenAlex record (W4283023138, Gastroenterology 2022, conference abstract) confirms a sixth report on a CLA, collagen and hyaluronic acid blend, title only. Applied to studies_basis with two wording fixes: the title says supplement, not pill, and the text now says why it is not one of the five. Not added as a source, because no abstract or text was read. Grade stays Caution, 5 reports, 2 transplants.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c2",
+   "verdict": "partly",
+   "why": "Table 3 of the full text shows T2DM, 5 comparisons, 10.50 (-0.57 to 21.58), P 0.063, I2 85.6%. The number is right, but on its own it reads stronger than it is: very low certainty, not clear of zero, and HbA1c in the same group did not change (-0.05, -0.40 to 0.28, 3 comparisons). Applied with that context, and added to effect_number. The main pooled 4.49 is still under the 5 mg/dL line, so trivial and D.",
+   "evidence_pmids": [
+    "37794481",
+    "15447895"
+   ]
+  }
+ ]
+}

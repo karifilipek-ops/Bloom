@@ -242,16 +242,15 @@ dialog.mb-sheet.mb-out::backdrop { animation: mb-unfade 610ms ease both; }   /* 
 .mb-wl { display: flex; align-items: center; justify-content: space-between; margin: 12px 0 10px; font-family: var(--vt-native); font-size: 24px; letter-spacing: .03em; }
 .mb-wl .mb-seg { width: 142px; }
 .mb-wl .mb-seg button { min-height: 40px; font-size: 20px; }
-/* the weight ruler (members.js weightRuler; rank-lift.js draws and moves it): Where Do You Rank's night panel, 400 x 146 scaled to
+/* the weight ruler (members.js weightRuler; weigh-ruler.js draws and moves it): Where Do You Rank's night panel, 400 x 146 scaled to
    the form's width. The top part is the number, and a text field for it lies over it, unseen until it has the keyboard; the
    rest is the ruler. Zones are percentages of the panel: 62 of its 146 for the number (48px at the narrowest). */
 .mb-ruler {
   position: relative; box-sizing: border-box; width: 100%; min-height: 48px; margin: 0 0 4px; border-radius: 14px; background: #201f37; color: #fcfbff; box-shadow: 0 4px 0 #9286da; isolation: isolate;
   font: 400 16px/1 var(--vt-native); letter-spacing: normal; text-transform: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
 }
-.mb-ruler > .sky-pane { mix-blend-mode: lighten; opacity: .6; }      /* sky.js paints an opaque night sky: only its stars, over the panel's own colour, as on Where Do You Rank */
 .mb-ruler > svg { display: block; width: 100%; height: auto; aspect-ratio: 400 / 146; pointer-events: none; }
-.mb-ruler [role="slider"], .mb-ruler .rk-feel { position: absolute; left: 0; right: 0; top: max(48px, 42.5%); bottom: 0; border-radius: 0 0 14px 14px; cursor: grab; touch-action: pan-y pinch-zoom; -webkit-tap-highlight-color: transparent; }
+.mb-ruler [role="slider"], .mb-ruler .dial-feel { position: absolute; left: 0; right: 0; top: max(48px, 42.5%); bottom: 0; border-radius: 0 0 14px 14px; cursor: grab; touch-action: pan-y pinch-zoom; -webkit-tap-highlight-color: transparent; }
 .mb-ruler [role="slider"]:active { cursor: grabbing; }
 html body .mb-ruler.mb-ruler input.bm-num {
   -webkit-appearance: none; appearance: none; box-sizing: border-box; width: 100%; height: 48px; min-width: 0; min-height: 48px; margin: 0; padding: 0; border: 0; border-radius: 8px; background: #201f37; color: #fcfbff; caret-color: #83e5f6; box-shadow: none;
@@ -259,7 +258,7 @@ html body .mb-ruler.mb-ruler input.bm-num {
 }
 html body .mb-ruler.mb-ruled input.bm-num { position: absolute; left: 22%; top: 0; width: 56%; height: max(48px, 42.5%); text-align: left; cursor: text; }
 html body .mb-ruler.mb-ruled:not(.is-typing) input.bm-num { opacity: 0; }
-html body .mb-ruler.is-typing input.bm-num { min-height: 0; border-radius: 6px; }      /* its place and size come from rank-lift.js: exactly over the number it stands for */
+html body .mb-ruler.is-typing input.bm-num { min-height: 0; border-radius: 6px; }      /* its place and size come from weigh-ruler.js: exactly over the number it stands for */
 html body .mb-ruler.is-typing input.bm-num[aria-invalid="true"] { color: #ff9385; }
 .mb-ruler input.bm-num::placeholder { color: #77779c; opacity: 1; }
 .mb-ruler input.bm-num::selection { background: #83e5f6; color: #1d1d36; }
