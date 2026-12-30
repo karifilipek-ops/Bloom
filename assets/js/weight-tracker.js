@@ -77,7 +77,7 @@
   // The trend chart's starting height without the members card: a bit over a quarter of the screen. Worked out once per
   // screen width: a phone's address bar sliding away changes the window's height, and a range tap after that would
   // otherwise make the chart jump and push its buttons out from under the thumb.
-  var GROW = 1.3;                                        // how much taller the chart gets as the page scrolls (Tony, 2026-12-23)
+  var GROW = 1.39;                                       // how much taller the chart gets as the page scrolls: 160 -> 222 (Tony, 2026-12-30: 30% further than the 48 px before)
   var restH = 0, restW = 0;
   function plainRest() {
     if (restW !== window.innerWidth) { restW = window.innerWidth; restH = Math.round(Math.max(320, Math.min(440, (window.innerHeight || 800) * 0.5)) * 0.58); }
@@ -85,10 +85,10 @@
   }
 
   // ---------- page ----------
-  // While the chart is held in place (weight-chart.js), a redraw keeps the page's height until the new screen is in, so
-  // the browser doesn't move someone who is near the end of the page.
+  // A redraw keeps the page's height until the new screen is in, so the browser doesn't move someone who is near the end
+  // of the page.
   function render() {
-    var box = root._wcHold && root.parentElement;
+    var box = root.querySelector(".wt-grows") && root.parentElement;
     if (box) box.style.minHeight = box.offsetHeight + "px";
     try { drawPage(); } finally { if (box) box.style.minHeight = ""; }
   }
@@ -116,13 +116,15 @@
     h += '<header class="wt-head"><h1>' + esc(C.title) + '</h1><p class="wt-intro">' + esc(C.intro) + "</p></header>";
     h += whereNote();
     if (ui.logOpen == null) ui.logOpen = !n;              // no weigh-ins yet: the log starts open
-    if (n) h += trendCard();
-    h += logCard() + hkCard();
-    if (n) h += goalCard() + predictCard() + logbookCard();
-    if (n) h += '<p class="wt-export"><button type="button" class="pf-link mb-link--btn" data-act="export">' + esc(C.exportCsv) + "</button></p>";
-    root.innerHTML = h;
+    // Tony's order (2026-12-30): the graph, the milestone, predictions, the logbook
+    var rest = logCard() + hkCard();
+    if (n) rest += goalCard() + predictCard() + logbookCard() + '<p class="wt-export"><button type="button" class="pf-link mb-link--btn" data-act="export">' + esc(C.exportCsv) + "</button></p>";
+    root.innerHTML = h + (n ? trendCard() + below(rest) : rest);
     afterRender();
   }
+
+  // everything after the trend card: it stands still while the chart grows with the scroll (weight-chart.js, slide())
+  function below(h) { return '<div class="wt-below"><div class="wt-rest">' + h + "</div></div>"; }
 
   // ---------- members beta: the Weight tab (mockups 8, 26-29) ----------
   function renderMember() {
@@ -155,9 +157,8 @@
       h = '<div class="mb-titlerow"><h1 class="mb-title">Trending weight</h1><button type="button" class="mb-help" data-act="help" aria-label="How the trend works">?</button></div>';
       h += t ? '<div class="mb-logged mb-loggedtop">' + M.ICON.tick + "<span>" + esc(fmtW(goalUnitConv(t.weight, t.unit))) + ' logged today</span><button type="button" data-act="sheet" data-date="' + t.date + '">Edit</button></div>'
         : '<button type="button" class="mb-btn mb-logfirst" data-act="sheet">+ Log today&rsquo;s weight</button>';
-      if (n) h += trendCard().replace('<section class="pf-box wt-trend">', '<section class="pf-box wt-trend mb-wtcard" id="mb-wchart">') + milestoneCard() +
-        '<div class="mb-list mb-booklist"><a class="mb-row mb-booklink" href="/trending-weight-tracker/?view=logbook"><img src="/assets/icons/book.svg" alt=""><span class="mb-rl">' + esc(C.logbookTitle) + "</span>" + M.ICON.chev + "</a></div>" +
-        predictCard();
+      if (n) h += trendCard().replace('<section class="pf-box wt-trend">', '<section class="pf-box wt-trend mb-wtcard" id="mb-wchart">') + below(milestoneCard() + predictCard() +   // Tony's order (2026-12-30)
+        '<div class="mb-list mb-booklist"><a class="mb-row mb-booklink" href="/trending-weight-tracker/?view=logbook"><img src="/assets/icons/book.svg" alt=""><span class="mb-rl">' + esc(C.logbookTitle) + "</span>" + M.ICON.chev + "</a></div>");
       else h += '<section class="mb-card mb-main"><p class="mb-note" style="margin:0">Log your first weigh-in to start your trend. Daily weights bounce around; the trend shows the direction.</p></section>';
     }
     root.innerHTML = '<div class="mb-page wt-member">' + ask + h + "</div>";
@@ -182,7 +183,7 @@
   function milestoneCard() {
     var g = goalNumbers(), trend = fromKg(res.trend);
     var hasGoal = g.mode === "maintain" ? g.lo != null && g.hi != null : g.mode && g.target != null;
-    var h = '<section class="mb-card mb-msc">';
+    var h = '<section class="mb-card mb-msc mb-night">';
     if (!hasGoal) return h + '<h2 class="mb-k">Next milestone</h2><p class="mb-note">Set a weight goal to see milestones on the way.</p><p style="margin:8px 0 0"><a class="mb-link" href="/trending-weight-tracker/?view=goal">Set a goal</a></p></section>';
     if (g.mode === "maintain") {
       var inside = trend >= g.lo && trend <= g.hi;
@@ -291,17 +292,17 @@
     if (M) {                                              // members beta: the preview (mockup 22)
       var line = exampleLine();
       card = card.replace('<p class="wt-extag">' + esc(C.landExample) + "</p>", '<div class="mb-kline mb-exhead"><h2 class="mb-k">' + esc(C.landExample) + '</h2><span class="mb-small">' + esc(rangeWords()) + "</span></div>");
-      return '<header class="wt-head wt-hero"><h1>' + esc(C.title) + '</h1><p class="wt-hook">' + esc(C.landHook) + ".</p></header>" + (inApp() ? whereNote() : "") + card +
+      return '<header class="wt-head wt-hero"><h1>' + esc(C.title) + '</h1><p class="wt-hook">' + esc(C.landHook) + ".</p></header>" + (inApp() ? whereNote() : "") + card + below(
         '<p class="wt-hook wt-caption">' + esc(line) + "</p>" +
         '<div class="wt-ctabox"><button type="button" class="btn pf-log wt-cta" data-act="start">Start tracking free</button><p class="wt-ctanote">' + esc(C.landCtaNoteFree) + "</p>" +
         '<button type="button" class="mb-link mb-link--btn" data-act="try-local">' + esc(C.tryLocal) + "</button></div>" +
         '<section class="pf-box wt-why"><h2>' + esc(C.landWhyTitle) + '</h2><ul class="wt-points">' +
-        C.landPoints.map(function (p) { return "<li><b>" + esc(p[0]) + "</b> " + esc(p[1]) + "</li>"; }).join("") + "</ul></section>";
+        C.landPoints.map(function (p) { return "<li><b>" + esc(p[0]) + "</b> " + esc(p[1]) + "</li>"; }).join("") + "</ul></section>");
     }
     return '<header class="wt-head wt-hero"><h1>' + esc(C.title) + '</h1><p class="wt-hook">' + esc(C.landHook) + '</p><p class="wt-intro">' + esc(C.landIntro) + "</p></header>" +
-      (inApp() ? whereNote() : "") + cta() + card +
+      (inApp() ? whereNote() : "") + cta() + card + below(
       '<section class="pf-box wt-why"><h2>' + esc(C.landWhyTitle) + '</h2><ul class="wt-points">' +
-      C.landPoints.map(function (p) { return "<li><b>" + esc(p[0]) + "</b> " + esc(p[1]) + "</li>"; }).join("") + "</ul></section>" + cta();
+      C.landPoints.map(function (p) { return "<li><b>" + esc(p[0]) + "</b> " + esc(p[1]) + "</li>"; }).join("") + "</ul></section>" + cta());
   }
 
   // b. log a weigh-in: date, weight, notes. Nothing else.
@@ -420,12 +421,12 @@
       '<div class="wt-st"><span>' + esc(C.latestShort) + "</span><b>" + esc(fmt(fromKg(latest.kg))) + " <small>" + esc(C.units[unit]) + "</small></b>" + ago + "</div>" + rateCell + "</div>" +
       (rate == null ? '<p class="wt-sub">' + esc(res.rateStale ? C.rateStale : C.rateLocked(res.weighinsToRate, res.daysToRate)) + "</p>" : "") +
       (res.count === 1 ? '<p class="wt-read">' + esc(C.firstTrend) + "</p>" : "") +
-      '<div class="wt-chart wt-main" id="wt-chart"></div>' + (res.daysSince >= 2 ? '<p class="wt-sub">' + esc(C.lastWeighinAgo(res.daysSince)) + "</p>" : "") +
+      '<div class="wt-slide"><div class="wt-chart wt-main" id="wt-chart"></div><div class="wt-foot">' + (res.daysSince >= 2 ? '<p class="wt-sub">' + esc(C.lastWeighinAgo(res.daysSince)) + "</p>" : "") +
       '<p class="wt-legend"><span class="wt-li"><span class="wt-l-line"></span>' + esc(C.legendTrend) + '</span><span class="wt-li"><span class="wt-l-branch"></span>' + esc(C.legendDaily) +
       '</span><span class="wt-li"><span class="wt-l-fill"></span>' + esc(C.legendFill[goalMode() === "gain" ? "gain" : goalMode() === "lose" ? "lose" : "none"]) + "</span></p>" +
       '<div class="wt-ranges" role="group" aria-label="' + esc(C.chartRange) + '">' +
       Object.keys(RANGES).map(function (k) { return '<button type="button" data-range="' + k + '" aria-pressed="' + (ui.range === k) + '">' + esc(C.ranges[k]) + "</button>"; }).join("") + "</div>" +
-      (S.mode === "local" && !LAND ? '<p class="wt-center"><a class="pf-link mb-link--btn" href="#wt-logbook">' + esc(C.seeAllWeighins) + "</a></p>" : "") + "</section>";
+      (S.mode === "local" && !LAND ? '<p class="wt-center"><a class="pf-link mb-link--btn" href="#wt-logbook">' + esc(C.seeAllWeighins) + "</a></p>" : "") + "</div></div></section>";
   }
   function signedNum(kg) { var v = fromKg(kg) - fromKg(0); return (v > 0.04 ? "+" : v < -0.04 ? "−" : "") + fmt(Math.abs(v)); }
   // the trend chart's text alternative: the range, the first and last trend values, the direction, the latest weigh-in
@@ -602,25 +603,10 @@
   function afterRender() {
     var where = root.querySelector("[data-signin]");
     if (where && A.mountSignIn) A.mountSignIn(where, { context: "weight" });
-    var notes = {};
-    S.entries.forEach(function (e) { var t = (e.tags || []).map(function (x) { return C.tags[x] || x; }).concat(e.note ? [e.note] : []).join(" · "); if (t) notes[e.date] = t; });
-    var base = { conv: fromKg, unit: unit, fmtDay: dayLabel, fmtW: fmtW, copy: C };
+    var base = chartBase();
     var demo = root.querySelector("#wt-demo-chart");
     if (demo) { var dd = demoDays(); CH.draw(demo, Object.assign({}, base, { days: dd.days, swing: ui.demo === "trend" ? dd.swing : null, showTrend: ui.demo === "trend", showRaw: true, interactive: true, label: C.demoLabel })); }
-    var big = root.querySelector("#wt-chart");
-    if (big && res) {
-      var days = rangeDays(), m = goalMode(), lastD = res.days[res.days.length - 1];
-      var rKg = res.weeklyRate != null ? res.weeklyRate / 7 : lastD.filteredRate;   // kg per day
-      var tail = !res.stale && rKg != null && isFinite(rKg) ? { perDay: fromKg(rKg) - fromKg(0) } : null;
-      var compact = !!M && (!!root.querySelector(".wt-member") || LAND);   // members beta: the card of mockups 8 and 22
-      // The chart starts small enough for the first screen (rest) and grows by 30% as the page scrolls. With reduced
-      // motion the members card stays at its starting size.
-      var rest = !compact ? plainRest() : LAND ? 150 : 160, full = Math.round(rest * GROW), calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      // members beta: the trend leads (no minor grid, softer weigh-ins, no dashed tail: the forecast has its own card)
-      CH.drawTrend(big, Object.assign({}, base, { days: days, notes: notes, goodBelow: compact ? null : m === "lose" ? true : m === "gain" ? false : null, label: chartLabel(days), fineGrid: true, quiet: compact, softDots: compact, tail: compact ? null : tail,
-        height: compact && calm ? rest : full, expand: compact && calm ? null : { min: rest, hold: compact, pin: root }, area: compact ? "under" : null,
-        unitLabel: C.units[unit], startLabel: compact ? "" : C.startAt(fmtW(fromKg(days[0].smoothed))) }));
-    }
+    drawMain(base);
     var pj = root.querySelector("#wt-proj");
     if (pj && res && ui.proj) {
       var F = 30, back = 14, m2 = goalMode();                                              // the last two weeks, then 30 days ahead
@@ -636,6 +622,38 @@
     if (wk && window.BMCharacters) walker = P.avatar(wk, charSpec || { id: "tiny" }, 42);
     var a = root.querySelector("#wt-avatar");
     if (a && window.BMCharacters) { if (av) av.stop(); av = P.avatar(a, charSpec || { id: "tiny" }, a.classList.contains("wt-avatar-s") ? 52 : 84); }
+  }
+  function chartBase() { return { conv: fromKg, unit: unit, fmtDay: dayLabel, fmtW: fmtW, copy: C }; }
+  // the trend chart, for the range picked
+  function drawMain(base) {
+    var notes = {};
+    S.entries.forEach(function (e) { var t = (e.tags || []).map(function (x) { return C.tags[x] || x; }).concat(e.note ? [e.note] : []).join(" · "); if (t) notes[e.date] = t; });
+    var big = root.querySelector("#wt-chart");
+    if (big && res) {
+      var days = rangeDays(), m = goalMode(), lastD = res.days[res.days.length - 1];
+      var rKg = res.weeklyRate != null ? res.weeklyRate / 7 : lastD.filteredRate;   // kg per day
+      var tail = !res.stale && rKg != null && isFinite(rKg) ? { perDay: fromKg(rKg) - fromKg(0) } : null;
+      var compact = !!M && (!!root.querySelector(".wt-member") || LAND);   // members beta: the card of mockups 8 and 22
+      // The chart starts small enough for the first screen (rest) and grows by GROW as the page scrolls. With reduced
+      // motion the members card stays at its starting size.
+      var rest = !compact ? plainRest() : LAND ? 150 : 160, full = Math.round(rest * GROW), calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      // members beta: the trend leads (no minor grid, softer weigh-ins, no dashed tail: the forecast has its own card)
+      CH.drawTrend(big, Object.assign({}, base, { days: days, notes: notes, goodBelow: compact ? null : m === "lose" ? true : m === "gain" ? false : null, label: chartLabel(days), fineGrid: true, quiet: compact, softDots: compact, tail: compact ? null : tail,
+        height: compact && calm ? rest : full, expand: calm ? null : { min: rest, hold: compact, card: big.closest(".wt-trend"), foot: big.closest(".wt-slide").querySelector(".wt-foot"), below: root.querySelector(".wt-below") }, area: compact ? "under" : null,
+        unitLabel: C.units[unit], startLabel: compact ? "" : C.startAt(fmtW(fromKg(days[0].smoothed))) }));
+    }
+  }
+
+  // Another range: only the chart and the words about it change. The rest of the page (the dark milestone card with its
+  // stars, the character, an open form) stays as it is.
+  function pickRange() {
+    var card = root.querySelector(".wt-trend");
+    if (!card || !res || !LAND && !(resKey && resKey.entries === S.entries && resKey.today === today())) return render();   // new weigh-ins or a new day: everything
+    var fresh = document.createElement("div"); fresh.innerHTML = LAND ? landing() : trendCard();
+    card.querySelectorAll("[data-range]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.range === ui.range)); });
+    [".wt-chg", ".mb-exhead .mb-small", ".wt-caption"].forEach(function (q) { var a = root.querySelector(q), b = fresh.querySelector(q); if (a && b) a.textContent = b.textContent; });
+    if (LAND) landed = landing();
+    drawMain(chartBase());
   }
 
   // ---------- actions ----------
@@ -891,7 +909,7 @@
       keepDrafts(); render(); restoreDrafts(); var wu = root.querySelector("#wt-weight"); if (wu) wu.focus(); return;
     }
     if (b.dataset.demo) { ui.demo = b.dataset.demo; render(); return; }
-    if (b.dataset.range) { ui.range = b.dataset.range; render(); return; }
+    if (b.dataset.range) { ui.range = b.dataset.range; pickRange(); return; }
     if (b.dataset.tag) { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); return; }
     if (b.dataset.mode && !b.disabled) { ui.formMode = b.dataset.mode; render(); return; }
     if (b.dataset.impunit) { if (!impLocked()) { ui.imp.unit = b.dataset.impunit; render(); } return; }

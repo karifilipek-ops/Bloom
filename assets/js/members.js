@@ -796,7 +796,20 @@
   // card, which takes over in the same frame. When the two lines don't cover the same days (another range on Weight,
   // missing days), nothing pretends to match: the frame moves and the details cross-fade.
   var GROW = "bm.grow", D = 860, FADE_OUT = 400, IN_A = 450, IN_B = 950, END = 1700;
-  function boxOf(el) { var r = el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; }
+  function boxOf(el) { var r = el.getBoundingClientRect(), f = footOf(el); return { x: r.left, y: r.top, w: r.width, h: (f ? f.getBoundingClientRect().bottom : r.bottom) - r.top }; }
+  // the Weight card while its chart grows with the scroll: its foot has slid down over it (weight-chart.js, slide()), so
+  // the card ends where the foot does, and a copy of it needs to know how far
+  function footOf(card) { return card.classList.contains("wt-grows") ? card.querySelector(".wt-foot") : null; }
+  function footStill(copy, card) {
+    var f = footOf(card), h = f && f.previousElementSibling.getBoundingClientRect();
+    if (f) copy.style.setProperty("--wt-g", Math.max(0, f.getBoundingClientRect().top - h.bottom).toFixed(2) + "px");
+    return copy;
+  }
+  // the card's outline: edge colour, lip depth and lip colour (the frame takes them over on the way)
+  function edgeOf(card) {
+    var cs = getComputedStyle(footOf(card) || card), m = /^(rgba?\([^)]*\)) 0px (\d+(?:\.\d+)?)px/.exec(cs.boxShadow) || [0, "rgb(201,203,230)", 4];
+    return { c: rgb(cs.borderBottomColor), y: +m[2], lip: rgb(m[1]) };
+  }
   function ease5(t) { t = Math.max(0, Math.min(1, t)); return t * t * t * (10 + t * (-15 + 6 * t)); }
   function ease3(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
   function lerp(a, b, e) { return a + (b - a) * e; }
@@ -837,7 +850,7 @@
   }
   var marked = null, run = null;                          // the card on this page now; the motion in progress
   function snapshotOf(card) {                             // the card's markup without its own trend (the shared line)
-    var c = card.cloneNode(true); c.removeAttribute("id");
+    var c = footStill(card.cloneNode(true), card); c.removeAttribute("id");
     c.querySelectorAll("canvas").forEach(function (x) { x.remove(); });
     return c.outerHTML.slice(0, 80000);
   }
@@ -852,10 +865,10 @@
       // Nor does Back undo a slide with a grow: a screen reached by the tab bar is left the way it came.
       if (bar && bar.dataset.going || cameBy === "slide" && !(lastLink && Date.now() - lastLink.t < 4000)) { try { sessionStorage.removeItem(GROW); } catch (e) {} return; }
       var g;
-      if (run && run.cur) g = { kind: m.kind, uid: sessionUid(), t: Date.now(), card: run.cur.box, line: run.cur.line, html: snapshotOf(m.card) };   // mid-motion: back from here
+      if (run && run.cur) g = { kind: m.kind, uid: sessionUid(), t: Date.now(), card: run.cur.box, line: run.cur.line, edge: run.cur.edge, html: snapshotOf(m.card) };   // mid-motion: back from here
       else {
         var r = m.card.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;  // scrolled away: no grow
-        g = { kind: m.kind, uid: sessionUid(), t: Date.now(), card: boxOf(m.card), line: lineOf(m.card), html: snapshotOf(m.card) };
+        g = { kind: m.kind, uid: sessionUid(), t: Date.now(), card: boxOf(m.card), line: lineOf(m.card), edge: edgeOf(m.card), html: snapshotOf(m.card) };
       }
       try { sessionStorage.setItem(GROW, JSON.stringify(g)); } catch (e) {}
     }
@@ -895,7 +908,7 @@
     var ln = document.createElementNS(NS, "path"), dt = document.createElementNS(NS, "circle"); top.appendChild(ln); top.appendChild(dt);
     var layer = growLayer(); layer.appendChild(ov); layer.appendChild(top);
     document.documentElement.classList.add("mb-gin");    // the arriving screen's details wait (they reveal on the clock)
-    run = { kind: kind, waiting: true, t: Date.now(), layer: layer, from: from, to: from, src: g.line, ov: ov, top: top, area: area, ln: ln, dt: dt, old: old, nu: nu, done: false, reveal: [] };
+    run = { kind: kind, waiting: true, t: Date.now(), layer: layer, from: from, to: from, src: g.line, edge: g.edge, edgeTo: g.edge, ov: ov, top: top, area: area, ln: ln, dt: dt, old: old, nu: nu, done: false, reveal: [] };
     if (g.line) { run.match = true; run.dst = g.line; }   // until the target is known, the line sits where it was
     frame(0);
     run.match = false;
@@ -923,11 +936,11 @@
   function adopt(card) {                                  // take over this card as the target (first time, or the real one)
     if (!run) return;
     if (run.card && run.card !== card) run.card.style.opacity = "";
-    run.card = card; run.to = boxOf(card); run.dst = lineOf(card);
+    run.card = card; run.to = boxOf(card); run.edgeTo = edgeOf(card); run.dst = lineOf(card);
     run.match = !!(run.src && run.dst && matched(run.src, run.dst));
     if (!run.match && run.src) run.src = run.src;        // kept: a quiet cross-fade uses the details only
     card.style.opacity = "0";                             // still takes taps; shown again in the frame the overlay goes
-    var c = card.cloneNode(true); c.removeAttribute("id"); c.style.opacity = ""; c.style.margin = "0"; c.style.width = run.to.w + "px";
+    var c = footStill(card.cloneNode(true), card); c.removeAttribute("id"); c.style.opacity = ""; c.style.margin = "0"; c.style.width = run.to.w + "px";
     c.querySelectorAll("canvas").forEach(function (x) { x.remove(); });
     if (run.match) hideLine(c);
     run.nu.innerHTML = ""; run.nu.appendChild(c);
@@ -950,7 +963,12 @@
     r.old.style.opacity = String(1 - ease3(ms / FADE_OUT));
     r.nu.style.opacity = String(ease3((ms - IN_A) / (IN_B - IN_A)));
     r.nu.style.transform = "translate(" + (b.x - box.x).toFixed(2) + "px," + (b.y - box.y).toFixed(2) + "px)";
-    var cur = { box: box, line: null };
+    var cur = { box: box, line: null, edge: null };
+    if (r.edge && r.edgeTo) {
+      var E = r.edge, F = r.edgeTo, tone = function (p, q) { return p.map(function (v, i) { return Math.round(lerp(v, q[i], e)); }); };
+      cur.edge = { c: tone(E.c, F.c), y: lerp(E.y, F.y, e), lip: tone(E.lip, F.lip) };
+      st.borderColor = "rgb(" + cur.edge.c + ")"; st.boxShadow = "0 " + cur.edge.y.toFixed(2) + "px 0 rgb(" + cur.edge.lip + ")";
+    }
     if (r.match) {
       var S = r.src, T = r.dst, pts = S.pts.map(function (p, i) { return [p[0], lerp(p[1], T.pts[i][1], e), lerp(p[2], T.pts[i][2], e)]; });
       var xy = pts.map(function (p) { return [p[1], p[2]]; }), base = lerp(S.base, T.base, e), d = curve(xy);

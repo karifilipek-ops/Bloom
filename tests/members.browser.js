@@ -380,7 +380,7 @@ const dbRules = { weight_log: (row, op) => {
     await m2.ctx.close();
   }
   {
-    // c) spacing at 390 x 844: the weight panel clears the tabs on arrival, the page ends 24-32 px above them; the Weight card leaves room for the milestone and Logbook
+    // c) spacing at 390 x 844: the weight panel clears the tabs on arrival, the page ends 24-32 px above them; the Weight card leaves room for the next milestone
     const m = await member(b, { seed: "notToday" }); const p = m.page;
     await p.goto(m.BASE + "/profile/"); await sleep(2400);
     const pf = await p.evaluate(() => { const rows = [...document.querySelectorAll(".pf-statlist .mb-row")]; return { rows: rows.length, wcard: document.querySelector("#mb-wcard").getBoundingClientRect().bottom + 5, tabs: document.querySelector(".mb-tabs").getBoundingClientRect().top, card: document.querySelector("#mb-wcard").getBoundingClientRect().height, bg: getComputedStyle(document.querySelector(".mb-tabs")).backgroundColor }; });
@@ -397,9 +397,21 @@ const dbRules = { weight_log: (row, op) => {
     ok(pf.card <= 222, "Profile: the weight card is " + Math.round(pf.card) + " px (was 234)");
     ok(pf.bg === "rgb(255, 255, 255)", "the tab bar is opaque");
     await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2400);
-    const wt = await p.evaluate(() => ({ card: document.querySelector("#mb-wchart").getBoundingClientRect().height, book: document.querySelector(".mb-booklink").getBoundingClientRect().bottom, tabs: document.querySelector(".mb-tabs").getBoundingClientRect().top, fine: document.querySelectorAll("#mb-wchart .wc-fine, #mb-wchart .wc-band").length, tail: document.querySelectorAll("#mb-wchart .wc-tail").length,
+    const wt = await p.evaluate(() => ({ card: document.querySelector("#mb-wchart").getBoundingClientRect().height, ms: document.querySelector(".mb-msc").getBoundingClientRect().bottom + 6, tabs: document.querySelector(".mb-tabs").getBoundingClientRect().top, fine: document.querySelectorAll("#mb-wchart .wc-fine, #mb-wchart .wc-band").length, tail: document.querySelectorAll("#mb-wchart .wc-tail").length,
       fill: (() => { const u = document.querySelector("#mb-wchart .wc-under"), t = document.querySelector("#mb-wchart path[data-pts]"); return u && t ? u.getBBox().y + u.getBBox().height <= +t.getAttribute("data-base") + 0.5 : false; })(), unit: document.querySelector("#mb-wchart .wt-st:last-child b").textContent }));
-    ok(wt.card <= 360 && wt.book <= wt.tabs, "Weight: chart card " + Math.round(wt.card) + " px (was 446); Logbook ends above the tabs");
+    ok(wt.card <= 360 && wt.ms <= wt.tabs, "Weight: chart card " + Math.round(wt.card) + " px (was 446); the next milestone ends above the tabs (" + Math.round(wt.ms) + " ≤ " + Math.round(wt.tabs) + ")");
+    // Tony's order and one card style (2026-12-30): the trend, the next milestone on the night panel, predictions, the logbook
+    const od = await p.evaluate(() => { const T = document.querySelector("#tracker"), at = (q) => T.querySelector(q), l = [["trend", "#mb-wchart"], ["milestone", ".mb-msc"], ["predictions", ".wt-predict"], ["logbook", ".mb-booklink"]].map(([n, q]) => [n, at(q).getBoundingClientRect().top]);
+      const edge = (e) => { const c = getComputedStyle(e); return [c.borderLeftColor, c.borderLeftWidth, c.borderBottomLeftRadius, c.boxShadow].join(" "); };
+      return { order: l.sort((a, b) => a[1] - b[1]).map((x) => x[0]).join(), foot: edge(at(".wt-foot")), predict: edge(at(".wt-predict")), night: getComputedStyle(at(".mb-msc")).backgroundColor, stars: !!at(".mb-msc canvas") }; });
+    ok(od.order === "trend,milestone,predictions,logbook", "Weight: the trend, the next milestone, predictions, then the logbook (" + od.order + ")");
+    ok(od.foot === od.predict && /^rgb\(214, 216, 236\) 1px 17px rgb\(201, 203, 230\) 0px 4px 0px/.test(od.foot), "Weight: the chart and the predictions have the standard card's soft edge and lip (" + od.foot + ")");
+    ok(od.night === "rgb(29, 27, 46)" && od.stars, "Weight: the next milestone is on the night panel, with its stars");
+    // the lines go right across, over the fill and under the data, for every range and in the predictions
+    const lines = () => p.evaluate(() => ["#wt-chart", ".wt-predict .wt-chart"].map((q) => { const h = document.querySelector(q), all = [...h.querySelectorAll("*")], ix = (s) => all.map((e, i) => (e.matches(s) ? i : -1)).filter((i) => i >= 0);
+      const g = [...h.querySelectorAll(".wc-grid:not(.wc-vgrid)")], bg = h.querySelector(".wc-plotbg"), w = bg ? +bg.getAttribute("width") : 0, back = ix(".wc-under, .wc-fill, .wc-future, .wc-plotbg"), gi = ix(".wc-grid"), data = ix("path[data-pts], .wc-dot, .wc-stem, .wc-tip-dot, .wc-trend2");
+      return { n: g.length, wide: g.every((e) => +e.getAttribute("x2") - +e.getAttribute("x1") >= w - 1), back: back.length > 0 && Math.max(...back) < Math.min(...gi), data: data.length > 0 && Math.max(...gi) < Math.min(...data), seen: g.every((e) => getComputedStyle(e).stroke !== (h.querySelector(".wc-under") ? getComputedStyle(h.querySelector(".wc-under")).fill : "")) }; }));
+    for (const k of ["7", "90", "365", "30"]) { await p.click(`#mb-wchart [data-range="${k}"]`); await sleep(250); const l = await lines(); ok(l.every((x) => x.n > 1 && x.wide && x.back && x.data && x.seen), "Weight, " + k + " days: the gridlines cross the whole plot, over the fill, behind the data (" + JSON.stringify(l.map((x) => x.n)) + " lines)"); }
     ok(wt.fine === 0 && wt.tail === 0 && wt.fill, "Weight: no minor grid or dashed tail in the card; the fill stops above the dates");
     ok(!/wk/.test(wt.unit), "Weight: units once per value (" + wt.unit.trim() + ")");
     // settings: the last row clears the tabs when scrolled to the end
@@ -474,22 +486,33 @@ const dbRules = { weight_log: (row, op) => {
   }
   {
     // g) the chart grows with the scroll, its bottom edge still, on the example and on the Weight tab; not with reduced motion
-    const size = (p) => p.evaluate(() => { const s = document.querySelector("#wt-chart svg"), r = s.getBoundingClientRect(); return { y: scrollY, h: +s.getAttribute("height"), bottom: r.bottom }; });
+    // (the chart is as tall as it looks: from its top to the end of its dates, which slide down over it, weight-chart.js slide())
+    const size = (p) => p.evaluate(() => { const s = document.querySelector("#wt-chart svg"), d = document.querySelector(".wt-foot .wc-dates"), b = (d || s).getBoundingClientRect().bottom; return { y: scrollY, h: Math.round(b - s.getBoundingClientRect().top), bottom: b, len: document.documentElement.scrollHeight }; });
     const to = async (p, y) => { await p.evaluate((v) => scrollTo(0, v), y); await sleep(120); return size(p); };
-    for (const [name, o, rest, full] of [["example", { signedIn: false }, 150, 195], ["Weight tab", { seed: "established" }, 160, 208]]) {
+    for (const [name, o, rest, full] of [["example", { signedIn: false }, 150, 208], ["Weight tab", { seed: "established" }, 160, 222]]) {
       const m = await member(b, o), p = m.page;
       await p.goto(m.BASE + "/trending-weight-tracker/"); await p.waitForSelector("#wt-chart svg"); await sleep(2400);
       const a = await size(p), c = await to(p, 30), d = await to(p, 900), e = await to(p, 30), f = await to(p, 0);
       ok(a.h === rest && c.h === rest + 30 && Math.abs(c.bottom - a.bottom) < 1, name + ": 30 px of scroll adds 30 px of chart (" + a.h + " -> " + c.h + "), bottom edge still (" + a.bottom.toFixed(1) + " -> " + c.bottom.toFixed(1) + ")");
-      ok(d.h === full && e.h === c.h && f.h === rest, name + ": it stops 30% taller (" + d.h + ") and shrinks back on the way up (" + e.h + ", " + f.h + ")");
+      ok(d.h === full && e.h === c.h && f.h === rest, name + ": it stops 39% taller, " + (full - rest) + " px (" + d.h + ") and shrinks back on the way up (" + e.h + ", " + f.h + ")");
+      ok([a, c, d, e, f].every((x) => x.len === a.len), name + ": the page keeps its length while the chart grows (" + a.len + " px)");
       // a thumb scroll, frame by frame, read before the page's scripts have caught up with the scroll (what a phone paints
       // first): what is under the chart stays still, down and back up (a chart that only got taller shivered here)
       const cdp = await m.ctx.newCDPSession(p); await cdp.send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 1 });
-      await p.evaluate(() => { window.__f = []; (function t() { const r = document.querySelector("#wt-chart svg").getBoundingClientRect(); window.__f.push([scrollY, r.bottom]); requestAnimationFrame(t); })(); });
+      await p.evaluate(() => { window.__f = []; (function t() { const q = (s) => document.querySelector(s).getBoundingClientRect(), y = scrollY; window.__f.push([y, q(".wt-foot .wc-dates").bottom, q("#mb-wchart, .wt-example").top + y, q(".wt-rest").top - q(".wt-foot").bottom]); requestAnimationFrame(t); })(); });
       const thumb = async (from, by) => { const T = (type, y) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x: 195, y }] }); await T("touchStart", from); for (let i = 1; i <= 25; i++) { await T("touchMove", from + by * i / 25); await sleep(16); } await T("touchEnd"); await sleep(150); };
-      await thumb(700, -75); await thumb(400, 90);
+      await thumb(700, -95); await thumb(400, 110);
       const fr = (await p.evaluate(() => window.__f)).filter((x, i, l) => i && x[0] !== l[i - 1][0]), grew = fr.filter((x) => x[0] <= full - rest), drift = Math.max(...grew.map((x) => Math.abs(x[1] - a.bottom)));
       ok(grew.length > 8 && Math.max(...fr.map((x) => x[0])) > full - rest && drift < 1, name + ": a thumb scroll keeps everything under the chart still in every frame it grows (" + grew.length + " frames, " + drift.toFixed(2) + " px at most)");
+      // and what is above it moves with the finger, in the same frame (moved by script it lagged: the stutter Tony sent back)
+      const lag = Math.max(...fr.map((x) => Math.abs(x[2] - fr[0][2]))), gap = Math.max(...fr.map((x) => Math.abs(x[3] - fr[0][3])));
+      ok(lag < 1 && gap < 1, name + ": what is above the chart moves with the finger in every frame, and the card below keeps its distance (" + lag.toFixed(2) + ", " + gap.toFixed(2) + " px at most)");
+      // at any speed, both ways: taller with every step down, shorter with every step up, never against the finger
+      const walk = await p.evaluate(async () => { const s = document.querySelector("#wt-chart svg"), d = document.querySelector(".wt-foot .wc-dates"), line = document.querySelector("#wt-chart path[data-pts]"), out = []; const at = (y) => new Promise((r) => { scrollTo(0, y); requestAnimationFrame(() => requestAnimationFrame(() => { out.push([y, d.getBoundingClientRect().bottom - s.getBoundingClientRect().top, line.getScreenCTM().d]); r(); })); });
+        for (let y = 0; y <= 70; y += 3.5) await at(y); for (const y of [70, 52, 33, 21, 4, 0]) await at(y); return out; });
+      const steps = walk.slice(1).map((x, i) => [x[0] - walk[i][0], x[1] - walk[i][1], x[2] - walk[i][2]]);
+      ok(steps.every(([y, h, k]) => h * Math.sign(y) > -0.3 && k * Math.sign(y) > -1e-4) && steps.filter(([, h]) => Math.abs(h) > 2).length > 15, name + ": the chart and its line follow the scroll both ways, step by step");
+      await to(p, 0);
       await to(p, 30); const by = (await p.locator('[data-range="90"]').boundingBox()).y; await p.click('[data-range="90"]'); await sleep(120);
       const g = await size(p), ay = (await p.locator('[data-range="90"]').boundingBox()).y;
       ok(g.y === 30 && g.h === rest + 30 && Math.abs(ay - by) < 1, name + ": a range tap while grown keeps the scroll, the size and the buttons in place (" + (ay - by).toFixed(1) + " px)");
