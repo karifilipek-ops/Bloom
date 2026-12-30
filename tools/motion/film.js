@@ -1,11 +1,11 @@
 // Films real movement on the site, frame by frame, into one picture per movement: look at these before anything goes live.
 //   python3 -m http.server 8765 (in the repo), then   node tools/motion/film.js <folder for the pictures> [only these] [width]
 //   e.g. node tools/motion/film.js /tmp/film trip:/fiber-calculator/,rank:calculate 390
-// CALM=1 films with reduced motion. Under 500 wide it films on a phone's own screen, where a page behaves differently from a narrow window.
+// CALM=1 films with reduced motion. PUBLIC=1 serves the local copy under the live address, where accounts are on (the Trending Weight Tracker). Under 500 wide it films on a phone's own screen, where a page behaves differently from a narrow window.
 // trip:<path>, back:<path>, fwd:<path> (browser Back then Forward) and direct:<path> (opened from a shared link, then home) work for every tool on the home page, so a new page can be laid beside an established one.
 const { chromium } = require("playwright");
 const fs = require("fs");
-const BASE = process.env.BASE || "http://localhost:8765", OUT = process.argv[2], ONLY = process.argv[3] ? process.argv[3].split(",") : null, WIDTH = +process.argv[4] || 390;
+const LOCAL = process.env.BASE || "http://localhost:8765", LIVE = "https://www.bodymath.io", BASE = process.env.PUBLIC ? LIVE : LOCAL, OUT = process.argv[2], ONLY = process.argv[3] ? process.argv[3].split(",") : null, WIDTH = +process.argv[4] || 390;
 const RANK = "/where-do-you-rank/";
 const sleep = (p, ms) => p.waitForTimeout(ms);
 const openHome = async (p, path) => { await p.goto(BASE + "/"); await sleep(p, 2500); await p.locator(`main.home > .panel a[href="${path}"]`).scrollIntoViewIfNeeded(); await sleep(p, 300); };
@@ -13,14 +13,17 @@ const openTool = async (p) => { await p.goto(BASE + RANK); await sleep(p, 2600);
 const goHome = (p) => p.locator(".site-header a.alltools:not([hidden])").evaluate((n) => n.click());      // (on the Supplement Research Index it only shows for a keyboard)
 const SX = "/supplement-research-index/", openIndex = async (p) => { await p.goto(BASE + SX); await sleep(p, 2600); }, openOne = async (p) => { await openIndex(p); await p.click('#sx-dir [data-do="open:creatine"]'); await sleep(p, 2200); };
 const openForm = async (p, id = "squat", cat = "strength") => { await openTool(p); if (cat !== "strength") { await p.click("#rk-tab-" + cat); await sleep(p, 500); } await p.click(`[data-test=${id}]`); await sleep(p, 700); };
-// A lift's weight and reps are the ruler and the stepper (rank-lift.js): the exact weight is typed on its number.
-const lift = async (p, lb) => { const w = "#rk-lift [data-part=weight]"; if (await p.locator(".rk-exact").isHidden()) { if (/not set/.test(await p.getAttribute(w, "aria-valuetext"))) await p.press(w, "Enter"); await p.press(w, "Enter"); } await p.fill(".rk-exact", String(lb)); await p.press("#rk-lift [data-part=reps]", "Home"); };
+// A lift's weight and reps are the ruler and the stepper (dial.js): the exact weight is typed on its number.
+const lift = async (p, lb) => { const w = "#rk-lift [data-part=weight]"; if (await p.locator(".dial-exact").isHidden()) { if (/not set/.test(await p.getAttribute(w, "aria-valuetext"))) await p.press(w, "Enter"); await p.press(w, "Enter"); } await p.fill(".dial-exact", String(lb)); await p.press("#rk-lift [data-part=reps]", "Home"); };
 const slide = async (p, from, to, n, gap) => { const b = await p.locator("#rk-lift [data-part=weight]").boundingBox(), x = b.x + b.width / 2, y = b.y + b.height / 2; await p.mouse.move(x + from, y); await p.mouse.down(); for (let i = 1; i <= n; i++) { await p.mouse.move(x + from + (to - from) * i / n, y); await sleep(p, gap); } await p.mouse.up(); };
 const fill = async (p) => { await p.click("#sex [data-value=m]"); await lift(p, 315); await sleep(p, 200); };
 const openResult = async (p) => { await openForm(p); await fill(p); await p.click("#rk-submit"); await sleep(p, 2600); };
 const openTwo = async (p) => { await openResult(p); await p.click("[data-test=deadlift]"); await sleep(p, 600); await lift(p, 405); await p.click("#rk-submit"); await sleep(p, 2600); };
 const creep = async (p) => { await p.mouse.move(200, 500); for (let i = 0; i < 16; i++) { await p.mouse.wheel(0, 5); await sleep(p, 40); } };
-const openMax = async (p, lift = "bench") => { await p.goto(BASE + "/1-rep-max-calculator/"); await sleep(p, 1800); await p.click(`[data-name=lift] [data-value=${lift}]`); await p.fill("#weight", "225"); await p.click('[data-name=reps] [data-value="5"]'); await sleep(p, 300); };
+const openMax = async (p, lift = "bench") => { await p.goto(BASE + "/1-rep-max-calculator/"); await sleep(p, 1800); await p.click(`[data-name=lift] [data-value=${lift}]`); await p.click("#set-dial [data-part=number]"); await sleep(p, 300); };      // 225 for 5: the ruler's own suggestion
+// a mouse drag along a calculator's ruler
+const drag = async (p, id, by, n, gap) => { const b = await p.locator(`#${id} [data-part=weight]`).boundingBox(), x = b.x + b.width / 2, y = b.y + b.height / 2; await p.mouse.move(x, y); await p.mouse.down(); for (let i = 1; i <= n; i++) { await p.mouse.move(x + by * i / n, y); await sleep(p, gap); } await p.mouse.up(); };
+const openMuscle = async (p, id) => { await p.goto(BASE + "/muscle-gain-potential-calculator/"); await sleep(p, 1800); await p.locator("#" + id).evaluate((e) => e.scrollIntoView({ block: "center" })); await sleep(p, 500); };
 const SCENES = {
   "home:open": { before: async () => {}, act: (p) => p.goto(BASE + "/"), ms: 4200 },      // the panel arrives and the tagline types itself
   "rank:open": { before: async () => {}, act: (p) => p.goto(BASE + RANK), ms: 2600 },      // the example draws itself
@@ -63,7 +66,7 @@ const SCENES = {
   "orm:calculate": { before: async (p) => { await openMax(p); }, act: (p) => p.click("#form [type=submit]"), ms: 1600 },
   "orm:level": { before: async (p) => { await openMax(p); await p.click("#form [type=submit]"); await sleep(p, 1500); await p.click("#sex [data-value=m]"); await p.selectOption("#age", "1"); await p.fill("#bw", "180"); await sleep(p, 300); }, act: (p) => p.click("#lvl-go"), ms: 1500 },
   "orm:change": { before: async (p) => { await openMax(p); await p.click("#form [type=submit]"); await sleep(p, 1200); await p.click("#sex [data-value=m]"); await p.selectOption("#age", "1"); await p.fill("#bw", "180"); await p.click("#lvl-go"); await sleep(p, 1600); }, act: (p) => p.click("#lvl-edit"), ms: 900 },
-  "orm:again": { before: async (p) => { await openMax(p); await p.click("#form [type=submit]"); await sleep(p, 1200); await p.click("#sex [data-value=m]"); await p.selectOption("#age", "1"); await p.fill("#bw", "180"); await p.click("#lvl-go"); await sleep(p, 1500); await p.evaluate(() => scrollTo(0, 60)); await sleep(p, 800); await p.click('#reps [data-value="3"]'); await sleep(p, 500); }, act: (p) => p.click("#form [type=submit]"), ms: 1600 },
+  "orm:again": { before: async (p) => { await openMax(p); await p.click("#form [type=submit]"); await sleep(p, 1200); await p.click("#sex [data-value=m]"); await p.selectOption("#age", "1"); await p.fill("#bw", "180"); await p.click("#lvl-go"); await sleep(p, 1500); await p.evaluate(() => scrollTo(0, 60)); await sleep(p, 800); await p.click("#set-dial [data-part='r-']"); await sleep(p, 500); }, act: (p) => p.click("#form [type=submit]"), ms: 1600 },
   "orm:units": { before: async (p) => { await openMax(p); await p.click("#form [type=submit]"); await sleep(p, 1200); await p.click("#sex [data-value=m]"); await p.selectOption("#age", "1"); await p.fill("#bw", "180"); await p.click("#lvl-go"); await sleep(p, 1500); await p.locator("[data-name=units]").scrollIntoViewIfNeeded(); await sleep(p, 500); }, act: (p) => p.click("[data-name=units] [data-value=metric]"), ms: 600 },
   // Supplement Research Index
   "sx:open": { before: async () => {}, act: (p) => p.goto(BASE + SX), ms: 2600 },
@@ -89,6 +92,15 @@ const SCENES = {
   "sx:fold": { before: async (p) => { await openOne(p); await p.click('[data-do="part:more"]'); await sleep(p, 700); }, act: (p) => p.click("#sx-panel summary"), ms: 600 },
   "sx:back-to-compare": { before: async (p) => { await openIndex(p); await p.click('[data-do="mode:goals"]'); await sleep(p, 900); await p.click('[data-do="goal:muscle-strength"]'); await sleep(p, 900); await p.click('#sx-sheet [data-do^="open:caffeine"]'); await sleep(p, 2200); }, act: (p) => p.goBack(), ms: 1200 },
   "sx:home": { before: openOne, act: (p) => p.click(".site-header .brand-mark"), ms: 1400 },
+  "orm:drag": { before: (p) => openMax(p), act: (p) => drag(p, "set-dial", -60, 30, 16), ms: 500 }, "orm:flick": { before: (p) => openMax(p), act: (p) => drag(p, "set-dial", -120, 9, 6), ms: 900 },
+  "muscle:height-drag": { before: (p) => openMuscle(p, "height-dial"), act: (p) => drag(p, "height-dial", -70, 30, 16), ms: 500 },      // 5'9" to 6'1": over 5'10" and the foot
+  "muscle:wrist-flick": { before: (p) => openMuscle(p, "wrist-dial"), act: (p) => drag(p, "wrist-dial", 120, 9, 6), ms: 900 },
+  "muscle:years-drag": { before: (p) => openMuscle(p, "years-dial"), act: (p) => drag(p, "years-dial", -130, 30, 16), ms: 500 }, "muscle:years-minus": { before: (p) => openMuscle(p, "years-dial"), act: (p) => p.click("#years-dial [data-part='w-']"), ms: 400 },
+  "muscle:ankle-ten": { before: async (p) => { await openMuscle(p, "ankle-dial"); await p.evaluate(() => { const a = document.getElementById("ankle"); a.value = "9.8"; a.dispatchEvent(new Event("input", { bubbles: true })); }); await sleep(p, 500); }, act: (p) => drag(p, "ankle-dial", -50, 30, 16), ms: 500 },      // over 10 in: the point stays put
+  "muscle:units": { before: async (p) => { await openMuscle(p, "height-dial"); await p.click("#height-dial [data-part=number]"); await sleep(p, 300); }, act: (p) => p.click("[data-name=units] [data-value=metric]"), ms: 600 },
+  "muscle:sex": { before: (p) => openMuscle(p, "tbf-dial"), act: (p) => p.evaluate(() => document.querySelector("[data-name=sex] [data-value=f]").click()), ms: 700 },      // the target goes 10 to 20 by itself
+  "muscle:sex-height": { before: (p) => openMuscle(p, "height-dial"), act: (p) => p.click("[data-name=sex] [data-value=f]"), ms: 700 },      // the suggestions turn into a woman's
+  "muscle:error": { before: (p) => openMuscle(p, "height-dial"), act: (p) => p.evaluate(() => document.querySelector("#form [type=submit]").click()), ms: 700 },
   "rank:home": { before: openResult, act: (p) => p.click(".site-header a[href='/']"), ms: 1400 },
 };
 const scene = (n) => { const m = n.match(/^(trip|back|direct|fwd):(\/.*)$/); if (!m) return SCENES[n]; const path = m[2];
@@ -102,12 +114,13 @@ const scene = (n) => { const m = n.match(/^(trip|back|direct|fwd):(\/.*)$/); if 
   const browser = await chromium.launch(), names = ONLY || Object.keys(SCENES).concat("trip:" + RANK, "trip:/1-rep-max-calculator/", "back:" + RANK, "back:/1-rep-max-calculator/");
   const one = async (name) => {
     const s = scene(name), ctx = await browser.newContext({ viewport: s.size ? { width: s.size[0], height: s.size[1] } : { width: WIDTH, height: WIDTH > 700 ? 900 : 844 }, isMobile: WIDTH < 500, hasTouch: WIDTH < 500, reducedMotion: process.env.CALM ? "reduce" : "no-preference" }), p = await ctx.newPage(); p.on("pageerror", (e) => console.log(name, "ERROR", e.message));
+    if (process.env.PUBLIC) await ctx.route(LIVE + "/**", async (r) => { const u = new URL(r.request().url()); await r.fulfill({ response: await r.fetch({ url: LOCAL + u.pathname + u.search }) }).catch(() => {}); });
     await p.route(/supabase|ingest/, (r) => r.abort());
     await s.before(p);
     const cdp = await ctx.newCDPSession(p), shots = [];
     cdp.on("Page.screencastFrame", (f) => { shots.push({ t: f.metadata.timestamp, d: f.data }); cdp.send("Page.screencastFrameAck", { sessionId: f.sessionId }).catch(() => {}); });
     await cdp.send("Page.startScreencast", { format: "jpeg", quality: 80, everyNthFrame: 1 }); await sleep(p, 120); const from = shots.length ? shots.at(-1).t : 0;
-    await s.act(p); await sleep(p, s.ms); await cdp.send("Page.stopScreencast").catch(() => {});
+    await s.act(p); await sleep(p, s.ms + (process.env.PUBLIC ? 1500 : 0)); await cdp.send("Page.stopScreencast").catch(() => {});
     let run = shots.filter((x) => x.t >= from); const gap = Math.max(1, Math.ceil(run.length / 36)); const kept = run.filter((x, i) => i % gap === 0 || i === run.length - 1), w = WIDTH > 700 ? 400 : 190;
     const sheet = await browser.newPage({ viewport: { width: 12 * (w + 6) + 6, height: 600 } });
     await sheet.setContent(`<body style="margin:6px;background:#fff;font:11px sans-serif;display:grid;grid-template-columns:repeat(${WIDTH > 700 ? 6 : 12},${w}px);gap:6px">` + kept.map((x) => `<div>${Math.round((x.t - run[0].t) * 1000)} ms<br><img width=${w} src="data:image/jpeg;base64,${x.d}"></div>`).join(""));

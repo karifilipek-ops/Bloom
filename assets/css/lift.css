@@ -3,6 +3,14 @@
 
 .lift-page { --tab-h: 64px; --safe-b: env(safe-area-inset-bottom, 0px); }
 .lift-page .site-footer { display: none; }
+/* Legal links (X6): the shared footer is hidden here, so the same three links sit under the content, above the
+   tab bar (pulled up into the content's bottom padding; in setup, above its fixed buttons). Hidden mid-workout. */
+.lift-page .lift-legal { max-width: 560px; margin: calc(-1 * (var(--tab-h) + var(--safe-b) + 12px)) auto 0; padding: 0 16px calc(var(--tab-h) + var(--safe-b) + 8px); display: flex; justify-content: center; align-items: center; flex-wrap: wrap; }
+.lift-page .lift-legal a { display: inline-block; min-width: 48px; padding: 12px 8px; line-height: 24px; font-family: var(--pixel); font-size: 19px; letter-spacing: .02em; color: #1d1b2e; text-decoration: underline; text-underline-offset: 3px; }
+.lift-page .lift-legal span { color: #4d5170; font-family: var(--pixel); font-size: 19px; }
+body[data-view="workout"] .lift-legal { display: none; }
+body[data-view="setup"] .lift-legal { margin-top: calc(-1 * (94px + var(--safe-b))); padding-bottom: calc(110px + var(--safe-b)); }
+body.resting .lift-legal { padding-bottom: calc(var(--tab-h) + var(--safe-b) + 100px); }
 .lift {
   width: 100%; max-width: 560px; margin: 0 auto; padding: 14px 16px calc(var(--tab-h) + var(--safe-b) + 28px);
   font-variant-numeric: tabular-nums;

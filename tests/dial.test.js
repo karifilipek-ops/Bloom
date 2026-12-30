@@ -1,6 +1,6 @@
-// The weight ruler and rep stepper's arithmetic (assets/js/rank-lift.js): steps, snapping, flicks and what gets drawn. Run: node tests/rank-lift.test.js
+// The weight ruler and rep stepper's arithmetic (assets/js/dial.js): steps, snapping, flicks and what gets drawn. Run: node tests/dial.test.js
 "use strict";
-const assert = require("assert"), L = require("../assets/js/rank-lift.js"), T = require("../assets/js/rank-tests.js");
+const assert = require("assert"), L = require("../assets/js/dial.js"), T = require("../assets/js/rank-tests.js");
 let n = 0; const eq = (a, b, m) => { n++; assert.deepStrictEqual(a, b, m); };
 const lb = { weight: 225, step: 5, min: 10, max: 785 }, kg = { weight: 101.25, step: 2.5, min: 2.5, max: 355 };
 eq([101.4, 102.4, 0, 999].map((v) => L.snap(v, kg)), [102.5, 102.5, 2.5, 355], "the nearest mark, inside the range");
@@ -28,4 +28,4 @@ for (const id of ["bench_press", "squat", "deadlift"]) for (const sex of ["m", "
   const [lo, hi] = T.loads((T.TESTS || T.list).find((t) => t.id === id), sex, unit), step = unit === "kg" ? 2.5 : 5;
   eq([lo % step, hi % step], [0, 0], id + sex + unit); n++; assert(hi > lo && hi < (unit === "kg" ? 600 : 1300), id + ": a human record, " + hi);
 }
-console.log("rank-lift: " + n + " passed, 0 failed");
+console.log("dial: " + n + " passed, 0 failed");

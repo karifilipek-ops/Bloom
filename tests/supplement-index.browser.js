@@ -223,8 +223,9 @@ const widthFree = async (p, ok, w) => { for (const h of ["", "#creatine", "#appl
       const u = new URL(r.request().url()); if (u.origin !== BASE || u.pathname.startsWith("/ingest")) return r.abort();
       const f = path_.join(ROOT, path_.normalize(decodeURIComponent(u.pathname)), u.pathname.endsWith("/") ? "index.html" : "");
       if (!fs.existsSync(f)) return r.fulfill({ status: 404, body: "" }).catch(() => {});
-      let body = fs.readFileSync(f); if (noVT && f.endsWith(".css")) body = String(body).replace(/@view-transition\s*{[^}]*}/g, "");
-      await r.fulfill({ body, contentType: { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2" }[path_.extname(f)] || "application/octet-stream" }).catch(() => {});
+      if (!noVT || !f.endsWith(".css")) return r.fulfill({ path: f }).catch(() => {});
+      const body = fs.readFileSync(f, "utf8").replace(/@view-transition\s*{[^}]*}/g, "");
+      await r.fulfill({ body, contentType: "text/css" }).catch(() => {});
     });
     try { await f(p, ok); } catch (e) { ok(false, "stopped: " + e.message.split("\n").slice(0, 3).join(" ")); }
     await ctx.close();

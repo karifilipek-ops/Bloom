@@ -22,12 +22,14 @@
   <link rel="preload" href="/assets/fonts/vt323-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/fonts.css">
+  <script src="/assets/js/monitor.js"></script>
   <script>/* Hold the page until fonts and icons are ready, then fade it in once (max 1.5s). Coming from another
      page of the site (fonts already loaded) it shows straight away and its pieces rise in one by one (day.css, "nav-in"). */
   (function(h){var s;try{s=sessionStorage.getItem("bmNav");sessionStorage.removeItem("bmNav")}catch(e){}window.bloomShow=function(){if(!h.classList.contains("loading"))return;h.classList.remove("loading");document.dispatchEvent(new Event("bloom:shown"))};if(s){h.classList.add("nav-in");if(s==="home")h.classList.add("from-home");return}h.classList.add("loading");setTimeout(function(){window.bloomShow()},1500)})(document.documentElement);</script>
   <script src="/assets/js/handoff.js"></script>
   <link rel="stylesheet" href="/assets/css/site.css">
   <link rel="stylesheet" href="/assets/css/day.css">
+  <link rel="stylesheet" href="/assets/css/dial.css">
   <meta name="theme-color" content="#e7ebf8">
   <link rel="expect" href="#sky-ready" blocking="render">
   <script type="application/ld+json" data-seo>
@@ -59,27 +61,25 @@
         </div>
         <div class="field">
           <span class="label">Height</span>
-          <div class="row" data-unit="imperial">
-            <div class="unit-wrap"><input type="number" id="height-ft" inputmode="numeric" aria-label="Height feet" placeholder="e.g. 5"><span class="u">ft</span></div>
-            <div class="unit-wrap"><input type="number" id="height-in" inputmode="decimal" aria-label="Height inches" placeholder="e.g. 9"><span class="u">in</span></div>
-          </div>
-          <div data-unit="metric" hidden>
-            <div class="unit-wrap"><input type="number" id="height-cm" inputmode="decimal" aria-label="Height centimeters" placeholder="e.g. 175"><span class="u">cm</span></div>
-          </div>
+          <!-- The rulers (dial.js). The boxes hidden under each hold what it says. Their first pictures: node tools/dial/draw.js -->
+          <div class="dial dial-one" id="height-dial"><svg viewBox="0 0 400 166" aria-hidden="true" focusable="false"><g><g opacity="1"><rect x="24.5" y="23.5" width="49" height="49" rx="13" fill="#353450" stroke="#555574" stroke-width="1.2"/><path d="M39.7 48h18.6" stroke="#fcfbff" stroke-width="2.4" stroke-linecap="round"/></g><g opacity="1"><rect x="326.5" y="23.5" width="49" height="49" rx="13" fill="#353450" stroke="#555574" stroke-width="1.2"/><path d="M341.7 48h18.6M351 38.7v18.6" stroke="#fcfbff" stroke-width="2.4" stroke-linecap="round"/></g><line x1="24" y1="107.4" x2="24" y2="123" stroke="#77779c" stroke-width="1.6" opacity="0.3181818181818182"/><line x1="40" y1="107.4" x2="40" y2="123" stroke="#77779c" stroke-width="1.6" opacity="0.6818181818181818"/><line x1="56" y1="94" x2="56" y2="123" stroke="#c9c8e5" stroke-width="2" opacity="1"/><text x="56" y="148.5" text-anchor="middle" fill="#c9c8e5" font-size="20" opacity="1">5'0"</text><line x1="72" y1="107.4" x2="72" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="88" y1="107.4" x2="88" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="104" y1="107.4" x2="104" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="120" y1="107.4" x2="120" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="136" y1="107.4" x2="136" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="152" y1="94" x2="152" y2="123" stroke="#c9c8e5" stroke-width="2" opacity="1"/><text x="152" y="148.5" text-anchor="middle" fill="#c9c8e5" font-size="20" opacity="1">5'6"</text><line x1="168" y1="107.4" x2="168" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="184" y1="107.4" x2="184" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="200" y1="107.4" x2="200" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="216" y1="107.4" x2="216" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="232" y1="107.4" x2="232" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="248" y1="94" x2="248" y2="123" stroke="#c9c8e5" stroke-width="2" opacity="1"/><text x="248" y="148.5" text-anchor="middle" fill="#c9c8e5" font-size="20" opacity="1">6'0"</text><line x1="264" y1="107.4" x2="264" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="280" y1="107.4" x2="280" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="296" y1="107.4" x2="296" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="312" y1="107.4" x2="312" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="328" y1="107.4" x2="328" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="344" y1="94" x2="344" y2="123" stroke="#c9c8e5" stroke-width="2" opacity="1"/><text x="344" y="148.5" text-anchor="middle" fill="#c9c8e5" font-size="20" opacity="1">6'6"</text><line x1="360" y1="107.4" x2="360" y2="123" stroke="#77779c" stroke-width="1.6" opacity="0.6818181818181818"/><line x1="376" y1="107.4" x2="376" y2="123" stroke="#77779c" stroke-width="1.6" opacity="0.3181818181818182"/><rect x="198.5" y="88" width="3" height="40" rx="1.5" fill="#83e5f6"/><path d="M194 84h12l-6 7Z" fill="#83e5f6"/></g><g><text x="148.52" y="69" text-anchor="start" fill="#77779c" font-size="78" opacity="1">5</text><text x="174.26" y="69" text-anchor="start" fill="#77779c" font-size="78" opacity="1">'</text><text x="200" y="69" text-anchor="start" fill="#77779c" font-size="78" opacity="1">9</text><text x="225.74" y="69" text-anchor="start" fill="#77779c" font-size="78" opacity="1">"</text></g></svg></div>
+          <div hidden><input type="number" id="height-ft"><input type="number" id="height-in"><input type="number" id="height-cm"></div>
         </div>
         <div class="field">
           <label for="weight">Current weight</label>
           <div class="unit-wrap"><input type="number" id="weight" inputmode="decimal" min="0" placeholder="e.g. 165" data-eg-lb="165" data-eg-kg="75"><span class="u" data-wu>lb</span></div>
         </div>
         <div class="field">
-          <label for="wrist">Wrist</label>
-          <div class="unit-wrap"><input type="number" id="wrist" inputmode="decimal" min="0" step="0.05" placeholder="e.g. 7" data-eg-lb="7" data-eg-kg="18"><span class="u" data-lu>in</span></div>
-          <div class="hint">Around the narrow spot just past the bony bump on the outside of your wrist (between the bump and your hand).</div>
+          <span class="label">Wrist</span>
+          <div class="dial dial-one" id="wrist-dial" aria-describedby="wrist-how"><svg viewBox="0 0 400 166" aria-hidden="true" focusable="false"><g><g opacity="1"><rect x="24.5" y="23.5" width="49" height="49" rx="13" fill="#353450" stroke="#555574" stroke-width="1.2"/><path d="M39.7 48h18.6" stroke="#fcfbff" stroke-width="2.4" stroke-linecap="round"/></g><g opacity="1"><rect x="326.5" y="23.5" width="49" height="49" rx="13" fill="#353450" stroke="#555574" stroke-width="1.2"/><path d="M341.7 48h18.6M351 38.7v18.6" stroke="#fcfbff" stroke-width="2.4" stroke-linecap="round"/></g><line x1="24" y1="107.4" x2="24" y2="123" stroke="#77779c" stroke-width="1.6" opacity="0.3181818181818182"/><line x1="40" y1="94" x2="40" y2="123" stroke="#c9c8e5" stroke-width="2" opacity="0.6818181818181818"/><text x="40" y="148.5" text-anchor="middle" fill="#c9c8e5" font-size="20" opacity="0.6818181818181818">6</text><line x1="56" y1="107.4" x2="56" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="72" y1="107.4" x2="72" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="88" y1="107.4" x2="88" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="104" y1="107.4" x2="104" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="120" y1="94" x2="120" y2="123" stroke="#c9c8e5" stroke-width="2" opacity="1"/><text x="120" y="148.5" text-anchor="middle" fill="#c9c8e5" font-size="20" opacity="1">6.5</text><line x1="136" y1="107.4" x2="136" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="152" y1="107.4" x2="152" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="168" y1="107.4" x2="168" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="184" y1="107.4" x2="184" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="200" y1="94" x2="200" y2="123" stroke="#c9c8e5" stroke-width="2" opacity="1"/><text x="200" y="148.5" text-anchor="middle" fill="#83e5f6" font-size="20" opacity="1">7</text><line x1="216" y1="107.4" x2="216" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="232" y1="107.4" x2="232" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="248" y1="107.4" x2="248" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="264" y1="107.4" x2="264" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="280" y1="94" x2="280" y2="123" stroke="#c9c8e5" stroke-width="2" opacity="1"/><text x="280" y="148.5" text-anchor="middle" fill="#c9c8e5" font-size="20" opacity="1">7.5</text><line x1="296" y1="107.4" x2="296" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="312" y1="107.4" x2="312" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="328" y1="107.4" x2="328" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="344" y1="107.4" x2="344" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="360" y1="94" x2="360" y2="123" stroke="#c9c8e5" stroke-width="2" opacity="0.6818181818181818"/><text x="360" y="148.5" text-anchor="middle" fill="#c9c8e5" font-size="20" opacity="0.6818181818181818">8</text><line x1="376" y1="107.4" x2="376" y2="123" stroke="#77779c" stroke-width="1.6" opacity="0.3181818181818182"/><rect x="198.5" y="88" width="3" height="40" rx="1.5" fill="#83e5f6"/><path d="M194 84h12l-6 7Z" fill="#83e5f6"/></g><g><text x="137.564" y="69" text-anchor="start" fill="#77779c" font-size="78" opacity="1">7</text><text x="168.764" y="69" text-anchor="start" fill="#77779c" font-size="78" opacity="1">.</text><text x="199.964" y="69" text-anchor="start" fill="#77779c" font-size="78" opacity="1">0</text><text x="237.164" y="68" text-anchor="start" fill="#77779c" font-size="31.59" opacity="1">in</text></g></svg></div>
+          <div hidden><div class="unit-wrap"><input type="number" id="wrist"><span class="u" data-lu>in</span></div></div>
+          <div class="hint" id="wrist-how">Around the narrow spot just past the bony bump on the outside of your wrist (between the bump and your hand).</div>
         </div>
         <div class="field">
-          <label for="ankle">Ankle</label>
-          <div class="unit-wrap"><input type="number" id="ankle" inputmode="decimal" min="0" step="0.05" placeholder="e.g. 8.75" data-eg-lb="8.75" data-eg-kg="22"><span class="u" data-lu>in</span></div>
-          <div class="hint">The narrowest point between your ankle bone and your calf.</div>
+          <span class="label">Ankle</span>
+          <div class="dial dial-one" id="ankle-dial" aria-describedby="ankle-how"><svg viewBox="0 0 400 166" aria-hidden="true" focusable="false"><g><g opacity="1"><rect x="24.5" y="23.5" width="49" height="49" rx="13" fill="#353450" stroke="#555574" stroke-width="1.2"/><path d="M39.7 48h18.6" stroke="#fcfbff" stroke-width="2.4" stroke-linecap="round"/></g><g opacity="1"><rect x="326.5" y="23.5" width="49" height="49" rx="13" fill="#353450" stroke="#555574" stroke-width="1.2"/><path d="M341.7 48h18.6M351 38.7v18.6" stroke="#fcfbff" stroke-width="2.4" stroke-linecap="round"/></g><line x1="24" y1="107.4" x2="24" y2="123" stroke="#77779c" stroke-width="1.6" opacity="0.3181818181818182"/><line x1="40" y1="107.4" x2="40" y2="123" stroke="#77779c" stroke-width="1.6" opacity="0.6818181818181818"/><line x1="56" y1="107.4" x2="56" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="72" y1="94" x2="72" y2="123" stroke="#c9c8e5" stroke-width="2" opacity="1"/><text x="72" y="148.5" text-anchor="middle" fill="#c9c8e5" font-size="20" opacity="1">8</text><line x1="88" y1="107.4" x2="88" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="104" y1="107.4" x2="104" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="120" y1="107.4" x2="120" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="136" y1="107.4" x2="136" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="152" y1="94" x2="152" y2="123" stroke="#c9c8e5" stroke-width="2" opacity="1"/><text x="152" y="148.5" text-anchor="middle" fill="#c9c8e5" font-size="20" opacity="1">8.5</text><line x1="168" y1="107.4" x2="168" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="184" y1="107.4" x2="184" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="200" y1="107.4" x2="200" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="216" y1="107.4" x2="216" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="232" y1="94" x2="232" y2="123" stroke="#c9c8e5" stroke-width="2" opacity="1"/><text x="232" y="148.5" text-anchor="middle" fill="#c9c8e5" font-size="20" opacity="1">9</text><line x1="248" y1="107.4" x2="248" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="264" y1="107.4" x2="264" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="280" y1="107.4" x2="280" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="296" y1="107.4" x2="296" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="312" y1="94" x2="312" y2="123" stroke="#c9c8e5" stroke-width="2" opacity="1"/><text x="312" y="148.5" text-anchor="middle" fill="#c9c8e5" font-size="20" opacity="1">9.5</text><line x1="328" y1="107.4" x2="328" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="344" y1="107.4" x2="344" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="360" y1="107.4" x2="360" y2="123" stroke="#77779c" stroke-width="1.6" opacity="0.6818181818181818"/><line x1="376" y1="107.4" x2="376" y2="123" stroke="#77779c" stroke-width="1.6" opacity="0.3181818181818182"/><rect x="198.5" y="88" width="3" height="40" rx="1.5" fill="#83e5f6"/><path d="M194 84h12l-6 7Z" fill="#83e5f6"/></g><g><text x="137.564" y="69" text-anchor="start" fill="#77779c" font-size="78" opacity="1">8</text><text x="168.764" y="69" text-anchor="start" fill="#77779c" font-size="78" opacity="1">.</text><text x="199.964" y="69" text-anchor="start" fill="#77779c" font-size="78" opacity="1">8</text><text x="237.164" y="68" text-anchor="start" fill="#77779c" font-size="31.59" opacity="1">in</text></g></svg></div>
+          <div hidden><div class="unit-wrap"><input type="number" id="ankle"><span class="u" data-lu>in</span></div></div>
+          <div class="hint" id="ankle-how">The narrowest point between your ankle bone and your calf.</div>
         </div>
         <div class="field full">
           <label for="bf">Current body fat: <span class="val"><span id="bf-out">20</span>%</span></label>
@@ -98,19 +98,16 @@
       <h2 id="sec-2">Your training</h2>
       <div class="fields">
         <div class="field">
-          <label for="tbf">Target body fat at your peak</label>
-          <div class="unit-wrap"><input type="number" id="tbf" inputmode="decimal" min="5" max="35" value="10"><span class="u">%</span></div>
-          <div class="hint">The body fat you'd want at your best: about 10% for most men, 20% for most women. It changes your total weight, not how much muscle you can build.</div>
+          <span class="label">Target body fat at your peak</span>
+          <div class="dial dial-one" id="tbf-dial" aria-describedby="tbf-how"><svg viewBox="0 0 400 166" aria-hidden="true" focusable="false"><g><g opacity="1"><rect x="24.5" y="23.5" width="49" height="49" rx="13" fill="#353450" stroke="#555574" stroke-width="1.2"/><path d="M39.7 48h18.6" stroke="#fcfbff" stroke-width="2.4" stroke-linecap="round"/></g><g opacity="1"><rect x="326.5" y="23.5" width="49" height="49" rx="13" fill="#353450" stroke="#555574" stroke-width="1.2"/><path d="M341.7 48h18.6M351 38.7v18.6" stroke="#fcfbff" stroke-width="2.4" stroke-linecap="round"/></g><line x1="120" y1="94" x2="120" y2="123" stroke="#c9c8e5" stroke-width="2" opacity="1"/><text x="120" y="148.5" text-anchor="middle" fill="#c9c8e5" font-size="20" opacity="1">5</text><line x1="136" y1="107.4" x2="136" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="152" y1="107.4" x2="152" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="168" y1="107.4" x2="168" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="184" y1="107.4" x2="184" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="200" y1="94" x2="200" y2="123" stroke="#c9c8e5" stroke-width="2" opacity="1"/><text x="200" y="148.5" text-anchor="middle" fill="#83e5f6" font-size="20" opacity="1">10</text><line x1="216" y1="107.4" x2="216" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="232" y1="107.4" x2="232" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="248" y1="107.4" x2="248" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="264" y1="107.4" x2="264" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="280" y1="94" x2="280" y2="123" stroke="#c9c8e5" stroke-width="2" opacity="1"/><text x="280" y="148.5" text-anchor="middle" fill="#c9c8e5" font-size="20" opacity="1">15</text><line x1="296" y1="107.4" x2="296" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="312" y1="107.4" x2="312" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="328" y1="107.4" x2="328" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="344" y1="107.4" x2="344" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="360" y1="94" x2="360" y2="123" stroke="#c9c8e5" stroke-width="2" opacity="0.6818181818181818"/><text x="360" y="148.5" text-anchor="middle" fill="#c9c8e5" font-size="20" opacity="0.6818181818181818">20</text><line x1="376" y1="107.4" x2="376" y2="123" stroke="#77779c" stroke-width="1.6" opacity="0.3181818181818182"/><rect x="198.5" y="88" width="3" height="40" rx="1.5" fill="#83e5f6"/><path d="M194 84h12l-6 7Z" fill="#83e5f6"/></g><g><text x="156.128" y="69" text-anchor="start" fill="#fcfbff" font-size="78" opacity="1">1</text><text x="187.328" y="69" text-anchor="start" fill="#fcfbff" font-size="78" opacity="1">0</text><text x="224.528" y="68" text-anchor="start" fill="#c9c8e5" font-size="48.36" opacity="1">%</text></g></svg></div>
+          <div hidden><input type="number" id="tbf" value="10"></div>
+          <div class="hint" id="tbf-how">The body fat you'd want at your best: about 10% for most men, 20% for most women. It changes your total weight, not how much muscle you can build.</div>
         </div>
         <div class="field">
-          <span class="label" id="years-l">Years of proper training</span>
-          <div class="seg" id="years" data-name="years" data-unset role="group" aria-labelledby="years-l">
-            <button data-value="0" aria-label="Under 1 year">Under 1</button>
-            <button data-value="1" aria-label="1 to 2 years">1–2</button>
-            <button data-value="2" aria-label="2 to 3 years">2–3</button>
-            <button data-value="3" aria-label="3 or more years">3+</button>
-          </div>
-          <div class="hint">Only count years you trained hard and consistently.</div>
+          <span class="label">Years of proper training</span>
+          <div class="dial dial-one" id="years-dial" aria-describedby="years-how"><svg viewBox="0 0 400 166" aria-hidden="true" focusable="false"><g><g opacity="1"><rect x="24.5" y="23.5" width="49" height="49" rx="13" fill="#353450" stroke="#555574" stroke-width="1.2"/><path d="M39.7 48h18.6" stroke="#fcfbff" stroke-width="2.4" stroke-linecap="round"/></g><g opacity="1"><rect x="326.5" y="23.5" width="49" height="49" rx="13" fill="#353450" stroke="#555574" stroke-width="1.2"/><path d="M341.7 48h18.6M351 38.7v18.6" stroke="#fcfbff" stroke-width="2.4" stroke-linecap="round"/></g><line x1="116" y1="94" x2="116" y2="123" stroke="#c9c8e5" stroke-width="2" opacity="1"/><text x="116" y="148.5" text-anchor="middle" fill="#c9c8e5" font-size="20" opacity="0.5454545454545454">Under 1</text><line x1="132.8" y1="107.4" x2="132.8" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="149.6" y1="107.4" x2="149.6" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="166.4" y1="107.4" x2="166.4" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="183.2" y1="107.4" x2="183.2" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="200" y1="94" x2="200" y2="123" stroke="#c9c8e5" stroke-width="2" opacity="1"/><text x="200" y="148.5" text-anchor="middle" fill="#83e5f6" font-size="20" opacity="0.9090909090909091">1–2</text><line x1="216.8" y1="107.4" x2="216.8" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="233.6" y1="107.4" x2="233.6" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="250.4" y1="107.4" x2="250.4" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="267.2" y1="107.4" x2="267.2" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="284" y1="94" x2="284" y2="123" stroke="#c9c8e5" stroke-width="2" opacity="1"/><text x="284" y="148.5" text-anchor="middle" fill="#c9c8e5" font-size="20" opacity="0.9090909090909091">2–3</text><line x1="300.8" y1="107.4" x2="300.8" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="317.6" y1="107.4" x2="317.6" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="334.4" y1="107.4" x2="334.4" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="351.20000000000005" y1="107.4" x2="351.20000000000005" y2="123" stroke="#77779c" stroke-width="1.6" opacity="0.8818181818181808"/><line x1="368" y1="94" x2="368" y2="123" stroke="#c9c8e5" stroke-width="2" opacity="0.5"/><text x="368" y="148.5" text-anchor="middle" fill="#c9c8e5" font-size="20" opacity="0.5">3+</text><rect x="198.5" y="88" width="3" height="40" rx="1.5" fill="#83e5f6"/><path d="M194 84h12l-6 7Z" fill="#83e5f6"/></g><g><text x="200" y="60.4" text-anchor="middle" fill="#77779c" font-size="46" opacity="1">1–2 years</text></g></svg></div>
+          <div hidden><div class="seg" id="years" data-name="years" data-unset><button data-value="0">Under 1</button><button data-value="1">1–2</button><button data-value="2">2–3</button><button data-value="3">3+</button></div></div>
+          <div class="hint" id="years-how">Only count years you trained hard and consistently.</div>
         </div>
       </div>
       <div class="actions"><button class="btn" type="submit">Calculate</button></div>
@@ -162,7 +159,7 @@
         </details>
         <a class="next-card" href="/calorie-calculator-tdee/" data-carry>
           <div class="next-k">Next up:</div>
-          <span class="btn next-btn">Get my calories &#9656;</span>
+          <span class="btn next-btn">Get my calories &gt;</span>
         </a>
       </div>
     </form>
@@ -213,24 +210,35 @@
     </section>
   </main>
 
-  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/layout.js" data-members></script>
   <script src="/assets/js/sky.js"></script>
   <div id="sky-ready" hidden></div>
   <script src="/assets/js/calc.js"></script>
+  <script src="/assets/js/haptics.js"></script>
+  <script src="/assets/js/dial.js"></script>
+  <script src="/assets/js/dial-fields.js"></script>
   <script>
     (function () {
-      var B = Bloom;
+      var B = Bloom, $ = function (id) { return document.getElementById(id); };
+      var dials = null, rulers = function (slide) { if (dials) Object.keys(dials).forEach(function (k) { dials[k].sync(slide); }); };      // the boxes were written in by the page: the rulers say it too
       var bodyFat = B.bodyFat();
       var units = B.unitSystem(function (v) { B.$$("[data-lu]").forEach(function (el) { el.textContent = v === "metric" ? "cm" : "in"; });
-        B.$$("[data-kg]").forEach(function (el) { el.dataset.lb = el.dataset.lb || el.textContent; el.textContent = v === "metric" ? el.dataset.kg : el.dataset.lb; }); });      // the yearly gains in the text follow the unit too
+        B.$$("[data-kg]").forEach(function (el) { el.dataset.lb = el.dataset.lb || el.textContent; el.textContent = v === "metric" ? el.dataset.kg : el.dataset.lb; }); rulers(); });      // the yearly gains in the text follow the unit too
       var sex = B.seg("sex", function (v) {
         var low = document.getElementById("bf"), least = v === "f" ? 8 : 4;      // the slider only offers what the calculator accepts
         low.min = least; document.getElementById("bf-low").textContent = least + "%"; document.getElementById("bf-out").textContent = low.value;
         bodyFat.render(v);
         var t = document.getElementById("tbf"); if (t.value === "10" || t.value === "20") t.value = v === "f" ? 20 : 10;
+        rulers(true);
       });
       var form = document.getElementById("form");
       var years = B.seg("years", function () { if (document.getElementById("years").closest(".field").classList.contains("field-invalid")) B.error(form, ""); });
+      var woman = function () { return sex() === "f"; };
+      dials = {
+        height: DialFields.height($("height-dial"), $("height-ft"), $("height-in"), $("height-cm"), units, woman),
+        wrist: DialFields.length($("wrist-dial"), $("wrist"), units, "wrist", woman), ankle: DialFields.length($("ankle-dial"), $("ankle"), units, "ankle", woman),
+        tbf: DialFields.fat($("tbf-dial"), $("tbf"), woman), years: DialFields.years($("years-dial"), $("years"))
+      };
 
       // Casey Butt measurements: [label, wrist coef, ankle coef, height coef] (inches)
       var TAPE = [["Chest", 1.6817, 1.3759, 0.3314], ["Biceps", 1.2033, 0, 0.1233], ["Forearms", 0.9626, 0, 0.0989],
@@ -257,7 +265,8 @@
         var unset = !wrong && !swapped && !bodyFat.isSet();
         var thin = !wrong && !swapped && !unset && lb * (1 - bodyFat.value() / 100) / B.LB_PER_KG / Math.pow(hIn * 0.0254, 2) < 11;      // less lean weight than a body can live on: a typo or a slip of the slider
         var least = s === "f" ? 8 : 3;
-        var EMPTY = { "height-in": "Please add the inches to your height (0 if there are none).", "height-ft": "Please enter your height.", "height-cm": "Please enter your height.", weight: "Please enter your weight.", wrist: "Please measure and enter your wrist.", ankle: "Please measure and enter your ankle." };
+        var tap = function (k) { return " If " + dials[k].says("weight").replace(/ /g, "\u00a0") + " is right, tap it."; }, tall = "Please set your height." + tap("height");
+        var EMPTY = { "height-in": tall, "height-ft": tall, "height-cm": tall, weight: "Please enter your weight.", wrist: "Please measure and set your wrist." + tap("wrist"), ankle: "Please measure and set your ankle." + tap("ankle") };
         var LIMITS = {
           "height-ft": "height: it should be between 4 and 7.5 feet.", "height-cm": "height: it should be between 122 and 228 cm.", "height-in": "height: inches go from 0 to 11.",
           weight: "weight: it should be between " + (metric ? "30 and 300 kg." : "66 and 660 lb."),
@@ -266,7 +275,7 @@
             swapped ? "Please check your wrist and ankle: a wrist is almost never bigger, so they may be swapped." :
             unset ? "Please set your body fat. If " + bodyFat.value() + "% is right, tap it." :
             thin ? "Please check your weight and body fat: together they leave too little lean weight." :
-            !(tbf >= least && tbf <= 40) ? "Please enter a target body fat between " + least + "% and 40%." : !years() ? "Please pick how long you've been training." : "",
+            !(tbf >= least && tbf <= 40) ? "Please enter a target body fat between " + least + "% and 40%." : !years() ? "Please set how long you've been training." + tap("years") : "",
             wrong || (swapped ? "wrist" : unset ? "bf" : thin ? "weight" : !(tbf >= least && tbf <= 40) ? "tbf" : "years"))) return;
 
         // Butt's body fat term is held at 10% (20% for women): a higher target isn't more muscle, so it only changes the total weight below

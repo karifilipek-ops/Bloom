@@ -1,6 +1,121 @@
 {
   "headers": [
     {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(self), microphone=(), geolocation=(), payment=()"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Reporting-Endpoints",
+          "value": "csp=\"/api/monitor/csp\""
+        },
+        {
+          "key": "Content-Security-Policy-Report-Only",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://ibuoklisbfeomrtjedui.supabase.co https://ybhxqpeylfomfprdbkud.supabase.co; font-src 'self' data:; connect-src 'self' blob: data: https://ibuoklisbfeomrtjedui.supabase.co wss://ibuoklisbfeomrtjedui.supabase.co https://ybhxqpeylfomfprdbkud.supabase.co wss://ybhxqpeylfomfprdbkud.supabase.co https://api.ods.od.nih.gov; media-src 'self' blob: mediastream:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; report-uri /api/monitor/csp; report-to csp"
+        }
+      ]
+    },
+    {
+      "source": "/habits",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store, private"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    },
+    {
+      "source": "/habits/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store, private"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    },
+    {
+      "source": "/habits/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        },
+        {
+          "key": "Content-Type",
+          "value": "application/javascript; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/habits/manifest.webmanifest",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json"
+        }
+      ]
+    },
+    {
+      "source": "/learn",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/learn/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
       "source": "/supplement-check/(.*)",
       "headers": [
         {
@@ -49,6 +164,134 @@
           "value": "noindex"
         }
       ]
+    },
+    {
+      "source": "/body-measurements",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "same-origin"
+        }
+      ]
+    },
+    {
+      "source": "/body-measurements/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "same-origin"
+        }
+      ]
+    },
+    {
+      "source": "/progress-photos",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-BCygLaNhgCmrbRep8hJwA/F6br0sfcCVlRH3W6J5S7c=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.supabase.co; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; media-src 'self' blob: mediastream:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; report-uri /api/monitor/csp; report-to csp"
+        },
+        {
+          "key": "Reporting-Endpoints",
+          "value": "csp=\"/api/monitor/csp\""
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(self), microphone=(), geolocation=(), payment=()"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/progress-photos/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-BCygLaNhgCmrbRep8hJwA/F6br0sfcCVlRH3W6J5S7c=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.supabase.co; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; media-src 'self' blob: mediastream:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; report-uri /api/monitor/csp; report-to csp"
+        },
+        {
+          "key": "Reporting-Endpoints",
+          "value": "csp=\"/api/monitor/csp\""
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(self), microphone=(), geolocation=(), payment=()"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/profile",
+      "headers": [
+        {
+          "key": "Referrer-Policy",
+          "value": "same-origin"
+        }
+      ]
+    },
+    {
+      "source": "/profile/(.*)",
+      "headers": [
+        {
+          "key": "Referrer-Policy",
+          "value": "same-origin"
+        }
+      ]
+    },
+    {
+      "source": "/trending-weight-tracker",
+      "headers": [
+        {
+          "key": "Referrer-Policy",
+          "value": "same-origin"
+        }
+      ]
+    },
+    {
+      "source": "/trending-weight-tracker/(.*)",
+      "headers": [
+        {
+          "key": "Referrer-Policy",
+          "value": "same-origin"
+        }
+      ]
     }
   ],
   "rewrites": [
@@ -78,7 +321,29 @@
       "permanent": true
     },
     {
-      "source": "/trending-weight-tracker",
+      "source": "/coming-soon/trending-weight-tracker",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/trending-weight-tracker/",
+      "permanent": false
+    },
+    {
+      "source": "/coming-soon/trending-weight-tracker/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/trending-weight-tracker/",
+      "permanent": false
+    },
+    {
+      "source": "/progress-photos",
       "has": [
         {
           "type": "host",
@@ -89,7 +354,7 @@
       "permanent": false
     },
     {
-      "source": "/trending-weight-tracker/",
+      "source": "/progress-photos/",
       "has": [
         {
           "type": "host",
@@ -100,7 +365,7 @@
       "permanent": false
     },
     {
-      "source": "/trending-weight-tracker/:path+",
+      "source": "/progress-photos/:path+",
       "has": [
         {
           "type": "host",
@@ -111,7 +376,7 @@
       "permanent": false
     },
     {
-      "source": "/trending-weight-tracker/:path+/",
+      "source": "/progress-photos/:path+/",
       "has": [
         {
           "type": "host",
@@ -122,7 +387,7 @@
       "permanent": false
     },
     {
-      "source": "/profile",
+      "source": "/body-measurements",
       "has": [
         {
           "type": "host",
@@ -133,7 +398,7 @@
       "permanent": false
     },
     {
-      "source": "/profile/",
+      "source": "/body-measurements/",
       "has": [
         {
           "type": "host",
@@ -144,7 +409,7 @@
       "permanent": false
     },
     {
-      "source": "/profile/:path+",
+      "source": "/body-measurements/:path+",
       "has": [
         {
           "type": "host",
@@ -155,11 +420,99 @@
       "permanent": false
     },
     {
-      "source": "/profile/:path+/",
+      "source": "/body-measurements/:path+/",
       "has": [
         {
           "type": "host",
           "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/habits/demo",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/habits/",
+      "permanent": false
+    },
+    {
+      "source": "/habits/demo/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:(?:www\\.)?bodymath\\.io|trainbloom-calculators\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/habits/",
+      "permanent": false
+    },
+    {
+      "source": "/habits",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.bodymath.io"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/habits/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.bodymath.io"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/habits",
+      "has": [
+        {
+          "type": "host",
+          "value": "bodymath.io"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/habits/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "bodymath.io"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/habits",
+      "has": [
+        {
+          "type": "host",
+          "value": "trainbloom-calculators.vercel.app"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/habits/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "trainbloom-calculators.vercel.app"
         }
       ],
       "destination": "/",
@@ -244,6 +597,35 @@
       "source": "/category/:slug*",
       "destination": "/",
       "permanent": true
+    }
+  ],
+  "functions": {
+    "api/habits/dispatch.mjs": {
+      "maxDuration": 30
+    },
+    "api/health.mjs": {
+      "maxDuration": 10
+    },
+    "api/monitor/report.mjs": {
+      "maxDuration": 10
+    },
+    "api/monitor/csp.mjs": {
+      "maxDuration": 10
+    },
+    "api/account/delete.mjs": {
+      "maxDuration": 15
+    },
+    "api/photos/wipe.mjs": {
+      "maxDuration": 15
+    },
+    "api/photos/sweep.mjs": {
+      "maxDuration": 15
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/photos/sweep",
+      "schedule": "17 4 * * *"
     }
   ]
 }

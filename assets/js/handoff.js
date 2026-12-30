@@ -89,10 +89,28 @@
   function sxOn(sel) { return [].filter.call(document.querySelectorAll("body.sx main " + sel), function (n) { return n.offsetParent; })[0] || null; }
   function head() {
     if (sx()) return root.classList.contains("sx-wait") ? null : sxOn(".sx-rank-card");
-    var h = document.querySelector("body.clean main.wrap > header.hero.sm > img.px") || document.querySelector("body.clean main.wrap > .rk-hero");
+    var h = document.querySelector("body.clean main.wrap > header.hero.sm > img.px") || document.querySelector("body.clean main.wrap > .rk-hero") || document.querySelector("main.wrap > .tracker > .pf-box");
     return h && h.matches(".rk-hero") && !h.offsetParent ? document.querySelector(".rk-if") : h;
   }
-  function drifts(h) { return !h.matches(".rk-hero, .rk-if, .sx-rank-card"); }      // an icon floats; a card doesn't
+  function drifts(h) { return !h.matches(".rk-hero, .rk-if, .pf-box, .sx-rank-card"); }      // an icon floats; a card doesn't
+  // The Trending Weight Tracker signed out: its first card is the surface, on the way home from either of its screens (the
+  // example, or weigh-ins kept on this device). On the way in only the example is sure to be there: everyone else gets another screen
+  // there (a member's Weight tab, weigh-ins kept on this device, an app's browser with its sign-in box first), drawn once
+  // sign-in is known, so home must not cut itself into pieces for it. weight-tracker.js asks the same question before it
+  // draws the example ahead of sign-in: one rule, here.
+  var TRACKER = "/trending-weight-tracker";
+  window.BMTrackerExample = function () {
+    if (!window.BM_ACCOUNTS_ON || root.classList.contains("mb-on")) return false;
+    var ua = navigator.userAgent || "";
+    if (/Instagram|FBAN|FBAV|FB_IAB|FBIOS|FB4A|TikTok|musical_ly|Bytedance|trill_|Snapchat|LinkedInApp|Pinterest|Barcelona|; wv\)/i.test(ua) || /\bLine\//.test(ua) ||
+      (/iPhone|iPad|iPod/.test(ua) && /AppleWebKit/.test(ua) && !/Safari\//.test(ua))) return false;      // auth.js's IN_APP
+    try {
+      if (sessionStorage.getItem("bm.wtLocal") === "1" || sessionStorage.getItem("bm.oauth") || sessionStorage.getItem("bm.mbShell")) return false;
+      if ((JSON.parse(localStorage.getItem("bm.weighins") || "[]") || []).length) return false;
+      for (var i = 0; i < localStorage.length; i++) if (/^sb-.+-auth-token$/.test(localStorage.key(i))) return false;
+    } catch (e) { return false; }
+    return true;
+  };
   // The Coming soon pages (not calculators) take the same trip: their picture is the header art,
   // the headline and paragraph the title and description, and the charts and button ride in on the surface.
   function sriHead() { return document.querySelector("main[data-sri-page] #construction"); }
@@ -165,6 +183,13 @@
     if (h) setTimeout(function () { [].forEach.call(h.querySelectorAll("img.ic"), function (img) { var c = cropOf(img); if (c) new Image().src = img.src.replace(/[^/]+$/, c.head); }); }, 600);
   });
 
+  // The tracker's card has an ink edge and a lilac lip, not the calculators' panel: the surface turns into it on the way.
+  function cardLook(h) {
+    if (!h.matches(".pf-box")) return null;
+    var c = getComputedStyle(h), s = c.boxShadow.match(/^(rgba?\([^)]*\)) 0px ([\d.]+)px/);
+    return { bg: c.backgroundColor, edge: c.borderTopColor, w: parseFloat(c.borderTopWidth), r: parseFloat(c.borderTopLeftRadius), lip: s ? s[1] : "transparent", drop: s ? +s[2] : 0 };
+  }
+
   // ----- naming the pieces that move (both pages, both directions) -----
   // Each piece gets its own capture: the panel (only its rounded shell: everything inside is captured separately),
   // the panel's contents, the wordmark, the tagline, the calculator's title lines and its first panel's
@@ -231,6 +256,16 @@
   }
   function calcParts(h, iconName) {
     if (sx()) return sxParts(h, iconName);
+    if (h && h.matches(".pf-box")) {
+      nm(h, "bm-surface");
+      [].forEach.call(h.children, function (c, i) { if (c.offsetParent) nm(c, "bm-f" + i); });
+      nm(document.querySelector(".tracker > .wt-head > h1"), "bm-title");
+      nm(document.querySelector(".tracker > .wt-head > p"), "bm-lede");
+      nm(document.querySelector(".tracker > .wt-where"), "bm-lede2");
+      nm(document.querySelector(".site-header .brand-mark"), "brand");
+      nm(document.querySelector(".site-header .nav"), "navtab");
+      return true;
+    }
     var sec = [].filter.call(document.querySelectorAll("body.clean main.wrap > form.calc.split > .calc-sec"), function (s) { return s.offsetParent; })[0];
     if (!sec || !h) return false;
     if (h.matches(".rk-if")) sec = h; else nm(h, iconName);
@@ -272,7 +307,7 @@
     if (to === null && lastLink && Date.now() - lastLink.t < 30000) to = lastLink.path;
     var el = null, h = head(), r, rec;
     if (home()) {
-      var tile = to && tileFor(to);
+      var tile = to && !(to === TRACKER && !window.BMTrackerExample()) && tileFor(to);
       if (tile && seen(tile.querySelector("img.ic") || tile)) el = tile.querySelector("img.ic") || tile;   // the tile's icon stays on its tile, leaving with the grid
       if (el) {
         r = el.getBoundingClientRect();
@@ -286,7 +321,7 @@
       var here = norm(location.pathname), okTrip = ht && ht.path === here && Date.now() - ht.t < 6 * 3600 * 1000;
       var a = calcParts(h, "bm-hicon");
       store.set(KEY, JSON.stringify({ dir: "back", path: here, k: sx() ? "sx" : undefined, s: sx() ? shell() : undefined, t: Date.now(), r: [r.left, r.top, r.width, r.height], a: a ? 1 : 0,
-        y: okTrip ? ht.y : null }));
+        y: okTrip ? ht.y : null, card: cardLook(h) }));
     } else if (!h && (h = sriHead()) && (to === null || to === "/") && seen(h)) {
       r = h.getBoundingClientRect();
       var hs = null; try { hs = JSON.parse(store.get("bmHomeTrip") || "null"); } catch (err) {}
@@ -446,14 +481,18 @@
       try { var a = root.animate(frames, { pseudoElement: GP(n), duration: M.duration, easing: "linear", fill: "both" }); a.startTime = t0; } catch (e) {}
     }
     // the surface: one rounded shell (its fill and edge are drawn by day.css on the transition layer itself)
-    var sri = back ? st.k === "sri" : !!sriHead(), look = back ? st.s : sx() && shell();
-    function blend(a, b, p) { return "color-mix(in srgb, " + b + " " + (100 * p).toFixed(2) + "%, " + a + ")"; }
+    var sri = back ? st.k === "sri" : !!sriHead(), card = back ? st.card : cardLook(h), look = back ? st.s : sx() && shell();
+    var mix = function (a, b, t) { return "color-mix(in srgb, " + b + " " + (t * 100).toFixed(1) + "%, " + a + ")"; };
     play("bm-surface", function (r) { var k = { transform: tr(r.panel.left, r.panel.top), width: px(r.panel.width), height: px(r.panel.height),
       borderRadius: px(18 - 2 * r.surface), boxShadow: "0 " + px(5 * (1 - r.surface)) + " 0 var(--panel-lip)" };
+      if (card) {
+        k.backgroundColor = mix("var(--panel)", card.bg, r.surface); k.borderColor = mix("var(--panel-edge)", card.edge, r.surface); k.borderWidth = px(1 + (card.w - 1) * r.surface);
+        k.borderRadius = px(18 + (card.r - 18) * r.surface); k.boxShadow = "0 " + px(5 + (card.drop - 5) * r.surface) + " 0 " + mix("var(--panel-lip)", card.lip, r.surface);
+      }
       if (look) {
         var q = look.one ? r.fields : r.surface;         // one supplement's box is dark: it has turned light by the time the tiles come, which would look muddy on grey
-        k.borderRadius = px(18 + (look.r - 18) * r.surface); k.boxShadow = "0 " + px(5 + (look.y - 5) * r.surface) + " 0 " + blend("var(--panel-lip)", look.lip, q);
-        k.backgroundColor = blend("var(--panel)", look.bg, q); k.borderColor = blend("var(--panel-edge)", look.bd, q);
+        k.borderRadius = px(18 + (look.r - 18) * r.surface); k.boxShadow = "0 " + px(5 + (look.y - 5) * r.surface) + " 0 " + mix("var(--panel-lip)", look.lip, q);
+        k.backgroundColor = mix("var(--panel)", look.bg, q); k.borderColor = mix("var(--panel-edge)", look.bd, q);
       }
       // a Coming soon page has no card at rest: its end of the surface melts into the sky (t: 0 home, 1 there)
       if (sri) k.opacity = String(1 - M.smooth(((back ? 1 - r.offset : r.offset) - .7) / .28));

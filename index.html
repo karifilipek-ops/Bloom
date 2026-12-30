@@ -22,6 +22,7 @@
   <link rel="preload" href="/assets/fonts/vt323-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/vt323-bm-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/fonts.css">
+  <script src="/assets/js/monitor.js"></script>
   <script>/* Hold the page until fonts and icons are ready, then fade it in once (max 1.5s). Coming from another
      page of the site (fonts already loaded) it shows straight away and its pieces rise in one by one (day.css, "nav-in"). */
   (function(h){var s;try{s=sessionStorage.getItem("bmNav");sessionStorage.removeItem("bmNav")}catch(e){}window.bloomShow=function(){if(!h.classList.contains("loading"))return;h.classList.remove("loading");document.dispatchEvent(new Event("bloom:shown"))};if(s){h.classList.add("nav-in");if(s==="home")h.classList.add("from-home");return}h.classList.add("loading");setTimeout(function(){window.bloomShow()},1500)})(document.documentElement);</script>
@@ -74,14 +75,15 @@
       </section>
       <section class="group later" aria-labelledby="g-soon">
         <div class="ph"><h2 id="g-soon">Coming soon</h2><i aria-hidden="true"></i><span class="sq" aria-hidden="true"></span></div>
-        <!-- Each row opens its preview page. data-guests: hidden for testers who have the real tool (accounts on). -->
+        <!-- Each row opens its preview page. data-guests: hidden for members who have the real tool (accounts on); the
+             Habit Tracker's is set by members.js for whoever gets the Habits tab (the tab's own rule). -->
         <div class="soon-list">
           <a class="soon bt-tile" data-preview-tile="trending-weight-tracker" data-guests href="/coming-soon/trending-weight-tracker/" aria-label="Trending Weight Tracker, coming soon"><span class="bt-icon" aria-hidden="true"><img src="/assets/icons/weight.svg" alt=""></span>Trending Weight Tracker</a>
           <a class="soon bt-tile" data-preview-tile="habit-tracker" href="/coming-soon/habit-tracker/" aria-label="Habit Tracker, coming soon"><span class="bt-icon" aria-hidden="true"><img src="/assets/icons/habit.svg" alt=""></span>Habit Tracker</a>
         </div>
       </section>
 
-      <p class="foot">always free<i></i>no sign-up</p>
+      <p class="foot">always free<i></i>no sign-up needed</p>
     </nav>
   </main>
 
@@ -96,7 +98,7 @@
     });
   })();
   </script>
-  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/layout.js" data-members></script>
   <script src="/assets/js/sky.js"></script>
   <div id="sky-ready" hidden></div>
   <script>

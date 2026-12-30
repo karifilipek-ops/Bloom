@@ -1,0 +1,52 @@
+{
+  "db_size": 8576023,
+  "reasons": [
+    "backlog"
+  ],
+  "top_errors": [
+    {
+      "kind": "error",
+      "path": "/habits/",
+      "count": 3,
+      "message": "TypeError: x is undefined"
+    },
+    {
+      "kind": "rejection",
+      "path": "/profile/",
+      "count": 1,
+      "message": "Failed to fetch"
+    }
+  ],
+  "environment": "staging",
+  "open_alerts": [
+    {
+      "key": "backlog",
+      "opened_at": "2026-12-19T00:20:35.182747+00:00"
+    }
+  ],
+  "signups_24h": null,
+  "storage_pct": 5,
+  "ops_check_job": false,
+  "storage_bytes": 53687091,
+  "db_quota_bytes": 524288000,
+  "csp_reports_24h": 2,
+  "failed_sends_1h": null,
+  "scheduler_age_s": 1,
+  "client_errors_1h": 4,
+  "csp_by_directive": {
+    "script-src-elem https://evil.example": 2
+  },
+  "dispatch_backlog": null,
+  "habits_cleanup_job": false,
+  "net_http_errors_1h": null,
+  "dispatch_job_active": false,
+  "storage_quota_bytes": 1073741824,
+  "client_errors_hourly_median_7d": 0,
+  "ok": false,
+  "projectRef": "abc",
+  "habits": {
+    "mode": "testers",
+    "push_enabled": false,
+    "projectRef": "abc"
+  }
+}

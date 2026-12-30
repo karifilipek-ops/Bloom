@@ -293,7 +293,7 @@ window.Bloom = (function () {
     if (!keeps()) return;
     var form = document.getElementById("form"), a = { shown: !document.getElementById("results").hidden, choices: {}, fields: {} };
     $$(".seg[data-name]", form).forEach(function (g) { a.choices[g.dataset.name] = g.dataset.value; });
-    $$("input[id], select[id]", form).forEach(function (e) { if (!e.hasAttribute("data-unset")) a.fields[e.id] = e.value; });
+    $$("input[id], select[id]", form).forEach(function (e) { if (!e.hasAttribute("data-unset") && !(window.BMWeighinHeld && BMWeighinHeld(e))) a.fields[e.id] = e.value; });   // never a member's weigh-in
     try { sessionStorage.setItem(KEEP, JSON.stringify(a)); } catch (e) {}
   });
   document.addEventListener("DOMContentLoaded", function () {      // after the page's own script
@@ -328,7 +328,7 @@ window.Bloom = (function () {
     if (!link || !form) return;
     var a = { to: link.pathname, t: Date.now(), choices: {}, fields: {} };
     CARRIED.choices.forEach(function (n) { var g = $('.seg[data-name="' + n + '"]', form); if (g) a.choices[n] = g.dataset.value; });
-    CARRIED.fields.forEach(function (id) { var f = document.getElementById(id); if (f && f.value && !f.hasAttribute("data-unset")) a.fields[id] = f.value; });
+    CARRIED.fields.forEach(function (id) { var f = document.getElementById(id); if (f && f.value && !f.hasAttribute("data-unset") && !(window.BMWeighinHeld && BMWeighinHeld(f))) a.fields[id] = f.value; });   // never a member's weigh-in
     try { sessionStorage.setItem(CARRY, JSON.stringify(a)); } catch (err) {}
   });
   document.addEventListener("DOMContentLoaded", function () {
@@ -372,7 +372,7 @@ window.Bloom = (function () {
         go.addEventListener("click", function () {
           var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
           field.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" });
-          (/^(INPUT|SELECT)$/.test(input.tagName) ? input : $("button", input) || input).focus({ preventScroll: true });
+          ($(".dial [role=slider]", field) || /^(INPUT|SELECT)$/.test(input.tagName) && input || $("button", input) || input).focus({ preventScroll: true });
         });
         box.appendChild(document.createTextNode(" ")); box.appendChild(go);
       }

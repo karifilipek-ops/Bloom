@@ -16,11 +16,13 @@ fiber-calculator/                       Fiber calculator (see "Fiber Calculator"
 where-do-you-rank/                      Percentile rank on 13 tests (see "Where Do You Rank?" below)
 workout-tracker/index.html              Workout tracker (mobile-first, saves on device)
 supplement-research-index/              Supplement Research Index: 62 supplements graded on human research (see below)
+habits/                                 Bodymath Habits, the members' habit tracker (see "Habits" below)
 supplement-check/                       Supplement Check: has a supplement been independently tested? (see below)
 assets/css/site.css                     All styles (colors at the top in :root)
 assets/js/layout.js                     Shared header nav + footer (edit the nav list here)
 assets/js/calc.js                       Helpers shared by the calculators
 assets/js/lift.js, assets/css/lift.css  Workout tracker app (data model documented at the top of lift.js)
+assets/js/habits/                       Habits app: screens (app.js), rules (logic.js), server calls (data.js)
 assets/img, assets/fonts                Images and the pixel font from the Wix site
 ```
 
@@ -36,9 +38,41 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000.
 
-Accounts are off on the live site, the production alias and main preview links. Member features are tested on the members branch staging host.
+Under this server most pages log one expected 404 for `/api/habits/env`, in the browser console and the server log. Off the public hosts, `assets/js/layout.js` (and `/habits/` itself) asks the host for its staging database settings before sign-in starts. A plain static server has none, so accounts turn off ("accounts are off on this host") and the calculators work without Save. The request isn't skipped on localhost on purpose: the browser suites answer it with Playwright routes (`tests/members-harness.js` and others) and `node tools/habits-dev-server.mjs` serves it, and a page that never asked would never get their answer.
 
-Browser tests use the pinned playwright devDependency: npm ci, then node tests/<suite>.browser.js.
+Accounts, the profile and the Trending Weight Tracker are on for the live site (`ACCOUNTS_LIVE` in `assets/js/layout.js`); progress photos, body measurements and Habits are not. Main preview links have no accounts. Member features are tested on the members branch staging host.
+
+## Running the tests
+
+Test dependencies are pinned in the root `package.json` (exact versions, `package-lock.json` committed). Install them once:
+
+```bash
+npm ci
+```
+
+- `npm test`: the Node unit tests (no database, no browser). CI runs them in three time zones (UTC, America/Los_Angeles, Pacific/Auckland).
+- `npm run test:db`: the suites that need a real local Postgres (`psql` and `createdb` on the PATH, or the local `postgres` user when run as root; the usual `PGHOST`, `PGUSER`, `PGPASSWORD` apply). Each suite creates and drops its own throwaway database. Without Postgres they skip, unless `CI`, `REQUIRE_PG` or `REQUIRE_DB` is set: then they fail with "FAIL: Postgres required". static-unit checks that every suite `test:db` runs keeps that guard, and that every SKIP exit under `tests/` comes right after it.
+- `node tests/run-browser.js <shard>`: the Playwright suites of one shard (`members`, `flows`, `tools`, `habits`, `launch`), or `all`. It serves the repo with `python3 -m http.server` on `PORT` (default 8765) and passes `BASE=http://localhost:$PORT` to each suite. `node tests/run-browser.js --list` prints the shards. A single suite can also be run by hand against a server you started: `npm run serve`, then `BASE=http://localhost:8765 node tests/<suite>.browser.js`. No suite hard-codes a port or starts its own server (static-unit checks this), so parallel runs on different ports don't collide.
+- Member pages read `/api/habits/env`, which a plain static server does not have. The browser suites answer it themselves (Playwright routes). To open member pages by hand, serve the repo with `node tools/habits-dev-server.mjs`, which also runs `/api/habits/*` (staging keys from `.env.habits.local`, or `--demo` for the Habits pages with made-up data).
+- The CI job scripts run the same steps locally: `bash tests/ci/static.sh`, `bash tests/ci/db.sh`, `bash tests/ci/browser.sh <shard>`.
+- Logs go to `test-output/` (git-ignored), one file per suite.
+- `node tests/run-browser.js <shard>` runs npm ci itself when node_modules is missing; never run playwright install.
+
+### Habits suites
+
+| Where it runs | Suites (under `tests/habits/`) |
+|---|---|
+| `habits` shard (`node tests/run-browser.js habits`) | `browser.test.js` (classic/demo layout), `paging.browser.js` (the real data layer against the 1,000-row cap), `member.browser.js` (the members layout real users see, on the `tests/members-harness.js` stand-in; starts with the stand-in's self-checks), `a11y.browser.js` (axe-core, with the contrast axe leaves undecided measured on screen, and 48 px targets on every Habits view and the page header at 360, 390 and 1280; keyboard focus, reduced motion, screen-reader names; visual fixes waiting for approval are listed in its KNOWN_GAPS). |
+| `npm test` (no database) | `logic.test.js`, `errors.test.js`, `branding.test.js`, `vercel-config.test.js`, `launch-doc.test.js`, `rls-probe.test.mjs`, `health.test.mjs` |
+| `npm run test:db` (Postgres) | `db.test.js` (runs `db.test.sql`, `access.test.sql`, `ops.test.sql`, `delete.test.sql`, `rules.test.sql`, `photos.test.sql`, `xp.test.sql` and `xp2.test.sql` on throwaway databases), `api.test.mjs` (`/api/habits/*` against Postgres, with Web Push faked) |
+
+One suite on its own: `node tests/habits/logic.test.js` (any Node suite), `node tests/habits/db.test.js` (needs Postgres, or it skips), or `npm run serve` and then `BASE=http://localhost:8765 node tests/habits/member.browser.js`. `npm run test:habits` runs logic, db and api together.
+
+CI (`.github/workflows/ci.yml`) is the gate. It runs on pull requests (also when a label is added, so labelling a pull request `launch` starts a run) and on pushes to `main` and `claude/**`: static-unit, db on Postgres 15 and 17, the five browser shards and, on pull requests into `main` or labelled `launch`, behind-main. Its last job fails if any of them failed or was cancelled. Only a pull request run into `main` reports that job as `main-checks`, the check the `main` ruleset requires; other runs report it as `main-checks (push)`, `main-checks (workflow_dispatch)` or `main-checks (into <branch>)`, so a green push run can never stand in for a red pull request run on the same commit.
+
+Every test file must be run by CI, or static-unit fails naming it (`tests/ci/list-tests.js`). A `tests/**/*.test.js`, `*.test.mjs` or `*.browser.js` file counts as run only when a CI command starts it with `node`: the `test` script (static-unit), the `test:db` script (db), `tests/ci/static.sh` or `tests/ci/db.sh` themselves, or a shard in `tests/run-browser.js` that ci.yml's browser matrix runs. Other scripts (`test:habits`, `test:photos`, `test:live`) and comments don't count, so add a new test file to `test`, `test:db` or one shard in the same change. The one exception is `tests/live-smoke.browser.js`, which checks the live site: `.github/workflows/ops-watch.yml` runs it, and the guard checks that it does. `node tests/ci/guards.test.js` (also in static-unit) proves each CI guard goes red when the thing it guards is broken.
+
+static-unit also runs `node --check` on every tracked `.js`, `.mjs` and `.cjs` file outside `vendor/` folders (`tests/ci/node-check.sh`), scans every tracked file outside `vendor/` folders, `tests/` included, for private keys and VAPID private keys (`tests/ci/secrets.sh`: a deliberate fake key may only live in a `tests/fixtures/` file listed in `tests/ci/secret-allow.txt`), and fails a workflow that has no top-level `permissions` block, asks for `write-all` or asks for a write scope it is not allowed (`tests/ci/workflow-permissions.sh`).
 
 ## Deploy
 
@@ -99,17 +133,21 @@ how many people you beat on a bell curve, then try a What If. Built from Tony's 
 | `assets/js/rank-tests.js` | The 13 tests: which group each answer is compared with, units, limits, formats and all the wording |
 | `assets/js/rank-chart.js` | The curve and its labels, as SVG for the page and on a canvas for the share cards. Its colours are at the top (`C`, `LEFT`, `RIGHT`); the home's graph is the same drawing, with `landing()` as its example and `yours()` as their own. Both graphs keep one height, whatever the scroll |
 | `assets/js/rank-share.js` | The two share cards: story 1080 × 1920, sticker 1080 × 1080 with see-through corners. Every position is in `LOOK` |
-| `assets/js/rank-lift.js` | The weight ruler and rep stepper on Bench Press, Squat and Deadlift. How it feels (drag, flick, snap, hold, roll) is `FEEL`, at the top |
-| `assets/js/haptics.js` | The ticks in the hand as the weight changes. Android: every mark. iPhone: the - and +, and the marks while a finger drags slowly. Its comments say why |
+| `assets/js/dial.js` | The ruler for choosing a number, with or without the rep stepper: the rank tool's lifts, 1-Rep Max, and Muscle Gain Potential's height, wrist, ankle, target body fat and years. How it feels (drag, flick, snap, hold, roll) is `FEEL`, at the top. Its look is `assets/css/dial.css` |
+| `assets/js/dial-fields.js` | Which ruler each calculator question gets: range, marks, suggestion, wording. The page's own boxes stay in the form, hidden, and hold the answer. After changing either file run `node tools/dial/draw.js`, which draws the rulers into the pages' HTML (`npm test` checks) |
+| `assets/js/haptics.js` | The ticks in the hand as a ruler's number changes. Android: every mark. iPhone: the - and +, and the marks while a finger drags slowly. Its comments say why |
 | `assets/js/rank.js`, `assets/css/rank.css` | The page itself; every rule is scoped to `body.rank`. The picker is section 1 of the CSS and `drawPicker()` |
 | `assets/icons/rank/`, `assets/icons/where-do-you-rank.svg`, `assets/img/og/where-do-you-rank.png` | Icons and share image |
 | `tools/rank/world-params.json` | Every number the ranks come from, with its sources: change ranks here |
 | `tools/rank/world-model.mjs`, `tools/rank/build-data.mjs` | Add the world up from those numbers, and write the data files |
 | `tools/rank/make-golden.py` | The same sums written a second time in Python, as a check on the first |
-| `tests/rank-engine.test.js`, `tests/rank-tests.test.js`, `tests/rank-lift.test.js` | In `npm test`: the data against the Python version, common sense (a 315 squat beats nearly everyone), every group, limit and format, and the ruler's arithmetic |
+| `tests/rank-engine.test.js`, `tests/rank-tests.test.js`, `tests/dial.test.js` | In `npm test`: the data against the Python version, common sense (a 315 squat beats nearly everyone), every group, limit and format, and the ruler's arithmetic |
 | `tests/page-trips.browser.js` | Home into every tool and back, piece by piece, with slow scripts too. `tools/motion/film.js` makes frame sheets of the same movements |
 | `tests/steppers.browser.js` | The "- value +" buttons on every calculator: a tap is one step, holding keeps going, and scrolling with a thumb on one changes nothing |
+| `tests/dial.browser.js` | The rulers on 1-Rep Max and Muscle Gain Potential, worked by hand: drag, keys, typing, units, errors, Back, and a thumb that only meant to scroll |
 | `tests/answers.browser.js` | Every calculator: switching units converts what's typed, a changed answer clears the old result, Back brings answers and result back (`calc.js` keeps them in the tab; not on Fiber, and 1-Rep Max keeps its own), nothing is wider than a phone. Plus the 1-Rep Max page's strength levels against their own table, its errors and its Back button, no TDEE target below BMR, and a TDEE that adds up (BMR + steps + workouts, with digesting food as 10% of the total). Add a new calculator to its list |
+| `tests/fiber-save.browser.js` | Fiber's Save to profile: each mode from a signed-out result through a simulated sign-in, with the answers, the saved record and Profile's Saved results checked |
+| `tests/account-button.browser.js` | The "sign in" button on the live site: there from the first frame and through a page change, the same before and after `auth.js` takes it over, and an early tap still opens it |
 | `tests/where-do-you-rank.browser.js` | The whole visit in a browser, with a fake Supabase: `node tests/where-do-you-rank.browser.js` |
 
 Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitemap.xml`, `tools/spacing-check.js`,
@@ -193,7 +231,7 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
   frame and is see-through while the figures roll over it (drawn from `data-n`, hidden from screen readers). Tapping it mid-roll ends the reveal. With reduced motion the finished card shows at once.
 - **Lifts are entered as weight × reps**, like the 1-Rep Max calculator, with the same formula (Brzycki) and whole-number rounding.
   More than one rep is labelled "Est 1RM"; a true single is "1RM".
-- **The weight ruler and rep stepper** (`rank-lift.js`, Tony's approved "01D, option C", laid out as he drew it on 29 Dec 2026) is how they are entered. The ruler moves in 5 lb or 2.5 kg marks, from 10 lb / 2.5 kg to the record
+- **The weight ruler and rep stepper** (`dial.js`, Tony's approved "01D, option C", laid out as he drew it on 29 Dec 2026) is how they are entered. The ruler moves in 5 lb or 2.5 kg marks, from 10 lb / 2.5 kg to the record
   the What If stops at (`loads()` in `rank-tests.js`); reps are 1 to 12. `#value` and `#reps` are still in the form, hidden, as its record, so checking, converting, saving and ranking don't know the ruler exists.
   It opens on a suggestion, drawn dim, that doesn't count until it is moved or tapped, the way Height does. Setting the weight takes the reps shown beside it too; setting the reps doesn't take the weight. Tapping the big number types an exact weight, and a weight between two marks stays exactly as it was
   until the weight itself is moved. A thumb that scrolls the page from on top of it changes nothing. Closing the form without an answer forgets the set, or goes back to the one behind the result.
@@ -257,6 +295,46 @@ is unchanged), `sitemap.xml` and `tools/spacing-check.js`.
 - **Test.** `npm test` (no installs). To preview: `python3 -m http.server 8765`, open
   http://localhost:8765/fiber-calculator/, then press Calculate in each mode (the steppers start filled in; Estimate needs sex, weight and activity).
 
+## Habits
+
+`/habits/` is Bodymath Habits ("Habits" in the member tabs): a habit tracker for signed-in members. Daily habits on
+chosen weekdays (done/not done, or an amount toward a daily target), weekly goals with "Pause this week", skipped
+days, XP and levels, badges and lifetime stats on Progress, archiving, and a CSV download of the account's habit data.
+"Today" follows the account's time zone, and it can be added to the Home Screen.
+
+- **Built; who gets it is set by the database's mode.** `habit_config.mode` is `off`, `testers`, `members` or
+  `everyone`; the member tab and the directory link show only to accounts the mode lets in. Production is installed
+  with mode `off`, and until the Habits launch deploy www.bodymath.io sends `/habits/` to `/` (vercel.json). On the public
+  hosts the API follows `HABITS_MODE` (`api/_lib/habits.mjs`): with `HABITS_MODE=off` every `/api/habits/*` request
+  answers 404; with it unset (which means `staging`), `/api/habits/env` answers 200 with
+  `{enabled: false, reason: "host"}` and `/api/habits/device`, `/api/habits/test` and `/api/habits/dispatch` answer
+  404; only `HABITS_MODE=live` serves Habits there (on bodymath.io and www.bodymath.io). The rollout, in order, is the
+  "Habits rollout" section of `docs/launch-runbook.md`; the staging (test) project's setup is
+  `supabase/staging/habits/README.md`.
+- **Home page.** Habits' member-directory card is the "My tools" card on the home page (D44). A future home-page grid
+  tile for Habits must use the shared Option A trip in `assets/js/handoff.js`, following the Supplement Research Index
+  (SRI) pattern, which needs an `/habits/` arrival design approved by Tony.
+- **Private.** Habit names and check-ins never go to analytics: `layout.js` doesn't load analytics on `/habits/` (or
+  the other member pages). The pages are noindex and `no-store`.
+
+### Push reminders: built but off
+
+Push reminders are built but off: on production nothing can register a device or send a reminder. Track A (the
+default, D10-A) launches Habits this way. Turning them on is Track B (D10-B) and needs all of these, in this order:
+
+1. The Track B steps: the one-off device reset, the Vault secrets and `supabase/ops/scheduler_enable.sql` (the
+   `habits-dispatch` job), as listed in `docs/launch-runbook.md`, Phase 8 step **[L9]**.
+2. Vercel Production: `HABITS_PUSH_ENABLED=1`, with `HABITS_VAPID_PUBLIC_KEY`, `HABITS_VAPID_PRIVATE_KEY`,
+   `HABITS_VAPID_SUBJECT`, `HABITS_DISPATCH_SECRET` and `HABITS_DISPATCH_ENABLED=1`. Unless `HABITS_PUSH_ENABLED` is
+   exactly `1`, `/api/habits/device` and `/api/habits/test` answer 404.
+3. SQL, on the production database: `update habit_config set push_enabled = true;` (`habit_config.push_enabled=true`).
+   While it is false the database refuses device registration and test sends and queues no reminder.
+
+Pass: both of these. `GET /api/habits/env` on bodymath.io returns `pushReady: true` (it reads only the Vercel
+variables), and on the production database `select habit_ops_status()->'push_enabled';` returns `true` (the database
+switch from step 3; on staging, `supabase/staging/habits/admin.sql` shows "reminders on"). Turning them off again is
+the runbook's Rollback plan (Trigger 4).
+
 ## Tiny (character artwork & animation)
 
 `tools/tiny/` holds the Tiny Animation Lab (single self-contained HTML with the embedded artwork, rig and gait),
@@ -277,6 +355,7 @@ redraw him. `tools/` isn't deployed (`.vercelignore`).
 - Requests go through `/ingest` on this domain (rewrites in `vercel.json`) so ad blockers don't hide visitors.
 - No cookies: the anonymous visitor id lives in local storage. See `/privacy/`.
 - `/lab/` and `/tools/` pages aren't tracked, and nothing is sent from localhost.
+- The member pages (`/profile/`, `/progress-photos/`, `/body-measurements/` and `/habits/`) load no analytics at all, so habit names and check-ins never go to analytics.
 - Exclude your own browser: open any page with `?notrack=1` once (`?track=1` undoes it).
 
 ## SEO

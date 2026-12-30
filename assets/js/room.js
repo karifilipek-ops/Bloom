@@ -127,13 +127,17 @@
 
   function mount(spec) {
     var reduced = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+    // the room is a control (keys move the character), so the focusable wrapper is a named group; the canvas inside is
+    // only its picture
     var el = document.createElement("div"); el.className = "pf-room";
-    el.innerHTML = '<canvas class="pf-room-cv" width="' + SIZE + '" height="' + SIZE + '" tabindex="0" role="img"></canvas>' +
+    el.setAttribute("role", "group"); el.setAttribute("tabindex", "0");
+    el.setAttribute("aria-label", "Your character's room"); el.setAttribute("aria-describedby", "pf-room-help");
+    el.innerHTML = '<canvas class="pf-room-cv" width="' + SIZE + '" height="' + SIZE + '" role="img" aria-label="Your character in their room"></canvas>' +
+      '<p class="sr-only" id="pf-room-help">Tap the floor to send them there. While the room is selected, arrow keys or W A S D move them.</p>' +
       '<p class="pf-room-msg" role="status" aria-live="polite"></p>';
     var cv = el.querySelector("canvas"), ctx = cv.getContext("2d"), msg = el.querySelector(".pf-room-msg");
-    cv.setAttribute("aria-label", "Your character's room. Tap the floor to send them there. While the room is selected, arrow keys or W A S D move them.");
 
-    var M = null, room = null, sprite = null, cur = null, token = 0, dead = false;
+    var M = null, room = null, sprite = null, cur = null, token = 0, dead = false, settled = false;   // settled: the character has loaded (or couldn't)
     var me = { x: 620, y: 927, face: "front", hop: 0, moving: false };
     var path = [], auto = !reduced, wait = 1, marker = null, keys = new Set();
     var raf = 0, last = null, onScreen = true, hopOnce = false, starClock = 0, lastPaint = -1e9;
@@ -203,7 +207,7 @@
     }
 
     function draw() {
-      if (!room) return;
+      if (!room || !settled) return;                   // the first picture is the room with its character, never an empty room
       ctx.clearRect(0, 0, SIZE, SIZE);
       ctx.drawImage(room, 0, 0);
       if (!reduced) drawStars(ctx, starClock);
@@ -250,7 +254,7 @@
       var quick = Date.now() - tap.t < 700; tap = null;
       if (!quick) return;
       var p = roomPoint(e);
-      if (pathTo(p.x, p.y)) { auto = false; say(""); cv.focus({ preventScroll: true }); wake(); }
+      if (pathTo(p.x, p.y)) { auto = false; say(""); el.focus({ preventScroll: true }); wake(); }
       else say("Pick an open spot on the floor.");
     }
     var MOVE_KEYS = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "w", "a", "s", "d"];
@@ -268,9 +272,9 @@
     cv.addEventListener("pointerup", onUp);
     cv.addEventListener("pointercancel", cancelTap);
     cv.addEventListener("pointerleave", cancelTap);
-    cv.addEventListener("keydown", onKey);            // only while the room has focus
-    cv.addEventListener("keyup", onKeyUp);
-    cv.addEventListener("blur", clearKeys);
+    el.addEventListener("keydown", onKey);            // only while the room has focus
+    el.addEventListener("keyup", onKeyUp);
+    el.addEventListener("blur", clearKeys);
     window.addEventListener("blur", clearKeys);
     window.addEventListener("scroll", cancelTap, { passive: true });
 
@@ -282,16 +286,19 @@
 
     // ---------- loading ----------
     function set(spec) {
-      var want = appearanceFor(spec), my = ++token;
+      var want = appearanceFor(spec);
+      // the same look again (the page redrew while it was still loading): keep the load that's on its way. Counting
+      // this call as "newer" made that load look stale, so the character was never drawn on a slow first visit.
       if (cur && cur.art === want.art && JSON.stringify(cur.look) === JSON.stringify(want.look)) return;
+      var my = ++token;
       cur = want;
       el.setAttribute("data-character", want.art);
       manifest().then(function (m) { M = m; return atlas(m, want.art, want.look); }).then(function (a) {
         if (my !== token || dead) return;              // a newer choice arrived first: ignore this one
-        sprite = { art: want.art, atlas: a }; say(""); draw(); wake();
+        sprite = { art: want.art, atlas: a }; settled = true; say(""); draw(); wake();
       }).catch(function () {
         if (my !== token || dead) return;
-        sprite = null; draw(); say("Your character couldn't load. Refresh to try again.");   // never stands in a different character
+        sprite = null; settled = true; draw(); say("Your character couldn't load. Refresh to try again.");   // never stands in a different character
       });
     }
     image(ROOM_IMG).then(function (i) { if (dead) return; room = i; el.classList.add("is-ready"); draw(); wake(); })
@@ -311,7 +318,7 @@
         dead = true; if (raf) cancelAnimationFrame(raf); raf = 0;
         cv.removeEventListener("pointerdown", onDown); cv.removeEventListener("pointermove", onMove); cv.removeEventListener("pointerup", onUp);
         cv.removeEventListener("pointercancel", cancelTap); cv.removeEventListener("pointerleave", cancelTap);
-        cv.removeEventListener("keydown", onKey); cv.removeEventListener("keyup", onKeyUp); cv.removeEventListener("blur", clearKeys);
+        el.removeEventListener("keydown", onKey); el.removeEventListener("keyup", onKeyUp); el.removeEventListener("blur", clearKeys);
         window.removeEventListener("blur", clearKeys); window.removeEventListener("scroll", cancelTap);
         document.removeEventListener("visibilitychange", onVis);
         if (io) io.disconnect();
