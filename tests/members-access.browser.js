@@ -6,6 +6,8 @@ const { chromium } = require("playwright"); const { member, SEEDS, R, day } = re
 const NN = require("./lib/no-network.js"); NN.guard(chromium);   // every request stays on this machine (F12)
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
+// A box under a ruler (dial.js) is hidden and is set as the ruler does.
+const write = async (p, id, v) => { const b = p.locator("#" + id); if (await b.isVisible()) return b.fill(v); await b.evaluate((e, x) => { e.value = x; e.dispatchEvent(new Event("input", { bubbles: true })); }, v); };
 const CALCS = [["/calorie-calculator-tdee/", { weight: "180" }], ["/protein-calculator-1/", { weight: "180" }], ["/1-rep-max-calculator/", { weight: "225" }, { lift: "bench", reps: "1" }],
   ["/vo2-max-calculator/", { age: "30", rhr: "17" }, { method: "resting" }],
   ["/muscle-gain-potential-calculator/", { "height-ft": "5", "height-in": "10", weight: "180", wrist: "7", ankle: "8.75", bf: "20" }, { years: "0" }]   /* body fat and years have no default */, ["/how-long-should-i-diet-calculator/", { weight: "180", goal: "12" }]];
@@ -16,8 +18,8 @@ const CALCS = [["/calorie-calculator-tdee/", { weight: "180" }], ["/protein-calc
     let n = 0;
     for (const [u, fill, seg] of CALCS) {
       await p.goto(m.BASE + u); await sleep(900);
-      for (const [k, v] of Object.entries(seg || {})) await p.click(`.seg[data-name="${k}"] button[data-value="${v}"]`).catch(() => {});
-      for (const [k, v] of Object.entries(fill)) await p.fill("#" + k, v);
+      for (const [k, v] of Object.entries(seg || {})) await p.evaluate(([k, v]) => { const b = document.querySelector(`.seg[data-name="${k}"] button[data-value="${v}"]`); if (b) b.click(); }, [k, v]);
+      for (const [k, v] of Object.entries(fill)) await write(p, k, v);
       await p.click("#form button[type=submit]"); await sleep(900);
       if (await p.evaluate(() => { const e = document.querySelector("#results"); return !!e && !e.hidden && e.getBoundingClientRect().height > 50; })) n++;
     }
