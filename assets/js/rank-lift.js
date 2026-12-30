@@ -354,7 +354,7 @@
     // ---------- a weight between the marks: tap the number and type it ----------
     function layout() {
       var b = fieldAt(typed(), s), u = host.clientWidth / 400, up = body ? 0.663 : 0.8, tall = body ? 0.74 : 0.88;      // a body weight's: measured, so its digits don't move by a pixel
-      exact.style.cssText = "left:" + (b.x + b.lean - 3) * u + "px;top:" + (b.y - up * b.size) * u + "px;width:" + (b.wide + 6) * u + "px;height:" + tall * b.size * u + "px;padding:0 " + 3 * u + "px;font-size:" + b.size * u + "px;line-height:" + tall * b.size * u + "px";
+      exact.style.cssText = "left:" + (b.x + b.lean - 3) * u + "px;top:" + (b.y - up * b.size) * u + "px;width:" + (b.wide + 4) * u + "px;height:" + tall * b.size * u + "px;padding:0 " + u + "px 0 " + 3 * u + "px;font-size:" + b.size * u + "px;line-height:" + tall * b.size * u + "px";
     }
     function typed() { return exact.value || (body ? exact.placeholder : ""); }      // empty, a body weight's field shows the suggestion it stands over
     function junk() { return body && !!exact.value.trim() && !(read(exact.value) > 0); }
@@ -378,6 +378,8 @@
       finish(); rest(); typing = true; host.classList.add("is-typing");
       exact.placeholder = s.weight.toFixed(1); layout(); render(); exact.select();
     }
+    // The ruler goes to the weight as it is typed, once it is one that counts: on the way to "205" it doesn't run off to 2 and 20.
+    function toTyped(n) { if (n >= s.min && n <= s.max) settle(FEEL.settle); else render(); }
     if (body) {
       var fresh = false;
       exact.addEventListener("focus", function () { fresh = true; opened(); });
@@ -386,13 +388,13 @@
         var n = read(exact.value), on = s.weightSet;
         if (n > 0) { s.weight = n; s.weightSet = true; } else s.weightSet = false;
         if (n > 0 || on || exact.value) onEdit(Object.assign({}, s), "weight");
-        if (!typing) opened(); layout(); render();
+        if (!typing) opened(); layout(); toTyped(n);
       });
     } else exact.addEventListener("input", function () {
       var t = exact.value.replace(/,/g, ".").replace(/[^\d.]/g, "").replace(/\./g, function (d, i, all) { return all.indexOf(".") === i ? d : ""; }), n = parseFloat(t);
       if (t !== exact.value) exact.value = t;
       if (n > 0) put("weight", n); else if (s.weightSet) { s.weightSet = false; onEdit(Object.assign({}, s), "weight"); }      // emptied: nothing to rank
-      layout(); render();
+      layout(); toTyped(n);
     });
     exact.addEventListener("blur", function () { close(); });
     if (!body) part.number.addEventListener("click", function () { if (s.weightSet) type(); else { put("weight", s.weight); render(); } });

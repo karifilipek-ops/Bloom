@@ -50,6 +50,7 @@
       if (IN_APP && em.step === 1) h += '<p class="bm-si-note">' + esc(SI.inApp()) + "</p>";   // at step 2 the code is what matters
       else if (m.o.note) h += '<p class="bm-si-note">' + esc(m.o.note) + "</p>";
       if (!IN_APP) h += '<button type="button" class="bm-google' + (m.o.context === "save" ? " bm-google-wide" : "") + '" data-si="google">' + G_LOGO + "<span>Continue with Google</span></button>" +
+        (m.failed ? '<p class="bm-si-err" data-si-err="google" role="alert">' + esc(m.failed) + "</p>" : "") +
         '<button type="button" class="bm-si-alt" data-si="open" aria-expanded="' + open + '" aria-controls="' + id + '-f">Continue with email</button>';
       if (open) {
         var err = em.error ? ' aria-invalid="true"' : "";
@@ -163,7 +164,7 @@
       });
     }
     function mount(root, o) {                              // root: the .bm-signin element auth.js already placed
-      var m = { id: ++siSeq, o: o || {}, root: root, focus: null };
+      var m = { id: ++siSeq, o: o || {}, root: root, focus: null, failed: "" };   // failed: why Google didn't start
       m.body = el("div", "bm-si-body"); m.status = el("p", "sr-only"); m.status.setAttribute("role", "status");
       m.root.appendChild(m.body); m.root.appendChild(m.status);
       m.root.addEventListener("click", function (e) {
@@ -172,7 +173,17 @@
         e.preventDefault();                                 // a card's component sits inside the calculator form
         var act = b.getAttribute("data-si");
         if (b.getAttribute("aria-disabled") === "true") return;
-        if (act === "google") { if (m.o.onStart) m.o.onStart("google"); googleSignIn(); }
+        if (m.failed || act === "google" && em.error) {     // the next try: what the last one said goes
+          m.failed = ""; if (act === "google") em.error = "";
+          siAll();
+        }
+        if (act === "google") {
+          if (m.o.onStart) m.o.onStart("google");
+          googleSignIn(function (msg) {                     // it didn't start: said under its button (closed since then: a toast)
+            if (mounts.indexOf(m) < 0 || !m.root.isConnected) return h.toast(msg);
+            m.failed = msg; siRender(m);
+          });
+        }
         if (act === "open") { em.open = !em.open || IN_APP; if (em.step === 2) em.open = true; m.focus = em.open ? "email" : "open"; siAll(); }
         if (act === "send") siSend(m, em.draft);
         if (act === "verify") siVerify(m);
@@ -185,7 +196,7 @@
         if (t.name === "email") em.draft = t.value;
         else if (t.name === "code") { var d = t.value.replace(/\D/g, "").slice(0, 10); if (d !== t.value) t.value = d; em.code = d; }
         else return;
-        if (em.error) { em.error = ""; mounts.forEach(function (x) { var p = x.body.querySelector(".bm-si-err"); if (p) p.textContent = ""; var i = x.body.querySelector(".bm-si-input"); if (i) i.removeAttribute("aria-invalid"); }); }
+        if (em.error) { em.error = ""; mounts.forEach(function (x) { var p = x.body.querySelector(".bm-si-form .bm-si-err"); if (p) p.textContent = ""; var i = x.body.querySelector(".bm-si-input"); if (i) i.removeAttribute("aria-invalid"); }); }
         siTimers();
         // 6 digits typed, pasted or AutoFilled: verify straight away, once (siVerify ignores a call while em.busy);
         // the Verify button stays for longer codes and as the fallback.

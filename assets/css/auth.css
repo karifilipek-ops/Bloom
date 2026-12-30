@@ -61,12 +61,13 @@
 
 /* Toast */
 .bm-toast {
-  position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); z-index: 80; max-width: calc(100vw - 32px);
+  position: fixed; inset: auto auto max(20px, env(safe-area-inset-bottom)) 50%; margin: 0; border: 0; z-index: 80; max-width: calc(100vw - 32px);
   transform: translate(-50%, 20px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
   font-family: var(--vt, monospace); font-size: 20px; line-height: 1.15; text-align: center; color: #fff;
   background: var(--text, #1d1b2e); border-radius: 12px; padding: 10px 16px 9px;
 }
 .bm-toast.on { opacity: 1; transform: translate(-50%, 0); }
+.bm-toast[popover] { box-sizing: border-box; width: max-content; }      /* over a sheet (auth.js): as wide as it needs, so it stands clear above it */
 @media (prefers-reduced-motion: reduce) { .bm-toast { transition: none; } }
 /* phones: keep the pill clear of the centred "bodymath.io" title */
 @media (max-width: 480px) {

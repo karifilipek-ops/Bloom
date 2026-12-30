@@ -861,14 +861,15 @@
 
   // Google sign-in is Supabase's redirect flow only. The privacy page says this site keeps nothing in the browser for
   // third parties: that statement must change before any third-party sign-in widget is added here.
-  function googleSignIn() {
+  // failed(message): where it was tapped says that it didn't start. Without it, a toast does.
+  function googleSignIn(failed) {
     if (IN_APP) return;
     rememberPlace();
     client().then(function (c) {
       return c.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname } });
     }).then(function (r) { if (r && r.error) throw sbErr(r); }).catch(function (e) {
       if (e && e.load) report({ method: "google", step: "load", status: 0 });
-      toast("Sign-in didn't start. Check your connection and try again.");
+      (typeof failed === "function" ? failed : toast)("Sign-in didn't start. Check your connection and try again.");
     });
   }
 
@@ -920,7 +921,7 @@
     });
     if (!siP) siP = Promise.all([siCss,
       lazy("/assets/js/signin.js", "BMSignIn", { IN_APP: IN_APP, APP_NAME: APP_NAME, SI: SI, esc: esc, el: el, report: report, legalHTML: legalHTML,
-        emailCode: emailCode, verifyCode: verifyCode, googleSignIn: googleSignIn, copyLink: copyLink,
+        emailCode: emailCode, verifyCode: verifyCode, googleSignIn: googleSignIn, copyLink: copyLink, toast: toast,
         verified: function () { if (!user) signingIn = true; } })
     ]).then(function (v) { return v[1]; }, function (e) { siP = null; throw e; });
     return siP;
@@ -1049,9 +1050,22 @@
 
   // ---------- toast ----------
   var toastEl = null, toastT = 0;
+  // An open sheet is modal: what is outside it is behind it, and isn't read out. So the toast goes in the sheet, over it
+  // (a popover, where the browser has them), above its top edge as far as the screen allows; when the sheet closes, back out.
+  function toastIn(home) {
+    var sheet = home !== document.body, pop = sheet && !!toastEl.showPopover;
+    if (toastEl.parentNode !== home) {
+      toastEl.classList.remove("on"); toastEl.removeAttribute("popover"); home.appendChild(toastEl);
+      if (pop) { toastEl.setAttribute("popover", "manual"); toastEl.showPopover(); }
+      if (sheet) home.addEventListener("close", function () { if (toastEl.parentNode === home) { var on = toastEl.classList.contains("on"); toastIn(document.body); toastEl.classList.toggle("on", on); } }, { once: true });
+      toastEl.offsetWidth;                               // in its place before it comes up, so it rises there too
+    }
+    toastEl.style.bottom = pop ? innerHeight - Math.max(home.offsetTop - 12, toastEl.offsetHeight + 8) + "px" : "";
+  }
   function toast(msg) {
-    if (!toastEl) { toastEl = el("div", "bm-toast ph-no-capture"); toastEl.setAttribute("role", "status"); document.body.appendChild(toastEl); }
+    if (!toastEl) { toastEl = el("div", "bm-toast ph-no-capture"); toastEl.setAttribute("role", "status"); }
     toastEl.textContent = msg;
+    toastIn(Array.prototype.slice.call(document.querySelectorAll("dialog[open]:not(.mb-out)")).pop() || document.body);
     toastEl.classList.add("on");
     clearTimeout(toastT);
     toastT = setTimeout(function () { toastEl.classList.remove("on"); }, 4200);

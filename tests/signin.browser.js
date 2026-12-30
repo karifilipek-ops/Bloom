@@ -388,6 +388,22 @@ const cardText = (p) => p.evaluate(() => { const c = document.querySelector(".bm
     await m.ctx.close();
   }
 
+  // The message was a toast behind the sheet, which is modal: nothing seemed to happen (Dec 2026)
+  console.log("Google can't start (the sign-in library doesn't load): said where it was tapped");
+  for (const width of [390, 1280]) for (const [name, url, scope] of [["the footer's sheet", CALC, "dialog.bm-signsheet[open]"], ["the save sheet", CALC, "dialog.mb-sheet[open]"], ["Profile", "/profile/", ".pf-signin"]]) {
+    const m = await visit(b, { width, height: width > 500 ? 900 : 844 }), p = m.page, G = scope + ' [data-si="google"]', who = width + ", " + name; let down = true;
+    await p.route(LIB, (r) => (down ? r.abort() : r.continue())); await settle(p, BASE + url);
+    if (name === "the save sheet") await calcAndSave(p); else if (url === CALC) await openMenu(p); else await p.waitForSelector(G);
+    const said = () => p.evaluate((s) => { const l = [...document.querySelectorAll(s + " .bm-si-err")].filter((e) => e.textContent), e = l[0]; if (!e) return ""; const r = e.getBoundingClientRect(), t = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return [l.length, e.getAttribute("role"), t === e, getComputedStyle(e).color, e.textContent].join("|"); }, scope);
+    const line = "1|alert|true|rgb(196, 43, 60)|Sign-in didn't start. Check your connection and try again.";
+    await p.click(G); await sleep(800); const first = await said(); ok(first === line, who + ": under the button, in red, nothing over it" + (first === line ? "" : " (" + first + ")"));
+    ok(!(await toastAfter(p, 0)) && await p.evaluate(() => (document.activeElement || {}).getAttribute("data-si")) === "google", who + ": no toast, and focus stays on the button");
+    const gone = await p.evaluate((g) => { document.querySelector(g).click(); return !document.querySelector(".bm-si-err"); }, G); await sleep(800); const again = await said(); ok(gone && again === line, who + ": cleared by the next tap, and back when that fails too");
+    await p.click(scope + ' [data-si="open"]'); await sleep(500); const f = await emailField(p, scope); await f.fill("me@x.com"); ok(!(await said()) && await f.evaluate((e) => !e.hasAttribute("aria-invalid")), who + ": gone once they go for email instead, whose field isn't blamed");
+    if (name === "the footer's sheet") { await p.click(G); await sleep(800); const v = await axe(p, ["dialog.bm-signsheet"]); ok((await said()) === line && !v.length, who + ": axe with the message in it: 0 violations " + JSON.stringify(v)); down = false; await p.route(SB + "/auth/v1/authorize**", (r) => r.fulfill({ status: 200, contentType: "text/html", body: "Google" })); await p.click(G); await p.waitForURL(/authorize/, { timeout: 6000 }).catch(() => {}); ok(/authorize/.test(p.url()), who + ": back online, the next tap goes to Google"); }
+    await m.ctx.close();
+  }
+
   console.log("OAuth return");
   for (const [q, copy] of [["?error=access_denied", COPY.cancelled], ["?error=access_denied&error_code=signup_disabled", COPY.paused], ["?error_code=signup_disabled", COPY.paused], ["?error=server_error", COPY.oauthOther],
     ["?error_description=Signups%20not%20allowed%20for%20this%20instance", COPY.paused], ["?error=access_denied&error_code=access_denied", COPY.cancelled],
