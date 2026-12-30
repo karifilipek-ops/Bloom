@@ -6,7 +6,7 @@ const canvas = document.getElementById("orm-chart"), est = document.getElementBy
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 let now = null, stop = () => {}, since = 0;
 
-function view(rep) { return { values: now.values, enteredReps: now.reps, selectedReps: rep, unit: now.unit, scoreText: now.texts[rep - 1] }; }
+function view(rep) { return { values: now.values, enteredReps: now.reps, selectedReps: rep, unit: now.unit, scoreText: now.texts[rep - 1], bare: true }; }
 function tell(rep) {
   now.rep = rep;
   canvas.setAttribute("aria-valuenow", rep);

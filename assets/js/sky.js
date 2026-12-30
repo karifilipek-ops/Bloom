@@ -208,6 +208,7 @@
     dirty = true;
   }
   function blocked(x, y) {
+    if (T && (x < T.box[0] || y < T.box[1] || x > T.box[2] || y > T.box[3])) return true;      // nowhere near this window
     for (var i = 0; i < holes.length; i++) {
       var h = holes[i];
       if (x >= h[0] && x <= h[2] && y >= h[1] && y <= h[3]) return true;
@@ -271,7 +272,7 @@
   function draw(t) {
     var g = T ? T.cx : cx, sy = window.scrollY || 0;
     if (T) {
-      g.fillStyle = "rgb(" + NIGHT.bg + ")"; g.fillRect(0, 0, T.w, T.h);
+      g.fillStyle = T.bg; g.fillRect(0, 0, T.w, T.h);
       holes = T.holes;                                        // keep stars off the window's own text
     } else {
       cx.fillStyle = gridPat || "rgb(" + BG + ")";
@@ -411,15 +412,15 @@
   }
 
   // ---------- night windows ----------
-  // The site's dark boxes (a calculator's main result, the TDEE daily target, the Habits panels) are windows onto
+  // The site's dark boxes (a calculator's main result, the TDEE daily target, the Habits panels, the rulers) are windows onto
   // the same sky at night: each gets its own canvas, painted with the stars that sit behind it on screen right
   // now. So the stars keep their place while the box scrolls over them, exactly as the page sky does.
-  var PANE_SEL = ".goal-target, .results:not(:has(.goal-target)) .big.main, .rk-hero, .hb-game, .hb-device";
-  var panes = [], scanDue = true, lastHoles = 0;
+  var PANE_SEL = ".goal-target, .results:not(:has(.goal-target)) .big.main, .rk-hero, .hb-game, .hb-device, .dial, .orm-night, .lvl-card";
+  var panes = [], scanDue = true, lastHoles = 0, lastThird = 0;
   function scan() {
     scanDue = false;
     var els;
-    try { els = document.querySelectorAll(PANE_SEL); } catch (e) { els = document.querySelectorAll(".goal-target, .hb-game, .hb-device"); }
+    try { els = document.querySelectorAll(PANE_SEL); } catch (e) { els = document.querySelectorAll(".goal-target, .hb-game, .hb-device, .dial, .orm-night, .lvl-card"); }
     panes = [].map.call(els, function (el) {
       var c = el.__sky;
       if (!c || c.parentNode !== el) {
@@ -427,11 +428,12 @@
         c.className = "sky-pane"; c.setAttribute("aria-hidden", "true");
         var cs = getComputedStyle(el), b = parseFloat(cs.borderTopWidth) || 0;
         // over the box's own background and border, under everything in it
-        c.style.cssText = "position:absolute;left:" + -b + "px;top:" + -b + "px;width:calc(100% + " + 2 * b + "px);height:calc(100% + " + 2 * b + "px);border-radius:inherit;z-index:-1;pointer-events:none;display:block";
+        c.style.cssText = "position:absolute;left:" + -b + "px;top:" + -b + "px;width:calc(100% + " + 2 * b + "px);height:calc(100% + " + 2 * b + "px);border-radius:inherit;z-index:-1;pointer-events:none;display:block;visibility:hidden";      // until it is painted: an empty one is black, for a frame, on a box just shown
         if (cs.position === "static") el.style.position = "relative";
         el.style.isolation = "isolate";
         el.appendChild(c);
         c.__cx = c.getContext("2d", { alpha: false });
+        c.__bg = el.matches(".dial, .orm-night, .lvl-card") ? cs.backgroundColor : "rgb(" + NIGHT.bg + ")";      // the panels of the rulers' own shade keep it
       }
       if (!el.__skyPane || el.__skyPane.c !== c) el.__skyPane = { el: el, c: c, w: 0, h: 0, x: -1, y: -1, rel: null };
       return el.__skyPane;
@@ -439,35 +441,46 @@
     lastHoles = 0;
   }
   // where the box's own text sits (relative to the canvas), so no star lands on a letter
+  // (a wide berth on a panel that is all numbers: a star beside one is a decimal point)
   function paneHoles(p, r) {
-    var out = [], w = document.createTreeWalker(p.el, NodeFilter.SHOW_TEXT), n, rg = document.createRange();
+    var far = p.el.matches(".dial, .lvl-card") ? 24 : 0, tall = far / 4, out = [], w = document.createTreeWalker(p.el, NodeFilter.SHOW_TEXT), n, rg = document.createRange();
     while ((n = w.nextNode())) {
       if (!/\S/.test(n.nodeValue)) continue;
       rg.selectNodeContents(n);
       var qs = rg.getClientRects();
-      for (var i = 0; i < qs.length; i++) if (qs[i].width && qs[i].height) out.push([qs[i].left - r.left, qs[i].top - r.top, qs[i].right - r.left, qs[i].bottom - r.top]);
+      for (var i = 0; i < qs.length; i++) if (qs[i].width && qs[i].height) out.push([qs[i].left - r.left - far, qs[i].top - r.top - tall, qs[i].right - r.left + far, qs[i].bottom - r.top + tall]);
     }
+    [].forEach.call(p.el.querySelectorAll("[data-clear]"), function (e) {      // numbers drawn on a canvas: the page marks where they are
+      var q = e.getBoundingClientRect(); if (q.width && q.height) out.push([q.left - r.left, q.top - r.top, q.right - r.left, q.bottom - r.top]);
+    });
     p.rel = out;
   }
   function drawPanes(t, all) {
     if (scanDue) scan();
     if (!panes.length) return;
     var vw = window.innerWidth, vh = window.innerHeight, now = Date.now(), fresh = now - lastHoles > 600;
+    // a ruler is on the move (dial.js): the windows that stand still take every third step, so the finger gets the rest
+    var rushed = performance.now() - (window.bmRulerMoved || -1e4) < 150, third = all && t !== lastThird && t - lastThird >= 120 || t < lastThird;
+    if (third) lastThird = t;
     for (var i = 0; i < panes.length; i++) {
       var p = panes[i], r = p.c.getBoundingClientRect();
       if (!r.width || !r.height || r.bottom <= 0 || r.top >= vh || r.right <= 0 || r.left >= vw) continue;
       var w = Math.round(r.width * dpr), h = Math.round(r.height * dpr), moved = r.left !== p.x || r.top !== p.y;
       if (w !== p.w || h !== p.h) { p.c.width = p.w = w; p.c.height = p.h = h; moved = true; p.rel = null; }
       if (!p.rel || fresh) paneHoles(p, r);
-      if (!all && !moved && !fresh) continue;
+      if (!moved && (rushed ? !third : !all && !fresh)) continue;
       p.x = r.left; p.y = r.top;
-      T = { cx: p.c.__cx, ox: Math.round(r.left * dpr), oy: Math.round(r.top * dpr), w: w, h: h,
+      T = { cx: p.c.__cx, ox: Math.round(r.left * dpr), oy: Math.round(r.top * dpr), w: w, h: h, bg: p.c.__bg,
+        box: [r.left / P - 4, r.top / P - 4, r.right / P + 4, r.bottom / P + 4],
         holes: p.rel.map(function (q) { return [Math.floor((r.left + q[0]) / P) - 1, Math.floor((r.top + q[1]) / P) - 1, Math.ceil((r.left + q[2]) / P), Math.ceil((r.top + q[3]) / P)]; }) };
       try { draw(t); } finally { T = null; }
+      if (!p.on) { p.on = true; p.c.style.visibility = ""; }
     }
     if (fresh) lastHoles = now;
   }
-  if (window.MutationObserver) new MutationObserver(function () { scanDue = true; }).observe(document.documentElement, { childList: true, subtree: true });
+  if (window.MutationObserver) new MutationObserver(function (all) {      // (a ruler redraws its picture with every frame of a drag: no new boxes in there)
+    if (!scanDue) scanDue = all.some(function (m) { return !m.target.closest || !m.target.closest("svg"); });
+  }).observe(document.documentElement, { childList: true, subtree: true });
 
   var lastStep = -1, lastY = -1;
   function frame() {

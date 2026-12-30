@@ -5,6 +5,9 @@
 html body.clean main .orm-lift { display: flex; align-items: center; gap: calc(var(--u) * 9); margin: 0 0 calc(var(--u) * -3); color: #201f37; font: 400 calc(var(--u) * 24)/1 "VT323 Native", monospace; letter-spacing: 0; }
 .orm-lift img { width: calc(var(--u) * 22.5); height: calc(var(--u) * 22.5); object-fit: contain; }
 
+/* the graph's night panel. The canvas over it is clear, and the sky (sky.js) passes in between, but not behind the numbers: the clear spots */
+.orm-night { position: relative; height: calc(var(--u) * 277); margin-bottom: calc(var(--u) * 4); border-radius: calc(var(--u) * 16); background: #201f37; box-shadow: 0 calc(var(--u) * 4) 0 #9286da; }
+.orm-night > [data-clear] { position: absolute; z-index: -1; left: calc(var(--u) * var(--x)); top: calc(var(--u) * var(--y)); width: calc(var(--u) * var(--w)); height: calc(var(--u) * var(--h)); }
 #orm-chart { display: block; width: 100%; height: auto; aspect-ratio: 368 / 281; touch-action: pan-y pinch-zoom; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 #orm-chart:focus-visible { outline: 3px solid #7866d9; outline-offset: 3px; border-radius: calc(var(--u) * 16); }
 

@@ -561,7 +561,8 @@
     var inputs = [], i = r.inputs || {};
     if (i.weight != null && r.calculator !== "one_rep_max") inputs.push(i.weight + " " + unitOf(i));
     if (i.bf != null) inputs.push(i.bf + "% body fat");
-    if (i.age != null) inputs.push("age " + i.age);
+    if (r.calculator === "one_rep_max") { if (i.age_years) inputs.push("age " + i.age_years); }      // its "age" is a share of strength, not years
+    else if (i.age != null) inputs.push("age " + i.age);
     if (r.calculator === "fiber" && i.kcal) inputs.push(P.fmtNum(i.kcal) + " cal / day");
     var sh = M.sheet('<div class="mb-big" style="margin-top:18px">' + esc(v.value) + (v.long ? "<small>" + esc(v.long) + "</small>" : "") + "</div>" +
       '<p class="mb-note">Saved ' + esc(P.day(v.date, true)) + (v.based ? " · " + esc(v.based) : "") + "</p>" +

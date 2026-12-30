@@ -1,5 +1,6 @@
 // Bodymath 1RM result graph only. One-based rep counts. No dependencies.
-// Tony's approved renderer (Dec 2026), as delivered. One change: the font is "VT323 Native", the original VT323 (plain "VT323" on this site is a
+// Tony's approved renderer (Dec 2026), as delivered. Two changes: with bare: true the night panel behind it is left to the page, so the sky can
+// pass there (sky.js), and the font is "VT323 Native", the original VT323 (plain "VT323" on this site is a
 // smaller copy, see fonts.css). Its look and its timing are approved: don't edit them here. orm-result.mjs puts it on the page.
 // Input values come from the host's calculations in the current display unit.
 export const durationMs = 1400;
@@ -219,7 +220,7 @@ export function drawFrame(canvas, options, elapsedMs = durationMs) {
     }
     text('REPS',(start+end)/2,bt+44,16,low,'center');
   }
-  panel(74,277,ink,edge);
+  if (!options.bare) panel(74,277,ink,edge);
   text(est,36,101,21,low);
   dots(score,36,156);
   c.save();
