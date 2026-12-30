@@ -127,9 +127,11 @@ const SOLID = () => addEventListener("pagereveal", (e) => {
   const card = async (width) => {
     const tag = `${TRACKER}, its card at ${width}px`, ctx = await browser.newContext(width < 500 ? { viewport: { width, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true } : { viewport: { width, height: 900 }, deviceScaleFactor: 1 });
     await serve(ctx); const p = await ctx.newPage(), eye = await browser.newPage(); await p.addInitScript(SOLID);
-    // how many pixels of two pictures of the card are plainly different (the corners' own smoothing is not)
-    const differ = (a, b) => eye.evaluate(async ([a, b]) => { const read = async (d) => { const i = new Image(); i.src = "data:image/png;base64," + d; await i.decode(); const c = document.createElement("canvas"); c.width = i.width; c.height = i.height; const x = c.getContext("2d"); x.drawImage(i, 0, 0); return x.getImageData(0, 0, c.width, c.height).data; };
-      const A = await read(a), B = await read(b); let n = 0; for (let i = 0; i < A.length; i += 4) if (Math.max(Math.abs(A[i] - B[i]), Math.abs(A[i + 1] - B[i + 1]), Math.abs(A[i + 2] - B[i + 2])) > 24) n++; return n; }, [a.toString("base64"), b.toString("base64")]);
+    // how many pixels of two pictures of the card are plainly different (smoothing is not)
+    const differ = (a, b) => eye.evaluate(async ([a, b]) => { let wide = 0; const read = async (d) => { const i = new Image(); i.src = "data:image/png;base64," + d; await i.decode(); const c = document.createElement("canvas"); c.width = wide = i.width; c.height = i.height; const x = c.getContext("2d"); x.drawImage(i, 0, 0); return x.getImageData(0, 0, c.width, c.height).data; };
+      const A = await read(a), B = await read(b), W = wide; let n = 0;      // each pixel with its eight neighbours: letters smoothed another way are the same letters, a piece 1px off or missing is not
+      const H = A.length / 4 / W, near = (D, x, y, k) => { let t = 0; for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) t += D[((y + j) * W + x + i) * 4 + k]; return t / 9; };
+      for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) if ([0, 1, 2].some((k) => Math.abs(near(A, x, y, k) - near(B, x, y, k)) > 24)) n++; return n; }, [a.toString("base64"), b.toString("base64")]);
     const box = () => p.evaluate(() => { const c = document.querySelector(".wt-trend").getBoundingClientRect(), f = document.querySelector(".wt-trend .wt-foot").getBoundingClientRect(); return { x: Math.round(c.left), y: Math.round(c.top), width: Math.round(c.width), height: Math.round(f.bottom - c.top) + 5 }; });
     const wait = (f) => p.waitForFunction(f, null, { timeout: 15000 });
     const end = async (what, white) => {      // the surface through the whole trip, and at the card's end of it
