@@ -23,7 +23,7 @@
 }
 .bm-google:hover { background: #f8f8fb; }
 .bm-google:active { background: #eef0f6; }
-.bm-google:focus-visible, .bm-acct-btn:focus-visible, .bm-acct-out:focus-visible { outline: 2px solid var(--accent, #bcb2f6); outline-offset: 2px; }
+.bm-google:focus-visible, .bm-acct-btn:focus-visible, .bm-acct-out:focus-visible { outline: 3px solid #1d1b2e; outline-offset: 2px; }
 
 /* Account button, top right, shown only while signed in */
 .bm-acct { position: absolute; top: max(16px, env(safe-area-inset-top)); right: 16px; z-index: 60; }
@@ -79,3 +79,24 @@
 
 /* ===== Type & spacing system (site.css tokens): the save card under results ===== */
 html body .bm-save .bm-btn { font-family: var(--f-type); font-size: var(--t-action); letter-spacing: var(--tr-action); }
+/* the result no longer matches the form (an input changed, not recalculated): dim it until Recalculate */
+#results.bm-stale > :not(.bm-save) { opacity: .45; transition: opacity .2s; }
+/* Health-data consent sheet (auth.js): the policy link is a full 48px tap target */
+.bm-hc .bm-hc-foot .mb-link { display: inline-flex; align-items: center; min-height: 48px; padding: 0 8px; }
+
+/* A3b: invisible 48x48 hit areas on the sign-in tab (DESIGN.md gap 5) and Google's button. Nothing looks different. */
+.bm-acct-btn, .bm-google { position: relative; }
+/* the area is centred on the padding box and 2px wider and taller than it, so it covers the 1px border too: no strip
+   beside the button where a tap lands on nothing */
+.bm-acct-btn::before, .bm-google::before { content: ""; position: absolute; left: 50%; top: 50%; width: max(calc(100% + 2px), 48px); height: max(calc(100% + 2px), 48px); transform: translate(-50%, -50%); }
+/* the account button sits 8px from the screen edge when signed in (26px wide): grow its area leftwards only, from the
+   button's outer (border) edge, never past the screen's edge */
+.bm-acct-btn::before { left: auto; right: -1px; transform: translateY(-50%); }
+/* phones: the button is 4px from the top of the page, too close to centre the area on it; the area starts at the page's
+   top edge (the button's border box sits 4px down) and grows downwards only, so none of it is off-screen */
+@media (max-width: 480px) {
+  .bm-acct-btn::before { top: -5px; transform: none; }
+  /* the open menu starts below that area (it ends 46px below .bm-acct's top: the button sits 2px down in its line),
+     so no part of the button's area is under the menu (the menu sits about 12px lower than before on phones) */
+  .bm-acct-menu { top: max(calc(100% + 10px), 48px); }
+}

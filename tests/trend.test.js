@@ -102,5 +102,79 @@ function finite(res) {
   ok(!fr.rateReady && fr.weighinsToRate === 1, "weekly rate unlocks at 7 weigh-ins over 10+ days");
 }
 
+console.log("4. Gaps up to today: the trend holds, the pace goes stale");
+const series = (start, n, lbAt) => Array.from({ length: n }, (_, i) => ({ date: T.dateStr(T.dayNum(start) + i), kg: lbAt(i) * LB }));
+{
+  const ws = series("2026-01-01", 30, (i) => 210 - 2.1 * i / 7), lastN = T.dayNum("2026-01-30");
+  const atLast = T.compute(ws, { today: "2026-01-30" }), g = T.compute(ws, { today: T.dateStr(lastN + 60) });
+  const lastReal = g.days.filter((d) => !d.held).pop();
+  const held = g.days.slice(30);
+  ok(Math.abs(g.trend - lastReal.filtered) < 0.01 * LB && Math.abs(g.trend - atLast.trend) < 1e-9,
+    `60-day gap: the trend holds the last real estimate (${(g.trend / LB).toFixed(2)} lb, was ${(atLast.trend / LB).toFixed(2)})`);
+  ok(g.daysSince === 60 && g.stale === true && g.weeklyRate === null && g.rateStale === true && g.lastDate === "2026-01-30",
+    `60-day gap: daysSince ${g.daysSince}, stale ${g.stale}, weeklyRate ${g.weeklyRate}, rateStale ${g.rateStale}, lastDate ${g.lastDate}`);
+  ok(held.length === 60 && held.every((d) => d.held === true && d.weighin === null) && g.days.slice(0, 30).every((d) => d.held === false),
+    "60-day gap: every day after the last weigh-in is held (weighin null), every real day is not");
+  ok(finite(g) && held.every((d) => [d.filtered, d.smoothed, d.rate, d.filteredRate, d.variance].every(Number.isFinite)),
+    "60-day gap: every held day carries finite filtered, smoothed, rate, filteredRate and variance");
+  ok(held.every((d) => d.filtered === lastReal.filtered && d.smoothed === lastReal.filtered), "60-day gap: held days show the level, not a slide at the old rate");
+  ok(Math.abs(g.change.d7 - (lastReal.filtered - g.days[29 - 7].smoothed)) < 1e-12, "change over 7 days is measured from the last real day");
+  const short = T.compute(ws, { today: T.dateStr(lastN + 3) });
+  ok(short.daysSince === 3 && short.stale === false && short.rateStale === false && Number.isFinite(short.weeklyRate) && short.weeklyRate < 0,
+    `3-day gap: not stale, pace still shown (${(short.weeklyRate / LB).toFixed(2)} lb/wk)`);
+  const edge = T.compute(ws, { today: T.dateStr(lastN + T.PARAMS.STALE_DAYS) }), over = T.compute(ws, { today: T.dateStr(lastN + T.PARAMS.STALE_DAYS + 1) });
+  ok(T.PARAMS.STALE_DAYS === 14 && !edge.stale && over.stale, "stale after more than 14 days (STALE_DAYS = 14)");
+  ok(atLast.daysSince === 0 && atLast.stale === false && atLast.days.every((d) => d.held === false), "weighed in today: daysSince 0, nothing held");
+}
+
+console.log("5. Impossible calendar dates");
+{
+  const bad = ["2026-02-30", "2026-04-31", "2026-13-01", "2026-00-10", "2026-02-29", "2026-12-32", "2026-1-01", "", null, undefined, 20260101];
+  ok(bad.every((s) => Number.isNaN(T.dayNum(s))), "dayNum is NaN for 2026-02-30, 2026-04-31, 2026-13-01, 2026-00-10, 2026-02-29, 2026-12-32 and non-strings");
+  ok(Number.isFinite(T.dayNum("2024-02-29")) && Number.isFinite(T.dayNum("2026-12-31")) && T.dateStr(T.dayNum("2024-02-29")) === "2024-02-29", "dayNum is finite for 2024-02-29 (leap year) and 2026-12-31");
+  ok(typeof T.validDate === "function" && bad.every((s) => T.validDate(s) === false) && T.validDate("2024-02-29") && T.validDate("2026-01-01"), "validDate is exported and agrees with dayNum");
+  const r = T.compute([{ date: "2026-04-29", kg: 80 }, { date: "2026-04-30", kg: 80.2 }, { date: "2026-04-31", kg: 95 }, { date: "2026-02-30", kg: 95 }], { today: "2026-05-01" });
+  ok(r.count === 2 && r.latest.date === "2026-04-30" && finite(r) && !r.days.some((d) => d.weighin === 95 || d.weighin === 95 * 1), "compute ignores impossible dates (count 2, nothing filed on 05-01 or 03-02)");
+}
+
+console.log("6. Outliers (Huber damping after a 5 weigh-in warm-up)");
+const flat = (n, lb, start = "2026-03-01") => series(start, n, () => lb);
+{
+  ok(T.PARAMS.HUBER_K === 3 && T.PARAMS.HUBER_WARMUP === 5, "HUBER_K = 3, HUBER_WARMUP = 5");
+  // The audit's case: 30 days flat at 200 lb, one 220 lb weigh-in on day 20 (index 20); compare what the person sees on
+  // the last day against the same run without the spike (undamped: +1.25 lb trend, +0.23 lb/wk rate).
+  const base = flat(30, 200), spiked = base.map((w, i) => i === 20 ? { date: w.date, kg: 220 * LB } : w);
+  const a = T.compute(base, { today: base[29].date }), s = T.compute(spiked, { today: base[29].date });
+  const dT = (s.trend - a.trend) / LB, dR = (s.weeklyRate - a.weeklyRate) / LB;
+  ok(dT < 0.6 && dR < 0.15, `a +20 lb spike on day 20 of a flat 200 lb run moves the trend ${dT.toFixed(2)} lb (< 0.6) and the rate ${dR.toFixed(3)} lb/wk (< 0.15)`);
+  const dDay = (s.days[20].filtered - a.days[20].filtered) / LB;
+  ok(dDay < 1.0, `on the spike day itself the trend moves ${dDay.toFixed(2)} lb (undamped: 3.39)`);
+  const step = series("2026-03-01", 50, (i) => (i < 30 ? 200 : 192)), st = T.compute(step, { today: step[49].date });
+  const after14 = st.days[30 + 14].filtered / LB;
+  ok(Math.abs(after14 - 192) < 1.0, `a sustained -8 lb step is tracked: ${after14.toFixed(2)} lb 14 days later (within 1.0 of 192)`);
+  const kgTypo = base.map((w, i) => i === 20 ? { date: w.date, kg: 200 } : w), k = T.compute(kgTypo, { today: base[29].date });
+  ok(Math.abs(k.days[20].filtered / LB - 200) < 2, `200 typed in kg by an lb user moves the trend ${(k.days[20].filtered / LB - 200).toFixed(2)} lb (within 2; undamped it jumps about 40 lb)`);
+}
+
+console.log("7. A first weigh-in typo: the warm-up keeps the old behaviour");
+{
+  const typo = [{ date: "2026-03-01", kg: 215 * LB }].concat(series("2026-03-02", 29, () => 200));
+  const r = T.compute(typo, { today: typo[29].date });
+  const saved = T.PARAMS.HUBER_K;
+  T.PARAMS.HUBER_K = Infinity;
+  const plain = T.compute(typo, { today: typo[29].date });
+  T.PARAMS.HUBER_K = saved;
+  ok(Math.abs(r.days[7].filtered / LB - 200) < 1.0, `first entry 215 then flat 200: the trend is within 1.0 lb of 200 by day 7 (${(r.days[7].filtered / LB).toFixed(2)})`);
+  ok(Math.abs(r.trend - plain.trend) / LB < 0.05 && Math.abs((r.weeklyRate - plain.weeklyRate) * 1 / LB) < 0.02,
+    `day 29 with damping matches the undamped run: trend ${(r.trend / LB).toFixed(2)} vs ${(plain.trend / LB).toFixed(2)}, rate ${(r.weeklyRate / LB).toFixed(2)} vs ${(plain.weeklyRate / LB).toFixed(2)} lb/wk`);
+}
+
+console.log("8. A weigh-in dated after today");
+{
+  const r = T.compute([{ date: "2026-05-01", kg: 80 }, { date: "2026-05-10", kg: 80.4 }], { today: "2026-05-04" });
+  ok(r && finite(r) && r.daysSince === 0 && r.stale === false && r.days[r.days.length - 1].date === "2026-05-10" && r.lastDate === "2026-05-10" && !r.days.some((d) => d.held),
+    "no NaN, daysSince 0, the last day is that date, nothing held");
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

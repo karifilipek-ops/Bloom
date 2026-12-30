@@ -179,6 +179,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           TARGET: ${{ matrix.target }}
+          ALERT_CC: trainbloom  # the owner's GitHub handle (anthony@ inbox); a mention emails whatever the Watch settings
           STATUS: ${{ steps.probe.outputs.status }}
           CHECKS: ${{ steps.probe.outputs.checks }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -189,7 +190,8 @@ jobs:
           num=$(gh issue list --label incident --label "$TARGET" --state open --json number --jq '.[0].number // empty')
           MARK="<!-- ops-watch checks: $CHECKS -->"
           BODY="$RUNNER_TEMP/body.md"
-          { echo "$MARK"; echo "ops-watch run: $RUN_URL"; echo; cat "$RUNNER_TEMP/report.md"; echo; echo "First steps for each check: docs/ops.md (arrives with the members launch)."; } > "$BODY"
+          CC="cc @$ALERT_CC"
+          { echo "$MARK"; echo "$CC"; echo "ops-watch run: $RUN_URL"; echo; cat "$RUNNER_TEMP/report.md"; echo; echo "First steps for each check: docs/ops.md (arrives with the members launch)."; } > "$BODY"
           if [ "$STATUS" = fail ]; then
             if [ -z "$num" ]; then
               gh issue create --title "Bodymath $TARGET incident: $CHECKS" --label incident --label "$TARGET" --body-file "$BODY"
@@ -200,7 +202,7 @@ jobs:
               else gh issue comment "$num" --body-file "$BODY"; fi
             fi
           elif [ -n "$num" ]; then
-            gh issue comment "$num" --body "recovered: every $TARGET check passed in $RUN_URL"
+            gh issue comment "$num" --body "recovered: every $TARGET check passed in $RUN_URL ($CC)"
             gh issue close "$num"
           else
             echo "all $TARGET checks passed; no open incident"
@@ -368,6 +370,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           OUTCOME: ${{ steps.smoke.outcome }}
+          ALERT_CC: trainbloom  # the owner's GitHub handle (anthony@ inbox); a mention emails whatever the Watch settings
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
@@ -375,9 +378,9 @@ jobs:
           gh label create smoke --color FBCA04 --description "ops-watch live smoke" --force > /dev/null
           num=$(gh issue list --label incident --label smoke --state open --json number --jq '.[0].number // empty')
           if [ "$OUTCOME" = failure ]; then
-            if [ -z "$num" ]; then gh issue create --title "Bodymath production incident: live smoke" --label incident --label smoke --body "The live smoke suite failed: $RUN_URL (its log names each failing check). See docs/ops.md (arrives with the members launch)."
+            if [ -z "$num" ]; then gh issue create --title "Bodymath production incident: live smoke" --label incident --label smoke --body "cc @$ALERT_CC The live smoke suite failed: $RUN_URL (its log names each failing check). See docs/ops.md (arrives with the members launch)."
             else gh issue comment "$num" --body "Live smoke failed again: $RUN_URL"; fi
           elif [ -n "$num" ]; then
-            gh issue comment "$num" --body "recovered: the live smoke suite passed in $RUN_URL"
+            gh issue comment "$num" --body "recovered: the live smoke suite passed in $RUN_URL (cc @$ALERT_CC)"
             gh issue close "$num"
           fi

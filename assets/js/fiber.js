@@ -1,8 +1,8 @@
 // Fiber Calculator page (/fiber-calculator/): the form, the results and the mode switch.
 // The math lives in fiber-math.js (window.BloomFiber) and the High Fiber Foods list in fiber-foods.js.
 //
-// Privacy: everything typed here stays in this page's memory. Nothing is saved (no localStorage, cookies or
-// URL changes) and nothing is sent anywhere. analytics.js never sees the inputs: #form and #results are kept
+// Privacy: everything typed here stays in this page's memory, and nothing is saved or sent anywhere unless the
+// visitor taps Save on a result (auth.js, through window.BMSaveSource below). analytics.js never sees the inputs: #form and #results are kept
 // out of autocapture and this page isn't in its calculator list, so no calculator events are sent.
 (function () {
   var B = window.Bloom, F = window.BloomFiber;
@@ -237,7 +237,36 @@
     var r = mode() === "estimate" ? checkEstimate() : checkCalories();
     if (Array.isArray(r)) { results.hidden = true; fail(r[0], r[1]); return; }
     render(r.kcal, r.act || null);
+    last = taken(r);
   });
+
+  // ---- Save to profile (auth.js draws the card under the result) ----
+  // This page's sex, height and activity aren't plain form fields, so it hands over its own calculation, fixed when the
+  // result is drawn, and refills itself after a sign-in that left the page.
+  var last = null;
+  function taken(r) {
+    var p = F.fiberPlan(r.kcal), i = { mode: mode(), kcal: r.kcal }, o = { r_target: B.fmt(p.target) };
+    if (r.act) { i.sex = sex.get(); i.age = parse(text("age")); i.units = units(); i.weight = parse(text("weight")); i.height = hv; i.activity = r.act; }
+    if (!p.targetFloored) o.r_range = B.fmt(p.low) + "\u2013" + B.fmt(p.high);
+    return { inputs: i, results: o };
+  }
+  window.BMSaveSource = {
+    snapshot: function () { return { inputs: Object.assign({}, last && last.inputs), results: Object.assign({}, last && last.results) }; },
+    resume: function (i) {
+      function press(group, v) { var b = B.$$("button", group).filter(function (x) { return x.dataset.value === String(v); })[0]; if (b) b.click(); }
+      press(form.querySelector('[data-name="mode"]'), i.mode);
+      if (i.mode !== "estimate") $("kcal").value = i.kcal;
+      else {
+        press(form.querySelector('[data-name="units"]'), i.units);
+        press($("sex"), i.sex);
+        $("age").value = i.age; $("weight").value = i.weight; w = null;
+        if (isFinite(i.height)) { hv = Math.min(LIMIT[hu][1], Math.max(LIMIT[hu][0], Math.round(i.height))); hTouched = true; showH(); }
+        var step = $("activity") && $("activity").querySelectorAll("button")[LEVELS.indexOf(i.activity)];
+        if (step) step.click();
+      }
+      return Promise.resolve();
+    }
+  };
 
   // ---- "How I work this out": open that FAQ answer and go to it, without touching the URL ----
   var reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;

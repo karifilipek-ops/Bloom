@@ -20,7 +20,11 @@ const PAGES = {
   const browser = await chromium.launch();
   const open = async (dir, width, base = BASE) => {
     const ctx = await browser.newContext({ viewport: { width: width || 390, height: 844 }, reducedMotion: "reduce" }), p = await ctx.newPage();
-    await ctx.route("**/*", async (r) => { const u = new URL(r.request().url()), f = path_.join(ROOT, path_.normalize(decodeURIComponent(u.pathname)), u.pathname.endsWith("/") ? "index.html" : ""); if (u.origin !== base || u.pathname.startsWith("/ingest")) return r.abort(); await (fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404, body: "" })).catch(() => {}); });
+    await ctx.route("**/*", async (r) => { const u = new URL(r.request().url()), f = path_.join(ROOT, path_.normalize(decodeURIComponent(u.pathname)), u.pathname.endsWith("/") ? "index.html" : ""); if (u.origin !== base || u.pathname.startsWith("/ingest")) return r.abort();
+      // Off the public hosts the launch branch turns accounts on only where /api/habits/env names a (staging) project;
+      // nothing answers for it here (every request off this origin is refused), so only the page's own code runs.
+      if (base !== BASE && u.pathname === "/api/habits/env") return r.fulfill({ contentType: "application/javascript", body: 'window.BM_HABITS_ENV={"enabled":true,"supabaseUrl":"https://bmreview.supabase.co","supabaseKey":"sb_publishable_review"};' });
+      await (fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404, body: "" })).catch(() => {}); });
     p.on("pageerror", (e) => ok(false, dir + ": " + e.message)); await p.goto(base + "/" + dir + "/"); await p.waitForTimeout(700); await p.evaluate(() => Promise.all(["16px VT323", "16px Silkscreen"].map((f) => document.fonts.load(f)))); return p;
   };
   const pick = (p, name, v) => p.click(`:is(.seg[data-name="${name}"], #${name}) button[data-value="${v}"]`);
