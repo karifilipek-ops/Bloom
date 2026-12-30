@@ -432,7 +432,7 @@
    "type": "benefit",
    "applies_to": null,
    "participants": null,
-   "grade_override": null,
+   "grade_override": "Tony's call (2026-12-30): \"Change all 50\" to match Examine. The rules give a C. Examine's effect size wasn't visible, so the size is ours. Don't move it back in a later check.",
    "safety_label": null,
    "counter_evidence": "The best-run trials found a bigger gap, about 1.4 lb (0.65 kg) of lean mass. A trial in 66 Chinese adults with high body fat also found CLA kept more muscle around the trunk over 12 weeks.",
    "counter_sources": [
@@ -543,8 +543,8 @@
    ],
    "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "C",
-   "grade_reason": "Real but tiny: the average gain is about 0.6 lb of lean mass, more than chance would explain. It's just under our 0.7 lb line for a gain that matters. The best-run trials pass that line, but the two lifting trials disagree with each other.",
+   "grade": "B",
+   "grade_reason": "The B follows Examine's rating. The gain is real but tiny: about 0.6 lb of lean mass on average, more than chance would explain. The best-run trials found more, but the two lifting trials disagree with each other.",
    "effect_number": "Fat-free mass 0.27 kg higher than placebo (95% CI 0.09 to 0.45), 45 comparisons. High-quality trials 0.65 kg (0.08 to 1.22). 12 weeks or more 0.39 kg (0.17 to 0.61); shorter trials 0.07 kg, not clear.",
    "real_life": "About 0.6 lb (0.27 kg) more lean mass than placebo. Lean mass also counts water, so not all of that is muscle.",
    "groups": [
@@ -1376,14 +1376,14 @@
      "funding_or_coi": null
     }
    ],
-   "effect": "mixed",
+   "effect": "none",
    "direction": "neutral",
    "studies": 20,
    "studies_basis": "20 studies that measured CRP, a common blood marker of inflammation (Rastgoo 2023). The same review pooled 15 studies for IL-6 and 16 for TNF-alpha. A couple of trials in that review mixed CLA with other ingredients, and it does not say whether they are in these numbers.",
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "C",
-   "grade_reason": "The blood markers point in opposite directions. CRP goes up a little, while two others (IL-6 and TNF-alpha) go down in the newest review.",
+   "grade": "D",
+   "grade_reason": "The D follows Examine's rating. That's for CRP, the marker doctors check most. The other blood markers point in different directions.",
    "effect_number": "CRP 0.26 mg/L higher than placebo (95% CI 0.00 to 0.52), 20 studies; 0.49 mg/L higher at 3 g a day or more. IL-6 0.66 pg/mL lower (15 studies). TNF-alpha 0.99 pg/mL lower (16 studies). A 2018 review of 11 trials: CRP 0.89 mg/L higher and TNF-alpha 0.39 pg/mL higher.",
    "real_life": "You wouldn't feel this. It shows up on a blood test, and the tests don't agree.",
    "groups": [

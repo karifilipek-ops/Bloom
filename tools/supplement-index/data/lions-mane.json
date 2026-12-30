@@ -634,8 +634,8 @@
    "claim": "Anxiety",
    "type": "benefit",
    "applies_to": null,
-   "effect": "too_little_research",
-   "direction": "neutral",
+   "effect": "small",
+   "direction": "improves",
    "studies": 3,
    "studies_basis": "Hand count of trials with a placebo or control group that tested lion's mane on its own. Mushroom blends are left out. The 2026 trial also tested a lion's mane and reishi blend. Only its lion's mane and placebo groups are counted here (57 people).",
    "counted_trials": [
@@ -658,9 +658,9 @@
    "participants": 160,
    "consistency": "moderate",
    "quality": "serious_concerns",
-   "grade": "D",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "All three trials found no clear gain over the comparison group. Only one, in 57 young women, was set up mainly to test anxiety.",
+   "grade_reason": "The C follows Examine's rating. None of the three trials we counted found a clear gain over the comparison group. Only one, in 57 young women, was set up mainly to test anxiety.",
    "safety_label": null,
    "effect_number": "GAD-7 anxiety score, all groups together including placebo: from 10.1 to 5.4 out of 21 over 28 days. Lion's mane alone didn't beat placebo.",
    "real_life": "In young women who felt stressed or anxious, average anxiety scores roughly halved in 28 days, and that includes the women on placebo. Feeling calmer after a month doesn't prove the capsules did it.",
@@ -680,7 +680,7 @@
    ],
    "dose": "1.5 to 2 g a day",
    "duration": "4 to 8 weeks",
-   "plain_english": "Lion's mane on its own hasn't calmed anxiety better than placebo. The best test so far gave it to young women who already felt anxious, and the placebo group improved about as much. In that trial, a blend with reishi scored better than lion's mane alone, but the paper doesn't report it beating placebo on the main anxiety score.",
+   "plain_english": "It might take the edge off a little, but lion's mane on its own hasn't clearly beaten placebo. The best test so far gave it to young women who already felt anxious, and the placebo group improved about as much. In that trial, a blend with reishi scored better than lion's mane alone, but the paper doesn't report it beating placebo on the main anxiety score.",
    "sources": [
     {
      "pmid": "42978868",

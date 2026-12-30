@@ -75,6 +75,7 @@
   ]
  },
  "protein-powder": {
+  "lead": "muscle-mass",
   "tag": "Pro",
   "tone": 1,
   "summary": "Protein powder can add a little muscle and strength if you lift and your food falls short. Beyond that, more does little.",
@@ -118,7 +119,7 @@
  "beetroot": {
   "tag": "Beet",
   "tone": 4,
-  "summary": "Beetroot may give you an extra rep or two and lower blood pressure slightly. It doesn't raise maximum strength.",
+  "summary": "Beetroot may help you last a little longer and lower blood pressure slightly. It doesn't raise maximum strength.",
   "dose_note": "Check with a clinician first if you take nitrate heart medicine, erection pills or blood pressure medicine, or have had kidney stones.",
   "aliases": [
    "beet juice",
@@ -220,7 +221,7 @@
  "l-carnitine": {
   "tag": "L-Ca",
   "tone": 1,
-  "summary": "L-carnitine may ease muscle soreness a little and help slightly with weight if you're overweight. It doesn't build muscle.",
+  "summary": "L-carnitine may ease muscle soreness a little and help slightly with weight if you're overweight. It isn't a fat burner.",
   "dose_note": "Ask a clinician first if you have heart disease, have had a seizure or take a blood thinner. Acetyl-L-carnitine made nerve damage from taxane chemo worse.",
   "aliases": [
    "carnitine",
@@ -235,7 +236,7 @@
  "ashwagandha": {
   "tag": "Ashw",
   "tone": 2,
-  "summary": "Ashwagandha may lower stress and help you sleep a little better. The evidence for muscle and strength is mixed.",
+  "summary": "Ashwagandha may lower cortisol, add some strength and help you sleep a little better. It doesn't build extra muscle.",
   "dose_note": "It can rarely cause serious liver damage. Don't take it if you're pregnant or have liver disease, an overactive thyroid or an organ transplant.",
   "aliases": [
    "ashwaganda",
@@ -282,7 +283,7 @@
  "tribulus": {
   "tag": "Trib",
   "tone": 2,
-  "summary": "Tribulus doesn't raise testosterone in healthy young men or build muscle. It might help a little with erection problems.",
+  "summary": "Tribulus doesn't raise testosterone in healthy young men or build muscle. It may help a little with erections and low sex drive.",
   "dose_note": "Rare but serious liver and kidney injuries have been reported. Don't take it if you have liver or kidney disease, or if you're pregnant or breastfeeding.",
   "aliases": [
    "tribulus terrestris",
@@ -322,7 +323,7 @@
  "maca": {
   "tag": "Maca",
   "tone": 0,
-  "summary": "Maca may raise sex drive a little, but the trials are small and split. It doesn't raise testosterone.",
+  "summary": "Maca may ease menopause symptoms a little. The sex drive trials are small and split. It doesn't raise testosterone.",
   "dose_note": "Rare liver injuries have been reported, and one person needed a transplant. Don't take maca if you have liver disease.",
   "aliases": [
    "maca root",
@@ -375,7 +376,7 @@
  "rhodiola": {
   "tag": "Rhod",
   "tone": 4,
-  "summary": "One dose of rhodiola may make hard cardio feel a little easier. The evidence for stress and daily tiredness is thin.",
+  "summary": "Rhodiola may sharpen your thinking a little and make hard cardio feel easier. The evidence for stress and daily tiredness is thin.",
   "dose_note": "Don't mix it with an antidepressant without asking a clinician. Avoid it if you're pregnant, breastfeeding or have ever had bipolar disorder or mania.",
   "aliases": [
    "rhodiola rosea",
@@ -503,7 +504,7 @@
  "curcumin": {
   "tag": "Curc",
   "tone": 3,
-  "summary": "Curcumin may ease knee arthritis pain and muscle soreness a little. Healthy people are unlikely to notice much from it.",
+  "summary": "Curcumin may ease anxiety, knee arthritis pain and sore muscles. How much it helps varies a lot between studies.",
   "dose_note": "In rare cases it causes liver injury that can be fatal. Check with a clinician first if you have liver disease or gallstones, or take blood thinners.",
   "aliases": [
    "turmeric",
@@ -591,7 +592,7 @@
  "vitamin-k2": {
   "tag": "K2",
   "tone": 1,
-  "summary": "Vitamin K2 hasn't been shown to prevent broken bones or heart attacks. The evidence for bone density is mixed.",
+  "summary": "Vitamin K2 may add a little bone density. It hasn't been shown to prevent broken bones or heart attacks.",
   "dose_note": "If you take warfarin or a similar drug, don't start or stop K2 unless your doctor agrees. Even a small dose can weaken the drug and raise the risk of a clot.",
   "aliases": [
    "k2",
@@ -729,7 +730,7 @@
  "taurine": {
   "tag": "Taur",
   "tone": 0,
-  "summary": "Taurine may lower blood pressure a little. The endurance results are mixed, and it doesn't burn fat or sharpen focus.",
+  "summary": "Taurine may lower blood pressure and help endurance a little. It doesn't burn fat or sharpen focus.",
   "dose_note": "Avoid it if you have or have had leukemia or another blood cancer, unless your cancer doctor approves. Ask first if you have kidney disease.",
   "aliases": [
    "l-taurine",
@@ -874,7 +875,7 @@
  "5-htp": {
   "tag": "5-HTP",
   "tone": 0,
-  "summary": "5-HTP has mixed evidence for depression and sleep quality. It hasn't been shown to help everyday mood or anxiety.",
+  "summary": "5-HTP may ease depression symptoms, but the trials are old and weak. It hasn't been shown to help everyday mood or anxiety.",
   "dose_note": "Don't take it with antidepressants, tramadol or cough medicine with dextromethorphan. Too much serotonin can be deadly.",
   "aliases": [
    "5htp",

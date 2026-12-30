@@ -43,7 +43,7 @@ check("no research notes or bare statistics in what visitors read first" + (bad.
 check("no paper is listed twice for one outcome" + (twice.length ? ": " + twice.slice(0, 5).join(", ") : ""), !twice.length);
 const view = require("../supplement-research-index/sx-view.js")(X), found = (q, re) => [...view.directory(q, "both").matchAll(re || /data-do="open:([a-z0-9-]+)"/g)].map((m) => m[1]), worries = (q) => found(q, /data-do="open:([a-z0-9-]+):safety"[^>]*>[\s\S]*?sx-dir-count">Safety</g);
 check("search: goals come before safety questions, and both spellings of pre-workout find the same", (() => { const h = view.directory("muscle", "both"); return h.indexOf("goal:muscle-strength") < h.indexOf(":safety") && found("pre workout").join() === found("preworkout").join() && found("preworkout")[0] === "pre-workout"; })());
-check("a supplement opens on what people take it for", Object.entries({ elderberry: "cold-duration", "tongkat-ali": "testosterone", melatonin: "jet-lag", collagen: "skin-aging", bcaas: "muscle-soreness", caffeine: "endurance", iron: "iron-levels", creatine: "muscle-strength" }).every(([id, claim]) => view.firstRow(JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "../supplement-research-index/data/" + id + ".json"), "utf8")), "").id === claim));
+check("a supplement opens on what people take it for", Object.entries({ elderberry: "cold-duration", "tongkat-ali": "erectile-function", "protein-powder": "muscle-mass", melatonin: "jet-lag", collagen: "skin-aging", bcaas: "muscle-soreness", caffeine: "endurance", iron: "iron-levels", creatine: "muscle-strength" }).every(([id, claim]) => view.firstRow(JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "../supplement-research-index/data/" + id + ".json"), "utf8")), "").id === claim));
 { // Tony's corrections to creatine, 2026-12-29: a later check of the research must not move them back
   const rows = json("supplement-research-index/data/creatine.json").rows, says = (id) => { const r = rows.find((x) => x.id === id); return r && r.grade + " " + view.effect(r); };
   for (const [id, want] of [["body-fat", "C Small decrease"], ["muscle-endurance", "B Small increase"], ["power-output", "A Large increase"], ["sprint-performance", "B Moderate improvement"], ["sleep-deprivation", "C Moderate improvement"], ["depression", "A Moderate improvement"]]) check("creatine " + id + ": " + want, says(id) === want);
@@ -51,6 +51,10 @@ check("a supplement opens on what people take it for", Object.entries({ elderber
 { // and to caffeine, 2026-12-30
   const rows = json("supplement-research-index/data/caffeine.json").rows;
   for (const id of ["endurance", "alertness"]) check("caffeine " + id + ": A, moderate", rows.some((r) => r.id === id && r.grade === "A" && r.effect === "moderate"));
+}
+{ // the fifty grades Tony matched to Examine, 2026-12-30
+  const wrong = json("tools/supplement-index/examine-matched.json").filter((m) => { const r = json("supplement-research-index/data/" + m.slug + ".json").rows.find((r) => r.id === m.id); return !r || r.grade !== m.grade || r.effect !== m.effect; });
+  check("the fifty grades matched to Examine: " + wrong.map((m) => m.slug + "/" + m.id).join(", "), !wrong.length);
 }
 { // the index's graph: 15 to 20 dots, spread out, each where its own numbers put it
   const ids = X.plot.concat(X.around), at = ids.map((id) => ({ id, ...view.homePoint(id) })), high = (id) => X.list.find((d) => d.id === id).h;
