@@ -208,12 +208,13 @@ const SOLID = () => addEventListener("pagereveal", (e) => {
   };
   // Browser Forward while the scripts take their time: the page's own first-visit entrance must not play under the trip (it left
   // every piece 16px off, and the page jumped when the trip ended).
-  const slow = async (path) => {
+  const slow = async (path, tries = 0) => {
     const tag = path + ", browser Forward with very late scripts", ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 }), p = await ctx.newPage(); let late = 0;
     await serve(ctx); await p.route(/\/assets\/js\/weight-tracker\.js/, async (r) => { await new Promise((f) => setTimeout(f, late)); await r.fallback().catch(() => {}); });
     await p.addInitScript(WATCH); const done = () => p.waitForFunction(() => window.__trip && window.__trip.done, null, { timeout: 15000 });
     await p.goto(BASE + "/"); await p.waitForTimeout(1500); await p.click(`main.home > .panel a[href="${path}"]`); await p.waitForURL("**" + path); await done(); await p.goBack(); await done();
     late = 2000; await p.goForward(); await done(); const t = await p.evaluate(() => window.__trip);
+    if (tries < 2 && t.off.length && t.off.every((m) => /below the first panel was not measured/.test(m))) { await ctx.close(); again.push([path, 0, 0, () => slow(path, tries + 1)]); return; }      // too few frames to judge, as in run
     count(t.kind === "A" && !t.off.length, `${tag}: every piece lands where the page has it (${t.kind})\n        ` + t.off.join("\n        "));
     await ctx.close();
   };
