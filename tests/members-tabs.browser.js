@@ -294,6 +294,12 @@ const barState = (p) => p.evaluate(() => {
     await p.evaluate(() => scrollTo(0, 300)); await sleep(300);
     await trip(p, "a scrolled home > Weight", -1, () => p.click(tile), { scrolled: true });
     // Back undoes a slide with a slide, never with the card's grow
+    // another tab tapped while the screens are still sliding: that is where you go
+    await tap(p, "profile")(); await p.waitForURL(at("profile")); await sleep(1800);
+    const spot = await p.evaluate(() => { const r = document.querySelector(".mb-tab[href='/']").getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+    const sliding = p.waitForFunction((w) => location.pathname === w && document.documentElement.classList.contains("mb-go") && document.getAnimations().some((x) => x.animationName === "mb-go-in" && x.currentTime > 30), TABS.weight[0], { polling: "raf", timeout: 8000 });
+    await tap(p, "weight")(); await sliding; await p.mouse.click(spot[0], spot[1]); await p.waitForURL(at("calc"), { timeout: 4000 }).catch(() => {}); await sleep(1500);
+    ok(new URL(p.url()).pathname === TABS.calc[0], "a tab tapped while the screens slide is where you go (" + new URL(p.url()).pathname + ")");
     await tap(p, "profile")(); await p.waitForURL(at("profile")); await sleep(1800); await tap(p, "weight")(); await p.waitForURL(at("weight")); await sleep(1800);
     await trip(p, "Back to Profile", -1, () => p.goBack());
     ok(!m.errors.length, "one motion: no page errors " + m.errors.join("; "));

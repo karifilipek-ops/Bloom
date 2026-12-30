@@ -261,6 +261,13 @@
       setTimeout(function () { if (e.defaultPrevented || !bar || !a.isConnected) { if (bar) { if (was) bar.dataset.going = was; else delete bar.dataset.going; } return; } select(a, true); }, 0);
     };
   }
+  // While the screens slide, the browser holds the bar as a picture and a tap on it lands on the page instead: it still
+  // means the tab under the finger.
+  document.addEventListener("click", function (e) {
+    if (e.target !== document.documentElement || !rootHas("mb-go") || !bar || !opensHere(e)) return;
+    var t = [].filter.call(bar.querySelectorAll("a.mb-tab"), function (x) { var r = x.getBoundingClientRect(); return e.clientX >= r.left && e.clientX < r.right && e.clientY >= r.top && e.clientY < r.bottom; })[0];
+    if (t) t.click();
+  });
   // a click that opens its link in this tab: not one that asks for another tab or window
   function opensHere(e) { return !(e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey); }
   // the indicator sits behind the selected tab's glyph slot (a transform, so it can glide; no layout work)
