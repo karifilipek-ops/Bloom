@@ -59,7 +59,7 @@ async function visit(b, o = {}) {
 }
 const err = (status, body) => ({ status, contentType: "application/json", body: JSON.stringify(body) });
 async function settle(p, url, sel) { await p.goto(url); if (sel) await p.waitForSelector(sel, { timeout: 15000 }); await sleep(400); }
-async function openMenu(p) { await p.waitForSelector(".bm-acct-btn", { timeout: 15000 }); await p.click(".bm-acct-btn"); await p.waitForSelector(".bm-acct-menu:not([hidden]) .bm-signin"); }
+async function openMenu(p) { await p.waitForSelector(".bm-acct-btn", { timeout: 15000 }); await p.click(".bm-acct-btn"); await p.waitForSelector("dialog.bm-signsheet[open] .bm-signin"); await sleep(750); }   // the footer's "sign in" and its sheet, risen
 async function calcAndSave(p) {
   await p.waitForSelector("#weight", { timeout: 15000 }); await sleep(600);
   await p.fill("#weight", "187"); await p.click("#form button[type=submit]");
@@ -105,30 +105,30 @@ const cardText = (p) => p.evaluate(() => { const c = document.querySelector(".bm
   const BASE = process.env.BASE || "http://localhost:8765";
 
   // ---------- 1. desktop Chrome: the menu, Escape, hit boxes ----------
-  console.log("Account menu (desktop Chrome UA)");
+  console.log("The sign-in sheet (desktop Chrome UA)");
   for (const width of [390, 360, 1280]) {
     const m = await visit(b, { width, height: width > 500 ? 900 : 844 }); const p = m.page;
     await settle(p, BASE + CALC);
     await openMenu(p);
-    ok(await googleShown(p, ".bm-acct-menu") && /Continue with email/i.test(await p.textContent(".bm-acct-menu")), `${width}: the menu shows Google and 'Continue with email'`);
-    await p.click('.bm-acct-menu [data-si="open"]');
-    await p.waitForSelector(".bm-acct-menu input[type=email]");
-    const t = PT.note(await targets48(p, ".bm-acct", { pending: PT.list }));
-    ok(t.boxes.length >= 6 && !t.small.length, `${width}: every control in the menu (${t.boxes.length}, the legal links too) has a 48x48 hit box` + (t.pendingSmall.length ? " (pending: " + t.pendingSmall.join("; ") + ")" : "") + (t.small.length ? " (small: " + t.small.join("; ") + ")" : ""));
-    ok(!t.overlaps.length, `${width}: no two hit boxes in the menu overlap` + (t.overlaps.length ? " (" + t.overlaps.map((x) => x.join(" / ")).join("; ") + ")" : ""));
+    ok(await googleShown(p, "dialog.bm-signsheet[open]") && /Continue with email/i.test(await p.textContent("dialog.bm-signsheet[open]")), `${width}: the sheet shows Google and 'Continue with email'`);
+    await p.click('dialog.bm-signsheet[open] [data-si="open"]');
+    await p.waitForSelector("dialog.bm-signsheet[open] input[type=email]"); await sleep(450);   // the sheet grows to its new height
+    const t = PT.note(await targets48(p, "dialog.bm-signsheet", { pending: PT.list }));
+    ok(t.boxes.length >= 6 && !t.small.length, `${width}: every control in the sheet (${t.boxes.length}, the legal links too) has a 48x48 hit box` + (t.pendingSmall.length ? " (pending: " + t.pendingSmall.join("; ") + ")" : "") + (t.small.length ? " (small: " + t.small.join("; ") + ")" : ""));
+    ok(!t.overlaps.length, `${width}: no two hit boxes in the sheet overlap` + (t.overlaps.length ? " (" + t.overlaps.map((x) => x.join(" / ")).join("; ") + ")" : ""));
     ok((await p.evaluate(() => document.documentElement.scrollWidth)) <= width, `${width}: no hit area widens the page`);
     if (width === 390) {
-      const ar = await p.evaluate(() => { const b = document.querySelector(".bm-acct-btn"); return { hp: b.getAttribute("aria-haspopup"), ctl: b.getAttribute("aria-controls"), menu: !!document.getElementById(b.getAttribute("aria-controls")), exp: b.getAttribute("aria-expanded") }; });
-      ok(!ar.hp && ar.menu && ar.exp === "true", "the sign-in tab uses aria-controls + aria-expanded, no aria-haspopup");
-      const v = await axe(p, [".bm-acct"]);
-      ok(!v.length, "axe (WCAG 2.2 AA) inside .bm-acct with the menu open: 0 violations " + JSON.stringify(v));
-      await p.focus(".bm-acct-menu input[type=email]");
-      await p.keyboard.press("Escape");
-      ok(await p.evaluate(() => document.activeElement && document.activeElement.classList.contains("bm-acct-btn") && document.querySelector(".bm-acct-menu").hidden), "Escape closes the menu and returns focus to the sign-in tab");
+      const ar = await p.evaluate(() => { const b = document.querySelector(".bm-acct-btn"), d = document.querySelector("dialog.bm-signsheet"), h = document.getElementById(d.getAttribute("aria-labelledby")); return { hp: b.getAttribute("aria-haspopup"), exp: b.getAttribute("aria-expanded"), name: (h ? h.textContent : d.getAttribute("aria-label") || "").trim(), modal: d.matches(":modal") }; });
+      ok(ar.hp === "dialog" && ar.exp === null && ar.modal && ar.name === "Sign in", "the sign-in button says it opens a dialog, and the sheet is a modal named 'Sign in' " + JSON.stringify(ar));
+      const v = await axe(p, ["dialog.bm-signsheet"]);
+      ok(!v.length, "axe (WCAG 2.2 AA) inside the sign-in sheet: 0 violations " + JSON.stringify(v));
+      await p.focus("dialog.bm-signsheet[open] input[type=email]");
+      await p.keyboard.press("Escape"); await sleep(900);
+      ok(await p.evaluate(() => document.activeElement && document.activeElement.classList.contains("bm-acct-btn") && !document.querySelector("dialog.bm-signsheet")), "Escape closes the sheet and returns focus to the sign-in button");
       await p.keyboard.press("Escape");
       ok(await p.evaluate(() => document.activeElement && document.activeElement.classList.contains("bm-acct-btn")), "Escape with everything closed leaves focus where it is (never .nav-toggle)");
     }
-    if (width === 1280) { const v = await axe(p, [".bm-acct"]); ok(!v.length, "1280: axe inside .bm-acct: 0 violations " + JSON.stringify(v)); }
+    if (width === 1280) { const v = await axe(p, ["dialog.bm-signsheet"]); ok(!v.length, "1280: axe inside the sign-in sheet: 0 violations " + JSON.stringify(v)); }
     ok(!m.errors.length, `${width}: no page errors ` + m.errors.join("; "));
     await m.ctx.close();
   }
@@ -184,7 +184,7 @@ const cardText = (p) => p.evaluate(() => { const c = document.querySelector(".bm
     if (who === "chrome") continue;
     const m = await visit(b, { ua }); const p = m.page; const seen = [];
     await settle(p, BASE + CALC); await openMenu(p);
-    seen.push(["menu", !(await googleShown(p, ".bm-acct-menu")), await sendCode(p, ".bm-acct-menu", who + "-menu@example.com")]);
+    seen.push(["menu", !(await googleShown(p, "dialog.bm-signsheet[open]")), await sendCode(p, "dialog.bm-signsheet[open]", who + "-menu@example.com")]);
     await settle(p, BASE + CALC); await calcAndSave(p);
     seen.push(["save sheet", !(await googleShown(p, "dialog.mb-sheet[open]")), await sendCode(p, "dialog.mb-sheet[open]", who + "-save@example.com")]);
     await settle(p, BASE + "/profile/", ".pf-signin .bm-signin");
@@ -300,7 +300,7 @@ const cardText = (p) => p.evaluate(() => { const c = document.querySelector(".bm
     let release; const gate = new Promise((r) => { release = r; });
     await p.route(LIB, async (r) => { await gate; await r.continue(); });
     if (where === "menu") { await settle(p, BASE + CALC); await openMenu(p); } else await settle(p, BASE + "/profile/", ".pf-signin .bm-signin");
-    const scope = where === "menu" ? ".bm-acct-menu" : ".pf-signin";
+    const scope = where === "menu" ? "dialog.bm-signsheet[open]" : ".pf-signin";
     await (await emailField(p, scope)).fill("cold@example.com");
     await p.click(scope + ' [data-si="send"]');
     await sleep(300); release();
@@ -314,8 +314,8 @@ const cardText = (p) => p.evaluate(() => { const c = document.querySelector(".bm
   {
     const m = await visit(b, { ua: UA.chrome }); const p = m.page;
     await settle(p, BASE + CALC); await openMenu(p);
-    await p.click('.bm-acct-menu [data-si="open"]');
-    await sendCode(p, ".bm-acct-menu", "mail@example.com");
+    await p.click('dialog.bm-signsheet[open] [data-si="open"]');
+    await sendCode(p, "dialog.bm-signsheet[open]", "mail@example.com");
     await p.evaluate(() => {
       window.dispatchEvent(new Event("blur"));
       Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "hidden" }); document.dispatchEvent(new Event("visibilitychange"));
@@ -323,8 +323,30 @@ const cardText = (p) => p.evaluate(() => { const c = document.querySelector(".bm
       window.dispatchEvent(new Event("focus"));
     });
     await sleep(400);
-    ok(await p.evaluate(() => !document.querySelector(".bm-acct-menu").hidden && !!document.querySelector(".bm-acct-menu input[autocomplete=one-time-code]") && /mail@example\.com/.test(document.querySelector(".bm-acct-menu").textContent)), "window blur and a hidden tab: the menu stays open with the code field and the typed email");
+    ok(await p.evaluate(() => !!document.querySelector("dialog.bm-signsheet[open] input[autocomplete=one-time-code]") && /mail@example\.com/.test(document.querySelector("dialog.bm-signsheet[open]").textContent)), "window blur and a hidden tab: the sheet stays open with the code field and the typed email");
     await m.ctx.close();
+  }
+
+  // ---------- 6b. a phone's keyboard: the sheet stands on top of it, with the field and its button in view ----------
+  console.log("The keyboard and the sign-in sheet");
+  for (const height of [844, 640]) {
+    const m = await visit(b, { ua: UA.chrome, height }); const p = m.page;
+    await p.addInitScript(() => {   // no real keyboard here: the browser's report of one (visualViewport) is acted out
+      const v = new EventTarget(); let up = 0; window.__keys = (h) => { up = h; v.dispatchEvent(new Event("resize")); };
+      Object.defineProperties(v, { height: { get: () => innerHeight - up }, width: { get: () => innerWidth }, offsetTop: { get: () => 0 }, offsetLeft: { get: () => 0 }, pageTop: { get: () => scrollY }, scale: { get: () => 1 } });
+      Object.defineProperty(window, "visualViewport", { configurable: true, get: () => v });
+    });
+    await settle(p, BASE + CALC); await openMenu(p);
+    const D = "dialog.bm-signsheet[open]", box = (s) => p.evaluate((x) => { const r = document.querySelector(x).getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom) }; }, s);
+    await p.click(D + ' [data-si="open"]'); await p.evaluate(() => window.__keys(336)); await sleep(700);
+    const free = height - 336; let d = await box(D), f = await box(D + " input[type=email]"), k = await box(D + ' [data-si="send"]');
+    ok(d.bottom === free && d.top >= 0 && f.top >= d.top && k.bottom <= free, `${height} tall, keyboard up: the sheet ends where the keyboard starts, the email field and Send code are in view ` + JSON.stringify({ free, d, f, k }));
+    await sendCode(p, D, "keys@example.com"); await sleep(700);
+    d = await box(D); f = await box(D + " input[autocomplete=one-time-code]"); k = await box(D + ' [data-si="verify"]');
+    ok(d.bottom === free && d.top >= 0 && f.top >= d.top && k.bottom <= free, `${height} tall, keyboard up: and so are the code field and Verify ` + JSON.stringify({ free, d, f, k }));
+    await p.evaluate(() => window.__keys(0)); await sleep(500); d = await box(D);
+    ok(d.bottom === height, `${height} tall: with the keyboard gone the sheet is back on the bottom edge (${d.bottom})`);
+    ok(!m.errors.length, "no page errors " + m.errors.join("; ")); await m.ctx.close();
   }
 
   // ---------- 7. error copy and the 60 s wait ----------
@@ -429,14 +451,14 @@ const cardText = (p) => p.evaluate(() => { const c = document.querySelector(".bm
     const before = await p.evaluate(() => window.__auto.length);
     ok(before > 0, "the autocapture recorder records an ordinary click on the page (" + before + ")");
     await openMenu(p);
-    await p.click('.bm-acct-menu [data-si="open"]');
-    await sendCode(p, ".bm-acct-menu", "private.person@example.com");
-    await p.click(".bm-acct-menu .bm-si-sent b").catch(() => {});
-    await p.click(".bm-acct-menu input[autocomplete=one-time-code]");
+    await p.click('dialog.bm-signsheet[open] [data-si="open"]');
+    await sendCode(p, "dialog.bm-signsheet[open]", "private.person@example.com");
+    await p.click("dialog.bm-signsheet[open] .bm-si-sent b").catch(() => {});
+    await p.click("dialog.bm-signsheet[open] input[autocomplete=one-time-code]");
     m.verifyReply = [err(403, { code: 403, error_code: "otp_expired", msg: "Token has expired or is invalid" }), err(403, { code: 403, error_code: "otp_expired", msg: "Token has expired or is invalid" })];
-    await p.fill(".bm-acct-menu input[autocomplete=one-time-code]", "987654");   // verifies by itself (fails: otp_expired), then Verify is clicked too
-    await p.waitForFunction(() => { const e = document.querySelector(".bm-acct-menu .bm-si-err"); return e && e.textContent.trim(); }, null, { timeout: 8000 }).catch(() => {});
-    await p.click('.bm-acct-menu [data-si="verify"]');
+    await p.fill("dialog.bm-signsheet[open] input[autocomplete=one-time-code]", "987654");   // verifies by itself (fails: otp_expired), then Verify is clicked too
+    await p.waitForFunction(() => { const e = document.querySelector("dialog.bm-signsheet[open] .bm-si-err"); return e && e.textContent.trim(); }, null, { timeout: 8000 }).catch(() => {});
+    await p.click('dialog.bm-signsheet[open] [data-si="verify"]');
     await sleep(800);
     const auto = await p.evaluate(() => JSON.stringify(window.__auto));
     ok(!/private\.person|987654/.test(auto), "autocapture-style clicks on Send code, the 'sent to' line, the code field and Verify record neither the email nor the code (" + auto.length + " bytes)");
@@ -449,7 +471,7 @@ const cardText = (p) => p.evaluate(() => { const c = document.querySelector(".bm
   // ---------- 11. step 2 everywhere: field boundaries over page rules (body.clean, .tracker), 48px boxes ----------
   console.log("Step 2 on every surface");
   const SURF = [
-    ["calculator menu", CALC, ".bm-acct-menu", ".bm-acct-menu .bm-signin", openMenu],
+    ["footer sign-in sheet", CALC, "dialog.bm-signsheet[open]", "dialog.bm-signsheet[open] .bm-signin", openMenu],
     ["calculator save sheet", CALC, "dialog.mb-sheet[open]", "dialog.mb-sheet[open] .bm-signin", calcAndSave],
     ["/profile/ panel", "/profile/", ".pf-signin", ".pf-signin .bm-signin", (p) => p.waitForSelector(".pf-signin .bm-signin input[type=email]", { timeout: 15000 })],
     ["tracker box", "/trending-weight-tracker/", ".wt-inapp", ".wt-inapp .bm-signin", (p) => p.waitForSelector(".wt-inapp .bm-signin input[type=email]", { timeout: 15000 })],
@@ -470,7 +492,7 @@ const cardText = (p) => p.evaluate(() => { const c = document.querySelector(".bm
       const c = await fieldEdge(p, tscope + " input[name=code]");
       ok(c && c.ratio >= 3 && c.w >= 1, `${width} ${name}: the code field's boundary is at least 3:1 and 1px (${edge(c)})`);
     }
-    if (name !== "calculator menu") {
+    {
       const t = await targets48(p, tscope);
       ok(t.boxes.length >= 4 && !t.small.length, `${width} ${name}: every control at step 2 (${t.boxes.length}) has a 48x48 hit box` + (t.small.length ? " (small: " + t.small.join("; ") + ")" : ""));
       ok(!t.overlaps.length, `${width} ${name}: no two hit boxes at step 2 overlap` + (t.overlaps.length ? " (" + t.overlaps.map((x) => x.join(" / ")).join("; ") + ")" : ""));
@@ -484,8 +506,8 @@ const cardText = (p) => p.evaluate(() => { const c = document.querySelector(".bm
   {
     const m = await visit(b, { ua: UA.instagram }); const p = m.page;
     await settle(p, BASE + CALC); await openMenu(p);
-    ok(await sendCode(p, ".bm-acct-menu", "menu-first@example.com"), "a code sent from the account menu (step 2)");
-    await p.keyboard.press("Escape"); await sleep(300);
+    ok(await sendCode(p, "dialog.bm-signsheet[open]", "menu-first@example.com"), "a code sent from the footer's sign-in sheet (step 2)");
+    await p.keyboard.press("Escape"); await sleep(900);
     await calcAndSave(p);
     ok(!!(await p.$("dialog.mb-sheet[open] input[autocomplete=one-time-code]")), "the save sheet opens at step 2");
     await p.keyboard.press("Escape");
@@ -566,7 +588,7 @@ const cardText = (p) => p.evaluate(() => { const c = document.querySelector(".bm
     const m = await visit(b, { ua: UA.chrome }); const p = m.page;
     const got = []; p.on("request", (r) => { if (/\/assets\/js\/signin\.js/.test(r.url())) got.push(r.url()); });
     await settle(p, BASE + "/profile/", ".pf-signin .bm-signin"); await sleep(600);
-    ok(got.length === 1 && await p.evaluate(() => document.querySelectorAll(".bm-signin").length >= 2 && !document.querySelector(".bm-si-input")), "signed out: the menu and the /profile/ panel (form closed) fetch signin.js once between them (" + got.length + ")");
+    ok(got.length === 1 && await p.evaluate(() => document.querySelectorAll(".bm-signin").length === 1 && !!document.querySelector(".bm-acct-foot .bm-acct-btn") && !document.querySelector(".bm-si-input")), "signed out: the footer's button and the /profile/ panel (form closed) fetch signin.js once between them (" + got.length + ")");
     await p.click('.pf-signin [data-si="open"]');
     ok(!!(await p.$(".pf-signin input[type=email]")) && await p.evaluate(() => document.activeElement && document.activeElement.matches(".pf-signin input[type=email]")) && got.length === 1, "'Continue with email' then shows the email field at once, focused, with no second request (" + got.length + ")");
     ok(!m.errors.length, "no page errors " + m.errors.join("; "));

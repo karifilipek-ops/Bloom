@@ -304,19 +304,41 @@ const dbRules = { weight_log: (row, op) => {
     s.habit_revisions.push({ habit_id: "h5", user_id: "U", effective_from: day(3), target: 1, days: 127 });
     s.habit_week_pauses = []; return s; };
   {
-    // a) from the first frame of every member screen: the tab bar, no public menu or footer, no Habits app header;
+    // the site's footer ends every member screen (it used to go when someone signed in), clear of the tab bar; and the
+    // wordmark's pixel shadow is home's, in proportion to its size
+    for (const o of [{}, { live: true }, { width: 360 }, { phone: false, width: 1280, height: 900 }]) {
+      const m = await member(b, { seed: "established", reduced: true, ...o }); const p = m.page, bad = [], tag = JSON.stringify(o); let home = null;
+      for (const u of ["/", "/profile/", "/trending-weight-tracker/", "/trending-weight-tracker/?view=logbook", "/profile/?view=settings", "/profile/?view=privacy", "/profile/character/"].concat(o.live ? [] : ["/progress-photos/"])) {   // photos: the test site only
+        await p.goto(m.BASE + u); await p.waitForSelector(".mb-tabs"); await sleep(1300); await p.evaluate(() => scrollTo(0, 1e6)); await sleep(500);
+        const s = await p.evaluate(() => { const q = (e) => (e && e.getClientRects().length ? e.getBoundingClientRect() : null), f = document.querySelector(".site-footer"), w = q(f.querySelector(".by-wrap")), l = q(f.querySelector(".bm-legal")), g = q(f.querySelector(".peek-guy")), t = q(document.querySelector(".mb-tabs"));
+          const own = document.querySelectorAll("main a[data-legal]").length, mark = document.querySelector(".site-header .brand-mark, main.home .brand h1"), c = getComputedStyle(mark), px = parseFloat(c.fontSize);
+          const hit = [...f.querySelectorAll("a[href]")].filter((a) => a.getClientRects().length).every((a) => { const r = a.getBoundingClientRect(), e = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return e === a || a.contains(e); });
+          return { tiny: !!g && !!w, last: l ? l.bottom : w ? w.bottom : 0, tabs: t.top, dup: own > 0 && !!l, none: !own && !l, hit, shadow: c.textShadow.replace(/-?[\d.]+px/g, (n) => (parseFloat(n) / px).toFixed(2)), icon: mark.querySelector("svg").innerHTML }; });
+        const gap = Math.round(s.tabs - s.last); if (!home) home = s;
+        if (!s.tiny || !s.hit || s.dup || s.none || gap < 20 || gap > 40) bad.push(u + " " + JSON.stringify({ ...s, icon: undefined, gap }));
+        if (s.shadow === "none" || s.shadow !== home.shadow || s.icon !== home.icon) bad.push(u + ": wordmark " + s.shadow + " vs home " + home.shadow);
+      }
+      ok(!bad.length, tag + ": every member screen ends with the footer, its links tappable above the tab bar and never listed twice, and has home's wordmark shadow" + (bad.length ? ": " + bad.join(" | ") : ""));
+      const errs = m.errors.filter((e) => !/unknown RPC photo_usage/.test(e));   // Settings asks for it; this stand-in has no photos
+      ok(!errs.length, tag + ": no page errors " + errs.join("; ")); await m.ctx.close();
+    }
+  }
+  {
+    // a) from the first frame of every member screen: the tab bar, no public menu, no Habits app header, and the footer never in the first view
+    //    (it waits below the screen: it must not ride up while a screen is still loading);
     //    a screen seen before in this tab shows its last view at once (no empty frame)
     const m = await member(b, { seed: "established", tester: true }); const p = m.page;
     await m.ctx.addInitScript(() => {
       const log = []; let n = 0; const vis = (s) => { const e = document.querySelector(s); return !!e && getComputedStyle(e).display !== "none" && e.getBoundingClientRect().height > 0; };
-      const st = () => { const r = document.querySelector("#profile, #tracker, #habits, main.home"); log.push({ tabs: document.querySelectorAll(".mb-tab").length, pub: vis(".site-header .nav") || vis(".site-footer") || vis(".hb-top"), h: r ? r.getBoundingClientRect().height : 0, held: !!document.querySelector(".mb-held") }); if (++n < 40) requestAnimationFrame(st); else sessionStorage.setItem("__fl" + location.pathname, JSON.stringify(log)); };
+      const st = () => { const r = document.querySelector("#profile, #tracker, #habits, main.home"); log.push({ tabs: document.querySelectorAll(".mb-tab").length, pub: vis(".site-header .nav") || vis(".hb-top"), foot: vis(".site-footer") && document.querySelector(".site-footer").getBoundingClientRect().top < innerHeight - 90 && scrollY < 2, h: r ? r.getBoundingClientRect().height : 0, held: !!document.querySelector(".mb-held") }); if (++n < 40) requestAnimationFrame(st); else sessionStorage.setItem("__fl" + location.pathname, JSON.stringify(log)); };
       requestAnimationFrame(st);
     });
     await p.goto(m.BASE + "/profile/"); await sleep(2400);
     for (const s of ["/trending-weight-tracker/", "/habits/", "/", "/profile/", "/trending-weight-tracker/"]) { await p.click(`.mb-tab[href='${s}']`); await sleep(1700); }
     const logs = await p.evaluate(() => ["/trending-weight-tracker/", "/habits/", "/", "/profile/"].map((u) => JSON.parse(sessionStorage.getItem("__fl" + u) || "[]")));
     ok(logs.every((l) => l.length && l.every((x) => x.tabs >= 3)), "every frame of every member screen has the tab bar");
-    ok(logs.every((l) => l.every((x) => !x.pub)), "no frame shows the public Calculators menu, the footer or the Habits app header");
+    ok(logs.every((l) => l.every((x) => !x.pub)), "no frame shows the public Calculators menu or the Habits app header");
+    ok(logs.every((l) => l.every((x) => !x.foot)), "no frame has the footer in the first view: it stays below the screen while one loads");
     ok(logs[3][0] && logs[3][0].held && logs[3][0].h > 300, "coming back to Profile: its last view is there in the first frame (" + Math.round(logs[3][0].h) + " px)");
     ok(!m.errors.length, "no page errors " + m.errors.join("; "));
     await m.ctx.close();
@@ -367,8 +389,10 @@ const dbRules = { weight_log: (row, op) => {
     ok(rm === 358, "Profile: the room is at its original size on a 390 px phone (" + rm + " px box)");
     await p.evaluate(() => scrollTo(0, 1e6)); await sleep(300);
     ok(pf.rows === 5 && pf.wcard <= pf.tabs, "Profile: on arrival the chart and Log today's weight end above the tabs (" + Math.round(pf.wcard) + " ≤ " + Math.round(pf.tabs) + "); five stat rows");
-    const sc = await p.evaluate(() => ({ end: document.querySelector("#profile .mb-page > :last-child").getBoundingClientRect().bottom + 4, tabs: document.querySelector(".mb-tabs").getBoundingClientRect().top }));
-    ok(sc.tabs - sc.end >= 24 && sc.tabs - sc.end <= 32, "Profile: scrolled to the end, the last section ends " + Math.round(sc.tabs - sc.end) + " px above the tabs (24-32)");
+    const sc = await p.evaluate(() => ({ end: document.querySelector("#profile .mb-page > :last-child").getBoundingClientRect().bottom + 4, tabs: document.querySelector(".mb-tabs").getBoundingClientRect().top,
+      tiny: document.querySelector(".site-footer .peek-guy").getBoundingClientRect().top, links: document.querySelector(".site-footer .bm-legal").getBoundingClientRect().bottom, figures: document.querySelectorAll(".site-footer .peek-guy").length, navs: document.querySelectorAll(".bm-legal").length }));
+    ok(sc.figures === 1 && sc.navs === 1 && sc.tiny - sc.end >= 24 && sc.tiny - sc.end <= 70, "Profile: scrolled to the end, the site's footer (one Tiny, one set of legal links) starts " + Math.round(sc.tiny - sc.end) + " px under the last section (24-70)");
+    ok(sc.tabs - sc.links >= 20 && sc.tabs - sc.links <= 32, "Profile: and its links end " + Math.round(sc.tabs - sc.links) + " px above the tabs (20-32)");
     await p.evaluate(() => scrollTo(0, 0)); await sleep(200);
     ok(pf.card <= 222, "Profile: the weight card is " + Math.round(pf.card) + " px (was 234)");
     ok(pf.bg === "rgb(255, 255, 255)", "the tab bar is opaque");

@@ -95,7 +95,7 @@ function firstFrame() {
     const shown = Array.from(document.querySelectorAll("main > *")).filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.top < innerHeight && getComputedStyle(el).visibility !== "hidden"; })
       .map((el) => ({ el: (typeof el.className === "string" && el.className.split(" ")[0]) || el.tagName.toLowerCase(), o: seen(el) }));
     window.__firstFrame = { t: performance.now(), css: !!(css && css.sheet), html: document.documentElement.className,
-      tabs: !!tabs && getComputedStyle(tabs).position === "fixed", footer: foot ? getComputedStyle(foot).display : null, shown,
+      tabs: !!tabs && getComputedStyle(tabs).position === "fixed", footer: foot ? getComputedStyle(foot).display : null, footTop: foot ? Math.round(foot.getBoundingClientRect().top) : null, vh: innerHeight, shown,
       nav: (performance.getEntriesByType("navigation")[0] || {}).type };
   });
   document.addEventListener("bloom:shown", () => { window.__reveal = Array.from(document.querySelectorAll("main > *")).filter((el) => el.getAnimations().length > 0).length; }, { once: true });
@@ -153,7 +153,7 @@ async function frameAndSheet(page) {
       await m.page.goto(BASE + "/", { waitUntil: "load" });
       let s = await frameAndSheet(m.page);
       ok(s.ff.css && s.cssEnd !== null && s.ff.t >= s.cssEnd, `member, home: the first frame comes after members.css arrived and has it (frame ${Math.round(s.ff.t)} ms, sheet ${Math.round(s.cssEnd)} ms)`);
-      ok(/\bmb-on\b/.test(s.ff.html) && s.ff.tabs && s.ff.footer === "none", `member, home: the first frame already shows the member chrome (mb-on, the tab bar, no public footer: ${s.ff.html}, footer ${s.ff.footer})`);
+      ok(/\bmb-on\b/.test(s.ff.html) && s.ff.tabs && s.ff.footer !== "none" && s.ff.footTop >= s.ff.vh - 90, `member, home: the first frame already shows the member chrome (mb-on, the tab bar, the footer below the first view: ${s.ff.html}, footer at ${s.ff.footTop} of ${s.ff.vh})`);
       // A returning member (this tab's member shell: mb-pre) gets no public fade-in: the brand, the hero and the tools are
       // all there in the first frame, as when the page linked members.js ahead of layout.js (members.js's early() shows
       // the page at once, and since layout.js loads it that call reaches layout.js's own bloomShow). Arriving from Profile

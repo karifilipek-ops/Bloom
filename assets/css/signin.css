@@ -56,8 +56,19 @@ html body .bm-signin input.bm-si-code { font-size: 28px; letter-spacing: .4em; t
 .bm-signin :is(.bm-si-alt, .bm-si-go, .bm-si-input, .bm-si-link, .bm-legal a):focus-visible { outline: 3px solid #1d1b2e; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .bm-si-alt, .bm-si-go { transition: none; } }
 /* where it sits */
-.bm-acct-menu .bm-signin { width: 288px; max-width: 100%; }
-.bm-acct-menu:has(.bm-signin) { padding: 14px 14px 10px; }
 dialog.mb-sheet .bm-signin { margin-top: 18px; }
 .pf-signin .bm-signin { max-width: 380px; margin: 0 auto; }
 .wt-where .bm-signin { flex: 1 1 100%; max-width: 420px; }
+/* The sheet the "sign in" button opens (auth.js openSignIn): the members' bottom sheet (members.css). A wide screen has no
+   bottom edge to stand on, so there it comes up to the middle. */
+dialog.bm-signsheet p.mb-body { text-wrap: balance; }
+dialog.mb-sheet:has(.bm-signin) { transition: bottom .24s cubic-bezier(.22, 1, .36, 1); }   /* onto the keyboard and back */
+@media (min-width: 720px) and (min-height: 600px) {
+  dialog.mb-sheet.bm-signsheet { inset: 0; margin: auto; height: fit-content; max-width: 460px; border-radius: 24px; padding-bottom: 22px; box-shadow: 0 0 0 1px #1d1b2e, 0 6px 0 1px var(--mb-lip); }
+  dialog.mb-sheet.bm-signsheet .mb-grab { visibility: hidden; }
+  dialog.mb-sheet.bm-signsheet.mb-in { animation-name: bm-signsheet-in; }
+  dialog.mb-sheet.bm-signsheet.mb-out { animation-name: bm-signsheet-out; }
+}
+@keyframes bm-signsheet-in { from { transform: translateY(calc(50vh + 50%)); } }
+@keyframes bm-signsheet-out { to { transform: translateY(calc(50vh + 50%)); } }
+@media (prefers-reduced-motion: reduce) { dialog.mb-sheet:has(.bm-signin) { transition: none; } }

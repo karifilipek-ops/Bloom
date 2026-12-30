@@ -694,6 +694,18 @@ hr.rule { border: 0; border-top: 1px solid var(--line); margin: 40px auto; max-w
 .site-footer .bm-legal{margin:4px 0 0;display:flex;justify-content:center;align-items:center;flex-wrap:wrap}
 .site-footer .bm-legal a{display:inline-block;min-width:48px;padding:12px 8px;line-height:24px;font-family:var(--pixel);font-size:19px;letter-spacing:.02em;color:#1d1b2e;text-decoration:underline;text-underline-offset:3px}
 .site-footer .bm-legal span{color:#4d5170;font-family:var(--pixel);font-size:19px}
+/* The "sign in" button (layout.js draws it, auth.js runs it): the site's small white key, centred under Tiny's lockup and
+   above the legal links. The html prefix keeps it ahead of auth.css's rules for the same button in Habits' corner. */
+.bm-acct-foot { position: relative; margin: 22px 0 12px; text-align: center; }
+html .bm-acct.bm-acct-foot { position: relative; top: auto; right: auto; z-index: auto; }
+html .bm-acct.bm-acct-foot .bm-acct-btn {
+  position: relative; cursor: pointer; width: auto; height: auto; border-radius: 10px; padding: 7px 14px 6px;
+  font-family: "VT323", "Courier New", monospace; font-size: 20px; line-height: 1; letter-spacing: .14em; text-transform: uppercase;
+  color: #1d1b2e; background: var(--tab, #fff); border: 1px solid var(--tile-edge, #d5d8ee); box-shadow: 0 3px 0 var(--tab-lip, #c6cae6);
+  -webkit-tap-highlight-color: transparent;
+}
+html .bm-acct.bm-acct-foot .bm-acct-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--tab-lip, #c6cae6); }
+html .bm-acct.bm-acct-foot .bm-acct-btn::before { content: ""; position: absolute; left: 50%; right: auto; top: 50%; width: calc(100% + 2px); height: 48px; transform: translate(-50%, -50%); }   /* a 48px tap area, same look */
 .site-footer .bm-legal.bm-legal-b{margin:22px auto 0;max-width:560px;border-top:1px solid rgba(77,81,112,.25);padding-top:4px}
 .site-footer .bm-legal.bm-legal-b a{font-size:14px;color:#4d5170}
 .site-footer .bm-legal.bm-legal-b span{color:#6c7090;font-size:14px}

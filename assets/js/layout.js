@@ -36,9 +36,8 @@
   window.BM_LEARN_ON = LEARN_LIVE || !window.BM_PUBLIC_HOST;
   // ==============================================================================================================
 
-  // Members beta: a member who was just on a member screen in this tab gets the member chrome (no Calculators menu,
-  // no footer) from the first frame, so moving between Profile, Weight, Habits and Calculators never shows the public
-  // header or footer in between. members.js draws the tab bar at once and confirms (or undoes) this when sign-in is known.
+  // Members beta: a member who was just on a member screen in this tab gets the member chrome (no Calculators menu)
+  // from the first frame, so moving between Profile, Weight, Habits and Calculators never shows the public header in between. members.js draws the tab bar at once and confirms (or undoes) this when sign-in is known.
   (function () {
     if (!window.BM_ACCOUNTS_ON) return;
     try {
@@ -196,25 +195,6 @@
   // Anything marked data-guests (a Coming soon teaser for a tool testers already have) is hidden while accounts are on,
   // so a tester sees one entry per tool. 
   if (window.BM_ACCOUNTS_ON) Array.prototype.forEach.call(document.querySelectorAll("[data-guests]"), function (el) { el.hidden = true; });
-
-  // The "sign in" button, top right, from the first frame. auth.js draws it, but auth.js arrives after the page has: the
-  // button used to vanish and pop back in on every page change. Drawn here only when it's certain (the live site, accounts
-  // on, nobody signed in on this browser); auth.js takes this same element over (renderAccount) and fills its menu, and
-  // opens it then if it was tapped first. Its look before auth.css is in day.css, so only pages with the sky.
-  if (window.BM_ACCOUNTS_ON && window.BM_PUBLIC_HOST && !HABITS_PAGE && !/^\/(lab|tools)\//.test(location.pathname) &&
-      document.body && document.getElementById("sky") && !sessionHint() && !document.querySelector(".bm-acct")) {
-    var pill = document.createElement("div");
-    pill.className = "bm-acct ph-no-capture"; pill.setAttribute("data-early", "");
-    var pTpl = document.createElement("template");           // a <template>, as for the header below
-    pTpl.innerHTML = '<button type="button" class="bm-acct-btn" aria-expanded="false" aria-controls="bm-acct-menu">sign in</button><div class="bm-acct-menu" id="bm-acct-menu" hidden></div>';
-    pill.appendChild(pTpl.content);
-    pill.firstChild.onclick = function () { pill.setAttribute("data-tapped", ""); };
-    document.body.appendChild(pill);
-    var dropPill = function () { if (pill.hasAttribute("data-early") && pill.parentNode) pill.parentNode.removeChild(pill); };
-    // no sign-in after all (accounts off, or auth.js didn't load): never a button that does nothing
-    document.addEventListener("bm:auth-ready", function () { if (!(window.BMAuth && window.BMAuth.enabled)) dropPill(); }, { once: true });
-    document.addEventListener("error", function (e) { if (e.target && e.target.tagName === "SCRIPT" && /\/auth\.js$/.test(e.target.src)) dropPill(); }, true);
-  }
 
   var here = location.pathname.replace(/index\.html$/, "");
   if (here.slice(-1) !== "/") here += "/";
@@ -1423,12 +1403,41 @@
       return n;
     };
     var legalFooter = document.querySelector("body > footer.site-footer");
+    if (legalFooter) legalFooter.style.setProperty("--foot", "foot-" + (location.pathname.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"));   // members.css: its own layer between member screens
     if (legalFooter && !legalFooter.querySelector(".bm-legal")) {
       Array.prototype.forEach.call(legalFooter.querySelectorAll(".by-legal"), function (el) { el.parentNode.removeChild(el); });
       legalFooter.appendChild(legalNav(FOOTER_LEGAL === "B" ? "bm-legal bm-legal-b" : "bm-legal"));
     }
     var liftTabs = document.querySelector("body.lift-page > nav.tabbar");
     if (liftTabs && !document.querySelector(".lift-legal")) liftTabs.parentNode.insertBefore(legalNav("bm-legal lift-legal"), liftTabs);
+  }
+
+  // The "sign in" button: centred under Tiny and his credit, above the legal links (the Workout tracker hides the shared
+  // footer, so there it sits above its own legal links). auth.js puts its button in the same place with this.
+  window.BMAcctPlace = function (el) {
+    var foot = document.querySelector("body > footer.site-footer"), legal = document.querySelector(".lift-legal") || (foot && foot.querySelector("nav.bm-legal"));
+    if (!legal && !foot) return false;
+    el.classList.add("bm-acct-foot");
+    if (legal) legal.parentNode.insertBefore(el, legal); else foot.appendChild(el);
+    return true;
+  };
+  // It is there from the first frame. auth.js draws it, but auth.js arrives after the page has, and the legal links would
+  // move down as it did. Drawn here only when it's certain (the live site, accounts on, nobody signed in on this
+  // browser); auth.js takes this same element over (renderAccount), and opens the sign-in sheet then if it was tapped
+  // first. Its look is in site.css, which every page has.
+  if (window.BM_ACCOUNTS_ON && window.BM_PUBLIC_HOST && !HABITS_PAGE && !/^\/(lab|tools)\//.test(location.pathname) &&
+      document.body && !sessionHint() && !document.querySelector(".bm-acct")) {
+    var pill = document.createElement("div");
+    pill.className = "bm-acct ph-no-capture"; pill.setAttribute("data-early", "");
+    var pTpl = document.createElement("template");           // a <template>, as for the header above
+    pTpl.innerHTML = '<button type="button" class="bm-acct-btn" aria-haspopup="dialog">sign in</button>';
+    pill.appendChild(pTpl.content);
+    pill.firstChild.onclick = function () { pill.setAttribute("data-tapped", ""); };
+    window.BMAcctPlace(pill);
+    var dropPill = function () { if (pill.hasAttribute("data-early") && pill.parentNode) pill.parentNode.removeChild(pill); };
+    // no sign-in after all (accounts off, or auth.js didn't load): never a button that does nothing
+    document.addEventListener("bm:auth-ready", function () { if (!(window.BMAuth && window.BMAuth.enabled)) dropPill(); }, { once: true });
+    document.addEventListener("error", function (e) { if (e.target && e.target.tagName === "SCRIPT" && /\/auth\.js$/.test(e.target.src)) dropPill(); }, true);
   }
 
   // Header banners (calculator pages and the home page): star dots that each drift on their own

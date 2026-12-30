@@ -111,7 +111,7 @@ select * from public.member_invites order by invited_at;
   built-in email only sends to members of your Supabase organization and only a few emails per hour, so in practice it
   works for your Supabase email only.
 - **Google (for accounts A and B)**: needs the one-time setup in "Real Google sign-in on the test project" below. Then
-  use **Continue with Google** in the sign-in sheet (the **sign in** button, top right of any page).
+  use **Continue with Google** in the sign-in sheet (the **sign in** button at the foot of any page, under Tiny).
 - If you'd rather not set up Google: send Claude a note and we'll pick another way. Don't invite anyone else to your
   Supabase organization for this.
 

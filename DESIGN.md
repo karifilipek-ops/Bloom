@@ -316,7 +316,7 @@ A cool, low-contrast daylight palette: periwinkle sky, near-white surfaces, one 
 - **Outline Ink** (#242424): [Default] pixel marks and the outlines on meters, bars and pins.
 - **Quiet Edge / Quiet Lip / Quiet Hover / Quiet Line / Field Edge / FAQ Divider**: [Calculator] the neutral greys of the calculator cleanup (`body.clean`).
 - **Coming Soon Ink** (#5f6384) and its grey marker (#cfd0e0 over #adb0c8): [Default] the home page's "Coming soon" list, which stays quieter than the tools that work.
-- **Island Edge / Island Lip / Tile Edge / Tile Lip / Tab Lip / Tile Hover**: [Legacy] lavender-tinted edges still used on the home page, the header, the nav menu and the sign-in tab. New informational surfaces use neutral edges.
+- **Island Edge / Island Lip / Tile Edge / Tile Lip / Tab Lip / Tile Hover**: [Legacy] lavender-tinted edges still used on the home page, the header, the nav menu and the sign-in key. New informational surfaces use neutral edges.
 
 ### Named Rules
 
@@ -371,7 +371,7 @@ The odd sizes in the scale (16.667px, 33.333px, 41.667px) are the project's own 
 - **[Calculator] The column:** `.wrap` is 820px max with 16px side padding. The home page column is 480px with a 34px gap. The header, icon and title are centred.
 - **[Calculator] Sections:** a vertical stack of separate sections ("Your body", "Your activity", "Your results"). Fields sit two-up on wide screens and one column on phones. About 10px from label to control, 24px between fields.
 - **[Calculator] Order:** inputs → results (answer first) → follow-up targets → "Next up" → learn section → FAQ → footer scene.
-- **[Default] The footer** reserves 96px of bottom padding for the sky's planet curve.
+- **[Default] The footer** reserves 96px of bottom padding for the sky's planet curve. On member screens it ends 24px above the tab bar instead, and always starts below the first view.
 
 ## Elevation & Depth
 
@@ -389,7 +389,7 @@ Depth comes from flat tonal layering (sky → island → paper) plus one kind of
 ### Shadow Vocabulary
 - **Button lip** (`0 4px 0 #8c80dc`; pressed `translateY(3px)` + `0 1px 0`): [Default] primary and small buttons.
 - **Tile lip** (`0 4px 0 #c8cce8`; `0 3px 0 #cfd0d8` on calculator picture tiles): [Default] home tiles, workout picture tiles.
-- **Tab lip** (`0 3px 0 #c6cae6`): [Default] the nav tab, the sign-in tab.
+- **Tab lip** (`0 3px 0 #c6cae6`): [Default] the nav tab, the sign-in key.
 - **Selected ring** (`0 0 0 3px #bcb2f6`): [Default] selection, which is a state, not elevation.
 - **Menu float** (`0 5px 0 #bfc4e4, 0 16px 32px rgba(40, 36, 90, .14)`): [Default] the open nav dropdown only.
 - **Island lip** (`0 5px 0 #bfc4e4`): [Legacy] the home panel still has one, even though it holds information. Don't copy it.
@@ -418,7 +418,7 @@ Depth comes from flat tonal layering (sky → island → paper) plus one kind of
   - Active: drops 3px onto a 1px lip.
   - [Calculator] The button that ends a calculator form (Calculate) or a step inside a result (See my level) is the finish line: centred, up to 440px wide, 62px tall, 30px type and a 6px lip (pressed: drops 5px onto a 1px lip). On phones it runs full width at 58px tall (24px type on small phones).
 - **Small (Next up, Learn):** [Default] the same key cap at 20px, padding 8px 18px 7px.
-- **Sign in:** [Default] a small white tab top-right with a tab lip. Signed in, it becomes a 38px lavender circle.
+- **Sign in:** [Default] a small white key with a tab lip, centred in the footer under Tiny's lockup and above the legal links. It opens the sign-in sheet (Google and email), which slides up from the bottom of the screen, or to the middle of a wide one. Signed in, it is a 38px lavender circle top-right.
 
 ### Choice toggles
 *Answers you pick, shown the same way everywhere.*
@@ -540,7 +540,7 @@ Method: axe-core 4 with WCAG 2.2 AA tags, at 390px, on home, TDEE (with results)
    - slider track: 1.17:1
 5. **Tap targets under the house 48px standard** (all meet WCAG's 24px minimum except where noted):
    - Save: 37px
-   - sign-in tab: 23px tall
+   - sign-in key: 35px tall (its tap area is 48px)
    - @trainbloom link: 22px
 
 **Not yet verified:** a real screen reader (VoiceOver or TalkBack), slider focus in Firefox and Safari, and 200% zoom / reflow.

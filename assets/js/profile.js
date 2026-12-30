@@ -647,7 +647,7 @@
     var el = root.querySelector(".mb-setav"); if (!el || !window.BMCharacters) return;
     try { window.BMCharacters.mount(el, window.BMCharacters.normalize(prof.character || {}), { height: 88, expression: "neutral" }); } catch (e) {}   // 88: Tiny's art height, so it is drawn at a whole-pixel scale on every screen (64 gave 88 px on 1x screens, 44 px on 2x)
   }
-  // The legal pages, from assets/js/legal.js (members don't see the site footer, so they are here). Under the
+  // The legal pages, from assets/js/legal.js (the footer leaves its own three out while these are on the screen: members.css). Under the
   // Download my data row; X6 adds the health-data consent row to the same list.
   var LEGAL_ROWS = [["PRIVACY_URL", "Privacy policy"], ["HEALTH_DATA_URL", "Health data policy"], ["TERMS_URL", "Terms"]];
   var LEGAL_DEFAULT = { PRIVACY_URL: "/privacy/", HEALTH_DATA_URL: "/consumer-health-data/", TERMS_URL: "/terms/" };   // if legal.js didn't load

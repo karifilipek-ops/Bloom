@@ -355,11 +355,11 @@ const PREFLIP_COPY = [
     ok(new URL(qp.url()).pathname === "/" && !(await token()) && !(await signedIn()) && toast1 === "Signed out on this device.", "sign out: on / with no token and '" + toast1 + "'");
     await look("/ signed out");
 
-    // 6. sign in again, with an email code, from the account menu on home
-    await qp.click(".bm-acct-btn"); await qp.waitForSelector(".bm-acct-menu:not([hidden]) .bm-signin", { timeout: 8000 });
-    await qp.click('.bm-acct-menu [data-si="open"]'); await qp.fill(".bm-acct-menu input[type=email]", "new-person@example.com");
-    await qp.click('.bm-acct-menu [data-si="send"]'); await qp.waitForSelector(".bm-acct-menu input[autocomplete=one-time-code]", { timeout: 8000 });
-    await qp.fill(".bm-acct-menu input[autocomplete=one-time-code]", "123456"); await sleep(2500);   // 6 digits verify by themselves
+    // 6. sign in again, with an email code, from the footer's sign-in sheet on home
+    await qp.click(".bm-acct-btn"); await qp.waitForSelector("dialog.bm-signsheet[open] .bm-signin", { timeout: 8000 });
+    await qp.click('dialog.bm-signsheet[open] [data-si="open"]'); await qp.fill("dialog.bm-signsheet[open] input[type=email]", "new-person@example.com");
+    await qp.click('dialog.bm-signsheet[open] [data-si="send"]'); await qp.waitForSelector("dialog.bm-signsheet[open] input[autocomplete=one-time-code]", { timeout: 8000 });
+    await qp.fill("dialog.bm-signsheet[open] input[autocomplete=one-time-code]", "123456"); await sleep(2500);   // 6 digits verify by themselves
     ok(await signedIn() && await token() && otp.length === 1 && /new-person@example\.com/.test(otp[0]) && verify.length === 1 && /"token":"123456"/.test(verify[0]), "email code: one code sent, one verify, signed in again (" + otp.length + "/" + verify.length + ")");
 
     // 7. delete the account from Settings: home with the message
@@ -452,7 +452,7 @@ const PREFLIP_COPY = [
         // today's sheet, exactly: Privacy only, no Terms link, no age line, no email code
         ok(sheet && JSON.stringify(sheet.links) === JSON.stringify(["/privacy/|Privacy"]) && !sheet.text.includes(min + " or older") && !sheet.email && !sheet.emailCode,
           "pre-P1 sign-in sheet as it is today: one link (Privacy), no Terms link, no age line, no email code (" + (sheet && sheet.links.join(", ")) + ")");
-        pend("P1-legal-line", "P1", "sign-in sheets (save sheet 'dialog.mb-sheet[open]', account menu '.bm-acct-menu', P.signInPanel) need the Terms link (a[href='/terms/']), the Privacy link and '" + AGE_LINE + "'; set P1_SIGNIN_SHIPPED = true when BMAuth.mountSignIn lands");
+        pend("P1-legal-line", "P1", "sign-in sheets (save sheet 'dialog.mb-sheet[open]', the footer's sign-in sheet 'dialog.bm-signsheet[open]', P.signInPanel) need the Terms link (a[href='/terms/']), the Privacy link and '" + AGE_LINE + "'; set P1_SIGNIN_SHIPPED = true when BMAuth.mountSignIn lands");
         pend("P1-email-code", "P1", "email-code sign-in (BMAuth.emailCode / verifyCode, POST /auth/v1/otp then /auth/v1/verify on " + PROD_REF + ") is not in assets/js/auth.js yet");
       }
 
