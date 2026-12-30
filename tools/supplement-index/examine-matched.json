@@ -48,5 +48,15 @@
  {"slug": "colostrum", "claim": "Gut Barrier", "id": "gut-barrier", "was": "C", "grade": "B", "effect": "small", "effect_seen": false},
  {"slug": "5-htp", "claim": "Depression Symptoms", "id": "depression", "was": "C", "grade": "B", "effect": "moderate", "effect_seen": true},
  {"slug": "l-tyrosine", "claim": "Cognition", "id": "cognition", "was": "C", "grade": "B", "effect": "small", "effect_seen": true},
- {"slug": "l-tyrosine", "claim": "Reaction Time", "id": "reaction-time", "was": "C", "grade": "D", "effect": "none", "effect_seen": true}
+ {"slug": "l-tyrosine", "claim": "Reaction Time", "id": "reaction-time", "was": "C", "grade": "D", "effect": "none", "effect_seen": true},
+ {"slug": "bcaas", "claim": "Muscle Damage", "id": "muscle-damage", "was": "C", "grade": "B", "effect": "moderate", "effect_seen": true},
+ {"slug": "creatine", "claim": "Blood Glucose", "id": "blood-glucose", "was": "D", "grade": "B", "effect": "small", "effect_seen": true},
+ {"slug": "fish-oil", "claim": "Depression Symptoms", "id": "depression", "was": "C", "grade": "B", "effect": "small", "effect_seen": false},
+ {"slug": "fish-oil", "claim": "ADHD Symptoms", "id": "adhd-symptoms", "was": "C", "grade": "B", "effect": "small", "effect_seen": true},
+ {"slug": "magnesium", "claim": "Sleep Quality", "id": "sleep-quality", "was": "C", "grade": "D", "effect": "none", "effect_seen": true},
+ {"slug": "magnesium", "claim": "Constipation", "id": "constipation", "was": "B", "grade": "A", "effect": "moderate", "effect_seen": false},
+ {"slug": "magnesium", "claim": "Depression Symptoms", "id": "depression", "was": "C", "grade": "B", "effect": "small", "effect_seen": false},
+ {"slug": "magnesium", "claim": "Blood Glucose", "id": "blood-glucose", "was": "C", "grade": "B", "effect": "small", "effect_seen": true},
+ {"slug": "vitamin-d", "claim": "Bone Density", "id": "bone-density", "was": "C", "grade": "B", "effect": "small", "effect_seen": true},
+ {"slug": "vitamin-d", "claim": "Blood Glucose", "id": "blood-glucose", "was": "C", "grade": "B", "effect": "small", "effect_seen": true}
 ]

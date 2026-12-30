@@ -23,7 +23,7 @@ const strength = (rows) => rows.filter((r) => r.direction !== "worsens" && !MARK
 const HIGH = 19.2, TOP = 18;      // the top of the graph, and the highest a dot is drawn, so its name stays inside. Only creatine reaches it.
 // The graph shows some well-known supplements, the weak ones too, not all 62 (Tony, 2026-12-29): the four with names, and these.
 // In order of preference: the first 14 that sit clear of the names and of each other are drawn, so a new grade can't push a dot under a name.
-const AROUND = ["fish-oil", "zinc", "probiotics", "multivitamin", "protein-powder", "iron", "vitamin-d", "glutamine", "apple-cider-vinegar", "collagen", "calcium", "l-theanine", "lions-mane", "turkesterone", "magnesium", "melatonin", "beta-alanine", "vitamin-c", "vitamin-b12", "curcumin", "berberine", "citrulline", "electrolytes", "coq10", "pre-workout", "greens-powder", "nac", "psyllium-husk", "beetroot", "taurine", "hmb", "tart-cherry", "rhodiola", "glucosamine"];
+const AROUND = ["fish-oil", "zinc", "probiotics", "multivitamin", "protein-powder", "iron", "vitamin-d", "glutamine", "apple-cider-vinegar", "collagen", "calcium", "l-theanine", "lions-mane", "turkesterone", "magnesium", "melatonin", "beta-alanine", "vitamin-c", "vitamin-b12", "curcumin", "berberine", "citrulline", "electrolytes", "coq10", "pre-workout", "greens-powder", "nac", "psyllium-husk", "beetroot", "taurine", "hmb", "tart-cherry", "rhodiola", "glucosamine", "maca", "tongkat-ali", "tribulus", "fenugreek", "elderberry", "cla", "biotin", "l-carnitine"];
 // One entry per paper: the research names a paper once for every number taken from it.
 const src = (list, not) => {
   const seen = {}, out = [];
