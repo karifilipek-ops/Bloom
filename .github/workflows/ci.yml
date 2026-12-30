@@ -30,4 +30,5 @@ jobs:
       - run: node tests/page-trips.browser.js
       - run: node tests/home-header.browser.js
       - run: node tests/steppers.browser.js
+      - run: node tests/dial.browser.js
       - run: node tests/answers.browser.js

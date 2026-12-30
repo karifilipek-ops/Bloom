@@ -119,33 +119,6 @@ html body.clean.rank main #rk-entry :is(.rk-row, .rk-row ~ .field) .seg button[a
 html body.clean.rank main #rk-entry :is(.rk-row, .rk-row ~ .field) .seg button[aria-pressed="true"]::before { border-color: #968ad9; background: #e1ddff; }
 @media (hover: hover) { html body.clean.rank main #rk-entry :is(.rk-row, .rk-row ~ .field) .seg button[aria-pressed="false"]:hover::before { background: #e2e2f0; } }
 html body.clean.rank main #rk-entry .field-invalid.rk-row .seg { box-shadow: 0 0 0 2px var(--err); background: #fff8f9; }
-/* a barbell set: the weight ruler and rep stepper (rank-lift.js draws them; 400 x 252, scaled to the form's width).
-   Tony's approved "01D, option C", laid out as he drew it on 29 Dec 2026. The things to press are clear zones over the drawing. */
-html body.clean.rank main .rk-lift {
-  position: relative; width: 100%; border-radius: 16px; background: #201f37; color: #fcfbff; box-shadow: 0 4px 0 #9286da; isolation: isolate;
-  font: 400 16px/1 var(--f-type); letter-spacing: normal; text-transform: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
-}
-html body.clean.rank main .field-invalid .rk-lift { box-shadow: 0 0 0 2px var(--err), 0 4px 0 2px #9286da; }
-body.rank .rk-lift > svg { display: block; width: 100%; height: auto; aspect-ratio: 400 / 252; pointer-events: none; }
-html body.clean.rank main .rk-lift .rk-zone {
-  -webkit-appearance: none; appearance: none; position: absolute; display: block; box-sizing: border-box; width: max(44px, 15%); height: max(44px, 25%); min-width: 0; min-height: 0; margin: 0; padding: 0; transform: translate(-50%, -50%);
-  border: 0; border-radius: 8px; background: transparent; box-shadow: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
-}
-html body.clean.rank main .rk-lift .rk-zone:focus-visible { outline: 2px solid #83e5f6; outline-offset: -2px; }
-html body.clean.rank main .rk-lift .rk-zone[aria-disabled="true"] { cursor: default; }
-html body.clean.rank main .rk-lift [data-part="w-"] { left: 12.25%; top: 19.05%; }
-html body.clean.rank main .rk-lift [data-part="w+"] { left: 87.75%; top: 19.05%; }
-html body.clean.rank main .rk-lift [data-part="r-"] { left: 12.25%; top: 82.94%; }
-html body.clean.rank main .rk-lift [data-part="r+"] { left: 87.75%; top: 82.94%; }
-html body.clean.rank main .rk-lift [data-part="number"] { left: 50%; top: 17%; width: 56%; height: 28%; cursor: text; }
-html body.clean.rank main .rk-lift [data-part="weight"], html body.clean.rank main .rk-lift .rk-feel { left: 0; top: max(calc(19.05% + 22px), 32%); bottom: 34.5%; width: 100%; height: auto; transform: none; cursor: grab; touch-action: pan-y pinch-zoom; }
-html body.clean.rank main .rk-lift [data-part="weight"]:active { cursor: grabbing; }
-html body.clean.rank main .rk-lift [data-part="reps"] { left: 50%; top: 82.94%; width: 56%; cursor: ew-resize; touch-action: pan-y pinch-zoom; }
-/* an exact weight, typed where the number stands (its place and size come from rank-lift.js) */
-html body.clean.rank main .rk-lift .rk-exact { position: absolute; box-sizing: border-box; min-width: 0; min-height: 0; margin: 0; border: 0; border-radius: 6px; background: #201f37; color: #fcfbff; caret-color: #83e5f6; box-shadow: 0 0 0 2px #83e5f6; outline: 0; font-family: var(--f-type); font-weight: 400; letter-spacing: 0; text-align: left; -webkit-user-select: text; user-select: text; }
-html body.clean.rank main .rk-lift .rk-exact[hidden] { display: none; }
-body.rank .rk-lift .rk-exact::selection { background: #83e5f6; color: #1d1d36; }
-@media (forced-colors: active) { html body.clean.rank main .rk-lift { forced-color-adjust: none; outline: 1px solid CanvasText; } }
 html body.clean.rank main #rk-entry .actions { margin: 0; }
 html body.clean.rank main #rk-entry .actions .btn { flex: 1 1 100%; width: 100%; max-width: none; min-height: 52px; margin: 0; padding: 0 10px 3px; border-radius: 16px; box-shadow: 0 4px 0 var(--accent-lip); font-size: 26px; letter-spacing: 0; text-transform: none; }
 html body.clean.rank main #rk-entry .actions .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--accent-lip); }

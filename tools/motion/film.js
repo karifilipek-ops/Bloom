@@ -11,14 +11,17 @@ const sleep = (p, ms) => p.waitForTimeout(ms);
 const openHome = async (p, path) => { await p.goto(BASE + "/"); await sleep(p, 2500); await p.locator(`main.home > .panel a[href="${path}"]`).scrollIntoViewIfNeeded(); await sleep(p, 300); };
 const openTool = async (p) => { await p.goto(BASE + RANK); await sleep(p, 2600); };
 const openForm = async (p, id = "squat", cat = "strength") => { await openTool(p); if (cat !== "strength") { await p.click("#rk-tab-" + cat); await sleep(p, 500); } await p.click(`[data-test=${id}]`); await sleep(p, 700); };
-// A lift's weight and reps are the ruler and the stepper (rank-lift.js): the exact weight is typed on its number.
-const lift = async (p, lb) => { const w = "#rk-lift [data-part=weight]"; if (await p.locator(".rk-exact").isHidden()) { if (/not set/.test(await p.getAttribute(w, "aria-valuetext"))) await p.press(w, "Enter"); await p.press(w, "Enter"); } await p.fill(".rk-exact", String(lb)); await p.press("#rk-lift [data-part=reps]", "Home"); };
+// A lift's weight and reps are the ruler and the stepper (dial.js): the exact weight is typed on its number.
+const lift = async (p, lb) => { const w = "#rk-lift [data-part=weight]"; if (await p.locator(".dial-exact").isHidden()) { if (/not set/.test(await p.getAttribute(w, "aria-valuetext"))) await p.press(w, "Enter"); await p.press(w, "Enter"); } await p.fill(".dial-exact", String(lb)); await p.press("#rk-lift [data-part=reps]", "Home"); };
 const slide = async (p, from, to, n, gap) => { const b = await p.locator("#rk-lift [data-part=weight]").boundingBox(), x = b.x + b.width / 2, y = b.y + b.height / 2; await p.mouse.move(x + from, y); await p.mouse.down(); for (let i = 1; i <= n; i++) { await p.mouse.move(x + from + (to - from) * i / n, y); await sleep(p, gap); } await p.mouse.up(); };
 const fill = async (p) => { await p.click("#sex [data-value=m]"); await lift(p, 315); await sleep(p, 200); };
 const openResult = async (p) => { await openForm(p); await fill(p); await p.click("#rk-submit"); await sleep(p, 2600); };
 const openTwo = async (p) => { await openResult(p); await p.click("[data-test=deadlift]"); await sleep(p, 600); await lift(p, 405); await p.click("#rk-submit"); await sleep(p, 2600); };
 const creep = async (p) => { await p.mouse.move(200, 500); for (let i = 0; i < 16; i++) { await p.mouse.wheel(0, 5); await sleep(p, 40); } };
-const openMax = async (p, lift = "bench") => { await p.goto(BASE + "/1-rep-max-calculator/"); await sleep(p, 1800); await p.click(`[data-name=lift] [data-value=${lift}]`); await p.fill("#weight", "225"); await p.click('[data-name=reps] [data-value="5"]'); await sleep(p, 300); };
+const openMax = async (p, lift = "bench") => { await p.goto(BASE + "/1-rep-max-calculator/"); await sleep(p, 1800); await p.click(`[data-name=lift] [data-value=${lift}]`); await p.click("#set-dial [data-part=number]"); await sleep(p, 300); };      // 225 for 5: the ruler's own suggestion
+// a mouse drag along a calculator's ruler
+const drag = async (p, id, by, n, gap) => { const b = await p.locator(`#${id} [data-part=weight]`).boundingBox(), x = b.x + b.width / 2, y = b.y + b.height / 2; await p.mouse.move(x, y); await p.mouse.down(); for (let i = 1; i <= n; i++) { await p.mouse.move(x + by * i / n, y); await sleep(p, gap); } await p.mouse.up(); };
+const openMuscle = async (p, id) => { await p.goto(BASE + "/muscle-gain-potential-calculator/"); await sleep(p, 1800); await p.locator("#" + id).evaluate((e) => e.scrollIntoView({ block: "center" })); await sleep(p, 500); };
 const SCENES = {
   "home:open": { before: async () => {}, act: (p) => p.goto(BASE + "/"), ms: 4200 },      // the panel arrives and the tagline types itself
   "rank:open": { before: async () => {}, act: (p) => p.goto(BASE + RANK), ms: 2600 },      // the example draws itself
@@ -61,8 +64,15 @@ const SCENES = {
   "orm:calculate": { before: async (p) => { await openMax(p); }, act: (p) => p.click("#form [type=submit]"), ms: 1600 },
   "orm:level": { before: async (p) => { await openMax(p); await p.click("#form [type=submit]"); await sleep(p, 1500); await p.click("#sex [data-value=m]"); await p.selectOption("#age", "1"); await p.fill("#bw", "180"); await sleep(p, 300); }, act: (p) => p.click("#lvl-go"), ms: 1500 },
   "orm:change": { before: async (p) => { await openMax(p); await p.click("#form [type=submit]"); await sleep(p, 1200); await p.click("#sex [data-value=m]"); await p.selectOption("#age", "1"); await p.fill("#bw", "180"); await p.click("#lvl-go"); await sleep(p, 1600); }, act: (p) => p.click("#lvl-edit"), ms: 900 },
-  "orm:again": { before: async (p) => { await openMax(p); await p.click("#form [type=submit]"); await sleep(p, 1200); await p.click("#sex [data-value=m]"); await p.selectOption("#age", "1"); await p.fill("#bw", "180"); await p.click("#lvl-go"); await sleep(p, 1500); await p.evaluate(() => scrollTo(0, 60)); await sleep(p, 800); await p.click('#reps [data-value="3"]'); await sleep(p, 500); }, act: (p) => p.click("#form [type=submit]"), ms: 1600 },
+  "orm:again": { before: async (p) => { await openMax(p); await p.click("#form [type=submit]"); await sleep(p, 1200); await p.click("#sex [data-value=m]"); await p.selectOption("#age", "1"); await p.fill("#bw", "180"); await p.click("#lvl-go"); await sleep(p, 1500); await p.evaluate(() => scrollTo(0, 60)); await sleep(p, 800); await p.click("#set-dial [data-part='r-']"); await sleep(p, 500); }, act: (p) => p.click("#form [type=submit]"), ms: 1600 },
   "orm:units": { before: async (p) => { await openMax(p); await p.click("#form [type=submit]"); await sleep(p, 1200); await p.click("#sex [data-value=m]"); await p.selectOption("#age", "1"); await p.fill("#bw", "180"); await p.click("#lvl-go"); await sleep(p, 1500); await p.locator("[data-name=units]").scrollIntoViewIfNeeded(); await sleep(p, 500); }, act: (p) => p.click("[data-name=units] [data-value=metric]"), ms: 600 },
+  "orm:drag": { before: (p) => openMax(p), act: (p) => drag(p, "set-dial", -60, 30, 16), ms: 500 }, "orm:flick": { before: (p) => openMax(p), act: (p) => drag(p, "set-dial", -120, 9, 6), ms: 900 },
+  "muscle:height-drag": { before: (p) => openMuscle(p, "height-dial"), act: (p) => drag(p, "height-dial", -70, 30, 16), ms: 500 },      // 5'9" to 6'1": over 5'10" and the foot
+  "muscle:wrist-flick": { before: (p) => openMuscle(p, "wrist-dial"), act: (p) => drag(p, "wrist-dial", 120, 9, 6), ms: 900 },
+  "muscle:years-drag": { before: (p) => openMuscle(p, "years-dial"), act: (p) => drag(p, "years-dial", -130, 30, 16), ms: 500 }, "muscle:years-minus": { before: (p) => openMuscle(p, "years-dial"), act: (p) => p.click("#years-dial [data-part='w-']"), ms: 400 },
+  "muscle:units": { before: async (p) => { await openMuscle(p, "height-dial"); await p.click("#height-dial [data-part=number]"); await sleep(p, 300); }, act: (p) => p.click("[data-name=units] [data-value=metric]"), ms: 600 },
+  "muscle:sex": { before: (p) => openMuscle(p, "tbf-dial"), act: (p) => p.evaluate(() => document.querySelector("[data-name=sex] [data-value=f]").click()), ms: 700 },      // the target goes 10 to 20 by itself
+  "muscle:error": { before: (p) => openMuscle(p, "height-dial"), act: (p) => p.evaluate(() => document.querySelector("#form [type=submit]").click()), ms: 700 },
   "rank:home": { before: openResult, act: (p) => p.click(".site-header a[href='/']"), ms: 1400 },
 };
 const scene = (n) => { const m = n.match(/^(trip|back|direct|fwd):(\/.*)$/); if (!m) return SCENES[n]; const path = m[2];

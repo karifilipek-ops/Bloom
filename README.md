@@ -77,14 +77,15 @@ how many people you beat on a bell curve, then try a What If. Built from Tony's 
 | `assets/js/rank-tests.js` | The 13 tests: which group each answer is compared with, units, limits, formats and all the wording |
 | `assets/js/rank-chart.js` | The curve and its labels, as SVG for the page and on a canvas for the share cards. Its colours are at the top (`C`, `LEFT`, `RIGHT`); the home's graph is the same drawing, with `landing()` as its example and `yours()` as their own. Both graphs keep one height, whatever the scroll |
 | `assets/js/rank-share.js` | The two share cards: story 1080 × 1920, sticker 1080 × 1080 with see-through corners. Every position is in `LOOK` |
-| `assets/js/rank-lift.js` | The weight ruler and rep stepper on Bench Press, Squat and Deadlift. How it feels (drag, flick, snap, hold, roll) is `FEEL`, at the top |
-| `assets/js/haptics.js` | The ticks in the hand as the weight changes. Android: every mark. iPhone: the - and +, and the marks while a finger drags slowly. Its comments say why |
+| `assets/js/dial.js` | The ruler for choosing a number, with or without the rep stepper: the rank tool's lifts, 1-Rep Max, and Muscle Gain Potential's height, wrist, ankle, target body fat and years. How it feels (drag, flick, snap, hold, roll) is `FEEL`, at the top. Its look is `assets/css/dial.css` |
+| `assets/js/dial-fields.js` | Which ruler each calculator question gets: range, marks, suggestion, wording. The page's own boxes stay in the form, hidden, and hold the answer. After changing either file run `node tools/dial/draw.js`, which draws the rulers into the pages' HTML (`npm test` checks) |
+| `assets/js/haptics.js` | The ticks in the hand as a ruler's number changes. Android: every mark. iPhone: the - and +, and the marks while a finger drags slowly. Its comments say why |
 | `assets/js/rank.js`, `assets/css/rank.css` | The page itself; every rule is scoped to `body.rank`. The picker is section 1 of the CSS and `drawPicker()` |
 | `assets/icons/rank/`, `assets/icons/where-do-you-rank.svg`, `assets/img/og/where-do-you-rank.png` | Icons and share image |
 | `tools/rank/world-params.json` | Every number the ranks come from, with its sources: change ranks here |
 | `tools/rank/world-model.mjs`, `tools/rank/build-data.mjs` | Add the world up from those numbers, and write the data files |
 | `tools/rank/make-golden.py` | The same sums written a second time in Python, as a check on the first |
-| `tests/rank-engine.test.js`, `tests/rank-tests.test.js`, `tests/rank-lift.test.js` | In `npm test`: the data against the Python version, common sense (a 315 squat beats nearly everyone), every group, limit and format, and the ruler's arithmetic |
+| `tests/rank-engine.test.js`, `tests/rank-tests.test.js`, `tests/dial.test.js` | In `npm test`: the data against the Python version, common sense (a 315 squat beats nearly everyone), every group, limit and format, and the ruler's arithmetic |
 | `tests/page-trips.browser.js` | Home into every tool and back, piece by piece, with slow scripts too. `tools/motion/film.js` makes frame sheets of the same movements |
 | `tests/steppers.browser.js` | The "- value +" buttons on every calculator: a tap is one step, holding keeps going, and scrolling with a thumb on one changes nothing |
 | `tests/answers.browser.js` | Every calculator: switching units converts what's typed, a changed answer clears the old result, Back brings answers and result back (`calc.js` keeps them in the tab; not on Fiber, and 1-Rep Max keeps its own), nothing is wider than a phone. Plus the 1-Rep Max page's strength levels against their own table, its errors and its Back button, no TDEE target below BMR, and a TDEE that adds up (BMR + steps + workouts, with digesting food as 10% of the total). Add a new calculator to its list |
@@ -171,7 +172,7 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
   frame and is see-through while the figures roll over it (drawn from `data-n`, hidden from screen readers). Tapping it mid-roll ends the reveal. With reduced motion the finished card shows at once.
 - **Lifts are entered as weight × reps**, like the 1-Rep Max calculator, with the same formula (Brzycki) and whole-number rounding.
   More than one rep is labelled "Est 1RM"; a true single is "1RM".
-- **The weight ruler and rep stepper** (`rank-lift.js`, Tony's approved "01D, option C", laid out as he drew it on 29 Dec 2026) is how they are entered. The ruler moves in 5 lb or 2.5 kg marks, from 10 lb / 2.5 kg to the record
+- **The weight ruler and rep stepper** (`dial.js`, Tony's approved "01D, option C", laid out as he drew it on 29 Dec 2026) is how they are entered. The ruler moves in 5 lb or 2.5 kg marks, from 10 lb / 2.5 kg to the record
   the What If stops at (`loads()` in `rank-tests.js`); reps are 1 to 12. `#value` and `#reps` are still in the form, hidden, as its record, so checking, converting, saving and ranking don't know the ruler exists.
   It opens on a suggestion, drawn dim, that doesn't count until it is moved or tapped, the way Height does. Setting the weight takes the reps shown beside it too; setting the reps doesn't take the weight. Tapping the big number types an exact weight, and a weight between two marks stays exactly as it was
   until the weight itself is moved. A thumb that scrolls the page from on top of it changes nothing. Closing the form without an answer forgets the set, or goes back to the one behind the result.

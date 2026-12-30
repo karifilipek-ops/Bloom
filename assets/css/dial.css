@@ -1,0 +1,34 @@
+/* The ruler for choosing a number (dial.js draws it): on "Where Do You Rank?", 1-Rep Max and Muscle Gain Potential.
+   400 x 252 with the rep stepper, 400 x 166 alone, scaled to the width it is given. From Tony's approved "01D, option C", laid out as he
+   drew it on 29 Dec 2026. The things to press are clear zones over the drawing; --h is the drawing's height, so they sit on it at any size. */
+html body.clean main .dial {
+  --h: 252; position: relative; width: 100%; border-radius: 16px; background: #201f37; color: #fcfbff; box-shadow: 0 4px 0 #9286da; isolation: isolate;
+  font: 400 16px/1 var(--f-type); letter-spacing: normal; text-transform: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+html body.clean main .dial.dial-one { --h: 166; }
+html body.clean main .field-invalid .dial { box-shadow: 0 0 0 2px var(--err), 0 4px 0 2px #9286da; }
+html body.clean main .dial > svg { display: block; width: 100%; height: auto; aspect-ratio: 400 / var(--h); pointer-events: none; }
+html body.clean main .dial .dial-zone {
+  -webkit-appearance: none; appearance: none; position: absolute; display: block; box-sizing: border-box; width: max(44px, 15%); height: max(44px, calc(6300% / var(--h))); min-width: 0; min-height: 0; margin: 0; padding: 0; transform: translate(-50%, -50%);
+  border: 0; border-radius: 8px; background: transparent; box-shadow: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+html body.clean main .dial .dial-zone[hidden] { display: none; }
+html body.clean main .dial .dial-zone:focus-visible { outline: 2px solid #83e5f6; outline-offset: -2px; }
+html body.clean main .dial .dial-zone[aria-disabled="true"] { cursor: default; }
+html body.clean main .dial [data-part="w-"] { left: 12.25%; top: calc(4800% / var(--h)); }
+html body.clean main .dial [data-part="w+"] { left: 87.75%; top: calc(4800% / var(--h)); }
+html body.clean main .dial [data-part="r-"] { left: 12.25%; top: 82.94%; }
+html body.clean main .dial [data-part="r+"] { left: 87.75%; top: 82.94%; }
+html body.clean main .dial [data-part="number"] { left: 50%; top: calc(4284% / var(--h)); width: 56%; height: calc(7056% / var(--h)); cursor: text; }
+html body.clean main .dial [data-part="weight"], html body.clean main .dial .dial-feel { left: 0; top: max(calc(4800% / var(--h) + 22px), calc(8064% / var(--h))); bottom: calc(100% - 16506% / var(--h)); width: 100%; height: auto; transform: none; cursor: grab; touch-action: pan-y pinch-zoom; }
+html body.clean main .dial [data-part="weight"]:active { cursor: grabbing; }
+html body.clean main .dial [data-part="reps"] { left: 50%; top: 82.94%; width: 56%; cursor: ew-resize; touch-action: pan-y pinch-zoom; }
+/* an exact number, typed where the big one stands (its place and size come from dial.js) */
+html body.clean main .dial .dial-exact { position: absolute; box-sizing: border-box; min-width: 0; min-height: 0; margin: 0; border: 0; border-radius: 6px; background: #201f37; color: #fcfbff; caret-color: #83e5f6; box-shadow: 0 0 0 2px #83e5f6; outline: 0; font-family: var(--f-type); font-weight: 400; letter-spacing: 0; text-align: left; -webkit-user-select: text; user-select: text; }
+html body.clean main .dial .dial-exact[hidden] { display: none; }
+html body.clean main .dial .dial-exact::selection { background: #83e5f6; color: #1d1d36; }
+@media (forced-colors: active) { html body.clean main .dial { forced-color-adjust: none; outline: 1px solid CanvasText; } }
+/* on a calculator page */
+html body.clean main .field .dial + .hint { margin-top: 14px; }      /* the panel's edge hangs 4px under it */
+html body.clean main .field.dial-mid { width: min(100%, 440px); justify-self: center; }      /* a wide screen: no wider than the Calculate button under it */
+html body.clean main .dial-mid .hint { text-wrap: balance; }
