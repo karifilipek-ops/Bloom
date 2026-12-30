@@ -31,7 +31,7 @@ const SHARDS = {
   members: ["tests/members.browser.js", "tests/members-2.browser.js", "tests/members-access.browser.js", "tests/a11y-members.browser.js", "tests/weight-perf.browser.js", "tests/members-tabs.browser.js", "tests/members-header.browser.js", "tests/members-icons.browser.js"],
   flows: ["tests/members-saves.browser.js", "tests/members-replace.browser.js", "tests/members-start.browser.js",
     "tests/save-consistency.browser.js", "tests/fiber-save.browser.js", "tests/weight-prefill.browser.js", "tests/room-first-visit.browser.js",
-    "tests/signin.browser.js", "tests/weight.browser.js"],
+    "tests/signin.browser.js", "tests/weight.browser.js", "tests/weight-ruler.browser.js"],
   tools: ["tests/body.browser.js", "tests/muscle-map.browser.js", "tests/staging-site.browser.js",
     "tests/site-trips.browser.js", "tests/accounts-switch.browser.js",
     "tests/page-trips.browser.js", "tests/home-header.browser.js", "tests/account-button.browser.js", "tests/steppers.browser.js", "tests/answers.browser.js",

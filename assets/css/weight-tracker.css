@@ -17,6 +17,7 @@
 .wt-log-top h2 { margin-bottom: 6px; }
 .wt-avatar { min-height: 84px; display: flex; align-items: flex-end; }
 .wt-logrow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.wt-log .wt-logrow { grid-template-columns: minmax(0, 1fr); gap: 12px; }   /* the weight ruler needs the width */
 .wt-f { display: grid; gap: 4px; }
 .wt-f span { font-family: var(--vt); font-size: 18px; color: var(--ink-soft); }
 .tracker input[type="number"], .tracker input.bm-num, .tracker input[type="date"], .tracker input[type="text"], .tracker textarea {
@@ -83,7 +84,7 @@ html:not(.mb-on) .tracker input[type="date"]:focus-within { outline: 3px solid #
 .wt-dots i.on { background: var(--accent); }
 
 /* charts (weight-chart.js) */
-.wt-chart { position: relative; margin-top: 12px; touch-action: pan-y; }
+.wt-chart { position: relative; margin-top: 12px; touch-action: pan-y pinch-zoom; }
 .wt-mini { margin-top: 10px; }
 .wc svg { display: block; overflow: visible; }
 .wc-grid { stroke: var(--line, #e1e4f3); stroke-width: 1; }

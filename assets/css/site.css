@@ -65,6 +65,11 @@
   --h-icon-hero: 38px;     /* the tool icon above a page title */
   --h-icon-card: 29px;     /* the tool icon on a tool card */
 }
+/* ---------- a quick double tap never zooms (Tony, 30 Dec 2026); pinching still does, everywhere ----------
+   On every element, not only html: Safari starts afresh inside anything that scrolls by itself (a sheet, a table), so a rule on
+   html alone stops there. It weighs nothing (:where), so a control with a narrower rule of its own (pan-y on something that is
+   dragged) keeps it, and a parent's narrower rule still counts for what is inside it. */
+:where(*) { touch-action: manipulation; }
 /* Pixel type, set thin (Dec 2026): grayscale antialiasing (on macOS the default draws text heavier), and never a
    faux bold or slant: VT323 only has a regular weight, so the browser was thickening "bold" pixel text. */
 html { font-synthesis: none; }

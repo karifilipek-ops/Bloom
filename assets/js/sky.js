@@ -415,7 +415,7 @@
   // Profile) are windows onto
   // the same sky at night: each gets its own canvas, painted with the stars that sit behind it on screen right
   // now. So the stars keep their place while the box scrolls over them, exactly as the page sky does.
-  var PANE_SEL = ".goal-target, .results:not(:has(.goal-target)) .big.main, .mb-night, .rk-hero, .hb-game, .hb-device, .pf-statlist";
+  var PANE_SEL = ".goal-target, .results:not(:has(.goal-target)) .big.main, .mb-night, .rk-hero, .mb-ruler, .hb-game, .hb-device, .pf-statlist";
   var panes = [], scanDue = true, lastHoles = 0;
   function scan() {
     scanDue = false;

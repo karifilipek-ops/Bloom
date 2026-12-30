@@ -954,7 +954,7 @@ const dbRules = { weight_log: (row, op) => {
     await p.fill("#wt-weight", "1500"); await p.click("form[data-form=log] button[type=submit]"); await sleep(400);
     ok((await logErr()) === "Enter a weight between 44 and 1,499 lb." && (await p.getAttribute("#wt-weight", "aria-invalid")) === "true", "local log form, 1500 lb: range words, field marked invalid");
     await p.fill("#wt-weight", ""); await p.click("form[data-form=log] button[type=submit]"); await sleep(300);
-    ok((await logErr()) === "Enter a weight.", "local log form, empty: 'Enter a weight.'");
+    ok((await logErr()) === "Set your weight first.", "local log form, empty: 'Set your weight first.'");
     await p.fill("#wt-weight", "182.4"); await p.fill("#wt-date", "1999-12-31"); await p.click("form[data-form=log] button[type=submit]"); await sleep(400);
     ok((await logErr()) === VALIDATION && (await stored()).length === 1, "local log form, 1999-12-31: '" + (await logErr()) + "', nothing saved");
     // past rows: one good row and one out-of-range row -> the bad row is named, every value stays, nothing is saved
