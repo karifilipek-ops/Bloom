@@ -50,7 +50,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Restore cached NIH export
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: supplement-check/pipeline/.cache/dsld-csv.*
           key: dsld-${{ github.run_id }}
