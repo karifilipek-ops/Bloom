@@ -472,10 +472,6 @@ html.sx-locked { overflow: hidden; }
 .sx.sx .sx-sample-note span { display:flex;align-items:center;gap:7px }
 .sx.sx .sx-sample-note svg { width:30px }
 .sx.sx .sx-sample-note span:last-child { color:#aeafca }
-.sx.sx .sx-more-rows { display:grid;text-align:center;gap:6px;margin-top:4px }
-.sx.sx .sx-expand-list { background:#ebe8ff;box-shadow:0 2px 0 #b0a9e1;color:#433c77;border-color:#c9c2ef;min-height:44px;margin-bottom:2px }
-.sx.sx .sx-expand-list:hover { background:#e2defe }
-.sx.sx .sx-shrink-list { min-height:42px;color:var(--sx-accink);font-size:1.19rem }
 .sx.sx .sx-planned-entry { display:flex;align-items:center;gap:9px;margin:0 0 14px }
 .sx.sx .sx-pending .sx-dirtext { overflow-wrap:anywhere }
 .sx.sx .sx-pending .sx-dir-count { color:var(--sx-faint);font-size:1.06rem }
@@ -531,8 +527,6 @@ html.sx-locked { overflow: hidden; }
 }
 /* names of more than one line stand at the left of the goals table, and its two buttons clear of it */
 .sx .sx-mxname { text-align:left }
-.sx #sx-matrix-more:not(:empty) { margin-top:12px }
-.sx #sx-matrix-more .sx-more-rows { margin-bottom:2px }
 
 /* ---------- 5. Tony's notes from his phone (Dec 2026): the site's own parts win over the design's ---------- */
 /* the stars behind every dark box: sky.js paints them, as on "Where Do You Rank?" */

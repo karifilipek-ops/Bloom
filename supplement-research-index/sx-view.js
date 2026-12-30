@@ -77,7 +77,6 @@ const rowOf = (d, id) => d.rows.find(r => r.id === id)
 const EFFECTS = ['none', 'trivial', 'small', 'moderate', 'large', 'mixed', 'too_little_research']
 const PLOTTED = EFFECTS.slice(0, 5)
 const plotted = r => PLOTTED.includes(r.effect) && !worse(r)                 // a result that gets worse has no place on a scale of help
-const BATCH = 10
 const goalAliases = {
  'blood-flow': 'pump circulation nitric oxide', 'muscle-mass': 'growth build muscle size lean mass hypertrophy muscle gain', 'muscle-strength': 'stronger strong weight lifting gym bench squat', 'body-fat': 'fat loss lose fat weight loss cutting burn burner burning belly', 'sleep-quality': 'insomnia better sleep sleeping aid', 'blood-glucose': 'blood sugar diabetes', 'muscle-soreness': 'recovery doms sore', 'cognition': 'focus brain health thinking fog concentration', 'sleep-deprivation': 'mental fatigue tired tiredness all nighter no sleep lack of sleep short on sleep', 'blood-pressure': 'hypertension heart health', 'memory': 'brain', 'endurance': 'running cardio stamina', 'triglycerides': 'lipids blood fats', 'hair-growth': 'balding loss thinning',
  'body-weight': 'weight loss lose weight', 'falling-asleep': 'insomnia sleep', 'sleep-duration': 'insomnia', 'ldl-cholesterol': 'bad cholesterol heart health', 'heart-disease': 'heart health', 'testosterone': 'hormones booster boost', 'erectile-function': 'erections ed', 'libido': 'sex drive', 'stress': 'cortisol calm relief stressed', 'alertness': 'energy focus', 'fatigue': 'energy tired tiredness', 'ibs-symptoms': 'gut health stomach digestion digestive', 'bloating': 'gut health stomach gas bloated digestion digestive', 'constipation': 'gut health digestion digestive', 'diarrhea': 'gut health digestion digestive', 'depression': 'mood', 'cold-duration': 'flu immune immunity system', 'respiratory-infections': 'colds flu immune immunity system sick', 'joint-pain': 'knee joints sore arthritis', 'power-output': 'explosive jump', 'sprint-performance': 'speed', 'period-pain': 'cramps', 'skin-aging': 'wrinkles', 'bone-density': 'osteoporosis bones'
@@ -161,11 +160,10 @@ ${homeGraph(sel)}
  const entry = (d, worry) => d.r
   ? btn('open:' + d.id + (worry ? ':safety' : ''), `${tag(d)}<span class="sx-dirtext">${esc(d.name)}</span><span class="sx-dir-count">${worry ? 'Safety' : least(d.n, d.f) + (d.n === 1 && !d.f ? ' study' : ' studies')}</span>${icon('more', 18)}`, 'sx-diritem')
   : btn('pending:' + d.id, `${tag(d)}<span class="sx-dirtext">${esc(d.name)}</span><span class="sx-dir-count">Pending</span>${icon('more', 18)}`, 'sx-diritem sx-pending')
- const moreRows = (all, extra) => all <= 0 && !extra ? '' : `<div class="sx-more-rows">${all > extra ? btn('expand', icon('plus', 19) + 'More supplements', 'sx-softbtn sx-expand-list', 'aria-label="Show more supplements"') : ''}${extra ? btn('collapse', 'Show less', 'sx-shrink-list') : ''}</div>`
  const goalItem = k => { const n = pairs(k).length; return btn('goal:' + k, `<span>${esc(goalName(k))}</span><small>${n} ${n === 1 ? 'match' : 'matches'}</small>${icon('more', 18)}`, 'sx-goalitem') }
  const EMPTY = '<div class="sx-empty">No matches yet. Try “sleep” or “creatine”.</div>'
  // kind: supplements, goals, or (in a sheet) both and onlygoals
- function directory(q, kind, extra) {
+ function directory(q, kind) {
   const asked = !!q.trim(), both = kind === 'both' || (asked && kind !== 'onlygoals')
   if (kind === 'goals' && !asked) return goalPanel
   let supp = '', gl = '', guess = [], worry = []
@@ -184,9 +182,8 @@ ${homeGraph(sel)}
      const a = words(q).join(''); if (!worry.length) list = X.list.filter(d => d.names.some(t => near(a, t))); if (!worry.length && !list.length) guess = goals.filter(k => tokens([X.claims[k]]).some(t => near(a, t)))
     }
     if (!X.demo) list = list.map((d, i) => [rank(d), i, d]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2])
-   } else list = X.list.slice(0, kind === 'both' ? 5 : X.first + extra)
+   } else list = kind === 'both' ? X.list.slice(0, 5) : X.list
    supp = list.map(d => entry(d)).join('')
-   if (supp && !asked && kind !== 'both') supp += moreRows(X.list.length - X.first, extra)
   }
   if (both || kind === 'onlygoals') gl = popular.concat(goals.filter(k => !popular.includes(k))).filter(k => X.claims[k] && (guess.length ? guess.includes(k) : hit(goalFind[k], q))).map(goalItem).join('')
   return (supp ? (both ? '<h3 class="sx-eyebrow">Supplements</h3>' : '') + '<div class="sx-dirlist">' + supp + '</div>' : '') + (gl ? (both ? '<h3 class="sx-eyebrow">Goals</h3>' : '') + '<div class="sx-goallist">' + gl + '</div>' : '') + (worry.length ? '<h3 class="sx-eyebrow">Safety</h3><div class="sx-dirlist">' + worry.map(d => entry(d, 1)).join('') + '</div>' : '') || EMPTY
@@ -201,7 +198,7 @@ ${homeGraph(sel)}
  // Every supplement graded for the group, not a first few (Tony, Dec 2026). The group and the four names stay on top while the list goes by.
  const goalPanel = topic => `${btn('allgoals', icon('grid', 18) + 'All ' + goals.length + ' goals', 'sx-softbtn sx-all-link')}<div class="sx-dark-surface sx-compare-panel"><div class="sx-mxtop">${tabs('sx-topics', 'Goal type', topics.map(([t], i) => ['topic:' + i, t]), topic)}<div class="sx-mxrow sx-matrix-head" id="sx-mxhead">${matrixHead(topic)}</div></div><div class="sx-matrix" id="sx-matrix">${matrixRows(topic)}</div>
 <div class="sx-matrix-guide">${infoLink('Grade key')}<span>– Not reviewed</span></div></div>`
- const choices = S => { const h = directory(S.q, S.mode, S.more); return typeof h === 'function' ? h(S.topic) : h }
+ const choices = S => { const h = directory(S.q, S.mode); return typeof h === 'function' ? h(S.topic) : h }
  const searchBox = (id, q, what = 'supplements or goals', hint = 'Supplement or goal') => `<label class="sx-find">${icon('search', 22)}<input aria-label="Search ${what}" type="search" id="${id}" value="${esc(q)}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="${hint}"></label>`
  // the calculators' own two-way choice (Male / Female): .seg in the site's day.css
  const kinds = S => `<div class="seg sx-kinds" id="sx-kinds" role="group" aria-label="Browse by"${S.q.trim() ? ' hidden' : ''}>${tab('mode:supplements', 'Supplements', S.mode === 'supplements')}${tab('mode:goals', 'Goals', S.mode === 'goals')}</div>`
@@ -279,6 +276,6 @@ ${homeGraph(sel)}
  }
  const sheetHTML = v => `<div class="sx-modal-head"><div><div class="sx-eyebrow">${esc(v.over)}</div><h2 id="sx-sheet-title" tabindex="-1">${esc(v.title)}</h2></div>${icBtn('close', 'close', 'Close', 'sx-raised')}</div><div class="sx-modal-body" tabindex="0">${v.body}</div>`
 
- return { X, dict, done, topics, BATCH, stats, least, home, homePlot, homeGraph, homePoint, homeOrigin: { x: 46, y: 174 }, detailOrigin: { x: 82, y: 154 }, choices, directory, homePoint, homeName, matrixHead, matrixRows, moreRows, entries: (a, b) => X.list.slice(a, b).map(d => entry(d)).join(''), kinds, footer, profile, detailGraph, dotPoint, panel, table, firstRow, nearby, rowOf, readPart, sheet, sheetHTML, icon, label, effect, benefits, claims: X.claims }
+ return { X, dict, done, topics, stats, least, home, homePlot, homeGraph, homePoint, homeOrigin: { x: 46, y: 174 }, detailOrigin: { x: 82, y: 154 }, choices, directory, homePoint, homeName, matrixHead, matrixRows, kinds, footer, profile, detailGraph, dotPoint, panel, table, firstRow, nearby, rowOf, readPart, sheet, sheetHTML, icon, label, effect, benefits, claims: X.claims }
 }
 })

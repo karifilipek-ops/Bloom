@@ -13,18 +13,13 @@ const text = (p, s) => p.locator(s).first().innerText();
 const PARTS = {
   async index(p, ok) {
     await p.goto(URL_); await settled(p);
-    ok((await p.locator("#sx-choices .sx-diritem").allInnerTexts()).map((t) => t.split("\n").filter(Boolean)[1] || t).length === 10, "ten supplements to begin with");
-    await p.click("[data-do=expand]"); ok(await until(p, () => document.querySelectorAll("#sx-choices .sx-diritem").length === 20), "More supplements: ten more");
-    for (let i = 0; i < 12 && await p.locator("[data-do=expand]").count(); i++) await p.click("[data-do=expand]");
-    ok(await p.locator("#sx-choices .sx-diritem").count() === X.list.length, "all " + X.list.length + " can be reached");
-    await p.click("[data-do=collapse]"); ok(await until(p, () => document.querySelectorAll("#sx-choices .sx-diritem").length === 10), "Show less: ten again");
-    ok(await until(p, () => document.activeElement.dataset.do === "expand"), "Show less leaves the focus on More supplements");
+    ok(await p.locator("#sx-choices .sx-diritem").count() === X.list.length && !await p.locator("#sx-choices").getByText(/^(More supplements|Show less)$/).count(), "all " + X.list.length + " supplements are listed, with no button to press for more");
     const find = async (q) => { await p.fill("#sx-q", q); return p.locator("#sx-choices").innerText(); };
-    ok(/Turkesterone/.test(await find("turk")), "search: a row that is folded away"); ok(/Fish Oil/.test(await find("omega-3")), "search: another name");
+    ok(/Turkesterone/.test(await find("turk")), "search: a row far down the list"); ok(/Fish Oil/.test(await find("omega-3")), "search: another name");
     ok(/Sleep quality/i.test(await find("sleep")), "search: a goal"); ok(/No matches yet/.test(await find("zzzz")), "search: nothing found says so");
     await find("ashw"); await p.press("#sx-q", "Enter"); ok(await open1(p, "#sx-profile #sx-data") && /ashwagandha/.test(p.url()), "search: Enter opens the first match");
     await p.goBack(); await settled(p); ok(await p.inputValue("#sx-q") === "ashw", "Back: the search is still there");
-    await p.fill("#sx-q", ""); ok(await p.locator("#sx-choices .sx-diritem").count() === 10, "clearing the search brings the list back");
+    await p.fill("#sx-q", ""); ok(await p.locator("#sx-choices .sx-diritem").count() === X.list.length, "clearing the search brings the list back");
     const n = await text(p, "#sx-n-trials"); await p.locator('[data-do="pin:caffeine"]').first().dispatchEvent("click"); ok(n !== "250" && await until(p, () => document.querySelector("#sx-n-trials").innerText === "250"), "graph: the first tap picks the dot and its totals");
     ok(!/caffeine/.test(p.url()), "graph: the first tap doesn't leave"); await p.locator('#sx-home .sx-scatter [data-do$=":caffeine"]').first().dispatchEvent("click"); ok(await until(p, () => /caffeine/.test(location.href)), "graph: the second tap opens it");
   },
@@ -75,9 +70,9 @@ const PARTS = {
     await p.goto(URL_ + "#magnesium"); ok(await open1(p, "#sx-profile #sx-data") && /Magnesium/.test(await text(p, "#sx-profile h1, #sx-profile h2")), "a shared link opens the supplement"); await settled(p);
     await p.click("[data-do=index]"); ok(await open1(p, "#sx-home #sx-dir") && !/#/.test(p.url()), "Index, from a shared link"); await settled(p);
     await p.goto(URL_ + "?x=1#not-a-supplement"); ok(await open1(p, "#sx-home #sx-dir"), "an unknown address shows the index"); await settled(p);
-    await p.goto(URL_); await settled(p); await p.click("[data-do=expand]"); await settled(p); await p.waitForTimeout(600); const row = p.locator('[data-do="open:betaine"]').first(); await row.scrollIntoViewIfNeeded(); const y = await p.evaluate(() => scrollY); await row.click(); await open1(p, "#sx-profile #sx-data"); await settled(p); ok(await p.evaluate(() => scrollY) === 0, "a supplement starts at its top");
+    await p.goto(URL_); await settled(p); const row = p.locator('[data-do="open:betaine"]').first(); await row.scrollIntoViewIfNeeded(); const y = await p.evaluate(() => scrollY); await row.click(); await open1(p, "#sx-profile #sx-data"); await settled(p); ok(await p.evaluate(() => scrollY) === 0, "a supplement starts at its top");
     await p.evaluate(() => scrollTo(0, 120)); await p.reload(); ok(await open1(p, "#sx-profile #sx-data") && /#betaine/.test(p.url()), "refresh stays on the supplement"); await settled(p);
-    await p.click("[data-do=index]"); await open1(p, "#sx-home #sx-dir"); await settled(p); ok(await p.locator("#sx-choices .sx-diritem").count() === 20 && Math.abs(await p.evaluate(() => scrollY) - y) < 3, "Index: the open rows and the height are back, even after a refresh");
+    await p.click("[data-do=index]"); await open1(p, "#sx-home #sx-dir"); await settled(p); ok(await p.locator("#sx-choices .sx-diritem").count() === X.list.length && Math.abs(await p.evaluate(() => scrollY) - y) < 3, "Index: the place in the list is back, even after a refresh");
     ok(await p.evaluate(() => document.activeElement.dataset.do) === "open:betaine", "with the focus on the row"); await p.goForward(); ok(await open1(p, "#sx-profile #sx-data"), "Forward"); await settled(p);
     await p.click(".site-header .brand-mark"); ok(await until(p, () => location.pathname === "/"), "the logo goes to all tools"); await p.waitForTimeout(1500);
     await p.goBack(); ok(await open1(p, "#sx-profile #sx-data") && await settled(p), "Back from all tools: the supplement");
@@ -121,10 +116,10 @@ const PARTS = {
     await p.goto(URL_ + "?l#creatine"); await settled(p); await p.locator(".sx-data-row").first().click(); await open1(p, "#sx-sheet"); await settled(p); await p.waitForTimeout(600);
     await p.evaluate(() => { const back = history.back.bind(history); history.back = () => setTimeout(back, 1300); }); await p.click("#sx-sheet [data-do=close]"); await until(p, () => !document.querySelector("#sx-sheet").open); await p.waitForTimeout(400); await p.click('[data-do="part:more"]'); await p.waitForTimeout(1500); await settled(p);
     ok(await p.evaluate(() => document.querySelector('[data-do="part:more"]').getAttribute("aria-pressed") === "true" && /forms/i.test(document.querySelector("#sx-panel").textContent)), "a sheet's step reported late doesn't undo the tab pressed since"); await p.reload(); await settled(p); ok(await p.locator('[data-do="part:more"]').getAttribute("aria-pressed") === "true", "and a reload keeps it");
-    // A second tap in the same place: on Goals (the page slides up under the finger) and on More supplements
+    // A second tap in the same place: on Goals (the page slides up under the finger)
     await p.setViewportSize({ width: 390, height: 844 });
-    for (const [what, gaps] of [["mode:goals", [150, 250, 400, 550]], ["expand", [150, 300, 450]]]) for (const gap of gaps) {
-      await p.goto(URL_ + "?tap" + what.length + gap); await settled(p); const n = p.locator(`[data-do="${what}"]`).first(); if (what === "expand") await n.scrollIntoViewIfNeeded(); await p.waitForTimeout(400);
+    for (const what of ["mode:goals"]) for (const gap of [150, 250, 400, 550]) {
+      await p.goto(URL_ + "?tap" + what.length + gap); await settled(p); const n = p.locator(`[data-do="${what}"]`).first(); await p.waitForTimeout(400);
       const r = await n.boundingBox(); await p.mouse.click(r.x + r.width / 2, r.y + r.height / 2); await p.waitForTimeout(gap); await p.mouse.click(r.x + r.width / 2, r.y + r.height / 2); await p.waitForTimeout(900); ok(await p.evaluate(() => !location.hash && document.body.dataset.view === "index" && !document.querySelector("#sx-sheet").open), "two taps on " + what + ", " + gap + " ms apart: nothing opens by accident");
     }
     // A worry leads to the safety questions
@@ -135,11 +130,11 @@ const PARTS = {
   // What Tony found on his phone (2026-12-29), so that none of it comes back.
   async notes(p, ok) {
     { // a phone that still holds an older list: the page must not use it (Tony, Dec 2026: ten rows became five on the way back from Goals)
-      const old = fs.readFileSync(path_.join(ROOT, "supplement-research-index/data/index.js"), "utf8").replace('"first":10', '"first":5'); let asked = "";
+      const old = fs.readFileSync(path_.join(ROOT, "supplement-research-index/data/index.js"), "utf8") + "window.SX_INDEX.list.length = 5;\n"; let asked = "";
       await p.route((u) => u.pathname.endsWith("/data/index.js"), (r) => { asked = new URL(r.request().url()).search; return asked === "?v=" + X.v ? r.fallback() : r.fulfill({ body: old, contentType: "text/javascript" }); });
       await p.goto(URL_ + "?old"); await settled(p); const count = () => p.locator("#sx-choices .sx-diritem").count(), was = await count();
       for (let i = 0; i < 2; i++) { await p.click('[data-do="mode:goals"]'); await p.waitForTimeout(700); await p.click('[data-do="mode:supplements"]'); await p.waitForTimeout(700); }
-      ok(was === 10 && await count() === 10 && X.v && asked === "?v=" + X.v, "still 10 supplements after Goals and back, even with an old list saved on the phone");
+      ok(was === X.list.length && await count() === was && X.v && asked === "?v=" + X.v, "still every supplement after Goals and back, even with an old list saved on the phone");
       await p.unroute((u) => u.pathname.endsWith("/data/index.js")).catch(() => {}); await p.unrouteAll({ behavior: "ignoreErrors" });
     }
     await p.goto(URL_); await settled(p);
@@ -152,15 +147,11 @@ const PARTS = {
     const night = (s) => p.evaluate((s) => { const n = document.querySelector(s), c = n && n.querySelector(".sky-pane"); if (!c || !c.width) return 0; const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; let k = 0; for (let i = 0; i < d.length; i += 4) if (d[i] + d[i + 1] + d[i + 2] > 170) k++; return k; }, s);
     const starry = async (s) => { for (let i = 0; i < 12; i++) { if (await night(s) > 3) return true; await p.waitForTimeout(150); } return false; };
     ok(await starry("#sx-home .sx-rank-card"), "stars behind the graph"); ok(await starry("#sx-choices .sx-dirlist"), "and on the dark buttons"); ok(await p.evaluate(() => getComputedStyle(document.querySelector("#sx-choices .sx-dirlist")).backgroundColor === getComputedStyle(document.querySelector(".sx-main-island")).backgroundColor), "with the light between them as it was");
-    // More supplements: the page and the rows stay exactly where they are
-    const more = p.locator("[data-do=expand]"); await more.scrollIntoViewIfNeeded(); await p.evaluate(() => { document.querySelector("#sx-choices .sx-diritem").__same = 1; }); const y = await p.evaluate(() => scrollY);
-    const ys = await p.evaluate(async () => { const out = []; document.querySelector("[data-do=expand]").click(); for (let i = 0; i < 40; i++) { await new Promise((r) => requestAnimationFrame(r)); out.push(scrollY); } return out; });
-    ok(ys.every((v) => Math.abs(v - y) < 1), "More supplements: the page never moves"); ok(await p.evaluate(() => document.querySelector("#sx-choices .sx-diritem").__same === 1), "and the rows that were there are not replaced"); await settled(p);
     // Goals
     await p.goto(URL_ + "?n"); await settled(p); await p.evaluate(() => scrollTo(0, 200)); const y2 = await p.evaluate(() => scrollY); await p.evaluate(() => document.querySelector('[data-do="mode:goals"]').click()); await settled(p); ok(Math.abs(await p.evaluate(() => scrollY) - y2) < 1, "Goals: the page stays where it is");
     for (const i of [0, 1, 2]) {
       await p.click(`[data-do="topic:${i}"]`); await settled(p); const keys = await p.locator("#sx-mxhead [data-do^='goal:']").evaluateAll((l) => l.map((n) => n.dataset.do.slice(5))), want = X.list.filter((d) => d.r && d.r.some((r) => keys.includes(r.id || r[0]))).length, got = await p.locator("#sx-matrix .sx-mxrow").count();
-      ok(got > 20 && (!want || got === want) && !await p.locator("#sx-choices [data-do=expand]").count(), "group " + (i + 1) + ": every supplement graded for it, " + got);
+      ok(got > 20 && (!want || got === want), "group " + (i + 1) + ": every supplement graded for it, " + got);
       const o = await p.evaluate(() => { const b = [...document.querySelectorAll("#sx-mxhead .sx-mhead span")].map((n) => n.getBoundingClientRect()), rows = [...document.querySelectorAll("#sx-matrix .sx-mxrow")]; return { heads: b.every((r, k) => !k || r.left - b[k - 1].right >= 6), white: [...document.querySelectorAll("#sx-mxhead svg")].every((n) => getComputedStyle(n).color === "rgb(255, 255, 255)"), names: rows.filter((r) => { const g = document.createRange(); g.selectNodeContents(r.querySelector(".sx-mxname > span:last-child")); return g.getBoundingClientRect().right > r.children[1].querySelector(".sx-badge, :scope")?.getBoundingClientRect().left - 3 && r.children[1].querySelector(".sx-badge"); }).map((r) => r.dataset.id) }; });
       ok(o.heads, "group " + (i + 1) + ": the names over the columns don't touch"); ok(o.white, "group " + (i + 1) + ": white icons"); ok(!o.names.length, "group " + (i + 1) + ": no name runs into its grades " + o.names);
     }
@@ -204,7 +195,7 @@ const PARTS = {
   },
   async keys(p, ok) {
     await p.goto(URL_); await settled(p); const seen = []; for (let i = 0; i < 40; i++) { await p.keyboard.press("Tab"); seen.push(await p.evaluate(() => { const n = document.activeElement, r = n.getBoundingClientRect(), s = getComputedStyle(n), dot = n.querySelector(":scope .sx-other-dot, :scope .sx-selected-dot, :scope .sx-plot-name"); return [n.dataset.do || n.id || n.className, r.width > 0, s.outlineStyle !== "none" || s.boxShadow !== "none" || (dot && getComputedStyle(dot).stroke === "rgb(255, 255, 255)")]; })); }
-    ok(["sx-q", "mode:goals", "open:creatine", "expand"].every((k) => seen.some((s) => s[0] === k)), "Tab reaches the search, the switch, the rows and More"); ok(seen.filter((s) => /^(open|pin|mode|expand)/.test(s[0])).every((s) => s[1] && s[2]), "with something to see on each: " + seen.filter((s) => /^(open|pin|mode|expand)/.test(s[0]) && !(s[1] && s[2])).map((s) => s[0]));
+    ok(["sx-q", "mode:goals", "open:creatine", "open:magnesium"].every((k) => seen.some((s) => s[0] === k)), "Tab reaches the search, the switch and the rows"); ok(seen.filter((s) => /^(open|pin|mode)/.test(s[0])).every((s) => s[1] && s[2]), "with something to see on each: " + seen.filter((s) => /^(open|pin|mode)/.test(s[0]) && !(s[1] && s[2])).map((s) => s[0]));
     await p.focus('[data-do="open:magnesium"]'); await p.keyboard.press("Enter"); ok(await open1(p, "#sx-profile #sx-data"), "Enter opens a row"); await settled(p); await p.focus('[data-do="part:effects"]'); await p.keyboard.press("ArrowRight"); ok(await until(p, () => document.activeElement.dataset.do === "part:dose"), "arrows move along the tabs");
   },
 };

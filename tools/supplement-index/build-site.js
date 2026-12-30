@@ -81,7 +81,7 @@ if (Math.max(...list.map((d) => d.h)) > 1) throw new Error("a supplement stands 
 if (text.unused().length) throw new Error("site-text.json: nothing uses " + text.unused().join(", "));
 const month = new Date(counts.searched + "T00:00:00Z").toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
 const far = Math.max(...list.map((d) => d.n));
-const X = { claims, safety: Object.keys(safety), list, plot: ["caffeine", "ashwagandha", "bcaas", "creatine"], first: 10, searched: month,
+const X = { claims, safety: Object.keys(safety), list, plot: ["caffeine", "ashwagandha", "bcaas", "creatine"], searched: month,
   around: [], xScale: Math.round(276 / Math.max(3, Math.ceil(Math.log10(far) * 10) / 10) * 100) / 100 };
 
 {
@@ -104,7 +104,7 @@ const page = fs.readFileSync(path.join(SITE, "index.html"), "utf8"), MARK = /(<!
 if (!MARK.test(page)) throw new Error("index.html has lost its first-screen marks");
 const LIST = /(<script src="\/supplement-research-index\/data\/index\.js)(?:\?v=\w+)?"/;
 if (!LIST.test(page)) throw new Error("index.html has lost its link to data/index.js");
-out["index.html"] = page.replace(LIST, (_, a) => a + "?v=" + stamp + '"').replace(MARK, (_, a, b) => a + V.home({ page: "index", q: "", mode: "supplements", more: 0, topic: 0, plot: "creatine" }, true) + b);
+out["index.html"] = page.replace(LIST, (_, a) => a + "?v=" + stamp + '"').replace(MARK, (_, a, b) => a + V.home({ page: "index", q: "", mode: "supplements", topic: 0, plot: "creatine" }, true) + b);
 
 const old = [];
 for (const [f, text] of Object.entries(out)) {

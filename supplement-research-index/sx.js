@@ -13,8 +13,8 @@
 
   // ---------- what is on screen ----------
   // The index keeps its search, tab, goals and open rows for as long as the page lives; a supplement keeps its tab and outcome.
-  var S = { page: "index", q: "", mode: "supplements", more: 0, topic: 0, plot: "creatine", id: "", part: "effects", focus: "", claim: "" };
-  var INDEX = ["q", "mode", "more", "topic", "plot"], PROFILE = ["id", "part", "focus", "claim"], at = "";      // at: what was pressed last, to come back to
+  var S = { page: "index", q: "", mode: "supplements", topic: 0, plot: "creatine", id: "", part: "effects", focus: "", claim: "" };
+  var INDEX = ["q", "mode", "topic", "plot"], PROFILE = ["id", "part", "focus", "claim"], at = "";      // at: what was pressed last, to come back to
   function pick(o, keys) { var r = {}; keys.forEach(function (k) { r[k] = o[k]; }); return r; }
 
   // ---------- the research files ----------
@@ -121,39 +121,6 @@
       });
     }
     skyMeasure(); save();
-  }
-  // Ten more rows open up under the ones that are there; "Show less" folds them away again. The rows and the button that are on the
-  // page stay on it: replacing them all sent iPhones back to the top (Tony, Dec 2026).
-  var shutting = null;
-  function setMore(open, keys) {
-    if (turning) turning(); if (shutting) shutting();
-    var area = $("sx-choices"), list = area.querySelector(".sx-dirlist"), foot = area.querySelector(".sx-more-rows"), shown = V.X.first + S.more, total = V.X.list.length, from = area.offsetHeight;
-    S.more = open ? Math.min(total - V.X.first, S.more + V.BATCH) : 0;
-    hush(650);                     // new rows appear where the button was
-    function feet() {              // the two buttons under the list, only touched when one has to come or go
-      var box = document.createElement("div"); box.innerHTML = V.moreRows(total - V.X.first, S.more); var want = box.firstChild;
-      var more = foot.querySelector(".sx-expand-list"), less = foot.querySelector(".sx-shrink-list");
-      if (!more !== !want.querySelector(".sx-expand-list")) { if (more) more.remove(); else foot.prepend(want.querySelector(".sx-expand-list")); }
-      if (!less !== !want.querySelector(".sx-shrink-list")) { if (less) less.remove(); else foot.append(want.querySelector(".sx-shrink-list")); }
-    }
-    if (open) {
-      foot.insertAdjacentHTML("beforebegin", V.entries(shown, V.X.first + S.more)); feet();
-      var fresh = [].slice.call(list.querySelectorAll(".sx-diritem"), shown);
-      if (!calm.matches) { grow(area, from, 380); fresh.forEach(function (n, k) { if (n.animate) n.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 300, delay: 26 * k, easing: GLIDE, fill: "backwards" }); }); }
-      if (keys || !foot.querySelector(".sx-expand-list")) focusOn(fresh[0]);      // a finger keeps its place; a keyboard goes on from the first new row
-      skyMeasure();
-    } else {
-      // what goes fades first, like everything else that is replaced here; then the box closes over the space
-      var going = [].slice.call(list.querySelectorAll(".sx-diritem"), V.X.first), shut = function () {
-        if (shutting !== shut) return;
-        shutting = null; going.forEach(function (n) { n.remove(); }); feet(); grow(area, from, 380); skyMeasure();
-        focusOn(foot.querySelector(".sx-expand-list")); bring($("sx-dir"));
-      };
-      shutting = shut;
-      if (calm.matches || !area.animate) shut();
-      else { going.forEach(function (n) { n.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 100, easing: "ease-in", fill: "forwards" }); }); setTimeout(shut, 100); }
-    }
-    save();
   }
 
   // ---------- the graphs: drawn in on the clock of the "Where Do You Rank?" curve (rank-chart.js) ----------
@@ -360,7 +327,7 @@
   // What is leaving fades (130 ms), the page changes while nothing is showing, and what is arriving rises into place
   // (340 ms). The wordmark stays where it is.
   var pending = null;
-  function settle() { if (pending) pending(); if (turning) turning(); if (shutting) shutting(); }          // something else is about to happen: finish the change now
+  function settle() { if (pending) pending(); if (turning) turning(); }          // something else is about to happen: finish the change now
   // A second tap on the button that was here must not press what took its place.
   var hushT = 0, hushTo = 0;
   function hush(ms) {
@@ -511,8 +478,6 @@
       case "pending": return ask({ kind: "pending", id: id });
       case "mode": return setMode(id);
       case "topic": return setTopic(+id);
-      case "expand": return setMore(true, keys);
-      case "collapse": return setMore(false);
       case "part": return setPart(id);
       case "dot": if (V.nearby(D, V.rowOf(D, id)).length > 1) return ask({ kind: "dots", id: id }); return S.focus === id ? ask({ kind: "read", id: id }) : mark(id, keys);
       case "outcome": if (S.focus !== id) mark(id); return ask({ kind: "read", id: id });
@@ -580,6 +545,6 @@
     if (target) failed(target);
   });
   var idle = window.requestIdleCallback || function (f) { setTimeout(f, 400); };
-  idle(function () { V.X.list.slice(0, V.X.first).forEach(function (d) { if (d.r) load(d.id).catch(function () {}); }); });
+  idle(function () { V.X.list.slice(0, 10).forEach(function (d) { if (d.r) load(d.id).catch(function () {}); }); });
   window.sxReady = first;
 })();
