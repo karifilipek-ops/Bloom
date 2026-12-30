@@ -226,6 +226,8 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius
 .info:hover, .info[aria-expanded="true"] { background: var(--accent); color: var(--accent-ink); }
 .info-pop { background: var(--text); color: #f1eff8; box-shadow: 0 4px 0 var(--accent-lip); border-radius: 10px; }
 .info-pop b { color: #ffffff; }
+@media (prefers-reduced-motion: no-preference) { .info-pop:not([hidden]) { animation: bm-note .18s cubic-bezier(.22, 1, .36, 1); } }      /* unrolls out of its own ? (calc.js), solid all the way: nothing shows through it. It goes at once */
+@keyframes bm-note { from { clip-path: inset(0 calc(100% - var(--from, 50%) - 14px) 100% calc(var(--from, 50%) - 14px) round 10px); } to { clip-path: inset(0 0 -4px 0 round 10px); } }
 
 /* tables */
 .tbl-wrap { overflow-x: auto; }
@@ -363,6 +365,11 @@ hr.rule { border-top-color: var(--panel-edge); }
   .faq .body, .method .body { padding: 13px 14px 15px 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .faq .body, .method .body { animation: none; } }
+body.clean:not(.rank) :is(.faq .body, .method .body, .test-info ol) { animation-duration: .56s; }      /* the words come in at the pace of the fold (calc.js) */
+/* folding away (calc.js): the - turns back into a + as the finger lifts, not when the fold ends */
+html body.clean main details.bm-folding > summary::after { content: "+"; }
+html body.clean main details.bm-folding:is(.more, .bf-guide) > summary::before { content: "+"; }
+html body.clean main details.bm-folding:is(.more, .bf-guide) > summary::after { content: none; }
 
 /* VO2 test card: "How to do the test" in purple, steps as numbered badges in a clean sans */
 .test-info summary {
@@ -742,6 +749,31 @@ body.clean .range-ends { font-size: 19px; }
 
 /* the answer under a slider: dark and big, a grey (not purple) underline */
 
+/* a choice being picked: the check is always there, folded to nothing (its width, and the 8px gap after it), so it opens and the
+   words glide over for it; the one before folds away at the same pace. The ring and the tint change together. At rest nothing differs. */
+html body.clean:not(.rank) main .seg:not(.hr-tiles):not(.seg-tab):not(.chips) button { transition: background .16s, border-color .16s, box-shadow .16s, transform .08s; }
+html body.clean:not(.rank) main .seg:not(.hr-tiles):not(.seg-tab):not(.chips) button::before {
+  content: ""; flex: none; width: 0; height: 16px; margin-right: -8px; border-radius: 4px; opacity: 0;
+  background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%231d1b2e' d='M9 2h2v2H9zM8 4h2v2H8zM7 5h2v2H7zM6 6h2v2H6zM5 7h2v2H5zM4 8h2v2H4zM3 7h2v2H3zM2 6h2v2H2zM1 5h2v2H1z'/%3E%3C/svg%3E") center / 10px no-repeat;
+  transition: width .2s cubic-bezier(.22, 1, .36, 1), margin-right .2s cubic-bezier(.22, 1, .36, 1), opacity .12s ease-out;
+}
+html body.clean:not(.rank) main .seg:not(.hr-tiles):not(.seg-tab):not(.chips) button[aria-pressed="true"]::before { width: 16px; margin-right: 0; opacity: 1; }
+@media (max-width: 560px) {
+  html body.clean:not(.rank) main .seg:not(.hr-tiles):not(.seg-tab):not(.chips) button::before { height: 14px; background-size: 9px; }
+  html body.clean:not(.rank) main .seg:not(.hr-tiles):not(.seg-tab):not(.chips) button[aria-pressed="true"]::before { width: 14px; }
+}
+@media (max-width: 380px) {
+  html body.clean:not(.rank) main .seg:not(.hr-tiles):not(.seg-tab):not(.chips) button::before { height: 12px; background-size: 8px; }
+  html body.clean:not(.rank) main .seg:not(.hr-tiles):not(.seg-tab):not(.chips) button[aria-pressed="true"]::before { width: 12px; }
+}
+html body.clean:not(.rank) main .seg.hr-tiles button { transition: background .16s, border-color .16s, box-shadow .16s, transform .08s; }
+html body.clean:not(.rank) main .seg.hr-tiles button[aria-pressed="true"]::after { animation: bm-tick .2s cubic-bezier(.22, 1, .36, 1); }
+@keyframes bm-tick { from { opacity: 0; scale: .5; } }
+@media (prefers-reduced-motion: reduce) {
+  html body.clean:not(.rank) main .seg button, html body.clean:not(.rank) main .seg button::before { transition: none !important; }
+  html body.clean:not(.rank) main .seg.hr-tiles button::after { animation: none !important; }
+}
+
 /* ---------- visual weight: information is flat, inputs are a plain border, choices go purple, Calculate stays raised ---------- */
 body.clean .stat, body.clean .big, body.clean .tdee-fig, body.clean .part, body.clean .callout, body.clean .tbl-wrap,
 body.clean .test-info, body.clean .bf-card:not(.photo), body.clean .goal-target, body.clean .next-card {
@@ -772,6 +804,23 @@ body.clean .seg:not(.hr-tiles) button[aria-pressed="true"]::before {   /* the sm
   background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%231d1b2e' d='M9 2h2v2H9zM8 4h2v2H8zM7 5h2v2H7zM6 6h2v2H6zM5 7h2v2H5zM4 8h2v2H4zM3 7h2v2H3zM2 6h2v2H2zM1 5h2v2H1z'/%3E%3C/svg%3E") center / 10px no-repeat;
 }
 body.clean .seg.hr-tiles button:not([aria-pressed="true"]) { border-color: #c9cad2; box-shadow: 0 3px 0 var(--tile-lip); }   /* selected Tiny card: unchanged */
+
+/* ---------- pressed: every control answers the finger before it lifts (layout.js lets an iPhone show it) ----------
+   Where Do You Rank has its own. Flat choices take the tint and dip; the tiles go down on their lip. */
+html body.clean:not(.rank) main .seg button { transition: background .1s, transform .08s; }
+html body.clean:not(.rank) main .seg:not(.hr-tiles):not(.seg-tab) button:active:not(:disabled) { background: var(--lav-soft); transform: translateY(2px); }
+html body.clean:not(.rank) main .seg.seg-tab button[aria-pressed="false"]:active { background: rgba(255, 255, 255, .6); }
+html body.clean:not(.rank) main .seg.hr-tiles button:active { transform: translateY(2px); }
+html body.clean:not(.rank) main .seg.hr-tiles button:not([aria-pressed="true"]):active { background: var(--lav-soft); box-shadow: 0 1px 0 var(--tile-lip); }
+html body.clean main .info { transition: background .1s, transform .08s; }
+html body.clean main .info:active { background: var(--accent); transform: translateY(1px); }
+html body.clean main .bf-card.photo { transition: transform .08s, box-shadow .08s; }
+html body.clean main .bf-card.photo[aria-pressed="false"]:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--tile-lip); }
+html body.clean main :is(.faq, .method) summary, html body.clean main details.more > summary { transition: background .1s; }
+html body.clean main :is(.faq summary, .method summary, details.more > summary):active { background: var(--lav-soft); }
+@media (prefers-reduced-motion: reduce) {      /* the tint stays: it is the answer; nothing moves */
+  html body.clean main :is(.seg button, .info, .bf-card.photo):active { transform: none !important; }
+}
 
 /* ---------- errors: impossible to miss, at the field ---------- */
 body.clean .form-error.at-button {

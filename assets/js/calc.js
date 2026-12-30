@@ -156,7 +156,7 @@ window.Bloom = (function () {
   // format (commas, decimals, units and surrounding words). Runs whenever results are shown.
   var COUNT_SEL = ".v, .tl-v, .note, .gauge-pin, .gauge-tick, .legend strong, .stack > div, .tbl tbody td:not(:first-child)";
   var NUM_RE = /\d[\d,]*(?:\.\d+)?/g, countAnim = null;
-  function countUp(root) {
+  function countUp(root, when) {      // when(go): holds the numbers at their start until go() is called
     if (countAnim) countAnim.finish();
     if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var jobs = [];
@@ -181,7 +181,9 @@ window.Bloom = (function () {
     // Recalculating with the same inputs: nothing would move, so count up from zero again.
     var same = jobs.every(function (j) { return j.from.every(function (v, n) { return v === j.to[n].v; }); });
     if (same) jobs.forEach(function (j) { j.from = j.to.map(function () { return 0; }); });
+    var at = 0;
     function paint(k) {
+      at = k;
       jobs.forEach(function (j) {
         var n = 0;
         j.node.nodeValue = k >= 1 ? j.text : j.tpl.replace(/#/g, function () {
@@ -190,7 +192,7 @@ window.Bloom = (function () {
         });
       });
     }
-    var t0 = null, raf, DUR = 900;
+    var t0 = null, raf, DUR = when ? 750 : 900, over = false;
     function step(now) {
       if (t0 == null) t0 = now;
       var k = Math.min(1, (now - t0) / DUR);
@@ -198,8 +200,25 @@ window.Bloom = (function () {
       if (k < 1) raf = requestAnimationFrame(step); else countAnim = null;
     }
     paint(0);
-    raf = requestAnimationFrame(step);
-    countAnim = { finish: function () { cancelAnimationFrame(raf); paint(1); countAnim = null; } };
+    countAnim = { finish: function () { over = true; cancelAnimationFrame(raf); paint(1); countAnim = null; },
+      // reads the finished numbers without ending the count: they are in place only while `read` runs, never on screen
+      peek: function (read) { var k = at; paint(1); try { return read(); } finally { paint(k); } } };
+    function go() { if (!over) raf = requestAnimationFrame(step); }
+    if (when) when(go); else go();
+  }
+  // The page glides to the result first, and its numbers start as the headline card comes into the upper half of the screen (or the
+  // page has stopped, wherever that is): counting while it was still on its way, most of it was over before anyone could look.
+  function landed(card) {
+    return function (then) {
+      var last = null, same = 0, began = performance.now();
+      (function look() {
+        requestAnimationFrame(function () {
+          var top = card.getBoundingClientRect().top;
+          same = top === last ? same + 1 : 0; last = top;
+          if (top < window.innerHeight * 0.45 || same > 5 || performance.now() - began > 900) then(); else look();
+        });
+      })();
+    };
   }
 
   // "What's this?" buttons: <button class="info" aria-controls="id"> opens the .info-pop with that id.
@@ -218,10 +237,28 @@ window.Bloom = (function () {
       var open = btn.getAttribute("aria-expanded") !== "true";
       closeInfo(btn);
       btn.setAttribute("aria-expanded", open ? "true" : "false");
-      document.getElementById(btn.getAttribute("aria-controls")).hidden = !open;
+      var note = document.getElementById(btn.getAttribute("aria-controls")), at = btn.getBoundingClientRect();
+      note.hidden = !open;
+      if (open) note.style.setProperty("--from", Math.round(at.left + at.width / 2 - note.getBoundingClientRect().left) + "px");
     } else closeInfo(); // a tap anywhere else, including on the explanation, closes it
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeInfo(); });
+
+  // An answer, a guide or a breakdown opens up under its heading and folds away again, pushing the page along with it: at
+  // the unhurried pace Tony picked (30 Dec 2026). Where Do You Rank and the Supplement Research Index answer their own headings first, so they are skipped.
+  // A second tap part-way turns it round from where it is.
+  document.addEventListener("click", function (e) {
+    var s = e.target.closest ? e.target.closest("main details > summary") : null, d = s && s.parentNode;
+    if (!s || e.defaultPrevented || !d.animate || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    e.preventDefault();
+    var open = !d.open || d.classList.contains("bm-folding"), from = d.offsetHeight, to;
+    if (!d.open) d._shut = from;
+    if (d._fold) d._fold.cancel();
+    d.classList.toggle("bm-folding", !open); d.open = true;
+    to = open ? d.offsetHeight : d._shut || s.offsetHeight + d.offsetHeight - d.clientHeight;
+    var clip = "inset(0 -8px 0)", a = d._fold = d.animate([{ height: from + "px", clipPath: clip }, { height: to + "px", clipPath: clip }], { duration: open ? 600 : 480, easing: "cubic-bezier(.22, 1, .36, 1)" });
+    a.onfinish = function () { d._fold = null; if (!open) d.open = false; d.classList.remove("bm-folding"); };
+  });
 
   // "- value +" steppers around a weight field (<div class="stepper" data-step-lb data-step-kg>): a tap moves the
   // value one step, holding keeps going, and typing in the middle still works. The first tap on an empty field
@@ -259,27 +296,47 @@ window.Bloom = (function () {
     return $$("input:not(.dial-exact), select, .seg[data-name]", results.closest("form")).filter(function (e) { return !results.contains(e); })
       .map(function (e) { return e.classList.contains("seg") ? e.dataset.value : e.value; }).join("|");
   }
-  var shownFor = null;
+  var shownFor = null, leaving = null;
+  // They fade first, then the page closes up while nothing shows, and what was below rises into their place: a step inside a newer tool.
+  function putAway(results) {
+    if (leaving) return;
+    var box = results.getBoundingClientRect();
+    if (!results.animate || box.top > window.innerHeight || box.bottom < 0 || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { results.hidden = true; return; }
+    results.inert = true;
+    leaving = results.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 130, easing: "ease-in", fill: "forwards" });
+    leaving.onfinish = function () {
+      results.hidden = true; keepUp(results);
+      for (var n = results.closest("form").nextElementSibling; n; n = n.nextElementSibling) {
+        if (n.getBoundingClientRect().top > window.innerHeight) break;
+        n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" });
+        n.animate([{ transform: "translateY(12px)" }, { transform: "none" }], { duration: 340, easing: "cubic-bezier(.22, 1, .36, 1)" });
+      }
+    };
+  }
+  function keepUp(results) { if (leaving) { leaving.onfinish = null; leaving.cancel(); leaving = null; results.inert = false; } }
   function hideWhenStale(results) {
     var form = results.closest("form");
     if (!form) return;
     if (shownFor === null) ["input", "change", "click"].forEach(function (ev) {
-      form.addEventListener(ev, function () { if (!results.hidden && answers(results) !== shownFor) results.hidden = true; });
+      form.addEventListener(ev, function () { if (!results.hidden && answers(results) !== shownFor) putAway(results); });
     });
     shownFor = answers(results);
   }
 
   function show(el, stay) {                            // stay: put back as it was (Back button), so no count-up and no scrolling
-    el.hidden = false;
+    keepUp(el); el.hidden = false;
     hideWhenStale(el);
     if (stay || refilling) return;
-    countUp(el);
+    var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     // Go to the result unless its headline card is already fully in view (a short or sideways screen, a phone keyboard).
     var main = el.querySelector(".big.main") || el, vv = window.visualViewport;
     var seen = Math.min(window.innerHeight, vv ? vv.height * vv.scale : Infinity);
-    if (main.getBoundingClientRect().bottom > seen || el.getBoundingClientRect().top > seen * 0.75) {
-      var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-      el.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+    var away = main.getBoundingClientRect().bottom > seen || el.getBoundingClientRect().top > seen * 0.75;
+    if (away) el.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+    countUp(el, away && !still ? landed(main) : null);
+    if (!still && el.animate) {      // it arrives the way a step does inside every newer tool
+      el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" });
+      el.animate([{ transform: "translateY(12px)" }, { transform: "none" }], { duration: 340, easing: "cubic-bezier(.22, 1, .36, 1)" });
     }
   }
 
@@ -291,7 +348,7 @@ window.Bloom = (function () {
   function keeps() { return document.getElementById("form") && document.getElementById("results") && !window.BloomFiber && !window.BMSaveSource; }
   window.addEventListener("pagehide", function () {
     if (!keeps()) return;
-    var form = document.getElementById("form"), a = { shown: !document.getElementById("results").hidden, choices: {}, fields: {} };
+    var form = document.getElementById("form"), a = { shown: !document.getElementById("results").hidden && !leaving, choices: {}, fields: {} };
     $$(".seg[data-name]", form).forEach(function (g) { a.choices[g.dataset.name] = g.dataset.value; });
     $$("input[id], select[id]", form).forEach(function (e) { if (!e.hasAttribute("data-unset") && !(window.BMWeighinHeld && BMWeighinHeld(e))) a.fields[e.id] = e.value; });   // never a member's weigh-in
     try { sessionStorage.setItem(KEEP, JSON.stringify(a)); } catch (e) {}
@@ -448,6 +505,7 @@ window.Bloom = (function () {
   return {
     bodyFat: bodyFat, LB_PER_KG: LB_PER_KG, $: $, $$: $$, num: num, fmt: fmt, seg: seg,
     unitSystem: unitSystem, convert: convert, KM_PER_MI: KM_PER_MI, weightKg: weightKg, heightCm: heightCm, show: show, error: error, store: store,
-    finishCount: function () { if (countAnim) countAnim.finish(); }   // jump result numbers to their final values (used by Save)
+    finishCount: function () { if (countAnim) countAnim.finish(); },   // jump result numbers to their final values
+    finalNumbers: function (read) { return countAnim ? countAnim.peek(read) : read(); }   // read() sees the final values while the count goes on (used by Save)
   };
 })();
