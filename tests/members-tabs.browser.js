@@ -237,7 +237,10 @@ const barState = (p) => p.evaluate(() => {
   // On every page: where the indicator was on its last frame, and what each frame of an arrival shows.
   const WATCH = () => {
     const pill = () => { const e = document.querySelector(".mb-pill"); return e ? e.getBoundingClientRect().left : null; };
-    addEventListener("pagehide", () => sessionStorage.setItem("__left", JSON.stringify({ path: location.pathname, x: pill() })));
+    addEventListener("pagehide", () => sessionStorage.setItem("__left", JSON.stringify({ path: location.pathname, x: pill(), told: (JSON.parse(sessionStorage.getItem("bm.mbGo") || "null") || {}).x })));
+    // the character: where he is as the real room is made, and as its page is left
+    let R; Object.defineProperty(window, "BMRoom", { configurable: true, get: () => R, set: (v) => { const mount = v.mount; R = Object.assign({}, v, { mount: function () { const r = mount.apply(v, arguments), s = r._state(); window.__spot = [s.x, s.y].map(Math.round).join();
+      addEventListener("pagehide", () => { const e = r._state(); sessionStorage.setItem("__spot", [e.x, e.y].map(Math.round).join()); }); return r; } }); } });
     const t = window.__trip = { frames: [], vt: false, done: false };
     addEventListener("pagereveal", (e) => {
       if (!e.viewTransition) { t.done = true; return; }
@@ -278,12 +281,12 @@ const barState = (p) => p.evaluate(() => {
     const m = await member(b, { seed, tester: true, width: 390, phone: true }); const p = m.page; await m.ctx.addInitScript(WATCH);
     await p.goto(m.BASE + "/profile/"); await sleep(2800);
     for (const k of ["weight", "calc", "profile"]) { await p.click(`.mb-tab[href='${TABS[k][0]}']`); await sleep(2200); }     // each has its last view
-    const spot = () => p.evaluate(() => { const r = JSON.parse(sessionStorage.getItem("bm.mbSnap:room")); return r && [Math.round(r.x), Math.round(r.y)].join(); });
-    await trip(p, "Profile > Weight", 1, tap(p, "weight")); const was = await spot();
+    await trip(p, "Profile > Weight", 1, tap(p, "weight")); const was = await p.evaluate(() => sessionStorage.getItem("__spot"));
     await trip(p, "Weight > Calculators", 1, tap(p, "calc"));
     ok(await p.evaluate(() => !document.querySelector(".tagline .caret, .typing") && !document.documentElement.classList.contains("loading")), "home arrives whole: it doesn't play its first-visit entrance after the slide");
     await trip(p, "Calculators > Profile", -1, tap(p, "profile"));
-    ok(was && (await p.evaluate(() => document.querySelector(".pf-room canvas") != null)) && was === (await spot()), "the character stands where he was left (" + was + ")");
+    await p.waitForFunction(() => window.__spot, null, { timeout: 5000 }).catch(() => {}); const now = await p.evaluate(() => window.__spot);
+    ok(was && was === now, "the character stands where he was left (" + was + " > " + now + ")");
     await trip(p, "Back to Calculators", 1, () => p.goBack()); await trip(p, "Forward to Profile", -1, () => p.goForward());
     await trip(p, "Profile > Calculators", 1, tap(p, "calc"));
     const tile = "main.home > .panel a[href='/trending-weight-tracker/']";
@@ -300,6 +303,12 @@ const barState = (p) => p.evaluate(() => {
     const m = await member(b, { seed, tester: true, width: 390, phone: true }); const p = m.page; await m.ctx.addInitScript(WATCH);
     await p.goto(m.BASE + "/profile/"); await sleep(2800);
     await p.route(/\/trending-weight-tracker\/$/, async (r) => { await sleep(1500); r.fallback().catch(() => {}); });
+    // a page too busy to draw: on screen the indicator goes on moving, so the next page must be told where it really is, not
+    // where the busy page last drew it (it jumped back to its start there)
+    await p.evaluate(() => { document.querySelector(".mb-tab[href='/habits/']").click(); requestAnimationFrame(() => setTimeout(() => { const t = performance.now(); while (performance.now() - t < 500); }, 0)); });
+    await p.waitForURL(at("habits")); await sleep(2200);
+    const told = await p.evaluate(() => JSON.parse(sessionStorage.getItem("__left")).told); ok(told > 40, "a busy page: the next one is told where the indicator is on screen (" + Math.round(told) + ", from 25), so it never jumps back");
+    await p.goto(m.BASE + "/profile/"); await sleep(2800);
     // a next page that takes a moment: the indicator is already on its way, and the arrival takes it from there
     await trip(p, "a slow Weight", 1, tap(p, "weight"));
     const got = await p.evaluate(() => JSON.parse(sessionStorage.getItem("__left")).x); ok(got > 100, "a slow Weight: the indicator had set off while the page loaded (at " + Math.round(got) + ", from 25)");

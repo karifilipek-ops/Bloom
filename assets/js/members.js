@@ -275,7 +275,7 @@
   }
   window.addEventListener("pageshow", function (e) {
     if (bar) delete bar.dataset.going;
-    if (e.persisted) { clearTimeout(giveUp); if (!rootHas("mb-go")) tidy(); if (bar) pillTo(bar.querySelector('.mb-tab[aria-current="page"]')); }
+    if (e.persisted) { swapped = false; clearTimeout(giveUp); if (!rootHas("mb-go")) tidy(); if (bar) pillTo(bar.querySelector('.mb-tab[aria-current="page"]')); }
     // back/forward from the browser's page cache: if the account changed since, this page is someone else's; reload it
     if (e.persisted && document.documentElement.classList.contains("mb-on")) {
       var s = null; try { s = JSON.parse(sessionStorage.getItem(SHELL) || "null"); } catch (x) {}
@@ -326,12 +326,17 @@
   // grow (below); only the indicator slides then. Without the browser's page transition the new page makes the last few
   // steps of the trip by itself; with reduced motion none of this runs.
   var GO = "bm.mbGo", GO_MS = 420, GO_EASE = "cubic-bezier(.3, 0, .1, 1)", DRIFT_MS = 900, TAKEOFF = 26, LEAN = 10;
-  var ORDER = ["profile", "weight", "habits", "calc"], cameBy = null, lastLink = null, leans = [], moved = [];
+  var ORDER = ["profile", "weight", "habits", "calc"], cameBy = null, lastLink = null, leans = [], moved = [], off = {}, swapped = false;
   var pageMoves = "onpagereveal" in window && !!document.startViewTransition;
   function rootHas(c) { return document.documentElement.classList.contains(c); }
   function pillX() {                                      // where the indicator is right now, in the bar
     var p = bar && bar.querySelector(".mb-pill"); if (!p || !bar.offsetHeight || p.style.visibility === "hidden") return null;
-    return p.getBoundingClientRect().left - bar.getBoundingClientRect().left - bar.clientLeft;
+    // a busy page's own clock stands still while the indicator goes on moving on screen: read it by the real time
+    var m = p.getAnimations().filter(function (x) { return x === off.move && x.playState === "running"; })[0], s = m && m.startTime, now = performance.now(), x;
+    if (m && (s != null || off.at)) m.currentTime = Math.min(DRIFT_MS - 1, Math.max(0, now - (s != null ? s : off.at)));
+    x = p.getBoundingClientRect().left - bar.getBoundingClientRect().left - bar.clientLeft;
+    if (m && s != null) m.startTime = s;
+    return x;
   }
   function pillRest(a) { var s = a && a.querySelector(".mb-tslot"); return s ? s.getBoundingClientRect().left - bar.getBoundingClientRect().left - bar.clientLeft : null; }
   function pillMove(frames, o) {
@@ -347,8 +352,9 @@
   function setOff(a, lean) {
     var from = pillX(), to = pillRest(a), here = tabFor(); pillTo(a);
     if (reduced || from == null || to == null || !bar.animate) return;
-    var d = to - from, off = Math.min(Math.abs(d) * .4, TAKEOFF) * (d < 0 ? -1 : 1);
-    pillMove([{ x: from, at: 0, ease: "cubic-bezier(.2, .8, .4, 1)" }, { x: from + off, at: .14, ease: "cubic-bezier(.3, .3, .4, 1)" }, { x: to, at: 1 }], { duration: DRIFT_MS });
+    var d = to - from, jump = Math.min(Math.abs(d) * .4, TAKEOFF) * (d < 0 ? -1 : 1), o = off = { at: 0 };
+    requestAnimationFrame(function () { o.at = performance.now(); });
+    off.move = pillMove([{ x: from, at: 0, ease: "cubic-bezier(.2, .8, .4, 1)" }, { x: from + jump, at: .14, ease: "cubic-bezier(.3, .3, .4, 1)" }, { x: to, at: 1 }], { duration: DRIFT_MS });
     leans.forEach(function (x) { x.cancel(); }); leans = [];
     if (!lean || a.dataset.tab === here) return;
     var way = ORDER.indexOf(a.dataset.tab) > ORDER.indexOf(here) ? -1 : 1;
@@ -388,6 +394,7 @@
   // the header (and home's wordmark) belongs to the page, and travels with it.
   function leave(e) {
     if (!rootHas("mb-on") || !bar || !tabFor()) return;
+    if (e.type === "pageswap") swapped = !!e.viewTransition; else if (swapped) return;     // the screen froze at pageswap: that is where the indicator is
     try { sessionStorage.setItem(GO, JSON.stringify({ tab: tabFor(), path: location.pathname, y: window.scrollY || 0, x: pillX(), t: Date.now() })); } catch (x) {}
     if (e.type !== "pageswap" || !e.viewTransition || reduced) return;
     var to = null; try { to = new URL(e.activation.entry.url).pathname; } catch (x) { if (lastLink && Date.now() - lastLink.t < 30000) to = lastLink.path; }
