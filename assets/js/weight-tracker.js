@@ -648,7 +648,7 @@
   // stars, the character, an open form) stays as it is.
   function pickRange() {
     var card = root.querySelector(".wt-trend");
-    if (!card || !res) return render();
+    if (!card || !res || !LAND && !(resKey && resKey.entries === S.entries && resKey.today === today())) return render();   // new weigh-ins or a new day: everything
     var fresh = document.createElement("div"); fresh.innerHTML = LAND ? landing() : trendCard();
     card.querySelectorAll("[data-range]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.range === ui.range)); });
     [".wt-chg", ".mb-exhead .mb-small", ".wt-caption"].forEach(function (q) { var a = root.querySelector(q), b = fresh.querySelector(q); if (a && b) a.textContent = b.textContent; });
