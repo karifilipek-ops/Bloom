@@ -1,7 +1,7 @@
 // Profile accessibility (P3): 48px hit boxes, focus rings, tab order, headings and titles, focus kept across redraws,
 // named dialogs, label-in-name, the units preference, and scoped axe on every profile view and sheet.
 // Synthetic data on the in-memory stand-in (tests/members-harness.js). Needs the site served on BASE.
-// Run: node tests/a11y-members.browser.js   (shard 'members' in tests/run-browser.js)
+// Run: node tests/a11y-members.browser.js   (shard 'flows' in tests/run-browser.js)
 "use strict";
 const { chromium } = require("playwright");
 const { member, SEEDS } = require("./members-harness");
