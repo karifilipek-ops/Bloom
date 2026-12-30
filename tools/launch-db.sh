@@ -94,7 +94,19 @@ preflight() { P -A -F '|' -f supabase/ops/preflight_production.sql; }
 
 # ---- 1: preflight BEFORE ----
 say "1: preflight before (read only)"
-PRE="$OUT/preflight-before.txt"; [ "$MODE" = apply ] && PRE="$OUT/preflight-before-apply.txt"
+# An earlier run of --apply that stopped partway leaves production marked, with some of the new versions recorded. Then the
+# schema rightly differs from the fixture, and this run carries on from there. Nothing saved earlier is overwritten.
+fresh_name() { local f="$1"; [ -e "$f" ] && f="${f%.*}-$(date -u +%H%M%S).${f##*.}"; printf %s "$f"; }
+resuming() {
+  [ "$(P1 "select name from bm_private.environment" 2>/dev/null)" = production ] || return 1
+  local got want v new=0
+  got=$(P1 "select string_agg(version, ' ' order by version) from supabase_migrations.schema_migrations" 2>/dev/null) || return 1
+  want=" $(sed -nE 's/^\| ([0-9]{14}) \|.*/\1/p' supabase/migrations/README.md | tr '\n' ' ') "
+  for v in $got; do case "$want" in *" $v "*) ;; *) return 1;; esac; [ "$v" -gt 20261204000000 ] && new=$((new+1)); done
+  [ "$new" -gt 0 ]
+}
+RESUME=""; if [ "$MODE" = apply ] && resuming; then RESUME=1; echo "An earlier run stopped partway. This one carries on from there."; fi
+PRE="$OUT/preflight-before.txt"; [ "$MODE" = apply ] && PRE=$(fresh_name "$OUT/preflight-before-apply.txt")
 preflight > "$PRE" || fail L7.2 "preflight failed"
 grep -qx 'preflight|transaction_read_only|on' "$PRE" && pass L7.2 "read only, saved to $(basename "$PRE")" || fail L7.2 "preflight was not read only"
 if grep -qx 'environment marker|bm_private.environment|staging' "$PRE"; then echo "REFUSED: this database is marked staging."; fail L7.2 "marked staging"; fi
@@ -106,7 +118,8 @@ if [ "$MODE" = apply ]; then
   [ -f "$FIXTURE" ] || fail S17 "no $FIXTURE: run --schema-only first"
   node tools/normalize-prod-schema.mjs "$TMP/raw.sql" "$TMP/now.sql" >/dev/null || fail S17 "the normaliser refused the dump"
   h1=$(shasum -a 256 "$FIXTURE" 2>/dev/null || sha256sum "$FIXTURE"); h2=$(shasum -a 256 "$TMP/now.sql" 2>/dev/null || sha256sum "$TMP/now.sql")
-  [ "${h1%% *}" = "${h2%% *}" ] && pass S17 "production's schema still matches the replayed fixture (sha256 ${h1:0:12})" || fail S17 "production's schema changed since --schema-only: run --schema-only again and send the new file. Nothing changed."
+  if [ -n "$RESUME" ]; then pass S17 "carrying on after an earlier run (that run checked the schema before it changed anything)"
+  else [ "${h1%% *}" = "${h2%% *}" ] && pass S17 "production's schema still matches the replayed fixture (sha256 ${h1:0:12})" || fail S17 "production's schema changed since --schema-only: run --schema-only again and send the new file. Nothing changed."; fi
 else
   node tools/normalize-prod-schema.mjs "$TMP/raw.sql" "$FIXTURE" || fail S17 "the normaliser refused the dump"
   c1=$(grep -c '^CREATE SCHEMA public;' "$FIXTURE"); c2=$(grep -cE '^\\(un)?restrict' "$FIXTURE"); c3=$(grep -c 'COMMENT ON SCHEMA public' "$FIXTURE")
@@ -116,7 +129,7 @@ if [ "$MODE" = schema ]; then say "Read-only part done. Nothing changed. Send te
 
 # ---- 2: backups (disaster recovery only) ----
 say "2: backups (kept in $OUT, never in the repo)"
-D=$(date -u +%Y-%m-%d)
+D=$(date -u +%Y-%m-%d); { [ -e "$OUT/prod-schema-$D.sql" ] || [ -e "$OUT/prod-data-$D.sql" ]; } && D="$D-$(date -u +%H%M%S)"
 PGOPTIONS="-c default_transaction_read_only=on" pg_dump --schema-only --no-owner --schema=public --schema=auth --schema=storage -f "$OUT/prod-schema-$D.sql" "$PROD_DB_URL" 2>"$TMP/b1.err" || { mask < "$TMP/b1.err" | tail -3; fail L7.1 "schema backup failed"; }
 PGOPTIONS="-c default_transaction_read_only=on" pg_dump --data-only --no-owner --schema=public -f "$OUT/prod-data-$D.sql" "$PROD_DB_URL" 2>"$TMP/b2.err" || { mask < "$TMP/b2.err" | tail -3; fail L7.1 "data backup failed"; }
 chmod 600 "$OUT"/prod-*.sql
@@ -128,7 +141,7 @@ say "Nothing on production has changed yet. The next steps add the new tables an
 if [ -z "$TEST_MODE" ]; then printf 'Type LAUNCH and press Enter to go on (anything else stops here): '; IFS= read -r ok; [ "$ok" = "LAUNCH" ] || { echo "Stopped. Nothing changed."; finish 0; }; fi
 
 # at LAUNCH time, check once more that production's schema is still the one the session replayed
-if [ "$MODE" = apply ]; then
+if [ "$MODE" = apply ] && [ -z "$RESUME" ]; then
   PGOPTIONS="-c default_transaction_read_only=on" pg_dump --schema-only --no-owner --schema=public -f "$TMP/raw2.sql" "$PROD_DB_URL" || fail S17 "schema dump failed"
   node tools/normalize-prod-schema.mjs "$TMP/raw2.sql" "$TMP/now2.sql" >/dev/null || fail S17 "the normaliser refused the dump"
   h1=$(shasum -a 256 "$FIXTURE" 2>/dev/null || sha256sum "$FIXTURE"); h3=$(shasum -a 256 "$TMP/now2.sql" 2>/dev/null || sha256sum "$TMP/now2.sql")

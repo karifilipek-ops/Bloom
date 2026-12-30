@@ -154,7 +154,10 @@ section("(2) production schema snapshot", () => {
   report(!bad.length, "(2) the fixture lint: no " + "CREATE SCHEMA public;, COMMENT ON SCHEMA public, \\restrict/\\unrestrict, data or auth/storage schema line" + (bad.length ? " (found: " + bad.join(", ") + ")" : ""));
   const P2 = fresh("p2");
   psql(P2, shapes.stub());
-  const e1 = errOf(() => asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", P2], text));
+  // production runs Postgres 17: on 17 the file is restored exactly as it is; an older server doesn't know these two words
+  const v17 = Number(q1(P2, "show server_version_num")) >= 170000;
+  const forServer = v17 ? text : text.replace(/^SET transaction_timeout = 0;\n/m, "").replace(/,MAINTAIN\b/g, "");
+  const e1 = errOf(() => asPg(["psql", "-q", "-X", "-v", "ON_ERROR_STOP=1", P2], forServer));
   report(!e1, "(2) psql -v ON_ERROR_STOP=1 restores the fixture on a fresh stub with exit 0" + (e1 ? ": " + firstErr(e1) : ""));
   const e2 = e1 ? "skipped: the restore failed" : errOf(() => psql(P2, MIG));
   report(!e2, "(2) every migration applies on top of the restored production schema" + (e2 ? ": " + firstErr(e2) : ""));

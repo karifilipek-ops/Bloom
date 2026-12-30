@@ -117,7 +117,8 @@ real production schema instead.
 
 **If (C) stops partway.** The site keeps running the old code (the launch PR is not merged), so visitors are not
 affected, and every step is safe to run again: fix the cause, then run `--apply` again (repair is skipped once done,
-`db push` applies only what is missing). By step:
+`db push` applies only what is missing). The script sees the earlier run by itself, skips the schema hash (the schema
+now differs on purpose) and never overwrites that run's backup. By step:
 - before LAUNCH (preflight, hash, backups): nothing changed. Run `--schema-only` again if the hash differed.
 - marker or extensions: the marker row or an extension may exist; both are wanted and harmless. Re-run.
 - repair: version rows recorded without schema changes; harmless. Re-run.
@@ -390,6 +391,11 @@ The session's run of the database path on local Postgres 16 (throwaway databases
 ## Rehearsal results
 
 Filled in during Phase 2. Every row must read PASS before Phase 3.
+
+2026-12-30, session, move (B): `tools/rehearse.sh` on local Postgres 17.12 with production's own schema
+(`tests/fixtures/prod-schema.sql`, sha256 de277b618ea3): rows S17, 2 to 9, AC and 26 PASS (26 without the extension and
+storage rows, which a local server can't have). `tools/launch-db.sh --apply` on a copy with production's exact default
+privileges and sample rows: every row PASS, all rows unchanged; stopped partway and run again: PASS, first backup kept.
 
 | # | Check | Date | Who | Result |
 |---|---|---|---|---|
