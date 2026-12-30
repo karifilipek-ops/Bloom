@@ -86,6 +86,9 @@ const STARTS_AGE = /^\s*(?:or older|years? (?:old|or older|and (?:over|older|up)
 const ENDS_AGE = /\b(?:at least|aged|must be)\s*$/i;
 // after an 'at least' literal: + <one expression> + a literal that starts with a unit (so not an age)
 const UNIT_AFTER = /^\s*\+\s*[\w.$]+(?:\([^()"'`]*\))?\s*\+\s*["'`](?:\\u00a0|\s)*(?:%|kg|lb|g\b|g\/|mg|cal|kcal|calories|cm|in\b|min|reps|sets|days|weeks)/i;
+// The one age that is an answer, not a limit: the visitor's own, on 1-Rep Max's ruler ("30 years old"). Only its drawing and its unit's one definition are left out.
+const OWN_AGE = [/<div class="dial" id="you-dial"><svg [\s\S]*?<\/svg>(?=\s*<\/div>)/g, /\bwhat: "age", word: "years old"/g];
+const ownAge = (t) => OWN_AGE.reduce((s, rx) => s.replace(rx, " "), t);
 function ageScan(f, t, isJs) {
   const bad = [], found = [];
   for (const m of t.matchAll(AGE_RX)) {
@@ -115,8 +118,8 @@ function ageScan(f, t, isJs) {
   const js = tracked("assets/js").filter((f) => /\.m?js$/.test(f) && !f.startsWith("assets/js/vendor/"));
   const bad = [], seen = { [MIN]: 0, [PH]: 0 };
   const add = (r) => { bad.push(...r.bad); r.found.forEach((n) => seen[n]++); };
-  for (const f of html) add(ageScan(f, plain(read(f)), false));
-  for (const f of js) add(ageScan(f, read(f), true));
+  for (const f of html) add(ageScan(f, plain(ownAge(read(f))), false));
+  for (const f of js) add(ageScan(f, ownAge(read(f)), true));
   ok(!bad.length, "every age phrase in " + html.length + " pages and " + js.length + " scripts is " + MIN + " (accounts) or " + PH + " (photos)" + list(bad));
   ok(seen[MIN] >= 2 && seen[PH] >= 3, "the scan found the known age phrases (" + seen[MIN] + " at " + MIN + ", " + seen[PH] + " at " + PH + ")");
 }
@@ -139,6 +142,8 @@ function ageScan(f, t, isJs) {
   ];
   const missed = caught.filter(([k, t]) => !ageScan("sample", t, k === "script").bad.length).map(([, t]) => t);
   ok(!missed.length, "the scan catches '<n>+', 'at least <n>', 'over <n>', '<n> years old/or older/and over', 'aged', 'under' and age phrases built in scripts (" + caught.length + " samples)" + list(missed));
+  const dial = '<div class="dial" id="you-dial"><svg viewBox="0 0 1 1"><text>30</text><text>years old</text></svg></div>';
+  ok(!ageScan("sample", plain(ownAge(dial)), false).bad.length && ageScan("sample", plain(ownAge(dial + "<p>Anyone 13 years old can join.</p>")), false).bad.length === 1 && ageScan("sample", plain(ownAge(dial.replace("you-dial", "other"))), false).bad.length === 1 && ageScan("sample", ownAge('row: { what: "age", word: "years old" }; msg = n + " years old";'), true).bad.length === 1, "the visitor's own age on the ruler is no limit, and a wrong limit beside it is still caught");
   const fine = [
     ["page", "You must be " + MIN + " or older to create an account, and " + PH + " or older to use Progress photos."],
     ["page", "Do at least 3 sets of 8 reps; rest over 2 minutes; under 30 minutes a day."],

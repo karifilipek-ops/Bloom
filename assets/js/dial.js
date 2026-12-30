@@ -1,5 +1,5 @@
-/* Bodymath: the ruler for choosing a number with a thumb. On "Where Do You Rank?" and the 1-Rep Max page it has a stepper for reps under it;
-   on Muscle Gain Potential it stands alone, once for each measurement and once for the years of training.
+/* Bodymath: the ruler for choosing a number with a thumb. On "Where Do You Rank?" and the 1-Rep Max page it has a stepper for reps under it (or,
+   for bodyweight, one for age); on Muscle Gain Potential it stands alone, once for each measurement and once for the years of training.
    Tony's approved "01D, option C" (Dec 2026): the drawing's coordinates and the movement's timings are his reference's.
    mount() is the control: it holds a number (and reps) and says when the visitor changes one. The page owns the form, the units and the rules.
    attach() is mount() for a calculator page: it keeps the page's own hidden boxes and buttons saying the same as the ruler.
@@ -14,7 +14,9 @@
      centre  the text the number is centered as: 5'10" then grows to the right of 5'9" and nothing else moves          mark   size of the unit (.405)
      keep    the same for a number with a point: 9.9 to 10.0 grows to the left of it, 9.3 to 9.25 to the right
      words   the number is one of these, by its place in the list           fixed  can't be typed
-     name, group, what   what it is called: "Weight lifted", "Weight lifted and reps", "weight"          maxReps (12) */
+     name, group, what   what it is called: "Weight lifted", "Weight lifted and reps", "weight"          minReps (1), maxReps (12)
+     row     the stepper counts something else (reps still holds the number): { name, what, word }, an age and its unit, say. It is a question of its
+             own, so setting the ruler doesn't set it, and it goes by quickly, dragged or held, and can be typed: there are a lot of ages */
 (function (global) {
   "use strict";
   var Haptics = global.Haptics || require("./haptics.js");
@@ -23,6 +25,7 @@
   var FEEL = {
     pitch: 16,             // ruler sensitivity: how far apart two marks are, in the drawing's units (400 across). Bigger is slower and finer
     repDrag: 48,           // how far to drag across the rep number for one rep
+    rowDrag: 10,           // and across an age for one year
     momentum: 6.8,         // how many marks a flick carries on for, per unit of its speed. 0 turns coasting off
     minFlick: 0.34, maxFlick: 2.5,      // slower than the first is a drag, not a flick; faster than the second counts as the second
     tap: 155, snap: 130, button: 100, settle: 210,      // ms the ruler takes to settle after a tap on it, a drag let go of, a press of - or +, and anything else
@@ -39,9 +42,11 @@
   // ---------- numbers ----------
   function pitch(s) { return s.pitch || FEEL.pitch; }
   function most(s) { return s.maxReps || MAX_REPS; }
+  function least(s) { return s && s.minReps || 1; }
+  function counted(s) { return s.row ? s.row.word : s.reps === 1 ? "rep" : "reps"; }
   function clamp(x, lo, hi) { return Math.min(hi, Math.max(lo, x)); }
   function format(x) { return String(Number(x.toFixed(6))); }
-  function wholeReps(x, s) { return clamp(Math.round(x), 1, s && s.maxReps || MAX_REPS); }
+  function wholeReps(x, s) { return clamp(Math.round(x), least(s), s && s.maxReps || MAX_REPS); }
   // The ruler always reaches the weight it is showing, even one typed from past its end.
   function lowest(s) { return Math.min(s.min, s.weight); }
   function highest(s) { return Math.max(s.max, s.weight); }
@@ -104,9 +109,16 @@
     while (whole.length < (s.whole || 3)) whole = " " + whole;
     return whole + (f ? "." + ((t[1] || "") + "000000").slice(0, f) : "");
   }
+  // The stepper's number and word, centered together. The word has a fixed place, so 9 to 10 reps grows to the left and nothing else moves.
+  function row(s) {
+    if (!s.row) return { end: 185.4, word: 191.4, size: 54, y: 222.5, wide: 43.2 };
+    var wide = 0.4 * 54 * String(most(s)).length, end = 200 - (wide + 10 + 0.4 * 28 * s.row.word.length) / 2 + wide;
+    return { end: end, word: end + 10, size: 54, y: 222.5, wide: wide };
+  }
   function tone(set, wrong) { return wrong ? C.wrong : set ? C.ink : C.faint; }
   // Everything but the weight, which is Wheels'. at: the weight under the marker. pressed: the button that is down. wrong: "weight", "reps" or both, "weight reps"
-  function draw(s, at, pressed, wrong) {
+  // typed: the stepper's number is being typed, so the field shows it
+  function draw(s, at, pressed, wrong, typed) {
     var lo = lowest(s), hi = highest(s), fine = s.fine || 1, gap = pitch(s) / fine, every = (s.major || 5) * fine, pos = at / s.step * fine, reach = Math.ceil(190 / gap), svg, j, n, x, seen, tenth;
     svg = button(KEY.left, KEY.weight, -1, pressed === "w-", s.weight <= lo) + button(KEY.right, KEY.weight, 1, pressed === "w+", s.weight >= hi);
     for (j = Math.floor(pos) - reach; j <= Math.floor(pos) + reach; j++) {
@@ -119,9 +131,9 @@
     }
     svg += '<rect x="198.5" y="88" width="3" height="40" rx="1.5" fill="' + C.accent + '"/><path d="M194 84h12l-6 7Z" fill="' + C.accent + '"/>';
     if (s.reps == null) return svg;
-    svg += line(24.5, 166.5, 375.5, 166.5, C.track, 1.25) + button(KEY.left, KEY.reps, -1, pressed === "r-", s.reps <= 1) + button(KEY.right, KEY.reps, 1, pressed === "r+", s.reps >= most(s));
-    // "6 reps" centered as one; the word has a fixed place, so 9 to 10 grows to the left and nothing else moves
-    return svg + text(185.4, 222.5, s.reps, 54, tone(s.repsSet, /reps/.test(wrong)), "end") + text(191.4, 222.5, s.reps === 1 ? "rep" : "reps", 28, s.repsSet ? C.sub : C.faint, "start");
+    svg += line(24.5, 166.5, 375.5, 166.5, C.track, 1.25) + button(KEY.left, KEY.reps, -1, pressed === "r-", s.reps <= least(s)) + button(KEY.right, KEY.reps, 1, pressed === "r+", s.reps >= most(s));
+    var r = row(s);
+    return svg + (typed ? "" : text(+r.end.toFixed(2), r.y, s.reps, r.size, tone(s.repsSet, /reps/.test(wrong)), "end")) + text(+r.word.toFixed(2), r.y, counted(s), 28, s.repsSet || typed ? C.sub : C.faint, "start");
   }
   // The whole of it as it stands before anything is touched, for a page's HTML: the same picture mount() opens with.
   function still(s) {
@@ -202,14 +214,14 @@
   // onPage: it stands on a page that scrolls, under results that go away when an answer changes. So a finger is only believed once it lifts: a scroll
   // that starts on it changes nothing and says nothing, and - and + wait for the tap or the hold, like the site's other steppers (calc.js).
   function mount(host, first, onEdit, onPage) {
-    var s = Object.assign({}, first), at = s.weight, press = null, untold = "", timer = 0, frame = 0, typing = false, wrong = "";
+    var s = Object.assign({}, first), at = s.weight, press = null, untold = "", timer = 0, frame = 0, typing = "", typeRow = false, wrong = "";      // typing: "weight" or "reps", the one in the field
     var shown = s.weight, glide = null;      // shown: the weight the big number says. glide: the ruler moving by itself, and where to
     var calm = global.matchMedia("(prefers-reduced-motion: reduce)"), what = s.what || "weight", name = s.name || "Weight lifted", IDS = ["w-", "w+", "weight"].concat(s.reps == null ? [] : ["r-", "r+", "reps"]);
     host.classList.add("dial"); host.setAttribute("role", "group"); host.setAttribute("aria-label", s.group || (s.reps == null ? name : "Weight lifted and reps"));
     host.innerHTML = '<svg viewBox="0 0 400 ' + tall(s) + '" aria-hidden="true" focusable="false"><g></g><g></g></svg>' +
       '<button type="button" data-part="w-" aria-label="Decrease ' + what + '"></button><button type="button" data-part="number"></button>' +
       '<div tabindex="0" role="slider" aria-label="' + name + '" data-part="weight"></div><button type="button" data-part="w+" aria-label="Increase ' + what + '"></button>' +
-      (s.reps == null ? "" : '<button type="button" data-part="r-" aria-label="Decrease reps"></button><div tabindex="0" role="spinbutton" aria-label="Reps" data-part="reps" aria-valuemin="1" aria-valuemax="' + most(s) + '"></div><button type="button" data-part="r+" aria-label="Increase reps"></button>') +
+      (s.reps == null ? "" : '<button type="button" data-part="r-" aria-label="Decrease ' + (s.row ? s.row.what : "reps") + '"></button><div tabindex="0" role="spinbutton" aria-label="' + (s.row ? s.row.name : "Reps") + '" data-part="reps" aria-valuemin="' + least(s) + '" aria-valuemax="' + most(s) + '"></div><button type="button" data-part="r+" aria-label="Increase ' + (s.row ? s.row.what : "reps") + '"></button>') +
       '<input type="text" class="dial-exact" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="7" aria-label="Exact ' + name.charAt(0).toLowerCase() + name.slice(1) + '" hidden>';
     var svg = host.querySelector("svg"), wheels = Wheels(svg.lastChild), exact = host.querySelector("input"), part = {};
     host.querySelectorAll("[data-part]").forEach(function (n) { n.classList.add("dial-zone"); part[n.dataset.part] = n; });
@@ -223,10 +235,10 @@
       shown = next; ink(roll && !typing && !calm.matches);
     }
     function ink(roll) {
-      svg.firstChild.innerHTML = draw(s, at, press && press.id, wrong);
-      wheels.show(shown, s, wrong, typing ? fieldAt(exact.value, s) : null, roll);
+      svg.firstChild.innerHTML = draw(s, at, press && press.id, wrong, typing === "reps");
+      wheels.show(shown, s, wrong, typing === "weight" ? fieldAt(exact.value, s) : null, roll);
     }
-    function wake() { cancelAnimationFrame(frame); frame = requestAnimationFrame(go); }
+    function wake() { global.bmRulerMoved = performance.now(); cancelAnimationFrame(frame); frame = requestAnimationFrame(go); }
     function go(now) {
       var g = glide, t;
       if (g) {
@@ -241,15 +253,15 @@
       var lo = lowest(s), hi = highest(s), w = part.weight, r = part.reps, said = s.say ? s.say(s.weight) : format(s.weight) + " " + s.unit;
       w.setAttribute("aria-valuemin", lo); w.setAttribute("aria-valuemax", hi); w.setAttribute("aria-valuenow", s.weight);
       w.setAttribute("aria-valuetext", said + (s.weightSet ? "" : ", not set yet"));
-      if (r) r.setAttribute("aria-valuenow", s.reps); if (r) r.setAttribute("aria-valuetext", s.reps + (s.reps === 1 ? " rep" : " reps") + (s.repsSet ? "" : ", not set yet"));
+      if (r) r.setAttribute("aria-valuenow", s.reps); if (r) r.setAttribute("aria-valuetext", s.reps + " " + counted(s) + (s.repsSet ? "" : ", not set yet"));
       part.number.setAttribute("aria-label", s.weightSet ? "Type an exact " + what : "Use " + said); part.number.hidden = !!(s.fixed && s.weightSet);
-      off("w-", s.weight <= lo); off("w+", s.weight >= hi); if (r) { off("r-", s.reps <= 1); off("r+", s.reps >= most(s)); }
+      off("w-", s.weight <= lo); off("w+", s.weight >= hi); if (r) { off("r-", s.reps <= least(s)); off("r+", s.reps >= most(s)); }
       if (roll) wake();
     }
     function off(id, yes) { part[id].setAttribute("aria-disabled", yes ? "true" : "false"); }
     function put(field, value) {      // theirs from now on, even when it is the number that was suggested
       if (s[field] === value && s[field + "Set"]) return;
-      delete s.edge; s[field] = value; s[field + "Set"] = true; if (field === "weight" && s.reps != null) s.repsSet = true;
+      delete s.edge; s[field] = value; s[field + "Set"] = true; if (field === "weight" && s.reps != null && !s.row) s.repsSet = true;
       tell(field);
     }
     function tell(field) { if (onPage && press && press.finger) untold = field; else { untold = ""; onEdit(Object.assign({}, s), field); } }
@@ -273,7 +285,7 @@
     }
     function choose(p) { if (p.finger && (onPage || p.id.charAt(0) === "w")) Haptics.tick(); step(p.id); }      // the first step of a press
     function later() {
-      timer = setTimeout(again, press.id.charAt(0) === "r" ? FEEL.repsEvery : performance.now() - press.since > FEEL.fastAfter ? FEEL.weightFast : FEEL.weightEvery);
+      timer = setTimeout(again, press.id.charAt(0) === "r" && !s.row ? FEEL.repsEvery : performance.now() - press.since > FEEL.fastAfter ? FEEL.weightFast : FEEL.weightEvery);
     }
 
     // ---------- fingers and mice ----------
@@ -301,7 +313,7 @@
         p.dx = dx; p.last = now;
       }
       if (p.id === "weight") { at = clamp(p.start - dx * s.step / pitch(s), lowest(p.was), highest(p.was)); put("weight", under(at, s)); }
-      else put("reps", wholeReps(p.start - dx / FEEL.repDrag, s));
+      else put("reps", wholeReps(p.start - dx / (s.row ? FEEL.rowDrag : FEEL.repDrag), s));
       render(true);
     }
     /* iPhone: the unseen switch over the ruler (haptics.js) may keep a scroll that starts on it from Safari. When Safari does scroll it cancels
@@ -341,7 +353,7 @@
       var p = finish(), box = p.on.getBoundingClientRect(), speed, to;
       if (p.button) { if (p.waits && e.clientX >= box.left && e.clientX <= box.right && e.clientY >= box.top && e.clientY <= box.bottom) choose(p); return told(); }
       told();
-      if (p.id === "reps") { if (!p.moved) put("reps", s.reps); render(); return; }      // a tap on a suggested number: "yes, that one"
+      if (p.id === "reps") { if (!p.moved) { typeRow = !!s.row && s.repsSet; put("reps", s.reps); } render(); return; }      // a tap on a suggested number: "yes, that one". On an age of theirs: type it
       speed = p.moved && e.timeStamp - p.last < 75 && !calm.matches ? p.speed : 0;
       to = p.moved && Math.abs(speed) <= FEEL.minFlick || p.caught && !p.moved ? s.weight : target({ start: p.start, dx: p.dx, tapX: p.moved ? null : p.tap, velocity: speed }, s);
       if (!p.moved && p.finger && to !== s.weight) Haptics.tick();      // a tap on a mark is one choice, so one tick
@@ -359,27 +371,37 @@
       s = p.was; untold = ""; render(true); if (!onPage) tell(field);
     }
 
-    // ---------- a weight between the marks: tap the number and type it ----------
+    // ---------- a weight between the marks, or an age: tap the number and type it ----------
     function layout() {
-      var b = fieldAt(exact.value, s), u = host.clientWidth / 400;
-      exact.style.cssText = "left:" + (b.x - 3) * u + "px;top:" + (b.y - 0.8 * b.size) * u + "px;width:" + (b.wide + 6) * u + "px;height:" + 0.88 * b.size * u + "px;padding:0 " + 3 * u + "px;font-size:" + b.size * u + "px;line-height:" + 0.88 * b.size * u + "px";
+      var r = row(s), b = typing === "reps" ? { x: r.end - r.wide, y: r.y, size: r.size, wide: r.wide } : fieldAt(exact.value, s), u = host.clientWidth / 400;
+      // 0.74 of the type's size down is where a box this tall (0.88) puts VT323's baseline: the typed number stands exactly on the drawn one
+      exact.style.cssText = "left:" + (b.x - 3) * u + "px;top:" + (b.y - 0.74 * b.size) * u + "px;width:" + (b.wide + 6) * u + "px;height:" + 0.88 * b.size * u + "px;padding:0 " + 3 * u + "px;font-size:" + b.size * u + "px;line-height:" + 0.88 * b.size * u + "px";
     }
-    function type() {
-      rest(); typing = true;
-      exact.value = format(s.weight); exact.hidden = false; layout(); render(); exact.focus({ preventScroll: true }); exact.select();
+    function type(field) {
+      rest(); typing = field;
+      var a = field === "reps" ? s.row.name : name; exact.setAttribute("aria-label", "Exact " + a.charAt(0).toLowerCase() + a.slice(1));
+      exact.maxLength = field === "reps" ? String(most(s)).length : 7; exact.inputMode = field === "reps" ? "numeric" : "decimal";
+      exact.value = format(s[field]); exact.hidden = false; layout(); render(); exact.focus({ preventScroll: true }); exact.select();
     }
     function close() {
       if (!typing) return;
-      typing = false; exact.hidden = true; paint(); settle(FEEL.settle);
+      typing = ""; exact.hidden = true; paint(); settle(FEEL.settle);
     }
     exact.addEventListener("input", function () {
       var t = exact.value.replace(/,/g, ".").replace(/[^\d.]/g, "").replace(/\./g, function (d, i, all) { return all.indexOf(".") === i ? d : ""; }), n = parseFloat(t);
+      if (typing === "reps") { t = t.replace(/\D/g, ""); n = +t; }
       if (t !== exact.value) exact.value = t;
+      if (typing === "reps") {      // "5" on its way to 52 is not an age yet
+        if (n >= least(s) && n <= most(s)) put("reps", n); else if (s.repsSet) { s.repsSet = false; tell("reps"); }
+        layout(); return render();
+      }
       if (n > 0) put("weight", n); else if (s.weightSet) { s.weightSet = false; tell("weight"); }      // emptied: nothing to rank
       layout(); render();
     });
     exact.addEventListener("blur", function () { close(); });
-    part.number.addEventListener("click", function () { if (s.weightSet) { if (!s.fixed) type(); } else { put("weight", s.weight); render(); } });
+    part.number.addEventListener("click", function () { if (s.weightSet) { if (!s.fixed) type("weight"); } else { put("weight", s.weight); render(); } });
+
+    if (s.row) part.reps.addEventListener("click", function () { if (typeRow) type("reps"); typeRow = false; });      // on the click: an iPhone brings its keyboard up for nothing else
 
     // ---------- keys ----------
     function key(e) {
@@ -387,12 +409,12 @@
       if (e.altKey || e.ctrlKey || e.metaKey) return;
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        if (!s[id + "Set"]) { put(id, s[id]); render(); } else if (id === "weight" && !s.fixed && !e.repeat) type();
+        if (!s[id + "Set"]) { put(id, s[id]); render(); } else if ((id === "weight" ? !s.fixed : s.row) && !e.repeat) type(id);
         return;
       }
       if (!by && !end) return;
       e.preventDefault(); quit();
-      if (id === "reps") put("reps", end ? (end > 0 ? most(s) : 1) : wholeReps(s.reps + by, s));
+      if (id === "reps") put("reps", end ? (end > 0 ? most(s) : least(s)) : wholeReps(s.reps + by, s));
       else {
         if (end) w = end > 0 ? highest(s) : lowest(s); else for (n = Math.abs(by); n--;) w = adjacent(w, by, s);
         put("weight", w);
@@ -423,19 +445,21 @@
     return {
       // From the form: another test, the other unit, a set brought back. slide: only the suggestion moved, so the ruler slides there, and marks
       // that a new lowest number takes away (edge) leave with the slide, not before it.
-      set: function (next, slide) { finish(); untold = ""; typing = false; exact.hidden = true; var from = at, edge = lowest(s); s = Object.assign({}, next); rest(); if (slide) { s.edge = edge; at = from; settle(FEEL.settle); } else render(); },
+      set: function (next, slide) { finish(); untold = ""; typing = ""; exact.hidden = true; var from = at, edge = lowest(s); s = Object.assign({}, next); rest(); if (slide) { s.edge = edge; at = from; settle(FEEL.settle); } else render(); },
       stop: stop,
       wrong: function (field) { if (wrong !== field) { wrong = field; ink(true); } },
       part: function (field) { return part[field]; },
-      says: function (field) { return field === "weight" ? s.say ? s.say(s.weight) : places(s.weight, s).trim() + " " + s.unit : s.reps + (s.reps === 1 ? " rep" : " reps"); }      // as it stands on the screen
+      says: function (field) { return field === "weight" ? s.say ? s.say(s.weight) : places(s.weight, s).trim() + " " + s.unit : s.reps + " " + counted(s); }      // as it stands on the screen
     };
   }
 
   /* A ruler on a calculator page. The page's own boxes stay in it, unseen: they hold the answer, so saving, units, "Next up" and Back work as before.
-     how.now(): the state the boxes say. how.put(state, field): write one back. how.boxes: what to listen to. The ruler goes red when its field does. */
+     how.now(): the state the boxes say. how.put(state, field): write one back. how.boxes: what to listen to. The ruler goes red when its field does;
+     how.wrong(), when only part of it is to: "weight", "reps" or both. */
   function attach(host, how) {
     var writing = false, was = "", field = host.closest(".field");
-    var dial = mount(host, how.now(), function (now, part) { writing = true; how.put(now, part); writing = false; was = key(how.now()); }, true);
+    var dial = mount(host, how.now(), function (now, part) { writing = true; how.put(now, part); writing = false; was = key(how.now()); red(); }, true);
+    function red() { dial.wrong(!field.classList.contains("field-invalid") ? "" : how.wrong ? how.wrong() : "weight reps"); }
     function key(s) { return [s.weight, s.weightSet, s.reps, s.repsSet, s.unit, s.min, s.max].join(); }
     function sync(slide) { var s = how.now(), k = key(s); if (writing || k === was) return; was = k; var old = dial.says("weight"); dial.set(s, slide === true); reword(old, dial.says("weight")); }
     // An error that offers the dim number ("If 5'9\" is right, tap it.") keeps offering the one on the screen, after a change of units or gender.
@@ -448,7 +472,7 @@
     was = key(how.now());
     how.boxes.forEach(function (b) { ["input", "click"].forEach(function (t) { b.addEventListener(t, function () { sync(); }); }); });
     global.addEventListener("pageshow", function () { sync(); });      // Back: the browser fills boxes in without a word
-    new MutationObserver(function () { dial.wrong(field.classList.contains("field-invalid") ? "weight reps" : ""); }).observe(field, { attributes: true, attributeFilter: ["class"] });
+    new MutationObserver(red).observe(field, { attributes: true, attributeFilter: ["class"] });
     return { sync: sync, says: dial.says };
   }
   function tell(box, value) { box.value = value; box.dispatchEvent(new Event("input", { bubbles: true })); }      // write in a hidden box as a hand would

@@ -1,0 +1,25 @@
+/* 1-Rep Max's graph and the two cards with it, at the top of "Your results": Tony's approved design, Dec 2026. Every size is the design's own
+   number, with a graph 368 wide, times --u: it all scales as one picture with the page's column. The graph is a canvas (rep-chart.mjs). */
+.orm { container-type: inline-size; font-family: "VT323 Native", monospace; font-weight: 400; letter-spacing: 0; text-align: left; color: #201f37; }
+.orm-in { --u: calc(100cqw / 368); display: grid; gap: calc(var(--u) * 15); }
+html body.clean main .orm-lift { display: flex; align-items: center; gap: calc(var(--u) * 9); margin: 0 0 calc(var(--u) * -3); color: #201f37; font: 400 calc(var(--u) * 24)/1 "VT323 Native", monospace; letter-spacing: 0; }
+.orm-lift img { width: calc(var(--u) * 22.5); height: calc(var(--u) * 22.5); object-fit: contain; }
+
+/* the graph's night panel. The canvas over it is clear, and the sky (sky.js) passes in between, but not behind the numbers: the clear spots */
+.orm-night { position: relative; height: calc(var(--u) * 277); margin-bottom: calc(var(--u) * 4); border-radius: calc(var(--u) * 16); background: #201f37; box-shadow: 0 calc(var(--u) * 4) 0 #9286da; }
+.orm-night > [data-clear] { position: absolute; z-index: -1; left: calc(var(--u) * var(--x)); top: calc(var(--u) * var(--y)); width: calc(var(--u) * var(--w)); height: calc(var(--u) * var(--h)); }
+#orm-chart { display: block; width: 100%; height: auto; aspect-ratio: 368 / 281; touch-action: pan-y pinch-zoom; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+#orm-chart:focus-visible { outline: 3px solid #7866d9; outline-offset: 3px; border-radius: calc(var(--u) * 16); }
+
+.orm-two { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 10); margin: 0; }
+.orm-two div { box-sizing: border-box; height: calc(var(--u) * 75); padding: calc(var(--u) * 12) 0 0 calc(var(--u) * 16); border-radius: calc(var(--u) * 12); background: #fff; box-shadow: inset 0 0 0 calc(var(--u) * .5) #d8d9ec, 0 0 0 calc(var(--u) * .5) #d8d9ec, 0 calc(var(--u) * 3) #eeedf9; }
+.orm-two :is(dt, dd) { margin: 0; white-space: nowrap; }
+.orm-two dt { color: #555573; font-size: calc(var(--u) * 18); line-height: calc(var(--u) * 18); }
+.orm-two dd { margin: calc(var(--u) * 3) 0 0 calc(var(--u) * -1); color: #201f37; font-size: calc(var(--u) * 30 * var(--fit, 1)); line-height: calc(var(--u) * 30); }
+
+@container (min-width: 560px) {      /* a wide column: the cards stand beside the graph, so it all fits a laptop's screen */
+  .orm-in { --u: calc((100cqw - 20px) * .66 / 368); grid-template-columns: minmax(0, .66fr) minmax(0, .34fr); column-gap: 20px; }
+  .orm-lift { grid-column: 1 / -1; }
+  .orm-two { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; gap: calc(var(--u) * 14); padding-bottom: calc(var(--u) * 1); }
+  .orm-two div { display: flex; flex-direction: column; justify-content: center; height: auto; padding-top: 0; }
+}
