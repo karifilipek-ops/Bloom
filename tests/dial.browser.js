@@ -68,7 +68,7 @@ const CASES = {
       const typed = await p.evaluate((id) => { const e = document.querySelector(`#${id}-dial .dial-exact`), d = e.cloneNode(), s = getComputedStyle(e), box = document.createElement("div"); box.style.cssText = e.style.cssText + ";position:absolute;font-family:" + s.fontFamily; box.innerHTML = "<span>0</span><i style='display:inline-block'></i>"; e.parentNode.append(box); const y = box.lastChild.getBoundingClientRect().bottom, x = box.firstChild.getBoundingClientRect().left; box.remove(); return [x, y]; }, id);
       await p.keyboard.press("Enter"); await p.waitForTimeout(60); if (id === "set") ok(await p.isVisible("#results"), "looking at the weight in the field, and leaving it as it is, keeps the result");
       const drawn = await p.evaluate(([id, n]) => { const g = document.querySelectorAll(`#${id}-dial svg > g`), e = n ? [...g[0].querySelectorAll("text")].find((x) => x.getAttribute("text-anchor") === "end") : g[1].querySelector("svg text"), m = e.getScreenCTM(), y = +e.getAttribute("y"); return [e.getBoundingClientRect().left, m.f + y * m.d]; }, [id, n]);
-      ok(Math.abs(typed[0] - drawn[0]) < 1 && Math.abs(typed[1] - drawn[1]) < 1, `${id} ${part}: typed at ${typed.map(Math.round)}, drawn at ${drawn.map(Math.round)}`); }
+      ok(Math.abs(typed[0] - drawn[0]) < 2 && Math.abs(typed[1] - drawn[1]) < 1,      /* sideways: some machines round a letter to whole pixels */ `${id} ${part}: typed at ${typed.map(Math.round)}, drawn at ${drawn.map(Math.round)}`); }
     await t.ctx.close();
   },
   // every dark box is a window on the night sky (sky.js), and no star stands beside a number, where it would read as a decimal point
