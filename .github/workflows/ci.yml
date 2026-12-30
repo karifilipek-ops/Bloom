@@ -40,7 +40,7 @@ jobs:
       - run: bash tests/ci/static.sh
       - name: Upload test-output
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: test-output-static-unit
           path: test-output/
@@ -91,7 +91,7 @@ jobs:
       - run: bash tests/ci/db.sh
       - name: Upload test-output
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: test-output-db-${{ matrix.pg }}
           path: test-output/
@@ -131,7 +131,7 @@ jobs:
       - run: bash tests/ci/browser.sh ${{ matrix.shard }}
       - name: Upload test-output
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: test-output-browser-${{ matrix.shard }}
           path: test-output/
