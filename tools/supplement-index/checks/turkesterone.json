@@ -1,0 +1,261 @@
+{
+ "slug": "turkesterone",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "21415384",
+   "who": "Wang 2011, ecdysterone in mice (Diabetes)",
+   "in": "none of ours",
+   "effect_on_us": "None. A mouse study, not cited. No human trial of turkesterone or ecdysterone is flagged in either database."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": null,
+   "doi": "10.53520/rdhs2024.104126",
+   "how": "abstract",
+   "for": "Muscle Mass, Body Fat",
+   "confirms": true,
+   "note": "Lean -0.6 vs -0.3 kg (p 0.68), fat 0.1 vs 0.5 kg (p 0.06), 31 people. Full paper blocked."
+  },
+  {
+   "pmid": null,
+   "doi": "10.1080/15502783.2025.2550140",
+   "how": "abstract",
+   "for": "Muscle Mass, Muscle Strength, Body Fat",
+   "confirms": true,
+   "note": "Abstract and full results table (PMC12379694): lean -0.2 vs 1.4 kg (p 0.11), fat 0.1 vs -0.3 (p 0.55), grip 2 vs -3 kg (p 0.245). PMC tool gave no body text."
+  },
+  {
+   "pmid": null,
+   "doi": null,
+   "how": "abstract",
+   "for": "Muscle Mass, Liver Injury (Domingues 2026)",
+   "confirms": true,
+   "note": "20 men, 8 weeks, no lean mass gain, no side effects, liver and kidney tests unchanged. Doesn't mention randomization or dose."
+  },
+  {
+   "pmid": "40757520",
+   "doi": "10.3390/muscles3040031",
+   "how": "full_text",
+   "for": "Body Fat, dose, side effects",
+   "confirms": false,
+   "note": "11 men, 1,000 and 2,000 mg, no symptoms, no clear change in calories burned. But IGF-1 did rise in the raw numbers (c1)."
+  },
+  {
+   "pmid": null,
+   "doi": "10.1016/j.peh.2026.100457",
+   "how": "abstract",
+   "for": "Ecdysterone context",
+   "confirms": true,
+   "note": "Four trials, lower body 0.39 (0.03 to 0.76), no clear upper-body or body composition effect. Full paper blocked."
+  },
+  {
+   "pmid": "40781783",
+   "doi": "10.1080/15502783.2025.2540408",
+   "how": "full_text",
+   "for": "Ecdysterone label",
+   "confirms": true,
+   "note": "Full text says less than 0.1% of the claim; the abstract says less than 1%. Ours is the measured figure."
+  },
+  {
+   "pmid": "37459101",
+   "doi": "10.1001/jamanetworkopen.2023.23879",
+   "how": "full_text",
+   "for": "Label accuracy",
+   "confirms": true,
+   "note": "8 turkesterone products, 4 with none detected, both 'Turkesterone 500 mg' labels among them; the rest 0.02 to 0.1%."
+  },
+  {
+   "pmid": "41976134",
+   "doi": "10.3390/molecules31071090",
+   "how": "full_text",
+   "for": "Label accuracy, sport status",
+   "confirms": true,
+   "note": "54.77, 0.64, 6.23 and 40.03 mg against 50, 50, 50 and 60. Not on the WADA lists."
+  },
+  {
+   "pmid": null,
+   "doi": "10.14309/01.ajg.0001150152.25700.f4",
+   "how": "abstract",
+   "for": "Liver Injury",
+   "confirms": true,
+   "note": "Age 39, transplant 2011, 2 months of use, recovered at 2 months. No newer liver case found in OpenAlex."
+  },
+  {
+   "pmid": "31123801",
+   "doi": "10.1007/s00204-019-02490-x",
+   "how": "abstract",
+   "for": "Ecdysterone context",
+   "confirms": true,
+   "note": "46 young men, 10 weeks, more muscle and bench press."
+  },
+  {
+   "pmid": "18500969",
+   "doi": "10.1186/1550-2783-3-2-19",
+   "how": "abstract",
+   "for": "Ecdysterone and testosterone",
+   "confirms": true,
+   "note": "No hormone or body composition differences over 8 weeks."
+  },
+  {
+   "pmid": "34959924",
+   "doi": "10.3390/nu13124373",
+   "how": "abstract",
+   "for": "Spinach myth",
+   "confirms": true,
+   "note": "Leg strength better than placebo in 45 adults over 50."
+  },
+  {
+   "pmid": null,
+   "doi": "10.15273/dmj.vol51no1.12993",
+   "how": "abstract",
+   "for": "Newer evidence (ecdysterone only)",
+   "confirms": true,
+   "note": "November 2026 review calls ecdysterone helpful with low to moderate certainty. A different compound, and the page already calls that research mixed."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "dosing/typical",
+   "now": "A single 2,000 mg dose has been tested too, with no measurable effect.",
+   "should_be": "A single 2,000 mg dose has been tested too, with no clear effect.",
+   "why": "The study did measure a rise in IGF-1, a growth hormone marker (89 to 148 ng/mL at 3 hours on 2,000 mg, flat on placebo). It wasn't statistically clear in 11 men, so 'no measurable effect' is wrong and 'no clear effect' is right.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "40757520",
+     "doi": "10.3390/muscles3040031",
+     "quote": "However, non-significant serum IGF-1 concentrations increased with both turkesterone conditions and remained elevated when compared with placebo."
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Endurance is left out on purpose: we found no turkesterone trial that measured i",
+   "verdict": "accept",
+   "note": "No trial measured endurance. A missing row misleads nobody."
+  },
+  {
+   "line": "Scite check pending: its limit was used up. All cited DOIs matched in OpenAlex a",
+   "verdict": "settled",
+   "note": "Compared with Retraction Watch and PubMed on 2026-12-29; no source of ours is flagged."
+  },
+  {
+   "line": "Domingues 2026 (Revista Brasileira de Nutrição Esportiva) has no DOI or PMID and",
+   "verdict": "accept",
+   "note": "Abstract re-read through OpenAlex; the journal site is still blocked. The page already says it read only a summary. The full paper could move counts by one trial but not a grade."
+  },
+  {
+   "line": "Antonio 2024 was read as an abstract only. Its grip result comes from a 2025 Nov",
+   "verdict": "accept",
+   "note": "All numbers match the abstracts (re-read). The strength abstract confirms p = 0.54, the sexual function one p = 0.064, 0.94 and 0.69. The Antonio journal site is blocked."
+  },
+  {
+   "line": "Two of the three muscle trials come from the same Nova Southeastern University g",
+   "verdict": "accept",
+   "note": "True, but 2 different trials and products. With D grades already, it changes nothing."
+  },
+  {
+   "line": "Crisanti 2025 doesn't say how much turkesterone its product held, and didn't tes",
+   "verdict": "accept",
+   "note": "The abstract says only 'one capsule daily of Turk Builder'. The page already says the trial gave no turkesterone amount."
+  },
+  {
+   "line": "None of the turkesterone trial papers we could read in full reports testing its ",
+   "verdict": "accept",
+   "note": "Rechecked in Harris (full text): no product test reported. The page says so in the muscle row."
+  },
+  {
+   "line": "The product count (12) is our own sum: Cohen 2023 (8 products, one sample each) ",
+   "verdict": "settled",
+   "note": "Recounted from both full tables: 12 products, 10 with an amount, shares exactly as listed. An overlap between a 2023 US and a 2026 Bulgarian purchase can't be ruled out but wouldn't change the message."
+  },
+  {
+   "line": "The World Anti-Doping Agency site was blocked. Search summaries say ecdysterone ",
+   "verdict": "accept",
+   "note": "WADA's own site still shows a browser check. BSCG's article, reopened by the second reader, covers the 2027 lists and matches the page, which also tells athletes to check the current list."
+  },
+  {
+   "line": "The liver case (Tan 2025) is a meeting abstract. It calls about 160 mg 'far exce",
+   "verdict": "accept",
+   "note": "Re-read: 'approximately 160 mg of turkesterone'. The page quotes the figure without comparing it with doses."
+  },
+  {
+   "line": "A 2023 Reactions Weekly note lists cramps, nausea and diarrhea after turkesteron",
+   "verdict": "accept",
+   "note": "OpenAlex still shows only the title. The page gives it one line as a report outside trials, which the title supports."
+  },
+  {
+   "line": "A 2026 case of dangerously low platelets (10.1080/09581596.2026.2698168) followe",
+   "verdict": "accept",
+   "note": "The summary doesn't name turkesterone, so leaving it off is right."
+  },
+  {
+   "line": "Wilborn 2006 gives two ecdysterone doses: 200 mg in the abstract, and 100 mg of ",
+   "verdict": "accept",
+   "note": "Only context for a different compound; the page explains both doses."
+  },
+  {
+   "line": "The 1976 rat study (PMID 935080) has no readable abstract. We know it through Ha",
+   "verdict": "accept",
+   "note": "Only background for a myth; Harris 2024 (full text) describes it."
+  },
+  {
+   "line": "The Alonso León 2026 review was read as an abstract plus passages. The '1980s Ru",
+   "verdict": "accept",
+   "note": "Background history only, and the page calls it suspicion, not results. The review's site is blocked."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://researchdirects.com/index.php/healthsciences/article/download/126/99",
+   "would_settle": "Whether Antonio 2024 tested its product or saw side effects",
+   "matters": false
+  },
+  {
+   "url": "https://www.rbne.com.br/index.php/rbne/article/download/2588/1533",
+   "would_settle": "Domingues 2026: dose, randomization, and whether fat, strength or testosterone were measured",
+   "matters": false
+  },
+  {
+   "url": "https://www.sciencedirect.com/science/article/pii/S2211266926000459/pdf",
+   "would_settle": "Lautner 2026: the ecdysterone body composition numbers",
+   "matters": false
+  },
+  {
+   "url": "https://www.wada-ama.org/en/prohibited-list",
+   "would_settle": "The official 2027 watch list",
+   "matters": false
+  },
+  {
+   "url": "https://www.mdpi.com/1661-3821/6/2/31",
+   "would_settle": "The 1980s Olympians passage",
+   "matters": false
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Opened the full paper. Table 3: IGF-1 went from 89.4 to 147.9 ng/mL at 3 hours on 2,000 mg and stayed at 72 to 73 on placebo. None of it passed the test for chance in 11 men (condition p = 0.178, time p = 0.227, interaction p = 0.547). So something was measured, but nothing clear. It is a blood marker after one dose, so no grade, count or other sentence moves.",
+   "evidence_pmids": [
+    "40757520"
+   ]
+  },
+  {
+   "id": "WADA list 2026 and 2027",
+   "verdict": "no change",
+   "why": "Tried again on 2026-12-29 (last round): wada-ama.org still answers with a browser check. Copies of the 2026 list on asiarugby.com and segas.gr, and the 2027 notice on world.rugby, are blocked by this session's network settings. The BSCG article was opened again (dated December 15, 2026): 'The related compound ecdysterone appears on the WADA Monitoring Program for 2026 and 2027.' and 'Turkesterone is not named in either Monitoring Program.' The safety text and the 'banned in sport' myth both match.",
+   "evidence_pmids": [
+    "41976134"
+   ],
+   "evidence_other": [
+    "https://www.bscg.org/blogs/single/is-turkesterone-allowed-in-drug-tested-sport-what-to-verify"
+   ]
+  }
+ ]
+}

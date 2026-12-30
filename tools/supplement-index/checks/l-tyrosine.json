@@ -1,0 +1,371 @@
+{
+ "slug": "l-tyrosine",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "28384480",
+   "who": "Jongkees 2017, Cortex, tyrosine plus tDCS, N-back working memory (retracted 2022, Cortex 2022;152:164, PMID 35659065)",
+   "in": "none of our counts; it is inside no review we cite either, because Jongkees 2015, Hase 2015 and Attipoe 2015 all predate it",
+   "effect_on_us": "None. PubMed metadata confirms the retraction notice. Already named and excluded in the Cognition and Memory studies_basis. Cognition stays C with 12 of 28 positive, Memory stays C with 7 of 12; adding it back would not change either letter."
+  },
+  {
+   "pmid": "25092999",
+   "who": "Hinz 2014, 'Administration of supplemental L-tyrosine with phenelzine: a clinical literature review' (expression of concern 2020, retracted 2021)",
+   "in": "none of ours",
+   "effect_on_us": "None, and the direction is reassuring: the retracted paper argued there are no reported hypertensive-crisis cases on L-tyrosine plus phenelzine. Our safety text takes the cautious side (never combine with an MAOI without a prescriber) and cites VanDenBerg 2012 instead, so no sentence on the page leans on it."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "42356406",
+   "doi": "10.3390/nu18122020",
+   "how": "full_text",
+   "for": "safety/upper_limit, Blood Pressure Safe grade, dosing, myths 3 and 7",
+   "confirms": true,
+   "note": "Read in full because the Safe grade and the whole 'safe up to 4 g a day' line rest on it. Table 3 does report resting SBP, DBP and heart rate at every dose with no difference from placebo, so the Blood Pressure row's use of it is sound. 30 men, 24 observations per dose, 2 withdrew. The paper itself lists as a limitation that TSH, T3, T4 and catecholamines were NOT measured, which supports our thyroid caution. Three authors are Ajinomoto employees and the trial was run under Ajinomoto's ethics committee; the file already records this in funding_or_coi."
+  },
+  {
+   "pmid": "38290812",
+   "doi": "10.1080/02640414.2024.2309434",
+   "how": "abstract",
+   "for": "Endurance grade D",
+   "confirms": true,
+   "note": "Abstract re-read through PubMed and OpenAlex: 10 interventions from 8 studies, time to exhaustion SMD 0.02 (p 0.94), time trial SMD -0.04 (p 0.85), GRADE moderate. That is exactly what the row says. The full text (only free copy is at cris.unibo.it) would confirm which 8 trials, which our counted_trials infers; the letter does not depend on it."
+  },
+  {
+   "pmid": "31834099",
+   "doi": "10.1249/MSS.0000000000002245",
+   "how": "abstract",
+   "for": "safety/side_effects 'no more stomach upset, heartburn or nausea', myths 'More is better'",
+   "confirms": false,
+   "note": "This is the only trial using 300 mg/kg in cyclists, so it must be the source of the side-effects sentence. Its abstract reports only core and skin temperature, heart rate, RPE and thermal sensation, nothing about gut symptoms, and the trial is 8 men. Closed access, no PMC copy, no OA copy in OpenAlex, so nothing we opened supports that sentence. See c1."
+  },
+  {
+   "pmid": "12887140",
+   "doi": "10.1080/1028415031000120552",
+   "how": "abstract",
+   "for": "Alertness counted as a benefit",
+   "confirms": false,
+   "note": "The abstract names visual vigilance among the tests that improved 'with medication' (five drugs, D-amphetamine strongest) and then says only 'tyrosine improved performance on several tests' without naming them. So the abstract does not give a tyrosine-versus-placebo result for vigilance. See c2. Its use in the Cognition row is fine, because the abstract does credit tyrosine with a general gain."
+  },
+  {
+   "pmid": "30363894",
+   "doi": "10.1002/mdc3.12082",
+   "how": "abstract",
+   "for": "Blood Pressure counted trial, Parkinson's group",
+   "confirms": true,
+   "note": "36 people with Parkinson's on levodopa, 1,000 mg a day (500 mg twice) for 7 days, no effect on blood pressure or autonomic responses, described as safe and well tolerated. Matches."
+  },
+  {
+   "pmid": "17882140",
+   "doi": "10.1038/sj.ejcn.1602901",
+   "how": "abstract",
+   "for": "Blood Pressure usual-dose evidence",
+   "confirms": true,
+   "note": "12 healthy men, 400 mg tyrosine, haemodynamics hourly for 4 h, 'No significant difference in haemodynamics was observed between treatments'. Matches."
+  },
+  {
+   "pmid": "3891616",
+   "doi": "10.1161/01.hyp.7.4.593",
+   "how": "abstract",
+   "for": "Blood Pressure, people with mildly high blood pressure",
+   "confirms": true,
+   "note": "13 untreated mild hypertensives, 2.5 g three times a day for 2 weeks, no change in systolic, diastolic, mean pressure, heart rate or plasma norepinephrine. Matches."
+  },
+  {
+   "pmid": "7716196",
+   "doi": "10.1016/0031-9384(94)00278-d",
+   "how": "abstract",
+   "for": "Blood Pressure counter-evidence",
+   "confirms": true,
+   "note": "20 men, 100 mg/kg, lower body negative pressure; pulse pressure rose where LBNP normally lowers it, resting readings not raised. Our 'the body working, not a rise at rest' reading is fair."
+  },
+  {
+   "pmid": "28477375",
+   "doi": "10.1113/EP086329",
+   "how": "abstract",
+   "for": "Blood Pressure, older adults",
+   "confirms": true,
+   "note": "11 young and 11 older adults, 150 mg/kg; no effect on blood pressure or heart rate, stronger vasoconstriction to whole-body cooling in the older group. Matches, including that it is 11 per age group, not three separate trials of older adults."
+  },
+  {
+   "pmid": "16089275",
+   "doi": "10.1123/ijsnem.15.2.173",
+   "how": "abstract",
+   "for": "Muscle Strength D",
+   "confirms": true,
+   "note": "20 men, 150 mg/kg, handgrip, pull-ups and weighted stair stepping all unchanged. One trial, D holds."
+  },
+  {
+   "pmid": "12381742",
+   "doi": "10.1152/japplphysiol.00625.2001",
+   "how": "abstract",
+   "for": "Endurance counted trial",
+   "confirms": true,
+   "note": "Chinevere 2002: tyrosine alone did not improve the time trial. Correctly counted 'none'. Worth knowing the dose was 25 mg/kg, much lower than the 150 mg/kg the row's dose field describes as typical."
+  },
+  {
+   "pmid": "23011654",
+   "doi": "10.1123/ijsnem.22.5.363",
+   "how": "abstract",
+   "for": "Endurance and Cognition counted trial",
+   "confirms": true,
+   "note": "Watson 2012: 8 men, 150 mg/kg, exercise capacity 61.4 vs 60.2 min (p 0.505) and no cognitive effect. Correctly counted 'none' in both rows."
+  },
+  {
+   "pmid": "18274206",
+   "doi": null,
+   "how": "abstract",
+   "for": "Mood group, thyroid interaction",
+   "confirms": true,
+   "note": "Palinkas 2007: 12 g a day in applesauce, winter n=42 across three arms (so roughly 14 per arm), 47 percent mood improvement, TSH down 28 percent, fT3 up 6 percent. All match. The page does not say the tyrosine arm is about 14 people; see matters."
+  },
+  {
+   "pmid": "25220844",
+   "doi": "10.1007/s00213-014-3727-7",
+   "how": "abstract",
+   "for": "Stress D, Mood D, side effects",
+   "confirms": true,
+   "note": "78 enrolled, 36 per arm, 300 mg/kg in two food-bar doses; mood, cortisol and heart rate unmoved, anger up (p .002). The page's 'mock captivity' framing and the anger line are accurate."
+  },
+  {
+   "pmid": "2736402",
+   "doi": "10.1016/0361-9230(89)90096-8",
+   "how": "abstract",
+   "for": "Stress and Mood 'split' label",
+   "confirms": true,
+   "note": "Benefit confined to 'subjects who exhibited average or greater responses to these environmental conditions', so 'split' and the subgroup caveat are right."
+  },
+  {
+   "pmid": "21437603",
+   "doi": "10.1007/s00421-011-1921-4",
+   "how": "abstract",
+   "for": "Endurance, heat myth",
+   "confirms": true,
+   "note": "8 men, 150 mg/kg, 80.3 vs 69.2 min in 30 C. The page's '11 minutes longer' and 'one trial' are right."
+  },
+  {
+   "pmid": "27403851",
+   "doi": "10.1016/j.cortex.2016.06.010",
+   "how": "abstract",
+   "for": "Cognition and Memory 'split' label",
+   "confirms": true,
+   "note": "Colzato 2016 is a genotype trial: benefit in T/T homozygotes, not in C/C. 'split' is the honest label."
+  },
+  {
+   "pmid": "29980424",
+   "doi": "10.1016/j.euroneuro.2018.05.010",
+   "how": "abstract",
+   "for": "Cognition 'split' label",
+   "confirms": true,
+   "note": "Stock 2018, n=26: Simon conflict smaller, Flanker not, and subliminal conflicts larger. 'split' matches."
+  },
+  {
+   "pmid": "33919136",
+   "doi": "10.3390/jcm10091807",
+   "how": "abstract",
+   "for": "Cognition 'none' label",
+   "confirms": true,
+   "note": "Lim 2021: 'tyrosine alone had no impact on the measures of cognitive flexibility'. Correctly 'none'."
+  },
+  {
+   "pmid": "25257259",
+   "doi": "10.1007/s00426-014-0610-4",
+   "how": "abstract",
+   "for": "Cognition 'split' label",
+   "confirms": true,
+   "note": "Colzato 2015 creativity: convergent thinking helped, divergent not. 'split' matches."
+  },
+  {
+   "pmid": "24141022",
+   "doi": "10.1016/j.bandc.2013.09.005",
+   "how": "abstract",
+   "for": "Reaction Time, heat group",
+   "confirms": true,
+   "note": "Kishore 2013: 10 men, 6.5 g, 45 C for 1.5 h, reaction time back to near normal. Matches, and confirms the row's warning that the heat evidence is one small lab."
+  },
+  {
+   "pmid": "41818465",
+   "doi": "10.1002/ejsc.70150",
+   "how": "full_text",
+   "for": "safety/side_effects, the 300 mg per kg gut-symptom sentence (c1)",
+   "confirms": true,
+   "note": "Second reader. PMC13140883 opened in full. Section 4.5 reports the Gastrointestinal Discomfort Questionnaire for all 7 symptoms with no difference between conditions, in 12 recreational cyclists given 300 mg per kg (about 24 g). So the sentence is supportable, but by this trial and not by Tumilty 2020. c1's deletion is refused; the sentence is corrected instead."
+  },
+  {
+   "pmid": "12887140",
+   "doi": "10.1080/1028415031000120552",
+   "how": "abstract",
+   "for": "Alertness count (c2)",
+   "confirms": false,
+   "note": "Second reader. PubMed and OpenAlex both return the same abstract: visual vigilance is named only in the list of tests that improved 'with medication' across the five agents, and the tyrosine sentence says only 'several tests'. No PMC copy, closed access, Scite out of calls. The Pomeroy 2020 systematic review of supplements and cognition in young adults and military personnel (PMC7071459) was opened in full and does not include Magill 2003 at all, so no secondary source supplies the missing between-group result. c2 confirmed."
+  },
+  {
+   "pmid": "12887139",
+   "doi": "10.1080/1028415031000120543",
+   "how": "abstract",
+   "for": "the Alertness row's sentence that tyrosine changed nothing about falling asleep",
+   "confirms": true,
+   "note": "Second reader. The companion paper to Magill 2003, 76 men, 150 mg per kg after 36 h awake: 'Tyrosine (when compared to placebo) had no effect on any sleep related measure'. That sentence was in plain_english with no source behind it, so this paper is now a counter_source on the row."
+  },
+  {
+   "pmid": "25326727",
+   "doi": "10.1007/s00421-014-3022-7",
+   "how": "abstract",
+   "for": "Alertness, Coull 2015 counted as a benefit",
+   "confirms": true,
+   "note": "Second reader. 8 soccer players, 150 mg per kg twice, 25 C: vigilance hits higher and misses lower against placebo. Counts as a benefit under the rubric."
+  },
+  {
+   "pmid": "10548261",
+   "doi": "10.1016/s0091-3057(99)00094-5",
+   "how": "abstract",
+   "for": "Alertness, Thomas 1999 counted as none",
+   "confirms": true,
+   "note": "Second reader. 'no significant changes in performance on the arithmetic, visual, or auditory tasks'. None is right for a vigilance row; the working-memory gain is counted in Memory."
+  },
+  {
+   "pmid": "42356406",
+   "doi": "10.3390/nu18122020",
+   "how": "full_text",
+   "for": "safety/side_effects first sentence and the Blood Pressure Safe grade",
+   "confirms": true,
+   "note": "Second reader. Re-opened: 18 adverse events, 9 mild and 9 moderate, none serious, no dose-dependent trend; Table 3 shows SBP, DBP and heart rate flat at every dose. Supports both the side-effects sentence and the Safe row."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "safety/side_effects",
+   "now": "Cyclists given 300 mg per kg reported no more stomach upset, heartburn or nausea than on placebo.",
+   "should_be": "Delete the sentence. If the second reader can open Tumilty 2020 in full and it does report gut symptoms, put it back as: \"In the one trial that pushed the dose to 300 and 400 mg per kg, 8 cyclists reported no more stomach upset than on placebo.\"",
+   "why": "Nothing we opened supports it. The only trial that gave cyclists 300 mg per kg is Tumilty 2020, whose abstract reports core and skin temperature, heart rate, RPE and thermal sensation and says nothing about gut symptoms; the paper is closed access with no PMC or OpenAlex copy, and the file records it as read at abstract level. As written it reassures a visitor about a roughly 22 g dose on evidence we cannot show, and it hides that the number involved is 8 men. The verified reassurance in the same paragraph (the 4-week dose trial, where adverse events matched placebo) is enough on its own.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "31834099",
+     "doi": "10.1249/MSS.0000000000002245",
+     "quote": "No differences existed between trials in core and skin temperature, heart rate, RPE, or thermal sensation (P > 0.05)."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/alertness/counted_trials (Magill 2003), with studies 6 -> 5, effect_number and grade_reason",
+   "now": "counted_trials includes {\"pmid\": \"12887140\", \"who\": \"Magill 2003\", \"result\": \"benefit\"}; grade_reason \"Three of six trials found people missing fewer signals on a monitoring task\"; effect_number \"Of 6 trials, 3 found fewer missed signals or better vigilance and 3 found no change.\"",
+   "should_be": "Drop Magill 2003 from the Alertness count (keep it in Cognition), set studies to 5, and say in studies_basis: \"Magill 2003 is left out of this row: its abstract lists visual vigilance among the tests that improved across the five drugs tested but does not say which tests tyrosine itself improved, and we could not open the full text.\" Then grade_reason \"Two of five trials found people missing fewer signals on a monitoring task\" and effect_number \"Of 5 trials, 2 found fewer missed signals or better vigilance and 3 found no change.\"",
+   "why": "The rubric says a trial only counts as a benefit when a result against the comparison group for that outcome is reported, and that a source naming a trial as broadly positive without that result should be left out and the omission stated. Magill 2003's abstract gives tyrosine no vigilance-specific between-group result, so a visitor currently reads 3 of 6 positive where the documented figure is 2 of 5. The grade does not move: mixed effect and low consistency still force C.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "12887140",
+     "doi": "10.1080/1028415031000120552",
+     "quote": "Improvements with medication following sleep deprivation were seen in running memory, logical reasoning, mathematical processing, tracking and visual vigilance. Although less effective than D-amphetamine, tyrosine improved performance on several tests."
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Scite check pending: the daily limit was used up, so all DOIs were checked",
+   "verdict": "settled",
+   "note": "Every source was compared with the whole Retraction Watch database on 2026-12-29, and I re-ran the PubMed retraction and expression-of-concern search for tyrosine as well. Only Jongkees 2017 and Hinz 2014 come back; every other hit is a tyrosine kinase paper. Scite itself refused today (monthly account limit, resets 2027-01-24), which is why verify_papers was not re-run."
+  },
+  {
+   "line": "Jongkees 2017 (Cortex, 10.1016/j.cortex.2017.02.014, tyrosine plus tDCS, reported",
+   "verdict": "settled",
+   "note": "Confirmed retracted in PubMed metadata (notice PMID 35659065). It is excluded from our counts, and none of the three reviews we cite can include it: all three were published in 2015."
+  },
+  {
+   "line": "The 2023 endurance meta-analysis (Solon-Junior) was read as an abstract only",
+   "verdict": "accept",
+   "note": "The abstract gives both pooled SMDs, both p values and the GRADE rating, which is everything the D depends on. The only free full text sits on cris.unibo.it, which this session cannot resolve, and Scite is out of calls. Our inferred list of the 8 trials stays an inference; studies_min is set, so the page shows a floor."
+  },
+  {
+   "line": "A systematic review and multilevel meta-analysis of tyrosine and cognition is registered",
+   "verdict": "settled",
+   "note": "Still unpublished. Searched PubMed on 2026-12-29 for tyrosine with meta-analysis or systematic review in the title from 2025 onward, filtered against kinase: one hit, a PET-tracer review (PMID 40565308). No pooled analysis of tyrosine and cognition exists yet, so the hand counts stand."
+  },
+  {
+   "line": "Kishore 2021 (Defence Life Science Journal, 10 men) and Hase 2019 (Sport, Exercise",
+   "verdict": "accept",
+   "note": "Still only abstracts, and publications.drdo.gov.in and repository.essex.ac.uk are still unreachable. Both abstracts do give a result against placebo, so both are countable under the rubric. The possible shared sample between Kishore 2013 and Kishore 2021 is stated in the Reaction Time studies_basis and grade_reason; even if they are one sample, that row is 4 of 8 positive and stays C."
+  },
+  {
+   "line": "Bilgin 2026 reports tyrosine alone cutting Stroop reaction times by 7 to 15 percent",
+   "verdict": "accept",
+   "note": "The full text was read in the review and the figure is for L-tyrosine alone against placebo in 24 players. The row already calls it far larger than anything else here and unreplicated. Waiting for a replication is not something this check can settle."
+  },
+  {
+   "line": "McClintock 2022 (core temperature in cold water immersion, 14 military trainees)",
+   "verdict": "accept",
+   "note": "A conference abstract with no outcome on any of our rows. Leaving it out is right."
+  },
+  {
+   "line": "Maresh 2001, 'Supplemental tyrosine and vigilance performance in a normoxic hypobaric",
+   "verdict": "accept",
+   "note": "Still only a PsycEXTRA record. If c2 is applied the Alertness count becomes 5, so this absence matters a little more, but nothing on the page claims it was counted."
+  },
+  {
+   "line": "The Blood Pressure count is a floor. Colzato 2014, Steenbergen 2015 and Shurtleff 1994",
+   "verdict": "accept",
+   "note": "studies_min is set and the basis says so. The five usual-dose healthy-adult trials the Safe grade needs are all confirmed: Matsumoto 2026 (full text, Table 3), Belza 2009, Colzato 2013, Deijen 1999 and Mathar 2022."
+  },
+  {
+   "line": "No case report of harm from a tyrosine supplement was found, but the searches were PubMed",
+   "verdict": "accept",
+   "note": "Still PubMed only; poison-centre and FDA adverse-event databases were not reachable. The safety rows do not claim an absence of case reports to a visitor, they only report what trials measured."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://cris.unibo.it/bitstream/11585/960349/6/Last%2bsubmission%2bversion%2bTyrosin%2bDalton.pdf",
+   "would_settle": "The 8 included trials, the confidence intervals and the funding statement of the 2023 endurance meta-analysis",
+   "matters": false
+  },
+  {
+   "url": "https://doi.org/10.1249/MSS.0000000000002245",
+   "would_settle": "Whether Tumilty 2020 measured gut symptoms at 300 and 400 mg per kg. No longer load-bearing: the side-effects sentence now rests on Solon-Junior 2026, which did measure them. Still the only trial at 400 mg per kg, so tolerability at that dose is unread.",
+   "matters": false
+  },
+  {
+   "url": "https://www.mdpi.com (and scholarlypublications.universiteitleiden.nl)",
+   "would_settle": "Nothing in the end: the Pomeroy 2020 review was read through PMC instead. Both hosts fail to resolve from this session and would need allowing in the network settings.",
+   "matters": false
+  },
+  {
+   "url": "scite read_fulltext and search_literature (monthly account call limit reached, resets 2027-01-24)",
+   "would_settle": "A second route into Magill 2003, the one closed paper a count still turns on",
+   "matters": true
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "partly",
+   "why": "The sentence is true, but not of the trial the checker assumed. Tumilty 2020 is indeed silent on gut symptoms, so deleting it on that basis looked right; opening Solon-Junior 2026 in full shows a Gastrointestinal Discomfort Questionnaire at exactly 300 mg per kg with no difference from placebo in 12 cyclists. Deleting a verified reassurance would have made the page less accurate, so the deletion is refused and the sentence is rewritten to say how many people it covers. The Solon-Junior source inside safety now carries the gut-symptom quote instead of the endurance one, because a finding_quote has to be about the claim it sits under.",
+   "evidence_pmids": [
+    "41818465",
+    "31834099"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "The abstract gives no tyrosine-specific vigilance result against placebo, and the rubric says a trial named as broadly positive without a between-group result for that outcome is left out and the omission stated. Nothing else supplies it: the paper is closed with no PMC copy, Scite is out of calls, and the one open systematic review covering supplements and cognition in this population does not include it. Applied in full: the count is 5, the row reads 2 of 5, and the letter is unchanged because mixed effect and low consistency still force C.",
+   "evidence_pmids": [
+    "12887140",
+    "32093203"
+   ]
+  },
+  {
+   "id": "follow-up",
+   "verdict": "noted",
+   "why": "Applying c2 leaves the same Magill abstract counted as a benefit in the Memory row (running memory) and in Cognition, on identical wording. Memory was not part of the proposals, so it is left alone and written into unsure instead; if it comes out, Memory is 6 of 11 positive and still a C.",
+   "evidence_pmids": [
+    "12887140"
+   ]
+  }
+ ]
+}

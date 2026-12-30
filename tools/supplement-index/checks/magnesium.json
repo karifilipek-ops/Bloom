@@ -1,0 +1,494 @@
+{
+ "slug": "magnesium",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "30739626",
+   "who": "Talari 2019 (expression of concern, not retracted; diabetics on dialysis)",
+   "in": "Maqrashi 2025 (behind our 'about 10 mg/dL' in type 2 diabetes) and Amiri 2026 (insulin counter source). Not in Mohammadi 2026.",
+   "effect_on_us": "Neither review tests the result without it. No letter rests on it: C comes from Mohammadi, which left it out. Disclose, see c3."
+  },
+  {
+   "pmid": "28540570",
+   "who": "Razzaghi 2018 (expression of concern, not retracted; diabetic foot ulcer)",
+   "in": "Same two reviews as Talari. Not in Mohammadi 2026.",
+   "effect_on_us": "Same as Talari. Its reported fall in fasting sugar was large (45 vs 11 mg/dL), so it can only flatter the 10 mg/dL figure. See c3."
+  },
+  {
+   "pmid": "26016859",
+   "who": "Asemi 2015 (retracted; pregnancy diabetes)",
+   "in": "none of ours",
+   "effect_on_us": "none"
+  },
+  {
+   "pmid": "29316405",
+   "who": "Karamali 2018 (retracted; magnesium, zinc, calcium and vitamin D mix)",
+   "in": "none of ours",
+   "effect_on_us": "none"
+  },
+  {
+   "pmid": "28668998",
+   "who": "Maktabi 2017 (retracted; same mix)",
+   "in": "none of ours",
+   "effect_on_us": "none"
+  },
+  {
+   "pmid": "30025522",
+   "who": "Maktabi 2018, plus 30286483 (expressions of concern; magnesium with vitamin E)",
+   "in": "none of ours",
+   "effect_on_us": "none"
+  },
+  {
+   "pmid": "29127547",
+   "who": "Afshar Ebrahimi 2017 (expression of concern; magnesium with zinc)",
+   "in": "none of ours",
+   "effect_on_us": "none"
+  },
+  {
+   "pmid": "23658180",
+   "who": "Mouse study of raised brain magnesium in an Alzheimer's model (retracted)",
+   "in": "none of ours",
+   "effect_on_us": "none; we do not cite it"
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "33865376",
+   "doi": "10.1186/s12906-021-03297-z",
+   "how": "full_text",
+   "for": "Sleep: 17 minutes sooner, 3 trials, 151 people",
+   "confirms": false,
+   "note": "The 17 minutes comes from 2 trials and 55 people. c1."
+  },
+  {
+   "pmid": "39702257",
+   "doi": "10.1186/s12906-024-04721-w",
+   "how": "full_text",
+   "for": "Correction to Mah 2021",
+   "confirms": true,
+   "note": "Wording and search counts only. No result changed."
+  },
+  {
+   "pmid": "42588058",
+   "doi": "10.3390/nu18152435",
+   "how": "full_text",
+   "for": "Blood pressure, glucose, insulin, LDL, inflammation, body fat",
+   "confirms": true,
+   "note": "All our numbers match. Certainty: low for top blood pressure number, moderate for the bottom; low for glucose; very low for LDL. No retracted or questioned trial in its table."
+  },
+  {
+   "pmid": "41000008",
+   "doi": "10.1161/HYPERTENSIONAHA.125.25129",
+   "how": "full_text",
+   "for": "Blood pressure groups",
+   "confirms": true,
+   "note": "All group numbers match. The number for normal blood pressure is only in a figure."
+  },
+  {
+   "pmid": "31587548",
+   "doi": "10.5056/jnm18194",
+   "how": "full_text",
+   "for": "Constipation: Mori 2019",
+   "confirms": true,
+   "note": "34 women, 71% vs 25% improved. Baseline differed between groups."
+  },
+  {
+   "pmid": "37243443",
+   "doi": "10.1111/nmo.14613",
+   "how": "full_text",
+   "for": "Constipation: 68% vs 19%, 3.7 more a week, 94 people",
+   "confirms": true,
+   "note": "Magnesium section read. 32 of 47 vs 9 of 47. One trial high risk of bias, one some concerns."
+  },
+  {
+   "pmid": "32969946",
+   "doi": "10.14309/ajg.0000000000000942",
+   "how": "abstract",
+   "for": "Constipation: Morishita 2021",
+   "confirms": true,
+   "note": "68.3% vs 11.7%. Same hospital as Mori."
+  },
+  {
+   "pmid": "41081381",
+   "doi": "10.1111/nmo.70173",
+   "how": "full_text",
+   "for": "Constipation: British guideline, moderate certainty",
+   "confirms": true,
+   "note": "Magnesium sections read. Moderate for response and stool frequency, low for straining and bloating."
+  },
+  {
+   "pmid": "42923351",
+   "doi": "10.7759/cureus.116715",
+   "how": "full_text",
+   "for": "Newer constipation review (2026)",
+   "confirms": true,
+   "note": "Tables read. No placebo trial of magnesium alone that we missed. Says evidence is not enough for a treatment recommendation."
+  },
+  {
+   "pmid": "40641714",
+   "doi": "10.18295/2075-0528.2848",
+   "how": "full_text",
+   "for": "Type 2 diabetes: about 10 mg/dL",
+   "confirms": true,
+   "note": "Number matches. Holds two questioned trials, one drip trial and one water trial. Drop was clear only at 65 and older."
+  },
+  {
+   "pmid": "42426860",
+   "doi": "10.1186/s40795-026-01424-y",
+   "how": "full_text",
+   "for": "Insulin: no clear effect; also reports glucose",
+   "confirms": true,
+   "note": "Insulin claim holds. Its glucose result disagrees with our type 2 diabetes line. c2 to c5."
+  },
+  {
+   "pmid": "41641401",
+   "doi": "10.1007/s40200-025-01853-9",
+   "how": "abstract",
+   "for": "Prediabetes",
+   "confirms": true,
+   "note": "5 trials, 384 people; no full text available."
+  },
+  {
+   "pmid": "42707444",
+   "doi": "10.3389/fnut.2026.1911863",
+   "how": "full_text",
+   "for": "Migraine: frequency not clear, severity better",
+   "confirms": true,
+   "note": "-0.82 attacks a month (-2.03 to 0.13). 3 magnesium trials."
+  },
+  {
+   "pmid": "41812583",
+   "doi": "10.1016/j.identj.2026.109488",
+   "how": "full_text",
+   "for": "Muscle cramps",
+   "confirms": true,
+   "note": "Numbers match."
+  },
+  {
+   "pmid": "41680812",
+   "doi": "10.1186/s13063-025-09370-z",
+   "how": "full_text",
+   "for": "Muscle cramps: 2026 trial",
+   "confirms": true,
+   "note": "Numbers match."
+  },
+  {
+   "pmid": "38213402",
+   "doi": "10.3389/fpsyt.2023.1333261",
+   "how": "full_text",
+   "for": "Depression",
+   "confirms": true,
+   "note": "Numbers match. Only 2 of 7 trials at low risk of bias, so C is fair."
+  },
+  {
+   "pmid": "42661485",
+   "doi": "10.1080/19390211.2026.2719670",
+   "how": "abstract",
+   "for": "Sleep: 12 trials, low to very low certainty",
+   "confirms": true,
+   "note": "C holds."
+  },
+  {
+   "pmid": "33009349",
+   "doi": "10.1519/JSC.0000000000003827",
+   "how": "abstract",
+   "for": "Muscle soreness: Reno 2022",
+   "confirms": true,
+   "note": "Full text refused. D either way."
+  },
+  {
+   "pmid": "29637897",
+   "doi": "10.1684/mrh.2018.0430",
+   "how": "abstract",
+   "for": "Muscle strength: Wang 2017",
+   "confirms": true,
+   "note": "No clear effect on strength, torque or power."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/sleep-quality/groups/1/finding",
+   "now": "Fell asleep about 17 minutes sooner than on placebo. That is only 3 small trials and 151 people.",
+   "should_be": "Fell asleep about 17 minutes sooner than on placebo, but that is only 2 small trials and 55 people. A third trial, in 100 people, found no difference in sleep quality.",
+   "why": "3 trials and 151 people is the whole review. Only 2 trials measured time to fall asleep.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "33865376",
+     "doi": "10.1186/s12906-021-03297-z",
+     "quote": "Two studies collected information on various sleep times [24, 25]. The pooled results of these trials showed that the post-intervention sleep onset latency (SOL) time was 17.36 min less"
+    },
+    {
+     "pmid": "33865376",
+     "doi": "10.1186/s12906-021-03297-z",
+     "quote": "Only two studies included, with wide confidence intervals and total sample size of 55."
+    },
+    {
+     "pmid": "33865376",
+     "doi": "10.1186/s12906-021-03297-z",
+     "quote": "Nielsen (2010) showed equal improvements in PSQI score in both groups."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/blood-glucose/effect_number",
+   "now": "Type 2 diabetes: fasting blood sugar about 10 mg/dL lower. All trials together: 3.6 mg/dL lower (95% CI 1.1 to 6.1). HbA1c 0.15 points lower (0.03 to 0.26, 27 comparisons)",
+   "should_be": "All trials together: fasting blood sugar 3.6 mg/dL lower (95% CI 1.1 to 6.1). HbA1c 0.15 points lower (0.03 to 0.26, 27 comparisons). In type 2 diabetes, a 2025 review found about 10 mg/dL lower and a 2026 review about 6, not a clear drop",
+   "why": "We lead with the best figure for diabetes, but a newer review we already cite for insulin found that drop smaller and not clear.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "42426860",
+     "doi": "10.1186/s40795-026-01424-y",
+     "quote": "The analysis of 12 effect sizes showed a non-significant decrease of FBG in the magnesium group compared to placebo (MD= -6.23; 95% CI [-13.01, 0.55]; p-value = 0.07)"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/blood-glucose/groups/0/finding",
+   "now": "A 2025 review found fasting sugar about 10 mg/dL lower (20 comparisons), but HbA1c did not clearly change.",
+   "should_be": "Reviews disagree. A 2025 review found fasting sugar about 10 mg/dL lower, but no clear change in HbA1c. A 2026 review found the reverse: no clear drop in fasting sugar, but HbA1c about 0.4 points lower. Both include 2 trials that journals have since flagged with concerns.",
+   "why": "The page shows one review only. Talari 2019 and Razzaghi 2018 carry expressions of concern and are in both study tables.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "42426860",
+     "doi": "10.1186/s40795-026-01424-y",
+     "quote": "The analysis of 12 effect sizes showed a non-significant decrease of FBG in the magnesium group compared to placebo (MD= -6.23; 95% CI [-13.01, 0.55]; p-value = 0.07)"
+    },
+    {
+     "pmid": "42426860",
+     "doi": "10.1186/s40795-026-01424-y",
+     "quote": "Meta-analysis of ten pooled effect sizes showed a significant reduction in HbA1C level in patients with diabetes receiving magnesium supplementation compared to the placebo group (MD= -0.41; 95% CI [-0.73, -0.09]; p-value = 0.01)"
+    },
+    {
+     "pmid": "40641714",
+     "doi": "10.18295/2075-0528.2848",
+     "quote": "Mg supplementation was not associated with a significant reduction in HbA1c levels compared to the control group in T2DM patients (WMD = –0.16; 95% CI: –0.32 to 0.00; P = 0.05)"
+    },
+    {
+     "pmid": "30739626",
+     "doi": "10.1017/S0007114519000163",
+     "quote": "An expression of concern has been published about this article."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/blood-glucose/counter_sources",
+   "now": "Basit 2026 and Joris 2017",
+   "should_be": "Add Amiri 2026 (PMID 42426860), read: full_text, finding_quote: \"The analysis of 12 effect sizes showed a non-significant decrease of FBG in the magnesium group compared to placebo\"",
+   "why": "Needed as the source for c2 and c3.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "42426860",
+     "doi": "10.1186/s40795-026-01424-y",
+     "quote": "The analysis of 12 effect sizes showed a non-significant decrease of FBG in the magnesium group compared to placebo (MD= -6.23; 95% CI [-13.01, 0.55]; p-value = 0.07)"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows/insulin-sensitivity/groups/1/finding",
+   "now": "5 trials: a clear improvement, but only 384 people.",
+   "should_be": "Reviews disagree. One found a clear improvement in 5 trials (384 people). Another found no clear improvement in 4 trials (300 people).",
+   "why": "The review in the line above also reports prediabetes on its own, and it found no clear effect.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "42426860",
+     "doi": "10.1186/s40795-026-01424-y",
+     "quote": "Pooled data of four studies in this analysis showed a non-significant decrease in HOMA-IR in individuals with pre-diabetes receiving magnesium supplementation compared to the placebo group (MD=-0.53; 95% CI [-1.46, 0.4]; p-value = 0.27)"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Blood glucose, insulin sensitivity, LDL, inflammation and body fat: Mohammadi 20",
+   "verdict": "accept",
+   "note": "Table read. Lowest possible counts are the safe choice and no letter depends on them."
+  },
+  {
+   "line": "Mohammadi 2026 is mostly people with diabetes, high blood pressure or other cond",
+   "verdict": "accept",
+   "note": "Matches its study table."
+  },
+  {
+   "line": "Muscle strength: the 14 trials in Wang 2017 cover strength, power and torque tog",
+   "verdict": "accept",
+   "note": "No clear effect on any of the three. D either way."
+  },
+  {
+   "line": "Anxiety: we relied on the Boyle 2017 review for Gendle and for the Walker blood ",
+   "verdict": "accept",
+   "note": "D either way."
+  },
+  {
+   "line": "PMS: Ebrahimi 2012 and Fathizadeh 2010 look like the same trial (same city, same",
+   "verdict": "accept",
+   "note": "Counting once is the careful choice. C either way."
+  },
+  {
+   "line": "Constipation: US guideline authors were less sure about magnesium oxide than the",
+   "verdict": "accept",
+   "note": "The British moderate rating is confirmed. All 5 count under our rule, and the page says who they were. The B leans on two trials in small special groups."
+  },
+  {
+   "line": "The migraine count (10 trials) comes from a 2016 review. Newer reviews accept on",
+   "verdict": "accept",
+   "note": "Confirmed: the 2026 network review uses 3. C holds."
+  },
+  {
+   "line": "The exact blood pressure number for people with normal blood pressure is not pri",
+   "verdict": "accept",
+   "note": "Full text read. The number is only in a figure; the text says not clear, as we do."
+  },
+  {
+   "line": "The 2025 review of type 2 diabetes never prints a unit for fasting glucose. Its ",
+   "verdict": "settled",
+   "note": "Full text read. Baselines such as 8.1 and 12.8 can only be mmol/L, so about 10 mg/dL is right."
+  },
+  {
+   "line": "An older ZMA study with positive strength and testosterone results is often quot",
+   "verdict": "accept",
+   "note": "Not used for any grade."
+  },
+  {
+   "line": "Whether magnesium mainly helps people who eat too little of it. Several trials h",
+   "verdict": "accept",
+   "note": "Mohammadi 2026 says the same: too few trials chose people low in magnesium."
+  },
+  {
+   "line": "Corrections were published for Mah 2021, Hausenblas 2024, Lopresti 2025 and the ",
+   "verdict": "accept",
+   "note": "Mah 2021 correction read: no result changed. Hausenblas 2024 still unread, but it is one mixed-evidence source for a C."
+  },
+  {
+   "line": "Who paid for several product trials. Where funding is blank, we did not see a st",
+   "verdict": "accept",
+   "note": "No letter depends on it."
+  },
+  {
+   "line": "The percentage of actual magnesium in each form is our own calculation from the ",
+   "verdict": "accept",
+   "note": "Simple chemistry, labelled as ours."
+  },
+  {
+   "line": "Blood Glucose is C. Fasting sugar fell only 3.6 mg/dL overall, but about 10 mg/d",
+   "verdict": "settled",
+   "note": "C stays. The 10 mg/dL part needs c2 and c3."
+  },
+  {
+   "line": "Cognition: the C rests on calling the trial quality a serious concern (two trial",
+   "verdict": "accept",
+   "note": "C is the careful reading."
+  },
+  {
+   "line": "Muscle soreness: we could only read the summary of Reno 2022. It says magnesium ",
+   "verdict": "accept",
+   "note": "Full text refused by PubMed, OpenAlex and Scite. The abstract gives no direct comparison number. D either way. Same as the TODO.md line on Reno 2022."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://doi.org/10.1519/jsc.0000000000003827",
+   "would_settle": "Whether Reno 2022 compares soreness with placebo directly",
+   "matters": false
+  },
+  {
+   "url": "https://doi.org/10.1080/19390211.2026.2719670",
+   "would_settle": "Per-trial results in the newest sleep review",
+   "matters": false
+  },
+  {
+   "url": "https://doi.org/10.1007/s40200-025-01853-9",
+   "would_settle": "Which prediabetes trials differ from Amiri 2026",
+   "matters": false
+  },
+  {
+   "url": "https://doi.org/10.14309/ajg.0000000000000942",
+   "would_settle": "Morishita 2021 side effects by group",
+   "matters": false
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12244252/ (Fig 2A)",
+   "would_settle": "Whether Maqrashi's fasting sugar result is standardized or in mmol/L",
+   "matters": false
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Full paper read: time to fall asleep was pooled from 2 trials and 55 people, and 151 is the whole review. Nielsen 2010 (100 people) saw equal improvement in both groups. Range 7 to 27 minutes, low certainty. Grade stays C.",
+   "evidence_pmids": [
+    "33865376",
+    "39702257"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "partly",
+   "why": "Amiri's 6.23 (-13.01 to 0.55) is right and 3.6 should lead. But the proposed line kept 'about 10 mg/dL', and the paper doesn't support it. Maqrashi prints no unit. Its blood magnesium 'WMD' of 0.69 (1.88 at 65 and older) is far above the 0.15 mg/dL it quotes from another review, and a range of plus or minus 0.56 on top blood pressure from 8 trials with 88% heterogeneity is far too narrow for mmHg. These look like standardized effects, so 10 mg/dL is out. Asbaghi 2022 (type 2 diabetes, 7.11 mg/dL at 360 mg a day) added instead, as it prints a unit.",
+   "evidence_pmids": [
+    "42426860",
+    "40641714",
+    "35045911",
+    "42588058"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "partly",
+   "why": "The disagreement is real, and both study tables list Talari 2019 and Razzaghi 2018. PubMed shows the notice for Talari; only Scite shows the one for Razzaghi. Rewritten without the 10 mg/dL. 'Since flagged' is now 'flagged', as both notices came before the reviews. 'Why C' and the counter line now mention the disagreement, and 'can bring it down' is now 'may'.",
+   "evidence_pmids": [
+    "42426860",
+    "40641714",
+    "30739626",
+    "28540570",
+    "35045911"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "Quote is word for word in the full text. Added, and Amiri is now marked as read in full on the insulin row too.",
+   "evidence_pmids": [
+    "42426860"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "Amiri: 4 prediabetes trials, 300 people, HOMA-IR -0.53 (-1.46 to 0.4). Basit: 5 trials, 384 people, -1.10 (p = 0.03), summary only. Both stated correctly. Grade stays C, mixed.",
+   "evidence_pmids": [
+    "42426860",
+    "41641401"
+   ]
+  },
+  {
+   "id": "unsure-maqrashi-unit",
+   "verdict": "refused",
+   "why": "The check called the mmol/L reading settled from the baseline table. Baselines show the units trials used, not the units of the pooled effect. Line rewritten and kept open.",
+   "evidence_pmids": [
+    "40641714"
+   ]
+  },
+  {
+   "id": "grade-blood-glucose",
+   "verdict": "confirmed",
+   "why": "Worked out again without the 10 mg/dL. Overall 3.6 is under the 5 mg/dL trivial line, type 2 diabetes 6 to 7 is over it. The rubric says that can stay small with low consistency, so C.",
+   "evidence_pmids": [
+    "42588058",
+    "42426860",
+    "35045911"
+   ]
+  }
+ ]
+}

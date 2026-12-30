@@ -109,7 +109,7 @@ async function offCase(b, label, start, second) {
       const tile = await see('a.tile[href="/trending-weight-tracker/"]'), soon = await see('a.soon[data-preview-tile="trending-weight-tracker"]');
       ok(s.on === shipped && s.enabled === shipped && authJs.length === 1 && authJs[0].endsWith(shipped ? "/auth.js" : "/auth-off.js"), "accounts are " + (shipped ? "on" : "off") + " (" + authJs.join(", ") + ")");
       ok(tile === shipped && soon === !shipped, "home shows " + (shipped ? "the real Trending Weight Tracker, not its teaser" : "the tracker's teaser, not the tool"));
-      ok(await see('a.soon[data-preview-tile="habit-tracker"]') && await see('a.soon[href="/supplement-research-index/"]'), "the Habit Tracker and Supplement Research Index are still Coming soon");
+      ok(await see('a.soon[data-preview-tile="habit-tracker"]') && await see('a.tile[href="/supplement-research-index/"]'), "the Habit Tracker is still Coming soon, and the Supplement Research Index is a real tool");
       await ctx.close();
     }
 

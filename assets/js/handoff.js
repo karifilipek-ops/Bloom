@@ -75,19 +75,24 @@
     if (st.dir === "in" && here === st.path) TRIP = "in";
     else if (st.dir === "back" && here === "/") TRIP = "back";
     if (TRIP) { root.classList.add("bm-a", "bm-a-" + TRIP); root.classList.remove("nav-in", "from-home"); }   // the trip replaces the usual step-by-step entrance
-    if (TRIP === "back" && st.k === "sri") root.classList.add("bm-a-sri");   // back from the Supplement Research Index (its wordmark is a different size: tile.css)
+    if (TRIP === "back" && st.k) root.classList.add("bm-a-" + st.k);   // back from a Coming soon page (sri) or the Supplement Research Index (sx): their wordmarks are a different size (tile.css)
   })();
-  function endTrip() { clearStartMark(); root.classList.remove("bm-a", "bm-a-in", "bm-a-back", "bm-a-sri"); TRIP = null; }
+  function endTrip() { clearStartMark(); root.classList.remove("bm-a", "bm-a-in", "bm-a-back", "bm-a-sri", "bm-a-sx"); TRIP = null; }
 
   function home() { return document.querySelector("main.home > .panel"); }
   // "Where Do You Rank?" has a dark card where the others have an icon and a title: the whole card is its header piece.
   // On one of its results there is no header piece. The What If panel, which stands about where the home page's own panel
   // does, becomes the surface: the panel of tests at the top would have to cross the whole home page to get there.
+  // The Supplement Research Index is built the same way: its graph's card is the header piece, and the box under it (the
+  // directory, or one supplement's results) is the surface. While it is still opening an address, there is nothing to carry.
+  function sx() { return document.querySelector("body.sx"); }
+  function sxOn(sel) { return [].filter.call(document.querySelectorAll("body.sx main " + sel), function (n) { return n.offsetParent; })[0] || null; }
   function head() {
+    if (sx()) return root.classList.contains("sx-wait") ? null : sxOn(".sx-rank-card");
     var h = document.querySelector("body.clean main.wrap > header.hero.sm > img.px") || document.querySelector("body.clean main.wrap > .rk-hero") || document.querySelector("main.wrap > .tracker > .pf-box");
     return h && h.matches(".rk-hero") && !h.offsetParent ? document.querySelector(".rk-if") : h;
   }
-  function drifts(h) { return !h.matches(".rk-hero, .rk-if, .pf-box"); }      // an icon floats; a card doesn't
+  function drifts(h) { return !h.matches(".rk-hero, .rk-if, .pf-box, .sx-rank-card"); }      // an icon floats; a card doesn't
   // The Trending Weight Tracker signed out: its first card is the surface, on the way home from either of its screens (the
   // example, or weigh-ins kept on this device). On the way in only the example is sure to be there: everyone else gets another screen
   // there (a member's Weight tab, weigh-ins kept on this device, an app's browser with its sign-in box first), drawn once
@@ -106,8 +111,8 @@
     } catch (e) { return false; }
     return true;
   };
-  // The Supplement Research Index (a Coming soon page, not a calculator) takes the same trip: its tub is the header art,
-  // its headline and paragraph the title and description, and the charts and button ride in on the surface.
+  // The Coming soon pages (not calculators) take the same trip: their picture is the header art,
+  // the headline and paragraph the title and description, and the charts and button ride in on the surface.
   function sriHead() { return document.querySelector("main[data-sri-page] #construction"); }
   // The sky moves with the icon (sky.js): tell it when this page actually appeared, whether or not it has loaded yet.
   function now() { return document.timeline && document.timeline.currentTime != null ? document.timeline.currentTime : performance.now(); }   // the page's animation clock
@@ -234,7 +239,23 @@
     nm(document.querySelector("main.home > .brand > h1"), "brand");
     return true;
   }
+  function sxParts(h, iconName) {
+    var sf = sxOn("#sx-dir") || sxOn("#sx-data");
+    if (!sf || !h) return false;
+    nm(h, iconName); nm(sf, "bm-surface");
+    [].filter.call(sf.children, function (c) { return c.offsetParent; }).forEach(function (c, i) { nm(c, "bm-f" + i); });
+    nm(sxOn(".sx-titleblock") || sxOn(".sx-profile-intro"), "bm-title");
+    nm(document.querySelector(".site-header .brand-mark"), "brand");
+    return true;
+  }
+  // how that surface looks at rest, so the moving one ends (or starts) exactly like it
+  function shell() {
+    var sf = sxOn("#sx-dir") || sxOn("#sx-data"); if (!sf) return null;
+    var c = getComputedStyle(sf), b = /^(rgba?\([^)]*\)) \S+ (\S+)/.exec(c.boxShadow) || [0, c.borderTopColor, "0px"];
+    return { one: sf.id === "sx-data" ? 1 : 0, r: parseFloat(c.borderTopLeftRadius) || 0, bg: c.backgroundColor, bd: c.borderTopColor, lip: b[1], y: parseFloat(b[2]) || 0 };
+  }
   function calcParts(h, iconName) {
+    if (sx()) return sxParts(h, iconName);
     if (h && h.matches(".pf-box")) {
       nm(h, "bm-surface");
       [].forEach.call(h.children, function (c, i) { if (c.offsetParent) nm(c, "bm-f" + i); });
@@ -299,7 +320,7 @@
       var ht = null; try { ht = JSON.parse(store.get("bmHomeTrip") || "null"); } catch (err) {}
       var here = norm(location.pathname), okTrip = ht && ht.path === here && Date.now() - ht.t < 6 * 3600 * 1000;
       var a = calcParts(h, "bm-hicon");
-      store.set(KEY, JSON.stringify({ dir: "back", path: here, t: Date.now(), r: [r.left, r.top, r.width, r.height], a: a ? 1 : 0,
+      store.set(KEY, JSON.stringify({ dir: "back", path: here, k: sx() ? "sx" : undefined, s: sx() ? shell() : undefined, t: Date.now(), r: [r.left, r.top, r.width, r.height], a: a ? 1 : 0,
         y: okTrip ? ht.y : null, card: cardLook(h) }));
     } else if (!h && (h = sriHead()) && (to === null || to === "/") && seen(h)) {
       r = h.getBoundingClientRect();
@@ -460,7 +481,7 @@
       try { var a = root.animate(frames, { pseudoElement: GP(n), duration: M.duration, easing: "linear", fill: "both" }); a.startTime = t0; } catch (e) {}
     }
     // the surface: one rounded shell (its fill and edge are drawn by day.css on the transition layer itself)
-    var sri = back ? !!st.k : !!sriHead(), card = back ? st.card : cardLook(h);
+    var sri = back ? st.k === "sri" : !!sriHead(), card = back ? st.card : cardLook(h), look = back ? st.s : sx() && shell();
     var mix = function (a, b, t) { return "color-mix(in srgb, " + b + " " + (t * 100).toFixed(1) + "%, " + a + ")"; };
     play("bm-surface", function (r) { var k = { transform: tr(r.panel.left, r.panel.top), width: px(r.panel.width), height: px(r.panel.height),
       borderRadius: px(18 - 2 * r.surface), boxShadow: "0 " + px(5 * (1 - r.surface)) + " 0 var(--panel-lip)" };
@@ -468,7 +489,12 @@
         k.backgroundColor = mix("var(--panel)", card.bg, r.surface); k.borderColor = mix("var(--panel-edge)", card.edge, r.surface); k.borderWidth = px(1 + (card.w - 1) * r.surface);
         k.borderRadius = px(18 + (card.r - 18) * r.surface); k.boxShadow = "0 " + px(5 + (card.drop - 5) * r.surface) + " 0 " + mix("var(--panel-lip)", card.lip, r.surface);
       }
-      // the Supplement Research Index has no card at rest: its end of the surface melts into the sky (t: 0 home, 1 there)
+      if (look) {
+        var q = look.one ? r.fields : r.surface;         // one supplement's box is dark: it has turned light by the time the tiles come, which would look muddy on grey
+        k.borderRadius = px(18 + (look.r - 18) * r.surface); k.boxShadow = "0 " + px(5 + (look.y - 5) * r.surface) + " 0 " + mix("var(--panel-lip)", look.lip, q);
+        k.backgroundColor = mix("var(--panel)", look.bg, q); k.borderColor = mix("var(--panel-edge)", look.bd, q);
+      }
+      // a Coming soon page has no card at rest: its end of the surface melts into the sky (t: 0 home, 1 there)
       if (sri) k.opacity = String(1 - M.smooth(((back ? 1 - r.offset : r.offset) - .7) / .28));
       return k; });
     // The two native text sizes differ by fractions of a glyph. Blend only through
@@ -484,6 +510,17 @@
       return { node: node, source: source, base: source ? br.from : br.to, offset: offset,
         origin: (B.left - child.left) + "px " + (B.top - child.top + offset) + "px" };
     });
+    // The two marks can have a different star and gap (the Supplement Research Index's header). Then the letters of one would
+    // lie beside those of the other while they blend, so both take on the same shape on the way: star and word, each as a
+    // share of its mark's width, go from the old page's to the new one's during the blend.
+    var S = startMark.getBoundingClientRect(), shape = null;
+    var share = function (n, box, end) { var c = n.getBoundingClientRect(); return { l: (c.left - box.left) / end.width, w: c.width / end.width, m: (c.top + c.height / 2 - box.top) / end.height }; };
+    if (startMark.children.length === 2 && mark.children.length === 3) {
+      shape = [0, 1].map(function (i) { return { a: share(startMark.children[i], S, br.from), b: share(mark.children[i], B, br.to) }; });
+      if (!shape.every(function (s) { return s.a.w && s.b.w; }) || shape.every(function (s) { return Math.abs(s.a.l - s.b.l) + Math.abs(s.a.w - s.b.w) < .004; })) shape = null;
+    }
+    // where a piece whose own share is `own` has to go at p: how much to stretch, and how far to move as a share of the mark (d across, e down)
+    function fit(s, own, p) { var l = s.a.l + (s.b.l - s.a.l) * p, w = s.a.w + (s.b.w - s.a.w) * p, k = w / own.w; return { k: k, d: l - k * own.l, e: s.a.m + (s.b.m - s.a.m) * p - own.m }; }
     // Cache the local drawing size. The group transform times the local scale
     // always equals the original path, including during the blend. No resize,
     // layout read, bitmap switch or second easing curve as the wordmark settles.
@@ -498,12 +535,20 @@
       return { transform: "translate(" + r.mark.left.toFixed(5) + "px," + y.toFixed(5) +
         "px) scale(" + sx.toFixed(7) + "," + sy.toFixed(7) + ")" };
     });
-    parts.forEach(function (part) {
+    parts.forEach(function (part, i) {
       var k = rows.map(function (r) {
         var sx = r.ink.w / part.base.width, sy = r.ink.h / part.base.height;
+        var f = shape && !part.source ? fit(shape[i], shape[i].b, r.ink.p) : { k: 1, d: 0, e: 0 }, tall = i ? 1 : f.k;      // the star grows both ways, the word only gives way sideways
         return { offset: r.offset, opacity: part.source ? 1 - r.ink.p : r.ink.p,
-          transformOrigin: part.origin, scale: sx.toFixed(7) + " " + sy.toFixed(7),
-          translate: "0px " + (-part.offset * sy).toFixed(5) + "px" };
+          transformOrigin: part.origin, scale: (sx * f.k).toFixed(7) + " " + (sy * tall).toFixed(7),
+          translate: (f.d * r.ink.w).toFixed(5) + "px " + (-part.offset * sy + (tall === 1 ? 0 : (shape[i].b.m * part.base.height - part.offset) * sy * (1 - tall)) + (i ? 0 : f.e * r.ink.h)).toFixed(5) + "px" };
+      });
+      if (shape && part.source) [].forEach.call(part.node.children, function (c, j) {
+        var x = S.left - c.getBoundingClientRect().left, b = c.animate(rows.map(function (r) {
+          var f = fit(shape[j], shape[j].a, r.ink.p);
+          return { offset: r.offset, transformOrigin: x + "px 50%", scale: f.k.toFixed(7) + " " + (j ? 1 : f.k).toFixed(7), translate: (f.d * br.from.width).toFixed(5) + "px " + (j ? 0 : f.e * br.from.height).toFixed(5) + "px" };
+        }), { duration: M.duration, easing: "linear", fill: "both" });
+        markFX.push(b); b.startTime = t0;
       });
       var a = part.node.animate(k, { duration: M.duration, easing: "linear", fill: "both" });
       markFX.push(a);
@@ -548,12 +593,15 @@
     var at = function (r) { return back ? 1 - r.offset : r.offset; };   // t: 0 = home, 1 = calculator
     var startRow = rows.reduce(function (a, r) { return Math.abs(at(r) - .24) < Math.abs(at(a) - .24) ? r : a; });
     var dist = Math.max(0, startRow.panel.top - headB.top) + 2;   // far enough that the whole header starts out of sight behind the edge
+    // On a wide screen the Index's graph stands beside the surface, so nothing covers its title, which is about where the
+    // home page's tagline is: the title waits until the tagline has gone, or the two would show through each other.
+    var beside = look && Math.abs(calcPanel.top - headB.top) < 40;
     ["bm-hicon", "bm-title", "bm-lede", "bm-lede2"].forEach(function (n) {
       var R = rest(n); if (!R) return;
-      var wide = n === "bm-hicon" && R.width > calcPanel.width - 40;
+      var wide = n === "bm-hicon" && R.width > calcPanel.width - 40 && Math.abs(R.left + R.width / 2 - calcPanel.left - calcPanel.width / 2) < 40;      // (on a wide screen the Index has its graph beside the surface, not behind it)
       play(n, function (r) {
         var t = at(r), y = R.top + dist * (1 - M.smooth((t - .24) / (.87 - .24)));
-        var k = { transform: tr(R.left, y), opacity: String(M.smooth((t - .25) / (.56 - .25))) }, side = Math.max(0, r.panel.left - R.left, R.left + R.width - r.panel.left - r.panel.width);
+        var k = { transform: tr(R.left, y), opacity: String(M.smooth(beside && n === "bm-title" ? (t - .43) / .27 : look && look.one ? (t - .5) / .3 : (t - .25) / (.56 - .25))) }, side = Math.max(0, r.panel.left - R.left, R.left + R.width - r.panel.left - r.panel.width);
         if (wide) k.clipPath = "inset(-20px " + px(side + Math.min(5, side)) + ")";      // a card as wide as the surface must not stick out of its sides while it is behind it
         return k;
       });
@@ -569,6 +617,10 @@
   // ----- arriving -----
   function land(e) {
     var vt = e && e.viewTransition, st = null, el = null, h = head();
+    // "Built by Tony" is no part of any trip (it sits under the layers), so when it is on the screen it would snap in at the end: it fades in instead
+    if (vt && !still) vt.ready.then(function () { return vt.finished; }).then(function () {
+      var ft = document.querySelector(".site-footer"); if (ft && ft.animate) ft.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: "ease-out" });
+    }).catch(function () {});
     // This page's content gets its own layer in the transition (sky.js does the same; this is in time even when
     // that script is not): without it the content sits under the sky until the transition is over.
     var m = document.querySelector("main");

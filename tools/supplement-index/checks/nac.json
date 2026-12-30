@@ -1,0 +1,665 @@
+{
+ "slug": "nac",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "26291797",
+   "who": "Maged 2015, retracted Dec 2025",
+   "in": "Viña 2025 (39861414), PCOS Symptoms",
+   "effect_on_us": "Page already says the review includes retracted trials and leaves this one out of the count. C holds."
+  },
+  {
+   "pmid": "20089454",
+   "who": "Nasr 2010, retracted Nov 2025",
+   "in": "Viña 2025 (39861414), PCOS Symptoms",
+   "effect_on_us": "Same as above."
+  },
+  {
+   "pmid": "31273783",
+   "who": "El Sharkwy 2019, retracted 2023",
+   "in": "Viña 2025 (39861414), PCOS Symptoms",
+   "effect_on_us": "Same as above."
+  },
+  {
+   "pmid": null,
+   "who": "Badawy 2007, editor's note 34160077 (2021), not retracted",
+   "in": "Viña 2025 (39861414), PCOS Symptoms",
+   "effect_on_us": "Already left out of the count. C holds."
+  },
+  {
+   "pmid": "16831439",
+   "who": "Badawy 2006, unexplained infertility, retracted 2023",
+   "in": "none of ours for sure; Devi 2020's trial list wasn't seen",
+   "effect_on_us": "None: Devi's result is already unclear."
+  },
+  {
+   "pmid": "19091331",
+   "who": "Safarinejad 2009, sperm, expression of concern",
+   "in": "none of ours",
+   "effect_on_us": "Already disclosed on the page. D holds."
+  },
+  {
+   "pmid": "27692686",
+   "who": "Motawei 2016, pre-eclampsia, retracted Nov 2026",
+   "in": "none of ours",
+   "effect_on_us": "None."
+  },
+  {
+   "pmid": "35795313",
+   "who": "Zhang 2022, COPD and bronchitis review, retracted",
+   "in": "none of ours",
+   "effect_on_us": "None. We use Cai 2026, and none of its 14 trials is flagged."
+  },
+  {
+   "pmid": "30446769",
+   "who": "Ghaderi 2018, schizophrenia review, retracted",
+   "in": "none of ours",
+   "effect_on_us": "None."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "42473447",
+   "doi": "10.7717/peerj.21448",
+   "how": "full_text",
+   "for": "Bronchitis",
+   "confirms": true,
+   "note": "RR 0.87 (0.79-0.96), 11 trials, 2,609 people; no lung function gain. Its own check says more people are still needed. At least one trial (Pela 1999) had no placebo pill."
+  },
+  {
+   "pmid": "39349461",
+   "doi": "10.1038/s41467-024-51079-1",
+   "how": "full_text",
+   "for": "Bronchitis",
+   "confirms": true,
+   "note": "968 people; all flare-ups RR 0.90 (0.80-1.02), moderate or severe RR 0.76 (0.64-0.90); 312 dropped out"
+  },
+  {
+   "pmid": "36927162",
+   "doi": "10.1177/17534666231158563",
+   "how": "full_text",
+   "for": "Bronchitis",
+   "confirms": true,
+   "note": "Newer trials only: no clear benefit. Our stored finding_quote is its hypothesis, not its result (not shown to visitors)."
+  },
+  {
+   "pmid": "39861414",
+   "doi": "10.3390/nu17020284",
+   "how": "full_text",
+   "for": "PCOS Symptoms",
+   "confirms": false,
+   "note": "Testosterone result isn't against placebo (c1). The rest holds."
+  },
+  {
+   "pmid": "39415242",
+   "doi": "10.1186/s13048-024-01528-8",
+   "how": "full_text",
+   "for": "PCOS Symptoms",
+   "confirms": true,
+   "note": "77.88% against 58.04% pregnant, open-label"
+  },
+  {
+   "pmid": "41431629",
+   "doi": "10.34172/ahj.1667",
+   "how": "full_text",
+   "for": "Liver Enzymes",
+   "confirms": true,
+   "note": "ALT p=0.28, AST p=0.21, 69 adults"
+  },
+  {
+   "pmid": "20939675",
+   "doi": "10.1089/jwh.2009.1920",
+   "how": "abstract",
+   "for": "PCOS Symptoms",
+   "confirms": true,
+   "note": "20.0% against 69.1%"
+  },
+  {
+   "pmid": "17335818",
+   "doi": "10.1016/j.fertnstert.2006.11.173",
+   "how": "abstract",
+   "for": "PCOS Symptoms",
+   "confirms": true,
+   "note": "6.7% against 51.6%"
+  },
+  {
+   "pmid": "28698075",
+   "doi": "10.1016/j.jogoh.2017.07.004",
+   "how": "abstract",
+   "for": "PCOS Symptoms",
+   "confirms": false,
+   "note": "108 women; NAC slightly ahead of metformin (c5)"
+  },
+  {
+   "pmid": "28835936",
+   "doi": "10.29252/ijrm.15.4.203",
+   "how": "abstract",
+   "for": "PCOS Symptoms",
+   "confirms": false,
+   "note": "97 women; no clear gain (c2, c3)"
+  },
+  {
+   "pmid": "31749393",
+   "doi": "10.1080/09513590.2019.1689553",
+   "how": "abstract",
+   "for": "PCOS Symptoms",
+   "confirms": false,
+   "note": "10 trials against metformin; pregnancy no clear difference"
+  },
+  {
+   "pmid": "15705376",
+   "doi": "10.1016/j.fertnstert.2004.07.960",
+   "how": "abstract",
+   "for": "PCOS Symptoms",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": "22540635",
+   "doi": null,
+   "how": "abstract",
+   "for": "PCOS Symptoms",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": "30050888",
+   "doi": "10.4103/abr.abr_157_17",
+   "how": "abstract",
+   "for": "PCOS Symptoms",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": "25482371",
+   "doi": null,
+   "how": "abstract",
+   "for": "PCOS Symptoms",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": "34592079",
+   "doi": "10.1515/jbcpp-2020-0107",
+   "how": "abstract",
+   "for": "PCOS Symptoms",
+   "confirms": true,
+   "note": "Both ranges match"
+  },
+  {
+   "pmid": "19384218",
+   "doi": "10.1097/CCM.0b013e31819ffed4",
+   "how": "abstract",
+   "for": "Bleeding",
+   "confirms": true,
+   "note": "261 mL more blood loss; RR 1.85 (1.06-3.21)"
+  },
+  {
+   "pmid": "42072087",
+   "doi": "10.3390/antiox15040446",
+   "how": "abstract",
+   "for": "Bronchitis",
+   "confirms": true,
+   "note": "Newer review, NAC RR 0.80 (0.66-0.98)"
+  },
+  {
+   "pmid": "42934635",
+   "doi": "10.1186/s12890-026-04523-5",
+   "how": "abstract",
+   "for": "Bronchitis",
+   "confirms": true,
+   "note": "Newer review reports better lung function at high doses, against our page. The largest placebo trial at that dose, Cai 2026 and Huang 2023 found none, so the page stands."
+  },
+  {
+   "pmid": "42115982",
+   "doi": "10.1186/s12888-026-08124-8",
+   "how": "abstract",
+   "for": "Cravings",
+   "confirms": true,
+   "note": "Newer review, alcohol and PTSD: craving SMD -0.40 (-1.05 to 0.25), not clear. Fits C."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/pcos-symptoms/effect_number",
+   "now": "Against placebo: testosterone SMD 0.43 (95% CI -0.20 to 1.07), and no clear change in FSH, LH or estradiol (Viña 2025, 22 studies). Pregnancy OR 1.55 (0.98 to 2.47), ovulation OR 1.77 (0.76 to 4.14) (Devi 2020). The 2025 review includes trials that have been retracted.",
+   "should_be": "Against placebo: no clear change in FSH, LH or estradiol. Testosterone, with placebo and other medicines pooled together: SMD 0.43 (95% CI -0.20 to 1.07), no clear change (Viña 2025, 22 studies). Pregnancy OR 1.55 (0.98 to 2.47), ovulation OR 1.77 (0.76 to 4.14) (Devi 2020). The 2025 review includes trials that have been retracted.",
+   "why": "The testosterone number isn't against placebo. The full paper compares NAC with all the other groups mixed together, metformin included. FSH, LH and estradiol do hold against placebo.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "39861414",
+     "doi": "10.3390/nu17020284",
+     "quote": "This suggests that there was no statistically significant difference in TT levels between the NAC group and the other groups"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/pcos-symptoms/groups/0",
+   "now": {
+    "group": "Added to fertility medicine, against placebo",
+    "finding": "Three placebo trials found more ovulation, and all three found more pregnancies too."
+   },
+   "should_be": {
+    "group": "Added to fertility medicine, against the medicine alone or with a placebo",
+    "finding": "Split. Three placebo trials found more ovulation and more pregnancies. A trial of 97 women having insemination found no clear gain in pregnancies, and three smaller trials found no benefit either."
+   },
+   "why": "The line lists only wins. At least four trials that found no clear benefit are missing (Behrouzi Lak 2017, Ghomian 2019 with 66 women, Waseem 2021 with 60, Dabbaghi Ghaleh 2016 with 40), so a visitor would think every trial worked.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "28835936",
+     "doi": "10.29252/ijrm.15.4.203",
+     "quote": "There were not significant differences between study groups regarding mean endometrial thickness (p=0.14), the mean number of mature follicles (p=0.20), and the pregnancy rate (p=0.09)."
+    },
+    {
+     "pmid": null,
+     "doi": "10.15296/ijwhr.2019.31",
+     "quote": "the addition of NAC to clomiphene treatment was not associated with an increased chance of pregnancy in patients with PCOS-related infertility."
+    },
+    {
+     "pmid": null,
+     "doi": "10.53350/pjmhs211561253",
+     "quote": "This study could not find any clinical superiority for clomiphene citrate plus N-acetyl cysteine versus clomiphene citrate alone in term of ovulation rate."
+    },
+    {
+     "pmid": null,
+     "doi": null,
+     "quote": "NAC as an adjuvant to letrozole was not effective for ovulation induction in patients with PCOS."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/pcos-symptoms/studies, participants, counted_trials",
+   "now": {
+    "studies": 5,
+    "participants": 750,
+    "counted_trials": "5 trials, all marked benefit"
+   },
+   "should_be": {
+    "studies": 6,
+    "participants": 847,
+    "counted_trials": [
+     {
+      "pmid": "15705376",
+      "who": "Rizk 2005: 150 women who hadn't responded to clomiphene (ovulation)",
+      "result": "benefit"
+     },
+     {
+      "pmid": "22540635",
+      "who": "Salehpour 2012: 180 women on clomiphene (ovulation, pregnancy)",
+      "result": "benefit"
+     },
+     {
+      "pmid": "30050888",
+      "who": "Mostajeran 2018: 130 women on letrozole (ovulation, pregnancy)",
+      "result": "benefit"
+     },
+     {
+      "pmid": "25482371",
+      "who": "Cheraghi 2016: 60 women in four groups having fertility treatment (hormones, egg quality)",
+      "result": "benefit"
+     },
+     {
+      "pmid": "39415242",
+      "who": "Fang 2024: 230 women on fertility medicine, no placebo pill (pregnancy)",
+      "result": "benefit"
+     },
+     {
+      "pmid": "28835936",
+      "who": "Behrouzi Lak 2017: 97 women on fertility medicine having insemination, no placebo pill (pregnancy)",
+      "result": "none"
+     }
+    ]
+   },
+   "why": "Same kind of trial as Fang 2024, which we count, and it still stands. Grade stays C (Mixed, low consistency, serious concerns).",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "28835936",
+     "doi": "10.29252/ijrm.15.4.203",
+     "quote": "97 PCOS women aged 18-38 years were enrolled in two groups, randomly."
+    },
+    {
+     "pmid": "28835936",
+     "doi": "10.29252/ijrm.15.4.203",
+     "quote": "There were not significant differences between study groups regarding mean endometrial thickness (p=0.14), the mean number of mature follicles (p=0.20), and the pregnancy rate (p=0.09)."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/pcos-symptoms/studies_basis",
+   "now": "Hand count of trials that compared NAC with placebo or no NAC and that still stand. It's a floor. Left out: three PCOS trials that journals have retracted (Nasr 2010, Maged 2015, El Sharkwy 2019), one with a 2021 editor's note (Badawy 2007), and trials that only compared NAC with metformin.",
+   "should_be": "Hand count of trials that compared NAC with placebo or no NAC and that still stand. It's a floor. Left out: three PCOS trials that journals have retracted (Nasr 2010, Maged 2015, El Sharkwy 2019), one with a 2021 editor's note (Badawy 2007), and trials that only compared NAC with metformin. Also not counted: six trials read only as summaries and not found on PubMed. Three found a benefit (Teimouri 2020, 317 women; Alalfy 2019, 150; Aubead 2025) and three didn't (Ghomian 2019, 66; Waseem 2021, 60; Dabbaghi Ghaleh 2016, 40).",
+   "why": "Says openly what the floor leaves out, on both sides.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.15296/ijwhr.2019.31",
+     "quote": "the addition of NAC to clomiphene treatment was not associated with an increased chance of pregnancy in patients with PCOS-related infertility."
+    },
+    {
+     "pmid": null,
+     "doi": "10.53350/pjmhs211561253",
+     "quote": "This study could not find any clinical superiority for clomiphene citrate plus N-acetyl cysteine versus clomiphene citrate alone in term of ovulation rate."
+    },
+    {
+     "pmid": null,
+     "doi": null,
+     "quote": "NAC as an adjuvant to letrozole was not effective for ovulation induction in patients with PCOS."
+    },
+    {
+     "pmid": null,
+     "doi": "10.15296/ijwhr.2021.13",
+     "quote": "the pregnancy rate was 14.6% (n = 23) and 7.5% (n = 12) in the intervention and control groups, respectively (P = 0.046)"
+    },
+    {
+     "pmid": null,
+     "doi": "10.26420/austinjobstetgynecol.1134.2019",
+     "quote": "NAC when added to CC can enhance ovulation and pregnancy rates in PCOS patients."
+    },
+    {
+     "pmid": null,
+     "doi": "10.24200/jogcr.10.9.667",
+     "quote": "Adding N-acetylcysteine to letrozole increased the induction of ovulation and success of pregnancy for infertile polycystic ovarian syndrome patients."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows/pcos-symptoms/groups/1",
+   "now": {
+    "group": "Against metformin",
+    "finding": "Worse in two trials: 20% against 69% ovulated in one, and 7% against 52% in the other."
+   },
+   "should_be": {
+    "group": "Against metformin",
+    "finding": "Mixed. Much worse in two trials: 20% against 69% ovulated in one, and 7% against 52% in the other. In a third, with 108 women, NAC did about as well or slightly better."
+   },
+   "why": "A third head-to-head trial in the same kind of women (hadn't responded to clomiphene) went the other way and is missing from the page. It is in PubMed and has no retraction notice.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "28698075",
+     "doi": "10.1016/j.jogoh.2017.07.004",
+     "quote": "In the first and second cycles, ovulation and pregnancy rates in patients treated with NAC were slightly higher than those received metformin."
+    },
+    {
+     "pmid": "31749393",
+     "doi": "10.1080/09513590.2019.1689553",
+     "quote": "NAC significantly reduced BMI and total testosterone, there was no significant difference in pregnancy rate, serum LH level, fasting insulin, and LH/FSH ratio."
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "where": "rows/pcos-symptoms/plain_english",
+   "now": "NAC might help a bit when it's added to ovulation medicine, but don't pick it over standard treatment. Metformin clearly beat it in two head-to-head trials of women who hadn't responded to clomiphene. The research also has a trust problem, because several of the trials have been retracted. If you want to get pregnant, see a fertility doctor first.",
+   "should_be": "NAC might help a bit when it's added to ovulation medicine, but don't pick it over standard treatment. Metformin clearly beat it in two of three head-to-head trials of women who hadn't responded to clomiphene, and the third found them about even. The research also has a trust problem, because several of the trials have been retracted. If you want to get pregnant, see a fertility doctor first.",
+   "why": "Same missing trial. The advice not to pick NAC over standard treatment stays.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "28698075",
+     "doi": "10.1016/j.jogoh.2017.07.004",
+     "quote": "In the first and second cycles, ovulation and pregnancy rates in patients treated with NAC were slightly higher than those received metformin."
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "where": "rows/pcos-symptoms/grade_reason",
+   "now": "Single trials look good, but the reviews don't agree with them: hormones didn't clearly change against placebo. Several trials behind the good headlines have been retracted, and in two head-to-head trials metformin did far better.",
+   "should_be": "Trials are split, and the reviews found no clear gain: pregnancies and ovulation didn't clearly improve, and neither did hormones against placebo. Several trials behind the good headlines have been retracted, and metformin did far better in two of the three head-to-head trials that tracked ovulation.",
+   "why": "'Single trials look good' and 'in two head-to-head trials metformin did far better' both leave out the trials that disagree. Grade unchanged at C.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "28835936",
+     "doi": "10.29252/ijrm.15.4.203",
+     "quote": "There were not significant differences between study groups regarding mean endometrial thickness (p=0.14), the mean number of mature follicles (p=0.20), and the pregnancy rate (p=0.09)."
+    },
+    {
+     "pmid": "28698075",
+     "doi": "10.1016/j.jogoh.2017.07.004",
+     "quote": "In the first and second cycles, ovulation and pregnancy rates in patients treated with NAC were slightly higher than those received metformin."
+    },
+    {
+     "pmid": "34592079",
+     "doi": "10.1515/jbcpp-2020-0107",
+     "quote": "NAC was found less efficacious and safe than metformin in all outcomes"
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "where": "rows/pcos-symptoms/counter_evidence",
+   "now": "Two small trials found NAC did about as well as metformin on extra hair and irregular periods, or better on blood sugar and cholesterol. So metformin's lead is clearest for ovulation.",
+   "should_be": "A third trial in women who hadn't responded to clomiphene found slightly more ovulation and pregnancies with NAC than with metformin. A 2020 review of 10 trials found no clear difference in pregnancies. Two small trials found NAC did about as well as metformin on extra hair and irregular periods, or better on blood sugar and cholesterol.",
+   "why": "'Metformin's lead is clearest for ovulation' doesn't hold with the third trial in. Add 28698075 and 31749393 to counter_sources and 28835936 to sources (all read as abstracts).",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "28698075",
+     "doi": "10.1016/j.jogoh.2017.07.004",
+     "quote": "In the first and second cycles, ovulation and pregnancy rates in patients treated with NAC were slightly higher than those received metformin."
+    },
+    {
+     "pmid": "31749393",
+     "doi": "10.1080/09513590.2019.1689553",
+     "quote": "NAC significantly reduced BMI and total testosterone, there was no significant difference in pregnancy rate, serum LH level, fasting insulin, and LH/FSH ratio."
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "where": "myths/6/reality",
+   "now": "The proof is shakier than it looks. At least four NAC fertility trials in women have been retracted, and the biggest one in men carries a formal warning. In women with PCOS, metformin clearly beat it in two head-to-head trials. It may help when added to ovulation medicine, so bring it up with your fertility doctor and don't go it alone.",
+   "should_be": "The proof is shakier than it looks. At least four NAC fertility trials in women have been retracted, and the biggest one in men carries a formal warning. In women with PCOS, metformin clearly beat it in two of the three head-to-head trials we found that tracked ovulation. It may help when added to ovulation medicine, so bring it up with your fertility doctor and don't go it alone.",
+   "why": "Keeps the myth in line with the row.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "28698075",
+     "doi": "10.1016/j.jogoh.2017.07.004",
+     "quote": "In the first and second cycles, ovulation and pregnancy rates in patients treated with NAC were slightly higher than those received metformin."
+    }
+   ]
+  },
+  {
+   "id": "n1",
+   "where": "myths, 'The FDA banned it'",
+   "now": "No, it's still widely sold without a prescription, but its status is odd. NAC is an approved drug, so under US law it doesn't officially count as a supplement. The FDA has chosen to only lightly enforce that.",
+   "should_be": "No change",
+   "why": "Checked against the FDA and the Federal Register. All three sentences are right as of 2026-12-29.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.fda.gov/food/hfp-constituent-updates/fda-releases-final-guidance-enforcement-discretion-certain-nac-products",
+     "quote": "NAC is excluded from the dietary supplement definition under the FD&C Act because NAC was approved as a new drug before it was marketed as a dietary supplement or as a food",
+     "read": "full_text"
+    },
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.fda.gov/food/hfp-constituent-updates/fda-releases-final-guidance-enforcement-discretion-certain-nac-products",
+     "quote": "This guidance explains our intent to exercise enforcement discretion with respect to the sale and distribution of certain NAC-containing products that are labeled as dietary supplements.",
+     "read": "full_text"
+    },
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.federalregister.gov/api/v1/documents/2026-23351.json",
+     "quote": "This action, if finalized, would allow products containing NAC to be lawfully marketed as dietary supplements",
+     "read": "full_text"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "FDA status: www.fda.gov and public-inspection.federalregister.gov couldn't be op",
+   "verdict": "settled",
+   "note": "n1. The myth is right as of 2026-12-29. Look again after January 19, 2027, when comments close."
+  },
+  {
+   "line": "The Poison Control, 911 and 988 numbers are standard US numbers added from gener",
+   "verdict": "accept",
+   "note": "Standard US numbers."
+  },
+  {
+   "line": "Bronchitis count: Cai 2026 pooled 11 trials for flare-ups but its text doesn't s",
+   "verdict": "accept",
+   "note": "12 holds as a floor. The full paper doesn't name the 11. B holds."
+  },
+  {
+   "line": "Liver Enzymes has no cut-off in RUBRIC.md. It was graded on whether trials beat ",
+   "verdict": "accept",
+   "note": "Mixed would be C and the page already explains the split; neither reading tells a visitor to take it for this."
+  },
+  {
+   "line": "OCD, Cravings and PCOS Symptoms have no cut-off in RUBRIC.md either, so the stan",
+   "verdict": "accept",
+   "note": "All three are Mixed, so C either way."
+  },
+  {
+   "line": "Muscle Damage: the text of Sadowski 2024 says 5 of its studies gave NAC by mouth",
+   "verdict": "accept",
+   "note": "D can't move on the route."
+  },
+  {
+   "line": "Barekat 2016 and Fang 2024 had no placebo pill. Ramadan 2026 and Oliveira 2019 w",
+   "verdict": "accept",
+   "note": "Fang 2024 confirmed open-label in the full paper. Five of the six PCOS trials added on 2026-12-29 also had no placebo pill; the row says so."
+  },
+  {
+   "line": "Sadowski 2026 in Scientific Reports has no PubMed ID that we could find. It was ",
+   "verdict": "accept",
+   "note": "No grade rests on it."
+  },
+  {
+   "line": "Whether NAC is allowed under current WADA rules wasn't confirmed, so the page do",
+   "verdict": "accept",
+   "note": "Page makes no claim."
+  },
+  {
+   "line": "NEW: trust in the two trials where metformin beat NAC (20939675, 17335818)",
+   "verdict": "matters",
+   "note": "Still open and it bears on the page: both trials still stand and neither is flagged, but Retraction Watch lists many retracted fertility trials by Abu Hashim and by Elnashar/Badawy. The row no longer rests on them alone (five head-to-head trials now), so a C holds either way."
+  },
+  {
+   "line": "PCOS count after the second read: 11 trials, 1,522 women, seven with a benefit",
+   "verdict": "accept",
+   "note": "A floor. Alalfy 2019 is left out for an internal inconsistency; Dabbaghi Ghaleh 2016 has no PMID or DOI so it is counted but not cited."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.federalregister.gov/api/v1/documents/2026-23351.json",
+   "would_settle": "exact wording and status of the FDA's proposed NAC rule",
+   "matters": false,
+   "settled": "Opened 2026-12-29 (n1). The full rule text is still behind a browser check, but the record gives the status and the abstract."
+  },
+  {
+   "url": "https://www.fda.gov/food/hfp-constituent-updates/fda-releases-final-guidance-enforcement-discretion-certain-nac-products",
+   "would_settle": "the FDA's 2022 light-enforcement policy, in its own words",
+   "matters": false,
+   "settled": "Opened 2026-12-29 (n1)."
+  }
+ ],
+ "grades": "all hold (C for PCOS Symptoms: mixed, low consistency, serious concerns, whichever way the new trials are counted)",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Vina 2025 read in full. Total testosterone is one pooled set of 7 studies against 'the other groups' (placebo, metformin, clomiphene, others) with no subgroup; FSH, LH and estradiol do have placebo subgroups and none is clear. Applied as proposed.",
+   "evidence_pmids": [
+    "39861414"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "partly",
+   "why": "The missing no-benefit trials are real (Behrouzi Lak, Ghomian, Waseem, Dabbaghi Ghaleh, all opened), but the proposed line still leaves out two no-placebo trials that favored NAC (Teimouri 317 women, Aubead 2025). Rewrote the group to cover all 11 counted trials instead.",
+   "evidence_pmids": [
+    "28835936"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "partly",
+   "why": "Right that Behrouzi Lak belongs in the count, wrong that it is the only one. The same rule (NAC added to fertility medicine versus the medicine alone or with placebo) admits six more trials we opened. Count is 11 trials, 1,522 women, not 6 and 847.",
+   "evidence_pmids": [
+    "28835936",
+    "39415242"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "refused",
+   "why": "As written it calls six trials 'read only as summaries and not found on PubMed' and leaves them uncounted. Five of the six were opened (four in full text) and the rubric counts a trial with a between-group result, so they are counted. Only Alalfy 2019 stays out: its own paper reports 150 women in total and 150 per group, and 36 of 150 as both 40% and 24%.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "Nemati 2017 (108 women, clomiphene-resistant) does favor NAC slightly and was missing. Two more head-to-head trials say the same (Saxena 2026, 169 women, 22.9% vs 34.9% pregnant, not significant; Abhilashi 2018, equal ovulation), so the line now says five head-to-head trials, three with no clear winner.",
+   "evidence_pmids": [
+    "28698075",
+    "31749393"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "confirmed",
+   "why": "Same evidence; 'two of three' became 'two head-to-head trials ... though three other trials found no clear winner'. The advice not to pick NAC over standard treatment stays.",
+   "evidence_pmids": [
+    "28698075"
+   ]
+  },
+  {
+   "id": "c7",
+   "verdict": "partly",
+   "why": "'Single trials look good' was indeed one-sided, but the replacement overstated the reviews: Vina 2025 reports no clear change in hormones against placebo, and the no-clear-gain pregnancy and ovulation pooling is Devi 2020's 15 trials. Rewrote with the review named and 'two of the five head-to-head trials'.",
+   "evidence_pmids": [
+    "39861414",
+    "34592079"
+   ]
+  },
+  {
+   "id": "c8",
+   "verdict": "confirmed",
+   "why": "'Metformin's lead is clearest for ovulation' does not hold. Added the three head-to-head trials with no clear winner, Devi 2020's no clear pregnancy difference, and the 2026 review (abstract only) that favors NAC.",
+   "evidence_pmids": [
+    "28698075",
+    "31749393",
+    "34592079"
+   ]
+  },
+  {
+   "id": "c9",
+   "verdict": "confirmed",
+   "why": "Myth now matches the row: 'metformin clearly beat it in two head-to-head trials, while three others found no clear winner.'",
+   "evidence_pmids": [
+    "28698075"
+   ]
+  },
+  {
+   "id": "n1",
+   "verdict": "confirmed",
+   "why": "Page stands, nothing edited. The record's type is 'Proposed Rule' with no effective date and comments due January 19, 2027. A search of the Federal Register for the ingredient's name returns nothing newer, so there is no final rule. The optional sentence about the proposal was left out: nobody is misled without it, and it would go out of date.",
+   "evidence_pmids": [],
+   "evidence_urls": [
+    "https://www.fda.gov/food/hfp-constituent-updates/fda-releases-final-guidance-enforcement-discretion-certain-nac-products",
+    "https://www.federalregister.gov/api/v1/documents/2026-23351.json"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2055 @@
+{
+ "slug": "tongkat-ali",
+ "name": "Tongkat Ali",
+ "updated": "2026-12-29",
+ "rubric": "1.3",
+ "status": "reviewed",
+ "one_liner": "A Southeast Asian root sold as a testosterone booster. It may raise testosterone a little in men who start low, but healthy lifters shouldn't count on a lasting boost or bigger lifts. European regulators couldn't confirm any dose is safe, because of possible DNA damage.",
+ "rows": [
+  {
+   "id": "testosterone",
+   "claim": "Testosterone",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 13,
+   "studies_basis": "Hand count of controlled trials that measured testosterone in blood or saliva and could show what tongkat ali does on its own: 6 found a rise, 7 didn't. One of the 7, Suyono 2026, is known only from a conference abstract. It had no placebo-only group: it compared tongkat ali, vitamins, or both, using dummy pills. Its abstract reports no significant change in any group and doesn't give a direct comparison between them. George 2013 reports the same men as Ismail 2012, so it isn't added. The first 2 weeks of the Chan thesis likely overlap Chan 2021, so only its 8-week phase is counted. Two are known only from other papers that give their result against placebo: Lim 2017 (in Leisegang 2022) and a trial in endurance cyclists (in Talbott 2013). Talbott also mentions trials in dieters, but gives no clear result against placebo, so they're left out. The pooled result there covers 5 trials and 232 men. The people count is those who started, without the cyclists, whose number isn't given. It includes all 33 people in Antonio 2024, though only some of them gave saliva.",
+   "counted_trials": [
+    {
+     "pmid": "34262417",
+     "who": "Chinnappan 2021, 105 men aged 50 to 70 with low testosterone",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33541567",
+     "who": "Leitão 2021, 45 men around 47 with low testosterone",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33559971",
+     "who": "Chan 2021, 32 healthy men around 24, 2 weeks",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23705671",
+     "who": "Talbott 2013, 63 stressed adults, saliva test",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Lim 2017, 20 trained men aged 18 to 30 (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Endurance cyclists, described in Talbott 2013 (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23243445",
+     "who": "Ismail 2012, 109 mostly healthy men aged 30 to 55",
+     "result": "none"
+    },
+    {
+     "pmid": "37398958",
+     "who": "Zakaria 2023, 18 rugby players, 7 days, saliva test",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Antonio 2024, 33 trained adults, saliva free testosterone (only some gave saliva)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Chan 2021 thesis, 21 healthy young men, 8 weeks",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Razali 2021, 16 rugby sevens players, saliva test",
+     "result": "none"
+    },
+    {
+     "pmid": "41283187",
+     "who": "Muniandy 2025, 138 women aged 40 to 55",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Suyono 2026, 90 infertile men with normal testosterone, 12 weeks, compared with vitamins (conference abstract)",
+     "result": "none"
+    }
+   ],
+   "participants": 690,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Six of 13 trials found a rise and seven didn't. The clearest rises are in men who start low, but the biggest of those trials moved it by only 22 to 30 ng/dL. The 37% rise you may see quoted is one saliva test in stressed adults, paid for by the extract's maker. The maker was involved in several other trials too, and there are signs that flat results went unpublished.",
+   "safety_label": null,
+   "effect_number": "Men starting under 300 ng/dL: +22 ng/dL (100 mg) and +30 ng/dL (200 mg) vs placebo over 12 weeks; about +145 in a small 6-month trial. Healthy young men: about +144 at 2 weeks, but 14 ng/dL below their starting level after 8 weeks. Pooled: SMD 1.35 (95% CI 0.57 to 2.14), I² 87%; healthy men alone 0.76 (-0.54 to 2.06), not clear.",
+   "real_life": "In the biggest trial, men who started around 190 ng/dL gained about 22 to 30 ng/dL more than men on placebo. You'd likely need a rise of around 100 to notice anything.",
+   "groups": [
+    {
+     "group": "Older men who start low (under 300 ng/dL)",
+     "finding": "The best case. In 105 men aged 50 to 70, 200 mg a day took them from about 200 to 225 ng/dL while placebo slipped from 183 to 178. The group averages stayed in the low range."
+    },
+    {
+     "group": "Men around 47 who start low",
+     "finding": "In one small 6-month trial, tongkat ali took them from 278 to 400 ng/dL while placebo fell from 282 to 259. When both groups also trained, tongkat ali added only about 37 ng/dL on top. There were only 11 or 12 men per group."
+    },
+    {
+     "group": "Healthy young men",
+     "finding": "One 2-week trial at 600 mg a day saw a rise from about 800 to 925 ng/dL. In a later 8-week test at the same dose, the rise was gone by the end."
+    },
+    {
+     "group": "People who lift or play sport",
+     "finding": "Three small trials (fewer than 70 people) found no change in saliva testosterone. Two others, which we only know from other papers, did report a rise: one in 20 trained men and one in endurance cyclists."
+    },
+    {
+     "group": "Mostly healthy men aged 30 to 55",
+     "finding": "No change over 12 weeks at 300 mg a day in 109 men, who started around 460 to 540 ng/dL on average."
+    },
+    {
+     "group": "Infertile men with normal testosterone",
+     "finding": "In a trial of 90 men who started at 350 to 600 ng/dL, no clear change over 12 weeks with tongkat ali alone or added to vitamins. So far we only have a conference summary."
+    },
+    {
+     "group": "Stressed adults",
+     "finding": "Up 37% in one 4-week trial paid for by the extract's maker. It used saliva, which is a rougher test than blood."
+    },
+    {
+     "group": "Women aged 40 to 55",
+     "finding": "No change over 12 weeks at 50 or 100 mg a day."
+    }
+   ],
+   "dose": "100 to 600 mg a day of extract, usually 200 mg",
+   "duration": "1 week to 6 months",
+   "plain_english": "It may lift testosterone a little if yours starts low. Researchers here count low as under about 300 ng/dL on a blood test. In the biggest trial, it wasn't enough to get the average man out of that range. If your level is normal, don't count on it: 109 mostly healthy men saw no change over 12 weeks, and neither did three small trials in people who lift or play sport. Think yours is low? Get a blood test first.",
+   "sources": [
+    {
+     "pmid": "36013514",
+     "doi": "10.3390/medicina58081047",
+     "title": "Eurycoma longifolia (Jack) Improves Serum Total Testosterone in Men: A Systematic Review and Meta-Analysis of Clinical Trials",
+     "first_author": "Leisegang K",
+     "year": 2022,
+     "journal": "Medicina (Kaunas)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "There were increased testosterone levels in both groups of men with (testosterone < 300 ng/dL) and without hypogonadism (testosterone > 300 ng/dL) after E. longifolia supplementation, although the increase was significant in the hypogonadism group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34262417",
+     "doi": "10.29219/fnr.v65.5647",
+     "title": "Effect of Eurycoma longifolia standardised aqueous root extract-Physta® on testosterone levels and quality of life in ageing male subjects: a randomised, double-blind, placebo-controlled multicentre study.",
+     "first_author": "Chinnappan SM",
+     "year": 2021,
+     "journal": "Food & Nutrition Research",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There was a significant increase in the total testosterone levels at week 12 (P < 0.05)",
+     "funding_or_coi": "First two authors list Biotropics, the company that makes Physta, as their employer."
+    },
+    {
+     "pmid": null,
+     "doi": "10.24377/ljmu.t.00015104",
+     "title": "Effects of Eurycoma longifolia supplementation: An evaluation of cell growth, exercise performance and wellbeing in adult males",
+     "first_author": "Chan KQ",
+     "year": 2021,
+     "journal": "Liverpool John Moores University (thesis)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "EL and PLA show no significant changes in testosterone level within and between groups from baseline to post test",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.3390/app14114372",
+     "title": "The Effect of Tongkat Ali Supplementation on Body Composition in Exercise-Trained Males and Females",
+     "first_author": "Antonio J",
+     "year": 2024,
+     "journal": "Applied Sciences",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Four weeks of supplementation with Tongkat Ali in exercise-trained males and females does not affect body composition, mood, sleep, vigilant attention, handgrip strength, cortisol, and free testosterone.",
+     "funding_or_coi": "Partly funded by an in-kind donation from Nutrition Formulators. The lead author runs a sports nutrition society that receives supplement-company grants."
+    },
+    {
+     "pmid": "23243445",
+     "doi": "10.1155/2012/429268",
+     "title": "Randomized Clinical Trial on the Use of PHYSTA Freeze-Dried Water Extract of Eurycoma longifolia for the Improvement of Quality of Life and Sexual Well-Being in Men.",
+     "first_author": "Ismail SB",
+     "year": 2012,
+     "journal": "Evidence-Based Complementary and Alternative Medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Throughout the study no significant changes among the E. longifolia subjects or differences to placebo are seen in hormonal profiles (testosterones, IGF-1, SHBG",
+     "funding_or_coi": "Some authors worked for Biotropics, the company that makes Physta."
+    },
+    {
+     "pmid": "37398958",
+     "doi": "10.5114/biolsport.2023.119290",
+     "title": "Effects of Eurycoma longifolia Jack supplementation on eccentric leg press exercise-induced muscle damage in rugby players.",
+     "first_author": "Zakaria AZ",
+     "year": 2023,
+     "journal": "Biology of Sport",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Salivary testosterone and cortisol concentrations did not change (P > 0.05) after the supplementation for both groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41283187",
+     "doi": "10.12998/wjcc.v13.i31.109113",
+     "title": "Effect of Eurycoma longifolia water extract (Physta®) on menopausal quality of life and mood states.",
+     "first_author": "Muniandy S",
+     "year": 2025,
+     "journal": "World Journal of Clinical Cases",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the female reproductive hormone profiling revealed no significant changes in hormone levels across the study groups from baseline to week 12",
+     "funding_or_coi": "Sponsored by Biotropics, the company that makes Physta."
+    },
+    {
+     "pmid": null,
+     "doi": "10.1093/ejendo/lvag096.1600",
+     "title": "ECE_1115 - Longitudinal effects of Eurycoma longifolia extract and multivitamin supplementation on reproductive hormone profiles in infertile men: a randomized controlled trial",
+     "first_author": "Suyono SS",
+     "year": 2026,
+     "journal": "European Journal of Endocrinology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No statistically significant changes in serum testosterone were observed at either 6 or 12 weeks across the intervention groups.",
+     "funding_or_coi": "Conference abstract. The trial registry (NCT06100432) lists Dexa Medica Group as a collaborator."
+    }
+   ],
+   "counter_evidence": "The 2022 meta-analysis reads the evidence as positive overall, and a 2024 review calls it possibly effective in healthy men and in men with low testosterone. We weigh that lower because the pooled result for healthy men wasn't clear, the trials disagreed a lot, and the three trials we could read in people who train found nothing. A trial in cyclists, known only from a maker-funded paper, reported 16% more testosterone than placebo.",
+   "counter_sources": [
+    {
+     "pmid": "36013514",
+     "doi": "10.3390/medicina58081047",
+     "title": "Eurycoma longifolia (Jack) Improves Serum Total Testosterone in Men: A Systematic Review and Meta-Analysis of Clinical Trials",
+     "first_author": "Leisegang K",
+     "year": 2022,
+     "journal": "Medicina (Kaunas)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "indicating publication bias",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23705671",
+     "doi": "10.1186/1550-2783-10-28",
+     "title": "Effect of Tongkat Ali on stress hormones and psychological mood state in moderately stressed subjects.",
+     "first_author": "Talbott SM",
+     "year": 2013,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "cortisol levels were 32% lower and testosterone levels were 16% higher in supplemented subjects compared to placebo",
+     "funding_or_coi": "Funded by Biotropics, the company that makes Physta."
+    },
+    {
+     "pmid": "37697053",
+     "doi": "10.1038/s41443-023-00763-9",
+     "title": "Do \"testosterone boosters\" really increase serum total testosterone? A systematic review.",
+     "first_author": "Morgado A",
+     "year": 2024,
+     "journal": "International Journal of Impotence Research",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Eurycoma longifolia and Withania somnifera possibly effective for healthy men",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42575271",
+     "doi": "10.1016/j.phrs.2026.108377",
+     "title": "Analysis of androgen modulation by natural products.",
+     "first_author": "Sharma K",
+     "year": 2026,
+     "journal": "Pharmacological Research",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "limited-to-moderate evidence for modest increases in circulating testosterone in selected male populations, particularly men with low baseline testosterone",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "libido",
+   "claim": "Libido",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 2,
+   "studies_basis": "Hand count of placebo-controlled trials of tongkat ali alone that scored sex drive in men. The trial in women used a menopause score that mixes desire with other symptoms, so it is described but not counted. Trials of mixes are left out.",
+   "counted_trials": [
+    {
+     "pmid": "23243445",
+     "who": "Ismail 2012, 109 mostly healthy men aged 30 to 55",
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "Chan 2021 thesis, 21 healthy young men",
+     "result": "none"
+    }
+   ],
+   "participants": 130,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only two placebo-controlled trials scored sex drive in men. In the larger one, average scores with tongkat ali weren't different from placebo at any visit, though one way of slicing the data looked better.",
+   "safety_label": null,
+   "effect_number": "No clear difference in average libido score vs placebo at week 6 or week 12 (109 men, 300 mg a day).",
+   "real_life": "In 109 mostly healthy men, average sex drive scores were no different from placebo after 12 weeks.",
+   "groups": [
+    {
+     "group": "Mostly healthy men aged 30 to 55",
+     "finding": "Average scores matched placebo. The tongkat ali group rose more between weeks 6 and 12, after dipping first."
+    },
+    {
+     "group": "Women aged 40 to 55",
+     "finding": "At 100 mg a day, the sexual part of a menopause score improved more than placebo on one simple test. The trial's main analysis found no difference between groups, and the extract's maker paid for it."
+    }
+   ],
+   "dose": "300 to 600 mg a day of extract",
+   "duration": "8 to 12 weeks",
+   "plain_english": "This is the classic reason people buy tongkat ali, and it has barely been tested. The one decent-sized trial in men doesn't show a clear boost over placebo. The \"14% higher libido\" figure you may see is one group's before and after, not a comparison with placebo.",
+   "sources": [
+    {
+     "pmid": "23243445",
+     "doi": "10.1155/2012/429268",
+     "title": "Randomized Clinical Trial on the Use of PHYSTA Freeze-Dried Water Extract of Eurycoma longifolia for the Improvement of Quality of Life and Sexual Well-Being in Men.",
+     "first_author": "Ismail SB",
+     "year": 2012,
+     "journal": "Evidence-Based Complementary and Alternative Medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No significant difference on Sexual Libido and Sexual Satisfaction mean scores is detected between E. longifolia and placebo at baseline, week 6 and week 12.",
+     "funding_or_coi": "Some authors worked for Biotropics, the company that makes Physta."
+    },
+    {
+     "pmid": null,
+     "doi": "10.24377/ljmu.t.00015104",
+     "title": "Effects of Eurycoma longifolia supplementation: An evaluation of cell growth, exercise performance and wellbeing in adult males",
+     "first_author": "Chan KQ",
+     "year": 2021,
+     "journal": "Liverpool John Moores University (thesis)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Between group analysis also showed no significant difference between EL and PLA at post-test, t (19) = 0.671, p = 0.510",
+     "funding_or_coi": "Funded by Tunku Abdul Rahman University College and Liverpool John Moores University. A company donated the extract for the lab tests; the thesis doesn't say who supplied the capsules."
+    }
+   ],
+   "counter_evidence": "The larger trial's own abstract claims a libido benefit, based on the change within the tongkat ali group.",
+   "counter_sources": [
+    {
+     "pmid": "23243445",
+     "doi": "10.1155/2012/429268",
+     "title": "Randomized Clinical Trial on the Use of PHYSTA Freeze-Dried Water Extract of Eurycoma longifolia for the Improvement of Quality of Life and Sexual Well-Being in Men.",
+     "first_author": "Ismail SB",
+     "year": 2012,
+     "journal": "Evidence-Based Complementary and Alternative Medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "sexual libido (14% by week 12)",
+     "funding_or_coi": "Some authors worked for Biotropics, the company that makes Physta."
+    },
+    {
+     "pmid": "41283187",
+     "doi": "10.12998/wjcc.v13.i31.109113",
+     "title": "Effect of Eurycoma longifolia water extract (Physta®) on menopausal quality of life and mood states.",
+     "first_author": "Muniandy S",
+     "year": 2025,
+     "journal": "World Journal of Clinical Cases",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the sexual domain demonstrated a significant change in mean score between the placebo and Physta® 100 mg groups from baseline to week 12",
+     "funding_or_coi": "Sponsored by Biotropics, the company that makes Physta."
+    }
+   ]
+  },
+  {
+   "id": "erectile-function",
+   "claim": "Erectile Function",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 3,
+   "studies_basis": "Hand count of placebo-controlled trials of tongkat ali alone. The 2015 meta-analysis pooled 2 trials (139 people), and one of those tested a mix with another herb, so its number is only a guide. Leitão 2021 counts as split because its summary says erections improved but gives no comparison with placebo.",
+   "counted_trials": [
+    {
+     "pmid": "23243445",
+     "who": "Ismail 2012, 109 mostly healthy men aged 30 to 55, most without erection problems",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33541567",
+     "who": "Leitão 2021, 45 men around 47 with low testosterone",
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "Chan 2021 thesis, 21 healthy young men, better within the group only",
+     "result": "none"
+    }
+   ],
+   "participants": 175,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": "Tony's call (2026-12-30): \"Change all 50\" to match Examine. The rules give a C. Examine's effect size wasn't visible, so the size is ours. Don't move it back in a later check.",
+   "grade_reason": "The B follows Examine's rating. We found only three trials. One beat placebo, but the gain was small: scores rose about 1.4 points on a 30-point scale, in men who mostly had no problem. We can't confirm that either of the other two beat placebo. A review that pooled two trials found no clear effect.",
+   "safety_label": null,
+   "effect_number": "Pooled: +0.91 points on a 25-point erection score (95% CI -1.50 to 3.33), not clear. Men with worse starting scores: +2.15 (1.03 to 3.27).",
+   "real_life": "In the largest trial, the average score with tongkat ali went from 25.4 to 26.8 out of 30. Both count as no erection problem.",
+   "groups": [
+    {
+     "group": "Men whose scores start lower",
+     "finding": "They gained about 2 points out of 25 in the pooled review. That includes a trial of a herbal mix."
+    },
+    {
+     "group": "Men around 47 with low testosterone",
+     "finding": "Erections improved with tongkat ali and with training over 6 months, most of all with both. The summary doesn't say if tongkat ali alone beat placebo."
+    }
+   ],
+   "dose": "200 to 600 mg a day of extract",
+   "duration": "8 weeks to 6 months",
+   "plain_english": "It may help a little, mainly in men who start with low testosterone or weaker erections. We found no good trial in men picked because they have erectile dysfunction. If a tongkat ali pill works fast like Viagra, be suspicious: some have been found with that kind of drug hidden inside.",
+   "sources": [
+    {
+     "pmid": "26365449",
+     "doi": "10.1016/j.ctim.2015.07.009",
+     "title": "Efficacy of Tongkat Ali (Eurycoma longifolia) on erectile function improvement: systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Kotirum S",
+     "year": 2015,
+     "journal": "Complementary Therapies in Medicine",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "No significance between group difference was found in the mean WMD of the change in the 5- item version of the international index of erectile function (IIEF-5) at week-12 (0.91; 95% CI: -1.50 to 3.33",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23243445",
+     "doi": "10.1155/2012/429268",
+     "title": "Randomized Clinical Trial on the Use of PHYSTA Freeze-Dried Water Extract of Eurycoma longifolia for the Improvement of Quality of Life and Sexual Well-Being in Men.",
+     "first_author": "Ismail SB",
+     "year": 2012,
+     "journal": "Evidence-Based Complementary and Alternative Medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "however still within the score range of “no dysfunction” at score values of 25 to 30",
+     "funding_or_coi": "Some authors worked for Biotropics, the company that makes Physta."
+    },
+    {
+     "pmid": "33541567",
+     "doi": "10.1016/j.maturitas.2020.12.002",
+     "title": "A 6-month, double-blind, placebo-controlled, randomized trial to evaluate the effect of Eurycoma longifolia (Tongkat Ali) and concurrent training on erectile function and testosterone levels in androgen deficiency of aging males (ADAM).",
+     "first_author": "Leitão AE",
+     "year": 2021,
+     "journal": "Maturitas",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Erectile function demonstrated improvements in both interventions; however, the most significant results were obtained by men allocated to concurrent training + Eurycoma longifolia.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.24377/ljmu.t.00015104",
+     "title": "Effects of Eurycoma longifolia supplementation: An evaluation of cell growth, exercise performance and wellbeing in adult males",
+     "first_author": "Chan KQ",
+     "year": 2021,
+     "journal": "Liverpool John Moores University (thesis)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "However, no significant differences in erection score between EL and PLA at post-test, t (19) = 0.506, p = 0.619",
+     "funding_or_coi": "Funded by Tunku Abdul Rahman University College and Liverpool John Moores University. A company donated the extract for the lab tests; the thesis doesn't say who supplied the capsules."
+    }
+   ],
+   "counter_evidence": "The 6-month trial in men with low testosterone reported better erections with tongkat ali, most of all when combined with training.",
+   "counter_sources": [
+    {
+     "pmid": "33541567",
+     "doi": "10.1016/j.maturitas.2020.12.002",
+     "title": "A 6-month, double-blind, placebo-controlled, randomized trial to evaluate the effect of Eurycoma longifolia (Tongkat Ali) and concurrent training on erectile function and testosterone levels in androgen deficiency of aging males (ADAM).",
+     "first_author": "Leitão AE",
+     "year": 2021,
+     "journal": "Maturitas",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Erectile function demonstrated improvements in both interventions",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "sperm-quality",
+   "claim": "Sperm Quality",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "Hand count: one placebo-controlled trial measured sperm (36 of its 109 men gave both samples). A 2010 study in infertile men had no placebo group, so it isn't counted. A trial in 90 infertile men (NCT06100432, tongkat ali against vitamins) reported hormones in a 2026 conference abstract (Suyono 2026, listed under Testosterone). We found no sperm results, so it isn't counted.",
+   "counted_trials": [
+    {
+     "pmid": "23243445",
+     "who": "Ismail 2012, 36 mostly healthy men aged 30 to 55",
+     "result": "none"
+    }
+   ],
+   "participants": 36,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only one placebo-controlled trial measured sperm, in 36 men, and it found no difference between the groups. The positive study in infertile men had no placebo group.",
+   "safety_label": null,
+   "effect_number": "No difference from placebo in volume, count, movement or shape after 12 weeks (22 vs 14 men).",
+   "real_life": "In 36 mostly healthy men, sperm volume, count, movement and shape were no different from placebo after 12 weeks.",
+   "groups": [
+    {
+     "group": "Men with low sperm movement at the start",
+     "finding": "Eleven men rose from 34% to 49% moving sperm. The placebo men who started low also rose, from 36% to 45%."
+    },
+    {
+     "group": "Men with unexplained infertility",
+     "finding": "Sperm improved in a 2010 study, but with no placebo group we can't tell how much was the supplement."
+    }
+   ],
+   "dose": "300 mg a day of extract",
+   "duration": "12 weeks",
+   "plain_english": "We can't say yet. The \"44% better sperm\" claim comes from 11 men who started low, and men on placebo who started low improved too. A bigger trial in infertile men has shared its hormone results, which were flat, but we couldn't find its sperm results yet.",
+   "sources": [
+    {
+     "pmid": "23243445",
+     "doi": "10.1155/2012/429268",
+     "title": "Randomized Clinical Trial on the Use of PHYSTA Freeze-Dried Water Extract of Eurycoma longifolia for the Improvement of Quality of Life and Sexual Well-Being in Men.",
+     "first_author": "Ismail SB",
+     "year": 2012,
+     "journal": "Evidence-Based Complementary and Alternative Medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Between group comparisons on all SFA parameters (volume, count, % motility, and normal oval) at baseline and after week 12 showed no significant difference at 5% and 10% level of significance.",
+     "funding_or_coi": "Some authors worked for Biotropics, the company that makes Physta."
+    }
+   ],
+   "counter_evidence": "Sperm improved in infertile men in a 2010 study, but it had no placebo group.",
+   "counter_sources": [
+    {
+     "pmid": "20348942",
+     "doi": "10.1038/aja.2010.7",
+     "title": "Eurycoma longifolia Jack in managing idiopathic male infertility.",
+     "first_author": "Tambi MI",
+     "year": 2010,
+     "journal": "Asian Journal of Andrology",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Follow-up semen analyses in these patients showed significant improvement in all semen parameters.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "stress",
+   "claim": "Stress",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 3,
+   "studies_basis": "Hand count of placebo-controlled trials of tongkat ali alone that scored tension, the closest measure to stress. Another trial tested it with a multivitamin and is described, not counted. Only the 8-week part of the Chan thesis is counted, because its 2-week part likely overlaps another paper. Tension fell with tongkat ali but didn't clearly beat placebo. One more trial scored tension but isn't counted, because the text of Antonio 2024 gives only the overall mood score, which didn't change.",
+   "counted_trials": [
+    {
+     "pmid": "23705671",
+     "who": "Talbott 2013, 63 moderately stressed adults",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41283187",
+     "who": "Muniandy 2025, 138 women aged 40 to 55",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Chan 2021 thesis, 21 healthy young men, 8 weeks",
+     "result": "none"
+    }
+   ],
+   "participants": 222,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "One 4-week trial found people felt less tense. A 12-week trial and a small 8-week one found no clear difference from placebo. The company that makes the extract paid for the first two.",
+   "safety_label": null,
+   "effect_number": "Tension score 11% lower than placebo after 4 weeks in one trial; no clear difference between groups in the other two.",
+   "real_life": "In 63 stressed adults, tension scores ended 11% lower with 200 mg a day than with placebo after 4 weeks.",
+   "groups": [
+    {
+     "group": "Moderately stressed adults",
+     "finding": "Less tension, anger and confusion after 4 weeks at 200 mg a day."
+    },
+    {
+     "group": "Women aged 40 to 55",
+     "finding": "Mood and tension were no different from placebo after 12 weeks at 50 or 100 mg a day."
+    },
+    {
+     "group": "People who already train",
+     "finding": "Overall mood didn't change in 33 trained adults over 4 weeks at 400 mg a day."
+    }
+   ],
+   "dose": "50 to 600 mg a day of extract",
+   "duration": "4 to 12 weeks",
+   "plain_english": "One small trial suggests tongkat ali may take the edge off when you're stressed. A larger, longer trial in women didn't see it, and a small one in young men found no clear win over placebo. We need a bigger trial the maker isn't paying for.",
+   "sources": [
+    {
+     "pmid": "23705671",
+     "doi": "10.1186/1550-2783-10-28",
+     "title": "Effect of Tongkat Ali on stress hormones and psychological mood state in moderately stressed subjects.",
+     "first_author": "Talbott SM",
+     "year": 2013,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "significant improvements were found in the TA group for Tension (−11%), Anger (−12%), and Confusion (−15%)",
+     "funding_or_coi": "Funded by Biotropics, the company that makes Physta."
+    },
+    {
+     "pmid": "41283187",
+     "doi": "10.12998/wjcc.v13.i31.109113",
+     "title": "Effect of Eurycoma longifolia water extract (Physta®) on menopausal quality of life and mood states.",
+     "first_author": "Muniandy S",
+     "year": 2025,
+     "journal": "World Journal of Clinical Cases",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No significant intervention effect or between-group effects were observed.",
+     "funding_or_coi": "Sponsored by Biotropics, the company that makes Physta."
+    },
+    {
+     "pmid": null,
+     "doi": "10.24377/ljmu.t.00015104",
+     "title": "Effects of Eurycoma longifolia supplementation: An evaluation of cell growth, exercise performance and wellbeing in adult males",
+     "first_author": "Chan KQ",
+     "year": 2021,
+     "journal": "Liverpool John Moores University (thesis)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Between group analysis shows no significant difference between EL and PLA at post test, t (19) = -1.994, p = 0.061",
+     "funding_or_coi": "Funded by Tunku Abdul Rahman University College and Liverpool John Moores University. A company donated the extract for the lab tests; the thesis doesn't say who supplied the capsules."
+    }
+   ],
+   "counter_evidence": "In 93 stressed adults, 50 mg a day plus a multivitamin didn't clearly beat placebo.",
+   "counter_sources": [
+    {
+     "pmid": "30574050",
+     "doi": "10.29219/fnr.v62.1374",
+     "title": "Efficacy and safety of Eurycoma longifolia (Physta®) water extract plus multivitamins on quality of life, mood and stress: a randomized placebo-controlled and parallel study.",
+     "first_author": "George A",
+     "year": 2018,
+     "journal": "Food & Nutrition Research",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "While there were no significant between-group differences, within-group improvements were observed in the SF-12 QoL, POMS and MMSQ domains.",
+     "funding_or_coi": "Lead author worked for Biotropics, the company that makes Physta."
+    },
+    {
+     "pmid": null,
+     "doi": "10.3390/app14114372",
+     "title": "The Effect of Tongkat Ali Supplementation on Body Composition in Exercise-Trained Males and Females",
+     "first_author": "Antonio J",
+     "year": 2024,
+     "journal": "Applied Sciences",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Four weeks of supplementation with Tongkat Ali in exercise-trained males and females does not affect body composition, mood, sleep, vigilant attention, handgrip strength, cortisol, and free testosterone.",
+     "funding_or_coi": "Partly funded by an in-kind donation from Nutrition Formulators. The lead author runs a sports nutrition society that receives supplement-company grants."
+    }
+   ]
+  },
+  {
+   "id": "cortisol",
+   "claim": "Cortisol",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 6,
+   "studies_basis": "Hand count of placebo-controlled trials of tongkat ali alone that measured cortisol in blood or saliva: 2 found a drop, 4 found nothing. One of the two, in endurance cyclists, is known only from Talbott 2013, and its size isn't given, so it isn't in the people count. The count includes all 33 people in Antonio 2024, though only some of them gave saliva. No review has pooled them that we could find.",
+   "counted_trials": [
+    {
+     "pmid": "23705671",
+     "who": "Talbott 2013, 63 moderately stressed adults, saliva test",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Endurance cyclists, described in Talbott 2013 (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "34262417",
+     "who": "Chinnappan 2021, 105 men aged 50 to 70 with low testosterone",
+     "result": "none"
+    },
+    {
+     "pmid": "37398958",
+     "who": "Zakaria 2023, 18 rugby players, saliva test",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Antonio 2024, 33 trained adults, saliva test (only some gave saliva)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Razali 2021, 16 rugby sevens players, saliva test",
+     "result": "none"
+    }
+   ],
+   "participants": 235,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": "Tony's call (2026-12-30): \"Change all 50\" to match Examine. The rules give a B. Don't move it back in a later check.",
+   "grade_reason": "The C follows Examine's rating. Of the six trials we counted, two found a drop and four, including the largest, found no difference. One of the two was paid for by the extract's maker. We only know the other, in cyclists, from that same paper.",
+   "safety_label": null,
+   "effect_number": "No pooled number exists. 16% lower than placebo in one trial of stressed adults and 32% lower in one of cyclists; no clear difference in the other four.",
+   "real_life": "In 18 rugby players, 400 mg a day for a week didn't lower cortisol compared with placebo.",
+   "groups": [
+    {
+     "group": "Moderately stressed adults",
+     "finding": "Saliva cortisol was 16% lower after 4 weeks at 200 mg a day in one trial."
+    },
+    {
+     "group": "People who train",
+     "finding": "No change in three small trials (fewer than 70 people) at 400 mg a day. A trial in endurance cyclists, described in another paper, reported 32% lower cortisol than placebo."
+    }
+   ],
+   "dose": "100 to 400 mg a day of extract",
+   "duration": "1 to 12 weeks",
+   "plain_english": "It may lower cortisol a little, but the trials don't agree. The \"lowers cortisol by 16%\" line on labels comes from one 4-week trial in stressed adults. If you train and feel fine, don't expect much: four of the six trials found no difference from placebo.",
+   "sources": [
+    {
+     "pmid": "34262417",
+     "doi": "10.29219/fnr.v65.5647",
+     "title": "Effect of Eurycoma longifolia standardised aqueous root extract-Physta® on testosterone levels and quality of life in ageing male subjects: a randomised, double-blind, placebo-controlled multicentre study.",
+     "first_author": "Chinnappan SM",
+     "year": 2021,
+     "journal": "Food & Nutrition Research",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There were no significant differences in the cortisol level in the Physta® groups at baseline and week 12 compared to placebo",
+     "funding_or_coi": "First two authors list Biotropics, the company that makes Physta, as their employer."
+    },
+    {
+     "pmid": "37398958",
+     "doi": "10.5114/biolsport.2023.119290",
+     "title": "Effects of Eurycoma longifolia Jack supplementation on eccentric leg press exercise-induced muscle damage in rugby players.",
+     "first_author": "Zakaria AZ",
+     "year": 2023,
+     "journal": "Biology of Sport",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Salivary testosterone and cortisol concentrations did not change (P > 0.05) after the supplementation for both groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.3390/app14114372",
+     "title": "The Effect of Tongkat Ali Supplementation on Body Composition in Exercise-Trained Males and Females",
+     "first_author": "Antonio J",
+     "year": 2024,
+     "journal": "Applied Sciences",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Four weeks of supplementation with Tongkat Ali in exercise-trained males and females does not affect body composition, mood, sleep, vigilant attention, handgrip strength, cortisol, and free testosterone.",
+     "funding_or_coi": "Partly funded by an in-kind donation from Nutrition Formulators. The lead author runs a sports nutrition society that receives supplement-company grants."
+    }
+   ],
+   "counter_evidence": "One trial in stressed adults found lower saliva cortisol. A trial in cyclists, known only second-hand, also reported lower cortisol.",
+   "counter_sources": [
+    {
+     "pmid": "23705671",
+     "doi": "10.1186/1550-2783-10-28",
+     "title": "Effect of Tongkat Ali on stress hormones and psychological mood state in moderately stressed subjects.",
+     "first_author": "Talbott SM",
+     "year": 2013,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "cortisol levels were 32% lower and testosterone levels were 16% higher in supplemented subjects compared to placebo",
+     "funding_or_coi": "Funded by Biotropics, the company that makes Physta."
+    },
+    {
+     "pmid": "23705671",
+     "doi": "10.1186/1550-2783-10-28",
+     "title": "Effect of Tongkat Ali on stress hormones and psychological mood state in moderately stressed subjects.",
+     "first_author": "Talbott SM",
+     "year": 2013,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "with reduced cortisol exposure (-16%) and increased testosterone status (+37%)",
+     "funding_or_coi": "Funded by Biotropics, the company that makes Physta."
+    }
+   ]
+  },
+  {
+   "id": "muscle-strength",
+   "claim": "Muscle Strength",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 10,
+   "studies_basis": "Hand count of placebo- or training-controlled trials of tongkat ali alone: 2 found more strength, 2 were split, 6 found nothing. Hamzah 2003 and Ooi 2015 are known only from other papers that give their result against the comparison group. Leitão 2021 counts as nothing found because its gain was only within the group. Two rugby papers (3 and 6 weeks) describe the same 16 players, so they count once. Neither found a difference from placebo. The people count leaves out Ooi 2015, whose size we couldn't find.",
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "Hamzah 2003, 14 healthy men, all lifting (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Ooi 2015, men around 46, all doing circuit training (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "34262417",
+     "who": "Chinnappan 2021, 105 men aged 50 to 70 with low testosterone, better at 200 mg only",
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "Md Yusof 2015, 31 middle-aged women, all lifting, better grip but not leg or chest press (grip from a review)",
+     "result": "split"
+    },
+    {
+     "pmid": "33445146",
+     "who": "Leitão 2021, 45 men around 47 with low testosterone, better within the group only",
+     "result": "none"
+    },
+    {
+     "pmid": "23243445",
+     "who": "Ismail 2012, 109 mostly healthy men aged 30 to 55",
+     "result": "none"
+    },
+    {
+     "pmid": "31367282",
+     "who": "Chen 2019, 40 young men, half of them lifting",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Chan 2021 thesis, 21 healthy young men, not training",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Antonio 2024, 33 trained adults",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Razali 2021, 16 rugby sevens players, all lifting",
+     "result": "none"
+    }
+   ],
+   "participants": 414,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Six of 10 trials found no extra strength, two were split and two found a gain. We only know the two clear wins from other papers, and one had just 14 men. It's a close call: one more flat trial could make this No effect.",
+   "safety_label": null,
+   "effect_number": "No pooled number exists. Trained adults: grip -1 kg with tongkat ali, +1 kg with placebo. Young men lifting: one-rep max +6.8% vs +2.8% with placebo. Older men with low testosterone: back and leg pull +3 kg at 200 mg, no change with placebo.",
+   "real_life": "In 33 people who already train, 400 mg a day for 4 weeks didn't improve grip strength over placebo.",
+   "groups": [
+    {
+     "group": "Young men who lift",
+     "finding": "Split. Eight weeks at 200 mg a day added nothing on top of training in one trial. In an older one, 14 men on 100 mg a day gained 6.8% against 2.8% on placebo."
+    },
+    {
+     "group": "Men in their mid-40s doing circuit training",
+     "finding": "Stronger after 8 weeks at 400 mg a day than with training alone. We only have another paper's description of this one."
+    },
+    {
+     "group": "Women aged 45 to 59 who lift",
+     "finding": "No extra leg or chest press strength over 12 weeks at 100 mg a day. Another paper says grip strength improved more than with placebo."
+    },
+    {
+     "group": "Older men with low testosterone",
+     "finding": "A back and leg pull went from 60 to 63 kg on 200 mg a day, with no change on placebo. The 100 mg dose didn't beat placebo."
+    },
+    {
+     "group": "Men around 47 with low testosterone",
+     "finding": "One of two leg tests improved only in the group that trained and took tongkat ali. We didn't see a direct comparison with placebo."
+    }
+   ],
+   "dose": "100 to 600 mg a day of extract",
+   "duration": "3 weeks to 6 months",
+   "plain_english": "Don't count on it to move your lifts. Most trials found the same gains as placebo or training alone. Two small, older ones found more, but we could only read about them in other papers. Older men with low testosterone may gain a little.",
+   "sources": [
+    {
+     "pmid": "31367282",
+     "doi": "10.4103/ijpvm.IJPVM_404_17",
+     "title": "Effects of Eurycoma Longifolia Jack Supplementation Combined with Resistance Training on Isokinetic Muscular Strength and Power, Anaerobic Power, and Urinary Testosterone: Epitestosterone Ratio in Young Males.",
+     "first_author": "Chen CK",
+     "year": 2019,
+     "journal": "International Journal of Preventive Medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The synergistic effect of Eurycoma longifolia Jack and resistance training was not observed in this study",
+     "funding_or_coi": "Authors report no funding."
+    },
+    {
+     "pmid": null,
+     "doi": "10.3390/app14114372",
+     "title": "The Effect of Tongkat Ali Supplementation on Body Composition in Exercise-Trained Males and Females",
+     "first_author": "Antonio J",
+     "year": 2024,
+     "journal": "Applied Sciences",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Four weeks of supplementation with Tongkat Ali in exercise-trained males and females does not affect body composition, mood, sleep, vigilant attention, handgrip strength, cortisol, and free testosterone.",
+     "funding_or_coi": "Partly funded by an in-kind donation from Nutrition Formulators. The lead author runs a sports nutrition society that receives supplement-company grants."
+    },
+    {
+     "pmid": null,
+     "doi": "10.1007/978-981-287-691-1_1",
+     "title": "Enhancement Effects of Tongkat Ali (Eurycoma longifolia) Supplementation on Performance Functions Following Strength Training in Middle-Aged Women",
+     "first_author": "Md Yusof S",
+     "year": 2015,
+     "journal": "Proceedings of ICoSSEET (Springer)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Tongkat Ali supplementation did not enhance muscle strength gain in middle-aged women following a strength training program.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.24377/ljmu.t.00015104",
+     "title": "Effects of Eurycoma longifolia supplementation: An evaluation of cell growth, exercise performance and wellbeing in adult males",
+     "first_author": "Chan KQ",
+     "year": 2021,
+     "journal": "Liverpool John Moores University (thesis)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The effect of E. longifolia following the 8-week supplementation showed no improvements in isokinetic strength or anaerobic power.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23243445",
+     "doi": "10.1155/2012/429268",
+     "title": "Randomized Clinical Trial on the Use of PHYSTA Freeze-Dried Water Extract of Eurycoma longifolia for the Improvement of Quality of Life and Sexual Well-Being in Men.",
+     "first_author": "Ismail SB",
+     "year": 2012,
+     "journal": "Evidence-Based Complementary and Alternative Medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Comparison on each physical test outcomes between E. longifolia and placebo groups at baseline and each follow-up visits shows no significant difference.",
+     "funding_or_coi": "Some authors worked for Biotropics, the company that makes Physta."
+    }
+   ],
+   "counter_evidence": "Two older trials reported more strength than placebo or training alone, and the higher dose beat placebo in older men with low testosterone.",
+   "counter_sources": [
+    {
+     "pmid": null,
+     "doi": "10.24377/ljmu.t.00015104",
+     "title": "Effects of Eurycoma longifolia supplementation: An evaluation of cell growth, exercise performance and wellbeing in adult males",
+     "first_author": "Chan KQ",
+     "year": 2021,
+     "journal": "Liverpool John Moores University (thesis)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "1RM test showed a significant increase in the treatment group compared to the placebo group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31367282",
+     "doi": "10.4103/ijpvm.IJPVM_404_17",
+     "title": "Effects of Eurycoma Longifolia Jack Supplementation Combined with Resistance Training on Isokinetic Muscular Strength and Power, Anaerobic Power, and Urinary Testosterone: Epitestosterone Ratio in Young Males.",
+     "first_author": "Chen CK",
+     "year": 2019,
+     "journal": "International Journal of Preventive Medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "elicited a higher muscular strength and power compared with circuit training alone",
+     "funding_or_coi": "Authors report no funding."
+    },
+    {
+     "pmid": "33445146",
+     "doi": "10.1016/j.ctcp.2020.101301",
+     "title": "Exercise associated or not to the intake of Eurycoma longifolia improves strength and cardiorespiratory fitness in men with androgen deficiency.",
+     "first_author": "Leitão AE",
+     "year": 2021,
+     "journal": "Complementary Therapies in Clinical Practice",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the isokinetic peak torque of knee flexion increased in the CT + EL group only (p < 0.05)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-mass",
+   "claim": "Muscle Mass",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 5,
+   "studies_basis": "Hand count of placebo-controlled trials of tongkat ali alone: 2 found more muscle, 3 found nothing. The two positive ones, Hamzah 2003 and Md Yusof's trial in women, are known only from other papers that give their result against placebo. No review has pooled them that we could find.",
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "Hamzah 2003, 14 healthy men, all lifting (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Md Yusof 2009, 31 women aged 45 to 59, all lifting (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Antonio 2024, 33 trained adults",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Chan 2021 thesis, 21 healthy young men, not training",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Razali 2021, 16 rugby sevens players, thigh muscle thickness",
+     "result": "none"
+    }
+   ],
+   "participants": 115,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Three of five trials found no extra muscle. The two that did are small, and we only know them from other papers. All five together tested just 115 people for 3 to 12 weeks.",
+   "safety_label": null,
+   "effect_number": "No pooled number exists. Lean mass: -0.5 kg with tongkat ali vs -0.4 kg with placebo over 4 weeks in trained adults. The papers describing the two positive trials don't give the muscle gain in kg.",
+   "real_life": "In 33 people who already train, lean mass changed by about the same amount with tongkat ali as with placebo over 4 weeks.",
+   "groups": [
+    {
+     "group": "People who lift",
+     "finding": "Split. Two short trials (3 and 4 weeks) at 400 mg a day found nothing extra. In 14 men lifting for 5 to 8 weeks, 100 mg a day was reported to add more muscle than placebo."
+    },
+    {
+     "group": "Women aged 45 to 59 who lift",
+     "finding": "Reported to gain more lean mass than placebo over 12 weeks at 100 mg a day."
+    },
+    {
+     "group": "Healthy young men, not training",
+     "finding": "No difference in lean mass over 8 weeks at 600 mg a day."
+    }
+   ],
+   "dose": "100 to 600 mg a day of extract",
+   "duration": "3 to 12 weeks",
+   "plain_english": "Don't buy it for size. The trials we could read found no extra muscle. Two small, older ones reportedly did, but nobody has backed them up with a bigger trial. Any small testosterone rise is far below what steroids do.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.3390/app14114372",
+     "title": "The Effect of Tongkat Ali Supplementation on Body Composition in Exercise-Trained Males and Females",
+     "first_author": "Antonio J",
+     "year": 2024,
+     "journal": "Applied Sciences",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Four weeks of supplementation with Tongkat Ali in exercise-trained males and females does not affect body composition, mood, sleep, vigilant attention, handgrip strength, cortisol, and free testosterone.",
+     "funding_or_coi": "Partly funded by an in-kind donation from Nutrition Formulators. The lead author runs a sports nutrition society that receives supplement-company grants."
+    },
+    {
+     "pmid": null,
+     "doi": "10.24377/ljmu.t.00015104",
+     "title": "Effects of Eurycoma longifolia supplementation: An evaluation of cell growth, exercise performance and wellbeing in adult males",
+     "first_author": "Chan KQ",
+     "year": 2021,
+     "journal": "Liverpool John Moores University (thesis)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no significant difference between the lean body mass in both short-term and long-term study",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two small trials are reported to show more muscle than placebo with 100 mg a day plus lifting, one in 14 men and one in middle-aged women. The paper describing them was paid for by the extract's maker.",
+   "counter_sources": [
+    {
+     "pmid": "23705671",
+     "doi": "10.1186/1550-2783-10-28",
+     "title": "Effect of Tongkat Ali on stress hormones and psychological mood state in moderately stressed subjects.",
+     "first_author": "Talbott SM",
+     "year": 2013,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "resulted in significant improvements in fat-free mass, fat mass, maximal strength (1-RM) and arm circumference compared to a placebo group",
+     "funding_or_coi": "Funded by Biotropics, the company that makes Physta."
+    },
+    {
+     "pmid": "23705671",
+     "doi": "10.1186/1550-2783-10-28",
+     "title": "Effect of Tongkat Ali on stress hormones and psychological mood state in moderately stressed subjects.",
+     "first_author": "Talbott SM",
+     "year": 2013,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "enhanced fat free mass to a greater degree compared to women adhering to the same strength training program and taking a placebo",
+     "funding_or_coi": "Funded by Biotropics, the company that makes Physta."
+    }
+   ]
+  },
+  {
+   "id": "fatigue",
+   "claim": "Fatigue",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 5,
+   "studies_basis": "Hand count of placebo-controlled trials of tongkat ali alone that scored tiredness or energy: 1 found a benefit, 4 found nothing over placebo. Only the 8-week part of the Chan thesis is counted, because its 2-week part likely overlaps another paper. In those 2 weeks tiredness fell just as much on placebo. One more trial scored tiredness but isn't counted, because the text of Antonio 2024 gives only the overall mood score, which didn't change.",
+   "counted_trials": [
+    {
+     "pmid": "34262417",
+     "who": "Chinnappan 2021, 105 men aged 50 to 70 with low testosterone",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23705671",
+     "who": "Talbott 2013, 63 moderately stressed adults",
+     "result": "none"
+    },
+    {
+     "pmid": "41283187",
+     "who": "Muniandy 2025, 138 women aged 40 to 55",
+     "result": "none"
+    },
+    {
+     "pmid": "23243445",
+     "who": "Ismail 2012, 109 mostly healthy men aged 30 to 55 (energy score)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Chan 2021 thesis, 21 healthy young men, 8 weeks",
+     "result": "none"
+    }
+   ],
+   "participants": 436,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Four of five trials found no difference from placebo. The fifth found a huge drop in tiredness in older men with low testosterone. Its placebo group didn't improve at all, which is unusual, and two of its authors work for the extract's maker.",
+   "safety_label": null,
+   "effect_number": "Older men with low testosterone: fatigue score 57.9 to 29.2 with 200 mg vs 57.9 to 58.5 with placebo (scale 9 to 63). No difference from placebo in the other four trials.",
+   "real_life": "In 63 stressed but otherwise healthy adults, tiredness and energy were no different from placebo after 4 weeks.",
+   "groups": [
+    {
+     "group": "Older men with low testosterone",
+     "finding": "Tiredness scores roughly halved over 12 weeks. That needs repeating by a team without ties to the maker."
+    },
+    {
+     "group": "Women aged 40 to 55",
+     "finding": "Tiredness fell in every group, including the one on placebo."
+    }
+   ],
+   "dose": "50 to 600 mg a day of extract",
+   "duration": "4 to 12 weeks",
+   "plain_english": "If you're healthy, don't expect more energy. One trial in older men with low testosterone looked dramatic, almost too good, and we found no other trial that repeated it.",
+   "sources": [
+    {
+     "pmid": "23705671",
+     "doi": "10.1186/1550-2783-10-28",
+     "title": "Effect of Tongkat Ali on stress hormones and psychological mood state in moderately stressed subjects.",
+     "first_author": "Talbott SM",
+     "year": 2013,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "no effect observed between supplementation groups for indices of Depression, Vigor, or Fatigue",
+     "funding_or_coi": "Funded by Biotropics, the company that makes Physta."
+    },
+    {
+     "pmid": "41283187",
+     "doi": "10.12998/wjcc.v13.i31.109113",
+     "title": "Effect of Eurycoma longifolia water extract (Physta®) on menopausal quality of life and mood states.",
+     "first_author": "Muniandy S",
+     "year": 2025,
+     "journal": "World Journal of Clinical Cases",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No significant intervention effect or between-group effects were observed.",
+     "funding_or_coi": "Sponsored by Biotropics, the company that makes Physta."
+    },
+    {
+     "pmid": "23243445",
+     "doi": "10.1155/2012/429268",
+     "title": "Randomized Clinical Trial on the Use of PHYSTA Freeze-Dried Water Extract of Eurycoma longifolia for the Improvement of Quality of Life and Sexual Well-Being in Men.",
+     "first_author": "Ismail SB",
+     "year": 2012,
+     "journal": "Evidence-Based Complementary and Alternative Medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "increasing trends are seen in role physical, vitality, and general health in E. longifolia subjects but the changes were not statistically significant.",
+     "funding_or_coi": "Some authors worked for Biotropics, the company that makes Physta."
+    },
+    {
+     "pmid": null,
+     "doi": "10.24377/ljmu.t.00015104",
+     "title": "Effects of Eurycoma longifolia supplementation: An evaluation of cell growth, exercise performance and wellbeing in adult males",
+     "first_author": "Chan KQ",
+     "year": 2021,
+     "journal": "Liverpool John Moores University (thesis)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Also there is no significant differences between EL and PLA after 8 weeks of supplementation, t (19) = -0.098, p = 0.923",
+     "funding_or_coi": "Funded by Tunku Abdul Rahman University College and Liverpool John Moores University. A company donated the extract for the lab tests; the thesis doesn't say who supplied the capsules."
+    }
+   ],
+   "counter_evidence": "The trial in older men with low testosterone found much less tiredness at both doses.",
+   "counter_sources": [
+    {
+     "pmid": "34262417",
+     "doi": "10.29219/fnr.v65.5647",
+     "title": "Effect of Eurycoma longifolia standardised aqueous root extract-Physta® on testosterone levels and quality of life in ageing male subjects: a randomised, double-blind, placebo-controlled multicentre study.",
+     "first_author": "Chinnappan SM",
+     "year": 2021,
+     "journal": "Food & Nutrition Research",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The AMS and FSS showed significant reduction (P < 0.001) in total scores at all time-points within- and between-group in both Physta® groups.",
+     "funding_or_coi": "First two authors list Biotropics, the company that makes Physta, as their employer."
+    }
+   ]
+  },
+  {
+   "id": "liver-injury",
+   "claim": "Liver Injury",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "worsens",
+   "studies": 6,
+   "studies_basis": "Six placebo-controlled trials checked liver blood tests and found no harm, for up to 12 weeks. The caution comes from two published case reports, not from the trials. A third report (Peri, described in Kaliounji 2024) involved a mix that also held two herbs already linked to liver injury.",
+   "counted_trials": [
+    {
+     "pmid": "34262417",
+     "who": "Chinnappan 2021, 105 men aged 50 to 70",
+     "result": "none"
+    },
+    {
+     "pmid": "23243445",
+     "who": "Ismail 2012, 109 mostly healthy men aged 30 to 55",
+     "result": "none"
+    },
+    {
+     "pmid": "23705671",
+     "who": "Talbott 2013, 63 moderately stressed adults",
+     "result": "none"
+    },
+    {
+     "pmid": "25013692",
+     "who": "Chen 2014, 13 recreational athletes, 6 weeks",
+     "result": "none"
+    },
+    {
+     "pmid": "41283187",
+     "who": "Muniandy 2025, 138 women aged 40 to 55",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Chan 2021 thesis, 21 healthy young men, 8 weeks",
+     "result": "none"
+    }
+   ],
+   "participants": 449,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Liver blood tests stayed normal in all six trials. But two men have been reported with liver injury after taking it, and one spent 4 days in the hospital. Trials of a few hundred people can't rule out something rare.",
+   "safety_label": "Rare liver injury reports",
+   "effect_number": "Two published cases. Liver enzyme ALT peaked at 876 U/L in one and 236 U/L in the other (normal is roughly under 40).",
+   "real_life": "One 47-year-old man got sick about a week after starting it, then his skin and eyes turned yellow. He spent 4 days in the hospital and got better after stopping.",
+   "groups": [
+    {
+     "group": "People in trials",
+     "finding": "Normal liver tests at 50 to 600 mg a day for 4 to 12 weeks."
+    },
+    {
+     "group": "Taking several supplements at once",
+     "finding": "The second reported man took about 10 supplements and had signs of a fatty liver, so the cause is less certain. His liver tests went back to normal after he stopped."
+    },
+    {
+     "group": "Rats given it for 12 months",
+     "finding": "UK food safety reviewers saw signs of harm, especially in the liver and kidneys, and asked for more safety studies. The study was never published, so we couldn't check the doses behind that."
+    }
+   ],
+   "dose": "Any dose; the reports don't show a safe cutoff",
+   "duration": "Symptoms began after about a week in one case",
+   "plain_english": "Liver injury looks rare, but it's real enough to know the signs. Stop and see a doctor if your skin or eyes turn yellow, your urine goes dark, or you feel itchy, sick or worn out. Skip it if you already have liver disease.",
+   "sources": [
+    {
+     "pmid": "38646387",
+     "doi": "10.7759/cureus.56639",
+     "title": "A Rare Case of Tongkat Ali-Induced Liver Injury: A Case Report.",
+     "first_author": "Kaliounji A",
+     "year": 2024,
+     "journal": "Cureus",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "The patient exhibited worsening scleral icterus, elevated liver enzymes, and jaundice shortly after initiating Tongkat Ali supplementation, prompting hospitalization and subsequent clinical improvement upon discontinuation of the supplement.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.14309/01.ajg.0001151168.36991.a2",
+     "title": "A Suspected Case of Drug Induced Liver Injury Due to Tongkat Ali (Eurycoma longifolia)",
+     "first_author": "Behera B",
+     "year": 2025,
+     "journal": "American Journal of Gastroenterology (meeting abstract)",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "most likely attributed to tongkat ali",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34987621",
+     "doi": "10.2903/j.efsa.2021.6937",
+     "title": "Safety of Eurycoma longifolia (Tongkat Ali) root extract as a novel food pursuant to Regulation (EU) 2015/2283.",
+     "first_author": "EFSA NDA Panel",
+     "year": 2021,
+     "journal": "EFSA Journal",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "In view of adverse effects (especially in liver and kidneys) observed in a submitted chronic toxicity study",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34262417",
+     "doi": "10.29219/fnr.v65.5647",
+     "title": "Effect of Eurycoma longifolia standardised aqueous root extract-Physta® on testosterone levels and quality of life in ageing male subjects: a randomised, double-blind, placebo-controlled multicentre study.",
+     "first_author": "Chinnappan SM",
+     "year": 2021,
+     "journal": "Food & Nutrition Research",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No significant changes were found in any parameters of RFT, LFT and lipid profile in both treatment groups compared to placebo.",
+     "funding_or_coi": "First two authors list Biotropics, the company that makes Physta, as their employer."
+    },
+    {
+     "pmid": "25013692",
+     "doi": null,
+     "title": "Supplementation of Eurycoma longifolia Jack Extract for 6 Weeks Does Not Affect Urinary Testosterone: Epitestosterone Ratio, Liver and Renal Functions in Male Recreational Athletes.",
+     "first_author": "Chen CK",
+     "year": 2014,
+     "journal": "International Journal of Preventive Medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "there were no significant changes in both the liver and renal functions tests following the supplementation of ElJ",
+     "funding_or_coi": "One author worked for Biotropics, the company that makes Physta."
+    },
+    {
+     "pmid": "23243445",
+     "doi": "10.1155/2012/429268",
+     "title": "Randomized Clinical Trial on the Use of PHYSTA Freeze-Dried Water Extract of Eurycoma longifolia for the Improvement of Quality of Life and Sexual Well-Being in Men.",
+     "first_author": "Ismail SB",
+     "year": 2012,
+     "journal": "Evidence-Based Complementary and Alternative Medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "All safety parameters obtained from clinical, laboratory, and physical examinations reflect no significant difference between E. longifolia and placebo groups at baseline, week 6 and end of the study at week 12",
+     "funding_or_coi": "Some authors worked for Biotropics, the company that makes Physta."
+    }
+   ],
+   "counter_evidence": "Six trials saw no change in liver blood tests. Neither case report proves the cause, and the first man's product was never tested for hidden ingredients.",
+   "counter_sources": [
+    {
+     "pmid": "34262417",
+     "doi": "10.29219/fnr.v65.5647",
+     "title": "Effect of Eurycoma longifolia standardised aqueous root extract-Physta® on testosterone levels and quality of life in ageing male subjects: a randomised, double-blind, placebo-controlled multicentre study.",
+     "first_author": "Chinnappan SM",
+     "year": 2021,
+     "journal": "Food & Nutrition Research",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No significant changes were found in any parameters of RFT, LFT and lipid profile in both treatment groups compared to placebo.",
+     "funding_or_coi": "First two authors list Biotropics, the company that makes Physta, as their employer."
+    },
+    {
+     "pmid": "25013692",
+     "doi": null,
+     "title": "Supplementation of Eurycoma longifolia Jack Extract for 6 Weeks Does Not Affect Urinary Testosterone: Epitestosterone Ratio, Liver and Renal Functions in Male Recreational Athletes.",
+     "first_author": "Chen CK",
+     "year": 2014,
+     "journal": "International Journal of Preventive Medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "there were no significant changes in both the liver and renal functions tests following the supplementation of ElJ",
+     "funding_or_coi": "One author worked for Biotropics, the company that makes Physta."
+    }
+   ]
+  },
+  {
+   "id": "heavy-metals",
+   "claim": "Heavy Metals",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "worsens",
+   "studies": 0,
+   "studies_basis": "The count is 0 because this rests on lab tests of products, not on trials in people. Three surveys tested 100 Malaysian products each (published 2003, 2004 and 2006). The 2003 one covered herbal products in general.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Lab surveys found too much mercury in 26% to 36% of the tongkat ali products they tested, and too much lead in some pills. The tests are around 20 years old and only covered Malaysia, so today's brands may differ.",
+   "safety_label": "Mercury or lead in some pills",
+   "effect_number": "Mercury: 36 of 100 products had 0.52 to 5.30 ppm, over Malaysia's limit; 26 of 100 \"black\" tongkat ali products had 0.53 to 2.35 ppm. Lead: 8 of 100 herbal products had 10.64 to 20.72 ppm.",
+   "real_life": "In a 2004 survey, about 1 in 3 tongkat ali products had more mercury than Malaysia allows.",
+   "groups": [
+    {
+     "group": "One tested branded extract",
+     "finding": "Three batches had almost no lead or mercury, based on the maker's own data sent to European regulators."
+    },
+    {
+     "group": "\"Black\" tongkat ali",
+     "finding": "About 1 in 4 products had too much mercury. This can be a different plant sold under the same name."
+    }
+   ],
+   "dose": "Depends on the product, not the dose",
+   "duration": "Builds up with daily use",
+   "plain_english": "This is about the product, not the plant itself. Cheap or unlabeled tongkat ali has a poor track record for mercury and lead. Buy one with a recent outside lab report for heavy metals, or skip it.",
+   "sources": [
+    {
+     "pmid": "15162849",
+     "doi": "10.1080/10915810490269654",
+     "title": "Determination of mercury by cold vapor atomic absorption spectrophotometer in Tongkat Ali preparations obtained in Malaysia.",
+     "first_author": "Ang HH",
+     "year": 2004,
+     "journal": "International Journal of Toxicology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "36% of the above products possessed 0.52 to 5.30 ppm of mercury and, therefore, do not comply with the quality requirement for traditional medicines in Malaysia",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16567029",
+     "doi": "10.1016/j.fct.2006.01.014",
+     "title": "Contamination of mercury in tongkat Ali hitam herbal preparations.",
+     "first_author": "Ang HH",
+     "year": 2006,
+     "journal": "Food and Chemical Toxicology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "26% of these products possessed 0.53-2.35 ppm of mercury",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12948085",
+     "doi": "10.1191/0960327103ht382oa",
+     "title": "Analysis of lead content in herbal preparations in Malaysia.",
+     "first_author": "Ang HH",
+     "year": 2003,
+     "journal": "Human & Experimental Toxicology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "8% (eight products) possessed 10.64-20.72 ppm of lead",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Batches of one standardized extract sent to European regulators were clean, so contamination isn't unavoidable.",
+   "counter_sources": [
+    {
+     "pmid": "34987621",
+     "doi": "10.2903/j.efsa.2021.6937",
+     "title": "Safety of Eurycoma longifolia (Tongkat Ali) root extract as a novel food pursuant to Regulation (EU) 2015/2283.",
+     "first_author": "EFSA NDA Panel",
+     "year": 2021,
+     "journal": "EFSA Journal",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Lead (mg/kg) < 0.10 < 0.10 < 0.10 AAS (Ph. Eu. 2.4.27) Mercury (mg/kg) < 0.01 < 0.01 < 0.01",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "200 mg a day of a standardized water extract is the most common trial dose. Trials ranged from 50 to 600 mg. More hasn't been shown to work better.",
+  "timing": "Not compared. The biggest testosterone trial gave it once a day after breakfast. Most trials lasted 2 to 12 weeks and the longest ran 6 months, so year-round use is untested. Cycling on and off is a common tip, but we found no trial testing it.",
+  "with_food": "Trials mostly gave it after a meal. We found no comparison with an empty stomach.",
+  "sources": [
+   {
+    "pmid": "34262417",
+    "doi": "10.29219/fnr.v65.5647",
+    "title": "Effect of Eurycoma longifolia standardised aqueous root extract-Physta® on testosterone levels and quality of life in ageing male subjects: a randomised, double-blind, placebo-controlled multicentre study.",
+    "first_author": "Chinnappan SM",
+    "year": 2021,
+    "journal": "Food & Nutrition Research",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "once daily after breakfast starting from the day after the randomisation visit and continuing until week 12",
+    "funding_or_coi": "First two authors list Biotropics, the company that makes Physta, as their employer."
+   },
+   {
+    "pmid": "23243445",
+    "doi": "10.1155/2012/429268",
+    "title": "Randomized Clinical Trial on the Use of PHYSTA Freeze-Dried Water Extract of Eurycoma longifolia for the Improvement of Quality of Life and Sexual Well-Being in Men.",
+    "first_author": "Ismail SB",
+    "year": 2012,
+    "journal": "Evidence-Based Complementary and Alternative Medicine",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "two capsules matching placebo 2 times a day after lunch and dinner for 12 weeks",
+    "funding_or_coi": "Some authors worked for Biotropics, the company that makes Physta."
+   },
+   {
+    "pmid": "33541567",
+    "doi": "10.1016/j.maturitas.2020.12.002",
+    "title": "A 6-month, double-blind, placebo-controlled, randomized trial to evaluate the effect of Eurycoma longifolia (Tongkat Ali) and concurrent training on erectile function and testosterone levels in androgen deficiency of aging males (ADAM).",
+    "first_author": "Leitão AE",
+    "year": 2021,
+    "journal": "Maturitas",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "22 received a 200 mg supplement of Eurycoma longifolia",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Standardized water extract (Physta, LJ100)",
+   "what_we_know": "Most of the research used this kind, mainly Physta. Look for a stated eurycomanone level, the root's main marker compound. Physta lists 0.8% to 1.5%. LJ100 is sold as a similar water extract, but we couldn't confirm it's identical. The catch: Physta's maker paid for or helped run several of these trials.",
+   "sources": [
+    {
+     "pmid": "34262417",
+     "doi": "10.29219/fnr.v65.5647",
+     "title": "Effect of Eurycoma longifolia standardised aqueous root extract-Physta® on testosterone levels and quality of life in ageing male subjects: a randomised, double-blind, placebo-controlled multicentre study.",
+     "first_author": "Chinnappan SM",
+     "year": 2021,
+     "journal": "Food & Nutrition Research",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "standardised with the following specification 0.8–1.5% eurycomanone",
+     "funding_or_coi": "First two authors list Biotropics, the company that makes Physta, as their employer."
+    },
+    {
+     "pmid": null,
+     "doi": "10.1071/hc22143",
+     "title": "Tongkat Ali/Long Jack",
+     "first_author": "Lee EL",
+     "year": 2022,
+     "journal": "Journal of Primary Health Care",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Most clinical trials and reviews have involved a specific tongkat ali product",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Other extracts (alcohol or high-eurycomanone)",
+   "what_we_know": "You can't assume the trial results carry over, because these are different products. Stronger isn't proven better either. The man who developed a racing heart rhythm was taking 668 mg a day of a 2% eurycomanone product.",
+   "sources": [
+    {
+     "pmid": "41080360",
+     "doi": "10.7759/cureus.92024",
+     "title": "Tongkat Ali-Induced Atrial Flutter: A Probable Case.",
+     "first_author": "Ali M",
+     "year": 2025,
+     "journal": "Cureus",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "he had started taking a new herbal supplement, Tongkat Ali (668 mg capsule daily) (Figure 1), just two days before the onset of his symptoms.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42575271",
+     "doi": "10.1016/j.phrs.2026.108377",
+     "title": "Analysis of androgen modulation by natural products.",
+     "first_author": "Sharma K",
+     "year": 2026,
+     "journal": "Pharmacological Research",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "evidence for durable symptomatic or functional benefit is less consistent and cannot be generalized across extracts",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Plain root powder",
+   "what_we_know": "This is just the ground root, so it's much weaker than an extract, gram for gram. The safety study we found for it was in rats. We found no trial showing it raises testosterone in people.",
+   "sources": [
+    {
+     "pmid": "24062779",
+     "doi": "10.1155/2013/102987",
+     "title": "Evaluation of Acute 13-Week Subchronic Toxicity and Genotoxicity of the Powdered Root of Tongkat Ali (Eurycoma longifolia Jack).",
+     "first_author": "Li CH",
+     "year": 2013,
+     "journal": "Evidence-Based Complementary and Alternative Medicine",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Its powdered root has been processed to produce health supplements, but no detailed toxicology report is available.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Ratio labels (100:1, 200:1)",
+   "what_we_know": "A ratio only says how much root supposedly went in, not what's in the capsule. 200:1 doesn't mean twice as strong as 100:1. The extract in one of the main trials was just 20:1. Look for a eurycomanone percentage and an outside lab report instead.",
+   "sources": [
+    {
+     "pmid": "23705671",
+     "doi": "10.1186/1550-2783-10-28",
+     "title": "Effect of Tongkat Ali on stress hormones and psychological mood state in moderately stressed subjects.",
+     "first_author": "Talbott SM",
+     "year": 2013,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Numerous commercial tongkat ali supplements claim “extract ratios” from 1:20 to 1:200 without any information about bioactive constituents",
+     "funding_or_coi": "Funded by Biotropics, the company that makes Physta."
+    },
+    {
+     "pmid": "23243445",
+     "doi": "10.1155/2012/429268",
+     "title": "Randomized Clinical Trial on the Use of PHYSTA Freeze-Dried Water Extract of Eurycoma longifolia for the Improvement of Quality of Life and Sexual Well-Being in Men.",
+     "first_author": "Ismail SB",
+     "year": 2012,
+     "journal": "Evidence-Based Complementary and Alternative Medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "continuous quality control (DER 20 : 1)",
+     "funding_or_coi": "Some authors worked for Biotropics, the company that makes Physta."
+    }
+   ]
+  },
+  {
+   "form": "Blends and \"male enhancement\" pills or coffee",
+   "what_we_know": "The riskiest way to buy it. You can't tell how much tongkat ali you're getting, and sexual enhancement products are where hidden erection drugs turn up.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.1071/hc22143",
+     "title": "Tongkat Ali/Long Jack",
+     "first_author": "Lee EL",
+     "year": 2022,
+     "journal": "Journal of Primary Health Care",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "intentional product adulteration with phosphodiesterase-5 inhibitors (tadalafil, sildenafil, vardenafil) has been reported",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "No official safe limit exists. In 2021, the European Food Safety Authority reviewed an extract at up to 200 mg a day and said it couldn't confirm that any dose is safe. The extract damaged chromosomes in lab-grown human cells, and very high doses damaged DNA in the stomach and upper gut of rats. That isn't proof of harm in people, but nobody has ruled it out.",
+  "side_effects": "Trials mostly report mild stomach upset. Insomnia, restlessness and anxiety are also reported. There's one published case of a racing heart rhythm (atrial flutter) in a 71-year-old man two days after starting it. It settled within a day of stopping, with heart rate treatment.",
+  "interactions": "Propranolol, a heart and blood pressure drug: one trial found tongkat ali cut the amount reaching the blood by about 29%. Some products contain hidden erection drugs, which can drop your blood pressure dangerously if you take nitrates for chest pain. Tested athletes: we found no sign the root itself is banned, but check the current list. Contamination is the bigger risk, so only use a batch certified for sport.",
+  "talk_to_clinician_first": "Anyone with liver disease, a heart rhythm problem, or a hormone-related cancer or condition, or who takes heart, blood pressure or other regular medicine. Don't take it if you're pregnant or breastfeeding: even the maker's European application left those groups out. If you want it for low testosterone or infertility, get tested first.",
+  "sources": [
+   {
+    "pmid": "34987621",
+    "doi": "10.2903/j.efsa.2021.6937",
+    "title": "Safety of Eurycoma longifolia (Tongkat Ali) root extract as a novel food pursuant to Regulation (EU) 2015/2283.",
+    "first_author": "EFSA NDA Panel",
+    "year": 2021,
+    "journal": "EFSA Journal",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "The Panel concludes that the safety of the NF has not been established under any condition of use.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "34987621",
+    "doi": "10.2903/j.efsa.2021.6937",
+    "title": "Safety of Eurycoma longifolia (Tongkat Ali) root extract as a novel food pursuant to Regulation (EU) 2015/2283.",
+    "first_author": "EFSA NDA Panel",
+    "year": 2021,
+    "journal": "EFSA Journal",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "the NF has the potential to induce DNA damage, which is of concern, particularly locally for tissues that represent first sites of contact",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41080360",
+    "doi": "10.7759/cureus.92024",
+    "title": "Tongkat Ali-Induced Atrial Flutter: A Probable Case.",
+    "first_author": "Ali M",
+    "year": 2025,
+    "journal": "Cureus",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "he had started taking a new herbal supplement, Tongkat Ali (668 mg capsule daily) (Figure 1), just two days before the onset of his symptoms.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": null,
+    "doi": "10.1071/hc22143",
+    "title": "Tongkat Ali/Long Jack",
+    "first_author": "Lee EL",
+    "year": 2022,
+    "journal": "Journal of Primary Health Care",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Reported side effects of tongkat ali include insomnia, anxiety and restlessness. Caution is advised with concomitant use of tongkat ali and propranolol.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "21054461",
+    "doi": "10.1111/j.1365-2710.2009.01147.x",
+    "title": "Modification of propranolol's bioavailability by Eurycoma longifolia water-based extract.",
+    "first_author": "Salman SA",
+    "year": 2010,
+    "journal": "Journal of Clinical Pharmacy and Therapeutics",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "its bioavailability (AUC0-∞) decreased by 29% while C(max) was reduced by 42%",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "24731345",
+    "doi": "10.1016/j.foodchem.2014.02.125",
+    "title": "Rapid detection of sildenafil analogue in Eurycoma longifolia products using a new two-tier procedure of the near infrared (NIR) spectra database.",
+    "first_author": "Said MM",
+    "year": 2014,
+    "journal": "Food Chemistry",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "showed a close match to the spectra of drug containing sildenafil citrate suggesting the presence of a sildenafil analogue",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "29975460",
+    "doi": "10.1002/dta.2449",
+    "title": "In vitro metabolism of selected bioactive compounds of Eurycoma longifolia root extract to identify suitable markers in doping control.",
+    "first_author": "Bräuer P",
+    "year": 2019,
+    "journal": "Drug Testing and Analysis",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "proposed to be the most suitable targets for detection of 9-methoxycanthin-6-one or Tongkat Ali application in urine and serum.",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "It works like steroids or testosterone therapy",
+   "reality": "Not close. In the biggest trial, men with low testosterone gained about 22 to 30 ng/dL more than placebo, and the average man was still low at the end. Results for muscle and strength are split, and most trials found nothing extra.",
+   "sources": [
+    {
+     "pmid": "36013514",
+     "doi": "10.3390/medicina58081047",
+     "title": "Eurycoma longifolia (Jack) Improves Serum Total Testosterone in Men: A Systematic Review and Meta-Analysis of Clinical Trials",
+     "first_author": "Leisegang K",
+     "year": 2022,
+     "journal": "Medicina (Kaunas)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "There were increased testosterone levels in both groups of men with (testosterone < 300 ng/dL) and without hypogonadism (testosterone > 300 ng/dL) after E. longifolia supplementation, although the increase was significant in the hypogonadism group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.3390/app14114372",
+     "title": "The Effect of Tongkat Ali Supplementation on Body Composition in Exercise-Trained Males and Females",
+     "first_author": "Antonio J",
+     "year": 2024,
+     "journal": "Applied Sciences",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Four weeks of supplementation with Tongkat Ali in exercise-trained males and females does not affect body composition, mood, sleep, vigilant attention, handgrip strength, cortisol, and free testosterone.",
+     "funding_or_coi": "Partly funded by an in-kind donation from Nutrition Formulators. The lead author runs a sports nutrition society that receives supplement-company grants."
+    }
+   ]
+  },
+  {
+   "claim": "It boosts testosterone in young lifters",
+   "reality": "One 2-week trial in healthy young men saw a jump. In an 8-week test at the same 600 mg dose, the rise was gone by the end. Three small trials in athletes and lifters found no change in saliva testosterone. Two others reportedly found a rise, but we only know them from other papers.",
+   "sources": [
+    {
+     "pmid": "33559971",
+     "doi": "10.1111/and.14001",
+     "title": "The effect of Eurycoma Longifolia on the regulation of reproductive hormones in young males.",
+     "first_author": "Chan KQ",
+     "year": 2021,
+     "journal": "Andrologia",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "showed significant interaction and time effects for testosterone",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.24377/ljmu.t.00015104",
+     "title": "Effects of Eurycoma longifolia supplementation: An evaluation of cell growth, exercise performance and wellbeing in adult males",
+     "first_author": "Chan KQ",
+     "year": 2021,
+     "journal": "Liverpool John Moores University (thesis)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "EL and PLA show no significant changes in testosterone level within and between groups from baseline to post test",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.3390/app14114372",
+     "title": "The Effect of Tongkat Ali Supplementation on Body Composition in Exercise-Trained Males and Females",
+     "first_author": "Antonio J",
+     "year": 2024,
+     "journal": "Applied Sciences",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Four weeks of supplementation with Tongkat Ali in exercise-trained males and females does not affect body composition, mood, sleep, vigilant attention, handgrip strength, cortisol, and free testosterone.",
+     "funding_or_coi": "Partly funded by an in-kind donation from Nutrition Formulators. The lead author runs a sports nutrition society that receives supplement-company grants."
+    },
+    {
+     "pmid": "37398958",
+     "doi": "10.5114/biolsport.2023.119290",
+     "title": "Effects of Eurycoma longifolia Jack supplementation on eccentric leg press exercise-induced muscle damage in rugby players.",
+     "first_author": "Zakaria AZ",
+     "year": 2023,
+     "journal": "Biology of Sport",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Salivary testosterone and cortisol concentrations did not change (P > 0.05) after the supplementation for both groups.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "200:1 is stronger than 100:1",
+   "reality": "Those numbers don't tell you what's in the capsule. When researchers checked 41 Malaysian products, only 24 contained any eurycomanone, the root's main marker compound. Of those, 11 had the recommended amount, 9 had more and 4 had less.",
+   "sources": [
+    {
+     "pmid": "23705671",
+     "doi": "10.1186/1550-2783-10-28",
+     "title": "Effect of Tongkat Ali on stress hormones and psychological mood state in moderately stressed subjects.",
+     "first_author": "Talbott SM",
+     "year": 2013,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Numerous commercial tongkat ali supplements claim “extract ratios” from 1:20 to 1:200 without any information about bioactive constituents",
+     "funding_or_coi": "Funded by Biotropics, the company that makes Physta."
+    },
+    {
+     "pmid": "36013514",
+     "doi": "10.3390/medicina58081047",
+     "title": "Eurycoma longifolia (Jack) Improves Serum Total Testosterone in Men: A Systematic Review and Meta-Analysis of Clinical Trials",
+     "first_author": "Leisegang K",
+     "year": 2022,
+     "journal": "Medicina (Kaunas)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "24 products contained eurycomanone: 11/24 reached the recommended levels, while 9 were above the recommended levels (1.6–8.48% w/v). Some products did not contain any eurycomanone",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It's a natural root, so it's safe",
+   "reality": "European regulators couldn't confirm a safe dose because of possible DNA damage. Two men have been reported with liver injury. In one lab check, 27% of tongkat ali products weren't the pure root they claimed to be. Natural doesn't settle any of that.",
+   "sources": [
+    {
+     "pmid": "34987621",
+     "doi": "10.2903/j.efsa.2021.6937",
+     "title": "Safety of Eurycoma longifolia (Tongkat Ali) root extract as a novel food pursuant to Regulation (EU) 2015/2283.",
+     "first_author": "EFSA NDA Panel",
+     "year": 2021,
+     "journal": "EFSA Journal",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "The Panel concludes that the safety of the NF has not been established under any condition of use.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38646387",
+     "doi": "10.7759/cureus.56639",
+     "title": "A Rare Case of Tongkat Ali-Induced Liver Injury: A Case Report.",
+     "first_author": "Kaliounji A",
+     "year": 2024,
+     "journal": "Cureus",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "The patient exhibited worsening scleral icterus, elevated liver enzymes, and jaundice shortly after initiating Tongkat Ali supplementation, prompting hospitalization and subsequent clinical improvement upon discontinuation of the supplement.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.14309/01.ajg.0001151168.36991.a2",
+     "title": "A Suspected Case of Drug Induced Liver Injury Due to Tongkat Ali (Eurycoma longifolia)",
+     "first_author": "Behera B",
+     "year": 2025,
+     "journal": "American Journal of Gastroenterology (meeting abstract)",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "most likely attributed to tongkat ali",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30058427",
+     "doi": "10.1080/13880209.2018.1479869",
+     "title": "Assessing product adulteration of Eurycoma longifolia (Tongkat Ali) herbal medicinal product using DNA barcoding and HPLC analysis.",
+     "first_author": "Abubakar BM",
+     "year": 2018,
+     "journal": "Pharmaceutical Biology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "37% of the tested HMPs were authentic while 27% were adulterated",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It will make you fail a drug test",
+   "reality": "Probably not from the root itself. In three small studies it didn't push a key steroid test (the testosterone to epitestosterone ratio) over the limit. A contaminated product still could, and labs know how to spot tongkat ali in urine.",
+   "sources": [
+    {
+     "pmid": "25013692",
+     "doi": null,
+     "title": "Supplementation of Eurycoma longifolia Jack Extract for 6 Weeks Does Not Affect Urinary Testosterone: Epitestosterone Ratio, Liver and Renal Functions in Male Recreational Athletes.",
+     "first_author": "Chen CK",
+     "year": 2014,
+     "journal": "International Journal of Preventive Medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "T:E ratio was not significantly different following 6 weeks supplementation of either ElJ or placebo compared with their respective baseline values.",
+     "funding_or_coi": "One author worked for Biotropics, the company that makes Physta."
+    },
+    {
+     "pmid": "31367282",
+     "doi": "10.4103/ijpvm.IJPVM_404_17",
+     "title": "Effects of Eurycoma Longifolia Jack Supplementation Combined with Resistance Training on Isokinetic Muscular Strength and Power, Anaerobic Power, and Urinary Testosterone: Epitestosterone Ratio in Young Males.",
+     "first_author": "Chen CK",
+     "year": 2019,
+     "journal": "International Journal of Preventive Medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "ElJ consumption of 200 mg daily for 8 weeks did not affect the urinary T/E ratio.",
+     "funding_or_coi": "Authors report no funding."
+    },
+    {
+     "pmid": null,
+     "doi": "10.4172/2161-0673.1000127",
+     "title": "The Eurycoma Longifolia Freeze-Dried Water Extract-Physta Does not Change Normal Ratios of Testosterone to Epitestosterone in Healthy Males",
+     "first_author": "George A",
+     "year": 2013,
+     "journal": "Journal of Sports Medicine & Doping Studies",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "At the end of the study the T/E-ratio in the herbal group ranged from 0.03 to 2.95 and was not significantly different from values at baseline (p=0.49).",
+     "funding_or_coi": "Lead author worked for Biotropics, the company that makes Physta."
+    },
+    {
+     "pmid": "29975460",
+     "doi": "10.1002/dta.2449",
+     "title": "In vitro metabolism of selected bioactive compounds of Eurycoma longifolia root extract to identify suitable markers in doping control.",
+     "first_author": "Bräuer P",
+     "year": 2019,
+     "journal": "Drug Testing and Analysis",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "proposed to be the most suitable targets for detection of 9-methoxycanthin-6-one or Tongkat Ali application in urine and serum.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [
+  {
+   "name": "DNA Damage",
+   "why": "The European food safety opinion rests on it, and it's the most serious open safety question. For now it is named in the summary line at the top and covered in Dose and safety and a myth."
+  },
+  {
+   "name": "Hidden Drugs",
+   "why": "Undeclared erection drugs in sexual enhancement products are a real buyer risk for tongkat ali, and probably maca, yohimbine and other libido herbs too."
+  }
+ ],
+ "unsure": [
+  "All trial counts are by hand, some from abstracts. Another reader could land one or two higher or lower.",
+  "Muscle Strength sits close to the line. We count 6 of 10 trials with no benefit (60%), which is mixed. Counting the 6-week rugby paper separately from Razali 2021 gives 7 of 11 (64%), and leaving out the grip result for the women's trial gives 7 of 10. Either could tip it to No effect. Zakaria 2023 measured force after a muscle-damaging workout, found nothing, and isn't counted.",
+  "The two rugby strength papers (3 weeks, 2021; 6 weeks, 2020) list 16 players with identical age, height and weight, so we treat them as the same men. We read only their abstracts.",
+  "Hamzah 2003 is a conference abstract we couldn't open. Papers quoting it disagree on 5 or 8 weeks of training. We treat the 2009 women's study and Md Yusof 2015 as one trial: same first author, 31 women aged 45 to 59, 100 mg for 12 weeks.",
+  "Fatigue could be argued as mixed because the one positive trial is large in effect. We grade the healthy adult and put that trial in groups.",
+  "Lim 2017, Ooi 2015 and the cyclist trial were also read only through other papers. Leisegang 2022 lists Lim's testosterone in mmol/L, which must be a unit slip, so we use only the direction and p value. Razali 2021 has no DOI or PMID, so it is counted but can't be listed as a source.",
+  "NIH LiverTox has a tongkat ali page (PMID 39527684, updated Oct 2024) that a search summary says rates it a possible rare cause of liver injury (score D). The site was blocked here, so it isn't cited. Check it before launch.",
+  "Singapore's health regulator reported tadalafil in 'XP Tongkat Ali Supreme' in 2009. That's a web notice with no DOI, so it isn't cited. We found no FDA notice naming tongkat ali in two searches.",
+  "The World Anti-Doping Agency list was not opened. Check before launch.",
+  "We could not confirm that LJ100 and Physta are the same extract. Trade press says LJ100 was made with Biotropics.",
+  "The unpublished 12-month rat study with liver and kidney effects is known only from one line in the 2021 European opinion.",
+  "Peri's liver case with a mixed product was read about in Kaliounji 2024 only, not opened.",
+  "Suyono 2026 (90 infertile men) is counted for testosterone from a conference abstract only. The abstract says no significant change in any group but gives no direct comparison between groups, and starting testosterone was lower in the vitamin group. Leaving it out gives 6 of 12, still mixed and a C. Look for the full paper and its sperm results.",
+  "Antonio 2024 took saliva from only a subset. The number is in a table we couldn't open, so the hormone rows say fewer than 70 people for the three small trials.",
+  "A 2025 conference abstract (Khaleghi, doi 10.14309/01.ajg.0001149460.78054.4b) reports severe liver injury in a 70-year-old man on a testosterone booster with ashwagandha, tongkat ali and ginseng. He also drank heavily and may have had an iron disorder, and the authors point to ashwagandha. Like the Peri case, it's a mix, so it isn't one of our two cases."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed search_articles",
+   "query": "tongkat ali / Eurycoma longifolia with meta-analysis OR systematic review, and randomized trials for each claim",
+   "results": "Leisegang 2022, Kotirum 2015, Morgado 2024, Sharma 2026, Thu 2017, Kuchakulla 2021 and the trials counted here"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "tongkat ali AND liver injury",
+   "results": "4 hits: LiverTox, Kaliounji 2024, Sharma 2026, one unrelated review"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "tongkat ali AND adulteration",
+   "results": "5 hits: 30058427, 33137431, 30103564, 19494825, 24731345"
+  },
+  {
+   "tool": "Consensus search",
+   "query": "3 searches (the limit), on trials, muscle and safety",
+   "results": "Antonio 2024, Razali 2021, Chan thesis, Md Yusof 2015, Behera 2025, Lee 2022"
+  },
+  {
+   "tool": "ClinicalTrials.gov",
+   "query": "Eurycoma longifolia / tongkat ali",
+   "results": "6 records; NCT06100432 (sperm, 90 infertile men) not reported yet"
+  },
+  {
+   "tool": "WebSearch",
+   "query": "FDA, Singapore HSA, USADA and LJ100 checks",
+   "results": "Singapore 2009 alert; no FDA notice naming tongkat ali found; USADA gives no status"
+  },
+  {
+   "tool": "OpenAlex resolve_references",
+   "query": "39 cited references",
+   "results": "38 matched, 0 retracted"
+  },
+  {
+   "tool": "PubMed, OpenAlex, WebSearch (2026-12-29)",
+   "query": "newer trials and reviews of tongkat ali since mid 2025; results of NCT06100432",
+   "results": "Suyono 2026 conference abstract (hormones only); no sperm results found"
+  }
+ ]
+}

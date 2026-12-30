@@ -1,0 +1,564 @@
+{
+ "slug": "l-carnitine",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "30806102",
+   "who": "El Sharkwy 2019, carnitine plus metformin, 274 women (retracted 2024)",
+   "in": "Liao 2021 (PCOS) inside Musazadeh 2023, our LDL source; also cited by Fathizadeh 2019 (LDL 6.3) and Zamani 2022 (glucose counter-evidence). Not in Askarpour 2019 or Mansouri Zarandi 2026",
+   "effect_on_us": "Inflates the 'above 2 g: 11 lower' LDL figure: changes c1 to c4. LDL stays C. Blood Glucose stays D: the main 38-trial review doesn't include it."
+  },
+  {
+   "pmid": "31273783",
+   "who": "El Sharkwy 2019, NAC v carnitine, 162 women, no placebo (retracted 2023)",
+   "in": "Liao 2021 (PCOS) inside Musazadeh 2023, our LDL source; also cited by Zamani 2022",
+   "effect_on_us": "Same LDL figure, c1 to c4."
+  },
+  {
+   "pmid": "26666519",
+   "who": "Samimi 2016, 60 women (expression of concern 2023)",
+   "in": "Liao 2021 (PCOS) inside Musazadeh 2023, our LDL source; Mansouri Zarandi 2026 (glucose); cited by Askarpour 2020 and Talenezhad 2020 (weight), Askarpour 2019 and Fathizadeh 2019 (LDL), Zamani 2022. Already left out of our weight count",
+   "effect_on_us": "None on grades. Glucose: that review says no single study changes the result. LDL: its own LDL effect is near zero (+0.33). Weight: one of 43 trials; C rests on our hand count without it."
+  },
+  {
+   "pmid": "28277138",
+   "who": "Jamilian 2017, depression scores in PCOS (retracted 2024)",
+   "in": "none of ours for mood: not in Kumar 2026 or the acetyl-only Veronese 2018. Cited by Liao 2021",
+   "effect_on_us": "None."
+  },
+  {
+   "pmid": "30977089",
+   "who": "Jamilian 2019, chromium plus carnitine (expression of concern 2020)",
+   "in": "not in Mansouri Zarandi 2026; not checked in the closed weight and LDL reviews",
+   "effect_on_us": "None expected: 54 women, LDL -0.6 with a very wide range."
+  },
+  {
+   "pmid": "25015747",
+   "who": "Ismail 2014 (retracted 2023)",
+   "in": "none of ours found (checked first 50 of 80 citing papers)",
+   "effect_on_us": "None."
+  },
+  {
+   "pmid": "33517804",
+   "who": "Sheida, IVF (retracted 2026)",
+   "in": "none of ours",
+   "effect_on_us": "None."
+  },
+  {
+   "pmid": "17706714",
+   "who": "Safarinejad 2007, Peyronie's (expression of concern)",
+   "in": "none of ours",
+   "effect_on_us": "None."
+  },
+  {
+   "pmid": "35836826",
+   "who": "Zhou 2022, dialysis (retracted 2023)",
+   "in": "none of ours",
+   "effect_on_us": "None."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "35366920",
+   "doi": "10.1186/s12986-022-00661-9",
+   "how": "full_text",
+   "for": "Heart Disease Caution; seizure warning",
+   "confirms": true,
+   "note": "157 people, 2 g a day, 6 months. Stenosis 9.3% more (1.6 to 17.6), total plaque volume no different. Seizure listed as a known effect, none occurred."
+  },
+  {
+   "pmid": "42261369",
+   "doi": "10.2147/NDT.S586506",
+   "how": "full_text",
+   "for": "Depression Symptoms",
+   "confirms": true,
+   "note": "Overall and under-60 numbers match. Authors say certainty is probably low with high risk of publication bias."
+  },
+  {
+   "pmid": "43229263",
+   "doi": "10.1186/s12986-026-01246-6",
+   "how": "full_text",
+   "for": "Blood Glucose",
+   "confirms": true,
+   "note": "38 trials, 2,523 people, -2.92 (-5.20 to -0.64). Glucose certainty is low, so `quality` could be some_concerns, not serious_concerns; the letter stays D and visitors see no difference."
+  },
+  {
+   "pmid": "37727632",
+   "doi": "10.3389/fnut.2023.1214734",
+   "how": "full_text",
+   "for": "LDL by dose",
+   "confirms": false,
+   "note": "Numbers copied right, but the above-2 g one includes a review built on retracted trials."
+  },
+  {
+   "pmid": "36132218",
+   "doi": "10.7717/peerj.13992",
+   "how": "full_text",
+   "for": "Which PCOS trials carry the LDL result",
+   "confirms": true,
+   "note": "Retracted 274-person trial -25, retracted 162-person trial -12, Samimi +0.33."
+  },
+  {
+   "pmid": "39085907",
+   "doi": "10.1186/s13098-024-01415-8",
+   "how": "full_text",
+   "for": "LDL and weight in diabetes",
+   "confirms": true,
+   "note": "LDL -12.66 in 16 studies; none of the retracted PCOS trials named. Its below-2 g figure is misprinted (-0.05 with a range of -12.81 to -3.28)."
+  },
+  {
+   "pmid": "35128424",
+   "doi": "10.1530/RAF-20-0037",
+   "how": "full_text",
+   "for": "Sperm Quality",
+   "confirms": false,
+   "note": "Results match (10.72 points, 3.94 to 17.50; 7 trials, 459 men; certainty low). Form and dose don't: 4 of 7 used 1 g of L-carnitine alone (c5, c6)."
+  },
+  {
+   "pmid": "31201734",
+   "doi": "10.1002/14651858.CD011265.pub2",
+   "how": "abstract",
+   "for": "Nerve Pain",
+   "confirms": true,
+   "note": "All numbers match; very low certainty; all four trials tied to a maker."
+  },
+  {
+   "pmid": "23733756",
+   "doi": "10.1200/JCO.2012.44.8738",
+   "how": "abstract",
+   "for": "Taxane chemo warning",
+   "confirms": true,
+   "note": "409 women, 3 g a day, more nerve damage by 24 weeks."
+  },
+  {
+   "pmid": "21224234",
+   "doi": "10.1113/jphysiol.2010.201343",
+   "how": "abstract",
+   "for": "Endurance, best trial",
+   "confirms": true,
+   "note": "11% more work from baseline, control unchanged, 14 men. PMC sent no full text."
+  },
+  {
+   "pmid": "29076953",
+   "doi": "10.1097/psy.0000000000000537",
+   "how": "abstract",
+   "for": "Depression, acetyl form",
+   "confirms": true,
+   "note": "SMD -1.10 (-1.65 to -0.56), 9 trials: matches."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/ldl-cholesterol/effect_number",
+   "now": "All doses pooled: 5.5 mg/dL lower (95% CI 2.5 to 8.5). Another review: 6.3 lower (3.2 to 9.3). At 2 g a day or less, a 2023 review of reviews found 0.6 lower (0.1 to 1.1). Above 2 g: 11 lower (3 to 19).",
+   "should_be": "All doses pooled: 5.5 mg/dL lower (95% CI 2.5 to 8.5). At 2 g a day or less, a 2023 review of reviews found 0.6 lower (0.1 to 1.1). In people with diabetes, at a bit over 2 g a day on average: 8 lower (4 to 11).",
+   "why": "The 'above 2 g' figure averages three reviews. The one that pulls it down most (Liao 2021, women with PCOS, PMID 34633275, -18.9 mg/dL) says 3 trials and 496 people for LDL. That is exactly the two retracted El Sharkwy trials (274 and 162) plus Samimi 2016 (60, expression of concern), all three in its reference list; the open PCOS review by Mohd Shukri gives those sizes. The match by numbers is my inference; Liao's full text is closed. The other two reviews above 2 g (mean 2.2 and 2.4 g) are the two diabetes ones: -7.56 (-10.90 to -4.23). The 6.3 figure (Fathizadeh 2019) goes too: that review cites the retracted 274-person trial, whose -25 would pull its average down, and no result without it can be seen.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "37727632",
+     "doi": "10.3389/fnut.2023.1214734",
+     "quote": "Liao et al. 2021 3 China 496 26 2.08 PCOS 12 week"
+    },
+    {
+     "pmid": "37727632",
+     "doi": "10.3389/fnut.2023.1214734",
+     "quote": "PCOS 1 −18.91 (−21.58, −16.25)"
+    },
+    {
+     "pmid": "37727632",
+     "doi": "10.3389/fnut.2023.1214734",
+     "quote": "> 2 3 −11.08 (−18.73, −3.43)"
+    },
+    {
+     "pmid": "36132218",
+     "doi": "10.7717/peerj.13992",
+     "quote": "LDL level in one group, which favored combination with LC (MD −25.00, 95% CI [−27.93 to −22.07]; P = 0.00001; one trial, n = 274"
+    },
+    {
+     "pmid": "36132218",
+     "doi": "10.7717/peerj.13992",
+     "quote": "LDL level in one group, which favored combination with LC (MD −12.00, 95% CI [−15.80 to −8.20]; P = 0.00001; one trial, n = 162"
+    },
+    {
+     "pmid": "30806102",
+     "doi": "10.1080/09513590.2019.1576622",
+     "quote": "RETRACTED ARTICLE: l-Carnitine plus metformin in clomiphene-resistant obese PCOS women"
+    },
+    {
+     "pmid": "31273783",
+     "doi": "10.1002/ijgo.12902",
+     "quote": "Retracted: Randomized controlled trial of N-acetylcysteine versus l-carnitine"
+    },
+    {
+     "pmid": "37727632",
+     "doi": "10.3389/fnut.2023.1214734",
+     "quote": "T2DM 2 −7.56 (−10.90, −4.23)"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/ldl-cholesterol/groups/1/finding",
+   "now": "About 11 points lower, but the range is wide.",
+   "should_be": "About 8 points lower in two reviews of people with diabetes. The bigger drop reported in women with PCOS came mostly from two trials that were later retracted.",
+   "why": "The 'above 2 g' figure averages three reviews. The one that pulls it down most (Liao 2021, women with PCOS, PMID 34633275, -18.9 mg/dL) says 3 trials and 496 people for LDL. That is exactly the two retracted El Sharkwy trials (274 and 162) plus Samimi 2016 (60, expression of concern), all three in its reference list; the open PCOS review by Mohd Shukri gives those sizes. The match by numbers is my inference; Liao's full text is closed. The other two reviews above 2 g (mean 2.2 and 2.4 g) are the two diabetes ones: -7.56 (-10.90 to -4.23).",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "37727632",
+     "doi": "10.3389/fnut.2023.1214734",
+     "quote": "Liao et al. 2021 3 China 496 26 2.08 PCOS 12 week"
+    },
+    {
+     "pmid": "37727632",
+     "doi": "10.3389/fnut.2023.1214734",
+     "quote": "PCOS 1 −18.91 (−21.58, −16.25)"
+    },
+    {
+     "pmid": "37727632",
+     "doi": "10.3389/fnut.2023.1214734",
+     "quote": "> 2 3 −11.08 (−18.73, −3.43)"
+    },
+    {
+     "pmid": "36132218",
+     "doi": "10.7717/peerj.13992",
+     "quote": "LDL level in one group, which favored combination with LC (MD −25.00, 95% CI [−27.93 to −22.07]; P = 0.00001; one trial, n = 274"
+    },
+    {
+     "pmid": "36132218",
+     "doi": "10.7717/peerj.13992",
+     "quote": "LDL level in one group, which favored combination with LC (MD −12.00, 95% CI [−15.80 to −8.20]; P = 0.00001; one trial, n = 162"
+    },
+    {
+     "pmid": "30806102",
+     "doi": "10.1080/09513590.2019.1576622",
+     "quote": "RETRACTED ARTICLE: l-Carnitine plus metformin in clomiphene-resistant obese PCOS women"
+    },
+    {
+     "pmid": "31273783",
+     "doi": "10.1002/ijgo.12902",
+     "quote": "Retracted: Randomized controlled trial of N-acetylcysteine versus l-carnitine"
+    },
+    {
+     "pmid": "37727632",
+     "doi": "10.3389/fnut.2023.1214734",
+     "quote": "T2DM 2 −7.56 (−10.90, −4.23)"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/ldl-cholesterol/grade_reason",
+   "now": "Two reviews found an average drop of about 5.5 to 6 points, just past our 5-point line for a change that matters. But it came mostly from doses above 2 g a day and from people with diabetes, and the usual dose did next to nothing.",
+   "should_be": "One large review found an average drop of about 5.5 points, just past our 5-point line for a change that matters. But the drop showed up mostly in people with diabetes, and another review found the usual dose did next to nothing.",
+   "why": "Follows c1. The second review contains a retracted trial. The claim that the drop came mostly from doses above 2 g also leans on the retracted trials, and a 2024 diabetes review saw a drop at any dose. Letter stays C (small, low consistency).",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "37727632",
+     "doi": "10.3389/fnut.2023.1214734",
+     "quote": "Liao et al. 2021 3 China 496 26 2.08 PCOS 12 week"
+    },
+    {
+     "pmid": "37727632",
+     "doi": "10.3389/fnut.2023.1214734",
+     "quote": "PCOS 1 −18.91 (−21.58, −16.25)"
+    },
+    {
+     "pmid": "37727632",
+     "doi": "10.3389/fnut.2023.1214734",
+     "quote": "> 2 3 −11.08 (−18.73, −3.43)"
+    },
+    {
+     "pmid": "39085907",
+     "doi": "10.1186/s13098-024-01415-8",
+     "quote": "L-carnitine consumption lowered LDL-C (mg/dl) in any intervention dose (< 2 and ≥ 2 g/day)"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/ldl-cholesterol/counter_evidence",
+   "now": "Two reviews that pooled every dose found drops of 5.5 and 6.3 points, just past our 5-point line, so a higher grade is arguable for big doses. Going the other way, LDL went up on carnitine in a 6-month trial in people with metabolic syndrome.",
+   "should_be": "A second review that pooled every dose found a drop of 6.3 points, but it cites a trial that was later retracted, so we don't lean on it. Going the other way, LDL went up on carnitine in a 6-month trial in people with metabolic syndrome.",
+   "why": "Follows c1: 'a higher grade is arguable for big doses' rests on the number that the retracted trials inflate.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "37727632",
+     "doi": "10.3389/fnut.2023.1214734",
+     "quote": "Liao et al. 2021 3 China 496 26 2.08 PCOS 12 week"
+    },
+    {
+     "pmid": "37727632",
+     "doi": "10.3389/fnut.2023.1214734",
+     "quote": "PCOS 1 −18.91 (−21.58, −16.25)"
+    },
+    {
+     "pmid": "37727632",
+     "doi": "10.3389/fnut.2023.1214734",
+     "quote": "> 2 3 −11.08 (−18.73, −3.43)"
+    },
+    {
+     "pmid": "36132218",
+     "doi": "10.7717/peerj.13992",
+     "quote": "LDL level in one group, which favored combination with LC (MD −25.00, 95% CI [−27.93 to −22.07]; P = 0.00001; one trial, n = 274"
+    },
+    {
+     "pmid": "36132218",
+     "doi": "10.7717/peerj.13992",
+     "quote": "LDL level in one group, which favored combination with LC (MD −12.00, 95% CI [−15.80 to −8.20]; P = 0.00001; one trial, n = 162"
+    },
+    {
+     "pmid": "30806102",
+     "doi": "10.1080/09513590.2019.1576622",
+     "quote": "RETRACTED ARTICLE: l-Carnitine plus metformin in clomiphene-resistant obese PCOS women"
+    },
+    {
+     "pmid": "31273783",
+     "doi": "10.1002/ijgo.12902",
+     "quote": "Retracted: Randomized controlled trial of N-acetylcysteine versus l-carnitine"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows/sperm-quality/studies_basis",
+   "now": "7 trials pooled for sperm movement in the Khaw 2020 review (8 trials in total). Most combined L-carnitine with acetyl-L-carnitine.",
+   "should_be": "7 trials pooled for sperm movement in the Khaw 2020 review (8 trials in total). Four used 1 g a day of plain L-carnitine. The others used 3 g a day, mostly L-carnitine mixed with acetyl-L-carnitine.",
+   "why": "Table 2 of the review: of the 7 pooled trials, 4 used 1 g of plain L-carnitine alone (Dimitriadis, Mehni, Haje, Tsounapi), 2 used the 2 g plus 1 g mix (Lenzi, Sigman), and Balercia tested both forms alone and mixed. So 'most combined' is wrong.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "35128424",
+     "doi": "10.1530/RAF-20-0037",
+     "quote": "2014 Mehni et al. (2014) RCT 25–40 1 g LC Placebo"
+    },
+    {
+     "pmid": "35128424",
+     "doi": "10.1530/RAF-20-0037",
+     "quote": "2018 Tsounapi et al. (2018) RCT NR 1 g LC No TT"
+    },
+    {
+     "pmid": "35128424",
+     "doi": "10.1530/RAF-20-0037",
+     "quote": "2004 Lenzi et al. (2004) RCT 20–40 2 g LC + 1 g LAC Placebo"
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "where": "rows/sperm-quality/dose",
+   "now": "About 2 g of L-carnitine plus 1 g of acetyl-L-carnitine a day",
+   "should_be": "1 g of L-carnitine a day, or 2 g plus 1 g of acetyl-L-carnitine",
+   "why": "Table 2 of the review: of the 7 pooled trials, 4 used 1 g of plain L-carnitine alone (Dimitriadis, Mehni, Haje, Tsounapi), 2 used the 2 g plus 1 g mix (Lenzi, Sigman), and Balercia tested both forms alone and mixed. So 'most combined' is wrong.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "35128424",
+     "doi": "10.1530/RAF-20-0037",
+     "quote": "2014 Mehni et al. (2014) RCT 25–40 1 g LC Placebo"
+    },
+    {
+     "pmid": "35128424",
+     "doi": "10.1530/RAF-20-0037",
+     "quote": "2018 Tsounapi et al. (2018) RCT NR 1 g LC No TT"
+    },
+    {
+     "pmid": "35128424",
+     "doi": "10.1530/RAF-20-0037",
+     "quote": "2004 Lenzi et al. (2004) RCT 20–40 2 g LC + 1 g LAC Placebo"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Scite check pending: the Scite quota ran out before any DOI on this page could b",
+   "verdict": "settled",
+   "note": "Every source was compared with the whole Retraction Watch file on 2026-12-29."
+  },
+  {
+   "line": "Blood Pressure row dropped on the lead's ruling after review: 22 trials, no clea",
+   "verdict": "accept",
+   "note": "Editorial choice, no claim on the page."
+  },
+  {
+   "line": "Body Weight and Body Fat: no open review gives a trial count for each outcome, s",
+   "verdict": "accept",
+   "note": "The page says these are hand counts and that there are more trials."
+  },
+  {
+   "line": "Body Weight: Samimi 2016 (PMID 26666519, 2.7 kg lost on 250 mg a day) is left ou",
+   "verdict": "accept",
+   "note": "Concern confirmed. Samimi also sits inside the pooled weight reviews, one small trial of 43."
+  },
+  {
+   "line": "Body Weight: Stephens 2013 counts as a benefit because the control group gained ",
+   "verdict": "accept",
+   "note": "The page says the carbs caused the gain."
+  },
+  {
+   "line": "Muscle Soreness: rule grade is B, moved to C by override. The full text of the 7",
+   "verdict": "accept",
+   "note": "C is the careful side; the review is closed."
+  },
+  {
+   "line": "Muscle Strength moved from D to C after review: Evans 2017 recoded as split and ",
+   "verdict": "settled",
+   "note": "Already applied; C fits mixed results."
+  },
+  {
+   "line": "LDL Cholesterol: two reviews of all doses give 5.5 and 6.3 mg/dL, which would ma",
+   "verdict": "settled",
+   "note": "The row is now C small, as the rubric says for this case. The dose numbers need c1 to c4."
+  },
+  {
+   "line": "Endurance: Wall 2011 counts as a benefit from its abstract and a 2021 review's t",
+   "verdict": "accept",
+   "note": "PMC has the paper but sent no full text. The abstract says work rose 11% from baseline and control didn't change. As a 'none' it would be 3 of 12, still mixed, still C."
+  },
+  {
+   "line": "Testosterone: the 2025 review in infertile men gives a p-value but no size, and ",
+   "verdict": "accept",
+   "note": "The page only says a small rise is possible in infertile men."
+  },
+  {
+   "line": "Anti-doping: the rule on IV volume was cut because no anti-doping page could be ",
+   "verdict": "accept",
+   "note": "usada.org can't be reached from here. The page makes no claim, so nobody is misled."
+  },
+  {
+   "line": "Seizures, fishy smell and stronger blood-thinner effects also appear on the US p",
+   "verdict": "accept",
+   "note": "The warning is on the page and Johri 2022 in full supports it."
+  },
+  {
+   "line": "The case reports on blood thinners (Bachmann 2004, Martinez 1993) have no abstra",
+   "verdict": "accept",
+   "note": "The page calls them two case reports and advises a blood check."
+  },
+  {
+   "line": "Some trials pooled by the weight, cholesterol and blood sugar reviews used IV ca",
+   "verdict": "accept",
+   "note": "The page says so in the rows it touches."
+  },
+  {
+   "line": "The 18-person thinking trial is known only through the Cochrane review, which us",
+   "verdict": "accept",
+   "note": "A tiny part of a C row."
+  },
+  {
+   "line": "No good study of label accuracy for carnitine products was found.",
+   "verdict": "accept",
+   "note": "No claim is made."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://doi.org/10.2174/1381612825666190830154336",
+   "would_settle": "Whether Fathizadeh 2019's LDL drop of 6.3 holds without the retracted trial. c1 drops the number instead (no free copy; Scite's monthly limit is used up)",
+   "matters": false
+  },
+  {
+   "url": "https://doi.org/10.1080/09513590.2021.1988559",
+   "would_settle": "Direct proof of which 3 trials Liao 2021 pooled for LDL; now matched by size and reference list (no free copy; Scite's monthly limit is used up)",
+   "matters": false
+  },
+  {
+   "url": "https://doi.org/10.1016/j.numecd.2019.07.012",
+   "would_settle": "LDL 5.5 and its dose split (no free copy; Scite's monthly limit is used up)",
+   "matters": false
+  },
+  {
+   "url": "https://doi.org/10.1016/j.phrs.2019.104554",
+   "would_settle": "Weight without Samimi; trial counts (no free copy; Scite's monthly limit is used up)",
+   "matters": false
+  },
+  {
+   "url": "https://doi.org/10.1016/j.clnesp.2020.03.008",
+   "would_settle": "Same (no free copy; Scite's monthly limit is used up)",
+   "matters": false
+  },
+  {
+   "url": "https://doi.org/10.1080/07315724.2019.1661804",
+   "would_settle": "Size of the soreness effect (no free copy; Scite's monthly limit is used up)",
+   "matters": false
+  },
+  {
+   "url": "https://ods.od.nih.gov/factsheets/Carnitine-HealthProfessional/",
+   "would_settle": "Second source for side effects and interactions (403)",
+   "matters": false
+  },
+  {
+   "url": "https://www.usada.org/athlete-advisory/l-carnitine-supplements/",
+   "would_settle": "IV volume rule for tested athletes (host not reachable)",
+   "matters": false
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Re-read the 2023 review of reviews. Its above-2 g LDL figure averages three reviews: two in diabetes (mean 2.2 and 2.4 g) and Liao 2021 in PCOS (-18.91). Liao's 3 trials and 496 women match 274 + 162 + 60, and OpenAlex lists all three in its references. PubMed marks the first two as retracted. The match is still an inference. Diabetes figure -7.56 (-10.90 to -4.23) is as quoted. Fathizadeh 2019 does cite the 274-woman trial, so its 6.3 moves out of the headline number.",
+   "evidence_pmids": [
+    "37727632",
+    "36132218",
+    "30806102",
+    "31273783",
+    "34633275",
+    "31470778"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "Same evidence. Added a plain gloss for PCOS and that we don't count the retracted result.",
+   "evidence_pmids": [
+    "37727632",
+    "36132218",
+    "30806102",
+    "31273783",
+    "34633275"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "partly",
+   "why": "The 6-point review goes. But the dose finding does not rest on the retracted trials: Askarpour 2019, with neither trial in its OpenAlex reference list, itself found lower doses had no effect on LDL and credits doses above 2 g. So 'above 2 g a day' stays in the sentence. Grade worked out again: small (5.48, over the 5 line), 44+ trials, low consistency, some concerns = C.",
+   "evidence_pmids": [
+    "31561944",
+    "37727632",
+    "39085907"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "Fathizadeh 2019 lists the retracted trial in its references; whether it was pooled can't be seen, so the text says 'cites'. 'A higher grade is arguable for big doses' leaned on the inflated number.",
+   "evidence_pmids": [
+    "31470778",
+    "30806102"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "Khaw 2020 Table 2, full text: of the 7 pooled trials, Dimitriadis, Mehni, Haje and Tsounapi used 1 g of plain L-carnitine; Lenzi and Sigman used the 2 g + 1 g mix; Balercia tested the mix and 3 g of each form alone.",
+   "evidence_pmids": [
+    "35128424"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "confirmed",
+   "why": "Same table. Four of the 7 trials used 1 g a day, so the page can't give only the 3 g mix. Grade stays C (small, low consistency).",
+   "evidence_pmids": [
+    "35128424"
+   ]
+  }
+ ]
+}

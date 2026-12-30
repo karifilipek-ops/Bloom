@@ -1,0 +1,142 @@
+{
+ "slug": "berberine",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "35251851",
+   "who": "Mishra 2022 (retracted; PCOS, berberine vs myo-inositol vs metformin). Missing from the Retraction Watch file; PubMed and OpenAlex mark it.",
+   "in": "Zamani 2022 (already known) and, new, the reference list of Elahi Vahed 2026, the review behind our pooled weight number. Whether it was pooled there is unseen (closed paper).",
+   "effect_on_us": "None on any letter. Body Weight is already a trivial D, and Lei 2026 found no weight effect without it. The PCOS row already leaves it out. It is in none of our hand counts."
+  },
+  {
+   "pmid": "37108520",
+   "who": "Ardissino 2023 (retracted; a fruit juice nutraceutical, not berberine alone)",
+   "in": "none of ours",
+   "effect_on_us": "none"
+  },
+  {
+   "pmid": "22780092",
+   "who": "Derosa 2012 (expression of concern; a review, not a trial)",
+   "in": "none of ours",
+   "effect_on_us": "None. The same group's 2013 berberine trial, listed by Blais 2023, Zhao 2023 and Elahi Vahed 2026, has no notice of its own that we found."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "36467075",
+   "doi": "10.3389/fphar.2022.1015045",
+   "how": "full_text",
+   "for": "Blood Glucose",
+   "confirms": true,
+   "note": "37 trials, 3,048 people, fasting glucose -0.82 mmol/L (-0.95 to -0.70), certainty rated moderate. 7 trials against placebo or no drug, 6 blinded."
+  },
+  {
+   "pmid": "41543854",
+   "doi": "10.1001/jamanetworkopen.2025.54152",
+   "how": "full_text",
+   "for": "Body Weight, Body Fat, LDL, HDL, Triglycerides, Blood Glucose, Insulin Sensitivity, Blood Pressure, Inflammation, Liver Enzymes",
+   "confirms": true,
+   "note": "LDL -7.72 mg/dL (-13.13 to -1.93). No clear effect on weight, visceral fat or the other secondary outcomes except hs-CRP. The authors call LDL and CRP exploratory."
+  },
+  {
+   "pmid": "42684237",
+   "doi": "10.1016/j.jaccas.2026.110193",
+   "how": "full_text",
+   "for": "Heart Rhythm",
+   "confirms": true,
+   "note": "QTc 669 ms; several supplements and low magnesium, as the page says. The man also took dihydroberberine. A PubMed search found the same four case reports we cite."
+  },
+  {
+   "pmid": "42470424",
+   "doi": "10.1016/j.jacasi.2026.06.011",
+   "how": "full_text",
+   "for": "LDL, Triglycerides, Liver Enzymes, Testosterone (women and men)",
+   "confirms": true,
+   "note": "100 women, 12 weeks. LDL fell in women but not in men. ALT and AST unchanged. Testosterone fell in women and rose in men."
+  },
+  {
+   "pmid": "41310257",
+   "doi": "10.1038/s41366-025-01943-x",
+   "how": "abstract",
+   "for": "Body Weight",
+   "confirms": true,
+   "note": "Reference list also seen (50 of 56). It includes barberry extracts, a mix and Mishra 2022. A trivial D can't plausibly move."
+  }
+ ],
+ "changes": [],
+ "unsure": [
+  {
+   "line": "Scite check pending: the daily limit was used up. Every cited DOI was checked in",
+   "verdict": "settled",
+   "note": "All cited sources were compared with Retraction Watch on 2026-12-29. No hit among them."
+  },
+  {
+   "line": "We couldn't confirm berberine's status on the WADA list, so the page doesn't say",
+   "verdict": "accept",
+   "note": "A web search found nothing naming berberine on WADA's 2027 List, but the List itself was not opened. The page says nothing on this, which is right."
+  },
+  {
+   "line": "LactMed and NCCIH pages couldn't be opened from this session. The pregnancy and ",
+   "verdict": "accept",
+   "note": "The advice is cautious and the page says the human evidence is thin."
+  },
+  {
+   "line": "Zamani 2022 pools barberry juice and extracts, mixes, berberine ursodeoxycholate",
+   "verdict": "accept",
+   "note": "Known. Mishra 2022 (PMID 35251851) carries no letter: the PCOS row already leaves it out."
+  },
+  {
+   "line": "Elahi Vahed 2026, Blais 2023, Zhao 2023 and Wang 2024 were read as abstracts, so",
+   "verdict": "accept",
+   "note": "Reference lists seen in OpenAlex. Blais 2023 and Zhao 2023 show no barberry trial. Elahi Vahed 2026 lists barberry extract trials, a mix, berberine ursodeoxycholate and the retracted Mishra 2022; which were pooled is unseen. Body Weight is already a trivial D and the text says some reviews mix in barberry. The data file records Wang 2024 as read in full, so that name can leave this line."
+  },
+  {
+   "line": "Triglycerides has no cut-off in RUBRIC.md. Mixed was chosen because the careful ",
+   "verdict": "settled",
+   "note": "The rubric now has a triglyceride line. The grade is a C because results are mixed, so it holds."
+  },
+  {
+   "line": "Blood Glucose has a trivial line (5 mg/dL) but no middle one. We called a 15 mg/",
+   "verdict": "accept",
+   "note": "Small or moderate gives the same B."
+  },
+  {
+   "line": "Xie 2022's 37 trials mix berberine alone (7 trials against placebo or no treatme",
+   "verdict": "accept",
+   "note": "Read in full. The odd dose is in 3 of 37 trials and the review's sensitivity analyses did not change the result. B holds."
+  },
+  {
+   "line": "IBS: Chen 2015 was read as an abstract. It doesn't say how big the benefit was, ",
+   "verdict": "accept",
+   "note": "Already a D, the lowest letter."
+  },
+  {
+   "line": "Zeng 2003 and Zhang 2022 (heart trials) were read as abstracts. Neither says whe",
+   "verdict": "accept",
+   "note": "The row is a Caution based on case reports, not on these trials."
+  },
+  {
+   "line": "Chan 2022 and Williams 2026 have published corrections we haven't read.",
+   "verdict": "accept",
+   "note": "Chan 2022's correction is doi 10.1111/pcn.13462; its text could not be opened. Williams 2026's was not found. No letter rests on either paper."
+  },
+  {
+   "line": "Weight hand count: Qiu 2022 and Li 2022 look like two papers from the same schiz",
+   "verdict": "accept",
+   "note": "Counted once per row, so no trial is counted twice in one count."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.medrxiv.org/content/10.1101/2022.06.20.22276676v1.full",
+   "would_settle": "Which trials Blais 2023 pooled for LDL, and its bias analysis. LDL is also supported by Lei 2026.",
+   "matters": false
+  },
+  {
+   "url": "https://doi.org/10.1016/j.tjnut.2023.08.016",
+   "would_settle": "Which trials Zhao 2023 pooled for insulin resistance. That row is already a C for mixed results.",
+   "matters": false
+  }
+ ],
+ "grades": "all hold"
+}

@@ -1,0 +1,449 @@
+{
+ "slug": "vitamin-k2",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "39466236",
+   "who": "Tan 2024 (retracted and replaced 2025)",
+   "in": "Muscle Cramps, one of our two counted trials",
+   "effect_on_us": "Muscle Cramps moved from C to D (n1). The page no longer shows its numbers."
+  },
+  {
+   "pmid": "15465502",
+   "who": "Ishida 2004 (Yamaguchi)",
+   "in": "May sit inside Mott 2019 (31076817), Su 2019 (30734066) and Cockayne 2006 (16801507). We couldn't see their trial lists. Not in Ma 2022.",
+   "effect_on_us": "None. We don't count it, and no grade leans on those pooled fracture results."
+  },
+  {
+   "pmid": "15664003",
+   "who": "Sato group K2 trials (also 9737352, 12110423, 21778673)",
+   "in": "Possibly the older fracture reviews. None is in Ma 2022.",
+   "effect_on_us": "None. Not counted."
+  },
+  {
+   "pmid": "16801507",
+   "who": "Cockayne 2006 review: expression of concern and correction, 2018",
+   "in": "Myths section only",
+   "effect_on_us": "None. The page already warns about it."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "36033779",
+   "doi": "10.3389/fpubh.2022.979649",
+   "how": "full_text",
+   "for": "Bone Density, Fractures",
+   "confirms": true,
+   "note": "Spine +1.02% (0.30 to 1.75, 10 trials). Fracture RR is 0.96 in the abstract and 0.56 in the text. None of its 16 trials is on the retraction list, though 3 are by Iwamoto, who has many retracted papers."
+  },
+  {
+   "pmid": "37252246",
+   "doi": "10.3389/fnut.2023.1115069",
+   "how": "full_text",
+   "for": "Artery Stiffness",
+   "confirms": false,
+   "note": "The 17-point result is from 4 trials, not 14."
+  },
+  {
+   "pmid": "39466236",
+   "doi": "10.1001/jamainternmed.2024.5726",
+   "how": "full_text",
+   "for": "Muscle Cramps",
+   "confirms": false,
+   "note": "Numbers match the page, but nothing in the copy says it is the corrected version."
+  },
+  {
+   "pmid": "38938724",
+   "doi": "10.1016/j.jacadv.2023.100643",
+   "how": "full_text",
+   "for": "Heart Disease",
+   "confirms": true,
+   "note": "3 against 10 events, P=0.048. The authors call it hypothesis-generating. The D holds."
+  },
+  {
+   "pmid": "42851346",
+   "doi": "10.1093/ckj/sfag249",
+   "how": "full_text",
+   "for": "Artery Stiffness",
+   "confirms": true,
+   "note": "7 of 8 kidney trials found no difference, as the page says."
+  },
+  {
+   "pmid": "42268593",
+   "doi": "10.1001/jamacardio.2026.1279",
+   "how": "abstract",
+   "for": "Artery Stiffness",
+   "confirms": true,
+   "note": "135 to 184 against 145 to 214, P=.02."
+  },
+  {
+   "pmid": "42661461",
+   "doi": "10.1161/CIRCULATIONAHA.126.082363",
+   "how": "abstract",
+   "for": "Artery Stiffness",
+   "confirms": true,
+   "note": "Difference -52 (-79 to -24). OpenAlex lists Balchem, a K2 maker, as funder."
+  },
+  {
+   "pmid": "35465686",
+   "doi": "10.1161/CIRCULATIONAHA.121.057008",
+   "how": "abstract",
+   "for": "Heart Disease",
+   "confirms": true,
+   "note": "10 against 10 events in 365 men."
+  },
+  {
+   "pmid": "23530987",
+   "doi": "10.1111/jth.12203",
+   "how": "abstract",
+   "for": "Blood Clots",
+   "confirms": true,
+   "note": "10, 20 and 45 mcg results match. The warning is right."
+  },
+  {
+   "pmid": "19082528",
+   "doi": null,
+   "how": "abstract",
+   "for": "Fractures",
+   "confirms": true,
+   "note": "Open label, 4,378 women."
+  },
+  {
+   "pmid": "10750566",
+   "doi": "10.1359/jbmr.2000.15.3.515",
+   "how": "abstract",
+   "for": "Fractures",
+   "confirms": true,
+   "note": "Open label, 241 people."
+  },
+  {
+   "pmid": "35203045",
+   "doi": "10.1016/j.nut.2022.111608",
+   "how": "abstract",
+   "for": "Muscle Cramps",
+   "confirms": true,
+   "note": "Matches the page."
+  },
+  {
+   "pmid": "28646812",
+   "doi": null,
+   "how": "abstract",
+   "for": "Endurance",
+   "confirms": true,
+   "note": "Matches the page."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/muscle-cramps/plain_english",
+   "now": "Be careful with this one. The main study was retracted in 2025 and replaced with a corrected version, and we couldn't read the notice that explains why. The corrected version says K2 cut leg cramps at night in older adults by a lot. Its capsules were custom made by a company called Sungen, and nobody outside that research group has repeated it. For cramps in the gym or on a run, we found nothing.",
+   "should_be": "Be careful with this one. The main study was retracted in 2025 over problems with its data and replaced with a corrected version. The copy we could read says K2 cut leg cramps at night in older adults by a lot, but we couldn't confirm those are the corrected numbers. Its capsules were custom made by a company called Sungen, and nobody outside that research group has repeated it. For cramps in the gym or on a run, we found nothing.",
+   "why": "The numbers come from the PubMed Central copy (PMC11581596) and the PubMed abstract. Neither says it is the replacement version, and web search summaries point to a separate replacement PDF on the journal site. So we can't say our numbers are the corrected ones. The reason is now partly known: Retraction Watch database, row for PMID 39466236: nature 'Reinstatement', 5/2/2025, reasons include 'Concerns/Issues about Data' and 'Retract and Replace'.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "40314950",
+     "doi": "10.1001/jamainternmed.2025.2160",
+     "quote": "Notice of Retraction and Replacement. (title only, notice not opened)"
+    },
+    {
+     "pmid": "39466236",
+     "doi": "10.1001/jamainternmed.2024.5726",
+     "quote": "The between-group difference was statistically significant (difference, -2.67; 95% CI, -2.86 to -2.49; P < .001)."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/muscle-cramps/real_life",
+   "now": "In the corrected version of the main study, night cramps in adults 65 and over dropped from about 2.6 a week to 1 with K2. On placebo they went from 2.7 to 3.6.",
+   "should_be": "In the copy of the main study we could read, night cramps in adults 65 and over dropped from about 2.6 a week to 1 with K2. On placebo they went from 2.7 to 3.6. That may be the version from before the correction.",
+   "why": "The numbers come from the PubMed Central copy (PMC11581596) and the PubMed abstract. Neither says it is the replacement version, and web search summaries point to a separate replacement PDF on the journal site. So we can't say our numbers are the corrected ones.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "39466236",
+     "doi": "10.1001/jamainternmed.2024.5726",
+     "quote": "The between-group difference was statistically significant (difference, -2.67; 95% CI, -2.86 to -2.49; P < .001)."
+    },
+    {
+     "pmid": "40314950",
+     "doi": "10.1001/jamainternmed.2025.2160",
+     "quote": "Notice of Retraction and Replacement. (title only, notice not opened)"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/muscle-cramps/grade_reason",
+   "now": "The main paper was retracted and replaced with a corrected version, and we couldn't read the notice that says why. In that corrected version its results still look more exact than its own numbers allow. Both trials found fewer cramps, but there are only two, from one research group. It needs repeating by someone else.",
+   "should_be": "The main paper was retracted over problems with its data and replaced with a corrected version we couldn't open. In the copy we read, its results look more exact than its own numbers allow. Both trials found fewer cramps, but there are only two, from one research group. It needs repeating by someone else.",
+   "why": "The numbers come from the PubMed Central copy (PMC11581596) and the PubMed abstract. Neither says it is the replacement version, and web search summaries point to a separate replacement PDF on the journal site. So we can't say our numbers are the corrected ones. The page currently criticises the corrected paper for a tight interval we only saw in a copy that may be the old one. The criticism itself holds for that copy: 0.96 (SD 1.41, n=103) against 3.63 (SD 2.20, n=96). Grade stays C.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "39466236",
+     "doi": "10.1001/jamainternmed.2024.5726",
+     "quote": "The between-group difference was statistically significant (difference, -2.67; 95% CI, -2.86 to -2.49; P < .001)."
+    },
+    {
+     "pmid": "40314950",
+     "doi": "10.1001/jamainternmed.2025.2160",
+     "quote": "Notice of Retraction and Replacement. (title only, notice not opened)"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/artery-stiffness/effect_number",
+   "now": "Coronary calcium score, pooled K1 and K2: 17 points less increase (95% CI 0.6 to 34, Li 2023, 14 trials in the review). K2 alone, 360 mcg for 2 years: median 135 to 184, against 145 to 214 on placebo (P = 0.02). K2 plus D3: 52 points less increase (95% CI 24 to 79).",
+   "should_be": "Coronary calcium score, pooled K1 and K2: 17 points less increase (95% CI 0.6 to 34, Li 2023, 4 trials, 424 people). K2 alone, 360 mcg for 2 years: median 135 to 184, against 145 to 214 on placebo (P = 0.02). K2 plus D3: 52 points less increase (95% CI 24 to 79).",
+   "why": "The calcium score result came from 4 of the review's 14 trials. Putting 14 beside it makes it look much better supported than it is. Grade stays C.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "37252246",
+     "doi": "10.3389/fnut.2023.1115069",
+     "quote": "In the end, four studies (424 participants) were included in the analysis."
+    }
+   ]
+  },
+  {
+   "id": "n1",
+   "where": "rows/muscle-cramps/grade (with effect, direction)",
+   "now": "C, moderate, improves",
+   "should_be": "D, too_little_research, neutral",
+   "why": "The C rested on the retracted version of a paper, which our rules say never to use.",
+   "kind": "grade",
+   "evidence": [
+    {
+     "pmid": "40314950",
+     "doi": "10.1001/jamainternmed.2025.2160",
+     "quote": "Notice of Retraction and Replacement. Tan and Zhu. Vitamin K2 in Managing Nocturnal Leg Cramps: A Randomized Clinical Trial."
+    },
+    {
+     "pmid": "35203045",
+     "doi": "10.1016/j.nut.2022.111608",
+     "quote": "Nineteen patients in the vitamin K2-initial group and 20 in the placebo-initial group completed the protocol"
+    }
+   ]
+  },
+  {
+   "id": "n2",
+   "where": "rows/muscle-cramps/effect_number and real_life",
+   "now": "Night leg cramps, 199 adults: 0.96 a week on K2 against 3.63 on placebo after 8 weeks, difference 2.67 fewer (published 95% CI 2.49 to 2.86). From the published spread of the data we work out a range nearer 2.1 to 3.2. These numbers are probably from before the 2025 correction. | In the version of the main study we could read, night cramps in adults 65 and over dropped from about 2.6 a week to 1 with K2. On placebo they went from 2.7 to 3.6. The corrected numbers may be different.",
+   "should_be": "No number we can rely on. The main trial's figures (199 adults) were retracted, and we couldn't read the corrected ones. The dialysis trial found fewer cramps, but its summary gives no sizes. | null",
+   "why": "Retracted figures gave visitors a size nobody currently stands behind.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "40314950",
+     "doi": "10.1001/jamainternmed.2025.2160",
+     "quote": "Notice of Retraction and Replacement. Tan and Zhu. Vitamin K2 in Managing Nocturnal Leg Cramps: A Randomized Clinical Trial."
+    }
+   ]
+  },
+  {
+   "id": "n3",
+   "where": "rows/muscle-cramps/plain_english and grade_reason",
+   "now": "Be careful with this one. The main study was retracted in 2025 after questions about its data, then replaced with a corrected version we couldn't open. The version we read, probably the one from before the correction, says K2 cut leg cramps at night in older adults by a lot. Its capsules were custom made by a company called Sungen, and nobody outside that research group has repeated it. For cramps in the gym or on a run, we found nothing. | The main paper was retracted after questions about its data and replaced with a corrected version we couldn't open. In the version we read, its results look more exact than its own numbers allow. Both trials found fewer cramps, but there are only two, from one research group. It needs repeating by someone else.",
+   "should_be": "Headlines about K2 stopping leg cramps at night come from one study of older adults that was retracted in 2025 after questions about its data. A corrected version replaced it, but we couldn't read it, so we don't count on the result. The only other trial was small, in people on dialysis, and from the same research group. For cramps in the gym or on a run, we found nothing. | Only two trials, both from one research group. The main one was retracted after questions about its data, and we couldn't read the corrected version. The other was small and in people on dialysis. It needs repeating by someone else.",
+   "why": "Must agree with the D and not pass on the retracted result.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "40314950",
+     "doi": "10.1001/jamainternmed.2025.2160",
+     "quote": "Notice of Retraction and Replacement. Tan and Zhu. Vitamin K2 in Managing Nocturnal Leg Cramps: A Randomized Clinical Trial."
+    },
+    {
+     "pmid": "35203045",
+     "doi": "10.1016/j.nut.2022.111608",
+     "quote": "Nineteen patients in the vitamin K2-initial group and 20 in the placebo-initial group completed the protocol"
+    }
+   ]
+  },
+  {
+   "id": "n4",
+   "where": "rows/muscle-cramps/groups/0/finding, studies_basis, counter_evidence, sources; unsure",
+   "now": "About 1 cramp a week with 180 mcg a day against 3.6 on placebo, over 8 weeks in 199 people, in the version we read. | Counted by hand: both randomized trials we found. One was in older adults with leg cramps at night, the other in people on dialysis. Both came from the same research group. The night cramps paper was retracted and replaced with a corrected version in 2025. We count that trial once. We couldn't open the corrected version, so its result comes from the copy we could read.",
+   "should_be": "One trial of 199 people reported fewer cramps on 180 mcg a day. That version was retracted, and we couldn't read the corrected one. Its capsules were custom made by a company called Sungen. | Counted by hand: both randomized trials we found. One was in older adults with leg cramps at night, the other in people on dialysis. Both came from the same research group. The night cramps paper was retracted and replaced with a corrected version in 2025. We count that trial once, but we couldn't read the corrected version, so its result doesn't count toward the grade.",
+   "why": "Keeps the row consistent once the retracted figures are gone.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "40314950",
+     "doi": "10.1001/jamainternmed.2025.2160",
+     "quote": "Notice of Retraction and Replacement. Tan and Zhu. Vitamin K2 in Managing Nocturnal Leg Cramps: A Randomized Clinical Trial."
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Scite check pending: the daily limit was used up. All 80 cited DOIs matched in O",
+   "verdict": "settled",
+   "note": "Every source was compared with the whole Retraction Watch database on 2026-12-29."
+  },
+  {
+   "line": "Tan 2024 (night leg cramps) was retracted and replaced in JAMA Internal Medicine",
+   "verdict": "accept",
+   "note": "The corrected numbers still can't be seen. The row no longer leans on them and is a D, see n1. It can go back to a C if the corrected version is read and holds up."
+  },
+  {
+   "line": "Ma 2022 gives two different pooled fracture results: RR 0.96 in the abstract and",
+   "verdict": "accept",
+   "note": "Ma's text read in full: both results are unclear, and the page already says the two disagree. The D holds either way."
+  },
+  {
+   "line": "Mott 2019 pools K1 with K2 and was published before the Yamaguchi study (Ishida ",
+   "verdict": "accept",
+   "note": "Used only as evidence against us, with a caveat. Mott also had a 2020 correction (PMID 32965511) our file doesn't note. Neither moves the D."
+  },
+  {
+   "line": "Su 2019 (PMID 30734066) also reports a pooled spine fracture figure. We couldn't",
+   "verdict": "accept",
+   "note": "The fracture figure is no longer quoted."
+  },
+  {
+   "line": "Zhang 2023 (60 people finished) and Zhang 2025 (102 people entered) share regist",
+   "verdict": "accept",
+   "note": "Blood Glucose is a C whether they are one trial or two."
+  },
+  {
+   "line": "Olivares-Ochoa 2026 gives only the 46 people who finished, so the Blood Glucose ",
+   "verdict": "accept",
+   "note": "The head count is already shown as approximate."
+  },
+  {
+   "line": "Fracture results for Emaus 2010 and Knapen 2013 couldn't be found separately.",
+   "verdict": "accept",
+   "note": "Two small extra results couldn't lift Fractures off a D."
+  },
+  {
+   "line": "Funding statements weren't seen for AVADEC, VitaK-CAC (the 2026 JAMA Cardiology ",
+   "verdict": "accept",
+   "note": "AVADEC now seen in Hasific 2023: Danish Heart Foundation, Region of Southern Denmark and Novo Nordisk Foundation, with free tablets from Kappa Bioscience and Orkla. The rest wouldn't change a grade."
+  },
+  {
+   "line": "Company-run and ConsumerLab label tests found K2 products below label, per a web",
+   "verdict": "accept",
+   "note": "The page makes no claim from these tests."
+  },
+  {
+   "line": "The US adequate intake for vitamin K (120 mcg for men, 90 mcg for women, all for",
+   "verdict": "accept",
+   "note": "The page simply leaves the figure out. Nothing on it is wrong without it."
+  },
+  {
+   "line": "InterVitaminK, a 3-year Danish trial of 333 mcg MK-7 in the general population, ",
+   "verdict": "accept",
+   "note": "PubMed searched again on 2026-12-29: still no results published."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/2825457",
+   "would_settle": "Whether the Tan 2024 cramp numbers on our page are the corrected ones, and whether the tight interval is still there. The journal site refused another address, so this page itself was not tried",
+   "matters": true,
+   "settled": "2026-12-29: not needed for the D. Still the way to move it back up."
+  },
+  {
+   "url": "https://doi.org/10.1001/jamainternmed.2025.2160",
+   "would_settle": "Exactly why Tan 2024 was retracted and what changed. The journal site is blocked in this session, so this link itself wasn't tried",
+   "matters": true,
+   "settled": "2026-12-29: PubMed has the notice without any text."
+  },
+  {
+   "url": "https://doi.org/10.1111/jth.12203",
+   "would_settle": "Full text of the K2 and blood thinner dose test. The abstract already backs the warning",
+   "matters": false
+  }
+ ],
+ "grades": "Muscle Cramps C to D (2026-12-29, second round); all others hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "partly",
+   "why": "Right that we can't call our numbers the corrected ones, and the evidence goes further: search summaries say a critique from before the notice attacked the same interval, so they are probably pre-correction. Worded that way. 'Problems with its data' softened to 'questions about its data', since Retraction Watch says 'Concerns/Issues about Data' and nobody here has read the notice.",
+   "evidence_pmids": [
+    "39466236",
+    "40314950"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "partly",
+   "why": "Numbers confirmed in the full text (2.60 to 0.96; 2.71 to 3.63). Caveat kept, in plainer words. The same caveat added to effect_number, studies_basis, the group line and the counted trial's label, which the proposal left calling it corrected or unmarked.",
+   "evidence_pmids": [
+    "39466236",
+    "40314950"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "partly",
+   "why": "Checked the sum: SDs of 1.41 (103 people) and 2.20 (96) give about 2.15 to 3.19, not 2.49 to 2.86, so the criticism holds for the copy we read. Same softer wording as c1. C stays: 2 trials, both positive, serious concerns, and the redone range is still clear of zero.",
+   "evidence_pmids": [
+    "39466236",
+    "35203045"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "Full text: five trials compared calcium scores, one was dropped, 'four studies (424 participants) were included in the analysis'. 14 is the whole review. Grade stays C.",
+   "evidence_pmids": [
+    "37252246"
+   ]
+  },
+  {
+   "id": "x1",
+   "verdict": "confirmed",
+   "why": "Added by the second reader from the checker's note. Fractures quoted Mott 2019's 28% as merely older than the retraction. PubMed shows the authors corrected the review in 2020 to take the Yamaguchi study out. The page now says so. D stays.",
+   "evidence_pmids": [
+    "31076817",
+    "32965511"
+   ]
+  },
+  {
+   "id": "n1",
+   "verdict": "confirmed",
+   "why": "PubMed lists the notice with no abstract and no separate replacement paper. The free copy has no mention of a retraction or replacement, so it can't be taken as the corrected one. RUBRIC.md, evidence rule 4: never use retracted papers. That leaves one trial that 39 dialysis patients finished, from the same group: 0 to 3 trials with no clear answer, so too little research and a D, as on Electrolytes with two small trials.",
+   "evidence_pmids": [
+    "40314950",
+    "39466236",
+    "35203045"
+   ]
+  },
+  {
+   "id": "n2",
+   "verdict": "confirmed",
+   "why": "The dialysis trial's summary gives no sizes, so there is no number left to show.",
+   "evidence_pmids": [
+    "39466236",
+    "35203045"
+   ]
+  },
+  {
+   "id": "n3",
+   "verdict": "confirmed",
+   "why": "The trial protocol calls the dialysis trial 'our previous study', so one research group is right.",
+   "evidence_pmids": [
+    "40314950",
+    "35203045",
+    "36908924"
+   ]
+  },
+  {
+   "id": "n4",
+   "verdict": "confirmed",
+   "why": "Applied. The line on who made the capsules moved here, because two other rows refer to it. The retracted paper moved from the main sources to the other side, and the text now says fairly that a corrected version exists.",
+   "evidence_pmids": [
+    "39466236",
+    "40314950"
+   ]
+  }
+ ]
+}

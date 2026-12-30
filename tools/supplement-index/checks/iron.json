@@ -1,0 +1,515 @@
+{
+ "slug": "iron",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "29843553",
+   "who": "Abbas 2018 (bisglycinate vs ferrous glycine sulfate, pregnancy)",
+   "in": "cited by Fischer 2023 (36728680), behind the bisglycinate form note",
+   "effect_on_us": "Retracted 2026-03-26. The 64% figure can't be trusted or redone. See c1."
+  },
+  {
+   "pmid": "28073037",
+   "who": "Abdel Moety 2017 (chelate vs fumarate, pregnancy)",
+   "in": "cited by Fischer 2023 (36728680), behind the bisglycinate form note",
+   "effect_on_us": "Retracted 2026-06-30. See c1."
+  },
+  {
+   "pmid": "27894198",
+   "who": "Ali 2016 (27 vs 54 mg, twin pregnancy)",
+   "in": "in the reference list of Finkelstein 2024 (Cochrane, pregnancy)",
+   "effect_on_us": "None. It compares two iron doses, so it can't sit in the iron vs placebo or no iron pool of 12 trials we use for Birth Weight."
+  },
+  {
+   "pmid": "26715522",
+   "who": "Sheikh 2015/2017 (depression after childbirth)",
+   "in": "none of ours",
+   "effect_on_us": "None. The page already says it was left out."
+  },
+  {
+   "pmid": "26037728",
+   "who": "Rezk 2015 (lactoferrin vs sulfate)",
+   "in": "none of ours",
+   "effect_on_us": "None."
+  },
+  {
+   "pmid": "27269410",
+   "who": "El Khouly 2016 and Darwish 2017/2018 (28901214, 29338568): iron by vein vs pills",
+   "in": "none of ours",
+   "effect_on_us": "None."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "25700159",
+   "doi": "10.1371/journal.pone.0117383",
+   "how": "full_text",
+   "for": "side effects, constipation",
+   "confirms": true,
+   "note": "OR 2.32, 20 placebo trials, constipation 12%, nausea 11%, no dose relation."
+  },
+  {
+   "pmid": "37403900",
+   "doi": "10.1111/aogs.14607",
+   "how": "full_text",
+   "for": "birth weight counter-check",
+   "confirms": true,
+   "note": "Only 2 trials for low birth weight, as the page says."
+  },
+  {
+   "pmid": "35276810",
+   "doi": "10.3390/nu14030452",
+   "how": "full_text",
+   "for": "bisglycinate, newer trial",
+   "confirms": true,
+   "note": "120 pregnant women, 24 mg vs 66 mg fumarate: fewer complaints. Not blinded, and the test pill also had folinic acid. Not strong enough to restore a number."
+  },
+  {
+   "pmid": "27087396",
+   "doi": "10.1002/14651858.CD009747.pub2",
+   "how": "abstract",
+   "for": "Iron Levels A, Constipation F, Fatigue",
+   "confirms": true,
+   "note": "Abstract plus full-text excerpts through Scite. Hb +5.30 g/L in 51 trials; hard stools RR 2.07, 8 trials, 1,036 women, I2 0%. Names Elwood 1970, which our fatigue count misses."
+  },
+  {
+   "pmid": "39145520",
+   "doi": "10.1002/14651858.CD004736.pub6",
+   "how": "abstract",
+   "for": "Birth Weight B",
+   "confirms": true,
+   "note": "RR 0.84 (0.72 to 0.99), 12 trials, 18,290, moderate certainty."
+  },
+  {
+   "pmid": "12763985",
+   "doi": "10.1136/bmj.326.7399.1124",
+   "how": "abstract",
+   "for": "Fatigue",
+   "confirms": true,
+   "note": "Numbers match."
+  },
+  {
+   "pmid": "22777991",
+   "doi": "10.1503/cmaj.110950",
+   "how": "abstract",
+   "for": "Fatigue",
+   "confirms": true,
+   "note": "Numbers match."
+  },
+  {
+   "pmid": "5448798",
+   "doi": "10.1136/bmj.3.5717.254",
+   "how": "abstract",
+   "for": "Fatigue count",
+   "confirms": false,
+   "note": "Placebo trial that found nothing, missing from our count."
+  },
+  {
+   "pmid": "36728680",
+   "doi": "10.1093/nutrit/nuac106",
+   "how": "abstract",
+   "for": "bisglycinate 64%",
+   "confirms": false,
+   "note": "Cites two retracted trials."
+  },
+  {
+   "pmid": "24152889",
+   "doi": "10.1515/jpm-2013-0153",
+   "how": "abstract",
+   "for": "bisglycinate",
+   "confirms": true,
+   "note": "80 women, gentler, half the dose."
+  },
+  {
+   "pmid": "42240175",
+   "doi": "10.1002/14651858.CD009532.pub3",
+   "how": "abstract",
+   "for": "newer evidence, Iron Levels",
+   "confirms": true,
+   "note": "Cochrane 2026, blood donors: Hb and ferritin up, more side effects. Agrees with us."
+  },
+  {
+   "pmid": "41736325",
+   "doi": "10.47391/JPMA.22068",
+   "how": "abstract",
+   "for": "newer evidence, Fatigue",
+   "confirms": true,
+   "note": "No between-group result, rightly left out."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "forms/1/what_we_know",
+   "now": "Worth trying if sulfate upsets your stomach. In pregnancy trials, it raised hemoglobin at least as well as other iron pills with about 64% fewer stomach complaints. It's often taken at a smaller dose, which may be part of why: one trial used 25 mg against 50 mg of sulfate. Outside pregnancy there's less proof, and a small dose has limits: 18 mg raised stores much less than 60 mg of sulfate.",
+   "should_be": "Worth trying if sulfate upsets your stomach. In a trial of 80 pregnant women, 25 mg a day prevented low iron about as well as 50 mg of sulfate, with fewer stomach complaints. The smaller dose may be part of why. A bigger review also found it gentler, but two of the trials it cites have since been retracted, so we don't use its number. Outside pregnancy there's less proof, and a small dose has limits: 18 mg raised stores much less than 60 mg of sulfate.",
+   "why": "The 64% figure and the hemoglobin claim come from Fischer 2023, a pool of only 9 pregnancy trials. OpenAlex and Scite both show it cites Abbas 2018 and Abdel Moety 2017, both retracted in 2026 and both favoring bisglycinate or chelate on side effects. We couldn't open the full paper, so that both were pooled is inferred from the reference list, and the number can't be redone without them. Milman 2014 still supports 'gentler'. No letter grade depends on this.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "36728680",
+     "doi": "10.1093/nutrit/nuac106",
+     "quote": "fewer reported GI adverse events (IRR, 0.36; 95%CI, 0.17-0.76; P < 0.01)"
+    },
+    {
+     "pmid": "29843553",
+     "doi": "10.1080/14767058.2018.1482871",
+     "quote": "The rate of adverse effects was significantly higher in ferrous glycine sulfate group (p = .001)"
+    },
+    {
+     "pmid": "41883305",
+     "doi": "10.1080/14767058.2026.2649296",
+     "quote": "Retraction Statement: 'Efficacy of ferrous bis-glycinate versus ferrous glycine sulfate in the treatment of iron deficiency anemia with pregnancy: a randomized double-blind clinical trial'."
+    },
+    {
+     "pmid": "42378791",
+     "doi": "10.1016/j.ejogrb.2026.115214",
+     "quote": "Retraction notice to \"Amino acid chelated iron versus an iron salt in the treatment of iron deficiency anemia with pregnancy: A randomized controlled study\""
+    },
+    {
+     "pmid": "24152889",
+     "doi": "10.1515/jpm-2013-0153",
+     "quote": "The frequency of gastrointestinal complaints was lower in the bisglycinate than in the sulfate group (P=0.001)."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/fatigue/studies",
+   "now": 5,
+   "should_be": 6,
+   "why": "Our hand count misses a placebo trial that found nothing: Elwood 1970, 47 women with anemia. The Cochrane review we already cite gives its fatigue scores against placebo, so the rubric says to count it. From those scores the gap is not significant (our sum: t about 1.2), and the paper's own summary says no benefit on symptoms. The grade stays B: small effect, pooled range clear of zero, moderate consistency, 6 trials.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "5448798",
+     "doi": "10.1136/bmj.3.5717.254",
+     "quote": "There was no evidence of any beneficial effect of a rise in haemoglobin level on psychomotor function or on symptoms."
+    },
+    {
+     "pmid": "27087396",
+     "doi": "10.1002/14651858.CD009747.pub2",
+     "quote": "women receiving iron experienced a mean -1.32 point (standard deviation (SD) 1.78) change in fatigue scores, compared with a -0.7 point (SD 1.83) change in women receiving placebo"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/fatigue/participants",
+   "now": 774,
+   "should_be": 821,
+   "why": "774 plus the 47 women in Elwood 1970.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "5448798",
+     "doi": "10.1136/bmj.3.5717.254",
+     "quote": "There was no evidence of any beneficial effect of a rise in haemoglobin level on psychomotor function or on symptoms."
+    },
+    {
+     "pmid": "27087396",
+     "doi": "10.1002/14651858.CD009747.pub2",
+     "quote": "women receiving iron experienced a mean -1.32 point (standard deviation (SD) 1.78) change in fatigue scores, compared with a -0.7 point (SD 1.83) change in women receiving placebo"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/fatigue/studies_basis",
+   "now": "Counted by hand: 5 placebo-controlled trials of iron pills that measured tiredness or energy. The main pooled result (Houston 2018) has only two of them, Verdon 2003 and Vaucher 2012. Its other two trials gave iron by vein, and it doesn't include Waldvogel 2012, the pill trial that found nothing. Left out of our count: a 2026 trial whose summary compares women only with their own starting point, and a trial that compared pills with an iron-rich diet and had no placebo.",
+   "should_be": "Counted by hand: 6 placebo-controlled trials of iron pills that measured tiredness or energy. The main pooled result (Houston 2018) has only two of them, Verdon 2003 and Vaucher 2012. Its other two trials gave iron by vein, and it doesn't include Elwood 1970 or Waldvogel 2012, the two pill trials that found nothing. Left out of our count: a 2026 trial whose summary compares women only with their own starting point, and a trial that compared pills with an iron-rich diet and had no placebo.",
+   "why": "Matches c2. Houston 2018 pools 2 pill and 2 vein trials in people without anemia, so Elwood isn't in it.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "5448798",
+     "doi": "10.1136/bmj.3.5717.254",
+     "quote": "There was no evidence of any beneficial effect of a rise in haemoglobin level on psychomotor function or on symptoms."
+    },
+    {
+     "pmid": "27087396",
+     "doi": "10.1002/14651858.CD009747.pub2",
+     "quote": "women receiving iron experienced a mean -1.32 point (standard deviation (SD) 1.78) change in fatigue scores, compared with a -0.7 point (SD 1.83) change in women receiving placebo"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows/fatigue/grade_reason",
+   "now": "Three of 5 placebo trials found less tiredness, one was split and one found nothing. The pooled gain is clear but small, and it mixes pills with iron by vein. All 5 pill trials were in women and teen girls.",
+   "should_be": "Three of 6 placebo trials found less tiredness, one was split and two found nothing. The pooled gain is clear but small, and it mixes pills with iron by vein. All 6 pill trials were in women and teen girls.",
+   "why": "Matches c2.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "5448798",
+     "doi": "10.1136/bmj.3.5717.254",
+     "quote": "There was no evidence of any beneficial effect of a rise in haemoglobin level on psychomotor function or on symptoms."
+    },
+    {
+     "pmid": "27087396",
+     "doi": "10.1002/14651858.CD009747.pub2",
+     "quote": "women receiving iron experienced a mean -1.32 point (standard deviation (SD) 1.78) change in fatigue scores, compared with a -0.7 point (SD 1.83) change in women receiving placebo"
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "where": "rows/fatigue/counted_trials",
+   "now": "5 trials, no Elwood 1970",
+   "should_be": [
+    {
+     "pmid": "12763985",
+     "who": "Verdon 2003",
+     "result": "benefit"
+    },
+    {
+     "pmid": "22777991",
+     "who": "Vaucher 2012",
+     "result": "benefit"
+    },
+    {
+     "pmid": "1496946",
+     "who": "Ballin 1992",
+     "result": "benefit"
+    },
+    {
+     "pmid": "22272750",
+     "who": "Waldvogel 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "19474138",
+     "who": "McClung 2009",
+     "result": "split"
+    },
+    {
+     "pmid": "5448798",
+     "who": "Elwood 1970 (from a review)",
+     "result": "none"
+    }
+   ],
+   "why": "Matches c2.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "5448798",
+     "doi": "10.1136/bmj.3.5717.254",
+     "quote": "There was no evidence of any beneficial effect of a rise in haemoglobin level on psychomotor function or on symptoms."
+    },
+    {
+     "pmid": "27087396",
+     "doi": "10.1002/14651858.CD009747.pub2",
+     "quote": "women receiving iron experienced a mean -1.32 point (standard deviation (SD) 1.78) change in fatigue scores, compared with a -0.7 point (SD 1.83) change in women receiving placebo"
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "where": "rows/fatigue/counter_evidence",
+   "now": "Waldvogel 2012: 4 weeks of iron didn't beat placebo in female blood donors with low iron who mostly weren't tired to begin with. Fiani 2025: the effect vanished once people with low iron were left out.",
+   "should_be": "Elwood 1970: in 47 women with anemia, iron didn't clearly beat placebo for tiredness. Waldvogel 2012: 4 weeks of iron didn't beat placebo in female blood donors with low iron who mostly weren't tired to begin with. Fiani 2025: the effect vanished once people with low iron were left out.",
+   "why": "It's the only one of the six in women picked for anemia, the group the page says iron pills are the usual treatment for. Add the paper to counter_sources (PMID 5448798, Elwood and Hughes, BMJ 1970, RCT, read as abstract).",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "5448798",
+     "doi": "10.1136/bmj.3.5717.254",
+     "quote": "There was no evidence of any beneficial effect of a rise in haemoglobin level on psychomotor function or on symptoms."
+    },
+    {
+     "pmid": "27087396",
+     "doi": "10.1002/14651858.CD009747.pub2",
+     "quote": "women receiving iron experienced a mean -1.32 point (standard deviation (SD) 1.78) change in fatigue scores, compared with a -0.7 point (SD 1.83) change in women receiving placebo"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Scite check pending: the daily limit was used up. All cited DOIs were checked in",
+   "verdict": "settled",
+   "note": "The full Retraction Watch comparison is done. None of our cited papers is retracted."
+  },
+  {
+   "line": "Fatigue is a hand count of 5 pill trials. The newest review (Fiani 2025) has 12 ",
+   "verdict": "accept",
+   "note": "The one new placebo pill trial (Sultana 2026) only gives before-and-after change in its summary, and the page says it's left out. Checking the Cochrane review turned up one missed older trial, Elwood 1970 (c2). Grade stays B."
+  },
+  {
+   "line": "Fatigue: McClung 2009 is marked split because the summary doesn't make clear whe",
+   "verdict": "settled",
+   "note": "Split is right. Cochrane gives fatigue 9.8 on iron and 9.3 on placebo (no benefit) and vigor 13.1 against 11.6 (better, P < 0.05 for the group interaction)."
+  },
+  {
+   "line": "Endurance uses the 2014 count of 20 trials. Newer reviews are smaller or don't g",
+   "verdict": "accept",
+   "note": "No newer pool found that changes it. C holds."
+  },
+  {
+   "line": "Birth Weight: the range only just clears no effect (0.99 at the edge), so one mo",
+   "verdict": "accept",
+   "note": "Cochrane rates it moderate certainty and the page says it only just clears. The retracted pregnancy trials compare one iron with another, so they can't be in this placebo pool."
+  },
+  {
+   "line": "Muscle Strength: a 2026 review lists the volleyball trial (Mielgo-Ayuso 2015) as",
+   "verdict": "accept",
+   "note": "D either way."
+  },
+  {
+   "line": "Muscle Strength: Brutsaert 2003 was read as a summary only. It doesn't say how r",
+   "verdict": "accept",
+   "note": "One trial. D either way."
+  },
+  {
+   "line": "Restless Legs: Davis 2000 and Wang 2009 were read as abstracts only. The Cochran",
+   "verdict": "accept",
+   "note": "Two small trials. D holds."
+  },
+  {
+   "line": "Depression Symptoms could be called no effect instead of too little research. Bo",
+   "verdict": "accept",
+   "note": "D either way."
+  },
+  {
+   "line": "Doctors disagree on the ferritin cutoff. We used under 30 ng/mL from JAMA 2025. ",
+   "verdict": "accept",
+   "note": "A real disagreement, and the page shows it."
+  },
+  {
+   "line": "Verdon 2003, Vaucher 2012, the Cochrane reviews and most drug-interaction studie",
+   "verdict": "accept",
+   "note": "Tried again: full texts blocked or empty. Every number we quote matches the abstracts, and Cochrane 2016's text gives the same Verdon and Waldvogel results."
+  },
+  {
+   "line": "The 4-hour gap for thyroid medicine rests on a review, a study of 16 pregnant wo",
+   "verdict": "accept",
+   "note": "A cautious gap is the safe direction."
+  },
+  {
+   "line": "The liver disease warning rests on a 2003 expert meeting about alcohol-related l",
+   "verdict": "accept",
+   "note": "A cautious warning is the safe direction."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10331582/",
+   "would_settle": "Fischer 2023: whether both retracted trials are in the pool, and the result without them",
+   "matters": false,
+   "settled": "2026-12-29: both retracted trials are in the results tables. The result without them is still unseen, but the page doesn't use the number."
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3414597/",
+   "would_settle": "Vaucher 2012 full text",
+   "matters": false
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC156009/",
+   "would_settle": "Verdon 2003 full text",
+   "matters": false
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11325660/",
+   "would_settle": "Finkelstein 2024 full text",
+   "matters": false
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10182438/",
+   "would_settle": "Low 2016 full text",
+   "matters": false
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "PubMed marks both trials as retracted publications, with separate 2026 notices. OpenAlex lists both in Fischer 2023's references. Both favored the gentler form, so the 64% can't be trusted. That both were pooled is still an inference: the full paper could not be opened. Milman 2014's summary supports the new sentence.",
+   "evidence_pmids": [
+    "36728680",
+    "29843553",
+    "41883305",
+    "28073037",
+    "42378791",
+    "24152889"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "partly",
+   "why": "Elwood 1970 belongs in the count: Greig 2013 (read in full) lists it as a placebo trial of 47 women with no benefit on fatigue. But 6 isn't the whole count. Four older trials (Beutler 1960, Elwood 1966, Elwood 1969, Morrow 1968) exist and their tiredness results couldn't be read, so it is applied as a floor (6+). The Cochrane scores the checker quoted could not be re-opened: Scite's monthly limit is used up. Grade worked out again: small effect, 6 trials, pooled range clear of zero, moderate consistency, some concerns = B.",
+   "evidence_pmids": [
+    "5448798",
+    "25191562",
+    "5650686",
+    "13800263",
+    "5338945",
+    "5770429",
+    "29626044"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "144 + 198 + 59 + 154 + 219 = 774 from the five summaries, plus 47.",
+   "evidence_pmids": [
+    "5448798",
+    "12763985",
+    "22777991",
+    "1496946",
+    "22272750",
+    "19474138"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "partly",
+   "why": "Houston 2018's trial table has neither Elwood 1970 nor Waldvogel 2012. Reworded: 'at least 6', 'two pill trials that found nothing' instead of 'the two', and the four unread older trials are named as left out.",
+   "evidence_pmids": [
+    "29626044",
+    "5448798",
+    "5650686"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "3 benefit, 1 split, 2 none. All six were in women or teen girls. Reads 'the 6 placebo trials we could read', to match the 6+ on the page.",
+   "evidence_pmids": [
+    "5448798",
+    "25191562",
+    "22272750",
+    "19474138"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "confirmed",
+   "why": "Elwood's result against placebo comes from Greig 2013, so it stays marked as from a review.",
+   "evidence_pmids": [
+    "5448798",
+    "25191562"
+   ]
+  },
+  {
+   "id": "c7",
+   "verdict": "confirmed",
+   "why": "Matches Elwood's own summary and Greig 2013. The two group lines that no longer agreed were fixed too: anemia now mentions this trial, and low stores without anemia now says 'most of the placebo trials'.",
+   "evidence_pmids": [
+    "5448798",
+    "25191562"
+   ]
+  },
+  {
+   "id": "fischer-2023",
+   "verdict": "confirmed",
+   "why": "No change was proposed and none is needed. Both retracted trials (Abdel Moety 2017, Abbas 2018) are in the review's results and tables, and both report fewer stomach complaints. Checked through Europe PMC's full-text phrase search: the exact wording and numbers matched, altered versions did not. The page itself showed a browser check, so the paper was not read end to end. We could not see the forest plot or any result without them. The page already warns about this and gives no number from the review, and no grade rests on it.",
+   "evidence_pmids": [
+    "36728680",
+    "28073037",
+    "29843553"
+   ]
+  }
+ ]
+}

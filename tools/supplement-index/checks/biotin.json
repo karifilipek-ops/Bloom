@@ -1,0 +1,353 @@
+{
+ "slug": "biotin",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": null,
+   "who": "No retracted or questioned human trial of biotin supplements found",
+   "in": "none of ours",
+   "effect_on_us": "None. Retraction Watch gave one lab paper (20933261). PubMed gave 20 hits, all opened as abstracts: every one is lab or animal work that uses biotin as a lab chemical. A narrower search on supplements, hair, trials and blood tests added 2 more of the same kind."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "32118725",
+   "doi": "10.1097/MD.0000000000019232",
+   "how": "full_text",
+   "for": "Blood Test Errors Caution; 3-day advice",
+   "confirms": true,
+   "note": "10 adults. 5 mg clear by 26 hours on Roche; 10 mg clear by 50 hours on Beckman; Abbott not affected. Cites 73 hours as enough after 10 mg or more."
+  },
+  {
+   "pmid": "27589059",
+   "doi": "10.1177/1352458516667568",
+   "how": "full_text",
+   "for": "Blood Test Errors Caution, trial count",
+   "confirms": true,
+   "note": "103 on biotin, 51 on placebo. Six apparent overactive thyroids on biotin, none on placebo; one of the six was real."
+  },
+  {
+   "pmid": "29808469",
+   "doi": "10.1007/s40263-018-0528-2",
+   "how": "full_text",
+   "for": "Blood Test Errors Caution, trial count",
+   "confirms": true,
+   "note": "65 on biotin, 28 on placebo. One false overactive thyroid on biotin."
+  },
+  {
+   "pmid": "34332461",
+   "doi": "10.1016/j.msard.2021.103159",
+   "how": "abstract",
+   "for": "Blood Test Errors number",
+   "confirms": false,
+   "note": "Abstract says 662 people on biotin, but its three trials only had about 500. See c1."
+  },
+  {
+   "pmid": "33222767",
+   "doi": "10.1016/S1474-4422(20)30347-1",
+   "how": "abstract",
+   "for": "Blood Test Errors; side effects",
+   "confirms": true,
+   "note": "331 on biotin and 311 on placebo in the safety count; side effects 84% and 85%; lab errors reported, no count in the abstract."
+  },
+  {
+   "pmid": "28973622",
+   "doi": "10.1001/jama.2017.13705",
+   "how": "abstract",
+   "for": "Blood Test Errors",
+   "confirms": true,
+   "note": "9 of 23 against 0 of 14. PMC holds no text to send. Correction 31381641 is titled Incorrect Unit of Measure; its text could not be read."
+  },
+  {
+   "pmid": "30715102",
+   "doi": "10.1093/ajcp/aqy172",
+   "how": "abstract",
+   "for": "Troponin wording",
+   "confirms": true,
+   "note": "One of three versions affected in blood from volunteers on 10 mg a day."
+  },
+  {
+   "pmid": "33761581",
+   "doi": "10.1515/cclm-2021-0124",
+   "how": "abstract",
+   "for": "Troponin counter evidence",
+   "confirms": true,
+   "note": "Three of nine tests lost signal; newer Roche version about 100 times more tolerant."
+  },
+  {
+   "pmid": "32804676",
+   "doi": "10.1515/cclm-2019-0962",
+   "how": "abstract",
+   "for": "Troponin counter evidence",
+   "confirms": true,
+   "note": "1 of 797 matches."
+  },
+  {
+   "pmid": "30036510",
+   "doi": "10.1016/j.clinbiochem.2018.07.004",
+   "how": "abstract",
+   "for": "Troponin counter evidence",
+   "confirms": true,
+   "note": "7.4% at 10 ng/mL or more matches."
+  },
+  {
+   "pmid": "31978405",
+   "doi": "10.1016/j.cca.2020.01.012",
+   "how": "abstract",
+   "for": "Hepatitis and HIV wording",
+   "confirms": true,
+   "note": "40% false negative after a single 100 mg dose matches."
+  },
+  {
+   "pmid": "29395091",
+   "doi": "10.1016/j.clinbiochem.2018.01.018",
+   "how": "abstract",
+   "for": "Pregnancy test wording",
+   "confirms": true,
+   "note": "Six of seven devices fine."
+  },
+  {
+   "pmid": "31473202",
+   "doi": "10.1016/j.clinbiochem.2019.08.012",
+   "how": "abstract",
+   "for": "92 FDA reports",
+   "confirms": true,
+   "note": "Matches."
+  },
+  {
+   "pmid": "37370185",
+   "doi": "10.1186/s13256-023-04002-z",
+   "how": "full_text",
+   "for": "Real-life example",
+   "confirms": true,
+   "note": "64-year-old man, 10,000 mcg a day, on thyroid medicine for two months; normal five days after stopping."
+  },
+  {
+   "pmid": "29942920",
+   "doi": "10.1210/js.2018-00069",
+   "how": "full_text",
+   "for": "Surgery example; thyroid test off for 2 weeks",
+   "confirms": true,
+   "note": "Supports both sentences. Dose was 5,000 mcg a day. She had also had a gastric bypass."
+  },
+  {
+   "pmid": "31641565",
+   "doi": "10.7759/cureus.5470",
+   "how": "full_text",
+   "for": "Case at 5,000 mcg a day",
+   "confirms": true,
+   "note": "False low TSH and parathyroid hormone; normal a month after stopping."
+  },
+  {
+   "pmid": "34977958",
+   "doi": "10.1007/s00394-021-02756-0",
+   "how": "full_text",
+   "for": "Dose, eggs, upper limit, pregnancy",
+   "confirms": true,
+   "note": "40 mcg; eggs 25 mcg per 100 g; no harm seen up to 20 mg a day; no upper limit set."
+  },
+  {
+   "pmid": "39148962",
+   "doi": null,
+   "how": "abstract",
+   "for": "Hair Growth D",
+   "confirms": true,
+   "note": "Full text not served by PMC tool. 1966 trial: no difference from placebo."
+  },
+  {
+   "pmid": null,
+   "doi": "10.66344/jpad.v35i3.2930",
+   "how": "abstract",
+   "for": "Hair Growth D",
+   "confirms": true,
+   "note": "180 people, no difference between groups. Title says male pattern hair loss."
+  },
+  {
+   "pmid": null,
+   "doi": "10.3390/dermato6020017",
+   "how": "abstract",
+   "for": "Hair Growth D",
+   "confirms": true,
+   "note": "2026 review of 10 studies: no consistent benefit from biotin alone."
+  },
+  {
+   "pmid": "31344296",
+   "doi": "10.1111/dth.13028",
+   "how": "abstract",
+   "for": "Nail Strength D",
+   "confirms": true,
+   "note": "53% against 80%, 57% against 62%, uneven start. One trial cannot move a D under the rubric."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/blood-test-errors/effect_number",
+   "now": "300 mg a day or more: lab errors in 31 of 662 people (4.7%) on biotin and none on placebo. 10 mg a day for 7 days in 6 adults: 9 of 23 tests that use biotin were off, against 0 of 14 that do not.",
+   "should_be": "300 mg a day or more: across three trials, a review counted lab errors in 31 people on biotin and none on placebo. 10 mg a day for 7 days in 6 adults: 9 of 23 tests that use biotin were off, against 0 of 14 that do not.",
+   "why": "The 662 cannot be right. The three trials add up to the review's 889 people (642 + 154 + 93), but only about 500 of them were on biotin during the placebo phase (331 + 103 + 65 = 499). 662 is exactly twice 331, so it looks like a slip, though we can't confirm that. That makes the 4.7% unreliable (31 of 499 would be about 6%). We should not print either until the full review is read. Direction and grade don't change.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "34332461",
+     "doi": "10.1016/j.msard.2021.103159",
+     "quote": "Out of 662 pooled patients in the HDB group, 31 patients (4.7%) were found to have laboratory test interference compared to zero event in the pooled placebo group"
+    },
+    {
+     "pmid": "27589059",
+     "doi": "10.1177/1352458516667568",
+     "quote": "154 were randomised to MD1003 (n = 103) or placebo (n = 51"
+    },
+    {
+     "pmid": "29808469",
+     "doi": "10.1007/s40263-018-0528-2",
+     "quote": "Ninety-three patients received MD1003 (n = 65) or placebo (n = 28)."
+    },
+    {
+     "pmid": "33222767",
+     "doi": "10.1016/S1474-4422(20)30347-1",
+     "quote": "Treatment-emergent adverse events occurred in 277 (84%) of 331 participants in the MD1003 group and in 264 (85%) of 311 in the placebo group."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/blood-test-errors/studies_basis",
+   "now": "Three placebo trials in people with multiple sclerosis, pooled by Espiritu 2021, all at 300 mg (300,000 mcg) a day or more, about 30 times a strong hair pill. The abstract does not say how many of the three reported lab errors. At supplement doses the evidence is two small studies without a placebo group (6 and 10 healthy adults), lab tests, and case reports: we read 4, and the FDA had logged 92 suspected cases by 2019.",
+   "should_be": "Three placebo trials in people with multiple sclerosis, pooled by Espiritu 2021, all at 300 mg (300,000 mcg) a day or more, about 30 times a strong hair pill. All three reported lab errors on biotin. The review's abstract says 662 people took biotin, but its three trials add up to about 500, so we leave out its percentage. At supplement doses the evidence is two small studies without a placebo group (6 and 10 healthy adults), lab tests, and case reports: we read 4, and the FDA had logged 92 suspected cases by 2019.",
+   "why": "The two smaller trials were read in full and the third's abstract says it, so the count of 3 is now confirmed. The old sentence says we don't know.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "27589059",
+     "doi": "10.1177/1352458516667568",
+     "quote": "One important safety observation from this study was that MD1003 interferes with biotin-based laboratory tests."
+    },
+    {
+     "pmid": "29808469",
+     "doi": "10.1007/s40263-018-0528-2",
+     "quote": "single cases of apparent hyperthyroidism due to the known biotin–thyroid assay interaction"
+    },
+    {
+     "pmid": "33222767",
+     "doi": "10.1016/S1474-4422(20)30347-1",
+     "quote": "MD1003 led to inaccurate laboratory results for tests using biotinylated antibodies."
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Scite check pending: its limit was used up. All cited DOIs and PMIDs matched in ",
+   "verdict": "settled",
+   "note": "Compared with the whole Retraction Watch database on 2026-12-29."
+  },
+  {
+   "line": "FDA pages were blocked, so the FDA's words come from papers that describe the 20",
+   "verdict": "accept",
+   "note": "fda.gov still can't be reached. The 2017 warning and the death are described in papers we read in full (32118725, 31641565). The page makes no claim about the 2019 update."
+  },
+  {
+   "line": "The NIH fact sheet was blocked. The 30 mcg US figure is sourced from papers inst",
+   "verdict": "accept",
+   "note": "NIH page refused again. 30 mcg is confirmed in 32118725 and 40 mcg in 34977958, both read in full."
+  },
+  {
+   "line": "We found no paper that lists biotin doses in gummies alone. The 30 to 10,000 mcg",
+   "verdict": "accept",
+   "note": "The page says the range covers all hair, skin and nail supplements, and tells people to check the label."
+  },
+  {
+   "line": "Pawlowski 1966 was not opened. We know its result from the 2024 review; its dose",
+   "verdict": "accept",
+   "note": "PubMed has no abstract and the full text of the 2024 review was not served. The result against placebo is quoted from the review's abstract. Row stays D either way."
+  },
+  {
+   "line": "Khoso 2025: only the abstract was read, because the journal site was blocked.",
+   "verdict": "accept",
+   "note": "Full paper still out of reach. The abstract gives the between-group result, and the row stays D either way."
+  },
+  {
+   "line": "Whether the 2025 plant extract trial (Patel) should count as a biotin trial is a",
+   "verdict": "accept",
+   "note": "Judgement call, explained on the page. D either way."
+  },
+  {
+   "line": "The 1993 Japanese blood sugar trial (Maebashi) was not found in PubMed and its r",
+   "verdict": "accept",
+   "note": "The count already shows 2+, and the page says the older study isn't checked. One small old trial can't move the D."
+  },
+  {
+   "line": "Troponin tests keep changing. We do not know how many hospitals still use a vers",
+   "verdict": "accept",
+   "note": "Can't be known. The page already says newer versions cope better and to always tell staff. A 2025 lab study (40417451) also found Roche's newer tests tolerate far more biotin."
+  },
+  {
+   "line": "Triglycerides is not a row: one small trial found a clear drop at 15 mg a day, a",
+   "verdict": "accept",
+   "note": "Scope choice. Not a claim on the page."
+  },
+  {
+   "line": "We did not find research on whether biotin causes acne, a common worry online. T",
+   "verdict": "accept",
+   "note": "The page says plainly that nobody has tested it."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.fda.gov/medical-devices/in-vitro-diagnostics/biotin-interference-troponin-lab-tests-assays-subject-biotin-interference",
+   "would_settle": "The FDA's own words and which heart tests it still lists as affected",
+   "matters": false
+  },
+  {
+   "url": "https://ods.od.nih.gov/factsheets/Biotin-HealthProfessional/",
+   "would_settle": "The US 30 mcg figure at its source",
+   "matters": false
+  },
+  {
+   "url": "https://www.mdpi.com/2673-6179/6/2/17",
+   "would_settle": "Trial list of the 2026 hair review",
+   "matters": false
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11324195/",
+   "would_settle": "Dose, size and design of the 1966 hair trial",
+   "matters": false
+  },
+  {
+   "url": "https://doi.org/10.66344/jpad.v35i3.2930",
+   "would_settle": "Full results of the 180-person hair trial",
+   "matters": false
+  },
+  {
+   "url": "Scite read_fulltext (monthly limit reached; resets 2027-01-24)",
+   "would_settle": "A fallback for the three hair papers above; Espiritu 2021 was not tried there",
+   "matters": false
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "partly",
+   "why": "The fault is real: 331 + 103 + 65 = 499 people were on biotin (SPI2's 331 also confirmed in its ClinicalTrials.gov results, NCT02936037), and 662 on biotin plus about 390 on placebo is more than the review's own 889. But the 31 comes from the same faulty line and can't be traced to people in the trials, so it goes too. Replaced with the trial read in full, Tourbah 2016: six apparent overactive thyroids on biotin, one of them real, so 5 of 103 false against 0 of 51. The review's source quote was changed to one without the number. Grade stays Caution.",
+   "evidence_pmids": [
+    "34332461",
+    "27589059",
+    "29808469",
+    "33222767"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "All three trials report lab errors on biotin: both Tourbah trials read in full, SPI2 in its abstract. Count stays 3. Wording changed to match c1, and 'or more' dropped because all three trials gave exactly 300 mg a day.",
+   "evidence_pmids": [
+    "34332461",
+    "27589059",
+    "29808469",
+    "33222767"
+   ]
+  }
+ ]
+}

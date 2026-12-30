@@ -1,0 +1,733 @@
+{
+  "slug": "vitamin-d",
+  "checked": "2026-12-29",
+  "retracted": [
+    {
+      "pmid": "26609167",
+      "who": "Sepehrmanesh 2016 (retracted 2021)",
+      "in": "Ghaemi 2024, one of the 15 trials behind our \"People who already have symptoms\" line; also in the reference list of Mikola 2023, our main depression review (41 trials), where we could not confirm it was pooled",
+      "effect_on_us": "Disclose. C holds: already rated very low certainty, and the biggest trial found nothing. c16."
+    },
+    {
+      "pmid": "28679142",
+      "who": "Foroozanfard 2017 and other Kashan trials (concern or retraction)",
+      "in": "could not be told: Tang 2018 lists its trials only in its supplement",
+      "effect_on_us": "None on the letters: Blood Glucose is D for size, Insulin Sensitivity C for disagreement."
+    },
+    {
+      "pmid": "34689128",
+      "who": "Medeiros 2022, twins and strength (retracted)",
+      "in": "none of ours",
+      "effect_on_us": "none"
+    },
+    {
+      "pmid": "16088114",
+      "who": "Sato trials (retracted)",
+      "in": "none of ours, as far as the texts show",
+      "effect_on_us": "none"
+    },
+    {
+      "pmid": "27198036",
+      "who": "Asemi 2016 and about 25 other flagged vitamin D trials",
+      "in": "none of ours, as far as the texts show",
+      "effect_on_us": "none"
+    }
+  ],
+  "opened": [
+    {
+      "pmid": "42355996",
+      "doi": "10.3390/jcm15124828",
+      "how": "full_text",
+      "for": "PMS Symptoms",
+      "confirms": false,
+      "note": "size and certainty right, but 3 trials and 148 women, not 5 and 436"
+    },
+    {
+      "pmid": "39993397",
+      "doi": "10.1016/S2213-8587(24)00348-6",
+      "how": "full_text",
+      "for": "Respiratory Infections",
+      "confirms": false,
+      "note": "main result right (OR 0.94, 40 studies); our line on dosing is wrong"
+    },
+    {
+      "pmid": "31405892",
+      "doi": "10.1136/bmj.l4673",
+      "how": "full_text",
+      "for": "All-Cause Mortality and Cancer Mortality",
+      "confirms": false,
+      "note": "corrected version: 50 trials, 74,655 people; cancer deaths 0.85 (0.74 to 0.97)"
+    },
+    {
+      "pmid": "32963015",
+      "doi": "10.1136/bmj.m2329",
+      "how": "full_text",
+      "for": "the BMJ correction itself",
+      "confirms": false,
+      "note": "read in full"
+    },
+    {
+      "pmid": "36853379",
+      "doi": "10.1007/s00394-023-03124-w",
+      "how": "full_text",
+      "for": "High Calcium and safety",
+      "confirms": true,
+      "note": "all figures match, including the 4,000 IU limits"
+    },
+    {
+      "pmid": "39552387",
+      "doi": "10.1017/S0033291724001697",
+      "how": "full_text",
+      "for": "Depression Symptoms",
+      "confirms": true,
+      "note": "-0.57 in 15 trials and 0.14 past a year match; includes a retracted trial. Anxiety: 7 trials, 641 people, no clear effect"
+    },
+    {
+      "pmid": "37764770",
+      "doi": "10.3390/nu15183986",
+      "how": "full_text",
+      "for": "Vitamin D Levels",
+      "confirms": true,
+      "note": "49 studies, +36.28 nmol/L. The abstract and Table 2 give different average starting levels (33 and 47 nmol/L); we follow the abstract"
+    },
+    {
+      "pmid": "31922371",
+      "doi": "10.5888/pcd17.190307",
+      "how": "full_text",
+      "for": "Blood Pressure",
+      "confirms": true,
+      "note": "27 trials, 3,810 people, no change"
+    },
+    {
+      "pmid": "30627160",
+      "doi": "10.1155/2018/7908764",
+      "how": "full_text",
+      "for": "Blood Glucose and Insulin Sensitivity",
+      "confirms": true,
+      "note": "-0.11 mmol/L and HOMA-IR -0.32; trial list is only in the supplement"
+    },
+    {
+      "pmid": "40199888",
+      "doi": "10.1038/s41467-025-58721-6",
+      "how": "full_text",
+      "for": "Type 2 Diabetes Risk",
+      "confirms": true,
+      "note": "HR 0.89, 4 trials, 25,154 people; no trial clear on its own"
+    },
+    {
+      "pmid": "35954381",
+      "doi": "10.3390/cancers14153717",
+      "how": "full_text",
+      "for": "Cancer Mortality",
+      "confirms": true,
+      "note": "RR 0.96 (0.80 to 1.16), 6 trials"
+    },
+    {
+      "pmid": "37004841",
+      "doi": "10.1016/j.arr.2023.101923",
+      "how": "full_text",
+      "for": "Cancer Mortality",
+      "confirms": true,
+      "note": "14 trials, 104,727 people"
+    },
+    {
+      "pmid": "42451097",
+      "doi": "10.3390/nu18132090",
+      "how": "full_text",
+      "for": "Testosterone",
+      "confirms": true,
+      "note": "+0.47 nmol/L, not clear, low certainty"
+    },
+    {
+      "pmid": "34960022",
+      "doi": "10.3390/nu13124464",
+      "how": "full_text",
+      "for": "Blood Glucose, prediabetes line",
+      "confirms": false,
+      "note": "25 studies for fasting sugar, not 29"
+    },
+    {
+      "pmid": "35676320",
+      "doi": "10.1038/s41416-022-01850-2",
+      "how": "abstract",
+      "for": "Cancer Risk",
+      "confirms": true,
+      "note": "12 trials, RR 0.99; no full text in PubMed Central"
+    },
+    {
+      "pmid": "42521227",
+      "doi": "10.6133/apjcn.202608_35(4).0007",
+      "how": "abstract",
+      "for": "Blood Pressure and Blood Glucose",
+      "confirms": true,
+      "note": "on PubMed with no notice"
+    }
+  ],
+  "changes": [
+    {
+      "id": "c1",
+      "where": "rows/all-cause-mortality/studies",
+      "now": 52,
+      "should_be": 50,
+      "why": "The BMJ corrected this paper in 2020: two trials had been counted twice. PubMed still shows the old summary. The result and the D do not move.",
+      "kind": "count",
+      "evidence": [
+        {
+          "pmid": "31405892",
+          "doi": "10.1136/bmj.l4673",
+          "quote": "50 trials with a total of 74 655 participants were identified."
+        },
+        {
+          "pmid": "32963015",
+          "doi": "10.1136/bmj.m2329",
+          "quote": "two studies were included twice by mistake in the outcome of all cause mortality, which resulted in the double counting of some participants."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "where": "rows/all-cause-mortality/participants",
+      "now": 75454,
+      "should_be": 74655,
+      "why": "The BMJ corrected this paper in 2020: two trials had been counted twice. PubMed still shows the old summary. The result and the D do not move.",
+      "kind": "count",
+      "evidence": [
+        {
+          "pmid": "31405892",
+          "doi": "10.1136/bmj.l4673",
+          "quote": "50 trials with a total of 74 655 participants were identified."
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "where": "rows/all-cause-mortality/studies_basis",
+      "now": "Zhang 2019 (BMJ): 52 trials of vitamin D alone.",
+      "should_be": "Zhang 2019 (BMJ), as corrected in 2020: 50 trials of vitamin D alone.",
+      "why": "The BMJ corrected this paper in 2020: two trials had been counted twice. PubMed still shows the old summary. The result and the D do not move.",
+      "kind": "count",
+      "evidence": [
+        {
+          "pmid": "31405892",
+          "doi": "10.1136/bmj.l4673",
+          "quote": "50 trials with a total of 74 655 participants were identified."
+        },
+        {
+          "pmid": "32963015",
+          "doi": "10.1136/bmj.m2329",
+          "quote": "two studies were included twice by mistake in the outcome of all cause mortality, which resulted in the double counting of some participants."
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "where": "rows/all-cause-mortality/grade_reason",
+      "now": "No clear effect across 52 trials. A very small benefit may exist in people 75 and over.",
+      "should_be": "No clear effect across 50 trials. A very small benefit may exist in people 75 and over.",
+      "why": "The BMJ corrected this paper in 2020: two trials had been counted twice. PubMed still shows the old summary. The result and the D do not move.",
+      "kind": "count",
+      "evidence": [
+        {
+          "pmid": "31405892",
+          "doi": "10.1136/bmj.l4673",
+          "quote": "50 trials with a total of 74 655 participants were identified."
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "where": "rows/cancer-mortality/grade_reason",
+      "now": "Four reviews find no clear drop overall and two find 12 to 16% fewer cancer deaths. Daily dosing looks better than big occasional doses, which keeps the question open.",
+      "should_be": "Four reviews find no clear drop overall and two find 12 to 15% fewer cancer deaths. Daily dosing looks better than big occasional doses, which keeps the question open.",
+      "why": "The corrected Zhang 2019 figure is 15%, not 16%.",
+      "kind": "number",
+      "evidence": [
+        {
+          "pmid": "32963015",
+          "doi": "10.1136/bmj.m2329",
+          "quote": "the risk ratio and 95% confidence interval of cancer mortality changed from 0.84 (95% confidence interval 0.74 to 0.95) to 0.85 (0.74 to 0.97)"
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "where": "rows/cancer-mortality/counter_evidence",
+      "now": "For a benefit: two pooled analyses found clear drops, 12% (Guo 2023) and 16% (Zhang 2019). Against: two 2022 reviews found none (RR 0.93, 0.84 to 1.03, and RR 0.96, 0.80 to 1.16), and an Australian trial of 21,315 people on monthly doses did not either (HR 1.15, 0.96 to 1.39).",
+      "should_be": "For a benefit: two pooled analyses found clear drops, 12% (Guo 2023) and 15% (Zhang 2019). Against: two 2022 reviews found none (RR 0.93, 0.84 to 1.03, and RR 0.96, 0.80 to 1.16), and an Australian trial of 21,315 people on monthly doses did not either (HR 1.15, 0.96 to 1.39).",
+      "why": "Same correction.",
+      "kind": "number",
+      "evidence": [
+        {
+          "pmid": "32963015",
+          "doi": "10.1136/bmj.m2329",
+          "quote": "the risk ratio and 95% confidence interval of cancer mortality changed from 0.84 (95% confidence interval 0.74 to 0.95) to 0.85 (0.74 to 0.97)"
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "where": "rows/cancer-mortality/counter_sources/1/finding_quote",
+      "now": "Vitamin D supplementation statistically significantly reduced the risk of cancer death (0.84, 0.74 to 0.95, 0%).",
+      "should_be": "Vitamin D supplementation statistically significantly reduced the risk of cancer death (0.85, 0.74 to 0.97, 0%).",
+      "why": "The quote we show was replaced in the corrected paper.",
+      "kind": "source",
+      "evidence": [
+        {
+          "pmid": "32963015",
+          "doi": "10.1136/bmj.m2329",
+          "quote": "the risk ratio and 95% confidence interval of cancer mortality changed from 0.84 (95% confidence interval 0.74 to 0.95) to 0.85 (0.74 to 0.97)"
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "where": "rows/pms-symptoms/studies",
+      "now": 5,
+      "should_be": 3,
+      "why": "The number we show comes from 3 trials and 148 women. The 5 trials and 436 women are the whole review. Under 4 studies is still a C.",
+      "kind": "count",
+      "evidence": [
+        {
+          "pmid": "42355996",
+          "doi": "10.3390/jcm15124828",
+          "quote": "(n = 3 RCTs; SMD: −0.78; 95% CI [−1.30, −0.26]; p < 0.001; I^2^ = 58.22%)"
+        }
+      ]
+    },
+    {
+      "id": "c9",
+      "where": "rows/pms-symptoms/participants",
+      "now": 436,
+      "should_be": 148,
+      "why": "The number we show comes from 3 trials and 148 women. The 5 trials and 436 women are the whole review.",
+      "kind": "count",
+      "evidence": [
+        {
+          "pmid": "42355996",
+          "doi": "10.3390/jcm15124828",
+          "quote": "(n = 3 RCTs; SMD: −0.78; 95% CI [−1.30, −0.26]; p < 0.001; I^2^ = 58.22%)"
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "where": "rows/pms-symptoms/studies_basis",
+      "now": "Zainab 2026: 5 trials.",
+      "should_be": "Zainab 2026: 3 trials gave an overall PMS score. The review has 5 trials with 436 women in all.",
+      "why": "The number we show comes from 3 trials and 148 women. The 5 trials and 436 women are the whole review.",
+      "kind": "count",
+      "evidence": [
+        {
+          "pmid": "42355996",
+          "doi": "10.3390/jcm15124828",
+          "quote": "(n = 3 RCTs; SMD: −0.78; 95% CI [−1.30, −0.26]; p < 0.001; I^2^ = 58.22%)"
+        }
+      ]
+    },
+    {
+      "id": "c11",
+      "where": "rows/pms-symptoms/grade_reason",
+      "now": "Five small trials show a decent-sized drop in symptoms, but the authors rate the certainty as very low.",
+      "should_be": "Three small trials show a decent-sized drop in symptoms, but it stops being clear if one of them is left out. That one compared vitamin D with a lifestyle course, not a dummy pill. The authors rate the certainty as very low.",
+      "why": "The number we show comes from 3 trials and 148 women. The 5 trials and 436 women are the whole review. The result also leans on one open-label trial (Mahmoodi).",
+      "kind": "wording",
+      "evidence": [
+        {
+          "pmid": "42355996",
+          "doi": "10.3390/jcm15124828",
+          "quote": "(n = 3 RCTs; SMD: −0.78; 95% CI [−1.30, −0.26]; p < 0.001; I^2^ = 58.22%)"
+        },
+        {
+          "pmid": "42355996",
+          "doi": "10.3390/jcm15124828",
+          "quote": "the result became statistically non-significant after omitting Mahmoodi et al. (n = 2 RCTs, SMD: −0.81, 95% CI [−1.74, 0.11], p = 0.09)"
+        }
+      ]
+    },
+    {
+      "id": "c12",
+      "where": "rows/pms-symptoms/real_life",
+      "now": "A noticeable drop in symptom scores on paper, but only 436 women have been studied.",
+      "should_be": "A noticeable drop in symptom scores on paper, but it comes from only 148 women.",
+      "why": "The number we show comes from 3 trials and 148 women. The 5 trials and 436 women are the whole review.",
+      "kind": "number",
+      "evidence": [
+        {
+          "pmid": "42355996",
+          "doi": "10.3390/jcm15124828",
+          "quote": "(n = 3 RCTs; SMD: −0.78; 95% CI [−1.30, −0.26]; p < 0.001; I^2^ = 58.22%)"
+        }
+      ]
+    },
+    {
+      "id": "c13",
+      "where": "rows/pms-symptoms/plain_english",
+      "now": "Early trials look promising for PMS, both for physical symptoms and low mood. But there are only five, and they're small. Worth a try if you're low anyway, just don't count on it.",
+      "should_be": "Early trials look promising for PMS, both for physical symptoms and low mood. But only three measured PMS overall, they're small, and leaving one out makes the result unclear. Don't count on it.",
+      "why": "\"Only five\" overstated what the result rests on, and \"Worth a try if you're low anyway\" reads as advice the evidence does not carry: the trials did not show it works in women who are low.",
+      "kind": "wording",
+      "evidence": [
+        {
+          "pmid": "42355996",
+          "doi": "10.3390/jcm15124828",
+          "quote": "(n = 3 RCTs; SMD: −0.78; 95% CI [−1.30, −0.26]; p < 0.001; I^2^ = 58.22%)"
+        },
+        {
+          "pmid": "42355996",
+          "doi": "10.3390/jcm15124828",
+          "quote": "the result became statistically non-significant after omitting Mahmoodi et al. (n = 2 RCTs, SMD: −0.81, 95% CI [−1.74, 0.11], p = 0.09)"
+        }
+      ]
+    },
+    {
+      "id": "c14",
+      "where": "rows/respiratory-infections/dose",
+      "now": "Daily, weekly and monthly doses; none stood out in 2025",
+      "should_be": "Daily, weekly and monthly doses. Daily looked better in 2025 (OR 0.84), but the authors couldn't confirm a real difference between them",
+      "why": "\"None stood out in 2025\" is not right. The daily trials did show a clear drop on their own; only the test between dosing plans was not clear.",
+      "kind": "wording",
+      "evidence": [
+        {
+          "pmid": "39993397",
+          "doi": "10.1016/S2213-8587(24)00348-6",
+          "quote": "a statistically significant protective effect was seen for trials where vitamin D was given daily (OR 0·84 [95% CI 0·73–0·97]; 21 552 participants in 21 studies)"
+        },
+        {
+          "pmid": "39993397",
+          "doi": "10.1016/S2213-8587(24)00348-6",
+          "quote": "Multivariable meta-regression analysis of trial-level subgroups did not identify any statistically significant interactions"
+        }
+      ]
+    },
+    {
+      "id": "c15",
+      "where": "rows/respiratory-infections/counter_evidence",
+      "now": "The 2021 version of this analysis did find a small protective effect, strongest with daily doses (OR 0.78). The 2025 update no longer saw that dosing difference.",
+      "should_be": "The 2021 version of this analysis did find a small protective effect, strongest with daily doses (OR 0.78). In the 2025 update the daily trials still showed a smaller drop (OR 0.84, 0.73 to 0.97), but the authors found no clear difference between dosing plans.",
+      "why": "Same point: we said the update no longer saw it.",
+      "kind": "wording",
+      "evidence": [
+        {
+          "pmid": "39993397",
+          "doi": "10.1016/S2213-8587(24)00348-6",
+          "quote": "a statistically significant protective effect was seen for trials where vitamin D was given daily (OR 0·84 [95% CI 0·73–0·97]; 21 552 participants in 21 studies)"
+        },
+        {
+          "pmid": "39993397",
+          "doi": "10.1016/S2213-8587(24)00348-6",
+          "quote": "Multivariable meta-regression analysis of trial-level subgroups did not identify any statistically significant interactions"
+        }
+      ]
+    },
+    {
+      "id": "c16",
+      "where": "rows/depression-symptoms/groups/0/finding",
+      "now": "Bigger drop: SMD -0.57 (-0.69 to -0.44) per 1,000 IU a day, across 15 trials.",
+      "should_be": "Bigger drop: SMD -0.57 (-0.69 to -0.44) per 1,000 IU a day, across 15 trials. One of the 15 was retracted in 2021, and we have no figure without it.",
+      "why": "Sepehrmanesh 2016 is one of the 15 trials (Ghaemi 2024). It was retracted for concerns about its data.",
+      "kind": "source",
+      "evidence": [
+        {
+          "pmid": "26609167",
+          "doi": "10.3945/jn.115.218883",
+          "quote": "Retracted: Vitamin D Supplementation Affects the Beck Depression Inventory, Insulin Resistance, and Biomarkers of Oxidative Stress in Patients with Major Depressive Disorder"
+        },
+        {
+          "pmid": "39552387",
+          "doi": "10.1017/S0033291724001697",
+          "quote": "8 trials lasted ⩽8 weeks (Alavi et al., 2019; Choukri et al., 2018; Dean et al., 2011; Kaviani et al., 2020; Krivoy et al., 2017; Kusmiyati et al., 2020; Sepehrmanesh et al., 2016; Zhang et al., 2018)"
+        }
+      ]
+    },
+    {
+      "id": "c17",
+      "where": "rows/blood-glucose/groups/1/finding",
+      "now": "A somewhat larger drop: SMD -0.38 (-0.59 to -0.16) across 29 studies.",
+      "should_be": "A somewhat larger drop: SMD -0.38 (-0.59 to -0.16) across 25 studies.",
+      "why": "The review has 29 studies, but 25 measured fasting sugar.",
+      "kind": "count",
+      "evidence": [
+        {
+          "pmid": "34960022",
+          "doi": "10.3390/nu13124464",
+          "quote": "A total of 29 articles (N = 3792) were included in this meta-analysis (BMI: n = 23; FBG: n = 25; 2h-PG: n = 18; HbA1c: n = 20; HOMA-IR: n = 21"
+        }
+      ]
+    }
+  ],
+  "unsure": [
+    {
+      "line": "Type 2 Diabetes Risk: grading the newest pool alone gives B. We graded C because",
+      "verdict": "settled",
+      "note": "Full text confirms 25,154 people and that no trial was clear on its own. C holds."
+    },
+    {
+      "line": "Cancer Mortality: C because reviews disagree, but four of six find no clear drop",
+      "verdict": "accept",
+      "note": "C fits: reviews disagree. The corrected 0.85 does not change that."
+    },
+    {
+      "line": "All-Cause Mortality and Blood Pressure: a newer, broader review shows a small be",
+      "verdict": "accept",
+      "note": "Our choice of review is stated on the page."
+    },
+    {
+      "line": "Hand counts (Fatigue 4, Mood 10, Quality of Life 14, Sleep Quality 9, Muscle Str",
+      "verdict": "accept",
+      "note": "The three unconfirmed strength trials could not move a D with most trials showing nothing."
+    },
+    {
+      "line": "Sleep Quality: 7 of the 9 trials and the pooled number are in patient groups or ",
+      "verdict": "accept",
+      "note": "The row stays D either way."
+    },
+    {
+      "line": "Two trials get counted on a judgment call. Hew-Butler 2022 (muscle mass) contrad",
+      "verdict": "accept",
+      "note": "Neither could move its letter."
+    },
+    {
+      "line": "Body Weight: 12 is a deliberate low count from a 2014 review. The 2020 review th",
+      "verdict": "accept",
+      "note": "Low count, D either way."
+    },
+    {
+      "line": "Fractures: the BMJ 2026 abstract gives 92,045 people and its table and text give",
+      "verdict": "accept",
+      "note": "Table figure used; difference is 0.4%."
+    },
+    {
+      "line": "High Calcium: participants (12,113) is the sum of the two group sizes given with",
+      "verdict": "settled",
+      "note": "5,364 + 6,749 = 12,113, from the full text."
+    },
+    {
+      "line": "Severe deficiency is barely tested. \"No effect\" on this page mostly means \"no ef",
+      "verdict": "accept",
+      "note": "The page should keep saying so."
+    },
+    {
+      "line": "Published corrections exist for these cited papers: Demay 2024, Jolliffe 2025, Z",
+      "verdict": "matters",
+      "note": "Zhang 2019 changes our numbers (c1 to c7). Nowak 2016 only fixes author degrees. The notices for Jolliffe 2025, Demay 2024, Neale 2022, Burt 2019 and Sanders 2010 have no free text; PubMed shows none as a retraction and we could not see what they change."
+    },
+    {
+      "line": "Ray 2026 (fatigue and mood in 100 perimenopausal women, both better) was left ou",
+      "verdict": "accept",
+      "note": "Its result is already mentioned under Mood."
+    },
+    {
+      "line": "Abumweis 2026 (used against the Blood Pressure grade and in Blood Glucose) is on",
+      "verdict": "settled",
+      "note": "PubMed lists it with no notice."
+    },
+    {
+      "line": "Drug interactions rest on one 2013 review covering studies up to 2010. Needs a b",
+      "verdict": "matters",
+      "note": "Still one 2013 review. The page already says so and sends people to a pharmacist, but a newer source should be found for thiazides, digoxin, steroids, orlistat and seizure medicines."
+    },
+    {
+      "line": "The US 4,000 IU limit comes from a 2026 paper describing it, not from the origin",
+      "verdict": "settled",
+      "note": "Zittermann 2023 full text states the 2011 US limit of 4,000 IU from age 9."
+    },
+    {
+      "line": "Unit conversions (nmol/L to ng/mL, testosterone to ng/dL, glucose to mg/dL, BMI ",
+      "verdict": "accept",
+      "note": "Simple arithmetic."
+    },
+    {
+      "line": "Cognition is D because the pooled gain (g 0.13) is too small to notice. People w",
+      "verdict": "accept",
+      "note": "D holds."
+    },
+    {
+      "line": "Anxiety has no row yet. A 2024 review found no significant effect, but its summa",
+      "verdict": "accept",
+      "note": "Now known: 7 trials, 641 people, no clear effect, low certainty (Ghaemi 2024). It would be a D."
+    },
+    {
+      "line": "TODO: Vitamin D Muscle Strength: Latham 2003, Levis 2017 and Jhaveri 2023",
+      "verdict": "accept",
+      "note": "Still unconfirmed. They cannot move the D."
+    }
+  ],
+  "blocked": [
+    {
+      "url": "https://www.thelancet.com/journals/landia/article/PIIS2213-8587(25)00158-5/fulltext",
+      "would_settle": "what the Jolliffe 2025 correction changed (Respiratory Infections)",
+      "matters": true
+    },
+    {
+      "url": "https://www.bmj.com/content/370/bmj.m2329",
+      "would_settle": "Zhang 2019 correction; read through PubMed Central instead",
+      "matters": false
+    },
+    {
+      "url": "PMC9427835",
+      "would_settle": "Keum cancer review in full",
+      "matters": false
+    },
+    {
+      "url": "PMC13413152",
+      "would_settle": "Abumweis 2026 in full",
+      "matters": false
+    },
+    {
+      "url": "https://doi.org/10.1080/10408398.2022.2096560",
+      "would_settle": "whether Mikola 2023 pooled the retracted depression trial (no text through Scite)",
+      "matters": false
+    }
+  ],
+  "grades": "all hold",
+  "decisions": [
+    {
+      "id": "c1",
+      "verdict": "confirmed",
+      "why": "Read the 2020 BMJ notice and the corrected paper in full. All-cause deaths now rest on 50 trials. The risk ratio (0.98, 0.95 to 1.02) did not change, so D holds.",
+      "evidence_pmids": [
+        "31405892",
+        "32963015"
+      ]
+    },
+    {
+      "id": "c2",
+      "verdict": "confirmed",
+      "why": "Read the 2020 BMJ notice and the corrected paper in full. The corrected total is 74,655 people.",
+      "evidence_pmids": [
+        "31405892",
+        "32963015"
+      ]
+    },
+    {
+      "id": "c3",
+      "verdict": "confirmed",
+      "why": "Read the 2020 BMJ notice and the corrected paper in full. Follows from c1.",
+      "evidence_pmids": [
+        "31405892",
+        "32963015"
+      ]
+    },
+    {
+      "id": "c4",
+      "verdict": "confirmed",
+      "why": "Read the 2020 BMJ notice and the corrected paper in full. Follows from c1.",
+      "evidence_pmids": [
+        "31405892",
+        "32963015"
+      ]
+    },
+    {
+      "id": "c5",
+      "verdict": "confirmed",
+      "why": "Read the 2020 BMJ notice and the corrected paper in full. Cancer deaths are 0.85 (0.74 to 0.97), so 15%. Still a split between reviews, so C holds.",
+      "evidence_pmids": [
+        "31405892",
+        "32963015"
+      ]
+    },
+    {
+      "id": "c6",
+      "verdict": "confirmed",
+      "why": "Same correction as c5.",
+      "evidence_pmids": [
+        "31405892",
+        "32963015"
+      ]
+    },
+    {
+      "id": "c7",
+      "verdict": "confirmed",
+      "why": "The corrected abstract carries this exact sentence.",
+      "evidence_pmids": [
+        "31405892"
+      ]
+    },
+    {
+      "id": "c8",
+      "verdict": "confirmed",
+      "why": "Read in full. The -0.78 comes from 3 trials, and the rules say never to use a whole review's total. Letter worked out again: improves, moderate, 3 studies, very low certainty, so C. Not D, because the pooled range is clear of zero.",
+      "evidence_pmids": [
+        "42355996"
+      ]
+    },
+    {
+      "id": "c9",
+      "verdict": "confirmed",
+      "why": "The review's certainty table gives 148 people in 3 trials for the total score.",
+      "evidence_pmids": [
+        "42355996"
+      ]
+    },
+    {
+      "id": "c10",
+      "verdict": "confirmed",
+      "why": "Matches the review's text and tables.",
+      "evidence_pmids": [
+        "42355996"
+      ]
+    },
+    {
+      "id": "c11",
+      "verdict": "partly",
+      "why": "True that the result stops being clear without Mahmoodi, and that its comparison group took an online lifestyle course. But the wording missed a bigger point: Abdollahi 2019 (130 women, the only one of the 5 rated low risk of bias) found no clear difference from placebo and is not in the pool. Put that in the reason, moved the lifestyle course to counter_evidence, and replaced 'none found' there.",
+      "evidence_pmids": [
+        "42355996",
+        "31104056",
+        "37789181"
+      ]
+    },
+    {
+      "id": "c12",
+      "verdict": "confirmed",
+      "why": "148 women, as in c9.",
+      "evidence_pmids": [
+        "42355996"
+      ]
+    },
+    {
+      "id": "c13",
+      "verdict": "partly",
+      "why": "The count was wrong and the 'Worth a try if you're low anyway' line had to go, but not for the reason given: two of the three pooled trials were in women who were low. The better reason is that Abdollahi 2019, in 130 deficient women, found no clear difference from placebo. The new text says so.",
+      "evidence_pmids": [
+        "42355996",
+        "31104056",
+        "38220382",
+        "37789181"
+      ]
+    },
+    {
+      "id": "c14",
+      "verdict": "confirmed",
+      "why": "Read in full. Daily trials: OR 0.84 (0.73 to 0.97), 21 studies; no significant interaction by dosing. Used plain words and left the odds ratio to counter_evidence. The main result is unchanged, so D holds.",
+      "evidence_pmids": [
+        "39993397"
+      ]
+    },
+    {
+      "id": "c15",
+      "verdict": "confirmed",
+      "why": "Same evidence as c14. Wording tightened so 'smaller drop' cannot be misread.",
+      "evidence_pmids": [
+        "39993397"
+      ]
+    },
+    {
+      "id": "c16",
+      "verdict": "confirmed",
+      "why": "The review names Sepehrmanesh among its 15 trials in people with depression, and PubMed marks that trial retracted in 2021. A PubMed search for other flagged vitamin D depression trials found none. The row was already very low certainty, so C holds.",
+      "evidence_pmids": [
+        "39552387",
+        "26609167"
+      ]
+    },
+    {
+      "id": "c17",
+      "verdict": "confirmed",
+      "why": "'Twenty-five trials involving 3144 participants' for fasting glucose. The 29 is the whole review.",
+      "evidence_pmids": [
+        "34960022"
+      ]
+    }
+  ]
+}

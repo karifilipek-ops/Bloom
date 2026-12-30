@@ -1,0 +1,487 @@
+{
+ "slug": "glutamine",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": null,
+   "who": "None. The Retraction Watch file gives 5 glutamine papers and PubMed 20 notices; all are cell, animal, gene, cancer-lab or narrative-review papers. No human trial of taking glutamine.",
+   "in": "none of ours",
+   "effect_on_us": "none"
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "30108163",
+   "doi": "10.1136/gutjnl-2017-315136",
+   "how": "full_text",
+   "for": "IBS Symptoms",
+   "confirms": false,
+   "note": "grade and response rates right (79.6% vs 5.8%), but the placebo score at 8 weeks was 296, not 301 (c5); completers only; whey placebo"
+  },
+  {
+   "pmid": "34977110",
+   "doi": "10.3389/fnut.2021.746703",
+   "how": "full_text",
+   "for": "IBS Symptoms",
+   "confirms": true,
+   "note": "88% vs 60%; 58% vs 46%; 128 vs 152; pain and bloating not clearly different after adjustment"
+  },
+  {
+   "pmid": "33865313",
+   "doi": "10.1186/s12872-021-01986-8",
+   "how": "full_text",
+   "for": "Blood Glucose",
+   "confirms": false,
+   "note": "pooled numbers right, but our line on missing negative trials isn't what it found (c1)"
+  },
+  {
+   "pmid": "38808890",
+   "doi": "10.1590/1414-431X2024e13468",
+   "how": "full_text",
+   "for": "Kidney Function, Blood Glucose",
+   "confirms": true,
+   "note": "12.4 g for 60 days, creatinine 0.98 vs 1.02, no difference"
+  },
+  {
+   "pmid": "34204359",
+   "doi": "10.3390/nu13062073",
+   "how": "full_text",
+   "for": "Muscle Damage",
+   "confirms": true,
+   "note": "lower CK than placebo. Also ran creatinine, which our kidney count missed (c2)"
+  },
+  {
+   "pmid": "19765954",
+   "doi": "10.1016/j.nut.2009.05.013",
+   "how": "abstract",
+   "for": "Kidney Function",
+   "confirms": true,
+   "note": "-13.3% vs -2.9%; creatinine and urea rose slightly; full paper blocked"
+  },
+  {
+   "pmid": "29511657",
+   "doi": "10.12965/jer.1835154.577",
+   "how": "full_text",
+   "for": "Respiratory Infections, Muscle Damage",
+   "confirms": true,
+   "note": "8 of 12 vs 8 of 11; CK compared only within groups"
+  },
+  {
+   "pmid": "38193521",
+   "doi": "10.1080/15502783.2023.2300259",
+   "how": "full_text",
+   "for": "Respiratory Infections, Muscle Soreness",
+   "confirms": true,
+   "note": "5 vs 12 illnesses; soreness no different"
+  },
+  {
+   "pmid": "30832230",
+   "doi": "10.3390/nu11030536",
+   "how": "full_text",
+   "for": "Body Fat, Blood Glucose",
+   "confirms": true,
+   "note": "no change in weight or blood sugar at 30 g for 2 weeks"
+  },
+  {
+   "pmid": null,
+   "doi": "10.1016/s1728-869x(12)60007-0",
+   "how": "abstract",
+   "for": "Muscle Soreness, Recovery",
+   "confirms": true,
+   "note": "15 men, single-blind; 3.6 vs 4.6; 85% vs 75%"
+  },
+  {
+   "pmid": "25811544",
+   "doi": "10.1123/ijsnem.2014-0209",
+   "how": "abstract",
+   "for": "Muscle Soreness, Recovery",
+   "confirms": true,
+   "note": "16 people, double-blind crossover; all quoted numbers match"
+  },
+  {
+   "pmid": "25062931",
+   "doi": "10.1007/s12192-014-0528-1",
+   "how": "abstract",
+   "for": "Gut Barrier",
+   "confirms": true,
+   "note": "7 people; PubMed Central sends no full text"
+  },
+  {
+   "pmid": "36106146",
+   "doi": "10.1080/23328940.2021.2015227",
+   "how": "abstract",
+   "for": "Gut Barrier",
+   "confirms": true,
+   "note": "no protection; PubMed Central sends no full text"
+  },
+  {
+   "pmid": "24688278",
+   "doi": null,
+   "how": "abstract",
+   "for": "Muscle Mass, Body Fat",
+   "confirms": true,
+   "note": "no difference between groups; D rows, a full read wouldn't move them"
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/blood-glucose/counter_evidence",
+   "now": "Five of the seven trials found no change. The pooled review also found signs that negative trials are missing, and no change in insulin resistance.",
+   "should_be": "Five of the seven trials found no change. The pooled review also found signs that some trials are missing (publication bias), and no change in insulin resistance.",
+   "why": "The review found publication bias but didn't say the missing trials were negative. Its own correction added studies on the side that favors glutamine and made the effect larger (-1.08).",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "33865313",
+     "doi": "10.1186/s12872-021-01986-8",
+     "quote": "The trim-and-fill correction suggested three potentially missing studies on the left side of the funnel plot. Imputation for this potentially missing study yielded an effect size of − 1.08 (95% CI − 1.85, − 0.31)."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/kidney-function/studies, participants, counted_trials",
+   "now": "3 trials, 90 people",
+   "should_be": {
+    "studies": 4,
+    "participants": 102,
+    "counted_trials": [
+     {
+      "pmid": "19765954",
+      "who": "Galera 2010",
+      "result": "split"
+     },
+     {
+      "pmid": "38808890",
+      "who": "Nobrega 2024",
+      "result": "none"
+     },
+     {
+      "pmid": "17984189",
+      "who": "Bassini-Cameron 2008",
+      "result": "none"
+     },
+     {
+      "pmid": "34204359",
+      "who": "Cordova-Martinez 2021",
+      "result": "none"
+     }
+    ]
+   },
+   "why": "Our rule is controlled trials of oral glutamine outside hospital care that ran kidney blood tests. This placebo-controlled crossover in 12 pro basketball players (6 g a day, 20 days) did, and we already cite it for Muscle Damage. Creatinine was no higher. Caution stays.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "34204359",
+     "doi": "10.3390/nu13062073",
+     "quote": "Creatinine (mg/dL) 1.25 ± 0.05 1.23 ± 0.04 1.29 ± 0.07 [baseline, glutamine, placebo; Table 1]"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/kidney-function/grade_reason",
+   "now": "One trial in older adults saw a kidney test dip at a high dose. Two lower-dose trials saw nothing. A case report also links 18 g a day to kidney injury in one person.",
+   "should_be": "One trial in older adults saw a kidney test dip at a high dose. Three lower-dose trials saw nothing. A case report also links 18 g a day to kidney injury in one person.",
+   "why": "Follows c2.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "34204359",
+     "doi": "10.3390/nu13062073",
+     "quote": "Creatinine (mg/dL) 1.25 ± 0.05 1.23 ± 0.04 1.29 ± 0.07 [baseline, glutamine, placebo; Table 1]"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/kidney-function/counter_evidence (and add PMID 34204359 to counter_sources, dose to '6 to 31 g a day')",
+   "now": "Two trials at lower doses found no change in creatinine: 12.4 g a day for 60 days in adults around 78 years old, and 0.1 g per kg in soccer players.",
+   "should_be": "Three trials at lower doses found no change in creatinine: 12.4 g a day for 60 days in adults around 78 years old, 0.1 g per kg in soccer players, and 6 g a day for 20 days in pro basketball players.",
+   "why": "Follows c2.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "34204359",
+     "doi": "10.3390/nu13062073",
+     "quote": "Creatinine (mg/dL) 1.25 ± 0.05 1.23 ± 0.04 1.29 ± 0.07 [baseline, glutamine, placebo; Table 1]"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows/ibs-symptoms/effect_number",
+   "now": "On a 500-point symptom score where 50 points is a meaningful change: 181 vs 301 after 8 weeks in the first trial, and about 128 vs 152 after 6 weeks in the second.",
+   "should_be": "On a 500-point symptom score where 50 points is a meaningful change: 181 vs 296 after 8 weeks in the first trial, and about 128 vs 152 after 6 weeks in the second.",
+   "why": "301 is where both groups started. In the paper's results table the placebo group was at 296 after 8 weeks. The abstract words it loosely ('at 8 weeks (301 vs. 181)'). The gap barely changes; the grade doesn't.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "30108163",
+     "doi": "10.1136/gutjnl-2017-315136",
+     "quote": "Baseline 301.39 ± 53.61 301.63 ± 57.97 Treatment endpoint 181.39± 47.73 296.06± 62.30"
+    }
+   ]
+  },
+  {
+   "id": "n1",
+   "where": "rows/muscle-damage/counter_evidence",
+   "now": "Two small trials found lower muscle enzymes than the comparison group: pro basketball players over 20 days and pentathletes over 7 days. In three trials of combat athletes, enzymes rose on placebo but not on glutamine, though none showed a real gap between the groups.",
+   "should_be": "Two small trials found lower muscle enzymes than the comparison group: pro basketball players over 20 days and pentathletes over 7 days. In three trials of combat athletes, enzymes rose on placebo but not on glutamine, though nothing we could read shows it clearly beat placebo.",
+   "why": "Added by the second reader. Two of the three papers were read only as abstracts, so we can't say there was no gap, only that none is reported in what we read.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.32216/hirosakiigaku.64.2-4_144",
+     "quote": "levels of all myogenic enzymes tended to be increased from pre-camp to post-camp in the control group"
+    },
+    {
+     "pmid": "23348981",
+     "doi": "10.1002/bio.2474",
+     "quote": "Though myogenic enzymes increased significantly after ULE (P < 0.001), the glutamine group remained unchanged by supplementation during ULE."
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Hasan 2019 (12 teens, exercise plus glutamine or placebo): the abstract reports ",
+   "verdict": "accept",
+   "note": "Abstract only, 12 teens. Both rows that use it are D on many other nulls."
+  },
+  {
+   "line": "Scite check pending: the daily limit was used up on 2026-12-23. All cited DOIs w",
+   "verdict": "settled",
+   "note": "Compared with the whole Retraction Watch database on 2026-12-29; Zhou 2019 has no notice, and PubMed shows none."
+  },
+  {
+   "line": "Every study count was done by hand, mostly from abstracts. Another reader could ",
+   "verdict": "accept",
+   "note": "A limit of hand counting; the page says the counts are by hand."
+  },
+  {
+   "line": "Respiratory Infections has three trials, two positive and one not. We called it ",
+   "verdict": "settled",
+   "note": "RUBRIC: 0 to 3 trials with no clear answer is too_little_research, so D. Lu 2024 and Tritto 2018 re-read in full; both numbers match."
+  },
+  {
+   "line": "Muscle Mass (4 of 7 trials) and Body Fat (5 of 8) fall just under two thirds wit",
+   "verdict": "settled",
+   "note": "RUBRIC: no effect when every pooled result is null and at least half the trials found nothing. Both rows meet that."
+  },
+  {
+   "line": "Hakimi 2012 (the positive lifting trial): lean mass came from a body composition",
+   "verdict": "accept",
+   "note": "One small trial against the rest; the page already calls it one small student trial."
+  },
+  {
+   "line": "Blood Glucose: the pooled benefit comes partly from two one-day surgery trials. ",
+   "verdict": "accept",
+   "note": "Hasani 2021 re-read in full: 2 of the 5 oral trials were one-day surgery trials, and its table marks Mansour's fasting glucose 'No'. C stands whichever way Mansour is read."
+  },
+  {
+   "line": "Letellier 2013 is in boys with Duchenne muscular dystrophy. The review marks its",
+   "verdict": "accept",
+   "note": "Review table confirms 0 vs +0.08 mmol/L, about 1 mg/dL. Split is fair."
+  },
+  {
+   "line": "Ghanbarzadeh 2011, Ramallo 2013 and Sasaki 2013 don't say in the abstract that g",
+   "verdict": "settled",
+   "note": "PubMed indexes Sasaki 2013 as a randomized controlled trial. The other two stay unclear, and the page says so for Ramallo 2013."
+  },
+  {
+   "line": "Hozoori 2016 may be the same 28 soccer players as Mohtadinia 2014. They cover di",
+   "verdict": "accept",
+   "note": "No row counts both, so no double counting."
+  },
+  {
+   "line": "Ramallo 2013 also planned to measure soreness and strength, but the abstract giv",
+   "verdict": "accept",
+   "note": "Only a missing result; no row changes."
+  },
+  {
+   "line": "Ong 2013 (runners in the heat, alanyl-glutamine) measured gut leakiness, but the",
+   "verdict": "accept",
+   "note": "Abstract in OpenAlex: 12 runners, leakiness (L-R ratio) unchanged with or without glutamine; a treatment effect on I-FABP is cut off mid-sentence. At most an 11th trial, null or split. C stays."
+  },
+  {
+   "line": "Zhou 2019: the 5.8% placebo response is far below what IBS trials usually see. T",
+   "verdict": "accept",
+   "note": "Full paper re-read: 43 of 54 vs 3 of 52, whey placebo, completers only. The row already says all of this and is held at C with 2 trials."
+  },
+  {
+   "line": "Castell 1996: the abstract doesn't say how drinks were assigned, so it may not b",
+   "verdict": "accept",
+   "note": "D either way."
+  },
+  {
+   "line": "Recovery: Wismanadi 2021 and 2024 look like the same 20 athletes, but we couldn'",
+   "verdict": "accept",
+   "note": "Counting them once is the cautious choice; C with serious concerns either way."
+  },
+  {
+   "line": "Najarzadeh 2015 counts toward three rows but has no DOI or PubMed entry, so it c",
+   "verdict": "accept",
+   "note": "Abstract only; none of the three grades turns on it."
+  },
+  {
+   "line": "Mohtadinia 2014 used four groups (carnitine, glutamine, both, placebo). In the f",
+   "verdict": "settled",
+   "note": "Settled from the full paper by the researcher; counted as no benefit."
+  },
+  {
+   "line": "Goodarzizadeh 2026: the abstract says bone density improved in all supplement gr",
+   "verdict": "settled",
+   "note": "No bone claim is made on the page."
+  },
+  {
+   "line": "McCormack 2015: the abstract shows a win over drinking nothing, not over the sam",
+   "verdict": "accept",
+   "note": "Counted as no benefit; D would hold either way."
+  },
+  {
+   "line": "Krieger 2004 (13 runners) is listed in a review as showing no performance change",
+   "verdict": "accept",
+   "note": "Correctly left out."
+  },
+  {
+   "line": "A 1984 letter raises mania after glutamine, but it has no abstract and we couldn",
+   "verdict": "accept",
+   "note": "Unreadable, and rightly not on the page."
+  },
+  {
+   "line": "Banned-list status was not confirmed on an official list.",
+   "verdict": "accept",
+   "note": "WADA site is blocked here. The page tells tested athletes to check the list themselves, which is honest."
+  },
+  {
+   "line": "Liver: one case report only, and two trials in older adults found normal liver t",
+   "verdict": "settled",
+   "note": "No new liver case or signal found in PubMed. Nobrega 2024 re-read in full: liver tests matched placebo."
+  },
+  {
+   "line": "Muscle Damage moved from C to D when we stopped counting before-to-after changes",
+   "verdict": "matters",
+   "note": "Tritto 2018 read in full: only within-group contrasts, so it stays 'none'. Nomura 2014 tried again 2026-12-29 by two readers, still blocked at its storage host. Nomura alone can't move the letter (8 of 12 is still two thirds). It takes Nomura and Sasaki 2013 both to reach 7 of 12 and a C."
+  },
+  {
+   "line": "Lee 2016 (pentathletes) had no placebo, only a group that took nothing. It's in ",
+   "verdict": "accept",
+   "note": "Already disclosed on the page."
+  },
+  {
+   "line": "Piattoly 2005 is an unpublished thesis. Only the abstract could be opened, becau",
+   "verdict": "accept",
+   "note": "Thesis host blocked; counted cautiously."
+  },
+  {
+   "line": "Zuhl 2015 is marked split: leakiness wasn't clearly lower than placebo, but a ba",
+   "verdict": "accept",
+   "note": "PubMed Central sends no full text. Split is fair, and C holds either way."
+  },
+  {
+   "line": "Galera 2010 (kidney): only the abstract could be opened, and it gives no direct ",
+   "verdict": "accept",
+   "note": "Abstract re-read: kidney score -13.3% vs -2.9%, no direct test given. 'Split' and Caution are fair."
+  },
+  {
+   "line": "Dabidi Roshan 2009 (24 active boys) recorded cold symptoms, but its abstract giv",
+   "verdict": "accept",
+   "note": "No usable result; D either way."
+  },
+  {
+   "line": "Letellier 2013 stays in Blood Glucose because the pooled review includes it. The",
+   "verdict": "settled",
+   "note": "A counting choice, stated openly; doesn't move the grade."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://hirosaki.repo.nii.ac.jp/record/3765/files/HirosakiMedJ_64%282-4%29_144.pdf",
+   "would_settle": "Whether Nomura 2014 compared muscle enzymes directly with placebo (Muscle Damage; only together with Sasaki 2013 could it move D to C). Tried 2026-12-29: the link hands over to nrjjxl1nnwb4.compat.objectstorage.ap-tokyo-1.oraclecloud.com, which this session's network doesn't allow.",
+   "matters": true
+  },
+  {
+   "url": "https://www.sciencedirect.com/science/article/pii/S0899900709002317/pdf",
+   "would_settle": "Galera 2010: the direct test between glutamine and milk protein on kidney score. Caution either way.",
+   "matters": false
+  },
+  {
+   "url": "https://digitalcommons.wku.edu/cgi/viewcontent.cgi?article=1740&context=ijesab",
+   "would_settle": "Ong 2013: an 11th Gut Barrier trial. C either way.",
+   "matters": false
+  },
+  {
+   "url": "https://www.wada-ama.org/en/prohibited-list",
+   "would_settle": "Whether glutamine is on the banned list",
+   "matters": false
+  },
+  {
+   "url": "Scite read_fulltext (monthly limit reached until 2027-01-24)",
+   "would_settle": "Full text of Street 2011, Mansour 2015, Ramezani Ahmadi 2019, Ogden 2022, Galera 2010",
+   "matters": false
+  }
+ ],
+ "grades": "all hold. No A or B rows. PubMed search for newer work (mid-2025 to December 2026) found only hospital, cancer-care or lab-type studies, nothing that changes a row.",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Read Hasani 2021 in full. Egger's test points to publication bias for fasting glucose, but trim-and-fill puts the three missing trials on the glutamine side and the pooled drop gets bigger (-0.73 to -1.08). Nothing says negative trials are missing. Insulin resistance: no clear change, so that half stays. Grade stays C.",
+   "evidence_pmids": [
+    "33865313"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "Read Cordova-Martinez 2021 in full: randomized, double-blind crossover, 12 players, 6 g a day for 20 days. Table 1 gives creatinine 1.25 at the start, 1.23 on glutamine, 1.29 on placebo, no difference flagged. It fits our counting rule, so 4 trials and 102 people (30 + 30 + 30 + 12). Letter redone: still Caution, not Safe, because Galera 2010 saw a dip at about 31 g and there is a kidney injury case report.",
+   "evidence_pmids": [
+    "34204359",
+    "19765954",
+    "38808890",
+    "17984189"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "Follows c2. All three trials with no change used less than Galera's 0.5 g per kg.",
+   "evidence_pmids": [
+    "34204359",
+    "38808890",
+    "17984189"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "Follows c2. Source added, dose range now starts at 6 g a day, and one line in the count notes says creatinine was tested alongside the muscle markers.",
+   "evidence_pmids": [
+    "34204359"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "Read Zhou 2019 in full. Table 2: placebo 301.63 at the start and 296.06 at the end, glutamine 181.39 at the end. Table 3 agrees (placebo changed by -5.58). The abstract's '301 vs. 181' is really the starting score. Grade stays C with 2 trials. 301 appears nowhere else on the page.",
+   "evidence_pmids": [
+    "30108163"
+   ]
+  },
+  {
+   "id": "n1",
+   "verdict": "confirmed",
+   "why": "Both abstracts reopened. Neither gives a direct comparison of muscle enzymes with placebo. Nomura's direct comparisons are for white blood cells only. Nomura stays none, 9 of 12, D. The full paper stayed blocked, so the point itself is not settled.",
+   "evidence_pmids": [
+    "23348981"
+   ],
+   "evidence_dois": [
+    "10.32216/hirosakiigaku.64.2-4_144",
+    "10.1002/bio.2474"
+   ]
+  }
+ ]
+}

@@ -34,8 +34,9 @@ const HOSTS = ["www.bodymath.io", "bodymath.io", "trainbloom-calculators.vercel.
 
 console.log("- handoff.js (Option A)");
 const handoff = read("assets/js/handoff.js").toString();
-ok(/function sriHead\(/.test(handoff), "the trip knows the Supplement Research Index header (sriHead)");
-ok(/bm-a-sri/.test(handoff) && /st\.k === "sri"/.test(handoff), "the way back from the index sets bm-a-sri");
+ok(/function sriHead\(/.test(handoff), "the trip knows the Coming soon teasers' header (sriHead)");
+ok(/bm-a-sri/.test(handoff) && /st\.k === "sri"/.test(handoff), "the way back from a teaser sets bm-a-sri");
+ok(/function sxParts\(/.test(handoff) && /k: sx\(\) \? "sx"/.test(handoff) && /function cardLook\(/.test(handoff), "the trip knows the Supplement Research Index (sxParts, bm-a-sx) and the tracker's card (cardLook)");
 ok(/"bmHomeTrip", JSON\.stringify\(\{[^}]*y: window\.scrollY/.test(handoff), "the way back remembers how far home was scrolled");
 // The pages the trip runs between: home, the 8 tools (Fiber included; Creatine retired in PR #9; Strength Standards joined
 // 1-Rep Max and Where Do You Rank? arrived on main, 2026-12-23), the index and the two Coming soon teasers.

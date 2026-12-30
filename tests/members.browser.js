@@ -93,7 +93,7 @@ const dbRules = { weight_log: (row, op) => {
     const teaser = m.page.locator(HABIT_TEASER);
     ok(await m.page.locator("nav.mb-tabs a[href='/habits/']").count() === 1 && await m.page.locator(".mb-mytools a[href='/habits/']").count() === 1 && !(await teaser.isVisible()),
       "allowlisted, home: Habits in the tab bar and My tools, no Habit Tracker teaser");
-    ok(!(await teaser.isVisible()) && await m.page.locator("main.home .sri-tile").isVisible(), "allowlisted, home: the teaser stays hidden (the Supplement Research Index teaser still shows)");
+    ok(!(await teaser.isVisible()) && await m.page.locator("main.home a.tile[href='/supplement-research-index/']").isVisible(), "allowlisted, home: the teaser stays hidden (the Supplement Research Index's tile still shows)");
     // a fresh tab (no member shell): the teaser goes once sign-in says Habits, as the Habits tab arrives
     const fresh = await m.ctx.newPage();
     await fresh.goto(m.BASE + "/"); await sleep(2600);

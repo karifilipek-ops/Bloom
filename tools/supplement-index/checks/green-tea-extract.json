@@ -1,0 +1,452 @@
+{
+ "slug": "green-tea-extract",
+ "checked": "2026-12-29",
+ "retracted": [],
+ "opened": [
+  {
+   "pmid": "38031409",
+   "doi": "10.1017/S000711452300260X",
+   "how": "abstract",
+   "for": "Body Weight, Body Fat",
+   "confirms": true,
+   "note": "Publisher page blocked. Two later papers quote its body text: 0.66 kg (0.28 to 1.04) lost and 0.52 points of body fat in PMC-listed Frontiers 10.3389/fnut.2025.1679381; 0.64 kg and 0.63 points in 10.3390/nu17243963. They differ slightly, but both put extract alone well under our 1 kg line."
+  },
+  {
+   "pmid": "40326418",
+   "doi": "10.1080/09637486.2025.2496400",
+   "how": "abstract",
+   "for": "Body Weight, Body Fat",
+   "confirms": true,
+   "note": "0.74 kg (0.51 to 0.97) and 0.65 points match. No free copy."
+  },
+  {
+   "pmid": "19906797",
+   "doi": "10.3945/ajcn.2009.28157",
+   "how": "abstract",
+   "for": "Body Weight",
+   "confirms": true,
+   "note": "1.38 kg against caffeine alone, 0.44 kg against caffeine-free, nothing without caffeine: all match."
+  },
+  {
+   "pmid": "23235664",
+   "doi": "10.1002/14651858.CD008650.pub2",
+   "how": "abstract",
+   "for": "Body Weight",
+   "confirms": true,
+   "note": "0.04 kg (0.5 less to 0.4 more), six studies outside Japan. PMC gives only the summary."
+  },
+  {
+   "pmid": "26581683",
+   "doi": "10.3945/jn.115.222414",
+   "how": "abstract",
+   "for": "Body Weight",
+   "confirms": true,
+   "note": "PMC gives only the summary. No change over 12 months."
+  },
+  {
+   "pmid": "26701796",
+   "doi": "10.3945/jn.115.219238",
+   "how": "abstract",
+   "for": "Body Fat",
+   "confirms": true,
+   "note": "121 women, percent body fat -0.15 in both groups."
+  },
+  {
+   "pmid": "21366839",
+   "doi": "10.1111/j.1467-789X.2011.00862.x",
+   "how": "abstract",
+   "for": "Metabolic Rate",
+   "confirms": true,
+   "note": "428.0 and 429.1 kJ match."
+  },
+  {
+   "pmid": "27883924",
+   "doi": "10.1016/j.jnutbio.2016.10.013",
+   "how": "abstract",
+   "for": "Metabolic Rate",
+   "confirms": true,
+   "note": "158 kJ (4.72 to 311.38), 8 trials. Two of its four authors, first and last, worked for Taiyo Kagaku, whose address is on the paper; our funding note is blank."
+  },
+  {
+   "pmid": "32434539",
+   "doi": "10.1186/s12937-020-00557-5",
+   "how": "full_text",
+   "for": "LDL Cholesterol",
+   "confirms": true,
+   "note": "Capsules -5.28 (3.12 to 7.44), 21 comparisons; all -4.55. This review saw no publication bias; Zamani did."
+  },
+  {
+   "pmid": "36704803",
+   "doi": "10.3389/fnut.2022.1084455",
+   "how": "full_text",
+   "for": "LDL Cholesterol, Blood Glucose",
+   "confirms": true,
+   "note": "Publication bias for LDL (Egger p = 0.024), and moderate certainty, as the page has it."
+  },
+  {
+   "pmid": "27806972",
+   "doi": "10.3945/ajcn.116.137075",
+   "how": "abstract",
+   "for": "LDL Cholesterol",
+   "confirms": true,
+   "note": "PMC gives only the summary. -4.1% against +0.9%, triglycerides up 3.6% against down 2.5%."
+  },
+  {
+   "pmid": "40885603",
+   "doi": "10.1016/j.clinthera.2025.07.015",
+   "how": "abstract",
+   "for": "Blood Glucose",
+   "confirms": true,
+   "note": "HbA1c 0.18 lower (0.02 to 0.35), 41 trials."
+  },
+  {
+   "pmid": "40664536",
+   "doi": "10.1016/j.tjpad.2025.100271",
+   "how": "full_text",
+   "for": "Cognition",
+   "confirms": false,
+   "note": "Result matches (0.12, -0.01 to 0.24, p = 0.061; better 3 months after stopping). Our dose line does not: most people got 500 mg. See c3."
+  },
+  {
+   "pmid": "43056620",
+   "doi": "10.1093/nutrit/nuag170",
+   "how": "abstract",
+   "for": "Endurance",
+   "confirms": false,
+   "note": "New 2026 review of 7 trials. Supports 'no effect', but our line that no pooled number exists is out of date. See c4."
+  },
+  {
+   "pmid": "32625874",
+   "doi": "10.2903/j.efsa.2018.5239",
+   "how": "full_text",
+   "for": "Liver Injury",
+   "confirms": true,
+   "note": "84 of 880 against 11, none of 756, 159 people in between, 36 against 4, 'in all except one case' cleared up, 375 mg product: all match."
+  },
+  {
+   "pmid": "27188915",
+   "doi": "10.1038/ejcn.2016.78",
+   "how": "full_text",
+   "for": "Liver Injury",
+   "confirms": true,
+   "note": "34 trials, 7 of 1,405 against 1 of 1,200, odds 2.1 (0.5 to 9.8). The 2016 correction (PMID 27805619) only fixed that sentence in the abstract, and we use the corrected numbers."
+  },
+  {
+   "pmid": "32140423",
+   "doi": "10.1016/j.toxrep.2020.02.008",
+   "how": "full_text",
+   "for": "Liver Injury, upper limit",
+   "confirms": true,
+   "note": "75 cases, 35 from single-ingredient products, labels 45 to 1,575 mg."
+  },
+  {
+   "pmid": "32892374",
+   "doi": "10.1002/hep.31538",
+   "how": "full_text",
+   "for": "Liver Injury",
+   "confirms": false,
+   "note": "40 cases, 83% jaundiced, 3 transplants, 72 days, 72% against 11% carriers all match. The page leaves out that 32 of the 40 products were mixtures. See c1 and c2."
+  },
+  {
+   "pmid": "33048477",
+   "doi": "10.1111/cts.12905",
+   "how": "full_text",
+   "for": "Interactions, lisinopril",
+   "confirms": true,
+   "note": "Total exposure ratio 0.337, so about 66% lower."
+  },
+  {
+   "pmid": "35678032",
+   "doi": "10.1002/cpt.2682",
+   "how": "full_text",
+   "for": "Interactions, fexofenadine",
+   "confirms": true,
+   "note": "70% lower."
+  },
+  {
+   "pmid": "29480324",
+   "doi": "10.1007/s00228-018-2436-2",
+   "how": "abstract",
+   "for": "Interactions, nadolol",
+   "confirms": true,
+   "note": "28% and 40% lower."
+  },
+  {
+   "pmid": "24419562",
+   "doi": "10.1038/clpt.2013.241",
+   "how": "abstract",
+   "for": "Interactions, nadolol",
+   "confirms": true,
+   "note": "85% lower with tea."
+  },
+  {
+   "pmid": "32320490",
+   "doi": "10.1111/bcp.14315",
+   "how": "abstract",
+   "for": "Interactions, nadolol",
+   "confirms": true,
+   "note": "Tea an hour before: about 46% lower."
+  },
+  {
+   "pmid": "30022812",
+   "doi": "10.2147/DDDT.S148257",
+   "how": "abstract",
+   "for": "Interactions, digoxin",
+   "confirms": true,
+   "note": "31% lower."
+  },
+  {
+   "pmid": "28533679",
+   "doi": "10.2147/DDDT.S130050",
+   "how": "abstract",
+   "for": "Interactions, rosuvastatin",
+   "confirms": true,
+   "note": "19% lower with a single dose. The effect was gone after 10 days of daily EGCG, so our line leans cautious, which is fine."
+  },
+  {
+   "pmid": "39748104",
+   "doi": "10.1002/cpt.3547",
+   "how": "abstract",
+   "for": "Interactions, sildenafil",
+   "confirms": true,
+   "note": "50% higher."
+  },
+  {
+   "pmid": "30926986",
+   "doi": "10.1093/jn/nxy316",
+   "how": "abstract",
+   "for": "Estrogen warning",
+   "confirms": true,
+   "note": "Estradiol 16% higher."
+  },
+  {
+   "pmid": "18551467",
+   "doi": "10.1002/bdd.617",
+   "how": "abstract",
+   "for": "Folic acid warning",
+   "confirms": true,
+   "note": "26.6% lower total exposure at the 0.4 mg dose."
+  },
+  {
+   "pmid": "16008116",
+   "doi": "10.1016/j.phymed.2004.07.001",
+   "how": "abstract",
+   "for": "Iron",
+   "confirms": true,
+   "note": "27% lower at 300 mg."
+  },
+  {
+   "pmid": "42155001",
+   "doi": "10.1093/nutrit/nuag025",
+   "how": "abstract",
+   "for": "New, Metabolic Rate",
+   "confirms": true,
+   "note": "2026: extract raises fat burned during exercise. That is fuel use, which the page already explains, not calories or fat loss."
+  },
+  {
+   "pmid": "42228178",
+   "doi": "10.1007/s00394-026-04005-8",
+   "how": "abstract",
+   "for": "New, LDL Cholesterol",
+   "confirms": true,
+   "note": "2026, women past menopause, 7 trials: total cholesterol lower, nothing clear on weight or LDL. Fits a C. A correction (PMID 42944925) has no summary to read; not one of our sources."
+  },
+  {
+   "pmid": "41073208",
+   "doi": "10.1016/j.clinthera.2025.09.011",
+   "how": "abstract",
+   "for": "New, LDL Cholesterol",
+   "confirms": true,
+   "note": "Metabolic syndrome, green tea in general: no clear change in LDL, sugar or blood pressure overall. Fits our grades."
+  },
+  {
+   "pmid": "42613905",
+   "doi": "10.1002/mnfr.70575",
+   "how": "abstract",
+   "for": "New, LDL Cholesterol",
+   "confirms": true,
+   "note": "2026 pilot, 17 women, 400 mg EGCG: no clear difference. Too small to matter."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/liver-injury/groups/2/finding",
+   "now": "Of 40 US cases tied to green tea products, 83% had jaundice (yellow skin or eyes) and 3 people needed a transplant. It started a median of 72 days in.",
+   "should_be": "Of 40 US cases tied to green tea products (32 of them mixes with other ingredients), 83% had jaundice (yellow skin or eyes) and 3 people needed a transplant. It started a median of 72 days in.",
+   "why": "Without it a visitor reads 40 injuries from plain extract. The paper blames green tea in all 40, but only 8 people took extract alone. The warning and the Caution grade stay. The source should also be marked as read in full.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "32892374",
+     "doi": "10.1002/hep.31538",
+     "quote": "The primary implicated product was green tea extract alone in 8 (20%) and a multi-ingredient product in 32 (80%) instances."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "myths/2/reality",
+   "now": "A day's capsules can hold more EGCG than a day of tea drinking, and you swallow it all at once. US doctors tracking liver injuries tied 40 of 1,414 cases to green tea products, and 3 of those people needed a new liver.",
+   "should_be": "A day's capsules can hold more EGCG than a day of tea drinking, and you swallow it all at once. US doctors tracking liver injuries tied 40 of 1,414 cases to green tea products, most of them mixes with other ingredients, and 3 of those people needed a new liver.",
+   "why": "Same as c1.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "32892374",
+     "doi": "10.1002/hep.31538",
+     "quote": "The primary implicated product was green tea extract alone in 8 (20%) and a multi-ingredient product in 32 (80%) instances."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/cognition/dose",
+   "now": "135 to 300 mg of EGCG, or up to 5,400 mg of extract in a day (far too much)",
+   "should_be": "135 to 500 mg of EGCG, or up to 5,400 mg of extract in a day (far too much)",
+   "why": "The biggest and longest trial (Forcano 2025) gave 500 mg of EGCG a day to everyone over 50 kg (110 lb). The source should also be marked as read in full.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "40664536",
+     "doi": "10.1016/j.tjpad.2025.100271",
+     "quote": "those weighing 50 kg or less received 300 mg/day (3 capsules), while those weighing more than 50 kg received 500 mg/day (5 capsules)"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/endurance/effect_number (and add the review to rows/endurance/sources)",
+   "now": "Finishing faster: 3 of 4 trials found no gain, for example 25:38 against 26:08 minutes (p = 0.75). The fourth: distance in 40 minutes up 10.9% with decaf. Lasting longer: 1 of 3 trials found a gain, and only at room temperature. Top power on a bike: the same. No pooled number exists.",
+   "should_be": "Finishing faster: 3 of 4 trials found no gain, for example 25:38 against 26:08 minutes (p = 0.75). The fourth: distance in 40 minutes up 10.9% with decaf. Lasting longer: 1 of 3 trials found a gain, and only at room temperature. Top power on a bike: the same. A 2026 review of 7 trials pooled them and found no overall gain (its summary gives no number).",
+   "why": "A review published in 2026 did pool catechin trials. It agrees with our D, so only this sentence is out of date. Its seven trials may include tea drinks; the summary doesn't say.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "43056620",
+     "doi": "10.1093/nutrit/nuag170",
+     "quote": "Meta-analytic synthesis showed no significant overall effects of catechin supplementation on performance-related outcomes."
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Scite check pending: its limit was used up. All 73 cited DOIs matched in OpenAle",
+   "verdict": "settled",
+   "note": "Every source and counted trial was compared with the Retraction Watch file again: no match. Its 7 green tea hits and PubMed's 30 are lab, animal, plant or review papers."
+  },
+  {
+   "line": "LiverTox and the EFSA and Wiley sites were blocked. The EFSA opinion and the US ",
+   "verdict": "accept",
+   "note": "The two main safety reviews were read in full, and the US case series (Hoofnagle 2021) now has been too. LiverTox would not add a number we lack."
+  },
+  {
+   "line": "Metabolic Rate: extract with caffeine averages about 102 kcal a day, which would",
+   "verdict": "accept",
+   "note": "A judgement the page explains openly. The caffeine explains the 102 kcal, so grading what green tea adds is fair."
+  },
+  {
+   "line": "LDL sits right on the 5 mg/dL line: 5.3 for capsules, 4.55 for all products, 5.8",
+   "verdict": "settled",
+   "note": "Checked in the full papers: 5.28 capsules, 4.55 all, 5.80 later review. The rubric names this exact case. C holds."
+  },
+  {
+   "line": "Endurance: VO2max-only trials are left out, Sobhani 2020 included (its 44.4 agai",
+   "verdict": "accept",
+   "note": "Either way most trials found nothing, and a 2026 review (PMID 43056620) pooled no overall gain."
+  },
+  {
+   "line": "Cognition: Kwon 2020 (8 weeks, reported as a benefit in Cha 2023) could not be f",
+   "verdict": "accept",
+   "note": "Adding either study leaves the results split, so C stays."
+  },
+  {
+   "line": "Blood Glucose: the rule for people with high blood sugar does not apply. In Zama",
+   "verdict": "settled",
+   "note": "The rule needs a clear drop in people with diabetes, and there isn't one."
+  },
+  {
+   "line": "Body Fat: Frank 2009 used a caffeine-matched placebo, but its abstract reports n",
+   "verdict": "accept",
+   "note": "Can't be counted without a result. One more null or win would not move a D."
+  },
+  {
+   "line": "Hand counts for Body Weight, Body Fat, Metabolic Rate, Endurance, Muscle Sorenes",
+   "verdict": "accept",
+   "note": "Counts are shown as a floor. The grades rest on pooled numbers well under our lines, not on the exact count."
+  },
+  {
+   "line": "Asbaghi 2024, the largest extract review, was read only as an abstract. It gives",
+   "verdict": "settled",
+   "note": "Cambridge is blocked, but two later papers quote its numbers: about 0.64 to 0.66 kg and 0.5 to 0.6 points of body fat. Both are too small to matter, so D holds. Its count per outcome stays unknown."
+  },
+  {
+   "line": "The blood pressure averages mix tea drinks and capsules. The capsule trial count",
+   "verdict": "accept",
+   "note": "The page says so, and the average is about 1 point either way."
+  },
+  {
+   "line": "EFSA's counts differ slightly inside its own opinion: 159 people between 377 and",
+   "verdict": "accept",
+   "note": "We use the summary's 159. Both numbers say the same thing: few people were studied."
+  },
+  {
+   "line": "Seeram 2006 (19 products) gives EGCG at \"12-143%\" with unclear wording, so we di",
+   "verdict": "settled",
+   "note": "Not on the page."
+  },
+  {
+   "line": "We did not check the anti-doping list for green tea extract.",
+   "verdict": "accept",
+   "note": "The page tells tested athletes to check the current list and buy certified batches, which is the right advice either way."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/5F7DCFF04BE51796D39A6CC5B0A3089A/S000711452300260Xa.pdf",
+   "would_settle": "How many extract-only trials measured weight and body fat (Asbaghi 2024). The averages are known second-hand and don't change the grade.",
+   "matters": false
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Read the case series in full. Its text and Table 1 both give 8 cases from extract alone and 32 from multi-ingredient products. The doctors still judged green tea the likely cause in all 40, so Caution stays. Worded so that the products are the mixes, not the cases, and the count note now says the same. Source marked as read in full.",
+   "evidence_pmids": [
+    "32892374"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "Same evidence. Applied as proposed, and the myth's source now quotes the 8 and 32.",
+   "evidence_pmids": [
+    "32892374"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "Read the trial in full: 500 mg of EGCG a day above 50 kg, 300 mg at or below it. The result (0.12, -0.01 to 0.24, p = 0.061) is as we have it, so C stays. Source marked as read in full.",
+   "evidence_pmids": [
+    "40664536"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "partly",
+   "why": "A pooled review now exists and found no clear overall gain, so the old sentence was wrong. But only the abstract can be read. It doesn't say all 7 trials were pooled, or that they all used green tea, so the new line says 'catechin trials' and doesn't say the 7 were pooled. The abstract also mentions gains in some settings, which fits our split and single-win trials. D stays on our own count: 6 of 8 found nothing.",
+   "evidence_pmids": [
+    "43056620"
+   ]
+  }
+ ],
+ "second_reader_notes": [
+  "Kept the Asbaghi 2024 line in unsure, though step 1 called it settled: its trial count per outcome is still unknown, and that is what the line says.",
+  "Checked in the full papers before removing their unsure lines: LDL 5.28 for capsules and 4.55 for all (PMID 32434539) and 5.80 (PMID 36704803); fasting sugar in 14 diabetes comparisons 2.72 lower, 95% CI 9.05 lower to 3.60 higher (PMID 36704803).",
+  "Not applied, because no change was proposed: Kapoor 2017 (PMID 27883924, Metabolic Rate) has a blank funding note, but its first and last authors give Taiyo Kagaku Co. Ltd. as their address on PubMed."
+ ]
+}

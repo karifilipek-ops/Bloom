@@ -1,0 +1,566 @@
+{
+ "slug": "zinc",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "26315303",
+   "who": "Jamilian 2016 (expression of concern, not retracted)",
+   "in": "Hair Growth, our only counted trial",
+   "effect_on_us": "Disclose it and drop it from the count. D stays. c1 to c7."
+  },
+  {
+   "pmid": "28395131",
+   "who": "Momen-Heravi 2017 (expression of concern, not retracted)",
+   "in": "Wang 2023, one of its 14 trials; we can't confirm it is one of the 9 with fasting sugar",
+   "effect_on_us": "Disclose. C stays. c11."
+  },
+  {
+   "pmid": "29316405",
+   "who": "Karamali 2018 (retracted; magnesium, zinc, calcium and vitamin D in pregnancy)",
+   "in": "in the reference list of Yang 2023, the overweight review behind our 'about 9 mg/dL' group line",
+   "effect_on_us": "A mix, not zinc alone. Can't tell if it was pooled. No letter rests on it."
+  },
+  {
+   "pmid": "27334434",
+   "who": "Heidarzadeh 2016 (retracted)",
+   "in": "none of ours",
+   "effect_on_us": "none"
+  },
+  {
+   "pmid": "28668998",
+   "who": "Maktabi 2017 (retracted)",
+   "in": "none of ours",
+   "effect_on_us": "none"
+  },
+  {
+   "pmid": "29804469",
+   "who": "Ostadmohammadi 2018 (retracted)",
+   "in": "none of ours",
+   "effect_on_us": "none"
+  },
+  {
+   "pmid": "24715076",
+   "who": "Das 2014 and the old Cochrane cold reviews (withdrawn or retracted)",
+   "in": "none of ours",
+   "effect_on_us": "none; we use the 2024 replacement"
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "39683510",
+   "doi": "10.3390/nu16234116",
+   "how": "full_text",
+   "for": "Period Pain",
+   "confirms": true,
+   "note": "6 trials, 739, g -1.541; still clear without the most extreme trial"
+  },
+  {
+   "pmid": "35946077",
+   "doi": "10.1017/S0007114522002616",
+   "how": "full_text",
+   "for": "Blood Glucose",
+   "confirms": true,
+   "note": "9 trials, 7 low risk; includes Momen-Heravi 2017, now under a concern"
+  },
+  {
+   "pmid": "36326979",
+   "doi": "10.1007/s10654-022-00922-0",
+   "how": "full_text",
+   "for": "Cancer Risk",
+   "confirms": true,
+   "note": "all figures match Tables 2 and 3"
+  },
+  {
+   "pmid": "39641338",
+   "doi": "10.7189/jogh.14.04212",
+   "how": "full_text",
+   "for": "Diarrhea",
+   "confirms": false,
+   "note": "result right, but it rests on 24 trials, not 38"
+  },
+  {
+   "pmid": "42594341",
+   "doi": "10.1002/edm2.70264",
+   "how": "full_text",
+   "for": "Blood Glucose",
+   "confirms": true,
+   "note": "-4.35, 5 trials, low certainty"
+  },
+  {
+   "pmid": "39478818",
+   "doi": "10.3389/fmed.2024.1470004",
+   "how": "full_text",
+   "for": "Cold Duration",
+   "confirms": true,
+   "note": "supports our 'why reviews argue' text"
+  },
+  {
+   "pmid": "34728441",
+   "doi": "10.1136/bmjopen-2020-047474",
+   "how": "full_text",
+   "for": "Side effects and Respiratory Infections",
+   "confirms": true,
+   "note": "nausea or stomach upset 1.46 times as likely, our 'about 1.5 times'"
+  },
+  {
+   "pmid": "38719213",
+   "doi": "10.1002/14651858.CD014914.pub2",
+   "how": "abstract",
+   "for": "Cold Duration",
+   "confirms": true,
+   "note": "8 trials, 972 people, low certainty"
+  },
+  {
+   "pmid": "37702300",
+   "doi": "10.1002/14651858.CD000254.pub5",
+   "how": "abstract",
+   "for": "Eye Disease",
+   "confirms": true,
+   "note": "0.83, 3 trials, moderate certainty"
+  },
+  {
+   "pmid": "37183697",
+   "doi": "10.1080/10408398.2023.2209802",
+   "how": "abstract",
+   "for": "Blood Glucose",
+   "confirms": true,
+   "note": "22 trials, -23.32"
+  },
+  {
+   "pmid": "40737185",
+   "doi": "10.1080/03630242.2025.2539815",
+   "how": "abstract",
+   "for": "PMS Symptoms",
+   "confirms": true,
+   "note": "figures match"
+  },
+  {
+   "pmid": "32885249",
+   "doi": "10.1093/nutrit/nuaa039",
+   "how": "abstract",
+   "for": "Depression Symptoms",
+   "confirms": true,
+   "note": "-0.36, 5 trials"
+  },
+  {
+   "pmid": "26315303",
+   "doi": "10.1007/s12011-015-0480-7",
+   "how": "abstract",
+   "for": "Hair Growth",
+   "confirms": false,
+   "note": "figures match, but the journal has an expression of concern"
+  },
+  {
+   "pmid": "28395131",
+   "doi": "10.1111/wrr.12537",
+   "how": "abstract",
+   "for": "Blood Glucose",
+   "confirms": false,
+   "note": "expression of concern 2024-08-20, notice 10.1111/wrr.13214"
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/hair-growth/studies",
+   "now": 1,
+   "should_be": 0,
+   "why": "The journal published an expression of concern about this trial's data on 2020-02-28. It is our only counted hair trial and the page doesn't say so. Same handling as the flagged trial on the L-carnitine page: left out of the count. The letter stays D.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "26315303",
+     "doi": "10.1007/s12011-015-0480-7",
+     "quote": "Retraction Watch and Scite: 'Expression of concern', 2020-02-28, reason 'Concerns/Issues about Data'"
+    },
+    {
+     "pmid": "26315303",
+     "doi": "10.1007/s12011-015-0480-7",
+     "quote": "After 8 weeks of intervention, alopecia (41.7 vs. 12.5%, P = 0.02) decreased compared with the placebo."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/hair-growth/counted_trials",
+   "now": [
+    {
+     "pmid": "26315303",
+     "who": "Jamilian 2016",
+     "result": "benefit"
+    }
+   ],
+   "should_be": [],
+   "why": "The journal published an expression of concern about this trial's data on 2020-02-28. It is our only counted hair trial and the page doesn't say so. Same handling as the flagged trial on the L-carnitine page: left out of the count. The letter stays D.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "26315303",
+     "doi": "10.1007/s12011-015-0480-7",
+     "quote": "Retraction Watch and Scite: 'Expression of concern', 2020-02-28, reason 'Concerns/Issues about Data'"
+    },
+    {
+     "pmid": "26315303",
+     "doi": "10.1007/s12011-015-0480-7",
+     "quote": "After 8 weeks of intervention, alopecia (41.7 vs. 12.5%, P = 0.02) decreased compared with the placebo."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/hair-growth/studies_basis",
+   "now": "Counted by hand: placebo trials of zinc pills. We could confirm one. A 1981 trial in patchy hair loss (Ead) has no summary we could open, so it is not counted.",
+   "should_be": "Counted by hand: placebo trials of zinc pills that we can rely on. We found none. The one trial with a result we could read (Jamilian 2016, women with PCOS) has a warning from its journal about its data, so we don't count it. A 1981 trial in patchy hair loss (Ead) has no summary we could open.",
+   "why": "The journal published an expression of concern about this trial's data on 2020-02-28. It is our only counted hair trial and the page doesn't say so. Same handling as the flagged trial on the L-carnitine page: left out of the count. The letter stays D.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "26315303",
+     "doi": "10.1007/s12011-015-0480-7",
+     "quote": "Retraction Watch and Scite: 'Expression of concern', 2020-02-28, reason 'Concerns/Issues about Data'"
+    },
+    {
+     "pmid": "26315303",
+     "doi": "10.1007/s12011-015-0480-7",
+     "quote": "After 8 weeks of intervention, alopecia (41.7 vs. 12.5%, P = 0.02) decreased compared with the placebo."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/hair-growth/grade_reason",
+   "now": "Only one small trial with a result we could read, and it was in women with PCOS.",
+   "should_be": "The only small trial with a result we could read was in women with PCOS, and its journal has published a warning about its data.",
+   "why": "The journal published an expression of concern about this trial's data on 2020-02-28. It is our only counted hair trial and the page doesn't say so. Same handling as the flagged trial on the L-carnitine page: left out of the count. The letter stays D.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "26315303",
+     "doi": "10.1007/s12011-015-0480-7",
+     "quote": "Retraction Watch and Scite: 'Expression of concern', 2020-02-28, reason 'Concerns/Issues about Data'"
+    },
+    {
+     "pmid": "26315303",
+     "doi": "10.1007/s12011-015-0480-7",
+     "quote": "After 8 weeks of intervention, alopecia (41.7 vs. 12.5%, P = 0.02) decreased compared with the placebo."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows/hair-growth/effect_number",
+   "now": "Women with PCOS: hair loss eased in 41.7% on zinc and 12.5% on placebo (48 women).",
+   "should_be": "No number we can rely on. One trial in 48 women with PCOS reported hair loss easing in 41.7% on zinc and 12.5% on placebo, but its journal has published a warning about the data.",
+   "why": "The journal published an expression of concern about this trial's data on 2020-02-28. It is our only counted hair trial and the page doesn't say so. Same handling as the flagged trial on the L-carnitine page: left out of the count. The letter stays D.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "26315303",
+     "doi": "10.1007/s12011-015-0480-7",
+     "quote": "Retraction Watch and Scite: 'Expression of concern', 2020-02-28, reason 'Concerns/Issues about Data'"
+    },
+    {
+     "pmid": "26315303",
+     "doi": "10.1007/s12011-015-0480-7",
+     "quote": "After 8 weeks of intervention, alopecia (41.7 vs. 12.5%, P = 0.02) decreased compared with the placebo."
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "where": "rows/hair-growth/groups/0/finding",
+   "now": "50 mg a day for 8 weeks eased hair loss in about 4 in 10 women, against about 1 in 10 on placebo (48 women).",
+   "should_be": "One trial (48 women, 50 mg a day for 8 weeks) reported less hair loss on zinc. Its journal has since published a warning about the trial's data, so we don't rely on it.",
+   "why": "The journal published an expression of concern about this trial's data on 2020-02-28. It is our only counted hair trial and the page doesn't say so. Same handling as the flagged trial on the L-carnitine page: left out of the count. The letter stays D.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "26315303",
+     "doi": "10.1007/s12011-015-0480-7",
+     "quote": "Retraction Watch and Scite: 'Expression of concern', 2020-02-28, reason 'Concerns/Issues about Data'"
+    },
+    {
+     "pmid": "26315303",
+     "doi": "10.1007/s12011-015-0480-7",
+     "quote": "After 8 weeks of intervention, alopecia (41.7 vs. 12.5%, P = 0.02) decreased compared with the placebo."
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "where": "rows/hair-growth/plain_english",
+   "now": "Zinc is in lots of hair pills, but the research is almost empty. One small trial helped women whose hair loss came with PCOS. For ordinary thinning hair, we don't know. If your hair is falling out fast, get checked for a cause first.",
+   "should_be": "Zinc is in lots of hair pills, but the research is almost empty. One small trial reported less hair loss in women with PCOS, but its journal has since published a warning about its data. For ordinary thinning hair, we don't know. If your hair is falling out fast, get checked for a cause first.",
+   "why": "The page tells visitors a trial 'helped' without saying its data are in question.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "26315303",
+     "doi": "10.1007/s12011-015-0480-7",
+     "quote": "Retraction Watch and Scite: 'Expression of concern', 2020-02-28, reason 'Concerns/Issues about Data'"
+    },
+    {
+     "pmid": "26315303",
+     "doi": "10.1007/s12011-015-0480-7",
+     "quote": "After 8 weeks of intervention, alopecia (41.7 vs. 12.5%, P = 0.02) decreased compared with the placebo."
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "where": "rows/diarrhea/studies",
+   "now": 38,
+   "should_be": 24,
+   "why": "38 is every trial in the review. Only 24 were combined for how long diarrhea lasted, which is the result we show. The rubric counts trials of the exact claim, never the whole review. The letter stays C (Tony's decision). The review's own summary table says 20 studies for this result; its results text says 24.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "39641338",
+     "doi": "10.7189/jogh.14.04212",
+     "quote": "MD = −13.27 hours; 95% CI = −17.66, −8.89; 24 trials, 6249 participants, moderate certainty of evidence"
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "where": "rows/diarrhea/participants",
+   "now": null,
+   "should_be": 6249,
+   "why": "38 is every trial in the review. Only 24 were combined for how long diarrhea lasted, which is the result we show. The rubric counts trials of the exact claim, never the whole review. The letter stays C (Tony's decision). The review's own summary table says 20 studies for this result; its results text says 24.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "39641338",
+     "doi": "10.7189/jogh.14.04212",
+     "quote": "MD = −13.27 hours; 95% CI = −17.66, −8.89; 24 trials, 6249 participants, moderate certainty of evidence"
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "where": "rows/diarrhea/studies_basis",
+   "now": "A 2024 review made for the World Health Organization: 38 trials in children with diarrhea.",
+   "should_be": "A 2024 review made for the World Health Organization. It has 38 trials, and 24 of them (6,249 children) could be combined for how long diarrhea lasted, so we count 24.",
+   "why": "38 is every trial in the review. Only 24 were combined for how long diarrhea lasted, which is the result we show. The rubric counts trials of the exact claim, never the whole review. The letter stays C (Tony's decision). The review's own summary table says 20 studies for this result; its results text says 24.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "39641338",
+     "doi": "10.7189/jogh.14.04212",
+     "quote": "MD = −13.27 hours; 95% CI = −17.66, −8.89; 24 trials, 6249 participants, moderate certainty of evidence"
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "where": "rows/blood-glucose/studies_basis",
+   "now": "Trials of zinc alone that measured fasting blood sugar in people with type 2 diabetes: 9 in a 2023 review, 7 of them at low risk of bias. A 2024 review has 22 placebo trials (1,442 people), but its summary doesn't say how many measured fasting sugar, so we count the 9 we can confirm.",
+   "should_be": "Trials of zinc alone that measured fasting blood sugar in people with type 2 diabetes: 9 in a 2023 review, 7 of them at low risk of bias. One trial in that review, in people with foot ulcers, now has a warning from its journal, and we can't tell whether it is one of the 9. A 2024 review has 22 placebo trials (1,442 people), but its summary doesn't say how many measured fasting sugar.",
+   "why": "Momen-Heravi 2017 is one of the 14 trials in the review we lean on and reported a large fasting sugar drop. Its journal published an expression of concern on 2024-08-20. Retraction Watch does not list it; Scite and OpenAlex do. The grade already sits at C for weak proof.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "28395131",
+     "doi": "10.1111/wrr.12537",
+     "quote": "changes in fasting plasma glucose (-40.5 ± 71.0 vs. -3.9 ± 48.5 mg/dl, p = 0.02)"
+    },
+    {
+     "pmid": "35946077",
+     "doi": "10.1017/S0007114522002616",
+     "quote": "Nine trials measured post-trial means with se of fasting blood glucose as outcomes. Seven of the nine trials were at low risk of bias."
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Scite check pending: the daily limit was used up. Every DOI we cite was matched ",
+   "verdict": "settled",
+   "note": "Whole Retraction Watch file compared 2026-12-29, plus Scite notices for our trials. Two concerns turned up: Jamilian 2016 (hair, c1 to c7) and Momen-Heravi 2017 (inside a blood sugar review, c11). The line's 'no retractions' wording is true but should name them."
+  },
+  {
+   "line": "Cold Duration: graded on the pooled average (2.4 days, moderate) with low consis",
+   "verdict": "accept",
+   "note": "C either way."
+  },
+  {
+   "line": "Cold Duration: we could not open the full Cochrane review, so we cannot list its",
+   "verdict": "accept",
+   "note": "Partly answered: a 2024 critique we read in full says the pool mixes lozenges with nasal zinc, includes one children's trial and leaves out Mossad 1996. The full list is still closed to us. C either way."
+  },
+  {
+   "line": "Blood Glucose: a C, because most of the proof is rated low or very low. One comp",
+   "verdict": "settled",
+   "note": "Checked against the 2023 and 2026 reviews in full. C holds. See c11 for the one flagged trial."
+  },
+  {
+   "line": "Cancer Risk: the per 1,000 figures are our own rough sum from the average rate i",
+   "verdict": "accept",
+   "note": "Every relative risk matches Tables 2 and 3. The study's average, 1,053 of 47,240, is about 22 per 1,000."
+  },
+  {
+   "line": "Eye Disease: the review gives no per 1,000 figure for zinc by itself, so ours is",
+   "verdict": "accept",
+   "note": "Relative figure confirmed (0.83, 0.70 to 0.98, 3 trials)."
+  },
+  {
+   "line": "Loss of smell: a reviewer pointed us to an FDA page with a count of reports. We ",
+   "verdict": "accept",
+   "note": "No number is given, and the warning itself is supported."
+  },
+  {
+   "line": "Hair Growth: a 1981 placebo trial in patchy hair loss (Ead) exists, but we could",
+   "verdict": "accept",
+   "note": "PubMed has no abstract for it. One 1981 trial could not move the D."
+  },
+  {
+   "line": "ZMA: we could not open the 2000 football trial (Brilla and Conte) or confirm who",
+   "verdict": "accept",
+   "note": "Cannot change a letter."
+  },
+  {
+   "line": "ZMA and sleep: at least 15 of the 69 men in the biggest trial were also in an ea",
+   "verdict": "accept",
+   "note": "Already handled in the count."
+  },
+  {
+   "line": "Period Pain: a B by the rules, but the average is unusually large, small negativ",
+   "verdict": "matters",
+   "note": "Numbers confirmed in the full review: 6 trials, 739 people. B follows the rules. But 4 trials are from Iran, 1 Pakistan, 1 Nigeria, nobody's zinc level was checked, and after one month the effect was not clear of zero. Tony lowered diarrhea for a similar reason, so it is his call whether this stays a B."
+  },
+  {
+   "line": "PMS Symptoms: reviews count 5 trials. We could open 3 separate ones, and two pap",
+   "verdict": "accept",
+   "note": "C either way."
+  },
+  {
+   "line": "Sperm Quality: we could not open the full Wong 2002 paper. Its summary gives no ",
+   "verdict": "accept",
+   "note": "Mixed results already give a C."
+  },
+  {
+   "line": "The AREDS (2001), AREDS2 (2013) and zinc plus folic acid (2020) papers each have",
+   "verdict": "settled",
+   "note": "Erratum notices seen in Scite for the 2020 trial; none is a concern or retraction."
+  },
+  {
+   "line": "Muscle Strength: a 1982 double-blind trial (Krotkiewski) exists, but we could no",
+   "verdict": "accept",
+   "note": "Cannot move the D."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11078591/",
+   "would_settle": "which 8 trials the Cochrane cold review pooled",
+   "matters": false
+  },
+  {
+   "url": "https://link.springer.com/article/10.1007/s12011-015-0480-7",
+   "would_settle": "the exact wording of the Jamilian 2016 notice; its existence is confirmed twice",
+   "matters": false
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "partly",
+   "why": "The warning is real: Retraction Watch (record 28445, 2020-02-28, 'Concerns/Issues about Data; Investigation by Company/Institution') and Scite both show it; PubMed doesn't. Leaving it out is right, but 0 is wrong. A placebo-controlled crossover trial in patchy hair loss (Sharquie 2014, doi 10.4172/2155-9554.1000150) was missed. Count stays 1, now that trial.",
+   "evidence_pmids": [
+    "26315303"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "partly",
+   "why": "Jamilian removed as proposed; Sharquie 2014 added (benefit: full regrowth 22 of 37 on zinc, 3 of 30 on placebo at 3 months). D holds: one trial, one special condition, 33 of 100 dropped out, and Lai 2019 says the evidence does not support zinc.",
+   "evidence_pmids": [
+    "26315303",
+    "30191561"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "partly",
+   "why": "'We found none' would be false. Rewritten to name the counted trial and why Jamilian, Siavash 2017 (no placebo group) and Ead 1981 are left out.",
+   "evidence_pmids": [
+    "26315303",
+    "28616431",
+    "7016162"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "partly",
+   "why": "The reason now rests on Sharquie 2014 instead of a flagged trial. The warning is told in the PCOS group and in how we counted.",
+   "evidence_pmids": [
+    "26315303",
+    "30191561"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "partly",
+   "why": "The PCOS number is gone from the headline number. Replaced by the counted trial's 59% against 10%.",
+   "evidence_pmids": [
+    "26315303"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "confirmed",
+   "why": "The warning is real: Retraction Watch (record 28445, 2020-02-28, 'Concerns/Issues about Data; Investigation by Company/Institution') and Scite both show it; PubMed doesn't. Applied word for word.",
+   "evidence_pmids": [
+    "26315303"
+   ]
+  },
+  {
+   "id": "c7",
+   "verdict": "partly",
+   "why": "'Helped' about the flagged trial is gone. The short text now tells the counted trial. Dose and length changed too: the old 50 mg and 8 weeks came from the flagged trial.",
+   "evidence_pmids": [
+    "26315303"
+   ]
+  },
+  {
+   "id": "c8",
+   "verdict": "partly",
+   "why": "38 is the whole review, as the checker says. But 24 looks like comparisons, not trials: the certainty table says 20 studies for the same 6,249 children (3,381 + 2,868), and the breakdowns by setting, income, salt and length of treatment each add up to 20. We count trials, so 20. C stays (Tony's decision; the rules still give a B).",
+   "evidence_pmids": [
+    "39641338"
+   ]
+  },
+  {
+   "id": "c9",
+   "verdict": "confirmed",
+   "why": "6,249 appears in the results text and adds up in the certainty table.",
+   "evidence_pmids": [
+    "39641338"
+   ]
+  },
+  {
+   "id": "c10",
+   "verdict": "partly",
+   "why": "Applied with 20 instead of 24, and it says the review gives both numbers.",
+   "evidence_pmids": [
+    "39641338"
+   ]
+  },
+  {
+   "id": "c11",
+   "verdict": "partly",
+   "why": "The warning is real (PubMed notice 39164926). But we can tell where the trial sits: the fasting sugar pool has 7 stronger trials, 3 of which named type 2 diabetes, and only 4 trials in the review did not, this one included, so it is one of the 7. The 3 others that named type 2 diabetes give -27.68 (-37.26 to -18.11), so the result holds. Count stays 9, as on fish oil, where a flagged trial inside a review's pool is told but not taken out. C stays.",
+   "evidence_pmids": [
+    "28395131",
+    "39164926",
+    "35946077"
+   ]
+  }
+ ],
+ "second_reader_notes": [
+  "Blood Glucose: Ghaedi 2024 (PMID 37183697), whose number we show, rates its proof 'moderate to high', while Nazari 2024 rates most of it low or very low. The page quotes only the stricter rating. C holds because of that rating, a 2026 pool with no clear change, and a 2022 comparison where the gain went away. Now in unsure.",
+  "The AREDS, AREDS2 and zinc plus folic acid correction line stays in unsure: PubMed shows all three are plain corrections, but we have not read them.",
+  "Period Pain: still open for Tony, as the checker says. No change proposed, none made."
+ ]
+}

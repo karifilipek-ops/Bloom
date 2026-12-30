@@ -1,0 +1,357 @@
+{
+ "slug": "5-htp",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "22888252",
+   "who": "Hinz 2012, '5-HTP efficacy and contraindications' (retracted 2021)",
+   "in": "none of ours",
+   "effect_on_us": "None. It is an opinion review, not a trial, and we don't cite it."
+  },
+  {
+   "pmid": "19557117",
+   "who": "Trachte 2009, 5-HTP and tyrosine in urine tests (retracted 2020)",
+   "in": "none of ours",
+   "effect_on_us": "None. It measured urine chemistry, not an outcome on our page."
+  },
+  {
+   "pmid": "36185579",
+   "who": "Jiang 2022, blood 5-HTP and sepsis (retracted 2023)",
+   "in": "none of ours",
+   "effect_on_us": "None. Not a supplement trial. PubMed's other two hits (35979057, 33404580) are an anesthesia trial and a cell and mouse study."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "16023217",
+   "doi": "10.1016/j.pharmthera.2005.06.004",
+   "how": "full_text",
+   "for": "Depression Symptoms, Serotonin Syndrome",
+   "confirms": false,
+   "note": "Main review of placebo trials. Gives results for two controlled trials we left out (van Praag 1972, Quadbeck 1984). Letter stays C. No serotonin syndrome in about 870 people as of 2005, which fits the row."
+  },
+  {
+   "pmid": "6384815",
+   "doi": "10.1159/000118063",
+   "how": "abstract",
+   "for": "Depression Symptoms",
+   "confirms": false,
+   "note": "Quadbeck 1984: 5-HTP plus tryptophan beat tryptophan alone, 8 people a group. Missing from our count."
+  },
+  {
+   "pmid": "4556909",
+   "doi": "10.1007/BF00422612",
+   "how": "abstract",
+   "for": "Depression Symptoms",
+   "confirms": true,
+   "note": "van Praag 1972: record only, no summary. Result comes from Turner."
+  },
+  {
+   "pmid": "27692695",
+   "doi": "10.1016/j.tips.2016.09.001",
+   "how": "full_text",
+   "for": "Depression Symptoms, Serotonin Syndrome, dosing",
+   "confirms": true,
+   "note": "Trial table, over 250 people, 1.5 hour peak and 2 hour half-life all match."
+  },
+  {
+   "pmid": "40944161",
+   "doi": "10.3390/nu17172773",
+   "how": "full_text",
+   "for": "Cognition, Depression Symptoms, Anxiety",
+   "confirms": true,
+   "note": "Group by time: MoCA p=0.93, depression p=0.39, anxiety p=0.17. 'None' is right for all three."
+  },
+  {
+   "pmid": "25214830",
+   "doi": "10.1155/2014/424503",
+   "how": "full_text",
+   "for": "Mood, Appetite",
+   "confirms": true,
+   "note": "24 people, one 500 mg dose, no change in mood or hunger."
+  },
+  {
+   "pmid": "31504850",
+   "doi": "10.1093/nutrit/nuz039",
+   "how": "abstract",
+   "for": "Depression Symptoms",
+   "confirms": true,
+   "note": "Numbers match. Full text closed."
+  },
+  {
+   "pmid": "32067288",
+   "doi": "10.1111/ene.14179",
+   "how": "abstract",
+   "for": "Depression Symptoms (Parkinson's)",
+   "confirms": true,
+   "note": "Better on the Hamilton scale only, as the page says."
+  },
+  {
+   "pmid": "38309227",
+   "doi": "10.1016/j.clnu.2024.01.010",
+   "how": "abstract",
+   "for": "Sleep Quality",
+   "confirms": true,
+   "note": "Gain in poor sleepers is against their own start. Full text closed."
+  },
+  {
+   "pmid": null,
+   "doi": "10.17352/jfsnt.000059",
+   "how": "abstract",
+   "for": "Sleep Quality, Mood, Stress",
+   "confirms": true,
+   "note": "Summary matches. Full paper blocked."
+  },
+  {
+   "pmid": null,
+   "doi": "10.23880/beba-16000248",
+   "how": "abstract",
+   "for": "Sleep Quality, Mood, Cognition",
+   "confirms": true,
+   "note": "No comparison with placebo stated, so 'none' is fair."
+  },
+  {
+   "pmid": "1384305",
+   "doi": "10.1093/ajcn/56.5.863",
+   "how": "abstract",
+   "for": "Appetite, Body Weight",
+   "confirms": true,
+   "note": "Full text closed. No kilograms in the summary."
+  },
+  {
+   "pmid": "9705024",
+   "doi": "10.1038/sj.ijo.0800642",
+   "how": "abstract",
+   "for": "Appetite, Body Weight",
+   "confirms": true,
+   "note": "25 enrolled, 20 finished. Full text closed."
+  },
+  {
+   "pmid": "2468734",
+   "doi": "10.1007/BF01578751",
+   "how": "abstract",
+   "for": "Appetite, Body Weight, Mood, Anxiety",
+   "confirms": true,
+   "note": "Matches. Full text closed."
+  },
+  {
+   "pmid": "3312397",
+   "doi": "10.1097/00004850-198701000-00003",
+   "how": "abstract",
+   "for": "Anxiety",
+   "confirms": true,
+   "note": "Matches."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/depression/studies, participants, studies_basis, counted_trials, grade_reason, groups, sources",
+   "now": "10 trials, 428 people. '4 of the 10 trials we could confirm found a benefit and 6 didn't. Only 4 of the 10 were in people being treated for depression. All 4 were small, decades old and used 5-HTP alongside another drug.' First group: 'Two placebo trials. One found a benefit (10 people on each) and one didn't (21 against 19).' studies_basis lists van Praag 1972 as unreadable.",
+   "should_be": "studies 12, studies_min stays true, participants 454 (add 10, and 16 for the two Quadbeck groups compared). Add to counted_trials: {pmid 16023217, 'van Praag 1972 (from a review: Turner 2006; 10 depressed patients)', benefit} and {pmid 6384815, 'Quadbeck 1984 (added to tryptophan; 16 depressed patients)', benefit}. grade_reason: 'The results split: 6 of the 12 trials we could confirm found a benefit and 6 didn't. Only 6 of the 12 were in people being treated for depression. Those 6 were small and decades old, and 5 of them used 5-HTP alongside another drug or tryptophan.' First group: 'Three placebo trials. Two found a benefit (10 people on each in one, 5 on each in the other) and one didn't (21 against 19). At least two also gave a second drug that keeps 5-HTP from being used up before it reaches the brain.' Add group: 'People with depression, added to tryptophan' / 'Better than tryptophan alone in one trial with 8 people on each.' Take van Praag 1972 out of the unreadable list, and add Quadbeck 1984 and Turner 2006 (read: full_text) as sources. Effect mixed and letter C stay. Left out on purpose: van Praag and de Haan 1981 (relapse prevention, not symptoms) and Rousseau 1987 (a mix with another drug).",
+   "why": "Turner 2006 can now be read in full. It gives group-against-group results for two controlled trials that fit our own counting rule, and both favored 5-HTP. Leaving them out makes the row look a little worse than the evidence.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "16023217",
+     "doi": "10.1016/j.pharmthera.2005.06.004",
+     "quote": "5 patients in the 5-HTP group showed a mean decrease in HAM-D of 35% versus a 6% increase for the placebo group. The difference was significant by independent t test (t = 2.37, P = 0.05)."
+    },
+    {
+     "pmid": "6384815",
+     "doi": "10.1159/000118063",
+     "quote": "Complex covariance analysis of the Hamilton and AMP ratings revealed a superiority of the combination both over tryptophan on its own and over nomifensine."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "safety/talk_to_clinician_first, safety/side_effects, safety/upper_limit",
+   "now": "Scleroderma is listed under 'talk to a clinician first'. Nothing says it can make you drowsy or not to drive. Upper limit: 'We couldn't confirm an official limit.'",
+   "should_be": "talk_to_clinician_first: take scleroderma out of the ask-first list and add 'Don't take it if you have scleroderma, a disease that hardens the skin.' Keep the one-patient sentence. side_effects: add 'It can make you drowsy, so see how it affects you before driving, and don't mix it with alcohol or other things that make you sleepy.' upper_limit: replace the first sentence with 'We found no official daily limit. Health Canada caps a single dose at 300 mg in the supplements it approves.'",
+   "why": "The regulator says don't use it, which is firmer than ask first, and people take this at night for sleep. The page was seen only through search extracts, so the second reader should repeat the search, or refuse any part it can't see.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": null,
+     "source": "Health Canada 5-HTP monograph (webprod.hc-sc.gc.ca/nhpid-bdipsn, monograph id 111 and mono_5htp_english.pdf). The site is blocked here: text seen only as extracts from two WebSearch calls restricted to that domain on 2026-12-29.",
+     "quote": "Do not use this product if you have scleroderma."
+    },
+    {
+     "pmid": null,
+     "doi": null,
+     "source": "Health Canada 5-HTP monograph (webprod.hc-sc.gc.ca/nhpid-bdipsn, monograph id 111 and mono_5htp_english.pdf). The site is blocked here: text seen only as extracts from two WebSearch calls restricted to that domain on 2026-12-29.",
+     "quote": "exercise caution if operating heavy machinery, driving a motor vehicle or involved in activities requiring mental alertness"
+    },
+    {
+     "pmid": null,
+     "doi": null,
+     "source": "Health Canada 5-HTP monograph (webprod.hc-sc.gc.ca/nhpid-bdipsn, monograph id 111 and mono_5htp_english.pdf). The site is blocked here: text seen only as extracts from two WebSearch calls restricted to that domain on 2026-12-29.",
+     "quote": "Avoid taking with alcohol or products that cause drowsiness."
+    },
+    {
+     "pmid": null,
+     "doi": null,
+     "source": "Health Canada 5-HTP monograph (webprod.hc-sc.gc.ca/nhpid-bdipsn, monograph id 111 and mono_5htp_english.pdf). The site is blocked here: text seen only as extracts from two WebSearch calls restricted to that domain on 2026-12-29.",
+     "quote": "Not to exceed 300 milligrams per single dose"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "funding_or_coi on every Venter 2026 source; rows/sleep-quality/grade_reason",
+   "now": "'Not checked. Only the summary could be opened, and it does not mention funding.' The sleep row says the one clear win is 'a single new study'.",
+   "should_be": "funding_or_coi: 'Two of the five authors, including the first, are listed at NURA USA, a company that sells 5-HTP, on another trial they published. We couldn't open this paper to see who paid for it.' sleep-quality/grade_reason, add after 'a single new study': 'and two of its authors are linked to a company that sells 5-HTP'.",
+   "why": "The only clear win for Sleep Quality, Mood and Stress comes from this trial. A buyer would want to know. Seen only in search extracts of the sister mushroom trial (same authors, same size and design), so refuse it if the second reader can't see the same listing.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": null,
+     "source": "WebSearch extract of the authors' mushroom trial (preprints.org 202508.1899; longdom.org 1104023), 2026-12-29",
+     "quote": "NURA USA LLC, Irvine CA, USA"
+    },
+    {
+     "pmid": null,
+     "doi": null,
+     "source": "FoodNavigator-USA headline, 2021-07-12, from WebSearch",
+     "quote": "Good mood food? NURA USA targets food & beverage market with serotonin precursor 5-HTP"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Scite check pending: the day's Scite limit was used up. DOIs were checked in Ope",
+   "verdict": "settled",
+   "note": "All DOIs were compared with Retraction Watch on 2026-12-29."
+  },
+  {
+   "line": "Turner 2006, the main review of placebo-controlled depression trials, could only",
+   "verdict": "settled",
+   "note": "Read in full through Scite read_fulltext. Snippets were right: 27 studies, 11 double-blind with placebo, 7 favoring 5-HTP, 5 significant, no serotonin syndrome in about 870 people. It raises the count by two trials (c1); the letter stays C. Its tables did not come through, so the other small 1970s trials still have no result we can count."
+  },
+  {
+   "line": "Body Weight and Appetite: the kilograms lost in the Italian trials aren't in the",
+   "verdict": "accept",
+   "note": "No full paper could be opened (Cangiano 1992 and 1998, Ceci 1989 all closed). The page already says the size isn't known. With serious concerns the letter is C whether the effect is small or mixed."
+  },
+  {
+   "line": "van Praag 1982 is counted from a table in Jacobsen 2016, so its entry carries th",
+   "verdict": "accept",
+   "note": "Table and text of Jacobsen 2016 re-read in full: 10 people in each of 4 groups, 5-HTP beat placebo. The page is right."
+  },
+  {
+   "line": "Venter 2026 and Sanyaolu 2026 are in small journals not in PubMed and were read ",
+   "verdict": "accept",
+   "note": "Still summaries only. Sleep Quality at C rests on Venter; the page says so in the row."
+  },
+  {
+   "line": "Before launch: open the Venter 2026 paper (free at doi.org/10.17352/jfsnt.000059",
+   "verdict": "matters",
+   "note": "Site still blocked, Scite has only the summary. The real scores and the funding statement are unread. No letter would rise above what it is now, but if the paper is unsound Sleep Quality falls to D. Author links to a company that sells 5-HTP: see c3. A person can open doi.org/10.17352/jfsnt.000059."
+  },
+  {
+   "line": "Before launch: check Health Canada's 5-HTP monograph. Its page couldn't be opene",
+   "verdict": "matters",
+   "note": "Page itself still blocked, but search extracts of the official pages agree: don't use with scleroderma or antidepressants, may cause drowsiness, 300 mg per single dose. See c2. A person should open the monograph once to confirm the wording."
+  },
+  {
+   "line": "Evans 2023: the trial registry (NCT05216406) says NURA provided the 5-HTP. A rev",
+   "verdict": "accept",
+   "note": "University page not opened. The page only says a company supplied the product, which the registry supports."
+  },
+  {
+   "line": "Falling Asleep rests on a conference summary of 20 people. The full 2024 paper (",
+   "verdict": "accept",
+   "note": "Sutanto 2024 full paper is closed. One trial with no placebo pill stays D whatever its minutes show."
+  },
+  {
+   "line": "Mendlewicz 1980 and van Praag 1982 both gave a decarboxylase blocker only to the",
+   "verdict": "accept",
+   "note": "Confirmed in Jacobsen's table for van Praag 1982 (carbidopa in 5-HTP groups only). The row already says so."
+  },
+  {
+   "line": "Tincu 2022 (10.31925/farmacia.2022.2.18, 5-HTP in intensive care) says placebo i",
+   "verdict": "accept",
+   "note": "Leaving it out is the careful choice; it wouldn't change the letter."
+  },
+  {
+   "line": "Cummings 2021 (stopping supplements before surgery): we read only the summary, s",
+   "verdict": "accept",
+   "note": "The page calls it general advice and says nothing tested it for 5-HTP."
+  },
+  {
+   "line": "Preshaw 2008 (PMID 18390939) reports 5-HTP disturbing a urine test used to look ",
+   "verdict": "settled",
+   "note": "Hallin 2013 supports the same warning."
+  },
+  {
+   "line": "The sertraline case (Patel 2017) doesn't state how much 5-HTP the man took that ",
+   "verdict": "accept",
+   "note": "Linezolid letter still can't be opened (Scite has no text). The page says it was read from its record only. Caution holds."
+  },
+  {
+   "line": "TODO.md: 5-HTP: Health Canada monograph",
+   "verdict": "matters",
+   "note": "Same as the Health Canada line above. See c2."
+  },
+  {
+   "line": "TODO.md: Also read Venter 2026 (5-HTP) in full",
+   "verdict": "matters",
+   "note": "Same as the Venter line above. See c3."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.foodscigroup.us/articles/JFSNT-12-159.pdf",
+   "would_settle": "Venter 2026: real mood and sleep scores, who paid, conflicts",
+   "matters": true
+  },
+  {
+   "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/monoReq.do?id=111&lang=eng",
+   "would_settle": "Exact Health Canada doses and warnings (c2). A guessed id on this host was refused; the host is blocked",
+   "matters": true
+  },
+  {
+   "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/supplemented-foods/list-permitted-food-ingredients/information-ingredients-foods/decision-5-hydroxytryptophan.html",
+   "would_settle": "Why Health Canada doesn't allow 5-HTP in foods",
+   "matters": false
+  },
+  {
+   "url": "https://www.gastrojournal.org/article/S0016508522008289/pdf",
+   "would_settle": "Truyens 2022 mood, anxiety and stress scores in figures; the summary already says no difference",
+   "matters": false
+  }
+ ],
+ "newer_evidence": "No A or B rows. A PubMed search for 2025 to 2026 trials and reviews found nothing that changes a row (a sleep blend in 12 young footballers, a study of preschoolers with no placebo).",
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Read Turner 2006 through Scite and Quadbeck's summary on PubMed. Both give 5-HTP against the comparison group, and both favor 5-HTP. Count 10 to 12, people 428 to 454, letter still C (mixed, low consistency, serious concerns). Worded 'at least 5' because Turner doesn't say if van Praag 1972 used a helper drug. Noted in studies_basis that Turner has 5-HTP ahead in 7 of 11 trials, clearly in 5.",
+   "evidence_pmids": [
+    "16023217",
+    "6384815",
+    "4556909"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "partly",
+   "why": "My own searches returned the same Health Canada wording on scleroderma, drowsiness, driving and alcohol, and MedlinePlus also lists drowsiness, so those warnings went in without naming a site we couldn't open. Refused the 300 mg single-dose cap: the versions in the extracts disagree and the page is blocked. 'We couldn't confirm an official limit' stays true.",
+   "evidence_pmids": [
+    "6997735",
+    "301148"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "Three searches list Venter and Riddell at NURA USA LLC on the mushroom paper, which has the same trial number (CTRI/2024/02/063100) as the 5-HTP paper. Search and registry extracts show NURA sells 5-HTP. Who paid is still unread, and the note says so. The paper isn't in PubMed (DOI 10.17352/jfsnt.000059).",
+   "evidence_pmids": []
+  }
+ ]
+}

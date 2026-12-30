@@ -1,0 +1,3681 @@
+{
+ "slug": "fish-oil",
+ "name": "Fish Oil (Omega-3)",
+ "updated": "2026-12-29",
+ "rubric": "1.3",
+ "status": "reviewed",
+ "one_liner": "Worth it mainly if your triglycerides are high. For building muscle or losing fat, the research is weak or says no.",
+ "rows": [
+  {
+   "id": "triglycerides",
+   "claim": "Triglycerides",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "moderate",
+   "direction": "improves",
+   "studies": 86,
+   "studies_basis": "Wang 2023 dose-response meta-analysis: 86 of its 90 trials reported triglycerides. The paper counts studies here, not treatment groups.",
+   "participants": null,
+   "consistency": "high",
+   "quality": "good",
+   "grade": "A",
+   "grade_override": null,
+   "grade_reason": "Dozens of trials agree, higher doses do more, and Cochrane separately rates this result high certainty.",
+   "safety_label": null,
+   "effect_number": "-42.6 mg/dL at 2 g/day EPA+DHA (95% CI -53.4 to -31.8). At 1 g/day: -19.2 (-32.0 to -6.4). At 3 g/day: -68.9 (-98.4 to -39.4).",
+   "real_life": "For scale, 150 mg/dL is where triglycerides count as high. Two grams a day takes off roughly 40 points on average.",
+   "groups": [
+    {
+     "group": "High blood fats",
+     "finding": "About -50 mg/dL at 2 g/day (49 trials)."
+    },
+    {
+     "group": "Normal blood fats",
+     "finding": "About -27 mg/dL at 2 g/day (95% CI -45.8 to -8.9, 11 trials)."
+    },
+    {
+     "group": "BMI under 25",
+     "finding": "No clear drop at 2 g/day: -9.2 mg/dL (95% CI -23.6 to 5.1, 22 trials)."
+    }
+   ],
+   "dose": "2 to 3 g/day of actual EPA+DHA. 1 g/day does less.",
+   "duration": "Median 13 weeks",
+   "plain_english": "This is the one thing fish oil clearly does. Around 2 grams a day of real EPA+DHA lowers triglycerides, a type of fat in your blood, and more lowers them further. If you are lean and yours are normal, there may not be much to lower.",
+   "sources": [
+    {
+     "pmid": "37264945",
+     "doi": "10.1161/JAHA.123.029512",
+     "title": "Association Between Omega-3 Fatty Acid Intake and Dyslipidemia: A Continuous Dose-Response Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Wang",
+     "year": 2023,
+     "journal": "Journal of the American Heart Association",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "we found evidence of an approximately linear dose-response relationship for triglyceride and non-high-density lipoprotein cholesterol among the general population",
+     "funding_or_coi": "Macau Science and Technology Development Fund; authors report no disclosures"
+    },
+    {
+     "pmid": "32114706",
+     "doi": "10.1002/14651858.CD003177.pub5",
+     "title": "Omega-3 fatty acids for the primary and secondary prevention of cardiovascular disease",
+     "first_author": "Abdelhamid",
+     "year": 2020,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "except increasing LCn3 reduced triglycerides by ˜15% in a dose-dependent way (high-certainty evidence)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31422671",
+     "doi": "10.1161/CIR.0000000000000709",
+     "title": "Omega-3 Fatty Acids for the Management of Hypertriglyceridemia: A Science Advisory From the American Heart Association",
+     "first_author": "Skulas-Ray",
+     "year": 2019,
+     "journal": "Circulation",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "prescription n-3 FAs (EPA+DHA or EPA-only) at a dose of 4 g/d (>3 g/d total EPA+DHA) are an effective and safe option for reducing triglycerides",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A small 2025 trial (40 healthy young adults, 700 mg/day for 8 weeks) saw no change. The main review also found signs that small positive trials are over-represented.",
+   "counter_sources": [
+    {
+     "pmid": "41082976",
+     "doi": "10.1016/j.tjnut.2025.10.010",
+     "title": "Influence of Fish Consumption and ω-3 Supplementation on the ω-3 Index of Young Adults: A 2 × 2 Factorial Randomized Controlled Trial (YouFish Study)",
+     "first_author": "McMullan",
+     "year": 2025,
+     "journal": "The Journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no significant effects on blood lipids or hs-CRP.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "heart-disease",
+   "claim": "Heart Disease",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 43,
+   "studies_basis": "Cochrane 2020: 43 trials counted all cardiovascular events (heart attacks, strokes and similar combined). Only trials of 12 months or longer. Most used capsules, but some used enriched foods or diet advice, so the capsule-only count is a little lower.",
+   "participants": 140482,
+   "consistency": "moderate",
+   "quality": "good",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Regular-dose trials land close to no effect, while some prescription-dose trials show a clear benefit and others show none. Reviews split depending on which trials they include.",
+   "safety_label": null,
+   "effect_number": "RR 0.96 (95% CI 0.92 to 1.01), so not clearly different from placebo. A 2021 review with more high-dose trials: RR 0.95 (0.92 to 0.98, 17 trials).",
+   "real_life": "In the biggest trial of generally healthy adults, 386 of about 12,900 people on omega-3 had an event over 5 years, against 419 of about 12,900 on placebo.",
+   "groups": [
+    {
+     "group": "Healthy adults, 840 mg/day (VITAL)",
+     "finding": "No clear benefit: HR 0.92 (95% CI 0.80 to 1.06) in 25,871 people over about 5 years."
+    },
+    {
+     "group": "Diabetes without heart disease (ASCEND)",
+     "finding": "No clear benefit: 8.9% vs 9.2% had an event over about 7 years."
+    },
+    {
+     "group": "Prescription EPA, 4 g/day, high-risk patients (REDUCE-IT)",
+     "finding": "Fewer events: 17.2% vs 22.0% (HR 0.75, 95% CI 0.68 to 0.83). The placebo was mineral oil, which may have made the drug look better."
+    },
+    {
+     "group": "Prescription EPA+DHA, 4 g/day, high-risk patients (STRENGTH)",
+     "finding": "No benefit: 12.0% vs 12.2% (HR 0.99, 95% CI 0.90 to 1.09)."
+    },
+    {
+     "group": "Prescription EPA, 1.8 g/day, Japanese heart patients (RESPECT-EPA)",
+     "finding": "Leaned positive but not clear: HR 0.79 (95% CI 0.62 to 1.00, P=0.055). Nobody was blinded."
+    }
+   ],
+   "dose": "0.5 to over 5 g/day across trials; 840 mg/day in VITAL",
+   "duration": "1 to 7 years",
+   "plain_english": "Taking a normal fish oil capsule probably does not do much for overall heart risk if you are healthy. Tens of thousands of people took it for years and ended up close to the placebo group. One big trial of a prescription-strength version cut heart events by a quarter, and another one did nothing, so experts still argue about it.",
+   "sources": [
+    {
+     "pmid": "32114706",
+     "doi": "10.1002/14651858.CD003177.pub5",
+     "title": "Omega-3 fatty acids for the primary and secondary prevention of cardiovascular disease",
+     "first_author": "Abdelhamid",
+     "year": 2020,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "cardiovascular events (RR 0.96, 95% CI 0.92 to 1.01; 140,482 participants; 17,619 people experienced events in 43 RCTs; high-certainty evidence)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30415637",
+     "doi": "10.1056/NEJMoa1811403",
+     "title": "Marine n-3 Fatty Acids and Prevention of Cardiovascular Disease and Cancer",
+     "first_author": "Manson",
+     "year": 2019,
+     "journal": "The New England journal of medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Supplementation with n-3 fatty acids did not result in a lower incidence of major cardiovascular events or cancer than placebo.",
+     "funding_or_coi": "National Institutes of Health and others (per abstract)"
+    },
+    {
+     "pmid": "30146932",
+     "doi": "10.1056/NEJMoa1804989",
+     "title": "Effects of n-3 Fatty Acid Supplements in Diabetes Mellitus",
+     "first_author": "ASCEND Study Collaborative Group",
+     "year": 2018,
+     "journal": "The New England journal of medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "there was no significant difference in the risk of serious vascular events between those who were assigned to receive n-3 fatty acid supplementation and those who were assigned to receive placebo",
+     "funding_or_coi": "British Heart Foundation and others (per abstract)"
+    },
+    {
+     "pmid": "30415628",
+     "doi": "10.1056/NEJMoa1812792",
+     "title": "Cardiovascular Risk Reduction with Icosapent Ethyl for Hypertriglyceridemia",
+     "first_author": "Bhatt",
+     "year": 2019,
+     "journal": "The New England journal of medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the risk of ischemic events, including cardiovascular death, was significantly lower among those who received 2 g of icosapent ethyl twice daily than among those who received placebo",
+     "funding_or_coi": "Funded by Amarin Pharma, the maker of the drug tested"
+    },
+    {
+     "pmid": "33190147",
+     "doi": "10.1001/jama.2020.22258",
+     "title": "Effect of High-Dose Omega-3 Fatty Acids vs Corn Oil on Major Adverse Cardiovascular Events in Patients at High Cardiovascular Risk: The STRENGTH Randomized Clinical Trial",
+     "first_author": "Nicholls",
+     "year": 2020,
+     "journal": "JAMA",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "These findings do not support use of this omega-3 fatty acid formulation to reduce major adverse cardiovascular events in high-risk patients.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38873793",
+     "doi": "10.1161/CIRCULATIONAHA.123.065520",
+     "title": "Randomized Trial for Evaluation in Secondary Prevention Efficacy of Combination Therapy-Statin and Eicosapentaenoic Acid (RESPECT-EPA)",
+     "first_author": "Miyauchi",
+     "year": 2024,
+     "journal": "Circulation",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Icosapent ethyl treatment resulted in a numerically lower risk of cardiovascular events that did not reach statistical significance",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "For a benefit: a 38-trial review found slightly fewer major events, mostly from EPA-only drugs (RR 0.78 vs 0.99 for EPA+DHA). Against REDUCE-IT: inflammation and LDL markers rose in its mineral oil placebo group, and a Danish cohort found the placebo oils explain part of the gap with STRENGTH, but not all of it.",
+   "counter_sources": [
+    {
+     "pmid": "34505026",
+     "doi": "10.1016/j.eclinm.2021.100997",
+     "title": "Effect of omega-3 fatty acids on cardiovascular outcomes: A systematic review and meta-analysis",
+     "first_author": "Khan",
+     "year": 2021,
+     "journal": "EClinicalMedicine",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "major adverse cardiovascular events (MACE) (RR, 0.95 [0.92-0.98]; p = 0.002)",
+     "funding_or_coi": "None (stated in abstract); several authors have ties to Amarin, maker of prescription EPA (stated in full text)"
+    },
+    {
+     "pmid": "35762321",
+     "doi": "10.1161/CIRCULATIONAHA.122.059410",
+     "title": "Effects of Randomized Treatment With Icosapent Ethyl and a Mineral Oil Comparator on Interleukin-1β, Interleukin-6, C-Reactive Protein, Oxidized Low-Density Lipoprotein Cholesterol, Homocysteine, Lipoprotein(a), and Lipoprotein-Associated Phospholipase A2: A REDUCE-IT Biomarker Substudy",
+     "first_author": "Ridker",
+     "year": 2022,
+     "journal": "Circulation",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The effect of these findings on interpretation of the overall risk reductions in clinical events observed within REDUCE-IT is uncertain.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34455435",
+     "doi": "10.1093/eurheartj/ehab555",
+     "title": "A possible explanation for the contrasting results of REDUCE-IT vs. STRENGTH: cohort study mimicking trial designs",
+     "first_author": "Doi",
+     "year": 2021,
+     "journal": "European heart journal",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "The contrasting results of REDUCE-IT vs. STRENGTH can partly be explained by a difference in the effect of comparator oils (mineral vs. corn)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "heart-attack",
+   "claim": "Heart Attack",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 20,
+   "studies_basis": "Khan 2021 meta-analysis: 20 trials reported non-fatal heart attacks (2,989 of them). The review had 38 trials in total.",
+   "participants": 125611,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "The D follows Examine's rating. The reviews we read are kinder: several find a small drop in heart attacks. But part of it comes from high-dose prescription EPA, and with ordinary EPA+DHA the drop is smaller.",
+   "safety_label": null,
+   "effect_number": "Non-fatal heart attack: RR 0.87 (95% CI 0.81 to 0.93)",
+   "real_life": "At best, roughly 3 fewer heart attacks for every 1,000 people taking it for a year. Many of those trials were in people already at high risk, so expect less if you are young and healthy.",
+   "groups": [
+    {
+     "group": "EPA+DHA products",
+     "finding": "Smaller drop: RR 0.92 (95% CI 0.85 to 1.00)."
+    },
+    {
+     "group": "EPA-only products (mostly prescription)",
+     "finding": "Bigger drop: RR 0.72 (95% CI 0.62 to 0.84)."
+    },
+    {
+     "group": "Generally healthy older adults, 840 mg/day (VITAL)",
+     "finding": "Fewer heart attacks: HR 0.72 (95% CI 0.59 to 0.90). This was a side result in a trial whose main result was not clear."
+    }
+   ],
+   "dose": "0.4 to 5.5 g/day EPA+DHA",
+   "duration": "1 year or longer, median 2 years",
+   "plain_english": "Don't count on store-bought fish oil to prevent a heart attack. Some reviews do find a small drop, but the strongest results come from prescription EPA in high-risk patients. If your doctor prescribed omega-3, keep taking it. All heart problems combined are in the Heart Disease row.",
+   "sources": [
+    {
+     "pmid": "34505026",
+     "doi": "10.1016/j.eclinm.2021.100997",
+     "title": "Effect of omega-3 fatty acids on cardiovascular outcomes: A systematic review and meta-analysis",
+     "first_author": "Khan",
+     "year": 2021,
+     "journal": "EClinicalMedicine",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Omega-3 FA was associated with reducing non-fatal MI (-2.7 incident cases per 1000 person-years [-3.9, -1.4]; RR, 0.87 [0.81–0.93]; p = 0.0001; moderate certainty",
+     "funding_or_coi": "None (stated in abstract); several authors have ties to Amarin, maker of prescription EPA (stated in full text)"
+    },
+    {
+     "pmid": "32951855",
+     "doi": "10.1016/j.mayocp.2020.08.034",
+     "title": "Effect of Omega-3 Dosage on Cardiovascular Outcomes: An Updated Meta-Analysis and Meta-Regression of Interventional Trials",
+     "first_author": "Bernasconi",
+     "year": 2021,
+     "journal": "Mayo Clinic proceedings",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Supplementation was associated with reduced risk of MI (relative risk [RR], 0.87; 95% CI, 0.80 to 0.96), high certainty number needed to treat (NNT) of 272",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38869144",
+     "doi": "10.1093/eurjpc/zwae184",
+     "title": "Effects of omega-3 fatty acids on coronary revascularization and cardiovascular events: a meta-analysis",
+     "first_author": "Dinu",
+     "year": 2024,
+     "journal": "European journal of preventive cardiology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "MI (0.89, 95% CI 0.81-0.98; P = 0.02; P-heterogeneity = 0.06; I2 = 41%)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40032221",
+     "doi": "10.1016/j.ajcnut.2025.02.028",
+     "title": "A Bayesian analysis of the VITAL trial: effects of ω-3 fatty acid supplementation on cardiovascular events",
+     "first_author": "Hamaya",
+     "year": 2025,
+     "journal": "The American journal of clinical nutrition",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "daily ω-3 FA supplementation robustly lowers risk of coronary events but not stroke",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30415637",
+     "doi": "10.1056/NEJMoa1811403",
+     "title": "Marine n-3 Fatty Acids and Prevention of Cardiovascular Disease and Cancer",
+     "first_author": "Manson",
+     "year": 2019,
+     "journal": "The New England journal of medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "for total myocardial infarction, 0.72 (95% CI, 0.59 to 0.90)",
+     "funding_or_coi": "National Institutes of Health and others (per abstract)"
+    }
+   ],
+   "counter_evidence": "STRENGTH, a very large EPA+DHA trial, found no benefit on major heart events. A 2026 review of high-dose EPA only found fewer heart attacks after leaving STRENGTH out. Cochrane's pool of 23 trials, counting all heart attacks, fatal or not, found a smaller drop that was not clear: RR 0.95 (95% CI 0.88 to 1.03).",
+   "counter_sources": [
+    {
+     "pmid": "33190147",
+     "doi": "10.1001/jama.2020.22258",
+     "title": "Effect of High-Dose Omega-3 Fatty Acids vs Corn Oil on Major Adverse Cardiovascular Events in Patients at High Cardiovascular Risk: The STRENGTH Randomized Clinical Trial",
+     "first_author": "Nicholls",
+     "year": 2020,
+     "journal": "JAMA",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "These findings do not support use of this omega-3 fatty acid formulation to reduce major adverse cardiovascular events in high-risk patients.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42070013",
+     "doi": "10.1007/s40256-026-00798-5",
+     "title": "Formulation-Specific Cardiovascular Outcomes with High-Dose Eicosapentaenoic Acid: A Systematic Review and Meta-analysis",
+     "first_author": "Faheem",
+     "year": 2026,
+     "journal": "American journal of cardiovascular drugs : drugs, devices, and other interventions",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Overall effects on recurrent myocardial infarction and revascularization were not statistically significant, but both became significant after exclusion of STRENGTH",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32114706",
+     "doi": "10.1002/14651858.CD003177.pub5",
+     "title": "Omega-3 fatty acids for the primary and secondary prevention of cardiovascular disease",
+     "first_author": "Abdelhamid",
+     "year": 2020,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Meta-analyses suggested that increasing LCn3 fats resulted in a small reduction in total MI (RR 0.95, 95% CI 0.88 to 1.03",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "blood-pressure",
+   "claim": "Blood Pressure",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 64,
+   "studies_basis": "Zhang 2022 dose-response meta-analysis: 71 trials with 4,973 people, of which 64 tested supplements and 7 used food. The number shown is the 64, and so is the measured drop. The group results cover all 71.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Trials averaging 10 weeks show a small drop, but longer ones show less. In 15 trials lasting a year or more, with over 34,000 people, Cochrane saw no change.",
+   "safety_label": null,
+   "effect_number": "At 2 g/day EPA+DHA: top number -2.6 mmHg (95% CI -3.6 to -1.6), bottom number -1.8 mmHg (-2.5 to -1.1)",
+   "real_life": "About 2 to 3 points off the top number in short trials. You would not feel it, and a home cuff can easily wobble by more than that.",
+   "groups": [
+    {
+     "group": "High blood pressure",
+     "finding": "Bigger drop at 2 g/day: top number -4.0 mmHg (95% CI -5.3 to -2.7, 16 trials)."
+    },
+    {
+     "group": "No high blood pressure",
+     "finding": "Smaller drop at 2 g/day: top number -2.2 mmHg (95% CI -3.3 to -1.1, 55 trials)."
+    },
+    {
+     "group": "Trials of 12 weeks or longer",
+     "finding": "Smaller drop at 2 g/day: top number -1.3 mmHg (95% CI -2.4 to -0.2, 29 trials)."
+    },
+    {
+     "group": "Under 45",
+     "finding": "No clear drop in the top number at 2 g/day: -1.5 mmHg (95% CI -3.5 to 0.5, 21 trials). The bottom number did drop: -1.8 mmHg (95% CI -2.9 to -0.6, 22 trials)."
+    }
+   ],
+   "dose": "2 to 3 g/day EPA+DHA. Going higher did not add more overall.",
+   "duration": "Average 10 weeks",
+   "plain_english": "In short trials, fish oil lowers blood pressure by a couple of points, and by more if yours is already high. Longer trials saw less, and trials lasting a year or more saw no drop at all. It does not replace blood pressure treatment.",
+   "sources": [
+    {
+     "pmid": "35647665",
+     "doi": "10.1161/JAHA.121.025071",
+     "title": "Omega-3 Polyunsaturated Fatty Acids Intake and Blood Pressure: A Dose-Response Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Zhang",
+     "year": 2022,
+     "journal": "Journal of the American Heart Association",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "the optimal combined intake of omega-3 fatty acids for BP lowering is likely between 2 g/d and 3 g/d",
+     "funding_or_coi": "Macau Science and Technology Development Fund and Macau University of Science and Technology; authors report no disclosures"
+    },
+    {
+     "pmid": "36061895",
+     "doi": "10.3389/fnut.2022.985451",
+     "title": "The beneficial effects of omega-3 polyunsaturated fatty acids on controlling blood pressure: An umbrella meta-analysis",
+     "first_author": "Musazadeh",
+     "year": 2022,
+     "journal": "Frontiers in nutrition",
+     "type": "umbrella review",
+     "read": "full_text",
+     "finding_quote": "significant reductions in both systolic (ES = -1.19 mmHg; 95% CI: -1.76, -0.62, p < 0.001) and diastolic blood pressure",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Cochrane, looking only at trials of 12 months or longer, found no change in the top number: 0.02 mmHg (95% CI -0.32 to 0.35, 15 trials, over 34,000 people). A 2022 review of reviews put the average drop at 1.2 points, less than the 2 we count as mattering.",
+   "counter_sources": [
+    {
+     "pmid": "32114706",
+     "doi": "10.1002/14651858.CD003177.pub5",
+     "title": "Omega-3 fatty acids for the primary and secondary prevention of cardiovascular disease",
+     "first_author": "Abdelhamid",
+     "year": 2020,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Meta-analysis suggested little or no effect of LCn3 on systolic (MD 0.02 mmHg, 95% CI −0.32 to 0.35",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "inflammation",
+   "claim": "Inflammation",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 50,
+   "studies_min": true,
+   "studies_basis": "Counted by hand from the study table in Li 2014: 50 trials of fish, krill, seal or algae oil supplements measured CRP, a common blood marker of inflammation. Two reports of one Alzheimer's trial count once. Fish meals and foods with added fish oil are left out. The table does not give each trial's result, so we confirmed which trials count, not how each one turned out. The review stops in 2013, so the real number is higher. A 2026 review covers 96 trials but its summary does not say how many measured CRP.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": "Tony's call (2026-12-30): \"change all of the fish oil, magnesium, and the anxiety vitamin D\" to match Examine. The rules give a C. Don't move it back in a later check.",
+   "grade_reason": "The B follows Examine's rating for CRP, a blood marker of inflammation. One review found a drop of 0.32 mg/L. Another, of nine large trials, found 0.27, and only 0.13 without the trial that used mineral oil as its placebo. People who were overweight saw no clear change.",
+   "safety_label": null,
+   "effect_number": "CRP: 0.27 mg/L lower (95% CI 0.01 to 0.52) in a 2024 review of 9 large trials, against 0.65 lower with statins. Without the trial that used a mineral oil placebo: 0.13 lower (95% CI 0.06 to 0.19). A 2023 review of people with metabolic syndrome or heart disease: 0.32 lower (95% CI 0.14 to 0.50). A 2022 review of 32 reviews: effect size -0.40 (95% CI -0.56 to -0.24), units not given. Healthy people: about 16% lower (95% CI 8% to 24%), 12 trials counted by hand.",
+   "real_life": "In a review of nine large trials, omega-3s lowered CRP by less than half as much as statins do. Without one trial whose placebo seemed to raise CRP, it was about a fifth as much. If your CRP is already low, you wouldn't notice anything.",
+   "groups": [
+    {
+     "group": "Healthy adults",
+     "finding": "CRP about 16% lower than placebo."
+    },
+    {
+     "group": "Heart disease or high heart risk",
+     "finding": "CRP 0.13 to 0.32 mg/L lower across two reviews. In the nine large trials, four used prescription-type omega-3 at 2 to 4 g/day, so the result may not match a regular capsule."
+    },
+    {
+     "group": "Overweight and obesity",
+     "finding": "A 2025 review found no significant CRP drop."
+    }
+   ],
+   "dose": "1 to 3 g/day EPA+DHA gave the most consistent results",
+   "duration": "2 weeks to 6 months",
+   "plain_english": "Fish oil may lower CRP, a blood marker of inflammation, a little. It's a small drop on a lab test, so it doesn't promise less pain or faster recovery. It looks clearer in people who already have a health problem.",
+   "sources": [
+    {
+     "pmid": "24505395",
+     "doi": "10.1371/journal.pone.0088103",
+     "title": "Effect of marine-derived n-3 polyunsaturated fatty acids on C-reactive protein, interleukin 6 and tumor necrosis factor α: a meta-analysis",
+     "first_author": "Li",
+     "year": 2014,
+     "journal": "PloS one",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Marine-derived n-3 PUFAs supplementation had a significant lowering effect on CRP, IL-6 and TNF-α level.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41568426",
+     "doi": "10.1080/10408398.2026.2615693",
+     "title": "Role of the EPA: DHA dosing ratio in omega-3 supplements on blood fatty acid profiles and inflammation: a systematic review and meta-analysis",
+     "first_author": "Khabir",
+     "year": 2026,
+     "journal": "Critical reviews in food science and nutrition",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "EPA+DHA doses of 1-3 g/day were associated with the most consistent reductions in CRP, TNF-α, and IL-6.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38373008",
+     "doi": "10.1093/cvr/cvae034",
+     "title": "Effect of lipid-lowering therapies on C-reactive protein levels: a comprehensive meta-analysis of randomized controlled trials.",
+     "first_author": "Xie",
+     "year": 2024,
+     "journal": "Cardiovascular research",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "omega-3 fatty acids [omega3FAs, -0.27 (-0.52 to -0.01)]",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35914448",
+     "doi": "10.1016/j.intimp.2022.109104",
+     "title": "Efficacy of the omega-3 fatty acids supplementation on inflammatory biomarkers: An umbrella meta-analysis.",
+     "first_author": "Kavyani",
+     "year": 2022,
+     "journal": "International immunopharmacology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "n-3 PUFA supplementation significantly reduced serum C-reactive protein (CRP) (ES = -0.40; 95 % CI: -0.56, -0.24, p < 0.001",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37222574",
+     "doi": "10.1080/10408398.2023.2212817",
+     "title": "Does omega-3 PUFAs supplementation improve metabolic syndrome and related cardiovascular diseases? A systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Wang",
+     "year": 2023,
+     "journal": "Critical reviews in food science and nutrition",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "C-reactive protein (CRP) (WMD: -0.32 mg/l; 95% CI: -0.50, -0.14; p < 0.001)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2025 review of 40 trials found no significant CRP drop in people who were overweight, and a 2025 trial in healthy young adults (700 mg/day) saw no change.",
+   "counter_sources": [
+    {
+     "pmid": "40263171",
+     "doi": "10.1007/s10787-025-01744-8",
+     "title": "Dose-dependent effects of omega-3 polyunsaturated fatty acids on C-reactive protein concentrations in cardiometabolic disorders: a dose-response meta-analysis of randomized clinical trials",
+     "first_author": "Amlashi",
+     "year": 2025,
+     "journal": "Inflammopharmacology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The meta-analysis results did not show any significant reduction of CRP in overweight and obese participants",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41082976",
+     "doi": "10.1016/j.tjnut.2025.10.010",
+     "title": "Influence of Fish Consumption and ω-3 Supplementation on the ω-3 Index of Young Adults: A 2 × 2 Factorial Randomized Controlled Trial (YouFish Study)",
+     "first_author": "McMullan",
+     "year": 2025,
+     "journal": "The Journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no significant effects on blood lipids or hs-CRP.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-soreness",
+   "claim": "Muscle Soreness",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 25,
+   "studies_basis": "Yaghoobi 2026 is the largest review: 32 of its 43 studies measured soreness. Up to 5 were not randomized and 2 used mussel oil, so at least 25 are randomized trials of fish oil or similar omega-3. It is a floor. Lv 2020 pooled 9 trials. Its 12 trials include one of a plant extract (purslane) and one of mussel oil, but dropping any single trial did not change its result.",
+   "participants": 301,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "Two reviews that combined placebo trials both find less soreness, and 19 of 32 studies agree. The size is about 1 point out of 10, short of the 1.4 people clearly notice. Many trials are small, results vary, and the 2020 reviewers rate the proof as low certainty.",
+   "safety_label": null,
+   "effect_number": "-0.93 points on a 0 to 10 soreness scale (95% CI -1.44 to -0.42), 9 trials, two days after exercise. Newer review: Hedges' g -0.75 (95% CI -1.14 to -0.36), 9 trials.",
+   "real_life": "About 1 point less sore out of 10. The reviewers say 1.4 is the smallest change people tend to notice.",
+   "groups": [
+    {
+     "group": "Taking it 6 weeks or longer at 2 g/day or more",
+     "finding": "Showed the strongest results in one 2026 review, especially in recreational athletes. Two other reviews couldn't find a dose or length that works best."
+    }
+   ],
+   "dose": "Varies a lot between trials. One review saw the best results at 2 g/day or more EPA+DHA",
+   "duration": "Most trials ran 3 to 8 weeks. No clear best length",
+   "plain_english": "You might be a bit less sore after a hard session, by about 1 point out of 10. That is small enough that you may not notice. Most trials gave it every day for weeks, and the reviews can't say yet which dose or length works best.",
+   "sources": [
+    {
+     "pmid": "32382573",
+     "doi": "10.1155/2020/8062017",
+     "title": "Omega-3 Polyunsaturated Fatty Acid Supplementation for Reducing Muscle Soreness after Eccentric Exercise: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Lv",
+     "year": 2020,
+     "journal": "BioMed research international",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Low quality of evidence suggested that n‐3 PUFA supplementation was associated with significantly reduced DOMS after eccentric exercise, but the reduction in pain was unlikely to be clinically important.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42124047",
+     "doi": "10.3390/nu18091447",
+     "title": "Effects of LC n-3 PUFA Supplementation on Muscle Pain, Function, and Damage Markers in Healthy Young to Middle-Aged Adults Following Acute or Chronic Exercise: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Yaghoobi",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The pooled random-effects REML analysis showed a moderate-to-large effect (Hedges’ g = −0.75; 95% CI: −1.14 to −0.36; p < 0.001).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41891174",
+     "doi": "10.1096/fj.202504783R",
+     "title": "Effects of Omega-3 Supplementation on Inflammation and Recovery in Sports: A Meta-Analysis",
+     "first_author": "Li",
+     "year": 2026,
+     "journal": "FASEB journal : official publication of the Federation of American Societies for Experimental Biology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "doses of 2 g/day or more of mixed EPA + DHA, with a minimum duration of 6 weeks of administration, produced the strongest effects, especially among recreational athletes rather than elite athletes",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The 2020 review says the drop is too small to matter in practice. The 2026 review calls the wider recovery picture equivocal: 12 of 32 studies found no change in soreness and 1 found more. Its combined number used only 9 trials, and 6 of them came from two labs. Two newer trials didn't help: 18 men were just as sore, and 43 older adults recovered no better.",
+   "counter_sources": [
+    {
+     "pmid": "42124047",
+     "doi": "10.3390/nu18091447",
+     "title": "Effects of LC n-3 PUFA Supplementation on Muscle Pain, Function, and Damage Markers in Healthy Young to Middle-Aged Adults Following Acute or Chronic Exercise: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Yaghoobi",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The effect of LC n-3 PUFA supplementation on recovery outcomes was equivocal, with significant methodological limitations noted across the literature.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42998283",
+     "doi": "10.1093/ageing/afag323",
+     "title": "Eight-week omega-3 polyunsaturated fatty acid supplementation alters but does not attenuate exercise-induced muscle damage in older adults: a randomised controlled trial",
+     "first_author": "Li",
+     "year": 2026,
+     "journal": "Age and ageing",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "n-3 PUFA supplementation did not improve functional recovery, but different molecular response patterns were observed.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41826682",
+     "doi": "10.1038/s41598-026-44339-1",
+     "title": "Improved muscle recovery after omega-3 supplementation is associated with increased oxylipin availability",
+     "first_author": "Miranda-Fuentes",
+     "year": 2026,
+     "journal": "Scientific reports",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no differences in muscles soreness between groups.",
+     "funding_or_coi": null
+    }
+   ],
+   "studies_min": true
+  },
+  {
+   "id": "muscle-mass",
+   "claim": "Muscle Mass",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 11,
+   "studies_basis": "Delpino 2021 meta-analysis: 11 trials of lean body mass in the general population.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Eleven trials pooled show no gain in lean mass, and newer reviews in healthy adults, older adults and dieters agree.",
+   "safety_label": null,
+   "effect_number": "No significant effect in any pooled analysis. In healthy adults only (4 trials): SMD 0.26 (95% CI -1.14 to 1.66), very uncertain.",
+   "real_life": "No measurable extra muscle.",
+   "groups": [
+    {
+     "group": "Adults over 55",
+     "finding": "No clear gain: SMD 0.09 (95% CI -0.10 to 0.28)."
+    },
+    {
+     "group": "People dieting",
+     "finding": "Did not protect muscle: SMD 0.12 (95% CI -0.14 to 0.37, 6 trials)."
+    },
+    {
+     "group": "Healthy, active adults over 70, 1 g/day for 3 years",
+     "finding": "No benefit for muscle mass or for preventing muscle loss with age."
+    }
+   ],
+   "dose": "Varies",
+   "duration": "Weeks to 3 years",
+   "plain_english": "Fish oil does not build muscle. Trials keep finding no real difference in lean mass, with or without lifting. Your training, protein and total food matter far more.",
+   "sources": [
+    {
+     "pmid": "34330453",
+     "doi": "10.1016/j.clnesp.2021.05.002",
+     "title": "Supplementation with omega-3 and lean body mass in the general population: A systematic review and meta-analysis",
+     "first_author": "Delpino",
+     "year": 2021,
+     "journal": "Clinical nutrition ESPEN",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Omega-3 supplementation had no significant effect on lean body mass compared to placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42735611",
+     "doi": "10.1016/j.nut.2026.113378",
+     "title": "Omega-3 supplementation shows no clear benefit for fat-free mass or muscle strength in healthy adults: a systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Silva",
+     "year": 2027,
+     "journal": "Nutrition (Burbank, Los Angeles County, Calif.)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Current evidence is insufficient to conclude that n-3 FAs supplementation improves FFM or muscle strength in healthy adults.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40201561",
+     "doi": "10.1002/fsn3.70108",
+     "title": "Effects of Long-Chain n-3 Fatty Acids Supplementation During Caloric Restriction on Body Composition in Overweight and Obese Adults: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Alblaji",
+     "year": 2025,
+     "journal": "Food science & nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "neither attenuates the decline in fat-free mass nor enhances the reduction in fat mass",
+     "funding_or_coi": "Authors declare no conflicts of interest"
+    },
+    {
+     "pmid": "39565152",
+     "doi": "10.1111/jgs.19266",
+     "title": "Effect of vitamin D, omega-3 supplementation, or a home exercise program on muscle mass and sarcopenia: DO-HEALTH trial",
+     "first_author": "Eggimann",
+     "year": 2025,
+     "journal": "Journal of the American Geriatrics Society",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "None of the treatments individually or in combination had a benefit on ALMI change compared to control over 3 years",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2023 review of older adults noted 3 trials where thigh muscle grew, but it was too little data to pool. Another found a non-significant +0.33 kg of lean mass (95% CI -0.35 to 1.00).",
+   "counter_sources": [
+    {
+     "pmid": "33485255",
+     "doi": "10.1016/j.plefa.2021.102249",
+     "title": "Effect of n-3 polyunsaturated fatty acid supplementation on muscle mass and function with aging: A meta-analysis of randomized controlled trials^✰^",
+     "first_author": "Ma",
+     "year": 2021,
+     "journal": "Prostaglandins, leukotrienes, and essential fatty acids",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "However, there was no significant improvement in the subjects' muscle mass.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37630768",
+     "doi": "10.3390/nu15163579",
+     "title": "The Effect of Long Chain n-3 Fatty Acid Supplementation on Muscle Strength in Older Adults: A Systematic Review and Meta-Analysis",
+     "first_author": "Timraz",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "supplementation with LCn-3 PUFA did not have a significant impact on grip strength",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-strength",
+   "claim": "Muscle Strength",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 8,
+   "studies_basis": "Newest meta-analysis in healthy adults (PMID 42735611): 8 trials of muscle strength. More trials exist in adults over 55, but we could not check how many overlap, so 8 is a minimum.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "B",
+   "grade_override": "Tony's call (2026-12-30), from the grade review. The rules give a C. Don't move it back in a later check.",
+   "grade_reason": "The B follows Examine's rating. Reviews point different ways. Eight trials in healthy adults average out to zero, while others find a gain, from tiny in one to modest leg strength in older adults. Three trials lasting 2 to 3 years found nothing.",
+   "safety_label": null,
+   "effect_number": "Healthy adults: SMD -0.02 (95% CI -0.38 to 0.34, 8 trials), very low certainty. Another review of healthy adults: 0.12 (0.01 to 0.24). Adults over 55, legs: 0.54 (0.33 to 0.75); upper body: 0.05 (-0.04 to 0.13).",
+   "real_life": "One review found about 1.2 kg more grip strength. That is a small gain, and other reviews did not see it.",
+   "groups": [
+    {
+     "group": "Adults over 55",
+     "finding": "Reviews disagree. One found moderately better leg strength but not upper body, and the leg gain faded in people who also lifted once a weaker trial was left out. Another found no clear change in grip strength."
+    },
+    {
+     "group": "The longest trials",
+     "finding": "Two 3-year trials in adults 70 and over, one with about 1,700 people and one with about 2,150, found no difference in grip strength or getting out of a chair."
+    },
+    {
+     "group": "Added to an exercise program",
+     "finding": "One review found a gain in lower-body strength that only just beats chance."
+    },
+    {
+     "group": "Young lifters",
+     "finding": "One tiny trial (21 finishers, 10 weeks): bench press went up 17.7% vs 9.7%. Too small to rely on."
+    }
+   ],
+   "dose": "Varies",
+   "duration": "Weeks to 3 years",
+   "plain_english": "If you are young and healthy, fish oil does not clearly make you stronger. In people over 55, some reviews found stronger legs or a slightly better grip, and others found nothing. Two 3-year trials in older adults saw no difference. Do not buy it for your bench press.",
+   "sources": [
+    {
+     "pmid": "42735611",
+     "doi": "10.1016/j.nut.2026.113378",
+     "title": "Omega-3 supplementation shows no clear benefit for fat-free mass or muscle strength in healthy adults: a systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Silva",
+     "year": 2027,
+     "journal": "Nutrition (Burbank, Los Angeles County, Calif.)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Current evidence is insufficient to conclude that n-3 FAs supplementation improves FFM or muscle strength in healthy adults.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38488491",
+     "doi": "10.1210/clinem/dgae150",
+     "title": "Effects of Supplemental Vitamin D3, Omega-3 Fatty Acids on Physical Performance Measures in the VITamin D and OmegA-3 TriaL",
+     "first_author": "Chou",
+     "year": 2024,
+     "journal": "The Journal of clinical endocrinology and metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Neither supplemental vitamin D3 nor marine omega-3 fatty acids for 2 years improved physical performance in this generally healthy adult population.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40054416",
+     "doi": "10.1016/j.jnha.2025.100528",
+     "title": "Effects of vitamin D3, omega-3 fatty acids and a simple home exercise program on change in physical activity among generally healthy and active older adults: The 3-year DO-HEALTH trial.",
+     "first_author": "Hussein",
+     "year": 2025,
+     "journal": "The journal of nutrition, health & aging",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Vitamin D3, omega-3s or SHEP did not improve physical function.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2023 review of healthy adults found a very small gain (SMD 0.12). Another found +1.17 kg grip strength (95% CI 0.27 to 2.08), and a third found stronger legs in older adults. A small lifting trial and an exercise review also lean positive.",
+   "counter_sources": [
+    {
+     "pmid": "36811583",
+     "doi": "10.1016/j.advnut.2022.11.005",
+     "title": "The Influence of n-3PUFA Supplementation on Muscle Strength, Mass, and Function: A Systematic Review and Meta-Analysis",
+     "first_author": "Santo André",
+     "year": 2023,
+     "journal": "Advances in nutrition (Bethesda, Md.)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "it showed a very small albeit significant positive effect on muscle strength (SMD = 0.12 [95% CI: 0.006, 0.24], P = 0.04)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35684018",
+     "doi": "10.3390/nu14112221",
+     "title": "Effects of Omega-3 Supplementation Alone and Combined with Resistance Exercise on Skeletal Muscle in Older Adults: A Systematic Review and Meta-Analysis",
+     "first_author": "Cornish",
+     "year": 2022,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Supplementing with ω-3 fatty acids may improve the lower-body strength and functionality in older adults.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33485255",
+     "doi": "10.1016/j.plefa.2021.102249",
+     "title": "Effect of n-3 polyunsaturated fatty acid supplementation on muscle mass and function with aging: A meta-analysis of randomized controlled trials^✰^",
+     "first_author": "Ma",
+     "year": 2021,
+     "journal": "Prostaglandins, leukotrienes, and essential fatty acids",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "n-3 PUFA supplementation significantly increased the grip strength (1.17 kg; 95% CI: 0.27, 2.08 kg)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39848543",
+     "doi": "10.1016/j.clnesp.2025.01.022",
+     "title": "The combined effects of omega-3 polyunsaturated fatty acid supplementation and exercise training on body composition and cardiometabolic health in adults: A systematic review and meta-analysis",
+     "first_author": "Khalafi",
+     "year": 2025,
+     "journal": "Clinical nutrition ESPEN",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "lower-body muscular strength [SMD: 0.42 (95 % CI: 0.01 to 0.84), p = 0.04]",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36822153",
+     "doi": "10.1080/15502783.2023.2174704",
+     "title": "The effect of fish oil supplementation on resistance training-induced adaptations",
+     "first_author": "Heileson",
+     "year": 2023,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "FOS improves absolute and relative 1RM upper-body and relative 1RM lower-body strength to a greater extent than that observed in the PL group of young, recreationally trained adults",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37630768",
+     "doi": "10.3390/nu15163579",
+     "title": "The Effect of Long Chain n-3 Fatty Acid Supplementation on Muscle Strength in Older Adults: A Systematic Review and Meta-Analysis",
+     "first_author": "Timraz",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "supplementation with LCn-3 PUFA did not have a significant impact on grip strength",
+     "funding_or_coi": null
+    }
+   ],
+   "studies_min": true
+  },
+  {
+   "id": "body-fat",
+   "claim": "Body Fat",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 8,
+   "studies_basis": "Alblaji 2025 meta-analysis: 8 trials measured fat mass, in adults with overweight or obesity on a diet.",
+   "participants": 520,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Pooled trials show no extra fat loss. One review of omega-3 plus exercise found about 1 kg less fat, so the door is not fully shut.",
+   "safety_label": null,
+   "effect_number": "SMD -0.01 (95% CI -0.25 to 0.24) for fat mass while dieting",
+   "real_life": "No extra fat loss.",
+   "groups": [
+    {
+     "group": "Added to an exercise program",
+     "finding": "One review found about 1 kg less fat (-1.05 kg, 95% CI -1.88 to -0.22) than exercise alone."
+    },
+    {
+     "group": "Healthy people in studies of aging",
+     "finding": "No clear change: -0.67 kg (95% CI -2.20 to 0.87)."
+    }
+   ],
+   "dose": "0.4 to 4 g/day of omega-3",
+   "duration": "8 to 12 weeks",
+   "plain_english": "Fish oil is not a fat burner. People eating fewer calories lost the same amount of fat with or without it. One review hints at a small extra loss when it is added to exercise, but that needs better trials.",
+   "sources": [
+    {
+     "pmid": "40201561",
+     "doi": "10.1002/fsn3.70108",
+     "title": "Effects of Long-Chain n-3 Fatty Acids Supplementation During Caloric Restriction on Body Composition in Overweight and Obese Adults: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Alblaji",
+     "year": 2025,
+     "journal": "Food science & nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "neither attenuates the decline in fat-free mass nor enhances the reduction in fat mass",
+     "funding_or_coi": "Authors declare no conflicts of interest"
+    },
+    {
+     "pmid": "33485255",
+     "doi": "10.1016/j.plefa.2021.102249",
+     "title": "Effect of n-3 polyunsaturated fatty acid supplementation on muscle mass and function with aging: A meta-analysis of randomized controlled trials^✰^",
+     "first_author": "Ma",
+     "year": 2021,
+     "journal": "Prostaglandins, leukotrienes, and essential fatty acids",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Non-significant effect was observed with respect to muscle mass parameters, including fat mass (-0.67 kg; 95% CI: -2.20, 0.87 kg)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2025 review of omega-3 added to exercise training found 1.05 kg less fat mass.",
+   "counter_sources": [
+    {
+     "pmid": "39848543",
+     "doi": "10.1016/j.clnesp.2025.01.022",
+     "title": "The combined effects of omega-3 polyunsaturated fatty acid supplementation and exercise training on body composition and cardiometabolic health in adults: A systematic review and meta-analysis",
+     "first_author": "Khalafi",
+     "year": 2025,
+     "journal": "Clinical nutrition ESPEN",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "adding omega-3 supplementation to exercise training decreased fat mass [WMD: -1.05 kg (95 % CI: -1.88 to -0.22), p = 0.01]",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "body-weight",
+   "claim": "Body Weight",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 13,
+   "studies_min": true,
+   "studies_basis": "Counted by hand from the study table in Du 2015: 13 separate trials of fish oil supplements measured body weight in adults with overweight or obesity. We left out 3 trials that changed people's food instead, and counted two 2013 trials by the same team separately. The table does not give each trial's result, so the answer rests on the review's pooled number, which still includes the food trials. At least one more trial was missed by the review, so the real number is higher.",
+   "participants": null,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "One review put its trials together and found no clear change on the scale, and a second review agrees.",
+   "safety_label": null,
+   "effect_number": "SMD -0.07 (95% CI -0.21 to 0.07)",
+   "real_life": "No change on the scale. A second review put it at 0.00 kg (95% CI -0.42 to 0.43, 9 trials).",
+   "groups": [
+    {
+     "group": "With diet or lifestyle changes",
+     "finding": "No clear weight difference overall. Trials under 12 weeks showed a slight edge (SMD -0.32), but longer ones did not (SMD 0.03). Waist size came down slightly in one review."
+    }
+   ],
+   "dose": "Varies",
+   "duration": "Varies",
+   "plain_english": "Fish oil is not a weight loss supplement. Put together, the trials show no real change on the scale. A few short trials of people on a diet saw a slight edge, but it was gone in trials of 12 weeks or longer.",
+   "sources": [
+    {
+     "pmid": "26571503",
+     "doi": "10.1371/journal.pone.0142652",
+     "title": "Does Fish Oil Have an Anti-Obesity Effect in Overweight/Obese Adults? A Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Du",
+     "year": 2015,
+     "journal": "PloS one",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Current evidence cannot support an exact anti-obesity role of n-3 polyunsaturated fatty acids (PUFAs) in overweight/obese subjects.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28112774",
+     "doi": "10.1007/s12603-016-0755-5",
+     "title": "Efficacy of Omega-3 Polyunsaturated Fatty Acids Supplementation in Managing Overweight and Obesity: A Meta-Analysis of Randomized Clinical Trials",
+     "first_author": "Zhang",
+     "year": 2017,
+     "journal": "The journal of nutrition, health & aging",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "n-3 PUFA may not effectively reduce body weight",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In people also dieting or exercising, trials under 12 weeks favored fish oil (SMD -0.32, 95% CI -0.54 to -0.11). Trials of 12 weeks or longer did not (SMD 0.03, 95% CI -0.22 to 0.27). Two reviews also reported a slightly smaller waist.",
+   "counter_sources": [
+    {
+     "pmid": "26571503",
+     "doi": "10.1371/journal.pone.0142652",
+     "title": "Does Fish Oil Have an Anti-Obesity Effect in Overweight/Obese Adults? A Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Du",
+     "year": 2015,
+     "journal": "PloS one",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "studies with treatment less than 12 weeks favored significant weight loss effects of fish oil (P = 0.004)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "cognition",
+   "claim": "Cognition",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 40,
+   "studies_min": true,
+   "studies_basis": "Counted by hand from the study table in Shahinfar 2025: 54 of its 58 papers measured overall thinking, attention, speed or similar. We left out 12 that tested mixed formulas, fortified food or plant oil, and 2 that were second reports of a trial already counted, which leaves 40. Some of these trials were in people with memory problems or dementia. The table does not give each trial's result, so we confirmed which trials count, not how each one turned out. Newer trials exist, so the real number is higher.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": "Tony's call (2026-12-30), from the grade review. The rules give a C. Don't move it back in a later check.",
+   "grade_reason": "The B and the effect size follow Examine's rating. The biggest review finds a real gain but a tiny one, far too small to notice. A smaller 2023 review of the same test was not clear, a 2-year trial found nothing, and the one review with a big number contradicts itself.",
+   "safety_label": null,
+   "effect_number": "0.10 points on a 30-point thinking test (95% CI 0.03 to 0.16, 13 trials, 14,851 people). A 2025 overview: SMD 0.16 (95% CI 0.01 to 0.32, 14 trials), also too small to matter.",
+   "real_life": "A tenth of a point on a 30-point test is not something you would notice.",
+   "groups": [
+    {
+     "group": "Healthy adults",
+     "finding": "No clear change in overall thinking in the newest review."
+    },
+    {
+     "group": "Older adults hoping to prevent decline",
+     "finding": "No fewer new cases of thinking or memory problems, in 33,296 people."
+    },
+    {
+     "group": "Older adults with mild cognitive impairment",
+     "finding": "One review of 12 trials (1,124 people) found better overall thinking, by a moderate amount. Results varied a lot: half the trials found no clear gain, and neither did those lasting over 6 months."
+    }
+   ],
+   "dose": "Varies",
+   "duration": "Varies",
+   "plain_english": "Fish oil is sold as brain food, but the careful numbers are tiny. Big, long trials in older adults show almost no change in thinking. One 2025 review reports a huge boost, but its own breakdown doesn't back that up, and healthy people in it saw no clear change. If you are healthy, do not expect to feel sharper.",
+   "sources": [
+    {
+     "pmid": "32305302",
+     "doi": "10.1016/j.jamda.2020.02.022",
+     "title": "Omega-3, Omega-6, and Polyunsaturated Fat for Cognition: Systematic Review and Meta-analysis of Randomized Trials",
+     "first_author": "Brainard",
+     "year": 2020,
+     "journal": "Journal of the American Medical Directors Association",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "global cognition assessed using the Mini-Mental State Examination (MD 0.10, 95% CI 0.03-0.16, 13 RCTs, 14,851 participants, I^2^ 0%), all moderate-quality evidence",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41010527",
+     "doi": "10.3390/nu17183002",
+     "title": "Omega-3 Polyunsaturated Fatty Acids and Cognitive Decline in Adults with Non-Dementia or Mild Cognitive Impairment: An Overview of Systematic Reviews.",
+     "first_author": "Barros",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "statistically significant but modest improvement in MMSE scores (effect size: 0.16; 95% CI: 0.01-0.32)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37840364",
+     "doi": "10.1039/d3fo02959j",
+     "title": "The effect of n-3 polyunsaturated fatty acid supplementation on cognitive function outcomes in the elderly depends on the baseline omega-3 index",
+     "first_author": "He",
+     "year": 2023,
+     "journal": "Food & function",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The overall effect demonstrated that n-3 PUFA supplementation exerted no improvement on global cognitive function.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26040902",
+     "doi": "10.1177/0269881115587958",
+     "title": "Omega-3 polyunsaturated fatty acid supplementation and cognition: A systematic review and meta-analysis",
+     "first_author": "Cooper",
+     "year": 2015,
+     "journal": "Journal of psychopharmacology (Oxford, England)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "there is no evidence of an effect in the general population or those with neurodevelopmental disorders",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42315445",
+     "doi": "10.1016/j.ebiom.2026.106316",
+     "title": "CNS target engagement of high-dose DHA supplementation in older adults at risk for dementia: a randomised, double-blind, placebo-controlled trial",
+     "first_author": "Yassine",
+     "year": 2026,
+     "journal": "EBioMedicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No treatment differences were observed in brain volumes or cognitive performance over 24 months.",
+     "funding_or_coi": "National Institute on Aging and ADDF (per abstract)"
+    }
+   ],
+   "counter_evidence": "A 2023 review of 15 trials found no clear change on the same 30-point test: 0.04 points (95% CI -0.08 to 0.16). A 2025 review of 58 trials reports a large gain (SMD 1.00, 95% CI 0.65 to 1.35, low certainty), but none of its own subgroups comes close: the highest is 0.46, and healthy people are at 0.07.",
+   "counter_sources": [
+    {
+     "pmid": "40836005",
+     "doi": "10.1038/s41598-025-16129-8",
+     "title": "A systematic review and dose response meta analysis of Omega 3 supplementation on cognitive function",
+     "first_author": "Shahinfar",
+     "year": 2025,
+     "journal": "Scientific reports",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The existing evidence suggests that omega-3 supplementation may lead to a modest improvement in cognitive function among adults.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38468309",
+     "doi": "10.1186/s12916-024-03296-0",
+     "title": "The influence of n-3 polyunsaturated fatty acids on cognitive function in individuals without dementia: a systematic review and dose-response meta-analysis",
+     "first_author": "Suh",
+     "year": 2024,
+     "journal": "BMC medicine",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Supplementation of n-3 PUFA may confer potential benefits to executive function among the middle-aged and elderly demographic",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36776054",
+     "doi": "10.3233/JAD-220863",
+     "title": "N-3 Polyunsaturated Fatty Acids in Elderly with Mild Cognitive Impairment: A Systemic Review and Meta-Analysis.",
+     "first_author": "Yang",
+     "year": 2024,
+     "journal": "J Alzheimers Dis",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Compared with placebo, n-3PUFAs supplements have benefits on global cognition [SMD = 0.51, 95% CI(0.12, 0.91), p = 0.01].",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "memory",
+   "claim": "Memory",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 27,
+   "studies_basis": "Counted by hand from the study table in Shahinfar 2025: 35 of its 58 papers included a memory test. We left out 7 that tested mixed formulas and 1 second report of a trial already counted, which leaves 27. The table does not give each trial's result, so we confirmed which trials count, not how each one turned out.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Short-term memory looks better in one review, but remembering events and facts does not, and healthy people saw no short-term memory gain.",
+   "safety_label": null,
+   "effect_number": "Short-term memory: SMD 0.77 (95% CI 0.06 to 1.48). Memory for events and facts: SMD 0.27 (95% CI -0.06 to 0.59).",
+   "real_life": "If you're healthy, don't expect to notice a difference.",
+   "groups": [
+    {
+     "group": "Healthy adults",
+     "finding": "No gain in short-term memory: SMD 0.00 (95% CI -0.15 to 0.16, 15 comparisons). A small gain in memory for events: SMD 0.28 (95% CI 0.20 to 0.36)."
+    },
+    {
+     "group": "Low omega-3 levels",
+     "finding": "An older review found better short-term memory only in people who started out low."
+    }
+   ],
+   "dose": "Looked better above 1 g/day EPA+DHA",
+   "duration": "Varies",
+   "plain_english": "The memory results are all over the place. Some tests improve, some do not, and it depends on who was studied. If you rarely eat fish there may be a small benefit, but nobody can promise it.",
+   "sources": [
+    {
+     "pmid": "40836005",
+     "doi": "10.1038/s41598-025-16129-8",
+     "title": "A systematic review and dose response meta analysis of Omega 3 supplementation on cognitive function",
+     "first_author": "Shahinfar",
+     "year": 2025,
+     "journal": "Scientific reports",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "No statistically significant effect of omega-3 supplementation on episodic memory was observed (SMD: 0.27; 95%CI: -0.06, 0.59)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26040902",
+     "doi": "10.1177/0269881115587958",
+     "title": "Omega-3 polyunsaturated fatty acid supplementation and cognition: A systematic review and meta-analysis",
+     "first_author": "Cooper",
+     "year": 2015,
+     "journal": "Journal of psychopharmacology (Oxford, England)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "In those with low n-3 PUFA status, supplementation improved short-term memory.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 10-study review of DHA in 2,327 older adults found no memory benefit: SMD 0.08 (95% CI -0.12 to 0.28).",
+   "counter_sources": [
+    {
+     "pmid": "32060571",
+     "doi": "10.1007/s00228-020-02843-x",
+     "title": "Docosahexaenoic acid supplementation in age-related cognitive decline: a systematic review and meta-analysis",
+     "first_author": "Balachandar",
+     "year": 2020,
+     "journal": "European journal of clinical pharmacology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Current pieces of evidence do not support the role of DHA supplementation, in preventing/retarding ARCD of memory, executive function, attention, and working memory.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "depression-symptoms",
+   "claim": "Depression Symptoms",
+   "type": "benefit",
+   "applies_to": "People with depression",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 36,
+   "studies_basis": "Kong 2025 meta-analysis: 36 trials. Cochrane 2021 had 33 studies and is used for the evidence rating.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "serious_concerns",
+   "grade": "B",
+   "grade_override": "Tony's call (2026-12-30): \"Match those 10\" to match Examine. The rules give a C. Examine's effect size wasn't visible, so the size is ours. Don't move it back in a later check.",
+   "grade_reason": "The B follows Examine's rating. The average points to a small benefit, but Cochrane rates the evidence very low certainty, and a 2026 look at 9 selected trials found almost nothing.",
+   "safety_label": null,
+   "effect_number": "SMD -0.26 (95% CI -0.41 to -0.11). Cochrane: SMD -0.40 (95% CI -0.64 to -0.16).",
+   "real_life": "Cochrane translates its result to about 2.5 points on a standard depression scale. They count 3 points as the smallest change that matters.",
+   "groups": [
+    {
+     "group": "People without depression",
+     "finding": "No protection. In 18,353 adults over about 5 years, slightly more people on omega-3 became depressed (13.9 vs 12.3 per 1,000 per year)."
+    },
+    {
+     "group": "Products that are mostly EPA",
+     "finding": "Looked best at 1 to 2 g/day of EPA (SMD -0.43, 95% CI -0.79 to -0.07)."
+    }
+   ],
+   "dose": "About 1 to 2 g/day, mostly EPA",
+   "duration": "Varies",
+   "plain_english": "For people who already have depression, omega-3 may help a little, but the studies are shaky and the change may be too small to feel. It does not prevent depression in people who feel fine. It is not a stand-in for real treatment, so talk to a doctor.",
+   "sources": [
+    {
+     "pmid": "40049535",
+     "doi": "10.1016/j.jad.2025.03.006",
+     "title": "Exploration of the optimized portrait of omega-3 polyunsaturated fatty acids in treating depression: A meta-analysis of randomized-controlled trials",
+     "first_author": "Kong",
+     "year": 2025,
+     "journal": "Journal of affective disorders",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Significant heterogeneity and publication bias were observed.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34817851",
+     "doi": "10.1002/14651858.CD004692.pub5",
+     "title": "Omega-3 fatty acids for depression in adults",
+     "first_author": "Appleton",
+     "year": 2021,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Our primary analyses may suggest a small-to-modest, non-clinically beneficial effect of n-3PUFAs on depressive symptomology compared to placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37028202",
+     "doi": "10.1016/j.plefa.2023.102572",
+     "title": "Effects of long-chain omega-3 polyunsaturated fatty acids on reducing anxiety and/or depression in adults; A systematic review and meta-analysis of randomised controlled trials",
+     "first_author": "Kelaiditis",
+     "year": 2023,
+     "journal": "Prostaglandins, leukotrienes, and essential fatty acids",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "EPA doses ≥ 2 g/day were not associated with significant therapeutic effects",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A December 2026 analysis of 9 selected trials found g -0.08 (95% CI -0.48 to 0.32). VITAL-DEP found no prevention benefit.",
+   "counter_sources": [
+    {
+     "pmid": "43175081",
+     "doi": "10.3390/nu18234116",
+     "title": "The Role of Omega-3 Fatty Acids in Depression: From Biological Mechanisms to Clinical Targets and Evidence in Randomized Controlled Studies",
+     "first_author": "Schüle",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "the selected trials do not convincingly corroborate a clinically relevant average antidepressant benefit",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34932079",
+     "doi": "10.1001/jama.2021.21187",
+     "title": "Effect of Long-term Supplementation With Marine Omega-3 Fatty Acids vs Placebo on Risk of Depression or Clinically Relevant Depressive Symptoms and on Change in Mood Scores: A Randomized Clinical Trial",
+     "first_author": "Okereke",
+     "year": 2021,
+     "journal": "JAMA",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "These findings do not support the use of omega-3 supplements in adults to prevent depression.",
+     "funding_or_coi": "Includes NIH research support (PubMed publication type)"
+    },
+    {
+     "pmid": "31647041",
+     "doi": "10.1192/bjp.2019.234",
+     "title": "Omega-3 and polyunsaturated fat for prevention of depression and anxiety symptoms: systematic review and meta-analysis of randomised trials",
+     "first_author": "Deane",
+     "year": 2021,
+     "journal": "The British journal of psychiatry : the journal of mental science",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Long-chain omega-3 supplementation probably has little or no effect in preventing depression or anxiety symptoms.",
+     "funding_or_coi": "Two authors funded to attend WHO advisory meetings; no other conflicts reported (per abstract)"
+    }
+   ]
+  },
+  {
+   "id": "anxiety",
+   "claim": "Anxiety",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 22,
+   "studies_basis": "Bafkar 2024 dose-response meta-analysis: 23 trials with 2,189 people, minus one that has since been retracted. The pooled number still includes it.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "B",
+   "grade_override": "Tony's call (2026-12-30), from the grade review. The rules give a C. Don't move it back in a later check.",
+   "grade_reason": "The B follows Examine's rating. One review finds a benefit around 2 g/day at low to very low certainty, while another with longer trials found anxiety no better, or even slightly worse.",
+   "safety_label": null,
+   "effect_number": "SMD -0.70 per 1 g/day (95% CI -1.17 to -0.22), rated low to very low certainty. Longer trials: SMD +0.15 (95% CI 0.05 to 0.26), slightly worse.",
+   "real_life": "For everyday stress, don't expect to notice a difference.",
+   "groups": [
+    {
+     "group": "People with a diagnosed condition",
+     "finding": "A 2018 review saw a benefit here but not in people without one."
+    },
+    {
+     "group": "Doses under 2 g/day",
+     "finding": "No benefit in two reviews."
+    }
+   ],
+   "dose": "About 2 g/day EPA+DHA in the positive trials",
+   "duration": "Mostly 12 weeks or less",
+   "plain_english": "Some small studies found less anxiety at about 2 grams a day, mostly in people with a health condition. Longer studies did not. For everyday stress in healthy people there is no good reason to expect much.",
+   "sources": [
+    {
+     "pmid": "38890670",
+     "doi": "10.1186/s12888-024-05881-2",
+     "title": "Efficacy and safety of omega-3 fatty acids supplementation for anxiety symptoms: a systematic review and dose-response meta-analysis of randomized controlled trials",
+     "first_author": "Bafkar",
+     "year": 2024,
+     "journal": "BMC psychiatry",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "supplementation in a dose lower than 2 g/d did not affect anxiety symptoms",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30646157",
+     "doi": "10.1001/jamanetworkopen.2018.2327",
+     "title": "Association of Use of Omega-3 Polyunsaturated Fatty Acids With Changes in Severity of Anxiety Symptoms: A Systematic Review and Meta-analysis",
+     "first_author": "Su",
+     "year": 2018,
+     "journal": "JAMA network open",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "This review indicates that omega-3 PUFAs might help to reduce the symptoms of clinical anxiety.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A review of trials lasting 6 months or more found anxiety scores very slightly worse with omega-3.",
+   "counter_sources": [
+    {
+     "pmid": "31647041",
+     "doi": "10.1192/bjp.2019.234",
+     "title": "Omega-3 and polyunsaturated fat for prevention of depression and anxiety symptoms: systematic review and meta-analysis of randomised trials",
+     "first_author": "Deane",
+     "year": 2021,
+     "journal": "The British journal of psychiatry : the journal of mental science",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Long-chain omega-3 supplementation probably has little or no effect in preventing depression or anxiety symptoms.",
+     "funding_or_coi": "Two authors funded to attend WHO advisory meetings; no other conflicts reported (per abstract)"
+    }
+   ]
+  },
+  {
+   "id": "sleep-quality",
+   "claim": "Sleep Quality",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 6,
+   "studies_basis": "Shimizu 2024 meta-analysis: 8 trials, but 2 of them served fish meals, so 6 tested supplements (5 in adults, 1 in children). The sleep efficiency number comes from 5 trials, including one of the fish meal ones.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Two reviews disagree. The newer one finds slightly better sleep, the older one finds nothing in adults.",
+   "safety_label": null,
+   "effect_number": "Sleep efficiency +1.9 percentage points (95% CI 1.0 to 2.8, 5 trials)",
+   "real_life": "About 9 more minutes asleep per 8 hours in bed. Falling asleep faster and total sleep did not change.",
+   "groups": [
+    {
+     "group": "Children with sleep problems",
+     "finding": "Sleep disturbance scores improved a little in one review."
+    }
+   ],
+   "dose": "Varies",
+   "duration": "Varies",
+   "plain_english": "A handful of small studies hint at slightly better sleep, but not at falling asleep faster or sleeping longer. An older review found nothing in adults. It is not a sleep aid.",
+   "sources": [
+    {
+     "pmid": "39583980",
+     "doi": "10.3164/jcbn.24-36",
+     "title": "Effect of omega-3 fatty acids on sleep: a systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Shimizu",
+     "year": 2024,
+     "journal": "Journal of clinical biochemistry and nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Sleep efficiency was significantly higher in the omega-3 LC-PUFA group than in the control group, while sleep latency and total sleep duration did not differ significantly.",
+     "funding_or_coi": "Three of the pooled trials were funded by a company dealing in omega-3 (stated in full text); funding of the review itself not seen"
+    }
+   ],
+   "counter_evidence": "A 2021 review found no effect in adults on sleep time, efficiency, quality or insomnia.",
+   "counter_sources": [
+    {
+     "pmid": "33382879",
+     "doi": "10.1093/nutrit/nuaa103",
+     "title": "Omega-3 long-chain polyunsaturated fatty acid and sleep: a systematic review and meta-analysis of randomized controlled trials and longitudinal studies",
+     "first_author": "Dai",
+     "year": 2021,
+     "journal": "Nutrition reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "No effectiveness was found in adults' total sleep duration, sleep latency, sleep efficiency, sleep quality, or insomnia severity.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "joint-pain",
+   "claim": "Joint Pain",
+   "type": "benefit",
+   "applies_to": "People with arthritis",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 30,
+   "studies_basis": "Senftleber 2017 meta-analysis: 30 trials had usable pain data, out of 42. They cover all types of arthritis: 22 in rheumatoid arthritis, 5 in osteoarthritis and 3 mixed. Two or three of them tested mussel oil, which did better than plain fish oil.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "The average drop is about 5 points out of 100, and reviews land on both sides of what we'd call a drop that matters. The main review rates its evidence low quality overall, and moderate for rheumatoid arthritis.",
+   "safety_label": null,
+   "effect_number": "SMD -0.24 (95% CI -0.42 to -0.07)",
+   "real_life": "A small easing of pain on average. Some people will notice it, many will not.",
+   "groups": [
+    {
+     "group": "Rheumatoid arthritis",
+     "finding": "Reviews disagree: a small drop in 22 trials (SMD -0.21, 95% CI -0.42 to -0.004), no clear drop in a review of 23 (SMD -0.16, 95% CI -0.40 to 0.09)."
+    },
+    {
+     "group": "Osteoarthritis (wear and tear)",
+     "finding": "Reviews split: no clear effect in 5 trials (SMD -0.17, 95% CI -0.57 to 0.24), a small drop in a 2023 review of 9 (SMD -0.29, 95% CI -0.47 to -0.11)."
+    },
+    {
+     "group": "Krill oil for knee osteoarthritis",
+     "finding": "Reviews split: one found less pain on one scale in 4 trials (SMD -0.60, 95% CI -0.99 to -0.21), another found no clear change in 5 trials. The largest trial (262 people) found no difference from placebo."
+    },
+    {
+     "group": "Older adults with long-term knee pain, about 1 g/day",
+     "finding": "No change in pain over 5 years in 1,398 people."
+    }
+   ],
+   "dose": "Varies",
+   "duration": "Varies",
+   "plain_english": "If you have rheumatoid arthritis, fish oil may ease joint pain a little, but reviews disagree. For ordinary wear-and-tear arthritis the results are split too, and the longest trial in people with sore knees found nothing. If your knees or shoulders just ache from lifting, these studies were not about you.",
+   "sources": [
+    {
+     "pmid": "28067815",
+     "doi": "10.3390/nu9010042",
+     "title": "Marine Oil Supplements for Arthritis Pain: A Systematic Review and Meta-Analysis of Randomized Trials",
+     "first_author": "Senftleber",
+     "year": 2017,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The evidence for using marine oil to alleviate pain in arthritis patients was overall of low quality, but of moderate quality in rheumatoid arthritis patients.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37226250",
+     "doi": "10.1186/s13018-023-03855-w",
+     "title": "Effect of omega-3 polyunsaturated fatty acids supplementation for patients with osteoarthritis: a meta-analysis",
+     "first_author": "Deng",
+     "year": 2023,
+     "journal": "Journal of orthopaedic surgery and research",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Supplementation of n-3 PUFAs is effective to relieve pain and improve joint function in patients with OA.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41267881",
+     "doi": "10.3389/fmed.2025.1654661",
+     "title": "Effects of omega-3 fatty acids on chronic pain: a systematic review and meta-analysis.",
+     "first_author": "Xie",
+     "year": 2025,
+     "journal": "Front Med (Lausanne)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The benefits were significant for rheumatoid arthritis, migraine, and other mixed chronic pain conditions, but not for osteoarthritis or mastalgia.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39960912",
+     "doi": "10.1097/MD.0000000000041566",
+     "title": "Krill oil for knee osteoarthritis: A meta-analysis of randomized controlled trials.",
+     "first_author": "Meng",
+     "year": 2025,
+     "journal": "Medicine (Baltimore)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "its efficacy in pain relief requires further investigation",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A review of 23 rheumatoid arthritis trials found no clear drop in pain (SMD -0.16, 95% CI -0.40 to 0.09). The largest krill oil knee trial was null (it has a published correction to its text and a table). In VITAL, 5 years of about 1 g/day did nothing for knee pain in 1,398 older adults. In the main review, the 19 trials of oil from whole fish showed no clear drop on their own (SMD -0.17, 95% CI -0.38 to 0.05).",
+   "counter_sources": [
+    {
+     "pmid": "35900212",
+     "doi": "10.1080/10408398.2022.2104210",
+     "title": "Efficacy of n-3 fatty acid supplementation on rheumatoid arthritis' disease activity indicators: a systematic review and meta-analysis of randomized placebo-controlled trials",
+     "first_author": "Gkiouras",
+     "year": 2024,
+     "journal": "Critical reviews in food science and nutrition",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Overall, n-3 ONS in RA might have a limited clinical benefit.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38776073",
+     "doi": "10.1001/jama.2024.6063",
+     "title": "Krill Oil for Knee Osteoarthritis: A Randomized Clinical Trial",
+     "first_author": "Laslett",
+     "year": 2024,
+     "journal": "JAMA",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "These findings do not support krill oil for treating knee pain in this population.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32583982",
+     "doi": "10.1002/art.41416",
+     "title": "The Effects of Vitamin D and Marine Omega-3 Fatty Acid Supplementation on Chronic Knee Pain in Older US Adults: Results From a Randomized Trial.",
+     "first_author": "MacFarlane",
+     "year": 2020,
+     "journal": "Arthritis Rheumatol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "n-3 FA supplementation for a mean of 5.3 years does not reduce knee pain or improve function or stiffness in a large sample of US adults with chronic knee pain",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39126570",
+     "doi": "10.1007/s10787-024-01543-7",
+     "title": "Krill oil supplementation for knee pain: a systematic review and meta-analysis with trial sequential analysis of randomized controlled trials.",
+     "first_author": "Pimentel",
+     "year": 2024,
+     "journal": "Inflammopharmacology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Results showed no significant difference between krill oil and placebo for knee pain, knee stiffness, and lipid profiles.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "dry-eyes",
+   "claim": "Dry Eyes",
+   "type": "benefit",
+   "applies_to": "People with dry eye disease",
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 18,
+   "studies_basis": "Wang 2023 meta-analysis: 18 of its 19 trials measured symptoms.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "One review finds a large benefit, but the biggest careful trial found none, and higher-quality reviews call the benefit small or uncertain.",
+   "safety_label": null,
+   "effect_number": "Positive review: Hedges g -1.05 (95% CI -1.43 to -0.67), trials very inconsistent. Largest careful trial: -1.9 points out of 100 vs placebo (95% CI -5.0 to 1.1).",
+   "real_life": "A 2026 review put the average gain at 4.4 points out of 100. About 7 is needed to matter, and even the 4.4 was not certain.",
+   "groups": [
+    {
+     "group": "Heavy screen users and contact lens wearers",
+     "finding": "A 2026 review found clearer improvement in these groups."
+    },
+    {
+     "group": "General or unspecified dry eye",
+     "finding": "The same review found no significant benefit."
+    }
+   ],
+   "dose": "Up to 3 g/day EPA+DHA",
+   "duration": "1 to 12 months",
+   "plain_english": "People with dry eyes have been told to take fish oil for years. The best trial gave 3 grams a day for a year and it did no better than olive oil capsules. Some smaller studies look great, so it is not settled, but do not count on it.",
+   "sources": [
+    {
+     "pmid": "38002640",
+     "doi": "10.3390/jcm12227026",
+     "title": "Efficacy of Omega-3 Intake in Managing Dry Eye Disease: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Wang",
+     "year": 2023,
+     "journal": "Journal of clinical medicine",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "In 18 of the 19 RCTs, omega-3 supplementation led to a statistically significant decline in DED symptoms",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29652551",
+     "doi": "10.1056/NEJMoa1709691",
+     "title": "n-3 Fatty Acid Supplementation for the Treatment of Dry Eye Disease",
+     "first_author": "Dry Eye Assessment and Management Study Research Group",
+     "year": 2018,
+     "journal": "The New England journal of medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "did not have significantly better outcomes than those who were assigned to receive placebo",
+     "funding_or_coi": "National Eye Institute, National Institutes of Health (per abstract)"
+    },
+    {
+     "pmid": "42949566",
+     "doi": "10.1080/08820538.2026.2753569",
+     "title": "Oral Nutritional Supplements for Dry Eye Disease. A Systematic Review with Pairwise and Exploratory Network Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Alamoudi",
+     "year": 2026,
+     "journal": "Seminars in ophthalmology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Current evidence does not support routine use.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2026 review of reviews says the evidence does not support routine use. Cochrane found little to no reduction in symptoms.",
+   "counter_sources": [
+    {
+     "pmid": "43091673",
+     "doi": "10.3390/medicina62112276",
+     "title": "Omega-3 and Polyunsaturated Fatty Acid Interventions for Dry Eye Disease: An Umbrella Review of Clinical Efficacy, Evidence Quality and Overlap",
+     "first_author": "Joshi",
+     "year": 2026,
+     "journal": "Medicina (Kaunas, Lithuania)",
+     "type": "umbrella review",
+     "read": "abstract",
+     "finding_quote": "The evidence does not support routine omega-3/PUFA treatment across DED phenotypes.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31847055",
+     "doi": "10.1002/14651858.CD011016.pub2",
+     "title": "Omega-3 and omega-6 polyunsaturated fatty acids for dry eye disease",
+     "first_author": "Downie",
+     "year": 2019,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "there may be little to no reduction in dry eye symptoms with long-chain omega-3 versus placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42304315",
+     "doi": "10.1186/s12886-026-04992-6",
+     "title": "The effects of different forms of omega-3 polyunsaturated fatty acids on dry eye disease resulting from various etiologies: a meta-analysis and systematic review",
+     "first_author": "Chen",
+     "year": 2026,
+     "journal": "BMC ophthalmology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "omega-3 supplements in different forms fail to demonstrate consistent effectiveness for DED of various etiological origins",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "adhd-symptoms",
+   "claim": "ADHD Symptoms",
+   "type": "benefit",
+   "applies_to": "Children and teens with ADHD",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 22,
+   "studies_basis": "2023 meta-analysis (J Clin Psychiatry): 22 trials of core ADHD symptoms.",
+   "participants": 1789,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": "Tony's call (2026-12-30): \"Match those 10\" to match Examine. The rules give a C. Don't move it back in a later check.",
+   "grade_reason": "The B follows Examine's rating. The reviews we read land on or near the line between no effect and a small one, and teachers saw no change even when parents did.",
+   "safety_label": null,
+   "effect_number": "SMD -0.16 (95% CI -0.34 to 0.01), not significant",
+   "real_life": "If there is an effect, it is small.",
+   "groups": [
+    {
+     "group": "Taken for 4 months or longer",
+     "finding": "Looked better: SMD -0.35 (95% CI -0.61 to -0.09)."
+    },
+    {
+     "group": "Rated by teachers",
+     "finding": "No change: SMD -0.06 (95% CI -0.31 to 0.19, 10 trials)."
+    }
+   ],
+   "dose": "Varies",
+   "duration": "Weeks to over 4 months",
+   "plain_english": "For children with ADHD, omega-3 may help a little, or not at all. There is a hint it works better after 4 months or more. It is far from a replacement for proven treatment.",
+   "sources": [
+    {
+     "pmid": "37656283",
+     "doi": "10.4088/JCP.22r14772",
+     "title": "Omega-3 Polyunsaturated Fatty Acids for Core Symptoms of Attention-Deficit/Hyperactivity Disorder: A Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Liu",
+     "year": 2023,
+     "journal": "The Journal of clinical psychiatry",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "omega-3 PUFAs did not improve ADHD core symptoms, but long-term supplementation may have potential benefits",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42776218",
+     "doi": "10.1007/s00787-026-03196-z",
+     "title": "Polyunsaturated fatty acid (PUFA) supplementation and ADHD outcomes in children and adolescents: a systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Huang",
+     "year": 2026,
+     "journal": "European child & adolescent psychiatry",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "a small, borderline statistically significant improvement in ADHD outcomes (g = - 0.24, 95% confidence interval - 0.48 to - 0.00)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A review of 31 trials concluded there seems to be no benefit, though it called the certainty questionable.",
+   "counter_sources": [
+    {
+     "pmid": "33917727",
+     "doi": "10.3390/nu13041226",
+     "title": "Efficacy and Safety of Polyunsaturated Fatty Acids Supplementation in the Treatment of Attention Deficit Hyperactivity Disorder (ADHD) in Children and Adolescents: A Systematic Review and Meta-Analysis of Clinical Trials",
+     "first_author": "Händel",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "there seems to be no benefit of PUFA in ADHD treatment; however, the certainty of evidence is questionable",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "preterm-birth",
+   "claim": "Preterm Birth",
+   "type": "benefit",
+   "applies_to": "Pregnant people",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 26,
+   "studies_basis": "Cochrane 2018: 26 trials reported birth before 37 weeks, out of 70 in the review. The review includes foods as well as supplements, so the supplement-only count may be slightly lower.",
+   "participants": 10304,
+   "consistency": "moderate",
+   "quality": "good",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "Cochrane rates this high quality, and a 2026 review agrees, but another review of 26 trials and a very large Australian trial did not find a clear benefit.",
+   "safety_label": null,
+   "effect_number": "RR 0.89 (95% CI 0.81 to 0.97)",
+   "real_life": "About 12 in 100 births came early with omega-3, against about 13 in 100 without.",
+   "groups": [
+    {
+     "group": "Very early birth, before 34 weeks",
+     "finding": "Cochrane: 2.7% vs 4.6% (RR 0.58, 95% CI 0.44 to 0.77). A newer trial of about 5,500 pregnancies found no difference: 2.2% vs 2.0%."
+    },
+    {
+     "group": "Going past 42 weeks",
+     "finding": "Probably a bit more common: 2.6% vs 1.6%."
+    }
+   ],
+   "dose": "Often 400 to 1,000 mg/day, mostly DHA",
+   "duration": "From mid-pregnancy until birth or 34 weeks",
+   "plain_english": "Taking omega-3 in pregnancy seems to lower the chance of an early birth a little. The newest big trial did not see it for very early births, so the benefit may depend on how much omega-3 you already get. Ask your doctor or midwife before starting.",
+   "sources": [
+    {
+     "pmid": "30480773",
+     "doi": "10.1002/14651858.CD003402.pub3",
+     "title": "Omega-3 fatty acid addition during pregnancy",
+     "first_author": "Middleton",
+     "year": 2018,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Omega-3 LCPUFA supplementation during pregnancy is an effective strategy for reducing the incidence of preterm birth, although it probably increases the incidence of post-term pregnancies.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41773213",
+     "doi": "10.1002/hsr2.71941",
+     "title": "The Impact of Maternal Omega-3 Supplementation on Infant Anthropometric Measures and Pregnancy Outcomes: A Systematic Review and Meta-Analysis",
+     "first_author": "Saei Ghare Naz",
+     "year": 2026,
+     "journal": "Health science reports",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "omega-3 supplementation was linked to reduced odds ratio for preterm birth significantly (OR: 0.83; 95%CI: 0.75-0.93, p = 0.003)",
+     "funding_or_coi": "No specific funding; authors declare no conflicts"
+    }
+   ],
+   "counter_evidence": "A review of 26 trials with 20,124 women found RR 0.92 (95% CI 0.85 to 1.01), not significant. ORIP found no drop in very early births. Cochrane's own check using only its more careful trials was no longer clear: RR 0.92 (95% CI 0.83 to 1.02).",
+   "counter_sources": [
+    {
+     "pmid": "32942938",
+     "doi": "10.1080/14767058.2020.1785423",
+     "title": "Association between omega-3 fatty acid supplementation and lower risk of preterm delivery: a systematic review and meta-analysis",
+     "first_author": "Sun",
+     "year": 2022,
+     "journal": "The journal of maternal-fetal & neonatal medicine : the official journal of the European Association of Perinatal Medicine, the Federation of Asia and Oceania Perinatal Societies, the International Society of Perinatal Obstetricians",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Omega-3 fatty acid supplementation was not associated with reduced risk of preterm delivery compared with placebo or no treatment during pregnancy.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31509674",
+     "doi": "10.1056/NEJMoa1816832",
+     "title": "A Randomized Trial of Prenatal n-3 Fatty Acid Supplementation and Preterm Delivery",
+     "first_author": "Makrides",
+     "year": 2019,
+     "journal": "The New England journal of medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "did not result in a lower incidence of early preterm delivery",
+     "funding_or_coi": "Australian National Health and Medical Research Council and Thyne Reid Foundation (per abstract)"
+    }
+   ]
+  },
+  {
+   "id": "ldl-cholesterol",
+   "claim": "LDL Cholesterol",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "neutral",
+   "studies": 80,
+   "studies_basis": "Wang 2023 dose-response meta-analysis: 80 of its 90 trials reported LDL. The paper counts studies here, not treatment groups.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": "Tony's call (2026-12-30), from the grade review. The rules give a C. Don't move it back in a later check.",
+   "grade_reason": "The B follows Examine's rating. The studies we read mostly point the wrong way: LDL goes up by a few mg/dL in most large analyses and in a 3-year trial. That is too small to matter to most people.",
+   "safety_label": null,
+   "effect_number": "+3.5 mg/dL at 2 g/day EPA+DHA (95% CI 1.1 to 5.9)",
+   "real_life": "About 2 to 3% on a typical LDL of 120 mg/dL. Small, but it is the wrong direction.",
+   "groups": [
+    {
+     "group": "People without high blood fats",
+     "finding": "Bigger rise: about 8 mg/dL at 2 g/day (95% CI 1 to 14, 10 trials)."
+    },
+    {
+     "group": "Healthy adults over 70, 1 g/day for 3 years",
+     "finding": "LDL rose about 4 mg/dL more than without it (0.11 mmol/L, 95% CI 0.06 to 0.16)."
+    },
+    {
+     "group": "Already on cholesterol medication",
+     "finding": "No clear change (+1.1 mg/dL, 95% CI -2.8 to 4.9)."
+    },
+    {
+     "group": "BMI under 25",
+     "finding": "No rise seen."
+    },
+    {
+     "group": "EPA-only vs DHA",
+     "finding": "DHA seems to be the one that raises LDL. EPA-only products mostly do not."
+    }
+   ],
+   "dose": "Seen at 1 to 2 g/day EPA+DHA",
+   "duration": "Median 13 weeks, and seen at 3 years",
+   "plain_english": "Fish oil can push your LDL, the \"bad\" cholesterol, up by a few points. For most people that is minor. If your LDL is already high, recheck it after a few months. The DHA part seems to be the cause.",
+   "sources": [
+    {
+     "pmid": "37264945",
+     "doi": "10.1161/JAHA.123.029512",
+     "title": "Association Between Omega-3 Fatty Acid Intake and Dyslipidemia: A Continuous Dose-Response Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Wang",
+     "year": 2023,
+     "journal": "Journal of the American Heart Association",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "DHA is more likely to be associated with an increase in LDL‐C compared with EPA alone",
+     "funding_or_coi": "Macau Science and Technology Development Fund; authors report no disclosures"
+    },
+    {
+     "pmid": "38199870",
+     "doi": "10.1016/j.jnha.2024.100037",
+     "title": "Effects of vitamin D, omega-3 and a simple strength exercise programme in cardiovascular disease prevention: The DO-HEALTH randomized controlled trial",
+     "first_author": "Gaengler",
+     "year": 2024,
+     "journal": "The journal of nutrition, health & aging",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "increased total- (0.15 mmol/L, 95%CI 0.09; 0.2), LDL- (0.11 mmol/L, 0.06; 0.16), and non-HDL-cholesterol (0.07 mmol/L, 95%CI 0.02; 0.12)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36641259",
+     "doi": "10.1016/j.clinthera.2022.12.009",
+     "title": "Does Omega-3 Fatty Acid Supplementation Have Favorable Effects on the Lipid Profile in Postmenopausal Women? A Systematic Review and Dose-response Meta-analysis of Randomized Controlled Trials",
+     "first_author": "Wang",
+     "year": 2023,
+     "journal": "Clinical therapeutics",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "LDL-C (WMD, 4.1 mg/dL; 95% CI, 1.80 to 6.36; P < 0.001) and HDL-C (WMD, 2.1 mg/dL; 95% CI, 0.97 to 3.2; P < 0.001) values increased.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31422671",
+     "doi": "10.1161/CIR.0000000000000709",
+     "title": "Omega-3 Fatty Acids for the Management of Hypertriglyceridemia: A Science Advisory From the American Heart Association",
+     "first_author": "Skulas-Ray",
+     "year": 2019,
+     "journal": "Circulation",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "In treatment of very high triglycerides with 4 g/d, EPA+DHA agents reduce triglycerides by ≥30% with concurrent increases in low-density lipoprotein cholesterol",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36319578",
+     "doi": "10.1016/j.numecd.2022.09.013",
+     "title": "Comparing the effects of docosahexaenoic and eicosapentaenoic acids on cardiovascular risk factors: Pairwise and network meta-analyses of randomized controlled trials",
+     "first_author": "Fatahi",
+     "year": 2023,
+     "journal": "Nutrition, metabolism, and cardiovascular diseases : NMCD",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "comparisons of DHA and EPA suggested significant comparable effects only on LDL-C (MD EPA versus DHA = -8.51 mg/L; 95% CI: -16.67; -0.35)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Cochrane, using trials of a year or longer, reports little or no effect on blood fats other than triglycerides.",
+   "counter_sources": [
+    {
+     "pmid": "32114706",
+     "doi": "10.1002/14651858.CD003177.pub5",
+     "title": "Omega-3 fatty acids for the primary and secondary prevention of cardiovascular disease",
+     "first_author": "Abdelhamid",
+     "year": 2020,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Increasing LCn3 and ALA had little or no effect on serious adverse events, adiposity, lipids and blood pressure",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "hdl-cholesterol",
+   "claim": "HDL Cholesterol",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 87,
+   "studies_basis": "Wang 2023 dose-response meta-analysis: 87 of its 90 trials reported HDL. The paper counts studies here, not treatment groups.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": "Tony's call (2026-12-30), from the grade review. The rules give a B. Don't move it back in a later check.",
+   "grade_reason": "A real rise, but only a point or two, too small to matter to a person. Reviews agree on the direction, and Cochrane counts it as little or no effect. The effect size follows Examine's rating.",
+   "safety_label": null,
+   "effect_number": "+1.7 mg/dL at 2 g/day EPA+DHA (95% CI 0.8 to 2.6)",
+   "real_life": "About 3% on a typical HDL of 50 mg/dL. Too small to matter much.",
+   "groups": [
+    {
+     "group": "Healthy adults over 70, 1 g/day for 3 years",
+     "finding": "HDL rose about 3 mg/dL more than without it."
+    }
+   ],
+   "dose": "1 to 2 g/day EPA+DHA",
+   "duration": "Median 13 weeks, and seen at 3 years",
+   "plain_english": "HDL, the \"good\" cholesterol, goes up by a point or two. It is a real change but a tiny one, and it does not mean fewer heart problems. Not a reason to buy it.",
+   "sources": [
+    {
+     "pmid": "37264945",
+     "doi": "10.1161/JAHA.123.029512",
+     "title": "Association Between Omega-3 Fatty Acid Intake and Dyslipidemia: A Continuous Dose-Response Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Wang",
+     "year": 2023,
+     "journal": "Journal of the American Heart Association",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The similar J‐shaped curve for the HDL‐C change indicated a limited increase",
+     "funding_or_coi": "Macau Science and Technology Development Fund; authors report no disclosures"
+    },
+    {
+     "pmid": "38199870",
+     "doi": "10.1016/j.jnha.2024.100037",
+     "title": "Effects of vitamin D, omega-3 and a simple strength exercise programme in cardiovascular disease prevention: The DO-HEALTH randomized controlled trial",
+     "first_author": "Gaengler",
+     "year": 2024,
+     "journal": "The journal of nutrition, health & aging",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "omega-3 increased HDL-cholesterol (difference in change over 3 years: 0.08 mmol/L, 95% CI 0.05-0.10)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36641259",
+     "doi": "10.1016/j.clinthera.2022.12.009",
+     "title": "Does Omega-3 Fatty Acid Supplementation Have Favorable Effects on the Lipid Profile in Postmenopausal Women? A Systematic Review and Dose-response Meta-analysis of Randomized Controlled Trials",
+     "first_author": "Wang",
+     "year": 2023,
+     "journal": "Clinical therapeutics",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "LDL-C (WMD, 4.1 mg/dL; 95% CI, 1.80 to 6.36; P < 0.001) and HDL-C (WMD, 2.1 mg/dL; 95% CI, 0.97 to 3.2; P < 0.001) values increased.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Cochrane, using trials of a year or longer, reports little or no effect on blood fats other than triglycerides.",
+   "counter_sources": [
+    {
+     "pmid": "32114706",
+     "doi": "10.1002/14651858.CD003177.pub5",
+     "title": "Omega-3 fatty acids for the primary and secondary prevention of cardiovascular disease",
+     "first_author": "Abdelhamid",
+     "year": 2020,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Increasing LCn3 and ALA had little or no effect on serious adverse events, adiposity, lipids and blood pressure",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "all-cause-mortality",
+   "claim": "All-Cause Mortality",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 45,
+   "studies_basis": "Cochrane 2020: 45 trials recorded deaths from any cause. Most used capsules, some used enriched foods or diet advice.",
+   "participants": 143693,
+   "consistency": "high",
+   "quality": "good",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Forty-five long trials with over 11,000 deaths show little or no difference, rated high certainty.",
+   "safety_label": null,
+   "effect_number": "RR 0.97 (95% CI 0.93 to 1.01)",
+   "real_life": "No clear difference in who was still alive at the end.",
+   "groups": [],
+   "dose": "0.5 to over 5 g/day",
+   "duration": "1 year or longer",
+   "plain_english": "Fish oil has not been shown to help people live longer. Across more than 140,000 people the two groups came out almost the same.",
+   "sources": [
+    {
+     "pmid": "32114706",
+     "doi": "10.1002/14651858.CD003177.pub5",
+     "title": "Omega-3 fatty acids for the primary and secondary prevention of cardiovascular disease",
+     "first_author": "Abdelhamid",
+     "year": 2020,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "all-cause mortality (risk ratio (RR) 0.97, 95% confidence interval (CI) 0.93 to 1.01; 143,693 participants; 11,297 deaths in 45 RCTs; high-certainty evidence)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: omega-3 cardiovascular and mortality meta-analyses since 2020. Some reviews do find slightly fewer deaths from heart disease specifically (Cochrane RR 0.92, 95% CI 0.86 to 0.99).",
+   "counter_sources": []
+  },
+  {
+   "id": "atrial-fibrillation",
+   "claim": "Atrial Fibrillation",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "worsens",
+   "studies": 35,
+   "studies_basis": "Abuknesha 2026 meta-analysis: 35 trials with atrial fibrillation data.",
+   "participants": 114592,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "The risk clearly rises in high-risk heart patients on high doses. At regular doses in healthy people it looks flat, though one earlier review saw a small rise.",
+   "safety_label": "Raises risk at high doses",
+   "effect_number": "High-risk people taking over 1,500 mg/day: OR 1.43 (95% CI 1.14 to 1.79). Lower doses or lower-risk people: OR 1.03 to 1.07, not significant.",
+   "real_life": "About 8 extra cases for every 1,000 high-risk patients on high doses.",
+   "groups": [
+    {
+     "group": "Lower-risk people on regular doses",
+     "finding": "No clear rise (OR 1.06)."
+    },
+    {
+     "group": "1 g/day or less in an earlier review",
+     "finding": "A small rise: HR 1.12 (95% CI 1.03 to 1.22)."
+    }
+   ],
+   "dose": "Risk seen above about 1.5 g/day EPA+DHA",
+   "duration": "1 to 7 years",
+   "plain_english": "At high doses, fish oil raises the chance of an irregular heartbeat, mostly in people who already have heart trouble. At normal doses in healthy people the risk looks small or zero. If you have ever had an irregular heartbeat, ask your doctor first.",
+   "sources": [
+    {
+     "pmid": "42517224",
+     "doi": "10.1161/CIRCEP.125.014785",
+     "title": "Effects of Omega-3 Fatty Acid Treatment on Risk for Atrial Fibrillation: An Updated Meta-Analysis of 35 Trials including 114 592 Individuals",
+     "first_author": "Abuknesha",
+     "year": 2026,
+     "journal": "Circulation. Arrhythmia and electrophysiology",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "high-dose EPA/DHA treatment is associated with an increased risk of AF in patients at high cardiovascular disease risk, whereas low-dose EPA/DHA does not appear to increase AF risk",
+     "funding_or_coi": "One author is Chief Medical Officer of CardioTabs, which sells omega-3; another holds stock in OmegaQuant, a fatty acid testing lab (stated in full text)"
+    },
+    {
+     "pmid": "34612056",
+     "doi": "10.1161/CIRCULATIONAHA.121.055654",
+     "title": "Effect of Long-Term Marine ɷ-3 Fatty Acids Supplementation on the Risk of Atrial Fibrillation in Randomized Controlled Trials of Cardiovascular Outcomes: A Systematic Review and Meta-Analysis",
+     "first_author": "Gencer",
+     "year": 2021,
+     "journal": "Circulation",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "marine ɷ-3 supplementation was associated with an increased risk of AF. The risk appeared to be greater in trials testing >1 g/d.",
+     "funding_or_coi": "Includes NIH research support (PubMed publication type)"
+    }
+   ],
+   "counter_evidence": "An expert review says up to 1,500 mg/day does not appear to raise the risk in the general population. It draws on the same meta-analysis, and two authors of that analysis have omega-3 business ties.",
+   "counter_sources": [
+    {
+     "pmid": "42965921",
+     "doi": "10.1093/eurjpc/zwag577",
+     "title": "Omega-3 Fatty Acids and Atrial Fibrillation: Current Evidence and Expert Opinion",
+     "first_author": "Harris",
+     "year": 2026,
+     "journal": "European journal of preventive cardiology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "consumption of up to 1500 mg/day (and possibly 2400 mg/day) of eicosapentaenoic acid (EPA) + docosahexaenoic acid (DHA) from food or dietary supplements in the general adult population does not appear to significantly increase risk for AF",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "bleeding",
+   "claim": "Bleeding",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "worsens",
+   "studies": 11,
+   "studies_basis": "Javaid 2024 meta-analysis: 11 trials recorded bleeding.",
+   "participants": 120643,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "No clear rise overall, but high-dose prescription EPA raised bleeding slightly in more than one review.",
+   "safety_label": "Slight rise at high EPA doses",
+   "effect_number": "All omega-3: RR 1.09 (95% CI 0.91 to 1.31), not significant. High-dose EPA only: RR 1.50 (95% CI 1.13 to 1.99).",
+   "real_life": "With high-dose EPA, about 6 extra people per 1,000 had any bleed.",
+   "groups": [
+    {
+     "group": "Regular EPA+DHA doses",
+     "finding": "No clear increase in bleeding."
+    },
+    {
+     "group": "Prescription EPA, 4 g/day",
+     "finding": "Serious bleeding 2.7% vs 2.1% in REDUCE-IT, just short of clear (P=0.06)."
+    },
+    {
+     "group": "People on aspirin-type drugs",
+     "finding": "Bleeding risk was not tied to using them in the trials."
+    }
+   ],
+   "dose": "Signal mainly with high-dose EPA alone",
+   "duration": "Varies",
+   "plain_english": "The idea that fish oil makes you bleed is mostly overblown at normal doses. High-dose prescription EPA does raise it slightly. If you take blood thinners or have surgery coming up, tell your doctor what you take.",
+   "sources": [
+    {
+     "pmid": "38742535",
+     "doi": "10.1161/JAHA.123.032390",
+     "title": "Bleeding Risk in Patients Receiving Omega-3 Polyunsaturated Fatty Acids: A Systematic Review and Meta-Analysis of Randomized Clinical Trials",
+     "first_author": "Javaid",
+     "year": 2024,
+     "journal": "Journal of the American Heart Association",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Patients receiving high-dose purified EPA may incur additional bleeding risk, although its clinical significance is very modest.",
+     "funding_or_coi": "Supported by an educational grant from Amarin, a prescription EPA maker; disclosures: none (stated in full text)"
+    },
+    {
+     "pmid": "34505026",
+     "doi": "10.1016/j.eclinm.2021.100997",
+     "title": "Effect of omega-3 fatty acids on cardiovascular outcomes: A systematic review and meta-analysis",
+     "first_author": "Khan",
+     "year": 2021,
+     "journal": "EClinicalMedicine",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "EPA monotherapy vs. control was associated with a higher risk of total bleeding (RR: 1.49 [1.20-1.84])",
+     "funding_or_coi": "None (stated in abstract); several authors have ties to Amarin, maker of prescription EPA (stated in full text)"
+    },
+    {
+     "pmid": "30415628",
+     "doi": "10.1056/NEJMoa1812792",
+     "title": "Cardiovascular Risk Reduction with Icosapent Ethyl for Hypertriglyceridemia",
+     "first_author": "Bhatt",
+     "year": 2019,
+     "journal": "The New England journal of medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Serious bleeding events occurred in 2.7% of the patients in the icosapent ethyl group and in 2.1% in the placebo group (P=0.06).",
+     "funding_or_coi": "Funded by Amarin Pharma, the maker of the drug tested"
+    }
+   ],
+   "counter_evidence": "A 90-trial safety review found slightly higher odds of bleeding (OR 1.26, 95% CI 1.03 to 1.54), again linked to prescription products. The 11-trial review was funded by a maker of prescription EPA.",
+   "counter_sources": [
+    {
+     "pmid": "37567449",
+     "doi": "10.1016/j.advnut.2023.08.003",
+     "title": "Safety of Supplementation of Omega-3 Polyunsaturated Fatty Acids: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Chang",
+     "year": 2023,
+     "journal": "Advances in nutrition (Bethesda, Md.)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "RxOME3FAs were associated with a higher OR of bleeding tendency",
+     "funding_or_coi": "Taiwanese public research grants; authors report no conflicts (stated in full text)"
+    }
+   ]
+  },
+  {
+   "id": "muscle-damage",
+   "claim": "Muscle Damage",
+   "type": "benefit",
+   "applies_to": "A blood marker, not how you feel",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 31,
+   "studies_basis": "Yaghoobi 2026: 31 of its 43 studies measured creatine kinase. Five of the 43 were not randomized and a few used krill or mussel oil, so the count of fish oil trials alone is a little lower.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": "Tony's call (2026-12-30): \"change all of the fish oil, magnesium, and the anxiety vitamin D\" to match Examine. The rules give a C. Don't move it back in a later check.",
+   "grade_reason": "Two reviews find a drop on average. The B follows Examine's rating. In our own count, 18 of 31 studies found no difference, and in one review the drop was only clear at 48 hours.",
+   "safety_label": null,
+   "effect_number": "Creatine kinase after muscle-damaging exercise: g -0.40 (95% CI -0.70 to -0.10, 7 trials). Another review: 146 IU/L lower (78 to 215). 13 of 31 studies found a drop and 18 found no difference.",
+   "real_life": "It's a number on a blood test. It doesn't tell you whether you'll train better tomorrow.",
+   "groups": [
+    {
+     "group": "Trained people",
+     "finding": "One review found no clear drop, but that rests on a single trial that gave one dose after exercise."
+    }
+   ],
+   "dose": "Varies, often 2 to 3 g/day EPA+DHA",
+   "duration": "Usually several weeks",
+   "plain_english": "Hard workouts leak a muscle enzyme called creatine kinase into your blood. Fish oil lowers it on average, but more than half of the studies saw no difference. A better blood test also doesn't mean you'll feel or perform better.",
+   "sources": [
+    {
+     "pmid": "42124047",
+     "doi": "10.3390/nu18091447",
+     "title": "Effects of LC n-3 PUFA Supplementation on Muscle Pain, Function, and Damage Markers in Healthy Young to Middle-Aged Adults Following Acute or Chronic Exercise: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Yaghoobi",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Of the 31 studies measuring CK, 13 (42%) reported significant reductions in post-exercise CK concentrations following LC n-3 PUFA supplementation.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34760272",
+     "doi": "10.1002/fsn3.2598",
+     "title": "Effect of omega-3 fatty acids supplementation on indirect blood markers of exercise-induced muscle damage: Systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Xin",
+     "year": 2021,
+     "journal": "Food science & nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The current meta-analysis indicated an efficacy of omega 3 in reducing CK, LDH, and Mb serum concentration among healthy individuals",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The 2021 review warns that its own results are not reliable overall. The 2026 review pooled only 7 trials, all of which showed that omega-3 levels in the body rose.",
+   "counter_sources": [
+    {
+     "pmid": "34760272",
+     "doi": "10.1002/fsn3.2598",
+     "title": "Effect of omega-3 fatty acids supplementation on indirect blood markers of exercise-induced muscle damage: Systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Xin",
+     "year": 2021,
+     "journal": "Food science & nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "the outcomes in this meta‐analysis are not reliable overall.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "recovery",
+   "claim": "Recovery",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 25,
+   "studies_basis": "Yaghoobi 2026: 25 of its 43 studies measured strength, jumps, range of motion or similar after hard exercise. A few of the 43 were not randomized, so the count of randomized trials is a little lower.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Two reviews find a gain on average, but only 5 of the 13 studies that tested plain strength saw one. Just two labs ran six of the nine trials in the strength average, and a 2026 trial in older adults found no help. The effect size follows Examine's rating.",
+   "safety_label": null,
+   "effect_number": "Strength after hard exercise: g 0.45 (95% CI 0.07 to 0.83, 9 trials). Athletes, recovery measures combined: SMD 0.40 (0.18 to 0.62). 15 of 25 studies found a benefit on at least one test.",
+   "real_life": "In a 5-week study of 20 rugby players, jump height went up 4.6% with fish oil in a protein drink and down 3.4% without it.",
+   "groups": [
+    {
+     "group": "Plain strength tests",
+     "finding": "5 of 13 studies found a benefit, 7 found no difference and 1 found it worse."
+    },
+    {
+     "group": "Dose",
+     "finding": "In one small trial of 2, 4 and 6 g of fish oil a day, only the 6 g group got its jump height back within an hour, but no dose clearly beat placebo at any one time."
+    },
+    {
+     "group": "Adults 65 to 85",
+     "finding": "In a 2026 trial of 43 people, strength came back no faster, and was about 10% lower than with placebo at 24 and 72 hours."
+    }
+   ],
+   "dose": "Varies, often 2 g/day or more EPA+DHA",
+   "duration": "Usually several weeks before the hard workout",
+   "plain_english": "Fish oil might help you bounce back after a tough workout, but you have to take it for weeks first. About 15 of 25 studies saw some benefit, often on just one test. For plain strength, most saw none. Promising, not proven.",
+   "sources": [
+    {
+     "pmid": "42124047",
+     "doi": "10.3390/nu18091447",
+     "title": "Effects of LC n-3 PUFA Supplementation on Muscle Pain, Function, and Damage Markers in Healthy Young to Middle-Aged Adults Following Acute or Chronic Exercise: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Yaghoobi",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Of the 25 studies assessing functional recovery, 15 reported beneficial effects of LC n-3 PUFA supplementation",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41901084",
+     "doi": "10.3390/nu18060909",
+     "title": "Comparative Effects of Dietary Protein, Creatine, and Omega-3 Supplementation on Muscle Strength, Endurance, and Recovery in Trained Athletes: A Systematic Review and Network Meta-Analysis",
+     "first_author": "Wang",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "omega-3 supplementation yielded the greatest benefits for recovery outcomes (SMD = 0.40, 95% CI: 0.18 to 0.62, SUCRA = 88.7%)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The main review calls the results unclear and the studies weak. A 2026 trial in 43 older adults found no better recovery, and strength was lower than with placebo at 24 and 72 hours.",
+   "counter_sources": [
+    {
+     "pmid": "42124047",
+     "doi": "10.3390/nu18091447",
+     "title": "Effects of LC n-3 PUFA Supplementation on Muscle Pain, Function, and Damage Markers in Healthy Young to Middle-Aged Adults Following Acute or Chronic Exercise: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Yaghoobi",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The effect of LC n-3 PUFA supplementation on recovery outcomes was equivocal, with significant methodological limitations noted across the literature.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42998283",
+     "doi": "10.1093/ageing/afag323",
+     "title": "Eight-week omega-3 polyunsaturated fatty acid supplementation alters but does not attenuate exercise-induced muscle damage in older adults: a randomised controlled trial",
+     "first_author": "Li",
+     "year": 2026,
+     "journal": "Age and ageing",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "n-3 PUFA supplementation did not improve functional recovery, but different molecular response patterns were observed.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "period-pain",
+   "claim": "Period Pain",
+   "type": "benefit",
+   "applies_to": "Women with period pain",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 12,
+   "studies_basis": "Snipe 2024: 12 studies in 881 women, 8 of them pooled for pain. Most compared fish oil with placebo, but at least two compared it with something else (ibuprofen in one, calcium in another).",
+   "participants": 881,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "Three reviews find clearly less pain, and most of the studies agree. But the studies are small with weak methods, and Cochrane says no supplement for period pain has high-quality evidence behind it. The effect size follows Examine's rating.",
+   "safety_label": null,
+   "effect_number": "Pain, standardized: d -1.02 (95% CI -1.53 to -0.51, 8 trials). Two other reviews: -1.08 (-1.87 to -0.28) and -0.82 (-1.21 to -0.43). In the one trial Cochrane used: 1.1 points lower on a 10-point scale (0.45 to 1.77, 120 women).",
+   "real_life": "About 1 point off a 10-point pain score in the best-checked trial, and often fewer painkillers.",
+   "groups": [
+    {
+     "group": "Painkillers",
+     "finding": "Most studies that tracked painkillers (86%) found women needed fewer of them."
+    },
+    {
+     "group": "Dose",
+     "finding": "In one review, lower doses worked better than higher ones."
+    }
+   ],
+   "dose": "300 to 1,800 mg/day EPA+DHA",
+   "duration": "Every day for 2 to 3 months",
+   "plain_english": "Fish oil taken every day looks like it eases period cramps. The average drop is big on paper, but the studies are small, so expect something more modest. Give it 2 or 3 months. If your periods are very painful or getting worse, see a doctor.",
+   "sources": [
+    {
+     "pmid": "37545015",
+     "doi": "10.1111/1747-0080.12835",
+     "title": "Omega-3 long chain polyunsaturated fatty acids as a potential treatment for reducing dysmenorrhoea pain: Systematic literature review and meta-analysis",
+     "first_author": "Snipe",
+     "year": 2024,
+     "journal": "Nutrition & dietetics : the journal of the Dietitians Association of Australia",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Meta-analysis (n = 8 studies) showed a large effect of omega-3 long chain polyunsaturated fatty acids (d = -1.020, 95% confidence interval -1.53 to -0.51) at reducing dysmenorrhoea pain.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35059756",
+     "doi": "10.1007/s00228-021-03263-1",
+     "title": "The impact of omega-3 polyunsaturated fatty acids on primary dysmenorrhea: a systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Mohammadi",
+     "year": 2022,
+     "journal": "European journal of clinical pharmacology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "could have a mild effect",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One review calls the effect mild. Cochrane found only one usable fish oil trial and said the evidence was very limited.",
+   "counter_sources": [
+    {
+     "pmid": "27000311",
+     "doi": "10.1002/14651858.CD002124.pub2",
+     "title": "Dietary supplements for dysmenorrhoea",
+     "first_author": "Pattanittum",
+     "year": 2016,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "There is no high quality evidence to support the effectiveness of any dietary supplement for dysmenorrhoea, and evidence of safety is lacking.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "birth-weight",
+   "claim": "Birth Weight",
+   "type": "benefit",
+   "applies_to": "Pregnant people",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 15,
+   "studies_basis": "Cochrane 2018: 15 trials counted babies born under 2,500 g (5.5 pounds). The review includes foods as well as supplements, so the supplement-only count may be slightly lower.",
+   "participants": 8449,
+   "consistency": "moderate",
+   "quality": "good",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "Cochrane rates this high quality, with about 10% fewer small babies. A newer review using similar trials found a similar drop, but right on the edge of chance.",
+   "safety_label": null,
+   "effect_number": "Born under 2,500 g: RR 0.90 (95% CI 0.82 to 0.99), 15 trials. Average birth weight: 49 g higher (28 to 70).",
+   "real_life": "About 140 in 1,000 babies were born small with omega-3, against 156 in 1,000 without. On average, babies weighed about 50 g (under 2 ounces) more.",
+   "groups": [
+    {
+     "group": "Small for how far along the pregnancy was",
+     "finding": "No difference. The extra weight may come mostly from being born a little later."
+    },
+    {
+     "group": "Large babies",
+     "finding": "Possibly a few more, about 15%, but it could be chance."
+    }
+   ],
+   "dose": "Often 400 to 1,000 mg/day, mostly DHA",
+   "duration": "From mid-pregnancy until birth or 34 weeks",
+   "plain_english": "Omega-3 in pregnancy means slightly fewer babies born too small. The gain is modest, and probably comes from babies staying in a little longer. Ask your doctor or midwife before starting.",
+   "sources": [
+    {
+     "pmid": "30480773",
+     "doi": "10.1002/14651858.CD003402.pub3",
+     "title": "Omega-3 fatty acid addition during pregnancy",
+     "first_author": "Middleton",
+     "year": 2018,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "There was a reduced risk of low birthweight (LBW) babies (15.6% versus 14%; RR 0.90, 95% CI 0.82 to 0.99; 15 trials, 8449 participants; high-quality evidence)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35348829",
+     "doi": "10.1007/s00404-022-06533-0",
+     "title": "Impact of n-3 polyunsaturated fatty acid intake in pregnancy on maternal health and birth outcomes: systematic review and meta-analysis from randomized controlled trails",
+     "first_author": "Abdelrahman",
+     "year": 2023,
+     "journal": "Archives of gynecology and obstetrics",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "38 comparisons (16,505 infants) had a significant increase in birth weight (MD = 49.19, 95% CI 28.47-69.91, p < 0.00001; I^2^ = 100%).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The newer review puts the drop in small babies right on the edge of chance.",
+   "counter_sources": [
+    {
+     "pmid": "35348829",
+     "doi": "10.1007/s00404-022-06533-0",
+     "title": "Impact of n-3 polyunsaturated fatty acid intake in pregnancy on maternal health and birth outcomes: systematic review and meta-analysis from randomized controlled trails",
+     "first_author": "Abdelrahman",
+     "year": 2023,
+     "journal": "Archives of gynecology and obstetrics",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "14 comparisons (8,449 infants) had a borderline significance in increase in low birth weight (RR = 0.88, 95% CI 0.78-1.00, p = 0.05; I^2^ = 28%)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "blood-glucose",
+   "claim": "Blood Glucose",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 16,
+   "studies_basis": "Brown 2019: 16 trials of at least 24 weeks measured HbA1c, a 3-month average of blood sugar. 33 trials measured fasting sugar.",
+   "participants": 32798,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Large trials, combined, show no change in the 3-month average and no fewer new cases of diabetes. One smaller review found lower fasting sugar, but not a better 3-month average.",
+   "safety_label": null,
+   "effect_number": "HbA1c: 0.02 points lower (95% CI -0.07 to 0.04), 16 trials. Fasting sugar: about 0.7 mg/dL higher (0.4 to 1.3), 33 trials. New diabetes: RR 1.00 (0.85 to 1.17), 58,643 people.",
+   "real_life": "Your blood sugar reading would look the same with or without it.",
+   "groups": [
+    {
+     "group": "Very high doses",
+     "finding": "Above 4.4 g a day, results hinted at slightly worse blood sugar, from only a few trials."
+    }
+   ],
+   "dose": "Varies",
+   "duration": "6 months or longer",
+   "plain_english": "Fish oil doesn't lower blood sugar, and it doesn't prevent type 2 diabetes. That comes from big trials lasting at least 6 months. It doesn't seem to harm blood sugar at normal doses either.",
+   "sources": [
+    {
+     "pmid": "31434641",
+     "doi": "10.1136/bmj.l4697",
+     "title": "Omega-3, omega-6, and total dietary polyunsaturated fat for prevention and treatment of type 2 diabetes mellitus: systematic review and meta-analysis of randomised controlled trials",
+     "first_author": "Brown",
+     "year": 2019,
+     "journal": "BMJ (Clinical research ed.)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Evidence suggests that increasing omega-3, omega-6, or total PUFA has little or no effect on prevention and treatment of type 2 diabetes mellitus.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2022 review found lower fasting sugar, but its trials varied a lot and HbA1c did not change.",
+   "counter_sources": [
+    {
+     "pmid": "33480268",
+     "doi": "10.1080/10408398.2021.1875977",
+     "title": "Omega-3 supplementation and diabetes: A systematic review and meta-analysis",
+     "first_author": "Delpino",
+     "year": 2022,
+     "journal": "Critical reviews in food science and nutrition",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "there was a significant effect on the reduction of fasting blood glucose [SMD: -0.48; CI95%: -0.76, -0.19; p = 0.01; I2 = 88%]",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "stroke",
+   "claim": "Stroke",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 31,
+   "studies_basis": "Cochrane 2020: 31 trials with 2,850 strokes.",
+   "participants": 138888,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "With 138,888 people in 31 trials, stroke rates were the same with and without omega-3. One prescription product looked better, but only against a mineral oil placebo.",
+   "safety_label": null,
+   "effect_number": "RR 1.02 (95% CI 0.94 to 1.12), 31 trials",
+   "real_life": "About 20 in 1,000 people had a stroke in these trials, with or without omega-3.",
+   "groups": [
+    {
+     "group": "Prescription EPA (high dose)",
+     "finding": "About a quarter fewer strokes than with a mineral oil placebo, but not when compared with other placebo oils."
+    }
+   ],
+   "dose": "Varies",
+   "duration": "1 year or longer",
+   "plain_english": "Fish oil doesn't prevent strokes. This has been tested in almost 140,000 people, and the numbers were the same with or without it. One prescription version looked better, but the comparison was questionable.",
+   "sources": [
+    {
+     "pmid": "32114706",
+     "doi": "10.1002/14651858.CD003177.pub5",
+     "title": "Omega-3 fatty acids for the primary and secondary prevention of cardiovascular disease",
+     "first_author": "Abdelhamid",
+     "year": 2020,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "stroke (RR 1.02, 95% CI 0.94 to 1.12; 138,888 participants; 2850 strokes in 31 RCTs; moderate-certainty evidence)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35290840",
+     "doi": "10.1016/j.clnu.2022.02.022",
+     "title": "Dose-related meta-analysis for Omega-3 fatty acids supplementation on major adverse cardiovascular events",
+     "first_author": "Markozannes",
+     "year": 2022,
+     "journal": "Clinical nutrition (Edinburgh, Scotland)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "not statistically significantly associated with reduced all-cause mortality, cardiac death, MI, or stroke",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2022 review found fewer strokes on prescription EPA, but only against mineral oil, which may itself have raised risk.",
+   "counter_sources": [
+    {
+     "pmid": "35914996",
+     "doi": "10.1016/j.jjcc.2022.07.008",
+     "title": "Eicosapentaenoic Acid for Cardiovascular Events Reduction- Systematic Review and Network Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Yokoyama",
+     "year": 2022,
+     "journal": "Journal of cardiology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "EPA reduces the risk of cardiovascular events only in comparison to mineral oil and not when compared with other placebo oils or controls",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "blood-flow",
+   "claim": "Blood Flow",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 32,
+   "studies_basis": "Arabi 2024: 32 trials of how far an arm artery widens (flow-mediated dilation).",
+   "participants": 2385,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": "Tony's call (2026-12-30), from the grade review. The rules give a C. Don't move it back in a later check.",
+   "grade_reason": "The B follows Examine's rating. A review of 32 trials finds arteries open slightly wider. Results vary a lot, an older review saw no clear effect in the blinded, placebo-controlled trials, and a 2026 review of EPA found none.",
+   "safety_label": null,
+   "effect_number": "Arteries opened 0.8 percentage points wider (95% CI 0.3 to 1.3), 32 trials. EPA in people at higher heart risk: 0.47 (-0.24 to 1.18), not clear.",
+   "real_life": "You wouldn't feel this. It is a lab test of the arm artery, and about half the gain seen with beetroot.",
+   "groups": [],
+   "dose": "Varies",
+   "duration": "4 to 48 weeks",
+   "plain_english": "Fish oil may help your arteries open up a tiny bit more. That is a lab measurement, not something you would feel, and it isn't proof of better workouts or a healthier heart. The stricter trials don't clearly show it.",
+   "sources": [
+    {
+     "pmid": "37859571",
+     "doi": "10.1111/eci.14109",
+     "title": "Omega-3 fatty acids and endothelial function: A GRADE-assessed systematic review and meta-analysis",
+     "first_author": "Arabi",
+     "year": 2024,
+     "journal": "European journal of clinical investigation",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The pooled meta-analysis demonstrated a significant effect of omega-3 on FMD (WMD = 0.8%, 95% CI = 0.3-1.3, p = .001) and heterogeneity was significant (I^2^ = 82.5%, p < .001).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Counting only blinded trials with a placebo, a 2012 review found no clear effect. A 2026 review of EPA found none either, with very low certainty.",
+   "counter_sources": [
+    {
+     "pmid": "43044997",
+     "doi": "10.1016/j.vph.2026.107724",
+     "title": "Effect of eicosapentaenoic acid supplementation on endothelial dysfunction in subjects with moderate-to-high cardiovascular risk: A systematic review and meta-analysis",
+     "first_author": "Tirandi",
+     "year": 2026,
+     "journal": "Vascular pharmacology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "EPA-containing interventions did not significantly improve endothelial function",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23029372",
+     "doi": "10.1371/journal.pone.0046028",
+     "title": "Effect of fish oil supplementation on fasting vascular endothelial function in humans: a meta-analysis of randomized controlled trials",
+     "first_author": "Xin",
+     "year": 2012,
+     "journal": "PloS one",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Sensitivity analysis including only double-blind, placebo-controlled studies indicated fish oil supplementation has no significant effect on endothelial function",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "liver-enzymes",
+   "claim": "Liver Enzymes",
+   "type": "benefit",
+   "applies_to": "People with fatty liver",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 7,
+   "studies_min": true,
+   "studies_basis": "Zhou 2025: 7 trials measured AST and 6 measured ALT. A second 2025 review has 20 trials in all, but its abstract does not say how many measured liver enzymes, so 7 is a minimum.",
+   "participants": 439,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": "Tony's call (2026-12-30), from the grade review. The rules give a C. Don't move it back in a later check.",
+   "grade_reason": "The B follows Examine's rating. Reviews disagree. One found a small drop in AST but not ALT. A larger 2025 review found no change in either, only in a third test, GGT. An older review of reviews found all three improved.",
+   "safety_label": null,
+   "effect_number": "AST: SMD -0.29 (95% CI -0.48 to -0.10). ALT: -0.15 (-0.45 to 0.15), not clear. Review of reviews: ALT 6.7 IU/L lower (4.8 to 8.6).",
+   "real_life": "A slightly better blood test at most. It does not mean the liver itself has healed.",
+   "groups": [],
+   "dose": "Varies",
+   "duration": "Varies",
+   "plain_english": "These blood tests show how irritated the liver is. In people with fatty liver, some reviews find fish oil lowers them a little and others find nothing. The largest 2025 review saw no change in the two main tests and a small drop in a third.",
+   "sources": [
+    {
+     "pmid": "39927279",
+     "doi": "10.3389/fnut.2025.1524830",
+     "title": "Efficacy of fish oil supplementation on metabolic dysfunction-associated steatotic liver disease: a meta-analysis",
+     "first_author": "Zhou",
+     "year": 2025,
+     "journal": "Frontiers in nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "aspartate transaminase [AST, SMD: -0.29 (95% CI: -0.48 to -0.10)]",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36692292",
+     "doi": "10.1111/1440-1681.13750",
+     "title": "Omega-3 polyunsaturated fatty acids in the treatment of non-alcoholic fatty liver disease: An umbrella systematic review and meta-analysis",
+     "first_author": "Musazadeh",
+     "year": 2023,
+     "journal": "Clinical and experimental pharmacology & physiology",
+     "type": "umbrella review",
+     "read": "abstract",
+     "finding_quote": "Intervention with omega-3 PUFAs improves ALT, AST, GGT, and liver fat in patients with NAFLD.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2025 review of 20 trials found no change in ALT, AST or liver scarring tests. It did find a small drop in GGT, but with signs that positive trials are over-represented.",
+   "counter_sources": [
+    {
+     "pmid": "40441053",
+     "doi": "10.1016/j.clnu.2025.05.013",
+     "title": "Omega-3 polyunsaturated fatty acids and nonalcoholic fatty liver disease in adults: A meta-analysis of randomized controlled trials",
+     "first_author": "Kim",
+     "year": 2025,
+     "journal": "Clinical nutrition (Edinburgh, Scotland)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "No significant effects were observed on AST, ALT, or hepatic fat measured by magnetic resonance spectroscopy (MRS) or MRI-proton density fat fraction (MRI-PDFF), hepatic stiffness, or histology.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "medical_notes": [
+  {
+   "note": "People on kidney dialysis: one large 2026 trial (1,228 people) of 1.6 g EPA plus 0.8 g DHA a day found 43% fewer serious heart events than placebo (HR 0.57, 95% CI 0.47 to 0.70). It is one trial in very ill patients and does not carry over to healthy people.",
+   "sources": [
+    {
+     "pmid": "41201837",
+     "doi": "10.1056/NEJMoa2513032",
+     "title": "Fish-Oil Supplementation and Cardiovascular Events in Patients Receiving Hemodialysis",
+     "first_author": "Lok",
+     "year": 2026,
+     "journal": "The New England journal of medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The rate of serious cardiovascular events among participants receiving maintenance hemodialysis was lower with daily supplementation with n-3 fatty acids than with placebo.",
+     "funding_or_coi": "Heart and Stroke Foundation of Canada and others (per abstract)"
+    }
+   ]
+  },
+  {
+   "note": "Very high triglycerides are treated with 4 g/day of prescription omega-3 under a doctor. That is a different product from store-bought capsules.",
+   "sources": [
+    {
+     "pmid": "31422671",
+     "doi": "10.1161/CIR.0000000000000709",
+     "title": "Omega-3 Fatty Acids for the Management of Hypertriglyceridemia: A Science Advisory From the American Heart Association",
+     "first_author": "Skulas-Ray",
+     "year": 2019,
+     "journal": "Circulation",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "prescription n-3 FAs (EPA+DHA or EPA-only) at a dose of 4 g/d (>3 g/d total EPA+DHA) are an effective and safe option for reducing triglycerides",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "Count EPA+DHA, not capsule weight: add the two numbers on the back label. The clear effect on triglycerides shows up at 2 to 3 g/day of EPA+DHA, and so does the small blood pressure drop seen in short trials. The median US product gives 600 mg/day, so 2 g means more than three times the label dose.",
+  "timing": "No special time of day found. It works slowly, so think weeks. Soreness results were best after 6 weeks or more.",
+  "with_food": "Yes, with a meal that contains some fat. This matters most for the common \"ethyl ester\" type, which absorbs poorly on an empty stomach.",
+  "sources": [
+   {
+    "pmid": "37610733",
+    "doi": "10.1001/jamacardio.2023.2424",
+    "title": "Health Claims and Doses of Fish Oil Supplements in the US",
+    "first_author": "Assadourian",
+    "year": 2023,
+    "journal": "JAMA cardiology",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "Only 24 of 255 supplements (9.4%) evaluated contained a daily dose of 2 g or more EPA+DHA.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "37264945",
+    "doi": "10.1161/JAHA.123.029512",
+    "title": "Association Between Omega-3 Fatty Acid Intake and Dyslipidemia: A Continuous Dose-Response Meta-Analysis of Randomized Controlled Trials",
+    "first_author": "Wang",
+    "year": 2023,
+    "journal": "Journal of the American Heart Association",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "we found evidence of an approximately linear dose-response relationship for triglyceride and non-high-density lipoprotein cholesterol among the general population",
+    "funding_or_coi": "Macau Science and Technology Development Fund; authors report no disclosures"
+   },
+   {
+    "pmid": "35647665",
+    "doi": "10.1161/JAHA.121.025071",
+    "title": "Omega-3 Polyunsaturated Fatty Acids Intake and Blood Pressure: A Dose-Response Meta-Analysis of Randomized Controlled Trials",
+    "first_author": "Zhang",
+    "year": 2022,
+    "journal": "Journal of the American Heart Association",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "the optimal combined intake of omega-3 fatty acids for BP lowering is likely between 2 g/d and 3 g/d",
+    "funding_or_coi": "Macau Science and Technology Development Fund and Macau University of Science and Technology; authors report no disclosures"
+   },
+   {
+    "pmid": "30550388",
+    "doi": "10.1097/MCO.0000000000000537",
+    "title": "Strategies to improve bioavailability of omega-3 fatty acids from ethyl ester concentrates",
+    "first_author": "Maki",
+    "year": 2019,
+    "journal": "Current opinion in clinical nutrition and metabolic care",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "many of these are in ethyl ester formulations from which EPA and DHA are poorly absorbed when consumed without a meal containing dietary fat",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41891174",
+    "doi": "10.1096/fj.202504783R",
+    "title": "Effects of Omega-3 Supplementation on Inflammation and Recovery in Sports: A Meta-Analysis",
+    "first_author": "Li",
+    "year": 2026,
+    "journal": "FASEB journal : official publication of the Federation of American Societies for Experimental Biology",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "doses of 2 g/day or more of mixed EPA + DHA, with a minimum duration of 6 weeks of administration, produced the strongest effects, especially among recreational athletes rather than elite athletes",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Triglyceride vs ethyl ester",
+   "what_we_know": "Ethyl ester looks like the worst absorbed, but taking it with a fatty meal helps. We found no good evidence that the type changes health results at the same dose.",
+   "sources": [
+    {
+     "pmid": "25218856",
+     "doi": "10.1016/j.plipres.2014.09.001",
+     "title": "Omega-3 long chain fatty acid \"bioavailability\": a review of evidence and methodological considerations",
+     "first_author": "Ghasemifard",
+     "year": 2014,
+     "journal": "Progress in lipid research",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "seems to be lowest for the EE form and highest for the FFA form, whilst no conclusion can be made for TAG versus PL from human data",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30550388",
+     "doi": "10.1097/MCO.0000000000000537",
+     "title": "Strategies to improve bioavailability of omega-3 fatty acids from ethyl ester concentrates",
+     "first_author": "Maki",
+     "year": 2019,
+     "journal": "Current opinion in clinical nutrition and metabolic care",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "many of these are in ethyl ester formulations from which EPA and DHA are poorly absorbed when consumed without a meal containing dietary fat",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Algae oil",
+   "what_we_know": "A real fish-free option. In a 2025 trial, EPA and DHA from algae reached the blood about as well as from fish oil.",
+   "sources": [
+    {
+     "pmid": "41096614",
+     "doi": "10.3390/ijms26199343",
+     "title": "Comparative Bioavailability of DHA and EPA from Microalgal and Fish Oil in Adults",
+     "first_author": "Bailey",
+     "year": 2025,
+     "journal": "International journal of molecular sciences",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the bioavailability of DHA and EPA in plasma phospholipids from microalgal oil supplements are statistically non-inferior compared to fish oil supplements",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Krill oil",
+   "what_we_know": "Often sold as better absorbed. A small 2026 trial found it was not clearly better than standard omega-3 for triglycerides or blood omega-3 levels, using a phospholipid product like the kind in krill.",
+   "sources": [
+    {
+     "pmid": "41514392",
+     "doi": "10.1186/s12906-026-05245-1",
+     "title": "Efficacy of phospholipid-bound omega-3 versus standard omega-3 in patients with hypertriglyceridemia: a randomized clinical trial",
+     "first_author": "Urina-Triana",
+     "year": 2026,
+     "journal": "BMC complementary medicine and therapies",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "this pilot randomized trial did not demonstrate statistically significant differences between the PL and TG formulations in triglyceride or Omega-3 Index reduction",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Prescription omega-3",
+   "what_we_know": "4 g/day of purified EPA or EPA+DHA, used under medical care. Results from it do not tell you what a regular capsule does.",
+   "sources": [
+    {
+     "pmid": "31422671",
+     "doi": "10.1161/CIR.0000000000000709",
+     "title": "Omega-3 Fatty Acids for the Management of Hypertriglyceridemia: A Science Advisory From the American Heart Association",
+     "first_author": "Skulas-Ray",
+     "year": 2019,
+     "journal": "Circulation",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "prescription n-3 FAs (EPA+DHA or EPA-only) at a dose of 4 g/d (>3 g/d total EPA+DHA) are an effective and safe option for reducing triglycerides",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30415628",
+     "doi": "10.1056/NEJMoa1812792",
+     "title": "Cardiovascular Risk Reduction with Icosapent Ethyl for Hypertriglyceridemia",
+     "first_author": "Bhatt",
+     "year": 2019,
+     "journal": "The New England journal of medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the risk of ischemic events, including cardiovascular death, was significantly lower among those who received 2 g of icosapent ethyl twice daily than among those who received placebo",
+     "funding_or_coi": "Funded by Amarin Pharma, the maker of the drug tested"
+    },
+    {
+     "pmid": "33190147",
+     "doi": "10.1001/jama.2020.22258",
+     "title": "Effect of High-Dose Omega-3 Fatty Acids vs Corn Oil on Major Adverse Cardiovascular Events in Patients at High Cardiovascular Risk: The STRENGTH Randomized Clinical Trial",
+     "first_author": "Nicholls",
+     "year": 2020,
+     "journal": "JAMA",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "These findings do not support use of this omega-3 fatty acid formulation to reduce major adverse cardiovascular events in high-risk patients.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Eating fish instead",
+   "what_we_know": "In young adults, two portions of fish a week raised blood omega-3 about as much as a 700 mg/day supplement. The American Heart Association suggests 1 to 2 seafood meals a week.",
+   "sources": [
+    {
+     "pmid": "41082976",
+     "doi": "10.1016/j.tjnut.2025.10.010",
+     "title": "Influence of Fish Consumption and ω-3 Supplementation on the ω-3 Index of Young Adults: A 2 × 2 Factorial Randomized Controlled Trial (YouFish Study)",
+     "first_author": "McMullan",
+     "year": 2025,
+     "journal": "The Journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no significant effects on blood lipids or hs-CRP.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29773586",
+     "doi": "10.1161/CIR.0000000000000574",
+     "title": "Seafood Long-Chain n-3 Polyunsaturated Fatty Acids and Cardiovascular Disease: A Science Advisory From the American Heart Association",
+     "first_author": "Rimm",
+     "year": 2018,
+     "journal": "Circulation",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "We conclude that 1 to 2 seafood meals per week be included to reduce the risk of congestive heart failure, coronary heart disease, ischemic stroke, and sudden cardiac death",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Freshness and label accuracy",
+   "what_we_know": "It varies by brand. In 72 US products, 68% of flavored and 13% of unflavored ones were past an industry freshness limit. In New Zealand, one study found only 3 of 32 products had as much EPA and DHA as the label said, and a later one found 91% met their claims.",
+   "sources": [
+    {
+     "pmid": "37712532",
+     "doi": "10.1080/19390211.2023.2252064",
+     "title": "A Multi-Year Rancidity Analysis of 72 Marine and Microalgal Oil Omega-3 Supplements",
+     "first_author": "Hands",
+     "year": 2024,
+     "journal": "Journal of dietary supplements",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "68% (23/34) of flavored and 13% (5/38) unflavored consumer Ω3 supplements exceeded the TOTOX upper limit",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25604397",
+     "doi": "10.1038/srep07928",
+     "title": "Fish oil supplements in New Zealand are highly oxidised and do not meet label content of n-3 PUFA",
+     "first_author": "Albert",
+     "year": 2015,
+     "journal": "Scientific reports",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Only 3 of 32 fish oil supplements contained quantities of eicosapentaenoic acid (EPA) and docosahexaenoic acid (DHA) that were equal or higher than labelled content",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28469193",
+     "doi": "10.1038/s41598-017-01470-4",
+     "title": "Omega-3 Long-Chain Polyunsaturated Fatty Acid Content and Oxidation State of Fish Oil Supplements in New Zealand",
+     "first_author": "Bannenberg",
+     "year": 2017,
+     "journal": "Scientific reports",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "91% of the products complied with EPA/DHA content claims.",
+     "funding_or_coi": "Authors include staff of GOED (the omega-3 trade body), DSM and Omega Protein (author affiliations in the PubMed record)"
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "Europe's food safety agency has not set a formal limit, but says up to 5 g/day of EPA+DHA combined, or 1.8 g/day of EPA alone, raises no safety concern for adults.",
+  "side_effects": "Fishy taste and loose stools are the common ones. High doses raise the risk of an irregular heartbeat in people with heart disease, and high-dose EPA slightly raises bleeding.",
+  "interactions": "Warfarin: one case report of blood becoming too thin (INR 2.8 to 4.3) after someone doubled their fish oil. Weak evidence, but worth telling your doctor.",
+  "talk_to_clinician_first": "Anyone with heart disease or a past irregular heartbeat, on blood thinners, having surgery soon, pregnant, being treated for high triglycerides, allergic to fish, or planning more than about 1.5 g/day.",
+  "sources": [
+   {
+    "pmid": "42016086",
+    "doi": "10.2903/j.efsa.2012.2815",
+    "title": "Scientific Opinion on the Tolerable Upper Intake Level of eicosapentaenoic acid (EPA), docosahexaenoic acid (DHA) and docosapentaenoic acid (DPA)",
+    "first_author": "EFSA Panel on Dietetic Products, Nutrition and Allergies (NDA)",
+    "year": 2012,
+    "journal": "EFSA journal. European Food Safety Authority",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": "Available data are insufficient to establish a UL for n-3 LCPUFA (individually or combined) for any population group.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42517224",
+    "doi": "10.1161/CIRCEP.125.014785",
+    "title": "Effects of Omega-3 Fatty Acid Treatment on Risk for Atrial Fibrillation: An Updated Meta-Analysis of 35 Trials including 114 592 Individuals",
+    "first_author": "Abuknesha",
+    "year": 2026,
+    "journal": "Circulation. Arrhythmia and electrophysiology",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "high-dose EPA/DHA treatment is associated with an increased risk of AF in patients at high cardiovascular disease risk, whereas low-dose EPA/DHA does not appear to increase AF risk",
+    "funding_or_coi": "One author is Chief Medical Officer of CardioTabs, which sells omega-3; another holds stock in OmegaQuant, a fatty acid testing lab (stated in full text)"
+   },
+   {
+    "pmid": "38742535",
+    "doi": "10.1161/JAHA.123.032390",
+    "title": "Bleeding Risk in Patients Receiving Omega-3 Polyunsaturated Fatty Acids: A Systematic Review and Meta-Analysis of Randomized Clinical Trials",
+    "first_author": "Javaid",
+    "year": 2024,
+    "journal": "Journal of the American Heart Association",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "Patients receiving high-dose purified EPA may incur additional bleeding risk, although its clinical significance is very modest.",
+    "funding_or_coi": "Supported by an educational grant from Amarin, a prescription EPA maker; disclosures: none (stated in full text)"
+   },
+   {
+    "pmid": "37567449",
+    "doi": "10.1016/j.advnut.2023.08.003",
+    "title": "Safety of Supplementation of Omega-3 Polyunsaturated Fatty Acids: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+    "first_author": "Chang",
+    "year": 2023,
+    "journal": "Advances in nutrition (Bethesda, Md.)",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "There was no report of definite ω-3 PUFA-related serious adverse events.",
+    "funding_or_coi": "Taiwanese public research grants; authors report no conflicts (stated in full text)"
+   },
+   {
+    "pmid": "14742793",
+    "doi": "10.1345/aph.1D007",
+    "title": "Fish oil interaction with warfarin",
+    "first_author": "Buckley",
+    "year": 2004,
+    "journal": "The Annals of pharmacotherapy",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "This case reveals a significant rise in INR after the dose of concomitant fish oil was doubled.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "18926060",
+    "doi": "10.2500/aap.2008.29.3159",
+    "title": "Are fish oil supplements safe in finned fish-allergic patients?",
+    "first_author": "Mark",
+    "year": 2008,
+    "journal": "Allergy and asthma proceedings",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "In this pilot study, FF-sensitive patients tolerated fish oil supplements.",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "1,000 mg of fish oil means 1,000 mg of omega-3",
+   "reality": "The big number on the front is usually the oil. The useful part, EPA+DHA, is on the back. Across 255 US products the median was 600 mg a day.",
+   "sources": [
+    {
+     "pmid": "37610733",
+     "doi": "10.1001/jamacardio.2023.2424",
+     "title": "Health Claims and Doses of Fish Oil Supplements in the US",
+     "first_author": "Assadourian",
+     "year": 2023,
+     "journal": "JAMA cardiology",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Only 24 of 255 supplements (9.4%) evaluated contained a daily dose of 2 g or more EPA+DHA.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Fish oil fixes dry eyes",
+   "reality": "The biggest careful trial gave 3,000 mg/day for a year and it did not beat placebo.",
+   "sources": [
+    {
+     "pmid": "29652551",
+     "doi": "10.1056/NEJMoa1709691",
+     "title": "n-3 Fatty Acid Supplementation for the Treatment of Dry Eye Disease",
+     "first_author": "Dry Eye Assessment and Management Study Research Group",
+     "year": 2018,
+     "journal": "The New England journal of medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "did not have significantly better outcomes than those who were assigned to receive placebo",
+     "funding_or_coi": "National Eye Institute, National Institutes of Health (per abstract)"
+    }
+   ]
+  },
+  {
+   "claim": "Taking omega-3 keeps depression away",
+   "reality": "In 18,353 adults followed for about 5 years it did not. Slightly more people on omega-3 developed depression.",
+   "sources": [
+    {
+     "pmid": "34932079",
+     "doi": "10.1001/jama.2021.21187",
+     "title": "Effect of Long-term Supplementation With Marine Omega-3 Fatty Acids vs Placebo on Risk of Depression or Clinically Relevant Depressive Symptoms and on Change in Mood Scores: A Randomized Clinical Trial",
+     "first_author": "Okereke",
+     "year": 2021,
+     "journal": "JAMA",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "These findings do not support the use of omega-3 supplements in adults to prevent depression.",
+     "funding_or_coi": "Includes NIH research support (PubMed publication type)"
+    }
+   ]
+  },
+  {
+   "claim": "Flaxseed oil does the same job",
+   "reality": "High-dose flaxseed oil did not raise the omega-3 level in blood cells. Your body turns very little of the plant type into EPA and DHA.",
+   "sources": [
+    {
+     "pmid": "33576691",
+     "doi": "10.1080/10408398.2021.1880364",
+     "title": "Bioavailability and conversion of plant based sources of omega-3 fatty acids - a scoping review to update supplementation options for vegetarians and vegans",
+     "first_author": "Lane",
+     "year": 2022,
+     "journal": "Critical reviews in food science and nutrition",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "High dose flaxseed or echium seed oil supplements, provided no increases to O3I and some studies showed reductions.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "surprises": [
+  {
+   "finding": "Only 24 of 255 US fish oil products gave 2 g or more of EPA+DHA a day.",
+   "hook_angle": "Flip your fish oil bottle over. The number on the front is not the one that counts.",
+   "sources": [
+    {
+     "pmid": "37610733",
+     "doi": "10.1001/jamacardio.2023.2424",
+     "title": "Health Claims and Doses of Fish Oil Supplements in the US",
+     "first_author": "Assadourian",
+     "year": 2023,
+     "journal": "JAMA cardiology",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Only 24 of 255 supplements (9.4%) evaluated contained a daily dose of 2 g or more EPA+DHA.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "finding": "The most famous positive trial (25% fewer heart events) used mineral oil as its placebo, and inflammation and LDL rose in the placebo group. A similar-size trial using corn oil found nothing.",
+   "hook_angle": "What if the placebo was the problem?",
+   "sources": [
+    {
+     "pmid": "30415628",
+     "doi": "10.1056/NEJMoa1812792",
+     "title": "Cardiovascular Risk Reduction with Icosapent Ethyl for Hypertriglyceridemia",
+     "first_author": "Bhatt",
+     "year": 2019,
+     "journal": "The New England journal of medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the risk of ischemic events, including cardiovascular death, was significantly lower among those who received 2 g of icosapent ethyl twice daily than among those who received placebo",
+     "funding_or_coi": "Funded by Amarin Pharma, the maker of the drug tested"
+    },
+    {
+     "pmid": "33190147",
+     "doi": "10.1001/jama.2020.22258",
+     "title": "Effect of High-Dose Omega-3 Fatty Acids vs Corn Oil on Major Adverse Cardiovascular Events in Patients at High Cardiovascular Risk: The STRENGTH Randomized Clinical Trial",
+     "first_author": "Nicholls",
+     "year": 2020,
+     "journal": "JAMA",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "These findings do not support use of this omega-3 fatty acid formulation to reduce major adverse cardiovascular events in high-risk patients.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35762321",
+     "doi": "10.1161/CIRCULATIONAHA.122.059410",
+     "title": "Effects of Randomized Treatment With Icosapent Ethyl and a Mineral Oil Comparator on Interleukin-1β, Interleukin-6, C-Reactive Protein, Oxidized Low-Density Lipoprotein Cholesterol, Homocysteine, Lipoprotein(a), and Lipoprotein-Associated Phospholipase A2: A REDUCE-IT Biomarker Substudy",
+     "first_author": "Ridker",
+     "year": 2022,
+     "journal": "Circulation",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The effect of these findings on interpretation of the overall risk reductions in clinical events observed within REDUCE-IT is uncertain.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "finding": "Fish oil can raise LDL, the \"bad\" cholesterol, by a few points while it lowers triglycerides.",
+   "hook_angle": "The heart supplement that nudges your bad cholesterol up.",
+   "sources": [
+    {
+     "pmid": "37264945",
+     "doi": "10.1161/JAHA.123.029512",
+     "title": "Association Between Omega-3 Fatty Acid Intake and Dyslipidemia: A Continuous Dose-Response Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Wang",
+     "year": 2023,
+     "journal": "Journal of the American Heart Association",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "DHA is more likely to be associated with an increase in LDL‐C compared with EPA alone",
+     "funding_or_coi": "Macau Science and Technology Development Fund; authors report no disclosures"
+    },
+    {
+     "pmid": "38199870",
+     "doi": "10.1016/j.jnha.2024.100037",
+     "title": "Effects of vitamin D, omega-3 and a simple strength exercise programme in cardiovascular disease prevention: The DO-HEALTH randomized controlled trial",
+     "first_author": "Gaengler",
+     "year": 2024,
+     "journal": "The journal of nutrition, health & aging",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "increased total- (0.15 mmol/L, 95%CI 0.09; 0.2), LDL- (0.11 mmol/L, 0.06; 0.16), and non-HDL-cholesterol (0.07 mmol/L, 95%CI 0.02; 0.12)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "finding": "Fish oil does little for healthy hearts, but in 1,228 people on kidney dialysis it cut serious heart events by 43%.",
+   "hook_angle": "Fish oil flopped in healthy people. Then they tried it on dialysis patients.",
+   "sources": [
+    {
+     "pmid": "41201837",
+     "doi": "10.1056/NEJMoa2513032",
+     "title": "Fish-Oil Supplementation and Cardiovascular Events in Patients Receiving Hemodialysis",
+     "first_author": "Lok",
+     "year": 2026,
+     "journal": "The New England journal of medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The rate of serious cardiovascular events among participants receiving maintenance hemodialysis was lower with daily supplementation with n-3 fatty acids than with placebo.",
+     "funding_or_coi": "Heart and Stroke Foundation of Canada and others (per abstract)"
+    },
+    {
+     "pmid": "30415637",
+     "doi": "10.1056/NEJMoa1811403",
+     "title": "Marine n-3 Fatty Acids and Prevention of Cardiovascular Disease and Cancer",
+     "first_author": "Manson",
+     "year": 2019,
+     "journal": "The New England journal of medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Supplementation with n-3 fatty acids did not result in a lower incidence of major cardiovascular events or cancer than placebo.",
+     "funding_or_coi": "National Institutes of Health and others (per abstract)"
+    }
+   ]
+  },
+  {
+   "finding": "68% of flavored omega-3 products were past the freshness limit, against 13% of unflavored ones.",
+   "hook_angle": "Is the lemon flavor hiding something?",
+   "sources": [
+    {
+     "pmid": "37712532",
+     "doi": "10.1080/19390211.2023.2252064",
+     "title": "A Multi-Year Rancidity Analysis of 72 Marine and Microalgal Oil Omega-3 Supplements",
+     "first_author": "Hands",
+     "year": 2024,
+     "journal": "Journal of dietary supplements",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "68% (23/34) of flavored and 13% (5/38) unflavored consumer Ω3 supplements exceeded the TOTOX upper limit",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [],
+ "unsure": [
+  "LDL Cholesterol: the rise is only about 2 to 3%, so it is graded D (too small to matter), not F. People whose LDL is already high may see it differently. Cochrane reports little or no effect in trials of a year or longer, but a 3-year trial did see a rise.",
+  "Heart Disease could be D for ordinary capsules. It is C because prescription trials point different ways.",
+  "Muscle Strength could be C. The newest review in healthy adults is flat, but reviews in older adults and exercisers lean positive.",
+  "Body Fat rests on 8 trials in people dieting with overweight or obesity. We found no pooled fat-mass result for lean adults.",
+  "The Inflammation count (50+) was done by hand from a 2014 review, so it misses newer trials. A 2026 review has 96 trials but its abstract gives no CRP-only count. We could not open the full 2022 review of reviews, so we don't know who it covered or whether the products were prescription.",
+  "The Cognition (40+) and Memory (27) counts were done by hand from one review's study table, leaving out mixed formulas, fortified food, plant oils and repeat reports. That review's headline effect sizes look too large to trust and do not match its own subgroups.",
+  "One of the 50 Inflammation trials (Derosa 2009) carries a published expression of concern. It has not been retracted, so it is still counted.",
+  "The 2024 krill oil trial, the 2018 anxiety review, the 2015 New Zealand label study and the 2022 network review (not cited) carry published corrections. We could not open the correction texts.",
+  "Doses or lengths marked \"varies\" were not in the abstract we could read.",
+  "Funding is null where we did not see it stated. That means unknown, not independent.",
+  "Depression Symptoms: Cochrane says the average benefit is unlikely to be big enough to matter, so D is arguable. We kept C because its certainty is very low and the range includes a change that would matter.",
+  "Muscle Soreness is C. The 2020 review itself calls the drop too small to matter in practice, so D is arguable.",
+  "Heart Attack is the closest B. Cochrane's drop (5%) sits right on our line and isn't clear, but it counts fatal heart attacks too, and three newer reviews find a clear drop.",
+  "The 30 Joint Pain trials include two or three of mussel oil. The review's text and table disagree on how many, so we kept 30.",
+  "LDL Cholesterol: in people without high blood fats the rise at 2 g/day (about 8 mg/dL, 10 trials) is over our 5 mg/dL line. The average across everyone is under it, so the row stays D.",
+  "Preterm Birth: some small pregnancy trials in Cochrane's review were later retracted. We could not open its trial-by-trial table to see if any are in the early-birth numbers."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "omega-3 blood lipids meta-analyses since 2020",
+   "results": 35
+  },
+  {
+   "tool": "PubMed",
+   "query": "omega-3 CRP and inflammatory markers meta-analyses since 2017",
+   "results": 51
+  },
+  {
+   "tool": "PubMed",
+   "query": "omega-3 anxiety meta-analyses and systematic reviews",
+   "results": 15
+  },
+  {
+   "tool": "PubMed",
+   "query": "omega-3 ADHD meta-analyses and systematic reviews",
+   "results": 18
+  },
+  {
+   "tool": "PubMed",
+   "query": "omega-3 sleep meta-analyses and trials",
+   "results": 12
+  },
+  {
+   "tool": "PubMed",
+   "query": "omega-3 pregnancy preterm birth meta-analyses since 2018",
+   "results": 29
+  },
+  {
+   "tool": "PubMed",
+   "query": "omega-3 memory and cognition meta-analyses since 2015",
+   "results": 30
+  },
+  {
+   "tool": "PubMed",
+   "query": "omega-3 muscle mass and strength meta-analyses since 2018",
+   "results": 19
+  },
+  {
+   "tool": "PubMed",
+   "query": "omega-3 body fat, weight and obesity meta-analyses since 2009",
+   "results": 32
+  },
+  {
+   "tool": "PubMed",
+   "query": "omega-3 dry eye meta-analyses",
+   "results": 13
+  },
+  {
+   "tool": "PubMed",
+   "query": "omega-3 bleeding meta-analyses",
+   "results": 17
+  },
+  {
+   "tool": "PubMed",
+   "query": "omega-3 heart attack and cardiovascular meta-analyses since 2020",
+   "results": 36
+  },
+  {
+   "tool": "PubMed",
+   "query": "omega-3 arthritis and joint pain meta-analyses",
+   "results": 15
+  },
+  {
+   "tool": "PubMed",
+   "query": "omega-3 depression meta-analyses since 2019",
+   "results": 23
+  },
+  {
+   "tool": "PubMed",
+   "query": "omega-3 muscle soreness and muscle damage meta-analyses",
+   "results": 10
+  },
+  {
+   "tool": "PubMed",
+   "query": "omega-3 blood pressure meta-analyses since 2020",
+   "results": 14
+  },
+  {
+   "tool": "PubMed",
+   "query": "omega-3 atrial fibrillation meta-analyses since 2021",
+   "results": 11
+  },
+  {
+   "tool": "PubMed",
+   "query": "omega-3 umbrella reviews",
+   "results": 27
+  },
+  {
+   "tool": "PubMed",
+   "query": "omega-3 inflammatory (title) meta-analyses",
+   "results": 34
+  },
+  {
+   "tool": "PubMed",
+   "query": "omega-3 pregnancy preterm randomized trials since 2018",
+   "results": 16
+  },
+  {
+   "tool": "PubMed",
+   "query": "(omega-3 OR n-3 OR fish oil) AND (fat mass OR body fat OR body composition) AND meta-analysis[pt] AND adults",
+   "results": 14
+  },
+  {
+   "tool": "PubMed",
+   "query": "(omega-3 OR n-3 OR fish oil)[Title] AND (lean OR muscle volume OR hypertrophy OR strength) AND RCT[pt] AND healthy, since 2021",
+   "results": 20
+  },
+  {
+   "tool": "PubMed",
+   "query": "(omega-3 OR fish oil OR DHA)[Title] AND sleep AND RCT[pt]",
+   "results": 22
+  },
+  {
+   "tool": "PubMed",
+   "query": "(omega-3 OR n-3 OR fish oil)[Title] AND memory AND RCT[pt], since 2023",
+   "results": 4
+  },
+  {
+   "tool": "Scite verify_papers",
+   "query": "all 93 cited DOIs, in 5 calls",
+   "results": "93 verified, 0 retraction or concern notices"
+  },
+  {
+   "tool": "PubMed",
+   "query": "omega-3 AND C-reactive protein meta-analyses, since 2018",
+   "results": 49
+  },
+  {
+   "tool": "PubMed",
+   "query": "omega-3 body weight meta-analyses, since 2018; omega-3 cognition meta-analyses, since 2024",
+   "results": "newer reviews read as abstracts, no letter changed"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "retracted works among the references of Li 2014, Du 2015 and Shahinfar 2025",
+   "results": "0 retracted"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "premenstrual syndrome trials among the references of Bafkar 2024",
+   "results": "1 (Sohrabi 2013), retracted"
+  }
+ ]
+}

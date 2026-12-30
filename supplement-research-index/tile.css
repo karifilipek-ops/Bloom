@@ -1,5 +1,5 @@
-/* The home page's side of the trip to and from this page. Its row on the home page is .soon in day.css. */
-/* Only this route's return trip uses the preview's own timing. */
+/* Loaded by the home page after its own styles: the way back from the Coming soon pages and from the Supplement Research Index. */
+/* The Coming soon pages' own return, where the shared trip can't run (coming-soon/teaser-trip.js). */
 html.sri-return::view-transition{pointer-events:none}
 html.sri-return::view-transition-group(*),
 html.sri-return::view-transition-new(*),
@@ -7,6 +7,12 @@ html.sri-return::view-transition-old(*){animation:none}
 html.sri-return::view-transition-old(*){display:none}
 html.sri-return main.home > .panel,
 html.sri-return main.home > .brand > p{animation:none}
-/* Back from this page on the site's home <-> tool trip (handoff.js): the wordmark leaves at this page's size. */
+/* Back from a Coming soon page on the site's home <-> tool trip (handoff.js): the wordmark leaves at this page's size. */
 html.bm-a-sri .bm-source{font-family:"VT323 Native",VT323,monospace;font-size:clamp(2.3rem,9.9vw,2.75rem);gap:.28em;text-shadow:.06em .06em #bcb2f6}
 html.bm-a-sri body main.home > .brand > h1 .bm-source svg{width:.52em;height:.52em}
+/* Back from the Supplement Research Index on the same trip: the wordmark leaves at the size its header has (sx.css). */
+html.bm-a-sx .bm-source{font-family:"VT323 Native",monospace;font-size:2rem;gap:9px;text-shadow:2px 2px 0 #a8a4d060;letter-spacing:.005em}
+html.bm-a-sx body main.home > .brand > h1 .bm-source svg{width:18px;height:auto}
+@media(max-width:370px){html.bm-a-sx .bm-source{gap:6px}}
+@media(max-width:345px){html.bm-a-sx .bm-source{font-size:1.62rem}}
+@media(min-width:540px){html.bm-a-sx .bm-source{font-size:2.45rem}}

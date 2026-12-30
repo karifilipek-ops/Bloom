@@ -1,0 +1,1088 @@
+{
+ "items": [
+  {
+   "slug": "protein-powder",
+   "claim": "Body Fat",
+   "now": "D/trivial",
+   "examine": "Whey page: B listed, with a \"Small Decrease\" label. The label and letter came from different snippets, so the pairing is likely, not certain.",
+   "verdict": "change",
+   "new": {
+    "id": "body-fat",
+    "claim": "Body Fat",
+    "type": "benefit",
+    "applies_to": null,
+    "effect": "trivial",
+    "direction": "improves",
+    "studies": 93,
+    "studies_basis": "Mohammadi 2025 meta-analysis of milk proteins (whey, casein and milk protein): 93 trials measured fat mass, with or without exercise.",
+    "participants": null,
+    "consistency": "moderate",
+    "quality": "good",
+    "grade": "C",
+    "grade_override": null,
+    "grade_reason": "93 trials show a real drop in fat, but it averages about 1.5 lb. That's too small for most people to notice.",
+    "safety_label": null,
+    "effect_number": "Fat mass: -0.66 kg (95% CI -0.91 to -0.41). Body fat: -0.66 percentage points (-1.03 to -0.28, 68 trials). Morton 2018, with lifting: -0.41 kg (-0.70 to -0.13).",
+    "real_life": "About 1.5 lb (0.7 kg) less fat than placebo.",
+    "groups": [
+     {
+      "group": "People with obesity",
+      "finding": "A bigger drop: -1.20 kg (-1.86 to -0.54), about 2.6 lb."
+     },
+     {
+      "group": "Women",
+      "finding": "-1.09 kg (-1.71 to -0.46), about 2.4 lb. Men lost 0.79 kg (0.31 to 1.28)."
+     },
+     {
+      "group": "Age 60 and under",
+      "finding": "-0.85 kg."
+     },
+     {
+      "group": "Over 60",
+      "finding": "No clear change: -0.10 kg."
+     },
+     {
+      "group": "Whey or casein",
+      "finding": "Whey -0.70 kg. Casein showed no clear change (-0.06 kg)."
+     }
+    ],
+    "dose": "Varied",
+    "duration": "Varied",
+    "plain_english": "Protein powder isn't a fat burner. People taking it lost about 1.5 lb more fat on average, which most won't see in the mirror. People with obesity lost closer to 2.6 lb.",
+    "sources": [
+     {
+      "pmid": "41470822",
+      "doi": "10.3390/nu17243877",
+      "title": "Effects of Supplementation with Milk Proteins on Body Composition and Anthropometric Parameters: A Systematic Review and Dose-Response Meta-Analysis",
+      "first_author": "Mohammadi",
+      "year": 2025,
+      "journal": "Nutrients",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "fat mass (FM) (WMD: -0.66 kg; 95% CI: -0.91, -0.41; p < 0.001)",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "A 2018 review of 9 trials in overweight and obese people found a larger fat loss with whey, 1.12 kg (0.77 to 1.47).",
+    "counter_sources": [
+     {
+      "pmid": "29087242",
+      "doi": "10.1080/07315724.2017.1344591",
+      "title": "Whey Protein Supplementation Improves Body Composition and Cardiovascular Risk Factors in Overweight and Obese Patients: A Systematic Review and Meta-Analysis",
+      "first_author": "Wirunsawanya",
+      "year": 2018,
+      "journal": "J Am Coll Nutr",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "Whey protein supplementation seems to improve body weight, total fat mass, and some CVD risk factors in overweight and obese patients.",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "93 trials pooled together show protein powder really does trim a little fat, about 1.5 lb, so a D that reads like \"doesn't work\" was too harsh. We stop at C, not Examine's B, because the loss is under the 1 kg line we use for every supplement.",
+   "evidence": [
+    {
+     "pmid": "41470822",
+     "doi": "10.3390/nu17243877",
+     "quote": "fat mass (FM) (WMD: -0.66 kg; 95% CI: -0.91, -0.41; p < 0.001)"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Opened the full text (Mohammadi 2025). 93 trials against placebo, -0.66 kg (-0.91 to -0.41), clear of zero and under our 1 kg line, so trivial and improves = C. All group numbers and the 68-trial body fat figure match. Morton 2018 (-0.41 kg) agrees. Wirunsawanya 2018 (1.12 kg) covers overweight and obese people only."
+  },
+  {
+   "slug": "protein-powder",
+   "claim": "Blood Pressure",
+   "now": "D/trivial",
+   "examine": "Whey page: B, \"Small Improvement\".",
+   "verdict": "change",
+   "new": {
+    "id": "blood-pressure",
+    "claim": "Blood Pressure",
+    "type": "benefit",
+    "applies_to": null,
+    "effect": "trivial",
+    "direction": "improves",
+    "studies": 18,
+    "studies_basis": "Vajdi 2023 meta-analysis of whey: 18 studies (1,177 people).",
+    "participants": 1177,
+    "consistency": "low",
+    "quality": "some_concerns",
+    "grade": "C",
+    "grade_override": null,
+    "grade_reason": "18 studies show a real drop in the top number, but by less than 2 points. The bottom number didn't clearly change.",
+    "safety_label": null,
+    "effect_number": "Top number: -1.54 mmHg (95% CI -2.85 to -0.23). Bottom number: -0.27 mmHg (-1.14 to 0.59), not clear. A 2026 review of milk proteins found -1.99 mmHg (-3.16 to -0.82) for the top number.",
+    "real_life": "About 1.5 points off the top number. A home monitor won't show it.",
+    "groups": [
+     {
+      "group": "People with high blood pressure",
+      "finding": "About 2.7 points lower (1.9 to 3.5) with whey, casein, milk or soy protein pooled together. That review covered people with metabolic disease."
+     },
+     {
+      "group": "People with metabolic disease",
+      "finding": "Whey on its own: about 2.2 points lower (0.5 to 3.9)."
+     }
+    ],
+    "dose": "Varied",
+    "duration": "Varied",
+    "plain_english": "Whey lowers blood pressure a hair, about 1.5 points on the top number. That's too small to feel or to treat high blood pressure with.",
+    "sources": [
+     {
+      "pmid": "37419751",
+      "doi": "10.1016/j.numecd.2023.05.025",
+      "title": "The effects of whey protein on blood pressure: A systematic review and dose-response meta-analysis of randomized controlled trials",
+      "first_author": "Vajdi",
+      "year": 2023,
+      "journal": "Nutr Metab Cardiovasc Dis",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "Pooled analysis showed that whey protein supplementation resulted in a significant reduction in systolic blood pressure (WMD: -1.54 mmHg; 95% CI: -2.85 to -0.23, p = 0.021)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "40471664",
+      "doi": "10.1093/nutrit/nuaf068",
+      "title": "Impacts of Milk Protein Supplementation on Lipid Profile, Blood Pressure, Oxidative Stress, and Liver Enzymes: A Systematic Review and Meta-analysis",
+      "first_author": "Mohammadi",
+      "year": 2026,
+      "journal": "Nutr Rev",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "systolic blood pressure (SBP) (WMD: -1.99 mmHg; 95% CI: -3.16, -0.82; P < .001)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "38924998",
+      "doi": "10.1016/j.clnu.2024.06.013",
+      "title": "Effects of high-quality protein supplementation on cardiovascular risk factors in individuals with metabolic diseases: A systematic review and meta-analysis of randomized controlled trials",
+      "first_author": "Zhou",
+      "year": 2024,
+      "journal": "Clin Nutr",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "In hypertensive individuals, high-quality proteins decreased both SBP (-2.69 [-3.50, -1.87] mmHg) and DBP (-1.34 [-2.09, -0.60] mmHg).",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "A 2025 review of 21 whey trials called the blood pressure effect not clinically relevant.",
+    "counter_sources": [
+     {
+      "pmid": "39647241",
+      "doi": "10.1016/j.clnu.2024.12.003",
+      "title": "The effects of whey protein supplementation on indices of cardiometabolic health: A systematic review and meta-analysis of randomized controlled trials",
+      "first_author": "Prokopidis",
+      "year": 2025,
+      "journal": "Clin Nutr",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "There was no clinically relevant effect of whey protein supplementation on blood pressure and HOMA-IR",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "Two separate reviews find a real drop in the top number, 1.5 points with whey and 2 points with milk proteins, so a D was too harsh. Both land just under our 2-point line and a 2025 review calls the effect not clinically relevant, so it's a C and not Examine's B.",
+   "evidence": [
+    {
+     "pmid": "37419751",
+     "doi": "10.1016/j.numecd.2023.05.025",
+     "quote": "WMD: -1.54 mmHg; 95% CI: -2.85 to -0.23, p = 0.021"
+    },
+    {
+     "pmid": "40471664",
+     "doi": "10.1093/nutrit/nuaf068",
+     "quote": "systolic blood pressure (SBP) (WMD: -1.99 mmHg; 95% CI: -3.16, -0.82; P < .001)"
+    },
+    {
+     "pmid": "39647241",
+     "doi": "10.1016/j.clnu.2024.12.003",
+     "quote": "There was no clinically relevant effect of whey protein supplementation on blood pressure and HOMA-IR"
+    }
+   ],
+   "second": "fixed",
+   "second_note": "C stands. Vajdi 2023: 18 studies, 1,177 people, -1.54 (-2.85 to -0.23), clear of zero and under 2 points. Mohammadi 2026: -1.99 (-3.16 to -0.82). Fixed the group wording (the review pooled exactly whey, casein, milk and soy) and added its whey-only result in metabolic disease, -2.20, which is just over our line. Calling it small with low consistency would also give C."
+  },
+  {
+   "slug": "protein-powder",
+   "claim": "Appetite",
+   "now": "C/mixed",
+   "examine": "Whey page: Appetite is listed at B. The effect was blank in the search results.",
+   "verdict": "keep",
+   "why": "This is a real split: protein cuts hunger right after you eat it, but 19 longer studies found no lasting change, and whey didn't beat carbs in short trials. Examine's B looks generous next to that, so we stay at C.",
+   "evidence": [
+    {
+     "pmid": "32768415",
+     "doi": "10.1016/j.physbeh.2020.113123",
+     "quote": "In acute interventions, protein decreased hunger (-7 mm visual analogue scale (VAS), P<0.001)"
+    },
+    {
+     "pmid": "32768415",
+     "doi": "10.1016/j.physbeh.2020.113123",
+     "quote": "Long-term ingestion of protein did not affect these outcomes, except for GLP-1 which showed a significant decrease."
+    },
+    {
+     "pmid": "29072167",
+     "doi": "10.1016/j.clnesp.2017.04.002",
+     "quote": "our finding did not show any significant difference in appetite reduction between whey protein and carbohydrate in short duration"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Agree. One review finds less appetite long term but from only 3 trials, another finds no long-term change in 19. A real split."
+  },
+  {
+   "slug": "protein-powder",
+   "claim": "Muscle Mass",
+   "now": "B/small",
+   "examine": "Not visible in our searches. Our earlier reviewer saw B, small improvement, on the whey page.",
+   "verdict": "keep",
+   "why": "62 trials agree that extra protein adds lean mass when you lift, but only about a pound. A clear but small gain is a B, the same letter our earlier reviewer saw on Examine.",
+   "evidence": [
+    {
+     "pmid": "35187864",
+     "doi": "10.1002/jcsm.12922",
+     "quote": "small additional gains in LBM and lower body muscle strength gains in healthy adults enrolled in resistance exercise training"
+    },
+    {
+     "pmid": "41470822",
+     "doi": "10.3390/nu17243877",
+     "quote": "lean body mass (LBM) (weighted mean difference (WMD): 0.41 kg; 95% CI: 0.19, 0.62; p < 0.001)"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Agree. Clear pooled gain (0.41 kg in the largest review), small by our 0.3 to 1.5 kg lines = B."
+  },
+  {
+   "slug": "protein-powder",
+   "claim": "Muscle Strength",
+   "now": "B/small",
+   "examine": "Not visible.",
+   "verdict": "keep",
+   "why": "Several reviews agree that lifters who add protein gain a little more, around 5 lb on a max lift. The gain is small and one review of older adults disagrees, so B is right and there's no case for an A.",
+   "evidence": [
+    {
+     "pmid": "28698222",
+     "doi": "10.1136/bjsports-2017-097608",
+     "quote": "strength-one-repetition-maximum (2.49 kg (0.64, 4.33))"
+    },
+    {
+     "pmid": "42947921",
+     "doi": "10.3389/fnut.2026.1946052",
+     "quote": "bench press (WMD: 2.63 kg, 95% CI: 0.77–4.49, p = 0.006)"
+    },
+    {
+     "pmid": "41635649",
+     "doi": "10.1155/tsm2/5557511",
+     "quote": "whey protein (SMD = 0.15; 95% CI: 0.03 to 0.27; p = 0.0145"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Agree. +2.49 kg (0.64 to 4.33) on one-rep max and about 0.2 standardized. Small = B."
+  },
+  {
+   "slug": "beta-alanine",
+   "claim": "Muscle Endurance",
+   "now": "C/mixed",
+   "examine": "Muscular Endurance: B, small improvement (43 trials listed).",
+   "verdict": "keep",
+   "why": "No review pools reps or holds and finds a clear gain from beta-alanine, and the one 2026 review that compares it with placebo doesn't find one. With 17 of 30 small trials finding nothing and 7 finding a gain, C fits better than Examine's B.",
+   "evidence": [
+    {
+     "pmid": "42384726",
+     "doi": "10.1080/15502783.2026.2695133",
+     "quote": "In contrast, BA supplementation produced non-significant or context-specific effects, and combined Cr + BA showed no synergistic benefits. Agility and LME outcomes remained unaffected (p > 0.05)."
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Agree. The only pooled result for muscular endurance I found (Bai 2026, a network review) is not clear. No other pool turned up in PubMed."
+  },
+  {
+   "slug": "beta-alanine",
+   "claim": "Endurance",
+   "now": "C/mixed",
+   "examine": "Aerobic exercise grade not clearly visible. Our earlier reviewer read it as B or C, small.",
+   "verdict": "keep",
+   "why": "Reviews clearly show people last a bit longer when they go until they quit, but races and time trials haven't clearly gotten faster. Our rule for every supplement is a C when only the first one improves.",
+   "evidence": [
+    {
+     "pmid": "27797728",
+     "doi": "10.1136/bjsports-2016-096396",
+     "quote": "greater effect sizes for exercise capacity (0.4998 (95% CI 0.246 to 0.753)) versus performance (0.1078 (95% CI -0.201 to 0.416))"
+    },
+    {
+     "pmid": "42370349",
+     "doi": "10.3389/fnut.2026.1857513",
+     "quote": "Beta-alanine supplementation showed a pooled effect in favor of TTE (8 studies, N = 187; SMD = 0.49, 95% CI 0.20 to 0.79; p = 0.001"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Agree. Time to exhaustion improves (0.50) but performance tests don't clearly (0.11, -0.20 to 0.42). House rule for that pattern is C on every supplement."
+  },
+  {
+   "slug": "beta-alanine",
+   "claim": "Sprint Performance",
+   "now": "D/none",
+   "examine": "No sprint grade visible. The nearest one, Anaerobic Capacity, shows B, small improvement. Their summary of a repeated-sprint review says no benefit.",
+   "verdict": "keep",
+   "why": "17 trials of repeated sprints pool to almost exactly zero, so D is right. Examine's B is for a wider outcome, hard efforts that last a minute or more, which we cover under Endurance.",
+   "evidence": [
+    {
+     "pmid": "41971372",
+     "doi": "10.3389/fnut.2026.1818755",
+     "quote": "Mean RSA Performance (SMD = -0.018, 95% CI [-0.207, 0.170], p = 0.841)"
+    },
+    {
+     "pmid": "43155808",
+     "doi": "10.1186/s13102-026-02101-0",
+     "quote": "0.34 (95% CI - 0.01 to 0.68) for repeated-sprint performance"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Agree. Liang 2026, 17 trials: -0.018 (-0.207 to 0.170). A 2026 team-sport review has repeated sprints at 0.34 (-0.01 to 0.68), which also touches zero. None = D."
+  },
+  {
+   "slug": "caffeine",
+   "claim": "Endurance",
+   "now": "B/small",
+   "examine": "Aerobic Exercise Metrics: A, moderate improvement.",
+   "verdict": "keep",
+   "why": "We agree with Examine that it works: 48 timed-race trials point the same way. We differ only on size, because people finish about 2.2% faster, right on our 2% line and not clearly past it, and the newest reviews call the gain small. This is the closest call on the caffeine page.",
+   "evidence": [
+    {
+     "pmid": "42356375",
+     "doi": "10.3390/nu18121989",
+     "quote": "moderate caffeine doses were associated with a mean improvement in completion time of approximately 2.18%"
+    },
+    {
+     "pmid": "42445506",
+     "doi": "10.3389/fphys.2026.1853564",
+     "quote": "CAF reduced TT completion time (SMD = -0.32, 95% CI -0.49 to -0.16; I ^2^ = 0%)"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Agree on B. Furthest from Examine (A, moderate), so checked twice: about 2.2% faster, standardized 0.27 to 0.52 across pools. That does not clearly pass our moderate line. The proof is strong; the size is what holds it at B."
+  },
+  {
+   "slug": "caffeine",
+   "claim": "Alertness",
+   "now": "B/small",
+   "examine": "Attention: A, moderate improvement.",
+   "verdict": "keep",
+   "why": "31 trials agree that caffeine sharpens attention, but in rested people the gain is small, about half of what we count as moderate. It's bigger when you're short on sleep, and the row already says so.",
+   "evidence": [
+    {
+     "pmid": "40335666",
+     "doi": "10.1007/s00213-025-06775-1",
+     "quote": "Significant effects in favor of caffeine were found for both accuracy, g = 0.27, and reaction time, g = 0.28."
+    },
+    {
+     "pmid": "42761483",
+     "doi": "10.3389/fnut.2026.1893033",
+     "quote": "SMD = 0.73, 95% CI: 0.50-0.96"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Agree on B. Pooled 0.27 to 0.28 in rested people, small. The large figure (0.73) is only for sleep-deprived people. A 2026 review in under-21s found 0.41, still under 0.5."
+  },
+  {
+   "slug": "caffeine",
+   "claim": "Power Output",
+   "now": "B/small",
+   "examine": "Power output is blank in the results. Our earlier reviewer saw B, small improvement, for the nearest one, Anaerobic Capacity.",
+   "verdict": "keep",
+   "why": "Reviews keep finding a real but small bump in power, around 3%. That's a B on our scale, and nothing we could see on Examine contradicts it.",
+   "evidence": [
+    {
+     "pmid": "41127092",
+     "doi": "10.3389/fnut.2025.1686283",
+     "quote": "mean power output (SMD = 0.21, 95% CI: 0.12-0.30, p < 0.05"
+    },
+    {
+     "pmid": "29087785",
+     "doi": "10.1080/17461391.2017.1394371",
+     "quote": "SMD values of small magnitude (0.18; 95% confidence interval: 0.05, 0.31; +3%)"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Agree. Pools around 0.2, small = B."
+  },
+  {
+   "slug": "caffeine",
+   "claim": "Muscle Strength",
+   "now": "B/small",
+   "examine": "Not visible (blank).",
+   "verdict": "keep",
+   "why": "Every review lands on nearly the same small gain, 0.17 to 0.21 on the standard scale. It's steady but small, so B is right.",
+   "evidence": [
+    {
+     "pmid": "42228847",
+     "doi": "10.1519/JSC.0000000000005530",
+     "quote": "An ergogenic effect of caffeinated chewing gum was found for muscular strength (SMD = 0.21; 95% confidence interval [CI]: 0.14-0.27)."
+    },
+    {
+     "pmid": "39170391",
+     "doi": "10.1016/j.heliyon.2024.e35025",
+     "quote": "SMD = 0.18, 95 % CI: 0.14, 0.21; p < 0.001"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Agree. Pools 0.18 to 0.20, clear of zero, small = B."
+  },
+  {
+   "slug": "ashwagandha",
+   "claim": "Muscle Strength",
+   "now": "C/mixed",
+   "examine": "Strength page: A, moderate improvement. The search copy was over two years old.",
+   "verdict": "change",
+   "new": {
+    "id": "muscle-strength",
+    "claim": "Muscle Strength",
+    "type": "benefit",
+    "applies_to": null,
+    "effect": "moderate",
+    "direction": "improves",
+    "studies": 11,
+    "studies_basis": "Counted by hand: published placebo-controlled trials of ashwagandha on its own that tested strength. The pooled numbers come from Huang 2026 (its summary doesn't say how many of its 17 trials tested strength), Zhu 2026 (4 trials, 223 people) and Lee 2026 (3 lifting trials, 161 people).",
+    "counted_trials": [
+     {
+      "pmid": "26609282",
+      "who": "Wankhede 2015",
+      "result": "benefit"
+     },
+     {
+      "pmid": "30463324",
+      "who": "Ziegenfuss 2018",
+      "result": "benefit"
+     },
+     {
+      "pmid": "42780946",
+      "who": "Thanawala 2026 (starting numbers look wrong)",
+      "result": "benefit"
+     },
+     {
+      "pmid": "41940566",
+      "who": "Ferreira 2026 (grip only)",
+      "result": "split"
+     },
+     {
+      "pmid": "34838432",
+      "who": "Remenapp 2022 (grip)",
+      "result": "none"
+     },
+     {
+      "pmid": "37740662",
+      "who": "Smith 2023 (grip)",
+      "result": "none"
+     },
+     {
+      "pmid": "38988644",
+      "who": "Verma 2023",
+      "result": "none"
+     },
+     {
+      "pmid": "39381480",
+      "who": "Raut 2024",
+      "result": "none"
+     },
+     {
+      "pmid": "39954269",
+      "who": "Coope 2025",
+      "result": "none"
+     },
+     {
+      "pmid": "41599843",
+      "who": "Coope 2026",
+      "result": "none"
+     },
+     {
+      "pmid": "43239312",
+      "who": "Kari 2026 (grip)",
+      "result": "none"
+     }
+    ],
+    "participants": null,
+    "consistency": "low",
+    "quality": "some_concerns",
+    "grade": "C",
+    "grade_override": null,
+    "grade_reason": "Three 2026 reviews find a clear average gain, but the proof is weak. Only 3 of 11 trials clearly beat placebo, and a fourth 2026 review can't rule out chance.",
+    "safety_label": null,
+    "effect_number": "Strength overall: SMD 0.67 (95% CI 0.23 to 1.11) in the newest review and 0.58 (0.12 to 1.04) in another. A third review found 0.48 (-0.04 to 1.01), not clear. Bench press alone: 0.60 (0.20 to 1.01), roughly 4 kg (1 to 6 kg), which doesn't hold up under a stricter small-sample test.",
+    "real_life": "Maybe 9 lb (4 kg) more on your bench after 8 to 12 weeks of lifting, if the early trials hold up.",
+    "groups": [
+     {
+      "group": "Men who already lift for fun",
+      "finding": "One 12-week trial: squat up 19 kg against 10 kg, bench up 13 kg against 8 kg."
+     },
+     {
+      "group": "Trained athletes",
+      "finding": "No clear strength gain in pro female footballers over 28 days or team athletes over 42 days. No grip gain in male handball players over 8 weeks."
+     },
+     {
+      "group": "Beginners who lift",
+      "finding": "The biggest gain of any trial: bench up 46 kg against 26 kg in 8 weeks. That looks too good to be true."
+     },
+     {
+      "group": "Stressed adults not on a lifting plan",
+      "finding": "No clear gain in grip strength in two trials (30 days and 12 weeks)."
+     }
+    ],
+    "dose": "500 to 600 mg a day of extract, with lifting",
+    "duration": "8 to 12 weeks",
+    "plain_english": "If you lift, it may add some strength, and the average gain looks decent. But the proof is shaky: most single trials found no clear gain, and the best-looking result came from beginners and seems too good to be true. If strength is your goal, creatine has far better evidence.",
+    "sources": [
+     {
+      "pmid": "43241276",
+      "doi": "10.1080/15502783.2026.2756711",
+      "title": "Ashwagandha supplementation and exercise performance: a three-level meta-analysis.",
+      "first_author": "Huang Z",
+      "year": 2026,
+      "journal": "Journal of the International Society of Sports Nutrition",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "Significant improvements were observed in aerobic endurance (g = 0.65, 95% CI [0.37, 0.92]) and strength (g = 0.67, 95% CI [0.23, 1.11])",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "42738987",
+      "doi": "10.3390/nu18172815",
+      "title": "Adjunctive Ashwagandha (Withania somnifera) Supplementation and Resistance-Training Adaptations in Healthy Adults: A Systematic Review and Random-Effects Meta-Analysis of Muscular Strength, Chest Circumference, and Body Composition.",
+      "first_author": "Lee JC",
+      "year": 2026,
+      "journal": "Nutrients",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "an SMD of 0.60 corresponds to approximately 4 kg of additional 1-RM bench-press gain (roughly 1 to 6 kg across the confidence limits)",
+      "funding_or_coi": "No outside funding for the review. It says all three pooled trials were funded or supplied by ashwagandha makers."
+     },
+     {
+      "pmid": "30463324",
+      "doi": "10.3390/nu10111807",
+      "title": "Effects of an Aqueous Extract of Withania somnifera on Strength Training Adaptations and Recovery: The STAR Trial.",
+      "first_author": "Ziegenfuss TN",
+      "year": 2018,
+      "journal": "Nutrients",
+      "type": "RCT",
+      "read": "full_text",
+      "finding_quote": "bench press (S500: +12.8 ± 8.2 kg vs. PLA: +8.0 ± 6.0 kg, p = 0.048)",
+      "funding_or_coi": "Sensoril extract from its maker, Natreon."
+     },
+     {
+      "pmid": "26609282",
+      "doi": "10.1186/s12970-015-0104-9",
+      "title": "Examining the effect of Withania somnifera supplementation on muscle strength and recovery: a randomized controlled trial.",
+      "first_author": "Wankhede S",
+      "year": 2015,
+      "journal": "Journal of the International Society of Sports Nutrition",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "significantly greater increases in muscle strength on the bench-press exercise (Placebo: 26.4 kg, 95% CI, 19.5, 33.3 vs. Ashwagandha: 46.0 kg, 95% CI 36.6, 55.5; p = 0.001)",
+      "funding_or_coi": "KSM-66 extract from its maker, Ixoreal Biomed."
+     },
+     {
+      "pmid": "42199854",
+      "doi": "10.3389/fphar.2026.1799467",
+      "title": "Effects of Withania somnifera (L.) Dunal (Ashwagandha) on cognitive and physical function in adults: a systematic review and meta-analysis.",
+      "first_author": "Zhu X",
+      "year": 2026,
+      "journal": "Frontiers in pharmacology",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "significant muscle strength gains in physically active individuals (SMD = 1.03; 95% CI: 0.56-1.49; P < 0.001; I^2^ = 0%) but not in untrained or special populations",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "42356302",
+      "doi": "10.3390/nu18121915",
+      "title": "Effects of Withania somnifera (Ashwagandha) Supplementation on Exercise Performance: A Systematic Review and Three-Level Meta-Analysis.",
+      "first_author": "Li X",
+      "year": 2026,
+      "journal": "Nutrients",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "strength effects were positive but uncertain and power or muscular endurance evidence remained sparse",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "One of the reviews that found a gain still says ashwagandha isn't proven to improve results from lifting, and makers funded or supplied all 3 of its trials. Another 2026 review's average could be chance. A 2023 trial claims big gains in its summary, but its tables show no clear difference (bench +11.0 kg against +8.9 kg).",
+    "counter_sources": [
+     {
+      "pmid": "42738987",
+      "doi": "10.3390/nu18172815",
+      "title": "Adjunctive Ashwagandha (Withania somnifera) Supplementation and Resistance-Training Adaptations in Healthy Adults: A Systematic Review and Random-Effects Meta-Analysis of Muscular Strength, Chest Circumference, and Body Composition.",
+      "first_author": "Lee JC",
+      "year": 2026,
+      "journal": "Nutrients",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "Current evidence does not establish that adjunctive ashwagandha meaningfully enhances resistance-training adaptations",
+      "funding_or_coi": "No outside funding for the review. It says all three pooled trials were funded or supplied by ashwagandha makers."
+     },
+     {
+      "pmid": "41940566",
+      "doi": "10.1177/02601060261439102",
+      "title": "Effects of 8 days of Ashwagandha supplementation on strength, fatigue, soreness, and recovery in amateur handball players: A double-blind, randomized, placebo-controlled trial.",
+      "first_author": "Ferreira JF",
+      "year": 2026,
+      "journal": "Nutrition and health",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "no consistent effects were found for knee flexion or extension",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "38988644",
+      "doi": "10.12688/f1000research.130932.2",
+      "title": "Effects of Ashwagandha ( Withania somnifera) standardized root extract on physical endurance and VO _2max_ in healthy adults performing resistance training: An eight-week, prospective, randomized, double-blind, placebo-controlled study.",
+      "first_author": "Verma N",
+      "year": 2023,
+      "journal": "F1000Research",
+      "type": "RCT",
+      "read": "full_text",
+      "finding_quote": "1RM Bench Press (kg) Male 10.7 (8.5) 8.8 (7.4) 0.440 Female 11.2 (6.1) 9.0 (5.2) 0.226 Total 11.0 (7.3) 8.9 (6.3) 0.176",
+      "funding_or_coi": "KSM-66 extract from its maker, Ixoreal Biomed."
+     },
+     {
+      "pmid": "42356302",
+      "doi": "10.3390/nu18121915",
+      "title": "Effects of Withania somnifera (Ashwagandha) Supplementation on Exercise Performance: A Systematic Review and Three-Level Meta-Analysis.",
+      "first_author": "Li X",
+      "year": 2026,
+      "journal": "Nutrients",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "Strength outcomes showed a positive point estimate but did not reach conventional statistical significance (g = 0.48, 95% CI [−0.04, 1.01], p = 0.068; moderate certainty).",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "43239312",
+      "doi": "10.3390/sports14120576",
+      "title": "Effects of Eight Weeks of Ashwagandha Supplementation on Short-Distance Sprint, Change-of-Direction, and Jump Performance in Competitive Male Handball Players.",
+      "first_author": "Kari AL",
+      "year": 2026,
+      "journal": "Sports (Basel, Switzerland)",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "no significant Group × Time interactions were observed for body mass, body mass index (BMI), blood pressure, handgrip strength, SJ, or CMJ",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "\"Mixed\" was wrong: three 2026 reviews find a clear average gain, moderate in size, so we now say that. We stay at C, well under Examine's A, because 7 of 11 trials found nothing, and it fades under a stricter test.",
+   "evidence": [
+    {
+     "pmid": "43241276",
+     "doi": "10.1080/15502783.2026.2756711",
+     "quote": "strength (g = 0.67, 95% CI [0.23, 1.11])"
+    },
+    {
+     "pmid": "42199854",
+     "doi": "10.3389/fphar.2026.1799467",
+     "quote": "significant muscle strength gains in physically active individuals (SMD = 1.03; 95% CI: 0.56-1.49; P < 0.001; I^2^ = 0%) but not in untrained or special populations"
+    },
+    {
+     "pmid": "42356302",
+     "doi": "10.3390/nu18121915",
+     "quote": "Strength outcomes showed a positive point estimate but did not reach conventional statistical significance (g = 0.48, 95% CI [−0.04, 1.01], p = 0.068; moderate certainty)."
+    },
+    {
+     "pmid": "42738987",
+     "doi": "10.3390/nu18172815",
+     "quote": "Under the small-sample-adjusted HKSJ model, the 95% CI crossed the null for both three-study strength outcomes"
+    }
+   ],
+   "second": "fixed",
+   "second_note": "Pooled numbers all match: Huang 2026 0.67 (0.23 to 1.11), Zhu 2026 0.58 (0.12 to 1.04), Lee 2026 bench 0.60 (0.20 to 1.01), Li 2026 0.48 (-0.04 to 1.01). A clear moderate average with 7 of 11 trials finding nothing = moderate, low consistency = C. An A or B is not earned. Removed the group \"People who don't train: No clear gain\": it clashed with the beginner trial that had the biggest gain, and Zhu's two \"untrained or special\" trials aren't named in its text. Replaced it with what the trials show. Dropped the matching phrase from why."
+  },
+  {
+   "slug": "ashwagandha",
+   "claim": "Endurance",
+   "now": "C/mixed",
+   "examine": "Grade not visible in our searches. Our earlier reviewer saw B, moderate improvement. A study summary there says it may not improve aerobic performance.",
+   "verdict": "keep",
+   "why": "Reviews do find better scores on fitness tests, but those are mostly lab measures, and the only real time trial showed no edge over placebo. Our rule for every supplement is a C until people actually finish faster.",
+   "evidence": [
+    {
+     "pmid": "43241276",
+     "doi": "10.1080/15502783.2026.2756711",
+     "quote": "Significant improvements were observed in aerobic endurance (g = 0.65, 95% CI [0.37, 0.92])"
+    },
+    {
+     "pmid": "40657001",
+     "doi": "10.5114/biolsport.2025.147453",
+     "quote": "does not appear to affect hematological status or offer additional benefits in aerobic capacity over those observed under training"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Agree. Pools are clear (0.54 and 0.65) but come from lab fitness and time to exhaustion, and the one time trial found no edge. House rule = C."
+  },
+  {
+   "slug": "ashwagandha",
+   "claim": "Cortisol",
+   "now": "B/moderate",
+   "examine": "A, \"Large Decrease\", in the stress table. B in the women's and men's hormone health tables.",
+   "verdict": "keep",
+   "why": "Several reviews find a clear drop, but 6 of 17 trials saw no change and the size of the drop varies a lot between reviews. That's a B, which is also what Examine gives in two of its three tables.",
+   "evidence": [
+    {
+     "pmid": "40746175",
+     "doi": "10.1177/02601060251363647",
+     "quote": "There was a statistically significant reduction in cortisol levels (-1.16 µg/dL, 95% CI: -1.64 to -0.69, P < 0.001)."
+    },
+    {
+     "pmid": "39348746",
+     "doi": "10.1016/j.explore.2024.103062",
+     "quote": "serum cortisol levels (MD = -2.58, 95 % CI = [-4.99 to -0.16]) compared to the placebo group"
+    },
+    {
+     "pmid": "40875185",
+     "doi": "10.1007/s12325-025-03327-z",
+     "quote": "No significant differences were observed between the two groups for serum cortisol and sAA."
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Agree on B. The size could support more, but only 9 of 17 trials found a clear drop, so consistency is moderate and an A needs high."
+  },
+  {
+   "slug": "citrulline",
+   "claim": "Muscle Endurance",
+   "now": "C/mixed",
+   "examine": "Muscular Endurance: C, small improvement.",
+   "verdict": "keep",
+   "why": "Same letter as Examine. A 2021 review found about 3 extra reps, but the bigger 2026 review can't rule out chance and 18 of 26 trials found nothing clear.",
+   "evidence": [
+    {
+     "pmid": "42356270",
+     "doi": "10.3390/nu18121881",
+     "quote": "estimates for muscular endurance (g = 0.15, 95% CI [−0.02–0.32]; p = 0.09"
+    },
+    {
+     "pmid": "34010809",
+     "doi": "10.1123/ijsnem.2020-0295",
+     "quote": "increased repetitions by 3 ± 5 (6.4 ± 7.9%) compared with placebo (p = .022) with a small SMD (0.196)"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Agree. Newest pool 0.15 (-0.02 to 0.32), 2021 pool 0.196, just clear. That is a real disagreement between pools. Same letter as Examine."
+  },
+  {
+   "slug": "citrulline",
+   "claim": "Muscle Soreness",
+   "now": "C/mixed",
+   "examine": "Listed at B. The effect was blank in the search results.",
+   "verdict": "keep",
+   "why": "This is a real split: one review found less soreness at 24 hours but not later, a 2026 review found nothing for citrulline pills, and one trial found more soreness. The good review also counted watermelon juice, so C stands.",
+   "evidence": [
+    {
+     "pmid": "33308806",
+     "doi": "10.1016/j.jshs.2020.02.003",
+     "quote": "muscle soreness 24-h and 48-h after post-exercise (n = 7, p = 0.04; n = 6, p = 0.25, respectively)"
+    },
+    {
+     "pmid": "42959749",
+     "doi": "10.3389/fnut.2026.1868555",
+     "quote": "At 24 h, watermelon plus added citrulline (SMD = -0.97, 95% CI -1.64 to -0.31) and beetroot-derived nitrate (SMD = -0.67, 95% CI -1.14 to -0.20) significantly reduced DOMS vs. placebo."
+    },
+    {
+     "pmid": "42959749",
+     "doi": "10.3389/fnut.2026.1868555",
+     "quote": "At 48 h, beetroot-derived nitrate was the only intervention with a significant benefit (SMD = -1.18, 95% CI -1.91 to -0.45)."
+    },
+    {
+     "pmid": "30097067",
+     "doi": "10.1186/s12970-018-0245-8",
+     "quote": "Total muscle soreness was significantly higher in the CM compared to the placebo treatment following the GVT protocol over 72 h (P = 0.01)"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Agree. A 2021 review: clear at 24 hours (p = 0.04, 7 studies), not at 48 (p = 0.25) or 72. A 2026 network review found no clear effect for citrulline alone, only for watermelon plus citrulline at 24 hours. Mixed = C."
+  },
+  {
+   "slug": "hmb",
+   "claim": "Muscle Damage",
+   "now": "C/mixed",
+   "examine": "B, moderate decrease.",
+   "verdict": "change",
+   "new": {
+    "id": "muscle-damage",
+    "claim": "Muscle Damage",
+    "type": "benefit",
+    "applies_to": "A blood marker, not how you feel",
+    "effect": "small",
+    "direction": "improves",
+    "studies": 23,
+    "studies_basis": "Counted by hand, because the only recent pooled review stops at 2017 and covers 10 trials. Randomized trials of HMB alone that measured creatine kinase. Lower than placebo in 7: Nissen 1996, Gallagher 2000, Knitter 2000, Jówko 2001, Zacharogiannis 2009, Wilson 2013, Ansari 2022. No clear difference in 16: Kreider 1999, Panton 2000, Slater 2001, Hoffman 2004, Faramarzi 2009, Tsai 2009, Wilson 2009, Henning 2010, Gharakhanlou 2012, Gonzalez 2014, Durkalec-Michalski 2015 and 2017, Teixeira 2019, Fernández-Landa 2020, Mohammed 2022, Tayebi 2026. Zacharogiannis and Henning are conference abstracts. Left out: Wilson 2014 and Lowery 2016 (publicly questioned), mixes, and five studies that reported lower creatine kinase but don't meet our rules: Müller 2007, Mousavi 2018, Asjodi 2019 and Rezaeimanesh 2022 don't clearly say people were assigned at random, and Tartibian 2023 hasn't been peer reviewed.",
+    "counted_trials": [
+     {
+      "pmid": "8941534",
+      "who": "Nissen 1996",
+      "result": "benefit"
+     },
+     {
+      "pmid": "11128859",
+      "who": "Gallagher 2000",
+      "result": "benefit"
+     },
+     {
+      "pmid": "11007567",
+      "who": "Knitter 2000",
+      "result": "benefit"
+     },
+     {
+      "pmid": "11448573",
+      "who": "Jówko 2001",
+      "result": "benefit"
+     },
+     {
+      "pmid": "23286834",
+      "who": "Wilson 2013",
+      "result": "benefit"
+     },
+     {
+      "pmid": "10606212",
+      "who": "Kreider 1999",
+      "result": "none"
+     },
+     {
+      "pmid": "10978853",
+      "who": "Panton 2000",
+      "result": "none"
+     },
+     {
+      "pmid": "11599506",
+      "who": "Slater 2001",
+      "result": "none"
+     },
+     {
+      "pmid": "15574078",
+      "who": "Hoffman 2004",
+      "result": "none"
+     },
+     {
+      "pmid": "19193206",
+      "who": "Wilson 2009",
+      "result": "none"
+     },
+     {
+      "pmid": "24639242",
+      "who": "Gonzalez 2014",
+      "result": "none"
+     },
+     {
+      "pmid": "26225130",
+      "who": "Durkalec-Michalski 2015",
+      "result": "none"
+     },
+     {
+      "pmid": "28708126",
+      "who": "Durkalec-Michalski 2017",
+      "result": "none"
+     },
+     {
+      "pmid": "30102677",
+      "who": "Teixeira 2019",
+      "result": "none"
+     },
+     {
+      "pmid": "31952174",
+      "who": "Fernández-Landa 2020",
+      "result": "none"
+     },
+     {
+      "pmid": "42084797",
+      "who": "Tayebi 2026",
+      "result": "none"
+     },
+     {
+      "pmid": null,
+      "doi": "10.1249/01.mss.0000355605.34341.d7",
+      "who": "Zacharogiannis 2009",
+      "result": "benefit"
+     },
+     {
+      "pmid": null,
+      "doi": "10.61186/jspac.38872.2.5.50",
+      "who": "Ansari 2022",
+      "result": "benefit"
+     },
+     {
+      "pmid": null,
+      "who": "Faramarzi 2009",
+      "result": "none"
+     },
+     {
+      "pmid": null,
+      "doi": "10.24112/ajper.151746",
+      "who": "Tsai 2009",
+      "result": "none"
+     },
+     {
+      "pmid": null,
+      "doi": "10.1249/01.mss.0000386245.84525.ce",
+      "who": "Henning 2010",
+      "result": "none"
+     },
+     {
+      "pmid": null,
+      "who": "Gharakhanlou 2012",
+      "result": "none"
+     },
+     {
+      "pmid": null,
+      "doi": "10.58524/jcss.v1i2.157",
+      "who": "Mohammed 2022",
+      "result": "none"
+     }
+    ],
+    "participants": null,
+    "consistency": "low",
+    "quality": "some_concerns",
+    "grade": "C",
+    "grade_override": null,
+    "grade_reason": "A 2018 review of 10 trials found a clear but small drop in the main blood marker. But 16 of the 23 trials we counted found no clear difference, including most of the ones published since that review.",
+    "safety_label": null,
+    "effect_number": "Creatine kinase: 61 U/L lower than placebo (95% CI -78 to -43) in the 2018 review. 7 of 23 trials found a clear drop.",
+    "real_life": "It's a number on a blood test. A hard workout can push creatine kinase up five-fold or more, so a drop of about 61 U/L is small.",
+    "groups": [
+     {
+      "group": "Runners",
+      "finding": "After 6 weeks of HMB, creatine kinase rose less after a 20 km run (13 people). A second study, after 2 weeks of HMB and a 44 km mountain race, saw the same (22 people)."
+     },
+     {
+      "group": "Trained lifters",
+      "finding": "Mostly no difference, except in one 20-person trial from the lab behind the publicly questioned 2014 study."
+     },
+     {
+      "group": "People new to lifting",
+      "finding": "Split. Some trials found a clear drop, including one in 40 beginner bodybuilders over 8 weeks. Others found no difference."
+     },
+     {
+      "group": "Taking it for 6 weeks or more",
+      "finding": "The 2018 review only found a clear drop in trials that lasted at least this long."
+     }
+    ],
+    "dose": "3 g a day in most trials",
+    "duration": "A single dose to 12 weeks",
+    "plain_english": "Hard workouts leak a muscle enzyme called creatine kinase into your blood. HMB may keep that a bit lower, but most newer trials saw no difference. It also doesn't seem to change how sore you feel, so it's not a good reason to buy it.",
+    "sources": [
+     {
+      "pmid": "29676656",
+      "doi": "10.1080/07315724.2018.1451789",
+      "title": "The Effects of Beta-Hydroxy-Beta-Methylbutyrate Supplementation on Recovery Following Exercise-Induced Muscle Damage: A Systematic Review and Meta-Analysis.",
+      "first_author": "Rahimi MH",
+      "year": 2018,
+      "journal": "Journal of the American College of Nutrition",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "The results revealed a significant effect of HMB supplementation on CK (weighted mean difference [WMD] = -60.71 UL^-1^; 95% confidence interval [CI], -78.12 to -43.29",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "37460208",
+      "doi": "10.1093/nutrit/nuad078",
+      "title": "Nutritional interventions for exercise-induced muscle damage: an umbrella review of systematic reviews and meta-analyses of randomized trials.",
+      "first_author": "Talebi S",
+      "year": 2024,
+      "journal": "Nutrition reviews",
+      "type": "umbrella review",
+      "read": "abstract",
+      "finding_quote": "The results revealed a significant effect of hydroxymethylbutyrate (HMB) supplementation and l-carnitine supplementation for reducing postexercise creatine kinase",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "11007567",
+      "doi": "10.1152/jappl.2000.89.4.1340",
+      "title": "Effects of beta-hydroxy-beta-methylbutyrate on muscle damage after a prolonged run.",
+      "first_author": "Knitter AE",
+      "year": 2000,
+      "journal": "Journal of applied physiology (Bethesda, Md. : 1985)",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "supplementation with 3.0 g of HMB results in a decreased creatine phosphokinase and LDH response after a prolonged run",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "Most of the newest trials found no difference in creatine kinase, including elite judo fighters in 2026, elite rowers in 2020 and combat athletes in 2017.",
+    "counter_sources": [
+     {
+      "pmid": "42084797",
+      "doi": "10.1080/15502783.2026.2665962",
+      "title": "Effects of acute HMB-FA supplementation on antioxidant status and muscle damage in Elite Judoka: a randomized pilot trial.",
+      "first_author": "Tayebi SM",
+      "year": 2026,
+      "journal": "Journal of the International Society of Sports Nutrition",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "Acute post-exercise HMB-FA supplementation in elite judo athletes did not significantly influence muscle damage or oxidative stress markers",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "31952174",
+      "doi": "10.3390/biom10010140",
+      "title": "Long-Term Effect of Combination of Creatine Monohydrate Plus β-Hydroxy β-Methylbutyrate (HMB) on Exercise-Induced Muscle Damage and Anabolic/Catabolic Hormones in Elite Male Endurance Athletes.",
+      "first_author": "Fernández-Landa J",
+      "year": 2020,
+      "journal": "Biomolecules",
+      "type": "RCT",
+      "read": "full_text",
+      "finding_quote": "There were no significant differences in the EIMD markers (aspartate aminotransferase, lactate dehydrogenase, and creatine kinase) among groups.",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "15574078",
+      "doi": "10.1519/13973.1",
+      "title": "Effects of beta-hydroxy beta-methylbutyrate on power performance and indices of muscle damage and stress during high-intensity training.",
+      "first_author": "Hoffman JR",
+      "year": 2004,
+      "journal": "Journal of strength and conditioning research",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "a sixfold increase was seen in creatine kinase concentrations at POST. However, no significant differences between the groups were seen.",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "\"Mixed\" was wrong: the only review that pools the trials shows a clear, steady drop in the blood marker, so we now call it a small decrease. It stays at C, not Examine's B, because that review stops in 2017, only trials of 6 weeks or more showed the drop, and 16 of 23 trials found nothing clear.",
+   "evidence": [
+    {
+     "pmid": "29676656",
+     "doi": "10.1080/07315724.2018.1451789",
+     "quote": "HMB effectiveness on EIMD was statistically significant in studies over 6 weeks (p < 0.001)"
+    },
+    {
+     "pmid": "29676656",
+     "doi": "10.1080/07315724.2018.1451789",
+     "quote": "95% confidence interval [CI], -78.12 to -43.29; I^2^ = 4.1%"
+    },
+    {
+     "pmid": "42084797",
+     "doi": "10.1080/15502783.2026.2665962",
+     "quote": "Acute post-exercise HMB-FA supplementation in elite judo athletes did not significantly influence muscle damage or oxidative stress markers"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Rahimi 2018: 10 studies, -60.71 U/L (-78.12 to -43.29), clear only in studies over 6 weeks. Found no newer pooled result for this. 7 of 23 trials clearly lower, 16 not, so low consistency = C. The clear pool rules out none, and small is a fairer label than mixed. Opened Knitter, Hoffman, Fernandez-Landa and Tayebi: quotes match. I did not re-open all 23 trials."
+  },
+  {
+   "slug": "hmb",
+   "claim": "Muscle Mass",
+   "now": "D/none",
+   "examine": "D, no effect.",
+   "verdict": "keep",
+   "why": "Same letter as Examine. The pooled gain is about a third of a kilo and could be chance, and a separate 2026 review of adults over 50 who lift found nothing.",
+   "evidence": [
+    {
+     "pmid": "32456217",
+     "doi": "10.3390/nu12051523",
+     "quote": "Our findings do not support the use of HMB aiming at improvement of body composition or strength with RET."
+    },
+    {
+     "pmid": "41934514",
+     "doi": "10.1093/ageing/afag073",
+     "quote": "The combination of HMB supplementation and resistance training does not improve body composition or muscle strength in adults aged 50 years and older."
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Agree. +0.29 kg (-0.01 to 0.60) touches zero, so the new tiny-benefit rule doesn't apply. Examine also has D, no effect."
+  }
+ ]
+}
