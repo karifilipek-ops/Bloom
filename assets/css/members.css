@@ -202,10 +202,11 @@ dialog.mb-sheet::backdrop { background: rgba(29, 27, 46, .34); }
 dialog.mb-sheet.mb-in { animation: mb-sheet-in 620ms cubic-bezier(.22, 1, .36, 1) both; }
 dialog.mb-sheet.mb-in::backdrop { animation: mb-fade 620ms ease both; }
 dialog.mb-sheet.mb-out { animation: mb-sheet-out 610ms cubic-bezier(.65, 0, .35, 1) both; }
-dialog.mb-sheet.mb-out::backdrop { animation: mb-fade 610ms ease reverse both; }
+dialog.mb-sheet.mb-out::backdrop { animation: mb-unfade 610ms ease both; }   /* its own name: mb-fade reversed is the finished one, so the dimming snapped off */
 @keyframes mb-sheet-in { from { transform: translateY(100%); } to { transform: none; } }
 @keyframes mb-sheet-out { from { transform: none; } to { transform: translateY(100%); } }
 @keyframes mb-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mb-unfade { from { opacity: 1; } to { opacity: 0; } }
 .mb-grab { width: 58px; height: 5px; border-radius: 3px; background: #cfcfe0; margin: 0 auto 10px; }
 .mb-sheethead { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--mb-edge); }
 .mb-sheethead h2 { font-family: var(--vt-native); font-size: 28px; text-shadow: none; letter-spacing: .01em; margin: 0; font-weight: 400; }
@@ -317,7 +318,6 @@ dialog.mb-sheet { --mb-ink: #1d1b2e; --mb-action: #bcb2f6; --mb-action-edge: #1d
 .mb-mt { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 14px; background: #fff; border: 1px solid #dcdde3; border-radius: 12px; box-shadow: 0 4px 0 #cfd0d8;
   color: #1d1b2e; text-decoration: none; font-family: var(--vt-native); font-size: 22px; letter-spacing: .03em; }
 .mb-mt span { flex: 1; }
-html.mb-on main.home { padding-bottom: 12px; }
 /* the card that grows between Profile and Weight: one frame, the details inside it, the shared trend line on top */
 .mb-growlayer { position: fixed; inset: 0; z-index: 55; pointer-events: none; view-transition-name: mb-grow; contain: strict; }
 ::view-transition-group(mb-grow) { animation: none; z-index: 52; }
@@ -359,7 +359,13 @@ html.mb-on .mb-wcard .mb-logged { margin-top: 10px; }
 .mb-page .mb-sec { margin: 8px 0 8px; line-height: 1.1; }
 /* the tab bar is opaque down through the home indicator; the page reserves its real height (set from the bar) */
 html.mb-on body { padding-bottom: calc(var(--mb-tabs-real, calc(var(--mb-tabs-h) + env(safe-area-inset-bottom, 0px))) + 12px); }
-html.mb-on .site-footer { display: none; }                   /* member views: no public footer between screens */
+/* the site's footer (Tiny, the credit, the legal links) ends every member screen too, clear of the bar. The screen above it
+   always fills the first view, so the footer waits below it: it never rides up while a screen is loading, then drops */
+html.mb-on .site-footer { padding-bottom: 12px; view-transition-name: var(--foot, none); view-transition-class: foot; }   /* named per page (layout.js), so a leaving footer fades where it stood, with its screen */
+html.mb-on:has(main a[data-legal]) .site-footer .bm-legal { display: none; }   /* Privacy & support lists the same three itself */
+html.mb-on main .profile { margin-bottom: 22px; }            /* about the same clear sky over Tiny's head on every screen as home leaves (some 50px) */
+html.mb-on main .profile:not(:has(> .mb-page)) { margin-bottom: 44px; }   /* the character editor: no page padding of its own */
+html.mb-on main.wrap { min-height: calc(100vh - 76px - var(--mb-tabs-real, var(--mb-tabs-h))); min-height: calc(100svh - 76px - var(--mb-tabs-real, var(--mb-tabs-h))); }
 
 /* Weight (08, 26): the trend leads; the card drops from ~446 to ~350 px so the milestone and Logbook come into view */
 .wt-member .mb-titlerow .mb-title { margin: 6px 0 10px; }
@@ -413,8 +419,11 @@ html body .wt-member-land .wt-hero, .wt-landing-m .wt-hero { margin-top: 6px; ga
 html.mb-on .hb-top { display: none; }
 .site-header.mb-header { position: relative; top: auto; display: block; background: none; border: 0; text-align: center; padding: max(22px, env(safe-area-inset-top)) 16px 0; min-height: 76px; z-index: 20; box-sizing: border-box; }
 .mb-header .brand-mark { display: inline-flex; align-items: center; gap: 12px; font-family: "VT323 Native", VT323, "Courier New", monospace; font-size: 41.667px; line-height: 41.667px; font-weight: 400; color: #1d1b2e; text-decoration: none; view-transition-name: brand; }
+/* every member screen's wordmark wears the home wordmark's pixel shadow, as the calculators' does (day.css): one picture at two sizes */
+:is(html.mb-on, html:has(#profile, #tracker, #photos)) .site-header .brand-mark { text-shadow: var(--px-drop); }   /* signed out too */
 .mb-header .brand-mark svg { flex: none; display: block; margin-top: -2px; }
 .mb-header .brand-mark .io { color: #6c7090; }
+.mb-header .brand-mark > span { position: relative; z-index: 1; }   /* over the link's see-through tap area, so the letters are what a pointer (and the contrast check) finds there */
 .mb-testchip { position: absolute; left: 50%; top: calc(max(22px, env(safe-area-inset-top)) + 44px); transform: translateX(-50%); font-family: "VT323 Native", VT323, monospace; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: #6e5eae; background: #efe9ff; border: 1px solid #c9c3ef; border-radius: 6px; padding: 0 6px; line-height: 18px; }
 html.mb-on body.habits .hb { padding-top: 8px; }
 /* Habits doesn't load the daylight styles: members get the same page transition and the same sky there */
@@ -430,9 +439,11 @@ html.mb-on::view-transition-old(root) { animation: bm-fade-out .18s ease both; }
 html.mb-on::view-transition-new(root) { animation: none; }
 html.mb-on::view-transition-old(*.content) { animation: bm-fade-out .18s ease both; }
 html.mb-on::view-transition-new(*.content) { animation: none; }
+html.mb-on::view-transition-old(*.foot) { animation: bm-fade-out .18s ease both; }
+html.mb-on::view-transition-new(*.foot) { animation: none; }
 @keyframes bm-fade-out { to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {                       /* Habits doesn't load day.css's rule: the swap is instant */
-  html.mb-on::view-transition-old(root), html.mb-on::view-transition-old(*.content) { animation: none; }
+  html.mb-on::view-transition-old(root), html.mb-on::view-transition-old(*.content), html.mb-on::view-transition-old(*.foot) { animation: none; }
 }
 
 /* the member header (wordmark, settings, back) is one layer that stays put between member screens */
@@ -608,7 +619,6 @@ body.habits .mb-hbundo button { color: #1d1b2e; min-height: 48px; }
 /* the main Profile (stats-first proof, Dec 2026): under the room and name, the weight panel, then Your stats and
    Current goals. As wide as the column (788px on desktop, the room stays at 560px); the page scrolls. */
 .mb-page.pf-page { max-width: none; padding-bottom: 20px; }
-.profile.pf-home { margin-bottom: 0; }   /* with the body's 12px: the goals card's lip ends 28px above the tab bar (the bar's real height, safe area included, is reserved separately) */
 .mb-page.pf-page .mb-hero { margin: 0 0 22px; }
 .pf-page .mb-wcard { margin: 0; }
 .pf-page .mb-sechead { align-items: center; margin: 20px 2px 12px; line-height: 1; }

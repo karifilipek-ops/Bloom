@@ -261,7 +261,7 @@
   }
   function swap(to, s, after, quiet) {      // s: the result to show
     settle(); turnNow();
-    var same = view === to, head = document.querySelector(".site-header"), nav = document.querySelector(".site-header .nav"), acct = document.querySelector(".bm-acct"), foot = document.querySelector(".site-footer");
+    var same = view === to, head = document.querySelector(".site-header"), nav = document.querySelector(".site-header .nav"), acct = document.querySelector(".bm-acct.in"), foot = document.querySelector(".site-footer");
     var still = quiet || instant || calm.matches || !form.animate || document.hidden, seen = function (n) { return n && n.getBoundingClientRect().bottom > 24; };
     var held = [], fades = same ? [results] : [nav, hero, picker, results, foot].filter(Boolean), outs = [];
     root.classList.remove("nav-in");      // the page's own arrival animation has had its turn

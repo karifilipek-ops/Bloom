@@ -125,15 +125,15 @@ async function noNavigation(p, ms, fn) {
     const tabs = await p.$$eval(".mb-tabs .mb-tab", (e) => e.map((a) => ({ t: a.textContent.trim(), cur: a.getAttribute("aria-current") })));
     ok(tabs.length >= 3 && tabs.some((x) => x.t === "Profile" && x.cur === "page") && tabs.filter((x) => x.cur === "page").length === 1, "member: the tab bar shows with Profile selected [" + JSON.stringify(tabs) + "]");
     ok((await p.$eval(".site-header .mb-back", (a) => a.getAttribute("href")).catch(() => null)) === "/profile/" && await p.isVisible(".site-header .mb-back"), "member: a back link to /profile/");
-    ok(!(await p.isVisible(".site-footer").catch(() => false)) && !(await p.isVisible(".site-header .nav").catch(() => false)), "member: no public footer or Calculators menu");
+    ok(await p.isVisible(".site-footer .peek-guy") && !(await p.isVisible(".site-header .nav").catch(() => false)), "member: the site's footer, no Calculators menu");
     await ctx.close(); }
   { // from the profile to the photos page in one tap on its Photos key (A9a direction 2), at 390x844: the public
-    // header nav and footer never show, sampled on every mutation and animation frame from the first one
+    // header nav never shows and the footer never rides up into the first view while the page loads, sampled on every mutation and animation frame from the first one
     const { ctx, p } = await H.open(b, { path: "/profile/", viewport: { width: 390, height: 844 }, sessions: SEED.sessions, photos: SEED.photos, wait: 2500 });
     await ctx.addInitScript(() => {
       if (!/^\/progress-photos\//.test(location.pathname)) return;
       window.__pub = []; const seen = (el) => !!el && getComputedStyle(el).display !== "none" && el.getClientRects().length > 0;
-      const check = () => { const n = document.querySelector(".site-header .nav"), f = document.querySelector(".site-footer"); if (seen(n)) window.__pub.push("nav"); if (seen(f)) window.__pub.push("footer"); };
+      const check = () => { const n = document.querySelector(".site-header .nav"), f = document.querySelector(".site-footer"); if (seen(n)) window.__pub.push("nav"); if (seen(f) && scrollY < 2 && f.getBoundingClientRect().top < innerHeight - 90) window.__pub.push("footer"); };
       new MutationObserver(check).observe(document, { childList: true, subtree: true, attributes: true });
       const loop = () => { check(); if (performance.now() < 6000) requestAnimationFrame(loop); }; requestAnimationFrame(loop);
     });
@@ -143,7 +143,7 @@ async function noNavigation(p, ms, fn) {
     await Promise.all([p.waitForNavigation({ timeout: 8000 }).catch(() => {}), p.click(key)]); await sleep(3000);
     ok(new URL(p.url()).pathname === "/progress-photos/", "profile > progress photos: one tap on the Photos key reaches /progress-photos/ (" + new URL(p.url()).pathname + ")");
     const pub = await p.evaluate(() => window.__pub || ["no sampler"]);
-    ok(pub.length === 0, "profile > progress photos: the public Calculators menu and footer never show [" + JSON.stringify(pub.slice(0, 4)) + "]");
+    ok(pub.length === 0, "profile > progress photos: the public Calculators menu never shows and the footer stays below the first view [" + JSON.stringify(pub.slice(0, 4)) + "]");
     ok(!!(await p.$(".mb-tabs")) && await photosShown(p), "profile > progress photos: the tab bar stays and the photos show");
     await ctx.close(); }
 

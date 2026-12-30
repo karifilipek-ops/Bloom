@@ -658,17 +658,8 @@ html.icon-back main.home > .panel { animation: bm-fade-in .27s ease .18s backwar
   text-transform: uppercase; letter-spacing: .08em;   /* .14em before VT323 got +.06em built in */
 }
 .bm-acct-btn, .nav-toggle { text-transform: uppercase; letter-spacing: .14em; }   /* header: original VT323 */
-/* The "sign in" button before auth.css arrives (layout.js draws it with the page): the same rules as there, so nothing
-   changes when it does (tests/account-button.browser.js measures both). It stays put between pages, as the wordmark does. */
-.bm-acct { position: absolute; top: max(16px, env(safe-area-inset-top)); right: 16px; z-index: 60; view-transition-name: acct; }
-.bm-acct[data-early] .bm-acct-btn {
-  position: relative; cursor: pointer; width: auto; height: auto; border-radius: 10px; padding: 7px 12px 6px; font-family: var(--vt, monospace); font-size: var(--fs-s, 20px); line-height: 1;
-  color: var(--text, #1d1b2e); background: var(--tab, #fff); border: 1px solid var(--tile-edge, #d5d8ee); box-shadow: 0 3px 0 var(--tab-lip, #c6cae6);
-}
-@media (max-width: 480px) {
-  .bm-acct { top: max(4px, env(safe-area-inset-top)); right: 8px; }
-  .bm-acct[data-early] .bm-acct-btn { font-size: 16px; padding: 3px 8px 2px; box-shadow: 0 2px 0 var(--tab-lip, #c6cae6); }
-}
+/* The signed-in circle, top right, stays put between pages, as the wordmark does (the signed-out button is in the footer: site.css) */
+.bm-acct.in { view-transition-name: acct; }
 ::view-transition-group(acct) { animation-duration: .35s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); z-index: 4; }
 ::view-transition-old(acct) { animation: none; opacity: 0; }
 ::view-transition-new(acct) { animation: none; }

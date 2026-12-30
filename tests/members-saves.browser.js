@@ -240,7 +240,7 @@ async function p5() {
     await p.goto(m.BASE + "/protein-calculator-1/"); await sleep(1500);
     await p.evaluate(([k, row, uid]) => { localStorage.setItem(k, JSON.stringify([row])); localStorage.setItem("bm.unblockAt." + uid, String(Date.now())); }, [QK, blockedRow("c-held-4", "limit"), UID]);
     await p.reload(); await sleep(1500);
-    await p.click(".bm-acct-btn"); await sleep(500); await p.click(".bm-acct-menu .bm-google");
+    await p.click(".bm-acct-btn"); await p.waitForSelector("dialog.bm-signsheet[open] .bm-google"); await sleep(750); await p.click("dialog.bm-signsheet[open] .bm-google");
     await queueGone(p); await untilNode(() => m.db.saved_results.some((r) => r.client_id === "c-held-4"));
     ok(m.db.saved_results.some((r) => r.client_id === "c-held-4") && (await q(p)) === null, "new sign-in: the held-back save uploads on SIGNED_IN (" + JSON.stringify(await q(p)) + ")");
     ok(!m.errors.length, "sign-in retry: no page errors " + m.errors.join("; "));

@@ -19,6 +19,7 @@ const openResult = async (p) => { await openForm(p); await fill(p); await p.clic
 const openTwo = async (p) => { await openResult(p); await p.click("[data-test=deadlift]"); await sleep(p, 600); await lift(p, 405); await p.click("#rk-submit"); await sleep(p, 2600); };
 const creep = async (p) => { await p.mouse.move(200, 500); for (let i = 0; i < 16; i++) { await p.mouse.wheel(0, 5); await sleep(p, 40); } };
 const openMax = async (p, lift = "bench") => { await p.goto(BASE + "/1-rep-max-calculator/"); await sleep(p, 1800); await p.click(`[data-name=lift] [data-value=${lift}]`); await p.fill("#weight", "225"); await p.click('[data-name=reps] [data-value="5"]'); await sleep(p, 300); };
+const openFoot = async (p) => { await p.goto(BASE + "/protein-calculator-1/"); await sleep(p, 2500); await p.locator(".bm-acct-foot .bm-acct-btn").scrollIntoViewIfNeeded(); await sleep(p, 3500); };
 const SCENES = {
   "home:open": { before: async () => {}, act: (p) => p.goto(BASE + "/"), ms: 4200 },      // the panel arrives and the tagline types itself
   "rank:open": { before: async () => {}, act: (p) => p.goto(BASE + RANK), ms: 2600 },      // the example draws itself
@@ -63,6 +64,10 @@ const SCENES = {
   "orm:change": { before: async (p) => { await openMax(p); await p.click("#form [type=submit]"); await sleep(p, 1200); await p.click("#sex [data-value=m]"); await p.selectOption("#age", "1"); await p.fill("#bw", "180"); await p.click("#lvl-go"); await sleep(p, 1600); }, act: (p) => p.click("#lvl-edit"), ms: 900 },
   "orm:again": { before: async (p) => { await openMax(p); await p.click("#form [type=submit]"); await sleep(p, 1200); await p.click("#sex [data-value=m]"); await p.selectOption("#age", "1"); await p.fill("#bw", "180"); await p.click("#lvl-go"); await sleep(p, 1500); await p.evaluate(() => scrollTo(0, 60)); await sleep(p, 800); await p.click('#reps [data-value="3"]'); await sleep(p, 500); }, act: (p) => p.click("#form [type=submit]"), ms: 1600 },
   "orm:units": { before: async (p) => { await openMax(p); await p.click("#form [type=submit]"); await sleep(p, 1200); await p.click("#sex [data-value=m]"); await p.selectOption("#age", "1"); await p.fill("#bw", "180"); await p.click("#lvl-go"); await sleep(p, 1500); await p.locator("[data-name=units]").scrollIntoViewIfNeeded(); await sleep(p, 500); }, act: (p) => p.click("[data-name=units] [data-value=metric]"), ms: 600 },
+  // The footer's "sign in" and its sheet (accounts have to be on: PUBLIC=1)
+  "signin:open": { before: openFoot, act: (p) => p.click(".bm-acct-foot .bm-acct-btn"), ms: 900 },
+  "signin:email": { before: async (p) => { await openFoot(p); await p.click(".bm-acct-foot .bm-acct-btn"); await sleep(p, 1500); }, act: (p) => p.click('dialog [data-si="open"]'), ms: 600 },
+  "signin:close": { before: async (p) => { await openFoot(p); await p.click(".bm-acct-foot .bm-acct-btn"); await sleep(p, 1500); }, act: (p) => p.click('dialog [data-mb="close"]'), ms: 900 },
   "rank:home": { before: openResult, act: (p) => p.click(".site-header a[href='/']"), ms: 1400 },
 };
 const scene = (n) => { const m = n.match(/^(trip|back|direct|fwd):(\/.*)$/); if (!m) return SCENES[n]; const path = m[2];

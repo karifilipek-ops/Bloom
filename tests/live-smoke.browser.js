@@ -97,7 +97,7 @@ async function pageCase(b, label, url, expectAccounts, seed = true) {
   ok(errors.length === 0, `${label}: no uncaught page errors` + (errors.length ? ` (${errors[0]})` : ""));
 }
 
-// P10, post-flip (only in post-launch mode): /profile/ answers 200 with the sign-in panel; the account menu shows Google
+// P10, post-flip (only in post-launch mode): /profile/ answers 200 with the sign-in panel; the sign-in sheet shows Google
 // and 'Continue with email'; /privacy/, /consumer-health-data/ and /terms/ answer 200 and are linked from the signed-out
 // footer on the home page and on a calculator; no console errors; ?accounts=1 changes nothing. Read-only page loads with
 // supabase.co blocked and analytics answered locally, as in visit(). opts.setup(ctx) is a hook for an offline check.
@@ -141,10 +141,10 @@ async function p10Launched(b, base, opts = {}) {
     let menu = "";
     if (await v.page.locator(".bm-acct-btn").count()) {
       await v.page.click(".bm-acct-btn").catch(() => {});
-      await v.page.waitForSelector(".bm-acct-menu:not([hidden])", { timeout: 5000 }).catch(() => {});
-      menu = (await v.page.textContent(".bm-acct-menu").catch(() => "")) || "";
+      await v.page.waitForSelector("dialog.bm-signsheet[open] .bm-signin", { timeout: 5000 }).catch(() => {});
+      menu = (await v.page.textContent("dialog.bm-signsheet[open]").catch(() => "")) || "";
     }
-    ok(/Continue with Google/.test(menu) && /Continue with email/i.test(menu), `${label}: the account menu shows Google and 'Continue with email'`);
+    ok(/Continue with Google/.test(menu) && /Continue with email/i.test(menu), `${label}: the sign-in sheet shows Google and 'Continue with email'`);
     ok(!v.consoleErrors.length, `${label}: no console errors` + (v.consoleErrors.length ? ` (${v.consoleErrors[0]})` : ""));
     state[label] = await v.page.evaluate(() => ({ on: window.BM_ACCOUNTS_ON, acct: !!document.querySelector(".bm-acct"), enabled: !!(window.BMAuth && window.BMAuth.enabled) }));
     await v.ctx.close();
