@@ -16,6 +16,7 @@ const links = (id) => [...group(id).matchAll(/<a class="(tile|soon)[^"]*"[^>]*hr
 
 check("both teaser pages exist", ["coming-soon/trending-weight-tracker/index.html", "coming-soon/habit-tracker/index.html"].every((p) => fs.existsSync(path.join(root, p))));
 check("Nutrition: its tiles, in order", links("g-nutrition") === "tile /calorie-calculator-tdee/ | tile /protein-calculator-1/ | tile /supplement-research-index/ | tile /fiber-calculator/ | tile /trending-weight-tracker/ | tile /how-long-should-i-diet-calculator/");
+check("the last Nutrition tile keeps its words apart on one line, alone in its row while the tracker is hidden", /How Long Should <br>You Diet\?/.test(home));
 check("Training: its tiles, in order", links("g-training") === "tile /1-rep-max-calculator/ | tile /vo2-max-calculator/ | tile /where-do-you-rank/ | tile /muscle-gain-potential-calculator/");
 check("Coming soon: two rows, weight first, and every tool is in one of the three sections",
   links("g-soon") === "soon /coming-soon/trending-weight-tracker/ | soon /coming-soon/habit-tracker/" && (home.match(/<a class="(tile|soon)/g) || []).length === 12);
