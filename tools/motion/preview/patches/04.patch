@@ -1,0 +1,36 @@
+diff --git a/assets/css/day.css b/assets/css/day.css
+index 54068eb..0173ec6 100644
+--- a/assets/css/day.css
++++ b/assets/css/day.css
+@@ -742,6 +742,31 @@ body.clean .range-ends { font-size: 19px; }
+ 
+ /* the answer under a slider: dark and big, a grey (not purple) underline */
+ 
++/* a choice being picked: the check is always there, folded to nothing (its width, and the 8px gap after it), so it opens and the
++   words glide over for it; the one before folds away at the same pace. The ring and the tint change together. At rest nothing differs. */
++html body.clean:not(.rank) main .seg:not(.hr-tiles):not(.seg-tab):not(.chips) button { transition: background .16s, border-color .16s, box-shadow .16s, transform .08s; }
++html body.clean:not(.rank) main .seg:not(.hr-tiles):not(.seg-tab):not(.chips) button::before {
++  content: ""; flex: none; width: 0; height: 16px; margin-right: -8px; border-radius: 4px; opacity: 0;
++  background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%231d1b2e' d='M9 2h2v2H9zM8 4h2v2H8zM7 5h2v2H7zM6 6h2v2H6zM5 7h2v2H5zM4 8h2v2H4zM3 7h2v2H3zM2 6h2v2H2zM1 5h2v2H1z'/%3E%3C/svg%3E") center / 10px no-repeat;
++  transition: width .2s cubic-bezier(.22, 1, .36, 1), margin-right .2s cubic-bezier(.22, 1, .36, 1), opacity .12s ease-out;
++}
++html body.clean:not(.rank) main .seg:not(.hr-tiles):not(.seg-tab):not(.chips) button[aria-pressed="true"]::before { width: 16px; margin-right: 0; opacity: 1; }
++@media (max-width: 560px) {
++  html body.clean:not(.rank) main .seg:not(.hr-tiles):not(.seg-tab):not(.chips) button::before { height: 14px; background-size: 9px; }
++  html body.clean:not(.rank) main .seg:not(.hr-tiles):not(.seg-tab):not(.chips) button[aria-pressed="true"]::before { width: 14px; }
++}
++@media (max-width: 380px) {
++  html body.clean:not(.rank) main .seg:not(.hr-tiles):not(.seg-tab):not(.chips) button::before { height: 12px; background-size: 8px; }
++  html body.clean:not(.rank) main .seg:not(.hr-tiles):not(.seg-tab):not(.chips) button[aria-pressed="true"]::before { width: 12px; }
++}
++html body.clean:not(.rank) main .seg.hr-tiles button { transition: background .16s, border-color .16s, box-shadow .16s, transform .08s; }
++html body.clean:not(.rank) main .seg.hr-tiles button[aria-pressed="true"]::after { animation: bm-tick .2s cubic-bezier(.22, 1, .36, 1); }
++@keyframes bm-tick { from { opacity: 0; scale: .5; } }
++@media (prefers-reduced-motion: reduce) {
++  html body.clean:not(.rank) main .seg button, html body.clean:not(.rank) main .seg button::before { transition: none !important; }
++  html body.clean:not(.rank) main .seg.hr-tiles button::after { animation: none !important; }
++}
++
+ /* ---------- visual weight: information is flat, inputs are a plain border, choices go purple, Calculate stays raised ---------- */
+ body.clean .stat, body.clean .big, body.clean .tdee-fig, body.clean .part, body.clean .callout, body.clean .tbl-wrap,
+ body.clean .test-info, body.clean .bf-card:not(.photo), body.clean .goal-target, body.clean .next-card {

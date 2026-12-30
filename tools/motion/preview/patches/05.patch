@@ -1,0 +1,52 @@
+diff --git a/assets/js/calc.js b/assets/js/calc.js
+index ee379f4..7fc89e2 100644
+--- a/assets/js/calc.js
++++ b/assets/js/calc.js
+@@ -259,18 +259,35 @@ window.Bloom = (function () {
+     return $$("input:not(.dial-exact), select, .seg[data-name]", results.closest("form")).filter(function (e) { return !results.contains(e); })
+       .map(function (e) { return e.classList.contains("seg") ? e.dataset.value : e.value; }).join("|");
+   }
+-  var shownFor = null;
++  var shownFor = null, leaving = null;
++  // They fade first, then the page closes up while nothing shows, and what was below rises into their place: a step inside a newer tool.
++  function putAway(results) {
++    if (leaving) return;
++    var box = results.getBoundingClientRect();
++    if (!results.animate || box.top > window.innerHeight || box.bottom < 0 || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { results.hidden = true; return; }
++    results.inert = true;
++    leaving = results.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 130, easing: "ease-in", fill: "forwards" });
++    leaving.onfinish = function () {
++      results.hidden = true; keepUp(results);
++      for (var n = results.closest("form").nextElementSibling; n; n = n.nextElementSibling) {
++        if (n.getBoundingClientRect().top > window.innerHeight) break;
++        n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" });
++        n.animate([{ transform: "translateY(12px)" }, { transform: "none" }], { duration: 340, easing: "cubic-bezier(.22, 1, .36, 1)" });
++      }
++    };
++  }
++  function keepUp(results) { if (leaving) { leaving.onfinish = null; leaving.cancel(); leaving = null; results.inert = false; } }
+   function hideWhenStale(results) {
+     var form = results.closest("form");
+     if (!form) return;
+     if (shownFor === null) ["input", "change", "click"].forEach(function (ev) {
+-      form.addEventListener(ev, function () { if (!results.hidden && answers(results) !== shownFor) results.hidden = true; });
++      form.addEventListener(ev, function () { if (!results.hidden && answers(results) !== shownFor) putAway(results); });
+     });
+     shownFor = answers(results);
+   }
+ 
+   function show(el, stay) {                            // stay: put back as it was (Back button), so no count-up and no scrolling
+-    el.hidden = false;
++    keepUp(el); el.hidden = false;
+     hideWhenStale(el);
+     if (stay || refilling) return;
+     countUp(el);
+@@ -291,7 +308,7 @@ window.Bloom = (function () {
+   function keeps() { return document.getElementById("form") && document.getElementById("results") && !window.BloomFiber && !window.BMSaveSource; }
+   window.addEventListener("pagehide", function () {
+     if (!keeps()) return;
+-    var form = document.getElementById("form"), a = { shown: !document.getElementById("results").hidden, choices: {}, fields: {} };
++    var form = document.getElementById("form"), a = { shown: !document.getElementById("results").hidden && !leaving, choices: {}, fields: {} };
+     $$(".seg[data-name]", form).forEach(function (g) { a.choices[g.dataset.name] = g.dataset.value; });
+     $$("input[id], select[id]", form).forEach(function (e) { if (!e.hasAttribute("data-unset") && !(window.BMWeighinHeld && BMWeighinHeld(e))) a.fields[e.id] = e.value; });   // never a member's weigh-in
+     try { sessionStorage.setItem(KEEP, JSON.stringify(a)); } catch (e) {}

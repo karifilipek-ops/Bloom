@@ -1,0 +1,28 @@
+diff --git a/assets/css/day.css b/assets/css/day.css
+index 54068eb..aa8bfaa 100644
+--- a/assets/css/day.css
++++ b/assets/css/day.css
+@@ -226,6 +226,8 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius
+ .info:hover, .info[aria-expanded="true"] { background: var(--accent); color: var(--accent-ink); }
+ .info-pop { background: var(--text); color: #f1eff8; box-shadow: 0 4px 0 var(--accent-lip); border-radius: 10px; }
+ .info-pop b { color: #ffffff; }
++@media (prefers-reduced-motion: no-preference) { .info-pop:not([hidden]) { animation: bm-note .18s cubic-bezier(.22, 1, .36, 1); } }      /* unrolls out of its own ? (calc.js), solid all the way: nothing shows through it. It goes at once */
++@keyframes bm-note { from { clip-path: inset(0 calc(100% - var(--from, 50%) - 14px) 100% calc(var(--from, 50%) - 14px) round 10px); } to { clip-path: inset(0 0 -4px 0 round 10px); } }
+ 
+ /* tables */
+ .tbl-wrap { overflow-x: auto; }
+diff --git a/assets/js/calc.js b/assets/js/calc.js
+index ee379f4..0be2243 100644
+--- a/assets/js/calc.js
++++ b/assets/js/calc.js
+@@ -218,7 +218,9 @@ window.Bloom = (function () {
+       var open = btn.getAttribute("aria-expanded") !== "true";
+       closeInfo(btn);
+       btn.setAttribute("aria-expanded", open ? "true" : "false");
+-      document.getElementById(btn.getAttribute("aria-controls")).hidden = !open;
++      var note = document.getElementById(btn.getAttribute("aria-controls")), at = btn.getBoundingClientRect();
++      note.hidden = !open;
++      if (open) note.style.setProperty("--from", Math.round(at.left + at.width / 2 - note.getBoundingClientRect().left) + "px");
+     } else closeInfo(); // a tap anywhere else, including on the explanation, closes it
+   });
+   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeInfo(); });

@@ -1,0 +1,39 @@
+diff --git a/assets/css/day.css b/assets/css/day.css
+index 54068eb..889a992 100644
+--- a/assets/css/day.css
++++ b/assets/css/day.css
+@@ -773,6 +773,23 @@ body.clean .seg:not(.hr-tiles) button[aria-pressed="true"]::before {   /* the sm
+ }
+ body.clean .seg.hr-tiles button:not([aria-pressed="true"]) { border-color: #c9cad2; box-shadow: 0 3px 0 var(--tile-lip); }   /* selected Tiny card: unchanged */
+ 
++/* ---------- pressed: every control answers the finger before it lifts (layout.js lets an iPhone show it) ----------
++   Where Do You Rank has its own. Flat choices take the tint and dip; the tiles go down on their lip. */
++html body.clean:not(.rank) main .seg button { transition: background .1s, transform .08s; }
++html body.clean:not(.rank) main .seg:not(.hr-tiles):not(.seg-tab) button:active:not(:disabled) { background: var(--lav-soft); transform: translateY(2px); }
++html body.clean:not(.rank) main .seg.seg-tab button[aria-pressed="false"]:active { background: rgba(255, 255, 255, .6); }
++html body.clean:not(.rank) main .seg.hr-tiles button:active { transform: translateY(2px); }
++html body.clean:not(.rank) main .seg.hr-tiles button:not([aria-pressed="true"]):active { background: var(--lav-soft); box-shadow: 0 1px 0 var(--tile-lip); }
++html body.clean main .info { transition: background .1s, transform .08s; }
++html body.clean main .info:active { background: var(--accent); transform: translateY(1px); }
++html body.clean main .bf-card.photo { transition: transform .08s, box-shadow .08s; }
++html body.clean main .bf-card.photo[aria-pressed="false"]:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--tile-lip); }
++html body.clean main :is(.faq, .method) summary, html body.clean main details.more > summary { transition: background .1s; }
++html body.clean main :is(.faq summary, .method summary, details.more > summary):active { background: var(--lav-soft); }
++@media (prefers-reduced-motion: reduce) {      /* the tint stays: it is the answer; nothing moves */
++  html body.clean main :is(.seg button, .info, .bf-card.photo):active { transform: none !important; }
++}
++
+ /* ---------- errors: impossible to miss, at the field ---------- */
+ body.clean .form-error.at-button {
+   margin: 16px 0 0; padding: 10px 12px 10px 40px; position: relative; border-radius: 10px;
+diff --git a/assets/js/layout.js b/assets/js/layout.js
+index 810e3b8..56662ce 100644
+--- a/assets/js/layout.js
++++ b/assets/js/layout.js
+@@ -1546,3 +1546,6 @@
+     Promise.all(waits).then(function () { requestAnimationFrame(function () { requestAnimationFrame(window.bloomShow); }); });
+   }
+ })();
++
++// An iPhone shows a pressed state (:active) only on a page that listens for touches. Nothing happens here, and nothing waits for it.
++document.addEventListener("touchstart", function () {}, { passive: true });
