@@ -1335,7 +1335,8 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
   const { axe: axeRun } = require("./lib/axe");
   const AXE_EXCLUDE = [];   // A4: the @trainbloom handle is Midnight Ink now, so nothing is excluded
   // Delete entry in Flare Red is one of A3f's approved colours, a destructive action rather than an error message
-  const COLOUR_EXC = [{ sel: ".mb-link.mb-danger", colours: ["#c42b3c"], why: "A3f: Delete in Flare Red" }];
+  const COLOUR_EXC = [{ sel: ".mb-link.mb-danger", colours: ["#c42b3c"], why: "A3f: Delete in Flare Red" },
+    { sel: ".mb-night", colours: ["#e3defa", "#cfc8f5"], why: "Next milestone on the night panel (Tony, 2026-12-30): the calculators' dark result text (day.css); axe checks its contrast" }];
   const STORAGE23 = ["@storage"];
   const hkRoute = (m) => m.ctx.route("**/assets/js/weight-tracker.js", async (route) => { const r = await route.fetch(); route.fulfill({ response: r, body: (await r.text()).replace('HK_LINK = ""', 'HK_LINK = "https://www.icloud.com/shortcuts/test"') }); });
   const STATES = [
@@ -1541,6 +1542,7 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
   await step(async () => {
     const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
     await p.goto(m.BASE + "/trending-weight-tracker/"); await p.waitForSelector(".mb-booklink"); await sleep(2400);
+    await p.evaluate(() => scrollTo(0, 1e6)); await sleep(200);        // the last card on the page (Tony's order, 2026-12-30)
     const s = await p.evaluate(() => {
       const a = document.querySelector(".mb-booklink"), card = a.parentElement, c = getComputedStyle(card), r = a.getBoundingClientRect(), cr = card.getBoundingClientRect();
       return { cardCls: card.className, bg: c.backgroundColor, border: c.borderTopWidth + " " + c.borderTopStyle, radius: c.borderTopLeftRadius, lip: c.boxShadow,
@@ -1551,7 +1553,7 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
       "the Logbook link sits on the site's white list card: background, 1 px edge, 17 px corners, 4 px lip (" + JSON.stringify([s.cardCls, s.bg, s.border, s.radius, s.lip]) + ")");
     ok(/\bmb-row\b/.test(s.rowCls) && s.chev && s.name === "Logbook" && s.href === "/trending-weight-tracker/?view=logbook",
       "it is a list row with the chevron, named 'Logbook', going to the logbook (" + JSON.stringify([s.rowCls, s.chev, s.name, s.href]) + ")");
-    ok(s.h >= 48 && s.w >= 48 && s.cardBottom <= s.tabs, "the target is " + s.w + " x " + s.h + " px (48 or more) and the card ends above the tabs (" + s.cardBottom + " <= " + s.tabs + ")");
+    ok(s.h >= 48 && s.w >= 48 && s.cardBottom <= s.tabs, "the target is " + s.w + " x " + s.h + " px (48 or more) and, scrolled to the end, the card ends above the tabs (" + s.cardBottom + " <= " + s.tabs + ")");
     await p.focus(".mb-booklink");
     const ring = await p.$eval(".mb-booklink", (e) => { const c = getComputedStyle(e); return c.outlineStyle + " " + c.outlineWidth + " " + c.outlineColor; });
     ok(/^solid 3px rgb\(29, 27, 46\)$/.test(ring), "keyboard focus shows the 3 px ink ring (" + ring + ")");

@@ -414,12 +414,12 @@
   // The site's dark boxes (a calculator's main result, the TDEE daily target, the Habits panels) are windows onto
   // the same sky at night: each gets its own canvas, painted with the stars that sit behind it on screen right
   // now. So the stars keep their place while the box scrolls over them, exactly as the page sky does.
-  var PANE_SEL = ".goal-target, .results:not(:has(.goal-target)) .big.main, .rk-hero, .hb-game, .hb-device";
+  var PANE_SEL = ".goal-target, .results:not(:has(.goal-target)) .big.main, .mb-night, .rk-hero, .hb-game, .hb-device";
   var panes = [], scanDue = true, lastHoles = 0;
   function scan() {
     scanDue = false;
     var els;
-    try { els = document.querySelectorAll(PANE_SEL); } catch (e) { els = document.querySelectorAll(".goal-target, .hb-game, .hb-device"); }
+    try { els = document.querySelectorAll(PANE_SEL); } catch (e) { els = document.querySelectorAll(".goal-target, .mb-night, .hb-game, .hb-device"); }
     panes = [].map.call(els, function (el) {
       var c = el.__sky;
       if (!c || c.parentNode !== el) {
