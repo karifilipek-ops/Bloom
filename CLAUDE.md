@@ -54,6 +54,17 @@ Load them with the Skill tool; Tony can also type them as slash commands. A skil
 - **Frontend Design:** `frontend-design:frontend-design`. Some of its generic "AI tells" are deliberate Bodymath choices: caps on buttons and keys, and a pixel monospace for data. Keep them.
 - **If a skill is missing:** say so plainly, then follow DESIGN.md and this workflow by hand (do your own critique against the Impeccable dimensions above). If Playwright fails, use `impeccable shot`.
 
+## Motion skills: transitions.dev
+`transitions-dev` (ready-made CSS transitions) and `transitions-polish` (timing, easing and stagger rules) are installed in `.claude/skills/`. The installed version is recorded in `skills-lock.json`.
+- **Consult them whenever you create or refine a UI animation, transition or micro-interaction:** `transitions-dev` for something new, `transitions-polish` for tuning what already moves. Open only the reference file you need.
+- **Bodymath wins every conflict.** Keep its VT323 type, colors, visual identity and the Motion rules in DESIGN.md. Adapt a snippet to them even where the skill says to paste it verbatim: no new fonts or colors, no two layers of text showing through each other (several recipes cross-fade or cross-blur), and blur or bounce only where it suits the pixel look. Take the variables one snippet needs, never the whole `_root.css`.
+- **What already has a home stays there:** page trips in `assets/js/handoff.js`, Tiny in `tools/tiny/`.
+- **Existing motion still needs Tony's approval to restyle.** `transitions review` only reports. Never run `transitions polish` or `transitions refine` across the site unasked.
+- **Smooth, intentional, responsive, native on a phone:** answer the touch at once, let a new tap interrupt, never rely on hover. Animate `transform` and `opacity` where possible, never `transition: all`.
+- **Every animation has a `prefers-reduced-motion` fallback** and must not slow the page.
+- **Use judgment:** animate only when it explains a change, confirms an action or marks a real moment. Otherwise leave it still.
+- **Not done until it has been watched in a browser**, at phone and desktop widths and with reduced motion (see "Motion and navigation check"). If that isn't possible, say so.
+
 ## Inspecting with Playwright
 - Chromium and Playwright are preinstalled in cloud sessions. `require('playwright')` works from any folder. Don't run `playwright install`. Put scripts and screenshots in the scratchpad, not the repo.
 - Serve the repo (`python3 -m http.server 8765 &`), then open `http://localhost:8765/<page>/`.
