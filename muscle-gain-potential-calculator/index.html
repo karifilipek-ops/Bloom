@@ -232,10 +232,11 @@
       });
       var form = document.getElementById("form");
       var years = B.seg("years", function () { if (document.getElementById("years").closest(".field").classList.contains("field-invalid")) B.error(form, ""); });
+      var woman = function () { return sex() === "f"; };
       dials = {
-        height: DialFields.height($("height-dial"), $("height-ft"), $("height-in"), $("height-cm"), units),
-        wrist: DialFields.length($("wrist-dial"), $("wrist"), units, "wrist"), ankle: DialFields.length($("ankle-dial"), $("ankle"), units, "ankle"),
-        tbf: DialFields.fat($("tbf-dial"), $("tbf"), function () { return sex() === "f" ? 8 : 5; }), years: DialFields.years($("years-dial"), $("years"))
+        height: DialFields.height($("height-dial"), $("height-ft"), $("height-in"), $("height-cm"), units, woman),
+        wrist: DialFields.length($("wrist-dial"), $("wrist"), units, "wrist", woman), ankle: DialFields.length($("ankle-dial"), $("ankle"), units, "ankle", woman),
+        tbf: DialFields.fat($("tbf-dial"), $("tbf"), function () { return woman() ? 8 : 5; }), years: DialFields.years($("years-dial"), $("years"))
       };
 
       // Casey Butt measurements: [label, wrist coef, ankle coef, height coef] (inches)

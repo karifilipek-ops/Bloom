@@ -72,6 +72,7 @@ const SCENES = {
   "muscle:years-drag": { before: (p) => openMuscle(p, "years-dial"), act: (p) => drag(p, "years-dial", -130, 30, 16), ms: 500 }, "muscle:years-minus": { before: (p) => openMuscle(p, "years-dial"), act: (p) => p.click("#years-dial [data-part='w-']"), ms: 400 },
   "muscle:units": { before: async (p) => { await openMuscle(p, "height-dial"); await p.click("#height-dial [data-part=number]"); await sleep(p, 300); }, act: (p) => p.click("[data-name=units] [data-value=metric]"), ms: 600 },
   "muscle:sex": { before: (p) => openMuscle(p, "tbf-dial"), act: (p) => p.evaluate(() => document.querySelector("[data-name=sex] [data-value=f]").click()), ms: 700 },      // the target goes 10 to 20 by itself
+  "muscle:sex-height": { before: (p) => openMuscle(p, "height-dial"), act: (p) => p.click("[data-name=sex] [data-value=f]"), ms: 700 },      // the suggestions turn into a woman's
   "muscle:error": { before: (p) => openMuscle(p, "height-dial"), act: (p) => p.evaluate(() => document.querySelector("#form [type=submit]").click()), ms: 700 },
   "rank:home": { before: openResult, act: (p) => p.click(".site-header a[href='/']"), ms: 1400 },
 };
