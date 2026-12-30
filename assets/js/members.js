@@ -253,7 +253,7 @@
     // The indicator and the label set off for the tapped tab at once, so the bar answers before the next page has loaded.
     // The same tab again does nothing more; another tab on the way out changes the destination.
     bar.onclick = function (e) {
-      var a = e.target.closest && e.target.closest("a.mb-tab"); if (!a) return;
+      var a = e.target.closest && e.target.closest("a.mb-tab"); if (!a || !opensHere(e)) return;
       if (a.getAttribute("aria-current") === "page" && !location.search) { e.preventDefault(); return; }
       if (bar.dataset.going === a.dataset.tab && Date.now() - bar.goingAt < 4000) { e.preventDefault(); return; }
       var was = bar.dataset.going; bar.dataset.going = a.dataset.tab; bar.goingAt = Date.now();
@@ -261,6 +261,8 @@
       setTimeout(function () { if (e.defaultPrevented || !bar || !a.isConnected) { if (bar) { if (was) bar.dataset.going = was; else delete bar.dataset.going; } return; } select(a, true); }, 0);
     };
   }
+  // a click that opens its link in this tab: not one that asks for another tab or window
+  function opensHere(e) { return !(e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey); }
   // the indicator sits behind the selected tab's glyph slot (a transform, so it can glide; no layout work)
   function pillTo(a) {
     var pill = bar && bar.querySelector(".mb-pill"), slot = a && a.querySelector(".mb-tslot"); if (!pill) return;
@@ -365,7 +367,7 @@
   }
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[href]");
-    if (!a || a.origin !== location.origin || a.target === "_blank" || a.hasAttribute("download") || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!a || a.origin !== location.origin || a.target === "_blank" || a.hasAttribute("download") || !opensHere(e)) return;
     lastLink = { path: a.pathname, t: Date.now() };
     if (!bar || a.classList.contains("mb-tab")) return;
     // another way to a tab: the home tile, the wordmark, a card. The bar answers it like a tap on the tab.

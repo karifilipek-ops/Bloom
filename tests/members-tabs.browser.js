@@ -304,10 +304,15 @@ const barState = (p) => p.evaluate(() => {
     await p.goto(m.BASE + "/profile/"); await sleep(2800);
     await p.route(/\/trending-weight-tracker\/$/, async (r) => { await sleep(1500); r.fallback().catch(() => {}); });
     // a page too busy to draw: on screen the indicator goes on moving, so the next page must be told where it really is, not
-    // where the busy page last drew it (it jumped back to its start there)
-    await p.evaluate(() => { document.querySelector(".mb-tab[href='/habits/']").click(); requestAnimationFrame(() => setTimeout(() => { const t = performance.now(); while (performance.now() - t < 500); }, 0)); });
+    // where the busy page last drew it (it jumped back to its start there). Busy from right after the first frame that shows
+    // it on its way, and the next page is held until then: one that is there sooner takes over from where the indicator
+    // stands at that moment, and that can rightly be its start.
+    let busyNow; const isBusy = new Promise((r) => { busyNow = r; }); p.on("console", (c) => { if (c.text() === "busy now") busyNow(); });
+    await p.route(/\/habits\/$/, async (r) => { await isBusy; r.fallback().catch(() => {}); });
+    await p.evaluate(() => { document.querySelector(".mb-tab[href='/habits/']").click(); const busy = () => { console.log("busy now"); const t = performance.now(); while (performance.now() - t < 500); };
+      (function off() { if (document.querySelector(".mb-pill").getAnimations().length) requestAnimationFrame(() => setTimeout(busy, 0)); else setTimeout(off, 0); })(); });
     await p.waitForURL(at("habits")); await sleep(2200);
-    const told = await p.evaluate(() => JSON.parse(sessionStorage.getItem("__left")).told); ok(told > 40, "a busy page: the next one is told where the indicator is on screen (" + Math.round(told) + ", from 25), so it never jumps back");
+    const told = await p.evaluate(() => JSON.parse(sessionStorage.getItem("__left")).told); ok(told > 150, "a busy page: the next one is told where the indicator is on screen (" + Math.round(told) + ", from 25), so it never jumps back");
     await p.goto(m.BASE + "/profile/"); await sleep(2800);
     // a next page that takes a moment: the indicator is already on its way, and the arrival takes it from there
     await trip(p, "a slow Weight", 1, tap(p, "weight"));
@@ -317,6 +322,14 @@ const barState = (p) => p.evaluate(() => {
     await p.evaluate(() => { document.querySelector(".mb-tab[href='/trending-weight-tracker/']").click(); setTimeout(() => document.querySelector(".mb-tab[href='/']").click(), 300); });
     await p.waitForURL(m.BASE + "/", { timeout: 8000 }); await sleep(1500);
     ok(new URL(p.url()).pathname === "/" && atRest(await left(p)), "a second tab tapped while the first is still loading: that is where it goes");
+    // a tab opened in a new browser tab or window: the page you stay on doesn't answer as if it were leaving
+    await p.goto(m.BASE + "/profile/"); await sleep(2800);
+    for (const [how, opts] of [["Ctrl", { modifiers: ["Control"] }], ["Shift", { modifiers: ["Shift"] }], ["middle", { button: "middle" }]]) {
+      const before = m.ctx.pages(); await p.click(".mb-tab[href='/trending-weight-tracker/']", opts); await sleep(700);
+      const st = await p.evaluate(() => ({ path: location.pathname, to: document.querySelectorAll(".mb-to").length, going: document.querySelector("nav.mb-tabs").dataset.going || "", lean: getComputedStyle(document.querySelector("main")).translate, pill: document.querySelector(".mb-pill").getAnimations().length }));
+      ok(st.path === "/profile/" && !st.to && !st.going && st.lean === "none" && !st.pill && atRest(await left(p)), `a ${how} click on a tab: the page you stay on doesn't move and keeps its own tab selected (${JSON.stringify(st)})`);
+      for (const q of m.ctx.pages()) if (!before.includes(q)) await q.close();
+    }
     // called off (Stop): the indicator and the screen go back to where they are
     await p.evaluate(() => { document.querySelector(".mb-tab[href='/trending-weight-tracker/']").click(); setTimeout(() => window.stop(), 500); }); await sleep(1500);
     const s = await left(p); ok(atRest(s), "a trip that is stopped: the indicator goes back to the tab on screen");

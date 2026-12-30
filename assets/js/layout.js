@@ -1496,6 +1496,9 @@
       // A member back in this tab (its member shell: html.mb-pre) sees the page at once, as members.js's early() asks:
       // the member chrome and the last view are already there. Everyone else gets the fade-in below.
       if (document.documentElement.classList.contains("mb-pre")) return plainShow();
+      // The trip between the home page and a tool (handoff.js, html.bm-a) is the entrance: when the scripts were slow this
+      // runs before the page's first frame, and a second entrance under the trip left every piece 16px off when it ended.
+      if (document.documentElement.classList.contains("bm-a")) return plainShow();
       var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
       var seq = [], vh = window.innerHeight;
       var add = function (el, d) { if (el && el.getBoundingClientRect().top < vh) seq.push([el, d]); };

@@ -178,11 +178,18 @@
     if (h) setTimeout(function () { [].forEach.call(h.querySelectorAll("img.ic"), function (img) { var c = cropOf(img); if (c) new Image().src = img.src.replace(/[^/]+$/, c.head); }); }, 600);
   });
 
-  // The tracker's card has an ink edge and a lilac lip, not the calculators' panel: the surface turns into it on the way.
+  // The tracker's card has its own white, edge and lip, not the calculators' panel: the surface turns into it on the way.
+  // While its chart grows with the scroll (.wt-grows, weight-tracker.css) the card itself is see-through and two pieces draw
+  // it: the body (its ::before) and the foot, which has the lip. `more` is how far the foot has slid out below the card's box.
   function cardLook(h) {
     if (!h.matches(".pf-box")) return null;
-    var c = getComputedStyle(h), s = c.boxShadow.match(/^(rgba?\([^)]*\)) 0px ([\d.]+)px/);
-    return { bg: c.backgroundColor, edge: c.borderTopColor, w: parseFloat(c.borderTopWidth), r: parseFloat(c.borderTopLeftRadius), lip: s ? s[1] : "transparent", drop: s ? +s[2] : 0 };
+    var foot = h.matches(".wt-grows") && h.querySelector(".wt-foot"), ride = h.classList.contains("wt-ride");
+    h.classList.remove("wt-ride");                       // (the foot as it is at rest)
+    var c = getComputedStyle(h, foot ? "::before" : null), s = getComputedStyle(foot || h).boxShadow.match(/^(rgba?\([^)]*\)) 0px ([\d.]+)px/);
+    var look = { bg: c.backgroundColor, edge: c.borderTopColor, w: parseFloat(c.borderTopWidth), r: parseFloat(c.borderTopLeftRadius), lip: s ? s[1] : "transparent", drop: s ? +s[2] : 0,
+      more: foot ? Math.max(0, foot.getBoundingClientRect().bottom - h.getBoundingClientRect().bottom) : 0 };
+    if (ride) h.classList.add("wt-ride");
+    return look;
   }
 
   // ----- naming the pieces that move (both pages, both directions) -----
@@ -191,7 +198,8 @@
   // contents. All of them carry the class "bma" so day.css can switch off the browser's own fades for them.
   var named = [];
   function nm(el, name) { if (!el) return; el.style.viewTransitionName = name; el.style.viewTransitionClass = "bma"; named.push(el); }
-  function unnameAll() { named.forEach(function (el) { el.style.viewTransitionName = ""; el.style.viewTransitionClass = ""; }); named = []; }
+  function unnameAll() { named.forEach(function (el) { el.style.viewTransitionName = ""; el.style.viewTransitionClass = ""; }); named = [];
+    var c = document.querySelector(".wt-ride"); if (c) c.classList.remove("wt-ride"); }
   // The star and text float inside a stationary h1. Measure their shared offset at capture.
   function homeFloatY() {
     var word = document.querySelector("main.home > .brand > h1 > span");
@@ -236,7 +244,7 @@
   }
   function calcParts(h, iconName) {
     if (h && h.matches(".pf-box")) {
-      nm(h, "bm-surface");
+      nm(h, "bm-surface"); h.classList.add("wt-ride");      // the surface draws the card's edge and lip now: its lower piece leaves its own off (weight-tracker.css)
       [].forEach.call(h.children, function (c, i) { if (c.offsetParent) nm(c, "bm-f" + i); });
       nm(document.querySelector(".tracker > .wt-head > h1"), "bm-title");
       nm(document.querySelector(".tracker > .wt-head > p"), "bm-lede");
@@ -450,7 +458,9 @@
   function runA(st, h) {
     var back = TRIP === "back", br = ends("brand"), sf = ends("bm-surface"), headB = rest("bm-hicon") || rest("bm-surface");
     if (!br || !sf || !headB) throw Error("a piece is missing");
+    var sri = back ? !!st.k : !!sriHead(), card = back ? st.card : cardLook(h);
     var homeMark = back ? br.to : br.from, calcMark = back ? br.from : br.to, homePanel = back ? sf.to : sf.from, calcPanel = back ? sf.from : sf.to;
+    if (card && card.more) calcPanel = { left: calcPanel.left, top: calcPanel.top, width: calcPanel.width, height: calcPanel.height + card.more };
     var rows = M.plan({ tile: headB, header: headB, homeMark: homeMark, calcMark: calcMark, homePanel: homePanel, calcPanel: calcPanel, titleTop: NaN, back: back });
     var t0 = document.timeline.currentTime;
     function px(v) { return v.toFixed(2) + "px"; }
@@ -460,7 +470,6 @@
       try { var a = root.animate(frames, { pseudoElement: GP(n), duration: M.duration, easing: "linear", fill: "both" }); a.startTime = t0; } catch (e) {}
     }
     // the surface: one rounded shell (its fill and edge are drawn by day.css on the transition layer itself)
-    var sri = back ? !!st.k : !!sriHead(), card = back ? st.card : cardLook(h);
     var mix = function (a, b, t) { return "color-mix(in srgb, " + b + " " + (t * 100).toFixed(1) + "%, " + a + ")"; };
     play("bm-surface", function (r) { var k = { transform: tr(r.panel.left, r.panel.top), width: px(r.panel.width), height: px(r.panel.height),
       borderRadius: px(18 - 2 * r.surface), boxShadow: "0 " + px(5 * (1 - r.surface)) + " 0 var(--panel-lip)" };
@@ -551,7 +560,7 @@
     var dist = Math.max(0, startRow.panel.top - ((card && rest("bm-title")) || headB).top) + 2;   // far enough that the whole header starts out of sight behind the edge
     ["bm-hicon", "bm-title", "bm-lede", "bm-lede2"].forEach(function (n) {
       var R = rest(n); if (!R) return;
-      var wide = n === "bm-hicon" && R.width > calcPanel.width - 40;
+      var wide = (n === "bm-hicon" || card && n === "bm-lede2") && R.width > calcPanel.width - 40;      // (the tracker's "Saved on this device" box)
       play(n, function (r) {
         var t = at(r), y = R.top + dist * (1 - M.smooth((t - .24) / (.87 - .24)));
         var k = { transform: tr(R.left, y), opacity: String(M.smooth((t - .25) / (.56 - .25))) }, side = Math.max(0, r.panel.left - R.left, R.left + R.width - r.panel.left - r.panel.width);
@@ -581,6 +590,8 @@
       if (vt && st) {
         try {
           if (TRIP === "in") {
+            // (the tracker's foot was placed before the page had its fonts: weight-chart.js looks again on resize, in time for the pictures)
+            if (h && h.matches(".wt-grows")) window.dispatchEvent(new Event("resize"));
             if (h && seen(h) && calcParts(h, "bm-hicon")) el = h;      // (its picture can still be loading: its box is sized in the HTML, and the home page is already cut into pieces)
             else if (!h && (h = sriHead()) && seen(h) && sriParts(h)) el = h;
           }
