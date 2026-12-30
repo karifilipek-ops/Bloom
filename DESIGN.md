@@ -483,7 +483,10 @@ Depth comes from flat tonal layering (sky → island → paper) plus one kind of
 - **[Principle] Intentional, polished, responsive.** Motion answers an action (press, open, select, save) or marks one orchestrated moment (arriving on a page, a celebration). Avoid scattered effects that add nothing.
 - **[Default] Timing:**
   - Presses: 80ms.
-  - Opening a FAQ answer: 280ms ease-out, from 4px above.
+  - Folds in the calculators (FAQ answers, guides, breakdowns): 600ms open, 480ms close with `cubic-bezier(.22, 1, .36, 1)`, the page moving along; the words fade in over 560ms. This pace is Tony's choice (30 Dec 2026). Where Do You Rank and the Supplement Research Index keep their own quicker folds.
+  - Bottom sheets: 340ms in, 240ms out.
+  - A result: the page glides to it first, then its numbers count for 750ms. An old result fades in 130ms before the page closes up.
+  - A choice's check opens in 200ms, with ring, border and tint together in 160ms. The note under a `?` unrolls from it in 180ms, solid throughout, and closes at once.
   - Page content steps in: 700ms with `cubic-bezier(.22, 1, .36, 1)`.
   - Exits: 400ms, faster than the entrances.
   - Steps inside one tool: what leaves fades in 130ms, the page changes while nothing shows, what arrives rises 12px in 340ms. Whatever both steps share (wordmark, back button, title tile) stays put.

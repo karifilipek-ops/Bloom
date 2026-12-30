@@ -72,7 +72,7 @@ async function calcAndSave(p) {
 }
 // 'Maybe later' and X ignore taps for 650 ms after the save sheet opens (assets/js/signin.js guardMs, 300 with reduced
 // motion; members-saves.browser.js 7c covers it). A click must land after that, measured in page time from `seen`, or
-// it is swallowed and the sheet stays open. The sheet's 620 ms slide-in alone left a margin of about 25 ms.
+// it is swallowed and the sheet stays open. The sheet's slide-in alone left a margin of about 25 ms.
 const pastSheetGuard = (p, seen) => p.waitForFunction((t) => performance.now() - t > 650, seen, { timeout: 5000 });
 // is a Google button visible inside scope? / does an email form exist there?
 const googleShown = (p, scope) => p.evaluate((s) => [...document.querySelectorAll(s + " .bm-google")].some((g) => { const r = g.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(g).visibility !== "hidden"; }), scope);
