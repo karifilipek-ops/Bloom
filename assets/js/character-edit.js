@@ -2,6 +2,8 @@
 // shown on the profile. Saves to the `profiles` row. Behind the ACCOUNTS_LIVE switch like the rest of accounts.
 // - Choices update in place (the chosen chip, the character and the antenna-tip chips); only a new character, whose
 //   colours and clothing differ, redraws the screen, and then focus stays on that character.
+// - The chosen character smiles, in its tile and in the big preview, for as long as it is chosen (from the page's first
+//   drawing too); the others are neutral. A face is only drawn: it is never part of the saved character.
 // - Each group (Character, each colour, each clothing slot) is a named radio group with one tab stop: arrow keys move
 //   and choose (wrapping), Home and End jump, Space and Enter choose.
 // - Unsaved edits are kept as a draft in this tab (sessionStorage bm.charDraft.<uid>) and restored on return; leaving
@@ -106,12 +108,17 @@
     root.innerHTML = html;
     root.querySelector("#pf-name").value = nameVal;
     if (av) av.stop();
-    av = P.avatar(root.querySelector("#pf-avatar"), spec, window.BMMembers ? 140 : 220);
+    av = P.avatar(root.querySelector("#pf-avatar"), spec, window.BMMembers ? 140 : 220, "happy");
     syncChecks();
-    var ks = C.fitScales(C.list, 80, 200);               // all three about the same height, still pixel-crisp
-    root.querySelectorAll("[data-art]").forEach(function (el) { C.mount(el, { id: el.dataset.art, options: (remembered[el.dataset.art] || {}).options }, { k: ks[el.dataset.art] }); });
+    root.querySelectorAll("[data-art]").forEach(mountTile);
     mountTips();
     var st = root.querySelector(".pf-dirty"); if (st) st.textContent = dirty() ? COPY.dirty : "";
+  }
+  // a character on its tile: the chosen one happy, the others neutral
+  function mountTile(el) {
+    var id = el.dataset.art, face = id === spec.id ? "happy" : "neutral";
+    C.mount(el, { id: id, options: (remembered[id] || {}).options }, { k: C.fitScales(C.list, 80, 200)[id], expression: face });   // all three about the same height, still pixel-crisp
+    el.setAttribute("data-expression", face);            // for tests
   }
   // antenna tips: show the tip itself on its chip, in the character's current colours
   function mountTips() {
@@ -146,7 +153,7 @@
     else {
       syncChecks(); av.set(spec); mountTips();
       var art = root.querySelector('[data-art="' + spec.id + '"]');
-      if (art) { C.mount(art, { id: spec.id, options: spec.options }, { k: C.fitScales(C.list, 80, 200)[spec.id] }); }
+      if (art) mountTile(art);
     }
     changed();
   }

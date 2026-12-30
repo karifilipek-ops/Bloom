@@ -98,7 +98,8 @@ html body main .mb-page :is(h2, .mb-k, .mb-sec) { text-shadow: none; }
 .mb-row > svg[shape-rendering]:not(.mb-chev) { width: 24px; height: 24px; }
 /* The tool icon family drawn inline (BMMembers.lic, P12) takes its context's colour (currentColor), so a badge or a
    state can colour it. Where it stands for a tool (Profile and its Settings lists, the body-entry keys, home's My tools,
-   the header gear, the weigh-in date row) it is Dusk Ink at full opacity like every tool icon (DESIGN.md "Tool icons").
+   the header gear, the weigh-in date row) it is Dusk Ink at full opacity like every tool icon (DESIGN.md "Tool icons");
+   on Your stats' dark panel it is that panel's light lavender.
    Sized by its box: 26 px in a row (as the calculator icons in Saved results), 24 px on a key and in the header, 22 px
    beside a card title, 20 px after the profile name. */
 svg.mb-lic { flex: none; display: block; }
@@ -323,7 +324,7 @@ html.mb-on main.home { padding-bottom: 12px; }
 ::view-transition-group(mb-grow) { animation: none; z-index: 52; }
 ::view-transition-old(mb-grow) { display: none; }
 ::view-transition-new(mb-grow) { animation: none; }
-.mb-grow { position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; box-sizing: border-box; background: #fff; border: 1px solid #1d1b2e; border-radius: 17px; box-shadow: 0 5px 0 #c9cbe6; overflow: hidden; transform-origin: 0 0; contain: layout; }
+.mb-grow { position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; box-sizing: border-box; background: #fff; border: 1px solid #d6d8ec; border-radius: 17px; box-shadow: 0 4px 0 #c9cbe6; overflow: hidden; transform-origin: 0 0; contain: layout; }
 .mb-grow-old, .mb-grow-new { position: absolute; left: 0; top: 0; }
 .mb-grow-old > *, .mb-grow-new > * { border-color: transparent !important; box-shadow: none !important; background: none !important; margin: -1px 0 0 -1px !important; }
 .mb-grow-under { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
@@ -607,8 +608,8 @@ body.habits .mb-hbundo button { color: #1d1b2e; min-height: 48px; }
 
 /* the main Profile (stats-first proof, Dec 2026): under the room and name, the weight panel, then Your stats and
    Current goals. As wide as the column (788px on desktop, the room stays at 560px); the page scrolls. */
-.mb-page.pf-page { max-width: none; padding-bottom: 20px; }
-.profile.pf-home { margin-bottom: 0; }   /* with the body's 12px: the goals card's lip ends 28px above the tab bar (the bar's real height, safe area included, is reserved separately) */
+.mb-page.pf-page { max-width: none; padding-bottom: 22px; }
+.profile.pf-home { margin-bottom: 0; }   /* with the body's 12px: the stats card's lip ends 28px above the tab bar (the bar's real height, safe area included, is reserved separately) */
 .mb-page.pf-page .mb-hero { margin: 0 0 22px; }
 .pf-page .mb-wcard { margin: 0; }
 .pf-page .mb-sechead { align-items: center; margin: 20px 2px 12px; line-height: 1; }
@@ -619,12 +620,24 @@ body.habits .mb-hbundo button { color: #1d1b2e; min-height: 48px; }
 .pf-wlast { margin-top: 12px; }
 .pf-wfirst { font-family: var(--vt-native); font-size: 25px; letter-spacing: .03em; margin: 18px 0 0; color: var(--mb-ink); }
 .pf-wnote { font-size: 17px; margin-top: 6px; }
-/* Your stats: five rows, the value right with its unit in small type, + where it's still empty */
-.pf-statlist { padding: 0 16px; }
-.pf-statlist .mb-row { min-height: 50px; gap: 12px; font-size: 20px; }
+/* Your stats: five rows, the value right with its unit in small type, + where it's still empty. The site's dark panel, as
+   the calculators' main result (day.css): Midnight Ink, the 6px lavender lip, white words, #cfc8f5 for the quiet parts,
+   and sky.js's moving stars behind them. Each row reaches 8px past its text on both sides, so its pressed tint and its
+   rings don't touch the icon; the divider is drawn text edge to text edge. */
+.pf-statlist { padding: 0 15px; background: #1d1b2e; border: 2px solid #1d1b2e; box-shadow: 0 6px 0 var(--accent-lip); }
+.pf-statlist .mb-row { min-height: 50px; gap: 12px; font-size: 20px; color: #fff; margin: 0 -8px; padding-left: 8px; padding-right: 8px; width: calc(100% + 16px); border-radius: 8px;
+  border-top-color: transparent; background: linear-gradient(rgba(255, 255, 255, .18) 0 0) 8px 0 / calc(100% - 16px) 1px no-repeat border-box;
+  transition: background-color .12s ease; -webkit-tap-highlight-color: rgba(188, 178, 246, .16); }
+.pf-statlist .mb-row:first-child { background-image: none; }
+.pf-statlist .mb-row:active { background-color: rgba(188, 178, 246, .16); }
+@media (hover: hover) { .pf-statlist .mb-row:hover { background-color: rgba(188, 178, 246, .16); } }
+html.mb-on body #profile .pf-statlist .mb-row:focus-visible { outline: 3px solid #bcb2f6; outline-offset: -3px; }
+#profile .pf-statlist svg.mb-lic, .pf-statlist .mb-chev, .pf-statlist .mb-rl small { color: #cfc8f5; }
+.pf-statlist .pf-plus { color: #fff; }
+.pf-page .pf-headlink { z-index: 1; }   /* sky.js positions the dark panel: 'History' keeps the bottom of its 48px tap area over it */
 .pf-statlist .mb-rl sub { font-size: .65em; vertical-align: -.25em; line-height: 0; }
 .pf-statlist .mb-rv { font-size: 22px; letter-spacing: .02em; }
-.pf-statlist .mb-rv small { font-size: 16px; color: var(--mb-muted); margin-left: 2px; }
+.pf-statlist .mb-rv small { font-size: 16px; color: #cfc8f5; margin-left: 2px; }
 .pf-statlist .mb-row > .mb-chev { width: 9px; height: 14px; }
 .pf-plus { font-family: var(--vt-native); font-size: 28px; line-height: 1; color: var(--mb-ink, #1d1b2e); padding: 0 1px; }
 /* Current goals: three equal columns, a thin rule between them */
@@ -638,7 +651,7 @@ body.habits .mb-hbundo button { color: #1d1b2e; min-height: 48px; }
 .pf-gset .pf-gu { color: var(--mb-ink, #1d1b2e); }
 .pf-gset .pf-plus { font-size: 32px; }
 @media (max-width: 360px) {
-  .pf-statlist { padding: 0 12px; }
+  .pf-statlist { padding: 0 11px; }
   .pf-statlist .mb-row { font-size: 18px; gap: 9px; }
   .pf-statlist .mb-rv { font-size: 20px; }
   .pf-gk { font-size: 14px; letter-spacing: .08em; }
@@ -648,7 +661,7 @@ body.habits .mb-hbundo button { color: #1d1b2e; min-height: 48px; }
 /* a value just saved (on a calculator, or a weigh-in): the lavender selection ring for a moment, then gone */
 @keyframes pf-hl { 0%, 55% { outline-color: #bcb2f6; } 100% { outline-color: rgba(188, 178, 246, 0); } }
 .pf-hl { outline: 3px solid #bcb2f6; outline-offset: 2px; animation: pf-hl 2.6s ease-out both; }
-.pf-statlist .mb-row.pf-hl { outline-offset: -1px; border-radius: 10px; }
+.pf-statlist .mb-row.pf-hl { outline-offset: -3px; }
 .pf-gcol.pf-hl { border-radius: 10px; }
 .pf-headlink span.pf-hl { border-radius: 6px; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .pf-hl { animation: none; } }

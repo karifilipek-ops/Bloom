@@ -317,7 +317,7 @@
   // with a trend, today's confirmation names the scale weight.
   function weightCard() {
     var tr = trendNow(), today = S.find(P.todayISO()), n = S.entries.length;
-    var h = '<section class="mb-card mb-main mb-wcard" id="mb-wcard" data-hl="s:weight">';
+    var h = '<section class="mb-card mb-wcard" id="mb-wcard" data-hl="s:weight">';
     if (tr) {
       var pw = tr.perWeek, pace = tr.stale ? "—" : pw == null ? "Pace after a week of weigh-ins" : (Math.abs(pw) < 0.05 ? "Steady" : (pw < 0 ? "-" : "+") + one(Math.abs(pw)) + " " + tr.unit + " / week");
       h += '<div class="mb-kline"><h2 class="mb-k">Weight trend</h2><a href="/trending-weight-tracker/" data-grow="1">30 days &rsaquo;</a></div>' +
