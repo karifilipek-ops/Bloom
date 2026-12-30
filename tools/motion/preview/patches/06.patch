@@ -18,7 +18,7 @@ index b5c0c30..f5d31fc 100644
  @keyframes mb-sheet-out { from { transform: none; } to { transform: translateY(100%); } }
  @keyframes mb-fade { from { opacity: 0; } to { opacity: 1; } }
 diff --git a/assets/js/members.js b/assets/js/members.js
-index 497a580..634ae7b 100644
+index 497a580..1807971 100644
 --- a/assets/js/members.js
 +++ b/assets/js/members.js
 @@ -1,6 +1,6 @@
@@ -38,12 +38,3 @@ index 497a580..634ae7b 100644
      }
      // A tap outside the panel closes it only when the press also started outside, and not in the first moments after
      // opening: the second tap of a double tap on the button that opened it lands on the backdrop and must not close it.
-@@ -441,7 +441,7 @@
-     return { el: d, close: close };
-   }
-   var sheetN = 0;
--  function SHEET_GUARD_MS() { return reduced ? 300 : 650; }   // backdrop taps are ignored this long after a sheet opens
-+  function SHEET_GUARD_MS() { return reduced ? 300 : 400; }   // backdrop taps are ignored this long after a sheet opens
- 
-   // ---------- weigh-in write errors (C27) ----------
-   // What a failed weigh-in save or delete was: "future" (the database's logged_on_future refusal), "validation" (a
