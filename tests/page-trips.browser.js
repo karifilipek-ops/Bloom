@@ -175,6 +175,7 @@ const SOLID = () => addEventListener("pagereveal", (e) => {
       const n = await differ(a, await p.screenshot({ clip })); count(n < 40, `${tag}, ${what}: nothing changes when the real card takes over (${n} pixels do)`);
     };
     const home = async (what, y, go) => {     // held on its first frame: the card is as it stood on the page being left
+      await p.evaluate(() => scrollTo(0, 90)); await p.waitForTimeout(200);      // (a page never scrolled has its chart smoothed another way, in the same place)
       await p.evaluate((y) => scrollTo(0, y), y); await p.waitForTimeout(500); const clip = await box(), a = await p.screenshot({ clip });
       await p.evaluate(() => {
         sessionStorage.setItem("__hold", "0"); sessionStorage.removeItem("__leaving");
