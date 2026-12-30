@@ -29,11 +29,13 @@ const MEMBERS = /^\/assets\/(css\/members\.css|js\/members\.js)$/;
 // Main's first-party requests and bytes per page (origin/main 9ba0772a, 2026-12-29, re-measured after the home page sections and the rank tool changes; before that cd99ad60, 2026-12-23, after main's Where Do You Rank?, 1-Rep Max taking in Strength Standards, and the TDEE and calculator fixes; before that f8e8f523): measured with MEASURE=1 against
 // `git archive origin/main` served by python3 -m http.server (the same page loads as this test makes: 390x844, reduced
 // motion, www.bodymath.io, every request to the page's own host but /ingest/, uncompressed bytes as served).
+// 2026-12-30, the rulers (dial.js): four more files on 1-Rep Max and Muscle Gain Potential (dial.css, haptics.js, dial.js, dial-fields.js, 51 KB,
+// about 19 KB compressed) and the drawings in their HTML (+4.6 KB, +17.3 KB); the rank tool's ruler styles are their own file now (+1).
 const MAIN = {
   "/": [28, 455444], "/calorie-calculator-tdee/": [23, 720234], "/protein-calculator-1/": [23, 700965],
-  "/fiber-calculator/": [23, 497988], "/vo2-max-calculator/": [15, 446904], "/1-rep-max-calculator/": [16, 454571],
-  "/muscle-gain-potential-calculator/": [15, 446031], "/how-long-should-i-diet-calculator/": [15, 439172],
-  "/where-do-you-rank/": [36, 817340],
+  "/fiber-calculator/": [23, 497988], "/vo2-max-calculator/": [15, 446904], "/1-rep-max-calculator/": [20, 510619],
+  "/muscle-gain-potential-calculator/": [19, 514733], "/how-long-should-i-diet-calculator/": [15, 439172],
+  "/where-do-you-rank/": [37, 827969],
 };
 // The budget: main plus what this branch adds on purpose to every one of these pages with accounts off. One request:
 // the error monitor (assets/js/monitor.js, 9,089 B). Bytes: the monitor and the growth of layout.js (about +8.5 KB) and
