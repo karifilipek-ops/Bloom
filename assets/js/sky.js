@@ -452,7 +452,7 @@
   // where the box's own text sits (relative to the box), so no star lands on a letter
   // (a wide berth on a panel that is all numbers: a star beside one is a decimal point)
   function paneHoles(p, r) {
-    var far = p.el.matches(".dial, .lvl-card") ? 24 : 0, tall = far / 4, out = [], w = document.createTreeWalker(p.el, NodeFilter.SHOW_TEXT), n, rg = document.createRange();
+    var far = p.el.matches(".dial, .lvl-card") ? 24 : p.el.matches(".tbl-night") ? 14 : 0, tall = far / 4, out = [], w = document.createTreeWalker(p.el, NodeFilter.SHOW_TEXT), n, rg = document.createRange();
     while ((n = w.nextNode())) {
       if (!/\S/.test(n.nodeValue)) continue;
       rg.selectNodeContents(n);

@@ -103,19 +103,20 @@
             </div>
             <div class="actions"><button class="btn" type="button" id="lvl-go">See my level</button></div>
           </div>
-          <div id="lvl-out" hidden>
-            <div class="lvl-card" id="lvl-card" tabindex="-1">
+          <!-- Your level, there from the start with nothing in it (Tony, 30 Dec 2026): See my level fills it in. What shows before and after shares one place, so nothing below it moves. -->
+          <div id="lvl-out">
+            <p class="sr-only" id="lvl-said" role="status"></p>
+            <div class="lvl-card" id="lvl-card" aria-live="off">
               <div class="lvl-top">
                 <div class="lvl-k" id="r-lvl-lift"></div>
-                <div class="lvl-v" id="r-level"></div>
-                <p class="lvl-m" id="r-level-m"></p>
-                <div class="lvl-s" id="r-level-s"></div>
+                <div class="lvl-v" data-clear><span class="off">Your level</span><span class="on" id="r-level"></span></div>
+                <p class="lvl-m" data-clear><span class="off">Set your details above, then press See my level.</span><span class="on" id="r-level-m"></span></p>
+                <div class="lvl-s" data-clear><span class="on" id="r-level-s"></span></div>
               </div>
               <div class="lvl-ladder">
                 <ol id="lvl-rungs" aria-label="What each level takes at your bodyweight, highest first"></ol>
-                <div class="lvl-rail" aria-hidden="true"><i id="lvl-fill"></i><b id="lvl-you">You</b></div>
+                <div class="lvl-rail" aria-hidden="true"><div class="lvl-tube"><i></i></div><div class="lvl-ride"><b>You</b></div></div>
               </div>
-              <div class="lvl-who"><span id="lvl-who"></span><button type="button" id="lvl-edit" aria-label="Change your gender, bodyweight or age">Change</button></div>
             </div>
             <details class="method">
               <summary>See all three lifts</summary>
@@ -146,7 +147,7 @@
         </section>
 
         <h2 id="tbl-h">Your rep maxes</h2>
-        <div class="tbl-wrap">
+        <div class="tbl-night">
           <table class="tbl reps-tbl" data-still aria-labelledby="tbl-h">
             <thead><tr><th>Weight</th><th>Reps</th><th>% of max</th></tr></thead>
             <tbody id="r-table"></tbody>
@@ -300,6 +301,7 @@
       // One line under your level, so the word means something without opening anything (the same facts as "What the levels mean").
       var MEANS = ["Typical once your form is good", "Typical after about 6–12 months of consistent training", "Typical after about 1–3 years of consistent training",
         "About the average drug-free competitive powerlifter", "About the top 10% of drug-free competitive powerlifters"];
+      var FOR_AGE = ["About the average drug-free competitor, adjusted for your age", "About a top 10% drug-free competitor, adjusted for your age"];      // from 35: still two lines
 
       // 1RM as a multiple of bodyweight AT THE REFERENCE BODYWEIGHT (80 kg men, 60 kg women).
       // Advanced ≈ median drug-free competitive lifter; Elite ≈ 90th percentile of competitors aged 18–35.
@@ -327,13 +329,24 @@
       function bodyKg() { return B.weightKg("bw", units()); }
       function bodyOk() { var kg = bodyKg(); return kg >= BW_KG[0] && kg <= BW_KG[1]; }
 
-      // One of three things sits under your max: a line saying which lifts have levels, the questions about you, or your level.
+      // Under your max: a line saying which lifts have levels, or the questions about you with your level under them, empty until you ask for it.
       function level() {
         if (wantLevel && !(bodyOk() && sex() && ageShare())) wantLevel = false;
-        var part = !NAMES[lift()] ? "lvl-none" : wantLevel ? "lvl-out" : "lvl-ask";
-        if (part === "lvl-out") drawLevel();
-        swap(part, false);
+        var none = !NAMES[lift()];
+        $("lvl-none").hidden = !none; $("lvl-ask").hidden = $("lvl-out").hidden = none;
+        if (none) return;
+        $("r-lvl-lift").textContent = NAMES[lift()];
+        if (wantLevel) { drawLevel(); light(); } else empty();
       }
+
+      var RUNGS = LEVELS.map(function (n) {
+        var li = document.createElement("li");
+        li.innerHTML = "<span>" + n + '</span><span class="lvl-w" data-clear><i class="off"></i><span class="on"></span></span>';
+        $("lvl-rungs").prepend(li);
+        return li;
+      });
+      var under = document.createElement("li");      // the step below Beginner: only for someone on it
+      under.innerHTML = "<span>Untrained</span>"; under.hidden = true; $("lvl-rungs").append(under);
 
       function drawLevel() {
         var which = lift(), std = standards(which, bodyKg());
@@ -343,19 +356,16 @@
         std.forEach(function (t, i) { if (mine + slack >= t) at = i; });
         var lo = at < 0 ? 0 : std[at], hi = at < 4 ? std[at + 1] : std[4] * 1.15;
         var done = Math.max(0, Math.min(1, (mine - lo) / (hi - lo || 1)));      // how far toward the next level
-        $("r-lvl-lift").textContent = NAMES[which];
         $("r-level").textContent = at < 0 ? "Untrained" : LEVELS[at];
-        $("r-level-m").textContent = at < 0 ? "Not at the Beginner weight yet. Everyone starts here." : MEANS[at] + (at > 2 && ageShare() < 1 ? ", adjusted for your age" : "");
+        $("r-level-m").textContent = at < 0 ? "Not at the Beginner weight yet. Everyone starts here." : (at > 2 && ageShare() < 1 ? FOR_AGE[at - 3] : MEANS[at]);
         $("r-level-s").textContent = at < 4 ? say(std[at + 1] - mine) + unit() + " to " + LEVELS[at + 1] : "Top level reached";
         $("lvl-rungs").className = metric() ? "kg" : "";
-        $("lvl-rungs").innerHTML = LEVELS.map(function (n, i) {
-          return '<li class="' + (i <= at ? "on" : "") + (i === at ? " me" : "") + '"' + (i === at ? ' aria-current="true"' : "") + "><span>" + n + "</span><span>" + say(std[i]) + "+<small>" + unit() + "</small></span></li>";
-        }).reverse().join("") + (at < 0 ? '<li class="on me" aria-current="true"><span>Untrained</span></li>' : "");
+        RUNGS.forEach(function (li, i) { li.lastChild.lastChild.innerHTML = say(std[i]) + "+<small>" + unit() + "</small>"; });
         // Each level is a step of the rail, from the weight that starts it ("225+") up to the next one's. "You" is drawn to scale
         // inside your own step: 1 lb short of the next level is right under its line. The small ends keep you off the line itself.
         var steps = at < 0 ? 6 : 5, step = at < 0 ? 0 : at;
-        $("lvl").style.setProperty("--at", ((step + 0.08 + 0.84 * done) / steps).toFixed(4));
-        $("lvl-who").textContent = [sex() === "m" ? "Male" : "Female", say(B.num("bw")) + unit(), "age " + $("age").value].join(", ");
+        asOf = about();
+        spot = { at: at, steps: steps, to: (step + 0.08 + 0.84 * done) / steps };
         $("lvl-tbl-p").textContent = "One-rep maxes in" + unit() + " for your gender, bodyweight and age.";
         $("lvl-table").innerHTML = LIFTS.map(function (l) {
           var own = l === which;
@@ -365,52 +375,65 @@
         }).join("");
       }
 
-      // What leaves fades, the page changes while nothing shows, what arrives rises (DESIGN.md, "Steps inside one tool").
-      // Everything below glides to its new place instead of jumping. `move` is false when the whole result is only just appearing.
-      var PARTS = ["lvl-none", "lvl-ask", "lvl-out"], turn = 0, box = $("lvl"), swapped = -1e4, tapped = [0, 0];
+      // The empty panel fills in: the rail rises to your spot with "You" on it, each level lights as the rail passes it, and your level is named
+      // as you arrive. Everything has its place already, so nothing on the page moves. How each part shows is .lit in day.css; when, is here.
+      var FILL = [0.45, 0.05, 0.2, 1], spot = null, asOf = "", asked = 0, pressed = -1e4, tapped = [0, 0];
       // The second half of a double tap is not a press on what has just come up under the finger.
       ["pointerdown", "click"].forEach(function (kind) {
         results.addEventListener(kind, function (e) {
           if (kind === "click" && !e.detail) return;      // the keyboard
-          if (e.timeStamp - swapped < 500 && Math.hypot(e.clientX - tapped[0], e.clientY - tapped[1]) < 40) { e.stopImmediatePropagation(); e.preventDefault(); }
+          if (e.target.closest("#lvl-go")) { if (kind === "click") tapped = [e.clientX, e.clientY]; return; }      // the button knows a second press by itself
+          if (e.timeStamp - pressed < 500 && Math.hypot(e.clientX - tapped[0], e.clientY - tapped[1]) < 40) { e.stopImmediatePropagation(); e.preventDefault(); }
           else if (kind === "click") tapped = [e.clientX, e.clientY];
         }, true);
       });
+      function bez(a, b, s) { return 3 * a * s * (1 - s) * (1 - s) + 3 * b * s * s * (1 - s) + s * s * s; }
+      function reached(share) { for (var s = 0; s < 1; s += 0.01) if (bez(FILL[1], FILL[3], s) >= share) return bez(FILL[0], FILL[2], s); return 1; }      // when, of the whole rise, the rail gets that far
+      var card = $("lvl-card");
+      function light() {
+        var first = !card.classList.contains("lit"), low = spot.at < 0;
+        card.style.setProperty("--fill", "cubic-bezier(" + FILL + ")");
+        RUNGS.concat(under).forEach(function (li, n) {
+          var i = n === 5 ? 0 : n + (low ? 1 : 0), me = n === 5 ? low : n === spot.at;
+          li.classList.toggle("on", n === 5 || n <= spot.at); li.classList.toggle("me", me);
+          if (me) li.setAttribute("aria-current", "true"); else li.removeAttribute("aria-current");
+          var from = i / spot.steps / spot.to;
+          li.style.setProperty("--d", (from < 1 ? reached(from) * 1000 : 640 + 60 * (i - spot.at)) + "ms");
+        });
+        if (low && under.hidden) { under.hidden = false; if (first && moves()) under.animate([{ height: 0 }, { height: under.offsetHeight + "px" }], { duration: 340, easing: EASE }); }
+        else if (!low) under.hidden = true;
+        $("lvl").style.setProperty("--at", spot.to.toFixed(4));
+        card.classList.add("lit");
+      }
+      function empty() {
+        asked++; card.classList.remove("lit"); $("lvl").style.setProperty("--at", 0); $("lvl-said").textContent = "";
+        RUNGS.forEach(function (li) { li.classList.remove("on", "me"); li.removeAttribute("aria-current"); });
+        if (!under.hidden) {
+          var gone = moves() && under.offsetHeight ? under.animate([{ height: under.offsetHeight + "px", opacity: 1 }, { height: 0, opacity: 0 }], { duration: 260, easing: EASE }) : null, me = asked;
+          if (gone) gone.onfinish = function () { if (me === asked) under.hidden = true; }; else under.hidden = true;
+        }
+        $("lvl-tbl-p").textContent = "Set your details above, then press See my level.";
+        $("lvl-table").innerHTML = LIFTS.map(function (l) { return "<tr><td>" + NAMES[l] + "</td>" + LEVELS.map(function () { return "<td>–</td>"; }).join("") + "</tr>"; }).join("");
+      }
       var EASE = "cubic-bezier(.22, 1, .36, 1)";
-      function swap(part, move, then) {
-        var old = PARTS.filter(function (p) { return !$(p).hidden; })[0], me = ++turn;
-        var still = !box.animate || calm();
-        PARTS.concat("lvl").forEach(function (p) { if ($(p).getAnimations) $(p).getAnimations().forEach(function (a) { a.cancel(); }); });
-        function change() { PARTS.forEach(function (p) { $(p).hidden = p !== part; }); if (move) swapped = performance.now(); }
-        if (!move || still || old === part) { change(); if (part === "lvl-out") climb(still); if (then) then(); return; }
-        var out = $(old).animate([{ opacity: 1 }, { opacity: 0 }], { duration: 130, easing: "ease-out", fill: "forwards" });
-        out.onfinish = function () {
-          if (me !== turn) return;
-          var was = box.offsetHeight; change(); out.cancel(); var is = box.offsetHeight;
-          box.animate([{ height: was + "px", overflow: "clip", overflowClipMargin: "8px" }, { height: is + "px", overflow: "clip", overflowClipMargin: "8px" }], { duration: 340, easing: EASE });
-          $(part).animate([{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], { duration: 340, easing: EASE });
-          if (part === "lvl-out") climb(false);
-          if (then) then();
-        };
-      }
-      // You climb the ladder to your spot.
-      function climb(still) {
-        if (still) return;
-        var up = { duration: 900, easing: EASE, fill: "backwards" }, h = $("lvl-fill").parentNode.offsetHeight * parseFloat(box.style.getPropertyValue("--at"));
-        $("lvl-fill").animate([{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }], up);
-        $("lvl-you").animate([{ transform: "translateY(calc(50% + " + h + "px))" }, { transform: "translateY(50%)" }], up);
-      }
+      function moves() { return !!box.animate && !calm(); }
+      var box = $("lvl");
       // Bring what just changed into view, unless all of it already is.
       function seen() { var vv = window.visualViewport; return Math.min(window.innerHeight, vv ? vv.height * vv.scale : Infinity); }
       function calm() { return !!window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches; }
-      function reach(el) {
-        var r = el.getBoundingClientRect();
-        if (r.top >= 0 && r.bottom <= seen()) return;
-        $("lvl-h").scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" });
+      // The panel into view with as little movement as that takes, and only then does it fill: it's no use rising while the page is still gliding.
+      function reach(then) {
+        var r = card.getBoundingClientRect(), tall = r.height > seen() - 32, top = tall ? 16 : Math.min(Math.max(r.top, 16), seen() - 20 - r.height), by = Math.round(r.top - top);
+        if (Math.abs(by) < 2) return then();
+        window.scrollBy({ top: by, behavior: calm() ? "auto" : "smooth" });
+        if (calm()) return then();
+        var last = scrollY, same = 0, began = performance.now();
+        (function look() { requestAnimationFrame(function () { same = scrollY === last ? same + 1 : 0; last = scrollY; if (same > 5 || performance.now() - began > 1200) then(); else look(); }); })();
       }
       function changed() { document.dispatchEvent(new CustomEvent("bm:result-changed")); }      // the Save card's copy follows the level
 
       function seeLevel() {
+        if (wantLevel && about() === asOf && performance.now() - pressed < 1500) return;      // pressed twice: it is on its way
         var kg = bodyKg();
         if (!sex()) return B.error($("lvl-ask"), "Please pick male or female.", "sex");
         var tie = function (field) { return body.says(field).replace(/ /g, "\u00a0"); }, noAge = !ageShare();
@@ -418,13 +441,23 @@
           : !bodyOk() ? "Please check your bodyweight: it should be between " + (metric() ? "30 and 300 kg." : "66 and 660 lb.") : "";
         if (!B.error($("lvl-ask"), msg, "bw")) return;
         if (noAge) return B.error($("lvl-ask"), "Please set your age. If " + tie("reps") + " is right, tap it.", "age");
+        var me = ++asked, on = wantLevel; pressed = performance.now();
         wantLevel = true; drawLevel();
-        swap("lvl-out", true, function () { $("lvl-card").focus({ preventScroll: true }); reach($("lvl-card")); changed(); });
+        reach(function () {
+          if (me !== asked) return;
+          light();
+          $("lvl-said").textContent = [NAMES[lift()] + ": " + $("r-level").textContent, $("r-level-m").textContent, $("r-level-s").textContent].join(". ").replace(/\.\. /g, ". ") + ".";
+        });
+        if (!on) changed();
       }
       $("lvl-go").addEventListener("click", seeLevel);
-      $("lvl-edit").addEventListener("click", function () {
-        wantLevel = false;
-        swap("lvl-ask", true, function () { reach($("lvl-ask")); changed(); });
+      // Another gender, bodyweight or age: that isn't your level any more, so the panel empties. (Not for lb to kg, which hides the whole result.)
+      function about() { return [units(), sex(), $("bw").value, $("age").value].join(); }
+      ["input", "change", "click"].forEach(function (kind) {
+        $("lvl-ask").addEventListener(kind, function () {
+          if (!wantLevel || results.hidden || about() === asOf || about().split(",")[0] !== asOf.split(",")[0]) return;
+          wantLevel = false; empty(); changed();
+        });
       });
       // Saving (auth.js): the level counts only once it has been asked for, and signing in brings both answers back.
       window.BMSaveSource = {
