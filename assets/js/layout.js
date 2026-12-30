@@ -187,7 +187,8 @@
     ["/1-rep-max-calculator/", "One-Rep Max Calculator"],
     ["/muscle-gain-potential-calculator/", "Muscle Gain Calculator"],
     ["/how-long-should-i-diet-calculator/", "How Long to Diet"],
-    ["/where-do-you-rank/", "Where Do You Rank?"]
+    ["/where-do-you-rank/", "Where Do You Rank?"],
+    ["/supplement-research-index/", "Supplement Research Index"]
   ];
   // Supplement Check is in private preview: add ["/supplement-check/", "Supplement Check"] above at launch.
   if (window.BM_ACCOUNTS_ON) CALCULATORS.push(["/trending-weight-tracker/", "Trending Weight Tracker"]);   // launches with accounts
@@ -1494,7 +1495,9 @@
       if (hdr) add(hdr, 0);
       var grid = document.querySelector("main .grid");
       var d = 0;
-      Array.prototype.forEach.call(document.querySelectorAll("main > *"), function (el, i) {
+      // a page whose pieces stand deeper than that marks them itself (data-step: the Supplement Research Index)
+      var steps = Array.prototype.filter.call(document.querySelectorAll("main [data-step]"), function (el) { return el.offsetParent; });
+      Array.prototype.forEach.call(steps.length ? steps : document.querySelectorAll("main > *"), function (el, i) {
         if (el === grid) {
           Array.prototype.forEach.call(grid.children, function (card, j) { add(card, d + j * 90); });
         } else add(el, d);

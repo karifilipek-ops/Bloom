@@ -1,0 +1,290 @@
+{
+ "slug": "glucosamine",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "35924114",
+   "who": "Wang 2022, a review of glucosamine with chondroitin",
+   "in": "none of ours",
+   "effect_on_us": "None. It isn't one of the 19 reviews listed in Li 2026, and we already left it out."
+  },
+  {
+   "pmid": "35795281",
+   "who": "Liu 2022, 96 people with exercise knee injuries, rehab with or without glucosamine hydrochloride",
+   "in": "none of ours",
+   "effect_on_us": "None. No placebo and not an arthritis trial. It isn't in our hand counts, and none of the 5 papers OpenAlex lists as citing it is a review we use. It reported less pain and lower CRP, so don't add it later."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "43214720",
+   "doi": "10.1016/j.ocarto.2026.100910",
+   "how": "full_text",
+   "for": "Joint Pain",
+   "confirms": true,
+   "note": "17 trials (15 knee, 1 hip, 1 jaw), 2,802 people, all numbers and very low certainty match."
+  },
+  {
+   "pmid": "20847017",
+   "doi": "10.1136/bmj.c4675",
+   "how": "full_text",
+   "for": "Joint Pain, Cartilage Loss, With chondroitin",
+   "confirms": true,
+   "note": "4, 3 and 5 points; joint space 0.2 mm (0.3 to 0.0) and 0.0 for the mix; funders match."
+  },
+  {
+   "pmid": "42643227",
+   "doi": "10.3389/fnut.2026.1806413",
+   "how": "full_text",
+   "for": "Joint Pain, Cartilage Loss",
+   "confirms": true,
+   "note": "-0.36 (-0.62 to -0.10) for pain, -0.32 (-0.51 to -0.13) for joint space. Most of its reviews are low quality."
+  },
+  {
+   "pmid": "42698930",
+   "doi": "10.2106/JBJS.OA.26.00225",
+   "how": "full_text",
+   "for": "Joint Pain, Cartilage Loss",
+   "confirms": true,
+   "note": "54 and 54 people, no difference in pain or joint space. The glucosamine group started milder; the analysis adjusted for that."
+  },
+  {
+   "pmid": "28754801",
+   "doi": "10.1136/annrheumdis-2017-211149",
+   "how": "abstract",
+   "for": "Joint Pain",
+   "confirms": true,
+   "note": "Five placebo trials, all independent of industry, 1,625 people, no benefit at 3 or 24 months."
+  },
+  {
+   "pmid": "24905534",
+   "doi": "10.1002/acr.22376",
+   "how": "abstract",
+   "for": "Joint Pain by brand",
+   "confirms": true,
+   "note": "All brand numbers match."
+  },
+  {
+   "pmid": "16495392",
+   "doi": "10.1056/NEJMoa052771",
+   "how": "abstract",
+   "for": "Joint Pain, GAIT",
+   "confirms": true,
+   "note": "64% against 60%, and 79.2% against 54.3% for the mix in worse pain."
+  },
+  {
+   "pmid": "21218504",
+   "doi": "10.1002/dmrr.1150",
+   "how": "full_text",
+   "for": "Blood Glucose",
+   "confirms": true,
+   "note": "Seven borrowed trials match. Diabetes trial 9.5 to 10.3 against 9.5 to 10.5 mmol/L is 171 to 186 against 171 to 189 mg/dL."
+  },
+  {
+   "pmid": "21251987",
+   "doi": "10.1016/j.joca.2011.01.007",
+   "how": "abstract",
+   "for": "Blood Glucose, counter evidence",
+   "confirms": true,
+   "note": "4 of 11 studies, 3 by mouth, matches."
+  },
+  {
+   "pmid": "42015979",
+   "doi": "10.2903/j.efsa.2011.2473",
+   "how": "abstract",
+   "for": "Bleeding",
+   "confirms": true,
+   "note": "More than 40 reports, some bleeding, one lasting vegetative state."
+  },
+  {
+   "pmid": "18363538",
+   "doi": "10.1592/phco.28.4.540",
+   "how": "abstract",
+   "for": "Bleeding",
+   "confirms": true,
+   "note": "All case details and the 20 FDA and 21 WHO reports match."
+  },
+  {
+   "pmid": "27768119",
+   "doi": "10.1038/eye.2016.221",
+   "how": "abstract",
+   "for": "Eye Pressure",
+   "confirms": true,
+   "note": "34.1% against 12.5%, 12.4 to 13.5 against 13 to 13 mmHg."
+  },
+  {
+   "pmid": "31104873",
+   "doi": "10.1016/j.jfo.2019.03.005",
+   "how": "abstract",
+   "for": "Eye Pressure",
+   "confirms": true,
+   "note": "42 people, no difference, usual care as the comparison."
+  },
+  {
+   "pmid": "38031296",
+   "doi": "10.1097/IJG.0000000000002340",
+   "how": "full_text",
+   "for": "Eye Pressure",
+   "confirms": true,
+   "note": "The full paper has the margin of error we say is missing (c2). The no-difference result in people with glaucoma rests on 82 users."
+  },
+  {
+   "pmid": "21887162",
+   "doi": "10.1136/bcr.02.2009.1603",
+   "how": "abstract",
+   "for": "Liver Injury",
+   "confirms": true,
+   "note": "Three cases, one death."
+  },
+  {
+   "pmid": "23239775",
+   "doi": "10.1136/bcr-2012-007665",
+   "how": "abstract",
+   "for": "Liver Injury",
+   "confirms": true,
+   "note": "One case, 10 times the upper limit, normal at 4 weeks."
+  },
+  {
+   "pmid": "27397418",
+   "doi": "10.5414/cn108781",
+   "how": "abstract",
+   "for": "Kidney Function",
+   "confirms": true,
+   "note": "86 to 46, up to 60 after stopping, down to 53 after restarting."
+  },
+  {
+   "pmid": "17439379",
+   "doi": "10.1089/jwh.2006.0149",
+   "how": "abstract",
+   "for": "Pregnancy",
+   "confirms": false,
+   "note": "Missing from our page (c1). 54 women, 34 of them exposed while organs were forming."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "safety/talk_to_clinician_first (the pregnancy sentence only; also add PMID 17439379 to safety/sources, read as an abstract)",
+   "now": "If you're pregnant or breastfeeding, leave it alone: we searched and found no study showing it's safe then.",
+   "should_be": "If you're pregnant or breastfeeding, leave it alone unless your doctor says it's fine. The one study we found followed 54 women who took it while pregnant and saw no rise in birth defects, but that's too few to call it safe. We found no safety study in breastfeeding.",
+   "why": "We tell visitors our search found no study, but there is one, and it was reassuring though small. The advice to leave it alone stays: it isn't a trial and 54 women can't rule out a rare harm. We found no notice on this paper in PubMed or the Retraction Watch file.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "17439379",
+     "doi": "10.1089/jwh.2006.0149",
+     "quote": "These limited data suggest no increased risk for major malformations or other adverse fetal effects following the use of GLS during pregnancy."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/eye-pressure/effect_number (the FinnGen part; also mark PMID 38031296 as read in full)",
+   "now": "HR 1.95 for glaucoma (no margin of error in the summary)",
+   "should_be": "HR 1.95 (95% CI 1.73 to 2.21) for glaucoma",
+   "why": "The full paper is free and gives the range in Table 3. The Caution grade doesn't change.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "38031296",
+     "doi": "10.1097/IJG.0000000000002340",
+     "quote": "glaucoma\t1.95\t1.73\t2.21\t3.50E-26\t1350"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Scite check pending: the daily limit was used up. OpenAlex matched every DOI che",
+   "verdict": "settled",
+   "note": "Every source was compared with the whole Retraction Watch database and PubMed's notices on 2026-12-29."
+  },
+  {
+   "line": "Joint Pain sits on a line. The newest pool of all trials is about 9 points of 10",
+   "verdict": "accept",
+   "note": "Bowden 2026 read in full: -0.35 (-0.69 to 0.00), very low certainty, 0.09 (-0.31 to 0.49) after small-study correction. Wandel 2010 read in full: -0.4 cm (-0.7 to -0.1). One pool over the line and one under is the rubric's small effect with low consistency, so C. The text already says you probably won't feel it."
+  },
+  {
+   "line": "Cartilage Loss: Knapik 2018, Durmus 2012, Fransen 2015, Runhaar 2016 and Landsme",
+   "verdict": "accept",
+   "note": "The abstracts give the results we use. Li 2026 (full text) also shows the split: 2 sulfate trials favor it, 3 hydrochloride trials don't. Full papers couldn't plausibly move a C."
+  },
+  {
+   "line": "EFSA 2011 was read as an abstract only. We don't know which reports it shares wi",
+   "verdict": "accept",
+   "note": "PMC sends only the abstract. We say the lists may overlap and don't add them up, which is right."
+  },
+  {
+   "line": "Kidney Function was added after the review so kidneys are treated like liver. On",
+   "verdict": "accept",
+   "note": "The abstract of the 2016 case confirms every number. The 2006 case is a letter with no abstract; the row says we only read its title."
+  },
+  {
+   "line": "We read Eriksen 2014 only as an abstract, so we couldn't check which recent tria",
+   "verdict": "accept",
+   "note": "Paywalled. The row uses Bowden's 17, marked as a floor, and gives Eriksen's 25 separately, so nothing shown depends on the overlap."
+  },
+  {
+   "line": "GAIT's result for glucosamine alone in people with moderate to severe pain isn't",
+   "verdict": "accept",
+   "note": "The NEJM page is blocked from here. The page claims no more than the abstract shows."
+  },
+  {
+   "line": "Seven of the 12 blood sugar trials come from a review partly paid for by a gluco",
+   "verdict": "accept",
+   "note": "Simon 2011 read in full: all seven borrowed results match, and the Cargill funding is stated in the row."
+  },
+  {
+   "line": "We couldn't open the WADA banned list from here, so the drug-testing advice stay",
+   "verdict": "accept",
+   "note": "Not something the studies can settle. The advice to check the current list is honest."
+  },
+  {
+   "line": "Wang 2022 (PMID 35924114) was left out because it's been retracted.",
+   "verdict": "settled",
+   "note": "PubMed confirms it was retracted on 2023-08-02. It isn't among the 19 reviews in Li 2026."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.nejm.org/doi/pdf/10.1056/NEJMoa052771",
+   "would_settle": "GAIT's result for glucosamine alone in people with moderate to severe pain",
+   "matters": false
+  },
+  {
+   "url": "https://pure.eur.nl/ws/files/47850187/REPUB_102176_AAM.pdf",
+   "would_settle": "The pooled numbers behind the 2017 review of five independent trials",
+   "matters": false
+  },
+  {
+   "url": "https://www.oarsijournal.com/article/S1063458411000203/pdf",
+   "would_settle": "Which four studies saw higher sugar or weaker insulin action",
+   "matters": false
+  },
+  {
+   "url": "Scite read_fulltext (monthly limit of 250 calls reached)",
+   "would_settle": "The 2006 kidney case letter and the full EFSA statement",
+   "matters": false
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "PubMed's abstract shows 54 women who took glucosamine while pregnant, compared with matched women, no major birth defects and no higher risk seen, so 'we found no study' was wrong. No notice on the paper. My own searches found no breastfeeding study; the LactMed summary (read through OpenAlex) says none exist but harm to the baby is unlikely, so 'unless your doctor says it's fine' is fair. Added both as sources.",
+   "evidence_pmids": [
+    "17439379",
+    "30000928"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "Read the full paper in PMC. Table 3 gives HR 1.95, 1.73 to 2.21, in 1,350 people with glaucoma. 'About twice as likely' still holds, and Caution stays: two small trials that disagree plus records that can't prove cause. Source marked full_text in all three places.",
+   "evidence_pmids": [
+    "38031296"
+   ]
+  }
+ ]
+}

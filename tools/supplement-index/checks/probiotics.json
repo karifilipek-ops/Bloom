@@ -1,0 +1,398 @@
+{
+ "slug": "probiotics",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "23899653",
+   "who": "Asemi 2013, multispecies probiotic, type 2 diabetes (expression of concern)",
+   "in": "Hejazi 2024 reference list (blood-glucose main source); Zhou 2025",
+   "effect_on_us": "Small trial. No analysis without it could be read (Hejazi is closed). Zhou 2025 and Shadin 2026 also show a drop above 5 mg/dL, but we can't show either is free of flagged trials."
+  },
+  {
+   "pmid": "25196301",
+   "who": "Tajabadi-Ebrahimi 2014, synbiotic bread, type 2 diabetes (expression of concern)",
+   "in": "Hejazi 2024 reference list; Zhou 2025",
+   "effect_on_us": "Same as above."
+  },
+  {
+   "pmid": "24706266",
+   "who": "Shakeri 2014, synbiotic bread, type 2 diabetes, 78 people (expression of concern 2024, correction 2023)",
+   "in": "Hejazi 2024 reference list",
+   "effect_on_us": "Its abstract reports no significant effect on fasting glucose, so it isn't what drives the drop."
+  },
+  {
+   "pmid": "30057015",
+   "who": "Raygan 2019, probiotic plus selenium (retracted)",
+   "in": "Zhou 2025; not in Hejazi 2024's references",
+   "effect_on_us": "One of 53 comparisons in Zhou; the effect of leaving it out isn't reported."
+  },
+  {
+   "pmid": "27669638",
+   "who": "Kouchaki 2017, probiotic in multiple sclerosis (retracted)",
+   "in": "Reference list of Zhang 2025 (depression, anxiety)",
+   "effect_on_us": "One small trial against pools of 50 and 38. Both rows are already C. No grade effect."
+  },
+  {
+   "pmid": "28326881",
+   "who": "Badehnoosh 2017, gestational diabetes (retracted)",
+   "in": "Reference list of McDougall 2024 (preeclampsia counter-source); whether it is in the preeclampsia pool is unknown",
+   "effect_on_us": "The warning rests on Davidson 2021 (4 trials), not on McDougall. No change to the Caution."
+  },
+  {
+   "pmid": "30459099",
+   "who": "Jamilian 2019, vitamin D plus probiotic, gestational diabetes (retracted)",
+   "in": "Reference list of McDougall 2024; pool unknown",
+   "effect_on_us": "Same as above."
+  },
+  {
+   "pmid": "30879366",
+   "who": "Elsharkawy 2019, vaginal probiotic after clindamycin (retracted)",
+   "in": "Not in Chieng 2022 (our count); OpenAlex shows no retracted reference in Gardella 2026 either",
+   "effect_on_us": "None."
+  },
+  {
+   "pmid": "35919499",
+   "who": "Qiu 2022, antibiotic-associated diarrhea (retracted)",
+   "in": "none of ours: published after Goodman 2021's search",
+   "effect_on_us": "None."
+  },
+  {
+   "pmid": "32334580",
+   "who": "Blood pressure meta-analysis (retracted)",
+   "in": "none of ours",
+   "effect_on_us": "None."
+  },
+  {
+   "pmid": "18279948",
+   "who": "Besselink 2008, PROPATRIA (expression of concern)",
+   "in": "blood-infections row, cited directly",
+   "effect_on_us": "Already disclosed on the page."
+  },
+  {
+   "pmid": "30675190",
+   "who": "Khalili 2019, L. casei 01, type 2 diabetes (retracted 2023)",
+   "in": "Zhou 2025 and Setayesh 2026 list a Khalili 2019",
+   "effect_on_us": "Added by the second reader. Retraction Watch gives the reason as duplicate publication. Hejazi's list has the Iranian Biomedical Journal version, which isn't flagged. 40 people; no grade effect."
+  },
+  {
+   "pmid": "29193662",
+   "who": "Mohseni 2018, diabetic foot ulcer (expression of concern 2024)",
+   "in": "Zhou 2025, Setayesh 2026",
+   "effect_on_us": "Added by the second reader. A big drop (24 mg/dL more than placebo) in 60 people with a wide spread, so it carries little weight. No review reports a result without it."
+  },
+  {
+   "pmid": "30113051",
+   "who": "Mafi 2018, diabetic kidney disease (expression of concern 2022)",
+   "in": "Setayesh 2026",
+   "effect_on_us": "Added by the second reader. 60 people. No review reports a result without it."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "40489582",
+   "doi": "10.1210/clinem/dgaf340",
+   "how": "full_text",
+   "for": "blood-glucose: -8.0 mg/dL",
+   "confirms": true,
+   "note": "53 comparisons, -7.97. Probiotics alone: 29 trials, -7.88 (-12.80 to -2.97); HbA1c 22 trials, -0.19. Mostly Iranian trials drive it (Mediterranean region -14.95; Western Pacific -0.94, not clear). It contradicts 'longer trials saw bigger drops'."
+  },
+  {
+   "pmid": "42213651",
+   "doi": "10.1371/journal.pone.0348907",
+   "how": "full_text",
+   "for": "blood-glucose: newer evidence",
+   "confirms": true,
+   "note": "Probiotics alone vs placebo: -0.80 mmol/L (about -14 mg/dL), HbA1c -0.21 points; authors call it modest, GRADE low overall. Not on our page. The duration split mixes in berberine and is almost flat (-0.91 vs -0.73)."
+  },
+  {
+   "pmid": "39349104",
+   "doi": "10.1016/j.clnesp.2024.09.014",
+   "how": "abstract",
+   "for": "blood-glucose: main number and duration",
+   "confirms": true,
+   "note": "-13.27 mg/dL and HbA1c -0.44 confirmed, 32 trials, low quality evidence. It is the source of the 'longer trials' line, for fasting glucose only."
+  },
+  {
+   "pmid": "34385227",
+   "doi": "10.1136/bmjopen-2020-043054",
+   "how": "full_text",
+   "for": "diarrhea: number, count, subgroups",
+   "confirms": true,
+   "note": "42 trials, 11,305 adults, RR 0.63, NNT 20; vs placebo 0.69; low-bias trials 0.78 (0.57 to 1.07); without high-bias trials 0.65. All species figures match. GRADE moderate."
+  },
+  {
+   "pmid": "40969681",
+   "doi": "10.1016/j.eclinm.2025.103479",
+   "how": "full_text",
+   "for": "respiratory-infections, cold-duration",
+   "confirms": true,
+   "note": "Multi-strain RR 0.90 (0.82 to 0.98), 16 trials; B. animalis 0.79, 3 trials; duration -0.97 days (-1.78 to -0.16), 4 trials."
+  },
+  {
+   "pmid": "36001877",
+   "doi": "10.1002/14651858.CD006895.pub4",
+   "how": "abstract",
+   "for": "respiratory-infections, cold-duration",
+   "confirms": true,
+   "note": "RR 0.76, 16 trials, 4,798 people; -1.22 days (-2.12 to -0.33), 6 trials, low certainty."
+  },
+  {
+   "pmid": "36204368",
+   "doi": "10.3389/fnut.2022.938838",
+   "how": "full_text",
+   "for": "vaginal-infections",
+   "confirms": true,
+   "note": "10 trials, RR 0.55 (0.33 to 0.91), moderate certainty; without 3 high-bias trials 0.54. No retracted trial in it."
+  },
+  {
+   "pmid": "41310510",
+   "doi": "10.1186/s12888-025-07644-z",
+   "how": "full_text",
+   "for": "depression-symptoms, anxiety",
+   "confirms": true,
+   "note": "Depression SMD -0.56 (50 trials); anxiety -0.39 (38 trials). Holds after the publication bias adjustment."
+  },
+  {
+   "pmid": "33870484",
+   "doi": "10.1002/14651858.CD009951.pub3",
+   "how": "abstract",
+   "for": "preeclampsia",
+   "confirms": true,
+   "note": "RR 1.85 (1.04 to 3.29), 4 trials, 955 women, high certainty."
+  },
+  {
+   "pmid": "41430994",
+   "doi": "10.1097/MD.0000000000046409",
+   "how": "full_text",
+   "for": "preeclampsia",
+   "confirms": true,
+   "note": "RR 1.23 (1.07 to 1.42), 10 reviews; includes both Davidson and McDougall, so the overlap note on the page is right."
+  },
+  {
+   "pmid": "38447676",
+   "doi": "10.1016/j.ajogmf.2024.101322",
+   "how": "abstract",
+   "for": "preeclampsia counter-source",
+   "confirms": true,
+   "note": "RR 1.14 (0.84 to 1.53), 11 trials, 2,401 women, low certainty."
+  },
+  {
+   "pmid": "40360772",
+   "doi": "10.1038/s41390-025-04072-3",
+   "how": "abstract",
+   "for": "blood-infections",
+   "confirms": true,
+   "note": "20,323 infants, 40 randomized trials, 8 cases, 27 case reports."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/blood-glucose/duration",
+   "now": "Weeks to months; longer trials saw bigger drops",
+   "should_be": "Weeks to months. Reviews disagree on whether taking it longer lowers it more",
+   "why": "The present line states one review's result as fact and invites people to keep buying. Hejazi 2024 says longer is better for fasting glucose. Zhou 2025, also a source on this row, found the opposite: almost nothing at 12 weeks or more. Zhou's split covers all gut therapies, not probiotics alone, so 'disagree' is as far as it goes.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "39349104",
+     "doi": "10.1016/j.clnesp.2024.09.014",
+     "quote": "Dose-response analysis revealed that increased duration of intervention results in a larger reduction only in FBS."
+    },
+    {
+     "pmid": "40489582",
+     "doi": "10.1210/clinem/dgaf340",
+     "quote": "≥ 12 weeks 23 -1.29 [-2.39, -0.19]"
+    },
+    {
+     "pmid": "40489582",
+     "doi": "10.1210/clinem/dgaf340",
+     "quote": "< 12 weeks 30 -13.24 [-16.86, -9.61]"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/blood-glucose/effect_number",
+   "now": "Type 2 diabetes: fasting glucose -13.3 mg/dL (95% CI -18.3 to -8.2) and HbA1c -0.44 points (-0.59 to -0.28), 32 trials. A 2025 review of 54 trials that also covers fiber products: -8.0 mg/dL. Normal blood sugar: about -2.7 mg/dL, not clear.",
+   "should_be": "Type 2 diabetes: fasting glucose -13.3 mg/dL (95% CI -18.3 to -8.2) and HbA1c -0.44 points (-0.59 to -0.28), 32 trials. A 2025 review, probiotics alone: -7.9 mg/dL (-12.8 to -3.0) in 29 trials and HbA1c -0.19 points (-0.31 to -0.08) in 22. Normal blood sugar: about -2.7 mg/dL, not clear.",
+   "why": "The full text gives the figure for probiotics alone, so the page needn't quote one mixed with fiber products. It also shows HbA1c, the 3-month average, falling less than half as much as the number we show. Shadin 2026 agrees (-0.21). Zhou 2025 can be marked read: full_text.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "40489582",
+     "doi": "10.1210/clinem/dgaf340",
+     "quote": "Probiotic 29 −7.88 [−12.80, −2.97]"
+    },
+    {
+     "pmid": "42213651",
+     "doi": "10.1371/journal.pone.0348907",
+     "quote": "probiotic supplementation significantly reduced HbA1c levels (MD = −0.21%, 95% CI: −0.37 to −0.06; p = 0.0118)"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/blood-glucose/real_life",
+   "now": "With type 2 diabetes, morning blood sugar fell about 13 mg/dL more than with placebo. With normal blood sugar the change was under 3 mg/dL and could be chance.",
+   "should_be": "With type 2 diabetes, morning blood sugar fell about 8 to 13 mg/dL more than with placebo. With normal blood sugar the change was under 3 mg/dL and could be chance.",
+   "why": "Shows only the larger of the two reviews on the row. Goes with c2.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "40489582",
+     "doi": "10.1210/clinem/dgaf340",
+     "quote": "Probiotic 29 −7.88 [−12.80, −2.97]"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Scite check pending: the limit is used up until 2026-12-24. Every DOI on the pag",
+   "verdict": "settled",
+   "note": "All sources compared with the Retraction Watch database on 2026-12-29; only Besselink is flagged, and the page says so. What the three corrections changed is still unread; accept."
+  },
+  {
+   "line": "Diarrhea stays a B. The 42-trial result is clear and holds against placebo and w",
+   "verdict": "accept",
+   "note": "Goodman re-read in full. The page states both the low-bias result and PLACIDE. Moderate is a fair reading."
+  },
+  {
+   "line": "Cold and preeclampsia numbers per 1,000 come from single trials (Berggren 2011 a",
+   "verdict": "accept",
+   "note": "Cochrane and McDougall tables still closed. The page says the figures come from single trials."
+  },
+  {
+   "line": "Blood Pressure is graded on capsules and powders only (Zhao 2023). The review ca",
+   "verdict": "accept",
+   "note": "Already acted on: the row is D for capsules and powders."
+  },
+  {
+   "line": "Blood Glucose is a B because reviews of people with type 2 diabetes agree on the",
+   "verdict": "matters",
+   "note": "Close call. For B: probiotics alone clear 5 mg/dL in Hejazi (-13.3), Zhou (-7.9) and Shadin 2026 (about -14). For C: Zhou finds little at 12 weeks or more, at high doses or outside the mostly Iranian group, HbA1c falls only about 0.2, and at least 3 trials in Hejazi's references carry a journal's concern. Held at B because every main pool is over the line. An analysis without the flagged trials would settle it."
+  },
+  {
+   "line": "IBS, constipation, bloating and eczema have no line in the cut-off table. We use",
+   "verdict": "accept",
+   "note": "Scale's own meaningful change is the right fallback."
+  },
+  {
+   "line": "Eczema is graded trivial (D). A reader who weighs the adult-only reviews (4.5 to",
+   "verdict": "accept",
+   "note": "Judgment call; the row can't be higher than C either way."
+  },
+  {
+   "line": "Cold Duration falls between the two cut-offs (0.5 and 1.5 days), but the low end",
+   "verdict": "accept",
+   "note": "Zhu 2025 in full gives -0.97 days (-1.78 to -0.16), also between the lines, so small fits."
+  },
+  {
+   "line": "Vaginal Infections is graded on bacterial vaginosis coming back, with the count ",
+   "verdict": "settled",
+   "note": "Chieng re-read: 10 trials, RR 0.55, holds without the high-bias trials, no retracted trial in it."
+  },
+  {
+   "line": "Blood Infections counts 40 randomized trials in premature babies from the summar",
+   "verdict": "accept",
+   "note": "Abstract gives only the total. The warning doesn't depend on the split."
+  },
+  {
+   "line": "In the PS128 trial the two groups didn't start equal, so the gap in riding time ",
+   "verdict": "accept",
+   "note": "The page discloses it."
+  },
+  {
+   "line": "Bloating is a hand count from abstracts. Trials of probiotics with added fiber w",
+   "verdict": "accept",
+   "note": "A C on a hand count; one more positive trial wouldn't move it."
+  },
+  {
+   "line": "The Suez 2018 study after antibiotics was read only as a summary, so the number ",
+   "verdict": "accept",
+   "note": "Nothing a visitor sees depends on group size."
+  },
+  {
+   "line": "Zhang 2025 gives 50 probiotic trials for depression in its table and 49 in its t",
+   "verdict": "settled",
+   "note": "The full text's study list and discussion say 50; 49 appears in one section only. The count of 50 is right."
+  },
+  {
+   "line": "We didn't find a tested answer on how many hours to leave between an antibiotic ",
+   "verdict": "accept",
+   "note": "The page gives no figure, which is honest."
+  },
+  {
+   "line": "TODO.md line 6: - Retractions: every PMID on the 62 pages was compared on 2026-12-23 with PubMed",
+   "verdict": "settled",
+   "note": "The 2026-12-29 comparison covered every source; only Besselink 2008 is flagged."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://doi.org/10.1016/j.clnesp.2024.09.014",
+   "would_settle": "Hejazi 2024: the drop in blood sugar without the flagged trials, and at which length it grows.",
+   "matters": true
+  },
+  {
+   "url": "https://doi.org/10.1016/j.ajogmf.2024.101322",
+   "would_settle": "McDougall 2024: which trials are in the preeclampsia pool, and whether the two retracted ones are.",
+   "matters": false
+  },
+  {
+   "url": "https://doi.org/10.1002/14651858.CD006895.pub4",
+   "would_settle": "Cochrane 2022: which trials and ages sit behind the cold duration figure.",
+   "matters": false
+  },
+  {
+   "url": "https://doi.org/10.1002/14651858.CD009951.pub3",
+   "would_settle": "Cochrane 2021: preeclampsia rates per 1,000 across the 4 trials.",
+   "matters": false
+  }
+ ],
+ "grades": "all hold (Blood Glucose B is close to C; see unsure)",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Hejazi's abstract says longer trials saw a bigger drop in fasting glucose. Zhou's Table 2 shows 1.3 mg/dL at 12 weeks or more against 13.2 in shorter trials. A third review I opened, Setayesh 2026 (48 trials of probiotics and synbiotics), found no link with length, and 5.2 against 14.2. So the old line stated one review as fact. Setayesh added as a source.",
+   "evidence_pmids": [
+    "39349104",
+    "40489582",
+    "40782191"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "partly",
+   "why": "Every figure is in Zhou's Table 2 (-7.88, -12.80 to -2.97; HbA1c -0.19, -0.31 to -0.08), but the 29 and 22 are study groups, not trials: the paper pools 53 'study groups', and two-arm trials count twice. The page now says comparisons. Zhou marked full_text; Shadin added as a source.",
+   "evidence_pmids": [
+    "40489582",
+    "42213651"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "8 to 13 is the span of the two reviews quoted on the row, both in type 2 diabetes. Setayesh's type 2 diabetes figure (9.4, synbiotics included) falls inside it; Shadin (about 14) sits just above.",
+   "evidence_pmids": [
+    "39349104",
+    "40489582",
+    "40782191",
+    "42213651"
+   ]
+  },
+  {
+   "id": "grades",
+   "verdict": "all hold",
+   "why": "Blood Glucose worked out again from the rubric: small, 32 trials, moderate consistency, some concerns = B. Every main pool is clear of zero and over 5 mg/dL, so the 'one pool under the line' rule for low consistency isn't met. It stays close, because in Zhou the drop comes from the Iranian trials; kept in unsure.",
+   "evidence_pmids": [
+    "39349104",
+    "40489582",
+    "40782191",
+    "42213651"
+   ]
+  }
+ ]
+}

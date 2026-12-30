@@ -1,0 +1,530 @@
+{
+ "slug": "greens-powder",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "34923013",
+   "who": "Sharma 2022",
+   "in": "none of ours",
+   "effect_on_us": "None. Not a human trial of a greens powder: a review of algae in wastewater treatment."
+  },
+  {
+   "pmid": "31495263",
+   "who": "Ghanbariasad 2019",
+   "in": "none of ours",
+   "effect_on_us": "None. Not a human trial of a greens powder: nanoparticle chemistry."
+  },
+  {
+   "pmid": "32142842",
+   "who": "Prabakaran 2020",
+   "in": "none of ours",
+   "effect_on_us": "None. Not a human trial of a greens powder: a lab study of a spirulina pigment."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "39352252",
+   "doi": "10.1080/15502783.2024.2409682",
+   "how": "full_text",
+   "for": "Kidney Function, Blood Pressure, Bloating, Gut Bacteria",
+   "confirms": true,
+   "note": "All page numbers match: 115.1 to 117.3 vs 114.4 to 116.5 mmHg, digestion 0.71 (-0.025 to 1.44, p = 0.058), Shannon p = 0.589, 5 vs 11 kinds shifted, one mild bloating. Creatinine rose with placebo, not greens."
+  },
+  {
+   "pmid": "41988471",
+   "doi": "10.3389/fnut.2026.1783951",
+   "how": "full_text",
+   "for": "Bloating, Gut Bacteria, forms, vegetables myth",
+   "confirms": true,
+   "note": "13.9 of 16 targets met at the start, 1.4 more closed against -0.2 with placebo, B12 7.2 to 406.7 mcg, digestion p = 0.777."
+  },
+  {
+   "pmid": "41717034",
+   "doi": "10.3389/fnut.2026.1750030",
+   "how": "full_text",
+   "for": "Inflammation, Gut Bacteria, aging myth",
+   "confirms": true,
+   "note": "Open label, no placebo, CRP no time or interaction effect, Shannon p = 0.268 in 17 people. Horvath p = 0.059, other clocks not clear. No funding statement in this copy."
+  },
+  {
+   "pmid": "42518997",
+   "doi": "10.3389/fnut.2026.1793264",
+   "how": "abstract",
+   "for": "Fatigue, Bloating, Blood Pressure",
+   "confirms": true,
+   "note": "16 people, one serving. Already read in full by the researcher; a D that can't move."
+  },
+  {
+   "pmid": null,
+   "doi": "10.1080/15502783.2025.2550153",
+   "how": "full_text",
+   "for": "Kidney Function",
+   "confirms": true,
+   "note": "Published only as an abstract. 120 randomized, 105 finished, 12 weeks, no change in safety blood tests, no adverse events."
+  },
+  {
+   "pmid": "15217524",
+   "doi": "10.3148/65.2.2004.66",
+   "how": "abstract",
+   "for": "Fatigue, Respiratory Infections",
+   "confirms": true,
+   "note": "63 of 105 finished, p = 0.055 and p = 0.018. No free copy."
+  },
+  {
+   "pmid": "19703665",
+   "doi": "10.1016/j.jcm.2008.09.004",
+   "how": "abstract",
+   "for": "Blood Pressure",
+   "confirms": true,
+   "note": "Numbers match. PubMed holds no text for it and the PMC page is blocked."
+  },
+  {
+   "pmid": "19674672",
+   "doi": "10.1016/S0899-3467(07)60133-5",
+   "how": "abstract",
+   "for": "Blood Pressure",
+   "confirms": true,
+   "note": "Before and after only in its summary, so rightly not counted."
+  },
+  {
+   "pmid": "24779882",
+   "doi": "10.1080/19393210.2013.769026",
+   "how": "abstract",
+   "for": "Heavy Metals",
+   "confirms": true,
+   "note": "0.940 against 0.146 mg/kg, 535 products."
+  },
+  {
+   "pmid": "33420686",
+   "doi": "10.1007/s11356-020-12260-3",
+   "how": "abstract",
+   "for": "Heavy Metals",
+   "confirms": true,
+   "note": "1.05% cadmium, 2.04% aluminum, 14 tablespoons a week."
+  },
+  {
+   "pmid": "29522200",
+   "doi": "10.1093/cid/ciy195",
+   "how": "abstract",
+   "for": "Food Poisoning",
+   "confirms": true,
+   "note": "35 people, 24 states, 6 in the hospital. True, but no longer the only or the biggest one (c1, c2)."
+  },
+  {
+   "pmid": "28318456",
+   "doi": "10.1017/S0950268817000504",
+   "how": "abstract",
+   "for": "Food Poisoning",
+   "confirms": true,
+   "note": "94 people, 21% in the hospital."
+  },
+  {
+   "pmid": "29169006",
+   "doi": null,
+   "how": "abstract",
+   "for": "Food Poisoning",
+   "confirms": true,
+   "note": "All 8 samples grew gut bacteria."
+  },
+  {
+   "pmid": null,
+   "doi": "10.1093/ofid/ofag633.073",
+   "how": "abstract",
+   "for": "Food Poisoning",
+   "confirms": false,
+   "note": "New, December 2026, by CDC and FDA staff. A drug-resistant Salmonella outbreak from moringa capsules, missing from our page (c1)."
+  },
+  {
+   "pmid": "23530987",
+   "doi": "10.1111/jth.12203",
+   "how": "abstract",
+   "for": "Blood Clots",
+   "confirms": true,
+   "note": "10 mcg judged to matter in at least 40%. 18 enrolled, 15 reached the target; drug was acenocoumarol, which the page calls warfarin-type."
+  },
+  {
+   "pmid": "6486994",
+   "doi": null,
+   "how": "abstract",
+   "for": "Blood Clots",
+   "confirms": true,
+   "note": "35-year-old, heart valve, heart attack at 5 weeks."
+  },
+  {
+   "pmid": "8777808",
+   "doi": null,
+   "how": "abstract",
+   "for": "Blood Clots",
+   "confirms": true,
+   "note": "Chlorella and warfarin, one man."
+  },
+  {
+   "pmid": "16729670",
+   "doi": "10.3358/shokueishi.47.85",
+   "how": "abstract",
+   "for": "Blood Clots",
+   "confirms": true,
+   "note": "41 products, powders 20 to 250 mcg a day."
+  },
+  {
+   "pmid": "26962786",
+   "doi": "10.1097/MD.0000000000002895",
+   "how": "abstract",
+   "for": "Blood Clots",
+   "confirms": true,
+   "note": "11 studies, effect above about 150 mcg a day, steady intake matters more."
+  },
+  {
+   "pmid": "23830537",
+   "doi": "10.1016/j.amjmed.2013.03.019",
+   "how": "abstract",
+   "for": "Kidney Function",
+   "confirms": true,
+   "note": "One of the five cases."
+  },
+  {
+   "pmid": "29203127",
+   "doi": "10.1053/j.ajkd.2017.08.002",
+   "how": "abstract",
+   "for": "Kidney Function",
+   "confirms": true,
+   "note": "Ended in kidney failure; stomach bypass."
+  },
+  {
+   "pmid": "35140991",
+   "doi": "10.1155/2022/4349673",
+   "how": "abstract",
+   "for": "Kidney Function",
+   "confirms": true,
+   "note": "1,500 mg a day, still on dialysis."
+  },
+  {
+   "pmid": "39310402",
+   "doi": "10.7759/cureus.67409",
+   "how": "abstract",
+   "for": "Kidney Function",
+   "confirms": true,
+   "note": "Still on dialysis; had kidney disease."
+  },
+  {
+   "pmid": "28975090",
+   "doi": "10.15171/jnp.2017.21",
+   "how": "abstract",
+   "for": "Kidney Function",
+   "confirms": true,
+   "note": "On dialysis; so at least four of five holds."
+  },
+  {
+   "pmid": "42423005",
+   "doi": "10.1017/S0007114526107703",
+   "how": "abstract",
+   "for": "counter evidence",
+   "confirms": true,
+   "note": "349 analyzed; matches."
+  },
+  {
+   "pmid": "20727236",
+   "doi": "10.1017/S000711451000317X",
+   "how": "abstract",
+   "for": "Respiratory Infections, capsules",
+   "confirms": true,
+   "note": "7.6 vs 9.5 days; total days 29.4 vs 30.7."
+  },
+  {
+   "pmid": null,
+   "doi": "10.1016/j.kintcr.2026.100124",
+   "how": "abstract",
+   "for": "safety/interactions",
+   "confirms": true,
+   "note": "Matches the tolvaptan sentence."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/food-poisoning/groups (add one item) + studies_basis + sources",
+   "now": "No mention of the moringa capsule outbreak. studies_basis: 'The row rests on two outbreak investigations by health agencies (35 people from a greens-type meal shake, 94 people linked to sprouted chia powder) and a lab test of 8 algae and greens samples.'",
+   "should_be": "groups, add: {\"group\": \"Moringa capsules, not greens powder\", \"finding\": \"A Salmonella strain that common antibiotics couldn't treat was found in 8 people in 8 US states in late 2025 and early 2026. Three were in the hospital. It was traced to capsules of moringa leaf powder.\"}. studies_basis: 'The row rests on three outbreak investigations by health agencies (35 people from a greens-type meal shake, 94 linked to sprouted chia powder, 8 linked to moringa capsules) and a lab test of 8 algae and greens samples.' Add the source (abstract).",
+   "why": "Moringa is a common greens ingredient and this strain was resistant to every first-line drug. It stands on its own citable source, with or without c2.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.1093/ofid/ofag633.073",
+     "quote": "The outbreak strain was isolated from stool or urine samples from 8 patients in 8 different states from November 14, 2025, through January 22, 2026"
+    },
+    {
+     "pmid": null,
+     "doi": "10.1093/ofid/ofag633.073",
+     "quote": "Five (83%) of 6 patients interviewed reported consuming the same brand of dietary supplement capsules containing Moringa oleifera leaf powder."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/food-poisoning/plain_english, grade_reason, effect_number, studies_basis, groups",
+   "now": "plain_english: 'In one US outbreak, 35 people in 24 states got sick, and it was traced to a powdered shake with contaminated moringa leaf in it.' The page reads as if 2015 to 2016 was the only case.",
+   "should_be": "plain_english: 'Raw leaf powders can carry germs like Salmonella. In 2025 and 2026, 131 people in 38 US states got sick in an outbreak traced to moringa leaf powder, and most of those asked had used one brand of greens powder. An earlier outbreak in 2015 and 2016 had the same source. Skip raw powders if you're pregnant, older or have a weak immune system, unless your doctor says it's fine.' effect_number, put first: '2025 to 2026 moringa outbreak: 131 people, 38 states, 36 in the hospital, no deaths.' grade_reason: start with that outbreak, keep the 2015 one second. groups, add: {\"group\": \"Recalled powder\", \"finding\": \"All Live it Up Super Greens with dates from 08/2026 to 01/2028 was recalled in January 2026. Throw it out if you still have it.\"}. studies_basis: add the outbreak to the list and to the count.",
+   "why": "This is the biggest outbreak we know of and it came from an actual greens powder, the product this page is about. HOLD FOR ONE STEP: cdc.gov and fda.gov are blocked here, so the figures come from search extracts of those pages. Someone must open the CDC page and confirm 131, 38, 36, the recall dates and when the illnesses began before this goes live. If it can't be opened, apply c1 only.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.cdc.gov/salmonella/outbreaks/supergreenssupplementpowders-1-26/index.html",
+     "quote": "This outbreak investigation was closed on July 22, 2026.",
+     "read": "search extract only, page itself blocked. The same extract reports 131 cases, 36 hospitalizations, 0 deaths, 38 states (three separate searches agreed)"
+    },
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.fda.gov/food/outbreaks-foodborne-illness/outbreak-investigation-salmonella-moringa-leaf-powder-january-2026",
+     "quote": "63 who reported Live it Up Super Greens supplement powders only",
+     "read": "search extract only, page itself blocked. The same extract reports 36 hospitalized among 121 with information, 74 of 84 interviewed ate moringa leaf powder, and a recall of all Live it Up Super Greens"
+    }
+   ]
+  },
+  {
+   "id": "n1",
+   "where": "rows/food-poisoning/plain_english, grade_reason, effect_number, studies_basis, groups (two added)",
+   "now": {
+    "plain_english": "Raw leaf powders can carry germs like Salmonella. In one US outbreak, 35 people in 24 states got sick, and it was traced to a powdered shake with contaminated moringa leaf in it. Skip raw powders if you're pregnant, older or have a weak immune system, unless your doctor says it's fine.",
+    "grade_reason": "A powdered shake with raw greens in it was tied to 35 people getting sick across 24 US states in 2015 and 2016. The germs were traced to moringa leaf powder. The shake was sold raw, with no step to kill germs, and you don't cook a powder before drinking it.",
+    "effect_number": "2015 to 2016 shake outbreak: 35 people, 24 states, 6 in the hospital, no deaths. 2013 to 2014 chia powder outbreak in the US and Canada: 94 people, 21% in the hospital, no deaths.",
+    "studies_basis": "No trial would test this, so the count is 0. The row rests on three outbreak investigations by health agencies (35 people from a greens-type meal shake, 94 linked to sprouted chia powder, 8 linked to moringa capsules) and a lab test of 8 algae and greens samples."
+   },
+   "should_be": {
+    "plain_english": "Raw leaf powders can carry germs like Salmonella. In 2025 and 2026, 131 people in 38 US states got sick in an outbreak traced to moringa leaf powder, and about three in four of the people interviewed had used the same greens powder. It was recalled, but some tubs are dated as late as January 2028, so check yours. Skip raw powders if you're pregnant, older or have a weak immune system, unless your doctor says it's fine.",
+    "grade_reason": "The biggest outbreak we found made 131 people sick across 38 US states in 2025 and 2026. It was traced to moringa leaf powder, and 64 of the 84 people interviewed had used one brand of greens powder, which was recalled. In 2015 and 2016, a raw powdered shake with moringa leaf powder in it was tied to 35 people getting sick in 24 states. You don't cook a powder before drinking it.",
+    "effect_number": "2025 to 2026 moringa outbreak: 131 people, 38 states, 36 in the hospital out of 121 with details, no deaths. 2015 to 2016 shake outbreak: 35 people, 24 states, 6 in the hospital, no deaths. 2013 to 2014 chia powder outbreak in the US and Canada: 94 people, 21% in the hospital, no deaths.",
+    "studies_basis": "No trial would test this, so the count is 0. This caution rests on five outbreak investigations by health agencies and a lab test of 8 algae and greens samples. The outbreaks: 131 people linked to moringa leaf powder (most of those interviewed had used one greens powder), 94 to sprouted chia powder, 35 to a greens-type meal shake, 11 to one lot of moringa leaf powder, and 10 to moringa capsules. The FDA's reports on the three moringa outbreaks of 2025 and 2026 are web pages, not research papers, so we name them but don't list them as sources.",
+    "groups_added": [
+     {
+      "group": "Recalled greens powders",
+      "finding": "If you still have one of these, throw it out. Live it Up Super Greens: lots starting with A and all stick packs, dated 08/2026 to 01/2028. Member's Mark Super Greens from Sam's Club: all of it. Food To Live Organic Supergreens Powder Mix: lots SO-69006 to SO-72558. The last two were recalled in late 2025, in a smaller outbreak of 11 people."
+     },
+     {
+      "group": "Recalled moringa products, not greens powder",
+      "finding": "The investigation of the 131-person outbreak also led to recalls of some lots of TNVitamins and Doctor's Pride moringa capsules, one lot of Why Not Natural moringa capsules and one lot of TNVitamins moringa powder. The lot numbers are on the FDA's website."
+     }
+    ]
+   },
+   "why": "c2, now confirmed on the FDA's own page. The biggest known outbreak came mostly from an actual greens powder, and recalled tubs dated to January 2028 may still be in kitchens.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.fda.gov/food/outbreaks-foodborne-illness/outbreak-investigation-salmonella-moringa-leaf-powder-january-2026",
+     "quote": "As of July 22, 2026, a total of 131 people infected with one of the outbreak strains of Salmonella have been reported from 38 states.",
+     "read": "full_text"
+    },
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.fda.gov/food/outbreaks-foodborne-illness/outbreak-investigation-salmonella-moringa-leaf-powder-january-2026",
+     "quote": "Of 121 people with information available, 36 were hospitalized, and no deaths were reported. CDC has declared the outbreak over.",
+     "read": "full_text"
+    },
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.fda.gov/food/outbreaks-foodborne-illness/outbreak-investigation-salmonella-moringa-leaf-powder-january-2026",
+     "quote": "74 (88%) reported eating a product containing moringa leaf powder, including 63 who reported Live it Up Super Greens supplement powders only",
+     "read": "full_text"
+    },
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.fda.gov/food/outbreaks-foodborne-illness/outbreak-investigation-salmonella-moringa-leaf-powder-january-2026",
+     "quote": "with lots beginning with the letter “A” and all stick pack products with expiration dates from 08/2026 to 01/2028 have been recalled",
+     "read": "full_text"
+    },
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.fda.gov/food/outbreaks-foodborne-illness/outbreak-investigation-salmonella-moringa-leaf-powder-october-2025",
+     "quote": "A total of 11 people infected with the outbreak strain of Salmonella were reported from 7 states.",
+     "read": "full_text"
+    },
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.fda.gov/food/outbreaks-foodborne-illness/outbreak-investigation-salmonella-moringa-leaf-powder-october-2025",
+     "quote": "All Member’s Mark Super Greens dietary supplement powder, regardless of lot codes and best by/use before dates.",
+     "read": "full_text"
+    },
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.fda.gov/food/outbreaks-foodborne-illness/outbreak-investigation-salmonella-moringa-leaf-powder-october-2025",
+     "quote": "Food To Live brand ORGANIC SUPERGREENS POWDER MIX in 8-ounce, 1-pound, 1.5-pound, 3-pound, 6-pound, and 12-pound bags starting with lot codes of “SO-69006” through lot code “SO-72558.”",
+     "read": "full_text"
+    }
+   ]
+  },
+  {
+   "id": "n2",
+   "where": "rows/food-poisoning/groups, item 'Moringa capsules, not greens powder'",
+   "now": {
+    "group": "Moringa capsules, not greens powder",
+    "finding": "A Salmonella strain that the usual antibiotics couldn't treat was found in 8 people in 8 US states in late 2025 and early 2026. Three were in the hospital. It was traced to capsules of moringa leaf powder."
+   },
+   "should_be": {
+    "group": "A separate outbreak, from moringa capsules",
+    "finding": "In late 2025 and early 2026, 10 people in 8 US states got sick with Salmonella that the usual antibiotics couldn't treat, and three were in the hospital. It was linked to Rosabella moringa capsules. Some lots dated 2027 were recalled, so check your bottle."
+   },
+   "why": "Out of date (8, now 10), and next to n1 it could be taken for the same outbreak.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.fda.gov/food/outbreaks-foodborne-illness/outbreak-investigation-extensively-drug-resistant-salmonella-moringa-powder-february-2026",
+     "quote": "a total of 10 people infected with the outbreak strains of Salmonella have been reported from 8 states. Illnesses started on dates ranging from September 26, 2025, to January 8, 2026.",
+     "read": "full_text"
+    },
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.fda.gov/food/outbreaks-foodborne-illness/outbreak-investigation-extensively-drug-resistant-salmonella-moringa-powder-february-2026",
+     "quote": "Ambrosia Brands, LLC recalled certain lots of Rosabella-brand moringa powder capsules on February 13, 2026.",
+     "read": "full_text"
+    },
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.fda.gov/food/outbreaks-foodborne-illness/outbreak-investigation-salmonella-moringa-leaf-powder-may-2026",
+     "quote": "separate from previous outbreaks of Salmonella Newport & Kentucky and Salmonella Typhimurium & Newport that were both linked to moringa powder",
+     "read": "full_text"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Scite check pending: its daily limit was used up. Every cited DOI matched exactl",
+   "verdict": "settled",
+   "note": "Every source was compared with the Retraction Watch database on 2026-12-29."
+  },
+  {
+   "line": "Zhang 2009 (blood pressure) was read as an abstract only. Randomization, placebo",
+   "verdict": "accept",
+   "note": "Tried again: PubMed sends no text and the PMC page is blocked. Counted as no win either way; still a D."
+  },
+  {
+   "line": "Boon 2004 was read as an abstract only. Its funding, dose and number of colds ar",
+   "verdict": "accept",
+   "note": "No free copy exists. The page says so; both rows stay D."
+  },
+  {
+   "line": "Robinson 2026 collected stomach symptom ratings but doesn't report them. We saw ",
+   "verdict": "accept",
+   "note": "Full text read again; still no funding statement in this copy. The page says the maker is listed as a collaborator."
+  },
+  {
+   "line": "Pre-launch check: Sochacka 2025 (52 spirulina and chlorella products) says every",
+   "verdict": "accept",
+   "note": "The current EU table couldn't be confirmed. The page repeats neither the limit nor the reassurance, so nobody is misled."
+  },
+  {
+   "line": "Pre-launch check: newer Salmonella outbreaks tied to greens or moringa products ",
+   "verdict": "settled",
+   "note": "n1 and n2, from the FDA's pages."
+  },
+  {
+   "line": "A co-author of the 2009 blood pressure study (Zhang) is described in search resu",
+   "verdict": "accept",
+   "note": "Not confirmed. The page already tells people not to count on that study."
+  },
+  {
+   "line": "The fiber target on US food labels isn't given, because we couldn't open a sourc",
+   "verdict": "accept",
+   "note": "Not needed for the point being made."
+  },
+  {
+   "line": "We found no published measurement of oxalate, vitamin K or metals in finished US ",
+   "verdict": "accept",
+   "note": "A real gap, and the page says it for metals and oxalate and names the Japanese products for vitamin K."
+  },
+  {
+   "line": "Trials without results: NCT06564285 (24 people with gas and bloating, finished),",
+   "verdict": "accept",
+   "note": "No new paper from them in PubMed or OpenAlex. The page mentions the bloating one."
+  },
+  {
+   "line": "Wood 2025 is a short published abstract, so the kidney numbers themselves aren't",
+   "verdict": "accept",
+   "note": "Confirmed. Caution comes from the case reports, not from this trial."
+  },
+  {
+   "line": "TODO.md: Greens powder: search results mention US Salmonella outbreaks tied to g",
+   "verdict": "settled",
+   "note": "n1 and n2. The 11-person outbreak is in too, on its own: the FDA page doesn't say it was folded into the bigger one. The MOGO capsule outbreak (34 people) is separate and isn't on the page."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.cdc.gov/salmonella/outbreaks/supergreenssupplementpowders-1-26/index.html",
+   "would_settle": "The final count (131 people, 38 states, 36 in the hospital), illness dates and the recall list for c2.",
+   "matters": false,
+   "settled": "Not needed: the FDA page gives every figure, with CDC's counts. The page cites the FDA."
+  },
+  {
+   "url": "https://www.fda.gov/food/outbreaks-foodborne-illness/outbreak-investigation-salmonella-moringa-leaf-powder-january-2026",
+   "would_settle": "The brand, the recall dates and how many of the sick had used a greens powder.",
+   "matters": false,
+   "settled": "Opened 2026-12-29 (n1)."
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2732245/",
+   "would_settle": "Zhang 2009: random assignment, placebo and funding. Still a D either way.",
+   "matters": false
+  }
+ ],
+ "grades": "all hold (Food Poisoning stays Caution, on much stronger grounds)",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Read in OpenAlex, PubMed Central and Scite; all three hold the summary only. 8 patients in 8 states, 3 in the hospital, 5 of 6 asked took the same moringa capsules, and the capsules themselves tested positive. The five samples tested resisted every first-line drug. Applied, with 'the usual antibiotics' for 'common antibiotics'. Count stays 0 and Caution stays: these are cases, not trials. FDA search extracts give 10 as the final count, but that page is blocked, so the page keeps the published 8.",
+   "evidence_pmids": [],
+   "evidence_dois": [
+    "10.1093/ofid/ofag633.073"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "refused",
+   "why": "Not applied, as the proposal itself asks: cdc.gov and fda.gov are blocked here too, and we only cite pages someone opened. It is probably true. A search limited to those two sites again gave 131 people, 38 states, 36 in the hospital (of 121 with information), no deaths, ill from August 22, 2025 to June 14, 2026, over on July 22, 2026, with 63 of 84 asked using Live it Up Super Greens only. But a wider search also returned an earlier total (97 people, 32 states). PubMed and OpenAlex have no paper on it. Grade is Caution either way.",
+   "fix_before_use": "One sentence in the draft is wrong: 'An earlier outbreak in 2015 and 2016 had the same source.' It was the same ingredient, moringa leaf powder, imported from South Africa (PMID 29522200), not shown to be the same source. Write: 'An earlier outbreak in 2015 and 2016 was also traced to moringa leaf powder.' Search extracts also describe the recall as all lots starting with A plus all stick packs, dated 08/2026 to 01/2028, so copy its scope from the FDA page. 131 covers three strains and several brands, including moringa capsules.",
+   "evidence_pmids": [
+    "29522200"
+   ]
+  },
+  {
+   "id": "n1",
+   "verdict": "confirmed",
+   "why": "Read all five FDA pages. 131 people, 38 states, 36 of 121 in the hospital, 0 deaths, ill August 22, 2025 to June 14, 2026, over July 22, 2026. 63 + 1 of 84 interviewed (76%) had used Live it Up. Supersedes c2. Reworded: the 2015 outbreak moved out of plain_english to make room for the recall advice (it is still in grade_reason and effect_number); lot numbers added for Food To Live; the plain moringa brands got their own line. One TNVitamins powder lot was recalled for a strain that didn't match the outbreak, so the text says 'the investigation led to recalls'. Counts of the outbreaks aren't added up: the FDA later put more Richmond cases in the big one, and overlap with the 11 isn't ruled out. Caution holds: bad batches, not harm from ordinary use. Count stays 0.",
+   "evidence_pmids": [],
+   "evidence_urls": [
+    "https://www.fda.gov/food/outbreaks-foodborne-illness/outbreak-investigation-salmonella-moringa-leaf-powder-january-2026",
+    "https://www.fda.gov/food/outbreaks-foodborne-illness/outbreak-investigation-salmonella-moringa-leaf-powder-october-2025",
+    "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/superfoods-inc-dba-live-it-recalls-live-it-super-greens-because-possible-health-risk"
+   ]
+  },
+  {
+   "id": "n2",
+   "verdict": "confirmed",
+   "why": "Separate: the FDA keeps its own page for it, with other strains (Newport and Kentucky, drug-resistant), another brand and another recall, and the May 2026 page names the two as different outbreaks. The abstract's 8 are Newport only; its 8 states, 3 in the hospital, single supplier and recall match, though it names no brand. The abstract stays as the linked source.",
+   "evidence_pmids": [],
+   "evidence_dois": [
+    "10.1093/ofid/ofag633.073"
+   ],
+   "evidence_urls": [
+    "https://www.fda.gov/food/outbreaks-foodborne-illness/outbreak-investigation-extensively-drug-resistant-salmonella-moringa-powder-february-2026",
+    "https://www.fda.gov/food/outbreaks-foodborne-illness/outbreak-investigation-salmonella-moringa-leaf-powder-may-2026"
+   ]
+  }
+ ]
+}

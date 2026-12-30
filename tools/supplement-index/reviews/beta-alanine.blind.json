@@ -1,0 +1,230 @@
+{
+  "slug": "beta-alanine",
+  "grades": [
+    {
+      "claim": "Endurance",
+      "effect": "mixed",
+      "direction": "improves",
+      "consistency": "low",
+      "quality": "some_concerns",
+      "studies": 19,
+      "grade": "C",
+      "why": "Mostly time to exhaustion moves. Saunders 2017: capacity SMD 0.50 (0.25 to 0.75) but performance 0.11 (-0.20 to 0.42) for 0.5 to 10 min efforts. Huerta Ojeda 2020 (19 endurance trials): time trials -0.36 (-0.87 to 0.16), no clear effect. Esteves 2021: time to exhaustion +7.7 s (1.3 to 14.3). Single time trials split. The endurance rule makes this mixed with low consistency.",
+      "pmids": [
+        "27797728",
+        "32824885",
+        "34098531",
+        "22270875",
+        "42370349",
+        "39032921",
+        "38952910",
+        "26652037",
+        "27467218"
+      ]
+    },
+    {
+      "claim": "Muscle Endurance",
+      "effect": "mixed",
+      "direction": "improves",
+      "consistency": "low",
+      "quality": "some_concerns",
+      "studies": 17,
+      "grade": "C",
+      "why": "No pooled clear benefit (creatine/beta-alanine network: not significant for upper or lower body). Trials split: more reps or longer holds in Hoffman 2008, Sale 2012 and Colini 2026; isometric only in Bassinello 2019; nothing in Kendrick 2008, de Camargo 2022, Smith 2019 rugby. Count is by hand and approximate.",
+      "pmids": [
+        "42384726",
+        "18548362",
+        "22697405",
+        "42413109",
+        "29905904",
+        "17690198",
+        "18175046",
+        "36636181",
+        "31703346"
+      ]
+    },
+    {
+      "claim": "Power Output",
+      "effect": "small",
+      "direction": "improves",
+      "consistency": "low",
+      "quality": "some_concerns",
+      "studies": 20,
+      "grade": "C",
+      "why": "Pooled results disagree. For: Sun 2026 peak power +41 W (5 to 77), from 4 direct trials, prediction interval includes zero and shrinks in low-bias trials; Deng 2025 peak 0.58 (0.09 to 1.07), mean 0.75 (0.20 to 1.31, very low certainty), jump 0.41 (0.10 to 0.72). Against: Liang 2026 peak 0.205 (-0.07 to 0.48), Gu 2026 women 0.24 (-0.18 to 0.67), the creatine/beta-alanine network, and several null jump trials. Count is by hand and approximate.",
+      "pmids": [
+        "42821324",
+        "41323837",
+        "40717998",
+        "41971372",
+        "42370349",
+        "42384726",
+        "24500111",
+        "23595205",
+        "28349727",
+        "41838453"
+      ]
+    },
+    {
+      "claim": "Sprint Performance",
+      "effect": "none",
+      "direction": "neutral",
+      "consistency": "moderate",
+      "quality": "some_concerns",
+      "studies": 17,
+      "grade": "D",
+      "why": "Liang 2026 (17 trials): mean repeated-sprint output -0.018 (-0.207 to 0.170), fatigue -0.020. Deng 2025 sprint -0.23 (-0.53 to 0.06), and the 2026 team-sport repeated-sprint result 0.34 (-0.01 to 0.68), also include zero.",
+      "pmids": [
+        "41971372",
+        "40717998",
+        "43155808",
+        "42384726",
+        "28349727",
+        "40981477"
+      ]
+    },
+    {
+      "claim": "Muscle Strength",
+      "effect": "none",
+      "direction": "neutral",
+      "consistency": "moderate",
+      "quality": "some_concerns",
+      "studies": 15,
+      "grade": "D",
+      "why": "About two thirds or more of trials found no added strength, and no pooled result shows one. Contrary: Mate-Munoz 2018 squat 1RM +24 vs +16 kg; peak torque in female masters cyclists. Count is by hand and approximate.",
+      "pmids": [
+        "36636181",
+        "18175046",
+        "25486294",
+        "31075911",
+        "31703346",
+        "28349262",
+        "29713250",
+        "26110349",
+        "40995761"
+      ]
+    },
+    {
+      "claim": "Muscle Mass",
+      "effect": "none",
+      "direction": "neutral",
+      "consistency": "high",
+      "quality": "some_concerns",
+      "studies": 10,
+      "grade": "D",
+      "why": "Ashtary-Larky 2022: fat-free mass +0.05 kg (-0.71 to 0.82), 10 studies, I2 0%. De Camargo 2022 found no muscle thickness difference.",
+      "pmids": [
+        "35813845",
+        "36636181",
+        "40717998"
+      ]
+    },
+    {
+      "claim": "Body Fat",
+      "effect": "none",
+      "direction": "neutral",
+      "consistency": "high",
+      "quality": "some_concerns",
+      "studies": 16,
+      "grade": "D",
+      "why": "Ashtary-Larky 2022: body fat -0.06 points (-0.53 to 0.40), 16 studies; fat mass -0.24 kg (-1.16 to 0.68). Gu 2026 in women agrees.",
+      "pmids": [
+        "35813845",
+        "42370349"
+      ]
+    },
+    {
+      "claim": "Fatigue",
+      "effect": "none",
+      "direction": "neutral",
+      "consistency": "low",
+      "quality": "some_concerns",
+      "studies": 11,
+      "grade": "D",
+      "why": "Effort ratings: SMD 0.03 (-0.52 to 0.58), 4 studies (Huerta Ojeda 2020). Most single trials found no change; a few reported lower feelings of fatigue. Count is by hand and approximate.",
+      "pmids": [
+        "32824885",
+        "42413109",
+        "40981477",
+        "41838453",
+        "34444703",
+        "19083385"
+      ]
+    },
+    {
+      "claim": "Cognition",
+      "effect": "none",
+      "direction": "neutral",
+      "consistency": "moderate",
+      "quality": "some_concerns",
+      "studies": 7,
+      "grade": "D",
+      "why": "Solis 2015, Mendonca 2025, Hoffman 2014 and Ostfeld 2023 found no overall effect. Contrary: Hoffman 2015 serial subtraction, and a subgroup of older adults with low scores in Ostfeld.",
+      "pmids": [
+        "25875297",
+        "39832765",
+        "24716994",
+        "36839281",
+        "25510839",
+        "33105353"
+      ]
+    },
+    {
+      "claim": "Kidney Function",
+      "effect": "none",
+      "direction": "neutral",
+      "consistency": "moderate",
+      "quality": "some_concerns",
+      "studies": 3,
+      "grade": "Likely Safe",
+      "why": "Three trials measured kidney markers directly and none found harm: Saunders 2020 (6.4 g/day, 24 weeks), Matthews 2025 (4.8 g/day, 3 months), Maestre-Hernandez 2023 (15 g/day, 30 days). Fewer than the four needed for Safe. The 2019 safety review of 101 human studies had no kidney signal in its abstract; its full text was not free.",
+      "pmids": [
+        "30552505",
+        "39800667",
+        "37766731",
+        "30980076"
+      ]
+    }
+  ],
+  "differences": [
+    {
+      "claim": "Muscle Endurance",
+      "ours": "C, 28 studies",
+      "mine": "C, 17 studies",
+      "who_is_right": "ours",
+      "why": "Same letter. My hand count missed trials of repeated or held efforts by one muscle group. I checked Varanoske 2017 and 2019, Bailey 2018, Church 2017, Sas-Nowosielski 2021 and Black 2018, and each fits the stated rule (Black's knee-extension time to failure is in the full text only).",
+      "pmids": [
+        "29246277",
+        "30003336",
+        "29336621",
+        "28910200",
+        "34069981",
+        "29515455"
+      ]
+    },
+    {
+      "claim": "Power Output",
+      "ours": "C, 29 studies",
+      "mine": "C, 20 studies",
+      "who_is_right": "ours",
+      "why": "Same letter. My hand count missed Zandona 2022, Gholami 2022, Bailey 2018 and Brisola 2017, which measured all-out power or jumps. Both counts are approximate; the for/against split does not change the grade.",
+      "pmids": [
+        "32833890",
+        "36157944",
+        "29336621",
+        "27967270"
+      ]
+    },
+    {
+      "claim": "Fatigue",
+      "ours": "D, 21 studies",
+      "mine": "D, 11 studies",
+      "who_is_right": "ours",
+      "why": "Same letter. My count was a rough one and missed trials that recorded effort ratings as a side measure, such as Smith 2012 and Zandona 2022. One soft spot: Smith 2012 is counted as a benefit, but its abstract reports only a before-to-after change within the beta-alanine group, at one time point (40 min). Marking it none or split would strengthen the D. I did not check every trial on the list.",
+      "pmids": [
+        "22102056",
+        "32833890"
+      ]
+    }
+  ]
+}

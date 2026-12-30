@@ -1,0 +1,406 @@
+{
+ "slug": "apple-cider-vinegar",
+ "reviewed": "2026-12-23",
+ "visitor_conclusion": "It might help you lose about 2 lb and take the edge off a starchy meal, the big weight loss study was pulled, gummies are unproven, and you should dilute it because it can hurt your teeth and throat.",
+ "right_conclusion": true,
+ "blind_grades": [
+  {
+   "claim": "Body Weight",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 10,
+   "why_if_different": null
+  },
+  {
+   "claim": "Appetite",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 4,
+   "why_if_different": null
+  },
+  {
+   "claim": "Blood Glucose",
+   "ours": "D",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 6,
+   "why_if_different": "I called it mixed because people with type 2 diabetes clearly drop and healthy people barely move. The page grades the healthy adult first (3.5 mg/dL, under the 5 mg/dL line) and labels the diabetes result as theirs. That follows the rubric, so I accept D."
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 8,
+   "why_if_different": null
+  },
+  {
+   "claim": "Triglycerides",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 8,
+   "why_if_different": null
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": "C",
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 6,
+   "why_if_different": "I leaned on the pooled 2.9 mmHg drop, rated high certainty by its authors. Only 1 of the 4 apple cider vinegar trials with a visible result beat its comparison group, most trials were low quality and there were signs of publication bias. C is fair."
+  },
+  {
+   "claim": "Insulin Sensitivity",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 8,
+   "why_if_different": null
+  },
+  {
+   "claim": "Depression Symptoms",
+   "ours": "D",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 1,
+   "why_if_different": "I gave C for one positive trial. One open trial of 25 students isn't a clear answer, and the red wine vinegar follow-up was borderline at best. D is fair and matches how other one-trial rows are graded."
+  },
+  {
+   "claim": "Metabolic Rate",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 1,
+   "why_if_different": null
+  },
+  {
+   "claim": "Liver Injury",
+   "ours": "Caution",
+   "mine": "Caution",
+   "my_effect": "safety: one weak case report",
+   "my_studies": 0,
+   "why_if_different": null
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Body Weight: study count and overweight group",
+   "problem": "A trial is missing. Roshan 2021 (Iran, 96 overweight or obese adults, 30 mL in water or plain water, 4 weeks) is in the table of the Castagna review we cite, which reports a significant weight drop compared with the control group. It isn't counted, listed as excluded or mentioned anywhere. So 11 studies is wrong, and so is 'Three trials studied this group... Two of them paired it with a diet'.",
+   "fix": "Count it as a benefit, marked from a review: 12 trials, 8 benefit, 4 none, 983 people. Change the group line to four trials, two of them with a diet. Check whether its cholesterol and fasting glucose results can be used in other rows. The grade stays C.",
+   "evidence_pmids": [
+    "41010525"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "medium",
+   "where": "Blood Glucose: Kondo 2009 counted as a benefit",
+   "problem": "The benefit is inferred, not read. Hadi 2021 only shows a pooled 3.53 mg/dL for Kondo's two doses, which appear to share one placebo group. That is not a result for the trial. Kondo's abstract doesn't mention glucose, and Examine's description of a matching 12-week trial says fasting glucose did not differ between groups. I did not open the full paper.",
+   "fix": "Open the free full paper on J-STAGE. Unless it shows a between-group result, change Kondo to none (2 benefit, 3 none) or leave it out, and say the 3.5 comes from two dose groups in one trial. The same paper should settle its LDL and insulin results. The grade stays D.",
+   "evidence_pmids": [
+    "34187442",
+    "19661687"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "Body Weight, Blood Pressure, Triglycerides, Insulin Sensitivity: mixed vinegars",
+   "problem": "Forms promises 'We say so wherever a number on this page mixes them', but the visible text doesn't. The 2 lb average includes a wine vinegar and a pomegranate vinegar trial, and the 3-point blood pressure drop includes a ginseng vinegar trial. The text only says 'vinegar trials' or 'pooled together'. The details sit in the notes.",
+   "fix": "Add a few words in each visible row, such as 'counting two trials of other vinegars', or remove the promise.",
+   "evidence_pmids": [
+    "42110393"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Body Weight: Castagna quote",
+   "problem": "The source quote says the result held up after dropping high-risk trials. That analysis still contains the retracted trial, which Castagna rated low risk of bias. The quote leans on the paper the page says it left out.",
+   "fix": "Replace the quote with a neutral one about the trials, or list Castagna only as the source for individual trials and note that its pooled results include the retracted study.",
+   "evidence_pmids": [
+    "41010525",
+    "41789013"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Safety: teeth have no row",
+   "problem": "The page's only safety row is one liver case in a man with fatty liver. Tooth wear has stronger evidence: a randomized trial with a blinded hygienist (score up 18% against no change, p = .038) and a published case of erosion in a 15-year-old who drank a glass of apple cider vinegar daily to lose weight. A visitor only finds teeth inside a long side effects paragraph near the bottom and in one myth.",
+   "fix": "Add a tooth wear name to claims.json and give it a Caution row above Liver Injury. Say the trial used red wine vinegar, so the apple cider vinegar trial count is 0. Cite the 2012 case. Keep Liver Injury as the lesser row.",
+   "evidence_pmids": [
+    "33297831",
+    "23373303",
+    "40666072"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Blood Pressure, Triglycerides, Blood Glucose: capsules mixed with liquid",
+   "problem": "The PCOS trial used powder capsules. It is the only positive blood pressure trial, and it is also counted as a benefit for weight, triglycerides and glucose. The text says who was studied but not that they took capsules, and the dose line gives only tablespoons.",
+   "fix": "Say 'in capsules' where that trial carries the result, and add 1,500 mg in capsules to those dose lines, as Insulin Sensitivity already does.",
+   "evidence_pmids": [
+    "42215584"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Blood Glucose: same claim, different standard",
+   "problem": "Berberine and fenugreek are C (mixed) with the same pattern: clear drops in diabetes and almost nothing in people with normal blood sugar. Apple cider vinegar is D (trivial).",
+   "fix": "Keep D here, since it follows the rule of grading the healthy adult. Recheck berberine and fenugreek against that rule.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "Safety: side effects paragraph",
+   "problem": "Seven different harms run together in one paragraph, from burping to pancreatitis, and the diabetes medicine warning comes after it. The throat example is a woman using vinegar to loosen a crab shell. A closer case exists: a 15-year-old who drank a vinegar drink daily without enough dilution and got ulcers through his food pipe.",
+   "fix": "Put teeth and throat first, then potassium, and move burping and nausea to the end. Use the 2020 teenager case for the throat.",
+   "evidence_pmids": [
+    "31405264",
+    "12376715"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "low",
+   "where": "Appetite: gummy trial headcount",
+   "problem": "The Thai trial's 77 people were split into four groups, and two of those got coconut vinegar gummies. Only the apple cider vinegar and plain gummy groups are about this claim, so 142 participants is too high. The row also doesn't say that one of its four trials is a gummy trial.",
+   "fix": "Count only the two relevant groups and mention the gummy trial in the row.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F10",
+   "severity": "low",
+   "where": "Side effects: pancreatitis",
+   "problem": "We say the water pill 'may have played a part'. The authors considered it and ruled it out because she had taken it for over a year without trouble.",
+   "fix": "Say the doctors thought the water pill was unlikely to be the cause, or drop the case.",
+   "evidence_pmids": [
+    "39238884"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "low",
+   "where": "Myth: a daily shot is harmless",
+   "problem": "The tooth trial used red wine vinegar according to its registry entry. The side effects section says so, but the myth doesn't.",
+   "fix": "Add 'red wine' to the myth.",
+   "evidence_pmids": [
+    "33297831"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Body Weight",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Reports 1.2 to 1.9 kg lost in the 12-week Japanese trial, partly regained after stopping. Body fat is a C, small decrease.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Appetite",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Says it may suppress appetite with meals, but the size is unclear.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Blood Glucose",
+   "our_grade": "D",
+   "their_grade": "B for type 2 diabetes, C for metabolic health",
+   "their_view": "Small improvement, evidence not robust. Our row covers people with high blood sugar, where the drop shows up but most trials are weak.",
+   "agree": "partly"
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Little research, no notable effect on blood lipids.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Triglycerides",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "One trial showed a drop. Overall no notable effect on lipids.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Blood Pressure",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "One diabetes trial showed no clear benefit.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Insulin Sensitivity",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Effects on insulin are unclear, and one trial saw fasting insulin rise.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Depression Symptoms",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing seen in search results.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Metabolic Rate",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Says vinegar does not influence metabolic rate.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Liver Injury",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Nothing on liver seen. Its safety text covers teeth, the food pipe and gut upset.",
+   "agree": "cannot tell"
+  }
+ ],
+ "overall": {
+  "accuracy": 7,
+  "clarity": 9,
+  "organization": 8,
+  "ready": "after fixes"
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "disputed",
+   "what": "Not counted, because it didn't test apple cider vinegar. The trial Castagna lists as Roshan 2021 is Mahdavi-Roshan 2021 (doi 10.18502/tim.v6i3.7307, in Castagna's reference list), which tested oxymel, a vinegar-based syrup, and its abstract gives p = 0.053 for weight. It's now named as left out in the row's notes and cited as counter-evidence. If counted: 12 trials, 8 benefit, still C.",
+   "evidence_pmids": [
+    "41010525"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "J-STAGE is blocked by this session's network settings, so the full paper couldn't be opened. Kondo is out of the Blood Glucose count and was never in the LDL or insulin counts. The 3.5 mg/dL is now described as coming from two dose groups of one trial.",
+   "evidence_pmids": [
+    "34187442",
+    "19661687"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Body Weight, Blood Pressure, LDL, Triglycerides and Insulin Sensitivity now say in the visible text where a number mixes in other vinegars.",
+   "evidence_pmids": [
+    "42110393"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Replaced the quote with one about a single trial from Castagna's table. The row says its average includes the retracted trial, so it's only used to look up single trials.",
+   "evidence_pmids": [
+    "41010525",
+    "41789013"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Added a Tooth Erosion Caution row above Liver Injury, with the 2012 case and lab tests. The trial count is 0 because the one trial used red wine vinegar, and the row says so.",
+   "evidence_pmids": [
+    "33297831",
+    "23373303",
+    "35436789",
+    "25571718"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Blood Pressure, Triglycerides and Blood Glucose now say the PCOS trial used capsules. The dose lines for Body Weight, Blood Pressure and Triglycerides add 1,500 mg in capsules. The Blood Glucose dose stays liquid only, because that trial isn't in the diabetes count.",
+   "evidence_pmids": [
+    "42215584"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Settled by the new Blood Glucose rule. The row is now for people with high blood sugar and graded C, the same as fenugreek. Other supplements are for the lead.",
+   "evidence_pmids": [
+    "39949546"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Side effects now go teeth, throat, low potassium, low blood sugar, pancreatitis, then nausea and burping. The throat example is the 2020 teenager, and the text says the drink was pomegranate vinegar.",
+   "evidence_pmids": [
+    "31405264",
+    "15983536"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "The headcount is now blank, because the sizes of the two relevant groups weren't visible. The notes say it's roughly 104. The row says one of the four trials used gummies.",
+   "evidence_pmids": [
+    "16321601"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Now says her doctors ruled out the water pill, and that one case can't prove the gummies did it.",
+   "evidence_pmids": [
+    "39238884"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "The myth now says red wine vinegar.",
+   "evidence_pmids": [
+    "33297831"
+   ]
+  },
+  {
+   "id": "Blood Glucose",
+   "action": "fixed",
+   "what": "Moved from D to C under the new rule: 7 pooled trials in type 2 diabetes show 21.9 mg/dL lower, and people without diabetes about 3.5. Our count is 8 trials, 6 benefit. The effect is moderate rather than mixed. Quality is serious concerns because 5 of the 7 pooled trials had a high risk of bias. The authors' own rating of moderate certainty would give a B.",
+   "evidence_pmids": [
+    "39949546",
+    "31451249",
+    "38028980",
+    "34187442"
+   ]
+  },
+  {
+   "id": "Blood Pressure",
+   "action": "disputed",
+   "what": "Kept C. Only 1 of the 4 apple cider vinegar trials we could check beat its comparison group, and there are signs of unpublished null results. The reviewer agrees C is fair.",
+   "evidence_pmids": [
+    "42110393",
+    "31451249",
+    "38028980",
+    "42215584"
+   ]
+  },
+  {
+   "id": "Depression Symptoms",
+   "action": "disputed",
+   "what": "Kept D. It's one trial of 25 students who knew what they were drinking. The reviewer agrees D is fair.",
+   "evidence_pmids": [
+    "34836275",
+    "39064748"
+   ]
+  }
+ ]
+}

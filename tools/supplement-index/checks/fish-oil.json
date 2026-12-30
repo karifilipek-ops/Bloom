@@ -1,0 +1,877 @@
+{
+ "slug": "fish-oil",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "23642943",
+   "who": "Sohrabi 2013",
+   "in": "Bafkar 2024 (Anxiety, confirmed) and probably Su 2018, which cites it",
+   "effect_on_us": "Count 23 to 22 and say so. C stays. Shown as retracted by PubMed and Scite, but missing from the Retraction Watch file."
+  },
+  {
+   "pmid": "25747955",
+   "who": "Jamilian/Samimi 2015, gestational diabetes",
+   "in": "Cited by Middleton 2018 and Saei Ghare Naz 2026 (Preterm Birth). In the latter a 60-woman trial matching it is listed",
+   "effect_on_us": "About 60 of 10,300 women. B stays, disclosed."
+  },
+  {
+   "pmid": "24973862",
+   "who": "Samimi 2014, gestational diabetes",
+   "in": "May be cited by the same two reviews; not proven to be in the early-birth numbers",
+   "effect_on_us": "Tiny. None."
+  },
+  {
+   "pmid": "28068596",
+   "who": "Ali 2017, aspirin plus omega-3",
+   "in": "Middleton 2018, one of its 70 trials; not proven to be in the early-birth numbers",
+   "effect_on_us": "Tiny. None."
+  },
+  {
+   "pmid": "16354850",
+   "who": "Matsuyama 2005, COPD",
+   "in": "Cited by Cochrane 2020 (Heart Disease, All-Cause Mortality)",
+   "effect_on_us": "Negligible weight. None."
+  },
+  {
+   "pmid": "19397392",
+   "who": "Derosa 2009 (expression of concern, not retracted)",
+   "in": "Li 2014 (Inflammation count)",
+   "effect_on_us": "Already disclosed. None."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "37264945",
+   "doi": "10.1161/JAHA.123.029512",
+   "how": "full_text",
+   "for": "Triglycerides, LDL, HDL",
+   "confirms": true,
+   "note": "Numbers and counts match. Missing group: normal blood fats, LDL +7.6"
+  },
+  {
+   "pmid": "35647665",
+   "doi": "10.1161/JAHA.121.025071",
+   "how": "full_text",
+   "for": "Blood Pressure",
+   "confirms": true,
+   "note": "Numbers match, but 7 of 71 trials used food and 12+ week trials show only -1.3"
+  },
+  {
+   "pmid": "38890670",
+   "doi": "10.1186/s12888-024-05881-2",
+   "how": "full_text",
+   "for": "Anxiety",
+   "confirms": true,
+   "note": "Matches. Pools one retracted trial"
+  },
+  {
+   "pmid": "41773213",
+   "doi": "10.1002/hsr2.71941",
+   "how": "full_text",
+   "for": "Preterm Birth",
+   "confirms": true,
+   "note": "OR 0.83, 15 studies. Includes small gestational diabetes trials, at least one looks like a retracted one"
+  },
+  {
+   "pmid": "34505026",
+   "doi": "10.1016/j.eclinm.2021.100997",
+   "how": "full_text",
+   "for": "Heart Attack",
+   "confirms": true,
+   "note": "RR 0.87, 20 trials, 125,611 people, 2,989 events all match"
+  },
+  {
+   "pmid": "28067815",
+   "doi": "10.3390/nu9010042",
+   "how": "full_text",
+   "for": "Joint Pain",
+   "confirms": false,
+   "note": "Numbers match, but low quality overall and under 0.2 in its own stricter analyses"
+  },
+  {
+   "pmid": "41267881",
+   "doi": "10.3389/fmed.2025.1654661",
+   "how": "full_text",
+   "for": "Joint Pain",
+   "confirms": true,
+   "note": "Rheumatoid arthritis -0.42 (-0.76 to -0.09), osteoarthritis not clear"
+  },
+  {
+   "pmid": "41010527",
+   "doi": "10.3390/nu17183002",
+   "how": "full_text",
+   "for": "Cognition",
+   "confirms": false,
+   "note": "0.16 is a standardized effect, not test points"
+  },
+  {
+   "pmid": "30480773",
+   "doi": "10.1002/14651858.CD003402.pub3",
+   "how": "abstract",
+   "for": "Preterm Birth",
+   "confirms": true,
+   "note": "Abstract plus Scite passages, not the whole review"
+  },
+  {
+   "pmid": "32114706",
+   "doi": "10.1002/14651858.CD003177.pub5",
+   "how": "abstract",
+   "for": "Blood Pressure, Heart Attack",
+   "confirms": false,
+   "note": "Abstract plus Scite passages: no blood pressure change, heart attack drop not clear"
+  },
+  {
+   "pmid": "36061895",
+   "doi": "10.3389/fnut.2022.985451",
+   "how": "abstract",
+   "for": "Blood Pressure",
+   "confirms": false,
+   "note": "-1.19 mmHg, under our trivial line"
+  },
+  {
+   "pmid": "35900212",
+   "doi": "10.1080/10408398.2022.2104210",
+   "how": "abstract",
+   "for": "Joint Pain",
+   "confirms": false,
+   "note": "-0.16, not clear"
+  },
+  {
+   "pmid": "39960912",
+   "doi": "10.1097/MD.0000000000041566",
+   "how": "abstract",
+   "for": "Joint Pain, krill",
+   "confirms": false,
+   "note": "Gain on one pain scale, none on the other"
+  },
+  {
+   "pmid": "36776054",
+   "doi": "10.3233/JAD-220863",
+   "how": "abstract",
+   "for": "Cognition, mild impairment",
+   "confirms": true,
+   "note": "SMD 0.51, 12 trials"
+  },
+  {
+   "pmid": "42517224",
+   "doi": "10.1161/CIRCEP.125.014785",
+   "how": "abstract",
+   "for": "Atrial Fibrillation",
+   "confirms": true,
+   "note": "OR 1.43 and the other three groups match"
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/blood-pressure/consistency",
+   "now": "moderate",
+   "should_be": "low",
+   "why": "Our own rule: one good pool over the trivial line (2 mmHg) and another under it means low. Zhang is over it at -2.6. The review of reviews we already cite is under it at -1.2, Cochrane's 15 trials of a year or more (over 34,000 people) sit at 0.02, and Zhang's own trials of 12 weeks or longer give -1.3. We treat Inflammation the same way.",
+   "kind": "grade",
+   "evidence": [
+    {
+     "pmid": "36061895",
+     "doi": "10.3389/fnut.2022.985451",
+     "quote": "significant reductions in both systolic (ES = -1.19 mmHg; 95% CI: -1.76, -0.62, p < 0.001)"
+    },
+    {
+     "pmid": "32114706",
+     "doi": "10.1002/14651858.CD003177.pub5",
+     "quote": "Meta-analysis suggested little or no effect of LCn3 on systolic (MD 0.02 mmHg, 95% CI −0.32 to 0.35, I 2 = 0%, Analysis 3.1)"
+    },
+    {
+     "pmid": "35647665",
+     "doi": "10.1161/JAHA.121.025071",
+     "quote": "in studies with a duration of ≥12 weeks, DHA+EPA intake was found to lower BP in a fashion with a minor departure from linearity"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/blood-pressure/grade",
+   "now": "B",
+   "should_be": "C",
+   "why": "Follows from low consistency (B to C).",
+   "kind": "grade",
+   "evidence": [
+    {
+     "pmid": "36061895",
+     "doi": "10.3389/fnut.2022.985451",
+     "quote": "significant reductions in both systolic (ES = -1.19 mmHg; 95% CI: -1.76, -0.62, p < 0.001)"
+    },
+    {
+     "pmid": "32114706",
+     "doi": "10.1002/14651858.CD003177.pub5",
+     "quote": "Meta-analysis suggested little or no effect of LCn3 on systolic (MD 0.02 mmHg, 95% CI −0.32 to 0.35, I 2 = 0%, Analysis 3.1)"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/blood-pressure/grade_reason",
+   "now": "Many trials agree on a small drop, but most were short and small, and Cochrane saw little or no effect in trials lasting a year or more.",
+   "should_be": "Short trials show a small drop, but it shrinks in longer ones. In trials lasting a year or more, with over 34,000 people, Cochrane saw no change.",
+   "why": "Has to match the new letter.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "32114706",
+     "doi": "10.1002/14651858.CD003177.pub5",
+     "quote": "Meta-analysis suggested little or no effect of LCn3 on systolic (MD 0.02 mmHg, 95% CI −0.32 to 0.35, I 2 = 0%, Analysis 3.1)"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/blood-pressure/studies",
+   "now": 71,
+   "should_be": 64,
+   "why": "7 of the 71 trials used food, not capsules. Our rule counts only trials of the supplement itself. The supplement-only drop is the same size (-2.58).",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "35647665",
+     "doi": "10.1161/JAHA.121.025071",
+     "quote": "Supplementation 64 −1.78 (−2.53 to −1.03) −2.58 (−3.59 to −1.57) [table row: trials, 1 g/day, 2 g/day]"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows/blood-pressure/studies_basis",
+   "now": "Zhang 2022 dose-response meta-analysis: 71 trials, all of blood pressure.",
+   "should_be": "Zhang 2022 dose-response meta-analysis: 71 trials with 4,973 people, of which 64 tested supplements and 7 used food. The number shown is the 64.",
+   "why": "Goes with the count.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "35647665",
+     "doi": "10.1161/JAHA.121.025071",
+     "quote": "Supplementation 64 −1.78 (−2.53 to −1.03) −2.58 (−3.59 to −1.57) [table row: trials, 1 g/day, 2 g/day]"
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "where": "rows/blood-pressure/groups",
+   "now": [
+    {
+     "group": "High blood pressure",
+     "finding": "Bigger drop at 2 g/day: top number -4.0 mmHg (95% CI -5.3 to -2.7, 16 trials)."
+    },
+    {
+     "group": "No high blood pressure",
+     "finding": "Smaller drop at 2 g/day: top number -2.2 mmHg (95% CI -3.3 to -1.1, 55 trials)."
+    }
+   ],
+   "should_be": [
+    {
+     "group": "High blood pressure",
+     "finding": "Bigger drop at 2 g/day: top number -4.0 mmHg (95% CI -5.3 to -2.7, 16 trials)."
+    },
+    {
+     "group": "No high blood pressure",
+     "finding": "Smaller drop at 2 g/day: top number -2.2 mmHg (95% CI -3.3 to -1.1, 55 trials)."
+    },
+    {
+     "group": "Trials of 12 weeks or longer",
+     "finding": "Smaller drop at 2 g/day: top number -1.3 mmHg (95% CI -2.4 to -0.2, 29 trials)."
+    },
+    {
+     "group": "Under 45",
+     "finding": "No clear drop at 2 g/day: top number -1.5 mmHg (95% CI -3.5 to 0.5, 21 trials)."
+    }
+   ],
+   "why": "People take this for months or years, and many visitors are under 45. Both groups got less than the number we show.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "35647665",
+     "doi": "10.1161/JAHA.121.025071",
+     "quote": "in studies with a duration of ≥12 weeks, DHA+EPA intake was found to lower BP in a fashion with a minor departure from linearity"
+    },
+    {
+     "pmid": "35647665",
+     "doi": "10.1161/JAHA.121.025071",
+     "quote": "<45 21 −1.10 (−2.48 to 0.29) −1.50 (−3.50 to 0.51) [table row: trials, 1 g/day, 2 g/day]"
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "where": "rows/blood-pressure/plain_english",
+   "now": "Fish oil nudges blood pressure down by a couple of points. The drop is about twice as big if yours is already high. It is a small bonus, not a replacement for blood pressure treatment.",
+   "should_be": "In short trials, fish oil nudges blood pressure down by a couple of points, a bit more if yours is already high. In longer trials the drop shrinks, and after a year or more it is gone. It does not replace blood pressure treatment.",
+   "why": "The page promises a steady bonus that the long trials don't show.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "32114706",
+     "doi": "10.1002/14651858.CD003177.pub5",
+     "quote": "Meta-analysis suggested little or no effect of LCn3 on systolic (MD 0.02 mmHg, 95% CI −0.32 to 0.35, I 2 = 0%, Analysis 3.1)"
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "where": "rows/joint-pain/consistency",
+   "now": "moderate",
+   "should_be": "low",
+   "why": "Same rule. The main pool (-0.24) is just over the 0.2 line. The rheumatoid arthritis review (-0.16, not clear) is under it, and so is the main review once trials that didn't fully report pain are added (-0.16). Where people rated their own pain it was -0.18, not clear. The authors rate the proof low.",
+   "kind": "grade",
+   "evidence": [
+    {
+     "pmid": "35900212",
+     "doi": "10.1080/10408398.2022.2104210",
+     "quote": "n-3 ONS provided a small effect in reducing pain [standardized mean difference (SMD): -0.16, 95% confidence intervals (CI): -0.40 to 0.09]"
+    },
+    {
+     "pmid": "28067815",
+     "doi": "10.3390/nu9010042",
+     "quote": "Including trials with incomplete data on pain and a high risk of outcome-reporting bias yielded a slightly lower but still statistically significant effect (42 trials, SMD −0.16; 95% CI, −0.28 to −0.03"
+    },
+    {
+     "pmid": "28067815",
+     "doi": "10.3390/nu9010042",
+     "quote": "nonsignificant for trials reporting patient-reported pain (SMD −0.18; 95% CI, −0.37–0.00; p = 0.051)"
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "where": "rows/joint-pain/grade",
+   "now": "B",
+   "should_be": "C",
+   "why": "Follows from low consistency (B to C). Glucosamine, collagen and curcumin joint pain rows are also C.",
+   "kind": "grade",
+   "evidence": [
+    {
+     "pmid": "35900212",
+     "doi": "10.1080/10408398.2022.2104210",
+     "quote": "n-3 ONS provided a small effect in reducing pain [standardized mean difference (SMD): -0.16, 95% confidence intervals (CI): -0.40 to 0.09]"
+    },
+    {
+     "pmid": "28067815",
+     "doi": "10.3390/nu9010042",
+     "quote": "Including trials with incomplete data on pain and a high risk of outcome-reporting bias yielded a slightly lower but still statistically significant effect (42 trials, SMD −0.16; 95% CI, −0.28 to −0.03"
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "where": "rows/joint-pain/grade_reason",
+   "now": "Thirty trials point to a small drop in pain, and a 2025 review agrees for rheumatoid arthritis. Another review of that group is less convinced, and osteoarthritis results are split.",
+   "should_be": "The average drop in pain is small, about 5 points out of 100, and reviews land on both sides of what we'd call a drop that matters. The main review rates its own evidence low quality.",
+   "why": "Has to match the new letter.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "28067815",
+     "doi": "10.3390/nu9010042",
+     "quote": "The evidence for using marine oil to alleviate pain in arthritis patients was overall of low quality, but of moderate quality in rheumatoid arthritis patients."
+    },
+    {
+     "pmid": "28067815",
+     "doi": "10.3390/nu9010042",
+     "quote": "This result translates into an improvement of 8% on a VAS scale."
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "where": "rows/joint-pain/groups",
+   "now": [
+    {
+     "group": "Rheumatoid arthritis",
+     "finding": "Small drop: SMD -0.21 (95% CI -0.42 to -0.004, 22 trials)."
+    },
+    {
+     "group": "Osteoarthritis (wear and tear)",
+     "finding": "Reviews split: no clear effect in 5 trials (SMD -0.17, 95% CI -0.57 to 0.24), a small drop in a 2023 review of 9 (SMD -0.29, 95% CI -0.47 to -0.11)."
+    },
+    {
+     "group": "Krill oil for knee osteoarthritis",
+     "finding": "A 262-person trial found no difference from placebo."
+    },
+    {
+     "group": "Older adults with long-term knee pain, about 1 g/day",
+     "finding": "No change in pain over 5 years in 1,398 people."
+    }
+   ],
+   "should_be": [
+    {
+     "group": "Rheumatoid arthritis",
+     "finding": "Small drop: SMD -0.21 (95% CI -0.42 to -0.004, 22 trials)."
+    },
+    {
+     "group": "Osteoarthritis (wear and tear)",
+     "finding": "Reviews split: no clear effect in 5 trials (SMD -0.17, 95% CI -0.57 to 0.24), a small drop in a 2023 review of 9 (SMD -0.29, 95% CI -0.47 to -0.11)."
+    },
+    {
+     "group": "Krill oil for knee osteoarthritis",
+     "finding": "Split: the largest trial (262 people) found no difference from placebo, while a 2025 review of 5 trials found less pain on one scale (SMD -0.60) and no change on another."
+    },
+    {
+     "group": "Older adults with long-term knee pain, about 1 g/day",
+     "finding": "No change in pain over 5 years in 1,398 people."
+    }
+   ],
+   "why": "We show only the one trial that found nothing. A 2025 review of 5 trials (730 people) reports a gain on one pain scale and none on the other. One-sided as it stands.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "39960912",
+     "doi": "10.1097/MD.0000000000041566",
+     "quote": "no significant improvement in knee osteoarthritis as measured by visual analog scale; however, it exhibited significant benefits in terms of pain (standardized mean difference [SMD] -0.60; 95% confidence interval [CI] -0.99 to -0.21)"
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "where": "rows/ldl-cholesterol/groups",
+   "now": [
+    {
+     "group": "Healthy adults over 70, 1 g/day for 3 years",
+     "finding": "LDL rose about 4 mg/dL more than without it (0.11 mmol/L, 95% CI 0.06 to 0.16)."
+    },
+    {
+     "group": "Already on cholesterol medication",
+     "finding": "No clear change (+1.1 mg/dL, 95% CI -2.8 to 4.9)."
+    },
+    {
+     "group": "BMI under 25",
+     "finding": "No rise seen."
+    },
+    {
+     "group": "EPA-only vs DHA",
+     "finding": "DHA seems to be the one that raises LDL. EPA-only products mostly do not."
+    }
+   ],
+   "should_be": [
+    {
+     "group": "People with normal blood fats",
+     "finding": "Bigger rise: about 8 mg/dL at 2 g/day (95% CI 1 to 14, 10 trials)."
+    },
+    {
+     "group": "Healthy adults over 70, 1 g/day for 3 years",
+     "finding": "LDL rose about 4 mg/dL more than without it (0.11 mmol/L, 95% CI 0.06 to 0.16)."
+    },
+    {
+     "group": "Already on cholesterol medication",
+     "finding": "No clear change (+1.1 mg/dL, 95% CI -2.8 to 4.9)."
+    },
+    {
+     "group": "BMI under 25",
+     "finding": "No rise seen."
+    },
+    {
+     "group": "EPA-only vs DHA",
+     "finding": "DHA seems to be the one that raises LDL. EPA-only products mostly do not."
+    }
+   ],
+   "why": "The page lists the groups with no rise but leaves out the one with the biggest rise, which is closest to a healthy visitor. It is over our 5 mg/dL line. The main result (+3.5) still makes the row a D.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "37264945",
+     "doi": "10.1161/JAHA.123.029512",
+     "quote": "LDL-C ... No 10 7.79 (1.83 to 13.75) 7.64 (1.15 to 14.14) 2.48 (−6.33 to 11.29) [table row, no high blood fats: trials, 1, 2 and 3 g/day]"
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "where": "rows/cognition/effect_number",
+   "now": "0.10 points on a 30-point thinking test (95% CI 0.03 to 0.16, 13 trials, 14,851 people). A 2025 overview: 0.16 points (0.01 to 0.32, 14 trials).",
+   "should_be": "0.10 points on a 30-point thinking test (95% CI 0.03 to 0.16, 13 trials, 14,851 people). A 2025 overview: SMD 0.16 (95% CI 0.01 to 0.32, 14 trials), also under the 0.2 we count as small.",
+   "why": "The 0.16 is a standardized effect, not points on the test. As written it is the wrong unit. The D holds. (The overview also lists one trial twice, as Chiang and Chiu 2008.)",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "41010527",
+     "doi": "10.3390/nu17183002",
+     "quote": "Hedges' g and its 95% confidence intervals were calculated to provide a pooled estimate of the standardized mean difference across all included studies."
+    },
+    {
+     "pmid": "41010527",
+     "doi": "10.3390/nu17183002",
+     "quote": "The pooled effect size from the random-effects analysis was 0.16 (95% CI: 0.01 to 0.32)"
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "where": "rows/cognition/groups",
+   "now": [
+    {
+     "group": "Healthy adults",
+     "finding": "No clear change in overall thinking in the newest review (SMD 0.07, 95% CI -0.02 to 0.16)."
+    },
+    {
+     "group": "Older adults hoping to prevent decline",
+     "finding": "No fewer cases of new cognitive impairment: RR 0.99 (95% CI 0.92 to 1.06, 33,296 people)."
+    }
+   ],
+   "should_be": [
+    {
+     "group": "Healthy adults",
+     "finding": "No clear change in overall thinking in the newest review (SMD 0.07, 95% CI -0.02 to 0.16)."
+    },
+    {
+     "group": "Older adults hoping to prevent decline",
+     "finding": "No fewer cases of new cognitive impairment: RR 0.99 (95% CI 0.92 to 1.06, 33,296 people)."
+    },
+    {
+     "group": "Older adults with mild cognitive impairment",
+     "finding": "One review of 12 small trials (1,124 people) found better overall thinking (SMD 0.51, 95% CI 0.12 to 0.91). Results varied and the trials were medium quality."
+    }
+   ],
+   "why": "This is the open 'mild cognitive impairment' line. The group can be shown, since the claim is about healthy adults and the letter doesn't change.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "36776054",
+     "doi": "10.3233/JAD-220863",
+     "quote": "Compared with placebo, n-3PUFAs supplements have benefits on global cognition [SMD = 0.51, 95% CI(0.12, 0.91), p = 0.01]."
+    },
+    {
+     "pmid": "36776054",
+     "doi": "10.3233/JAD-220863",
+     "quote": "Twelve studies (n = 1,124) were included. The methodological quality of research is mostly medium."
+    }
+   ]
+  },
+  {
+   "id": "c15",
+   "where": "rows/anxiety/studies",
+   "now": 23,
+   "should_be": 22,
+   "why": "One of the 23 pooled trials (Sohrabi 2013, PMS) has been retracted. It is the only PMS trial and showed a large gain. C stays: the low-bias trials show nothing with or without it.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "23642943",
+     "doi": "10.1016/j.ctim.2012.12.008",
+     "quote": "This article has been retracted. [PubMed notice, Complement Ther Med. 2023 Mar;72:102919]"
+    },
+    {
+     "pmid": "38890670",
+     "doi": "10.1186/s12888-024-05881-2",
+     "quote": "Premenstrual syndrome 1 −1.21 (−1.31 to −1.11) [subgroup table row]"
+    }
+   ]
+  },
+  {
+   "id": "c16",
+   "where": "rows/anxiety/studies_basis",
+   "now": "Bafkar 2024 dose-response meta-analysis: 23 trials.",
+   "should_be": "Bafkar 2024 dose-response meta-analysis: 23 trials, minus one that has since been retracted. The pooled number still includes it.",
+   "why": "Says so on the page.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "23642943",
+     "doi": "10.1016/j.ctim.2012.12.008",
+     "quote": "This article has been retracted. [PubMed notice, Complement Ther Med. 2023 Mar;72:102919]"
+    },
+    {
+     "pmid": "38890670",
+     "doi": "10.1186/s12888-024-05881-2",
+     "quote": "Premenstrual syndrome 1 −1.21 (−1.31 to −1.11) [subgroup table row]"
+    }
+   ]
+  },
+  {
+   "id": "c17",
+   "where": "rows/preterm-birth/counter_evidence",
+   "now": "A review of 26 trials with 20,124 women found RR 0.92 (95% CI 0.85 to 1.01), not significant. ORIP found no drop in very early births.",
+   "should_be": "A review of 26 trials with 20,124 women found RR 0.92 (95% CI 0.85 to 1.01), not significant. ORIP found no drop in very early births. Cochrane's own check using only its more careful trials was no longer clear either: RR 0.92 (95% CI 0.83 to 1.02). A few very small trials in the reviews were later retracted, too few to change the result.",
+   "why": "The page says Cochrane rates this high quality without saying its stricter analysis lost the clear result. B stays: that is what moderate consistency means.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "30480773",
+     "doi": "10.1002/14651858.CD003402.pub3",
+     "quote": "the sensitivity analysis was similar to the overall analysis, although it lost conventional statistical significance (RR 0.92 95% CI 0.83 to 1.02; Analysis 9.1)"
+    }
+   ]
+  },
+  {
+   "id": "c18",
+   "where": "rows/heart-attack/counter_evidence",
+   "now": "STRENGTH, a very large EPA+DHA trial, found no benefit on major heart events. A 2026 review of high-dose EPA only found fewer heart attacks after leaving STRENGTH out.",
+   "should_be": "STRENGTH, a very large EPA+DHA trial, found no benefit on major heart events. A 2026 review of high-dose EPA only found fewer heart attacks after leaving STRENGTH out. Cochrane's pool of 23 trials found a smaller drop that was not clear: RR 0.95 (95% CI 0.88 to 1.03).",
+   "why": "We quote Cochrane on heart disease and deaths but not on this row, where it disagrees with the three reviews we do quote.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "32114706",
+     "doi": "10.1002/14651858.CD003177.pub5",
+     "quote": "Meta-analyses suggested that increasing LCn3 fats resulted in a small reduction in total MI (RR 0.95, 95% CI 0.88 to 1.03, I 2 = 0%, 2200 MI events, Analysis 2.2)."
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "LDL Cholesterol: the rise is only about 2 to 3%, so it is graded D (too small to",
+   "verdict": "accept",
+   "note": "Checked in full text: +3.48 at 2 g/day is under our 5 mg/dL line. One group was missing, see the LDL change (normal blood fats, about 8)."
+  },
+  {
+   "line": "Heart Disease could be D for ordinary capsules. It is C because prescription tri",
+   "verdict": "accept",
+   "note": "Reviews do split by product, so mixed and C fit the rubric. The page already says regular doses land near no effect."
+  },
+  {
+   "line": "Muscle Strength could be C. The newest review in healthy adults is flat, but rev",
+   "verdict": "accept",
+   "note": "Mixed evidence either way: D rests on the healthy-adult pool, which is who the row is for."
+  },
+  {
+   "line": "Body Fat rests on 8 trials in people dieting with overweight or obesity. We foun",
+   "verdict": "accept",
+   "note": "True and already limited to that group. No newer pooled result found that changes it."
+  },
+  {
+   "line": "Counts for Triglycerides, LDL and HDL (86, 80, 87) are given as studies in the p",
+   "verdict": "settled",
+   "note": "Full text, Table 1: 'Studies included n=86 for TG, n=80 for LDL-C, n=87 for HDL-C'."
+  },
+  {
+   "line": "In the 2023 lipid review, the text and the table give different LDL and HDL peak",
+   "verdict": "settled",
+   "note": "Table rows agree with each other, the text swaps two peaks. Using the table is right."
+  },
+  {
+   "line": "The Inflammation count (50+) was done by hand from a 2014 review, so it misses n",
+   "verdict": "accept",
+   "note": "Kavyani 2022 is still paywalled. The row is C for low consistency, and nothing in that review could lift it alone."
+  },
+  {
+   "line": "The Cognition (40+) and Memory (27) counts were done by hand from one review's s",
+   "verdict": "accept",
+   "note": "The count is shown as a floor (40+). It doesn't affect the letter."
+  },
+  {
+   "line": "One of the 50 Inflammation trials (Derosa 2009) carries a published expression o",
+   "verdict": "settled",
+   "note": "Retraction Watch file checked 2026-12-29: still an expression of concern only. The pooled numbers we show don't depend on it."
+  },
+  {
+   "line": "The 2024 krill oil trial, the 2018 anxiety review, the 2015 New Zealand label st",
+   "verdict": "accept",
+   "note": "The notices are corrections, not retractions. The abstracts we quote are the current versions."
+  },
+  {
+   "line": "Doses or lengths marked \"varies\" were not in the abstract we could read.",
+   "verdict": "accept",
+   "note": "Harmless gap."
+  },
+  {
+   "line": "Funding is null where we did not see it stated. That means unknown, not independ",
+   "verdict": "accept",
+   "note": "Harmless gap."
+  },
+  {
+   "line": "Depression Symptoms: Cochrane says the average benefit is unlikely to be big eno",
+   "verdict": "accept",
+   "note": "Very low certainty and a range that includes a change that matters: C holds."
+  },
+  {
+   "line": "Muscle Soreness is C. The 2020 review itself calls the drop too small to matter ",
+   "verdict": "accept",
+   "note": "The drop is over our 0.7 trivial line, so small is right, and serious concerns make it C."
+  },
+  {
+   "line": "Mild cognitive impairment: Examine lists a small benefit in this group. We have ",
+   "verdict": "settled",
+   "note": "One review of 12 trials found a gain (SMD 0.51, 0.12 to 0.91). Add it as a group, letter unchanged. See the Cognition groups change."
+  },
+  {
+   "line": "TODO: Fish oil Inflammation: Kavyani 2022 read as an abstract only (paywalled).",
+   "verdict": "accept",
+   "note": "No free copy found. Who it covered and whether products were prescription stay unknown, but the row is C whatever the answer."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35914448/",
+   "would_settle": "Who the Kavyani 2022 inflammation review covered and whether products were prescription",
+   "matters": false
+  },
+  {
+   "url": "https://doi.org/10.1002/14651858.CD003402.pub3",
+   "would_settle": "Whether the retracted trials are in Cochrane's early-birth numbers (only passages could be read)",
+   "matters": false
+  }
+ ],
+ "grades": "Blood Pressure B to C and Joint Pain B to C, both from our 'one pool over the trivial line, one under' rule. All others hold. Heart Attack B is the closest call: Cochrane's 0.95 sits right on the 5% line and isn't clear.",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Zhang -2.61 is over the 2 mmHg line. Musazadeh -1.19 is under it, Zhang's own trials of 12+ weeks give -1.28, and Cochrane's 15 trials of a year or more give 0.02. That is low by the rubric.",
+   "evidence_pmids": [
+    "35647665",
+    "36061895",
+    "32114706"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "Low consistency caps at C. Other low-consistency blood pressure rows (CoQ10, melatonin, psyllium, citrulline, taurine) are C too.",
+   "evidence_pmids": [
+    "35647665",
+    "36061895",
+    "32114706"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "True and matches the letter. Reworded so it doesn't suggest the drop fades in the same people: these are different trials.",
+   "evidence_pmids": [
+    "35647665",
+    "32114706"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "Zhang's table and text give 64 supplement trials. The people count (4,973) belongs to all 71, so it moved to the basis line. The measured drop now uses the supplement-only row: -2.58 and -1.76.",
+   "evidence_pmids": [
+    "35647665"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "Matches the count. Added that the group results still cover all 71.",
+   "evidence_pmids": [
+    "35647665"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "partly",
+   "why": "The 12-week line holds. The under-45 line left out that the bottom number did drop clearly in that group (-1.8, 22 trials). Both are now shown.",
+   "evidence_pmids": [
+    "35647665"
+   ]
+  },
+  {
+   "id": "c7",
+   "verdict": "partly",
+   "why": "'After a year or more it is gone' overclaims: different trials, often lower doses. Now says those trials saw no drop. Real life, counter evidence and the dose tip were made to agree.",
+   "evidence_pmids": [
+    "35647665",
+    "32114706"
+   ]
+  },
+  {
+   "id": "c8",
+   "verdict": "confirmed",
+   "why": "Main pool -0.24 is over the 0.2 line. Gkiouras -0.16 (not clear) and the main review with incomplete trials added (-0.16) are under it. Whole fish oil alone (19 trials) is -0.17, not clear.",
+   "evidence_pmids": [
+    "28067815",
+    "35900212"
+   ]
+  },
+  {
+   "id": "c9",
+   "verdict": "confirmed",
+   "why": "Follows from low consistency. Glucosamine, collagen, curcumin and boron joint pain rows are C too.",
+   "evidence_pmids": [
+    "28067815",
+    "35900212"
+   ]
+  },
+  {
+   "id": "c10",
+   "verdict": "partly",
+   "why": "5 of 100 holds (the paper's 8% of an average 60). 'Low quality' alone left out that the review rates rheumatoid arthritis moderate, so that was added.",
+   "evidence_pmids": [
+    "28067815"
+   ]
+  },
+  {
+   "id": "c11",
+   "verdict": "partly",
+   "why": "The -0.60 comes from 4 trials, not 5, and the null pain scale had only 2. A 2024 review of 5 trials (700 people) found no clear pain change, so the line now shows reviews split.",
+   "evidence_pmids": [
+    "39960912",
+    "39126570",
+    "38776073"
+   ]
+  },
+  {
+   "id": "c12",
+   "verdict": "confirmed",
+   "why": "Table row checked: 7.64 (1.15 to 14.14) at 2 g/day, 10 trials. The main +3.5 keeps the D.",
+   "evidence_pmids": [
+    "37264945"
+   ]
+  },
+  {
+   "id": "c13",
+   "verdict": "confirmed",
+   "why": "The paper pools Hedges' g, so 0.16 is not test points. Chiang and Chiu 2008 have identical data, so one trial is in twice.",
+   "evidence_pmids": [
+    "41010527"
+   ]
+  },
+  {
+   "id": "c14",
+   "verdict": "partly",
+   "why": "The number holds, but I2 was 89%, 6 of 12 trials found nothing, and trials over 6 months were not clear. The caveat is now in the line. D stays.",
+   "evidence_pmids": [
+    "36776054"
+   ]
+  },
+  {
+   "id": "c15",
+   "verdict": "confirmed",
+   "why": "PubMed and OpenAlex mark Sohrabi 2013 as retracted, and it is the only premenstrual trial in Bafkar's reference list. C stays: the low-bias trials showed nothing (0.07, -0.41 to 0.55). The people count covered all 23, so it moved to the basis line.",
+   "evidence_pmids": [
+    "23642943",
+    "38890670"
+   ]
+  },
+  {
+   "id": "c16",
+   "verdict": "confirmed",
+   "why": "As above. Bafkar was published after the retraction and still pooled it.",
+   "evidence_pmids": [
+    "23642943",
+    "38890670"
+   ]
+  },
+  {
+   "id": "c17",
+   "verdict": "partly",
+   "why": "Cochrane's stricter check holds and was added. Refused the sentence on retracted trials: nothing shows they are in the early-birth numbers, and the 60-woman trial in Saei Ghare Naz doesn't match the retracted ones. It went to unsure.",
+   "evidence_pmids": [
+    "30480773",
+    "41773213"
+   ]
+  },
+  {
+   "id": "c18",
+   "verdict": "confirmed",
+   "why": "Cochrane: 23 trials, 0.95 (0.88 to 1.03). Worded as all heart attacks, since our 0.87 is non-fatal only. B stays: three newer reviews find a clear drop over 5%.",
+   "evidence_pmids": [
+    "32114706",
+    "34505026",
+    "32951855",
+    "38869144"
+   ]
+  }
+ ],
+ "second_reader_notes": [
+  "Kept the unsure line on Derosa 2009: the expression of concern still stands on PubMed and the trial is still counted.",
+  "Added without a proposal: whole fish oil result and krill review by Pimentel 2024 in Joint Pain, and three open points in unsure."
+ ]
+}

@@ -437,8 +437,8 @@ main.home { width: 100%; max-width: 480px; margin: 0 auto; padding: max(30px, en
 .tile.hot:active { box-shadow: 0 1px 0 var(--accent-lip); }
 .tile:focus-visible { outline: 2px solid var(--accent-lip); outline-offset: 2px; }
 .tile[hidden], .soon[hidden] { display: none; }
-.tiles > .tile:nth-child(odd):last-child { grid-column: 1 / -1; }        /* alone in the last row (Trending Weight Tracker, accounts on): it spans it, on one line */
-.tiles > .tile:nth-child(odd):last-child br { display: none; }
+.tiles > .tile:nth-child(odd of :not([hidden])):nth-last-child(1 of :not([hidden])) { grid-column: 1 / -1; }        /* alone in the last row (the Supplement Research Index, while the tracker is hidden): it spans it, on one line */
+.tiles > .tile:nth-child(odd of :not([hidden])):nth-last-child(1 of :not([hidden])) br { display: none; }
 /* Coming soon: one quiet flat list, not tiles. Every row opens that tool's preview page. */
 .later .ph h2 { color: var(--muted); }
 .later .sq { background: #cfd0e0; box-shadow: 3px 3px 0 #adb0c8; }

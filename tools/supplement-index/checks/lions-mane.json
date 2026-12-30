@@ -1,0 +1,340 @@
+{
+ "slug": "lions-mane",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "35934088",
+   "who": "Zhu 2022, mice",
+   "in": "none of ours",
+   "effect_on_us": "None. Animal study, not cited."
+  },
+  {
+   "pmid": "26988860",
+   "who": "2016, mice and cells (erinacine A, Parkinson's model)",
+   "in": "none of ours",
+   "effect_on_us": "None. Animal study, not cited."
+  },
+  {
+   "pmid": "30355923",
+   "who": "2018, liver cancer cells and mice (erinacine)",
+   "in": "none of ours",
+   "effect_on_us": "None. Lab study, not cited."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "43202155",
+   "doi": "10.3389/fnut.2026.1904820",
+   "how": "full_text",
+   "for": "Cognition, Memory, Mood, Sleep Quality",
+   "confirms": true,
+   "note": "57 vs 52 people, Juggle Factor +0.45 z (p 0.001), composite and Memory Grid null, sleep and mood slopes p<0.05 with no size given. The placebo group improved faster on motivation, which the page does not mention; no grade depends on it."
+  },
+  {
+   "pmid": "42978868",
+   "doi": "10.3389/fnut.2026.1887408",
+   "how": "full_text",
+   "for": "Anxiety, Stress",
+   "confirms": false,
+   "note": "GAD-7 10.08 to 5.42, PSS 19.35 vs 19.79, 29 vs 28 people. All match, but the line about the reishi blend leaves out that its clear win was over lion's mane alone (c1)."
+  },
+  {
+   "pmid": "38004235",
+   "doi": "10.3390/nu15224842",
+   "how": "full_text",
+   "for": "Cognition, Memory, Stress",
+   "confirms": true,
+   "note": "Stroop p 0.005, delayed recall p 0.027 in favor of placebo, stress 33.02 vs 42.53 (p 0.033), main effect p 0.051. All match."
+  },
+  {
+   "pmid": "38140277",
+   "doi": "10.3390/nu15245018",
+   "how": "full_text",
+   "for": "Cognition, Memory, Mood, Stress",
+   "confirms": true,
+   "note": "Lion's mane gains are only against its own starting scores. None beat placebo. Coded right."
+  },
+  {
+   "pmid": "40276537",
+   "doi": "10.3389/fnut.2025.1405796",
+   "how": "full_text",
+   "for": "Cognition, Memory, Mood",
+   "confirms": true,
+   "note": "Both composites null. Pegboard better, Flanker and Trail Making B looked worse."
+  },
+  {
+   "pmid": "32581767",
+   "doi": "10.3389/fnagi.2020.00155",
+   "how": "full_text",
+   "for": "Cognition, side effects",
+   "confirms": true,
+   "note": "MMSE 23.2 vs 20.67 at week 49, p 0.261. Side effects: 3 on lion's mane, 1 on placebo. Match."
+  },
+  {
+   "pmid": "31118969",
+   "doi": "10.1155/2019/7861297",
+   "how": "full_text",
+   "for": "Depression Symptoms, Anxiety, Sleep Quality",
+   "confirms": true,
+   "note": "40 vs 37 people, no placebo pills, depression no different between groups, anxiety 12.6% is before to after. Match."
+  },
+  {
+   "pmid": "40959699",
+   "doi": "10.3389/fnut.2025.1641246",
+   "how": "full_text",
+   "for": "Side effects",
+   "confirms": true,
+   "note": "7 vs 6 people with stomach upset in Mori 2009, 15 a group. Match."
+  },
+  {
+   "pmid": "43030099",
+   "doi": "10.3390/nu18213469",
+   "how": "full_text",
+   "for": "Interactions, Černelič-Bizjak 2024",
+   "confirms": true,
+   "note": "Blood thinner and diabetes medicine cautions match. Still gives no between-group number for the 2024 trial."
+  },
+  {
+   "pmid": "36582308",
+   "doi": "10.70252/XZKO8571",
+   "how": "abstract",
+   "for": "Cognition, highest dose",
+   "confirms": false,
+   "note": "PMC gave only the abstract. 24 people were split between 10 g and placebo, so 24 did not all take it (c2)."
+  },
+  {
+   "pmid": "18844328",
+   "doi": "10.1002/ptr.2634",
+   "how": "abstract",
+   "for": "Cognition",
+   "confirms": true,
+   "note": "30 people, 15 a group, beat placebo at weeks 8, 12 and 16. The row stays a C whatever the full paper shows, unless it reversed its own result."
+  },
+  {
+   "pmid": "14714963",
+   "doi": "10.2169/internalmedicine.42.1219",
+   "how": "abstract",
+   "for": "Allergic Reactions",
+   "confirms": true,
+   "note": "Case matches. Full copy blocked."
+  },
+  {
+   "pmid": "38141002",
+   "doi": "10.1080/21678421.2023.2296557",
+   "how": "abstract",
+   "for": "Allergic Reactions",
+   "confirms": true,
+   "note": "Anaphylaxis report confirmed second-hand."
+  },
+  {
+   "pmid": "39223928",
+   "doi": "10.1177/10781552241280617",
+   "how": "abstract",
+   "for": "Safety, new",
+   "confirms": false,
+   "note": "Liver injury in a woman in cancer care taking a blend of Agaricus blazei and lion's mane. Authors blame the Agaricus, so it is no reason for a liver row (c3)."
+  },
+  {
+   "pmid": null,
+   "doi": "10.3390/nu18244233",
+   "how": "abstract",
+   "for": "Cognition, Mood, Depression Symptoms",
+   "confirms": true,
+   "note": "Certainty low or very low for every outcome. Full copy blocked."
+  },
+  {
+   "pmid": "41343054",
+   "doi": "10.1007/s00520-025-10227-z",
+   "how": "full_text",
+   "for": "Nerve Pain, safety",
+   "confirms": true,
+   "note": "59-year-old man in remission from lymphoma. Leg swelling and worse nerve pain within a week, gone within 2 weeks of stopping. Matches the page."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/anxiety/plain_english",
+   "now": "A blend with reishi did look better in that trial, but that doesn't tell you about lion's mane alone.",
+   "should_be": "Lion's mane on its own hasn't calmed anxiety better than placebo. The best test so far gave it to young women who already felt anxious, and the placebo group improved about as much. In that trial, a blend with reishi scored better than lion's mane alone, but the paper reports no win over placebo on the main anxiety score.",
+   "why": "Right after a sentence about placebo, 'did look better' reads as if the blend beat placebo. On the main score (GAD-7) the paper reports a gap only against lion's mane alone. A gap against placebo showed up on a second scale at day 42, and that result did not hold after correction.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "42978868",
+     "doi": "10.3389/fnut.2026.1887408",
+     "quote": "Post-hoc tests indicated that on Day 28 those in the Mushroom Blend condition scored lower (mean = 4.16) compared to those in the Lions Mane condition (mean = 6.50)"
+    },
+    {
+     "pmid": "42978868",
+     "doi": "10.3389/fnut.2026.1887408",
+     "quote": "These findings should be interpreted with caution given they did not survive correction for the number of secondary outcomes tested."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "safety/upper_limit",
+   "now": "The most tested in the trials we read was 10 g a day for 4 weeks, in 24 young adults.",
+   "should_be": "We found no official upper limit. The most tested in the trials we read was 10 g a day for 4 weeks. That trial had only 24 young adults, and some of them were on placebo. The longest was 49 weeks, at about 1 g a day of mycelium.",
+   "why": "The page says 24 people took 10 g a day. The 24 were split between lion's mane and placebo, so fewer did. It overstates how well the highest dose has been tested.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "36582308",
+     "doi": "10.70252/XZKO8571",
+     "quote": "Participants were stratified into two groups, receiving either 10 g of HE per day or placebo for 4-weeks"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "safety/talk_to_clinician_first",
+   "now": "if you're being treated for a blood disease or nerve pain",
+   "should_be": "Skip it if you're allergic to mushrooms. Ask a doctor first if you have asthma, another lung condition or serious allergies, take blood thinners or diabetes medicine, or have surgery coming up. Ask your care team if you're being treated for cancer, a blood disease or nerve pain, because one patient's nerve pain got worse on it. If you're pregnant or breastfeeding, leave the supplements alone: we found one safety study, in pregnant rats, which saw no harm but came from a company that makes it. We found none in people. New memory problems deserve a proper checkup, not just a mushroom.",
+   "why": "The page doesn't tell people in cancer treatment to ask first. A 2024 case report describes liver injury that stopped chemotherapy in a woman taking a capsule with Agaricus blazei and lion's mane. The authors blame the Agaricus, so don't say lion's mane caused it and don't add a liver row. Add the paper to safety/sources.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "39223928",
+     "doi": "10.1177/10781552241280617",
+     "quote": "The dietary supplement contained ABM and Hericium erinaceus (HE) powder."
+    },
+    {
+     "pmid": "39223928",
+     "doi": "10.1177/10781552241280617",
+     "quote": "hepatic cytolysis appeared to be linked to ABM consumption despite the patient's liver metastases"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Scite check pending: its limit was used up. All cited DOIs matched in OpenAlex a",
+   "verdict": "settled",
+   "note": "Every source was compared with the whole Retraction Watch database on 2026-12-29."
+  },
+  {
+   "line": "Grade most open to dispute: Mood D. Three of 4 trials are null, but two of those",
+   "verdict": "accept",
+   "note": "Three of 4 null in full text. D either way."
+  },
+  {
+   "line": "Cognition tally: 1 benefit (Mori), 3 split (Saitsu, Docherty, Daoust), 4 none (L",
+   "verdict": "accept",
+   "note": "Codings checked in full text for Docherty, Daoust, Li, La Monica and Surendran. A C is the honest reading while the split is this even."
+  },
+  {
+   "line": "Mori 2009 was read as an abstract only. Its authors work for a mushroom company.",
+   "verdict": "accept",
+   "note": "Still abstract only. The page already says small, company-linked and not repeated, and the grade cannot rise on one 30-person trial."
+  },
+  {
+   "line": "Nagano 2010 and Grozier 2022 were read as long full-text passages, not the whole",
+   "verdict": "accept",
+   "note": "PMC gives only the abstract of Grozier 2022; Nagano 2010 is not in PMC. Neither could move a D or the C."
+  },
+  {
+   "line": "Saitsu 2019: Table 1 shows 29.19 to 30.00 on lion's mane (+0.81) and 28.73 to 29",
+   "verdict": "accept",
+   "note": "The page shows both numbers and says the paper calls it a win after adjusting for age."
+  },
+  {
+   "line": "Menon 2025 reports a combined MMSE gain of 1.17 points from two trials. We didn'",
+   "verdict": "settled",
+   "note": "Confirmed in full text: it compares before with after. Rightly left out."
+  },
+  {
+   "line": "Černelič-Bizjak 2024 (33 older adults, 8 weeks): the open copy OpenAlex points t",
+   "verdict": "accept",
+   "note": "ScienceDirect is blocked here. Barišić 2026 says processing speed improved but gives no between-group number. Even a clear win makes it 2 benefits of 9 trials, still a C."
+  },
+  {
+   "line": "Okamura 2015 (sleep pilot in female students, 10.1016/j.pmu.2015.03.006) has no ",
+   "verdict": "accept",
+   "note": "No readable result. Sleep Quality has 2 trials; one more small pilot leaves it a D."
+  },
+  {
+   "line": "Daoust 2026 collected daily stress and focus ratings but its text reports no res",
+   "verdict": "settled",
+   "note": "Confirmed in full text: no stress or focus result is reported. Motivation improved faster on placebo."
+  },
+  {
+   "line": "Finished but unpublished trials found on ClinicalTrials.gov: NCT07405957 (87 adu",
+   "verdict": "accept",
+   "note": "A quick OpenAlex and PubMed look found no published paper from them. Nothing to add yet."
+  },
+  {
+   "line": "The severe reactions row rests on two reports. A third paper, on a work-related ",
+   "verdict": "accept",
+   "note": "Maes 1999 has no abstract in PubMed. A work-related skin rash would not change the Caution."
+  },
+  {
+   "line": "The label study is not peer reviewed and comes from a seller. We found trade pre",
+   "verdict": "accept",
+   "note": "Numbers match the dataset record. The page names the seller and says it only read labels."
+  },
+  {
+   "line": "The severe allergic reaction is cited through ALSUntangled 2024. The original me",
+   "verdict": "accept",
+   "note": "The review abstract states the case plainly, and the Caution holds on the lung case too."
+  },
+  {
+   "line": "Online posts about lost sex drive: we searched for a human case report and found",
+   "verdict": "accept",
+   "note": "PubMed case-report search again found no such human case. Leaving it out is right."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.sciencedirect.com/science/article/pii/S1756464624001221",
+   "would_settle": "Whether Černelič-Bizjak 2024 beat placebo. Cognition stays a C either way.",
+   "matters": false
+  },
+  {
+   "url": "https://www.mdpi.com/2072-6643/18/24/4233",
+   "would_settle": "How Talón 2026 codes each lion's mane trial against placebo.",
+   "matters": false
+  },
+  {
+   "url": "https://doi.org/10.53941/fm.2026.100009",
+   "would_settle": "What the Ninyo 2026 limited meta-analysis pooled. Its abstract says only 3 human trials and that benefit in people is unconfirmed.",
+   "matters": false
+  },
+  {
+   "url": "https://www.jstage.jst.go.jp/article/internalmedicine1992/42/12/42_12_1219/_article",
+   "would_settle": "More detail on the 2003 lung case. The abstract already supports the page.",
+   "matters": false
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Full text read. The main score (GAD-7) shows a gap for the blend only against lion's mane alone (4.16 vs 6.50 at day 28). Wins over placebo showed up only on second-line scores and did not survive correction. Kept the row's first two sentences and replaced the last one. Lion's mane alone still has no win, so the D stands.",
+   "evidence_pmids": [
+    "42978868"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "The abstract says the 24 were split. The table in Menon 2025 gives the exact split, 12 on lion's mane and 12 on placebo, so the page now says 12 took it instead of 'some were on placebo'.",
+   "evidence_pmids": [
+    "36582308",
+    "40959699"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "partly",
+   "why": "Cancer added to the ask-first line. The better reason was already in our sources: the man whose nerve pain got worse had it from chemo for lymphoma (full text), so the line now says so. The liver case is read as an abstract only and its authors point to the Agaricus, so it backs asking the care team but the page makes no liver claim.",
+   "evidence_pmids": [
+    "39223928",
+    "41343054"
+   ]
+  }
+ ],
+ "second_reader_notes": "Settled lines checked and removed: Menon 2025 gives a before-to-after gain in the intervention group and says it could not do a meta-analysis; Daoust 2026 reports no stress or focus result. No grade, number of studies or effect changed. Scite is out of its monthly calls, so Strobbe 2025 and Grozier 2022 could not be opened in full."
+}

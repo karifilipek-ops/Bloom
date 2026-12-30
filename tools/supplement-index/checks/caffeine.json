@@ -1,0 +1,615 @@
+{
+ "slug": "caffeine",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "31027203",
+   "who": "Stein 2019 (caffeine and CrossFit)",
+   "in": "none of ours",
+   "effect_on_us": "None. Not in any pool we could open, not cited by us."
+  },
+  {
+   "pmid": "35036429",
+   "who": "Yu 2022 (heart rhythm and fitness)",
+   "in": "none of ours",
+   "effect_on_us": "None. Not in any pool we could open, not cited by us."
+  },
+  {
+   "pmid": "38215733",
+   "who": "Tuma 2024 (how the body clears caffeine)",
+   "in": "none of ours",
+   "effect_on_us": "None. Not in any pool we could open, not cited by us."
+  },
+  {
+   "pmid": "34120108",
+   "who": "Fernandes 2021 (review of soccer supplements)",
+   "in": "none of ours",
+   "effect_on_us": "None. We don't cite it."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "42356375",
+   "doi": "10.3390/nu18121989",
+   "how": "full_text",
+   "for": "Endurance B",
+   "confirms": true,
+   "note": "48 studies, 2.18% faster."
+  },
+  {
+   "pmid": "39170391",
+   "doi": "10.1016/j.heliyon.2024.e35025",
+   "how": "full_text",
+   "for": "Muscle Strength B, Muscle Endurance B",
+   "confirms": false,
+   "note": "Sizes match. Only 4 of its 9 meta-analyses measured endurance (c7, c8)."
+  },
+  {
+   "pmid": "38674836",
+   "doi": "10.3390/nu16081146",
+   "how": "full_text",
+   "for": "Muscle Strength B",
+   "confirms": true,
+   "note": "14 trials; no clear gain in women in this one."
+  },
+  {
+   "pmid": "41127092",
+   "doi": "10.3389/fnut.2025.1686283",
+   "how": "full_text",
+   "for": "Power Output B",
+   "confirms": true,
+   "note": "Bar speed 0.42, power 0.21; smaller in women; matches."
+  },
+  {
+   "pmid": "41228548",
+   "doi": "10.3390/nu17213475",
+   "how": "full_text",
+   "for": "Sprint Performance B",
+   "confirms": true,
+   "note": "13 studies; clear only at 6 mg per kg or more."
+  },
+  {
+   "pmid": "43101109",
+   "doi": "10.3389/fnut.2026.1943680",
+   "how": "full_text",
+   "for": "Sprint Performance B, Muscle Strength B",
+   "confirms": true,
+   "note": "Women's strength gain was no smaller than men's (c4 to c6)."
+  },
+  {
+   "pmid": "43208605",
+   "doi": "10.7717/peerj.22051",
+   "how": "full_text",
+   "for": "Cognition C",
+   "confirms": true,
+   "note": "Working memory 0.09, not clear, 21 studies."
+  },
+  {
+   "pmid": "42761483",
+   "doi": "10.3389/fnut.2026.1893033",
+   "how": "full_text",
+   "for": "Alertness B",
+   "confirms": true,
+   "note": "7 military trials, vigilance 0.73."
+  },
+  {
+   "pmid": "43022033",
+   "doi": "10.3389/fnut.2026.1950050",
+   "how": "full_text",
+   "for": "Anxiety Caution",
+   "confirms": true,
+   "note": "12 trials, very low certainty, clear only past 200 mg."
+  },
+  {
+   "pmid": "42823978",
+   "doi": "10.3389/fphys.2026.1960237",
+   "how": "full_text",
+   "for": "Recovery C, Muscle Soreness C",
+   "confirms": true,
+   "note": "Small, shaky functional gain; soreness not clear."
+  },
+  {
+   "pmid": "43012808",
+   "doi": "10.1097/MD.0000000000051196",
+   "how": "full_text",
+   "for": "Muscle Soreness C",
+   "confirms": true,
+   "note": "4 of 6 helped."
+  },
+  {
+   "pmid": "42591203",
+   "doi": "10.3389/fphys.2026.1892370",
+   "how": "full_text",
+   "for": "Muscle Strength, women",
+   "confirms": false,
+   "note": "New. Small gain in women, low certainty."
+  },
+  {
+   "pmid": "42714767",
+   "doi": "10.1186/s40798-026-01104-y",
+   "how": "full_text",
+   "for": "Caffeine gum",
+   "confirms": false,
+   "note": "New. 25 studies, trivial gain, timing made no difference."
+  },
+  {
+   "pmid": "41918248",
+   "doi": "10.1080/15502783.2026.2650339",
+   "how": "full_text",
+   "for": "Paraxanthine",
+   "confirms": false,
+   "note": "New. University trial in 14 rowers, no clear gain alone."
+  },
+  {
+   "pmid": "21366839",
+   "doi": "10.1111/j.1467-789X.2011.00862.x",
+   "how": "abstract",
+   "for": "Metabolic Rate B",
+   "confirms": false,
+   "note": "Numbers match the page, but the dose slope is under the trivial line at normal doses (c1)."
+  },
+  {
+   "pmid": "41124973",
+   "doi": "10.1016/j.sleep.2025.106874",
+   "how": "abstract",
+   "for": "Sleep Quality F, Falling Asleep F",
+   "confirms": true,
+   "note": "22 trials, 34.67 minutes less sleep."
+  },
+  {
+   "pmid": "36870101",
+   "doi": "10.1016/j.smrv.2023.101764",
+   "how": "abstract",
+   "for": "Sleep Quality F, dosing",
+   "confirms": true,
+   "note": "45 minutes less; 8.8 and 13.2 hour cut-offs match."
+  },
+  {
+   "pmid": "38057002",
+   "doi": "10.1016/j.clnesp.2023.09.923",
+   "how": "abstract",
+   "for": "Blood Pressure Caution",
+   "confirms": true,
+   "note": "8 studies, +1.94 and +1.66 mmHg."
+  },
+  {
+   "pmid": "28872376",
+   "doi": "10.1123/ijspp.2017-0312",
+   "how": "abstract",
+   "for": "Heart Rate Caution, Fatigue B",
+   "confirms": true,
+   "note": "26 trials; no change in heart rate, effort down 0.8 points."
+  },
+  {
+   "pmid": "42033594",
+   "doi": "10.1007/s40279-026-02441-4",
+   "how": "abstract",
+   "for": "Heart Rate Caution, Headaches C",
+   "confirms": true,
+   "note": "Racing heart and headache odds match, both rise with dose."
+  },
+  {
+   "pmid": "15773860",
+   "doi": "10.1111/j.1600-0838.2005.00445.x",
+   "how": "abstract",
+   "for": "Fatigue B",
+   "confirms": true,
+   "note": "21 studies, effort 5.6% lower."
+  },
+  {
+   "pmid": "40335666",
+   "doi": "10.1007/s00213-025-06775-1",
+   "how": "abstract",
+   "for": "Alertness B, Reaction Time B",
+   "confirms": true,
+   "note": "31 trials, 1455 people, about 0.27 and 0.28."
+  },
+  {
+   "pmid": "42591203",
+   "doi": "10.3389/fphys.2026.1892370",
+   "how": "full_text",
+   "for": "Muscle Strength, women (c4 to c6), second reader",
+   "confirms": true,
+   "note": "13 trials in women, maximal strength g 0.17 (0.06 to 0.29), low GRADE. Same size as the umbrella's 0.18."
+  },
+  {
+   "pmid": "43101109",
+   "doi": "10.3389/fnut.2026.1943680",
+   "how": "full_text",
+   "for": "Muscle Strength, women (c4 to c6), second reader",
+   "confirms": true,
+   "note": "Male g 0.17, female g 0.40, both significant; the formal sex interaction was not significant."
+  },
+  {
+   "pmid": "38674836",
+   "doi": "10.3390/nu16081146",
+   "how": "full_text",
+   "for": "Muscle Strength, women (c5), second reader",
+   "confirms": true,
+   "note": "The capsule review is the only one against: women WMD 2.14 (-1.22 to 5.51), 3 female studies."
+  },
+  {
+   "pmid": "39170391",
+   "doi": "10.1016/j.heliyon.2024.e35025",
+   "how": "full_text",
+   "for": "Muscle Endurance counts (c7, c8), second reader",
+   "confirms": true,
+   "note": "9 meta-analyses for strength, 4 for endurance (835 people). Table 3 confirms the endurance pool is 4."
+  },
+  {
+   "pmid": "42714767",
+   "doi": "10.1186/s40798-026-01104-y",
+   "how": "full_text",
+   "for": "Caffeine gum (c9), second reader",
+   "confirms": true,
+   "note": "25 studies, SMD 0.195 trivial, GRADE low; 10 min chewing helped, 5 min didn't; timing p = 0.683; dose slope p = 0.031; 2 to 4 mg per kg most common."
+  },
+  {
+   "pmid": "41918248",
+   "doi": "10.1080/15502783.2026.2650339",
+   "how": "full_text",
+   "for": "Paraxanthine (c10), second reader",
+   "confirms": true,
+   "note": "14 male university rowers, 200 mg each. All ten authors list university sport science departments. Caffeine alone was not clear either."
+  },
+  {
+   "pmid": "21366839",
+   "doi": "10.1111/j.1467-789X.2011.00862.x",
+   "how": "abstract",
+   "for": "Metabolic Rate (c1 to c3), second reader",
+   "confirms": false,
+   "note": "Scite and the publisher both refuse the full text, so the doses behind the 429 kJ average could not be checked. Abstract gives both numbers."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/metabolic-rate/grade",
+   "now": "B",
+   "should_be": "D",
+   "why": "The rubric now has a line for this outcome: under 50 extra calories a day is trivial, and trivial is a D. The review's caffeine-only slope gives about 21 kcal at 200 mg and 42 at 400 mg, the most we call safe. The 103 kcal average is over the line, but the slope only reaches 103 kcal near 980 mg. Our own text and the fat burner myth already say it barely moves the needle. Set effect to trivial with it (c2). If the second checker counts the 103 kcal average as a good pool over the line, the rubric gives low consistency and a C. B isn't available either way.",
+   "kind": "grade",
+   "evidence": [
+    {
+     "pmid": "21366839",
+     "doi": "10.1111/j.1467-789X.2011.00862.x",
+     "quote": "0.44 kJ mg(-1) (P < 0.001) and 0.01 g mg(-1) (P < 0.05) for caffeine-only"
+    },
+    {
+     "pmid": "21366839",
+     "doi": "10.1111/j.1467-789X.2011.00862.x",
+     "quote": "The catechin-caffeine mixtures and caffeine-only supplementation increased energy expenditure significantly over 24 h (428.0 kJ (4.7%); P < 0.001 and 429.1 kJ (4.8%); P < 0.001, respectively)."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/metabolic-rate/effect",
+   "now": "small",
+   "should_be": "trivial",
+   "why": "Goes with c1: at 200 to 400 mg the extra burn is below the 50 kcal line.",
+   "kind": "grade",
+   "evidence": [
+    {
+     "pmid": "21366839",
+     "doi": "10.1111/j.1467-789X.2011.00862.x",
+     "quote": "0.44 kJ mg(-1) (P < 0.001) and 0.01 g mg(-1) (P < 0.05) for caffeine-only"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/metabolic-rate/grade_reason",
+   "now": "The trials agree that caffeine raises calorie burn. But there are only 6 studies, and the effect is small.",
+   "should_be": "The trials agree that caffeine raises calorie burn. But at a normal dose it's only about 20 to 40 calories a day, too little to notice.",
+   "why": "Goes with c1.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "21366839",
+     "doi": "10.1111/j.1467-789X.2011.00862.x",
+     "quote": "0.44 kJ mg(-1) (P < 0.001) and 0.01 g mg(-1) (P < 0.05) for caffeine-only"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/muscle-strength/grade_reason",
+   "now": "Several reviews agree on a small gain. But it shows up in some muscles and not others, and it's clearer in men than in women.",
+   "should_be": "Several reviews agree on a small gain. But it shows up in some muscles and not others, and trials vary.",
+   "why": "'Clearer in men than in women' rests on one review of capsules. Two 2026 reviews and the umbrella review we cite point the other way.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "42591203",
+     "doi": "10.3389/fphys.2026.1892370",
+     "quote": "Compared with placebo, caffeine produced a small favorable effect on maximal strength (k = 33, studies = 13, g = 0.17, 95% CI 0.06 to 0.29; PI −0.11 to 0.46; CR2 p = 0.020; GRADE low)."
+    },
+    {
+     "pmid": "43101109",
+     "doi": "10.3389/fnut.2026.1943680",
+     "quote": "Both males (g = 0.17) and females (g = 0.40) showed significant within-subgroup estimates."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows/muscle-strength/groups/0/finding",
+   "now": "In the capsule trials, the gain was clear in men and not clear in women.",
+   "should_be": "Reviews disagree. In the capsule trials, the gain wasn't clear in women. But a 2026 review of 13 trials in women found a small gain, about the same size as in everyone else.",
+   "why": "A woman reading this row would think caffeine probably doesn't help her strength. The newest and largest look at women says it does, a little (low certainty).",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "42591203",
+     "doi": "10.3389/fphys.2026.1892370",
+     "quote": "Compared with placebo, caffeine produced a small favorable effect on maximal strength (k = 33, studies = 13, g = 0.17, 95% CI 0.06 to 0.29; PI −0.11 to 0.46; CR2 p = 0.020; GRADE low)."
+    },
+    {
+     "pmid": "43101109",
+     "doi": "10.3389/fnut.2026.1943680",
+     "quote": "Both males (g = 0.17) and females (g = 0.40) showed significant within-subgroup estimates."
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "where": "rows/muscle-strength/plain_english",
+   "now": "Caffeine adds a little to your max, not a lot. The clearest gain is in the muscles that straighten your knee, at about 7%. Forearm and hamstring strength didn't improve. In trials of caffeine capsules, the gain was clear in men but not in women.",
+   "should_be": "Caffeine adds a little to your max, not a lot. The clearest gain is in the muscles that straighten your knee, at about 7%. Forearm and hamstring strength didn't improve. Women seem to gain about as much as men, though one review of capsules didn't find that.",
+   "why": "Same reason as c5. The review of women should be added to sources (PMID 42591203, full text read).",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "42591203",
+     "doi": "10.3389/fphys.2026.1892370",
+     "quote": "Compared with placebo, caffeine produced a small favorable effect on maximal strength (k = 33, studies = 13, g = 0.17, 95% CI 0.06 to 0.29; PI −0.11 to 0.46; CR2 p = 0.020; GRADE low)."
+    },
+    {
+     "pmid": "43101109",
+     "doi": "10.3389/fnut.2026.1943680",
+     "quote": "Both males (g = 0.17) and females (g = 0.40) showed significant within-subgroup estimates."
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "where": "rows/muscle-endurance/studies_basis",
+   "now": "23 muscular endurance trials in the dedicated strength and endurance meta-analysis. The standardized 0.30 comes from an umbrella of 9 meta-analyses, and the bench press repetitions from 15 trials.",
+   "should_be": "23 muscular endurance trials in the dedicated strength and endurance meta-analysis. The standardized 0.30 comes from the 4 meta-analyses in an umbrella review that measured muscle endurance, and the bench press repetitions from 15 trials.",
+   "why": "The umbrella review has 9 meta-analyses in all; only 4 measured endurance.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "39170391",
+     "doi": "10.1016/j.heliyon.2024.e35025",
+     "quote": "4 studies evaluated muscular endurance [[18], [20], [24], [31]], meeting the inclusion criteria based on the PICO framework"
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "where": "rows/muscle-endurance/effect_number",
+   "now": "Standardized effect 0.28 across 23 trials, and 0.30 (95% CI 0.21 to 0.38) across 9 meta-analyses; bench press 0.87 more repetitions (95% CI 0.33 to 1.41, 15 trials); open end-point tests about 18% better (effect size 0.37)",
+   "should_be": "Standardized effect 0.28 across 23 trials, and 0.30 (95% CI 0.21 to 0.38) across 4 meta-analyses; bench press 0.87 more repetitions (95% CI 0.33 to 1.41, 15 trials); open end-point tests about 18% better (effect size 0.37)",
+   "why": "Same as c7.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "39170391",
+     "doi": "10.1016/j.heliyon.2024.e35025",
+     "quote": "4 studies evaluated muscular endurance [[18], [20], [24], [31]], meeting the inclusion criteria based on the PICO framework"
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "where": "forms/2/what_we_know",
+   "now": "Good if you're short on time. Across 14 studies, it gave trained people a small boost when they chewed it within 15 minutes of starting. Chewed earlier than that, it didn't clearly help. Aim for about 210 mg (3 mg per kg), since smaller doses didn't clearly work.",
+   "should_be": "Good if you're short on time. Across 25 studies, it gave a very small boost, mostly in trained people. Chewing it for 10 minutes clearly helped, and 5 minutes didn't. Most trials used about 140 to 280 mg (2 to 4 mg per kg). An older review found it worked best within 15 minutes of starting, but the newer one found timing made no clear difference.",
+   "why": "A 2026 review with 25 studies replaces the 14-study one. It calls the gain trivial, rates certainty low, and doesn't back the claim that gum chewed earlier fails. Add it as a source; keep the older one for the 15 minute line.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "42714767",
+     "doi": "10.1186/s40798-026-01104-y",
+     "quote": "Caffeine gum produced a trivial but significant improvement in physical performance (SMD = 0.195, 95% CI [0.115, 0.275], p = 0.001; GRADE: low)"
+    },
+    {
+     "pmid": "42714767",
+     "doi": "10.1186/s40798-026-01104-y",
+     "quote": "the timing of caffeine administration relative to exercise had no effect (p = 0.683)"
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "where": "forms/4/what_we_know",
+   "now": "Your body makes this when it breaks down caffeine. It's also sold as a caffeine alternative. Two small trials (12 and 13 people) found 200 mg helped with attention and reaction time. People who work for the company that sells it helped run both, and we found no independent trial.",
+   "should_be": "Your body makes this when it breaks down caffeine. It's also sold as a caffeine alternative. Two small trials (12 and 13 people) found 200 mg helped with attention and reaction time. People who work for the company that sells it helped run both. A 2026 trial by university teams gave 200 mg to 14 rowers, and it didn't clearly make them faster.",
+   "why": "'We found no independent trial' is out of date. All ten authors of the rowing trial list university departments. Add it as a source.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "41918248",
+     "doi": "10.1080/15502783.2026.2650339",
+     "quote": "the present findings do not support paraxanthine as a standalone ergogenic substitute for caffeine in terms of performance enhancement"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Endurance is B, small, as signed off: about 2.2% faster time trials and a standa",
+   "verdict": "accept",
+   "note": "Read Martins 2026 in full: 48 studies, 2.18% faster, small standardized effect. B holds. The trial count for 3 mg per kg or less is 16 in its text and 17 in one figure, which changes nothing."
+  },
+  {
+   "line": "Blood Pressure is a safety row graded Caution, by the lead's decision. The two p",
+   "verdict": "accept",
+   "note": "Average rise is 1.94 mmHg in the 2023 pool and 4.16 in the older caffeine-only pool, bigger past 400 mg. Caution fits a harm that grows with dose."
+  },
+  {
+   "line": "Metabolic Rate: an earlier draft said a typical dose burns about 100 extra calor",
+   "verdict": "settled",
+   "note": "Settled as C, not D: pooled 103 kcal keeps the effect small, the dose slope makes consistency low. See decision c1."
+  },
+  {
+   "line": "Doses above 6 mg per kg: the five time trials at 9 mg per kg had 7 to 13 people ",
+   "verdict": "accept",
+   "note": "Martins 2026 found no trials above 6 mg per kg that met its rules, so nothing newer settles it. The page is right not to push higher doses."
+  },
+  {
+   "line": "Three benefit rows carry an F (Sleep Quality, Falling Asleep, Anxiety). That is ",
+   "verdict": "settled",
+   "note": "Two rows carry an F now, not three: Anxiety is a Caution safety row. Sleep Quality and Falling Asleep are over the size lines (35 to 45 minutes less sleep; 8 to 9 minutes to fall asleep). Reword or drop this line."
+  },
+  {
+   "line": "Scite check pending: its free call limit was reached until 2026-12-24. All cited",
+   "verdict": "settled",
+   "note": "All sources were compared with the whole Retraction Watch database on 2026-12-29."
+  },
+  {
+   "line": "Sprint Performance stays B, now on the 2026 team-sport review: one-off sprints s",
+   "verdict": "accept",
+   "note": "Read both 2026 reviews in full. Sprint time g -0.34 in 17 studies, rated high certainty. B holds."
+  },
+  {
+   "line": "Heart Rate counts 26 trials, from the submaximal exercise review whose heart rat",
+   "verdict": "accept",
+   "note": "The count matches the review's 26 trials with 207 people in the heart rate analysis. The row says plainly that the racing heart part is self-reported."
+  },
+  {
+   "line": "Alertness and Reaction Time both count 31. The attention meta-analysis pooled on",
+   "verdict": "accept",
+   "note": "Correct per-outcome counts: 31 trials for attention, 22 for sleep, checked against the abstracts."
+  },
+  {
+   "line": "Muscle Soreness stays C. The six soreness trials split 4 to 2, which is a real d",
+   "verdict": "accept",
+   "note": "Mercan 2026 read in full: 6 soreness trials, 4 helped and 2 didn't. Split trials are a C."
+  },
+  {
+   "line": "Body Fat is D, not C. The 13-trial dose-response meta-analysis is significant bu",
+   "verdict": "accept",
+   "note": "The only pool gives a slope with I-squared 94% and no kilograms. D is the safe call."
+  },
+  {
+   "line": "We dropped the Hydration row. It said the same thing as the first myth, in the s",
+   "verdict": "accept",
+   "note": "No visitor is told anything wrong by leaving it out."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://clinicalnutritionespen.com/article/S240545772302154X/pdf",
+   "would_settle": "Whether the 8 blood pressure trials include any retracted one. The abstract already supports Caution.",
+   "matters": false
+  },
+  {
+   "url": "https://research.stmarys.ac.uk/id/eprint/1749/1/Meta%20Analysis.pdf",
+   "would_settle": "How many of the 26 trials measured heart rate.",
+   "matters": false
+  },
+  {
+   "url": "https://www.sciencedirect.com/science/article/pii/S1087079223000205",
+   "would_settle": "How many of the 24 sleep studies fed each figure.",
+   "matters": false
+  },
+  {
+   "url": "https://dspace.library.uu.nl/handle/1874/12512",
+   "would_settle": "The older blood pressure review's trial list.",
+   "matters": false
+  }
+ ],
+ "grades": "Metabolic Rate B to C (clears the 50 kcal line only above 400 mg a day, so consistency is low). All other grades hold.",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "partly",
+   "why": "B is gone, but the evidence doesn't reach D. The rubric grades on the main pooled result for the row, and that is the review's caffeine-only average of 429 kJ (about 103 kcal), which sits above the 50 kcal trivial line, so the effect stays small. What the same review's slope does show is that the line is only cleared above the 400 mg a day we call safe (about 21 kcal at 200 mg, 42 at 400). That is the rubric's 'clears the line only in a subgroup' case: consistency low, which gives C. Applied as grade C with consistency low.",
+   "evidence_pmids": [
+    "21366839"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "refused",
+   "why": "The pooled number is clear and above the trivial line, and the rubric says to use the main pooled result for the row's group. Calling 103 kcal trivial would also clash with green-tea-extract, where the same 103 kcal figure is reported as the caffeine effect and only the 38 kcal EGCG-alone pool is graded trivial. Effect stays small.",
+   "evidence_pmids": [
+    "21366839"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "partly",
+   "why": "Wording applied, reworded for C rather than D: the row now says the burn only clears our 50 calorie line above 400 mg a day, and gives 20 to 40 calories at 200 to 400 mg. Both figures follow from the review's 0.44 kJ per mg slope.",
+   "evidence_pmids": [
+    "21366839"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "'Clearer in men than in women' rests on one capsule review. Two 2026 reviews and the umbrella's own female subgroup all find a clear gain in women, and no review found a significant sex interaction. Applied.",
+   "evidence_pmids": [
+    "42591203",
+    "43101109",
+    "39170391",
+    "38674836"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "Read Liang 2026 in full: 13 trials in women, g 0.17 (0.06 to 0.29), the same size as the umbrella's 0.18 for everyone. The capsule review's null in women stays in the row, as disagreement rather than the answer. Applied.",
+   "evidence_pmids": [
+    "42591203",
+    "38674836"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "confirmed",
+   "why": "Same evidence as c5, and a woman reading the old sentence would have concluded caffeine probably does nothing for her strength. Applied, with Liang 2026 added to the row's sources.",
+   "evidence_pmids": [
+    "42591203",
+    "43101109"
+   ]
+  },
+  {
+   "id": "c7",
+   "verdict": "confirmed",
+   "why": "The umbrella's own results section and Table 3 say 4 meta-analyses (835 participants) fed the endurance pool; the 9 is the strength pool. Applied.",
+   "evidence_pmids": [
+    "39170391"
+   ]
+  },
+  {
+   "id": "c8",
+   "verdict": "confirmed",
+   "why": "Same as c7. The 0.30 (0.21 to 0.38) belongs to the 4 endurance meta-analyses. Applied.",
+   "evidence_pmids": [
+    "39170391"
+   ]
+  },
+  {
+   "id": "c9",
+   "verdict": "confirmed",
+   "why": "The 2026 review of 25 studies replaces the 14-study one and contradicts the old timing claim outright (p = 0.683). Its own figures back every part of the new text: trivial SMD 0.195 at low certainty, trained only, 10 minutes of chewing and not 5, doses mostly 2 to 4 mg per kg. Applied, and the dosing timing line was reworded to match so the page says one thing.",
+   "evidence_pmids": [
+    "42714767",
+    "35239468"
+   ]
+  },
+  {
+   "id": "c10",
+   "verdict": "confirmed",
+   "why": "'We found no independent trial' is no longer true: all ten authors of the 2026 rowing trial list university departments, and 200 mg of paraxanthine alone did not clearly improve the 2000 m time. Applied.",
+   "evidence_pmids": [
+    "41918248"
+   ]
+  }
+ ],
+ "updated": "2026-12-29"
+}

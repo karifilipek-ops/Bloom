@@ -15,6 +15,7 @@ how-long-should-i-diet-calculator/index.html
 fiber-calculator/                       Fiber calculator (see "Fiber Calculator" below)
 where-do-you-rank/                      Percentile rank on 13 tests (see "Where Do You Rank?" below)
 workout-tracker/index.html              Workout tracker (mobile-first, saves on device)
+supplement-research-index/              Supplement Research Index: 62 supplements graded on human research (see below)
 habits/                                 Bodymath Habits, the members' habit tracker (see "Habits" below)
 supplement-check/                       Supplement Check: has a supplement been independently tested? (see below)
 assets/css/site.css                     All styles (colors at the top in :root)
@@ -97,6 +98,27 @@ JSON in `supplement-check/data/`, generated from the NIH Dietary Supplement Labe
 - `.github/workflows/supplement-check.yml`: tests on every change, plus a weekly NIH sync that commits refreshed data.
 - `supplement-check/docs/`: source availability report and data-access outreach drafts.
 - `vercel.json`: cache headers for the search data.
+
+## Supplement Research Index
+
+`/supplement-research-index/` compares 62 supplements on what human research shows: an index with a graph, a search and a table by goal, and
+one screen per supplement (`#creatine`). Built from Tony's approved design 04 (Dec 2026) with the page trips and motion of Where Do You Rank.
+
+| File | What it does |
+|---|---|
+| `supplement-research-index/index.html` | The page. The part between the `sx-home` marks is generated, so the first screen is there before any script |
+| `supplement-research-index/sx-view.js` | Draws every screen as HTML, in the browser and in Node: `SXView(data)` |
+| `supplement-research-index/sx.js`, `sx.css` | What happens when things are pressed, history, sheets and motion; every rule is scoped to `body.sx` |
+| `supplement-research-index/data/` | `index.js` (the list and the table of grades) and one file per supplement. Generated: never edit by hand |
+| `tools/supplement-index/` | The research itself (`data/`, `claims.json`, `RUBRIC.md`), PubMed totals (`counts.json`), and `site-copy.json`: each supplement's summary, other names, abbreviation and its tint |
+| `tools/supplement-index/build-site.js` | Writes the page's data and first screen. Run it after changing the research, the copy or `sx-view.js` |
+| `tools/supplement-index/site-demo/` | The design's 32 screens with its sample data, for comparing with the design. Never deployed |
+| `tests/supplement-index.test.js`, `tests/supplement-index.browser.js` | The page's data against the research; every way around the tool on a phone and a computer |
+
+"Human studies" on the index is one PubMed count per supplement, never a sum of its outcomes. A "+" means that search found fewer studies than
+a single outcome's review pooled, so the larger number is shown as a minimum. "Supported outcomes" are benefits graded A or B; safety questions aren't counted.
+The graph shows 18 well-known supplements (`AROUND` in `build-site.js`). Height is the strength of a supplement's three best benefits (grade times effect
+size, without blood markers), so one big, well-proven benefit counts for more than many small ones.
 
 ## Where Do You Rank?
 

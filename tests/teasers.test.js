@@ -15,10 +15,10 @@ const group = (id) => home.slice(home.indexOf('aria-labelledby="' + id + '"'), h
 const links = (id) => [...group(id).matchAll(/<a class="(tile|soon)[^"]*"[^>]*href="([^"]+)"/g)].map((m) => m[1] + " " + m[2]).join(" | ");
 
 check("both teaser pages exist", ["coming-soon/trending-weight-tracker/index.html", "coming-soon/habit-tracker/index.html"].every((p) => fs.existsSync(path.join(root, p))));
-check("Nutrition: its tiles, in order", links("g-nutrition") === "tile /calorie-calculator-tdee/ | tile /protein-calculator-1/ | tile /fiber-calculator/ | tile /how-long-should-i-diet-calculator/ | tile /trending-weight-tracker/");
+check("Nutrition: its tiles, in order", links("g-nutrition") === "tile /calorie-calculator-tdee/ | tile /protein-calculator-1/ | tile /fiber-calculator/ | tile /how-long-should-i-diet-calculator/ | tile /trending-weight-tracker/ | tile /supplement-research-index/");
 check("Training: its tiles, in order", links("g-training") === "tile /where-do-you-rank/ | tile /vo2-max-calculator/ | tile /1-rep-max-calculator/ | tile /muscle-gain-potential-calculator/");
-check("Coming soon: three rows, weight first, and every tool is in one of the three sections",
-  links("g-soon") === "soon /coming-soon/trending-weight-tracker/ | soon /coming-soon/habit-tracker/ | soon /supplement-research-index/" && (home.match(/<a class="(tile|soon)/g) || []).length === 12);
+check("Coming soon: two rows, weight first, and every tool is in one of the three sections",
+  links("g-soon") === "soon /coming-soon/trending-weight-tracker/ | soon /coming-soon/habit-tracker/" && (home.match(/<a class="(tile|soon)/g) || []).length === 12);
 check("the real tracker tile is still there and still for accounts only", /<a class="tile" data-accounts hidden href="\/trending-weight-tracker\/"/.test(home));
 
 const weightTile = home.match(/<a [^>]*data-preview-tile="trending-weight-tracker"[^>]*>/)[0];

@@ -1,0 +1,283 @@
+{
+ "slug": "apple-cider-vinegar",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "38966098",
+   "who": "Abou-Khalil 2024 (retracted September 2025; weight loss in young people in Lebanon)",
+   "in": "Castagna 2025 (PMID 41010525), pooled and rated low risk of bias. Not in the umbrella review, Arjmandfard 2025 or Hadi 2021.",
+   "effect_on_us": "None. We leave it out of every count and number, never use the Castagna average, and tell visitors about the retraction. A PubMed search for warned vinegar papers found only this one in humans that matters (the others are a rat study and a head lice review)."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "42110393",
+   "doi": "10.1002/fsn3.71849",
+   "how": "full_text",
+   "for": "Body Weight, Blood Pressure, LDL, Triglycerides, Insulin Sensitivity",
+   "confirms": true,
+   "note": "Every pooled number and range on the page matches. Weight -1.06 kg, 12 trials, 918 people, certainty high. The retracted trial is not in it. Most trials inside were rated low quality."
+  },
+  {
+   "pmid": "39949546",
+   "doi": "10.3389/fnut.2025.1528383",
+   "how": "full_text",
+   "for": "Blood Glucose, Insulin Sensitivity",
+   "confirms": true,
+   "note": "Fasting sugar -21.929 mg/dL (-29.19 to -14.67), 7 trials, 463 people, certainty moderate. 5 of 7 trials high risk of bias, 4 not blinded. Result held when any one trial was removed."
+  },
+  {
+   "pmid": "34187442",
+   "doi": "10.1186/s12906-021-03351-w",
+   "how": "full_text",
+   "for": "LDL, Triglycerides, Blood Glucose",
+   "confirms": true,
+   "note": "Numbers match. The no-diabetes figure comes from the two dose groups of one trial, as the page says."
+  },
+  {
+   "pmid": "41010525",
+   "doi": "10.3390/nu17183000",
+   "how": "full_text",
+   "for": "Body Weight (single trials)",
+   "confirms": true,
+   "note": "Still pools the retracted trial and rates it low risk of bias. We use it only to look up other trials, and those entries match."
+  },
+  {
+   "pmid": "41789013",
+   "doi": "10.1136/bmjnph-2023-000823ret",
+   "how": "full_text",
+   "for": "the 15 lb myth",
+   "confirms": true,
+   "note": "The reasons for the retraction match the page."
+  },
+  {
+   "pmid": "38028980",
+   "doi": "10.3389/fcdhc.2023.1288786",
+   "how": "full_text",
+   "for": "Body Weight, Blood Glucose, LDL, Triglycerides, Blood Pressure, Insulin Sensitivity",
+   "confirms": true,
+   "note": "All six between-group results match our counts: weight p < 0.001, fasting sugar p = 0.09, LDL p < 0.001, top blood pressure p = 0.06, HOMA-IR worse p = 0.04."
+  },
+  {
+   "pmid": "42215584",
+   "doi": "10.1038/s41598-026-55087-7",
+   "how": "full_text",
+   "for": "Body Weight, Triglycerides, Blood Pressure, Insulin Sensitivity, LDL",
+   "confirms": true,
+   "note": "All between-group results match our counts. Capsules, all women also started metformin."
+  },
+  {
+   "pmid": "40666072",
+   "doi": "10.1093/omcr/omaf097",
+   "how": "full_text",
+   "for": "Liver Injury",
+   "confirms": true,
+   "note": "Dose, years, ALT 1,792 to 324 and the 5-day stay match."
+  },
+  {
+   "pmid": "39238884",
+   "doi": "10.14309/crj.0000000000001482",
+   "how": "full_text",
+   "for": "safety, pancreatitis",
+   "confirms": false,
+   "note": "The case matches, but the paper also names an earlier published case after liquid vinegar. See c1."
+  },
+  {
+   "pmid": "33014485",
+   "doi": "10.1155/2020/8861978",
+   "how": "full_text",
+   "for": "safety, new",
+   "confirms": false,
+   "note": "Severe acid build-up in a woman on a keto diet, apple cider vinegar and metformin. Not on the page. See c2."
+  },
+  {
+   "pmid": "33123342",
+   "doi": "10.1093/jscr/rjaa392",
+   "how": "full_text",
+   "for": "safety, new",
+   "confirms": true,
+   "note": "A 75-year-old who drank vinegar daily for 50 years had her food pipe rupture. Type of vinegar not given and the authors only suspect it. No change proposed: the page already warns about throat burns. Could be added."
+  },
+  {
+   "pmid": "31451249",
+   "doi": "10.1016/j.clnesp.2019.06.006",
+   "how": "abstract",
+   "for": "Blood Glucose, Blood Pressure, Insulin Sensitivity",
+   "confirms": true,
+   "note": "Matches. Same trial as Bashiri 2014 (same 62 finishers, same ages, shared author). No row counts both."
+  },
+  {
+   "pmid": "19661687",
+   "doi": "10.1271/bbb.90231",
+   "how": "abstract",
+   "for": "Body Weight, Triglycerides",
+   "confirms": true,
+   "note": "Matches. The full paper stayed closed."
+  },
+  {
+   "pmid": null,
+   "doi": null,
+   "how": "abstract",
+   "for": "Body Weight, Blood Pressure (Thinathayalan 2019, OpenAlex W2964016372)",
+   "confirms": true,
+   "note": "Only the bottom blood pressure number fell, compared before and after inside the vinegar group. Counted as none, which follows the rubric."
+  },
+  {
+   "pmid": "33297831",
+   "doi": "10.1089/jmf.2020.0108",
+   "how": "abstract",
+   "for": "Tooth Erosion",
+   "confirms": true,
+   "note": "Matches. The abstract just says vinegar."
+  },
+  {
+   "pmid": "37608660",
+   "doi": "10.2174/0929867331666230822102021",
+   "how": "abstract",
+   "for": "LDL, Triglycerides, Insulin Sensitivity",
+   "confirms": true,
+   "note": "Matches. It ended before the retracted trial came out."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "safety/side_effects (pancreatitis sentences only)",
+   "now": "Pancreatitis: one case, in an 84-year-old woman after 30 days of vinegar gummies. Her doctors ruled out her water pill, but one case can't prove the gummies did it.",
+   "should_be": "Pancreatitis: two cases. One was an 84-year-old woman after 30 days of vinegar gummies. The other person, mentioned in her report, had taken 2 tablespoons of vinegar a day for 2 weeks. Two cases can't prove the vinegar did it.",
+   "why": "The report we cite says there is an earlier published case after ordinary vinegar at the dose the page calls typical. \"One case\" understates it. That earlier paper (probably Varvarelis 2007, going by the reference list) could not be opened, so we only know what this report says.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "39238884",
+     "doi": "10.14309/crj.0000000000001482",
+     "quote": "there is a documented case where a patient developed acute pancreatitis after ingesting 2 tablespoons of acetic vinegar daily for 2 weeks"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "safety/talk_to_clinician_first (add before the gastroparesis sentence; add the source to safety/sources)",
+   "now": "No mention of keto diets or acid build-up. Next sentence: Skip it if you have diabetes with slow stomach emptying (gastroparesis).",
+   "should_be": "Ask first if you're on a keto diet too, especially if you take metformin or have kidney trouble. One 43-year-old woman with type 2 diabetes who combined a keto diet, regular apple cider vinegar and metformin ended up in the hospital with a dangerous build-up of acid in her blood. Her kidneys were also injured at the time, so the vinegar may have been only part of it. Skip it if you have diabetes with slow stomach emptying (gastroparesis).",
+   "why": "Keto plus apple cider vinegar is a common weight loss pairing, and this life-threatening case names apple cider vinegar. The page lists insulin, diabetes medicine and kidney disease but not the diet or this danger.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "33014485",
+     "doi": "10.1155/2020/8861978",
+     "quote": "all these factors worked in concert to promote unrestricted ketogenesis which led to life-threatening anion gap acidosis"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Scite check pending: its daily limit was used up. All cited DOIs matched in Open",
+   "verdict": "settled",
+   "note": "Our sources were compared with Retraction Watch on 2026-12-29. Mohammadpourhodki 2018 is also listed by three reviews opened today (as 2018 or 2019), so the trial exists."
+  },
+  {
+   "line": "Retracted trial: Abou-Khalil 2024 (doi 10.1136/bmjnph-2023-000823, PMID 38966098",
+   "verdict": "settled",
+   "note": "Notice read again. Castagna is used only to look up other trials. The umbrella review and Arjmandfard do not list the retracted trial in their text; Hadi, Tehrani and Sohouli came out before it."
+  },
+  {
+   "line": "Body Weight could be argued up. The umbrella review rates the certainty as high,",
+   "verdict": "accept",
+   "note": "Read in full: certainty high, 12 trials, two of other vinegars, most trials rated low quality. A small effect with weak trials stays a C. Even with a better quality mark it could only reach a B."
+  },
+  {
+   "line": "Kondo 2009: we couldn't open the full paper (this session's network settings blo",
+   "verdict": "accept",
+   "note": "The Japanese journal site is still blocked. The abstract supports what we count. Two reviews opened today class it as apple cider vinegar."
+  },
+  {
+   "line": "Hadi 2021 contradicts itself: its abstract says fasting blood sugar rose in heal",
+   "verdict": "accept",
+   "note": "Confirmed in the full text. The results section and its table agree with each other (-3.53), so using them is right."
+  },
+  {
+   "line": "Trials with no DOI or PMID, read as abstracts or through reviews, can't be liste",
+   "verdict": "accept",
+   "note": "A limit of the record. The page names the trials inside the rows."
+  },
+  {
+   "line": "Not counted because we couldn't see a clear between-group result or product: Gol",
+   "verdict": "accept",
+   "note": "Leaving them out is right under the rubric. None could move a letter."
+  },
+  {
+   "line": "The tooth wear trial (Anderson 2021) used red wine vinegar according to its regi",
+   "verdict": "accept",
+   "note": "The page says plainly that the tooth trial used red wine vinegar. The registry entry was not reopened."
+  },
+  {
+   "line": "The low potassium case (Lhotta 1998) has no abstract, so we only saw its title. ",
+   "verdict": "accept",
+   "note": "Still title only. The page says so and does not overstate it."
+  },
+  {
+   "line": "ConsumerLab's product tests reportedly found very different acetic acid levels i",
+   "verdict": "accept",
+   "note": "Not on the page, which is right."
+  },
+  {
+   "line": "Blood Glucose is graded C because 5 of the 7 pooled diabetes trials had a high r",
+   "verdict": "accept",
+   "note": "Read in full: 5 of 7 trials at high risk of bias, 4 unblinded, certainty moderate. The rubric allows either rating, and an older review of the same patients was not clear (33.0 lower to 0.5 higher). Zinc has the same inputs and is also a C. The page tells the reader why."
+  },
+  {
+   "line": "The trial Castagna 2025 lists as Roshan 2021 looks like Mahdavi-Roshan 2021, whi",
+   "verdict": "accept",
+   "note": "Left out with the reason given. A C either way."
+  },
+  {
+   "line": "Hadi 2021 lists the placebo in Panetta 2013 as a diluted balsamic vinegar drink.",
+   "verdict": "settled",
+   "note": "Confirmed: Hadi lists the comparison drink in Panetta as diluted balsamic vinegar. The LDL row already says so. LDL stays a D and Triglycerides a C without that trial."
+  },
+  {
+   "line": "Triglycerides aren't in the cut-off table. The row is 'mixed' because the trials",
+   "verdict": "settled",
+   "note": "The rubric now has a triglyceride line. The pooled drops (33.7 and 14.9 mg/dL) are both unclear and the trials split 4 to 3, so mixed and a C hold."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.jstage.jst.go.jp/article/bbb/73/8/73_90231/_pdf (also academic.oup.com)",
+   "would_settle": "Whether Kondo 2009 used apple cider vinegar, and its blood pressure, LDL and blood sugar results",
+   "matters": false
+  },
+  {
+   "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/j.1532-5415.2007.01403.x",
+   "would_settle": "Whether this is the earlier pancreatitis case, and what kind of vinegar it was",
+   "matters": false
+  },
+  {
+   "url": "Scite read_fulltext (monthly limit used up until 2027-01-24)",
+   "would_settle": "Full text of Kondo 2009, Khezri 2018, Anderson 2021 and Lhotta 1998",
+   "matters": false
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Full text read again. Alvarez 2024 does mention an earlier documented case after 2 tablespoons of vinegar a day for 2 weeks, so 'one case' was wrong. PubMed indexes Varvarelis 2007 (PMID 17979912), a case report, under acetic acid and pancreatitis, which fits, but it has no abstract and wasn't opened, so it isn't cited. Wording changed slightly to say the earlier case is known from her report.",
+   "evidence_pmids": [
+    "39238884",
+    "17979912"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "partly",
+   "why": "Full text read again. The case, the diet, the vinegar, the metformin, the kidney injury and the hospital stay (pH 7.15) are all there, and the authors blame the mix. The abstract says she took 'large quantities' of vinegar, which the proposed wording left out, so the page now says large, regular amounts. PubMed shows no notice on the paper, and a search found no second case. Still one case, so it stays a doctor-first warning, not a row.",
+   "evidence_pmids": [
+    "33014485"
+   ]
+  }
+ ]
+}

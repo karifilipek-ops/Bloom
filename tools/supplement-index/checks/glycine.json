@@ -1,0 +1,249 @@
+{
+ "slug": "glycine",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "29843553",
+   "who": "Abbas 2018, ferrous bis-glycinate vs ferrous glycine sulfate in pregnancy (retracted 2026-03-26, Retraction Watch file)",
+   "in": "none of ours",
+   "effect_on_us": "Not a glycine supplement trial (iron salts) and not an outcome on our page. Not in Soh 2024's table of 50 glycine studies, nor in any of our hand counts. Nothing changes."
+  },
+  {
+   "pmid": "21571595",
+   "who": "Shokeir 2011, oxytocin during hysteroscopy, glycine deficit as the measure (expression of concern 2020-06-29)",
+   "in": "none of ours",
+   "effect_on_us": "Surgical irrigation fluid, not oral glycine, and not an outcome we grade. Not cited by us. Nothing changes."
+  },
+  {
+   "pmid": "34853787",
+   "who": "Hou 2021, late-evening snack in hepatitis B cirrhosis (retracted; PubMed notice)",
+   "in": "none of ours",
+   "effect_on_us": "A carbohydrate snack trial that only measured plasma amino acids including glycine. Not a glycine supplement, not cited by us, not in Soh 2024."
+  },
+  {
+   "pmid": "27824899",
+   "who": "Heger 2016, sarcosine in prostate cancer cells and mice (retracted; PubMed notice)",
+   "in": "none of ours",
+   "effect_on_us": "Cell and animal work, not a human trial. Not cited by us."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "37851316",
+   "doi": "10.1007/s11357-023-00970-8",
+   "how": "full_text",
+   "for": "The review behind the Sleep Quality, Falling Asleep, Fatigue, Blood Glucose, Muscle Strength and Joint Pain rows: trial sizes, designs, doses and risk of bias",
+   "confirms": true,
+   "note": "Table 1 confirms Yamadera 2007 (crossover, n = 11, 73% female, 2 nights, 3 g 1 h before bed), Inagawa 2006 (crossover, n = 19, 100% female, 4 days, 3 g), Bannai 2012 (crossover, n = 10, 3 g, 3 nights), Gannon 2002 (n = 9), Cruz 2008 (38/36), Diaz-Flores 2013 (30/30, 15 g/d, 3 months), Antonio 2002 (n = 6, 0.3 g/kg). Every participant count and dose on our page matches. No crossover trial reached low risk of bias, which supports quality: serious_concerns on these rows."
+  },
+  {
+   "pmid": "22529837",
+   "doi": "10.3389/fneur.2012.00061",
+   "how": "full_text",
+   "for": "The Fatigue effect numbers and the Cognition reaction-time result",
+   "confirms": true,
+   "note": "VAS fatigue 33.6/35.4/51 on glycine vs 48.3/53.1/59.6 on placebo, treatment p = 0.022, post hoc clear only at 14:00; sleepiness p = 0.098; questionnaire total p = 0.080; day 3 nothing. PVT reaction time p = 0.003 (day 1) and p = 0.05 (day 3). Randomized single-blind crossover, 10 enrolled, 7 analysed, all Ajinomoto employees, Ajinomoto's own review board. All as our file states."
+  },
+  {
+   "pmid": "34519439",
+   "doi": "10.1002/jcsm.12780",
+   "how": "full_text",
+   "for": "The dialysis fat-free mass result quoted inside the Muscle Mass row",
+   "confirms": false,
+   "note": "The 0.27 is a mixed-model coefficient for BCAA vs glycine across all time points (kg/m2, 95% CI -0.43 to -0.10, p = 0.002), on bioelectrical impedance only. DXA lean body mass index showed no difference (-0.07, 95% CI -0.27 to 0.13, p = 0.520), and the authors say which part of fat-free mass moved is unclear. Our row reports it as '0.27 units higher after 4 months' and does not mention the null x-ray measure."
+  },
+  {
+   "pmid": "10587285",
+   "doi": "10.1097/00004714-199912000-00004",
+   "how": "abstract",
+   "for": "File 1999, the trial the Cognition C rests on",
+   "confirms": true,
+   "note": "Still abstract only: the three publisher hosts are blocked in this session. PubMed and OpenAlex records confirm the design (double-blind randomized crossover, students mean 20.7 y and middle-aged men mean 58.9 y) and the split result, and PubMed types it 'Research Support, Non-U.S. Gov't', but neither gives the dose, the placebo or the number of people. Our file's wording is honest about all three."
+  },
+  {
+   "doi": "10.11468/seikatsueisei.50.27",
+   "how": "abstract",
+   "for": "The 9 g safety study in safety.side_effects and the dose myth",
+   "confirms": true,
+   "note": "OpenAlex record gives the abstract verbatim: 9 g produced changes within physiological variation, non-serious digestive symptoms after the bedtime dose and no daytime sleepiness. All six authors are at Ajinomoto. The number of volunteers is still not stated anywhere we could open (J-Stage blocked)."
+  },
+  {
+   "doi": "10.1111/j.1479-8425.2007.00262.x",
+   "how": "abstract",
+   "for": "Yamadera 2007, behind Sleep Quality and the whole Falling Asleep row",
+   "confirms": true,
+   "note": "OpenAlex confirms it is CC-BY with a Wiley PDF, three of six authors at Ajinomoto, n = 11 (from Soh's table). The host is blocked here, so there are still no minutes for sleep latency. Our row says exactly that."
+  },
+  {
+   "pmid": "42687500",
+   "doi": "10.1080/19390211.2026.2726197",
+   "how": "abstract",
+   "for": "The newest review: how many glycine sleep trials exist",
+   "confirms": true,
+   "note": "Searched to 9 July 2026, 22 trials, of which 3 glycine sleep trials and 14 bioavailability trials. Confirms there is no newer glycine sleep trial and no meta-analysis to pool."
+  },
+  {
+   "pmid": "41109034",
+   "doi": "10.1016/j.clnu.2025.10.001",
+   "how": "abstract",
+   "for": "The one placebo-controlled muscle trial",
+   "confirms": true,
+   "note": "29 randomized, quadriceps thickness 0.11 cm (95% CI -0.10 to 0.31, p = 0.299), no effect on myofiber diameter. Matches the row."
+  },
+  {
+   "pmid": "24144057",
+   "doi": "10.1139/cjpp-2012-0341",
+   "how": "abstract",
+   "for": "Diaz-Flores 2013, counted in Blood Glucose from the review",
+   "confirms": true,
+   "note": "The trial's own abstract gives no blood sugar result, as our studies_basis says, and reports systolic pressure falling in the glycine-treated men (p = 0.043). Note that Soh's placebo comparison lists systolic blood pressure as increased in males, the opposite direction. Nothing a visitor sees depends on it, since there is no Blood Pressure row."
+  },
+  {
+   "pmid": "11834123",
+   "how": "abstract",
+   "for": "Antonio 2002, the only Muscle Strength trial",
+   "confirms": true,
+   "note": "6 resistance-trained men, mean 76.5 kg, 0.3 g/kg glycine as the comparison drink against glutamine and juice, no difference in reps. Matches the row, including the 23 g figure for a 75 kg lifter."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/muscle-mass/groups/0/finding",
+   "now": "Against branched-chain amino acids rather than placebo, 14 g a day of glycine left fat-free mass index 0.27 units higher after 4 months.",
+   "should_be": "Against branched-chain amino acids rather than placebo, 14 g a day of glycine left fat-free mass index 0.27 kg/m2 higher across the 4 months, measured by electrical impedance in 27 people. The x-ray scan in the same trial found no difference in lean mass (-0.07 kg/m2, 95% CI -0.27 to 0.13), and the authors say they cannot tell whether what changed was muscle or water.",
+   "why": "The 0.27 is the trial's mixed-model coefficient for the whole 4 months, not a month-4 difference, and it comes from impedance alone. The better measure in the same trial, the DXA scan, showed nothing, and the paper says plainly that the component of fat-free mass involved is unclear. As written, the only number on our page that points towards glycine building anything reads stronger than the trial supports.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "34519439",
+     "doi": "10.1002/jcsm.12780",
+     "quote": "BCAA did not improve lean body mass as compared with glycine."
+    },
+    {
+     "pmid": "34519439",
+     "doi": "10.1002/jcsm.12780",
+     "quote": "The component of fat-free mass affected by the glycine supplementation is unclear. Fat-free mass consists mostly of water and protein"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/muscle-mass/plain_english",
+   "now": "A dialysis trial found people kept more fat-free mass on glycine than on branched-chain amino acids, but with no placebo you can't tell whether glycine helped or the other one hurt.",
+   "should_be": "A dialysis trial found people kept more fat-free mass on glycine than on branched-chain amino acids, but only on the electrical measure, not on the x-ray scan, and with no placebo you can't tell whether glycine helped or the other one hurt.",
+   "why": "Same reason as c1: the sentence a visitor reads should not credit a result that the trial's x-ray measure did not find. One clause fixes it.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "34519439",
+     "doi": "10.1002/jcsm.12780",
+     "quote": "Lean body mass index by DXA ... BCAA -0.07 (-0.27 to 0.13) 0.520"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "File 1999 (Cognition) was read from its abstract only. It is a double-blind, rando",
+   "verdict": "matters",
+   "note": "Still not opened. journals.lww.com, link.springer.com and onlinelibrary.wiley.com all refuse to resolve in this session, there is no PMC copy (1999), OpenAlex lists no free copy, and Scite's monthly call allowance is exhausted. The dose, placebo and number of people are in none of the records we could read. If the full paper turns out to be too small or not placebo-controlled, Cognition drops from C to D, which is the one grade on this page that could still move."
+  },
+  {
+   "line": "File 1999 is marked split, not benefit: recall improved in both age groups, focused",
+   "verdict": "settled",
+   "note": "The PubMed abstract confirms it: episodic memory retrieval improved in both groups, focused and divided attention did not, sustained attention only in the middle-aged men. Split is the right mark, and it matches how Bannai and Yamadera are counted."
+  },
+  {
+   "line": "Yamadera 2007 is open access, but this session's network can't reach the publisher",
+   "verdict": "matters",
+   "note": "Blocked again today (Wiley). Only the minutes for Falling Asleep hang on it, and the row already says we cannot give them, so nothing a visitor sees is wrong; but one fetch would turn that row from a direction into a number."
+  },
+  {
+   "line": "Both Inagawa 2006 papers (the sleep trial and the 9 g safety study) were read as a",
+   "verdict": "accept",
+   "note": "Soh 2024's table supplies the sleep trial's n (19 women, 4 days, 3 g), so that part is settled. The safety study's number of volunteers is still unknown: J-Stage is blocked. The page does not state a number for it, so it is honest as it stands."
+  },
+  {
+   "line": "Scite check pending: the daily limit was used up on 2026-12-23. Every cited DOI wa",
+   "verdict": "settled",
+   "note": "Per CHECK.md, every source was compared with the whole Retraction Watch database on 2026-12-29, and the retractions.py run plus the PubMed retraction search found nothing of ours. Scite's monthly allowance is spent, so no Scite call was possible or needed."
+  },
+  {
+   "line": "Diaz-Flores 2013's blood sugar results come from the 2024 review, not the paper. T",
+   "verdict": "accept",
+   "note": "Confirmed by reading both: the trial abstract reports only oxidative stress markers and systolic pressure, and Soh gives directions with no sizes. Worth knowing that the two disagree on systolic pressure (Soh lists it up in males against placebo; the trial abstract reports a fall, p = 0.043). Nothing on the page rests on that."
+  },
+  {
+   "line": "Blood Pressure was left out as a row: one randomized glycine trial reports it (top",
+   "verdict": "accept",
+   "note": "One trial in metabolic syndrome, and the review and the paper point opposite ways on it. A row would be D / too little research at best; leaving it out is defensible, though adding it as a D would also be honest."
+  },
+  {
+   "line": "No glycine trial reports a change in PSQI score. Bannai 2012 used the PSQI once, a",
+   "verdict": "settled",
+   "note": "Confirmed in Bannai's full text: 'PSQI score, 4.7 +/- 0.47' is baseline characterisation of the seven analysed men, not an outcome. Nothing on the page claims a PSQI change."
+  },
+  {
+   "line": "The Collagen page this file points to (Joint Pain, Muscle Mass) has no data file y",
+   "verdict": "settled",
+   "note": "data/collagen.json now exists (updated 2026-12-29, status reviewed) and has Joint Pain (C, 16 trials), Muscle Mass (C, 19) and Sleep Quality (D, 1) rows, so every cross-reference on the glycine page now lands somewhere. The collagen sleep numbers there also match what our myth says."
+  },
+  {
+   "line": "Nothing was found for joint pain or for healthy people who lift. That is searched ",
+   "verdict": "accept",
+   "note": "Re-checked: the 2026 scoping review, searched to July 2026, lists no joint or resistance-training trial of glycine, and a 2025-2026 PubMed search for glycine sleep, cognition, memory, fatigue or glucose trials returns only that review. Searched and not found is the right framing."
+  },
+  {
+   "line": "TODO.md line 12: Glycine: File 1999 read as an abstract; open the full paper for t",
+   "verdict": "matters",
+   "note": "Same as the first line above. Not settled: every route to the full paper was refused in this session."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://journals.lww.com/psychopharmacology/abstract/1999/12000/beneficial_effects_of_glycine__bioglycin__on.4.aspx",
+   "would_settle": "File 1999's dose, placebo and number of people, which decide whether Cognition stays a C or drops to D",
+   "matters": true
+  },
+  {
+   "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/j.1479-8425.2007.00262.x",
+   "would_settle": "Yamadera 2007's sleep latency in minutes and its funding statement; would put a number in Falling Asleep and in Sleep Quality",
+   "matters": true
+  },
+  {
+   "url": "http://www.jstage.jst.go.jp/article/seikatsueisei/50/1/50_1_27/_pdf",
+   "would_settle": "How many volunteers took the 9 g safety dose, and how many had digestive symptoms",
+   "matters": false
+  },
+  {
+   "url": "https://link.springer.com/article/10.1111/j.1479-8425.2007.00262.x",
+   "would_settle": "Same as the Wiley copy of Yamadera 2007",
+   "matters": false
+  }
+ ],
+ "grades": "all hold (D D D D D D C D). Cognition's C rests on File 1999 and would become D if that paper turns out not to support its row.",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "partly",
+   "why": "Read in full. The substance holds: the 0.27 comes from the impedance test and is averaged over the 4 months, and the x-ray scan showed no clear difference. Three details in the proposal don't hold, so the wording differs: the impedance model covers 26 patients, not 27; the scan figure was quoted from the BCAA side (-0.07), so for glycine it is +0.07 (95% CI -0.13 to 0.27); and the authors don't say they can't tell muscle from water. They say the part that changed is unclear, considered water, and give reasons against it. They also note the scan was done less often, so the page says 'no clear difference', not 'no difference'.",
+   "evidence_pmids": [
+    "34519439"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "Table 4 of the full paper: lean body mass index by x-ray scan p = 0.520, fat-free mass index by impedance p = 0.002. Worded a little shorter than proposed. The counter-evidence sentence was brought in line. No grade, count or effect moves: the trial has no placebo group and isn't counted, so Muscle Mass stays D, too little research (1 trial).",
+   "evidence_pmids": [
+    "34519439"
+   ]
+  }
+ ],
+ "second_reader_notes": [
+  "Settled unsure lines removed after checking: File 1999 split (abstract), PSQI 4.7 is a starting value (Bannai full text), collagen.json exists with Joint Pain and Muscle Mass rows. The Scite line was removed under the CHECK.md rule.",
+  "File 1999 and Yamadera 2007 stay open. OpenAlex lists no free copy of File 1999 and only the blocked Wiley copy of Yamadera; Scite's monthly limit is used up.",
+  "Seen in Genton 2021 but not added: nausea or vomiting 6 times on 14 g a day of glycine, once on BCAAs, 3 times with neither. The authors say it is difficult to blame glycine. The page already sends people with kidney disease to a clinician."
+ ]
+}

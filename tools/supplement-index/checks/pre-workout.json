@@ -1,0 +1,652 @@
+{
+ "slug": "pre-workout",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "31027203",
+   "who": "Stein 2019",
+   "in": "none of ours",
+   "effect_on_us": "None. Caffeine alone in CrossFit athletes; not in any hand count, and not named in the text of our power (Sun 2026) or anxiety (Zhang 2026) reviews."
+  },
+  {
+   "pmid": "35036429",
+   "who": "Yu 2022",
+   "in": "none of ours",
+   "effect_on_us": "None. Caffeine alone and heart rhythm; not cited or counted."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "38321990",
+   "doi": "10.3389/fnut.2024.1323408",
+   "how": "full_text",
+   "confirms": false,
+   "note": "96.9 vs 89.5 reps and effort 7.6 vs 8.3 confirmed. Reaction time gap was there before the drink. Peak power up, average power not.",
+   "for": "Reaction Time, Muscle Endurance, Power Output"
+  },
+  {
+   "pmid": "22463603",
+   "doi": "10.1186/1743-7075-9-28",
+   "how": "full_text",
+   "confirms": false,
+   "note": "Faster on 3 of 8 tests. Heart rate 102 vs 94 at one check. Alertness: 4.0 vs 3.6 in the results text, 3.5 in the abstract; the page's 3.5 is fine.",
+   "for": "Reaction Time, Alertness, Heart Rate, Blood Pressure"
+  },
+  {
+   "pmid": "35702476",
+   "doi": "10.7759/cureus.24877",
+   "how": "full_text",
+   "confirms": true,
+   "note": "286 vs 306 ms, tension 8.6 vs 5.9 (p = 0.13), heart rate and pressure not higher. A 2023 correction exists; the numbers in the corrected copy match.",
+   "for": "Reaction Time, Fatigue, Anxiety, Blood Pressure"
+  },
+  {
+   "pmid": "25793459",
+   "doi": "10.4085/1062-6050-50.1.07",
+   "how": "abstract",
+   "confirms": true,
+   "note": "0.53 vs 0.55 s, 12 people implied. The PMC copy gave only the abstract.",
+   "for": "Reaction Time"
+  },
+  {
+   "pmid": "32569125",
+   "doi": "10.1519/JSC.0000000000003660",
+   "how": "abstract",
+   "confirms": true,
+   "note": "No supplement difference in reaction time.",
+   "for": "Reaction Time"
+  },
+  {
+   "pmid": null,
+   "doi": null,
+   "how": "abstract",
+   "confirms": true,
+   "note": "-3.3% vs water after the drink; not blinded with a placebo.",
+   "for": "Reaction Time, Sprint Performance (Lockwood 2025, OpenAlex W7110531796)"
+  },
+  {
+   "pmid": "29311763",
+   "doi": "10.1186/s12970-017-0206-7",
+   "how": "full_text",
+   "confirms": false,
+   "note": "Bottom number up, top number not. Bench reps up, squat not. The paper's placebo figure (64.8 against 84) looks odd; the page doesn't quote it.",
+   "for": "Blood Pressure, Muscle Endurance"
+  },
+  {
+   "pmid": "32331393",
+   "doi": "10.3390/sports8040052",
+   "how": "full_text",
+   "confirms": true,
+   "note": "110, 106, 104 confirmed. Bottom number also rose more at 30 minutes: +9 and +11 vs +3.",
+   "for": "Blood Pressure, Heart Rate"
+  },
+  {
+   "pmid": "37242187",
+   "doi": "10.3390/nu15102304",
+   "how": "full_text",
+   "confirms": false,
+   "note": "Measured resting pressure and heart rate, no difference. Missing from our two counts.",
+   "for": "Heart Rate, Blood Pressure, Endurance, Sprint"
+  },
+  {
+   "pmid": "33467333",
+   "doi": "10.3390/jfmk4020018",
+   "how": "full_text",
+   "confirms": false,
+   "note": "No performance difference confirmed. Also measured anxiety: no difference.",
+   "for": "Caffeine comparison, Anxiety, Alertness"
+  },
+  {
+   "pmid": "35458131",
+   "doi": "10.3390/nu14081569",
+   "how": "full_text",
+   "confirms": true,
+   "note": "Mix beat placebo on agility (3.4%) but not clearly caffeine plus guarana (p = 0.07). No difference in jumps.",
+   "for": "Caffeine comparison"
+  },
+  {
+   "pmid": "32148617",
+   "doi": "10.70252/PHUM1873",
+   "how": "abstract",
+   "confirms": true,
+   "note": "PMC copy gave only the abstract.",
+   "for": "Caffeine comparison"
+  },
+  {
+   "pmid": "26962303",
+   "doi": "10.1186/s12970-016-0122-2",
+   "how": "full_text",
+   "confirms": false,
+   "note": "9.8 vs 9.1 on bench confirmed; squat not different.",
+   "for": "Muscle Endurance, Fatigue"
+  },
+  {
+   "pmid": "33182295",
+   "doi": "10.3390/ijerph17218262",
+   "how": "full_text",
+   "confirms": false,
+   "note": "3-rep max 118.8 vs 110.6 kg confirmed. Only mean bike power rose.",
+   "for": "Muscle Strength, Power Output"
+  },
+  {
+   "pmid": "38853269",
+   "doi": "10.1186/s13102-024-00918-1",
+   "how": "full_text",
+   "confirms": true,
+   "note": "Peak and mean power up.",
+   "for": "Power Output"
+  },
+  {
+   "pmid": "27429596",
+   "doi": "10.1186/s12970-016-0138-7",
+   "how": "full_text",
+   "confirms": true,
+   "note": "All numbers match.",
+   "for": "Power Output, Muscle Strength"
+  },
+  {
+   "pmid": "28096757",
+   "doi": "10.1186/s12970-016-0158-3",
+   "how": "full_text",
+   "confirms": true,
+   "note": "80 finished; no group differences in body composition, heart rate or pressure.",
+   "for": "Strength, Muscle, Fat, Blood Pressure"
+  },
+  {
+   "pmid": "23153110",
+   "doi": "10.1186/1550-2783-9-49",
+   "how": "full_text",
+   "confirms": true,
+   "note": "+2.8 vs +1.2 kg; strength same in both groups.",
+   "for": "Muscle Mass, Muscle Strength"
+  },
+  {
+   "pmid": "31242635",
+   "doi": "10.3390/sports7060152",
+   "how": "full_text",
+   "confirms": true,
+   "note": "No group difference on any lift.",
+   "for": "Strength, Muscle"
+  },
+  {
+   "pmid": "36407519",
+   "doi": "10.3389/fnut.2022.1016310",
+   "how": "full_text",
+   "confirms": true,
+   "note": "Differences were against the no-supplement control, not placebo.",
+   "for": "Strength, Muscle, Fat"
+  },
+  {
+   "pmid": "25302053",
+   "doi": "10.1186/s12970-014-0040-0",
+   "how": "full_text",
+   "confirms": true,
+   "note": "No treatment effect.",
+   "for": "Strength, Muscle, Power"
+  },
+  {
+   "pmid": "40512050",
+   "doi": "10.1080/15502783.2025.2519515",
+   "how": "full_text",
+   "confirms": false,
+   "note": "No difference between groups confirmed, but the abstract's fat figures are percentage points, not kg.",
+   "for": "Body Fat, Muscle Mass, Strength"
+  },
+  {
+   "pmid": "35799580",
+   "doi": "10.3389/fnut.2022.887523",
+   "how": "full_text",
+   "confirms": true,
+   "note": "No difference in maximal force.",
+   "for": "Muscle Strength"
+  },
+  {
+   "pmid": "28763003",
+   "doi": "10.3390/nu9080823",
+   "how": "full_text",
+   "confirms": true,
+   "note": "Reps up after one dose; 4 km bike, pressure and blood tests not different.",
+   "for": "Muscle Endurance, Endurance, Safety"
+  },
+  {
+   "pmid": "29209154",
+   "doi": "10.1186/s12970-017-0203-x",
+   "how": "full_text",
+   "confirms": true,
+   "note": "No drink effect.",
+   "for": "Strength, Alertness, Fatigue"
+  },
+  {
+   "pmid": "41295787",
+   "doi": "10.3390/sports13110404",
+   "how": "full_text",
+   "confirms": true,
+   "note": "Isometric and concentric up, eccentric not: split is right.",
+   "for": "Muscle Strength"
+  },
+  {
+   "pmid": "32232597",
+   "doi": "10.1186/s40798-020-00246-x",
+   "how": "full_text",
+   "confirms": true,
+   "note": "+5% when taken 35 minutes before.",
+   "for": "Endurance"
+  },
+  {
+   "pmid": null,
+   "doi": "10.1519/ssc.0000000000000537",
+   "how": "abstract",
+   "confirms": true,
+   "note": "Bobos 2020. Paywalled everywhere tried.",
+   "for": "Strength, Power, Endurance"
+  },
+  {
+   "pmid": null,
+   "doi": "10.1186/s13102-026-02191-w",
+   "how": "abstract",
+   "confirms": true,
+   "note": "Chen, October 2026. Not on the page. 40 men, 4 weeks: more muscle, no extra strength. Can't tell from the abstract if it was a pre-workout.",
+   "for": "Muscle Mass, Muscle Strength (new trial)"
+  },
+  {
+   "pmid": "43094220",
+   "doi": "10.1080/15502783.2026.2766686",
+   "how": "abstract",
+   "confirms": true,
+   "note": "November 2026, canned energy drink with 200 mg caffeine, 22 players: no effect on reaction time. Cans aren't counted on this page, but it agrees with a C.",
+   "for": "Reaction Time (new trial)"
+  },
+  {
+   "pmid": "42821324",
+   "doi": "10.1080/15502783.2026.2740221",
+   "for": "Power Output",
+   "how": "full_text",
+   "confirms": true,
+   "note": "1.79 cm (0.33 to 3.24, 3 direct trials) and 0.91 cm (-2.81 to 4.57) in the better-run trials."
+  },
+  {
+   "pmid": "43022033",
+   "doi": "10.3389/fnut.2026.1950050",
+   "for": "Anxiety",
+   "how": "full_text",
+   "confirms": true,
+   "note": "0.97 (0.55 to 1.39) above 200 mg, -0.05 at or below; very low certainty. The authors say 200 mg is only a grouping line, not a proven threshold. The page says the proof is mostly from caffeine and rated very weak, so it holds."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/reaction-time/consistency and grade",
+   "now": "moderate, B",
+   "should_be": "consistency low, grade C (small effect stays)",
+   "why": "Full papers change two of the 5 wins. Beyer 2024: people were already 51 ms faster on the pre-workout day before they drank it (775 vs 826 ms), the gap was about the same after training (45 ms), and there was no interaction, so the drink didn't cause it. Spradley 2012: faster on 3 of 8 tests averaged over the day, not the other 5. That leaves 3 clear wins of 7 (Curtis 2022; Powers 2015, a DMAA product; Lockwood 2025, against plain water), 2 split, 2 none, no pooled interval. Same pattern as L-Tyrosine (5 of 9), which is a C with low consistency.",
+   "kind": "grade",
+   "evidence": [
+    {
+     "pmid": "38321990",
+     "doi": "10.3389/fnut.2024.1323408",
+     "quote": "There was no significant trial×time interaction (F = 1.412, p = 0.256) for reaction time; however, there was a main effect of trial"
+    },
+    {
+     "pmid": "38321990",
+     "doi": "10.3389/fnut.2024.1323408",
+     "quote": "Reaction time (ms)\tPLA\t826.1±130.5\t798.7±131.4\t#\t755.2±112.8"
+    },
+    {
+     "pmid": "38321990",
+     "doi": "10.3389/fnut.2024.1323408",
+     "quote": "MIPS*\t775.0±141.1\t727.3±127.7\t\t710.3±114.7"
+    },
+    {
+     "pmid": "22463603",
+     "doi": "10.1186/1743-7075-9-28",
+     "quote": "which may have contributed to a 4% improvement in CRA and CRM30, and a 5% improvement in CRM15"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/reaction-time/counted_trials",
+   "now": "38321990 Beyer 2024=benefit; 22463603 Spradley 2012=benefit",
+   "should_be": "Beyer 2024=none; Spradley 2012=split. Total stays 7 trials, 123 people",
+   "why": "See c1.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "38321990",
+     "doi": "10.3389/fnut.2024.1323408",
+     "quote": "MIPS*\t775.0±141.1\t727.3±127.7\t\t710.3±114.7"
+    },
+    {
+     "pmid": "22463603",
+     "doi": "10.1186/1743-7075-9-28",
+     "quote": "† = significant main effect for supplement, p < 0.05; ‡ = significant interaction between time and supplement, p < 0.05"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/reaction-time/grade_reason",
+   "now": "5 of 7 small trials found faster reactions than placebo, 1 found it on one test only and 1 found none. The gain is small.",
+   "should_be": "3 of 7 small trials found faster reactions than placebo, 2 found it on some tests only and 2 found none. The gain is small.",
+   "why": "Follows c1 and c2.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "38321990",
+     "doi": "10.3389/fnut.2024.1323408",
+     "quote": "There was no significant trial×time interaction (F = 1.412, p = 0.256) for reaction time; however, there was a main effect of trial"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/reaction-time/plain_english and groups/1/finding",
+   "now": "It speeds up your reactions a touch. The effect is real but tiny, and caffeine alone does it too: energy drinks were no faster than a plain drink with the same caffeine. | One of the 5 wins came from a product that contained DMAA, a stimulant now banned from US supplements.",
+   "should_be": "It might speed up your reactions a touch, but the trials are small and don't all agree. Caffeine alone does it too: energy drinks were no faster than a plain drink with the same caffeine. | One of the 3 clear wins came from a product that contained DMAA, a stimulant now banned from US supplements.",
+   "why": "\"The effect is real\" is too sure for 3 clear wins in 7 small trials. Also search site-copy.json and the one-liner for the same line.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "38321990",
+     "doi": "10.3389/fnut.2024.1323408",
+     "quote": "There was no significant trial×time interaction (F = 1.412, p = 0.256) for reaction time; however, there was a main effect of trial"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows/anxiety/studies, participants, counted_trials, studies_basis, grade_reason, plain_english, counter_evidence",
+   "now": "2 trials, 32 people. \"Only 2 small trials of a full pre-workout measured tension. One found more of it and one found no clear change.\" \"Only two small trials checked this with a full pre-workout, and one of them found more tension.\"",
+   "should_be": "3 trials, 55 people; add 33467333 Lane 2019=none. \"Only 3 small trials of a full pre-workout measured tension or anxiety. One found more of it and two found no clear change.\" \"Only three small trials checked this with a full pre-workout, and one of them found more tension.\" Counter evidence: add Lane 2019, 23 women, no difference from placebo or caffeine (its dose was only 150 mg of caffeine). Grade stays Caution, Lane was under the 200 mg line.",
+   "why": "Lane 2019 rated anxiety on a sliding scale against placebo and caffeine. The abstract doesn't mention it, so the page's \"only two\" is wrong.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "33467333",
+     "doi": "10.3390/jfmk4020018",
+     "quote": "Utilizing a RMANOVA with LSD post hoc analysis for treatment there was no significant differences between the treatment groups, but there was a significant decrease in anxiety after the cycle sprints and bench press testing (p < 0.05)."
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "where": "rows/heart-rate/studies, participants, counted_trials, grade_reason, counter_evidence",
+   "now": "22 trials, 463 people. \"Only 2 of 22 trials measured a faster heart rate than with the comparison drink.\" \"20 of 22 trials found no change in measured heart rate.\"",
+   "should_be": "24 trials, 505 people; add 22463603 Spradley 2012=worse and 37242187 Douligeris 2023=none. \"Only 3 of 24 trials measured a faster heart rate than with the comparison drink.\" \"21 of 24 trials found no change in measured heart rate.\" Grade stays Caution.",
+   "why": "Spradley's full text has a faster heart rate at one check (102 vs 94), left out of our count of harms. Douligeris 2023 measured it and found no difference. (Davenport 2020 also had a higher heart rate in the time trial, but the authors put it down to more work done, so it isn't added.)",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "22463603",
+     "doi": "10.1186/1743-7075-9-28",
+     "quote": "Interactions were observed at time point 3 (T3) for heart rate (HR) (SUP: 102 +/- 12, PL: 94 +/- 15; p < 0.05)"
+    },
+    {
+     "pmid": "37242187",
+     "doi": "10.3390/nu15102304",
+     "quote": "no significant changes were observed in resting blood pressure or heart rate between participants who consumed the PWS before exercise and those who consumed a placebo"
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "where": "rows/blood-pressure/studies, participants, counted_trials, grade_reason, groups/0/finding, counter_evidence",
+   "now": "19 trials, 411 people. \"4 of 19 trials saw blood pressure go up\"; \"4 of 13 trials saw a rise\"; \"15 of 19 trials found no change\"",
+   "should_be": "21 trials, 453 people; add 22463603 Spradley 2012=none and 37242187 Douligeris 2023=none. \"4 of 21 trials saw blood pressure go up\"; \"4 of 15 trials saw a rise\"; \"17 of 21 trials found no change\". Grade stays Caution.",
+   "why": "Same two full texts. Spradley reports only a change over time for the top number, none by drink.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "37242187",
+     "doi": "10.3390/nu15102304",
+     "quote": "No significant differences were observed in both groups’ body mass and composition, 20 m sprint test, RAST peak power, Yo-Yo IRL1 VO_2max_, blood lactate concentrations, and resting systolic, diastolic blood pressure and heart rate"
+    },
+    {
+     "pmid": "22463603",
+     "doi": "10.1186/1743-7075-9-28",
+     "quote": "Main effects for time were observed for systolic blood pressure, HR, leg press repetitions, energy, fatigue, alertness, focus"
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "where": "rows/body-fat/real_life and effect_number",
+   "now": "After 6 weeks of lifting, one group lost 3.1 lb of fat on a pre-workout. The other lost 2.2 lb on plain carbs. That gap could be chance. | Puente-Fernández 2025: -1.4 vs -1.0 kg over 6 weeks, not different.",
+   "should_be": "After 6 weeks of lifting, one group lost 2.5 lb of fat on a pre-workout. The other lost 1.9 lb on plain carbs. That gap could be chance. | Puente-Fernández 2025: -1.15 vs -0.88 kg over 6 weeks (p = 0.30), not different.",
+   "why": "The abstract labels the change in body fat percent as kilograms. The paper's own table gives -1.41 and -1.01 percentage points, and -1.15 and -0.88 kg.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "40512050",
+     "doi": "10.1080/15502783.2025.2519515",
+     "quote": "Fat Mass (%)\t31.5 ± 9.3\t30.1 ± 9\t−1.41 ± 1.6 [−2.09,-0.74]**\t34.5 ± 9.2\t33.5 ± 9\t−1.01 ± 1.5"
+    },
+    {
+     "pmid": "40512050",
+     "doi": "10.1080/15502783.2025.2519515",
+     "quote": "Fat Mass (kg)\t24.4 ± 8.2\t23.2 ± 7.7\t−1.15 ± 1.5 [−1.82,-0.47]**\t28.4 ± 11.2\t27.5 ± 11\t−0.88 ± 1.6"
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "where": "rows/power-output/counted_trials, grade_reason, counter_evidence",
+   "now": "Beyer 2024=benefit, Kaczka 2020=benefit. \"17 of 27 trials found no extra power, 6 found a gain and 4 found it on one test only.\" \"Six trials found more power, including three on all-out bike tests.\"",
+   "should_be": "Beyer 2024=split, Kaczka 2020=split. \"17 of 27 trials found no extra power, 4 found a gain and 6 found it on some measures only.\" \"Four trials found more power on their main tests, and six more on some measures only.\" Grade stays D.",
+   "why": "In Beyer, peak bench power rose but average power and the thigh pull did not. In Kaczka 2020 only mean bike power rose, none of the other bike measures. Counting them as full gains oversells it.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "38321990",
+     "doi": "10.3389/fnut.2024.1323408",
+     "quote": "There was no significant difference in bench press average power (t = 1.879, p = 0.76, d = 0.420) between MIPS (428.55 ± 241.11 W) and PLA (399.65 ± 231.76 W) trials."
+    },
+    {
+     "pmid": "33182295",
+     "doi": "10.3390/ijerph17218262",
+     "quote": "No statistical difference was noticed between other variables presented in Table 2."
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "where": "rows/muscle-endurance/counted_trials, grade_reason",
+   "now": "Cameron 2018=benefit, Jagim 2016=benefit. \"8 of 25 trials found extra reps or work, 7 found it on some exercises only and 10 found nothing.\"",
+   "should_be": "Cameron 2018=split, Jagim 2016=split. \"6 of 25 trials found extra reps or work, 9 found it on some exercises only and 10 found nothing.\" Grade stays C.",
+   "why": "Both got extra bench reps but no extra squat reps, which is exactly what the row calls \"some exercises only\".",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "29311763",
+     "doi": "10.1186/s12970-017-0206-7",
+     "quote": "There was no significant difference in BS performance between the MIPS and PLA (MIPS: 13.5 ± 3.7; PLA: 12.8 ± 3.1 reps, p = 0.28)."
+    },
+    {
+     "pmid": "26962303",
+     "doi": "10.1186/s12970-016-0122-2",
+     "quote": "No difference was observed in BS repetitions to failure (MIPS, 11.8 ± 3.9 vs. P, 11.0 ± 3.6 repetitions; p = 0.180, d = .21)"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Scite check pending: the daily limit was used up. All 84 DOIs cited as sources w",
+   "verdict": "settled",
+   "note": "Compared with Retraction Watch on 2026-12-29; none of ours is flagged."
+  },
+  {
+   "line": "Winkels 2026 (doi 10.1016/j.cdnut.2026.109330) compared a pre-workout with coffe",
+   "verdict": "matters",
+   "note": "Still only the aims are visible (OpenAlex); the publisher page is blocked here and Scite has no text. It is a ninth head-to-head, against coffee with about 100 mg, so it could change the \"6 of 8\" line but no grade. Opening doi 10.1016/j.cdnut.2026.109330 settles it."
+  },
+  {
+   "line": "Prins 2018, one of the 8 caffeine comparisons, has no DOI or PMID, so the format",
+   "verdict": "accept",
+   "note": "The result was read, it is one of 6 null comparisons, and leaving it out would not change the answer. The page doesn't link it."
+  },
+  {
+   "line": "In most of the 8 caffeine comparisons the caffeine dose was matched. The Snyder ",
+   "verdict": "accept",
+   "note": "The myth says \"usually with the same caffeine dose\", which is honest."
+  },
+  {
+   "line": "Muscle Strength, Power Output and Muscle Mass are D under the two-thirds rule (1",
+   "verdict": "matters",
+   "note": "Strength and Muscle Mass: accept as D. Full texts of 10 null trials confirm no gain over placebo, and no pooled result shows a clear gain in max strength. Power: still close; the Bobos 2020 interval for upper-body power is behind a paywall and could move it from D to C. Its authors rate the evidence low."
+  },
+  {
+   "line": "One product tested against caffeine (Kedia 2014) was later found by another lab ",
+   "verdict": "accept",
+   "note": "The page says it in a neutral way, including that the trial's own batch tested clean."
+  },
+  {
+   "line": "Four of the 5 trials with a muscle gain (Shelmadine 2009, Spillane 2011, Ormsbee",
+   "verdict": "accept",
+   "note": "Fair to leave the company unnamed; the counts are stated."
+  },
+  {
+   "line": "Kraemer 2007 (doi 10.1007/s00421-007-0535-3, 9 people, 7 days) found more reps a",
+   "verdict": "accept",
+   "note": "9 people for 7 days; can't move a grade."
+  },
+  {
+   "line": "Most trials were read as abstracts, so funding is known only for those where we ",
+   "verdict": "accept",
+   "note": "About 25 more trials were read in full in this check, so less rests on abstracts now. Funding stays partly unknown."
+  },
+  {
+   "line": "DMAA wording: the 2013 US ban comes from Foley 2014, not from an FDA page.",
+   "verdict": "accept",
+   "note": "Foley 2014 supports the wording."
+  },
+  {
+   "line": "TODO.md: Pre-Workout: open Bobos 2020 in full (a clear interval would return Power",
+   "verdict": "matters",
+   "note": "Bobos and Winkels are still closed (see above). Prins 2018 has no DOI or PMID and isn't linked on the page: accept."
+  },
+  {
+   "line": "New: Chen 2026 (doi 10.1186/s13102-026-02191-w), creatine-based mix, 40 men, 4 w",
+   "verdict": "accept",
+   "note": "Found more muscle, no more strength. If it is a pre-workout, Muscle Mass becomes 10 of 16 null and still a mix with creatine, so the page's message stands. Full text would show when it was taken."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://doi.org/10.1016/j.cdnut.2026.109330",
+   "would_settle": "Winkels 2026: did a pre-workout beat coffee or placebo",
+   "matters": true
+  },
+  {
+   "url": "https://doi.org/10.1519/ssc.0000000000000537",
+   "would_settle": "Bobos 2020 (paywall): interval for upper-body power, Power Output D or C",
+   "matters": true
+  },
+  {
+   "url": "https://doi.org/10.1186/s13102-026-02191-w",
+   "would_settle": "Chen 2026: was the creatine mix taken as a pre-workout",
+   "matters": false
+  }
+ ],
+ "grades": "Reaction Time B to C. All others hold (Power Output D is the closest call).",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Read Beyer 2024 and Spradley 2012 in full. Beyer: 775 vs 826 ms before the drink, 710 vs 755 after training, no trial by time interaction (p = 0.256), so the drink didn't cause the gap. Spradley: faster on 3 of 8 timed tests. That leaves 3 clear wins, 2 partial, 2 none in 7 small trials with no pooled result: low consistency, C. Same pattern as Alertness here and Reaction Time on L-Tyrosine.",
+   "evidence_pmids": [
+    "38321990",
+    "22463603",
+    "32569125",
+    "35702476",
+    "25793459"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "Beyer 2024 to none, Spradley 2012 to split. Still 7 trials, 123 people.",
+   "evidence_pmids": [
+    "38321990",
+    "22463603"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "Follows c1 and c2; the new counts add up to 7.",
+   "evidence_pmids": [
+    "38321990",
+    "22463603"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "Wording follows the C. The DMAA line now says one of the 3 clear wins (Powers 2015).",
+   "evidence_pmids": [
+    "38321990",
+    "22463603",
+    "25793459"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "Read Lane 2019 in full: anxiety and restlessness scored on a scale, no difference between treatments, 23 women. Now 3 trials, 55 people. Its dose was only 150 mg of caffeine, and the row says so. Still Caution.",
+   "evidence_pmids": [
+    "33467333"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "partly",
+   "why": "Both trials hold (Spradley 102 vs 94 at one check; Douligeris 2023 no difference), but the count was still two short. By the same rule Douligeris 2024 (4 weeks) is none, and Davenport 2020 is split: same in steady riding, higher peak in the time trial. Applied 26 trials, 536 people: 3 faster, 1 partly, 22 no change. Marked as a floor. Still Caution.",
+   "evidence_pmids": [
+    "22463603",
+    "37242187",
+    "38804451",
+    "32232597"
+   ]
+  },
+  {
+   "id": "c7",
+   "verdict": "partly",
+   "why": "Both trials hold as no difference, but Douligeris 2024 also measured resting blood pressure and found none. Applied 22 trials, 471 people: 4 rises, 18 none; 4 of 15 within hours, 0 of 7 over weeks. Marked as a floor. Still Caution.",
+   "evidence_pmids": [
+    "22463603",
+    "37242187",
+    "38804451"
+   ]
+  },
+  {
+   "id": "c8",
+   "verdict": "confirmed",
+   "why": "Table 3 of Puente-Fernández 2025: the old figures were percent body fat, not kilos. Fat mass fell 1.15 vs 0.88 kg (p = 0.30), which is 2.5 vs 1.9 lb. D stays.",
+   "evidence_pmids": [
+    "40512050"
+   ]
+  },
+  {
+   "id": "c9",
+   "verdict": "confirmed",
+   "why": "Beyer: peak bench power up, average power and the mid-thigh pull not. Kaczka 2020: average bike power up, peak power not. Both are partial wins. 17 none, 6 partial, 4 gains of 27. D stays, and is firmer.",
+   "evidence_pmids": [
+    "38321990",
+    "33182295"
+   ]
+  },
+  {
+   "id": "c10",
+   "verdict": "confirmed",
+   "why": "Cameron 2018 and Jagim 2016 both gained bench reps but not squat reps. Checked the other wins by the same rule: Collins 2017 gained on both lifts and Puente-Fernández 2020 on total volume in all three workouts, so they stay wins. C stays.",
+   "evidence_pmids": [
+    "29311763",
+    "26962303",
+    "28763003",
+    "33317139"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1418 @@
+{
+ "items": [
+  {
+   "slug": "melatonin",
+   "claim": "Migraines",
+   "now": "C/mixed",
+   "examine": "Migraine duration shown as A, moderate decrease. Frequency and severity listed with no grade visible.",
+   "verdict": "keep",
+   "why": "Two 2026 reviews point different ways: one found about 1.5 fewer headache days a month and attacks about 5 hours shorter, the other found no clear difference from placebo on headaches per month or length. Examine's A is for attack length only, and that number comes from just two trials, so we stay at C.",
+   "evidence": [
+    {
+     "pmid": "41627537",
+     "doi": "10.1007/s11916-025-01461-5",
+     "quote": "headache days (MD -1.54 days; 95% CI -2.50 to -0.58; p < 0.01)"
+    },
+    {
+     "pmid": "41139810",
+     "doi": "10.1017/cjn.2025.10423",
+     "quote": "This systematic review and network meta-analysis found no substantial support for the efficacy of melatonin treatment in patients with episodic migraine"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Agree with C. The shorter attacks (4.98 hours, 0.67 to 9.30) come from 2 trials, attack frequency isn't clear (3 trials), and a second 2026 review found no difference. A real split."
+  },
+  {
+   "slug": "melatonin",
+   "claim": "Sleep Quality",
+   "now": "D/trivial",
+   "examine": "Grade not visible. The text cites the same 23-trial pool, about 1 point on the sleep questionnaire, and says that is generally not a change people would notice.",
+   "verdict": "change",
+   "new": {
+    "id": "sleep-quality",
+    "claim": "Sleep Quality",
+    "type": "benefit",
+    "applies_to": null,
+    "effect": "trivial",
+    "direction": "improves",
+    "studies": 23,
+    "studies_basis": "Fatemeh 2022 meta-analysis of 23 randomized trials reporting the Pittsburgh Sleep Quality Index in adults with various diseases",
+    "participants": null,
+    "consistency": "moderate",
+    "quality": "some_concerns",
+    "grade": "C",
+    "grade_override": null,
+    "grade_reason": "The improvement is real but tiny: 1.24 points on a 21-point sleep questionnaire, and we call anything under 1.5 tiny. In people with sleep disorders, the closest to a typical buyer, it was only 0.67 points.",
+    "safety_label": null,
+    "effect_number": "PSQI 1.24 points lower (95% CI 0.71 to 1.77) on a 0 to 21 scale, 23 trials, I-squared 81%; overall sleep quality SMD 0.22 (95% CI 0.12 to 0.32) in 19 trials",
+    "real_life": "About one point on a 21-point questionnaire. Most people would not notice that as better sleep.",
+    "groups": [
+     {
+      "group": "People with sleep disorders",
+      "finding": "PSQI 0.67 points better (95% CI 0.37 to 0.98), the smallest of the three disease subgroups."
+     },
+     {
+      "group": "People with respiratory or metabolic disease",
+      "finding": "PSQI 2.20 and 2.74 points better, which is where most of the pooled benefit comes from."
+     },
+     {
+      "group": "Insomnia patients over 55 on prolonged release 2 mg",
+      "finding": "Quality of sleep improved 22.5 mm versus 16.5 mm on a 100 mm scale, a 6 mm difference, with morning alertness also better."
+     }
+    ],
+    "dose": "2 to 5 mg at night in most trials",
+    "duration": "3 weeks to 6 months",
+    "plain_english": "Melatonin does improve sleep quality, but only by a tiny amount. Across 23 trials it moved sleep scores by about one point out of 21, and those trials were in people with other illnesses, not healthy adults. If your sleep is broken for another reason, like pain, alcohol, stress or sleep apnea, melatonin isn't the fix.",
+    "sources": [
+     {
+      "pmid": "33417003",
+      "doi": "10.1007/s00415-020-10381-w",
+      "title": "Effect of melatonin supplementation on sleep quality: a systematic review and meta-analysis of randomized controlled trials.",
+      "first_author": "Fatemeh",
+      "year": 2022,
+      "journal": "J Neurol",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "Our results indicated that melatonin had significant effect on sleep quality as assessed by the Pittsburgh Sleep Quality Index (PSQI) (WMD: - 1.24; 95% CI - 1.77, - 0.71, p = 0.000).",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "33417003",
+      "doi": "10.1007/s00415-020-10381-w",
+      "title": "Effect of melatonin supplementation on sleep quality: a systematic review and meta-analysis of randomized controlled trials.",
+      "first_author": "Fatemeh",
+      "year": 2022,
+      "journal": "J Neurol",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "and sleep disorders (WMD: - 0.67; 95% CI - 0.98, - 0.37, p = 0.000) has significant effect on sleep quality.",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "23691095",
+      "doi": "10.1371/journal.pone.0063773",
+      "title": "Meta-analysis: melatonin for the treatment of primary sleep disorders.",
+      "first_author": "Ferracioli-Oda",
+      "year": 2013,
+      "journal": "PLoS One",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "Overall sleep quality was significantly improved in subjects taking melatonin (standardized mean difference = 0.22 [95% CI: 0.12 to 0.32], Z = 4.52, p<0.001) compared to placebo.",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "18036082",
+      "doi": "10.1111/j.1365-2869.2007.00613.x",
+      "title": "Prolonged-release melatonin improves sleep quality and morning alertness in insomnia patients aged 55 years and older and has no withdrawal effects.",
+      "first_author": "Lemoine",
+      "year": 2007,
+      "journal": "J Sleep Res",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "PR-melatonin significantly improved QOS (-22.5 versus -16.5 mm, P = 0.047), QON (0.89 versus 0.46 units; P = 0.003) and BFW (-15.7 versus -6.8 mm; P = 0.002) compared with placebo.",
+      "funding_or_coi": "Two authors are employees of Neurim Pharmaceuticals, which sells prolonged-release melatonin"
+     }
+    ],
+    "counter_evidence": "Ferracioli-Oda 2013 found a statistically significant improvement in overall sleep quality (SMD 0.22), right at the bottom of what counts as a small effect, and two prolonged-release trials in over-55s found better sleep quality ratings. Choi 2022 found no significant gain in sleep efficiency in adults with chronic insomnia.",
+    "counter_sources": [
+     {
+      "pmid": "23691095",
+      "doi": "10.1371/journal.pone.0063773",
+      "title": "Meta-analysis: melatonin for the treatment of primary sleep disorders.",
+      "first_author": "Ferracioli-Oda",
+      "year": 2013,
+      "journal": "PLoS One",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "Overall sleep quality was significantly improved in subjects taking melatonin (standardized mean difference = 0.22 [95% CI: 0.12 to 0.32], Z = 4.52, p<0.001) compared to placebo.",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "36179487",
+      "doi": "10.1016/j.smrv.2022.101692",
+      "title": "Efficacy of melatonin for chronic insomnia: Systematic reviews and meta-analyses.",
+      "first_author": "Choi",
+      "year": 2022,
+      "journal": "Sleep Med Rev",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "In adults group, melatonin was not significantly effective in improving sleep onset latency, total sleep time, and sleep efficiency.",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "Across 23 trials melatonin improved sleep scores by 1.24 points out of 21, and the range is clear of zero, so the gain is real but tiny. Our old D made it look like nothing happens, and Examine describes the same small change.",
+   "evidence": [
+    {
+     "pmid": "33417003",
+     "doi": "10.1007/s00415-020-10381-w",
+     "quote": "melatonin had significant effect on sleep quality as assessed by the Pittsburgh Sleep Quality Index (PSQI) (WMD: - 1.24; 95% CI - 1.77, - 0.71, p = 0.000)"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Opened the source: 1.24 points better out of 21 (0.71 to 1.77), 23 trials. That is clear of no effect but under our 1.5-point line, so the new rule gives C, shown as tiny. checks/regrade-tiny.json has the same row with the same letter and slightly different wording: keep only one."
+  },
+  {
+   "slug": "rhodiola",
+   "claim": "Cognition",
+   "now": "C/mixed",
+   "examine": "No letter visible in this search. Our reviewer's earlier note recorded an A. The text says effects on attention and reaction time are less reliable than those on fatigue.",
+   "verdict": "keep",
+   "why": "Of 13 trials, 4 found clearly better scores, 4 were split and 5 found nothing, and nobody has combined them into one average. Most have weak methods, so we can't back a higher grade.",
+   "evidence": [
+    {
+     "pmid": "22643043",
+     "doi": "10.1186/1472-6882-12-70",
+     "quote": "All of the included studies exhibit either a high risk of bias or have reporting flaws that hinder assessment of their true validity"
+    },
+    {
+     "pmid": "26502953",
+     "doi": "10.1002/ptr.5486",
+     "quote": "No relevant differences in cognitive performance between the groups were observed."
+    },
+    {
+     "pmid": "30450257",
+     "doi": "10.1016/j.jshs.2016.05.005",
+     "quote": "R. rosea ingestion shortened reaction time and total response time."
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Agree with C. No pooled average, results split, weak trials."
+  },
+  {
+   "slug": "rhodiola",
+   "claim": "Fatigue",
+   "now": "C/mixed",
+   "examine": "No letter visible. The text calls less fatigue one of its more reliable effects.",
+   "verdict": "keep",
+   "why": "Small trials point both ways: several found people less tired, but a trial in nursing students on shifts found rhodiola made them more tired than placebo. There is no pooled average to settle it, and the wins come mostly from small trials tied to one extract maker.",
+   "evidence": [
+    {
+     "pmid": "22643043",
+     "doi": "10.1186/1472-6882-12-70",
+     "quote": "Research regarding R. rosea efficacy is contradictory."
+    },
+    {
+     "pmid": "25268730",
+     "doi": "10.1371/journal.pone.0108416",
+     "quote": "a 42-day course of R. Rosea compared with placebo worsened fatigue; however, the results should be interpreted with caution"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Agree with C. No pooled average, small trials pointing both ways, one of them worse than placebo."
+  },
+  {
+   "slug": "rhodiola",
+   "claim": "Endurance",
+   "now": "C/mixed",
+   "examine": "No letter visible in this search. Our reviewer's earlier note recorded a B for aerobic exercise. The text cites the 26-trial review from 2025.",
+   "verdict": "keep",
+   "why": "The 2025 review Examine leans on found faster race times, but only just clear of zero, from 5 comparisons that count one trial twice and include a Chinese capsule whose plant species nobody checked. A 2026 review found no clear gain in peak oxygen use, so C is fair.",
+   "evidence": [
+    {
+     "pmid": "41080184",
+     "doi": "10.3389/fnut.2025.1645346",
+     "quote": "time trial performance (TTP; 5 studies; ES = −0.40, p < 0.05)"
+    },
+    {
+     "pmid": "42908635",
+     "doi": "10.3389/fphys.2026.1908897",
+     "quote": "it showed no significant effect on VO_2_max (95% CI: -0.91 to 2.99; P=0.30)"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Agree with C. Read the 2025 review: time trials SMD -0.40 (-0.78 to -0.01), only just clear, from 5 comparisons that include the same study design twice and herb mixes. Even called small it would have low consistency, so C."
+  },
+  {
+   "slug": "curcumin",
+   "claim": "Anxiety",
+   "now": "C/mixed",
+   "examine": "A, large improvement.",
+   "verdict": "change",
+   "new": {
+    "id": "anxiety",
+    "claim": "Anxiety",
+    "type": "benefit",
+    "applies_to": null,
+    "effect": "small",
+    "direction": "improves",
+    "studies": 15,
+    "studies_basis": "Alsanie 2026: 15 trials that measured anxiety, 12 of them in the group the review calls healthy. An older review (Fathi 2024) pooled 8 trials with 567 people.",
+    "participants": null,
+    "consistency": "low",
+    "quality": "serious_concerns",
+    "grade": "C",
+    "grade_override": null,
+    "grade_reason": "Three reviews all find less anxiety, but they are far apart on how much: two found a huge drop and one found a very small one. Results swing wildly between trials and the proof is rated weak, so we don't trust the big numbers.",
+    "safety_label": null,
+    "effect_number": "Standardized effect -1.67 (95% CI -2.42 to -0.93), 15 trials, I² 96%. In healthy people: -0.83. In people with long-term illnesses, a separate review: -0.22 (95% CI -0.40 to -0.05).",
+    "real_life": "We can't put an honest number on it. The reviews run from a change you'd barely notice to one that looks too big to be true.",
+    "groups": [
+     {
+      "group": "Women after menopause",
+      "finding": "In an 8-week trial, vitamin E beat placebo for anxiety. Curcumin didn't."
+     },
+     {
+      "group": "New mothers",
+      "finding": "500 mg a day lowered anxiety scores by about 1.4 points more than placebo, in 96 women."
+     },
+     {
+      "group": "Diagnosed with depression",
+      "finding": "A hint of less everyday anxiety after 8 weeks, but it could have been chance."
+     }
+    ],
+    "dose": "80 mg a day of high-absorption forms, up to 1,000 mg of plain curcumin",
+    "duration": "4 to 12 weeks",
+    "plain_english": "Curcumin might ease anxiety a little. The reviews all find some benefit, but the trials behind them disagree so much that the big averages don't mean much. The steadiest review found only a very small change. Don't count on it, and don't use it in place of treatment that works.",
+    "sources": [
+     {
+      "pmid": "42859601",
+      "doi": "10.29219/fnr.v70.14735",
+      "title": "Effects of curcumin on depression, anxiety, and stress symptoms in adults: a GRADE-assessed systematic review and dose-response meta-analysis",
+      "first_author": "Alsanie",
+      "year": 2026,
+      "journal": "Food Nutr Res",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "anxiety (SMD = –1.67; 95% CI: –2.42 to –0.93; I^2^ = 95.7%; Fig. 3)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "38857152",
+      "doi": "10.1016/j.clnesp.2024.05.017",
+      "title": "Effect of curcumin supplementation on symptoms of anxiety: A systematic review and meta-analysis of randomized controlled trials",
+      "first_author": "Fathi",
+      "year": 2024,
+      "journal": "Clin Nutr ESPEN",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "A pooled analysis showed a significant effect of curcumin on anxiety symptoms (SMD: -1.56; 95% CI: -2.48, -0.64",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "40281561",
+      "doi": "10.1186/s12906-025-04798-x",
+      "title": "The effect of curcumin on postpartum depression and anxiety in primiparous women: a double-blind randomized placebo-controlled clinical trial",
+      "first_author": "Hamlbar",
+      "year": 2025,
+      "journal": "BMC Complement Med Ther",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "It seems that curcumin can improve the mental health and quality of life of primiparous women postpartum",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "40918536",
+      "doi": "10.3389/fphar.2025.1638645",
+      "title": "Potential therapeutic benefits of curcumin in depression or anxiety induced by chronic diseases: a systematic review of mechanistic and clinical evidence.",
+      "first_author": "Yuan",
+      "year": 2025,
+      "journal": "Frontiers in pharmacology",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "anxiety symptoms (SMD: −0.22, P = 0.01, 95% CI: −0.40 to −0.05, I^2^ = 0%)",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "In women after menopause, only vitamin E beat placebo for anxiety. In a depression trial, the anxiety result fell short.",
+    "counter_sources": [
+     {
+      "pmid": "35719707",
+      "doi": "10.1155/2022/6339715",
+      "title": "Clinical Efficacy of Curcumin and Vitamin E on Inflammatory-Oxidative Stress Biomarkers and Primary Symptoms of Menopause in Healthy Postmenopausal Women: A Triple-Blind Randomized Controlled Trial",
+      "first_author": "Farshbaf-Khalili",
+      "year": 2022,
+      "journal": "J Nutr Metab",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "The alleviation of anxiety in the vitamin E group was more than in the placebo group.",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "25046624",
+      "doi": "10.1016/j.jad.2014.06.001",
+      "title": "Curcumin for the treatment of major depression: a randomised, double-blind, placebo controlled study",
+      "first_author": "Lopresti",
+      "year": 2014,
+      "journal": "J Affect Disord",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "a non-significant trend for STAI trait score (F1, 48=2.86, p=.097)",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "Every pooled review finds less anxiety on curcumin, so calling it mixed was wrong. The letter stays C because the reviews disagree about eightfold on the size, and the authors of the biggest one rate the proof low to very low, so we can't back Examine's A.",
+   "evidence": [
+    {
+     "pmid": "42859601",
+     "doi": "10.29219/fnr.v70.14735",
+     "quote": "The overall certainty of evidence was graded as low to very low, primarily due to inconsistency and potential publication bias, particularly in outcomes related to anxiety."
+    },
+    {
+     "pmid": "38857152",
+     "doi": "10.1016/j.clnesp.2024.05.017",
+     "quote": "A pooled analysis showed a significant effect of curcumin on anxiety symptoms (SMD: -1.56; 95% CI: -2.48, -0.64"
+    },
+    {
+     "pmid": "40918536",
+     "doi": "10.3389/fphar.2025.1638645",
+     "quote": "anxiety symptoms (SMD: −0.22, P = 0.01, 95% CI: −0.40 to −0.05, I^2^ = 0%)"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Read the main review in full: SMD -1.67 (-2.42 to -0.93), 15 trials, authors rate it low to very low. The reviews all point the same way but run from -0.22 to -1.67, so it is small with low consistency, not mixed. The letter stays C. Examine shows B with a large improvement in search results, but these trials can't carry a B."
+  },
+  {
+   "slug": "curcumin",
+   "claim": "Joint Pain",
+   "now": "C/small",
+   "examine": "B, moderate improvement for arthritis symptoms.",
+   "verdict": "change",
+   "why": "Every review that pooled the placebo trials found less knee pain on curcumin, and even the strictest one, from Cochrane, is clear of zero at 0.72 points out of 10. We now agree with Examine's B, but call the benefit small, because Cochrane says it may be too little to matter.",
+   "evidence": [
+    {
+     "pmid": "43051256",
+     "doi": "10.1002/14651858.CD014683.pub2",
+     "quote": "0.72 points lower (95% confidence interval (CI) 1.39 points lower to 0.06 points lower) with Curcuma longa (I² = 0%; 4 studies, 349 participants)"
+    },
+    {
+     "pmid": "36261810",
+     "doi": "10.1186/s12906-022-03740-9",
+     "quote": "CURs were significantly more effective than placebo in the improvements of VAS for pain ( WMD: - 1.77, 95% CI: - 2.44 to - 1.09)"
+    },
+    {
+     "pmid": "38036015",
+     "doi": "10.1016/j.jep.2023.117493",
+     "quote": "curcumin significantly reduced the visual analogue scale pain score (MD = -1.63, 95% CI: -2.91 to -0.45)"
+    }
+   ],
+   "second": "refused",
+   "second_note": "Stays C (small, low consistency, some concerns). The proposed row missed the largest recent review of placebo trials, which we already cite on glucosamine (Bowden 2026, PMID 43214720, doi 10.1016/j.ocarto.2026.100910). It pooled 10 curcumin trials, 974 people: SMD -1.11 (-2.06 to -0.16), rated very low certainty. After correcting for small trials it fell to -0.18 (-1.11 to 0.76), which the authors call no clear evidence of an effect. Glucosamine gets a C on the same test in the same review, so curcumin can't get a B. Cochrane's 0.72 points out of 10 is real, but its low end is 0.06 and its authors conclude little to no improvement. A 2026 trial in 84 people of a mix that included 500 mg of curcumin found no gain over placebo (PMID 42331134, doi 10.1016/j.joca.2026.06.008). Worth adding to the current row: the Bowden numbers and that trial."
+  },
+  {
+   "slug": "curcumin",
+   "claim": "Inflammation",
+   "now": "C/small",
+   "examine": "B for general immune health (CRP), C in rheumatoid arthritis, small decrease.",
+   "verdict": "keep",
+   "why": "The biggest review finds a small drop in CRP, but it mostly covers people who were already ill, and separate reviews of arthritis or lupus and of fatty liver found no clear change. Placebo trials in healthier people mostly found nothing, so C fits a typical buyer.",
+   "evidence": [
+    {
+     "pmid": "36804260",
+     "doi": "10.1016/j.cyto.2023.156144",
+     "quote": "turmeric/curcumin supplementation significantly reduces levels of inflammatory markers, including CRP (WMD: -0.58 mg/l, 95 % CI: -0.74, -0.41)"
+    },
+    {
+     "pmid": "41372521",
+     "doi": "10.1007/s00011-025-02135-z",
+     "quote": "CRP (pooled SMD = - 1.65, 95% CI - 3.88 to 0.58; I^2^ = 91.6%)"
+    },
+    {
+     "pmid": "26909743",
+     "doi": "10.1002/mnfr.201501034",
+     "quote": "did not alter blood lipids, inflammation, glucose, or iron homeostasis in healthy subjects with slightly elevated blood cholesterol and C-reactive protein"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Agree with C. The big pool is clear (-0.58, -0.74 to -0.41), but placebo trials in healthy people and pools in kidney and fatty liver disease aren't, so consistency is low. Same letter as CoQ10, fish oil and vitamin C."
+  },
+  {
+   "slug": "psyllium-husk",
+   "claim": "Constipation",
+   "now": "B/moderate",
+   "examine": "A, moderate improvement.",
+   "verdict": "keep",
+   "why": "Psyllium clearly helps, and 6 of the 8 trials we count beat placebo. We stop at B because our A needs at least 10 trials that nearly all agree, and one of the 8 found psyllium no better than placebo.",
+   "evidence": [
+    {
+     "pmid": "35816465",
+     "doi": "10.1093/ajcn/nqac184",
+     "quote": "Particularly, psyllium, doses >10 g/d and treatment durations of at least 4 weeks appear optimal, though caution is needed when interpreting the results due to considerable heterogeneity."
+    },
+    {
+     "pmid": "31117218",
+     "doi": "10.3390/nu11051130",
+     "quote": "BMF increased by 3.0 BMs with lactitol, by 2.9 with psyllium, and by 3.1 with the combination, but was not different from placebo (3.7 BMs)."
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Agree with B. Search results show Examine at A, but our A needs 10 or more trials and we count 8."
+  },
+  {
+   "slug": "psyllium-husk",
+   "claim": "LDL Cholesterol",
+   "now": "B/small",
+   "examine": "B, small improvement.",
+   "verdict": "keep",
+   "why": "28 trials show LDL falling by about 13 mg/dL, and a 2025 review found about 9. The drop is real but modest, so B is right and Examine gives the same letter.",
+   "evidence": [
+    {
+     "pmid": "30239559",
+     "doi": "10.1093/ajcn/nqy115",
+     "quote": "significantly reduced LDL cholesterol (MD = -0.33 mmol/L; 95% CI: -0.38, -0.27 mmol/L; P < 0.00001)"
+    },
+    {
+     "pmid": "41366295",
+     "doi": "10.1186/s12263-025-00786-5",
+     "quote": "Low-Density Lipoprotein Cholesterol: (Weighted Mean Differences: -8.55; 95% Confidence Intervals: -12.92, -4.19; p < 0.001)"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Agree with B. A small drop can't be an A under our rules, and Examine has the same letter."
+  },
+  {
+   "slug": "coq10",
+   "claim": "Blood Pressure",
+   "now": "C/small",
+   "examine": "Letter not visible in this search. Our reviewer's earlier note recorded a B, small improvement. The text says about 3.3 mmHg off the top number in 45 trials, mainly in people with heart or metabolic problems.",
+   "verdict": "change",
+   "new": {
+    "id": "blood-pressure",
+    "claim": "Blood Pressure",
+    "type": "benefit",
+    "applies_to": null,
+    "effect": "small",
+    "direction": "improves",
+    "studies": 42,
+    "studies_basis": "Karimi 2025 pooled 43 trials for the top number. One of its entries is a second report of the Q-SYMBIO trial, so we count 42. We added up the people in its table ourselves, about 2,400. A few trials tested CoQ10 with other ingredients.",
+    "participants": 2400,
+    "consistency": "moderate",
+    "quality": "some_concerns",
+    "grade": "B",
+    "grade_override": null,
+    "grade_reason": "Three reviews find a clear drop of about 3 to 5 points in the top number. It isn't an A because the drop is small, trials vary a lot, and it isn't clear in healthy people.",
+    "safety_label": null,
+    "effect_number": "Top number: 3.5 mmHg lower (95% CI 1.7 to 5.3), 43 trials. Healthy people: 2.4 lower (95% CI 7.9 lower to 3.0 higher), not clear. People with a health condition: 3.5 lower (95% CI 1.5 to 5.5). Bottom number: 0.8 lower (95% CI 2.2 lower to 0.5 higher), not clear. Cochrane, 2 trials of 50 people with high blood pressure: 3.7 lower (95% CI 8.9 lower to 1.5 higher), not clear.",
+    "real_life": "About 3 to 4 points off the top number on average. If your blood pressure is already fine, don't expect a change.",
+    "groups": [
+     {
+      "group": "Healthy people",
+      "finding": "No clear drop. A 2026 review of trials in athletes found none either."
+     },
+     {
+      "group": "People with diabetes, heart problems or similar",
+      "finding": "The top number fell about 3 to 5 points in three reviews. A fourth, in people with diabetes or prediabetes, couldn't tell either way from 5 trials."
+     },
+     {
+      "group": "High blood pressure, in the strictest review",
+      "finding": "Cochrane trusted only two trials with 50 people in all, and found no clear drop. An older claim of up to 17 points leaned heavily on trials with no placebo group."
+     },
+     {
+      "group": "Adults over 60",
+      "finding": "111 older adults took 200 mg of ubiquinol or placebo for 90 days. Heart and blood vessel measures were no different."
+     }
+    ],
+    "dose": "100 to 200 mg a day in most trials",
+    "duration": "More than 8 weeks. Shorter trials showed no clear drop",
+    "plain_english": "CoQ10 takes a few points off the top number, mainly in people who already have a health problem. If your blood pressure is fine, don't expect a change. The big drops you'll see quoted come from old, loose studies. Don't trade blood pressure medicine for it.",
+    "sources": [
+     {
+      "pmid": "40495903",
+      "doi": "10.1016/j.ijcrp.2025.200424",
+      "title": "Effects of coenzyme Q10 administration on blood pressure and heart rate in adults: A systematic review and meta-analysis of randomized controlled trials.",
+      "first_author": "Karimi M",
+      "year": 2025,
+      "journal": "International journal of cardiology. Cardiovascular risk and prevention",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "CoQ10 administration significantly reduced systolic BP by a WMD of −3.48 mmHg (95 % CI: −5.27 to −1.70, p < 0.01), though with substantial heterogeneity",
+      "funding_or_coi": "The authors report no funding and no conflicts."
+     },
+     {
+      "pmid": "36130103",
+      "doi": "10.1093/advances/nmac100",
+      "title": "Dose-Response Effect of Coenzyme Q10 Supplementation on Blood Pressure among Patients with Cardiometabolic Disorders: A Grading of Recommendations Assessment, Development, and Evaluation (GRADE)-Assessed Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+      "first_author": "Zhao D",
+      "year": 2022,
+      "journal": "Advances in nutrition (Bethesda, Md.)",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "CoQ10 supplementation significantly reduced systolic blood pressure (SBP) (-4.77 mmHg, 95% CI: -6.57, -2.97) in patients with cardiometabolic diseases",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "42510537",
+      "doi": "10.3390/antiox15070806",
+      "title": "Effect of Ubiquinol on Cognitive Function, Blood Pressure, Arterial Stiffness, and Biomarkers of Oxidative Stress and Inflammation in the Elderly: A Randomized Trial.",
+      "first_author": "Nankivell MC",
+      "year": 2026,
+      "journal": "Antioxidants (Basel, Switzerland)",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "ubiquinol supplementation did not facilitate group differences",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "17287847",
+      "doi": "10.1038/sj.jhh.1002138",
+      "title": "Coenzyme Q10 in the treatment of hypertension: a meta-analysis of the clinical trials.",
+      "first_author": "Rosenfeldt FL",
+      "year": 2007,
+      "journal": "Journal of human hypertension",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "coenzyme Q10 has the potential in hypertensive patients to lower systolic blood pressure by up to 17 mm Hg",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "26935713",
+      "doi": "10.1002/14651858.CD007435.pub3",
+      "title": "Blood pressure lowering efficacy of coenzyme Q10 for primary hypertension.",
+      "first_author": "Ho MJ",
+      "year": 2016,
+      "journal": "The Cochrane database of systematic reviews",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "coenzyme Q10 does not have a clinically significant effect on blood pressure",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "39904656",
+      "doi": "10.1016/j.clinthera.2024.12.010",
+      "title": "Effects of Coenzyme Q10 Supplementation on Metabolic Indicators in Patients with Type 2 Diabetes: A Systematic Review and Meta-Analysis.",
+      "first_author": "Li",
+      "year": 2025,
+      "journal": "Clinical therapeutics",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "CoQ10supplementation reduced SBP (WMD: -3.86 mmHg, 95% CI: -6.01 to -1.71",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "Cochrane 2016 found no clear effect in its two usable trials, though the average drop was about the same size (3.7 points). A 2026 review in people with diabetes or prediabetes averaged a bigger drop, nearly 10 points, but from 5 trials so shaky that it could be nothing. A 2026 review in athletes found no change. The main review also saw signs that small trials with poor results went unpublished. Young 2012 gave 30 people with high blood pressure CoQ10 and placebo in turn and found no clear drop.",
+    "counter_sources": [
+     {
+      "pmid": "22113168",
+      "doi": "10.1038/ajh.2011.209",
+      "title": "A randomized, double-blind, placebo-controlled crossover study of coenzyme Q10 therapy in hypertensive patients with the metabolic syndrome.",
+      "first_author": "Young JM",
+      "year": 2012,
+      "journal": "American journal of hypertension",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "any effects are likely to be smaller than reported in previous meta-analyses",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "42642774",
+      "doi": "10.1186/s40360-025-01002-1",
+      "title": "The effect of CoQ10 supplementation on cardiovascular risk factors in patients with prediabetes and type 2 diabetes mellitus: a grade-assessed systematic review and dose-response meta-analysis.",
+      "first_author": "Rezagholizadeh",
+      "year": 2026,
+      "journal": "BMC pharmacology & toxicology",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "CoQ10 supplementation did not significantly affect total cholesterol, low-density lipoprotein, systolic and diastolic blood pressure, and malondialdehyde",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "42798689",
+      "doi": "10.1007/s13205-026-05076-4",
+      "title": "The effects of coenzyme Q10 supplementation on exercise-induced oxidative stress and related physiological outcomes in athletes: a systematic review and meta-analysis.",
+      "first_author": "Lu S",
+      "year": 2026,
+      "journal": "3 Biotech",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "Supplementary pooled analyses were likewise neutral for blood pressure",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "Three reviews land on a drop of about 3 to 5 points in the top number, all clear of zero, so we were too strict and now match Examine's B. The Cochrane review we leaned on had only 50 people and found a drop of the same size, just too few people to be sure.",
+   "evidence": [
+    {
+     "pmid": "40495903",
+     "doi": "10.1016/j.ijcrp.2025.200424",
+     "quote": "Q10 administration significantly reduced systolic BP (WMD: −3.44 mmHg; 95 %CI: [-5.13 to −1.55], p < 0.01)"
+    },
+    {
+     "pmid": "36130103",
+     "doi": "10.1093/advances/nmac100",
+     "quote": "CoQ10 supplementation significantly reduced systolic blood pressure (SBP) (-4.77 mmHg, 95% CI: -6.57, -2.97) in patients with cardiometabolic diseases"
+    },
+    {
+     "pmid": "39904656",
+     "doi": "10.1016/j.clinthera.2024.12.010",
+     "quote": "CoQ10supplementation reduced SBP (WMD: -3.86 mmHg, 95% CI: -6.01 to -1.71"
+    },
+    {
+     "pmid": "26935713",
+     "doi": "10.1002/14651858.CD007435.pub3",
+     "quote": "In the meta-analysis of two RCTs (50 participants), coenzyme Q10 did not significantly change systolic BP: -3.68 mm Hg (95% confidence interval (CI) -8.86 to 1.49)"
+    }
+   ],
+   "second": "fixed",
+   "second_note": "B holds. Read the main review in full: 3.48 points lower (1.70 to 5.27), 43 trials, and it survives dropping any one trial. Two more reviews agree (-4.77 and -3.86). Clear of no effect and over our 2-point line, varied trials, so small, moderate, some concerns: B, the same as magnesium, vitamin C and beetroot. Fixed: the main source now quotes the actual drop; the 2026 diabetes review is described properly (-9.71, range -19.83 to 0.40, not a flat result); added the 2026 athletes review and the main review's own warning about unpublished trials."
+  },
+  {
+   "slug": "taurine",
+   "claim": "Blood Pressure",
+   "now": "C/small",
+   "examine": "B, small improvement, possibly overestimated.",
+   "verdict": "change",
+   "new": {
+    "id": "blood-pressure",
+    "claim": "Blood Pressure",
+    "type": "benefit",
+    "applies_to": null,
+    "effect": "small",
+    "direction": "improves",
+    "studies": 6,
+    "studies_min": true,
+    "studies_basis": "Counted by hand: randomized trials of daily taurine against placebo whose blood pressure result we could open. 2 beat placebo and 4 found no clear difference. In one of those 4, a week of 6 g lowered the top number by 9 points against 2.7 on placebo, but the two groups were not compared directly. Three small diabetes trials known only through a pooled review (Tao 2022, no change) are left out. The reviews behind the mmHg numbers cover more trials but do not say how many measured blood pressure, so 6 is a floor. One more trial, in 29 healthy young men (Ra 2016), is left out because we couldn't see its own blood pressure result.",
+    "counted_trials": [
+     {
+      "pmid": "26781281",
+      "who": "Sun 2016",
+      "result": "benefit"
+     },
+     {
+      "pmid": "40546935",
+      "who": "Li 2025",
+      "result": "benefit"
+     },
+     {
+      "pmid": "3815764",
+      "who": "Fujita 1987",
+      "result": "none"
+     },
+     {
+      "pmid": "8915402",
+      "who": "Mizushima 1996",
+      "result": "none"
+     },
+     {
+      "pmid": "35870947",
+      "who": "Moludi 2022",
+      "result": "none"
+     },
+     {
+      "pmid": "29105115",
+      "who": "Schwarzer 2018",
+      "result": "none"
+     }
+    ],
+    "participants": null,
+    "consistency": "moderate",
+    "quality": "some_concerns",
+    "grade": "B",
+    "grade_override": null,
+    "grade_reason": "Three recent reviews find a clear drop, about 4 points in the top number. It isn't an A because the drop is small, trials swing widely, and pooled diabetes trials found no clear change. Only 2 of the 6 trials we could check beat placebo, but three of the four that didn't had 22 people or fewer.",
+    "safety_label": null,
+    "effect_number": "Top number: -4.0 mmHg (95% CI -7.3 to -0.7; I-squared 85%) in Tzang 2024 and -4.4 (-7.3 to -1.5) in Nie 2026. Bottom number: -1.4 (-2.5 to -0.4) and -2.5 (-4.0 to -1.1).",
+    "real_life": "About 4 points off the top number, such as 128 down to 124. You wouldn't feel it, and it doesn't replace blood pressure medicine.",
+    "groups": [
+     {
+      "group": "Healthy people",
+      "finding": "Not settled. One review puts the drop at about 3 points, but that seems to rest on a single trial of 29 young men lasting about two weeks. A three-week trial in 22 healthy young men found no change."
+     },
+     {
+      "group": "High blood pressure",
+      "finding": "The top number fell about 9 points on average, but the trials varied so much that the true effect could be close to zero."
+     },
+     {
+      "group": "Slightly high blood pressure",
+      "finding": "In 120 adults, 1.6 g a day for 12 weeks lowered the 24-hour top number by 3.8 points, against 0.3 with placebo."
+     },
+     {
+      "group": "Diabetes",
+      "finding": "No drop when trials were pooled. A newer trial in 165 people did find a drop with 2.4 g a day."
+     },
+     {
+      "group": "Heart disease",
+      "finding": "The top number fell about 10 points in people with heart failure. In a mixed group with other illnesses it went up about 5 points. Ask your doctor first if you have a heart condition."
+     }
+    ],
+    "dose": "1 to 6 g a day, most often 1.5 to 3 g",
+    "duration": "From a single day to 12 weeks in most trials",
+    "plain_english": "Taurine lowers blood pressure a little, about 4 points off the top number on average. If yours is already normal, there's little to go on, because the few small trials in healthy young men don't give a clear answer. Results jump around from trial to trial, so yours may not budge.",
+    "sources": [
+     {
+      "pmid": "39148075",
+      "doi": "10.1186/s12937-024-00995-5",
+      "title": "Insights into the cardiovascular benefits of taurine: a systematic review and meta-analysis.",
+      "first_author": "Tzang CC",
+      "year": 2024,
+      "journal": "Nutr J",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "a significant decrease in SBP with taurine compared to the control group (WMD: -3.999 mm Hg, 95% CI: -7.293 to -0.706, p = 0.017",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "41275513",
+      "doi": "10.1093/nutrit/nuaf220",
+      "title": "Effects of Oral Taurine Supplementation on Cardiometabolic Risk Factors: A Meta-analysis and Systematic Review of Randomized Clinical Trials.",
+      "first_author": "Nie Z",
+      "year": 2026,
+      "journal": "Nutr Rev",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "systolic blood pressure (MD, -4.38 mmHg; 95% CI, -7.26 to -1.50), diastolic blood pressure (MD, -2.54 mmHg; 95% CI, -3.97 to -1.11)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "41803812",
+      "doi": "10.1186/s12879-026-13009-y",
+      "title": "Taurine supplementation as a therapeutic strategy for cellular senescence and chronic inflammation in long COVID: a systematic review and meta-analysis.",
+      "first_author": "Wang K",
+      "year": 2026,
+      "journal": "BMC Infect Dis",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "taurine supplementation was associated with reduction in systolic blood pressure (SMD -0.30, 95% CI: -0.56 to -0.05)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "30006901",
+      "doi": "10.1007/s11906-018-0881-z",
+      "title": "The Effects of Oral Taurine on Resting Blood Pressure in Humans: a Meta-Analysis.",
+      "first_author": "Waldron M",
+      "year": 2018,
+      "journal": "Curr Hypertens Rep",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "mean ~ 3 mmHg reductions in both SBP (range = 0-15 mmHg) and DBP (range = 0-7 mmHg)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "26781281",
+      "doi": "10.1161/HYPERTENSIONAHA.115.06624",
+      "title": "Taurine Supplementation Lowers Blood Pressure and Improves Vascular Function in Prehypertension: Randomized, Double-Blind, Placebo-Controlled Study.",
+      "first_author": "Sun Q",
+      "year": 2016,
+      "journal": "Hypertension",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "Mean ambulatory systolic BP reduction for taurine/placebo was 3.8/0.3 mm Hg",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "40546935",
+      "doi": "10.1016/j.isci.2025.112719",
+      "title": "Taurine ameliorates blood pressure and vascular function in patients with type 2 diabetes: Randomized, double-blind, placebo-controlled trial.",
+      "first_author": "Li Y",
+      "year": 2025,
+      "journal": "iScience",
+      "type": "RCT",
+      "read": "full_text",
+      "finding_quote": "Compared to the placebo, taurine led to a significant reduction in systolic BP",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "27163699",
+      "doi": "10.1139/apnm-2015-0560",
+      "title": "Taurine supplementation attenuates delayed increase in exercise-induced arterial stiffness.",
+      "first_author": "Ra SG",
+      "year": 2016,
+      "journal": "Appl Physiol Nutr Metab",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "we divided 29 young, healthy men into 2 groups",
+      "funding_or_coi": "Funded by the Japan Society for the Promotion of Science, as listed in Tzang 2024"
+     }
+    ],
+    "counter_evidence": "A 2022 review of taurine in diabetes found no clear blood pressure change. Neither did a trial of 120 people with diabetes, one in 22 healthy young men, or a small one in people with liver disease. In one review, a mixed group of people with other illnesses saw their top number go up about 5 points. One of the pooled reviews may include a small heart failure study that was later retracted, but its authors say leaving out any single trial didn't change the result.",
+    "counter_sources": [
+     {
+      "pmid": "35769396",
+      "doi": "10.1016/j.fochms.2022.100106",
+      "title": "The effects of taurine supplementation on diabetes mellitus in humans: A systematic review and meta-analysis.",
+      "first_author": "Tao X",
+      "year": 2022,
+      "journal": "Food Chem (Oxf)",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "has no significant effect on serum lipids, blood pressure and body composition in diabetic patients",
+      "funding_or_coi": "Funded by the National Natural Science Foundation of China; authors declare no conflict of interest"
+     },
+     {
+      "pmid": "35870947",
+      "doi": "10.1186/s12986-022-00684-2",
+      "title": "Protective and therapeutic effectiveness of taurine supplementation plus low calorie diet on metabolic parameters and endothelial markers in patients with diabetes mellitus: a randomized, clinical trial.",
+      "first_author": "Moludi J",
+      "year": 2022,
+      "journal": "Nutr Metab (Lond)",
+      "type": "RCT",
+      "read": "full_text",
+      "finding_quote": "no significant changes were observed in other metabolic parameters (FBG, HbA1c, total cholesterol, HDL-C, LDL-C, DBP, and SBP)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "8915402",
+      "doi": "10.1007/978-1-4899-0182-8_68",
+      "title": "Effects of oral taurine supplementation on lipids and sympathetic nerve tone.",
+      "first_author": "Mizushima S",
+      "year": 1996,
+      "journal": "Adv Exp Med Biol",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "There were no changes in BMI and BP in either group during the period.",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "29105115",
+      "doi": "10.1111/apt.14377",
+      "title": "Randomised clinical study: the effects of oral taurine 6g/day vs placebo on portal hypertension.",
+      "first_author": "Schwarzer R",
+      "year": 2018,
+      "journal": "Aliment Pharmacol Ther",
+      "type": "RCT",
+      "read": "abstract",
+      "finding_quote": "Taurine had no significant effects on systemic haemodynamics.",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "Two recent reviews put the drop in the top number at about 4 points, a third agrees there is a real drop, and all three are clear of zero, so C was too low. Most single trials that showed nothing had 22 people or fewer, too few to catch a drop that size, and we now match Examine's B.",
+   "evidence": [
+    {
+     "pmid": "39148075",
+     "doi": "10.1186/s12937-024-00995-5",
+     "quote": "SBP (WMD = -3.999 mm Hg, 95% CI = -7.293 to -0.706, p = 0.017)"
+    },
+    {
+     "pmid": "39148075",
+     "doi": "10.1186/s12937-024-00995-5",
+     "quote": "Sensitivity analysis employing the one-study removal method consistently demonstrated a significant effect of taurine on SBP reduction"
+    },
+    {
+     "pmid": "41275513",
+     "doi": "10.1093/nutrit/nuaf220",
+     "quote": "systolic blood pressure (MD, -4.38 mmHg; 95% CI, -7.26 to -1.50)"
+    },
+    {
+     "pmid": "35769396",
+     "doi": "10.1016/j.fochms.2022.100106",
+     "quote": "has no significant effect on serum lipids, blood pressure and body composition in diabetic patients"
+    }
+   ],
+   "second": "fixed",
+   "second_note": "B holds. Read the 2024 review in full: 4.0 points lower (0.7 to 7.3), survives dropping any one trial, no sign of missing trials; the 2026 review gives 4.4 (1.5 to 7.3). Small, moderate, some concerns, 6 trials: B. Fixed: the old quote said people with other diseases improved, but the paper's own number for that group is 4.6 points higher (1.6 to 7.6), so the quote is replaced and the rise is now on the page."
+  },
+  {
+   "slug": "taurine",
+   "claim": "Endurance",
+   "now": "C/mixed",
+   "examine": "B, small improvement in aerobic exercise. The text cites the 2025 review of 23 single-dose trials and notes a 2021 review that found no effect.",
+   "verdict": "keep",
+   "why": "Taurine helps people last a little longer at a set pace, but it made people faster in only 1 of 4 time trials, and finishing faster is what buyers care about. The 2025 review behind Examine's B rates its own proof low to very low, so we stay at C.",
+   "evidence": [
+    {
+     "pmid": "40852891",
+     "doi": "10.1111/sms.70123",
+     "quote": "prediction intervals frequently included the null, reflecting uncertainty in replicability. The overall certainty of evidence, assessed using GRADE, was rated low to very low"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Agree with C. Only 1 of 4 time trials improved, and our rule says time to exhaustion alone counts as mixed."
+  },
+  {
+   "slug": "zinc",
+   "claim": "Cold Duration",
+   "now": "C/moderate",
+   "examine": "B, small improvement in cold symptoms, about 2.4 days shorter. Risk of catching a cold is D, no effect.",
+   "verdict": "change",
+   "new": {
+    "id": "cold-duration",
+    "claim": "Cold Duration",
+    "type": "benefit",
+    "applies_to": null,
+    "effect": "moderate",
+    "direction": "improves",
+    "studies": 8,
+    "studies_basis": "Trials of taking zinc once you're already sick. The 2024 Cochrane review has 19 of them (14 used lozenges), but only 8 (972 people) could be combined for how many days a cold lasted, so we count 8. We could not open its full text to list them.",
+    "participants": 972,
+    "consistency": "moderate",
+    "quality": "some_concerns",
+    "grade": "B",
+    "grade_override": null,
+    "grade_reason": "Three reviews, which share some of the same trials, find that taking zinc once you're sick ends a cold about 2 to 3 days sooner. It isn't an A because the trials disagree a lot, low doses did nothing, and Cochrane has low confidence in the result. A 2020 trial of a store-bought lozenge found no benefit.",
+    "safety_label": null,
+    "effect_number": "2.37 days shorter (95% CI 4.21 to 0.53 shorter; 8 trials, 972 people; I² = 97%; low certainty)",
+    "real_life": "If the average is right, a week-long cold ends about 2 days sooner. Expect a bad taste: in the lozenge trial that failed, about 6 in 10 people on zinc had side effects, against 3 in 10 on the dummy lozenge.",
+    "groups": [
+     {
+      "group": "High-dose lozenges, adults",
+      "finding": "Colds were about a third shorter in 7 trials (575 people) that used more than 75 mg of zinc a day."
+     },
+     {
+      "group": "Low-dose lozenges",
+      "finding": "Five trials that used less than 75 mg a day found no benefit."
+     },
+     {
+      "group": "The 2020 lozenge trial",
+      "finding": "A store-bought zinc acetate lozenge, 78 mg a day for up to 5 days, did no better than a dummy (87 people with colds). Half the dummy group was well by day 5 and half the zinc group by day 7, a gap that could be chance. The lozenge was small and melted in 8 minutes. The ones that worked mostly took 15 to 30."
+     },
+     {
+      "group": "Nasal sprays and gels",
+      "finding": "Three small trials gave no clear answer, and nasal zinc gel has been linked to lasting loss of smell. Skip them."
+     },
+     {
+      "group": "Daily pills",
+      "finding": "Taking zinc every day so your colds end sooner: about half a day shorter on average, and that could be chance (3 trials, 740 people)."
+     },
+     {
+      "group": "Children",
+      "finding": "No clear benefit: about a quarter of a day."
+     },
+     {
+      "group": "Why reviews argue",
+      "finding": "The disagreement is over confidence. One researcher pools only high-dose lozenge trials in adults and gets about a third off. Cochrane pooled different kinds of zinc together, got about 2 days off, and called the proof weak."
+     }
+    ],
+    "dose": "Lozenges adding up to about 80 to 90 mg of zinc a day. That is about twice the daily limit of 40 mg, so stop when the cold does",
+    "duration": "Only the few days you have the cold",
+    "plain_english": "Zinc lozenges can shorten a cold, but it's not a sure thing. The average is about 2 days off a week-long cold, yet some trials saw a big gain and others saw nothing. This is about letting high-dose lozenges dissolve in your mouth once you're sick, not a daily pill. Skip zinc nasal sprays and gels: they have been linked to lasting loss of smell.",
+    "sources": [
+     {
+      "pmid": "38719213",
+      "doi": "10.1002/14651858.CD014914.pub2",
+      "title": "Zinc for prevention and treatment of the common cold",
+      "first_author": "Nault",
+      "year": 2024,
+      "journal": "The Cochrane database of systematic reviews",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "there may be a reduction in the mean duration of the cold in days (MD -2.37, 95% CI -4.21 to -0.53; I² = 97%; 8 studies, 972 participants; low-certainty evidence)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "28515951",
+      "doi": "10.1177/2054270417694291",
+      "title": "Zinc lozenges and the common cold: a meta-analysis comparing zinc acetate and zinc gluconate, and the role of zinc dosage",
+      "first_author": "Hemilä",
+      "year": 2017,
+      "journal": "JRSM open",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "The mean common cold duration was 33% (95% CI 21% to 45%) shorter for the zinc groups of the seven included trials.",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "39478818",
+      "doi": "10.3389/fmed.2024.1470004",
+      "title": "Shortcomings in the Cochrane review on zinc for the common cold (2024)",
+      "first_author": "Hemilä",
+      "year": 2024,
+      "journal": "Frontiers in medicine",
+      "type": "other",
+      "read": "full_text",
+      "finding_quote": "so far there is no evidence that zinc lozenges shorten colds in children",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "20690364",
+      "doi": null,
+      "title": "Is intranasal zinc effective and safe for the common cold? A systematic review and meta-analysis",
+      "first_author": "D'Cruze",
+      "year": 2009,
+      "journal": "Journal of primary health care",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "Combining the three studies, the relative risk for benefit at day 3 was 0.62 (95% CI 0.18 to 2.19)",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "The 2020 trial found nothing, even though it was run by a researcher whose own reviews favor lozenges and used close to the dose that is supposed to work. Trials of low-dose lozenges found nothing either, and children saw no clear benefit. The zinc taste also makes it hard to keep people from guessing what they got.",
+    "counter_sources": [
+     {
+      "pmid": "31980506",
+      "doi": "10.1136/bmjopen-2019-031662",
+      "title": "Zinc acetate lozenges for the treatment of the common cold: a randomised controlled trial",
+      "first_author": "Hemilä",
+      "year": 2020,
+      "journal": "BMJ open",
+      "type": "RCT",
+      "read": "full_text",
+      "finding_quote": "A commercially available zinc acetate lozenge was not effective in treating the common cold when instructed to be used for 5 days after the first symptoms.",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "22566526",
+      "doi": "10.1503/cmaj.111990",
+      "title": "Zinc for the treatment of the common cold: a systematic review and meta-analysis of randomized controlled trials",
+      "first_author": "Science",
+      "year": 2012,
+      "journal": "CMAJ : Canadian Medical Association journal = journal de l'Association medicale canadienne",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "Zinc shortened the duration of cold symptoms in adults (mean difference -2.63, 95% CI -3.69 to -1.58), but no significant effect was seen among children",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "27378206",
+      "doi": "10.1111/bcp.13057",
+      "title": "Zinc acetate lozenges for treating the common cold: an individual patient data meta-analysis",
+      "first_author": "Hemilä",
+      "year": 2016,
+      "journal": "British journal of clinical pharmacology",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "The one stage meta-analysis gave an overall estimate of 2.73 days (95% CI 1.8, 3.3 days) shorter colds by zinc acetate lozenge usage.",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "16467707",
+      "doi": "10.1097/01.mlg.0000191549.17796.13",
+      "title": "Intranasal zinc and anosmia: the zinc-induced anosmia syndrome",
+      "first_author": "Alexander",
+      "year": 2006,
+      "journal": "The Laryngoscope",
+      "type": "other",
+      "read": "abstract",
+      "finding_quote": "This was followed by an immediate sensation of burning lasting minutes to hours. Loss of sense of smell was then perceived within 48 hours.",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "The 2024 Cochrane review found colds about 2 days shorter with zinc, clear of zero, and two reviews of adults found a bit more, so this isn't a coin flip. It moves to B, the same as Examine, with the warnings kept: trials vary a lot, a 2020 lozenge trial failed, and working doses are above the daily limit.",
+   "evidence": [
+    {
+     "pmid": "38719213",
+     "doi": "10.1002/14651858.CD014914.pub2",
+     "quote": "there may be a reduction in the mean duration of the cold in days (MD ‐2.37, 95% CI ‐4.21 to ‐0.53; I² = 97%; 8 studies, 972 participants; low‐certainty evidence)"
+    },
+    {
+     "pmid": "22566526",
+     "doi": "10.1503/cmaj.111990",
+     "quote": "Zinc shortened the duration of cold symptoms in adults (mean difference -2.63, 95% CI -3.69 to -1.58)"
+    },
+    {
+     "pmid": "31980506",
+     "doi": "10.1136/bmjopen-2019-031662",
+     "quote": "A commercially available zinc acetate lozenge was not effective in treating the common cold when instructed to be used for 5 days after the first symptoms."
+    }
+   ],
+   "second": "fixed",
+   "second_note": "B holds. Cochrane: 2.37 days shorter (0.53 to 4.21), 8 trials, 972 people, low certainty; a second review found 2.63 days in adults and a third 2.73. Every pool is clear of no effect and over our line, so moderate, moderate, some concerns: B, the same as probiotics for cold length. Read the Cochrane abstract only, since its full text isn't open. Fixed: the three reviews aren't separate evidence, because they share trials."
+  },
+  {
+   "slug": "zinc",
+   "claim": "Blood Glucose",
+   "now": "C/moderate",
+   "examine": "B, small improvement in type 2 diabetes. C in prediabetes and type 1.",
+   "verdict": "change",
+   "new": {
+    "id": "blood-glucose",
+    "claim": "Blood Glucose",
+    "type": "benefit",
+    "applies_to": "People with high blood sugar",
+    "effect": "moderate",
+    "direction": "improves",
+    "studies": 9,
+    "studies_basis": "Trials of zinc alone that measured fasting blood sugar in people with diabetes: 9 in a 2023 review, 7 of them at low risk of bias. One of those 7, in people with foot ulcers, now has a warning from its journal. The 3 that took only people with type 2 diabetes don't include it, and they show the same drop (about 28 mg/dL). A 2024 review has 22 placebo trials (1,442 people), but its summary doesn't say how many measured fasting sugar, so we count the 9 we can confirm.",
+    "participants": null,
+    "studies_min": true,
+    "consistency": "moderate",
+    "quality": "some_concerns",
+    "grade": "B",
+    "grade_override": null,
+    "grade_reason": "Several reviews of people with type 2 diabetes find a clear drop in fasting sugar. It isn't an A because the trials are small and vary a lot, and reviewers disagree on how solid they are. One 2024 review rated the proof moderate to high, and another rated most of it low or very low.",
+    "safety_label": null,
+    "effect_number": "Fasting glucose −26.52 mg/dL (95% CI −35.13 to −17.91; the 7 stronger trials). 2024 review: −23.32 mg/dL (−33.81 to −12.83) and HbA1c −0.47 (−0.71 to −0.23). 2026 review, mixed groups: −4.35 mg/dL (−10.80 to 2.11; 5 trials), and no clear change in a second set of 5 trials.",
+    "real_life": "In type 2 diabetes, two reviews of zinc alone put the drop in fasting sugar at about 23 to 27 mg/dL. A broader review that included other people found about 14. If you take diabetes medicine, talk to your doctor before adding zinc.",
+    "groups": [
+     {
+      "group": "Type 2 diabetes",
+      "finding": "Fasting sugar fell about 23 to 27 mg/dL in two reviews of zinc alone. The 3-month sugar test (HbA1c) fell by about half a point."
+     },
+     {
+      "group": "People without diabetes",
+      "finding": "In an older review of 14 studies, healthy people included, the average drop was only about 3 mg/dL, too small to matter. People with diabetes or obesity did better, at about 9 mg/dL."
+     },
+     {
+      "group": "People with overweight or obesity",
+      "finding": "About 9 mg/dL lower in a review of 12 trials, with more of the drop in people who had diabetes."
+     },
+     {
+      "group": "If you are low in zinc",
+      "finding": "Part of the drop may come from fixing a shortage. The trials rarely sorted people by zinc level, so we can't say how much."
+     }
+    ],
+    "dose": "About 26 mg a day on average (4 to 150 mg)",
+    "duration": "6 weeks to 12 months",
+    "plain_english": "If your blood sugar is normal, don't expect zinc to change it. If it's high, zinc can help bring it down, but it doesn't replace your medicine. Several reviews found a clear drop in people with type 2 diabetes. The trials behind them are small and some are weak, so your own drop may well be smaller.",
+    "sources": [
+     {
+      "pmid": "35946077",
+      "doi": "10.1017/S0007114522002616",
+      "title": "Triangulating evidence for the causal impact of single-intervention zinc supplement on glycaemic control for type 2 diabetes: systematic review and meta-analysis of randomised controlled trial and two-sample Mendelian randomisation",
+      "first_author": "Wang",
+      "year": 2023,
+      "journal": "The British journal of nutrition",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "the Zn intervention had a significantly lower level of fasting blood glucose at the end of the trial, compared with the control arm (MD: −26·52, 95 % CI (−35·13, −17·91))",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "37183697",
+      "doi": "10.1080/10408398.2023.2209802",
+      "title": "Effect of zinc supplementation in the management of type 2 diabetes: A grading of recommendations assessment, development, and evaluation-assessed, dose-response meta-analysis of randomized controlled trials",
+      "first_author": "Ghaedi",
+      "year": 2024,
+      "journal": "Critical reviews in food science and nutrition",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "The certainty of the evidence was rated as moderate to high. Zinc supplementation significantly reduced glycemic indices",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "31161192",
+      "doi": "10.1093/ajcn/nqz041",
+      "title": "Zinc supplementation improves glycemic control for diabetes prevention and management: a systematic review and meta-analysis of randomized controlled trials",
+      "first_author": "Wang",
+      "year": 2019,
+      "journal": "The American journal of clinical nutrition",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "the subjects in the zinc-supplementation group had a statistically significant reduction in fasting glucose [FG, weighted mean difference (WMD): -14.15 mg/dL; 95% CI: -17.36, -10.93 mg/dL]",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "23137858",
+      "doi": "10.1016/j.jtemb.2012.08.001",
+      "title": "Zinc and glycemic control: a meta-analysis of randomised placebo controlled supplementation trials in humans",
+      "first_author": "Capdor",
+      "year": 2013,
+      "journal": "Journal of trace elements in medicine and biology : organ of the Society for Minerals and Trace Elements (GMS)",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "zinc supplementation produced a greater reduction in glucose concentrations (-0.49±0.11mmol/L, P=0.001) compared to the effect that was observed in healthy participants",
+      "funding_or_coi": null
+     }
+    ],
+    "counter_evidence": "A 2026 review found no clear change in fasting sugar or HbA1c, but from two sets of 5 trials for fasting sugar and 4 for HbA1c. Some were in pregnancy or prediabetes, and some mixed zinc with other nutrients. A 2024 review of 23 trials found a clear drop but rated most of the proof low or very low. A large 2022 comparison found zinc lowered fasting sugar, with low certainty. Once weaker trials were taken out, vitamin D was the only supplement that helped every sugar marker. Another 2022 review did not list zinc among the add-ons that helped.",
+    "counter_sources": [
+     {
+      "pmid": "42594341",
+      "doi": "10.1002/edm2.70264",
+      "title": "Effects of Zinc Supplementation on Glycemic Control, Insulin Resistance, Inflammation and Oxidative Stress in Diabetes: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+      "first_author": "Loaiza-Giraldo",
+      "year": 2026,
+      "journal": "Endocrinology, diabetes & metabolism",
+      "type": "meta-analysis",
+      "read": "full_text",
+      "finding_quote": "fasting plasma glucose and HbA1c did not demonstrate significant improvement",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "37870684",
+      "doi": "10.1007/s12011-023-03895-7",
+      "title": "Zinc Supplementation in Individuals with Prediabetes and type 2 Diabetes: a GRADE-Assessed Systematic Review and Dose-Response Meta-analysis",
+      "first_author": "Nazari",
+      "year": 2024,
+      "journal": "Biological trace element research",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "the quality of evidence in the included studies is regarded as low or very low for most variables",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "35963372",
+      "doi": "10.1016/j.diabres.2022.110037",
+      "title": "Comparison of nutritional supplements for glycemic control in type 2 diabetes: A systematic review and network meta-analysis of randomized trials",
+      "first_author": "Kazemi",
+      "year": 2022,
+      "journal": "Diabetes research and clinical practice",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "After excluding poor-quality studies, only vitamin D was significantly effective in reducing all of the markers.",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "35304727",
+      "doi": "10.1007/s12272-022-01374-6",
+      "title": "Could nutrient supplements provide additional glycemic control in diabetes management? A systematic review and meta-analysis of randomized controlled trials of as an add-on nutritional supplementation therapy",
+      "first_author": "Kim",
+      "year": 2022,
+      "journal": "Archives of pharmacal research",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "Administration of chromium, coenzyme Q10, and vitamins C and E for T2DM significantly improved glycemic control.",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "37385909",
+      "doi": "10.1016/j.orcp.2023.06.003",
+      "title": "Effect of zinc supplementation on blood sugar control in the overweight and obese population: A systematic review and meta-analysis of randomized controlled trials",
+      "first_author": "Yang",
+      "year": 2023,
+      "journal": "Obesity research & clinical practice",
+      "type": "meta-analysis",
+      "read": "abstract",
+      "finding_quote": "zinc supplementation significantly improves FG (weighted mean difference [WMD]: -8.57 mg/dL; 95% confidence interval [CI]: -14.04 to -3.09 mg/dL, p = 0.002)",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "43010614",
+      "doi": "10.1002/edm2.70376",
+      "title": "Response to the Comment on \"Effects of Zinc Supplementation on Glycemic Control, Insulin Resistance, Inflammation and Oxidative Stress in Diabetes\"",
+      "first_author": "Sanchis-Gimeno",
+      "year": 2026,
+      "journal": "Endocrinology, diabetes & metabolism",
+      "type": "other",
+      "read": "abstract",
+      "finding_quote": "Fasting glucose and glycated haemoglobin were assessed without significant improvements",
+      "funding_or_coi": null
+     },
+     {
+      "pmid": "39164926",
+      "doi": "10.1111/wrr.13214",
+      "title": "Expression of Concern: The Effects of Zinc Supplementation on Wound Healing and Metabolic Status in Patients with Diabetic Foot Ulcer: A Randomized, Double-blind, Placebo-controlled Trial",
+      "first_author": "Wound Repair and Regeneration (journal notice)",
+      "year": 2024,
+      "journal": "Wound repair and regeneration : official publication of the Wound Healing Society [and] the European Tissue Repair Society",
+      "type": "other",
+      "read": "abstract",
+      "finding_quote": "Expression of Concern: The Effects of Zinc Supplementation on Wound Healing and Metabolic Status in Patients with Diabetic Foot Ulcer",
+      "funding_or_coi": null
+     }
+    ]
+   },
+   "why": "Reviews of people with type 2 diabetes keep finding a clear drop in fasting sugar of about 23 to 27 points, and one 2024 review rates that proof moderate to high, which our page left out. We had also overstated a 2022 comparison, so this moves to B, the same as Examine.",
+   "evidence": [
+    {
+     "pmid": "37183697",
+     "doi": "10.1080/10408398.2023.2209802",
+     "quote": "The certainty of the evidence was rated as moderate to high. Zinc supplementation significantly reduced glycemic indices"
+    },
+    {
+     "pmid": "35946077",
+     "doi": "10.1017/S0007114522002616",
+     "quote": "The Zn supplement led to a significant reduction in the post-trial mean of fasting blood glucose (mean difference (MD): -26·52 mg/dl, 95 % CI (-35·13, -17·91))"
+    },
+    {
+     "pmid": "37870684",
+     "doi": "10.1007/s12011-023-03895-7",
+     "quote": "the quality of evidence in the included studies is regarded as low or very low for most variables"
+    },
+    {
+     "pmid": "35963372",
+     "doi": "10.1016/j.diabres.2022.110037",
+     "quote": "For reduction of FBS, zinc, vitamin D, and vitamin C, and for HOMA-IR, vitamin D were effective with low certainty."
+    }
+   ],
+   "second": "fixed",
+   "second_note": "B holds, for people with high blood sugar only. Read the 2023 review in full: 26.5 mg/dL lower (17.9 to 35.1) in 7 stronger trials, and 27.7 lower in the 3 type 2 diabetes trials that leave out the one under a journal warning. A 2024 review of 22 trials gives 23.3 lower, moderate to high certainty. Moderate, moderate, some concerns: B, like psyllium, probiotics and berberine. Fixed: the 2026 review that found nothing pooled two sets of fasting sugar trials, and the row mentioned only one."
+  },
+  {
+   "slug": "vitamin-k2",
+   "claim": "Bone Density",
+   "now": "C/mixed",
+   "examine": "B for vitamin K overall. The same page sums up a 17-trial review that found no apparent effect.",
+   "verdict": "keep",
+   "why": "Reviews find about a 1% gain in the spine, right at the edge of being worth having, and nothing clear at the hip. Good trials of ordinary capsule doses found nothing over 1 to 3 years, so this is a real split and C stands.",
+   "evidence": [
+    {
+     "pmid": "36033779",
+     "doi": "10.3389/fpubh.2022.979649",
+     "quote": "The overall effect test of 10 studies showed a significant improvement in lumbar spine BMD (BMD LS) (P = 0.006) with VK2."
+    },
+    {
+     "pmid": "31076817",
+     "doi": "10.1007/s00198-019-04949-0",
+     "quote": "removing trials at high risk of bias tended to result in smaller differences that were not statistically significant"
+    },
+    {
+     "pmid": "43194542",
+     "doi": "10.1097/MCO.0000000000001277",
+     "quote": "randomised trials in osteoporosis and chronic kidney disease have not improved bone density"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Agree with C. The spine gain sits right at our 1% line, the hip shows nothing clear, and good trials disagree."
+  },
+  {
+   "slug": "l-tyrosine",
+   "claim": "Cognition",
+   "now": "C/mixed",
+   "examine": "Attention shown as B, small improvement. Reaction time D, no effect.",
+   "verdict": "keep",
+   "why": "Nobody has pooled these trials. Of 28 small ones, 12 found a gain, mostly in people under cold, sleep loss or heavy pressure, and one found tyrosine made people worse, so mixed is the honest word.",
+   "evidence": [
+    {
+     "pmid": "26424423",
+     "doi": "10.1016/j.jpsychires.2015.08.014",
+     "quote": "reports on the effectiveness of TYR supplementation vary considerably, with some studies finding beneficial effects, whereas others do not"
+    },
+    {
+     "pmid": "31521870",
+     "doi": "10.1016/j.jad.2019.09.031",
+     "quote": "instead of ameliorating performance under the high cognitive load condition, tyrosine worsened cognitive flexibility"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Agree with C. No pooled average, and 12 of 28 trials found a gain."
+  },
+  {
+   "slug": "elderberry",
+   "claim": "Cold Duration",
+   "now": "C/mixed",
+   "examine": "B for symptoms of upper respiratory infections. Cold duration is listed with no grade visible.",
+   "verdict": "keep",
+   "why": "Four small trials, at least three of them paid for by makers, say illness ends sooner. The largest flu trial, which no maker paid for, found nothing, so we stay at C until a bigger independent trial settles it.",
+   "evidence": [
+    {
+     "pmid": "33827515",
+     "doi": "10.1186/s12906-021-03283-5",
+     "quote": "Elderberry may not reduce the risk of developing the common cold; it may reduce the duration and severity of colds, but the evidence is uncertain."
+    },
+    {
+     "pmid": "32929634",
+     "doi": "10.1007/s11606-020-06170-w",
+     "quote": "We found no evidence that elderberry benefits the duration or severity of influenza."
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Agree with C. Few trials, mostly paid for by makers, and the largest flu trial found nothing."
+  },
+  {
+   "slug": "prebiotic-fiber",
+   "claim": "Gut Bacteria",
+   "now": "B/moderate",
+   "examine": "A for the amount of Bifidobacterium. The text also says trials are inconsistent.",
+   "verdict": "keep",
+   "why": "50 trials show a clear rise in one helpful group of bacteria, and nobody disputes that. We stay at B because the rise wasn't clear in people with gut disorders, its size varies, and the overall variety of gut bacteria didn't change.",
+   "evidence": [
+    {
+     "pmid": "35833477",
+     "doi": "10.1080/10408398.2022.2098246",
+     "quote": "Significant bifidogenic effects were observed in healthy individuals and in populations with health impairments, except gastrointestinal disorders."
+    },
+    {
+     "pmid": "29757343",
+     "doi": "10.1093/ajcn/nqy041",
+     "quote": "leads to higher fecal abundance of Bifidobacterium and Lactobacillus spp. but does not affect α-diversity"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Agree with B, though it is the closest call among the keeps. The average is large and clear (SMD 0.83, 0.58 to 1.08, 50 trials), and Examine shows A for inulin. It wasn't clear in people with gut disorders, which is why consistency is moderate and not high."
+  },
+  {
+   "slug": "probiotics",
+   "claim": "IBS Symptoms",
+   "now": "C/small",
+   "examine": "Not visible.",
+   "verdict": "keep",
+   "why": "The average gain is clear but modest, 33 points on a 500-point scale where 50 is the usual mark for a real change. It depends on the strain you buy, and the biggest review rates nearly all its proof low to very low, so C stands.",
+   "evidence": [
+    {
+     "pmid": "41820241",
+     "doi": "10.1111/jgh.70322",
+     "quote": "probiotics demonstrated significant improvements in IBS-SSS (MD: 33.42, 95% confidence interval [CI]: -55.96 to -10.88, p < 0.01)"
+    },
+    {
+     "pmid": "37541528",
+     "doi": "10.1053/j.gastro.2023.07.018",
+     "quote": "certainty in the evidence for efficacy by GRADE criteria was low to very low across almost all of our analyses"
+    }
+   ],
+   "second": "confirmed",
+   "second_note": "Agree with C. The gain depends on the strain and most of the proof is rated low to very low."
+  }
+ ]
+}

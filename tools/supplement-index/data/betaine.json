@@ -1,0 +1,2116 @@
+{
+ "slug": "betaine",
+ "name": "Betaine",
+ "updated": "2026-12-29",
+ "rubric": "1.3",
+ "status": "reviewed",
+ "one_liner": "Most lifters can skip it: any strength gain is small and unreliable, it doesn't clearly burn fat, and 6 g a day raises LDL cholesterol.",
+ "rows": [
+  {
+   "id": "muscle-strength",
+   "claim": "Muscle Strength",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 11,
+   "studies_basis": "Zawieja 2024 gives the pooled number but not how many trials fed it, so we counted the placebo-controlled trials ourselves on PubMed. We found 1 benefit, 2 split and 8 with nothing. A trial counts as a benefit only if the betaine group beat placebo. It counts as split when it beat placebo on some of the matching tests and not on others. Two were only published as conference summaries.",
+   "counted_trials": [
+    {
+     "pmid": "20642826",
+     "who": "Lee 2010",
+     "result": "split"
+    },
+    {
+     "pmid": "21747291",
+     "who": "Hoffman 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "22080324",
+     "who": "Trepanowski 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "21744011",
+     "who": "del Favero 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "23967897",
+     "who": "Cholewa 2013",
+     "result": "none"
+    },
+    {
+     "pmid": "30064450",
+     "who": "Cholewa 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "32516959",
+     "who": "Moro 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "34663363",
+     "who": "Nobari 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "36009767",
+     "who": "Yang 2022",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "doi": "10.1097/01.jsc.0000395739.65427.d5",
+     "who": "Kraemer 2011",
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "doi": "10.1249/01.mss.0000761936.58977.f2",
+     "who": "Hsu 2021",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "The combined result leans positive, but 8 of the 11 trials we counted found no difference from placebo.",
+   "safety_label": null,
+   "effect_number": "SMD 0.47 (95% CI 0.04 to 0.89) for maximum strength. Legs: 0.49 (0.01 to 0.98). Upper body: not clear.",
+   "real_life": "Most trials found no extra weight on the bar. We found no reliable figure in pounds.",
+   "groups": [
+    {
+     "group": "Teen soccer players",
+     "finding": "29 boys aged about 15 gained more estimated strength on 2 g a day over a 14-week season."
+    },
+    {
+     "group": "College athletes",
+     "finding": "16 men took 5 g a day or a placebo for 6 weeks. Bench, squat, deadlift and overhead press did not differ between groups."
+    }
+   ],
+   "dose": "2 to 5 g a day, usually 2.5 g",
+   "duration": "10 days to 14 weeks",
+   "plain_english": "Betaine might add a little leg strength, but don't count on it. A 2024 review that combined the trials found a small gain. Take the trials one at a time, though, and most saw no difference from a placebo. Upper body strength didn't clearly change.",
+   "sources": [
+    {
+     "pmid": "39514262",
+     "doi": "10.1080/02640414.2024.2423578",
+     "title": "Effects of chronic betaine supplementation on exercise performance: Systematic review and meta-analysis.",
+     "first_author": "Zawieja E",
+     "year": 2024,
+     "journal": "Journal of sports sciences",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The results revealed a significant effect size of 0.47 (95% CI 0.04 to 0.89) for maximal strength (1RM, 3RM, maximal isokinetic or isometric force), particularly in the lower body (SMD: 0.49, 95% CI 0.01 to 0.98).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "An earlier review found only 2 of 7 trials showed any gain in strength or power. A 6-week trial in 29 trained CrossFit athletes and a 6-week trial in college athletes found no difference from placebo.",
+   "counter_sources": [
+    {
+     "pmid": "28426517",
+     "doi": "10.1519/JSC.0000000000001959",
+     "title": "Effects of Betaine Supplementation on Muscle Strength and Power: A Systematic Review.",
+     "first_author": "Ismaeel A",
+     "year": 2017,
+     "journal": "Journal of strength and conditioning research",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Only 2 of the studies reported increases in strength or power after supplementation with BET. The remaining 5 studies showed no change in any strength or power outcome measures with BET supplementation.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32516959",
+     "doi": "10.3390/nu12061688",
+     "title": "Betaine Supplementation Does Not Improve Muscle Hypertrophy or Strength Following 6 Weeks of Cross-Fit Training.",
+     "first_author": "Moro T",
+     "year": 2020,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There were no significant differences between groups in any variable.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36009767",
+     "doi": "10.3390/biology11081140",
+     "title": "Effects of 6-Week Betaine Supplementation on Muscular Performance in Male Collegiate Athletes.",
+     "first_author": "Yang MT",
+     "year": 2022,
+     "journal": "Biology",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "After supplementation, there were no significant differences between betaine and placebo groups on the 1-RM strength.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "power-output",
+   "claim": "Power Output",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 14,
+   "studies_basis": "Zawieja 2024 gives the pooled number but not how many trials fed it, so we counted the placebo-controlled trials ourselves on PubMed and OpenAlex. We found 1 benefit, 2 split and 11 with nothing. Two of the 14 are university theses and one is a conference summary. A trial counts as a benefit only if the betaine group beat placebo. It counts as split when it beat placebo on some of the matching tests and not on others.",
+   "counted_trials": [
+    {
+     "pmid": "19250531",
+     "who": "Hoffman 2009",
+     "result": "none"
+    },
+    {
+     "pmid": "20642826",
+     "who": "Lee 2010",
+     "result": "split"
+    },
+    {
+     "pmid": "22080324",
+     "who": "Trepanowski 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "21744011",
+     "who": "del Favero 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "22471891",
+     "who": "Pryor 2012",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23967897",
+     "who": "Cholewa 2013",
+     "result": "none"
+    },
+    {
+     "pmid": "30064450",
+     "who": "Cholewa 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "34663363",
+     "who": "Nobari 2021",
+     "result": "split"
+    },
+    {
+     "pmid": "36009767",
+     "who": "Yang 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "34477469",
+     "who": "Waldman 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "37409757",
+     "who": "Zawieja 2023",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "doi": "10.1249/01.mss.0000761936.58977.f2",
+     "who": "Hsu 2021",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Martin 2011, thesis (OpenAlex W2281010322)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Apicella 2011, thesis (OpenAlex W183289697)",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Eleven of the 14 trials found no gain in power. Two reviews saw higher jumps, but one result only showed up after a weak study was dropped, and the other fades without a trial in teenagers.",
+   "safety_label": null,
+   "effect_number": "Jumps: SMD 0.36 (95% CI 0.03 to 0.69), only after leaving out one low-quality study. A 2026 review: +3.7 cm (95% range 1.2 to 6.2) from 2 trials, or +3.2 cm (-0.03 to 6.45), not clear, without the trial in teenagers. Trial by trial, 1 of 14 helped, 2 were split and 11 found nothing.",
+   "real_life": "Your jumps, sprints and explosive lifts will most likely stay the same.",
+   "groups": [
+    {
+     "group": "Bike sprints",
+     "finding": "One trial found about 3% more power after a week. The largest trial (43 people, 3 weeks) found no change."
+    },
+    {
+     "group": "Teen soccer players",
+     "finding": "Jump height rose about 7 cm over a season on betaine and about 2 cm on placebo. Boys this age are still growing."
+    }
+   ],
+   "dose": "2 to 5 g a day, usually 2.5 g",
+   "duration": "1 to 14 weeks",
+   "plain_english": "Don't buy it for power. Most trials saw no change in jumps, bike sprints or explosive lifts. The best jump result comes from teenage soccer players, who are still growing, so adults shouldn't expect the same.",
+   "sources": [
+    {
+     "pmid": "39514262",
+     "doi": "10.1080/02640414.2024.2423578",
+     "title": "Effects of chronic betaine supplementation on exercise performance: Systematic review and meta-analysis.",
+     "first_author": "Zawieja E",
+     "year": 2024,
+     "journal": "Journal of sports sciences",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "No significant effects were found for upper body strength, cycling sprint power, bench press throws power, or muscular endurance.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42821324",
+     "doi": "10.1080/15502783.2026.2740221",
+     "title": "Effects of dietary supplements on lower-limb power and jump performance in physically active individuals and athletes: a systematic review and Bayesian network meta-analysis.",
+     "first_author": "Sun R",
+     "year": 2026,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "In CMJ, after excluding Nobari et al. (2021), the estimate for BET was 3.21 cm (95% CrI: −0.03 to 6.45)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19250531",
+     "doi": "10.1186/1550-2783-6-7",
+     "title": "Effect of betaine supplementation on power performance and fatigue.",
+     "first_author": "Hoffman JR",
+     "year": 2009,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No differences in any power assessment (VJP, BPT, WAnT) was seen between the groups",
+     "funding_or_coi": "Danisco, a betaine maker, funded the trial."
+    },
+    {
+     "pmid": "30064450",
+     "doi": "10.1186/s12970-018-0243-x",
+     "title": "The effects of chronic betaine supplementation on body composition and performance in collegiate females: a double-blind, randomized, placebo controlled trial.",
+     "first_author": "Cholewa JM",
+     "year": 2018,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "vertical jump (1.8 ± 1.6 cm), squat 1RM (39.8 ± 14.0 kg), and bench press 1 RM (9.1 ± 7.3 kg); however, there were no significant interactions.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37409757",
+     "doi": "10.1080/15502783.2023.2231411",
+     "title": "Betaine supplementation improves CrossFit performance and increases testosterone levels, but has no influence on Wingate power: randomized crossover trial.",
+     "first_author": "Zawieja EE",
+     "year": 2023,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Even though BET improved CF performance, no significant changes were found in muscular power measured as PP, AP, and MP in the 30-s WAnT.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One trial found about 3% more power in bike sprints after a week, and another saw stronger bench throws but no gain in jump squats. Over a 14-week season, teenage soccer players on betaine gained more jump height than teammates on placebo.",
+   "counter_sources": [
+    {
+     "pmid": "22471891",
+     "doi": "10.1186/1550-2783-9-12",
+     "title": "Effect of betaine supplementation on cycling sprint performance.",
+     "first_author": "Pryor JL",
+     "year": 2012,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "One week of betaine ingestion improved cycling sprint power in recreationally active males and females.",
+     "funding_or_coi": "One author worked for DuPont, a betaine maker."
+    },
+    {
+     "pmid": "34663363",
+     "doi": "10.1186/s12970-021-00464-y",
+     "title": "Effects of chronic betaine supplementation on performance in professional young soccer players during a competitive season: a double blind, randomized, placebo-controlled trial.",
+     "first_author": "Nobari H",
+     "year": 2021,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Percent changes in CMJ between pre- and post-season were significantly (p=0.001) greater in BG than PG",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20642826",
+     "doi": "10.1186/1550-2783-7-27",
+     "title": "Ergogenic effects of betaine supplementation on strength and power performance.",
+     "first_author": "Lee EC",
+     "year": 2010,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "vertical jump power and isometric squat force increased (p < 0.05) on D1 and D2 following B supplementation. However, there were no differences in jump squat power",
+     "funding_or_coi": "Danisco, a betaine maker, funded the trial."
+    }
+   ]
+  },
+  {
+   "id": "muscle-endurance",
+   "claim": "Muscle Endurance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 11,
+   "studies_basis": "Zawieja 2024 gives the pooled number but not how many trials fed it, so we counted the placebo-controlled trials ourselves on PubMed. We found 3 benefits, 2 split and 6 with nothing. A trial counts as a benefit only if the betaine group beat placebo. It counts as split when it beat placebo on some of the matching tests and not on others.",
+   "counted_trials": [
+    {
+     "pmid": "19250531",
+     "who": "Hoffman 2009",
+     "result": "split"
+    },
+    {
+     "pmid": "20642826",
+     "who": "Lee 2010",
+     "result": "none"
+    },
+    {
+     "pmid": "22080324",
+     "who": "Trepanowski 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "23967897",
+     "who": "Cholewa 2013",
+     "result": "split"
+    },
+    {
+     "pmid": "30064450",
+     "who": "Cholewa 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "32516959",
+     "who": "Moro 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "35599921",
+     "who": "Arazi 2022",
+     "result": "benefit"
+    },
+    {
+     "pmid": "36501070",
+     "who": "Machek 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "37409757",
+     "who": "Zawieja 2023",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "doi": "10.1097/01.jsc.0000395739.65427.d5",
+     "who": "Kraemer 2011",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "doi": "10.17338/trainology.10.2_25",
+     "who": "Dantas 2021",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "The one review that combined trials found no clear effect, and 6 of the 11 trials we counted found nothing.",
+   "safety_label": null,
+   "effect_number": "No clear effect when trials were combined in 2024 (the summary gives no number). CrossFit workout score: +8.7% on betaine, -0.4% on placebo.",
+   "real_life": "No extra reps you could count on.",
+   "groups": [
+    {
+     "group": "CrossFit",
+     "finding": "43 trained men scored 8.7% better on a timed workout after 3 weeks of betaine. Their score didn't move on placebo."
+    },
+    {
+     "group": "Teen handball players",
+     "finding": "10 boys did about 40% more reps after 2 weeks. That is far bigger than any other trial, and the authors themselves urge caution."
+    }
+   ],
+   "dose": "2.5 to 6 g a day",
+   "duration": "One dose to 8 weeks",
+   "plain_english": "Don't count on extra reps. Three small trials beat a placebo and two did on only some tests, but six found nothing. When a 2024 review put trials together, there was no clear benefit.",
+   "sources": [
+    {
+     "pmid": "39514262",
+     "doi": "10.1080/02640414.2024.2423578",
+     "title": "Effects of chronic betaine supplementation on exercise performance: Systematic review and meta-analysis.",
+     "first_author": "Zawieja E",
+     "year": 2024,
+     "journal": "Journal of sports sciences",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "No significant effects were found for upper body strength, cycling sprint power, bench press throws power, or muscular endurance.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20642826",
+     "doi": "10.1186/1550-2783-7-27",
+     "title": "Ergogenic effects of betaine supplementation on strength and power performance.",
+     "first_author": "Lee EC",
+     "year": 2010,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "However, there were no differences in jump squat power or the number of bench press or squat repetitions.",
+     "funding_or_coi": "Danisco, a betaine maker, funded the trial and employs one author."
+    },
+    {
+     "pmid": "36501070",
+     "doi": "10.3390/nu14235040",
+     "title": "The Impacts of Combined Blood Flow Restriction Training and Betaine Supplementation on One-Leg Press Muscular Endurance, Exercise-Associated Lactate Concentrations, Serum Metabolic Biomarkers, and Hypoxia-Inducible Factor-1α Gene Expression.",
+     "first_author": "Machek SB",
+     "year": 2022,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Analysis failed to reveal any significant supplement main (p = 0.866; η_p_^2^ = 0.002)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A few trials did beat placebo: 43 people who do CrossFit scored better on a timed workout, and 12 men lifted more boxes in a 10-minute test. The biggest gain came from only 10 teenage boys.",
+   "counter_sources": [
+    {
+     "pmid": "37409757",
+     "doi": "10.1080/15502783.2023.2231411",
+     "title": "Betaine supplementation improves CrossFit performance and increases testosterone levels, but has no influence on Wingate power: randomized crossover trial.",
+     "first_author": "Zawieja EE",
+     "year": 2023,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "FGB total improved with BET by 8.7 ± 13.6% (p < 0.001), but no significant changes were observed with placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1097/01.jsc.0000395739.65427.d5",
+     "title": "The Influence of Betaine Supplementation on Work Performance and Endocrine Function in Men",
+     "first_author": "Kraemer WJ",
+     "year": 2011,
+     "journal": "Journal of strength and conditioning research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "performance in the box lift test (0.83 ± 6.8 boxes/10-min versus −2.92 ± 5.79 boxes/10-min, p = 0.01)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35599921",
+     "doi": "10.1080/15502783.2022.2041988",
+     "title": "Effects of short-term betaine supplementation on muscle endurance and indices of endocrine function following acute high-intensity resistance exercise in young athletes.",
+     "first_author": "Arazi H",
+     "year": 2022,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The rather small number of subjects was the main limitation of this study that raises interesting possibilities for future research, and the large effect sizes therefore should be viewed with caution.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-mass",
+   "claim": "Muscle Mass",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 8,
+   "studies_basis": "Ashtary-Larky 2022 gives the pooled number but its summary doesn't say how many trials fed it, so we counted the placebo-controlled trials ourselves. A trial counts as a benefit only if the betaine group beat placebo.",
+   "counted_trials": [
+    {
+     "pmid": "12399266",
+     "who": "Schwab 2002",
+     "result": "none"
+    },
+    {
+     "pmid": "21744011",
+     "who": "del Favero 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "23967897",
+     "who": "Cholewa 2013",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30064450",
+     "who": "Cholewa 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "32516959",
+     "who": "Moro 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "33663545",
+     "who": "Nobari 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "34477469",
+     "who": "Waldman 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "37409757",
+     "who": "Zawieja 2023",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "The combined result is not clearly different from zero, and 7 of the 8 trials found nothing.",
+   "safety_label": null,
+   "effect_number": "Lean mass: +0.61 kg (95% CI -1.27 to 2.49), not a clear change.",
+   "real_life": "No muscle gain you could count on beyond what lifting gives you.",
+   "groups": [
+    {
+     "group": "Trained men who lift",
+     "finding": "In one 6-week trial of 23 men, the betaine group gained 2.4 kg of lean mass and the placebo group 0.3 kg. It was measured with skin folds, and a betaine maker paid for it."
+    },
+    {
+     "group": "Women new to lifting",
+     "finding": "Both groups gained lean mass over 8 weeks, with no difference between betaine and placebo."
+    }
+   ],
+   "dose": "2 to 6 g a day",
+   "duration": "10 days to 14 weeks",
+   "plain_english": "Betaine doesn't clearly build muscle. One small trial in lifters looked great, but later ones didn't repeat it. Put your money on training and enough protein first.",
+   "sources": [
+    {
+     "pmid": "34743773",
+     "doi": "10.1017/S0007114521004062",
+     "title": "Betaine supplementation fails to improve body composition: a systematic review and meta-analysis.",
+     "first_author": "Ashtary-Larky D",
+     "year": 2022,
+     "journal": "The British journal of nutrition",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The present systematic review and meta-analysis does not show any beneficial effects of betaine supplementation on body composition indices (BM, BMI, FM and FFM).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The one clearly positive trial: 23 trained men gained more lean mass and arm size on 2.5 g a day over 6 weeks.",
+   "counter_sources": [
+    {
+     "pmid": "23967897",
+     "doi": "10.1186/1550-2783-10-39",
+     "title": "Effects of betaine on body composition, performance, and homocysteine thiolactone.",
+     "first_author": "Cholewa JM",
+     "year": 2013,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Significant interactions between group and time were found for BF% (p = .007), LBM (p = .03), and FM (p = .01).",
+     "funding_or_coi": "DuPont, a betaine maker, funded the trial and employs one author."
+    }
+   ]
+  },
+  {
+   "id": "body-fat",
+   "claim": "Body Fat",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 8,
+   "studies_basis": "Ashtary-Larky 2022 gives the pooled number but its summary doesn't say how many trials fed it, so we counted the placebo-controlled trials ourselves.",
+   "counted_trials": [
+    {
+     "pmid": "12399266",
+     "who": "Schwab 2002",
+     "result": "none"
+    },
+    {
+     "pmid": "21744011",
+     "who": "del Favero 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "23967897",
+     "who": "Cholewa 2013",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30064450",
+     "who": "Cholewa 2018",
+     "result": "benefit"
+    },
+    {
+     "pmid": "32516959",
+     "who": "Moro 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "33663545",
+     "who": "Nobari 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "34477469",
+     "who": "Waldman 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "37409757",
+     "who": "Zawieja 2023",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "The newer and larger review found no clear fat loss, and 6 of the 8 trials found nothing. Both positive trials come from one research group.",
+   "safety_label": null,
+   "effect_number": "Fat mass: -0.57 kg (95% CI -2.14 to 0.99), not a clear change. Body fat: +0.26 percentage points (-0.82 to 1.36).",
+   "real_life": "No fat loss you should expect from betaine alone.",
+   "groups": [
+    {
+     "group": "People on a lifting program",
+     "finding": "Two small trials of 23 people each did see more fat loss on 2.5 g a day. In the one with women, it was 2.0 kg against 0.8 kg on placebo over 8 weeks."
+    },
+    {
+     "group": "People dieting without a training plan",
+     "finding": "42 people with obesity took 6 g a day for 12 weeks and lost no more fat than the placebo group."
+    }
+   ],
+   "dose": "2 to 6 g a day",
+   "duration": "10 days to 14 weeks",
+   "plain_english": "This is betaine's big sales pitch, and it doesn't hold up well. Two small trials from the same research group saw lifters lose about 1 to 3 kg more fat than a placebo group. The other six we counted saw nothing, and the newest review that combined them found no clear effect.",
+   "sources": [
+    {
+     "pmid": "34743773",
+     "doi": "10.1017/S0007114521004062",
+     "title": "Betaine supplementation fails to improve body composition: a systematic review and meta-analysis.",
+     "first_author": "Ashtary-Larky D",
+     "year": 2022,
+     "journal": "The British journal of nutrition",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The present systematic review and meta-analysis does not show any beneficial effects of betaine supplementation on body composition indices (BM, BMI, FM and FFM).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "An older 2019 review reported more than 2 kg of extra fat loss compared with placebo, but the positive results behind it all came from the two trials by one research group.",
+   "counter_sources": [
+    {
+     "pmid": "31623137",
+     "doi": "10.3390/nu11102480",
+     "title": "Effect of Betaine on Reducing Body Fat-A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Gao X",
+     "year": 2019,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "It should be noticed that only two studies reported significant reductions in body fat, in the existing RCTs, and they were both published by Cholewa et al.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23967897",
+     "doi": "10.1186/1550-2783-10-39",
+     "title": "Effects of betaine on body composition, performance, and homocysteine thiolactone.",
+     "first_author": "Cholewa JM",
+     "year": 2013,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Significant interactions between group and time were found for BF% (p = .007), LBM (p = .03), and FM (p = .01).",
+     "funding_or_coi": "DuPont, a betaine maker, funded the trial and employs one author."
+    },
+    {
+     "pmid": "30064450",
+     "doi": "10.1186/s12970-018-0243-x",
+     "title": "The effects of chronic betaine supplementation on body composition and performance in collegiate females: a double-blind, randomized, placebo controlled trial.",
+     "first_author": "Cholewa JM",
+     "year": 2018,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "betaine supplementation may enhance reductions in fat mass, but not absolute strength, that accompany a resistance training program in untrained collegiate females.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "endurance",
+   "claim": "Endurance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 5,
+   "studies_basis": "No pooled number exists. We started from the 5 trials in Perreras 2025, dropped one that only tested sprints, and added Nieman 2025.",
+   "counted_trials": [
+    {
+     "pmid": "18438230",
+     "who": "Armstrong 2008",
+     "result": "none"
+    },
+    {
+     "pmid": "33260915",
+     "who": "Yang 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "32516959",
+     "who": "Moro 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "34663363",
+     "who": "Nobari 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40944155",
+     "who": "Nieman 2025",
+     "result": "benefit"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Two of 5 trials found a benefit and three found none. A 2025 review rated the earlier trials as having a high risk of bias.",
+   "safety_label": null,
+   "effect_number": "Finishing faster: 60 km bike ride 1.4 minutes quicker (112.8 against 114.2), about 1.2%. 2 km row: no change. Running to exhaustion: no clear change.",
+   "real_life": "At best about a minute off a ride of nearly two hours, from one trial.",
+   "groups": [
+    {
+     "group": "Cyclists",
+     "finding": "21 cyclists finished 60 km about 1.4 minutes faster after 2 weeks at 3 g a day. A betaine maker sponsored the trial."
+    },
+    {
+     "group": "Teen soccer players",
+     "finding": "29 boys improved a fitness test (VO2max) more on betaine than on placebo over a 14-week season. Nobody was timed over a distance."
+    },
+    {
+     "group": "Runners",
+     "finding": "One dose in a drink before a run in the heat, and 2 weeks at 2.5 g a day, both gave no clear benefit."
+    }
+   ],
+   "dose": "2 to 5 g a day",
+   "duration": "One dose to 14 weeks",
+   "plain_english": "Too early to call. One trial had cyclists finish a 60 km ride a bit over a minute faster, but the company that makes the betaine sponsored it. Trials in runners and CrossFit athletes found nothing clear.",
+   "sources": [
+    {
+     "pmid": "40944155",
+     "doi": "10.3390/nu17172765",
+     "title": "Betaine Supplementation Improves 60 km Cycling Time Trial Performance and One-Carbon Metabolism in Cyclists During Recovery.",
+     "first_author": "Nieman DC",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The time to complete the 60 km cycling time trials was faster with betaine compared to placebo (−1.41 ± 0.7 min)",
+     "funding_or_coi": "AGRANA, a betaine maker, sponsored the trial and made the capsules."
+    },
+    {
+     "pmid": "40765066",
+     "doi": "10.20463/pan.2025.0008",
+     "title": "Effects of betaine supplementation on endurance exercise performance: a systematic review.",
+     "first_author": "Perreras MSL",
+     "year": 2025,
+     "journal": "Physical activity and nutrition",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "These findings highlight the paucity of evidence regarding the ergogenic potential of betaine in endurance exercise performance",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two weeks of betaine did nothing for time to exhaustion in 10 men, and 6 weeks did nothing for a 2 km row in CrossFit athletes.",
+   "counter_sources": [
+    {
+     "pmid": "33260915",
+     "doi": "10.3390/antiox9121189",
+     "title": "Effects of Two-Week Betaine Supplementation on Apoptosis, Oxidative Stress, and Aerobic Capacity after Exhaustive Endurance Exercise.",
+     "first_author": "Yang MT",
+     "year": 2020,
+     "journal": "Antioxidants (Basel, Switzerland)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "betaine supplementation exhibited no effects on MTP decline, oxidative stress, or aerobic capacity.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32516959",
+     "doi": "10.3390/nu12061688",
+     "title": "Betaine Supplementation Does Not Improve Muscle Hypertrophy or Strength Following 6 Weeks of Cross-Fit Training.",
+     "first_author": "Moro T",
+     "year": 2020,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There were no significant differences between groups in any variable.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "homocysteine",
+   "claim": "Homocysteine",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 9,
+   "studies_basis": "Hand count of controlled trials of betaine alone in people without kidney failure: 5 found a benefit and 4 found nothing. A trial counts as a benefit only if betaine beat the comparison group. In one, everyone drank wine daily and the comparison group got no placebo. McRae 2013 pooled 5 trials.",
+   "counted_trials": [
+    {
+     "pmid": "12399266",
+     "who": "Schwab 2002",
+     "result": "benefit"
+    },
+    {
+     "pmid": "12730412",
+     "who": "Steenge 2003",
+     "result": "benefit"
+    },
+    {
+     "pmid": "14652361",
+     "who": "Olthof 2003",
+     "result": "benefit"
+    },
+    {
+     "pmid": "16871332",
+     "who": "Olthof 2006",
+     "result": "benefit"
+    },
+    {
+     "pmid": "20978525",
+     "who": "Schwab 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "36005603",
+     "who": "Zawieja 2022",
+     "result": "benefit"
+    },
+    {
+     "pmid": "19824078",
+     "who": "Abdelmalek 2009",
+     "result": "none"
+    },
+    {
+     "pmid": "26771632",
+     "who": "Rajdl 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "36501070",
+     "who": "Machek 2022",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "Two reviews agree it drops, and 5 of 9 trials saw it fall more than in the comparison group. The drop is small, and several trials picked people whose level was already on the high side.",
+   "safety_label": null,
+   "effect_number": "-1.30 µmol/L (95% CI -1.61 to -0.98). By dose: 12% lower at 1.5 g, 15% at 3 g and 20% at 6 g a day.",
+   "real_life": "A drop of about 10% to 20% on a blood test. You wouldn't feel it.",
+   "groups": [
+    {
+     "group": "Active men",
+     "finding": "43 men went from 17.1 to 15.6 µmol/L after 3 weeks on 2.5 or 5 g a day."
+    },
+    {
+     "group": "Healthy young adults",
+     "finding": "4 g a day for 6 months did not clearly change it in 63 people whose average age was 27."
+    },
+    {
+     "group": "People with fatty liver",
+     "finding": "20 g a day for a year did not lower it."
+    },
+    {
+     "group": "Compared with folic acid",
+     "finding": "Folic acid lowered it more in two trials: 2.7 µmol/L against 1.8 with betaine, and 2.0 against 1.2."
+    }
+   ],
+   "dose": "1.5 to 6 g a day in most trials",
+   "duration": "2 weeks to 12 months",
+   "plain_english": "This is what betaine does most reliably. Homocysteine is something in your blood that's linked to heart disease when it runs high, and betaine brings it down a bit, though not in every trial. Nobody has shown that lowering it with betaine prevents heart attacks, and folic acid does the job better.",
+   "sources": [
+    {
+     "pmid": "33764214",
+     "doi": "10.1080/10408398.2021.1902938",
+     "title": "Effects of betaine supplementation on cardiovascular markers: A systematic review and Meta-analysis.",
+     "first_author": "Ashtary-Larky D",
+     "year": 2022,
+     "journal": "Critical reviews in food science and nutrition",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "homocysteine (WMD: -1.30 micromol/L, 95% CI: -1.61 to -0.98)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23997720",
+     "doi": "10.1016/j.jcm.2012.11.001",
+     "title": "Betaine supplementation decreases plasma homocysteine in healthy adult participants: a meta-analysis.",
+     "first_author": "McRae MP",
+     "year": 2013,
+     "journal": "Journal of chiropractic medicine",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The pooled estimate of effect for betaine supplementation on plasma homocysteine was a reduction of 1.23 μmol/L, which was statistically significant",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "14652361",
+     "doi": "10.1093/jn/133.12.4135",
+     "title": "Low dose betaine supplementation leads to immediate and long term lowering of plasma homocysteine in healthy men and women.",
+     "first_author": "Olthof MR",
+     "year": 2003,
+     "journal": "The Journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Fasting plasma homocysteine after 6-wk daily intakes of 1.5, 3 and 6 g of betaine was 12% (P < 0.01), 15% (P < 0.002) and 20% (P < 0.0001) less than in the placebo group, respectively.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36005603",
+     "doi": "10.3390/metabo12080731",
+     "title": "The Effect of 3-Week Betaine Supplementation on Blood Biomarkers of Cardiometabolic Health in Young Physically Active Males.",
+     "first_author": "Zawieja EE",
+     "year": 2022,
+     "journal": "Metabolites",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "BET supplementation may be beneficial for homocysteine concentration in healthy, physically active males, with no detrimental effect on lipid profile.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16871332",
+     "doi": "10.1371/journal.pctr.0010010",
+     "title": "Effect of folic acid and betaine supplementation on flow-mediated dilation: a randomized, controlled study in healthy volunteers.",
+     "first_author": "Olthof MR",
+     "year": 2006,
+     "journal": "PLoS clinical trials",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Folic acid supplementation lowered fasting homocysteine by 20% (−2.0 μmol/l, 95% confidence interval [CI]: −2.3; −1.6), and betaine supplementation lowered fasting plasma homocysteine by 12% (−1.2 μmol/l; −1.6; −0.8) relative to placebo.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 6-month trial in healthy young adults and a year-long trial in people with fatty liver saw no clear change. People with kidney failure who already took folic acid and vitamin B6 got no extra drop in their fasting level.",
+   "counter_sources": [
+    {
+     "pmid": "20978525",
+     "doi": "10.1038/ejcn.2010.230",
+     "title": "Long-term effect of betaine on risk factors associated with the metabolic syndrome in healthy subjects.",
+     "first_author": "Schwab U",
+     "year": 2011,
+     "journal": "European journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Betaine had no effect on serum lipid profile in long term in young healthy subjects. The lowering effect on plasma homocysteine concentration was weak.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11849459",
+     "doi": "10.1046/j.1523-1755.2002.00199.x",
+     "title": "Betaine supplementation decreases post-methionine hyperhomocysteinemia in chronic renal failure.",
+     "first_author": "McGregor DO",
+     "year": 2002,
+     "journal": "Kidney international",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "GB supplementation had no effect on fasting tHcy in patients with chronic renal failure who were folate and pyridoxine replete",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12730412",
+     "doi": "10.1093/jn/133.5.1291",
+     "title": "Betaine supplementation lowers plasma homocysteine in healthy men and women.",
+     "first_author": "Steenge GR",
+     "year": 2003,
+     "journal": "The Journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "It is not known whether this potential of betaine to \"stabilize\" circulating homocysteine concentrations lowers the risk of cardiovascular disease.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "testosterone",
+   "claim": "Testosterone",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 2,
+   "studies_basis": "No pooled number exists. Hand count of placebo-controlled trials in adults that measured testosterone: one in men, one in women. Two small trials in teenage boys are described in the groups and not counted, because puberty moves testosterone by itself.",
+   "counted_trials": [
+    {
+     "pmid": "37409757",
+     "who": "Zawieja 2023",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42498161",
+     "who": "Zawieja 2026",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Too few trials to call. One trial in adult men found a small rise, one in women found none, and the two big jumps were in small groups of teenage boys.",
+   "safety_label": null,
+   "effect_number": "Adult men: about 30 ng/dL more than placebo (up 7%). Women: no change.",
+   "real_life": "For a grown man, about 30 ng/dL. We don't count a change as noticeable until about 100.",
+   "groups": [
+    {
+     "group": "Adult men",
+     "finding": "43 trained men went up by about 29 ng/dL in 3 weeks, against no change on placebo. They gained no extra muscle."
+    },
+    {
+     "group": "Teenage boys",
+     "finding": "Levels rose a lot in 29 soccer players and nearly doubled in 10 handball players in 2 weeks. Puberty and tiny groups make those numbers hard to trust."
+    },
+    {
+     "group": "Women",
+     "finding": "3 g a day for 8 weeks did nothing to testosterone in 36 women with overweight or obesity."
+    }
+   ],
+   "dose": "2 to 5 g a day",
+   "duration": "2 to 14 weeks",
+   "plain_english": "Too early to call, so don't buy it as a testosterone booster. The one trial in adult men found a bump of about 7% over 3 weeks, and they gained no extra muscle. The dramatic numbers you may see quoted come from small trials in teenage boys.",
+   "sources": [
+    {
+     "pmid": "37409757",
+     "doi": "10.1080/15502783.2023.2231411",
+     "title": "Betaine supplementation improves CrossFit performance and increases testosterone levels, but has no influence on Wingate power: randomized crossover trial.",
+     "first_author": "Zawieja EE",
+     "year": 2023,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the 7% endogenous increase in testosterone concentrations seems to be fairly modest compared to 2.3 fold increase with exogenous androgen administration",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33663545",
+     "doi": "10.1186/s12970-021-00417-5",
+     "title": "The effects of 14-week betaine supplementation on endocrine markers, body composition and anthropometrics in professional youth soccer players: a double blind, randomized, placebo-controlled trial.",
+     "first_author": "Nobari H",
+     "year": 2021,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Betaine supplementation increased testosterone levels and T/C ratio in youth professional soccer players during a competitive season.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35599921",
+     "doi": "10.1080/15502783.2022.2041988",
+     "title": "Effects of short-term betaine supplementation on muscle endurance and indices of endocrine function following acute high-intensity resistance exercise in young athletes.",
+     "first_author": "Arazi H",
+     "year": 2022,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The rather small number of subjects was the main limitation of this study that raises interesting possibilities for future research, and the large effect sizes therefore should be viewed with caution.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The newest trial (2026) found no effect on testosterone or any other sex hormone in women.",
+   "counter_sources": [
+    {
+     "pmid": "42498161",
+     "doi": "10.1016/j.clnesp.2026.103610",
+     "title": "Betaine supplementation has no effect on sex hormones in premenopausal women with overweight or obesity: A randomized controlled trial.",
+     "first_author": "Zawieja E",
+     "year": 2026,
+     "journal": "Clinical nutrition ESPEN",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No statistically significant effect of betaine supplementation was detected on sex hormone concentrations in premenopausal women with overweight or obesity",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "inflammation",
+   "claim": "Inflammation",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 6,
+   "studies_basis": "Xu 2023 meta-analysis of 6 randomized trials. Not every trial measured every marker.",
+   "participants": 277,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Six trials combined found no clear change in the main blood markers of inflammation.",
+   "safety_label": null,
+   "effect_number": "CRP: -0.33 mg/L (95% CI -1.79 to 1.14), not a clear change.",
+   "real_life": "No change you'd expect to see on a blood test for inflammation.",
+   "groups": [
+    {
+     "group": "Teen soccer players",
+     "finding": "29 boys had lower inflammation markers on 2 g a day during a 14-week season."
+    }
+   ],
+   "dose": "Varied",
+   "duration": "Varied",
+   "plain_english": "Betaine doesn't clearly calm inflammation. A 2023 review combined 6 trials and three of the four blood markers didn't move. The fourth dropped slightly, but those trials disagreed with each other a lot.",
+   "sources": [
+    {
+     "pmid": "37733077",
+     "doi": "10.1080/09637486.2023.2257906",
+     "title": "Effects of betaine supplementation on inflammatory markers: a systematic review and meta-analysis of randomised controlled trials.",
+     "first_author": "Xu J",
+     "year": 2023,
+     "journal": "International journal of food sciences and nutrition",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The present meta-analysis does not provide sufficient evidence to conclude that betaine supplementation improved the inflammation state.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 14-week trial in teenage soccer players found lower levels of three inflammation markers with betaine.",
+   "counter_sources": [
+    {
+     "pmid": "34090451",
+     "doi": "10.1186/s12970-021-00441-5",
+     "title": "Effects of 14-weeks betaine supplementation on pro-inflammatory cytokines and hematology status in professional youth soccer players during a competition season: a double blind, randomized, placebo-controlled trial.",
+     "first_author": "Nobari H",
+     "year": 2021,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The results confirmed that 14 weeks of betaine supplementation prevented an increase in pro-inflammatory cytokines and WBC counts.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "liver-enzymes",
+   "claim": "Liver Enzymes",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 6,
+   "studies_basis": "Hand count of controlled trials that reported liver enzymes. Five used a placebo. In the sixth, everyone drank wine daily and the comparison group got no supplement. Two were read through the EFSA 2017 review. Ashtary-Larky 2022 pooled them and found no effect.",
+   "counted_trials": [
+    {
+     "pmid": "12399266",
+     "who": "Schwab 2002",
+     "result": "none"
+    },
+    {
+     "pmid": "20978525",
+     "who": "Schwab 2011",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Tiihonen 2016, read in EFSA 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "36005603",
+     "who": "Zawieja 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "19824078",
+     "who": "Abdelmalek 2009",
+     "result": "none"
+    },
+    {
+     "pmid": "26771632",
+     "who": "Rajdl 2016",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "None of the 6 controlled trials found a difference in liver enzymes, and a 2022 review agrees.",
+   "safety_label": null,
+   "effect_number": "No clear effect on ALT, AST or GGT, the three common liver blood tests, in a 2022 review. Its summary gives no number.",
+   "real_life": "No change on a routine liver blood test if yours is already normal.",
+   "groups": [
+    {
+     "group": "People with fatty liver and high ALT",
+     "finding": "ALT, a liver blood test, fell on 2 to 8 g a day in small pilot trials, but there was no placebo group. In a year-long trial of 20 g a day, liver blood tests and liver fat did no better than on placebo."
+    },
+    {
+     "group": "Fatty liver, mixed product",
+     "finding": "One placebo trial in 191 people did see liver blood tests improve, but the product mixed a form of betaine with other active ingredients, so we can't credit betaine."
+    }
+   ],
+   "dose": "2.5 to 20 g a day",
+   "duration": "3 weeks to 12 months",
+   "plain_english": "Betaine is often sold for liver support, but it didn't change liver blood tests when compared with a placebo. Small trials in people with fatty liver looked promising, but they had no placebo group. The two that did, using betaine alone, found no gain. If you have liver disease, that's a conversation for your doctor.",
+   "sources": [
+    {
+     "pmid": "33764214",
+     "doi": "10.1080/10408398.2021.1902938",
+     "title": "Effects of betaine supplementation on cardiovascular markers: A systematic review and Meta-analysis.",
+     "first_author": "Ashtary-Larky D",
+     "year": 2022,
+     "journal": "Critical reviews in food science and nutrition",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "our analysis indicated that betaine supplementation did not affect serum concentrations of triglyceride (TG), high-density lipoprotein (HDL), fasting blood glucose (FBG), C-reactive protein (CRP), liver enzymes",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36005603",
+     "doi": "10.3390/metabo12080731",
+     "title": "The Effect of 3-Week Betaine Supplementation on Blood Biomarkers of Cardiometabolic Health in Young Physically Active Males.",
+     "first_author": "Zawieja EE",
+     "year": 2022,
+     "journal": "Metabolites",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "BET supplementation may be beneficial for homocysteine concentration in healthy, physically active males, with no detrimental effect on lipid profile.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32625349",
+     "doi": "10.2903/j.efsa.2017.5057",
+     "title": "Safety of betaine as a novel food pursuant to Regulation (EC) No 258/97.",
+     "first_author": "Turck D",
+     "year": 2017,
+     "journal": "EFSA journal. European Food Safety Authority",
+     "type": "guideline",
+     "read": "full_text",
+     "finding_quote": "asparagine aminotransferase, alanine aminotransferase and γ‐glutamyltransferase concentrations decreased in both groups without a significant difference between the groups.",
+     "funding_or_coi": "The application came from DuPont, a betaine maker; the review was done by the European food safety authority."
+    },
+    {
+     "pmid": "26771632",
+     "doi": "10.3390/nu8010034",
+     "title": "Effect of Folic Acid, Betaine, Vitamin B₆, and Vitamin B12 on Homocysteine and Dimethylglycine Levels in Middle-Aged Men Drinking White Wine.",
+     "first_author": "Rajdl D",
+     "year": 2016,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There was no statistically significant difference in these parameters between study groups (wine-only group and supplementation groups).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In 2026, pilot trials in people with fatty liver and high ALT saw ALT fall on 2, 4 and 8 g a day, but not on 1 g. No placebo group.",
+   "counter_sources": [
+    {
+     "pmid": "40758380",
+     "doi": "10.1097/HEP.0000000000001477",
+     "title": "Pilot trials of oral betaine in participants with metabolic dysfunction-associated steatotic liver disease and elevated alanine aminotransferase.",
+     "first_author": "Lim AS",
+     "year": 2026,
+     "journal": "Hepatology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Betaine 8, 4​​​​​​, and 2 g/day for 12-24 weeks significantly reduced ALT and other serologic markers of liver injury",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19824078",
+     "doi": "10.1002/hep.23239",
+     "title": "Betaine for nonalcoholic fatty liver disease: results of a randomized placebo-controlled trial.",
+     "first_author": "Abdelmalek MF",
+     "year": 2009,
+     "journal": "Hepatology",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Betaine did not improve liver enzymes or histology when compared with placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10994156",
+     "doi": "10.1055/s-0031-1300279",
+     "title": "Efficacy and safety of oral betaine glucuronate in non-alcoholic steatohepatitis. A double-blind, randomized, parallel-group, placebo-controlled prospective clinical study.",
+     "first_author": "Miglio F",
+     "year": 2000,
+     "journal": "Arzneimittel-Forschung",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The verum treatment provoked a significant reduction of the increased liver transaminases (ALT, AST and gamma-GT) while placebo was ineffective.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "ldl-cholesterol",
+   "claim": "LDL Cholesterol",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "moderate",
+   "direction": "worsens",
+   "studies": 10,
+   "studies_basis": "Counted by hand: published trials of betaine in people without kidney failure where we know the LDL result. Olthof 2005 reports three trials together and LDL rose clearly in two. The third is counted as no clear rise. In one trial everyone drank wine daily and the comparison group got no placebo. An unpublished trial at 4 g a day, described by the European food safety authority, is left out because its summary gives the rise in the betaine group but no clear comparison with placebo. Ashtary-Larky 2022 gives the pooled number, but its summary doesn't say how many trials fed it.",
+   "counted_trials": [
+    {
+     "pmid": "12399266",
+     "who": "Schwab 2002",
+     "result": "worse"
+    },
+    {
+     "pmid": "15916468",
+     "who": "Olthof 2005, first of the two trials with a clear rise",
+     "result": "worse"
+    },
+    {
+     "pmid": "15916468",
+     "who": "Olthof 2005, second of the two trials with a clear rise",
+     "result": "worse"
+    },
+    {
+     "pmid": "15916468",
+     "who": "Olthof 2005, the third trial, with no clear rise (not named in the text)",
+     "result": "none"
+    },
+    {
+     "pmid": "20978525",
+     "who": "Schwab 2011",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Tiihonen 2016, read in EFSA 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "29860335",
+     "who": "Grizales 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "36005603",
+     "who": "Zawieja 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "36009767",
+     "who": "Yang 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "26771632",
+     "who": "Rajdl 2016",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Three of the 10 trials we counted saw a clear rise, all at 6 g a day. An unpublished trial saw one at 4 g. No trial at the usual 2.5 g has shown one.",
+   "safety_label": "Raises LDL at 6 g a day",
+   "effect_number": "At 6 g a day: +14 mg/dL (95% CI 10 to 18). All doses combined in the largest review: +10.3 mg/dL (6.1 to 14.4).",
+   "real_life": "At 6 g a day, about 14 points higher on a cholesterol test. At 2.5 g, no clear change so far.",
+   "groups": [
+    {
+     "group": "About 2.5 g a day (the usual dose)",
+     "finding": "No change after 3 weeks in active men. A 2022 review also saw no rise in blood fats under 4 g a day."
+    },
+    {
+     "group": "1.5 to 3 g a day",
+     "finding": "LDL leaned up in two small trials, but not by enough to rule out chance. A third, in men who drank wine every day, saw no difference."
+    },
+    {
+     "group": "4 g a day",
+     "finding": "A gray zone. No clear change in healthy young adults after 6 months. But LDL rose about 12 points in 3 months in an unpublished trial of 32 overweight people with metabolic syndrome, and the European food safety authority says 4 g and up may raise LDL."
+    },
+    {
+     "group": "5 to 10 g a day",
+     "finding": "Not every trial saw a rise. College athletes on 5 g and people with prediabetes on about 10 g showed no clear LDL change, though total cholesterol did go up in the prediabetes trial."
+    },
+    {
+     "group": "6 g a day",
+     "finding": "Up about 11% after 6 weeks in healthy adults. The rise already showed at 2 weeks."
+    }
+   ],
+   "dose": "Clear rise at 6 g a day",
+   "duration": "2 to 12 weeks",
+   "plain_english": "At high doses, betaine raises LDL, the \"bad\" cholesterol. The clearest rises came at 6 g a day, more than double the usual 2.5 g. One unpublished trial also saw a rise at 4 g, in overweight people with metabolic syndrome (a mix of risks like belly fat, high blood pressure and high blood sugar). At the usual dose trials haven't shown a clear rise, but they were small and short. If your cholesterol is already high, ask your doctor first.",
+   "sources": [
+    {
+     "pmid": "15916468",
+     "doi": "10.1371/journal.pmed.0020135",
+     "title": "Effect of homocysteine-lowering nutrients on blood lipids: results from four randomised, placebo-controlled studies in healthy humans.",
+     "first_author": "Olthof MR",
+     "year": 2005,
+     "journal": "PLoS medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Betaine supplementation (6 g/d) for 6 wk increased blood LDL cholesterol concentrations by 0.36 mmol/l (95% confidence interval: 0.25-0.46)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33764214",
+     "doi": "10.1080/10408398.2021.1902938",
+     "title": "Effects of betaine supplementation on cardiovascular markers: A systematic review and Meta-analysis.",
+     "first_author": "Ashtary-Larky D",
+     "year": 2022,
+     "journal": "Critical reviews in food science and nutrition",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "low-density lipoprotein (LDL) (MD: 10.26 mg/dl, 95% CI: 6.14 to 14.38)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12399266",
+     "doi": "10.1093/ajcn/76.5.961",
+     "title": "Betaine supplementation decreases plasma homocysteine concentrations but does not affect body weight, body composition, or resting energy expenditure in human subjects.",
+     "first_author": "Schwab U",
+     "year": 2002,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Serum total and LDL-cholesterol concentrations were higher in the betaine group than in the control group (P < 0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36005603",
+     "doi": "10.3390/metabo12080731",
+     "title": "The Effect of 3-Week Betaine Supplementation on Blood Biomarkers of Cardiometabolic Health in Young Physically Active Males.",
+     "first_author": "Zawieja EE",
+     "year": 2022,
+     "journal": "Metabolites",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "BET supplementation may be beneficial for homocysteine concentration in healthy, physically active males, with no detrimental effect on lipid profile.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32625349",
+     "doi": "10.2903/j.efsa.2017.5057",
+     "title": "Safety of betaine as a novel food pursuant to Regulation (EC) No 258/97.",
+     "first_author": "Turck D",
+     "year": 2017,
+     "journal": "EFSA journal. European Food Safety Authority",
+     "type": "guideline",
+     "read": "full_text",
+     "finding_quote": "The Panel considers that the results indicate that 4 g/day betaine and above may increase total and LDL‐cholesterol concentrations",
+     "funding_or_coi": "The application came from DuPont, a betaine maker; the review was done by the European food safety authority."
+    }
+   ],
+   "counter_evidence": "A smaller review of 6 trials at 4 g a day or more found total cholesterol went up, but the LDL rise was not clear.",
+   "counter_sources": [
+    {
+     "pmid": "31809615",
+     "doi": "10.1080/19390211.2019.1699223",
+     "title": "Betaine Supplementation Moderately Increases Total Cholesterol Levels: A Systematic Review and Meta-Analysis.",
+     "first_author": "Zawieja EE",
+     "year": 2021,
+     "journal": "Journal of dietary supplements",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "No significant effect was observed for LDL, HDL, or TG.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20978525",
+     "doi": "10.1038/ejcn.2010.230",
+     "title": "Long-term effect of betaine on risk factors associated with the metabolic syndrome in healthy subjects.",
+     "first_author": "Schwab U",
+     "year": 2011,
+     "journal": "European journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Betaine had no effect on serum lipid profile in long term in young healthy subjects. The lowering effect on plasma homocysteine concentration was weak.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29860335",
+     "doi": "10.1210/jc.2018-00507",
+     "title": "Metabolic Effects of Betaine: A Randomized Clinical Trial of Betaine Supplementation in Prediabetes.",
+     "first_author": "Grizales AM",
+     "year": 2018,
+     "journal": "The Journal of clinical endocrinology and metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Serum total cholesterol levels increased after betaine treatment compared with placebo (P = 0.032).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36009767",
+     "doi": "10.3390/biology11081140",
+     "title": "Effects of 6-Week Betaine Supplementation on Muscular Performance in Male Collegiate Athletes.",
+     "first_author": "Yang MT",
+     "year": 2022,
+     "journal": "Biology",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "5 g/day of betaine supplementation in collegiate athletes of Division I during the preparatory period had no negative effect on blood lipid profiles.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26771632",
+     "doi": "10.3390/nu8010034",
+     "title": "Effect of Folic Acid, Betaine, Vitamin B₆, and Vitamin B12 on Homocysteine and Dimethylglycine Levels in Middle-Aged Men Drinking White Wine.",
+     "first_author": "Rajdl D",
+     "year": 2016,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There was no statistically significant difference in these parameters between study groups (wine-only group and supplementation groups).",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "2.5 g of betaine anhydrous a day, the dose most lifting trials used. In a head-to-head trial, 5 g worked no better. Stay under 4 g a day: LDL cholesterol clearly rises at 6 g, and 4 g is a gray zone.",
+  "timing": "Take it daily rather than just before a workout. Trials ran for 1 to 14 weeks and often split it into two doses. We found no trial comparing times of day.",
+  "with_food": "We found no trial comparing with food and without. Trials gave it in drinks or as capsules.",
+  "sources": [
+   {
+    "pmid": "37409757",
+    "doi": "10.1080/15502783.2023.2231411",
+    "title": "Betaine supplementation improves CrossFit performance and increases testosterone levels, but has no influence on Wingate power: randomized crossover trial.",
+    "first_author": "Zawieja EE",
+    "year": 2023,
+    "journal": "Journal of the International Society of Sports Nutrition",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "there was no evidence of a difference between dosages (2.5 and 5.0 g/d) and MTHFR genotypes.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "23967897",
+    "doi": "10.1186/1550-2783-10-39",
+    "title": "Effects of betaine on body composition, performance, and homocysteine thiolactone.",
+    "first_author": "Cholewa JM",
+    "year": 2013,
+    "journal": "Journal of the International Society of Sports Nutrition",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "Subjects consumed three capsules (1.25 g) twice per day yielding an absolute total of 2.5 g betaine.",
+    "funding_or_coi": "DuPont, a betaine maker, funded the trial and employs one author."
+   },
+   {
+    "pmid": "39270852",
+    "doi": "10.1016/j.tjnut.2024.08.030",
+    "title": "Decoding Betaine: A Critical Analysis of Therapeutic Potential Compared with Marketing Hype-A Narrative Review.",
+    "first_author": "Nikrandt G",
+    "year": 2024,
+    "journal": "The Journal of nutrition",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "it does increase total cholesterol and low-density lipoprotein cholesterol levels at doses ≥4 g/d",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Betaine anhydrous (trimethylglycine, TMG)",
+   "what_we_know": "The one to buy if you want to try it. \"Betaine anhydrous\" and \"TMG\" on a label are the same thing, and it's the form behind the results on this page. Powder and capsules were both used in trials.",
+   "sources": [
+    {
+     "pmid": "23967897",
+     "doi": "10.1186/1550-2783-10-39",
+     "title": "Effects of betaine on body composition, performance, and homocysteine thiolactone.",
+     "first_author": "Cholewa JM",
+     "year": 2013,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The primary investigator filled identical, unmarked gelatin capsules with either 0.42 g white flour or 0.42 g betaine.",
+     "funding_or_coi": "DuPont, a betaine maker, funded the trial and employs one author."
+    },
+    {
+     "pmid": "20642826",
+     "doi": "10.1186/1550-2783-7-27",
+     "title": "Ergogenic effects of betaine supplementation on strength and power performance.",
+     "first_author": "Lee EC",
+     "year": 2010,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Betaine supplement (B) was given as 1.25 grams (g) of betaine",
+     "funding_or_coi": "Danisco, a betaine maker, funded the trial and employs one author."
+    }
+   ]
+  },
+  {
+   "form": "Betaine HCl",
+   "what_we_know": "A different product, so don't mix them up. It's an acid sold for digestion, not for lifting. In 6 healthy people whose stomach acid was turned off with medicine, 1.5 g brought the acid back for a little over an hour. After a meal, it took 4.5 g to speed things up in 9 people. If you have reflux or an ulcer, ask your doctor first.",
+   "sources": [
+    {
+     "pmid": "23980906",
+     "doi": "10.1021/mp4003738",
+     "title": "Gastric reacidification with betaine HCl in healthy volunteers with rabeprazole-induced hypochlorhydria.",
+     "first_author": "Yago MR",
+     "year": 2013,
+     "journal": "Molecular pharmaceutics",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "In healthy volunteers with pharmacologically induced hypochlorhydria, betaine HCl was effective at temporarily lowering gastric pH.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31485804",
+     "doi": "10.1007/s11095-019-2693-5",
+     "title": "Food, Acid Supplementation and Drug Absorption - a Complicated Gastric Mix: a Randomized Control Trial.",
+     "first_author": "Surofchy DD",
+     "year": 2019,
+     "journal": "Pharmaceutical research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A 4500 mg dose of BHCl was required to reacidify gastric pH after the administration of food.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Food (wheat, beets, spinach, shellfish)",
+   "what_we_know": "You already eat some. In 8 men, about 800 mg a day from food raised blood betaine as well as a 1 g supplement did. Getting 2.5 g a day from food alone would be hard.",
+   "sources": [
+    {
+     "pmid": "19346114",
+     "doi": "10.1016/j.numecd.2009.01.004",
+     "title": "Dietary and supplementary betaine: effects on betaine and homocysteine concentrations in males.",
+     "first_author": "Atkinson W",
+     "year": 2009,
+     "journal": "Nutrition, metabolism, and cardiovascular diseases : NMCD",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Supplemental or dietary betaine similarly increase circulating betaine concentrations and attenuate the post-methionine load rise in homocysteine concentrations.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24760587",
+     "doi": "10.1007/s00726-014-1748-5",
+     "title": "Effects of betaine on performance and body composition: a review of recent findings and potential mechanisms.",
+     "first_author": "Cholewa JM",
+     "year": 2014,
+     "journal": "Amino acids",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Betaine consumed from food sources and through dietary supplements presents similar bioavailability",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Pre-workout blends",
+   "what_we_know": "Betaine is a common extra in pre-workouts. Check that the label lists the amount and that it's near 2.5 g. We left blends out of the grades here because you can't tell which ingredient did the work.",
+   "sources": [
+    {
+     "pmid": "28426517",
+     "doi": "10.1519/JSC.0000000000001959",
+     "title": "Effects of Betaine Supplementation on Muscle Strength and Power: A Systematic Review.",
+     "first_author": "Ismaeel A",
+     "year": 2017,
+     "journal": "Journal of strength and conditioning research",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "has become a common ingredient in peri-workout dietary supplements",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "We didn't find a US limit. The European food safety authority is much stricter than supplement labels: it calls about 400 mg a day on top of your food safe, and said 2.5 g a day had not been proven safe. It got there by taking 4 g, a dose that raised cholesterol in some people, and dividing it by 10 to be cautious. It kept the same limit in 2019.",
+  "side_effects": "Upset stomach is the main one: about 1 in 3 people with fatty liver reported mild, passing stomach trouble on 1 to 8 g a day, with no placebo group to compare. A 3-week trial in 43 active men reported no side effects at 2.5 or 5 g. LDL cholesterol goes up at 6 g a day. Rare cases of brain swelling have been reported in people prescribed betaine for homocystinuria, an inherited condition, when another blood level climbed too high.",
+  "interactions": "We found no good human studies of betaine with common medicines. If you take a cholesterol medicine, a high dose of betaine could work against it by raising LDL, so tell your doctor.",
+  "talk_to_clinician_first": "Anyone with high cholesterol, heart, kidney or liver disease, a rare inherited condition called homocystinuria, or who is pregnant, breastfeeding or under 18. Higher betaine levels in pregnancy were linked to smaller babies in one study, though that doesn't prove betaine was the cause.",
+  "sources": [
+   {
+    "pmid": "32625349",
+    "doi": "10.2903/j.efsa.2017.5057",
+    "title": "Safety of betaine as a novel food pursuant to Regulation (EC) No 258/97.",
+    "first_author": "Turck D",
+    "year": 2017,
+    "journal": "EFSA journal. European Food Safety Authority",
+    "type": "guideline",
+    "read": "full_text",
+    "finding_quote": "The Panel considers that the NF is safe to be used at maximum intake of 6 mg/kg bw per day in the target population (sports people above 10 years of age) in addition to the background exposure.",
+    "funding_or_coi": "The application came from DuPont, a betaine maker; the review was done by the European food safety authority."
+   },
+   {
+    "pmid": "32625349",
+    "doi": "10.2903/j.efsa.2017.5057",
+    "title": "Safety of betaine as a novel food pursuant to Regulation (EC) No 258/97.",
+    "first_author": "Turck D",
+    "year": 2017,
+    "journal": "EFSA journal. European Food Safety Authority",
+    "type": "guideline",
+    "read": "full_text",
+    "finding_quote": "The Panel concludes that the safety of the NF, betaine, at the intended uses and use levels as proposed by the applicant (2.5 g/day) has not been established.",
+    "funding_or_coi": "The application came from DuPont, a betaine maker; the review was done by the European food safety authority."
+   },
+   {
+    "pmid": "32626284",
+    "doi": "10.2903/j.efsa.2019.5658",
+    "title": "Safety of betaine as a novel food pursuant to Regulation (EU) 2015/2283.",
+    "first_author": "Turck D",
+    "year": 2019,
+    "journal": "EFSA journal. European Food Safety Authority",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": "The resulting ranges for the mean and high-level estimated intakes of betaine for the general population do not exceed the safe level of intake previously established.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40758380",
+    "doi": "10.1097/HEP.0000000000001477",
+    "title": "Pilot trials of oral betaine in participants with metabolic dysfunction-associated steatotic liver disease and elevated alanine aminotransferase.",
+    "first_author": "Lim AS",
+    "year": 2026,
+    "journal": "Hepatology",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Approximately 35% reported mild, transient gastrointestinal symptoms.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "37409757",
+    "doi": "10.1080/15502783.2023.2231411",
+    "title": "Betaine supplementation improves CrossFit performance and increases testosterone levels, but has no influence on Wingate power: randomized crossover trial.",
+    "first_author": "Zawieja EE",
+    "year": 2023,
+    "journal": "Journal of the International Society of Sports Nutrition",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "No side effects were reported throughout the study.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "33764214",
+    "doi": "10.1080/10408398.2021.1902938",
+    "title": "Effects of betaine supplementation on cardiovascular markers: A systematic review and Meta-analysis.",
+    "first_author": "Ashtary-Larky D",
+    "year": 2022,
+    "journal": "Critical reviews in food science and nutrition",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "low-density lipoprotein (LDL) (MD: 10.26 mg/dl, 95% CI: 6.14 to 14.38)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "27655442",
+    "doi": "10.3945/ajcn.116.138818",
+    "title": "Prospective associations of maternal betaine status with offspring weight and body composition at birth: the Growing Up in Singapore Towards healthy Outcomes (GUSTO) cohort study.",
+    "first_author": "van Lee L",
+    "year": 2016,
+    "journal": "The American journal of clinical nutrition",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "Higher maternal betaine status was generally associated with smaller infant birth size and less abdominal fat mass.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "16545978",
+    "doi": "10.1016/j.ymgme.2006.02.004",
+    "title": "The use of betaine in the treatment of elevated homocysteine.",
+    "first_author": "Lawson-Yuen A",
+    "year": 2006,
+    "journal": "Molecular genetics and metabolism",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Betaine does raise the methionine level and cerebral edema has occurred when plasma methionine exceeds 1000 micromol/L.",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "It works like creatine",
+   "reality": "It doesn't. In a 10-day trial, creatine raised strength and the muscle's quick-energy store, and 2 g a day of betaine did neither. Adding betaine to creatine gave nothing extra.",
+   "sources": [
+    {
+     "pmid": "21744011",
+     "doi": "10.1007/s00726-011-0972-5",
+     "title": "Creatine but not betaine supplementation increases muscle phosphorylcreatine content and strength performance.",
+     "first_author": "del Favero S",
+     "year": 2012,
+     "journal": "Amino acids",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "we showed that betaine supplementation combined or not with creatine supplementation does not affect strength and power performance in untrained subjects.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It burns fat",
+   "reality": "Not on its own. The only two trials that saw extra fat loss paired it with a lifting program, and both came from the same research group. People who dieted with 6 g a day lost no more fat than on placebo.",
+   "sources": [
+    {
+     "pmid": "31623137",
+     "doi": "10.3390/nu11102480",
+     "title": "Effect of Betaine on Reducing Body Fat-A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Gao X",
+     "year": 2019,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "It should be noticed that only two studies reported significant reductions in body fat, in the existing RCTs, and they were both published by Cholewa et al.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12399266",
+     "doi": "10.1093/ajcn/76.5.961",
+     "title": "Betaine supplementation decreases plasma homocysteine concentrations but does not affect body weight, body composition, or resting energy expenditure in human subjects.",
+     "first_author": "Schwab U",
+     "year": 2002,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Body weight, resting energy expenditure, and fat mass decreased significantly in both groups with no significant difference between the groups.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It protects your heart",
+   "reality": "Not shown. It lowers homocysteine, a blood marker linked to heart disease, but blood vessels worked no better after 6 weeks at 6 g a day. That same dose raised LDL cholesterol.",
+   "sources": [
+    {
+     "pmid": "16871332",
+     "doi": "10.1371/journal.pctr.0010010",
+     "title": "Effect of folic acid and betaine supplementation on flow-mediated dilation: a randomized, controlled study in healthy volunteers.",
+     "first_author": "Olthof MR",
+     "year": 2006,
+     "journal": "PLoS clinical trials",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Folic acid and betaine supplementation both did not improve vascular function in healthy volunteers, despite evident homocysteine lowering.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15916468",
+     "doi": "10.1371/journal.pmed.0020135",
+     "title": "Effect of homocysteine-lowering nutrients on blood lipids: results from four randomised, placebo-controlled studies in healthy humans.",
+     "first_author": "Olthof MR",
+     "year": 2005,
+     "journal": "PLoS medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Betaine supplementation (6 g/d) for 6 wk increased blood LDL cholesterol concentrations by 0.36 mmol/l (95% confidence interval: 0.25-0.46)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It keeps you hydrated in the heat",
+   "reality": "The one trial we found that tested this directly said no. After a week of betaine, 11 men held no more fluid and got just as hot as on placebo.",
+   "sources": [
+    {
+     "pmid": "37604644",
+     "doi": "10.14814/phy2.15792",
+     "title": "The effects of betaine supplementation on fluid balance and heat tolerance during passive heat stress in men.",
+     "first_author": "Willingham BD",
+     "year": 2023,
+     "journal": "Physiological reports",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Supplemental BET did not improve markers of fluid balance or heat tolerance during 7 days of loading or during passive heat exposure.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "More is better",
+   "reality": "No. In 43 trained men, 5 g a day did no more than 2.5 g. Going as high as 6 g raises LDL cholesterol.",
+   "sources": [
+    {
+     "pmid": "37409757",
+     "doi": "10.1080/15502783.2023.2231411",
+     "title": "Betaine supplementation improves CrossFit performance and increases testosterone levels, but has no influence on Wingate power: randomized crossover trial.",
+     "first_author": "Zawieja EE",
+     "year": 2023,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "there was no evidence of a difference between dosages (2.5 and 5.0 g/d) and MTHFR genotypes.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15916468",
+     "doi": "10.1371/journal.pmed.0020135",
+     "title": "Effect of homocysteine-lowering nutrients on blood lipids: results from four randomised, placebo-controlled studies in healthy humans.",
+     "first_author": "Olthof MR",
+     "year": 2005,
+     "journal": "PLoS medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Betaine supplementation (6 g/d) for 6 wk increased blood LDL cholesterol concentrations by 0.36 mmol/l (95% confidence interval: 0.25-0.46)",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [],
+ "unsure": [
+  "LDL is a Caution row by the lead's ruling, because the harm shows up above the usual dose. The usual dose rests on short, small trials: 2.5 g for 3 weeks (Zawieja 2022). LDL leaned up at 1.5 and 3 g (Olthof 2003 data in Olthof 2005) and at 3 g (Tiihonen 2016).",
+  "Not counted for LDL: McGregor 2002 (kidney failure, compared with folic acid plus B6; LDL up 10.3% at 4 g a day, read secondhand in Zawieja 2022).",
+  "Ashtary-Larky 2022 (both papers), Zawieja 2024 and McRae 2013 were read as abstracts only, so trial counts per outcome are ours.",
+  "Tiihonen 2016 and an unpublished DuPont trial in metabolic syndrome (4 g a day, LDL 3.74 to 4.06 mmol/L in the betaine group) were read only through EFSA 2017. EFSA doesn't say clearly whether the DuPont rise beat placebo, so that trial is on the page but not in the LDL count.",
+  "Olthof 2005 pools three trials (Steenge 2003, Olthof 2003, Olthof 2006). EFSA 2017 says LDL rose clearly in two of them. Which two is only in a table we could not open, so two are counted as rises and the third as no clear rise.",
+  "Grizales 2018's LDL result (no change) comes from the discussion in Zawieja 2022, not from its own abstract.",
+  "Cholewa 2013 contradicts itself on lean mass: its change column says +2.4 kg, but its before and after averages (69.5 to 71.2 kg) give +1.7 kg. We show the reported change.",
+  "Gao 2019 prints two different numbers for fat mass (-2.53 kg in the abstract, -2.25 kg in its table).",
+  "Testosterone: graded for adults (trivial). An expert could call it mixed because of the large rises in teenage boys.",
+  "Anti-doping status: supplement sites say betaine is not on the WADA list, but we could not confirm it on an official page, so the page doesn't say.",
+  "TMAO, a blood marker linked to heart disease, leaned up on betaine in one trial (p = .053, Zawieja 2024 Nutr Res). Left off the page.",
+  "Muscle Endurance moved from C to D under the house rule for claims where the pooled result shows no clear effect and at least half the trials found nothing. Five of 11 trials still beat placebo on at least one test, so an expert could call it mixed.",
+  "Conference summaries only: Kraemer 2011 and Hsu 2021. Kraemer tested bench press force too but reports a gain only for squat force, so it counts as split for strength. Maresh 2007 is the same trial as Lee 2010 and isn't counted twice.",
+  "Waldman 2023 (abstract only) reports gains inside the betaine group but no difference between groups, so it counts as no benefit.",
+  "Abdelmalek 2009 (20 g a day for a year, fatty liver) says blood fats did not change but gives no LDL numbers, so it isn't in the LDL count.",
+  "Machek 2022 measured homocysteine only after 2 weeks of supplements and after a snack. Rajdl 2016 gave betaine to men drinking wine daily and reports no direct test against the wine-only group. Both count as no benefit. Dropping them would give 5 of 7.",
+  "Renteria 2022 (conference summary, 6 men) found no change in a very hard sprint to exhaustion after an hour of cycling in the heat. Left out of Endurance because it was a sprint."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "betaine[Title] supplementation AND (meta-analysis OR systematic review)",
+   "results": 13
+  },
+  {
+   "tool": "PubMed",
+   "query": "betaine AND (exercise OR resistance training OR strength OR endurance OR sprint) AND randomized controlled trial[Publication Type]",
+   "results": 37
+  },
+  {
+   "tool": "PubMed",
+   "query": "betaine supplementation AND (LDL cholesterol OR lipids OR homocysteine) AND randomized controlled trial[Publication Type]",
+   "results": 56
+  },
+  {
+   "tool": "PubMed",
+   "query": "betaine[Title] AND (exercise OR training OR athletes) AND humans[MeSH Terms] AND (placebo OR supplementation)",
+   "results": 27
+  },
+  {
+   "tool": "PubMed",
+   "query": "betaine[Title] AND supplementation[Title] AND placebo",
+   "results": 38
+  },
+  {
+   "tool": "PubMed",
+   "query": "betaine[Title] AND (cholesterol OR lipids) AND (Olthof[Author] OR Schwab[Author] OR Lever[Author])",
+   "results": 17
+  },
+  {
+   "tool": "PubMed",
+   "query": "betaine supplementation AND (randomized OR placebo) AND humans AND (performance OR muscle OR body composition OR cholesterol), since 2024/06",
+   "results": 12
+  },
+  {
+   "tool": "PubMed",
+   "query": "betaine AND (cerebral edema OR hypermethioninemia OR adverse) AND homocystinuria",
+   "results": 29
+  },
+  {
+   "tool": "PubMed",
+   "query": "betaine supplementation trimethylamine N-oxide TMAO humans oral betaine",
+   "results": 1
+  },
+  {
+   "tool": "PubMed",
+   "query": "betaine hydrochloride AND (gastric pH OR hypochlorhydria OR reacidification)",
+   "results": 48
+  },
+  {
+   "tool": "PubMed",
+   "query": "EFSA betaine novel food safety opinion",
+   "results": 2
+  },
+  {
+   "tool": "PubMed",
+   "query": "betaine[Title] AND (Cholewa[Author] OR Bloomer[Author] OR Craig[Author])",
+   "results": 20
+  },
+  {
+   "tool": "PubMed",
+   "query": "betaine AND liver enzymes AND (nonalcoholic fatty liver OR ALT) AND (trial OR placebo) AND humans",
+   "results": 3
+  },
+  {
+   "tool": "PubMed",
+   "query": "betaine supplementation AND (testosterone OR hormones) AND (trial OR placebo) AND humans",
+   "results": 11
+  },
+  {
+   "tool": "PubMed",
+   "query": "betaine supplementation AND (cycling OR running OR VO2max OR time trial) AND placebo",
+   "results": 21
+  },
+  {
+   "tool": "PubMed",
+   "query": "betaine anhydrous OR trimethylglycine drug interaction OR contraindication supplement humans safety",
+   "results": 543
+  },
+  {
+   "tool": "Consensus",
+   "query": "betaine supplementation meta-analysis LDL cholesterol homocysteine body composition muscle strength number of trials",
+   "results": 18
+  },
+  {
+   "tool": "Consensus",
+   "query": "betaine supplementation randomized placebo trial strength power jump testosterone athletes",
+   "results": 20
+  },
+  {
+   "tool": "WebSearch",
+   "query": "betaine trimethylglycine WADA prohibited list permitted sports supplement USADA OR AIS",
+   "results": 9
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "resolve_references on 49 DOIs",
+   "results": 49
+  },
+  {
+   "tool": "PubMed",
+   "query": "betaine[Title/Abstract] AND supplementation[Title/Abstract] AND placebo[Title/Abstract] AND (homocysteine OR testosterone OR strength OR body composition OR liver enzymes OR alanine aminotransferase OR LDL OR performance)",
+   "results": 57
+  },
+  {
+   "tool": "Consensus",
+   "query": "betaine (trimethylglycine) supplementation versus placebo randomized trial strength power endurance body composition homocysteine testosterone cholesterol liver enzymes",
+   "results": 98
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "resolve_references on the added trials: no retractions",
+   "results": 6
+  }
+ ]
+}

@@ -1,0 +1,298 @@
+{
+ "slug": "citrulline",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "30206378",
+   "who": "Mahboobi 2018/2019 (review of citrulline and blood pressure)",
+   "in": "none of ours; Yang 2019 mentions it only as an earlier review",
+   "effect_on_us": "None. Already excluded, and the page says so."
+  },
+  {
+   "pmid": "34120108",
+   "who": "Fernandes 2021 (narrative review of soccer supplements, not a trial)",
+   "in": "none of ours",
+   "effect_on_us": "None. No retracted or questioned human citrulline trial was found."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "42356270",
+   "doi": "10.3390/nu18121881",
+   "how": "full_text",
+   "for": "Muscle Endurance, Muscle Strength, Power Output, Endurance, Fatigue",
+   "confirms": true,
+   "note": "The outlier results (0.09, 0.01, 0.01) and the Perez-Guisado dependence match. Certainty low to very low."
+  },
+  {
+   "pmid": "34010809",
+   "doi": "10.1123/ijsnem.2020-0295",
+   "how": "abstract",
+   "for": "Muscle Endurance",
+   "confirms": true,
+   "note": "8 trials, 137 people, 3 more reps, 6.4%, SMD 0.196, p = 0.022. No interval in the abstract. Full copy blocked."
+  },
+  {
+   "pmid": "40470618",
+   "doi": "10.1080/15502783.2025.2513944",
+   "how": "full_text",
+   "for": "Muscle Endurance",
+   "confirms": true,
+   "note": "Upper body reps beat placebo with both forms; lower body and 1RM did not. 'Split' and strength 'none' are right."
+  },
+  {
+   "pmid": "41900522",
+   "doi": "10.3390/jfmk11010115",
+   "how": "full_text",
+   "for": "Muscle Endurance, higher dose",
+   "confirms": false,
+   "note": "12 people. The 20 against 17 gap was not significant in the head-to-head follow-up test. See c3."
+  },
+  {
+   "pmid": "37489301",
+   "doi": "10.3390/jfmk8030088",
+   "how": "full_text",
+   "for": "Muscle Endurance, counter-evidence",
+   "confirms": true,
+   "note": "36.9 against 36.7 reps in 18 lifters, 8 g of L-citrulline."
+  },
+  {
+   "pmid": "31889969",
+   "doi": "10.1186/s12986-019-0415-y",
+   "how": "full_text",
+   "for": "Blood Pressure",
+   "confirms": true,
+   "note": "8 studies. -4.5 overall, -2.6 (-5.9 to 0.7) at rest, bottom number at rest -3.0. Under 30 and over 50 figures match. Holds with any one trial left out."
+  },
+  {
+   "pmid": "30788274",
+   "doi": "10.22038/ajp.2018.11590",
+   "how": "full_text",
+   "for": "Blood Pressure",
+   "confirms": true,
+   "note": "-4.1 (-7.94 to -0.26), 8 trials, mixed results (I2 73%). Loses clarity when some single trials are removed, which fits low consistency."
+  },
+  {
+   "pmid": "43097609",
+   "doi": "10.1080/08037051.2026.2762598",
+   "how": "abstract",
+   "for": "Blood Pressure, malate before cardio",
+   "confirms": false,
+   "note": "Six trials in the whole review; the abstract doesn't say how many are behind the 24-hour number. Full copy blocked. See c1."
+  },
+  {
+   "pmid": "31291417",
+   "doi": "10.5935/abc.20190115",
+   "how": "full_text",
+   "for": "Blood Pressure, malate before cardio",
+   "confirms": false,
+   "note": "10 people per group. 24-hour top number 125 with citrulline, 127 with placebo, both after exercise."
+  },
+  {
+   "pmid": "39385595",
+   "doi": "10.1080/19390211.2024.2414052",
+   "how": "abstract",
+   "for": "Blood Pressure, malate before cardio",
+   "confirms": false,
+   "note": "20 people, same registration as PMID 31291417 (NCT03378596). No difference in the top number over 24 hours; the bottom number fell more (14 against 6)."
+  },
+  {
+   "pmid": null,
+   "doi": "10.1249/01.mss.0000488052.33946.c8",
+   "how": "abstract",
+   "for": "Blood Pressure, malate before cardio",
+   "confirms": false,
+   "note": "2016 conference abstract. Its first-hour changes (-15.0, -2.3, +5.4, -6.3) are the same as in PMID 31291417, so they look like the same 40 people."
+  },
+  {
+   "pmid": "37062432",
+   "doi": "10.1016/j.advnut.2023.04.004",
+   "how": "full_text",
+   "for": "safety, 24 g a day",
+   "confirms": true,
+   "note": "Rests on one 4-week study of 23 healthy men. The page's wording is fair."
+  },
+  {
+   "pmid": "39638148",
+   "doi": "10.1016/j.ajcnut.2024.12.001",
+   "how": "abstract",
+   "for": "safety, pregnancy",
+   "confirms": true,
+   "note": "115 women. Top blood pressure number and liver enzymes higher at delivery with citrulline. No benefit."
+  },
+  {
+   "pmid": "42313111",
+   "doi": "10.1007/s00421-026-06298-3",
+   "how": "abstract",
+   "for": "Blood Pressure, newer trial",
+   "confirms": true,
+   "note": "12 men with untreated high blood pressure, 18.7 points lower at rest after 6 days. Already described in studies_basis."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/blood-pressure/groups/3/finding (Citrulline malate before cardio)",
+   "now": "In 6 trials, mostly in people with high blood pressure, one dose lowered the next day's average by about 9 points. The size of the drop is uncertain.",
+   "should_be": "One dose before a treadmill session may lower blood pressure more over the next hour. A 2026 review also put the next day's top number about 9 points lower, but the trials are small and mostly from one lab. In one we read in full, the day's average was 125 with citrulline and 127 with placebo, too close to call.",
+   "why": "Six is the size of the whole review, not the number of trials behind the next-day figure, and the page presents a 9-point drop as the result. The two day-long trials we could read found no clear difference in the actual top number over 24 hours. They share one trial registration, and a 2016 abstract from the same lab repeats the same first-hour figures, so the same people may be pooled more than once. That most of the trials come from one lab is read from the review's reference list, since its full text is blocked. In fairness, the review itself rates its evidence as moderate quality and finds the next-day bottom number about 7 points lower.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "31291417",
+     "doi": "10.5935/abc.20190115",
+     "quote": "when absolute values were used for inter-group comparisons (Table 2), no statistical differences were found for systolic BP"
+    },
+    {
+     "pmid": "39385595",
+     "doi": "10.1080/19390211.2024.2414052",
+     "quote": "No significant differences in systolic blood pressure values were observed between the CM and PLA groups at rest, during wakefulness, sleep, or over a 24-h period."
+    },
+    {
+     "pmid": null,
+     "doi": "10.1249/01.mss.0000488052.33946.c8",
+     "quote": "The systolic blood pressure (SBP) remained reduced in the EL group compared with CP, CL and EP (-15.02±2.57 vs -2.28±1.10 [P=0.002], 5.43±2.98 [P<0.001] and -6.30±3.60 [P=0.03], respectively) during the first hour."
+    },
+    {
+     "pmid": "43097609",
+     "doi": "10.1080/08037051.2026.2762598",
+     "quote": "24-h ambulatory systolic BP (WMD -8.80, -16.66 to -0.95)"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/blood-pressure/plain_english",
+   "now": "Daily citrulline may bring blood pressure down a little. For someone with normal blood pressure, the change on a regular reading is tiny and uncertain. In small trials, mostly of people with high blood pressure, one dose of citrulline malate before cardio also lowered the next day's readings. It doesn't replace blood pressure medicine.",
+   "should_be": "Daily citrulline may bring blood pressure down a little. For someone with normal blood pressure, the change on a regular reading is tiny and uncertain. One dose of citrulline malate before cardio may lower it more for about an hour afterward, but those trials are small and mostly from one lab. It doesn't replace blood pressure medicine.",
+   "why": "Same reason as c1. Telling people with high blood pressure that one dose lowers the next day's readings is not supported by the trials' own top-number results. Only the one sentence changes.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "31291417",
+     "doi": "10.5935/abc.20190115",
+     "quote": "when absolute values were used for inter-group comparisons (Table 2), no statistical differences were found for systolic BP"
+    },
+    {
+     "pmid": "39385595",
+     "doi": "10.1080/19390211.2024.2414052",
+     "quote": "No significant differences in systolic blood pressure values were observed between the CM and PLA groups at rest, during wakefulness, sleep, or over a 24-h period."
+    },
+    {
+     "pmid": null,
+     "doi": "10.1249/01.mss.0000488052.33946.c8",
+     "quote": "The systolic blood pressure (SBP) remained reduced in the EL group compared with CP, CL and EP (-15.02±2.57 vs -2.28±1.10 [P=0.002], 5.43±2.98 [P<0.001] and -6.30±3.60 [P=0.03], respectively) during the first hour."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/muscle-endurance/groups/2/finding (Higher dose)",
+   "now": "In a small 2026 trial, 12 g of citrulline malate gave 20 leg press reps, against 17 with placebo. The 8 g dose didn't clearly help.",
+   "should_be": "In a 2026 trial with only 12 people, 12 g of citrulline malate gave about 20 leg press reps, against 17 with placebo, but the gap wasn't clear when the two were compared directly. The 8 g dose didn't clearly help either.",
+   "why": "The full paper says the direct comparison was not significant. The page reads as if 12 g had beaten placebo. The count can stay 'split', since the main model did find an effect of the 12 g dose (p = 0.032).",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "41900522",
+     "doi": "10.3390/jfmk11010115",
+     "quote": "post hoc testing was unable to find a significant difference in repetitions between CM-HIGH and CM-MOD or placebo (20, 18, and 17 repetitions respectively)"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Scite check pending: Scite's free quota ran out for the day (resets 2026-12-24),",
+   "verdict": "settled",
+   "note": "Every source was compared with the whole Retraction Watch database on 2026-12-29. None is flagged."
+  },
+  {
+   "line": "Muscle Endurance could be read as small (Varvik 2021) or none (18 of 26 trials f",
+   "verdict": "matters",
+   "note": "The rules allow a C: a real pooled gain (3 more reps, 6.4%) against a newer unclear one. It is close. The 2021 standardized number is 0.196, a hair under the 0.2 trivial line, shown as 0.20. We went by the reps, as the rubric puts real-life size before standardized size. The page says it might do nothing. What would settle it: the full 2021 review (blocked), to see whether its gain survives without Perez-Guisado 2010. If it doesn't, the row could become a D."
+  },
+  {
+   "line": "Known only through review tables: Sharma 2014 and Hickner 2006. Naimah 2022, Jaf",
+   "verdict": "accept",
+   "note": "Bayat 2025, Gough 2026 and Gonzalez 2023 were read in full this time and keep their labels. The rest stay abstracts, conference abstracts or review tables, none of which alone could move a grade."
+  },
+  {
+   "line": "Blood Pressure uses 8 trials pooled in 2019. A new pooled analysis of L-citrulli",
+   "verdict": "accept",
+   "note": "Yang 2019 and Barkhidarian 2019 were read in full and hold. No newer review of L-citrulline alone at rest was found. Two 2026 reviews (cold exposure, after exercise) answer other questions. The row is already a C with low consistency."
+  },
+  {
+   "line": "Blood Flow counts papers from one trial once. Maharaj 2022, Kang 2022 and Kang 2",
+   "verdict": "accept",
+   "note": "Counting papers from one trial once is right, and leaving Trexler 2019 and 2020 as two could change the count by one, not the grade."
+  },
+  {
+   "line": "Smeets 2022 pools Schwedhelm 2008 as part of a clear artery benefit, but that tr",
+   "verdict": "accept",
+   "note": "Disclosed in studies_basis. The row is C and mixed, and its main number comes from Luo 2025 instead."
+  },
+  {
+   "line": "Ucar 2026 (Power Output) reported a significant period effect, so part of its ga",
+   "verdict": "accept",
+   "note": "One of 18 trials. Calling it 'none' would leave the row a mixed C."
+  },
+  {
+   "line": "The retracted Mahboobi 2019 blood pressure review (PMID 30206378, retraction not",
+   "verdict": "settled",
+   "note": "Confirmed in Retraction Watch (retracted for errors in data and results). Yang 2019 only mentions it as an earlier review and pools trials directly, so our numbers don't depend on it."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.tandfonline.com/doi/full/10.1080/08037051.2026.2762598",
+   "would_settle": "How many trials, and whether repeat reports of the same people, are behind the 9-point next-day figure.",
+   "matters": false
+  },
+  {
+   "url": "https://hdl.handle.net/11250/4744471",
+   "would_settle": "The range around the 2021 review's 3 extra reps and what happens when one trial is removed. The Muscle Endurance C leans on it.",
+   "matters": true
+  },
+  {
+   "url": "https://submission-mtprehabjournal.com/revista/article/download/866/243",
+   "would_settle": "The 24-hour readings in the trial of 40 people with normal blood pressure.",
+   "matters": false
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "partly",
+   "why": "The problem is real: six is the whole review's size, and the full 2019 paper gives 125 against 127 over 24 hours with no clear difference (p = 0.884). A third paper the checker didn't list (Grandolfi 2018) repeats the same first-hour changes, -15.0 and -6.3, which backs the overlap worry. But the proposed text left out that the review's pooled drop is clear (1 to 17) and that the bottom number fell about 7 points. Both are now in the text.",
+   "evidence_pmids": [
+    "31291417",
+    "39385595",
+    "43097609"
+   ],
+   "evidence_dois": [
+    "10.1249/01.mss.0000488052.33946.c8",
+    "10.1590/1678-98652018000600001"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "partly",
+   "why": "The old sentence claimed too much, so it is replaced. 'For about an hour' was too narrow, since the review also pools a clear 24-hour drop, so it now says 'for a while afterward'. It keeps the point that most of these people had high blood pressure.",
+   "evidence_pmids": [
+    "31291417",
+    "39385595",
+    "43097609"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "Full paper read: main effect of 12 g p = 0.032, but the follow-up test found no clear difference from placebo. The trial stays 'split'. Even as 'none' (19 of 26) the grade would not move, because the 2021 pooled gain keeps the row mixed.",
+   "evidence_pmids": [
+    "41900522"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,367 @@
+{
+ "slug": "taurine",
+ "checked": "2026-12-29",
+ "retracted": [
+  {
+   "pmid": "28118062",
+   "who": "Ahmadian 2017, 16 people with heart failure (J Diet Suppl)",
+   "in": "Tzang 2024 (PMID 38755142) by journal name. Tzang 2024 (PMID 39148075) and Wang 2026 (PMID 41803812) list an Ahmadian 2017 trial with the same 16 people, but the text we could open doesn't show which paper. McGurk 2022 (PMID 35855073) lists both, per our earlier reading. Nie 2026 unknown (abstract only). Not in our hand counts.",
+   "effect_on_us": "None on any grade or count. Both Tzang reviews report that removing any one trial kept the results. The sister paper (PMID 28580833) from the same 16 people carries no notice on PubMed."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "39148075",
+   "doi": "10.1186/s12937-024-00995-5",
+   "how": "full_text",
+   "for": "Blood Pressure",
+   "confirms": false,
+   "note": "-3.999 and -1.435 match. Healthy subgroup appears to be one trial of 29 men (c1, c2). Certainty rating is only in a supplement we couldn't open."
+  },
+  {
+   "pmid": "38755142",
+   "doi": "10.1038/s41387-024-00289-z",
+   "how": "full_text",
+   "for": "Triglycerides, LDL, Body Weight, side effects",
+   "confirms": true,
+   "note": "-18.3, -6.5 and -0.64 kg match. Side effects no different from control (odds ratio 1.48, 0.84 to 2.60)."
+  },
+  {
+   "pmid": "41803812",
+   "doi": "10.1186/s12879-026-13009-y",
+   "how": "full_text",
+   "for": "Blood Pressure, Triglycerides, LDL, Cognition",
+   "confirms": true,
+   "note": "All numbers match. 6 of its 27 trials were not randomized."
+  },
+  {
+   "pmid": "41275513",
+   "doi": "10.1093/nutrit/nuaf220",
+   "how": "abstract",
+   "for": "Blood Pressure, Triglycerides, LDL",
+   "confirms": true,
+   "note": "All numbers match. Closed paper: no trial counts per outcome or certainty rating seen."
+  },
+  {
+   "pmid": "39796489",
+   "doi": "10.3390/nu17010055",
+   "how": "full_text",
+   "for": "Blood Glucose, Body Weight",
+   "confirms": false,
+   "note": "Numbers match, but most people had diabetes, not 'only some' (c3, c4). Seven trials did record weight."
+  },
+  {
+   "pmid": "35769396",
+   "doi": "10.1016/j.fochms.2022.100106",
+   "how": "full_text",
+   "for": "Blood Glucose, Blood Pressure, Triglycerides",
+   "confirms": true,
+   "note": "HbA1c in 5 trials and fasting sugar in 2, as we say. No blood pressure change in 3 trials."
+  },
+  {
+   "pmid": "40546935",
+   "doi": "10.1016/j.isci.2025.112719",
+   "how": "full_text",
+   "for": "Blood Pressure, kidney warning",
+   "confirms": true,
+   "note": "165 people, 2.4 g a day, top number 7 points below their own baseline and lower than placebo. 144 finished."
+  },
+  {
+   "pmid": "35870947",
+   "doi": "10.1186/s12986-022-00684-2",
+   "how": "full_text",
+   "for": "Blood Pressure, Blood Glucose, Triglycerides, LDL",
+   "confirms": true,
+   "note": "No clear difference from placebo on any of the four."
+  },
+  {
+   "pmid": "36085214",
+   "doi": "10.1186/s12986-022-00697-x",
+   "how": "full_text",
+   "for": "Correction to Moludi 2022",
+   "confirms": true,
+   "note": "Affiliation only."
+  },
+  {
+   "pmid": "26781281",
+   "doi": "10.1161/HYPERTENSIONAHA.115.06624",
+   "how": "abstract",
+   "for": "Blood Pressure",
+   "confirms": true,
+   "note": "3.8 against 0.3 points over 24 hours, 120 people."
+  },
+  {
+   "pmid": "3815764",
+   "doi": "10.1161/01.cir.75.3.525",
+   "how": "abstract",
+   "for": "Blood Pressure",
+   "confirms": true,
+   "note": "9.0 against 2.7 points, each tested only against its own start."
+  },
+  {
+   "pmid": "8915402",
+   "doi": "10.1007/978-1-4899-0182-8_68",
+   "how": "abstract",
+   "for": "Blood Pressure, Triglycerides",
+   "confirms": true,
+   "note": "No blood pressure change in healthy men; triglycerides rose."
+  },
+  {
+   "pmid": "27163699",
+   "doi": "10.1139/apnm-2015-0560",
+   "how": "abstract",
+   "for": "Blood Pressure in healthy people",
+   "confirms": false,
+   "note": "29 young men. The abstract gives no blood pressure result, so it isn't added to our count."
+  },
+  {
+   "pmid": "30006901",
+   "doi": "10.1007/s11906-018-0881-z",
+   "how": "abstract",
+   "for": "Blood Pressure",
+   "confirms": true,
+   "note": "7 trials, only 103 people, about 3 points."
+  },
+  {
+   "pmid": "29546641",
+   "doi": "10.1007/s40279-018-0896-2",
+   "how": "abstract",
+   "for": "Endurance",
+   "confirms": true,
+   "note": "g 0.40 and 0.43 match. Closed. The row is a C for mixed trials, which the full paper couldn't plausibly move."
+  },
+  {
+   "pmid": "40852891",
+   "doi": "10.1111/sms.70123",
+   "how": "abstract",
+   "for": "Power Output",
+   "confirms": true,
+   "note": "g 0.25, low to very low certainty, match. Closed."
+  },
+  {
+   "pmid": "25323734",
+   "doi": "10.1007/s00726-014-1840-x",
+   "how": "abstract",
+   "for": "Leukemia myth",
+   "confirms": true,
+   "note": "One death, group not stated."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/blood-pressure/plain_english",
+   "now": "Taurine may lower your blood pressure a little. It isn't only for people with high readings, since healthy people saw a small drop too. The results jump around a lot from trial to trial, so don't bank on it.",
+   "should_be": "Taurine may lower your blood pressure a little. If yours is already normal, there's little to go on: two small trials in healthy young men split. The results jump around a lot from trial to trial, so don't bank on it.",
+   "why": "The healthy-people claim rests on one subgroup. Table 1 of that review lists only one healthy trial: 29 young men, about 2 weeks. The forest plot itself couldn't be opened, so this comes from the table. A second trial in 22 healthy men, already counted on our page, found no change.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "39148075",
+     "doi": "10.1186/s12937-024-00995-5",
+     "quote": "taurine had the most significant positive effect on treating the healthy subgroup (WMD: -3.400 mm Hg, 95% CI = -4.892 to -1.908, p = 0.000)"
+    },
+    {
+     "pmid": "39148075",
+     "doi": "10.1186/s12937-024-00995-5",
+     "quote": "Ra 2016 [24] Japan Healthy men 29 (0/29) (Table 1: the only one of the 20 trials whose population is listed as healthy)"
+    },
+    {
+     "pmid": "27163699",
+     "doi": "10.1139/apnm-2015-0560",
+     "quote": "we divided 29 young, healthy men into 2 groups"
+    },
+    {
+     "pmid": "8915402",
+     "doi": "10.1007/978-1-4899-0182-8_68",
+     "quote": "There were no changes in BMI and BP in either group during the period."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/blood-pressure/groups/0/finding",
+   "now": "The top number fell about 3 points, so it isn't only people with high readings.",
+   "should_be": "Not settled. One review puts the drop at about 3 points, but that seems to rest on a single trial of 29 young men lasting about two weeks. A three-week trial in 22 healthy young men found no change.",
+   "why": "Same reason as c1.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "39148075",
+     "doi": "10.1186/s12937-024-00995-5",
+     "quote": "taurine had the most significant positive effect on treating the healthy subgroup (WMD: -3.400 mm Hg, 95% CI = -4.892 to -1.908, p = 0.000)"
+    },
+    {
+     "pmid": "39148075",
+     "doi": "10.1186/s12937-024-00995-5",
+     "quote": "Ra 2016 [24] Japan Healthy men 29 (0/29) (Table 1: the only one of the 20 trials whose population is listed as healthy)"
+    },
+    {
+     "pmid": "27163699",
+     "doi": "10.1139/apnm-2015-0560",
+     "quote": "we divided 29 young, healthy men into 2 groups"
+    },
+    {
+     "pmid": "8915402",
+     "doi": "10.1007/978-1-4899-0182-8_68",
+     "quote": "There were no changes in BMI and BP in either group during the period."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/blood-glucose/real_life",
+   "now": "At 3 g a day, about 7 mg/dL off fasting sugar, like going from 150 to 143. That number comes from adults who were overweight or obese, and only some had diabetes.",
+   "should_be": "At 3 g a day, about 7 mg/dL off fasting sugar, like going from 150 to 143. That number comes from adults who were overweight or obese, and about two in three of them had diabetes.",
+   "why": "'Only some had diabetes' is wrong. In the review's Table 2 the trials listed at 3 g a day add up to 315 people, and 211 of them (Esmaeili 46, Maleki 45, Moludi 120) had type 2 diabetes. Over all nine trials it is 310 of 414.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "39796489",
+     "doi": "10.3390/nu17010055",
+     "quote": "participants in four studies were obese with T2DM [18,19,21,42], while one study included obese participants with type 1 diabetes [44]"
+    },
+    {
+     "pmid": "39796489",
+     "doi": "10.3390/nu17010055",
+     "quote": "a daily consumption of 3 g of taurine could considerably lower FPG (WMD = -7.14 mg/dL, 95% CI: -12.53 to -1.74, p = 0.003, I^2^ = 70%)"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/blood-glucose/effect_number",
+   "now": "Diabetes, HbA1c: SMD -0.41 (95% CI -0.74 to -0.09), 5 trials. Overweight or obese adults, some with diabetes: fasting sugar -5.6 mg/dL (-10.1 to -1.1), or -7.1 (-12.5 to -1.7) at 3 g a day; HbA1c -0.37 points (-0.61 to -0.13) at 3 g a day.",
+   "should_be": "Diabetes, HbA1c: SMD -0.41 (95% CI -0.74 to -0.09), 5 trials. Overweight or obese adults, most with diabetes: fasting sugar -5.6 mg/dL (-10.1 to -1.1), or -7.1 (-12.5 to -1.7) at 3 g a day; HbA1c -0.37 points (-0.61 to -0.13) at 3 g a day.",
+   "why": "Same reason as c3. The numbers themselves match the paper.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "39796489",
+     "doi": "10.3390/nu17010055",
+     "quote": "participants in four studies were obese with T2DM [18,19,21,42], while one study included obese participants with type 1 diabetes [44]"
+    },
+    {
+     "pmid": "39796489",
+     "doi": "10.3390/nu17010055",
+     "quote": "a daily consumption of 3 g of taurine could considerably lower FPG (WMD = -7.14 mg/dL, 95% CI: -12.53 to -1.74, p = 0.003, I^2^ = 70%)"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "How many trials sit behind the mmHg and mg/dL numbers in Nie 2026 and Tzang 2024",
+   "verdict": "accept",
+   "note": "Forest plots and supplements still can't be opened. Tzang's full text gives no trial count for blood pressure; Wang 2026 pools 9 blood pressure, 12 triglyceride and 8 LDL studies, some not randomized. The page shows 6+, 7+ and 7+, which is honest."
+  },
+  {
+   "line": "Retracted paper inside the pooled reviews: Ahmadian 2017 (PMID 28118062, 16 peop",
+   "verdict": "accept",
+   "note": "Retraction confirmed on PubMed (notice PMID 41943494). Tzang's leave-one-out check kept blood pressure, triglycerides and LDL clear, and weight unclear, with any one trial removed. It is 16 people, not in any of our counts, and all these rows are C or D with low consistency or no effect. Nie 2026 stays unknown but cannot raise or lower a letter."
+  },
+  {
+   "line": "Triglycerides: every pooled review shows a drop, but none of the 7 trials counte",
+   "verdict": "accept",
+   "note": "A judgement call the page explains: pooled drop clear of zero, consistency low, grade C."
+  },
+  {
+   "line": "De Carvalho 2017 and Galan 2018 are counted as one trial from matching team, ath",
+   "verdict": "accept",
+   "note": "Counting them once is the careful choice, and both found nothing, so the grade doesn't move."
+  },
+  {
+   "line": "Ra 2015 (muscle soreness) has no abstract on PubMed; its result comes from the K",
+   "verdict": "accept",
+   "note": "Result comes from an opened review, which the rubric allows. The row is a D with 3 trials either way."
+  },
+  {
+   "line": "The European Food Safety Authority opinion on taurine in energy drinks (2009) co",
+   "verdict": "accept",
+   "note": "Still blocked. The page says no official limit was found and uses the 3 g safety review instead, which is the more careful figure."
+  },
+  {
+   "line": "Whether the heat trials (Page 2019, Yu 2024, Li 2025, Cheng 2026) justify their ",
+   "verdict": "accept",
+   "note": "Heat trials are described in a group with their mixed results. No separate row needed."
+  },
+  {
+   "line": "Scite check pending: the daily limit was used up, so DOIs were checked with Open",
+   "verdict": "settled",
+   "note": "Every source was compared with the whole Retraction Watch database on 2026-12-29."
+  },
+  {
+   "line": "Moludi 2022 (blood sugar) has a published correction (10.1186/s12986-022-00697-x",
+   "verdict": "settled",
+   "note": "Correction read in full (PMID 36085214): it only fixes an author's affiliation."
+  },
+  {
+   "line": "Islambulchilar 2015 (taurine during leukemia treatment): one person died, but th",
+   "verdict": "accept",
+   "note": "Abstract reread: it doesn't say which group. The page already says the trial wasn't built to show whether the cancer got worse."
+  },
+  {
+   "line": "Kidney failure warning: read through Li 2025, which cites the original dialysis ",
+   "verdict": "accept",
+   "note": "Li 2025 reread in full and the sentence is there. The original dialysis study wasn't found by name on PubMed. The advice (ask a doctor first) is the careful one."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://doi.org/10.1093/nutrit/nuaf220",
+   "would_settle": "Whether Nie 2026 includes the retracted trial, and its trial counts (closed; Scite monthly limit reached)",
+   "matters": false
+  },
+  {
+   "url": "https://static-content.springer.com/esm/art%3A10.1186%2Fs12937-024-00995-5/MediaObjects/12937_2024_995_MOESM1_ESM.docx",
+   "would_settle": "Which trial is in the healthy blood pressure subgroup, and the certainty rating (c1 and c2 are worded to hold without it)",
+   "matters": false
+  },
+  {
+   "url": "https://efsa.onlinelibrary.wiley.com/doi/10.2903/j.efsa.2009.935",
+   "would_settle": "The European safety opinion on taurine in energy drinks",
+   "matters": false
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "partly",
+   "why": "Tzang 2024 read in full: Table 1 lists only one healthy group (Ra 2016, 29 men), and borderline and prehypertension trials are listed apart, so 'healthy people saw a small drop too' leans on about one trial. But the text never names the trials in that subgroup, and Ra's abstract gives no blood pressure result, so 'two small trials split' says more than we saw. Now worded as small trials in healthy young men with no clear answer. Ra 2016 noted in studies_basis as not counted. Still C: small effect, low consistency.",
+   "evidence_pmids": [
+    "39148075",
+    "27163699",
+    "8915402"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "The -3.4 (-4.9 to -1.9) healthy subgroup number is in the full text, and 'seems to rest on a single trial' is hedged as far as the table allows. Ra 2016: 29 young men, 14 days before exercise plus 3 after. Mizushima 1996: 22 healthy men, 3 weeks, no blood pressure change in either group. The supplement with the subgroup plot couldn't be opened.",
+   "evidence_pmids": [
+    "39148075",
+    "27163699",
+    "8915402"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "Table 2 of Sun 2024 added up again: seven trials listed at 3 g a day, 315 people, 211 with type 2 diabetes (67%). Without Brons 2004, which its own abstract puts at 1.5 g, it is 211 of 295 (72%). 'About two in three' holds either way.",
+   "evidence_pmids": [
+    "39796489",
+    "32861603",
+    "32472292"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "Over all nine trials 310 of 414 people had diabetes (291 type 2, 19 type 1), so 'most'. All numbers match the paper. Grade stays C.",
+   "evidence_pmids": [
+    "39796489"
+   ]
+  }
+ ]
+}
