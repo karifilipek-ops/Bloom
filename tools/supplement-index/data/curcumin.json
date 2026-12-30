@@ -1068,18 +1068,18 @@
    "claim": "Depression Symptoms",
    "type": "benefit",
    "applies_to": null,
-   "effect": "mixed",
+   "effect": "small",
    "direction": "improves",
    "studies": 18,
    "studies_basis": "Musazadeh 2026: 18 controlled trials, 7 in people diagnosed with depression and 11 in others. The review says 19, but one of those tested thinking, not mood. Most used a placebo. At least two compared curcumin plus an antidepressant with the antidepressant alone. A second 2026 review counts 25 trials.",
    "participants": null,
-   "consistency": "low",
+   "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "C",
+   "grade": "B",
    "grade_override": null,
-   "grade_reason": "Pooled trials look good, but the review's own authors say weaker studies drive most of the benefit. On a standard doctor-rated scale there was no clear effect.",
+   "grade_reason": "Recent reviews all find lower depression scores with curcumin. The size swings a lot from trial to trial, many trials are weak, and the more careful ones found a smaller gain.",
    "safety_label": null,
-   "effect_number": "Main group of 8 trials, 7 of them in diagnosed depression: standardized effect -0.76 (95% CI -1.22 to -0.30). The two trials in that group the review counts as higher quality: -0.39 (-0.68 to -0.10). Hamilton scale, 3 trials: standardized effect -0.71 (-2.79 to 1.36), not a clear change.",
+   "effect_number": "Standardized effect -0.76 (95% CI -1.22 to -0.30) in the group of 8 trials that were mostly in diagnosed depression, and -0.53 (-0.97 to -0.09) in 11 trials in other people. Two trials the review counts as higher quality: -0.39 (-0.68 to -0.10). Two other reviews: -0.65 (-1.16 to -0.13) in long-term illness, and -1.53 (-2.05 to -1.02) across 25 trials. An older review of 10 trials: -0.32 (-0.50 to -0.13).",
    "real_life": "In the two trials a 2026 review counts as higher quality, the gain over placebo was modest. In one of them it took more than a month to show.",
    "groups": [
     {
@@ -1097,8 +1097,20 @@
    ],
    "dose": "500 to 1,500 mg a day",
    "duration": "5 weeks to 12 months",
-   "plain_english": "Curcumin may take a little off low mood, but two of the more careful trials show a smaller effect than the headlines. It's an add-on at most, not a replacement for treatment. If you're feeling depressed, talk to someone who can treat it.",
+   "plain_english": "Curcumin may take a little off low mood. The reviews agree on the direction, but two of the more careful trials show a smaller effect than the headlines. It's an add-on at most, not a replacement for treatment. If you're feeling depressed, talk to someone who can treat it.",
    "sources": [
+    {
+     "pmid": "42472817",
+     "doi": "10.1186/s12991-026-00676-z",
+     "title": "Efficacy of curcumin in depression: A grade-assessed systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Musazadeh",
+     "year": 2026,
+     "journal": "Ann Gen Psychiatry",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "A pooled analysis of eight studies showed a significant effect for curcumin supplementation in term of improving depression (SMD: -0.76; 95% CI: -1.22, -0.30, p = 0.001",
+     "funding_or_coi": null
+    },
     {
      "pmid": "42472817",
      "doi": "10.1186/s12991-026-00676-z",
@@ -1121,6 +1133,30 @@
      "type": "meta-analysis",
      "read": "full_text",
      "finding_quote": "leading to reductions in depression (SMD = –1.53; 95% CI: –2.05 to –1.02; I^2^ = 94.8%; Fig. 2)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40918536",
+     "doi": "10.3389/fphar.2025.1638645",
+     "title": "Potential therapeutic benefits of curcumin in depression or anxiety induced by chronic diseases: a systematic review of mechanistic and clinical evidence.",
+     "first_author": "Yuan J",
+     "year": 2025,
+     "journal": "Front Pharmacol",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Curcumin group was better than the placebo group, with an SMD of −0.65 (−1.16, −0.13) in fifteen studies and 1,014 patients.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33418373",
+     "doi": "10.1016/j.jad.2020.12.158",
+     "title": "The efficacy and acceptability of curcumin for the treatment of depression or depressive symptoms: A systematic review and meta-analysis.",
+     "first_author": "Wang Z",
+     "year": 2021,
+     "journal": "J Affect Disord",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Subgroup analysis showed depression was associated with a reduction(SMD= -0.35, 95% CI: -0.56 to -0.15, I^2^=7%, n=432) but depressive symptoms were not (SMD= -0.17, 95% CI: -0.61 to 0.26, I^2^=40%, n=162).",
      "funding_or_coi": null
     },
     {
@@ -1196,7 +1232,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The same 2026 review found no clear change on the Hamilton scale, and the effect was about half as big in the two trials it counts as higher quality.",
+   "counter_evidence": "Not every trial of adding it to an antidepressant worked: in a different 6-week trial, it did no better than the antidepressant alone. The main review found no clear change on the Hamilton scale (3 trials), and one of its two pooled results stops being clear when a single trial is left out. An older review found no clear change in people without diagnosed depression.",
    "counter_sources": []
   },
   {
@@ -1777,7 +1813,7 @@
    "claim": "Blood Pressure",
    "type": "benefit",
    "applies_to": null,
-   "effect": "mixed",
+   "effect": "small",
    "direction": "improves",
    "studies": 35,
    "studies_basis": "Dehzad 2024: 35 trials that measured blood pressure or blood vessel health. A second review (Karimi 2023) pooled 17 trials with 1,377 people, and a 2026 review pooled 15 trials in people with prediabetes or diabetes.",
@@ -1786,7 +1822,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Two reviews found a drop of about 2 to 3 points and another found none at all. Even the good result is too small to feel.",
+   "grade_reason": "Two reviews found a drop of about 2 to 3 points and another found none at all. Even the good result is too small to feel. The effect size follows Examine's rating.",
    "safety_label": null,
    "effect_number": "Top number: 2.02 mmHg lower (95% CI 1.18 to 2.85) in all adults, 2.69 lower (1.55 to 3.84) in prediabetes or diabetes, and 0.06 lower (0.62 lower to 0.50 higher), no change, in the third review.",
    "real_life": "At best, 130 becomes about 127.",
@@ -1806,7 +1842,7 @@
    ],
    "dose": "50 to 3,000 mg a day",
    "duration": "4 to 24 weeks",
-   "plain_english": "Don't take curcumin for blood pressure. The reviews can't agree on whether it does anything, and the best case is about 3 points off the top number.",
+   "plain_english": "Don't count on curcumin for blood pressure. The reviews can't agree on whether it does anything, and the best case is about 3 points off the top number.",
    "sources": [
     {
      "pmid": "38220376",

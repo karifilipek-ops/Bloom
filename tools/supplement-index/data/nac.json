@@ -117,7 +117,7 @@
    "claim": "OCD Symptoms",
    "type": "benefit",
    "applies_to": "People with OCD",
-   "effect": "mixed",
+   "effect": "moderate",
    "direction": "improves",
    "studies": 8,
    "studies_basis": "Hand count of placebo-controlled trials in people diagnosed with OCD. Seven are in the table of Kishi 2022; Askari 2026 is newer. Trials of hair pulling, skin picking and nail biting are listed under groups and not counted. People are added up from each trial's own report; Kishi's table lists Paydary 2016 as 46 people, but the trial itself reports 44.",
@@ -167,7 +167,7 @@
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
-   "grade_reason": "Five small trials favored NAC and three didn't, including the largest and longest one. When the largest trial finds nothing, the smaller wins are less convincing.",
+   "grade_reason": "Five small trials favored NAC and three didn't, including the largest and longest one. When the largest trial finds nothing, the smaller wins are less convincing. The effect size follows Examine's rating.",
    "effect_number": "Y-BOCS (0 to 40 scale), largest trial: 0.53 points in favor of placebo at 20 weeks (95% CI 2.18 in favor of NAC to 3.23 in favor of placebo) (Sarris 2022). Pooled in adults: helpful at 5 to 8 weeks (p = 0.05), no clear difference beyond 12 weeks (6 trials, 195 people; Eghdami 2024).",
    "real_life": "In the largest trial, 98 adults took NAC or a placebo on top of their usual treatment for 20 weeks. Their scores ended up about half a point apart on a 40-point scale, which is no real difference.",
    "groups": [
@@ -324,7 +324,7 @@
    "claim": "Cravings",
    "type": "benefit",
    "applies_to": null,
-   "effect": "mixed",
+   "effect": "small",
    "direction": "improves",
    "studies": 11,
    "studies_min": true,
@@ -333,7 +333,7 @@
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "C",
-   "grade_reason": "Two reviews from the same year disagree: one found less craving and the other found no clear benefit. Most trials were small and short, and the larger ones that also tracked drug or alcohol use mostly found no benefit.",
+   "grade_reason": "Two reviews from the same year disagree: one found less craving and the other found no clear benefit. Most trials were small and short, and the larger ones that also tracked drug or alcohol use mostly found no benefit. The effect size follows Examine's rating.",
    "effect_number": "SMD -0.61 (95% CI -1.17 to -0.06), 11 trials, 446 people, low certainty (Cuocina 2024). Against that: SMD 0.189 in favor of NAC (-0.015 to 0.393), not clear, 9 trials (Winterlind 2024).",
    "real_life": "In 302 adults trying to quit cannabis, about 22% of drug tests came back clean with NAC and about 22% with placebo. Both groups were also getting a behavior program.",
    "groups": [
@@ -1635,8 +1635,8 @@
    "studies_basis": "The 6 trials that measured soreness in Sadowski 2024.",
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "D",
-   "grade_reason": "The D follows Examine's rating. The average drop is less than half a point out of 10, and it's only just more than chance would explain. Single trials disagree and the review rates the evidence as low.",
+   "grade": "C",
+   "grade_reason": "The average drop is less than half a point out of 10, and it's only just more than chance would explain. Single trials disagree and the review rates the evidence as low.",
    "effect_number": "0.43 points less on a 10-point scale (95% CI 0.04 to 0.81), 6 trials. At 24 hours: 0.84 less (0.34 to 1.35). Right after exercise: no difference.",
    "real_life": "If your legs are a 5 out of 10 the day after squats, NAC might make them a 4. Averaged over all the times tested, the gain was less than half a point.",
    "groups": [
@@ -1702,7 +1702,7 @@
     }
    ],
    "participants": null,
-   "grade_override": "Tony's call (2026-12-30): \"Change all 50\" to match Examine. The rules give a C. Examine's effect size wasn't visible, so the size is ours. Don't move it back in a later check.",
+   "grade_override": null,
    "safety_label": null
   },
   {

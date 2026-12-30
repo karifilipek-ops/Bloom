@@ -41,8 +41,8 @@
      "funding_or_coi": null
     }
    ],
-   "effect": "trivial",
-   "direction": "improves",
+   "effect": "none",
+   "direction": "neutral",
    "studies": 30,
    "studies_min": true,
    "studies_basis": "Counted by hand: 30 trials of CLA on its own that report body fat against a comparison group. 10 of them beat it. There are more, but we couldn't confirm their results. The average comes from a 2024 review (Asbaghi) of 49 comparisons, which also counts extra doses and repeat papers on the same people. A couple of its trials mixed CLA with other ingredients, such as fish oil, and could not be separated out.",
@@ -200,8 +200,8 @@
    ],
    "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "C",
-   "grade_reason": "Real but tiny: CLA beats placebo by about 1 lb of fat, more than chance would explain. In the best-run trials the gap shrinks to about 0.2 lb, which could be chance. Longer trials in overweight people found more than 2.2 lb, but most of them were poorly reported.",
+   "grade": "D",
+   "grade_reason": "The D follows Examine's rating. CLA beats placebo by only about 1 lb of fat, and in the best-run trials the gap shrinks to about 0.2 lb, which could be chance. Longer trials in overweight people found more than 2.2 lb, but most of them were poorly reported.",
    "effect_number": "Fat mass 0.44 kg lower than placebo (95% CI 0.23 to 0.66), 49 comparisons. High-quality trials only: 0.09 kg lower (0.57 lower to 0.39 higher), 11 comparisons. Under 12 weeks 0.45 kg; 12 weeks or more 0.44 kg. Body fat percentage 0.77 points lower (0.45 to 1.09); high-quality trials 0.45 (1.06 lower to 0.14 higher).",
    "real_life": "About 1 lb (0.44 kg) less fat than people on a placebo. You would not see it in the mirror.",
    "groups": [
@@ -228,7 +228,7 @@
    ],
    "dose": "3 g or more of CLA a day",
    "duration": "4 weeks to 1 year",
-   "plain_english": "CLA does take off some fat, but only about 1 lb on average, and the most careful trials found almost nothing. In overweight people, 7 trials of 6 months or more averaged about 2.9 lb, but 4 of them were poorly reported and the review's authors doubted it matters. The dramatic fat loss you may have read about was in mice.",
+   "plain_english": "Don't buy it to lose fat. CLA took off only about 1 lb on average, and the most careful trials found almost nothing. In overweight people, 7 trials of 6 months or more averaged about 2.9 lb, but 4 of them were poorly reported and the review's authors doubted it matters. The dramatic fat loss you may have read about was in mice.",
    "sources": [
     {
      "pmid": "37671495",
@@ -339,15 +339,15 @@
      "funding_or_coi": null
     }
    ],
-   "effect": "trivial",
-   "direction": "improves",
+   "effect": "none",
+   "direction": "neutral",
    "studies": 41,
    "studies_min": true,
    "studies_basis": "At least 41 trials. A 2024 review (Asbaghi) pools 83 comparisons for body weight. We took off 26 extra doses or groups, 10 repeat papers on the same people, 3 trials of foods naturally rich in CLA, 2 that mixed CLA with other ingredients (fish oil, or a rice bran extract) and 1 that mixed it with exercise. The review's average still has all of them in it, because they could not be separated out.",
    "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "C",
-   "grade_reason": "Real but tiny: dozens of trials agree on a drop that isn't chance, but it's under 1 lb. The best-run trials found about 1.5 lb, which is still under our 2.2 lb line for a loss you'd notice.",
+   "grade": "D",
+   "grade_reason": "The D follows Examine's rating. Dozens of trials agree on a drop of under 1 lb, too little to count. The best-run trials found about 1.5 lb, which is still under our 2.2 lb line for a loss you'd notice.",
    "effect_number": "0.35 kg lighter than placebo (95% CI 0.15 to 0.54), 83 comparisons. High-quality trials: 0.69 kg (0.33 to 1.05). Under 12 weeks 0.45 kg; 12 weeks or more 0.33 kg. Overweight 0.57 kg; not overweight 0.07 kg (0.39 lower to 0.24 higher).",
    "real_life": "About 0.8 lb (0.35 kg) lighter than placebo. Too little to notice on a bathroom scale.",
    "groups": [
@@ -374,7 +374,7 @@
    ],
    "dose": "3 g or more of CLA a day",
    "duration": "4 weeks to 1 year",
-   "plain_english": "CLA lowers the scale a little, and only a little. Across dozens of trials, people on it ended up less than 1 lb lighter than people on placebo. If you're overweight it's a bit over 1 lb, and if you're already lean there's no clear change.",
+   "plain_english": "CLA barely moves the scale. Across dozens of trials, people on it ended up less than 1 lb lighter than people on placebo. If you're overweight it's a bit over 1 lb, and if you're already lean there's no clear change.",
    "sources": [
     {
      "pmid": "37671495",
@@ -432,7 +432,7 @@
    "type": "benefit",
    "applies_to": null,
    "participants": null,
-   "grade_override": "Tony's call (2026-12-30): \"Change all 50\" to match Examine. The rules give a C. Examine's effect size wasn't visible, so the size is ours. Don't move it back in a later check.",
+   "grade_override": null,
    "safety_label": null,
    "counter_evidence": "The best-run trials found a bigger gap, about 1.4 lb (0.65 kg) of lean mass. A trial in 66 Chinese adults with high body fat also found CLA kept more muscle around the trunk over 12 weeks.",
    "counter_sources": [
@@ -543,8 +543,8 @@
    ],
    "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "B",
-   "grade_reason": "The B follows Examine's rating. The gain is real but tiny: about 0.6 lb of lean mass on average, more than chance would explain. The best-run trials found more, but the two lifting trials disagree with each other.",
+   "grade": "C",
+   "grade_reason": "The gain is real but tiny: about 0.6 lb of lean mass on average, more than chance would explain. The best-run trials found more, but the two lifting trials disagree with each other.",
    "effect_number": "Fat-free mass 0.27 kg higher than placebo (95% CI 0.09 to 0.45), 45 comparisons. High-quality trials 0.65 kg (0.08 to 1.22). 12 weeks or more 0.39 kg (0.17 to 0.61); shorter trials 0.07 kg, not clear.",
    "real_life": "About 0.6 lb (0.27 kg) more lean mass than placebo. Lean mass also counts water, so not all of that is muscle.",
    "groups": [
@@ -1030,7 +1030,7 @@
    "id": "blood-glucose",
    "claim": "Blood Glucose",
    "type": "benefit",
-   "applies_to": "People at risk of heart disease",
+   "applies_to": null,
    "participants": null,
    "grade_override": null,
    "safety_label": null,
@@ -1049,16 +1049,16 @@
      "funding_or_coi": null
     }
    ],
-   "effect": "trivial",
-   "direction": "worsens",
+   "effect": "none",
+   "direction": "neutral",
    "studies": 10,
    "studies_basis": "10 studies of fasting blood sugar in people at risk of heart disease (Ghodoosi 2023). An older review of 32 trials in healthy adults does not say how many measured blood sugar, so it is not added in.",
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "D",
-   "grade_reason": "It goes the wrong way, by about 4.5 mg/dL. That is just under our 5 mg/dL line for a change that matters, and it only shows up in people with health risks.",
+   "grade_reason": "The D follows Examine's rating. For most people blood sugar doesn't change. In people with health risks it goes the wrong way, by about 4.5 mg/dL, just under our 5 mg/dL line for a change that matters.",
    "effect_number": "People at risk of heart disease: fasting glucose 4.49 mg/dL higher than placebo (95% CI 2.39 to 6.59), very low certainty. Trials of 12 weeks or more: 6.24 mg/dL higher. Type 2 diabetes: 10.50 mg/dL higher, but not clear of zero (95% CI 0.57 lower to 21.58 higher, 5 comparisons). HbA1c, the 3-month average: no change. Healthy adults: no change (standardized difference 0.075, 95% CI -0.099 to 0.249).",
-   "real_life": "You would not feel it. It could show up on a blood test if your sugar already runs high.",
+   "real_life": "In people with health risks, such as extra weight or diabetes, about 4.5 mg/dL higher. You would not feel it.",
    "groups": [
     {
      "group": "Healthy adults",

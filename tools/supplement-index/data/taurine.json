@@ -617,8 +617,8 @@
    "claim": "Muscle Soreness",
    "type": "benefit",
    "applies_to": null,
-   "effect": "too_little_research",
-   "direction": "improves",
+   "effect": "none",
+   "direction": "neutral",
    "studies": 3,
    "studies_basis": "Counted by hand: placebo-controlled trials with a taurine-only group that rated soreness. 2 found less soreness, 1 found no change. Ra 2015 has no abstract, so its result comes from a review (Kurtz 2021). About 68 people were in the taurine and placebo groups.",
    "counted_trials": [
@@ -643,14 +643,14 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Only three small trials, all in young men and all using hard arm exercise. Two found less soreness and one found none, so it could go either way.",
+   "grade_reason": "The D follows Examine's rating. Our own count is kinder but very thin: only three small trials, all in young men and all using hard arm exercise. Two found less soreness and one found none.",
    "safety_label": null,
    "effect_number": "No pooled number. da Silva 2014 (21 men, 50 mg/kg a day): less soreness than placebo. Ra 2015 (29 men, 6 g a day): less soreness. Ra 2013 (6 g a day): no difference for taurine without BCAAs.",
    "real_life": null,
    "groups": [],
    "dose": "About 4 to 6 g a day, split up",
    "duration": "Started 2 weeks before the workout and kept up for days after",
-   "plain_english": "It might take the edge off sore muscles, but three small trials can't settle it. Two found less soreness and one found none. They had people take it every day for two weeks beforehand, so a single scoop after the gym hasn't been shown to work.",
+   "plain_english": "Don't count on it for sore muscles. Three small trials can't settle it. Two found less soreness and one found none. They had people take it every day for two weeks beforehand, so a single scoop after the gym hasn't been shown to work.",
    "sources": [
     {
      "pmid": "24383513",
@@ -1125,14 +1125,14 @@
     }
    ],
    "participants": null,
-   "consistency": "low",
+   "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "C",
+   "grade": "B",
    "grade_override": null,
-   "grade_reason": "Four reviews found a small drop on average, but the trials swing widely. Pooled diabetes trials found no clear change, and none of the 7 single trials we could check clearly beat placebo on its own.",
+   "grade_reason": "Four reviews each find a clear drop on average, big enough to pass the line we count as worth having. It isn't an A because the drop is small, no single trial we could check clearly beat placebo, and a review of diabetes trials found no clear change.",
    "safety_label": null,
-   "effect_number": "-18.3 mg/dL (95% CI -25.6 to -11.0) in Tzang 2024 and -14.4 (-23.6 to -5.3) in Nie 2026. Diabetes only: SMD -0.26 (-0.55 to 0.02), not clear.",
-   "real_life": "About 14 to 18 mg/dL lower. If yours are 150, that's down to roughly 135.",
+   "effect_number": "-18.3 mg/dL (95% CI -25.6 to -11.0) in Tzang 2024, -14.4 (-23.6 to -5.3) in Nie 2026 and -13.1 (-25.9 to -0.2) in Guan 2020. Diabetes only: SMD -0.26 (-0.55 to 0.02), not clear.",
+   "real_life": "About 13 to 18 mg/dL lower. If yours are 150, that's down to roughly 135.",
    "groups": [
     {
      "group": "Diabetes",
@@ -1145,7 +1145,7 @@
    ],
    "dose": "1.5 to 3 g a day in most trials",
    "duration": "7 weeks or longer",
-   "plain_english": "Taurine may lower triglycerides, a blood fat, by a small amount. The average looks decent, but most single trials found nothing clear. Most people studied were overweight or ill, so a healthy lifter would likely see less.",
+   "plain_english": "Taurine may lower triglycerides, a blood fat, by a small amount. The average looks decent, but most single trials found nothing clear. Most people studied were overweight or ill, so a healthy lifter may see less.",
    "sources": [
     {
      "pmid": "38755142",
@@ -1156,7 +1156,7 @@
      "journal": "Nutr Diabetes",
      "type": "meta-analysis",
      "read": "full_text",
-     "finding_quote": "TG (WMD: -18.315 mg/dL, 95% CI: -25.628 to -11.002, p < 0.001)",
+     "finding_quote": "Taurine supplementation significantly reduced TG levels compared to the control group (WMD: −18.315 mg/dL, 95% CI: −25.628 to −11.002, p < 0.001, I^2^ = 35.539)",
      "funding_or_coi": null
     },
     {
@@ -1208,7 +1208,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The pooled diabetes trials found no clear change, and four diabetes trials and a trial in overweight men each found nothing clear.",
+   "counter_evidence": "None of the 7 single trials we could check clearly beat placebo on its own. The pooled diabetes trials found no clear change once one outlying result was left out. In 22 healthy young men on a high-fat diet, triglycerides went up with taurine. One of the four reviews also includes some trials that were not randomized.",
    "counter_sources": [
     {
      "pmid": "35769396",
@@ -1332,11 +1332,11 @@
     }
    ],
    "participants": null,
-   "consistency": "low",
+   "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "C",
+   "grade": "B",
    "grade_override": null,
-   "grade_reason": "Two reviews found a drop of 5 to 6 mg/dL. A third found a similar number but couldn't rule out zero, and pooled diabetes trials showed no clear change. Of the 7 single trials we could check, 3 beat placebo.",
+   "grade_reason": "Three recent reviews each find a clear drop, just past the size we count as worth having. It isn't an A because the drop is small, an older review couldn't rule out zero, and a review of diabetes trials found no clear change. Of the 7 single trials we could check, 3 beat placebo.",
    "safety_label": null,
    "effect_number": "-5.1 mg/dL (95% CI -8.4 to -1.8) in Nie 2026 and -6.5 (-10.9 to -2.1) in Tzang 2024. HDL: no clear change.",
    "real_life": "About 5 mg/dL lower. If your LDL is 130, that's about 125. That's too small to treat high cholesterol.",
@@ -1348,8 +1348,20 @@
    ],
    "dose": "1.5 to 3 g a day",
    "duration": "8 weeks or longer",
-   "plain_english": "Taurine may nudge LDL, the \"bad\" cholesterol, down a little. The drop is small enough that you'd only see it on a blood test. It isn't a stand-in for diet changes or medicine.",
+   "plain_english": "Taurine may nudge LDL, the \"bad\" cholesterol, down a little. The drop is small enough that you'd only see it on a blood test, and most people studied were overweight or ill. It isn't a stand-in for diet changes or medicine.",
    "sources": [
+    {
+     "pmid": "38755142",
+     "doi": "10.1038/s41387-024-00289-z",
+     "title": "Taurine reduces the risk for metabolic syndrome: a systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Tzang CC",
+     "year": 2024,
+     "journal": "Nutr Diabetes",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "a similar statistically significant effect was observed for LDL-C levels (WMD: −6.495 mg/dL, 95% CI: −10.912 to −2.079, p = 0.004) (Fig. S19b)",
+     "funding_or_coi": null
+    },
     {
      "pmid": "41275513",
      "doi": "10.1093/nutrit/nuaf220",
@@ -1399,7 +1411,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "An earlier review found no clear LDL drop, and neither did the pooled diabetes trials.",
+   "counter_evidence": "An earlier review (Guan 2020) found a similar drop of 6.2 mg/dL but called it no effect. The pooled diabetes trials found no clear change. The newest average, 5.1 mg/dL, only just passes our 5-point line.",
    "counter_sources": [
     {
      "pmid": "32871172",

@@ -96,7 +96,7 @@ const PARTS = { effects: 'Effects', dose: 'Dose', safety: 'Safety', more: 'More'
 return function (X) {
  const dict = Object.fromEntries(X.list.map(d => [d.id, d]))
  X.list.forEach(d => {
-  d.rows = (d.r || []).map(([id, g, e, studies, flags, who]) => ({ id, applies_to: who, type: 'benefit', claim: X.claims[id], grade: g, effect: EFFECTS[e], studies, min: !!(flags & 1), direction: flags & 2 ? 'worsens' : 'improves' }))
+  d.rows = (d.r || []).map(([id, g, e, studies, flags, who]) => ({ id, applies_to: who, type: 'benefit', claim: X.claims[id], grade: g, effect: EFFECTS[e], studies, min: !!(flags & 1), direction: flags & 2 ? 'worsens' : flags & 4 ? 'neutral' : 'improves' }))
   d.names = tokens([d.name].concat(d.q || [])); d.all = d.names.concat(tokens(d.fq || [])); d.safe = tokens((d.sq || []).map(k => X.safety[k]))
  })
  const done = X.list.filter(d => d.r)
@@ -116,7 +116,7 @@ return function (X) {
  const begins = (t, x) => t.startsWith(x) || (x.length > 4 && x.endsWith('s') && t.startsWith(x.slice(0, -1)))
  // Every word typed begins a word of the entry, or all of it together begins one of its names ("vitc", "omega3").
  const hit = (entry, q) => { const w = words(q); return w.length ? w.every(x => entry.some(t => begins(t, x))) || entry.some(t => t.startsWith(w.join(''))) : !q.trim() }
- const totals = d => ({ trials: d.n, floor: d.f, high: d.h, total: d.rows.length, backed: d.rows.filter(r => r.grade === 'A' || r.grade === 'B').length })
+ const totals = d => ({ trials: d.n, floor: d.f, high: d.h, total: d.rows.length, backed: d.rows.filter(r => (r.grade === 'A' || r.grade === 'B') && r.direction !== 'neutral').length })
  const stats = id => (X.demo && X.demo[id]) || totals(dict[id])
  const pairsMemo = {}
  const pairs = id => pairsMemo[id] || (pairsMemo[id] = done.map(d => [d, d.rows.find(r => r.id === id)]).filter(p => p[1]).sort((a, b) => a[1].grade.localeCompare(b[1].grade) || b[1].studies - a[1].studies))
@@ -259,7 +259,7 @@ ${homeGraph(sel)}
   ? `<p>${esc(r.plain_english)}</p>${field('In practice', r.real_life)}${field('Why this grade', r.grade_reason)}${field('Caveats', r.counter_evidence)}`
   : i === 1 ? field('Measured effect', r.effect_number) + field('How studies were counted', r.studies_basis) + field('Participants', r.participants && fmt(r.participants)) + field('Dose studied', r.dose) + field('Duration', r.duration) + r.groups.map(g => accordion(g.group, g.finding)).join('')
   : `<p class="sx-footnote">Reviews can include many individual studies.</p>${links(r.s)}${r.cs.length ? '<h3>Other findings</h3>' + links(r.cs) : ''}`
- const read = (r, i) => `<div class="sx-rsummary">${grade(r)}<span>${effect(r)} · ${nstud(r)}</span></div>${r.effect === 'mixed' && r.type !== 'safety' ? '<p class="sx-subtle">Some studies found a benefit and others didn’t.</p>' : ''}${r.applies_to ? '<p class="sx-subtle">' + esc(r.applies_to) + '</p>' : ''}${tabs('sx-subs', 'Research details', ['Summary', 'Numbers', 'Sources'].map((n, k) => ['sub:' + k, n]), i)}<div class="sx-readcopy" id="sx-read">${readPart(r, i)}</div>`
+ const read = (r, i) => `<div class="sx-rsummary">${grade(r)}<span>${effect(r)} · ${nstud(r)}</span></div>${r.effect === 'mixed' && r.type !== 'safety' ? '<p class="sx-subtle">' + (r.direction === 'neutral' ? 'The studies don’t agree on this one.' : 'Some studies found a benefit and others didn’t.') + '</p>' : ''}${r.applies_to ? '<p class="sx-subtle">' + esc(r.applies_to) + '</p>' : ''}${tabs('sx-subs', 'Research details', ['Summary', 'Numbers', 'Sources'].map((n, k) => ['sub:' + k, n]), i)}<div class="sx-readcopy" id="sx-read">${readPart(r, i)}</div>`
  // what a sheet holds: { over, title, body, dark }
  function sheet(s, S, d) {
   const name = d && dict[d.id].name, site = 'Supplement Research Index'

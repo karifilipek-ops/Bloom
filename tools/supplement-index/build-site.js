@@ -61,7 +61,7 @@ for (const slug of order) {
   const forms = d.forms.map((f) => f.form.replace(/\s*\(.*?\)/g, ""));
   if (!words.tag || !(words.tone >= 0 && words.tone < 5)) throw new Error(slug + ": no tag or tone in site-copy.json");
   list.push({ id: slug, name: short(d.name), t: words.tag, c: words.tone, n: floor ? most : n, ...(floor ? { f: 1 } : {}), h: Math.round(Math.min(TOP, strength(good)) / HIGH * 1000) / 1000, q: [...new Set([d.name, ...words.aliases])], fq: [...new Set(forms)], sq: d.rows.filter((r) => r.type === "safety").map((r) => safety[r.claim] || (safety[r.claim] = Object.keys(safety).length + 1) && safety[r.claim]).map((n) => n - 1),
-    r: good.map((r) => [r.id, r.grade, EFFECTS.indexOf(r.effect), r.studies, (r.studies_min ? 1 : 0) + (r.direction === "worsens" ? 2 : 0), ...(r.applies_to ? [r.applies_to] : [])]) });
+    r: good.map((r) => [r.id, r.grade, EFFECTS.indexOf(r.effect), r.studies, (r.studies_min ? 1 : 0) + (r.direction === "worsens" ? 2 : r.direction === "neutral" ? 4 : 0), ...(r.applies_to ? [r.applies_to] : [])]) });
   files[slug] = { id: slug, line: words.summary, note: words.dose_note, updated: d.updated,
     rows: rows.map((r) => {
       const o = { id: r.id, claim: r.claim, type: r.type, effect: r.effect, direction: r.direction, studies: r.studies, grade: r.grade };

@@ -68,8 +68,8 @@
    "effect": "small",
    "direction": "improves",
    "studies": 11,
-   "consistency": "moderate",
-   "quality": "serious_concerns",
+   "consistency": "low",
+   "quality": "some_concerns",
    "grade": "C",
    "participants": 889,
    "studies_basis": "Hand count of controlled trials of apple cider vinegar where we know how it compared with the other group: 7 benefit, 4 none. The retracted 2024 Lebanese trial is left out. Also left out: trials of red wine, pomegranate and other vinegars, a honey vinegar syrup, and Golzarand 2008/2009 and Ebrahimi-Mamaghani 2009, whose between-group weight results we couldn't see. The pooled number comes from a 2026 umbrella review of 12 vinegar trials (918 people), two of them on other vinegars (red wine and pomegranate). Also not counted: a 2021 Iranian trial that one review (Castagna 2025, where it's called Roshan) lists as apple cider vinegar. The paper itself (Mahdavi-Roshan 2021, doi 10.18502/tim.v6i3.7307) tested oxymel, a traditional vinegar-based syrup, and its weight result was borderline (p = 0.053).",
@@ -130,7 +130,7 @@
      "result": "none"
     }
    ],
-   "grade_reason": "The loss is small, and a lot of the trials are weak. In many, people knew they were getting vinegar, and some paired it with a diet. The biggest review calls the result solid, but we don't trust it that much.",
+   "grade_reason": "The average loss is small and sits right at the edge of what you'd notice. One review lands just over 2 lb and another lands under it and calls the value doubtful. In many trials people knew they were getting vinegar, and some paired it with a diet.",
    "effect_number": "Pooled: 1.06 kg (about 2.3 lb) lost versus the comparison group (95% CI 0.52 to 1.60 kg), 12 vinegar trials, 918 people, without the retracted trial. A second pool of 11 vinegar trials: 0.73 kg (0.01 to 1.45).",
    "real_life": "Picture about 2 lb over roughly 1 to 3 months. That average counts two trials of other vinegars, red wine and pomegranate. In a Japanese trial of 155 people with obesity, those drinking 1 or 2 tablespoons a day lost about 3 to 4 lb while the placebo group gained about 1 lb. A vinegar company ran that one.",
    "dose": "1 to 2 tablespoons (15 to 30 mL) a day in water, or 1,500 mg a day in capsules in one trial",
@@ -146,7 +146,7 @@
      "journal": "Food Sci Nutr",
      "type": "other",
      "read": "full_text",
-     "finding_quote": "body weight (-1.06 kg), and systolic blood pressure (SBP) (-2.94 mmHg)",
+     "finding_quote": "reported a significant decrease (MD = −1.06 kg; 95% CI: −1.60, −0.52; p = < 0.001; GRADE = high)",
      "funding_or_coi": "Funded by Tehran University of Medical Sciences. The authors reported no conflicts."
     },
     {
@@ -182,7 +182,7 @@
      "journal": "Nutrients",
      "type": "meta-analysis",
      "read": "full_text",
-     "finding_quote": "No differences in anthropometric parameters between groups",
+     "finding_quote": "Abou-Khalil et al. [44], Khezri et al. [47], Roshan et al. [41], and Kannan et al. [39] reported a significant reduction in both in body weight and BMI",
      "funding_or_coi": null
     },
     {
@@ -401,8 +401,8 @@
    "direction": "improves",
    "studies": 8,
    "consistency": "moderate",
-   "quality": "serious_concerns",
-   "grade": "C",
+   "quality": "some_concerns",
+   "grade": "B",
    "participants": 616,
    "studies_basis": "Hand count of apple cider vinegar trials in people with type 2 diabetes where we know how fasting blood sugar compared with the other group: 6 benefit, 2 none. The pooled number comes from Arjmandfard 2025 (7 trials, 463 people), and five of those 7 are in our count. The other two aren't: Ebrahimi-Mamaghani 2009, whose own result we couldn't see, and Mahmoodi 2013, whose title says white vinegar and abstract says apple. Trials in people without diabetes, and single-meal tests, are kept apart in the groups below.",
    "counted_trials": [
@@ -447,9 +447,9 @@
      "result": "none"
     }
    ],
-   "grade_reason": "Fasting blood sugar drops in most trials of people with type 2 diabetes. It isn't higher than a C because most of those trials are weak. In many, people knew they were getting vinegar.",
-   "effect_number": "Type 2 diabetes: fasting blood sugar 21.9 mg/dL lower (95% CI 14.7 to 29.2), 7 trials, 463 people. An older review: 16.3 lower (33.0 lower to 0.5 higher), not clear. No diabetes: 3.5 lower (0.4 to 6.7), from the two dose groups of one trial.",
-   "real_life": "In people with type 2 diabetes, about 22 mg/dL lower fasting blood sugar on average, like going from 160 to 138. With weak trials, the real drop may be smaller.",
+   "grade_reason": "Fasting blood sugar comes down in most trials of people with type 2 diabetes, by enough to matter. A 2025 review of seven trials, five of them in our count, rates that result as moderate certainty. It isn't an A because there are only eight trials, two found no clear benefit, and many of them let people know they were getting vinegar.",
+   "effect_number": "Type 2 diabetes: fasting blood sugar 21.9 mg/dL lower (95% CI 14.7 to 29.2), 7 trials, 463 people, moderate certainty. Blinded trials only: 16.4 lower (7.6 to 25.3). An older review: 16.3 lower (33.0 lower to 0.5 higher), not clear. No diabetes: 3.5 lower (0.4 to 6.7), from the two dose groups of one trial.",
+   "real_life": "In people with type 2 diabetes, about 22 mg/dL lower fasting blood sugar on average, like going from 160 to 138. In trials where people didn't know which drink they had, the drop was a bit smaller.",
    "dose": "1 to 2 tablespoons (15 to 30 mL) of liquid a day in water, with a meal",
    "duration": "4 to 12 weeks",
    "plain_english": "If your blood sugar is normal, don't expect daily vinegar to change it. In people with type 2 diabetes it does come down, but vinegar doesn't replace your medicine. If you take insulin or other diabetes medicine, ask your doctor first, because the two together could drop you too low.",
@@ -465,6 +465,30 @@
      "read": "full_text",
      "finding_quote": "ACV significantly reduced fasting blood sugar (FBS) (WMD: -21.929 mg/dL, 95% CI: -29.19, -14.67, p < 0.001)",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "39949546",
+     "doi": "10.3389/fnut.2025.1528383",
+     "title": "Effects of apple cider vinegar on glycemic control and insulin sensitivity in patients with type 2 diabetes: A GRADE-assessed systematic review and dose-response meta-analysis of controlled clinical trials",
+     "first_author": "Arjmandfard D",
+     "year": 2025,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Evidences for FBS and insulin were moderate GRADE while for HbA1c and HOMA-IR were low GRADE (Table 4).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42110393",
+     "doi": "10.1002/fsn3.71849",
+     "title": "Vinegar Consumption and Health: An Umbrella Review of Meta-Analyses of Randomized Controlled Trials",
+     "first_author": "Shahmohammadi F",
+     "year": 2026,
+     "journal": "Food Sci Nutr",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "vinegar intake was associated with a significant reduction in FBG levels in comparison to the control group (MD = −9.40 mg/dL; 95% CI: −12.46, −6.34; p = < 0.001; GRADE = moderate)",
+     "funding_or_coi": "Funded by Tehran University of Medical Sciences. The authors reported no conflicts."
     },
     {
      "pmid": "31451249",

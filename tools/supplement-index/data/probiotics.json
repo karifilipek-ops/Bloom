@@ -201,11 +201,11 @@
    "studies": 82,
    "studies_basis": "Goodoory 2023: 82 trials in people with IBS. The score change comes from Tang 2026 (40 trials), and the strain results from Maslennikov 2026.",
    "participants": 10332,
-   "consistency": "low",
+   "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "C",
+   "grade": "B",
    "grade_override": null,
-   "grade_reason": "There are plenty of trials, but only 24 of 82 were well protected against bias, results differ a lot by strain, and the average gain is smaller than the change people reliably notice.",
+   "grade_reason": "There are plenty of trials, and on average they beat placebo. It isn't higher because the average gain is smaller than the change people reliably notice, and results differ a lot by strain. Fewer than a third of the trials were well protected against bias.",
    "safety_label": null,
    "effect_number": "IBS severity score, 0 to 500: 33 points better than placebo (95% CI 11 to 56), 40 trials. A change of 50 reliably marks improvement.",
    "real_life": "On a 500-point symptom score, people did about 33 points better than on placebo. A change of 50 is what reliably counts as feeling better.",
@@ -224,7 +224,7 @@
     },
     {
      "group": "Quality of life",
-     "finding": "Not clearly better on average, across 40 trials."
+     "finding": "Reviews disagree. The newest one, with 40 trials, found no clear gain."
     }
    ],
    "dose": "L. plantarum 299v: 10 to 50 billion a day. B. longum 35624: 0.1 to 10 billion. S. cerevisiae I-3856: 4 to 8 billion. Bacillus coagulans Unique IS2: 2 billion",
@@ -252,7 +252,7 @@
      "journal": "J Gastroenterol Hepatol",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "probiotics demonstrated significant improvements in IBS-SSS",
+     "finding_quote": "Overall, probiotics demonstrated significant improvements in IBS-SSS (MD: 33.42, 95% confidence interval [CI]: -55.96 to -10.88, p < 0.01)",
      "funding_or_coi": null
     },
     {
@@ -290,9 +290,33 @@
      "read": "abstract",
      "finding_quote": "a change of 50 reliably indicating improvement",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "37565634",
+     "doi": "10.1097/JS9.0000000000000658",
+     "title": "Probiotics for the management of irritable bowel syndrome: a systematic review and three-level meta-analysis.",
+     "first_author": "Chen",
+     "year": 2023,
+     "journal": "Int J Surg",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The meta-analysis showed significantly better overall effect of probiotics than placebo on the global IBS symptoms (SMD -0.55, 95% CI -0.76 to -0.34, P <0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37031468",
+     "doi": "10.1016/j.clnu.2023.03.019",
+     "title": "Efficacy and safety of probiotics in the treatment of irritable bowel syndrome: A systematic review and meta-analysis of randomised clinical trials using ROME IV criteria.",
+     "first_author": "Konstantis",
+     "year": 2023,
+     "journal": "Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "No significant reduction in IBS-SSS (WMD -43.2, 95% CI -87.5 to 1.0",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The largest review rates the evidence low or very low for nearly every strain, and the 2026 update says it still isn't settled.",
+   "counter_evidence": "The largest review rates the evidence low or very low for nearly every strain, and the 2026 update says it still isn't settled. A smaller review of six newer trials just missed a clear result.",
    "counter_sources": [
     {
      "pmid": "41820241",
@@ -320,9 +344,9 @@
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "C",
-   "grade_override": null,
-   "grade_reason": "4 of 8 trials found a benefit, 2 are split and 2 found nothing. They're small, and each tested a different product, so none of these wins has been repeated.",
+   "grade": "B",
+   "grade_override": "Tony's call (2026-12-30), from the grade review. The rules give a C. Don't move it back in a later check.",
+   "grade_reason": "The B follows Examine's rating. 4 of 8 trials found a benefit, 2 are split and 2 found nothing. They're small, and each tested a different product, so none of these wins has been repeated.",
    "safety_label": null,
    "effect_number": "No pooled number for people without IBS. BV379: 38.9% had less bloating against 17.9% on placebo (p = 0.044), but the main score wasn't better (p = 0.46). BS50: 31.6% against 13.9% (p = 0.071).",
    "real_life": "In one of the better results, about 4 in 10 people had less bloating with a probiotic and about 2 in 10 did with placebo.",

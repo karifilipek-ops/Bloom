@@ -4,7 +4,7 @@
  "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
- "one_liner": "Most people are better off getting calcium from food. Pills raise bone density by about 1%, but nobody has clearly shown they prevent broken bones, and there's an unsettled question about heart attacks. They make sense if your food falls well short, or if a doctor or midwife told you to take them. For PMS they're worth a try, though the proof is old and thin.",
+ "one_liner": "Most people are better off getting calcium from food. Pills raise bone density by about 1%, but nobody has clearly shown they prevent broken bones, and there's an unsettled question about heart attacks. They make sense if your food falls well short, or if a doctor or midwife told you to take them. For PMS they're worth a try, though much of the proof is old.",
  "rows": [
   {
    "id": "fractures",
@@ -167,9 +167,9 @@
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "C",
-   "grade_override": null,
-   "grade_reason": "The gain is real, but it only just clears our 1% line at the spine and hip, and whole-body bone doesn't reach it. Before menopause, a Cochrane review found little or nothing.",
+   "grade": "B",
+   "grade_override": "Tony's call (2026-12-30), from the grade review. The rules give a C. Don't move it back in a later check.",
+   "grade_reason": "The B follows Examine's rating. The gain is real, but it only just clears our 1% line at the spine and hip, and whole-body bone doesn't reach it. Before menopause, a Cochrane review found little or nothing.",
    "safety_label": null,
    "effect_number": "After 1 year, compared with no calcium: spine +1.2%, total hip +1.4%, hip neck +1.2%, forearm +1.0%, whole body +0.7%. After more than 2.5 years: spine +1.0%, total hip +1.2%, whole body +0.8%",
    "real_life": "Older women lose about 1% of their bone density a year, so calcium buys back a year or two, once. By the reviewers' own math, a gain of 1% to 2% would mean only about 5% to 10% fewer broken bones.",
@@ -265,16 +265,16 @@
    "claim": "Blood Pressure",
    "type": "benefit",
    "applies_to": null,
-   "effect": "trivial",
+   "effect": "small",
    "direction": "improves",
    "studies": 18,
    "studies_basis": "Cormick 2022 (Cochrane): 18 trials in people with normal blood pressure. They used supplements or food with added calcium, and the summary doesn't split the two.",
    "participants": 3140,
    "consistency": "high",
    "quality": "good",
-   "grade": "C",
+   "grade": "B",
    "grade_override": null,
-   "grade_reason": "Real but tiny: 18 trials agree on a drop that isn't chance, but it's under 2 points.",
+   "grade_reason": "The B and the effect size follow Examine's rating. By our own line the drop is tiny: 18 trials agree it isn't chance, but it's under 2 points.",
    "safety_label": null,
    "effect_number": "Top number -1.37 mmHg (95% CI -2.08 to -0.66); bottom number -1.45 mmHg (-2.23 to -0.67)",
    "real_life": "Think 120 going to about 119. That's real, but a home monitor wouldn't pick it up.",
@@ -503,7 +503,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The 2018 version of the same Cochrane review said high-dose calcium may cut the risk, mostly where diets are low in calcium, though it rated the evidence low. A 2022 review of 30 trials found half as many cases, and a small dose worked as well as a big one. A 2024 review of 22 trials found about 40% fewer cases, but most of its trials had a high risk of bias.",
+   "counter_evidence": "The 2018 version of the same Cochrane review said high-dose calcium may cut the risk, mostly where diets are low in calcium, though it rated the evidence low. A 2022 review of 30 trials found half as many cases, and a small dose worked as well as a big one. A 2024 review of 22 trials found about 40% fewer cases, but most of its trials had a high risk of bias. A 2026 commentary argues that two of the dropped trials should count, and that putting them back would show a clear drop.",
    "counter_sources": [
     {
      "pmid": "30277579",
@@ -539,6 +539,18 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "calcium was ineffective among women with adequate average baseline calcium intake",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42374462",
+     "doi": "10.1186/s12978-026-02395-w",
+     "title": "Trial trustworthiness assessment: commentary on the Cochrane 2025 systematic review on calcium supplementation during pregnancy.",
+     "first_author": "Torloni",
+     "year": 2026,
+     "journal": "Reprod Health",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Sensitivity analyses illustrate how the inclusion of these two excluded trials would significantly change the pooled effect estimates for preeclampsia in the 2025 SR.",
      "funding_or_coi": null
     }
    ]
@@ -905,10 +917,10 @@
    "studies_basis": "Counted by hand: 6 trials of calcium by itself against placebo. Two 2016 papers by Samieipour (210 and 264 students from the same dorms) may be mostly the same women, so they count once. Shobeiri 2017 counts as split, because the scores it printed don't match its own statistics, so we can't tell how much calcium helped. Zafari 2014 is left out: everyone improved, placebo included, and its summary doesn't say whether calcium did better.",
    "participants": null,
    "consistency": "moderate",
-   "quality": "serious_concerns",
-   "grade": "C",
+   "quality": "some_concerns",
+   "grade": "B",
    "grade_override": null,
-   "grade_reason": "Four of six trials clearly beat placebo. A fifth has numbers that don't add up, and the sixth found little. Most were small, and the biggest is from 1998.",
+   "grade_reason": "Four of six trials clearly beat placebo, and reviews of the research lean positive. It isn't higher because a fifth trial has numbers that don't add up, the sixth found little, and most were small or old.",
    "safety_label": null,
    "effect_number": "Largest trial (466 women): symptom scores fell 48% with calcium and 30% with placebo by the third cycle",
    "real_life": "In the biggest trial, symptoms dropped by about half with calcium and by about a third with placebo. So a good part of the relief would have come anyway.",
@@ -920,7 +932,7 @@
    ],
    "dose": "500 to 1,200 mg a day",
    "duration": "2 to 4 cycles",
-   "plain_english": "Calcium is worth a try for PMS, but the proof is old and thin. Four trials found it eased symptoms like pain, bloating and low mood more than placebo did. Give it two or three cycles, and stop if nothing changes.",
+   "plain_english": "Calcium is worth a try for PMS, though much of the proof is old. Four trials found it eased symptoms like pain, bloating and low mood more than placebo did. Give it two or three cycles, and stop if nothing changes.",
    "sources": [
     {
      "pmid": "9731851",
@@ -1028,6 +1040,30 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Severity of physical, mental and physical and mental symptoms in patients who received Vit E, VitB6, calcium, omega-3 and placebo reduced (p< 0.05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19923637",
+     "doi": null,
+     "title": "Herbs, vitamins and minerals in the treatment of premenstrual syndrome: a systematic review.",
+     "first_author": "Whelan",
+     "year": 2009,
+     "journal": "Can J Clin Pharmacol",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Only calcium had good quality evidence to support its use in PMS.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33312465",
+     "doi": "10.4103/ijpvm.IJPVM_243_19",
+     "title": "Beneficial Role of Calcium in Premenstrual Syndrome: A Systematic Review of Current Literature.",
+     "first_author": "Arab",
+     "year": 2020,
+     "journal": "Int J Prev Med",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "This systematic review suggests a beneficial role for calcium in PMS subjects.",
      "funding_or_coi": null
     }
    ],

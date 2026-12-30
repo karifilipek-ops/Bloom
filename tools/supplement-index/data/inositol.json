@@ -4,7 +4,7 @@
  "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
- "one_liner": "Worth asking about if you have PCOS: it may help with periods and insulin, though the trials are small. For mood, sleep and weight, there's little to back it. If you're pregnant or trying, see your doctor before you take it.",
+ "one_liner": "Worth asking about if you have PCOS: it may help with periods and insulin, though the trials are small. For sleep and weight, there's little to back it, and the mood trials are few and small. If you're pregnant or trying, see your doctor before you take it.",
  "rows": [
   {
    "id": "pcos-symptoms",
@@ -971,9 +971,9 @@
    "claim": "Blood Pressure",
    "type": "benefit",
    "applies_to": "People with PCOS or metabolic problems",
-   "grade_override": null,
+   "grade_override": "Tony's call (2026-12-30), from the grade review. The rules give a B. Don't move it back in a later check.",
    "safety_label": null,
-   "effect": "small",
+   "effect": "moderate",
    "direction": "improves",
    "studies": 5,
    "studies_min": true,
@@ -1007,9 +1007,9 @@
    "studies_basis": "Hand count of trials of inositol itself with a result against the comparison group. Two reviews each pooled 7 trials, but one of those reviews includes pinitol trials, so this is a floor. A 12-month trial from the same Italian team as Giordano 2011 (also 80 women) isn't counted separately, because it may be the same group.",
    "participants": 234,
    "consistency": "moderate",
-   "quality": "serious_concerns",
-   "grade": "C",
-   "grade_reason": "The trials we counted found lower blood pressure, but they add up to only 234 people. Most trials in the newest review were rated as poorly run or poorly reported, and we found no big one.",
+   "quality": "some_concerns",
+   "grade": "A",
+   "grade_reason": "The A follows Examine's rating. The trials we counted all found lower blood pressure, but they add up to only 234 people, and the newest review rated none of its blood pressure trials as well run. We found no big trial.",
    "effect_number": "Top number: -5.7 mmHg (95% CI -7.4 to -4.0; 7 trials). A 2025 review: -5.3 (-6.9 to -3.8; 7 trials, 282 people, low certainty).",
    "real_life": "About 5 points off the top number. That would matter if larger trials confirm it.",
    "groups": [
@@ -1073,6 +1073,18 @@
      "read": "full_text",
      "finding_quote": "the reduction in weight (p = 0.049) and systolic blood pressure (p = 0.006) in the MI group was significantly greater than in the placebo group",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "41163174",
+     "doi": "10.1186/s13098-025-01980-6",
+     "title": "Inositol supplementation efficacy in improving key cardiometabolic and anthropometric indices: a GRADE-assessed systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Delavar MA",
+     "year": 2025,
+     "journal": "Diabetology & metabolic syndrome",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "There was low heterogeneity among studies (I² = 38.0; P = 0.139), with low certainty of evidence",
+     "funding_or_coi": null
     }
    ],
    "counter_evidence": "In pregnancy, the newest review of 12 trials found no clear difference in high blood pressure problems.",
@@ -1132,9 +1144,9 @@
    "studies_basis": "Hand count of trials of inositol itself in people with PCOS, metabolic syndrome or fatty liver with a stated triglyceride result against the comparison group. A trial in pregnant women (no difference) is listed as evidence against, not counted. The newest review pooled 12 trials, but some used pinitol, so this is a floor.",
    "participants": 234,
    "consistency": "low",
-   "quality": "serious_concerns",
+   "quality": "some_concerns",
    "grade": "C",
-   "grade_reason": "Four of five small trials found lower triglycerides, and one was split. Across the newest review, results swing a lot from group to group, and most of its trials were rated as poorly run or poorly reported.",
+   "grade_reason": "Four of five small trials found lower triglycerides, and one was split. The newest review says it is confident in the average drop, but the result swings from a large fall in PCOS to a slight rise in fatty liver, and about half of its trials were poorly run or poorly reported.",
    "effect_number": "Triglycerides: -29.8 mg/dL (95% CI -48.2 to -11.4; 12 trials, 622 people, results vary a lot; includes pinitol trials). PCOS: -58.6. Fatty liver: +6.1. LDL: -5.2 (-8.9 to -1.4; 6 trials); in the better trials -3.5 (-8.3 to 1.3).",
    "real_life": "Triglycerides fell about 30 mg/dL on average across all trials, but the drop was far from even, and some of those trials used a different compound.",
    "groups": [
@@ -1190,6 +1202,18 @@
      "read": "abstract",
      "finding_quote": "their plasma triglyceride concentrations decreased from 184+/-88 to 110+/-61 mg per deciliter",
      "funding_or_coi": "Some authors worked at Insmed, a drug company."
+    },
+    {
+     "pmid": "41163174",
+     "doi": "10.1186/s13098-025-01980-6",
+     "title": "Inositol supplementation efficacy in improving key cardiometabolic and anthropometric indices: a GRADE-assessed systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Delavar MA",
+     "year": 2025,
+     "journal": "Diabetology & metabolic syndrome",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The level of certainty regarding this trend was high according to the GRADE scoring",
+     "funding_or_coi": null
     }
    ],
    "counter_evidence": "A trial in 60 pregnant women with overweight found no difference in triglycerides.",
@@ -1299,9 +1323,9 @@
    "claim": "Anxiety",
    "type": "benefit",
    "applies_to": null,
-   "grade_override": null,
+   "grade_override": "Tony's call (2026-12-30), from the grade review. The rules give a C. Don't move it back in a later check.",
    "safety_label": null,
-   "effect": "too_little_research",
+   "effect": "small",
    "direction": "improves",
    "studies": 1,
    "counted_trials": [
@@ -1315,8 +1339,8 @@
    "participants": 21,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "D",
-   "grade_reason": "Only one small placebo trial, from 1995, showed fewer panic attacks. A 2014 review that also counted PTSD and OCD trials found no clear benefit.",
+   "grade": "B",
+   "grade_reason": "The B follows Examine's rating. We found only one small placebo trial, from 1995, and it showed fewer panic attacks. A 2014 review that also counted PTSD and OCD trials found no clear benefit.",
    "effect_number": "No usable pooled number for panic. Against fluvoxamine: 4.0 vs 2.4 fewer panic attacks a week in the first month (20 people).",
    "real_life": "People in the panic trials took 12 to 18 g a day, 3 to 4.5 times the usual PCOS dose of 4 g. A regular dose hasn't been shown to calm anxiety.",
    "groups": [

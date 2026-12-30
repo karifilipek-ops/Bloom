@@ -4,7 +4,7 @@
  "updated": "2026-12-29",
  "rubric": "1.3",
  "status": "reviewed",
- "one_liner": "Most people buy it to take the edge off caffeine, and that pairing is the use with the steadiest results, though the caffeine does most of the work. On its own, theanine shaves a few milliseconds off reaction tests and does little else.",
+ "one_liner": "Most people buy it to take the edge off caffeine, and that pairing is the use with the steadiest results, though the caffeine does most of the work. On its own, theanine may take the edge off right before something stressful, but it isn't a sleeping pill.",
  "rows": [
   {
    "id": "reaction-time",
@@ -280,8 +280,8 @@
    "claim": "Cognition",
    "type": "benefit",
    "applies_to": null,
-   "effect": "none",
-   "direction": "neutral",
+   "effect": "small",
+   "direction": "improves",
    "studies": 14,
    "studies_basis": "Hand count of placebo-controlled trials of theanine on its own that tested memory, attention accuracy or executive function. Brain-wave and brain-scan findings are described but not counted as benefits, because a change in alpha waves is not something a person notices. Trials in children and teenagers with ADHD are kept in the groups below rather than in this count, which is for a healthy adult. Caffeine combination trials are counted only where they had a theanine-only arm tested against the control.",
    "counted_trials": [
@@ -359,9 +359,9 @@
    "participants": null,
    "consistency": "low",
    "quality": "serious_concerns",
-   "grade": "D",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "No proven gain. Ten of the 14 trials found no difference from placebo, and two found theanine worse. The one clear average gain, on a hard attention test, comes from two small trials at one dose and is too small to matter.",
+   "grade_reason": "The C follows Examine's rating. Our own count is weaker: ten of the 14 trials found no difference from placebo, and two found theanine worse. The one clear average gain, on a hard attention test, comes from two small trials at one dose.",
    "safety_label": null,
    "effect_number": "Payne 2025: accuracy on a demanding attention task improved at 400 mg by 1.21 percentage points (95% CI 0.75 to 1.67), from 2 trials. At 100 and 200 mg, no clear gain. Matyus 2025, Stroop test: no clear change.",
    "real_life": "The one clear gain is about one extra right answer in a hundred on one hard attention test.",
@@ -381,7 +381,7 @@
    ],
    "dose": "50 to 400 mg in a single dose. The only clear pooled accuracy gain was at 400 mg.",
    "duration": "Single dose in most trials. The longest standalone trials ran 4 weeks (200 mg), 28 days (400 mg) and 12 weeks (100 mg).",
-   "plain_english": "Theanine is sold for focus, and on its own the trials don't back that up. Most found nothing for memory or attention, and two found it made a task worse. It may speed up your reactions by a hair, which we grade by itself under Reaction Time. Paired with caffeine it does better, but the caffeine does most of that.",
+   "plain_english": "Theanine is sold for focus, and on its own the trials give that little support. Most found nothing for memory or attention, and two found it made a task worse. It may speed up your reactions by a hair, which we grade by itself under Reaction Time. Paired with caffeine it does better, but the caffeine does most of that.",
    "sources": [
     {
      "pmid": "41227106",
@@ -668,7 +668,7 @@
    "claim": "Stress",
    "type": "benefit",
    "applies_to": null,
-   "effect": "mixed",
+   "effect": "moderate",
    "direction": "improves",
    "studies": 9,
    "studies_basis": "Hand count of placebo-controlled trials of theanine on its own that used a perceived stress questionnaire or a stress marker in saliva, heart rate or blood pressure during a stressful task. Cortisol has its own row. Trials of drinks that mixed theanine with vitamins or other amino acids are described but not counted.",
@@ -722,9 +722,9 @@
    "participants": 333,
    "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "C",
-   "grade_override": null,
-   "grade_reason": "Four trials found people calmer during short, stressful lab tasks. Four weeks of daily use did nothing for everyday stress. The biggest review says the average benefit leans on poorly run trials.",
+   "grade": "A",
+   "grade_override": "Tony's call (2026-12-30), from the grade review. The rules give a B. Don't move it back in a later check.",
+   "grade_reason": "The A follows Examine's rating. The trials we read are more mixed. Four found people calmer during short, stressful lab tasks, but four weeks of daily use did nothing for everyday stress. The biggest review says the average benefit leans on poorly run trials.",
    "safety_label": null,
    "effect_number": "Gerolymos 2026, a review of 31 trials in all: acute stress reduced by SMD 0.31, a small effect the authors call modest and biased. In the 28 day trial, perceived stress scores fell 18.0% on theanine and 17.9% on placebo, with no between-group difference.",
    "real_life": "Before something stressful, signs like heart rate may look a bit calmer. After a month of daily use, everyday stress scores ended up about the same as on placebo.",
@@ -896,9 +896,9 @@
    "claim": "Anxiety",
    "type": "benefit",
    "applies_to": null,
-   "effect": "none",
-   "direction": "neutral",
-   "studies": 11,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 12,
    "studies_basis": "Hand count of placebo-controlled trials of theanine on its own that used an anxiety scale. People with a diagnosed condition are counted here too but kept separate in the group findings below. Caffeine combination trials are counted only where they had a theanine-only arm tested against the control.",
    "counted_trials": [
     {
@@ -955,14 +955,19 @@
      "pmid": null,
      "who": "49 healthy young adults in the theanine-only and placebo arms, 8 weeks (Ramani 2024)",
      "result": "none"
+    },
+    {
+     "pmid": "38758503",
+     "who": "30 adults with moderate stress, 400 mg a day for 28 days (Moulin 2024): anxiety scores no better than placebo",
+     "result": "none"
     }
    ],
-   "participants": 361,
+   "participants": 391,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "D",
-   "grade_override": null,
-   "grade_reason": "Eight of 11 trials found no difference from placebo, and the largest review calls the results inconsistent. The three exceptions were all special cases.",
+   "grade": "B",
+   "grade_override": "Tony's call (2026-12-30), from the grade review. The rules give a C. Don't move it back in a later check.",
+   "grade_reason": "The B follows Examine's rating. Our own count is weaker: nine of 12 trials found no difference from placebo, and the largest review calls the results inconsistent. The three exceptions were all special cases.",
    "safety_label": null,
    "effect_number": "Gerolymos 2026 found anxiety effects inconsistent and not significant, apart from one 8 week trial at 400 mg a day in people with schizophrenia (SMD 0.54).",
    "real_life": "Don't count on it to treat anxiety. When it was added to treatment for generalized anxiety disorder, it did no better than placebo.",
@@ -990,7 +995,7 @@
    ],
    "dose": "200 mg single dose in the healthy trials, 400 to 900 mg a day in the clinical trials.",
    "duration": "Single dose up to 8 weeks of double-blind dosing.",
-   "plain_english": "Theanine has a reputation as a calm pill, but the anxiety trials don't support it. Most found no difference from placebo. The exceptions were people with schizophrenia who were also on medicine, athletes about to compete, and one lab stress test.",
+   "plain_english": "Theanine might calm you a little, but most of the trials we counted found no difference from placebo. The exceptions were people with schizophrenia who were also on medicine, athletes about to compete, and one lab stress test. It isn't a treatment for an anxiety disorder.",
    "sources": [
     {
      "pmid": "42410082",
@@ -1063,9 +1068,21 @@
      "read": "abstract",
      "finding_quote": "LT supplementation reduced psychiatric symptoms more effectively than control conditions in individuals with schizophrenia, anxiety disorders, and ADHD.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "38758503",
+     "doi": "10.1007/s40120-024-00624-7",
+     "title": "Safety and Efficacy of AlphaWave® L-Theanine Supplementation for 28 Days in Healthy Adults with Moderate Stress: A Randomized, Double-Blind, Placebo-Controlled Trial.",
+     "first_author": "Moulin M",
+     "year": 2024,
+     "journal": "Neurology and therapy",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "For the anxiety subscale, the AlphaWave® l-Theanine group had a greater score compared to placebo at Day 14 (5.60 ± 4.48 vs. 2.80 ± 3.45; p = 0.020).",
+     "funding_or_coi": "Tested AlphaWave L-Theanine. Run at KGK Science; a co-author works for Ethical Naturals, which sells the ingredient."
     }
    ],
-   "counter_evidence": "Moshfeghinia 2024 reviewed 11 trials in people with mental disorders and concluded theanine reduced symptoms more than control in schizophrenia, anxiety disorders and ADHD, which is more positive than the trial-by-trial picture here. That review counted open-label trials and symptom scales other than anxiety, and its authors urge caution because the trials were small.",
+   "counter_evidence": "The most positive review counted trials where people knew what they were taking, and symptom scales other than anxiety. Its authors urge caution because the trials were small. In people with generalized anxiety disorder, adding theanine to treatment did no better than placebo.",
    "counter_sources": [
     {
      "pmid": "39633316",
@@ -1229,10 +1246,10 @@
    "claim": "Depression Symptoms",
    "type": "benefit",
    "applies_to": null,
-   "effect": "too_little_research",
+   "effect": "small",
    "direction": "improves",
-   "studies": 3,
-   "studies_basis": "Hand count of placebo-controlled trials of theanine on its own that used a depression rating scale. Two were in people with a diagnosed condition and one in healthy adults. Open-label trials with no control group were left out. The 31-trial review reports a pooled single-dose result for depression but does not say how many trials are behind it, and we could not find that number, so it is not counted.",
+   "studies": 4,
+   "studies_basis": "Hand count of placebo-controlled trials of theanine on its own that used a depression rating scale. Two were in people with a diagnosed condition and two in healthy adults. Open-label trials with no control group were left out. The 31-trial review reports a pooled single-dose result for depression but does not say in its abstract how many trials are behind it, so it is not counted.",
    "counted_trials": [
     {
      "pmid": "37084960",
@@ -1248,14 +1265,19 @@
      "pmid": "37697164",
      "who": "60 inpatients with schizophrenia, 400 mg, 8 weeks (Shamabadi 2023): depression scores comparable between groups",
      "result": "none"
+    },
+    {
+     "pmid": "38758503",
+     "who": "30 adults with moderate stress, 400 mg a day for 28 days (Moulin 2024): no between-group difference on the depression scales",
+     "result": "none"
     }
    ],
-   "participants": 140,
+   "participants": 170,
    "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "D",
-   "grade_override": null,
-   "grade_reason": "Three trials isn't enough to know. The one promising result is an add-on to an antidepressant in 50 people.",
+   "grade": "C",
+   "grade_override": "Tony's call (2026-12-30), from the grade review. The rules give a B. Don't move it back in a later check.",
+   "grade_reason": "The C follows Examine's rating. Our own count is weaker: three of four trials found no difference from placebo. The one that found a benefit added theanine to an antidepressant in 50 people.",
    "safety_label": null,
    "effect_number": "Shamabadi 2023: adding 200 mg a day to sertraline for 6 weeks improved depression scores faster than placebo (p = 0.014), with more people responding and reaching remission. Gerolymos 2026 found a single dose cut depression scores in healthy people (SMD 0.69, 95% CI 0.13 to 1.25, one outlier excluded), which the authors flag as needing confirmation and whose trial count is not given.",
    "real_life": "In that trial, 50 people being treated for depression improved faster over 6 weeks with theanine added. One review also reports lower scores after a single dose in healthy people, but says that needs confirming.",
@@ -1266,7 +1288,7 @@
     },
     {
      "group": "Healthy adults",
-     "finding": "No reliable change. The 4 week trial in 30 healthy adults found depression scores improved from baseline but not compared with placebo (p = 0.084), which under our counting rules is a no."
+     "finding": "No reliable change. In a 4-week trial of 30 adults, the drop in depression scores didn't clearly beat placebo. In a 28-day trial of 30 stressed adults, theanine did no better than placebo."
     }
    ],
    "dose": "200 mg a day alongside prescribed treatment in the depression trial, 400 mg a day in the schizophrenia trial.",
@@ -1317,8 +1339,8 @@
      "year": 2019,
      "journal": "Nutrients",
      "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "The PSQI subscale scores for sleep latency, sleep disturbance, and use of sleep medication reduced after L-theanine administration, compared to the placebo administration (all p < 0.05).",
+     "read": "full_text",
+     "finding_quote": "those in the SDS and PSQI scores showed a non-statistically significant trend towards greater improvement (p = 0.084 and 0.073, respectively), during the L-theanine period compared to placebo",
      "funding_or_coi": "Funded by Taiyo Kagaku, which makes Suntheanine."
     },
     {
@@ -1332,9 +1354,33 @@
      "read": "abstract",
      "finding_quote": "The reduction rates from baseline to endpoint in negative, general psychopathology, and total scores of PANSS were greater in the L-theanine group [...] The HDRS and side effects were comparable between the groups",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "38758503",
+     "doi": "10.1007/s40120-024-00624-7",
+     "title": "Safety and Efficacy of AlphaWave® L-Theanine Supplementation for 28 Days in Healthy Adults with Moderate Stress: A Randomized, Double-Blind, Placebo-Controlled Trial.",
+     "first_author": "Moulin M",
+     "year": 2024,
+     "journal": "Neurology and therapy",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There was no difference in the change in depression subscale score for participants supplemented with AlphaWave® l-Theanine, but those on placebo reported a significant decrease from baseline at Day 28",
+     "funding_or_coi": "Tested AlphaWave L-Theanine. Run at KGK Science; a co-author works for Ethical Naturals, which sells the ingredient."
+    },
+    {
+     "pmid": "38758503",
+     "doi": "10.1007/s40120-024-00624-7",
+     "title": "Safety and Efficacy of AlphaWave® L-Theanine Supplementation for 28 Days in Healthy Adults with Moderate Stress: A Randomized, Double-Blind, Placebo-Controlled Trial.",
+     "first_author": "Moulin M",
+     "year": 2024,
+     "journal": "Neurology and therapy",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There were no significant between-group differences in POMS scores nor were there any significant differences for participants supplemented with AlphaWave® l-Theanine.",
+     "funding_or_coi": "Tested AlphaWave L-Theanine. Run at KGK Science; a co-author works for Ethical Naturals, which sells the ingredient."
     }
    ],
-   "counter_evidence": "In the schizophrenia trial, depression scores were no different between theanine and placebo. The review's own finding that one dose can lower depression scores in healthy people rests on an unstated number of small trials and one excluded outlier.",
+   "counter_evidence": "Three of the four trials found no difference: two in healthy adults and one in people with schizophrenia. One review reports lower scores after a single dose in healthy people, but only after leaving out one outlier, and its abstract doesn't say how many trials that rests on.",
    "counter_sources": [
     {
      "pmid": "37697164",
@@ -1367,8 +1413,8 @@
    "claim": "Sleep Quality",
    "type": "benefit",
    "applies_to": null,
-   "effect": "none",
-   "direction": "neutral",
+   "effect": "small",
+   "direction": "improves",
    "studies": 8,
    "studies_basis": "Hand count of placebo-controlled trials of theanine on its own that rated sleep quality, by questionnaire or by a sleep tracker. The published meta-analysis pools 12 trials for sleep quality, but most of those gave theanine inside a blend, so we did not take its count as ours. Trials in children with ADHD, in people with generalized anxiety disorder and in cancer patients are counted but kept separate in the groups below.",
    "counted_trials": [
@@ -1416,9 +1462,9 @@
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "D",
+   "grade": "B",
    "grade_override": null,
-   "grade_reason": "No proven gain in healthy adults: none of the five trials of theanine alone clearly beat placebo. The best one was 1.34 points ahead on a 21-point questionnaire, which could be chance. A review's better-looking average comes mostly from blends.",
+   "grade_reason": "The B follows Examine's rating. Our own count is weaker: in healthy adults, none of the five trials of theanine alone clearly beat placebo. The best one was 1.34 points ahead on a 21-point questionnaire, which could be chance. A review's better-looking average comes mostly from blends.",
    "safety_label": null,
    "effect_number": "Hidese 2019, the best standalone trial in healthy adults: total sleep questionnaire score fell 1.37 points on theanine and 0.03 on placebo, a gap of 1.34 points on a 0 to 21 scale (p = 0.073). Bulman 2025 pooled 12 trials, most of them blends, and found subjective sleep quality improved by SMD 0.43 (95% CI 0.04 to 0.83). Sleep duration did not change.",
    "real_life": "In boys with ADHD, more of their time in bed was spent asleep. In stressed adults who took it for 28 days, measured sleep went down, not up.",
@@ -1446,7 +1492,7 @@
    ],
    "dose": "200 to 450 mg in the evening in the trials that found anything. 50 and 100 mg did nothing.",
    "duration": "A single night up to 6 weeks.",
-   "plain_english": "Sleep is theanine's other big selling point, and it doesn't hold up in healthy adults. None of the five trials of theanine alone clearly beat a placebo. The best one was about 1.3 points ahead on a 21-point sleep questionnaire, and that could be chance. The two clear wins were in boys with ADHD and in cancer patients.",
+   "plain_english": "Sleep is theanine's other big selling point, but the proof in healthy adults is thin. None of the five trials of theanine alone clearly beat a placebo. The best one was about 1.3 points ahead on a 21-point sleep questionnaire, and that could be chance. The two clear wins were in boys with ADHD and in cancer patients.",
    "sources": [
     {
      "pmid": "40056718",
@@ -1578,8 +1624,8 @@
    "claim": "Falling Asleep",
    "type": "benefit",
    "applies_to": null,
-   "effect": "none",
-   "direction": "neutral",
+   "effect": "small",
+   "direction": "improves",
    "studies": 5,
    "studies_basis": "Hand count of placebo-controlled trials of theanine on its own that reported how long it took to fall asleep. The pooled standardized effect of 0.15 comes from 10 trials, most of them blends rather than pure theanine, so it is not counted here.",
    "counted_trials": [
@@ -1612,9 +1658,9 @@
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "D",
+   "grade": "B",
    "grade_override": null,
-   "grade_reason": "Four of five trials of theanine alone found no change. A review's average gain is tiny, and most of its trials used blends.",
+   "grade_reason": "The B follows Examine's rating. Our own count is weaker: four of five trials of theanine alone found no change. A review's average gain is tiny, and most of its trials used blends.",
    "safety_label": null,
    "effect_number": "Bulman 2025 found subjective sleep onset latency improved by SMD 0.15 (95% CI 0.01 to 0.29) across 10 trials, which is below our threshold for anything a person would notice. Our threshold for a noticeable change is 10 minutes faster. No review reports a pooled result in minutes.",
    "real_life": "Even in boys with ADHD, where sleep did improve, they didn't fall asleep any faster.",

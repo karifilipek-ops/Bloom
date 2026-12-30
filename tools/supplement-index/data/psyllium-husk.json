@@ -215,9 +215,9 @@
    "participants": 542,
    "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "A",
-   "grade_override": "Tony's call (2026-12-30): \"Change all 50\" to match Examine. The rules give a B. Don't move it back in a later check.",
-   "grade_reason": "6 of 8 trials beat placebo. The A follows Examine's rating. One small trial was split: food moved through the gut faster, but stools weren't clearly better. One that used 3.5 g a day found no benefit. Most of the trials are small.",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "6 of 8 trials beat placebo. One small trial was split: food moved through the gut faster, but stools weren't clearly better. One that used 3.5 g a day found no benefit. Most of the trials are small.",
    "safety_label": null,
    "effect_number": "Response to treatment: 1.82 times as likely as control (95% CI 1.51 to 2.20, 3 trials). Bowel movements: +3.08 a week (0.61 to 5.54).",
    "real_life": "Think about 3 extra bowel movements a week on a proper dose, though that number varies a lot between trials.",
@@ -443,7 +443,7 @@
    "claim": "Blood Glucose",
    "type": "benefit",
    "applies_to": "People with high blood sugar",
-   "effect": "moderate",
+   "effect": "small",
    "direction": "improves",
    "studies": 6,
    "studies_basis": "Xiao 2020, trials in people with type 2 diabetes. The whole review has 8 trials and 395 people, but a later review (Gholami 2024) reports that its blood sugar result came from 6 trials with 236 people. We couldn't open Xiao in full to check.",
@@ -452,7 +452,7 @@
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "6 trials in people with diabetes show a clear drop, and a second review agrees. The size of the drop varies a lot between trials, and most were small.",
+   "grade_reason": "6 trials in people with diabetes show a clear drop, and a second review agrees. The size of the drop varies a lot between trials, and most were small. The effect size follows Examine's rating.",
    "safety_label": null,
    "effect_number": "People with diabetes: fasting glucose -31.71 mg/dL (95% CI -50.04 to -13.38), HbA1c -0.91 points (-1.31 to -0.51), 6 trials. A second review: -37.0 mg/dL. Everyone pooled: -6.89 mg/dL (-10.62 to -3.16), 19 trials.",
    "real_life": "In one 8-week trial of 40 people with diabetes, fasting sugar fell from 163 to 119 in the group that added 10.5 g a day.",
@@ -888,17 +888,17 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 8,
-   "studies_basis": "Counted by hand: 8 randomized trials that measured hunger, fullness or food eaten against a placebo or a low-fiber version of the same meal. Brum 2016 reports two separate trials. The number of people isn't given in every abstract.",
+   "studies": 9,
+   "studies_basis": "Counted by hand: 9 randomized trials set up to measure hunger, fullness or food eaten against a placebo or a low-fiber version of the same food. Brum 2016 reports two separate trials. The number of people isn't given in every abstract. Left out: longer trials that only kept food diaries on the side, because we can't be sure we found them all. Pal 2016 saw less eating at 3 and 6 months but not at 12. De Bock 2012 (teen boys) and Dennison 1993 (children) saw no change.",
    "participants": null,
    "consistency": "moderate",
-   "quality": "serious_concerns",
-   "grade": "C",
+   "quality": "some_concerns",
+   "grade": "B",
    "grade_override": null,
-   "grade_reason": "5 of 8 trials found less hunger. But they lasted from one meal to 3 days, were mostly small, and the company that makes Metamucil ran two of them.",
+   "grade_reason": "6 of 9 trials found less hunger or less eating, and most hid which one was psyllium. It isn't higher because they were small, all but one lasted 3 days or less, and the company that makes Metamucil ran two of them.",
    "safety_label": null,
    "effect_number": "No pooled number. In one trial, hunger was 13% lower and calories eaten 17% lower than on placebo.",
-   "real_life": "You might feel a bit fuller between meals. Whether that lasts for weeks hasn't been shown in these trials.",
+   "real_life": "You might feel a bit fuller between meals. Whether that lasts isn't settled. In a year-long trial, people on psyllium ate less than the placebo group at 3 and 6 months, but not clearly less by the end.",
    "groups": [
     {
      "group": "Before meals",
@@ -910,8 +910,8 @@
     }
    ],
    "dose": "About 7 to 11 g before a meal",
-   "duration": "One meal to 3 days",
-   "plain_english": "Taken before a meal, psyllium can leave you a little less hungry for a few hours. The studies are short, though: one meal to 3 days. Feeling fuller is also not the same as losing weight, and that evidence is shakier.",
+   "duration": "One meal to 2 weeks",
+   "plain_english": "Taken before a meal, psyllium can leave you a little less hungry for a few hours. Most of the studies are short, though: one meal to 3 days. Feeling fuller is also not the same as losing weight, and that evidence is shakier.",
    "sources": [
     {
      "pmid": "27166077",
@@ -972,9 +972,21 @@
      "read": "abstract",
      "finding_quote": "There was a significant difference in fullness at 1 h post-meal between Plantago and placebo, and also Plantago and water.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "2823594",
+     "doi": "10.1093/ajcn/46.5.812",
+     "title": "Effect of psyllium gum and wheat bran on spontaneous energy intake.",
+     "first_author": "Stevens",
+     "year": 1987,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Gum and combination supplements significantly decreased intake of digestible energy by 153 and 115 kcal/d, respectively.",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Karhunen 2010 gave people a psyllium-rich meal and their hunger ratings were mostly the same as after other meals. In Delargy 1997, 16 men ate more at a later snack after a psyllium breakfast than after a low-fiber one with the same calories, and calories for the whole day didn't change.",
+   "counter_evidence": "Karhunen 2010 gave people a psyllium-rich meal and their hunger ratings were mostly the same as after other meals. In Delargy 1997, 16 men ate more at a later snack after a psyllium breakfast than after a low-fiber one with the same calories, and calories for the whole day didn't change. In a 6-week trial of 45 teen boys, food eaten didn't change.",
    "counter_sources": [
     {
      "pmid": "9093551",
@@ -998,6 +1010,30 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "However, postprandial ratings of appetite were mostly similar after the test meals.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27891167",
+     "doi": "10.1186/s12986-016-0141-7",
+     "title": "Effect on body weight and composition in overweight/obese Australian adults over 12 months consumption of two different types of fibre supplementation in a randomized trial.",
+     "first_author": "Pal",
+     "year": 2016,
+     "journal": "Nutr Metab (Lond)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "At12 months, energy intake and weight was significantly lower in the PGX group compared to control but was not significantly lower in the PSY group compared to control.",
+     "funding_or_coi": "InovoBiologic supplied the fiber, and the trial sponsors ran the random assignment. Two authors worked for Factors Group Research."
+    },
+    {
+     "pmid": "22848584",
+     "doi": "10.1371/journal.pone.0041735",
+     "title": "Psyllium supplementation in adolescents improves fat distribution & lipid profile: a randomized, participant-blinded, placebo-controlled, crossover trial",
+     "first_author": "de Bock",
+     "year": 2012,
+     "journal": "PLoS One",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Dietary intake among individual participants did not change significantly throughout the study.",
      "funding_or_coi": null
     }
    ],
@@ -1041,6 +1077,11 @@
      "pmid": "9093551",
      "who": "Delargy 1997",
      "result": "none"
+    },
+    {
+     "pmid": "2823594",
+     "who": "Stevens 1987",
+     "result": "benefit"
     }
    ]
   },

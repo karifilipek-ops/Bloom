@@ -967,8 +967,8 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 5,
-   "studies_basis": "Counted by hand: 5 trials of pills with vitamins and minerals and no herbs. 3 found a benefit and 2 found none. A floor, because the abstract of the Long and Benton 2013 review doesn't name its 8 trials. Left out: Ford 2019 and Stough 2011 (the pills also had passion flower and oats; Stough found a gain, Ford didn't) and Camfield 2013 (pills with herbs).",
+   "studies": 6,
+   "studies_basis": "Counted by hand: 6 trials of pills with vitamins and minerals and no herbs. 4 found a benefit and 2 found none. A floor, because the abstract of the Long and Benton 2013 review doesn't name its 8 trials. Left out: Ford 2019 and Stough 2011 (the pills also had passion flower and oats; Stough found a gain, Ford didn't) and Camfield 2013 (pills with herbs).",
    "counted_trials": [
     {
      "pmid": "10907676",
@@ -994,18 +994,23 @@
      "pmid": "39363110",
      "who": "Docherty 2025",
      "result": "none"
+    },
+    {
+     "pmid": "23625531",
+     "who": "Long 2013 (trial in young men)",
+     "result": "benefit"
     }
    ],
    "studies_min": true,
-   "participants": 881,
+   "participants": 1054,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Three older trials found people felt less stressed, all on Berocca tablets that are high in B vitamins. The 2 since then found no gain on the main stress questionnaire, so it isn't settled.",
+   "grade_reason": "Four older trials found people felt less stressed, but three of them used Berocca tablets, which are high in B vitamins. The 2 since then found no gain on the main stress questionnaire, so it isn't settled.",
    "safety_label": null,
    "effect_number": "Review of 8 trials: 0.35 standard deviations less stress (95% CI 0.22 to 0.47).",
-   "real_life": "The wins came from about a month on one brand, Berocca. Don't expect the same from a basic multivitamin.",
+   "real_life": "Most of the wins came from about a month on one brand, Berocca. Only one trial of a pill with more ordinary doses found the same.",
    "groups": [
     {
      "group": "Very stressed adults",
@@ -1022,11 +1027,15 @@
     {
      "group": "Men over 70",
      "finding": "They reacted to stress a little less after 12 weeks, but their overall stress score didn't change."
+    },
+    {
+     "group": "Young men on ordinary doses",
+     "finding": "In a 3-month trial of 173 men, some of whom also took fish oil's DHA, a multivitamin with close to the recommended amounts lowered stress scores."
     }
    ],
    "dose": "One tablet a day, usually a high-B formula",
    "duration": "4 to 12 weeks",
-   "plain_english": "Formulas with a lot of B vitamins may take the edge off a little. The older studies say yes, the newer ones say no. A plain once-a-day multivitamin is less likely to do much here.",
+   "plain_english": "Formulas with a lot of B vitamins may take the edge off a little. The older studies say yes, the newer ones say no. There's much less proof for a plain once-a-day multivitamin.",
    "sources": [
     {
      "pmid": "23362497",
@@ -1063,6 +1072,18 @@
      "read": "abstract",
      "finding_quote": "treatment with Berocca was associated with consistent and statistically significant reductions in anxiety and perceived stress.",
      "funding_or_coi": "Tested the brand Berocca. One author is listed in OpenAlex at the drug company Hoffmann-La Roche."
+    },
+    {
+     "pmid": "23625531",
+     "doi": "10.1002/hup.2313",
+     "title": "A double-blind trial of the effect of docosahexaenoic acid and vitamin and mineral supplementation on aggression, impulsivity, and stress.",
+     "first_author": "Long",
+     "year": 2013,
+     "journal": "Hum Psychopharmacol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Although a multivitamin and mineral supplement did not influence these measures, it did decrease perceived stress.",
+     "funding_or_coi": "Pfizer is listed as a funder."
     }
    ],
    "counter_evidence": "Both newer trials we counted missed on the main stress scale. In a 6-month trial of a high-B pill that also had herbs, both groups felt less stressed by the end.",

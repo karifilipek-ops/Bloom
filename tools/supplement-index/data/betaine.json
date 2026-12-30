@@ -155,10 +155,10 @@
    "claim": "Power Output",
    "type": "benefit",
    "applies_to": null,
-   "effect": "mixed",
-   "direction": "improves",
-   "studies": 12,
-   "studies_basis": "Zawieja 2024 gives the pooled number but not how many trials fed it, so we counted the placebo-controlled trials ourselves on PubMed. We found 1 benefit, 2 split and 9 with nothing. A trial counts as a benefit only if the betaine group beat placebo. It counts as split when it beat placebo on some of the matching tests and not on others.",
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 14,
+   "studies_basis": "Zawieja 2024 gives the pooled number but not how many trials fed it, so we counted the placebo-controlled trials ourselves on PubMed and OpenAlex. We found 1 benefit, 2 split and 11 with nothing. Two of the 14 are university theses and one is a conference summary. A trial counts as a benefit only if the betaine group beat placebo. It counts as split when it beat placebo on some of the matching tests and not on others.",
    "counted_trials": [
     {
      "pmid": "19250531",
@@ -220,17 +220,27 @@
      "doi": "10.1249/01.mss.0000761936.58977.f2",
      "who": "Hsu 2021",
      "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Martin 2011, thesis (OpenAlex W2281010322)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Apicella 2011, thesis (OpenAlex W183289697)",
+     "result": "none"
     }
    ],
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "C",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "One of the 12 trials found a clear benefit, two were split and nine found none. The good result for jumps only shows up once a weak study is removed.",
+   "grade_reason": "Eleven of the 14 trials found no gain in power. Two reviews saw higher jumps, but one result only showed up after a weak study was dropped, and the other fades without a trial in teenagers.",
    "safety_label": null,
-   "effect_number": "Jumps: SMD 0.36 (95% CI 0.03 to 0.69), only after leaving out one low-quality study. A 2026 review: +3.7 cm (95% range 1.2 to 6.2), driven partly by teenagers.",
-   "real_life": "Maybe a slightly higher jump. Combined, the trials show no clear gain in bike sprints or explosive bench throws.",
+   "effect_number": "Jumps: SMD 0.36 (95% CI 0.03 to 0.69), only after leaving out one low-quality study. A 2026 review: +3.7 cm (95% range 1.2 to 6.2) from 2 trials, or +3.2 cm (-0.03 to 6.45), not clear, without the trial in teenagers. Trial by trial, 1 of 14 helped, 2 were split and 11 found nothing.",
+   "real_life": "Your jumps, sprints and explosive lifts will most likely stay the same.",
    "groups": [
     {
      "group": "Bike sprints",
@@ -243,7 +253,7 @@
    ],
    "dose": "2 to 5 g a day, usually 2.5 g",
    "duration": "1 to 14 weeks",
-   "plain_english": "Don't bank on it. A few small trials saw higher jumps or stronger bike sprints, but most of them saw nothing. The best jump result comes from teenage soccer players, so adults shouldn't expect the same.",
+   "plain_english": "Don't buy it for power. Most trials saw no change in jumps, bike sprints or explosive lifts. The best jump result comes from teenage soccer players, who are still growing, so adults shouldn't expect the same.",
    "sources": [
     {
      "pmid": "39514262",
@@ -254,7 +264,7 @@
      "journal": "Journal of sports sciences",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "vertical jumping performance improved significantly (SMD: 0.36, 95% CI 0.03 to 0.69) after excluding a low-quality study.",
+     "finding_quote": "No significant effects were found for upper body strength, cycling sprint power, bench press throws power, or muscular endurance.",
      "funding_or_coi": null
     },
     {
@@ -266,46 +276,7 @@
      "journal": "Journal of the International Society of Sports Nutrition",
      "type": "meta-analysis",
      "read": "full_text",
-     "finding_quote": "For CMJ, betaine yielded an MD of 3.72 cm (95% CrI: 1.24 to 6.18)",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "34663363",
-     "doi": "10.1186/s12970-021-00464-y",
-     "title": "Effects of chronic betaine supplementation on performance in professional young soccer players during a competitive season: a double blind, randomized, placebo-controlled trial.",
-     "first_author": "Nobari H",
-     "year": 2021,
-     "journal": "Journal of the International Society of Sports Nutrition",
-     "type": "RCT",
-     "read": "full_text",
-     "finding_quote": "Significant (p < 0.05) group x time interactions were found for maximal oxygen uptake (VO_2max_), anaerobic peak power, and muscular strength favoring BG at P2 and P3 compared to P1.",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "22471891",
-     "doi": "10.1186/1550-2783-9-12",
-     "title": "Effect of betaine supplementation on cycling sprint performance.",
-     "first_author": "Pryor JL",
-     "year": 2012,
-     "journal": "Journal of the International Society of Sports Nutrition",
-     "type": "RCT",
-     "read": "full_text",
-     "finding_quote": "One week of betaine ingestion improved cycling sprint power in recreationally active males and females.",
-     "funding_or_coi": "One author worked for DuPont, a betaine maker."
-    }
-   ],
-   "counter_evidence": "The largest single trial found no change in all-out bike power, and the 2024 review found no clear effect on bike sprints or bench throws.",
-   "counter_sources": [
-    {
-     "pmid": "37409757",
-     "doi": "10.1080/15502783.2023.2231411",
-     "title": "Betaine supplementation improves CrossFit performance and increases testosterone levels, but has no influence on Wingate power: randomized crossover trial.",
-     "first_author": "Zawieja EE",
-     "year": 2023,
-     "journal": "Journal of the International Society of Sports Nutrition",
-     "type": "RCT",
-     "read": "full_text",
-     "finding_quote": "Even though BET improved CF performance, no significant changes were found in muscular power measured as PP, AP, and MP in the 30-s WAnT.",
+     "finding_quote": "In CMJ, after excluding Nobari et al. (2021), the estimate for BET was 3.21 cm (95% CrI: −0.03 to 6.45)",
      "funding_or_coi": null
     },
     {
@@ -318,6 +289,69 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "No differences in any power assessment (VJP, BPT, WAnT) was seen between the groups",
+     "funding_or_coi": "Danisco, a betaine maker, funded the trial."
+    },
+    {
+     "pmid": "30064450",
+     "doi": "10.1186/s12970-018-0243-x",
+     "title": "The effects of chronic betaine supplementation on body composition and performance in collegiate females: a double-blind, randomized, placebo controlled trial.",
+     "first_author": "Cholewa JM",
+     "year": 2018,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "vertical jump (1.8 ± 1.6 cm), squat 1RM (39.8 ± 14.0 kg), and bench press 1 RM (9.1 ± 7.3 kg); however, there were no significant interactions.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37409757",
+     "doi": "10.1080/15502783.2023.2231411",
+     "title": "Betaine supplementation improves CrossFit performance and increases testosterone levels, but has no influence on Wingate power: randomized crossover trial.",
+     "first_author": "Zawieja EE",
+     "year": 2023,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Even though BET improved CF performance, no significant changes were found in muscular power measured as PP, AP, and MP in the 30-s WAnT.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One trial found about 3% more power in bike sprints after a week, and another saw stronger bench throws but no gain in jump squats. Over a 14-week season, teenage soccer players on betaine gained more jump height than teammates on placebo.",
+   "counter_sources": [
+    {
+     "pmid": "22471891",
+     "doi": "10.1186/1550-2783-9-12",
+     "title": "Effect of betaine supplementation on cycling sprint performance.",
+     "first_author": "Pryor JL",
+     "year": 2012,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "One week of betaine ingestion improved cycling sprint power in recreationally active males and females.",
+     "funding_or_coi": "One author worked for DuPont, a betaine maker."
+    },
+    {
+     "pmid": "34663363",
+     "doi": "10.1186/s12970-021-00464-y",
+     "title": "Effects of chronic betaine supplementation on performance in professional young soccer players during a competitive season: a double blind, randomized, placebo-controlled trial.",
+     "first_author": "Nobari H",
+     "year": 2021,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Percent changes in CMJ between pre- and post-season were significantly (p=0.001) greater in BG than PG",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20642826",
+     "doi": "10.1186/1550-2783-7-27",
+     "title": "Ergogenic effects of betaine supplementation on strength and power performance.",
+     "first_author": "Lee EC",
+     "year": 2010,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "vertical jump power and isometric squat force increased (p < 0.05) on D1 and D2 following B supplementation. However, there were no differences in jump squat power",
      "funding_or_coi": "Danisco, a betaine maker, funded the trial."
     }
    ]

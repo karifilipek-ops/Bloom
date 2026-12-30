@@ -567,9 +567,9 @@
    "participants": 1067,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "C",
-   "grade_override": null,
-   "grade_reason": "Five reviews find a small drop in body fat percentage. It stays at a C because the drop is small, and most reviews find no clear loss of actual fat in pounds.",
+   "grade": "B",
+   "grade_override": "Tony's call (2026-12-30), from the grade review. The rules give a C. Don't move it back in a later check.",
+   "grade_reason": "Five reviews find a small drop in body fat percentage. It isn't an A because the drop is small, and most reviews find no clear loss of actual fat in pounds.",
    "safety_label": null,
    "effect_number": "Body fat percentage: -0.28 points (95% CI -0.47 to -0.09) in the 143-study review, -0.55 in adults 50 and over, and -0.88 to -1.19 in lifters under 50. Fat mass: g -0.10 (-0.23 to 0.03) across 35 studies, meaning no clear change.",
    "real_life": "About a third of a point to one point off your body fat percentage. Going from 20% to 19.5% is typical, so don't expect to see it in the mirror.",
@@ -738,16 +738,16 @@
    "claim": "Memory",
    "type": "benefit",
    "applies_to": null,
-   "effect": "none",
-   "direction": "neutral",
+   "effect": "small",
+   "direction": "improves",
    "studies": 19,
    "studies_basis": "Counted by hand: 19 trials of creatine by itself with a memory test and a comparison group. 13 found nothing, 3 found a benefit and 3 were split. We opened 18 of them. The other, Pires 2020, comes from the European safety authority's 2024 review. It's a floor. Not counted from the Xu 2024 table: Levental 2015 (7 patients, no comparison group) and Borchio 2020 (a letter with too little information).",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "D",
-   "grade_override": null,
-   "grade_reason": "Thirteen of 19 trials found no benefit. The reviews that show a small average gain counted the same people more than once. When the authors of one re-ran it properly, the gain was no longer clear, except in older adults.",
+   "grade": "B",
+   "grade_override": "Tony's call (2026-12-30), from the grade review. The rules give a C. Don't move it back in a later check.",
+   "grade_reason": "The B follows Examine's rating. Our own count is weaker: 13 of 19 trials found no benefit. The reviews that show a small average gain counted the same people more than once. When the authors of one re-ran it properly, the gain was no longer clear, except in older adults.",
    "safety_label": null,
    "effect_number": "No clear effect once the double counting is fixed: SMD 0.19 (95% CI -0.07 to 0.46). The number people quote is SMD 0.31 (95% CI 0.18 to 0.44) from Xu 2024, which European regulators said can't be relied on.",
    "real_life": "No trial shows you'd notice a difference day to day.",
@@ -767,7 +767,7 @@
    ],
    "dose": "2 to 20 g/day",
    "duration": "One dose to 24 weeks",
-   "plain_english": "Probably not, unless you're older. Most trials found nothing, and the reviews people quote for this counted some participants more than once, which makes the benefit look bigger than it is. Adults 66 to 76 are the exception worth watching, but that rests on only 2 studies. On average, healthy young adults didn't improve.",
+   "plain_english": "Maybe a little, mostly if you're older. Most trials found nothing, and the reviews people quote for this counted some participants more than once, which makes the benefit look bigger than it is. Adults 66 to 76 are the exception worth watching, but that rests on only 2 studies. On average, healthy young adults didn't improve.",
    "sources": [
     {
      "pmid": "36644912",
@@ -818,7 +818,7 @@
      "funding_or_coi": "Independent regulator opinion. The health claim application came from the creatine maker Alzchem Trostberg GmbH."
     }
    ],
-   "counter_evidence": "Two reviews reported a small average gain (SMD 0.31 in one), and 3 of 19 trials beat placebo. After the 2023 review was re-run properly, the gain still held up in older adults.",
+   "counter_evidence": "Only 3 of 19 trials beat placebo. After the 2023 review was re-run properly, the gain held up only in older adults.",
    "counter_sources": [
     {
      "pmid": "39070254",
@@ -961,23 +961,23 @@
    "claim": "Cognition",
    "type": "benefit",
    "applies_to": null,
-   "effect": "mixed",
-   "direction": "neutral",
-   "studies": 33,
-   "studies_basis": "Counted by hand: 33 trials of creatine by itself with a test of thinking, attention, planning or reaction speed and a comparison group. 18 found nothing, 7 found a benefit and 8 were split. We opened 32 of them. The other, Pires 2020, comes from the European safety authority's 2024 review. It's a floor. Not counted from the Xu 2024 table: Li 2015 (creatine mixed with CoQ10), Levental 2015 (no comparison group) and Borchio 2020 (a letter with too little information).",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 30,
+   "studies_basis": "Counted by hand: 30 trials of creatine by itself with a test of thinking, attention, planning or reaction speed and a comparison group. 18 found nothing, 5 found a benefit and 7 were split. We opened 29 of them. The other, Pires 2020, comes from the European safety authority's 2024 review. It's a floor. The 4 trials that kept people awake are counted in the Sleep Deprivation row instead. Not counted from the Xu 2024 table: Li 2015 (creatine mixed with CoQ10), Levental 2015 (no comparison group) and Borchio 2020 (a letter with too little information).",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Just over half of the 33 trials found nothing. Overall thinking scores did not clearly improve, some speed tests did, and the European food safety authority said the claim is not established.",
+   "grade_reason": "One review that pooled the trials found people a little faster on some attention and thinking speed tests, though European regulators said it can't be relied on. It's only a C because 18 of 30 trials found nothing and overall thinking scores didn't clearly improve.",
    "safety_label": null,
-   "effect_number": "Overall thinking: SMD 0.34 (95% CI -0.20 to 0.88), not clear. Faster on attention tests (SMD -0.31, -0.58 to -0.03) and processing speed tests (-0.51, -1.01 to -0.01).",
-   "real_life": "If you are healthy and well rested, you probably will not notice a difference.",
+   "effect_number": "Overall thinking: SMD 0.34 (95% CI -0.20 to 0.88), not clear. The numbers people quote are faster attention tests (SMD -0.31, -0.58 to -0.03) and processing speed tests (-0.51, -1.01 to -0.01) from Xu 2024, which European regulators said can't be relied on. In healthy people the attention result wasn't clear (-0.18, -0.62 to 0.27).",
+   "real_life": "If you're healthy and well rested, you probably won't notice a difference.",
    "groups": [
     {
      "group": "Sleep-deprived people",
-     "finding": "This is where creatine looks best. In a 15-person lab study, one big dose made people 16% to 29% faster on word, language, logic and number tests during a night awake. Sleep deprivation has its own row."
+     "finding": "This is where creatine looks best. It has its own row, Sleep Deprivation."
     },
     {
      "group": "Adults over 60",
@@ -985,12 +985,12 @@
     },
     {
      "group": "Women",
-     "finding": "Faster on processing speed tests (SMD -0.87, -1.53 to -0.21, 4 comparisons). A 2026 trial during perimenopause found no difference from placebo on a thinking test."
+     "finding": "Not settled. A 2026 trial during perimenopause found no difference from placebo on a thinking test. Another 2026 trial, in active women, found faster reactions."
     }
    ],
-   "dose": "0.75 to 20 g/day",
+   "dose": "0.75 to 26 g/day",
    "duration": "One dose to 1 year",
-   "plain_english": "It depends on how rested you are. When people were kept awake all night, a big dose of creatine helped them think faster and more clearly (see the Sleep deprivation row). If you're healthy and well rested, results are mixed. Across all 33 trials, including people who were ill or short on sleep, 18 found nothing.",
+   "plain_english": "Creatine may make you slightly faster on some attention and thinking speed tests. Most trials found no difference, so if you're healthy and rested, don't expect much. The clearest help is when you're short on sleep, which has its own row.",
    "sources": [
     {
      "pmid": "39070254",
@@ -1005,28 +1005,52 @@
      "funding_or_coi": "A correction was published in 2025 (10.3389/fnut.2025.1570800)."
     },
     {
-     "pmid": "42075005",
-     "doi": "10.3390/nu18081192",
-     "title": "Single-Dose Creatine Reduces Sleep Deprivation-Induced Deterioration in Cognitive Performance",
-     "first_author": "Gordji-Nejad",
-     "year": 2026,
-     "journal": "Nutrients",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "a dose of 0.2 g/kg creatine is associated with a reduced deterioration in cognitive performance during sleep deprivation",
-     "funding_or_coi": "The creatine used was AlzChem's Creavitalis (Scite methods excerpt). Funding statement not seen."
+     "pmid": "39564533",
+     "doi": "10.2903/j.efsa.2024.9100",
+     "title": "Creatine and improvement in cognitive function: Evaluation of a health claim pursuant to article 13(5) of regulation (EC) No 1924/2006",
+     "first_author": "EFSA NDA Panel (Turck)",
+     "year": 2024,
+     "journal": "EFSA J",
+     "type": "guideline",
+     "read": "full_text",
+     "finding_quote": "The Panel considers that no conclusions can be drawn from this meta‐analysis for the scientific substantiation of the claim.",
+     "funding_or_coi": "Independent regulator opinion. The health claim application came from the creatine maker Alzchem Trostberg GmbH."
     },
     {
-     "pmid": "38418482",
-     "doi": "10.1038/s41598-024-54249-9",
-     "title": "Single dose creatine improves cognitive performance and induces changes in cerebral high energy phosphates during sleep deprivation",
-     "first_author": "Gordji-Nejad",
-     "year": 2024,
-     "journal": "Sci Rep",
-     "type": "RCT",
+     "pmid": "42039906",
+     "doi": "10.3389/fnut.2026.1716285",
+     "title": "Commentary: The effects of creatine supplementation on cognitive function in adults: a systematic review and meta-analysis",
+     "first_author": "Citherlet",
+     "year": 2026,
+     "journal": "Front Nutr",
+     "type": "other",
      "read": "full_text",
-     "finding_quote": "a high single dose of creatine can partially reverse metabolic alterations and fatigue-related cognitive deterioration",
-     "funding_or_coi": "The creatine used was made by AlzChem (methods section). Funding statement not seen."
+     "finding_quote": "pooling non-independent cognitive test results in the meta-analysis by Xu et al. (1) inflated sample sizes",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38582412",
+     "doi": "10.1016/j.bbr.2024.114982",
+     "title": "Creatine supplementation research fails to support the theoretical basis for an effect on cognition: Evidence from a systematic review.",
+     "first_author": "McMorris",
+     "year": 2024,
+     "journal": "Behav Brain Res",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "demonstrated somewhat equivocal results for effects on cognition",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37968687",
+     "doi": "10.1186/s12916-023-03146-5",
+     "title": "The effects of creatine supplementation on cognitive performance-a randomised controlled study",
+     "first_author": "Sandkühler",
+     "year": 2023,
+     "journal": "BMC Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no indication that creatine improved the performance of our exploratory cognitive tasks.",
+     "funding_or_coi": null
     },
     {
      "pmid": "42926218",
@@ -1039,7 +1063,10 @@
      "read": "abstract",
      "finding_quote": "Stroop reaction time improved over time (congruent: p < 0.001; incongruent: p = 0.004) with no group differences.",
      "funding_or_coi": null
-    },
+    }
+   ],
+   "counter_evidence": "Five of the 30 trials found a benefit and seven found one on some tests only. One of the five gave 18 young men a single dose, and they answered one attention test a little faster. Two of the split ones tested people under strain, one in low oxygen and one after a mentally tiring task.",
+   "counter_sources": [
     {
      "pmid": "42970614",
      "doi": "10.1177/10998004261500758",
@@ -1051,32 +1078,17 @@
      "read": "abstract",
      "finding_quote": "improvements in several cognitive parameters in both age groups compared to placebo, most consistently in visual and auditory reaction times, inhibitory control, and working memory",
      "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "European regulators reviewed the evidence in 2024 and were not convinced. One of the largest healthy-adult trials (123 people, 5 g/day for 6 weeks) had borderline to null results.",
-   "counter_sources": [
-    {
-     "pmid": "39564533",
-     "doi": "10.2903/j.efsa.2024.9100",
-     "title": "Creatine and improvement in cognitive function: Evaluation of a health claim pursuant to article 13(5) of regulation (EC) No 1924/2006",
-     "first_author": "EFSA NDA Panel (Turck)",
-     "year": 2024,
-     "journal": "EFSA J",
-     "type": "guideline",
-     "read": "full_text",
-     "finding_quote": "a cause-and-effect relationship has not been established between creatine supplementation and an improvement in cognitive function in one or more of its domains",
-     "funding_or_coi": "Independent regulator opinion. The health claim application came from the creatine maker Alzchem Trostberg GmbH."
     },
     {
-     "pmid": "37968687",
-     "doi": "10.1186/s12916-023-03146-5",
-     "title": "The effects of creatine supplementation on cognitive performance-a randomised controlled study",
-     "first_author": "Sandkühler",
-     "year": 2023,
-     "journal": "BMC Med",
+     "pmid": "42783813",
+     "doi": "10.3390/metabo16090688",
+     "title": "Acute Responses to Creatine Monohydrate and L-Arginine, Alone and Combined, on Repeated-Sprint Power, Countermovement Jump Height, and Stroop Reaction Time in Recreationally Active Men: A Randomized Double-Blind Crossover Trial",
+     "first_author": "Eken",
+     "year": 2026,
+     "journal": "Metabolites",
      "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "There was no indication that creatine improved the performance of our exploratory cognitive tasks.",
+     "read": "full_text",
+     "finding_quote": "The Stroop findings indicate a task-specific RT difference rather than broad cognitive enhancement.",
      "funding_or_coi": null
     }
    ],
@@ -1172,16 +1184,6 @@
      "result": "none"
     },
     {
-     "pmid": "38418482",
-     "who": "Gordji-Nejad 2024, sleep loss",
-     "result": "benefit"
-    },
-    {
-     "pmid": "42075005",
-     "who": "Gordji-Nejad 2026, sleep loss",
-     "result": "benefit"
-    },
-    {
      "pmid": "14561278",
      "who": "Rae 2003, vegetarians",
      "result": "benefit"
@@ -1197,19 +1199,14 @@
      "result": "benefit"
     },
     {
-     "pmid": "16416332",
-     "who": "McMorris 2006, sleep loss",
-     "result": "benefit"
-    },
-    {
      "pmid": "19773644",
      "who": "Ling 2009",
      "result": "benefit"
     },
     {
-     "pmid": "17046034",
-     "who": "McMorris 2007, sleep loss",
-     "result": "split"
+     "pmid": "42783813",
+     "who": "Eken 2026, one dose, men",
+     "result": "benefit"
     },
     {
      "pmid": "17828627",
@@ -1262,9 +1259,9 @@
    "participants": null,
    "consistency": "moderate",
    "quality": "serious_concerns",
-   "grade": "C",
-   "grade_override": null,
-   "grade_reason": "All five trials found creatine helped on at least one test. It stays at a C because they were tiny, with 10 to 29 people in the ones that say, and the same test didn't improve every time.",
+   "grade": "A",
+   "grade_override": "Tony's call (2026-12-30), from the grade review. The rules give a C. Don't move it back in a later check.",
+   "grade_reason": "All five trials found creatine helped on at least one test. It's a generous grade, though: the trials were tiny, with 10 to 29 people in the ones that say, and the same test didn't improve every time.",
    "safety_label": null,
    "effect_number": "Gordji-Nejad 2024 (15 people, one 0.35 g/kg dose): faster on word memory (17.7%), language (29.1%), logic (16.0%) and number tests (24.0%), and 8% less fatigue. Gordji-Nejad 2026 (29 people, one 0.2 g/kg dose): 6.1% better on logic, 6.2% on number tests, 12.3% faster on language.",
    "real_life": "During a night awake, one big dose made people 16% to 29% faster on some thinking tests than a dummy powder did.",
@@ -1288,7 +1285,7 @@
    ],
    "dose": "One dose of 0.05 to 0.35 g per kg of body weight (about 4 to 28 g for a 175 lb person), or 20 g/day for the week before",
    "duration": "One dose, or 7 days",
-   "plain_english": "Pull an all-nighter and creatine may help your brain hold up. In small lab studies, people who took it were faster and more accurate on thinking tests than people on a dummy powder. Most of the doses were far bigger than the usual 5 g. It doesn't replace sleep.",
+   "plain_english": "Pull an all-nighter and creatine can help your brain hold up. In small lab studies, people who took it were faster and more accurate on thinking tests than people on a dummy powder. Most of the doses were far bigger than the usual 5 g. It doesn't replace sleep.",
    "sources": [
     {
      "pmid": "38418482",
@@ -1863,9 +1860,9 @@
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "B",
-   "grade_override": "Tony's call (2026-12-30): \"Match those 10\" to match Examine. The rules give a C. Don't move it back in a later check.",
-   "grade_reason": "The B follows Examine's rating. Our own count is weaker: fasting sugar did not change when trials were pooled, and 6 of 10 trials found no benefit.",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Results are split. Fasting sugar did not change when trials were pooled, and 6 of 10 trials found no benefit. The effect size follows Examine's rating.",
    "safety_label": null,
    "effect_number": "Fasting glucose: SMD 0.05 (95% CI -0.53 to 0.63), meaning no change.",
    "real_life": "No clear change in blood sugar for healthy people.",
@@ -2842,16 +2839,16 @@
    "claim": "Muscle Damage",
    "type": "benefit",
    "applies_to": "A blood marker, not how you feel",
-   "effect": "mixed",
-   "direction": "neutral",
+   "effect": "small",
+   "direction": "improves",
    "studies": 16,
    "studies_basis": "Doma 2022 meta-analysis covers 23 studies, and 16 of them measured creatine kinase, the main muscle enzyme that leaks into blood.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "C",
-   "grade_override": null,
-   "grade_reason": "The blood marker was lower on creatine 2 days after one hard session, but higher after weeks of training.",
+   "grade": "B",
+   "grade_override": "Tony's call (2026-12-30), from the grade review. The rules give a C. Don't move it back in a later check.",
+   "grade_reason": "The B follows Examine's rating. The blood marker was lower on creatine 2 days after one hard session, but higher after weeks of training.",
    "safety_label": null,
    "effect_number": "Creatine kinase 48 hours after one hard session: SMD -1.06 (95% CI -1.97 to -0.14) in a 2021 review, with no clear drop at other times. Another review also found drops at 72 and 96 hours. After weeks of training, damage markers were higher on creatine at 24 hours (SMD 0.95, p = 0.04).",
    "real_life": "This is a blood test result. It doesn't reliably mean less soreness or a faster comeback.",
@@ -2867,7 +2864,7 @@
    ],
    "dose": "Mostly about 20 g/day for 5 to 7 days, or 3 to 5 g/day for weeks",
    "duration": "5 days to 14 weeks",
-   "plain_english": "Mixed. After one brutal workout, a blood marker of muscle damage was often lower two days later. After weeks of training it was higher, maybe because creatine lets you train harder. Either way, people didn't reliably feel less sore.",
+   "plain_english": "After one brutal workout, a blood marker of muscle damage was often lower two days later. After weeks of training it was higher, maybe because creatine lets you train harder. Either way, people didn't reliably feel less sore.",
    "sources": [
     {
      "pmid": "35218552",

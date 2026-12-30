@@ -838,41 +838,41 @@
    "claim": "Cognition",
    "type": "benefit",
    "applies_to": null,
-   "effect": "mixed",
-   "direction": "neutral",
-   "studies": 21,
-   "studies_basis": "21 working memory trials in the 2026 meta-analysis; attention results come from the 31-trial 2025 review.",
-   "participants": 625,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 31,
+   "studies_basis": "31 trials of attention in rested, healthy adults in the 2025 meta-analysis. The 21 working memory trials in a 2026 review are not in this count: they found no clear change.",
+   "participants": 1455,
    "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "C",
+   "grade": "B",
    "grade_override": null,
-   "grade_reason": "It's a split answer. Attention improves a little, and working memory doesn't clearly change across 21 trials.",
+   "grade_reason": "Attention gets a little faster and more accurate across 31 trials. It isn't an A because the gain is small, and working memory didn't clearly change in a separate review of 21 trials.",
    "safety_label": null,
-   "effect_number": "Working memory standardized effect 0.09 (95% CI -0.03 to 0.21), no clear change; attention accuracy g = 0.27",
-   "real_life": "You'll feel more switched on, but don't expect to remember more.",
+   "effect_number": "Attention: accuracy g = 0.27, reaction time g = 0.28, 31 trials. People 20 and under, all thinking tasks: SMD 0.41 (95% CI 0.28 to 0.55), 14 trials. Working memory: SMD 0.09 (95% CI -0.03 to 0.21), 21 trials, no clear change",
+   "real_life": "You'll focus a little better, but don't expect to remember more.",
    "groups": [
     {
      "group": "People short on sleep",
      "finding": "Harder thinking tasks improved in military trials of people who'd lost sleep."
+    },
+    {
+     "group": "Working memory",
+     "finding": "No clear change across 21 trials."
+    },
+    {
+     "group": "Teens and people up to 20",
+     "finding": "A small gain on thinking tasks, but from only 250 people."
+    },
+    {
+     "group": "Athletes",
+     "finding": "Faster reactions, but not clearly more accurate ones."
     }
    ],
    "dose": "100 to 200 mg (1 to 2 cups of coffee)",
    "duration": "One dose",
-   "plain_english": "Caffeine isn't a smart drug. It helps with attention, which depends on being awake. It didn't clearly improve working memory, the kind you use to hold a phone number in your head. If you're short on sleep, it can help with harder thinking too.",
+   "plain_english": "Caffeine helps you pay attention a little better, in both speed and accuracy. It isn't a smart drug, though. It didn't clearly improve working memory, the kind you use to hold a phone number in your head. If you're short on sleep, it can help with harder thinking too.",
    "sources": [
-    {
-     "pmid": "43208605",
-     "doi": "10.7717/peerj.22051",
-     "title": "Effects of acute caffeine on working memory in healthy adults: a systematic review and meta-analysis.",
-     "first_author": "Wang",
-     "year": 2026,
-     "journal": "PeerJ",
-     "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "Acute caffeine intake did not significantly enhance overall WM performance compared with placebo (standardized mean difference (SMD) = 0.09, 95% confidence interval (CI) [-0.03 to 0.21]",
-     "funding_or_coi": null
-    },
     {
      "pmid": "40335666",
      "doi": "10.1007/s00213-025-06775-1",
@@ -883,6 +883,30 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "Thirty-one trials with a total of 1455 participants were included in the meta-analysis. Significant effects in favor of caffeine were found for both accuracy, g = 0.27, and reaction time, g = 0.28.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42851351",
+     "doi": "10.3389/fnut.2026.1888658",
+     "title": "Acute caffeine intervention and cognitive performance in populations aged 20 years and younger: a systematic review and meta-analysis.",
+     "first_author": "Niu",
+     "year": 2026,
+     "journal": "Frontiers in Nutrition",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Caffeine demonstrated a small positive effect on cognitive task performance compared with placebo (SMD = 0.41, 95% CI 0.28-0.55; p < 0.01), with low heterogeneity",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43208605",
+     "doi": "10.7717/peerj.22051",
+     "title": "Effects of acute caffeine on working memory in healthy adults: a systematic review and meta-analysis.",
+     "first_author": "Wang",
+     "year": 2026,
+     "journal": "PeerJ",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Acute caffeine intake did not significantly enhance overall WM performance compared with placebo (standardized mean difference (SMD) = 0.09, 95% confidence interval (CI) [-0.03 to 0.21]",
      "funding_or_coi": null
     },
     {
@@ -898,7 +922,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The memory review says it may have been too small to spot a slight gain. Women did improve in one part of it, but that result didn't hold up when rechecked.",
+   "counter_evidence": "Working memory didn't clearly change, though that review says it may have been too small to spot a slight gain. In athletes, caffeine sped up reactions without clearly making them more accurate, and the authors warn that faster isn't the same as better decisions.",
    "counter_sources": [
     {
      "pmid": "43208605",
@@ -910,6 +934,18 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "Acute caffeine intake did not significantly enhance overall WM performance compared with placebo (standardized mean difference (SMD) = 0.09, 95% confidence interval (CI) [-0.03 to 0.21]",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43140073",
+     "doi": "10.1080/15502783.2026.2770929",
+     "title": "Acute caffeine ingestion and reaction time-related cognitive performance in athletes: a systematic review and multilevel meta-analysis.",
+     "first_author": "Yang",
+     "year": 2026,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Faster responses alone should not be interpreted as better decision-making, particularly given the imprecise estimates for accuracy and task performance.",
      "funding_or_coi": null
     }
    ]
@@ -1341,7 +1377,7 @@
    "claim": "Sleep Quality",
    "type": "benefit",
    "applies_to": null,
-   "effect": "moderate",
+   "effect": "small",
    "direction": "worsens",
    "studies": 22,
    "studies_basis": "22 crossover trials with overnight sleep lab recordings, 2025 meta-analysis. All four sleep measures we quote were pooled from that same set of trials; the review does not report a separate count per measure. A 2023 review of 24 studies found the same pattern.",
@@ -1350,7 +1386,7 @@
    "quality": "some_concerns",
    "grade": "F",
    "grade_override": null,
-   "grade_reason": "F means it makes sleep worse. Two reviews of sleep lab trials agree: less total sleep and less deep sleep.",
+   "grade_reason": "F means it makes sleep worse. Two reviews of sleep lab trials agree: less total sleep and less deep sleep. The effect size follows Examine's rating.",
    "safety_label": null,
    "effect_number": "Total sleep time 34.67 minutes shorter and sleep efficiency 4.74% lower (22 trials); 45 minutes shorter and 7% lower in the 2023 review",
    "real_life": "If you go to bed at 11 pm, that means your last coffee by about 2 pm and your last pre-workout by about 10 am. In one trial of healthy adults, people slept 36 minutes less on their coffee days.",
@@ -1990,17 +2026,17 @@
    "id": "headaches",
    "claim": "Headaches",
    "type": "benefit",
-   "applies_to": null,
-   "effect": "mixed",
-   "direction": "neutral",
+   "applies_to": "When added to a painkiller",
+   "effect": "small",
+   "direction": "improves",
    "studies": 20,
    "studies_basis": "20 randomized double-blind studies in the Cochrane review of caffeine added to a painkiller, where headache is one of the three main conditions studied (4262 participants in the caffeine analyses). The dose-related rise in headaches comes from a subset of the 2026 side-effect review's 38 trials that it does not number, and the withdrawal evidence is a 2026 randomized trial plus a review of 57 withdrawal experiments.",
    "participants": 4262,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "C",
-   "grade_override": null,
-   "grade_reason": "It cuts both ways. Caffeine helps painkillers a little, but higher doses and quitting suddenly both bring headaches on.",
+   "grade": "B",
+   "grade_override": "Tony's call (2026-12-30), from the grade review. The rules give a C. Don't move it back in a later check.",
+   "grade_reason": "The B follows Examine's rating. It's for adding caffeine to a painkiller, which gives a little extra relief. On its own caffeine can do the opposite: higher doses and quitting suddenly both bring headaches on.",
    "safety_label": null,
    "effect_number": "Adding 100 mg or more to a painkiller helped 5% to 10% more people to good pain relief, number needed to treat about 14, across 20 studies; separately, headache odds on caffeine were higher than placebo in athlete trials (log odds ratio 0.74) and rose with dose",
    "real_life": "Skip your usual coffee and the headache tends to start 12 to 24 hours after your last cup. It can last 2 to 9 days. For about 1 person in 14, adding caffeine to a painkiller turns so-so relief into good relief.",
@@ -2020,7 +2056,7 @@
    ],
    "dose": "100 mg or more (about 1 cup of coffee) alongside a painkiller. Headache risk rises with the dose",
    "duration": "Hours after a dose, or days after you stop",
-   "plain_english": "Caffeine can both cause headaches and help treat them. Athletes on caffeine got more headaches than on placebo, and more as the dose rose. Adding 100 mg or more to a painkiller like ibuprofen gives a little extra relief. And if you have it every day and stop, a headache is the most common result.",
+   "plain_english": "Caffeine can both help treat headaches and cause them. Athletes on caffeine got more headaches than on placebo, and more as the dose rose. Adding 100 mg or more to a painkiller like ibuprofen gives a little extra relief. And if you have it every day and stop, a headache is the most common result.",
    "sources": [
     {
      "pmid": "42033594",
