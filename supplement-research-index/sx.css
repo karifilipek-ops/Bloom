@@ -491,7 +491,7 @@ html.sx-locked { overflow: hidden; }
 
 /* ---------- 4. where the live page needs a word more than the design ---------- */
 /* with accounts switched on, their button would stand on a supplement's search button: it stays on the index */
-@media (max-width: 1339px) { html.sx-wait body.clean.sx .bm-acct, html body.clean.sx[data-view="profile"] .bm-acct { display: none; } }
+@media (max-width: 1339px) { html.sx-wait body.clean.sx .bm-acct.in, html body.clean.sx[data-view="profile"] .bm-acct.in { display: none; } }
 @media (max-width: 620px) { .sx dialog { margin-bottom: var(--sx-keys, 0px); max-height: min(87dvh, calc(var(--sx-tall, 100dvh) - 14px)); } }
 .sx-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 

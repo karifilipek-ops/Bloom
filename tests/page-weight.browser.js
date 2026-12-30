@@ -37,7 +37,7 @@ const MAIN = {
   "/fiber-calculator/": [23, 497988], "/vo2-max-calculator/": [15, 446904], "/1-rep-max-calculator/": [23, 535642],
   "/muscle-gain-potential-calculator/": [19, 514733], "/how-long-should-i-diet-calculator/": [15, 439172],
   "/where-do-you-rank/": [37, 827969],
-  "/supplement-research-index/": [27, 1258346],   // 2026-12-30, its first count, on the branch that adds it: 780 KB of it is the ten listed supplements' research files, fetched once the page is idle
+  "/supplement-research-index/": [28, 1289729],   // 2026-12-30, main as launched (32ea385b); its first count, on the branch that added it, was 27 and 1258346: 780 KB of it is the ten listed supplements' research files, fetched once the page is idle
 };
 // The budget: main plus what this branch adds on purpose to every one of these pages with accounts off. One request:
 // the error monitor (assets/js/monitor.js, 9,089 B). Bytes: the monitor and the growth of layout.js (about +8.5 KB) and

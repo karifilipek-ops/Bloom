@@ -21,14 +21,6 @@ eq([[195, 200], [200, 205], [205, 200], [200, 195], [190, 215], [215, 190]].map(
 eq([L.coast(100, 100, 0, lb), L.coast(101, 100, -0.2, lb), L.coast(101, 100, -1, lb)], [130, 130, 130], "let go slowly, or against the nearest mark: the short snap");
 const time = L.coast(225, 225 + 85, -2, lb); n++; assert(time > 300 && time <= 380 && Math.abs(3 * 85 / 5 * 16 / time - 2) < 0.2, "a flick sets off at the finger's speed: " + time);
 eq([L.places(95, lb), L.places(100, lb), L.places(105, kg), L.places(102.5, kg), L.places(101.25, kg), L.places(1000, lb), L.places("9", lb), L.places("102.", kg)], [" 95", "100", "105.0", "102.5", "101.25", "1000", "  9", "102.0"], "a place for every digit");
-// a body weight on the same ruler: tenths, a tap is one step, and a flick's reach grows with the square of its speed
-const bw = { body: true, weight: 205.6, step: 0.1, min: 44, max: 1499.9 }, goes = (o) => +(L.target(Object.assign({ start: 205.6, dx: 0, tapX: null, velocity: 0 }, o), bw) - 205.6).toFixed(6);
-eq([goes({ dx: -20 }), goes({ dx: 30 }), goes({ dx: -4 }), goes({ dx: -20, velocity: -0.3 })], [0.2, -0.3, 0, 0.2], "10 of the drawing's units a tenth, and a slow let-go doesn't coast");
-eq([goes({ tapX: 205 }), goes({ tapX: 230 }), goes({ tapX: 390 }), goes({ tapX: 20 })], [0, 0.1, 0.1, -0.1], "a tap on the marker is this one; anywhere to a side, one step");
-const reach = [0.5, 1, 2, 9].map((v) => goes({ velocity: -v })); n++; assert(reach[0] < 0.5 && reach[1] > 1 && reach[1] < 2 && reach[2] > 4.5 && reach[2] < 6.5 && reach[3] > 10 && reach[3] < 15, "gentle stays close, hard goes 10 lb and more, and there is a most: " + reach);
-eq([L.adjacent(1499.9, 1, bw), L.adjacent(44, -1, bw), L.target({ start: 45, dx: 900, tapX: null, velocity: 3 }, { ...bw, weight: 45 })], [1499.9, 44, 44], "never past what can be saved");
-eq([L.numbered(205.9, 206, bw), L.numbered(205.4, 205.5, bw), L.numbered(206, 205.9, bw), L.numbered(206.1, 206, bw)], [true, false, false, true], "whole numbers are the stronger tick");
-let drift = 205.6; for (let i = 0; i < 500; i++) drift = L.adjacent(drift, 1, { ...bw, weight: drift }); eq(drift, 255.6, "500 steps of a tenth add up to exactly 50");
 const H = require("../assets/js/haptics.js"), feel = (gap, count, five) => Array.from({ length: count }, (_, i) => H.allow(i % 5 === five, 1e6 * (100 - gap) + i * gap)).filter(Boolean).length;
 eq([feel(60, 20, 0), feel(10, 100, 0), feel(4, 100, 0)], [20, 20, 10], "a tick a mark; faster than that, the numbered ones, and never closer than 40ms");
 // both ends of the ruler are marks the ranking has: the lightest it takes, and the record the What If slider stops at

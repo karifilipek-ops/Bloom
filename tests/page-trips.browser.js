@@ -37,7 +37,7 @@ addEventListener("pagereveal", (e) => {
     });
     // What sits below the first panel never slides in behind it: on every frame it is at least as far below the panel's bottom edge as it ends up.
     const at = (g) => { const c = getComputedStyle(document.documentElement, "::view-transition-group(" + g + ")"), m = new DOMMatrixReadOnly(c.transform === "none" ? "" : c.transform); return { top: m.f, bottom: m.f + parseFloat(c.height) }; };
-    // The tool's title starts out of sight behind the panel's top edge: while it is still faint it never stands on home's own header.
+    // The tool's title starts out of sight behind the panel's top edge: while it is still faint it never stands on home's own header. (The Index's stands over its graph, above the panel: the tagline check below is the one for it.)
     const gaps = [], peeks = []; let pg = null;
     const riding = () => document.getAnimations().map((a) => a.effect && a.effect.pseudoElement).filter(Boolean);
     // While the two wordmarks blend, the star and the word of one lie on those of the other; and the page's title and the home
@@ -59,7 +59,7 @@ addEventListener("pagereveal", (e) => {
         pg = pg || (r.map((x) => (x.match(/^::view-transition-group\((page-(?!home\)).+)\)$/) || [])[1]).filter(Boolean))[0];
         const g = pg ? at(pg).top - at("bm-surface").bottom : NaN;
         if (isFinite(g)) gaps.push(Math.round(g));
-        if (r.includes("::view-transition-group(bm-title)")) { const o = +getComputedStyle(document.documentElement, "::view-transition-group(bm-title)").opacity; if (o > .03 && o < .3) peeks.push(Math.round(at("bm-surface").top - at("bm-title").top)); }
+        if (r.includes("::view-transition-group(bm-title)") && !document.querySelector("body.sx") && !document.documentElement.classList.contains("bm-a-sx")) { const o = +getComputedStyle(document.documentElement, "::view-transition-group(bm-title)").opacity; if (o > .03 && o < .3) peeks.push(Math.round(at("bm-surface").top - at("bm-title").top)); }
       }
       requestAnimationFrame(gap);
     };
@@ -153,7 +153,8 @@ const SOLID = () => addEventListener("pagereveal", (e) => {
   // The tracker's card: in and back by every way there is, from the top and with the chart grown by the scroll.
   const TRACKER = "/trending-weight-tracker/";
   const card = async (width) => {
-    const tag = `${TRACKER}, its card at ${width}px`, ctx = await browser.newContext(width < 500 ? { viewport: { width, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true } : { viewport: { width, height: 900 }, deviceScaleFactor: 1 });
+    // (a browser of its own: with several pages on the move in one, Chromium now and then leaves a trip's pictures blank, any tool's)
+    const own = await chromium.launch(), tag = `${TRACKER}, its card at ${width}px`, ctx = await own.newContext(width < 500 ? { viewport: { width, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true } : { viewport: { width, height: 900 }, deviceScaleFactor: 1 });
     await serve(ctx); const p = await ctx.newPage(), eye = await browser.newPage(); await p.addInitScript(SOLID);
     // how many pixels of two pictures of the card are plainly different (smoothing is not)
     const differ = (a, b) => eye.evaluate(async ([a, b]) => { let wide = 0; const read = async (d) => { const i = new Image(); i.src = "data:image/png;base64," + d; await i.decode(); const c = document.createElement("canvas"); c.width = wide = i.width; c.height = i.height; const x = c.getContext("2d"); x.drawImage(i, 0, 0); return x.getImageData(0, 0, c.width, c.height).data; };
@@ -202,7 +203,7 @@ const SOLID = () => addEventListener("pagereveal", (e) => {
       count(out <= 0, `${tag}, home from weigh-ins on this device: the box above the card stays within its sides (${out}px out)`);
       await p.evaluate(() => window.__go && window.__go()); await wait(() => window.__solid.done); await end("home from weigh-ins on this device", "first");
     }
-    await ctx.close(); await eye.close();
+    await own.close(); await eye.close();
   };
   // Browser Forward while the scripts take their time: the page's own first-visit entrance must not play under the trip (it left
   // every piece 16px off, and the page jumped when the trip ended).
