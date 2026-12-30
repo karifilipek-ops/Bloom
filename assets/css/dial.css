@@ -7,6 +7,7 @@ html body.clean main .dial {
 }
 html body.clean main .dial.dial-one { --h: 166; }
 html body.clean main .field-invalid .dial { box-shadow: 0 0 0 2px var(--err), 0 4px 0 2px #9286da; }
+html body.clean main .field-invalid > .unit-row .label { color: var(--err); }
 html body.clean main .dial > svg { display: block; width: 100%; height: auto; aspect-ratio: 400 / var(--h); pointer-events: none; }
 html body.clean main .dial .dial-zone {
   -webkit-appearance: none; appearance: none; position: absolute; display: block; box-sizing: border-box; width: max(44px, 15%); height: max(44px, calc(6300% / var(--h))); min-width: 0; min-height: 0; margin: 0; padding: 0; transform: translate(-50%, -50%);

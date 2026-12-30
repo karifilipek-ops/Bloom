@@ -12,6 +12,7 @@
      pitch   how far apart two steps are (FEEL.pitch)                       whole  places kept before the point, so the number stays put (3)
      shown(n)  the big number as text     label(n)  a mark's number         say(n)  as it is read out
      centre  the text the number is centered as: 5'10" then grows to the right of 5'9" and nothing else moves          mark   size of the unit (.405)
+     keep    the same for a number with a point: 9.9 to 10.0 grows to the left of it, 9.3 to 9.25 to the right
      words   the number is one of these, by its place in the list           fixed  can't be typed
      name, group, what   what it is called: "Weight lifted", "Weight lifted and reps", "weight"          maxReps (12) */
 (function (global) {
@@ -89,8 +90,9 @@
   // The big number and its unit, centered together: where it starts, its size, and its baseline.
   function big(t, s) {
     if (s.words) return { size: 46, unit: 0, gap: 0, x: 74, y: 60.4, wide: 252 };
-    var n = Math.max(0.4, ems(t)), u = s.unit.length, mark = s.mark || 0.405, z = Math.min(78, 220 / (n + mark * 0.4 * u)), unit = z * mark, mid = s.centre && n < 2.2 ? ems(s.centre) : n, gap = u ? 6 * 0.405 / mark : 0;
-    return { size: z, unit: unit, gap: gap, x: 200 - (mid * z + unit * 0.4 * u + gap) / 2, y: 48 + z * 21 / 78, wide: n * z };
+    var n = Math.max(0.4, ems(t)), u = s.unit.length, mark = s.mark || 0.405, z = Math.min(78, 220 / (n + mark * 0.4 * u)), unit = z * mark, mid = s.centre && n < 2.2 ? ems(s.centre) : n, gap = u ? 6 : 0, out = 0;
+    if (s.keep && n < 2.2) { mid = ems(s.keep); out = 0.4 * ((t + ".").indexOf(".") - s.keep.indexOf(".")); }
+    return { size: z, unit: unit, gap: gap, x: 200 - (mid * z + unit * 0.4 * u + gap) / 2 - out * z, y: 48 + z * 21 / 78, wide: n * z };
   }
   function em(ch) { return ch === "'" || ch === '"' ? 0.26 : 0.4; }      // how wide a character stands, in sizes of the type: a foot or inch mark is mostly air
   function ems(t) { return t.split("").reduce(function (sum, ch) { return sum + em(ch); }, 0); }
@@ -113,7 +115,7 @@
       if (!seen) continue;
       tenth = j % every === 0;
       svg += line(x, tenth ? 94 : 107.4, x, 123, tenth ? C.sub : C.faint, tenth ? 2 : 1.6, seen);
-      if (tenth) svg += text(x, 148.5, s.label ? s.label(n) : format(n), 20, Math.abs(x - 200) < 1 ? C.accent : C.sub, "middle", seen);
+      if (tenth) svg += text(x, 148.5, s.label ? s.label(n) : format(n), 20, Math.abs(x - 200) < 1 ? C.accent : C.sub, "middle", s.words ? clamp(seen - (4 * s.label(n).length - 8) / 44, 0, 1) : seen);      // a long name is gone before the edge cuts it
     }
     svg += '<rect x="198.5" y="88" width="3" height="40" rx="1.5" fill="' + C.accent + '"/><path d="M194 84h12l-6 7Z" fill="' + C.accent + '"/>';
     if (s.reps == null) return svg;
@@ -189,15 +191,18 @@
   }
   // The exact field, over the same places: opening it, typing in it and closing it leave the unit where it is, and nothing jumps.
   function fieldAt(typed, s) {
-    var t = places(typed, s), b = big(t, s), blank = Math.min((s.whole || 3) - 1, t.length - t.trim().length) * 0.4 * b.size;      // empty: the caret waits in the ones
+    var t = places(typed, s); if (/\.$/.test(typed) && t.indexOf(".") < 0) t += ".";      // "227." on its way to 227.5
+    var b = big(t, s), blank = Math.min((s.whole || 3) - 1, t.length - t.trim().length) * 0.4 * b.size;      // empty: the caret waits in the ones
     return { x: b.x + blank, y: b.y, size: b.size, wide: b.wide - blank };
   }
 
   // ---------- the control ----------
   // host: an empty element. first: { weight, weightSet, reps, repsSet, unit, step, min, max }. onEdit(state, "weight" | "reps"): the visitor changed it.
   // Setting the weight takes the reps shown under it too: people who did 5 were told to enter their reps with a 5 on the screen (Dec 2026).
-  function mount(host, first, onEdit) {
-    var s = Object.assign({}, first), at = s.weight, press = null, timer = 0, frame = 0, typing = false, wrong = "";
+  // onPage: it stands on a page that scrolls, under results that go away when an answer changes. So a finger is only believed once it lifts: a scroll
+  // that starts on it changes nothing and says nothing, and - and + wait for the tap or the hold, like the site's other steppers (calc.js).
+  function mount(host, first, onEdit, onPage) {
+    var s = Object.assign({}, first), at = s.weight, press = null, untold = "", timer = 0, frame = 0, typing = false, wrong = "";
     var shown = s.weight, glide = null;      // shown: the weight the big number says. glide: the ruler moving by itself, and where to
     var calm = global.matchMedia("(prefers-reduced-motion: reduce)"), what = s.what || "weight", name = s.name || "Weight lifted", IDS = ["w-", "w+", "weight"].concat(s.reps == null ? [] : ["r-", "r+", "reps"]);
     host.classList.add("dial"); host.setAttribute("role", "group"); host.setAttribute("aria-label", s.group || (s.reps == null ? name : "Weight lifted and reps"));
@@ -245,8 +250,10 @@
     function put(field, value) {      // theirs from now on, even when it is the number that was suggested
       if (s[field] === value && s[field + "Set"]) return;
       delete s.edge; s[field] = value; s[field + "Set"] = true; if (field === "weight" && s.reps != null) s.repsSet = true;
-      onEdit(Object.assign({}, s), field);
+      tell(field);
     }
+    function tell(field) { if (onPage && press && press.finger) untold = field; else { untold = ""; onEdit(Object.assign({}, s), field); } }
+    function told() { if (untold) tell(untold); }      // the finger is off: what it chose stands
     function rest() { cancelAnimationFrame(frame); glide = null; at = s.weight; }
     // The number is chosen before the ruler finishes moving, so a quick "See my rank" sends the final one.
     // follow: the big number counts through the marks on the way. felt: and they are felt.
@@ -262,7 +269,10 @@
     }
     function again() {
       if (!press || part[press.id].getAttribute("aria-disabled") === "true") return;
-      step(press.id);
+      step(press.id); later();
+    }
+    function choose(p) { if (p.finger && (onPage || p.id.charAt(0) === "w")) Haptics.tick(); step(p.id); }      // the first step of a press
+    function later() {
       timer = setTimeout(again, press.id.charAt(0) === "r" ? FEEL.repsEvery : performance.now() - press.since > FEEL.fastAfter ? FEEL.weightFast : FEEL.weightEvery);
     }
 
@@ -276,8 +286,8 @@
       else if (id === "weight") rest();
       press = { id: id, on: this, button: this.tagName === "BUTTON", pointer: e.pointerId, x: e.clientX, y: e.clientY, k: k, dx: 0, speed: 0, moved: false, start: caught ? at : s[id], caught: caught, finger: e.pointerType !== "mouse", tap: (e.clientX - box.left) * k, since: now, last: now, was: was };
       try { this.setPointerCapture(e.pointerId); } catch (x) {}
-      if (press.button) { if (id.charAt(0) === "w" && press.finger) Haptics.tick(); step(id); timer = setTimeout(again, FEEL.hold); }
-      else if (caught) { onEdit(Object.assign({}, s), "weight"); render(true); }
+      if (press.button) { press.waits = !!onPage && press.finger; if (!press.waits) choose(press); timer = setTimeout(press.waits ? function () { press.waits = false; choose(press); later(); } : again, FEEL.hold); }
+      else if (caught) { tell("weight"); render(true); }
     }
     function move(e) {
       var p = press; if (!p || e.pointerId !== p.pointer) return;
@@ -324,10 +334,13 @@
       if (p) { if (p.id === "weight") settle(FEEL.snap); else render(true); }
       return p;
     }
+    function quit() { finish(); told(); }      // the press ended some other way
     function up(e) {
       if (!press || e.pointerId !== press.pointer) return;
       move(e); if (!press) return;
-      var p = finish(), speed, to; if (p.button) return;
+      var p = finish(), box = p.on.getBoundingClientRect(), speed, to;
+      if (p.button) { if (p.waits && e.clientX >= box.left && e.clientX <= box.right && e.clientY >= box.top && e.clientY <= box.bottom) choose(p); return told(); }
+      told();
       if (p.id === "reps") { if (!p.moved) put("reps", s.reps); render(); return; }      // a tap on a suggested number: "yes, that one"
       speed = p.moved && e.timeStamp - p.last < 75 && !calm.matches ? p.speed : 0;
       to = p.moved && Math.abs(speed) <= FEEL.minFlick || p.caught && !p.moved ? s.weight : target({ start: p.start, dx: p.dx, tapX: p.moved ? null : p.tap, velocity: speed }, s);
@@ -335,15 +348,15 @@
       put("weight", to);
       settle(p.moved ? coast(at, to, speed, s) : FEEL.tap, true, p.moved && p.finger);
     }
-    function undo(p) { s = Object.assign({}, p.was); settle(FEEL.snap); onEdit(Object.assign({}, s), "weight"); }
+    function undo(p) { s = Object.assign({}, p.was); untold = ""; settle(FEEL.snap); if (!onPage) tell("weight"); }
     // The browser took the finger for a scroll, so it was never meant for this: back to what it was. A button held for a while was.
     function cancelled(e) {
       if (!press || e.pointerId !== press.pointer) return;
-      var p = finish(); if (p.button && (p.left || e.timeStamp) - p.since > 1000) return;      // a real hold, let go into a scroll: keep it
+      var p = finish(); if (p.button && (p.left || e.timeStamp) - p.since > 1000) return told();      // a real hold, let go into a scroll: keep it
       var field = p.id.charAt(0) === "w" ? "weight" : "reps", set = field + "Set";
       if (s[field] === p.was[field] && s[set] === p.was[set]) return;
       if (field === "weight") return undo(p);
-      s = p.was; render(true); onEdit(Object.assign({}, s), field);
+      s = p.was; untold = ""; render(true); if (!onPage) tell(field);
     }
 
     // ---------- a weight between the marks: tap the number and type it ----------
@@ -362,7 +375,7 @@
     exact.addEventListener("input", function () {
       var t = exact.value.replace(/,/g, ".").replace(/[^\d.]/g, "").replace(/\./g, function (d, i, all) { return all.indexOf(".") === i ? d : ""; }), n = parseFloat(t);
       if (t !== exact.value) exact.value = t;
-      if (n > 0) put("weight", n); else if (s.weightSet) { s.weightSet = false; onEdit(Object.assign({}, s), "weight"); }      // emptied: nothing to rank
+      if (n > 0) put("weight", n); else if (s.weightSet) { s.weightSet = false; tell("weight"); }      // emptied: nothing to rank
       layout(); render();
     });
     exact.addEventListener("blur", function () { close(); });
@@ -378,7 +391,7 @@
         return;
       }
       if (!by && !end) return;
-      e.preventDefault(); finish();
+      e.preventDefault(); quit();
       if (id === "reps") put("reps", end ? (end > 0 ? most(s) : 1) : wholeReps(s.reps + by, s));
       else {
         if (end) w = end > 0 ? highest(s) : lowest(s); else for (n = Math.abs(by); n--;) w = adjacent(w, by, s);
@@ -390,27 +403,27 @@
     IDS.forEach(function (id) {
       var n = part[id];
       n.addEventListener("pointerdown", down); n.addEventListener("pointermove", move); n.addEventListener("pointerup", up);
-      n.addEventListener("pointercancel", cancelled); n.addEventListener("lostpointercapture", function (e) { if (press && e.pointerId === press.pointer) finish(); });
+      n.addEventListener("pointercancel", cancelled); n.addEventListener("lostpointercapture", function (e) { if (press && e.pointerId === press.pointer) quit(); });
       n.addEventListener("contextmenu", function (e) { e.preventDefault(); });
       if (n.tagName === "BUTTON") n.addEventListener("click", function (e) { if (!e.detail && n.getAttribute("aria-disabled") !== "true") step(id); });      // a key or a screen reader: a finger's press has been counted
       else n.addEventListener("keydown", key);
     });
     // iPhone: see haptics.js. The tick comes as the finger lifts, so not after a hold, nor from a button that is off.
-    ["w-", "w+"].forEach(function (id) {
+    (onPage && s.reps != null ? ["w-", "w+", "r-", "r+"] : ["w-", "w+"]).forEach(function (id) {
       var since = 0, dead = false;
       part[id].addEventListener("pointerdown", function (e) { since = e.timeStamp; dead = this.getAttribute("aria-disabled") === "true"; }, true);
       Haptics.button(part[id], function () { return dead || performance.now() - since > FEEL.hold; });
     });
     var feels = Haptics.strip(part.weight, function (e) { down.call(part.weight, e); });
-    function stop() { finish(); close(); rest(); render(); }
-    global.addEventListener("blur", finish);
-    document.addEventListener("visibilitychange", function () { if (document.hidden) finish(); });
+    function stop() { quit(); close(); rest(); render(); }
+    global.addEventListener("blur", quit);
+    document.addEventListener("visibilitychange", function () { if (document.hidden) quit(); });
     global.addEventListener("resize", function () { if (typing) layout(); });
     render();
     return {
       // From the form: another test, the other unit, a set brought back. slide: only the suggestion moved, so the ruler slides there, and marks
       // that a new lowest number takes away (edge) leave with the slide, not before it.
-      set: function (next, slide) { finish(); typing = false; exact.hidden = true; var from = at, edge = lowest(s); s = Object.assign({}, next); rest(); if (slide) { s.edge = edge; at = from; settle(FEEL.settle); } else render(); },
+      set: function (next, slide) { finish(); untold = ""; typing = false; exact.hidden = true; var from = at, edge = lowest(s); s = Object.assign({}, next); rest(); if (slide) { s.edge = edge; at = from; settle(FEEL.settle); } else render(); },
       stop: stop,
       wrong: function (field) { if (wrong !== field) { wrong = field; ink(true); } },
       part: function (field) { return part[field]; },
@@ -422,9 +435,16 @@
      how.now(): the state the boxes say. how.put(state, field): write one back. how.boxes: what to listen to. The ruler goes red when its field does. */
   function attach(host, how) {
     var writing = false, was = "", field = host.closest(".field");
-    var dial = mount(host, how.now(), function (now, part) { writing = true; how.put(now, part); writing = false; was = key(how.now()); });
+    var dial = mount(host, how.now(), function (now, part) { writing = true; how.put(now, part); writing = false; was = key(how.now()); }, true);
     function key(s) { return [s.weight, s.weightSet, s.reps, s.repsSet, s.unit, s.min, s.max].join(); }
-    function sync(slide) { var s = how.now(), k = key(s); if (writing || k === was) return; was = k; dial.set(s, slide === true); }
+    function sync(slide) { var s = how.now(), k = key(s); if (writing || k === was) return; was = k; var old = dial.says("weight"); dial.set(s, slide === true); reword(old, dial.says("weight")); }
+    // An error that offers the dim number ("If 5'9\" is right, tap it.") keeps offering the one on the screen, after a change of units or gender.
+    function reword(old, now) {
+      if (!field.classList.contains("field-invalid")) return;
+      field.closest("form").querySelectorAll(".form-error").forEach(function (e) {
+        var walk = document.createTreeWalker(e, 4), n; while ((n = walk.nextNode())) n.data = n.data.replace(old.replace(/ /g, "\u00a0"), function () { return now.replace(/ /g, "\u00a0"); });
+      });
+    }
     was = key(how.now());
     how.boxes.forEach(function (b) { ["input", "click"].forEach(function (t) { b.addEventListener(t, function () { sync(); }); }); });
     global.addEventListener("pageshow", function () { sync(); });      // Back: the browser fills boxes in without a word
