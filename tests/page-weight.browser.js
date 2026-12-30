@@ -31,7 +31,7 @@ const MEMBERS = /^\/assets\/(css\/members\.css|js\/members\.js)$/;
 // motion, www.bodymath.io, every request to the page's own host but /ingest/, uncompressed bytes as served).
 // 2026-12-30, the rulers (dial.js): four more files on 1-Rep Max and Muscle Gain Potential (dial.css, haptics.js, dial.js, dial-fields.js, 51 KB,
 // about 19 KB compressed) and the drawings in their HTML (+4.6 KB, +17.3 KB); the rank tool's ruler styles are their own file now (+1).
-// Then 1-Rep Max's result sheet (orm-sheet.css, orm-sheet.mjs, rep-chart.mjs): three more files, 22 KB (9 KB compressed), and 2.6 KB of HTML.
+// Then 1-Rep Max's graph (orm-result.css, orm-result.mjs, rep-chart.mjs): three more files, and two more rulers in its HTML (bodyweight and age).
 const MAIN = {
   "/": [28, 455444], "/calorie-calculator-tdee/": [23, 720234], "/protein-calculator-1/": [23, 700965],
   "/fiber-calculator/": [23, 497988], "/vo2-max-calculator/": [15, 446904], "/1-rep-max-calculator/": [23, 535642],

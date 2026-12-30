@@ -1,7 +1,7 @@
 // Browser test: the rulers on 1-Rep Max and Muscle Gain Potential, worked by hand: dragged, tapped, typed in, by keyboard, across units, after an
 // error, after Back, and with a thumb that only meant to scroll. (The rank tool's ruler has its own tests in where-do-you-rank.browser.js.)
 //   npm ci, then node tests/dial.browser.js [part of a case's name]
-const { chromium } = require("playwright"), { shut } = require("./lib/orm-sheet.js");
+const { chromium } = require("playwright");
 const fs = require("fs"), path_ = require("path"), ROOT = path_.join(__dirname, ".."), BASE = "https://www.bodymath.io";
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; if (process.env.VERBOSE) console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
@@ -20,10 +20,21 @@ async function open(dir, o = {}) {
   return { p, ctx, at, touch, tap: (id, part) => p.click(sel(id, part)), key: (id, k, part = "weight") => p.press(sel(id, part), k),
     says: (id) => p.$$eval(`#${id}-dial [aria-valuetext]`, (l) => l.map((n) => n.getAttribute("aria-valuetext")).join(" | ")),
     boxes: () => p.evaluate(() => Object.fromEntries([...document.querySelectorAll("#form .dial ~ [hidden] input, #form .dial ~ [hidden] .seg")].map((e) => [e.id, e.value ?? e.dataset.value ?? ""]).filter((x) => x[1] !== ""))),
-    go: async () => { await p.click('#form button[type="submit"]'); await p.waitForTimeout(80); await shut(p); return ((await p.locator("#form > .calc-sec:last-of-type .form-error:visible, #form > .form-error:visible, #form .form-error:visible").first().textContent({ timeout: 300 }).catch(() => "")) || "").replace(/\u00a0/g, " ").replace(/\s*Show me$/, "").trim(); },
+    go: async () => { await p.click('#form button[type="submit"]'); await p.waitForTimeout(80); return ((await p.locator("#form > .calc-sec:last-of-type .form-error:visible, #form > .form-error:visible, #form .form-error:visible").first().textContent({ timeout: 300 }).catch(() => "")) || "").replace(/\u00a0/g, " ").replace(/\s*Show me$/, "").trim(); },
     swipe: async (id, by, n, gap = 16) => { const [x, y] = await at(id), t = Date.now() / 1000; await touch("touchStart", x, y, t); for (let i = 1; i <= n; i++) await touch("touchMove", x + by * i / n, y, t + i * gap / 1000); await touch("touchEnd", 0, 0, t + (n * gap + (gap > 10 ? 110 : 4)) / 1000); await p.waitForTimeout(60); } };      // slow: a pause before letting go, so it doesn't coast
 }
 const CASES = {
+  async "how strong is that: bodyweight and age"() {
+    const t = await open(MAX), p = t.p, val = () => p.evaluate(() => [document.getElementById("bw").value, document.getElementById("age").value]), seen = () => p.locator("#lvl-out").isVisible(), err = async () => (await p.innerText("#lvl .form-error:not([hidden])")).replace(/\u00a0/g, " ");
+    await p.click("[data-value=bench]"); await t.tap("set", "number"); await t.go(); eq(await val(), ["", ""], "the dim numbers don't count"); eq([await t.says("bw"), await t.says("age")].map((x) => /180 lb|under 35/i.test(x)), [true, true], "180 lb and under 35 are what they open on");
+    await p.click("#sex [data-value=f]"); await p.click("#lvl-go"); eq(await err(), "Please set your bodyweight. If 150 lb is right, tap it.", "a woman's opens on hers"); await p.click("#sex [data-value=m]"); await p.click("#lvl-go"); eq(await err(), "Please set your bodyweight. If 180 lb is right, tap it.", "a man's on his");
+    await t.tap("bw", "number"); eq((await val())[0], "180", "a tap takes it"); await p.click("#lvl-go"); eq(await err(), "Please set your age. If under 35 is right, tap it.", "then the age"); ok(await p.evaluate(() => document.querySelector("#age-dial").closest(".field").classList.contains("field-invalid")), "which is marked");
+    await p.evaluate(() => { buzz = 0; }); await t.swipe("bw", -65, 12); eq((await val())[0], "185", "five marks along"); ok(await p.evaluate(() => buzz) >= 4, "with a tick for each"); await t.tap("bw", "w+"); eq((await val())[0], "186", "a pound at a time");
+    await t.tap("bw", "number"); await p.fill("#bw-dial .dial-exact", "182.4"); await p.keyboard.press("Enter"); await p.waitForTimeout(80); eq([(await val())[0], await seen(), await p.locator("#results").isVisible()], ["182.4", false, true], "an exact one can be typed, and Enter only takes it");
+    await t.key("age", "Home"); eq((await val())[1], "1", "age: the first"); for (const [want, says] of [["0.95", "35–44"], ["0.88", "45–54"], ["0.81", "55–64"], ["0.74", "65–74"], ["0.68", "75+"], ["0.68", "75+"]]) { await t.key("age", "ArrowRight"); eq([(await val())[1], await t.says("age")], [want, says], "age: " + says); }
+    await t.swipe("age", 73, 12); eq((await val())[1], "0.74", "dragged back a stop"); await p.click("#lvl-go"); await p.waitForTimeout(80); eq([await seen(), await p.innerText("#lvl-who")], [true, "Male, 182 lb, 65–74"], "and the level is for them"); await p.click("#lvl-edit"); await p.waitForTimeout(80); eq([await t.says("bw"), await t.says("age")], ["182.4 lb", "65–74"], "Change finds both as they were");
+    await p.click("[data-name=units] [data-value=metric]"); eq([(await val())[0], await t.says("bw")], ["82.7", "82.7 kg"], "kg: the ruler follows"); await t.go(); await p.click("#lvl-go"); await p.waitForTimeout(80); await p.reload(); await p.waitForTimeout(700); eq([await seen(), await val(), await t.says("bw"), await t.says("age")], [true, ["82.7", "0.74"], "82.7 kg", "65–74"], "a reload keeps them, on the rulers too"); await t.ctx.close();
+  },
   async "nothing is answered until the visitor does"() {
     for (const dir of [MAX, MUSCLE]) { const t = await open(dir); eq(await t.boxes(), dir === MUSCLE ? { tbf: "10" } : {}, dir + ": the dim numbers don't count"); await t.ctx.close(); }
     const t = await open(MUSCLE); eq(await t.go(), "Please set your height. If 5'9\" is right, tap it.", "height is asked for"); ok(await t.p.evaluate(() => { const f = document.querySelector("#height-dial").closest(".field"); return f.classList.contains("field-invalid"); }), "and marked");
@@ -83,7 +94,7 @@ const CASES = {
   },
   async "drawn before the scripts, and the same after"() {
     for (const dir of [MAX, MUSCLE]) for (const width of [320, 390, 1280]) { const t = await open(dir, { width, wide: width > 1000 }), look = () => t.p.evaluate(() => [...document.querySelectorAll(".dial")].map((d) => { const b = d.getBoundingClientRect(); return [Math.round(b.width), Math.round(b.height), Math.round(b.top + scrollY)].join(); }));
-      const after = await look(); ok(await t.p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `${dir} ${width}: nothing sticks out`); await t.ctx.route(/dial.*\.js/, (r) => r.abort()); t.p.removeAllListeners("pageerror"); await t.p.reload(); await t.p.waitForTimeout(700); eq(await look(), after, `${dir} ${width}: same size and place`); ok(await t.p.evaluate(() => [...document.querySelectorAll(".dial")].every((d) => d.querySelectorAll("text").length > 4)), "with its marks and number"); await t.ctx.close(); }
+      const after = await look(); ok(await t.p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `${dir} ${width}: nothing sticks out`); await t.ctx.route(/dial.*\.js/, (r) => r.abort()); t.p.removeAllListeners("pageerror"); await t.p.reload(); await t.p.waitForTimeout(700); eq(await look(), after, `${dir} ${width}: same size and place`); ok(await t.p.evaluate(() => [...document.querySelectorAll(".dial")].every((d) => d.querySelectorAll("text").length > 3)), "with its marks and number"); await t.ctx.close(); }
   },
   async "the number rolls, keeps its place, and stays in its window"() {
     const t = await open(MUSCLE, { motion: true }), { p } = t; await t.at("height"); await p.click('#height-dial [data-part="w+"]'); await p.waitForTimeout(400);

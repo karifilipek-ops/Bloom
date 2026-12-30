@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="/assets/css/site.css">
   <link rel="stylesheet" href="/assets/css/day.css">
   <link rel="stylesheet" href="/assets/css/dial.css">
-  <link rel="stylesheet" href="/assets/css/orm-sheet.css">
+  <link rel="stylesheet" href="/assets/css/orm-result.css">
   <meta name="theme-color" content="#e7ebf8">
   <link rel="expect" href="#sky-ready" blocking="render">
   <script type="application/ld+json" data-seo>
@@ -75,10 +75,12 @@
 
       <div class="results calc-sec" id="results" hidden aria-live="polite">
         <h2>Your results</h2>
-        <div class="big main">
-          <div class="k"><span id="lift-name"></span>1-Rep Max</div>
-          <div class="v"><span id="r-1rm"></span> <small data-wu>lb</small></div>
-        </div>
+        <!-- The graph (rep-chart.mjs, played by orm-result.mjs) and what it was worked out from -->
+        <div class="orm ph-no-capture"><div class="orm-in">
+          <p class="orm-lift"><img id="orm-icon" src="/assets/icons/1rm.svg" alt="" width="26" height="26"><span id="orm-name"></span></p>
+          <canvas id="orm-chart" width="1104" height="843" role="slider" tabindex="0" aria-label="Reps" aria-orientation="horizontal" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1"></canvas>
+          <dl class="orm-two"><div><dt>Your set</dt><dd id="orm-set"></dd></div><div><dt>Est. 1RM</dt><dd id="orm-est"><span id="r-1rm"></span> <span data-wu>lb</span></dd></div></dl>
+        </div></div>
         <section class="lvl" id="lvl" aria-labelledby="lvl-h">
           <h2 id="lvl-h">How strong is that?</h2>
           <p class="lvl-p" id="lvl-none" hidden>I have strength levels for squat, bench and deadlift. Pick one of those at the top to see yours.</p>
@@ -93,12 +95,14 @@
                 </div>
               </div>
               <div class="field">
-                <label for="bw">Bodyweight</label>
-                <div class="unit-wrap"><input type="number" id="bw" inputmode="decimal" min="0" placeholder="e.g. 180" data-eg-lb="180" data-eg-kg="82"><span class="u" data-wu>lb</span></div>
+                <span class="label">Bodyweight</span>
+                <div class="dial dial-one" id="bw-dial"><svg viewBox="0 0 400 166" aria-hidden="true" focusable="false"><g><g opacity="1"><rect x="24.5" y="23.5" width="49" height="49" rx="13" fill="#353450" stroke="#555574" stroke-width="1.2"/><path d="M39.7 48h18.6" stroke="#fcfbff" stroke-width="2.4" stroke-linecap="round"/></g><g opacity="1"><rect x="326.5" y="23.5" width="49" height="49" rx="13" fill="#353450" stroke="#555574" stroke-width="1.2"/><path d="M341.7 48h18.6M351 38.7v18.6" stroke="#fcfbff" stroke-width="2.4" stroke-linecap="round"/></g><line x1="24" y1="107.4" x2="24" y2="123" stroke="#77779c" stroke-width="1.6" opacity="0.3181818181818182"/><line x1="40" y1="94" x2="40" y2="123" stroke="#c9c8e5" stroke-width="2" opacity="0.6818181818181818"/><text x="40" y="148.5" text-anchor="middle" fill="#c9c8e5" font-size="20" opacity="0.6818181818181818">170</text><line x1="56" y1="107.4" x2="56" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="72" y1="107.4" x2="72" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="88" y1="107.4" x2="88" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="104" y1="107.4" x2="104" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="120" y1="94" x2="120" y2="123" stroke="#c9c8e5" stroke-width="2" opacity="1"/><text x="120" y="148.5" text-anchor="middle" fill="#c9c8e5" font-size="20" opacity="1">175</text><line x1="136" y1="107.4" x2="136" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="152" y1="107.4" x2="152" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="168" y1="107.4" x2="168" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="184" y1="107.4" x2="184" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="200" y1="94" x2="200" y2="123" stroke="#c9c8e5" stroke-width="2" opacity="1"/><text x="200" y="148.5" text-anchor="middle" fill="#83e5f6" font-size="20" opacity="1">180</text><line x1="216" y1="107.4" x2="216" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="232" y1="107.4" x2="232" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="248" y1="107.4" x2="248" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="264" y1="107.4" x2="264" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="280" y1="94" x2="280" y2="123" stroke="#c9c8e5" stroke-width="2" opacity="1"/><text x="280" y="148.5" text-anchor="middle" fill="#c9c8e5" font-size="20" opacity="1">185</text><line x1="296" y1="107.4" x2="296" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="312" y1="107.4" x2="312" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="328" y1="107.4" x2="328" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="344" y1="107.4" x2="344" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="360" y1="94" x2="360" y2="123" stroke="#c9c8e5" stroke-width="2" opacity="0.6818181818181818"/><text x="360" y="148.5" text-anchor="middle" fill="#c9c8e5" font-size="20" opacity="0.6818181818181818">190</text><line x1="376" y1="107.4" x2="376" y2="123" stroke="#77779c" stroke-width="1.6" opacity="0.3181818181818182"/><rect x="198.5" y="88" width="3" height="40" rx="1.5" fill="#83e5f6"/><path d="M194 84h12l-6 7Z" fill="#83e5f6"/></g><g><text x="137.564" y="69" text-anchor="start" fill="#77779c" font-size="78" opacity="1">1</text><text x="168.764" y="69" text-anchor="start" fill="#77779c" font-size="78" opacity="1">8</text><text x="199.964" y="69" text-anchor="start" fill="#77779c" font-size="78" opacity="1">0</text><text x="237.164" y="68" text-anchor="start" fill="#77779c" font-size="31.59" opacity="1">lb</text></g></svg></div>
+                <div class="unit-wrap" hidden><input type="number" id="bw"><span class="u" data-wu>lb</span></div>
               </div>
               <div class="field">
-                <label for="age">Age</label>
-                <select id="age">
+                <span class="label">Age</span>
+                <div class="dial dial-one" id="age-dial"><svg viewBox="0 0 400 166" aria-hidden="true" focusable="false"><g><g opacity="0.32"><rect x="24.5" y="23.5" width="49" height="49" rx="13" fill="#353450" stroke="#555574" stroke-width="1.2"/><path d="M39.7 48h18.6" stroke="#fcfbff" stroke-width="2.4" stroke-linecap="round"/></g><g opacity="1"><rect x="326.5" y="23.5" width="49" height="49" rx="13" fill="#353450" stroke="#555574" stroke-width="1.2"/><path d="M341.7 48h18.6M351 38.7v18.6" stroke="#fcfbff" stroke-width="2.4" stroke-linecap="round"/></g><line x1="200" y1="94" x2="200" y2="123" stroke="#c9c8e5" stroke-width="2" opacity="1"/><text x="200" y="148.5" text-anchor="middle" fill="#83e5f6" font-size="20" opacity="0.4545454545454546">Under 35</text><line x1="216.8" y1="107.4" x2="216.8" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="233.6" y1="107.4" x2="233.6" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="250.4" y1="107.4" x2="250.4" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="267.2" y1="107.4" x2="267.2" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="284" y1="94" x2="284" y2="123" stroke="#c9c8e5" stroke-width="2" opacity="1"/><text x="284" y="148.5" text-anchor="middle" fill="#c9c8e5" font-size="20" opacity="0.7272727272727273">35–44</text><line x1="300.8" y1="107.4" x2="300.8" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="317.6" y1="107.4" x2="317.6" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="334.4" y1="107.4" x2="334.4" y2="123" stroke="#77779c" stroke-width="1.6" opacity="1"/><line x1="351.20000000000005" y1="107.4" x2="351.20000000000005" y2="123" stroke="#77779c" stroke-width="1.6" opacity="0.8818181818181808"/><line x1="368" y1="94" x2="368" y2="123" stroke="#c9c8e5" stroke-width="2" opacity="0.5"/><text x="368" y="148.5" text-anchor="middle" fill="#c9c8e5" font-size="20" opacity="0.2272727272727273">45–54</text><line x1="384.8" y1="107.4" x2="384.8" y2="123" stroke="#77779c" stroke-width="1.6" opacity="0.11818181818181793"/><rect x="198.5" y="88" width="3" height="40" rx="1.5" fill="#83e5f6"/><path d="M194 84h12l-6 7Z" fill="#83e5f6"/></g><g><text x="200" y="60.4" text-anchor="middle" fill="#77779c" font-size="46" opacity="1">Under 35</text></g></svg></div>
+                <select id="age" hidden>
                   <option value="" selected disabled hidden>Pick yours</option>
                   <option value="1">Under 35</option>
                   <option value="0.95">35–44</option>
@@ -231,14 +235,6 @@
     </section>
   </main>
 
-  <!-- The result, in a sheet (orm-sheet.mjs). The strength level, the save card and the table of reps stay on the page under it. -->
-  <dialog class="orm-sheet ph-no-capture" id="orm-sheet" aria-labelledby="orm-name"><div class="orm-in">
-    <div class="orm-top"><img id="orm-icon" src="/assets/icons/1rm.svg" alt="" width="26" height="26"><h2 id="orm-name" tabindex="-1" autofocus>Bench Press</h2><button type="button" class="orm-x" aria-label="Close"><svg viewBox="0 0 33 33" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M11 11l11 11M11 22l11-11"/></svg></button></div>
-    <canvas id="orm-chart" width="1104" height="843" role="slider" tabindex="0" aria-label="Reps" aria-orientation="horizontal" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1"></canvas>
-    <dl class="orm-two"><div><dt>Your set</dt><dd id="orm-set"></dd></div><div><dt>Est. 1RM</dt><dd id="orm-est"></dd></div></dl>
-    <button type="button" class="orm-save" id="orm-save" data-accounts hidden>Save result</button>
-  </div></dialog>
-
   <script src="/assets/js/layout.js" data-members></script>
   <script src="/assets/js/sky.js"></script>
   <div id="sky-ready" hidden></div>
@@ -246,19 +242,22 @@
   <script src="/assets/js/haptics.js"></script>
   <script src="/assets/js/dial.js"></script>
   <script src="/assets/js/dial-fields.js"></script>
-  <script src="/assets/js/orm-sheet.mjs" type="module"></script>
+  <script src="/assets/js/orm-result.mjs" type="module"></script>
   <script>
     (function () {
       var B = Bloom;
       var $ = function (id) { return document.getElementById(id); };
       var form = $("form"), results = $("results");
-      var set = null, units = B.unitSystem(function () { if (set) set.sync(); });
-      // Which lift (saved with the result, so the profile can say "1RM squat"). "Other" keeps the plain label.
+      var set = null, body = null, units = B.unitSystem(function () { if (set) set.sync(); if (body) body.sync(); });
+      // Which lift (saved with the result, so the profile can say "1RM squat"). "Other" has no levels.
       var NAMES = { squat: "Squat", bench: "Bench", deadlift: "Deadlift" };
-      var lift = B.seg("lift", function (v) { $("lift-name").textContent = NAMES[v] ? NAMES[v] + " " : ""; B.error(form, ""); });
+      var lift = B.seg("lift", function () { B.error(form, ""); });
       var reps = B.seg("reps", function () { B.error(form, ""); });                     // 1-10, told by the ruler's stepper
       set = DialFields.set($("set-dial"), $("weight"), $("reps"), units);
-      var sex = B.seg("sex", function () { B.error($("lvl-ask"), ""); });
+      var sex = B.seg("sex", function () { B.error($("lvl-ask"), ""); if (body) body.sync(true); });
+      body = DialFields.length($("bw-dial"), $("bw"), units, "body", function () { return sex() === "f"; });
+      var age = DialFields.age($("age-dial"), $("age"));
+      window.addEventListener("pageshow", function () { setTimeout(body.sync, 0); });      // Back: a member's weigh-in is put back just after (auth-weight.js)
       var orm = 0, wantLevel = false;               // your max in the units shown; and whether you've asked for your level
 
       // Reps and the share of your max they take: the same Brzycki formula as the max itself, so the row for the set you
@@ -270,42 +269,40 @@
 
       form.addEventListener("submit", function (e) { e.preventDefault(); calculate(); });
 
-      // The result comes up in a sheet (orm-sheet.mjs). `quiet`: put back as it was, on the page only.
-      var SHEET = { squat: ["Squat", "rank/squat"], bench: ["Bench Press", "1rm"], deadlift: ["Deadlift", "rank/deadlift"], other: ["Your Lift", "1rm"] };
-      var signedBack = false;                       // auth.js is putting a result back after signing in: its save card is what they came back to
-      // Enter after typing an exact weight takes the weight; it doesn't calculate yet, with reps nobody has looked at.
-      $("set-dial").addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.matches(".dial-exact")) { e.preventDefault(); e.target.blur(); } });
-      window.OrmResult = function () {
-        var w = B.num("weight"), r = parseInt(reps(), 10), them = SHEET[lift()], all = [];
+      // Enter after typing an exact number on a ruler takes the number. It doesn't calculate yet, with other answers nobody has looked at.
+      form.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.matches(".dial-exact")) { e.preventDefault(); e.target.blur(); } });
+
+      // The graph (orm-result.mjs) and the words round it. `still`: put back as it was, so it doesn't play again.
+      var GRAPH = { squat: ["Squat", "rank/squat"], bench: ["Bench Press", "1rm"], deadlift: ["Deadlift", "rank/deadlift"], other: ["Your Lift", "1rm"] };
+      function graph(w, r, still) {
+        var them = GRAPH[lift()], all = [];
         for (var i = 1; i <= 12; i++) all.push(orm * share(i));
-        return { name: them[0], icon: "/assets/icons/" + them[1] + ".svg", unit: unit().trim(), reps: r, values: all, texts: all.map(function (v) { return B.fmt(v); }),
-          set: w.toLocaleString("en-US", { maximumFractionDigits: 2 }) + unit() + " x " + r, closed: reveal };
-      };
-      function reveal() {                           // the sheet is down: bring the rest of the answer into view
-        var end = $($("lvl-out").hidden ? "lvl-h" : "lvl-card").getBoundingClientRect().bottom;
-        if (end > seen() || results.getBoundingClientRect().top < 0) results.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" });
+        $("orm-icon").src = "/assets/icons/" + them[1] + ".svg"; $("orm-name").textContent = them[0];
+        $("orm-set").textContent = w.toLocaleString("en-US", { maximumFractionDigits: 2 }) + unit() + " x " + r;
+        $("r-1rm").textContent = B.fmt(orm);
+        ["orm-set", "orm-est"].forEach(function (id) { $(id).style.setProperty("--fit", Math.min(1, 12.3 / $(id).textContent.length)); });      // a long one is set smaller, on one line
+        window.OrmShown = [{ unit: unit().trim(), reps: r, values: all, texts: all.map(function (v) { return B.fmt(v); }) }, still];
+        if (window.OrmGraph) window.OrmGraph.apply(null, window.OrmShown);
       }
 
       function calculate(quiet) {
-        var w = B.num("weight"), r = parseInt(reps(), 10), back = signedBack; signedBack = false;
+        var w = B.num("weight"), r = parseInt(reps(), 10);
         if (!lift()) return B.error(form, "Please pick your lift.", "lift");
         if (!(w > 0) || !r) return B.error(form, "Please enter the weight and reps. If " + set.says("weight").replace(" ", "\u00a0") + " for " + set.says("reps").replace(" ", "\u00a0") + " is right, tap the weight.", "weight");
         var max = w / share(r);                                         // Brzycki
         if (max / (metric() ? 1 : B.LB_PER_KG) > MOST_KG[lift()]) return B.error(form, "Please check the weight and reps: that looks too heavy to be right.", "weight");
         B.error(form, "");
         orm = max;
-        $("r-1rm").textContent = B.fmt(orm);
         $("r-table").innerHTML = ROWS.map(function (row) {
           return "<tr" + (row[0] === r ? ' class="hl"' : "") + "><td>" + B.fmt(orm * row[1]) + unit() + "</td><td>" +
             row[0] + "</td><td>" + Math.round(row[1] * 100) + "%</td></tr>";
         }).join("");
         // Once you've given your body details they count for every lift after that: no need to ask again.
-        var sheet = !quiet && !back && !!window.OrmSheet;
-        B.show(results, quiet || sheet);
-        level();
-        if (sheet) return OrmSheet.open(window.OrmResult());
-        // Calculated again with the form still in view: your level is part of the answer, so bring both up, not only the new max.
-        if (!quiet && !$("lvl-out").hidden && $("lvl-card").getBoundingClientRect().bottom > seen()) results.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" });
+        B.show(results, true);
+        level(); graph(w, r, !!quiet);
+        // Go to the result, unless the graph and its cards are already in view.
+        var top = results.getBoundingClientRect().top, end = document.querySelector(".orm").getBoundingClientRect().bottom;
+        if (!quiet && (top < 0 || end > seen())) results.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" });
       }
       function metric() { return units() === "metric"; }
       function unit() { return metric() ? " kg" : " lb"; }
@@ -368,7 +365,7 @@
         // inside your own step: 1 lb short of the next level is right under its line. The small ends keep you off the line itself.
         var steps = at < 0 ? 6 : 5, step = at < 0 ? 0 : at;
         $("lvl").style.setProperty("--at", ((step + 0.08 + 0.84 * done) / steps).toFixed(4));
-        var age = $("age"), who = [sex() === "m" ? "Male" : "Female", say(B.num("bw")) + unit(), age.options[age.selectedIndex].text];
+        var years = $("age"), who = [sex() === "m" ? "Male" : "Female", say(B.num("bw")) + unit(), years.options[years.selectedIndex].text];
         $("lvl-who").textContent = who.join(", ").replace("Under", "under");
         $("lvl-tbl-p").textContent = "One-rep maxes in" + unit() + " for your gender, bodyweight and age.";
         $("lvl-table").innerHTML = LIFTS.map(function (l) {
@@ -419,17 +416,14 @@
       function seeLevel() {
         var kg = bodyKg();
         if (!sex()) return B.error($("lvl-ask"), "Please pick male or female.", "sex");
-        var msg = !(kg > 0) ? "Please enter your bodyweight."
+        var msg = !(kg > 0) ? "Please set your bodyweight. If " + body.says("weight").replace(" ", "\u00a0") + " is right, tap it."
           : !bodyOk() ? "Please check your bodyweight: it should be between " + (metric() ? "30 and 300 kg." : "66 and 660 lb.") : "";
         if (!B.error($("lvl-ask"), msg, "bw")) return;
-        if (!$("age").value) return B.error($("lvl-ask"), "Please pick your age.", "age");
+        if (!$("age").value) return B.error($("lvl-ask"), "Please set your age. If " + age.says("weight").replace(" ", "\u00a0") + " is right, tap it.", "age");
         wantLevel = true; drawLevel();
         swap("lvl-out", true, function () { $("lvl-card").focus({ preventScroll: true }); reach($("lvl-card")); changed(); });
       }
       $("lvl-go").addEventListener("click", seeLevel);
-      $("lvl-ask").addEventListener("keydown", function (e) {            // Enter here means "See my level", not "Calculate"
-        if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); e.target.blur(); seeLevel(); }
-      });
       $("lvl-edit").addEventListener("click", function () {
         wantLevel = false;
         swap("lvl-ask", true, function () { reach($("lvl-ask")); changed(); });
@@ -450,8 +444,8 @@
             if (b) b.click();
           });
           ["weight", "bw", "age"].forEach(function (n) { if (i[n] != null) $(n).value = i[n]; });
-          set.sync();
-          wantLevel = i.bw > 0; signedBack = true;
+          set.sync(); body.sync(); age.sync();
+          wantLevel = i.bw > 0;
           return Promise.resolve();
         }
       };

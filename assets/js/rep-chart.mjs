@@ -1,6 +1,6 @@
 // Bodymath 1RM result graph only. One-based rep counts. No dependencies.
 // Tony's approved renderer (Dec 2026), as delivered. One change: the font is "VT323 Native", the original VT323 (plain "VT323" on this site is a
-// smaller copy, see fonts.css). Its look and its timing are approved: don't edit them here. orm-sheet.mjs puts it on the page.
+// smaller copy, see fonts.css). Its look and its timing are approved: don't edit them here. orm-result.mjs puts it on the page.
 // Input values come from the host's calculations in the current display unit.
 export const durationMs = 1400;
 export const width = 368, height = 281, scale = 3;

@@ -1130,14 +1130,7 @@ html body.clean main .lvl > h2 { text-align: left; text-transform: uppercase; sc
 html body.clean main .results > .lvl ~ h2 { margin: 34px 0 12px; font-family: var(--f-type); font-size: var(--t-section-h); letter-spacing: var(--tr-section-h); line-height: 1; }
 html body.clean main .reps-tbl th:first-child { text-align: left; }
 html body.clean main .lvl-p { margin: 0 0 18px; font-family: var(--f-type); font-size: var(--t-desc); letter-spacing: var(--tr-desc); line-height: var(--lh-desc); color: var(--ink-soft); }
-.lvl-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-group) 12px; }
-.lvl-fields > .lvl-sex { grid-column: 1 / -1; }
-html body.clean main .lvl-fields .unit-wrap input { padding-right: 40px; }
-html body.clean main .lvl-fields :is(input, select) { min-height: var(--h-choice); }
-html body.clean main .lvl-fields select { padding-right: 34px; background: #fff linear-gradient(45deg, transparent 50%, var(--text) 50%) calc(100% - 19px) 50% / 6px 6px no-repeat;
-  background-image: linear-gradient(45deg, transparent 50%, var(--text) 50%), linear-gradient(135deg, var(--text) 50%, transparent 50%); background-position: calc(100% - 19px) 50%, calc(100% - 13px) 50%; }
-html body.clean main .lvl-fields select:has(option[value=""]:checked) { color: var(--ink-soft); }
-html body.clean main .lvl-fields .field-invalid select { border: 2px solid var(--err); background-color: #fff8f9; }
+.lvl-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-group) 16px; }
 
 .lvl-card { --row: 46px; background: #fff; border: 1px solid var(--tile-edge); border-radius: 14px; padding: 18px 14px 6px; font-family: var(--f-type); color: var(--text); }
 .lvl-card:focus { outline: none; }
@@ -1177,11 +1170,9 @@ body.clean .lvl .method .tbl-wrap { margin: 0 -4px; }      /* the table is as wi
   .lvl-ladder li small { display: none; }                 /* the unit is on the line above */
   .lvl-rail { right: 49px; } .lvl-rail b { left: calc(100% + 9px); padding-inline: 6px; font-size: 18px; }
 }
-@media (min-width: 561px) {
-  .lvl-fields { grid-template-columns: 1.3fr 1fr 1fr; gap: 24px 16px; }
-  .lvl-fields > .lvl-sex { grid-column: auto; }
-}
-@media (min-width: 700px) {                                /* room for the answer beside its ladder */
+@media (min-width: 700px) {                                /* room for the two rulers side by side, and for the answer beside its ladder */
+  .lvl-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lvl-fields > .lvl-sex { grid-column: 1 / -1; }
   .lvl-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); align-items: center; column-gap: 24px; padding: 20px 20px 6px; }
   .lvl-who { grid-column: 1 / -1; }
   .lvl-ladder { margin: 0 0 16px; }

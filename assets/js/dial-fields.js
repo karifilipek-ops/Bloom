@@ -20,6 +20,10 @@
     wrist: { lb: { unit: "in", step: 0.1, min: 4.5, max: 9.5, eg: 7, egF: 6, whole: 1, keep: "7.0" }, kg: { unit: "cm", step: 0.1, min: 11.5, max: 24, eg: 18, egF: 15, whole: 2, keep: "18.0" }, both: { name: "Wrist", what: "wrist" } },
     ankle: { lb: { unit: "in", step: 0.1, min: 6, max: 13, eg: 8.8, egF: 8.3, whole: 1, keep: "8.8" }, kg: { unit: "cm", step: 0.1, min: 15.5, max: 33, eg: 22, egF: 21, whole: 2, keep: "22.0" }, both: { name: "Ankle", what: "ankle" } },
     fat: { lb: { unit: "%", mark: 0.62, step: 1, min: 5, max: 40, eg: 10, egF: 20, whole: 2, say: function (n) { return Dial.format(n) + "%"; } }, both: { name: "Target body fat at your peak", what: "target body fat" } },
+    body: { lb: { unit: "lb", step: 1, min: 66, max: 660, eg: 180, egF: 150 }, kg: { unit: "kg", step: 1, min: 30, max: 300, eg: 82, egF: 68 }, both: { name: "Bodyweight", what: "bodyweight" } },
+    // the age groups the strength levels go by: a stop for each, as below
+    age: { lb: { unit: "", step: 1, min: 0, max: 5, eg: 0, major: 1, fine: 5, pitch: 84, fixed: true, words: ["Under 35", "35–44", "45–54", "55–64", "65–74", "75+"],
+      label: function (n) { return KINDS.age.lb.words[n]; }, say: function (n) { return KINDS.age.lb.words[n].replace("Under", "under"); } }, both: { name: "Age", what: "age" } },
     // four answers, not a number: the same ruler with a stop for each
     years: { lb: { unit: "", step: 1, min: 0, max: 3, eg: 1, major: 1, fine: 5, pitch: 84, fixed: true, words: ["Under 1 year", "1–2 years", "2–3 years", "3+ years"],
       label: function (n) { return ["Under 1", "1–2", "2–3", "3+"][n]; }, say: function (n) { return KINDS.years.lb.words[n]; } }, both: { name: "Years of proper training", what: "years of training" } }
@@ -60,7 +64,12 @@
     return Dial.attach(host, { boxes: [group], now: function () { return state("years", false, group.dataset.value ? +group.dataset.value : NaN); }, put: function (s) { pick(group, s.weight); } });
   }
 
-  var api = { state: state, set: set, height: height, length: function (host, box, units, kind, woman) { return one(host, kind, box, units, null, woman); }, fat: function (host, box, woman) { return one(host, "fat", box, null, function () { return { min: woman() ? 8 : 5 }; }, woman); }, years: years };
+  // a list whose first line is "none yet": a stop for each of the others
+  function age(host, list) {
+    return Dial.attach(host, { boxes: [list], now: function () { return state("age", false, list.selectedIndex > 0 ? list.selectedIndex - 1 : NaN); }, put: function (s) { list.selectedIndex = s.weight + 1; list.dispatchEvent(new Event("input", { bubbles: true })); } });
+  }
+
+  var api = { state: state, set: set, height: height, length: function (host, box, units, kind, woman) { return one(host, kind, box, units, null, woman); }, fat: function (host, box, woman) { return one(host, "fat", box, null, function () { return { min: woman() ? 8 : 5 }; }, woman); }, years: years, age: age };
   global.DialFields = api;
   if (typeof module === "object" && module.exports) module.exports = api;
 })(typeof window === "undefined" ? globalThis : window);

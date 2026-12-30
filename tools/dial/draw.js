@@ -5,7 +5,7 @@
 const fs = require("fs"), path = require("path"), ROOT = path.join(__dirname, "../..");
 const Dial = require(path.join(ROOT, "assets/js/dial.js")), Fields = require(path.join(ROOT, "assets/js/dial-fields.js"));
 const PAGES = {
-  "1-rep-max-calculator": { "set-dial": { ...Fields.state("set", false, NaN), reps: 5, repsSet: false } },
+  "1-rep-max-calculator": { "set-dial": { ...Fields.state("set", false, NaN), reps: 5, repsSet: false }, "bw-dial": Fields.state("body"), "age-dial": Fields.state("age") },
   "muscle-gain-potential-calculator": { "height-dial": Fields.state("height"), "wrist-dial": Fields.state("wrist"), "ankle-dial": Fields.state("ankle"), "tbf-dial": Fields.state("fat", false, 10), "years-dial": Fields.state("years") },
 };
 const stale = [], check = process.argv[2] === "check";

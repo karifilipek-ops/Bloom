@@ -1,7 +1,7 @@
 // Browser test: what the calculators do with your answers. Switching units converts the numbers, a changed answer clears the
 // old result, the strength levels agree with the table, no calorie target goes below BMR, and no result widens a phone's page.
 //   npm ci, then node tests/answers.browser.js
-const { chromium } = require("playwright"), { shut } = require("./lib/orm-sheet.js");
+const { chromium } = require("playwright");
 const fs = require("fs"), path_ = require("path"), ROOT = path_.join(__dirname, ".."), BASE = "https://www.bodymath.io";
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; if (process.env.VERBOSE) console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
@@ -32,7 +32,7 @@ const PAGES = {
   const write = async (p, id, v) => { const b = p.locator("#" + id); if (await b.isVisible()) return b.fill(v); await b.evaluate((e, x) => { e.value = x; e.dispatchEvent(new Event("input", { bubbles: true })); }, v); };
   const fill = async (p, o) => { for (const [k, v] of Object.entries(o)) await write(p, k, v); };
   const read = (p, o) => p.evaluate((ids) => Object.fromEntries(ids.map((i) => [i, document.getElementById(i).value])), Object.keys(o));
-  const go = async (p) => { await p.click('#form button[type="submit"]'); await p.waitForTimeout(60); await shut(p); };
+  const go = async (p) => { await p.click('#form button[type="submit"]'); await p.waitForTimeout(60); };
   const shown = (p) => p.locator("#results").isVisible();
   const slide = (p, id, v) => p.evaluate(([i, x]) => { const e = document.getElementById(i); e.value = x; e.dispatchEvent(new Event("input", { bubbles: true })); }, [id, v]);
 
@@ -66,7 +66,7 @@ const PAGES = {
       const q = await open(dir, w); for (const s of c.set || []) await pick(q, ...s);
       await fill(q, c.fill); const level = dir.startsWith("1-rep"); if (level) { await fill(q, { weight: "655" }); await pick(q, "lift", "deadlift"); }
       if (u === "metric") await pick(q, "units", u); await go(q);
-      if (level) { await pick(q, "sex", "m"); await q.selectOption("#age", "1"); await q.fill("#bw", u === "metric" ? "199.5" : "440"); await q.click("#lvl-go"); await q.evaluate(() => document.querySelectorAll("#lvl details").forEach((d) => { d.open = true; })); }
+      if (level) { await pick(q, "sex", "m"); await write(q, "age", "1"); await write(q, "bw", u === "metric" ? "199.5" : "440"); await q.click("#lvl-go"); await q.evaluate(() => document.querySelectorAll("#lvl details").forEach((d) => { d.open = true; })); }
       ok(await shown(q) && await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll("#results .tbl-wrap")].every((t) => !t.offsetParent || t.scrollWidth <= t.clientWidth + 1)), `${dir}: fits ${w}px in ${u}`); await q.context().close();
     } }
   };
@@ -86,7 +86,7 @@ const PAGES = {
         for (const s of c.set || []) await pick(p, ...s); await fill(p, c.fill); const bad = [];
         for (const y of [0.15, 0.5, 0.85]) { await p.evaluate((f) => { const b = document.querySelector('#form button[type="submit"]').getBoundingClientRect(); window.scrollBy(0, b.top - innerHeight * f); }, y);
           await p.evaluate(() => document.querySelector('#form button[type="submit"]').click()); await p.waitForTimeout(80);
-          const v = await p.evaluate(() => { const sheet = document.querySelector("#orm-sheet[open]"), e = sheet ? document.getElementById("orm-chart") : document.querySelector("#results .big.main .v") || document.querySelector("#results .v"), r = e.getBoundingClientRect(); if (sheet) { sheet.querySelector(".orm-x").click(); return [Math.round(r.top), Math.round(r.top + r.height * 0.42), innerHeight]; } return [Math.round(r.top), Math.round(r.bottom), innerHeight]; }); if (v[0] < 0 || v[1] > v[2]) bad.push([y, ...v]); }
+          const v = await p.evaluate(() => { const g = document.getElementById("orm-chart"), r = (g || document.querySelector("#results .big.main .v") || document.querySelector("#results .v")).getBoundingClientRect(); return [Math.round(r.top), Math.round(g ? r.top + r.height * 0.42 : r.bottom), innerHeight]; }); if (v[0] < 0 || v[1] > v[2]) bad.push([y, ...v]); }
         ok(!bad.length, `${d}: ${w}x${h} the number is on screen ${JSON.stringify(bad)}`); await p.context().close(); }
     },
     async "the distance unit on the 12-minute run"() {
@@ -110,10 +110,10 @@ const PAGES = {
               const rungs = [...document.querySelectorAll("#lvl-rungs li")].reverse().map((x) => parseFloat(x.lastChild.textContent.replace(/,/g, ""))).filter((x) => x), me = q("#lvl-rungs .me"), at = +$("lvl").style.getPropertyValue("--at") * (me && me.firstChild.textContent === "Untrained" ? 6 : 5);
               const step = Math.max(0, N.indexOf(want)), spot = at > step && at < step + 1 && (d !== under || !/^1 lb/.test(line) || at > step + 0.85);      // the "You" tag is inside its own step
               out.push([lvl === want && !/^0 /.test(line) && (d !== under || line.startsWith(-under + " ")) && String(rungs) === String(table[k]) && (me ? me.firstChild.textContent : "Untrained") === want && spot, l, table[k][i] + d, lvl, line, at]); })); });
-            return out; }, [sex, bw]); await shut(p);
+            return out; }, [sex, bw]);
           r.forEach((x) => { n++; if (!x[0]) wrong.push([u, sex, bw, ...x.slice(1)]); }); } }
       ok(n === 900 && !wrong.length, `strength: ${n} lifts on and just under the ladder's numbers, ${wrong.length} wrong ${JSON.stringify(wrong.slice(0, 3))}`);
-      const lvl = () => p.innerText("#r-level"); await pick(p, "units", "imperial"); await pick(p, "lift", "squat"); await write(p, "weight", "225"); await go(p); await p.click("#lvl-edit"); await pick(p, "sex", "m"); await p.selectOption("#age", "1"); await p.fill("#bw", "180"); await p.click("#lvl-go");
+      const lvl = () => p.innerText("#r-level"); await pick(p, "units", "imperial"); await pick(p, "lift", "squat"); await write(p, "weight", "225"); await go(p); await p.click("#lvl-edit"); await pick(p, "sex", "m"); await write(p, "age", "1"); await write(p, "bw", "180"); await p.click("#lvl-go");
       eq(await lvl(), "Novice", "strength: 225 lb at 180"); await pick(p, "units", "metric"); await go(p); eq(await lvl(), "Novice", "strength: the same lift in kg"); eq(await p.inputValue("#bw"), "81.6", "strength: bodyweight follows the units"); await p.context().close();
     },
     async "strength: the questions, the level, and back"() {
@@ -127,23 +127,23 @@ const PAGES = {
       for (const l of ["squat", "bench", "deadlift"]) { await pick(p, "lift", l); await write(p, "weight", "1250"); await go(p); ok(!await shown(p), "1RM: 1,250 lb " + l + " is a typo"); } await pick(p, "lift", "other");
       const bad = []; for (const [w, r] of [["185", "5"], ["315", "5"], ["405", "2"], ["95", "10"], ["132", "7"]]) { await write(p, "weight", w); await pick(p, "reps", r); await go(p); const row = await p.innerText("#r-table tr.hl td"); if (row !== w + " lb") bad.push([w, r, row]); }
       eq(bad, [], "1RM: the table's row for your set says what you lifted");
-      await write(p, "weight", "225"); await pick(p, "reps", "5"); await pick(p, "lift", "bench"); await go(p); eq([await part(), await p.innerText("#results .big.main .k")], ["lvl-ask", "BENCH 1-REP MAX"], "strength: a lift with levels asks about you");
+      await write(p, "weight", "225"); await pick(p, "reps", "5"); await pick(p, "lift", "bench"); await go(p); eq([await part(), await p.innerText("#orm-name")], ["lvl-ask", "Bench Press"], "strength: a lift with levels asks about you");
       await p.click("#lvl-go"); eq(await err("#lvl"), "Please pick male or female.", "strength: no gender, no level"); await pick(p, "sex", "m");
-      await p.click("#lvl-go"); eq([await part(), await err("#lvl")], ["lvl-ask", "Please enter your bodyweight."], "strength: no bodyweight, no level");
-      for (const x of ["5", "1000"]) { await p.fill("#bw", x); await p.click("#lvl-go"); ok(await part() === "lvl-ask" && /between 66 and 660 lb/.test(await p.innerText("#lvl .form-error")), "strength: " + x + " lb is a typo"); }
-      await p.fill("#bw", "180"); await p.click("#lvl-go"); eq([await part(), await err("#lvl")], ["lvl-ask", "Please pick your age."], "strength: no age, no level"); await p.selectOption("#age", "1");
-      await p.press("#bw", "Enter"); eq([await part(), await p.innerText("#r-level"), await p.innerText("#r-level-s"), await p.innerText("#lvl-who")], ["lvl-out", "Intermediate", "17 lb to Advanced", "Male, 180 lb, under 35"], "strength: Enter gives the level");
+      await p.click("#lvl-go"); eq([await part(), (await err("#lvl")).replace(/\u00a0/g, " ")], ["lvl-ask", "Please set your bodyweight. If 180 lb is right, tap it."], "strength: no bodyweight, no level");
+      for (const x of ["5", "1000"]) { await write(p, "bw", x); await p.click("#lvl-go"); ok(await part() === "lvl-ask" && /between 66 and 660 lb/.test(await p.innerText("#lvl .form-error")), "strength: " + x + " lb is a typo"); }
+      await write(p, "bw", "180"); await p.click("#lvl-go"); eq([await part(), (await err("#lvl")).replace(/\u00a0/g, " ")], ["lvl-ask", "Please set your age. If under 35 is right, tap it."], "strength: no age, no level"); await write(p, "age", "1");
+      await p.click("#lvl-go"); eq([await part(), await p.innerText("#r-level"), await p.innerText("#r-level-s"), await p.innerText("#lvl-who")], ["lvl-out", "Intermediate", "17 lb to Advanced", "Male, 180 lb, under 35"], "strength: and then the level");
       await pick(p, "lift", "deadlift"); ok(!await shown(p), "strength: another lift clears it"); await go(p); eq([await part(), await p.innerText("#r-lvl-lift"), await p.innerText("#r-level")], ["lvl-out", "Deadlift", "Beginner"], "strength: and it isn't asked again");
       await p.click("#lvl-edit"); eq([await part(), await p.inputValue("#bw"), await shown(p)], ["lvl-ask", "180", true], "strength: Change keeps the answers");
       await p.click("#lvl-go"); await p.click(".next-card"); await p.waitForURL("**/muscle-gain-potential-calculator/"); await p.waitForTimeout(500); await p.goBack(); await p.waitForTimeout(900);
       eq([await shown(p), await part(), await p.innerText("#r-1rm"), await p.innerText("#r-level"), await p.inputValue("#weight")], [true, "lvl-out", "253", "Beginner", "225"], "1RM: Back brings the result back");
       await p.reload(); await p.waitForTimeout(900); eq([await shown(p), await part(), await p.innerText("#lvl-who")], [true, "lvl-out", "Male, 180 lb, under 35"], "1RM: a reload keeps it too");
       await p.evaluate(() => scrollTo(0, 60)); await pick(p, "reps", "3"); await go(p); await p.waitForTimeout(900);
-      ok(await p.evaluate(() => { const r = document.getElementById("lvl-card").getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }), "1RM: calculating again brings the level into view too");
-      await p.click("#lvl-edit"); await p.fill("#bw", "66"); await p.click("#lvl-go"); eq(await part(), "lvl-out", "strength: 66 lb, the smallest it names, is allowed");
-      await p.click("#lvl-edit"); await p.fill("#bw", "180"); await p.selectOption("#age", "0.74"); await p.click("#lvl-go"); await pick(p, "reps", "1"); await write(p, "weight", "500"); await go(p);
+      ok(await p.evaluate(() => { const r = document.querySelector(".orm").getBoundingClientRect(), l = document.getElementById("lvl-h").getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && l.bottom <= innerHeight; }), "1RM: calculating again brings the graph into view, with the level under it");
+      await p.click("#lvl-edit"); await write(p, "bw", "66"); await p.click("#lvl-go"); eq(await part(), "lvl-out", "strength: 66 lb, the smallest it names, is allowed");
+      await p.click("#lvl-edit"); await write(p, "bw", "180"); await write(p, "age", "0.74"); await p.click("#lvl-go"); await pick(p, "reps", "1"); await write(p, "weight", "500"); await go(p);
       eq([await p.innerText("#r-level"), await p.innerText("#r-level-m")], ["Elite", "About the top 10% of drug-free competitive powerlifters, adjusted for your age"], "strength: an older lifter's level says it's adjusted for age");
-      await p.click("#lvl-edit"); await p.fill("#bw", "180"); await p.selectOption("#age", "1"); await p.click("#lvl-go"); await pick(p, "units", "metric"); await pick(p, "lift", "bench"); await write(p, "weight", "100"); await go(p);
+      await p.click("#lvl-edit"); await write(p, "bw", "180"); await write(p, "age", "1"); await p.click("#lvl-go"); await pick(p, "units", "metric"); await pick(p, "lift", "bench"); await write(p, "weight", "100"); await go(p);
       eq(await p.evaluate(() => [...document.querySelectorAll("#lvl-rungs li")].filter((l) => { const w = (e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }; return w(l.lastChild).left - w(l.firstChild).right < 6; }).map((l) => l.textContent)), [], "strength: a level's name and weight never touch, in kg");
       await p.context().close();
     },
