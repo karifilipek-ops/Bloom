@@ -1314,7 +1314,8 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
     await p.goto(m.BASE + "/profile/"); await sleep(2800);
     await colourIs(p, ".mb-sechead a", A3F.INK, "Profile section links (.mb-sechead a, was #6e5eae)");
-    await colourIs(p, ".pf-plus", A3F.INK, "Profile '+' (.pf-plus, was #6e5eae)");
+    await colourIs(p, ".pf-statlist .pf-plus", "#ffffff", "Your stats '+' (.pf-plus) on its dark panel (Tony, Dec 30)");
+    ok(await probeIn(p, "main", '<a class="pf-gcol pf-gset" href="#"><span class="pf-gv pf-plus">+</span></a>', ".pf-gset .pf-plus") === A3F.INK, "a goal not yet set: its '+' is Midnight Ink (was #6e5eae)");
     await colourIs(p, ".pf-gk", A3F.DUSK, "Profile goal labels (--mb-muted, was #5d5a78)");
     ok(await probeIn(p, "main", '<a class="pf-gcol pf-gset" href="#"><span class="pf-gu">lb</span></a>', ".pf-gset .pf-gu") === A3F.INK, "a goal not yet set: .pf-gset .pf-gu is Midnight Ink (was #6e5eae)");
     await colourIs(p, ".mb-tab:not([aria-current='page'])", A3F.DUSK, "Profile: tab labels Dusk Ink");

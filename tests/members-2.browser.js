@@ -853,6 +853,39 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     ok(!m.errors.length, "keyboard: no page errors " + m.errors.join("; "));
     await m.ctx.close();
   }
+  for (const reduced of [false, true]) {
+    // Tony, Dec 30: the chosen character smiles (its tile and the big preview), at once; the others are neutral. Read from
+    // the canvases themselves: each is compared with BMCharacters.draw in the face it should have.
+    const m = await member(b, { seed: "established", reduced }); const p = m.page, tag = "happy when chosen" + (reduced ? " (reduced motion)" : "") + ": ";
+    const faces = () => p.evaluate(() => {
+      const C = window.BMCharacters, on = document.querySelector("[data-char][aria-checked=true]").dataset.char, options = {};
+      document.querySelectorAll("[data-opt][aria-checked=true]").forEach((x) => { options[x.dataset.opt] = x.dataset.val; });
+      const px = (cv) => cv.getContext("2d").getImageData(0, 0, cv.width, cv.height).data.join();
+      const face = (cv, id) => ["neutral", "happy", "blink", "effort"].filter((ex) => { const c = document.createElement("canvas"); c.width = cv.width; c.height = cv.height; C.draw(c.getContext("2d"), { id, options: id === on ? options : {} }, ex); return px(c) === px(cv); }).join("|") || "?";
+      const out = { big: face(document.querySelector("#pf-avatar canvas"), on) };
+      document.querySelectorAll("[data-art]").forEach((e) => { out[e.dataset.art] = face(e.querySelector("canvas"), e.dataset.art); });
+      return JSON.stringify(out);
+    });
+    const want = (id) => JSON.stringify({ big: "happy", tiny: id === "tiny" ? "happy" : "neutral", kiki: id === "kiki" ? "happy" : "neutral", oobi: id === "oobi" ? "happy" : "neutral" });
+    const boxes = () => p.$$eval("[data-art] canvas", (c) => c.map((x) => { const r = x.getBoundingClientRect(); return [r.x, r.y + scrollY, r.width, r.height].map((v) => v.toFixed(1)).join(); }).join(" "));
+    await p.goto(m.BASE + "/profile/character/"); await sleep(2400);
+    ok((await faces()) === want("tiny"), tag + "on opening, the saved one smiles " + (await faces()));
+    const at = await boxes();
+    for (const id of ["kiki", "oobi"]) {
+      await p.evaluate((x) => document.querySelector("[data-char=" + x + "]").click(), id);
+      ok((await faces()) === want(id), tag + id + " smiles in the same step as the tap, the last one stops " + (await faces()));
+    }
+    ok((await boxes()) === at, tag + "no tile's figure moves or changes size");
+    await p.locator("[data-opt=body][aria-checked=false]").first().click();
+    ok((await faces()) === want("oobi"), tag + "a colour keeps the smile " + (await faces()));
+    await p.reload(); await sleep(2400);
+    ok((await faces()) === want("oobi"), tag + "and so does coming back to the draft " + (await faces()));
+    await p.click("[data-act=save]"); await sleep(2800);
+    const saved = m.db.profiles[0].character;
+    ok((await faces()) === want("oobi") && Object.keys(saved).sort().join() === "id,items,options" && saved.id === "oobi" && !/happy|expression/.test(JSON.stringify(saved)), tag + "still smiling after a save; the face isn't saved " + JSON.stringify(saved));
+    ok(!m.errors.length, tag + "no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  }
   for (const width of [390, 360]) {
     const { targets48 } = require("./lib/hitbox");
     const PT = require("./lib/pending").pendingTracker(ok, "members");   // controls waiting on approval A3b / A3c, with a stale check

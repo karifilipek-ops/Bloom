@@ -389,10 +389,23 @@ const dbRules = { weight_log: (row, op) => {
     ok(rm === 358, "Profile: the room is at its original size on a 390 px phone (" + rm + " px box)");
     await p.evaluate(() => scrollTo(0, 1e6)); await sleep(300);
     ok(pf.rows === 5 && pf.wcard <= pf.tabs, "Profile: on arrival the chart and Log today's weight end above the tabs (" + Math.round(pf.wcard) + " ≤ " + Math.round(pf.tabs) + "); five stat rows");
-    const sc = await p.evaluate(() => ({ end: document.querySelector("#profile .mb-page > :last-child").getBoundingClientRect().bottom + 4, tabs: document.querySelector(".mb-tabs").getBoundingClientRect().top,
+    const sc = await p.evaluate(() => ({ end: document.querySelector("#profile .mb-page > :last-child").getBoundingClientRect().bottom + 6, tabs: document.querySelector(".mb-tabs").getBoundingClientRect().top,
       tiny: document.querySelector(".site-footer .peek-guy").getBoundingClientRect().top, links: document.querySelector(".site-footer .bm-legal").getBoundingClientRect().bottom, figures: document.querySelectorAll(".site-footer .peek-guy").length, navs: document.querySelectorAll(".bm-legal").length }));
     ok(sc.figures === 1 && sc.navs === 1 && sc.tiny - sc.end >= 24 && sc.tiny - sc.end <= 70, "Profile: scrolled to the end, the site's footer (one Tiny, one set of legal links) starts " + Math.round(sc.tiny - sc.end) + " px under the last section (24-70)");
     ok(sc.tabs - sc.links >= 20 && sc.tabs - sc.links <= 32, "Profile: and its links end " + Math.round(sc.tabs - sc.links) + " px above the tabs (20-32)");
+    // Tony, Dec 30: Your stats is a dark panel with the sky's stars in it, readable in every row; the weight card is a standard card
+    const look = await p.evaluate(() => {
+      const rgb = (c) => (c.match(/[\d.]+/g) || []).map(Number), lum = (c) => { const f = (x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+      const list = document.querySelector(".pf-statlist"), bg = rgb(getComputedStyle(list).backgroundColor), low = [];
+      list.querySelectorAll(".mb-row, .mb-rl, .mb-rv, .mb-rv small, .pf-plus, svg").forEach((e) => { const r = (lum(rgb(getComputedStyle(e).color)) + .05) / (lum(bg) + .05); if (r < 7) low.push((e.getAttribute("class") || e.tagName) + " " + r.toFixed(1)); });
+      const pane = list.querySelector("canvas.sky-pane"), c = pane && pane.getContext("2d").getImageData(0, 0, pane.width, pane.height).data, seen = new Set();
+      if (c) for (let i = 0; i < c.length; i += 4) seen.add(c[i] << 16 | c[i + 1] << 8 | c[i + 2]);
+      const of = (s) => { const x = getComputedStyle(document.querySelector(s)); return [x.backgroundColor, x.borderColor, x.borderWidth, x.borderRadius, x.boxShadow].join(" / "); };
+      return { bg: bg.join(), low, colours: seen.size, panes: list.querySelectorAll(".sky-pane").length, w: of("#mb-wcard"), g: of(".pf-goalrow") };
+    });
+    ok(look.bg === "29,27,46" && !look.low.length, "Your stats: the dark panel, its words, icons, chevrons and + at 7:1 or better" + (look.low.length ? " " + look.low.join(" | ") : ""));
+    ok(look.panes === 1 && look.colours > 2, "Your stats: one night sky painted inside it, stars and all (" + look.colours + " colours)");
+    ok(look.w === look.g, "the weight card has Current goals' background, border, corners and lip (" + look.w + ")");
     await p.evaluate(() => scrollTo(0, 0)); await sleep(200);
     ok(pf.card <= 222, "Profile: the weight card is " + Math.round(pf.card) + " px (was 234)");
     ok(pf.bg === "rgb(255, 255, 255)", "the tab bar is opaque");
