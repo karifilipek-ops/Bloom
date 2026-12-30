@@ -35,7 +35,7 @@ html body .bm-signin input.bm-si-input[aria-invalid="true"] { border: 2px solid 
 html body .bm-signin input.bm-si-code { font-size: 28px; letter-spacing: .4em; text-align: center; padding-left: calc(12px + .4em); font-variant-numeric: tabular-nums; }
 .bm-si-sent { font-family: var(--vt-native, monospace); font-size: 19px; line-height: 1.3; color: var(--si-soft); overflow-wrap: anywhere; }
 .bm-si-sent b { font-weight: 400; color: var(--si-ink); }
-.bm-si-err { font-family: var(--vt-native, monospace); font-size: 19px; line-height: 1.25; color: var(--si-red); }
+.bm-signin .bm-si-err { margin: 0; font-family: var(--vt-native, monospace); font-size: 19px; line-height: 1.25; color: var(--si-red); }      /* red on every page: Profile's own paragraphs are grey */
 .bm-si-err:empty { display: none; }
 .bm-si-form .bm-si-go { margin-top: 4px; }
 .bm-si-more { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 16px; margin-top: 2px; }

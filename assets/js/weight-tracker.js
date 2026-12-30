@@ -613,6 +613,10 @@
     mountRuler();
     var where = root.querySelector("[data-signin]");
     if (where && A.mountSignIn) A.mountSignIn(where, { context: "weight" });
+    drawPictures();
+  }
+  // What is drawn to the page's width: again when that changes, on the same HTML (what afterRender puts in the page would be there twice)
+  function drawPictures() {
     var base = chartBase();
     var demo = root.querySelector("#wt-demo-chart");
     if (demo) { var dd = demoDays(); CH.draw(demo, Object.assign({}, base, { days: dd.days, swing: ui.demo === "trend" ? dd.swing : null, showTrend: ui.demo === "trend", showRaw: true, interactive: true, label: C.demoLabel })); }
@@ -1082,7 +1086,7 @@
     if (e.target.getAttribute && e.target.getAttribute("aria-invalid")) { e.target.removeAttribute("aria-invalid"); e.target.removeAttribute("aria-describedby"); }
   });
   var lastW = window.innerWidth;                           // so the first address-bar resize doesn't redraw the chart mid-scroll
-  window.addEventListener("resize", function () { if (Math.abs(window.innerWidth - lastW) > 30 && res) { lastW = window.innerWidth; afterRender(); } });
+  window.addEventListener("resize", function () { if (Math.abs(window.innerWidth - lastW) > 30 && res) { lastW = window.innerWidth; drawPictures(); } });
 
   // ---------- start ----------
   var lastUser, loaded = false;
