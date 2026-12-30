@@ -378,13 +378,21 @@
 
       // What leaves fades, the page changes while nothing shows, what arrives rises (DESIGN.md, "Steps inside one tool").
       // Everything below glides to its new place instead of jumping. `move` is false when the whole result is only just appearing.
-      var PARTS = ["lvl-none", "lvl-ask", "lvl-out"], turn = 0, box = $("lvl");
+      var PARTS = ["lvl-none", "lvl-ask", "lvl-out"], turn = 0, box = $("lvl"), swapped = -1e4, tapped = [0, 0];
+      // The second half of a double tap is not a press on what has just come up under the finger.
+      ["pointerdown", "click"].forEach(function (kind) {
+        results.addEventListener(kind, function (e) {
+          if (kind === "click" && !e.detail) return;      // the keyboard
+          if (e.timeStamp - swapped < 500 && Math.hypot(e.clientX - tapped[0], e.clientY - tapped[1]) < 40) { e.stopImmediatePropagation(); e.preventDefault(); }
+          else if (kind === "click") tapped = [e.clientX, e.clientY];
+        }, true);
+      });
       var EASE = "cubic-bezier(.22, 1, .36, 1)";
       function swap(part, move, then) {
         var old = PARTS.filter(function (p) { return !$(p).hidden; })[0], me = ++turn;
         var still = !box.animate || calm();
         PARTS.concat("lvl").forEach(function (p) { if ($(p).getAnimations) $(p).getAnimations().forEach(function (a) { a.cancel(); }); });
-        function change() { PARTS.forEach(function (p) { $(p).hidden = p !== part; }); }
+        function change() { PARTS.forEach(function (p) { $(p).hidden = p !== part; }); if (move) swapped = performance.now(); }
         if (!move || still || old === part) { change(); if (part === "lvl-out") climb(still); if (then) then(); return; }
         var out = $(old).animate([{ opacity: 1 }, { opacity: 0 }], { duration: 130, easing: "ease-out", fill: "forwards" });
         out.onfinish = function () {
