@@ -61,6 +61,36 @@ const WATCH = () => addEventListener("pagereveal", (e) => {
   }).catch(() => { t.kind = "skipped"; t.done = true; });
 });
 
+// The tracker's card on the move (it is drawn in two pieces while its chart grows with the scroll, and the card's own box is
+// see-through then): on every frame the surface is opaque, with an edge and a lip, and it is the card's at the card's end of
+// the trip. __hold walks the trip through from end to end and then stops it at one moment (ms), for a picture.
+const SOLID = () => addEventListener("pagereveal", (e) => {
+  if (!e.viewTransition) return;
+  const at = sessionStorage.getItem("__hold"), t = window.__solid = { frames: 0, bad: [], ends: [], held: false, done: false }; sessionStorage.removeItem("__hold");
+  const ink = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  const rgba = (c) => { ink.clearRect(0, 0, 1, 1); ink.fillStyle = "#000"; ink.fillStyle = c; ink.fillRect(0, 0, 1, 1); return [...ink.getImageData(0, 0, 1, 1).data]; };
+  const look = () => {
+    const c = getComputedStyle(document.documentElement, "::view-transition-group(bm-surface)"), lip = c.boxShadow.match(/^(.*?\)) 0px ([\d.]+)px/);
+    return { bg: rgba(c.backgroundColor), edge: rgba(c.borderTopColor), w: parseFloat(c.borderTopWidth), lip: rgba(lip ? lip[1] : "transparent"), drop: lip ? +lip[2] : 0, opacity: +c.opacity };
+  };
+  const mine = () => document.getAnimations().filter((a) => a.effect && (/^::view-transition/.test(a.effect.pseudoElement || "") || a.effect.target.closest(".brand-mark, .brand > h1")));
+  const check = () => {
+    const l = look(), foot = document.querySelector(".wt-trend .wt-foot"); t.frames++; t.ends = [t.ends[0] || l, l];
+    if (l.bg[3] < 255 || Math.min(...l.bg) < 244 || l.edge[3] < 255 || l.w < .9 || l.lip[3] < 255 || l.drop < 3.9 || l.opacity < 1) t.bad.push(JSON.stringify(l));
+    if (foot && getComputedStyle(foot).boxShadow !== "none") t.bad.push("its lower piece draws a second edge and lip inside it");
+  };
+  const step = () => {
+    if (t.done) return;
+    if (mine().some((a) => a.effect.pseudoElement === "::view-transition-group(bm-surface)")) check();
+    requestAnimationFrame(step);
+  };
+  e.viewTransition.ready.then(() => requestAnimationFrame(() => {
+    if (at !== null) { const to = (ms) => mine().forEach((a) => { a.pause(); a.currentTime = ms; }); for (let ms = 0; ms < 1000; ms += 40) { to(ms); check(); } to(+at); window.__go = () => mine().forEach((a) => a.play()); requestAnimationFrame(() => requestAnimationFrame(() => { t.held = true; })); }
+    step();
+  }), () => { t.bad.push("no trip"); t.held = t.done = true; });
+  e.viewTransition.finished.then(() => { t.done = true; });
+});
+
 (async () => {
   const browser = await chromium.launch();
   const list = await (async () => { const c = await browser.newContext(), p = await c.newPage(); await serve(c); await p.goto(BASE + "/"); await p.waitForTimeout(500); const l = await p.$$eval("main.home > .panel a[href]", (a) => a.filter((x) => !x.hidden && x.origin === location.origin).map((x) => x.pathname)); await c.close(); return l; })();
@@ -92,10 +122,66 @@ const WATCH = () => addEventListener("pagereveal", (e) => {
     }
     await ctx.close();
   };
+  // The tracker's card: in and back by every way there is, from the top and with the chart grown by the scroll.
+  const TRACKER = "/trending-weight-tracker/";
+  const card = async (width) => {
+    const tag = `${TRACKER}, its card at ${width}px`, ctx = await browser.newContext(width < 500 ? { viewport: { width, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true } : { viewport: { width, height: 900 }, deviceScaleFactor: 1 });
+    await serve(ctx); const p = await ctx.newPage(), eye = await browser.newPage(); await p.addInitScript(SOLID);
+    // how many pixels of two pictures of the card are plainly different (the corners' own smoothing is not)
+    const differ = (a, b) => eye.evaluate(async ([a, b]) => { const read = async (d) => { const i = new Image(); i.src = "data:image/png;base64," + d; await i.decode(); const c = document.createElement("canvas"); c.width = i.width; c.height = i.height; const x = c.getContext("2d"); x.drawImage(i, 0, 0); return x.getImageData(0, 0, c.width, c.height).data; };
+      const A = await read(a), B = await read(b); let n = 0; for (let i = 0; i < A.length; i += 4) if (Math.max(Math.abs(A[i] - B[i]), Math.abs(A[i + 1] - B[i + 1]), Math.abs(A[i + 2] - B[i + 2])) > 24) n++; return n; }, [a.toString("base64"), b.toString("base64")]);
+    const box = () => p.evaluate(() => { const c = document.querySelector(".wt-trend").getBoundingClientRect(), f = document.querySelector(".wt-trend .wt-foot").getBoundingClientRect(); return { x: Math.round(c.left), y: Math.round(c.top), width: Math.round(c.width), height: Math.round(f.bottom - c.top) + 5 }; });
+    const wait = (f) => p.waitForFunction(f, null, { timeout: 15000 });
+    const end = async (what, white) => {      // the surface through the whole trip, and at the card's end of it
+      const t = await p.evaluate(() => window.__solid), l = t.ends[white === "last" ? 1 : 0];
+      ok(t.frames > 25 && !t.bad.length, `${tag}, ${what}: the moving card is opaque, with its edge and its lip, on every frame (${t.frames} frames)\n        ` + t.bad.slice(0, 3).join("\n        "));
+      ok(!!l && Math.min(...l.bg) >= 254, `${tag}, ${what}: the moving card is the card's own white where it meets it (${l && l.bg})`);
+    };
+    const into = async (what, go) => {        // held on its last frame, then let go: the real card takes over and nothing changes
+      await p.evaluate(() => sessionStorage.setItem("__hold", "999.9")); await go(); await wait(() => window.__solid && window.__solid.held && document.querySelector(".wt-foot"));
+      await p.waitForTimeout(400); const clip = await box(), a = await p.screenshot({ clip });
+      await end(what, "last"); await p.evaluate(() => window.__go && window.__go()); await wait(() => window.__solid.done); await p.waitForTimeout(500);
+      const n = await differ(a, await p.screenshot({ clip })); ok(n < 40, `${tag}, ${what}: nothing changes when the real card takes over (${n} pixels do)`);
+    };
+    const home = async (what, y, go) => {     // held on its first frame: the card is as it stood on the page being left
+      await p.evaluate((y) => scrollTo(0, y), y); await p.waitForTimeout(500); const clip = await box(), a = await p.screenshot({ clip });
+      await p.evaluate(() => sessionStorage.setItem("__hold", "0")); await go(); await wait(() => window.__solid && window.__solid.held && location.pathname === "/");
+      const n = await differ(a, await p.screenshot({ clip })); ok(n < 40, `${tag}, ${what}: the first frame shows the card as it was (${n} pixels differ)`);
+      await p.evaluate(() => window.__go && window.__go()); await wait(() => window.__solid.done); await end(what, "first"); await p.waitForTimeout(300);
+    };
+    const tap = () => p.evaluate((h) => document.querySelector(`main.home > .panel a[href="${h}"]`).click(), TRACKER), all = () => p.evaluate(() => document.querySelector(".site-header a.alltools").click());
+    await p.goto(BASE + "/"); await p.waitForTimeout(1500);
+    await into("in", tap); await home("Back to all tools", 0, all);
+    await p.evaluate(() => scrollTo(0, 200)); await p.waitForTimeout(300);
+    await into("in from a scrolled home", tap); await home("browser Back with the chart grown", 60, () => p.goBack()); await into("Forward to the grown chart", () => p.goForward());
+    await home("Back to all tools with the chart grown", 60, all);
+    await p.evaluate(() => sessionStorage.clear()); await p.goto(BASE + TRACKER); await p.waitForTimeout(1500); await home("home from a shared link", 0, all);
+    // weigh-ins kept on this device: the "Saved on this device" box, as wide as the card, goes behind it without sticking out of its sides
+    if (width < 500) {
+      await p.evaluate(() => { localStorage.setItem("bm.weighins", JSON.stringify(Array.from({ length: 20 }, (x, i) => ({ date: new Date(Date.now() - (19 - i) * 864e5).toISOString().slice(0, 10), weight: 190 - i * .2, unit: "lb", tags: [], note: "" })))); sessionStorage.clear(); });
+      await p.goto(BASE + TRACKER); await p.waitForTimeout(1500); await p.evaluate(() => sessionStorage.setItem("__hold", "500")); await all(); await wait(() => window.__solid && window.__solid.held && location.pathname === "/");
+      const out = await p.evaluate(() => { const at = (n) => { const c = getComputedStyle(document.documentElement, "::view-transition-group(" + n + ")"), x = new DOMMatrixReadOnly(c.transform).e, side = parseFloat((c.clipPath.match(/^inset\(\S+ ([\d.]+)px/) || [])[1]) || 0; return [x + side, x + parseFloat(c.width) - side]; }; const box = at("bm-lede2"), card = at("bm-surface"); return Math.round(10 * Math.max(card[0] - box[0], box[1] - card[1])) / 10; });
+      ok(out <= 0, `${tag}, home from weigh-ins on this device: the box above the card stays within its sides (${out}px out)`);
+      await p.evaluate(() => window.__go && window.__go()); await wait(() => window.__solid.done); await end("home from weigh-ins on this device", "first");
+    }
+    await ctx.close(); await eye.close();
+  };
+  // Browser Forward while the scripts take their time: the page's own first-visit entrance must not play under the trip (it left
+  // every piece 16px off, and the page jumped when the trip ended).
+  const slow = async (path) => {
+    const tag = path + ", browser Forward with very late scripts", ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 }), p = await ctx.newPage(); let late = 0;
+    await serve(ctx); await p.route(/\/assets\/js\/weight-tracker\.js/, async (r) => { await new Promise((f) => setTimeout(f, late)); await r.fallback().catch(() => {}); });
+    await p.addInitScript(WATCH); const done = () => p.waitForFunction(() => window.__trip && window.__trip.done, null, { timeout: 15000 });
+    await p.goto(BASE + "/"); await p.waitForTimeout(1500); await p.click(`main.home > .panel a[href="${path}"]`); await p.waitForURL("**" + path); await done(); await p.goBack(); await done();
+    late = 2000; await p.goForward(); await done(); const t = await p.evaluate(() => window.__trip);
+    ok(t.kind === "A" && !t.off.length, `${tag}: every piece lands where the page has it (${t.kind})\n        ` + t.off.join("\n        "));
+    await ctx.close();
+  };
+  if (list.includes(TRACKER) && (!only || TRACKER.includes(only)) && !(part[0] > 1)) jobs.push([TRACKER, 0, 390, card], [TRACKER, 0, 1280, card], [TRACKER, 0, 0, () => slow(TRACKER)]);
   // On a phone's own screen (a phone widens the page when anything pokes past its side, and the browser then drops the
   // trip; a narrow computer window doesn't): into a calculator and the index, and back, at the sizes people have.
   if (!only && !(part[0] > 1)) for (const w of [320, 360, 393, 412, 430]) for (const path of ["/protein-calculator-1/", "/supplement-research-index/"]) jobs.push([path, 0, w]);
-  await Promise.all([0, 1, 2, 3].map(async () => { let j; while ((j = jobs.shift())) await run(j).catch((e) => ok(false, j[0] + ": " + e.message.split("\n")[0])); }));
+  await Promise.all([0, 1, 2, 3].map(async () => { let j; while ((j = jobs.shift())) await (j[3] ? j[3](j[2]) : run(j)).catch((e) => ok(false, j[0] + ": " + e.message.split("\n")[0])); }));
   await browser.close();
   console.log(`page-trips: ${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })();
