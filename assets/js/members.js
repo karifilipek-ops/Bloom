@@ -399,7 +399,9 @@
   function leave(e) {
     if (!rootHas("mb-on") || !bar || !tabFor()) return;
     if (e.type === "pageswap") swapped = !!e.viewTransition; else if (swapped) return;     // the screen froze at pageswap: that is where the indicator is
-    try { sessionStorage.setItem(GO, JSON.stringify({ tab: tabFor(), path: location.pathname, y: window.scrollY || 0, x: pillX(), t: Date.now() })); } catch (x) {}
+    var at = pillX(), p = bar.querySelector(".mb-pill");
+    if (at != null) { p.style.setProperty("--mb-px", at + "px"); p.getAnimations().forEach(function (m) { m.cancel(); }); }   // it stands there in this page's last picture too, so what the next page is told is what was seen
+    try { sessionStorage.setItem(GO, JSON.stringify({ tab: tabFor(), path: location.pathname, y: window.scrollY || 0, x: at, t: Date.now() })); } catch (x) {}
     if (e.type !== "pageswap" || !e.viewTransition || reduced) return;
     var to = null; try { to = new URL(e.activation.entry.url).pathname; } catch (x) { if (lastLink && Date.now() - lastLink.t < 30000) to = lastLink.path; }
     if (to && (!tabFor(to) || tabFor(to) === tabFor())) return;

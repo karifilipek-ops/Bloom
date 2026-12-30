@@ -437,8 +437,10 @@ html:not(.mb-on) .tracker input[type="date"]:focus-within { outline: 3px solid #
   background: linear-gradient(var(--paper, #fff), var(--paper, #fff)) 0 12px / 100% 100% no-repeat,   /* clear of the lowest weight label */
     linear-gradient(var(--paper, #fff), var(--paper, #fff)) calc(var(--wt-px) + var(--wt-gut)) 0 / 100% 12px no-repeat;
   border: solid var(--wt-edge); border-width: 0 var(--wt-bw) var(--wt-bw); border-radius: 0 0 17px 17px; box-shadow: 0 4px 0 var(--wt-lip); }
-/* on the trip to and from the home page (handoff.js) the moving surface is the card: its edge and lip are drawn there, once */
+/* on the trip to and from the home page (handoff.js) the moving surface is the card: its edge and lip are drawn there, once.
+   The body stands in for them, down to where the foot has slid (--wt-more), while the page being left is still on screen. */
 .wt-grows.wt-ride .wt-foot { border-color: transparent; box-shadow: none; background-clip: content-box; }
+.wt-trend.wt-grows.wt-ride::before { bottom: calc(-1 * var(--wt-bw) - var(--wt-more, 0px)); border-bottom: var(--wt-bw) solid var(--wt-edge); border-radius: 17px; box-shadow: 0 4px 0 var(--wt-lip); }
 .wt-below.wt-grows > .wt-rest { position: sticky; }
 .wt-grows .wc-pin { position: sticky; }
 .wc-fit { height: 100%; transform-origin: 0 100%; }

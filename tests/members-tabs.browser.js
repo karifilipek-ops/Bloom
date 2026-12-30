@@ -237,7 +237,7 @@ const barState = (p) => p.evaluate(() => {
   // On every page: where the indicator was on its last frame, and what each frame of an arrival shows.
   const WATCH = () => {
     const pill = () => { const e = document.querySelector(".mb-pill"); return e ? e.getBoundingClientRect().left : null; };
-    addEventListener("pagehide", () => sessionStorage.setItem("__left", JSON.stringify({ path: location.pathname, x: pill(), told: (JSON.parse(sessionStorage.getItem("bm.mbGo") || "null") || {}).x })));
+    addEventListener("pagehide", () => sessionStorage.setItem("__left", JSON.stringify({ path: location.pathname, x: pill(), moving: document.querySelectorAll(".mb-pill").length && document.querySelector(".mb-pill").getAnimations().length, told: (JSON.parse(sessionStorage.getItem("bm.mbGo") || "null") || {}).x })));
     // the character: where he is as the real room is made, and as its page is left
     let R; Object.defineProperty(window, "BMRoom", { configurable: true, get: () => R, set: (v) => { const mount = v.mount; R = Object.assign({}, v, { mount: function () { const r = mount.apply(v, arguments), s = r._state(); window.__spot = [s.x, s.y].map(Math.round).join();
       addEventListener("pagehide", () => { const e = r._state(); sessionStorage.setItem("__spot", [e.x, e.y].map(Math.round).join()); }); return r; } }); } });
@@ -313,6 +313,7 @@ const barState = (p) => p.evaluate(() => {
       (function off() { if (document.querySelector(".mb-pill").getAnimations().length) requestAnimationFrame(() => setTimeout(busy, 0)); else setTimeout(off, 0); })(); });
     await p.waitForURL(at("habits")); await sleep(2200);
     const told = await p.evaluate(() => JSON.parse(sessionStorage.getItem("__left")).told); ok(told > 150, "a busy page: the next one is told where the indicator is on screen (" + Math.round(told) + ", from 25), so it never jumps back");
+    const last = await p.evaluate(() => JSON.parse(sessionStorage.getItem("__left"))); ok(last.moving === 0 && Math.abs(last.x - last.told) < 1.5, "a busy page: its last picture has the indicator standing where the next page takes over (" + JSON.stringify(last) + ")");
     await p.goto(m.BASE + "/profile/"); await sleep(2800);
     // a next page that takes a moment: the indicator is already on its way, and the arrival takes it from there
     await trip(p, "a slow Weight", 1, tap(p, "weight"));

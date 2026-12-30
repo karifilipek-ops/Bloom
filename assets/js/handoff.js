@@ -244,7 +244,7 @@
   }
   function calcParts(h, iconName) {
     if (h && h.matches(".pf-box")) {
-      nm(h, "bm-surface"); h.classList.add("wt-ride");      // the surface draws the card's edge and lip now: its lower piece leaves its own off (weight-tracker.css)
+      nm(h, "bm-surface"); if (h.matches(".wt-grows")) h.style.setProperty("--wt-more", cardLook(h).more + "px"); h.classList.add("wt-ride");      // the surface draws the card's edge and lip now: its lower piece leaves its own off (weight-tracker.css)
       [].forEach.call(h.children, function (c, i) { if (c.offsetParent) nm(c, "bm-f" + i); });
       nm(document.querySelector(".tracker > .wt-head > h1"), "bm-title");
       nm(document.querySelector(".tracker > .wt-head > p"), "bm-lede");

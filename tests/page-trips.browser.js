@@ -145,7 +145,15 @@ const SOLID = () => addEventListener("pagereveal", (e) => {
     };
     const home = async (what, y, go) => {     // held on its first frame: the card is as it stood on the page being left
       await p.evaluate((y) => scrollTo(0, y), y); await p.waitForTimeout(500); const clip = await box(), a = await p.screenshot({ clip });
-      await p.evaluate(() => sessionStorage.setItem("__hold", "0")); await go(); await wait(() => window.__solid && window.__solid.held && location.pathname === "/");
+      await p.evaluate(() => {
+        sessionStorage.setItem("__hold", "0"); sessionStorage.removeItem("__leaving");
+        // the page being left stays on screen until the home page is ready: its card still has to be whole there
+        addEventListener("pageswap", () => { const c = document.querySelector(".wt-trend"), f = c.querySelector(".wt-foot"), s = getComputedStyle(c, "::before"), solid = (x) => !/, 0\)|transparent/.test(x);
+          const body = s.boxShadow !== "none" && parseFloat(s.borderBottomWidth) > 0 && solid(s.borderBottomColor) ? c.getBoundingClientRect().bottom - parseFloat(getComputedStyle(c).borderBottomWidth) - parseFloat(s.bottom) : -1e4;
+          const foot = getComputedStyle(f).boxShadow !== "none" ? f.getBoundingClientRect().bottom : -1e4;
+          sessionStorage.setItem("__leaving", Math.abs(Math.max(body, foot) - f.getBoundingClientRect().bottom)); });
+      }); await go(); await wait(() => window.__solid && window.__solid.held && location.pathname === "/");
+      const gap = await p.evaluate(() => parseFloat(sessionStorage.getItem("__leaving"))); ok(gap <= 1, `${tag}, ${what}: the card keeps its bottom edge and lip on the page being left (${gap}px off)`);
       const n = await differ(a, await p.screenshot({ clip })); ok(n < 40, `${tag}, ${what}: the first frame shows the card as it was (${n} pixels differ)`);
       await p.evaluate(() => window.__go && window.__go()); await wait(() => window.__solid.done); await end(what, "first"); await p.waitForTimeout(300);
     };
