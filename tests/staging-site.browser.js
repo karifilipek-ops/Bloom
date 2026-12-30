@@ -85,7 +85,7 @@ async function setup(b, o = {}) {
       if (url.pathname === "/assets/js/layout.js" && host !== PREVIEW) await route.fulfill({ response: res, body: (await res.text()).replace(/var ACCOUNTS_LIVE = (true|false);/, "var ACCOUNTS_LIVE = false;") });
       else await route.fulfill({ response: res });
     }
-    catch (e) { if (!(e && /TargetClosed/.test(e.name || "")) && !/has been closed|Target closed|context disposed/i.test(String(e && e.message))) throw e; }
+    catch (e) { if (!(e && /TargetClosed/.test(e.name || "")) && !/has been closed|Target closed|context disposed|response has been disposed/i.test(String(e && e.message))) throw e; }
   });
   await ctx.addInitScript(({ s, signed, stale, shell, uid }) => {
     window.__BM_ANALYTICS_TEST = true;
