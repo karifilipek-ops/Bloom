@@ -20,7 +20,7 @@ const short = (name) => name.replace(/\s*\(.*\)$/, "");
 // Changing a weight or the number three moves the others about, but creatine came first with all eight sets that were tried (Dec 2026).
 const GRADE = { A: 3, B: 2, C: 1 }, SIZE = { large: 3, moderate: 2, small: 1, mixed: 0.5 }, MARKER = /^(A blood (test|marker)|A stress hormone|Measured in stool)/;
 const strength = (rows) => rows.filter((r) => r.direction !== "worsens" && !MARKER.test(r.applies_to || "")).map((r) => (GRADE[r.grade] || 0) * (SIZE[r.effect] || 0)).sort((a, b) => b - a).slice(0, 3).reduce((a, b) => a + b, 0);
-const HIGH = 17;      // the top of the graph; the most any could get is 27
+const HIGH = 17, TOP = 16;      // the top of the graph, and the highest a dot is drawn, so its name stays inside. Only creatine reaches it.
 // The graph shows some well-known supplements, the weak ones too, not all 62 (Tony, 2026-12-29): the four with names, and these.
 // In order of preference: the first 14 that sit clear of the names and of each other are drawn, so a new grade can't push a dot under a name.
 const AROUND = ["fish-oil", "zinc", "probiotics", "multivitamin", "protein-powder", "iron", "vitamin-d", "glutamine", "apple-cider-vinegar", "collagen", "calcium", "l-theanine", "lions-mane", "turkesterone", "magnesium", "melatonin", "beta-alanine", "vitamin-c", "vitamin-b12", "curcumin", "berberine", "citrulline", "electrolytes", "coq10", "pre-workout", "eaas", "greens-powder", "nac", "psyllium-husk", "beetroot", "taurine", "hmb", "tart-cherry", "rhodiola", "glucosamine"];
@@ -60,7 +60,7 @@ for (const slug of order) {
   const most = Math.max(...good.map((r) => r.studies)), floor = most > n;
   const forms = d.forms.map((f) => f.form.replace(/\s*\(.*?\)/g, ""));
   if (!words.tag || !(words.tone >= 0 && words.tone < 5)) throw new Error(slug + ": no tag or tone in site-copy.json");
-  list.push({ id: slug, name: short(d.name), t: words.tag, c: words.tone, n: floor ? most : n, ...(floor ? { f: 1 } : {}), h: Math.round(strength(good) / HIGH * 1000) / 1000, q: [...new Set([d.name, ...words.aliases])], fq: [...new Set(forms)], sq: d.rows.filter((r) => r.type === "safety").map((r) => safety[r.claim] || (safety[r.claim] = Object.keys(safety).length + 1) && safety[r.claim]).map((n) => n - 1),
+  list.push({ id: slug, name: short(d.name), t: words.tag, c: words.tone, n: floor ? most : n, ...(floor ? { f: 1 } : {}), h: Math.round(Math.min(TOP, strength(good)) / HIGH * 1000) / 1000, q: [...new Set([d.name, ...words.aliases])], fq: [...new Set(forms)], sq: d.rows.filter((r) => r.type === "safety").map((r) => safety[r.claim] || (safety[r.claim] = Object.keys(safety).length + 1) && safety[r.claim]).map((n) => n - 1),
     r: good.map((r) => [r.id, r.grade, EFFECTS.indexOf(r.effect), r.studies, (r.studies_min ? 1 : 0) + (r.direction === "worsens" ? 2 : 0), ...(r.applies_to ? [r.applies_to] : [])]) });
   files[slug] = { id: slug, line: words.summary, note: words.dose_note, updated: d.updated,
     rows: rows.map((r) => {

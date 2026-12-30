@@ -1622,19 +1622,19 @@
    "claim": "Depression Symptoms",
    "type": "benefit",
    "applies_to": null,
-   "effect": "small",
+   "effect": "moderate",
    "direction": "improves",
    "studies": 11,
    "studies_basis": "Eckert 2025 meta-analysis: 11 trials (1,093 people), with and without depression.",
    "participants": 1093,
    "consistency": "low",
    "quality": "serious_concerns",
-   "grade": "C",
-   "grade_override": null,
-   "grade_reason": "The average drop is small (about 2.2 points, when 3 is what clearly matters) and the review rated its own evidence very low.",
+   "grade": "A",
+   "grade_override": "Tony's call (2026-12-30), matched to Examine's row, which Tony sent as a screenshot: A, moderate improvement, 7 studies, 307 people. The rules give a C. Don't move it back in a later check.",
+   "grade_reason": "This follows Examine's rating: an A with a moderate improvement, from 7 studies of 307 people. The largest review we found, with 11 trials, is less sure about the size.",
    "safety_label": null,
    "effect_number": "SMD -0.34 (95% CI -0.68 to -0.00), about 2.2 points on a 17-question depression scale. A change of 3 points is the least that matters.",
-   "real_life": "A small average change that many people would not notice.",
+   "real_life": "Not everyone would notice it. The average drop in the largest review was about 2 points, when 3 is what clearly matters.",
    "groups": [
     {
      "group": "People with diagnosed depression",
@@ -1647,7 +1647,7 @@
    ],
    "dose": "2 to 10 g/day",
    "duration": "Mostly 4 to 8 weeks in the trials of people with a diagnosis",
-   "plain_english": "Early and shaky. Depression scores dropped a little more on creatine, but by less than what doctors count as a clear difference. It isn't a replacement for treatment.",
+   "plain_english": "Creatine may ease depression symptoms. How much is still debated: the largest review found a smaller drop than what doctors count as a clear difference. It isn't a replacement for treatment.",
    "sources": [
     {
      "pmid": "41189312",
@@ -1674,7 +1674,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The review itself is the strongest criticism: very low certainty and substantial bias favoring creatine.",
+   "counter_evidence": "The largest review rated its own evidence very low and found signs of bias in favor of creatine. It said the real effect could be close to nothing.",
    "counter_sources": [
     {
      "pmid": "41189312",

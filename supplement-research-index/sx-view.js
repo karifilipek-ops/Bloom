@@ -58,7 +58,7 @@ const label = r => toSentence(r.claim)
 const worse = r => r.direction === 'worsens' && ['small', 'moderate', 'large'].includes(r.effect)
 // What the size is the size of: did it go up, go down, or get better? "Moderate" alone left people asking "moderate what?" (Tony, Dec 2026).
 const UP = 'Muscle Strength|Muscle Mass|Power Output|Muscle Endurance|Bone Density|Testosterone|Vitamin D Levels|Vitamin B12 Levels|Iron Levels|HDL Cholesterol|Metabolic Rate|Blood Flow|Milk Supply|Sleep Duration|Hair Growth|Nail Strength|Skin Hydration|Libido|Birth Weight|Alertness|Gut Bacteria|Fertility'.split('|')
-const BETTER = 'Sprint Performance|Endurance|Cardio Endurance|Cognition|Memory|Insulin Sensitivity|Sleep Quality|Quality of Life|Mood|Falling Asleep|Reaction Time|Recovery|Erectile Function|Gut Barrier|Hydration|Sperm Quality|Tendon Health|Sleep Deprivation'.split('|')
+const BETTER = 'Sprint Performance|Endurance|Cardio Endurance|Cognition|Memory|Insulin Sensitivity|Sleep Quality|Quality of Life|Mood|Falling Asleep|Reaction Time|Recovery|Erectile Function|Gut Barrier|Hydration|Sperm Quality|Tendon Health|Sleep Deprivation|Depression Symptoms|Depression'.split('|')
 const change = r => { const w = r.direction === 'worsens'; return BETTER.includes(r.claim) ? (w ? 'decline' : 'improvement') : UP.includes(r.claim) !== w ? 'increase' : 'decrease' }
 const SIZES = { trivial: 'Tiny', small: 'Small', moderate: 'Moderate', large: 'Large', mixed: 'Studies disagree', none: 'No effect', too_little_research: 'Too few studies' }
 const sized = r => ['trivial', 'small', 'moderate', 'large'].includes(r.effect)

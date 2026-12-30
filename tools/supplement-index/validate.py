@@ -55,7 +55,7 @@ if __name__ == "__main__":
                 L = letter(r)
                 if r["grade"] not in ORD: err(i, f"grade {r['grade']}")
                 elif r["grade"] != L and not r["grade_override"]: err(i, f"grade {r['grade']}, rules give {L}")
-                elif abs(ORD.index(r["grade"]) - ORD.index(L)) > 1: err(i, f"override moves more than one letter (rules give {L})")
+                elif abs(ORD.index(r["grade"]) - ORD.index(L)) > 1 and "Tony's call" not in r["grade_override"]: err(i, f"override moves more than one letter (rules give {L})")
                 if r["grade"] == L and r["grade_override"]: err(i, "grade_override set but not needed")
                 if r["effect"] == "none" and r["direction"] != "neutral": err(i, "effect none needs direction neutral")
             ct = r.get("counted_trials")

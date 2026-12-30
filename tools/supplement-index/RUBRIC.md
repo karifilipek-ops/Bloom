@@ -129,6 +129,8 @@ Sent twice. A correction from Tony is applied, or Tony is told plainly that it w
 - Body Fat: C, small decrease (was D). Tony was right on the studies: five reviews show a small drop in body fat percentage, and the row had been graded on fat mass alone. Body fat percentage counts for this claim.
 - Muscle Endurance: B, small increase (was C). The combined result is clear of zero and the trials vary, which is `moderate` consistency under the rules above.
 - Power Output: B, large increase (was small). The size is Tony's call, matched to Examine. Our own reviews put it nearer moderate (standardized 0.33 for jumps, 0.62 to 0.74 for bike power). Don't move it back in a later check.
+- Depression Symptoms: A, moderate improvement (was C, small). Tony's call on 2026-12-30, matched to Examine's row (7 studies, 307 people), after hearing that our rules give a C. The study count stays our own 11, and the row says where the grade comes from and what the largest review found.
+- When Tony shows or quotes an Examine grade and asks for a match, apply it.
 - Sleep Deprivation: a row of its own, at Tony's request, so the Cognition row doesn't hide the sleep-loss trials.
 
 ## Safety rows (`type: safety`)
