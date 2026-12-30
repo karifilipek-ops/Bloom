@@ -37,7 +37,13 @@ const CASES = {
     await t.swipe(-3); eq(await t.val(), (was - 0.3).toFixed(1), "a finger that barely moves changes nothing");
     // under the finger the whole way: the marks have moved exactly as far as it has
     const [x, y] = await t.mid(), at = () => p.evaluate(() => { const l = [...document.querySelectorAll(".mb-ruler svg text")].filter((n) => n.getAttribute("font-size") === "20" && +n.getAttribute("opacity") > 0)[0]; return +l.textContent * 100 - (+l.getAttribute("x") - 200); });
-    const a0 = await at(); await t.touch("touchStart", x, y); let off = 0; for (let i = 1; i <= 12; i++) { await t.touch("touchMove", x - i * 4.3, y); await sleep(16); off = Math.max(off, Math.abs((await at()) - a0 - i * 4.3 / unit)); } await t.touch("touchEnd"); ok(off < 0.05, "1:1 with the finger (" + off.toFixed(3) + " units off at most)");
+    const a0 = await at(); await t.touch("touchStart", x, y); let off = 0, far = 0;
+    // (a busy browser can hand the page a move a frame late: the marks are compared with where the page has last been told the finger is, read in the same instant)
+    await p.evaluate((x) => { window.__fingerX = x; addEventListener("pointermove", (e) => { window.__fingerX = e.clientX; }, true); }, x);
+    const both = () => p.evaluate(() => { const l = [...document.querySelectorAll(".mb-ruler svg text")].filter((n) => n.getAttribute("font-size") === "20" && +n.getAttribute("opacity") > 0)[0]; return [+l.textContent * 100 - (+l.getAttribute("x") - 200), window.__fingerX]; });
+    for (let i = 1; i <= 12; i++) { await t.touch("touchMove", x - i * 4.3, y); await sleep(16); const [ruler, finger] = await both(); far = x - finger; off = Math.max(off, Math.abs(ruler - a0 - far / unit)); }
+    for (let i = 0; i < 40 && Math.abs(far - 12 * 4.3) > 0.05; i++) { await sleep(25); far = x - (await both())[1]; }
+    const end = (await both())[0] - a0; await t.touch("touchEnd"); ok(off < 0.05, "1:1 with the finger (" + off.toFixed(3) + " units off at most)"); ok(Math.abs(end - 12 * 4.3 / unit) < 0.05, "and the whole way with it (" + end.toFixed(2) + " units)");
     await t.done("drag");
   },
   async "a flick coasts, lands on a mark, and Save takes the number it is heading for"(b) {
