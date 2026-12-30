@@ -35,7 +35,7 @@
   // The bell curve under the tagline: draws itself once as the page appears, then stays (crest.mjs).
   import { mountCrest, duration } from "/assets/js/crest.mjs";
   const crest = document.querySelector(".home-crest"), root = document.documentElement;
-  if (root.classList.contains("bm-a")) mountCrest(crest, { autoplay: false }).seek(duration);   // back from a calculator: already there, as you left it
+  if (/(^|\s)(bm-a|mb-go)(\s|$)/.test(root.className)) mountCrest(crest, { autoplay: false }).seek(duration);   // back from a calculator, or here from another tab: already there, as you left it
   else if (root.classList.contains("loading")) document.addEventListener("bloom:shown", () => mountCrest(crest), { once: true });
   else mountCrest(crest);
   </script>
@@ -106,7 +106,7 @@
   (function () {
     var el = document.querySelector(".typed-line"), root = document.documentElement;
     if (!el || !window.bmTyper || !window.requestAnimationFrame || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
-    if (root.classList.contains("bm-a")) return;   // back from a calculator: the line is already there, as you left it
+    if (/(^|\s)(bm-a|mb-go)(\s|$)/.test(root.className)) return;   // back from a calculator, or here from another tab: the line is already there, as you left it
     var t = window.bmTyper(el);
     t.caret(false);
     function start() {
@@ -141,7 +141,7 @@
         return
       }
       const typing=tag && tag.classList.contains('typer') && !tag.classList.contains('end')
-      const hold=typing || document.hidden || incoming || root.classList.contains('bm-a') ||
+      const hold=typing || document.hidden || incoming || root.classList.contains('bm-a') || root.classList.contains('mb-go') ||
         root.classList.contains('loading')
       if(hold){
         waves.forEach(a=>{if(a.playState==='running')a.pause()})

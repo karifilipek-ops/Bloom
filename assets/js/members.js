@@ -113,6 +113,7 @@
     if (mm && !mm.style.viewTransitionName) { mm.style.viewTransitionName = "page-" + (location.pathname.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"); mm.style.viewTransitionClass = "content"; }
     var tab = tabFor();
     if (tab && !bar) drawTabs(tab, s.n === 4);
+    if (!early.done) expect();
     if (growPending()) growStart();
     if (!early.done) { early.done = 1; restore(s.uid); }
   }
@@ -245,19 +246,18 @@
     var setH = function () { if (bar) { document.documentElement.style.setProperty("--mb-tabs-real", Math.ceil(bar.getBoundingClientRect().height) + "px"); pillTo(bar.querySelector('.mb-tab[aria-current="page"]')); } };
     setHTML(bar, '<i class="mb-pill" aria-hidden="true"></i>' + tabs.map(function (t) {
       var on = t[0] === tab;
-      return '<a class="mb-tab" href="' + t[1] + '"' + (on ? ' aria-current="page"' : "") + '><i class="mb-tslot">' + t[3] + "</i><span>" + t[2] + "</span></a>";
+      return '<a class="mb-tab" data-tab="' + t[0] + '" href="' + t[1] + '"' + (on ? ' aria-current="page"' : "") + '><i class="mb-tslot">' + t[3] + "</i><span>" + t[2] + "</span></a>";
     }).join(""));
-    bar.classList.remove("mb-glide");
     setH(); if (!drawTabs.rs) { drawTabs.rs = 1; window.addEventListener("resize", setH); }
-    // a tap registers once: the second tap on the way out does nothing. The indicator and the label move to the tapped
-    // tab at once (the next page draws them in the same place), so the bar answers before the next page has loaded.
+    // The indicator and the label set off for the tapped tab at once, so the bar answers before the next page has loaded.
+    // The same tab again does nothing more; another tab on the way out changes the destination.
     bar.onclick = function (e) {
       var a = e.target.closest && e.target.closest("a.mb-tab"); if (!a) return;
       if (a.getAttribute("aria-current") === "page" && !location.search) { e.preventDefault(); return; }
-      if (bar.dataset.going) { e.preventDefault(); return; }
-      bar.dataset.going = "1";
+      if (bar.dataset.going === a.dataset.tab && Date.now() - bar.goingAt < 4000) { e.preventDefault(); return; }
+      var was = bar.dataset.going; bar.dataset.going = a.dataset.tab; bar.goingAt = Date.now();
       // once every click handler has had its say: a trip something else cancelled leaves the bar as it was
-      setTimeout(function () { if (e.defaultPrevented || !bar || !a.isConnected) { if (bar) delete bar.dataset.going; return; } select(a); }, 0);
+      setTimeout(function () { if (e.defaultPrevented || !bar || !a.isConnected) { if (bar) { if (was) bar.dataset.going = was; else delete bar.dataset.going; } return; } select(a, true); }, 0);
     };
   }
   // the indicator sits behind the selected tab's glyph slot (a transform, so it can glide; no layout work)
@@ -268,13 +268,14 @@
     pill.style.visibility = "";
     pill.style.setProperty("--mb-px", (r.left - b.left - bar.clientLeft) + "px"); pill.style.setProperty("--mb-py", (r.top - b.top - bar.clientTop) + "px");
   }
-  function select(a) {
+  function select(a, lean) {
+    clearTimeout(giveUp); giveUp = setTimeout(comeBack, 20000);
     bar.querySelectorAll(".mb-tab").forEach(function (t) { t.classList.toggle("mb-to", t === a); });
-    if (!reduced) bar.classList.add("mb-glide");
-    pillTo(a);
+    setOff(a, lean);
   }
   window.addEventListener("pageshow", function (e) {
     if (bar) delete bar.dataset.going;
+    if (e.persisted) { swapped = false; clearTimeout(giveUp); if (!rootHas("mb-go")) tidy(); if (bar) pillTo(bar.querySelector('.mb-tab[aria-current="page"]')); }
     // back/forward from the browser's page cache: if the account changed since, this page is someone else's; reload it
     if (e.persisted && document.documentElement.classList.contains("mb-on")) {
       var s = null; try { s = JSON.parse(sessionStorage.getItem(SHELL) || "null"); } catch (x) {}
@@ -312,23 +313,156 @@
     try { if (html.length < 900000) sessionStorage.setItem(snapKey(), JSON.stringify({ uid: s.uid, t: Date.now(), html: html })); else sessionStorage.removeItem(snapKey()); } catch (e) { try { sessionStorage.removeItem(snapKey()); } catch (x) {} }
   }
   window.addEventListener("pageswap", capture);
-  // Between home and a member screen the wordmark changes size, so there it is its own piece ("brand", as on home) and
-  // glides from one to the other. As part of the header layer it stayed on screen on top of home's own for a moment.
-  function markMoves(on) {
-    var mark = document.documentElement.classList.contains("mb-on") && document.querySelector(".site-header .brand-mark");
-    if (mark) mark.style.viewTransitionName = on ? "brand" : "";
+  // ---------- one motion between the tabs ----------
+  // Tap a tab and the lavender indicator travels to it while the screens move with it: the new one comes from the
+  // side its tab is on, the old one leaves the other way, on one duration and one easing. The tab bar, the wordmark and
+  // the sky stay where they are.
+  //   This page (setOff): the indicator takes off at the tap and drifts on toward the tab, and the screen leans the same
+  //   way with it, so a next page that takes a moment never feels dead. Nothing here waits for the network.
+  //   The next page (arrive): the browser hands over both pages (pagereveal), and from exactly where the indicator had got
+  //   to, it and the two screens finish together (members.css, html.mb-go).
+  // The same trip runs whichever way the tab changes: the bar, the home tile, the wordmark, Back and Forward (the
+  // direction is the order of the tabs, so Back runs it in reverse). The Weight card's own link and Back from it keep the
+  // grow (below); only the indicator slides then. Without the browser's page transition the new page makes the last few
+  // steps of the trip by itself; with reduced motion none of this runs.
+  var GO = "bm.mbGo", GO_MS = 420, GO_EASE = "cubic-bezier(.3, 0, .1, 1)", DRIFT_MS = 900, TAKEOFF = 26, LEAN = 10;
+  var ORDER = ["profile", "weight", "habits", "calc"], cameBy = null, lastLink = null, leans = [], moved = [], off = {}, swapped = false;
+  var pageMoves = "onpagereveal" in window && !!document.startViewTransition;
+  function rootHas(c) { return document.documentElement.classList.contains(c); }
+  function pillX() {                                      // where the indicator is right now, in the bar
+    var p = bar && bar.querySelector(".mb-pill"); if (!p || !bar.offsetHeight || p.style.visibility === "hidden") return null;
+    // a busy page's own clock stands still while the indicator goes on moving on screen: read it by the real time
+    var m = p.getAnimations().filter(function (x) { return x === off.move && x.playState === "running"; })[0], s = m && m.startTime, now = performance.now(), x;
+    if (m && (s != null || off.at)) m.currentTime = Math.min(DRIFT_MS - 1, Math.max(0, now - (s != null ? s : off.at)));
+    x = p.getBoundingClientRect().left - bar.getBoundingClientRect().left - bar.clientLeft;
+    if (m && s != null) m.startTime = s;
+    return x;
   }
-  function isHome(url) { try { return !!url && /^\/(index\.html)?$/.test(new URL(url).pathname); } catch (e) { return false; } }
-  window.addEventListener("pageswap", function (e) {
-    if (e.viewTransition && e.activation && e.activation.entry && isHome(e.activation.entry.url)) markMoves(true);
-  });
-  window.addEventListener("pagereveal", function (e) {
-    var from = window.navigation && navigation.activation && navigation.activation.from;
-    markMoves(false);                                     // back from the browser's memory: as it was
-    if (!e.viewTransition || !from || !isHome(from.url)) return;
-    markMoves(true);
-    var done = function () { markMoves(false); }; e.viewTransition.finished.then(done, done);
-  });
+  function pillRest(a) { var s = a && a.querySelector(".mb-tslot"); return s ? s.getBoundingClientRect().left - bar.getBoundingClientRect().left - bar.clientLeft : null; }
+  function pillMove(frames, o) {
+    var p = bar.querySelector(".mb-pill"), y = p.style.getPropertyValue("--mb-py") || "0px";
+    p.getAnimations().forEach(function (x) { x.cancel(); });
+    return p.animate(frames.map(function (f) { var k = { transform: "translate(" + f.x.toFixed(2) + "px, " + y + ")" }; if (f.at != null) k.offset = f.at; if (f.ease) k.easing = f.ease; return k; }), o);
+  }
+  // what moves with the page: its content, and the site footer when it is on screen
+  function screenEl() { return document.querySelector("main:not(.hb-main)") || rootEl(); }
+  function footEl() { var f = document.querySelector(".site-footer"), r = f && f.getBoundingClientRect(); return r && r.height && r.top < innerHeight && r.bottom > 0 ? f : null; }
+  function headEl() { return document.querySelector("main.home") ? null : document.querySelector(".site-header"); }
+  // on the page being left
+  function setOff(a, lean) {
+    var from = pillX(), to = pillRest(a), here = tabFor(); pillTo(a);
+    if (reduced || from == null || to == null || !bar.animate) return;
+    var d = to - from, jump = Math.min(Math.abs(d) * .4, TAKEOFF) * (d < 0 ? -1 : 1), o = off = { at: 0 };
+    requestAnimationFrame(function () { o.at = performance.now(); });
+    off.move = pillMove([{ x: from, at: 0, ease: "cubic-bezier(.2, .8, .4, 1)" }, { x: from + jump, at: .14, ease: "cubic-bezier(.3, .3, .4, 1)" }, { x: to, at: 1 }], { duration: DRIFT_MS });
+    leans.forEach(function (x) { x.cancel(); }); leans = [];
+    if (!lean || a.dataset.tab === here) return;
+    var way = ORDER.indexOf(a.dataset.tab) > ORDER.indexOf(here) ? -1 : 1;
+    [screenEl(), footEl(), window.scrollY > 1 ? headEl() : null].forEach(function (el) {
+      if (el) leans.push(el.animate([{ translate: "0 0", easing: "cubic-bezier(.2, .8, .4, 1)" }, { translate: way * LEAN * .5 + "px 0", offset: .14, easing: "cubic-bezier(.3, .3, .4, 1)" }, { translate: way * LEAN + "px 0" }], { duration: DRIFT_MS, fill: "forwards" }));
+    });
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a || a.origin !== location.origin || a.target === "_blank" || a.hasAttribute("download") || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    lastLink = { path: a.pathname, t: Date.now() };
+    if (!bar || a.classList.contains("mb-tab")) return;
+    // another way to a tab: the home tile, the wordmark, a card. The bar answers it like a tap on the tab.
+    var tab = tabFor(a.pathname), here = tabFor(), t = tab && tab !== here && bar.querySelector('.mb-tab[data-tab="' + tab + '"]'), card = !!a.closest("#mb-wcard, #mb-wchart");
+    if (t) setTimeout(function () { if (!e.defaultPrevented && bar && t.isConnected) select(t, !card); }, 0);
+  }, true);
+  // The trip was called off (Stop, no answer): everything goes back to the tab that is on screen.
+  var giveUp = 0;
+  function comeBack() {
+    var a = bar && bar.querySelector('.mb-tab[aria-current="page"]'), from = a && pillX(), o = { duration: GO_MS, easing: GO_EASE };
+    if (!a || !bar.querySelector(".mb-to")) return;
+    delete bar.dataset.going; bar.querySelectorAll(".mb-to").forEach(function (t) { t.classList.remove("mb-to"); });
+    pillTo(a);
+    if (!reduced && from != null && bar.animate) pillMove([{ x: from }, { x: pillRest(a) }], o);
+    leans.forEach(function (x) { var el = x.effect.target, at = getComputedStyle(el).translate; x.cancel(); el.animate([{ translate: at }, { translate: "0 0" }], o); }); leans = [];
+  }
+  if (window.navigation && navigation.addEventListener) navigation.addEventListener("navigateerror", function () { if (!lastLink || Date.now() - lastLink.t > 200) comeBack(); });   // (a second tap calls off the first trip too)
+  function named(el, name, cls) { if (!el) return; moved.push([el, el.style.viewTransitionName, el.style.viewTransitionClass]); el.style.viewTransitionName = name; if (cls) el.style.viewTransitionClass = cls; }
+  function tidy() {                                       // everything back as it was (after a trip, or a page brought back from the browser's memory)
+    var de = document.documentElement;
+    moved.reverse().forEach(function (m) { m[0].style.viewTransitionName = m[1] || ""; m[0].style.viewTransitionClass = m[2] || ""; }); moved = [];
+    leans.forEach(function (x) { x.cancel(); }); leans = [];
+    de.classList.remove("mb-go", "mb-go-y"); ["--mb-way", "--mb-go-ms", "--mb-go-ease"].forEach(function (k) { de.style.removeProperty(k); });
+    if (bar && !bar.dataset.going) { bar.querySelectorAll(".mb-to").forEach(function (t) { t.classList.remove("mb-to"); }); }
+  }
+  // Where the page being left stands. Its header stays put only while both pages are at their top: on a scrolled page
+  // the header (and home's wordmark) belongs to the page, and travels with it.
+  function leave(e) {
+    if (!rootHas("mb-on") || !bar || !tabFor()) return;
+    if (e.type === "pageswap") swapped = !!e.viewTransition; else if (swapped) return;     // the screen froze at pageswap: that is where the indicator is
+    try { sessionStorage.setItem(GO, JSON.stringify({ tab: tabFor(), path: location.pathname, y: window.scrollY || 0, x: pillX(), t: Date.now() })); } catch (x) {}
+    if (e.type !== "pageswap" || !e.viewTransition || reduced) return;
+    var to = null; try { to = new URL(e.activation.entry.url).pathname; } catch (x) { if (lastLink && Date.now() - lastLink.t < 30000) to = lastLink.path; }
+    if (to && (!tabFor(to) || tabFor(to) === tabFor())) return;
+    var top = !(window.scrollY > 1), home = document.querySelector("main.home > .brand > h1");
+    if (!top) { named(headEl(), "mb-head-out", "content"); named(home, "none"); }
+    else if (to === "/") named(document.querySelector(".site-header .brand-mark"), "brand");       // home's wordmark is another size: it glides from one to the other
+    named(footEl(), "mb-foot-out", "content");
+  }
+  window.addEventListener("pageswap", leave);
+  window.addEventListener("pagehide", leave);
+  // The trip this page is the far end of, or null. Asked as the page is built (expect(), so what would play an entrance of
+  // its own knows it is simply there) and again as it appears.
+  function coming() {
+    var t = null, here = tabFor(); try { t = JSON.parse(sessionStorage.getItem(GO) || "null"); } catch (e) {}
+    return t && here && !reduced && bar && rootHas("mb-on") && t.tab !== here && Date.now() - t.t < 20000 ? t : null;
+  }
+  function expect() {
+    if (!coming()) return;
+    document.documentElement.classList.add("mb-go");
+    if (!pageMoves) arrive({});
+  }
+  function arrive(e) {
+    var t = coming(), de = document.documentElement, vt = e.viewTransition, here = tabFor(), a = bar && bar.querySelector('.mb-tab[aria-current="page"]');
+    tidy(); try { sessionStorage.removeItem(GO); } catch (x) {}
+    cameBy = null;
+    if (!t || !a) return;
+    var grow = !!(run && !run.done) || growPending(), way = ORDER.indexOf(here) > ORDER.indexOf(t.tab) ? 1 : -1, rest = pillRest(a), pill = null;
+    cameBy = grow ? "grow" : "slide";
+    bar.querySelectorAll(".mb-to").forEach(function (x) { x.classList.remove("mb-to"); });
+    pillTo(a);
+    if (t.x != null && rest != null && bar.offsetHeight) { pill = pillMove([{ x: t.x }, { x: rest }], { duration: GO_MS, easing: GO_EASE, fill: "backwards" }); pill.pause(); }
+    if (!grow) {
+      if (rootHas("loading") && window.bloomShow) window.bloomShow();
+      de.classList.remove("nav-in", "nav-again", "from-home");       // it arrives with the slide, whole: no second entrance after it lands
+      de.classList.add("mb-go"); de.style.setProperty("--mb-way", way); de.style.setProperty("--mb-go-ms", GO_MS + "ms"); de.style.setProperty("--mb-go-ease", GO_EASE);
+      if (!held && !document.querySelector("main.home")) lateIn(way);
+    }
+    var go = function () {
+      if (!pill || pill.playState !== "paused") return;
+      var s = null; try { s = document.getAnimations().filter(function (x) { return x.animationName === "mb-go-in" || x.animationName === "mb-go-out"; })[0]; } catch (x) {}
+      if (!s) { pill.play(); return; }
+      s.ready.then(function () { if (pill.playState === "paused") pill.startTime = s.startTime; }, function () { pill.play(); });
+    };
+    if (!vt) {                                            // no page transition here: the old page is gone, and this one makes the end of the trip
+      go(); if (grow) return;
+      var el = screenEl(); if (el && el.animate) el.animate([{ opacity: 0, translate: way * 28 + "px 0" }, { opacity: 1, translate: "0 0" }], { duration: GO_MS, easing: GO_EASE });
+      setTimeout(tidy, GO_MS); return;
+    }
+    if (!grow) {
+      if (t.y > 1 || window.scrollY > 1) { de.classList.add("mb-go-y"); named(headEl(), "mb-head-in", "content"); named(document.querySelector("main.home > .brand > h1"), "none"); }
+      else if (t.tab === "calc") named(document.querySelector(".site-header .brand-mark"), "brand");
+      named(footEl(), "mb-foot-in", "content");
+    }
+    vt.ready.then(go, go); vt.finished.then(tidy, tidy);
+  }
+  window.addEventListener("pagereveal", arrive);
+  // A tab opened for the first time has no last view: its content comes when its data does, from the same side.
+  function lateIn(way) {
+    var r = rootEl(); if (!r || r.querySelector(".mb-page, .hb-main")) return;
+    var mo = new MutationObserver(function () {
+      if (!r.querySelector(".mb-page, .hb-main")) return;
+      mo.disconnect();
+      if (r.animate) r.animate([{ opacity: 0, translate: way * 28 + "px 0" }, { opacity: 1, translate: "0 0" }], { duration: GO_MS, easing: GO_EASE });
+    });
+    mo.observe(r, { childList: true, subtree: true });
+    setTimeout(function () { mo.disconnect(); }, 15000);
+  }
   window.addEventListener("pagehide", capture);
   function restore(uid) {
     var r = rootEl(), snap = null; if (!r) return;
@@ -344,12 +478,26 @@
       if (!held.tap) held.tap = tapKey(b);
     };
     r.addEventListener("click", held.onTap, true);
-    held.mo = new MutationObserver(function () { release(false); });
+    held.mo = new MutationObserver(function (ms) { roomStays(r, ms); release(false); });
     held.mo.observe(r, { childList: true });
     // the copy's card starts the grow on the next frame (starting it before the page's first frame stopped the
     // browser's page transition); until then the card waits unseen under the leaving page
     var card = r.querySelector("#mb-wcard, #mb-wchart");
     if (card && run && !run.done) growIn(card.id === "mb-wchart" ? "weight" : "profile", card);
+  }
+  // The real room is drawn once its pictures are in, a moment after the screen it stands in: until then its canvas shows
+  // the copy's picture of it, so the room never empties and fills again (mid-slide, that was a blink).
+  function roomStays(r, ms) {
+    var was = null, cv = r.querySelector("canvas.pf-room-cv"), t0 = Date.now();
+    ms.forEach(function (m) { m.removedNodes.forEach(function (n) { was = was || n.querySelector && n.querySelector("img.pf-room-cv"); }); });
+    if (!was || !cv) return;
+    var dot = document.createElement("canvas"), cx = dot.getContext("2d"); dot.width = dot.height = 1;
+    cv.style.background = 'url("' + was.src + '") 0 0 / 100% 100% no-repeat';
+    (function look() {
+      cx.drawImage(cv, cv.width / 2, cv.height / 2, 1, 1, 0, 0, 1, 1);
+      if (cx.getImageData(0, 0, 1, 1).data[3] || Date.now() - t0 > 4000) { cv.style.background = ""; return; }
+      requestAnimationFrame(look);
+    })();
   }
   function tapKey(b) {
     var k = { tag: b.tagName, attrs: {} };
@@ -639,7 +787,7 @@
   }
 
   // ---------- the small chart grows into Weight, and back (mockup 49, fixes page 2) ----------
-  // Only from the card's own links and Back: a tab bar trip is the plain cross-fade.
+  // Only from the card's own links and Back from it: a tab bar trip slides (above).
   // One card frame (one background, border and shadow) moves from the card being left to the card arriving, on one
   // 860 ms clock with 6t^5-15t^4+10t^3. The 30-day trend is the same line on both screens: each day's point moves in
   // screen pixels from where it was to where it lands, with its soft fill down to the plot's floor, a stroke of fixed
@@ -699,9 +847,10 @@
     if (!first) return;
     function save() {
       var m = marked; if (!m || !m.card.isConnected) return;
-      // The tab bar is the quick way between screens: its trips are the plain short cross-fade, never the 0.9 s grow,
+      // The tab bar is the quick way between screens: its trips are the one short slide, never the 0.9 s grow,
       // so the next screen's header is there from its first frame. The card's own links (and Back) still grow it.
-      if (bar && bar.dataset.going) { try { sessionStorage.removeItem(GROW); } catch (e) {} return; }
+      // Nor does Back undo a slide with a grow: a screen reached by the tab bar is left the way it came.
+      if (bar && bar.dataset.going || cameBy === "slide" && !(lastLink && Date.now() - lastLink.t < 4000)) { try { sessionStorage.removeItem(GROW); } catch (e) {} return; }
       var g;
       if (run && run.cur) g = { kind: m.kind, uid: sessionUid(), t: Date.now(), card: run.cur.box, line: run.cur.line, html: snapshotOf(m.card) };   // mid-motion: back from here
       else {

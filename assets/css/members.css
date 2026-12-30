@@ -152,8 +152,8 @@ svg.mb-lic { flex: none; display: block; }
 /* Four equal cells, whatever the label: the tab is the whole cell (at least 48 px either way), its glyph (the tool icon
    family, 26 px box, Dusk Ink) sits in a 56 x 32 slot over a 17 px label. The selected tab is marked by shape, not
    colour alone: one Starlight Lavender indicator with a Midnight Ink edge (the selected range button's treatment) sits
-   behind its glyph, and its label turns Midnight Ink. A tap moves the indicator at once (180 ms), before the next page
-   is even asked for. The bar is opaque down through the home indicator (viewport-fit=cover on every member page). */
+   behind its glyph, and its label turns Midnight Ink. A tap sets the indicator off at once, before the next page is even
+   asked for, and it arrives together with that page (members.js, "one motion between the tabs"). The bar is opaque down through the home indicator (viewport-fit=cover on every member page). */
 .mb-tabs {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
   padding: 6px max(6px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px)) max(6px, env(safe-area-inset-left, 0px));
@@ -177,7 +177,6 @@ svg.mb-lic { flex: none; display: block; }
   position: absolute; left: 0; top: 0; z-index: 0; width: 56px; height: 32px; border-radius: 10px; pointer-events: none;
   background: #bcb2f6; box-shadow: inset 0 0 0 1.5px #1d1b2e; transform: translate(var(--mb-px, -200px), var(--mb-py, 0px));
 }
-.mb-tabs.mb-glide .mb-pill { transition: transform 180ms cubic-bezier(.22, 1, .36, 1); }
 .mb-tabs a:focus-visible { outline: 3px solid var(--mb-ink); outline-offset: -3px; }
 @media (min-width: 720px) {
   .mb-tabs { grid-auto-columns: minmax(0, 150px); justify-content: center; }
@@ -187,10 +186,29 @@ svg.mb-lic { flex: none; display: block; }
 @supports (padding: max(0px)) {
   html.mb-on main.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 }
-/* between member screens the bar is one still layer: the indicator has already moved on the page being left */
+/* ---------- one motion between the tabs (members.js sets html.mb-go, --mb-way and the one duration and easing) ----------
+   The bar is one still layer, live from the first frame: its indicator finishes the journey it began on the page being
+   left. The old screen leaves and the new one follows it in from the side its tab is on, edge to edge on a phone, so
+   the two are never on top of each other. On a wide screen a whole-window push is a long way for a short trip: there
+   the old one clears first and the new one settles in from 56px. */
 ::view-transition-group(mb-tabs) { animation: none; z-index: 50; }
 ::view-transition-old(mb-tabs) { display: none; }
 ::view-transition-new(mb-tabs) { animation: none; }
+html.mb-on.mb-go::view-transition { pointer-events: none; }            /* taps reach the page underneath */
+html.mb-on.mb-go::view-transition-old(*.content) { animation: mb-go-out var(--mb-go-ms) var(--mb-go-ease) both; mix-blend-mode: normal; }
+html.mb-on.mb-go::view-transition-new(*.content) { animation: mb-go-in var(--mb-go-ms) var(--mb-go-ease) both; mix-blend-mode: normal; }
+html.mb-on.mb-go::view-transition-group(brand) { animation-duration: var(--mb-go-ms); animation-timing-function: var(--mb-go-ease); z-index: 52; }   /* home's larger wordmark and the header's, on the same clock */
+html.mb-on.mb-go::view-transition-old(mb-head) { animation: bm-fade-out .18s ease both; mix-blend-mode: normal; }
+html.mb-on.mb-go::view-transition-new(mb-head):only-child { animation: bm-fade-in var(--mb-go-ms) var(--mb-go-ease) both; }      /* from home: only the Settings button is new */
+/* one of the two pages is scrolled: the header goes with its page */
+html.mb-on.mb-go.mb-go-y::view-transition-old(mb-head):only-child, html.mb-on.mb-go.mb-go-y::view-transition-old(brand):only-child { animation: mb-go-out var(--mb-go-ms) var(--mb-go-ease) both; opacity: 1; }
+@keyframes mb-go-out { to { transform: translateX(calc(var(--mb-way) * -100vw)); } }
+@keyframes mb-go-in { from { transform: translateX(calc(var(--mb-way) * 100vw)); } }
+@keyframes bm-fade-in { from { opacity: 0; } }
+@media (min-width: 720px) {
+  @keyframes mb-go-out { 40% { opacity: 0; } to { opacity: 0; transform: translateX(calc(var(--mb-way) * -56px)); } }
+  @keyframes mb-go-in { from { opacity: 0; transform: translateX(calc(var(--mb-way) * 56px)); } 30% { opacity: 0; } }
+}
 
 /* ---------- bottom sheets (log weight, help, details) ---------- */
 dialog.mb-sheet {
@@ -247,7 +265,7 @@ html.mb-on :is(.tracker, dialog.mb-sheet) input[type="date"]:focus-within { outl
 
 @media (prefers-reduced-motion: reduce) {
   dialog.mb-sheet.mb-in, dialog.mb-sheet.mb-out, dialog.mb-sheet.mb-in::backdrop, dialog.mb-sheet.mb-out::backdrop { animation-duration: 1ms; }
-  .mb-tabs.mb-glide .mb-pill, .mb-tab .mb-tslot, .mb-tabs .mb-tab { transition: none !important; }
+  .mb-tab .mb-tslot, .mb-tabs .mb-tab { transition: none !important; }
   .mb-tab:active .mb-tslot { transform: none; }
 }
 @media (max-width: 360px) {
@@ -430,8 +448,9 @@ html.mb-on body.habits .hb { padding-top: 8px; }
 @view-transition { navigation: auto; }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }      /* as in day.css: reduced motion is a clean cut, so a page that loads this file late agrees with one that has it */
 html.mb-on #sky { view-transition-name: sky; }
-/* between member screens: no public entrance. The wordmark, sky and tab bar stay; the old screen clears in 180 ms
-   while the new one (or its last view) is already there underneath; no second fade-in, no 0.9 s step-in */
+/* between member screens: no public entrance, no second fade-in, no 0.9 s step-in. From tab to tab the screens slide
+   (html.mb-go, above). Within a tab (Settings, Goals, the card's grow) the old screen clears in 180 ms while the new one
+   is already there underneath. */
 @media (prefers-reduced-motion: no-preference) {
   html.mb-on.nav-in main.wrap > *, html.mb-on.nav-in .hero.sm > * { animation: none; }
 }

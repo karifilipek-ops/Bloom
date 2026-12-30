@@ -11,6 +11,10 @@
 //      that shows the next tab's header, five runs per tab pair: every median under SWITCH_MS, the header there in the
 //      next page's first rendered frame, and no tab bar trip runs the Profile <-> Weight card grow.
 //   6. Reduced motion: the indicator jumps (no transition) and the page change has no running animation.
+//   7. One motion: whichever way a tab is reached (the bar, the home tile, the wordmark, Back), the next page's
+//      indicator starts where the last page's had got to and arrives on the same clock as the two screens, which push
+//      edge to edge in the direction of the tabs. A changed mind, a trip called off, a scrolled page, a first visit, a
+//      browser without page transitions, and the character's room all hold together.
 // Budgets (measured 2026-12-22 in a cloud session at 4x, medians of 5): tap -> header 324-755 ms after this change
 // (Profile > Weight 699-755, the slowest pair; 923 in a run beside two other suites), against 1,642 ms for Profile >
 // Weight before it (the card grow kept Weight's header hidden). SWITCH_MS = 1,300 is ~1.4x the slowest median seen,
@@ -226,6 +230,115 @@ const barState = (p) => p.evaluate(() => {
     const vt = await p.evaluate(() => new Promise((res) => requestAnimationFrame(() => res(document.getAnimations().filter((a) => a.playState === "running" && /view-transition/.test(String(a.effect && a.effect.pseudoElement))).map((a) => a.effect.pseudoElement)))));
     ok(!vt.length, "arriving on Weight: no view-transition animation running (" + vt.join(", ") + ")");
     ok(!m.errors.length, "reduced motion: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+
+  console.log("7. One motion: the indicator and the screens travel together");
+  // On every page: where the indicator was on its last frame, and what each frame of an arrival shows.
+  const WATCH = () => {
+    const pill = () => { const e = document.querySelector(".mb-pill"); return e ? e.getBoundingClientRect().left : null; };
+    addEventListener("pagehide", () => sessionStorage.setItem("__left", JSON.stringify({ path: location.pathname, x: pill(), told: (JSON.parse(sessionStorage.getItem("bm.mbGo") || "null") || {}).x })));
+    // the character: where he is as the real room is made, and as its page is left
+    let R; Object.defineProperty(window, "BMRoom", { configurable: true, get: () => R, set: (v) => { const mount = v.mount; R = Object.assign({}, v, { mount: function () { const r = mount.apply(v, arguments), s = r._state(); window.__spot = [s.x, s.y].map(Math.round).join();
+      addEventListener("pagehide", () => { const e = r._state(); sessionStorage.setItem("__spot", [e.x, e.y].map(Math.round).join()); }); return r; } }); } });
+    const t = window.__trip = { frames: [], vt: false, done: false };
+    addEventListener("pagereveal", (e) => {
+      if (!e.viewTransition) { t.done = true; return; }
+      t.vt = true; const de = document.documentElement;
+      const x = (p) => { const s = getComputedStyle(de, p); return s.transform && s.transform !== "none" ? new DOMMatrixReadOnly(s.transform).e : 0; };
+      const frame = () => {
+        if (t.done) return;
+        const as = document.getAnimations(), ps = as.map((a) => a.effect && a.effect.pseudoElement).filter(Boolean), slide = as.find((a) => a.animationName === "mb-go-in" && /\(page-/.test(a.effect.pseudoElement)), pa = as.find((a) => a.effect && a.effect.target && a.effect.target.classList && a.effect.target.classList.contains("mb-pill"));
+        const nw = ps.find((p) => /^::view-transition-new\(page-/.test(p)), old = ps.find((p) => /^::view-transition-old\(page-/.test(p));
+        const cv = document.querySelector("canvas.pf-room-cv"); let blank = false;
+        if (cv && !cv.style.background) { const d = document.createElement("canvas"); d.width = d.height = 1; const c = d.getContext("2d"); c.drawImage(cv, cv.width / 2, cv.height / 2, 1, 1, 0, 0, 1, 1); blank = !c.getImageData(0, 0, 1, 1).data[3]; }
+        t.frames.push({ pill: pill(), nw: nw && x(nw), old: old && x(old), st: slide && slide.currentTime, len: slide && slide.effect.getComputedTiming().endTime, pt: pa && pa.currentTime, head: ps.some((p) => /mb-head-(in|out)/.test(p)), blank });
+        requestAnimationFrame(frame);
+      };
+      e.viewTransition.ready.then(() => requestAnimationFrame(frame), () => {});
+      const end = () => setTimeout(() => { t.done = true; }, 60); e.viewTransition.finished.then(end, end);
+    });
+  };
+  const left = (p) => p.evaluate(() => ({ cls: document.documentElement.className, way: document.documentElement.style.getPropertyValue("--mb-way"), to: document.querySelectorAll(".mb-to").length,
+    pill: document.querySelector(".mb-pill").getBoundingClientRect().left, slot: document.querySelector(".mb-tab[aria-current='page'] .mb-tslot").getBoundingClientRect(),
+    main: document.querySelector("main:not(.hb-main)").getBoundingClientRect().left, names: [...document.querySelectorAll("[style*='view-transition-name']")].map((e) => e.style.viewTransitionName).filter((n) => /^mb-|brand/.test(n)) }));
+  const atRest = (s) => Math.abs(s.pill + 28 - (s.slot.x + s.slot.width / 2)) < 1 && !s.to && !/mb-go/.test(s.cls) && !s.way && !s.names.length && Math.abs(s.main) < 1;
+  const apart = (x) => x.pt == null && x.st >= x.len - 1 ? 0 : Math.abs((x.pt || 0) - x.st);      // (an indicator that has arrived is no longer in the list)
+  // the trip a page has just been the far end of
+  const trip = async (p, what, way, go, { scrolled } = {}) => {
+    await go(); await p.waitForFunction(() => window.__trip && window.__trip.done && document.querySelector(".mb-pill"), null, { timeout: 15000 }).catch(() => {}); await sleep(250);
+    const { t, l } = await p.evaluate(() => ({ t: window.__trip, l: JSON.parse(sessionStorage.getItem("__left") || "null") })), f = t.frames.filter((x) => x.nw != null && x.st != null), W = p.viewportSize().width;
+    ok(f.length > 3 && Math.abs(f[0].pill - l.x) < 14 + 0.25 * Math.abs(f[f.length - 1].pill - l.x) && f.every((x, i) => !i || (f[f.length - 1].pill - l.x) * (x.pill - f[i - 1].pill) >= -0.5),
+      what + ": the indicator goes on from where the last page had it (" + Math.round(l.x) + " > " + (f[0] && Math.round(f[0].pill)) + ") and only ever forward");
+    ok(f.length && f.every((x) => apart(x) < 2), what + ": indicator and screens are on one clock (furthest apart " + Math.max(...f.map(apart)).toFixed(1) + " ms)");
+    ok(f.length && f.every((x) => Math.sign(Math.round(x.nw)) !== -way && Math.abs(x.nw - x.old - way * W) < 1.5), what + ": the new screen comes from the " + (way > 0 ? "right" : "left") + ", edge to edge with the old one");
+    ok(f.length && f.every((x) => x.head === !!scrolled), what + ": the header " + (scrolled ? "goes with its page" : "stays where it is"));
+    ok(!t.frames.some((x) => x.blank), what + ": no frame has the character's room empty");
+    ok(atRest(await left(p)), what + ": the indicator ends under its tab and nothing is left over from the trip");
+  };
+  const tap = (p, k) => () => p.click(`.mb-tab[href='${TABS[k][0]}']`), at = (k) => "**" + TABS[k][0];
+  await step(async () => {
+    const m = await member(b, { seed, tester: true, width: 390, phone: true }); const p = m.page; await m.ctx.addInitScript(WATCH);
+    await p.goto(m.BASE + "/profile/"); await sleep(2800);
+    for (const k of ["weight", "calc", "profile"]) { await p.click(`.mb-tab[href='${TABS[k][0]}']`); await sleep(2200); }     // each has its last view
+    await trip(p, "Profile > Weight", 1, tap(p, "weight")); const was = await p.evaluate(() => sessionStorage.getItem("__spot"));
+    await trip(p, "Weight > Calculators", 1, tap(p, "calc"));
+    ok(await p.evaluate(() => !document.querySelector(".tagline .caret, .typing") && !document.documentElement.classList.contains("loading")), "home arrives whole: it doesn't play its first-visit entrance after the slide");
+    await trip(p, "Calculators > Profile", -1, tap(p, "profile"));
+    await p.waitForFunction(() => window.__spot, null, { timeout: 5000 }).catch(() => {}); const now = await p.evaluate(() => window.__spot);
+    ok(was && was === now, "the character stands where he was left (" + was + " > " + now + ")");
+    await trip(p, "Back to Calculators", 1, () => p.goBack()); await trip(p, "Forward to Profile", -1, () => p.goForward());
+    await trip(p, "Profile > Calculators", 1, tap(p, "calc"));
+    const tile = "main.home > .panel a[href='/trending-weight-tracker/']";
+    await trip(p, "the home tile > Weight", -1, () => p.click(tile)); await trip(p, "the wordmark > Calculators", 1, () => p.click(".site-header .brand-mark"));
+    await p.evaluate(() => scrollTo(0, 300)); await sleep(300);
+    await trip(p, "a scrolled home > Weight", -1, () => p.click(tile), { scrolled: true });
+    // Back undoes a slide with a slide, never with the card's grow
+    await tap(p, "profile")(); await p.waitForURL(at("profile")); await sleep(1800); await tap(p, "weight")(); await p.waitForURL(at("weight")); await sleep(1800);
+    await trip(p, "Back to Profile", -1, () => p.goBack());
+    ok(!m.errors.length, "one motion: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  await step(async () => {
+    const m = await member(b, { seed, tester: true, width: 390, phone: true }); const p = m.page; await m.ctx.addInitScript(WATCH);
+    await p.goto(m.BASE + "/profile/"); await sleep(2800);
+    await p.route(/\/trending-weight-tracker\/$/, async (r) => { await sleep(1500); r.fallback().catch(() => {}); });
+    // a page too busy to draw: on screen the indicator goes on moving, so the next page must be told where it really is, not
+    // where the busy page last drew it (it jumped back to its start there)
+    await p.evaluate(() => { document.querySelector(".mb-tab[href='/habits/']").click(); requestAnimationFrame(() => setTimeout(() => { const t = performance.now(); while (performance.now() - t < 500); }, 0)); });
+    await p.waitForURL(at("habits")); await sleep(2200);
+    const told = await p.evaluate(() => JSON.parse(sessionStorage.getItem("__left")).told); ok(told > 40, "a busy page: the next one is told where the indicator is on screen (" + Math.round(told) + ", from 25), so it never jumps back");
+    await p.goto(m.BASE + "/profile/"); await sleep(2800);
+    // a next page that takes a moment: the indicator is already on its way, and the arrival takes it from there
+    await trip(p, "a slow Weight", 1, tap(p, "weight"));
+    const got = await p.evaluate(() => JSON.parse(sessionStorage.getItem("__left")).x); ok(got > 100, "a slow Weight: the indicator had set off while the page loaded (at " + Math.round(got) + ", from 25)");
+    await p.goto(m.BASE + "/profile/"); await sleep(2800);
+    // a changed mind: Weight, then Calculators while Weight is still on its way
+    await p.evaluate(() => { document.querySelector(".mb-tab[href='/trending-weight-tracker/']").click(); setTimeout(() => document.querySelector(".mb-tab[href='/']").click(), 300); });
+    await p.waitForURL(m.BASE + "/", { timeout: 8000 }); await sleep(1500);
+    ok(new URL(p.url()).pathname === "/" && atRest(await left(p)), "a second tab tapped while the first is still loading: that is where it goes");
+    // called off (Stop): the indicator and the screen go back to where they are
+    await p.evaluate(() => { document.querySelector(".mb-tab[href='/trending-weight-tracker/']").click(); setTimeout(() => window.stop(), 500); }); await sleep(1500);
+    const s = await left(p); ok(atRest(s), "a trip that is stopped: the indicator goes back to the tab on screen");
+    await tap(p, "profile")(); await p.waitForURL(at("profile"), { timeout: 8000 }); ok(true, "and the bar still works after it");
+    ok(!m.errors.length, "changed minds: no page errors " + m.errors.join("; "));
+    await m.ctx.close();
+  });
+  await step(async () => {
+    // a browser without page transitions between documents
+    const m = await member(b, { seed, tester: true, width: 390, phone: true }); const p = m.page;
+    await p.route(/\/(day|members)\.css/, async (r) => { const f = path.join(__dirname, "..", new URL(r.request().url()).pathname); await r.fulfill({ contentType: "text/css", body: fs.readFileSync(f, "utf8").replace(/@view-transition\s*\{[^}]*\}/g, "") }); });
+    await m.ctx.addInitScript(() => { delete Window.prototype.onpagereveal; delete window.onpagereveal; delete Document.prototype.startViewTransition;
+      const add = window.addEventListener; window.addEventListener = function (t) { if (t !== "pagereveal" && t !== "pageswap") return add.apply(this, arguments); };
+      const f = window.__f = [], tick = () => { const e = document.querySelector(".mb-pill"); if (e) f.push([e.getBoundingClientRect().left, document.querySelector("main").getBoundingClientRect().left]); if (f.length < 200) requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
+    await p.goto(m.BASE + "/profile/"); await sleep(2800);
+    for (const [k, way] of [["calc", 1], ["profile", -1]]) {
+      const from = await p.evaluate(() => document.querySelector(".mb-pill").getBoundingClientRect().left);
+      await tap(p, k)(); await p.waitForURL(at(k)); await sleep(1500);
+      const f = await p.evaluate(() => window.__f), s = await left(p);
+      ok(f.length > 5 && Math.abs(f[0][0] - from) < 90 && f.some((x) => way * x[1] > 1) && f.every((x) => way * x[1] > -1) && atRest(s), "no page transitions: " + k + " still makes the end of the trip from its side (the indicator from " + Math.round(f[0][0]) + ")");
+    }
+    ok(!m.errors.length, "no page transitions: no page errors " + m.errors.join("; "));
     await m.ctx.close();
   });
 

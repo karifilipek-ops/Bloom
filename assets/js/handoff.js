@@ -547,7 +547,8 @@
     // edge, as one group, straight up. The opaque surface is the only mask at that edge.
     var at = function (r) { return back ? 1 - r.offset : r.offset; };   // t: 0 = home, 1 = calculator
     var startRow = rows.reduce(function (a, r) { return Math.abs(at(r) - .24) < Math.abs(at(a) - .24) ? r : a; });
-    var dist = Math.max(0, startRow.panel.top - headB.top) + 2;   // far enough that the whole header starts out of sight behind the edge
+    // (the tracker's header has no icon: its title is the top of it)
+    var dist = Math.max(0, startRow.panel.top - ((card && rest("bm-title")) || headB).top) + 2;   // far enough that the whole header starts out of sight behind the edge
     ["bm-hicon", "bm-title", "bm-lede", "bm-lede2"].forEach(function (n) {
       var R = rest(n); if (!R) return;
       var wide = n === "bm-hicon" && R.width > calcPanel.width - 40;
