@@ -323,7 +323,7 @@ const dbRules = { weight_log: (row, op) => {
   }
   {
     // b) the chart: one frame, the same days moving point by point, ending exactly on the real card; timing 0-400 / 450-950.
-    //    It grows from the card's own link and back with Back; a tab bar trip is the plain cross-fade (P11,
+    //    It grows from the card's own link and back with Back; a tab bar trip is the slide (section 7 of
     //    tests/members-tabs.browser.js), so 'into Weight' taps the card and 'back to Profile' is the browser's Back.
     const m = await member(b, { seed: "established", tester: true }); const p = m.page;
     const go = async (s) => { if (s === "/profile/") await p.goBack(); else await p.click("#mb-wcard a.mb-wtop"); };

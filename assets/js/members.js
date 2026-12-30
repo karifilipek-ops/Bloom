@@ -429,7 +429,8 @@
     var go = function () {
       if (!pill || pill.playState !== "paused") return;
       var s = null; try { s = document.getAnimations().filter(function (x) { return x.animationName === "mb-go-in" || x.animationName === "mb-go-out"; })[0]; } catch (x) {}
-      if (s && s.startTime != null) pill.startTime = s.startTime; else pill.play();
+      if (!s) { pill.play(); return; }
+      s.ready.then(function () { if (pill.playState === "paused") pill.startTime = s.startTime; }, function () { pill.play(); });
     };
     if (!vt) {                                            // no page transition here: the old page is gone, and this one makes the end of the trip
       go(); if (grow) return;
