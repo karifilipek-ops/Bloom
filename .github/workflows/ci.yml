@@ -171,7 +171,7 @@ jobs:
       # The repo is checked out first (checkout cleans its folder), so the downloaded logs below stay in place.
       - uses: actions/checkout@v4
       - name: Download every job's test-output
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         continue-on-error: true
         with:
           pattern: test-output-*
