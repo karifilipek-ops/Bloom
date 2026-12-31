@@ -4,7 +4,7 @@
  "updated": "2026-12-31",
  "rubric": "1.3",
  "status": "draft",
- "one_liner": "Best odds are for erections and menopause symptoms, and even there the help is small. It won't boost your workouts or testosterone. Don't take it with warfarin, and ask a doctor first if you take diabetes medicine, any other daily medicine or are pregnant.",
+ "one_liner": "Best odds are for erections and menopause symptoms, and even there the help is small. It won't boost your workouts or testosterone. Don't take it with warfarin, and ask a doctor first if you take diabetes medicine or any other daily medicine, or if you're pregnant or breastfeeding.",
  "rows": [
   {
    "id": "erectile-function",
@@ -40,7 +40,7 @@
    ],
    "dose": "1,800 to 3,000 mg of red ginseng a day, split into 2 or 3 doses",
    "duration": "8 to 12 weeks",
-   "plain_english": "Red ginseng may help a little with erections if you take it daily for 8 to 12 weeks. Expect a nudge, not what a prescription pill does. Trouble with erections can be an early sign of heart or blood sugar problems, so see a doctor too.",
+   "plain_english": "Red ginseng may help a little with erections if you take it daily for 8 to 12 weeks. Expect a nudge, not what a prescription pill does. Talk to a doctor as well, so you don't miss a treatment with more proof behind it.",
    "sources": [
     {
      "pmid": "34169686",
@@ -252,7 +252,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The trials disagree. 9 of 21 found people felt less tired, 7 found no difference and 5 found it only on some scores or in some people. The largest cancer trial with a clear answer said not to use it.",
+   "grade_reason": "The trials disagree. 9 of 21 found people felt less tired, 7 found no difference and 5 found it only on some scores or in some people. One careful trial in advanced cancer advised against it.",
    "safety_label": null,
    "effect_number": "Pooled ginseng-alone trials: SMD -0.36 (95% CI -0.82 to 0.11), not significant. General fatigue: -0.48 (-0.71 to -0.25). Illness-related fatigue, 12 trials: 0.33 in ginseng's favor (0.22 to 0.44).",
    "real_life": "In a 3-week trial of 46 healthy middle-aged adults, tiredness ended about 11 points lower on a 100-point scale than with placebo. In a trial of 50 people with lasting tiredness, both groups improved about the same.",
@@ -263,7 +263,7 @@
     },
     {
      "group": "People with cancer",
-     "finding": "Split. 250 mg a day helped 65 stomach and bowel cancer survivors. 800 mg a day did no better than placebo in 112 people with advanced cancer."
+     "finding": "Split. 250 mg a day helped in a trial of 65 people who'd had a digestive system cancer. 800 mg a day did no better than placebo in 112 people with advanced cancer."
     },
     {
      "group": "Mentally draining tasks",
@@ -275,8 +275,8 @@
     }
    ],
    "dose": "200 to 3,000 mg a day",
-   "duration": "3 to 16 weeks",
-   "plain_english": "Some people do feel less tired on it. But a placebo helps a lot here too, and ginseng beats it only some of the time. If you've been worn out for weeks, get checked first: a pill can hide the reason.",
+   "duration": "3 to 24 weeks",
+   "plain_english": "Some people do feel less tired on it. But a placebo helps a lot here too, and ginseng beats it only some of the time. If you've been worn out for weeks, see a doctor first.",
    "sources": [
     {
      "pmid": "36730693",
@@ -466,7 +466,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "5 of 7 small trials found a gain, 1 found it only for arousal and 1 found none. The two trials that gave women both ginseng and placebo in turn were the least impressive. A pool of the menopause trials isn't clear of no effect.",
+   "grade_reason": "5 of 7 small trials found a gain, 1 found it only for arousal and 1 found none. The two trials that gave women both ginseng and placebo in turn were the least impressive. When the menopause trials are combined, the gain could still be chance.",
    "safety_label": null,
    "effect_number": "Women near or after menopause, pooled: SMD 0.31 (95% CI -0.30 to 0.92), 491 women, not significant. Men 40+: desire improved in 70% vs 47.83% on placebo (p = 0.0444).",
    "real_life": "In men over 40 with low-testosterone symptoms, 70 in 100 said their desire improved, against 48 in 100 on placebo. In 23 younger women, ginseng and placebo helped equally.",
@@ -646,7 +646,7 @@
    "groups": [
     {
      "group": "Women with natural menopause",
-     "finding": "This is where the wins are. Most of the trials tested 500 to 3,000 mg a day."
+     "finding": "This is where the wins are."
     },
     {
      "group": "Women whose menopause came from cancer surgery",
@@ -856,7 +856,7 @@
    "grade_reason": "3 of 15 trials found a clear gain, 3 found none, and 9 found a gain on one test but not on the others. A pool of 15 trials found no effect on overall thinking, attention or planning.",
    "safety_label": null,
    "effect_number": "Pooled, 15 trials, 671 people: overall cognition SMD 0.06 (95% CI -0.64 to 0.77), attention 0.06 (-0.12 to 0.23), executive function -0.03 (-0.28 to 0.21).",
-   "real_life": "Single doses of 200 to 400 mg helped some young adults with hard mental math. In the same kind of test, 200 mg and 600 mg slowed attention hours later.",
+   "real_life": "Single doses of 200 to 400 mg helped some young adults with hard mental math. In another trial, 200 mg and 600 mg slowed attention hours later.",
    "groups": [
     {
      "group": "Healthy young adults",
@@ -1180,9 +1180,9 @@
      "finding": "6 weeks of red ginseng changed stress hormones, but the summary reports no gain in how stressed people felt."
     }
    ],
-   "dose": "500 mg a day in the one trial that gave a plain dose",
+   "dose": "200 to 500 mg a day in the trials that state it",
    "duration": "2 to 12 weeks",
-   "plain_english": "It might take a small edge off stress. Much of the drop also happens with a placebo. Sleep, exercise and dealing with the cause will do more.",
+   "plain_english": "It might take a small edge off stress. Much of the drop also happens with a placebo. Don't rely on it if stress is wearing you down.",
    "sources": [
     {
      "pmid": "40289951",
@@ -1298,7 +1298,7 @@
      "finding": "Depression scores fell more than on placebo in two trials."
     }
    ],
-   "dose": "200 to 400 mg of extract a day",
+   "dose": "200 to 400 mg a day",
    "duration": "3 to 16 weeks",
    "plain_english": "If your mood is already fine, it probably won't change. It may help a little if you're stressed or going through menopause. It's no treatment for depression.",
    "sources": [
@@ -1443,7 +1443,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "7 of 12 trials found no gain, including both long lung disease trials. 3 found one and 2 found it on some parts only. The wins come mostly from small trials in women with a health problem.",
+   "grade_reason": "7 of 12 trials found no gain, including both long trials in people with lung disease. 3 found one and 2 found it on some parts only. The wins come mostly from small trials in women with a health problem.",
    "safety_label": null,
    "effect_number": "No good pooled number. In 168 people with lung disease (COPD), no significant difference on any of three questionnaires.",
    "real_life": "In healthy young adults, social and mental health scores were better at 4 weeks. By 8 weeks the difference was gone.",
@@ -1467,7 +1467,7 @@
    ],
    "dose": "200 to 3,000 mg a day",
    "duration": "4 to 24 weeks",
-   "plain_english": "Don't expect ginseng to make life feel better overall. The biggest and longest trials found nothing, and one early lift faded within 2 months.",
+   "plain_english": "Don't expect ginseng to make life feel better overall. The biggest and longest trials found no overall gain, and one early lift faded within 2 months.",
    "sources": [
     {
      "pmid": "30940771",
@@ -1575,7 +1575,7 @@
     },
     {
      "group": "People with normal blood sugar",
-     "finding": "Two studies of daily use found no effect. One large dose can still dip sugar for an hour or two."
+     "finding": "Two studies of daily use found no effect. One dose of 200 to 400 mg can still lower sugar for a while."
     }
    ],
    "dose": "1,000 to 6,000 mg a day",
@@ -1925,7 +1925,7 @@
    "effect": "mixed",
    "direction": "improves",
    "studies": 4,
-   "studies_basis": "Counted by hand: placebo trials of Panax ginseng on its own that counted colds, flu or other airway infections. Most of the well-known cold studies used American ginseng, so they're left out.",
+   "studies_basis": "Counted by hand: placebo trials of Panax ginseng on its own that counted colds, flu or other airway infections. Studies of American ginseng, 5 of the 9 in one review, are left out.",
    "counted_trials": [
     {
      "pmid": "8879982",
@@ -1956,7 +1956,7 @@
    "grade_reason": "2 of 4 trials found fewer people getting sick, 1 found none, and in 1 only one of two products helped. Most trials in the pooled review had weak or unclear methods.",
    "safety_label": null,
    "effect_number": "Panax ginseng, 4 trials pooled: RR 0.50 (95% CI 0.26 to 0.98). One trial: 24.5% vs 44.9% got sick over 12 weeks.",
-   "real_life": "In one winter trial, about 1 in 4 people on red ginseng caught something, against nearly 1 in 2 on placebo. In another, 11 people on ginseng and 10 on placebo caught a cold.",
+   "real_life": "In one 12-week trial, about 1 in 4 people on red ginseng caught something, against nearly 1 in 2 on placebo. In another, 11 people on ginseng and 10 on placebo caught a cold.",
    "groups": [
     {
      "group": "People getting a flu shot",
@@ -2114,7 +2114,7 @@
    ],
    "dose": "200 to 3,000 mg a day",
    "duration": "One dose to 12 weeks",
-   "plain_english": "Ginseng is sold as a stamina booster, but it doesn't seem to be one. In most trials people went no faster and no longer. Your training will do far more.",
+   "plain_english": "Ginseng is sold as a stamina booster, but it doesn't seem to be one. In most trials people went no faster and lasted no longer.",
    "sources": [
     {
      "pmid": "36604650",
@@ -2378,7 +2378,7 @@
     },
     {
      "group": "Trained athletes",
-     "finding": "Leg strength was back to normal a day after hard squats, against more than 2 days on placebo. That was one trial with 10 people."
+     "finding": "Leg strength was back to normal a day after hard squats, but still down 2 days later on placebo. That was one trial with 10 people."
     }
    ],
    "dose": "500 mg of extract a day",
@@ -2577,8 +2577,8 @@
      "finding": "No difference after hard squats."
     }
    ],
-   "dose": "Fermented extract in one trial, plain extract in the other",
-   "duration": "About 1 to 2 weeks",
+   "dose": "160 to 960 mg a day of a fermented extract in one trial",
+   "duration": "8 days to 2 weeks",
    "plain_english": "Nobody can say yet. Two small trials looked, and they gave opposite answers.",
    "sources": [
     {
@@ -2909,6 +2909,18 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "15676159",
+     "doi": "10.1016/j.ijcard.2003.06.039",
+     "title": "Cardiovascular pharmacotherapy and herbal medicines: the risk of drug interaction.",
+     "first_author": "Izzo AA",
+     "year": 2005,
+     "journal": "International journal of cardiology",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "with ginseng, green tea, soy and St. John's wort (causing decreased anticoagulant effect)",
+     "funding_or_coi": null
+    },
+    {
      "pmid": "15238367",
      "doi": "10.7326/0003-4819-141-1-200407060-00011",
      "title": "Brief communication: American ginseng reduces warfarin's effect in healthy patients: a randomized, controlled Trial.",
@@ -3196,10 +3208,10 @@
     },
     {
      "group": "Healthy adults",
-     "finding": "No liver problem showed up in blood tests, including 2 g a day for 24 weeks in 1,000 people."
+     "finding": "No liver problem showed up in blood tests, including a 24-week trial of 2 g a day in 1,000 people."
     }
    ],
-   "dose": "Up to 3 g a day",
+   "dose": "Under 3 g a day in some trials, 3 g or more in others",
    "duration": "Weeks to 6 months",
    "plain_english": "Ginseng looks fine for a healthy liver at normal doses. The few reports of harm came from people who took it with certain medicines. If you take any daily medicine, run ginseng past your pharmacist first.",
    "sources": [
@@ -3366,16 +3378,16 @@
    "what_we_know": "Panax ginseng root that has been steamed and dried. It's behind most of the trials on erections, menopause and blood sugar. Usual trial doses are 1,000 to 3,000 mg a day. Much of the research has ties to the companies that sell it.",
    "sources": [
     {
-     "pmid": "30337818",
-     "doi": "10.1016/j.jgr.2018.07.002",
-     "title": "Safety and tolerability of Korean Red Ginseng in healthy adults: a multicenter, double-blind, randomized, placebo-controlled trial.",
-     "first_author": "Song SW",
-     "year": 2018,
-     "journal": "Journal of ginseng research",
+     "pmid": "23255845",
+     "doi": "10.3346/jkms.2012.27.12.1472",
+     "title": "Preventive effect of Korean red ginseng for acute respiratory illness: a randomized and double-blind clinical trial.",
+     "first_author": "Lee CS",
+     "year": 2012,
+     "journal": "Journal of Korean medical science",
      "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "The present study confirms the safety and tolerability of daily intake of 2 g of KRG for 24 weeks by healthy adults.",
-     "funding_or_coi": null
+     "read": "full_text",
+     "finding_quote": "Korea red ginseng (KRG) is commercially available 4 to 6-yr old Panax ginseng root that has been steamed unpeeled and dried",
+     "funding_or_coi": "A ginseng company made the capsules."
     },
     {
      "pmid": "12394711",
@@ -3544,8 +3556,8 @@
  ],
  "safety": {
   "upper_limit": "No official safe limit that we found. The best safety trial gave 1,000 healthy adults 2 g of red ginseng or placebo a day for 24 weeks, and side effects were about equal. Some trials went up to 8 g a day for a few weeks. We found no good data on daily use past 6 months.",
-  "side_effects": "Usually mild: itching, headache, diarrhea, dizziness, upset stomach or trouble sleeping. In the largest trial these were about as common on placebo. Rare reports include allergic reactions, asthma in a ginseng worker, breast swelling in a 12-year-old boy and two cases of mania. Stop and get help for trouble breathing, a racing heart or a mood that's suddenly far too high.",
-  "interactions": "Warfarin: ginseng may make it weaker, so don't mix them without your doctor. Diabetes medicine or insulin: both can lower blood sugar, so watch for lows. Phenelzine (an antidepressant): the mix has been linked to mania. Imatinib, raltegravir and atorvastatin: one report each of possible liver harm. Water pills: one report says ginseng made them stop working. Digoxin: ginseng can throw off some blood tests for it.",
+  "side_effects": "Usually mild: itching, headache, diarrhea, dizziness, upset stomach or trouble sleeping. In the largest trial these were about as common on placebo. Rare reports include allergic reactions, asthma in a ginseng worker, breast swelling in a 12-year-old boy and two cases of mania. Stop and get medical help for any allergic reaction, a racing heart or a sudden, extreme high mood.",
+  "interactions": "Warfarin: ginseng may make it weaker, so don't mix them without your doctor. Diabetes medicine or insulin: both can lower blood sugar, so watch for lows. Phenelzine (an antidepressant): the mix has been linked to mania. Imatinib, raltegravir and atorvastatin: one report each of possible liver harm. Water pills: one report says ginseng made them work less well. Digoxin: ginseng can throw off some blood tests for it.",
   "talk_to_clinician_first": "Skip it if you're pregnant or breastfeeding unless your doctor says it's fine: reviewers urge caution, most of all in the first 3 months. Ask first if you take any medicine listed above, have a heart rhythm problem or high blood pressure, or have ever had mania. Tell your surgeon, and stop 2 weeks before an operation. It isn't for kids.",
   "sources": [
    {
@@ -3841,7 +3853,7 @@
   },
   {
    "claim": "All ginseng is the same",
-   "reality": "Korean, American and Siberian ginseng are three different plants. Most of the famous cold studies used the American kind, so they say little about Panax ginseng.",
+   "reality": "Korean, American and Siberian ginseng are three different plants. In one review of cold and flu studies, 5 of 9 used the American kind, so they say little about Panax ginseng.",
    "sources": [
     {
      "pmid": "23613825",
@@ -3948,73 +3960,83 @@
   },
   {
    "tool": "PubMed",
-   "query": "(panax ginseng[TIAB] OR red ginseng[TIAB] OR ginseng[Title]) AND randomized controlled trial[PT]",
+   "query": "(panax ginseng[Title/Abstract] OR red ginseng[Title/Abstract] OR ginseng[Title]) AND randomized controlled trial[Publication Type]",
    "results": "224"
   },
   {
    "tool": "PubMed",
-   "query": "ginseng[Title] AND (randomized OR randomised OR placebo OR double-blind) NOT randomized controlled trial[PT]",
+   "query": "ginseng[Title] AND (randomized OR randomised OR placebo OR double-blind, all in Title/Abstract) NOT randomized controlled trial[Publication Type]",
    "results": "232"
   },
   {
    "tool": "PubMed",
-   "query": "(ginseng OR ginsenosides OR G115) AND (exercise OR athletes OR strength OR endurance OR fatigue) AND (placebo OR randomized)",
+   "query": "(ginseng OR ginsenosides OR G115) AND (exercise OR athletes OR strength OR endurance OR fatigue), all in Title/Abstract, AND (placebo OR randomized) NOT (rats[Title] OR mice[Title])",
    "results": "151"
   },
   {
    "tool": "PubMed",
    "query": "ginseng AND warfarin",
-   "results": "71"
+   "results": "71 (60 viewed)"
   },
   {
    "tool": "PubMed",
-   "query": "ginseng[Title] AND (case report OR adverse OR toxicity)",
-   "results": "780 (part viewed)"
+   "query": "ginseng[Title] AND (case report OR case reports[PT] OR adverse OR toxicity OR liver injury OR mania OR bleeding OR anaphylaxis) NOT (rats[Title] OR mice[Title])",
+   "results": "780 (150 viewed)"
   },
   {
    "tool": "PubMed",
-   "query": "ginseng AND (imatinib OR raltegravir OR digoxin OR phenelzine OR lamotrigine)",
+   "query": "ginseng AND (imatinib OR raltegravir OR digoxin OR phenelzine OR lamotrigine) AND (interaction OR case OR hepatotoxicity)",
    "results": "36"
   },
   {
    "tool": "PubMed",
-   "query": "ginseng AND (label OR adulteration OR pesticide)",
-   "results": "125 (part viewed)"
+   "query": "ginseng AND (label OR adulteration OR contamination OR pesticide) AND (supplements OR products OR commercial) AND (ginsenoside content OR quality)",
+   "results": "125 (60 viewed)"
   },
   {
    "tool": "PubMed",
-   "query": "ginseng AND vaginal bleeding",
+   "query": "ginseng AND (vaginal bleeding OR postmenopausal bleeding OR metrorrhagia OR mastalgia)",
    "results": "13"
   },
   {
    "tool": "PubMed",
-   "query": "ginseng AND mania",
+   "query": "ginseng AND (manic OR mania OR psychosis) AND (case OR induced)",
    "results": "19"
   },
   {
    "tool": "PubMed",
-   "query": "ginseng AND (long QT OR atrial fibrillation OR hypertensive crisis)",
+   "query": "ginseng AND (long QT OR torsades OR hypertensive crisis OR atrial fibrillation) AND (case OR patient)",
    "results": "11"
   },
   {
    "tool": "PubMed",
-   "query": "ginseng AND liver injury",
+   "query": "ginseng AND (cholestatic hepatitis OR drug-induced liver injury OR hepatotoxicity) AND (case OR patient) AND humans[MeSH]",
    "results": "20"
   },
   {
    "tool": "PubMed",
-   "query": "ginseng AND allergy",
+   "query": "ginseng AND (anaphylaxis OR allergy OR hypersensitivity) AND (patient OR case) AND humans[MeSH]",
    "results": "40"
   },
   {
    "tool": "PubMed",
-   "query": "ginseng AND pregnancy",
+   "query": "ginseng[Title/Abstract] AND pregnancy AND (cohort OR safety OR birth outcomes) AND women",
    "results": "5"
   },
   {
    "tool": "PubMed",
-   "query": "ginseng abuse syndrome OR ginseng hypoglycemia",
+   "query": "\"ginseng abuse syndrome\" OR (ginseng AND hypoglycemia AND (diabetes medication OR sulfonylurea OR insulin) AND humans)",
    "results": "11"
+  },
+  {
+   "tool": "PubMed",
+   "query": "ginseng supplement AND (doping OR athletes OR anabolic) AND (contamination OR adulterated OR prohibited)",
+   "results": "9"
+  },
+  {
+   "tool": "PubMed",
+   "query": "ginsenoside bioavailability humans (fermented red ginseng OR white ginseng OR red ginseng) pharmacokinetics compound K healthy volunteers",
+   "results": "2"
   },
   {
    "tool": "PubMed",
@@ -4028,13 +4050,13 @@
   },
   {
    "tool": "OpenAlex",
-   "query": "50 cited DOIs checked for existence and retraction",
-   "results": "50 matched, 0 retracted, 1 DOI corrected"
+   "query": "51 of the cited papers checked by DOI or PMID",
+   "results": "all found, none marked retracted"
   },
   {
    "tool": "WebSearch",
-   "query": "NCCIH and EMA Panax ginseng pages",
-   "results": "pages could not be opened"
+   "query": "NCCIH Asian ginseng safety; EMA Panax ginseng herbal monograph",
+   "results": "search summaries only, the pages could not be opened"
   }
  ]
 }
