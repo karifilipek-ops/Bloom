@@ -23,40 +23,42 @@ const fs = require("fs"), path = require("path"), net = require("net"), http = r
 const { spawn, spawnSync } = require("child_process");
 
 const ROOT = path.join(__dirname, "..");
+// The longest shard sets how long every launch waits, so they are balanced on the times in SECS: each takes about 9 minutes
+// or less with BROWSER_JOBS=2. members.browser.js and weight.browser.js take 8 to 9 minutes alone, so nothing gets faster
+// than that without splitting them. A new shard also goes in the matrix of ci.yml and members-nightly.yml.
 const SHARDS = {
-  // The members suite is split in two (members.browser.js, sections 1-14, and members-2.browser.js, sections 15-19 and
-  // the live XP toasts; together about 14 minutes) so that with BROWSER_JOBS=2 the halves run side by side; the shard
-  // keeps only shorter suites beside them (the longest CI job sets the run's wall time); weight.browser.js (about 8
-  // minutes) runs in flows.
-  members: ["tests/members.browser.js", "tests/members-2.browser.js", "tests/members-access.browser.js", "tests/a11y-members.browser.js", "tests/weight-perf.browser.js", "tests/members-tabs.browser.js", "tests/members-header.browser.js", "tests/members-icons.browser.js"],
-  flows: ["tests/members-saves.browser.js", "tests/members-replace.browser.js", "tests/members-start.browser.js",
-    "tests/save-consistency.browser.js", "tests/fiber-save.browser.js", "tests/weight-prefill.browser.js", "tests/room-first-visit.browser.js",
-    "tests/signin.browser.js", "tests/weight.browser.js", "tests/weight-ruler.browser.js"],
-  tools: ["tests/body.browser.js", "tests/muscle-map.browser.js", "tests/staging-site.browser.js",
-    "tests/site-trips.browser.js", "tests/accounts-switch.browser.js",
-    "tests/page-trips.browser.js", "tests/home-header.browser.js", "tests/account-button.browser.js", "tests/steppers.browser.js", "tests/calc-motion.browser.js", "tests/dial.browser.js", "tests/orm-result.browser.js", "tests/answers.browser.js",
-    "tests/photos-focus.browser.js",
-    "tests/photos-delete.browser.js",
-    "tests/photos-account-delete.browser.js",
-    "tests/photos-export.browser.js",
-    "tests/photos-viewer.browser.js",
-    "tests/photos-scale.browser.js",
-    "tests/photos-camera.browser.js",
-    "tests/photos-measure.browser.js",
-    "tests/photos-loaders.browser.js",
-    "tests/photos-sync.browser.js",
-    "tests/photos-upload.browser.js",
-    "tests/photos-usage.browser.js",
-    "tests/photos-reports.browser.js"],
-  habits: ["tests/habits/browser.test.js", "tests/habits/paging.browser.js", "tests/habits/member.browser.js", "tests/habits/a11y.browser.js"],
-  launch: ["tests/where-do-you-rank.browser.js",   // here, not tools: it runs alone (SERIAL), and launch has the room under its timeout
-    "tests/fonts.browser.js", "tests/analytics-scope.browser.js", "tests/production-mode.browser.js", "tests/monitor.browser.js", "tests/page-weight.browser.js", "tests/consent.browser.js", "tests/legal-links.browser.js", "tests/supplement-index.browser.js",
-    "tests/photos-csp.browser.js",
-    "tests/photos-access.browser.js",
-    "tests/photos-consent.browser.js",
-    "tests/photos-a11y.browser.js",
-    "tests/privacy.browser.js",
-    "tests/no-network.browser.js"],
+  // Member pages. members.browser.js (sections 1-14) and members-2 (15-19 and the live XP toasts) run side by side.
+  members: ["tests/members.browser.js", "tests/members-2.browser.js", "tests/members-access.browser.js",
+    "tests/members-header.browser.js", "tests/weight-perf.browser.js"],
+  // The Trending Weight Tracker's long suite, with sign-in beside it.
+  weight: ["tests/weight.browser.js", "tests/signin.browser.js", "tests/weight-prefill.browser.js",
+    "tests/room-first-visit.browser.js", "tests/members-icons.browser.js", "tests/members-start.browser.js",
+    "tests/members-replace.browser.js"],
+  // Saving, and moving between member tabs.
+  flows: ["tests/members-saves.browser.js", "tests/a11y-members.browser.js", "tests/save-consistency.browser.js",
+    "tests/fiber-save.browser.js", "tests/members-tabs.browser.js"],
+  // The calculators, and progress photos' body outline.
+  tools: ["tests/body.browser.js", "tests/muscle-map.browser.js", "tests/answers.browser.js", "tests/orm-result.browser.js",
+    "tests/steppers.browser.js", "tests/calc-motion.browser.js", "tests/dial.browser.js", "tests/photos-loaders.browser.js",
+    "tests/photos-upload.browser.js", "tests/photos-usage.browser.js", "tests/photos-reports.browser.js",
+    "tests/photos-focus.browser.js"],
+  // Getting around the site.
+  site: ["tests/site-trips.browser.js", "tests/page-trips.browser.js", "tests/home-header.browser.js",
+    "tests/account-button.browser.js", "tests/accounts-switch.browser.js", "tests/staging-site.browser.js",
+    "tests/photos-csp.browser.js", "tests/photos-sync.browser.js", "tests/consent.browser.js"],
+  // Progress photos.
+  photos: ["tests/photos-a11y.browser.js", "tests/photos-account-delete.browser.js", "tests/photos-export.browser.js",
+    "tests/photos-viewer.browser.js", "tests/photos-camera.browser.js", "tests/photos-measure.browser.js",
+    "tests/photos-scale.browser.js", "tests/photos-delete.browser.js"],
+  habits: ["tests/habits/browser.test.js", "tests/habits/paging.browser.js", "tests/habits/member.browser.js",
+    "tests/habits/a11y.browser.js"],
+  // Every public page: links, weight, privacy.
+  pages: ["tests/page-weight.browser.js", "tests/legal-links.browser.js", "tests/supplement-index.browser.js",
+    "tests/monitor.browser.js", "tests/analytics-scope.browser.js", "tests/photos-access.browser.js",
+    "tests/photos-consent.browser.js"],
+  // Where Do You Rank runs alone (SERIAL), so little else is here.
+  launch: ["tests/where-do-you-rank.browser.js", "tests/production-mode.browser.js", "tests/fonts.browser.js",
+    "tests/privacy.browser.js", "tests/no-network.browser.js", "tests/weight-ruler.browser.js"],
 };
 // Suites known to fail until the named fix lands: suite -> id of the fix that turns it green.
 const EXPECTED_FAIL = {
@@ -76,17 +78,18 @@ const SERIAL = new Set([
   "tests/members-tabs.browser.js",  // tap to the next tab's header under 1,300 ms (median) at 4x CPU throttling
   "tests/where-do-you-rank.browser.js",   // drags and rolls the number frame by frame and compares pictures to the pixel
 ]);
-// Seconds each suite took in CI (run 50541394420; members and members-2 split its 833 by local section times), only to start the longest first when BROWSER_JOBS is above 1.
-// A suite not listed counts as SECS_DEFAULT. Nothing fails when these are out of date.
+// Seconds each suite took in CI (the longest of three runs, 30 Dec 2026), to balance the shards by hand and to start the longest first when
+// BROWSER_JOBS is above 1. A suite not listed counts as SECS_DEFAULT. Nothing fails when these are out of date.
 const SECS = {
-  members: 490, "members-2": 345, "a11y-members": 236, "members-access": 143, "weight-perf": 18, "members-tabs": 330, "members-header": 100, "members-icons": 30,
-  weight: 503, signin: 305, "members-saves": 293, "weight-prefill": 99, "save-consistency": 95, "fiber-save": 25, "room-first-visit": 42, "members-replace": 10, "members-start": 10,
-  body: 347, "site-trips": 266, "photos-delete": 74, "staging-site": 73, "photos-account-delete": 50, "photos-camera": 47, "muscle-map": 46,
-  "photos-scale": 39, "photos-viewer": 39, "photos-sync": 37, "photos-measure": 34, "photos-export": 31, "accounts-switch": 28, "photos-loaders": 19,
-  "photos-usage": 18, "photos-reports": 17, "photos-focus": 6,
-  "habits-member": 388, "habits-a11y": 95, "habits-browser": 66, "habits-paging": 4, "supplement-index": 330,
-  "photos-a11y": 348, "legal-links": 178, "production-mode": 150, consent: 129, "page-weight": 118, "analytics-scope": 100, "photos-consent": 89,
-  "photos-access": 83, monitor: 81, fonts: 60, "photos-csp": 52, "no-network": 2, privacy: 1,
+  members: 527, "members-2": 354, "members-access": 109, "members-header": 46, "weight-perf": 12, weight: 524, signin: 315, "weight-prefill": 107,
+  "room-first-visit": 42, "members-icons": 14, "members-start": 10, "members-replace": 10, "members-saves": 297, "a11y-members": 241,
+  "save-consistency": 116, "fiber-save": 10, "members-tabs": 131, body: 356, "muscle-map": 47, answers: 176, "orm-result": 128, steppers: 9,
+  "calc-motion": 10, dial: 32, "photos-loaders": 20, "photos-upload": 19, "photos-usage": 18, "photos-reports": 18, "photos-focus": 7,
+  "site-trips": 207, "page-trips": 94, "home-header": 4, "account-button": 14, "accounts-switch": 25, "staging-site": 73, "photos-csp": 53,
+  "photos-sync": 38, consent: 143, "photos-a11y": 380, "photos-account-delete": 82, "photos-export": 47, "photos-viewer": 79, "photos-camera": 85,
+  "photos-measure": 69, "photos-scale": 39, "photos-delete": 75, "habits-browser": 68, "habits-paging": 5, "habits-member": 430, "habits-a11y": 152,
+  "page-weight": 155, "legal-links": 174, "supplement-index": 163, monitor: 82, "analytics-scope": 102, "photos-access": 84, "photos-consent": 90,
+  "where-do-you-rank": 310, "production-mode": 160, fonts: 24, privacy: 1, "no-network": 3,
 };
 const SECS_DEFAULT = 60;
 

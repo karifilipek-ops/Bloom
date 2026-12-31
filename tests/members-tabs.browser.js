@@ -22,7 +22,7 @@
 // whatever the machine. The indicator moved 75-110 ms after the tap (one or two frames at 4x); TAP_MS = 250 allows
 // CI's slower frames.
 // Synthetic data on the in-memory stand-in (tests/members-harness.js). Needs the site served on BASE.
-// Run: node tests/members-tabs.browser.js   (shard 'members' in tests/run-browser.js; SERIAL: it measures timings)
+// Run: node tests/members-tabs.browser.js   (shard 'flows' in tests/run-browser.js; SERIAL: it measures timings)
 "use strict";
 const fs = require("fs"), path = require("path");
 const { chromium } = require("playwright");
