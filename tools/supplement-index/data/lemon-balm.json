@@ -823,7 +823,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "none found after searching: (Melissa officinalis OR lemon balm) AND (depression OR depressive) AND (randomized OR placebo), in PubMed; (\"lemon balm\" OR \"Melissa officinalis\") AND (depression OR depressive OR \"major depressive disorder\") AND (randomized OR randomised OR placebo), in OpenAlex.",
+   "counter_evidence": "none found after searching: (Melissa officinalis OR lemon balm) AND (depression OR depressive) AND (randomized OR placebo), in PubMed; (\"lemon balm\" OR \"Melissa officinalis\") AND (depression OR depressive OR \"major depressive disorder\") AND (randomized OR randomized OR placebo), in OpenAlex.",
    "counter_sources": []
   },
   {
@@ -1535,7 +1535,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "One pooled analysis found no change in the bottom number, and two 12 week trials in people with diabetes found no difference in blood pressure.",
+   "counter_evidence": "One pooled analysis found no change in the bottom number, and two trials of about 12 weeks in people with diabetes found no difference in blood pressure.",
    "counter_sources": [
     {
      "pmid": "32614129",
@@ -1915,7 +1915,7 @@
    "effect": "mixed",
    "direction": "neutral",
    "studies": 7,
-   "studies_basis": "Counted by hand: randomized trials that gave lemon balm alone and compared fasting blood sugar with a control group (placebo, ordinary tea, usual care or advice). 3 beat the control group and 4 found no difference. A 2026 report by the team behind one of the three, in 80 people with diabetes and nerve damage, also found lower fasting sugar. It isn't counted because the groups may overlap. Two pooled analyses, both older than those trials, found no clear change in fasting sugar. Trials that compared lemon balm only with another active treatment, blends and aromatherapy are left out.",
+   "studies_basis": "Counted by hand: randomized trials that gave lemon balm alone and compared fasting blood sugar with a control group (placebo, ordinary tea, usual care or advice). 3 beat the control group and 4 found no difference. A 2026 report by the team behind one of the three, in 80 people with diabetes and nerve damage, also found lower fasting sugar. It isn't counted because the groups may overlap. Two pooled analyses, from 2020 and 2021, found no clear change in fasting sugar. Trials that compared lemon balm only with another active treatment, blends and aromatherapy are left out.",
    "counted_trials": [
     {
      "pmid": "30548118",
@@ -2367,7 +2367,7 @@
  "dosing": {
   "typical": "400 to 1000 mg a day of extract or leaf, split into two doses, covers many of the sleep, mood and premenstrual trials. Trials of plain leaf powder went up to 3000 mg a day.",
   "timing": "For sleep, trials gave it 30 to 60 minutes before bed. For calm, single doses were tested 1 to 6 hours after taking them, and some people felt less alert after 600 mg or more.",
-  "with_food": "With or without should be fine. One three week trial gave it twice a day after meals. In a study of 11 people, a meal slowed how fast an extract's main compound reached the blood, and more of it seemed to get in, but that varied a lot between people. It didn't test how anyone felt.",
+  "with_food": "Nothing says you need food with it. One trial gave it after meals and another let people take it with or without. In a study of 11 people, a meal slowed how fast an extract's main compound reached the blood, and more of it seemed to get in, but that varied a lot between people.",
   "sources": [
    {
     "pmid": "37927585",
@@ -2452,6 +2452,18 @@
     "read": "full_text",
     "finding_quote": "Food intake increased the exposure of rosmarinic acid and delayed absorption of rosmarinic acid in healthy individuals.",
     "funding_or_coi": "Capsules were provided free by Maruzen Pharmaceuticals"
+   },
+   {
+    "pmid": "37111380",
+    "doi": "10.3390/ph16040623",
+    "title": "A Phase 2a, Randomized, Double-Blind, Placebo-Controlled Study to Assess the Efficacy and Safety of ALS-L1023 in Non-Alcoholic Fatty Liver Disease.",
+    "first_author": "Kim GA",
+    "year": 2023,
+    "journal": "Pharmaceuticals (Basel)",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "Patients were instructed to administer three tablets of ALS-L1023 twice daily with or without food",
+    "funding_or_coi": null
    }
   ]
  },

@@ -221,5 +221,193 @@
    "matters": true
   }
  ],
- "grades": "Two letters do not follow the rubric as written: Alertness F should be C (mixed, and the largest trial at the usual dose found nothing), and Heart Rhythm keeps its C but on two trials, not one, with a between-group number that the page currently misreports."
+ "grades": "Two letters do not follow the rubric as written: Alertness F should be C (mixed, and the largest trial at the usual dose found nothing), and Heart Rhythm keeps its C but on two trials, not one, with a between-group number that the page currently misreports.",
+ "decisions": [
+  {
+   "id": "F1",
+   "verdict": "confirmed",
+   "why": "Alertness is a real split: 2 of 6 trials worse, 1 split, 3 no difference, and the largest (300 mg) found nothing. Not none (under two thirds null), not F (the drops were mainly at 600 to 900 mg). C mixed. The page said the drops were only at 600 and 900 mg; the 2024 review table shows one also at 300 mg after 6 hours, so that wording is fixed.",
+   "evidence_pmids": [
+    "12062586",
+    "15272110",
+    "25360512",
+    "41782777",
+    "39458539"
+   ]
+  },
+  {
+   "id": "F2",
+   "verdict": "confirmed",
+   "why": "The between-group p is 0.01 and the crude gap has a range that crosses zero. The page now says so.",
+   "evidence_pmids": [
+    "25680840",
+    "43092965"
+   ]
+  },
+  {
+   "id": "F3",
+   "verdict": "confirmed",
+   "why": "Kheirkhah 2021 has a control group, so it counts in Heart Rhythm.",
+   "evidence_pmids": [
+    "34309987"
+   ]
+  },
+  {
+   "id": "F4",
+   "verdict": "partly",
+   "why": "The 2021 review is now cited. But Mirabi 2018 is not a second group: both full texts give 620 residents, 304 with pain, 110 enrolled, 100 analyzed and the same means for age and body size. One group of women, one trial.",
+   "evidence_pmids": [
+    "29844788",
+    "31011354"
+   ]
+  },
+  {
+   "id": "F5",
+   "verdict": "confirmed",
+   "why": "The 3 point figure came from groups that started unequal (p = 0.006). It no longer leads the row.",
+   "evidence_pmids": [
+    "37927585",
+    "43092965"
+   ]
+  },
+  {
+   "id": "F6",
+   "verdict": "confirmed",
+   "why": "The unsupported mmHg conversion and the misread 8 point gap are gone.",
+   "evidence_pmids": [
+    "32614129",
+    "41101745"
+   ]
+  },
+  {
+   "id": "F7",
+   "verdict": "confirmed",
+   "why": "Liao 2021 is cited in the four rows and its numbers match its abstract.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F8",
+   "verdict": "confirmed",
+   "why": "The 2012 title-only case report is off the page.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F9",
+   "verdict": "confirmed",
+   "why": "About 1 point out of 10 is small.",
+   "evidence_pmids": [
+    "29844788"
+   ]
+  },
+  {
+   "id": "C1",
+   "verdict": "confirmed",
+   "why": "See F1.",
+   "evidence_pmids": [
+    "12062586",
+    "15272110",
+    "41782777"
+   ]
+  },
+  {
+   "id": "C2",
+   "verdict": "confirmed",
+   "why": "See F2.",
+   "evidence_pmids": [
+    "43092965"
+   ]
+  },
+  {
+   "id": "C3",
+   "verdict": "confirmed",
+   "why": "See F3.",
+   "evidence_pmids": [
+    "34309987"
+   ]
+  },
+  {
+   "id": "C4",
+   "verdict": "confirmed",
+   "why": "See F9.",
+   "evidence_pmids": [
+    "29844788"
+   ]
+  },
+  {
+   "id": "C5",
+   "verdict": "confirmed",
+   "why": "See F6. The page gives no size for the gap, because the summary has none.",
+   "evidence_pmids": [
+    "41101745"
+   ]
+  },
+  {
+   "id": "grade-anxiety",
+   "verdict": "confirmed",
+   "why": "C, not the blind B: trials vary a lot and quality is very low. Now 14 trials after adding Saidi 2023.",
+   "evidence_pmids": [
+    "34449930",
+    "43092965"
+   ]
+  },
+  {
+   "id": "grade-sleep-quality",
+   "verdict": "confirmed",
+   "why": "C, not the blind B: serious quality concerns and no change on sleep watches.",
+   "evidence_pmids": [
+    "39683592",
+    "43092965"
+   ]
+  },
+  {
+   "id": "grade-pms-symptoms",
+   "verdict": "confirmed",
+   "why": "C, not the blind B: fewer than 4 trials can be counted.",
+   "evidence_pmids": [
+    "26339667"
+   ]
+  },
+  {
+   "id": "grade-blood-glucose",
+   "verdict": "refused",
+   "why": "D none became C mixed, the blind grade. Four trials were missed. With them it is 3 lower and 4 not, under the two thirds that none needs, and the pooled analyses disagree on HbA1c.",
+   "evidence_pmids": [
+    "30548118",
+    "34309987",
+    "37131158",
+    "30681971",
+    "32614129"
+   ]
+  },
+  {
+   "id": "S1-missed-trials",
+   "verdict": "confirmed",
+   "why": "Second reader found trials the search missed: Saidi 2023 (Anxiety), Nayebi 2019 (four blood rows), Dolatkhah 2024 and Rahbar 2026 (Blood Glucose, counted once), Sadighi 2024 (Blood Glucose and fats), Javid 2017 (Blood Pressure). Triglycerides moved from small to mixed, letter unchanged.",
+   "evidence_pmids": [
+    "30681971"
+   ]
+  },
+  {
+   "id": "S2-search-log",
+   "verdict": "confirmed",
+   "why": "Five OpenAlex entries and one LactMed/LiverTox entry held no real query, and four PubMed entries did not give their logged count. All replaced by queries that were run and counted on 2026-12-31.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "S3-untraceable-lines",
+   "verdict": "confirmed",
+   "why": "Removed or reworded: the 2021 review described as holding a blend and repeat students; the 2026 review said to rate all trials (Anxiety, Depression); no trial with and without food (one exists); alertness drops only at 600 and 900 mg; four unnamed OpenAlex wordings in counter evidence.",
+   "evidence_pmids": [
+    "43092965",
+    "25978046",
+    "39458539"
+   ]
+  },
+  {
+   "id": "S4-sources",
+   "verdict": "confirmed",
+   "why": "All 44 sources opened to the stated title, first author and year, and every quote was found word for word.",
+   "evidence_pmids": []
+  }
+ ]
 }

@@ -228,5 +228,215 @@
   "clarity": 9,
   "organization": 9,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "partly",
+   "what": "Dalmonte re-opened in full: the finding is right. Counter evidence and the plain text now say that failed trials seem to be missing and that the clear pain relief went away once lopsided results were taken out. Disputed: the review keeps Joint Pain at moderate. The two main pools (8.33 and 10.71 of 100) don't clearly pass the 10-point line in RUBRIC, so it is now small. Still a B.",
+   "evidence_pmids": [
+    "39314013",
+    "32680575",
+    "38365549"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Full text opened: '250 mg or placebo, bid for 5 days'. Dose and group now say twice a day, and the source is marked full text.",
+   "evidence_pmids": [
+    "35565826"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "All three authors are at Sundyota Numandis Probioceuticals. The tie is filled in on every copy, Yu 2020 now leads the number, and the page says company staff wrote the Dubey review, also under Aflapin.",
+   "evidence_pmids": [
+    "38365549",
+    "32680575"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Now too little research, D. Ahangarpour 2014 is counted, not only named: it was randomized with an untreated control group, the same rule as the open asthma trial. Fructosamine ended at 383 vs 399, p over 0.05 between groups. So 3 trials, 187 people, 1 benefit and 2 none.",
+   "evidence_pmids": [
+    "25276202",
+    "29774768",
+    "24495344"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Three authors are in Indena's R&D department. Added to the source, the grade reason and the plain text.",
+   "evidence_pmids": [
+    "35565826"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Shateri 2025 added as no benefit: 7 trials, 433 people, 3 benefit, 2 split, 2 none. Still a C. A Parkinson's group gives the symptom result, and Parkinson's Symptoms is listed under proposed claims.",
+   "evidence_pmids": [
+    "41037121"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Zhang's 17.26 is gone from the page. Two of its boswellia trials used blends (LI73014F2 and Curamin). The highest figure shown is now Cochrane's 17 points in 85 people.",
+   "evidence_pmids": [
+    "40806131",
+    "24848732"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "The advice stays. The reason now says no trials of the extracts were found, and that the review lists moderate amounts of a related tree's resin as not harmful and warns about high doses.",
+   "evidence_pmids": [
+    "29137614"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Both Sengupta trials are now split for movement (p=0.100 and p=0.078): 8 benefit, 2 split, 1 none. Karlapudi's summary doesn't spell out the comparison with placebo, and the Joint Pain count now says so.",
+   "evidence_pmids": [
+    "35512759",
+    "18667054",
+    "21060724"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Kondor Pharma and Behbalin added as ties on Barzin Tond 2022, and on Meshkat 2022, which has the same ties.",
+   "evidence_pmids": [
+    "35201518",
+    "35385330"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "Zhang's 14.00 is gone. The paper uses a 0 to 96 scale. The line now says several trials score movement 0 to 100, because the pools don't all state their scale.",
+   "evidence_pmids": [
+    "40806131"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "Inprasit 2026 added to the counter evidence and its sources (abstract only).",
+   "evidence_pmids": [
+    "41082950"
+   ]
+  },
+  {
+   "id": "F13",
+   "action": "fixed",
+   "what": "Full text re-opened: she was treated in intensive care and fully recovered after 3 weeks of treatment and stopping it. The page says so, and that her doctors thought the vaccine was an unlikely cause.",
+   "evidence_pmids": [
+    "38922237"
+   ]
+  },
+  {
+   "id": "Physical Function",
+   "action": "disputed",
+   "what": "Same letter. Kept small, not moderate: the pools (10.75, 10.69, and 8 from Cochrane) sit on or under the 10-point line and don't clearly pass it. Eleven trials stay, because Karlapudi is counted with a note.",
+   "evidence_pmids": [
+    "32680575",
+    "38365549",
+    "24848732"
+   ]
+  },
+  {
+   "id": "Inflammation",
+   "action": "disputed",
+   "what": "Same letter and effect. Eight trials stay: each measured CRP against placebo and is named in counted_trials.",
+   "evidence_pmids": [
+    "30838706",
+    "39092235",
+    "39700461",
+    "41220252",
+    "42760675",
+    "39917273",
+    "9566100",
+    "35201518"
+   ]
+  },
+  {
+   "id": "Cartilage Loss",
+   "action": "disputed",
+   "what": "Same letter. Kept mixed with 4 trials: 2 beat placebo, 1 gave no numbers and 1 saw no change. The review agrees that mixed fits.",
+   "evidence_pmids": [
+    "39700461",
+    "39092235",
+    "30838706",
+    "12622457"
+   ]
+  },
+  {
+   "id": "Muscle Soreness",
+   "action": "disputed",
+   "what": "Kept D. The gaps were 4, 5 and 8 of 100, and at the peak that is under the 0.7-of-10 line, so trivial from one trial. The review accepts this.",
+   "evidence_pmids": [
+    "39917273"
+   ]
+  },
+  {
+   "id": "Asthma Symptoms",
+   "action": "disputed",
+   "what": "Same letter. Kept small with 2 trials. One is from 1998 and the other had no placebo, so moderate would say too much.",
+   "evidence_pmids": [
+    "9810030",
+    "26502867"
+   ]
+  },
+  {
+   "id": "Blood Glucose",
+   "action": "fixed",
+   "what": "C to D, too little research. See F4.",
+   "evidence_pmids": [
+    "25276202",
+    "29774768",
+    "24495344"
+   ]
+  },
+  {
+   "id": "Cognition",
+   "action": "disputed",
+   "what": "Same letter. Kept mixed: with the added trial, 3 of 7 helped, 2 were split and 2 didn't.",
+   "evidence_pmids": [
+    "37248896",
+    "35385330",
+    "31317694",
+    "25422734",
+    "24088189",
+    "38069542",
+    "41037121"
+   ]
+  },
+  {
+   "id": "Diarrhea",
+   "action": "fixed",
+   "what": "Effect changed from mixed to small, as the review had it. Both trials lean the same way, so it isn't a split. Still a C, with 2 trials.",
+   "evidence_pmids": [
+    "35565826",
+    "17764013"
+   ]
+  },
+  {
+   "id": "Bleeding",
+   "action": "disputed",
+   "what": "Same label. The one counted trial stays, because it checked clotting tests against placebo.",
+   "evidence_pmids": [
+    "35201518",
+    "21274401"
+   ]
+  }
+ ]
 }

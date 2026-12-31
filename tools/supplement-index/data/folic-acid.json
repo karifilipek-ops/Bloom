@@ -1241,7 +1241,7 @@
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "The trials point in different directions. One US trial at 1 mg a day saw more prostate cancer in men and more bowel growths, while a far larger Chinese trial at 0.8 mg saw no extra cancer. Nothing links the usual 400 mcg to cancer in these trials, but high doses for years aren't cleared.",
+   "grade_reason": "The trials point in different directions. One US trial at 1 mg a day saw more prostate cancer in men and more bowel growths, while a far larger Chinese trial at 0.8 mg saw no extra cancer. None of them tested the usual 400 mcg, and high doses for years aren't cleared.",
    "safety_label": "Unsettled at 1 mg or more",
    "effect_number": "Any cancer, 0.8 mg for 4.5 years in 20,702 people: HR 1.00 (95% CI 0.77 to 1.29). Prostate cancer, 1 mg: HR 2.63 (1.23 to 5.65) in 643 men. New bowel growths: RR 0.98 (0.82 to 1.17), three trials pooled. All folic acid trials, most with B12, 13 trials, 49,621 people: RR 1.06 (0.99 to 1.13).",
    "real_life": "In the US trial, about 10 in 100 men got prostate cancer over 10 years on folic acid, against 3 in 100 on a dummy pill. In China, 11 in 1,000 people got cancer in both groups.",
@@ -1265,7 +1265,7 @@
    ],
    "dose": "0.5 to 5 mg a day",
    "duration": "3 to 10 years",
-   "plain_english": "We can't call it a cancer risk or a protection. At 400 mcg, the amount advised before pregnancy, these trials give no reason to worry. For men, and anyone who has had bowel polyps, there's no good reason to take 1 mg or more for years without a doctor.",
+   "plain_english": "We can't call it a cancer risk or a protection. None of these trials tested the 400 mcg advised before pregnancy, so they're no reason to skip it. For men, and anyone who has had bowel polyps, there's no good reason to take 1 mg or more for years without a doctor.",
    "sources": [
     {
      "pmid": "26991917",
@@ -1546,7 +1546,7 @@
    "groups": [
     {
      "group": "High-risk pregnancies",
-     "finding": "4 mg a day from the second trimester made no difference in 2,301 women: 26% came early in both groups."
+     "finding": "4 mg a day until birth made no difference in 2,301 women: 26% came early in both groups."
     },
     {
      "group": "Very low folate diets",
@@ -2216,7 +2216,7 @@
    "effect": "small",
    "direction": "improves",
    "studies": 11,
-   "studies_basis": "A 2021 review: 11 trials of folic acid that measured CRP, the most common blood marker of inflammation.",
+   "studies_basis": "A 2021 review: 11 trials of folic acid that measured CRP, a blood marker of inflammation.",
    "participants": 1279,
    "consistency": "low",
    "quality": "serious_concerns",
