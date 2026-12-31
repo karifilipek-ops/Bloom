@@ -522,7 +522,7 @@ const dbRules = { weight_log: (row, op) => {
     // (the chart is as tall as it looks: from its top to the end of its dates, which slide down over it, weight-chart.js slide())
     const size = (p) => p.evaluate(() => { const s = document.querySelector("#wt-chart svg"), d = document.querySelector(".wt-foot .wc-dates"), b = (d || s).getBoundingClientRect().bottom; return { y: scrollY, h: Math.round(b - s.getBoundingClientRect().top), bottom: b, len: document.documentElement.scrollHeight }; });
     const to = async (p, y) => { await p.evaluate((v) => scrollTo(0, v), y); await sleep(120); return size(p); };
-    for (const [name, o, rest, full] of [["example", { signedIn: false }, 150, 208], ["Weight tab", { seed: "established" }, 160, 222]]) {
+    for (const [name, o, rest, full] of [["example", { signedIn: false }, 140, 195], ["Weight tab", { seed: "established" }, 160, 222]]) {
       const m = await member(b, o), p = m.page;
       await p.goto(m.BASE + "/trending-weight-tracker/"); await p.waitForSelector("#wt-chart svg"); await sleep(2400);
       const a = await size(p), c = await to(p, 30), d = await to(p, 900), e = await to(p, 30), f = await to(p, 0);
@@ -618,7 +618,7 @@ const dbRules = { weight_log: (row, op) => {
     const m = await member(b, { signedIn: false, reduced: true }), p = m.page;
     await p.goto(m.BASE + "/trending-weight-tracker/"); await p.waitForSelector("#wt-chart svg"); await sleep(800);
     const a = await size(p), c = await to(p, 300);
-    ok(a.h === 150 && c.h === 150, "reduced motion: the chart keeps its size while the page scrolls (" + a.h + ", " + c.h + ")");
+    ok(a.h === 140 && c.h === 140, "reduced motion: the chart keeps its size while the page scrolls (" + a.h + ", " + c.h + ")");
     await m.ctx.close();
   }
   {

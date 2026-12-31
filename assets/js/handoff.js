@@ -265,7 +265,7 @@
   function calcParts(h, iconName) {
     if (sx()) return sxParts(h, iconName);
     if (h && h.matches(".pf-box")) {
-      nm(h, "bm-surface"); if (h.matches(".wt-grows")) h.style.setProperty("--wt-more", cardLook(h).more + "px"); h.classList.add("wt-ride");      // the surface draws the card's edge and lip now: its lower piece leaves its own off (weight-tracker.css)
+      nm(h, "bm-surface"); if (h.matches(".wt-grows")) h.style.setProperty("--wt-more", cardLook(h).more + "px"); h.classList.add("wt-ride");      // the surface draws the card's edge and lip now (weight-tracker.css)
       [].forEach.call(h.children, function (c, i) { if (c.offsetParent) nm(c, "bm-f" + i); });
       nm(document.querySelector(".tracker > .wt-head > img"), "bm-hicon");
       nm(document.querySelector(".tracker > .wt-head > h1"), "bm-title");
@@ -602,7 +602,7 @@
     // edge, as one group, straight up. The opaque surface is the only mask at that edge.
     var at = function (r) { return back ? 1 - r.offset : r.offset; };   // t: 0 = home, 1 = calculator
     var startRow = rows.reduce(function (a, r) { return Math.abs(at(r) - .24) < Math.abs(at(a) - .24) ? r : a; });
-    var dist = Math.max(0, startRow.panel.top - headB.top) + 2;   // far enough that the whole header starts out of sight behind the edge
+    var dist = Math.max(0, startRow.panel.top - headB.top) + 2;   // the whole header starts behind the edge
     // On a wide screen the Index's graph stands beside the surface, so nothing covers its title, which is about where the
     // home page's tagline is: the title waits until the tagline has gone, or the two would show through each other.
     var beside = look && Math.abs(calcPanel.top - headB.top) < 40;

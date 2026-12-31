@@ -1313,7 +1313,7 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     await colourIs(p, ".mb-sechead a", A3F.INK, "Profile section links (.mb-sechead a, was #6e5eae)");
     await colourIs(p, ".pf-statlist .pf-plus", "#ffffff", "Your stats '+' (.pf-plus) on its dark panel (Tony, Dec 30)");
     ok(await probeIn(p, "main", '<a class="pf-gcol pf-gset" href="#"><span class="pf-gv pf-plus">+</span></a>', ".pf-gset .pf-plus") === A3F.INK, "a goal not yet set: its '+' is Midnight Ink (was #6e5eae)");
-    await colourIs(p, ".pf-gk", A3F.DUSK, "Profile goal labels (--mb-muted, was #5d5a78)");
+    await colourIs(p, ".pf-gk", "#cfc8f5", "Profile goal labels, on the night panel");
     ok(await probeIn(p, "main", '<a class="pf-gcol pf-gset" href="#"><span class="pf-gu">lb</span></a>', ".pf-gset .pf-gu") === A3F.INK, "a goal not yet set: .pf-gset .pf-gu is Midnight Ink (was #6e5eae)");
     await colourIs(p, ".mb-tab:not([aria-current='page'])", A3F.DUSK, "Profile: tab labels Dusk Ink");
     await p.goto(m.BASE + "/habits/"); await sleep(2800);
@@ -1334,7 +1334,7 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
   const AXE_EXCLUDE = [];   // A4: the @trainbloom handle is Midnight Ink now, so nothing is excluded
   // Delete entry in Flare Red is one of A3f's approved colours, a destructive action rather than an error message
   const COLOUR_EXC = [{ sel: ".mb-link.mb-danger", colours: ["#c42b3c"], why: "A3f: Delete in Flare Red" },
-    { sel: ".mb-night", colours: ["#e3defa", "#cfc8f5"], why: "Next milestone on the night panel (Tony, 2026-12-30): the calculators' dark result text (day.css); axe checks its contrast" },
+    { sel: ".mb-night", colours: ["#ffffff", "#e3defa", "#cfc8f5", "#ff9385"], why: "Next milestone and Predictions on the night panel (Tony, 2026-12-30 and 31): the calculators' dark result text (day.css); axe checks its contrast" },
     { sel: ".mb-ruler", colours: ["#fcfbff", "#c9c8e5", "#83e5f6", "#77779c"], why: "the weight ruler (Tony, Dec 2026): Where Do You Rank's night panel and its colours; its numbers fade towards the sides, and the weight itself is never faded" }];
   const STORAGE23 = ["@storage"];
   const hkRoute = (m) => m.ctx.route("**/assets/js/weight-tracker.js", async (route) => { const r = await route.fetch(); route.fulfill({ response: r, body: (await r.text()).replace('HK_LINK = ""', 'HK_LINK = "https://www.icloud.com/shortcuts/test"') }); });
