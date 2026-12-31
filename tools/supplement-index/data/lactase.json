@@ -3,7 +3,7 @@
  "name": "Lactase",
  "updated": "2026-12-31",
  "rubric": "1.4",
- "status": "draft",
+ "status": "reviewed",
  "one_liner": "Worth it if you can't digest lactose and still want dairy. Take it with the first bite. It won't help if dairy isn't the problem.",
  "rows": [
   {
@@ -14,7 +14,7 @@
    "effect": "moderate",
    "direction": "improves",
    "studies": 18,
-   "studies_basis": "Counted by hand: controlled trials that gave lactase with a dairy food, or stirred it in just before, and measured breath hydrogen or blood sugar. 14 found better digestion, 3 were split and 1 found little difference. Trials of milk treated hours ahead, trials with no control test and trials comparing two brands with each other are left out.",
+   "studies_basis": "Counted by hand: controlled trials that gave lactase with a dairy food or lactose, or stirred it in just before, and measured breath hydrogen or blood sugar. 14 found better digestion, 3 were split and 1 found little difference. Studies of milk treated hours ahead, with no control test, with the placebo always first, or comparing two brands with each other are left out.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
@@ -22,9 +22,17 @@
    "grade_override": null,
    "grade_reason": "14 of the 18 trials found clearly better digestion, 3 were split and 1 found little difference. It stays at B because most trials were small, the products varied, and big doses of lactose often overwhelmed the enzyme.",
    "safety_label": null,
-   "effect_number": "Breath hydrogen against placebo or plain milk. Peak: 51 to 14 ppm (Montalto 2005, 6,000 units, 400 mL milk), about 60 to 7 ppm (Medow 1990), 29% lower at 3,300 FCC and 33% at 9,000 FCC (de Vrese 2015, 12.5 g lactose). Total: 62% lower (Rosado 1984), 55% lower (Baijal 2021, 13,500 FCC, 25 g), ratio 0.19 (95% CI 0.10 to 0.37) in milk and 0.49 (0.21 to 1.16) in water (Rasinkangas 2022, 4,662 FCC, 25 g).",
-   "real_life": "In one trial, 30 people drank about 14 oz of milk. With 6,000 units of lactase stirred in, their peak breath gas was about 14 parts per million, against 51 with a placebo.",
+   "effect_number": "Swallowed lactase: peak breath hydrogen about 60 to 7 ppm (Medow 1990, children); 29% lower at 3,300 FCC and 33% at 9,000 FCC (de Vrese 2015, 12.5 g lactose); total 55% lower (Baijal 2021, 13,500 FCC, 25 g). Lactase stirred into the drink: peak 51 to 14 ppm and combined symptom score 3.7 to 0.96 (Montalto 2005, 6,000 units, 400 mL milk); total 62% lower (Rosado 1984); ratio 0.19 (95% CI 0.10 to 0.37) in milk and 0.49 (0.21 to 1.16) in water (Rasinkangas 2022, 4,662 FCC, 25 g).",
+   "real_life": "In one trial, 47 people chewed three tablets (13,500 units) before 25 g of lactose, about what's in 2 cups of milk. Three hours later their breath gas was about 58 parts per million, against 103 with a placebo.",
    "groups": [
+    {
+     "group": "Tablets, chewables and capsules (what most people buy)",
+     "finding": "7 of 10 trials found clearly better digestion, 2 were split and 1 found little difference. With 13,500 units in tablets, 47 adults had 55% less breath gas. One of the 10 trials didn't say what form it used."
+    },
+    {
+     "group": "Lactase stirred into the drink just before",
+     "finding": "7 of 8 trials found clearly better digestion and 1 was split. In 30 people who drank about 14 oz of milk, peak breath gas was about 14 parts per million with 6,000 units, against 51 with a placebo."
+    },
     {
      "group": "About 18 to 25 g of lactose (12 to 16 oz of milk)",
      "finding": "Where it works best. Most trials at this size cut breath gas by about half or more."
@@ -38,9 +46,9 @@
      "finding": "Two small trials, in preschoolers and in children around 11, both found much less breath gas."
     }
    ],
-   "dose": "About 3,000 to 13,500 units, most often 4,500 to 9,900, with 12 to 50 g of lactose",
+   "dose": "About 3,000 to 13,500 units, most often 4,500 to 9,900, with 12 to 100 g of lactose",
    "duration": "Works for that one meal",
-   "plain_english": "This is what lactase is for, and it usually does it. It breaks down milk sugar in your stomach so less of it reaches your gut bacteria, which turn it into gas. It helps with the dairy you take it with, and it isn't a cure.",
+   "plain_english": "This is what lactase is for, and it usually does it. It breaks down milk sugar in your stomach so less of it reaches your gut bacteria, which turn it into gas. Lactase you swallow, like a tablet, helped in 7 of 10 trials. It only works on the dairy you take it with, and it isn't a cure.",
    "sources": [
     {
      "pmid": "6434367",
@@ -209,9 +217,21 @@
      "read": "abstract",
      "finding_quote": "Results showed a statistically significant increase in plasma glucose levels 30, 60, 90 and 120 min after lactose ingestion",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "15674309",
+     "doi": "10.1038/sj.ejcn.1602098",
+     "title": "Effect of exogenous beta-galactosidase in patients with lactose malabsorption and intolerance: a crossover double-blind placebo-controlled study.",
+     "first_author": "Montalto M",
+     "year": 2005,
+     "journal": "Eur J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "We also observed a significant reduction of the mean clinical score after both test A (0.36 +/- 0.55) and test B (0.96 +/- 0.85) compared with test C (3.7 +/- 0.79)",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 1989 trial of 10 people found a tablet barely beat plain milk (breath hydrogen 29 against 33 ppm), and yogurt did far better. With 50 g of lactose, about 6,000 units made no clear difference. In 1994, only one of three brands lowered breath gas after ice cream. And when 96 people took 15,000 units a full hour before lactose, about 60% saw no change, though that study had no placebo and the early timing may be why.",
+   "counter_evidence": "A 1989 trial of 10 people found a tablet barely beat plain milk (breath hydrogen 29 against 33 ppm), and yogurt did far better. With 50 g of lactose, about 6,000 units in tablets or capsules made no clear difference. In 1994, only one of three brands lowered breath gas after ice cream. And when 96 people took 15,000 units a full hour before lactose, about 60% saw no change, though that study had no placebo and the early timing may be why.",
    "counter_sources": [
     {
      "pmid": "2499174",
@@ -362,30 +382,34 @@
    "applies_to": "People with lactose intolerance",
    "effect": "small",
    "direction": "improves",
-   "studies": 9,
-   "studies_basis": "Counted by hand: controlled trials that gave lactase with lactose and reported stomach pain or cramping by name. 5 found less, 2 were split and 2 found no clear difference. Another 5 trials gave only one overall symptom result, so they are not counted here. All 5 improved.",
+   "studies": 8,
+   "studies_basis": "Counted by hand: controlled trials that compared stomach pain or cramping, by name, with and without lactase. 4 found less, 1 was split and 3 found no clear difference. Another 6 trials gave only an overall symptom result, so they aren't counted here. All 6 improved. Two bigger studies are left out too: in a 2021 trial of 47 people, people on lactase already scored better before the lactose, and in a 2008 study of 134 people, the placebo test always came first.",
    "participants": null,
-   "consistency": "moderate",
+   "consistency": "low",
    "quality": "some_concerns",
-   "grade": "B",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "5 of the 9 trials found less pain, 2 were split and 2 found no clear change. None found more. Most were small, and few said how big the difference was.",
+   "grade_reason": "Only 4 of the 8 trials found clearly less pain, 1 was split and 3 found no clear difference. None found more. One of the 4 had no placebo tablet, and the biggest review said the evidence on symptoms wasn't strong enough.",
    "safety_label": null,
-   "effect_number": "Odds of worse pain with 4,662 FCC against placebo: 0.32 (P = 0.036) with 25 g lactose in milk (33 adults); no clear difference with 25 g in water (34 adults) (Rasinkangas 2022). Combined symptom score: 0.96 vs 3.7 (Montalto 2005, 6,000 units).",
+   "effect_number": "Odds of worse pain with 4,662 FCC mixed into the drink, against placebo: 0.32 (P = 0.036) with 25 g lactose in milk (33 adults); no clear difference with 25 g in water (34 adults) (Rasinkangas 2022). The tablet and capsule trials gave no size we could use.",
    "real_life": "If a big glass of milk or a bowl of ice cream gives you cramps, a tablet with the first bite may make them milder. In a trial of 18 lactose-intolerant children, 89% had stomach pain when they got the placebo.",
    "groups": [
     {
-     "group": "Ice cream with 18 to 20 g of lactose",
-     "finding": "A 9,000 unit tablet eased pain in one trial. In another, two of three brands did."
+     "group": "Tablets, chewables and capsules (what most people buy)",
+     "finding": "3 of 6 trials found less pain or cramping, 1 was split by brand and 2 found no clear difference."
     },
     {
-     "group": "Lactose in plain water",
-     "finding": "Results were weaker here. Milk makes the stomach less acidic, which may help the enzyme work."
+     "group": "Lactase mixed into the drink",
+     "finding": "Two trials: less pain when the lactose came in milk, no clear difference when it came in water."
+    },
+    {
+     "group": "Ice cream with 18 to 20 g of lactose",
+     "finding": "A 9,000 unit tablet eased pain in one trial. In another, two of three brands did."
     }
    ],
-   "dose": "About 4,500 to 9,900 units with 18 to 50 g of lactose",
+   "dose": "About 3,000 to 9,900 units with 12 to 100 g of lactose",
    "duration": "Works for that one meal",
-   "plain_english": "Cramps after dairy are often milder with lactase, though not always gone. It works best with a normal serving, taken with the first bite. If your stomach hurts whether or not you've had dairy, this won't fix it.",
+   "plain_english": "It may make cramps after dairy milder, but only about half the trials found that. Your best chance is with a normal serving and the first bite. If your stomach hurts whether or not you've had dairy, this won't fix it.",
    "sources": [
     {
      "pmid": "36149331",
@@ -458,18 +482,6 @@
      "read": "abstract",
      "finding_quote": "Subjective ratings of the severity of abdominal cramping, belching, flatulence, vomiting and diarrhoea were significantly decreased",
      "funding_or_coi": null
-    },
-    {
-     "pmid": "15674309",
-     "doi": "10.1038/sj.ejcn.1602098",
-     "title": "Effect of exogenous beta-galactosidase in patients with lactose malabsorption and intolerance: a crossover double-blind placebo-controlled study.",
-     "first_author": "Montalto M",
-     "year": 2005,
-     "journal": "Eur J Clin Nutr",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "We also observed a significant reduction of the mean clinical score after both test A (0.36 +/- 0.55) and test B (0.96 +/- 0.85) compared with test C (3.7 +/- 0.79)",
-     "funding_or_coi": null
     }
    ],
    "counter_evidence": "With 50 g of lactose in water, about 6,000 units didn't ease pain or cramping. In a trial with 12.5 g of lactose, pain eased only when lactase was combined with yogurt bacteria. The biggest review, from 2010, said there wasn't enough proof that lowering lactose eases symptoms, though it covered mostly treated milk and came before the newer trials.",
@@ -509,14 +521,33 @@
      "read": "abstract",
      "finding_quote": "Evidence was insufficient that lactose-reduced solution or milk with a lactose content of 0 to 2 g, compared with greater than 12 g, is effective in reducing symptoms of lactose intolerance",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "33490624",
+     "doi": "10.1002/jgh3.12463",
+     "title": "Effect of lactase on symptoms and hydrogen breath levels in lactose intolerance: A crossover placebo-controlled study.",
+     "first_author": "Baijal R",
+     "year": 2021,
+     "journal": "JGH Open",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the reduction in clinical symptoms does not correspond with the reduction in hydrogen breath values",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19021701",
+     "doi": "10.1111/j.1365-2362.2008.02035.x",
+     "title": "Beneficial effects of oral tilactase on patients with hypolactasia.",
+     "first_author": "Portincasa P",
+     "year": 2008,
+     "journal": "Eur J Clin Invest",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "In the latter group, total symptom score were decreased by 76% (low dose) and by 88% (standard dose)",
+     "funding_or_coi": null
     }
    ],
    "counted_trials": [
-    {
-     "pmid": "2122719",
-     "who": "Medow 1990 (children)",
-     "result": "benefit"
-    },
     {
      "pmid": "1534729",
      "who": "Sanders 1992 (cramping)",
@@ -538,14 +569,14 @@
      "result": "benefit"
     },
     {
-     "pmid": "8223076",
-     "who": "Lin 1993",
-     "result": "split"
-    },
-    {
      "pmid": "8147360",
      "who": "Ramirez 1994",
      "result": "split"
+    },
+    {
+     "pmid": "8223076",
+     "who": "Lin 1993 (50 g lactose)",
+     "result": "none"
     },
     {
      "pmid": "25042846",
@@ -566,18 +597,26 @@
    "applies_to": "People with lactose intolerance",
    "effect": "small",
    "direction": "improves",
-   "studies": 7,
-   "studies_basis": "Counted by hand: controlled trials that gave lactase with lactose and reported bloating by name. 3 found less, 2 were split and 2 found no clear difference. Another 5 trials gave only one overall symptom result, so they are not counted here. All 5 improved.",
+   "studies": 8,
+   "studies_basis": "Counted by hand: controlled trials that compared bloating or gas, by name, with and without lactase. 4 found less, 2 were split and 2 found no clear difference. Another 6 trials gave only an overall symptom result, so they aren't counted here. All 6 improved. Two bigger studies are left out too: in a 2021 trial of 47 people, people on lactase already scored better before the lactose, and in a 2008 study of 134 people, the placebo test always came first.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Only 3 of the 7 trials found clearly less bloating. Two placebo-controlled trials from 2022, with 25 g of lactose each, found no clear difference. Five more trials improved on a combined symptom score that can include bloating.",
+   "grade_reason": "4 of the 8 trials found less bloating or gas, 2 were split and 2 found no clear difference. Gas did better than bloating: on bloating alone, only 2 of 6 trials found clearly less.",
    "safety_label": null,
-   "effect_number": "Few trials gave a bloating number. Placebo rate: 83% of 18 children (Medow 1990). No clear difference with 4,662 FCC and 25 g lactose in milk or in water (Rasinkangas 2022). Combined symptom score: 0.96 vs 3.7 (Montalto 2005, 6,000 units, 400 mL milk).",
+   "effect_number": "Gas: odds of worse gas 0.25 (P = 0.007) with 4,662 FCC mixed into milk with 25 g lactose, against placebo; no clear difference in water. Bloating: no clear difference in either trial (Rasinkangas 2022). Most other trials gave no size.",
    "real_life": "A scoop of ordinary whey has only about 2 g of lactose. Mix it into 8 oz of milk and you add about 12 g more, so the milk is usually the bigger problem. Try the shake with water or lactose-free milk first.",
    "groups": [
+    {
+     "group": "Tablets, chewables and capsules (what most people buy)",
+     "finding": "4 of 6 trials found less bloating or gas, 1 was split by brand and 1 found no difference with 50 g of lactose."
+    },
+    {
+     "group": "Gas",
+     "finding": "Eased more often than bloating: 5 of the 7 trials that reported it found less."
+    },
     {
      "group": "Protein shakes",
      "finding": "We found no trial of lactase tablets taken with a whey shake. In 10 people who digest lactose poorly, two milk-based diet shakes with 27 g of lactose caused a lot more gas, but not clearly more bloating."
@@ -587,10 +626,22 @@
      "finding": "A 9,000 unit tablet eased bloating with 20 g of lactose. In an older trial, one of three brands did."
     }
    ],
-   "dose": "About 4,500 to 9,900 units with 18 to 50 g of lactose",
+   "dose": "About 3,000 to 9,900 units with 12 to 100 g of lactose",
    "duration": "Works for that one meal",
-   "plain_english": "It may help if dairy is what bloats you, but the results are hit or miss. It seems to ease gas and cramps more reliably than bloating. If you bloat after meals with no dairy in them, save your money.",
+   "plain_english": "It may help if dairy is what sets you off, but don't count on it for bloating. Gas eased more often than bloating did. If you bloat after meals with no dairy in them, save your money.",
    "sources": [
+    {
+     "pmid": "36149331",
+     "doi": "10.1093/ajcn/nqac264",
+     "title": "Bifidobacterium animalis subsp. lactis Bi-07 supports lactose digestion in vitro and in randomized, placebo- and lactase-controlled clinical trials",
+     "first_author": "Rasinkangas P",
+     "year": 2022,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Odds of abdominal pain (compared with placebo: 0.32, P = 0.036) and flatulence (compared with placebo: 0.25, P = 0.007) were lower with lactase in Booster Alpha",
+     "funding_or_coi": "Most of the authors worked for an ingredient company (IFF), and the trials were built to test a probiotic, with lactase as the comparison"
+    },
     {
      "pmid": "34681517",
      "doi": "10.3390/foods10102468",
@@ -616,30 +667,6 @@
      "funding_or_coi": null
     },
     {
-     "pmid": "36149331",
-     "doi": "10.1093/ajcn/nqac264",
-     "title": "Bifidobacterium animalis subsp. lactis Bi-07 supports lactose digestion in vitro and in randomized, placebo- and lactase-controlled clinical trials",
-     "first_author": "Rasinkangas P",
-     "year": 2022,
-     "journal": "Am J Clin Nutr",
-     "type": "RCT",
-     "read": "full_text",
-     "finding_quote": "There were no significant differences in the other symptoms between the 3 groups",
-     "funding_or_coi": "Most of the authors worked for an ingredient company (IFF), and the trials were built to test a probiotic, with lactase as the comparison"
-    },
-    {
-     "pmid": "2122719",
-     "doi": "10.1001/archpedi.1990.02150350093034",
-     "title": "Beta-galactosidase tablets in the treatment of lactose intolerance in pediatrics.",
-     "first_author": "Medow MS",
-     "year": 1990,
-     "journal": "Am J Dis Child",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "coingestion of lactose and lactase-containing tablets significantly reduces both breath hydrogen excretion and clinical symptoms associated with lactose intolerance",
-     "funding_or_coi": null
-    },
-    {
      "pmid": "8147360",
      "doi": null,
      "title": "All lactase preparations are not the same: results of a prospective, randomized, placebo-controlled trial.",
@@ -649,18 +676,6 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Lactrase reduced pain, bloating and total symptomatic scores (p < 0.05), whereas Dairy Ease only reduced pain (p < 0.05). Lactaid administration did not reduce symptoms",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "15674309",
-     "doi": "10.1038/sj.ejcn.1602098",
-     "title": "Effect of exogenous beta-galactosidase in patients with lactose malabsorption and intolerance: a crossover double-blind placebo-controlled study.",
-     "first_author": "Montalto M",
-     "year": 2005,
-     "journal": "Eur J Clin Nutr",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "We also observed a significant reduction of the mean clinical score after both test A (0.36 +/- 0.55) and test B (0.96 +/- 0.85) compared with test C (3.7 +/- 0.79)",
      "funding_or_coi": null
     },
     {
@@ -698,9 +713,33 @@
      "read": "full_text",
      "finding_quote": "about 12.5 g of lactose, which is the amount present in a 250 mL glass of milk",
      "funding_or_coi": "No sponsor; authors declare no conflicts"
+    },
+    {
+     "pmid": "25042846",
+     "doi": "10.1016/j.clnu.2014.06.012",
+     "title": "A combination of acid lactase from Aspergillus oryzae and yogurt bacteria improves lactose digestion in lactose maldigesters synergistically: A randomized, controlled, double-blind cross-over trial.",
+     "first_author": "de Vrese M",
+     "year": 2015,
+     "journal": "Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "both the higher dose lactase and the combination preparation significantly reduced the symptoms most closely associated with H(2)-exhalation, namely flatulences and abdominal pain, respectively",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "9725505",
+     "doi": "10.1007/BF03189363",
+     "title": "Treatment of lactose intolerance with exogenous beta-D-galactosidase in pellet form.",
+     "first_author": "Xenos K",
+     "year": 1998,
+     "journal": "Eur J Drug Metab Pharmacokinet",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Subjective ratings of the severity of abdominal cramping, belching, flatulence, vomiting and diarrhoea were significantly decreased",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Two placebo-controlled trials in 2022 found no clear change in bloating. In 30 people who said they were severely intolerant, one 8 oz glass of milk a day caused hardly any symptoms compared with lactose-free milk, and 9 of them turned out to digest lactose normally. The one trial with the biggest drop in symptoms (2021) is hard to trust on that point: people on lactase already scored better at the very start, before it could have done anything.",
+   "counter_evidence": "Two placebo-controlled trials in 2022 found no clear change in bloating, though one of them did find less gas. In 30 people who said they were severely intolerant, one 8 oz glass of milk a day caused hardly any symptoms, about the same as lactose-free milk, and 9 of them turned out to digest lactose normally. A 2021 tablet trial looked very good for symptoms, but people on lactase already scored better at the very start, before it could have done anything.",
    "counter_sources": [
     {
      "pmid": "7776987",
@@ -737,37 +776,66 @@
      "read": "full_text",
      "finding_quote": "the reduction in clinical symptoms does not correspond with the reduction in hydrogen breath values",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "36149331",
+     "doi": "10.1093/ajcn/nqac264",
+     "title": "Bifidobacterium animalis subsp. lactis Bi-07 supports lactose digestion in vitro and in randomized, placebo- and lactase-controlled clinical trials",
+     "first_author": "Rasinkangas P",
+     "year": 2022,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There were no significant differences in the other symptoms between the 3 groups",
+     "funding_or_coi": "Most of the authors worked for an ingredient company (IFF), and the trials were built to test a probiotic, with lactase as the comparison"
+    },
+    {
+     "pmid": "19021701",
+     "doi": "10.1111/j.1365-2362.2008.02035.x",
+     "title": "Beneficial effects of oral tilactase on patients with hypolactasia.",
+     "first_author": "Portincasa P",
+     "year": 2008,
+     "journal": "Eur J Clin Invest",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "In the latter group, total symptom score were decreased by 76% (low dose) and by 88% (standard dose)",
+     "funding_or_coi": null
     }
    ],
    "counted_trials": [
     {
-     "pmid": "2122719",
-     "who": "Medow 1990 (children)",
-     "result": "benefit"
-    },
-    {
      "pmid": "1534729",
-     "who": "Sanders 1992",
+     "who": "Sanders 1992 (bloating and gas)",
      "result": "benefit"
     },
     {
      "pmid": "34681517",
-     "who": "Aguilera 2021",
+     "who": "Aguilera 2021 (bloating and gas)",
      "result": "benefit"
     },
     {
-     "pmid": "8223076",
-     "who": "Lin 1993",
-     "result": "split"
+     "pmid": "9725505",
+     "who": "Xenos 1998 (gas)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25042846",
+     "who": "de Vrese 2015 (gas)",
+     "result": "benefit"
     },
     {
      "pmid": "8147360",
-     "who": "Ramirez 1994",
+     "who": "Ramirez 1994 (bloating)",
      "result": "split"
     },
     {
      "pmid": "36149331",
-     "who": "Rasinkangas 2022, trial 1 (lactose in milk)",
+     "who": "Rasinkangas 2022, trial 1 (lactose in milk): gas yes, bloating no",
+     "result": "split"
+    },
+    {
+     "pmid": "8223076",
+     "who": "Lin 1993 (50 g lactose)",
      "result": "none"
     },
     {
@@ -782,20 +850,24 @@
    "claim": "Diarrhea",
    "type": "benefit",
    "applies_to": "People with lactose intolerance",
-   "effect": "small",
+   "effect": "mixed",
    "direction": "improves",
-   "studies": 7,
-   "studies_basis": "Counted by hand: controlled trials that gave lactase with lactose and reported diarrhea by name. 3 found less, 2 were split and 2 found no clear difference. Trials that gave only a combined symptom score, and trials in babies and sick toddlers, are left out.",
+   "studies": 6,
+   "studies_basis": "Counted by hand: controlled trials that compared diarrhea, by name, with and without lactase. 2 found less, 1 was split and 3 found no clear difference. Another 6 trials gave only an overall symptom result, so they aren't counted here. All 6 improved. Two bigger studies are left out too: in a 2021 trial of 47 people, people on lactase already scored better before the lactose, and in a 2008 study of 134 people, the placebo test always came first. Trials in babies and sick toddlers are left out.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "3 of the 7 trials found less diarrhea, 2 were split and 2 found no clear difference. Two of the three wins came with 50 to 100 g of lactose, more than most people would have at once.",
+   "grade_reason": "Only 2 of the 6 trials found less diarrhea, 1 was split and 3 found no clear difference. Both wins came with 50 to 100 g of lactose, more than most people would have at once.",
    "safety_label": null,
    "effect_number": "Placebo rate: 61% of 18 children (Medow 1990). No cases on lactase after 100 g lactose, 8 adults (Xenos 1998). Any bowel movement within 6 hours: 11 vs 19 of 33 people (P = 0.020) with 25 g lactose in milk; 8 vs 14 of 34, not clear, in water (Rasinkangas 2022).",
    "real_life": "After about 2 cups of milk, 11 of 33 people had to go within 6 hours when lactase was mixed in, against 19 of 33 with a placebo.",
    "groups": [
+    {
+     "group": "Tablets, chewables and capsules (what most people buy)",
+     "finding": "2 of 4 trials found less diarrhea and 2 found no clear difference."
+    },
     {
      "group": "50 to 100 g of lactose",
      "finding": "Two of three small trials found less diarrhea. That much lactose is like drinking 1 to 2 quarts of milk."
@@ -805,9 +877,9 @@
      "finding": "Diarrhea was rare with or without the tablet, so there was little to improve."
     }
    ],
-   "dose": "About 4,500 to 9,900 units with 20 to 50 g of lactose",
+   "dose": "About 3,000 to 9,900 units with 20 to 100 g of lactose",
    "duration": "Works for that one meal",
-   "plain_english": "If dairy sends you running to the bathroom, lactase may help, but the proof is thin. With a normal serving, most people may not get diarrhea in the first place. It isn't a treatment for a stomach bug or for diarrhea that keeps coming back.",
+   "plain_english": "If dairy sends you running to the bathroom, lactase may help, but the studies don't agree. With a normal serving, most people may not get diarrhea in the first place. It isn't a treatment for a stomach bug or for diarrhea that keeps coming back.",
    "sources": [
     {
      "pmid": "36149331",
@@ -895,14 +967,33 @@
      "read": "abstract",
      "finding_quote": "symptom scores for bloating, cramping, nausea, pain, diarrhea, and flatus were not different between treatments and the control",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "33490624",
+     "doi": "10.1002/jgh3.12463",
+     "title": "Effect of lactase on symptoms and hydrogen breath levels in lactose intolerance: A crossover placebo-controlled study.",
+     "first_author": "Baijal R",
+     "year": 2021,
+     "journal": "JGH Open",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the reduction in clinical symptoms does not correspond with the reduction in hydrogen breath values",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19021701",
+     "doi": "10.1111/j.1365-2362.2008.02035.x",
+     "title": "Beneficial effects of oral tilactase on patients with hypolactasia.",
+     "first_author": "Portincasa P",
+     "year": 2008,
+     "journal": "Eur J Clin Invest",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "In the latter group, total symptom score were decreased by 76% (low dose) and by 88% (standard dose)",
+     "funding_or_coi": null
     }
    ],
    "counted_trials": [
-    {
-     "pmid": "2122719",
-     "who": "Medow 1990 (children)",
-     "result": "benefit"
-    },
     {
      "pmid": "1534729",
      "who": "Sanders 1992",
@@ -914,14 +1005,14 @@
      "result": "benefit"
     },
     {
-     "pmid": "8223076",
-     "who": "Lin 1993",
+     "pmid": "36149331",
+     "who": "Rasinkangas 2022, trial 1 (lactose in milk): fewer bowel movements, diarrhea no clear difference",
      "result": "split"
     },
     {
-     "pmid": "36149331",
-     "who": "Rasinkangas 2022, trial 1 (lactose in milk)",
-     "result": "split"
+     "pmid": "8223076",
+     "who": "Lin 1993 (50 g lactose)",
+     "result": "none"
     },
     {
      "pmid": "34681517",
@@ -1264,7 +1355,7 @@
   },
   {
    "form": "Drops for milk",
-   "what_we_know": "You add them to the milk and wait. In a lab test with baby formula, over 90% of the job was done within 12 hours. This can beat a tablet, because the lactose is mostly gone before you drink it. It also worked in a milk-based shake: left overnight, lactase removed 80% of the lactose.",
+   "what_we_know": "You add them to the milk and wait. In a lab test with baby formula, over 90% of the job was done within 12 hours. The upside is that most of the lactose is gone before you drink it. It also worked in a milk-based shake: left overnight, lactase removed 80% of the lactose.",
    "sources": [
     {
      "pmid": "10719561",
@@ -1384,10 +1475,10 @@
   }
  ],
  "safety": {
-  "upper_limit": "We found no official upper limit. Trials went up to 13,500 units at once. In a 6-week trial, 128 people took a tablet three times a day with no serious problems tied to it. We found little on years of daily use.",
+  "upper_limit": "We found no official upper limit. The most we saw given at once was 15,000 units, in a study of 96 people. In a 6-week trial, 128 people took a tablet three times a day with no serious problems tied to it. We found little on years of daily use.",
   "side_effects": "About the same as a placebo. In one 2022 trial nearly everyone reported something after the lactose drink: 91% with lactase and 97% with a placebo. Two other trials, with 30 and 47 people, noted no real side effects. If you still get gas or cramps, the enzyme may not have gotten to all the lactose. Serious allergic reactions have happened, but we found only a few reports. Get emergency help for hives, swelling or trouble breathing.",
   "interactions": "We found no trials testing lactase with common medicines in adults. In one look back at babies' records, lactase seemed to work less well when they also got simethicone gas drops, but that isn't proof.",
-  "talk_to_clinician_first": "Milk allergy: don't use lactase to get around it. Milk can still cause a dangerous reaction. Galactosemia (a rare inherited condition): lactase doesn't make dairy safe, because it releases the very sugar you have to avoid. Diabetes: digesting more milk sugar can raise your blood sugar, so check yours when you start. Babies: ask a doctor first. Pregnant or breastfeeding: we found no trials of the tablets, so ask, or just buy lactose-free milk. See a doctor about gut trouble that comes with weight loss you can't explain, blood in your stool, anemia or vomiting that won't stop, because those are warning signs of something else.",
+  "talk_to_clinician_first": "Milk allergy: don't use lactase to get around it. Milk can still cause a dangerous reaction. Galactosemia (a rare inherited condition): lactase doesn't make dairy safe, because it releases the very sugar you have to avoid. Diabetes: digesting more milk sugar could raise your blood sugar. In one trial of 8 people it did, and in another of 24 it didn't. Check yours when you start. Babies: ask a doctor first. Pregnant or breastfeeding: we found no trials of the tablets, so ask, or just buy lactose-free milk. See a doctor about gut trouble that comes with weight loss you can't explain, blood in your stool, anemia or vomiting that won't stop, because those are warning signs of something else.",
   "sources": [
    {
     "pmid": "36149331",
@@ -1520,6 +1611,30 @@
     "read": "full_text",
     "finding_quote": "unintentional weight loss, anorexia, iron deficiency anemia, gastrointestinal bleeding, persistent vomiting",
     "funding_or_coi": "No sponsor; authors declare no conflicts"
+   },
+   {
+    "pmid": "24967391",
+    "doi": "10.1155/2014/680196",
+    "title": "Effects of exogenous lactase administration on hydrogen breath excretion and intestinal symptoms in patients presenting lactose malabsorption and intolerance.",
+    "first_author": "Ibba I",
+    "year": 2014,
+    "journal": "Biomed Res Int",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "15000 Units of an acid-resistant Beta-Galactosidase obtained from Aspergillus oryzae",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "1534729",
+    "doi": null,
+    "title": "Effect of a single dose of lactase on symptoms and expired hydrogen after lactose challenge in lactose-intolerant subjects.",
+    "first_author": "Sanders SW",
+    "year": 1992,
+    "journal": "Clin Pharm",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "There were no significant differences in plasma glucose levels",
+    "funding_or_coi": null
    }
   ]
  },
@@ -1723,20 +1838,18 @@
    ]
   }
  ],
- "proposed_claims": [
-  {
-   "name": "Gas",
-   "why": "Passing gas is what the trials improved most reliably after breath hydrogen (Rasinkangas 2022 trial 1, de Vrese 2015, Sanders 1992, Xenos 1998), and it is a common reason to buy lactase. The vocabulary has no such claim."
-  }
- ],
+ "proposed_claims": [],
  "unsure": [
-  "Most older trials were read as abstracts only (free full text: Baijal 2021, Aguilera 2021, Rasinkangas 2022). Medow 1990 says symptoms fell overall and gives each symptom rate only for placebo, so it is counted as a benefit for pain, bloating and diarrhea on that wording.",
+  "Symptom rows use one rule: a trial counts only if it compares that symptom by name between groups. Medow 1990 names pain, bloating and diarrhea for placebo only and says symptoms fell overall, so it is left out like the other overall-only trials (Rosado 1984, Solomons 1985 with milk alone, Corazza 1992, Montalto 2005, Ojetti 2010). Lin 1993 names symptoms only at 50 g, so it counts as none; at 20 g its overall symptoms fell. Adding Medow back as a benefit would make 5 of 9, 5 of 9 and 3 of 7. No letter changes.",
+  "Swallowed lactase: Medow, Sanders, Lin, Ramirez, Onwulata, Xenos, Ojetti, Baijal, Aguilera, and de Vrese 2015, whose abstract does not say the form. Stirred into the drink: Rosado, both Solomons, Barillas, Corazza, Montalto, both Rasinkangas trials.",
+  "de Vrese 2015 also asked about diarrhea, but the abstract gives no result for it, so it is not in that row.",
+  "Most older trials were read as abstracts only (free full text: Baijal 2021, Aguilera 2021, Rasinkangas 2022).",
   "de Vrese 2015: the abstract says the higher dose and the combination reduced flatulence and abdominal pain \"respectively\". Read here as: lactase alone eased gas, not pain. Full text would settle it.",
   "Rasinkangas 2022 trial 2 (water) is split for digestion: the main measure missed (P = 0.102) while peak and total breath hydrogen were lower than placebo. Trial 1 is split for diarrhea: fewer bowel movements, no clear difference in diarrhea itself.",
   "Barillas 1987 and Corazza 1992 are tagged controlled clinical trials; their abstracts do not say randomized. Rosado 1986 (68% lower breath hydrogen) was left out because neither the tag nor the abstract gives an order or a blind.",
   "Szilagyi 2000 (seven lactase tablets, 19 people, 25 g lactose) was left out: tablets were unblinded and compared with a first test that was not part of the random order.",
   "Aguilera 2021 has no placebo tablet, so its symptom results could partly be expectation.",
-  "Baijal 2021: symptom scores already differed at time 0 (0.265 vs 1.306), before any lactose. Counted for digestion only.",
+  "Baijal 2021: symptom scores already differed at time 0 (0.265 vs 1.306), before any lactose, and pain, bloating and gas are named only at one time point. Counted for digestion only.",
   "IU and FCC units are both used in the trials and the page calls them \"units\". Montalto, Lin and Portincasa used IU or U.",
   "Binkley 1996 has no abstract; its case is described from Voisin 2016 and Lohrenz 2023, both read in full.",
   "The EFSA 2009 opinion behind the 4,500 FCC claim, the NIDDK page and the Health Canada monograph could not be opened (sites blocked in this session). The 4,500 figure is taken from Rasinkangas 2022.",
@@ -1807,7 +1920,17 @@
   {
    "tool": "PubMed",
    "query": "lactase tablets AND (drug interaction OR antacid OR omeprazole OR diabetes)",
-   "results": "53, first 20 returned, titles not read"
+   "results": "53 on the first run, first 20 returned, titles not read; replaced by the two searches below"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(lactase OR tilactase in title or abstract) AND (tablets OR capsules OR supplement OR exogenous) AND (drug interaction OR antacid OR omeprazole OR proton pump inhibitor OR metformin OR acarbose)",
+   "results": "15, all titles read: lab, animal and formulation studies, no medicine interaction in people"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(oral lactase OR tilactase OR lactase supplementation) AND (drug interactions OR antacids OR omeprazole OR simethicone OR anticoagulants) AND humans",
+   "results": "27, all titles read: none tested swallowed lactase with a medicine in adults"
   },
   {
    "tool": "OpenAlex",

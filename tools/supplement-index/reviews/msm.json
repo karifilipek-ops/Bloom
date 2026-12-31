@@ -1,0 +1,83 @@
+{
+ "slug": "msm",
+ "reviewed": "2026-12-31",
+ "visitor_conclusion": "",
+ "right_conclusion": null,
+ "blind_grades": [
+  {
+   "claim": "Joint Pain",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 6,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Physical Function",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 5,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Muscle Soreness",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 4,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Muscle Damage",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 3,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Recovery",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 1,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Inflammation",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 5,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Skin Aging",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 1,
+   "why_if_different": ""
+  },
+  {
+   "claim": "HDL Cholesterol",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 1,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Eye Pressure",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "one case report",
+   "my_studies": 0,
+   "why_if_different": ""
+  }
+ ],
+ "findings": [],
+ "examine": [],
+ "overall": {}
+}

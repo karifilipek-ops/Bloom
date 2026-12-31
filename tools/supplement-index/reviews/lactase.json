@@ -178,5 +178,111 @@
   "clarity": 8,
   "organization": 8,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "partly",
+   "what": "Abdominal Pain is now low consistency and C, effect still small, with Lin 1993 as none. The tally differs from the proposed 5, 1 and 3: Medow 1990 is left out, because it gives pain for the placebo only and otherwise says symptoms fell overall. That is the same rule that makes Lin a none. Now 8 trials: 4 less pain, 1 split, 3 no clear difference. With Medow it would be 5, 1 and 3 of 9, still C.",
+   "evidence_pmids": [
+    "2122719",
+    "8223076",
+    "25042846",
+    "34681517",
+    "36149331",
+    "20404262"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "partly",
+   "what": "Lin 1993 is none in both rows. Medow 1990 is left out of both for the reason in F1. Diarrhea is now 6 trials: 2 less, 1 split, 3 no clear difference, so its effect is mixed instead of small. Still C.",
+   "evidence_pmids": [
+    "8223076",
+    "2122719",
+    "9725505",
+    "1534729"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "partly",
+   "what": "Proposed Gas claim dropped. The Bloating row now counts bloating or gas, with a Gas line and the 0.25 odds. 8 trials, not 9, because Medow is left out: 4 less, 2 split, 2 no clear difference. Still low consistency and C.",
+   "evidence_pmids": [
+    "36149331",
+    "25042846",
+    "9725505",
+    "8223076",
+    "2122719"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Tablets, chewables and capsules have their own line in all four digestion and symptom rows, apart from lactase stirred into the drink where that was tested. Swallowed: 7 of 10 better, 2 split, 1 little difference. Stirred in: 7 of 8 better, 1 split. The effect line says which numbers came from which, and the real-life example is now a tablet trial. Still B.",
+   "evidence_pmids": [
+    "33490624",
+    "25042846",
+    "2122719",
+    "15674309",
+    "36149331",
+    "2499174"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "The pain number now says the lactase was mixed into the drink. The combined score moved to Lactose Digestion and is gone from Bloating too.",
+   "evidence_pmids": [
+    "36149331",
+    "15674309"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Now 15,000 units, worded as the most we saw given at once.",
+   "evidence_pmids": [
+    "24967391"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Both reasons are in the study notes of the three symptom rows, and Portincasa 2008 is cited there.",
+   "evidence_pmids": [
+    "33490624",
+    "19021701"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "The diabetes line now says one trial of 8 people saw higher blood sugar and one of 24 saw no change.",
+   "evidence_pmids": [
+    "9725505",
+    "1534729"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Ran two interaction searches again (15 and 27 hits) and read every title. None tested swallowed lactase with a medicine in adults. The search log has both; the visitor text is unchanged.",
+   "evidence_pmids": [
+    "39201943",
+    "7871380"
+   ]
+  },
+  {
+   "id": "Abdominal Pain",
+   "action": "fixed",
+   "what": "B to C. 4 of 8 trials is low consistency, and there is no pooled result.",
+   "evidence_pmids": [
+    "8223076",
+    "25042846",
+    "36149331",
+    "20404262"
+   ]
+  }
+ ]
 }
