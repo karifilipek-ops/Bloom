@@ -3,7 +3,7 @@
   "private": true,
   "description": "bodymath.io: static site plus Vercel functions in /api",
   "dependencies": {
-    "@supabase/supabase-js": "2.119.0",
+    "@supabase/supabase-js": "2.121.0",
     "web-push": "3.6.7"
   },
   "scripts": {
