@@ -747,6 +747,66 @@
     "19276452",
     "26991917"
    ]
+  },
+  {
+   "id": "Depression Symptoms (later check)",
+   "verdict": "confirmed",
+   "why": "Two placebo-controlled add-on trials were missing: Sepehrmanesh 2016 (no PMID) and Kakar 2017 (methylfolate, no PMID). 13 trials, 7 benefit, 6 none. Mixed, C.",
+   "evidence_pmids": [
+    "29442609"
+   ]
+  },
+  {
+   "id": "Cognition (later check)",
+   "verdict": "confirmed",
+   "why": "Two favorable 2024 reviews and the 24-month report of Ma 2016 are now cited. The report has the same registration number, so the count stays 17. Mixed, C.",
+   "evidence_pmids": [
+    "38964091",
+    "38465839",
+    "29255930"
+   ]
+  },
+  {
+   "id": "Inflammation (later check)",
+   "verdict": "confirmed",
+   "why": "A second 2021 review found less CRP drop and lower IL-6 and TNF-alpha. The page now says the reviews disagree. Small with low consistency, C.",
+   "evidence_pmids": [
+    "34857394",
+    "34371837"
+   ]
+  },
+  {
+   "id": "Blood Pressure (later check)",
+   "verdict": "confirmed",
+   "why": "The 49-trial result is added as a special group with its high risk of bias. Trivial, C.",
+   "evidence_pmids": [
+    "28912716"
+   ]
+  },
+  {
+   "id": "Homocysteine (later check)",
+   "verdict": "confirmed",
+   "why": "The page says the count and the size come from two sets of trials.",
+   "evidence_pmids": [
+    "42231372",
+    "16210710"
+   ]
+  },
+  {
+   "id": "Sperm Quality (later check)",
+   "verdict": "confirmed",
+   "why": "The page gives the movement result as printed and says it doesn't add up.",
+   "evidence_pmids": [
+    "37539255"
+   ]
+  },
+  {
+   "id": "Fertility (later check)",
+   "verdict": "partly",
+   "why": "The page says plainly that the result in women is high dose against normal dose. Mixed, C with 5 trials. With placebo trials only: 2 trials, too little research, D.",
+   "evidence_pmids": [
+    "41825593"
+   ]
   }
  ]
 }

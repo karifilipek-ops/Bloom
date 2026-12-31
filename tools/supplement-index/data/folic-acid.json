@@ -322,7 +322,7 @@
    "effect": "small",
    "direction": "improves",
    "studies": 36,
-   "studies_basis": "A 2026 review of 36 trials of folic acid by itself in adults with high homocysteine. The size of the drop comes from an older review that used the original data from 25 trials, some of them also with B12 or B6.",
+   "studies_basis": "The count and the size of the drop come from two different sets of trials. The count is a 2026 review of 36 trials of folic acid by itself in adults with high homocysteine. The size is from a 2005 review of 25 trials, some of them also with B12 or B6.",
    "participants": 21727,
    "consistency": "high",
    "quality": "some_concerns",
@@ -331,7 +331,7 @@
    "grade_reason": "It goes down in review after review. It isn't an A because the drop is modest at normal doses, and small, loosely run trials probably make it look bigger than it is.",
    "safety_label": null,
    "effect_number": "From a starting level of 12 µmol/L: 20% lower at 0.4 mg a day (95% CI 17 to 22), 23% at 0.8 mg (21 to 26), 25% at 5 mg (22 to 28), which is about 2.4 to 3.0 µmol/L (HLTC 2005, 25 trials). Folic acid alone: SMD -0.99 (-1.15 to -0.83), I2 90%, 36 trials (Long 2026).",
-   "real_life": "If you start at 12, a typical level, 400 mcg a day takes off about 2.4 points. You won't feel it.",
+   "real_life": "If you start at 12, a typical level, 400 mcg a day takes off about 2.4 points, going by the 25 trials in the 2005 review. You won't feel it.",
    "groups": [
     {
      "group": "Bigger doses",
@@ -708,7 +708,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "A good 3-year Dutch trial and several Chinese trials found gains. But most of the short trials in healthy people and two pooled reviews found nothing clear, and some of the Chinese trials had no dummy pill.",
+   "grade_reason": "A good 3-year Dutch trial and several Chinese trials found gains. But most of the short trials in healthy people found nothing clear, the pooled reviews disagree, and some of the Chinese trials had no dummy pill.",
    "safety_label": null,
    "effect_number": "FACIT, 818 adults, 3 years: memory +0.132 (95% CI 0.032 to 0.233) and speed +0.087 (0.016 to 0.158) in standard units. Small vessel disease, 220 people, 6 months: +1.27 points on a 30-point test (0.52 to 2.03). Pooled memory, 9 trials: SMD 0.12 (-0.17 to 0.40), which includes one retracted trial. Pooled thinking, 9 trials with or without other B vitamins: 0.01 (-0.08 to 0.10).",
    "real_life": "In people whose thinking was already affected by small vessel disease in the brain, 6 months of folic acid was worth about 1 extra point on a 30-point test.",
@@ -719,11 +719,11 @@
     },
     {
      "group": "Mild memory problems",
-     "finding": "Three of five Chinese trials found small gains with 400 to 800 mcg a day."
+     "finding": "Three of five Chinese trials found small gains with 400 to 800 mcg a day. One of them followed 180 people for 2 years, and the gain was still there."
     },
     {
      "group": "Alzheimer's disease",
-     "finding": "Mixed. One open trial saw slightly better scores. A small blinded one saw no change on the main test."
+     "finding": "Mixed. One open trial saw slightly better scores. A small blinded one saw no change on the main test. A 2024 review found a clear gain only at 3 mg a day or more, a dose that needs a doctor."
     },
     {
      "group": "Healthy people",
@@ -829,9 +829,45 @@
      "read": "abstract",
      "finding_quote": "The treatment effect of folic acid was significantly larger in participants in the low compared to high ω-3 fatty acid tertile for global cognition",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "29255930",
+     "doi": "10.1007/s00394-017-1598-5",
+     "title": "Effects of folic acid supplementation on cognitive function and Aβ-related biomarkers in mild cognitive impairment: a randomized controlled trial",
+     "first_author": "Ma",
+     "year": 2019,
+     "journal": "Eur J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "scores of full scale IQ, verbal IQ, and subdomains of Information and Digit Span were significantly higher in the intervention group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38964091",
+     "doi": "10.1016/j.archger.2024.105540",
+     "title": "Effects of folic acid supplementation on cognitive function and inflammation in elderly patients with mild cognitive impairment: A systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Wang",
+     "year": 2024,
+     "journal": "Arch Gerontol Geriatr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Folic acid supplementation seems to have a positive impact on cognitive function in older adults with mild cognitive impairment",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38465839",
+     "doi": "10.1111/jebm.12588",
+     "title": "Effects of folic acid supplementation on cognitive impairment: A meta-analysis of randomized controlled trials",
+     "first_author": "Xu",
+     "year": 2024,
+     "journal": "J Evid Based Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "We included trials that compared folic acid treatment with placebo, other dosing regimens, or other intervention controls.",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Two pooled reviews found no clear effect, and in 24 healthy older adults 4 weeks of 5 mg did nothing. In a trial of 240 people, folic acid worked clearly less well alone than with B12.",
+   "counter_evidence": "The pooled reviews disagree. Two found no clear effect. Two from 2024 found gains in people with mild memory problems, but one also counted trials with no dummy pill and both print a range that doesn't add up. In 24 healthy older adults 4 weeks of 5 mg did nothing. In a trial of 240 people, folic acid worked clearly less well alone than with B12.",
    "counter_sources": [
     {
      "pmid": "36518821",
@@ -975,7 +1011,7 @@
     },
     {
      "pmid": "26508298",
-     "who": "Ma 2016",
+     "who": "Ma 2016 (one trial, reported again at 24 months)",
      "result": "benefit"
     },
     {
@@ -1062,25 +1098,25 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 11,
-   "studies_basis": "Hand count of trials that compared folic acid or methylfolate with placebo or no folate on depression, nearly all added to a prescription medicine. Five found a benefit and six didn't.",
+   "studies": 13,
+   "studies_basis": "Hand count of trials that compared folic acid or methylfolate with placebo or no folate on depression, nearly all added to a prescription medicine. Seven found a benefit and six didn't.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The trials disagree. Small ones look good, but the biggest and best-run one, in 475 people taking antidepressants, found nothing. High-dose methylfolate won one trial after a lower dose lost the one before it.",
+   "grade_reason": "The trials disagree. Several smaller ones look good, but the biggest and best-run one, in 475 people taking antidepressants, found nothing. Methylfolate at 15 mg a day helped in three trials, but 7.5 mg didn't in another.",
    "safety_label": null,
-   "effect_number": "Added to an antidepressant, 5 trials: 2.16 points lower on the Hamilton scale (95% CI 0.69 to 3.62). Methylfolate, 4 studies: SMD -0.38 (-0.59 to -0.17). FolATED, 475 people, 5 mg for 12 weeks: no gain on any measure.",
+   "effect_number": "Added to an antidepressant, 5 trials: 2.16 points lower on the Hamilton scale (95% CI 0.69 to 3.62). Methylfolate, 4 studies: SMD -0.38 (-0.59 to -0.17). Kakar 2017, 260 people, 15 mg methylfolate for a month: 78.5% vs 63.1% responded (p = 0.006). FolATED, 475 people, 5 mg for 12 weeks: no gain on any measure.",
    "real_life": "Pooled together, five add-on trials gained about 2 points on a common depression scale, less than most people would notice. In the largest trial there was none.",
    "groups": [
     {
      "group": "Folic acid with an antidepressant",
-     "finding": "Two small trials with fluoxetine found better scores, in one of them only in women. The largest trial, at 5 mg a day, found nothing."
+     "finding": "Two small trials with fluoxetine found better scores, in one of them only in women. In 90 people on citalopram, 2.5 mg a day for 8 weeks also gave better scores. The largest trial, at 5 mg a day, found nothing."
     },
     {
      "group": "Methylfolate, 15 mg a day",
-     "finding": "In 75 people whose antidepressant wasn't working well enough, about 1 in 6 got better because of it. At 7.5 mg, 148 people saw no gain."
+     "finding": "In 75 people whose antidepressant wasn't working well enough, about 1 in 6 got better because of it. In 260 people on escitalopram, more improved with it than without it after a month. At 7.5 mg, 148 people saw no gain."
     },
     {
      "group": "Bipolar depression",
@@ -1093,7 +1129,7 @@
    ],
    "dose": "0.5 to 10 mg folic acid or 0.8 to 15 mg methylfolate a day, usually added to medicine",
    "duration": "4 weeks to 3 years",
-   "plain_english": "Don't count on it. As an add-on to an antidepressant it has helped in some small trials and failed in the largest. High-dose methylfolate is something to discuss with your doctor, not a do-it-yourself fix. Never swap your medicine for it.",
+   "plain_english": "Don't count on it. As an add-on to an antidepressant it has helped in some smaller trials and failed in the largest. High-dose methylfolate is something to discuss with your doctor, not a do-it-yourself fix. Never swap your medicine for it.",
    "sources": [
     {
      "pmid": "25052890",
@@ -1190,9 +1226,21 @@
      "read": "abstract",
      "finding_quote": "Adjunctive L-methylfolate may have modest efficacy in antidepressant-treated adults with MDD.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.5812/ircmj.33243",
+     "title": "Acid Folic Supplementation in Major Depressive Disorder Treatment: A Double-Blind Randomized Clinical Trial",
+     "first_author": "Sepehrmanesh",
+     "year": 2016,
+     "journal": "Iran Red Crescent Med J",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the depression scores in the intervention and the control groups were 13.31 ± 6.57 and 19.11 ± 8.59, respectively (P < 0.001).",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The largest trial found nothing and saw slightly worse self-rated mental health with folic acid. A trial in bipolar depression also found no benefit. A favorable 2022 review of methylfolate was paid for by the company that sells it.",
+   "counter_evidence": "The largest trial found nothing and saw slightly worse self-rated mental health with folic acid. A trial in bipolar depression also found no benefit. A 2018 review found a clear gain only below 5 mg of folic acid or at 15 mg of methylfolate, next to an antidepressant, and rated all the evidence low or very low. A favorable 2022 review of methylfolate was paid for by the company that sells it.",
    "counter_sources": [
     {
      "pmid": "26687300",
@@ -1253,6 +1301,18 @@
      "read": "full_text",
      "finding_quote": "This study/publication received funding from Alfasigma USA, Inc.",
      "funding_or_coi": "Funded by Alfasigma USA, maker of the methylfolate product Deplin."
+    },
+    {
+     "pmid": "29442609",
+     "doi": "10.1177/0269881118756060",
+     "title": "Caveat emptor: Folate in unipolar depressive illness, a systematic review and meta-analysis",
+     "first_author": "Roberts",
+     "year": 2018,
+     "journal": "J Psychopharmacol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "All evidence was graded as low or very low quality for each outcome.",
+     "funding_or_coi": null
     }
    ],
    "studies_min": true,
@@ -1280,6 +1340,16 @@
     {
      "pmid": "39844190",
      "who": "Siddique 2025",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Sepehrmanesh 2016",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Kakar 2017 (methylfolate)",
      "result": "benefit"
     },
     {
@@ -1531,13 +1601,13 @@
    "effect": "mixed",
    "direction": "improves",
    "studies": 5,
-   "studies_basis": "Three trials in women that compared a high dose with the standard dose, pooled in a 2026 review, plus two placebo trials in men. We found no trial of folic acid against placebo in women that was built to see if it helps them conceive.",
+   "studies_basis": "Three of the five are trials in women that compared a high dose with the standard dose, not with a dummy pill, pooled in a 2026 review, plus two trials in men against a dummy pill. We found no trial of folic acid against placebo in women that was built to see if it helps them conceive.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "In women, a high dose went with slightly more pregnancies than the standard dose. In men, the two trials helped only some couples or only on an early test. None of it shows that a normal dose helps you conceive.",
+   "grade_reason": "In women, a high dose went with slightly more pregnancies than the standard dose. Those trials had no group that went without folic acid. In men, the two trials helped only some couples or only on an early test. None of it shows that a normal dose helps you conceive.",
    "safety_label": null,
    "effect_number": "Women, 4 to 5 mg against 0.4 mg, 3 trials, 5,144 women: pregnancy RR 1.10 (95% CI 1.02 to 1.18); miscarriage among those who conceived 0.73 (0.56 to 0.94), or 0.79 (0.61 to 1.04) counting every woman. Men, 15 mg before IVF, 162 couples: positive test 44.1% vs 22.4% (p = 0.01), confirmed pregnancy 35.6% vs 20.4% (p = 0.08).",
    "real_life": "In the three trials in women, about 29 in 100 got pregnant. The high dose meant about 10% more pregnancies than the standard dose, or roughly 3 extra per 100 women.",
@@ -1557,7 +1627,7 @@
    ],
    "dose": "0.4 to 5 mg a day in women, 0.8 to 15 mg in men",
    "duration": "3 to 12 months",
-   "plain_english": "Take folic acid when you're trying because it protects the baby, not because it helps you get pregnant. There are hints that a high dose does a little more, but 4 mg or more is a doctor's decision.",
+   "plain_english": "Take folic acid when you're trying because it protects the baby, not because it helps you get pregnant. The trials in women compared a high dose with the standard 0.4 mg, not with taking none. The high dose did a little better, but 4 mg or more is a doctor's decision.",
    "sources": [
     {
      "pmid": "41825593",
@@ -1946,7 +2016,7 @@
    "grade_override": null,
    "grade_reason": "Five of six trials found no better sperm with folic acid by itself. The sixth helped only men with one gene type.",
    "safety_label": null,
-   "effect_number": "Pooled, infertile men: sperm count +2.53 million/mL (95% CI -1.68 to 6.73) and normal shape -0.02 points (-0.29 to 0.24), neither clear. For movement the review prints +3.63 points with a range of -1.22 to 6.05, which doesn't match its own p value.",
+   "effect_number": "Pooled, infertile men: sperm count +2.53 million/mL (95% CI -1.68 to 6.73) and normal shape -0.02 points (-0.29 to 0.24), neither clear. For movement the review prints +3.63 points, 95% CI -1.22 to 6.05, p = 0.003. That doesn't add up: a range that crosses zero can't go with that p value.",
    "real_life": null,
    "groups": [
     {
@@ -1964,7 +2034,7 @@
    ],
    "dose": "0.8 to 15 mg a day",
    "duration": "3 to 6 months",
-   "plain_english": "Folic acid by itself doesn't give you more or faster sperm. If you've been trying for a while, a check-up for both of you will tell you more than a supplement.",
+   "plain_english": "In most trials, folic acid by itself didn't give men more or faster sperm. If you've been trying for a while, a check-up for both of you will tell you more than a supplement.",
    "sources": [
     {
      "pmid": "37539255",
@@ -2027,7 +2097,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "One trial found better sperm, but only in men with the MTHFR 677 TT gene type.",
+   "counter_evidence": "One trial found better sperm, but only in men with the MTHFR 677 TT gene type. A 2023 review says sperm moved better, but the numbers it prints for that don't add up, so we don't count on it.",
    "counter_sources": [
     {
      "pmid": "31127676",
@@ -2091,7 +2161,7 @@
    "grade_override": null,
    "grade_reason": "The drop is real on paper but about 1 point, too small to matter. Two newer trials that added folic acid to a blood pressure pill found no extra drop.",
    "safety_label": null,
-   "effect_number": "Top number: -1.10 mmHg (95% CI -1.93 to -0.28). Bottom number: -0.24 mmHg (-0.37 to -0.10). 22 trials, 41,633 people.",
+   "effect_number": "Top number: -1.10 mmHg (95% CI -1.93 to -0.28). Bottom number: -0.24 mmHg (-0.37 to -0.10). 22 trials, 41,633 people. With high homocysteine and blood pressure pills, 49 trials, 5,707 people: top number -7.85 (-9.43 to -6.27), I2 95%, high risk of bias.",
    "real_life": "About 1 point off the top number, such as 140 to 139.",
    "groups": [
     {
@@ -2101,6 +2171,10 @@
     {
      "group": "People already on amlodipine",
      "finding": "Adding 0.4 or 0.8 mg made no difference to blood pressure in 540 people."
+    },
+    {
+     "group": "High blood pressure and high homocysteine together",
+     "finding": "Added to blood pressure pills, it took about 8 more points off the top number in 49 Chinese trials. But the authors rate nearly all of them as likely to be biased, and few hid who got what."
     }
    ],
    "dose": "Below 5 mg to 5 mg or more a day",
@@ -2120,7 +2194,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "In 540 people with high blood pressure, amlodipine with folic acid lowered blood pressure no more than amlodipine alone.",
+   "counter_evidence": "A 2017 review found a much bigger drop, about 8 points, in people who also had high homocysteine, but from loosely run trials. A blinded trial in 540 such people disagrees: amlodipine with folic acid lowered blood pressure no more than amlodipine alone.",
    "counter_sources": [
     {
      "pmid": "42861767",
@@ -2132,6 +2206,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "The efficacy of BP lowering and safety profile were comparable among the three treatment groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28912716",
+     "doi": "10.3389/fphar.2017.00585",
+     "title": "A Meta-Analysis of Folic Acid in Combination with Anti-Hypertension Drugs in Patients with Hypertension and Hyperhomocysteinemia",
+     "first_author": "Wang",
+     "year": 2017,
+     "journal": "Front Pharmacol",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Therefore, all of these included trials were supposed to have a high risk of bias.",
      "funding_or_coi": null
     }
    ]
@@ -2303,24 +2389,24 @@
    "effect": "small",
    "direction": "improves",
    "studies": 11,
-   "studies_basis": "A 2021 review: 11 trials of folic acid that measured CRP, a blood marker of inflammation.",
+   "studies_basis": "A 2021 review: 11 trials of folic acid that measured CRP, a blood marker of inflammation. A second 2021 review pooled 18 trials, 16 of them for CRP, but we could read only its summary.",
    "participants": 1279,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "One marker drops a little on average, but two others don't, the trials vary widely, and nearly all had weak spots in how they were run. One of them carries a journal warning about its data.",
+   "grade_reason": "One marker drops a little on average, but the reviews disagree about how much and about two other markers. The trials vary widely, and nearly all had weak spots in how they were run. One of them carries a journal warning about its data.",
    "safety_label": null,
-   "effect_number": "CRP -0.59 mg/L (95% CI -0.85 to -0.32), I2 91%, 11 trials, 1,279 people. IL-6 -0.12 pg/mL (-0.95 to 0.72) and TNF-alpha -0.18 pg/mL (-0.86 to 0.49), not clear.",
-   "real_life": "About 0.6 mg/L lower on a blood test. You wouldn't feel that.",
+   "effect_number": "CRP -0.59 mg/L (95% CI -0.85 to -0.32), I2 91%, 11 trials, 1,279 people. IL-6 -0.12 pg/mL (-0.95 to 0.72) and TNF-alpha -0.18 pg/mL (-0.86 to 0.49), not clear. Second 2021 review, 18 trials, 2,286 people: CRP -0.21 mg/L (-0.41 to -0.01), IL-6 -0.93 pg/mL (-1.72 to -0.14), TNF-alpha -14.88 pg/mL (-23.68 to -6.09).",
+   "real_life": "About 0.2 to 0.6 mg/L lower on a blood test, depending on the review. You wouldn't feel that.",
    "groups": [
     {
      "group": "Higher doses",
-     "finding": "They went with bigger drops."
+     "finding": "One review saw bigger drops with bigger doses. The other saw a clear drop at 5 mg a day or less."
     },
     {
      "group": "Other markers",
-     "finding": "No clear change in IL-6 or TNF-alpha, in three small trials each."
+     "finding": "The reviews disagree on IL-6 and TNF-alpha. One saw no clear change, in three small trials each. The other, with 10 or 11 results each, saw both go down."
     }
    ],
    "dose": "0.4 to 10 mg a day",
@@ -2340,7 +2426,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The two other markers in the same review didn't clearly move.",
+   "counter_evidence": "The review with more trials found a smaller drop in CRP, about 0.2 mg/L. The other found no clear change in IL-6 or TNF-alpha.",
    "counter_sources": [
     {
      "pmid": "34371837",
@@ -2352,6 +2438,18 @@
      "type": "meta-analysis",
      "read": "full_text",
      "finding_quote": "folic acid supplementation may improve inflammation by attenuating serum concentrations of CRP but without significant effects on IL-6 and TNF-α.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34857394",
+     "doi": "10.1016/j.clinthera.2021.10.002",
+     "title": "The Effects of Folic Acid Supplementation on Pro-inflammatory Mediators: a Systematic Review and Dose-Response Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Zargarzadeh",
+     "year": 2021,
+     "journal": "Clin Ther",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Folic acid supplementation significantly reduced serum levels of C-reactive protein (mean difference [MD], -0.21 mg/L; 95% CI, -0.41 to -0.01; n = 16)",
      "funding_or_coi": null
     }
    ]
@@ -3230,7 +3328,7 @@
   "Stroke and Heart Disease counts (5 and 7) come from the subgroup table in Li 2016. It does not list which trials are in each subgroup.",
   "Cognition: Bai 2021 (PMID 33749643) and Sato (12220694, 15741530) are retracted and not counted. The Akhgarjand 2022 memory pool includes Bai 2021. Sensitive to how open-label Chinese trials are scored.",
   "Cognition: Liu W 2024 gives no direct folic acid against placebo number in its abstract. The combined arm was not clearly better than placebo (0.456) and barely differed from folic acid alone (0.038), so it is counted as none.",
-  "Cognition: 7 of 17 trials found a benefit, 2 split, 8 none, and the pooled reviews are null. Read strictly, that could be none and a D. Mixed is kept because the longest and best trial (FACIT) found a gain. Connelly 2008 is a borderline split: the main thinking test did not change.",
+  "Cognition: 7 of 17 trials found a benefit, 2 split, 8 none. The pooled reviews disagree: Akhgarjand 2022 and Wald 2010 are null, Wang 2024 (PMID 38964091) and Xu 2024 (PMID 38465839) are favorable in people with mild impairment. Wang prints a full-scale IQ effect of 8.36 with a range of 0.79 to 1.08, and Xu prints -0.07 with a range of -0.23 to -0.08, so both have misprints. Mixed and C hold. Connelly 2008 is a borderline split.",
   "Depression: Venkatasubramanian 2013 (PMID 23507369) compared 5 mg with 1.5 mg and had no control group, so it is not counted. Godfrey 1990 mixed depression with schizophrenia.",
   "SAFETY: two thresholds for hiding a B12 shortage. The US 1 mg folic acid label says doses above 100 mcg a day may obscure pernicious anemia. The 1,000 mcg limit (IOM 1998, EFSA 2023) was set on nerve damage in people short on B12, and the earlier European committee, as EFSA reports, judged masking unlikely up to that dose. Miller 2024 places the old cases above 5 mg a day. The page now gives both and asks people at risk to test before any daily use, but not to delay a pregnancy dose, because Canada 2015 (PMID 26334606) says no test is needed first. The B12 and B-complex pages still give only about 1,000 mcg.",
   "SAFETY: guidelines disagree on who needs a high dose. Canada 2003 and 2015 list family history, epilepsy and diabetes; its 2022 update keeps 4 to 5 mg for an earlier affected pregnancy. So the page says the dose may be different and to ask.",
@@ -3238,9 +3336,14 @@
   "Expressions of concern: Bahmani 2014 (PMID 24628390) is in the CRP pool and Asemi 2014 (PMID 24828019) in the glucose pool.",
   "Blood Flow: the 2023 review has 21 trials for all artery markers, but only 7 comparisons for the percentage measure, so the count of 14 is from de Bree 2007 and is a floor.",
   "Birth Weight: could be read as none (D) if the newer review is preferred to Cochrane 2013.",
-  "Sperm Quality: the Li X 2023 motility result is printed with a confidence interval that crosses zero and p = 0.003, so one of them is a misprint. da Silva 2013 (JBRA Assist Reprod) was only seen inside that review.",
+  "Sperm Quality: Li X 2023 prints motility as MD 3.63, 95% CI -1.22 to 6.05, P = 0.003, and calls it significant. The interval and the p value cannot both be right. The page prints what the paper prints and does not guess the correction. da Silva 2013 (JBRA Assist Reprod) was only seen inside that review.",
   "CSPPT and the Papakostas trials: funding and company ties were not in the abstracts, so funding_or_coi is empty for them. Worth checking in the full papers.",
-  "Fertility: with no placebo trial in women, too little research and a D could be defended."
+  "Fertility: 3 of the 5 trials compare 4 to 5 mg with 0.4 mg. If only placebo trials counted, 2 trials in men would be left, with no clear answer: too little research and a D.",
+  "Cognition: Tianjin Medical University reports. Ma 2019 in Eur J Nutr (PMID 29255930, 180 people, 24 months) has the same registration as Ma 2016 (ChiCTR-TRC-13003227), so it is cited but not counted again. Bai 2021 (retracted) and its 2024 follow-up (PMID 39434820) are ChiCTR-IOR-16008351, 160 people. Li M 2021 (240 people, 6 months) and Li M 2024 (280 people, 12 months) differ in size and length, but their abstracts give no registration number, so overlap cannot be ruled out. Without either one the row is still mixed and C.",
+  "Depression: Kakar 2017 (Pak Armed Forces Med J 67(6):976-81) tested 15 mg methylfolate, not folic acid, with escitalopram against placebo with escitalopram. Read as an abstract in OpenAlex (W2988175112); it has no DOI or PMID, so it cannot be a source entry, and the journal site could not be opened. No retraction or concern found.",
+  "Depression: Sepehrmanesh 2016 (DOI 10.5812/ircmj.33243) has no retraction or concern in Retraction Watch or OpenAlex. But the same first author's vitamin D trial in depression (PMID 26609167) was retracted in 2021 over its data. Without this trial the row is 12 trials, 6 and 6: still mixed and C.",
+  "Inflammation: Zargarzadeh 2021 has more trials (16 for CRP) but only its abstract was read, and its TNF-alpha drop of 14.88 pg/mL is far bigger than the other review found. Its CRP drop of 0.21 mg/L is under our 0.3 line for trivial, while Asbaghi 2021 gives 0.59. The rules allow small with low consistency, C. Taking Zargarzadeh as the main review gives trivial, C.",
+  "Blood Pressure: Wang 2017 (PMC5584015): 65 trials, all in China, folic acid added to blood pressure pills against the pills alone; only 5 reported blinding. It is a special group, so it does not set the grade."
  ],
  "search_log": [
   {
@@ -3312,6 +3415,11 @@
    "tool": "WebFetch",
    "query": "CDC folic acid pages (about, clinical overview, MTHFR, safety); DailyMed folic acid 1 mg label",
    "results": "Opened"
+  },
+  {
+   "tool": "PubMed, OpenAlex and Retraction Watch",
+   "query": "33243 Sepehrmanesh; W2988175112 Kakar; 29442609, 38964091, 38465839, 29255930, 34857394, 28912716, 39434820",
+   "results": "Abstracts read, full text of 28912716. No notice on any of them. pafmj.org could not be opened"
   }
  ]
 }
