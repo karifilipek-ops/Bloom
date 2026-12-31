@@ -1,0 +1,99 @@
+{
+ "slug": "mct-oil",
+ "reviewed": "2026-12-31",
+ "visitor_conclusion": "",
+ "right_conclusion": null,
+ "blind_grades": [
+  {
+   "claim": "Body Weight",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "trivial",
+   "my_studies": 13,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Body Fat",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 11,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Appetite",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 11,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Metabolic Rate",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 8,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Cognition",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 10,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Muscle Strength",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 4,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Triglycerides",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 7,
+   "why_if_different": ""
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 6,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Blood Glucose",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 6,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Endurance",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 9,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Constipation",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 1,
+   "why_if_different": ""
+  }
+ ],
+ "findings": [],
+ "examine": [],
+ "overall": {}
+}
