@@ -1,0 +1,147 @@
+{
+ "slug": "whey-protein",
+ "reviewed": "2026-12-31",
+ "visitor_conclusion": "",
+ "right_conclusion": null,
+ "blind_grades": [
+  {
+   "claim": "Muscle Mass",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small, moderate consistency, some concerns. Whey pools: +0.54 kg (network, healthy adults who train), +0.46 kg (touches zero), FFM +0.84 / LBM +0.33 (whey subgroups, all adults), +1.24 kg (Li Y 2026 network); none in adults over 60, women who train, or Davis 2025 young adults",
+   "my_studies": "about 21 whey-with-training trials against placebo (Li 2019); 14 in the direct whey-placebo arm of Li Y 2026",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Muscle Strength",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small, LOW consistency. Pools straddle the 0.2 trivial line: 0.15 (network), 0.16 lower / 0.06 upper body (older adults, Khalafi) under it; 0.25 to 0.30 (Li 2019), 0.25 lower body with training (Al-Rawhani) over it",
+   "my_studies": "about 21",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Recovery",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small to moderate short-term effect on strength recovery (ES 0.4 to 0.7), low consistency: half the trials null, only <24 h and 72 h clear of zero, some controls were other proteins",
+   "my_studies": "13 comparisons in 8 papers (Davies 2018), plus Davies 2020 (protein-matched control)",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Muscle Soreness",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": "4+ (Davies 2018 found none in any study; Barenie 2024, Nieman 2020 null)",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Endurance",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none on time trials",
+   "my_studies": "4+ whey trials; Forbes 2019, Hansen 2016 null, Macdermid 2006 worse when it replaced carbs",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Body Fat",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "trivial: whey subgroup -0.70 kg (-1.02 to -0.38), Castro -0.96, Li -0.62; all under the 1 kg line. None in older adults or women",
+   "my_studies": "59+ papers in Mohammadi 2025 for body fat %, 85 whey effect sizes for fat mass",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Body Weight",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none: whey -0.22 kg (-0.61 to 0.15)",
+   "my_studies": "about 100 whey effect sizes",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Appetite",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed: 4 points of 100 over weeks (3 trials), nothing against carbs in single meals",
+   "my_studies": "8",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Blood Glucose",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "trivial on fasting glucose (whey -2.0 mg/dL, -3.77 to -0.23); before a meal it blunts the spike, mostly in type 2 diabetes",
+   "my_studies": "about 28 fasting, 16 crossover pre-meal",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "trivial: -1.54 mmHg (-2.85 to -0.23)",
+   "my_studies": "18",
+   "why_if_different": ""
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none in the main pools (Gataa, Zhang, all milk protein); drops only with exercise or under 50 (Prokopidis -5.4) and in metabolic syndrome (-8.5)",
+   "my_studies": "about 19",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Triglycerides",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small, low consistency: -12.2 (Gataa) and -17 (Amirani, metabolic syndrome) over the 10 mg/dL line, -6.1, -6.6 and about -9.7 under it",
+   "my_studies": "20",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Bone Density",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": "4 or fewer whey-only",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Physical Function",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": "9 (timed up and go)",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Kidney Function",
+   "ours": null,
+   "mine": "Safe",
+   "my_effect": "no harm seen in trials up to 18 months; mostly older adults; kidney disease not covered",
+   "my_studies": "4+",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Heavy Metals",
+   "ours": null,
+   "mine": "Unclear",
+   "my_effect": "contamination measured in products, dairy powders lowest; no trial or study measured harm",
+   "my_studies": "0",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Acne",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "one 6-month RCT saw no worsening; case reports with rechallenge and case-control studies point the other way",
+   "my_studies": "1",
+   "why_if_different": ""
+  }
+ ],
+ "findings": [],
+ "examine": [],
+ "overall": {}
+}
