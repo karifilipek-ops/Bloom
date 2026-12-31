@@ -2690,9 +2690,9 @@
    "applies_to": null,
    "effect": "too_little_research",
    "direction": "worsens",
-   "studies": 2,
-   "studies_basis": "Counted by hand: 2 one-week placebo trials in healthy adults that checked blood clotting or blood counts. The warning comes from 1 published case, which isn't counted.",
-   "participants": 90,
+   "studies": 4,
+   "studies_basis": "Counted by hand: 4 small placebo trials that checked blood clotting or blood counts, none of them in people on blood thinners. The warning comes from 1 published case, which isn't counted.",
+   "participants": 154,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "Caution",
@@ -2715,8 +2715,8 @@
      "finding": "The case was about a supplement, not cooking."
     }
    ],
-   "dose": "Case: a supplement, dose not given in the summary we read. Trials: 200 to 400 mg a day",
-   "duration": "1 week in the trials",
+   "dose": "Case: a supplement, dose not given in the summary we read. Trials: 20 to 400 mg a day",
+   "duration": "1 to 4 weeks in the trials",
    "plain_english": "If you take a blood thinner such as warfarin, rivaroxaban or apixaban, don't add saffron pills on your own. There's one published case of bleeding. In healthy people, a week of high doses didn't change clotting tests.",
    "sources": [
     {
@@ -2769,6 +2769,16 @@
      "pmid": "18693099",
      "who": "30 healthy adults, 200 or 400 mg a day for 7 days: platelets dipped slightly (2008)",
      "result": "split"
+    },
+    {
+     "pmid": "23638291",
+     "who": "44 healthy adults, 20 mg of crocin for a month: no sign of thinner blood (2013)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Mansoori 2011: 20 adults on an SSRI, 30 mg a day for 4 weeks: clotting tests and platelets didn't change",
+     "result": "none"
     }
    ]
   }
@@ -3394,7 +3404,7 @@
  ],
  "unsure": [
   "SAFETY: the gram doses called toxic (over 5 g) and fatal (20 g) come from reviews that repeat older sources. Another review's table ties vomiting and bleeding to 1.2 to 2 g, and also has a line calling 4 g a day non-toxic. We didn't see an original human report for any of them.",
-  "SAFETY: saffron with an antidepressant. PubMed has no saffron case of serotonin syndrome (the search 'saffron AND serotonin syndrome' gives 1 general review), but the add-on trials lasted only 4 to 8 weeks. Is 'ask your doctor first' strong enough?",
+  "SAFETY: saffron with an antidepressant. A 4-week safety trial in 20 people on an SSRI (Mansoori 2011, OpenAlex W2152804188, abstract only) found no change in blood tests. PubMed has no saffron case of serotonin syndrome (the search 'saffron AND serotonin syndrome' gives 1 general review), but the add-on trials lasted only 4 to 8 weeks. Is 'ask your doctor first' strong enough?",
   "SAFETY: hypomania is listed as a side effect in several trials in a 2026 review (PMID 42057871), with 1 or 2 people each. In the PMS trial it was 2 on saffron and 2 on placebo. We couldn't check whether they had bipolar disorder. The page tells people with bipolar disorder to skip it unless their doctor agrees.",
   "SAFETY: the blood thinner warning rests on one case (rivaroxaban). A search for saffron with warfarin or other anticoagulants gave 39 records and no trial in people on these medicines.",
   "SAFETY: a 2026 review of herbal supplements (PMID 41901246) lists a 35-year-old woman with a dangerous fast heartbeat after taking too much saffron. The reference it gives is about kava, and we couldn't find the original report, so it isn't on the page.",
