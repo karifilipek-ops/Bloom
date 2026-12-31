@@ -280,9 +280,13 @@
     function sheets() { if (s.sheet && !sheet.on) { settle(); show(s.sheet, quick); } }      // Forward, into a sheet
   }
   function named() { try { return decodeURIComponent(location.hash.replace(/^#(index\/)?/, "")).toLowerCase(); } catch (e) { return ""; } }      // the supplement in the address; a damaged one is none
+  // An entry that became several: its old address opens the index with them found.
+  var SPLIT = { "protein-powder": "protein powder" };
+  function find(q) { S.mode = "supplements"; S.q = $("sx-q").value = q; drawChoices(); }
   function route(quick) {          // from the address alone
     var id = named(), d = V.dict[id], me = wanted;
     if (sheet.on) sheet.shut(quick);
+    if (SPLIT[id]) find(SPLIT[id]);
     if (!d || !d.r) { history.replaceState(Object.assign(now(), { sx: "index", profile: null, sheet: null, up: 0, y: 0 }), "", url("index")); if (S.page !== "index") swap("index", { y: 0, quiet: quick }); return Promise.resolve(); }
     return load(id).then(function (doc) { if (me !== wanted) return; enter(doc, ""); history.replaceState(Object.assign(now(), { sx: "profile", profile: pick(S, PROFILE), sheet: null, up: -1, y: 0, depth: here().depth || 0 }), "", url("profile", id)); swap("profile", { d: doc, y: 0, quiet: quick }); }, function () {
       if (me !== wanted) return;
@@ -534,7 +538,8 @@
       there(); shown(function () { play("profile", 250); });
     });
   } else {                         // the index: its graph draws itself in once the page is there, or as the card arrives from the home page
-    if ($("sx-q").value) { S.q = $("sx-q").value; drawChoices(); }      // typed before this script was here
+    if (SPLIT[hashed]) find(SPLIT[hashed]);
+    else if ($("sx-q").value) { S.q = $("sx-q").value; drawChoices(); }      // typed before this script was here
     atIndex(); there();
     if (root.classList.contains("loading")) shown(function () { play("home", 250); });
     else play("home", root.classList.contains("nav-in") ? 700 : 520);
