@@ -3,7 +3,7 @@
  "name": "Iodine",
  "updated": "2026-12-31",
  "rubric": "1.4",
- "status": "draft",
+ "status": "reviewed",
  "one_liner": "A mineral your thyroid cannot work without. Most adults who use iodized salt or eat dairy, eggs or fish already get enough, and a pill does nothing good for them. If you are short of it, a small daily dose fixes that and can shrink a swollen thyroid. Too much tips the thyroid the wrong way.",
  "rows": [
   {
@@ -1100,7 +1100,7 @@
    "direction": "neutral",
    "studies": 5,
    "studies_basis": "The 2021 review pooled 5 trials for birth weight, length and head size and found no difference. The 2017 Cochrane review found only 2 trials reporting early birth and 2 reporting low birth weight, with 377 women between them.",
-   "participants": 377,
+   "participants": null,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "D",
@@ -1733,7 +1733,7 @@
      "year": 2024,
      "journal": "European Thyroid Journal",
      "type": "systematic review",
-     "read": "full_text",
+     "read": "abstract",
      "finding_quote": "a daily repetitive intake of the treatment up to 7 days unless otherwise instructed by the competent authorities",
      "funding_or_coi": null
     },
@@ -2421,7 +2421,7 @@
      "year": 2024,
      "journal": "European Thyroid Journal",
      "type": "systematic review",
-     "read": "full_text",
+     "read": "abstract",
      "funding_or_coi": null,
      "finding_quote": "a daily repetitive intake of the treatment up to 7 days unless otherwise instructed by the competent authorities"
     },
