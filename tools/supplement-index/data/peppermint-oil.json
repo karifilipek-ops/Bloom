@@ -1217,7 +1217,7 @@
    ],
    "dose": "Tested without a placebo group: three 187 mg peppermint oil capsules once a day",
    "duration": "First 3 days of the period",
-   "plain_english": "We can't say yet if the oil helps cramps. Peppermint in other forms has shown some promise, but that doesn't tell you what an oil capsule does. If your period pain is strong or getting worse, see a doctor.",
+   "plain_english": "We can't say yet if the oil helps cramps, so don't buy it for that. Peppermint in other forms has shown some promise, but that doesn't tell you what an oil capsule does.",
    "sources": [
     {
      "pmid": "41311590",
@@ -1241,6 +1241,18 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "Average pain intensity and duration of pain were significantly lower after intake of Mefenamic Acid and Mint (P < 0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39587518",
+     "doi": "10.1186/s12906-024-04701-0",
+     "title": "Effects of Mentha on blood pressure: a GRADE-assessed systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Nematolahi F",
+     "year": 2024,
+     "journal": "BMC Complement Med Ther",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "750 mg /day of powdered dried Mentha capsules",
      "funding_or_coi": null
     }
    ],
@@ -1640,6 +1652,18 @@
     "funding_or_coi": "Tested IBgard, a product of IM HealthScience"
    },
    {
+    "pmid": "26319955",
+    "doi": "10.1007/s10620-015-3858-7",
+    "title": "A Novel Delivery System of Peppermint Oil Is an Effective Therapy for Irritable Bowel Syndrome Symptoms.",
+    "first_author": "Cash BD",
+    "year": 2016,
+    "journal": "Dig Dis Sci",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "between 30 and 90 min before breakfast, lunch, and dinner",
+    "funding_or_coi": "Tested IBgard, a product of IM HealthScience"
+   },
+   {
     "pmid": "40216027",
     "doi": "10.1016/j.jhep.2025.04.004",
     "title": "Peppermint oil-associated hepatotoxicity.",
@@ -1710,7 +1734,7 @@
   },
   {
    "form": "Bottled essential oil",
-   "what_we_know": "Very concentrated, and easy to overdo. A woman thought to have swallowed a large amount ended up in a coma on a ventilator, then recovered. Uncoated oil also loosens the valve that keeps acid down. Every grade here is for swallowing peppermint. We didn't grade smelling it or rubbing it on.",
+   "what_we_know": "Very concentrated, and easy to overdo. A woman thought to have swallowed a large amount ended up in a coma on a ventilator, then recovered. Uncoated oil also loosens the valve that keeps acid down. The benefits graded here are all from swallowing peppermint. We didn't grade smelling it or rubbing it on.",
    "sources": [
     {
      "pmid": "23325948",

@@ -447,5 +447,173 @@
    "matters": false
   }
  ],
- "grades": "All 12 letters stand. IBS Symptoms and Abdominal Pain stay C because the deciding review rates the evidence very low. Heartburn is a mild nuisance under our rules, so it belongs in side effects and not in its own row."
+ "grades": "All 12 letters stand. IBS Symptoms and Abdominal Pain stay C because the deciding review rates the evidence very low. Heartburn is a mild nuisance under our rules, so it belongs in side effects and not in its own row.",
+ "decisions": [
+  {
+   "id": "F1",
+   "verdict": "partly",
+   "why": "The gap from heartburn medicine belongs on the page, but the old wording didn't say the lab pellets were a different medicine. Now it names omeprazole, says it's a precaution, and says no test with peppermint capsules was found. Medsafe, UK and Irish leaflets were seen only as search previews, so the 2-hour gap stays in the unsure list.",
+   "evidence_pmids": [
+    "34159427",
+    "15951475"
+   ]
+  },
+  {
+   "id": "F2",
+   "verdict": "partly",
+   "why": "The count is right (Meyer 2026: 460 reports, 485 people; 137, 313), but 368 and 100 of them come from Weerts 2020 and they are reports, not people. A visitor would read it as nearly everyone. Replaced with Ingrosso 2022: any side effect, RR 1.57 (1.04 to 2.37).",
+   "evidence_pmids": [
+    "42572206",
+    "35942669"
+   ]
+  },
+  {
+   "id": "F3",
+   "verdict": "confirmed",
+   "why": "Masoumi 2016 opened: no placebo group, 122 analyzed. The row now also says so in its grade reason.",
+   "evidence_pmids": [
+    "27563318"
+   ]
+  },
+  {
+   "id": "F4",
+   "verdict": "confirmed",
+   "why": "Ismaiel 2026 abstract opened. Named in the counter evidence of both IBS rows. No letter changes.",
+   "evidence_pmids": [
+    "42470701"
+   ]
+  },
+  {
+   "id": "F5",
+   "verdict": "confirmed",
+   "why": "The flat rule had no source we could open. 'Talk to the child's doctor' stands.",
+   "evidence_pmids": [
+    "41610933"
+   ]
+  },
+  {
+   "id": "F6",
+   "verdict": "confirmed",
+   "why": "Delavar 2019 abstract: groups started at 30.3 and 23.2. serious_concerns is in the file.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F7",
+   "verdict": "confirmed",
+   "why": "Golbek 2018 is named as left out, title only.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c1",
+   "verdict": "partly",
+   "why": "See F2. The raw counts are kept only in the unsure list.",
+   "evidence_pmids": [
+    "42572206",
+    "35942669"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "See F3. Row reworded again because the letter changed.",
+   "evidence_pmids": [
+    "27563318"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "See F4.",
+   "evidence_pmids": [
+    "42470701"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "See F5.",
+   "evidence_pmids": [
+    "41610933"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "See F6.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "blind-grade-endurance",
+   "verdict": "refused",
+   "why": "D stands over the blind C: 4 of 5 placebo trials found nothing, past the two-thirds rule for no effect. Miranda Neto 109.9 vs 98.5 minutes is the one win.",
+   "evidence_pmids": [
+    "37665425",
+    "28177705"
+   ]
+  },
+  {
+   "id": "own-abdominal-pain-size",
+   "verdict": "confirmed",
+   "why": "Moderate to small. 24% fewer people had pain that didn't improve (range 7 to 38%), which doesn't clearly pass 20%, and Weerts and Nee missed their main goals. Letter stays C.",
+   "evidence_pmids": [
+    "35942669",
+    "31470006",
+    "34319275"
+   ]
+  },
+  {
+   "id": "own-ibs-size",
+   "verdict": "confirmed",
+   "why": "Moderate kept: 35% fewer failed to improve and RR 1.63 for improving. C holds because the evidence is rated very low.",
+   "evidence_pmids": [
+    "35942669",
+    "42572206"
+   ]
+  },
+  {
+   "id": "own-period-pain",
+   "verdict": "confirmed",
+   "why": "C small to D, too little research, 0 trials. Sultan 2021 used dried powder (Nematolahi 2024 table). Heshmati 2016 is described only as peppermint capsules, 330 mg, in two reviews; its abstract isn't open. Only Masoumi used oil capsules, with no placebo.",
+   "evidence_pmids": [
+    "41311590",
+    "39587518",
+    "42558241",
+    "27563318"
+   ]
+  },
+  {
+   "id": "own-blood-pressure-count",
+   "verdict": "confirmed",
+   "why": "Sultan 2021 dropped for the same reason: 4 to 3 trials, 105 people. Still mixed, C.",
+   "evidence_pmids": [
+    "39587518",
+    "42024666"
+   ]
+  },
+  {
+   "id": "own-liver-injury",
+   "verdict": "confirmed",
+   "why": "Caution holds. Douros 2016, Table 3: aspirin with vitamin C was rated probable and peppermint only possible in the same patient. Added.",
+   "evidence_pmids": [
+    "26784183",
+    "40216027"
+   ]
+  },
+  {
+   "id": "own-dose-text",
+   "verdict": "confirmed",
+   "why": "Older trials used up to 6 capsules of 187 mg a day (Chumpitazi 2018), so the top figure is about 1,100 mg, not 900. Timing is 15 to 90 minutes (Liu 15 to 30, Cash 30 to 90). 'It probably won't' had no source, so it's now 'stop'.",
+   "evidence_pmids": [
+    "29372567",
+    "9430014",
+    "26319955"
+   ]
+  },
+  {
+   "id": "own-smell-and-skin",
+   "verdict": "confirmed",
+   "why": "The page now says that the benefits come from swallowing and that smelling or rubbing it on isn't graded.",
+   "evidence_pmids": []
+  }
+ ]
 }

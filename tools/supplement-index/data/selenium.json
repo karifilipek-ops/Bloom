@@ -63,6 +63,18 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "38215286",
+     "doi": "10.1530/ETJ-23-0175",
+     "title": "Selenium supplementation and placebo are equally effective in improving quality of life in patients with hypothyroidism.",
+     "first_author": "Larsen C",
+     "year": 2024,
+     "journal": "Eur Thyroid J",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "no difference between the two groups was observed in the ThyPRO-39 composite score",
+     "funding_or_coi": "Danish public research councils; Pharma Nord supplied the tablets; one author holds shares in a company that sells selenium tests"
+    },
+    {
      "pmid": "40898469",
      "doi": "10.1097/MD.0000000000044043",
      "title": "Clinical efficacy of selenium supplementation in patients with Hashimoto thyroiditis: A systematic review and meta-analysis.",
@@ -108,7 +120,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "There was no beneficial effect of selenium, as compared with placebo, on any ThyPRO scale.",
-     "funding_or_coi": "Danish public and foundation grants"
+     "funding_or_coi": "Danish public research councils and foundations; one author holds shares in a company that sells selenium tests"
     },
     {
      "pmid": "38807724",
@@ -317,7 +329,7 @@
     }
    ],
    "dose": "200 to 400 mcg a day",
-   "duration": "About 3 to 7.7 years",
+   "duration": "About 3 to 5 and a half years of pills in the main trials",
    "plain_english": "Selenium doesn't prevent cancer. An early trial made it look promising, so researchers gave it to thousands of men, and it did nothing. In men who already had plenty, there was even a hint of harm.",
    "sources": [
     {
@@ -485,7 +497,7 @@
    "grade_override": null,
    "grade_reason": "All 5 trials lean the same way and European safety experts call the link causal, with moderate certainty. But the average rise is small and other reviews say it could still be chance.",
    "safety_label": "May slightly raise the risk",
-   "effect_number": "RR 1.11 (95% CI 1.00 to 1.24; 5 trials) in the EFSA 2023 review. SELECT: 724 of 8,752 on selenium (10.0%) and 669 on placebo (9.3%), RR 1.07 (99% CI 0.94 to 1.22), counting men free of diabetes at the start. Skin cancer trial: 58 against 39 cases, HR 1.55 (1.03 to 2.33).",
+   "effect_number": "RR 1.11 (95% CI 1.00 to 1.24; 5 trials) in the EFSA 2023 review. SELECT: 724 new cases on selenium (10.0%) and 669 on placebo (9.3%), RR 1.07 (99% CI 0.94 to 1.22). Skin cancer trial: 58 against 39 cases, HR 1.55 (1.03 to 2.33).",
    "real_life": "In the biggest trial, about 100 of 1,000 men on selenium got diabetes over 5 and a half years, against about 93 on placebo. That gap could be chance.",
    "groups": [
     {
@@ -840,7 +852,7 @@
     }
    ],
    "dose": "100 to 400 mcg a day",
-   "duration": "About 3 to 7 years, with follow-up past 10 years",
+   "duration": "Up to about 5 and a half years of pills, with follow-up past 10 years",
    "plain_english": "Selenium won't help you live longer. In thousands of healthy older men, deaths were the same with or without it. At 300 mcg a day, one trial in Denmark saw more deaths years later, so more isn't better.",
    "sources": [
     {
@@ -1152,16 +1164,16 @@
      "finding": "One review found it went up by about 3 mg/dL on selenium."
     },
     {
-     "group": "Type of eater",
-     "finding": "People who get very little selenium may see a small gain. At 200 mcg a day and up, triglycerides rose and the good cholesterol fell."
+     "group": "Low selenium diet",
+     "finding": "One review found that people who eat very little selenium may see a small gain in blood fats. At 200 mcg a day and up, triglycerides rose and the good cholesterol fell."
     },
     {
      "group": "Brazil nuts",
      "finding": "Pooled trials found no clear change in cholesterol."
     }
    ],
-   "dose": "About 50 to 300 mcg a day, often 200",
-   "duration": "A few weeks to 5 years",
+   "dose": "Often 200 mcg a day; 100 to 300 mcg in the longest trial",
+   "duration": "Up to 5 years",
    "plain_english": "Selenium isn't a cholesterol supplement. Averaged over 25 trials, LDL stayed where it was. If yours is high, work on proven options with your doctor.",
    "sources": [
     {
@@ -1277,8 +1289,8 @@
      "finding": "Triglycerides fell by about 19 mg/dL in one review. Several of those trials come from a research group with flagged papers."
     }
    ],
-   "dose": "About 50 to 300 mcg a day, often 200",
-   "duration": "A few weeks to 5 years",
+   "dose": "Often 200 mcg a day; 100 to 300 mcg in the longest trial",
+   "duration": "Up to 5 years",
    "plain_english": "For most people, selenium doesn't lower triglycerides. One review saw a drop in people with diabetes, but some of those trials are shaky. High doses may push them up.",
    "sources": [
     {
@@ -1370,8 +1382,8 @@
      "finding": "One review found that HDL, the good cholesterol, tends to go down at these doses."
     }
    ],
-   "dose": "About 50 to 300 mcg a day, often 200",
-   "duration": "A few weeks to 5 years",
+   "dose": "Often 200 mcg a day; 100 to 300 mcg in the longest trial",
+   "duration": "Up to 5 years",
    "plain_english": "Selenium won't raise your good cholesterol by an amount that counts. At high doses it may nudge it down.",
    "sources": [
     {
@@ -1577,7 +1589,7 @@
      "journal": "Nutr J",
      "type": "meta-analysis",
      "read": "full_text",
-     "finding_quote": "Selenium supplementation reduced fasting insulin, HOMA-IR, and HOMA-β values and increased QUICKI",
+     "finding_quote": "Selenium supplementation reduced fasting insulin, HOMA-IR, and HOMA-β values and increased QUICKI, but showed no clear overall effect on fasting plasma glucose or glycated hemoglobin.",
      "funding_or_coi": null
     },
     {
@@ -1647,7 +1659,7 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Three reviews see CRP drop, by anywhere from a trivial amount to a large one. Another finds no change with pills. Some of the trials behind the drops come from a group with flagged papers.",
+   "grade_reason": "Three reviews see CRP drop, by a trivial amount in one and a large one in another. Another finds no change with pills. Some of the trials behind the drops come from a group with flagged papers.",
    "safety_label": null,
    "effect_number": "CRP: -0.22 mg/L (95% CI -0.39 to -0.04; 13 trials, Gholami 2023), +0.12 (-0.11 to 0.38; pills only, Gholizadeh 2023) and -0.98 (-1.42 to -0.55; 10 trials, 537 people, Yang 2026).",
    "real_life": "Probably nothing you'd feel. Reviews can't agree if the blood marker moves at all.",
@@ -1662,7 +1674,7 @@
     }
    ],
    "dose": "Usually 200 mcg a day",
-   "duration": "About 6 weeks to 6 months",
+   "duration": "About 2 to 6 months in the trials we read",
    "plain_english": "Selenium is sold as an antioxidant that calms inflammation. Some reviews find a drop in the blood marker CRP and one finds none. Even if the drop is real, nobody has shown it makes you feel better.",
    "sources": [
     {
@@ -1750,13 +1762,13 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 4,
-   "studies_basis": "Counted by hand: randomized trials with a selenium-only group that tested thinking. 1 beat its comparison group, 1 was split and 2 showed no clear benefit. All were small and each looked at a different group.",
+   "studies_basis": "Counted by hand: randomized trials with a selenium-only group that tested thinking. 1 beat its comparison group, 1 was split and 2 showed no clear benefit. All were small, and all were in patients.",
    "participants": null,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Just four small trials, each in a different group of patients. None tested healthy adults.",
+   "grade_reason": "Just four small trials, all in patients. None tested healthy adults.",
    "safety_label": null,
    "effect_number": "No pooled number for selenium alone. Brazil nut trial: better word finding (P = 0.007) and shape copying (P = 0.031), 20 finishers. Graves' disease trial: about 1.9 points better on a 30-point memory test (95% CI 1.2 to 2.0).",
    "real_life": "Too early to say.",
@@ -2097,7 +2109,7 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Four small Iranian trials found lower scores. Many women dropped out of one, two of the others are recent and unrepeated, and trials elsewhere found nothing.",
+   "grade_reason": "Four small Iranian trials found lower scores. Only about half the women finished one of them, and two small trials outside Iran found nothing.",
    "safety_label": null,
    "effect_number": "Points on a depression score against placebo: -2.8 (95% CI -4.6 to -1.0) on selenium yeast and -1.8 (-3.5 to 0.0) on selenite after birth. In high-risk pregnancy: -5.6 (-7.0 to -4.3). Added to sertraline: a mean change of -5.1.",
    "real_life": "A small drop in the score in some trials. It's not a stand-in for treatment.",
@@ -2120,7 +2132,7 @@
     }
    ],
    "dose": "55 to 200 mcg a day",
-   "duration": "8 weeks to about 6 months",
+   "duration": "8 weeks to 12 months",
    "plain_english": "A few small trials found slightly lower depression scores, mostly in women around pregnancy. They're too small and shaky to rely on. If you're struggling, talk to a doctor, and don't swap your treatment for this.",
    "sources": [
     {
@@ -2272,7 +2284,7 @@
    "grade_override": null,
    "grade_reason": "Seven of ten trials found no difference, including the three largest.",
    "safety_label": null,
-   "effect_number": "Hashimoto's on thyroid pills (412 people): 28.0 on selenium and 28.8 on placebo after 12 months (P = 0.602). No pooled number for all groups.",
+   "effect_number": "Hashimoto's on thyroid pills (412 people): 28.8 on selenium and 28.0 on placebo after 12 months, where lower is better (P = 0.602). No pooled number for all groups.",
    "real_life": "Don't expect to feel better overall.",
    "groups": [
     {
@@ -2281,13 +2293,25 @@
     },
     {
      "group": "Mild thyroid eye disease",
-     "finding": "This is the one place it looked useful. In 159 people, quality of life and the eyes did better than on placebo. A trial in Korea, where people get plenty of selenium, found no gain at 6 months."
+     "finding": "This is the one place it looked useful. In a 159-person trial, quality of life and the eyes did better on selenium than on placebo. A trial in Korea, where people get plenty of selenium, found no gain at 6 months."
     }
    ],
    "dose": "80 to 300 mcg a day",
    "duration": "3 to 30 months",
    "plain_english": "People don't feel better on selenium in most trials, whether they're healthy, have asthma or have a thyroid problem. Mild thyroid eye disease may be an exception if your selenium is low. Ask your eye doctor about that one.",
    "sources": [
+    {
+     "pmid": "38215286",
+     "doi": "10.1530/ETJ-23-0175",
+     "title": "Selenium supplementation and placebo are equally effective in improving quality of life in patients with hypothyroidism.",
+     "first_author": "Larsen C",
+     "year": 2024,
+     "journal": "Eur Thyroid J",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "no difference between the two groups was observed in the ThyPRO-39 composite score",
+     "funding_or_coi": "Danish public research councils; Pharma Nord supplied the tablets; one author holds shares in a company that sells selenium tests"
+    },
     {
      "pmid": "16181615",
      "doi": "10.1016/j.biopsych.2005.06.019",
@@ -2310,7 +2334,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "There was no beneficial effect of selenium, as compared with placebo, on any ThyPRO scale.",
-     "funding_or_coi": "Danish public and foundation grants"
+     "funding_or_coi": "Danish public research councils and foundations; one author holds shares in a company that sells selenium tests"
     },
     {
      "pmid": "17234657",
@@ -2361,7 +2385,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Two small Hashimoto's trials reported better well-being. In rheumatoid arthritis, two parts of a quality of life survey improved. In mild thyroid eye disease, 159 people did better on 200 mcg a day.",
+   "counter_evidence": "Two small Hashimoto's trials reported better well-being. In rheumatoid arthritis, two parts of a quality of life survey improved. In a 159-person trial of mild thyroid eye disease, people did better on 200 mcg a day than on placebo.",
    "counter_sources": [
     {
      "pmid": "38243784",
@@ -2549,7 +2573,7 @@
    "quality": "good",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "One good trial of 120 women, and it found nothing. Nobody has tested it with lifting in the trials we found.",
+   "grade_reason": "One good trial of 120 women, and it found nothing. We found no trial that paired selenium with lifting.",
    "safety_label": null,
    "effect_number": "No difference in grip strength after 26 weeks on 50 or 200 mcg a day.",
    "real_life": "Don't expect to get stronger.",
@@ -2638,8 +2662,21 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "none found after searching: selenium AND (bone density OR osteoporosis OR bone turnover) AND (randomized OR placebo)",
-   "counter_sources": [],
+   "counter_evidence": "In the 26-week trial, spine density differed slightly from placebo at 50 mcg but not at 200 mcg. The authors think that was chance.",
+   "counter_sources": [
+    {
+     "pmid": "33842907",
+     "doi": "10.1016/S2666-7568(21)00051-9",
+     "title": "Effect of selenium supplementation on musculoskeletal health in older women: a randomised, double-blind, placebo-controlled trial.",
+     "first_author": "Walsh JS",
+     "year": 2021,
+     "journal": "Lancet Healthy Longev",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "in the absence of any effect on bone turnover or any BMD effect in the 200 μg group, this is likely to be a spurious result",
+     "funding_or_coi": "UK National Institute for Health Research"
+    }
+   ],
    "counted_trials": [
     {
      "pmid": "33842907",
@@ -2747,7 +2784,7 @@
    ],
    "dose": "200 to 400 mcg a day",
    "duration": "About 12 weeks",
-   "plain_english": "One review says selenium eases joint pain in rheumatoid arthritis. But good placebo trials found both groups improved the same, and swelling and stiffness didn't change. Don't use it in place of your arthritis medicine.",
+   "plain_english": "One review says selenium eases joint pain in rheumatoid arthritis. But in two placebo trials, people on selenium didn't clearly do better, and across all the trials swelling and stiffness didn't change. Don't use it in place of your arthritis medicine.",
    "sources": [
     {
      "pmid": "40695138",
@@ -2872,8 +2909,8 @@
      "finding": "In a UK trial, a blood marker tied to preeclampsia was lower on selenium, but only in the women who started lowest."
     }
    ],
-   "dose": "100 mcg a day in the trial that states it",
-   "duration": "6 weeks to about 6 months",
+   "dose": "100 mcg a day",
+   "duration": "6 to 8 weeks late in pregnancy, or from the first trimester to birth",
    "plain_english": "A few small trials hint that selenium might lower the risk of preeclampsia, a dangerous rise in blood pressure during pregnancy. It isn't proven. Don't add it without asking your doctor or midwife.",
    "sources": [
     {
@@ -2961,7 +2998,7 @@
      "finding": "24 men with prostate cancer took these doses for about a year under medical watch. More of them reported signs of poisoning at the higher dose."
     }
    ],
-   "dose": "200 to 600 mcg a day in the trials",
+   "dose": "100 to 600 mcg a day in the trials",
    "duration": "12 weeks to about 5 and a half years",
    "plain_english": "Your body needs a little selenium, and too much is toxic. Early warning signs are brittle nails, hair falling out and breath that smells like garlic. Stay at or under 255 mcg a day, counting food, nuts and every pill.",
    "sources": [
@@ -3149,7 +3186,7 @@
  "forms": [
   {
    "form": "Selenomethionine",
-   "what_we_know": "The form SELECT used, and one of the main kinds found in food. It raises blood levels more than selenate because your body also stores it in its proteins. That's handy if you're low, but it also means it builds up.",
+   "what_we_know": "The form SELECT used, and one of the main kinds found in food. It raises blood levels more than selenate because your body also stores it in its proteins. That's handy if you're low, but it can also push your level higher than you need.",
    "sources": [
     {
      "pmid": "21990298",
@@ -3251,7 +3288,7 @@
   },
   {
    "form": "Brazil nuts",
-   "what_we_know": "Two a day raised blood selenium as well as a 100 mcg pill. But the amount per nut is a lottery. A 2026 review suggests 2 to 10 nuts a week, not a handful a day. They also carry a little natural radium, which that team calls neither clearly harmful nor clearly harmless.",
+   "what_we_know": "Two a day raised blood selenium as well as a 100 mcg pill. But the amount per nut is a lottery. A 2026 review suggests 2 to 10 nuts a week, not a handful a day. They also carry a little natural radium, which researchers call neither clearly harmful nor clearly harmless.",
    "sources": [
     {
      "pmid": "18258628",
@@ -3306,7 +3343,7 @@
  ],
  "safety": {
   "upper_limit": "European experts set the limit at 255 mcg a day for adults, including in pregnancy and breastfeeding. It counts food and pills together. The US limit is older and higher, at 400 mcg. We'd go with the lower one, because hair loss showed up in a trial at about 330 mcg a day in total. Limits for kids are much lower: 70 mcg at ages 1 to 3, and 130 mcg at ages 7 to 10.",
-  "side_effects": "At around 200 mcg a day, side effects were about as common as on placebo in thyroid trials, but the biggest trial had a bit more hair loss and mild skin rash. Signs of too much: brittle or ridged nails, hair loss, garlic breath, rash, tiredness, and tingling or weakness. A big overdose brings nausea, vomiting, diarrhea, belly pain, a fast heartbeat, shaking or confusion. If you get these, stop taking it and get medical help right away. There's no antidote.",
+  "side_effects": "At around 200 mcg a day, side effects were about as common as on placebo in thyroid trials, but the biggest trial had a bit more hair loss and mild skin rash. Signs of too much: brittle or ridged nails, hair loss, garlic breath, rash, tiredness, and tingling or weakness. A big overdose brings nausea, vomiting, diarrhea, belly pain, a fast heartbeat, shaking or confusion. If you get these, stop taking it and get medical help right away. There's no proven antidote.",
   "interactions": "Simvastatin with niacin: in a 160-person trial, adding antioxidants that included selenium weakened the rise in good cholesterol, and more people had heart events (14% against 3%). Chemo: a trial of 48 people on cisplatin tested a mix with selenium and it didn't protect the kidneys or hearing, so ask your cancer team before taking it. Other pills: multivitamins and thyroid or hair formulas may already have selenium, so add it all up.",
   "talk_to_clinician_first": "Talk to a doctor first if you have type 2 diabetes or a high risk of it, have had skin cancer, have thyroid disease, are in cancer treatment, or are pregnant or breastfeeding. Don't give selenium pills to a child unless a doctor says to.",
   "sources": [
@@ -3465,7 +3502,7 @@
   },
   {
    "claim": "Everyone with a thyroid problem should take it",
-   "reality": "It lowers antibodies in Hashimoto's, but in 412 people on thyroid pills it didn't help them feel better or cut their dose. It didn't help Graves' disease go away either.",
+   "reality": "It lowers antibodies in Hashimoto's, but in 412 people on thyroid pills it didn't help them feel better or cut their dose. In Graves' disease, it didn't help people get into remission either.",
    "sources": [
     {
      "pmid": "38243784",
@@ -3489,7 +3526,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "There was no beneficial effect of selenium, as compared with placebo, on any ThyPRO scale.",
-     "funding_or_coi": "Danish public and foundation grants"
+     "funding_or_coi": "Danish public research councils and foundations; one author holds shares in a company that sells selenium tests"
     }
    ]
   },
@@ -3573,7 +3610,7 @@
   }
  ],
  "unsure": [
-  "Thyroid Function is C (trivial). 17 of 24 trials (71%) were null, which could make it 'none' and a D. We kept trivial because Zhang 2025 finds a clear small TSH drop at 6 months and Huwiler 2024 finds one in people not on pills. Huwiler's abstract and table give different upper bounds for the untreated group's interval lower end (-0.43 in the abstract, -0.41 in the table); the page uses the table.",
+  "Thyroid Function is C (trivial). 17 of 24 trials (71%) were null, which could make it 'none' and a D. We kept trivial because Zhang 2025 finds a clear small TSH drop at 6 months and Huwiler 2024 finds one in people not on pills. Huwiler's abstract gives the interval for people not on pills as -0.43 to -0.02 and its table as -0.41 to -0.02; the page uses the table.",
   "Huwiler 2024 includes Sun 2021 (34745288), since retracted. We left it out of the count but the pooled numbers still contain it.",
   "Type 2 Diabetes Risk uses the EFSA 2023 pooled RR 1.11 (1.00 to 1.24) and its 'causal, moderate certainty' conclusion. Mao 2014, Kohler 2018 and Cochrane 2013 call similar numbers unclear. SELECT carries 85% of the weight.",
   "Sperm Quality is C (mixed) because the pooled motility gain in Michaelsen 2025 is clear, although no hand-counted trial is a clean win. A stricter reader could call it none, D. We couldn't identify one of the two trials behind that number.",
