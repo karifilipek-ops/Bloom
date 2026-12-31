@@ -304,5 +304,185 @@
   "clarity": 8,
   "organization": 9,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Now says not to take folic acid, methylfolate or a multivitamin with it on capecitabine or fluorouracil (5-FU) unless the cancer team says to. Xeloda label section 7.1 re-opened on DailyMed. Note: the fluorouracil injection label itself is silent on folic acid; the wording for 5-FU rests on the Xeloda label, which names fluorouracil toxicity.",
+   "evidence_pmids": [
+    "36355560",
+    "27474080"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Never change the dose without the prescriber, on any seizure medicine, and anyone who could get pregnant is told not to stop or skip it: at least 400 mcg a day per the 2024 US guideline. Phenobarbital and primidone added from the folic acid label.",
+   "evidence_pmids": [
+    "38748979",
+    "8520091",
+    "26687300"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "real_life now says every woman in the trial had already had an affected pregnancy.",
+   "evidence_pmids": [
+    "1677062"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "\"Prevents most cases\" is gone from the one-liner, the row and the copy; all say it greatly lowers the chance. Repeat pregnancies, first pregnancies, northern and southern China and fortified countries now each have their own result. B and its override stay.",
+   "evidence_pmids": [
+    "10559448",
+    "26662928",
+    "41526993",
+    "37526714"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Row text now says fewer severe and early cases, and fewer cases overall only above 50% compliance. The three small trials no longer \"agree\". Zheng 2020 is counted as split, not benefit. D stays on FACT.",
+   "evidence_pmids": [
+    "31987769",
+    "19139780",
+    "27166794",
+    "28217630",
+    "30209050"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Own, partner and family history added, plus: do not treat a known B12 shortage with folic acid alone. Worded as \"your dose may be different\" because the 2022 Canadian update keeps 4 to 5 mg for an earlier affected pregnancy.",
+   "evidence_pmids": [
+    "14608448",
+    "26334606",
+    "35691683",
+    "38987872"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "US limits added for every age group from EFSA 2023 Table 1: 300, 400, 600, 800 (pregnancy included at 14 to 18) and 1,000 mcg. Europe's child limits removed so there is one set to follow.",
+   "evidence_pmids": [
+    "37965303"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "One FDA sentence and one retraction sentence added to the leucovorin entry, checked against the FDA release of March 10, 2026.",
+   "evidence_pmids": [
+    "41606385",
+    "41819561",
+    "42547712"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Adds the 400 mcg result and tells readers not to drop a pregnancy dose without asking.",
+   "evidence_pmids": [
+    "41705996"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Now \"close by about 4 weeks after conception\".",
+   "evidence_pmids": [
+    "11096742"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "Now \"died or had another heart or artery event\". The two other lines on this trial say deaths and heart problems.",
+   "evidence_pmids": [
+    "12821232"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "The invented 40 in 100 is gone. Uses the trials' own 29 in 100 and roughly 3 extra per 100.",
+   "evidence_pmids": [
+    "41825593"
+   ]
+  },
+  {
+   "id": "F13",
+   "action": "partly",
+   "what": "CDC has no DOI, so it cannot be a source here; it is in the search log. Added the American Academy of Pediatrics statement, which gives CDC's 4,000 mcg timing. The survey stays for the ordinary dose.",
+   "evidence_pmids": [
+    "10429019",
+    "42942903"
+   ]
+  },
+  {
+   "id": "F14",
+   "action": "fixed",
+   "what": "Added a Muscle Mass row: D, too little research, 1 trial counted as split. The page says blood folate did not rise in the group that gained.",
+   "evidence_pmids": [
+    "42627860"
+   ]
+  },
+  {
+   "id": "Homocysteine",
+   "action": "disputed",
+   "what": "B stays, as the reviewer accepts. At 400 to 800 mcg the drop is about 2.4 to 2.8 µmol/L from 12, under the 3 µmol/L line, so small.",
+   "evidence_pmids": [
+    "16210710",
+    "42231372"
+   ]
+  },
+  {
+   "id": "Homocysteine quote (16210710)",
+   "action": "disputed",
+   "what": "The quote already matches the PubMed abstract character for character (compared by script). Europe PMC's copy cuts that abstract at a \"<\" sign and loses the sentence, which probably explains the report. Quote kept. No other line rests on a different version.",
+   "evidence_pmids": [
+    "16210710"
+   ]
+  },
+  {
+   "id": "Fertility",
+   "action": "disputed",
+   "what": "C stays, as the reviewer accepts: two placebo trials in men point both ways next to three dose trials in women, so mixed.",
+   "evidence_pmids": [
+    "41825593",
+    "33925981",
+    "31127676"
+   ]
+  },
+  {
+   "id": "Blood Flow",
+   "action": "disputed",
+   "what": "C stays, as the reviewer accepts: nothing at 400 to 800 mcg, the gain needs 5 mg or more.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "Birth Defects (study count)",
+   "action": "disputed",
+   "what": "Same letter. The count stays at 3 because it covers folic acid by itself; Cochrane's 5 include multivitamin trials.",
+   "evidence_pmids": [
+    "26662928"
+   ]
+  },
+  {
+   "id": "Cognition (own correction)",
+   "action": "fixed",
+   "what": "Two trials in schizophrenia were missing and are now counted (none, none): 16 trials, 7 with a benefit. Effect goes from small to mixed. C stays.",
+   "evidence_pmids": [
+    "43069984",
+    "28289280"
+   ]
+  }
+ ]
 }
