@@ -347,5 +347,189 @@
    "matters": false
   }
  ],
- "grades": "Fourteen rows re-graded blind before the data file was opened. One letter differed: Body Weight, where I had C with a trivial benefit and the page has D with none (three pools clear of zero at or just under our 1 kg line against the newest pool, which includes zero; five sibling pages grade smaller losses as C). Two effect sizes differed without changing the letter: Blood Glucose, where I read -15.3 mg/dL as moderate, as berberine's row does, and Inflammation, where I read the CRP pools as moderate rather than mixed. One count differed: Period Pain, 3 placebo-controlled trials rather than 2, because Amanak 2020 in Turkey has a cinnamon arm. Blood Glucose stays at C on the letter rules whichever way the size is read, because consistency is low and certainty very low; the Blood Glucose rule's C-hold for situational benefits does not decide it. Triglycerides small with low consistency is what the rule allows when pools fall on both sides of the 10 mg/dL line. The two safety grades (Caution, Caution) match, though the liver row understates the published cases."
+ "grades": "Fourteen rows re-graded blind before the data file was opened. One letter differed: Body Weight, where I had C with a trivial benefit and the page has D with none (three pools clear of zero at or just under our 1 kg line against the newest pool, which includes zero; five sibling pages grade smaller losses as C). Two effect sizes differed without changing the letter: Blood Glucose, where I read -15.3 mg/dL as moderate, as berberine's row does, and Inflammation, where I read the CRP pools as moderate rather than mixed. One count differed: Period Pain, 3 placebo-controlled trials rather than 2, because Amanak 2020 in Turkey has a cinnamon arm. Blood Glucose stays at C on the letter rules whichever way the size is read, because consistency is low and certainty very low; the Blood Glucose rule's C-hold for situational benefits does not decide it. Triglycerides small with low consistency is what the rule allows when pools fall on both sides of the 10 mg/dL line. The two safety grades (Caution, Caution) match, though the liver row understates the published cases.",
+ "decisions": [
+  {
+   "id": "F1",
+   "verdict": "confirmed",
+   "why": "About 15 cases holds: 13 in Higaki's abstract plus Brancheau and Yesukumar. Higaki's table lists 11, so 'about' stays. The duration runs from about a week to months.",
+   "evidence_pmids": [
+    "30828560",
+    "41158894",
+    "25923145"
+   ]
+  },
+  {
+   "id": "F1b",
+   "verdict": "confirmed",
+   "why": "Some cases were severe and most were on Japanese herbal medicines. The row says cases aren't proof.",
+   "evidence_pmids": [
+    "30828560",
+    "41158894"
+   ]
+  },
+  {
+   "id": "F2",
+   "verdict": "confirmed",
+   "why": "Both papers read in full. The page is no stronger than they are: Chase suspects surgical bleeding made worse by slow clotting, and Maadarani also blames ginger with dabigatran.",
+   "evidence_pmids": [
+    "35569314",
+    "31508385",
+    "35346499"
+   ]
+  },
+  {
+   "id": "F3",
+   "verdict": "confirmed",
+   "why": "6 mg a day at 60 kg divided by 3.0, 3.9 and 10 mg per gram gives 2, 1.5 and 0.6 g. All three are on the page.",
+   "evidence_pmids": [
+    "20024932",
+    "27378929",
+    "22761548",
+    "21462332",
+    "20853872"
+   ]
+  },
+  {
+   "id": "F4",
+   "verdict": "partly",
+   "why": "Kinds are now told apart. But Jafari's Table 3 shows cassia clearly lowering only fasting sugar, not LDL or triglycerides, and two newer Ceylon extract trials link it to lower sugar.",
+   "evidence_pmids": [
+    "40611215",
+    "39854533",
+    "41412108"
+   ]
+  },
+  {
+   "id": "F5",
+   "verdict": "refused",
+   "why": "D, none, follows the rubric: the newest all-adult pool is -0.08 (-0.41 to 0.25). 'Widest' was wrong, since Yazdanpanah covered 21 trials, so it was removed. A 2024 PCOS-only pool of -0.47 kg was added.",
+   "evidence_pmids": [
+    "40611215",
+    "31800140",
+    "30799194",
+    "30935562",
+    "39053085"
+   ]
+  },
+  {
+   "id": "F6",
+   "verdict": "confirmed",
+   "why": "Amanak has a cinnamon arm and reports only figs beating both others, so it counts as none. 3 trials keep it at C.",
+   "evidence_pmids": [
+    "33320461",
+    "26023350",
+    "30396627"
+   ]
+  },
+  {
+   "id": "F7",
+   "verdict": "partly",
+   "why": "Jafari is the right source, but the hand count without repeats and without Khan 2003 is 25, not 30.",
+   "evidence_pmids": [
+    "40611215"
+   ]
+  },
+  {
+   "id": "F8",
+   "verdict": "partly",
+   "why": "Small stays: one pool is over the 5-point line (-15.3) and one is under it and unclear (-4.95), which makes consistency low. The reason is on the page.",
+   "evidence_pmids": [
+    "38917435",
+    "37447309"
+   ]
+  },
+  {
+   "id": "F9",
+   "verdict": "confirmed",
+   "why": "The notice was read in full and the wording matches it. Yu 2023 doesn't list Khan and still finds no clear drop, so C and small hold without Khan. Added to the page.",
+   "evidence_pmids": [
+    "40834253",
+    "14633804",
+    "37447309"
+   ]
+  },
+  {
+   "id": "F10",
+   "verdict": "confirmed",
+   "why": "6 of 31 and 17 of 98 match Iwata, and the Japan-only wording is gone.",
+   "evidence_pmids": [
+    "27378929",
+    "22761548"
+   ]
+  },
+  {
+   "id": "Pregnancy",
+   "verdict": "partly",
+   "why": "The unopened NCCIH advice is gone. 'Found none' was too broad next to surveys and a feasibility pilot, so the page now says no trial shows supplements are safe in pregnancy.",
+   "evidence_pmids": [
+    "42210833",
+    "39936792",
+    "35928277"
+   ]
+  },
+  {
+   "id": "Blind grade: Body Weight",
+   "verdict": "refused",
+   "why": "See F5. C, trivial, is a fair reading but the main pool includes no effect.",
+   "evidence_pmids": [
+    "40611215"
+   ]
+  },
+  {
+   "id": "Blind grade: PCOS Symptoms",
+   "verdict": "refused",
+   "why": "4 placebo-controlled trials that split means mixed and C, not too little research.",
+   "evidence_pmids": [
+    "24813595",
+    "36523331",
+    "38966626",
+    "29250843"
+   ]
+  },
+  {
+   "id": "Blind size: Blood Glucose",
+   "verdict": "refused",
+   "why": "See F8. The letter is C either way.",
+   "evidence_pmids": [
+    "38917435",
+    "37447309"
+   ]
+  },
+  {
+   "id": "Blind size: Inflammation",
+   "verdict": "refused",
+   "why": "One pool shows a clear CRP drop, a 2024 review of reviews doesn't, and single trials split, so mixed fits. C either way.",
+   "evidence_pmids": [
+    "30670254",
+    "39299867",
+    "28606084"
+   ]
+  },
+  {
+   "id": "Blind size: Muscle Soreness",
+   "verdict": "refused",
+   "why": "One trial is too little research. D either way.",
+   "evidence_pmids": [
+    "23717759"
+   ]
+  },
+  {
+   "id": "Second reader: added trials",
+   "verdict": "confirmed",
+   "why": "A US placebo trial in prediabetes and 2024 and 2026 PCOS reviews were missing and are now in groups. The one-meal test in type 2 diabetes was only under Forms and is now in Blood Glucose too. No grade changed.",
+   "evidence_pmids": [
+    "38290699",
+    "39383145",
+    "39053085",
+    "43093337"
+   ]
+  },
+  {
+   "id": "FDA lead list",
+   "verdict": "confirmed",
+   "why": "The FDA page dated 2026-12-14 shows 2.03 to 10.7 ppm, about 22 brands, first alert March 6, 2024.",
+   "evidence_pmids": []
+  }
+ ]
 }

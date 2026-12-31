@@ -361,5 +361,229 @@
    "matters": false
   }
  ],
- "grades": "All hold except Muscle Mass (C to B, a close call). Endurance needs one rule across the three protein pages."
+ "grades": "All hold except Muscle Mass (C to B, a close call). Endurance needs one rule across the three protein pages.",
+ "decisions": [
+  {
+   "id": "F1",
+   "verdict": "confirmed",
+   "why": "Li Y 2026 is on the page with its number, the range for a new trial and its table errors, worded the same on all three pages.",
+   "evidence_pmids": [
+    "42625626"
+   ]
+  },
+  {
+   "id": "F2",
+   "verdict": "refused",
+   "why": "B refused, back to C. The main whey-with-lifting pool is clear of zero, so it isn't `none`, but its SMD 0.16 is under the 0.2 trivial line, and the 0.54 kg is a conversion. Castro +0.26 kg crosses zero, women who lifted +0.23 not clear, Mohammadi muscle mass -0.02, nothing in Davis or Al-Rawhani. One good pool over the line and others under it is consistency `low` in RUBRIC.md, so C. Same rule as Muscle Strength.",
+   "evidence_pmids": [
+    "41635649",
+    "31480653",
+    "41470822",
+    "29688559",
+    "41454445",
+    "39303495",
+    "42625626"
+   ]
+  },
+  {
+   "id": "F3",
+   "verdict": "confirmed",
+   "why": "Martinez Galan 2021 is counted as a benefit. Only that trial shows whey beating casein; the casein page now says so.",
+   "evidence_pmids": [
+    "34201617",
+    "42413910"
+   ]
+  },
+  {
+   "id": "F4",
+   "verdict": "partly",
+   "why": "One rule now gives D on all three. Whey stays `none` (17 of 23 null, pool 0.10, -0.11 to 0.31). The time-to-exhaustion gain pools every protein. The plant page moved to D instead.",
+   "evidence_pmids": [
+    "40851900"
+   ]
+  },
+  {
+   "id": "F5",
+   "verdict": "confirmed",
+   "why": "Only the soldiers' trial is under that heading for muscle. The others have their own lines.",
+   "evidence_pmids": [
+    "30200582",
+    "40012045",
+    "27258300"
+   ]
+  },
+  {
+   "id": "F6",
+   "verdict": "confirmed",
+   "why": "Row present, Caution, sources opened.",
+   "evidence_pmids": [
+    "18384430",
+    "30646188"
+   ]
+  },
+  {
+   "id": "F7",
+   "verdict": "partly",
+   "why": "Whey stays Caution: 28% of whey powders were over a stated lead limit. Casein stays Unclear because the report has no casein category. Both pages now give the same facts and casein says why the grades differ.",
+   "evidence_pmids": [
+    "41655677",
+    "40703701"
+   ]
+  },
+  {
+   "id": "F8",
+   "verdict": "confirmed",
+   "why": "Went further: the two diabetes trials are out of the count too, and Nieman 2020 (whey against water, 5 days, no change in kidney filtering) is in. 4 trials, Safe.",
+   "evidence_pmids": [
+    "25844619",
+    "23317926",
+    "42016236",
+    "32784847"
+   ]
+  },
+  {
+   "id": "F9",
+   "verdict": "confirmed",
+   "why": "Present under adults over 60.",
+   "evidence_pmids": [
+    "41228181"
+   ]
+  },
+  {
+   "id": "F10",
+   "verdict": "confirmed",
+   "why": "Both trials are in Body Fat and Body Weight.",
+   "evidence_pmids": [
+    "19153580",
+    "28679554"
+   ]
+  },
+  {
+   "id": "F11",
+   "verdict": "confirmed",
+   "why": "The basis line says some trials may have used special whey products.",
+   "evidence_pmids": [
+    "37419751"
+   ]
+  },
+  {
+   "id": "F12",
+   "verdict": "confirmed",
+   "why": "Pal 2010 is under LDL.",
+   "evidence_pmids": [
+    "20377924"
+   ]
+  },
+  {
+   "id": "F13",
+   "verdict": "confirmed",
+   "why": "Rosa 2026 is counted. Two more missing trials added: Roschel 2021 (none, muscle and strength) and Brown 2004 (split, muscle). Now 55 (13 benefit, 3 split, 39 none) and 50 (4, 6, 40).",
+   "evidence_pmids": [
+    "41931150",
+    "34358827",
+    "15588291"
+   ]
+  },
+  {
+   "id": "F14",
+   "verdict": "confirmed",
+   "why": "All three pages count trials of at least 4 weeks by hand for muscle, strength and body fat.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F15",
+   "verdict": "confirmed",
+   "why": "About casein. Whey Appetite is 11 of 28 null, so `mixed` holds.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F16",
+   "verdict": "confirmed",
+   "why": "One rule on all three pages: only trials of the powder against little or no protein count.",
+   "evidence_pmids": [
+    "25844619",
+    "32784847"
+   ]
+  },
+  {
+   "id": "F17",
+   "verdict": "confirmed",
+   "why": "The heading is now 'Added or swapped' on all three pages, and the daily protein example is the same (105 g at 150 lb).",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F18",
+   "verdict": "confirmed",
+   "why": "Allergic Reactions is on all three. Other extra rows are fine.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "C1",
+   "verdict": "refused",
+   "why": "See F2: C, small, low.",
+   "evidence_pmids": [
+    "41635649",
+    "31480653"
+   ]
+  },
+  {
+   "id": "C2",
+   "verdict": "confirmed",
+   "why": "In the data, with its limits.",
+   "evidence_pmids": [
+    "42625626"
+   ]
+  },
+  {
+   "id": "C3",
+   "verdict": "confirmed",
+   "why": "24 trials, 2 benefits.",
+   "evidence_pmids": [
+    "34201617"
+   ]
+  },
+  {
+   "id": "C4",
+   "verdict": "confirmed",
+   "why": "Row present.",
+   "evidence_pmids": [
+    "30646188"
+   ]
+  },
+  {
+   "id": "C5",
+   "verdict": "confirmed",
+   "why": "Present.",
+   "evidence_pmids": [
+    "41228181"
+   ]
+  },
+  {
+   "id": "C6",
+   "verdict": "confirmed",
+   "why": "Own lines present.",
+   "evidence_pmids": [
+    "40012045"
+   ]
+  },
+  {
+   "id": "Muscle Mass",
+   "verdict": "refused",
+   "why": "The blind B isn't supported by the rubric's rule for pools on both sides of the line. See F2.",
+   "evidence_pmids": [
+    "41635649",
+    "31480653"
+   ]
+  },
+  {
+   "id": "Heavy Metals",
+   "verdict": "confirmed",
+   "why": "Caution holds on the shop test. The page now says how strict California's level is (0.5 micrograms a day against the FDA's 8.8).",
+   "evidence_pmids": [
+    "39144282",
+    "35690180",
+    "41655677"
+   ]
+  }
+ ]
 }

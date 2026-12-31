@@ -338,5 +338,136 @@
    "matters": "No, if the report itself is read."
   }
  ],
- "grades": "All hold. Kidney Function stays Safe only if its count is fixed (C4); on the trials now counted in healthy people it would be Likely Safe."
+ "grades": "All hold. Kidney Function stays Safe only if its count is fixed (C4); on the trials now counted in healthy people it would be Likely Safe.",
+ "decisions": [
+  {
+   "id": "F1",
+   "verdict": "confirmed",
+   "why": "The row, the safety line and the myth are there. All three mild-case trials opened. The label now names soy.",
+   "evidence_pmids": [
+    "21325465",
+    "30254609",
+    "29264497",
+    "30850697"
+   ]
+  },
+  {
+   "id": "F2",
+   "verdict": "confirmed",
+   "why": "Blends figure gone, rice called indirect.",
+   "evidence_pmids": [
+    "42625626"
+   ]
+  },
+  {
+   "id": "F3",
+   "verdict": "partly",
+   "why": "Diabetes trials are out. But four of the six counted trials compared soy or pea only with milk or whey, so they can't show harm from protein. Two are left: Dragan 1992 and Nieman 2020. Likely Safe.",
+   "evidence_pmids": [
+    "1306084",
+    "32784847",
+    "24877660",
+    "38999765",
+    "40288581",
+    "37810915"
+   ]
+  },
+  {
+   "id": "F4",
+   "verdict": "confirmed",
+   "why": "Named among the trials left out.",
+   "evidence_pmids": [
+    "36986095"
+   ]
+  },
+  {
+   "id": "F5",
+   "verdict": "confirmed",
+   "why": "Present as counter evidence.",
+   "evidence_pmids": [
+    "33063541"
+   ]
+  },
+  {
+   "id": "F6",
+   "verdict": "confirmed",
+   "why": "Cited.",
+   "evidence_pmids": [
+    "41454445"
+   ]
+  },
+  {
+   "id": "C1",
+   "verdict": "confirmed",
+   "why": "In the data.",
+   "evidence_pmids": [
+    "21325465"
+   ]
+  },
+  {
+   "id": "C2",
+   "verdict": "confirmed",
+   "why": "In the data.",
+   "evidence_pmids": [
+    "21325465",
+    "30254609"
+   ]
+  },
+  {
+   "id": "C3",
+   "verdict": "confirmed",
+   "why": "In the data.",
+   "evidence_pmids": [
+    "42625626"
+   ]
+  },
+  {
+   "id": "C4",
+   "verdict": "partly",
+   "why": "Neither 4 nor 6: 2 trials had a group with little or no protein.",
+   "evidence_pmids": [
+    "1306084",
+    "32784847"
+   ]
+  },
+  {
+   "id": "C5",
+   "verdict": "confirmed",
+   "why": "In the data.",
+   "evidence_pmids": [
+    "36986095"
+   ]
+  },
+  {
+   "id": "Kidney Function",
+   "verdict": "confirmed",
+   "why": "The blind Likely Safe holds.",
+   "evidence_pmids": [
+    "1306084",
+    "32784847"
+   ]
+  },
+  {
+   "id": "Endurance (second reader)",
+   "verdict": "confirmed",
+   "why": "C to D, too little research, 3 trials. The judo trial isn't described as randomized (PubMed lists it as a controlled clinical trial), so it isn't counted. One win in 8 cyclists and two nulls are left, and the one pool mixes products and test types.",
+   "evidence_pmids": [
+    "14625516",
+    "20601739",
+    "34831554",
+    "41917722",
+    "39203884"
+   ]
+  },
+  {
+   "id": "Heavy Metals",
+   "verdict": "confirmed",
+   "why": "Caution holds. The page now says how strict California's level is.",
+   "evidence_pmids": [
+    "39144282",
+    "41655677",
+    "40773863"
+   ]
+  }
+ ]
 }

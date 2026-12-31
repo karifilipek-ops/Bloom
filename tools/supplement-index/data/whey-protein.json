@@ -4,7 +4,7 @@
  "updated": "2026-12-31",
  "rubric": "1.3",
  "status": "reviewed",
- "one_liner": "An easy way to hit your protein, not a muscle builder on its own. If you lift and your diet falls short, whey can add about a pound of muscle over a few months. If you already eat enough protein, you can skip it.",
+ "one_liner": "An easy way to hit your protein, not a muscle builder on its own. If you lift and your diet falls short, whey may add about a pound of muscle over a few months. If you already eat enough protein, you can skip it.",
  "rows": [
   {
    "id": "muscle-mass",
@@ -13,8 +13,8 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 53,
-   "studies_basis": "Counted by hand: randomized trials of at least 4 weeks that gave whey during a training program, against a carb drink, a placebo or nothing, and measured lean or muscle mass. 13 found more muscle with whey, 2 were split and 38 found no clear difference. A gain inside the whey group alone doesn't count as a benefit. Left out: whey with creatine, added leucine, vitamin D or another protein, and trials in people who were seriously ill or had just had surgery. Several papers from one trial count once. The pooled numbers come from the reviews listed.",
+   "studies": 55,
+   "studies_basis": "Counted by hand: randomized trials of at least 4 weeks that gave whey during a training program, against a carb drink, a placebo or nothing, and measured lean or muscle mass. 13 found more muscle with whey, 3 were split and 39 found no clear difference. A gain inside the whey group alone doesn't count as a benefit. Left out: whey with creatine, added leucine, vitamin D or another protein, and trials in people who were seriously ill or had just had surgery. Several papers from one trial count once. The pooled numbers come from the reviews listed.",
    "counted_trials": [
     {
      "pmid": "24015719",
@@ -89,6 +89,11 @@
     {
      "pmid": "26677350",
      "who": "Hulmi 2015",
+     "result": "split"
+    },
+    {
+     "pmid": "15588291",
+     "who": "Brown 2004 (whey bars against training only)",
      "result": "split"
     },
     {
@@ -280,16 +285,21 @@
      "pmid": "41931150",
      "who": "Rosa 2026 (Rosa, men with type 2 diabetes)",
      "result": "none"
+    },
+    {
+     "pmid": "34358827",
+     "who": "Roschel 2021 (frail and pre-frail older adults)",
+     "result": "none"
     }
    ],
    "participants": null,
-   "consistency": "moderate",
+   "consistency": "low",
    "quality": "some_concerns",
-   "grade": "B",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "Pooled together, whey adds a small but clear amount of muscle in most reviews. Taken one by one, 38 of 53 trials were too small to show it. Reviews of athletes, young adults and people over 60 found nothing clear, which keeps this from an A.",
+   "grade_reason": "Reviews lean toward a small gain, but they don't agree. One review of whey in people who lift puts it at about 1 lb (0.5 kg). Others, in athletes, young adults and people over 60, found no clear gain. One by one, 39 of 55 trials found no clear difference.",
    "safety_label": null,
-   "effect_number": "Whey vs placebo with lifting: fat-free mass SMD 0.16 (95% CI 0.05 to 0.28), about +0.54 kg (Drummond 2026). Lean mass +0.46 kg (-0.02 to 0.94; 21 RCTs, Li 2019). Whey with or without exercise: fat-free mass +0.84 kg (0.54 to 1.15), lean body mass +0.33 kg (0.09 to 0.57) (Mohammadi 2025). Women: +0.37 kg (0.06 to 0.67; Bergia 2018). The highest estimate is +1.24 kg (0.61 to 1.87; 36 trials of several proteins, Li Y 2026), but the range it expects in a new trial crosses zero (-0.18 to 2.66).",
+   "effect_number": "Whey vs placebo with lifting: fat-free mass SMD 0.16 (95% CI 0.05 to 0.28), about +0.54 kg (Drummond 2026). Lean mass +0.46 kg (-0.02 to 0.94; 21 RCTs, Li 2019). Athletes: +0.26 kg (-0.32 to 0.83; 8 RCTs, Castro 2019). Whey with or without exercise: fat-free mass +0.84 kg (0.54 to 1.15), lean body mass +0.33 kg (0.09 to 0.57), muscle mass -0.02 kg (-0.54 to 0.49) (Mohammadi 2025). Women: +0.37 kg (0.06 to 0.67), and +0.23 kg (-0.17 to 0.63) in the lifting trials alone (Bergia 2018). The highest estimate is +1.24 kg (0.61 to 1.87; Li Y 2026, 36 trials of several proteins), but the range it expects in a new trial crosses zero (-0.18 to 2.66) and its table of trials has errors.",
    "real_life": "Pooled together, people who lifted and took whey ended up with roughly 1 lb more lean mass than people who lifted without it, usually after 2 to 3 months. A 2026 review puts it higher, at 2.7 lb, but its trial table has errors, so we go with the lower number.",
    "groups": [
     {
@@ -318,7 +328,7 @@
     },
     {
      "group": "Adults over 60",
-     "finding": "Don't expect much. Pooled across 11 trials, whey made no clear difference to lean mass. Neither did a 2026 trial of 60 men over 65 with type 2 diabetes who lifted twice a week. A review of all milk proteins found about half a pound. Frail or very low-muscle people did better in two other reviews."
+     "finding": "Don't expect much. Pooled across 11 trials, whey made no clear difference to lean mass. Neither did a 2026 trial of 60 men over 65 with type 2 diabetes who lifted twice a week. A review of all milk proteins found about half a pound. Frail or very low-muscle people did better in two other reviews, but whey added nothing to 16 weeks of lifting in a trial of frail and nearly frail older people."
     },
     {
      "group": "Women",
@@ -327,7 +337,7 @@
    ],
    "dose": "Usually 20 to 50 g a day, often right after training",
    "duration": "4 weeks to 9 months, mostly 8 to 12 weeks",
-   "plain_english": "Whey helps lifters gain a little more muscle, about a pound, and mainly by filling a gap in your diet. The training does most of the work. If you already eat enough protein, a shake probably adds little or nothing. One shake does raise muscle building for a few hours, but that isn't the same as muscle you can measure months later.",
+   "plain_english": "Whey may help lifters gain a little more muscle, about a pound, mainly by filling a gap in your diet. The reviews don't all agree on that. The training does most of the work. If you already eat enough protein, a shake probably adds little or nothing. One shake does raise muscle building for a few hours, but that isn't the same as muscle you can measure months later.",
    "sources": [
     {
      "pmid": "41635649",
@@ -559,6 +569,18 @@
      "read": "abstract",
      "finding_quote": "The WI group achieved a significantly greater gain (P < 0.01) in lean mass than the C group (5.0 +/- 0.3 vs. 0.8 +/- 0.4 kg for WI and C, respectively)",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "34358827",
+     "doi": "10.1016/j.clnu.2021.06.024",
+     "title": "Supplement-based nutritional strategies to tackle frailty: A multifactorial, double-blind, randomized placebo-controlled trial.",
+     "first_author": "Roschel H",
+     "year": 2021,
+     "journal": "Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Neither protein (whey and soy), leucine, nor creatine supplementation enhanced resistance training-induced adaptations in pre-frail and frail elderly",
+     "funding_or_coi": null
     }
    ]
   },
@@ -569,8 +591,8 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 49,
-   "studies_basis": "Counted by hand: randomized trials of at least 4 weeks that gave whey during a training program, against a carb drink, a placebo or nothing, and tested strength. 4 found more strength with whey, 6 were split (some lifts improved, others didn't) and 39 found no clear difference. Left out: whey with creatine, added leucine, vitamin D or another protein, and trials in people who were seriously ill or had just had surgery. The pooled numbers come from the reviews listed.",
+   "studies": 50,
+   "studies_basis": "Counted by hand: randomized trials of at least 4 weeks that gave whey during a training program, against a carb drink, a placebo or nothing, and tested strength. 4 found more strength with whey, 6 were split (some lifts improved, others didn't) and 40 found no clear difference. Left out: whey with creatine, added leucine, vitamin D or another protein, and trials in people who were seriously ill or had just had surgery. The pooled numbers come from the reviews listed.",
    "counted_trials": [
     {
      "pmid": "17277594",
@@ -816,6 +838,11 @@
      "pmid": "41931150",
      "who": "Rosa 2026 (Rosa, men with type 2 diabetes)",
      "result": "none"
+    },
+    {
+     "pmid": "34358827",
+     "who": "Roschel 2021 (frail and pre-frail older adults)",
+     "result": "none"
     }
    ],
    "participants": null,
@@ -823,7 +850,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Reviews agree there's an edge but not on its size. One puts it just under the line where we'd call it too small to matter, and another just over it. One by one, 39 of 49 trials found no clear difference.",
+   "grade_reason": "Reviews agree there's an edge but not on its size. One puts it just under the line where we'd call it too small to matter, and another just over it. One by one, 40 of 50 trials found no clear difference.",
    "safety_label": null,
    "effect_number": "Whey vs placebo with lifting: SMD 0.15 (95% CI 0.03 to 0.27), about +2.21 kg (0.44 to 3.99) on a one-rep max (Drummond 2026). SMD 0.25 (0.11 to 0.38; 21 RCTs, Li 2019). Adults 60+ who trained: lower body SMD 0.25 (0.05 to 0.45; 11 RCTs, Al-Rawhani 2024).",
    "real_life": "Averaged over the trials, whey added about 5 lb to a one-rep max on top of what training did. That's about one 2.5 lb plate on each side of the bar.",
@@ -1945,7 +1972,7 @@
    "real_life": "About 1.5 lb of fat, usually over 2 to 3 months. A diet does far more. In one 2-month trial, women with obesity who only dieted lost about 6.5 lb of fat.",
    "groups": [
     {
-     "group": "Swapped or added",
+     "group": "Added or swapped",
      "finding": "In more than half of the whey groups in the biggest review, the comparison drink was carbs with similar calories. So most of these trials show what happens when whey replaces carbs, not when you add a shake on top of your usual food."
     },
     {
@@ -2102,7 +2129,7 @@
    "real_life": "The scale moved by about half a pound, too little to notice.",
    "groups": [
     {
-     "group": "Swapped or added",
+     "group": "Added or swapped",
      "finding": "In more than half of the whey groups, the comparison was a carb drink with similar calories, so the scale isn't expected to move much. In 9 months with a 400-calorie shake a day plus exercise, weight stayed the same with whey or carbs."
     },
     {
@@ -2494,7 +2521,7 @@
    "real_life": "A fasting reading of 95 would become about 93.",
    "groups": [
     {
-     "group": "Swapped or added",
+     "group": "Added or swapped",
      "finding": "Most trials swapped whey for carbs with similar calories. Some of the benefit may be from eating fewer carbs."
     },
     {
@@ -2615,7 +2642,7 @@
    "real_life": "A reading of 130 would become about 128.",
    "groups": [
     {
-     "group": "Swapped or added",
+     "group": "Added or swapped",
      "finding": "The clearest results come from trials that swapped carbs for whey. In one, 56 g of whey a day for 8 weeks lowered blood pressure in people whose readings were already a bit high."
     },
     {
@@ -2704,7 +2731,7 @@
    "real_life": "Your cholesterol test will most likely look the same.",
    "groups": [
     {
-     "group": "Swapped or added",
+     "group": "Added or swapped",
      "finding": "Most trials swapped carbs for whey with similar calories."
     },
     {
@@ -2821,7 +2848,7 @@
    "real_life": "A reading of 150 would become about 140.",
    "groups": [
     {
-     "group": "Swapped or added",
+     "group": "Added or swapped",
      "finding": "Most trials swapped carbs for whey. So part of the drop may come from eating fewer carbs, not from the whey."
     },
     {
@@ -3138,32 +3165,27 @@
    "applies_to": "Healthy adults at usual doses",
    "effect": "none",
    "direction": "neutral",
-   "studies": 5,
-   "studies_basis": "Counted by hand: randomized trials that gave plain whey powder against a drink with little or no protein, or nothing, and ran kidney tests. None of the 5 found harm. All of them were in older adults, two of them in people with type 2 diabetes. The longest ran 18 months. Whey with added leucine or vitamin D is left out.",
+   "studies": 4,
+   "studies_basis": "Counted by hand: randomized trials that gave plain whey powder to people without kidney disease, against a drink with little or no protein, or nothing, and ran kidney tests. None of the 4 found harm. Three were in older adults, the longest 18 months. The fourth gave younger men a large amount for 5 days. Two trials run in people with type 2 diabetes aren't counted, and whey with added leucine or vitamin D is left out.",
    "counted_trials": [
     {
      "pmid": "25844619",
-     "who": "Kerstetter 2015",
-     "result": "none"
-    },
-    {
-     "pmid": "37239618",
-     "who": "Soares 2023",
-     "result": "none"
-    },
-    {
-     "pmid": "39214521",
-     "who": "Furtado 2025",
+     "who": "Kerstetter 2015 (208 older adults, 18 months)",
      "result": "none"
     },
     {
      "pmid": "23317926",
-     "who": "Ramel 2013",
+     "who": "Ramel 2013 (older adults, 12 weeks)",
      "result": "none"
     },
     {
      "pmid": "42016236",
-     "who": "Huijing 2026",
+     "who": "Huijing 2026 (92 adults over 60 with little muscle, 24 weeks)",
+     "result": "none"
+    },
+    {
+     "pmid": "32784847",
+     "who": "Nieman 2020 (92 men aged 18 to 55, 5 days)",
      "result": "none"
     }
    ],
@@ -3172,13 +3194,13 @@
    "quality": "some_concerns",
    "grade": "Safe",
    "grade_override": null,
-   "grade_reason": "None of 5 trials found kidney harm, the longest over 18 months. They were all in older adults. For young lifters, the comfort comes from 28 pooled trials of high-protein diets, not from trials of whey. None of this covers people with kidney disease.",
+   "grade_reason": "None of 4 trials found kidney harm, the longest over 18 months. Three were in older adults, and the one in younger men lasted only 5 days. For young lifters, the comfort comes mainly from 28 pooled trials of high-protein diets, not from trials of whey. None of this covers people with kidney disease.",
    "safety_label": "No harm found",
    "effect_number": "No difference in kidney filtering (eGFR) after 18 months at 45 g a day (208 people, Kerstetter 2015). High vs lower protein from any source: no difference in the change in kidney filtering (28 trials, 1,358 people, Devries 2018).",
    "real_life": "Older adults who drank 45 g of whey a day for a year and a half had the same kidney results as those who drank carbs.",
    "groups": [
     {
-     "group": "Healthy older adults",
+     "group": "Older adults",
      "finding": "No harm in three trials, at 15 to 45 g a day for 3 to 18 months."
     },
     {
@@ -3186,8 +3208,8 @@
      "finding": "No harm in two 12-week trials in older adults. In one, urea in the blood rose slightly but stayed normal."
     },
     {
-     "group": "Young people who lift",
-     "finding": "We found no trial of this kind with whey itself. High-protein diets in general didn't harm healthy kidneys."
+     "group": "Younger people",
+     "finding": "Barely tested with whey itself. In 92 men aged 18 to 55, taking about 0.4 g per lb a day for 5 days after a brutal session didn't change kidney filtering compared with water. High-protein diets in general didn't harm healthy kidneys."
     },
     {
      "group": "People with kidney disease",
@@ -3198,9 +3220,9 @@
      "finding": "A short trial found no change on average, but some people's urine moved in the wrong direction."
     }
    ],
-   "dose": "15 to 45 g a day",
-   "duration": "12 weeks to 18 months",
-   "plain_english": "If your kidneys are healthy, normal amounts of whey don't seem to harm them. The whey trials were in older adults, and we found none that tested very large amounts for years. If you have kidney disease, ask your doctor before adding any protein powder.",
+   "dose": "15 to 45 g a day, or about 0.4 g per lb (0.9 g/kg) for 5 days",
+   "duration": "5 days to 18 months",
+   "plain_english": "If your kidneys are healthy, normal amounts of whey don't seem to harm them. The longer whey trials were in older adults, and we found none that tested very large amounts for years. If you have kidney disease, ask your doctor before adding any protein powder.",
    "sources": [
     {
      "pmid": "25844619",
@@ -3272,6 +3294,18 @@
      "type": "guideline",
      "read": "abstract",
      "finding_quote": "KDOQI Clinical Practice Guideline for Nutrition in CKD: 2020 Update",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32784847",
+     "doi": "10.3390/nu12082382",
+     "title": "Effects of Whey and Pea Protein Supplementation on Post-Eccentric Exercise Muscle Damage: A Randomized Trial.",
+     "first_author": "Nieman DC",
+     "year": 2020,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "This randomized trial compared pea protein, whey protein, and water-only supplementation on muscle damage, inflammation, delayed onset of muscle soreness (DOMS), and physical fitness test performance during a 5-day period",
      "funding_or_coi": null
     }
    ],
@@ -3425,10 +3459,10 @@
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "In a 2025 US test, 28% of whey powders went over California's strict lead level. That's far fewer than plant powders (77%), but not zero. Other tests found whey under looser safety limits at normal amounts.",
+   "grade_reason": "In a 2025 US test, 28% of whey powders went over California's lead level, which is far stricter than other limits. That's far fewer than plant powders (77%), but not zero. Other tests found whey under looser safety limits at normal amounts.",
    "safety_label": "Buy a lab-tested brand",
-   "effect_number": "160 powders from 70 US brands, January 2025 (Clean Label Project, a nonprofit that also sells a certification; not peer-reviewed): 28% of whey and 77% of plant-based powders over the Proposition 65 lead level. 30 powders in China, 2026: lead 0.06 mg/kg in dairy-based powders, 0.18 in plant-based; cadmium 0.01 vs 0.05 mg/kg.",
-   "real_life": "By our math, a 30 g scoop of the average dairy-based powder in a 2026 lab test would carry about 2 micrograms of lead. The FDA's benchmark for women who could become pregnant is 8.8 micrograms a day from all food.",
+   "effect_number": "160 powders from 70 US brands, January 2025 (Clean Label Project, a nonprofit that also sells a certification; not peer-reviewed): 28% of whey and 77% of plant-based powders over the Proposition 65 lead level (0.5 micrograms a day). 30 powders in China, 2026: lead 0.06 mg/kg in dairy-based powders, 0.18 in plant-based; cadmium 0.01 vs 0.05 mg/kg.",
+   "real_life": "By our math, a 30 g scoop of the average dairy-based powder in a 2026 lab test would carry about 2 micrograms of lead. California's level is very strict: 0.5 micrograms a day. The FDA's benchmark for women who could become pregnant is about 17 times higher, 8.8 micrograms a day from all food.",
    "groups": [
     {
      "group": "Whey against plant powders",
@@ -3509,6 +3543,18 @@
      "type": "other",
      "read": "abstract",
      "finding_quote": "Lead can affect foetal neurodevelopment leading to various neurological disorders",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39144282",
+     "doi": "10.3389/fnut.2024.1366231",
+     "title": "A multi-year heavy metal analysis of 72 dark chocolate and cocoa products in the USA.",
+     "first_author": "Hands JM",
+     "year": 2024,
+     "journal": "Front Nutr",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "The thresholds used to assess heavy metal contamination were set to Prop 65 maximum allowable dose levels (MADLs) of 0.5 mcg/day, 4.1 mcg/day, 10 mcg/day for Pb, Cd, and As, respectively.",
      "funding_or_coi": null
     }
    ],
@@ -4263,7 +4309,7 @@
   },
   {
    "claim": "Whey wrecks your kidneys",
-   "reality": "Not healthy ones, at normal amounts. Five controlled trials of whey in older adults checked and found no harm, and high-protein diets in general look fine for younger people. If you already have kidney disease, that's different: ask your doctor first.",
+   "reality": "Not healthy ones, at normal amounts. Four controlled trials of whey, three of them in older adults, checked and found no harm, and high-protein diets in general look fine for younger people. If you already have kidney disease, that's different: ask your doctor first.",
    "sources": [
     {
      "pmid": "30383278",
@@ -4330,7 +4376,7 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Muscle Mass is a B because most pooled gains are clear of zero and over 0.3 kg. Not all are: a review of athletes found +0.26 kg (range crossing zero), one big review's separate muscle-mass result was -0.02 kg, women who lifted gained +0.23 kg (not clear), and pools of adults 18 to 30 and over 60 found nothing. An expert could still argue for a C.",
+  "Muscle Mass is a C, and an expert could still argue for a B. The main review (Drummond 2026) is clear of zero, so the many null trials don't make it a D. But its size, SMD 0.16, is under our 0.2 line for too small to matter, and the 0.54 kg is a conversion that borrows its spread from elsewhere. Other reviews land on both sides: athletes +0.26 kg (crosses zero), women who lifted +0.23 kg (not clear), muscle mass on its own -0.02 kg, nothing clear in adults 18 to 30 or over 60. One good result over the line and others under it is low consistency, the same rule that makes Muscle Strength a C.",
   "Li Y 2026 gives whey the highest muscle number (+1.24 kg). Its expected range in a new trial crosses zero, and its trial table lists a trial of 327 middle-aged adults as 34 young adults, so we lean on the older, lower estimates.",
   "Appetite has no house cut-off. The long-term drop is about 4 points on a 100-point line, which would be under the 5-point line used for pain. It is marked as mixed because the single trials split.",
   "Blood Glucose: people with fasting sugar over 100 improved more (about 4.5 points), but that number pools whey, casein and milk protein, so the grade stays on the whey result for everyone.",
@@ -4342,13 +4388,14 @@
   "FDA's 8.8 microgram lead benchmark is written for women who could become pregnant. No current FDA number for other adults was found.",
   "Several Brazilian trials in older women (Nabuco, Fernandes, Sugihara) come from one research group and make up 4 of the 13 positive muscle trials.",
   "Two whey trials have been retracted (Rao 2021 on whey before meals, Pins 2006 on whey peptides and blood pressure). Neither is counted here, and neither is in the indexed reference lists of the blood sugar and blood pressure reviews we use.",
-  "Karakus and Akkurt and Burnley 2010 were only seen in a review's table, and Dale 2015 too. The first one's year was not shown."
+  "Karakus and Akkurt and Burnley 2010 were only seen in a review's table, and Dale 2015 too. The first one's year was not shown.",
+  "Kidney Function is Safe on exactly 4 trials. Without the 5-day one (Nieman 2020) it would be Likely Safe."
  ],
  "search_log": [
   {
    "tool": "PubMed",
    "query": "whey protein resistance training lean mass meta-analysis / randomized trial (several wordings, to Dec 2026)",
-   "results": "Reviews by Drummond 2026, Li 2026, Mohammadi 2025, Ebrahimi 2026, Davis 2026, Li 2019, Castro 2019, Bergia 2018; 53 trials for muscle, 49 for strength and 43 for body fat after screening"
+   "results": "Reviews by Drummond 2026, Li Y 2026, Mohammadi 2025, Ebrahimi 2026, Davis 2026, Li 2019, Castro 2019, Bergia 2018; 55 trials for muscle, 50 for strength and 43 for body fat after screening"
   },
   {
    "tool": "PubMed",
@@ -4383,7 +4430,7 @@
   {
    "tool": "PubMed",
    "query": "whey protein kidney function; high protein GFR meta-analysis; kidney stones",
-   "results": "Devries 2018, Van Elswyk 2018, Vasconcelos 2021 with critique, Hattori 2017 and 5 controlled trials of plain whey"
+   "results": "Devries 2018, Van Elswyk 2018, Vasconcelos 2021 with critique, Hattori 2017 and 6 controlled trials of plain whey, 2 of them in people with type 2 diabetes"
   },
   {
    "tool": "PubMed",

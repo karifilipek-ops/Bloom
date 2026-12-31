@@ -92,9 +92,9 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "10 of 14 trials found no extra muscle, and the pooled gains for soy and for pea could both be zero. The averages do lean the right way, so a small gain isn't ruled out.",
+   "grade_reason": "10 of 14 trials found no extra muscle, and the pooled gains for soy and for pea could both be zero. The averages do lean the right way, so a small gain isn't ruled out. Whey rates only a step higher, because its small pooled gain is clear in some reviews.",
    "safety_label": null,
-   "effect_number": "With lifting, vs placebo, lean mass: soy +0.55 kg (95% range -0.15 to 1.25), pea +0.48 kg (-0.20 to 1.16), rice +0.96 kg (-0.12 to 2.04; 2 studies, both against whey, so this is an indirect estimate) (Li 2026, 36 trials of all protein types). Whey in the same review: +1.24 kg (0.61 to 1.87). The range expected in a new trial crosses zero for every protein, and the review's list of trials has errors. A second review (Davis 2026, 12 trials of whey or soy, 261 young adults) found no clear lean mass gain from either.",
+   "effect_number": "With lifting, vs placebo, lean mass: soy +0.55 kg (95% range -0.15 to 1.25), pea +0.48 kg (-0.20 to 1.16), rice +0.96 kg (-0.12 to 2.04; 2 studies, both against whey, so this is an indirect estimate) (Li Y 2026, 36 trials of several proteins). Whey in the same review: +1.24 kg (0.61 to 1.87). The range it expects in a new trial crosses zero for every protein, and its table of trials has errors. A second review (Davis 2026, 12 trials of whey or soy, 261 young adults) found no clear lean mass gain from either.",
    "real_life": "In a 2026 review, lifters on soy gained about 1.2 lb (0.55 kg) more lean mass than lifters on a drink without protein. For pea it was about 1.1 lb (0.48 kg). Both could really be zero, and the review made some mistakes in its list of trials.",
    "groups": [
     {
@@ -1052,20 +1052,15 @@
    "claim": "Endurance",
    "type": "benefit",
    "applies_to": null,
-   "effect": "mixed",
-   "direction": "improves",
-   "studies": 4,
-   "studies_basis": "Counted by hand: randomized trials that gave a plant protein powder against a protein-free drink or nothing and tested endurance. 1 found a gain, 1 was split and 2 found no difference. 3 used soy and 1 fava bean. Left out: two trials of soy drinks mixed with other ingredients, soy and hemp drinks that carried more carbs than the drink they were tested against, whole-pea powder, and a fermented soy extract that isn't a protein powder.",
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 3,
+   "studies_basis": "Counted by hand: randomized trials that gave a plant protein powder against a protein-free drink or nothing and tested endurance. 1 found a gain and 2 found no difference. 2 used soy and 1 fava bean. Left out: a soy trial in judo athletes that doesn't say people were put into groups at random, two trials of soy drinks mixed with other ingredients, soy and hemp drinks that carried more carbs than the drink they were tested against, whole-pea powder, and a fermented soy extract that isn't a protein powder.",
    "counted_trials": [
     {
      "pmid": "20601739",
      "who": "8 cyclists, soy with starch",
      "result": "benefit"
-    },
-    {
-     "pmid": "14625516",
-     "who": "12 young judo athletes, soy, 4 weeks",
-     "result": "split"
     },
     {
      "pmid": "34831554",
@@ -1081,9 +1076,9 @@
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "C",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "The only clear win was a ride to exhaustion in 8 cyclists, and we count that kind of test as a mixed result. A shuttle run and a graded exercise test didn't improve. Whey and casein sit lower because they have more trials and still no clear gain. Here the evidence is just thin.",
+   "grade_reason": "Only 3 small trials tested it. The one win was a ride to exhaustion in 8 cyclists. A shuttle run and a graded exercise test didn't improve.",
    "safety_label": null,
    "effect_number": "Endurance, all plant proteins together vs little or no protein: SMD 0.42 (95% range 0.18 to 0.66), rated low certainty. That pool combines sprint-type and longer tests and includes mixed products, so it can't be credited to plant protein alone (Zhao 2024). Ride to exhaustion, soy with starch vs starch alone: 7.5 vs 5.5 minutes (8 cyclists).",
    "real_life": "Eight cyclists took starch with 15 g of soy protein during an hour of riding, then lasted 7.5 minutes in an all-out ride. On starch alone they lasted 5.5.",
@@ -1110,14 +1105,14 @@
     },
     {
      "group": "Judo athletes",
-     "finding": "In 12 young athletes, aerobic fitness rose more with soy over 4 weeks (about 0.23 g per lb a day). The gap was gone 3 months after they stopped."
+     "finding": "In 12 young athletes, aerobic fitness rose more with soy over 4 weeks (about 0.23 g per lb a day). The gap was gone 3 months after they stopped. The paper's summary doesn't say they were put into groups at random, so we don't count it."
     },
     {
      "group": "Women doing aerobics",
      "finding": "40 g of soy after class for 8 weeks didn't improve a shuttle run test."
     }
    ],
-   "dose": "20 to 60 g a day, or 15 g with carbs during a ride",
+   "dose": "40 to 60 g a day, or 15 g with carbs during a ride",
    "duration": "One session to 8 weeks",
    "plain_english": "Don't buy it to run or ride faster. The one clear gain came from riding to exhaustion in a tiny soy trial, and it hasn't been shown to make anyone faster. Carbs are what fuel long efforts.",
    "sources": [
@@ -2687,32 +2682,12 @@
    "applies_to": "Healthy adults at usual doses",
    "effect": "none",
    "direction": "neutral",
-   "studies": 6,
-   "studies_basis": "Counted by hand: controlled trials that gave a plant protein powder or soy flour to people without kidney disease and checked their kidney tests. None of the 6 found harm. 4 used pea and 2 used soy. Three lasted 5 to 10 days, and the longest ran 6 months. Trials of plant protein from food, and trials in people with diabetes, aren't counted.",
+   "studies": 2,
+   "studies_basis": "Counted by hand: controlled trials that gave a plant protein powder to people without kidney disease, against little or no protein, and checked their kidney tests. We found 2, one of soy for 8 weeks and one of pea for 5 days. Neither found harm. Not counted: a trial of soy flour against milk powder and three of pea against whey, because the other group got protein too. Trials of plant protein from food and trials in people with diabetes are left out as well.",
    "counted_trials": [
-    {
-     "pmid": "24877660",
-     "who": "270 women past menopause with slightly raised blood pressure, soy flour, 6 months",
-     "result": "none"
-    },
-    {
-     "pmid": "38999765",
-     "who": "Sedentary adults, pea, 12 weeks",
-     "result": "none"
-    },
     {
      "pmid": "1306084",
      "who": "66 Olympic rowers and paddlers, soy, 8 weeks",
-     "result": "none"
-    },
-    {
-     "pmid": "40288581",
-     "who": "27 adults aged 50 to 70, pea, 10 days",
-     "result": "none"
-    },
-    {
-     "pmid": "37810915",
-     "who": "12 young soccer players, pea, 10 days",
      "result": "none"
     },
     {
@@ -2722,13 +2697,13 @@
     }
    ],
    "participants": null,
-   "consistency": "high",
+   "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "Safe",
+   "grade": "Likely Safe",
    "grade_override": null,
-   "grade_reason": "None of 6 trials of pea or soy protein in people with healthy kidneys found harm, and our rules call that safe from 4 trials up. The biggest was in women past menopause. For young lifters, the comfort comes mainly from 28 pooled trials of high-protein diets, not from trials of this powder.",
-   "safety_label": "No harm found",
-   "effect_number": "High vs lower protein from any source, change in kidney filtering: SMD 0.11 (95% range -0.05 to 0.27; 28 trials, 1,358 people without kidney disease, Devries 2018). 40 g of soy flour a day for 6 months: no harm (253 women finished, Liu 2014).",
+   "grade_reason": "Neither of the 2 trials against little or no protein found harm, but one lasted 5 days and the other is from 1992 and says little about its kidney tests. In four more, soy or pea did no worse than milk or whey. Whey rates a step higher because it has more trials, one of them 18 months long. For young lifters, the comfort comes mainly from 28 pooled trials of high-protein diets, not from trials of this powder.",
+   "safety_label": "No harm in short trials",
+   "effect_number": "High vs lower protein from any source, change in kidney filtering: SMD 0.11 (95% range -0.05 to 0.27; 28 trials, 1,358 people without kidney disease, Devries 2018). 40 g of soy flour a day for 6 months: no worse than milk powder (253 women finished, Liu 2014).",
    "real_life": "Women who had 40 g of soy flour a day for 6 months had kidney tests as good as those of women who had milk powder.",
    "groups": [
     {
@@ -2754,7 +2729,7 @@
    ],
    "dose": "40 g of soy flour a day, or up to about 0.7 g of protein per lb (1.5 g/kg)",
    "duration": "5 days to 6 months",
-   "plain_english": "If your kidneys are healthy, normal amounts of pea or soy protein don't harm them. Rice and hemp haven't been checked by themselves, and nobody has tested big daily amounts for years. If you have kidney disease, ask your doctor before adding any protein powder.",
+   "plain_english": "If your kidneys are healthy, there's no sign that normal amounts of pea or soy protein harm them, but the trials are few and mostly short. Rice and hemp haven't been checked by themselves, and nobody has tested big daily amounts for years. If you have kidney disease, ask your doctor before adding any protein powder.",
    "sources": [
     {
      "pmid": "30383278",
@@ -2919,10 +2894,10 @@
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Lab tests keep finding lead and cadmium in plant powders, usually more than in whey. In a 2025 US test, 77% of the plant powders went over California's strict lead level, against 28% of the whey ones. Estimates still put one scoop of an average powder a day under other safety limits.",
+   "grade_reason": "Lab tests keep finding lead and cadmium in plant powders, usually more than in whey. In a 2025 US test, 77% of the plant powders went over California's lead level, which is far stricter than other limits, against 28% of the whey ones. Estimates still put one scoop of an average powder a day under other safety limits.",
    "safety_label": "More lead than whey on average",
-   "effect_number": "160 powders from 70 US brands, January 2025 (Clean Label Project, a nonprofit that also sells a certification; not peer-reviewed): 77% of plant-based and 28% of whey powders over the Proposition 65 lead level; plant-based had three times the lead and five times the cadmium of whey. 30 powders in China, 2026: lead 0.18 mg/kg in plant-based vs 0.06 in dairy-based; cadmium 0.05 vs 0.01 mg/kg; worst product (brown rice with cocoa) lead 0.60, cadmium 0.15, arsenic 0.30. 56 plant powders in Europe, 2025: lead 0.07, cadmium 0.09 mg/kg. Hazard index 0.45 at 30 g a day and 0.90 at 90 g a day for all powders together (1 is the limit).",
-   "real_life": "By our math, a 30 g scoop of the average plant powder in the 2026 test carries about 5 micrograms of lead, and the worst one about 18. The FDA's benchmark for women who could become pregnant is 8.8 micrograms a day from all food.",
+   "effect_number": "160 powders from 70 US brands, January 2025 (Clean Label Project, a nonprofit that also sells a certification; not peer-reviewed): 77% of plant-based and 28% of whey powders over the Proposition 65 lead level (0.5 micrograms a day); plant-based had three times the lead and five times the cadmium of whey. 30 powders in China, 2026: lead 0.18 mg/kg in plant-based vs 0.06 in dairy-based; cadmium 0.05 vs 0.01 mg/kg; worst product (brown rice with cocoa) lead 0.60, cadmium 0.15, arsenic 0.30. 56 plant powders in Europe, 2025: lead 0.07, cadmium 0.09 mg/kg. Hazard index 0.45 at 30 g a day and 0.90 at 90 g a day for all powders together (1 is the limit).",
+   "real_life": "By our math, a 30 g scoop of the average plant powder in the 2026 test carries about 5 micrograms of lead, and the worst one about 18. California's level is very strict: 0.5 micrograms a day. The FDA's benchmark for women who could become pregnant is about 17 times higher, 8.8 micrograms a day from all food.",
    "groups": [
     {
      "group": "Plant powders against whey",
@@ -2992,6 +2967,18 @@
      "read": "abstract",
      "finding_quote": "the FDA is updating its interim reference levels (IRLs) for lead from food to 2.2 μg/day for children and 8.8 μg/day for females of childbearing age",
      "funding_or_coi": "Written by US Food and Drug Administration staff."
+    },
+    {
+     "pmid": "39144282",
+     "doi": "10.3389/fnut.2024.1366231",
+     "title": "A multi-year heavy metal analysis of 72 dark chocolate and cocoa products in the USA.",
+     "first_author": "Hands JM",
+     "year": 2024,
+     "journal": "Front Nutr",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "The thresholds used to assess heavy metal contamination were set to Prop 65 maximum allowable dose levels (MADLs) of 0.5 mcg/day, 4.1 mcg/day, 10 mcg/day for Pb, Cd, and As, respectively.",
+     "funding_or_coi": null
     }
    ],
    "counter_evidence": "A test of 22 powders sold in Hungary found none over the legal limits, and a US estimate concluded that metals in protein powders don't add a health risk at normal amounts.",
@@ -3130,7 +3117,7 @@
    "id": "thyroid-function",
    "claim": "Thyroid Function",
    "type": "safety",
-   "applies_to": "People with an underactive thyroid",
+   "applies_to": "Soy powder, if your thyroid is underactive",
    "effect": "small",
    "direction": "worsens",
    "studies": 12,
@@ -3203,7 +3190,7 @@
    "grade": "Caution",
    "grade_override": null,
    "grade_reason": "In healthy people soy barely moves the thyroid. In people whose thyroid is already mildly underactive, one trial saw more of them get worse, and a later one didn't repeat it. That isn't settled, so ask first.",
-   "safety_label": "Ask first if underactive",
+   "safety_label": "Soy: ask first if underactive",
    "effect_number": "Soy (powders, foods and extracts), 18 studies: TSH, the signal that tells the thyroid to work, +0.25 mIU/L (95% range 0.00 to 0.49); thyroid hormones unchanged. Healthy people only: TSH +0.13 (-0.11 to 0.37). People with a mildly underactive thyroid: +0.69 (0.33 to 1.05) (Otun 2019).",
    "real_life": "If your thyroid is healthy, a soy shake won't change anything you'd feel. If a blood test ever showed yours running a little slow, check with your doctor before you make soy powder a daily habit.",
    "groups": [
@@ -3230,7 +3217,7 @@
    ],
    "dose": "15 to 67.5 g of soy protein a day",
    "duration": "1 week to 2 years",
-   "plain_english": "Soy is fine for a healthy thyroid at normal amounts. If yours is underactive, even mildly, ask your doctor before using soy powder every day. Pea, rice and hemp haven't been tested for this, so there's no proof either way.",
+   "plain_english": "This one is about soy. It's fine for a healthy thyroid at normal amounts. If yours is underactive, even mildly, ask your doctor before using soy powder every day. Pea, rice and hemp haven't been tested for this, so there's no proof either way.",
    "sources": [
     {
      "pmid": "30850697",
@@ -4249,9 +4236,9 @@
  ],
  "unsure": [
   "Heavy Metals: the Clean Label Project report (January 2025) was read in full, but it isn't peer-reviewed, gives no amounts per scoop, and comes from a group that sells a certification. It has no DOI, so it is named in the text and not in the source list. Consumer Reports' October 2025 test is still blocked, so it isn't quoted.",
-  "Muscle Mass is a D because 10 of 14 trials found nothing and the pooled numbers for soy, pea and rice could all be zero. The averages lean about a pound the right way, so an expert could argue for a C. Whey sits higher because its pooled gain does clear zero.",
-  "Endurance is a C on the house rule that a gain seen only in rides to exhaustion counts as mixed. It rests on 4 trials, one win in 8 cyclists, and a review that combines sprint-type and longer tests and includes mixed products. Whey and casein are a D, so a D would also be defensible.",
-  "Kidney Function is Safe on 6 trials of a powder or flour. Three lasted 5 to 10 days, three compared pea only with whey, and the oldest (Dragan 1992) reports its kidney result in one sentence. Counting only the longer ones leaves 3, which would make it Likely Safe.",
+  "Muscle Mass is a D because 10 of 14 trials found nothing and the pooled numbers for soy, pea and rice could all be zero. The averages lean about a pound the right way, so an expert could argue for a C. Whey is a C because its main pooled gain does clear zero, though other whey reviews don't.",
+  "Endurance is a D, too little research: 3 small trials, one win in 8 cyclists. A judo trial (Laskowski 2003) isn't counted because its summary doesn't say it was randomized. The one pooled gain (Zhao 2024) mixes sprint-type and longer tests and mixed products. Counting the judo trial would give a C.",
+  "Kidney Function is Likely Safe on 2 trials that had a group with little or no protein (Dragan 1992, one sentence on kidneys, and Nieman 2020, 5 days). Four more compared soy or pea with milk or whey. Counting those too would make 6 and Safe.",
   "Thyroid Function: the three trials in people with a mildly underactive thyroid come from one UK group. In 4 of the 12 trials what moved the numbers was soy with its isoflavones, tested against soy protein without them or a filler, so the warning is about ordinary soy powder, not about protein.",
   "LDL Cholesterol: the two reviews closest to soy powder land just under the 5-point line (4.76 and 4.83) and two wider ones land above it, so the size is called small with low agreement. Calling it too small to matter gives the same C.",
   "Blood Pressure: 2.21 points in one review and 1.70 in another, on either side of the 2-point line. Same C either way.",
@@ -4265,7 +4252,7 @@
   {
    "tool": "PubMed, Europe PMC",
    "query": "soy, pea, rice, hemp, peanut, mung bean, fava bean or blended plant protein with resistance training, lean mass and strength (several wordings, to Dec 2026)",
-   "results": "Reviews by Li 2026, Davis 2026, Reid-McCann 2025, Yimam 2026, Zhao 2024, Stoodley 2023, Piri Damaghi 2022, Fognani 2026; 14 trials for muscle and 11 for strength after screening (at least 4 weeks, mixed products out)"
+   "results": "Reviews by Li Y 2026, Davis 2026, Reid-McCann 2025, Yimam 2026, Zhao 2024, Stoodley 2023, Piri Damaghi 2022, Fognani 2026; 14 trials for muscle and 11 for strength after screening (at least 4 weeks, mixed products out)"
   },
   {
    "tool": "PubMed, Europe PMC",
@@ -4275,7 +4262,7 @@
   {
    "tool": "PubMed, Europe PMC",
    "query": "pea, soy, rice protein with muscle damage, recovery, soreness, endurance, time trial, marathon",
-   "results": "6 recovery, 6 soreness and 4 endurance trials after screening"
+   "results": "6 recovery, 6 soreness and 3 endurance trials after screening"
   },
   {
    "tool": "PubMed, Europe PMC",
@@ -4290,7 +4277,7 @@
   {
    "tool": "PubMed, Europe PMC",
    "query": "soy protein with bone mineral density; soy with testosterone, estrogen, thyroid; plant protein with kidney function",
-   "results": "Shams-White 2018 and 5 bone trials; Reed 2021, Hamilton-Reeves 2010, Viscardi 2025; Otun 2019; Devries 2018, Zhixiang 2025 and 6 kidney trials of a powder or flour"
+   "results": "Shams-White 2018 and 5 bone trials; Reed 2021, Hamilton-Reeves 2010, Viscardi 2025; Otun 2019; Devries 2018, Zhixiang 2025 and 6 kidney trials of a powder or flour, 2 of them against little or no protein"
   },
   {
    "tool": "PubMed, Europe PMC",

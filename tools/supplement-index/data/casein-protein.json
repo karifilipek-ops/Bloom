@@ -22,7 +22,7 @@
    "grade_override": null,
    "grade_reason": "The evidence points both ways. 5 of the 7 trials we counted found no extra muscle. A 2026 review puts casein about 2 lb (0.9 kg) ahead of a placebo, but a new trial could still find nothing, and its table of trials has errors. A 2025 review couldn't rule out zero.",
    "safety_label": null,
-   "effect_number": "Pooled lean mass: +0.92 kg (95% range 0.18 to 1.66; range expected in a new trial -0.55 to 2.39; Li 2026, 7 casein trials, some of them milk protein, low certainty). +1.10 kg (95% CI -0.62 to 2.83; Mohammadi 2025, 7 comparisons, some against whey). Snijders 2015: thigh muscle +8.4 vs +4.8 cm². Knuiman 2019: lean mass +1.5 vs +0.4 kg.",
+   "effect_number": "Pooled lean mass: +0.92 kg (95% range 0.18 to 1.66; range expected in a new trial -0.55 to 2.39; Li Y 2026, 36 trials of several proteins, 7 of casein, some of them milk protein, low certainty; its table of trials has errors). +1.10 kg (95% CI -0.62 to 2.83; Mohammadi 2025, 7 comparisons, some against whey). Snijders 2015: thigh muscle +8.4 vs +4.8 cm². Knuiman 2019: lean mass +1.5 vs +0.4 kg.",
    "real_life": "In one of the two good results, young men who took casein during 10 weeks of endurance training gained about 3.3 lb (1.5 kg) of lean mass, against 0.9 lb (0.4 kg) on carbs. Most other trials found no gap at all.",
    "groups": [
     {
@@ -402,7 +402,7 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "5 of 7 trials found no extra strength. The one clear win gave casein every night for 12 weeks, and that group also ate more protein in total than the placebo group.",
+   "grade_reason": "5 of 7 trials found no extra strength. The one clear win gave casein every night for 12 weeks, and that group also ate more protein in total than the placebo group. Whey rates a step higher because its pooled gain, though small, is clear.",
    "safety_label": null,
    "effect_number": "Snijders 2015, summed one-rep maxes: +164 vs +130 kg after 12 weeks. Babault 2014, leg extension max: 86.6 to 98.9 kg with casein, 87.7 to 104.8 kg with placebo.",
    "real_life": "In the one clear win, young men added about 362 lb (164 kg) to their lifts put together, against 287 lb (130 kg) on placebo. In a similar trial with smaller doses, the placebo group gained just as much.",
@@ -872,7 +872,7 @@
    "groups": [
     {
      "group": "Against the same amount of another protein",
-     "finding": "In two trials of 9 and 10 people whey did better than casein. Next to a drink without protein, whey cut soreness and casein didn't."
+     "finding": "In one trial of 10 men, soreness was lower with whey than with casein or a drink without protein. In another, of 9 people, whey beat the drink without protein and casein didn't."
     },
     {
      "group": "When total protein for the day was matched",
@@ -1597,7 +1597,7 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "11 of 16 trials found no difference in hunger or eating, and we found no pooled number for casein. Some daytime trials did see less hunger for an hour or two.",
+   "grade_reason": "11 of 16 trials found no difference in hunger or eating, and we found no pooled number for casein. Some daytime trials did see less hunger for an hour or two. Whey and plant protein rate a step higher because their trials mostly looked at the next meal, while most casein trials asked about the next morning.",
    "safety_label": null,
    "effect_number": "Bowen 2006: people ate 10% more at a buffet after a sugar drink than after 55 g of casein, whey or lactose. Marsset-Baglieri 2014: 17 more minutes before asking for lunch. Hao 2022: morning fullness 43.9 vs 33.5 mm.",
    "real_life": "In one trial, a 30 g protein snack held off lunch by about 17 minutes, but people then ate just as much.",
@@ -2701,18 +2701,18 @@
    "id": "kidney-function",
    "claim": "Kidney Function",
    "type": "safety",
-   "applies_to": null,
-   "effect": "none",
+   "applies_to": "Healthy adults at usual doses",
+   "effect": "too_little_research",
    "direction": "neutral",
-   "studies": 1,
-   "studies_basis": "Counted by hand: controlled trials that gave casein powder to people without kidney disease and tracked kidney filtering. We found one. 30 people, about 69 years old on average, took it for 14 days as the comparison for glutamine. We found none against a drink without protein.",
+   "studies": 0,
+   "studies_basis": "We found no trial that compared casein powder with little or no protein and checked the kidneys. The closest is a 14-day trial of 30 people, about 69 years old on average, who took casein as the comparison for glutamine.",
    "participants": null,
    "consistency": "low",
    "quality": "serious_concerns",
-   "grade": "Likely Safe",
+   "grade": "Unclear",
    "grade_override": null,
-   "grade_reason": "The one trial that measured it saw no clear change, but it was small and lasted two weeks. High-protein diets in general didn't harm healthy kidneys in a review of 28 trials with 1,358 people.",
-   "safety_label": "No harm in one short trial",
+   "grade_reason": "The one small trial that measured it lasted two weeks and had no group without protein, so it can't settle anything. That's missing research, not a warning sign. High-protein diets in general didn't harm healthy kidneys in a review of 28 trials with 1,358 people.",
+   "safety_label": "Barely tested",
    "effect_number": "Estimated kidney filtering: -2.9% after 14 days on casein, not a clear change (30 people, Galera 2010).",
    "real_life": null,
    "groups": [
@@ -2727,7 +2727,7 @@
    ],
    "dose": "About 0.23 g per lb a day (0.5 g/kg) in that trial",
    "duration": "14 days",
-   "plain_english": "If your kidneys are healthy, there's no sign that casein hurts them. It has barely been checked by itself, so most of the comfort comes from trials of high-protein diets. If you have kidney disease, ask your doctor first.",
+   "plain_english": "We can't say much about casein itself, because it has barely been checked. If your kidneys are healthy, the comfort comes from trials of high-protein diets, which found no harm. If you have kidney disease, ask your doctor first.",
    "sources": [
     {
      "pmid": "19765954",
@@ -2780,13 +2780,7 @@
    ],
    "counter_evidence": null,
    "counter_sources": [],
-   "counted_trials": [
-    {
-     "pmid": "19765954",
-     "who": "Galera 2010 (casein was the comparison for glutamine)",
-     "result": "none"
-    }
-   ]
+   "counted_trials": []
   },
   {
    "id": "allergic-reactions",
@@ -2796,7 +2790,7 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 0,
-   "studies_basis": "Two published case reports of reactions tied to milk protein shakes, plus a study of 30 adults with milk allergy. We found no trial built to measure allergy.",
+   "studies_basis": "Two published case reports of reactions tied to milk protein shakes, plus a study of 30 adults with milk allergy and a survey of US adults. We found no trial built to measure allergy.",
    "participants": null,
    "consistency": "low",
    "quality": "serious_concerns",
@@ -2805,7 +2799,7 @@
    "grade_reason": "Casein is one of the main proteins people with milk allergy react to. Reactions have been reported in adults drinking protein shakes, including one who had never had an allergic reaction before.",
    "safety_label": "Not safe with milk allergy",
    "effect_number": null,
-   "real_life": "In a study of 30 adults with milk allergy, two in three said their reactions were severe.",
+   "real_life": "Nearly 2 in 100 US adults have a milk allergy. In a study of 30 adults who did, two in three said their reactions were severe.",
    "groups": [
     {
      "group": "Milk allergy",
@@ -2871,6 +2865,18 @@
      "read": "abstract",
      "finding_quote": "Anaphylaxis caused by sodium caseinate contained in canned coffee",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "30646188",
+     "doi": "10.1001/jamanetworkopen.2018.5630",
+     "title": "Prevalence and Severity of Food Allergies Among US Adults.",
+     "first_author": "Gupta RS",
+     "year": 2019,
+     "journal": "JAMA Netw Open",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "milk (1.9%; 95% CI, 1.8%-2.1%)",
+     "funding_or_coi": null
     }
    ],
    "counter_evidence": null,
@@ -2884,16 +2890,16 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 0,
-   "studies_basis": "Lab tests of products on sale, not trials in people. We found three reports on protein powders. One of them (Horváth 2025) included a single casein powder, mixed with glutamine.",
+   "studies_basis": "Lab tests of products on sale, not trials in people. We found four reports on protein powders. One of them (Horváth 2025) included a single casein powder, mixed with glutamine. The largest US one doesn't list casein.",
    "participants": null,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "Unclear",
    "grade_override": null,
-   "grade_reason": "Only one casein powder turned up in the tests we found. Dairy-based powders as a group had less lead and cadmium than plant-based ones.",
+   "grade_reason": "Only one casein powder turned up in the tests we found. In a 2025 US test, 28% of whey and 77% of plant powders went over California's lead level, which is far stricter than other limits. That report doesn't list casein. So whey and plant powders get a caution, and casein is marked unclear. It hasn't been cleared, just barely checked.",
    "safety_label": "Barely tested",
-   "effect_number": "Chen 2026, 30 products bought in China: average lead 0.06 mg/kg in dairy powders vs 0.18 in plant powders; cadmium 0.01 vs 0.05 mg/kg.",
-   "real_life": null,
+   "effect_number": "160 powders from 70 US brands, January 2025 (Clean Label Project, a nonprofit that also sells a certification; not peer-reviewed): 28% of whey and 77% of plant-based powders over the Proposition 65 lead level (0.5 micrograms a day), no figure for casein. 30 powders in China, 2026: average lead 0.06 mg/kg in dairy powders vs 0.18 in plant powders; cadmium 0.01 vs 0.05 mg/kg (Chen 2026).",
+   "real_life": "By our math, a 30 g scoop of the average dairy-based powder in a 2026 lab test would carry about 2 micrograms of lead. California's level is very strict: 0.5 micrograms a day. The FDA's benchmark for women who could become pregnant is about 17 times higher, 8.8 micrograms a day from all food.",
    "groups": [
     {
      "group": "The one casein powder",
@@ -2959,6 +2965,30 @@
      "read": "abstract",
      "finding_quote": "the exposure concentrations of the studied metals do not pose an increased health risk (Hazard Index < 1)",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "39144282",
+     "doi": "10.3389/fnut.2024.1366231",
+     "title": "A multi-year heavy metal analysis of 72 dark chocolate and cocoa products in the USA.",
+     "first_author": "Hands JM",
+     "year": 2024,
+     "journal": "Front Nutr",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "The thresholds used to assess heavy metal contamination were set to Prop 65 maximum allowable dose levels (MADLs) of 0.5 mcg/day, 4.1 mcg/day, 10 mcg/day for Pb, Cd, and As, respectively.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35690180",
+     "doi": "10.1016/j.yrtph.2022.105202",
+     "title": "Updated interim reference levels for dietary lead to support FDA's Closer to Zero action plan.",
+     "first_author": "Flannery BM",
+     "year": 2022,
+     "journal": "Regul Toxicol Pharmacol",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "the FDA is updating its interim reference levels (IRLs) for lead from food to 2.2 μg/day for children and 8.8 μg/day for females of childbearing age",
+     "funding_or_coi": null
     }
    ],
    "counter_evidence": null,
@@ -2966,7 +2996,7 @@
   }
  ],
  "dosing": {
-  "typical": "Start with your daily total, not the scoop. If you lift, aim for about 0.7 g of protein per lb of body weight a day (1.6 g/kg), or around 120 g at 170 lb. Count your food first, then use 20 to 40 g of casein to fill any gap.",
+  "typical": "Start with your daily total, not the scoop. If you lift, aim for about 0.7 g of protein per lb of body weight a day (1.6 g/kg), so 105 g a day if you weigh 150 lb. Count your food first, then use 20 to 40 g of casein to fill any gap.",
   "timing": "Any time that helps you hit your total. Morning or bedtime gave the same results over 8 to 10 weeks when daily protein was the same. If you like it before bed, trials used about 30 to 40 g around 30 minutes before sleep, and 40 g is the serving that raised overnight muscle repair.",
   "with_food": "Either way is fine. Casein thickens and leaves the stomach slowly, in about 6 hours against 2.5 for whey in one trial, so a big shake right before training may sit heavy.",
   "sources": [
@@ -3647,7 +3677,7 @@
   }
  ],
  "unsure": [
-  "Muscle Mass is the grade most open to argument. Our own count (2 wins in 7) alone would read 'none' (D). It is 'mixed' (C) because the 2026 network review (Li, PMID 42625626) has casein clear of zero while Mohammadi 2025 does not. Li's casein group lists Tieland 2012 and Leenders 2013 as casein, but Hidayat 2018's table says milk protein concentrate, and its table gives Babault's trial a wrong author and year. The review rates casein vs placebo as low certainty. Read it beside the whey page: head to head the two were mostly even.",
+  "Muscle Mass is the grade most open to argument. Our own count (2 wins in 7) alone would read 'none' (D). It is 'mixed' (C) because the 2026 network review (Li Y 2026, PMID 42625626) has casein clear of zero while Mohammadi 2025 does not. Li's casein group lists Tieland 2012 and Leenders 2013 as casein, but Hidayat 2018's table says milk protein concentrate, and its table gives Babault's trial a wrong author and year. The review rates casein vs placebo as low certainty. Read it beside the whey page: head to head the two were mostly even.",
   "Muscle Strength: the same network review ranks casein second for one-rep max (24 trials) but prints no casein number in the paper, only in a supplement not opened, and warns about mixing different lifts. The row stays on our own count.",
   "Bedtime vs daytime: Yildiz 2025 (PMID 40944141) also found no difference over 12 weeks, but it was 15 g of casein-enriched milk after stomach surgery, so it is left off the page. Klemp 2025 used a mostly whey blend and sits under Forms.",
   "The pooled casein numbers (lean mass +1.10 kg, fat -0.06 kg, weight -0.32 kg) come from the casein subgroup in Mohammadi 2025 (PMID 41470822). That subgroup includes trials where the comparison was whey or where training differed, so the page says 'some against whey'. No clean casein-only pool against a protein-free drink was found.",
@@ -3655,14 +3685,15 @@
   "Snijders 2015 (PMID 25926415): the protein was half casein, half casein hydrolysate (Snijders 2019). Daily protein of 1.9 vs 1.3 g/kg comes from Joy 2018's introduction.",
   "Appetite: 11 of 16 trials found nothing, just over the two-thirds line, so it is 'none' (D). The daytime trials on their own (1 win, 2 split, 2 none) would read 'mixed'. Alfenas 2010 (PMID 20414547, 7 days of casein, whey, soy or control breakfasts) is not counted, because its abstract compares casein only with whey.",
   "Read as abstracts only: Snijders 2015, Knuiman 2019, Verdijk 2009, Dulac 2021, Ormsbee 2015, Abbott 2019, Aussieker 2026, Claessens 2009, Pal 2010 (both), Figueroa 2014, Saunders 2009, Trommelen 2018, Yu 2026, Yao 2025, Galera 2010, Teixeira 2004, Hermansen 2001. Claessens reports casein and whey users together for its main results.",
-  "Kidney Function: 'Likely Safe' rests on one 14-day trial where caseinate was the comparison drink, read as an abstract. Someone could fairly say 'Unclear', because there was no drink without protein.",
+  "Kidney Function is Unclear. The one trial (Galera 2010, 14 days, 30 residents of a care home, read as an abstract) used caseinate only as the comparison for glutamine, with no protein-free group. Counting it anyway would make this Likely Safe.",
   "Blood Pressure: Zhou 2024 (PMID 38924998) could only be read as an abstract. Its reference list includes a trial of lactotripeptide pills (Yoshizawa 2010), so its casein number may mix pills with powder. The C rests on the four powder trials.",
   "Ting 2026, Yao 2025 and Yu 2026 report one Singapore trial (NCT05400005). It is counted once per row. Ting's full text gives no group difference for BMI, blood pressure, LDL, triglycerides and fasting sugar. Yao and Yu were read as abstracts.",
   "Body Weight: Jonvik 2019 lists body mass only in a supplement that wasn't opened, and Knuiman 2019 doesn't give it in the abstract, so neither is counted.",
   "Arnberg 2013 (PMID 25191599), in teens, isn't counted, because the rows cover adults. Against water it found no difference in blood pressure, LDL or triglycerides.",
   "SAFETY: PKU advice (casein contains phenylalanine) rests on a trial in healthy volunteers of protein drinks made for PKU, not on a warning about casein powder. Someone should confirm the wording.",
   "SAFETY: no test of casein powder with levothyroxine, ciprofloxacin or levodopa was found. The advice is carried over from milk (levothyroxine, ciprofloxacin) and from dietary protein (levodopa).",
-  "SAFETY: the EFSA and NIH pages on protein couldn't be opened from this session, so the 'no official limit' line rests on not finding one."
+  "SAFETY: the EFSA and NIH pages on protein couldn't be opened from this session, so the 'no official limit' line rests on not finding one.",
+  "Heavy Metals: the Clean Label Project report (January 2025) was read in full. It isn't peer-reviewed, comes from a group that sells a certification, and has no DOI, so it is named in the text and not in the source list. It has no casein or milk protein category, so casein stays Unclear while whey is Caution."
  ],
  "search_log": [
   {

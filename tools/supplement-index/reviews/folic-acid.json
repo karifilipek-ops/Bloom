@@ -1,0 +1,155 @@
+{
+ "slug": "folic-acid",
+ "reviewed": "2026-12-31",
+ "visitor_conclusion": "",
+ "right_conclusion": null,
+ "blind_grades": [
+  {
+   "claim": "Birth Defects",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "large",
+   "my_studies": 5,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Folate Levels",
+   "ours": null,
+   "mine": "A",
+   "my_effect": "large",
+   "my_studies": 19,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Homocysteine",
+   "ours": null,
+   "mine": "A",
+   "my_effect": "moderate",
+   "my_studies": 25,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Stroke",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 20,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Heart Disease",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 10,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Cognition",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 8,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Depression Symptoms",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 7,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Cancer Risk",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "unsettled signal at 1 mg and above",
+   "my_studies": 13,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Fertility",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 3,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Preterm Birth",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 5,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Preeclampsia",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 4,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Birth Weight",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 5,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Sperm Quality",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 5,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "trivial",
+   "my_studies": 22,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Blood Glucose",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "trivial",
+   "my_studies": 24,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Blood Flow",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "moderate",
+   "my_studies": 21,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Inflammation",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 12,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Menopause Symptoms",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 3,
+   "why_if_different": ""
+  }
+ ],
+ "findings": [],
+ "examine": [],
+ "overall": {}
+}

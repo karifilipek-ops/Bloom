@@ -643,5 +643,287 @@
    "matters": false
   }
  ],
- "grades": "Blood Pressure: D should be C (mixed), once the 2024 review is checked. Sleep Quality keeps its D but the effect becomes 'none' with 4 trials. Appetite sits on the line between C and D. The rest hold."
+ "grades": "Blood Pressure: D should be C (mixed), once the 2024 review is checked. Sleep Quality keeps its D but the effect becomes 'none' with 4 trials. Appetite sits on the line between C and D. The rest hold.",
+ "decisions": [
+  {
+   "id": "F1",
+   "verdict": "confirmed",
+   "why": "The one tested casein powder is described, with its limit.",
+   "evidence_pmids": [
+    "40703701"
+   ]
+  },
+  {
+   "id": "F2",
+   "verdict": "confirmed",
+   "why": "5 trials, all none.",
+   "evidence_pmids": [
+    "28536184",
+    "36686220",
+    "43209085"
+   ]
+  },
+  {
+   "id": "F3",
+   "verdict": "confirmed",
+   "why": "Zhou 2024 is there as counter evidence. C rests on the four powder trials.",
+   "evidence_pmids": [
+    "38924998"
+   ]
+  },
+  {
+   "id": "F4",
+   "verdict": "partly",
+   "why": "Both trials are named, but the letter goes back to Unclear with 0 counted trials. Galera 2010 gave caseinate only as the comparison for glutamine, for 14 days, with no protein-free group, so it can't show whether casein harms or not.",
+   "evidence_pmids": [
+    "19765954",
+    "15284369"
+   ]
+  },
+  {
+   "id": "F5",
+   "verdict": "confirmed",
+   "why": "Hermansen 2001 is described.",
+   "evidence_pmids": [
+    "11213870"
+   ]
+  },
+  {
+   "id": "F6",
+   "verdict": "confirmed",
+   "why": "30 trials.",
+   "evidence_pmids": [
+    "36235859"
+   ]
+  },
+  {
+   "id": "F7",
+   "verdict": "confirmed",
+   "why": "Both blends are labeled.",
+   "evidence_pmids": [
+    "19628107",
+    "28422532"
+   ]
+  },
+  {
+   "id": "F8",
+   "verdict": "confirmed",
+   "why": "Hydrolyzed casein is named where used.",
+   "evidence_pmids": [
+    "30895177"
+   ]
+  },
+  {
+   "id": "F9",
+   "verdict": "confirmed",
+   "why": "Demling 2000 is named and cited.",
+   "evidence_pmids": [
+    "10838463"
+   ]
+  },
+  {
+   "id": "F10",
+   "verdict": "partly",
+   "why": "LDL is right. The soreness group still said whey beat casein in two trials; only Martinez Galan compared them that way. Fixed.",
+   "evidence_pmids": [
+    "34201617",
+    "42413910"
+   ]
+  },
+  {
+   "id": "F11",
+   "verdict": "confirmed",
+   "why": "11 of 16 null, no pool: D. The page now explains why whey and plant are a C.",
+   "evidence_pmids": [
+    "28536184"
+   ]
+  },
+  {
+   "id": "F12",
+   "verdict": "confirmed",
+   "why": "At least 4 weeks, 6 trials.",
+   "evidence_pmids": [
+    "25409324"
+   ]
+  },
+  {
+   "id": "F13",
+   "verdict": "confirmed",
+   "why": "'Only just clear of chance' is there.",
+   "evidence_pmids": [
+    "22330017"
+   ]
+  },
+  {
+   "id": "F14",
+   "verdict": "confirmed",
+   "why": "Same heading on all three pages now.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "In the data.",
+   "evidence_pmids": [
+    "40703701"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "In the data, and extended with the US test and why whey is a Caution.",
+   "evidence_pmids": [
+    "40703701"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "Label is 'Barely tested'.",
+   "evidence_pmids": [
+    "40703701"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "In the data. The count of reports is now four.",
+   "evidence_pmids": [
+    "40703701"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "`none`.",
+   "evidence_pmids": [
+    "36686220"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "confirmed",
+   "why": "Now 5, with Yu 2026.",
+   "evidence_pmids": [
+    "43209085"
+   ]
+  },
+  {
+   "id": "c7",
+   "verdict": "confirmed",
+   "why": "In the data, with five trials.",
+   "evidence_pmids": [
+    "36686220"
+   ]
+  },
+  {
+   "id": "c8",
+   "verdict": "confirmed",
+   "why": "In the data, with five trials.",
+   "evidence_pmids": [
+    "36686220"
+   ]
+  },
+  {
+   "id": "c9",
+   "verdict": "confirmed",
+   "why": "In the data.",
+   "evidence_pmids": [
+    "28536184"
+   ]
+  },
+  {
+   "id": "c10",
+   "verdict": "confirmed",
+   "why": "Reworded to match Unclear.",
+   "evidence_pmids": [
+    "19765954"
+   ]
+  },
+  {
+   "id": "c11",
+   "verdict": "confirmed",
+   "why": "Reworded to match Unclear.",
+   "evidence_pmids": [
+    "19765954"
+   ]
+  },
+  {
+   "id": "c12",
+   "verdict": "confirmed",
+   "why": "In the data.",
+   "evidence_pmids": [
+    "11213870"
+   ]
+  },
+  {
+   "id": "c13",
+   "verdict": "confirmed",
+   "why": "In the data.",
+   "evidence_pmids": [
+    "38924998"
+   ]
+  },
+  {
+   "id": "c14",
+   "verdict": "confirmed",
+   "why": "In the data.",
+   "evidence_pmids": [
+    "36235859"
+   ]
+  },
+  {
+   "id": "c15",
+   "verdict": "confirmed",
+   "why": "In the data.",
+   "evidence_pmids": [
+    "12081819"
+   ]
+  },
+  {
+   "id": "c16",
+   "verdict": "confirmed",
+   "why": "In the data.",
+   "evidence_pmids": [
+    "19628107"
+   ]
+  },
+  {
+   "id": "c17",
+   "verdict": "confirmed",
+   "why": "In the data.",
+   "evidence_pmids": [
+    "30895177"
+   ]
+  },
+  {
+   "id": "Appetite",
+   "verdict": "confirmed",
+   "why": "D. 11 of 16 trials null and no pooled gain.",
+   "evidence_pmids": [
+    "28536184",
+    "30895177"
+   ]
+  },
+  {
+   "id": "Blood Pressure",
+   "verdict": "confirmed",
+   "why": "C, mixed: 1 benefit, 1 split, 2 none.",
+   "evidence_pmids": [
+    "24300595",
+    "19893505",
+    "27797709",
+    "42739097"
+   ]
+  },
+  {
+   "id": "Kidney Function",
+   "verdict": "refused",
+   "why": "The blind Likely Safe rests on diet trials and a glutamine comparison. Nobody has tested casein powder against little or no protein here, so Unclear.",
+   "evidence_pmids": [
+    "19765954",
+    "30383278"
+   ]
+  }
+ ]
 }

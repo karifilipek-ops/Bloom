@@ -22,7 +22,7 @@
    "grade_override": null,
    "grade_reason": "Fasting blood sugar drops in many trials, but reviews can't agree if it's about 5 or 15 points, so we call it small. A 2025 review rated the proof as very low quality, and its trials from the US and Europe showed no clear drop. The American Diabetes Association doesn't recommend cinnamon for blood sugar.",
    "safety_label": null,
-   "effect_number": "Fasting glucose in type 2 diabetes: -15.3 mg/dL (95% CI -22.2 to -8.3; I² 88%) in de Moura 2025, 28 trials; -4.95 mg/dL (-11.27 to 1.36, not significant) in Yu 2023. HbA1c: -0.56 points in de Moura, -0.02 (not significant) in Yu. Jafari 2025, standardized: -1.90 in prediabetes or diabetes, -0.34 (-1.02 to 0.35) in other conditions, -0.27 (not significant) in Europe and America. By kind, in Jafari 2025, standardized: cassia -1.68 (-2.83 to -0.54), 9 comparisons; Ceylon +0.02 (1 trial) and -0.13 (-0.56 to 0.29, 3 trials).",
+   "effect_number": "Fasting glucose in type 2 diabetes: -15.3 mg/dL (95% CI -22.2 to -8.3; I² 88%) in de Moura 2025, 28 trials; -4.95 mg/dL (-11.27 to 1.36, not significant) in Yu 2023. HbA1c: -0.56 points in de Moura, -0.02 (not significant) in Yu. Jafari 2025, standardized: -1.90 in prediabetes or diabetes, -0.34 (-1.02 to 0.35) in other conditions, -0.27 (not significant) in Europe and America. By kind, in Jafari 2025, standardized: cassia -1.68 (-2.83 to -0.54), 9 comparisons; Ceylon +0.02 (1 trial) and -0.13 (-0.56 to 0.29, 3 trials). PCOS: -7.72 mg/dL (-12.33 to -3.12; I² 91%) in Xiaomei 2024.",
    "real_life": "If your fasting sugar is 150, the hopeful estimate brings it to about 135 and the cautious one to about 145. Keep checking your numbers and keep taking your medicine.",
    "groups": [
     {
@@ -31,7 +31,7 @@
     },
     {
      "group": "One meal",
-     "finding": "Mixed. 6 g stirred into rice pudding lowered the sugar rise in one small test, but 1 g and 3 g did nothing in the follow-up. 6 g of Ceylon cinnamon did nothing either."
+     "finding": "Mixed. 6 g stirred into rice pudding lowered the sugar rise in one small test, but 1 g and 3 g did nothing in the follow-up. 6 g of Ceylon cinnamon did nothing either. In 19 people with type 2 diabetes, 3 or 6 g stirred into water softened the sugar spike, while capsules did less or nothing. That test had no dummy drink."
     },
     {
      "group": "Cassia",
@@ -43,7 +43,11 @@
     },
     {
      "group": "Trials in the US and Europe",
-     "finding": "No clear drop when pooled. The clear drops come from trials in Asia."
+     "finding": "No clear drop when pooled. One newer US trial did see a change: in 18 adults with obesity and prediabetes, 4 g a day for 4 weeks kept sugar slightly lower around the clock than a dummy pill did."
+    },
+    {
+     "group": "Women with PCOS",
+     "finding": "A 2024 review found fasting sugar about 8 points lower with cinnamon, but its trials disagreed a lot."
     }
    ],
    "dose": "Usually 1 to 6 g a day of powder, or 250 to 1,000 mg of extract",
@@ -109,9 +113,45 @@
      "read": "abstract",
      "finding_quote": "The intake of 6 g cinnamon with rice pudding reduces postprandial blood glucose and delays gastric emptying without affecting satiety.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "38290699",
+     "doi": "10.1016/j.ajcnut.2024.01.008",
+     "title": "Effect of cinnamon spice on continuously monitored glycemic response in adults with prediabetes: a 4-week randomized controlled crossover trial.",
+     "first_author": "Zelicha H",
+     "year": 2024,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "When compared with placebo, 24-h glucose concentrations were significantly lower when cinnamon was administered",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39383145",
+     "doi": "10.1371/journal.pone.0311501",
+     "title": "Suppression of the postprandial hyperglycemia in patients with type 2 diabetes by a raw medicinal herb powder is weakened when consumed in ordinary hard gelatin capsules: A randomized crossover clinical trial.",
+     "first_author": "Moreira FD",
+     "year": 2024,
+     "journal": "PLoS One",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "When cinnamon was taken as capsules, these anti-hyperglycemic effects were lost or significantly diminished.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39053085",
+     "doi": "10.1016/j.ejogrb.2024.07.032",
+     "title": "Effect of cinnamon as a Chinese herbal medicine on markers of cardiovascular risk in women with polycystic ovary syndrome: A systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Xiaomei Z",
+     "year": 2024,
+     "journal": "Eur J Obstet Gynecol Reprod Biol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "there was a significant improvement in FBS levels (pooled WMD: -7.72 mg/dL, 95 % CI: -12.33 to -3.12, p < 0.001; I2 = 91.3 %)",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "One 2023 review found no clear drop in fasting sugar or in HbA1c, the 3-month average. An older Cochrane review called the evidence too thin to support cinnamon for diabetes, and a year-long US military trial finished in 2019, but we found no published paper with its main result. A 2003 trial that reported drops of 18 to 29% is now under a formal warning from its own journal, which couldn't reach the authors to check the data.",
+   "counter_evidence": "One 2023 review found no clear drop in fasting sugar or in HbA1c, the 3-month average. An older Cochrane review called the evidence too thin to support cinnamon for diabetes, and a year-long US military trial finished in 2019, but we found no published paper with its main result. A 2003 trial that reported drops of 18 to 29% is now under a formal warning from its own journal, which couldn't reach the authors to check the data. The 2023 review doesn't include it.",
    "counter_sources": [
     {
      "pmid": "37447309",
@@ -221,7 +261,7 @@
    "groups": [
     {
      "group": "PCOS",
-     "finding": "Better than a dummy pill in 3 trials lasting 8 to 12 weeks, and no better in 2 trials lasting 6 months."
+     "finding": "Better than a dummy pill in 3 trials lasting 8 to 12 weeks, and no better in 2 trials lasting 6 months. A 2026 review pooled 3 trials and found a better score, but that didn't hold up when any one trial was left out."
     },
     {
      "group": "Measured directly",
@@ -321,6 +361,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Measures of insulin resistance or serum androgen levels did not change for either group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43093337",
+     "doi": "10.3390/ph19111752",
+     "title": "Nutritional and Related Interventions for Metabolic Markers in Polycystic Ovary Syndrome: A Systematic Review and Exploratory Meta-Analysis.",
+     "first_author": "Vajna RZ",
+     "year": 2026,
+     "journal": "Pharmaceuticals (Basel)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "this was not robust to omitting any single trial",
      "funding_or_coi": null
     }
    ],
@@ -772,9 +824,9 @@
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "The newest and widest review found no clear weight loss, and we grade on that one. Two older reviews found a loss of about 2 pounds, and a third found nothing clear. Even in the newest review, the answer shifts if one trial is taken out, so this isn't fully settled.",
+   "grade_reason": "The newest review covering all adults found no clear weight loss, and we grade on that one. Two older reviews found a loss of about 2 pounds, and a third found nothing clear. Even in the newest review, the answer shifts if one trial is taken out, so this isn't fully settled.",
    "safety_label": null,
-   "effect_number": "Jafari 2025, standardized: -0.08 (95% CI -0.41 to 0.25), 16 comparisons. Older pools: -0.92 kg (-1.51 to -0.33) in Yazdanpanah 2020 and -1.02 kg (-1.66 to -0.38) in Mousavi 2020. Lira Neto 2025: -0.8 kg vs placebo, not significant. Namazi 2019: no significant change. Without one trial (Pishdad 2018), Jafari's result becomes -0.25 (-0.46 to -0.03).",
+   "effect_number": "Jafari 2025, standardized: -0.08 (95% CI -0.41 to 0.25), 16 comparisons. Older pools: -0.92 kg (-1.51 to -0.33) in Yazdanpanah 2020 and -1.02 kg (-1.66 to -0.38) in Mousavi 2020. Lira Neto 2025: -0.8 kg vs placebo, not significant. Namazi 2019: no significant change. Without one trial (Pishdad 2018), Jafari's result becomes -0.25 (-0.46 to -0.03). PCOS only: -0.47 kg (-0.80 to -0.15) in Xiaomei 2024.",
    "real_life": "Best case is about 2 pounds over 2 to 4 months. More likely, nothing.",
    "groups": [
     {
@@ -788,11 +840,15 @@
     {
      "group": "Cassia or Ceylon",
      "finding": "No clear weight loss with either one."
+    },
+    {
+     "group": "Women with PCOS",
+     "finding": "A 2024 review found about 1 pound less than without cinnamon. That's too little to notice."
     }
    ],
    "dose": "1 to 3 g a day in most trials",
    "duration": "8 to 16 weeks",
-   "plain_english": "Cinnamon won't help you lose weight. The newest review of the trials found no clear change on the scale. Older reviews found a pound or two at most.",
+   "plain_english": "Don't count on cinnamon to lose weight. The newest review of trials in all adults found no clear change on the scale. Older reviews found a pound or two at most.",
    "sources": [
     {
      "pmid": "40611215",
@@ -831,7 +887,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Two older reviews did find a small loss of about 2 pounds.",
+   "counter_evidence": "Two older reviews did find a small loss of about 2 pounds, and a 2024 review of women with PCOS found about 1.",
    "counter_sources": [
     {
      "pmid": "31800140",
@@ -855,6 +911,18 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "The pooled results showed that cinnamon administration significantly decreased BW (WMD: -1.02 kg, 95% CI: -1.66 to -0.38, P = 0.002)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39053085",
+     "doi": "10.1016/j.ejogrb.2024.07.032",
+     "title": "Effect of cinnamon as a Chinese herbal medicine on markers of cardiovascular risk in women with polycystic ovary syndrome: A systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Xiaomei Z",
+     "year": 2024,
+     "journal": "Eur J Obstet Gynecol Reprod Biol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "the pooled weighted mean difference (WMD) was -0.47 kg (95 % CI: -0.80 to -0.15, p < 0.001; I2 = 0.0 %)",
      "funding_or_coi": null
     }
    ],
@@ -1859,7 +1927,7 @@
   "upper_limit": "There's no official limit for cinnamon itself. For coumarin, Europe's daily limit is 0.1 mg per kg of body weight. For a 132-pound person that's about 1.5 to 2 grams a day of average cassia, but only about 0.6 grams of the strongest. The label won't tell you which you have. Ceylon has only traces.",
   "side_effects": "Mostly mild: upset stomach and allergic reactions. Cinnamon gum, candy, toothpaste and mouthwash can make your mouth sore if you're allergic to it. One man's body swelled with fluid on 1,000 mg a day, and it went away when he stopped. Never swallow a dry spoonful for a dare: doctors have warned that it can be breathed into the lungs.",
   "interactions": "Blood thinners: ask your doctor before you take more than food amounts. An 80-year-old man on the blood thinner dabigatran died of bleeding in his gut after 3 days of a boiled ginger and cinnamon drink. The ginger or the drug itself could be the cause. In a trial of 122 people on aspirin, one person bled in each group, with cinnamon or without. Diabetes medicine: cinnamon may add to it and push your sugar too low, so check more often and tell your doctor. Statins and other medicines that are hard on the liver: ask first, because of the coumarin in cassia. In a small trial, 6 grams a day of Ceylon cinnamon for 5 days didn't change levels of nicotine or the breast cancer drug letrozole.",
-  "talk_to_clinician_first": "You have liver disease or heart failure, or you take a blood thinner, medicine for diabetes, a statin or another medicine that can affect the liver. Surgery coming up: tell your surgeon. A 49-year-old man bled inside his belly after bowel cancer surgery, and his blood was slow to clot. He'd taken a tablespoon of Ceylon cinnamon a day for 10 months. The surgery itself can cause that bleeding, and Ceylon has very little coumarin, so the link isn't certain. Still, his doctors advise stopping herbal remedies 2 weeks before a planned operation. Pregnant or breastfeeding: stick to the amounts in food. We looked for safety studies of cinnamon supplements in pregnant women and found none.",
+  "talk_to_clinician_first": "You have liver disease or heart failure, or you take a blood thinner, medicine for diabetes, a statin or another medicine that can affect the liver. Surgery coming up: tell your surgeon. A 49-year-old man bled inside his belly after bowel cancer surgery, and his blood was slow to clot. He'd taken a tablespoon of Ceylon cinnamon a day for 10 months. The surgery itself can cause that bleeding, and Ceylon has very little coumarin, so the link isn't certain. Still, his doctors advise stopping herbal remedies 2 weeks before a planned operation. Pregnant or breastfeeding: stick to the amounts in food. We found no trial showing that cinnamon supplements are safe in pregnancy.",
   "sources": [
    {
     "pmid": "29661513",
@@ -2179,13 +2247,13 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "SAFETY: no opened source settles cinnamon supplements in pregnancy or breastfeeding. NCCIH's page is blocked here, so its advice was taken out. PubMed (19 hits) had rat, cell and unrelated studies only. \"Stick to the amounts in food\" is our caution.",
+  "SAFETY: no opened source settles cinnamon supplements in pregnancy or breastfeeding. NCCIH's page is blocked here, so its advice was taken out. PubMed had no safety trial: only animal and unrelated work, herb-use surveys (one from Morocco lists cinnamon among herbs used by women with birth complications) and a Swiss pilot of spices in gestational diabetes that looked at feasibility. \"Stick to the amounts in food\" is our caution.",
   "SAFETY: the coumarin sums are ours: 6 mg a day at 60 kg, divided by 3.0 mg/g (Iwata 2016) and 3.9 mg/g (Blahova 2012, mean of 60 Czech packages) for average cassia, and by 10 mg/g (Abraham 2011, Woehrlin 2010) for strong cassia. No measured US average was found.",
   "SAFETY: about 15 liver cases is 13 (Higaki 2018's abstract) plus Brancheau 2015 and Yesukumar 2025. Higaki's table lists 11, and it isn't clear if the 13 includes Higaki's own patient, so it could be 16. The older Japanese papers weren't opened.",
-  "Khan 2003 (10.2337/diacare.26.12.3215) is under an expression of concern. Pools that hold it: Jafari 2025 (table: cassia, fasting glucose, with its cholesterol and triglyceride results apparently in a separate 4-comparison pool) and Fateh 2024 (blood fats). Yu 2023's text doesn't name it. For de Moura 2025, Namazi 2019 and Leach 2012 only the abstract was seen, so they may hold it too.",
+  "Khan 2003 (10.2337/diacare.26.12.3215) is under an expression of concern. Pools that hold it: Jafari 2025 (table: cassia, fasting glucose, with its cholesterol and triglyceride results apparently in a separate 4-comparison pool) and Fateh 2024 (blood fats). Yu 2023's own trial table doesn't list it, so its unclear result is free of it. For de Moura 2025, Namazi 2019 and Leach 2012 only the abstract was seen, so they may hold it too.",
   "Jafari 2025's text says cassia lowered LDL and triglycerides; its Table 3 shows neither was clear (LDL -0.19, -0.60 to 0.21; triglycerides -0.23, -0.50 to 0.04). The table is used. Its Ceylon subgroup also leaves out two trials its own trial table lists as C. verum (Zare 2019, Neto 2021), and Neto reported lower fasting sugar than placebo.",
   "Amanak 2020 has a correction (PMID 33876922) with no abstract, so what it changed wasn't seen. Its cinnamon-against-placebo comparison has no test of its own in what was read; 5.4 vs 6.3 is counted as no clear win.",
-  "Body Weight is graded none because RUBRIC wants the main, newest pool clear of no effect. Jafari 2025 isn't, though it becomes so without Pishdad 2018. Yazdanpanah 2020 and Mousavi 2020 were clear of zero; Namazi 2019 wasn't.",
+  "Body Weight is graded none because RUBRIC wants the main, newest pool clear of no effect. Jafari 2025 isn't, though it becomes so without Pishdad 2018. Yazdanpanah 2020 and Mousavi 2020 were clear of zero; Namazi 2019 wasn't. A 2024 pool in PCOS only (Xiaomei, -0.47 kg) was clear of zero but trivial. A careful grader could give C, trivial.",
   "Repeat papers in Jafari 2025, matched on trial size and setting: Talaei/Mirmiran/Davari, Zare 2019/2020, Azimi 2014/2016, Ziegenfuss/Roussel. Tangvarasittichai 2015 and Sengsuk 2016 look like one Thai trial but aren't proven to be; Blood Glucose counts them once.",
   "SAFETY: the FDA lead list was last read on 2026-12-31 (page dated 2026-12-14). It keeps growing, so recheck the brand count and range before launch.",
   "SAFETY: the dry-cinnamon warning cites a Pediatrics paper (2013) of which only the title and index terms (aspiration pneumonia) could be seen.",
