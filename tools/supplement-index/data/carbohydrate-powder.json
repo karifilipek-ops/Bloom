@@ -22,7 +22,7 @@
    "grade_override": null,
    "grade_reason": "A review of 136 studies found a clear benefit, and it works best for efforts of 1 to 4 hours. It isn't an A because the gain is small overall, it fades out below about an hour, and trials that copied a real race, with fed athletes, were split down the middle.",
    "safety_label": null,
-   "effect_number": "Across 96 studies the standardized effect was 0.43 (0.35 to 0.51). By length: 0.15 under 1 hour (could be zero), 0.41 at 1 to 2 hours, 0.51 at 2 to 4 hours. In an older review of 50 studies, time trials improved by about 2% and time to exhaustion by about 15%.",
+   "effect_number": "Across 96 studies the standardized effect was 0.43 (0.35 to 0.51). By length: 0.15 under 1 hour (could be zero), 0.41 at 1 to 2 hours, 0.51 at 2 to 4 hours. In an older review of 50 studies, time trials improved by about 2% (7.5% when they came after a long steady effort) and time to exhaustion by about 15%.",
    "real_life": "About 2% in a time trial, or roughly 2 and a half minutes off a 2-hour race. In one study, 11 trained runners did a 5K after 2 hours of running. They finished in 19:54 with a regular carb drink and 21:05 with a placebo.",
    "groups": [
     {
@@ -1077,9 +1077,9 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "26 of the 94 trials we found said exercise felt easier, mostly in long sessions, and 64 found no difference. It isn't a D because the largest review, of 136 endurance studies, still ties carbs to lower effort when everything is combined.",
+   "grade_reason": "26 of the 94 trials we found said exercise felt easier, mostly in long sessions, and 64 found no difference. It isn't a D because several reviews that combine the trials, including the largest one of 136 endurance studies, do find lower effort.",
    "safety_label": null,
-   "effect_number": "A review of 136 endurance studies found clearly lower felt effort with carbs, but its summary gives no size. At high altitude, a review found ratings 0.77 points lower than with a placebo (0.09 to 1.83).",
+   "effect_number": "In soccer players, combined trials found carb and electrolyte drinks lowered felt effort by 0.56 on a standardized scale (0.13 to 0.99), but carbs alone didn't (0.03). A review of 136 endurance studies also found lower felt effort, but its summary gives no size. At high altitude, ratings were 0.77 points lower than with a placebo (0.09 to 1.83).",
    "real_life": "In a 3-hour run, 16 marathoners felt the last part was easier with carbs. In a simulated 90-minute soccer match, 22 players rated the end just as hard either way.",
    "groups": [
     {
@@ -1089,6 +1089,10 @@
     {
      "group": "Around an hour or less",
      "finding": "Usually no difference."
+    },
+    {
+     "group": "Basketball",
+     "finding": "No clear change in how hard play felt when trials were combined."
     },
     {
      "group": "Lifting",
@@ -1162,6 +1166,18 @@
      "read": "abstract",
      "finding_quote": "reduced RPE scores (MD = -0.77, 95% CrI: -1.83 to -0.09)",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "39972597",
+     "doi": "10.1080/15502783.2025.2467890",
+     "title": "Effects of different dietary supplements on athletic performance in soccer players: a systematic review and network meta-analysis.",
+     "first_author": "Luo H",
+     "year": 2025,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Compared with placebo, CHO_E was associated with a significant improvement in rating of perceived exertion (SMD: −0.56, 95% CrI: −0.99, −0.13).",
+     "funding_or_coi": null
     }
    ],
    "counter_evidence": "64 trials found no difference, including a soccer-match test of 22 players and a lifting study of 30 people. At rest, carbs made people feel more tired.",
@@ -1213,6 +1229,91 @@
      "read": "abstract",
      "finding_quote": "CHO administration was associated with higher levels of fatigue and less alertness compared with placebo within the first hour post-ingestion",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "43215971",
+     "doi": "10.1080/15502783.2026.2779920",
+     "title": "Effects of different dietary supplements on athletic performance in basketball players: a systematic review and Bayesian network meta-analysis.",
+     "first_author": "Xiao Z",
+     "year": 2026,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "No treatment-placebo interval excluded zero for perceived exertion, dribbling, shooting or muscle-damage markers.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "cognition",
+   "claim": "Cognition",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 37,
+   "studies_basis": "A review of 37 trials of glucose or table sugar against a placebo in healthy people. Its summary doesn't give the number of people. A second review of 10 trials looked at athletes.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "37 trials gave mixed results, and 24 of them had a high risk of bias in how people were assigned. Only one kind of memory test clearly improved.",
+   "safety_label": null,
+   "effect_number": "Remembering a word list right away: standardized effect 0.61 (0.20 to 1.02), and only in studies that compared separate groups. In 10 trials of athletes, reaction speed and accuracy didn't clearly change.",
+   "real_life": "Maybe a few more words recalled from a list. Nothing you'd notice at work.",
+   "groups": [
+    {
+     "group": "Word memory",
+     "finding": "The one bright spot: recalling a list right after hearing it."
+    },
+    {
+     "group": "Athletes during exercise",
+     "finding": "No clear effect on focus or quick decisions across 10 trials."
+    }
+   ],
+   "dose": "One drink of glucose or sugar",
+   "duration": "Tested soon after one drink",
+   "plain_english": "Sugar isn't a study aid. It might help you hold on to a word list for a moment, but most other thinking tests came back mixed, and many of the studies weren't tightly run.",
+   "sources": [
+    {
+     "pmid": "32585003",
+     "doi": "10.1093/nutrit/nuaa036",
+     "title": "Effect of glucose and sucrose on cognition in healthy humans: a systematic review and meta-analysis of interventional studies.",
+     "first_author": "García CR",
+     "year": 2021,
+     "journal": "Nutr Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Meta-analyses revealed a significantly positive effect of glucose compared with control, but only when a verbal performance test (immediate word recall) was used in parallel-design studies",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37637918",
+     "doi": "10.3389/fpsyg.2023.1183460",
+     "title": "Effects of carbohydrate drinks ingestion on executive function in athletes: a systematic review and meta-analysis.",
+     "first_author": "Yang J",
+     "year": 2023,
+     "journal": "Front Psychol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "the intake of carbohydrate drinks before or during exercise did not have a significant effect on the reduction of EF after exercise",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In 10 trials of athletes, carb drinks didn't clearly protect focus or decision speed after exercise.",
+   "counter_sources": [
+    {
+     "pmid": "37637918",
+     "doi": "10.3389/fpsyg.2023.1183460",
+     "title": "Effects of carbohydrate drinks ingestion on executive function in athletes: a systematic review and meta-analysis.",
+     "first_author": "Yang J",
+     "year": 2023,
+     "journal": "Front Psychol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "the intake of carbohydrate drinks before or during exercise did not have a significant effect on the reduction of EF after exercise",
+     "funding_or_coi": null
     }
    ]
   },
@@ -1221,8 +1322,8 @@
    "claim": "Sprint Performance",
    "type": "benefit",
    "applies_to": null,
-   "effect": "mixed",
-   "direction": "improves",
+   "effect": "none",
+   "direction": "neutral",
    "studies": 53,
    "studies_min": true,
    "studies_basis": "Counted by hand from PubMed: 53 trials that compared carbs with a placebo or water and timed sprints or measured short all-out efforts. 14 found a benefit, 6 were split and 33 found none. One is known only through a review. There are probably more. Some of the drinks also had electrolytes. Left out: carbs with caffeine or protein, and mouth rinses.",
@@ -1496,20 +1597,24 @@
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "C",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "14 of the 53 trials we found saw faster or stronger sprints, 6 were split and 33 found nothing. The gains tend to come late in a long game, not when you're fresh.",
+   "grade_reason": "33 of the 53 trials we found saw no sprint benefit, 14 did and 6 were split. Two reviews that combined trials in soccer and basketball players found no clear gain from carbs alone. The wins that do exist tend to come late in a long game.",
    "safety_label": null,
-   "effect_number": "In 16 soccer players, sprints averaged 2.50 seconds with carbs and 2.53 without over 90 minutes of running, about 1% faster. We found no pooled number for sprints.",
-   "real_life": "Maybe a small edge in the last quarter of a game. For a handful of fresh sprints, nothing you'd notice.",
+   "effect_number": "In soccer players, combined trials put carbs at 0.06 against a placebo on a standardized scale (0.24 faster to 0.37 slower), which is no clear change. The best single result: 16 soccer players averaged 2.50 seconds with carbs and 2.53 without over 90 minutes of running.",
+   "real_life": "For a handful of fresh sprints, nothing you'd notice. A few studies saw a small edge late in a long game.",
    "groups": [
     {
      "group": "By sport",
      "finding": "A 2015 review found no sprint benefit in 10 of 12 soccer, rugby and field hockey studies, but gains in 3 of 4 basketball studies. Most of its authors work for Gatorade's research institute."
     },
     {
+     "group": "With electrolytes",
+     "finding": "Also no clear gain. In soccer players, carb and electrolyte drinks leaned faster (0.30), but the range ran from 0.80 faster to 0.18 slower."
+    },
+    {
      "group": "Late in a game",
-     "finding": "The best case. 10 players sprinted faster in the fourth quarter of a basketball-style test and then ran 37% longer before giving out."
+     "finding": "The best case, though most trials didn't see it. 10 players sprinted faster in the fourth quarter of a basketball-style test and then ran 37% longer before giving out."
     },
     {
      "group": "Running low on fuel",
@@ -1526,8 +1631,32 @@
    ],
    "dose": "30 to 60 g an hour in most team-sport trials",
    "duration": "One game or session",
-   "plain_english": "Carbs won't make you faster off the line. They may help you keep your speed late in a long match or tournament, especially if you didn't eat well beforehand. For short sprint workouts, skip it.",
+   "plain_english": "Carbs won't make you faster off the line, and overall they don't clearly help sprints. A few studies saw players hold their speed better late in a long game, but most didn't. For short sprint workouts, skip it.",
    "sources": [
+    {
+     "pmid": "39972597",
+     "doi": "10.1080/15502783.2025.2467890",
+     "title": "Effects of different dietary supplements on athletic performance in soccer players: a systematic review and network meta-analysis.",
+     "first_author": "Luo H",
+     "year": 2025,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Compared with placebo, MGCC, MLT, CR_SB, and ARG were associated with a significant effect on decreasing sprint time",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43215971",
+     "doi": "10.1080/15502783.2026.2779920",
+     "title": "Effects of different dietary supplements on athletic performance in basketball players: a systematic review and Bayesian network meta-analysis.",
+     "first_author": "Xiao Z",
+     "year": 2026,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "all remaining treatment-placebo intervals included zero",
+     "funding_or_coi": null
+    },
     {
      "pmid": "26184303",
      "doi": "10.3390/nu7075249",
@@ -1587,10 +1716,7 @@
      "read": "abstract",
      "finding_quote": "Preexercise carbohydrate ingestion resulted in marked hypoglycemia (< 3.5 mmol · l(-1)) throughout the first quarter, coincident with impaired sprinting",
      "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "33 trials found no sprint benefit, including 18 academy soccer players who took 60 g before each half.",
-   "counter_sources": [
+    },
     {
      "pmid": "30507267",
      "doi": "10.1123/ijsnem.2018-0214",
@@ -1614,90 +1740,56 @@
      "read": "abstract",
      "finding_quote": "Drinking caloric sport beverages does not benefit recreational exercisers in a non-fasted state.",
      "funding_or_coi": null
-    },
-    {
-     "pmid": "24901305",
-     "doi": "10.1123/ijsnem.2013-0168",
-     "title": "Effect of carbohydrate or sodium bicarbonate ingestion on performance during a validated basketball simulation test.",
-     "first_author": "Afman G",
-     "year": 2014,
-     "journal": "Int J Sport Nutr Exerc Metab",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Preexercise carbohydrate ingestion resulted in marked hypoglycemia (< 3.5 mmol · l(-1)) throughout the first quarter, coincident with impaired sprinting",
-     "funding_or_coi": null
-    }
-   ]
-  },
-  {
-   "id": "cognition",
-   "claim": "Cognition",
-   "type": "benefit",
-   "applies_to": null,
-   "effect": "mixed",
-   "direction": "improves",
-   "studies": 37,
-   "studies_basis": "A review of 37 trials of glucose or table sugar against a placebo in healthy people. Its summary doesn't give the number of people. A second review of 10 trials looked at athletes.",
-   "participants": null,
-   "consistency": "low",
-   "quality": "serious_concerns",
-   "grade": "C",
-   "grade_override": null,
-   "grade_reason": "37 trials gave mixed results, and 24 of them had a high risk of bias in how people were assigned. Only one kind of memory test clearly improved.",
-   "safety_label": null,
-   "effect_number": "Remembering a word list right away: standardized effect 0.61 (0.20 to 1.02), and only in studies that compared separate groups. In 10 trials of athletes, reaction speed and accuracy didn't clearly change.",
-   "real_life": "Maybe a few more words recalled from a list. Nothing you'd notice at work.",
-   "groups": [
-    {
-     "group": "Word memory",
-     "finding": "The one bright spot: recalling a list right after hearing it."
-    },
-    {
-     "group": "Athletes during exercise",
-     "finding": "No clear effect on focus or quick decisions across 10 trials."
     }
    ],
-   "dose": "One drink of glucose or sugar",
-   "duration": "Tested soon after one drink",
-   "plain_english": "Sugar isn't a study aid. It might help you hold on to a word list for a moment, but most other thinking tests came back mixed, and many of the studies weren't tightly run.",
-   "sources": [
-    {
-     "pmid": "32585003",
-     "doi": "10.1093/nutrit/nuaa036",
-     "title": "Effect of glucose and sucrose on cognition in healthy humans: a systematic review and meta-analysis of interventional studies.",
-     "first_author": "García CR",
-     "year": 2021,
-     "journal": "Nutr Rev",
-     "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "Meta-analyses revealed a significantly positive effect of glucose compared with control, but only when a verbal performance test (immediate word recall) was used in parallel-design studies",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "37637918",
-     "doi": "10.3389/fpsyg.2023.1183460",
-     "title": "Effects of carbohydrate drinks ingestion on executive function in athletes: a systematic review and meta-analysis.",
-     "first_author": "Yang J",
-     "year": 2023,
-     "journal": "Front Psychol",
-     "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "the intake of carbohydrate drinks before or during exercise did not have a significant effect on the reduction of EF after exercise",
-     "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "In 10 trials of athletes, carb drinks didn't clearly protect focus or decision speed after exercise.",
+   "counter_evidence": "14 trials did find faster or stronger sprints, mostly late in long sessions or when people were low on fuel. A 2024 review of soccer studies also concluded that carbs before and during a match improve speed, but it didn't combine the results into one number.",
    "counter_sources": [
     {
-     "pmid": "37637918",
-     "doi": "10.3389/fpsyg.2023.1183460",
-     "title": "Effects of carbohydrate drinks ingestion on executive function in athletes: a systematic review and meta-analysis.",
-     "first_author": "Yang J",
-     "year": 2023,
-     "journal": "Front Psychol",
-     "type": "meta-analysis",
+     "pmid": "39519564",
+     "doi": "10.3390/nu16213731",
+     "title": "Influence of Carbohydrate Intake on Different Parameters of Soccer Players' Performance: Systematic Review.",
+     "first_author": "Pueyo M",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "CHO intake before and during the match improves speed and the number of sprints",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17986904",
+     "doi": "10.1249/mss.0b013e31814fb3e3",
+     "title": "The influence of carbohydrate-electrolyte ingestion on soccer skill performance.",
+     "first_author": "Ali A",
+     "year": 2007,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
      "read": "abstract",
-     "finding_quote": "the intake of carbohydrate drinks before or during exercise did not have a significant effect on the reduction of EF after exercise",
+     "finding_quote": "Sprint performance during the LIST was quicker in the CHO-E trial (2.50 +/- 0.13 vs 2.53 +/- 0.13 s, P < 0.01).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11932585",
+     "doi": "10.1097/00005768-200204000-00025",
+     "title": "Carbohydrates and physical/mental performance during intermittent exercise to fatigue.",
+     "first_author": "Welsh RS",
+     "year": 2002,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CHO ingestion resulted in a 37% longer run time to fatigue and faster 20-m sprint time during QTR-4 (P < 0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "9813876",
+     "doi": "10.1097/00005768-199811000-00011",
+     "title": "Effect of carbohydrate ingestion on sprint performance following continuous and intermittent exercise.",
+     "first_author": "Sugiura K",
+     "year": 1998,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "indicated higher sprint performance compared with P (mean power of CON trials: 614.3 +/- 23.3 W vs 574.0 +/- 22.7 W, P < 0.001",
      "funding_or_coi": null
     }
    ]
@@ -2611,8 +2703,8 @@
  "safety": {
   "upper_limit": "There's no set limit for carbs. During exercise, going past 90 g an hour hasn't been shown to help and is harder on your stomach unless you've trained for it. Outside of long training, treat it like any sugary food. The newest US guidelines, released in January 2026, say to limit added sugar at each meal.",
   "side_effects": "Stomach trouble is the main one: bloating, cramps, nausea or a rush to the bathroom. In 10-mile runs with a lot of gels (60 g an hour or more), most people had mild symptoms, but about 10% to 20% had serious ones. Start low and practice. Some people get a short dip in blood sugar if they take a lot in the hour or so before exercise. Teeth: a review of 4 studies in 567 athletes didn't find that sports drinks alone wear down enamel, though one study of swimmers did, and the evidence is thin.",
-  "interactions": "If you take insulin or a diabetes pill that can cause lows (a sulfonylurea or a meglitinide), exercise can push your blood sugar too low. Carry fast carbs, and work out carbs and doses with your diabetes team, because carbs also raise your sugar when you don't need them. If you take acarbose or miglitol, treat a low with plain glucose, not a gel, maltodextrin or table sugar. These drugs slow the breakdown of starches and table sugar, so those work too slowly. Tested athletes: supplements sold in the US still turn up with banned substances in them. Pick a product that's been third-party tested.",
-  "talk_to_clinician_first": "Check with your doctor first if you have any kind of diabetes, including diabetes in pregnancy, or get low blood sugar. If you're pregnant, ask before using these. We found no studies of them for exercise in pregnancy, and with diabetes in pregnancy, simple carbs push blood sugar up more after you eat. If you have hereditary fructose intolerance, don't use anything with fructose or table sugar (sucrose), which rules out a lot of gels and drinks. The only treatment is avoiding both, so read every label. If you have hypokalemic periodic paralysis, a rare condition that causes sudden weakness, big carb loads and rest after exercise are known triggers. For kids, keep sports drinks occasional. Pediatricians warn that having them often can raise the risk of obesity. Keep gels and chews away from toddlers. Choking on food is a real danger at age 3 and under, and the American Heart Association says to avoid added sugar before age 2.",
+  "interactions": "If you take insulin or a diabetes pill that can cause lows (a sulfonylurea or a meglitinide), exercise can push your blood sugar too low. Carry fast carbs, and work out carbs and doses with your diabetes team, because carbs also raise your sugar when you don't need them. If you take acarbose or miglitol, treat a low with pure glucose, such as glucose tablets or a glucose gel made for lows. Don't count on an energy gel, maltodextrin or table sugar. These drugs slow the breakdown of starches and table sugar, so those can work too slowly. Tested athletes: supplements sold in the US still turn up with banned substances in them. Pick a product that's been third-party tested.",
+  "talk_to_clinician_first": "Check with your doctor first if you have any kind of diabetes, including diabetes in pregnancy, or get low blood sugar. If you're pregnant, ask before using these. We found no studies of them for exercise in pregnancy, and with diabetes in pregnancy, simple carbs push blood sugar up more after you eat, so the advice is to limit sweetened foods and drinks. Some gels also have caffeine, so check the label. If you have hereditary fructose intolerance, don't use anything with fructose or table sugar (sucrose), which rules out a lot of gels and drinks. The only treatment is avoiding both, so read every label. If you have hypokalemic periodic paralysis, a rare condition that causes sudden weakness, big carb loads and rest after exercise are known triggers. For kids, keep sports drinks occasional. Pediatricians warn that having them often can raise the risk of obesity. Keep gels and chews away from toddlers. Choking on food is a real danger at age 3 and under, and the American Heart Association says to avoid added sugar before age 2.",
   "sources": [
    {
     "pmid": "42968311",
@@ -2780,6 +2872,30 @@
     "type": "guideline",
     "read": "full_text",
     "finding_quote": "Simple carbohydrates will result in higher postmeal excursions.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41358885",
+    "doi": "10.2337/dc26-S015",
+    "title": "15. Management of Diabetes in Pregnancy: Standards of Care in Diabetes-2026.",
+    "first_author": "American Diabetes Association Professional Practice Committee for Diabetes*",
+    "year": 2026,
+    "journal": "Diabetes Care",
+    "type": "guideline",
+    "read": "full_text",
+    "finding_quote": "Processed foods, fatty red meat, and sweetened foods and beverages should be limited.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "34291426",
+    "doi": "10.1007/s40279-021-01521-x",
+    "title": "Effects of Caffeine on Resistance Exercise: A Review of Recent Research.",
+    "first_author": "Grgic J",
+    "year": 2021,
+    "journal": "Sports Med",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Alternate caffeine sources such as caffeinated chewing gum, gel, and coffee are also ergogenic for resistance exercise performance.",
     "funding_or_coi": null
    },
    {
@@ -3000,8 +3116,8 @@
  "unsure": [
   "SAFETY: the miglitol label couldn't be opened. The page's advice rests on the drug being in the same class as acarbose (American Diabetes Association: pure glucose only) and on a trial where miglitol blunted the blood sugar rise from a table sugar drink (PMID 1884880).",
   "Endurance is a small effect: 0.43 overall and about 2% in time trials don't clearly pass the lines in the rubric. Only 2 to 4 hours touches moderate (0.51). B stays because consistency is moderate.",
-  "Fatigue is a close call between C and D. 64 of 94 trials (68%) found nothing, which is past two thirds. It stays mixed because the 136-study review reports a clear pooled drop in felt effort. The size of that drop is only in the full paper, which couldn't be opened. If it turned out to be trivial, the letter would still be C.",
-  "Sprint Performance is a close call too: 33 of 53 trials (62%) found nothing, just short of two thirds, and there is no pooled number.",
+  "Fatigue is a close call between C and D. 64 of 94 trials (68%) found nothing, past two thirds, but the rubric's `none` also needs no clear pooled benefit, and three poolings show one: 136 endurance studies (size only in the full paper, not opened), altitude (0.77 points) and carb-electrolyte drinks in soccer (0.56). Carbs alone in soccer (0.03) and the basketball pooling show none.",
+  "Sprint Performance moved from C to D at second reading. 33 of 53 trials (62%) are null, short of two thirds, but every pooled result found includes zero (soccer 0.06 for carbs alone and -0.30 with electrolytes; basketball; explosive power in warm conditions, 0.18), which is the rubric's other route to `none`. An expert could still argue C for late-game sprints.",
   "Sprint and Fatigue counts are floors and come mostly from abstracts. A trial was called a benefit only if the abstract reported a clear difference against the comparison drink.",
   "Muscle Endurance: the pooled volume result favors carbs (0.61), but most single trials are null and the certainty was rated low, so it is mixed. Nine trials are known only through the two reviews.",
   "The 2025 to 2030 US guidelines themselves couldn't be opened, so the page gives no gram figure for added sugar.",
@@ -3077,6 +3193,11 @@
    "tool": "WebFetch",
    "query": "FDA added sugars page; CDC choking hazards page",
    "results": "opened; not cited because they have no DOI"
+  },
+  {
+   "tool": "PubMed and OpenAlex",
+   "query": "second reading: carbohydrate AND (sprint OR repeated sprint OR soccer OR basketball) AND (meta-analysis OR network meta-analysis OR systematic review)",
+   "results": "soccer network meta-analysis (PMID 39972597) and basketball network meta-analysis (PMID 43215971) read in full; 2024 soccer systematic review (PMID 39519564); no pooled result favoring swallowed carbs alone for sprints"
   }
  ]
 }

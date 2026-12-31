@@ -366,5 +366,103 @@
    "matters": false
   }
  ],
- "grades": "All ten letters hold. Endurance stays B for longer efforts too, but its effect word should be small, not moderate. Sprint C is the closest call: about 58% of trials null, against a line of about two thirds for D."
+ "grades": "All ten letters hold. Endurance stays B for longer efforts too, but its effect word should be small, not moderate. Sprint C is the closest call: about 58% of trials null, against a line of about two thirds for D.",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "ADA 2026 and ACSM support it. Wording fixed: ADA lists glucose gels as a valid treatment, so 'not a gel' became 'not an energy gel', and pure glucose is named. The miglitol label itself wasn't opened.",
+   "evidence_pmids": [
+    "41358894",
+    "35029593",
+    "3286212",
+    "1884880"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "Pregnancy, toddler and added-sugar lines match the sources. Added ADA's advice to limit sweetened foods and drinks and a caffeine label check. No study of these products for exercise in pregnancy turned up.",
+   "evidence_pmids": [
+    "41358885",
+    "20176668",
+    "27550974",
+    "34291426"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "The count is now 94 (26 benefit, 4 split, 64 none) and tallies with the list. C holds: `none` needs about two thirds null and no clear pooled benefit, and three poolings show a benefit.",
+   "evidence_pmids": [
+    "37449467",
+    "41262729",
+    "39972597",
+    "43215971"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "No benefit shown past 90 g an hour; the page no longer states the unsupported figures.",
+   "evidence_pmids": [
+    "42968311"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "partly",
+   "why": "A gain in warm conditions holds (0.45), but it rests on 15 endurance studies, not all 21 in the review. The page already says 15.",
+   "evidence_pmids": [
+    "42884651"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "partly",
+   "why": "The count of 53 (14 benefit, 6 split, 33 none) holds. The letter doesn't: every pooled result found includes zero and over half the trials are null, so mixed C became none D, as the blind reader graded it.",
+   "evidence_pmids": [
+    "39972597",
+    "43215971",
+    "42884651",
+    "26184303",
+    "39519564"
+   ]
+  },
+  {
+   "id": "c7",
+   "verdict": "confirmed",
+   "why": "27 trials (8 benefit, 3 split, 16 none). Pooled 0.61 (0.11 to 1.11) with low certainty and mostly null trials keeps it mixed C.",
+   "evidence_pmids": [
+    "35809162"
+   ]
+  },
+  {
+   "id": "endurance-effect",
+   "verdict": "confirmed",
+   "why": "Small, B. 0.43 overall and about 2% in time trials; only 2 to 4 hours reaches 0.51. Added that time trials after a long steady effort improved 7.5%. The page says plainly who gains and who doesn't.",
+   "evidence_pmids": [
+    "34959776",
+    "21411610",
+    "37449467"
+   ]
+  },
+  {
+   "id": "recovery",
+   "verdict": "confirmed",
+   "why": "B, moderate: 45 trials, 4.0% (3.2 to 4.7).",
+   "evidence_pmids": [
+    "29098657"
+   ]
+  },
+  {
+   "id": "f9-f12",
+   "verdict": "confirmed",
+   "why": "Calorie-matched wording, the 88-trial review as counter-evidence, the dose note on diabetes pills and the electrolyte note are all on the page and match their sources.",
+   "evidence_pmids": [
+    "35809162",
+    "21846165"
+   ]
+  }
+ ]
 }

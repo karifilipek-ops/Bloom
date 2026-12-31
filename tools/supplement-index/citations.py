@@ -6,7 +6,7 @@ import json, os, pathlib, re, sys, time, unicodedata, urllib.parse, urllib.reque
 H = pathlib.Path(__file__).resolve().parent; CACHE = pathlib.Path(os.environ.get("CITATIONS_CACHE", "/tmp/citations-cache.json"))
 got = json.loads(CACHE.read_text()) if CACHE.exists() else {}
 def flat(t):
-    t = re.sub(r"<[^>]+>", "", html.unescape(html.unescape(t or "")))
+    t = re.sub(r"</?(?:[ibpu]|h\d|su[bp]|em|strong|span|br|italic|bold)\b[^<>]*>", "", html.unescape(html.unescape(t or "")))
     t = unicodedata.normalize("NFKD", t.replace("ß", "ss").replace("ø", "o").replace("Ø", "O").replace("ł", "l").replace("Ł", "L").replace("ı", "i").replace("æ", "ae"))
     return re.sub(r"[^a-z0-9]+", "", "".join(c for c in t if not unicodedata.combining(c)).lower())
 def walk(o, p):
