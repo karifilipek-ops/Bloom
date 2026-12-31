@@ -829,5 +829,351 @@
    "matters": "low once the line is cut"
   }
  ],
- "grades": "All letters hold, including Erectile Function B and Menopause Symptoms B. Blood Glucose stays C but its effect should be mixed. Add one row: Mania, Caution."
+ "grades": "All letters hold, including Erectile Function B and Menopause Symptoms B. Blood Glucose stays C but its effect should be mixed. Add one row: Mania, Caution.",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Four reports exist: long QT, two of atrial fibrillation, one of fast pulse with extra beats.",
+   "evidence_pmids": [
+    "20888003",
+    "26045681",
+    "41377791",
+    "15385077"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "Count of four single reports is right.",
+   "evidence_pmids": [
+    "20888003",
+    "26045681",
+    "41377791",
+    "15385077"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "Each case matches its source.",
+   "evidence_pmids": [
+    "20888003",
+    "26045681",
+    "41377791",
+    "15385077"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "Both the trial signal and the worst case concern QT.",
+   "evidence_pmids": [
+    "11978148",
+    "20888003"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "Wording claims no cause.",
+   "evidence_pmids": [
+    "20888003",
+    "41377791"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "confirmed",
+   "why": "Panax-only pool and largest trial are null, the mixed-species pool is not. Mixed, C.",
+   "evidence_pmids": [
+    "35509826",
+    "33201232"
+   ]
+  },
+  {
+   "id": "c7",
+   "verdict": "confirmed",
+   "why": "401 people, 6 months, no difference in fasting sugar.",
+   "evidence_pmids": [
+    "33201232"
+   ]
+  },
+  {
+   "id": "c8",
+   "verdict": "confirmed",
+   "why": "The 7 mg/dL figure isn't for Panax ginseng alone.",
+   "evidence_pmids": [
+    "35745129"
+   ]
+  },
+  {
+   "id": "c9",
+   "verdict": "confirmed",
+   "why": "Same evidence as c6.",
+   "evidence_pmids": [
+    "33201232",
+    "35509826"
+   ]
+  },
+  {
+   "id": "c10",
+   "verdict": "partly",
+   "why": "Three reports, not four: the atorvastatin case was readable only as a title and is out.",
+   "evidence_pmids": [
+    "30186097",
+    "20332334",
+    "23092794"
+   ]
+  },
+  {
+   "id": "c11",
+   "verdict": "partly",
+   "why": "As c10. Also reworded: bilirubin rose a little in the 2020 review, so 'liver tests stayed normal' was too strong.",
+   "evidence_pmids": [
+    "30186097",
+    "32379697"
+   ]
+  },
+  {
+   "id": "c12",
+   "verdict": "confirmed",
+   "why": "The healthy woman is in. The page now says the report doesn't name the kind of ginseng.",
+   "evidence_pmids": [
+    "30186097"
+   ]
+  },
+  {
+   "id": "c13",
+   "verdict": "partly",
+   "why": "Water pills and atorvastatin stay out. Added sleeping pills and sedatives, which the same abstract names. 'Phenelzine above all' cut: no source ranks it. Lamotrigine is now 'one probable' reaction.",
+   "evidence_pmids": [
+    "10675182",
+    "30659561",
+    "25756365",
+    "22864323"
+   ]
+  },
+  {
+   "id": "c14",
+   "verdict": "confirmed",
+   "why": "Mania and the rash finding are in. Cut the ginseng worker's asthma: that's from work, not from taking it.",
+   "evidence_pmids": [
+    "30034348",
+    "33201232"
+   ]
+  },
+  {
+   "id": "c15",
+   "verdict": "confirmed",
+   "why": "Depression, bipolar and child wording fit the sources.",
+   "evidence_pmids": [
+    "30034348",
+    "12086230"
+   ]
+  },
+  {
+   "id": "c16",
+   "verdict": "confirmed",
+   "why": "Five cases in the 2018 review, starting 10 days to 2 months in. No trial, so 0 studies is right. Caution, not Harm: cause can't be proven.",
+   "evidence_pmids": [
+    "30034348",
+    "26457296",
+    "26045681",
+    "12086230"
+   ]
+  },
+  {
+   "id": "c17",
+   "verdict": "confirmed",
+   "why": "-7 against -1, p = 0.033.",
+   "evidence_pmids": [
+    "34578969"
+   ]
+  },
+  {
+   "id": "c18",
+   "verdict": "confirmed",
+   "why": "Follows c17.",
+   "evidence_pmids": [
+    "34578969"
+   ]
+  },
+  {
+   "id": "c19",
+   "verdict": "partly",
+   "why": "438 people and the partial gain are right. The same abstract says low white cells (neutropenia) were more common on ginseng, so that is now on the page.",
+   "evidence_pmids": [
+    "32172198"
+   ]
+  },
+  {
+   "id": "c20",
+   "verdict": "confirmed",
+   "why": "Follows c17.",
+   "evidence_pmids": [
+    "34578969"
+   ]
+  },
+  {
+   "id": "c21",
+   "verdict": "confirmed",
+   "why": "Counted. The abstract gives 17.17 to 18.59 inside the ginseng group only, so the page now says it isn't clear that this beat placebo.",
+   "evidence_pmids": [
+    "23254461"
+   ]
+  },
+  {
+   "id": "c22",
+   "verdict": "confirmed",
+   "why": "Both report no change in testosterone.",
+   "evidence_pmids": [
+    "16855773",
+    "37652660"
+   ]
+  },
+  {
+   "id": "c23",
+   "verdict": "confirmed",
+   "why": "Follows c22.",
+   "evidence_pmids": [
+    "16855773",
+    "37652660"
+   ]
+  },
+  {
+   "id": "c24",
+   "verdict": "confirmed",
+   "why": "Follows c22.",
+   "evidence_pmids": [
+    "16855773",
+    "37652660"
+   ]
+  },
+  {
+   "id": "c25",
+   "verdict": "confirmed",
+   "why": "Shin: sexual desire beat placebo. Pilehvari: total sexual function score and orgasm, borderline p values.",
+   "evidence_pmids": [
+    "37652660",
+    "38333335"
+   ]
+  },
+  {
+   "id": "c26",
+   "verdict": "confirmed",
+   "why": "Follows c25.",
+   "evidence_pmids": [
+    "37652660",
+    "38333335"
+   ]
+  },
+  {
+   "id": "c27",
+   "verdict": "confirmed",
+   "why": "Two womb bleeding reports and one heart surgery bleed.",
+   "evidence_pmids": [
+    "28784871",
+    "26045681",
+    "15385077"
+   ]
+  },
+  {
+   "id": "c28",
+   "verdict": "partly",
+   "why": "The abstract says two women bled and 32 took part (28 finished). It doesn't say the two were among the 28, so '2 of 28' is now 'two women in a 32-woman trial'.",
+   "evidence_pmids": [
+    "20141583",
+    "28784871"
+   ]
+  },
+  {
+   "id": "c29",
+   "verdict": "confirmed",
+   "why": "Matches the abstracts.",
+   "evidence_pmids": [
+    "28732813",
+    "28784871"
+   ]
+  },
+  {
+   "id": "c30",
+   "verdict": "refused",
+   "why": "The valve clot report could be read only as a title, so it stays off the page. Replaced by the two people whose clotting test went too high.",
+   "evidence_pmids": [
+    "22864323"
+   ]
+  },
+  {
+   "id": "grade: Cognition",
+   "verdict": "confirmed",
+   "why": "Reviewer D, page C. The pool is null, but the trials split (3 gain, 9 partial, 3 none): mixed is C. Close call.",
+   "evidence_pmids": [
+    "39474788"
+   ]
+  },
+  {
+   "id": "grade: Bleeding",
+   "verdict": "confirmed",
+   "why": "Reviewer Unclear, page Caution. Reports of real harm put it at Caution under the rubric.",
+   "evidence_pmids": [
+    "20141583",
+    "28784871",
+    "15385077",
+    "28732813"
+   ]
+  },
+  {
+   "id": "grade: Erectile Function",
+   "verdict": "confirmed",
+   "why": "B holds: 3.52 and 2.39 points, over 2 and under 5. The page says it's below the reviewers' 4-point bar.",
+   "evidence_pmids": [
+    "33871063"
+   ]
+  },
+  {
+   "id": "grade: Menopause Symptoms",
+   "verdict": "confirmed",
+   "why": "B holds: -0.40 (-0.73 to -0.07), 4 of 6 trials beat placebo. Close call, the largest trial found only a hint.",
+   "evidence_pmids": [
+    "35691259"
+   ]
+  },
+  {
+   "id": "F16 / row Urinary Symptoms",
+   "verdict": "refused",
+   "why": "Row removed. One trial, company-supplied, of red ginseng oil, a different product. The trial still counts under Libido and Testosterone.",
+   "evidence_pmids": [
+    "37652660"
+   ]
+  },
+  {
+   "id": "own: Cognition and Memory",
+   "verdict": "partly",
+   "why": "All 6 Memory trials also count under Cognition. Both rows stay, the overlap is stated, and Cognition no longer retells the memory scores.",
+   "evidence_pmids": [
+    "39474788",
+    "38931306"
+   ]
+  },
+  {
+   "id": "own: Blood Clots, lung clot group",
+   "verdict": "refused",
+   "why": "Removed. The man wasn't on warfarin, the row's group, and the abstract says his ginseng use didn't pose a risk factor.",
+   "evidence_pmids": [
+    "23760126"
+   ]
+  },
+  {
+   "id": "own: 'no trial' and 'only' lines",
+   "verdict": "partly",
+   "why": "Viagra, strength and soreness lines now say what we found. New searches turned up only mixes and purified parts, plus a 2024 roundup that credits ginseng for soreness, now shown as counter-evidence.",
+   "evidence_pmids": [
+    "27912940",
+    "40496046",
+    "27266702",
+    "37460208"
+   ]
+  }
+ ]
 }

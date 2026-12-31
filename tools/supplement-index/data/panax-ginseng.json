@@ -284,7 +284,7 @@
     },
     {
      "group": "People with cancer",
-     "finding": "Split. 250 mg a day helped in a trial of 65 people who'd had a digestive system cancer. 800 mg a day did no better than placebo in 112 people with advanced cancer. The largest trial, 438 people on chemo, found gains on only some scores with 2,000 mg a day."
+     "finding": "Split. 250 mg a day helped in a trial of 65 people who'd had a digestive system cancer. 800 mg a day did no better than placebo in 112 people with advanced cancer. The largest trial, 438 people on chemo, found gains on only some scores with 2,000 mg a day. In the chemo trial, low white blood cells were more common on ginseng, so ask your cancer team first."
     },
     {
      "group": "Mentally draining tasks",
@@ -2490,7 +2490,7 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Only two trials measured strength. A 12-week one found no gain. The other looked at how fast strength came back after hard squats, not at getting stronger.",
+   "grade_reason": "We found only two trials that measured strength. A 12-week one found no gain. The other looked at how fast strength came back after hard squats, not at getting stronger.",
    "safety_label": null,
    "effect_number": "No pooled number. 12 weeks of training with or without 500 mg a day of leaf extract: no difference in strength.",
    "real_life": "People who trained for 12 weeks got no stronger with ginseng than with placebo.",
@@ -2506,7 +2506,7 @@
    ],
    "dose": "500 mg of extract a day",
    "duration": "8 days to 12 weeks",
-   "plain_english": "There's no good sign that ginseng makes you stronger. Only one proper trial has looked, and it found nothing.",
+   "plain_english": "There's no good sign that ginseng makes you stronger. We found one trial that tested it alongside training, and people got no stronger than on placebo.",
    "sources": [
     {
      "pmid": "29719466",
@@ -2686,7 +2686,7 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Only two small trials asked about soreness, and they disagree. That's too little to go on.",
+   "grade_reason": "We found only two small trials that asked about soreness, and they disagree. That's too little to go on.",
    "safety_label": null,
    "effect_number": "No pooled number. One trial found less soreness at 24 hours, one found no difference.",
    "real_life": "One trial found people less sore the day after lifting. Another found trained athletes just as sore as on placebo.",
@@ -2702,7 +2702,7 @@
    ],
    "dose": "160 to 960 mg a day of a fermented extract in one trial",
    "duration": "8 days to 2 weeks",
-   "plain_english": "Nobody can say yet. Two small trials looked, and they gave opposite answers.",
+   "plain_english": "It's too early to say. We found two small trials, and they gave opposite answers.",
    "sources": [
     {
      "pmid": "29535582",
@@ -2729,7 +2729,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2024 review of lifting studies found conflicting results on soreness.",
+   "counter_evidence": "A 2024 review of lifting studies found conflicting results on soreness. A 2024 roundup of reviews lists ginseng among supplements that reduce soreness.",
    "counter_sources": [
     {
      "pmid": "38888561",
@@ -2741,6 +2741,18 @@
      "type": "systematic review",
      "read": "abstract",
      "finding_quote": "Conflicting evidence was evident in markers of muscle damage, muscle function and muscle soreness.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37460208",
+     "doi": "10.1093/nutrit/nuad078",
+     "title": "Nutritional interventions for exercise-induced muscle damage: an umbrella review of systematic reviews and meta-analyses of randomized trials.",
+     "first_author": "Talebi S",
+     "year": 2024,
+     "journal": "Nutrition reviews",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "l-carnitine, curcumin, ginseng, polyphenols, and anthocyanins for reducing muscle soreness, all with moderate certainty of evidence",
      "funding_or_coi": null
     }
    ]

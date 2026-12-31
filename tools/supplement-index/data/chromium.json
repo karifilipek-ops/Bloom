@@ -14,15 +14,15 @@
    "effect": "mixed",
    "direction": "improves",
    "studies": 26,
-   "studies_basis": "Counted by hand: randomized trials of chromium by itself in people with type 2 diabetes that reported fasting blood sugar or HbA1c (a 3-month average). 8 beat the comparison group and 18 didn't. In 4 of the 18, sugar fell in the chromium group but the summary gives no direct comparison with placebo, so they don't count as a win. Guimarães published the same trial twice, so it counts once. Left out: Sherman 1968 and Hunt 1985 (no results we could open), Vrtovec 2005 (heart tracing trial), Mahmoud 2026 (sugar spikes after steroid shots), and trials that mixed chromium with something else. The pooled number is from Asbaghi 2020, which covered 28 trials.",
+   "studies_basis": "Counted by hand: randomized trials of chromium by itself in people with type 2 diabetes that reported fasting blood sugar or HbA1c (a 3-month average). 7 beat the comparison group and 19 didn't. In 5 of the 19, sugar fell in the chromium group but the summary gives no direct comparison with placebo, so they don't count as a win. Guimarães published the same trial twice, so it counts once. Left out: Sherman 1968 and Hunt 1985 (no results we could open), Vrtovec 2005 (heart tracing trial), Mahmoud 2026 (sugar spikes after steroid shots), and trials that mixed chromium with something else. The pooled number is from Asbaghi 2020, which covered 28 trials.",
    "participants": null,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Reviews disagree. Several, the largest included, find a drop in people with type 2 diabetes, two find none, and only 8 of the 26 trials we counted beat the comparison group. The bigger drops tend to come from weaker studies.",
+   "grade_reason": "Reviews disagree. Several, the largest included, find a drop in people with type 2 diabetes. One finds none at all, and another finds no change in fasting sugar. Only 7 of the 26 trials we counted beat the comparison group, and the bigger drops tend to come from weaker studies.",
    "safety_label": null,
-   "effect_number": "Type 2 diabetes: fasting glucose -19.0 mg/dL (95% CI -36.2 to -1.9; 28 trials, I2 99.8%) and HbA1c -0.71 points (-1.19 to -0.23) in Asbaghi 2020. Other reviews: about -18 mg/dL (-0.99 mmol/L, 28 trials, Huang 2018), no clear change in fasting glucose (10 trials, Zhao 2022), and SMD 0.02 (-0.12 to 0.16; 16 trials, with or without diabetes, Bailey 2014). Overweight people: -1.60 mg/dL (-3.28 to 0.07).",
+   "effect_number": "Type 2 diabetes: fasting glucose -19.0 mg/dL (95% CI -36.2 to -1.9; 28 trials, I2 99.8%) and HbA1c -0.71 points (-1.19 to -0.23) in Asbaghi 2020. Other reviews: about -18 mg/dL (-0.99 mmol/L, 28 trials, Huang 2018), no clear change in fasting glucose but lower HbA1c (10 trials, Zhao 2022), and SMD 0.02 (-0.12 to 0.16; 16 trials, with or without diabetes, Bailey 2014). Overweight people: -1.60 mg/dL (-3.28 to 0.07).",
    "real_life": "Reviews put the average drop near 19 mg/dL in type 2 diabetes, but most single trials didn't beat placebo. You might see nothing.",
    "groups": [
     {
@@ -179,7 +179,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2014 review built to avoid the flaws of earlier ones found no effect with or without diabetes. A 2022 review of 10 trials found no change in fasting sugar. A 2016 review found only 5 of 20 trials reached the fasting sugar goal and saw little reason to recommend it. A 41-trial review found bigger effects in the weaker studies.",
+   "counter_evidence": "A 2014 review built to avoid the flaws of earlier ones found no effect with or without diabetes. A 2022 review of 10 trials found no change in fasting sugar, though HbA1c did fall. A 2016 review found only 5 of 20 trials reached the fasting sugar goal and saw little reason to recommend it. A 41-trial review found bigger effects in the weaker studies.",
    "counter_sources": [
     {
      "pmid": "24293356",
@@ -303,8 +303,8 @@
     },
     {
      "pmid": "16873787",
-     "who": "Martin 2006 (added to a diabetes pill, 3-month average sugar)",
-     "result": "benefit"
+     "who": "Martin 2006 (added to a diabetes pill, better than at the start, no direct comparison given)",
+     "result": "none"
     },
     {
      "pmid": "16784965",
@@ -568,13 +568,13 @@
    "effect": "mixed",
    "direction": "improves",
    "studies": 23,
-   "studies_basis": "Counted by hand: randomized trials of chromium by itself that measured insulin sensitivity or insulin resistance. 7 beat the comparison group, 2 were split and 14 found no clear difference. Three PCOS trials (Jamilian 2015, 2016 and 2020) are left out because their journals published formal warnings about them. The pooled numbers are from Asbaghi 2020 and Monfared 2025.",
+   "studies_basis": "Counted by hand: randomized trials of chromium by itself that measured insulin sensitivity or insulin resistance. 6 beat the comparison group, 1 was split and 16 found no clear difference. In 5 of the 16, insulin resistance looked better on chromium, but the summary gives no direct comparison with placebo. Three PCOS trials (Jamilian 2015, 2016 and 2020) are left out because their journals published formal warnings about them. The pooled numbers are from Asbaghi 2020 and Monfared 2025.",
    "participants": null,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Trials split. Most of the good results are in people with diabetes, PCOS or fatty liver, and two of the seven wins come from a research group with other papers under a formal warning. The trials that used the most careful insulin tests found no change.",
+   "grade_reason": "Pooled reviews find a gain, but only 6 of the 23 trials we counted beat the comparison group. Most of the good results are in people with diabetes, PCOS or fatty liver, and two of the six wins come from a research group with other papers under a formal warning. Most trials that used the most careful insulin tests found no change.",
    "safety_label": null,
    "effect_number": "HOMA-IR, a score of insulin resistance: -1.53 (95% CI -2.35 to -0.72) in type 2 diabetes and -0.26 (-0.48 to -0.03) in overweight people, which is under the line we count as worth having.",
    "real_life": "In type 2 diabetes the average gain is worth having, but it isn't reliable. In healthy people, expect nothing.",
@@ -594,7 +594,7 @@
    ],
    "dose": "50 to 1,000 mcg a day",
    "duration": "8 weeks to 6 months",
-   "plain_english": "Chromium is sold as a helper for insulin, the hormone that moves sugar out of your blood. In people with type 2 diabetes or PCOS some trials back that up. In healthy or simply overweight people, the careful trials found no real change.",
+   "plain_english": "Chromium is sold as a helper for insulin, the hormone that moves sugar out of your blood. In people with type 2 diabetes or PCOS pooled trials back that up, but most single trials don't. In healthy or simply overweight people, the careful trials found no real change.",
    "sources": [
     {
      "pmid": "32730903",
@@ -621,15 +621,15 @@
      "funding_or_coi": null
     },
     {
-     "pmid": "16873787",
-     "doi": "10.2337/dc06-0254",
-     "title": "Chromium picolinate supplementation attenuates body weight gain and increases insulin sensitivity in subjects with type 2 diabetes.",
-     "first_author": "Martin J",
-     "year": 2006,
-     "journal": "Diabetes Care",
+     "pmid": "33045675",
+     "doi": "10.1016/j.jtemb.2020.126659",
+     "title": "A pilot study of the effects of chromium picolinate supplementation on serum fetuin-A, metabolic and inflammatory factors in patients with nonalcoholic fatty liver disease: A double-blind, placebo-controlled trial.",
+     "first_author": "Moradi F",
+     "year": 2021,
+     "journal": "Journal of trace elements in medicine and biology",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "CrPic supplementation in subjects with type 2 diabetes who are taking sulfonylurea agents significantly improves insulin sensitivity and glucose control",
+     "finding_quote": "significantly decreased TG, insulin, HOMA-IR, fetuin-A, the number of inflammatory factors, and increased QUICKI without changing FBS",
      "funding_or_coi": null
     },
     {
@@ -723,8 +723,8 @@
    "counted_trials": [
     {
      "pmid": "16873787",
-     "who": "Martin 2006",
-     "result": "benefit"
+     "who": "Martin 2006 (better than at the start, no direct comparison given)",
+     "result": "none"
     },
     {
      "pmid": "19015754",
@@ -763,8 +763,8 @@
     },
     {
      "pmid": "31593637",
-     "who": "Imanparast 2020 (held steady while placebo got worse)",
-     "result": "split"
+     "who": "Imanparast 2020 (held steady while placebo got worse, no direct comparison given)",
+     "result": "none"
     },
     {
      "pmid": "10819315",
@@ -923,7 +923,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "An older review found the result leaned on one trial and faded without it. A 24-week trial of 80 overweight adults on 1,000 mcg a day found no loss. In people with type 2 diabetes the pooled result was not clear. In one small study, young obese women gained weight on the picolinate form.",
+   "counter_evidence": "An older review found the result leaned on one trial and faded without it. A 24-week trial of 80 overweight adults on 1,000 mcg a day found no loss. In people with type 2 diabetes the pooled result was not clear. In one study, young obese women gained weight on the picolinate form.",
    "counter_sources": [
     {
      "pmid": "12664086",
@@ -2128,7 +2128,7 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 32,
-   "studies_basis": "Counted by hand: randomized trials of chromium by itself that reported HDL or a full cholesterol panel. 3 beat placebo, 1 was split and the rest found no clear difference.",
+   "studies_basis": "Counted by hand: randomized trials of chromium by itself that reported HDL or a full cholesterol panel. 2 beat placebo, 1 was split and the rest found no clear difference.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
@@ -2227,8 +2227,8 @@
    "counted_trials": [
     {
      "pmid": "1619996",
-     "who": "Abraham 1992",
-     "result": "benefit"
+     "who": "Abraham 1992 (rose on chromium, no direct comparison given)",
+     "result": "none"
     },
     {
      "pmid": "1683196",
@@ -2877,7 +2877,7 @@
    ],
    "dose": "Trials: 400 to 1,000 mcg a day. Case report: up to 2,400 mcg",
    "duration": "Up to 6 months",
-   "plain_english": "Kidney tests stayed normal in trials. Still, there are three published reports of kidney failure after taking products with chromium picolinate. One woman took a very high dose, one man had a single kidney and took a workout blend, and we could read only the title of the third. It's rare, and other causes may have played a part.",
+   "plain_english": "Kidney tests stayed normal in five small trials of up to 6 months. The worry rests on just three published reports of kidney failure. One woman took a very high dose for months, one man had a single kidney and took a workout blend, and we could read only the title of the third. That's thin proof, and other causes may have played a part, but the harm was serious.",
    "sources": [
     {
      "pmid": "15467101",
@@ -3175,20 +3175,20 @@
    "effect": "too_little_research",
    "direction": "worsens",
    "studies": 0,
-   "studies_basis": "No controlled trial we found was set up to count low blood sugar on chromium. There are 2 published case reports. We could read only their titles.",
+   "studies_basis": "No controlled trial we found was set up to count low blood sugar on chromium. There are 2 published case reports. We could read only their titles and PubMed's subject tags.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Two published case reports link chromium to low blood sugar, but we could read only their titles. In one trial of people with type 2 diabetes, some needed less medicine while taking it, and a 2004 medical review warns about it. No trial we found has measured how often it happens.",
+   "grade_reason": "Two published case reports link chromium to low blood sugar, but we could read only their titles. In two older studies some people with diabetes needed less medicine while taking it, and a 2004 medical review warns about low blood sugar. No trial we found has measured how often it happens.",
    "safety_label": "Possible with diabetes drugs",
    "effect_number": "Case reports: 2. No trial data on how often it happens.",
    "real_life": "If you use insulin or diabetes pills, check with your doctor first and watch your numbers.",
    "groups": [],
    "dose": "Not known",
    "duration": "Not known",
-   "plain_english": "Chromium might push blood sugar too low if you already take insulin or diabetes medicine. Two single cases have been published, but we could read only their titles, so we don't know if those people took such medicine. We found no trial that measured how often it happens.",
+   "plain_english": "Chromium might push blood sugar too low if you already take insulin or diabetes medicine, but the proof is thin. Only two single cases have been published, and we could read just their titles. Going by the papers' subject tags, one was a man with type 1 diabetes, and we don't know about the other. We found no trial that measured how often it happens.",
    "sources": [
     {
      "pmid": "14983576",
@@ -3212,6 +3212,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "The mean drug dosage decreased slightly (and significantly in case of Glibenclamide) after both supplements and some patients no longer required insulin.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "8225092",
+     "doi": null,
+     "title": "[Chromium in the treatment of clinical diabetes mellitus].",
+     "first_author": "Ravina A",
+     "year": 1993,
+     "journal": "Harefuah",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Patients given the Cr supplement were told to reduce their usual dose of hypoglycemic agent to avoid hypoglycemia",
      "funding_or_coi": null
     },
     {
@@ -3514,7 +3526,7 @@
  "safety": {
   "upper_limit": "European safety experts say chromium picolinate isn't a concern as long as your total chromium stays at or under 250 mcg a day, a number that comes from the World Health Organization. Total means food plus any other pills. One product in a published case had 500 mcg in a serving. Trials of up to 1,000 mcg a day for up to 6 months mostly went fine, but they were small.",
   "side_effects": "Diabetes trials found side effects about as often as with placebo. In the weight loss trials, only 3 of 9 reported on them: 3 people on chromium and 1 on placebo had a serious problem. People have reported loose stools, dizziness, headaches and hives. Serious reports are rare: kidney failure (3 cases), one with liver damage, muscle breakdown after 1,200 mcg in 48 hours, and skin reactions.",
-  "interactions": "Insulin and diabetes medicine: adding chromium might drop your blood sugar too low. In one trial of people with type 2 diabetes, some needed less medicine while taking it. Levothyroxine: in 7 healthy people, chromium picolinate taken at the same time cut how much of the thyroid medicine got absorbed. Take them 3 to 4 hours apart.",
+  "interactions": "Insulin and diabetes medicine: adding chromium might drop your blood sugar too low. In two older studies, some people with diabetes needed less medicine while taking it. Levothyroxine: in 7 healthy people, chromium picolinate taken at the same time cut how much of the thyroid medicine got absorbed. Take them 3 to 4 hours apart.",
   "talk_to_clinician_first": "Talk to a doctor first if you have kidney or liver disease, or take insulin, diabetes medicine or thyroid medicine. Skip it if chromium has ever given you a rash. If you're pregnant or breastfeeding, skip supplement doses: we found no good human safety trials, and very high doses caused bone defects in unborn mice.",
   "sources": [
    {
@@ -3551,6 +3563,18 @@
     "type": "RCT",
     "read": "abstract",
     "finding_quote": "The mean drug dosage decreased slightly (and significantly in case of Glibenclamide) after both supplements and some patients no longer required insulin.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "8225092",
+    "doi": null,
+    "title": "[Chromium in the treatment of clinical diabetes mellitus].",
+    "first_author": "Ravina A",
+    "year": 1993,
+    "journal": "Harefuah",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Patients given the Cr supplement were told to reduce their usual dose of hypoglycemic agent to avoid hypoglycemia",
     "funding_or_coi": null
    },
    {
@@ -3950,16 +3974,17 @@
   }
  ],
  "unsure": [
-  "Blood Glucose is held at C, mixed. The largest pooled number (-19 mg/dL) would be moderate, but the spread between trials is extreme (I2 99.8%), Bailey 2014 and Zhao 2022 find nothing, and 8 of 26 hand-counted trials beat the comparison group. An expert could argue for a B in poorly controlled type 2 diabetes.",
+  "Blood Glucose is held at C, mixed. 19 of 26 hand-counted trials (73%) didn't beat the comparison group, but the rule for 'none' also needs no clear pooled benefit, and Asbaghi 2020, Huang 2018, Suksomboon 2014, Balk 2007 and Wan 2023 all find one. Bailey 2014 finds nothing, Zhao 2022 only lower HbA1c, and the spread is extreme (I2 99.8%). Calling the drop moderate with low consistency also gives a C.",
+  "Insulin Sensitivity is held at C, mixed, on the same reasoning: 16 of 23 trials (70%) didn't beat the comparison group, but the pooled HOMA-IR gain in type 2 diabetes is clear (Asbaghi 2020). A stricter reader could call it D. The win list leans on 29307112 and 31243685, from the research network with flagged papers.",
   "Triglycerides and HDL are graded on all adults (none, D). Wan 2023, the largest review (64 trials), found both better with and without diabetes, but its text gives no sizes and we couldn't open its figure. If the figure shows a clear pooled gain, both would become a C (trivial). In type 2 diabetes alone both would already be a C.",
   "Wan 2023 says chromium 'lowered' HDL in everyone pooled, then says HDL improved in people with and without diabetes. We read 'lowered' as loose wording.",
   "Cravings is a D. Anton 2008, read in full, says carb and sweet cravings didn't fall more than on placebo. Its summary gives P < 0.0001 for fat cravings and its results section P < 0.05. Docherty 2005 was read only as a summary.",
-  "Trials counted as no benefit because only a change from the start is given: Sharma 2011, Bahijiri 2000, Yanni 2018, Parsaeyan 2012, Aghdassi 2010, Chen 2014, Press 1990, Riales 1981. Full texts could move some of them.",
+  "Trials counted as no benefit because no direct comparison with placebo is given: Martin 2006, Imanparast 2020, Abraham 1992 (HDL), Sharma 2011, Bahijiri 2000, Yanni 2018, Parsaeyan 2012, Aghdassi 2010, Chen 2014, Press 1990, Riales 1981. Full texts could move some of them.",
   "Integrity: expressions of concern on PMID 26279073 (Jamilian 2015, notice 37334989), 26613790 (Jamilian 2016) and 30977089 (Jamilian 2020), and a retraction of the review PMID 37809394. None is cited or counted. 29307112 and 31243685 come from the same research network, carry no notice and are counted.",
   "Pooled numbers that may contain a flagged trial, going by reference lists: Tarrahi 2021 cites 26279073 (cholesterol and triglycerides) and feeds the Vajdi 2023 review of reviews. Zhang 2021 and Gholami 2025 cite 26613790 (CRP). Tang 2018 cites 26279073 and 26613790, and Hamsho 2025 cites all three (PCOS). Wan 2023 doesn't list its 64 trials in its references, so it may contain them too. Monfared 2025 lists none of the three. The type 2 diabetes reviews shouldn't include PCOS trials.",
   "Kaats 1996 and 1998, positive body fat trials in older reviews, have no abstract we could open, so their results aren't used.",
   "NIH, LiverTox and MedlinePlus pages were blocked, so nothing on the page rests on them. The advice for people with kidney or liver disease is our own caution, based on the case reports.",
-  "SAFETY: Wasser 1997 (kidney failure), Bunner 1998 and Bharmal 2010 (low blood sugar) and De Marchi 2014 (skin) could only be read as titles, so doses, medicines and other causes are unknown.",
+  "SAFETY: Wasser 1997 (kidney failure), Bunner 1998 and Bharmal 2010 (low blood sugar) and De Marchi 2014 (skin) could only be read as titles and PubMed subject tags, so doses, medicines and other causes are unknown. Bunner is tagged type 1 diabetes and weight lifting.",
   "SAFETY: we could not confirm on an official page whether the US sets an upper limit, because the NIH sheet was blocked. The page gives only the European 250 mcg figure. A separate 2014 EFSA panel set a much higher tolerable intake for this kind of chromium (0.3 mg per kg a day, doi 10.2903/j.efsa.2014.3595), based on rats."
  ],
  "search_log": [
@@ -4027,6 +4052,11 @@
    "tool": "WebSearch",
    "query": "NIH ODS chromium fact sheets; LiverTox trace elements; EFSA chromium",
    "results": "excerpts only, not used on the page; ods.od.nih.gov, efsa.europa.eu and NCBI Bookshelf could not be opened"
+  },
+  {
+   "tool": "PubMed",
+   "query": "chromium AND (hypoglycemia OR hypoglycaemia) AND (randomized controlled trial[pt] OR placebo) AND diabetes",
+   "results": "4; added Ravina 1993"
   }
  ]
 }

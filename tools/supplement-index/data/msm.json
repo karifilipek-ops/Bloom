@@ -23,11 +23,11 @@
    "grade_reason": "Three of 6 trials found less pain and two gave a mixed answer. But the arthritis trials had only 50 to 118 people each. In people without diagnosed arthritis, overall knee pain was no better than on placebo.",
    "safety_label": null,
    "effect_number": "Knee arthritis, difference from placebo on a 0 to 100 scale: Debbi 2011 12.4 points (95% CI 0.0 to 24.8; adjusted p = 0.08); Kim 2006 7.3 points (0.2 to 14.4; p = 0.041). Mild knee pain: Toguchi 2023 0.7 points (-9.0 to 10.5; p = 0.88). Prevention in army trainees: no difference.",
-   "real_life": "In the two knee arthritis trials that gave clear numbers, people on MSM ended up about 7 to 12 points better than placebo on a 100-point pain scale. It takes about 10 to notice. In people with milder knee pain, the gap was less than 1 point.",
+   "real_life": "In the two knee arthritis trials that gave clear numbers, pain eased about 7 to 12 points more on MSM than on placebo, on a 100-point scale. It takes about 10 to notice. In people with milder knee pain, the gap was less than 1 point.",
    "groups": [
     {
      "group": "People with knee or hip arthritis",
-     "finding": "Three of 4 trials found less pain. In the fourth, MSM came out 12 points better out of 100, but that could still have been luck."
+     "finding": "Three of 4 trials found less pain. In the fourth, the gap from placebo was 12 points out of 100, but that could still have been luck."
     },
     {
      "group": "Mild knee pain, no arthritis diagnosis",
@@ -203,8 +203,8 @@
    "grade_override": null,
    "grade_reason": "Three small arthritis trials found that daily tasks got easier, at least by people's own rating. When one of them timed people moving, the gain could have been luck. Two trials in people without diagnosed arthritis found no difference.",
    "safety_label": null,
-   "effect_number": "WOMAC function, 0 to 100, difference from placebo: Debbi 2011 14.6 points (95% CI 4.3 to 25.0; p = 0.04); Kim 2006 6.9 points (15.7 on MSM minus 8.8 on placebo; p = 0.045). Timed movement tests in Debbi 2011: 7.6 seconds (2.9 to 12.2; adjusted p = 0.09). Toguchi 2023, daily life score: -0.6 (p = 0.30).",
-   "real_life": "In two knee arthritis trials, people rated their daily tasks about 7 to 15 points easier than the placebo group did, on a 100-point scale. It takes about 10 points to notice.",
+   "effect_number": "WOMAC function, 0 to 100, difference from placebo: Debbi 2011 14.6 points (95% CI 4.3 to 25.0; p = 0.04); Kim 2006 6.9 points (15.7 on MSM minus 8.8 on placebo; p = 0.045). Timed movement tests in Debbi 2011: 7.6 seconds (2.9 to 12.2; adjusted p = 0.09). Toguchi 2023, daily life score out of 40: 0.6 points better than placebo (p = 0.30).",
+   "real_life": "In two knee arthritis trials, people's ratings of their daily tasks improved about 7 to 15 points more on MSM than on placebo, on a 100-point scale. It takes about 10 points to notice.",
    "groups": [
     {
      "group": "People with knee or hip arthritis",
@@ -339,8 +339,8 @@
    "grade_override": null,
    "grade_reason": "Three of 4 trials found no clear difference from placebo. The one that did saw it 2 hours after the workout, and we could read only a short conference summary of it. All four were small, with 12 to 40 people.",
    "safety_label": null,
-   "effect_number": "Kalman 2013, 0 to 10 scale, rise from baseline to 2 hours: 1.55 vs 3.75 (p = 0.012). Withee 2017, 0 to 100 scale, difference from placebo: -19.8 at 15 minutes (95% CI -43.7 to 4.1; p = 0.063), -10.0 at 1 day (-33.5 to 13.7), -0.7 at 2 days (-20.4 to 19.1). Melcher 2017: 15 to 20% lower, not significant.",
-   "real_life": "After a half marathon, runners on MSM rated their muscle pain about 10 points lower out of 100 the next day, a gap that could easily be luck. Two days after the race there was no gap at all.",
+   "effect_number": "Kalman 2013, 0 to 10 scale, rise from baseline to 2 hours: 1.55 vs 3.75 (p = 0.012). Withee 2017, 0 to 100 scale, difference from placebo, where a minus means less soreness: -19.8 at 15 minutes (95% CI -43.7 to 4.1; p = 0.063), -10.0 at 1 day (-33.5 to 13.7), -0.7 at 2 days (-20.4 to 19.1). Melcher 2017: 15 to 20% lower, not significant.",
+   "real_life": "After a half marathon, runners on MSM rated their muscle pain about 10 points lower out of 100 the next day, a gap that could easily be luck. Two days after the race there was almost no gap.",
    "groups": [
     {
      "group": "After heavy leg work",
@@ -1033,9 +1033,9 @@
   }
  ],
  "safety": {
-  "upper_limit": "We found no official US upper limit. Trials went up to 6 g a day for as long as 26 weeks. Norway's public health institute is more careful. In 2025 it worked out about 1.2 g a day as the highest dose it could call safe for adults, for up to 4 months. It wasn't sure either way about 1.5 to 3 g. We found no good data on years of use.",
-  "side_effects": "Mostly mild: nausea, bloating, an upset stomach, diarrhea, and now and then a headache or trouble sleeping. In one trial, side effects were about as common on placebo. Skin rashes and allergic reactions have been reported too. Blood tests for the liver, kidneys and blood cells were no different from placebo after 16 weeks of 6 g a day.",
-  "interactions": "Be careful with blood thinners like warfarin: many joint pills pair MSM with glucosamine, and that one has been linked to bleeding. We found no warfarin case pinned on MSM by itself, but that doesn't prove it's safe. One woman had bleeding ulcers in her small intestine while taking glucosamine with MSM, and her symptoms cleared up after she stopped. It was a mix, so we can't say MSM was the cause. In a trial of 100 people with back pain, everyone took naproxen, and side effects were as common with MSM as with placebo. But people who'd had ulcers or bleeding were kept out of it. In a lab test, MSM didn't block seven liver enzymes that break down medicines.",
+  "upper_limit": "We found no official US upper limit. Trials went up to 6 g a day for as long as 26 weeks. Norway's public health institute is more careful. In 2025 it worked out about 1.2 g a day as the highest dose it could call safe for adults, for up to 4 months. It wasn't sure either way about 1.5 to 3 g. An earlier Norwegian review, in 2021, had set the safe dose much lower, at 0.2 g a day. We found no good data on years of use.",
+  "side_effects": "Mostly mild: nausea, bloating, an upset stomach, diarrhea, and now and then a headache or trouble sleeping. In one trial, side effects were about as common on placebo. Skin rashes and allergic reactions have been reported too. Blood tests for the liver, kidneys and blood cells were no different from placebo in a 16-week trial of 6 g a day.",
+  "interactions": "Be careful with blood thinners like warfarin: many joint pills pair MSM with glucosamine, and that one has been linked to bleeding. We found no warfarin case pinned on MSM by itself, but that doesn't prove it's safe. One woman had bleeding ulcers in her small intestine while taking glucosamine with MSM, and her symptoms cleared up after she stopped. It was a mix, so we can't say MSM was the cause. In a trial of 100 people with back pain, everyone took naproxen, and side effects were as common with MSM as with placebo. But people with ulcers or a history of bleeding disorders were kept out of it. In a lab test, MSM didn't block seven liver enzymes that break down medicines.",
   "talk_to_clinician_first": "Ask first if you take a blood thinner, have kidney or liver disease, or have had angle-closure glaucoma. If you have surgery coming up, tell your care team you take it. If you're pregnant or breastfeeding, skip it: it did no harm in pregnant rats, but we found no studies in pregnant women. Don't give it to kids. Norway's reviewers couldn't settle on a safe dose for anyone under 18. Get help fast for hives, a swollen face or throat, or sudden eye pain with blurry vision.",
   "sources": [
    {
@@ -1269,6 +1269,8 @@
   "FDA pages opened but without a DOI, so not in a source list: the eye drop warning of August 22, 2023 (fda.gov/drugs/drug-alerts-and-statements), allergic reaction signs (Food Allergies page) and telling your care team before surgery (Mixing Medications and Dietary Supplements page).",
   "Hair and nails: a 2019 company study in Natural Medicine Journal could not be opened or found in PubMed or OpenAlex, so the page doesn't mention it.",
   "Melcher 2017 and van der Merwe 2016 look like the same 40 men (same lab, dose and exercise). They measure different things, so no row counts them twice.",
+  "SAFETY: Norway's 2021 figure of 0.2 g/day (VKM) was read in the 2025 FHI abstract. A search extract says that review thought 3 g/day may be a risk, but vkm.no was blocked, so that line is not on the page.",
+  "Random assignment: Debbi 2011 alternated people by enrollment number. van der Merwe 2016 (full text) and Muizzuddin 2022 (abstract) are placebo-controlled, but what we read never says people were randomized. Without van der Merwe, Inflammation would be 4 trials and still a D.",
   "Melcher 2017 was read as the abstract shown by web search. Summaries differ on whether faster strength recovery was significant; the wording quoted says it wasn't.",
   "Eda 2021 (10.18203/2320-6012.ijrms20215059) is not counted: its abstract says 120 people were divided equally into four groups, never at random, and there was no placebo. The full text is blocked and no registration was found. If it proves to be randomized, Joint Pain becomes 4 of 7 and stays C.",
   "Pagonis 2014 and Kalman 2013 were read as abstracts only. Niknam 2009 is a university thesis without a DOI (repository.uma.ac.ir), read as an abstract. PMID 24523764 (Nakhostin-Roohi 2013) looks like the same 16 men, but it doesn't report CRP or LDH, so it isn't given as the link.",
