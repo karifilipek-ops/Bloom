@@ -1,0 +1,551 @@
+{
+ "slug": "mct-oil",
+ "checked": "2026-12-31",
+ "retracted": [],
+ "opened": [
+  {
+   "pmid": "32212947",
+   "doi": "10.1080/10408398.2020.1742654",
+   "how": "abstract",
+   "for": "appetite",
+   "confirms": false,
+   "note": "-0.444 (-0.808 to -0.080) matches, but it reports little evidence of any effect on appetite ratings. A B for Appetite doesn't fit."
+  },
+  {
+   "pmid": "11684530",
+   "doi": "10.1093/ajcn/74.5.620",
+   "how": "abstract",
+   "for": "appetite",
+   "confirms": false,
+   "note": "Dinner smaller than after fat-substitute and carb lunches; no win over the long-chain fat lunch reported."
+  },
+  {
+   "pmid": "31319633",
+   "doi": "10.3390/nu11071638",
+   "how": "abstract",
+   "for": "appetite",
+   "confirms": true,
+   "note": "29 people; lunch 3257 vs 4101 kJ (778 vs 980 kcal) as a drink; no change in appetite feelings."
+  },
+  {
+   "pmid": "32248292",
+   "doi": "10.1007/s00394-020-02235-y",
+   "how": "abstract",
+   "for": "appetite",
+   "confirms": true,
+   "note": "Same lunch, less over 48 hours: split is right."
+  },
+  {
+   "pmid": "8696422",
+   "doi": null,
+   "how": "abstract",
+   "for": "appetite",
+   "confirms": true,
+   "note": "12.43 vs 13.50 MJ a day, about 256 kcal."
+  },
+  {
+   "pmid": "9701177",
+   "doi": "10.1093/ajcn/68.2.226",
+   "how": "abstract",
+   "for": "appetite",
+   "confirms": true,
+   "note": "Smaller lunch, hunger ratings unchanged."
+  },
+  {
+   "pmid": "3389331",
+   "doi": "10.1093/ajcn/48.1.66",
+   "how": "abstract",
+   "for": "appetite",
+   "confirms": true,
+   "note": "Only women who weren't dieting ate less."
+  },
+  {
+   "pmid": "27188898",
+   "doi": "10.1016/j.nutres.2016.01.004",
+   "how": "abstract",
+   "for": "appetite",
+   "confirms": true,
+   "note": "Same lunch, less over the day."
+  },
+  {
+   "pmid": "28689741",
+   "doi": "10.1016/j.physbeh.2017.07.007",
+   "how": "abstract",
+   "for": "appetite, coconut oil myth",
+   "confirms": true,
+   "note": "MCT oil beat both coconut oil and vegetable oil."
+  },
+  {
+   "pmid": "35310527",
+   "doi": "10.1002/trc2.12259",
+   "how": "full_text",
+   "for": "cognition",
+   "confirms": false,
+   "note": "Missing trial. Phase 1: MoCA 25.4 vs 18.6 (P=.04), three other scores not clear. Phase 2: none clear."
+  },
+  {
+   "pmid": "37248908",
+   "doi": "10.3233/JAD-230406",
+   "how": "full_text",
+   "for": "cognition",
+   "confirms": false,
+   "note": "0.64 pools four trials, one of virgin coconut oil (Orti 2017)."
+  },
+  {
+   "pmid": "42063954",
+   "doi": "10.3389/fnut.2026.1802531",
+   "how": "full_text",
+   "for": "cognition",
+   "confirms": true,
+   "note": "MCT 0.15 (0.06 to 0.25). The one coconut oil study was kept out of that number."
+  },
+  {
+   "pmid": "34206642",
+   "doi": "10.3390/nu13072134",
+   "how": "full_text",
+   "for": "cognition",
+   "confirms": true,
+   "note": "Better on one task, not the other, in the whole group: split is right."
+  },
+  {
+   "pmid": "35380356",
+   "doi": "10.1007/s11357-022-00553-z",
+   "how": "abstract",
+   "for": "cognition",
+   "confirms": true,
+   "note": "No effect on thinking in 63 healthy older adults."
+  },
+  {
+   "pmid": "40044083",
+   "doi": "10.1016/j.jad.2025.03.008",
+   "how": "abstract",
+   "for": "cognition",
+   "confirms": true,
+   "note": "280 people, 12 months; MCT arm beat placebo."
+  },
+  {
+   "pmid": "41443401",
+   "doi": "10.1016/j.physbeh.2025.115212",
+   "how": "abstract",
+   "for": "cognition",
+   "confirms": true,
+   "note": "Some tests only."
+  },
+  {
+   "pmid": "33220329",
+   "doi": "10.1016/j.physbeh.2020.113252",
+   "how": "abstract",
+   "for": "cognition",
+   "confirms": true,
+   "note": "No gain on attention or reaction time."
+  },
+  {
+   "pmid": "33103819",
+   "doi": "10.1002/alz.12206",
+   "how": "abstract",
+   "for": "cognition",
+   "confirms": true,
+   "note": "6 months, 30 g a day, beat placebo on several tests."
+  },
+  {
+   "pmid": "11694608",
+   "doi": "10.1093/jn/131.11.2853",
+   "how": "abstract",
+   "for": "body-weight, body-fat",
+   "confirms": true,
+   "note": "Only at a BMI of 23 or more."
+  },
+  {
+   "pmid": "14718746",
+   "doi": "10.5551/jat.10.290",
+   "how": "abstract",
+   "for": "body-fat",
+   "confirms": true,
+   "note": "-3.8 vs -2.4 kg body fat."
+  },
+  {
+   "pmid": "12532160",
+   "doi": "10.1038/sj.ijo.0802169",
+   "how": "abstract",
+   "for": "body-fat, metabolic-rate",
+   "confirms": true,
+   "note": "More energy burned, no body composition difference."
+  },
+  {
+   "pmid": "12634436",
+   "doi": "10.1038/oby.2003.53",
+   "how": "abstract",
+   "for": "body-fat, metabolic-rate",
+   "confirms": true,
+   "note": "Upper body fat only; extra burn no longer clear by day 28."
+  },
+  {
+   "pmid": "38936302",
+   "doi": "10.1016/j.clnu.2024.06.016",
+   "how": "abstract",
+   "for": "body-weight, triglycerides",
+   "confirms": true,
+   "note": "1.62% with pure MCT (0.46 to 2.78). No size for HOMA-IR or triglycerides."
+  },
+  {
+   "pmid": "34255085",
+   "doi": "10.1093/jn/nxab220",
+   "how": "abstract",
+   "for": "triglycerides, ldl-cholesterol",
+   "confirms": true,
+   "note": "Triglycerides +0.14 mmol/L; LDL +0.02; HDL -0.01, so no HDL row is needed."
+  },
+  {
+   "pmid": "18845704",
+   "doi": "10.1080/07315724.2008.10719737",
+   "how": "abstract",
+   "for": "blood-glucose, blood fats",
+   "confirms": true,
+   "note": "No time-by-diet difference."
+  },
+  {
+   "pmid": "7706596",
+   "doi": "10.1080/07315724.1994.10718457",
+   "how": "abstract",
+   "for": "blood-glucose",
+   "confirms": true,
+   "note": "Fasting sugar and insulin response both not improved."
+  },
+  {
+   "pmid": "17570262",
+   "doi": "10.1016/j.metabol.2007.03.005",
+   "how": "abstract",
+   "for": "blood-glucose, body-weight",
+   "confirms": true,
+   "note": "HOMA-IR and weight lower than with corn oil, 40 people, 18 g, 90 days."
+  },
+  {
+   "pmid": "31334544",
+   "doi": "10.1093/ajcn/nqz138",
+   "how": "abstract",
+   "for": "muscle-strength",
+   "confirms": true,
+   "note": "Leg test 2.28 vs -0.59."
+  },
+  {
+   "pmid": "27075909",
+   "doi": "10.3945/jn.115.228965",
+   "how": "abstract",
+   "for": "muscle-strength",
+   "confirms": true,
+   "note": "Grip up within the MCT group; split is fair."
+  },
+  {
+   "pmid": "8654328",
+   "doi": null,
+   "how": "abstract",
+   "for": "metabolic-rate",
+   "confirms": true,
+   "note": "About 500 kJ (120 kcal) a day at 15 to 30 g."
+  },
+  {
+   "pmid": "12775122",
+   "doi": "10.3177/jnsv.48.536",
+   "how": "abstract",
+   "for": "metabolic-rate",
+   "confirms": true,
+   "note": "Greater burn after 5 to 10 g."
+  },
+  {
+   "pmid": "42688103",
+   "doi": "10.3389/fnut.2026.1829954",
+   "how": "full_text",
+   "for": "safety",
+   "confirms": true,
+   "note": "22 of 29 studies, 2 hours, 30 to 360 minutes, 11.4% dropout, 90 ml day stopped: all match."
+  },
+  {
+   "pmid": "6814231",
+   "doi": "10.1093/ajcn/36.5.950",
+   "how": "abstract",
+   "for": "safety: cirrhosis, ketoacidosis",
+   "confirms": true,
+   "note": "Better source for both cautions."
+  },
+  {
+   "pmid": "4841275",
+   "doi": "10.1136/gut.15.3.180",
+   "how": "abstract",
+   "for": "safety: cirrhosis",
+   "confirms": false,
+   "note": "Found no harm from MCT by mouth in cirrhosis. Counts against the page's stated reason, not against asking a doctor."
+  },
+  {
+   "pmid": "621424",
+   "doi": null,
+   "how": "abstract",
+   "for": "safety: cirrhosis",
+   "confirms": false,
+   "note": "High C8 is real, but 60% to 80% came from longer fats; no MCT was given."
+  },
+  {
+   "pmid": "12680910",
+   "doi": "10.1046/j.1365-2982.2003.00397.x",
+   "how": "abstract",
+   "for": "safety: cirrhosis",
+   "confirms": false,
+   "note": "C8 breakdown was normal in 82 people with cirrhosis."
+  },
+  {
+   "pmid": "29285339",
+   "doi": "10.4081/pr.2017.7045",
+   "how": "full_text",
+   "for": "safety: MCAD deficiency",
+   "confirms": true,
+   "note": "States the contraindication outright."
+  },
+  {
+   "pmid": "41486865",
+   "doi": "10.1080/07853890.2025.2603016",
+   "how": "full_text",
+   "for": "safety: diabetes medicines",
+   "confirms": true,
+   "note": "Covers SGLT2 inhibitors, insulin and sulfonylureas. It's about ketogenic diets, as the page says."
+  },
+  {
+   "pmid": "41978079",
+   "doi": "10.3390/nu18071027",
+   "how": "full_text",
+   "for": "myths, safety",
+   "confirms": true,
+   "note": "About half of coconut oil is C12; MCT isn't generally indicated in MCAD deficiency."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/appetite/effect, consistency, grade",
+   "now": "small, moderate, B",
+   "should_be": "mixed, low, C",
+   "why": "Eating dropped in some trials, hunger didn't change. Only 4 of 15 trials are clear wins. Exogenous Ketones, Prebiotic Fiber and Plant Protein have the same split and are C.",
+   "kind": "grade",
+   "evidence": [
+    {
+     "pmid": "32212947",
+     "doi": "10.1080/10408398.2020.1742654",
+     "quote": "The current evidence supports the notion that MCT decreases subsequent energy intake, but does not appear to affect appetite."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/appetite/grade_reason",
+   "now": "Pooled lab trials show people eat less after MCT oil than after other fats. It isn't an A because the trials vary, they're short, and hunger ratings barely move.",
+   "should_be": "Pooled lab trials show people eat less after MCT oil than after other fats, but hunger ratings barely move. Only 4 of 15 trials were a clear win, 6 found nothing, and most lasted a day.",
+   "why": "Has to explain a C.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "32212947",
+     "doi": "10.1080/10408398.2020.1742654",
+     "quote": "The current evidence supports the notion that MCT decreases subsequent energy intake, but does not appear to affect appetite."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/appetite/counted_trials (Van Wymelbeke 2001) and studies_basis",
+   "now": "split; 4 ate less, 6 only in some, 5 nothing",
+   "should_be": "none; 4 ate less, 5 only in some, 6 nothing",
+   "why": "The count is MCT against another fat. The win was over a fat substitute and carbs.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "11684530",
+     "doi": "10.1093/ajcn/74.5.620",
+     "quote": "Food intake at dinner was significantly lower after the MCT lunch than after the Sub and Cho lunches, but the dinner meal request was not delayed."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/appetite/groups: How hungry people feel",
+   "now": "Mostly the same. People ate less without noticing they were less hungry.",
+   "should_be": "Mostly the same. When people ate less, they didn't report feeling less hungry.",
+   "why": "The old line implies they were less hungry.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "31319633",
+     "doi": "10.3390/nu11071638",
+     "quote": "MCT reduce subsequent intake without affecting subjective sensations of appetite when consumed in liquid form."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "safety/talk_to_clinician_first",
+   "now": "MCT goes straight to the liver, and people with cirrhosis and brain symptoms already have high blood levels of C8.",
+   "should_be": "MCT goes straight to the liver, and an older medical review discusses cirrhosis as a reason not to use it. (Keep 'Ask a doctor first if you have cirrhosis or another serious liver disease.')",
+   "why": "The C8 in that study came mostly from longer fats, no MCT was given, and a trial of MCT in cirrhosis saw no harm.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "6814231",
+     "doi": "10.1093/ajcn/36.5.950",
+     "quote": "The contraindications for the use of MCTs in ketosis, acidosis, and cirrhosis are also discussed."
+    },
+    {
+     "pmid": "621424",
+     "doi": null,
+     "quote": "60% to 80% of the serum octanoate was obtained from the incomplete beta-oxidation of long-chain fatty acids"
+    },
+    {
+     "pmid": "4841275",
+     "doi": "10.1136/gut.15.3.180",
+     "quote": "are not clinically contraindicated, even in patients with evidence of hepatic encephalopathy"
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "where": "safety/sources",
+   "now": "PMID 621424 for cirrhosis; PMID 20301597 (index entry only) for MCAD deficiency",
+   "should_be": "Replace 621424 with Bach 1982 (PMID 6814231). Add Dobrowolski 2017 (PMID 29285339) for MCAD deficiency.",
+   "why": "Both warnings then rest on a source that says it directly.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "29285339",
+     "doi": "10.4081/pr.2017.7045",
+     "quote": "Medium chain triglycerides are contraindicated in a defect of medium chain fatty acid oxidation."
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "where": "rows/cognition/counted_trials, studies, studies_basis",
+   "now": "16 trials: 8 improved, 4 split, 4 no benefit",
+   "should_be": "17 trials: 8 improved, 5 split, 4 no benefit. Add Juby 2022 (Alzheimer's, one score, first phase only) as split.",
+   "why": "A blinded, randomized trial of store-bought MCT oil against olive oil was missed. Letter unchanged.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "35310527",
+     "doi": "10.1002/trc2.12259",
+     "quote": "This was a 6-month randomized, double-blind, placebo-controlled, crossover study, with 6-month open-label extension in probable AD subjects, on stable medications."
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "where": "rows/cognition/effect_number and grade_reason",
+   "now": "0.29 (0.03 to 0.55) in one review, 0.64 (0.05 to 1.24) in another; 'too small to matter to fairly big'",
+   "should_be": "0.29 (0.03 to 0.55) in one review. A second got 0.64 (0.05 to 1.24), but from four trials, one of them of coconut oil. In grade_reason: 'Pooled results range from too small to matter to small.'",
+   "why": "Coconut oil isn't MCT oil, and the page says so itself.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "37248908",
+     "doi": "10.3233/JAD-230406",
+     "quote": "Meta-analysis was conducted on four studies that [27, 37, 41, 42] reported pre-post change."
+    },
+    {
+     "pmid": "37248908",
+     "doi": "10.3233/JAD-230406",
+     "quote": "All studies conducted on CO used extra virgin coconut oil."
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "where": "rows/blood-glucose/groups: Insulin",
+   "now": "There are hints the body responds to insulin better. In 40 people with type 2 diabetes, 18 g a day for 90 days improved an insulin score more than corn oil did.",
+   "should_be": "Mixed. In 40 people with type 2 diabetes, 18 g a day for 90 days improved an insulin score more than corn oil did. A 30-day trial in 5 people found the response to insulin was no better.",
+   "why": "The negative trial is already a source on this row and isn't mentioned here.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "7706596",
+     "doi": "10.1080/07315724.1994.10718457",
+     "quote": "hepatic glucose output, and insulin-mediated glucose metabolism were not improved by the dietary substitution of MCT"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "SAFETY: the liver disease warning. Drug leaflets (Drugs.com, MSKCC, University o",
+   "verdict": "settled",
+   "note": "Bach 1982 and Morgan 1974 opened as abstracts. Keep the warning, change its reason (c5, c6). Drug leaflets still not read."
+  },
+  {
+   "line": "SAFETY: the diabetes medicine warning comes from a review of ketogenic diets, no",
+   "verdict": "accept",
+   "note": "Full text of the ketogenic diet review read. The page says plainly that it's about ketogenic diets. A search for ketoacidosis from MCT oil alone turned up no report."
+  },
+  {
+   "line": "SAFETY: MCAD deficiency. The source is the GeneReviews chapter as indexed (PMID ",
+   "verdict": "settled",
+   "note": "Dobrowolski 2017 full text says it directly (c6)."
+  },
+  {
+   "line": "Triglycerides could be an F: McKenzie 2021's pooled rise is 12 mg/dL and just cl",
+   "verdict": "accept",
+   "note": "Reviews disagree and 8 of 10 trials found nothing clear. Mixed, C, is fair."
+  },
+  {
+   "line": "LDL could be argued as worsens: against unsaturated oils McKenzie 2021's subgrou",
+   "verdict": "accept",
+   "note": "None overall. The page already tells people what happens against sunflower and corn oil."
+  },
+  {
+   "line": "Appetite B: it rests on calories eaten in lab meals. Hunger ratings did not chan",
+   "verdict": "matters",
+   "note": "Should be C, mixed (c1)."
+  },
+  {
+   "line": "Body Weight and Body Fat: Mumme 2015, Bueno 2015, He 2024 and Minamida 2026 were",
+   "verdict": "accept",
+   "note": "The page says it couldn't rule out modified oils. Both averages are under 1 kg, so the grade doesn't move."
+  },
+  {
+   "line": "Cognition: Bonnechère 2026's MCT number (0.15) is below the trivial line of 0.2,",
+   "verdict": "accept",
+   "note": "Same letter. The 0.64 needs a caveat, because one of its four trials used coconut oil (c8)."
+  },
+  {
+   "line": "Tablespoon size: Heidt 2026 says 6 g is one tablespoon, but Hoang 2024 gives 2 t",
+   "verdict": "accept",
+   "note": "14 g fits a 15 ml spoon. Juby 2022 also gives 15 mL as 14 g."
+  },
+  {
+   "line": "White 1999 and Papamandjaris 1999 are treated as one group of women from matchin",
+   "verdict": "accept",
+   "note": "Doesn't change the letter."
+  },
+  {
+   "line": "Panth 2018 has a published erratum (PMID 30418506) whose content was not read. I",
+   "verdict": "accept",
+   "note": "It supports only a no-change line."
+  },
+  {
+   "line": "Endurance: two trials improved time to exhaustion and two did not, so the time-t",
+   "verdict": "accept",
+   "note": "Two of four trials to exhaustion found nothing, so the rule doesn't apply. None, D, holds."
+  },
+  {
+   "line": "Henderson 2009 is marked split: scores were better at day 45 for everyone, and m",
+   "verdict": "accept",
+   "note": "Split is right."
+  },
+  {
+   "line": "Hosts blocked in this session: eutils.ncbi.nlm.nih.gov, api.crossref.org, scienc",
+   "verdict": "accept",
+   "note": "No limit is claimed. The page says none was found."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK1424/",
+   "would_settle": "the current GeneReviews wording on MCT in MCAD deficiency (reCAPTCHA page)",
+   "matters": false
+  }
+ ],
+ "grades": "Appetite B should be C (mixed, low); the other ten hold"
+}

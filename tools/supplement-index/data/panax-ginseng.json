@@ -3,8 +3,8 @@
  "name": "Panax Ginseng",
  "updated": "2026-12-31",
  "rubric": "1.3",
- "status": "draft",
- "one_liner": "Best odds are for erections and menopause symptoms, and even there the help is small. It won't boost your workouts or testosterone. Don't take it with warfarin, and ask a doctor first if you take diabetes medicine or any other daily medicine, or if you're pregnant or breastfeeding.",
+ "status": "reviewed",
+ "one_liner": "Best odds are for erections and menopause symptoms, and even there the help is small. It won't boost your workouts or testosterone. Don't take it with warfarin. Ask a doctor first if you take any other daily medicine, have ever had mania or a heart rhythm problem, or are pregnant or breastfeeding.",
  "rows": [
   {
    "id": "erectile-function",
@@ -13,8 +13,8 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 10,
-   "studies_basis": "9 placebo trials in a 2021 Cochrane review plus 1 newer one. A 2024 trial in infertile men is left out, because they weren't picked for erection problems.",
+   "studies": 11,
+   "studies_basis": "9 placebo trials in a 2021 Cochrane review plus 2 of ginseng berry extract. Two 2024 trials are left out, because the men were picked for infertility or trouble peeing, not for their sex lives.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
@@ -32,6 +32,10 @@
     {
      "group": "Men 40 and over with low-testosterone symptoms",
      "finding": "700 mg a day of ginseng berry extract for 8 weeks raised the erection score by 5.3 points, against 1.5 on placebo. The results left out 30 of the 116 men who started, which can flatter a product."
+    },
+    {
+     "group": "Men with erection problems on berry extract",
+     "finding": "1,400 mg a day for 8 weeks nudged the erection score from 17.2 to 18.6 in a trial of 119 men."
     },
     {
      "group": "Compared with prescription pills",
@@ -77,6 +81,18 @@
      "read": "full_text",
      "finding_quote": "Significant enhancements were observed in erectile function, with the IIEF scores improved more in the GBE group (p=0.0334)",
      "funding_or_coi": "The capsules came from the company that makes the extract."
+    },
+    {
+     "pmid": "23254461",
+     "doi": "10.1038/ijir.2012.45",
+     "title": "Effects of Korean ginseng berry extract on sexual function in men with erectile dysfunction: a multicenter, placebo-controlled, double-blind clinical study.",
+     "first_author": "Choi YD",
+     "year": 2013,
+     "journal": "International journal of impotence research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The erectile function domain of IIEF changed slightly from 17.17 ± 2.57 to 18.59 ± 5.99 in the SKGB group by the 8th week (P<0.05).",
+     "funding_or_coi": null
     },
     {
      "pmid": "12394711",
@@ -138,7 +154,7 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 21,
+   "studies": 22,
    "studies_basis": "Counted by hand: placebo or control-group trials of Panax ginseng on its own that scored tiredness. Mixes, American ginseng and open trials of fermented ginseng are left out.",
    "counted_trials": [
     {
@@ -184,6 +200,11 @@
     {
      "pmid": "16401645",
      "who": "Reay 2006 (one dose, mental fatigue)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "34578969",
+     "who": "Chung TH 2021 (after menopause)",
      "result": "benefit"
     },
     {
@@ -252,7 +273,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The trials disagree. 9 of 21 found people felt less tired, 7 found no difference and 5 found it only on some scores or in some people. One careful trial in advanced cancer advised against it.",
+   "grade_reason": "The trials disagree. 10 of 22 found people felt less tired, 7 found no difference and 5 found it only on some scores or in some people. One careful trial in advanced cancer advised against it.",
    "safety_label": null,
    "effect_number": "Pooled ginseng-alone trials: SMD -0.36 (95% CI -0.82 to 0.11), not significant. General fatigue: -0.48 (-0.71 to -0.25). Illness-related fatigue, 12 trials: 0.33 in ginseng's favor (0.22 to 0.44).",
    "real_life": "In a 3-week trial of 46 healthy middle-aged adults, tiredness ended about 11 points lower on a 100-point scale than with placebo. In a trial of 50 people with lasting tiredness, both groups improved about the same.",
@@ -263,11 +284,15 @@
     },
     {
      "group": "People with cancer",
-     "finding": "Split. 250 mg a day helped in a trial of 65 people who'd had a digestive system cancer. 800 mg a day did no better than placebo in 112 people with advanced cancer."
+     "finding": "Split. 250 mg a day helped in a trial of 65 people who'd had a digestive system cancer. 800 mg a day did no better than placebo in 112 people with advanced cancer. The largest trial, 438 people on chemo, found gains on only some scores with 2,000 mg a day."
     },
     {
      "group": "Mentally draining tasks",
      "finding": "One dose of 200 mg made two small groups of young adults feel less mentally worn out during long tests."
+    },
+    {
+     "group": "Women after menopause",
+     "finding": "One trial of 63 women found a bigger drop in tiredness than on placebo."
     },
     {
      "group": "People with multiple sclerosis",
@@ -286,7 +311,7 @@
      "year": 2023,
      "journal": "Journal of integrative and complementary medicine",
      "type": "meta-analysis",
-     "read": "full_text",
+     "read": "abstract",
      "finding_quote": "Effect sizes were small.",
      "funding_or_coi": null
     },
@@ -363,6 +388,30 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "34578969",
+     "doi": "10.3390/nu13093090",
+     "title": "The Effects of Korean Red Ginseng on Biological Aging and Antioxidant Capacity in Postmenopausal Women: A Double-Blind Randomized Controlled Study.",
+     "first_author": "Chung TH",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "improved symptoms of fatigue in postmenopausal women",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32172198",
+     "doi": "10.1016/j.ejca.2020.02.018",
+     "title": "Korean red ginseng for cancer-related fatigue in colorectal cancer patients with chemotherapy: A randomised phase III trial.",
+     "first_author": "Kim JW",
+     "year": 2020,
+     "journal": "European journal of cancer (Oxford, England : 1990)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "KRG up to 16 weeks improved CRF by the mean AUC change from baseline of BFI compared to placebo, particularly in \"Mood\" and \"Walking ability\"",
+     "funding_or_coi": null
+    },
+    {
      "pmid": "15982990",
      "doi": "10.1177/0269881105053286",
      "title": "Single doses of Panax ginseng (G115) reduce blood glucose levels and improve cognitive performance during sustained mental activity.",
@@ -422,7 +471,7 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 7,
+   "studies": 9,
    "studies_basis": "Counted by hand: placebo trials of Panax ginseng on its own that scored sex drive, arousal or overall sexual function. Trials that only scored erections are in the erection result.",
    "counted_trials": [
     {
@@ -433,6 +482,16 @@
     {
      "pmid": "8750052",
      "who": "Choi 1995 (men)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "37652660",
+     "who": "Shin 2024 (men, red ginseng oil)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "38333335",
+     "who": "Pilehvari 2024 (infertile men)",
      "result": "benefit"
     },
     {
@@ -466,7 +525,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "5 of 7 small trials found a gain, 1 found it only for arousal and 1 found none. The two trials that gave women both ginseng and placebo in turn were the least impressive. When the menopause trials are combined, the gain could still be chance.",
+   "grade_reason": "7 of 9 small trials found a gain, 1 found it only for arousal and 1 found none. The two trials that gave women both ginseng and placebo in turn were the least impressive. When the menopause trials are combined, the gain could still be chance.",
    "safety_label": null,
    "effect_number": "Women near or after menopause, pooled: SMD 0.31 (95% CI -0.30 to 0.92), 491 women, not significant. Men 40+: desire improved in 70% vs 47.83% on placebo (p = 0.0444).",
    "real_life": "In men over 40 with low-testosterone symptoms, 70 in 100 said their desire improved, against 48 in 100 on placebo. In 23 younger women, ginseng and placebo helped equally.",
@@ -474,6 +533,10 @@
     {
      "group": "Men with erection problems or low-testosterone symptoms",
      "finding": "Two trials found better sex drive than placebo."
+    },
+    {
+     "group": "Men with trouble peeing or infertility",
+     "finding": "One trial of red ginseng oil found better sex drive. One in infertile men found better overall sexual function."
     },
     {
      "group": "Women after menopause",
@@ -489,7 +552,7 @@
     }
    ],
    "dose": "500 to 3,000 mg a day",
-   "duration": "4 to 8 weeks",
+   "duration": "4 to 12 weeks",
    "plain_english": "Ginseng has an old reputation for boosting sex drive, and there may be something to it. But the trials are small, and people on placebo often feel a lift too. Treat it as a maybe.",
    "sources": [
     {
@@ -514,6 +577,30 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "libido and patient satisfactions were significantly higher than that of other groups (p < 0.05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37652660",
+     "doi": "10.5534/wjmh.230172",
+     "title": "Safety and Efficacy Assessment of Red Ginseng Oil (RXGIN) in Men with Lower Urinary Tract Symptoms in a Randomized, Double-Blind, Placebo-Controlled Trial.",
+     "first_author": "Shin D",
+     "year": 2024,
+     "journal": "The world journal of men's health",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "sexual desire was significantly improved in the RXGIN group at 6 and 12 weeks compared to the placebo group",
+     "funding_or_coi": "Korea Ginseng Corporation supplied the capsules."
+    },
+    {
+     "pmid": "38333335",
+     "doi": "10.4103/ijnmr.ijnmr_460_21",
+     "title": "Effect of Carob and Ginseng Supplements on Semen Analysis Parameters, Sexual Function, and Sex Hormones in Infertile Men: Double-Blind, Randomized Controlled Trial Study.",
+     "first_author": "Pilehvari S",
+     "year": 2024,
+     "journal": "Iranian journal of nursing and midwifery research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The Ginseng group demonstrated a significant improvement in orgasm function",
      "funding_or_coi": null
     },
     {
@@ -1551,8 +1638,8 @@
    "claim": "Blood Glucose",
    "type": "benefit",
    "applies_to": "People with high blood sugar",
-   "effect": "small",
-   "direction": "improves",
+   "effect": "mixed",
+   "direction": "neutral",
    "studies": 15,
    "studies_basis": "13 Panax ginseng trials in the fasting sugar pool of a 2022 review of people with prediabetes or type 2 diabetes, plus 2 newer trials: 1 helped, 1 didn't.",
    "participants": null,
@@ -1560,51 +1647,51 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "On average, fasting sugar drops a little, but the trials disagree a lot. The drop showed only in people who started high, and the 3-month sugar test (HbA1c) didn't move.",
+   "grade_reason": "The evidence points both ways. One review found a drop in fasting sugar, but it mixed in American ginseng. A review of Panax ginseng only found no clear change, and neither did the largest trial.",
    "safety_label": null,
-   "effect_number": "Fasting glucose: -7.03 mg/dL (95% CI -10.89 to -3.17), I² 91%. HbA1c: -0.04%, not significant. The pool also includes trials of American ginseng.",
-   "real_life": "Fasting sugar fell about 7 mg/dL in people with high blood sugar. The 3-month average (HbA1c) barely moved.",
+   "effect_number": "Largest trial, 401 people, 6 months: fasting glucose 0.0 mg/dL (95% CI -1.6 to 1.8). Panax ginseng only, pooled in 2022: no significant change in fasting glucose or HbA1c, no figure given.",
+   "real_life": "In the largest trial, fasting sugar ended up the same on ginseng as on placebo after 6 months.",
    "groups": [
     {
      "group": "People with prediabetes",
-     "finding": "1,000 mg a day of red ginseng extract for 12 weeks lowered fasting sugar in 98 adults."
+     "finding": "Split. 1,000 mg a day of red ginseng extract for 12 weeks lowered fasting sugar in 98 adults. The largest trial, 401 people over 6 months, found no difference from placebo. Nearly half of them no longer tested as prediabetic at the start, but those who did got no benefit either."
     },
     {
      "group": "People with type 2 diabetes already well controlled",
-     "finding": "A 12-week trial found no change in fasting sugar or HbA1c, and no low-sugar episodes."
+     "finding": "A 12-week trial found no change in fasting sugar or HbA1c (the 3-month average), and no low-sugar episodes."
     },
     {
      "group": "People with normal blood sugar",
      "finding": "Two studies of daily use found no effect. One dose of 200 to 400 mg can still lower sugar for a while."
     }
    ],
-   "dose": "1,000 to 6,000 mg a day",
-   "duration": "8 to 12 weeks",
-   "plain_english": "If your blood sugar is normal, don't expect a change. If it's high, ginseng doesn't replace your medicine. It may lower fasting sugar slightly, but your 3-month average probably won't budge. Tell your doctor if you take diabetes medicine.",
+   "dose": "960 to 6,000 mg a day",
+   "duration": "8 weeks to 6 months",
+   "plain_english": "If your blood sugar is normal, don't expect a change. If it's high, ginseng doesn't replace your medicine. A few trials saw a small drop in fasting sugar, but the biggest and longest one saw none. Tell your doctor if you take diabetes medicine.",
    "sources": [
     {
-     "pmid": "35745129",
-     "doi": "10.3390/nu14122401",
-     "title": "The Efficacy of Ginseng (Panax) on Human Prediabetes and Type 2 Diabetes Mellitus: A Systematic Review and Meta-Analysis.",
-     "first_author": "Naseri K",
-     "year": 2022,
-     "journal": "Nutrients",
-     "type": "meta-analysis",
+     "pmid": "33201232",
+     "doi": "10.1001/jamanetworkopen.2020.23491",
+     "title": "Effects of α-Cyclodextrin on Cholesterol Control and Hydrolyzed Ginseng Extract on Glycemic Control in People With Prediabetes: A Randomized Clinical Trial.",
+     "first_author": "Bessell E",
+     "year": 2020,
+     "journal": "JAMA network open",
+     "type": "RCT",
      "read": "full_text",
-     "finding_quote": "ginseng supplementation significantly reduced serum concentration of FPG, TC, IL-6, and HOMA-IR values",
-     "funding_or_coi": null
+     "finding_quote": "there was no difference in fasting plasma glucose after 6 months (0.0 mg/dL; 95% CI, −1.6 to 1.8 mg/dL; P = .95)",
+     "funding_or_coi": "The company behind the products supplied them and helped fund the trial."
     },
     {
-     "pmid": "39969290",
-     "doi": "10.1097/MD.0000000000041130",
-     "title": "Efficacy and safety of red ginseng extract powder (KGC05pg) in achieving glycemic control in prediabetic Korean adults: A 12-week, single-center, randomized, double-blind, parallel-group, placebo-controlled study.",
-     "first_author": "Jeong Y",
-     "year": 2024,
-     "journal": "Medicine",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "RGEP might be effective in achieving glycemic control in prediabetic Korean adults.",
-     "funding_or_coi": "An author works for Korea Ginseng Corporation."
+     "pmid": "35509826",
+     "doi": "10.1016/j.jgr.2021.10.002",
+     "title": "Effects of Panax ginseng on hyperglycemia, hypertension, and hyperlipidemia: A systematic review and meta-analysis.",
+     "first_author": "Park SH",
+     "year": 2022,
+     "journal": "Journal of ginseng research",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "there was no statistically significant difference in FG, FI, 2-h PG, 2-h PI, or HbA1c between the P. ginseng and placebo supplementation groups",
+     "funding_or_coi": null
     },
     {
      "pmid": "19017419",
@@ -1630,21 +1717,6 @@
      "finding_quote": "clinical efficacy, as assessed by HbA1c, was not demonstrated",
      "funding_or_coi": null
     },
-    {
-     "pmid": "15982990",
-     "doi": "10.1177/0269881105053286",
-     "title": "Single doses of Panax ginseng (G115) reduce blood glucose levels and improve cognitive performance during sustained mental activity.",
-     "first_author": "Reay JL",
-     "year": 2005,
-     "journal": "Journal of psychopharmacology (Oxford, England)",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Both the 200mg and 400mg treatments led to significant reductions in blood glucose levels at all three post-treatment measurements",
-     "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "Two wider reviews found no effect on fasting sugar, though they mixed in healthy people. A small trial found no gain in how the body handles sugar.",
-   "counter_sources": [
     {
      "pmid": "42395024",
      "doi": "10.1016/j.jgr.2026.101068",
@@ -1680,6 +1752,45 @@
      "read": "abstract",
      "finding_quote": "Oral ginseng or ginsenoside Re therapy does not improve β-cell function or IS in overweight/obese subjects",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "15982990",
+     "doi": "10.1177/0269881105053286",
+     "title": "Single doses of Panax ginseng (G115) reduce blood glucose levels and improve cognitive performance during sustained mental activity.",
+     "first_author": "Reay JL",
+     "year": 2005,
+     "journal": "Journal of psychopharmacology (Oxford, England)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Both the 200mg and 400mg treatments led to significant reductions in blood glucose levels at all three post-treatment measurements",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2022 review of 20 trials found lower fasting sugar in people with prediabetes or type 2 diabetes, but some of those trials used American ginseng. One 12-week trial of red ginseng extract also found a drop.",
+   "counter_sources": [
+    {
+     "pmid": "35745129",
+     "doi": "10.3390/nu14122401",
+     "title": "The Efficacy of Ginseng (Panax) on Human Prediabetes and Type 2 Diabetes Mellitus: A Systematic Review and Meta-Analysis.",
+     "first_author": "Naseri K",
+     "year": 2022,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "ginseng supplementation significantly reduced serum concentration of FPG, TC, IL-6, and HOMA-IR values",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39969290",
+     "doi": "10.1097/MD.0000000000041130",
+     "title": "Efficacy and safety of red ginseng extract powder (KGC05pg) in achieving glycemic control in prediabetic Korean adults: A 12-week, single-center, randomized, double-blind, parallel-group, placebo-controlled study.",
+     "first_author": "Jeong Y",
+     "year": 2024,
+     "journal": "Medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "RGEP might be effective in achieving glycemic control in prediabetic Korean adults.",
+     "funding_or_coi": "An author works for Korea Ginseng Corporation."
     }
    ]
   },
@@ -1690,8 +1801,8 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 12,
-   "studies_basis": "Trials in the top-number (systolic) pool of a 2022 review of Panax ginseng. A 2026 trial of two special extracts is newer and isn't in the count.",
+   "studies": 13,
+   "studies_basis": "12 trials in the top-number (systolic) pool of a 2022 review of Panax ginseng, plus a 2026 trial of two special extracts.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
@@ -1717,7 +1828,7 @@
    ],
    "dose": "1,000 to 5,000 mg a day",
    "duration": "4 to 24 weeks",
-   "plain_english": "Any drop is small, and it may be nothing. Don't use ginseng in place of blood pressure medicine. There's also one report of a person whose pressure shot up on it, so check yours if you take it.",
+   "plain_english": "Any drop is small, and it may be nothing. Don't use ginseng in place of blood pressure medicine. There's also one report of a man whose pressure shot up on it and settled a week after he stopped, so check yours if you take it.",
    "sources": [
     {
      "pmid": "35509826",
@@ -1753,7 +1864,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Twelve-week supplementation with either Rg3-enriched Korean ginseng preparation significantly reduced blood pressure compared with placebo",
-     "funding_or_coi": null
+     "funding_or_coi": "Some authors work for BTGin, a company in Korea."
     },
     {
      "pmid": "27240158",
@@ -1768,15 +1879,15 @@
      "funding_or_coi": null
     },
     {
-     "pmid": "15479769",
-     "doi": "10.1345/aph.1E213",
-     "title": "Transient ischemic attack secondary to hypertensive crisis related to Panax ginseng.",
-     "first_author": "Martínez-Mir I",
-     "year": 2004,
-     "journal": "The Annals of pharmacotherapy",
+     "pmid": "26045681",
+     "doi": "10.1016/j.jgr.2014.11.005",
+     "title": "Review of cases of patient risk associated with ginseng abuse and misuse.",
+     "first_author": "Paik DJ",
+     "year": 2015,
+     "journal": "Journal of ginseng research",
      "type": "other",
-     "read": "abstract",
-     "finding_quote": "Transient ischemic attack secondary to hypertensive crisis related to Panax ginseng.",
+     "read": "full_text",
+     "finding_quote": "One wk after quitting the ginseng product, the blood pressure was restored to its previous level",
      "funding_or_coi": null
     }
    ],
@@ -2629,7 +2740,7 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 5,
+   "studies": 7,
    "studies_basis": "Counted by hand: placebo or control trials of Panax ginseng on its own that measured testosterone in men.",
    "counted_trials": [
     {
@@ -2648,6 +2759,16 @@
      "result": "none"
     },
     {
+     "pmid": "16855773",
+     "who": "de Andrade 2007 (erection problems)",
+     "result": "none"
+    },
+    {
+     "pmid": "37652660",
+     "who": "Shin 2024 (red ginseng oil)",
+     "result": "none"
+    },
+    {
      "pmid": "11991768",
      "who": "Kang 2002 (one large dose after lifting)",
      "result": "none"
@@ -2663,9 +2784,9 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "4 of 5 trials found no change. One 4-week trial found a small rise in men with several heart risk factors.",
+   "grade_reason": "6 of 7 trials found no change. One 4-week trial found a small rise in men with several heart risk factors.",
    "safety_label": null,
-   "effect_number": "One trial favored ginseng for total testosterone (95% CI for the gap 1.0 to 70.1, unit not given in the summary). The other four found no significant difference.",
+   "effect_number": "One trial favored ginseng for total testosterone (95% CI for the gap 1.0 to 70.1, unit not given in the summary). The other six found no significant difference.",
    "real_life": "In men over 40 with low-testosterone symptoms, sexual function improved on ginseng berry but testosterone stayed the same.",
    "groups": [
     {
@@ -2673,8 +2794,8 @@
      "finding": "No change after 8 weeks."
     },
     {
-     "group": "Infertile men",
-     "finding": "No change after 12 weeks."
+     "group": "Infertile men, or men with erection or urinary problems",
+     "finding": "No change after 8 to 12 weeks."
     },
     {
      "group": "Men with metabolic syndrome",
@@ -2708,6 +2829,30 @@
      "read": "abstract",
      "finding_quote": "there were no significant differences in serum follicle-stimulating hormone, luteinizing hormone, and testosterone among groups",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "16855773",
+     "doi": "10.1111/j.1745-7262.2007.00210.x",
+     "title": "Study of the efficacy of Korean Red Ginseng in the treatment of erectile dysfunction.",
+     "first_author": "de Andrade E",
+     "year": 2007,
+     "journal": "Asian journal of andrology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The levels of serum testosterone, prolactine and cholesterol after the treatment were not statistically significant different between the KRG and the placebo group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37652660",
+     "doi": "10.5534/wjmh.230172",
+     "title": "Safety and Efficacy Assessment of Red Ginseng Oil (RXGIN) in Men with Lower Urinary Tract Symptoms in a Randomized, Double-Blind, Placebo-Controlled Trial.",
+     "first_author": "Shin D",
+     "year": 2024,
+     "journal": "The world journal of men's health",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "there were no significant changes in the level of serum testosterone or dihydrotestosterone",
+     "funding_or_coi": "Korea Ginseng Corporation supplied the capsules."
     },
     {
      "pmid": "11991768",
@@ -2820,6 +2965,70 @@
    ]
   },
   {
+   "id": "urinary-symptoms",
+   "claim": "Urinary Symptoms",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "improves",
+   "studies": 1,
+   "studies_basis": "Counted by hand: placebo trials of Panax ginseng on its own that scored trouble peeing.",
+   "counted_trials": [
+    {
+     "pmid": "37652660",
+     "who": "Shin 2024 (red ginseng oil)",
+     "result": "benefit"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only one trial, and a ginseng company supplied the capsules. The men felt much better, but their urine flow didn't measurably change. It needs repeating.",
+   "safety_label": null,
+   "effect_number": "Symptom score, 88 men, 12 weeks: 5.87 on red ginseng oil vs 13.38 on placebo (p < 0.0001). Both started near 12 to 13. Peak flow: no significant difference.",
+   "real_life": "Men on red ginseng oil went from about 12 to 6 on a symptom score. The placebo group stayed at about 13.",
+   "groups": [
+    {
+     "group": "Men 40 to 75 with moderate symptoms",
+     "finding": "Less urgency, fewer night trips and a stronger stream by their own rating."
+    }
+   ],
+   "dose": "1,000 mg a day of red ginseng oil",
+   "duration": "12 weeks",
+   "plain_english": "One trial looks promising, but one isn't enough. It also used red ginseng oil, not the usual root extract. See a doctor about new trouble peeing.",
+   "sources": [
+    {
+     "pmid": "37652660",
+     "doi": "10.5534/wjmh.230172",
+     "title": "Safety and Efficacy Assessment of Red Ginseng Oil (RXGIN) in Men with Lower Urinary Tract Symptoms in a Randomized, Double-Blind, Placebo-Controlled Trial.",
+     "first_author": "Shin D",
+     "year": 2024,
+     "journal": "The world journal of men's health",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The total IPSS and IPSS subscores (residual urine sensation, frequency, intermittency, urgency, weak stream, straining, nocturia, and quality of life) were significantly improved in the RXGIN group compared to the control group",
+     "funding_or_coi": "Korea Ginseng Corporation supplied the capsules."
+    }
+   ],
+   "counter_evidence": "In the same trial, urine flow and the amount left in the bladder didn't clearly change.",
+   "counter_sources": [
+    {
+     "pmid": "37652660",
+     "doi": "10.5534/wjmh.230172",
+     "title": "Safety and Efficacy Assessment of Red Ginseng Oil (RXGIN) in Men with Lower Urinary Tract Symptoms in a Randomized, Double-Blind, Placebo-Controlled Trial.",
+     "first_author": "Shin D",
+     "year": 2024,
+     "journal": "The world journal of men's health",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "although there was no significant difference compared to the placebo group",
+     "funding_or_coi": "Korea Ginseng Corporation supplied the capsules."
+    }
+   ]
+  },
+  {
    "id": "blood-clots",
    "claim": "Blood Clots",
    "type": "safety",
@@ -2827,7 +3036,7 @@
    "effect": "too_little_research",
    "direction": "worsens",
    "studies": 3,
-   "studies_basis": "Counted by hand: controlled trials that gave Panax ginseng together with warfarin and measured clotting. The caution comes from two published reports of one person each.",
+   "studies_basis": "Counted by hand: controlled trials that gave Panax ginseng together with warfarin and measured clotting. The caution comes from single reports, gathered in reviews.",
    "counted_trials": [
     {
      "pmid": "15089812",
@@ -2850,10 +3059,10 @@
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Three small trials (62 people) saw no clear change in clotting tests. But two single-person reports blame ginseng for weakening warfarin, and one of those people got a clot on an artificial heart valve. The stakes are too high to shrug off.",
+   "grade_reason": "Three small trials (62 people) saw no clear change in clotting tests. But reviews describe ginseng weakening warfarin, and two people on an herbal mix with ginseng had the opposite. The stakes are too high to shrug off.",
    "safety_label": "May weaken warfarin",
    "effect_number": "In 25 heart valve patients, INR (the clotting test) changed by -0.16 and -0.14 on ginseng vs -0.03 and +0.25 on placebo, not a significant difference.",
-   "real_life": "One person taking warfarin and a ginseng product got a blood clot on an artificial heart valve. Their doctors blamed the mix.",
+   "real_life": "Two people on warfarin took an herbal mix with Panax ginseng for a month. A routine check found their clotting test far too high, which means blood that clots too slowly.",
    "groups": [
     {
      "group": "People on warfarin",
@@ -2865,37 +3074,13 @@
     },
     {
      "group": "People not on blood thinners",
-     "finding": "We found no report of ginseng causing a clot in them."
+     "finding": "One man had a clot in his lungs while using a mix of three herbs, ginseng among them. The report doesn't show that ginseng caused it."
     }
    ],
    "dose": "1,000 mg of red ginseng a day in the heart valve trial",
    "duration": "1 to 6 weeks",
-   "plain_english": "If you take warfarin, don't add ginseng on your own. It may make the medicine weaker, and that can let a clot form. The trials look calmer than the case reports, but they were small and short.",
+   "plain_english": "If you take warfarin, don't add ginseng on your own. It may make the medicine weaker, which can let a clot form, or now and then stronger. The trials look calmer than the single reports, but they were small and short.",
    "sources": [
-    {
-     "pmid": "12711887",
-     "doi": "10.1159/000069720",
-     "title": "Thrombosis of a prosthetic aortic valve disclosing a hazardous interaction between warfarin and a commercial ginseng product.",
-     "first_author": "Rosado MF",
-     "year": 2003,
-     "journal": "Cardiology",
-     "type": "other",
-     "read": "abstract",
-     "finding_quote": "Thrombosis of a prosthetic aortic valve disclosing a hazardous interaction between warfarin and a commercial ginseng product.",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "9075501",
-     "doi": "10.1093/ajhp/54.6.692",
-     "title": "Probable interaction between warfarin and ginseng.",
-     "first_author": "Janetzky K",
-     "year": 1997,
-     "journal": "American journal of health-system pharmacy : AJHP : official journal of the American Society of Health-System Pharmacists",
-     "type": "other",
-     "read": "abstract",
-     "finding_quote": "Probable interaction between warfarin and ginseng.",
-     "funding_or_coi": null
-    },
     {
      "pmid": "15916450",
      "doi": "10.2165/00003495-200565090-00005",
@@ -2909,6 +3094,18 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "26045681",
+     "doi": "10.1016/j.jgr.2014.11.005",
+     "title": "Review of cases of patient risk associated with ginseng abuse and misuse.",
+     "first_author": "Paik DJ",
+     "year": 2015,
+     "journal": "Journal of ginseng research",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "In a reported case, ginseng was able to inhibit the anticoagulant action of warfarin significantly",
+     "funding_or_coi": null
+    },
+    {
      "pmid": "15676159",
      "doi": "10.1016/j.ijcard.2003.06.039",
      "title": "Cardiovascular pharmacotherapy and herbal medicines: the risk of drug interaction.",
@@ -2918,6 +3115,18 @@
      "type": "systematic review",
      "read": "abstract",
      "finding_quote": "with ginseng, green tea, soy and St. John's wort (causing decreased anticoagulant effect)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22864323",
+     "doi": "10.5543/tkda.2012.45793",
+     "title": "[A sudden rise in INR due to combination of Tribulus terrestris, Avena sativa, and Panax ginseng (Clavis Panax)].",
+     "first_author": "Turfan M",
+     "year": 2012,
+     "journal": "Turk Kardiyoloji Dernegi arsivi : Turk Kardiyoloji Derneginin yayin organidir",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "were admitted to the hospital due very high levels of INR detected during routine follow-up",
      "funding_or_coi": null
     },
     {
@@ -2942,6 +3151,18 @@
      "type": "systematic review",
      "read": "abstract",
      "finding_quote": "although discrepancies in the direction of the interaction (whether it increased or decreased anticoagulant effect) were observed",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23760126",
+     "doi": "10.5543/tkda.2013.48154",
+     "title": "[Acute massive pulmonary embolism in a patient using clavis panax].",
+     "first_author": "Yüksel IO",
+     "year": 2013,
+     "journal": "Turk Kardiyoloji Dernegi arsivi : Turk Kardiyoloji Derneginin yayin organidir",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "we present a case with acute massive pulmonary embolism while using an herbal combination in the context of Tribulus terrestris, Avena sativa and Panax ginseng",
      "funding_or_coi": null
     }
    ],
@@ -2993,7 +3214,7 @@
    "effect": "too_little_research",
    "direction": "worsens",
    "studies": 2,
-   "studies_basis": "Counted by hand: controlled trials that checked for bleeding or reported it. There's also one published report of unexpected vaginal bleeding.",
+   "studies_basis": "Counted by hand: controlled trials that checked for bleeding or reported it. The caution also rests on three published reports of one person each: two of womb bleeding and one of heavy bleeding in heart surgery.",
    "counted_trials": [
     {
      "pmid": "28732813",
@@ -3011,7 +3232,7 @@
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "One trial found no bleeding risk, even with aspirin. But 2 of 28 women bled from the vagina while on red ginseng in another, and there's a separate published report of the same thing.",
+   "grade_reason": "One trial found no bleeding risk, even with aspirin. But 2 of 28 women bled from the vagina while on red ginseng in another, and there are two separate reports of the same thing. One heart surgery patient bled heavily, and the doctors blamed a high intake of ginseng.",
    "safety_label": "Rare unexpected bleeding",
    "effect_number": "2 cases of vaginal bleeding in a 28-woman trial. No significant bleeding in the ginseng group of a clotting trial, alone or with aspirin.",
    "real_life": "Two women past menopause bled during a trial of red ginseng. Nobody showed that ginseng was the cause.",
@@ -3022,16 +3243,16 @@
     },
     {
      "group": "Before surgery",
-     "finding": "One review says to stop any supplement you don't need 2 weeks before."
+     "finding": "Tell your surgeon you take it. One review says to stop any supplement you don't need 2 weeks before."
     },
     {
      "group": "People on aspirin",
      "finding": "A trial in healthy volunteers found ginseng added nothing to aspirin's effect."
     }
    ],
-   "dose": "Not clear from the reports",
-   "duration": "Weeks",
-   "plain_english": "Ginseng doesn't seem to thin the blood. Still, a few women have had unexpected vaginal bleeding on it. If that happens, stop taking it and get checked.",
+   "dose": "Not clear from most reports",
+   "duration": "Weeks to months",
+   "plain_english": "In a trial of healthy people, ginseng didn't thin the blood. Still, a few women have had unexpected vaginal bleeding on it, and one patient bled heavily in surgery after taking a lot. If you bleed, stop taking it and get checked.",
    "sources": [
     {
      "pmid": "20141583",
@@ -3046,15 +3267,39 @@
      "funding_or_coi": null
     },
     {
-     "pmid": "11098353",
-     "doi": "10.1345/aph.10013",
-     "title": "Metrorrhagia and ginseng.",
-     "first_author": "Palop-Larrea V",
-     "year": 2000,
-     "journal": "The Annals of pharmacotherapy",
+     "pmid": "28784871",
+     "doi": "10.1136/bcr-2016-218068",
+     "title": "Over-the-counter natural products in cardiac surgery: a case of ginseng-related massive perioperative bleeding.",
+     "first_author": "Viviano A",
+     "year": 2017,
+     "journal": "BMJ case reports",
      "type": "other",
      "read": "abstract",
-     "finding_quote": "Metrorrhagia and ginseng.",
+     "finding_quote": "severity of the coagulopathy, which was later attributed to high preoperative intake of ginseng",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15385077",
+     "doi": "10.1089/jwh.2004.13.830",
+     "title": "Menometrorrhagia and tachyarrhythmia after using oral and topical ginseng.",
+     "first_author": "Kabalak AA",
+     "year": 2004,
+     "journal": "Journal of women's health (2002)",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "our hypothesis that ginseng is responsible for menometrorrhagia, although this could be coincidental",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26045681",
+     "doi": "10.1016/j.jgr.2014.11.005",
+     "title": "Review of cases of patient risk associated with ginseng abuse and misuse.",
+     "first_author": "Paik DJ",
+     "year": 2015,
+     "journal": "Journal of ginseng research",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Similar case of uterine bleeding episode was reported with the consumption of ginseng-containing preparation",
      "funding_or_coi": null
     },
     {
@@ -3106,7 +3351,7 @@
    "effect": "too_little_research",
    "direction": "worsens",
    "studies": 2,
-   "studies_basis": "Counted by hand: placebo trials that gave Panax ginseng and took heart tracings. The caution comes from one published report of one person.",
+   "studies_basis": "Counted by hand: placebo trials that gave Panax ginseng and took heart tracings. The caution comes from four published reports of one person each.",
    "counted_trials": [
     {
      "pmid": "11978148",
@@ -3124,9 +3369,9 @@
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "One trial saw a tiny change on heart tracings on day 1 that was gone by day 28, and another saw none. But a healthy 29-year-old developed an irregular heartbeat after 2 months of red ginseng, so the question is still open.",
-   "safety_label": "Unsettled, one AFib report",
-   "effect_number": "QTc (a heart timing measure): 0.015 seconds longer 2 hours after the first 200 mg dose (p = 0.03), no change by day 28.",
+   "grade_reason": "One trial saw a tiny change on heart tracings on day 1 that was gone by day 28, and another saw none. But a healthy 43-year-old who took a lot of ginseng every day for 6 months had a dangerously fast heartbeat, and three other people had an irregular one.",
+   "safety_label": "Rare heart rhythm reports",
+   "effect_number": "QTc (a heart timing measure): 0.015 seconds longer 2 hours after the first 200 mg dose (p = 0.03), no change by day 28. The most serious report was a long QT with torsades de pointes.",
    "real_life": "A 29-year-old woman with no heart history took 1,000 mg a day for 2 months and ended up with atrial fibrillation, an irregular heartbeat.",
    "groups": [
     {
@@ -3135,13 +3380,41 @@
     },
     {
      "group": "People with a heart rhythm problem",
-     "finding": "No trial has checked. Ask your doctor first."
+     "finding": "No trial has checked. Ask your doctor first, above all if you have a long QT or take a medicine that can cause one."
+    },
+    {
+     "group": "The other two reports",
+     "finding": "An 83-year-old with kidney disease had a slow, irregular heartbeat after a week of Asian ginseng. A 39-year-old had a fast one with extra beats, but she also smoked and drank coffee."
     }
    ],
-   "dose": "200 to 1,000 mg a day",
-   "duration": "One dose to 2 months",
-   "plain_english": "For most healthy people, heart tracings look normal on ginseng. One young woman did get an irregular heartbeat while taking it, which can't prove the cause. If your heart races or flutters, stop and get help.",
+   "dose": "200 to 1,000 mg a day, more in the worst case",
+   "duration": "One dose to 6 months",
+   "plain_english": "For most healthy people, heart tracings look normal on ginseng. But a few people have had an irregular or dangerously fast heartbeat while taking it, which can't prove the cause. If your heart races or flutters, or you faint, stop and get help right away.",
    "sources": [
+    {
+     "pmid": "20888003",
+     "doi": "10.1016/j.jelectrocard.2010.08.007",
+     "title": "Ginseng: a potential cause of long QT.",
+     "first_author": "Torbey E",
+     "year": 2011,
+     "journal": "Journal of electrocardiology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "developed prolonged QT with subsequent torsades de pointes during periods in which she was drinking large amounts of ginseng",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26045681",
+     "doi": "10.1016/j.jgr.2014.11.005",
+     "title": "Review of cases of patient risk associated with ginseng abuse and misuse.",
+     "first_author": "Paik DJ",
+     "year": 2015,
+     "journal": "Journal of ginseng research",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "an atrial fibrillation (AF) with slow ventricular rate developed after taking Asian ginseng for 1 wk in 83-yr-old woman with old chronic renal disease",
+     "funding_or_coi": null
+    },
     {
      "pmid": "41377791",
      "doi": "10.12890/2025_005913",
@@ -3152,6 +3425,18 @@
      "type": "other",
      "read": "abstract",
      "finding_quote": "This is the first case report in the literature of new-onset AF after high-dose ginseng use in a young, healthy individual with no cardiac history",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15385077",
+     "doi": "10.1089/jwh.2004.13.830",
+     "title": "Menometrorrhagia and tachyarrhythmia after using oral and topical ginseng.",
+     "first_author": "Kabalak AA",
+     "year": 2004,
+     "journal": "Journal of women's health (2002)",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Smoking and coffee consumption, along with ginseng use, can be responsible for arrhythmogenic effects.",
      "funding_or_coi": null
     },
     {
@@ -3191,29 +3476,29 @@
    "effect": "too_little_research",
    "direction": "worsens",
    "studies": 14,
-   "studies_basis": "Trials in a 2020 review that checked liver blood tests, 992 people. The caution comes from three published reports of one person each, all taking another medicine too.",
+   "studies_basis": "Trials in a 2020 review that checked liver blood tests, 992 people. The caution comes from three published reports of one person each. Two were taking another medicine too.",
    "participants": 992,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Liver tests stayed normal across the trials. But three people had possible liver harm when they mixed ginseng with imatinib, raltegravir or atorvastatin. Mixing is the worry, not ginseng alone.",
-   "safety_label": "Rare cases with medicines",
-   "effect_number": "14 trials, 992 people: no significant change in ALT or AST. Bilirubin rose slightly at 3 g a day or more, or in people who were ill.",
-   "real_life": "One person had taken the cancer drug imatinib for years without trouble. Their liver was harmed after they added ginseng.",
+   "grade_reason": "Liver tests stayed normal across the trials. But three people had liver injury while taking ginseng. One took imatinib, a cancer drug. One took raltegravir, an HIV drug, and also had hepatitis C. The third was a healthy woman with no other medicine mentioned.",
+   "safety_label": "Rare liver injury reports",
+   "effect_number": "14 trials, 992 people: no significant change in ALT or AST. Bilirubin rose slightly at 3 g a day or more, or in people who were ill. Healthy woman's case: AST 717, ALT 343.",
+   "real_life": "A healthy 45-year-old had taken ginseng tea and supplements for almost 3 months when her liver tests came back very high. Six weeks later they were normal.",
    "groups": [
     {
-     "group": "People on imatinib, raltegravir or atorvastatin",
-     "finding": "One report each of possible liver harm. Don't mix without asking your doctor."
+     "group": "People on imatinib or raltegravir",
+     "finding": "One report each of probable liver harm from the mix. Don't take ginseng with them unless your doctor agrees."
     },
     {
      "group": "Healthy adults",
-     "finding": "No liver problem showed up in blood tests, including a 24-week trial of 2 g a day in 1,000 people."
+     "finding": "No liver problem showed up in the trials, including a 24-week one of 2 g a day in 1,000 people."
     }
    ],
    "dose": "Under 3 g a day in some trials, 3 g or more in others",
    "duration": "Weeks to 6 months",
-   "plain_english": "Ginseng looks fine for a healthy liver at normal doses. The few reports of harm came from people who took it with certain medicines. If you take any daily medicine, run ginseng past your pharmacist first.",
+   "plain_english": "Ginseng looks fine for most healthy livers at normal doses. The few reports of harm include one healthy woman. Stop and see a doctor if your skin turns yellow or your belly hurts. If you take any daily medicine, ask your pharmacist first.",
    "sources": [
     {
      "pmid": "32379697",
@@ -3225,6 +3510,18 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "Ginseng appears to have neither hepatoprotective nor hepatotoxic effects in conventional doses and duration.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30186097",
+     "doi": "10.1159/000490525",
+     "title": "Ginseng-Related Drug-Induced Liver Injury.",
+     "first_author": "Lin K",
+     "year": 2018,
+     "journal": "Case reports in gastroenterology",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "idiosyncratic DILI resulted from ingestion of ginseng as herbal supplementation for premenopausal symptoms",
      "funding_or_coi": null
     },
     {
@@ -3248,19 +3545,7 @@
      "journal": "Drug metabolism and drug interactions",
      "type": "other",
      "read": "abstract",
-     "finding_quote": "ginseng is involved in the episode through an interaction resulting in elevated plasma concentrations of raltegravir",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "30980549",
-     "doi": "10.1111/bcp.13927",
-     "title": "An unwanted complement: Rare case of potential liver injury induced by an interaction between ginseng and atorvastatin.",
-     "first_author": "Laube R",
-     "year": 2019,
-     "journal": "British journal of clinical pharmacology",
-     "type": "other",
-     "read": "abstract",
-     "finding_quote": "Rare case of potential liver injury induced by an interaction between ginseng and atorvastatin.",
+     "finding_quote": "The patient was admitted for an acute elevation of liver enzymes, marked jaundice, and significant weight loss after taking ginseng-based tablets",
      "funding_or_coi": null
     }
    ],
@@ -3291,11 +3576,124 @@
      "funding_or_coi": null
     }
    ]
+  },
+  {
+   "id": "mania",
+   "claim": "Mania",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "worsens",
+   "studies": 0,
+   "studies_basis": "No trial has checked, so the count is 0. The caution comes from five published cases gathered in a 2018 review.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Five people had mania or a milder form of it while taking ginseng, 10 days to 2 months after starting. Two had no history of mental illness. Most had something else going on too, and the reviewers say the cause can't be proven.",
+   "safety_label": "Rare mania reports",
+   "effect_number": "Five case reports, so no rate can be worked out. Daily doses ran from 500 to 750 mg of root, or 300 mg to 20 g of extract.",
+   "real_life": "A 26-year-old with no history of mental illness became manic after 2 months of Chinese red ginseng. The review that describes the case mentions nothing else they took.",
+   "groups": [
+    {
+     "group": "People who've had depression",
+     "finding": "Two of the five. One had just swapped her lithium and amitriptyline for ginseng, so stopping those may be the reason. The other was 56 and got better fast with treatment once ginseng was stopped."
+    },
+    {
+     "group": "People also taking something else",
+     "finding": "A 23-year-old used cannabis now and then. A 79-year-old also took yohimbine, then became manic again after dropping it and taking more ginseng."
+    },
+    {
+     "group": "People on phenelzine, an antidepressant",
+     "finding": "A separate report: a 43-year-old got manic-like symptoms on a mix of ginseng and bee pollen. She also took two calming medicines."
+    }
+   ],
+   "dose": "500 mg of root to 20 g of extract a day",
+   "duration": "10 days to 2 months",
+   "plain_english": "Mania is an unusually high or irritable mood with far more energy than normal. Reports are few, but don't take ginseng without your doctor if you've had mania, bipolar disorder or depression, or take an antidepressant. If your mood or energy shoots up out of nowhere, stop and get medical help.",
+   "sources": [
+    {
+     "pmid": "30034348",
+     "doi": "10.3389/fpsyt.2018.00280",
+     "title": "Mania Associated With Herbal Medicines, Other Than Cannabis: A Systematic Review and Quality Assessment of Case Reports.",
+     "first_author": "Bostock E",
+     "year": 2018,
+     "journal": "Frontiers in psychiatry",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "There were five case reports of Ginseng-associated mania in our study sample",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24689505",
+     "doi": "10.3109/19390211.2014.902001",
+     "title": "Manic psychosis associated with ginseng: a report of two cases and discussion of the literature.",
+     "first_author": "Norelli LJ",
+     "year": 2015,
+     "journal": "Journal of dietary supplements",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "A 23-year-old man developed acute mania after one month of daily ginseng use and intermittent cannabis use.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12086230",
+     "doi": null,
+     "title": "Herbal products and serious side effects: a case of ginseng-induced manic episode.",
+     "first_author": "Vázquez I",
+     "year": 2002,
+     "journal": "Acta psychiatrica Scandinavica",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "A 56-year-old woman with previous affective disorder presented a manic episode during ginseng intake.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26457296",
+     "doi": "10.1155/2015/120679",
+     "title": "Adverse Psychiatric Effects Associated with Herbal Weight-Loss Products.",
+     "first_author": "Bersani FS",
+     "year": 2015,
+     "journal": "BioMed research international",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "experienced a manic episode a few days after having self-replaced her therapy (lithium carbonate 1200 mg/day and amitriptyline 75 mg/day) with one tablet of ginseng every day",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26045681",
+     "doi": "10.1016/j.jgr.2014.11.005",
+     "title": "Review of cases of patient risk associated with ginseng abuse and misuse.",
+     "first_author": "Paik DJ",
+     "year": 2015,
+     "journal": "Journal of ginseng research",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "a manic symptom was developed in a 26-yr-old healthy individual with no history of psychiatric illness after consumption of Chinese ginseng capsule for 2 mo",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The 2018 review warns that so few reports can't show ginseng was the cause.",
+   "counter_sources": [
+    {
+     "pmid": "30034348",
+     "doi": "10.3389/fpsyt.2018.00280",
+     "title": "Mania Associated With Herbal Medicines, Other Than Cannabis: A Systematic Review and Quality Assessment of Case Reports.",
+     "first_author": "Bostock E",
+     "year": 2018,
+     "journal": "Frontiers in psychiatry",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "Causal attributions are problematic given the limited number of reports",
+     "funding_or_coi": null
+    }
+   ]
   }
  ],
  "dosing": {
   "typical": "200 to 400 mg a day of a root extract, or 1,000 to 3,000 mg a day of red ginseng. Those are the amounts most trials used. In the best-known extract (G115), 100 mg equals 500 mg of root, so extract and root numbers on labels aren't the same thing. The European herbal guide lists 600 to 2,000 mg a day of powdered root.",
-  "timing": "Give it 8 to 12 weeks for erections, menopause symptoms or blood sugar, then stop if nothing has changed. Taking it in the morning makes sense, since trouble sleeping was the main side effect in one trial. For mental tasks, single doses were tested from about 1 to 6 hours after taking them.",
+  "timing": "Give it 8 to 12 weeks for erections or menopause symptoms, then stop if nothing has changed. Taking it in the morning makes sense, since trouble sleeping was the main side effect in one trial. For mental tasks, single doses were tested from about 1 to 6 hours after taking them.",
   "with_food": "We found no trial comparing with food and without. One dose on its own can lower blood sugar for a while, so take it with a meal if you get shaky.",
   "sources": [
    {
@@ -3525,7 +3923,7 @@
   },
   {
    "form": "What's really in the bottle",
-   "what_we_know": "A US test of 25 ginseng products found the right plant in all of them, but the strength didn't match the label. Capsules differed up to 15 times from one another and liquids 36 times. Pick one that states its ginsenosides and has been tested by an outside lab.",
+   "what_we_know": "A 2001 US test of 25 products, some of them Siberian ginseng, found the right plant in all of them, but the strength didn't match the label. Capsules differed up to 15 times from one another and liquids 36 times. Pick one that states its ginsenosides and has been tested by an outside lab.",
    "sources": [
     {
      "pmid": "11382666",
@@ -3556,9 +3954,9 @@
  ],
  "safety": {
   "upper_limit": "No official safe limit that we found. The best safety trial gave 1,000 healthy adults 2 g of red ginseng or placebo a day for 24 weeks, and side effects were about equal. Some trials went up to 8 g a day for a few weeks. We found no good data on daily use past 6 months.",
-  "side_effects": "Usually mild: itching, headache, diarrhea, dizziness, upset stomach or trouble sleeping. In the largest trial these were about as common on placebo. Rare reports include allergic reactions, asthma in a ginseng worker, breast swelling in a 12-year-old boy and two cases of mania. Stop and get medical help for any allergic reaction, a racing heart or a sudden, extreme high mood.",
-  "interactions": "Warfarin: ginseng may make it weaker, so don't mix them without your doctor. Diabetes medicine or insulin: both can lower blood sugar, so watch for lows. Phenelzine (an antidepressant): the mix has been linked to mania. Imatinib, raltegravir and atorvastatin: one report each of possible liver harm. Water pills: one report says ginseng made them work less well. Digoxin: ginseng can throw off some blood tests for it.",
-  "talk_to_clinician_first": "Skip it if you're pregnant or breastfeeding unless your doctor says it's fine: reviewers urge caution, most of all in the first 3 months. Ask first if you take any medicine listed above, have a heart rhythm problem or high blood pressure, or have ever had mania. Tell your surgeon, and stop 2 weeks before an operation. It isn't for kids.",
+  "side_effects": "Usually mild: itching, headache, diarrhea, dizziness, upset stomach or trouble sleeping. In the largest trial these were about as common on placebo, but in a 6-month trial of 401 people, rash and itching were more common on ginseng. Rare reports include allergic reactions, asthma in a ginseng worker, breast swelling in a 12-year-old boy, irregular heartbeat, liver injury and mania. Stop and get medical help for any allergic reaction, a racing heart or a sudden, extreme high mood.",
+  "interactions": "Warfarin: ginseng may make it weaker or, less often, stronger, so don't mix them without your doctor. Haloperidol: 6 cases of serious heart rhythm trouble on the mix. Antidepressants: linked to mania, phenelzine above all, and to serotonin syndrome, a drug reaction. Lamotrigine: one severe skin and organ reaction. Imatinib and raltegravir: one report each of liver harm. Diabetes medicine or insulin: both can lower blood sugar, so watch for lows. Digoxin: ginseng can throw off some blood tests for it.",
+  "talk_to_clinician_first": "Skip it if you're pregnant or breastfeeding unless your doctor says it's fine: reviewers urge caution, most of all in the first 3 months. Ask first if you take any medicine listed above, have a heart rhythm problem (long QT above all) or high blood pressure, or have ever had mania, bipolar disorder or depression. Tell your surgeon, and stop 2 weeks before an operation. Don't give it to a child without a doctor.",
   "sources": [
    {
     "pmid": "30337818",
@@ -3633,27 +4031,123 @@
     "funding_or_coi": null
    },
    {
-    "pmid": "11593083",
-    "doi": "10.1097/00004714-200110000-00015",
-    "title": "A case of ginseng-induced mania.",
-    "first_author": "Engelberg D",
-    "year": 2001,
-    "journal": "Journal of clinical psychopharmacology",
-    "type": "other",
-    "read": "abstract",
-    "finding_quote": "A case of ginseng-induced mania.",
+    "pmid": "33201232",
+    "doi": "10.1001/jamanetworkopen.2020.23491",
+    "title": "Effects of α-Cyclodextrin on Cholesterol Control and Hydrolyzed Ginseng Extract on Glycemic Control in People With Prediabetes: A Randomized Clinical Trial.",
+    "first_author": "Bessell E",
+    "year": 2020,
+    "journal": "JAMA network open",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "Use of hydrolyzed ginseng was associated with rash and pruritus (13 participants vs 2 participants; P = .006).",
     "funding_or_coi": null
    },
    {
-    "pmid": "8748439",
-    "doi": "10.1097/00004714-199512000-00014",
-    "title": "Manic episode and ginseng: report of a possible case.",
-    "first_author": "González-Seijo JC",
-    "year": 1995,
-    "journal": "Journal of clinical psychopharmacology",
+    "pmid": "30034348",
+    "doi": "10.3389/fpsyt.2018.00280",
+    "title": "Mania Associated With Herbal Medicines, Other Than Cannabis: A Systematic Review and Quality Assessment of Case Reports.",
+    "first_author": "Bostock E",
+    "year": 2018,
+    "journal": "Frontiers in psychiatry",
+    "type": "systematic review",
+    "read": "full_text",
+    "finding_quote": "There were five case reports of Ginseng-associated mania in our study sample",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "26457296",
+    "doi": "10.1155/2015/120679",
+    "title": "Adverse Psychiatric Effects Associated with Herbal Weight-Loss Products.",
+    "first_author": "Bersani FS",
+    "year": 2015,
+    "journal": "BioMed research international",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Two case reports suggest an interaction between ginseng and phenelzine",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "10675182",
+    "doi": "10.1016/S0140-6736(99)06457-0",
+    "title": "Herb-drug interactions.",
+    "first_author": "Fugh-Berman A",
+    "year": 2000,
+    "journal": "Lancet (London, England)",
+    "type": "systematic review",
+    "read": "abstract",
+    "finding_quote": "induction of mania in depressed patients who mix antidepressants and Panax ginseng",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "30659561",
+    "doi": "10.12740/PP/OnlineFirst/80998",
+    "title": "Unwanted effects of psychotropic drug interactions with medicinal products and diet supplements containing plant extracts.",
+    "first_author": "Woroń J",
+    "year": 2018,
+    "journal": "Psychiatria polska",
     "type": "other",
     "read": "abstract",
-    "finding_quote": "Manic episode and ginseng: report of a possible case.",
+    "finding_quote": "including 6 cases of ventricular arrhythmias in combination with haloperidol",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "25756365",
+    "doi": "10.1002/phar.1550",
+    "title": "Drug reaction with eosinophilia and systemic symptoms syndrome probably induced by a lamotrigine-ginseng drug interaction.",
+    "first_author": "Myers AP",
+    "year": 2015,
+    "journal": "Pharmacotherapy",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "a drug interaction between lamotrigine and ginseng was the probable cause",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "22864323",
+    "doi": "10.5543/tkda.2012.45793",
+    "title": "[A sudden rise in INR due to combination of Tribulus terrestris, Avena sativa, and Panax ginseng (Clavis Panax)].",
+    "first_author": "Turfan M",
+    "year": 2012,
+    "journal": "Turk Kardiyoloji Dernegi arsivi : Turk Kardiyoloji Derneginin yayin organidir",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "were admitted to the hospital due very high levels of INR detected during routine follow-up",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "20888003",
+    "doi": "10.1016/j.jelectrocard.2010.08.007",
+    "title": "Ginseng: a potential cause of long QT.",
+    "first_author": "Torbey E",
+    "year": 2011,
+    "journal": "Journal of electrocardiology",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "developed prolonged QT with subsequent torsades de pointes during periods in which she was drinking large amounts of ginseng",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "30186097",
+    "doi": "10.1159/000490525",
+    "title": "Ginseng-Related Drug-Induced Liver Injury.",
+    "first_author": "Lin K",
+    "year": 2018,
+    "journal": "Case reports in gastroenterology",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "idiosyncratic DILI resulted from ingestion of ginseng as herbal supplementation for premenopausal symptoms",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "25369174",
+    "doi": "10.1089/cap.2014.0013",
+    "title": "Effects of Korean red ginseng extract on behavior in children with symptoms of inattention and hyperactivity/impulsivity: a double-blind randomized placebo-controlled trial.",
+    "first_author": "Ko HJ",
+    "year": 2014,
+    "journal": "Journal of child and adolescent psychopharmacology",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "No serious adverse events were reported in either group.",
     "funding_or_coi": null
    },
    {
@@ -3681,18 +4175,6 @@
     "funding_or_coi": null
    },
    {
-    "pmid": "3597812",
-    "doi": "10.1097/00004714-198706000-00030",
-    "title": "Interaction of ginseng with phenelzine.",
-    "first_author": "Jones BD",
-    "year": 1987,
-    "journal": "Journal of clinical psychopharmacology",
-    "type": "other",
-    "read": "abstract",
-    "finding_quote": "Interaction of ginseng with phenelzine.",
-    "funding_or_coi": null
-   },
-   {
     "pmid": "20332334",
     "doi": "10.1345/aph.1M715",
     "title": "Imatinib and Panax ginseng: a potential interaction resulting in liver toxicity.",
@@ -3717,30 +4199,6 @@
     "funding_or_coi": null
    },
    {
-    "pmid": "30980549",
-    "doi": "10.1111/bcp.13927",
-    "title": "An unwanted complement: Rare case of potential liver injury induced by an interaction between ginseng and atorvastatin.",
-    "first_author": "Laube R",
-    "year": 2019,
-    "journal": "British journal of clinical pharmacology",
-    "type": "other",
-    "read": "abstract",
-    "finding_quote": "Rare case of potential liver injury induced by an interaction between ginseng and atorvastatin.",
-    "funding_or_coi": null
-   },
-   {
-    "pmid": "8773630",
-    "doi": "10.1001/jama.1996.03540080028021",
-    "title": "Ginseng-induced diuretic resistance.",
-    "first_author": "Becker BN",
-    "year": 1996,
-    "journal": "JAMA",
-    "type": "other",
-    "read": "abstract",
-    "finding_quote": "Ginseng-induced diuretic resistance.",
-    "funding_or_coi": null
-   },
-   {
     "pmid": "12580002",
     "doi": "10.1309/34BJ-ECP7-UK6F-H13V",
     "title": "Effect of Asian and Siberian ginseng on serum digoxin measurement by five digoxin immunoassays. Significant variation in digoxin-like immunoreactivity among commercial ginsengs.",
@@ -3753,15 +4211,15 @@
     "funding_or_coi": null
    },
    {
-    "pmid": "15479769",
-    "doi": "10.1345/aph.1E213",
-    "title": "Transient ischemic attack secondary to hypertensive crisis related to Panax ginseng.",
-    "first_author": "Martínez-Mir I",
-    "year": 2004,
-    "journal": "The Annals of pharmacotherapy",
+    "pmid": "26045681",
+    "doi": "10.1016/j.jgr.2014.11.005",
+    "title": "Review of cases of patient risk associated with ginseng abuse and misuse.",
+    "first_author": "Paik DJ",
+    "year": 2015,
+    "journal": "Journal of ginseng research",
     "type": "other",
-    "read": "abstract",
-    "finding_quote": "Transient ischemic attack secondary to hypertensive crisis related to Panax ginseng.",
+    "read": "full_text",
+    "finding_quote": "One wk after quitting the ginseng product, the blood pressure was restored to its previous level",
     "funding_or_coi": null
    },
    {
@@ -3823,7 +4281,7 @@
   },
   {
    "claim": "It raises testosterone",
-   "reality": "4 of the 5 trials we found that checked saw no change. Any help with sex drive or erections seems to come from something else.",
+   "reality": "6 of the 7 trials we found that checked saw no change. Any help with sex drive or erections seems to come from something else.",
    "sources": [
     {
      "pmid": "25967606",
@@ -3930,18 +4388,16 @@
    ]
   }
  ],
- "proposed_claims": [
-  {
-   "name": "Mania",
-   "why": "Two single-case reports with ginseng (PMID 11593083, 8748439) plus reports with phenelzine. Rhodiola has one as well. Too thin for a row here, so it's covered in Dose and safety."
-  }
- ],
+ "proposed_claims": [],
  "unsure": [
-  "SAFETY: the warfarin reports (PMID 9075501, 12711887) have no abstract, so we read only their titles and how a 2005 review sums them up. The same goes for the bleeding (11098353), blood pressure (15479769), water pill (8773630), phenelzine (3597812), atorvastatin (30980549) and mania (11593083, 8748439) reports.",
-  "SAFETY: the NCCIH and European Medicines Agency ginseng pages could not be opened. The European dose range comes from a 2025 review that quotes it. No official source was read for use in children; the advice there rests on one case report in a 12-year-old.",
-  "Fatigue could be argued up to a B: two pooled reviews are clear of no effect (general fatigue and illness-related fatigue). We kept C because the pool of ginseng on its own is not, and 12 of 21 trials were null or split.",
+  "SAFETY: three warnings from the draft are gone because we could read only their titles and no review we opened backs them: a valve clot on warfarin (PMID 12711887), atorvastatin and the liver (30980549), and water pills (8773630).",
+  "SAFETY: the individual mania reports 11593083 and 8748439 have no abstract. Their details come from two reviews read in full (26045681, 26457296). The drugs each patient took are in a supplementary table of the 2018 review that could not be opened.",
+  "SAFETY: the haloperidol, serotonin syndrome, lamotrigine, long QT and heart surgery reports were read as abstracts only. The haloperidol abstract doesn't name the ginseng species, and the liver case names only the genus Panax.",
+  "SAFETY: the NCCIH and European Medicines Agency ginseng pages could not be opened. The European dose range comes from a 2025 review that quotes it. No official source was read for use in children. An 8-week trial in 70 children with attention problems reported no serious side effects, which is too thin to call it safe.",
+  "Fatigue could be argued up to a B: two pooled reviews are clear of no effect (general fatigue and illness-related fatigue). We kept C because the pool of ginseng on its own is not, and 12 of 22 trials were null or split.",
   "Erectile Function: the Cochrane authors call the 3.5-point change trivial against a 4-point bar. Our cut-offs call 2 to 5 points small.",
-  "Blood Glucose: the 2022 pool mixes Panax ginseng with American ginseng. 13 of its trials used Panax ginseng; the pooled number was not split by species.",
+  "Blood Glucose: the 2022 pool (fasting sugar down 7 mg/dL) mixes Panax ginseng with American ginseng and gives no figure by species, so we left the number off the page. The other 2022 pool is Panax ginseng only but includes some healthy people.",
+  "Urinary Symptoms rests on one company-supplied trial.",
   "LDL Cholesterol and Blood Pressure: the 2022 review lists two Park 2020 reports with the same design and size, which may be one trial counted twice.",
   "Yoon 2008 (endurance) and Hwang 2019 (colds) were read only as described in reviews.",
   "Chen 2021 reports time to exhaustion of 15.1 vs 9.9 minutes, which is hard to believe for 6 weeks of a supplement.",
@@ -4032,6 +4488,31 @@
    "tool": "PubMed",
    "query": "ginseng supplement AND (doping OR athletes OR anabolic) AND (contamination OR adulterated OR prohibited)",
    "results": "9"
+  },
+  {
+   "tool": "PubMed",
+   "query": "ginseng AND (mania OR manic OR hypomania) AND (case report OR review)",
+   "results": "12"
+  },
+  {
+   "tool": "PubMed",
+   "query": "ginseng AND (hepatitis OR liver injury OR hepatotoxicity) AND case reports[Publication Type]",
+   "results": "4"
+  },
+  {
+   "tool": "PubMed",
+   "query": "ginseng AND (arrhythmia OR tachycardia OR bradycardia OR palpitations OR QT OR cardiac arrest) AND (case reports[Publication Type] OR adverse)",
+   "results": "42 (40 viewed)"
+  },
+  {
+   "tool": "PubMed",
+   "query": "ginseng AND drug interaction AND case reports[Publication Type]",
+   "results": "18"
+  },
+  {
+   "tool": "PubMed",
+   "query": "ginseng AND atorvastatin AND (liver injury OR hepatotoxicity OR interaction)",
+   "results": "3"
   },
   {
    "tool": "PubMed",
