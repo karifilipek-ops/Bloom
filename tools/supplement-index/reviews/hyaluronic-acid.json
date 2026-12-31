@@ -1,0 +1,54 @@
+{
+ "slug": "hyaluronic-acid",
+ "reviewed": "2026-12-31",
+ "blind_grades": [
+  {
+   "claim": "Skin Hydration",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small, improves; moderate consistency; some_concerns (pooled SMD 0.40, 0.11 to 0.68, 4 trials, Sun 2022; C only if quality is rated serious)",
+   "my_studies": "about 12",
+   "why_if_different": null
+  },
+  {
+   "claim": "Skin Aging",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed; low consistency (wrinkle depth better in some trials, not in others; elasticity pool of 2 trials not clear of zero, Yang 2025)",
+   "my_studies": "about 12",
+   "why_if_different": null
+  },
+  {
+   "claim": "Joint Pain",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed; low consistency (Cicero, Sugiyama and rooster comb trials won; Kalman, Sato 2009, Tashiro did not)",
+   "my_studies": "about 10",
+   "why_if_different": null
+  },
+  {
+   "claim": "Physical Function",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none; most trials found no difference from placebo (Kalman, Tashiro, Sugiyama, Martinez-Puig, Cicero function score)",
+   "my_studies": "about 7",
+   "why_if_different": null
+  },
+  {
+   "claim": "Muscle Strength",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed; 3 maker-linked rooster comb yogurt trials, the largest won in men only",
+   "my_studies": "3",
+   "why_if_different": null
+  },
+  {
+   "claim": "Dry Eyes",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research; one unblinded add-on trial with eye drops",
+   "my_studies": "1",
+   "why_if_different": null
+  }
+ ]
+}
