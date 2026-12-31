@@ -1,0 +1,2425 @@
+{
+ "slug": "valerian-root",
+ "name": "Valerian Root",
+ "updated": "2026-12-31",
+ "rubric": "1.4",
+ "status": "reviewed",
+ "one_liner": "Cheap, mild and low risk, but a weak sleep aid: it won't get you to sleep faster or keep you asleep longer. The one thing in its favor is that some people say their sleep feels better on it.",
+ "rows": [
+  {
+   "id": "falling-asleep",
+   "claim": "Falling Asleep",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 12,
+   "studies_min": true,
+   "studies_basis": "Counted by hand: 12 placebo-controlled trials of valerian on its own that measured how long people took to fall asleep. These are the ones we could confirm, so the true number may be higher. The 2010 meta-analysis pooled this outcome but doesn't say how many of its 18 trials reported it. Koetter 2007 is counted for its valerian-only arm, not the valerian plus hops arm. Left out: trials of valerian blended with other herbs with no valerian-only arm, and a 1985 trial we could not read.",
+   "counted_trials": [
+    {
+     "pmid": "7122669",
+     "who": "Leathwood 1982",
+     "result": "benefit"
+    },
+    {
+     "pmid": "3936097",
+     "who": "Balderer 1985",
+     "result": "split"
+    },
+    {
+     "pmid": "7972346",
+     "who": "Schulz 1994",
+     "result": "none"
+    },
+    {
+     "pmid": "17486686",
+     "who": "Koetter 2007",
+     "result": "none"
+    },
+    {
+     "pmid": "10761819",
+     "who": "Donath 2000",
+     "result": "none"
+    },
+    {
+     "pmid": "15551388",
+     "who": "Diaper 2004",
+     "result": "none"
+    },
+    {
+     "pmid": "17940604",
+     "who": "Oxman 2007",
+     "result": "none",
+     "funding_or_coi": "Tablets packaged and shipped by the manufacturer Cederroth International AB; trial run by a government health services research institute"
+    },
+    {
+     "pmid": "18482867",
+     "who": "Taibi 2009 (older women)",
+     "result": "none"
+    },
+    {
+     "pmid": "19114414",
+     "who": "Taibi 2009 (arthritis)",
+     "result": "none"
+    },
+    {
+     "pmid": "37899385",
+     "who": "Chandra Shekhar 2024",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33420602",
+     "who": "Zare Elmi 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "21399726",
+     "who": "Barton 2011",
+     "result": "split"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Pooling the randomized trials, the time people took to drop off was no different from a dummy pill. Seven of the 12 trials we counted found nothing and two gave mixed answers. Of the three that found a gain, one was a questionnaire study from 1982, one was in people recovering from heart surgery, and one was a 2024 trial of a branded extract supplied by its maker.",
+   "safety_label": null,
+   "effect_number": "Pooled difference in time to fall asleep 0.70 minutes (95% CI -3.44 to 4.83) in the 2010 meta-analysis, which selected 18 randomized placebo-controlled trials in all. In the largest single trial (405 people) sleep onset latency gave p = 0.89.",
+   "real_life": "The gap is under a minute, and it could fall either side of no change. If you take 40 minutes to drop off now, expect about 40 minutes.",
+   "groups": [
+    {
+     "group": "Recorded, not reported",
+     "finding": "Five trials that recorded sleep with electrodes and one with a home sleep recorder found no shortening of sleep onset, after a single dose, 2 weeks or 4 weeks of nightly use. The 2024 trial is the exception: its wrist monitors and its sleep-lab subset both showed a gain."
+    },
+    {
+     "group": "What people reported themselves",
+     "finding": "Two of the three gains come from people scoring their own nights: single doses in 1982, and 30 nights after bypass surgery."
+    },
+    {
+     "group": "The one positive modern trial",
+     "finding": "In 72 adults with mild insomnia, 200 mg a night of an extract with 2% valerenic acid cut measured sleep onset by about 48 minutes against 12 minutes on placebo over 8 weeks."
+    },
+    {
+     "group": "During cancer treatment",
+     "finding": "In people having cancer treatment, 450 mg a night shortened the time to fall asleep at 4 weeks, but by 8 weeks the gap could have been chance."
+    }
+   ],
+   "dose": "300 to 600 mg of extract, or 400 to 900 mg of an older water-based extract, 30 to 60 minutes before bed",
+   "duration": "One dose to 8 weeks",
+   "plain_english": "Valerian doesn't get you to sleep faster, as best the trials can tell. Put together, the time people took to drop off was the same as on a dummy pill, and five trials that recorded sleep with electrodes found nothing at all. The one modern trial that did measure a gain was run with the maker's own extract.",
+   "sources": [
+    {
+     "pmid": "20347389",
+     "doi": "10.1016/j.sleep.2009.12.009",
+     "title": "Effectiveness of Valerian on insomnia: a meta-analysis of randomized placebo-controlled trials.",
+     "first_author": "Fernandez-San-Martin MI",
+     "year": 2010,
+     "journal": "Sleep Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The mean differences in LT between the Valerian and placebo treatment groups was 0.70 min (95% CI, -3.44 to 4.83)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43077169",
+     "doi": "10.1007/s11325-026-03860-3",
+     "title": "Valerian, chamomile, and lavender for insomnia and sleep disturbance: a narrative review of mechanisms, clinical efficacy, and safety.",
+     "first_author": "Alhaj OA",
+     "year": 2026,
+     "journal": "Sleep Breath",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Valerian had minimal and inconsistent effects on subjective sleep quality, no consistent effects on objective sleep latency or total sleep time, and a low methodological quality evidence base.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18482867",
+     "doi": "10.1016/j.sleep.2008.02.001",
+     "title": "A randomized clinical trial of valerian fails to improve self-reported, polysomnographic, and actigraphic sleep in older women with insomnia.",
+     "first_author": "Taibi DM",
+     "year": 2009,
+     "journal": "Sleep Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no statistically significant differences between valerian and placebo after a single dose or after 2 weeks of nightly dosing on any measure of sleep latency, wake after sleep onset (WASO), sleep efficiency, and self-rated sleep quality.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17940604",
+     "doi": "10.1371/journal.pone.0001040",
+     "title": "A televised, web-based randomised trial of an herbal remedy (valerian) for insomnia.",
+     "first_author": "Oxman AD",
+     "year": 2007,
+     "journal": "PLoS One",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There were no statistically significant effects of treatment for any of the five outcome measures in the repeated measures analysis of variance (p = 0.06 for night awakenings to 0.89 for sleep onset latency",
+     "funding_or_coi": "Tablets packaged and shipped by the manufacturer Cederroth International AB; trial run by a government health services research institute"
+    },
+    {
+     "pmid": "10761819",
+     "doi": "10.1055/s-2000-7972",
+     "title": "Critical evaluation of the effect of valerian extract on sleep structure and sleep quality.",
+     "first_author": "Donath F",
+     "year": 2000,
+     "journal": "Pharmacopsychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "After a single dose of valerian, no effects on sleep structure and subjective sleep assessment were observed.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "7972346",
+     "doi": "10.1055/s-2007-1014295",
+     "title": "The effect of valerian extract on sleep polygraphy in poor sleepers: a pilot study.",
+     "first_author": "Schulz H",
+     "year": 1994,
+     "journal": "Pharmacopsychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no effect on sleep onset time or time awake after sleep onset.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15551388",
+     "doi": "10.1002/ptr.1574",
+     "title": "A double-blind, placebo-controlled investigation of the effects of two doses of a valerian preparation on the sleep, cognitive and psychomotor function of sleep-disturbed older adults.",
+     "first_author": "Diaper A",
+     "year": 2004,
+     "journal": "Phytother Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Results showed no significant effect between valerian 300 mg, valerian 600 mg or placebo on any EEG parameter or psychometric measure.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37899385",
+     "doi": "10.1007/s12325-023-02708-6",
+     "title": "Standardized Extract of Valeriana officinalis Improves Overall Sleep Quality in Human Subjects with Sleep Complaints: A Randomized, Double-Blind, Placebo-Controlled, Clinical Study",
+     "first_author": "Chandra Shekhar H",
+     "year": 2024,
+     "journal": "Adv Ther",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the VE group showed significant improvements (p < 0.05) in sleep latency and actual sleep time on Days 3, 14, 28, and 56, and sleep efficiency on Days 14, 28, and 56, as evaluated by WA",
+     "funding_or_coi": "Tested Sleeproot, a valerian extract supplied by OmniActive Health Technologies"
+    },
+    {
+     "pmid": "17486686",
+     "doi": "10.1002/ptr.2167",
+     "title": "A randomized, double blind, placebo-controlled, prospective clinical study to demonstrate clinical efficacy of a fixed valerian hops extract combination (Ze 91019) in patients suffering from non-organic sleep disorder.",
+     "first_author": "Koetter U",
+     "year": 2007,
+     "journal": "Phytother Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The fixed extract combination was significantly superior to the placebo in reducing the sleep latency whilst the single valerian extract failed to be superior to the placebo.",
+     "funding_or_coi": "Tested extracts made by Zeller; the fixed combination is the company's product"
+    },
+    {
+     "pmid": "33420602",
+     "doi": "10.1007/s11655-020-2727-1",
+     "title": "Efficacy of Valerian Extract on Sleep Quality after Coronary Artery bypass Graft Surgery: A Triple-Blind Randomized Controlled Trial.",
+     "first_author": "Zare Elmi HK",
+     "year": 2021,
+     "journal": "Chin J Integr Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The odds ratio of worsened sleep quality significantly varied over time (the interaction of time and group) in the valerian group compared to the placebo group in various dimensions including total sleep quality (P=0.001), sleep latency (P<0.01)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "7122669",
+     "doi": "10.1016/0091-3057(82)90264-7",
+     "title": "Aqueous extract of valerian root (Valeriana officinalis L.) improves sleep quality in man.",
+     "first_author": "Leathwood PD",
+     "year": 1982,
+     "journal": "Pharmacol Biochem Behav",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Valerian produced a significant decrease in subjectively evaluated sleep latency scores and a significant improvement in sleep quality",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "3936097",
+     "doi": "10.1007/BF00432503",
+     "title": "Effect of valerian on human sleep.",
+     "first_author": "Balderer G",
+     "year": 1985,
+     "journal": "Psychopharmacology (Berl)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Under home conditions, both doses of valerian extract (450 and 900 mg) reduced perceived sleep latency and wake time after sleep onset.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21399726",
+     "doi": "10.1016/j.suponc.2010.12.008",
+     "title": "The use of Valeriana officinalis (Valerian) in improving sleep in patients who are undergoing treatment for cancer: a phase III randomized, placebo-controlled, double-blind study (NCCTG Trial, N01C5).",
+     "first_author": "Barton DL",
+     "year": 2011,
+     "journal": "J Support Oncol",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "This study failed to provide data to support the hypothesis that valerian, 450 mg, at bedtime could improve sleep as measured by the PSQI.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2025 scoping review of 51 over-the-counter sleep trials rates valerian as one of the two products with substantial evidence behind it, and the two oldest trials we counted did report people dropping off sooner. The newest umbrella review disagrees: it read 8 earlier reviews and found no evidence of benefit for insomnia.",
+   "counter_sources": [
+    {
+     "pmid": "40054227",
+     "doi": "10.1016/j.sleep.2025.02.027",
+     "title": "Over-the-counter products for insomnia in adults: A scoping review of randomised controlled trials.",
+     "first_author": "Salame A",
+     "year": 2025,
+     "journal": "Sleep Med",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Among the most studied products, valerian and melatonin have substantial evidence to demonstrate their effectiveness and safety.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38359657",
+     "doi": "10.1016/j.euroneuro.2024.01.008",
+     "title": "Does valerian work for insomnia? An umbrella review of the evidence.",
+     "first_author": "Valente V",
+     "year": 2024,
+     "journal": "Eur Neuropsychopharmacol",
+     "type": "umbrella review",
+     "read": "abstract",
+     "finding_quote": "the results showed no evidence of efficacy for the treatment of insomnia",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "sleep-quality",
+   "claim": "Sleep Quality",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 10,
+   "studies_basis": "The 2020 meta-analysis of 10 randomized placebo-controlled trials of repeated dosing, the newest pooling of this outcome. Trials of valerian blended with other herbs were left out of that pool.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "This is the one place the research leans positive, and it still can't be pinned down. Two older poolings found more people saying their sleep improved, but one showed signs of missing negative studies and the other found no gain on scored questionnaires. The newest pooling of 10 trials couldn't tell the average gain apart from no change.",
+   "safety_label": null,
+   "effect_number": "Pooled effect on reported sleep quality 0.36 (95% CI -0.08 to 0.81; 10 trials; I-squared 85%). Whole root subgroup 0.83 (0.03 to 1.62, 4 trials) against extracts 0.10 (-0.02 to 0.22, 6 trials). Earlier yes-or-no pools: relative risk of improved sleep 1.8 (1.2 to 2.9) and 1.37 (1.05 to 1.78). The first showed signs of missing negative studies. The second did not, but its scored measure of sleep quality showed no gain (-0.02, 95% CI -0.35 to 0.31).",
+   "real_life": "In the largest trial, 29 in 100 people on valerian felt their sleep had improved against 21 in 100 on a dummy pill, a gap small enough to be chance.",
+   "groups": [
+    {
+     "group": "Whole root against extract",
+     "finding": "In the 2020 pooling, the 4 trials using ground whole root did clearly better than the 6 using an extract, whose combined gain was close to nothing."
+    },
+    {
+     "group": "After heart surgery",
+     "finding": "In 72 people recovering from bypass surgery, 530 mg a night for 30 nights improved sleep quality scores more than a dummy capsule."
+    },
+    {
+     "group": "Postmenopausal women with insomnia",
+     "finding": "In 100 women aged 50 to 60, sleep quality improved in 30 in 100 on 530 mg twice a day against 4 in 100 on placebo over 4 weeks."
+    },
+    {
+     "group": "Anxiety and insomnia together",
+     "finding": "In a trial of adults with both, 135 on valerian and 135 on placebo, insomnia scores fell 0.4 points further on placebo, so no gain."
+    }
+   ],
+   "dose": "300 to 600 mg of extract, or 530 mg of whole root once or twice a day",
+   "duration": "2 to 8 weeks in the trials that found a gain",
+   "plain_english": "Some people do say they sleep better on valerian, and this is the strongest thing it has going for it. But a 2007 review found no effect in the most carefully run trials, and across the 10 trials in the newest pooling the average gain could easily be nothing. Whether your bottle does anything may come down to what is actually in it.",
+   "sources": [
+    {
+     "pmid": "33086877",
+     "doi": "10.1177/2515690X20967323",
+     "title": "Valerian Root in Treating Sleep Problems and Associated Disorders-A Systematic Review and Meta-Analysis.",
+     "first_author": "Shinjyo N",
+     "year": 2020,
+     "journal": "J Evid Based Integr Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The combined effect size was 0.36 (95% CI: -0.08 to 0.81)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33086877",
+     "doi": "10.1177/2515690X20967323",
+     "title": "Valerian Root in Treating Sleep Problems and Associated Disorders-A Systematic Review and Meta-Analysis.",
+     "first_author": "Shinjyo N",
+     "year": 2020,
+     "journal": "J Evid Based Integr Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "the combined effect size for the whole root was considerably higher 0.83 (95% CI: 0.03 to 1.62), compared to the extract (0.10; 95% CI: -0.02 to 0.22)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17145239",
+     "doi": "10.1016/j.amjmed.2006.02.026",
+     "title": "Valerian for sleep: a systematic review and meta-analysis.",
+     "first_author": "Bent S",
+     "year": 2006,
+     "journal": "Am J Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "A dichotomous outcome of sleep quality (improved or not) was reported by 6 studies and showed a statistically significant benefit (relative risk of improved sleep = 1.8, 95% confidence interval, 1.2-2.9), but there was evidence of publication bias",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20347389",
+     "doi": "10.1016/j.sleep.2009.12.009",
+     "title": "Effectiveness of Valerian on insomnia: a meta-analysis of randomized placebo-controlled trials.",
+     "first_author": "Fernandez-San-Martin MI",
+     "year": 2010,
+     "journal": "Sleep Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "treatment with Valerian showed a relative risk of SQ of 1.37 (95% CI, 1.05-1.78) compared with the placebo group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17940604",
+     "doi": "10.1371/journal.pone.0001040",
+     "title": "A televised, web-based randomised trial of an herbal remedy (valerian) for insomnia.",
+     "first_author": "Oxman AD",
+     "year": 2007,
+     "journal": "PLoS One",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the difference between the valerian group (29%) and the placebo group (21%) was not statistically significant (difference 7.5%; 95% CI-0.9 to 15.9; p = 0.08)",
+     "funding_or_coi": "Tablets packaged and shipped by the manufacturer Cederroth International AB; trial run by a government health services research institute"
+    },
+    {
+     "pmid": "37899385",
+     "doi": "10.1007/s12325-023-02708-6",
+     "title": "Standardized Extract of Valeriana officinalis Improves Overall Sleep Quality in Human Subjects with Sleep Complaints: A Randomized, Double-Blind, Placebo-Controlled, Clinical Study",
+     "first_author": "Chandra Shekhar H",
+     "year": 2024,
+     "journal": "Adv Ther",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "On Days 14, 28, and 56, the PSQI Total Score in the VE group decreased significantly (p < 0.05) compared to the placebo group.",
+     "funding_or_coi": "Tested Sleeproot, a valerian extract supplied by OmniActive Health Technologies"
+    },
+    {
+     "pmid": "33420602",
+     "doi": "10.1007/s11655-020-2727-1",
+     "title": "Efficacy of Valerian Extract on Sleep Quality after Coronary Artery bypass Graft Surgery: A Triple-Blind Randomized Controlled Trial.",
+     "first_author": "Zare Elmi HK",
+     "year": 2021,
+     "journal": "Chin J Integr Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The odds ratio of worsened sleep quality significantly varied over time (the interaction of time and group) in the valerian group compared to the placebo group in various dimensions including total sleep quality (P=0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21775910",
+     "doi": "10.1097/gme.0b013e31820e9acf",
+     "title": "Effect of valerian on sleep quality in postmenopausal women: a randomized placebo-controlled clinical trial.",
+     "first_author": "Taavoni S",
+     "year": 2011,
+     "journal": "Menopause",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "30% of the participants in the intervention group and 4% in the placebo group showed an improvement in the quality of sleep (P < 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16010204",
+     "doi": "10.1097/01.md.0000172299.72364.95",
+     "title": "An internet-based randomized, placebo-controlled trial of kava and valerian for anxiety and insomnia.",
+     "first_author": "Jacobs BP",
+     "year": 2005,
+     "journal": "Medicine (Baltimore)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Those receiving valerian and placebo had similar improvements in sleep (0.4 point greater reduction in the placebo than the valerian group; 95% confidence interval [CI], -1.3 to +2.1)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Three independent reviews come down against it. A 2007 review of 37 studies concluded the evidence does not support valerian as a sleep aid, a 2015 review of 14 insomnia trials found no difference from placebo on any of 13 measures, and a 2024 umbrella review of 8 reviews found no evidence of benefit.",
+   "counter_sources": [
+    {
+     "pmid": "17517355",
+     "doi": "10.1016/j.smrv.2007.03.002",
+     "title": "A systematic review of valerian as a sleep aid: safe but not effective.",
+     "first_author": "Taibi DM",
+     "year": 2007,
+     "journal": "Sleep Med Rev",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Most studies found no significant differences between valerian and placebo either in healthy individuals or in persons with general sleep disturbance or insomnia.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25644982",
+     "doi": "10.1016/j.smrv.2014.12.003",
+     "title": "Herbal medicine for insomnia: A systematic review and meta-analysis.",
+     "first_author": "Leach MJ",
+     "year": 2015,
+     "journal": "Sleep Med Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "There was no statistically significant difference between any herbal medicine and placebo, or any herbal medicine and active control, for any of the thirteen measures of clinical efficacy.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38359657",
+     "doi": "10.1016/j.euroneuro.2024.01.008",
+     "title": "Does valerian work for insomnia? An umbrella review of the evidence.",
+     "first_author": "Valente V",
+     "year": 2024,
+     "journal": "Eur Neuropsychopharmacol",
+     "type": "umbrella review",
+     "read": "abstract",
+     "finding_quote": "valerian does not have empirical support for insomnia",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "sleep-duration",
+   "claim": "Sleep Duration",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 9,
+   "studies_min": true,
+   "studies_basis": "Counted by hand: 9 placebo-controlled trials of valerian on its own that measured how long people slept. These are the ones we could confirm, so the true number may be higher. We could not find a pooled figure for sleep time: the 2015 review pooled 13 measures of efficacy across herbal sleep remedies but we could not open it to see which, and the 2026 review reports no consistent effect on total sleep time. Trials of valerian with hops or lemon balm were left out.",
+   "counted_trials": [
+    {
+     "pmid": "37899385",
+     "who": "Chandra Shekhar 2024",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33420602",
+     "who": "Zare Elmi 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "17940604",
+     "who": "Oxman 2007",
+     "result": "none",
+     "funding_or_coi": "Tablets packaged and shipped by the manufacturer Cederroth International AB; trial run by a government health services research institute"
+    },
+    {
+     "pmid": "15022653",
+     "who": "Coxeter 2003",
+     "result": "none"
+    },
+    {
+     "pmid": "15551388",
+     "who": "Diaper 2004",
+     "result": "none"
+    },
+    {
+     "pmid": "10761819",
+     "who": "Donath 2000",
+     "result": "none"
+    },
+    {
+     "pmid": "18482867",
+     "who": "Taibi 2009 (older women)",
+     "result": "none"
+    },
+    {
+     "pmid": "19114414",
+     "who": "Taibi 2009 (arthritis)",
+     "result": "none"
+    },
+    {
+     "pmid": "21399726",
+     "who": "Barton 2011",
+     "result": "split"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Six of the 9 trials we counted found no extra sleep, including every older trial that recorded sleep in a lab and the largest trial of all. The two that found more sleep were a trial of a branded extract supplied by its maker and a trial in people recovering from heart surgery. A trial during cancer treatment gave a mixed answer.",
+   "safety_label": null,
+   "effect_number": "In the one positive trial in healthy adults, 56.31 more minutes of sleep a night by wrist monitor after 8 weeks against 2.33 minutes on placebo (72 people). In the largest trial, 7.5% more people reported longer sleep (95% CI -1.0 to 16.1; 405 people).",
+   "real_life": "Expect the same number of hours you get now.",
+   "groups": [
+    {
+     "group": "With hops",
+     "finding": "A 2025 trial of a valerian and hops extract in 40 people with occasional sleep trouble found 21.7 more minutes of sleep a night, but it can't tell you which of the two herbs did it."
+    },
+    {
+     "group": "Deep sleep",
+     "finding": "Two lab trials found more deep sleep after a week or two of nightly use, with no change in total sleep time."
+    }
+   ],
+   "dose": "200 to 600 mg of extract, or 530 mg of whole root",
+   "duration": "Single nights to 8 weeks",
+   "plain_english": "Valerian hasn't been shown to add sleep time. Of the trials that measured it, most found people slept about as long as on a dummy pill. The two clear exceptions were a trial run with the maker's own extract and one in people recovering from bypass surgery.",
+   "sources": [
+    {
+     "pmid": "43077169",
+     "doi": "10.1007/s11325-026-03860-3",
+     "title": "Valerian, chamomile, and lavender for insomnia and sleep disturbance: a narrative review of mechanisms, clinical efficacy, and safety.",
+     "first_author": "Alhaj OA",
+     "year": 2026,
+     "journal": "Sleep Breath",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Valerian had minimal and inconsistent effects on subjective sleep quality, no consistent effects on objective sleep latency or total sleep time, and a low methodological quality evidence base.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37899385",
+     "doi": "10.1007/s12325-023-02708-6",
+     "title": "Standardized Extract of Valeriana officinalis Improves Overall Sleep Quality in Human Subjects with Sleep Complaints: A Randomized, Double-Blind, Placebo-Controlled, Clinical Study",
+     "first_author": "Chandra Shekhar H",
+     "year": 2024,
+     "journal": "Adv Ther",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the VE group showed significant improvements ( p < 0.05) in sleep latency and actual sleep time on Days 3, 14, 28, and 56, and sleep efficiency on Days 14, 28, and 56, as evaluated by WA",
+     "funding_or_coi": "Tested Sleeproot, a valerian extract supplied by OmniActive Health Technologies"
+    },
+    {
+     "pmid": "17940604",
+     "doi": "10.1371/journal.pone.0001040",
+     "title": "A televised, web-based randomised trial of an herbal remedy (valerian) for insomnia.",
+     "first_author": "Oxman AD",
+     "year": 2007,
+     "journal": "PLoS One",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There were similar trends favouring the valerian group for night awakenings (difference = 6.0%, 95% CI-0.5 to 12.5) and sleep duration (difference = 7.5%, 95% CI-1.0 to 16.1)",
+     "funding_or_coi": "Tablets packaged and shipped by the manufacturer Cederroth International AB; trial run by a government health services research institute"
+    },
+    {
+     "pmid": "15022653",
+     "doi": "10.1016/s0965-2299(03)00122-5",
+     "title": "Valerian does not appear to reduce symptoms for patients with chronic insomnia in general practice using a series of randomised n-of-1 trials.",
+     "first_author": "Coxeter PD",
+     "year": 2003,
+     "journal": "Complement Ther Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Valerian was not shown to be appreciably better than placebo in promoting sleep or sleep-related factors for any individual patient or for all patients as a group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19114414",
+     "doi": "10.1177/1099800408324252",
+     "title": "A feasibility study of valerian extract for sleep disturbance in person with arthritis.",
+     "first_author": "Taibi DM",
+     "year": 2009,
+     "journal": "Biol Res Nurs",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Nonsignificant differences between the groups were found on all sleep outcomes, measured by daily diaries and wrist actigraphy.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33420602",
+     "doi": "10.1007/s11655-020-2727-1",
+     "title": "Efficacy of Valerian Extract on Sleep Quality after Coronary Artery bypass Graft Surgery: A Triple-Blind Randomized Controlled Trial.",
+     "first_author": "Zare Elmi HK",
+     "year": 2021,
+     "journal": "Chin J Integr Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "including total sleep quality (P=0.001), sleep latency (P<0.01), sleep duration (P=0.020), sleep efficiency (P=0.001) and daytime dysfunction (P=0.025)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40462685",
+     "doi": "10.1002/brb3.70600",
+     "title": "Effects of a Valerian-Hops Extract Combination (Ze 91019) on Sleep Duration and Daytime Cognitive and Psychological Parameters in Occasional Insomnia: A Randomized Controlled Feasibility Trial.",
+     "first_author": "Schicktanz N",
+     "year": 2025,
+     "journal": "Brain Behav",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Exploratory analyses revealed a statistically significant increase in sleep duration during the treatment period for participants using Ze 91019 compared to placebo (mean daily increase: 21.7 min, p = 0.019)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "7972346",
+     "doi": "10.1055/s-2007-1014295",
+     "title": "The effect of valerian extract on sleep polygraphy in poor sleepers: a pilot study.",
+     "first_author": "Schulz H",
+     "year": 1994,
+     "journal": "Pharmacopsychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Subjects in the valerian group showed an increase in slow-wave sleep (SWS) and a decrease in sleep stage 1.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21399726",
+     "doi": "10.1016/j.suponc.2010.12.008",
+     "title": "The use of Valeriana officinalis (Valerian) in improving sleep in patients who are undergoing treatment for cancer: a phase III randomized, placebo-controlled, double-blind study (NCCTG Trial, N01C5).",
+     "first_author": "Barton DL",
+     "year": 2011,
+     "journal": "J Support Oncol",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "This study failed to provide data to support the hypothesis that valerian, 450 mg, at bedtime could improve sleep as measured by the PSQI.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: valerian AND (meta-analysis OR systematic review); valerian AND sleep duration; valerian AND total sleep time; valerian AND polysomnography. We found no pooled figure for sleep time either way, and could not open the one review that may hold one.",
+   "counter_sources": [
+    {
+     "pmid": "25644982",
+     "doi": "10.1016/j.smrv.2014.12.003",
+     "title": "Herbal medicine for insomnia: A systematic review and meta-analysis.",
+     "first_author": "Leach MJ",
+     "year": 2015,
+     "journal": "Sleep Med Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "There was no statistically significant difference between any herbal medicine and placebo, or any herbal medicine and active control, for any of the thirteen measures of clinical efficacy.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "anxiety",
+   "claim": "Anxiety",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 10,
+   "studies_min": true,
+   "studies_basis": "Counted by hand: 10 placebo-controlled trials of valerian on its own that scored anxiety. These are the ones we could confirm, so the true number may be higher. A 2020 review pooled this outcome but published only the chart, not a combined number. Trials of valerian blended with lemon balm or passionflower were left out, as was a 1988 trial we could not read.",
+   "counted_trials": [
+    {
+     "pmid": "12410546",
+     "who": "Andreatini 2002",
+     "result": "none"
+    },
+    {
+     "pmid": "16010204",
+     "who": "Jacobs 2005",
+     "result": "none"
+    },
+    {
+     "pmid": "30632220",
+     "who": "Roh 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "28478716",
+     "who": "Ahmadi 2017",
+     "result": "benefit"
+    },
+    {
+     "pmid": "24741279",
+     "who": "Pinheiro 2014",
+     "result": "split"
+    },
+    {
+     "pmid": "38743126",
+     "who": "Velasquez 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "33936782",
+     "who": "Tammadon 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "37899385",
+     "who": "Chandra Shekhar 2024",
+     "result": "benefit"
+    },
+    {
+     "pmid": "21399726",
+     "who": "Barton 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "15551388",
+     "who": "Diaper 2004",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Six of the 10 trials we counted found no less anxiety than on a dummy pill, including the largest (270 people on valerian or placebo). Three found a benefit: in people on dialysis, in people starting HIV medicine, and with a branded extract in mild insomnia. One before dental surgery gave a mixed answer. A 2022 comparison of 12 herbs put valerian no better than the treatments it was measured against.",
+   "safety_label": null,
+   "effect_number": "In the 2022 network meta-analysis, valerian came out 0.95 points worse on the 56-point anxiety scale than the comparison treatments (95% credible interval -6.57 to 8.42), meaning no difference. In the dental trial, 100 mg an hour before surgery left 85% of patients rated calm by the researcher against 45% on placebo (p = 0.022), but the surgeon's rating showed no clear difference (p = 0.102).",
+   "real_life": "For everyday worry, don't count on it: the two biggest trials found nothing. Before a tooth extraction one observer rated people calmer on it, but as many called themselves calm on the dummy pill.",
+   "groups": [
+    {
+     "group": "Diagnosed anxiety disorder",
+     "finding": "Cochrane found a single 36-person trial in generalized anxiety and could draw no conclusion from it."
+    },
+    {
+     "group": "Before dental surgery",
+     "finding": "In 20 people, a single 100 mg dose looked calming to the researcher but not clearly to the surgeon, and 35 in 100 patients called themselves calm on either pill. A second trial in 54 people having a wisdom tooth out reported only that anxiety scores fell within the valerian group and not within the placebo group."
+    },
+    {
+     "group": "People on dialysis or HIV medicine",
+     "finding": "Two trials in patients on hemodialysis or starting efavirenz found lower anxiety scores on 530 mg a night."
+    },
+    {
+     "group": "Everyday stress",
+     "finding": "In 64 volunteers under psychological stress, 100 mg three times a day for 4 weeks improved the scores no more than a dummy pill."
+    },
+    {
+     "group": "During cancer treatment",
+     "finding": "In a trial of 450 mg a night for 8 weeks, tension and anxiety scores were no different from placebo."
+    }
+   ],
+   "dose": "100 mg as a single dose before a procedure, or 300 to 765 mg a day for weeks",
+   "duration": "One dose to 8 weeks",
+   "plain_english": "Most of the anxiety trials found valerian no better than a dummy pill, including the two biggest. The clearest gains were in specific patients: people on dialysis and people starting an HIV medicine. For ordinary worry, this is a maybe at best.",
+   "sources": [
+    {
+     "pmid": "35378276",
+     "doi": "10.1016/j.phrs.2022.106204",
+     "title": "Medicinal herbs for the treatment of anxiety: A systematic review and network meta-analysis.",
+     "first_author": "Zhang W",
+     "year": 2022,
+     "journal": "Pharmacol Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "There was insufficient evidence to confirm the effectiveness of Valerian (MD 0.95, 95% CrI: -6.57 to 8.42) in standard-controlled estimation",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17054208",
+     "doi": "10.1002/14651858.CD004515.pub2",
+     "title": "Valerian for anxiety disorders.",
+     "first_author": "Miyasaka LS",
+     "year": 2006,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Since only one small study is currently available, there is insufficient evidence to draw any conclusions about the efficacy or safety of valerian compared with placebo or diazepam for anxiety disorders.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12410546",
+     "doi": "10.1002/ptr.1027",
+     "title": "Effect of valepotriates (valerian extract) in generalized anxiety disorder: a randomized placebo-controlled pilot study.",
+     "first_author": "Andreatini R",
+     "year": 2002,
+     "journal": "Phytother Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant difference was observed among the three groups at baseline or in the change from baseline on the Hamilton anxiety scale (HAM-A)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16010204",
+     "doi": "10.1097/01.md.0000172299.72364.95",
+     "title": "An internet-based randomized, placebo-controlled trial of kava and valerian for anxiety and insomnia.",
+     "first_author": "Jacobs BP",
+     "year": 2005,
+     "journal": "Medicine (Baltimore)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Neither kava nor valerian relieved anxiety or insomnia more than placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30632220",
+     "doi": "10.1002/ptr.6286",
+     "title": "Valerian extract alters functional brain connectivity: A randomized double-blind placebo-controlled trial.",
+     "first_author": "Roh D",
+     "year": 2019,
+     "journal": "Phytother Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The VRE and placebo groups both exhibited significant postintervention improvements on all clinical scales, but no significant between-group differences in these changes were noted.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28478716",
+     "doi": "10.1177/1060028017696105",
+     "title": "Effect of Valerian in Preventing Neuropsychiatric Adverse Effects of Efavirenz in HIV-Positive Patients: A Pilot Randomized, Placebo-Controlled Clinical Trial.",
+     "first_author": "Ahmadi M",
+     "year": 2017,
+     "journal": "Ann Pharmacother",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Sleep ( P ≤ 0.001) and anxiety ( P = 0.001) significantly improved in the valerian group compared with the placebo group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24741279",
+     "doi": "10.4103/0975-7406.129176",
+     "title": "Valeriana officinalis L. for conscious sedation of patients submitted to impacted lower third molar surgery: A randomized, double-blind, placebo-controlled split-mouth study.",
+     "first_author": "Pinheiro ML",
+     "year": 2014,
+     "journal": "J Pharm Bioallied Sci",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "In researcher's assessment, the patients medicated with Valerian were calmer and more relaxed (85%) in comparison to those medicated with the placebo (45%) ( P = 0.022).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38743126",
+     "doi": "10.1007/s10006-024-01259-6",
+     "title": "Effects of Passiflora incarnata and Valeriana officinalis in the control of anxiety due to tooth extraction: a randomized controlled clinical trial.",
+     "first_author": "Velasquez ACA",
+     "year": 2024,
+     "journal": "Oral Maxillofac Surg",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was evidence that both Valeriana officinalis L. and Passiflora incarnata L., reduced STAY-S scores between T0 and T2 (p < .05), unlike placebo (p = .129).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33936782",
+     "doi": "10.5001/omj.2021.56",
+     "title": "The Effects of Valerian on Sleep Quality, Depression, and State Anxiety in Hemodialysis Patients: A Randomized, Double-blind, Crossover Clinical Trial.",
+     "first_author": "Tammadon MR",
+     "year": 2021,
+     "journal": "Oman Med J",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the mean sleep quality, depression, and state anxiety scores showed significant reductions in both groups, but the reduction was significantly higher in group A compared to group B",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37899385",
+     "doi": "10.1007/s12325-023-02708-6",
+     "title": "Standardized Extract of Valeriana officinalis Improves Overall Sleep Quality in Human Subjects with Sleep Complaints: A Randomized, Double-Blind, Placebo-Controlled, Clinical Study",
+     "first_author": "Chandra Shekhar H",
+     "year": 2024,
+     "journal": "Adv Ther",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "A significant (p < 0.05) decrease in anxiety score from baseline was observed for VE group compared to placebo on Day 14",
+     "funding_or_coi": "Tested Sleeproot, a valerian extract supplied by OmniActive Health Technologies"
+    },
+    {
+     "pmid": "21399726",
+     "doi": "10.1016/j.suponc.2010.12.008",
+     "title": "The use of Valeriana officinalis (Valerian) in improving sleep in patients who are undergoing treatment for cancer: a phase III randomized, placebo-controlled, double-blind study (NCCTG Trial, N01C5).",
+     "first_author": "Barton DL",
+     "year": 2011,
+     "journal": "J Support Oncol",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "This study failed to provide data to support the hypothesis that valerian, 450 mg, at bedtime could improve sleep as measured by the PSQI.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15551388",
+     "doi": "10.1002/ptr.1574",
+     "title": "A double-blind, placebo-controlled investigation of the effects of two doses of a valerian preparation on the sleep, cognitive and psychomotor function of sleep-disturbed older adults.",
+     "first_author": "Diaper A",
+     "year": 2004,
+     "journal": "Phytother Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Results showed no significant effect between valerian 300 mg, valerian 600 mg or placebo on any EEG parameter or psychometric measure.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The 2020 review counts 6 of 7 anxiety studies as positive and reports that the whole root did better than extracts, but its own funnel plot showed publication bias and the trials varied enormously, so it stopped short of a conclusion.",
+   "counter_sources": [
+    {
+     "pmid": "33086877",
+     "doi": "10.1177/2515690X20967323",
+     "title": "Valerian Root in Treating Sleep Problems and Associated Disorders-A Systematic Review and Meta-Analysis.",
+     "first_author": "Shinjyo N",
+     "year": 2020,
+     "journal": "J Evid Based Integr Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The funnel plot indicated significant publication bias, missing data in the area of negative outcome, and high heterogeneity (I2=93.13%)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "menopause-symptoms",
+   "claim": "Menopause Symptoms",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "moderate",
+   "direction": "improves",
+   "studies": 2,
+   "studies_basis": "Counted by hand: the 2 placebo-controlled trials of valerian on its own for hot flashes (128 women in total). A third trial used a fennel and valerian mixture and was left out.",
+   "counted_trials": [
+    {
+     "pmid": "24250592",
+     "who": "Mirabi 2013",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28278010",
+     "who": "Jenabi 2018",
+     "result": "benefit"
+    }
+   ],
+   "participants": 128,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Both placebo-controlled trials found fewer and milder hot flashes, which is why this isn't a D. It isn't higher because that is 128 women in total, both trials come from the same country, both were short, and we found no range around the difference in either.",
+   "safety_label": null,
+   "effect_number": "Hot flashes a day fell from 7.9 to 4.8 over 8 weeks on 675 to 765 mg of root a day (the report gives both figures), against 7.7 to 7.8 on placebo, and severity scores fell from 9.8 to 5.2 against 10.0 to 9.9 (68 women). A second trial of 530 mg twice a day in 60 women found lower severity at 1 month (p = .048) and 2 months (p = .020).",
+   "real_life": "About 3 fewer hot flashes a day after two months, while the placebo group saw no change. That is a difference you would notice, if it holds up in bigger trials.",
+   "groups": [
+    {
+     "group": "Mixed with other herbs",
+     "finding": "A fennel and valerian capsule also eased hot flashes and sleep in 76 postmenopausal women, but that trial can't tell you which herb did the work."
+    },
+    {
+     "group": "Sleep at menopause",
+     "finding": "Valerian's clearest result in this group is for sleep quality: 30 in 100 women improved on 530 mg twice a day against 4 in 100 on placebo."
+    }
+   ],
+   "dose": "225 to 255 mg three times a day, or 530 mg twice a day",
+   "duration": "8 weeks",
+   "plain_english": "Two small trials in Iran found fewer and milder hot flashes on valerian, and we found no trials of it on its own from anywhere else. Both ran only 8 weeks, and we found no margin of error for the gap in either. It's a promising maybe rather than a settled answer.",
+   "sources": [
+    {
+     "pmid": "24250592",
+     "title": "The effects of valerian root on hot flashes in menopausal women.",
+     "first_author": "Mirabi P",
+     "year": 2013,
+     "journal": "Iran J Pharm Res",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "However, 4 and 8 weeks after the treatment, this variable showed a meaningful difference between the two groups (p < 0.001).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28278010",
+     "doi": "10.1080/03630242.2017.1296058",
+     "title": "The effect of Valerian on the severity and frequency of hot flashes: A triple-blind randomized clinical trial.",
+     "first_author": "Jenabi E",
+     "year": 2018,
+     "journal": "Women Health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The severity of hot flashes in the Valerian group was significantly lower than that in the placebo group at one (p = .048) and two months (p = .020) after initiation of the intervention.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33086877",
+     "doi": "10.1177/2515690X20967323",
+     "title": "Valerian Root in Treating Sleep Problems and Associated Disorders-A Systematic Review and Meta-Analysis.",
+     "first_author": "Shinjyo N",
+     "year": 2020,
+     "journal": "J Evid Based Integr Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Valerian root / rhizome 675 mg or extract 1,060 mg per day for 8 weeks reduced severity and frequency of hot flashes in menopausal and postmenopausal women",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21775910",
+     "doi": "10.1097/gme.0b013e31820e9acf",
+     "title": "Effect of valerian on sleep quality in postmenopausal women: a randomized placebo-controlled clinical trial.",
+     "first_author": "Taavoni S",
+     "year": 2011,
+     "journal": "Menopause",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A statistically significant change was reported in the quality of sleep of the intervention group in comparison with the placebo group (P < 0.001)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2018 review of herbal medicines for sleep problems around menopause found the evidence inadequate for firm conclusions. We found no pooled analysis of valerian for hot flashes at all: the 2020 valerian review lists these two trials without combining them, so one larger negative trial would change the picture.",
+   "counter_sources": [
+    {
+     "pmid": "30202758",
+     "doi": "10.6118/jmm.2018.24.2.92",
+     "title": "A Systematic Review and Meta-analysis on the Effect of Herbal Medicine to Manage Sleep Dysfunction in Peri- and Postmenopause.",
+     "first_author": "Khadivzadeh T",
+     "year": 2018,
+     "journal": "J Menopausal Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The present systematic review and meta-analysis found inadequate evidence to draw conclusions regarding the effectiveness of herbal medications, especially soy.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33086877",
+     "doi": "10.1177/2515690X20967323",
+     "title": "Valerian Root in Treating Sleep Problems and Associated Disorders-A Systematic Review and Meta-Analysis.",
+     "first_author": "Shinjyo N",
+     "year": 2020,
+     "journal": "J Evid Based Integr Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Valerian root / rhizome 675 mg or extract 1,060 mg per day for 8 weeks reduced severity and frequency of hot flashes in menopausal and postmenopausal women",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "period-pain",
+   "claim": "Period Pain",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 5,
+   "studies_basis": "A 2026 meta-analysis of 5 controlled trials in primary period pain (408 participants), some against placebo and some against anti-inflammatory painkillers. Cochrane's 2016 review covers the single placebo-controlled trial on its own.",
+   "participants": 408,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "The 2026 pooling of 5 trials found less pain, but the trials disagreed so sharply that its own authors urge caution, and Cochrane rated the evidence low or very low quality. Against an anti-inflammatory, Cochrane found no clear difference, with the numbers leaning slightly to the painkiller.",
+   "safety_label": null,
+   "effect_number": "Pooled standardized effect -1.03 (95% CI -1.74 to -0.33; 5 trials, 408 participants; I-squared 90%). Against placebo alone, 0.76 points lower on a 0 to 10 pain scale (95% CI 0.08 to 1.44; one trial, 100 women). Against an anti-inflammatory, 0.62 points in the painkiller's favor (95% CI 0.03 to 1.21; one trial, 99 women), which Cochrane lists under no evidence of a difference.",
+   "real_life": "Roughly three quarters of a point off a 10-point pain score, which is on the edge of noticeable. Against an anti-inflammatory painkiller, Cochrane found no clear difference, with the numbers leaning slightly to the painkiller.",
+   "groups": [
+    {
+     "group": "Against painkillers",
+     "finding": "In the one head-to-head trial, in 99 women, Cochrane found no clear difference between valerian and an anti-inflammatory, with the numbers leaning slightly to the painkiller (0.62 points on a 0 to 10 scale)."
+    },
+    {
+     "group": "Other symptoms",
+     "finding": "In the placebo trial, the ache eased but nausea, headache and the other symptoms that come with a period did not, apart from fainting."
+    }
+   ],
+   "dose": "255 mg three times a day, started when bleeding begins",
+   "duration": "3 days a cycle, for 2 cycles",
+   "plain_english": "Valerian may take a little off period cramps if you start it when bleeding begins. The trials are small, they disagree a lot, and the one trial against an anti-inflammatory painkiller found no clear difference. Reviewers rate this evidence as low or very low quality, so treat it as a mild option rather than a fix.",
+   "sources": [
+    {
+     "pmid": "40965071",
+     "doi": "10.2174/0115748871387235250902123910",
+     "title": "Effect of Valeriana officinalis on Primary Dysmenorrhea: A Systematic Review and Meta-Analysis.",
+     "first_author": "Rabiei F",
+     "year": 2026,
+     "journal": "Rev Recent Clin Trials",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The random-effects model showed a significant pain reduction with valerian versus control (SMD = -1.03; 95% CI, -1.74 to -0.33; P < 0.004). Heterogeneity was high",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27000311",
+     "doi": "10.1002/14651858.CD002124.pub2",
+     "title": "Dietary supplements for dysmenorrhoea.",
+     "first_author": "Pattanittum P",
+     "year": 2016,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "valerian (MD -0.76 points, 95% CI -1.44 to -0.08; one RCT, 100 women)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27000311",
+     "doi": "10.1002/14651858.CD002124.pub2",
+     "title": "Dietary supplements for dysmenorrhoea.",
+     "first_author": "Pattanittum P",
+     "year": 2016,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "or valerian (MD points 0.62 , 95% CI 0.03 to 1.21; one RCT, 99 women)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21959068",
+     "doi": "10.1016/j.ijgo.2011.06.022",
+     "title": "Effects of valerian on the severity and systemic manifestations of dysmenorrhea.",
+     "first_author": "Mirabi P",
+     "year": 2011,
+     "journal": "Int J Gynaecol Obstet",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the extent of the reduction was larger in the valerian group, with the difference between the 2 groups being statistically significant (P<0.05)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Cochrane's verdict covers this claim too: it found no high quality evidence that any dietary supplement works for period pain, and judged all of the evidence low or very low quality.",
+   "counter_sources": [
+    {
+     "pmid": "27000311",
+     "doi": "10.1002/14651858.CD002124.pub2",
+     "title": "Dietary supplements for dysmenorrhoea.",
+     "first_author": "Pattanittum P",
+     "year": 2016,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "There is no high quality evidence to support the effectiveness of any dietary supplement for dysmenorrhoea, and evidence of safety is lacking.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "pms-symptoms",
+   "claim": "PMS Symptoms",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "improves",
+   "studies": 1,
+   "studies_basis": "Counted by hand: one placebo-controlled trial, in 100 students in Iran, of valerian on its own for premenstrual symptoms. A 2020 review of valerian research names the same single trial.",
+   "counted_trials": [
+    {
+     "pmid": "27419099",
+     "who": "Behboodi Moghadam 2016",
+     "result": "benefit",
+     "funding_or_coi": "Authors report no conflict of interest"
+    }
+   ],
+   "participants": 100,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "One small trial is not enough to answer this, and its two groups did not start level: the valerian group's symptoms were milder before anyone took anything, which makes the comparison hard to read.",
+   "safety_label": null,
+   "effect_number": "Total symptom scores fell from 106 to 41 on valerian and from 132 to 125 in the comparison group over 3 cycles (100 women). The groups started 26 points apart, which the report does not explain.",
+   "real_life": "Too early to say. One trial, with an uneven start, is not something to spend money on.",
+   "groups": [
+    {
+     "group": "Which symptoms",
+     "finding": "Emotional, physical and behavioral scores all fell in the valerian group and none of them fell in the comparison group."
+    }
+   ],
+   "dose": "2 capsules of extract a day (about 1,260 mg) in the last 7 days of the cycle",
+   "duration": "3 cycles",
+   "plain_english": "One trial, in 100 students, found milder premenstrual symptoms when valerian was taken in the week before a period. That is a single small study, and its two groups weren't evenly matched to begin with, so nobody can tell you yet whether it works.",
+   "sources": [
+    {
+     "pmid": "27419099",
+     "doi": "10.1016/j.jtcme.2015.09.001",
+     "title": "The effect of Valerian root extract on the severity of pre menstrual syndrome symptoms.",
+     "first_author": "Behboodi Moghadam Z",
+     "year": 2016,
+     "journal": "J Tradit Complement Med",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The results of this study showed that Valerian root extract may reduce emotional, physical, and behavioral symptoms of premenstrual syndrome.",
+     "funding_or_coi": "Authors report no conflict of interest"
+    },
+    {
+     "pmid": "33086877",
+     "doi": "10.1177/2515690X20967323",
+     "title": "Valerian Root in Treating Sleep Problems and Associated Disorders-A Systematic Review and Meta-Analysis.",
+     "first_author": "Shinjyo N",
+     "year": 2020,
+     "journal": "J Evid Based Integr Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "valerian extract 1,260 mg for 7 days for 3 cycles reduced premenstrual symptoms",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: valerian AND premenstrual; valerian AND PMS AND randomized; (valerian OR valeriana) AND randomized. Only the one trial turned up, so there is nothing yet to weigh against it.",
+   "counter_sources": []
+  },
+  {
+   "id": "daytime-grogginess",
+   "claim": "Daytime Grogginess",
+   "type": "safety",
+   "applies_to": "Healthy adults at usual doses",
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 9,
+   "studies_basis": "Counted by hand: 9 controlled trials that measured next-day or daytime function directly, with reaction time, coordination, memory tests, sleepiness scores or a driving simulator. Case reports and the lists of side effects in regulators' monographs are not in the count.",
+   "counted_trials": [
+    {
+     "pmid": "10599933",
+     "who": "Kuhlmann 1999",
+     "result": "none"
+    },
+    {
+     "pmid": "12826988",
+     "who": "Glass 2003",
+     "result": "none"
+    },
+    {
+     "pmid": "14696021",
+     "who": "Hallam 2003",
+     "result": "none"
+    },
+    {
+     "pmid": "15159134",
+     "who": "Gutierrez 2004",
+     "result": "none"
+    },
+    {
+     "pmid": "15551388",
+     "who": "Diaper 2004",
+     "result": "none"
+    },
+    {
+     "pmid": "27110643",
+     "who": "Thomas 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "37899385",
+     "who": "Chandra Shekhar 2024",
+     "result": "benefit"
+    },
+    {
+     "pmid": "7122669",
+     "who": "Leathwood 1982",
+     "result": "split"
+    },
+    {
+     "pmid": "8657986",
+     "who": "Gerhard 1996",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "Safe",
+   "grade_override": null,
+   "grade_reason": "Nine controlled trials measured next-day function and none found valerian on its own worse than a dummy pill, including a driving simulator test at 1,600 mg and a 2-week trial at 600 mg a night. Sleeping pills and antihistamines tested alongside it clearly did slow people down. A minority of people still report feeling dazed in the morning, which is on ESCOP's list of side effects as a 2026 review of the monographs quotes it.",
+   "safety_label": "No next-day dulling found",
+   "effect_number": "No difference from placebo on reaction time, alertness or concentration the morning after one dose or after 14 nights of 600 mg (102 volunteers), and no difference in field sobriety or driving simulator scores after a single 1,600 mg dose.",
+   "real_life": "Most people wake up no foggier than usual, and tests of driving and reaction time back that up. It also means it isn't knocking you out.",
+   "groups": [
+    {
+     "group": "The first hours after a dose",
+     "finding": "In a 1996 trial, a valerian syrup caused a very slight dip in alertness 1 to 2 hours after a dose, though nothing was left by the next morning. Take it at bedtime, not before driving."
+    },
+    {
+     "group": "Against sleeping pills and antihistamines",
+     "finding": "In head-to-head tests, temazepam, triazolam and diphenhydramine impaired psychomotor performance while valerian did not differ from placebo."
+    },
+    {
+     "group": "Higher doses and older products",
+     "finding": "In the 1982 trial, a shop-bought product containing valerian increased reports of next-morning sleepiness, though the plain valerian extract did not. A 2026 review reports that 900 mg of a water-based extract left people sleepier than 450 mg."
+    },
+    {
+     "group": "Daytime dosing",
+     "finding": "Drowsiness turns up when it's taken through the day. In a small trial for obsessive-compulsive disorder, 53 in 100 felt sleepy on 250 mg three times a day against 19 in 100 on placebo."
+    },
+    {
+     "group": "What isn't known",
+     "finding": "We found no trial that tested next-day function after months of nightly use, or in people who also take sedatives."
+    }
+   ],
+   "dose": "300 to 1,600 mg, single dose or nightly",
+   "duration": "One dose to 8 weeks",
+   "plain_english": "Valerian doesn't seem to leave you groggy the next day. Trials that measured reaction time, coordination, concentration and even driving found no difference from a dummy pill, while the sleeping pills tested next to it clearly slowed people down. Some people do report feeling dazed in the morning, and that shows up on a European side effect list quoted by a 2026 review, so see how it suits you before an early start. Don't drive in the first couple of hours after a dose.",
+   "sources": [
+    {
+     "pmid": "10599933",
+     "doi": "10.1055/s-2007-991100",
+     "title": "The influence of valerian treatment on \"reaction time, alertness and concentration\" in volunteers.",
+     "first_author": "Kuhlmann J",
+     "year": 1999,
+     "journal": "Pharmacopsychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "It is concluded that neither single nor repeated evening administrations of 600 mg of VRE have a relevant negative impact on reaction time, alertness and concentration the morning after intake.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12826988",
+     "doi": "10.1097/01.jcp.0000084033.22282.b6",
+     "title": "Acute pharmacological effects of temazepam, diphenhydramine, and valerian in healthy elderly subjects.",
+     "first_author": "Glass JR",
+     "year": 2003,
+     "journal": "J Clin Psychopharmacol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Valerian was not different from placebo on any measure of psychomotor performance or sedation.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "14696021",
+     "doi": "10.1002/hup.542",
+     "title": "Comparative cognitive and psychomotor effects of single doses of Valeriana officianalis and triazolam in healthy volunteers.",
+     "first_author": "Hallam KT",
+     "year": 2003,
+     "journal": "Hum Psychopharmacol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Valerian was without effect on either cognitive or psychomotor performance in healthy volunteers at the doses used in this study.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15159134",
+     "doi": "10.1016/j.pbb.2004.02.011",
+     "title": "Assessing subjective and psychomotor effects of the herbal medication valerian in healthy volunteers.",
+     "first_author": "Gutierrez S",
+     "year": 2004,
+     "journal": "Pharmacol Biochem Behav",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The valerian extract had no significant effects on any of the dependent measures.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27110643",
+     "doi": "10.1016/j.aap.2016.01.019",
+     "title": "Effects of valerian on subjective sedation, field sobriety testing and driving simulator performance.",
+     "first_author": "Thomas K",
+     "year": 2016,
+     "journal": "Accid Anal Prev",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A one-time valerian 1600mg dose, often used to treat insomnia, does not appear to impair driving simulator performance after acute ingestion.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15551388",
+     "doi": "10.1002/ptr.1574",
+     "title": "A double-blind, placebo-controlled investigation of the effects of two doses of a valerian preparation on the sleep, cognitive and psychomotor function of sleep-disturbed older adults.",
+     "first_author": "Diaper A",
+     "year": 2004,
+     "journal": "Phytother Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Results showed no significant effect between valerian 300 mg, valerian 600 mg or placebo on any EEG parameter or psychometric measure.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37899385",
+     "doi": "10.1007/s12325-023-02708-6",
+     "title": "Standardized Extract of Valeriana officinalis Improves Overall Sleep Quality in Human Subjects with Sleep Complaints: A Randomized, Double-Blind, Placebo-Controlled, Clinical Study",
+     "first_author": "Chandra Shekhar H",
+     "year": 2024,
+     "journal": "Adv Ther",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "A significant (p < 0.05) decrease in the daytime sleepiness from baseline was recorded for the VE group compared to placebo on Day 28",
+     "funding_or_coi": "Tested Sleeproot, a valerian extract supplied by OmniActive Health Technologies"
+    },
+    {
+     "pmid": "42739461",
+     "doi": "10.3390/plants15172694",
+     "title": "Neuroprotective and Neuromodulatory Potential of Valeriana officinalis, Passiflora incarnata, and Ginkgo biloba: Efficacy, Safety, and Regulatory Aspects.",
+     "first_author": "Mielczarek L",
+     "year": 2026,
+     "journal": "Plants (Basel)",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "The most commonly reported adverse effects observed during clinical trials included headaches, gastro-intestinal problems, drowsiness, depression, irritability, and nausea.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "8657986",
+     "doi": null,
+     "title": "[Vigilance-decreasing effects of 2 plant-derived sedatives].",
+     "first_author": "Gerhard U",
+     "year": 1996,
+     "journal": "Praxis (Bern 1994)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "a very slight impairment of vigilance after taking syrup was statistically significant",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33086877",
+     "doi": "10.1177/2515690X20967323",
+     "title": "Valerian Root in Treating Sleep Problems and Associated Disorders-A Systematic Review and Meta-Analysis.",
+     "first_author": "Shinjyo N",
+     "year": 2020,
+     "journal": "J Evid Based Integr Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "increased somnolence in the treatment group (53.3% in treatment group and 18.75% in placebo group)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The older literature does describe morning hangovers and drowsiness on valerian, and the 1982 trial found a commercial valerian product made people sleepier the next morning. A 2015 review also counted more side effects per person on valerian than on placebo across insomnia trials, though it did not break them down by type.",
+   "counter_sources": [
+    {
+     "pmid": "7122669",
+     "doi": "10.1016/0091-3057(82)90264-7",
+     "title": "Aqueous extract of valerian root (Valeriana officinalis L.) improves sleep quality in man.",
+     "first_author": "Leathwood PD",
+     "year": 1982,
+     "journal": "Pharmacol Biochem Behav",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "With the proprietary valerian-containing preparation, the only change was a significant increase in reports of feeling more sleepy than normal the next morning.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25644982",
+     "doi": "10.1016/j.smrv.2014.12.003",
+     "title": "Herbal medicine for insomnia: A systematic review and meta-analysis.",
+     "first_author": "Leach MJ",
+     "year": 2015,
+     "journal": "Sleep Med Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "By contrast, a greater number of events per person were reported with valerian.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "liver-injury",
+   "claim": "Liver Injury",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "Only one controlled trial we found checked the main liver enzymes (AST and ALT): an 8-week trial in 80 adults, which found no clinically significant change. Trials are too small and too short to catch a rare reaction. Case reports are not in the count: we found at least 8 published reports of liver injury in people taking valerian. In at least 4 something else could explain it, such as other herbs, heavy drinking or a virus. The other 4 are short case letters with no abstract, so what else those people took can't be checked. A Berlin hospital study listed valerian as a possible cause in 5 of 198 liver injury cases. A 2026 review of the European and WHO monographs reports that the WHO counted 4 cases, all in people taking multi-ingredient products.",
+   "counted_trials": [
+    {
+     "pmid": "37899385",
+     "who": "Chandra Shekhar 2024",
+     "result": "none"
+    }
+   ],
+   "participants": 80,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Published case reports describe people developing liver injury while taking valerian, and a Berlin hospital study named it a possible cause in 5 of 198 cases. Other drugs were also suspected in all five, and many of the published cases involved other herbs, alcohol or a virus, so valerian's part is unclear. The one trial that checked liver enzymes found no harm. It is a rare but real question mark rather than a known harm.",
+   "safety_label": "Rare cases, cause unclear",
+   "effect_number": "At least 8 published case reports since 1999. In Berlin hospitals from 2002 to 2011, valerian was a possible cause in 5 of 198 liver injury cases, and the same team's comparison with people without liver injury gave an odds ratio of 5.3 (95% CI 0.98 to 27.3), just short of clear. In 23 people who overdosed on a sleep product containing valerian and two other drugs, none had signs of acute hepatitis, but only 12 had liver blood tests.",
+   "real_life": "Rare enough that most people will never meet it, serious enough to stop and get tested if your skin or eyes yellow, your urine darkens, or you feel sick and exhausted for days.",
+   "groups": [
+    {
+     "group": "Hospital cases in Berlin",
+     "finding": "Over 9 years, valerian was judged a possible cause in 5 of 198 liver injury cases. Other drugs were also suspected in all five, symptoms were mild, and nobody's liver failed."
+    },
+    {
+     "group": "The most serious case",
+     "finding": "A 38-year-old in Hungary had liver failure after heavy use of both alcohol and valerian, so the two can't be separated."
+    },
+    {
+     "group": "Multi-herb products",
+     "finding": "The four cases the WHO counted all involved products with several ingredients, as a 2026 review of the monographs reports. In two of the published cases the person was also taking other herbs, such as hops, turmeric or skullcap root."
+    },
+    {
+     "group": "Trials",
+     "finding": "The one trial that measured liver enzymes over 8 weeks found them unchanged in 80 adults."
+    },
+    {
+     "group": "Overdose",
+     "finding": "In 23 people who overdosed on a sleep product that held valerian and two other drugs, none had signs of acute hepatitis. Only 12 had liver blood tests, taken within hours, so later damage couldn't be ruled out."
+    },
+    {
+     "group": "Existing liver disease",
+     "finding": "A 2024 review of supplements used before liver transplant lists valerian among those with a known potential to injure the liver."
+    }
+   ],
+   "dose": "One case followed label doses; the other reports we could read don't give a dose",
+   "duration": "About a month to several months, in the two reports that say",
+   "plain_english": "A small number of people have developed liver injury while taking valerian. Many were also taking other herbs, medicines or alcohol, so nobody can say how much valerian had to do with it. Trials are too small and short to catch something this rare. If you have liver disease, or you take other supplements with it, this is worth a word with a clinician.",
+   "sources": [
+    {
+     "pmid": "42739461",
+     "doi": "10.3390/plants15172694",
+     "title": "Neuroprotective and Neuromodulatory Potential of Valeriana officinalis, Passiflora incarnata, and Ginkgo biloba: Efficacy, Safety, and Regulatory Aspects.",
+     "first_author": "Mielczarek L",
+     "year": 2026,
+     "journal": "Plants (Basel)",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Four cases of liver damage were noted, and they were related to the use of valerian products; however, in all these cases, the patients were taking multi-ingredient plant products",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37899385",
+     "doi": "10.1007/s12325-023-02708-6",
+     "title": "Standardized Extract of Valeriana officinalis Improves Overall Sleep Quality in Human Subjects with Sleep Complaints: A Randomized, Double-Blind, Placebo-Controlled, Clinical Study",
+     "first_author": "Chandra Shekhar H",
+     "year": 2024,
+     "journal": "Adv Ther",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Throughout the trial, no clinically significant differences in vital signs, physical examination, or hematological and biochemical parameters were seen in any of the groups.",
+     "funding_or_coi": "Tested Sleeproot, a valerian extract supplied by OmniActive Health Technologies"
+    },
+    {
+     "pmid": "26813905",
+     "doi": "10.1111/imj.12952",
+     "title": "A case of steroid-responsive valerian-associated hepatitis.",
+     "first_author": "Kia YH",
+     "year": 2016,
+     "journal": "Intern Med J",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "A case of steroid-responsive valerian-associated hepatitis.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18431248",
+     "doi": "10.1097/MCG.0b013e3180500348",
+     "title": "A case of valerian-associated hepatotoxicity.",
+     "first_author": "Cohen DL",
+     "year": 2008,
+     "journal": "J Clin Gastroenterol",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "A case of valerian-associated hepatotoxicity.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19138557",
+     "doi": "10.1016/j.sleep.2008.09.009",
+     "title": "Valeriana hepatotoxicity.",
+     "first_author": "Vassiliadis T",
+     "year": 2009,
+     "journal": "Sleep Med",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Valeriana hepatotoxicity.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10366933",
+     "title": "[Acute hepatitis after phytotherapy].",
+     "first_author": "Mennecier D",
+     "year": 1999,
+     "journal": "Presse Med",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "[Acute hepatitis after phytotherapy].",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22294306",
+     "doi": "10.1024/1661-8157/a000829",
+     "title": "[Herbal drugs mimicking primary biliary cirrhosis].",
+     "first_author": "Elbl C",
+     "year": 2012,
+     "journal": "Praxis (Bern 1994)",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "A woman, who consumed the recommended daily doses of Relaxane and Hova over several months was found to have elevated liver enzymes.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33579656",
+     "doi": "10.1016/j.jemermed.2021.01.004",
+     "title": "Acute Liver Injury After Long-Term Herbal \"Liver Cleansing\" and \"Sleep Aid\" Supplement Use.",
+     "first_author": "Koenig G",
+     "year": 2021,
+     "journal": "J Emerg Med",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "\"Restful Sleep\" listed multiple constituents, including valerian.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "7784284",
+     "doi": "10.1136/pgmj.71.834.227",
+     "title": "Poisoning due to an over-the-counter hypnotic, Sleep-Qik (hyoscine, cyproheptadine, valerian).",
+     "first_author": "Chan TY",
+     "year": 1995,
+     "journal": "Postgrad Med J",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "There was no clinical evidence of acute hepatitis in the 23 patients after taking an average of 2.5 g of valerian (range 0.5 to 12 g).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38941032",
+     "doi": "10.1007/s11920-024-01517-0",
+     "title": "Herbal and Non-Herbal Dietary Supplements for Psychiatric Indications: Considerations in Liver Transplantation.",
+     "first_author": "Patel S",
+     "year": 2024,
+     "journal": "Curr Psychiatry Rep",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Ashwagandha, kava kava, green tea extract, skullcap, turmeric, and valerian have known idiosyncratic hepatotoxic potential and may complicate the liver transplantation course.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26784183",
+     "doi": "10.3390/ijms17010114",
+     "title": "Herb-Induced Liver Injury in the Berlin Case-Control Surveillance Study.",
+     "first_author": "Douros A",
+     "year": 2016,
+     "journal": "Int J Mol Sci",
+     "type": "observational",
+     "read": "full_text",
+     "finding_quote": "This case series corroborates known risks for ayurvedic herbs, supports the suspected association between Valeriana use and liver injury",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19275973",
+     "doi": "10.1556/OH.2009.28585",
+     "title": "[Liver failure a la Eastern Europe].",
+     "first_author": "Müller Z",
+     "year": 2009,
+     "journal": "Orv Hetil",
+     "type": "case report",
+     "read": "abstract",
+     "finding_quote": "abusus of aethyl-alcohol and valeriana was found to be as toxic agent which was treated as the etiologic factor of the liver disease and liver failure",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17134311",
+     "doi": "10.4321/s0212-71992006001000006",
+     "title": "[Epstein-Barr virus infection and acute cholestatic hepatitis].",
+     "first_author": "Barreales M",
+     "year": 2006,
+     "journal": "An Med Interna",
+     "type": "case report",
+     "read": "abstract",
+     "finding_quote": "The patient had taken drugs (ibuprofen, paracetamol and valerian).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Reviews of the trial evidence keep concluding that valerian is safe: a 2007 review of 37 studies called it safe but not effective, and the 2020 review of 60 studies in 6,894 people reports no severe adverse events at ages 7 to 80.",
+   "counter_sources": [
+    {
+     "pmid": "17517355",
+     "doi": "10.1016/j.smrv.2007.03.002",
+     "title": "A systematic review of valerian as a sleep aid: safe but not effective.",
+     "first_author": "Taibi DM",
+     "year": 2007,
+     "journal": "Sleep Med Rev",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "the evidence, while supporting that valerian is a safe herb associated with only rare adverse events, does not support the clinical efficacy of valerian as a sleep aid for insomnia",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33086877",
+     "doi": "10.1177/2515690X20967323",
+     "title": "Valerian Root in Treating Sleep Problems and Associated Disorders-A Systematic Review and Meta-Analysis.",
+     "first_author": "Shinjyo N",
+     "year": 2020,
+     "journal": "J Evid Based Integr Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "There were no serious adverse events reported in the studies included in this review (60 studies, total n=6,894).",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "The trials that found anything used 200 to 600 mg of extract, or about 530 mg of ground whole root, 30 to 60 minutes before bed. No dose is established: the largest trial's authors say the best dose is unknown, and more isn't better, since 900 mg of a water-based extract left people sleepier the next morning than 450 mg. A 2026 review of the European and WHO monographs, which we read in place of the monographs themselves, records the EMA's traditional-use dose as starting at 0.3 g of ground root and a Czech cap of 1,000 mg of dried root a day.",
+  "timing": "Half an hour to an hour before bed in most trials; a few gave it earlier in the evening. Give it two weeks before you judge it, because single doses did nothing in the sleep-lab trials and the changes that did show up came after about 2 weeks of nightly use.",
+  "with_food": "No trial compared it with and without food. Take it whichever way sits better with you. The root smells strongly of old cheese, which capsules hide and tea doesn't.",
+  "sources": [
+   {
+    "pmid": "42739461",
+    "doi": "10.3390/plants15172694",
+    "title": "Neuroprotective and Neuromodulatory Potential of Valeriana officinalis, Passiflora incarnata, and Ginkgo biloba: Efficacy, Safety, and Regulatory Aspects.",
+    "first_author": "Mielczarek L",
+    "year": 2026,
+    "journal": "Plants (Basel)",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "The minimum daily dose recommended by the EMA monograph is 0.3 g of dry ground plant substance for preparing infusions or 0.3 g of powdered plant substance",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42739461",
+    "doi": "10.3390/plants15172694",
+    "title": "Neuroprotective and Neuromodulatory Potential of Valeriana officinalis, Passiflora incarnata, and Ginkgo biloba: Efficacy, Safety, and Regulatory Aspects.",
+    "first_author": "Mielczarek L",
+    "year": 2026,
+    "journal": "Plants (Basel)",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Czech regulation approved the use of dry Valeriana officinalis root as an ingredient of dietary supplements at a maximum daily dose of 1000 mg",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "17940604",
+    "doi": "10.1371/journal.pone.0001040",
+    "title": "A televised, web-based randomised trial of an herbal remedy (valerian) for insomnia.",
+    "first_author": "Oxman AD",
+    "year": 2007,
+    "journal": "PLoS One",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "Participants received a box with 60 tablets and instructions to swallow three tablets every night about one hour before going to bed for 14 days. The optimum dose of valerian is unknown",
+    "funding_or_coi": "Tablets packaged and shipped by the manufacturer Cederroth International AB; trial run by a government health services research institute"
+   },
+   {
+    "pmid": "3936097",
+    "doi": "10.1007/BF00432503",
+    "title": "Effect of valerian on human sleep.",
+    "first_author": "Balderer G",
+    "year": 1985,
+    "journal": "Psychopharmacology (Berl)",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Under home conditions, both doses of valerian extract (450 and 900 mg) reduced perceived sleep latency and wake time after sleep onset.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "10761819",
+    "doi": "10.1055/s-2000-7972",
+    "title": "Critical evaluation of the effect of valerian extract on sleep structure and sleep quality.",
+    "first_author": "Donath F",
+    "year": 2000,
+    "journal": "Pharmacopsychiatry",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "After multiple-dose treatment, sleep efficiency showed a significant increase for both the placebo and the valerian condition in comparison with baseline polysomnography.",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Ground whole root or rhizome",
+   "what_we_know": "The form with the best record. In the 2020 pooling, the 4 trials using the whole dried root beat the 6 using an extract, whose combined gain was close to nothing. Trials used 530 mg once or twice a day. The reviewers think the active ingredients break down when the root is processed and stored, which would explain the gap.",
+   "sources": [
+    {
+     "pmid": "33086877",
+     "doi": "10.1177/2515690X20967323",
+     "title": "Valerian Root in Treating Sleep Problems and Associated Disorders-A Systematic Review and Meta-Analysis.",
+     "first_author": "Shinjyo N",
+     "year": 2020,
+     "journal": "J Evid Based Integr Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "all 5 studies using the dried root/rhizome showed that the interventions led to improved sleep at least in 1 subgroup",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Hydroalcoholic extract (the usual standardized capsule)",
+   "what_we_know": "The most studied and the least convincing. 600 mg a day of one of these extracts matched 10 mg of oxazepam, a sleeping pill, over 6 weeks in 202 people, but that trial had no dummy pill, so it only shows the two moved together. In placebo-controlled trials this type did worst of all.",
+   "sources": [
+    {
+     "pmid": "42739461",
+     "doi": "10.3390/plants15172694",
+     "title": "Neuroprotective and Neuromodulatory Potential of Valeriana officinalis, Passiflora incarnata, and Ginkgo biloba: Efficacy, Safety, and Regulatory Aspects.",
+     "first_author": "Mielczarek L",
+     "year": 2026,
+     "journal": "Plants (Basel)",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "valerian extract at a dose of 600 mg/day had comparable efficacy to oxazepam at a dose of 10 mg/day in the therapy of inorganic insomnia",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33086877",
+     "doi": "10.1177/2515690X20967323",
+     "title": "Valerian Root in Treating Sleep Problems and Associated Disorders-A Systematic Review and Meta-Analysis.",
+     "first_author": "Shinjyo N",
+     "year": 2020,
+     "journal": "J Evid Based Integr Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Repeated administration of hydroalcoholic extracts also led to inconsistent outcomes",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Water-based extract",
+   "what_we_know": "The oldest trials used these. A 400 mg dose improved how people rated their sleep in a 128-person questionnaire study in 1982, mostly among people who called themselves poor sleepers. Going up to 900 mg made people sleepier the next morning without helping sleep more.",
+   "sources": [
+    {
+     "pmid": "7122669",
+     "doi": "10.1016/0091-3057(82)90264-7",
+     "title": "Aqueous extract of valerian root (Valeriana officinalis L.) improves sleep quality in man.",
+     "first_author": "Leathwood PD",
+     "year": 1982,
+     "journal": "Pharmacol Biochem Behav",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Valerian produced a significant decrease in subjectively evaluated sleep latency scores and a significant improvement in sleep quality: the latter was most notable among people who considered themselves poor or irregular sleepers",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Extract standardized to 2% valerenic acid",
+   "what_we_know": "The one modern trial with clean positive results used 200 mg a night of an extract with 2% valerenic acid, roughly three times the 0.5 to 0.8% in older preparations. Worth knowing before you read the label: the extract was supplied by the company that sells it, and no independent group has repeated the result.",
+   "sources": [
+    {
+     "pmid": "37899385",
+     "doi": "10.1007/s12325-023-02708-6",
+     "title": "Standardized Extract of Valeriana officinalis Improves Overall Sleep Quality in Human Subjects with Sleep Complaints: A Randomized, Double-Blind, Placebo-Controlled, Clinical Study",
+     "first_author": "Chandra Shekhar H",
+     "year": 2024,
+     "journal": "Adv Ther",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "In the current study, we have used a VE with 2% total valerenic acid content compared to the 0.5-0.8% used in most of the preparations explored in the past.",
+     "funding_or_coi": "Tested Sleeproot, a valerian extract supplied by OmniActive Health Technologies"
+    }
+   ]
+  },
+  {
+   "form": "Blends with hops, lemon balm or passionflower",
+   "what_we_know": "Common on shelves, and several of these blends do beat placebo. A valerian and hops extract added 21.7 minutes of sleep a night in a 2025 trial of 40 people. None of these trials can tell you what valerian itself contributed, and in one trial a valerian and lemon balm mix at a high dose increased anxiety while a lower dose eased it.",
+   "sources": [
+    {
+     "pmid": "40462685",
+     "doi": "10.1002/brb3.70600",
+     "title": "Effects of a Valerian-Hops Extract Combination (Ze 91019) on Sleep Duration and Daytime Cognitive and Psychological Parameters in Occasional Insomnia: A Randomized Controlled Feasibility Trial.",
+     "first_author": "Schicktanz N",
+     "year": 2025,
+     "journal": "Brain Behav",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Exploratory analyses revealed a statistically significant increase in sleep duration during the treatment period for participants using Ze 91019 compared to placebo (mean daily increase: 21.7 min, p = 0.019)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33086877",
+     "doi": "10.1177/2515690X20967323",
+     "title": "Valerian Root in Treating Sleep Problems and Associated Disorders-A Systematic Review and Meta-Analysis.",
+     "first_author": "Shinjyo N",
+     "year": 2020,
+     "journal": "J Evid Based Integr Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "V. officinalis and M. officinalis combination (extract weight ratio 3:2) at 1,800 mg (single dose) increased anxiety while the same formulation at 600 mg reduced anxiety",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Other valerian species",
+   "what_we_know": "Mexican valerian (V. edulis) and Indian valerian (V. jatamansi or wallichii) are sold as valerian but have a different chemistry: valerenic acid is found only in V. officinalis. Their few trials, including one in children with intellectual disability, don't carry over to the European root in most capsules.",
+   "sources": [
+    {
+     "pmid": "33086877",
+     "doi": "10.1177/2515690X20967323",
+     "title": "Valerian Root in Treating Sleep Problems and Associated Disorders-A Systematic Review and Meta-Analysis.",
+     "first_author": "Shinjyo N",
+     "year": 2020,
+     "journal": "J Evid Based Integr Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "valerenic acids (valerenic acid, acetoxyvalerenic acid, hydroxyvalerenic acid) are specific to V. officinalis, whereas valepotriates (valtrate and isovaltrate) are common among the 3 species",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Tea and tincture",
+   "what_we_know": "Traditional and still official: a 2026 review of the monographs says the EMA's covers brewing 0.3 g or more of the ground root, on its own or in a bedtime mix with hops, lavender, lemon balm or passionflower. No trial has compared a cup of tea with a capsule, so the dose you get is anyone's guess.",
+   "sources": [
+    {
+     "pmid": "42739461",
+     "doi": "10.3390/plants15172694",
+     "title": "Neuroprotective and Neuromodulatory Potential of Valeriana officinalis, Passiflora incarnata, and Ginkgo biloba: Efficacy, Safety, and Regulatory Aspects.",
+     "first_author": "Mielczarek L",
+     "year": 2026,
+     "journal": "Plants (Basel)",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Species sedative, ground Valeriana officinalis L., radix, plant substance may be an ingredient of brewing herbs that contain hop cones, Humulus lupulus L., flos, lavender flower",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "What's in the bottle",
+   "what_we_know": "A 2026 pilot study in Poland tested 15 samples of herbal supplements. The 7 that showed signs of having been irradiated were all valerian root products, and none of them said so on the label. The authors call it a reason for wider checks, not proof about the whole market.",
+   "sources": [
+    {
+     "pmid": "42738676",
+     "doi": "10.3390/molecules31173016",
+     "title": "Thermoluminescence-Based Detection of Irradiation in Valerian Root (Valeriana officinalis) Dietary Supplements: A Pilot Study on Undeclared Treatment and Labelling Compliance.",
+     "first_author": "Chmielewski J",
+     "year": 2026,
+     "journal": "Molecules",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Positive results concerned exclusively products containing valerian root, including replicate batches of two commercial formulations. None of the positive samples carried any label information about irradiation",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "myths": [
+  {
+   "claim": "Take it tonight and you'll sleep better tonight",
+   "reality": "Not how it behaved in the trials. Single doses did nothing in the sleep-lab studies, and the one trial that tested both a single dose and 2 weeks of nightly use only saw changes after the 2 weeks. If you're trying it, give it two weeks.",
+   "sources": [
+    {
+     "pmid": "10761819",
+     "doi": "10.1055/s-2000-7972",
+     "title": "Critical evaluation of the effect of valerian extract on sleep structure and sleep quality.",
+     "first_author": "Donath F",
+     "year": 2000,
+     "journal": "Pharmacopsychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "After a single dose of valerian, no effects on sleep structure and subjective sleep assessment were observed.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15551388",
+     "doi": "10.1002/ptr.1574",
+     "title": "A double-blind, placebo-controlled investigation of the effects of two doses of a valerian preparation on the sleep, cognitive and psychomotor function of sleep-disturbed older adults.",
+     "first_author": "Diaper A",
+     "year": 2004,
+     "journal": "Phytother Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "This suggests valerian at these doses is ineffective as an acute dose for sleep problems.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It's nature's Valium",
+   "reality": "Tested side by side, it isn't close. Triazolam, temazepam and diphenhydramine all measurably slowed people down on coordination and thinking tests while valerian came out the same as a dummy pill. That is good news for next-day safety and bad news if you expected to be knocked out.",
+   "sources": [
+    {
+     "pmid": "12826988",
+     "doi": "10.1097/01.jcp.0000084033.22282.b6",
+     "title": "Acute pharmacological effects of temazepam, diphenhydramine, and valerian in healthy elderly subjects.",
+     "first_author": "Glass JR",
+     "year": 2003,
+     "journal": "J Clin Psychopharmacol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Valerian was not different from placebo on any measure of psychomotor performance or sedation.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "14696021",
+     "doi": "10.1002/hup.542",
+     "title": "Comparative cognitive and psychomotor effects of single doses of Valeriana officianalis and triazolam in healthy volunteers.",
+     "first_author": "Hallam KT",
+     "year": 2003,
+     "journal": "Hum Psychopharmacol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "These data confirm that at recommended therapeutic doses, triazolam has detrimental effects on cognitive processes in healthy volunteers",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Research has proved it for anxiety and nerves",
+   "reality": "It hasn't. Cochrane found one 36-person trial in diagnosed anxiety and could draw no conclusion. A 2022 comparison of 12 herbs put valerian no better than what it was measured against. Most trials we counted found it no better than a dummy pill, and the clearest gains were in people on dialysis or starting HIV medicine.",
+   "sources": [
+    {
+     "pmid": "17054208",
+     "doi": "10.1002/14651858.CD004515.pub2",
+     "title": "Valerian for anxiety disorders.",
+     "first_author": "Miyasaka LS",
+     "year": 2006,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Since only one small study is currently available, there is insufficient evidence to draw any conclusions about the efficacy or safety of valerian compared with placebo or diazepam for anxiety disorders.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35378276",
+     "doi": "10.1016/j.phrs.2022.106204",
+     "title": "Medicinal herbs for the treatment of anxiety: A systematic review and network meta-analysis.",
+     "first_author": "Zhang W",
+     "year": 2022,
+     "journal": "Pharmacol Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "There was insufficient evidence to confirm the effectiveness of Valerian (MD 0.95, 95% CrI: -6.57 to 8.42) in standard-controlled estimation",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "All valerian is the same",
+   "reality": "It plainly isn't, and that is the best explanation anyone has for why the trials disagree. Ground whole root outperformed extracts in the 2020 pooling, valerenic acid content ranges from about 0.5% to 2% between products, and the compounds thought to do the work break down in storage.",
+   "sources": [
+    {
+     "pmid": "33086877",
+     "doi": "10.1177/2515690X20967323",
+     "title": "Valerian Root in Treating Sleep Problems and Associated Disorders-A Systematic Review and Meta-Analysis.",
+     "first_author": "Shinjyo N",
+     "year": 2020,
+     "journal": "J Evid Based Integr Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Results suggested that inconsistent outcomes were possibly due to the variable quality of herbal extracts and that more reliable effects could be expected from the whole root/rhizome.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33086877",
+     "doi": "10.1177/2515690X20967323",
+     "title": "Valerian Root in Treating Sleep Problems and Associated Disorders-A Systematic Review and Meta-Analysis.",
+     "first_author": "Shinjyo N",
+     "year": 2020,
+     "journal": "J Evid Based Integr Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Valepotriates are unstable thermolabile compounds that rapidly decompose.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It's a herb, so it's fine with a drink or your sleeping pill",
+   "reality": "The WHO says not to mix it with alcohol or synthetic sedatives, as a 2026 review of the monographs reports, and older reviews warn against combining it with barbiturates or opioid painkillers. One report blames a valerian and passionflower pill taken alongside lorazepam for hand tremor, dizziness and tiredness.",
+   "sources": [
+    {
+     "pmid": "42739461",
+     "doi": "10.3390/plants15172694",
+     "title": "Neuroprotective and Neuromodulatory Potential of Valeriana officinalis, Passiflora incarnata, and Ginkgo biloba: Efficacy, Safety, and Regulatory Aspects.",
+     "first_author": "Mielczarek L",
+     "year": 2026,
+     "journal": "Plants (Basel)",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "no interactions between the use of valerian preparations and alcohol were noted; nevertheless, it is not recommended to consume alcohol or synthetic sedatives when valerian preparations are used",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12472978",
+     "doi": "10.1046/j.1365-2710.2002.00444.x",
+     "title": "Herbal medication: potential for adverse interactions with analgesic drugs.",
+     "first_author": "Abebe W",
+     "year": 2002,
+     "journal": "J Clin Pharm Ther",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The concomitant use of opioid analgesics with the sedative herbal supplements, valerian, kava and chamomile, may lead to increased central nervous system (CNS) depression.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Valerian wrecks your liver",
+   "reality": "Overstated, but not nothing. At least 8 published case reports describe liver injury in people taking valerian, and a Berlin hospital study named it a possible cause in 5 of 198 cases. Many of those people were also taking other herbs, drugs or alcohol, so its part is unclear.",
+   "sources": [
+    {
+     "pmid": "42739461",
+     "doi": "10.3390/plants15172694",
+     "title": "Neuroprotective and Neuromodulatory Potential of Valeriana officinalis, Passiflora incarnata, and Ginkgo biloba: Efficacy, Safety, and Regulatory Aspects.",
+     "first_author": "Mielczarek L",
+     "year": 2026,
+     "journal": "Plants (Basel)",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "in all these cases, the patients were taking multi-ingredient plant products; hence, the direct cause is difficult to determine, according to the WHO",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "7784284",
+     "doi": "10.1136/pgmj.71.834.227",
+     "title": "Poisoning due to an over-the-counter hypnotic, Sleep-Qik (hyoscine, cyproheptadine, valerian).",
+     "first_author": "Chan TY",
+     "year": 1995,
+     "journal": "Postgrad Med J",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "There was no clinical evidence of acute hepatitis in the 23 patients after taking an average of 2.5 g of valerian (range 0.5 to 12 g).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "You can get hooked on it",
+   "reality": "Nobody has studied dependence on valerian, so this is unknown rather than disproved. There is a single 1998 case letter describing heart trouble and confusion after someone stopped taking valerian root. Trials of a few weeks have not reported withdrawal.",
+   "sources": [
+    {
+     "pmid": "9820254",
+     "doi": "10.1001/jama.280.18.1566-a",
+     "title": "Cardiac complications and delirium associated with valerian root withdrawal.",
+     "first_author": "Garges HP",
+     "year": 1998,
+     "journal": "JAMA",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Cardiac complications and delirium associated with valerian root withdrawal.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33086877",
+     "doi": "10.1177/2515690X20967323",
+     "title": "Valerian Root in Treating Sleep Problems and Associated Disorders-A Systematic Review and Meta-Analysis.",
+     "first_author": "Shinjyo N",
+     "year": 2020,
+     "journal": "J Evid Based Integr Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "There were no serious adverse events reported in the studies included in this review (60 studies, total n=6,894).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It works because it's full of GABA, the brain's calming chemical",
+   "reality": "The root does contain a little GABA, along with valerenic acid, valepotriates, lignans and flavonoids, and several of these act on the GABA system in the lab. Which one matters in a person, and whether enough of it reaches the brain, is still unsettled.",
+   "sources": [
+    {
+     "pmid": "33086877",
+     "doi": "10.1177/2515690X20967323",
+     "title": "Valerian Root in Treating Sleep Problems and Associated Disorders-A Systematic Review and Meta-Analysis.",
+     "first_author": "Shinjyo N",
+     "year": 2020,
+     "journal": "J Evid Based Integr Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "the active constituents and underlying mechanisms for the reported activities remain obscure",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "No official upper limit. Reading a 2026 review of the European and WHO monographs rather than the monographs themselves: the EMA's traditional-use dose starts at 0.3 g of ground root a day, Czech rules cap a supplement at 1,000 mg of dried root, and the WHO reports that doses up to 20 times the recommended amount caused only mild symptoms that cleared within a day. The same review says large doses can slow the heart, upset its rhythm and slow the gut.",
+  "side_effects": "Mild and usually no more common than on a dummy pill: headache, stomach upset, drowsiness, dizziness, nausea, irritability and vivid dreams. The list ESCOP publishes, as that 2026 review of the monographs quotes it, adds a dazed feeling in the morning. A minority get the opposite of what they came for and feel restless or agitated. One review of insomnia trials did count more side effects per person on valerian than on placebo. The root smells strongly, which is why valerian trials struggle to stay blind. If you've taken it daily for a long time, don't stop all at once: US health officials say some people have had withdrawal symptoms such as anxiety, trouble sleeping and heart problems, and in rare cases hallucinations.",
+  "interactions": "Valerian adds to anything that calms the nervous system. The WHO advises against taking it with alcohol or synthetic sedatives, as that 2026 review of the monographs reports. Older reviews warn against barbiturates and opioid painkillers, and a report blames a valerian and passionflower pill taken with lorazepam for tremor, dizziness and tiredness. On the other hand, 28 days of valerian in 12 volunteers did not change the activity of the main drug-handling liver enzymes, so it is less likely than some herbs to shift the levels of your other medicines. An analysis of 15 years of Australian side effect reports found that every life-threatening case involving these herbs happened in someone also taking prescription medicine.",
+  "talk_to_clinician_first": "Pregnancy and breastfeeding: the EMA does not recommend valerian without medical advice, because the data on reproduction and development are too thin, and its monograph is for adults and teenagers over 12 only. Both come from a 2026 review that quotes the monograph; we could not open the monograph itself. Liver disease, or taking other herbal supplements alongside it: a 2024 review of supplements before liver transplant lists valerian among those with a known potential to injure the liver. Surgery: an anesthesia review advises stopping herbal medicines up to 2 weeks beforehand. Anyone taking sedatives, sleeping pills or opioid painkillers, and anyone whose sleep problem has gone on for more than a few weeks, should talk to a clinician rather than treat it themselves.",
+  "sources": [
+   {
+    "pmid": "42739461",
+    "doi": "10.3390/plants15172694",
+    "title": "Neuroprotective and Neuromodulatory Potential of Valeriana officinalis, Passiflora incarnata, and Ginkgo biloba: Efficacy, Safety, and Regulatory Aspects.",
+    "first_author": "Mielczarek L",
+    "year": 2026,
+    "journal": "Plants (Basel)",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Large doses may cause bradycardia and heart rhythm disturbances, as well as decreased intestinal peristalsis. Doses up to 20-fold higher than the recommended therapeutic doses caused mild symptoms that improved over 24 h.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42739461",
+    "doi": "10.3390/plants15172694",
+    "title": "Neuroprotective and Neuromodulatory Potential of Valeriana officinalis, Passiflora incarnata, and Ginkgo biloba: Efficacy, Safety, and Regulatory Aspects.",
+    "first_author": "Mielczarek L",
+    "year": 2026,
+    "journal": "Plants (Basel)",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Medicinal products with valerian preparations should be used only in adults and adolescents older than 12.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42739461",
+    "doi": "10.3390/plants15172694",
+    "title": "Neuroprotective and Neuromodulatory Potential of Valeriana officinalis, Passiflora incarnata, and Ginkgo biloba: Efficacy, Safety, and Regulatory Aspects.",
+    "first_author": "Mielczarek L",
+    "year": 2026,
+    "journal": "Plants (Basel)",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Valerian is not recommended during pregnancy and breastfeeding without medical consultation, as information about reproductive toxicity and developmental toxicity is limited.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42739461",
+    "doi": "10.3390/plants15172694",
+    "title": "Neuroprotective and Neuromodulatory Potential of Valeriana officinalis, Passiflora incarnata, and Ginkgo biloba: Efficacy, Safety, and Regulatory Aspects.",
+    "first_author": "Mielczarek L",
+    "year": 2026,
+    "journal": "Plants (Basel)",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "The reported adverse effects were determined to be mild to moderate and included headache, a sensation of being dazed in the morning, migraine attacks, gastro-intestinal problems, and accidents",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42739461",
+    "doi": "10.3390/plants15172694",
+    "title": "Neuroprotective and Neuromodulatory Potential of Valeriana officinalis, Passiflora incarnata, and Ginkgo biloba: Efficacy, Safety, and Regulatory Aspects.",
+    "first_author": "Mielczarek L",
+    "year": 2026,
+    "journal": "Plants (Basel)",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "It was concluded that the symptoms most probably occurred due to an interaction between the herbal medication and lorazepam",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "25644982",
+    "doi": "10.1016/j.smrv.2014.12.003",
+    "title": "Herbal medicine for insomnia: A systematic review and meta-analysis.",
+    "first_author": "Leach MJ",
+    "year": 2015,
+    "journal": "Sleep Med Rev",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "By contrast, a greater number of events per person were reported with valerian.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "15900287",
+    "doi": "10.1016/j.clpt.2005.01.009",
+    "title": "In vivo effects of goldenseal, kava kava, black cohosh, and valerian on human cytochrome P450 1A2, 2D6, 2E1, and 3A4/5 phenotypes.",
+    "first_author": "Gurley BJ",
+    "year": 2005,
+    "journal": "Clin Pharmacol Ther",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "No significant changes in phenotypic ratios were observed for valerian.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "9818800",
+    "doi": "10.1001/archinte.158.20.2200",
+    "title": "Herbal medicinals: selected clinical considerations focusing on known or potential drug-herb interactions.",
+    "first_author": "Miller LG",
+    "year": 1998,
+    "journal": "Arch Intern Med",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Valerian should not be used concomitantly with barbiturates because excessive sedation may occur.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "12472978",
+    "doi": "10.1046/j.1365-2710.2002.00444.x",
+    "title": "Herbal medication: potential for adverse interactions with analgesic drugs.",
+    "first_author": "Abebe W",
+    "year": 2002,
+    "journal": "J Clin Pharm Ther",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "The concomitant use of opioid analgesics with the sedative herbal supplements, valerian, kava and chamomile, may lead to increased central nervous system (CNS) depression.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "31113761",
+    "doi": "10.1016/j.joim.2019.04.007",
+    "title": "Analysis of spontaneous adverse drug reactions to echinacea, valerian, black cohosh and ginkgo in Australia from 2000 to 2015.",
+    "first_author": "Hoban CL",
+    "year": 2019,
+    "journal": "J Integr Med",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "In each life-threatening case, the herbal medicine was taken concomitantly with prescription medications.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "38941032",
+    "doi": "10.1007/s11920-024-01517-0",
+    "title": "Herbal and Non-Herbal Dietary Supplements for Psychiatric Indications: Considerations in Liver Transplantation.",
+    "first_author": "Patel S",
+    "year": 2024,
+    "journal": "Curr Psychiatry Rep",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Ashwagandha, kava kava, green tea extract, skullcap, turmeric, and valerian have known idiosyncratic hepatotoxic potential and may complicate the liver transplantation course.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "17898965",
+    "doi": "10.1007/s00101-007-1264-z",
+    "title": "[Herbal medications. Possible importance for anaesthesia and intensive care medicine].",
+    "first_author": "Kleinschmidt S",
+    "year": 2007,
+    "journal": "Anaesthesist",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Currently available data suggest that herbal medications should be discontinued up to 2 weeks before elective surgery",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "33086877",
+    "doi": "10.1177/2515690X20967323",
+    "title": "Valerian Root in Treating Sleep Problems and Associated Disorders-A Systematic Review and Meta-Analysis.",
+    "first_author": "Shinjyo N",
+    "year": 2020,
+    "journal": "J Evid Based Integr Med",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "Paradoxical stimulation, such as agitation and restlessness, was experienced only in minority.",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "proposed_claims": [],
+ "unsure": [
+  "SAFETY: whether valerian on its own can injure the liver. At least 8 published case reports exist; at least 4 had another plausible cause (other herbs, alcohol, Epstein-Barr infection) and 4 are case letters with no abstract. Douros 2016 (Berlin) adds 5 possible cases of 198 and quotes an odds ratio of 5.3 (0.98 to 27.3). LiverTox and NIH ODS could not be opened from this session, and the EMA, ESCOP and WHO positions all come secondhand from the 2026 Plants review.",
+  "SAFETY: dependence and withdrawal have never been studied. Only one 1998 case letter (Garges, JAMA) exists and it has no abstract, so we know its title only.",
+  "SAFETY: nothing is known about use beyond 8 weeks, or about next-day function after months of nightly use.",
+  "The 2010 meta-analysis does not state how many of its 18 trials contributed to the sleep latency pool, and neither it nor Bent 2006 has a readable full text, so the Falling Asleep count stays a floor at 12. Leathwood and Chauffard 1985 (PMID 4034730) has a positive title but no abstract, so it is not counted.",
+  "The 2020 meta-analysis reports its anxiety pooled effect only in a figure, so no combined number for anxiety could be quoted. With 6 of 10 trials null, Anxiety would become none (D) if that chart also shows no clear effect.",
+  "The whole root against extract difference rests on a subgroup of 4 trials in one review, with publication bias in the funnel plot. It is the best explanation on offer for the inconsistency, not a settled finding.",
+  "Kohnen 1988 (valerian, propranolol and social stress) has no abstract in PubMed and could not be read, so it is left out of the anxiety count.",
+  "Mirabi 2013 gives two doses: 255 mg three times a day in its abstract and 225 mg three times a day in its methods. The row gives both. The 2020 review records it as 675 mg a day, and records Jenabi 2018's dose as 225 mg three times a day where that paper says 530 mg twice a day, so the review's dose table is not reliable.",
+  "Two positive trials of valerian for thinking skills (in hemodialysis and after bypass surgery) and one for obsessive-compulsive disorder were left out as medical uses rather than buyer claims.",
+  "Chandra Shekhar 2024, the only modern trial with clean positive results across subjective and objective measures, tested the sponsor's own extract. Nobody has repeated it.",
+  "The 2020 review's abstract gives 1,065 people for its 10 sleep quality trials and 535 for anxiety. Its own study table adds up to about 1,310 and about 649, and leaving out the kava arm and the dropouts doesn't close the gap, so neither number is used.",
+  "The warning about stopping suddenly comes from the valerian page of the US National Center for Complementary and Integrative Health (nccih.nih.gov), opened 2026-12-31. No DOI or PMID, so it can't be listed as a source."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed search_articles",
+   "query": "valerian AND (meta-analysis[Publication Type] OR systematic review[Title])",
+   "results": "36 records, newest first; yielded Shinjyo 2020, Bent 2006, Fernandez-San-Martin 2010, Taibi 2007, Leach 2015, Culpepper 2015, Rabiei 2026"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "(valerian[Title] OR valeriana[Title]) AND (randomized OR randomised OR placebo)",
+   "results": "86 records; the trial list for every hand count"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "valerian AND (hepatotoxicity OR liver injury OR hepatitis)",
+   "results": "22 records; 6 human case reports plus the Chan 1995 overdose series"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "valerian AND (drug-induced liver injury OR DILI) AND case",
+   "results": "7 records, all already found"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "valerian withdrawal delirium cardiac",
+   "results": "1 record: Garges 1998, no abstract"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "valerian pregnancy lactation safety",
+   "results": "1 record, a survey of clinicians; no trials in pregnancy"
+  },
+  {
+   "tool": "PubMed get_full_text_article",
+   "query": "PMC7585905, PMC10796483, PMC2002515, PMC3813196, PMC4936757, PMC13567466",
+   "results": "full text of the 2020 meta-analysis, the 2024 trial, the 2007 web trial, the hot flash trial, the PMS trial and the 2026 regulatory review"
+  },
+  {
+   "tool": "OpenAlex resolve_references",
+   "query": "20 cited DOIs",
+   "results": "all 20 matched exactly, none retracted"
+  },
+  {
+   "tool": "retractions.py",
+   "query": "valerian",
+   "results": "one unrelated hit (a 2010 insecticide paper on Valeriana fauriei); none of the cited papers"
+  },
+  {
+   "tool": "WebFetch",
+   "query": "ods.od.nih.gov valerian fact sheet; ncbi.nlm.nih.gov LiverTox valerian; ema.europa.eu valerianae radix",
+   "results": "all blocked: 403 from ODS, DNS refused for ncbi.nlm.nih.gov and www.ema.europa.eu"
+  },
+  {
+   "tool": "Europe PMC REST (bulk)",
+   "query": "EXT_ID lookups for all 57 cited PMIDs plus 13 candidates",
+   "results": "every record returned; abstracts re-read for all 36 trials and reviews before answering the review"
+  },
+  {
+   "tool": "Europe PMC fullTextXML",
+   "query": "PMC3983740, PMC3813196, PMC10796483, PMC7585905, PMC13567466, PMC8077445, PMC6309073, PMC12134488, PMC6127017, PMC2002515",
+   "results": "Pinheiro's 85% against 45% (p = 0.022), Mirabi's two doses and between-group p values, the actigraphy numbers, and the review's n=1,065 seen in its abstract (since removed: its own table doesn't add up to it)"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "valerian AND menopause AND (meta-analysis OR systematic review)",
+   "results": "no pooled analysis of valerian for hot flashes; Khadivzadeh 2018 covers sleep in menopause and rates the evidence inadequate"
+  }
+ ]
+}

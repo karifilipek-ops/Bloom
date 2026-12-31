@@ -1,0 +1,426 @@
+{
+ "slug": "iodine",
+ "reviewed": "2026-12-31",
+ "visitor_conclusion": "Iodine fixes a shortage that I probably do not have; 150 mcg is the whole story; the real risk is taking too much, and kelp and sea moss count toward my total.",
+ "right_conclusion": true,
+ "blind_grades": [
+  {
+   "claim": "Iodine Levels",
+   "ours": "A",
+   "mine": "A",
+   "my_effect": "large",
+   "my_studies": 10,
+   "why_if_different": "Same letter, effect and count. RUBRIC puts a marker a product is sold on in a row of its own with applies_to saying it is a test, and this row does that ('A urine test, not a health result'), so the A is the rubric's answer, not a health claim. 10 is a floor for both of us: 26203098, 20702609, 21262066, 32183608 and 29210520 also measured it."
+  },
+  {
+   "claim": "Thyroid Function",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 7,
+   "why_if_different": "Same letter and effect. I counted 7 because I included Herter-Aeberli 2015 (26203098), a 6-month placebo trial of 200 mcg that measured TSH, T4 and thyroglobulin in adults; our file leaves it out of the count and puts it in counter_evidence (see F7). With it counted the row still cannot be better than D for someone who already gets enough."
+  },
+  {
+   "claim": "Goiter",
+   "ours": "B",
+   "mine": "B",
+   "my_effect": "moderate",
+   "my_studies": 8,
+   "why_if_different": "Same letter and effect. I counted 8 because I included the older iodized-oil and iodide trials in goitrous adults and children (1309390, 3486112, 16400058, 31689890) that our hand count of 4 leaves out; our file flags its 4 as a floor, so this is a count difference, not a disagreement. The B rests on the deficient group only, which applies_to says."
+  },
+  {
+   "claim": "Cognition",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 3,
+   "why_if_different": "Same letter. I first wrote 'small' from the two positive children's trials and counted only 3; after reading the pregnancy trials I agree with 'mixed' and 5, because the two pregnancy trials measured the same claim and found nothing. RUBRIC holds a benefit that only exists in a special group at C, and this one is children with a confirmed shortage."
+  },
+  {
+   "claim": "Body Weight",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 4,
+   "why_if_different": "Same letter. I called it 'none' with 4 (counting the kelp trial 34206160); our file says too_little_research with 3, counting only the children's trials inside the 2026 Cochrane pooling. Both read D: a pooled difference of -0.20 kg across 3 trials is the sort of number RUBRIC treats as not moving, and the letter does not change either way."
+  },
+  {
+   "claim": "Birth Outcomes",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 5,
+   "why_if_different": "Same letter. I counted 5 because Nazeri pooled 5 trials for birth size; our file counts 2, the number behind preterm birth and low birth weight in Harding 2017. With 5 the effect would read 'none' rather than too_little_research, but D holds on either reading."
+  },
+  {
+   "claim": "Thyroid Problems",
+   "ours": "Caution",
+   "mine": "Caution",
+   "my_effect": "worsens at high doses and in people with thyroid disease",
+   "my_studies": 5,
+   "why_if_different": "Same row, same 5 trials. RUBRIC says a harm above the usual dose is a Caution row with the dose in the label, which is exactly how this is written, so the D on Thyroid Function and this Caution are one story told in the two places the rubric asks for, not two stories."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Cognition grade_reason and plain_english",
+   "problem": "'Three others found nothing, including the two largest, which gave iodine in pregnancy and tested the children at 18 months and at 5 years' is false. Of the five counted trials, the pregnancy trial tested at 18 months (Zhou 2015, 26654905) is the SMALLEST at 59 women, and our own counted_trials says so ('59 pregnant women, trial stopped early'). Only Gowachirapant (29030199, 832 women) is large; the next biggest are Albania 310 and Bangladesh 305, both positive children's trials. plain_english repeats it as 'the big trials that gave iodine during pregnancy'. As written it makes the null result look better powered than the positive one.",
+   "fix": "Say that the largest trial (832 pregnant women, children tested at 5 to 6) found nothing, and that a second pregnancy trial was stopped early with 59 women. Drop 'the two largest'.",
+   "evidence_pmids": [
+    "26654905",
+    "29030199"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "Thyroid Problems, Children group and counter_evidence",
+   "problem": "'None of the 8 children's trials in the 2026 Cochrane review reported a single side effect' reverses the source. Cochrane says 'No study reported adverse events related to iodine or quality of life' - nobody measured or reported them. Seven of those eight trials gave a single dose of 400 to 490 mg (100 mg in infants), so silence there is missing data, not a clean safety record, and it sits in the Caution row where a visitor reads it as reassurance.",
+   "fix": "Say that none of the 8 trials reported adverse events at all, so they tell us nothing either way, and note that most of them used single doses of 400 to 490 mg.",
+   "evidence_pmids": [
+    "42720098"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "high",
+   "where": "Birth Outcomes, Infant survival group (and counter_evidence)",
+   "problem": "'One trial in a severely short area found fewer infant deaths, and the review calls that evidence very uncertain' misstates the 2026 Cochrane review twice. Cochrane rates that result moderate-certainty: 'Iodine supplementation likely reduces all-cause mortality in infants compared to placebo (RR 0.32, 95% CI 0.14 to 0.73; 1 study, 617 participants; moderate-certainty evidence)'. 'Very uncertain' is its wording for goitre, which our Goiter row already uses. The trial also dosed the infants themselves, not pregnancies, so it is not a birth outcome at all.",
+   "fix": "Give the result as a two-thirds drop in infant deaths that Cochrane rates moderate-certainty, say the iodine went to the infants rather than in pregnancy, and move 'very uncertain' back to the goitre pooling where it belongs.",
+   "evidence_pmids": [
+    "42720098"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "high",
+   "where": "Thyroid Function plain_english and real_life; Iodine Levels real_life; myth 'Everyone is iodine deficient'",
+   "problem": "The page tells a visitor three different, partly wrong things about finding out whether they are short. Thyroid Function says 'a blood test tells you which one you are' and 'If your thyroid tests are normal, iodine will not make them better'; a routine TSH and free T4 panel does not show iodine shortage - in Ma 2016 mildly deficient adults had normal TSH and FT4 at baseline and after 24 weeks, with only thyroglobulin moving. Iodine Levels then says the urine test is 'the only way to see your own numbers', and the myth says 'The test is cheap and the answer is personal, so get it'. Urinary iodine is a population measure, not an individual diagnosis, and a single spot sample cannot classify one person.",
+   "fix": "Say plainly: a normal thyroid panel does not rule out a shortage, urinary iodine judges groups rather than individuals, and thyroglobulin is the blood marker that responds. Replace 'a blood test tells you which one you are' and 'get it rather than assume' with 'ask a doctor whether your diet is short, since no single test answers this for one person'.",
+   "evidence_pmids": [
+    "26891118",
+    "38870258"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "high",
+   "where": "safety/interactions",
+   "problem": "The interactions line covers only 'Thyroid medicine: ask first' plus the methimazole case. Amiodarone is 37% iodine by weight and already releases large amounts of it, with thyroid dysfunction in about 20% of patients, so a reader taking it should not add iodine. Antithyroid drugs are the reverse case the methimazole report shows. Lithium (which impairs thyroid hormone release) is not mentioned anywhere, and potassium iodide in the high-dose products can push potassium up in people on ACE inhibitors or potassium-sparing diuretics. The sea-moss page already lists losartan, lisinopril and spironolactone for potassium; this page does not.",
+   "fix": "Name amiodarone (iodine-rich already, do not add), antithyroid drugs such as methimazole, and lithium, and add the potassium warning for high-dose potassium iodide. Keep it consistent with the sea-moss page's interactions.",
+   "evidence_pmids": [
+    "33159436",
+    "23529350"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Iodine Levels grade_reason and dose",
+   "problem": "'at doses from 80 to 400 mcg a day' does not match the row's own counted trials. Albania (16400058) gave a single 400 mg oral iodized-oil capsule, a thousand times the stated top of the range; Sang 2012 (22205314) went to 2,000 mcg a day; Clark 2003 (14583417) used kelp tablets well above 400 mcg. The Thyroid Function row correctly says '80 to 2,000 mcg a day' for an overlapping set of trials.",
+   "fix": "State the real range: 150 mcg a day up to 2,000 mcg, plus single 400 mg capsules of iodized oil. Match the dose field to it.",
+   "evidence_pmids": [
+    "16400058",
+    "22205314"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Thyroid Function, studies count and effect",
+   "problem": "The count of 6 excludes Herter-Aeberli 2015 (26203098), a 163-woman placebo-controlled trial of 200 mcg for 6 months whose outcomes were exactly TSH, T4 and thyroglobulin; it sits in counter_evidence instead, so 'Six controlled trials measured thyroid hormones in adults' and the claim that nothing moved in a good direction hold partly because the trial that did is not counted. Four of the six that are counted are marked 'worse' and used 400 to 2,000 mcg or kelp, above what a buyer takes, so 'none' describes an average of two different questions.",
+   "fix": "Count the 7th trial and say what it found, or say in studies_basis why a deficient-group trial is excluded. Write the effect as no benefit at 150 mcg in people who already get enough, with the worsening at 400 mcg and up kept in the Caution row.",
+   "evidence_pmids": [
+    "26203098"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "Goiter grade_reason",
+   "problem": "'Three pregnancy trials stopped the usual pregnancy swelling' counts a trial that did not. Liesenkotter 1996 (8640295) is marked 'split' in our own counted_trials and the Goiter group text says 'though one found no difference by the end': the mothers' thyroid volume matched controls and only the newborns' glands were smaller. Lv 2026 (42359139), which the page already cites elsewhere, also found thyroid volume significantly increased after supplementation in its Europe subgroup and in women supplemented through to postpartum.",
+   "fix": "Say two of three pregnancy trials held the swelling back and the third found no difference in the mothers, and add Lv 2026's Europe subgroup to the counter evidence.",
+   "evidence_pmids": [
+    "8640295",
+    "42359139"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "Body Weight counter_evidence and Kelp products group",
+   "problem": "'kelp powder with the iodine stripped out' is wrong. Aoe 2021 (34206160) used iodine-reduced kelp that still delivered 1.03 mg of iodine a day - about 1,030 mcg, just under the 1,100 mcg upper limit this page sets. 'The product was the seaweed rather than iodine' is fair, but a reader shopping for a kelp fat-loss product should not come away thinking those products are iodine-free.",
+   "fix": "Say the kelp was iodine-reduced but still supplied about 1,030 mcg of iodine a day, close to the daily limit.",
+   "evidence_pmids": [
+    "34206160"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "medium",
+   "where": "Potassium iodide tablets or drops (forms), myths",
+   "problem": "Nothing on the page addresses the 130 mg potassium iodide 'thyroid blocker' tablets sold for radiation emergencies, which is one of the main reasons people search for iodine and the one place where a milligram dose is ever appropriate - on official instruction only, and not for everyone. The data file's unsure list says this was dropped because the CDC and FDA pages carry no PMID or DOI, but indexed reviews cover the same ground.",
+   "fix": "Add a myth or a line in the potassium iodide form: emergency KI tablets are for a declared radiation emergency on official instruction, they block only radioactive iodine, ordinary iodine supplements are not a substitute, and people with nodular goitre, Graves' or autoimmune thyroiditis are the ones who react badly. Source it to an indexed review rather than the agency pages.",
+   "evidence_pmids": [
+    "38870258",
+    "39510448"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "medium",
+   "where": "Birth Outcomes real_life; one_liner and summary",
+   "problem": "'In the US, where most pregnant people are close to the mark' is more generous than the US data, and the page never states the thing that decides the whole page for an American reader: that iodine deficiency is uncommon in the US and Canada because salt, dairy and bread carry it, while pregnant women are the exception. Only the Dosing section ('If you eat iodized salt, dairy, eggs or fish, you are probably already there') and one myth carry it; Goiter, Cognition and the one_liner leave a skimmer to work it out.",
+   "fix": "Put 'most people who use iodized salt or eat dairy, eggs or fish already get enough' in the one_liner or summary, and soften 'close to the mark' for pregnancy, where US medians sit below the pregnancy target.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F12",
+   "severity": "medium",
+   "where": "safety/talk_to_clinician_first (pregnancy)",
+   "problem": "Pregnancy advice gives the 150 mcg figure and the 500 mcg ceiling but never says who should not simply add it: someone being treated for an overactive thyroid, or already on thyroid hormone, needs their doctor's view rather than a prenatal top-up, and these are the same people the Thyroid Problems row identifies as reacting at doses only a little above normal. The page also warns against 'large amounts of seaweed' without saying the obvious corollary - do not use kelp or sea moss as the pregnancy iodine source - which the sea-moss page does say.",
+   "fix": "Add: in pregnancy take the 150 mcg as potassium iodide in a prenatal, not as kelp or sea moss, and if you are treated for an overactive thyroid or take thyroid hormone, ask before adding any.",
+   "evidence_pmids": [
+    "42729606"
+   ]
+  },
+  {
+   "id": "F13",
+   "severity": "low",
+   "where": "Cognition duration",
+   "problem": "'4 to 28 weeks, with children followed to age 6' - no counted cognition trial ran 4 weeks. The shortest is the Bangladesh iodized-oil trial measured in months, and the 150 mcg daily trial is the 28-week one. This looks like months read as weeks.",
+   "fix": "Check the shortest counted trial and give the range in the units the papers use.",
+   "evidence_pmids": [
+    "11208941",
+    "19726593"
+   ]
+  },
+  {
+   "id": "F14",
+   "severity": "low",
+   "where": "proposed_claims",
+   "problem": "Herter-Aeberli 2015 (26203098) was a randomized placebo-controlled trial whose primary outcomes were total and LDL cholesterol: total cholesterol fell 11% in women with raised baseline levels, and 21.5% versus 34.8% remained hypercholesterolaemic. It is one trial in a deficient group, so a D at most, but it is a real controlled result on an outcome the site grades elsewhere and it is currently invisible.",
+   "fix": "Consider a third proposed claim for cholesterol alongside Metabolic Rate and Breast Pain, flagged as deficient women only.",
+   "evidence_pmids": [
+    "26203098"
+   ]
+  }
+ ],
+ "examine": [],
+ "overall": {
+  "accuracy": 7,
+  "clarity": 8,
+  "organization": 8,
+  "ready": "after fixes"
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Rewritten. Cognition now names the largest trial as 832 pregnant women whose children were tested at 5 to 6 years, the second pregnancy trial as stopped early with 59 women, and the third null trial as 305 children on a single iodized-oil dose. 'The two largest' is gone from grade_reason, plain_english and the pregnancy group.",
+   "evidence_pmids": [
+    "29030199",
+    "26654905",
+    "11208941"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Reversed everywhere it appeared. The Children group and counter_evidence now say none of the 8 trials reported adverse events at all, so they say nothing either way, and that most gave a single 400 to 490 mg dose. Cochrane's own dose sentence is cited beside it.",
+   "evidence_pmids": [
+    "42720098"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Corrected to Cochrane's own words and numbers: about two thirds fewer infant deaths, moderate certainty, in one trial. The group now says the 100 mg of iodized oil went to the infants at about 6 weeks of age, in a part of Indonesia where shortage was common, not in pregnancy. 'Very uncertain' stays only on the goiter pooling, where Cochrane uses it.",
+   "evidence_pmids": [
+    "42720098",
+    "9109607"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "One line now runs across the page: a routine panel does not rule out a shortage (TSH and free T4 stayed normal through 24 weeks in mildly deficient adults, while thyroglobulin moved), and one urine sample cannot place one person (about ten samples were needed for 20% precision; thyroglobulin needs about a tenth as many). 'A blood test tells you which one you are' and 'the test is cheap, so get it' are gone; the myth and both rows now say to ask a doctor.",
+   "evidence_pmids": [
+    "26891118",
+    "21918061",
+    "19888863",
+    "28222819"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "partly",
+   "what": "Amiodarone (37% iodine, thyroid trouble in about 20% of those taking it), antithyroid pills such as methimazole (excess iodine can worsen an overactive thyroid and blunt the drug) and lithium (underactive thyroid in 5 to 15%, goiter in up to 37%, with iodine named as a contributor) are now in interactions, each with its own source, plus thyroid surgery, radioactive iodine, nodules and thyroid hormone in talk-to-clinician-first. DISPUTED: the potassium warning. Sea moss carries it because sea moss itself is high in potassium; several searches found no source that potassium iodide raises serum potassium, so repeating it here would be an unsourced warning. Noted in unsure. Propylthiouracil is also left out: no source we opened names it with iodine.",
+   "evidence_pmids": [
+    "33159436",
+    "11396708",
+    "11396709",
+    "8527019",
+    "9827658",
+    "23529350",
+    "39510448"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Range corrected to 75 to 2,000 mcg a day, or a single 400 mg capsule of iodized oil, in both grade_reason and dose. The floor is 75 mcg because the newly counted breastfeeding trial used 75 and 150 mcg arms; the ceiling is the 2,000 mcg arm of the Chinese safe-upper-level trial.",
+   "evidence_pmids": [
+    "20702609",
+    "22205314",
+    "16400058"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Herter-Aeberli 2015 is now the 7th counted trial (studies 7, participants 814), with its result in counted_trials and in the row text, and the effect written as no benefit at 150 mcg in people who already get enough, with the rise in TSH at 400 mcg and above left in the Caution row where the rubric puts a harm above the usual dose.",
+   "evidence_pmids": [
+    "26203098",
+    "26891118"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Now reads: two of three pregnancy trials held the swelling back, and in the third the mothers' glands matched the control group while only the newborns' were smaller. Lv 2026's Europe subgroup, where thyroid volume rose on iodine (SMD 0.39), is added to counter_evidence with the verbatim sentence from its full text, along with the nodule trial where iodine alone shrank the gland 2.5%, which was not a real difference.",
+   "evidence_pmids": [
+    "8640295",
+    "42359139",
+    "21715542"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Both the group and counter_evidence now say the kelp was iodine-reduced but still supplied about 1,030 mcg of iodine a day, close to the 1,100 mcg limit this page sets.",
+   "evidence_pmids": [
+    "34206160"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Added in two places: the potassium iodide form now says the emergency tablets are a different product in tens of milligrams, taken only when the authorities say so and only for as long as they say; a new myth says they block radioactive iodine only, that a 150 mcg supplement is not a stand-in, and that in older people the risk of tipping the thyroid can outweigh the benefit. The 100 mg figure and the up-to-7-days instruction come from indexed reviews; no opened source gives a US milligram dose with a DOI or PMID, so the page keeps the size general and unsure says so.",
+   "evidence_pmids": [
+    "11349833",
+    "38241789",
+    "38989660",
+    "23475155"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "partly",
+   "what": "'Close to the mark' is gone. Birth Outcomes now says the general population gets enough while pregnant people are the group most often short, with national medians below the pregnancy target. DISPUTED, in the other direction: 'deficiency is uncommon in the US' would be too rosy for a one_liner, because 35% of women of reproductive age and 46% of pregnant women fell short of the estimated average requirement in 2017-2018. The one_liner says instead that most adults who use iodized salt or eat dairy, eggs or fish already get enough; the copy summary is shortened to the same point.",
+   "evidence_pmids": [
+    "21323596",
+    "40998125",
+    "41398564",
+    "40096706"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "talk_to_clinician_first now says to take the pregnancy 150 mcg as potassium iodide in a prenatal rather than kelp or sea moss, where a daily dose ranges from 5 to 5,600 mcg, and to ask first if you are treated for an overactive thyroid or take thyroid hormone. The same prenatal line is in dosing.typical.",
+   "evidence_pmids": [
+    "33889064",
+    "30266075",
+    "42729606"
+   ]
+  },
+  {
+   "id": "F13",
+   "action": "fixed",
+   "what": "Was months read as weeks. Now: 24 to 28 weeks in the children's trials, and from early pregnancy to birth in the pregnancy trials, whose children were tested at 18 months or at 5 to 6 years.",
+   "evidence_pmids": [
+    "16400058",
+    "19726593",
+    "11208941",
+    "29030199",
+    "26654905"
+   ]
+  },
+  {
+   "id": "F14",
+   "action": "fixed",
+   "what": "Added as a third proposed claim under LDL Cholesterol, the nearest name in claims.json, with the honest detail: total cholesterol fell 11% in women who started above 5 mmol/L and 21.5% versus 34.8% stayed above the cutoff, while the fall in raised LDL itself was not significant; one trial in iodine-deficient women, so a D at most.",
+   "evidence_pmids": [
+    "26203098"
+   ]
+  },
+  {
+   "id": "Iodine Levels",
+   "action": "fixed",
+   "what": "Your 10 was a floor and so was ours. Mulrine 2010 belongs in the count, not just the floor note: it is placebo-controlled and urine iodine ran 2.1 to 2.4 times higher on 75 or 150 mcg. Count now 11, participants 1,567, studies_min true. Herter-Aeberli reports its urine rise within the iodine group only, Antonangeli and Soriguer had no placebo, and the two multi-nutrient trials did not isolate iodine, so those five stay out; unsure says so.",
+   "evidence_pmids": [
+    "20702609",
+    "26203098"
+   ]
+  },
+  {
+   "id": "Thyroid Function",
+   "action": "fixed",
+   "what": "Agreed with your 7 against our 6: Herter-Aeberli is counted (see F7). Teas 2007 was considered and left out of this row because the exposure is seaweed, not iodine alone, which is the same reason the kelp trial is kept out of Body Weight.",
+   "evidence_pmids": [
+    "26203098",
+    "17472472"
+   ]
+  },
+  {
+   "id": "Goiter",
+   "action": "fixed",
+   "what": "Agreed with your 8, by a different route. Tonglet 1992, Koutras 1986, Hintze 1985 and Censi 2019 are now counted; Albania is not, because its abstract gives no thyroid-size result, and Kahaly's second trial compared iodine with thyroxine rather than placebo. Participants 712, still a floor because Cochrane does not name its two children's trials.",
+   "evidence_pmids": [
+    "1309390",
+    "3486112",
+    "4029877",
+    "31689890"
+   ]
+  },
+  {
+   "id": "Cognition",
+   "action": "fixed",
+   "what": "You moved to our reading yourself: mixed, 5 trials. No change to the grade; the trials are now described by their real sizes and lengths (F1, F13).",
+   "evidence_pmids": [
+    "29030199",
+    "26654905"
+   ]
+  },
+  {
+   "id": "Body Weight",
+   "action": "disputed",
+   "what": "Kept at too_little_research with 3. The kelp trial tests iodine-reduced kelp powder, where the active ingredient is the seaweed, so it is not a trial of iodine and cannot be the 4th that would turn this into 'none'. RUBRIC puts 0 to 3 trials without a clear answer at too_little_research, and both readings are D. The 1,030 mcg of iodine it still delivered is now stated (F9).",
+   "evidence_pmids": [
+    "34206160",
+    "42720098"
+   ]
+  },
+  {
+   "id": "Birth Outcomes",
+   "action": "fixed",
+   "what": "Agreed with your 5 and with 'none'. Effect is now none, studies 5, with studies_basis naming both counts: the 2021 review's 5 trials for birth weight, length and head size, and the 2 trials each behind early birth and low birth weight in Harding 2017, with 377 women between them. Participants is left out rather than carry 377 against a count of 5.",
+   "evidence_pmids": [
+    "33112293",
+    "28260263"
+   ]
+  },
+  {
+   "id": "Thyroid Problems",
+   "action": "fixed",
+   "what": "Kept at Caution with 5 counted trials. Teas 2007 was considered for a 6th and left out for the same reason as in Thyroid Function: the exposure is seaweed. What changed is the text, not the count (F2).",
+   "evidence_pmids": [
+    "17472472",
+    "42720098"
+   ]
+  }
+ ]
+}

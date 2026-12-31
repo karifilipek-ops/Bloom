@@ -1,0 +1,244 @@
+{
+ "slug": "d-aspartic-acid",
+ "reviewed": "2026-12-31",
+ "visitor_conclusion": "Don't buy it for the gym: it hasn't raised testosterone, strength or muscle in men who train, and 6 g a day may lower testosterone. It might help sperm, but nobody has tested it fairly on its own.",
+ "right_conclusion": true,
+ "blind_grades": [
+  {
+   "claim": "Testosterone",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none (neutral)",
+   "my_studies": 6,
+   "why_if_different": null
+  },
+  {
+   "claim": "Muscle Strength",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 3,
+   "why_if_different": null
+  },
+  {
+   "claim": "Muscle Mass",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 3,
+   "why_if_different": null
+  },
+  {
+   "claim": "Body Fat",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 2,
+   "why_if_different": null
+  },
+  {
+   "claim": "Sperm Quality",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 0,
+   "why_if_different": null
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "rows/muscle-strength/real_life",
+   "problem": "It says calf strength went up about 17% \"whether they took D-aspartic acid or placebo\". The 17% is both groups pooled. The paper's Table 4 averages work out to about 11% on placebo (264.3 to 293.0) and 18% on D-aspartic acid (243.6 to 287.6). The authors report no difference between groups, so the conclusion holds, but the number given for each group is wrong.",
+   "fix": "Say: \"In men who lifted 4 days a week for 12 weeks, calf strength went up about 17% on average across both groups, and the researchers found no difference between D-aspartic acid and placebo.\"",
+   "evidence_pmids": [
+    "28841667"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "medium",
+   "where": "rows/testosterone/counter_evidence and groups",
+   "problem": "\"A 2009 study is the one good result\" isn't quite true. The 2025 placebo-controlled trial of a mix (2,660 mg D-aspartic acid, ubiquinol, zinc) reported testosterone going from 5.06 to 5.89 ng/mL, about 506 to 589 ng/dL (p = 0.009), in infertile men. We know this (it is in `unsure`) and use the trial for sperm, but never tell the visitor about the testosterone result.",
+   "fix": "Say the 2009 study is the one good result for D-aspartic acid on its own, then add the mix: testosterone rose about 16% from the start in 24 infertile men, but it was a mix and the summary gives no placebo result. The D and the count of 6 stay.",
+   "evidence_pmids": [
+    "40248985",
+    "19860889"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "myths/2/reality",
+   "problem": "\"In 24 men who lift, where they started made no difference.\" The analysis covered only the men who took D-aspartic acid (n = 16), not all 24. Group averages at the start were roughly 585 to 695 ng/dL, so it says little about men with low testosterone, which is what the myth is about.",
+   "fix": "Say: \"In 16 men who lift and took it, where they started made no difference, but their average levels were normal, so that doesn't test low testosterone.\"",
+   "evidence_pmids": [
+    "25844073"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "rows/testosterone/groups (athletes; 6 g a day)",
+   "problem": "\"No rise in any of 3 trials\" and \"no clear change\" don't fit the boxers. Testosterone rose after the first low-oxygen night in both groups (22.5% with D-aspartic acid, 20.2% without). The supplement made no difference. The page never says the boxers were spending 10 to 12 hours a day in low-oxygen air.",
+   "fix": "Say \"No rise beyond placebo in any of 3 trials\", and for the boxers \"no difference from placebo, while sleeping in low-oxygen rooms\".",
+   "evidence_pmids": [
+    "38201906"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "low",
+   "where": "rows/testosterone/effect_number or groups",
+   "problem": "The drop at 6 g is shown only as total testosterone against the men's own start. The stronger result, free testosterone lower than placebo (p = 0.005), is missing.",
+   "fix": "Add that free testosterone also ended lower than on placebo.",
+   "evidence_pmids": [
+    "25844073"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "low",
+   "where": "rows/testosterone (groups, counter_evidence, plain_english), myths/0",
+   "problem": "\"Untrained men\" and \"weren't lifters\" are stated as fact. The 2009 paper only calls them healthy male volunteers and doesn't give their training.",
+   "fix": "Say \"men who weren't described as lifters\", or \"healthy men, training not reported\".",
+   "evidence_pmids": [
+    "19860889"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "low",
+   "where": "rows/muscle-strength/participants and studies_basis",
+   "problem": "The 12-week trial's strength table has 18 men (8 placebo, 10 D-aspartic acid), so the row total is 53, not 54.",
+   "fix": "Change 54 to 53.",
+   "evidence_pmids": [
+    "28841667"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "low",
+   "where": "rows/sperm-quality/studies_basis",
+   "problem": "Garolla 2021 says it included only randomized trials and lists the 60-man study among them. We cite that review but call the study one with no placebo group, without mentioning the conflict. The paper itself couldn't be opened.",
+   "fix": "Keep the count at 0 and add: \"One review treats it as a randomized trial, but we couldn't confirm that.\"",
+   "evidence_pmids": [
+    "35185789",
+    "31484465"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "low",
+   "where": "rows/muscle-mass/plain_english",
+   "problem": "\"Creatine and enough protein are better places to spend the money\" has no source on this page.",
+   "fix": "Link to our creatine and protein pages, or drop it.",
+   "evidence_pmids": []
+  }
+ ],
+ "examine": [],
+ "overall": {
+  "accuracy": 8,
+  "clarity": 9,
+  "organization": 9,
+  "ready": "after fixes"
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "The 17% is now described as the average across both groups, with no difference found between them. The size of each group's change is in the numbers line (244 to 288 N·m against 264 to 293 on placebo).",
+   "evidence_pmids": [
+    "28841667"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "The 2009 study is now called the one good result for D-aspartic acid on its own, and the testosterone rise on the 2025 mix is told, with no placebo result given. Grade and count stay.",
+   "evidence_pmids": [
+    "40248985",
+    "19860889"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Now 16 men, with normal average levels, so it doesn't test low testosterone. The starting averages (5.85 and 6.95 ng/mL) sit inside the 2.67 to 9.29 range quoted in de Lange 2020, now cited there.",
+   "evidence_pmids": [
+    "25844073",
+    "36818957"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Now 'no rise beyond placebo', and the low-oxygen setting is stated. The paper also shows no difference in total testosterone exposure (AUC) between groups.",
+   "evidence_pmids": [
+    "38201906"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Added that free testosterone ended lower than on placebo at 6 g (363 against 481 pmol/L, p = 0.005).",
+   "evidence_pmids": [
+    "25844073"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "partly",
+   "what": "'Untrained' and 'weren't lifters' are gone as plain facts: the 2009 paper gives no training details. We say later papers describe the men as inactive, because Melville 2015 and Roshanzamir 2017 both call them healthy and sedentary.",
+   "evidence_pmids": [
+    "19860889",
+    "25844073",
+    "28280794"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "53 for strength, with a line that 18 of 19 finishers were tested. Muscle Mass stays 54, because the muscle scans covered all 19.",
+   "evidence_pmids": [
+    "28841667"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Count stays 0. We now say one review treats the study as randomized, that we couldn't confirm it, and that two others mention no control group.",
+   "evidence_pmids": [
+    "35185789",
+    "31484465",
+    "33218144"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Sentence dropped.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "Lead: seizure caution",
+   "action": "fixed",
+   "what": "Taken out, with the brain-stimulation trial. A search found no source tying the supplement to seizures; it's kept as an open safety note only.",
+   "evidence_pmids": [
+    "30730244"
+   ]
+  },
+  {
+   "id": "Unsourced advice (house rule)",
+   "action": "fixed",
+   "what": "Low testosterone testing, breast and prostate cancer, under 18s, athlete certification and the L form now each have an opened source. Advice about medicines that act on the brain was dropped.",
+   "evidence_pmids": [
+    "29562364",
+    "28044048",
+    "42639281",
+    "33218144"
+   ]
+  }
+ ]
+}

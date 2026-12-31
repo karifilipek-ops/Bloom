@@ -1,0 +1,2174 @@
+{
+ "slug": "peppermint-oil",
+ "name": "Peppermint Oil",
+ "updated": "2026-12-31",
+ "rubric": "1.4",
+ "status": "reviewed",
+ "one_liner": "Worth a try for IBS, mostly for belly pain, as long as you buy coated capsules. The proof is shakier than its fans say: some of the best recent trials found placebo did about as well. Skip it if you get heartburn, and don't bother with it for sports.",
+ "rows": [
+  {
+   "id": "ibs-symptoms",
+   "claim": "IBS Symptoms",
+   "type": "benefit",
+   "applies_to": "People with IBS",
+   "effect": "moderate",
+   "direction": "improves",
+   "studies": 15,
+   "studies_basis": "Counted by hand: randomized trials of peppermint oil capsules against placebo that scored IBS symptoms as a whole. 9 found a benefit, 2 are split and 4 found none. Two of the 15 were in children. The older trials and Capanni 2005 were read through a 2018 review. Lech 1988, Weiss 1988, Carling 1989 and Schneider 1990 are left out because the reviews we read don't give their overall result. Merat 2010 and Nash 1986 count only under Abdominal Pain.",
+   "counted_trials": [
+    {
+     "pmid": "389344",
+     "who": "Rees 1979 (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "6397219",
+     "who": "Dew 1984 (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Wildgrube 1988 (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "9430014",
+     "who": "Liu 1997",
+     "result": "benefit"
+    },
+    {
+     "pmid": "11148527",
+     "who": "Kline 2001, children (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Capanni 2005 (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "17420159",
+     "who": "Cappello 2007",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26319955",
+     "who": "Cash 2016",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Dehury 2022",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23416804",
+     "who": "Alam 2013",
+     "result": "split"
+    },
+    {
+     "pmid": "31470006",
+     "who": "Weerts 2020",
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "Lawson 1988",
+     "result": "none"
+    },
+    {
+     "pmid": "27815079",
+     "who": "Mosaffa-Jahromi 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "34319275",
+     "who": "Nee 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "41610933",
+     "who": "Vermeijden 2026, children",
+     "result": "none"
+    }
+   ],
+   "participants": 1258,
+   "consistency": "moderate",
+   "quality": "serious_concerns",
+   "grade": "B",
+   "grade_override": "Tony's call (2026-12-31), from the grade review of the 38. The rules give a C. Don't move it back in a later check.",
+   "grade_reason": "9 of 15 trials found it helped, and the pooled numbers look good. But the most careful review rates this evidence very low quality, and the biggest recent trials didn't show a clear win. That keeps it from an A.",
+   "safety_label": null,
+   "effect_number": "Newest pooled review, 7 trials, 668 people: 144 of 311 improved on peppermint oil and 97 of 357 on control; RR 1.63 (95% CI 1.33 to 2.00). Ingrosso 2022, 10 trials, 1,030 people: RR of not improving 0.65 (0.43 to 0.98). Null: Nee 2021, IBS severity score (0 to 500) down 90.8 vs 100.3 on placebo, p = 0.97.",
+   "real_life": "In the newest pooled review, about 460 of every 1,000 people felt better on peppermint oil. Without it, about 270 did.",
+   "groups": [
+    {
+     "group": "Older, smaller trials",
+     "finding": "Most found a clear win. In one from 2007, 75% of people cut their symptom score by more than half, against 38% on placebo."
+    },
+    {
+     "group": "Newer, stricter trials",
+     "finding": "In a Dutch trial of 190 people, about 10% on the better capsule and 5% on placebo reported overall relief, too close to call. In a U.S. trial of 133, placebo did just as well."
+    },
+    {
+     "group": "Children",
+     "finding": "A small 2001 trial found a benefit. A 2026 trial of 228 children and teens didn't: 53% got enough relief on the oil and 49% on placebo."
+    },
+    {
+     "group": "After you stop",
+     "finding": "Relief may fade. In one trial the pain score had climbed back up two weeks after the last capsule."
+    },
+    {
+     "group": "What a guideline says",
+     "finding": "The 2019 Canadian IBS guideline suggests peppermint oil as an option."
+    }
+   ],
+   "dose": "About 180 to 225 mg per capsule, usually 2 to 4 capsules a day",
+   "duration": "2 to 12 weeks",
+   "plain_english": "Coated peppermint oil capsules may ease IBS, and it's a cheap thing to try. Plenty of people feel better on them, but a lot of people feel better on placebo too. Give it about 4 weeks. If nothing has changed by then, stop.",
+   "sources": [
+    {
+     "pmid": "42572206",
+     "doi": "10.1002/ptr.70421",
+     "title": "Systematic Review and Meta-Analysis: Plant-Based Therapy for Irritable Bowel Syndrome.",
+     "first_author": "Meyer A",
+     "year": 2026,
+     "journal": "Phytother Res",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Of the 311 patients treated with peppermint oil, 144 reported benefits. The control group showed positive effects in 97 of 357 patients",
+     "funding_or_coi": "Authors declare no conflicts of interest"
+    },
+    {
+     "pmid": "35942669",
+     "doi": "10.1111/apt.17179",
+     "title": "Systematic review and meta-analysis: efficacy of peppermint oil in irritable bowel syndrome.",
+     "first_author": "Ingrosso MR",
+     "year": 2022,
+     "journal": "Aliment Pharmacol Ther",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Peppermint oil was superior to placebo for the treatment of IBS, but adverse events were more frequent, and quality of evidence was very low.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31470006",
+     "doi": "10.1053/j.gastro.2019.08.026",
+     "title": "Efficacy and Safety of Peppermint Oil in a Randomized, Double-Blind Trial of Patients With Irritable Bowel Syndrome.",
+     "first_author": "Weerts ZZRM",
+     "year": 2020,
+     "journal": "Gastroenterology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "We did not find differences among the groups in overall relief (9.7%, P = .317 and 1.6%, P = .351 vs 4.7% for placebo).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17420159",
+     "doi": "10.1016/j.dld.2007.02.006",
+     "title": "Peppermint oil (Mintoil) in the treatment of irritable bowel syndrome: a prospective double blind placebo-controlled randomized trial.",
+     "first_author": "Cappello G",
+     "year": 2007,
+     "journal": "Dig Liver Dis",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "75% of the patients in the peppermint oil group showed a >50% reduction of basal (T(0)) total irritable bowel syndrome symptoms score compared with 38% in the placebo group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26319955",
+     "doi": "10.1007/s10620-015-3858-7",
+     "title": "A Novel Delivery System of Peppermint Oil Is an Effective Therapy for Irritable Bowel Syndrome Symptoms.",
+     "first_author": "Cash BD",
+     "year": 2016,
+     "journal": "Dig Dis Sci",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "At 4 weeks, PO was associated with a 40 % reduction in the TISS from baseline (mean change -1.16, SD ± 0.807), superior to the 24.3 % decrease",
+     "funding_or_coi": "Tested IBgard, a product of IM HealthScience"
+    },
+    {
+     "pmid": "29372567",
+     "doi": "10.1111/apt.14519",
+     "title": "Review article: the physiological effects and safety of peppermint oil and its efficacy in irritable bowel syndrome and other functional disorders.",
+     "first_author": "Chumpitazi BP",
+     "year": 2018,
+     "journal": "Aliment Pharmacol Ther",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "More subjects had excellent or good outcomes while on PMO vs. placebo [ 9 (50%) vs. 2 (12.5%)], P< 0.01",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23416804",
+     "doi": null,
+     "title": "Efficacy of Peppermint oil in diarrhea predominant IBS - a double blind randomized placebo - controlled study.",
+     "first_author": "Alam MS",
+     "year": 2013,
+     "journal": "Mymensingh Med J",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "But two weeks after end of trials pain score again increased (6.09±1.93).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31294724",
+     "doi": "10.1093/jcag/gwy071",
+     "title": "Canadian Association of Gastroenterology Clinical Practice Guideline for the Management of Irritable Bowel Syndrome (IBS).",
+     "first_author": "Moayyedi P",
+     "year": 2019,
+     "journal": "J Can Assoc Gastroenterol",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Alternative therapies such as peppermint oil and probiotics are suggested, while herbal therapies and acupuncture are not.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A strict U.S. trial and a large trial in children both found no benefit over placebo. So did an older Australian trial. In a 2026 review that ranked many IBS treatments, only the prescription drug amitriptyline clearly improved the main severity score.",
+   "counter_sources": [
+    {
+     "pmid": "34319275",
+     "doi": "10.14309/ajg.0000000000001395",
+     "title": "Peppermint Oil Treatment for Irritable Bowel Syndrome: A Randomized Placebo-Controlled Trial.",
+     "first_author": "Nee J",
+     "year": 2021,
+     "journal": "Am J Gastroenterol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "there were no significant differences between the groups",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41610933",
+     "doi": "10.1016/j.cgh.2026.01.014",
+     "title": "Peppermint Oil and Sweets in Pediatric Irritable Bowel Syndrome and Functional Abdominal Pain: A Randomized Trial.",
+     "first_author": "Vermeijden NK",
+     "year": 2026,
+     "journal": "Clin Gastroenterol Hepatol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Neither peppermint oil nor peppermint sweets were superior to placebo in treating pediatric IBS and FAP-NOS.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1111/j.1440-1746.1988.tb00244.x",
+     "title": "Failure of enteric-coated peppermint oil in the irritable bowel syndrome: A randomized, double-blind crossover study",
+     "first_author": "Lawson MJ",
+     "year": 1988,
+     "journal": "J Gastroenterol Hepatol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Enteric‐coated capsules containing peppermint oil are unhelpful in patients with the irritable bowel syndrome and prominent colonic symptoms.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42470701",
+     "doi": "10.15403/jgld-6815",
+     "title": "From Visceral Pain to Emotional Distress: Comparative Effectiveness of Antispasmodics and Antidepressants in Irritable Bowel Syndrome - Systematic Review and Network Meta-analysis.",
+     "first_author": "Ismaiel A",
+     "year": 2026,
+     "journal": "J Gastrointestin Liver Dis",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Amitriptyline was the only agent to show significant improvement in IBS-SSS scores",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "abdominal-pain",
+   "claim": "Abdominal Pain",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 14,
+   "studies_basis": "Counted by hand: randomized trials of peppermint oil capsules against placebo that scored belly pain. 8 found less pain, 1 is split and 5 found no difference. All but one were in people with IBS or children with repeated belly pain. The other was in women after surgery. Nash 1986, Wildgrube 1988 and Lech 1988 were read through reviews. Kline 2001 is left out because its summary doesn't give the pain result on placebo.",
+   "counted_trials": [
+    {
+     "pmid": "3527248",
+     "who": "Nash 1986 (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Lawson 1988",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Wildgrube 1988 (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "3061106",
+     "who": "Lech 1988 (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Barnick 1990",
+     "result": "none"
+    },
+    {
+     "pmid": "9430014",
+     "who": "Liu 1997",
+     "result": "benefit"
+    },
+    {
+     "pmid": "19507027",
+     "who": "Merat 2010",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23416804",
+     "who": "Alam 2013",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26023339",
+     "who": "Asgarshirazi 2015, children",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26319955",
+     "who": "Cash 2016",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31470006",
+     "who": "Weerts 2020",
+     "result": "split"
+    },
+    {
+     "pmid": "34319275",
+     "who": "Nee 2021",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Dehury 2022",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41610933",
+     "who": "Vermeijden 2026, children",
+     "result": "none"
+    }
+   ],
+   "participants": 1181,
+   "consistency": "moderate",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "8 of 14 trials found less pain, and two pooled reviews agree. But the evidence is rated very low quality, and the two best adult trials didn't meet their main goals.",
+   "safety_label": null,
+   "effect_number": "Ingrosso 2022: RR of pain not improving 0.76 (95% CI 0.62 to 0.93), NNT 7 (4 to 24). Alammar 2019, 6 trials: RR of improving 1.78 (1.43 to 2.20). Cash 2016, 0 to 4 scale: down 1.50 vs 0.74 (p = 0.018). Weerts 2020: 46.8% vs 34.4% had at least 30% less pain (p = 0.17). Alam 2013: 4.94 vs 6.15 at 6 weeks.",
+   "real_life": "If seven people with IBS take it, about one gets pain relief who wouldn't have got it from placebo.",
+   "groups": [
+    {
+     "group": "Adults with IBS",
+     "finding": "The best place for it. In one trial, pain on a 0 to 4 scale dropped 1.5 points with the oil and 0.7 with placebo."
+    },
+    {
+     "group": "The big Dutch trial",
+     "finding": "47% had a real drop in pain with the best capsule and 34% with placebo. That gap could be chance, though average pain scores did come out better."
+    },
+    {
+     "group": "Children and teens",
+     "finding": "Mixed. In a 2015 trial pain got better, but a quarter of the children dropped out. In a larger 2026 trial, 44% improved on the oil and 37% on placebo, too close to call."
+    },
+    {
+     "group": "After surgery",
+     "finding": "It didn't help belly pain in 69 women after gynecological surgery."
+    }
+   ],
+   "dose": "About 180 to 200 mg per capsule, usually 3 times a day",
+   "duration": "2 to 8 weeks",
+   "plain_english": "This is the main reason to buy it. If you have IBS with cramps, coated capsules may take the edge off while you're taking them. We didn't find a trial in healthy adults with an ordinary stomachache.",
+   "sources": [
+    {
+     "pmid": "35942669",
+     "doi": "10.1111/apt.17179",
+     "title": "Systematic review and meta-analysis: efficacy of peppermint oil in irritable bowel syndrome.",
+     "first_author": "Ingrosso MR",
+     "year": 2022,
+     "journal": "Aliment Pharmacol Ther",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "abdominal pain (RR of abdominal pain not improving = 0.76; 95% CI 0.62-0.93, NNT = 7; 95% CI 4-24)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30654773",
+     "doi": "10.1186/s12906-018-2409-0",
+     "title": "The impact of peppermint oil on the irritable bowel syndrome: a meta-analysis of the pooled clinical data.",
+     "first_author": "Alammar N",
+     "year": 2019,
+     "journal": "BMC Complement Altern Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Regarding abdominal pain, the RR from six RCTs for the effect of PO (n = 278) versus placebo (n = 278) was 1.78 [95% CI: 1.43, 2.20]",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31470006",
+     "doi": "10.1053/j.gastro.2019.08.026",
+     "title": "Efficacy and Safety of Peppermint Oil in a Randomized, Double-Blind Trial of Patients With Irritable Bowel Syndrome.",
+     "first_author": "Weerts ZZRM",
+     "year": 2020,
+     "journal": "Gastroenterology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "29 of 62 patients in the small-intestinal-release peppermint oil group had a response (46.8%, P = .170 vs placebo)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26319955",
+     "doi": "10.1007/s10620-015-3858-7",
+     "title": "A Novel Delivery System of Peppermint Oil Is an Effective Therapy for Irritable Bowel Syndrome Symptoms.",
+     "first_author": "Cash BD",
+     "year": 2016,
+     "journal": "Dig Dis Sci",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "statistically significant reduction from baseline compared with patients receiving placebo, of 41.8 %",
+     "funding_or_coi": "Tested IBgard, a product of IM HealthScience"
+    },
+    {
+     "pmid": "19507027",
+     "doi": "10.1007/s10620-009-0854-9",
+     "title": "The effect of enteric-coated, delayed-release peppermint oil on irritable bowel syndrome.",
+     "first_author": "Merat S",
+     "year": 2010,
+     "journal": "Dig Dis Sci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The severity of abdominal pain was also reduced significantly in the Colpermin group as compared to controls.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "9430014",
+     "doi": "10.1007/BF02936952",
+     "title": "Enteric-coated peppermint-oil capsules in the treatment of irritable bowel syndrome: a prospective, randomized trial.",
+     "first_author": "Liu JH",
+     "year": 1997,
+     "journal": "J Gastroenterol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Forty-one patients on Colpermin (79%) experienced an alleviation of the severity of abdominal pain (29 were pain-free)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23416804",
+     "doi": null,
+     "title": "Efficacy of Peppermint oil in diarrhea predominant IBS - a double blind randomized placebo - controlled study.",
+     "first_author": "Alam MS",
+     "year": 2013,
+     "journal": "Mymensingh Med J",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "abdominal pain is markedly improved (mean±SD) 4.94±1.30 in peppermint oil group compared with 6.15±1.24 in placebo group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26023339",
+     "doi": "10.5812/ircmj.17(4)2015.23844",
+     "title": "Comparison of the Effects of pH-Dependent Peppermint Oil and Synbiotic Lactol (Bacillus coagulans + Fructooligosaccharides) on Childhood Functional Abdominal Pain: A Randomized Placebo-Controlled Study.",
+     "first_author": "Asgarshirazi M",
+     "year": 2015,
+     "journal": "Iran Red Crescent Med J",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "improvement in pain duration, frequency and severity in the Colpermin group was better than the placebo group",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Five trials found no difference in pain, including a U.S. trial of 133 adults and a 2026 trial of 228 children. A 2026 review that ranked many IBS treatments didn't list peppermint oil among those that clearly eased pain. Its summary gives no pain result for the oil, so it doesn't change the grade.",
+   "counter_sources": [
+    {
+     "pmid": "34319275",
+     "doi": "10.14309/ajg.0000000000001395",
+     "title": "Peppermint Oil Treatment for Irritable Bowel Syndrome: A Randomized Placebo-Controlled Trial.",
+     "first_author": "Nee J",
+     "year": 2021,
+     "journal": "Am J Gastroenterol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "there were no statistically significant differences between the groups on any of the secondary measures",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41610933",
+     "doi": "10.1016/j.cgh.2026.01.014",
+     "title": "Peppermint Oil and Sweets in Pediatric Irritable Bowel Syndrome and Functional Abdominal Pain: A Randomized Trial.",
+     "first_author": "Vermeijden NK",
+     "year": 2026,
+     "journal": "Clin Gastroenterol Hepatol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "treatment success was comparable between patients receiving peppermint oil (n = 30; 44.0%) and placebo (n = 28; 37.3%)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.3109/01443619009151236",
+     "title": "The treatment of abdominal distension and dyspepsia with enteric coated peppermint oil following routine gynaecological intraperitoneal surgery",
+     "first_author": "Barnick C",
+     "year": 1990,
+     "journal": "J Obstet Gynaecol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Colpermin was not found to reduce the symptoms of abdominal distension, flatulence or abdominal pain, compared to placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42470701",
+     "doi": "10.15403/jgld-6815",
+     "title": "From Visceral Pain to Emotional Distress: Comparative Effectiveness of Antispasmodics and Antidepressants in Irritable Bowel Syndrome - Systematic Review and Network Meta-analysis.",
+     "first_author": "Ismaiel A",
+     "year": 2026,
+     "journal": "J Gastrointestin Liver Dis",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Imipramine and alverine/simethicone were superior for reducing abdominal pain",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "bloating",
+   "claim": "Bloating",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 7,
+   "studies_basis": "Counted by hand: randomized trials of peppermint oil capsules against placebo that scored bloating, fullness or gas. 3 found less and 4 found no difference. Six were in people with IBS and one was in women after surgery. Wildgrube 1988 was read through a review. Cappello 2007 scored bloating, but its summary gives no separate result against placebo.",
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "Wildgrube 1988 (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "9430014",
+     "who": "Liu 1997",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26319955",
+     "who": "Cash 2016",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Lawson 1988",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Barnick 1990",
+     "result": "none"
+    },
+    {
+     "pmid": "23416804",
+     "who": "Alam 2013",
+     "result": "none"
+    },
+    {
+     "pmid": "34319275",
+     "who": "Nee 2021",
+     "result": "none"
+    }
+   ],
+   "participants": 523,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "3 of 7 trials found less bloating and 4 found no difference. We found no pooled number for bloating.",
+   "safety_label": null,
+   "effect_number": "Cash 2016, 0 to 4 scale: down 1.10 vs 0.59 on placebo (p = 0.047); gas alone didn't clearly change. Liu 1997: less distension in 83% vs 29%, less gas in 79% vs 22%. No pooled estimate found.",
+   "real_life": "In the best result, 83 of 100 people said they were less bloated after a month, against 29 of 100 on placebo. Four other trials saw no difference.",
+   "groups": [
+    {
+     "group": "People with IBS",
+     "finding": "Three trials found less bloating and three didn't."
+    },
+    {
+     "group": "After surgery",
+     "finding": "In 69 women after gynecological surgery, it did nothing for swelling or gas."
+    },
+    {
+     "group": "Everyday bloating",
+     "finding": "We didn't find a trial in people who just get bloated after meals."
+    }
+   ],
+   "dose": "About 180 to 200 mg per capsule, 3 or 4 times a day",
+   "duration": "2 to 8 weeks",
+   "plain_english": "It's a coin flip. Some people with IBS feel less bloated on it, but more trials found nothing than found a benefit. If bloating is your only problem, we didn't find a trial in people like you.",
+   "sources": [
+    {
+     "pmid": "26319955",
+     "doi": "10.1007/s10620-015-3858-7",
+     "title": "A Novel Delivery System of Peppermint Oil Is an Effective Therapy for Irritable Bowel Syndrome Symptoms.",
+     "first_author": "Cash BD",
+     "year": 2016,
+     "journal": "Dig Dis Sci",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "31.3 % (95 % CI −41.7, −20.9 %) versus 19.8 % (95 % CI −28.5, −11.2 %) (P = 0.0474) for abdominal bloating or distension",
+     "funding_or_coi": "Tested IBgard, a product of IM HealthScience"
+    },
+    {
+     "pmid": "9430014",
+     "doi": "10.1007/BF02936952",
+     "title": "Enteric-coated peppermint-oil capsules in the treatment of irritable bowel syndrome: a prospective, randomized trial.",
+     "first_author": "Liu JH",
+     "year": 1997,
+     "journal": "J Gastroenterol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "43 (83%) had less abdominal distension, 43 (83%) had reduced stool frequency, 38 (73%) had fewer borborygmi, and 41 (79%) less flatulence",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29372567",
+     "doi": "10.1111/apt.14519",
+     "title": "Review article: the physiological effects and safety of peppermint oil and its efficacy in irritable bowel syndrome and other functional disorders.",
+     "first_author": "Chumpitazi BP",
+     "year": 2018,
+     "journal": "Aliment Pharmacol Ther",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Median scores for fullness decreased from 39.0 to 27.5 vs. placebo 42 to 44",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23416804",
+     "doi": null,
+     "title": "Efficacy of Peppermint oil in diarrhea predominant IBS - a double blind randomized placebo - controlled study.",
+     "first_author": "Alam MS",
+     "year": 2013,
+     "journal": "Mymensingh Med J",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Other symptoms and quality of life did not improve significantly.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Four trials found no difference in bloating or gas, one of them in women after surgery.",
+   "counter_sources": [
+    {
+     "pmid": null,
+     "doi": "10.1111/j.1440-1746.1988.tb00244.x",
+     "title": "Failure of enteric-coated peppermint oil in the irritable bowel syndrome: A randomized, double-blind crossover study",
+     "first_author": "Lawson MJ",
+     "year": 1988,
+     "journal": "J Gastroenterol Hepatol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no significant change in scores for global severity or scores for the specific symptoms of pain, bloating, urgent defecation and the sensation of incomplete evacuation",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.3109/01443619009151236",
+     "title": "The treatment of abdominal distension and dyspepsia with enteric coated peppermint oil following routine gynaecological intraperitoneal surgery",
+     "first_author": "Barnick C",
+     "year": 1990,
+     "journal": "J Obstet Gynaecol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Colpermin was not useful in the treatment of this common and distressing postoperative problem.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34319275",
+     "doi": "10.14309/ajg.0000000000001395",
+     "title": "Peppermint Oil Treatment for Irritable Bowel Syndrome: A Randomized Placebo-Controlled Trial.",
+     "first_author": "Nee J",
+     "year": 2021,
+     "journal": "Am J Gastroenterol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "there were no statistically significant differences between the groups on any of the secondary measures",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "indigestion",
+   "claim": "Indigestion",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "We found no trial of peppermint oil by itself with an indigestion result we could read. A 2026 trial from a medical conference tested exactly this, but only its title was open to us. Trials of peppermint mixed with caraway oil, menthol with caraway, or the blend STW 5 don't count, because they can't show what peppermint does alone.",
+   "counted_trials": [],
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "The good results come from peppermint mixed with caraway oil. We couldn't find readable results for peppermint oil alone.",
+   "safety_label": null,
+   "effect_number": "Peppermint alone: no readable result. With caraway oil, May 2000, 96 people, 4 weeks: pain down 40% vs 22%; much or very much improved 67% vs 21%. Pooled mix, Baez 2023: SMD -0.87 (95% CI -1.15 to -0.58).",
+   "real_life": "In a trial of the mix with caraway oil, 67 of 100 people felt much better, against 21 of 100 on placebo. We can't say how much of that was the peppermint.",
+   "groups": [
+    {
+     "group": "Peppermint plus caraway oil",
+     "finding": "This is the version with real results. A large review says the mix probably helps a lot over 4 weeks."
+    },
+    {
+     "group": "Peppermint oil alone",
+     "finding": "One 2026 trial has been presented at a conference. We haven't been able to read what it found."
+    },
+    {
+     "group": "If you get heartburn",
+     "finding": "Peppermint relaxes the valve at the top of the stomach, which can make heartburn worse."
+    }
+   ],
+   "dose": "Mix that was tested: 90 mg peppermint oil plus 50 mg caraway oil, twice a day",
+   "duration": "4 weeks for the mix",
+   "plain_english": "Don't buy plain peppermint oil for indigestion yet. The trials that worked used it together with caraway oil, so that's the product to look for. If your indigestion feels like burning, skip peppermint, because it can make that worse.",
+   "sources": [
+    {
+     "pmid": "37323050",
+     "doi": "10.1002/14651858.CD013323.pub2",
+     "title": "Non-Chinese herbal medicines for functional dyspepsia.",
+     "first_author": "Báez G",
+     "year": 2023,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Peppermint and caraway oil probably result in a large improvement in global symptoms of dyspepsia compared to placebo at four weeks",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11121917",
+     "doi": "10.1046/j.1365-2036.2000.00873.x",
+     "title": "Efficacy and tolerability of a fixed combination of peppermint oil and caraway oil in patients suffering from functional dyspepsia.",
+     "first_author": "May B",
+     "year": 2000,
+     "journal": "Aliment Pharmacol Ther",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "In CGI item 2, 67% (PCC) vs. 21% (placebo) of the patients were described as much or very much improved.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29372567",
+     "doi": "10.1111/apt.14519",
+     "title": "Review article: the physiological effects and safety of peppermint oil and its efficacy in irritable bowel syndrome and other functional disorders.",
+     "first_author": "Chumpitazi BP",
+     "year": 2018,
+     "journal": "Aliment Pharmacol Ther",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "to our knowledge, peppermint oil has not been studied alone in a randomized, double blind trial",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1016/s0016-5107(26)04344-0",
+     "title": "EFFICACY OF PEPPERMINT OIL VERSUS PLACEBO IN THE TREATMENT OF FUNCTIONAL DYSPEPSIA: A MULTICENTER RANDOMIZED CONTROLLED TRIAL",
+     "first_author": "Nuntasilapachai P",
+     "year": 2026,
+     "journal": "Gastrointestinal Endoscopy",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "EFFICACY OF PEPPERMINT OIL VERSUS PLACEBO IN THE TREATMENT OF FUNCTIONAL DYSPEPSIA: A MULTICENTER RANDOMIZED CONTROLLED TRIAL",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: peppermint AND (dyspepsia OR indigestion) AND placebo",
+   "counter_sources": []
+  },
+  {
+   "id": "nausea",
+   "claim": "Nausea",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 5,
+   "studies_basis": "Counted by hand: randomized trials of swallowed or sucked peppermint against a comparison group that scored nausea. 2 found less, 2 are split and 1 found no difference from plain ice. Trials where people only smelled the oil are left out. So are a 2025 trial whose oil was labeled spearmint and a trial with no result for its comparison group. Haddadi 2017 reports the same nausea scores as Robat Sarpooshi 2017, so we count them as one trial.",
+   "counted_trials": [
+    {
+     "pmid": "33118401",
+     "who": "Jafarimanesh 2020",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40967081",
+     "who": "Kamalvand 2025",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Shahinfar 2017",
+     "result": "split"
+    },
+    {
+     "pmid": "23390455",
+     "who": "Tayarani-Najaran 2013",
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "Robat Sarpooshi 2017",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "2 of 5 trials found less nausea, 2 were split and 1 found mint ice no better than plain ice. All were in people having chemo or surgery, and it's hard to hide the taste of mint.",
+   "safety_label": null,
+   "effect_number": "Jafarimanesh 2020, 84 women on chemo, 0 to 10 scale: 4.26 vs 6.10 at 24 hours (p < 0.001). Shahinfar 2017, 92 women: nausea during a C-section in 26.1% vs 52.2%, no clear difference at 2 and 4 hours. Robat Sarpooshi 2017, 90 women on chemo: 1.96 with mint ice, 1.6 with plain ice, 2.9 with water.",
+   "real_life": "In the best trial, women a day after chemo rated their nausea about 4 out of 10 with peppermint drops and 6 out of 10 without.",
+   "groups": [
+    {
+     "group": "During chemo",
+     "finding": "Drops in water helped in one trial of 84 women. In another, ice with mint did no better than ordinary ice."
+    },
+    {
+     "group": "Around surgery",
+     "finding": "One trial after gallbladder surgery found less nausea. In another, it helped during a C-section but not hours later."
+    },
+    {
+     "group": "Pregnancy and car sickness",
+     "finding": "We didn't find a trial of swallowed peppermint for either."
+    }
+   ],
+   "dose": "Drops of peppermint extract in water, such as 40 drops every 8 hours, or ice made with it",
+   "duration": "A few hours to 2 days",
+   "plain_english": "It might take the edge off nausea, but the trials are small and were done in hospitals. They used drops or ice, not the coated capsules sold for IBS, which are made to open further down. If you're having chemo, keep taking your nausea medicine and ask your care team first.",
+   "sources": [
+    {
+     "pmid": "33118401",
+     "doi": "10.1177/1534735420967084",
+     "title": "The Effect of Peppermint (Mentha piperita) Extract on the Severity of Nausea, Vomiting and Anorexia in Patients with Breast Cancer Undergoing Chemotherapy: A Randomized Controlled Trial.",
+     "first_author": "Jafarimanesh H",
+     "year": 2020,
+     "journal": "Integr Cancer Ther",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the mean score of the severity of nausea, vomiting, and anorexia in the experimental group was lower than in the control group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40967081",
+     "doi": "10.1016/j.explore.2025.103261",
+     "title": "Comparison of the effect of ice sucking containing peppermint (Mentha piperita L.) with cardamom (Elettaria cardamomum) extract on nausea, vomiting, and drug request after laparoscopic cholecystectomy.",
+     "first_author": "Kamalvand N",
+     "year": 2025,
+     "journal": "Explore (NY)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Both intervention groups reported improved outcomes over the placebo group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.22038/psj.2017.18999.1142",
+     "title": "The Effect of Mint Extract on the Incidence and Severity of Nausea and Vomiting after Cesarean Section under Spinal Anesthesia: a Randomized Clinical Trial",
+     "first_author": "Shahinfar J",
+     "year": 2017,
+     "journal": "Patient Saf Qual Improv J",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "incidence and mean severity of nausea (26.1% and 52.2% for the intervention and control groups, respectively",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23390455",
+     "doi": "10.3332/ecancer.2013.290",
+     "title": "Antiemetic activity of volatile oil from Mentha spicata and Mentha × piperita in chemotherapy-induced nausea and vomiting.",
+     "first_author": "Tayarani-Najaran Z",
+     "year": 2013,
+     "journal": "Ecancermedicalscience",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There was no statistical difference between spearmint and peppermint in controlling emetic events and intensity of nausea",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42564042",
+     "doi": "10.3389/fmed.2026.1897656",
+     "title": "Essential oil-based interventions for chemotherapy-induced nausea and vomiting in women with breast cancer: a systematic review and meta-analysis.",
+     "first_author": "Jin K",
+     "year": 2026,
+     "journal": "Front Med (Lausanne)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "These interventions should not replace guideline-based antiemetic therapy.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29372567",
+     "doi": "10.1111/apt.14519",
+     "title": "Review article: the physiological effects and safety of peppermint oil and its efficacy in irritable bowel syndrome and other functional disorders.",
+     "first_author": "Chumpitazi BP",
+     "year": 2018,
+     "journal": "Aliment Pharmacol Ther",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "In theory, enteric coated formulations of peppermint oil facilitate release distal to the stomach",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One trial found ice with mint extract no better than plain ice during chemo.",
+   "counter_sources": [
+    {
+     "pmid": null,
+     "doi": "10.21767/2172-0479.100130",
+     "title": "The Comparison of Sucking Ice Bits With Plain Water and Ice Bits Containing of Mint Extract on Nausea and Vomiting During Chemotherapy in Patients Suffering from Breast Cancer",
+     "first_author": "Robat Sarpooshi H",
+     "year": 2017,
+     "journal": "Transl Biomed",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "sucking ice bits with plain water and ice bits containing of mint extract can take effect on nausea while they make no effect on vomiting",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "endurance",
+   "claim": "Endurance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 5,
+   "studies_basis": "Counted by hand: placebo-controlled trials that gave peppermint oil by mouth and measured fitness or time to exhaustion. 1 found a gain and 4 found none. Meamarbashi 2013 (12 men, before and after, no placebo) is left out. For Mao 2021 we count the 32 men who swallowed the oil or were controls. Oates 2017 is a conference summary. A 2018 conference summary titled Peppermint Oil Fails to Improve Exercise Performance (Golbek 2018) is left out, because only its title could be read.",
+   "counted_trials": [
+    {
+     "pmid": "37665425",
+     "who": "Miranda Neto 2023",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28177705",
+     "who": "Shepherd 2017",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Mao 2021",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Emhoff 2018",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Oates 2017",
+     "result": "none"
+    }
+   ],
+   "participants": 69,
+   "consistency": "moderate",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "4 of 5 trials found no gain in fitness or in how long people lasted. All five were tiny, and none timed a race.",
+   "safety_label": null,
+   "effect_number": "Time to exhaustion: 109.9 vs 98.5 min in 14 runners (p = 0.009), Miranda Neto 2023; 583 vs 587 s in 7 people, Shepherd 2017. VO2max: 36.6 vs 35.8 mL/kg/min in 10 women, Oates 2017 (no difference). Emhoff 2018, 6 men: no change in VO2max. No pooled estimate found.",
+   "real_life": "One trial had runners last 110 minutes instead of 99. In another, people lasted 583 seconds with it and 587 without.",
+   "groups": [
+    {
+     "group": "Long, steady runs",
+     "finding": "The one win: 14 men ran longer on a treadmill before giving up."
+    },
+    {
+     "group": "Fitness tests",
+     "finding": "Four small trials found top fitness didn't change."
+    },
+    {
+     "group": "Races",
+     "finding": "We didn't find a trial that timed a race."
+    }
+   ],
+   "dose": "0.05 mL (about one drop) in water; two trials used 1 mL",
+   "duration": "One dose, or 10 days",
+   "plain_english": "Don't take peppermint oil to run or ride better. A 2013 study looked great, but it had no placebo group. When other teams added a placebo, four of five trials found nothing.",
+   "sources": [
+    {
+     "pmid": "28177705",
+     "doi": "10.1139/apnm-2016-0603",
+     "title": "Aerobic capacity is not improved following 10-day supplementation with peppermint essential oil.",
+     "first_author": "Shepherd K",
+     "year": 2017,
+     "journal": "Appl Physiol Nutr Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no significant difference between control and PEP trials for expired gas variables (peak oxygen uptake, 3.54 vs. 3.52 L/min) or performance measures",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.26773/mjssm.210910",
+     "title": "Effects of Mentha Piperita Essential Oil Uptake or Inhalation on Heart Rate Variability and Cardiopulmonary Regulation during Exercise",
+     "first_author": "Mao TY",
+     "year": 2021,
+     "journal": "Montenegrin J Sports Sci Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Continuous uptake or inhalation of 50uL MP oil for 10 days does not improve aerobic capacity and maximal exercise performance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.31031/rism.2018.03.000565",
+     "title": "The Effects of Peppermint Oil Ingestion on the Ventilatory Threshold: A Pilot Study",
+     "first_author": "Emhoff CW",
+     "year": 2018,
+     "journal": "Res Investig Sports Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "In contrast, VO2max values were not different between the two conditions.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1249/01.mss.0000519544.51752.eb",
+     "title": "Effects of Peppermint Oil Supplementation on the Ventilatory Threshold in Young Women",
+     "first_author": "Oates JM",
+     "year": 2017,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "VO2max values were not different between the two conditions",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One trial of 14 male runners found they lasted about 11 minutes longer on a treadmill. In 6 men, breathing got hard a bit later in the test, but a repeat in 10 women didn't show that.",
+   "counter_sources": [
+    {
+     "pmid": null,
+     "doi": "10.31031/rism.2018.03.000565",
+     "title": "The Effects of Peppermint Oil Ingestion on the Ventilatory Threshold: A Pilot Study",
+     "first_author": "Emhoff CW",
+     "year": 2018,
+     "journal": "Res Investig Sports Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "ingestion of peppermint oil resulted in the ventilatory threshold occurring at a significantly higher percentage of VO2max compared to placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37665425",
+     "doi": "10.1007/s00394-023-03235-4",
+     "title": "Peppermint essential oil (Mentha piperita L.) increases time to exhaustion in runners.",
+     "first_author": "Miranda Neto M",
+     "year": 2023,
+     "journal": "Eur J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Time to exhaustion was 109.9 ± 6.9 min in PEO and 98.5 ± 6.2 min in PLA (p = 0.009; effect size: 0.826).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "blood-pressure",
+   "claim": "Blood Pressure",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 3,
+   "studies_basis": "Counted by hand: randomized trials of swallowed peppermint oil that measured blood pressure. 2 found a drop and 1 didn't. Sinclair 2023 was read through a 2024 review and the team's 2026 paper. Sultan 2021 is left out because it used dried peppermint powder. Trials of menthol alone, spearmint or other mints are left out.",
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "Sinclair 2023 (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42024666",
+     "who": "Sinclair 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25050303",
+     "who": "Meamarbashi 2014",
+     "result": "none"
+    }
+   ],
+   "participants": 105,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "2 of 3 trials found a drop, and both came from the same research team. A review of 7 mint trials found no clear effect overall.",
+   "safety_label": null,
+   "effect_number": "Sinclair 2026, 40 people: systolic 8.48 mmHg lower than placebo (95% CI 2.73 to 14.24), diastolic 4.57 lower (0.15 to 8.98). Pooled, 7 trials of any mint: systolic -1.23 mmHg (-6.61 to 4.16). Meamarbashi 2014, one dose: 129.9 to 128.2 with peppermint, 133.0 to 120.1 on water.",
+   "real_life": "In people with slightly high blood pressure, the top number went from about 130 to 122 in 20 days. On placebo it stayed at 131.",
+   "groups": [
+    {
+     "group": "Slightly high blood pressure",
+     "finding": "One trial of 40 people found a drop of about 8 points. It lasted 20 days."
+    },
+    {
+     "group": "Healthy people",
+     "finding": "The same team found a drop here too. A one-dose trial in 30 young men didn't."
+    }
+   ],
+   "dose": "0.05 mL of oil (about one drop) in water, twice a day",
+   "duration": "20 days",
+   "plain_english": "This is interesting but early. One team in England found a drop twice, using plain oil in water. Another team needs to repeat it, and for longer than 20 days. Don't swap it for your blood pressure medicine.",
+   "sources": [
+    {
+     "pmid": "42024666",
+     "doi": "10.1371/journal.pone.0344538",
+     "title": "Effects of peppermint (Mentha x piperita L.) oil on cardiometabolic outcomes in patients with pre- and stage 1 hypertension: A placebo randomized controlled trial.",
+     "first_author": "Sinclair J",
+     "year": 2026,
+     "journal": "PLoS One",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "adjusted systolic blood pressure at 20 days was significantly lower (b = -8.48 mmHg, 95% CI = -14.24 to -2.73, d = -0.94)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42024666",
+     "doi": "10.1371/journal.pone.0344538",
+     "title": "Effects of peppermint (Mentha x piperita L.) oil on cardiometabolic outcomes in patients with pre- and stage 1 hypertension: A placebo randomized controlled trial.",
+     "first_author": "Sinclair J",
+     "year": 2026,
+     "journal": "PLoS One",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "twice daily peppermint supplement yielded significantly greater reductions in systolic blood pressure, triglycerides and state/ trait anxiety compared to placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25050303",
+     "doi": "10.22038/ajp.2014.1170",
+     "title": "Instant effects of peppermint essential oil on the physiological parameters and exercise performance.",
+     "first_author": "Meamarbashi A",
+     "year": 2014,
+     "journal": "Avicenna J Phytomed",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Systolic blood pressure as well as heart rate and breath rate were significantly changed after five minutes as compared with baseline.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2024 review of 7 trials of mint, menthol and spearmint found no clear drop overall.",
+   "counter_sources": [
+    {
+     "pmid": "39587518",
+     "doi": "10.1186/s12906-024-04701-0",
+     "title": "Effects of Mentha on blood pressure: a GRADE-assessed systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Nematolahi F",
+     "year": 2024,
+     "journal": "BMC Complement Med Ther",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Our findings showed that Mentha consumption might not have a statistically significant effect on lowering SBP, DBP, long-term SBP, and long-term DBP.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "period-pain",
+   "claim": "Period Pain",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "We found no placebo-controlled trial that we could confirm used swallowed peppermint oil. Sultan 2021 used dried peppermint powder. For Heshmati 2016 we could only read other papers' descriptions, and they say \"peppermint capsules\" without saying what was inside. Masoumi 2016 used oil capsules but had no placebo group. Rizk 2013 massaged the oil into the skin.",
+   "counted_trials": [],
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "The one trial of oil capsules had no placebo group. The two that beat placebo used peppermint powder, or capsules whose contents we couldn't confirm.",
+   "safety_label": null,
+   "effect_number": "No placebo-controlled result for the oil. Masoumi 2016, oil capsules, 122 students analyzed, no placebo group: no clear difference in pain from mefenamic acid. Heshmati 2016, contents unclear: pain severity lower than placebo (p < 0.05), duration not (p > 0.05). Sultan 2021, dried powder: lower than control (p < 0.05), ginger did better.",
+   "real_life": "One trial compared oil capsules with the painkiller mefenamic acid. Students' period pain eased about equally on both, and it ended sooner with the drug. Nobody got a placebo, so we can't say how much of that was the oil.",
+   "groups": [
+    {
+     "group": "Peppermint against placebo",
+     "finding": "Two trials found milder pain, but one used dried powder and we couldn't confirm what the other used."
+    },
+    {
+     "group": "Oil against a painkiller",
+     "finding": "In a trial with no placebo group, pain dropped about the same as with mefenamic acid, with less nausea and diarrhea. Bleeding was lighter with the drug."
+    },
+    {
+     "group": "Against ginger",
+     "finding": "In one trial, ginger worked better than peppermint powder."
+    }
+   ],
+   "dose": "Tested without a placebo group: three 187 mg peppermint oil capsules once a day",
+   "duration": "First 3 days of the period",
+   "plain_english": "We can't say yet if the oil helps cramps, so don't buy it for that. Peppermint in other forms has shown some promise, but that doesn't tell you what an oil capsule does.",
+   "sources": [
+    {
+     "pmid": "41311590",
+     "doi": "10.4103/ijnmr.ijnmr_283_23",
+     "title": "The Effects of Peppermint on Menstrual Disorders: A Systematic Review of Randomized Controlled Trials.",
+     "first_author": "Lagzian Y",
+     "year": 2025,
+     "journal": "Iran J Nurs Midwifery Res",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "consumption of peppermint capsules significantly reduces the mean severity of menstrual pain (p < 0.05), but this difference in the mean duration of pain between the two groups was not significant",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27563318",
+     "doi": "10.4103/1735-9066.185574",
+     "title": "Evaluation of mint efficacy regarding dysmenorrhea in comparison with mefenamic acid: A double blinded randomized crossover study.",
+     "first_author": "Masoumi SZ",
+     "year": 2016,
+     "journal": "Iran J Nurs Midwifery Res",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Average pain intensity and duration of pain were significantly lower after intake of Mefenamic Acid and Mint (P < 0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39587518",
+     "doi": "10.1186/s12906-024-04701-0",
+     "title": "Effects of Mentha on blood pressure: a GRADE-assessed systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Nematolahi F",
+     "year": 2024,
+     "journal": "BMC Complement Med Ther",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "750 mg /day of powdered dried Mentha capsules",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One trial found ginger clearly better than peppermint powder.",
+   "counter_sources": [
+    {
+     "pmid": null,
+     "doi": "10.1590/fst.24820",
+     "title": "Analgesic effect of ginger and peppermint on adolescent girls with primary dysmenorrhea",
+     "first_author": "Sultan S",
+     "year": 2021,
+     "journal": "Food Sci Technol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "ginger exhibited superior impact in lowering pain as compared to peppermint and control groups",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "pms-symptoms",
+   "claim": "PMS Symptoms",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "moderate",
+   "direction": "improves",
+   "studies": 1,
+   "studies_basis": "One placebo-controlled trial, found through a 2025 review and read as a summary.",
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "Delavar 2019",
+     "result": "benefit"
+    }
+   ],
+   "participants": 50,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "One trial of 50 students found a clear drop in symptoms. One small trial isn't enough for more than a C, and the two groups didn't start out equal.",
+   "safety_label": null,
+   "effect_number": "PMS score, 28 items: 30.3 to 15.5 on peppermint oil, 23.2 to 20.7 on placebo; difference -9.77 (95% CI -12.52 to -7.02).",
+   "real_life": "PMS scores fell by about half with the capsules and by about a tenth on placebo. But the peppermint group started out with worse symptoms, so it had more room to improve.",
+   "groups": [
+    {
+     "group": "Who was tested",
+     "finding": "50 high school students in Iran, over two cycles."
+    }
+   ],
+   "dose": "187 mg of peppermint oil twice a day",
+   "duration": "10 days before each period, for 2 cycles",
+   "plain_english": "One small trial looks good, and that's all we found. Teenagers who took coated capsules for the 10 days before their period had milder symptoms. It needs a repeat in adults before you count on it.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.5812/ircmj.84657",
+     "title": "Effect of Peppermint Oil on Premenstrual Syndrome: A Randomized, Double-Blind Placebo-Controlled Study",
+     "first_author": "Delavar MA",
+     "year": 2019,
+     "journal": "Iran Red Crescent Med J",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The mean difference of the total PMS score between the two groups was -9.77; 95% CI: -12.52 to -7.02 (P < 0.0001).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41311590",
+     "doi": "10.4103/ijnmr.ijnmr_283_23",
+     "title": "The Effects of Peppermint on Menstrual Disorders: A Systematic Review of Randomized Controlled Trials.",
+     "first_author": "Lagzian Y",
+     "year": 2025,
+     "journal": "Iran J Nurs Midwifery Res",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "a statistically significant difference was observed in the mean total score, mean score of mood, and behavioral and physical symptoms between intervention and control groups",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: (peppermint OR mint) AND (premenstrual OR PMS)",
+   "counter_sources": []
+  },
+  {
+   "id": "cognition",
+   "claim": "Cognition",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "One placebo-controlled trial of swallowed peppermint oil. Trials that only used the smell are left out.",
+   "counted_trials": [
+    {
+     "pmid": "30087294",
+     "who": "Kennedy 2018",
+     "result": "split"
+    }
+   ],
+   "participants": 24,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "One trial of 24 young adults found better scores on two demanding tests but not on the others.",
+   "safety_label": null,
+   "effect_number": "Kennedy 2018, one dose of 100 µL: better on a rapid attention task at 1 and 3 hours, and on serial subtraction by threes at 3 hours. 50 µL did less. No clear effect on memory tasks or mood.",
+   "real_life": "For a few hours after one dose, people kept up a little better on a dull attention test and felt less mentally tired.",
+   "groups": [
+    {
+     "group": "Attention",
+     "finding": "Better on one fast number-spotting test, only at the higher dose."
+    },
+    {
+     "group": "Memory and mood",
+     "finding": "No clear change."
+    }
+   ],
+   "dose": "0.05 or 0.1 mL of oil in a capsule",
+   "duration": "One dose, tested for 6 hours",
+   "plain_english": "There's one small study, so we can't tell you if peppermint oil sharpens your mind. It hinted at better focus on boring tasks for a few hours. We didn't find a trial that tested it for longer than a day.",
+   "sources": [
+    {
+     "pmid": "30087294",
+     "doi": "10.3390/nu10081029",
+     "title": "Volatile Terpenes and Brain Function: Investigation of the Cognitive and Mood Effects of Mentha × Piperita L. Essential Oil with In Vitro Properties Relevant to Central Nervous System Function.",
+     "first_author": "Kennedy D",
+     "year": 2018,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The highest (100 µL) dose of essential oil improved performance on the cognitively demanding Rapid Visual Information Processing task (RVIP) at 1 h and 3 h post-dose",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The lower dose did little, and most of the tests in the same trial didn't change.",
+   "counter_sources": [
+    {
+     "pmid": "30087294",
+     "doi": "10.3390/nu10081029",
+     "title": "Volatile Terpenes and Brain Function: Investigation of the Cognitive and Mood Effects of Mentha × Piperita L. Essential Oil with In Vitro Properties Relevant to Central Nervous System Function.",
+     "first_author": "Kennedy D",
+     "year": 2018,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "These effects were only evident for the higher (100 μL) of the two doses investigated",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "liver-injury",
+   "claim": "Liver Injury",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "worsens",
+   "studies": 2,
+   "studies_basis": "Two randomized trials checked liver blood tests and saw no harm: one against placebo and one against the bile acid drug ursodiol. The warning comes from 2 published cases, 1 clear and 1 possible.",
+   "counted_trials": [
+    {
+     "pmid": "9430014",
+     "who": "Liu 1997",
+     "result": "none"
+    },
+    {
+     "pmid": "43189258",
+     "who": "Feng 2026",
+     "result": "none"
+    }
+   ],
+   "participants": 321,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Doctors reported 1 clear case, in a man taking far more than the label said, and 1 possible case in a German study, where aspirin with vitamin C was the likelier cause. Two trials that ran blood tests saw no liver harm, so it looks rare.",
+   "safety_label": "Rare liver cases reported",
+   "effect_number": "Ali 2025, 1 case: AST 408 U/L, ALT 172 U/L, bilirubin normal; better within 6 weeks of stopping. Douros 2016: 1 possible case among 198 people with liver injury; aspirin with vitamin C was rated probable in the same patient. Liu 1997, 110 people: no change in liver tests.",
+   "real_life": "An 18-year-old man combined two peppermint oil products and took up to 9 capsules a day. His liver tests went up. They came down over the weeks after he stopped.",
+   "groups": [
+    {
+     "group": "Taking too much",
+     "finding": "The clear case was in someone using two brands at once, well over the label dose."
+    },
+    {
+     "group": "Normal doses",
+     "finding": "In a one-month trial of 110 people, liver blood tests didn't change."
+    }
+   ],
+   "dose": "The clear case: up to 3 capsules, 3 times a day",
+   "duration": "Not clear from the report",
+   "plain_english": "At normal doses this looks very rare. Stick to one product and the dose on its label. If you have liver disease, ask your doctor first. Stop and see a doctor if your skin or eyes turn yellow.",
+   "sources": [
+    {
+     "pmid": "40216027",
+     "doi": "10.1016/j.jhep.2025.04.004",
+     "title": "Peppermint oil-associated hepatotoxicity.",
+     "first_author": "Ali K",
+     "year": 2025,
+     "journal": "J Hepatol",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "an intake of 3 capsules three times daily as opposed to the recommended dose of 1 capsule daily in a young man with IBS-D",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26784183",
+     "doi": "10.3390/ijms17010114",
+     "title": "Herb-Induced Liver Injury in the Berlin Case-Control Surveillance Study.",
+     "first_author": "Douros A",
+     "year": 2016,
+     "journal": "Int J Mol Sci",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "indicates a hepatotoxic potential for herbs such as Pelargonium sidoides, Hypericum perforatum or Mentha piperita that were rarely associated with liver injury before",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26784183",
+     "doi": "10.3390/ijms17010114",
+     "title": "Herb-Induced Liver Injury in the Berlin Case-Control Surveillance Study.",
+     "first_author": "Douros A",
+     "year": 2016,
+     "journal": "Int J Mol Sci",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "possible Metoprolol (4) Metformin (5) Mentha piperita (3)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26784183",
+     "doi": "10.3390/ijms17010114",
+     "title": "Herb-Induced Liver Injury in the Berlin Case-Control Surveillance Study.",
+     "first_author": "Douros A",
+     "year": 2016,
+     "journal": "Int J Mol Sci",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "The most common symptoms were fatigue (seven patients) and jaundice (four patients).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Liver blood tests didn't change in a one-month trial, and they improved in a trial of people treated for bile duct stones.",
+   "counter_sources": [
+    {
+     "pmid": "9430014",
+     "doi": "10.1007/BF02936952",
+     "title": "Enteric-coated peppermint-oil capsules in the treatment of irritable bowel syndrome: a prospective, randomized trial.",
+     "first_author": "Liu JH",
+     "year": 1997,
+     "journal": "J Gastroenterol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no significant changes in liver function test results.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43189258",
+     "doi": "10.3389/fgstr.2026.1949033",
+     "title": "Peppermint oil versus ursodeoxycholic acid for prevention of recurrent choledocholithiasis after ERCP stone clearance: a 2-year prospective randomized controlled trial.",
+     "first_author": "Feng Y",
+     "year": 2026,
+     "journal": "Front Gastroenterol (Lausanne)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Liver function improved significantly over time in both groups, with no significant group-by-time interaction.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "allergic-reactions",
+   "claim": "Allergic Reactions",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "worsens",
+   "studies": 0,
+   "studies_basis": "No controlled trial that we found set out to check for allergy. The warning comes from 2 case reports and a skin-test study of 28,128 people.",
+   "counted_trials": [],
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Two published cases: a severe reaction to a peppermint candy, and a body rash from a capsule that contains peanut oil. Allergy to the mint itself looks rare.",
+   "safety_label": "Peanut oil in some capsules",
+   "effect_number": "Patch tests at allergy clinics: 161 of 28,128 (0.6%) reacted to peppermint oil. Case reports: 1 anaphylaxis (candy), 1 generalized rash (Colpermin). Liu 1997: 1 mild rash among people on capsules.",
+   "real_life": "At skin allergy clinics, about 6 in 1,000 people reacted to peppermint oil on a patch test. Those are people who already had skin trouble, so in the general public it's likely lower.",
+   "groups": [
+    {
+     "group": "Peanut or soy allergy",
+     "finding": "Colpermin, a common brand, contains peanut oil and isn't meant for people allergic to peanut or soy."
+    },
+    {
+     "group": "Mint allergy",
+     "finding": "A 69-year-old man's throat tightened within five minutes of sucking a peppermint candy. He needed emergency treatment."
+    }
+   ],
+   "dose": "Any amount, if you're allergic",
+   "duration": "Can start within minutes",
+   "plain_english": "If you're allergic to peanuts or soy, read the full ingredient list, because some capsules are filled with peanut oil. Skip peppermint oil if mint has ever made your mouth itch or swell. Swelling or trouble breathing is an emergency.",
+   "sources": [
+    {
+     "pmid": "36918212",
+     "doi": "10.1136/bcr-2022-252602",
+     "title": "An unexpected allergic skin reaction to peppermint oil capsules.",
+     "first_author": "Sanders G",
+     "year": 2023,
+     "journal": "BMJ Case Rep",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Arachis (peanut) oil is contained within one frequently prescribed peppermint formulation: Colpermin. This ingredient is contraindicated in patients with peanut and soya allergy",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24472564",
+     "doi": "10.1186/1710-1492-10-6",
+     "title": "A case of anaphylaxis to peppermint.",
+     "first_author": "Bayat R",
+     "year": 2014,
+     "journal": "Allergy Asthma Clin Immunol",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "A 69 year old male developed sudden onset of lip and tongue swelling, throat tightness and shortness of breath within five minutes of sucking on a peppermint candy.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39172635",
+     "doi": "10.1089/derm.2024.0118",
+     "title": "Patch Testing to Mentha piperita (Peppermint) Oil: The North American Contact Dermatitis Group Experience (2009-2020).",
+     "first_author": "Warshaw EM",
+     "year": 2025,
+     "journal": "Dermatitis",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Of 28,128 patients tested to MP, 161 (0.6%) had an allergic reaction.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: peppermint AND (allergy OR anaphylaxis OR hypersensitivity)",
+   "counter_sources": []
+  }
+ ],
+ "dosing": {
+  "typical": "One coated capsule with about 180 to 200 mg of peppermint oil, 2 or 3 times a day. That's what most IBS trials used. Follow the label, and don't take two peppermint products at once.",
+  "timing": "Trials had people take it anywhere from 15 to 90 minutes before a meal. Give it about 4 weeks. If your IBS hasn't changed by then, stop.",
+  "with_food": "Before food, not with it. Swallow the capsule whole. In one trial, a person who chewed theirs got heartburn.",
+  "sources": [
+   {
+    "pmid": "16121521",
+    "doi": "10.1016/j.phymed.2004.10.005",
+    "title": "Peppermint oil in irritable bowel syndrome.",
+    "first_author": "Grigoleit HG",
+    "year": 2005,
+    "journal": "Phytomedicine",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "16 clinical trials investigating 180-200 mg enteric-coated peppermint oil (PO) in irritable bowel syndrome (IBS) or recurrent abdominal pain in children",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "9430014",
+    "doi": "10.1007/BF02936952",
+    "title": "Enteric-coated peppermint-oil capsules in the treatment of irritable bowel syndrome: a prospective, randomized trial.",
+    "first_author": "Liu JH",
+    "year": 1997,
+    "journal": "J Gastroenterol",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Patients took one capsule (Colpermin or placebo) three to four times daily, 15-30 min before meals, for 1 month.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "9430014",
+    "doi": "10.1007/BF02936952",
+    "title": "Enteric-coated peppermint-oil capsules in the treatment of irritable bowel syndrome: a prospective, randomized trial.",
+    "first_author": "Liu JH",
+    "year": 1997,
+    "journal": "J Gastroenterol",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "One patient on Colpermin experienced heartburn (because of chewing the capsules)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "26319955",
+    "doi": "10.1007/s10620-015-3858-7",
+    "title": "A Novel Delivery System of Peppermint Oil Is an Effective Therapy for Irritable Bowel Syndrome Symptoms.",
+    "first_author": "Cash BD",
+    "year": 2016,
+    "journal": "Dig Dis Sci",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "This is a 4-week, randomized, double-blind, placebo-controlled clinical trial of PO or identical placebo 3 times daily",
+    "funding_or_coi": "Tested IBgard, a product of IM HealthScience"
+   },
+   {
+    "pmid": "26319955",
+    "doi": "10.1007/s10620-015-3858-7",
+    "title": "A Novel Delivery System of Peppermint Oil Is an Effective Therapy for Irritable Bowel Syndrome Symptoms.",
+    "first_author": "Cash BD",
+    "year": 2016,
+    "journal": "Dig Dis Sci",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "between 30 and 90 min before breakfast, lunch, and dinner",
+    "funding_or_coi": "Tested IBgard, a product of IM HealthScience"
+   },
+   {
+    "pmid": "40216027",
+    "doi": "10.1016/j.jhep.2025.04.004",
+    "title": "Peppermint oil-associated hepatotoxicity.",
+    "first_author": "Ali K",
+    "year": 2025,
+    "journal": "J Hepatol",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "This case details accidental overuse of peppermint oil in the form of soft-gels",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Coated capsules (enteric-coated)",
+   "what_we_know": "The one to buy. The coating is there to get the oil past your stomach, which should mean less heartburn. Nearly all the IBS trials used this kind.",
+   "sources": [
+    {
+     "pmid": "29372567",
+     "doi": "10.1111/apt.14519",
+     "title": "Review article: the physiological effects and safety of peppermint oil and its efficacy in irritable bowel syndrome and other functional disorders.",
+     "first_author": "Chumpitazi BP",
+     "year": 2018,
+     "journal": "Aliment Pharmacol Ther",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "In theory, enteric coated formulations of peppermint oil facilitate release distal to the stomach – thereby minimizing the risk of gastroesophageal reflux.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Small-intestine release beads (IBgard)",
+   "what_we_know": "Tiny coated beads in a capsule. One 4-week trial of 72 people found less pain and bloating. It tested the brand's own product, and we didn't find a trial against ordinary coated capsules.",
+   "sources": [
+    {
+     "pmid": "26319955",
+     "doi": "10.1007/s10620-015-3858-7",
+     "title": "A Novel Delivery System of Peppermint Oil Is an Effective Therapy for Irritable Bowel Syndrome Symptoms.",
+     "first_author": "Cash BD",
+     "year": 2016,
+     "journal": "Dig Dis Sci",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "A novel PO formulation designed for sustained release in the small intestine is a safe, effective treatment capable of providing rapid relief of IBS symptoms.",
+     "funding_or_coi": "Tested IBgard, a product of IM HealthScience"
+    }
+   ]
+  },
+  {
+   "form": "Colon-release capsules",
+   "what_we_know": "Made to open even later. In the Dutch trial, overall relief came to about 2% on these, 10% on the small-intestine kind and 5% on placebo. The researchers said they aren't worth developing further.",
+   "sources": [
+    {
+     "pmid": "31470006",
+     "doi": "10.1053/j.gastro.2019.08.026",
+     "title": "Efficacy and Safety of Peppermint Oil in a Randomized, Double-Blind Trial of Patients With Irritable Bowel Syndrome.",
+     "first_author": "Weerts ZZRM",
+     "year": 2020,
+     "journal": "Gastroenterology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "These findings do not support further development of ileocolonic-release peppermint oil for treatment of IBS.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Bottled essential oil",
+   "what_we_know": "Very concentrated, and easy to overdo. A woman thought to have swallowed a large amount ended up in a coma on a ventilator, then recovered. Uncoated oil also loosens the valve that keeps acid down. The benefits graded here are all from swallowing peppermint. We didn't grade smelling it or rubbing it on.",
+   "sources": [
+    {
+     "pmid": "23325948",
+     "doi": "10.4103/0019-5049.104585",
+     "title": "A near fatal case of high dose peppermint oil ingestion- Lessons learnt.",
+     "first_author": "Nath SS",
+     "year": 2012,
+     "journal": "Indian J Anaesth",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "The patient came in a comatosed state and was in shock. She was managed with mechanical ventilation and ionotropes.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29372567",
+     "doi": "10.1111/apt.14519",
+     "title": "Review article: the physiological effects and safety of peppermint oil and its efficacy in irritable bowel syndrome and other functional disorders.",
+     "first_author": "Chumpitazi BP",
+     "year": 2018,
+     "journal": "Aliment Pharmacol Ther",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Using esophageal manometry Sigmund et al. demonstrated peppermint oil decreased lower esophageal sphincter pressure.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Peppermint plus caraway oil",
+   "what_we_know": "A different product, tested for indigestion rather than IBS. The mix has better results there than anything we could find for peppermint alone.",
+   "sources": [
+    {
+     "pmid": "11121917",
+     "doi": "10.1046/j.1365-2036.2000.00873.x",
+     "title": "Efficacy and tolerability of a fixed combination of peppermint oil and caraway oil in patients suffering from functional dyspepsia.",
+     "first_author": "May B",
+     "year": 2000,
+     "journal": "Aliment Pharmacol Ther",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "In all three target parameters, the superiority of PCC over placebo was statistically significant.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Tea and candy",
+   "what_we_know": "Nice, but not the same thing. In a trial of 228 children, peppermint candies with about 9 mg of oil did no better than placebo for belly pain.",
+   "sources": [
+    {
+     "pmid": "41610933",
+     "doi": "10.1016/j.cgh.2026.01.014",
+     "title": "Peppermint Oil and Sweets in Pediatric Irritable Bowel Syndrome and Functional Abdominal Pain: A Randomized Trial.",
+     "first_author": "Vermeijden NK",
+     "year": 2026,
+     "journal": "Clin Gastroenterol Hepatol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "open-label peppermint sweets (9.2 mg peppermint oil)",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "We didn't find an official daily limit we could open. Most IBS trials stayed at or under 540 mg a day. A few went higher, up to about 1,100 mg. There's no reason to go over the label.",
+  "side_effects": "Usually mild. The ones people notice are heartburn, minty burps, and a burning feeling when you poop. They're more common on the oil. In a 2022 review of 10 trials, people taking it were about 1.6 times as likely to have a side effect as people on placebo. In a 2026 trial, about 5 in 100 people got heartburn on the oil and none on the comparison drug. Swallowing a large amount can be dangerous: one woman ended up in a coma and in shock, and recovered.",
+  "interactions": "If you take antacids or other heartburn medicine, ask your pharmacist how far apart to space them. They make the stomach less acidic, which might open the coating too soon. This is a precaution: we didn't find a test of it with peppermint capsules. It comes from lab tests of a different coated medicine, omeprazole, where some brands lost part of their dose early in weaker acid. In a study of 12 healthy people, a big dose (600 mg) raised blood levels of the blood pressure drug felodipine by about 40%, a smaller version of what grapefruit juice does. If any of your medicines come with a grapefruit warning, ask your pharmacist before you start.",
+  "talk_to_clinician_first": "Get new belly pain checked before you treat it yourself. Skip peppermint oil, or ask a doctor first, if you have acid reflux, a hiatal hernia or kidney stones. The same goes for gallstones or bile duct problems, because the oil stopped the gallbladder from emptying in a small study. Ask first if you have liver disease. Pregnant or breastfeeding: ask your doctor or midwife first. Children: talk to the child's doctor before giving it. European guidance says no peppermint oil by mouth for gut problems under age 8, and never put it on a baby's or young child's face, because breathing in the menthol can cause serious harm. In the largest trial, ages 8 to 18, it didn't beat placebo. Peanut or soy allergy: check the ingredients, because some capsules contain peanut oil. European guidance also says not to take it for stomach problems if your stomach makes little or no acid, or if you have liver disease.",
+  "sources": [
+   {
+    "pmid": "29372567",
+    "doi": "10.1111/apt.14519",
+    "title": "Review article: the physiological effects and safety of peppermint oil and its efficacy in irritable bowel syndrome and other functional disorders.",
+    "first_author": "Chumpitazi BP",
+    "year": 2018,
+    "journal": "Aliment Pharmacol Ther",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "The maximum usual dose of peppermint oil used to treat functional gastrointestinal disorders such as IBS is 540 mg/d",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "16121521",
+    "doi": "10.1016/j.phymed.2004.10.005",
+    "title": "Peppermint oil in irritable bowel syndrome.",
+    "first_author": "Grigoleit HG",
+    "year": 2005,
+    "journal": "Phytomedicine",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "PO caused the typical GI effects like heartburn and anal/perianal burning or discomfort sensations",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "35942669",
+    "doi": "10.1111/apt.17179",
+    "title": "Systematic review and meta-analysis: efficacy of peppermint oil in irritable bowel syndrome.",
+    "first_author": "Ingrosso MR",
+    "year": 2022,
+    "journal": "Aliment Pharmacol Ther",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "Adverse event rates were significantly higher with peppermint oil (RR of any adverse event = 1.57; 95% CI 1.04-2.37).",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "43189258",
+    "doi": "10.3389/fgstr.2026.1949033",
+    "title": "Peppermint oil versus ursodeoxycholic acid for prevention of recurrent choledocholithiasis after ERCP stone clearance: a 2-year prospective randomized controlled trial.",
+    "first_author": "Feng Y",
+    "year": 2026,
+    "journal": "Front Gastroenterol (Lausanne)",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "mild peppermint-flavored eructation and heartburn were more common in the peppermint oil group",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "23325948",
+    "doi": "10.4103/0019-5049.104585",
+    "title": "A near fatal case of high dose peppermint oil ingestion- Lessons learnt.",
+    "first_author": "Nath SS",
+    "year": 2012,
+    "journal": "Indian J Anaesth",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "this case report warns that ingestion of oral toxic doses of peppermint oil could be dangerous",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "12235445",
+    "doi": "10.1067/mcp.2002.126409",
+    "title": "Evaluation of peppermint oil and ascorbyl palmitate as inhibitors of cytochrome P4503A4 activity in vitro and in vivo.",
+    "first_author": "Dresser GK",
+    "year": 2002,
+    "journal": "Clin Pharmacol Ther",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Grapefruit juice and peppermint oil increased the area under the curve (AUC) values of felodipine to 173% (range, 94%-280%; P <.01) and 140% (range, 77%-262%; P <.05)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "16767798",
+    "doi": "10.1002/ptr.1936",
+    "title": "A review of the bioactivity and potential health benefits of peppermint tea (Mentha piperita L.).",
+    "first_author": "McKay DL",
+    "year": 2006,
+    "journal": "Phytother Res",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "caution has been urged for peppermint oil therapy in patients with GI reflux, hiatal hernia or kidney stones",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "12562459",
+    "doi": "10.1046/j.1365-2036.2003.01421.x",
+    "title": "Effect of peppermint oil and caraway oil on gastrointestinal motility in healthy volunteers: a pharmacodynamic study using simultaneous determination of gastric and gall-bladder emptying and orocaecal transit time.",
+    "first_author": "Goerg KJ",
+    "year": 2003,
+    "journal": "Aliment Pharmacol Ther",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Complete inhibition of gall-bladder emptying was caused by both oils and n-butylscopolamine.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40216027",
+    "doi": "10.1016/j.jhep.2025.04.004",
+    "title": "Peppermint oil-associated hepatotoxicity.",
+    "first_author": "Ali K",
+    "year": 2025,
+    "journal": "J Hepatol",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Peppermint oil, and its main constituents (pulegone, menthone, menthol, and menthofuran), have potential to induce hepatotoxicity",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "35057067",
+    "doi": "10.3390/pharmaceutics14010171",
+    "title": "Herbal Medicines-Are They Effective and Safe during Pregnancy?",
+    "first_author": "Sarecka-Hujar B",
+    "year": 2022,
+    "journal": "Pharmaceutics",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "all herbal products should be used with a special caution in pregnancy",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41610933",
+    "doi": "10.1016/j.cgh.2026.01.014",
+    "title": "Peppermint Oil and Sweets in Pediatric Irritable Bowel Syndrome and Functional Abdominal Pain: A Randomized Trial.",
+    "first_author": "Vermeijden NK",
+    "year": 2026,
+    "journal": "Clin Gastroenterol Hepatol",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Neither peppermint oil nor peppermint sweets were superior to placebo in treating pediatric IBS and FAP-NOS.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "36918212",
+    "doi": "10.1136/bcr-2022-252602",
+    "title": "An unexpected allergic skin reaction to peppermint oil capsules.",
+    "first_author": "Sanders G",
+    "year": 2023,
+    "journal": "BMJ Case Rep",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Arachis (peanut) oil is contained within one frequently prescribed peppermint formulation: Colpermin.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "43189258",
+    "doi": "10.3389/fgstr.2026.1949033",
+    "title": "Peppermint oil versus ursodeoxycholic acid for prevention of recurrent choledocholithiasis after ERCP stone clearance: a 2-year prospective randomized controlled trial.",
+    "first_author": "Feng Y",
+    "year": 2026,
+    "journal": "Front Gastroenterol (Lausanne)",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "belching with a mint taste (7.5%) and mild heartburn (4.7%); these symptoms were rare in the UDCA group",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "15951475",
+    "doi": "10.1177/0091270005276738",
+    "title": "Dipyridamole bioavailability in subjects with reduced gastric acidity.",
+    "first_author": "Derendorf H",
+    "year": 2005,
+    "journal": "J Clin Pharmacol",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Gastric pH was increased (pH > 4.0) in 20 healthy subjects with lansoprazole (30 mg/d for 5 days).",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "15951475",
+    "doi": "10.1177/0091270005276738",
+    "title": "Dipyridamole bioavailability in subjects with reduced gastric acidity.",
+    "first_author": "Derendorf H",
+    "year": 2005,
+    "journal": "J Clin Pharmacol",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "increased gastric pH that occurs with commonly prescribed antacids",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "34159427",
+    "doi": "10.1208/s12249-021-02038-2",
+    "title": "Effect of Elevated pH on the Commercial Enteric-Coated Omeprazole Pellets Resistance: Patent Review and Multisource Generics Comparison.",
+    "first_author": "Mohylyuk V",
+    "year": 2021,
+    "journal": "AAPS PharmSciTech",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "\"Gastric phase\" dissolution testing of pellets at pH 4.5 showed the highest omeprazole degradation (48.1%) for Nosch Labs",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "Peppermint soothes every kind of stomach trouble",
+   "reality": "Not heartburn. Peppermint relaxes the valve that keeps acid in your stomach, and heartburn was the most common side effect in the IBS trials. It's better suited to cramps lower down.",
+   "sources": [
+    {
+     "pmid": "29372567",
+     "doi": "10.1111/apt.14519",
+     "title": "Review article: the physiological effects and safety of peppermint oil and its efficacy in irritable bowel syndrome and other functional disorders.",
+     "first_author": "Chumpitazi BP",
+     "year": 2018,
+     "journal": "Aliment Pharmacol Ther",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Peppermint oil increased the likelihood of reflux by causing equal pressures across the esophageal body, lower esophageal sphincter, and stomach.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24100754",
+     "doi": "10.1097/MCG.0b013e3182a88357",
+     "title": "Peppermint oil for the treatment of irritable bowel syndrome: a systematic review and meta-analysis.",
+     "first_author": "Khanna R",
+     "year": 2014,
+     "journal": "J Clin Gastroenterol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The most commonly reported adverse event was heartburn.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It's just mint, so more can't hurt",
+   "reality": "The oil is far stronger than the leaf. A young man who took two brands at once, up to 9 capsules a day, had his liver tests go up until he stopped. A woman thought to have swallowed a large amount of the oil ended up in a coma, then recovered.",
+   "sources": [
+    {
+     "pmid": "40216027",
+     "doi": "10.1016/j.jhep.2025.04.004",
+     "title": "Peppermint oil-associated hepatotoxicity.",
+     "first_author": "Ali K",
+     "year": 2025,
+     "journal": "J Hepatol",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "peppermint oil supplementation was discontinued and liver aminotransferases readily normalized",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23325948",
+     "doi": "10.4103/0019-5049.104585",
+     "title": "A near fatal case of high dose peppermint oil ingestion- Lessons learnt.",
+     "first_author": "Nath SS",
+     "year": 2012,
+     "journal": "Indian J Anaesth",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "The patient came in a comatosed state and was in shock.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "A drop of peppermint oil makes you a better athlete",
+   "reality": "A 2013 study did find big gains, but it only compared 12 students before and after, with no placebo. When five small trials added a placebo, only one found a gain.",
+   "sources": [
+    {
+     "pmid": "23517650",
+     "doi": "10.1186/1550-2783-10-15",
+     "title": "The effects of peppermint on exercise performance.",
+     "first_author": "Meamarbashi A",
+     "year": 2013,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Twelve healthy male students every day consumed one 500 ml bottle of mineral water, containing 0.05 ml peppermint essential oil for ten days.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28177705",
+     "doi": "10.1139/apnm-2016-0603",
+     "title": "Aerobic capacity is not improved following 10-day supplementation with peppermint essential oil.",
+     "first_author": "Shepherd K",
+     "year": 2017,
+     "journal": "Appl Physiol Nutr Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no significant difference between control and PEP trials for expired gas variables",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.26773/mjssm.210910",
+     "title": "Effects of Mentha Piperita Essential Oil Uptake or Inhalation on Heart Rate Variability and Cardiopulmonary Regulation during Exercise",
+     "first_author": "Mao TY",
+     "year": 2021,
+     "journal": "Montenegrin J Sports Sci Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "does not improve aerobic capacity and maximal exercise performance",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [],
+ "unsure": [
+  "SAFETY: the official pages (EMA herbal monograph, NHS, NCCIH) and the capsule leaflets were blocked here. Search previews of the New Zealand Colpermin leaflet (medsafe.govt.nz/consumers/cmi/c/colpermin.pdf) say to take it at least 2 hours before or after indigestion medicines, and previews of the UK and Irish leaflets say not to take them at the same time. The NHS preview gives an age limit. None of these numbers is on the page. Someone with access should open them and add them.",
+  "SAFETY: the antacid advice rests on lab tests of coated omeprazole pellets (Mohylyuk 2021) and on evidence that antacids and lansoprazole make the stomach less acidic (Derendorf 2005), not on a test of peppermint capsules. In 12 volunteers, omeprazole didn't change uptake of one other coated drug (Kees 2012), so it depends on the product.",
+  "SAFETY: the page says to ask a doctor first with gallstones. That rests on Goerg 2003 (gallbladder emptying blocked in 12 healthy people), not on a trial in people with gallstones.",
+  "Ingrosso 2022, the deciding IBS review, could be read only as an abstract. Its very low rating is what holds IBS Symptoms and Abdominal Pain at C.",
+  "IBS Symptoms stays moderate: 35% fewer people failed to improve (Ingrosso 2022) and 63% more improved (Meyer 2026), clearly past the 20% line. Abdominal Pain is small: 24% fewer (range 7 to 38%) only just passes it, and the best adult trials missed their main goals. Both sizes could be argued.",
+  "Mosaffa-Jahromi 2016: 52.5% symptom-free on peppermint oil and 35% on placebo, 40 per group. The abstract gives no direct test of those two groups. Counted as none.",
+  "Dehury 2022: only the abstract was read. It says both scores fell compared with placebo, without numbers.",
+  "Tayarani-Najaran 2013: the nausea table and the text contradict each other, and the oil analysis looks more like spearmint. Counted as split.",
+  "Period Pain went from C to D. Sultan 2021 used dried powder (table in the 2024 blood pressure review). Heshmati 2016 is described only as \"peppermint capsules, 330 mg\". If its full text shows they held the oil, the row becomes one counted trial and could go back to C.",
+  "Endurance: a thesis by the same author as Miranda Neto 2023 extends that trial to 40 runners (104.0 vs 95.5 minutes, p = 0.011). It has no DOI and isn't on the page. The D stands: 4 of 5 trials found nothing.",
+  "Meamarbashi 2014 also reports better grip, jumps and reaction time in 30 students after one dose. No rows were added: one unblinded trial with comparisons mostly inside each group.",
+  "The 2026 trial of peppermint oil alone for functional dyspepsia (10.1016/s0016-5107(26)04344-0) is known only by title. When its result can be read, the Indigestion row needs a new grade.",
+  "Side effects: the newest review (Meyer 2026) counts 460 reports among 485 people on the oil and 137 among 313 in the comparison groups. These are reports, not people, and 368 and 100 of them come from Weerts 2020, which had two oil groups. Left off the page because it reads as if nearly everyone had one.",
+  "Ismaiel 2026 (network review of 29 IBS trials) was read only as an abstract, because its journal site was blocked. It ranks small-intestine release peppermint oil second for easing anxiety. No Anxiety row was added, because the abstract gives no number for it.",
+  "DOIs were checked with OpenAlex, and none was flagged as retracted.",
+  "PMS Symptoms is moderate on one trial of 50 students whose groups started 7 points apart (30.3 and 23.2). Small could be argued. The letter is C either way.",
+  "Nausea: the drops and ice were made with peppermint oil or mint extract, and the summaries don't always say which. The row says drops and ice, not coated capsules.",
+  "The under-8, low stomach acid and liver disease advice comes from the European Medicines Agency's peppermint oil page (ema.europa.eu), and the face warning from the US National Center for Complementary and Integrative Health (nccih.nih.gov), both opened 2026-12-31. No DOI or PMID, so it can't be listed as a source."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "(peppermint OR \"Mentha piperita\" OR mint) AND (nausea OR vomiting) AND (oral OR capsule OR drops OR tea OR syrup OR candy) AND randomized",
+   "results": "17"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "six wordings: nausea by mouth, pregnancy, indigestion, blood pressure, bloating, endurance, each with peppermint",
+   "results": "174 titles, all read"
+  },
+  {
+   "tool": "PubMed",
+   "query": "peppermint in the title, 2025 to 2026",
+   "results": "144 titles, all read"
+  },
+  {
+   "tool": "PubMed",
+   "query": "peppermint oil AND (heartburn OR reflux OR esophageal sphincter) AND (healthy OR volunteers OR trial)",
+   "results": "10"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(peppermint OR menthol OR \"Mentha piperita\") AND (hepatotoxicity OR \"liver injury\") AND (case OR humans)",
+   "results": "13"
+  },
+  {
+   "tool": "PubMed",
+   "query": "peppermint oil AND (antacid OR \"proton pump inhibitor\" OR \"gastric pH\" OR \"H2 blocker\")",
+   "results": "3"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "mint ice and chemotherapy; coated peppermint oil and antacids; peppermint oil and gallstones or hiatal hernia",
+   "results": "18"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "DOI check of the papers cited",
+   "results": "all matched, 0 retracted"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(antacid OR antacids OR omeprazole OR ranitidine) AND (\"enteric-coated\" OR \"enteric coated\") AND (healthy volunteers OR bioavailability OR absorption) AND (interaction OR coadministration OR concomitant OR \"gastric pH\")",
+   "results": "42"
+  }
+ ]
+}

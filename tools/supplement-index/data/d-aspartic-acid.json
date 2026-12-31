@@ -1,0 +1,1174 @@
+{
+ "slug": "d-aspartic-acid",
+ "name": "D-Aspartic Acid",
+ "updated": "2026-12-31",
+ "rubric": "1.3",
+ "status": "reviewed",
+ "one_liner": "Sold as a natural testosterone booster, but it didn't raise testosterone in six small trials of men who train, and one saw a drop at 6 g a day. It hasn't been shown to add strength or muscle either.",
+ "rows": [
+  {
+   "type": "benefit",
+   "applies_to": null,
+   "direction": "neutral",
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "safety_label": null,
+   "id": "testosterone",
+   "claim": "Testosterone",
+   "effect": "none",
+   "studies": 6,
+   "studies_basis": "Hand count of randomized, placebo-controlled trials of D-aspartic acid on its own that measured testosterone. We found no review that pools their results. Mixes with other ingredients are left out. So is the famous 2009 study of 43 men, because it doesn't say people were put into groups at random. It's described here all the same.",
+   "counted_trials": [
+    {
+     "pmid": "24074738",
+     "who": "Willoughby 2013 (3 g, 28 days, men who lift)",
+     "result": "none"
+    },
+    {
+     "pmid": "25844073",
+     "who": "Melville 2015 (2 weeks, men who lift; no change at 3 g, a drop at 6 g)",
+     "result": "worse"
+    },
+    {
+     "pmid": "28841667",
+     "who": "Melville 2017 (6 g, 12 weeks, men who lift)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "LaMacchia 2016 meeting abstract, same trial published in 2017 (3 g, 2 weeks, athletes)",
+     "result": "none"
+    },
+    {
+     "pmid": "29893592",
+     "who": "Crewther 2019 (3 g, 2 weeks, climbers, each man took both)",
+     "result": "none"
+    },
+    {
+     "pmid": "38201906",
+     "who": "Płoszczyca 2023 (6 g, 2 weeks, boxers)",
+     "result": "none"
+    }
+   ],
+   "participants": 110,
+   "grade_reason": "None of the 6 trials found a rise over placebo, and one saw a drop at 6 g a day. They were small, with 15 to 24 men each, and all in men who train. One early study in men described as inactive did find a clear rise, but it doesn't say the groups were picked at random.",
+   "effect_number": "12 weeks at 6 g a day: 570 to 530 ng/dL vs 610 to 600 on placebo (p = 0.61). 2 weeks: 695 to 691 ng/dL at 3 g, 585 to 512 at 6 g (p = 0.03 against their own start), 603 to 607 on placebo. Free testosterone after 2 weeks at 6 g: 363 vs 481 pmol/L on placebo (p = 0.005). The 2009 study: 450 to 640 ng/dL vs 460 to 470 on placebo after 12 days.",
+   "real_life": "In men who lift, testosterone averaged 570 ng/dL before and 530 after 12 weeks at 6 g a day. On placebo it went from 610 to 600. That's no boost.",
+   "groups": [
+    {
+     "group": "Men who lift",
+     "finding": "No rise beyond placebo in any of 3 trials, at 3 or 6 g a day for 2 to 12 weeks."
+    },
+    {
+     "group": "Climbers, boxers and other athletes",
+     "finding": "No rise beyond placebo in any of 3 trials, each 2 weeks long. The boxers were spending 10 to 12 hours a day in low-oxygen air, and testosterone jumped in both groups after the first night. After six nights it was still up only in the D-aspartic acid group, but over the whole trial the two groups didn't clearly differ."
+    },
+    {
+     "group": "At 6 g a day",
+     "finding": "One 2-week trial saw testosterone fall by about 73 ng/dL in 8 men. Their free testosterone (the part not bound to proteins) also ended lower than on placebo. A 12-week trial, and one in boxers sleeping in low-oxygen air, saw no difference from placebo at the same dose."
+    },
+    {
+     "group": "Healthy men who weren't described as lifters",
+     "finding": "In the 2009 study, 23 healthy men at a fertility clinic went from about 450 to 640 ng/dL in 12 days, while placebo barely moved. We found no repeat of it."
+    },
+    {
+     "group": "Men with low testosterone",
+     "finding": "Not properly tested. Ten overweight men who started near 300 ng/dL took a mix containing it for 28 days and saw no clear rise, but there was no placebo group."
+    },
+    {
+     "group": "Women",
+     "finding": "Not tested. We found no trials of D-aspartic acid for testosterone, strength or muscle in women."
+    }
+   ],
+   "dose": "3 or 6 g a day",
+   "duration": "2 to 12 weeks",
+   "plain_english": "If you train, save your money. D-aspartic acid is sold as a testosterone booster, but it didn't raise testosterone in any of the six trials in men who lift or play sports. The hype comes from one 12-day study, and later papers describe those men as inactive. If you think yours is low, ask a doctor for a blood test.",
+   "sources": [
+    {
+     "pmid": "28841667",
+     "doi": "10.1371/journal.pone.0182630",
+     "title": "The effects of d-aspartic acid supplementation in resistance-trained men over a three month training period: A randomised controlled trial.",
+     "first_author": "Melville GW",
+     "year": 2017,
+     "journal": "PLoS ONE",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "DAA supplementation is ineffective at changing testosterone levels, or positively affecting training outcomes.",
+     "funding_or_coi": "The authors declared no competing interests."
+    },
+    {
+     "pmid": "25844073",
+     "doi": "10.1186/s12970-015-0078-7",
+     "title": "Three and six grams supplementation of d-aspartic acid in resistance trained men.",
+     "first_author": "Melville GW",
+     "year": 2015,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "a daily dose of six grams of d-aspartic acid decreased levels of total testosterone and free testosterone (D6), without any concurrent change in other hormones measured.",
+     "funding_or_coi": "The supplement was bought commercially. The authors declared no competing interests."
+    },
+    {
+     "pmid": "24074738",
+     "doi": "10.1016/j.nutres.2013.07.010",
+     "title": "D-aspartic acid supplementation combined with 28 days of heavy resistance training has no effect on body composition, muscle strength, and serum hormones associated with the hypothalamo-pituitary-gonadal axis in resistance-trained men.",
+     "first_author": "Willoughby DS",
+     "year": 2013,
+     "journal": "Nutrition Research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The gonadal hormones were unaffected by 28 days of D-ASP supplementation and not associated with the observed increases in muscle strength and mass.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29893592",
+     "doi": "10.1123/ijsnem.2018-0076",
+     "title": "Short-Term d-Aspartic Acid Supplementation Does Not Affect Serum Biomarkers Associated With the Hypothalamic-Pituitary-Gonadal Axis in Male Climbers.",
+     "first_author": "Crewther B",
+     "year": 2019,
+     "journal": "International Journal of Sport Nutrition and Exercise Metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The DAA supplement did not significantly affect serum T, cFT, and luteinizing hormone levels.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38201906",
+     "doi": "10.3390/nu16010076",
+     "title": "The Effects of Six-Gram D-Aspartic Acid Supplementation on the Testosterone, Cortisol, and Hematological Responses of Male Boxers Subjected to 11 Days of Nocturnal Exposure to Normobaric Hypoxia.",
+     "first_author": "Płoszczyca K",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "DAA supplementation at a dose of 6 g/day for 14 days does not affect the testosterone, cortisol, or hematological responses of athletes",
+     "funding_or_coi": "Funded by the University of Medical Science in Bialystok, Poland. The authors declared no conflicts of interest."
+    },
+    {
+     "pmid": null,
+     "doi": "10.1096/fasebj.30.1_supplement.898.12",
+     "title": "Effect of Aspartate Supplementation on Athletic Performance and Testosterone Levels in Young Men",
+     "first_author": "LaMacchia ZM",
+     "year": 2016,
+     "journal": "The FASEB Journal (meeting abstract)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "D‐Aspartic Acid supplementation does not have a significant effect on testosterone levels and the time point observed.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28280794",
+     "doi": "10.29252/ijrm.15.1.1",
+     "title": "The putative effects of D-Aspartic acid on blood testosterone levels: A systematic review.",
+     "first_author": "Roshanzamir F",
+     "year": 2017,
+     "journal": "International Journal of Reproductive BioMedicine",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "exogenous D-Asp enhances testosterone levels in male animal's studies, whereas studies in human yielded inconsistent results.",
+     "funding_or_coi": "The authors declared no conflicts of interest."
+    },
+    {
+     "pmid": "37697053",
+     "doi": "10.1038/s41443-023-00763-9",
+     "title": "Do \"testosterone boosters\" really increase serum total testosterone? A systematic review.",
+     "first_author": "Morgado A",
+     "year": 2024,
+     "journal": "International Journal of Impotence Research",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Our findings indicate that most fail to increase total testosterone.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29562364",
+     "doi": "10.1210/jc.2018-00229",
+     "title": "Testosterone Therapy in Men With Hypogonadism: An Endocrine Society Clinical Practice Guideline.",
+     "first_author": "Bhasin S",
+     "year": 2018,
+     "journal": "The Journal of Clinical Endocrinology & Metabolism",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "We recommend confirming the diagnosis by repeating the measurement of morning fasting total T concentrations.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2009 study is the one good result for D-aspartic acid on its own. Testosterone rose about 42% in 23 men after 12 days, and 20 of the 23 went up, while 20 men on placebo didn't change. But the paper doesn't say the groups were picked at random, and later papers describe the men as inactive, so it doesn't tell lifters much. In a 2025 trial, testosterone also rose about 16% from the start in 24 infertile men, but they took a mix with ubiquinol and zinc, and the summary doesn't give the placebo result.",
+   "counter_sources": [
+    {
+     "pmid": "19860889",
+     "doi": "10.1186/1477-7827-7-120",
+     "title": "The role and molecular mechanism of D-aspartic acid in the release and synthesis of LH and testosterone in humans and rats.",
+     "first_author": "Topo E",
+     "year": 2009,
+     "journal": "Reproductive Biology and Endocrinology",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "after 12 days of D-Asp treatment, the levels of testosterone in the serum of the participants were significantly increased compared with basal levels.",
+     "funding_or_coi": "The authors declared no competing interests. The drink they tested was a commercial product sold in Italy for sperm quality."
+    },
+    {
+     "pmid": "40248985",
+     "doi": "10.4081/aiua.2025.13554",
+     "title": "Evaluation of in vivo supplementation of 2660 mg D-aspartic acid and 200 mg ubiquinol and 10 mg zinc on different semen parameters in idiopathic male infertility: a randomized double blind placebo controlled study.",
+     "first_author": "GamalEl Din SF",
+     "year": 2025,
+     "journal": "Archivio Italiano di Urologia e Andrologia",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Also, they showed highly significant increase in total testosterone level (5.06 ± 1.74 vs 5.89 ± 1.62, p=0.009).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28280794",
+     "doi": "10.29252/ijrm.15.1.1",
+     "title": "The putative effects of D-Aspartic acid on blood testosterone levels: A systematic review.",
+     "first_author": "Roshanzamir F",
+     "year": 2017,
+     "journal": "International Journal of Reproductive BioMedicine",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "exogenous D-Asp enhances testosterone levels in male animal's studies, whereas studies in human yielded inconsistent results.",
+     "funding_or_coi": "The authors declared no conflicts of interest."
+    }
+   ]
+  },
+  {
+   "type": "benefit",
+   "applies_to": null,
+   "direction": "neutral",
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "safety_label": null,
+   "id": "muscle-strength",
+   "claim": "Muscle Strength",
+   "effect": "too_little_research",
+   "studies": 3,
+   "studies_basis": "Hand count of randomized, placebo-controlled trials of D-aspartic acid on its own that reported a strength test. A 2015 trial tested bench press but didn't report the result, and a trial in climbers only says physical function didn't change, so neither is counted. In the 12-week trial, 18 of the 19 men who finished had their strength measured.",
+   "counted_trials": [
+    {
+     "pmid": "24074738",
+     "who": "Willoughby 2013 (3 g, 28 days)",
+     "result": "none"
+    },
+    {
+     "pmid": "28841667",
+     "who": "Melville 2017 (6 g, 12 weeks, calf strength)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "LaMacchia 2016 meeting abstract (3 g, 2 weeks; squat rose from start to finish, no comparison between groups given)",
+     "result": "none"
+    }
+   ],
+   "participants": 53,
+   "grade_reason": "Only 3 small trials. The two longer ones, in men who lift, found the same gains on placebo. A 2-week trial in 15 athletes saw squats go up on D-aspartic acid, but its summary never compares that gain with the placebo group's.",
+   "effect_number": "12 weeks at 6 g a day: calf strength up 17% with both groups together (95% CI 7 to 28%) and no difference between them (group averages 244 to 288 N·m vs 264 to 293 on placebo). 28 days at 3 g: no difference (P > 0.05). 2 weeks at 3 g: squat max +8.5 kg (p = 0.013) and bench max +3.5 kg (p = 0.06) from the start, in 9 men.",
+   "real_life": "In men who lifted 4 days a week for 12 weeks, calf strength went up about 17% on average across both groups. The researchers found no difference between D-aspartic acid and placebo.",
+   "groups": [
+    {
+     "group": "Men who lift",
+     "finding": "No extra strength in 2 trials, one at 3 g a day for 28 days and one at 6 g a day for 12 weeks."
+    },
+    {
+     "group": "College-age male athletes",
+     "finding": "Squat max rose about 19 lb and bench about 8 lb in 2 weeks in 9 men. The 6 men on placebo didn't change, but the summary doesn't say if the gap beat chance, and testosterone didn't move."
+    }
+   ],
+   "dose": "3 or 6 g a day",
+   "duration": "2 to 12 weeks",
+   "plain_english": "Don't expect it to add weight to your bar. In two trials of men who lift, the placebo group got just as strong. A tiny 2-week trial in athletes looked better, but 15 people is too few to hang a purchase on.",
+   "sources": [
+    {
+     "pmid": "24074738",
+     "doi": "10.1016/j.nutres.2013.07.010",
+     "title": "D-aspartic acid supplementation combined with 28 days of heavy resistance training has no effect on body composition, muscle strength, and serum hormones associated with the hypothalamo-pituitary-gonadal axis in resistance-trained men.",
+     "first_author": "Willoughby DS",
+     "year": 2013,
+     "journal": "Nutrition Research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Body composition and muscle strength were significantly increased in both groups in response to resistance training (P < .05) but not different from one another (P > .05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28841667",
+     "doi": "10.1371/journal.pone.0182630",
+     "title": "The effects of d-aspartic acid supplementation in resistance-trained men over a three month training period: A randomised controlled trial.",
+     "first_author": "Melville GW",
+     "year": 2017,
+     "journal": "PLoS ONE",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Both groups exhibited increases in isometric strength of the plantar flexors by 17%, 95% CI [7%, 28%] (p<0.05)",
+     "funding_or_coi": "The authors declared no competing interests."
+    },
+    {
+     "pmid": "30068354",
+     "doi": "10.1186/s12970-018-0242-y",
+     "title": "ISSN exercise & sports nutrition review update: research & recommendations.",
+     "first_author": "Kerksick CM",
+     "year": 2018,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "guideline",
+     "read": "full_text",
+     "finding_quote": "Based on the currently available literature, D-aspartic acid is not recommended to improve muscle health.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In 15 male college-age athletes, the 9 who took 3 g a day for 2 weeks added about 19 lb to their squat, and the 6 on placebo didn't change. That's a hint, not proof.",
+   "counter_sources": [
+    {
+     "pmid": null,
+     "doi": "10.1096/fasebj.30.1_supplement.898.12",
+     "title": "Effect of Aspartate Supplementation on Athletic Performance and Testosterone Levels in Young Men",
+     "first_author": "LaMacchia ZM",
+     "year": 2016,
+     "journal": "The FASEB Journal (meeting abstract)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "a significant increase in the 1 maximal repetition squat by 8.5 ±10.5kg (average ±SEM, p=0.013). No change in performance measures were observed in the Placebo group.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "type": "benefit",
+   "applies_to": null,
+   "direction": "neutral",
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "safety_label": null,
+   "id": "muscle-mass",
+   "claim": "Muscle Mass",
+   "effect": "too_little_research",
+   "studies": 3,
+   "studies_basis": "Hand count of randomized, placebo-controlled trials of D-aspartic acid on its own that measured muscle size or body composition. A 2022 review lists 5 trials, but it includes doses we could only match to mixes, so we counted the trials ourselves.",
+   "counted_trials": [
+    {
+     "pmid": "24074738",
+     "who": "Willoughby 2013 (3 g, 28 days, body composition)",
+     "result": "none"
+    },
+    {
+     "pmid": "28841667",
+     "who": "Melville 2017 (6 g, 12 weeks, muscle size by ultrasound)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "LaMacchia 2016 meeting abstract (3 g, 2 weeks, body composition)",
+     "result": "none"
+    }
+   ],
+   "participants": 54,
+   "grade_reason": "All 3 trials found no extra muscle. They were small, with 54 men in total, and only one lasted longer than a month, so a small effect can't be ruled out.",
+   "effect_number": "12 weeks at 6 g a day: outer thigh muscle 21.1 to 22.7 cm² vs 22.4 to 24.8 cm² on placebo; no difference between groups in any muscle measured. 28 days at 3 g: no difference (P > 0.05).",
+   "real_life": "Over 12 weeks of lifting, one thigh muscle grew from 21.1 to 22.7 square cm on D-aspartic acid and from 22.4 to 24.8 on placebo. Same story, no extra size.",
+   "groups": [
+    {
+     "group": "Men who lift",
+     "finding": "Similar growth to placebo in 2 trials, one 28 days long and one 12 weeks long."
+    },
+    {
+     "group": "College-age male athletes",
+     "finding": "No change in body composition in either group after 2 weeks, which is too short to show much."
+    }
+   ],
+   "dose": "3 or 6 g a day",
+   "duration": "2 to 12 weeks",
+   "plain_english": "It hasn't built extra muscle in any trial we found. The pitch is that it raises testosterone and testosterone builds muscle, but in men who train it fails at the first step.",
+   "sources": [
+    {
+     "pmid": "28841667",
+     "doi": "10.1371/journal.pone.0182630",
+     "title": "The effects of d-aspartic acid supplementation in resistance-trained men over a three month training period: A randomised controlled trial.",
+     "first_author": "Melville GW",
+     "year": 2017,
+     "journal": "PLoS ONE",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "similar increases in hypertrophy in the quadriceps and calf muscles.",
+     "funding_or_coi": "The authors declared no competing interests."
+    },
+    {
+     "pmid": "24074738",
+     "doi": "10.1016/j.nutres.2013.07.010",
+     "title": "D-aspartic acid supplementation combined with 28 days of heavy resistance training has no effect on body composition, muscle strength, and serum hormones associated with the hypothalamo-pituitary-gonadal axis in resistance-trained men.",
+     "first_author": "Willoughby DS",
+     "year": 2013,
+     "journal": "Nutrition Research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "D-ASP supplementation is ineffective in up-regulating the activity of the hypothalamo-pituitary-gonadal axis and has no anabolic or ergogenic effects in skeletal muscle.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1096/fasebj.30.1_supplement.898.12",
+     "title": "Effect of Aspartate Supplementation on Athletic Performance and Testosterone Levels in Young Men",
+     "first_author": "LaMacchia ZM",
+     "year": 2016,
+     "journal": "The FASEB Journal (meeting abstract)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Body composition did not change for either group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.5812/asjsm-120161",
+     "title": "D-aspartic Acid Supplementation Effects on Body Composition: A Systematic Review of Randomized Clinical Trials on Trained Males",
+     "first_author": "Lak M",
+     "year": 2022,
+     "journal": "Asian Journal of Sports Medicine",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "DAA supplementation is a low-level booster of testosterone and has no significant effect on the testosterone level in professional male athletes, and cannot alter the body composition.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30068354",
+     "doi": "10.1186/s12970-018-0242-y",
+     "title": "ISSN exercise & sports nutrition review update: research & recommendations.",
+     "first_author": "Kerksick CM",
+     "year": 2018,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "guideline",
+     "read": "full_text",
+     "finding_quote": "Based on the currently available literature, D-aspartic acid is not recommended to improve muscle health.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: D-aspartic acid AND (muscle OR hypertrophy OR body composition); D-aspartic acid AND randomized",
+   "counter_sources": []
+  },
+  {
+   "type": "benefit",
+   "applies_to": null,
+   "direction": "neutral",
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "safety_label": null,
+   "id": "body-fat",
+   "claim": "Body Fat",
+   "effect": "too_little_research",
+   "studies": 2,
+   "studies_basis": "Hand count of randomized, placebo-controlled trials of D-aspartic acid on its own that reported body composition. The 12-week trial only weighed people and scanned their muscles, so it isn't counted.",
+   "counted_trials": [
+    {
+     "pmid": "24074738",
+     "who": "Willoughby 2013 (3 g, 28 days, body composition)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "LaMacchia 2016 meeting abstract (3 g, 2 weeks, body composition)",
+     "result": "none"
+    }
+   ],
+   "participants": 35,
+   "grade_reason": "Only 2 small, short trials checked body composition, and neither found a difference from placebo. Neither was a weight loss trial.",
+   "effect_number": "28 days at 3 g a day: no difference in body composition (P > 0.05). 2 weeks at 3 g a day: no change in either group. The summaries don't give fat numbers.",
+   "real_life": null,
+   "groups": [
+    {
+     "group": "Men who lift",
+     "finding": "Body composition changed by a similar amount on D-aspartic acid and placebo over 28 days, in 20 men."
+    },
+    {
+     "group": "People trying to lose weight",
+     "finding": "We found no trial."
+    }
+   ],
+   "dose": "3 g a day",
+   "duration": "2 to 4 weeks",
+   "plain_english": "There's no sign it burns fat. Two short trials in men who train found no change in body composition compared with placebo. We found no trial that tested it for weight loss.",
+   "sources": [
+    {
+     "pmid": "24074738",
+     "doi": "10.1016/j.nutres.2013.07.010",
+     "title": "D-aspartic acid supplementation combined with 28 days of heavy resistance training has no effect on body composition, muscle strength, and serum hormones associated with the hypothalamo-pituitary-gonadal axis in resistance-trained men.",
+     "first_author": "Willoughby DS",
+     "year": 2013,
+     "journal": "Nutrition Research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Body composition and muscle strength were significantly increased in both groups in response to resistance training (P < .05) but not different from one another (P > .05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1096/fasebj.30.1_supplement.898.12",
+     "title": "Effect of Aspartate Supplementation on Athletic Performance and Testosterone Levels in Young Men",
+     "first_author": "LaMacchia ZM",
+     "year": 2016,
+     "journal": "The FASEB Journal (meeting abstract)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Body composition did not change for either group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.5812/asjsm-120161",
+     "title": "D-aspartic Acid Supplementation Effects on Body Composition: A Systematic Review of Randomized Clinical Trials on Trained Males",
+     "first_author": "Lak M",
+     "year": 2022,
+     "journal": "Asian Journal of Sports Medicine",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "DAA supplementation is a low-level booster of testosterone and has no significant effect on the testosterone level in professional male athletes, and cannot alter the body composition.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: D-aspartic acid AND (body composition OR fat mass); D-aspartic acid AND randomized",
+   "counter_sources": []
+  },
+  {
+   "type": "benefit",
+   "applies_to": null,
+   "direction": "neutral",
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "safety_label": null,
+   "id": "sperm-quality",
+   "claim": "Sperm Quality",
+   "effect": "too_little_research",
+   "studies": 0,
+   "studies_basis": "We found no randomized, placebo-controlled trial of D-aspartic acid on its own for sperm. One study without a placebo group (60 men) and one placebo-controlled trial of a mix (48 men) are described here but not counted. One review treats the 60-man study as a randomized trial, but we couldn't confirm that, and two other reviews describe it without mentioning a control group.",
+   "counted_trials": [],
+   "participants": null,
+   "grade_reason": "No placebo-controlled trial has tested it alone. The study people quote had no placebo group that we could see, and the newest trial mixed it with ubiquinol and zinc, so you can't tell which one did what.",
+   "effect_number": "No placebo group: sperm concentration 2.0 times higher after 90 days in 30 men with low count and poor movement, and about 1.6 times higher in 30 men with poor movement only. Mix with ubiquinol and zinc: forward-moving sperm 10.6% to 15.2% after 3 months (p = 0.047, before against after).",
+   "real_life": "In 24 infertile men who took a mix containing it for 3 months, forward-moving sperm went from about 11% to 15%. We can't tell how much of that was D-aspartic acid.",
+   "groups": [
+    {
+     "group": "Men with fertility problems, D-aspartic acid with no placebo group",
+     "finding": "Sperm concentration roughly doubled over 90 days in 30 men with low counts. The authors also reported more pregnancies."
+    },
+    {
+     "group": "Men with fertility problems, a mix with ubiquinol and zinc",
+     "finding": "Forward-moving sperm rose from about 11% to 15% in 24 men over 3 months. Another 24 men took placebo, but the summary doesn't give their result."
+    },
+    {
+     "group": "Men with normal sperm",
+     "finding": "We found no trial."
+    }
+   ],
+   "dose": "About 2.6 g a day",
+   "duration": "3 months",
+   "plain_english": "We can't say yet. Two studies in men with fertility problems look promising, but one had no placebo group and the other tested a mix. Without a fair comparison, you can't tell what would have happened anyway. If you've been trying for a baby without luck, see a doctor first.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.4236/asm.2012.24008",
+     "title": "D-Aspartate, a Key Element for the Improvement of Sperm Quality",
+     "first_author": "D'Aniello G",
+     "year": 2012,
+     "journal": "Advances in Sexual Medicine",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "We found that the supplementation of D-aspartate significantly increased the concentration and the motility of spermatozoa.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31484465",
+     "doi": "10.3390/biom9090445",
+     "title": "D-Aspartic Acid in Vertebrate Reproduction: Animal Models and Experimental Designs.",
+     "first_author": "Di Fiore MM",
+     "year": 2019,
+     "journal": "Biomolecules",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "After 90 days of D-Asp administration, the treated patients showed significantly increased sperm concentration and motility",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33218144",
+     "doi": "10.3390/ijms21228718",
+     "title": "New Evidence on the Role of D-Aspartate Metabolism in Regulating Brain and Endocrine System Physiology: From Preclinical Observations to Clinical Applications.",
+     "first_author": "Usiello A",
+     "year": 2020,
+     "journal": "International Journal of Molecular Sciences",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Treatment of subfertile patients with commercial products containing D-Asp",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35185789",
+     "doi": "10.3389/fendo.2021.824078",
+     "title": "Systematic Review and Critical Analysis on Dietary Supplements for Male Infertility: From a Blend of Ingredients to a Rationale Strategy.",
+     "first_author": "Garolla A",
+     "year": 2021,
+     "journal": "Frontiers in Endocrinology",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "Excluding astaxanthin, D-aspartic acid, and lycopene, each having just one reference, the evidence of efficacy of the other ingredients was supported by at least two RCTs.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40248985",
+     "doi": "10.4081/aiua.2025.13554",
+     "title": "Evaluation of in vivo supplementation of 2660 mg D-aspartic acid and 200 mg ubiquinol and 10 mg zinc on different semen parameters in idiopathic male infertility: a randomized double blind placebo controlled study.",
+     "first_author": "GamalEl Din SF",
+     "year": 2025,
+     "journal": "Archivio Italiano di Urologia e Andrologia",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "showed significant improvement in progressive sperm motility after 3 months (10.63 ± 8.64 vs 15.21 ± 12.11, p=0.047)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The good results come from weak setups. The 2012 study shares authors with the 2009 testosterone study, and both used products already being sold for sperm quality.",
+   "counter_sources": [
+    {
+     "pmid": "31484465",
+     "doi": "10.3390/biom9090445",
+     "title": "D-Aspartic Acid in Vertebrate Reproduction: Animal Models and Experimental Designs.",
+     "first_author": "Di Fiore MM",
+     "year": 2019,
+     "journal": "Biomolecules",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "the same research team evaluated the impact of treatments with commercial products containing D-Asp (Dadavit ® or Genadis ® ) on sperm quality in sub-fertile patients",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "No dose has been shown to work, so there's none we'd suggest. Trials used about 3 g a day or 6 g a day. Going up to 6 g didn't help, and in one trial testosterone fell.",
+  "timing": "At least three trials gave it once in the morning, and one split it into two doses a day. We found no trial comparing times of day, or on and off cycles. The longest studies ran about 3 months, so we don't know what longer use does.",
+  "with_food": "Trials gave it both with breakfast and before it. We found no trial that compared the two.",
+  "sources": [
+   {
+    "pmid": "25844073",
+    "doi": "10.1186/s12970-015-0078-7",
+    "title": "Three and six grams supplementation of d-aspartic acid in resistance trained men.",
+    "first_author": "Melville GW",
+    "year": 2015,
+    "journal": "Journal of the International Society of Sports Nutrition",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "a daily dose of six grams of d-aspartic acid decreased levels of total testosterone and free testosterone (D6), without any concurrent change in other hormones measured.",
+    "funding_or_coi": "The supplement was bought commercially. The authors declared no competing interests."
+   },
+   {
+    "pmid": "28841667",
+    "doi": "10.1371/journal.pone.0182630",
+    "title": "The effects of d-aspartic acid supplementation in resistance-trained men over a three month training period: A randomised controlled trial.",
+    "first_author": "Melville GW",
+    "year": 2017,
+    "journal": "PLoS ONE",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "DAA supplementation is ineffective at changing testosterone levels, or positively affecting training outcomes.",
+    "funding_or_coi": "The authors declared no competing interests."
+   },
+   {
+    "pmid": "38201906",
+    "doi": "10.3390/nu16010076",
+    "title": "The Effects of Six-Gram D-Aspartic Acid Supplementation on the Testosterone, Cortisol, and Hematological Responses of Male Boxers Subjected to 11 Days of Nocturnal Exposure to Normobaric Hypoxia.",
+    "first_author": "Płoszczyca K",
+    "year": 2023,
+    "journal": "Nutrients",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "DAA supplementation at a dose of 6 g/day for 14 days does not affect the testosterone, cortisol, or hematological responses of athletes",
+    "funding_or_coi": "Funded by the University of Medical Science in Bialystok, Poland. The authors declared no conflicts of interest."
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "D-aspartic acid powder or capsules (DAA)",
+   "what_we_know": "This is what was tested in men who train, at 3 or 6 g a day, and it didn't raise testosterone. To get 6 g, the men in one trial swallowed 10 capsules every morning. We found no trial comparing powder with capsules.",
+   "sources": [
+    {
+     "pmid": "28841667",
+     "doi": "10.1371/journal.pone.0182630",
+     "title": "The effects of d-aspartic acid supplementation in resistance-trained men over a three month training period: A randomised controlled trial.",
+     "first_author": "Melville GW",
+     "year": 2017,
+     "journal": "PLoS ONE",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "DAA supplementation is ineffective at changing testosterone levels, or positively affecting training outcomes.",
+     "funding_or_coi": "The authors declared no competing interests."
+    },
+    {
+     "pmid": "25844073",
+     "doi": "10.1186/s12970-015-0078-7",
+     "title": "Three and six grams supplementation of d-aspartic acid in resistance trained men.",
+     "first_author": "Melville GW",
+     "year": 2015,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "a daily dose of six grams of d-aspartic acid decreased levels of total testosterone and free testosterone (D6), without any concurrent change in other hormones measured.",
+     "funding_or_coi": "The supplement was bought commercially. The authors declared no competing interests."
+    }
+   ]
+  },
+  {
+   "form": "Sodium D-aspartate",
+   "what_we_know": "The salt form in the 2009 study that made this supplement famous. It came as a drink with vitamin B6, folic acid and vitamin B12, at about 3.1 g a day. That much also carries roughly 460 mg of sodium. We found no trial comparing it with plain D-aspartic acid.",
+   "sources": [
+    {
+     "pmid": "19860889",
+     "doi": "10.1186/1477-7827-7-120",
+     "title": "The role and molecular mechanism of D-aspartic acid in the release and synthesis of LH and testosterone in humans and rats.",
+     "first_author": "Topo E",
+     "year": 2009,
+     "journal": "Reproductive Biology and Endocrinology",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "a solution of 10 ml of 2.0 M sodium D-aspartate (3.12 g/10 ml) supplemented with vitamin B6, folic acid and vitamin B12 and diluted in half a glass of water or fruit juice.",
+     "funding_or_coi": "The authors declared no competing interests. The drink they tested was a commercial product sold in Italy for sperm quality."
+    }
+   ]
+  },
+  {
+   "form": "L-aspartic acid, or just \"aspartic acid\"",
+   "what_we_know": "Not the same thing. Aspartic acid comes in two forms, L and D, and the L form is the usual one in the body. The testosterone claims are about the D form, so check that the label says D.",
+   "sources": [
+    {
+     "pmid": "30068354",
+     "doi": "10.1186/s12970-018-0242-y",
+     "title": "ISSN exercise & sports nutrition review update: research & recommendations.",
+     "first_author": "Kerksick CM",
+     "year": 2018,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "guideline",
+     "read": "full_text",
+     "finding_quote": "Two isomers exist within aspartic acid: L-Aspartic acid and D-Aspartic acid.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33218144",
+     "doi": "10.3390/ijms21228718",
+     "title": "New Evidence on the Role of D-Aspartate Metabolism in Regulating Brain and Endocrine System Physiology: From Preclinical Observations to Clinical Applications.",
+     "first_author": "Usiello A",
+     "year": 2020,
+     "journal": "International Journal of Molecular Sciences",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "amino acids are predominantly present in mammalian tissues in the L-form",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "NMDA (N-methyl-D-aspartic acid)",
+   "what_we_know": "A related compound that has also been sold as a testosterone booster. In 20 men who lift, it did nothing for testosterone, strength or muscle over 28 days.",
+   "sources": [
+    {
+     "pmid": "24570624",
+     "doi": null,
+     "title": "Heavy Resistance Training and Supplementation With the Alleged Testosterone Booster Nmda has No Effect on Body Composition, Muscle Performance, and Serum Hormones Associated With the Hypothalamo-Pituitary-Gonadal Axis in Resistance-Trained Males.",
+     "first_author": "Willoughby DS",
+     "year": 2014,
+     "journal": "Journal of Sports Science & Medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "At the dose provided, NMDA had no effect on HPG axis activity or ergogenic effects in skeletal muscle.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Testosterone booster blends",
+   "what_we_know": "We left these out of the grades because you can't tell which ingredient did what. In a survey of booster products sold online, about 1 in 5 contained D-aspartic acid. One mix with nitrate and vitamin D3 was tested in 24 men who lift for 28 days, and testosterone didn't rise.",
+   "sources": [
+    {
+     "pmid": "31385468",
+     "doi": "10.5534/wjmh.190043",
+     "title": "'Testosterone Boosting' Supplements Composition and Claims Are not Supported by the Academic Literature.",
+     "first_author": "Clemesha CG",
+     "year": 2020,
+     "journal": "The World Journal of Men's Health",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Ninety percent of \"T booster\" supplements claimed to boost T. However, only 24.8% of these had data to support these claims.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.9734/bjmmr/2016/19427",
+     "title": "Impact of a Multi-Component Dietary Supplement on Blood Testosterone, Nitrate/Nitrite and Physical Performance in Resistance-Trained Men",
+     "first_author": "Rodgers LJ",
+     "year": 2016,
+     "journal": "British Journal of Medicine and Medical Research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No increase in total or free testosterone was noted at either measurement time (p>0.05), with values remaining stable or decreasing slightly following intake of the supplement.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "We found no official safe limit. The highest dose in the trials we used was 6 g a day, and the longest trial at that dose had 10 men taking it for 12 weeks. A 2017 review said it isn't clear whether 3 to 6 g a day is safe.",
+  "side_effects": "The trials we read in full don't mention side effects. In a 28-day trial of 20 men, three reported irritability, nervousness, a fast heartbeat and headaches, but we don't know if they were on D-aspartic acid or placebo. Over 12 weeks at 6 g a day, estradiol (the main form of estrogen) fell by about 16%, and we don't know what that means for health. Stop if your heart races or you feel on edge.",
+  "interactions": "We found no studies on mixing it with medicines, so \"no known interactions\" just means nobody has checked. It changed hormone levels in two trials at 6 g a day, so ask your doctor before combining it with testosterone or fertility treatment. Booster blends are a riskier buy: a 27-year-old man had a liver injury after 6 months on one, though the report's summary doesn't name what was in it. The FDA also warns that some bodybuilding products secretly contain steroids and have been tied to serious liver injury, so stop and see a doctor if your skin or eyes turn yellow or your pee turns dark. Tested athletes: check the current banned list yourself. A 2026 guide for athletes puts testosterone boosters among the products most likely to be contaminated, and says to check that a product and its batch are certified. When researchers checked 41 supplements of all kinds that US service members asked about, only 11 had accurate labels.",
+  "talk_to_clinician_first": "Skip it if you're pregnant or breastfeeding, since we found no safety trials there, or if you're under 18: US pediatricians advise against testosterone boosters for kids and teens. Ask a doctor first if you have or have had breast or prostate cancer. This is sold to raise testosterone, and guidelines advise against testosterone treatment in men with either. Ask first too if you take regular medicine, since nobody seems to have studied the mix.",
+  "sources": [
+   {
+    "pmid": "28841667",
+    "doi": "10.1371/journal.pone.0182630",
+    "title": "The effects of d-aspartic acid supplementation in resistance-trained men over a three month training period: A randomised controlled trial.",
+    "first_author": "Melville GW",
+    "year": 2017,
+    "journal": "PLoS ONE",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "DAA supplementation (n = 10) led to a 16%, 95% CI [-27%, -5%] reduction in E2 from T1-T3 (p<0.01).",
+    "funding_or_coi": "The authors declared no competing interests."
+   },
+   {
+    "pmid": "28280794",
+    "doi": "10.29252/ijrm.15.1.1",
+    "title": "The putative effects of D-Aspartic acid on blood testosterone levels: A systematic review.",
+    "first_author": "Roshanzamir F",
+    "year": 2017,
+    "journal": "International Journal of Reproductive BioMedicine",
+    "type": "systematic review",
+    "read": "full_text",
+    "finding_quote": "three participants reported feelings of irritability, nervousness, rapid heart rate, and headache.",
+    "funding_or_coi": "The authors declared no conflicts of interest."
+   },
+   {
+    "pmid": "38687644",
+    "doi": "10.1093/milmed/usae136",
+    "title": "Underreporting Supplements: A Case of Drug-induced Liver Injury Due to a Testosterone Booster.",
+    "first_author": "Manhas A",
+    "year": 2025,
+    "journal": "Military Medicine",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "drug-induced liver injury from the testosterone booster was determined to be the underlying etiology.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "35156875",
+    "doi": "10.1080/15563650.2022.2036751",
+    "title": "Relative safety and quality of various dietary supplement products U.S. Service Members ask about.",
+    "first_author": "Crawford C",
+    "year": 2022,
+    "journal": "Clinical Toxicology",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Eleven (26.8%) products had accurate labels; only eight of these had accurate labels plus no risky ingredients listed on the labels.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42639281",
+    "doi": "10.1155/tsm2/5919439",
+    "title": "Reducing the Risk of Unintentional Doping From Supplements: A Practical Guide for Athletes and Support Teams.",
+    "first_author": "Mancin L",
+    "year": 2026,
+    "journal": "Translational Sports Medicine",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Verify certification status and batch number before use.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "28044048",
+    "doi": "10.1542/peds.2016-1257",
+    "title": "Dietary Supplements and Young Teens: Misinformation and Access Provided by Retailers.",
+    "first_author": "Herriman M",
+    "year": 2017,
+    "journal": "Pediatrics",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "the American Academy of Pediatrics' recommendations against pediatric use of creatine and testosterone boosters",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "29562364",
+    "doi": "10.1210/jc.2018-00229",
+    "title": "Testosterone Therapy in Men With Hypogonadism: An Endocrine Society Clinical Practice Guideline.",
+    "first_author": "Bhasin S",
+    "year": 2018,
+    "journal": "The Journal of Clinical Endocrinology & Metabolism",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": "We recommend against starting T therapy in patients who are planning fertility in the near term or have any of the following conditions: breast or prostate cancer",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "25844073",
+    "doi": "10.1186/s12970-015-0078-7",
+    "title": "Three and six grams supplementation of d-aspartic acid in resistance trained men.",
+    "first_author": "Melville GW",
+    "year": 2015,
+    "journal": "Journal of the International Society of Sports Nutrition",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "a daily dose of six grams of d-aspartic acid decreased levels of total testosterone and free testosterone (D6), without any concurrent change in other hormones measured.",
+    "funding_or_coi": "The supplement was bought commercially. The authors declared no competing interests."
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "It raises testosterone by 42%",
+   "reality": "That number comes from one 12-day study in 2009. The paper doesn't say the men lifted or were put into groups at random, and later papers call them inactive. Six later trials in men who train found no rise over placebo.",
+   "sources": [
+    {
+     "pmid": "19860889",
+     "doi": "10.1186/1477-7827-7-120",
+     "title": "The role and molecular mechanism of D-aspartic acid in the release and synthesis of LH and testosterone in humans and rats.",
+     "first_author": "Topo E",
+     "year": 2009,
+     "journal": "Reproductive Biology and Endocrinology",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "after 12 days of D-Asp treatment, the levels of testosterone in the serum of the participants were significantly increased compared with basal levels.",
+     "funding_or_coi": "The authors declared no competing interests. The drink they tested was a commercial product sold in Italy for sperm quality."
+    },
+    {
+     "pmid": "28841667",
+     "doi": "10.1371/journal.pone.0182630",
+     "title": "The effects of d-aspartic acid supplementation in resistance-trained men over a three month training period: A randomised controlled trial.",
+     "first_author": "Melville GW",
+     "year": 2017,
+     "journal": "PLoS ONE",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "DAA supplementation is ineffective at changing testosterone levels, or positively affecting training outcomes.",
+     "funding_or_coi": "The authors declared no competing interests."
+    },
+    {
+     "pmid": "29893592",
+     "doi": "10.1123/ijsnem.2018-0076",
+     "title": "Short-Term d-Aspartic Acid Supplementation Does Not Affect Serum Biomarkers Associated With the Hypothalamic-Pituitary-Gonadal Axis in Male Climbers.",
+     "first_author": "Crewther B",
+     "year": 2019,
+     "journal": "International Journal of Sport Nutrition and Exercise Metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The DAA supplement did not significantly affect serum T, cFT, and luteinizing hormone levels.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Lifters just need a bigger dose",
+   "reality": "That was tested. Doubling the dose to 6 g a day didn't help men who lift. In one 2-week trial their testosterone fell by about 12.5%, and in a 12-week trial it didn't change.",
+   "sources": [
+    {
+     "pmid": "25844073",
+     "doi": "10.1186/s12970-015-0078-7",
+     "title": "Three and six grams supplementation of d-aspartic acid in resistance trained men.",
+     "first_author": "Melville GW",
+     "year": 2015,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "a daily dose of six grams of d-aspartic acid decreased levels of total testosterone and free testosterone (D6), without any concurrent change in other hormones measured.",
+     "funding_or_coi": "The supplement was bought commercially. The authors declared no competing interests."
+    },
+    {
+     "pmid": "28841667",
+     "doi": "10.1371/journal.pone.0182630",
+     "title": "The effects of d-aspartic acid supplementation in resistance-trained men over a three month training period: A randomised controlled trial.",
+     "first_author": "Melville GW",
+     "year": 2017,
+     "journal": "PLoS ONE",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "DAA supplementation is ineffective at changing testosterone levels, or positively affecting training outcomes.",
+     "funding_or_coi": "The authors declared no competing interests."
+    }
+   ]
+  },
+  {
+   "claim": "It works if your testosterone is low",
+   "reality": "Nobody has shown that. In 16 men who lift and took it, where they started made no difference, but their average levels were normal, so that doesn't test low testosterone. Ten overweight men who started near 300 ng/dL also saw no clear rise, though they took a mix and had no placebo group. If you think yours is low, see a doctor: guidelines call for two morning blood tests to confirm it.",
+   "sources": [
+    {
+     "pmid": "25844073",
+     "doi": "10.1186/s12970-015-0078-7",
+     "title": "Three and six grams supplementation of d-aspartic acid in resistance trained men.",
+     "first_author": "Melville GW",
+     "year": 2015,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No significant correlation between initial total testosterone levels and responsiveness to d-aspartic acid was observed (r = 0.10, P = 0.70).",
+     "funding_or_coi": "The supplement was bought commercially. The authors declared no competing interests."
+    },
+    {
+     "pmid": "28280794",
+     "doi": "10.29252/ijrm.15.1.1",
+     "title": "The putative effects of D-Aspartic acid on blood testosterone levels: A systematic review.",
+     "first_author": "Roshanzamir F",
+     "year": 2017,
+     "journal": "International Journal of Reproductive BioMedicine",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "exogenous D-Asp enhances testosterone levels in male animal's studies, whereas studies in human yielded inconsistent results.",
+     "funding_or_coi": "The authors declared no conflicts of interest."
+    },
+    {
+     "pmid": "29562364",
+     "doi": "10.1210/jc.2018-00229",
+     "title": "Testosterone Therapy in Men With Hypogonadism: An Endocrine Society Clinical Practice Guideline.",
+     "first_author": "Bhasin S",
+     "year": 2018,
+     "journal": "The Journal of Clinical Endocrinology & Metabolism",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "We recommend confirming the diagnosis by repeating the measurement of morning fasting total T concentrations.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36818957",
+     "doi": "10.17159/2078-516X/2020/v32i1a7426",
+     "title": "Testosterone boosters: a report of a supplement's misleading labelling claims.",
+     "first_author": "de Lange RW",
+     "year": 2020,
+     "journal": "South African Journal of Sports Medicine",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "The normal range of total testosterone levels for men (19–39 years) range from 2.67 ng/ml to 9.29 ng/ml.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It lowers estrogen, so you'll build more muscle",
+   "reality": "One 12-week trial did see estradiol, the main form of estrogen, drop by about 16%. The men gained no more muscle or strength than the placebo group.",
+   "sources": [
+    {
+     "pmid": "28841667",
+     "doi": "10.1371/journal.pone.0182630",
+     "title": "The effects of d-aspartic acid supplementation in resistance-trained men over a three month training period: A randomised controlled trial.",
+     "first_author": "Melville GW",
+     "year": 2017,
+     "journal": "PLoS ONE",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "DAA supplementation is ineffective at changing testosterone levels, or positively affecting training outcomes.",
+     "funding_or_coi": "The authors declared no competing interests."
+    }
+   ]
+  },
+  {
+   "claim": "It's \"clinically proven\", it says so on the label",
+   "reality": "Check what the proof is. A 2020 paper looked into one booster making that claim. The company's evidence came down to a rat study, a general review and the same 12-day study from 2009, which used a different product.",
+   "sources": [
+    {
+     "pmid": "36818957",
+     "doi": "10.17159/2078-516X/2020/v32i1a7426",
+     "title": "Testosterone boosters: a report of a supplement's misleading labelling claims.",
+     "first_author": "de Lange RW",
+     "year": 2020,
+     "journal": "South African Journal of Sports Medicine",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "The evidence of the small and short duration studies is insufficient to conclude that D-aspartic acid leads to a substantial and clinically significant increase in testosterone levels.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [],
+ "unsure": [
+  "SAFETY: status on the current WADA Prohibited List not confirmed. The list itself could not be opened by the researcher or by the second reader (site blocked). Płoszczyca 2023 (38201906, full text) calls D-aspartic acid a legal substance, but that is an author's remark, not the list. The page tells tested athletes to check it.",
+  "SAFETY: no EFSA, FDA or NIH ODS opinion or limit for D-aspartic acid turned up in web searches; Jędrejko 2023 (10.1080/87559129.2023.2238055, read as an abstract) says some of the booster ingredients it reviewed are unauthorized or novel foods in the EU but the abstract doesn't say which. EU legal status is open. The second reader also found no limit; a Polish list of supplement resolutions that might hold one could not be opened.",
+  "SAFETY: Willoughby 2013 side effects (3 men: irritability, nervousness, rapid heart rate, headache) are known only through Roshanzamir 2017, which doesn't say which group. Needs the full paper.",
+  "SAFETY: brain effects are open. No source ties D-aspartic acid supplements to seizures in people, so the page no longer gives seizure advice. What exists: Nicoletti 2020 (30730244, abstract) found stronger responses to brain stimulation in people with progressive MS at 2,660 mg a day for 4 weeks, and Punzo 2016 (26961959, abstract) found early brain cell death in mice bred to be unable to break D-aspartate down. Neither shows harm from the supplement. Roshanzamir 2017 (28280794, full text) says high amounts may cause oxidant stress and cell death in several tissues, and Santillo 2011 (21524945, abstract) saw oxidative stress in a gland of rats. None of it is about people taking the supplement, so it stays off the page.",
+  "Topo 2009 is not counted because the paper never says the groups were randomized (PubMed files it as a Controlled Clinical Trial). Counting it would make 7 trials, 6 without benefit: still none, still D. Its own statistics do show a treatment by day interaction, although Roshanzamir says between-group differences weren't analyzed.",
+  "LaMacchia: one trial with three records: a 2015 poster (interim, 9 people), the 2016 FASEB abstract (15 people, has the DOI, cited) and the 2017 full paper (European Journal of Sports and Exercise Science 5(3):34-41, no DOI or PMID, site blocked). Its strength gain is counted as none because only before-to-after numbers are given. If the full paper shows a between-group test, the count of what it found should change.",
+  "Willoughby 2013 and Crewther 2019 were read as abstracts only. Crewther says 'physical function' didn't respond without naming the tests, so it isn't counted for strength.",
+  "D'Aniello 2012 was read as an abstract plus Di Fiore 2019 and Usiello 2020 (full text). No placebo group is mentioned in any of them; the paper itself was blocked. The daily dose (2.6 g) and 60 men come from the table in Garolla 2021, which says it included only randomized trials, so the design is disputed until the paper is read.",
+  "GamalEl Din 2025 (mix) gives before-to-after numbers for the treated group only, for sperm and testosterone; the placebo results aren't in the abstract.",
+  "Bloomer 2015 (mix, 10 men, open label) is known through Roshanzamir 2017; the publisher's site was blocked and it isn't in PubMed.",
+  "Lak 2022 (body composition review, 5 trials) was read as an abstract; the site was blocked. Doses of 7.12 and 12 g in it don't match any trial of D-aspartic acid alone that we found.",
+  "Cortisol (Crewther 2019 and Płoszczyca 2023, no effect in both) and Endurance (LaMacchia, before-to-after only) were left out: few buyers look for them here.",
+  "The hidden-steroid and liver injury warning comes from the FDA's consumer page on bodybuilding products (fda.gov), opened 2026-12-31. No DOI or PMID, so it can't be listed as a source. It is about spiked products, not D-aspartic acid itself."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed search_articles",
+   "query": "\"d-aspartic acid\"[Title/Abstract] AND (testosterone OR athletes OR strength OR body composition), plus versions without NMDA",
+   "results": "All titles read; 5 randomized trials of D-aspartic acid alone, plus Topo 2009"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "(\"D-Aspartic Acid\"[MeSH] OR \"D-aspartic acid\") AND randomized or clinical trial AND supplementation",
+   "results": "10 hits; no extra trial of D-aspartic acid alone"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "D-aspartic acid or D-aspartate AND meta-analysis AND testosterone",
+   "results": "0 hits; two systematic reviews found by other searches (28280794, 37697053)"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "D-aspartic acid or D-aspartate AND sperm or infertility AND men",
+   "results": "6 hits; one placebo-controlled trial, of a mix (40248985)"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "D-aspartic acid AND coenzyme Q10 AND asthenozoospermia",
+   "results": "2 hits: Tirabassi 2015 (CoQ10 plus aspartic acid, no abstract) and a lab study"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "D-aspartic acid AND (liver injury OR hepatitis OR case report OR adverse); testosterone booster AND harms",
+   "results": "No case report naming D-aspartic acid; a search with seizure or epilepsy gave 101 hits, first 30 returned, and a tighter title search gave 11, all read as abstracts (lab work with labelled D-aspartate, or an enzyme named after it): no source found for a seizure risk; Manhas 2025 and Almaiman 2018 (PMC5870326) are liver cases on boosters. Almaiman's product was Animal Stak; its ingredient table wasn't readable"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "D-aspartic acid AND (pregnancy OR women OR drug interactions) AND supplementation",
+   "results": "3 hits, none relevant"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "aspartic acid AND calcium chelate AND testosterone",
+   "results": "0 hits, so the chelate form isn't on the page"
+  },
+  {
+   "tool": "Europe PMC",
+   "query": "title D-aspartic acid or D-aspartate AND supplementation or oral or trial AND human",
+   "results": "48 hits, all titles read; found Nicoletti 2020 (MS, brain stimulation only, not on the page)"
+  },
+  {
+   "tool": "OpenAlex search, get_work, list_citations",
+   "query": "D-aspartic acid testosterone; papers citing Willoughby 2013, Melville 2017 and D'Aniello 2012",
+   "results": "LaMacchia, Rodgers, Bloomer, Lak and Jędrejko; no further trial of D-aspartic acid alone"
+  },
+  {
+   "tool": "ClinicalTrials.gov search_trials",
+   "query": "D-aspartate; D-aspartic acid",
+   "results": "NCT03387046 (MS, stopped early, 7 people) and NCT03228524 (brain injury, status unknown); nothing for testosterone"
+  },
+  {
+   "tool": "WebSearch",
+   "query": "EFSA, FDA, ANSES, BfR, OPSS, WADA and Polish limits for D-aspartic acid",
+   "results": "No official limit or opinion found"
+  },
+  {
+   "tool": "retractions.py and OpenAlex resolve_references",
+   "query": "aspartic, D-aspart, Willoughby, testosterone; 22 DOIs",
+   "results": "No cited paper retracted"
+  }
+ ]
+}

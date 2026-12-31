@@ -1,0 +1,531 @@
+{
+ "slug": "gaba",
+ "checked": "2026-12-31",
+ "retracted": [
+  {
+   "pmid": "26227783",
+   "who": "Steenbergen 2015, 'GABA administration improves action selection processes'",
+   "in": "none of ours: cited and counted nowhere, and the Cognition row says out loud that it was retracted",
+   "effect_on_us": "None. Retraction Watch gives 5/25/2022, reasons 'Concerns/Issues about Data; Investigation by Company/Institution; Unreliable Results', and PubMed carries the retraction notice (Sci Rep 2022;12:8805). Excluding it is correct."
+  },
+  {
+   "pmid": "25869158",
+   "who": "Steenbergen 2015, tVNS and action cascading, same group",
+   "in": "none of ours",
+   "effect_on_us": "None. Not a GABA supplement trial; listed only to show the Leiden retractions were checked."
+  },
+  {
+   "pmid": "none",
+   "who": "PubMed query '(GABA[tiab] OR aminobutyric[tiab]) AND (hasretractionin OR hasexpressionofconcernin) AND humans[mh]' returned 11 records",
+   "in": "none of ours",
+   "effect_on_us": "None. Apart from the two above, all 11 are gabapentin, pregabalin, baclofen, animal or brain-imaging papers. No retracted or flagged oral GABA supplement trial sits inside Hepsomali 2020, the USP review, or any hand count on this page."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "29856155",
+   "doi": "10.3988/jcn.2018.14.3.291",
+   "how": "full_text",
+   "for": "Falling Asleep, Sleep Quality, Daytime Grogginess",
+   "confirms": true,
+   "note": "Sleep latency group-by-time F(1,38)=7.510, p=0.009; GABA 13.4 to 5.7 min, placebo 7.0 to 15.2. Questionnaire scores improved within the GABA group with no between-group effect, as the file says. Adverse events: 3 of 30 on GABA, 1 of 10 on placebo."
+  },
+  {
+   "pmid": "33041752",
+   "doi": "10.3389/fnins.2020.00923",
+   "how": "full_text",
+   "for": "all sleep, stress and anxiety rows",
+   "confirms": true,
+   "note": "14 placebo-controlled trials; 'limited evidence for stress and very limited evidence for sleep'; 11 of 14 had an industry-employed author. Tables 1 and 2 support the dose figures, the tea figure and the Yamatsu 2015 trend."
+  },
+  {
+   "pmid": "34444905",
+   "doi": "10.3390/nu13082742",
+   "how": "full_text",
+   "for": "Blood Pressure, dosing, safety, upper limit, myths",
+   "confirms": false,
+   "note": "Confirms 18 g for 4 days, 120 mg for 12 weeks, the 600 to 750 mg label range, Health Canada's 50 to 3,000 mg, the 16-fold efflux, EFSA 2009 and the 86-person trial with higher readings. It does NOT support 'capsules of pure GABA have not reproduced it': three purified-GABA oral trials at 80 mg/day lowered BP about 5 percent (finding F1)."
+  },
+  {
+   "pmid": "31143310",
+   "doi": "10.14740/jocmr3817",
+   "how": "full_text",
+   "for": "Muscle Mass",
+   "confirms": true,
+   "note": "Verbatim: whole body fat-free mass 'WP: 146 +/- 207 g vs. WP + GABA: 1,340 +/- 443 g; P < 0.05' and arm and leg lean mass 'WP: 586 +/- 265 g vs. WP + GABA: 765 +/- 164 g; P = 0.58'. Both numbers on the page are exact."
+  },
+  {
+   "pmid": "40507139",
+   "doi": "10.3390/nu17111870",
+   "how": "full_text",
+   "for": "Stress, Cognition, Anxiety",
+   "confirms": true,
+   "note": "Confusion 42.00 vs 45.63 (p=0.040), fatigue 35.77 vs 41.48 (p=0.048), total game score 1170.66 vs 1075.16 (p=0.006), map awareness ns, 'No significant differences were observed in the other parameters' (so tension-anxiety was null). 8 participants analysed."
+  },
+  {
+   "pmid": "42197028",
+   "doi": "10.3390/nu18101569",
+   "how": "full_text",
+   "for": "forms, GABA with L-theanine or herbs; Anxiety groups",
+   "confirms": true,
+   "note": "The tablet was '250 mg of gamma-aminobutyric acid (GABA) and 50 mg of a dry extract ... of Melissa officinalis', three times daily, 18 completers, Role Limitations-Emotional p=0.009. The page's lemon balm description is right."
+  },
+  {
+   "pmid": "19590713",
+   "doi": "10.3164/jcbn.09-04",
+   "how": "abstract",
+   "for": "Blood Pressure counted_trials",
+   "confirms": true,
+   "note": "Both the GABA drink and the GABA-free drink lowered BP in the hypertensive group (systolic -7.6 and -5.5 mmHg), so counting it as 'none' for GABA is right."
+  },
+  {
+   "pmid": "30263304",
+   "doi": "10.1007/s10068-016-0076-9",
+   "how": "abstract",
+   "for": "Falling Asleep, Sleep Quality",
+   "confirms": true,
+   "note": "PMC holds no full text for this paper (publisher withheld), so the count rests on the abstract plus Hepsomali's table, which is what studies_basis says."
+  },
+  {
+   "pmid": "12627188",
+   "doi": "10.1038/sj.ejcn.1601555",
+   "how": "abstract",
+   "for": "Blood Pressure",
+   "confirms": true,
+   "note": "17.4 +/- 4.3 mmHg systolic and 7.2 +/- 5.7 diastolic, single-blind, 39 people; systolic differed from placebo at p < 0.05. Quoted correctly."
+  },
+  {
+   "pmid": "42011235",
+   "doi": "10.1016/j.toxrep.2026.102249",
+   "how": "abstract",
+   "for": "safety, pregnancy",
+   "confirms": true,
+   "note": "OECD 421 rat study to 2,500 mg/kg/day, no reproductive or developmental effects; all five authors work for Pharma Foods International, which the unsure line records."
+  },
+  {
+   "pmid": "40185824",
+   "doi": "10.1038/s41598-025-95751-y",
+   "how": "full_text",
+   "for": "Liver Injury, side effects",
+   "confirms": true,
+   "note": "Second reader. 30 of 33 with side effects; 9 with raised AST; one sevenfold AST and ALT rise at 200 mg a day, probably related; no placebo."
+  },
+  {
+   "pmid": "34635547",
+   "doi": "10.1136/bmjdrc-2021-002442",
+   "how": "full_text",
+   "for": "Liver Injury",
+   "confirms": true,
+   "note": "Second reader. Six men, up to 1,200 mg, 11 days, ALT and AST unaffected. Cites 3 g causing mild transaminase rises in 2 percent."
+  },
+  {
+   "pmid": "26870683",
+   "doi": "10.1016/j.jtcme.2014.11.022",
+   "how": "full_text",
+   "for": "Blood Pressure, Liver Injury",
+   "confirms": true,
+   "note": "Second reader. Clinic and evening readings no different, morning home readings lower. Liver tests flat. Potassium also differed between rices."
+  },
+  {
+   "pmid": "19590713",
+   "doi": "10.3164/jcbn.09-04",
+   "how": "full_text",
+   "for": "Blood Pressure, Liver Injury",
+   "confirms": true,
+   "note": "Second reader. -7.6 against -5.5 mmHg, not different. AST and ALT did not rise."
+  },
+  {
+   "pmid": "26579797",
+   "doi": "10.1097/MD.0000000000001807",
+   "how": "full_text",
+   "for": "Blood Pressure",
+   "confirms": true,
+   "note": "Second reader. No difference between breads. GABA bread also had ACE-inhibiting peptides."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/blood-pressure/plain_english",
+   "now": "Capsules of pure GABA have not reproduced it, and it is not a substitute for blood pressure medicine.",
+   "should_be": "The one trial that gave a big capsule dose, 1,500 mg a day, was done in people who did not have high blood pressure and found nothing, so this is not a substitute for blood pressure medicine.",
+   "why": "Purified GABA at 80 mg a day, given as tablets, did lower readings about 5 percent in people with mild high blood pressure, so the split is by dose and population, not by form.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "34444905",
+     "doi": "10.3390/nu13082742",
+     "quote": "A significant but transient change in BP was observed (-5%; p < 0.01) in subjects receiving GABA compared to those in the placebo group."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/blood-pressure/grade_reason",
+   "now": "The trials that gave purified GABA in a capsule, including the largest and longest one, found nothing, and one trial found readings slightly higher on GABA.",
+   "should_be": "None of it is pooled, none of the tablet trials is indexed on PubMed, the largest capsule trial was in people without high blood pressure and found nothing, and one trial found readings slightly higher on GABA.",
+   "why": "The current sentence is contradicted by the row's own studies_basis and by the USP review, which describes 80 mg a day of purified GABA lowering readings in three separate studies.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "34444905",
+     "doi": "10.3390/nu13082742",
+     "quote": "An intake of 80 mg/day of GABA was associated with a significant reduction of the BP in adults with mild hypertension, and no adverse effects were reported."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/blood-pressure/groups/1/finding",
+   "now": "The two best-run trials of purified GABA, at 1,500 mg a day for 95 days and 200 mg for 90 days, found no blood pressure effect.",
+   "should_be": "The two best-run capsule trials, at 1,500 mg a day for 95 days and 200 mg for 90 days, found nothing, but neither enrolled people for high blood pressure. The Japanese tablet trials at 80 mg a day, in people with raised readings, did lower them.",
+   "why": "Fixes both the form claim and the group mismatch: de Bie 2023 enrolled adults with prediabetes and a BMI of 25 or more, not raised blood pressure.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "37495019",
+     "doi": "10.1016/j.ajcnut.2023.07.017",
+     "quote": "52 individuals with prediabetes (classified by impaired glucose tolerance and/or impaired fasting glucose), aged 50 to 70 y with a body mass index >=25 kg/m2"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/anxiety/sources (PMID 22203366) finding_quote, and myths/4/sources (PMID 22203366) finding_quote",
+   "now": "Tension/anxiety, arousal, and relaxation scores-not significant",
+   "should_be": "Move this quote to a Hepsomali 2020 source entry (PMID 33041752, doi 10.3389/fnins.2020.00923, read full_text). Keep Yoto 2012 with a quote from its own abstract.",
+   "why": "The sentence is a cell of Table 2 of the review, not text from the Yoto abstract the file attributes it to; Yoto's abstract instead says the brain-wave effect 'corresponded with the results of the POMS scores'.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "33041752",
+     "doi": "10.3389/fnins.2020.00923",
+     "quote": "Yoto et al. (2012) ... Tension/anxiety, arousal, and relaxation scores-not significant"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows/falling-asleep/real_life",
+   "now": "Call it a few minutes sooner, in people who already take a while to drop off. We want 10 minutes before we call it noticeable, and the best measured result here was about 8.",
+   "should_be": "Call it a few minutes sooner, in people who already take a while to drop off. In the best trial the GABA group dropped about 8 minutes while the dummy pill group got about 8 minutes worse, so the gap looks bigger than 8; we read it conservatively because that group started from a quicker baseline. Our line for noticeable is 10 minutes.",
+   "why": "The page judges the size against our 10-minute line using only the within-group drop, while the significant test in the trial is the group-by-time contrast, which is about 16 minutes.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "29856155",
+     "doi": "10.3988/jcn.2018.14.3.291",
+     "quote": "Sleep latency 7.0+/-4.9 15.2+/-24.6 13.4+/-15.7 5.7+/-6.2 ns 7.510 (0.009)"
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "where": "rows/stress/sources (PMID 16971751) type, and myths/4/sources (PMID 16971751) type",
+   "now": "RCT",
+   "should_be": "other",
+   "why": "PubMed types Abdou 2006 as a Clinical Trial and the review records experiment 1 as a controlled crossover with no randomization stated; the file already keeps it out of the count.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "33041752",
+     "doi": "10.3389/fnins.2020.00923",
+     "quote": "Abdou et al. (2006) Experiment 1 ... Controlled, crossover"
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "where": "rows/blood-pressure/sources (add one)",
+   "now": "The group 'People with normal blood pressure' cites no source for the healthy-young-men tablet result.",
+   "should_be": "Add Okita 2009, PMID 19483370, doi 10.2114/jpa2.28.101, RCT, read abstract, quote 'There was no significant difference between the vegetable and control tablet trials in stroke volume, cardiac output, total peripheral resistance, systolic or diastolic blood pressure'.",
+   "why": "Every statement a visitor reads needs a source that was opened; this one was verified on PubMed in this sitting.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "19483370",
+     "doi": "10.2114/jpa2.28.101",
+     "quote": "There was no significant difference between the vegetable and control tablet trials in stroke volume, cardiac output, total peripheral resistance, systolic or diastolic blood pressure"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "SAFETY: there is no human pregnancy or breastfeeding data of any kind. The only ",
+   "verdict": "accept",
+   "note": "Correct as written. The USP review states no human pregnancy or lactation data and advises caution because GABA raises growth hormone and prolactin; the only new study is the 2026 OECD 421 rat work by Pharma Foods staff. 'Skip it' is the right line and is what official sources support."
+  },
+  {
+   "line": "SAFETY: the one serious adverse report found in a national database (a 23-year-o",
+   "verdict": "accept",
+   "note": "Leaving the single Canada Vigilance report out of side effects is defensible: the patient was also taking 5-HTP and a multi-ingredient product and USP itself says the role of GABA is uncertain. A one-clause mention would also be honest; either way a visitor is not misled."
+  },
+  {
+   "line": "The USP review states a no-adverse-effect level of 5 mg per kg a day for the 28-",
+   "verdict": "settled",
+   "note": "The USP review's '5 mg GABA/kg body weight per day' NOAEL contradicts its own account of the 28-day (200 mg/kg) and 90-day (2,500 mg/kg) studies and the 2026 OECD 421 study (2,500 mg/kg/day, no effects). It is an error in the review. Citing no NOAEL figure is right."
+  },
+  {
+   "line": "Guimarães 2024 and de Medeiros Pires 2025 look like the same Brazilian trial rep",
+   "verdict": "accept",
+   "note": "The overlap is real and cannot be resolved from the two papers: same group, same 200 mg for 90 days, same population, 30 and 26 women. No row double counts, so the grades hold; the participant totals may overlap, which the file already says."
+  },
+  {
+   "line": "Yoto 2012's abstract says the brain-wave effect 'corresponded with the results o",
+   "verdict": "matters",
+   "note": "Still open and it feeds finding F3. Yoto's full text is paywalled (Springer; doi.org does not resolve in this session), so the null tension and anxiety result is the review's extraction, not the paper's words. The quote must be attributed to the review."
+  },
+  {
+   "line": "Byun 2018: the only clear between-group result is the group-by-time test for sle",
+   "verdict": "settled",
+   "note": "I read Byun in full: the only between-group result is the sleep latency interaction (p=0.009); PSQI total, its components and ISI improved within the GABA group with no group effect and no interaction. Following the paper's tables rather than the reviews' summaries is correct."
+  },
+  {
+   "line": "About nine blood pressure trials (Kajimoto's three fermented milk and tablet stu",
+   "verdict": "matters",
+   "note": "Confirmed that about nine blood pressure trials exist only inside the USP review, so the count is rightly a floor. But those same trials include three of purified GABA at 80 mg a day that lowered readings, which the row currently denies: finding F1 and changes c1 to c3."
+  },
+  {
+   "line": "Yamatsu 2013 and 2015, Kanehira 2011, Okada 2000, Yoshida 2015, Fujibayashi 2008",
+   "verdict": "accept",
+   "note": "Reading these through Hepsomali 2020 is unavoidable (small Japanese journals, mostly not in PMC) and the file says so. Leaving Yamatsu 2013 out of every count because it has no placebo comparison follows the rubric."
+  },
+  {
+   "line": "Steenbergen 2015 ('GABA administration improves action selection processes', 800",
+   "verdict": "settled",
+   "note": "Verified: Retraction Watch gives 25 May 2022 with data concerns and an institutional investigation, and PubMed carries the notice. It is cited nowhere. Whether the Cognition row should also name the shared authorship with Leonte 2018 is a judgement call; the row already tells the visitor the trial was retracted."
+  },
+  {
+   "line": "Hinton 2019 (GABA oolong tea, 30 students) is described by its own authors as a ",
+   "verdict": "settled",
+   "note": "Hinton 2019's own abstract says 'we aimed to measure the effects of GABA-fortified tea consumption on heart rate variability and stress in 30 participants using a pre-post cohort study design', so excluding it from every count and using it only for the tea form is right."
+  },
+  {
+   "line": "Conflicts of interest run through this whole literature: Pharma Foods Internatio",
+   "verdict": "accept",
+   "note": "True and well handled: every affected row names the conflict in grade_reason or plain_english, and Hepsomali's own risk-of-bias section records the 11 of 14 figure. Nothing further can be done about it."
+  },
+  {
+   "line": "Whether the Daytime Grogginess safety row earns its place on one trial's side ef",
+   "verdict": "accept",
+   "note": "The row earns its place. Grogginess is the first thing a buyer of a sleep supplement worries about, the rubric allows Likely Safe on one to three trials that measured the harm directly, and the row says plainly that next-day performance has never been tested."
+  },
+  {
+   "line": "Blood Glucose was considered and left off: the only real evidence is one 95-day ",
+   "verdict": "accept",
+   "note": "Agreed, leave Blood Glucose off. The only evidence is de Bie 2023 (null primary outcome in 52 adults with prediabetes) and the functional bread trial, and almost nobody buys GABA for blood sugar; a D row would add nothing a visitor needs. The null is already used elsewhere on the page."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.tandfonline.com/doi/full/10.1080/19390211.2024.2308262",
+   "would_settle": "Whether Guimaraes 2024's sleep efficiency, negative affect and DASS depression results are between-group (GABA vs placebo) or within-group only. This decides whether Sleep Quality stays C (mixed) or becomes D (none), and whether Stress keeps its third counted benefit.",
+   "matters": true
+  },
+  {
+   "url": "https://doi.org/10.1016/j.bandc.2017.11.004",
+   "would_settle": "The dose and sample size of Leonte 2018 ('800 mg in 30 young adults'), which no tool result in this sitting confirms. Host does not resolve from this session, so it needs an allowed network domain or another copy.",
+   "matters": false
+  }
+ ],
+ "grades": "All hold as graded, with one open case: Sleep Quality C becomes D (effect none) if Guimaraes 2024's sleep result turns out to be within-group only, since Byun, de Bie and Yamatsu 2015 are all null between groups and Yamatsu 2016's own sleep score was a trend. Blood Pressure stays C, but for the reasons in change c2, not the form claim it gives now. My blind B for Blood Pressure gives way to compare.py: every B on that claim has a pooled number and GABA has none.",
+ "decisions": [
+  {
+   "id": "F1",
+   "verdict": "confirmed",
+   "why": "The USP review describes 80 mg a day of plain GABA tablets lowering readings about 5 percent. The fix is in the row.",
+   "evidence_pmids": [
+    "34444905"
+   ]
+  },
+  {
+   "id": "F2",
+   "verdict": "confirmed",
+   "why": "De Bie enrolled people for prediabetes, not raised readings. The nulls now sit in their own group.",
+   "evidence_pmids": [
+    "37495019",
+    "40345658"
+   ]
+  },
+  {
+   "id": "F3",
+   "verdict": "confirmed",
+   "why": "The quote is a cell of Hepsomali's table and is now credited to that review.",
+   "evidence_pmids": [
+    "33041752",
+    "22203366"
+   ]
+  },
+  {
+   "id": "F4",
+   "verdict": "confirmed",
+   "why": "Yamatsu 2016 is a split and Guimaraes 2024 never states a win over placebo in its abstract. See Sleep Quality.",
+   "evidence_pmids": [
+    "30263304",
+    "38321713"
+   ]
+  },
+  {
+   "id": "F5",
+   "verdict": "confirmed",
+   "why": "Byun: 13.4 to 5.7 minutes against 7.0 to 15.2, interaction p=0.009. The row gives both sides.",
+   "evidence_pmids": [
+    "29856155"
+   ]
+  },
+  {
+   "id": "F6",
+   "verdict": "confirmed",
+   "why": "The Leonte abstract gives no dose or number of people, and the page now gives neither.",
+   "evidence_pmids": [
+    "29222993"
+   ]
+  },
+  {
+   "id": "F7",
+   "verdict": "partly",
+   "why": "The finding holds, but the fix had only been made in some places. Abdou, the USP review and Gurley were still typed RCT or systematic review in forms, safety and myths. All are now 'other'.",
+   "evidence_pmids": [
+    "16971751",
+    "34444905",
+    "39197876"
+   ]
+  },
+  {
+   "id": "F8",
+   "verdict": "confirmed",
+   "why": "Okita 2009 is a source on the row.",
+   "evidence_pmids": [
+    "19483370"
+   ]
+  },
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Applied in substance: the row leads with plain GABA at 80 mg and no longer says capsules failed.",
+   "evidence_pmids": [
+    "34444905"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "Applied in substance in grade_reason. A PubMed search found no pooled analysis of GABA and blood pressure.",
+   "evidence_pmids": [
+    "34444905"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "Applied in groups.",
+   "evidence_pmids": [
+    "37495019",
+    "34444905"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "Same as F3.",
+   "evidence_pmids": [
+    "33041752"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "Same as F5.",
+   "evidence_pmids": [
+    "29856155"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "partly",
+   "why": "Done in the Stress row but not in myths until now.",
+   "evidence_pmids": [
+    "16971751"
+   ]
+  },
+  {
+   "id": "c7",
+   "verdict": "confirmed",
+   "why": "Same as F8.",
+   "evidence_pmids": [
+    "19483370"
+   ]
+  },
+  {
+   "id": "Sleep Quality",
+   "verdict": "confirmed",
+   "why": "D holds. Four of six trials found nothing and two found one item each, so two-thirds are null, with no pooled benefit. That is none, so D. If the paywalled Guimaraes trial turned out to be a real win over placebo it would be four of seven, which is mixed and C.",
+   "evidence_pmids": [
+    "29856155",
+    "37495019",
+    "26052150",
+    "30263304",
+    "33041752",
+    "38321713"
+   ]
+  },
+  {
+   "id": "Blood Pressure",
+   "verdict": "confirmed",
+   "why": "C holds against the blind B. Five lower, one split, two none, one higher, no pooled number: low consistency, so C. Counting only plain tablets leaves under four trials, also C. Read Nishimura, Tanaka and Becerra-Tomas in full: none and split are right. Added that seven of nine used foods and that some differed in more than GABA.",
+   "evidence_pmids": [
+    "12627188",
+    "19811362",
+    "26870683",
+    "26579797",
+    "19590713",
+    "34444905"
+   ]
+  },
+  {
+   "id": "Side-effect counts",
+   "verdict": "confirmed",
+   "why": "Byun: 3 of 30 on GABA (four symptoms) and 1 of 10 on placebo.",
+   "evidence_pmids": [
+    "29856155"
+   ]
+  },
+  {
+   "id": "Alcohol",
+   "verdict": "partly",
+   "why": "The product was a rice extract, and men went the other way (less sedated). Both are now said.",
+   "evidence_pmids": [
+    "26010143"
+   ]
+  },
+  {
+   "id": "Memory",
+   "verdict": "confirmed",
+   "why": "The seaweed trial did better on memory tests than placebo after 6 weeks. One trial, so Cognition stays D.",
+   "evidence_pmids": [
+    "30008787"
+   ]
+  },
+  {
+   "id": "Phenibut",
+   "verdict": "confirmed",
+   "why": "21 to 1,164 mg, more than 80 cases of coma and death, and not permitted all match the abstracts.",
+   "evidence_pmids": [
+    "34550038",
+    "39197876"
+   ]
+  },
+  {
+   "id": "Liver enzymes",
+   "verdict": "partly",
+   "why": "The page understated it. Full text: no placebo, 9 of 33 with raised AST, and one sevenfold rise at 200 mg a day reported as a serious reaction probably related to GABA, normal within days of stopping. Added a Liver Injury row at Caution, with the counter-evidence, and reworded the safety text.",
+   "evidence_pmids": [
+    "40185824",
+    "34635547",
+    "19590713",
+    "26870683"
+   ]
+  }
+ ]
+}

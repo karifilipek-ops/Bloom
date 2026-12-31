@@ -1,0 +1,2453 @@
+{
+ "slug": "nmn",
+ "name": "NMN",
+ "updated": "2026-12-31",
+ "rubric": "1.3",
+ "status": "reviewed",
+ "one_liner": "Skip it for now. NMN reliably raises NAD+ in your blood, but in trials that hasn't turned into more strength, better endurance or lower blood sugar, and we found no human trial of whether it helps people live longer. It looks safe over a few months at modest doses, but bottles don't always contain what they claim.",
+ "rows": [
+  {
+   "id": "nad-levels",
+   "claim": "NAD Levels",
+   "type": "benefit",
+   "applies_to": "A blood test, not a benefit you'd feel",
+   "effect": "large",
+   "direction": "improves",
+   "studies": 11,
+   "studies_basis": "Counted by hand: randomized trials with a control group that measured NAD+ in blood and reported how the groups compared, or a rise in the NMN group of a placebo-controlled trial. 10 rose, 1 didn't. Pencina 2023 (J Gerontol), Morifuji 2024 and Igarashi 2026 were read as abstracts. Left out: Katayoshi 2023 (NAD+ was too low to measure in its samples) and Nakajima 2025 (its abstract gives no comparison with placebo). Yi 2023, Kuerec 2024 and Kuerec 2026 are the same trial, counted once. The number of people in Igarashi 2026 isn't in its abstract, so there's no total.",
+   "counted_trials": [
+    {
+     "pmid": "41540253",
+     "who": "Christen 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "36482258",
+     "who": "Yi 2023",
+     "result": "benefit"
+    },
+    {
+     "pmid": "35927255",
+     "who": "Igarashi 2022",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Igarashi 2026 (DOI 10.1038/s41514-026-00482-7)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "35479740",
+     "who": "Okabe 2022",
+     "result": "benefit"
+    },
+    {
+     "pmid": "38789831",
+     "who": "Morifuji 2024",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33888596",
+     "who": "Yoshino 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "36740954",
+     "who": "Pencina 2023 (JCEM)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "35182418",
+     "who": "Pencina 2023 (J Gerontol)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40746868",
+     "who": "Pencina 2025",
+     "result": "benefit"
+    },
+    {
+     "pmid": "35821806",
+     "who": "Huang 2022",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "A",
+   "grade_override": null,
+   "grade_reason": "10 of 11 trials found more NAD+ in the blood, often about double. The A is only for that blood test. It doesn't mean NMN slows aging or gives you energy.",
+   "safety_label": null,
+   "effect_number": "Whole-blood NAD+ vs placebo after 14 days: +43.1 µM (95% CI 32.7 to 53.4) on NMN 1,000 mg a day, about 2-fold (Christen 2026). Serum NAD+/NADH at 60 days: placebo 8.11 to 11.8 nM; 300 mg 11.8 to 32.6; 600 mg 7.95 to 45.3; 900 mg 10.5 to 48.5 (Yi 2023). Null: +38% vs +14.3%, p = 0.40 (Huang 2022).",
+   "real_life": "A NAD test will likely look better within two weeks on 1,000 mg a day. You can't feel that number, and trials that raised it mostly found no change in how people performed.",
+   "groups": [
+    {
+     "group": "Inside muscle",
+     "finding": "In 25 women with prediabetes, 10 weeks of NMN raised NAD+ in blood cells but not in muscle. In 30 overweight adults, 4 weeks at 2,000 mg a day didn't raise it in muscle either."
+    },
+    {
+     "group": "Higher doses",
+     "finding": "In one 60-day trial, 600 and 900 mg raised it more than 300 mg did, but 900 mg did little more than 600 mg."
+    },
+    {
+     "group": "After you stop",
+     "finding": "In a 12-week trial, levels were back to where they started 4 weeks after the last dose."
+    },
+    {
+     "group": "Compared with NR",
+     "finding": "In a 14-day trial of 65 people, NMN and NR raised it by about the same amount at 1,000 mg a day."
+    }
+   ],
+   "dose": "250 to 2,000 mg a day",
+   "duration": "2 to 24 weeks",
+   "plain_english": "NMN does raise NAD+ in your blood. It's the one thing it does reliably. But that's a lab number, not a benefit: a higher level hasn't clearly led to more strength, energy or endurance. In both trials here that looked inside muscle, NAD+ didn't clearly go up.",
+   "sources": [
+    {
+     "pmid": "41540253",
+     "doi": "10.1038/s42255-025-01421-8",
+     "title": "The differential impact of three different NAD+ boosters on circulatory NAD and microbial metabolism in humans.",
+     "first_author": "Christen S",
+     "year": 2026,
+     "journal": "Nat Metab",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "14 days of supplementation with NR and NMN, but not Nam, comparably increases circulatory NAD+ concentrations in healthy adults.",
+     "funding_or_coi": "Run by Nestlé Research."
+    },
+    {
+     "pmid": "36482258",
+     "doi": "10.1007/s11357-022-00705-1",
+     "title": "The efficacy and safety of β-nicotinamide mononucleotide (NMN) supplementation in healthy middle-aged adults: a randomized, multicenter, double-blind, placebo-controlled, parallel-group, dose-dependent clinical trial.",
+     "first_author": "Yi L",
+     "year": 2023,
+     "journal": "Geroscience",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Blood NAD concentrations were statistically significantly increased among all NMN-treated groups at day 30 and day 60 when compared to both placebo and baseline",
+     "funding_or_coi": "Co-sponsored by two NMN makers, Aba Chemicals and Abinopharm."
+    },
+    {
+     "pmid": null,
+     "doi": "10.1038/s41514-026-00482-7",
+     "title": "Sustained NAD⁺ augmentation by high-dose nicotinamide mononucleotide supplementation in older adults: a 24-week randomized, double-blind, placebo-controlled trial",
+     "first_author": "Igarashi M",
+     "year": 2026,
+     "journal": "npj Aging",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "oral high-dose NMN supplementation significantly increased concentrations of NAD⁺ and related metabolites",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35479740",
+     "doi": "10.3389/fnut.2022.868640",
+     "title": "Oral Administration of Nicotinamide Mononucleotide Is Safe and Efficiently Increases Blood Nicotinamide Adenine Dinucleotide Levels in Healthy Subjects.",
+     "first_author": "Okabe K",
+     "year": 2022,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "NAD+ levels were significantly increased in the NMN-treated group at 4-, 8-, 12 weeks, and then returned to basal levels after 16 weeks",
+     "funding_or_coi": "Mitsubishi Corporation Life Sciences employees among the authors."
+    },
+    {
+     "pmid": "33888596",
+     "doi": "10.1126/science.abe9985",
+     "title": "Nicotinamide mononucleotide increases muscle insulin sensitivity in prediabetic women.",
+     "first_author": "Yoshino M",
+     "year": 2021,
+     "journal": "Science",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Basal NAD+ content in PBMCs increased after 10 weeks of NMN treatment, but did not change after placebo treatment",
+     "funding_or_coi": "NMN supplied by Oriental Yeast."
+    },
+    {
+     "pmid": "36740954",
+     "doi": "10.1210/clinem/dgad027",
+     "title": "Nicotinamide Adenine Dinucleotide Augmentation in Overweight or Obese Middle-Aged and Older Adults: A Physiologic Study.",
+     "first_author": "Pencina KM",
+     "year": 2023,
+     "journal": "J Clin Endocrinol Metab",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "NAD levels in the skeletal muscle did not change significantly from baseline.",
+     "funding_or_coi": "Funded by Metro International Biotech, which makes the product tested."
+    }
+   ],
+   "counter_evidence": "One 60-day trial of 66 people found the rise wasn't clearly bigger than on placebo. And a higher level doesn't necessarily bring a health benefit.",
+   "counter_sources": [
+    {
+     "pmid": "35821806",
+     "doi": "10.3389/fragi.2022.851698",
+     "title": "A Multicentre, Randomised, Double Blind, Parallel Design, Placebo Controlled Study to Evaluate the Efficacy and Safety of Uthever (NMN Supplement), an Orally Administered Supplementation in Middle Aged and Older Adults.",
+     "first_author": "Huang H",
+     "year": 2022,
+     "journal": "Front Aging",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The analysis of the data obtained in this study did not find any statistically significant changes in efficacy outcomes between the active and placebo groups.",
+     "funding_or_coi": "Tested the branded NMN product Uthever."
+    },
+    {
+     "pmid": "42514320",
+     "doi": "10.3390/nu18142251",
+     "title": "Safety and Metabolism-Related Outcomes of Oral Nicotinamide Mononucleotide Supplementation in Adults: A Systematic Review and Meta-Analysis.",
+     "first_author": "Yang W",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "improvements in circulating NAD+ concentrations do not necessarily translate into clinically meaningful benefits across multiple metabolic endpoints",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "endurance",
+   "claim": "Endurance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 4,
+   "studies_basis": "Counted by hand: placebo-controlled trials that measured aerobic fitness or running performance. Six-minute walk tests are counted under Physical Function. Nishimura 2025 was read as an abstract. The number of runners in Nishimura 2025 isn't in its abstract, so there's no total. Abe 2026 also found no exercise benefit but its authors don't call it a confirmed randomized trial, so it's left out.",
+   "counted_trials": [
+    {
+     "pmid": "34238308",
+     "who": "Liao 2021",
+     "result": "split"
+    },
+    {
+     "pmid": "36740954",
+     "who": "Pencina 2023 (JCEM)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Nishimura 2025 (DOI 10.7600/jpfsm.2024.049)",
+     "result": "none"
+    },
+    {
+     "pmid": "41651893",
+     "who": "Zhao 2026",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "3 of 4 trials found no gain. The fourth improved one lab measure but not top fitness or peak power. A 2026 review was kinder, but it mixed walking tests in with fitness tests.",
+   "safety_label": null,
+   "effect_number": "Zhao 2026, one 300 mg dose: 940 s to exhaustion vs 957 s on placebo, p = 0.578; VO2max p = 0.508. Liao 2021, 300 to 1,200 mg for 6 weeks: better at the first ventilatory threshold at 600 and 1,200 mg, no difference in VO2max or peak power. Network meta-analysis of aerobic tests including the 6-minute walk (Gao 2026): high dose SMD 1.02 (95% CI 0.43 to 1.60), medium 0.66 (0.09 to 1.23).",
+   "real_life": "In a treadmill test to the limit, students who took 300 mg an hour before lasted 940 seconds. Those on placebo lasted 957.",
+   "groups": [
+    {
+     "group": "Runners in training",
+     "finding": "In 48 recreational runners, 600 and 1,200 mg a day for 6 weeks helped them use more oxygen at an easy-to-moderate pace. Their top fitness and peak power were no better than on placebo."
+    },
+    {
+     "group": "Track athletes",
+     "finding": "500 mg a day for 8 weeks didn't improve lactate-test running speeds in male college athletes."
+    },
+    {
+     "group": "Older or heavier adults",
+     "finding": "In 30 overweight adults aged 45 and up, 2,000 mg a day for 4 weeks didn't change aerobic fitness."
+    }
+   ],
+   "dose": "300 mg once, or 300 to 2,000 mg a day",
+   "duration": "One dose, or 4 to 8 weeks",
+   "plain_english": "Don't count on NMN for cardio. The best-known study, in recreational runners, found better oxygen use at an easier pace, but no change in top fitness or peak power. The other three trials found nothing. We didn't find any trial that timed a race.",
+   "sources": [
+    {
+     "pmid": "34238308",
+     "doi": "10.1186/s12970-021-00442-4",
+     "title": "Nicotinamide mononucleotide supplementation enhances aerobic capacity in amateur runners: a randomized, double-blind study.",
+     "first_author": "Liao B",
+     "year": 2021,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "there was no difference in VO2max, O2-pulse, VO2 related to work rate, and peak power after the 6 week treatment from baseline in any of these groups",
+     "funding_or_coi": "NMN supplied by GeneHarbor (Hong Kong) Biotechnologies."
+    },
+    {
+     "pmid": "41651893",
+     "doi": "10.1038/s41598-025-34191-0",
+     "title": "The effects of pyrroloquinoline quinone and nicotinamide mononucleotide supplementation on interoception following acute exhaustive exercise: a randomised, double-blind, placebo-controlled study.",
+     "first_author": "Zhao C",
+     "year": 2026,
+     "journal": "Sci Rep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No significant differences were observed in exercise capacity indicators",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.7600/jpfsm.2024.049",
+     "title": "Effects of nicotinamide mononucleotide and paprika xanthophyll on endurance performance: a randomized, placebo-controlled, double-blind, parallel group study",
+     "first_author": "Nishimura K",
+     "year": 2025,
+     "journal": "J Phys Fitness Sports Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "NMN did not effectively improve endurance performance after intake for 8 weeks, which was the primary endpoint of this study.",
+     "funding_or_coi": "Authors work for Ezaki Glico."
+    },
+    {
+     "pmid": "36740954",
+     "doi": "10.1210/clinem/dgad027",
+     "title": "Nicotinamide Adenine Dinucleotide Augmentation in Overweight or Obese Middle-Aged and Older Adults: A Physiologic Study.",
+     "first_author": "Pencina KM",
+     "year": 2023,
+     "journal": "J Clin Endocrinol Metab",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Changes in muscle strength, muscle fatigability, aerobic capacity, and stair-climbing power did not differ significantly between groups.",
+     "funding_or_coi": "Funded by Metro International Biotech, which makes the product tested."
+    }
+   ],
+   "counter_evidence": "A 2026 review that pooled fitness tests and walking tests found a gain at medium and high doses.",
+   "counter_sources": [
+    {
+     "pmid": "42774067",
+     "doi": "10.3389/fnut.2026.1890335",
+     "title": "Domain-specific effects of NAD+ precursors on fatigue and functional performance: a systematic review and network meta-analysis.",
+     "first_author": "Gao Y",
+     "year": 2026,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "NMN showed dose-dependent enhancement in endurance (medium dose: SMD = 0.66, 95% CI 0.09–1.23; high dose: SMD = 1.02, 95% CI 0.43–1.60)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "physical-function",
+   "claim": "Physical Function",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 8,
+   "studies_basis": "Counted by hand: placebo-controlled trials that measured walking, getting out of a chair, stairs or balance. 1 found a clear benefit, 3 are split and 4 found none. Morifuji 2024, Akasaka 2023 and Igarashi 2026 were read as abstracts, with some of their numbers taken from Prokopidis 2025. The number of people in Igarashi 2026 isn't in its abstract, so there's no total.",
+   "counted_trials": [
+    {
+     "pmid": "36482258",
+     "who": "Yi 2023",
+     "result": "benefit"
+    },
+    {
+     "pmid": "38789831",
+     "who": "Morifuji 2024",
+     "result": "split"
+    },
+    {
+     "pmid": "35927255",
+     "who": "Igarashi 2022",
+     "result": "split"
+    },
+    {
+     "pmid": "35215405",
+     "who": "Kim 2022",
+     "result": "split"
+    },
+    {
+     "pmid": "35821806",
+     "who": "Huang 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "36443648",
+     "who": "Akasaka 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "36740954",
+     "who": "Pencina 2023 (JCEM)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Igarashi 2026 (DOI 10.1038/s41514-026-00482-7)",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "4 of 8 trials found nothing, 3 found a gain on one test but not others, and 1 found a big gain. That one was paid for by two NMN makers. One review sees slightly faster walking and another sees none. The D follows Examine's rating.",
+   "safety_label": null,
+   "effect_number": "Walking speed -0.01 m/s (95% CI -0.08 to 0.06; 4 trials) and five chair stands -0.21 s (-0.70 to 0.29; 2 trials), Prokopidis 2025. Against: walking speed SMD 0.34 (0.03 to 0.66), Wang 2025. Six-minute walk at 60 days, Yi 2023: placebo 325 to 330 m, 900 mg 323 to 480 m. Huang 2022: p = 0.38.",
+   "real_life": "In adults over 60, one review put the change in walking speed at close to zero.",
+   "groups": [
+    {
+     "group": "The standout trial",
+     "finding": "In 80 adults aged 40 to 65, people on 900 mg went from about 1,060 to 1,575 feet in six minutes, while placebo barely moved. A gain of about half in 60 days is hard to believe, and a similar trial of 66 people found no difference."
+    },
+    {
+     "group": "The longest high-dose trial",
+     "finding": "In adults 65 and up, 1,250 mg a day for 24 weeks didn't improve physical performance."
+    },
+    {
+     "group": "Older men with diabetes and frailty",
+     "finding": "In 14 men around age 81, 24 weeks of 250 mg a day didn't improve walking speed."
+    }
+   ],
+   "dose": "250 to 2,000 mg a day",
+   "duration": "4 to 24 weeks",
+   "plain_english": "Studies disagree on whether NMN helps older adults walk faster or get out of a chair more easily. Half found nothing, and the wins are usually on one test out of several. If you're young and training, we found nothing here that applies to you.",
+   "sources": [
+    {
+     "pmid": "40275690",
+     "doi": "10.1002/jcsm.13799",
+     "title": "The Effect of Nicotinamide Mononucleotide and Riboside on Skeletal Muscle Mass and Function: A Systematic Review and Meta-Analysis.",
+     "first_author": "Prokopidis K",
+     "year": 2025,
+     "journal": "J Cachexia Sarcopenia Muscle",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Current evidence does not support NMN and NR supplementation for preserving muscle mass and function in adults with mean age of over 60 years.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1038/s41514-026-00482-7",
+     "title": "Sustained NAD⁺ augmentation by high-dose nicotinamide mononucleotide supplementation in older adults: a 24-week randomized, double-blind, placebo-controlled trial",
+     "first_author": "Igarashi M",
+     "year": 2026,
+     "journal": "npj Aging",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant improvement was observed in the primary endpoint of auditory function or in physical performance measures.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38789831",
+     "doi": "10.1007/s11357-024-01204-1",
+     "title": "Ingestion of β-nicotinamide mononucleotide increased blood NAD levels, maintained walking speed, and improved sleep quality in older adults in a double-blind randomized, placebo-controlled study.",
+     "first_author": "Morifuji M",
+     "year": 2024,
+     "journal": "Geroscience",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the NMN and placebo groups had no significant differences in a stepping test",
+     "funding_or_coi": "Authors include Meiji Co. employees."
+    },
+    {
+     "pmid": "36443648",
+     "doi": "10.1111/ggi.14513",
+     "title": "Effects of nicotinamide mononucleotide on older patients with diabetes and impaired physical performance: A prospective, placebo-controlled, double-blind study.",
+     "first_author": "Akasaka H",
+     "year": 2023,
+     "journal": "Geriatr Gerontol Int",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "NMN supplementation for 24 weeks was safe, but did not improve grip strength and walking speed.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A review of 9 trials found slightly faster walking, and the maker-funded trial found much longer walking distances at every dose.",
+   "counter_sources": [
+    {
+     "pmid": "39185644",
+     "doi": "10.2174/0113892010306242240808094303",
+     "title": "Effects of Nicotinamide Mononucleotide Supplementation on Muscle and Liver Functions Among the Middle-aged and Elderly: A Systematic Review and Meta-analysis of Randomized Controlled Trials.",
+     "first_author": "Wang JP",
+     "year": 2025,
+     "journal": "Curr Pharm Biotechnol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Based on changes in gait speed (SMD: 0.34 m/s, 95%CI [0.03, 0.66] p = 0.033)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36482258",
+     "doi": "10.1007/s11357-022-00705-1",
+     "title": "The efficacy and safety of β-nicotinamide mononucleotide (NMN) supplementation in healthy middle-aged adults: a randomized, multicenter, double-blind, placebo-controlled, parallel-group, dose-dependent clinical trial.",
+     "first_author": "Yi L",
+     "year": 2023,
+     "journal": "Geroscience",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Walking distance increase during the six-minute walking test was statistically significantly higher in the 300 mg, 600 mg, and 900 mg groups compared to placebo at both days 30 and 60",
+     "funding_or_coi": "Co-sponsored by two NMN makers, Aba Chemicals and Abinopharm."
+    }
+   ]
+  },
+  {
+   "id": "muscle-strength",
+   "claim": "Muscle Strength",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 7,
+   "studies_basis": "Counted by hand: placebo-controlled trials that tested grip, leg or chest strength. 6 found no benefit and 1 is split (left hand better, right hand not). The grip result of Morifuji 2024 comes from Prokopidis 2025: 0.8 kg weaker than placebo, and that could be chance (95% CI -4.56 to 2.96). Igarashi 2026 also found no gain in physical performance, but its abstract doesn't name the tests, so it's counted only under Physical Function.",
+   "counted_trials": [
+    {
+     "pmid": "33888596",
+     "who": "Yoshino 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "35215405",
+     "who": "Kim 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "35927255",
+     "who": "Igarashi 2022",
+     "result": "split"
+    },
+    {
+     "pmid": "36443648",
+     "who": "Akasaka 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "36740954",
+     "who": "Pencina 2023 (JCEM)",
+     "result": "none"
+    },
+    {
+     "pmid": "34238308",
+     "who": "Liao 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "38789831",
+     "who": "Morifuji 2024 (from a review)",
+     "result": "none"
+    }
+   ],
+   "participants": 327,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "6 of 7 trials found nothing, and the pooled grip result is close to zero. The seventh found a gain in the left hand but not the right.",
+   "safety_label": null,
+   "effect_number": "Grip +0.61 kg (95% CI -0.89 to 2.10; 5 trials), Prokopidis 2025. All strength tests: SMD 0.18 (-0.06 to 0.43), Gao 2026. Pencina 2023, 2,000 mg a day: chest press max p = 0.35, leg press max p = 0.07 (as given in Prokopidis 2025). Reps to failure: no clear difference on either lift.",
+   "real_life": "Grip strength in older adults differed from placebo by about 1.3 lb, and that gap could easily be chance.",
+   "groups": [
+    {
+     "group": "Chest press and leg press",
+     "finding": "In 30 overweight adults aged 45 and up, 4 weeks at 2,000 mg a day didn't clearly raise their max on either lift, or how many reps they could do."
+    },
+    {
+     "group": "Recreational runners",
+     "finding": "In 48 runners, grip strength and push-ups were no better than on placebo after 6 weeks."
+    }
+   ],
+   "dose": "250 to 2,000 mg a day",
+   "duration": "4 to 24 weeks",
+   "plain_english": "NMN hasn't made people stronger. Most trials tested grip in older adults, and the one that tested real lifts found no gain on chest press or leg press. We didn't find a trial in people who lift.",
+   "sources": [
+    {
+     "pmid": "40275690",
+     "doi": "10.1002/jcsm.13799",
+     "title": "The Effect of Nicotinamide Mononucleotide and Riboside on Skeletal Muscle Mass and Function: A Systematic Review and Meta-Analysis.",
+     "first_author": "Prokopidis K",
+     "year": 2025,
+     "journal": "J Cachexia Sarcopenia Muscle",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Current evidence does not support NMN and NR supplementation for preserving muscle mass and function in adults with mean age of over 60 years.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42774067",
+     "doi": "10.3389/fnut.2026.1890335",
+     "title": "Domain-specific effects of NAD+ precursors on fatigue and functional performance: a systematic review and network meta-analysis.",
+     "first_author": "Gao Y",
+     "year": 2026,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Compared with placebo, all interventions did not show a statistically significant improvement in neuromuscular strength.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36740954",
+     "doi": "10.1210/clinem/dgad027",
+     "title": "Nicotinamide Adenine Dinucleotide Augmentation in Overweight or Obese Middle-Aged and Older Adults: A Physiologic Study.",
+     "first_author": "Pencina KM",
+     "year": 2023,
+     "journal": "J Clin Endocrinol Metab",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Changes in muscle strength, muscle fatigability, aerobic capacity, and stair-climbing power did not differ significantly between groups.",
+     "funding_or_coi": "Funded by Metro International Biotech, which makes the product tested."
+    }
+   ],
+   "counter_evidence": "One small trial in healthy older men found a stronger left-hand grip after 12 weeks. The right hand didn't change, and the authors tested many outcomes.",
+   "counter_sources": [
+    {
+     "pmid": "35927255",
+     "doi": "10.1038/s41514-022-00084-z",
+     "title": "Chronic nicotinamide mononucleotide supplementation elevates blood nicotinamide adenine dinucleotide levels and alters muscle function in healthy older men.",
+     "first_author": "Igarashi M",
+     "year": 2022,
+     "journal": "NPJ Aging",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "These findings indicate that the chronic oral supplementation of NMN partly improved the muscle strength and performance in healthy older men, although NMN did not affect the skeletal muscle mass.",
+     "funding_or_coi": "NMN supplied by Mitsubishi Corporation Life Sciences."
+    }
+   ]
+  },
+  {
+   "id": "muscle-mass",
+   "claim": "Muscle Mass",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 6,
+   "studies_basis": "Counted by hand: placebo-controlled trials that measured lean mass or muscle size. 5 found no difference. In Pencina 2023, thigh muscle fell slightly against placebo. Prokopidis 2025 lists muscle mass among the things Akasaka 2023 measured, and that trial's abstract reports no difference in any of its extra measures. Morifuji 2024 measured it too, but we only saw it inside the pooled result, so it isn't counted. Fukamizu 2022 reports body composition only as unchanged, so it isn't counted.",
+   "counted_trials": [
+    {
+     "pmid": "35927255",
+     "who": "Igarashi 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "35479740",
+     "who": "Okabe 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "34238308",
+     "who": "Liao 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "33888596",
+     "who": "Yoshino 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "36740954",
+     "who": "Pencina 2023 (JCEM)",
+     "result": "worse"
+    },
+    {
+     "pmid": "36443648",
+     "who": "Akasaka 2023 (from a review)",
+     "result": "none"
+    }
+   ],
+   "participants": 189,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "None of the 6 trials found more muscle, and one found slightly less in the thighs. The pooled result leans the wrong way but could be zero.",
+   "safety_label": null,
+   "effect_number": "Skeletal muscle index -0.42 kg/m² (95% CI -0.99 to 0.14; 3 trials), Prokopidis 2025. Thigh muscle fell slightly against placebo, p = 0.001, a change the authors call clinically insignificant (Pencina 2023).",
+   "real_life": "Runners who trained for 6 weeks on NMN ended up with the same body composition as runners who trained on placebo.",
+   "groups": [
+    {
+     "group": "Right after hard training",
+     "finding": "In a one-week crossover test of 11 untrained men, squats with restricted blood flow raised mitochondria (the parts of cells that make energy) in the muscle by 171% a day later on placebo. On 1,200 mg of NMN a day, that rise didn't happen. It's one tiny study, but it's a reason not to assume NMN helps recovery."
+    }
+   ],
+   "dose": "250 to 2,000 mg a day",
+   "duration": "4 to 24 weeks",
+   "plain_english": "NMN won't help you build muscle. Six small trials found no extra lean mass, and none of them put people on a lifting program. One tiny study even hints it could blunt part of how muscle adapts to hard sets.",
+   "sources": [
+    {
+     "pmid": "40275690",
+     "doi": "10.1002/jcsm.13799",
+     "title": "The Effect of Nicotinamide Mononucleotide and Riboside on Skeletal Muscle Mass and Function: A Systematic Review and Meta-Analysis.",
+     "first_author": "Prokopidis K",
+     "year": 2025,
+     "journal": "J Cachexia Sarcopenia Muscle",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "No significant changes were observed on SMI (kg/m2) following NMN supplementation",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35927255",
+     "doi": "10.1038/s41514-022-00084-z",
+     "title": "Chronic nicotinamide mononucleotide supplementation elevates blood nicotinamide adenine dinucleotide levels and alters muscle function in healthy older men.",
+     "first_author": "Igarashi M",
+     "year": 2022,
+     "journal": "NPJ Aging",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No significant difference was observed in the skeletal muscle mass in any of these analyses",
+     "funding_or_coi": "NMN supplied by Mitsubishi Corporation Life Sciences."
+    },
+    {
+     "pmid": "34238308",
+     "doi": "10.1186/s12970-021-00442-4",
+     "title": "Nicotinamide mononucleotide supplementation enhances aerobic capacity in amateur runners: a randomized, double-blind study.",
+     "first_author": "Liao B",
+     "year": 2021,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Exercise combined with NMN did not change body composition",
+     "funding_or_coi": "NMN supplied by GeneHarbor (Hong Kong) Biotechnologies."
+    },
+    {
+     "pmid": "41705654",
+     "doi": "10.1080/15502783.2026.2632284",
+     "title": "Anti-inflammatory effects of nicotinamide mononucleotide (NMN) in human skeletal muscle after BFR-exercise.",
+     "first_author": "Yang DL",
+     "year": 2026,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "may also suppress mitochondrial replenishment from phagocytes to repairing myofibers",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36740954",
+     "doi": "10.1210/clinem/dgad027",
+     "title": "Nicotinamide Adenine Dinucleotide Augmentation in Overweight or Obese Middle-Aged and Older Adults: A Physiologic Study.",
+     "first_author": "Pencina KM",
+     "year": 2023,
+     "journal": "J Clin Endocrinol Metab",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "NMN treatment was associated with a small, clinically insignificant, decrease in thigh muscle mass",
+     "funding_or_coi": "Funded by Metro International Biotech, which makes the product tested."
+    }
+   ],
+   "counter_evidence": "In one trial of 30 healthy adults, the change in lean mass leaned toward NMN, but the gap wasn't clear.",
+   "counter_sources": [
+    {
+     "pmid": "35479740",
+     "doi": "10.3389/fnut.2022.868640",
+     "title": "Oral Administration of Nicotinamide Mononucleotide Is Safe and Efficiently Increases Blood Nicotinamide Adenine Dinucleotide Levels in Healthy Subjects.",
+     "first_author": "Okabe K",
+     "year": 2022,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Although there was no statistically significant difference between the two groups, the amount of change in soft lean mass (p = 0.0788)",
+     "funding_or_coi": "Mitsubishi Corporation Life Sciences employees among the authors."
+    }
+   ]
+  },
+  {
+   "id": "insulin-sensitivity",
+   "claim": "Insulin Sensitivity",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 6,
+   "studies_basis": "Counted by hand: placebo-controlled trials that measured insulin sensitivity with a clamp, a fasting blood score or another test. 1 found a benefit and 5 didn't.",
+   "counted_trials": [
+    {
+     "pmid": "33888596",
+     "who": "Yoshino 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "36740954",
+     "who": "Pencina 2023 (JCEM)",
+     "result": "none"
+    },
+    {
+     "pmid": "35821806",
+     "who": "Huang 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "36482258",
+     "who": "Yi 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "35927255",
+     "who": "Igarashi 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "35479740",
+     "who": "Okabe 2022",
+     "result": "none"
+    }
+   ],
+   "participants": 273,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "5 of 6 trials found no change, and two reviews found no clear effect. The one win is a careful trial, but only in women with prediabetes.",
+   "safety_label": null,
+   "effect_number": "HOMA-IR -0.22 (95% CI -0.55 to 0.11; 3 trials, 160 people), Yang 2026. An earlier review: 0.27 lower (-0.01 to 0.55; 3 studies), Chen 2024. Pencina 2023: 0.05 higher (0.49 lower to 0.59 higher). Yoshino 2021: muscle insulin sensitivity up 25 ± 7% on NMN, unchanged on placebo.",
+   "real_life": null,
+   "groups": [
+    {
+     "group": "Women with prediabetes past menopause",
+     "finding": "In 25 women who were overweight, 250 mg a day for 10 weeks made muscle respond to insulin about 25% better. Fasting blood sugar, body weight and liver fat didn't change."
+    },
+    {
+     "group": "Generally healthy adults",
+     "finding": "In 80 adults aged 40 to 65, none of three doses beat placebo after 60 days."
+    }
+   ],
+   "dose": "250 to 2,000 mg a day",
+   "duration": "4 to 12 weeks",
+   "plain_english": "This is where the early excitement came from. One well-run trial found muscle handled insulin better, but only in women with prediabetes. In the other five trials, mostly in healthy or overweight adults, nothing clearly changed.",
+   "sources": [
+    {
+     "pmid": "42514320",
+     "doi": "10.3390/nu18142251",
+     "title": "Safety and Metabolism-Related Outcomes of Oral Nicotinamide Mononucleotide Supplementation in Adults: A Systematic Review and Meta-Analysis.",
+     "first_author": "Yang W",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The random-effects model showed a downward trend in HOMA-IR in the NMN group compared with the control group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35927255",
+     "doi": "10.1038/s41514-022-00084-z",
+     "title": "Chronic nicotinamide mononucleotide supplementation elevates blood nicotinamide adenine dinucleotide levels and alters muscle function in healthy older men.",
+     "first_author": "Igarashi M",
+     "year": 2022,
+     "journal": "NPJ Aging",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "NMN administration did not affect the homeostatic model assessment of insulin resistance (HOMA-IR)",
+     "funding_or_coi": "NMN supplied by Mitsubishi Corporation Life Sciences."
+    },
+    {
+     "pmid": "36740954",
+     "doi": "10.1210/clinem/dgad027",
+     "title": "Nicotinamide Adenine Dinucleotide Augmentation in Overweight or Obese Middle-Aged and Older Adults: A Physiologic Study.",
+     "first_author": "Pencina KM",
+     "year": 2023,
+     "journal": "J Clin Endocrinol Metab",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Insulin sensitivity and hepatic and intra-abdominal fat did not change in either group.",
+     "funding_or_coi": "Funded by Metro International Biotech, which makes the product tested."
+    }
+   ],
+   "counter_evidence": "The best-known positive trial found better muscle insulin sensitivity in women with prediabetes.",
+   "counter_sources": [
+    {
+     "pmid": "33888596",
+     "doi": "10.1126/science.abe9985",
+     "title": "Nicotinamide mononucleotide increases muscle insulin sensitivity in prediabetic women.",
+     "first_author": "Yoshino M",
+     "year": 2021,
+     "journal": "Science",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "These results demonstrate NMN increases muscle insulin sensitivity, insulin signaling and remodeling in women with prediabetes who are overweight or obese.",
+     "funding_or_coi": "NMN supplied by Oriental Yeast."
+    }
+   ]
+  },
+  {
+   "id": "blood-glucose",
+   "claim": "Blood Glucose",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 7,
+   "studies_basis": "Counted by hand: placebo-controlled trials we could confirm on fasting blood sugar. All 7 found no difference. Gao 2026 (112 people with type 2 diabetes) reports an improvement, but its abstract doesn't say whether NMN beat placebo, so it isn't counted. The pooled number is from Yang 2026.",
+   "counted_trials": [
+    {
+     "pmid": "35821806",
+     "who": "Huang 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "33888596",
+     "who": "Yoshino 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "35927255",
+     "who": "Igarashi 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "35479740",
+     "who": "Okabe 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "36002548",
+     "who": "Fukamizu 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "36797393",
+     "who": "Katayoshi 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "36740954",
+     "who": "Pencina 2023 (JCEM)",
+     "result": "none"
+    }
+   ],
+   "participants": 260,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "All 7 trials we could confirm found no change in fasting blood sugar, and the pooled result is close to zero.",
+   "safety_label": null,
+   "effect_number": "Fasting glucose +0.73 mg/dL (95% CI -1.36 to 2.82); HbA1c +0.03 points (-0.04 to 0.10), Yang 2026. Pencina 2023, 2,000 mg a day: +3.86 mg/dL (-2.91 to 10.64).",
+   "real_life": "The average difference was less than 1 mg/dL, far too small to matter.",
+   "groups": [
+    {
+     "group": "Type 2 diabetes",
+     "finding": "One new trial of 112 people on 300 mg a day for 60 days says fasting sugar and glucose tolerance improved. We could only read the summary, which doesn't say how they compared with placebo."
+    }
+   ],
+   "dose": "250 to 2,000 mg a day",
+   "duration": "4 to 12 weeks",
+   "plain_english": "NMN hasn't lowered blood sugar in trials of mostly healthy adults. One new trial hints it might help people with type 2 diabetes, but we need to see the full numbers. It's no replacement for diabetes medicine.",
+   "sources": [
+    {
+     "pmid": "42514320",
+     "doi": "10.3390/nu18142251",
+     "title": "Safety and Metabolism-Related Outcomes of Oral Nicotinamide Mononucleotide Supplementation in Adults: A Systematic Review and Meta-Analysis.",
+     "first_author": "Yang W",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Current evidence does not show broad and consistent improvements in conventional metabolic indicators such as body weight, BMI, glycemia, lipids, or systolic blood pressure.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39116016",
+     "doi": "10.1080/10408398.2024.2387324",
+     "title": "Efficacy of oral nicotinamide mononucleotide supplementation on glucose and lipid metabolism for adults: a systematic review with meta-analysis on randomized controlled trials.",
+     "first_author": "Zhang J",
+     "year": 2025,
+     "journal": "Crit Rev Food Sci Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "most of the clinically relevant outcomes were not significantly different between NMN supplementation and control group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36740954",
+     "doi": "10.1210/clinem/dgad027",
+     "title": "Nicotinamide Adenine Dinucleotide Augmentation in Overweight or Obese Middle-Aged and Older Adults: A Physiologic Study.",
+     "first_author": "Pencina KM",
+     "year": 2023,
+     "journal": "J Clin Endocrinol Metab",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "MIB-626 treatment did not significantly affect fasting glucose, insulin, adiponectin, and leptin levels.",
+     "funding_or_coi": "Funded by Metro International Biotech, which makes the product tested."
+    }
+   ],
+   "counter_evidence": "A 2026 trial in people with type 2 diabetes reports lower fasting sugar on NMN.",
+   "counter_sources": [
+    {
+     "pmid": "43240593",
+     "doi": "10.1055/a-3039-4010",
+     "title": "Auxiliary hypoglycemic effects of β-nicotinamide mononucleotide in hyperglycemic mice and patients with type 2 diabetes.",
+     "first_author": "Gao D",
+     "year": 2026,
+     "journal": "Exp Clin Endocrinol Diabetes",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "β-NMN supplementation for 60 days improved health parameters in patients with type 2 diabetes, including clinical symptom, fasting blood glucose and glucose tolerance",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "sleep-quality",
+   "claim": "Sleep Quality",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 2,
+   "studies_basis": "Counted by hand: placebo-controlled trials that used a standard sleep questionnaire (PSQI). 1 found a benefit and 1 found none. A 58-person trial from 2022 reports better sleep, but we couldn't confirm its record, so it isn't counted.",
+   "counted_trials": [
+    {
+     "pmid": "38789831",
+     "who": "Morifuji 2024",
+     "result": "benefit"
+    },
+    {
+     "pmid": "35215405",
+     "who": "Kim 2022",
+     "result": "none"
+    }
+   ],
+   "participants": 168,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only two trials, and they disagree. The larger one found no benefit over placebo.",
+   "safety_label": null,
+   "effect_number": "Kim 2022 (108 people): PSQI total, no difference between groups, p = 0.87 (NMN in the morning 7.2 to 6.3, placebo in the morning 6.2 to 5.0). Morifuji 2024 (60 people): lower PSQI total than placebo.",
+   "real_life": "In the larger trial, sleep scores improved about as much on placebo as on NMN.",
+   "groups": [
+    {
+     "group": "People with insomnia",
+     "finding": "A 400-person trial of 320 mg a day was registered in 2022. We didn't find any results from it."
+    }
+   ],
+   "dose": "250 mg a day",
+   "duration": "12 weeks",
+   "plain_english": "We can't say yet. Both trials gave older Japanese adults 250 mg a day for 12 weeks. One found better sleep than placebo, and the larger one didn't. Neither was done in people picked for bad sleep.",
+   "sources": [
+    {
+     "pmid": "38789831",
+     "doi": "10.1007/s11357-024-01204-1",
+     "title": "Ingestion of β-nicotinamide mononucleotide increased blood NAD levels, maintained walking speed, and improved sleep quality in older adults in a double-blind randomized, placebo-controlled study.",
+     "first_author": "Morifuji M",
+     "year": 2024,
+     "journal": "Geroscience",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The NMN group had improved sleep quality at 12 weeks relative to the placebo group",
+     "funding_or_coi": "Authors include Meiji Co. employees."
+    },
+    {
+     "pmid": "35215405",
+     "doi": "10.3390/nu14040755",
+     "title": "Effect of 12-Week Intake of Nicotinamide Mononucleotide on Sleep Quality, Fatigue, and Physical Performance in Older Japanese Adults: A Randomized, Double-Blind Placebo-Controlled Study.",
+     "first_author": "Kim M",
+     "year": 2022,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There was no statistically significant interaction in sleep quality as assessed by the PSQI.",
+     "funding_or_coi": "Mitsubishi supplied the tablets."
+    }
+   ],
+   "counter_evidence": "A 2026 review of NAD boosters found no clear gain in sleep quality from any of them.",
+   "counter_sources": [
+    {
+     "pmid": "42774067",
+     "doi": "10.3389/fnut.2026.1890335",
+     "title": "Domain-specific effects of NAD+ precursors on fatigue and functional performance: a systematic review and network meta-analysis.",
+     "first_author": "Gao Y",
+     "year": 2026,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "No precursor can significantly improve perceived fatigue or sleep quality.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "fatigue",
+   "claim": "Fatigue",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "Counted by hand: placebo-controlled trials of NMN that scored how tired people felt day to day. We found one. Trials that only measured how fast muscles tire aren't counted here.",
+   "counted_trials": [
+    {
+     "pmid": "35215405",
+     "who": "Kim 2022",
+     "result": "none"
+    }
+   ],
+   "participants": 108,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only one trial asked people how tired they felt, and overall they were no less tired than on placebo.",
+   "safety_label": null,
+   "effect_number": "Kim 2022: total fatigue score, no difference between groups, p = 0.19 (NMN in the evening 45.7 to 41.8, placebo in the evening 44.8 to 39.5). Drowsiness subscore: interaction p = 0.02. All NAD boosters pooled: SMD -0.15 (95% CI -0.33 to 0.03), Gao 2026.",
+   "real_life": "Tiredness scores fell by about 4 points on evening NMN and by about 5 on evening placebo.",
+   "groups": [
+    {
+     "group": "Drowsiness",
+     "finding": "One part of the score, drowsiness, did differ between groups. But it also improved on evening placebo, so it's a weak hint at best."
+    }
+   ],
+   "dose": "250 mg a day",
+   "duration": "12 weeks",
+   "plain_english": "\"More energy\" is the big selling point, and it has barely been tested. In the one trial that asked, 108 older adults felt about as tired on NMN as on placebo. A review of all NAD boosters found no clear drop in tiredness either.",
+   "sources": [
+    {
+     "pmid": "35215405",
+     "doi": "10.3390/nu14040755",
+     "title": "Effect of 12-Week Intake of Nicotinamide Mononucleotide on Sleep Quality, Fatigue, and Physical Performance in Older Japanese Adults: A Randomized, Double-Blind Placebo-Controlled Study.",
+     "first_author": "Kim M",
+     "year": 2022,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "This study investigated the effects of the time-dependent intake of nicotinamide mononucleotide (NMN) on sleep quality, fatigue, and physical performance in older adults.",
+     "funding_or_coi": "Mitsubishi supplied the tablets."
+    },
+    {
+     "pmid": "42774067",
+     "doi": "10.3389/fnut.2026.1890335",
+     "title": "Domain-specific effects of NAD+ precursors on fatigue and functional performance: a systematic review and network meta-analysis.",
+     "first_author": "Gao Y",
+     "year": 2026,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "No precursor can significantly improve perceived fatigue or sleep quality.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The authors of the one trial still suggest NMN might help, based on the drowsiness score.",
+   "counter_sources": [
+    {
+     "pmid": "35215405",
+     "doi": "10.3390/nu14040755",
+     "title": "Effect of 12-Week Intake of Nicotinamide Mononucleotide on Sleep Quality, Fatigue, and Physical Performance in Older Japanese Adults: A Randomized, Double-Blind Placebo-Controlled Study.",
+     "first_author": "Kim M",
+     "year": 2022,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "These findings suggest the potential of NMN in preventing loss of physical performance and improving fatigue in older adults.",
+     "funding_or_coi": "Mitsubishi supplied the tablets."
+    }
+   ]
+  },
+  {
+   "id": "quality-of-life",
+   "claim": "Quality of Life",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 2,
+   "studies_basis": "Counted by hand: placebo-controlled trials that used a standard well-being questionnaire (SF-36). 1 found a benefit and 1 found none.",
+   "counted_trials": [
+    {
+     "pmid": "36482258",
+     "who": "Yi 2023",
+     "result": "benefit"
+    },
+    {
+     "pmid": "35821806",
+     "who": "Huang 2022",
+     "result": "none"
+    }
+   ],
+   "participants": 146,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Two trials of the same length disagree, and the one that found a benefit was paid for by two NMN makers.",
+   "safety_label": null,
+   "effect_number": "SF-36 total at 60 days. Yi 2023: placebo 122 to 128, 300 mg 124 to 137, 600 mg 118 to 136, 900 mg 122 to 140. Huang 2022: NMN 132.8 to 141.4, placebo 129.6 to 134.0, p = 0.25. Pooled: high dose SMD 0.56 (95% CI 0.14 to 0.98), medium 0.05 (-0.13 to 0.22), low 0.45 (0.11 to 0.78), Gao 2026.",
+   "real_life": null,
+   "groups": [],
+   "dose": "300 to 900 mg a day",
+   "duration": "60 days",
+   "plain_english": "Do people feel better on NMN? Two 60-day trials asked with the same questionnaire. One said yes at every dose. The other saw scores rise on NMN and on placebo, with no clear gap. That's not enough to go on.",
+   "sources": [
+    {
+     "pmid": "36482258",
+     "doi": "10.1007/s11357-022-00705-1",
+     "title": "The efficacy and safety of β-nicotinamide mononucleotide (NMN) supplementation in healthy middle-aged adults: a randomized, multicenter, double-blind, placebo-controlled, parallel-group, dose-dependent clinical trial.",
+     "first_author": "Yi L",
+     "year": 2023,
+     "journal": "Geroscience",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The change of SF-36 scores at day 30 and day 60 indicated statistically significantly better health of all three treated groups when compared to the placebo group",
+     "funding_or_coi": "Co-sponsored by two NMN makers, Aba Chemicals and Abinopharm."
+    },
+    {
+     "pmid": "35821806",
+     "doi": "10.3389/fragi.2022.851698",
+     "title": "A Multicentre, Randomised, Double Blind, Parallel Design, Placebo Controlled Study to Evaluate the Efficacy and Safety of Uthever (NMN Supplement), an Orally Administered Supplementation in Middle Aged and Older Adults.",
+     "first_author": "Huang H",
+     "year": 2022,
+     "journal": "Front Aging",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The analysis of the data obtained in this study did not find any statistically significant changes in efficacy outcomes between the active and placebo groups.",
+     "funding_or_coi": "Tested the branded NMN product Uthever."
+    }
+   ],
+   "counter_evidence": "A 2026 review found better scores at low and high doses but not at medium ones, which is an odd pattern if the effect is real.",
+   "counter_sources": [
+    {
+     "pmid": "42774067",
+     "doi": "10.3389/fnut.2026.1890335",
+     "title": "Domain-specific effects of NAD+ precursors on fatigue and functional performance: a systematic review and network meta-analysis.",
+     "first_author": "Gao Y",
+     "year": 2026,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Moderate improvement in the quality of life was observed, mainly NMN",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "blood-pressure",
+   "claim": "Blood Pressure",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 10,
+   "studies_basis": "From the newest review of blood pressure alone, Zhang 2026: 10 trials with 349 people. Yang 2026 pooled 339 people and agrees.",
+   "participants": 349,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Graded on the top number, which didn't clearly move in two 2026 reviews. The bottom number fell by about 2 points, which is small.",
+   "safety_label": null,
+   "effect_number": "Top number -1.58 mmHg (95% CI -3.69 to 0.53), bottom number -2.15 (-3.68 to -0.61), Zhang 2026. Without its two trials at high risk of bias, top number -2.73 (-5.11 to -0.35). Yang 2026: -0.89 (-3.83 to 2.05) and -2.43 (-4.21 to -0.66).",
+   "real_life": "If you start at 125 over 80, expect something like 124 over 78. You wouldn't notice.",
+   "groups": [
+    {
+     "group": "Adults over 60",
+     "finding": "The top number fell by about 4 points in 4 trials. That's a hint worth testing, not proof."
+    },
+    {
+     "group": "Mildly high blood pressure",
+     "finding": "In 19 people, 800 mg a day plus healthier habits lowered it by about 6 over 4 points more than the habits alone. There was no placebo pill."
+    }
+   ],
+   "dose": "250 to 2,000 mg a day",
+   "duration": "4 to 12 weeks",
+   "plain_english": "Not something to take NMN for. The top number didn't clearly change across 10 trials, and the bottom one dropped by about 2 points. Older adults may get a bit more out of it, but it's no stand-in for blood pressure medicine.",
+   "sources": [
+    {
+     "pmid": "41901064",
+     "doi": "10.3390/nu18060890",
+     "title": "Effects of Nicotinamide Mononucleotide Supplementation on Blood Pressure: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Zhang M",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "This meta-analysis systematically evaluated the effects of various NMN supplements on resting systolic blood pressure (SBP) and diastolic blood pressure (DBP)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42514320",
+     "doi": "10.3390/nu18142251",
+     "title": "Safety and Metabolism-Related Outcomes of Oral Nicotinamide Mononucleotide Supplementation in Adults: A Systematic Review and Meta-Analysis.",
+     "first_author": "Yang W",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The overall effect was not statistically significant (MD = −0.89 mmHg, 95% CI −3.83 to 2.05, p = 0.553)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The bottom number did fall by a small, clear amount. And when one review left out its two weakest trials, the top number fell by a clear 2.7 points. The authors call it a signal worth testing in people at higher risk.",
+   "counter_sources": [
+    {
+     "pmid": "42514320",
+     "doi": "10.3390/nu18142251",
+     "title": "Safety and Metabolism-Related Outcomes of Oral Nicotinamide Mononucleotide Supplementation in Adults: A Systematic Review and Meta-Analysis.",
+     "first_author": "Yang W",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "NMN supplementation was associated with a small but significant reduction in diastolic blood pressure",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "artery-stiffness",
+   "claim": "Artery Stiffness",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 2,
+   "studies_basis": "Counted by hand: controlled trials that measured artery stiffness (baPWV). 1 found a benefit and 1 found none. Qiu 2023 had no placebo pill: both groups changed their habits and one also got NMN.",
+   "counted_trials": [
+    {
+     "pmid": "36797393",
+     "who": "Katayoshi 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "37718359",
+     "who": "Qiu 2023",
+     "result": "benefit"
+    }
+   ],
+   "participants": 53,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Two tiny trials disagree, and the one that found a benefit didn't use a placebo. The C and the effect size follow Examine's rating.",
+   "safety_label": null,
+   "effect_number": "baPWV: Katayoshi 2023 (34 people, 250 mg, 12 weeks) -25 cm/s on NMN vs +6 on placebo, p = 0.097. Qiu 2023 (19 people, 800 mg, 6 weeks) 1,434 to 1,318 cm/s vs 1,444 to 1,423 with lifestyle changes alone.",
+   "real_life": null,
+   "groups": [
+    {
+     "group": "Healthy middle-aged adults",
+     "finding": "34 people on 250 mg a day for 12 weeks: no clear difference from placebo."
+    },
+    {
+     "group": "Mildly high blood pressure",
+     "finding": "19 people on 800 mg a day for 6 weeks: arteries got more flexible than with healthier habits alone, but everyone knew what they were taking."
+    }
+   ],
+   "dose": "250 to 800 mg a day",
+   "duration": "6 to 12 weeks",
+   "plain_english": "Too early to say. One placebo-controlled trial in healthy adults found no clear change. A small trial without a placebo looked better in people with high blood pressure.",
+   "sources": [
+    {
+     "pmid": "36797393",
+     "doi": "10.1038/s41598-023-29787-3",
+     "title": "Nicotinamide adenine dinucleotide metabolism and arterial stiffness after long-term nicotinamide mononucleotide supplementation: a randomized, double-blind, placebo-controlled trial.",
+     "first_author": "Katayoshi T",
+     "year": 2023,
+     "journal": "Sci Rep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "no significant difference was observed in the average baPWV values between the two groups (p = 0.097)",
+     "funding_or_coi": "DHC Corporation supplied the product and ran the study."
+    }
+   ],
+   "counter_evidence": "The trial in people with mildly high blood pressure reports more flexible arteries on NMN.",
+   "counter_sources": [
+    {
+     "pmid": "37718359",
+     "doi": "10.1038/s41392-023-01577-3",
+     "title": "NAD+ exhaustion by CD38 upregulation contributes to blood pressure elevation and vascular damage in hypertension.",
+     "first_author": "Qiu Y",
+     "year": 2023,
+     "journal": "Signal Transduct Target Ther",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "nicotinamide mononucleotide (NMN) supplement reduced BP and ameliorated vascular dysfunction in hypertensive patients",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "ldl-cholesterol",
+   "claim": "LDL Cholesterol",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 8,
+   "studies_basis": "Counted by hand: placebo-controlled trials we could confirm on LDL. 1 found a drop and 7 didn't. In Yi 2023, LDL ended higher on 900 mg than on placebo, but that group also started higher, and 300 and 600 mg made no difference, so it counts as no effect.",
+   "counted_trials": [
+    {
+     "pmid": "36740954",
+     "who": "Pencina 2023 (JCEM)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "35821806",
+     "who": "Huang 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "35927255",
+     "who": "Igarashi 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "36797393",
+     "who": "Katayoshi 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "35479740",
+     "who": "Okabe 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "36002548",
+     "who": "Fukamizu 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "33888596",
+     "who": "Yoshino 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "36482258",
+     "who": "Yi 2023",
+     "result": "none"
+    }
+   ],
+   "participants": 340,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "7 of 8 trials found no drop, and a 2026 review found no effect overall. The exception used the highest dose, 2,000 mg a day.",
+   "safety_label": null,
+   "effect_number": "No clear pooled effect (Yang 2026, low certainty). Pencina 2023, 1,000 mg twice a day for 28 days: -18.73 mg/dL (95% CI -31.85 to -5.60), but it started at 121 mg/dL on NMN vs 95 on placebo. Yi 2023, day 60: 146 mg/dL on 900 mg vs 119 on placebo, p = 0.02 (at the start: 133 vs 114, p = 0.10); 300 mg p = 0.82, 600 mg p = 0.29.",
+   "real_life": null,
+   "groups": [
+    {
+     "group": "Very high doses",
+     "finding": "In 30 overweight adults, 2,000 mg a day for 4 weeks lowered LDL by about 19 mg/dL more than placebo. But the NMN group started much higher, at 121 against 95, so the gap may partly come from that. We found no trial that repeated it."
+    },
+    {
+     "group": "The largest trial",
+     "finding": "In 80 adults, LDL after 60 days was 146 mg/dL on 900 mg a day and 119 on placebo. That group started higher too, at 133 against 114, and lower doses made no difference. So this isn't proof that NMN raises LDL."
+    }
+   ],
+   "dose": "250 to 2,000 mg a day",
+   "duration": "4 to 12 weeks",
+   "plain_english": "At normal doses NMN doesn't lower LDL, the \"bad\" cholesterol. One small trial at 2,000 mg a day did see a drop, but that group started with higher LDL, and seven other trials found none. It's worth a bigger trial, not a purchase.",
+   "sources": [
+    {
+     "pmid": "42514320",
+     "doi": "10.3390/nu18142251",
+     "title": "Safety and Metabolism-Related Outcomes of Oral Nicotinamide Mononucleotide Supplementation in Adults: A Systematic Review and Meta-Analysis.",
+     "first_author": "Yang W",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "NMN supplementation had no significant effect on HDL-C, LDL-C, total cholesterol, or triglycerides.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35927255",
+     "doi": "10.1038/s41514-022-00084-z",
+     "title": "Chronic nicotinamide mononucleotide supplementation elevates blood nicotinamide adenine dinucleotide levels and alters muscle function in healthy older men.",
+     "first_author": "Igarashi M",
+     "year": 2022,
+     "journal": "NPJ Aging",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "no significant difference or trend of change was observed in the triglyceride, LDL-cholesterol, HDL-cholesterol, HbA1c, FBG",
+     "funding_or_coi": "NMN supplied by Mitsubishi Corporation Life Sciences."
+    }
+   ],
+   "counter_evidence": "One trial at 2,000 mg a day found a clear drop in LDL, though the two groups started at different levels.",
+   "counter_sources": [
+    {
+     "pmid": "36740954",
+     "doi": "10.1210/clinem/dgad027",
+     "title": "Nicotinamide Adenine Dinucleotide Augmentation in Overweight or Obese Middle-Aged and Older Adults: A Physiologic Study.",
+     "first_author": "Pencina KM",
+     "year": 2023,
+     "journal": "J Clin Endocrinol Metab",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "reduced total LDL and non-HDL cholesterol, body weight, and diastolic blood pressure",
+     "funding_or_coi": "Funded by Metro International Biotech, which makes the product tested."
+    }
+   ]
+  },
+  {
+   "id": "triglycerides",
+   "claim": "Triglycerides",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 7,
+   "studies_basis": "Counted by hand: placebo-controlled trials we could confirm on triglycerides. All 7 found no difference.",
+   "counted_trials": [
+    {
+     "pmid": "35821806",
+     "who": "Huang 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "33888596",
+     "who": "Yoshino 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "35927255",
+     "who": "Igarashi 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "35479740",
+     "who": "Okabe 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "36002548",
+     "who": "Fukamizu 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "36797393",
+     "who": "Katayoshi 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "36482258",
+     "who": "Yi 2023",
+     "result": "none"
+    }
+   ],
+   "participants": 310,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "All 7 trials we could confirm found no change, and a 2026 review agrees.",
+   "safety_label": null,
+   "effect_number": "No clear pooled effect (Yang 2026, moderate certainty). Huang 2022: p = 0.75. Yi 2023: p = 0.29, 0.19 and 0.57 for 300, 600 and 900 mg.",
+   "real_life": null,
+   "groups": [],
+   "dose": "250 to 1,250 mg a day",
+   "duration": "4 to 12 weeks",
+   "plain_english": "NMN doesn't lower triglycerides, a type of fat in your blood. If yours are high, this isn't the supplement for it.",
+   "sources": [
+    {
+     "pmid": "42514320",
+     "doi": "10.3390/nu18142251",
+     "title": "Safety and Metabolism-Related Outcomes of Oral Nicotinamide Mononucleotide Supplementation in Adults: A Systematic Review and Meta-Analysis.",
+     "first_author": "Yang W",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "NMN supplementation had no significant effect on HDL-C, LDL-C, total cholesterol, or triglycerides.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39531138",
+     "doi": "10.1007/s11892-024-01557-z",
+     "title": "Effects of Nicotinamide Mononucleotide on Glucose and Lipid Metabolism in Adults: A Systematic Review and Meta-analysis of Randomised Controlled Trials.",
+     "first_author": "Chen F",
+     "year": 2024,
+     "journal": "Curr Diab Rep",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "no significant benefit of NMN on fasting glucose, fasting insulin, glycated hemoglobin, homeostatic model assessment for insulin resistance and lipid profile",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: nicotinamide mononucleotide AND (meta-analysis OR systematic review); nicotinamide mononucleotide AND (lipids OR cholesterol OR triglycerides)",
+   "counter_sources": []
+  },
+  {
+   "id": "body-weight",
+   "claim": "Body Weight",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 6,
+   "studies_basis": "Counted by hand: placebo-controlled trials we could confirm on body weight. 1 found a loss and 5 found none. The pooled number is from Yang 2026.",
+   "counted_trials": [
+    {
+     "pmid": "36740954",
+     "who": "Pencina 2023 (JCEM)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "35479740",
+     "who": "Okabe 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "36002548",
+     "who": "Fukamizu 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "36797393",
+     "who": "Katayoshi 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "33888596",
+     "who": "Yoshino 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "34238308",
+     "who": "Liao 2021",
+     "result": "none"
+    }
+   ],
+   "participants": 200,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "5 of 6 trials found no weight loss, and the pooled result could easily be zero.",
+   "safety_label": null,
+   "effect_number": "-0.32 kg (95% CI -1.19 to 0.54), Yang 2026. Pencina 2023, 1,000 mg twice a day for 28 days: -1.9 kg (-3.3 to -0.5).",
+   "real_life": "About 0.7 lb on average, and that could be chance.",
+   "groups": [
+    {
+     "group": "Very high doses",
+     "finding": "In 30 overweight adults, 2,000 mg a day for 4 weeks led to about 4 lb more weight loss than placebo. Belly fat didn't change, and thigh muscle shrank slightly."
+    }
+   ],
+   "dose": "250 to 2,000 mg a day",
+   "duration": "4 to 12 weeks",
+   "plain_english": "NMN isn't a weight loss supplement. Most trials saw no change on the scale. One small trial at 2,000 mg a day saw about 4 lb come off, but belly fat didn't budge.",
+   "sources": [
+    {
+     "pmid": "42514320",
+     "doi": "10.3390/nu18142251",
+     "title": "Safety and Metabolism-Related Outcomes of Oral Nicotinamide Mononucleotide Supplementation in Adults: A Systematic Review and Meta-Analysis.",
+     "first_author": "Yang W",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Current evidence does not show broad and consistent improvements in conventional metabolic indicators such as body weight, BMI, glycemia, lipids, or systolic blood pressure.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35479740",
+     "doi": "10.3389/fnut.2022.868640",
+     "title": "Oral Administration of Nicotinamide Mononucleotide Is Safe and Efficiently Increases Blood Nicotinamide Adenine Dinucleotide Levels in Healthy Subjects.",
+     "first_author": "Okabe K",
+     "year": 2022,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "body weight, BMI, systolic blood pressure, diastolic blood pressure, and pulse rate remained unchanged and presented no significant differences between the NMN and the placebo groups",
+     "funding_or_coi": "Mitsubishi Corporation Life Sciences employees among the authors."
+    }
+   ],
+   "counter_evidence": "One trial at 2,000 mg a day found weight loss.",
+   "counter_sources": [
+    {
+     "pmid": "36740954",
+     "doi": "10.1210/clinem/dgad027",
+     "title": "Nicotinamide Adenine Dinucleotide Augmentation in Overweight or Obese Middle-Aged and Older Adults: A Physiologic Study.",
+     "first_author": "Pencina KM",
+     "year": 2023,
+     "journal": "J Clin Endocrinol Metab",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Body weight (difference -1.9 [-3.3, -0.5] kg, P = .008)",
+     "funding_or_coi": "Funded by Metro International Biotech, which makes the product tested."
+    }
+   ]
+  },
+  {
+   "id": "cognition",
+   "claim": "Cognition",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "Counted by hand: randomized placebo-controlled trials of NMN that tested thinking or memory. We found one. It enrolled 42 men, but only 20 had usable results at 12 weeks, because the supplier mixed up the pills of the other 22. Abe 2026 also found no benefit at 3,000 mg a day, but its authors don't call it a confirmed randomized trial, so it isn't counted.",
+   "counted_trials": [
+    {
+     "pmid": "35927255",
+     "who": "Igarashi 2022",
+     "result": "none"
+    }
+   ],
+   "participants": 42,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only one trial tested it, with 20 men at the end, and it used two quick screening tests rather than a full check of memory or focus.",
+   "safety_label": null,
+   "effect_number": "Igarashi 2022: no difference on two screening tests (MMSE-J and MoCA-J) after 12 weeks, in 20 men.",
+   "real_life": null,
+   "groups": [],
+   "dose": "250 mg a day",
+   "duration": "12 weeks",
+   "plain_english": "There's no good evidence NMN sharpens your mind. One small trial in healthy older men saw no change after 12 weeks. That's far too little to back up claims about brain fog or memory.",
+   "sources": [
+    {
+     "pmid": "35927255",
+     "doi": "10.1038/s41514-022-00084-z",
+     "title": "Chronic nicotinamide mononucleotide supplementation elevates blood nicotinamide adenine dinucleotide levels and alters muscle function in healthy older men.",
+     "first_author": "Igarashi M",
+     "year": 2022,
+     "journal": "NPJ Aging",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the intervention exerted no observable effect on overall cognitive function",
+     "funding_or_coi": "NMN supplied by Mitsubishi Corporation Life Sciences."
+    }
+   ],
+   "counter_evidence": "none found after searching: nicotinamide mononucleotide AND (cognition OR memory) AND (randomized OR placebo); nicotinamide mononucleotide AND (meta-analysis OR systematic review)",
+   "counter_sources": []
+  },
+  {
+   "id": "all-cause-mortality",
+   "claim": "All-Cause Mortality",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "We found no human trial of NMN that measured lifespan or deaths. The longest NMN trials we found ran 24 weeks.",
+   "counted_trials": [],
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "D here means not tested. No human trial has checked, and the mouse studies don't agree.",
+   "safety_label": null,
+   "effect_number": "No human data. Mice: median lifespan +8.5% in females, no gain in males (Kane 2024, not yet peer reviewed). No difference in a second mouse study (Weiss 2026).",
+   "real_life": "Nobody can tell you NMN will add a day to your life.",
+   "groups": [
+    {
+     "group": "Female mice",
+     "finding": "Lifelong NMN added about 8.5% to the typical lifespan of females. Males lived no longer."
+    },
+    {
+     "group": "A second mouse study",
+     "finding": "Older mice given NMN lived no longer than untreated ones. That study was run by a company selling a rival product."
+    }
+   ],
+   "dose": "No tested dose in people",
+   "duration": "No tested length in people",
+   "plain_english": "Living longer is the big promise, and it's unproven. We found no human study that looked at how long people live on NMN. In mice it helped females a little in one study and did nothing in another.",
+   "sources": [
+    {
+     "pmid": "38979132",
+     "doi": "10.1101/2024.06.21.599604",
+     "title": "Long-term NMN treatment increases lifespan and healthspan in mice in a sex dependent manner.",
+     "first_author": "Kane AE",
+     "year": 2024,
+     "journal": "bioRxiv",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "in females but not males, NMN increased median lifespan by 8.5%",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42011226",
+     "doi": "10.2147/DDDT.S594895",
+     "title": "SRN-901, a Novel Longevity Drug, Extends Lifespan and Healthspan by Targeting Multiple Aging Pathways.",
+     "first_author": "Weiss B",
+     "year": 2026,
+     "journal": "Drug Des Devel Ther",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "nicotinamide mononucleotide (NMN), and nicotinamide riboside (NR) did not show significant differences in median lifespan compared to placebo",
+     "funding_or_coi": "Authors work for Seragon, which makes the rival product tested."
+    },
+    {
+     "pmid": "41655607",
+     "doi": "10.1016/j.arr.2026.103057",
+     "title": "NAD⁺ supplementation for anti-aging and wellness: A PRISMA-guided systematic review of preclinical and clinical evidence.",
+     "first_author": "Gallagher C",
+     "year": 2026,
+     "journal": "Ageing Res Rev",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "clinical effectiveness for anti-aging or wellness outcomes remains inconclusive",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Female mice in one study did live longer on NMN.",
+   "counter_sources": [
+    {
+     "pmid": "38979132",
+     "doi": "10.1101/2024.06.21.599604",
+     "title": "Long-term NMN treatment increases lifespan and healthspan in mice in a sex dependent manner.",
+     "first_author": "Kane AE",
+     "year": 2024,
+     "journal": "bioRxiv",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "in females but not males, NMN increased median lifespan by 8.5%",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "cancer-risk",
+   "claim": "Cancer Risk",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "No human trial of NMN that we found tracked cancer. The longest ran 24 weeks, far too short to see it.",
+   "counted_trials": [],
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "Unclear",
+   "grade_override": null,
+   "grade_reason": "No human study has measured it, and the mouse studies point in different directions.",
+   "safety_label": "Not studied in people",
+   "effect_number": "No human data. Mice with pancreatic cancer: NMN supported tumor growth and made chemo work less well (Nakazzi 2026). Healthy mice on lifelong NMN: no extra tumors (Kane 2024).",
+   "real_life": "If you don't have cancer, there's no sign in people that NMN causes it. There's just no long-term study to rule it out.",
+   "groups": [
+    {
+     "group": "During cancer treatment",
+     "finding": "In mice with pancreatic cancer, NMN made standard chemo work less well."
+    },
+    {
+     "group": "Healthy mice",
+     "finding": "Mice given NMN for life didn't get more tumors, or worse ones."
+    }
+   ],
+   "dose": "No tested dose in people",
+   "duration": "No tested length in people",
+   "plain_english": "Every cell uses NAD+, including cancer cells, so scientists worry that boosting it could feed a tumor that's already there. That happened in mice with pancreatic cancer. Healthy mice on NMN for life got no more tumors than usual. If you have or have had cancer, talk to your cancer doctor first.",
+   "sources": [
+    {
+     "pmid": "41724424",
+     "doi": "10.1016/j.canlet.2026.218334",
+     "title": "Vitamin B3 derivatives support pancreatic cancer cell survival and chemotherapy resistance.",
+     "first_author": "Nakazzi F",
+     "year": 2026,
+     "journal": "Cancer Lett",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "supplementation with NAM and NMN similarly conferred resistance to standard chemotherapy and supported cancer growth",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38979132",
+     "doi": "10.1101/2024.06.21.599604",
+     "title": "Long-term NMN treatment increases lifespan and healthspan in mice in a sex dependent manner.",
+     "first_author": "Kane AE",
+     "year": 2024,
+     "journal": "bioRxiv",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Without increasing tumor counts or severity in any tissue",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Lifelong NMN didn't raise the number or severity of tumors in mice that started out healthy.",
+   "counter_sources": [
+    {
+     "pmid": "38979132",
+     "doi": "10.1101/2024.06.21.599604",
+     "title": "Long-term NMN treatment increases lifespan and healthspan in mice in a sex dependent manner.",
+     "first_author": "Kane AE",
+     "year": 2024,
+     "journal": "bioRxiv",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Without increasing tumor counts or severity in any tissue",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "heart-disease",
+   "claim": "Heart Disease",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "No human trial of NMN that we found tracked heart attacks or strokes. The question comes from blood tests in people having their hearts checked.",
+   "counted_trials": [],
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "Unclear",
+   "grade_override": null,
+   "grade_reason": "NMN raises two vitamin B3 leftovers that were tied to heart trouble in a 2024 study. A 2025 study of people taking nicotinamide, a similar vitamin, found no extra heart trouble. Nobody has measured it for NMN itself.",
+   "safety_label": "Not measured for NMN",
+   "effect_number": "No NMN data. Highest vs lowest quarter of blood levels, death, heart attack or stroke over 3 years (Ferrell 2024): 4PY HR 1.89 (95% CI 1.26 to 2.84) in US patients and 1.99 (1.26 to 3.14) in Europeans; 2PY 1.64 (1.10 to 2.42) and 2.02 (1.29 to 3.18). A gene-based test in the same paper found no sign of cause, but it was too small to rule one out. Nicotinamide users vs non-users (Wheless 2025): veterans with no earlier event HR 1.07 (0.75 to 1.17), with one 1.04 (0.53 to 2.06); hospital patients 2.02 (0.81 to 5.05) and 0.46 (0.22 to 0.95).",
+   "real_life": "Nobody can tell you yet whether NMN is good, bad or neutral for your heart.",
+   "groups": [
+    {
+     "group": "People having their hearts checked",
+     "finding": "Those with the most of these leftovers in their blood were more likely to die or have a heart attack or stroke over 3 years. They weren't tested on NMN, so this can't show that NMN is to blame."
+    },
+    {
+     "group": "People taking nicotinamide",
+     "finding": "In the records of 13,108 patients, mostly older men, those who took this form of vitamin B3 had no more major heart problems than those who didn't."
+    }
+   ],
+   "dose": "No tested dose in people",
+   "duration": "No tested length in people",
+   "plain_english": "Your body breaks down spare NMN into two leftovers called 2PY and 4PY. In one study of people having their hearts checked, those with more of them had more heart attacks, strokes and deaths. A later study of people taking nicotinamide, a similar vitamin, found no extra risk. Nobody has checked NMN itself. If you have heart or kidney disease, ask your doctor before taking it.",
+   "sources": [
+    {
+     "pmid": "38374343",
+     "doi": "10.1038/s41591-023-02793-8",
+     "title": "A terminal metabolite of niacin promotes vascular inflammation and contributes to cardiovascular disease risk.",
+     "first_author": "Ferrell M",
+     "year": 2024,
+     "journal": "Nat Med",
+     "type": "observational",
+     "read": "full_text",
+     "finding_quote": "2PY and 4PY are also raised by the NAD-raising molecules nicotinamide riboside and nicotinamide mononucleotide",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40362700",
+     "doi": "10.3390/ijms26094463",
+     "title": "High Concentrations of Circulating 2PY and 4PY-Potential Risk Factor of Cardiovascular Disease in Patients with Chronic Kidney Disease.",
+     "first_author": "Dettlaff-Pokora A",
+     "year": 2025,
+     "journal": "Int J Mol Sci",
+     "type": "review",
+     "read": "abstract",
+     "finding_quote": "Due to the increase in circulating 2PY and 4PY levels during treatment with NAD+ boosters, these precursors should be used with caution, especially in patients with increased CVD risk.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2025 study of 13,108 patients found no extra major heart problems in people who took nicotinamide. In a second study, skin patients who took it had fewer heart attacks of one serious type than those who didn't.",
+   "counter_sources": [
+    {
+     "pmid": "40009360",
+     "doi": "10.1001/jamadermatol.2025.0001",
+     "title": "Risk of Major Adverse Cardiovascular Events Following Nicotinamide Exposure.",
+     "first_author": "Wheless L",
+     "year": 2025,
+     "journal": "JAMA Dermatol",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "there was no increased risk of MACE in patients with nicotinamide exposure",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41177359",
+     "doi": "10.1016/j.jaad.2025.10.115",
+     "title": "Decreased risk of cardiovascular disease in dermatology patients taking niacinamide: A TriNetX cohort study.",
+     "first_author": "Salem Y",
+     "year": 2026,
+     "journal": "J Am Acad Dermatol",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Niacinamide supplementation is associated with reductions in certain types of cardiovascular events",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "No dose has been shown to do something you'd notice. Most trials used 250 to 2,000 mg a day, most often 250 to 300 mg. Even 250 mg raises NAD+ in the blood. If you still want to try it, 300 mg a day is the most that Europe's food safety agency has judged safe for adults.",
+  "timing": "One 12-week trial of 108 older adults compared morning with later-in-the-day doses. Overall sleep and tiredness scores were no better than placebo either way. NAD+ in the blood goes back to where it started within about 4 weeks of stopping.",
+  "with_food": "We found no trial that compared taking NMN with food and on an empty stomach.",
+  "sources": [
+   {
+    "pmid": "42125559",
+    "doi": "10.2903/j.efsa.2026.10007",
+    "title": "Safety of beta-nicotinamide mononucleotide (β-NMN) pursuant the regulation (EU) 2015/2283 and the bioavailability of nicotinamide from this source in the context of Directive 2002/46/EC.",
+    "first_author": "EFSA NDA Panel",
+    "year": 2026,
+    "journal": "EFSA J",
+    "type": "guideline",
+    "read": "full_text",
+    "finding_quote": "is intended for use in food supplements as a source of niacin up to 300 mg/day",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "35215405",
+    "doi": "10.3390/nu14040755",
+    "title": "Effect of 12-Week Intake of Nicotinamide Mononucleotide on Sleep Quality, Fatigue, and Physical Performance in Older Japanese Adults: A Randomized, Double-Blind Placebo-Controlled Study.",
+    "first_author": "Kim M",
+    "year": 2022,
+    "journal": "Nutrients",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "There was no statistically significant interaction in sleep quality as assessed by the PSQI.",
+    "funding_or_coi": "Mitsubishi supplied the tablets."
+   },
+   {
+    "pmid": "35479740",
+    "doi": "10.3389/fnut.2022.868640",
+    "title": "Oral Administration of Nicotinamide Mononucleotide Is Safe and Efficiently Increases Blood Nicotinamide Adenine Dinucleotide Levels in Healthy Subjects.",
+    "first_author": "Okabe K",
+    "year": 2022,
+    "journal": "Front Nutr",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "then returned to basal levels after 16 weeks",
+    "funding_or_coi": "Mitsubishi Corporation Life Sciences employees among the authors."
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Capsules, tablets and powder",
+   "what_we_know": "All of these are plain NMN, so pick whichever is cheaper per gram. The bigger problem is what's inside: a university lab tested 17 products that listed an amount. Only 7 were within 10% of the label, and two had no NMN the lab could measure. Look for a batch tested by an outside lab.",
+   "sources": [
+    {
+     "pmid": "38935229",
+     "doi": "10.1007/s11357-024-01257-2",
+     "title": "Testing the amount of nicotinamide mononucleotide and urolithin A as compared to the label claim.",
+     "first_author": "Sandalova E",
+     "year": 2024,
+     "journal": "Geroscience",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "The amount of active ingredient of NMN and UA indicated on the label poorly corresponds to the detected amount.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Under-the-tongue (sublingual)",
+   "what_we_know": "Sold as better absorbed. In a head-to-head test in 14 men, blood levels of NMN and NAD+ over the first hour were no different from swallowing it. Only the breakdown products rose faster. Not worth paying extra for.",
+   "sources": [
+    {
+     "pmid": "42304075",
+     "doi": "10.1038/s41598-026-57552-9",
+     "title": "Sublingual NMN administration increases early circulating terminal catabolites 2PY and 4PY compared with oral administration in healthy adult men.",
+     "first_author": "Wakabayashi J",
+     "year": 2026,
+     "journal": "Sci Rep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "no significant differences were found for the blood concentrations of NMN, NAM, or NAD⁺ between methods",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Liposomal",
+   "what_we_know": "NMN wrapped in tiny fat bubbles. We found no human trial showing it works better. When a lab tested three, one had more than the label said and two had less, though the test wasn't designed for this form.",
+   "sources": [
+    {
+     "pmid": "38935229",
+     "doi": "10.1007/s11357-024-01257-2",
+     "title": "Testing the amount of nicotinamide mononucleotide and urolithin A as compared to the label claim.",
+     "first_author": "Sandalova E",
+     "year": 2024,
+     "journal": "Geroscience",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "the accuracy of the results for liposomal products cannot be confirmed to be equivalent to that of non-liposomal NMN products",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Nicotinamide riboside (NR)",
+   "what_we_know": "A close cousin sold for the same reasons. In the one head-to-head trial, 65 people took NR, NMN, nicotinamide or placebo for 14 days. At 1,000 mg a day, NR and NMN both roughly doubled NAD+ in the blood, and neither was clearly ahead. A 2026 review of both found the effects on health in people were mixed and often nothing, so there's no strong reason to pick one over the other.",
+   "sources": [
+    {
+     "pmid": "41655607",
+     "doi": "10.1016/j.arr.2026.103057",
+     "title": "NAD⁺ supplementation for anti-aging and wellness: A PRISMA-guided systematic review of preclinical and clinical evidence.",
+     "first_author": "Gallagher C",
+     "year": 2026,
+     "journal": "Ageing Res Rev",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "effects on functional, metabolic, vascular, and other healthspan-relevant outcomes were heterogeneous and often null or endpoint-specific",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41540253",
+     "doi": "10.1038/s42255-025-01421-8",
+     "title": "The differential impact of three different NAD+ boosters on circulatory NAD and microbial metabolism in humans.",
+     "first_author": "Christen S",
+     "year": 2026,
+     "journal": "Nat Metab",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "14 days of supplementation with NR and NMN, but not Nam, comparably increases circulatory NAD+ concentrations in healthy adults.",
+     "funding_or_coi": "Run by Nestlé Research."
+    }
+   ]
+  },
+  {
+   "form": "Nicotinamide (niacinamide)",
+   "what_we_know": "A common form of vitamin B3, and part of what your body turns NMN into. It didn't raise blood NAD+ over 14 days at 500 mg a day in the same trial that tested NMN and NR.",
+   "sources": [
+    {
+     "pmid": "41540253",
+     "doi": "10.1038/s42255-025-01421-8",
+     "title": "The differential impact of three different NAD+ boosters on circulatory NAD and microbial metabolism in humans.",
+     "first_author": "Christen S",
+     "year": 2026,
+     "journal": "Nat Metab",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "14 days of supplementation with NR and NMN, but not Nam, comparably increases circulatory NAD+ concentrations in healthy adults.",
+     "funding_or_coi": "Run by Nestlé Research."
+    }
+   ]
+  },
+  {
+   "form": "NAD+ and NMN drips",
+   "what_we_know": "We'd skip these. Clinics sell them for energy and anti-aging, but a 2026 review found only small studies without a placebo. Reported side effects include nausea, cramping, flushing and chest discomfort.",
+   "sources": [
+    {
+     "pmid": "42787547",
+     "doi": "10.3389/fragi.2026.1887175",
+     "title": "Narrative review of intravenous NAD+ and NAD+ precursors in wellness and translational medicine.",
+     "first_author": "Alangari A",
+     "year": 2026,
+     "journal": "Front Aging",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Reported adverse effects include nausea, cramping, flushing, and chest discomfort, while long-term safety data are lacking.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "There's no official US limit for NMN itself. In 2026, Europe's food safety agency judged up to 300 mg a day safe for adults who aren't pregnant or breastfeeding. The highest dose in the trials we count was 2,000 mg a day, for about 4 weeks. One looser study, where people weren't blinded, gave 3,000 mg a day for 42 days, but only 9 people took NMN alone. The longest trials we found ran 24 weeks, at up to 1,250 mg a day.",
+  "side_effects": "Short trials look reassuring. Pooling 10 of them, about 25% of people on NMN and 25% on placebo or no NMN reported any problem. Stomach trouble wasn't more common on NMN, and liver tests didn't change. A newer 24-week trial at 1,250 mg a day in adults 65 and older found it generally well tolerated, but its authors still call for careful safety checks. Nobody knows about years of use. Very high doses changed the reproductive organs of rats, at far more than people take.",
+  "interactions": "We found no human study of NMN with any medicine, so nobody has really checked. Be most careful with cancer treatment: in mice with pancreatic cancer, NMN made chemo work less well. It may lower blood pressure slightly, so keep an eye on yours if you take blood pressure pills.",
+  "talk_to_clinician_first": "Don't take it if you're pregnant or breastfeeding, because there's no safety research. Ask your cancer doctor first if you have cancer or have had it. Check with a doctor if you have heart or kidney disease, or take daily medicine.",
+  "sources": [
+   {
+    "pmid": "42125559",
+    "doi": "10.2903/j.efsa.2026.10007",
+    "title": "Safety of beta-nicotinamide mononucleotide (β-NMN) pursuant the regulation (EU) 2015/2283 and the bioavailability of nicotinamide from this source in the context of Directive 2002/46/EC.",
+    "first_author": "EFSA NDA Panel",
+    "year": 2026,
+    "journal": "EFSA J",
+    "type": "guideline",
+    "read": "full_text",
+    "finding_quote": "The Panel concludes that the NF is safe under the proposed conditions of use for the adult population, excluding pregnant and lactating women",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42514320",
+    "doi": "10.3390/nu18142251",
+    "title": "Safety and Metabolism-Related Outcomes of Oral Nicotinamide Mononucleotide Supplementation in Adults: A Systematic Review and Meta-Analysis.",
+    "first_author": "Yang W",
+    "year": 2026,
+    "journal": "Nutrients",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "existing safety data still cannot exclude rare, delayed, long-term, high-dose, or population-specific risks",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": null,
+    "doi": "10.1038/s41514-026-00482-7",
+    "title": "Sustained NAD⁺ augmentation by high-dose nicotinamide mononucleotide supplementation in older adults: a 24-week randomized, double-blind, placebo-controlled trial",
+    "first_author": "Igarashi M",
+    "year": 2026,
+    "journal": "npj Aging",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "generally well tolerated, although careful safety monitoring is warranted, and did not induce significant adverse effects",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "43030118",
+    "doi": "10.3390/nu18213490",
+    "title": "Unlocking the Healthy Aging Potential of Novel NMN-Based Nutritional Formulations: Cardiopulmonary, Cognitive, and Aging-Related Outcomes in a 42-Day Open-Label Study.",
+    "first_author": "Abe T",
+    "year": 2026,
+    "journal": "Nutrients",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "42-day, open-label, four-arm exploratory clinical study",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41901064",
+    "doi": "10.3390/nu18060890",
+    "title": "Effects of Nicotinamide Mononucleotide Supplementation on Blood Pressure: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+    "first_author": "Zhang M",
+    "year": 2026,
+    "journal": "Nutrients",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "NMN supplementation was associated with a statistically significant but modest reduction in resting DBP",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40362700",
+    "doi": "10.3390/ijms26094463",
+    "title": "High Concentrations of Circulating 2PY and 4PY-Potential Risk Factor of Cardiovascular Disease in Patients with Chronic Kidney Disease.",
+    "first_author": "Dettlaff-Pokora A",
+    "year": 2025,
+    "journal": "Int J Mol Sci",
+    "type": "review",
+    "read": "abstract",
+    "finding_quote": "these precursors should be used with caution, especially in patients with increased CVD risk",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41724424",
+    "doi": "10.1016/j.canlet.2026.218334",
+    "title": "Vitamin B3 derivatives support pancreatic cancer cell survival and chemotherapy resistance.",
+    "first_author": "Nakazzi F",
+    "year": 2026,
+    "journal": "Cancer Lett",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "supplementation with NAM and NMN similarly conferred resistance to standard chemotherapy and supported cancer growth",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "Your NAD+ crashes with age, so you need to top it up",
+   "reality": "That's the whole sales pitch, and it's shakier than it sounds. In 2026, researchers measured NAD+ in blood across seven groups of people and found it stayed remarkably stable with age. Levels may still fall in other tissues, but a blood test can't tell you that you're running low because you're older.",
+   "sources": [
+    {
+     "pmid": "42135539",
+     "doi": "10.1038/s42255-026-01537-5",
+     "title": "Human whole-blood NAD+ levels do not vary with age or lifestyle interventions.",
+     "first_author": "Trętowicz MM",
+     "year": 2026,
+     "journal": "Nat Metab",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "whole-blood NAD+ levels remain remarkably stable with age and across lifestyle interventions",
+     "funding_or_coi": "Funders include Nestlé Health Science."
+    }
+   ]
+  },
+  {
+   "claim": "It reverses your biological age",
+   "reality": "No trial has shown that. The one people point to lasted 60 days and was paid for by two NMN makers. The \"age\" came from a calculator that uses routine blood tests, and it stayed flat on NMN. It looked good only because the placebo group's score somehow jumped by more than 5 years in two months.",
+   "sources": [
+    {
+     "pmid": "36482258",
+     "doi": "10.1007/s11357-022-00705-1",
+     "title": "The efficacy and safety of β-nicotinamide mononucleotide (NMN) supplementation in healthy middle-aged adults: a randomized, multicenter, double-blind, placebo-controlled, parallel-group, dose-dependent clinical trial.",
+     "first_author": "Yi L",
+     "year": 2023,
+     "journal": "Geroscience",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "blood biological age (Aging.Ai 3.0 calculator)",
+     "funding_or_coi": "Co-sponsored by two NMN makers, Aba Chemicals and Abinopharm."
+    }
+   ]
+  },
+  {
+   "claim": "It makes mice live longer, so it will work for you",
+   "reality": "Even in mice it's mixed. In one study females lived about 8.5% longer and males didn't. Another found no difference. Nobody has tested lifespan in people.",
+   "sources": [
+    {
+     "pmid": "38979132",
+     "doi": "10.1101/2024.06.21.599604",
+     "title": "Long-term NMN treatment increases lifespan and healthspan in mice in a sex dependent manner.",
+     "first_author": "Kane AE",
+     "year": 2024,
+     "journal": "bioRxiv",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "in females but not males, NMN increased median lifespan by 8.5%",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42011226",
+     "doi": "10.2147/DDDT.S594895",
+     "title": "SRN-901, a Novel Longevity Drug, Extends Lifespan and Healthspan by Targeting Multiple Aging Pathways.",
+     "first_author": "Weiss B",
+     "year": 2026,
+     "journal": "Drug Des Devel Ther",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "did not show significant differences in median lifespan compared to placebo",
+     "funding_or_coi": "Authors work for Seragon, which makes the rival product tested."
+    }
+   ]
+  },
+  {
+   "claim": "NMN is better than NR",
+   "reality": "Not for raising NAD+. In the head-to-head trial, both roughly doubled it in 14 days at 1,000 mg a day. If anyone tells you one clearly wins, ask for the human study.",
+   "sources": [
+    {
+     "pmid": "41540253",
+     "doi": "10.1038/s42255-025-01421-8",
+     "title": "The differential impact of three different NAD+ boosters on circulatory NAD and microbial metabolism in humans.",
+     "first_author": "Christen S",
+     "year": 2026,
+     "journal": "Nat Metab",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "14 days of supplementation with NR and NMN, but not Nam, comparably increases circulatory NAD+ concentrations in healthy adults.",
+     "funding_or_coi": "Run by Nestlé Research."
+    }
+   ]
+  },
+  {
+   "claim": "NMN is illegal in the US",
+   "reality": "Not any more, as far as we can tell. In 2022 the FDA treated NMN as shut out of the supplement rules, because it had already been studied as a drug. In 2025 the agency changed its mind and said NMN can count as a supplement. It has flipped once, so it could change again. And the FDA doesn't approve supplements, so being allowed isn't a stamp of safety.",
+   "sources": [
+    {
+     "pmid": "42125559",
+     "doi": "10.2903/j.efsa.2026.10007",
+     "title": "Safety of beta-nicotinamide mononucleotide (β-NMN) pursuant the regulation (EU) 2015/2283 and the bioavailability of nicotinamide from this source in the context of Directive 2002/46/EC.",
+     "first_author": "EFSA NDA Panel",
+     "year": 2026,
+     "journal": "EFSA J",
+     "type": "guideline",
+     "read": "full_text",
+     "finding_quote": "In 2025, the FDA reconsidered its position and concluded that β-NMN can be considered as a dietary supplement.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "More is better",
+   "reality": "Higher doses can push NAD+ up further, but 900 mg did little more than 600 mg in the trial that compared them. And 1,250 mg a day for 24 weeks still didn't improve physical performance in older adults.",
+   "sources": [
+    {
+     "pmid": "36482258",
+     "doi": "10.1007/s11357-022-00705-1",
+     "title": "The efficacy and safety of β-nicotinamide mononucleotide (NMN) supplementation in healthy middle-aged adults: a randomized, multicenter, double-blind, placebo-controlled, parallel-group, dose-dependent clinical trial.",
+     "first_author": "Yi L",
+     "year": 2023,
+     "journal": "Geroscience",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Blood NAD concentrations were highest in the groups taking 600 mg and 900 mg NMN.",
+     "funding_or_coi": "Co-sponsored by two NMN makers, Aba Chemicals and Abinopharm."
+    },
+    {
+     "pmid": null,
+     "doi": "10.1038/s41514-026-00482-7",
+     "title": "Sustained NAD⁺ augmentation by high-dose nicotinamide mononucleotide supplementation in older adults: a 24-week randomized, double-blind, placebo-controlled trial",
+     "first_author": "Igarashi M",
+     "year": 2026,
+     "journal": "npj Aging",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant improvement was observed in the primary endpoint of auditory function or in physical performance measures.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [],
+ "unsure": [
+  "SAFETY, settled in review: 2PY and 4PY have their own Heart Disease row, graded Unclear. Never measured for NMN, and the human evidence conflicts (Ferrell 2024 against; Wheless 2025 and Salem 2025 on nicotinamide reassuring). Not Caution, because the rubric says missing research is not a warning. L-Carnitine is Caution for a similar marker (TMAO), but there a trial measured arteries. A 2025 conference abstract on the same question (Lee, 10.1016/j.jid.2025.06.325) and a published letter criticizing Salem 2025 (PMID 42705349) could not be read. Ferrell 2024 has a publisher correction (PMID 38448791) with no abstract; not read.",
+  "SAFETY: cancer. Mouse evidence conflicts (Nakazzi 2026 against, Kane 2024 preprint reassuring). An AACR 2025 abstract (10.1158/1538-7445.am2025-4168) also reports more UV skin tumors in mice; it is not on the page because we saw only a conference abstract. Graded Unclear.",
+  "SAFETY: Pencina 2025, 42 people in the hospital with COVID-19 and kidney injury, 2,000 mg a day for 14 days: mild or moderate heart and circulation problems in 5 of 25 on NMN and 1 of 17 on placebo. Serious problems were 7 and 7. Very ill patients and tiny numbers, so it isn't on the page and doesn't change Heart Disease from Unclear.",
+  "SAFETY: the exact NIH upper limit for niacin (35 mg a day, for flushing) was seen only in a search summary because ods.od.nih.gov refused the page. It isn't on the page. NMN isn't known to cause the flush, but nobody states how the US limit applies to it.",
+  "US legal status: the page rests on the EFSA 2026 opinion (PMID 42125559), which reports the FDA 2022 position and the 2025 change. That the FDA does not approve supplements was read on fda.gov (Questions and Answers on Dietary Supplements). Left off the page because no source could be opened: a lawsuit to undo the change, Niagen v. FDA, 1:26-cv-00309, which search summaries say survived a motion to dismiss on 2026-11-19. Re-check before going public.",
+  "Read as abstracts only: Wheless 2025 and Salem 2025 (heart row), Igarashi 2026 (nature.com blocked), Nishimura 2025 and Nakajima 2025 (jstage.jst.go.jp blocked), Morifuji 2024 and Pencina 2023 in J Gerontol (no full text), Akasaka 2023, Gao 2026 diabetes trial, Wang 2025, Zhang J 2025, Gallagher 2026, Trętowicz 2026, Nakazzi 2026, Kane 2024. Sample sizes for Igarashi 2026 and Nishimura 2025 are not in their abstracts.",
+  "Muscle Strength: Prokopidis 2025 says leg press reps to failure favored placebo in Pencina 2023 (p = 0.02). The paper itself, now read in full, says reps rose slightly more on NMN and no difference was significant. The page follows the paper. The two max-lift p values come from the review.",
+  "Gao 2026 (PMID 43240593): 112 people with type 2 diabetes. If the full paper shows NMN beat placebo, add it to Blood Glucose as a benefit. The grade would stay a D.",
+  "Endurance: the Gao 2026 network review finds a benefit at 600 mg and up. It pools six-minute walk tests (including Yi 2023) with fitness tests. An expert could argue for a C, mixed.",
+  "Physical Function: Kim 2022 is marked split. The five-chair-stand test differed across its four groups (p = 0.04), but every group improved.",
+  "Zhao 2022 (Am J Transl Med 6(4):167-176), 58 adults, 12 weeks, reports better sleep than its control group. No DOI or PMID, so it isn't counted.",
+  "Qiu 2023 gives the length as 6 weeks in most places and 30 days in its methods.",
+  "Sport rules: a search summary says NMN isn't named on the 2026 banned list and that large IV drips may break infusion rules. The list itself wasn't opened, so the page says nothing about it.",
+  "Igarashi 2026 reports small lipid and body composition changes that did not hold after correcting for many tests. The abstract gives no direction or numbers, so it is not counted under LDL, Triglycerides, Body Weight or Muscle Mass.",
+  "Yi 2023 also ran a random blood sugar test, but its results table has no after-treatment value, so it is not counted under Blood Glucose.",
+  "Retractions: the reviewer compared the citations with Retraction Watch on 2026-12-31 and found no hit; PubMed shows no retraction notice.",
+  "Blood Pressure: the main pooled top number isn't clear in either 2026 review, so none and D. Without two trials at high risk of bias, Zhang 2026 finds a clear 2.73-point drop, and the bottom number falls clearly in both reviews. An expert could argue for a C."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "nicotinamide mononucleotide AND (meta-analysis OR systematic review)",
+   "results": "Yang 2026, Zhang M 2026, Gao 2026, Gallagher 2026, Prokopidis 2025, Wang 2025, Zhang J 2025, Chen 2024, Wen 2024 and others; newest read in full where free."
+  },
+  {
+   "tool": "PubMed",
+   "query": "nicotinamide mononucleotide[Title/Abstract] AND (randomized OR placebo) AND humans, 2025/06 onward, newest first",
+   "results": "14 hits, all titles read. No trial beyond those listed."
+  },
+  {
+   "tool": "PubMed",
+   "query": "nicotinamide mononucleotide AND (sleep OR fatigue) AND (randomized OR placebo)",
+   "results": "7 hits: Kim 2022, Morifuji 2024, an insomnia trial protocol (Gao 2023), the rest not relevant."
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "nicotinamide mononucleotide AND (sleep OR fatigue OR quality of life OR endurance OR strength) AND (randomized OR placebo), 2024 onward",
+   "results": "14 hits, adds Nishimura 2025. Igarashi 2026 found by a separate search."
+  },
+  {
+   "tool": "PubMed",
+   "query": "nicotinamide mononucleotide AND (lifespan OR mortality) AND (human OR trial OR mice) AND (extend OR extension)",
+   "results": "27 hits, first 20 checked. Two mouse lifespan studies (Kane 2024, Weiss 2026). No human trial."
+  },
+  {
+   "tool": "PubMed",
+   "query": "(nicotinamide mononucleotide OR nicotinamide riboside) AND (tumor growth OR cancer progression OR metastasis) AND supplementation AND mice",
+   "results": "12 hits: Nakazzi 2026 used."
+  },
+  {
+   "tool": "PubMed",
+   "query": "(nicotinamide mononucleotide OR NMN) AND (case report OR drug interaction OR pregnancy OR liver injury) AND supplement",
+   "results": "7 hits. No case report of harm and no interaction trial in people."
+  },
+  {
+   "tool": "PubMed",
+   "query": "(4PY OR N1-methyl-4-pyridone-3-carboxamide) AND niacin AND cardiovascular risk",
+   "results": "Ferrell 2024."
+  },
+  {
+   "tool": "PubMed",
+   "query": "(NMN OR nicotinamide mononucleotide) AND urolithin A AND (label OR content) AND supplements",
+   "results": "Sandalova 2024, read in full."
+  },
+  {
+   "tool": "PubMed",
+   "query": "(nicotinamide mononucleotide OR nicotinamide riboside) AND (fasted OR fed OR with food OR meal) AND (bioavailability OR pharmacokinetics) AND humans",
+   "results": "4 hits, none comparing NMN with and without food."
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "NAD AND whole blood AND (aging OR age) AND human AND (cohort OR cross-sectional), 2024 onward",
+   "results": "3 hits: Trętowicz 2026 used."
+  },
+  {
+   "tool": "PubMed",
+   "query": "EFSA NMN novel food opinion",
+   "results": "EFSA 2026 (PMID 42125559), read in full."
+  },
+  {
+   "tool": "PubMed",
+   "query": "Review round: NMN in title/abstract AND (randomized OR placebo OR clinical trial), 2024 onward; and a looser NMN AND (placebo OR volunteers OR participants OR men OR women), 2025-2026",
+   "results": "35 and 69 hits, all titles read. No placebo-controlled NMN trial beyond those listed."
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "Review round: ten wordings covering sleep, fatigue, exercise, cognition, glucose, lipids, blood pressure, muscle, women, safety; 2024 onward",
+   "results": "209 hits, 200 titles read. No new placebo-controlled trial of NMN alone."
+  },
+  {
+   "tool": "ClinicalTrials.gov",
+   "query": "nicotinamide mononucleotide OR NMN (intervention)",
+   "results": "41 records. Several finished trials have no paper we could find, including NCT04664361 (131 active adults), NCT04571008 (56), NCT05878119 (124 fit young adults, with training), NCT06907329 (124 with metabolic disorders)."
+  },
+  {
+   "tool": "PubMed + OpenAlex",
+   "query": "2PY/4PY AND cardiovascular; nicotinamide AND cardiovascular events, 2024 onward",
+   "results": "Wheless 2025, Salem 2025, Dettlaff-Pokora 2025 added. A mouse study of the cousin NR (PMID 40215896) found more artery plaque at a high dose."
+  },
+  {
+   "tool": "WebSearch",
+   "query": "FDA NMN lawful dietary supplement 2026; Niagen v. FDA ruling",
+   "results": "FDA reversal Sept 2025; Niagen suit filed Feb 2026; motion to dismiss denied Nov 19, 2026. No later ruling found."
+  }
+ ]
+}

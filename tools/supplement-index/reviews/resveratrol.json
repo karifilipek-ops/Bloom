@@ -1,0 +1,329 @@
+{
+ "slug": "resveratrol",
+ "reviewed": "2026-12-31",
+ "visitor_conclusion": "Skip it if you hope to live longer. It may open arteries a little, does little else that's proven, and could be risky with warfarin, in pregnancy, with multiple myeloma and maybe with tamoxifen. If you still try it, stay around 150 mg a day.",
+ "right_conclusion": true,
+ "blind_grades": [
+  {
+   "claim": "Blood Flow",
+   "ours": "B",
+   "mine": "B",
+   "my_effect": "moderate",
+   "my_studies": 10,
+   "why_if_different": null
+  },
+  {
+   "claim": "Blood Glucose",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 19,
+   "why_if_different": null
+  },
+  {
+   "claim": "Insulin Sensitivity",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 26,
+   "why_if_different": null
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 17,
+   "why_if_different": null
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 15,
+   "why_if_different": null
+  },
+  {
+   "claim": "Triglycerides",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "trivial",
+   "my_studies": 17,
+   "why_if_different": null
+  },
+  {
+   "claim": "Inflammation",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 25,
+   "why_if_different": null
+  },
+  {
+   "claim": "Body Weight",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 23,
+   "why_if_different": null
+  },
+  {
+   "claim": "Cognition",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 6,
+   "why_if_different": null
+  },
+  {
+   "claim": "Memory",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 6,
+   "why_if_different": null
+  },
+  {
+   "claim": "Bone Density",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 3,
+   "why_if_different": null
+  },
+  {
+   "claim": "Endurance",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 6,
+   "why_if_different": null
+  },
+  {
+   "claim": "Joint Pain",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 5,
+   "why_if_different": null
+  },
+  {
+   "claim": "PCOS Symptoms",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 4,
+   "why_if_different": null
+  },
+  {
+   "claim": "Liver Enzymes",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 30,
+   "why_if_different": null
+  },
+  {
+   "claim": "Testosterone",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 1,
+   "why_if_different": null
+  },
+  {
+   "claim": "All-Cause Mortality",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 0,
+   "why_if_different": null
+  },
+  {
+   "claim": "Bleeding",
+   "ours": "Caution",
+   "mine": "Unclear",
+   "my_effect": "unclear",
+   "my_studies": 0,
+   "why_if_different": "I put Unclear because no human trial measured bleeding. After opening the sources I accept the page's Caution: 1,000 mg a day slowed the enzyme that clears warfarin in people, warfarin worked too strongly in rats and mice, and EFSA warns about the same enzyme. That is an unsettled signal, which RUBRIC.md calls Caution."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "medium",
+   "where": "safety: talk_to_clinician_first (multiple myeloma)",
+   "problem": "The kidney-failure warning has no source on the page, and 'was stopped after several patients' kidneys failed' rests on news reports only. The core of it is right and can be sourced: a 2017 review (full text opened) lists 24 patients on 5.0 g and names renal failure as the most prominent serious side effect. I found no paper I could open that says the trial was halted or how many patients were affected.",
+   "fix": "Add Berman 2017 and Shaito 2020 to safety.sources, and drop 'was stopped after several': see change c1 and c2.",
+   "evidence_pmids": [
+    "28989978",
+    "32197410"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "medium",
+   "where": "safety: talk_to_clinician_first (hormone-sensitive cancer) and interactions (tamoxifen)",
+   "problem": "The hormone-sensitive cancer caution has no source. The tamoxifen line is already supported by Chow 2010, which is cited, but the quote stored doesn't mention tamoxifen. 'May' is the right strength: it is an enzyme argument, no patient study exists, and one cell study found no interference.",
+   "fix": "Add Alamolhodaei 2017 for hormone-sensitive cancer, and use Chow's own tamoxifen sentence as the quote: changes c3 and c4.",
+   "evidence_pmids": [
+    "28315369",
+    "20716633",
+    "38408073"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "one_liner; rows/endurance",
+   "problem": "The headline says it 'can blunt the gains from training'. That rests on two small trials, and Olesen 2014, a very similar 8-week trial (men 60 to 72, 250 mg a day, hard training), is not mentioned: time to exhaustion rose with training 'with no significant additive or adverse effects of resveratrol'. The dispute over Gliemann 2013 was published in the same journal (24130323, a letter with no summary to read).",
+   "fix": "Say 'may blunt' in the one-liner and add Olesen 2014 to counter_evidence. Olesen may be the same men as Gliemann (same dose, length and journal), so don't raise the count unless that is ruled out. The D holds.",
+   "evidence_pmids": [
+    "24514907",
+    "23878368"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "rows/cognition/groups (Alzheimer's, brain volume)",
+   "problem": "The page says one trial saw brain volume shrink faster. A 2026 review of 6 trials in Alzheimer's and mild cognitive problems says two trials reported greater brain-volume loss, 'of uncertain cause and significance', and that no trial clearly helped its main thinking measure. The page doesn't cite it.",
+   "fix": "Say it was seen in two trials and cite the review. 'Nobody knows yet what that means' is the right strength.",
+   "evidence_pmids": [
+    "43245188"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "low",
+   "where": "rows/liver-enzymes/studies",
+   "problem": "37 is the number of trials in the whole review. The pool for ALT, the enzyme the row reports, was 30 trials (Table 1 of the 2026 umbrella review). RUBRIC.md: count the trials of that exact claim.",
+   "fix": "Set studies to 30 and say so in studies_basis and grade_reason. D holds.",
+   "evidence_pmids": [
+    "41987155",
+    "36642444"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "low",
+   "where": "rows/blood-flow",
+   "problem": "The hand count misses Diaz 2020 (10 heart patients, placebo-controlled crossover; better after bypass surgery, not after a stent). The basis also says the pooled size comes from 17 studies, which is the whole review, not the artery-widening pool.",
+   "fix": "Add Diaz 2020 as 'split' (9 trials, 239 people) and reword the basis. B holds, and stays a close call.",
+   "evidence_pmids": [
+    "31429599",
+    "35833325"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "low",
+   "where": "copy: aliases",
+   "problem": "'Grape extract' is a different product, so a search for it would land on the wrong page.",
+   "fix": "Remove 'grape extract'.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F8",
+   "severity": "low",
+   "where": "missing claim: muscle soreness",
+   "problem": "A 2025 review covers trials of resveratrol for soreness and recovery (10 studies, 238 people), many of them mixes with other ingredients. Buyers who train may look for it.",
+   "fix": "Optional: consider a Muscle Soreness row, counting only the trials of resveratrol alone.",
+   "evidence_pmids": [
+    "39830113"
+   ]
+  }
+ ],
+ "examine": [],
+ "overall": {
+  "accuracy": 9,
+  "clarity": 9,
+  "organization": 9,
+  "ready": "after fixes"
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "The warning now says that in a trial of 5,000 mg a day, some patients' kidneys failed. Berman 2017 and Shaito 2020 (both read in full) are cited, and the line resting on news reports is gone.",
+   "evidence_pmids": [
+    "28989978",
+    "32197410"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Added Alamolhodaei 2017 for hormone-sensitive cancer, and Chow 2010's own tamoxifen sentence beside its general one. 'May' stays.",
+   "evidence_pmids": [
+    "28315369",
+    "20716633",
+    "38408073"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "The one-liner and Endurance text now say 'may', and Olesen 2014 is in counter_evidence. It isn't counted because it shares authors, dose and length with Gliemann 2013, so it is likely the same men. D holds.",
+   "evidence_pmids": [
+    "24514907",
+    "23878368"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Cognition now says brain volume shrank faster in two trials (119 and 30 people), citing the 2026 review, read in full. 'Nobody knows yet what that means' stays.",
+   "evidence_pmids": [
+    "43245188",
+    "26362286"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Studies is now 30 with 1,747 people, the ALT pool; 37 is the whole review. Dose and length now match that pool, and D holds.",
+   "evidence_pmids": [
+    "41987155",
+    "36642444"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Added Diaz 2020 as split: 9 trials, 239 people. The basis now names the artery-widening pool (8 comparisons, 603 people). B holds.",
+   "evidence_pmids": [
+    "31429599",
+    "35833325",
+    "41987155"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Removed 'grape extract', and 'red wine extract' for the same reason.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Added a Muscle Soreness row, D, too little research. Of the review's 10 trials, 3 tested soreness with resveratrol not mixed with other plant extracts: Huang 2021 and Kristoffersen 2022 found less pain, Laupheimer 2014 found no difference.",
+   "evidence_pmids": [
+    "39830113",
+    "34579095",
+    "25147765"
+   ]
+  },
+  {
+   "id": "Bleeding",
+   "action": "disputed",
+   "what": "Kept at Caution, which the reviewer accepts after opening the sources. 1,000 mg a day slowed the enzyme that clears warfarin in people, and warfarin worked too strongly in rats and mice.",
+   "evidence_pmids": [
+    "20716633",
+    "32985569",
+    "26947597"
+   ]
+  }
+ ]
+}

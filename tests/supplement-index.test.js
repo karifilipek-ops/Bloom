@@ -40,10 +40,13 @@ for (const s of order) {
   for (const r of d.rows) { for (const k of ["plain_english", "real_life", "grade_reason", "counter_evidence"]) if (STATS.test(r[k] || "")) bad.push(s + "/" + r.id + "/" + k); const u = r.s.concat(r.cs).map((x) => x.u); if (new Set(u).size !== u.length) twice.push(s + "/" + r.id); }
 }
 check("no research notes or bare statistics in what visitors read first" + (bad.length ? ": " + bad.slice(0, 8).join(", ") : ""), !bad.length);
+{ // carbs and glycerol once had their own ids for Muscle Strength and Sprint Performance, so those goals were listed three times (2026-12-31)
+  const ids = {}; for (const s of order) for (const r of json("supplement-research-index/data/" + s + ".json").rows) (ids[r.claim] = ids[r.claim] || new Set()).add(r.id);
+  const split = Object.keys(ids).filter((c) => ids[c].size > 1); check("no goal is listed twice" + (split.length ? ": " + split.join(", ") : ""), !split.length); }
 check("no paper is listed twice for one outcome" + (twice.length ? ": " + twice.slice(0, 5).join(", ") : ""), !twice.length);
 const view = require("../supplement-research-index/sx-view.js")(X), found = (q, re) => [...view.directory(q, "both").matchAll(re || /data-do="open:([a-z0-9-]+)"/g)].map((m) => m[1]), worries = (q) => found(q, /data-do="open:([a-z0-9-]+):safety"[^>]*>[\s\S]*?sx-dir-count">Safety</g);
 check("search: goals come before safety questions, and both spellings of pre-workout find the same", (() => { const h = view.directory("muscle", "both"); return h.indexOf("goal:muscle-strength") < h.indexOf(":safety") && found("pre workout").join() === found("preworkout").join() && found("preworkout")[0] === "pre-workout"; })());
-check("a supplement opens on what people take it for", Object.entries({ elderberry: "cold-duration", "tongkat-ali": "erectile-function", "protein-powder": "muscle-mass", melatonin: "jet-lag", collagen: "skin-aging", bcaas: "muscle-damage", caffeine: "endurance", iron: "iron-levels", creatine: "muscle-strength" }).every(([id, claim]) => view.firstRow(JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "../supplement-research-index/data/" + id + ".json"), "utf8")), "").id === claim));
+check("a supplement opens on what people take it for", Object.entries({ elderberry: "cold-duration", "tongkat-ali": "erectile-function", "whey-protein": "muscle-mass", melatonin: "jet-lag", collagen: "skin-aging", bcaas: "muscle-damage", caffeine: "endurance", iron: "iron-levels", creatine: "muscle-strength" }).every(([id, claim]) => view.firstRow(JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "../supplement-research-index/data/" + id + ".json"), "utf8")), "").id === claim));
 { // Tony's corrections to creatine, 2026-12-29 and 2026-12-30: a later check of the research must not move them back
   const rows = json("supplement-research-index/data/creatine.json").rows, says = (id) => { const r = rows.find((x) => x.id === id); return r && r.grade + " " + view.effect(r); };
   for (const [id, want] of [["body-fat", "B Small decrease"], ["muscle-endurance", "B Small increase"], ["power-output", "A Large increase"], ["sprint-performance", "B Moderate improvement"], ["sleep-deprivation", "A Moderate improvement"], ["cognition", "C Small improvement"], ["depression", "A Moderate improvement"]]) check("creatine " + id + ": " + want, says(id) === want);
@@ -52,14 +55,21 @@ check("a supplement opens on what people take it for", Object.entries({ elderber
   const rows = json("supplement-research-index/data/caffeine.json").rows;
   for (const id of ["endurance", "alertness"]) check("caffeine " + id + ": A, moderate", rows.some((r) => r.id === id && r.grade === "A" && r.effect === "moderate"));
 }
+// Protein Powder became whey, casein and plant-based protein: its answers stay on file, and its old address finds the three.
+const RETIRED = ["protein-powder"], three = "whey-protein,casein-protein,plant-protein";
+check("Protein Powder is three entries now, and a search for it finds them", !order.includes("protein-powder") && !fs.existsSync(path.join(root, "supplement-research-index/data/protein-powder.json")) && found("protein powder").slice(0, 3).join() === three && order.length === 99);
 { // the grades Tony matched to Examine, 2026-12-30, and the two Tony kept
-  const wrong = json("tools/supplement-index/examine-matched.json").filter((m) => { const r = json("supplement-research-index/data/" + m.slug + ".json").rows.find((r) => r.id === m.id); return !r || r.grade !== m.grade || r.effect !== m.effect; });
+  const wrong = json("tools/supplement-index/examine-matched.json").filter((m) => !RETIRED.includes(m.slug)).filter((m) => { const r = json("supplement-research-index/data/" + m.slug + ".json").rows.find((r) => r.id === m.id); return !r || r.grade !== m.grade || r.effect !== m.effect; });
   for (const [s, id, g] of [["bcaas", "endurance", "D"], ["vitamin-d", "period-pain", "B"]]) check(s + " " + id + " stays a " + g, json("supplement-research-index/data/" + s + ".json").rows.some((r) => r.id === id && r.grade === g));
   check("the grades matched to Examine: " + wrong.map((m) => m.slug + "/" + m.id).join(", "), !wrong.length);
 }
 { // Tony's 310 answers in the grade review, 2026-12-30: what was changed and what was kept, letter and size
-  const all = json("tools/supplement-index/grade-review.json"), wrong = all.filter((m) => { const r = json("supplement-research-index/data/" + m.slug + ".json").rows.find((r) => r.id === m.id); return !r || r.grade !== m.grade || r.effect !== m.effect; });
+  const all = json("tools/supplement-index/grade-review.json"), wrong = all.filter((m) => !RETIRED.includes(m.slug)).filter((m) => { const r = json("supplement-research-index/data/" + m.slug + ".json").rows.find((r) => r.id === m.id); return !r || r.grade !== m.grade || r.effect !== m.effect; });
   check("Tony's grade review, all 310 answers: " + wrong.slice(0, 8).map((m) => m.slug + "/" + m.id).join(", "), all.length === 310 && !wrong.length);
+}
+{ // Tony's answers in the grade review of the 38 added supplements, 2026-12-31: 124 changed and 69 kept, letter and size
+  const all = json("tools/supplement-index/grade-review-38.json"), wrong = all.filter((m) => { const r = json("supplement-research-index/data/" + m.slug + ".json").rows.find((r) => r.id === m.id); return !r || r.grade !== m.grade || r.effect !== m.effect; });
+  check("Tony's grade review of the 38, all 193 answers: " + wrong.slice(0, 8).map((m) => m.slug + "/" + m.id).join(", "), all.length === 193 && !wrong.length);
 }
 { // the index's graph: 15 to 20 dots, spread out, each where its own numbers put it
   const ids = X.plot.concat(X.around), at = ids.map((id) => ({ id, ...view.homePoint(id) })), high = (id) => X.list.find((d) => d.id === id).h;
@@ -69,9 +79,9 @@ check("a supplement opens on what people take it for", Object.entries({ elderber
   check("graph: no dot on another, few on the bottom line " + near, !near.length && at.filter((p) => p.y > 170).length <= 2);
   const box = [...view.homeGraph("creatine").matchAll(/class="sx-sample[^>]*translate\(([\d.]+),([\d.]+)\)[\s\S]*?sx-tag" transform="translate\((-?[\d.]+) (-?[\d.]+)\)[\s\S]*?sx-plot-name"[^>]*width="([\d.]+)"/g)].map((m) => { const x = +m[1] + +m[3], y = +m[2] + +m[4]; return { x, y, r: x + +m[5] }; });
   check("graph: the four names keep clear of each other, boxed or not", box.length === 4 && box.every((a, i) => a.x > 46 && box.slice(i + 1).every((b) => a.r <= b.x || b.r <= a.x || Math.abs(a.y - b.y) >= 24)));
-  check("graph: no count of supplements under it", !/62 supplements/.test(view.homePlot("creatine")));
+  check("graph: no count of supplements under it", !/\d+ supplements/.test(view.homePlot("creatine")));
 }
-check("search: a worry finds the supplements with that safety question, and says that is what it is", worries("hair loss").join() === "creatine" && worries("creatine hair").join() === "creatine" && worries("kidneys").includes("creatine") && worries("acne").includes("protein-powder") && worries("sleep").join() === "pre-workout" && !worries("creatine").length);
+check("search: a worry finds the supplements with that safety question, and says that is what it is", worries("hair loss").join() === "creatine" && worries("creatine hair").join() === "creatine" && worries("kidneys").includes("creatine") && worries("acne").includes("whey-protein") && worries("sleep").join() === "pre-workout" && !worries("creatine").length);
 check("search: a word finds what begins with it, not what contains it", found("fish").join() === "fish-oil" && !found("sleep").length && !found("testosterone").length && found("caffiene")[0] === "caffeine" && found("vitc")[0] === "vitamin-c" && found("omega 3")[0] === "fish-oil" && found("5htp")[0] === "5-htp" && found("melatonin sleep").join() === "melatonin");
 
 { // a first-time visitor typed these and got nothing, or got Yohimbine for "burn fat" and Tribulus for "testosterone booster" (2026-12-29)

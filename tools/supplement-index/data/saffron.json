@@ -1,0 +1,4256 @@
+{
+ "slug": "saffron",
+ "name": "Saffron",
+ "updated": "2026-12-31",
+ "rubric": "1.3",
+ "status": "reviewed",
+ "one_liner": "A small lift for low mood and maybe for poor sleep, after weeks of daily use. It isn't a fat burner, and doses in grams may be dangerous.",
+ "rows": [
+  {
+   "id": "depression-symptoms",
+   "claim": "Depression Symptoms",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 37,
+   "studies_basis": "Counted by hand: 37 randomized trials that gave saffron or crocin against a placebo or another control group and scored depression. 21 beat it, 6 were split and 10 didn't. Most were done in Iran. Trials that only compared saffron with a medicine, and blends, aren't counted. Four small trials are left out because we couldn't read how they compared with placebo, and a fifth because it only gave one score for depression, anxiety and stress together.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "Many trials, and more than half of them favor saffron. It stops at a B because most are small, most come from Iran, reviews see signs that failed trials went unpublished, and the biggest trial found a modest gain.",
+   "safety_label": null,
+   "effect_number": "Self-rated depression score (BDI): 4.39 points lower than placebo (95% CI 2.15 to 6.64; 14 trials, 817 people). On the clinician-rated Hamilton scale the same review found no clear difference. Largest trial (202 adults): 2.92 points lower on a different scale (0.71 to 5.13), a standardized effect of 0.39.",
+   "real_life": "In the largest trial, about 72 in 100 people on saffron felt clearly better after 12 weeks. So did about 54 in 100 on the dummy pill. The pill itself accounts for the gap.",
+   "groups": [
+    {
+     "group": "Compared with antidepressants",
+     "finding": "8 trials found no clear difference from SSRIs, with fewer side effects. They were small and short, so that isn't proof the two are equal."
+    },
+    {
+     "group": "Already on an antidepressant",
+     "finding": "Mixed. It helped in one 40-person trial. In a 160-person trial clinicians saw a gain, but the patients' own scores didn't."
+    },
+    {
+     "group": "New mothers",
+     "finding": "Better scores than placebo in a 60-person trial of mild to moderate postpartum depression. Get this one treated by a doctor, though."
+    },
+    {
+     "group": "Women 50 to 70 with low mood",
+     "finding": "A modest gain over 12 weeks in 86 women."
+    },
+    {
+     "group": "Bipolar disorder",
+     "finding": "In a 40-person trial, mostly people with bipolar disorder, saffron looked better at week 8 but not over the whole trial. Don't try it without your doctor."
+    },
+    {
+     "group": "Children 6 to 11",
+     "finding": "Over 6 weeks, parents saw a small gain in mood. The children's own scores didn't differ from placebo."
+    }
+   ],
+   "dose": "28 to 30 mg a day of extract in most trials, or 30 mg of crocin; some used 100 mg",
+   "duration": "4 to 12 weeks",
+   "plain_english": "This is the best reason to take saffron. Over 6 to 12 weeks it can lift low mood a bit more than a dummy pill does. A lot of the improvement people feel is the placebo effect, and several trials found nothing extra. It's a possible add-on, not a swap for treatment. Don't stop a prescribed medicine for it.",
+   "sources": [
+    {
+     "pmid": "41693488",
+     "doi": "10.1080/1028415x.2025.2602153",
+     "title": "Effect of saffron on depression, anxiety and mood disorder: a GRADE assessed systematic review and meta-analysis of 34 randomized controlled trials.",
+     "first_author": "Mahmoudi R",
+     "year": 2026,
+     "journal": "Nutr Neurosci",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "BDI (14 trials; 817 participants; WMD = -4.39, 95% CI: -6.64 to -2.15",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40414301",
+     "doi": "10.1016/j.tjnut.2025.05.024",
+     "title": "An Examination into the Effects of a Saffron Extract (Affron) on Mood and General Wellbeing in Adults Experiencing Low Mood: A Randomized, Double-Blind, Placebo-Controlled Trial.",
+     "first_author": "Lopresti AL",
+     "year": 2025,
+     "journal": "J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "with 72.3% of participants in the saffron group achieving a clinically significant change (a reduction of ≥ 7 points) compared to 54.3% of participants in the placebo group",
+     "funding_or_coi": "A Pharmactive (maker of affron) employee is a coauthor."
+    },
+    {
+     "pmid": "42389708",
+     "doi": "10.3389/fnut.2026.1838513",
+     "title": "The effects of a saffron extract (Affron®) on mood, sleep, self-esteem, and exploratory measures of physical appearance in women aged 50 to 70 years experiencing low mood and poor sleep: a randomised, double-blind, placebo-controlled trial.",
+     "first_author": "Lopresti AL",
+     "year": 2026,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "saffron resulted in greater reductions in DASS-21 depression scores (adjusted mean difference: 2.37; 95% CI: 0.23, 4.51",
+     "funding_or_coi": "Funded by Pharmactive, the maker of affron, which helped design the study."
+    },
+    {
+     "pmid": "38913392",
+     "doi": "10.1093/nutrit/nuae076",
+     "title": "Effect of Saffron Versus Selective Serotonin Reuptake Inhibitors (SSRIs) in Treatment of Depression and Anxiety: A Meta-analysis of Randomized Controlled Trials.",
+     "first_author": "Shafiee A",
+     "year": 2025,
+     "journal": "Nutr Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Meta-analysis of 8 studies assessing depression outcomes revealed a nonsignificant difference between saffron and SSRIs in reducing depressive symptoms",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25484177",
+     "doi": "10.1016/j.jad.2014.11.035",
+     "title": "Crocin, the main active saffron constituent, as an adjunctive treatment in major depressive disorder: a randomized, double-blind, placebo-controlled, pilot clinical trial.",
+     "first_author": "Talaei A",
+     "year": 2015,
+     "journal": "J Affect Disord",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The crocin group showed significantly improved scores on BDI, BAI and GHQ compared to placebo group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29157808",
+     "doi": "10.1016/j.phymed.2017.10.005",
+     "title": "A double-blind, randomized, placebo-controlled trial of saffron stigma (Crocus sativus L.) in mothers suffering from mild-to-moderate postpartum depression.",
+     "first_author": "Tabeshpour J",
+     "year": 2017,
+     "journal": "Phytomedicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Saffron had a more significant impact on the BDI-II scores than the placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15852492",
+     "doi": "10.1002/ptr.1647",
+     "title": "Crocus sativus L. in the treatment of mild to moderate depression: a double-blind, randomized and placebo-controlled trial.",
+     "first_author": "Akhondzadeh S",
+     "year": 2005,
+     "journal": "Phytother Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Crocus sativus produced a significantly better outcome on the Hamilton depression rating scale than the placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31475623",
+     "doi": "10.1177/0269881119867703",
+     "title": "Efficacy of a standardised saffron extract (affron®) as an add-on to antidepressant medication for the treatment of persistent depressive symptoms in adults: A randomised, double-blind, placebo-controlled study.",
+     "first_author": "Lopresti AL",
+     "year": 2019,
+     "journal": "J Psychopharmacol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "scores on the MADRS-S decreased 27 and 26% in the saffron and placebo conditions, respectively (p = 0.831)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1177/0976500x251399510",
+     "title": "Saffron Effectiveness to Alleviate Depression Symptoms and Cortisol Level of Medical Students with Mild–Moderate Depression: A Randomized Controlled Trial",
+     "first_author": "Helvian FA",
+     "year": 2025,
+     "journal": "J Pharmacol Pharmacother",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the saffron group exhibited significantly lower HDRS scores compared to the placebo group at week 8 (10.5 vs. 18; p < .001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.5812/jjnpp-172452",
+     "title": "Effects of Crocin Supplementation on Clinical Symptoms, Cognitive Function and Psychological Status in Methamphetamine Users: A Randomized Controlled Trial",
+     "first_author": "Zamani Asadolah-poor-kashi M",
+     "year": 2026,
+     "journal": "Jundishapur J Nat Pharm Prod",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Significant improvements were also observed in sleep quality (P = 0.025, η2p=0.103), anxiety (P < 0.008, η2p=0.157), and depression (P = 0.014, η2p=0.126).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "10 of the 37 trials found no gain over placebo, including one after heart surgery and one adding saffron to fluoxetine. A 2019 review found signs of unpublished failed trials and too few trials from outside one region.",
+   "counter_sources": [
+    {
+     "pmid": "41693488",
+     "doi": "10.1080/1028415x.2025.2602153",
+     "title": "Effect of saffron on depression, anxiety and mood disorder: a GRADE assessed systematic review and meta-analysis of 34 randomized controlled trials.",
+     "first_author": "Mahmoudi R",
+     "year": 2026,
+     "journal": "Nutr Neurosci",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "No significant effects were observed for the HDRS, HARS, or POMS.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31135916",
+     "doi": "10.1093/nutrit/nuz023",
+     "title": "Effect of saffron supplementation on symptoms of depression and anxiety: a systematic review and meta-analysis.",
+     "first_author": "Marx W",
+     "year": 2019,
+     "journal": "Nutr Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "however, due to evidence of publication bias and lack of regional diversity, further trials are required",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29185780",
+     "doi": "10.1089/acm.2017.0173",
+     "title": "Effects of Saffron on Cognition, Anxiety, and Depression in Patients Undergoing Coronary Artery Bypass Grafting: A Randomized Double-Blind Placebo-Controlled Trial.",
+     "first_author": "Moazen-Zadeh E",
+     "year": 2018,
+     "journal": "J Altern Complement Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant difference was detected in primary or secondary outcomes between the saffron and placebo groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26611571",
+     "doi": "10.1016/j.ajp.2015.10.012",
+     "title": "Study the effects of saffron on depression and lipid profiles: A double blind comparative study.",
+     "first_author": "Sahraian A",
+     "year": 2016,
+     "journal": "Asian J Psychiatr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Our study did not demonstrate antidepressive effects for saffron.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41047129",
+     "doi": "10.1016/j.ajcnut.2025.09.050",
+     "title": "Effect of saffron extract supplementation on mood in healthy adults with subclinical symptoms of depression: a randomized, double-blind placebo-controlled study.",
+     "first_author": "Amadieu C",
+     "year": 2025,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "extract did not significantly affect the primary outcome of combined depressive, anxiety, and fatigue symptoms (z-score) nor individual symptoms",
+     "funding_or_coi": "An employee of Activ'Inside, the maker of the extract, is a coauthor."
+    },
+    {
+     "pmid": "40077679",
+     "doi": "10.3390/nu17050809",
+     "title": "The Effects of Combined Scutellaria and Saffron Supplementation on Mood Regulation in Participants with Mild-to-Moderate Depressive Symptoms: A Randomized, Double-Blind, Placebo-Controlled Study.",
+     "first_author": "Dormal V",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "This decrease was not different between the four groups.",
+     "funding_or_coi": "Funded by the extract's maker, Comercial Quimica Massó, which helped set up the study."
+    },
+    {
+     "pmid": "39754520",
+     "doi": "10.1002/ptr.8424",
+     "title": "Therapeutic Potential of Saffron Extract in Mild Depression: A Study of Its Role on Anhedonia in Rats and Humans.",
+     "first_author": "Corridori E",
+     "year": 2025,
+     "journal": "Phytother Res",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "no significant effect of saffron supplementation on changes in MADRS total score was observed during the study",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1016/j.hermed.2024.100968",
+     "title": "Evaluating efficacy and safety of Saffron add-on treatment in improvement of motor and depressive symptoms of patients with Parkinson’s disease: A randomized, double-blind, placebo-controlled clinical trial",
+     "first_author": "Lalezari",
+     "year": 2024,
+     "journal": "J Herb Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Our study showed nonsignificant findings regarding the secondary outcome measures",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.3390/children0004758329",
+     "title": "The Effects of a Saffron Extract (affron®) on Mood and Sleep in Children Aged 6 to 11 Years with Emotional Difficulties: A Randomised, Double-Blind, Placebo-Controlled Trial",
+     "first_author": "Lopresti AL",
+     "year": 2026,
+     "journal": "Children (Basel)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "these findings were not corroborated by child-reported assessments",
+     "funding_or_coi": "Tested affron, a branded extract. We could only read the abstract, which doesn't say who paid."
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "15852492",
+     "who": "Akhondzadeh 2005: 40 adults with major depression",
+     "result": "benefit"
+    },
+    {
+     "pmid": "16979327",
+     "who": "Moshiri 2006: 40 adults with major depression, petal extract",
+     "result": "benefit"
+    },
+    {
+     "pmid": "18271889",
+     "who": "Agha-Hosseini 2008: women with PMS",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25484177",
+     "who": "Talaei 2015: 40 adults on an SSRI, crocin",
+     "result": "benefit"
+    },
+    {
+     "pmid": "27101556",
+     "who": "Mazidi 2016: 60 adults with anxiety and depression",
+     "result": "benefit"
+    },
+    {
+     "pmid": "29157808",
+     "who": "Tabeshpour 2017: 60 new mothers",
+     "result": "benefit"
+    },
+    {
+     "pmid": "29068592",
+     "who": "Jam 2017: 34 adults, crocin",
+     "result": "benefit"
+    },
+    {
+     "pmid": "29332222",
+     "who": "Kashani 2018: 60 women with hot flashes and depression",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30795785",
+     "who": "Khalatbari-Mohseni 2019: 50 people on methadone, crocin",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31359519",
+     "who": "Ghaderi 2019: 53 people on methadone, crocin",
+     "result": "benefit"
+    },
+    {
+     "pmid": "29543538",
+     "who": "Jalali 2018: 57 people with HIV who had stopped methamphetamine",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31602695",
+     "who": "Akhondzadeh 2020: 52 finishers, overweight with depression",
+     "result": "benefit"
+    },
+    {
+     "pmid": "34164855",
+     "who": "Salek 2021: breast cancer chemotherapy, crocin",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33960081",
+     "who": "Tajaddini 2021: type 2 diabetes",
+     "result": "benefit"
+    },
+    {
+     "pmid": "37801956",
+     "who": "Bahrami 2023: women with multiple sclerosis",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40414301",
+     "who": "Lopresti 2025: 202 adults with low mood, the largest",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41439298",
+     "who": "Hajhashemy 2026: Parkinson's disease",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42389708",
+     "who": "Lopresti 2026: 86 women aged 50 to 70",
+     "result": "benefit"
+    },
+    {
+     "pmid": "38408971",
+     "who": "Izadi 2024: women, saffron plus vitamin E against vitamin E",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Zamani 2026: 80 men on methadone who used meth, crocin",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Helvian 2025: 56 medical students in Indonesia",
+     "result": "benefit"
+    },
+    {
+     "pmid": "39754520",
+     "who": "Corridori 2025: 40 people with bipolar disorder or depression, 33 finished (better at week 8, not over the whole trial)",
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "Lalezari 2024: 52 people with Parkinson's (one depression score better, another not)",
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "Lopresti 2026: 101 children aged 6 to 11 (parents' scores better, the children's own not)",
+     "result": "split"
+    },
+    {
+     "pmid": "29510352",
+     "who": "Lopresti 2018: teenagers (their own scores better, parents' mostly not)",
+     "result": "split"
+    },
+    {
+     "pmid": "31475623",
+     "who": "Lopresti 2019: 160 adults on antidepressants (clinician score better, own score not)",
+     "result": "split"
+    },
+    {
+     "pmid": "33598475",
+     "who": "Jackson 2020: adults with low mood (depression part better, total mood not)",
+     "result": "split"
+    },
+    {
+     "pmid": "26611571",
+     "who": "Sahraian 2016: 40 adults on fluoxetine",
+     "result": "none"
+    },
+    {
+     "pmid": "29185780",
+     "who": "Moazen-Zadeh 2018: heart bypass patients",
+     "result": "none"
+    },
+    {
+     "pmid": "30477839",
+     "who": "Milajerdi 2018: 54 adults with type 2 diabetes",
+     "result": "none"
+    },
+    {
+     "pmid": "33457343",
+     "who": "Rajabi 2020: women with severe PMS",
+     "result": "none"
+    },
+    {
+     "pmid": "35068330",
+     "who": "Jomehpour 2022: people quitting opioids, crocin",
+     "result": "none"
+    },
+    {
+     "pmid": "38306888",
+     "who": "Kouchaki 2024: 50 people with multiple sclerosis, crocin",
+     "result": "none"
+    },
+    {
+     "pmid": "38294505",
+     "who": "Mahdavi 2024: smokers, crocin",
+     "result": "none"
+    },
+    {
+     "pmid": "39661337",
+     "who": "Mazhar 2025: 56 adults with schizophrenia",
+     "result": "none"
+    },
+    {
+     "pmid": "41047129",
+     "who": "Amadieu 2025: healthy adults with mild symptoms",
+     "result": "none"
+    },
+    {
+     "pmid": "40077679",
+     "who": "Dormal 2025: adults with mild to moderate symptoms",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "sleep-quality",
+   "claim": "Sleep Quality",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 20,
+   "studies_basis": "Counted by hand: 20 placebo-controlled trials that scored sleep. 12 beat placebo, 4 were split and 4 didn't. One hasn't been checked by other scientists yet. A small trial of a tiny dose is left out because it only improved against its own start. Crocetin from gardenia fruit and blends aren't counted, and neither is one 2026 trial with no placebo.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "Trials in people who already sleep badly mostly favor saffron. The gain is small, several were paid for by the company that makes the extract, and one review rated the older evidence very weak.",
+   "safety_label": null,
+   "effect_number": "PSQI (a sleep score, lower is better): 2.14 points lower (95% CI 1.42 to 2.86). Newer trial of 165 adults: 0.95 points lower on a different insomnia score (0.11 to 1.79).",
+   "real_life": "If you sleep badly, you might rate your nights a little better after a month. Don't expect it to knock you out like a sleeping pill.",
+   "groups": [
+    {
+     "group": "People who sleep badly",
+     "finding": "The clearest gains, over 4 weeks. Taking 14 mg worked about as well as 28 mg in one trial of 120 adults."
+    },
+    {
+     "group": "Adults 55 to 85",
+     "finding": "Fell asleep faster on a sleep tracker in a 4-week trial of 52 people."
+    },
+    {
+     "group": "People who sleep fine",
+     "finding": "No change on a wrist tracker in 62 active adults."
+    },
+    {
+     "group": "Low mood but average sleep",
+     "finding": "No clear gain in the largest trial, except in the people who slept worst."
+    }
+   ],
+   "dose": "14 to 30 mg a day of extract; 100 to 300 mg in two diabetes trials",
+   "duration": "4 to 12 weeks in most trials",
+   "plain_english": "Saffron may help a little if you already sleep badly. If you sleep fine, don't expect much. The gains are mostly in how rested people say they feel, and few trials used a sleep tracker. In the sleep trials people took it in the evening, about an hour before bed, or split it into two doses.",
+   "sources": [
+    {
+     "pmid": "35325766",
+     "doi": "10.1016/j.sleep.2022.03.001",
+     "title": "Effects of saffron supplementation on improving sleep quality: a meta-analysis of randomized controlled trials.",
+     "first_author": "Lian J",
+     "year": 2022,
+     "journal": "Sleep Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "saffron group achieve a notable treatment effect on PSQI (MD: -2.14; 95% CI: -2.86 to -1.42",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32056539",
+     "doi": "10.5664/jcsm.8376",
+     "title": "Effects of saffron on sleep quality in healthy adults with self-reported poor sleep: a randomized, double-blind, placebo-controlled trial.",
+     "first_author": "Lopresti AL",
+     "year": 2020,
+     "journal": "J Clin Sleep Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "saffron was associated with greater improvements in ISI total score (P = .017)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40698027",
+     "doi": "10.1016/j.sleepx.2025.100147",
+     "title": "Effect of a saffron extract on sleep quality in adults with moderate insomnia: A decentralized, randomized, double-blind, placebo-controlled trial.",
+     "first_author": "Schuster J",
+     "year": 2025,
+     "journal": "Sleep Med X",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "saffron extract led to a greater reduction in insomnia symptoms (AIS) than the placebo",
+     "funding_or_coi": "Funded by Activ'Inside, the maker of the extract, which gave feedback on the paper."
+    },
+    {
+     "pmid": "40762630",
+     "doi": "10.1039/d5fo00917k",
+     "title": "A standardised saffron extract improves subjective and objective sleep quality in healthy older adults with sleep complaints: results from the gut-sleep-brain axis randomised, double-blind, placebo-controlled pilot study.",
+     "first_author": "Lang L",
+     "year": 2025,
+     "journal": "Food Funct",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Objective outcomes included reduced latency to persistent sleep",
+     "funding_or_coi": "An employee of Activ'Inside, the maker of the extract, is a coauthor."
+    },
+    {
+     "pmid": "34438361",
+     "doi": "10.1016/j.sleep.2021.08.001",
+     "title": "An investigation into an evening intake of a saffron extract (affron®) on sleep quality, cortisol, and melatonin concentrations in adults with poor sleep: a randomised, double-blind, placebo-controlled, multi-dose study.",
+     "first_author": "Lopresti AL",
+     "year": 2021,
+     "journal": "Sleep Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Sleep improvements were similar for the two administered saffron doses.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.4314/tjpr.v16i11.24",
+     "title": "Effect of saffron oral capsule on anxiety and quality of sleep of diabetic patients in a tertiary healthcare facility in southeastern Iran: A quasi-experimental study",
+     "first_author": "Shahdadi H",
+     "year": 2017,
+     "journal": "Trop J Pharm Res",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "showing that saffron oral capsule improved the quality of sleep of diabetics",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.32598/ijmtfm.v12i4.38718",
+     "title": "The Effects of Crocin Supplementation on Sleep Quality, General Health, and Happiness in Elderly Population: A Randomized, Double-blind, Placebo-controlled Trial",
+     "first_author": "Sadeghi-Gandomani HR",
+     "year": 2023,
+     "journal": "Int J Med Toxicol Forensic Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "a statistically significant difference was observed between the two groups on the post-test (P=0.001) and follow-up for three variables",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In 86 women with poor sleep, saffron didn't improve sleep itself more than placebo. In the 120-person trial, most of the other sleep measures didn't differ either.",
+   "counter_sources": [
+    {
+     "pmid": "42389708",
+     "doi": "10.3389/fnut.2026.1838513",
+     "title": "The effects of a saffron extract (Affron®) on mood, sleep, self-esteem, and exploratory measures of physical appearance in women aged 50 to 70 years experiencing low mood and poor sleep: a randomised, double-blind, placebo-controlled trial.",
+     "first_author": "Lopresti AL",
+     "year": 2026,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No significant between-group differences were observed for sleep disturbance (p = 0.786)",
+     "funding_or_coi": "Funded by Pharmactive, the maker of affron, which helped design the study."
+    },
+    {
+     "pmid": "34438361",
+     "doi": "10.1016/j.sleep.2021.08.001",
+     "title": "An investigation into an evening intake of a saffron extract (affron®) on sleep quality, cortisol, and melatonin concentrations in adults with poor sleep: a randomised, double-blind, placebo-controlled, multi-dose study.",
+     "first_author": "Lopresti AL",
+     "year": 2021,
+     "journal": "Sleep Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "there were no significant differences between the saffron and placebo groups in other questionnaire and sleep diary outcome measures",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36141931",
+     "doi": "10.3390/ijerph191811658",
+     "title": "Crocus Sativus for Insomnia: A Systematic Review and Meta-Analysis.",
+     "first_author": "Munirah MP",
+     "year": 2022,
+     "journal": "Int J Environ Res Public Health",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "increased sleep quality (SMD 0.89, 95% CI 0.10 to 1.68; I2 statistic = 90%; p = 0.03; 6 studies, 308 participants, very low-quality evidence)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40414301",
+     "doi": "10.1016/j.tjnut.2025.05.024",
+     "title": "An Examination into the Effects of a Saffron Extract (Affron) on Mood and General Wellbeing in Adults Experiencing Low Mood: A Randomized, Double-Blind, Placebo-Controlled Trial.",
+     "first_author": "Lopresti AL",
+     "year": 2025,
+     "journal": "J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "in the other secondary outcomes, there was no evidence of between-group differences",
+     "funding_or_coi": "A Pharmactive (maker of affron) employee is a coauthor."
+    },
+    {
+     "pmid": "35813851",
+     "doi": "10.1080/15502783.2022.2083455",
+     "title": "An examination into the mental and physical effects of a saffron extract (affron®) in recreationally-active adults: A randomized, double-blind, placebo-controlled study.",
+     "first_author": "Lopresti AL",
+     "year": 2022,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "there were no statistically significant between-group differences in changes in any of the outcome measures",
+     "funding_or_coi": "Funded by Pharmactive, the maker of affron."
+    },
+    {
+     "pmid": null,
+     "doi": "10.3390/children0004758329",
+     "title": "The Effects of a Saffron Extract (affron®) on Mood and Sleep in Children Aged 6 to 11 Years with Emotional Difficulties: A Randomised, Double-Blind, Placebo-Controlled Trial",
+     "first_author": "Lopresti AL",
+     "year": 2026,
+     "journal": "Children (Basel)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "these findings were not corroborated by child-reported assessments",
+     "funding_or_coi": "Tested affron, a branded extract. We could only read the abstract, which doesn't say who paid."
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "32056539",
+     "who": "Lopresti 2020: 63 adults with poor sleep",
+     "result": "benefit"
+    },
+    {
+     "pmid": "34438361",
+     "who": "Lopresti 2021: 120 adults with poor sleep (main rating better, most other measures not)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40698027",
+     "who": "Schuster 2025: 165 adults with moderate insomnia",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40762630",
+     "who": "Lang 2025: 52 older adults with poor sleep",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33960081",
+     "who": "Tajaddini 2021: type 2 diabetes",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30795785",
+     "who": "Khalatbari-Mohseni 2019: 50 people on methadone, crocin",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41439298",
+     "who": "Hajhashemy 2026: Parkinson's disease",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42465135",
+     "who": "Shah 2026: adults with low mood",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Shahdadi 2017: 50 adults with diabetes, 1 week",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Takeda 2020: 52 adults in Japan, 45 finished (questionnaire and brain-wave sleep test)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Sadeghi-Gandomani 2023: 70 older adults, crocin",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Zamani 2026: 80 men on methadone who used meth, crocin",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33925432",
+     "who": "Pachikian 2021: 66 adults with poor sleep and anxiety",
+     "result": "split"
+    },
+    {
+     "pmid": "42389708",
+     "who": "Lopresti 2026: 86 women (sleep itself no better, daytime effects better)",
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "Lopresti 2026: 101 children aged 6 to 11 (parents' scores better, the children's own not)",
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "Sultana 2026: 104 women around menopause (some sleep scores better, not yet peer reviewed)",
+     "result": "split"
+    },
+    {
+     "pmid": "28735826",
+     "who": "Kell 2017: 128 adults with low mood",
+     "result": "none"
+    },
+    {
+     "pmid": "40414301",
+     "who": "Lopresti 2025: 202 adults with low mood",
+     "result": "none"
+    },
+    {
+     "pmid": "35813851",
+     "who": "Lopresti 2022: 62 active adults, wrist tracker",
+     "result": "none"
+    },
+    {
+     "pmid": "30477839",
+     "who": "Milajerdi 2018: 54 adults with type 2 diabetes (better only against their own start)",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "anxiety",
+   "claim": "Anxiety",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 23,
+   "studies_basis": "Counted by hand: 23 placebo-controlled trials that scored anxiety. 10 beat placebo, 3 were split and 10 didn't. All 10 wins are from Iran. Three trials of anxiety during labor are left out, because you shouldn't take saffron pills in pregnancy. One helped, one didn't and one wasn't clear.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": "Tony's call (2026-12-31), from the grade review of the 38. The rules give a C. Don't move it back in a later check.",
+   "grade_reason": "Fewer than half the trials found a clear gain, and just as many found nothing. The good results come mostly from small trials in people who were already ill, and the largest trial found no gain in anxiety. The B follows Examine's rating.",
+   "safety_label": null,
+   "effect_number": "Self-rated anxiety score (BAI): 5.06 points lower (95% CI 1.68 to 8.44; 6 trials, 339 people, and they disagreed a lot). On the clinician-rated Hamilton scale the same review found no clear difference.",
+   "real_life": "It's close to a coin flip. In 10 of 23 trials, people on saffron felt calmer than those on placebo. In 10 others they didn't, and 3 were split.",
+   "groups": [
+    {
+     "group": "Diagnosed with an anxiety disorder",
+     "finding": "One trial added saffron to sertraline in 40 adults for 6 weeks. Their anxiety score ended about 2 points lower than on placebo. That used 450 mg a day, far more than usual, so don't copy it."
+    },
+    {
+     "group": "Already ill or on treatment",
+     "finding": "Most of the wins are here, for example 50 people on methadone and 40 adults on an antidepressant."
+    },
+    {
+     "group": "Otherwise healthy with low mood",
+     "finding": "Little sign of an anxiety benefit in the better-run trials."
+    },
+    {
+     "group": "Teenagers",
+     "finding": "Teens said they felt less anxious over 8 weeks. Their parents mostly saw no difference."
+    }
+   ],
+   "dose": "28 to 100 mg a day in most trials; 30 mg of crocin",
+   "duration": "4 to 12 weeks in most trials",
+   "plain_english": "Saffron might take the edge off anxiety, but the trials don't agree. It looks better in people who are also depressed or ill than in healthy people who worry a lot. If anxiety runs your days, talk to a doctor or therapist.",
+   "sources": [
+    {
+     "pmid": "41693488",
+     "doi": "10.1080/1028415x.2025.2602153",
+     "title": "Effect of saffron on depression, anxiety and mood disorder: a GRADE assessed systematic review and meta-analysis of 34 randomized controlled trials.",
+     "first_author": "Mahmoudi R",
+     "year": 2026,
+     "journal": "Nutr Neurosci",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "the BAI (6 trials; 339 participants; WMD = -5.06, 95% CI: -8.44 to -1.68",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27101556",
+     "doi": "10.1515/jcim-2015-0043",
+     "title": "A double-blind, randomized and placebo-controlled trial of Saffron (Crocus sativus L.) in the treatment of anxiety and depression.",
+     "first_author": "Mazidi M",
+     "year": 2016,
+     "journal": "J Complement Integr Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Saffron supplements had a significant effect on the BDI and BAI scores of subjects in comparison to placebo at the 12 week time-point",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25484177",
+     "doi": "10.1016/j.jad.2014.11.035",
+     "title": "Crocin, the main active saffron constituent, as an adjunctive treatment in major depressive disorder: a randomized, double-blind, placebo-controlled, pilot clinical trial.",
+     "first_author": "Talaei A",
+     "year": 2015,
+     "journal": "J Affect Disord",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The crocin group showed significantly improved scores on BDI, BAI and GHQ compared to placebo group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34745923",
+     "doi": "10.22038/ajp.2021.18077",
+     "title": "Comparing the effects of saffron, lippia, and saffron-lippia combination on anxiety among candidates for coronary angiography.",
+     "first_author": "Soheilipur K",
+     "year": 2021,
+     "journal": "Avicenna J Phytomed",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the mean scores of state, trait, and total anxiety in the saffron group were significantly lower than the other groups",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28735826",
+     "doi": "10.1016/j.ctim.2017.06.001",
+     "title": "affron® a novel saffron extract (Crocus sativus L.) improves mood in healthy adults over 4 weeks in a double-blind, parallel, randomized, placebo-controlled clinical trial.",
+     "first_author": "Kell G",
+     "year": 2017,
+     "journal": "Complement Ther Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "significant decrease in negative mood and symptoms related to stress and anxiety at a 28mg/day dose",
+     "funding_or_coi": "A Pharmactive (maker of affron) employee is a coauthor."
+    },
+    {
+     "pmid": null,
+     "doi": "10.5812/archneurosci.14332",
+     "title": "Effect of Saffron (Crocus Satious L.) as an Add-On Therapy to Sertraline in Mild to Moderate Generalized Anxiety Disorder: A Double Blind Randomized Controlled Trial",
+     "first_author": "Jafarnia N",
+     "year": 2017,
+     "journal": "Arch Neurosci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "saffron treated patients had a significantly lower mean HAM-A score compared to placebo group (2.95 vs. 5.05; P value = 0.005)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The largest trial (202 adults) found no gain in anxiety. Neither did trials after heart surgery, in hospital heart patients or in people quitting opioids.",
+   "counter_sources": [
+    {
+     "pmid": "40414301",
+     "doi": "10.1016/j.tjnut.2025.05.024",
+     "title": "An Examination into the Effects of a Saffron Extract (Affron) on Mood and General Wellbeing in Adults Experiencing Low Mood: A Randomized, Double-Blind, Placebo-Controlled Trial.",
+     "first_author": "Lopresti AL",
+     "year": 2025,
+     "journal": "J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "in the other secondary outcomes, there was no evidence of between-group differences",
+     "funding_or_coi": "A Pharmactive (maker of affron) employee is a coauthor."
+    },
+    {
+     "pmid": "33598475",
+     "doi": "10.3389/fnut.2020.606124",
+     "title": "Effects of Saffron Extract Supplementation on Mood, Well-Being, and Response to a Psychosocial Stressor in Healthy Adults: A Randomized, Double-Blind, Parallel Group, Clinical Trial.",
+     "first_author": "Jackson PA",
+     "year": 2020,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "no evidence of an effect of saffron on subjective anxiety as assessed by the STAI questionnaire or anxiety scale of the HADS was found",
+     "funding_or_coi": "Funded by Activ'Inside, the maker of the extract."
+    },
+    {
+     "pmid": "29185780",
+     "doi": "10.1089/acm.2017.0173",
+     "title": "Effects of Saffron on Cognition, Anxiety, and Depression in Patients Undergoing Coronary Artery Bypass Grafting: A Randomized Double-Blind Placebo-Controlled Trial.",
+     "first_author": "Moazen-Zadeh E",
+     "year": 2018,
+     "journal": "J Altern Complement Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant difference was detected in primary or secondary outcomes between the saffron and placebo groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37288021",
+     "doi": "10.4103/abr.abr_6_21",
+     "title": "Evaluation of Saffron (Crocus Sativus L) Effects on Anxiety in Hospitalized Patients with Acute Coronary Syndrome.",
+     "first_author": "Askari F",
+     "year": 2023,
+     "journal": "Adv Biomed Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no significant difference between the intervention and control groups regarding the mean scores of the trait and state anxiety",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35068330",
+     "doi": "10.1080/10826084.2022.2026968",
+     "title": "The Effect of Krocina™ on Decreasing Substance User Withdrawal Syndrome, Craving, Depression and Stress: A Double-Blind Randomized Parallel Clinical Trial.",
+     "first_author": "Jomehpour H",
+     "year": 2022,
+     "journal": "Subst Use Misuse",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "depression, stress and anxiety were statistically similar between Krocina™ and placebo groups",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41693488",
+     "doi": "10.1080/1028415x.2025.2602153",
+     "title": "Effect of saffron on depression, anxiety and mood disorder: a GRADE assessed systematic review and meta-analysis of 34 randomized controlled trials.",
+     "first_author": "Mahmoudi R",
+     "year": 2026,
+     "journal": "Nutr Neurosci",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "No significant effects were observed for the HDRS, HARS, or POMS.",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "Jafarnia 2017: 40 adults with an anxiety disorder, on sertraline",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Shahdadi 2017: 50 adults with diabetes, 1 week",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Zamani 2026: 80 men on methadone who used meth, crocin",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25484177",
+     "who": "Talaei 2015: 40 adults on an SSRI, crocin",
+     "result": "benefit"
+    },
+    {
+     "pmid": "27101556",
+     "who": "Mazidi 2016: 60 adults with anxiety and depression",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30795785",
+     "who": "Khalatbari-Mohseni 2019: 50 people on methadone, crocin",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31359519",
+     "who": "Ghaderi 2019: 53 people on methadone, crocin",
+     "result": "benefit"
+    },
+    {
+     "pmid": "34164855",
+     "who": "Salek 2021: breast cancer chemotherapy, crocin",
+     "result": "benefit"
+    },
+    {
+     "pmid": "34745923",
+     "who": "120 people waiting for a heart scan, one 40 mg dose (2021)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41439298",
+     "who": "Hajhashemy 2026: Parkinson's disease",
+     "result": "benefit"
+    },
+    {
+     "pmid": "38408971",
+     "who": "Izadi 2024: women, saffron plus vitamin E against vitamin E (better at week 4, not at week 8)",
+     "result": "split"
+    },
+    {
+     "pmid": "29510352",
+     "who": "Lopresti 2018: teenagers (their own scores better, parents' mostly not)",
+     "result": "split"
+    },
+    {
+     "pmid": "28735826",
+     "who": "Kell 2017: 128 adults (28 mg better, 22 mg not)",
+     "result": "split"
+    },
+    {
+     "pmid": "30477839",
+     "who": "Milajerdi 2018: 54 adults with type 2 diabetes (better only against their own start)",
+     "result": "none"
+    },
+    {
+     "pmid": "29185780",
+     "who": "Moazen-Zadeh 2018: heart bypass patients",
+     "result": "none"
+    },
+    {
+     "pmid": "33598475",
+     "who": "Jackson 2020: adults with low mood",
+     "result": "none"
+    },
+    {
+     "pmid": "38294505",
+     "who": "Mahdavi 2024: smokers, crocin",
+     "result": "none"
+    },
+    {
+     "pmid": "35068330",
+     "who": "Jomehpour 2022: people quitting opioids, crocin",
+     "result": "none"
+    },
+    {
+     "pmid": "37288021",
+     "who": "Askari 2023: 80 people in hospital with heart trouble, 4 days",
+     "result": "none"
+    },
+    {
+     "pmid": "38306888",
+     "who": "Kouchaki 2024: 50 people with multiple sclerosis, crocin (better only against their own start)",
+     "result": "none"
+    },
+    {
+     "pmid": "41047129",
+     "who": "Amadieu 2025: healthy adults with mild symptoms",
+     "result": "none"
+    },
+    {
+     "pmid": "40077679",
+     "who": "Dormal 2025: adults with mild to moderate symptoms",
+     "result": "none"
+    },
+    {
+     "pmid": "40414301",
+     "who": "Lopresti 2025: 202 adults with low mood, the largest",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "mood",
+   "claim": "Mood",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "moderate",
+   "direction": "improves",
+   "studies": 14,
+   "studies_basis": "Counted by hand: at least 14 controlled trials, mostly in people without a diagnosis, that scored everyday mood, happiness or well-being. 4 beat the control group, 3 were split and 7 didn't. Trials that only scored depression are counted under Depression Symptoms, not here.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Half of these trials found no change, and the wins are small trials. In 2021, European regulators looked at one extract's mood claim and said it wasn't proven. The effect size follows Examine's rating.",
+   "safety_label": null,
+   "effect_number": "On the POMS mood questionnaire, a 2026 review found no clear difference from placebo.",
+   "real_life": "If your mood is already fine, you may not notice anything.",
+   "groups": [
+    {
+     "group": "Healthy and active",
+     "finding": "No change in mood in 62 people who work out."
+    },
+    {
+     "group": "Happiness scores",
+     "finding": "Five small trials asked people how happy they felt. Three found a gain, but one of those was a tea trial where people knew what they were drinking."
+    },
+    {
+     "group": "Low mood, no diagnosis",
+     "finding": "28 mg a day helped in one 4-week trial. A slightly smaller dose, 22 mg, didn't."
+    }
+   ],
+   "dose": "20 to 30 mg a day of extract in most trials; 150 mg in two",
+   "duration": "2 to 12 weeks",
+   "plain_english": "Ads say saffron lifts your mood. For low, depressed feelings there's something to it. For everyday mood in people who feel okay, the results are mixed, and the bigger trials found no difference from a dummy pill.",
+   "sources": [
+    {
+     "pmid": "28735826",
+     "doi": "10.1016/j.ctim.2017.06.001",
+     "title": "affron® a novel saffron extract (Crocus sativus L.) improves mood in healthy adults over 4 weeks in a double-blind, parallel, randomized, placebo-controlled clinical trial.",
+     "first_author": "Kell G",
+     "year": 2017,
+     "journal": "Complement Ther Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "significant decrease in negative mood and symptoms related to stress and anxiety at a 28mg/day dose",
+     "funding_or_coi": "A Pharmactive (maker of affron) employee is a coauthor."
+    },
+    {
+     "pmid": "42465135",
+     "doi": "10.7759/cureus.110935",
+     "title": "Standardized Saffron Extract Formulation for Low Mood and Subclinical Depressive Symptoms: A Randomized, Double-Blind, Placebo-Controlled Trial.",
+     "first_author": "Shah S",
+     "year": 2026,
+     "journal": "Cureus",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "POMS scores decreased markedly in the UO SAF 02 group at Day 56",
+     "funding_or_coi": "Funded by Xtractiva, the maker of the extract."
+    },
+    {
+     "pmid": "34463070",
+     "doi": "10.6118/jmm.21002",
+     "title": "The Effects of a Saffron Extract (affron®) on Menopausal Symptoms in Women during Perimenopause: A Randomised, Double-Blind, Placebo-Controlled Study.",
+     "first_author": "Lopresti AL",
+     "year": 2021,
+     "journal": "J Menopausal Med",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "significantly greater reduction in the GCS psychological score",
+     "funding_or_coi": "Funded by Pharmactive, the maker of affron."
+    },
+    {
+     "pmid": "33556410",
+     "doi": "10.1016/j.physbeh.2021.113352",
+     "title": "Impact of saffron (Crocus Sativus Linn) supplementation and resistance training on markers implicated in depression and happiness levels in untrained young males.",
+     "first_author": "Moghadam BH",
+     "year": 2021,
+     "journal": "Physiol Behav",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the addition of saffron supplement to chronic RT results in greater improvements in happiness levels than RT alone",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.32598/ijmtfm.v12i4.38718",
+     "title": "The Effects of Crocin Supplementation on Sleep Quality, General Health, and Happiness in Elderly Population: A Randomized, Double-blind, Placebo-controlled Trial",
+     "first_author": "Sadeghi-Gandomani HR",
+     "year": 2023,
+     "journal": "Int J Med Toxicol Forensic Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "a statistically significant difference was observed between the two groups on the post-test (P=0.001) and follow-up for three variables",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37264347",
+     "doi": "10.1186/s12906-023-04014-8",
+     "title": "The effect of Crocus sativus L. (saffron) herbal tea on happiness in postmenopausal women: a randomized controlled trial.",
+     "first_author": "Delam H",
+     "year": 2023,
+     "journal": "BMC Complement Med Ther",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "there was a significant difference between the two groups in terms of the happiness mean scores (p < 0.001)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The European Food Safety Authority turned down the mood claim for affron, because the one good trial hadn't been repeated.",
+   "counter_sources": [
+    {
+     "pmid": "34249157",
+     "doi": "10.2903/j.efsa.2021.6669",
+     "title": "Affron® and increase in positive mood: evaluation of a health claim pursuant to Article 13(5) of Regulation (EC) No 1924/2006.",
+     "first_author": "EFSA Panel on Nutrition",
+     "year": 2021,
+     "journal": "EFSA J",
+     "type": "guideline",
+     "read": "full_text",
+     "finding_quote": "The evidence is insufficient to establish a cause and effect relationship between the consumption of affron® and increase in positive mood.",
+     "funding_or_coi": "An official review of an application from Pharmactive, the maker of affron."
+    },
+    {
+     "pmid": "33598475",
+     "doi": "10.3389/fnut.2020.606124",
+     "title": "Effects of Saffron Extract Supplementation on Mood, Well-Being, and Response to a Psychosocial Stressor in Healthy Adults: A Randomized, Double-Blind, Parallel Group, Clinical Trial.",
+     "first_author": "Jackson PA",
+     "year": 2020,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There was no effect of treatment nor treatment × visit interaction on the primary outcome measure, T-score of POMS Total mood disturbance.",
+     "funding_or_coi": "Funded by Activ'Inside, the maker of the extract."
+    },
+    {
+     "pmid": "35813851",
+     "doi": "10.1080/15502783.2022.2083455",
+     "title": "An examination into the mental and physical effects of a saffron extract (affron®) in recreationally-active adults: A randomized, double-blind, placebo-controlled study.",
+     "first_author": "Lopresti AL",
+     "year": 2022,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "there were no statistically significant between-group differences in changes in any of the outcome measures",
+     "funding_or_coi": "Funded by Pharmactive, the maker of affron."
+    },
+    {
+     "pmid": "41693488",
+     "doi": "10.1080/1028415x.2025.2602153",
+     "title": "Effect of saffron on depression, anxiety and mood disorder: a GRADE assessed systematic review and meta-analysis of 34 randomized controlled trials.",
+     "first_author": "Mahmoudi R",
+     "year": 2026,
+     "journal": "Nutr Neurosci",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "No significant effects were observed for the HDRS, HARS, or POMS.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40077679",
+     "doi": "10.3390/nu17050809",
+     "title": "The Effects of Combined Scutellaria and Saffron Supplementation on Mood Regulation in Participants with Mild-to-Moderate Depressive Symptoms: A Randomized, Double-Blind, Placebo-Controlled Study.",
+     "first_author": "Dormal V",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "This decrease was not different between the four groups.",
+     "funding_or_coi": "Funded by the extract's maker, Comercial Quimica Massó, which helped set up the study."
+    }
+   ],
+   "studies_min": true,
+   "counted_trials": [
+    {
+     "pmid": "42465135",
+     "who": "Shah 2026: adults with low mood",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33556410",
+     "who": "Moghadam 2021: 28 young men, 150 mg a day plus weight training (happiness)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Sadeghi-Gandomani 2023: 70 older adults, crocin (happiness)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "37264347",
+     "who": "Delam 2023: 72 women past menopause, saffron tea against sweetened water, not blinded (happiness)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Sultana 2026: 104 women around menopause (bad moods fewer, not yet peer reviewed)",
+     "result": "split"
+    },
+    {
+     "pmid": "28735826",
+     "who": "Kell 2017: 128 adults with low mood (28 mg better, 22 mg not)",
+     "result": "split"
+    },
+    {
+     "pmid": "34463070",
+     "who": "Lopresti 2021: 86 women around menopause (bad moods fewer, good moods no different)",
+     "result": "split"
+    },
+    {
+     "pmid": "33598475",
+     "who": "Jackson 2020: adults with low mood (total mood score)",
+     "result": "none"
+    },
+    {
+     "pmid": "40698027",
+     "who": "Schuster 2025: 165 adults with insomnia",
+     "result": "none"
+    },
+    {
+     "pmid": "35813851",
+     "who": "Lopresti 2022: 62 active adults",
+     "result": "none"
+    },
+    {
+     "pmid": "40414301",
+     "who": "Lopresti 2025: 202 adults with low mood (well-being score)",
+     "result": "none"
+    },
+    {
+     "pmid": "40077679",
+     "who": "Dormal 2025: adults with mild to moderate symptoms",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Soltani 2023: 52 healthy adults, 150 mg a day for 2 weeks (happiness)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Ghorbani 2019: 67 women past menopause (happiness, better only against their own start)",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "stress",
+   "claim": "Stress",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 8,
+   "studies_basis": "Counted by hand: at least 8 placebo-controlled trials with a stress score. 3 beat placebo, 1 was split and 4 didn't.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Any drop is small. The trials split almost evenly, and the largest one found no clear drop in stress.",
+   "safety_label": null,
+   "effect_number": "In 165 adults with insomnia: 1.87 points lower on a stress questionnaire with 30 mg (95% CI 0.53 to 3.23), and 1.89 points lower with 20 mg (0.52 to 3.22).",
+   "real_life": "Even in the trial that worked, stress scores only fell by about 2 points more than placebo.",
+   "groups": [
+    {
+     "group": "Poor sleepers",
+     "finding": "Felt a little less stressed after 4 weeks."
+    },
+    {
+     "group": "Right before something stressful",
+     "finding": "One dose took the edge off a lab stress test in 19 young men. That's one small trial."
+    }
+   ],
+   "dose": "20 to 30 mg a day of extract",
+   "duration": "One dose to 12 weeks",
+   "plain_english": "Saffron may take a little off your stress if poor sleep is part of the problem. The largest trial found no clear drop, so don't buy it for stress alone.",
+   "sources": [
+    {
+     "pmid": "40698027",
+     "doi": "10.1016/j.sleepx.2025.100147",
+     "title": "Effect of a saffron extract on sleep quality in adults with moderate insomnia: A decentralized, randomized, double-blind, placebo-controlled trial.",
+     "first_author": "Schuster J",
+     "year": 2025,
+     "journal": "Sleep Med X",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Four weeks of 20 or 30 mg saffron extract may reduce insomnia and stress in middle-aged adults.",
+     "funding_or_coi": "Funded by Activ'Inside, the maker of the extract, which gave feedback on the paper."
+    },
+    {
+     "pmid": "37447245",
+     "doi": "10.3390/nu15132921",
+     "title": "Acute Effect of a Saffron Extract (Safr'InsideTM) and Its Main Volatile Compound on the Stress Response in Healthy Young Men: A Randomized, Double Blind, Placebo-Controlled, Crossover Study.",
+     "first_author": "Pouchieu C",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "stress and anxiety were significantly toned down after Safranal and Safr'InsideTM administration",
+     "funding_or_coi": "Employees of Activ'Inside, the maker of the extract, are coauthors."
+    },
+    {
+     "pmid": "28735826",
+     "doi": "10.1016/j.ctim.2017.06.001",
+     "title": "affron® a novel saffron extract (Crocus sativus L.) improves mood in healthy adults over 4 weeks in a double-blind, parallel, randomized, placebo-controlled clinical trial.",
+     "first_author": "Kell G",
+     "year": 2017,
+     "journal": "Complement Ther Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "significant decrease in negative mood and symptoms related to stress and anxiety at a 28mg/day dose",
+     "funding_or_coi": "A Pharmactive (maker of affron) employee is a coauthor."
+    }
+   ],
+   "counter_evidence": "No clear drop in stress in the largest trial (202 adults), in people quitting opioids or in men on methadone.",
+   "counter_sources": [
+    {
+     "pmid": "40414301",
+     "doi": "10.1016/j.tjnut.2025.05.024",
+     "title": "An Examination into the Effects of a Saffron Extract (Affron) on Mood and General Wellbeing in Adults Experiencing Low Mood: A Randomized, Double-Blind, Placebo-Controlled Trial.",
+     "first_author": "Lopresti AL",
+     "year": 2025,
+     "journal": "J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "in the other secondary outcomes, there was no evidence of between-group differences",
+     "funding_or_coi": "A Pharmactive (maker of affron) employee is a coauthor."
+    },
+    {
+     "pmid": "35068330",
+     "doi": "10.1080/10826084.2022.2026968",
+     "title": "The Effect of Krocina™ on Decreasing Substance User Withdrawal Syndrome, Craving, Depression and Stress: A Double-Blind Randomized Parallel Clinical Trial.",
+     "first_author": "Jomehpour H",
+     "year": 2022,
+     "journal": "Subst Use Misuse",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "depression, stress and anxiety were statistically similar between Krocina™ and placebo groups",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.5812/jjnpp-172452",
+     "title": "Effects of Crocin Supplementation on Clinical Symptoms, Cognitive Function and Psychological Status in Methamphetamine Users: A Randomized Controlled Trial",
+     "first_author": "Zamani Asadolah-poor-kashi M",
+     "year": 2026,
+     "journal": "Jundishapur J Nat Pharm Prod",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant effects were observed for sexual function, cognitive performance, or stress (P > 0.05).",
+     "funding_or_coi": null
+    }
+   ],
+   "studies_min": true,
+   "counted_trials": [
+    {
+     "pmid": "40698027",
+     "who": "Schuster 2025: 165 adults with insomnia",
+     "result": "benefit"
+    },
+    {
+     "pmid": "38408971",
+     "who": "Izadi 2024: women, saffron plus vitamin E against vitamin E",
+     "result": "benefit"
+    },
+    {
+     "pmid": "37447245",
+     "who": "Pouchieu 2023: 19 young men, one 30 mg dose before a lab stress test",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28735826",
+     "who": "Kell 2017: 128 adults (28 mg better, 22 mg not)",
+     "result": "split"
+    },
+    {
+     "pmid": "35068330",
+     "who": "Jomehpour 2022: people quitting opioids, crocin",
+     "result": "none"
+    },
+    {
+     "pmid": "33598475",
+     "who": "Jackson 2020: adults with low mood",
+     "result": "none"
+    },
+    {
+     "pmid": "40414301",
+     "who": "Lopresti 2025: 202 adults with low mood",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Zamani 2026: 80 men on methadone who used meth, crocin",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "appetite",
+   "claim": "Appetite",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 5,
+   "studies_basis": "Counted by hand: 5 placebo-controlled trials. 3 beat placebo and 2 didn't. All but the Satiereal one were done in Iran. Blends aren't counted.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only five small trials, and they don't agree. The snacking result everyone quotes comes from one trial of one brand and hasn't been repeated. The D follows Examine's rating.",
+   "safety_label": null,
+   "effect_number": "Hunger on a 100 mm scale, 84 heart patients: fell from 46.2 to 42.9 with saffron and stayed at about 42.3 with placebo.",
+   "real_life": "A 3-point drop on a 100-point hunger scale is hard to feel.",
+   "groups": [
+    {
+     "group": "Women who snack a lot",
+     "finding": "60 mildly overweight women snacked less often than the placebo group over 8 weeks. Only the short summary is free to read, and it doesn't say how many fewer snacks that was."
+    },
+    {
+     "group": "Binge eating disorder",
+     "finding": "59 adults ate less and felt less hungry than the placebo group over 12 weeks. That's one trial, and this needs proper care, so talk to a doctor."
+    },
+    {
+     "group": "Food cravings",
+     "finding": "No effect in overweight adults with depression."
+    }
+   ],
+   "dose": "176.5 mg a day of Satiereal, or 30 to 100 mg a day of other forms",
+   "duration": "6 to 12 weeks",
+   "plain_english": "Saffron is sold as a snack stopper. That idea rests mostly on one trial of 60 women from 2010, using a branded extract called Satiereal. Later trials with other saffron pills were mixed, so don't count on it to curb your appetite.",
+   "sources": [
+    {
+     "pmid": "20579522",
+     "doi": "10.1016/j.nutres.2010.04.008",
+     "title": "Satiereal, a Crocus sativus L extract, reduces snacking and increases satiety in a randomized placebo-controlled study of mildly overweight, healthy women.",
+     "first_author": "Gout B",
+     "year": 2010,
+     "journal": "Nutr Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The mean snacking frequency was significantly decreased in the Satiereal group as compared with the placebo group",
+     "funding_or_coi": "Tested a product made by Inoreal. We could only read the abstract, which doesn't say who paid."
+    },
+    {
+     "pmid": "29391933",
+     "doi": "10.15171/jcvtr.2017.35",
+     "title": "Saffron and crocin improved appetite, dietary intakes and body composition in patients with coronary artery disease.",
+     "first_author": "Abedimanesh N",
+     "year": 2017,
+     "journal": "J Cardiovasc Thorac Res",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "However the SAE was better in appetite suppressing, dietary intake and central obesity reduction.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.18502/ijps.v21i4.22781",
+     "title": "Efficacy of Saffron Capsules on Binge Eating Episodes, Appetite and Body Mass Index of Individuals with Binge Eating Disorder: A 12-Week Randomized Clinical Trial",
+     "first_author": "Amiri S",
+     "year": 2026,
+     "journal": "Iran J Psychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Saffron supplementation significantly decreases the core symptoms of BED, reduces appetite and caloric intake, and modestly lowers BMI.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 6-week trial of 100 mg a day found no clear change in hunger, and saffron didn't reduce food cravings in another trial.",
+   "counter_sources": [
+    {
+     "pmid": "35548173",
+     "doi": "10.4103/jrms.jrms_1253_20",
+     "title": "Saffron (Crocus sativus L.) supplements improve quality of life and appetite in atherosclerosis patients: A randomized clinical trial.",
+     "first_author": "Ahmadikhatir S",
+     "year": 2022,
+     "journal": "J Res Med Sci",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "saffron caused some changes in appetite status in atherosclerosis patients; however, these changes were not statistically significant",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31602695",
+     "doi": "10.1111/jcpt.13040",
+     "title": "A placebo controlled randomized clinical trial of Crocus sativus L. (saffron) on depression and food craving among overweight women with mild to moderate depression.",
+     "first_author": "Akhondzadeh S",
+     "year": 2020,
+     "journal": "J Clin Pharm Ther",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Saffron capsules were not effective in reducing food craving",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "20579522",
+     "who": "Gout 2010: 60 mildly overweight women, Satiereal, 8 weeks",
+     "result": "benefit"
+    },
+    {
+     "pmid": "29391933",
+     "who": "Abedimanesh 2017: 84 adults with heart disease, 30 mg extract, 8 weeks",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Amiri 2026: 59 adults with binge eating disorder, 30 mg, 12 weeks",
+     "result": "benefit"
+    },
+    {
+     "pmid": "35548173",
+     "who": "Ahmadikhatir 2022: 63 adults with clogged arteries, 100 mg, 6 weeks",
+     "result": "none"
+    },
+    {
+     "pmid": "31602695",
+     "who": "Akhondzadeh 2020: 52 finishers, overweight with depression (food cravings)",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "body-weight",
+   "claim": "Body Weight",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 23,
+   "studies_basis": "Vazirinasab 2026: 23 trials reported body weight, out of 28 trials and 1,623 people in the review. Most were done in Iran.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "The average loss is tiny and only just clear of zero. The authors say it depends on a few trials and that failed trials may be missing. Three older reviews found no clear weight loss, and one found about 3 pounds. The D follows Examine's rating.",
+   "safety_label": null,
+   "effect_number": "1.09 kg (2.4 lb) lower than placebo (95% CI 0.02 to 2.16 kg). Waist: 1.14 cm (about half an inch) smaller (0.23 to 2.05). An older review: 0.32 kg lower (3.15 lower to 2.51 higher), not clear. A 2022 review of 12 trials, 841 people: 0.12 kg lower (0.82 lower to 0.58 higher), not clear. A 2019 review: 1.29 kg lower (0.44 to 2.14).",
+   "real_life": "About 2 pounds, on average. Many people wouldn't see it on their own scale.",
+   "groups": [
+    {
+     "group": "Teenagers with obesity",
+     "finding": "60 mg a day helped a bit more than placebo over 12 weeks. A diabetes medicine, metformin, did better."
+    },
+    {
+     "group": "Mildly overweight women",
+     "finding": "Lost more than the placebo group with the Satiereal extract, in one 8-week trial of 60."
+    }
+   ],
+   "dose": "Mostly 15 to 400 mg a day",
+   "duration": "Most trials ran 6 to 12 weeks",
+   "plain_english": "Don't buy saffron to lose weight. Across 23 trials people lost about 2 pounds more than with a dummy pill, and even that number is shaky. The review's authors don't back it as a weight loss treatment.",
+   "sources": [
+    {
+     "pmid": "43114403",
+     "doi": "10.1186/s12986-026-01207-z",
+     "title": "Effects of saffron supplementation on obesity indices: a systematic review and dose-response meta-analysis of randomized controlled trials.",
+     "first_author": "Vazirinasab A",
+     "year": 2026,
+     "journal": "Nutr Metab (Lond)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "significant reductions in body weight (BW) (WMD = -1.09 kg; 95% CI: -2.16 to -0.02; P = 0.047)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20579522",
+     "doi": "10.1016/j.nutres.2010.04.008",
+     "title": "Satiereal, a Crocus sativus L extract, reduces snacking and increases satiety in a randomized placebo-controlled study of mildly overweight, healthy women.",
+     "first_author": "Gout B",
+     "year": 2010,
+     "journal": "Nutr Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Satiereal caused a significantly greater body weight reduction than placebo after 8 weeks",
+     "funding_or_coi": "Tested a product made by Inoreal. We could only read the abstract, which doesn't say who paid."
+    },
+    {
+     "pmid": "38002905",
+     "doi": "10.3390/children10111814",
+     "title": "The Effect of Saffron Kozanis (Crocus sativus L.) Supplementation on Weight Management, Glycemic Markers and Lipid Profile in Adolescents with Obesity: A Double-Blinded Randomized Placebo-Controlled Trial.",
+     "first_author": "Kotanidou EP",
+     "year": 2023,
+     "journal": "Children (Basel)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Saffron supplementation failed to change any glycemic marker",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30502528",
+     "doi": "10.1016/j.phrs.2018.11.038",
+     "title": "Clinical evidence on the effects of saffron (Crocus sativus L.) on cardiovascular risk factors: A systematic review meta-analysis.",
+     "first_author": "Pourmasoumi M",
+     "year": 2019,
+     "journal": "Pharmacol Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "body weight (-1.29 kg; 95% CI: -2.14 to -0.44; I^2^ = 70%)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Three earlier reviews found no clear effect on weight. The 2026 review also warns about missing failed trials.",
+   "counter_sources": [
+    {
+     "pmid": "35866520",
+     "doi": "10.1002/ptr.7530",
+     "title": "Effects of saffron (Crocus sativus L.) on anthropometric and cardiometabolic indices in overweight and obese patients: A systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Tahmasbi F",
+     "year": 2022,
+     "journal": "Phytother Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Meta-analysis showed a nonsignificant decrease for weight (-0.32 kg; CI: -3.15, 2.51; p = 0.82)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31264281",
+     "doi": "10.1002/ptr.6420",
+     "title": "The effect of saffron on weight and lipid profile: A systematic review, meta-analysis, and dose-response of randomized clinical trials.",
+     "first_author": "Rahmani J",
+     "year": 2019,
+     "journal": "Phytother Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "There was no significant effect on weight and LDL concentration.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43114403",
+     "doi": "10.1186/s12986-026-01207-z",
+     "title": "Effects of saffron supplementation on obesity indices: a systematic review and dose-response meta-analysis of randomized controlled trials.",
+     "first_author": "Vazirinasab A",
+     "year": 2026,
+     "journal": "Nutr Metab (Lond)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "publication bias for BW, and the fragility of the weight effect in sensitivity analyses",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36570145",
+     "doi": "10.3389/fnut.2022.1055517",
+     "title": "The effects of saffron supplementation on cardiovascular risk factors in adults: A systematic review and dose-response meta-analysis.",
+     "first_author": "Zamani M",
+     "year": 2022,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Overall, we observed no significantly different change in weight (WMD = −0.12 kg, 95%CI: −0.82, 0.58; P = 0.732",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "pms-symptoms",
+   "claim": "PMS Symptoms",
+   "type": "benefit",
+   "applies_to": "Women with PMS",
+   "effect": "moderate",
+   "direction": "improves",
+   "studies": 4,
+   "studies_basis": "Counted by hand: 4 placebo-controlled trials, and all 4 beat placebo. Three are from Iran. The fourth and newest was run by the company that makes the extract, and other scientists haven't checked it yet.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "All four trials point the same way. Three are small and from Iran, though, and the fourth is the maker's own and hasn't been peer reviewed. The B and the effect size follow Examine's rating.",
+   "safety_label": null,
+   "effect_number": "Standardized effect -0.64 (95% CI -0.84 to -0.44) in a 2026 review. Its five trials include one without a placebo and one that was really about menopause. Newest trial: 5.96 points lower on a symptom score after 3 cycles (3.58 to 8.34).",
+   "real_life": "Women rated their symptoms as milder after two or three cycles. In the newest trial, mood, pain and water retention all eased more than with a dummy pill.",
+   "groups": [
+    {
+     "group": "Severe PMS (PMDD)",
+     "finding": "Better daily symptom scores than placebo, with fewer side effects than fluoxetine. A separate depression score didn't differ."
+    }
+   ],
+   "dose": "30 mg a day (15 mg twice a day)",
+   "duration": "2 to 3 cycles",
+   "plain_english": "Saffron may ease PMS, going by four trials. Give it two or three cycles before you judge it. One trial only used it in the two weeks before each period. If PMS wrecks your month, see a doctor. Don't use it if you're trying to get pregnant or might be.",
+   "sources": [
+    {
+     "pmid": "18271889",
+     "doi": "10.1111/j.1471-0528.2007.01652.x",
+     "title": "Crocus sativus L. (saffron) in the treatment of premenstrual syndrome: a double-blind, randomised and placebo-controlled trial.",
+     "first_author": "Agha-Hosseini M",
+     "year": 2008,
+     "journal": "BJOG",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "saffron was found to be effective in relieving symptoms of PMS",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33457343",
+     "doi": "10.4103/abr.abr_49_20",
+     "title": "Saffron for the Management of Premenstrual Dysphoric Disorder: A Randomized Controlled Trial.",
+     "first_author": "Rajabi F",
+     "year": 2020,
+     "journal": "Adv Biomed Res",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "DRSP assessments showed remarkable superiority of saffron to placebo (P = 0.027), Hamilton evaluations showed insignificant differences among the three interventions",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41151539",
+     "doi": "10.4082/kjfm.24.0259",
+     "title": "Effect of saffron on premenstrual syndrome and dysmenorrhea: a systematic review and meta-analysis.",
+     "first_author": "Mohammadi MM",
+     "year": 2026,
+     "journal": "Korean J Fam Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "saffron had a significant positive effect on the symptoms of PMS in women (standardized mean difference [SMD], -0.64; 95% confidence interval [CI], -0.84 to -0.44)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.64898/2026.10.19.26365879",
+     "title": "Beneficial effects of a standardised saffron extract (Safr’Inside TM) on premenstrual syndrome: a multicentric, double-blind, randomized, placebo-controlled trial",
+     "first_author": "Pouchieu C",
+     "year": 2026,
+     "journal": "medRxiv",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Saffron supplementation resulted in a significantly greater reduction in overall PMS symptoms than the placebo",
+     "funding_or_coi": "A preprint, not yet checked by other scientists. Employees of Activ'Inside, the maker of the extract, are coauthors."
+    }
+   ],
+   "counter_evidence": "In the 120-woman trial, the depression score didn't differ between saffron, fluoxetine and placebo.",
+   "counter_sources": [
+    {
+     "pmid": "33457343",
+     "doi": "10.4103/abr.abr_49_20",
+     "title": "Saffron for the Management of Premenstrual Dysphoric Disorder: A Randomized Controlled Trial.",
+     "first_author": "Rajabi F",
+     "year": 2020,
+     "journal": "Adv Biomed Res",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Hamilton evaluations showed insignificant differences among the three interventions",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "18271889",
+     "who": "Agha-Hosseini 2008: 30 mg a day for 2 cycles",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33457343",
+     "who": "Rajabi 2020: 120 women with severe PMS in 3 groups",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Beiranvand 2016: 88 students, 30 mg a day (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Pouchieu 2026: 110 women, 30 mg a day for 3 cycles (not yet peer reviewed)",
+     "result": "benefit"
+    }
+   ]
+  },
+  {
+   "id": "period-pain",
+   "claim": "Period Pain",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 3,
+   "studies_basis": "Mohammadi 2026: 3 trials with a pain result. One of them was really a menopause trial, so only two tested saffron for cramps. Both were done in Iran.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Two small trials for cramps, both from Iran, and one that wasn't really about cramps. The pooled result only just clears zero, and one trial found nothing.",
+   "safety_label": null,
+   "effect_number": "Standardized effect -0.51 (95% CI -1.01 to -0.01). After the review adjusted for missing trials, it was -0.01 (-0.66 to 0.46), which is nothing.",
+   "real_life": "Some women reported less pain. The average gain could be close to nothing.",
+   "groups": [],
+   "dose": "75 to 90 mg a day, split into three doses",
+   "duration": "2 to 3 cycles",
+   "plain_english": "Saffron might ease cramps a bit, but the evidence is thin. Anti-inflammatory pain relievers like ibuprofen are far better tested for this. The two cramp trials used about three times the usual saffron dose. Don't use it if you're trying to get pregnant or might be.",
+   "sources": [
+    {
+     "pmid": "41151539",
+     "doi": "10.4082/kjfm.24.0259",
+     "title": "Effect of saffron on premenstrual syndrome and dysmenorrhea: a systematic review and meta-analysis.",
+     "first_author": "Mohammadi MM",
+     "year": 2026,
+     "journal": "Korean J Fam Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "saffron was effective in reducing dysmenorrhea (SMD, -0.51; 95% CI, -1.01 to -0.01)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26224322",
+     "doi": "10.1002/14651858.cd001751.pub3",
+     "title": "Nonsteroidal anti-inflammatory drugs for dysmenorrhoea.",
+     "first_author": "Marjoribanks J",
+     "year": 2015,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "NSAIDs appear to be a very effective treatment for dysmenorrhoea",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One of the three trials found no clear effect. When the review adjusted for trials that may have gone unpublished, the gain disappeared.",
+   "counter_sources": [
+    {
+     "pmid": "41151539",
+     "doi": "10.4082/kjfm.24.0259",
+     "title": "Effect of saffron on premenstrual syndrome and dysmenorrhea: a systematic review and meta-analysis.",
+     "first_author": "Mohammadi MM",
+     "year": 2026,
+     "journal": "Korean J Fam Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "the effect of saffron on dysmenorrhea was weaker than that of PMS, with one study showing no significant effects",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "menopause-symptoms",
+   "claim": "Menopause Symptoms",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 3,
+   "studies_basis": "Counted by hand: 3 placebo-controlled trials. 2 helped and 1 was split. The newest was run with the company that makes the extract, and other scientists haven't checked it yet.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Any gain is small. There are only three small trials, and they don't agree on hot flashes.",
+   "safety_label": null,
+   "effect_number": "No pooled number. In the newest trial, the total symptom score fell 68% with saffron and 17% with placebo. In the 86-woman trial, anxiety scores fell 33% and depression scores 32% in the saffron group.",
+   "real_life": "It may help with low mood around menopause. For hot flashes, one trial says yes, one says no and the newest wasn't clear.",
+   "groups": [
+    {
+     "group": "Hot flashes with depression",
+     "finding": "Hot flashes got in the way less in a 6-week trial of 60 women."
+    },
+    {
+     "group": "Around menopause",
+     "finding": "No gain for hot flashes or body aches in a 12-week trial of 86 women. In a newer trial of 104 women, night sweats and overall symptoms eased."
+    }
+   ],
+   "dose": "28 to 30 mg a day of extract",
+   "duration": "6 to 12 weeks",
+   "plain_english": "Saffron may help the mood side of menopause, with less worry and fewer low days. Don't count on it for hot flashes, because the trials disagree. If you still get periods, don't take it if you might be pregnant.",
+   "sources": [
+    {
+     "pmid": "29332222",
+     "doi": "10.1007/s00404-018-4655-2",
+     "title": "Efficacy of Crocus sativus (saffron) in treatment of major depressive disorder associated with post-menopausal hot flashes: a double-blind, randomized, placebo-controlled trial.",
+     "first_author": "Kashani L",
+     "year": 2018,
+     "journal": "Arch Gynecol Obstet",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "saffron is a safe and effective treatment in improving hot flashes and depressive symptoms in post-menopausal healthy women",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34463070",
+     "doi": "10.6118/jmm.21002",
+     "title": "The Effects of a Saffron Extract (affron®) on Menopausal Symptoms in Women during Perimenopause: A Randomised, Double-Blind, Placebo-Controlled Study.",
+     "first_author": "Lopresti AL",
+     "year": 2021,
+     "journal": "J Menopausal Med",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "significantly greater reduction in the GCS psychological score",
+     "funding_or_coi": "Funded by Pharmactive, the maker of affron."
+    },
+    {
+     "pmid": null,
+     "doi": "10.64898/2026.10.12.26365297",
+     "title": "Effects of a standardized saffron extract (Safr’Inside™) on menopause-related symptoms: a randomised, double-blind, placebo-controlled trial in perimenopausal women",
+     "first_author": "Sultana R",
+     "year": 2026,
+     "journal": "medRxiv",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "total GCS scores decreased significantly more with Safr’Inside™ than with placebo, with mean reductions of 68% and 17%, respectively",
+     "funding_or_coi": "A preprint, not yet checked by other scientists. Employees of Activ'Inside, the maker of the extract, are coauthors."
+    }
+   ],
+   "counter_evidence": "The 86-woman trial found no gain over placebo for hot flashes, body symptoms or quality of life.",
+   "counter_sources": [
+    {
+     "pmid": "34463070",
+     "doi": "10.6118/jmm.21002",
+     "title": "The Effects of a Saffron Extract (affron®) on Menopausal Symptoms in Women during Perimenopause: A Randomised, Double-Blind, Placebo-Controlled Study.",
+     "first_author": "Lopresti AL",
+     "year": 2021,
+     "journal": "J Menopausal Med",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "compared to the placebo, saffron was not associated with greater improvements in vasomotor symptoms, somatic symptoms, or other quality of life measures",
+     "funding_or_coi": "Funded by Pharmactive, the maker of affron."
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "29332222",
+     "who": "Kashani 2018: 60 women past menopause with hot flashes and depression",
+     "result": "benefit"
+    },
+    {
+     "pmid": "34463070",
+     "who": "Lopresti 2021: 86 women around menopause (mood better, hot flashes not)",
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "Sultana 2026: 104 women around menopause (not yet peer reviewed)",
+     "result": "benefit"
+    }
+   ]
+  },
+  {
+   "id": "erectile-function",
+   "claim": "Erectile Function",
+   "type": "benefit",
+   "applies_to": "Men with erection problems",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 5,
+   "studies_basis": "Counted by hand: 5 trials against a placebo or no treatment, all done in Iran. 4 found better erections and 1 didn't. The biggest trial, in 346 men, isn't counted, because it only compared saffron with Viagra's drug.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "Four of five small trials found better erections. Only two were in men with ordinary erection problems, though, and one of those had no dummy pill. All five were done in Iran. The B follows Examine's rating.",
+   "safety_label": null,
+   "effect_number": "Men with erection problems, 6 weeks: erection score up 6.14 points with saffron (95% CI 4.97 to 7.30), more than with placebo. Men on fluoxetine: 60% reached a normal erection score after 4 weeks, against 7% on placebo.",
+   "real_life": "Some men in small trials got clearly firmer erections within 4 to 6 weeks. Against Viagra's drug it wasn't close: about 4 in 100 men said saffron helped, and about 91 in 100 said the drug did.",
+   "groups": [
+    {
+     "group": "On an antidepressant",
+     "finding": "36 men on fluoxetine had better erections than the placebo group within 4 weeks."
+    },
+    {
+     "group": "Ordinary erection problems",
+     "finding": "Better than placebo in one trial of 62 men, and better than no treatment in another of 36."
+    },
+    {
+     "group": "On methadone",
+     "finding": "One trial found a gain. A newer one didn't."
+    }
+   ],
+   "dose": "30 mg a day (15 mg twice a day)",
+   "duration": "4 to 8 weeks",
+   "plain_english": "Saffron might help erections a bit, going by a few small trials. It isn't natural Viagra. In the one big trial that put the two side by side, Viagra's drug helped most men and saffron helped almost nobody. That trial had no dummy pill, and its lead author has had other papers retracted, so don't lean on it too hard. Erection trouble can be an early sign of heart disease, so tell your doctor.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.1016/j.hermed.2022.100551",
+     "title": "Possible effects of Saffron (Crocus sativus) in the treatment of erectile dysfunction: A randomized, double-blind, placebo-controlled trial",
+     "first_author": "Tadayon Najafabadi B",
+     "year": 2022,
+     "journal": "J Herb Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Positive changes in erectile function scores reached 6.14 (95% CI [4.97, 7.30]) points in the saffron group, which was superior to the placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22552758",
+     "doi": "10.1007/s00213-012-2729-6",
+     "title": "Effect of saffron on fluoxetine-induced sexual impairment in men: randomized double-blind placebo-controlled trial.",
+     "first_author": "Modabbernia A",
+     "year": 2012,
+     "journal": "Psychopharmacology (Berl)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "By week 4, saffron resulted in significantly greater improvement in erectile function",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30795785",
+     "doi": "10.1186/s13011-019-0198-1",
+     "title": "The effects of crocin on psychological parameters in patients under methadone maintenance treatment: a randomized clinical trial.",
+     "first_author": "Khalatbari-Mohseni A",
+     "year": 2019,
+     "journal": "Subst Abuse Treat Prev Policy",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "crocin in patients under MMT significantly improves their depression, anxiety, general health, sleep quality and erectile functions",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.22087/hmj.v9i1.1117",
+     "title": "Effect of saffron on erectile dysfunction in men: A randomized controlled trial",
+     "first_author": "Bazrafshan MR",
+     "year": 2025,
+     "journal": "Herb Med J",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The control group also did not receive any treatment.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1016/j.jtcme.2025.11.001",
+     "title": "Herbal dietary supplements for erectile dysfunction: A systematic review and meta-analysis of randomized-controlled trials",
+     "first_author": "Ho CY",
+     "year": 2025,
+     "journal": "J Tradit Complement Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Saffron was effective in improving erectile function, orgasmic function, and intercourse satisfaction",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34331033",
+     "doi": "10.1038/s41569-021-00593-6",
+     "title": "Interactions between erectile dysfunction, cardiovascular disease and cardiovascular drugs.",
+     "first_author": "Terentes-Printzios D",
+     "year": 2022,
+     "journal": "Nat Rev Cardiol",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "ED has been shown to be an independent and early harbinger of future CVD events",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2026 trial in men on methadone found no change in sexual function. In 346 men, saffron did far worse than sildenafil, the drug in Viagra.",
+   "counter_sources": [
+    {
+     "pmid": null,
+     "doi": "10.5812/jjnpp-172452",
+     "title": "Effects of Crocin Supplementation on Clinical Symptoms, Cognitive Function and Psychological Status in Methamphetamine Users: A Randomized Controlled Trial",
+     "first_author": "Zamani Asadolah-poor-kashi M",
+     "year": 2026,
+     "journal": "Jundishapur J Nat Pharm Prod",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant effects were observed for sexual function, cognitive performance, or stress (P > 0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20520621",
+     "doi": "10.1038/ijir.2010.10",
+     "title": "An open label, randomized, fixed-dose, crossover study comparing efficacy and safety of sildenafil citrate and saffron (Crocus sativus Linn.) for treating erectile dysfunction in men naïve to treatment.",
+     "first_author": "Safarinejad MR",
+     "year": 2010,
+     "journal": "Int J Impot Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant improvements were observed with regard to the IIEF sexual function domains",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "22552758",
+     "who": "Modabbernia 2012: 36 men on fluoxetine",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30795785",
+     "who": "Khalatbari-Mohseni 2019: 50 people on methadone, crocin",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Tadayon Najafabadi 2022: 62 men with erection problems, 58 finished",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Bazrafshan 2025: 36 men with erection problems, control group got nothing",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Zamani 2026: 80 men on methadone who used meth, crocin",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "libido",
+   "claim": "Libido",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 7,
+   "studies_basis": "Counted by hand: 7 trials that scored sexual desire on its own, against a placebo or a matching control. 4 found more desire and 3 didn't. All were done in Iran, three of them by one research group.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Any gain is small. Desire went up in three trials of women who weren't picked for being on an antidepressant. It didn't in two trials of people on one, or in people with heart disease.",
+   "safety_label": null,
+   "effect_number": "Women not on an antidepressant, 6 weeks: desire score up 1.36 points with saffron and 0.67 with placebo.",
+   "real_life": "Some women noticed more desire within about 6 weeks. People on an antidepressant didn't, though arousal and comfort improved.",
+   "groups": [
+    {
+     "group": "Women with sexual problems",
+     "finding": "More desire than the control group in three trials."
+    },
+    {
+     "group": "Women on an antidepressant",
+     "finding": "Arousal, lubrication and pain improved. Desire didn't clearly change."
+    },
+    {
+     "group": "Men",
+     "finding": "Better erections but no change in desire in men on an antidepressant. In men with erection problems, desire went up in one small trial with no dummy pill."
+    }
+   ],
+   "dose": "30 mg a day (15 mg twice a day)",
+   "duration": "4 to 8 weeks",
+   "plain_english": "For women, saffron may help sex feel better, and desire went up in three of four trials. For men there's little sign it raises desire. The trials are small and all come from Iran. Don't use it if you're trying to get pregnant or might be.",
+   "sources": [
+    {
+     "pmid": "36186931",
+     "doi": "10.22038/ajp.2022.19714",
+     "title": "Crocus sativus (saffron) in the treatment of female sexual dysfunction: a three-center, double-blind, randomized, and placebo-controlled clinical trial.",
+     "first_author": "Kashani L",
+     "year": 2022,
+     "journal": "Avicenna J Phytomed",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Desire, lubrication, and satisfaction were female sexual function index domains in which saffron demonstrated superiority over placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38408971",
+     "doi": "10.1186/s12905-024-02980-w",
+     "title": "Effect of vitamin E with and without saffron on the sexual function in women of reproductive age with sexual dysfunction: a randomized controlled trial.",
+     "first_author": "Izadi S",
+     "year": 2024,
+     "journal": "BMC Womens Health",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Using the combination of saffron and vitamin E is more effective in improving sexual function and its domains compared to vitamin E alone",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.22087/hmj.v9i1.1117",
+     "title": "Effect of saffron on erectile dysfunction in men: A randomized controlled trial",
+     "first_author": "Bazrafshan MR",
+     "year": 2025,
+     "journal": "Herb Med J",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The control group also did not receive any treatment.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In men and women on fluoxetine, and in people with heart disease, desire didn't clearly beat placebo.",
+   "counter_sources": [
+    {
+     "pmid": "23280545",
+     "doi": "10.1002/hup.2282",
+     "title": "Saffron for treatment of fluoxetine-induced sexual dysfunction in women: randomized double-blind placebo-controlled study.",
+     "first_author": "Kashani L",
+     "year": 2013,
+     "journal": "Hum Psychopharmacol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "saffron may safely and effectively improve some of the fluoxetine-induced sexual problems including arousal, lubrication, and pain",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22552758",
+     "doi": "10.1007/s00213-012-2729-6",
+     "title": "Effect of saffron on fluoxetine-induced sexual impairment in men: randomized double-blind placebo-controlled trial.",
+     "first_author": "Modabbernia A",
+     "year": 2012,
+     "journal": "Psychopharmacology (Berl)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "By week 4, saffron resulted in significantly greater improvement in erectile function",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.5812/ircmj.13676",
+     "title": "Effects of Saffron Aqueous Extract and Its Main Constituent, Crocin, on Health-Related Quality of Life, Depression, and Sexual Desire in Coronary Artery Disease Patients: A Double-Blind, Placebo-Controlled, Randomized Clinical Trial",
+     "first_author": "Abedimanesh N",
+     "year": 2017,
+     "journal": "Iran Red Crescent Med J",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "SAE and crocin had no significant effects on HISD scores (P = 0.148 and 0.317, respectively).",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "36186931",
+     "who": "Kashani 2022: 74 women with sexual problems",
+     "result": "benefit"
+    },
+    {
+     "pmid": "38408971",
+     "who": "Izadi 2024: women, saffron plus vitamin E against vitamin E",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Rahmati 2017: 69 women aged 18 to 39, 8 weeks",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Bazrafshan 2025: 36 men with erection problems, control group got nothing",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23280545",
+     "who": "Kashani 2013: 38 women on fluoxetine",
+     "result": "none"
+    },
+    {
+     "pmid": "22552758",
+     "who": "Modabbernia 2012: 36 men on fluoxetine",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Abedimanesh 2017: 58 people with heart disease, saffron or crocin",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "adhd-symptoms",
+   "claim": "ADHD Symptoms",
+   "type": "benefit",
+   "applies_to": "People already on ADHD medicine",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 3,
+   "studies_basis": "Counted by hand: 3 trials that added saffron to methylphenidate (the drug in Ritalin). All were done in Iran. Two are counted from a review section in the newest one. A trial of saffron against methylphenidate isn't counted, because it had no placebo.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Only three small trials, all from Iran. In the newest, families knew who was getting saffron, and the computer attention tests showed almost no change.",
+   "safety_label": null,
+   "effect_number": "Newest trial (54 children, 43 of them analyzed): a standardized effect of 0.85 on parents' scores, but no clear difference on computer tests of attention. Earlier trial (70 children): parents' ADHD score ended at 19 with saffron added, against 27 with medicine alone.",
+   "real_life": "Parents saw calmer, more focused kids. Computer tests mostly didn't, and that can happen when parents know what their child is taking.",
+   "groups": [
+    {
+     "group": "Saffron on its own",
+     "finding": "In 54 children, 20 to 30 mg a day scored about the same as methylphenidate over 6 weeks. With no placebo group, we can't tell if either beat a dummy pill."
+    }
+   ],
+   "dose": "20 to 30 mg a day, on top of ADHD medicine",
+   "duration": "6 to 8 weeks",
+   "plain_english": "Adding saffron to ADHD medicine may help a little, going by parents' ratings. It hasn't been properly tested on its own. Never swap a child's medicine for it, and check with their doctor before adding it.",
+   "sources": [
+    {
+     "pmid": "42895808",
+     "doi": "10.1002/brb3.71822",
+     "title": "Efficacy of Saffron as an Adjunct to Methylphenidate in Treating ADHD in Children Aged 6-12: A Randomized Clinical Trial.",
+     "first_author": "Hosseinpourfardi A",
+     "year": 2026,
+     "journal": "Brain Behav",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "no significant differences were found in impulsivity, inattention, or sustained attention on the CPT",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42895808",
+     "doi": "10.1002/brb3.71822",
+     "title": "Efficacy of Saffron as an Adjunct to Methylphenidate in Treating ADHD in Children Aged 6-12: A Randomized Clinical Trial.",
+     "first_author": "Hosseinpourfardi A",
+     "year": 2026,
+     "journal": "Brain Behav",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "this study revealed better improvement from combining saffron with methylphenidate than alone",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37864351",
+     "doi": "10.1177/10870547231203176",
+     "title": "The Effects of Crocus sativus (Saffron) on ADHD: A Systematic Review.",
+     "first_author": "Seyedi-Sahebari S",
+     "year": 2024,
+     "journal": "J Atten Disord",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Four studies met our inclusion criteria with a total of 118 patients.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In the newest trial, children did no better on computer tests of attention and impulse control. We found no trial of saffron alone against a placebo.",
+   "counter_sources": [
+    {
+     "pmid": "42895808",
+     "doi": "10.1002/brb3.71822",
+     "title": "Efficacy of Saffron as an Adjunct to Methylphenidate in Treating ADHD in Children Aged 6-12: A Randomized Clinical Trial.",
+     "first_author": "Hosseinpourfardi A",
+     "year": 2026,
+     "journal": "Brain Behav",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The study was not blinded, as the control group received no placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30741567",
+     "doi": "10.1089/cap.2018.0146",
+     "title": "Crocus sativus L. Versus Methylphenidate in Treatment of Children with Attention-Deficit/Hyperactivity Disorder: A Randomized, Double-Blind Pilot Study.",
+     "first_author": "Baziar S",
+     "year": 2019,
+     "journal": "J Child Adolesc Psychopharmacol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Short-term therapy with saffron capsule showed the same efficacy compared with methylphenidate.",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "42895808",
+     "who": "Hosseinpourfardi 2026: 54 children, 43 of them analyzed (parents' scores better, computer tests not)",
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "Khaksarian 2021: 70 children and teens, 8 weeks (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Pazoki 2022: 56 adults, 6 weeks (from a review)",
+     "result": "benefit"
+    }
+   ]
+  },
+  {
+   "id": "eye-disease",
+   "claim": "Eye Disease",
+   "type": "benefit",
+   "applies_to": "People who already have an eye disease",
+   "effect": "trivial",
+   "direction": "improves",
+   "studies": 9,
+   "studies_basis": "Counted by hand: at least 9 randomized trials. 3 in macular degeneration, 2 in diabetic eye disease, 2 in glaucoma, 1 in Stargardt disease and 1 in fluid under the retina. 3 helped, 5 were split and 1 found nothing. Crocetin from gardenia isn't counted.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Eye tests often improve, but sight barely changes. In people with macular degeneration, the largest trial found almost no gain in reading an eye chart.",
+   "safety_label": null,
+   "effect_number": "Largest trial (100 people with macular degeneration): 0.69 letters better on the eye chart. After 12 months in the follow-up, with no placebo group, vision was 1.6 letters worse than at the start.",
+   "real_life": "In the largest trial, people could read less than one extra letter on the eye chart.",
+   "groups": [
+    {
+     "group": "Macular degeneration",
+     "finding": "Slightly better readings from the retina and less than one extra letter. We found no trial showing it slows the disease."
+    },
+    {
+     "group": "Diabetic swelling",
+     "finding": "15 mg of crocin a day reduced swelling and helped sight in one 3-month trial. Sight didn't change in a second."
+    },
+    {
+     "group": "Glaucoma",
+     "finding": "Eye pressure was about 3 points lower when saffron was added to eye drops, in one 34-person trial. In another, 4 months of crocin didn't change sight."
+    },
+    {
+     "group": "Fluid under the retina",
+     "finding": "About 4 more letters on the eye chart with crocin, against less than 1 with placebo, in a 40-person trial. The swelling itself didn't clearly differ."
+    },
+    {
+     "group": "Stargardt disease",
+     "finding": "No gain in sight over 6 months."
+    }
+   ],
+   "dose": "20 to 30 mg a day of saffron, or 5 to 15 mg of crocin",
+   "duration": "1 to 12 months",
+   "plain_english": "If you have an eye disease, saffron may change some test readings, but it hasn't been shown to save sight. Keep your eye appointments and your treatment. If you have healthy eyes, there's no reason to take it for them.",
+   "sources": [
+    {
+     "pmid": "30343354",
+     "doi": "10.1007/s00417-018-4163-x",
+     "title": "Saffron therapy for the treatment of mild/moderate age-related macular degeneration: a randomised clinical trial.",
+     "first_author": "Broadhead GK",
+     "year": 2019,
+     "journal": "Graefes Arch Clin Exp Ophthalmol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Mean BCVA improved 0.69 letters (p = 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20688744",
+     "doi": "10.1167/iovs.09-4995",
+     "title": "Influence of saffron supplementation on retinal flicker sensitivity in early age-related macular degeneration.",
+     "first_author": "Falsini B",
+     "year": 2010,
+     "journal": "Invest Ophthalmol Vis Sci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Although the results must be further replicated and the clinical significance is yet to be evaluated",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25319729",
+     "doi": "10.1186/1472-6882-14-399",
+     "title": "The ocular hypotensive effect of saffron extract in primary open angle glaucoma: a pilot study.",
+     "first_author": "Jabbarpoor Bonyadi MH",
+     "year": 2014,
+     "journal": "BMC Complement Altern Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "At four weeks, IOP was still significantly lower in the saffron group (10.6 ± 3.0 versus 13.8 ± 2.2 mmHg, p = 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29550187",
+     "doi": "10.1016/j.ajo.2018.03.007",
+     "title": "Effects of Crocin on Diabetic Maculopathy: A Placebo-Controlled Randomized Clinical Trial.",
+     "first_author": "Sepahi S",
+     "year": 2018,
+     "journal": "Am J Ophthalmol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the difference was not significant compared to the placebo group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1016/j.phanu.2024.100422",
+     "title": "Efficacy and safety of crocin supplementation in patients with central serous chorioretinopathy, a pilot randomized double blinded clinical trial",
+     "first_author": "Johari M",
+     "year": 2024,
+     "journal": "PharmaNutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The changes in mean ETDRS letter score were significantly more in crocin group compared to the placebo group (4.27±3.63 vs 0.57±7.23, respectively, p=0.024).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Gains faded by 6 months in one trial. Sight didn't improve in Stargardt disease or in one of the two diabetes trials.",
+   "counter_sources": [
+    {
+     "pmid": "28289690",
+     "doi": null,
+     "title": "Short-term Outcomes of Saffron Supplementation in Patients with Age-related Macular Degeneration: A Double-blind, Placebo-controlled, Randomized Trial.",
+     "first_author": "Lashay A",
+     "year": 2016,
+     "journal": "Med Hypothesis Discov Innov Ophthalmol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "but these changes decreased at 6 months after treatment",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38485112",
+     "doi": "10.1136/bmjophth-2023-001399",
+     "title": "Saffron therapy for the ongoing treatment of age-related macular degeneration.",
+     "first_author": "Broadhead GK",
+     "year": 2024,
+     "journal": "BMJ Open Ophthalmol",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Mean BCVA was 1.6 letters worse",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31618812",
+     "doi": "10.3390/nu11102461",
+     "title": "Antioxidant Saffron and Central Retinal Function in ABCA4-Related Stargardt Macular Dystrophy.",
+     "first_author": "Piccardi M",
+     "year": 2019,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "short-term saffron supplementation was well tolerated and had no detrimental effects on the electroretinographic responses of the central retina and visual acuity",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42011352",
+     "doi": "10.22038/ajp.2025.26305",
+     "title": "Evaluation of the monotherapy effect of crocin on mild-to-moderate diabetic retinopathy: A randomized clinical trial.",
+     "first_author": "Sepahi S",
+     "year": 2026,
+     "journal": "Avicenna J Phytomed",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "BCVA was not significantly different after 3 months between groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1016/j.medidd.2023.100169",
+     "title": "Crocin supplementation in primary open angle glaucoma: A randomized, triple-blind, placebo-controlled clinical trial",
+     "first_author": "Mahdiani S",
+     "year": 2023,
+     "journal": "Med Drug Discov",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The crocin and placebo groups did not have a statistically significant difference regarding the changes in BCVA values and RNFL thickness (P = 0.092)",
+     "funding_or_coi": null
+    }
+   ],
+   "studies_min": true,
+   "counted_trials": [
+    {
+     "pmid": "20688744",
+     "who": "Falsini 2010: 25 people with early macular degeneration",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28289690",
+     "who": "Lashay 2016: 60 people with macular degeneration (better at 3 months, gone by 6)",
+     "result": "split"
+    },
+    {
+     "pmid": "30343354",
+     "who": "Broadhead 2019: 100 people with macular degeneration",
+     "result": "benefit"
+    },
+    {
+     "pmid": "29550187",
+     "who": "Sepahi 2018: 60 people with diabetic swelling, crocin (15 mg better, 5 mg not)",
+     "result": "split"
+    },
+    {
+     "pmid": "42011352",
+     "who": "Sepahi 2026: 40 people with diabetic eye disease, crocin (swelling better, sight not)",
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "Mahdiani 2023: 50 people with glaucoma, 40 finished, crocin (nerve damage slower on one measure, sight not better)",
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "Johari 2024: 40 people with fluid under the retina, crocin (sight better, swelling not)",
+     "result": "split"
+    },
+    {
+     "pmid": "31618812",
+     "who": "Piccardi 2019: 31 people with Stargardt disease",
+     "result": "none"
+    },
+    {
+     "pmid": "25319729",
+     "who": "Jabbarpoor Bonyadi 2014: 34 people with glaucoma",
+     "result": "benefit"
+    }
+   ]
+  },
+  {
+   "id": "blood-glucose",
+   "claim": "Blood Glucose",
+   "type": "benefit",
+   "applies_to": "People with high blood sugar",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 10,
+   "studies_basis": "Liu 2024: 10 trials, 562 people with diabetes or prediabetes, all done in Iran.",
+   "participants": 562,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "The average drop is clear, but the reviews don't agree on how much it matters or whether the 3-month sugar average (HbA1c) changes. Every trial in the main review was done in Iran.",
+   "safety_label": null,
+   "effect_number": "Fasting blood sugar: 8.42 mg/dL lower (95% CI 3.47 to 13.37). HbA1c, a 3-month average: 0.22 points lower (0.10 to 0.33).",
+   "real_life": "With diabetes, a fasting reading of 150 mg/dL might come down to about 142.",
+   "groups": [
+    {
+     "group": "Teenagers with prediabetes",
+     "finding": "No change in blood sugar after 12 weeks on 60 mg a day."
+    }
+   ],
+   "dose": "Trials ranged from 5 mg to 1 g a day. Don't go near the top of that on your own",
+   "duration": "Most trials ran 8 to 12 weeks",
+   "plain_english": "If your blood sugar is normal, don't expect a change. If it's high, saffron may lower it a little, but it doesn't replace medicine. If you take diabetes medicine, tell your doctor before you add it, so your sugar doesn't drop too low.",
+   "sources": [
+    {
+     "pmid": "38559777",
+     "doi": "10.3389/fnut.2024.1349006",
+     "title": "Effect of saffron supplementation on the glycemic outcomes in diabetes: a systematic review and meta-analysis.",
+     "first_author": "Liu J",
+     "year": 2024,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "saffron supplementation significantly reduced FPG (WMD = -8.42 mg/dL; 95% CI: -13.37, -3.47; p = 0.001)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One 2022 review found no clear change in HbA1c, while another found a small drop of 0.18 points. A 2025 review found most other sugar markers didn't move. Teenagers with prediabetes saw no change.",
+   "counter_sources": [
+    {
+     "pmid": "35866520",
+     "doi": "10.1002/ptr.7530",
+     "title": "Effects of saffron (Crocus sativus L.) on anthropometric and cardiometabolic indices in overweight and obese patients: A systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Tahmasbi F",
+     "year": 2022,
+     "journal": "Phytother Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "a nonsignificant change in the HbA1C level",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36570145",
+     "doi": "10.3389/fnut.2022.1055517",
+     "title": "The effects of saffron supplementation on cardiovascular risk factors in adults: A systematic review and dose-response meta-analysis.",
+     "first_author": "Zamani M",
+     "year": 2022,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "HbA1c (WMD = -0.18%, 95%CI: -0.21, -0.07",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39818282",
+     "doi": "10.1016/j.prostaglandins.2025.106949",
+     "title": "The effect of saffron supplementation on liver and kidney function, blood glucose and pressure in patients with diabetes and prediabetes: A grade assessed systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Zhang JW",
+     "year": 2025,
+     "journal": "Prostaglandins Other Lipid Mediat",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Other studied biomarkers were not affected significantly by saffron/crocin supplementation.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38002905",
+     "doi": "10.3390/children10111814",
+     "title": "The Effect of Saffron Kozanis (Crocus sativus L.) Supplementation on Weight Management, Glycemic Markers and Lipid Profile in Adolescents with Obesity: A Double-Blinded Randomized Placebo-Controlled Trial.",
+     "first_author": "Kotanidou EP",
+     "year": 2023,
+     "journal": "Children (Basel)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Saffron supplementation failed to change any glycemic marker",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "blood-pressure",
+   "claim": "Blood Pressure",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 9,
+   "studies_basis": "Zamani 2022: 9 trials, 564 people, all done in Iran.",
+   "participants": 564,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "B",
+   "grade_override": "Tony's call (2026-12-31), from the grade review of the 38. The rules give a C. Don't move it back in a later check.",
+   "grade_reason": "Most reviews find a drop in the top number, but they disagree on whether it's under 1 point or more than 7. The main one rates its own evidence very weak, and all its trials were done in Iran. The B follows Examine's rating.",
+   "safety_label": null,
+   "effect_number": "Top number: 3.42 mmHg lower (95% CI 1.04 to 5.80), with no clear change in the bottom number. A 2021 review of 8 trials found just 0.65 lower (0.18 to 1.12). A 2025 review of 9 trials, 462 people with metabolic syndrome or related problems: 1.15 lower (0.64 to 1.66); without one trial, 2.47 lower (5.22 lower to 0.29 higher), not clear.",
+   "real_life": "A top number of 140 might come down to about 137, or barely move.",
+   "groups": [
+    {
+     "group": "Diabetes or prediabetes",
+     "finding": "A 2024 review found the top number 5.33 points lower (1.67 to 8.99)."
+    },
+    {
+     "group": "Metabolic syndrome and related problems",
+     "finding": "A 2024 review found the top number 7.49 points lower (3.30 to 11.67). A 2025 review found just 1.15 points (0.64 to 1.66)."
+    },
+    {
+     "group": "At very high doses",
+     "finding": "400 mg a day lowered standing blood pressure in healthy people within a week. That's over 10 times the usual dose."
+    }
+   ],
+   "dose": "Trials ranged from 15 mg to 1 g a day. Don't go near the top of that on your own",
+   "duration": "1 to 12 weeks",
+   "plain_english": "Saffron may lower blood pressure a little. Across adults in general the drop is somewhere between under 1 point and about 3. In people with diabetes or metabolic problems, two reviews found more, about 5 to 7 points, but a newer one found about 1. If you take blood pressure medicine, tell your doctor before you add it, and stay away from big doses. Don't swap your medicine for it.",
+   "sources": [
+    {
+     "pmid": "36570145",
+     "doi": "10.3389/fnut.2022.1055517",
+     "title": "The effects of saffron supplementation on cardiovascular risk factors in adults: A systematic review and dose-response meta-analysis.",
+     "first_author": "Zamani M",
+     "year": 2022,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "systolic blood pressure (SBP) (WMD = -3.42 mmHg, 95%CI: -5.80, -1.04; P = 0.005)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39593185",
+     "doi": "10.1186/s13098-024-01530-6",
+     "title": "Effects of saffron (Crocus sativus L.) supplementation on cardiometabolic Indices in diabetic and prediabetic overweight patients: a systematic review and meta-analysis of RCTs.",
+     "first_author": "Karim M",
+     "year": 2024,
+     "journal": "Diabetol Metab Syndr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "SBP (MD: - 5.33 mmHg, 95% CI [- 8.99-1.67], P = 0.04)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38796446",
+     "doi": "10.1186/s12986-024-00806-y",
+     "title": "Effects of Crocus sativus on glycemic control and cardiometabolic parameters among patients with metabolic syndrome and related disorders: a systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Yan X",
+     "year": 2024,
+     "journal": "Nutr Metab (Lond)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "systolic blood pressure(SBP) (WMD:-7.49;95% CI [-11.67,-3.30]. P = 0.99)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18693099",
+     "doi": "10.1016/j.phymed.2008.06.003",
+     "title": "Safety evaluation of saffron (Crocus sativus) tablets in healthy volunteers.",
+     "first_author": "Modaghegh MH",
+     "year": 2008,
+     "journal": "Phytomedicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Saffron with higher dose (400mg) decreased standing systolic blood pressure and mean arterial pressures significantly.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2021 review of 8 trials, all from Iran, found a drop of less than 1 point. A 2025 review found about 1 point, and the drop was no longer clear once one trial was taken out. A 2019 review found no clear drop in the top number.",
+   "counter_sources": [
+    {
+     "pmid": "34444896",
+     "doi": "10.3390/nu13082736",
+     "title": "The Effect of Saffron Supplementation on Blood Pressure in Adults: A Systematic Review and Dose-Response Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Setayesh L",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "systolic blood pressure (weighted mean difference (WMD): -0.65 mmHg; 95% CI: -1.12 to -0.18, p = 0.006)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39931766",
+     "doi": "10.1002/ptr.8421",
+     "title": "Effects of Saffron Supplementation on Glycolipid Metabolism and Blood Pressure in Patients With Metabolic Syndrome and Related Disorders: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Zhang X",
+     "year": 2025,
+     "journal": "Phytother Res",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "systolic blood pressure (SBP) (WMD: −1.15 mmHg; 95% CI: −1.66, −0.64; p < 0.001",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30502528",
+     "doi": "10.1016/j.phrs.2018.11.038",
+     "title": "Clinical evidence on the effects of saffron (Crocus sativus L.) on cardiovascular risk factors: A systematic review meta-analysis.",
+     "first_author": "Pourmasoumi M",
+     "year": 2019,
+     "journal": "Pharmacol Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Meta-analysis did not reveal any significant change in lipid profile, fasting insulin, systolic blood pressure and body mass index following saffron consumption.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "ldl-cholesterol",
+   "claim": "LDL Cholesterol",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 18,
+   "studies_basis": "Zamani 2022: 18 studies, 1,292 people, all done in Iran.",
+   "participants": 1292,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "The reviews disagree. One found a small drop and rated its own evidence very weak. Most other reviews, newer ones included, found no clear change. All the trials behind the drop were done in Iran.",
+   "safety_label": null,
+   "effect_number": "6.71 mg/dL lower (95% CI 2.91 to 10.51). Not clear in other reviews: 1.77 lower (5.99 lower to 2.45 higher; 2024, diabetes or prediabetes); 1.52 lower (5.66 lower to 2.62 higher; 2025, metabolic syndrome); 2.30 lower (11.73 lower to 7.13 higher; 2019).",
+   "real_life": "An LDL of 140 might come down to about 133, if it moves at all.",
+   "groups": [],
+   "dose": "Mostly 15 to 400 mg a day",
+   "duration": "Mostly 4 to 12 weeks",
+   "plain_english": "Saffron might nudge \"bad\" cholesterol down a little, but most reviews found no clear change. If your doctor wants your LDL lower, this isn't the tool for it.",
+   "sources": [
+    {
+     "pmid": "36570145",
+     "doi": "10.3389/fnut.2022.1055517",
+     "title": "The effects of saffron supplementation on cardiovascular risk factors in adults: A systematic review and dose-response meta-analysis.",
+     "first_author": "Zamani M",
+     "year": 2022,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "low density lipoprotein (LDL) (WMD = -6.71 mg/dl, 95%CI: -10.51, -2.91; P = 0.001)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Reviews from 2019, 2024 and 2025 found no clear change in LDL. Two reviews of crocin, a main compound in saffron, found none either.",
+   "counter_sources": [
+    {
+     "pmid": "31264281",
+     "doi": "10.1002/ptr.6420",
+     "title": "The effect of saffron on weight and lipid profile: A systematic review, meta-analysis, and dose-response of randomized clinical trials.",
+     "first_author": "Rahmani J",
+     "year": 2019,
+     "journal": "Phytother Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "There was no significant effect on weight and LDL concentration.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39931766",
+     "doi": "10.1002/ptr.8421",
+     "title": "Effects of Saffron Supplementation on Glycolipid Metabolism and Blood Pressure in Patients With Metabolic Syndrome and Related Disorders: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Zhang X",
+     "year": 2025,
+     "journal": "Phytother Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "no significant changes were observed for homeostatic model assessment for insulin resistance (HOMA-IR), triglyceride (TG), low-density lipoprotein cholesterol (LDL-C)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39593185",
+     "doi": "10.1186/s13098-024-01530-6",
+     "title": "Effects of saffron (Crocus sativus L.) supplementation on cardiometabolic Indices in diabetic and prediabetic overweight patients: a systematic review and meta-analysis of RCTs.",
+     "first_author": "Karim M",
+     "year": 2024,
+     "journal": "Diabetol Metab Syndr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "LDL (MD: - 1.77 mg/dL, 95% CI [- 5.99-2.45], P = 0.41)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31779990",
+     "doi": "10.1016/j.ctim.2019.07.017",
+     "title": "The effect of saffron supplementation on blood glucose and lipid profile: A systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Asbaghi O",
+     "year": 2019,
+     "journal": "Complement Ther Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "no significant effect on LDL (WMD: -2.30 mg/dl; 95% CI: -11.73 to 7.13, P = 0.63)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30502528",
+     "doi": "10.1016/j.phrs.2018.11.038",
+     "title": "Clinical evidence on the effects of saffron (Crocus sativus L.) on cardiovascular risk factors: A systematic review meta-analysis.",
+     "first_author": "Pourmasoumi M",
+     "year": 2019,
+     "journal": "Pharmacol Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Meta-analysis did not reveal any significant change in lipid profile, fasting insulin, systolic blood pressure and body mass index following saffron consumption.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32951748",
+     "doi": "10.1016/j.ctim.2020.102500",
+     "title": "The effect of crocin supplementation on lipid concentrations and fasting blood glucose: A systematic review and meta-analysis and meta-regression of randomized controlled trials.",
+     "first_author": "Naserizadeh SK",
+     "year": 2020,
+     "journal": "Complement Ther Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Crocin supplements did not have any significant effect on serum TG (p = 0.144) levels, LDL-C (p = 0.161)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41304981",
+     "doi": "10.3390/ph18111735",
+     "title": "Is Crocin Effective in Modulating Blood Lipid Levels? An Updated Systematic Review and Meta-Analysis with Dose- and Time-Response Assessments.",
+     "first_author": "Laurindo LF",
+     "year": 2025,
+     "journal": "Pharmaceuticals (Basel)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Crocin did not improve LDL-C (0.2120, 95% CI: -0.0799 to 0.5040)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "triglycerides",
+   "claim": "Triglycerides",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "trivial",
+   "direction": "improves",
+   "studies": 18,
+   "studies_basis": "Zamani 2022: 18 studies, 1,312 people, all done in Iran.",
+   "participants": 1312,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "The average drop is too small to matter, the review rates its evidence very weak, and a newer review found no change. All the trials were done in Iran.",
+   "safety_label": null,
+   "effect_number": "8.81 mg/dL lower (95% CI 3.28 to 14.33).",
+   "real_life": "A reading of 200 might come down to about 191. That won't change what your doctor does.",
+   "groups": [],
+   "dose": "Mostly 15 to 400 mg a day",
+   "duration": "Mostly 4 to 12 weeks",
+   "plain_english": "Saffron may lower blood fats by a few points, which is too little to make a difference.",
+   "sources": [
+    {
+     "pmid": "36570145",
+     "doi": "10.3389/fnut.2022.1055517",
+     "title": "The effects of saffron supplementation on cardiovascular risk factors in adults: A systematic review and dose-response meta-analysis.",
+     "first_author": "Zamani M",
+     "year": 2022,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "decreased triglyceride (TG) (WMD = -8.81 mg/dl, 95%CI: -14.33, -3.28; P = 0.002)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2025 review of people with metabolic problems found no clear change in triglycerides.",
+   "counter_sources": [
+    {
+     "pmid": "39931766",
+     "doi": "10.1002/ptr.8421",
+     "title": "Effects of Saffron Supplementation on Glycolipid Metabolism and Blood Pressure in Patients With Metabolic Syndrome and Related Disorders: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Zhang X",
+     "year": 2025,
+     "journal": "Phytother Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "no significant changes were observed for homeostatic model assessment for insulin resistance (HOMA-IR), triglyceride (TG), low-density lipoprotein cholesterol (LDL-C)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "cognition",
+   "claim": "Cognition",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 8,
+   "studies_basis": "Counted by hand: at least 8 trials against placebo or no treatment. 3 helped, 1 was split and 4 didn't. All but one were done in Iran. Trials against dementia medicines aren't counted, and neither is a multiple sclerosis trial whose results we couldn't read.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Three small trials in people with brain disease look promising, but four others found nothing. A 2020 review says there isn't enough good evidence to recommend it.",
+   "safety_label": null,
+   "effect_number": "Parkinson's disease: 0.78 points better on a thinking test (95% CI 0.16 to 1.40).",
+   "real_life": "Small gains on tests in people with Alzheimer's or memory problems. For healthy people who want sharper focus, there's next to nothing to go on.",
+   "groups": [
+    {
+     "group": "Alzheimer's disease",
+     "finding": "Better test scores than placebo over 16 weeks in 46 people."
+    },
+    {
+     "group": "Alzheimer's, already on donepezil",
+     "finding": "Adding saffron for 12 weeks didn't help thinking in 60 people."
+    },
+    {
+     "group": "Healthy adults",
+     "finding": "One 3-week trial gave 20 volunteers an extract from saffron petals. Visual memory got a little better at some points in the test."
+    }
+   ],
+   "dose": "30 mg a day in most trials",
+   "duration": "3 weeks to 1 year",
+   "plain_english": "A few small trials hint that saffron helps in Alzheimer's and mild memory loss, but others found nothing. It isn't a focus or study aid. If you or a relative is getting forgetful, see a doctor first.",
+   "sources": [
+    {
+     "pmid": "20831681",
+     "doi": "10.1111/j.1365-2710.2009.01133.x",
+     "title": "Saffron in the treatment of patients with mild to moderate Alzheimer's disease: a 16-week, randomized and placebo-controlled trial.",
+     "first_author": "Akhondzadeh S",
+     "year": 2010,
+     "journal": "J Clin Pharm Ther",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "After 16 weeks, saffron produced a significantly better outcome on cognitive function than placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27472878",
+     "doi": "10.3233/jad-160304",
+     "title": "Efficacy and Safety of Crocus sativus L. in Patients with Mild Cognitive Impairment: One Year Single-Blind Randomized, with Parallel Groups, Clinical Trial.",
+     "first_author": "Tsolaki M",
+     "year": 2016,
+     "journal": "J Alzheimers Dis",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "patients on Crocus had improved Mini-Mental State Examination scores (p = 0.015), while the control group deteriorated",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41439298",
+     "doi": "10.1039/d5fo01924a",
+     "title": "The effect of saffron supplementation on indices of oxidative stress, inflammation, mental health, and quality of life in patients with Parkinson's disease: a randomized, triple-blind, placebo-controlled clinical trial.",
+     "first_author": "Hajhashemy Z",
+     "year": 2026,
+     "journal": "Food Funct",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "cognitive status (adjusted mean difference: 0.78 and 95% CI: 0.16, 1.40",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36159329",
+     "doi": "10.22038/ijbms.2022.63378.13985",
+     "title": "Saffron and its active ingredients against human disorders: A literature review on existing clinical evidence.",
+     "first_author": "Omidkhoda SF",
+     "year": 2022,
+     "journal": "Iran J Basic Med Sci",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Observations revealed that this extract significantly amplified human VSM, whereas cases in the placebo group were not remarkably affected",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "No gain after heart surgery, in people on methadone, or in people with Alzheimer's who already took donepezil. The 2020 review found too few good trials.",
+   "counter_sources": [
+    {
+     "pmid": "29185780",
+     "doi": "10.1089/acm.2017.0173",
+     "title": "Effects of Saffron on Cognition, Anxiety, and Depression in Patients Undergoing Coronary Artery Bypass Grafting: A Randomized Double-Blind Placebo-Controlled Trial.",
+     "first_author": "Moazen-Zadeh E",
+     "year": 2018,
+     "journal": "J Altern Complement Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant difference was detected in primary or secondary outcomes between the saffron and placebo groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33078480",
+     "doi": "10.1002/ptr.6913",
+     "title": "The effect of crocin (the main active saffron constituent) on the cognitive functions, craving, and withdrawal syndrome in opioid patients under methadone maintenance treatment.",
+     "first_author": "Abbaszadeh-Mashkani S",
+     "year": 2021,
+     "journal": "Phytother Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "crocin supplementation did not affect cognitive function parameters",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1016/j.hermed.2022.100574",
+     "title": "Saffron reduces some inflammation and oxidative stress markers in donepezil-treated mild-to-moderate Alzheimer's Disease patients: A randomized double-blind placebo-control trial",
+     "first_author": "Rasi Marzabadi L",
+     "year": 2022,
+     "journal": "J Herb Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "This study showed no additional effects of saffron supplementation on cognitive outcomes in donepezil-treated mild-to-moderate AD patients",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33167948",
+     "doi": "10.1186/s12906-020-03102-3",
+     "title": "Saffron for mild cognitive impairment and dementia: a systematic review and meta-analysis of randomised clinical trials.",
+     "first_author": "Ayati Z",
+     "year": 2020,
+     "journal": "BMC Complement Med Ther",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "due to limited high-quality studies there is insufficient evidence to make any recommendations for clinical use",
+     "funding_or_coi": null
+    }
+   ],
+   "studies_min": true,
+   "counted_trials": [
+    {
+     "pmid": "20831681",
+     "who": "Akhondzadeh 2010: 46 people with Alzheimer's, 16 weeks",
+     "result": "benefit"
+    },
+    {
+     "pmid": "27472878",
+     "who": "Tsolaki 2016: 35 people with memory problems, 1 year, waiting list as control",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41439298",
+     "who": "Hajhashemy 2026: Parkinson's disease",
+     "result": "benefit"
+    },
+    {
+     "pmid": "29185780",
+     "who": "Moazen-Zadeh 2018: heart bypass patients",
+     "result": "none"
+    },
+    {
+     "pmid": "33078480",
+     "who": "Abbaszadeh-Mashkani 2021: 60 people on methadone, crocin",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Rasi Marzabadi 2022: 60 people with Alzheimer's already on donepezil, 12 weeks",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Zamani 2026: 80 men on methadone who used meth, crocin",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Ghodrat 2014: 20 healthy volunteers, petal extract, 3 weeks (visual memory better at some points only)",
+     "result": "split"
+    }
+   ]
+  },
+  {
+   "id": "muscle-soreness",
+   "claim": "Muscle Soreness",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "improves",
+   "studies": 2,
+   "studies_basis": "Counted by hand: 2 small trials, 1 from Iran and 1 from Canada. 1 helped and 1 was split.",
+   "participants": 56,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Two tiny trials. In one, nobody taking saffron reported any pain at all, which looks too good. In the other, only the five women had less pain.",
+   "safety_label": null,
+   "effect_number": "No usable number. One trial reports zero pain in the whole saffron group.",
+   "real_life": "We can't tell yet.",
+   "groups": [],
+   "dose": "300 mg a day, about 10 times the usual dose",
+   "duration": "10 days",
+   "plain_english": "One small trial says saffron wiped out soreness after hard leg training. A second one, a student thesis from Canada with 17 people, found less pain only in its 5 women, three days after the workout. That's not much to go on. Don't take 300 mg a day on the strength of it.",
+   "sources": [
+    {
+     "pmid": "24915175",
+     "doi": "10.1097/jsm.0000000000000113",
+     "title": "Preventive effects of 10-day supplementation with saffron and indomethacin on the delayed-onset muscle soreness.",
+     "first_author": "Meamarbashi A",
+     "year": 2015,
+     "journal": "Clin J Sport Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No pain was reported in the saffron group",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In the Canadian trial, saffron didn't change leg strength or movement after the workout, and the men's soreness didn't clearly differ.",
+   "counter_sources": [],
+   "counted_trials": [
+    {
+     "pmid": "24915175",
+     "who": "Meamarbashi 2015: 39 inactive male students, 300 mg a day for 10 days",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Wark 2018: 17 adults in Canada, 300 mg a day for 10 days (less pain in the 5 women only)",
+     "result": "split"
+    }
+   ]
+  },
+  {
+   "id": "muscle-strength",
+   "claim": "Muscle Strength",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "improves",
+   "studies": 2,
+   "studies_basis": "Counted by hand: 2 small trials, both done in Iran. 1 helped and 1 didn't.",
+   "participants": 58,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Two small trials that disagree can't show that saffron makes you stronger.",
+   "safety_label": null,
+   "effect_number": "Leg press in the trial that worked: 6.1% more weight moved and 10.1% more force when pushing against something fixed, after 10 days.",
+   "real_life": "Too little to lean on, and the only trial with real weight training found no extra strength.",
+   "groups": [
+    {
+     "group": "Lifting weights",
+     "finding": "30 young men all trained. The half on 150 mg of saffron a day didn't end up any stronger than the rest."
+    },
+    {
+     "group": "Sprints",
+     "finding": "One 300 mg dose did nothing for repeated sprints in 22 active young men."
+    }
+   ],
+   "dose": "150 to 300 mg a day, 5 to 10 times the usual dose",
+   "duration": "10 days in the trial that worked",
+   "plain_english": "Saffron isn't a gym supplement. One small trial found stronger leg presses after 10 days. Another added saffron to weight training and found no extra strength. Both used far more than the usual dose.",
+   "sources": [
+    {
+     "pmid": "26811090",
+     "doi": "10.3109/19390211.2015.1120259",
+     "title": "Potential Ergogenic Effects of Saffron.",
+     "first_author": "Meamarbashi A",
+     "year": 2016,
+     "journal": "J Diet Suppl",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "10 days of supplementation with saffron significantly increased (10.1%) the isometric force",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Saffron added to weight training didn't build more strength in 30 young men, and a single 300 mg dose didn't improve sprinting in active men.",
+   "counter_sources": [
+    {
+     "pmid": "39227898",
+     "doi": "10.1186/s13104-024-06918-1",
+     "title": "Crocus Sativus Linnaeus (Saffron) intake does not affect physiological and perceptual responses during a repeated sprint test in healthy active young males.",
+     "first_author": "Ouerghi N",
+     "year": 2024,
+     "journal": "BMC Res Notes",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Acute SAF ingestion did not significantly improve RSS performance",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "26811090",
+     "who": "Meamarbashi 2016: 28 inactive male students, 300 mg a day for 10 days",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Moghadam 2018: 30 young men lifting weights, 150 mg a day against no saffron",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "bleeding",
+   "claim": "Bleeding",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "worsens",
+   "studies": 4,
+   "studies_basis": "Counted by hand: 4 small placebo trials, all from Iran, that checked blood clotting or blood counts, none of them in people on blood thinners. The warning comes from 1 published case, which isn't counted.",
+   "participants": 154,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "One man on a blood thinner bled after adding a saffron supplement. A one-week trial in 60 healthy people found no change in clotting, but we found no trial in people on blood thinners.",
+   "safety_label": "Care with blood thinners",
+   "effect_number": "Healthy adults on 200 or 400 mg a day for a week: no difference from placebo in clotting tests.",
+   "real_life": "A 64-year-old man on rivaroxaban got a nosebleed and bleeding gums after adding saffron pills.",
+   "groups": [
+    {
+     "group": "On a blood thinner",
+     "finding": "Don't add a saffron supplement unless your doctor agrees."
+    },
+    {
+     "group": "Before surgery",
+     "finding": "Tell your surgeon you take it."
+    },
+    {
+     "group": "Saffron in food",
+     "finding": "The case was about a supplement, not cooking."
+    }
+   ],
+   "dose": "Case: a supplement, the report's summary gives no dose. Trials: 20 to 400 mg a day",
+   "duration": "1 to 4 weeks in the trials",
+   "plain_english": "If you take a blood thinner such as warfarin or rivaroxaban, don't add saffron pills on your own. There's one published case of bleeding. In healthy people, a week of high doses didn't change clotting tests.",
+   "sources": [
+    {
+     "pmid": "35440328",
+     "doi": "10.2174/1871529x22666220418102545",
+     "title": "Bleeding Complication in a Patient with Concomitant Use of Rivaroxaban and Saffron Supplement: A Case Report.",
+     "first_author": "Heidari Z",
+     "year": 2022,
+     "journal": "Cardiovasc Hematol Disord Drug Targets",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "64-year old male with the complaint of acute onset epistaxis and bleeding gums following the concomitant use of rivaroxaban and saffron supplement",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18693099",
+     "doi": "10.1016/j.phymed.2008.06.003",
+     "title": "Safety evaluation of saffron (Crocus sativus) tablets in healthy volunteers.",
+     "first_author": "Modaghegh MH",
+     "year": 2008,
+     "journal": "Phytomedicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Saffron decreased slightly some hematological parameters such as red blood cells, hemoglobin, hematocrit and platelets.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42432791",
+     "doi": "10.1186/s40780-026-00607-w",
+     "title": "Assessment of community pharmacists' knowledge, attitudes, awareness, and practice-related responses regarding oral anticoagulants in the Northern West Bank, Palestine: a cross-sectional study.",
+     "first_author": "Alayyad HM",
+     "year": 2026,
+     "journal": "J Pharm Health Care Sci",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Oral anticoagulants, including warfarin and direct oral anticoagulants (DOACs), are widely used for the prevention and treatment of thromboembolic disorders.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A placebo trial in 60 healthy adults found no change in clotting tests.",
+   "counter_sources": [
+    {
+     "pmid": "23733488",
+     "doi": "10.1002/ptr.5021",
+     "title": "Effect of Crocus sativus L. (saffron) on coagulation and anticoagulation systems in healthy volunteers.",
+     "first_author": "Ayatollahi H",
+     "year": 2014,
+     "journal": "Phytother Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Statistical analysis showed no difference between groups for any of evaluated factors.",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "23733488",
+     "who": "60 healthy adults, 200 or 400 mg a day for 7 days: clotting tests didn't change (2014)",
+     "result": "none"
+    },
+    {
+     "pmid": "18693099",
+     "who": "30 healthy adults, 200 or 400 mg a day for 7 days: platelets dipped slightly (2008)",
+     "result": "split"
+    },
+    {
+     "pmid": "23638291",
+     "who": "44 healthy adults, 20 mg of crocin for a month: no sign of thinner blood (2013)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Mansoori 2011: 20 adults on an SSRI, 30 mg a day for 4 weeks: clotting tests and platelets didn't change",
+     "result": "none"
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "28 to 30 mg a day of a saffron extract is what most trials used, often as 14 or 15 mg twice a day. Don't go above what the label says. More hasn't been shown to work better for mood, and reviews warn of harm at doses in grams.",
+  "timing": "For mood, split it between morning and evening and give it 6 to 12 weeks. For sleep, trials gave it about an hour before bed for 4 weeks.",
+  "with_food": "Either way. In one 12-week trial people could take it with or without food.",
+  "sources": [
+   {
+    "pmid": "42389708",
+    "doi": "10.3389/fnut.2026.1838513",
+    "title": "The effects of a saffron extract (Affron®) on mood, sleep, self-esteem, and exploratory measures of physical appearance in women aged 50 to 70 years experiencing low mood and poor sleep: a randomised, double-blind, placebo-controlled trial.",
+    "first_author": "Lopresti AL",
+    "year": 2026,
+    "journal": "Front Nutr",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "Participants were instructed to take one tablet in the morning and one in the evening, with or without food, for 12 weeks.",
+    "funding_or_coi": "Funded by Pharmactive, the maker of affron, which helped design the study."
+   },
+   {
+    "pmid": "34438361",
+    "doi": "10.1016/j.sleep.2021.08.001",
+    "title": "An investigation into an evening intake of a saffron extract (affron®) on sleep quality, cortisol, and melatonin concentrations in adults with poor sleep: a randomised, double-blind, placebo-controlled, multi-dose study.",
+    "first_author": "Lopresti AL",
+    "year": 2021,
+    "journal": "Sleep Med",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Sleep improvements were similar for the two administered saffron doses.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40414301",
+    "doi": "10.1016/j.tjnut.2025.05.024",
+    "title": "An Examination into the Effects of a Saffron Extract (Affron) on Mood and General Wellbeing in Adults Experiencing Low Mood: A Randomized, Double-Blind, Placebo-Controlled Trial.",
+    "first_author": "Lopresti AL",
+    "year": 2025,
+    "journal": "J Nutr",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "with 72.3% of participants in the saffron group achieving a clinically significant change (a reduction of ≥ 7 points) compared to 54.3% of participants in the placebo group",
+    "funding_or_coi": "A Pharmactive (maker of affron) employee is a coauthor."
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "affron",
+   "what_we_know": "The branded extract with the most mood and sleep trials outside Iran. The usual dose is 28 mg a day. Most of those trials were paid for by, or run with, the company that makes it. European regulators still said its mood claim wasn't proven.",
+   "sources": [
+    {
+     "pmid": "40414301",
+     "doi": "10.1016/j.tjnut.2025.05.024",
+     "title": "An Examination into the Effects of a Saffron Extract (Affron) on Mood and General Wellbeing in Adults Experiencing Low Mood: A Randomized, Double-Blind, Placebo-Controlled Trial.",
+     "first_author": "Lopresti AL",
+     "year": 2025,
+     "journal": "J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "with 72.3% of participants in the saffron group achieving a clinically significant change (a reduction of ≥ 7 points) compared to 54.3% of participants in the placebo group",
+     "funding_or_coi": "A Pharmactive (maker of affron) employee is a coauthor."
+    },
+    {
+     "pmid": "42389708",
+     "doi": "10.3389/fnut.2026.1838513",
+     "title": "The effects of a saffron extract (Affron®) on mood, sleep, self-esteem, and exploratory measures of physical appearance in women aged 50 to 70 years experiencing low mood and poor sleep: a randomised, double-blind, placebo-controlled trial.",
+     "first_author": "Lopresti AL",
+     "year": 2026,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "saffron resulted in greater reductions in DASS-21 depression scores (adjusted mean difference: 2.37; 95% CI: 0.23, 4.51",
+     "funding_or_coi": "Funded by Pharmactive, the maker of affron, which helped design the study."
+    },
+    {
+     "pmid": "34249157",
+     "doi": "10.2903/j.efsa.2021.6669",
+     "title": "Affron® and increase in positive mood: evaluation of a health claim pursuant to Article 13(5) of Regulation (EC) No 1924/2006.",
+     "first_author": "EFSA Panel on Nutrition",
+     "year": 2021,
+     "journal": "EFSA J",
+     "type": "guideline",
+     "read": "full_text",
+     "finding_quote": "The evidence is insufficient to establish a cause and effect relationship between the consumption of affron® and increase in positive mood.",
+     "funding_or_coi": "An official review of an application from Pharmactive, the maker of affron."
+    }
+   ]
+  },
+  {
+   "form": "Satiereal",
+   "what_we_know": "The one sold for snacking and weight. Its best-known trial gave 60 women 176.5 mg a day for 8 weeks. Because the dose is so different from other extracts, don't compare milligrams across brands.",
+   "sources": [
+    {
+     "pmid": "20579522",
+     "doi": "10.1016/j.nutres.2010.04.008",
+     "title": "Satiereal, a Crocus sativus L extract, reduces snacking and increases satiety in a randomized placebo-controlled study of mildly overweight, healthy women.",
+     "first_author": "Gout B",
+     "year": 2010,
+     "journal": "Nutr Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The mean snacking frequency was significantly decreased in the Satiereal group as compared with the placebo group",
+     "funding_or_coi": "Tested a product made by Inoreal. We could only read the abstract, which doesn't say who paid."
+    }
+   ]
+  },
+  {
+   "form": "Safr'Inside and Saffr'Activ",
+   "what_we_know": "Two other branded extracts, taken at about 15 to 30 mg a day. Results are mixed: small gains for sleep and stress, but no clear gain on the main mood score. In 2026 the maker of Safr'Inside also reported gains for PMS and menopause, in two trials other scientists haven't checked yet.",
+   "sources": [
+    {
+     "pmid": "40698027",
+     "doi": "10.1016/j.sleepx.2025.100147",
+     "title": "Effect of a saffron extract on sleep quality in adults with moderate insomnia: A decentralized, randomized, double-blind, placebo-controlled trial.",
+     "first_author": "Schuster J",
+     "year": 2025,
+     "journal": "Sleep Med X",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "saffron extract led to a greater reduction in insomnia symptoms (AIS) than the placebo",
+     "funding_or_coi": "Funded by Activ'Inside, the maker of the extract, which gave feedback on the paper."
+    },
+    {
+     "pmid": "33598475",
+     "doi": "10.3389/fnut.2020.606124",
+     "title": "Effects of Saffron Extract Supplementation on Mood, Well-Being, and Response to a Psychosocial Stressor in Healthy Adults: A Randomized, Double-Blind, Parallel Group, Clinical Trial.",
+     "first_author": "Jackson PA",
+     "year": 2020,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There was no effect of treatment nor treatment × visit interaction on the primary outcome measure, T-score of POMS Total mood disturbance.",
+     "funding_or_coi": "Funded by Activ'Inside, the maker of the extract."
+    },
+    {
+     "pmid": "40077679",
+     "doi": "10.3390/nu17050809",
+     "title": "The Effects of Combined Scutellaria and Saffron Supplementation on Mood Regulation in Participants with Mild-to-Moderate Depressive Symptoms: A Randomized, Double-Blind, Placebo-Controlled Study.",
+     "first_author": "Dormal V",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "This decrease was not different between the four groups.",
+     "funding_or_coi": "Funded by the extract's maker, Comercial Quimica Massó, which helped set up the study."
+    },
+    {
+     "pmid": "33925432",
+     "doi": "10.3390/nu13051473",
+     "title": "Effects of Saffron Extract on Sleep Quality: A Randomized Double-Blind Controlled Clinical Trial.",
+     "first_author": "Pachikian BD",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Six weeks of saffron supplementation led to an increased time in bed assessed by actigraphy",
+     "funding_or_coi": "Funded by the extract's maker, Comercial Quimica Massó, which helped set up the study."
+    },
+    {
+     "pmid": null,
+     "doi": "10.64898/2026.10.19.26365879",
+     "title": "Beneficial effects of a standardised saffron extract (Safr’Inside TM) on premenstrual syndrome: a multicentric, double-blind, randomized, placebo-controlled trial",
+     "first_author": "Pouchieu C",
+     "year": 2026,
+     "journal": "medRxiv",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Saffron supplementation resulted in a significantly greater reduction in overall PMS symptoms than the placebo",
+     "funding_or_coi": "A preprint, not yet checked by other scientists. Employees of Activ'Inside, the maker of the extract, are coauthors."
+    },
+    {
+     "pmid": null,
+     "doi": "10.64898/2026.10.12.26365297",
+     "title": "Effects of a standardized saffron extract (Safr’Inside™) on menopause-related symptoms: a randomised, double-blind, placebo-controlled trial in perimenopausal women",
+     "first_author": "Sultana R",
+     "year": 2026,
+     "journal": "medRxiv",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "total GCS scores decreased significantly more with Safr’Inside™ than with placebo, with mean reductions of 68% and 17%, respectively",
+     "funding_or_coi": "A preprint, not yet checked by other scientists. Employees of Activ'Inside, the maker of the extract, are coauthors."
+    }
+   ]
+  },
+  {
+   "form": "Dried stigma",
+   "what_we_know": "The red threads, ground up or made into a plain extract. Most trials from Iran used 30 mg a day of this kind, sometimes 100 mg. That's the usual match for a pill that just says \"saffron\".",
+   "sources": [
+    {
+     "pmid": "15852492",
+     "doi": "10.1002/ptr.1647",
+     "title": "Crocus sativus L. in the treatment of mild to moderate depression: a double-blind, randomized and placebo-controlled trial.",
+     "first_author": "Akhondzadeh S",
+     "year": 2005,
+     "journal": "Phytother Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Crocus sativus produced a significantly better outcome on the Hamilton depression rating scale than the placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27101556",
+     "doi": "10.1515/jcim-2015-0043",
+     "title": "A double-blind, randomized and placebo-controlled trial of Saffron (Crocus sativus L.) in the treatment of anxiety and depression.",
+     "first_author": "Mazidi M",
+     "year": 2016,
+     "journal": "J Complement Integr Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Saffron supplements had a significant effect on the BDI and BAI scores of subjects in comparison to placebo at the 12 week time-point",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Crocin",
+   "what_we_know": "One of the color compounds in saffron, sold on its own. Trials used 15 to 30 mg a day. It helped some people on antidepressants or methadone, and did nothing in others. A month at 20 mg a day looked safe in healthy adults.",
+   "sources": [
+    {
+     "pmid": "25484177",
+     "doi": "10.1016/j.jad.2014.11.035",
+     "title": "Crocin, the main active saffron constituent, as an adjunctive treatment in major depressive disorder: a randomized, double-blind, placebo-controlled, pilot clinical trial.",
+     "first_author": "Talaei A",
+     "year": 2015,
+     "journal": "J Affect Disord",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The crocin group showed significantly improved scores on BDI, BAI and GHQ compared to placebo group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35068330",
+     "doi": "10.1080/10826084.2022.2026968",
+     "title": "The Effect of Krocina™ on Decreasing Substance User Withdrawal Syndrome, Craving, Depression and Stress: A Double-Blind Randomized Parallel Clinical Trial.",
+     "first_author": "Jomehpour H",
+     "year": 2022,
+     "journal": "Subst Use Misuse",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "depression, stress and anxiety were statistically similar between Krocina™ and placebo groups",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23638291",
+     "doi": null,
+     "title": "Safety Evaluation of Crocin (a constituent of saffron) Tablets in Healthy Volunteers.",
+     "first_author": "Mohamadpour AH",
+     "year": 2013,
+     "journal": "Iran J Basic Med Sci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No major adverse events were reported during the trial.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Saffron in food and tea",
+   "what_we_know": "Fine for flavor. In one trial, women who drank tea made with 30 mg of threads once a day felt happier than women who drank sweetened water. They could tell which drink they had, so don't read much into it. Fakes are common.",
+   "sources": [
+    {
+     "pmid": "37264347",
+     "doi": "10.1186/s12906-023-04014-8",
+     "title": "The effect of Crocus sativus L. (saffron) herbal tea on happiness in postmenopausal women: a randomized controlled trial.",
+     "first_author": "Delam H",
+     "year": 2023,
+     "journal": "BMC Complement Med Ther",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "boiled once (in the morning, in 300 ml of boiling water for 10-15 min)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40792566",
+     "doi": "10.1080/10408398.2025.2544767",
+     "title": "Combating saffron fraud: a systematic review of adulteration practices, detection technologies, recommendations and challenges.",
+     "first_author": "Mehdizadeh M",
+     "year": 2026,
+     "journal": "Crit Rev Food Sci Nutr",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "20-30% of commercial saffron is adulterated globally",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "There's no official limit that we found. Trials mostly stayed between 15 and 100 mg a day without a clear rise in side effects. Few went higher. Nobody can tell you the exact dose where it turns dangerous, because the reviews don't agree and don't show the original cases. One says more than 5 grams can be toxic and 20 grams may be fatal. Another lists vomiting, diarrhea and bleeding at 1.2 to 2 grams. A third says someone died after just 1.5 grams. So treat any dose in grams as risky, and stay in milligrams.",
+  "side_effects": "Mostly mild: upset stomach, nausea, headache or a change in appetite. A review of 102 trials counted side effects in about 17 or 18 out of 100 people who took it. A few people in trials became unusually high or wired (hypomania), but that happened on placebo too, and we found no published case of full mania from saffron. In one breast cancer trial, people taking crocin during chemo had low white blood cells more often. Workers who pick saffron can become allergic to it.",
+  "interactions": "Blood thinners: one man on rivaroxaban bled after adding saffron. Antidepressants: several trials gave the two together without serious trouble, but only for 4 to 8 weeks, and both may act on serotonin. Ask your doctor before you add it, and don't stop or cut your medicine on your own. We found no published case of serotonin syndrome from saffron. Blood pressure and diabetes medicine: it may lower both a little. Lab work also hints it can slow a liver enzyme (CYP3A4) that clears many medicines.",
+  "talk_to_clinician_first": "Pregnant or trying: don't take saffron pills. Big doses have been used to end pregnancies. In two trials at full term, it helped ripen the cervix for labor. Women working in saffron fields had more miscarriages in one small study. Breastfeeding: one trial treated new mothers, but ask your doctor first. Bipolar disorder: skip it unless your doctor agrees, because a few people in trials got unusually high. On an antidepressant: ask first. Whoever you are, if you suddenly feel wired, barely need sleep or start taking risks, stop it and call your doctor. Having chemo, about to have surgery, or on a blood thinner: ask first. If you feel hopeless or think about hurting yourself, call or text 988 in the US right away. Don't wait for a supplement to work.",
+  "sources": [
+   {
+    "pmid": "42057871",
+    "doi": "10.1002/hsr2.72212",
+    "title": "Adverse Events of Saffron (Crocus sativus L.): Systematic Review of Current Evidence.",
+    "first_author": "Hasheminasab FS",
+    "year": 2026,
+    "journal": "Health Sci Rep",
+    "type": "systematic review",
+    "read": "full_text",
+    "finding_quote": "The most frequently reported side effects were gastrointestinal problems, which were minor and self-limiting in most cases.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42057871",
+    "doi": "10.1002/hsr2.72212",
+    "title": "Adverse Events of Saffron (Crocus sativus L.): Systematic Review of Current Evidence.",
+    "first_author": "Hasheminasab FS",
+    "year": 2026,
+    "journal": "Health Sci Rep",
+    "type": "systematic review",
+    "read": "full_text",
+    "finding_quote": "no clear increase in side effects has been observed within the common range (15–100 mg/day)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42186868",
+    "doi": "10.1177/2515690x261455162",
+    "title": "Saffron and Pregnancy: Cultural Practices, Beliefs, and Safety Evidence: An Integrative Review.",
+    "first_author": "Alshdefat A",
+    "year": 2026,
+    "journal": "J Evid Based Integr Med",
+    "type": "systematic review",
+    "read": "full_text",
+    "finding_quote": "High doses (more than 5 grams) can be toxic; 20 grams may be fatal.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "28293386",
+    "doi": "10.22038/ijbms.2017.8230",
+    "title": "Toxicology effects of saffron and its constituents: a review.",
+    "first_author": "Bostan HB",
+    "year": 2017,
+    "journal": "Iran J Basic Med Sci",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Nausea, vomiting, diarrhea, and bleeding were observed",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "35440328",
+    "doi": "10.2174/1871529x22666220418102545",
+    "title": "Bleeding Complication in a Patient with Concomitant Use of Rivaroxaban and Saffron Supplement: A Case Report.",
+    "first_author": "Heidari Z",
+    "year": 2022,
+    "journal": "Cardiovasc Hematol Disord Drug Targets",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "64-year old male with the complaint of acute onset epistaxis and bleeding gums following the concomitant use of rivaroxaban and saffron supplement",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40167627",
+    "doi": "10.1007/s00210-024-03525-6",
+    "title": "Effects of Crocus sativus and its active constituents on cytochrome P450: a review.",
+    "first_author": "Bathaei P",
+    "year": 2025,
+    "journal": "Naunyn Schmiedebergs Arch Pharmacol",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "saffron's most significant interaction is linked to its inhibition of CYP3A4",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "28180016",
+    "doi": "10.5812/ircmj.27241",
+    "title": "Effect of Saffron (Fan Hong Hua) On the Readiness of The Uterine Cervix In Term Pregnancy: A Placebo-Controlled Randomized Trial.",
+    "first_author": "Sadi R",
+    "year": 2016,
+    "journal": "Iran Red Crescent Med J",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Saffron can increase the readiness of the cervix in term pregnancies.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "34164855",
+    "doi": "10.1002/ptr.7180",
+    "title": "Amelioration of anxiety, depression, and chemotherapy related toxicity after crocin administration during chemotherapy of breast cancer: A double blind, randomized clinical trial.",
+    "first_author": "Salek R",
+    "year": 2021,
+    "journal": "Phytother Res",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "There were significantly higher grade II-IV leukopenia (47.2% vs. 19.4%, p = .012) in the crocin group",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "9226057",
+    "doi": "10.1111/j.1398-9995.1997.tb01042.x",
+    "title": "Occupational allergy in saffron workers.",
+    "first_author": "Feo F",
+    "year": 1997,
+    "journal": "Allergy",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "Three of them were sensitized to saffron pollen and stamen proteins",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "18693099",
+    "doi": "10.1016/j.phymed.2008.06.003",
+    "title": "Safety evaluation of saffron (Crocus sativus) tablets in healthy volunteers.",
+    "first_author": "Modaghegh MH",
+    "year": 2008,
+    "journal": "Phytomedicine",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Saffron with higher dose (400mg) decreased standing systolic blood pressure and mean arterial pressures significantly.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "29157808",
+    "doi": "10.1016/j.phymed.2017.10.005",
+    "title": "A double-blind, randomized, placebo-controlled trial of saffron stigma (Crocus sativus L.) in mothers suffering from mild-to-moderate postpartum depression.",
+    "first_author": "Tabeshpour J",
+    "year": 2017,
+    "journal": "Phytomedicine",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Saffron had a more significant impact on the BDI-II scores than the placebo.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "38913392",
+    "doi": "10.1093/nutrit/nuae076",
+    "title": "Effect of Saffron Versus Selective Serotonin Reuptake Inhibitors (SSRIs) in Treatment of Depression and Anxiety: A Meta-analysis of Randomized Controlled Trials.",
+    "first_author": "Shafiee A",
+    "year": 2025,
+    "journal": "Nutr Rev",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "Meta-analysis of 8 studies assessing depression outcomes revealed a nonsignificant difference between saffron and SSRIs in reducing depressive symptoms",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "22228962",
+    "doi": "10.4103/0973-7847.70919",
+    "title": "Crocus sativus L.: A comprehensive review.",
+    "first_author": "Srivastava R",
+    "year": 2010,
+    "journal": "Pharmacogn Rev",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "death has occurred after ingestion of 1.5 g",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": null,
+    "doi": "10.22038/ijp.2020.50061.3992",
+    "title": "Effect of Crocus sativus (Saffron) on Cervical Ripening and Progress of Labor in Primiparous Term Women: A Randomized Double-Blind Placebo-Controlled Trial",
+    "first_author": "Ali-Akbari Sichani B",
+    "year": 2020,
+    "journal": "Int J Pediatr",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "However, on third day of study, this score in saffron group was higher than the placebo",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "39593185",
+    "doi": "10.1186/s13098-024-01530-6",
+    "title": "Effects of saffron (Crocus sativus L.) supplementation on cardiometabolic Indices in diabetic and prediabetic overweight patients: a systematic review and meta-analysis of RCTs.",
+    "first_author": "Karim M",
+    "year": 2024,
+    "journal": "Diabetol Metab Syndr",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "SBP (MD: - 5.33 mmHg, 95% CI [- 8.99-1.67], P = 0.04)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "39754520",
+    "doi": "10.1002/ptr.8424",
+    "title": "Therapeutic Potential of Saffron Extract in Mild Depression: A Study of Its Role on Anhedonia in Rats and Humans.",
+    "first_author": "Corridori E",
+    "year": 2025,
+    "journal": "Phytother Res",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "no significant effect of saffron supplementation on changes in MADRS total score was observed during the study",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": null,
+    "doi": "10.22038/apjmt.2014.3047",
+    "title": "Increased Miscarriage Rate in Female Farmers Working in Saffron Fields: A Possible Effect of Saffron Toxicity",
+    "first_author": "Ajam M",
+    "year": 2014,
+    "journal": "Asia Pac J Med Toxicol",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "miscarriage rate was significantly higher (10.6% vs. 0%, P = 0.03) among female farmers who had saffron exposure",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "30034348",
+    "doi": "10.3389/fpsyt.2018.00280",
+    "title": "Mania Associated With Herbal Medicines, Other Than Cannabis: A Systematic Review and Quality Assessment of Case Reports.",
+    "first_author": "Bostock E",
+    "year": 2018,
+    "journal": "Front Psychiatry",
+    "type": "systematic review",
+    "read": "abstract",
+    "finding_quote": "A total of 11 herbal medicines were implicated.",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "It works as well as an antidepressant",
+   "reality": "Not proven. In 8 trials there was no clear difference between saffron and SSRIs, but they were small, short, and mostly in mild to moderate depression. A tie in a small trial doesn't mean two things are equal. Never stop a prescribed medicine to try it.",
+   "sources": [
+    {
+     "pmid": "38913392",
+     "doi": "10.1093/nutrit/nuae076",
+     "title": "Effect of Saffron Versus Selective Serotonin Reuptake Inhibitors (SSRIs) in Treatment of Depression and Anxiety: A Meta-analysis of Randomized Controlled Trials.",
+     "first_author": "Shafiee A",
+     "year": 2025,
+     "journal": "Nutr Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Meta-analysis of 8 studies assessing depression outcomes revealed a nonsignificant difference between saffron and SSRIs in reducing depressive symptoms",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31135916",
+     "doi": "10.1093/nutrit/nuz023",
+     "title": "Effect of saffron supplementation on symptoms of depression and anxiety: a systematic review and meta-analysis.",
+     "first_author": "Marx W",
+     "year": 2019,
+     "journal": "Nutr Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "however, due to evidence of publication bias and lack of regional diversity, further trials are required",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It melts fat",
+   "reality": "People lost about 2 pounds more than with a dummy pill across 23 trials, and the authors call even that shaky.",
+   "sources": [
+    {
+     "pmid": "43114403",
+     "doi": "10.1186/s12986-026-01207-z",
+     "title": "Effects of saffron supplementation on obesity indices: a systematic review and dose-response meta-analysis of randomized controlled trials.",
+     "first_author": "Vazirinasab A",
+     "year": 2026,
+     "journal": "Nutr Metab (Lond)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "significant reductions in body weight (BW) (WMD = -1.09 kg; 95% CI: -2.16 to -0.02; P = 0.047)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43114403",
+     "doi": "10.1186/s12986-026-01207-z",
+     "title": "Effects of saffron supplementation on obesity indices: a systematic review and dose-response meta-analysis of randomized controlled trials.",
+     "first_author": "Vazirinasab A",
+     "year": 2026,
+     "journal": "Nutr Metab (Lond)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "publication bias for BW, and the fragility of the weight effect in sensitivity analyses",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It stops snacking",
+   "reality": "One 8-week trial of 60 women found less snacking. In another trial, saffron did nothing for food cravings.",
+   "sources": [
+    {
+     "pmid": "20579522",
+     "doi": "10.1016/j.nutres.2010.04.008",
+     "title": "Satiereal, a Crocus sativus L extract, reduces snacking and increases satiety in a randomized placebo-controlled study of mildly overweight, healthy women.",
+     "first_author": "Gout B",
+     "year": 2010,
+     "journal": "Nutr Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The mean snacking frequency was significantly decreased in the Satiereal group as compared with the placebo group",
+     "funding_or_coi": "Tested a product made by Inoreal. We could only read the abstract, which doesn't say who paid."
+    },
+    {
+     "pmid": "31602695",
+     "doi": "10.1111/jcpt.13040",
+     "title": "A placebo controlled randomized clinical trial of Crocus sativus L. (saffron) on depression and food craving among overweight women with mild to moderate depression.",
+     "first_author": "Akhondzadeh S",
+     "year": 2020,
+     "journal": "J Clin Pharm Ther",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Saffron capsules were not effective in reducing food craving",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It's natural Viagra",
+   "reality": "No. A few small trials found somewhat better erections than with a dummy pill. But in 346 men, about 4 in 100 said saffron helped, and about 91 in 100 said that about sildenafil, the drug in Viagra. That trial's lead author has had other papers retracted, so don't lean on it too hard.",
+   "sources": [
+    {
+     "pmid": "20520621",
+     "doi": "10.1038/ijir.2010.10",
+     "title": "An open label, randomized, fixed-dose, crossover study comparing efficacy and safety of sildenafil citrate and saffron (Crocus sativus Linn.) for treating erectile dysfunction in men naïve to treatment.",
+     "first_author": "Safarinejad MR",
+     "year": 2010,
+     "journal": "Int J Impot Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant improvements were observed with regard to the IIEF sexual function domains",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1016/j.hermed.2022.100551",
+     "title": "Possible effects of Saffron (Crocus sativus) in the treatment of erectile dysfunction: A randomized, double-blind, placebo-controlled trial",
+     "first_author": "Tadayon Najafabadi B",
+     "year": 2022,
+     "journal": "J Herb Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Positive changes in erectile function scores reached 6.14 (95% CI [4.97, 7.30]) points in the saffron group, which was superior to the placebo.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It's a spice, so you can't take too much",
+   "reality": "Don't bet on it. A pinch in rice is fine, but grams are a different story. Reviews describe vomiting and bleeding at 1.2 to 2 grams, and one says a person died after 1.5 grams. None of them shows the original case, so nobody can say exactly where the line is.",
+   "sources": [
+    {
+     "pmid": "28293386",
+     "doi": "10.22038/ijbms.2017.8230",
+     "title": "Toxicology effects of saffron and its constituents: a review.",
+     "first_author": "Bostan HB",
+     "year": 2017,
+     "journal": "Iran J Basic Med Sci",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Nausea, vomiting, diarrhea, and bleeding were observed",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22228962",
+     "doi": "10.4103/0973-7847.70919",
+     "title": "Crocus sativus L.: A comprehensive review.",
+     "first_author": "Srivastava R",
+     "year": 2010,
+     "journal": "Pharmacogn Rev",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "death has occurred after ingestion of 1.5 g",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Meadow saffron is the same plant",
+   "reality": "No, and mixing them up can kill you. Meadow saffron, also called autumn crocus, is a different plant that contains a poison called colchicine. A man died after eating it by mistake.",
+   "sources": [
+    {
+     "pmid": "15749368",
+     "doi": "10.1016/j.forsciint.2004.06.034",
+     "title": "Fatal colchicine poisoning by accidental ingestion of meadow saffron-case report.",
+     "first_author": "Sundov Z",
+     "year": 2005,
+     "journal": "Forensic Sci Int",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Botanical identification of incriminated plant gave Colchicum autumnale which confirmed colchicine poisoning.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "If it's red and says saffron, it's saffron",
+   "reality": "Not always. One review estimates that 20 to 30% of the saffron sold worldwide has something else in it, like safflower, turmeric or dye. Buy a brand that's been tested by an outside lab.",
+   "sources": [
+    {
+     "pmid": "40792566",
+     "doi": "10.1080/10408398.2025.2544767",
+     "title": "Combating saffron fraud: a systematic review of adulteration practices, detection technologies, recommendations and challenges.",
+     "first_author": "Mehdizadeh M",
+     "year": 2026,
+     "journal": "Crit Rev Food Sci Nutr",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "20-30% of commercial saffron is adulterated globally",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [
+  {
+   "name": "Inflammation",
+   "why": "Already in the vocabulary. Reviews report lower CRP, but the evidence was rated low and we didn't check it trial by trial, so it was left out."
+  },
+  {
+   "name": "Eye Pressure",
+   "why": "Already in the vocabulary. One add-on trial in 34 people with glaucoma (PMID 25319729). It's in the Eye Disease groups instead."
+  },
+  {
+   "name": "Joint Pain",
+   "why": "Already in the vocabulary. One 12-week trial (PMID 40965059): pain improved in both groups. Too thin for a row."
+  }
+ ],
+ "unsure": [
+  "SAFETY: the gram doses come from reviews that repeat older sources: toxic over 5 g and maybe fatal at 20 g (PMID 42186868), vomiting and bleeding at 1.2 to 2 g (PMID 28293386, which also calls 4 g a day non-toxic), and a death after 1.5 g (PMID 22228962). We didn't see an original human report for any of them.",
+  "SAFETY: saffron with an antidepressant. The add-on trials lasted only 4 to 8 weeks. A 4-week safety trial in 20 people on an SSRI (Mansoori 2011, OpenAlex W2152804188, abstract only) found no change in blood tests. No published case of serotonin syndrome or mania was found, so the page says 'ask first' rather than 'don't'. Nobody has tested it for longer.",
+  "SAFETY: hypomania. Three placebo trials list it (PMID 42057871, 28293386): 6 people on saffron and 3 on placebo in all, never a clear difference. No published case was found, so there is no Mania row. Whether those people had bipolar disorder isn't known.",
+  "SAFETY: the blood thinner warning rests on one case (rivaroxaban). A search for saffron with warfarin or other anticoagulants gave 39 records and no trial in people on these medicines.",
+  "SAFETY: a 2026 review of herbal supplements (PMID 41901246) lists a 35-year-old woman with a dangerous fast heartbeat after taking too much saffron. The reference it gives is about kava, and we couldn't find the original report, so it isn't on the page.",
+  "SAFETY: pregnancy. The miscarriage study is small (41 and 38 women) and about field work, not pills. Two trials at term ripened the cervix: 750 mg over 24 hours (PMID 28180016) and 250 mg a night for 3 nights (DOI 10.22038/ijp.2020.50061.3992).",
+  "Depression: left out because we couldn't read a result against placebo: Abedimanesh 2017 (DOI 10.5812/ircmj.13676), Ebrahimi 2024 (PMID 38385429), Nishide 2018 and Karakus 2026 (DOI 10.33545/30810620.2026.v3.i2.a.50). No grade depends on them.",
+  "PMS Symptoms: with the 2026 preprint counted (DOI 10.64898/2026.10.19.26365879) the rules give a B. The second reader kept the C. Look again when it is peer reviewed.",
+  "Trials counted without a DOI, so not in the source lists: Takeda 2020 (OpenAlex W3030950129), Soltani 2023 (W7218492319), Rahmati 2017 (W2749212213), Wark 2018 (W7239937847) and Moghadam 2018 (W2913473431).",
+  "Depression: Sahraian 2016 and Jelodar 2018 look like one trial (same team, 40 people on fluoxetine) and are counted once.",
+  "Sleep Quality and Mood: Shah 2026 (PMID 42465135) reports a far bigger gain than any other trial, and was paid for by the maker. It gives only one combined score for depression, anxiety and stress, so it isn't counted for Depression or Anxiety. No grade depends on it.",
+  "Erectile Function: Safarinejad, lead author of the trial against sildenafil (PMID 20520621), has about 20 retractions and more than a dozen expressions of concern in the Retraction Watch data. This trial isn't listed there. It had no placebo, so it isn't counted. Bazrafshan 2025 says 36 men took part but lists 12 per group, and the other group got no pill.",
+  "Sleep Quality: a 2022 review rated the evidence very low quality. We kept 'some concerns' because the larger placebo trials came later. A stricter reader would give it a C.",
+  "Sleep Quality: Nishide 2018 (0.6 mg a day) isn't counted. The review that describes it (PMC10357048) gives only a before-and-after trend in the saffron group (P = .050).",
+  "Period Pain: the review doesn't say in the text which of its 3 trials found nothing.",
+  "Cognition: Kouchaki 2024, crocin in multiple sclerosis (DOI 10.48307/iahsj.2024.420035.1073), couldn't be read, so it isn't counted. Ghodrat 2014 (DOI 10.1007/s11062-014-9436-3) was read through a summary and a review.",
+  "Libido: Tajaddini 2021 (PMID 33960081) measured desire, but the abstract doesn't give the result. A 2026 trial of saffron and curcumin (PMID 41396719) has no abstract. Neither is counted.",
+  "Most affron, Safr'Inside and Saffr'Activ trials were paid for by the maker or have its staff as authors. Most of the rest come from a few groups in Iran.",
+  "Scite check pending: this account has used up its Scite quota until January 24, 2027."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "saffron AND \"serotonin syndrome\"",
+   "results": "1"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(saffron OR \"Crocus sativus\") AND (mania OR hypomania OR \"liver injury\" OR hepatotoxicity) AND (\"case reports\"[pt] OR patients)",
+   "results": "1"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(saffron OR crocin) AND (warfarin OR anticoagulant OR platelet OR cytochrome OR CYP3A4 OR CYP450) AND (humans[mh] OR patient OR volunteers)",
+   "results": "39"
+  },
+  {
+   "tool": "PubMed",
+   "query": "saffron AND (tachycardia OR arrhythmia) AND (ingestion OR toxicity OR case)",
+   "results": "3"
+  },
+  {
+   "tool": "PubMed",
+   "query": "saffron AND (ADHD OR attention deficit) AND (trial OR methylphenidate)",
+   "results": "14"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(saffron OR crocin) AND (cognition OR memory OR attention OR \"cognitive performance\") AND (placebo OR randomized) AND (healthy OR volunteers OR students)",
+   "results": "12"
+  },
+  {
+   "tool": "PubMed",
+   "query": "saffron AND (\"muscle soreness\" OR DOMS OR \"muscle strength\" OR \"resistance training\" OR exercise performance) AND (randomized OR placebo)",
+   "results": "12"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "(saffron OR crocin OR \"Crocus sativus\") AND (\"muscle soreness\" OR \"muscle damage\" OR DOMS OR \"eccentric exercise\" OR \"muscle strength\" OR \"muscular strength\" OR wrestlers OR athletes)",
+   "results": "35"
+  },
+  {
+   "tool": "Consensus",
+   "query": "Johari crocin supplementation central serous chorioretinopathy ETDRS letter score randomized placebo",
+   "results": "5"
+  }
+ ]
+}

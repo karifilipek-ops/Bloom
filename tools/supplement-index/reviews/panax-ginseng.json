@@ -1,0 +1,564 @@
+{
+ "slug": "panax-ginseng",
+ "reviewed": "2026-12-31",
+ "visitor_conclusion": "Red ginseng may help erections and menopause symptoms a little. Energy, mood and blood sugar are hit or miss, and it does nothing for workouts or testosterone. Don't mix it with warfarin or diabetes medicine without a doctor. If I'm healthy it looks very safe, with one odd heart case and liver trouble only when mixed with medicines.",
+ "right_conclusion": true,
+ "blind_grades": [
+  {
+   "claim": "Erectile Function",
+   "ours": "B",
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 11,
+   "why_if_different": "Same letter. I counted one more trial (F7)."
+  },
+  {
+   "claim": "Fatigue",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 14,
+   "why_if_different": "Same letter. I counted fewer trials blind; their list of 21 holds up, and one more belongs in it (F6)."
+  },
+  {
+   "claim": "Libido",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 7,
+   "why_if_different": "Same letter. I called it small, they call it mixed. Either gives C."
+  },
+  {
+   "claim": "Menopause Symptoms",
+   "ours": "B",
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 7,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Cognition",
+   "ours": "C",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 10,
+   "why_if_different": "Ours holds. I leaned on the pool of 15 trials that found nothing. But 3 trials were clear wins, 9 were split, and two pools found a small gain on one memory and thinking test. Under the rubric that is mixed, so C."
+  },
+  {
+   "claim": "Memory",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "trivial",
+   "my_studies": 5,
+   "why_if_different": "Same letter and effect; the count differs by one."
+  },
+  {
+   "claim": "Stress",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 3,
+   "why_if_different": "Same letter. Their list of 5 is fuller than mine, and mixed is the better word."
+  },
+  {
+   "claim": "Mood",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 4,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Quality of Life",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 8,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Blood Glucose",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 15,
+   "why_if_different": "Same letter. I called it mixed because the only Panax-only pool is null on fasting sugar and so is the biggest trial. See F2."
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 12,
+   "why_if_different": "Same letter. I called it mixed because the drop loses significance without one trial, which the row says."
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 12,
+   "why_if_different": "Same letter. I called it mixed because the reviews split, which the row says."
+  },
+  {
+   "claim": "Respiratory Infections",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "moderate",
+   "my_studies": 3,
+   "why_if_different": "Same letter. The pooled number (half the risk) is moderate, but their mixed reading of 4 trials is safer."
+  },
+  {
+   "claim": "Endurance",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 10,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Power Output",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 3,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Muscle Strength",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 2,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Muscle Damage",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 5,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Muscle Soreness",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 2,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Testosterone",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 6,
+   "why_if_different": "Same letter. Their count is short by at least 2 (F8)."
+  },
+  {
+   "claim": "Sperm Quality",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 2,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Blood Clots",
+   "ours": "Caution",
+   "mine": "Caution",
+   "my_effect": "caution",
+   "my_studies": 3,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Bleeding",
+   "ours": "Caution",
+   "mine": "Unclear",
+   "my_effect": "unclear",
+   "my_studies": 0,
+   "why_if_different": "Ours holds. I counted no controlled trial of harm and gave Unclear. Two of 28 women bled in one trial, and there are published cases, including one of massive bleeding in heart surgery. That is Caution."
+  },
+  {
+   "claim": "Heart Rhythm",
+   "ours": "Caution",
+   "mine": "Caution",
+   "my_effect": "caution",
+   "my_studies": 2,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Liver Injury",
+   "ours": "Caution",
+   "mine": "Caution",
+   "my_effect": "caution",
+   "my_studies": 14,
+   "why_if_different": ""
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "rows/heart-rhythm (safety_label, studies_basis, grade_reason, plain_english)",
+   "problem": "The row says the worry rests on one report of one person. At least three more are published. The worst: a 43-year-old woman with no heart risk factors developed a long QT and torsades de pointes, a dangerous fast heartbeat, during months of heavy daily ginseng. An 83-year-old with kidney disease got atrial fibrillation with a slow pulse after a week. A 39-year-old had a fast, irregular pulse, but also smoked and drank coffee. The long QT case fits the small QTc rise the row calls tiny. Caution is right; the picture given is too mild.",
+   "fix": "Change the label and text to several reports and name the long QT case. Add long QT and QT-affecting medicines to 'ask first'. Exact text in checks c1 to c5.",
+   "evidence_pmids": [
+    "20888003",
+    "26045681",
+    "20466260",
+    "15385077",
+    "41377791"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "rows/blood-glucose (effect, groups, real_life, effect_number)",
+   "problem": "The biggest and longest trial is never mentioned. It gave 401 people with prediabetes and extra weight 6 months of Panax ginseng or placebo: difference in fasting sugar 0.0 mg/dL (95% CI -1.6 to 1.8). The prediabetes line cites only a 98-person trial that worked. The headline 7 mg/dL comes from a pool that mixes in American ginseng, and the real_life line doesn't say so. The review that pooled only Panax ginseng found no clear change in fasting sugar, sugar 2 hours after a meal or HbA1c.",
+   "fix": "Set effect to mixed (C stays). Add the 401-person trial to the prediabetes line and counter_evidence, and say in real_life that the 7-point figure includes American ginseng. Checks c6 to c9.",
+   "evidence_pmids": [
+    "33201232",
+    "35509826",
+    "35745129"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "high",
+   "where": "rows/liver-injury (studies_basis, grade_reason, plain_english)",
+   "problem": "The row says all the liver reports were in people taking another medicine and that 'Mixing is the worry, not ginseng alone.' That's untrue. A healthy 45-year-old woman, with no other medicine mentioned, took ginseng tea and supplements for almost 3 months and had an AST of 717 and ALT of 343, with a biopsy. Her liver enzymes were back to normal 6 weeks later. The report names the genus Panax, not the species.",
+   "fix": "Say four reports, three with medicines and one with no other medicine mentioned. Cut 'not ginseng alone'. Checks c10 to c12.",
+   "evidence_pmids": [
+    "30186097"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "high",
+   "where": "safety.interactions",
+   "problem": "Common antidepressants and haloperidol are missing; only phenelzine is named. A Lancet review lists mania in depressed patients who mix antidepressants with Panax ginseng. A Polish series of 147 suspected herb and medicine reactions reports serotonin syndrome with SSRI or SNRI antidepressants during ginseng use, and 6 cases of ventricular arrhythmia with haloperidol. Also missing: one probable case of a severe lamotrigine reaction with ginseng.",
+   "fix": "Add antidepressants, haloperidol and lamotrigine. Check c13.",
+   "evidence_pmids": [
+    "10675182",
+    "30659561",
+    "25756365",
+    "12086230"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "high",
+   "where": "safety.side_effects; proposed_claims (Mania)",
+   "problem": "The page says 'two cases of mania'. A 2018 systematic review counts five with ginseng: two people had past depression, one had past drug-induced hypomania and two had no psychiatric history. A Mania row is earned: it has more published cases than Heart Rhythm or Liver Injury had when they got rows. Grade: Caution, 0 trials. The page also never names bipolar disorder.",
+   "fix": "Change 'two' to 'five'. Add a Mania row (the lead must first add 'Mania' to claims.json). Name bipolar disorder in 'ask first'. Checks c14 to c16.",
+   "evidence_pmids": [
+    "30034348",
+    "12086230",
+    "24689505",
+    "26045681"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "rows/fatigue (counted_trials, studies, groups)",
+   "problem": "One trial is missing: 63 women after menopause, fatigue score down 7 on red ginseng and 1 on placebo (p = 0.033). Also, the largest trial by far, 438 people on chemotherapy, sits in the count but is never mentioned. The cancer line covers only trials of 65 and 112 people.",
+   "fix": "Count 22 (10 helped, 5 split, 7 none) and add the 438-person trial to the cancer line. C holds. Checks c17 to c20.",
+   "evidence_pmids": [
+    "34578969",
+    "32172198"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "rows/erectile-function (studies, studies_basis)",
+   "problem": "The row counts one berry-extract trial (Park 2026) but leaves out another in men who actually had erection problems (Choi 2013, 119 men), which the Testosterone row does count. Cochrane left it out only because it used berry. Its gain was slight: 17.2 to 18.6. B and small both survive: the averages, 3.52 and 2.39, are above our 2-point trivial line and under 5, and the row says openly that the reviewers call it trivial.",
+   "fix": "Count 11 and name both berry trials. Check c21.",
+   "evidence_pmids": [
+    "23254461",
+    "33871063"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "rows/testosterone; myths (It raises testosterone); rows/libido",
+   "problem": "Two placebo trials that measured testosterone in men and found no change are missing: de Andrade 2007 (60 men) and Shin 2024 (88 men, red ginseng oil). Shin 2024 also scored sexual desire and found it better than placebo. Pilehvari 2024 scored overall sexual function in infertile men and found it better. Both fit the Libido row's own rule but aren't in it.",
+   "fix": "Testosterone 7 trials, 6 with no change (D holds). Libido 9 trials: 7 helped, 1 split, 1 none (C holds: small trials, and the pooled menopause result is unclear). Checks c22 to c26.",
+   "evidence_pmids": [
+    "16855773",
+    "37652660",
+    "38333335"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "rows/bleeding (studies_basis, grade_reason, plain_english)",
+   "problem": "The row says there is one published report. There are more: two of womb bleeding described in a review, plus one of massive bleeding during heart valve surgery that the surgeons blamed on heavy ginseng use. 'Ginseng doesn't seem to thin the blood' is too sure next to that.",
+   "fix": "Name the surgery case and soften the line. Checks c27 to c29.",
+   "evidence_pmids": [
+    "28784871",
+    "15385077",
+    "26045681"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "medium",
+   "where": "rows/blood-clots; safety.interactions (warfarin)",
+   "problem": "The valve clot report was read only as a title, so 'Their doctors blamed the mix' says a bit more than we know. The page also gives one direction only. Two people on warfarin had very high clotting tests (INR) after a mix containing Panax ginseng, and another review says ginseng tends toward bleeding. The advice not to mix is right.",
+   "fix": "Keep to what the title says and add that the test has gone the other way too. Checks c13, c30.",
+   "evidence_pmids": [
+    "12711887",
+    "22864323",
+    "26045681"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "medium",
+   "where": "safety.interactions (water pills)",
+   "problem": "This rests on a title alone. No source we could open describes the case, and PubMed files it under germanium and kidney failure, so the ginseng itself may not be to blame.",
+   "fix": "Cut the sentence and its source. In check c13.",
+   "evidence_pmids": [
+    "8773630",
+    "25711879"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "low",
+   "where": "unsure (title-only reports)",
+   "problem": "Several no longer rest on titles. An open review describes the high blood pressure case (64-year-old man, 195/95, back to normal a week after stopping; the review calls it inconclusive), the womb bleeding, both mania reports it covers, and warfarin. Mancuso 2017 covers phenelzine.",
+   "fix": "Add PMID 26045681 as a source to blood-pressure, bleeding, heart-rhythm, blood-clots and safety, and 28698154 for phenelzine. Rewrite the unsure line.",
+   "evidence_pmids": [
+    "26045681",
+    "28698154"
+   ]
+  },
+  {
+   "id": "F13",
+   "severity": "low",
+   "where": "rows/blood-pressure (studies)",
+   "problem": "A 2026 placebo trial (90 people, extracts rich in Rg3) is quoted in the row but left out of the count without a reason. Berry and modified extracts are counted in other rows.",
+   "fix": "Count 13, or say why it's out. C holds: the pool still leans on one trial.",
+   "evidence_pmids": [
+    "42943019"
+   ]
+  },
+  {
+   "id": "F14",
+   "severity": "low",
+   "where": "safety.side_effects; safety.talk_to_clinician_first (kids)",
+   "problem": "Two gaps. In the 401-person trial rash and itch were more common on ginseng (13 people against 2), yet the page says side effects were about as common on placebo. And 'It isn't for kids' rests on one case, while an 8-week placebo trial in 70 children aged 6 to 15 reported no serious side effects.",
+   "fix": "Mention the rash. Say 'Don't give it to a child without a doctor.' The trial is too thin to support a claim for ADHD.",
+   "evidence_pmids": [
+    "33201232",
+    "25369174"
+   ]
+  },
+  {
+   "id": "F15",
+   "severity": "low",
+   "where": "forms (What's really in the bottle)",
+   "problem": "The 25-product test is from 2001 and covered Panax and Siberian ginseng together. The page reads as if it were recent and all Panax.",
+   "fix": "Say 'A 2001 US test of 25 products, some of them Siberian ginseng'.",
+   "evidence_pmids": [
+    "11382666"
+   ]
+  },
+  {
+   "id": "F16",
+   "severity": "low",
+   "where": "possible missing claim: Urinary Symptoms",
+   "problem": "One placebo trial of red ginseng oil in 88 men found prostate symptoms much better (score 5.9 against 13.4 at 12 weeks), with no change in urine flow. The maker supplied the pills.",
+   "fix": "Optional D row (1 trial), if the lead wants it.",
+   "evidence_pmids": [
+    "37652660"
+   ]
+  }
+ ],
+ "examine": [],
+ "overall": {
+  "accuracy": 6,
+  "clarity": 8,
+  "organization": 8,
+  "ready": "after fixes"
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Label is now 'Rare heart rhythm reports'. The row counts four reports, leads with the healthy 43-year-old (long QT, 6 months of heavy daily use), and gives the 83-year-old's kidney disease and the 39-year-old's smoking and coffee. Long QT is in 'ask first'.",
+   "evidence_pmids": [
+    "20888003",
+    "26045681",
+    "41377791",
+    "15385077"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Effect is mixed and direction neutral; C stays. The 401-person trial leads the row. The 7 mg/dL figure is off the page because its pool mixes in American ginseng and gives no figure by species; the Panax-only pool found nothing on fasting sugar or HbA1c.",
+   "evidence_pmids": [
+    "33201232",
+    "35509826",
+    "35745129"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "partly",
+   "what": "'Not ginseng alone' is gone and the healthy 45-year-old is in the row. We say three reports, not four: the atorvastatin case could be read only as a title and no opened review backs it, so it went, by the lead's rule.",
+   "evidence_pmids": [
+    "30186097",
+    "20332334",
+    "23092794"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Haloperidol, antidepressants (mania and serotonin syndrome) and lamotrigine added, most serious first. All three come from abstracts; the haloperidol abstract doesn't name the ginseng species, which 'unsure' says.",
+   "evidence_pmids": [
+    "10675182",
+    "30659561",
+    "25756365",
+    "26457296"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Mania row added: Caution, 0 trials, five cases. It says what else each person took or had stopped: lithium and amitriptyline just stopped, cannabis, yohimbine, and past depression with no medicine named. The fifth had nothing else mentioned. Bipolar disorder is named in 'ask first'.",
+   "evidence_pmids": [
+    "30034348",
+    "24689505",
+    "12086230",
+    "26457296",
+    "26045681"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Chung 2021 added: 22 trials, 10 helped, 5 split, 7 none. The 438-person chemo trial is in the cancer line. C holds.",
+   "evidence_pmids": [
+    "34578969",
+    "32172198"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Choi 2013 counted and shown with its small gain: 11 trials. B and small hold.",
+   "evidence_pmids": [
+    "23254461",
+    "33871063"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Testosterone is 7 trials, 6 with no change (D). Libido is 9: 7 helped, 1 split, 1 none (C). The full text of Shin 2024 confirms sexual desire was better than placebo, not only than before.",
+   "evidence_pmids": [
+    "16855773",
+    "37652660",
+    "38333335"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "The heart surgery bleed and the second womb bleeding report are in. 'Doesn't seem to thin the blood' now refers only to the trial in healthy people.",
+   "evidence_pmids": [
+    "28784871",
+    "15385077",
+    "26045681"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "partly",
+   "what": "The valve clot case is removed, not reworded: only its title could be read and no opened review describes it. The warfarin warning stays on reviews. The two people whose clotting test shot up are added, and so is one lung clot in a man on a three-herb mix.",
+   "evidence_pmids": [
+    "26045681",
+    "22864323",
+    "23760126",
+    "15916450"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "Water pills sentence and source cut.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "26045681 now backs blood pressure, bleeding, heart rhythm, blood clots, mania and safety. For phenelzine we used 26457296, read in full, which describes the two cases themselves; 28698154 only lists them. All title-only sources are gone.",
+   "evidence_pmids": [
+    "26045681",
+    "26457296"
+   ]
+  },
+  {
+   "id": "F13",
+   "action": "fixed",
+   "what": "Counted: 13 trials. C holds.",
+   "evidence_pmids": [
+    "42943019"
+   ]
+  },
+  {
+   "id": "F14",
+   "action": "fixed",
+   "what": "Rash and itching in the 401-person trial added, and the line on children reworded. No attention claim made.",
+   "evidence_pmids": [
+    "33201232",
+    "25369174"
+   ]
+  },
+  {
+   "id": "F15",
+   "action": "fixed",
+   "what": "Now says a 2001 US test of 25 products, some of them Siberian ginseng.",
+   "evidence_pmids": [
+    "11382666"
+   ]
+  },
+  {
+   "id": "F16",
+   "action": "fixed",
+   "what": "Urinary Symptoms added as a D row with 1 trial; the claim name was already in claims.json. The lead can drop it.",
+   "evidence_pmids": [
+    "37652660"
+   ]
+  },
+  {
+   "id": "Cognition",
+   "action": "disputed",
+   "what": "C stays, as the reviewer agrees: 3 clear wins, 9 split and 3 null out of 15 is mixed under the rubric, though the main pool found no overall effect.",
+   "evidence_pmids": [
+    "39474788",
+    "40774237"
+   ]
+  },
+  {
+   "id": "Bleeding",
+   "action": "disputed",
+   "what": "Caution stays, as the reviewer agrees: 2 of 28 women bled in one trial and there are three published reports, one of them massive bleeding in heart surgery.",
+   "evidence_pmids": [
+    "20141583",
+    "28784871",
+    "15385077"
+   ]
+  }
+ ]
+}

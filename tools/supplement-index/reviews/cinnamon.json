@@ -1,0 +1,372 @@
+{
+ "slug": "cinnamon",
+ "reviewed": "2026-12-31",
+ "visitor_conclusion": "It may lower blood sugar a little in people with diabetes; for everyone else it is a spice, and the common (cassia) kind is not one to take by the gram every day.",
+ "right_conclusion": true,
+ "blind_grades": [
+  {
+   "claim": "Blood Glucose",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "moderate",
+   "my_studies": 30,
+   "why_if_different": "Same letter. I read the main pool (-15.3 mg/dL in type 2 diabetes) as a moderate drop, as berberine's row does at -15 mg/dL; the page calls it small. The letter is C either way (low consistency, very low certainty). The count differs because I took it from Jafari 2025, the newest review, which pools 39 glucose trials, 30 of them in prediabetes or diabetes."
+  },
+  {
+   "claim": "Insulin Sensitivity",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 17,
+   "why_if_different": "Same letter and size. I counted Jafari's 17 HOMA-IR trials; the page removes repeat papers and says 14, which I accept."
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 28,
+   "why_if_different": "Same."
+  },
+  {
+   "claim": "Triglycerides",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 30,
+   "why_if_different": "Same. Two of the three pools (-7.3 and -6.9 mg/dL) are under our 10 mg/dL line and one (-19.8) is over, so small with low consistency is what the rule allows."
+  },
+  {
+   "claim": "HDL Cholesterol",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "trivial",
+   "my_studies": 30,
+   "why_if_different": "Same."
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 11,
+   "why_if_different": "Same."
+  },
+  {
+   "claim": "Body Weight",
+   "ours": "D",
+   "mine": "C",
+   "my_effect": "trivial",
+   "my_studies": 21,
+   "why_if_different": "I had C with a trivial benefit, the page has D with none. Three pools are clear of zero (-0.92 kg Yazdanpanah, -1.02 kg Mousavi, -0.67 kg Keramati umbrella) and only the newest, Jafari 2025, includes zero. Berberine (-0.88), curcumin (-0.82), chromium (-0.75), green tea (-0.74) and alpha-lipoic acid (-0.64) are all C with a trivial benefit on this site."
+  },
+  {
+   "claim": "Inflammation",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "moderate",
+   "my_studies": 7,
+   "why_if_different": "Same letter. I read the CRP pools (-0.81 mg/L, SMD -0.78) as a moderate drop; the page says mixed, which fits the split single trials."
+  },
+  {
+   "claim": "Period Pain",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "moderate",
+   "my_studies": 3,
+   "why_if_different": "Same letter and size. I counted 3 placebo-controlled trials, because Amanak 2020 in Turkey has a cinnamon arm against placebo; the page counts 2. Under 4 trials either way, so C."
+  },
+  {
+   "claim": "PCOS Symptoms",
+   "ours": "C",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 3,
+   "why_if_different": "Same letter."
+  },
+  {
+   "claim": "Migraines",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 1,
+   "why_if_different": "Same."
+  },
+  {
+   "claim": "Muscle Soreness",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 1,
+   "why_if_different": "Same letter. I called the effect none (cinnamon beat placebo only at P<0.1 in the one trial); the page says too little research. Both give D."
+  },
+  {
+   "claim": "Liver Injury",
+   "ours": "Caution",
+   "mine": "Caution",
+   "my_effect": "unclear",
+   "my_studies": 10,
+   "why_if_different": "Same grade."
+  },
+  {
+   "claim": "Heavy Metals",
+   "ours": "Caution",
+   "mine": "Caution",
+   "my_effect": "unclear",
+   "my_studies": 0,
+   "why_if_different": "Same grade."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Liver Injury: plain_english, grade_reason, studies_basis, duration",
+   "problem": "The row says \"We found just one case report of hepatitis\" and dates the harm at \"1 week in the one case report\". At least a dozen cases are published. Higaki 2018 reports a severe case (prothrombin activity 45%, bilirubin 14.7 mg/dL, multilobular necrosis on biopsy) from over-the-counter products containing cinnamon and fennel, and counts 13 reported cases of cinnamon-induced liver disease, several with severe clotting and bilirubin abnormalities. Yesukumar 2025 adds a 34-year-old woman who took cinnamon for months for weight loss and came in with jaundice and dark urine; she recovered after stopping. Every other Liver Injury row on this site states the number of published cases.",
+   "fix": "Say how many cases are published and that some were severe, keeping them labelled as case reports: e.g. \"About a dozen cases of liver injury have been reported, including severe ones with jaundice; they are case reports, not proof.\" Change duration from \"1 week in the one case report\" to the range the cases cover (about a week to several months of use).",
+   "evidence_pmids": [
+    "30828560",
+    "41158894",
+    "25923145"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "Safety: interactions, talk_to_clinician_first; unsure line 3",
+   "problem": "Blood thinners are left out, and the unsure line says no human case of cinnamon with a blood thinner was found. Human cases exist. Chase 2022 reports post-operative intra-abdominal haemorrhage with an INR of 1.59 and no other cause in a 49-year-old who had taken one tablespoon of Ceylon cinnamon a day for ten months; he needed fresh frozen plasma, and his INR fell to 1.32 then 1.2 after stopping. Maadarani 2019 reports an 80-year-old on dabigatran who died of upper gastrointestinal bleeding three days after starting a boiled ginger-and-cinnamon drink (ginger is also implicated there as a P-glycoprotein inhibitor). It is fair to say coumarin in cassia is not warfarin, but the page should not be silent.",
+   "fix": "Add to interactions: if you take warfarin or another blood thinner, or you have surgery coming up, tell your doctor. Name the two case reports as case reports, and say the usual advice is to stop herbal supplements about two weeks before planned surgery. Correct the unsure line.",
+   "evidence_pmids": [
+    "35569314",
+    "31508385",
+    "35346499"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "high",
+   "where": "Liver Injury real_life; safety.upper_limit; myth \"It's a spice, so any amount is safe\"",
+   "problem": "The visitor is given one number, \"about 2 grams of cassia a day\" reaches Europe's coumarin limit. The arithmetic is right for average cassia (0.1 mg/kg x 60 kg = 6 mg; at 3 mg of coumarin per gram that is 2 g), and Germany's BfR gives the same figure for a 60 kg adult on average content. But cassia has been measured up to 10 mg per gram, which puts the limit at about 0.6 g, and coumarin content is not on the label, varies several-fold between brands and even within one tree. A visitor taking 1 g of cassia a day reads \"2 grams\" as headroom when a strong batch would put them at roughly twice the limit. The row's own effect_number already carries the up-to-1% figure, so the visitor-facing lines are the weak point.",
+   "fix": "Replace the single 2 g figure with the spread and an instruction: about 2 g a day of average cassia reaches the limit for a 132-pound adult, but strong batches reach it at well under a gram and the label never tells you which you have, so for daily use buy Ceylon, or keep cassia to a sprinkle rather than grams.",
+   "evidence_pmids": [
+    "20024932",
+    "21462332",
+    "27378929"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Forms; Blood Glucose, LDL Cholesterol and Triglycerides rows",
+   "problem": "Cassia and Ceylon are told apart for safety and for coumarin, but not for effect. In Jafari 2025's subgroup analysis by species, C. cassia lowered fasting glucose, LDL, total cholesterol and triglycerides, while C. verum and C. zeylanicum did not (fasting glucose: cassia 9 trials SMD -1.68, C. verum 1 trial +0.02, C. zeylanicum 3 trials -0.13, P between subgroups < 0.001). So the kind the page tells daily users to buy is the kind with the thinner benefit evidence. The Ceylon form note says only that it \"has fewer trials\".",
+   "fix": "Say it plainly in the Ceylon form note and in Blood Glucose: the blood sugar and lipid results come mostly from cassia trials, Ceylon trials have not shown the same, so picking Ceylon buys safety, not a proven benefit.",
+   "evidence_pmids": [
+    "40611215",
+    "39854533"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Body Weight: grade, effect",
+   "problem": "Graded D, no effect, on the newest pool (Jafari 2025, SMD -0.08, -0.41 to 0.25). Three other pools are clear of zero and sit at or just under our 1 kg trivial line: -0.92 kg (Yazdanpanah 2020, 21 trials), -1.02 kg (Mousavi 2020) and -0.67 kg (Keramati umbrella). On this site berberine (-0.88 kg), curcumin (-0.82), chromium (-0.75), green tea (-0.74) and alpha-lipoic acid (-0.64) are all C with a trivial benefit. Both readings fit RUBRIC v1.4 depending on which pool counts as the main one, but the letter is out of step with five sibling pages.",
+   "fix": "Either move Body Weight to C with a trivial benefit, as the other weight rows do, or keep D and say in grade_reason why the newest pool outranks three older ones that found a clear pound or two. Tony's call.",
+   "evidence_pmids": [
+    "40611215",
+    "31800140",
+    "30799194"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Period Pain: studies, studies_basis, counted_trials, plain_english, grade_reason",
+   "problem": "The row counts 2 trials and says bigger trials are needed \"outside Iran\". Amanak 2020, in Turkey, is a third placebo-controlled trial with a cinnamon arm (420 mg three times a day for 3 cycles, 34 on cinnamon against 31 to 32 on placebo); dried figs beat both cinnamon and placebo, and the cinnamon-against-placebo difference (VAS 5.4 vs 6.3 in the 2026 review's table) is not a clear win. A newer review, Wu 2026 in Phytotherapy Research, includes both counted trials and Amanak but does not pool cinnamon on its own. Counting Amanak as \"none\" gives 3 trials, which keeps the grade at C.",
+   "fix": "Add Amanak 2020 to counted_trials with result none, make the count 3, drop or reword \"outside Iran\", and cite Wu 2026 as the newest review that covers these trials.",
+   "evidence_pmids": [
+    "33320461",
+    "41983255",
+    "26023350"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Blood Glucose: studies, participants, studies_basis",
+   "problem": "The count, 28 trials and 3,054 people, comes from de Moura 2025, whose search ended in November 2022, while every other row on the page takes its count from Jafari 2025 (search to July 2024). Jafari pools 39 trials and 1,998 people for fasting glucose, of which 30 trials and 1,578 people are in prediabetes or diabetes, the group this row is graded on. So the newest good review supports a higher floor than the one shown.",
+   "fix": "Set studies to 30 and participants to 1,578, from Jafari's prediabetes-and-diabetes subgroup, keep studies_min true, and say in studies_basis that de Moura's 28 trials in type 2 diabetes sit inside it.",
+   "evidence_pmids": [
+    "40611215",
+    "38917435"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "Blood Glucose: effect",
+   "problem": "Effect is \"small\" for a fasting glucose drop of 15.3 mg/dL, while berberine's Blood Glucose row calls about 15 mg/dL moderate and apple cider vinegar calls 21.9 mg/dL moderate. The letter does not change (low consistency and very low certainty hold it at C), but the size reads inconsistently across pages.",
+   "fix": "Either call it moderate with low consistency, as berberine does, or add a clause saying the size is reported as small because a second pool found no clear drop.",
+   "evidence_pmids": [
+    "38917435",
+    "37447309"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "low",
+   "where": "Blood Glucose grade_reason or counter_evidence",
+   "problem": "Khan 2003, the famous 1/3/6 g trial that still drives the biggest pooled drops, carries an Expression of Concern (Diabetes Care 2025;48:1646). It is inside Jafari 2025's included list, where it is rated poor quality, and inside Fateh 2024. The page cites neither Khan nor the notice, so no number on the page is wrong, but the strongest single source behind the hopeful figure is now flagged.",
+   "fix": "Add a clause to counter_evidence: the 2003 trial that reported the largest drops is under an expression of concern from the journal that published it.",
+   "evidence_pmids": [
+    "40834253",
+    "14633804",
+    "40611215"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "low",
+   "where": "Liver Injury: real_life wording and effect_number",
+   "problem": "\"At the level measured in Japan\" points the visitor at Iwata 2016, a decoction of cinnamon bark used in Japanese medicine, when the same 3 mg per gram is the average for cassia powder on the German market, which is the relevant number for a jar of cinnamon. Separately, the 19% against 17% abnormal liver tests below and above the limit in Iwata could not be re-checked in this review.",
+   "fix": "Say \"at average cassia levels\" instead of naming Japan, and have someone confirm the 19%/17% split in Iwata's full text.",
+   "evidence_pmids": [
+    "27378929",
+    "20024932"
+   ]
+  }
+ ],
+ "examine": [],
+ "overall": {
+  "accuracy": 7,
+  "clarity": 9,
+  "organization": 9,
+  "ready": "after fixes"
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Higaki 2018 and Yesukumar 2025 opened in full. The row now says about 15 published cases (13 counted by Higaki, plus Brancheau 2015 and Yesukumar 2025), some severe, mostly on Japanese herbal medicines, and tells the two newer cases with what else could explain them. Count stays at the 7 trials that checked, as RUBRIC asks; the blind count of 10 named no source.",
+   "evidence_pmids": [
+    "30828560",
+    "41158894",
+    "25923145",
+    "34212447"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Chase 2022 and Maadarani 2019 opened in full and told in interactions and talk-to-a-doctor, with what each man took and the other possible causes, plus the 2-week stop before surgery (from Chase) and the aspirin trial. One correction to the finding: Chase doesn't say there was no other cause; the authors suspect a surgical bleed made worse by slow clotting. The wrong unsure line is gone.",
+   "evidence_pmids": [
+    "35569314",
+    "31508385",
+    "35346499"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Both sums are given in Liver Injury, the upper limit and the myth: about 1.5 to 2 g of average cassia (3.0 to 3.9 mg per gram) and about 0.6 g of the strongest (10 mg per gram) for 132 pounds, that the label doesn't say, and that Ceylon has traces.",
+   "evidence_pmids": [
+    "22761548",
+    "20853872",
+    "21462332",
+    "27378929"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "partly",
+   "what": "Cassia and Ceylon are now told apart in seven rows and both forms. Disputed: that cassia lowered LDL and triglycerides. Jafari's text says so, but its Table 3 gives LDL -0.19 (-0.60 to 0.21) and triglycerides -0.23 (-0.50 to 0.04). Also, Ceylon isn't simply negative for blood sugar: Muthukuda 2025 and Ranasinghe 2025 (210 people) link an extract to lower fasting sugar after adjustment.",
+   "evidence_pmids": [
+    "40611215",
+    "39854533",
+    "41412108"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "disputed",
+   "what": "Stays D, none. RUBRIC takes the main result from the newest good review and says a range that includes no effect is none, not trivial: Jafari 2025 is -0.08 (-0.41 to 0.25), and Namazi 2019 and Lira Neto 2025 weren't clear either. Other pages' letters aren't evidence for this one. The reason, the older 2-pound results and the effect of dropping Pishdad 2018 are now in the row.",
+   "evidence_pmids": [
+    "40611215",
+    "31800140",
+    "30799194",
+    "30935562",
+    "40667904"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Amanak 2020 added as none (cinnamon 5.4, placebo 6.3; only figs are reported as winning), so 3 trials, still C. The Iran wording is gone and Wu 2026, opened in full, is cited.",
+   "evidence_pmids": [
+    "33320461",
+    "41983255"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "partly",
+   "what": "The count now comes from Jafari 2025, but as 25+, not 30. Its table lists the same trial more than once (Talaei, Mirmiran and Davari; Zare 2019 and 2020; Ziegenfuss and Roussel; Tangvarasittichai and Sengsuk), RUBRIC counts each trial once, and Khan 2003 is left out. No participant total fits that count, so it is null.",
+   "evidence_pmids": [
+    "40611215"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "partly",
+   "what": "Stays small, and the row now says why: one good pool is over the 5-point line (-15.3) and another is under it and not clear (-4.95), which RUBRIC makes small with low consistency. The letter is C either way.",
+   "evidence_pmids": [
+    "38917435",
+    "37447309"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "The Expression of Concern was opened in full and is in counter_evidence with Khan 2003. Khan isn't counted as a win or in the study count, and the pools that hold it, or may, are named in unsure.",
+   "evidence_pmids": [
+    "40834253",
+    "14633804",
+    "40611215",
+    "38362130"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "The Japan wording is replaced with average cassia, now also resting on 60 Czech store packages (mean 3.9 mg per gram). The liver test split was confirmed in Iwata's full text: 6 of 31 (19.4%) and 17 of 98 (17.3%).",
+   "evidence_pmids": [
+    "27378929",
+    "22761548"
+   ]
+  },
+  {
+   "id": "Pregnancy (reviewer unsure 1)",
+   "action": "fixed",
+   "what": "The NCCIH sentence is removed because the page can't be opened. A wider PubMed search found no human study of cinnamon supplements in pregnancy, and the page says that.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "Body Weight",
+   "action": "disputed",
+   "what": "D kept against the blind C; see F5.",
+   "evidence_pmids": [
+    "40611215"
+   ]
+  },
+  {
+   "id": "PCOS Symptoms",
+   "action": "disputed",
+   "what": "C, mixed, kept against the blind D. There are 4 placebo-controlled trials, not 3 (Kort 2014, Dastgheib 2022, Peivandi 2024, Hajimonfarednejad 2018), and they split, so too little research (0 to 3 trials) doesn't fit.",
+   "evidence_pmids": [
+    "24813595",
+    "36523331",
+    "38966626",
+    "29250843"
+   ]
+  }
+ ]
+}

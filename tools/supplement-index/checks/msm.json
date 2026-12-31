@@ -1,0 +1,795 @@
+{
+ "slug": "msm",
+ "checked": "2026-12-31",
+ "retracted": [],
+ "opened": [
+  {
+   "pmid": "19474240",
+   "doi": "10.1093/ecam/nep045",
+   "how": "full_text",
+   "for": "Kim 2006 numbers",
+   "confirms": false,
+   "note": "Gap is 7.3 for pain and 6.9 for function, not 14.6 and 15.7."
+  },
+  {
+   "pmid": "21708034",
+   "doi": "10.1186/1472-6882-11-50",
+   "how": "full_text",
+   "for": "Debbi 2011; source of the wrong Kim numbers",
+   "confirms": true,
+   "note": "Own numbers right. Its sentence about Kim 2006 is wrong."
+  },
+  {
+   "pmid": "16309928",
+   "doi": "10.1016/j.joca.2005.10.003",
+   "how": "abstract",
+   "for": "Joint Pain, Physical Function",
+   "confirms": true,
+   "note": "Gives direction, no sizes."
+  },
+  {
+   "pmid": "17516722",
+   "doi": "10.2165/00044011-200424060-00005",
+   "how": "abstract",
+   "for": "Joint Pain",
+   "confirms": true,
+   "note": "MSM by itself had its own arm."
+  },
+  {
+   "pmid": null,
+   "doi": "10.6051/ijo.v1i1.745",
+   "how": "abstract",
+   "for": "Joint Pain, Physical Function",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": null,
+   "doi": "10.18203/2320-6012.ijrms20215059",
+   "how": "abstract",
+   "for": "Joint Pain",
+   "confirms": false,
+   "note": "Doesn't say randomized; no placebo."
+  },
+  {
+   "pmid": "37447322",
+   "doi": "10.3390/nu15132995",
+   "how": "full_text",
+   "for": "Joint Pain, Physical Function, Inflammation",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": "29214616",
+   "doi": null,
+   "how": "abstract",
+   "for": "Joint Pain, Physical Function",
+   "confirms": true,
+   "note": "180 people, no benefit."
+  },
+  {
+   "pmid": "28736511",
+   "doi": "10.1186/s12970-017-0181-z",
+   "how": "full_text",
+   "for": "Muscle Soreness, Muscle Damage",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": "40757568",
+   "doi": "10.3390/muscles2020015",
+   "how": "full_text",
+   "for": "Muscle Soreness, Muscle Damage",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": null,
+   "doi": "10.1096/fasebj.27.1_supplement.1076.7",
+   "how": "abstract",
+   "for": "Muscle Soreness, Inflammation",
+   "confirms": true,
+   "note": "IL-6 rose on MSM; the page says so correctly."
+  },
+  {
+   "pmid": "22525653",
+   "doi": null,
+   "how": "abstract",
+   "for": "Muscle Damage",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": null,
+   "doi": null,
+   "how": "abstract",
+   "for": "Muscle Damage, Inflammation: the 2009 thesis (OpenAlex W3094878384)",
+   "confirms": true,
+   "note": "First author is Niknam."
+  },
+  {
+   "pmid": "27844051",
+   "doi": "10.1155/2016/7498359",
+   "how": "full_text",
+   "for": "Inflammation",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": "34684621",
+   "doi": "10.3390/nu13103620",
+   "how": "full_text",
+   "for": "HDL Cholesterol, Inflammation",
+   "confirms": true,
+   "note": "No difference between groups, as the page says."
+  },
+  {
+   "pmid": "32083522",
+   "doi": "10.1024/0300-9831/a000643",
+   "how": "abstract",
+   "for": "Skin Aging",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": null,
+   "doi": "10.1155/dth/8870221",
+   "how": "abstract",
+   "for": "Skin Aging, newer review",
+   "confirms": false,
+   "note": "Missing from the page."
+  },
+  {
+   "pmid": "24240884",
+   "doi": "10.1097/IJG.0000000000000027",
+   "how": "abstract",
+   "for": "Eye Pressure",
+   "confirms": true,
+   "note": "One woman, several supplements at once; the page says both."
+  },
+  {
+   "pmid": "26535174",
+   "doi": "10.5339/qmj.2015.6",
+   "how": "full_text",
+   "for": "Eye emergency signs",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": "31331587",
+   "doi": "10.1016/j.ctim.2019.05.022",
+   "how": "abstract",
+   "for": "Safety blood tests",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": "42941743",
+   "doi": "10.3390/ijms27208967",
+   "how": "full_text",
+   "for": "Dosing, blood thinners, detox myth",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": "28300758",
+   "doi": "10.3390/nu9030290",
+   "how": "full_text",
+   "for": "Forms, sulfur and alcohol myths",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": "42331134",
+   "doi": "10.1016/j.joca.2026.06.008",
+   "how": "abstract",
+   "for": "Form: curcumin and boswellia mix",
+   "confirms": true,
+   "note": "20.1 vs 20.3 mm."
+  },
+  {
+   "pmid": "28790224",
+   "doi": null,
+   "how": "abstract",
+   "for": "Form: glucosamine and chondroitin mix",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": null,
+   "doi": null,
+   "how": "abstract",
+   "for": "Norway 2025 dose report (OpenAlex W7239315706)",
+   "confirms": true,
+   "note": "Gives 1.2 g a day, up to 4 months; unsure about 1.5, 2 and 3 g; no safe dose for under 18s."
+  },
+  {
+   "pmid": null,
+   "doi": null,
+   "how": "abstract",
+   "for": "Bleeding ulcers on glucosamine with MSM (OpenAlex W1521690654)",
+   "confirms": false,
+   "note": "Not on the page."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/joint-pain/effect_number",
+   "now": "Knee arthritis, difference from placebo on a 0 to 100 scale: Debbi 2011 12.4 points (95% CI 0.0 to 24.8; adjusted p = 0.08); Kim 2006 14.6 points. Mild knee pain: Toguchi 2023 0.7 points (-9.0 to 10.5; p = 0.88). Prevention in army trainees: no difference.",
+   "should_be": "Knee arthritis, difference from placebo on a 0 to 100 scale: Debbi 2011 12.4 points (95% CI 0.0 to 24.8; adjusted p = 0.08); Kim 2006 7.3 points (0.2 to 14.4; p = 0.041). Mild knee pain: Toguchi 2023 0.7 points (-9.0 to 10.5; p = 0.88). Prevention in army trainees: no difference.",
+   "why": "14.6 is the MSM group's own fall, not the gap from placebo. Add the 2011 review (PMID 19474240) to the row's sources.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "19474240",
+     "doi": "10.1093/ecam/nep045",
+     "quote": "MSM significantly improved WOMAC pain (−14.6 versus −7.3, P = .041) & physical function (−15.7 versus −8.8, P = .045) compared to placebo."
+    },
+    {
+     "pmid": "19474240",
+     "doi": "10.1093/ecam/nep045",
+     "quote": "7.3 ± 3.55 [0.2, 14.4]"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/joint-pain/real_life",
+   "now": "In the two knee arthritis trials that gave clear numbers, people on MSM ended up about 12 to 15 points better than placebo on a 100-point pain scale. It takes about 10 to notice. In people with milder knee pain, the gap was less than 1 point.",
+   "should_be": "In the two knee arthritis trials that gave clear numbers, people on MSM ended up about 7 to 12 points better than placebo on a 100-point pain scale. It takes about 10 to notice. In people with milder knee pain, the gap was less than 1 point.",
+   "why": "Follows from c1.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "19474240",
+     "doi": "10.1093/ecam/nep045",
+     "quote": "7.3 ± 3.55 [0.2, 14.4]"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/physical-function/effect_number",
+   "now": "WOMAC function, 0 to 100, difference from placebo: Debbi 2011 14.6 points (95% CI 4.3 to 25.0; p = 0.04); Kim 2006 15.7 points. Timed movement tests in Debbi 2011: 7.6 seconds (2.9 to 12.2; adjusted p = 0.09). Toguchi 2023, daily life score: -0.6 (p = 0.30).",
+   "should_be": "WOMAC function, 0 to 100, difference from placebo: Debbi 2011 14.6 points (95% CI 4.3 to 25.0; p = 0.04); Kim 2006 6.9 points (15.7 on MSM minus 8.8 on placebo; p = 0.045). Timed movement tests in Debbi 2011: 7.6 seconds (2.9 to 12.2; adjusted p = 0.09). Toguchi 2023, daily life score: -0.6 (p = 0.30).",
+   "why": "Same mistake as c1. Add PMID 19474240 to the row's sources.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "19474240",
+     "doi": "10.1093/ecam/nep045",
+     "quote": "MSM significantly improved WOMAC pain (−14.6 versus −7.3, P = .041) & physical function (−15.7 versus −8.8, P = .045) compared to placebo."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/physical-function/real_life",
+   "now": "In two knee arthritis trials, people rated their daily tasks about 15 points easier than the placebo group did, on a 100-point scale. It takes about 10 points to notice.",
+   "should_be": "In two knee arthritis trials, people rated their daily tasks about 7 to 15 points easier than the placebo group did, on a 100-point scale. It takes about 10 points to notice.",
+   "why": "Only Debbi 2011 reached 15.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "19474240",
+     "doi": "10.1093/ecam/nep045",
+     "quote": "MSM significantly improved WOMAC pain (−14.6 versus −7.3, P = .041) & physical function (−15.7 versus −8.8, P = .045) compared to placebo."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "safety/interactions",
+   "now": "No trial has tested MSM with common medicines. Be careful with blood thinners like warfarin: many joint pills pair MSM with glucosamine, and that one has been linked to bleeding. We found no bleeding case pinned on MSM by itself. Cleveland Clinic also lists ibuprofen and naproxen as possible clashes. In a lab test, MSM didn't block seven liver enzymes that break down medicines.",
+   "should_be": "Be careful with blood thinners like warfarin: many joint pills pair MSM with glucosamine, and that one has been linked to bleeding. We found no warfarin case pinned on MSM by itself, but that doesn't prove it's safe. One woman had bleeding ulcers in her small intestine while taking glucosamine with MSM, and they cleared up after she stopped. In a trial of 100 people with back pain, everyone took naproxen, and side effects were as common with MSM as with placebo. In a lab test, MSM didn't block seven liver enzymes that break down medicines.",
+   "why": "The first line was untrue and the Cleveland Clinic line rests on a page nobody could open. The trial record (NCT02268305, no DOI) shows 2 of 50 people with side effects in each group. The ulcer case has no DOI (redalyc.org/articulo.oa?id=337731603009).",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "42941743",
+     "doi": "10.3390/ijms27208967",
+     "quote": "This absence of identified evidence should not be interpreted as proof that an interaction is impossible."
+    },
+    {
+     "pmid": null,
+     "doi": null,
+     "quote": "Group 1 will take by mouth three 1000 mg capsules twice a day (6000 mgs) of MSM plus standard of care naproxen"
+    },
+    {
+     "pmid": null,
+     "doi": null,
+     "quote": "Cápsula endoscópica muestra múltiples úlceras circunferenciales algunas de ellas con sangrado activo. Se descarta uso de AINES y enfermedad de Crohn."
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "where": "rows/joint-pain/studies",
+   "now": "7",
+   "should_be": "6",
+   "why": "Nothing we could open says Eda 2021 was randomized.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.18203/2320-6012.ijrms20215059",
+     "quote": "were divided equally into four groups depending upon the therapy with Glucosamine or MSM or their combination (study groups) or none of them (control group) for 12 weeks"
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "where": "rows/joint-pain/counted_trials",
+   "now": "includes Eda 2021 as a benefit",
+   "should_be": "remove the Eda 2021 entry (and take it out of the row's sources)",
+   "why": "As c6. Leaves 3 benefit, 2 split, 1 none.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.18203/2320-6012.ijrms20215059",
+     "quote": "were divided equally into four groups depending upon the therapy with Glucosamine or MSM or their combination (study groups) or none of them (control group) for 12 weeks"
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "where": "rows/joint-pain/studies_basis",
+   "now": "Counted by hand: randomized trials that gave MSM by itself and scored joint pain against placebo or no supplement. 4 found less pain, 2 were split, 1 found no difference. Trials of mixes with glucosamine, chondroitin or herbs are left out.",
+   "should_be": "Counted by hand: randomized trials that gave MSM by itself and scored joint pain against placebo. 3 found less pain, 2 were split, 1 found no difference. Eda 2021 (120 people, no placebo) is left out because its summary doesn't say people were assigned by chance. Trials of mixes with glucosamine, chondroitin or herbs are left out.",
+   "why": "As c6.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.18203/2320-6012.ijrms20215059",
+     "quote": "were divided equally into four groups depending upon the therapy with Glucosamine or MSM or their combination (study groups) or none of them (control group) for 12 weeks"
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "where": "rows/joint-pain/grade_reason",
+   "now": "Four of 7 trials found less pain and two gave a mixed answer. But the arthritis trials had only 50 to 120 people each, and one had no placebo. In people without diagnosed arthritis, overall knee pain was no better than on placebo.",
+   "should_be": "Three of 6 trials found less pain and two gave a mixed answer. But the arthritis trials had only 50 to 118 people each. In people without diagnosed arthritis, overall knee pain was no better than on placebo.",
+   "why": "As c6. Effect, consistency, quality and grade C all stand.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.18203/2320-6012.ijrms20215059",
+     "quote": "were divided equally into four groups depending upon the therapy with Glucosamine or MSM or their combination (study groups) or none of them (control group) for 12 weeks"
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "where": "rows/joint-pain/groups/0/finding",
+   "now": "Four of 5 trials found less pain. In the fifth, the drop was 12 points out of 100, but that could still have been luck.",
+   "should_be": "Three of 4 trials found less pain. In the fourth, MSM came out 12 points better out of 100, but that could still have been luck.",
+   "why": "As c6. The 12 points is a gap from placebo, not a drop.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "21708034",
+     "doi": "10.1186/1472-6882-11-50",
+     "quote": "Treatment groups did not differ significantly in WOMAC pain (12.4 mm [CI: 0.0, 24.8]); p = 0.08)"
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "where": "myths/2/reality",
+   "now": "We found no placebo trial of MSM pills for hair or nails. The study sellers point to gave MSM to all 63 people in it, and the maker's head of research helped write it. Without a placebo group, you can't tell what the MSM did.",
+   "should_be": "We found no placebo trial of MSM pills for hair or nails. Without a placebo group, you can't tell what the MSM did and what would have happened anyway.",
+   "why": "The study described was never opened, has no source, and couldn't be found in PubMed or OpenAlex.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.1155/dth/8870221",
+     "quote": "in adults with acne vulgaris, erythematous‐telangiectatic rosacea, nail psoriasis, skin aging, and X‐linked ichthyosis"
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "where": "rows/skin-aging/counter_evidence",
+   "now": "none found after searching: methylsulfonylmethane AND (skin OR wrinkles OR photoaging)",
+   "should_be": "A 2026 review of MSM for skin is more hopeful: it calls sun-aged skin the best supported use of the pills. We still count only one trial against a placebo.",
+   "why": "Newer systematic review was missed. Add it to counter_sources (Abdul-Rahman N, 2026, Dermatologic Therapy, read as an abstract).",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.1155/dth/8870221",
+     "quote": "The most reliable evidence supports oral MSM for photoaging"
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "where": "rows/muscle-damage/counted_trials and effect_number",
+   "now": "Nakhostin-Roohi 2009",
+   "should_be": "Niknam 2009",
+   "why": "First author of the thesis is Zahra Niknam.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": null,
+     "quote": "There were no significant differences between two groups in CRP and LDH"
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "where": "rows/inflammation/counted_trials and effect_number",
+   "now": "Nakhostin-Roohi 2009",
+   "should_be": "Niknam 2009",
+   "why": "As c13.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": null,
+     "quote": "There were no significant differences between two groups in CRP and LDH"
+    }
+   ]
+  },
+  {
+   "id": "c15",
+   "where": "safety/side_effects",
+   "now": "Mostly mild: nausea, bloating, an upset stomach, diarrhea, and now and then a headache or trouble sleeping. In one trial they were about as common on placebo. Blood tests for the liver, kidneys and blood cells were no different from placebo after 16 weeks of 6 g a day.",
+   "should_be": "Mostly mild: nausea, bloating, an upset stomach, diarrhea, and now and then a headache or trouble sleeping. Skin rashes and allergic reactions have been reported too. In one trial they were about as common on placebo. Blood tests for the liver, kidneys and blood cells were no different from placebo after 16 weeks of 6 g a day.",
+   "why": "Missing side effects. Add PMID 19474240 to the safety sources; its table also supports 'about as common on placebo' (21 vs 19), which the Kim quote there doesn't.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "19474240",
+     "doi": "10.1093/ecam/nep045",
+     "quote": "Only minor adverse effects are associated with MSM administration in humans and include allergy, GI upsets and skin rashes"
+    }
+   ]
+  },
+  {
+   "id": "c16",
+   "where": "rows/eye-pressure/sources",
+   "now": "1 source (Hwang 2015)",
+   "should_be": "add PMID 26535174 (Ah-Kee 2015, Qatar Medical Journal, full text)",
+   "why": "The emergency signs came from a search summary. This opened review supports every one of them, and the sulfa drug line.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "26535174",
+     "doi": "10.5339/qmj.2015.6",
+     "quote": "Typical presenting symptoms are acute onset of ocular pain, headache, blurred vision, nausea and vomiting."
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Back pain trial NCT02268305 (Crawford, 100 people, 6 g/day): pain results are po",
+   "verdict": "accept",
+   "note": "Efficacy results couldn't be read by any route: the trial tools give design and side effects only, and no paper reports pain. No Back Pain row until the posted results are read. One trial could only earn a D."
+  },
+  {
+   "line": "SAFETY: Norway's 1.2 g/day figure (FHI 2025, hdl.handle.net/11250/5565877, no DO",
+   "verdict": "settled",
+   "note": "Full abstract opened. 1.2 g a day for up to 4 months, 1.5 to 3 g uncertain, no conclusion for under 18s: all as printed."
+  },
+  {
+   "line": "SAFETY: Blood thinner and NSAID caution comes from Cleveland Clinic's MSM page, ",
+   "verdict": "matters",
+   "note": "Still unopened, so c5 removes Cleveland Clinic. The warfarin caution stands on Yoon 2026, opened in full."
+  },
+  {
+   "line": "FDA eye drop warning, August 22, 2023, opened at fda.gov/drugs/drug-alerts-and-s",
+   "verdict": "settled",
+   "note": "FDA page opened: dated 8/22/2023, two brands, and 'There are no legally marketed ophthalmic drugs that contain MSM as an active ingredient.' Eye signs now rest on PMID 26535174 (c16)."
+  },
+  {
+   "line": "Hair and nail study (Muizzuddin and Benjamin 2019, Natural Medicine Journal) was",
+   "verdict": "matters",
+   "note": "Couldn't be found or opened. c11 removes it."
+  },
+  {
+   "line": "Melcher 2017 and van der Merwe 2016 look like the same 40 men (same lab, dose an",
+   "verdict": "accept",
+   "note": "Still looks likely; no row counts them twice."
+  },
+  {
+   "line": "Melcher 2017 was read as the abstract shown by web search. Summaries differ on w",
+   "verdict": "settled",
+   "note": "A second search extract agrees: soreness and force differences weren't significant. The publisher page is blocked."
+  },
+  {
+   "line": "Eda 2021: dose and blinding not stated in the abstract, and the control group to",
+   "verdict": "matters",
+   "note": "The abstract also doesn't say randomized. Leave it out (c6 to c10). Still C."
+  },
+  {
+   "line": "Pagonis 2014 and Kalman 2013 were read as abstracts only. Nakhostin-Roohi 2009 i",
+   "verdict": "accept",
+   "note": "Abstracts give between-group results. The 2009 thesis abstract was opened; its first author is Niknam (c13)."
+  },
+  {
+   "line": "Kim 2006 point differences (14.6 pain, 15.7 function) are taken from the discuss",
+   "verdict": "matters",
+   "note": "Wrong: they are changes inside the MSM group. The gaps are 7.3 and 6.9 (c1 to c4)."
+  },
+  {
+   "line": "Anthonavage 2015 (Natural Medicine Journal) is treated as the same trial as part",
+   "verdict": "accept",
+   "note": "Counting it once is the careful choice."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://clinicaltrials.gov/study/NCT02268305?tab=results",
+   "would_settle": "Whether MSM eased back pain in 100 people, and whether Back Pain earns a row",
+   "matters": true
+  },
+  {
+   "url": "https://www.msjonline.org/index.php/ijrms/article/view/10397",
+   "would_settle": "Whether Eda 2021 was randomized",
+   "matters": false
+  },
+  {
+   "url": "https://my.clevelandclinic.org/health/drugs/methylsulfonylmethane-msm-supplements",
+   "would_settle": "The ibuprofen and naproxen caution",
+   "matters": false
+  },
+  {
+   "url": "https://foedevarestyrelsen.dk/Media/639076301465598078/Risikovurdering%20af%20MSM%20i%20kosttilskud.pdf",
+   "would_settle": "Whether Denmark (October 2025) still backs a much lower safe dose of 0.2 g a day; seen only in a search extract",
+   "matters": true
+  },
+  {
+   "url": "https://digitalcommons.memphis.edu/facpubs/9871",
+   "would_settle": "Exact Melcher 2017 numbers",
+   "matters": false
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Opened Brien 2011 in full. Kim's pain score fell 14.6 on MSM and 7.3 on placebo: gap 7.3 (0.2 to 14.4). Debbi's 12.4 is a true gap (MSM fell 9.0, placebo rose 3.5).",
+   "evidence_pmids": [
+    "19474240",
+    "21708034"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "partly",
+   "why": "7 to 12 is right, but 'ended up better' was not: these are gaps in improvement, and Kim's groups ended 4.5 points apart. Now 'eased about 7 to 12 points more on MSM than on placebo'.",
+   "evidence_pmids": [
+    "19474240",
+    "21708034"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "Kim: 15.7 on MSM minus 8.8 on placebo is 6.9. Also gave Toguchi's daily life score its scale (out of 40) and direction: 0.6 points better, p = 0.30.",
+   "evidence_pmids": [
+    "19474240",
+    "21708034",
+    "37447322"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "partly",
+   "why": "7 to 15 is right. Reworded as improvement compared with placebo, for the reason in c2.",
+   "evidence_pmids": [
+    "19474240",
+    "21708034"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "partly",
+   "why": "Trial record and ulcer case both opened and right. The trial kept out people with ulcers or a history of bleeding disorders, so the page now says that instead of 'ulcers or bleeding'.",
+   "evidence_pmids": [
+    "42941743",
+    "31331587"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "confirmed",
+   "why": "Eda's abstract says 'divided equally into four groups', never by chance, and the control group took nothing. 6 is the right count.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c7",
+   "verdict": "confirmed",
+   "why": "Eda's abstract says 'divided equally into four groups', never by chance, and the control group took nothing. It is out of the list and the sources.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c8",
+   "verdict": "confirmed",
+   "why": "3 benefit, 2 split, 1 none adds up. No trial of a mix with glucosamine, collagen or herbs is counted in any row; the MSM-only arm of Usha 2004 is.",
+   "evidence_pmids": [
+    "17516722",
+    "16309928",
+    "21708034",
+    "37447322",
+    "29214616"
+   ]
+  },
+  {
+   "id": "c9",
+   "verdict": "confirmed",
+   "why": "The arthritis trials run from 50 to 118 people. Mixed results, low consistency and serious concerns give C.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c10",
+   "verdict": "partly",
+   "why": "Counts right. Now 'the gap from placebo was 12 points', because 12.4 is a gap in improvement.",
+   "evidence_pmids": [
+    "21708034"
+   ]
+  },
+  {
+   "id": "c11",
+   "verdict": "confirmed",
+   "why": "The hair study was never opened by anyone, so it stays off the page.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c12",
+   "verdict": "confirmed",
+   "why": "Opened the 2026 review's abstract. The quote is there and is given as counter-evidence. One placebo trial is still a D.",
+   "evidence_pmids": [
+    "32083522"
+   ]
+  },
+  {
+   "id": "c13",
+   "verdict": "confirmed",
+   "why": "The thesis is by Zahra Niknam and found no difference in LDH.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c14",
+   "verdict": "confirmed",
+   "why": "Same thesis, no difference in CRP.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c15",
+   "verdict": "confirmed",
+   "why": "Brien 2011 names allergy, stomach upsets and rashes. The 16-week safety line now says 'in a 16-week trial', because the registry says pills stopped at week 12.",
+   "evidence_pmids": [
+    "19474240",
+    "31331587"
+   ]
+  },
+  {
+   "id": "c16",
+   "verdict": "confirmed",
+   "why": "Opened Ah-Kee 2015 in full. It supports eye pain, redness, blurred vision, nausea and the sulfa drug line.",
+   "evidence_pmids": [
+    "26535174"
+   ]
+  },
+  {
+   "id": "F1",
+   "verdict": "confirmed",
+   "why": "See c1 and c2. Every other number a visitor sees was checked: each is a gap from placebo, shows both groups, or says there was no placebo.",
+   "evidence_pmids": [
+    "19474240",
+    "21708034"
+   ]
+  },
+  {
+   "id": "F2",
+   "verdict": "confirmed",
+   "why": "See c3 and c4.",
+   "evidence_pmids": [
+    "19474240",
+    "21708034"
+   ]
+  },
+  {
+   "id": "F3",
+   "verdict": "confirmed",
+   "why": "See c5.",
+   "evidence_pmids": [
+    "31331587"
+   ]
+  },
+  {
+   "id": "F4",
+   "verdict": "confirmed",
+   "why": "See c6 to c10. If the paper proves randomized, the row becomes 4 of 7 and stays C.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F5",
+   "verdict": "confirmed",
+   "why": "Opened the case abstract: glucosamine with MSM, painkillers ruled out. The page says it was a mix.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F6",
+   "verdict": "confirmed",
+   "why": "See c11.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F7",
+   "verdict": "confirmed",
+   "why": "See c12.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F8",
+   "verdict": "partly",
+   "why": "Renamed. The fixer is right not to link PMID 24523764: it doesn't report CRP or LDH.",
+   "evidence_pmids": [
+    "24523764"
+   ]
+  },
+  {
+   "id": "F9",
+   "verdict": "confirmed",
+   "why": "See c15.",
+   "evidence_pmids": [
+    "19474240"
+   ]
+  },
+  {
+   "id": "blind-joint-pain",
+   "verdict": "confirmed",
+   "why": "6 trials, small, C. Gaps of 7.3 and 12.4 sit past the 5-point trivial line and average about 8.5, short of clearly passing 10, so 'small' holds.",
+   "evidence_pmids": [
+    "19474240",
+    "21708034",
+    "37447322"
+   ]
+  },
+  {
+   "id": "effect-physical-function",
+   "verdict": "confirmed",
+   "why": "Gaps of 6.9 and 14.6 average about 9.1, between the 5 and 10 lines, so 'small' holds. 5 trials, mixed, serious concerns: C.",
+   "evidence_pmids": [
+    "19474240",
+    "21708034"
+   ]
+  },
+  {
+   "id": "blind-muscle-damage",
+   "verdict": "refused",
+   "why": "4 trials and 'none', not 3 and 'too little research'. The thesis is a fourth placebo trial and found nothing. D either way.",
+   "evidence_pmids": [
+    "22525653",
+    "28736511",
+    "40757568"
+   ]
+  },
+  {
+   "id": "eye-pressure",
+   "verdict": "confirmed",
+   "why": "Opened the case report: every detail matches. One case is an unsettled signal, so Caution, with 0 controlled trials.",
+   "evidence_pmids": [
+    "24240884"
+   ]
+  },
+  {
+   "id": "upper-limit",
+   "verdict": "partly",
+   "why": "Not raised before: the 2025 Norwegian abstract also says a 2021 review set 0.2 g a day. Added to the safety text, because the suggested 1.5 to 3 g is well above it.",
+   "evidence_pmids": []
+  }
+ ]
+}

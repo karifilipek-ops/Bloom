@@ -1,0 +1,661 @@
+{
+ "slug": "spirulina",
+ "reviewed": "2026-12-31",
+ "visitor_conclusion": "Worth a try as an add-on if my triglycerides or blood pressure run high, for a small drop. It won't make me faster, less tired or less likely to get sick. Buy one tested for metals and microcystins, and skip it with an autoimmune disease or PKU.",
+ "right_conclusion": true,
+ "blind_grades": [
+  {
+   "claim": "LDL Cholesterol",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 13,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Triglycerides",
+   "ours": "B",
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 13,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": "B",
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 9,
+   "why_if_different": ""
+  },
+  {
+   "claim": "HDL Cholesterol",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "trivial",
+   "my_studies": 13,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Blood Glucose",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 9,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Body Weight",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 11,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Body Fat",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "trivial",
+   "my_studies": 7,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Endurance",
+   "ours": "D",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 9,
+   "why_if_different": "Ours follows the rubric better: 10 of 14 trials found nothing (71%), which is 'none', so D. I called it mixed from fewer trials."
+  },
+  {
+   "claim": "Muscle Strength",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 2,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Muscle Mass",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 3,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Muscle Soreness",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 2,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Muscle Damage",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 4,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Fatigue",
+   "ours": "D",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 4,
+   "why_if_different": "Ours follows the rubric better: 3 of 4 placebo trials found nothing, so 'none' and D."
+  },
+  {
+   "claim": "Inflammation",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 8,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Respiratory Infections",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 2,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Iron Levels",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 12,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Sleep Quality",
+   "ours": "D",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 2,
+   "why_if_different": "Ours follows the rubric better: 2 trials without a clear answer is 'too_little_research', so D."
+  },
+  {
+   "claim": "Anxiety",
+   "ours": "D",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 4,
+   "why_if_different": "Ours follows the rubric better: 3 of 4 trials found no difference between groups once Clay 2026 is read in full, so D."
+  },
+  {
+   "claim": "Stress",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 3,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Depression Symptoms",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 4,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Memory",
+   "ours": "D",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 1,
+   "why_if_different": "Ours follows the rubric better: one trial of a special extract is 'too_little_research', so D."
+  },
+  {
+   "claim": "Cognition",
+   "ours": "D",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 3,
+   "why_if_different": "Ours follows the rubric better: 2 of 3 trials found nothing, so D."
+  },
+  {
+   "claim": "Quality of Life",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 3,
+   "why_if_different": ""
+  },
+  {
+   "claim": "IBS Symptoms",
+   "ours": "D",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 1,
+   "why_if_different": "Ours follows the rubric better: one small trial is 'too_little_research', so D."
+  },
+  {
+   "claim": "Appetite",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 3,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Artery Stiffness",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 2,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Heavy Metals",
+   "ours": "Caution",
+   "mine": "Caution",
+   "my_effect": null,
+   "my_studies": 0,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Allergic Reactions",
+   "ours": "Caution",
+   "mine": "Caution",
+   "my_effect": null,
+   "my_studies": 0,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Liver Injury",
+   "ours": "Caution",
+   "mine": "Caution",
+   "my_effect": null,
+   "my_studies": 0,
+   "why_if_different": ""
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Liver Injury: effect_number and its Roy-Lachapelle quote",
+   "problem": "Wrong number, and another algae counted as spirulina. We say 8 of 18 algae products had toxins over the limit in 2017. The paper's own abstract says so, but its results table and conclusion say 8 of 18 contained some toxin and 4 went over. Of the 14 spirulina products, 1 went over, at 104% of the daily limit. The other 3 were AFA (138% to 683%), 3 of the 4 AFA products tested.",
+   "fix": "Use the full text: 1 of 14 spirulina products went slightly over, against 3 of 4 AFA products. Set read to full_text and replace the quote.",
+   "evidence_pmids": [
+    "28245621"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "Safety, talk_to_clinician_first: \"we found no safety trial in pregnancy\"",
+   "problem": "It leaves out that spirulina has been tested in pregnant women. A randomized trial gave 1.5 g a day to half of 920 women from week 28, and a 2026 review pooled 4 studies with 1,070 pregnant women. They measured hemoglobin, and the abstracts say nothing about harm to mother or baby. As written, a reader will take it that nobody has tried it. The sentence also has no source for breastfeeding.",
+   "fix": "Say trials in about 1,000 pregnant women checked blood iron, not safety, and still tell people to ask first. Cite Niang 2017 (DOI 10.4236/ojog.2017.71016), Gunawan 2026 (DOI 10.22146/inajbcs.v58i1.23573) and NIH's LactMed for breastfeeding.",
+   "evidence_pmids": [
+    "30000909"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "Blood Pressure: grade_reason, counter_evidence, sources",
+   "problem": "A contrary review is left out. Pinto-Leite 2025, which we cite against LDL and triglycerides, also found no clear drop in the top number (it did in the bottom one). We also say four reviews land close together but cite three, two of them by the same team. The missing fourth is probably Machowiec 2021: 5 trials, 230 people, -4.59 mmHg.",
+   "fix": "Add both reviews and name the disagreement. B still holds: small effect, moderate consistency, moderate certainty.",
+   "evidence_pmids": [
+    "40289965",
+    "34578932"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Liver Injury: Rhoades 2023 in effect_number",
+   "problem": "'All 5 products could push someone over a daily limit' hides who. The 3 foods went over for adults too. The powder and the tablets, which is what people buy, went over only for infants and children. The study used only a quick antibody test (ELISA), which read much higher than a more exact method in the French study.",
+   "fix": "Say so in the number line.",
+   "evidence_pmids": [
+    "37317149",
+    "37368655"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Liver Injury: \"All 623 samples passed\" (effect_number and groups)",
+   "problem": "Four 2021 batches first tested over the limit, up to 1.31 ppm against 1 ppm. They came in lower on a more exact retest.",
+   "fix": "Say four first tested over and then passed the retest.",
+   "evidence_pmids": [
+    "37368655"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Muscle Damage: Wei 2026 source quote",
+   "problem": "The quoted -0.78 pools every kind of algae. The spirulina part is -0.39. This is the one place where an all-algae result stands behind a spirulina row.",
+   "fix": "Quote the spirulina subgroup.",
+   "evidence_pmids": [
+    "42075102"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Blood Glucose: studies 8",
+   "problem": "Only 5 of the 8 pooled trials were randomized, as our own notes say. The rubric counts randomized trials.",
+   "fix": "Use 5 from this review and add newer randomized trials only by hand count. Say 3 weren't randomized. C holds. The wording that only people with high sugar see a drop is right.",
+   "evidence_pmids": [
+    "34178867"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "Body Fat: studies 8",
+   "problem": "8 is the number of trial arms, not trials. The rubric counts trials.",
+   "fix": "Count the trials from the forest plot. C holds as long as there are at least 4.",
+   "evidence_pmids": [
+    "40528207"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "Body Weight: Lak 2025, 11 trials",
+   "problem": "The review may count one trial twice. Its table gives Shariat 2019 and Zeinalian 2017 the same 56 people, the same ages and the same BMI. It also lists Miczke as 80 people, though that trial had 40, and Miczke's abstract contradicts itself on weight. Dropping either Miczke or Yousefi makes the result unclear; we mention one.",
+   "fix": "Say up to 11 trials, and that taking out either of two trials makes the loss unclear. C holds.",
+   "evidence_pmids": [
+    "40528207",
+    "28431534",
+    "26813468"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "medium",
+   "where": "LDL, Triglycerides, HDL: studies 20",
+   "problem": "20 is the review's total, not the count for each blood fat, and only the abstract was read. The one count seen in full is 13 trials each for LDL and triglycerides (Fu 2025, overweight adults).",
+   "fix": "Say 'up to 20' in studies_basis, or use 13 as a floor. Letters hold: triglycerides B (-14.75 mg/dL, moderate certainty), LDL C (-7.69, low certainty, wide spread, one null review), HDL C (under the 5 mg/dL line).",
+   "evidence_pmids": [
+    "37263369",
+    "40655486",
+    "40953712"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "medium",
+   "where": "Missing claim: Hay Fever",
+   "problem": "People buy spirulina for allergies and there is a placebo-controlled trial where every nose symptom improved (Cingi 2008), plus a trial against cetirizine (Nourollahian 2020). It's only in proposed_claims.",
+   "fix": "Add the row: C, few and small trials.",
+   "evidence_pmids": [
+    "18343939",
+    "32773785"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "medium",
+   "where": "Row list: 29 rows",
+   "problem": "Several rows rest on 1 to 3 small trials, mostly in patients, and aren't on the claim list: Memory (1), IBS Symptoms (1), Sleep Quality (2), Muscle Soreness (2), Depression, Cognition, Artery Stiffness, Quality of Life, Appetite and Stress (3 each). They bury the few results that matter.",
+   "fix": "Fold Memory into Cognition, Muscle Soreness into Muscle Damage and Artery Stiffness into Blood Pressure. Drop IBS Symptoms and Quality of Life or keep each as one line inside another row. That leaves about 24.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F13",
+   "severity": "medium",
+   "where": "greens-powder against spirulina",
+   "problem": "No number or grade contradicts. But the greens page says blends contain spirulina and has no warning on autoimmune disease, PKU or microcystins, while the spirulina page says to skip it. The same person gets different advice.",
+   "fix": "Add one safety sentence to greens-powder (another file, so the lead has to decide).",
+   "evidence_pmids": [
+    "40087772"
+   ]
+  },
+  {
+   "id": "F14",
+   "severity": "low",
+   "where": "Artery Stiffness: Miczke counted as a benefit",
+   "problem": "The paper reports a change inside the spirulina group and none inside the placebo group, not a win between groups.",
+   "fix": "Count it as split. D holds.",
+   "evidence_pmids": [
+    "26813468"
+   ]
+  },
+  {
+   "id": "F15",
+   "severity": "low",
+   "where": "Safety: lupus named first among autoimmune diseases",
+   "problem": "All five published cases were dermatomyositis or pemphigus/pemphigoid. None was lupus, and one person also took AFA.",
+   "fix": "Name dermatomyositis and pemphigus as seen, and lupus as a precaution.",
+   "evidence_pmids": [
+    "40087772"
+   ]
+  },
+  {
+   "id": "F16",
+   "severity": "low",
+   "where": "Safety: blood thinners",
+   "problem": "The page doesn't say that lab work shows the blue pigment slows platelets. Jensen 2016 is about a pigment extract for 2 weeks.",
+   "fix": "Optional: add that lab tests hint at a mild effect, which is why to ask.",
+   "evidence_pmids": [
+    "16190625",
+    "27362442"
+   ]
+  },
+  {
+   "id": "F17",
+   "severity": "low",
+   "where": "Liver Injury: tests in shops elsewhere",
+   "problem": "Two useful surveys are missing: China, where 34 of 36 spirulina products had microcystins at low levels, and Germany, where only AFA products tested positive.",
+   "fix": "Add one line for each.",
+   "evidence_pmids": [
+    "18569007",
+    "23064102"
+   ]
+  },
+  {
+   "id": "F18",
+   "severity": "low",
+   "where": "Endurance",
+   "problem": "A Chinese trial in football players (Zhang 2023, extract, 8 weeks) that reported a gain is in Wei 2026 but not in our count.",
+   "fix": "Look at it if it can be opened. One more gain among 15 trials leaves D.",
+   "evidence_pmids": [
+    "42075102"
+   ]
+  },
+  {
+   "id": "F19",
+   "severity": "low",
+   "where": "copy: alias \"blue-green algae\"",
+   "problem": "It sends people looking for AFA to spirulina, while our own forms section says AFA is not the same thing.",
+   "fix": "Drop the alias. 7 others remain.",
+   "evidence_pmids": []
+  }
+ ],
+ "examine": [],
+ "overall": {
+  "accuracy": 7,
+  "clarity": 9,
+  "organization": 7,
+  "ready": "after fixes"
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Table 2 opened in full: 1 of 14 spirulina products was over the adult daily limit (104%), and 3 of 4 AFA products were (138%, 188%, 683%). Corrected in the row, groups, forms and myth, with the full-text quote (also c1, c2).",
+   "evidence_pmids": [
+    "28245621"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "partly",
+   "what": "Now says studies with about 1,000 pregnant women looked at hemoglobin, that the summaries don't cover harm, and to ask first; Niang, Gunawan and LactMed are cited (also c4). Worded with care: the 1,070 is everyone in those studies, and in the largest 460 of 920 took spirulina. Both papers' sites were blocked, so only abstracts were read.",
+   "evidence_pmids": [
+    "30000909"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Machowiec 2021 is now a source and Pinto-Leite 2025 a counter source, with Fu 2025, which also found no clear drop in the top number. The count is 5+, leaving out the trial with an expression of concern, which found no drop. B stays: small, moderate consistency (also c6, c7).",
+   "evidence_pmids": [
+    "34578932",
+    "40289965",
+    "40655486",
+    "40726022",
+    "35154670"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "The number line says the powder and tablet went over the limit for children only and the foods for adults too, and that the quick test can read high.",
+   "evidence_pmids": [
+    "37317149",
+    "37368655"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Says four batches first tested over the limit and came in lower on the more exact retest (also c3).",
+   "evidence_pmids": [
+    "37368655"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Quote replaced by the spirulina subgroup, SMD -0.39, read in full text. The text gives no range for it, and the row says so (also c8).",
+   "evidence_pmids": [
+    "42075102"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Count is 7: the 5 randomized trials in Hatami plus Karizi 2023 and Rezaiyan 2023. The reason says 3 of the 8 pooled weren't randomized. C holds.",
+   "evidence_pmids": [
+    "34178867",
+    "36598187"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "No trial in Lak's table has more than 2 arms, so 8 arms are at least 4 trials. Shown as 4+. C holds.",
+   "evidence_pmids": [
+    "40528207"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "partly",
+   "what": "Shown as 9+, not 11 or 10: one trial for the 56 people listed twice, and one for the trial with an expression of concern. Both leave-one-out results are given. C holds (also c9).",
+   "evidence_pmids": [
+    "40528207",
+    "35154670"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Took 13 (Fu 2025, full text, the same count for all three fats) instead of 'up to 20', so c10 and c11 are not used: 13 is the only count seen per fat. Rahnama 2023 is no longer cited. Letters hold.",
+   "evidence_pmids": [
+    "40655486",
+    "40953712"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "partly",
+   "what": "The two trials support a C, but no approved claim name fits, so it stays in proposed_claims. The name wanted is Hay Fever. No third trial was found.",
+   "evidence_pmids": [
+    "18343939",
+    "32773785"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "24 rows. Memory, Muscle Soreness and Artery Stiffness are now lines inside Cognition, Muscle Damage and Blood Pressure. IBS Symptoms and Quality of Life are out. Sleep, Appetite, Stress, Anxiety and Depression stay, because buyers search for them.",
+   "evidence_pmids": [
+    "36145090",
+    "33808079"
+   ]
+  },
+  {
+   "id": "F13",
+   "action": "partly",
+   "what": "Not changed here: greens-powder belongs to another writer, so the lead decides. Noted in unsure.",
+   "evidence_pmids": [
+    "40087772"
+   ]
+  },
+  {
+   "id": "F14",
+   "action": "fixed",
+   "what": "The row is folded into Blood Pressure, where the line says no clear change and gives Miczke only as a slight improvement in one small trial.",
+   "evidence_pmids": [
+    "26813468"
+   ]
+  },
+  {
+   "id": "F15",
+   "action": "fixed",
+   "what": "Names dermatomyositis and blistering skin disease as the five cases, and lupus as a precaution with no case found (also c5).",
+   "evidence_pmids": [
+    "40087772"
+   ]
+  },
+  {
+   "id": "F16",
+   "action": "fixed",
+   "what": "Worded as a caution: lab tests show the blue pigment slows the cells that clot blood, 2 weeks of an extract changed nothing in 24 people, and no case was found. PKU is worded the same way.",
+   "evidence_pmids": [
+    "16190625",
+    "27362442"
+   ]
+  },
+  {
+   "id": "F17",
+   "action": "fixed",
+   "what": "Added China (34 of 36 had the toxin, at low levels) and Germany (only AFA tested positive).",
+   "evidence_pmids": [
+    "18569007",
+    "23064102"
+   ]
+  },
+  {
+   "id": "F18",
+   "action": "disputed",
+   "what": "Not counted: it's a master's thesis we couldn't open, and Wei 2026 says only that power went up, with no comparison against the control group. One more gain would leave 10 of 15 with nothing, still D.",
+   "evidence_pmids": [
+    "42075102"
+   ]
+  },
+  {
+   "id": "F19",
+   "action": "fixed",
+   "what": "The alias is gone. Seven remain.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "Endurance",
+   "action": "disputed",
+   "what": "D stays, as the reviewer says: 10 of 14 trials found no gain, which the rubric calls none.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "Fatigue",
+   "action": "disputed",
+   "what": "D stays, as the reviewer says: 3 of 4 trials found no difference.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "Sleep Quality",
+   "action": "disputed",
+   "what": "D stays, as the reviewer says: 2 trials that disagree are too little research.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "Anxiety",
+   "action": "disputed",
+   "what": "D stays, as the reviewer says: 3 of 4 trials found no difference between groups.",
+   "evidence_pmids": [
+    "43200976"
+   ]
+  },
+  {
+   "id": "Memory",
+   "action": "fixed",
+   "what": "No longer a row. Its one trial is a line inside Cognition.",
+   "evidence_pmids": [
+    "36145090"
+   ]
+  },
+  {
+   "id": "Cognition",
+   "action": "disputed",
+   "what": "D stays. The memory trial is now counted here on its overall score, which didn't differ (+1.58 vs +1.49, p = 0.746), so 3 of 4 trials found nothing.",
+   "evidence_pmids": [
+    "36145090",
+    "36861852",
+    "43200976",
+    "41657534"
+   ]
+  },
+  {
+   "id": "IBS Symptoms",
+   "action": "fixed",
+   "what": "Row taken out: one small trial.",
+   "evidence_pmids": [
+    "40259354"
+   ]
+  }
+ ]
+}

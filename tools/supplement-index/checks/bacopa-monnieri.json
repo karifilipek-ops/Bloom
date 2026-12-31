@@ -1,0 +1,472 @@
+{
+ "slug": "bacopa-monnieri",
+ "checked": "2026-12-31",
+ "retracted": [],
+ "opened": [
+  {
+   "pmid": "33436817",
+   "doi": "10.1038/s41598-020-80045-2",
+   "how": "full_text",
+   "for": "memory, reaction time, side effects",
+   "confirms": true,
+   "note": "Table 2 numbers match. Also reports 13 vs 4 dropouts in Morgan 2010."
+  },
+  {
+   "pmid": "41575193",
+   "doi": "10.1093/ijnp/pyag003",
+   "how": "full_text",
+   "for": "memory, cognition, reaction time",
+   "confirms": true,
+   "note": "Pooled intervals and P values match."
+  },
+  {
+   "pmid": "20703343",
+   "doi": "10.4103/0019-5545.31555",
+   "how": "full_text",
+   "for": "memory",
+   "confirms": true,
+   "note": "Total score 57.4 to 70.2 vs 57.5 to 64.6 at 12 weeks; the table gives a between-group t of 4.98. 18 vs 17 completed."
+  },
+  {
+   "pmid": "33692683",
+   "doi": "10.3389/fnagi.2021.638109",
+   "how": "full_text",
+   "for": "reaction time, memory, mood",
+   "confirms": true,
+   "note": "387 vs 350 ms, P = 0.008; word recall P = 0.619 and 0.818; total mood P = 0.136."
+  },
+  {
+   "pmid": "27803728",
+   "doi": "10.1155/2016/4103423",
+   "how": "full_text",
+   "for": "memory",
+   "confirms": true,
+   "note": "2 of 10 tests; 28 vs 14 analysed."
+  },
+  {
+   "pmid": "34315377",
+   "doi": "10.2174/1570159X19666210726150432",
+   "how": "full_text",
+   "for": "side effects, extracts",
+   "confirms": true,
+   "note": "Palpitations 18% vs 8%, thirst 18% vs 8%, dry mouth 23% vs 16%."
+  },
+  {
+   "pmid": null,
+   "doi": null,
+   "how": "full_text",
+   "for": "moclobemide report (PMC10565488)",
+   "confirms": true,
+   "note": "Man aged 39, myocardial infarction. He also took other medicines."
+  },
+  {
+   "pmid": null,
+   "doi": null,
+   "how": "full_text",
+   "for": "who should ask a doctor (PMC12158153)",
+   "confirms": true,
+   "note": "Thyroid warning rests on a mouse study."
+  },
+  {
+   "pmid": "35041248",
+   "doi": "10.1002/ptr.7372",
+   "how": "abstract",
+   "for": "ADHD",
+   "confirms": true,
+   "note": "93 analysed; no behavior difference; p values match."
+  },
+  {
+   "pmid": "29204115",
+   "doi": "10.3389/fphar.2017.00678",
+   "how": "full_text",
+   "for": "ADHD",
+   "confirms": false,
+   "note": "Describes a second placebo-controlled ADHD trial, Negi 2000."
+  },
+  {
+   "pmid": "26633481",
+   "doi": "10.3390/nu7125507",
+   "how": "full_text",
+   "for": "ADHD dose",
+   "confirms": false,
+   "note": "Protocol gives 160 or 320 mg a day by weight."
+  },
+  {
+   "pmid": "40362791",
+   "doi": "10.3390/nu17091482",
+   "how": "full_text",
+   "for": "ADHD counter-evidence",
+   "confirms": true,
+   "note": "Counts the 2015 protocol as a completed trial; the page's criticism of it is fair."
+  },
+  {
+   "pmid": "33688125",
+   "doi": "10.4103/aian.AIAN_610_19",
+   "how": "abstract",
+   "for": "long-term use",
+   "confirms": false,
+   "note": "52-week trial against donepezil, not mentioned under safety."
+  },
+  {
+   "pmid": "35612544",
+   "doi": "10.2196/38542",
+   "how": "abstract",
+   "for": "Alzheimer's",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": "35765109",
+   "doi": "10.1186/s13256-022-03479-4",
+   "how": "abstract",
+   "for": "cevimeline report",
+   "confirms": true,
+   "note": "The product also held phosphatidylserine."
+  },
+  {
+   "pmid": "24566323",
+   "doi": "10.3390/molecules19022588",
+   "how": "abstract",
+   "for": "drug clearance",
+   "confirms": true,
+   "note": "Lab enzymes only."
+  },
+  {
+   "pmid": "12065164",
+   "doi": "10.1016/s0378-8741(02)00048-x",
+   "how": "abstract",
+   "for": "thyroid",
+   "confirms": true,
+   "note": "Male mice; T4 up 41%."
+  },
+  {
+   "pmid": "19041444",
+   "doi": "10.1016/j.contraception.2008.07.023",
+   "how": "abstract",
+   "for": "sperm",
+   "confirms": true,
+   "note": "Male mice; reversible."
+  },
+  {
+   "pmid": "37532919",
+   "doi": "10.1007/s11033-023-08653-5",
+   "how": "abstract",
+   "for": "product quality",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": "32236999",
+   "doi": "10.1002/ptr.6684",
+   "how": "abstract",
+   "for": "depression",
+   "confirms": true,
+   "note": "42 patients; add-on to citalopram, no placebo named."
+  },
+  {
+   "pmid": null,
+   "doi": "10.1002/ptr.5441",
+   "how": "abstract",
+   "for": "capsule dose",
+   "confirms": false,
+   "note": "Corrigendum: 160 mg, not 150 mg; 75% ethanol, not 50%."
+  },
+  {
+   "pmid": null,
+   "doi": null,
+   "how": "abstract",
+   "for": "long-term use, memory (Mandal 2011, OpenAlex W166354446)",
+   "confirms": false,
+   "note": "Placebo-controlled, 84 people, 750 mg caplet, 16 weeks."
+  },
+  {
+   "pmid": null,
+   "doi": "10.29011/2574-7762.000068",
+   "how": "abstract",
+   "for": "same-day effect (Eraiah 2024)",
+   "confirms": false,
+   "note": "Reports better concentration 3 hours after one dose; missing from the same-day group."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/adhd-symptoms/grade_reason",
+   "now": "The only proper trial found no change in behavior. The studies that look better had no placebo group.",
+   "should_be": "The one trial that tested behavior against placebo found no change. An older placebo trial in 36 children with ADHD reported better memory, but we couldn't open it to see whether it measured behavior.",
+   "why": "A second placebo-controlled trial of bacopa alone in children with ADHD exists.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "29204115",
+     "doi": "10.3389/fphar.2017.00678",
+     "quote": "A randomized, double-blind, placebo-controlled trial evaluating BM in 36 children with diagnosed attention deficit/hyperactivity disorder was conducted over a 16-week period (Negi et al., 2000)."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/adhd-symptoms/studies_basis",
+   "now": "One placebo-controlled trial of bacopa on its own. Other studies in children had no placebo group or used blends, so they aren't counted.",
+   "should_be": "One placebo-controlled trial of bacopa on its own that reports ADHD behavior. A second, from 2000, isn't counted because we know only its memory results. Other studies in children had no placebo group, used blends or didn't test ADHD.",
+   "why": "Same as c1.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "29204115",
+     "doi": "10.3389/fphar.2017.00678",
+     "quote": "A randomized, double-blind, placebo-controlled trial evaluating BM in 36 children with diagnosed attention deficit/hyperactivity disorder was conducted over a 16-week period (Negi et al., 2000)."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/adhd-symptoms/plain_english",
+   "now": "Bacopa hasn't been shown to help with ADHD. The one trial that compared it with placebo, in 93 boys, found no change in behavior. Don't use it in place of ADHD treatment, and talk to a pediatrician before giving it to a child.",
+   "should_be": "Bacopa hasn't been shown to help with ADHD. The one trial we found that tested behavior against placebo, in 93 boys, found no change. Don't use it in place of ADHD treatment, and talk to a pediatrician before giving it to a child.",
+   "why": "Same as c1.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "29204115",
+     "doi": "10.3389/fphar.2017.00678",
+     "quote": "A randomized, double-blind, placebo-controlled trial evaluating BM in 36 children with diagnosed attention deficit/hyperactivity disorder was conducted over a 16-week period (Negi et al., 2000)."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "myths/2/reality",
+   "now": "In the one trial that compared it with placebo, 93 boys showed no change in behavior after 14 weeks. The better-looking studies had no placebo group.",
+   "should_be": "In a placebo trial of 93 boys, behavior didn't change after 14 weeks. An older placebo trial in 36 children reported better memory, but that isn't the same as calmer or more focused behavior.",
+   "why": "Same as c1.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "29204115",
+     "doi": "10.3389/fphar.2017.00678",
+     "quote": "A randomized, double-blind, placebo-controlled trial evaluating BM in 36 children with diagnosed attention deficit/hyperactivity disorder was conducted over a 16-week period (Negi et al., 2000)."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "safety/upper_limit",
+   "now": "We found no official maximum. Trials in adults have used up to 600 mg of extract a day for 12 weeks without serious problems. We found no placebo trial longer than about 14 weeks, so long-term safety is unknown.",
+   "should_be": "We found no official maximum. Most trials in adults used up to 600 mg of extract a day for about 12 weeks without serious problems. The longest placebo trial we found gave a 750 mg caplet daily for 16 weeks. One small trial ran a year, but many people dropped out, so long-term safety is still largely unknown.",
+   "why": "A 16-week placebo trial and a 52-week trial exist.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": null,
+     "quote": "Bacopa caplets were given in a dose of one caplet (750 mg) daily for sixteen weeks."
+    },
+    {
+     "pmid": "33688125",
+     "doi": "10.4103/aian.AIAN_610_19",
+     "quote": "The study was terminated after 3 years and 9 months, after recruiting 34 patients, because of slow recruitment and a high dropout rate."
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "SAFETY: NIH LiverTox (PMID 38718157) and StatPearls (PMID 36943953) could only b",
+   "verdict": "matters",
+   "note": "Still open: PubMed's tool doesn't return either record and the Bookshelf page shows a browser check. The page makes no liver claim, so nothing on it is wrong."
+  },
+  {
+   "line": "SAFETY: no human thyroid trial found; the warning rests on one mouse study (Kar ",
+   "verdict": "settled",
+   "note": "Both mouse abstracts opened and match. The page says 'in male mice' for sperm."
+  },
+  {
+   "line": "SAFETY: no official maximum dose found (searched for Health Canada, EFSA and TGA",
+   "verdict": "accept",
+   "note": "The page says 'we found no official maximum', which is honest."
+  },
+  {
+   "line": "Abstract only because the publisher sites are blocked here: Eraiah 2024, Gowda 2",
+   "verdict": "accept",
+   "note": "Same sites blocked here. Morgan's stomach effects and dropouts are confirmed by two full-text reviews."
+  },
+  {
+   "line": "Lopresti 2021 measured DASS (stress, anxiety, depression), cortisol and a fatigu",
+   "verdict": "accept",
+   "note": "Not counting an unstated result follows the rubric. Neither letter would rise."
+  },
+  {
+   "line": "Stress could be argued to a D (three trials). Reaction Time could be argued to a",
+   "verdict": "accept",
+   "note": "Both letters follow the rubric: Stress is mixed (C); Reaction Time is none on the newest pooled results (D)."
+  },
+  {
+   "line": "Cortisol kept inside Stress: Eraiah and Gowda (one team) and Benson (one dose) a",
+   "verdict": "accept",
+   "note": "The page says it's a lab result, not a feeling."
+  },
+  {
+   "line": "Synapsa: only vendor pages say it is the same extract as CDRI 08, so the brand n",
+   "verdict": "accept",
+   "note": "Leaving the brand name out is right."
+  },
+  {
+   "line": "2015 corrigenda exist for Stough 2008, Benson 2014 and Downey 2013 (10.1002/ptr.",
+   "verdict": "settled",
+   "note": "5441 opened: Stough 2008 capsules held 160 mg, not 150. 5439 and 5440 were not opened. The Dutta corrigendum's PubMed record gives no details."
+  },
+  {
+   "line": "Hingorani 2012 (conference abstract, 20 adults) reports only change from baselin",
+   "verdict": "matters",
+   "note": "Mandal 2011 contradicts the '14 weeks' safety line and should be disclosed in the memory row. Hingorani is rightly left out."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.gavinpublishers.com",
+   "would_settle": "Eraiah 2024 same-day result and Gowda 2026 full results",
+   "matters": true
+  },
+  {
+   "url": "https://www.ncbi.nlm.nih.gov/books/",
+   "would_settle": "LiverTox and StatPearls wording on liver safety and interactions",
+   "matters": true
+  },
+  {
+   "url": "https://www.sciencedirect.com",
+   "would_settle": "Lopresti 2021 stress, anxiety, depression and fatigue results",
+   "matters": false
+  },
+  {
+   "url": "https://www.researchsquare.com",
+   "would_settle": "Kamkaew 2022 number of people",
+   "matters": false
+  },
+  {
+   "url": "https://www.mdpi.com",
+   "would_settle": "A second description of Negi 2000 (Singh 2013 review)",
+   "matters": false
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "F1",
+   "verdict": "partly",
+   "why": "The 2017 full text does describe a randomized, double-blind placebo trial in 36 children with ADHD (19 bacopa, 17 placebo), so 'only proper trial' had to go. But nobody here has seen that trial, so the page now says each time that a 2017 paper describes it. Count stays 1, letter stays D: under 4 trials either way.",
+   "evidence_pmids": [
+    "29204115",
+    "35041248"
+   ]
+  },
+  {
+   "id": "F2",
+   "verdict": "partly",
+   "why": "The year-long trial holds: full text gives 52 weeks against donepezil, 34 people, and 46.1% finishing on bacopa. The page now says they had Alzheimer's or memory problems. The 750 mg, 16-week sentence is removed: the trial has no DOI or PMID and no source on the page backs it. The page makes no 'longest trial' claim.",
+   "evidence_pmids": [
+    "33688125"
+   ]
+  },
+  {
+   "id": "F3",
+   "verdict": "partly",
+   "why": "The trial's index summary never says how bacopa did against placebo, so leaving it out is right. If counted as a win, Memory is 8 of 16 and still C, mixed. The page now says only that a few trials with unclear summaries are left out; the details sit in the notes for the owner. The dosing line is fixed.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F4",
+   "verdict": "confirmed",
+   "why": "The 2024 summary reports better concentration 3 hours after one dose. It is in the same-day group and the myth, marked as summary only.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F5",
+   "verdict": "confirmed",
+   "why": "Quotes swapped and checked against the full texts of Brimson, McPhee, Kumar and Peth-Nui and the Delfan abstract. Each now speaks to its own row.",
+   "evidence_pmids": [
+    "33436817",
+    "27803728",
+    "33692683",
+    "23320031",
+    "38538390"
+   ]
+  },
+  {
+   "id": "F6",
+   "verdict": "confirmed",
+   "why": "Both 450 mg results are in the BacoMind entry, with the ages. Abstracts opened for both.",
+   "evidence_pmids": [
+    "23354535"
+   ]
+  },
+  {
+   "id": "F7",
+   "verdict": "confirmed",
+   "why": "Two full-text reviews give 13 dropouts on bacopa and 9 due to side effects; Brimson gives 4 on placebo.",
+   "evidence_pmids": [
+    "33436817",
+    "34315377",
+    "20590480"
+   ]
+  },
+  {
+   "id": "F8",
+   "verdict": "confirmed",
+   "why": "The corrigendum says 160 mg a capsule. The protocol gives 160 mg a day at 20 to 35 kg and 320 mg above that. Both are on the page, and the dose is marked as the planned one.",
+   "evidence_pmids": [
+    "26633481"
+   ]
+  },
+  {
+   "id": "lead-note",
+   "verdict": "confirmed",
+   "why": "Searched again for longer trials, missed bacopa-only placebo trials and new pooled reviews. Nothing new to count. The remaining 'we found no' lines (adults with ADHD, brand against brand, time of day, sperm in men) hold. All blind letters equal ours, and I worked each one out from the rubric: all hold.",
+   "evidence_pmids": [
+    "42359794",
+    "22390677"
+   ]
+  },
+  {
+   "id": "c1",
+   "verdict": "partly",
+   "why": "Right in substance. Reworded so the older trial is credited to the 2017 paper that describes it.",
+   "evidence_pmids": [
+    "29204115"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "partly",
+   "why": "Same reason as c1. Count stays 1.",
+   "evidence_pmids": [
+    "29204115"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "The abstract gives 93 analyzed and no behavior difference. 'We found' is honest wording.",
+   "evidence_pmids": [
+    "35041248"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "partly",
+   "why": "Same reason as c1.",
+   "evidence_pmids": [
+    "29204115",
+    "35041248"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "partly",
+   "why": "The year-long trial stays; the 750 mg, 16-week trial goes, because a visitor can't check it anywhere.",
+   "evidence_pmids": [
+    "33688125"
+   ]
+  }
+ ]
+}

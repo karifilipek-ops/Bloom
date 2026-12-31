@@ -1,0 +1,383 @@
+{
+ "slug": "carbohydrate-powder",
+ "reviewed": "2026-12-31",
+ "blind_grades": [
+  {
+   "claim": "Endurance",
+   "ours": "B",
+   "mine": "B",
+   "my_effect": "small, improves; moderate consistency; some concerns",
+   "my_studies": 136,
+   "why_if_different": "Letter agrees. The brief had already told me \"B on 136 trials\", so this grade was not fully blind. Effect word differs: they say moderate, I say small overall (0.43, below the 0.5 line; plain time trials 2.0%, at the 2% line and not clearly past it), and borderline moderate for 2 to 4 hours (0.51)."
+  },
+  {
+   "claim": "Recovery",
+   "ours": "B",
+   "mine": "B",
+   "my_effect": "moderate, improves; moderate consistency; some concerns (A arguable: 4.0% [3.2-4.7], 45 trials)",
+   "my_studies": 45,
+   "why_if_different": "Agrees."
+  },
+  {
+   "claim": "Muscle Endurance",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed; low consistency; some concerns (pooled 0.61 [0.11,1.11] against 13 of 19 null)",
+   "my_studies": 19,
+   "why_if_different": "Agrees. My count was only the 19 trials in one review; their hand list is longer and better."
+  },
+  {
+   "claim": "Fatigue",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed; low consistency; some concerns (about a third of trials clearly lower, but a pooled drop exists, so not 'none')",
+   "my_studies": 45,
+   "why_if_different": "Letter agrees. The count is too low: see f3."
+  },
+  {
+   "claim": "Sprint Performance",
+   "ours": "C",
+   "mine": "D",
+   "my_effect": "none; about two thirds of trials found nothing and no pooled benefit (close call with mixed, C)",
+   "my_studies": 40,
+   "why_if_different": "They have C (mixed), I had D (none) as a close call. By their list 24 of 43 (56%) are null; adding the nulls I found makes it 26 of 45 (58%). That is short of \"about two thirds\", so C follows from the rubric. I accept C."
+  },
+  {
+   "claim": "Cognition",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed; low consistency; serious concerns",
+   "my_studies": 37,
+   "why_if_different": "Agrees."
+  },
+  {
+   "claim": "Muscle Strength",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 8,
+   "why_if_different": "Agrees; their count is fuller than mine."
+  },
+  {
+   "claim": "Muscle Mass",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none (pooled 0.15, p=0.23)",
+   "my_studies": 5,
+   "why_if_different": "Agrees; their count is fuller than mine."
+  },
+  {
+   "claim": "Mood",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 31,
+   "why_if_different": "Agrees."
+  },
+  {
+   "claim": "Respiratory Infections",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 2,
+   "why_if_different": "Agrees."
+  }
+ ],
+ "visitor_conclusion": "Worth it if I go hard for well over an hour, or have two hard sessions within a few hours. Not worth it for a normal lifting session after a meal, and it won't build muscle or raise my max. If I have any kind of diabetes I should ask my doctor first.",
+ "right_conclusion": true,
+ "findings": [
+  {
+   "id": "f1",
+   "severity": "high",
+   "where": "safety/interactions",
+   "problem": "Only insulin is named. Sulfonylureas and meglitinides also cause lows during exercise, and people on them are not told. People on acarbose are not told that sugar-based or starch-based products work slowly for a low: they need pure glucose. A gel or maltodextrin powder is exactly what such a person might reach for.",
+   "fix": "Use the text in change c1 of the check file. Both facts have DOI sources, so the open \"unsure\" line on acarbose can close.",
+   "evidence_pmids": [
+    "35029593",
+    "41358894"
+   ]
+  },
+  {
+   "id": "f2",
+   "severity": "high",
+   "where": "safety/talk_to_clinician_first",
+   "problem": "Nothing on pregnancy or gestational diabetes, and nothing for a parent of a toddler. Chews are a choking risk and added sugar is advised against under age 2. All of it can be cited with a DOI.",
+   "fix": "Use the text in change c2 of the check file.",
+   "evidence_pmids": [
+    "41358885",
+    "20176668",
+    "27550974"
+   ]
+  },
+  {
+   "id": "f3",
+   "severity": "high",
+   "where": "rows/fatigue",
+   "problem": "The hand count (13 benefit, 1 split, 35 none, 49 in all) leaves out at least 17 trials whose PubMed abstract gives the result: 5 where effort felt easier (MaClaren 2000 and Dobbin 2022, which are already on the Sprint list, Wilber 1992, Martinez-Lagunas 2010, Abdioglu 2025) and 12 with no difference. \"13 of 49 trials\" is shown to visitors as if it were the whole record. The letter does not move: 18 of 66 helped and 47 found nothing, but the 136-study review ties carbs to lower felt effort, so \"none\" would be wrong.",
+   "fix": "Count 66 (18 benefit, 1 split, 47 none), set studies_min to true so the page shows \"66+\", and update every sentence with 13, 35 or 49.",
+   "evidence_pmids": [
+    "11083133",
+    "35045098",
+    "1299501",
+    "19924010",
+    "40727690",
+    "2233201",
+    "1406180",
+    "20308695",
+    "3431377",
+    "30739166",
+    "28483560",
+    "32722454",
+    "34044858",
+    "18059578",
+    "21913140",
+    "23860288",
+    "41749472"
+   ]
+  },
+  {
+   "id": "f4",
+   "severity": "medium",
+   "where": "safety/upper_limit",
+   "problem": "The added-sugar advice is quoted from the 2015 to 2020 US guidelines, two editions ago, through a paper on school meals. A new edition came out in January 2026 and limits added sugar per meal and per product.",
+   "fix": "Drop the 10% and 50 g line and use change c4. The exact per-meal gram figure was only seen in news coverage, so leave the number out until the official text can be opened.",
+   "evidence_pmids": [
+    "42885610",
+    "41887332",
+    "33573299"
+   ]
+  },
+  {
+   "id": "f5",
+   "severity": "medium",
+   "where": "rows/endurance/effect",
+   "problem": "\"Moderate\" does not follow from the page's own numbers. The overall effect is 0.43, under the 0.5 line, and plain time trials improve 2.0%, which is at the 2% line and does not clearly pass it. Only 2 to 4 hours reaches 0.51. The letter B is right either way, since consistency is moderate and the effect fades under an hour.",
+   "fix": "Set effect to small and keep \"works best at 1 to 4 hours\" in groups. Not an A for longer efforts: 0.51 only just touches the line, every study had some risk of bias, and over 4 hours the effect could be zero.",
+   "evidence_pmids": [
+    "34959776",
+    "21411610"
+   ]
+  },
+  {
+   "id": "f6",
+   "severity": "medium",
+   "where": "rows/endurance/groups Hot weather",
+   "problem": "Rests on one review (5 of 9 trials). A 2026 meta-analysis of 21 studies at 22 C or hotter found a clear endurance gain, g 0.45 (0.26 to 0.64), and is not on the page. The page undersells carbs in the heat.",
+   "fix": "Use change c5.",
+   "evidence_pmids": [
+    "42884651",
+    "42105255"
+   ]
+  },
+  {
+   "id": "f7",
+   "severity": "medium",
+   "where": "rows/sprint_performance",
+   "problem": "The count is incomplete. Two null trials with sprint results in the abstract are missing (Andrade-Souza 2015, Finn 2004), and the free review we cite names more. That review was read only as an abstract, though its full text is free and sums the field up: no benefit in 10 of 12 soccer, rugby and hockey studies, benefit in 3 of 4 basketball studies.",
+   "fix": "Count 45 (13, 6, 26), set studies_min to true, and add the review's tally. C still holds, narrowly.",
+   "evidence_pmids": [
+    "25884315",
+    "15142030",
+    "26184303"
+   ]
+  },
+  {
+   "id": "f8",
+   "severity": "medium",
+   "where": "rows/muscle_endurance",
+   "problem": "Two trials that the cited King 2022 review reports are missing: Bird 2013 (benefit) and Aoki (no extra reps; it is on the Muscle Strength list but not here).",
+   "fix": "Count 27 (8 benefit, 3 split, 16 none). C holds.",
+   "evidence_pmids": [
+    "35809162"
+   ]
+  },
+  {
+   "id": "f9",
+   "severity": "low",
+   "where": "rows/muscle_endurance/counter_evidence",
+   "problem": "\"In a review of 19 studies, no trial that matched calories favored carbs\" sounds like many trials. The review says only one of those 19 studies was matched for calories overall, with two more comparisons against protein.",
+   "fix": "Say \"none of the 3 comparisons that matched calories favored carbs\".",
+   "evidence_pmids": [
+    "35215506"
+   ]
+  },
+  {
+   "id": "f10",
+   "severity": "low",
+   "where": "rows/endurance/sources",
+   "problem": "A review of 88 crossover trials (Vandenbogaerde 2011) is in the search log but not on the page. It found anything from about 6% better to about 2% worse, which is a useful honest range.",
+   "fix": "Optional: add it to the counter-evidence.",
+   "evidence_pmids": [
+    "21846165"
+   ]
+  },
+  {
+   "id": "f11",
+   "severity": "low",
+   "where": "copy/dose_note",
+   "problem": "Names insulin and diabetes only.",
+   "fix": "Optional: \"If you take insulin or a diabetes pill, or have any kind of diabetes, plan carbs with your care team...\"",
+   "evidence_pmids": [
+    "35029593"
+   ]
+  },
+  {
+   "id": "f12",
+   "severity": "low",
+   "where": "rows/fatigue and sprint_performance studies_basis",
+   "problem": "Several of the winning trials compared a carb and electrolyte drink with plain or flavored water, so a little of the gain could be the salts. The caffeine and protein trials on the lists did have a carbs-only arm, so none of them leaked in.",
+   "fix": "Add half a sentence: \"Some of the drinks also had electrolytes.\"",
+   "evidence_pmids": [
+    "17986904",
+    "16960527"
+   ]
+  }
+ ],
+ "examine": [],
+ "overall": {
+  "accuracy": 8,
+  "clarity": 9,
+  "organization": 9,
+  "ready": false
+ },
+ "resolutions": [
+  {
+   "id": "f1",
+   "action": "fixed",
+   "what": "Interactions now names insulin, sulfonylureas and meglitinides, and tells people on acarbose to treat a low with plain glucose. Miglitol added: its label couldn't be opened, so it rests on the drug class and a trial where it blunted the rise from a table sugar drink.",
+   "evidence_pmids": [
+    "35029593",
+    "41358894",
+    "3286212",
+    "1884880"
+   ]
+  },
+  {
+   "id": "f2",
+   "action": "fixed",
+   "what": "Added diabetes in pregnancy, a line that no studies of these products for exercise in pregnancy were found, and gels and chews for toddlers (choking, no added sugar before age 2).",
+   "evidence_pmids": [
+    "41358885",
+    "20176668",
+    "27550974"
+   ]
+  },
+  {
+   "id": "f3",
+   "action": "fixed",
+   "what": "All 17 trials checked and added. A second aimed search found more, so the count is now 94: 26 benefit, 4 split, 64 none, shown as 94+. That is 68% null, past two thirds. It stays mixed and C because the 136-study review reports a clear pooled drop in felt effort; its size couldn't be opened.",
+   "evidence_pmids": [
+    "37449467",
+    "41262729",
+    "11083133",
+    "1299501",
+    "19924010",
+    "40727690",
+    "35045098"
+   ]
+  },
+  {
+   "id": "f4",
+   "action": "fixed",
+   "what": "The 10% and 50 g line and its source are gone. The page now cites the January 2026 guidelines for limiting added sugar at each meal, with no gram figure.",
+   "evidence_pmids": [
+    "42885610",
+    "41887332"
+   ]
+  },
+  {
+   "id": "f5",
+   "action": "fixed",
+   "what": "Effect set to small, B kept. The grade reason now says it works best for efforts of 1 to 4 hours.",
+   "evidence_pmids": [
+    "34959776",
+    "21411610"
+   ]
+  },
+  {
+   "id": "f6",
+   "action": "partly",
+   "what": "Added, but with 15 studies, not 21: the endurance result (g 0.45) rests on 15 of the 21, with low certainty and a prediction interval that crosses zero. The page says the authors call the evidence weak.",
+   "evidence_pmids": [
+    "42884651",
+    "42105255"
+   ]
+  },
+  {
+   "id": "f7",
+   "action": "fixed",
+   "what": "Both trials added, Baker 2015 read in full and its tally shown, with the authors' Gatorade jobs noted. Eight more trials found, so the count is 53: 14 benefit, 6 split, 33 none, shown as 53+. 62% null, so C holds narrowly.",
+   "evidence_pmids": [
+    "25884315",
+    "15142030",
+    "26184303",
+    "17693688",
+    "23702257",
+    "17596779",
+    "22616569",
+    "21801118",
+    "25029675",
+    "22107883",
+    "41618893"
+   ]
+  },
+  {
+   "id": "f8",
+   "action": "fixed",
+   "what": "Bird 2013 and Aoki confirmed in King 2022 and added: 27 trials, 8 benefit, 3 split, 16 none. C holds.",
+   "evidence_pmids": [
+    "35809162"
+   ]
+  },
+  {
+   "id": "f9",
+   "action": "fixed",
+   "what": "Now says none of the 3 comparisons that matched calories favored carbs, as the review states.",
+   "evidence_pmids": [
+    "35215506"
+   ]
+  },
+  {
+   "id": "f10",
+   "action": "fixed",
+   "what": "Added to the Endurance counter-evidence.",
+   "evidence_pmids": [
+    "21846165"
+   ]
+  },
+  {
+   "id": "f11",
+   "action": "fixed",
+   "what": "The dose note now covers insulin, diabetes pills and any kind of diabetes.",
+   "evidence_pmids": [
+    "35029593"
+   ]
+  },
+  {
+   "id": "f12",
+   "action": "fixed",
+   "what": "Added to how both rows were counted: some of the drinks also had electrolytes.",
+   "evidence_pmids": [
+    "17986904",
+    "16960527"
+   ]
+  },
+  {
+   "id": "Endurance",
+   "action": "fixed",
+   "what": "Same letter (B). Effect word changed from moderate to small.",
+   "evidence_pmids": [
+    "34959776",
+    "21411610"
+   ]
+  },
+  {
+   "id": "Sprint Performance",
+   "action": "disputed",
+   "what": "Kept at C, which the reviewer accepted. 33 of 53 trials (62%) found nothing, short of two thirds, and 14 found a benefit, so mixed fits better than none.",
+   "evidence_pmids": [
+    "26184303"
+   ]
+  }
+ ]
+}

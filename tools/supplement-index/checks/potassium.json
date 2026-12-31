@@ -1,0 +1,493 @@
+{
+ "slug": "potassium",
+ "checked": "2026-12-31",
+ "retracted": [],
+ "opened": [
+  {
+   "pmid": "39809248",
+   "doi": "10.1159/000543385",
+   "how": "full_text",
+   "for": "which drugs raise potassium; whether trimethoprim belongs in the interactions list",
+   "confirms": false,
+   "note": "Full text names drugs the page leaves out. Table of causes: 'Potassium sparing diuretics (e.g., amiloride and triamterene) Trimethoprim Pentamidine'; the text adds 'certain antibiotics (such as trimethoprim-sulfamethoxazole), and heparin'."
+  },
+  {
+   "pmid": "41871357",
+   "doi": "10.7326/ANNALS-25-04452",
+   "how": "abstract",
+   "for": "a newer or larger review of citrate for stone recurrence",
+   "confirms": false,
+   "note": "AHRQ systematic review, searched to December 2025, 31 studies: 'alkali treatment ... may reduce stone recurrence (low SOE)'. Newer and larger than Cochrane 2015 and not cited on the page."
+  },
+  {
+   "pmid": "40891477",
+   "doi": "10.23736/S2724-6051.25.06296-2",
+   "how": "abstract",
+   "for": "second check on the stones effect size",
+   "confirms": true,
+   "note": "Umbrella review 2025: 'The use of potassium citrate was able to prevent the risk of nephrolithiasis recurrence of 79%, supported by a high level of evidence.' Direction agrees with the page; certainty disagrees with Asher 2026."
+  },
+  {
+   "pmid": "27455317",
+   "doi": "10.3390/nu8070444",
+   "how": "full_text",
+   "for": "why a 99 mg pill cannot cover the daily need",
+   "confirms": true,
+   "note": "'Recommended adequate intakes for potassium were set ... at 4700 mg/day'; average US intake 2591 mg/day; only about 3% of adults meet it; supplements 'less attractive' because the quantity needed is large and the compounds bitter. It does not state the 99 mg rule."
+  },
+  {
+   "pmid": "32500831",
+   "doi": "10.1161/JAHA.119.015719",
+   "how": "full_text",
+   "for": "the blood pressure numbers and whether salt intake changes them",
+   "confirms": true,
+   "note": "Numbers on the page match. The full text also reports the effect much weaker in the lowest sodium category, under about 3,000 mg/day, which the row has no group for."
+  },
+  {
+   "pmid": "42960746",
+   "doi": "10.1161/JAHA.125.048590",
+   "how": "full_text",
+   "for": "the untreated-hypertension figures and the side-effect rate",
+   "confirms": true,
+   "note": "5.3 and 4.5 mmHg clinic, 2.8 mmHg over 24 hours, 19 trials, 803 people, adverse events 12.8% versus 3.2%: all match the page."
+  },
+  {
+   "pmid": "27566636",
+   "doi": "10.1136/bmjopen-2016-011716",
+   "how": "full_text",
+   "for": "the serum potassium rise and what happens after a large single dose",
+   "confirms": true,
+   "note": "+0.14 mmol/L matches. The same paper records overdoses up to 723 mmol in a day and two fatal cases at 8.9 and 10.8 mmol/L, which the page does not use as a warning."
+  },
+  {
+   "pmid": "29588531",
+   "doi": "10.1038/s41430-018-0154-6",
+   "how": "abstract",
+   "for": "severe hyperkalaemia from supplements in people with normal kidneys",
+   "confirms": true,
+   "note": "Supports the page's 8.2 mEq/L figure and the 'no warning signs' line; 17 of 44 episodes were in people with normal kidney function and 3 died."
+  },
+  {
+   "pmid": "26439475",
+   "doi": "10.1002/14651858.CD010057.pub2",
+   "how": "abstract",
+   "for": "the stones effect, trial count and dropout risk",
+   "confirms": true,
+   "note": "'New stone formation was significantly lower with citrate therapy compared to control (7 studies, 324 participants: RR 0.26, 95% CI 0.10 to 0.68)' and dropouts RR 4.45. The row's 477 is the number randomized, which the page does not explain."
+  },
+  {
+   "pmid": "15031331",
+   "doi": "10.1093/ndt/gfh102",
+   "how": "abstract",
+   "for": "checking 'we found no trial' for cramps",
+   "confirms": true,
+   "note": "Dialysate composition consensus, not a potassium supplement cramp trial. The page's 'no trial' statement stands."
+  },
+  {
+   "pmid": "38131124",
+   "doi": "10.1080/15502783.2023.2296888",
+   "how": "abstract",
+   "for": "checking 'we found no trial' for cramps",
+   "confirms": true,
+   "note": "Multi-ingredient amino acid and electrolyte drink versus a sports drink and water: cramping differed, but potassium was not tested on its own, so it is not a potassium cramp trial."
+  },
+  {
+   "pmid": "23440542",
+   "doi": "10.1177/0004563212474551",
+   "how": "abstract",
+   "for": "checking 'we found no trial' for cramps",
+   "confirms": true,
+   "note": "Single case report of hypokalaemia from hidden furosemide use. Not a cramp trial."
+  },
+  {
+   "pmid": "",
+   "doi": "",
+   "how": "full_text",
+   "for": "whether potassium citrate at the doses that worked is a prescription medicine, and what its own label warns",
+   "confirms": false,
+   "note": "DailyMed, Urocit-K potassium citrate extended-release tablets, Mission Pharmacal, setid 72cdea1b-2240-41db-987d-86d5c6aaa978, opened this session: 'Rx only', 'Category: HUMAN PRESCRIPTION DRUG LABEL', 5 mEq (540 mg), 10 mEq (1080 mg), 15 mEq (1620 mg), start 30 mEq/day (mild to moderate) or 60 mEq/day (severe), contraindicated in renal insufficiency and with triamterene, spironolactone or amiloride, taken with meals. No DOI or PMID. The page never says prescription."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "safety/interactions",
+   "kind": "warning",
+   "now": "Some blood pressure and heart medicines raise potassium: lisinopril and similar pills, losartan and similar pills, and the water pills spironolactone, eplerenone, triamterene and amiloride.",
+   "should_be": "Some blood pressure and heart medicines raise potassium: lisinopril and similar pills, losartan and similar pills, and the water pills spironolactone, eplerenone, triamterene and amiloride. So does the antibiotic trimethoprim, sold on its own or with sulfamethoxazole.",
+   "why": "The page's own source lists trimethoprim with the potassium-sparing diuretics as a cause of high potassium, and it is a common short-course antibiotic a reader can be taking without thinking about it. It is the one drug class the page misses.",
+   "evidence": [
+    {
+     "pmid": "39809248",
+     "doi": "10.1159/000543385",
+     "quote": "Potassium sparing diuretics (e.g., amiloride and triamterene) Trimethoprim Pentamidine"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/high-potassium/groups/On lisinopril, losartan, spironolactone or a similar medicine",
+   "kind": "warning",
+   "now": "Ask first. These raise potassium too, and people taking them have ended up in the hospital after adding potassium pills or a salt substitute.",
+   "should_be": "Ask first. These raise potassium too, and so does the antibiotic trimethoprim, and people taking them have ended up in the hospital after adding potassium pills or a salt substitute.",
+   "why": "Same source, same gap: the row's drug group should name trimethoprim where a reader will see it.",
+   "evidence": [
+    {
+     "pmid": "39809248",
+     "doi": "10.1159/000543385",
+     "quote": "certain antibiotics (such as trimethoprim-sulfamethoxazole), and heparin"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/hydration/direction",
+   "kind": "wording",
+   "now": "improves",
+   "should_be": "neutral",
+   "why": "The row's own text says potassium is not what hydrates, its four counted trials are one benefit, one split, one worse and one null, and the 2026 review of 32 drink studies credits sodium. 'improves' reads as a reason to buy. The grade stays C under the rubric; effect 'none' with direction 'neutral' (D) is also defensible.",
+   "evidence": []
+  },
+  {
+   "id": "c4",
+   "where": "rows/kidney-stones/sources",
+   "kind": "source",
+   "now": "Phillips 2015 (Cochrane) and Fink 2013",
+   "should_be": "add Asher 2026, PMID 41871357, doi 10.7326/ANNALS-25-04452, Annals of Internal Medicine, systematic review, abstract",
+   "why": "It is newer and larger than both (31 studies, searched to December 2025) and rates the alkali evidence low strength, which a reader of 'consistency: high' would want to know.",
+   "evidence": [
+    {
+     "pmid": "41871357",
+     "doi": "10.7326/ANNALS-25-04452",
+     "quote": "increased water intake; a diet with normal to high calcium, low protein, and low sodium; thiazides; alkali treatment; and allopurinol may reduce stone recurrence (low SOE)"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows/kidney-stones/studies_basis",
+   "kind": "count",
+   "now": "Cochrane review (Phillips 2015): 7 randomized trials of citrate salts.",
+   "should_be": "Cochrane review (Phillips 2015): 7 randomized trials of citrate salts, 477 people randomized in all, 324 of them in the new-stone count.",
+   "why": "The row shows 477 participants beside a quoted result for '7 trials, 324 people', with nothing to say why the two differ.",
+   "evidence": [
+    {
+     "pmid": "26439475",
+     "doi": "10.1002/14651858.CD010057.pub2",
+     "quote": "New stone formation was significantly lower with citrate therapy compared to control (7 studies, 324 participants: RR 0.26, 95% CI 0.10 to 0.68)."
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Counting rule: every row counts potassium salts taken as a pill, capsule, powder",
+   "verdict": "settled",
+   "note": "The rule matches the rubric and is applied consistently; salt substitutes and food stay in groups with their own numbers everywhere I checked."
+  },
+  {
+   "line": "Kidney Stones: Cochrane pools all citrate salts. Only 3 of the 7 trials (247 peo",
+   "verdict": "accept",
+   "note": "All 7 gave a potassium citrate salt against no citrate, so 7 is a fair reading of 'the supplement itself' and B follows. My blind grade was C on the strict reading; I do not press it. What the row must add is that this dose is a prescription drug."
+  },
+  {
+   "line": "Kidney Stones: Cicerello 1994 also had 30 people with infection stones, who aren",
+   "verdict": "settled",
+   "note": "Leaving them out of the 477 is the cautious choice and does not change the letter."
+  },
+  {
+   "line": "Bone Density: the fifth trial is the California bicarbonate trial, which we only",
+   "verdict": "accept",
+   "note": "Disclosed honestly, and the row is C either way. Jehle 2006 comparing citrate with chloride is noted, which is the point that matters."
+  },
+  {
+   "line": "Blood Flow: Dreier 2020 tested small arteries taken by biopsy, not an arm ultras",
+   "verdict": "settled",
+   "note": "Stated and the grade is unchanged with or without it."
+  },
+  {
+   "line": "Hydration: no cut-off in the rubric. Pérez-Idárraga 2014 is counted as split bec",
+   "verdict": "matters",
+   "note": "Not the counting, the direction: with one benefit, one split, one worse and one null, direction 'improves' contradicts the row's own words. See change c3."
+  },
+  {
+   "line": "Stomach Bleeding: head count adds Sinar 120, McMahon 225 plus 18, Lech 16, Alsop",
+   "verdict": "settled",
+   "note": "The arithmetic holds at 499 and including the two null placebo-controlled trials is what makes consistency 'low' honest."
+  },
+  {
+   "line": "Take with meals and a full glass of water, swallow whole, no more than 20 mEq at",
+   "verdict": "accept",
+   "note": "I opened the potassium citrate label this session and it agrees on meals and on the triamterene, spironolactone and amiloride contraindication, so the label-based advice is sound even though DailyMed carries no PMID. Same handling is fine."
+  },
+  {
+   "line": "The NIH potassium page refused to open (403). That US pills are usually 99 mg or",
+   "verdict": "accept",
+   "note": "It refused for me too (403). The 3,400 and 2,600 mg goals are safely sourced to Filippini; Stone 2016 full text adds the 4,700 mg adequate intake and 2,591 mg average intake if a second source is wanted."
+  },
+  {
+   "line": "SAFETY: search summaries say the 99 mg habit traces to an FDA rule asking for a ",
+   "verdict": "accept",
+   "note": "Still unsourced after my own attempts: ecfr.gov and accessdata.fda.gov do not resolve in this session. Leaving the reason off the page is the right call until a source opens."
+  },
+  {
+   "line": "SAFETY: the page says we didn't find an official upper limit. The US, European a",
+   "verdict": "accept",
+   "note": "I could not open an official page either. The wording as written claims nothing it cannot support and adds 'That doesn't make big doses safe', which is the important part."
+  },
+  {
+   "line": "SAFETY: WHO's January 2025 guideline suggests potassium salt substitutes for adu",
+   "verdict": "accept",
+   "note": "Keeping it off the page while it rests on search summaries is right. The same caution (not for kidney problems) is already on the page from opened sources."
+  },
+  {
+   "line": "Corrections: Dreier 2020 (corrected 2021) and Fink 2013 (corrected 2013) have pu",
+   "verdict": "settled",
+   "note": "I re-ran the retraction database and a PubMed retraction and expression-of-concern search for potassium and citrate: no overlap with the 70 PMIDs this page cites."
+  },
+  {
+   "line": "Mullen 1990, Barden 1986, Matthesen 2012 and Richards 1984 are single trials wit",
+   "verdict": "settled",
+   "note": "Null trials inside the pooled 32 are disclosed in counter_evidence, which is where they belong."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-201/subpart-G/section-201.306",
+   "would_settle": "why US potassium pills hold only 99 mg: whether 21 CFR 201.306 is a warning rule rather than a legal cap",
+   "matters": false
+  },
+  {
+   "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfcfr/CFRSearch.cfm?fr=201.306",
+   "would_settle": "the same rule, from the FDA's own copy; the host does not resolve in this session",
+   "matters": false
+  },
+  {
+   "url": "https://ods.od.nih.gov/factsheets/Potassium-HealthProfessional/",
+   "would_settle": "whether a tolerable upper intake level for potassium exists, and the 99 mg supplement limit; returns 403",
+   "matters": false
+  },
+  {
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK545428/",
+   "would_settle": "the National Academies statement that no upper limit was set; serves a captcha",
+   "matters": false
+  }
+ ],
+ "grades": "All ten letters hold. Kidney Stones B stands only on counting all 7 citrate-salt trials, which the file discloses; on plain potassium citrate alone it is 3 trials and a C, and either way the row must say the dose is a prescription medicine. Hydration keeps C but its direction should be neutral, not improves.",
+ "decisions": [
+  {
+   "id": "F1",
+   "verdict": "confirmed",
+   "why": "Kreitzer's full text lists trimethoprim, heparin, cyclosporine and tacrolimus as causes. All are on the page, in the interactions and in a High Potassium group. Same table lists beta blockers and verapamil, which I added.",
+   "evidence_pmids": [
+    "39809248",
+    "21911446"
+   ]
+  },
+  {
+   "id": "F2",
+   "verdict": "confirmed",
+   "why": "The Urocit-K label is Rx only and starts at 30 or 60 mEq a day. The row's subtitle, first sentence, dose and form all say prescription.",
+   "evidence_pmids": [
+    "26439475",
+    "8230497"
+   ]
+  },
+  {
+   "id": "F3",
+   "verdict": "confirmed",
+   "why": "Cappuccio lists two fatal overdoses and Te Dorsthorst three deaths in people without kidney trouble. 'Never several at once' is in the High Potassium row, the upper limit and the card. I added: go to the ER after swallowing a lot at once even if you feel fine, since the label and Batra say dangerous levels often cause no symptoms.",
+   "evidence_pmids": [
+    "27566636",
+    "29588531",
+    "27924248"
+   ]
+  },
+  {
+   "id": "F4",
+   "verdict": "confirmed",
+   "why": "Asher 2026 (low strength) and Veronese 2025 (high) are both cited, and consistency is moderate. Middle ground, some concerns, is fair.",
+   "evidence_pmids": [
+    "41871357",
+    "40891477"
+   ]
+  },
+  {
+   "id": "F5",
+   "verdict": "partly",
+   "why": "The salt numbers match Aburto, but Aburto says the difference wasn't significant. The group opened with 'The biggest drop'. Reworded to 'Might help more, but that isn't proven', with the numbers after it.",
+   "evidence_pmids": [
+    "23558164",
+    "32500831"
+   ]
+  },
+  {
+   "id": "F6",
+   "verdict": "confirmed",
+   "why": "One benefit, one split, one worse, one none. Direction is neutral in the file.",
+   "evidence_pmids": [
+    "8001531",
+    "25017113",
+    "3732259",
+    "7138632"
+   ]
+  },
+  {
+   "id": "F7",
+   "verdict": "confirmed",
+   "why": "Both head counts are explained in studies_basis and match Cochrane.",
+   "evidence_pmids": [
+    "26439475"
+   ]
+  },
+  {
+   "id": "F8",
+   "verdict": "confirmed",
+   "why": "The pooled figure is named as D'Elia's own set.",
+   "evidence_pmids": [
+    "36839211"
+   ]
+  },
+  {
+   "id": "F9",
+   "verdict": "confirmed",
+   "why": "Behers (12 trials, 1,065 people, -2.10) and Aburto (3 trials, 757 people, 0.09) both checked in full text.",
+   "evidence_pmids": [
+    "39519450",
+    "23558164"
+   ]
+  },
+  {
+   "id": "F10",
+   "verdict": "partly",
+   "why": "I couldn't open an official page either. A search summary of the 2019 National Academies report says no upper limit was set for healthy adults. The careful wording stays, and the note is in unsure.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Same as F1.",
+   "evidence_pmids": [
+    "39809248"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "Trimethoprim has its own group. I also widened the medicine group to any blood pressure or heart medicine.",
+   "evidence_pmids": [
+    "39809248",
+    "21911446"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "Same as F6.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "Same as F4.",
+   "evidence_pmids": [
+    "41871357"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "Same as F7.",
+   "evidence_pmids": [
+    "26439475"
+   ]
+  },
+  {
+   "id": "grade-kidney-stones",
+   "verdict": "confirmed",
+   "why": "B kept. The rubric counts the trials in the best review, and all 7 gave a potassium citrate salt: large effect, moderate consistency, under 10 trials gives B. The strict count of 3 plain-citrate trials gives C. The full Cochrane text, which nobody had opened, gives plain citrate RR 0.26 (0.11 to 0.64, 144 people), the same as the pool, so the mix isn't carrying the result. The mix is now in the first paragraph a reader sees.",
+   "evidence_pmids": [
+    "26439475",
+    "8230497",
+    "12028622",
+    "11789361"
+   ]
+  },
+  {
+   "id": "grade-blood-pressure",
+   "verdict": "confirmed",
+   "why": "B, small. 3.9 points overall and 5.3 in untreated people at the clinic, but 2.8 over 24 hours. That doesn't clearly pass the 5-point line.",
+   "evidence_pmids": [
+    "32500831",
+    "42960746"
+   ]
+  },
+  {
+   "id": "grade-stroke",
+   "verdict": "confirmed",
+   "why": "D, 0 trials. The big trial swapped cooking salt, which also cut sodium, so it isn't a pill trial.",
+   "evidence_pmids": [
+    "34459569",
+    "35944931"
+   ]
+  },
+  {
+   "id": "grade-heart-disease",
+   "verdict": "confirmed",
+   "why": "D, 0 trials. Neal 2021 is a salt substitute and Jons 2025 mixed pills and medicine.",
+   "evidence_pmids": [
+    "34459569",
+    "40879429"
+   ]
+  },
+  {
+   "id": "grade-hydration",
+   "verdict": "confirmed",
+   "why": "C, mixed, on four trials that split four ways.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "s1",
+   "verdict": "confirmed",
+   "why": "Mine. Kidney Stones dose said 1,200 to 3,200 mg. The top came from Lojanapiwat's 81 mEq, a potassium-sodium mix. Plain citrate trials used 40 to 60 mEq, about 1,600 to 2,350 mg. Follow-up ran to 4 years, not 3.",
+   "evidence_pmids": [
+    "26439475",
+    "22099273"
+   ]
+  },
+  {
+   "id": "s2",
+   "verdict": "confirmed",
+   "why": "Mine. Removed 'equal twelve 99 mg pills', 'twelve times' and 'fourteen 99 mg pills'. They read like a recipe for stacking pills.",
+   "evidence_pmids": [
+    "27566636"
+   ]
+  },
+  {
+   "id": "s3",
+   "verdict": "confirmed",
+   "why": "Mine. Every line that suggests a salt substitute or food now tells people with kidney disease to ask first, and salt substitute lines add blood pressure or heart medicine. Fruit and vegetables were the most common cause in the case reports.",
+   "evidence_pmids": [
+    "29588531",
+    "39809248"
+   ]
+  },
+  {
+   "id": "s4",
+   "verdict": "confirmed",
+   "why": "Mine. 'Many of the trials left out people at risk' understated it. Cochrane says all 26 did.",
+   "evidence_pmids": [
+    "35944931"
+   ]
+  },
+  {
+   "id": "s5",
+   "verdict": "confirmed",
+   "why": "Mine. 'None found bleeding' is now 'None reported bleeding', because two abstracts don't mention it. 'Nobody has shown' for broken bones is now 'We found no trial'.",
+   "evidence_pmids": [
+    "3698061",
+    "3891194"
+   ]
+  }
+ ]
+}

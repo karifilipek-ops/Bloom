@@ -1,0 +1,363 @@
+{
+ "slug": "saw-palmetto",
+ "reviewed": "2026-12-31",
+ "visitor_conclusion": "It might help thinning hair a little, on two small trials of companies' own extracts. It isn't worth taking for prostate symptoms or testosterone. Skip it in pregnancy, stop it 2 weeks before surgery, ask first if you take aspirin or a blood thinner, and stop if your sex drive or mood changes.",
+ "right_conclusion": true,
+ "blind_grades": [
+  {
+   "claim": "Hair Growth",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 2,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Urinary Symptoms",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "trivial",
+   "my_studies": 15,
+   "why_if_different": "Same letter. I counted 15 trials, the page counts all 19 single-ingredient trials in Cochrane 2023."
+  },
+  {
+   "claim": "DHT Levels",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 2,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Testosterone",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 2,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Erectile Function",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 6,
+   "why_if_different": "Same letter. The page also counts Rao 2026, which PubMed doesn't list."
+  },
+  {
+   "claim": "Bleeding",
+   "ours": "Caution",
+   "mine": "Caution",
+   "my_effect": "case reports, no rise in 3 surgery trials",
+   "my_studies": 3,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Liver Injury",
+   "ours": "Caution",
+   "mine": "Caution",
+   "my_effect": "case reports, no signal in trials",
+   "my_studies": 4,
+   "why_if_different": "Same letter. The page counts only the two long trials."
+  },
+  {
+   "claim": "Blood Test Errors",
+   "ours": "Likely Safe",
+   "mine": "Safe",
+   "my_effect": "PSA not changed",
+   "my_studies": 5,
+   "why_if_different": "I counted five trials that measured PSA, the page counts the three whose results it could read. By the rubric, 1 to 3 trials is Likely Safe. The page's label is the careful one and should stay."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "rows/testosterone/dose",
+   "problem": "1,000 mg is the weight of two capsules, mostly filler. The oil was 400 mg a day.",
+   "fix": "320 to 400 mg a day (exact text in checks file, C1)",
+   "evidence_pmids": [
+    "32620155"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "rows/hair-growth/dose",
+   "problem": "400 mg was the capsule, not the oil. A buyer would take four times the tested amount.",
+   "fix": "160 mg a day of a fatty acid extract, or 100 mg a day of an enriched oil (in a 400 mg capsule) (exact text in checks file, C2)",
+   "evidence_pmids": [
+    "38021422"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "high",
+   "where": "rows/dht-levels/dose",
+   "problem": "Same capsule weight error as Hair Growth.",
+   "fix": "320 mg a day, or 100 mg a day of an enriched oil (in a 400 mg capsule) (exact text in checks file, C3)",
+   "evidence_pmids": [
+    "38021422"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "rows/urinary-symptoms/plain_english",
+   "problem": "The 0.9 point result comes from 9 trials (1,681 men). 19 is how many trials exist.",
+   "fix": "If you get up at night to pee because of your prostate, don't expect much. Across the 9 trials that could be pooled, it beat a dummy pill by less than most men can feel. See a doctor about new trouble peeing, so an infection or prostate cancer isn't missed. (exact text in checks file, C4)",
+   "evidence_pmids": [
+    "38164033"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "rows/urinary-symptoms/quality",
+   "problem": "Cochrane rates the main result high certainty, and RUBRIC.md maps high to good. The letter stays C because the effect is trivial.",
+   "fix": "good (exact text in checks file, C6)",
+   "evidence_pmids": [
+    "38164033"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "rows/hair-growth/real_life",
+   "problem": "The 6 is the gain inside one group, not against placebo. Self-rated overall growth was about the same in both groups. Self-rated thickness did favor saw palmetto (62.5% against 35%), so don't say nobody noticed anything.",
+   "fix": "About 6 more thick hairs for every 100 you started with after 6 months, while people on the dummy pill lost about 3. That can be hard to see in a mirror: 70% on saw palmetto and 65% on the dummy pill felt their hair had grown. (exact text in checks file, C7)",
+   "evidence_pmids": [
+    "41652806"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "forms/Hair and prostate blends/what_we_know",
+   "problem": "The page rests on a 10-man pilot arm from 2002 and calls it too few to go on, though larger placebo trials of blends now exist. Add PMID 43197375 as a source (39911983 is a second, 80 people). Read as an abstract; two authors list Lacer S.A. as their employer; the abstract doesn't say who sells it.",
+   "fix": "If a blend works, you can't tell which ingredient did it. In a 6-month trial of 264 people, a capsule mixing saw palmetto with pumpkin seed, hops, frankincense and vitamins added about 8 hairs per square centimeter over a dummy pill. Two of its authors work for a company, Lacer. (exact text in checks file, C8)",
+   "evidence_pmids": [
+    "43197375"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "rows/dht-levels/counter_evidence",
+   "problem": "Rhodes 1993 shares three authors with Strauch 1994 and looks like the same 7-day trial, as the file's own note says. Calling it separate counts one trial twice. Take Rhodes out of counter_sources.",
+   "fix": "Two years of Permixon also left blood DHT unchanged, in a study with no comparison group. Inside the prostate, DHT did fall in some studies, but that isn't the same as less DHT in the blood. (exact text in checks file, C9)",
+   "evidence_pmids": [
+    "11337315",
+    "8381228"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "rows/liver-injury/effect_number",
+   "problem": "The row cites this database paper but never tells the visitor what it found about the liver.",
+   "fix": "No meaningful difference in blood tests in 594 men over 12 to 18 months. The harm is known from single cases, and liver and bile problems also stood out among 634 side effect reports sent to the FDA. Reports can't show cause. (exact text in checks file, C10)",
+   "evidence_pmids": [
+    "42480876"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "medium",
+   "where": "rows/erectile-function/plain_english",
+   "problem": "\"The upside is that they didn't do worse either\" reassures beyond the evidence. The pooled review rates certainty very low, and the caution sits only in a side note.",
+   "fix": "It won't fix erections. Most trials found men on saw palmetto did the same as men on a dummy pill. That doesn't prove it's safe for your sex life: a few people have reported sexual problems that lasted years. Stop and see a doctor if yours changes. (exact text in checks file, C11)",
+   "evidence_pmids": [
+    "41507085",
+    "42751554"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "medium",
+   "where": "myths/It's natural finasteride/reality",
+   "problem": "\"Not close\" is right for DHT and hair, but the largest head-to-head trial found equal symptom scores and the page leaves that out. Add Carraro 1996 as a source here.",
+   "fix": "Not close. Finasteride cut DHT in the blood by 65% after one dose, while a week of saw palmetto did nothing. In a 2-year hair trial, 68% improved on finasteride and 38% on saw palmetto. For prostate symptoms, the two came out about level in a trial of 1,098 men, but nobody took a dummy pill. (exact text in checks file, C13)",
+   "evidence_pmids": [
+    "8876706"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "low",
+   "where": "rows/urinary-symptoms/studies_basis",
+   "problem": "Says which trials the number comes from.",
+   "fix": "Placebo trials of saw palmetto on its own in the 2023 Cochrane review. Nine of them (1,681 men) make up the main 3 to 6 month result. At least four small trials have come out since or fell outside it. (exact text in checks file, C5)",
+   "evidence_pmids": [
+    "38164033"
+   ]
+  },
+  {
+   "id": "F13",
+   "severity": "low",
+   "where": "safety/side_effects",
+   "problem": "The kind of forum matters to how far the series can be trusted.",
+   "fix": "Usually mild: stomach pain, diarrhea, nausea, tiredness, headache, a runny nose or a lower sex drive. Trials found these about as often on a dummy pill. Rarely, people have had liver injury, an inflamed pancreas or serious bleeding. Doctors in Italy also described people with sexual and mood problems that lasted years after taking it. They came from an online forum for people with lasting problems after finasteride, so this can't show how common it is or prove the cause. Stop and see a doctor if your sex drive, erections or mood change. (exact text in checks file, C12)",
+   "evidence_pmids": [
+    "41507085"
+   ]
+  }
+ ],
+ "examine": [],
+ "overall": {
+  "accuracy": 8,
+  "clarity": 9,
+  "organization": 9,
+  "ready": "after fixes"
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Dose is now 320 mg a day of extract, or 400 mg a day of oil. Table 1 of the paper gives 200 mg of oil in each 500 mg capsule, two a day.",
+   "evidence_pmids": [
+    "32620155"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Dose uses the reviewer's text: 100 mg a day of oil in a 400 mg capsule. All other doses were checked too: each now names the extract or oil, the VISPO form gives both oil amounts, and dosing says to go by the extract or oil weight, not the capsule.",
+   "evidence_pmids": [
+    "38021422",
+    "32620155",
+    "41652806"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Same correction as Hair Growth.",
+   "evidence_pmids": [
+    "38021422"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "The text now says the 9 trials that could be pooled.",
+   "evidence_pmids": [
+    "38164033"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Quality is good. The authors rate the main comparison high certainty. The letter stays C because the effect is trivial.",
+   "evidence_pmids": [
+    "38164033"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "The gain is shown against the loss on placebo, with the 70% and 65% self-ratings from the paper's Table 10. The thickness and shedding ratings, which point opposite ways, are in unsure.",
+   "evidence_pmids": [
+    "41652806"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "partly",
+   "what": "The 264-person trial replaces the 10-man pilot, and the 80-person trial is added. We changed one thing in the suggested text: the 264 people were split between a capsule and a drink, so we say capsule or drink (+8.26 and +7.85 hairs).",
+   "evidence_pmids": [
+    "43197375",
+    "39911983"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Rhodes 1993 is out of the text and the sources. Marks 2001 (a blend) is added for DHT inside the prostate.",
+   "evidence_pmids": [
+    "8381228",
+    "11337315"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "The FDA report signal for liver and bile problems is in the row, with the limit that reports can't show cause.",
+   "evidence_pmids": [
+    "42480876"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "partly",
+   "what": "The reassuring line is gone and the caution is in the row. We used our own wording because the suggested text left out how weak the source is. The side note now gives the very low certainty.",
+   "evidence_pmids": [
+    "41507085",
+    "42751554"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "Both sides are in the myth now: hair and DHT favor finasteride, prostate symptoms came out level. The prostate size myth says the same.",
+   "evidence_pmids": [
+    "8876706"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "The basis line names the nine pooled trials and 1,681 men.",
+   "evidence_pmids": [
+    "38164033"
+   ]
+  },
+  {
+   "id": "F13",
+   "action": "fixed",
+   "what": "The kind of forum is named in side effects.",
+   "evidence_pmids": [
+    "41507085"
+   ]
+  },
+  {
+   "id": "Urinary Symptoms",
+   "action": "disputed",
+   "what": "Same letter. The count stays 19, the number of single-ingredient trials the Cochrane review lists. The page says 9 of them make up the main result.",
+   "evidence_pmids": [
+    "38164033",
+    "37345871"
+   ]
+  },
+  {
+   "id": "Erectile Function",
+   "action": "disputed",
+   "what": "Same letter. The count stays 7: Rao 2026 is a placebo trial that reports an erection score (doi 10.4236/fns.2026.173021). Without it the count is 6 and the grade is still D.",
+   "evidence_pmids": [
+    "42751554"
+   ]
+  },
+  {
+   "id": "Liver Injury",
+   "action": "fixed",
+   "what": "The count is now 4. The two enriched oil trials also ran liver blood tests and found no change. Still Caution.",
+   "evidence_pmids": [
+    "32620155",
+    "38021422",
+    "23063633",
+    "18534327"
+   ]
+  },
+  {
+   "id": "Blood Test Errors",
+   "action": "disputed",
+   "what": "Stays Likely Safe with 3 trials, as the reviewer advises. Ye 2019 measured PSA but its abstract gives no result.",
+   "evidence_pmids": [
+    "30880074",
+    "23253958",
+    "16467543",
+    "32620155"
+   ]
+  }
+ ]
+}

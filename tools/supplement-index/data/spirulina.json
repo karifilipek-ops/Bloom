@@ -1,0 +1,3619 @@
+{
+ "slug": "spirulina",
+ "name": "Spirulina",
+ "updated": "2026-12-31",
+ "rubric": "1.3",
+ "status": "reviewed",
+ "one_liner": "Worth a try if your triglycerides or blood pressure run high, as an add-on to treatment. Spirulina won't do much for healthy people: it hasn't made anyone clearly faster, less tired or less sick. Buy one tested for metals and microcystins, and skip it if you're pregnant or have an autoimmune disease or PKU.",
+ "rows": [
+  {
+   "id": "ldl-cholesterol",
+   "claim": "LDL Cholesterol",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 10,
+   "studies_basis": "Fu 2025 pooled 13 trials for LDL, all in overweight adults. 3 of them weren't randomized, so 10 are counted, and that's a minimum. The size in mg/dL comes from a bigger 2025 review of 35 trials. That one may include a small trial that now carries a journal warning about its data.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": "Tony's call (2026-12-31), from the grade review of the 38. The rules give a C. Don't move it back in a later check.",
+   "grade_reason": "Most reviews find a drop, but it runs from about 8 to 41 mg/dL, and LDL fell in only 8 of 13 trials in overweight adults. The biggest review rates the proof as low, and another rates it as moderate. One more found no clear change, and healthy people saw nothing. The B follows Examine's rating.",
+   "safety_label": null,
+   "effect_number": "LDL -7.69 mg/dL (p < 0.001) in the 2025 review of 35 trials. An older review of 7 trials had -41.32 mg/dL. Fu 2025, 13 trials in overweight adults: SMD -0.71 (95% CI -1.13 to -0.29). Rahnama 2023, 20 trials and 1,076 people: SMD -0.6 (95% CI -0.9 to -0.2).",
+   "real_life": "Picture an LDL of 140 going to about 132. That's a nudge, not a replacement for a statin.",
+   "groups": [
+    {
+     "group": "Type 2 diabetes",
+     "finding": "A bigger drop, about 20 mg/dL across 8 small trials."
+    },
+    {
+     "group": "Overweight adults",
+     "finding": "8 of 13 trials saw LDL fall. The other 5 saw no change."
+    },
+    {
+     "group": "Healthy adults with normal cholesterol",
+     "finding": "No change in 35 people after 17 days on 4.8 g a day."
+    }
+   ],
+   "dose": "1 to 10 g a day",
+   "duration": "6 weeks to 6 months",
+   "plain_english": "Spirulina may lower LDL, the \"bad\" cholesterol, by around 8 points. Older reviews promised far more, and the bigger ones have shrunk it. If your cholesterol is already normal, don't expect a change. It doesn't replace cholesterol medicine.",
+   "sources": [
+    {
+     "pmid": "40953712",
+     "doi": "10.1016/j.ctim.2025.103242",
+     "title": "Spirulina's impacts on cardiovascular health: Insights from a systematic meta-analysis of RCT.",
+     "first_author": "Shiri H",
+     "year": 2025,
+     "journal": "Complementary therapies in medicine",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Based on GRADE analysis, LDL-C, FBG, and HbA1c had of low quality",
+     "funding_or_coi": "Funded by Tehran University of Medical Sciences."
+    },
+    {
+     "pmid": "40655486",
+     "doi": "10.3389/fnut.2025.1624982",
+     "title": "Effects of spirulina supplementation alone or with exercise on cardiometabolic health in overweight and obese adults: a systematic review and meta-analysis.",
+     "first_author": "Fu Z",
+     "year": 2025,
+     "journal": "Frontiers in nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "low-density lipoprotein cholesterol (LDL-C; g = -0.71, 95% CI: -1.13 to -0.29)",
+     "funding_or_coi": "Authors declare no conflicts of interest."
+    },
+    {
+     "pmid": "34178867",
+     "doi": "10.1007/s40200-021-00760-z",
+     "title": "The effect of spirulina on type 2 diabetes: a systematic review and meta-analysis.",
+     "first_author": "Hatami E",
+     "year": 2021,
+     "journal": "Journal of diabetes and metabolic disorders",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "LDL-C (-20.04 mg/dl; 95% CI: -34.06, -6.02",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26433766",
+     "doi": "10.1016/j.clnu.2015.09.007",
+     "title": "A systematic review and meta-analysis of the impact of Spirulina supplementation on plasma lipid concentrations.",
+     "first_author": "Serban MC",
+     "year": 2016,
+     "journal": "Clinical nutrition (Edinburgh, Scotland)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "This meta-analysis showed a significant effect of supplementation with Spirulina in reducing plasma concentrations of total cholesterol, LDL-C, triglycerides and elevating those of HDL-C.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37263369",
+     "doi": "10.1016/j.phrs.2023.106802",
+     "title": "The effect of Spirulina supplementation on lipid profile: GRADE-assessed systematic review and dose-response meta-analysis of data from randomized controlled trials.",
+     "first_author": "Rahnama I",
+     "year": 2023,
+     "journal": "Pharmacological research",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "20 studies (with 23 arms and 1076 participants) indicated that Spirulina intervention significantly reduced LDL-C (SMD: -0.6, 95% CI: -0.9, -0.2, P<0.05)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Another 2025 review, which pooled 6 spirulina trials, found no clear change in blood fats, and a 17-day trial in 35 healthy adults found none either.",
+   "counter_sources": [
+    {
+     "pmid": "40289965",
+     "doi": "10.3390/nu17060943",
+     "title": "The Role of Chlorella and Spirulina as Adjuvants of Cardiovascular Risk Factor Control: A Systematic Review and Meta-Analysis of Randomised Controlled Trials.",
+     "first_author": "Pinto-Leite M",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "did not significantly affect lipemia indexes",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31388739",
+     "doi": "10.1007/s00394-019-02073-7",
+     "title": "Effects of spirulina and wakame consumption on intestinal cholesterol absorption and serum lipid concentrations in non-hypercholesterolemic adult men and women.",
+     "first_author": "van den Driessche JJ",
+     "year": 2020,
+     "journal": "European journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Serum lipid and glucose concentrations, and blood pressure were also not altered.",
+     "funding_or_coi": null
+    }
+   ],
+   "studies_min": true
+  },
+  {
+   "id": "triglycerides",
+   "claim": "Triglycerides",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "moderate",
+   "direction": "improves",
+   "studies": 10,
+   "studies_basis": "Fu 2025 pooled 13 trials for triglycerides, all in overweight adults. 3 of them weren't randomized, so 10 are counted, and that's a minimum. The size in mg/dL comes from a bigger 2025 review of 35 trials. That one may include a small trial that now carries a journal warning about its data.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "Most reviews agree on a drop, and the biggest rates the proof as moderate. It isn't higher because the size runs from about 15 to 44 mg/dL depending on the review, one review rates the proof as low, another found no clear change, and healthy people saw nothing. The effect size follows Examine's rating.",
+   "safety_label": null,
+   "effect_number": "Triglycerides -14.75 mg/dL (p < 0.001) in the 2025 review of 35 trials. Fu 2025, 13 trials in overweight adults: SMD -0.64 (95% CI -1.00 to -0.28). An older review of 7 trials: -44.23 mg/dL (95% CI -50.22 to -38.24). Type 2 diabetes, 8 trials: -30.99 mg/dL (95% CI -45.20 to -16.77). Rahnama 2023, 20 trials and 1,076 people: SMD -0.6 (95% CI -0.9 to -0.2).",
+   "real_life": "Someone at 180 might land near 165. People with diabetes tended to drop about twice as much.",
+   "groups": [
+    {
+     "group": "Type 2 diabetes",
+     "finding": "About 31 mg/dL lower across 8 small trials."
+    },
+    {
+     "group": "Overweight adults",
+     "finding": "9 of 13 trials saw a drop."
+    },
+    {
+     "group": "Healthy adults",
+     "finding": "No change in 35 people after 17 days."
+    }
+   ],
+   "dose": "1 to 10 g a day",
+   "duration": "6 weeks to 6 months",
+   "plain_english": "Spirulina lowers triglycerides, a type of fat in your blood, by around 15 points. The drop looks bigger if you have type 2 diabetes. Healthy adults with normal levels saw nothing in a short trial.",
+   "sources": [
+    {
+     "pmid": "40953712",
+     "doi": "10.1016/j.ctim.2025.103242",
+     "title": "Spirulina's impacts on cardiovascular health: Insights from a systematic meta-analysis of RCT.",
+     "first_author": "Shiri H",
+     "year": 2025,
+     "journal": "Complementary therapies in medicine",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "other parameters had moderate-quality outcomes",
+     "funding_or_coi": "Funded by Tehran University of Medical Sciences."
+    },
+    {
+     "pmid": "40655486",
+     "doi": "10.3389/fnut.2025.1624982",
+     "title": "Effects of spirulina supplementation alone or with exercise on cardiometabolic health in overweight and obese adults: a systematic review and meta-analysis.",
+     "first_author": "Fu Z",
+     "year": 2025,
+     "journal": "Frontiers in nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "triglycerides (g = -0.64, 95% CI: -1.00 to -0.28)",
+     "funding_or_coi": "Authors declare no conflicts of interest."
+    },
+    {
+     "pmid": "34178867",
+     "doi": "10.1007/s40200-021-00760-z",
+     "title": "The effect of spirulina on type 2 diabetes: a systematic review and meta-analysis.",
+     "first_author": "Hatami E",
+     "year": 2021,
+     "journal": "Journal of diabetes and metabolic disorders",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "triglyceride (-30.99 mg/dl; 95% CI: -45.20, -16.77",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26433766",
+     "doi": "10.1016/j.clnu.2015.09.007",
+     "title": "A systematic review and meta-analysis of the impact of Spirulina supplementation on plasma lipid concentrations.",
+     "first_author": "Serban MC",
+     "year": 2016,
+     "journal": "Clinical nutrition (Edinburgh, Scotland)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "This meta-analysis showed a significant effect of supplementation with Spirulina in reducing plasma concentrations of total cholesterol, LDL-C, triglycerides and elevating those of HDL-C.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37263369",
+     "doi": "10.1016/j.phrs.2023.106802",
+     "title": "The effect of Spirulina supplementation on lipid profile: GRADE-assessed systematic review and dose-response meta-analysis of data from randomized controlled trials.",
+     "first_author": "Rahnama I",
+     "year": 2023,
+     "journal": "Pharmacological research",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "TG (SMD: -0.6, 95% CI: -0.9, -0.2, P<0.05) levels",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Another 2025 review, which pooled 6 spirulina trials, found no clear change in blood fats, and a 17-day trial in 35 healthy adults found none either.",
+   "counter_sources": [
+    {
+     "pmid": "40289965",
+     "doi": "10.3390/nu17060943",
+     "title": "The Role of Chlorella and Spirulina as Adjuvants of Cardiovascular Risk Factor Control: A Systematic Review and Meta-Analysis of Randomised Controlled Trials.",
+     "first_author": "Pinto-Leite M",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "did not significantly affect lipemia indexes",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31388739",
+     "doi": "10.1007/s00394-019-02073-7",
+     "title": "Effects of spirulina and wakame consumption on intestinal cholesterol absorption and serum lipid concentrations in non-hypercholesterolemic adult men and women.",
+     "first_author": "van den Driessche JJ",
+     "year": 2020,
+     "journal": "European journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Serum lipid and glucose concentrations, and blood pressure were also not altered.",
+     "funding_or_coi": null
+    }
+   ],
+   "studies_min": true
+  },
+  {
+   "id": "blood-pressure",
+   "claim": "Blood Pressure",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 5,
+   "studies_basis": "Casas-Agustench 2025 pooled 6 spirulina trials. One carries a journal warning about its data, so the other 5 are counted. The flagged trial found no drop, so it isn't what lifts the result. A 2021 review of 5 trials, done before that trial came out, got almost the same number.",
+   "studies_min": true,
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "Four reviews land close together, at about 4 to 5 points off the top number. It's not an A because two others found no clear drop there, the change comes mainly from people who start high, and two newer placebo trials found nothing overall.",
+   "safety_label": null,
+   "effect_number": "Top number: -4.41 mmHg (95% CI -6.74 to -2.07) in Shiri 2025, -5.28 (-9.88 to -0.67) in Casas-Agustench 2025, -4.59 (-8.20 to -0.99) in Machowiec 2021, 5 trials (high blood pressure -9.18, normal -2.26). Bottom number: -2.84 (-4.65 to -1.03) in Shiri 2025.",
+   "real_life": "A reading of 145 might come down to about 140. If you're already at 115, expect little or nothing.",
+   "groups": [
+    {
+     "group": "High blood pressure",
+     "finding": "The drop shows up most here: about 9 points off the top number in one review."
+    },
+    {
+     "group": "Normal blood pressure",
+     "finding": "About 2 points lower in the same review, which is hard to notice."
+    },
+    {
+     "group": "Healthy adults 60 to 75",
+     "finding": "No overall change in 120 people over 6 months on a silicon-enriched spirulina."
+    },
+    {
+     "group": "Spirulina in yogurt",
+     "finding": "A 2026 trial in overweight adults saw no drop."
+    },
+    {
+     "group": "Artery stiffness",
+     "finding": "No clear change. Two placebo trials found nothing overall, and one small trial saw a slight improvement in people with high blood pressure."
+    }
+   ],
+   "dose": "1 to 8 g a day",
+   "duration": "At least 8 weeks",
+   "plain_english": "Spirulina takes about 4 points off the top number, mainly in people whose blood pressure is already high. Give it at least 8 weeks. It adds to blood pressure medicine and doesn't replace it.",
+   "sources": [
+    {
+     "pmid": "39529406",
+     "doi": "10.1002/ptr.8377",
+     "title": "The Effect of Spirulina Supplementation on Blood Pressure in Adults: A GRADE-Assessed Systematic Review and Meta-Analysis of Randomized Clinical Trials.",
+     "first_author": "Shiri H",
+     "year": 2025,
+     "journal": "Phytotherapy research : PTR",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The result shows spirulina consumption decreases SBP (WMD: -4.41 mmHg, 95% CI: -6.74 to -2.07",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40726022",
+     "doi": "10.1111/jhn.70095",
+     "title": "Edible Algae Reduce Blood Pressure in Humans: A Systematic Review and Meta-Analysis of Randomised Controlled Trials.",
+     "first_author": "Casas-Agustench P",
+     "year": 2025,
+     "journal": "Journal of human nutrition and dietetics : the official journal of the British Dietetic Association",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Spirulina was the most effective algae, reducing SBP by -5.28 mmHg (p = 0.032) and DBP by -3.56 mmHg (p = 0.044).",
+     "funding_or_coi": "Authors declare no conflicts of interest."
+    },
+    {
+     "pmid": "40953712",
+     "doi": "10.1016/j.ctim.2025.103242",
+     "title": "Spirulina's impacts on cardiovascular health: Insights from a systematic meta-analysis of RCT.",
+     "first_author": "Shiri H",
+     "year": 2025,
+     "journal": "Complementary therapies in medicine",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "SBP; WMD: -3.85 mmHg, P = 0.002",
+     "funding_or_coi": "Funded by Tehran University of Medical Sciences."
+    },
+    {
+     "pmid": "34578932",
+     "doi": "10.3390/nu13093054",
+     "title": "Effect of Spirulina Supplementation on Systolic and Diastolic Blood Pressure: Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Machowiec P",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "particularly in a subgroup of hypertensive patients",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26813468",
+     "doi": null,
+     "title": "Effects of spirulina consumption on body weight, blood pressure, and endothelial function in overweight hypertensive Caucasians: a double-blind, placebo-controlled, randomized trial.",
+     "first_author": "Miczke A",
+     "year": 2016,
+     "journal": "European review for medical and pharmacological sciences",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The tested parameters did not change in the placebo group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34542204",
+     "doi": "10.1002/ptr.7254",
+     "title": "Antihypertensive and antihyperlipemic of spirulina (Arthrospira platensis) sauce on patients with hypertension: A randomized triple-blind placebo-controlled clinical trial.",
+     "first_author": "Ghaem Far Z",
+     "year": 2021,
+     "journal": "Phytotherapy research : PTR",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the consumption of spirulina dressing significantly reduced systolic blood pressure (p = .02), diastolic blood pressure (p = .03)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2025 review that pooled 3 spirulina trials found a drop in the bottom number but no clear one in the top. A review of overweight adults found the same. Two newer placebo trials found no overall drop: 120 healthy older adults over 6 months, and overweight adults eating spirulina in a yogurt-like dessert for 8 weeks.",
+   "counter_sources": [
+    {
+     "pmid": "40289965",
+     "doi": "10.3390/nu17060943",
+     "title": "The Role of Chlorella and Spirulina as Adjuvants of Cardiovascular Risk Factor Control: A Systematic Review and Meta-Analysis of Randomised Controlled Trials.",
+     "first_author": "Pinto-Leite M",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Spirulina intake significantly reduced diastolic BP (−0.42, 95% CI: −0.81 to −0.02, p = 0.04) but not systolic BP",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40655486",
+     "doi": "10.3389/fnut.2025.1624982",
+     "title": "Effects of spirulina supplementation alone or with exercise on cardiometabolic health in overweight and obese adults: a systematic review and meta-analysis.",
+     "first_author": "Fu Z",
+     "year": 2025,
+     "journal": "Frontiers in nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "showed a trend toward reducing SBP (N = 4, g = −1.06, 95% CI: −2.23 to 0.10",
+     "funding_or_coi": "Authors declare no conflicts of interest."
+    },
+    {
+     "pmid": "40077730",
+     "doi": "10.3390/nu17050864",
+     "title": "Benefits of Dietary Supplementation with Specific Silicon-Enriched Spirulina on Arterial Function in Healthy Elderly Individuals: A Randomized, Placebo-Controlled Trial.",
+     "first_author": "Virsolvy A",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "When considering the entire sample, none of the studied parameters differed between the placebo and SpSi groups.",
+     "funding_or_coi": "Funded by the Occitanie region of France and the EU. One author works for Phyco-Biotech, which supplied the spirulina and the placebo."
+    },
+    {
+     "pmid": "42321101",
+     "doi": "10.1016/j.numecd.2026.104824",
+     "title": "Impact of spirulina-enriched yogurt-like dessert on blood pressure in overweight individuals with high cardiometabolic risk: results from in vitro studies and a randomized, placebo-controlled clinical trial.",
+     "first_author": "Papakonstantinou E",
+     "year": 2026,
+     "journal": "Nutrition, metabolism, and cardiovascular diseases : NMCD",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Daily YSB consumption did not lower BP or improve vascular markers.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "hdl-cholesterol",
+   "claim": "HDL Cholesterol",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "trivial",
+   "direction": "improves",
+   "studies": 10,
+   "studies_basis": "Fu 2025 pooled 13 trials for HDL, all in overweight adults. 3 of them weren't randomized, so 10 are counted, and that's a minimum. The size in mg/dL comes from a bigger 2025 review of 35 trials. That one may include a small trial that now carries a journal warning about its data.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "The rise is real on paper but only about 2 mg/dL, which is too small to matter.",
+   "safety_label": null,
+   "effect_number": "HDL +1.9 mg/dL (p < 0.001) in the 2025 review of 35 trials. Fu 2025, 13 trials in overweight adults: SMD 0.53 (95% CI 0.04 to 1.02). Rahnama 2023, 20 trials and 1,076 people: SMD 0.3 (95% CI 0.0 to 0.6).",
+   "real_life": "An HDL of 45 would become 47. That's inside the wobble of a normal blood test.",
+   "groups": [
+    {
+     "group": "Overweight adults",
+     "finding": "A small rise, in proof rated very low."
+    },
+    {
+     "group": "Healthy adults",
+     "finding": "No change in 35 people after 17 days."
+    }
+   ],
+   "dose": "1 to 10 g a day",
+   "duration": "6 weeks to 6 months",
+   "plain_english": "Spirulina raises HDL, the \"good\" cholesterol, by about 2 points. That's too little to matter for your health.",
+   "sources": [
+    {
+     "pmid": "40953712",
+     "doi": "10.1016/j.ctim.2025.103242",
+     "title": "Spirulina's impacts on cardiovascular health: Insights from a systematic meta-analysis of RCT.",
+     "first_author": "Shiri H",
+     "year": 2025,
+     "journal": "Complementary therapies in medicine",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "HDL-C; WMD: 1.9 (mg/dl); P < 0.001",
+     "funding_or_coi": "Funded by Tehran University of Medical Sciences."
+    },
+    {
+     "pmid": "40655486",
+     "doi": "10.3389/fnut.2025.1624982",
+     "title": "Effects of spirulina supplementation alone or with exercise on cardiometabolic health in overweight and obese adults: a systematic review and meta-analysis.",
+     "first_author": "Fu Z",
+     "year": 2025,
+     "journal": "Frontiers in nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "increasing high-density lipoprotein cholesterol (HDL-C; g = 0.53, 95% CI: 0.04 to 1.02)",
+     "funding_or_coi": "Authors declare no conflicts of interest."
+    },
+    {
+     "pmid": "37263369",
+     "doi": "10.1016/j.phrs.2023.106802",
+     "title": "The effect of Spirulina supplementation on lipid profile: GRADE-assessed systematic review and dose-response meta-analysis of data from randomized controlled trials.",
+     "first_author": "Rahnama I",
+     "year": 2023,
+     "journal": "Pharmacological research",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "HDL-C levels were significantly increased (SMD: 0.3, 95% CI: 0.0, 0.6, P<0.05)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 17-day trial in 35 healthy adults found no change in blood fats.",
+   "counter_sources": [
+    {
+     "pmid": "31388739",
+     "doi": "10.1007/s00394-019-02073-7",
+     "title": "Effects of spirulina and wakame consumption on intestinal cholesterol absorption and serum lipid concentrations in non-hypercholesterolemic adult men and women.",
+     "first_author": "van den Driessche JJ",
+     "year": 2020,
+     "journal": "European journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Serum lipid and glucose concentrations, and blood pressure were also not altered.",
+     "funding_or_coi": null
+    }
+   ],
+   "studies_min": true
+  },
+  {
+   "id": "blood-glucose",
+   "claim": "Blood Glucose",
+   "type": "benefit",
+   "applies_to": "People with high blood sugar",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 7,
+   "studies_basis": "The 5 randomized trials among the 8 pooled in Hatami 2021, plus 2 newer placebo trials (Karizi 2023 and Rezaiyan 2023). The other 3 in that review weren't randomized.",
+   "participants": 334,
+   "consistency": "moderate",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Fasting sugar fell clearly across 8 trials, but 3 of them weren't randomized and the review calls their quality low. The 3-month sugar average (HbA1c) didn't clearly change when the trials were pooled. Two newer trials split.",
+   "safety_label": null,
+   "effect_number": "Fasting blood sugar -17.88 mg/dL (95% CI -26.99 to -8.78), 334 people with type 2 diabetes. HbA1c: no clear change. One newer trial of 60 people: HbA1c 1.43 points lower. In a 2025 review of 35 trials, mixed groups: fasting sugar -5.51 mg/dL (p = 0.001), rated low quality. In overweight adults, 9 trials: SMD -0.26 (95% CI -0.75 to 0.23), no clear change.",
+   "real_life": "A fasting sugar of 160 might drop to about 142. Doctors go by the 3-month average, and that didn't clearly move when the trials were pooled.",
+   "groups": [
+    {
+     "group": "Type 2 diabetes",
+     "finding": "Fasting sugar about 18 mg/dL lower. One newer trial of 60 people saw fasting sugar and the 3-month average fall. Another of 40 saw no change."
+    },
+    {
+     "group": "Overweight adults",
+     "finding": "No clear change across 9 trials."
+    },
+    {
+     "group": "Healthy adults",
+     "finding": "No change in 35 people after 17 days."
+    }
+   ],
+   "dose": "0.8 to 8 g a day",
+   "duration": "6 to 13 weeks",
+   "plain_english": "If your blood sugar is normal, don't expect a change. In people with type 2 diabetes, fasting sugar fell by about 18 points, but it doesn't replace diabetes medicine. The trials were small and weak, and the 3-month average didn't clearly improve.",
+   "sources": [
+    {
+     "pmid": "34178867",
+     "doi": "10.1007/s40200-021-00760-z",
+     "title": "The effect of spirulina on type 2 diabetes: a systematic review and meta-analysis.",
+     "first_author": "Hatami E",
+     "year": 2021,
+     "journal": "Journal of diabetes and metabolic disorders",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "We found a significant reduction in fasting blood glucose (-17.88 mg/dl; 95% CI: -26.99, -8.78",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36598187",
+     "doi": "10.1002/ptr.7674",
+     "title": "A randomized, double-blind placebo-controlled add-on trial to assess the efficacy, safety, and anti-atherogenic effect of spirulina platensis in patients with inadequately controlled type 2 diabetes mellitus.",
+     "first_author": "Karizi SR",
+     "year": 2023,
+     "journal": "Phytotherapy research : PTR",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "supplementation with S. platensis resulted in a significant lowering of HbA1c (↓1.43, p < 0.001) and FBS (↓ 24.94 mg/dL",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40655486",
+     "doi": "10.3389/fnut.2025.1624982",
+     "title": "Effects of spirulina supplementation alone or with exercise on cardiometabolic health in overweight and obese adults: a systematic review and meta-analysis.",
+     "first_author": "Fu Z",
+     "year": 2025,
+     "journal": "Frontiers in nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "its overall impact on body composition and glycemic control appears limited",
+     "funding_or_coi": "Authors declare no conflicts of interest."
+    },
+    {
+     "pmid": "40953712",
+     "doi": "10.1016/j.ctim.2025.103242",
+     "title": "Spirulina's impacts on cardiovascular health: Insights from a systematic meta-analysis of RCT.",
+     "first_author": "Shiri H",
+     "year": 2025,
+     "journal": "Complementary therapies in medicine",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Based on GRADE analysis, LDL-C, FBG, and HbA1c had of low quality",
+     "funding_or_coi": "Funded by Tehran University of Medical Sciences."
+    }
+   ],
+   "counter_evidence": "A 2023 trial of 40 people with type 2 diabetes found spirulina sauce didn't improve blood sugar control.",
+   "counter_sources": [
+    {
+     "pmid": "37701187",
+     "doi": "10.1002/fsn3.3479",
+     "title": "The effect of spirulina sauce on glycemic index, lipid profile, and oxidative stress in type 2 diabetic patients: A randomized double-blind clinical trial.",
+     "first_author": "Rezaiyan M",
+     "year": 2023,
+     "journal": "Food science & nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Spirulina sauce was not effective for glycemic control in type 2 diabetes",
+     "funding_or_coi": "Funded by Shiraz University of Medical Sciences. Authors declare no conflicts of interest."
+    },
+    {
+     "pmid": "31388739",
+     "doi": "10.1007/s00394-019-02073-7",
+     "title": "Effects of spirulina and wakame consumption on intestinal cholesterol absorption and serum lipid concentrations in non-hypercholesterolemic adult men and women.",
+     "first_author": "van den Driessche JJ",
+     "year": 2020,
+     "journal": "European journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Serum lipid and glucose concentrations, and blood pressure were also not altered.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "body-weight",
+   "claim": "Body Weight",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 9,
+   "studies_basis": "Lak 2025 pooled 11 trials for body weight. Two of them list the same people, and one trial in the review carries a journal warning about its data, so 9 is the safe count. Taking out the flagged trial doesn't change the result.",
+   "studies_min": true,
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Three reviews rate the proof as high, but the loss is only about 2 to 4 pounds and it isn't sturdy. In one of them, taking out either of two trials leaves no clear loss. That review also lists its strongest trial as 80 people, when the trial had 40.",
+   "safety_label": null,
+   "effect_number": "-1.07 kg (95% CI -1.94 to -0.21), 649 people. 12 weeks or longer: -1.79 kg (-3.09 to -0.49). Under 12 weeks: -0.03 kg, no change. Without Miczke 2016: -0.41 kg (-0.88 to 0.05). Without Yousefi 2018: -0.90 kg (-1.80 to 0.00). Shiri 2025: -1.78 kg (p = 0.003). Shahinfar 2023, adults with overweight or obesity: -1.77 kg (-2.77 to -0.78).",
+   "real_life": "Three months of daily spirulina works out to around 2 to 4 pounds, on the generous side.",
+   "groups": [
+    {
+     "group": "Obesity",
+     "finding": "The loss was a bit larger, about 4 pounds."
+    },
+    {
+     "group": "Under 12 weeks",
+     "finding": "No loss."
+    },
+    {
+     "group": "Under 2 g a day",
+     "finding": "No loss."
+    }
+   ],
+   "dose": "2 g a day or more",
+   "duration": "12 weeks or longer",
+   "plain_english": "Expect 2 to 4 pounds at best, after 3 months at 2 g or more a day. One unusually good trial does a lot of the lifting: without it, the loss nearly disappears. It isn't a weight loss pill.",
+   "sources": [
+    {
+     "pmid": "40528207",
+     "doi": "10.1186/s12986-025-00959-4",
+     "title": "Effects of spirulina supplementation on body composition in adults: a GRADE-assessed and dose-response meta-analysis of RCTs.",
+     "first_author": "Lak M",
+     "year": 2025,
+     "journal": "Nutrition & metabolism",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The pooled analysis of 17 RCTs indicated that Spirulina supplementation significantly reduced body weight (BW) (WMD: -1.07 kg; p = 0.004)",
+     "funding_or_coi": "No funding. Authors declare no conflicts of interest."
+    },
+    {
+     "pmid": "40953712",
+     "doi": "10.1016/j.ctim.2025.103242",
+     "title": "Spirulina's impacts on cardiovascular health: Insights from a systematic meta-analysis of RCT.",
+     "first_author": "Shiri H",
+     "year": 2025,
+     "journal": "Complementary therapies in medicine",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Based on GRADE analysis, LDL-C, FBG, and HbA1c had of low quality, while the outcome for weight was of high quality.",
+     "funding_or_coi": "Funded by Tehran University of Medical Sciences."
+    },
+    {
+     "pmid": "26813468",
+     "doi": null,
+     "title": "Effects of spirulina consumption on body weight, blood pressure, and endothelial function in overweight hypertensive Caucasians: a double-blind, placebo-controlled, randomized trial.",
+     "first_author": "Miczke A",
+     "year": 2016,
+     "journal": "European review for medical and pharmacological sciences",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "weight (75.5 ± 11.8 vs. 70.5 ± 10.3 kg, p < 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37778464",
+     "doi": "10.1016/j.phrs.2023.106944",
+     "title": "Comparative effects of nutraceuticals on body weight in adults with overweight or obesity: A systematic review and network meta-analysis of 111 randomized clinical trials.",
+     "first_author": "Shahinfar H",
+     "year": 2023,
+     "journal": "Pharmacological research",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "there was high certainty of evidence for supplementation of spirulina (MD: -1.77 kg, 95% CI: -2.77, -0.78)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "An 8-week trial of 80 people with ulcerative colitis saw no change in weight.",
+   "counter_sources": [
+    {
+     "pmid": "34107141",
+     "doi": "10.1111/ijcp.14472",
+     "title": "The effects of spirulina (Arthrospira platensis) supplementation on anthropometric indices, blood pressure, sleep quality, mental health, fatigue status and quality of life in patients with ulcerative colitis: A randomised, double-blinded, placebo-controlled trial.",
+     "first_author": "Moradi S",
+     "year": 2021,
+     "journal": "International journal of clinical practice",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "anthropometric indices and blood pressure did not significantly change",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "body-fat",
+   "claim": "Body Fat",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "trivial",
+   "direction": "improves",
+   "studies": 4,
+   "studies_basis": "Lak 2025 pooled 8 groups of people for body fat. No trial in it supplied more than 2 groups, so that's at least 4 trials.",
+   "studies_min": true,
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "The loss is less than one percentage point of body fat, too small to notice. A second review of 4 trials found no clear change.",
+   "safety_label": null,
+   "effect_number": "Body fat -0.84 percentage points (95% CI -1.38 to -0.31), 198 people. Without one wrestling trial: -0.55 (-1.18 to 0.07).",
+   "real_life": "On a 180-pound person that's about a pound and a half of fat. You wouldn't see it in the mirror.",
+   "groups": [
+    {
+     "group": "Wrestlers cutting weight",
+     "finding": "The best result: body fat fell 2.1 points against 0.6 on placebo, with the same scale weight lost."
+    },
+    {
+     "group": "Elite rugby players",
+     "finding": "No extra fat loss in 7 weeks."
+    }
+   ],
+   "dose": "1 to 6 g a day",
+   "duration": "2 to 12 weeks",
+   "plain_english": "Spirulina trims body fat by less than 1 percentage point. That's too small to notice. Wrestlers cutting weight did better, but rugby players got nothing extra.",
+   "sources": [
+    {
+     "pmid": "40528207",
+     "doi": "10.1186/s12986-025-00959-4",
+     "title": "Effects of spirulina supplementation on body composition in adults: a GRADE-assessed and dose-response meta-analysis of RCTs.",
+     "first_author": "Lak M",
+     "year": 2025,
+     "journal": "Nutrition & metabolism",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "body fat percentage (BFP) (WMD: -0.84%; p = 0.002)",
+     "funding_or_coi": "No funding. Authors declare no conflicts of interest."
+    },
+    {
+     "pmid": "33715648",
+     "doi": "10.1017/s000711452100091x",
+     "title": "Spirulina supplementation during gradual weight loss in competitive wrestlers.",
+     "first_author": "Bagheri R",
+     "year": 2022,
+     "journal": "The British journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The changes in BFP and FM were significantly greater in SP compared with the PL group",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Elite rugby players lost no more fat on spirulina than on placebo, and a review of 4 trials in overweight adults found no clear change.",
+   "counter_sources": [
+    {
+     "pmid": "33118429",
+     "doi": "10.1080/19390211.2020.1832639",
+     "title": "Spirulina platensis Provides a Small Advantage in Vertical Jump and Sprint Performance But Does Not Improve Elite Rugby Players' Body Composition.",
+     "first_author": "Chaouachi M",
+     "year": 2021,
+     "journal": "Journal of dietary supplements",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Seven weeks of Spirulina supplementation in elite rugby players did not improve body composition or substantially increase physical performance.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40655486",
+     "doi": "10.3389/fnut.2025.1624982",
+     "title": "Effects of spirulina supplementation alone or with exercise on cardiometabolic health in overweight and obese adults: a systematic review and meta-analysis.",
+     "first_author": "Fu Z",
+     "year": 2025,
+     "journal": "Frontiers in nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "its overall impact on body composition and glycemic control appears limited",
+     "funding_or_coi": "Authors declare no conflicts of interest."
+    }
+   ]
+  },
+  {
+   "id": "hay-fever",
+   "claim": "Hay Fever",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 2,
+   "studies_basis": "Counted by hand: 1 trial against placebo and 1 against an allergy pill. A third trial, Mao 2005, checked only immune signals in the blood, not symptoms, so it isn't counted.",
+   "counted_trials": [
+    {
+     "pmid": "18343939",
+     "who": "Cingi 2008, allergic rhinitis, against placebo",
+     "result": "benefit"
+    },
+    {
+     "pmid": "32773785",
+     "who": "Nourollahian 2020, 53 people, against cetirizine",
+     "result": "benefit"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Both trials favor spirulina, but there are only two, and one of them had no placebo group.",
+   "safety_label": null,
+   "effect_number": "Against cetirizine 10 mg a day, after 2 months, 53 people, scored 0 to 5: runny nose 0.96 vs 1.63, blocked nose 1.46 vs 2.15, loss of smell 0.81 vs 1.44. Sneezing and itching: no clear difference. Against placebo: runny nose, sneezing, congestion and itching all better (p < 0.001). A 2026 review put that gap at 3.60 points (95% CI 3.02 to 4.18) on a symptom scale, without giving the range of the scale.",
+   "real_life": "Less dripping and a clearer nose, not a cure.",
+   "groups": [
+    {
+     "group": "Against placebo",
+     "finding": "Runny nose, sneezing, stuffiness and itching all got better."
+    },
+    {
+     "group": "Against cetirizine",
+     "finding": "Less runny and blocked nose after 2 months. Sneezing and itching were about the same."
+    }
+   ],
+   "dose": "2 g a day",
+   "duration": "2 months",
+   "plain_english": "Spirulina may ease a runny or stuffy nose from allergies. Symptoms eased in two trials, one against placebo and one against a common allergy pill. Both need repeating, so don't swap out a medicine that works for you.",
+   "sources": [
+    {
+     "pmid": "18343939",
+     "doi": "10.1007/s00405-008-0642-8",
+     "title": "The effects of spirulina on allergic rhinitis.",
+     "first_author": "Cingi C",
+     "year": 2008,
+     "journal": "European archives of oto-rhino-laryngology : official journal of the European Federation of Oto-Rhino-Laryngological Societies (EUFOS) : affiliated with the German Society for Oto-Rhino-Laryngology - Head and Neck Surgery",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Spirulina consumption significantly improved the symptoms and physical findings compared with placebo (P < 0.001***) including nasal discharge, sneezing, nasal congestion and itching.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32773785",
+     "doi": "10.14639/0392-100x-n0139",
+     "title": "Clinical comparison of the efficacy of spirulina platensis and cetirizine for treatment of allergic rhinitis.",
+     "first_author": "Nourollahian M",
+     "year": 2020,
+     "journal": "Acta otorhinolaryngologica Italica : organo ufficiale della Societa italiana di otorinolaringologia e chirurgia cervico-facciale",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "no significant changes were observed regarding the prevalence of sneezing (P = 0.096) and nasal itching (P = 0.099) between the two groups",
+     "funding_or_coi": "None declared. No funding."
+    },
+    {
+     "pmid": "43114303",
+     "doi": "10.1186/s12906-026-05571-4",
+     "title": "Active substances of plants in the treatment of allergic rhinitis: a systematic review and network meta-analysis.",
+     "first_author": "Fan R",
+     "year": 2026,
+     "journal": "BMC complementary medicine and therapies",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Compared with placebo, Spirulina [MD = 3.60, 95% CI= (3.02,4.18)]",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15857205",
+     "doi": "10.1089/jmf.2005.8.27",
+     "title": "Effects of a Spirulina-based dietary supplement on cytokine production from allergic rhinitis patients.",
+     "first_author": "Mao TK",
+     "year": 2005,
+     "journal": "Journal of medicinal food",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "we evaluated the impact of a Spirulina-based dietary supplement (Earthrise Nutritionals, Inc., Irvine, CA) on patients with allergic rhinitis by assessing the production of cytokines",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In the trial against cetirizine, sneezing and itching were no different.",
+   "counter_sources": []
+  },
+  {
+   "id": "endurance",
+   "claim": "Endurance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 14,
+   "studies_basis": "Counted by hand: placebo or control trials of spirulina by itself that measured a race, a time trial, exercise to the limit or top fitness. 2 beat the comparison group, 2 were split and 10 found no difference.",
+   "counted_trials": [
+    {
+     "pmid": "20010119",
+     "who": "Kalafati 2010, 9 runners, time to fatigue after a 2-hour run",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30275428",
+     "who": "Hernández-Lepe 2018, 52 inactive men with extra weight, time to fatigue and fitness",
+     "result": "benefit"
+    },
+    {
+     "pmid": "16944194",
+     "who": "Lu 2006, 16 students, time to exhaustion up inside the spirulina group",
+     "result": "split"
+    },
+    {
+     "pmid": "26888417",
+     "who": "Johnson 2016, men, exercise output up at 1 week",
+     "result": "split"
+    },
+    {
+     "pmid": "32892320",
+     "who": "Gurney 2020, 11 men, arm cycling to fatigue",
+     "result": "none"
+    },
+    {
+     "pmid": "34399066",
+     "who": "Gurney 2022, 15 trained cyclists, 16.1 km time trial",
+     "result": "none"
+    },
+    {
+     "pmid": "37807529",
+     "who": "Ali 2024, 17 active adults, cycling to fatigue",
+     "result": "none"
+    },
+    {
+     "pmid": "33118429",
+     "who": "Chaouachi 2021, 22 elite rugby players, aerobic fitness",
+     "result": "none"
+    },
+    {
+     "pmid": "29467598",
+     "who": "Juszkiewicz 2018, 19 elite rowers, 2,000 m row, extract",
+     "result": "none"
+    },
+    {
+     "pmid": "40304664",
+     "who": "Akbarzadeh 2025, 36 women with extra weight, top fitness",
+     "result": "none"
+    },
+    {
+     "pmid": "35205063",
+     "who": "Nobari 2022, women with extra weight doing intervals, top fitness",
+     "result": "none"
+    },
+    {
+     "pmid": "38454429",
+     "who": "Delfan 2024, 44 men with obesity, top fitness",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Özkasap 2023, 20 adults, top fitness (thesis, no DOI)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Liu 2019, 30 soccer players, top fitness, a trend only (DOI 10.21086/ksles.2019.08.26.4.564)",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "10 of 14 trials found no gain, including a cycling time trial and a rowing test. The two wins are 9 runners, and inactive men who also lost weight.",
+   "safety_label": null,
+   "effect_number": "16.1 km cycling time trial: no difference (15 trained cyclists). Arm cycling to fatigue: 530 vs 503 seconds, no clear difference (11 men). Run to fatigue after 2 hours: 2.70 vs 2.05 minutes, in favor (9 runners). Top fitness, 3 trials pooled: SMD 0.27 (95% CI -0.20 to 0.74).",
+   "real_life": "Trained cyclists took 6 g a day for 3 weeks. Their heart rate was 5 beats lower at an easy pace, but they rode 10 miles no faster.",
+   "groups": [
+    {
+     "group": "Trained cyclists and rowers",
+     "finding": "No faster in a 10-mile ride or a 2,000 m row."
+    },
+    {
+     "group": "Inactive men with extra weight",
+     "finding": "Lasted longer after 6 weeks. The authors put the fitness gain down to weight loss."
+    },
+    {
+     "group": "Repeated sprints",
+     "finding": "15 cyclists made more power in one trial, 968 against 929 watts."
+    }
+   ],
+   "dose": "1 to 7.5 g a day",
+   "duration": "1 to 12 weeks",
+   "plain_english": "Spirulina probably won't make you last longer or go faster. Most trials found nothing, including a 10-mile bike time trial and a rowing test. Your heart rate may run a few beats lower at an easy pace, but that hasn't turned into speed.",
+   "sources": [
+    {
+     "pmid": "34399066",
+     "doi": "10.1139/apnm-2021-0344",
+     "title": "Twenty-one days of spirulina supplementation lowers heart rate during submaximal cycling and augments power output during repeated sprints in trained cyclists.",
+     "first_author": "Gurney T",
+     "year": 2022,
+     "journal": "Applied physiology, nutrition, and metabolism = Physiologie appliquee, nutrition et metabolisme",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No differences existed between conditions for all oxygen consumption values, 16.1-km time trial measures, and lactate threshold tests",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37807529",
+     "doi": "10.1080/19390211.2023.2263564",
+     "title": "Fourteen-Days Spirulina Supplementation Increases Hemoglobin, but Does Not Provide Ergogenic Benefit in Recreationally Active Cyclists: A Double-Blinded Randomized Crossover Trial.",
+     "first_author": "Ali Y",
+     "year": 2024,
+     "journal": "Journal of dietary supplements",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "did not lead to any considerable ergogenic improvements during maximal or submaximal exercise",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32892320",
+     "doi": "10.1007/s00421-020-04487-2",
+     "title": "Spirulina supplementation improves oxygen uptake in arm cycling exercise.",
+     "first_author": "Gurney T",
+     "year": 2020,
+     "journal": "European journal of applied physiology",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Time taken to fatigue was not different.",
+     "funding_or_coi": "Authors declare no conflicts of interest."
+    },
+    {
+     "pmid": "38454429",
+     "doi": "10.1186/s12986-024-00785-0",
+     "title": "Enhancing cardiometabolic health: unveiling the synergistic effects of high-intensity interval training with spirulina supplementation on selected adipokines, insulin resistance, and anthropometric indices in obese males.",
+     "first_author": "Delfan M",
+     "year": 2024,
+     "journal": "Nutrition & metabolism",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the incorporation of spirulina failed to yield further increases in VO2peak compared to HIIT alone",
+     "funding_or_coi": "Supported by Alzahra University. Authors declare no conflicts of interest."
+    },
+    {
+     "pmid": "40304664",
+     "doi": "10.1177/10998004251340024",
+     "title": "The Effect of Eight Weeks of Aerobic Exercise and Spirulina Supplementation on Some Liver Enzymes, Body Composition, and Cardiorespiratory Fitness in Overweight and Obese Adult Women.",
+     "first_author": "Akbarzadeh Khadari H",
+     "year": 2025,
+     "journal": "Biological research for nursing",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "post hoc analysis revealed no significant between-group differences",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Nine trained runners lasted longer at the end of a 2-hour run, and inactive men with extra weight lasted longer after 6 weeks.",
+   "counter_sources": [
+    {
+     "pmid": "20010119",
+     "doi": "10.1249/mss.0b013e3181ac7a45",
+     "title": "Ergogenic and antioxidant effects of spirulina supplementation in humans.",
+     "first_author": "Kalafati M",
+     "year": 2010,
+     "journal": "Medicine and science in sports and exercise",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Spirulina supplementation induced a significant increase in exercise performance, fat oxidation, and GSH concentration",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30275428",
+     "doi": "10.3390/md16100364",
+     "title": "Effect of Arthrospira (Spirulina) maxima Supplementation and a Systematic Physical Exercise Program on the Body Composition and Cardiorespiratory Fitness of Overweight or Obese Subjects: A Double-Blind, Randomized, and Crossover Controlled Trial.",
+     "first_author": "Hernández-Lepe MA",
+     "year": 2018,
+     "journal": "Marine drugs",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Weight loss, the time to reach fatigue and the onset of blood lactate accumulation were improved in both of the Spirulina maxima supplemented groups",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-strength",
+   "claim": "Muscle Strength",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 5,
+   "studies_basis": "Counted by hand: placebo trials of spirulina by itself that measured strength. 2 beat placebo and 3 found no difference.",
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "Sandhu 2010, 40 students and athletes, 8 weeks (DOI 10.4103/1947-489x.210974)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40346383",
+     "who": "Pour 2026, soccer players, 2 g a day for 8 weeks",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33118429",
+     "who": "Chaouachi 2021, 22 elite rugby players",
+     "result": "none"
+    },
+    {
+     "pmid": "33808079",
+     "who": "Pappas 2021, trained men, after muscle damage",
+     "result": "none"
+    },
+    {
+     "pmid": "38892584",
+     "who": "Krokidas 2024, healthy adults, after muscle damage",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Two small 8-week trials found stronger legs, and three found nothing. The trial in elite athletes was one of the blanks.",
+   "safety_label": null,
+   "effect_number": "Leg strength beat placebo in 40 students and athletes (8 weeks) and in soccer players on 2 g a day (8 weeks). No difference in 22 elite rugby players on 5.7 g a day (7 weeks), or in two trials of strength after hard exercise.",
+   "real_life": "If you already lift, don't count on spirulina to add weight to the bar.",
+   "groups": [
+    {
+     "group": "Students and college athletes",
+     "finding": "Stronger thighs after 8 weeks, in one small trial."
+    },
+    {
+     "group": "Elite rugby players",
+     "finding": "No gain in leg strength in 7 weeks."
+    },
+    {
+     "group": "After muscle-damaging exercise",
+     "finding": "Strength came back no faster in two trials."
+    }
+   ],
+   "dose": "2 to 6 g a day",
+   "duration": "2 to 8 weeks",
+   "plain_english": "The results clash. Two small trials found stronger legs after 8 weeks, but elite rugby players gained nothing, and strength came back no faster after a punishing workout. Don't buy it for strength.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.4103/1947-489x.210974",
+     "title": "Efficacy of spirulina supplementation on isometric strength and isometric endurance of quadriceps in trained and untrained individuals – a comparative study",
+     "first_author": "Sandhu J",
+     "year": 2010,
+     "journal": "Ibnosina Journal of Medicine and Biomedical Sciences",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Spirulina for 8 weeks is effective in increasing the isometric muscle strength and isometric muscle endurance.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40346383",
+     "doi": "10.1007/s12602-025-10579-2",
+     "title": "From Gut to Skeletal Muscle: Synergistic Effects of Probiotics and Spirulina Supplementation on Soccer Players' Performance and Body Composition.",
+     "first_author": "Pour AS",
+     "year": 2026,
+     "journal": "Probiotics and antimicrobial proteins",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "maximum voluntary isometric contraction (MVIC) improved significantly in the PRO and SPI groups compared to the PLA group (P = 0.001 for both)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Three placebo trials found no strength benefit, including one in elite rugby players.",
+   "counter_sources": [
+    {
+     "pmid": "33118429",
+     "doi": "10.1080/19390211.2020.1832639",
+     "title": "Spirulina platensis Provides a Small Advantage in Vertical Jump and Sprint Performance But Does Not Improve Elite Rugby Players' Body Composition.",
+     "first_author": "Chaouachi M",
+     "year": 2021,
+     "journal": "Journal of dietary supplements",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "affected leg maximal strength and power or aerobic fitness",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33808079",
+     "doi": "10.3390/ijms22073559",
+     "title": "The Effects of Spirulina Supplementation on Redox Status and Performance Following a Muscle Damaging Protocol.",
+     "first_author": "Pappas A",
+     "year": 2021,
+     "journal": "International journal of molecular sciences",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No significant differences between groups were found for DOMS and EPT.",
+     "funding_or_coi": "No external funding. Authors declare no conflicts of interest."
+    },
+    {
+     "pmid": "38892584",
+     "doi": "10.3390/nu16111651",
+     "title": "Effect of Spirulina Nigrita® Supplementation on Indices of Exercise-Induced Muscle Damage after Eccentric Protocol of Upper Limbs in Apparently Healthy Volunteers.",
+     "first_author": "Krokidas A",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "spirulina supplementation has no positive effect on isometric muscle performance",
+     "funding_or_coi": "No external funding. Authors declare no conflicts of interest."
+    }
+   ]
+  },
+  {
+   "id": "muscle-mass",
+   "claim": "Muscle Mass",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 6,
+   "studies_basis": "Counted by hand: placebo trials of spirulina by itself that measured muscle or lean mass. 1 beat placebo, 1 was split, 3 found no difference and 1 was worse.",
+   "counted_trials": [
+    {
+     "pmid": "33715648",
+     "who": "Bagheri 2022, wrestlers cutting weight",
+     "result": "none"
+    },
+    {
+     "pmid": "40786577",
+     "who": "Ghaem Far 2025, 41 adults with high blood pressure",
+     "result": "none"
+    },
+    {
+     "pmid": "37701187",
+     "who": "Rezaiyan 2023, 40 people with type 2 diabetes",
+     "result": "none"
+    },
+    {
+     "pmid": "41299126",
+     "who": "de Almeida 2026, 30 women after gastric bypass",
+     "result": "benefit"
+    },
+    {
+     "pmid": "38454429",
+     "who": "Delfan 2024, men with obesity: up with intervals, no change alone",
+     "result": "split"
+    },
+    {
+     "pmid": "35205063",
+     "who": "Nobari 2022, women doing intervals",
+     "result": "worse"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Six small trials point in different directions, and half of them found no difference. The D follows Examine's rating.",
+   "safety_label": null,
+   "effect_number": "Wrestlers cutting weight lost the same muscle on spirulina as on placebo (1.4 vs 1.5 kg). After weight loss surgery, 15 women on 2 g a day kept more muscle than 15 on placebo. In 40 people with type 2 diabetes, 2 g a day for 2 months made no difference to lean mass (-0.27 kg, 95% CI -0.92 to 0.37).",
+   "real_life": "Wrestlers on spirulina lost just as much muscle while cutting as wrestlers on placebo.",
+   "groups": [
+    {
+     "group": "Wrestlers cutting weight",
+     "finding": "No muscle saved."
+    },
+    {
+     "group": "After weight loss surgery",
+     "finding": "Women on spirulina lost less muscle in the first 30 days."
+    },
+    {
+     "group": "Type 2 diabetes",
+     "finding": "No difference in 40 people after 2 months."
+    },
+    {
+     "group": "Women doing intervals",
+     "finding": "Lean mass dropped a little more with spirulina."
+    }
+   ],
+   "dose": "2 to 6 g a day",
+   "duration": "2 to 12 weeks",
+   "plain_english": "Spirulina isn't a muscle builder. One trial saved some muscle after weight loss surgery and one lost some. Three saw no difference, including one in wrestlers cutting weight.",
+   "sources": [
+    {
+     "pmid": "33715648",
+     "doi": "10.1017/s000711452100091x",
+     "title": "Spirulina supplementation during gradual weight loss in competitive wrestlers.",
+     "first_author": "Bagheri R",
+     "year": 2022,
+     "journal": "The British journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "skeletal muscle mass (SP = -1·4 kg and PL = -1·5 kg) significantly decreased in both groups",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41299126",
+     "doi": "10.1007/s11695-025-08400-8",
+     "title": "Postoperative Spirulina Platensis Supplementation Optimizes Body Composition Improvement without Adverse Effects in Women Undergoing Gastric Bypass: a Pilot Study Randomized and Placebo-Controlled.",
+     "first_author": "de Almeida PC",
+     "year": 2026,
+     "journal": "Obesity surgery",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The SP group had significantly more lean mass (p = 0.036) and skeletal muscle mass (p = 0.030)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40786577",
+     "doi": "10.22088/cjim.16.3.553",
+     "title": "Spirulina-fortified salad dressing on body composition and anthropometric indices in hypertensive patients: A tipple-blind randomized placebo-controlled trial.",
+     "first_author": "Ghaem Far E",
+     "year": 2025,
+     "journal": "Caspian journal of internal medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no significance between-group difference was observed in terms of FFM and FM changes",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37701187",
+     "doi": "10.1002/fsn3.3479",
+     "title": "The effect of spirulina sauce on glycemic index, lipid profile, and oxidative stress in type 2 diabetic patients: A randomized double-blind clinical trial.",
+     "first_author": "Rezaiyan M",
+     "year": 2023,
+     "journal": "Food science & nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Body composition characteristics, including fat mass, fat free mass, and total body water did not change statistically significantly between the two groups",
+     "funding_or_coi": "Funded by Shiraz University of Medical Sciences. Authors declare no conflicts of interest."
+    }
+   ],
+   "counter_evidence": "In women doing interval training, the group that added spirulina lost lean mass.",
+   "counter_sources": [
+    {
+     "pmid": "35205063",
+     "doi": "10.3390/biology11020196",
+     "title": "Effects of 8 Weeks of High-Intensity Interval Training and Spirulina Supplementation on Immunoglobin Levels, Cardio-Respiratory Fitness, and Body Composition of Overweight and Obese Women.",
+     "first_author": "Nobari H",
+     "year": 2022,
+     "journal": "Biology",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The post hoc analysis revealed that CG reduced FFM significantly",
+     "funding_or_coi": "No external funding. Authors declare no conflicts of interest."
+    }
+   ]
+  },
+  {
+   "id": "muscle-damage",
+   "claim": "Muscle Damage",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 6,
+   "studies_basis": "Counted by hand: placebo trials of spirulina by itself that measured creatine kinase, a blood sign of muscle damage. 1 beat placebo, 2 were split and 3 found no difference.",
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "Kashani 2022, 18 taekwondo athletes (DOI 10.34172/ps.2022.9)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "35394687",
+     "who": "Chaouachi 2022, 17 rugby players, rise only on placebo",
+     "result": "split"
+    },
+    {
+     "pmid": "16944194",
+     "who": "Lu 2006, 16 students, one marker better and one unchanged",
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "Franca 2010, 18 cyclists (DOI 10.5604/20831862.927489)",
+     "result": "none"
+    },
+    {
+     "pmid": "20010119",
+     "who": "Kalafati 2010, 9 runners",
+     "result": "none"
+    },
+    {
+     "pmid": "38892584",
+     "who": "Krokidas 2024, healthy adults",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "One trial in taekwondo athletes was clearly positive, three found nothing and two were split. All are small. The D follows Examine's rating.",
+   "safety_label": null,
+   "effect_number": "Creatine kinase, a blood sign of muscle damage: lower than placebo in 18 taekwondo athletes on 8 g a day for 3 weeks. No difference in 18 cyclists on 7.5 g a day for 4 weeks. A 2026 review's spirulina trials leaned toward a small drop (SMD -0.39, no range given).",
+   "real_life": "Even where the blood test looked better, soreness and strength didn't recover faster.",
+   "groups": [
+    {
+     "group": "Taekwondo athletes",
+     "finding": "Lower blood signs of damage after 3 weeks."
+    },
+    {
+     "group": "Rugby players",
+     "finding": "The rise after hard sprints showed up only on placebo."
+    },
+    {
+     "group": "Cyclists",
+     "finding": "No difference after 4 weeks."
+    },
+    {
+     "group": "Sore muscles",
+     "finding": "Both placebo trials that scored soreness found people just as sore for days after a hard workout."
+    }
+   ],
+   "dose": "3 to 8 g a day",
+   "duration": "2 to 7 weeks",
+   "plain_english": "A blood marker of muscle damage was lower in some trials and unchanged in others. It didn't make anyone feel better: both trials that scored soreness found people just as sore as on placebo.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.34172/ps.2022.9",
+     "title": "Preventive effects of Spirulina platensis on exercise-induced muscle damage, oxidative stress and inflammation in taekwondo athletes: a randomized cross-over trial",
+     "first_author": "Kashani A",
+     "year": 2022,
+     "journal": "Pharmaceutical Sciences",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "spirulina supplementation can produce a preventive effect on exercise-induced muscle damage in taekwondo athletes",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35394687",
+     "doi": "10.1111/jhn.13014",
+     "title": "Spirulina supplementation prevents exercise-induced lipid peroxidation, inflammation and skeletal muscle damage in elite rugby players.",
+     "first_author": "Chaouachi M",
+     "year": 2022,
+     "journal": "Journal of human nutrition and dietetics : the official journal of the British Dietetic Association",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "spirulina supplementation potentially prevents exercise-induced lipid peroxidation, inflammation and skeletal muscle damage",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42075102",
+     "doi": "10.3390/nu18081289",
+     "title": "The Effects of Seaweed and Microalgae Supplementation on Exercise Performance and Recovery: A Systematic Review and Meta-Analysis.",
+     "first_author": "Wei Y",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Spirulina showed a modest beneficial effect (SMD = −0.39)",
+     "funding_or_coi": "Authors declare no conflicts of interest."
+    },
+    {
+     "pmid": "33808079",
+     "doi": "10.3390/ijms22073559",
+     "title": "The Effects of Spirulina Supplementation on Redox Status and Performance Following a Muscle Damaging Protocol.",
+     "first_author": "Pappas A",
+     "year": 2021,
+     "journal": "International journal of molecular sciences",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No significant differences between groups were found for DOMS and EPT.",
+     "funding_or_coi": "No external funding. Authors declare no conflicts of interest."
+    }
+   ],
+   "counter_evidence": "Three placebo trials found no difference in muscle damage, including one in 18 trained cyclists.",
+   "counter_sources": [
+    {
+     "pmid": null,
+     "doi": "10.5604/20831862.927489",
+     "title": "Spirulina does not decrease muscle damage nor oxdidative stress in cycling athletes with adequate nutritional status",
+     "first_author": "Franca GAM",
+     "year": 2010,
+     "journal": "Biology of Sport",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "administration of Spirulina does not interfere in the magnitude of muscle damage",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38892584",
+     "doi": "10.3390/nu16111651",
+     "title": "Effect of Spirulina Nigrita® Supplementation on Indices of Exercise-Induced Muscle Damage after Eccentric Protocol of Upper Limbs in Apparently Healthy Volunteers.",
+     "first_author": "Krokidas A",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No significant differences were noticed between the two conditions on any of the investigated markers",
+     "funding_or_coi": "No external funding. Authors declare no conflicts of interest."
+    }
+   ]
+  },
+  {
+   "id": "fatigue",
+   "claim": "Fatigue",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 4,
+   "studies_basis": "Counted by hand: placebo trials of spirulina by itself that scored tiredness. 1 beat placebo and 3 found no difference.",
+   "counted_trials": [
+    {
+     "pmid": "26888417",
+     "who": "Johnson 2016, healthy men, 8 weeks",
+     "result": "benefit"
+    },
+    {
+     "pmid": "17335116",
+     "who": "Baicus 2007, four people with long-term fatigue, each their own control",
+     "result": "none"
+    },
+    {
+     "pmid": "34107141",
+     "who": "Moradi 2021, 80 people with ulcerative colitis",
+     "result": "none"
+    },
+    {
+     "pmid": "43200976",
+     "who": "Clay 2026, healthy young adults, 8 weeks",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Three of four trials found no difference from placebo, and all four are small.",
+   "safety_label": null,
+   "effect_number": "No difference on a 10-point tiredness scale in four doctors with long-term fatigue (3 g a day, three rounds each of spirulina and placebo). No difference in 80 people with ulcerative colitis on 1 g a day for 8 weeks.",
+   "real_life": "Four worn-out doctors each tried spirulina and placebo three times over. None of them felt a difference.",
+   "groups": [
+    {
+     "group": "Long-term tiredness",
+     "finding": "No difference in any of four people."
+    },
+    {
+     "group": "Healthy men",
+     "finding": "One small trial found less mental tiredness within 4 hours."
+    },
+    {
+     "group": "Ulcerative colitis",
+     "finding": "No difference after 8 weeks."
+    }
+   ],
+   "dose": "1 to 3 g a day",
+   "duration": "4 to 8 weeks",
+   "plain_english": "Spirulina is sold as an energy boost, but three of four small trials found people were just as tired as on placebo. One trial in healthy men did find less mental tiredness.",
+   "sources": [
+    {
+     "pmid": "17335116",
+     "doi": "10.1002/ptr.2114",
+     "title": "Spirulina did not ameliorate idiopathic chronic fatigue in four N-of-1 randomized controlled trials.",
+     "first_author": "Baicus C",
+     "year": 2007,
+     "journal": "Phytotherapy research : PTR",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The scores of fatigue were not significantly different between spirulina and placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34107141",
+     "doi": "10.1111/ijcp.14472",
+     "title": "The effects of spirulina (Arthrospira platensis) supplementation on anthropometric indices, blood pressure, sleep quality, mental health, fatigue status and quality of life in patients with ulcerative colitis: A randomised, double-blinded, placebo-controlled trial.",
+     "first_author": "Moradi S",
+     "year": 2021,
+     "journal": "International journal of clinical practice",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "but not anxiety, depression or fatigue scores",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43200976",
+     "doi": "10.3389/fnut.2026.2019716",
+     "title": "Spirulina supplementation is associated with mood and cognitive function in healthy adults: a pilot trial.",
+     "first_author": "Clay K",
+     "year": 2026,
+     "journal": "Frontiers in nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "there were no significant group-by-time interactions for any of the outcome variables",
+     "funding_or_coi": "Authors declare no conflicts of interest."
+    }
+   ],
+   "counter_evidence": "One small trial in men found less mental and physical tiredness on 3 g a day, both within hours and at 8 weeks.",
+   "counter_sources": [
+    {
+     "pmid": "26888417",
+     "doi": "10.3109/09637486.2016.1144719",
+     "title": "A randomized, double blind, placebo controlled study of spirulina supplementation on indices of mental and physical fatigue in men.",
+     "first_author": "Johnson M",
+     "year": 2016,
+     "journal": "International journal of food sciences and nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "These results show that spirulina intake can affect fatigue in men.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "inflammation",
+   "claim": "Inflammation",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "moderate",
+   "direction": "improves",
+   "studies": 8,
+   "studies_basis": "The 8 trials pooled in Hariri 2026.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Reviews agree that C-reactive protein goes down, but not on how much: one says it's almost nothing and another says it's worth having. The effect size follows Examine's rating.",
+   "safety_label": null,
+   "effect_number": "C-reactive protein (CRP): -0.09 mg/L (95% CI -0.16 to -0.02) in Hariri 2026, 8 trials. -0.55 mg/L (-0.90 to -0.21) in Shahraki Jazinaki 2025, 7 trials. -0.86 mg/L (p = 0.002) in Shiri 2025.",
+   "real_life": "The newest review puts the drop at less than a tenth of a point, which you'd never notice.",
+   "groups": [
+    {
+     "group": "High inflammation at the start",
+     "finding": "The drop was clearer when CRP began above 5 mg/L."
+    },
+    {
+     "group": "8 weeks or longer",
+     "finding": "Clearer than in shorter trials."
+    },
+    {
+     "group": "Other markers",
+     "finding": "Two other blood signs, IL-6 and TNF-alpha, didn't clearly change in the newest review."
+    }
+   ],
+   "dose": "1 to 8 g a day",
+   "duration": "3 to 16 weeks",
+   "plain_english": "Spirulina may lower C-reactive protein, a blood sign of inflammation. The newest review found a tiny drop, while two others found a useful one. You're more likely to see it if yours is high to begin with.",
+   "sources": [
+    {
+     "pmid": "41873104",
+     "doi": "10.31083/ijvnr44330",
+     "title": "Spirulina Supplementation Can Reduce Serum Levels of C-Reactive Protein: A Systematic Review and Meta-Analysis on Randomized Clinical Trials.",
+     "first_author": "Hariri M",
+     "year": 2026,
+     "journal": "International journal for vitamin and nutrition research. Internationale Zeitschrift fur Vitamin- und Ernahrungsforschung. Journal international de vitaminologie et de nutrition",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Spirulina supplementation significantly reduced serum CRP concentrations compared with placebo group (weighted mean difference (WMD): -0.09 mg/L",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40330210",
+     "doi": "10.1002/fsn3.70196",
+     "title": "Effects of Spirulina Supplementation on C-Reactive Protein (CRP): A Systematic Review and Dose-Response Meta-Analysis.",
+     "first_author": "Shahraki Jazinaki M",
+     "year": 2025,
+     "journal": "Food science & nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Spirulina supplementation significantly reduced serum CRP levels compared to the control group (WMD: -0.55 mg/L; 95% CI: -0.90 to -0.21",
+     "funding_or_coi": "No specific funding. Authors declare no conflicts of interest."
+    },
+    {
+     "pmid": "40953712",
+     "doi": "10.1016/j.ctim.2025.103242",
+     "title": "Spirulina's impacts on cardiovascular health: Insights from a systematic meta-analysis of RCT.",
+     "first_author": "Shiri H",
+     "year": 2025,
+     "journal": "Complementary therapies in medicine",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "hs-CRP; WMD: -0.86 mg/L; P = 0.002",
+     "funding_or_coi": "Funded by Tehran University of Medical Sciences."
+    }
+   ],
+   "counter_evidence": "The newest review found no clear change in two other blood signs of inflammation.",
+   "counter_sources": [
+    {
+     "pmid": "41873104",
+     "doi": "10.31083/ijvnr44330",
+     "title": "Spirulina Supplementation Can Reduce Serum Levels of C-Reactive Protein: A Systematic Review and Meta-Analysis on Randomized Clinical Trials.",
+     "first_author": "Hariri M",
+     "year": 2026,
+     "journal": "International journal for vitamin and nutrition research. Internationale Zeitschrift fur Vitamin- und Ernahrungsforschung. Journal international de vitaminologie et de nutrition",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "its effects on IL-6 and TNF-α were not statistically significant",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "respiratory-infections",
+   "claim": "Respiratory Infections",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "Counted by hand: the 1 controlled trial that tested spirulina for preventing coughs and chest infections, in babies in Zambia. Trials that treated people who already had COVID-19 are described but not counted.",
+   "counted_trials": [
+    {
+     "pmid": "30759117",
+     "who": "Masuda 2019, 501 babies in Zambia, 12 months",
+     "result": "benefit"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "One trial, in babies, using parents' reports. We searched and found no trial in adults that checked colds or flu.",
+   "safety_label": null,
+   "effect_number": "Zambian babies given spirulina in porridge for 12 months were 11 percentage points less likely to have a cough (95% CI 0 to 23). Probable pneumonia: 15% vs 20%, no clear difference.",
+   "real_life": "In the largest trial, people who took it for COVID-19 felt better no sooner than people on placebo.",
+   "groups": [
+    {
+     "group": "Babies in Zambia",
+     "finding": "Less coughing over a year, by parents' reports."
+    },
+    {
+     "group": "Adults with early COVID-19",
+     "finding": "No help in 1,126 people. 11.2% needed hospital care against 8.1% on placebo, which could be chance."
+    },
+    {
+     "group": "Adults in the hospital with COVID-19",
+     "finding": "Fewer deaths in one trial, but everyone knew who got it and a spirulina maker helped pay for it."
+    }
+   ],
+   "dose": "2 g a day in the COVID-19 trial",
+   "duration": "2 weeks to 12 months",
+   "plain_english": "Spirulina is sold for immunity, but we found no trial showing it stops adults from catching colds or flu. It didn't keep people with COVID-19 out of the hospital in a trial of 1,126 people.",
+   "sources": [
+    {
+     "pmid": "30759117",
+     "doi": "10.1371/journal.pone.0211693",
+     "title": "Multiple micronutrient supplementation using spirulina platensis and infant growth, morbidity, and motor development: Evidence from a randomized trial in Zambia.",
+     "first_author": "Masuda K",
+     "year": 2019,
+     "journal": "PloS one",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Infants in the spirulina group were 11 percentage points less likely to develop a cough",
+     "funding_or_coi": "Funded by CARE International in Zambia, Alliance Forum Foundation, Inamori Foundation and Hitotsubashi University. Authors declare no conflicts of interest."
+    },
+    {
+     "pmid": "39232602",
+     "doi": "10.1016/j.ajcnut.2024.06.016",
+     "title": "Effect of spirulina on risk of hospitalization among patients with COVID-19: the TOGETHER randomized trial.",
+     "first_author": "Reis G",
+     "year": 2024,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Spirulina has no any clinical benefits as an outpatient therapy for COVID-19 compared with placebo",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A trial of 189 people in the hospital with COVID-19 found fewer deaths on a high dose, but it had no placebo.",
+   "counter_sources": [
+    {
+     "pmid": "38655258",
+     "doi": "10.3389/fimmu.2024.1332425",
+     "title": "Effect of high-dose Spirulina supplementation on hospitalized adults with COVID-19: a randomized controlled trial.",
+     "first_author": "Aghasadeghi MR",
+     "year": 2024,
+     "journal": "Frontiers in immunology",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "High-dose Spirulina supplements coupled with the standard treatment of COVID-19 may improve recovery and remarkably reduce mortality in hospitalized patients",
+     "funding_or_coi": "Supported by Berkeh Sabz Mad Asia Company (ALGOTAB), a spirulina maker, and Tehran University of Medical Sciences."
+    }
+   ]
+  },
+  {
+   "id": "iron-levels",
+   "claim": "Iron Levels",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 12,
+   "studies_basis": "The 12 trials pooled in Rajabalinejad 2026.",
+   "participants": 836,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Hemoglobin rises a little, but ferritin, which shows how much iron you have stored, doesn't. The review rates the ferritin proof as very low.",
+   "safety_label": null,
+   "effect_number": "Hemoglobin +0.385 g/dL (95% CI 0.08 to 0.69), 12 trials, 836 people. Ferritin: SMD -0.18 (95% CI -0.69 to 0.33), no change.",
+   "real_life": "A hemoglobin of 12.0 might become 12.4, with no more iron in the tank.",
+   "groups": [
+    {
+     "group": "6 g a day or more",
+     "finding": "This is where hemoglobin rose."
+    },
+    {
+     "group": "Cyclists",
+     "finding": "Hemoglobin up 3.4% in 2 weeks, with no gain in performance."
+    },
+    {
+     "group": "Pregnant women",
+     "finding": "In a trial of 920 women, hemoglobin rose about 0.4 g/dL by delivery on spirulina, against 0.2 on iron with folic acid."
+    },
+    {
+     "group": "Cambodian preschoolers",
+     "finding": "A few more children came out of anemia than on placebo."
+    }
+   ],
+   "dose": "6 g a day or more",
+   "duration": "Under 6 weeks",
+   "plain_english": "Spirulina nudges up hemoglobin, the protein that carries oxygen in your blood. It hasn't raised ferritin, your stored iron. If a blood test says you're low in iron, ask about a real iron supplement.",
+   "sources": [
+    {
+     "pmid": "43125631",
+     "doi": "10.1139/apnm-2026-0335",
+     "title": "Effects of Spirulina Supplementation on Iron-Related Biomarkers in Humans: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Rajabalinejad A",
+     "year": 2026,
+     "journal": "Applied physiology, nutrition, and metabolism = Physiologie appliquee, nutrition et metabolisme",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Spirulina may modestly increase hemoglobin, whereas evidence for ferritin and serum iron remains inconclusive.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37807529",
+     "doi": "10.1080/19390211.2023.2263564",
+     "title": "Fourteen-Days Spirulina Supplementation Increases Hemoglobin, but Does Not Provide Ergogenic Benefit in Recreationally Active Cyclists: A Double-Blinded Randomized Crossover Trial.",
+     "first_author": "Ali Y",
+     "year": 2024,
+     "journal": "Journal of dietary supplements",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was a significant 3.4% increase in hemoglobin concentration after spirulina supplementation in comparison to placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36476193",
+     "doi": "10.1186/s12887-022-03766-5",
+     "title": "Spirulina as a daily nutritional supplement of young pre-school Cambodian children of deprived settings: a single-blinded, placebo-controlled, cross-over trial.",
+     "first_author": "Barennes H",
+     "year": 2022,
+     "journal": "BMC pediatrics",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "SP may be recommended to improve childhood anemia.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.4236/ojog.2017.71016",
+     "title": "Spirulina Supplementation in Pregnant Women in the Dakar Region (Senegal)",
+     "first_author": "Niang K",
+     "year": 2017,
+     "journal": "Open Journal of Obstetrics and Gynecology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Spirulina supplementation showed statistically higher gains than those observed with IFAS.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Stored iron didn't rise in the same review.",
+   "counter_sources": [
+    {
+     "pmid": "43125631",
+     "doi": "10.1139/apnm-2026-0335",
+     "title": "Effects of Spirulina Supplementation on Iron-Related Biomarkers in Humans: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Rajabalinejad A",
+     "year": 2026,
+     "journal": "Applied physiology, nutrition, and metabolism = Physiologie appliquee, nutrition et metabolisme",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "No significant effect was observed for ferritin",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "sleep-quality",
+   "claim": "Sleep Quality",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 2,
+   "studies_basis": "Counted by hand: the 2 placebo trials that scored sleep.",
+   "counted_trials": [
+    {
+     "pmid": "40051605",
+     "who": "Phansuea 2025, 66 adults with depression",
+     "result": "benefit"
+    },
+    {
+     "pmid": "34107141",
+     "who": "Moradi 2021, 80 people with ulcerative colitis",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Two trials that disagree, both in people with a health problem.",
+   "safety_label": null,
+   "effect_number": "Sleep score (0 to 21, lower is better) after 8 weeks: 4.97 vs 6.73 on placebo in 66 adults with depression. No difference in the score in 80 people with ulcerative colitis.",
+   "real_life": "One trial says you'd fall asleep a little easier. The other says you wouldn't.",
+   "groups": [
+    {
+     "group": "Depression",
+     "finding": "Better sleep scores after 8 weeks on 2 g a day."
+    },
+    {
+     "group": "Ulcerative colitis",
+     "finding": "Fewer sleep disturbances, but the same overall score."
+    }
+   ],
+   "dose": "1 to 2 g a day",
+   "duration": "8 weeks",
+   "plain_english": "Two trials checked sleep, and they disagree. Adults with depression slept better, but people with a bowel disease got the same overall sleep score as placebo.",
+   "sources": [
+    {
+     "pmid": "40051605",
+     "doi": "10.1002/fsn3.70082",
+     "title": "Effectiveness of an Arthrospira platensis (Spirulina) Softgel Supplementation on Sleep Quality, Mental Health Status, and Body Mass Index in Mild to Moderately Severe Depression Adults: A Double-Blinded, Randomized, Placebo-Controlled Trial.",
+     "first_author": "Phansuea P",
+     "year": 2025,
+     "journal": "Food science & nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Significant differences were found in sleep quality and sleep latency between the groups",
+     "funding_or_coi": "Authors declare no conflicts of interest."
+    }
+   ],
+   "counter_evidence": "In people with ulcerative colitis, the overall sleep score didn't change.",
+   "counter_sources": [
+    {
+     "pmid": "34107141",
+     "doi": "10.1111/ijcp.14472",
+     "title": "The effects of spirulina (Arthrospira platensis) supplementation on anthropometric indices, blood pressure, sleep quality, mental health, fatigue status and quality of life in patients with ulcerative colitis: A randomised, double-blinded, placebo-controlled trial.",
+     "first_author": "Moradi S",
+     "year": 2021,
+     "journal": "International journal of clinical practice",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no significant changes occurred in the sleep quality score or other sleep parameters",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "anxiety",
+   "claim": "Anxiety",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 4,
+   "studies_basis": "Counted by hand: placebo trials that scored anxiety. 1 beat placebo and 3 found no difference.",
+   "counted_trials": [
+    {
+     "pmid": "41657534",
+     "who": "Asadolah-Poor-Kashi 2026, 50 men on methadone treatment",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40051605",
+     "who": "Phansuea 2025, 66 adults with depression",
+     "result": "none"
+    },
+    {
+     "pmid": "34107141",
+     "who": "Moradi 2021, 80 people with ulcerative colitis",
+     "result": "none"
+    },
+    {
+     "pmid": "43200976",
+     "who": "Clay 2026, healthy young adults",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Three of four trials found no difference from placebo.",
+   "safety_label": null,
+   "effect_number": "Anxiety score after 8 weeks: 3.70 vs 3.87 on placebo in 66 adults with depression, no difference.",
+   "real_life": "Both groups in the depression trial ended up feeling about the same.",
+   "groups": [
+    {
+     "group": "Adults with depression",
+     "finding": "No difference after 8 weeks."
+    },
+    {
+     "group": "Ulcerative colitis",
+     "finding": "No difference after 8 weeks."
+    },
+    {
+     "group": "Men on methadone treatment",
+     "finding": "Less anxiety after 12 weeks on 1 g a day."
+    }
+   ],
+   "dose": "1 to 3 g a day",
+   "duration": "8 to 12 weeks",
+   "plain_english": "Spirulina hasn't calmed anxiety in most trials. Three found no difference from placebo, and one in men on methadone treatment found a benefit.",
+   "sources": [
+    {
+     "pmid": "40051605",
+     "doi": "10.1002/fsn3.70082",
+     "title": "Effectiveness of an Arthrospira platensis (Spirulina) Softgel Supplementation on Sleep Quality, Mental Health Status, and Body Mass Index in Mild to Moderately Severe Depression Adults: A Double-Blinded, Randomized, Placebo-Controlled Trial.",
+     "first_author": "Phansuea P",
+     "year": 2025,
+     "journal": "Food science & nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "there were no significant differences between the experimental and control groups at any single time point",
+     "funding_or_coi": "Authors declare no conflicts of interest."
+    },
+    {
+     "pmid": "34107141",
+     "doi": "10.1111/ijcp.14472",
+     "title": "The effects of spirulina (Arthrospira platensis) supplementation on anthropometric indices, blood pressure, sleep quality, mental health, fatigue status and quality of life in patients with ulcerative colitis: A randomised, double-blinded, placebo-controlled trial.",
+     "first_author": "Moradi S",
+     "year": 2021,
+     "journal": "International journal of clinical practice",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "but not anxiety, depression or fatigue scores",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43200976",
+     "doi": "10.3389/fnut.2026.2019716",
+     "title": "Spirulina supplementation is associated with mood and cognitive function in healthy adults: a pilot trial.",
+     "first_author": "Clay K",
+     "year": 2026,
+     "journal": "Frontiers in nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "there were no significant group-by-time interactions for any of the outcome variables",
+     "funding_or_coi": "Authors declare no conflicts of interest."
+    }
+   ],
+   "counter_evidence": "Fifty men on methadone treatment had less anxiety than placebo after 12 weeks.",
+   "counter_sources": [
+    {
+     "pmid": "41657534",
+     "doi": "10.1002/fsn3.71521",
+     "title": "The Efficacy of Spirulina on Cognitive Function, Psychological and Clinical Indicators in Men Patients Under Methadone Therapy (a Randomized Trial).",
+     "first_author": "Asadolah-Poor-Kashi MZ",
+     "year": 2026,
+     "journal": "Food science & nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "SP supplementation significantly reduced anxiety and stress score compared to the placebo group (p < 0.05)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "stress",
+   "claim": "Stress",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 3,
+   "studies_basis": "Counted by hand: placebo trials that scored stress. 2 beat placebo and 1 found no difference.",
+   "counted_trials": [
+    {
+     "pmid": "34107141",
+     "who": "Moradi 2021, 80 people with ulcerative colitis",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41657534",
+     "who": "Asadolah-Poor-Kashi 2026, 50 men on methadone treatment",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40051605",
+     "who": "Phansuea 2025, 66 adults with depression",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Two small trials found less stress and one found none. All three were in people with a health problem. The effect size follows Examine's rating.",
+   "safety_label": null,
+   "effect_number": "Stress score after 8 weeks: 5.18 vs 5.13 on placebo in 66 adults with depression, no difference. Lower than placebo in 80 people with ulcerative colitis (p = 0.04) and in 50 men on methadone treatment.",
+   "real_life": "We didn't find a trial in people who are simply stressed out by work or life.",
+   "groups": [
+    {
+     "group": "Ulcerative colitis",
+     "finding": "Less stress after 8 weeks on 1 g a day."
+    },
+    {
+     "group": "Men on methadone treatment",
+     "finding": "Less stress after 12 weeks on 1 g a day."
+    },
+    {
+     "group": "Adults with depression",
+     "finding": "No difference after 8 weeks on 2 g a day."
+    }
+   ],
+   "dose": "1 to 2 g a day",
+   "duration": "8 to 12 weeks",
+   "plain_english": "Two of three small trials found less stress on spirulina. All three were in people already being treated for something, so it's a guess whether it would help you.",
+   "sources": [
+    {
+     "pmid": "34107141",
+     "doi": "10.1111/ijcp.14472",
+     "title": "The effects of spirulina (Arthrospira platensis) supplementation on anthropometric indices, blood pressure, sleep quality, mental health, fatigue status and quality of life in patients with ulcerative colitis: A randomised, double-blinded, placebo-controlled trial.",
+     "first_author": "Moradi S",
+     "year": 2021,
+     "journal": "International journal of clinical practice",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "a significant reduction in stress score (P = .04) and increase in quality of life (P = .03) was detected",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41657534",
+     "doi": "10.1002/fsn3.71521",
+     "title": "The Efficacy of Spirulina on Cognitive Function, Psychological and Clinical Indicators in Men Patients Under Methadone Therapy (a Randomized Trial).",
+     "first_author": "Asadolah-Poor-Kashi MZ",
+     "year": 2026,
+     "journal": "Food science & nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "SP supplementation significantly reduced anxiety and stress score compared to the placebo group (p < 0.05)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Sixty-six adults with depression had the same stress scores as placebo after 8 weeks.",
+   "counter_sources": [
+    {
+     "pmid": "40051605",
+     "doi": "10.1002/fsn3.70082",
+     "title": "Effectiveness of an Arthrospira platensis (Spirulina) Softgel Supplementation on Sleep Quality, Mental Health Status, and Body Mass Index in Mild to Moderately Severe Depression Adults: A Double-Blinded, Randomized, Placebo-Controlled Trial.",
+     "first_author": "Phansuea P",
+     "year": 2025,
+     "journal": "Food science & nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "there were no significant differences between the experimental and control groups at any single time point",
+     "funding_or_coi": "Authors declare no conflicts of interest."
+    }
+   ]
+  },
+  {
+   "id": "depression-symptoms",
+   "claim": "Depression Symptoms",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 4,
+   "studies_basis": "Counted by hand: the 4 controlled trials that scored low mood.",
+   "counted_trials": [
+    {
+     "pmid": "40051605",
+     "who": "Phansuea 2025, 66 adults with depression",
+     "result": "none"
+    },
+    {
+     "pmid": "34107141",
+     "who": "Moradi 2021, 80 people with ulcerative colitis",
+     "result": "none"
+    },
+    {
+     "pmid": "41657534",
+     "who": "Asadolah-Poor-Kashi 2026, 50 men on methadone treatment",
+     "result": "none"
+    },
+    {
+     "pmid": "43200976",
+     "who": "Clay 2026, healthy young adults",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "high",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "All four trials found no difference from the comparison group, but they're small.",
+   "safety_label": null,
+   "effect_number": "Depression score after 8 weeks: 2.70 vs 3.60 on placebo in 66 adults with depression, no clear difference.",
+   "real_life": "Adults with depression improved on spirulina, but they improved on placebo too.",
+   "groups": [
+    {
+     "group": "Adults with depression",
+     "finding": "No better than placebo after 8 weeks."
+    },
+    {
+     "group": "Ulcerative colitis",
+     "finding": "No change."
+    },
+    {
+     "group": "Men on methadone treatment",
+     "finding": "No change after 12 weeks."
+    },
+    {
+     "group": "Healthy young adults",
+     "finding": "No difference from the control group after 8 weeks."
+    }
+   ],
+   "dose": "1 to 2 g a day",
+   "duration": "8 to 12 weeks",
+   "plain_english": "Spirulina hasn't lifted low mood. None of the four small trials found a difference from the comparison group. If you're struggling, talk to a doctor.",
+   "sources": [
+    {
+     "pmid": "40051605",
+     "doi": "10.1002/fsn3.70082",
+     "title": "Effectiveness of an Arthrospira platensis (Spirulina) Softgel Supplementation on Sleep Quality, Mental Health Status, and Body Mass Index in Mild to Moderately Severe Depression Adults: A Double-Blinded, Randomized, Placebo-Controlled Trial.",
+     "first_author": "Phansuea P",
+     "year": 2025,
+     "journal": "Food science & nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "there were no significant differences between the experimental and control groups at any single time point",
+     "funding_or_coi": "Authors declare no conflicts of interest."
+    },
+    {
+     "pmid": "34107141",
+     "doi": "10.1111/ijcp.14472",
+     "title": "The effects of spirulina (Arthrospira platensis) supplementation on anthropometric indices, blood pressure, sleep quality, mental health, fatigue status and quality of life in patients with ulcerative colitis: A randomised, double-blinded, placebo-controlled trial.",
+     "first_author": "Moradi S",
+     "year": 2021,
+     "journal": "International journal of clinical practice",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "but not anxiety, depression or fatigue scores",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41657534",
+     "doi": "10.1002/fsn3.71521",
+     "title": "The Efficacy of Spirulina on Cognitive Function, Psychological and Clinical Indicators in Men Patients Under Methadone Therapy (a Randomized Trial).",
+     "first_author": "Asadolah-Poor-Kashi MZ",
+     "year": 2026,
+     "journal": "Food science & nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no significant effects were observed for the depression, sexual function, craving, and cognitive performance measures between the two groups",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43200976",
+     "doi": "10.3389/fnut.2026.2019716",
+     "title": "Spirulina supplementation is associated with mood and cognitive function in healthy adults: a pilot trial.",
+     "first_author": "Clay K",
+     "year": 2026,
+     "journal": "Frontiers in nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "there were no significant group-by-time interactions for any of the outcome variables",
+     "funding_or_coi": "Authors declare no conflicts of interest."
+    }
+   ],
+   "counter_evidence": "none found after searching: spirulina depression; spirulina mood; spirulina mental health",
+   "counter_sources": []
+  },
+  {
+   "id": "cognition",
+   "claim": "Cognition",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 5,
+   "studies_basis": "Counted by hand: controlled trials that tested thinking skills. 2 beat placebo and 3 found no difference. One of the 3 used an extract. One of the 2 used a math test meant to measure mental tiredness.",
+   "counted_trials": [
+    {
+     "pmid": "36861852",
+     "who": "Tamtaji 2023, 60 people with Alzheimer's disease",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26888417",
+     "who": "Johnson 2016, healthy men, math test",
+     "result": "benefit"
+    },
+    {
+     "pmid": "43200976",
+     "who": "Clay 2026, healthy young adults",
+     "result": "none"
+    },
+    {
+     "pmid": "41657534",
+     "who": "Asadolah-Poor-Kashi 2026, 50 men on methadone treatment",
+     "result": "none"
+    },
+    {
+     "pmid": "36145090",
+     "who": "Choi 2022, 80 older adults with mild memory problems, extract, overall score",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Three of five trials found no gain in thinking. One found a gain too small to notice, and one small trial found a gain on a math test.",
+   "safety_label": null,
+   "effect_number": "Thinking test (0 to 30) in 60 people with Alzheimer's disease after 12 weeks: +0.30 vs -0.38 on placebo. Another 30-point test in older adults with mild memory problems: +1.58 vs +1.49, no difference. Healthy men on 3 g a day did better on a math test at 4 hours and at 8 weeks.",
+   "real_life": "One of the two positive trials moved a 30-point test by less than 1 point. The other rests on a single math test.",
+   "groups": [
+    {
+     "group": "Alzheimer's disease",
+     "finding": "Less than 1 point better than placebo on a 30-point test."
+    },
+    {
+     "group": "Memory",
+     "finding": "In one trial of 80 older adults with mild memory problems, a special extract raised scores on two memory tests but not on the overall thinking test."
+    },
+    {
+     "group": "Healthy men",
+     "finding": "Better on a math test at 4 hours and at 8 weeks, in one small trial."
+    },
+    {
+     "group": "Healthy young adults",
+     "finding": "No difference from the control group after 8 weeks."
+    },
+    {
+     "group": "Men on methadone treatment",
+     "finding": "No difference after 12 weeks."
+    }
+   ],
+   "dose": "1 to 3 g a day",
+   "duration": "8 to 12 weeks",
+   "plain_english": "Don't expect sharper thinking. Three of five trials found no gain. One found less than 1 point out of 30 in people with Alzheimer's disease, and in a small one, healthy men did better on a math test.",
+   "sources": [
+    {
+     "pmid": "43200976",
+     "doi": "10.3389/fnut.2026.2019716",
+     "title": "Spirulina supplementation is associated with mood and cognitive function in healthy adults: a pilot trial.",
+     "first_author": "Clay K",
+     "year": 2026,
+     "journal": "Frontiers in nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "there were no significant group-by-time interactions for any of the outcome variables",
+     "funding_or_coi": "Authors declare no conflicts of interest."
+    },
+    {
+     "pmid": "41657534",
+     "doi": "10.1002/fsn3.71521",
+     "title": "The Efficacy of Spirulina on Cognitive Function, Psychological and Clinical Indicators in Men Patients Under Methadone Therapy (a Randomized Trial).",
+     "first_author": "Asadolah-Poor-Kashi MZ",
+     "year": 2026,
+     "journal": "Food science & nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no significant effects were observed for the depression, sexual function, craving, and cognitive performance measures between the two groups",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In a small trial, healthy men on 3 g a day did better on a math test within 4 hours and again at 8 weeks. People with Alzheimer's disease scored slightly better than placebo after 12 weeks. An extract helped on two memory tests in one trial of older adults with mild memory problems.",
+   "counter_sources": [
+    {
+     "pmid": "36145090",
+     "doi": "10.3390/nu14183714",
+     "title": "The Effects of Spirulina maxima Extract on Memory Improvement in Those with Mild Cognitive Impairment: A Randomized, Double-Blind, Placebo-Controlled Clinical Trial.",
+     "first_author": "Choi WY",
+     "year": 2022,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the treatment group showed a significant improvement in visual learning and visual working memory test results and enhanced vocabulary",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36861852",
+     "doi": "10.1002/ptr.7791",
+     "title": "The effects of spirulina intake on clinical and metabolic parameters in Alzheimer's disease: A randomized, double-blind, controlled trial.",
+     "first_author": "Tamtaji OR",
+     "year": 2023,
+     "journal": "Phytotherapy research : PTR",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Compared with placebo, spirulina intake resulted in a significant improvement in MMSE score",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26888417",
+     "doi": "10.3109/09637486.2016.1144719",
+     "title": "A randomized, double blind, placebo controlled study of spirulina supplementation on indices of mental and physical fatigue in men.",
+     "first_author": "Johnson M",
+     "year": 2016,
+     "journal": "International journal of food sciences and nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A mathematical based mental fatigue test showed improved performance 4 h after the first time of supplementation as well as 8 weeks later.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "appetite",
+   "claim": "Appetite",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 4,
+   "studies_basis": "Counted by hand: placebo trials that scored hunger. 2 beat placebo. 1 was split: spirulina with training beat training with placebo, but without training we only know that hunger fell from the start. 1 improved only inside the spirulina group.",
+   "counted_trials": [
+    {
+     "pmid": "28431534",
+     "who": "Zeinalian 2017, 64 adults with obesity",
+     "result": "benefit"
+    },
+    {
+     "pmid": "37701187",
+     "who": "Rezaiyan 2023, 40 people with type 2 diabetes",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30219433",
+     "who": "Yousefi 2018, 38 adults on a diet",
+     "result": "none"
+    },
+    {
+     "pmid": "39259404",
+     "who": "Hossein 2025, 60 men with extra weight: better with training, unclear alone",
+     "result": "split"
+    }
+   ],
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Four small trials lean the same way, but in two of them spirulina by itself didn't clearly beat placebo.",
+   "safety_label": null,
+   "effect_number": "Appetite score lower with 1 g a day for 12 weeks (64 adults with obesity, p = 0.008). Hunger lower with 2 g a day for 2 months (40 people with type 2 diabetes).",
+   "real_life": "A little less hungry, which fits the couple of pounds people lost.",
+   "groups": [
+    {
+     "group": "Obesity",
+     "finding": "Less appetite after 12 weeks on 1 g a day."
+    },
+    {
+     "group": "Type 2 diabetes",
+     "finding": "Less hunger with spirulina in a sauce."
+    },
+    {
+     "group": "With circuit weight training",
+     "finding": "Hunger fell more in men who trained and took 1 g a day for 8 weeks than in men who trained on placebo."
+    }
+   ],
+   "dose": "1 to 2 g a day",
+   "duration": "8 to 12 weeks",
+   "plain_english": "Spirulina may take the edge off hunger. Four small trials lean that way, all in people with extra weight or diabetes.",
+   "sources": [
+    {
+     "pmid": "28431534",
+     "doi": "10.1186/s12906-017-1670-y",
+     "title": "The effects of Spirulina Platensis on anthropometric indices, appetite, lipid profile and serum vascular endothelial growth factor (VEGF) in obese individuals: a randomized double blinded placebo controlled trial.",
+     "first_author": "Zeinalian R",
+     "year": 2017,
+     "journal": "BMC complementary and alternative medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "treatment with Spirulina platensis significantly reduced appetite (P = 0.008)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37701187",
+     "doi": "10.1002/fsn3.3479",
+     "title": "The effect of spirulina sauce on glycemic index, lipid profile, and oxidative stress in type 2 diabetic patients: A randomized double-blind clinical trial.",
+     "first_author": "Rezaiyan M",
+     "year": 2023,
+     "journal": "Food science & nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Hunger index significantly decreased and fullness increased marginally significantly.",
+     "funding_or_coi": "Funded by Shiraz University of Medical Sciences. Authors declare no conflicts of interest."
+    },
+    {
+     "pmid": "39259404",
+     "doi": "10.1007/s42000-024-00595-2",
+     "title": "Spirulina supplementation and circuit resistance training (CRT) reduce serum asprosin and appetite and improve energy balance in men with obesity and overweight.",
+     "first_author": "Hossein N",
+     "year": 2025,
+     "journal": "Hormones (Athens, Greece)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The mean changes of the research indicators in the training plus spirulina group were significantly more than those of the other groups (p < 0.001).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In a trial of 38 people on a diet, appetite fell compared with the start, not clearly compared with placebo. In a trial of 60 men, training without spirulina cut hunger too.",
+   "counter_sources": [
+    {
+     "pmid": "30219433",
+     "doi": "10.1016/j.ctim.2018.08.003",
+     "title": "Spirulina platensis effectively ameliorates anthropometric measurements and obesity-related metabolic disorders in obese or overweight healthy individuals: A randomized controlled trial.",
+     "first_author": "Yousefi R",
+     "year": 2018,
+     "journal": "Complementary therapies in medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Appetite score was significantly reduced in the SP group compared to the baseline",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "heavy-metals",
+   "claim": "Heavy Metals",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "worsens",
+   "studies": 0,
+   "studies_basis": "No trial has measured this in people, so the count is 0. The row rests on lab tests of store products in Korea, Spain, Poland and Slovenia, plus one case report.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Spirulina soaks up metals from its water. It had the most lead of any health food type in a Korean survey. Tests in Europe found levels under the lead limit, though a Polish one was concerned about aluminum.",
+   "safety_label": "Some products carry lead",
+   "effect_number": "Average lead: 0.940 mg/kg in spirulina products against 0.146 mg/kg across 535 health foods in Korea. In Slovenia, 46 products ran up to 1.32 mg/kg, under the European limit of 3 mg/kg.",
+   "real_life": "In a Spanish study, 14 tablespoons a week used up about 1% of the weekly safe limit for cadmium and 2% for aluminum.",
+   "groups": [
+    {
+     "group": "Korean health foods",
+     "finding": "Spirulina had about six times the average lead."
+    },
+    {
+     "group": "European store products",
+     "finding": "Lead was within the legal limit in tests in Poland and Slovenia."
+    },
+    {
+     "group": "One case report",
+     "finding": "A 71-year-old taking 26 supplements, spirulina included, had high arsenic. Nobody can say which one did it."
+    }
+   ],
+   "dose": "Rises with every extra gram",
+   "duration": "Not studied in people",
+   "plain_english": "Spirulina can carry lead, arsenic and other metals, because algae soak them up from the water they grow in. European tests mostly found levels within legal limits, but a Korean one found far more lead in spirulina than in other health foods. Pick a brand that an outside lab has tested.",
+   "sources": [
+    {
+     "pmid": "24779882",
+     "doi": "10.1080/19393210.2013.769026",
+     "title": "Lead and cadmium in functional health foods and Korean herbal medicines.",
+     "first_author": "Kim W",
+     "year": 2013,
+     "journal": "Food additives & contaminants. Part B, Surveillance",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Mean values in Spirulina and yeast products were the highest in the FHF samples (0.940 mg kg⁻¹ for Pb in Spirulina products",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35327271",
+     "doi": "10.3390/foods11060849",
+     "title": "Nutritional Quality and Safety of the Spirulina Dietary Supplements Sold on the Slovenian Market.",
+     "first_author": "Masten Rutar J",
+     "year": 2022,
+     "journal": "Foods (Basel, Switzerland)",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Spirulina is also a potential source of Pb, Hg, Cd, and As in open production systems",
+     "funding_or_coi": "Funded by the Slovenian Research Agency. Authors declare no conflicts of interest."
+    },
+    {
+     "pmid": "41226507",
+     "doi": "10.3390/ijms262110468",
+     "title": "Spirulina and Chlorella Dietary Supplements-Are They a Source Solely of Valuable Nutrients?",
+     "first_author": "Sochacka M",
+     "year": 2025,
+     "journal": "International journal of molecular sciences",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "their high biosorption capacity raises concerns regarding the accumulation of environmental contaminants",
+     "funding_or_coi": "Authors declare no conflicts of interest."
+    },
+    {
+     "pmid": "41510484",
+     "doi": "10.7759/cureus.98745",
+     "title": "Over-the-Counter Supplement Overuse: A Rare Potential Cause of Arsenic Poisoning and Bradycardia.",
+     "first_author": "Vankawala J",
+     "year": 2025,
+     "journal": "Cureus",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "In this case, the patient's systemic symptoms were suggestive of arsenic toxicity, most likely secondary to dietary supplement use.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A study of 24 spirulina products in Spain concluded that normal use is not a risk for lead, cadmium or aluminum.",
+   "counter_sources": [
+    {
+     "pmid": "33420686",
+     "doi": "10.1007/s11356-020-12260-3",
+     "title": "Dietary exposure to trace elements (B, Ba, Li, Ni, Sr, and V) and toxic metals (Al, Cd, and Pb) from the consumption of commercial preparations of Spirulina platensis.",
+     "first_author": "Rubio C",
+     "year": 2021,
+     "journal": "Environmental science and pollution research international",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "This assessment suggests that spirulina consumption does not pose risks to the consumer as far as exposure to toxic metals (Al, Cd, Pb) is concerned.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "allergic-reactions",
+   "claim": "Allergic Reactions",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "No trial was built to check this, so the count is 0. The row rests on a 2024 review that found 4 reports covering 5 people, 4 of them with a severe reaction.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Severe allergic reactions are rare but have been confirmed by allergy testing.",
+   "safety_label": "Rare serious reactions seen",
+   "effect_number": "5 published cases, 4 of them severe (anaphylaxis).",
+   "real_life": "One 17-year-old reacted to the very first tablet.",
+   "groups": [
+    {
+     "group": "Published cases",
+     "finding": "4 of 5 people had a severe reaction."
+    },
+    {
+     "group": "What causes it",
+     "finding": "In one case it was traced to phycocyanin, the blue pigment. That's also what blue spirulina is made of."
+    }
+   ],
+   "dose": "Any amount",
+   "duration": "Can start with the first dose",
+   "plain_english": "A few people have had a severe allergic reaction to spirulina, one of them to the first tablet. If you get hives, swelling or trouble breathing, get emergency help and don't take it again.",
+   "sources": [
+    {
+     "pmid": "38611357",
+     "doi": "10.3390/foods13071052",
+     "title": "Spirulina (Arthrospira platensis): Antiallergic Agent or Hidden Allergen? A Literature Review.",
+     "first_author": "Gromek W",
+     "year": 2024,
+     "journal": "Foods (Basel, Switzerland)",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "most of the described cases (four of five) regarding allergy to spirulina according to WAO Anaphylaxis Guidance 2020 were classified as anaphylaxis",
+     "funding_or_coi": "No external funding."
+    },
+    {
+     "pmid": "25445756",
+     "doi": "10.1016/j.fct.2014.10.024",
+     "title": "Anaphylaxis to Spirulina confirmed by skin prick test with ingredients of Spirulina tablets.",
+     "first_author": "Le TM",
+     "year": 2014,
+     "journal": "Food and chemical toxicology : an international journal published for the British Industrial Biological Research Association",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "confirming the allergy was caused by Spirulina and not by one of the additives",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19889119",
+     "doi": "10.1111/j.1398-9995.2009.02257.x",
+     "title": "First case report of anaphylaxis to spirulin: identification of phycocyanin as responsible allergen.",
+     "first_author": "Petrus M",
+     "year": 2010,
+     "journal": "Allergy",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "identification of phycocyanin as responsible allergen",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32931210",
+     "doi": null,
+     "title": "Anaphylaxis: Recognition and Management.",
+     "first_author": "Pflipsen MC",
+     "year": 2020,
+     "journal": "American family physician",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Urticaria, difficulty breathing, and mucosal swelling are the most common symptoms of anaphylaxis",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: spirulina allergy case report; spirulina anaphylaxis",
+   "counter_sources": []
+  },
+  {
+   "id": "liver-injury",
+   "claim": "Liver Injury",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "No trial was built to check this, so the count is 0. The row rests on the US government's LiverTox database, one published case and lab tests for liver toxins in store products.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Liver cases tied to spirulina are very rare, and other ingredients may be to blame. A pond toxin called microcystin does turn up in some products, mostly at low levels. The products that went well over the limit were a different algae, AFA.",
+   "safety_label": "Toxins in a few products",
+   "effect_number": "Microcystin tests: in a 2017 study, 1 of 14 spirulina products went over the daily limit for adults, at 104% of it. 3 of 4 AFA products did, at 138% to 683%. In a 2023 study, a spirulina powder and a tablet went over the limit for children only, and 3 foods with spirulina went over it for adults too. That study used a quick test that can read high.",
+   "real_life": "The toxin comes from other algae growing in the same pond, not from spirulina itself.",
+   "groups": [
+    {
+     "group": "Spirulina in stores",
+     "finding": "1 of 14 products went just over the adult daily limit in a 2017 study. In China, 34 of 36 had the toxin, at low levels."
+    },
+    {
+     "group": "Small French farms",
+     "finding": "All 623 samples ended up within the limit. Four first tested over it and came in lower on a more exact retest, which can miss some forms of the toxin."
+    },
+    {
+     "group": "Klamath Lake blue-green algae (AFA)",
+     "finding": "A different algae. 3 of 4 products went over the limit in the 2017 study. In tests in Italy and Germany, AFA carried the toxin and spirulina didn't."
+    }
+   ],
+   "dose": "Rises with every extra gram",
+   "duration": "Not studied in people",
+   "plain_english": "Liver injury from spirulina looks very rare. Stray pond algae can leave a liver toxin called microcystin in the powder, but most spirulina tested has been under the daily limit for adults. Buy one tested for microcystins, don't give it to children, and stop if your skin or eyes turn yellow or your urine turns dark.",
+   "sources": [
+    {
+     "pmid": "31643635",
+     "doi": null,
+     "title": "Spirulina.",
+     "first_author": "LiverTox",
+     "year": 2019,
+     "journal": "LiverTox: Clinical and Research Information on Drug-Induced Liver Injury",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Liver injury due to spirulina must be very rare if it occurs at all.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37317149",
+     "doi": "10.3390/microorganisms11051175",
+     "title": "Microbiota and Cyanotoxin Content of Retail Spirulina Supplements and Spirulina Supplemented Foods.",
+     "first_author": "Rhoades J",
+     "year": 2023,
+     "journal": "Microorganisms",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "the spirulina powder and tablets exceeded the MCYSTs TDI set for infants and children",
+     "funding_or_coi": "No external funding. Authors declare no conflicts of interest."
+    },
+    {
+     "pmid": "28245621",
+     "doi": "10.3390/toxins9030076",
+     "title": "Detection of Cyanotoxins in Algae Dietary Supplements.",
+     "first_author": "Roy-Lachapelle A",
+     "year": 2017,
+     "journal": "Toxins",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "From these brands, four were contaminated with microcystins at levels exceeding the TDI values established by the WHO and the Oregon Health Division",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18569007",
+     "doi": "10.1080/02652030701822045",
+     "title": "Detection of the hepatotoxic microcystins in 36 kinds of cyanobacteria Spirulina food products in China.",
+     "first_author": "Jiang Y",
+     "year": 2008,
+     "journal": "Food additives & contaminants. Part A, Chemistry, analysis, control, exposure & risk assessment",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "34 samples (94%) contained microcystins ranging from 2 to 163 ng g(-1)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23064102",
+     "doi": "10.1016/j.taap.2012.10.005",
+     "title": "Toxin content and cytotoxicity of algal dietary supplements.",
+     "first_author": "Heussner AH",
+     "year": 2012,
+     "journal": "Toxicology and applied pharmacology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Only Aph. flos-aquae products were tested positive for MCs as well as the presence of mcyE.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39290841",
+     "doi": "10.1016/j.isci.2024.110845",
+     "title": "The genus Limnospira contains only two species, both unable to produce microcystins: L. maxima and L. platensis.",
+     "first_author": "Pinchart PE",
+     "year": 2024,
+     "journal": "iScience",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "reflecting the inability of this genus to produce microcystins",
+     "funding_or_coi": "Authors declare no conflicts of interest."
+    },
+    {
+     "pmid": "23036452",
+     "doi": "10.1016/j.fct.2012.09.029",
+     "title": "Contamination by Microcystis and microcystins of blue-green algae food supplements (BGAS) on the Italian market and possible risk for the exposed population.",
+     "first_author": "Vichi S",
+     "year": 2012,
+     "journal": "Food and chemical toxicology : an international journal published for the British Industrial Biological Research Association",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The Aphanizomenon flos aquae-based samples were contaminated by highly variable levels of microcystins",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32140423",
+     "doi": "10.1016/j.toxrep.2020.02.008",
+     "title": "United States Pharmacopeia (USP) comprehensive review of the hepatotoxicity of green tea extracts.",
+     "first_author": "Oketch-Rabah HA",
+     "year": 2020,
+     "journal": "Toxicology reports",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "discontinue use and consult a healthcare practitioner if you develop symptoms of liver trouble, such as abdominal pain, dark urine, or jaundice (yellowing of the skin or eyes)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A survey of 95 small French producers found microcystin within the safe limit, after four batches that first tested over it came in lower on a more exact retest. Two of its authors belong to the growers' own federation.",
+   "counter_sources": [
+    {
+     "pmid": "37368655",
+     "doi": "10.3390/toxins15060354",
+     "title": "Microcystins and Cyanobacterial Contaminants in the French Small-Scale Productions of Spirulina (Limnospira sp.).",
+     "first_author": "Pinchart PE",
+     "year": 2023,
+     "journal": "Toxins",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "None of the 623 food supplement samples obtained from French small-scale spirulina producers exceeded the regulatory level (1 ppm) of MCs.",
+     "funding_or_coi": "Two authors belong to the French federation of spirulina growers, one of them as an employee."
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "2 to 4 g a day is a sensible range. Weight trials saw nothing below 2 g a day, and blood pressure trials used 1 to 8 g. Weigh it once or count the tablets, because scoops differ.",
+  "timing": "Any time of day. What counts is taking it daily: blood pressure results were clearer after 8 weeks, and weight only moved after 12.",
+  "with_food": "We didn't find a trial comparing it with and without food. Several trials mixed it into a sauce or salad dressing, so taking it with a meal is fine.",
+  "sources": [
+   {
+    "pmid": "40528207",
+    "doi": "10.1186/s12986-025-00959-4",
+    "title": "Effects of spirulina supplementation on body composition in adults: a GRADE-assessed and dose-response meta-analysis of RCTs.",
+    "first_author": "Lak M",
+    "year": 2025,
+    "journal": "Nutrition & metabolism",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "Spirulina supplementation effectively reduces BW, BMI, and BFP, with stronger effects at higher doses and longer durations",
+    "funding_or_coi": "No funding. Authors declare no conflicts of interest."
+   },
+   {
+    "pmid": "39529406",
+    "doi": "10.1002/ptr.8377",
+    "title": "The Effect of Spirulina Supplementation on Blood Pressure in Adults: A GRADE-Assessed Systematic Review and Meta-Analysis of Randomized Clinical Trials.",
+    "first_author": "Shiri H",
+    "year": 2025,
+    "journal": "Phytotherapy research : PTR",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "spirulina intervention decreased SBP and DBP in HTN and overweight individuals, age > 50 years, and > 8 weeks of intervention",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "34542204",
+    "doi": "10.1002/ptr.7254",
+    "title": "Antihypertensive and antihyperlipemic of spirulina (Arthrospira platensis) sauce on patients with hypertension: A randomized triple-blind placebo-controlled clinical trial.",
+    "first_author": "Ghaem Far Z",
+    "year": 2021,
+    "journal": "Phytotherapy research : PTR",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "spirulina-fortified dressing as a functional food can be used a supportive treatment for patients with hypertension along with standard antihypertensive drugs",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Powder",
+   "what_we_know": "The plain dried algae, and the easy way to get several grams at once. It's 60 to 70% protein by weight, but at 3 g a day that's only about 2 g of protein.",
+   "sources": [
+    {
+     "pmid": "40655486",
+     "doi": "10.3389/fnut.2025.1624982",
+     "title": "Effects of spirulina supplementation alone or with exercise on cardiometabolic health in overweight and obese adults: a systematic review and meta-analysis.",
+     "first_author": "Fu Z",
+     "year": 2025,
+     "journal": "Frontiers in nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "This may be attributed to Spirulina’s high protein content (∼ 60–70% dry weight)",
+     "funding_or_coi": "Authors declare no conflicts of interest."
+    }
+   ]
+  },
+  {
+   "form": "Tablets or capsules",
+   "what_we_know": "The same dried algae without the taste. One weight trial used four 500 mg tablets a day. Check how many tablets make up a dose.",
+   "sources": [
+    {
+     "pmid": "30219433",
+     "doi": "10.1016/j.ctim.2018.08.003",
+     "title": "Spirulina platensis effectively ameliorates anthropometric measurements and obesity-related metabolic disorders in obese or overweight healthy individuals: A randomized controlled trial.",
+     "first_author": "Yousefi R",
+     "year": 2018,
+     "journal": "Complementary therapies in medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "4 × 500 mg daily tablets along with restricted calorie diet",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28431534",
+     "doi": "10.1186/s12906-017-1670-y",
+     "title": "The effects of Spirulina Platensis on anthropometric indices, appetite, lipid profile and serum vascular endothelial growth factor (VEGF) in obese individuals: a randomized double blinded placebo controlled trial.",
+     "first_author": "Zeinalian R",
+     "year": 2017,
+     "journal": "BMC complementary and alternative medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Spirulina supplementation at a dose of 1 g/d for 12 weeks is effective in modulating body weight and appetite",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Mixed into food",
+   "what_we_know": "Results depend on the food. A salad dressing with 2 g lowered blood pressure in people who had it high. A yogurt-like dessert did nothing, and the authors think the yogurt blocked it.",
+   "sources": [
+    {
+     "pmid": "34542204",
+     "doi": "10.1002/ptr.7254",
+     "title": "Antihypertensive and antihyperlipemic of spirulina (Arthrospira platensis) sauce on patients with hypertension: A randomized triple-blind placebo-controlled clinical trial.",
+     "first_author": "Ghaem Far Z",
+     "year": 2021,
+     "journal": "Phytotherapy research : PTR",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the consumption of spirulina dressing significantly reduced systolic blood pressure (p = .02)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42321101",
+     "doi": "10.1016/j.numecd.2026.104824",
+     "title": "Impact of spirulina-enriched yogurt-like dessert on blood pressure in overweight individuals with high cardiometabolic risk: results from in vitro studies and a randomized, placebo-controlled clinical trial.",
+     "first_author": "Papakonstantinou E",
+     "year": 2026,
+     "journal": "Nutrition, metabolism, and cardiovascular diseases : NMCD",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "incorporation into a yogurt-like matrix abolished this effect",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Blue extract (phycocyanin)",
+   "what_we_know": "The blue pigment on its own, sold as a liquid or blue powder. A liquid extract lowered triglycerides in a 40-person trial. A 2-week trial at 2.3 g a day found no effect on blood clotting. Don't assume it does everything the whole algae does.",
+   "sources": [
+    {
+     "pmid": "35877734",
+     "doi": "10.3390/md20070441",
+     "title": "Antioxidant Efficacy of a Spirulina Liquid Extract on Oxidative Stress Status and Metabolic Disturbances in Subjects with Metabolic Syndrome.",
+     "first_author": "Koite NLN",
+     "year": 2022,
+     "journal": "Marine drugs",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "decreased the urinary isoprostanes, plasma triglycerides and increased HDL cholesterol",
+     "funding_or_coi": "Supported by AlgoSource, which supplied the spirulina extract."
+    },
+    {
+     "pmid": "27362442",
+     "doi": "10.1089/jmf.2015.0143",
+     "title": "Clinical Safety of a High Dose of Phycocyanin-Enriched Aqueous Extract from Arthrospira (Spirulina) platensis: Results from a Randomized, Double-Blind, Placebo-Controlled Study with a Focus on Anticoagulant Activity and Platelet Activation.",
+     "first_author": "Jensen GS",
+     "year": 2016,
+     "journal": "Journal of medicinal food",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Consumption of ACE showed safety regarding markers pertaining to anticoagulant activity and platelet activation status",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Organic",
+   "what_we_know": "No clear edge. A test of 52 spirulina and chlorella products found no real difference between organic and regular ones. A lab test for metals and toxins tells you more than an organic label.",
+   "sources": [
+    {
+     "pmid": "41226507",
+     "doi": "10.3390/ijms262110468",
+     "title": "Spirulina and Chlorella Dietary Supplements-Are They a Source Solely of Valuable Nutrients?",
+     "first_author": "Sochacka M",
+     "year": 2025,
+     "journal": "International journal of molecular sciences",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "no significant differences were observed between organic and conventional products within each algal type",
+     "funding_or_coi": "Authors declare no conflicts of interest."
+    }
+   ]
+  },
+  {
+   "form": "\"Blue-green algae\" (AFA)",
+   "what_we_know": "Not the same thing. AFA is a different algae, gathered from Klamath Lake in Oregon. In a 2017 test, 3 of 4 AFA products went over the daily limit for liver toxins, against 1 of 14 spirulina products, which was just over. Check that the label says Arthrospira or Limnospira, the scientific names for spirulina.",
+   "sources": [
+    {
+     "pmid": "28775657",
+     "doi": "10.1007/s10811-017-1079-5",
+     "title": "Microalgal food supplements from the perspective of Polish consumers: patterns of use, adverse events, and beneficial effects.",
+     "first_author": "Rzymski P",
+     "year": 2017,
+     "journal": "Journal of applied phycology",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "A strikingly high frequency of side effects and very low consumer satisfaction were reported by a group of consumers supplementing Aphanizomenon-based products.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28245621",
+     "doi": "10.3390/toxins9030076",
+     "title": "Detection of Cyanotoxins in Algae Dietary Supplements.",
+     "first_author": "Roy-Lachapelle A",
+     "year": 2017,
+     "journal": "Toxins",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "From these brands, four were contaminated with microcystins at levels exceeding the TDI values established by the WHO and the Oregon Health Division",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37368655",
+     "doi": "10.3390/toxins15060354",
+     "title": "Microcystins and Cyanobacterial Contaminants in the French Small-Scale Productions of Spirulina (Limnospira sp.).",
+     "first_author": "Pinchart PE",
+     "year": 2023,
+     "journal": "Toxins",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "where the cyanobacteria Aphanizomenon flos-aquae is harvested for producing food supplement",
+     "funding_or_coi": "Two authors belong to the French federation of spirulina growers, one of them as an employee."
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "We found no official upper limit. Trials mostly used 1 to 8 g a day, and one ran for 12 months. A US Pharmacopeia panel reviewed 31 side effect reports and gave spirulina a Class A safety rating, which lets it into the US quality standards. More powder also means more of any metal or toxin in it, so there's no reason to go past what trials used.",
+  "side_effects": "Most people do fine, and a 2025 review of 23 trials saw no serious problems. The usual complaints are diarrhea, nausea, stomach pain and skin rash. Rare cases include severe allergic reactions, muscle breakdown and one blistering skin reaction. Get medical help for a blistering rash, or for muscle pain or weakness with dark urine.",
+  "interactions": "Drugs that calm the immune system are the main worry, because spirulina may stir it up. That's a caution, not a reported harm. The same goes for blood thinners: we found no case of a problem, but in lab tests the blue pigment slowed the cells that clot blood, and one hospital trial kept out people on warfarin, so ask first. Two weeks of a blue pigment extract didn't change clotting tests in 24 people. In 6 healthy men, it didn't change how the body cleared a test drug that uses the same liver pathway as many medicines.",
+  "talk_to_clinician_first": "If you have an autoimmune disease, skip it unless your doctor agrees. Five people had dermatomyositis or a blistering skin disease such as pemphigus start or flare after taking it. One of them also took AFA, a different algae. With lupus it's a precaution: we found no case. With phenylketonuria (PKU) it's also a precaution: skip it because its protein contains phenylalanine, though we found no reported harm. If you're pregnant, hold off unless your doctor agrees. Studies with about 1,000 pregnant women looked at hemoglobin, and in the largest, 460 of them took 1.5 g a day from week 28. Their summaries don't say how the babies did or whether anyone had side effects, so they don't show it's safe. One newborn had very high calcium after the mother took a supplement containing spirulina, and a survey of 447 pregnant women linked spirulina to low fluid around the baby. Neither proves spirulina was the cause. A US government database lists no safety data for breastfeeding. Also ask first if you have a weak immune system, since some products carried harmful bacteria, or kidney failure, since one hospital trial kept those patients out.",
+  "sources": [
+   {
+    "pmid": "21793723",
+    "doi": "10.1080/10408391003721719",
+    "title": "United States pharmacopeia safety evaluation of spirulina.",
+    "first_author": "Marles RJ",
+    "year": 2011,
+    "journal": "Critical reviews in food science and nutrition",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "DSI-EC assigned a Class A safety rating for Spirulina maxima and S. platensis",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40655486",
+    "doi": "10.3389/fnut.2025.1624982",
+    "title": "Effects of spirulina supplementation alone or with exercise on cardiometabolic health in overweight and obese adults: a systematic review and meta-analysis.",
+    "first_author": "Fu Z",
+    "year": 2025,
+    "journal": "Frontiers in nutrition",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "with no serious adverse events reported in included studies",
+    "funding_or_coi": "Authors declare no conflicts of interest."
+   },
+   {
+    "pmid": "28775657",
+    "doi": "10.1007/s10811-017-1079-5",
+    "title": "Microalgal food supplements from the perspective of Polish consumers: patterns of use, adverse events, and beneficial effects.",
+    "first_author": "Rzymski P",
+    "year": 2017,
+    "journal": "Journal of applied phycology",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "Diarrhoea, nausea, abdominal pain, and skin rash were among the most often reported adverse events.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "18434120",
+    "doi": "10.1016/j.phymed.2008.03.003",
+    "title": "Acute rhabdomyolysis caused by Spirulina (Arthrospira platensis).",
+    "first_author": "Mazokopakis EE",
+    "year": 2008,
+    "journal": "Phytomedicine : international journal of phytotherapy and phytopharmacology",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "We report the first case of acute rhabdomyolysis after ingestion of Spirulina (Arthrospira platensis)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "19529963",
+    "doi": "10.1007/s00467-009-1223-9",
+    "title": "Rhabdomyolysis: a review, with emphasis on the pediatric population.",
+    "first_author": "Elsayed EF",
+    "year": 2010,
+    "journal": "Pediatric nephrology (Berlin, Germany)",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Approximately half of patients with rhabdomyolysis present with the triad of myalgias, weakness and dark urine.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "20527277",
+    "doi": null,
+    "title": "Steven Johnson syndrome in a patient with Cushing's disease.",
+    "first_author": "Mustafa N",
+    "year": 2009,
+    "journal": "The Medical journal of Malaysia",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "We describe a patient with Cushing's disease who developed SJS, one week after taking sperulina",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "30868040",
+    "doi": "10.7759/cureus.3827",
+    "title": "Ciprofloxacin-induced Stevens-Johnson Syndrome with Grapefruit Juice Consumption: A Case Report.",
+    "first_author": "Cravens MG",
+    "year": 2019,
+    "journal": "Cureus",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "he developed a pruritic, blistering rash that covered 90% of his body surface area",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40087772",
+    "doi": "10.1186/s42358-025-00446-7",
+    "title": "Spirulina ingestion and autoimmune disease onset or flare.",
+    "first_author": "de Carvalho JF",
+    "year": 2025,
+    "journal": "Advances in rheumatology (London, England)",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "The search found four articles with five cases reported",
+    "funding_or_coi": "No funding. Authors declare no conflicts of interest."
+   },
+   {
+    "pmid": "15210464",
+    "doi": "10.1001/archderm.140.6.723",
+    "title": "Activation of autoimmunity following use of immunostimulatory herbal supplements.",
+    "first_author": "Lee AN",
+    "year": 2004,
+    "journal": "Archives of dermatology",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Immunostimulatory herbal supplements may exacerbate preexisting autoimmune disease or precipitate autoimmune disease in persons genetically predisposed to such disorders.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "38655258",
+    "doi": "10.3389/fimmu.2024.1332425",
+    "title": "Effect of high-dose Spirulina supplementation on hospitalized adults with COVID-19: a randomized controlled trial.",
+    "first_author": "Aghasadeghi MR",
+    "year": 2024,
+    "journal": "Frontiers in immunology",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "participants were excluded if they took warfarin, opium, immunosuppressants, or were allergic to microalgae",
+    "funding_or_coi": "Supported by Berkeh Sabz Mad Asia Company (ALGOTAB), a spirulina maker, and Tehran University of Medical Sciences."
+   },
+   {
+    "pmid": null,
+    "doi": "10.22146/inajbcs.v58i1.23573",
+    "title": "Clinical effects of Spirulina supplementation on hemoglobin levels in anemic pregnant women: a systematic review and meta-analysis",
+    "first_author": "Gunawan MFB",
+    "year": 2026,
+    "journal": "Indonesian Journal of Biomedicine and Clinical Sciences",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "Four eligible studies involving 1,070 pregnant women were included.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": null,
+    "doi": "10.4236/ojog.2017.71016",
+    "title": "Spirulina Supplementation in Pregnant Women in the Dakar Region (Senegal)",
+    "first_author": "Niang K",
+    "year": 2017,
+    "journal": "Open Journal of Obstetrics and Gynecology",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "The study was conducted among 920 women, evenly distributed among the groups.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "21842336",
+    "doi": "10.1007/s00228-011-1113-5",
+    "title": "Severe neonatal hypercalcemia related to maternal exposure to nutritional supplement containing Spirulina.",
+    "first_author": "Moulis G",
+    "year": 2012,
+    "journal": "European journal of clinical pharmacology",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Severe neonatal hypercalcemia related to maternal exposure to nutritional supplement containing Spirulina",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "27863606",
+    "doi": "10.1016/j.ctcp.2016.09.005",
+    "title": "Use of complementary and alternative medicine in pregnancy and its impact on obstetric outcome.",
+    "first_author": "Yusof J",
+    "year": 2016,
+    "journal": "Complementary therapies in clinical practice",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "spirulina was significantly associated with oligohydramnios (p = 0.04)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "30000909",
+    "doi": null,
+    "title": "Spirulina",
+    "first_author": "LactMed",
+    "year": 2021,
+    "journal": "Drugs and Lactation Database (LactMed), National Institutes of Health",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "No data exist on the excretion of any components of spirulina into breastmilk or on the safety and efficacy of spirulina in nursing mothers or infants.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "16190625",
+    "doi": "10.1021/jf051352y",
+    "title": "C-phycocyanin, a very potent and novel platelet aggregation inhibitor from Spirulina platensis.",
+    "first_author": "Hsiao G",
+    "year": 2005,
+    "journal": "Journal of agricultural and food chemistry",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "C-PC concentration-dependently (0.5-10 nM) inhibited platelet aggregation stimulated by agonists",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "27362442",
+    "doi": "10.1089/jmf.2015.0143",
+    "title": "Clinical Safety of a High Dose of Phycocyanin-Enriched Aqueous Extract from Arthrospira (Spirulina) platensis: Results from a Randomized, Double-Blind, Placebo-Controlled Study with a Focus on Anticoagulant Activity and Platelet Activation.",
+    "first_author": "Jensen GS",
+    "year": 2016,
+    "journal": "Journal of medicinal food",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Consumption of ACE showed safety regarding markers pertaining to anticoagulant activity and platelet activation status",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42968249",
+    "doi": "10.3177/jnsv.72.445",
+    "title": "Safety Assessment of Spirulina Intake on Cytochrome P450 3A-Mediated Drug Metabolism: A Comprehensive Study from an In Vitro Study to a Human Clinical Trial.",
+    "first_author": "Funaki C",
+    "year": 2026,
+    "journal": "Journal of nutritional science and vitaminology",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "in the clinical trial, no significant changes were observed in the AUC0-8 or Cmax of midazolam",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "38611357",
+    "doi": "10.3390/foods13071052",
+    "title": "Spirulina (Arthrospira platensis): Antiallergic Agent or Hidden Allergen? A Literature Review.",
+    "first_author": "Gromek W",
+    "year": 2024,
+    "journal": "Foods (Basel, Switzerland)",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "it serves as a valuable source of crucial amino acids, such as lysine, histidine, threonine, phenylalanine",
+    "funding_or_coi": "No external funding."
+   },
+   {
+    "pmid": "37317149",
+    "doi": "10.3390/microorganisms11051175",
+    "title": "Microbiota and Cyanotoxin Content of Retail Spirulina Supplements and Spirulina Supplemented Foods.",
+    "first_author": "Rhoades J",
+    "year": 2023,
+    "journal": "Microorganisms",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Several potentially pathogenic bacteria were detected in the products, including Bacillus cereus and Klebsiella pneumoniae.",
+    "funding_or_coi": "No external funding. Authors declare no conflicts of interest."
+   },
+   {
+    "pmid": "25496727",
+    "doi": "10.1186/1476-511x-13-191",
+    "title": "Effects of Spirulina platensis supplementation on lipid profile in HIV-infected antiretroviral naïve patients in Yaounde-Cameroon: a randomized trial study.",
+    "first_author": "Ngo-Matip ME",
+    "year": 2014,
+    "journal": "Lipids in health and disease",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Age, weight, body mass index (BMI), lipid profile, CD4 count, and local food intake variables were assessed on three separate occasions (three, six and twelve months).",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "Spirulina gives vegans their B12",
+   "reality": "It doesn't. A lab test found that spirulina tablets hold mainly a lookalike form that people can't use. Get your B12 from fortified food or a B12 supplement.",
+   "sources": [
+    {
+     "pmid": "12656203",
+     "doi": "10.3177/jnsv.48.325",
+     "title": "Characterization and bioavailability of vitamin B12-compounds from edible algae.",
+     "first_author": "Watanabe F",
+     "year": 2002,
+     "journal": "Journal of Nutritional Science and Vitaminology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Pseudovitamin B12 (an inactive corrinoid) predominated in the spirulina tablets, which are not suitable for use as a vitamin B12 source, especially for vegetarians.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It detoxes heavy metals from your body",
+   "reality": "A 2017 study noted that not one scientific study backs this for algae supplements. Spirulina soaks up metals while it grows, so a bad batch can add to the problem.",
+   "sources": [
+    {
+     "pmid": "28775657",
+     "doi": "10.1007/s10811-017-1079-5",
+     "title": "Microalgal food supplements from the perspective of Polish consumers: patterns of use, adverse events, and beneficial effects.",
+     "first_author": "Rzymski P",
+     "year": 2017,
+     "journal": "Journal of applied phycology",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "a claim which is not evidenced by a single scientific study but promoted by unreliable Internet sources",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It's a great source of protein",
+   "reality": "By weight it is, at 60 to 70%. But a 3 g dose gives you only about 2 g of protein. You'd need about 40 g of powder to get 25 g of protein.",
+   "sources": [
+    {
+     "pmid": "40655486",
+     "doi": "10.3389/fnut.2025.1624982",
+     "title": "Effects of spirulina supplementation alone or with exercise on cardiometabolic health in overweight and obese adults: a systematic review and meta-analysis.",
+     "first_author": "Fu Z",
+     "year": 2025,
+     "journal": "Frontiers in nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "This may be attributed to Spirulina’s high protein content (∼ 60–70% dry weight)",
+     "funding_or_coi": "Authors declare no conflicts of interest."
+    }
+   ]
+  },
+  {
+   "claim": "It boosts your energy",
+   "reality": "Three of four small trials found no difference in tiredness. In one, four worn-out doctors each tried it three times against placebo and none felt better.",
+   "sources": [
+    {
+     "pmid": "17335116",
+     "doi": "10.1002/ptr.2114",
+     "title": "Spirulina did not ameliorate idiopathic chronic fatigue in four N-of-1 randomized controlled trials.",
+     "first_author": "Baicus C",
+     "year": 2007,
+     "journal": "Phytotherapy research : PTR",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Spirulina administered in a dose of 3 g/day did not ameliorate fatigue more than the placebo in any of the four subjects",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It protects you from getting sick",
+   "reality": "We found no trial in adults showing fewer colds or less flu. For people who already had COVID-19, it didn't keep them out of the hospital in a trial of 1,126 people.",
+   "sources": [
+    {
+     "pmid": "39232602",
+     "doi": "10.1016/j.ajcnut.2024.06.016",
+     "title": "Effect of spirulina on risk of hospitalization among patients with COVID-19: the TOGETHER randomized trial.",
+     "first_author": "Reis G",
+     "year": 2024,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Spirulina has no any clinical benefits as an outpatient therapy for COVID-19 compared with placebo",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It's natural, so it's safe for everyone",
+   "reality": "Five people had a muscle or skin autoimmune disease start or flare after taking it. If you have one, skip it unless your doctor agrees.",
+   "sources": [
+    {
+     "pmid": "40087772",
+     "doi": "10.1186/s42358-025-00446-7",
+     "title": "Spirulina ingestion and autoimmune disease onset or flare.",
+     "first_author": "de Carvalho JF",
+     "year": 2025,
+     "journal": "Advances in rheumatology (London, England)",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Spirulina should be used with caution in patients with autoimmune diseases, especially dermatomyositis and pemphigus",
+     "funding_or_coi": "No funding. Authors declare no conflicts of interest."
+    }
+   ]
+  },
+  {
+   "claim": "Spirulina makes its own liver toxins",
+   "reality": "It can't. Its genes don't include the ones needed to make microcystins. The toxin comes from other algae that sneak into the pond. Most spirulina tested has been under the daily limit for adults, but only a test can tell you about your tub.",
+   "sources": [
+    {
+     "pmid": "39290841",
+     "doi": "10.1016/j.isci.2024.110845",
+     "title": "The genus Limnospira contains only two species, both unable to produce microcystins: L. maxima and L. platensis.",
+     "first_author": "Pinchart PE",
+     "year": 2024,
+     "journal": "iScience",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "reflecting the inability of this genus to produce microcystins",
+     "funding_or_coi": "Authors declare no conflicts of interest."
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [
+  {
+   "name": "Autoimmune Flares",
+   "why": "Safety. Five case reports in de Carvalho 2025 (PMID 40087772). It's the main reason some people should avoid spirulina, and for now it sits only in the safety section. Would grade Caution, 0 trials."
+  }
+ ],
+ "unsure": [
+  "SAFETY: PKU. A caution, not reported harm. No PubMed case was found. The advice rests on spirulina containing phenylalanine (Gromek 2024) and on a COVID-19 trial that excluded people with PKU (Aghasadeghi 2024). Harvard Health and Mount Sinai say the same in search snippets, but both sites were blocked, so they aren't cited.",
+  "SAFETY: pregnancy. Niang 2017 (920 women, half on spirulina and half on iron with folic acid) and Gunawan 2026 (4 studies, 1,070 women) were read as abstracts, because both journals' sites were blocked. The abstracts report hemoglobin only. The full papers could mention side effects or birth outcomes. The 1,070 is everyone in those studies, not everyone who took spirulina. The newborn with high calcium (Moulis 2012, PMID 21842336) is known from its title and index terms only: the product, dose and other ingredients weren't seen. The link to low fluid (Yusof 2016, PMID 27863606, 447 women in Malaysia) is one survey that tested many products at once, p = 0.04.",
+  "SAFETY: blood thinners. A caution, not reported harm. No case was found. Lab work shows phycocyanin slows platelets (Hsiao 2005), a 2-week trial of a phycocyanin extract found no change in clotting (Jensen 2016), and nobody in either took a blood thinner.",
+  "SAFETY: autoimmune disease. All five cases were dermatomyositis, pemphigus or pemphigoid. A PubMed search for spirulina and lupus gave 5 papers and no case. A 2021 review (Bax, PMID 32553683) links immune-stimulating herbs as a group to lupus flares, and a 2025 review (Weiner, PMID 41475897) puts spirulina among the 15 with the strongest immune-stimulating evidence.",
+  "SAFETY: liver toxins. Roy-Lachapelle 2017 contradicts itself: the abstract says 8 of 18 products were over the daily limit, but its Table 2, text and conclusion say 8 had some toxin and 4 were over (spirulina no. 11 at 104%; AFA nos. 15, 16 and 17 at 683%, 188% and 138%). The table is used. All limits there assume a 60 kg adult at the label's top dose. Rhoades 2023 used ELISA only. Pinchart 2023 got lower values from UHPLC-MS/MS than from ELISA on the same batches.",
+  "SAFETY: LiverTox (PMID 31643635) was read as its abstract in OpenAlex; the chapter was blocked. The published liver case (Iwasa 2002, PMID 12492223) has no abstract.",
+  "SAFETY: the severe skin reaction (Stevens-Johnson syndrome, PMID 20527277) was in a person with Cushing's disease one week after a product described as from seaweed. One uncertain case.",
+  "Expression of concern: Mazloomi 2022 (fatty liver, PMID 35154670; notice PMID 39901988, reason not readable). It is in Casas-Agustench 2025 (blood pressure: -3 mmHg on both spirulina and placebo) and in Lak 2025 (weight; its leave-one-out test names only Miczke and Yousefi as changing the result). It is not in Fu 2025, whose full text and reference list don't name it, nor in Machowiec 2021 or Hatami 2021, which are older. Shiri 2025 (both papers) could be read only as abstracts, so whether it is in them is unknown. It is not in any count here.",
+  "Shiri 2025 (35 trials) is abstract only, so its trial count per outcome and its confidence intervals are unknown. Counts for blood fats come from Fu 2025: 13 trials for each fat, 3 of them listed as not randomized (Mani, Rostami, Bandarrigi), so 10.",
+  "LDL Cholesterol C against Triglycerides B: under RUBRIC.md both look like moderate consistency. Both have clear pooled drops, a wide spread between reviews (LDL about 8 to 41 mg/dL, triglycerides about 15 to 44) and one null review (Pinto-Leite 2025, 6 spirulina trials, no size given in mg/dL). Low needs one good pool under the trivial line (5 and 10 mg/dL), and none was found for either. Shiri rates LDL low and triglycerides moderate; Fu rates them the other way round. At moderate consistency LDL would be a B. Not changed here.",
+  "Blood Pressure: Machowiec 2021 lists Miczke as 80 people, though the trial had 40, and includes a phycocyanin extract trial (Jensen 2016) and one with no placebo (Lee 2008). Pinto-Leite 2025 pooled 9 spirulina trials in all, but only 3 with blood pressure (Lee 2008, Jensen 2016, Miczke 2016).",
+  "Endurance: 10 of 14 trials found nothing (71%), so it is 'none'. Counting Lu 2006 and Johnson 2016 as benefits would still leave 71% null. A master's thesis (Zhang 2023, 20 football players, extract 3 g a day for 8 weeks) appears in Wei 2026 only as 'up', with no comparison against the control group, so it is not counted. One more gain would leave 10 of 15. Liu 2019 and Özkasap 2023 were read as abstracts.",
+  "Muscle Damage: Wei 2026 pools all algae (-0.78). Only its spirulina subgroup is used (SMD -0.39, no interval in the text). A boxers' thesis (Castro Zamora 2018, no DOI) reports creatine kinase rising later on spirulina and is not counted.",
+  "Body Weight: Shariat 2019 and Zeinalian 2017 have the same 56 people, ages and BMI in Lak 2025's table. Miczke is listed as 80 people, though the trial had 40, and its abstract contradicts itself on weight. Shiri 2025 and Shahinfar 2023 (both abstract only) and Lak 2025 (full text) rate the certainty for weight as high. Fu 2025 and Machowiec 2021 also list Miczke as 80. Whether Shiri or Shahinfar did couldn't be seen, nor whether Lak's calculation used 80 or only its table. Lak marks a serious risk-of-bias limit and prints three of four quality marks next to the word High, so its rating may really be moderate.",
+  "Body Fat: Lak 2025 gives 8 study arms and no list of trials in the text. Its table shows at most 2 arms per trial, which gives the floor of 4.",
+  "Blood Glucose: five of Hatami's 8 trials were randomized and two were blinded (read in full). Hatami prints an HDL change with the wrong sign, so its HDL figure is not used.",
+  "Cognition: Choi 2022 (extract) is counted on its overall MoCA-K score, +1.58 vs +1.49, p = 0.75. It beat placebo on 1 of 6 visual learning scores and on visual working memory (p = 0.007 and 0.024), which is memory, so that stays a group line. With the approved name Memory it would be a D with 1 trial. Karimi 2025 found no change in self-rated thinking on a quality of life form and is not counted. Johnson 2016 is counted from its abstract, which gives no figures and doesn't spell out the comparison with placebo; the math test (Uchida-Kraepelin) was used to measure mental fatigue, so it also counts under Fatigue. With 2 of 5 positive and 3 of 5 null (60%, under the two-thirds line) and no pooled result, the rubric leans to 'mixed' and a C. Not changed here.",
+  "Insulin Sensitivity: Shiri 2025 gives HOMA-IR -0.68 but no trial count could be read, so there is no row.",
+  "Rows taken out as too thin for a buyer: IBS Symptoms (1 trial, Nasab 2025, PMID 40259354) and Quality of Life (3 trials in patients). Memory, Muscle Soreness and Artery Stiffness are now lines inside Cognition, Muscle Damage and Blood Pressure.",
+  "A 2025 trial in healthy adults (DOI 10.1186/s41110-025-00386-8, Nutrire) reports better blood fats and lean mass by its title. No abstract or full text could be read, so it is not counted.",
+  "The greens powder page has no warning on autoimmune disease, PKU or microcystins, though blends contain spirulina. That file belongs to another writer.",
+  "Depression Symptoms and Anxiety count Clay 2026 through its mood questionnaire (depression and tension scales). Its control group was not described as a placebo group in the parts read.",
+  "Appetite: Hossein 2025 (PMID 39259404, 60 men in four groups of 15, single-blind) was read as its abstract; the journal's site was blocked. Spirulina with training beat every other group. For spirulina alone the abstract gives only a drop from the start (p = 0.015), so it is 'split'.",
+  "Muscle Mass: Rezaiyan 2023 added from its Table 4 (-0.27 kg, -0.92 to 0.37, p = .49). Of 6 trials, 1 is a benefit, 1 split, 3 null and 1 worse. No pooled result for spirulina and muscle mass was found, so 'mixed' holds.",
+  "Rahnama 2023 (20 trials, 1,076 people) was read as its abstract. It gives no mg/dL figures, no trial count for each blood fat and no certainty rating, so it is cited but not used for the counts."
+ ],
+ "search_log": [
+  {
+   "tool": "Europe PMC",
+   "query": "spirulina OR arthrospira, human trials and reviews, several wordings",
+   "results": "about 2,700 records saved, titles read"
+  },
+  {
+   "tool": "PubMed",
+   "query": "spirulina randomized or placebo, 2025-09 to 2026-12",
+   "results": "48"
+  },
+  {
+   "tool": "PubMed",
+   "query": "spirulina and respiratory infection, cold or influenza trials",
+   "results": "1"
+  },
+  {
+   "tool": "PubMed",
+   "query": "spirulina and warfarin, anticoagulant, bleeding or coagulation",
+   "results": "10, none a warfarin case"
+  },
+  {
+   "tool": "PubMed",
+   "query": "spirulina and pregnancy or lactation trials in women",
+   "results": "7, all animal"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "spirulina and pregnant women, anemia, birth, hay fever, allergic rhinitis, 5 wordings",
+   "results": "54, all titles read; 6 studies in pregnant women"
+  },
+  {
+   "tool": "PubMed",
+   "query": "spirulina and allergic rhinitis, hay fever or nasal symptoms",
+   "results": "15, 2 controlled trials"
+  },
+  {
+   "tool": "PubMed",
+   "query": "spirulina and lupus",
+   "results": "5, no case"
+  },
+  {
+   "tool": "PubMed",
+   "query": "spirulina and cognition, memory or dementia trials",
+   "results": "15, 4 controlled trials"
+  },
+  {
+   "tool": "PubMed",
+   "query": "microcystins in spirulina products or supplements",
+   "results": "17"
+  },
+  {
+   "tool": "PubMed",
+   "query": "spirulina and phenylketonuria",
+   "results": "2, no cases"
+  },
+  {
+   "tool": "PubMed",
+   "query": "spirulina and sleep, iron, anemia or allergic rhinitis trials",
+   "results": "20"
+  },
+  {
+   "tool": "PubMed",
+   "query": "spirulina AND case reports[Publication Type]",
+   "results": "18"
+  },
+  {
+   "tool": "PubMed",
+   "query": "spirulina and liver injury or hepatotoxicity case reports",
+   "results": "28"
+  },
+  {
+   "tool": "PubMed",
+   "query": "spirulina and vitamin B12, pseudovitamin or bioavailability",
+   "results": "6"
+  },
+  {
+   "tool": "PubMed",
+   "query": "spirulina AND weight loss AND appetite trial",
+   "results": "2"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "spirulina exercise, strength, endurance, soreness and recovery, 8 wordings",
+   "results": "462, first 200 titles read"
+  },
+  {
+   "tool": "Retraction Watch file",
+   "query": "spirulina; arthrospira",
+   "results": "3 hits, none a source here"
+  },
+  {
+   "tool": "Web search",
+   "query": "spirulina PKU, autoimmune, pregnancy, official pages",
+   "results": "MedlinePlus, Harvard and Mount Sinai seen as snippets only"
+  }
+ ]
+}

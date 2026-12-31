@@ -1,0 +1,267 @@
+{
+ "slug": "gaba",
+ "reviewed": "2026-12-31",
+ "visitor_conclusion": "If I have trouble dropping off, 100 to 300 mg at night might shave a few minutes off that, and nothing else on the page is worth buying it for: the calm, anxiety, focus and muscle claims are either untested or came back empty, and the blood pressure evidence is Japanese functional foods in people whose readings were already high.",
+ "right_conclusion": true,
+ "blind_grades": [
+  {
+   "claim": "Falling Asleep",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 4,
+   "why_if_different": "3 to 4 placebo-controlled trials measured sleep latency (Byun 2018 300 mg, between-group interaction p=0.009; Yamatsu 2016 n=10; Yamatsu 2015 trend only). Small, mostly industry-run, Hepsomali 2020 calls sleep evidence 'very limited'. Fewer than 4 clean trials plus low consistency gives C; D is arguable. Same letter and size. Our counts match except that I treated Yamatsu 2015 as a counted null; the file leaves it out of the count and says so in studies_basis, which is honest either way."
+  },
+  {
+   "claim": "Sleep Quality",
+   "ours": "C",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 5,
+   "why_if_different": "Byun 2018 PSQI/ISI improved within the GABA group but there was no between-group difference; Yamatsu 2016 PSQI trend only; Yamatsu 2015 PSQI ns; de Bie 2023 self-reported sleep quality null after FDR; Yamatsu 2013 no between-group analysis. Most trials null between groups, so effect none -> D. We differ: I graded D (effect none) because Byun 2018 showed no between-group difference on PSQI or ISI, de Bie 2023 found nothing, Yamatsu 2016's PSQI total was only a trend (its significant items were feelings on waking and non-REM time) and Yamatsu 2015's PSQI was ns. The file's C rests on counting Yamatsu 2016 and Guimaraes 2024 as benefits. I did not change my mind: see finding F4. If either is recounted as none, three of four are null and the rubric gives none -> D."
+  },
+  {
+   "claim": "Stress",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 10,
+   "why_if_different": "Hepsomali 2020: 14 trials, 'limited evidence for stress'. Autonomic and salivary markers (CgA, cortisol, HRV, EEG) often move, but subjective stress and tension scores are mostly null (Yoto 2012, Kanehira 2011, Hinton 2019). Mixed with serious concerns (11 of 14 had industry-employed authors) -> C. Same letter and effect. My count of about 10 included the trials that measured only cortisol, CgA, HRV or EEG; the file counts only the 3 that asked people how they felt and says the rest in studies_basis, which fits the claim better. I accept 3."
+  },
+  {
+   "claim": "Anxiety",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 3,
+   "why_if_different": "Subjective anxiety measures are null wherever they were taken against placebo (Yoto 2012 POMS tension/anxiety ns, Kanehira 2011 ns, Hara 2025 n=8). Deshpande 2025 has no placebo arm (GABA vs L-theanine vs alprazolam), so under the rubric it is not a counted trial. -> D. Same. We agree Deshpande 2025 cannot count without a placebo arm, and Hara 2025's tension-anxiety subscale was null (verified in the full text: 'No significant differences were observed in the other parameters')."
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": "C",
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 10,
+   "why_if_different": "USP 2021 reviewed 16 oral-GABA BP trials: a consistent but small transient drop under 10 percent. Kajimoto GABA tablets 80 mg/day about 5 percent lower; soy sauce 120 mg -4.6 mmHg SBP; Shimada 2009 GABA-rich Chlorella lower SBP vs placebo; Becerra-Tomas 2015 bread null. 5 mmHg is our noticeable line, so small effect, moderate consistency -> B. We differ on the letter: I graded B (small, moderate consistency) from the USP review's account of about 16 trials mostly lowering systolic by around 5 percent. After compare.py I accept C: every B on this claim rests on a pooled meta-analytic number and GABA has none, the count is a floor read through a narrative review, and most of the positive trials used fermented milk, soy sauce or chlorella rather than the pill. But the reason the file gives for low consistency is wrong (finding F1)."
+  },
+  {
+   "claim": "Muscle Mass",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 2,
+   "why_if_different": "Only two randomized trials: Sakashita 2019 (GABA 100 mg + 10 g whey vs whey alone, n=21, greater fat-free mass, Pharma Foods authors) and de Medeiros Pires 2025 (n=26 women, no between-group difference in fat-free mass or fat mass). Powers 2008 measured growth hormone only. -> D. Same. Numbers verified in the Sakashita full text (1,340 +/- 443 g vs 146 +/- 207 g whole body; arm and leg 765 vs 586 g, P = 0.58)."
+  },
+  {
+   "claim": "Cognition",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 3,
+   "why_if_different": "Leonte 2018 (acute, temporal attention improved at one lag, spatial unaffected), Hara 2025 (8 esports players). EFSA 2009 found no cause-and-effect for GABA and cognitive function. Two or three small acute trials -> D. Same. We both excluded the retracted Steenbergen 2015. One unverified detail: finding F6."
+  },
+  {
+   "claim": "Daytime Grogginess",
+   "ours": "Likely Safe",
+   "mine": "Likely Safe",
+   "my_effect": "none",
+   "my_studies": 2,
+   "why_if_different": "Byun 2018 recorded drowsiness in 1 of 30 on GABA and 1 of 10 on placebo over 4 weeks; Deshpande 2025 found less sedation and better psychomotor/cognitive scores with GABA than alprazolam. Two trials measured it directly and found no harm, so Likely Safe rather than Safe. Same grade. I counted 2 trials (Byun and Deshpande); the file counts 1 because Deshpande has no placebo arm, which is the stricter and better reading."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Blood Pressure (grade_reason, plain_english, groups 'Pure GABA in a capsule')",
+   "problem": "The row tells a visitor that purified GABA in a capsule has not reproduced the blood pressure effect ('Capsules of pure GABA have not reproduced it'; 'The two best-run trials of purified GABA ... found no blood pressure effect'). The file's own source says otherwise: the USP review describes three trials of purified GABA given as tablets or measured doses in mildly hypertensive adults that did lower it, verbatim 'four placebo or four GABA tablets (Otsuka Pharmaceutical Co., Tokyo, Japan; 20 mg GABA/tablet) daily for a period of 12 weeks, resulting in either 0 or 80 mg GABA/day ... A significant but transient change in BP was observed (-5%; p < 0.01)', plus an 80 mg/day dose-finding study and an 8-week 80 mg study ('SBP and DBP were on average 5% lower'). The row's own studies_basis admits it ('milk, soy sauce and tablets, most of which lowered the top number by about 5 percent'), so the page contradicts itself, and this is also the stated reason for the low consistency rating that holds the row at C.",
+   "fix": "Rewrite the three places so the split is by dose and population, not by form: 80 mg a day as tablets lowered readings about 5 percent in people with mild high blood pressure, while the one high-dose capsule trial (1,500 mg a day for 95 days) was done in adults who were not selected for high blood pressure and found nothing. Keep C, but base the low consistency on the quality and source of the trials (Japanese, industry-linked, no pooled analysis, none PubMed-indexed) rather than on a form difference that the evidence does not show.",
+   "evidence_pmids": [
+    "34444905",
+    "37495019"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "medium",
+   "where": "Blood Pressure (counter_evidence, groups)",
+   "problem": "The row's applies_to is 'People with high blood pressure', but its headline counter-evidence is de Bie 2023, whose 52 participants were enrolled for prediabetes and BMI 25 or more, not for raised blood pressure, and the second is the 200 mg 90-day trial in women with obesity. Attaching a null from people without the condition to a row graded for people with it is the group mismatch RUBRIC.md rule 6 warns about.",
+   "fix": "Say in both places that these two trials were not done in people with high blood pressure, so they test whether GABA lowers normal readings (it does not) rather than whether it lowers raised ones.",
+   "evidence_pmids": [
+    "37495019",
+    "40345658"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "Anxiety sources (PMID 22203366) and myths, 'Alpha brain waves prove it is relaxing you'",
+   "problem": "The quote 'Tension/anxiety, arousal, and relaxation scores-not significant' is recorded as Yoto 2012 with read 'abstract'. It is not in Yoto's abstract; it is a cell of Table 2 of Hepsomali 2020, the review. Yoto's own abstract says the opposite-sounding thing: 'This effect also corresponded with the results of the POMS scores.' Evidence rule 2 asks for a verbatim quote from the source that was opened.",
+   "fix": "Move the quote to the Hepsomali 2020 source entry (PMID 33041752, full_text), or keep Yoto with a quote from its abstract and say in the row that the null tension and anxiety result comes from the review's extraction table. The unsure line already notes the conflict; keep it until someone opens Yoto in full.",
+   "evidence_pmids": [
+    "22203366",
+    "33041752"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Sleep Quality (effect, grade, counted_trials)",
+   "problem": "The C with effect 'mixed' depends on two of four trials counted as a benefit, and both are softer than the row implies. Yamatsu 2016's PSQI total, sleep satisfaction and ease of falling asleep were trends only (Hepsomali's table); what reached significance was feelings upon awakening and non-REM sleep time. Guimaraes 2024 is counted from an abstract whose wording ('the intervention group demonstrated enhancements in habitual sleep efficiency') does not state a between-group test, and its full text could not be opened here. Under the rubric a within-group gain alone counts as 'none', and if either trial becomes none then three of four are null and the effect is none, which is a D.",
+   "fix": "Open Guimaraes 2024 in full before launch and confirm the sleep efficiency and DASS results are GABA versus placebo. If they are within-group only, recount it as none and regrade the row to D (effect none); if they are between-group, say so in effect_number. Either way, say in studies_basis that Yamatsu 2016's own sleep score was a trend and the significant items were waking feelings and non-REM time.",
+   "evidence_pmids": [
+    "38321713",
+    "30263304",
+    "29856155"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "low",
+   "where": "Falling Asleep (real_life, effect_number)",
+   "problem": "real_life says 'the best measured result here was about 8', which is the GABA group's own before-to-after drop (13.4 to 5.7 minutes). The between-group contrast in the same trial is about 16 minutes, because the placebo group got worse (7.0 to 15.2), and that contrast is what the significant group-by-time test (p = 0.009) is about. The page gives the placebo numbers in effect_number but then judges the size against our 10-minute line using only the within-group figure.",
+   "fix": "Give both in real_life: the GABA group dropped about 8 minutes, the gap against placebo was about 16, and the placebo group's own worsening from a lower baseline is why we read it conservatively as a few minutes. Grade stays C with 2 trials either way.",
+   "evidence_pmids": [
+    "29856155"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "low",
+   "where": "Cognition (effect_number, dose) and forms, 'Plain GABA powder and capsules'",
+   "problem": "'Leonte 2018, 800 mg in 30 young adults' could not be confirmed from any tool result: the PubMed abstract gives neither the dose nor the number of participants, the paper is not in PMC, and doi.org and the publisher host do not resolve in this session. 800 mg in 30 adults is exactly the design of the retracted Steenbergen 2015 paper from the same Leiden group, which makes a transcription slip worth ruling out.",
+   "fix": "Confirm the dose and sample size from the paper itself before launch, or write the row without them.",
+   "evidence_pmids": [
+    "29222993",
+    "26227783"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "low",
+   "where": "Stress and myths sources (PMID 16971751, Abdou 2006)",
+   "problem": "Abdou 2006 is typed 'RCT'. PubMed types it a Clinical Trial and Hepsomali 2020 records experiment 1 as 'Controlled, crossover' with no randomization stated, which is also why the file does not count it. Minor, but the type field reads as stronger evidence than the paper is.",
+   "fix": "Change type to 'other' or 'RCT' only if the paper states randomization; the row already excludes it from the count.",
+   "evidence_pmids": [
+    "16971751",
+    "33041752"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "low",
+   "where": "Blood Pressure groups, 'People with normal blood pressure'",
+   "problem": "'In healthy young men given a GABA tablet ... blood pressure did not move' is Okita 2009 (7 healthy men, vegetable tablet with 31.8 mg GABA, systolic and diastolic not significant), which is not among the row's sources; the statement has no citation a reader or checker can follow.",
+   "fix": "Add Okita 2009 (PMID 19483370, abstract) or the Hepsomali 2020 table entry as a source on that row.",
+   "evidence_pmids": [
+    "19483370",
+    "33041752"
+   ]
+  }
+ ],
+ "examine": [],
+ "overall": {
+  "accuracy": 8,
+  "clarity": 9,
+  "organization": 9,
+  "ready": "after fixes"
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "The page no longer says plain GABA failed. Plain tablets at 80 mg a day now lead the row (88 people, 12 weeks; a second 8-week trial), next to the trials that found nothing and the one that found higher readings. Also covers c1 to c3.",
+   "evidence_pmids": [
+    "34444905"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "The prediabetes trial, the 90-day trial in women and the single-dose trial moved out of the headline and counter evidence into a group called 'People not picked for high blood pressure'.",
+   "evidence_pmids": [
+    "37495019",
+    "40345658",
+    "19483370"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "The tension and anxiety quote is now credited to Hepsomali 2020, whose table it comes from. Yoto keeps a quote from its own abstract. All 82 quotes were then checked by script against the text we opened.",
+   "evidence_pmids": [
+    "33041752",
+    "22203366"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Effect is now none and the grade D. Yamatsu 2016 is a split (feelings on waking better, total score only a trend). Guimaraes 2024 is not counted: its abstract never says GABA beat placebo and the full text is paywalled.",
+   "evidence_pmids": [
+    "30263304",
+    "38321713",
+    "33041752"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "The row now gives both changes, about 8 minutes quicker on GABA and about 8 slower on the dummy pill, the gap of about 16, and why we read it cautiously. Yamatsu 2015 is now counted as no clear difference, so 3 trials.",
+   "evidence_pmids": [
+    "29856155",
+    "26052150"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "The dose and number of people for Leonte 2018 are gone from the row and the forms. Kanehira 2011 was added as a third trial after opening its abstract (math task). Still D.",
+   "evidence_pmids": [
+    "29222993",
+    "21512285"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Abdou 2006 is now typed 'other'. The USP review and Gurley 2024 were too, because neither is a systematic review by PubMed's label.",
+   "evidence_pmids": [
+    "16971751"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Okita 2009 is now a source on the row, with its own sentence on blood pressure.",
+   "evidence_pmids": [
+    "19483370"
+   ]
+  },
+  {
+   "id": "Sleep Quality",
+   "action": "fixed",
+   "what": "C to D, as the reviewer graded it. Six trials: four none, two split.",
+   "evidence_pmids": [
+    "29856155",
+    "37495019",
+    "26052150",
+    "30263304",
+    "33041752"
+   ]
+  },
+  {
+   "id": "Blood Pressure",
+   "action": "disputed",
+   "what": "Stays C, not the blind B, which the reviewer also accepted later. Nine trials: five lower, one split, two none, one higher, from a 17-point fall to about 5 percent higher, with no pooled result. That is low consistency, and the rubric gives C.",
+   "evidence_pmids": [
+    "12627188",
+    "19811362",
+    "26870683",
+    "26579797",
+    "19590713",
+    "34444905"
+   ]
+  }
+ ]
+}

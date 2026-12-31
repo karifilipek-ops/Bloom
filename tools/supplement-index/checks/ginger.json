@@ -1,0 +1,752 @@
+{
+ "slug": "ginger",
+ "checked": "2026-12-31",
+ "retracted": [
+  {
+   "pmid": null,
+   "who": "No retracted human ginger trial for any outcome on the page. Hits were lab, cell, nanoparticle and acupuncture papers.",
+   "in": "none of ours",
+   "effect_on_us": "None."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "24642205",
+   "doi": "10.1186/1475-2891-13-20",
+   "how": "abstract",
+   "for": "Nausea in pregnancy",
+   "confirms": true,
+   "note": "1.20 (0.56 to 1.84), 12 trials, vomiting not clear."
+  },
+  {
+   "pmid": "34312974",
+   "doi": "10.1111/jnu.12691",
+   "how": "abstract",
+   "for": "Nausea after surgery",
+   "confirms": true,
+   "note": "RR 0.68 (0.55 to 0.85) for nausea over 6 hours; vomiting 0.78 (0.42 to 1.44). 14 studies, 1,417 people."
+  },
+  {
+   "pmid": "42959837",
+   "doi": "10.2478/abm-2026-0030",
+   "how": "abstract",
+   "for": "Nausea, chemo",
+   "confirms": true,
+   "note": "Acute 0.83 (0.60 to 1.15), delayed 0.92 (0.66 to 1.28). 13 trials."
+  },
+  {
+   "pmid": "27274753",
+   "doi": "10.1155/2016/6295737",
+   "how": "full_text",
+   "for": "Period pain",
+   "confirms": true,
+   "note": "1.55 (0.68 to 2.43), but from only 3 placebo trials, I² 79%."
+  },
+  {
+   "pmid": "33842121",
+   "doi": "10.7759/cureus.13743",
+   "how": "full_text",
+   "for": "Period pain count",
+   "confirms": true,
+   "note": "Not cited on the page. 2.67 points against placebo (4 trials, 245 people). Lists Abadi 2020."
+  },
+  {
+   "pmid": "38770631",
+   "doi": "10.1089/jicm.2023.0799",
+   "how": "abstract",
+   "for": "Period pain",
+   "confirms": true,
+   "note": "SMD -1.13, I² 81%."
+  },
+  {
+   "pmid": "23717759",
+   "doi": null,
+   "how": "full_text",
+   "for": "Muscle soreness",
+   "confirms": true,
+   "note": "Benefit against placebo reported (P < 0.01), but the paper contradicts itself on length (6 or 8 weeks) and on cinnamon."
+  },
+  {
+   "pmid": "40732990",
+   "doi": "10.3390/nu17142365",
+   "how": "full_text",
+   "for": "Joint pain",
+   "confirms": true,
+   "note": "No group difference in total pain scores: \"none\" is right, although the authors sound more positive."
+  },
+  {
+   "pmid": "43214720",
+   "doi": "10.1016/j.ocarto.2026.100910",
+   "how": "full_text",
+   "for": "Joint pain, newest review",
+   "confirms": false,
+   "note": "Not on the page. No clear benefit."
+  },
+  {
+   "pmid": "42601183",
+   "doi": "10.1136/bmjebm-2025-114382",
+   "how": "abstract",
+   "for": "Migraines",
+   "confirms": false,
+   "note": "The page leaves out its add-on prevention pool."
+  },
+  {
+   "pmid": "25093607",
+   "doi": "10.3109/01443615.2014.941342",
+   "how": "abstract",
+   "for": "Pregnancy safety",
+   "confirms": false,
+   "note": "Not on the page. Stillbirth signal, borderline."
+  },
+  {
+   "pmid": "22706624",
+   "doi": "10.1007/s00228-012-1331-5",
+   "how": "abstract",
+   "for": "Pregnancy safety",
+   "confirms": true,
+   "note": "68,522 women, 1,020 users, no added risk."
+  },
+  {
+   "pmid": "28390419",
+   "doi": "10.1186/s12906-017-1717-0",
+   "how": "full_text",
+   "for": "Gallstones",
+   "confirms": false,
+   "note": "Citable source for the missing caution."
+  },
+  {
+   "pmid": "22148111",
+   "doi": "10.5056/jnm.2011.17.4.411",
+   "how": "abstract",
+   "for": "Gallstones",
+   "confirms": false,
+   "note": "No effect on gallbladder volume or emptying in 19 healthy men."
+  },
+  {
+   "pmid": "29614764",
+   "doi": "10.3390/foods7040050",
+   "how": "full_text",
+   "for": "Pregnancy, official advice",
+   "confirms": false,
+   "note": "Citable source that countries disagree. Written by a supplement company."
+  },
+  {
+   "pmid": "30611269",
+   "doi": "10.1186/s12906-018-2419-y",
+   "how": "full_text",
+   "for": "Pregnancy, official advice",
+   "confirms": false,
+   "note": "Danish food authority does not recommend ginger supplements."
+  },
+  {
+   "pmid": "17723077",
+   "doi": "10.1592/phco.27.9.1237",
+   "how": "abstract",
+   "for": "Bleeding with warfarin",
+   "confirms": true,
+   "note": "OR 3.20 (2.42 to 4.24), self-reported bleeding, 16-week diary, 171 people."
+  },
+  {
+   "pmid": "14742762",
+   "doi": "10.1345/aph.1D225",
+   "how": "abstract",
+   "for": "Bleeding with phenprocoumon",
+   "confirms": true,
+   "note": "INR up to 10 and nosebleeds, judged probable."
+  },
+  {
+   "pmid": "31508385",
+   "doi": "10.12890/2019_001190",
+   "how": "abstract",
+   "for": "Bleeding with dabigatran",
+   "confirms": true,
+   "note": "Fatal, ginger with cinnamon."
+  },
+  {
+   "pmid": "30881279",
+   "doi": null,
+   "how": "abstract",
+   "for": "Bleeding with rivaroxaban",
+   "confirms": true,
+   "note": "3 liters of tea a day."
+  },
+  {
+   "pmid": "31937153",
+   "doi": "10.1080/14767058.2020.1712714",
+   "how": "abstract",
+   "confirms": true,
+   "note": "SMD 0.821 (0.585 to 1.056) against placebo, vomiting not clear. 13 studies, 1,174 people.",
+   "for": "Nausea in pregnancy, second reader"
+  },
+  {
+   "pmid": "24642205",
+   "doi": "10.1186/1475-2891-13-20",
+   "how": "full_text",
+   "confirms": true,
+   "note": "The 1.20 figure pools only 2 trials.",
+   "for": "Nausea in pregnancy, second reader"
+  },
+  {
+   "pmid": "31281366",
+   "doi": "10.1155/2019/8784029",
+   "how": "full_text",
+   "confirms": true,
+   "note": "INR 2.7 to 8.0 within a month on 48 mg a day with warfarin, no bleeding, 2.6 after stopping ginger and holding 3 warfarin doses.",
+   "for": "Bleeding, second reader"
+  },
+  {
+   "pmid": "39288907",
+   "doi": "10.1055/s-0044-1790258",
+   "how": "abstract",
+   "confirms": true,
+   "note": "Says ginger, even in small quantities, can potentiate warfarin.",
+   "for": "Bleeding, second reader"
+  },
+  {
+   "pmid": "42968062",
+   "doi": "10.1186/s12906-026-05492-2",
+   "how": "full_text",
+   "confirms": true,
+   "note": "-0.02 kg (-0.15 to 0.10), I2 0%, high certainty, 10 trials.",
+   "for": "Body Weight, second reader"
+  },
+  {
+   "pmid": "42776175",
+   "doi": "10.2478/acph-2026-0020",
+   "how": "abstract",
+   "confirms": true,
+   "note": "-17.04 mg/dL (-28.61 to -5.47), missing from the page before.",
+   "for": "Triglycerides, second reader"
+  }
+ ],
+ "changes": [
+  {
+   "id": "C1",
+   "where": "safety.talk_to_clinician_first",
+   "now": "Ask first if you take a blood thinner, have surgery coming up, take diabetes or blood pressure medicine, or are being treated for cancer.",
+   "should_be": "Ask first if you take a blood thinner, have gallstones, have surgery coming up, take diabetes or blood pressure medicine, or are being treated for cancer.",
+   "why": "Missing warning. A citable source has now been opened.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "28390419",
+     "doi": "10.1186/s12906-017-1717-0",
+     "quote": "ginger may stimulate the secretion of bile and should be avoided in people with a history of gallstones"
+    },
+    {
+     "pmid": "22148111",
+     "doi": "10.5056/jnm.2011.17.4.411",
+     "quote": "There were no differences in gallbladder volume or ejection fraction between ginger and placebo."
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "where": "safety.talk_to_clinician_first",
+   "now": "A Norwegian study of 68,522 women, 1,020 of them ginger users, found no added risk of birth defects or stillbirth, but doses weren't controlled.",
+   "should_be": "A Norwegian study of 68,522 women, 1,020 of them ginger users, found no added risk of birth defects or stillbirth. A smaller Korean study saw more stillbirths, but those women took other herbs too. Official advice differs by country, and some advise against ginger supplements in pregnancy.",
+   "why": "The page gives only the reassuring study and does not say that official advice conflicts.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "25093607",
+     "doi": "10.3109/01443615.2014.941342",
+     "quote": "the increased incidence of stillbirths requires confirmation in larger cohort studies"
+    },
+    {
+     "pmid": "29614764",
+     "doi": "10.3390/foods7040050",
+     "quote": "ginger rhizome consumption by pregnant women is tolerated or authorized in several countries (France, Belgium) or forbidden in others (Finland, Russia)"
+    },
+    {
+     "pmid": "30611269",
+     "doi": "10.1186/s12906-018-2419-y",
+     "quote": "ginger as a dietary supplement is not recommended by the Danish Veterinary and Food Administration"
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "where": "rows.Migraines",
+   "now": "D, too_little_research, 2 trials",
+   "should_be": "C, mixed. Add: when ginger was added to a preventive drug in two trials (183 people), headaches hurt less after 3 months, but the evidence is low certainty.",
+   "why": "The review the page cites for \"says the same\" also holds a clear pooled add-on benefit. The add-on trials are not placebo trials throughout, so keep the count basis plain.",
+   "kind": "grade",
+   "evidence": [
+    {
+     "pmid": "42601183",
+     "doi": "10.1136/bmjebm-2025-114382",
+     "quote": "pooled MD -3.18, 95% CI -3.94 to -2.42; 2 studies, 183 participants; low certainty evidence"
+    }
+   ]
+  },
+  {
+   "id": "C4",
+   "where": "rows.Joint Pain.grade_reason and counter_evidence",
+   "now": "Pooled reviews show a small drop in pain, but most ginger-only trials found no clear difference, so this is a C.",
+   "should_be": "Older pooled reviews show a small drop in pain, but the newest one (2026) found no clear benefit, so this is a C.",
+   "why": "Newest review missing.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "43214720",
+     "doi": "10.1016/j.ocarto.2026.100910",
+     "quote": "the pooled effect was −0.74 SMD (95% CI -2.07 to 0.58"
+    }
+   ]
+  },
+  {
+   "id": "C5",
+   "where": "rows.Joint Pain.studies_basis",
+   "now": "5 placebo trials of ginger alone",
+   "should_be": "Set studies_min to true, and reword \"Three of the five trials\" to \"Three of the five trials we counted\".",
+   "why": "Zakeri 2011 (204 people, ginger against placebo) is missing.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "38474869",
+     "doi": "10.3390/nu16050741",
+     "quote": "↓ pain and ↓ morning stiffness compared to the placebo group (not statistically significant)"
+    }
+   ]
+  },
+  {
+   "id": "C6",
+   "where": "rows.Nausea.counted_trials and groups (Other causes)",
+   "now": "60 trials, 32 helped; kids with a stomach bug listed under nausea",
+   "should_be": "58 trials, 30 helped, after dropping Konmun 2017 and Nocerino 2021 (chemo 19, other 3). Or keep Nocerino and say it measured vomiting.",
+   "why": "Konmun tested isolated 6-gingerol; Nocerino measured vomiting.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "28349496",
+     "doi": "10.1007/s12032-017-0931-4",
+     "quote": "randomized to receive 6-gingerol 10 mg or placebo orally twice daily for 12 weeks"
+    },
+    {
+     "pmid": "34018223",
+     "doi": "10.1111/apt.16404",
+     "quote": "Oral administration of ginger is effective and safe at improving vomiting in children with AGE."
+    }
+   ]
+  },
+  {
+   "id": "C7",
+   "where": "rows.Period Pain.groups (Heavy periods)",
+   "now": "One trial of women with heavy bleeding found lighter periods with ginger than with placebo.",
+   "should_be": "One trial of women with heavy bleeding found lighter periods with ginger than with placebo. A second found no difference in the amount of bleeding.",
+   "why": "Contrary trial missing.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "30670277",
+     "doi": "10.1016/j.ctim.2018.09.022",
+     "quote": "Amount of menstrual bleeding was decreased in all (P < 0.05), with no difference among the study groups (P > 0.05)."
+    }
+   ]
+  },
+  {
+   "id": "C8",
+   "where": "rows.Bleeding.effect_number",
+   "now": "Survey of 171 people on warfarin",
+   "should_be": "A 16-week diary study of 171 people on warfarin",
+   "why": "It was a prospective study, not a survey.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "17723077",
+     "doi": "10.1592/phco.27.9.1237",
+     "quote": "Patients were asked to complete a 16-week diary"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Gallstones",
+   "verdict": "settled",
+   "note": "Add it (C1)."
+  },
+  {
+   "line": "Pregnancy, official bodies differ",
+   "verdict": "matters",
+   "note": "Two opened papers support saying so (C2). The EMA, NHS, UK COT and NCCIH pages are blocked and were seen only as search extracts. Extracts of the May 2025 COT statement say no toxicity signal from ginger as food, but supplement data are too limited to set a safe level."
+  },
+  {
+   "line": "Body Weight could be C",
+   "verdict": "matters",
+   "note": "By the rubric wording it is mixed, C. Lead to decide."
+  },
+  {
+   "line": "Migraines could be mixed",
+   "verdict": "matters",
+   "note": "Yes, C (C3)."
+  },
+  {
+   "line": "Nausea small, not moderate",
+   "verdict": "accept",
+   "note": "Pregnancy and surgery are clear, chemo and travel are not. No single review covers all causes, so the hand-counted floor cannot be replaced. The four causes are kept apart correctly."
+  },
+  {
+   "line": "Negi 2026 crossover analyzed as three groups",
+   "verdict": "accept",
+   "note": "Dropping it would leave 5 trials, still B."
+  },
+  {
+   "line": "Naderi and Mozaffari-Khosravi same 120 people",
+   "verdict": "accept",
+   "note": "Blood markers only. Leaving them out is right."
+  },
+  {
+   "line": "Swallowed ginger only",
+   "verdict": "accept",
+   "note": "No aromatherapy, cream or blend trial found in the counts checked. Chenbing 2024 has its own ginger-only arm. Konmun 2017 is the one wrong product."
+  },
+  {
+   "line": "Whole-review study counts (Inflammation 29, Body Weight 36, LDL 26, Triglycerides 26)",
+   "verdict": "matters",
+   "note": "Against the rubric. Needs the full papers."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.ema.europa.eu/en/documents/herbal-monograph/final-european-union-herbal-monograph-zingiber-officinale-roscoe-rhizoma-revision-1_en.pdf",
+   "would_settle": "EMA wording on pregnancy",
+   "matters": true
+  },
+  {
+   "url": "https://cot.food.gov.uk/node/14931",
+   "would_settle": "UK COT 2025 conclusion on supplements in pregnancy",
+   "matters": true
+  },
+  {
+   "url": "https://www.nhs.uk/pregnancy/common-symptoms/vomiting-and-morning-sickness/",
+   "would_settle": "NHS advice",
+   "matters": true
+  },
+  {
+   "url": "https://www.nccih.nih.gov/health/ginger",
+   "would_settle": "NCCIH on pregnancy and gallstones",
+   "matters": true
+  },
+  {
+   "url": "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/ginger",
+   "would_settle": "Second gallstone source",
+   "matters": false
+  },
+  {
+   "url": "https://eprints.umsu.ac.ir/id/eprint/1107/1/article1380629850_Zakeri%20et%20al.pdf",
+   "would_settle": "Zakeri 2011 result against placebo",
+   "matters": true
+  }
+ ],
+ "grades": "Nausea B and Period Pain B, moderate, both stand. Migraines should be C, mixed. Body Weight is D on the page but C by the rubric wording: lead to decide. All other letters stand.",
+ "decisions": [
+  {
+   "id": "F1",
+   "verdict": "partly",
+   "why": "Gallstones belongs on the ask-first list. Shawahna 2017, read in full, is a consensus of 50 doctors and 50 women who had pregnancy sickness, not an expert panel, so the wording was corrected.",
+   "evidence_pmids": [
+    "28390419",
+    "22148111"
+   ]
+  },
+  {
+   "id": "F2",
+   "verdict": "partly",
+   "why": "The Korean signal belongs on the page, but our text was too soft. The abstract also gives OR 7.9 (2.9 to 21.4) against the national rate, which is clear. Added, with the authors own limits.",
+   "evidence_pmids": [
+    "25093607",
+    "22706624"
+   ]
+  },
+  {
+   "id": "F3",
+   "verdict": "confirmed",
+   "why": "Atkins 2026 pools two add-on trials at -3.18 (-3.94 to -2.42), and the prevention trial of ginger alone found nothing. That is a split: mixed, C. The count is now marked as a floor.",
+   "evidence_pmids": [
+    "42601183",
+    "29768938",
+    "31398997"
+   ]
+  },
+  {
+   "id": "F4",
+   "verdict": "confirmed",
+   "why": "Bowden 2026 full text: SMD -0.74 (-2.07 to 0.58), 5 trials, 436 people, very low certainty. In the row.",
+   "evidence_pmids": [
+    "43214720",
+    "25300574",
+    "32214292"
+   ]
+  },
+  {
+   "id": "F5",
+   "verdict": "confirmed",
+   "why": "Zakeri 2011 is counted as nothing clear, seen in a review. Haghighi could not be opened and is named as not counted. The count is a floor.",
+   "evidence_pmids": [
+    "38474869",
+    "43214720"
+   ]
+  },
+  {
+   "id": "F6",
+   "verdict": "refused",
+   "why": "Kept none, D. Three of four pools are not clear, including the largest (Rjabi 2025). Keshavarz 2026, full text, pools 10 diabetes trials at -0.02 kg (-0.15 to 0.10), I2 0%, high certainty. Eight of those are not in our 11, so well over half of the known trials found nothing. Same treatment as cinnamon and resveratrol. The grade reason now says so.",
+   "evidence_pmids": [
+    "41101746",
+    "42968062",
+    "36165525",
+    "38261398"
+   ]
+  },
+  {
+   "id": "F7",
+   "verdict": "confirmed",
+   "why": "Body Fat row stands at small, C. Three pools find 0.87 to 1.49 points, but 4 of 6 single trials found nothing. Body Weight and Body Fat now point to each other.",
+   "evidence_pmids": [
+    "41101746",
+    "42968062",
+    "38261398",
+    "32064135"
+   ]
+  },
+  {
+   "id": "F8",
+   "verdict": "confirmed",
+   "why": "Whole-review totals are gone, and the hand counts are marked as floors.",
+   "evidence_pmids": [
+    "41123858",
+    "41101746",
+    "36165525"
+   ]
+  },
+  {
+   "id": "F9",
+   "verdict": "confirmed",
+   "why": "The line says of the 5 trials we counted, and names the 1982 trial. It has no abstract and could not be read. Stewart, Wood and Weimer found nothing, Lien helped, Grontved was split.",
+   "evidence_pmids": [
+    "6121968",
+    "2062873",
+    "11538042",
+    "23152846",
+    "12576305",
+    "3277342"
+   ]
+  },
+  {
+   "id": "F10",
+   "verdict": "confirmed",
+   "why": "Konmun tested purified 6-gingerol and Nocerino measured vomiting. Both are out: 58 trials.",
+   "evidence_pmids": [
+    "28349496",
+    "34018223"
+   ]
+  },
+  {
+   "id": "F11",
+   "verdict": "confirmed",
+   "why": "The dose note carries the pregnancy line.",
+   "evidence_pmids": [
+    "29614764",
+    "30611269"
+   ]
+  },
+  {
+   "id": "F12",
+   "verdict": "confirmed",
+   "why": "Both papers read in full support the sentence that official advice conflicts.",
+   "evidence_pmids": [
+    "29614764",
+    "30611269"
+   ]
+  },
+  {
+   "id": "F13",
+   "verdict": "confirmed",
+   "why": "Abadi 2020 is described from a review read in full (1.61 against 2.12, p = 0.052) and not counted.",
+   "evidence_pmids": [
+    "33842121"
+   ]
+  },
+  {
+   "id": "F14",
+   "verdict": "confirmed",
+   "why": "Eshaghian found no difference between groups in amount of bleeding; Kashefi did.",
+   "evidence_pmids": [
+    "30670277",
+    "25298352"
+   ]
+  },
+  {
+   "id": "F15",
+   "verdict": "confirmed",
+   "why": "Abstract: patients kept a 16-week diary.",
+   "evidence_pmids": [
+    "17723077"
+   ]
+  },
+  {
+   "id": "C1",
+   "verdict": "partly",
+   "why": "Applied, with the panel described correctly. See F1.",
+   "evidence_pmids": [
+    "28390419"
+   ]
+  },
+  {
+   "id": "C2",
+   "verdict": "partly",
+   "why": "Applied, with the comparison against the national rate added. See F2.",
+   "evidence_pmids": [
+    "25093607"
+   ]
+  },
+  {
+   "id": "C3",
+   "verdict": "confirmed",
+   "why": "See F3.",
+   "evidence_pmids": [
+    "42601183"
+   ]
+  },
+  {
+   "id": "C4",
+   "verdict": "confirmed",
+   "why": "See F4.",
+   "evidence_pmids": [
+    "43214720"
+   ]
+  },
+  {
+   "id": "C5",
+   "verdict": "confirmed",
+   "why": "See F5.",
+   "evidence_pmids": [
+    "38474869"
+   ]
+  },
+  {
+   "id": "C6",
+   "verdict": "confirmed",
+   "why": "See F10.",
+   "evidence_pmids": [
+    "28349496",
+    "34018223"
+   ]
+  },
+  {
+   "id": "C7",
+   "verdict": "confirmed",
+   "why": "See F14.",
+   "evidence_pmids": [
+    "30670277"
+   ]
+  },
+  {
+   "id": "C8",
+   "verdict": "confirmed",
+   "why": "See F15.",
+   "evidence_pmids": [
+    "17723077"
+   ]
+  },
+  {
+   "id": "grade Joint Pain",
+   "verdict": "confirmed",
+   "why": "C over the blind B: the newest pool is not clear and 4 of 6 trials found nothing.",
+   "evidence_pmids": [
+    "43214720",
+    "25300574"
+   ]
+  },
+  {
+   "id": "grade Blood Glucose",
+   "verdict": "confirmed",
+   "why": "C over the blind B: three 2026 pools agree at about 14 to 16 mg/dL, but I2 is 86 to 96% and the 2019 and 2024 reviews are not clear.",
+   "evidence_pmids": [
+    "43114039",
+    "42337792",
+    "42776175",
+    "39053695",
+    "30921234"
+   ]
+  },
+  {
+   "id": "grade Inflammation",
+   "verdict": "confirmed",
+   "why": "C over the blind B: high scatter, and the diabetes pool is small (-0.42) with all trials at high risk of bias.",
+   "evidence_pmids": [
+    "41123858",
+    "34857250"
+   ]
+  },
+  {
+   "id": "grade Blood Pressure",
+   "verdict": "confirmed",
+   "why": "C over the blind B: -5.03 overall at low certainty, only -1.62 in one diabetes pool and not clear in another.",
+   "evidence_pmids": [
+    "42566667",
+    "42337792",
+    "42776175"
+   ]
+  },
+  {
+   "id": "grade Body Weight",
+   "verdict": "refused",
+   "why": "D kept over the blind C. See F6.",
+   "evidence_pmids": [
+    "41101746",
+    "42968062"
+   ]
+  },
+  {
+   "id": "grade Triglycerides",
+   "verdict": "confirmed",
+   "why": "C over the blind B: two diabetes pools find about 17 mg/dL, two find nothing clear, and 8 of 15 trials found nothing. Li 2026 was missing and is added.",
+   "evidence_pmids": [
+    "36165525",
+    "42337792",
+    "42776175",
+    "43114039",
+    "35031435"
+   ]
+  },
+  {
+   "id": "grade Migraines",
+   "verdict": "confirmed",
+   "why": "C, matching the blind grade. See F3.",
+   "evidence_pmids": [
+    "42601183"
+   ]
+  },
+  {
+   "id": "grade Milk Supply",
+   "verdict": "confirmed",
+   "why": "D over the blind C: 2 small trials, and the day 3 gain was gone by day 7 (80.0 against 112.1 mL, p = 0.24).",
+   "evidence_pmids": [
+    "33789272",
+    "27505611"
+   ]
+  },
+  {
+   "id": "second-reader 1",
+   "verdict": "confirmed",
+   "why": "New: Rubin 2019, read in full. INR went from 2.7 to 8.0 on a 48 mg ginger chew a day with warfarin. The dose line, which could be read as small doses being safe, was reworded.",
+   "evidence_pmids": [
+    "31281366",
+    "39288907"
+   ]
+  },
+  {
+   "id": "second-reader 2",
+   "verdict": "confirmed",
+   "why": "New: the 1.20-point pregnancy figure pools 2 trials, and the 1.55-point cramps figure pools 3. Both now say so, and Hu 2022 is added. Grades unchanged.",
+   "evidence_pmids": [
+    "24642205",
+    "31937153",
+    "27274753"
+   ]
+  }
+ ]
+}

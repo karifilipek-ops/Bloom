@@ -1,0 +1,3840 @@
+{
+ "slug": "casein-protein",
+ "name": "Casein Protein",
+ "updated": "2026-12-31",
+ "rubric": "1.4",
+ "status": "reviewed",
+ "one_liner": "A slow-digesting milk protein that mostly helps you reach your daily protein. Taking it before bed didn't beat taking it earlier when daily protein was the same. Skip it completely if you have a milk allergy.",
+ "rows": [
+  {
+   "id": "muscle-mass",
+   "claim": "Muscle Mass",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 7,
+   "studies_basis": "Counted by hand: trials of at least 4 weeks where people who trained got casein or a drink without protein, and lean mass or muscle size was measured. 2 of 7 found more muscle with casein. Two reports of one trial in 37 women count once. Trials that gave casein mixed with whey are left out, and so is a trial in police officers where the casein group also trained and the other group didn't.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "A 2026 review puts casein about 2 lb (0.9 kg) ahead of a placebo, but a new trial could still find nothing, and its table of trials has errors. A 2025 review couldn't rule out zero, and 5 of the 7 trials we counted found no extra muscle.",
+   "safety_label": null,
+   "effect_number": "Pooled lean mass: +0.92 kg (95% range 0.18 to 1.66; range expected in a new trial -0.55 to 2.39; Li Y 2026, 36 trials of several proteins, 7 of casein, some of them milk protein, low certainty; its table of trials has errors). +1.10 kg (95% CI -0.62 to 2.83; Mohammadi 2025, 7 comparisons, some against whey). Snijders 2015: thigh muscle +8.4 vs +4.8 cm². Knuiman 2019: lean mass +1.5 vs +0.4 kg.",
+   "real_life": "In one of the two good results, young men who took casein during 10 weeks of endurance training gained about 3.3 lb (1.5 kg) of lean mass, against 0.9 lb (0.4 kg) on carbs. Most other trials found no gap at all.",
+   "groups": [
+    {
+     "group": "Bedtime or earlier in the day",
+     "finding": "Bedtime didn't win. In two trials that kept protein equal, 13 men lifting for 10 weeks and 26 trained men and women over 8 weeks did as well with casein in the morning or daytime. In a third, 13 men took a mostly casein blend (82%). They gained 2.4 lb (1.1 kg) when the evening was one of their two servings and nothing when it wasn't, but the paper doesn't show one plan beating the other."
+    },
+    {
+     "group": "Muscle repair overnight (hours, not growth)",
+     "finding": "This is a separate finding. About 40 g before bed raised muscle building during that one night, by roughly 22% in 16 young men, which was only just clear of chance. A 30 g dose didn't in another trial of young men, and 20 g didn't in older men. It shows the protein gets used, not that you end up bigger."
+    },
+    {
+     "group": "Against the same amount of another protein",
+     "finding": "No steady winner. A 2026 review of 18 trials found whey no better for muscle than other proteins. In five trials casein did about as well as whey or a faster milk protein, though in one of the five the slow drink was a milk protein mix (80% casein). One trial of 13 bodybuilders had whey far ahead, 11 lb against 2 lb (5.0 vs 0.8 kg). In police officers on a diet, hydrolyzed casein came out ahead, about 9 lb against 4 (4 vs 2 kg)."
+    },
+    {
+     "group": "When total protein for the day was matched",
+     "finding": "Not tested against a drink without protein. In the best known trial where casein won, its group ate more protein in total: about 0.86 g per lb a day against 0.59 (1.9 vs 1.3 g/kg). So the extra protein may explain the gain, not the casein or the hour."
+    },
+    {
+     "group": "In people already eating plenty (about 0.7 g per lb, 1.6 g/kg)",
+     "finding": "Not tested over weeks of training. In a 6-day camp, cyclists already eating over 1.1 g per lb (2.5 g/kg) got nothing from 40 g of casein."
+    },
+    {
+     "group": "Going from about 0.55 to 0.7 g per lb a day",
+     "finding": "No clear gain. 60 young men trained on a bike for 12 weeks. The half who got there with about 30 g of casein after training and before bed (1.2 to 1.6 g/kg) built no more muscle than the half on carbs."
+    },
+    {
+     "group": "Older adults",
+     "finding": "Two trials in men around 70 who already ate enough protein found no extra muscle from 20 g per workout or 30 g a day."
+    }
+   ],
+   "dose": "20 to 41 g a day in most trials",
+   "duration": "4 to 12 weeks",
+   "plain_english": "Casein might add a little muscle when you lift, most likely if your meals fall short on protein. Five of seven trials found no more growth than with a drink without protein. What counts is your protein for the whole day. Taking casein at bedtime didn't beat taking it earlier.",
+   "sources": [
+    {
+     "pmid": "25926415",
+     "doi": "10.3945/jn.114.208371",
+     "title": "Protein Ingestion before Sleep Increases Muscle Mass and Strength Gains during Prolonged Resistance-Type Exercise Training in Healthy Young Men",
+     "first_author": "Snijders T",
+     "year": 2015,
+     "journal": "J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "with a greater increase in the PRO group than in the PLA group (+8.4 ± 1.1 cm(2) vs. +4.8 ± 0.8 cm(2), respectively; P < 0.05)",
+     "funding_or_coi": "The same group's later review lists bedtime-protein grants from GlaxoSmithKline and Top Institute Food and Nutrition, and author ties to FrieslandCampina, Nutricia and PepsiCo."
+    },
+    {
+     "pmid": "31240303",
+     "doi": "10.1093/ajcn/nqz093",
+     "title": "Protein supplementation elicits greater gains in maximal oxygen uptake capacity and stimulates lean mass accretion during prolonged endurance training: a double-blind randomized controlled trial",
+     "first_author": "Knuiman P",
+     "year": 2019,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Lean body mass increased in the PRO group whereas lean body mass in the CON group remained stable during the first 5 wk",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25057266",
+     "doi": "10.1186/1550-2783-11-36",
+     "title": "Effects of soluble milk protein or casein supplementation on muscle fatigue following resistance training program: a randomized, double-blind, and placebo-controlled study",
+     "first_author": "Babault N",
+     "year": 2014,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Increases in maximal muscle power, strength, endurance and thickness were not statistically different between groups.",
+     "funding_or_coi": "Paid for by Lactalis, the dairy company that made the casein. Two authors worked there."
+    },
+    {
+     "pmid": "19106243",
+     "doi": "10.3945/ajcn.2008.26626",
+     "title": "Protein supplementation before and after exercise does not further augment skeletal muscle hypertrophy after resistance training in elderly men",
+     "first_author": "Verdijk LB",
+     "year": 2009,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Timed protein supplementation immediately before and after exercise does not further augment the increase in skeletal muscle mass and strength after prolonged resistance-type exercise training in healthy elderly men",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31525168",
+     "doi": "10.1249/mss.0000000000002028",
+     "title": "Protein Supplementation Does Not Augment Adaptations to Endurance Exercise Training",
+     "first_author": "Jonvik KL",
+     "year": 2019,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "these adaptations were not further augmented by supplementing ~30 g of protein after exercise and before sleep",
+     "funding_or_coi": "Dutch government funding. Authors have ties to the dairy company FrieslandCampina."
+    },
+    {
+     "pmid": "32498755",
+     "doi": "10.1017/s0007114520001932",
+     "title": "Effects of slow- v. fast-digested protein supplementation combined with mixed power training on muscle function and functional capacities in older men",
+     "first_author": "Dulac MC",
+     "year": 2021,
+     "journal": "Br J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "adding 30 g PROT/d to MPT, regardless of the type, does not provide additional benefits to MPT alone in older men ingesting an adequate (i.e. above RDA) amount of protein per d",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25409324",
+     "doi": "10.1139/apnm-2014-0256",
+     "title": "The influence of nighttime feeding of carbohydrate or protein combined with exercise training on appetite and cardiometabolic risk in young obese women",
+     "first_author": "Ormsbee MJ",
+     "year": 2015,
+     "journal": "Appl Physiol Nutr Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Exercise training increased lean mass and strength, decreased body fat, and improved mood state in all groups. No other differences were noted.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29764464",
+     "doi": "10.1186/s12970-018-0228-9",
+     "title": "Daytime and nighttime casein supplements similarly increase muscle size and strength in response to resistance training earlier in the day: a preliminary investigation",
+     "first_author": "Joy JM",
+     "year": 2018,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The results support the strategy of achieving specific daily protein levels versus specific timing of protein ingestion for increasing muscle mass and performance.",
+     "funding_or_coi": "Funded by Dymatize and FrieslandCampina, which sell protein. Several authors worked for or were paid by them."
+    },
+    {
+     "pmid": "28515842",
+     "doi": "10.70252/qwha8703",
+     "title": "Casein Protein Supplementation in Trained Men and Women: Morning versus Evening",
+     "first_author": "Antonio J",
+     "year": 2017,
+     "journal": "Int J Exerc Sci",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the addition of 54 grams of casein protein in the morning or evening had no significant effects on body composition",
+     "funding_or_coi": "MusclePharm supplied the casein. The lead author runs the International Society of Sports Nutrition."
+    },
+    {
+     "pmid": "19628107",
+     "doi": "10.1016/j.nutres.2009.03.008",
+     "title": "Time-divided ingestion pattern of casein-based protein supplement stimulates an increase in fat-free body mass during resistance training in young untrained men",
+     "first_author": "Burk A",
+     "year": 2009,
+     "journal": "Nutr Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Fat-free mass increased from 62.4 +/- 1.2 to 63.5 +/- 1.3 kg (P = .046) with TDR, whereas no change was evident with TFR.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22330017",
+     "doi": "10.1249/mss.0b013e31824cc363",
+     "title": "Protein ingestion before sleep improves postexercise overnight recovery",
+     "first_author": "Res PT",
+     "year": 2012,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Mixed muscle protein synthesis rates were ∼22% higher in the PRO vs the PLA experiment, which reached borderline significance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28855419",
+     "doi": "10.3945/jn.117.254532",
+     "title": "Protein Ingestion before Sleep Increases Overnight Muscle Protein Synthesis Rates in Healthy Older Men: A Randomized Controlled Trial",
+     "first_author": "Kouw IW",
+     "year": 2017,
+     "journal": "J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Ingestion of 40 g protein before sleep increases myofibrillar protein synthesis rates during overnight sleep.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28536184",
+     "doi": "10.1152/ajpendo.00273.2016",
+     "title": "Presleep dietary protein-derived amino acids are incorporated in myofibrillar protein during postexercise overnight recovery",
+     "first_author": "Trommelen J",
+     "year": 2018,
+     "journal": "Am J Physiol Endocrinol Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the ingestion of 30 g casein protein with or without additional free leucine before sleep does not increase muscle protein synthesis rates during postexercise overnight recovery",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17240782",
+     "doi": "10.1123/ijsnem.16.5.494",
+     "title": "The effect of whey isolate and resistance training on strength, body composition, and plasma glutamine",
+     "first_author": "Cribb PJ",
+     "year": 2006,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The WI group achieved a significantly greater gain (P < 0.01) in lean mass than the C group (5.0 +/- 0.3 vs. 0.8 +/- 0.4 kg for WI and C, respectively)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24149728",
+     "doi": null,
+     "title": "The Effects of Pre- and Post-Exercise Whey vs. Casein Protein Consumption on Body Composition and Performance Measures in Collegiate Female Athletes",
+     "first_author": "Wilborn CD",
+     "year": 2013,
+     "journal": "J Sports Sci Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There does not appear to be a difference in the performance- enhancing effects between whey and casein proteins.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43251711",
+     "doi": "10.1080/15502783.2026.2780120",
+     "title": "Effects of whey protein compared with other protein sources on body composition in physically active adults: a systematic review and meta-analysis",
+     "first_author": "Ebrahimi D",
+     "year": 2026,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Whey protein supplementation may not improve body composition differently in physically active adults compared with other protein sources.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25923482",
+     "doi": "10.1007/s12603-015-0442-y",
+     "title": "Effect of cysteine-rich whey protein (immunocal®) supplementation in combination with resistance training on muscle strength and lean body mass in non-frail elderly subjects: a randomized, double-blind controlled study",
+     "first_author": "Karelis AD",
+     "year": 2015,
+     "journal": "J Nutr Health Aging",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant changes were found between pre-and-post intervention in both groups for total LBM.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10838463",
+     "doi": "10.1159/000012817",
+     "title": "Effect of a hypocaloric diet, increased protein intake and resistance training on lean mass gains and fat mass loss in overweight police officers",
+     "first_author": "Demling RH",
+     "year": 2000,
+     "journal": "Ann Nutr Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "gains of 4 +/- 1.4 and 2 +/- 0.7 kg in the casein and whey groups, respectively",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28422532",
+     "doi": "10.1123/ijsnem.2016-0333",
+     "title": "Effects of Postexercise Protein Intake on Muscle Mass and Strength During Resistance Training: Is There an Optimal Ratio Between Fast and Slow Proteins?",
+     "first_author": "Fabre M",
+     "year": 2017,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the RT-induced changes in lean body mass (p < .01), dynamic (p < .01), and isometric muscle strength (p < .05) increased similarly in all experimental groups",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42625626",
+     "doi": "10.3389/fnut.2026.1860234",
+     "title": "Dose-structure-population interactions of protein supplementation combined with resistance training on body composition: a Bayesian network meta-analysis with dose-response modeling",
+     "first_author": "Li Y",
+     "year": 2026,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "casein showed a smaller but statistically credible increase in LBM (+0.92 kg; 95% CrI: 0.18–1.66; 95% PrI: −0.55 to 2.39)",
+     "funding_or_coi": "The authors report no conflicts."
+    },
+    {
+     "pmid": "41470822",
+     "doi": "10.3390/nu17243877",
+     "title": "Effects of Supplementation with Milk Proteins on Body Composition and Anthropometric Parameters: A Systematic Review and Dose-Response Meta-Analysis",
+     "first_author": "Mohammadi S",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "MP supplementation substantially increased lean body mass (LBM) (weighted mean difference (WMD): 0.41 kg; 95% CI: 0.19, 0.62; p < 0.001)",
+     "funding_or_coi": "No outside funding. Some authors have ties to the supplement industry."
+    },
+    {
+     "pmid": "36686220",
+     "doi": "10.1080/15502783.2023.2166366",
+     "title": "Pre-sleep protein supplementation in professional cyclists during a training camp: a three-arm randomized controlled trial",
+     "first_author": "Valenzuela PL",
+     "year": 2023,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Protein supplementation, whether administered before sleep or earlier in the day, exerts no beneficial effects during a short-term strenuous training period in professional cyclists",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Protein powder as a whole does add a little: about 0.7 lb (0.3 kg) of lean mass in lifters across 49 trials of all kinds of protein. Only 3 of the groups in that review took casein, so the number can't be credited to it. A review of bedtime protein also says it can help young men who lift, but warns that the groups ate different amounts of protein.",
+   "counter_sources": [
+    {
+     "pmid": "28698222",
+     "doi": "10.1136/bjsports-2017-097608",
+     "title": "A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults",
+     "first_author": "Morton RW",
+     "year": 2018,
+     "journal": "Br J Sports Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "FFM (0.30 kg (0.09, 0.52))",
+     "funding_or_coi": "A 2020 correction disclosed that an author sat on the advisory board of Dymatize, a protein powder brand."
+    },
+    {
+     "pmid": "32811763",
+     "doi": "10.1016/j.jsams.2020.07.016",
+     "title": "Effects of pre-sleep protein consumption on muscle-related outcomes - A systematic review",
+     "first_author": "Reis CEG",
+     "year": 2021,
+     "journal": "J Sci Med Sport",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "These conclusions need to be taken with caution due to uneven protein intakes between experimental groups.",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "25926415",
+     "who": "Snijders 2015",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31240303",
+     "who": "Knuiman 2019",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25057266",
+     "who": "Babault 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "19106243",
+     "who": "Verdijk 2009",
+     "result": "none"
+    },
+    {
+     "pmid": "25409324",
+     "who": "Ormsbee 2015 (same trial as Figueroa 2014, PMID 24300595)",
+     "result": "none"
+    },
+    {
+     "pmid": "31525168",
+     "who": "Jonvik 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "32498755",
+     "who": "Dulac 2021",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "muscle-strength",
+   "claim": "Muscle Strength",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "neutral",
+   "studies": 7,
+   "studies_basis": "Counted by hand: trials of at least 4 weeks that compared casein with a drink or capsule without protein in people who trained, and measured strength. 1 found more strength, 1 found it on some tests only, and 5 found no gain. In one of those five, one leg test slightly favored the drink without protein.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "The studies disagree. 5 of 7 trials found no extra strength, one was a clear win and one was split. The clear win gave casein every night for 12 weeks, and that group also ate more protein in total than the placebo group. Whey rates a step higher because its pooled gain, though small, is clear.",
+   "safety_label": null,
+   "effect_number": "Snijders 2015, summed one-rep maxes: +164 vs +130 kg after 12 weeks. Babault 2014, leg extension max: 86.6 to 98.9 kg with casein, 87.7 to 104.8 kg with placebo.",
+   "real_life": "In the one clear win, young men added about 362 lb (164 kg) to their lifts put together, against 287 lb (130 kg) on placebo. In a similar trial with smaller doses, the placebo group gained just as much.",
+   "groups": [
+    {
+     "group": "Bedtime or earlier in the day",
+     "finding": "No difference. In two small trials of 13 men each, over 8 and 10 weeks, lifts went up the same whichever time of day the casein was taken. One of them used a mostly casein blend (82%)."
+    },
+    {
+     "group": "Against the same amount of another protein",
+     "finding": "Mostly even. Four trials found casein matched whey or a faster milk protein, though in one of them the slow drink was a milk protein mix (80% casein). Whey came out ahead in two, one of them in 13 bodybuilders. Hydrolyzed casein came out ahead in one trial of police officers on a diet."
+    },
+    {
+     "group": "When total protein for the day was matched",
+     "finding": "Not tested against a drink without protein. In the trial with the clear win, one group ate more protein in total: about 0.86 g per lb a day against 0.59 (1.9 vs 1.3 g/kg)."
+    },
+    {
+     "group": "In people already eating plenty (about 0.7 g per lb, 1.6 g/kg)",
+     "finding": "Not tested over weeks of lifting. For the next morning, 40 g at bedtime didn't lift bench press or squat in 18 trained men who already ate plenty."
+    },
+    {
+     "group": "Older adults",
+     "finding": "Two trials in men around 70 found no extra strength."
+    }
+   ],
+   "dose": "20 to 41 g a day in most trials",
+   "duration": "4 to 12 weeks",
+   "plain_english": "Don't count on casein for bigger lifts. One trial found a clear gain, but in five of seven trials, people on casein got no stronger than people on a drink without protein. Your training does nearly all the work here.",
+   "sources": [
+    {
+     "pmid": "25926415",
+     "doi": "10.3945/jn.114.208371",
+     "title": "Protein Ingestion before Sleep Increases Muscle Mass and Strength Gains during Prolonged Resistance-Type Exercise Training in Healthy Young Men",
+     "first_author": "Snijders T",
+     "year": 2015,
+     "journal": "J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Muscle strength increased after resistance exercise training to a significantly greater extent in the protein-supplemented (PRO) group than in the placebo-supplemented (PLA) group (+164 ± 11 kg and +130 ± 9 kg, respectively; P < 0.001).",
+     "funding_or_coi": "The same group's later review lists bedtime-protein grants from GlaxoSmithKline and Top Institute Food and Nutrition, and author ties to FrieslandCampina, Nutricia and PepsiCo."
+    },
+    {
+     "pmid": "40353739",
+     "doi": "10.1080/15502783.2025.2505184",
+     "title": "Pre-sleep casein ingestion with probiotic strains improves anaerobic power and lower-body-specific strength and power performance in soccer players",
+     "first_author": "Sadeghi R",
+     "year": 2025,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "APT-180°/s (ext) significantly increased in CAS ( p = 0.008) and PRO+CAS ( p = 0.003) compared to PLA",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25057266",
+     "doi": "10.1186/1550-2783-11-36",
+     "title": "Effects of soluble milk protein or casein supplementation on muscle fatigue following resistance training program: a randomized, double-blind, and placebo-controlled study",
+     "first_author": "Babault N",
+     "year": 2014,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Increases in maximal muscle power, strength, endurance and thickness were not statistically different between groups.",
+     "funding_or_coi": "Paid for by Lactalis, the dairy company that made the casein. Two authors worked there."
+    },
+    {
+     "pmid": "19106243",
+     "doi": "10.3945/ajcn.2008.26626",
+     "title": "Protein supplementation before and after exercise does not further augment skeletal muscle hypertrophy after resistance training in elderly men",
+     "first_author": "Verdijk LB",
+     "year": 2009,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The 1RM strength increased approximately 25-35% in both groups (P < 0.001).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24300595",
+     "doi": "10.1093/ajh/hpt224",
+     "title": "Effects of milk proteins and combined exercise training on aortic hemodynamics and arterial stiffness in young obese women with high blood pressure",
+     "first_author": "Figueroa A",
+     "year": 2014,
+     "journal": "Am J Hypertens",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Upper- (approximately 22.2%) and lower-body 1-RM (approximately 44.0%) increased similarly in all groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32498755",
+     "doi": "10.1017/s0007114520001932",
+     "title": "Effects of slow- v. fast-digested protein supplementation combined with mixed power training on muscle function and functional capacities in older men",
+     "first_author": "Dulac MC",
+     "year": 2021,
+     "journal": "Br J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Importantly, no difference between groups was observed following the MPT.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31525168",
+     "doi": "10.1249/mss.0000000000002028",
+     "title": "Protein Supplementation Does Not Augment Adaptations to Endurance Exercise Training",
+     "first_author": "Jonvik KL",
+     "year": 2019,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "without any differences between treatment (time–treatment interactions, P > 0.58 for all)",
+     "funding_or_coi": "Dutch government funding. Authors have ties to the dairy company FrieslandCampina."
+    },
+    {
+     "pmid": "29764464",
+     "doi": "10.1186/s12970-018-0228-9",
+     "title": "Daytime and nighttime casein supplements similarly increase muscle size and strength in response to resistance training earlier in the day: a preliminary investigation",
+     "first_author": "Joy JM",
+     "year": 2018,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "with no difference between groups in any variable (p > 0.05)",
+     "funding_or_coi": "Funded by Dymatize and FrieslandCampina, which sell protein. Several authors worked for or were paid by them."
+    },
+    {
+     "pmid": "19628107",
+     "doi": "10.1016/j.nutres.2009.03.008",
+     "title": "Time-divided ingestion pattern of casein-based protein supplement stimulates an increase in fat-free body mass during resistance training in young untrained men",
+     "first_author": "Burk A",
+     "year": 2009,
+     "journal": "Nutr Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "with no differences between the supplementation regimens",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24149728",
+     "doi": null,
+     "title": "The Effects of Pre- and Post-Exercise Whey vs. Casein Protein Consumption on Body Composition and Performance Measures in Collegiate Female Athletes",
+     "first_author": "Wilborn CD",
+     "year": 2013,
+     "journal": "J Sports Sci Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There does not appear to be a difference in the performance- enhancing effects between whey and casein proteins.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28422532",
+     "doi": "10.1123/ijsnem.2016-0333",
+     "title": "Effects of Postexercise Protein Intake on Muscle Mass and Strength During Resistance Training: Is There an Optimal Ratio Between Fast and Slow Proteins?",
+     "first_author": "Fabre M",
+     "year": 2017,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "increased similarly in all experimental groups",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17240782",
+     "doi": "10.1123/ijsnem.16.5.494",
+     "title": "The effect of whey isolate and resistance training on strength, body composition, and plasma glutamine",
+     "first_author": "Cribb PJ",
+     "year": 2006,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The WI group also achieved significantly greater (P < 0.05) improvements in strength compared to the C group in each assessment of strength.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10838463",
+     "doi": "10.1159/000012817",
+     "title": "Effect of a hypocaloric diet, increased protein intake and resistance training on lean mass gains and fat mass loss in overweight police officers",
+     "first_author": "Demling RH",
+     "year": 2000,
+     "journal": "Ann Nutr Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Mean increase in strength for chest, shoulder and legs was 59 +/- 9% for casein and 29 +/- 9% for whey, a significant group difference.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25923482",
+     "doi": "10.1007/s12603-015-0442-y",
+     "title": "Effect of cysteine-rich whey protein (immunocal®) supplementation in combination with resistance training on muscle strength and lean body mass in non-frail elderly subjects: a randomized, double-blind controlled study",
+     "first_author": "Karelis AD",
+     "year": 2015,
+     "journal": "J Nutr Health Aging",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "significant additional increases were observed in muscle strength with the addition of a cysteine-rich whey protein (Immunocal®) versus casein",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35599912",
+     "doi": "10.1080/15502783.2022.2036451",
+     "title": "Pre-sleep protein supplementation after an acute bout of evening resistance exercise does not improve next day performance or recovery in resistance trained men",
+     "first_author": "Ormsbee MJ",
+     "year": 2022,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "pre-sleep PRO did not further improve next morning muscle damage biomarkers or maximal strength performance in resistance trained men compared to a non-caloric PLA",
+     "funding_or_coi": "Funded by Dymatize, a protein powder brand."
+    }
+   ],
+   "counter_evidence": "Across 49 trials of all kinds of protein powder, lifters added about 5 lb (2.5 kg) more to their one-rep max. Only 3 of the groups in that review took casein, so that gain can't be credited to it. A 2024 review of 116 trials also ranked protein at night first for strength, but it asked for trials that compare times of day directly, and the ones we found with casein showed no difference.",
+   "counter_sources": [
+    {
+     "pmid": "28698222",
+     "doi": "10.1136/bjsports-2017-097608",
+     "title": "A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults",
+     "first_author": "Morton RW",
+     "year": 2018,
+     "journal": "Br J Sports Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "strength-one-repetition-maximum (2.49 kg (0.64, 4.33))",
+     "funding_or_coi": "A 2020 correction disclosed that an author sat on the advisory board of Dymatize, a protein powder brand."
+    },
+    {
+     "pmid": "38039960",
+     "doi": "10.1123/ijsnem.2023-0118",
+     "title": "Effects of Timing and Types of Protein Supplementation on Improving Muscle Mass, Strength, and Physical Performance in Adults Undergoing Resistance Training: A Network Meta-Analysis",
+     "first_author": "Zhou HH",
+     "year": 2024,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Future randomized controlled trials that directly compare the effects of protein timing or types are needed.",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "25926415",
+     "who": "Snijders 2015",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40353739",
+     "who": "Sadeghi 2025 (same trial as Imanian 2024, PMID 39039903)",
+     "result": "split"
+    },
+    {
+     "pmid": "25057266",
+     "who": "Babault 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "19106243",
+     "who": "Verdijk 2009",
+     "result": "none"
+    },
+    {
+     "pmid": "25409324",
+     "who": "Ormsbee 2015 (same trial as Figueroa 2014, PMID 24300595)",
+     "result": "none"
+    },
+    {
+     "pmid": "32498755",
+     "who": "Dulac 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "31525168",
+     "who": "Jonvik 2019",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "recovery",
+   "claim": "Recovery",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 7,
+   "studies_basis": "Counted by hand: trials that gave casein or a drink without protein (or nothing) after hard exercise and measured strength, jumps, sprints or how recovered people felt. 1 clear win, 2 with a win on some tests only, 4 with none.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Any gain looks small. The seven trials point different ways and each had 39 people or fewer. The best result came from 10 soccer players, and one of the partial wins had no placebo drink at all.",
+   "safety_label": null,
+   "effect_number": "Abbott 2019, jump height 12 h after a match: -1.6% with casein vs -6.6% with carbs. Apweiler 2018, leg strength 24 h after: -8.5% vs -13.0%, no clear difference.",
+   "real_life": "The morning after a night match, 10 pro soccer players jumped about 2% below normal with casein and about 7% below with carbs. A bigger trial of 39 people found no clear gap.",
+   "groups": [
+    {
+     "group": "After a match",
+     "finding": "The best case. Pro players who had 40 g before bed got their jump back faster. Their food was only tracked, and carbs were the comparison."
+    },
+    {
+     "group": "After lifting",
+     "finding": "Weak. In 18 trained men, bench press and squat the next morning were the same with or without 40 g at bedtime. In 15 others, legs tested the same but casein users felt a bit more recovered."
+    },
+    {
+     "group": "Bedtime or earlier in the day",
+     "finding": "No difference. Soccer players did as well with 30 g right after training as with 30 g before bed, and cyclists did as well with it in the afternoon."
+    },
+    {
+     "group": "Against the same amount of another protein",
+     "finding": "Even in one trial of 9 people, where next-day performance was the same with casein, whey or carbs."
+    },
+    {
+     "group": "When total protein for the day was matched",
+     "finding": "Not tested against a drink without protein. Two trials moved the same casein to a different time of day, and it made no difference."
+    },
+    {
+     "group": "In people already eating plenty (about 0.7 g per lb, 1.6 g/kg)",
+     "finding": "No help. Trained men who already ate about this much, and cyclists eating over 1.1 g per lb (2.5 g/kg), recovered the same without it."
+    }
+   ],
+   "dose": "30 to 40 g, usually before bed",
+   "duration": "One night in most trials",
+   "plain_english": "Casein before bed might help you bounce back after a brutal session, but most trials didn't see it. The good result everyone quotes is from 10 soccer players after a night match. If you already eat plenty of protein, don't expect to feel a difference.",
+   "sources": [
+    {
+     "pmid": "30204517",
+     "doi": "10.1123/ijspp.2018-0385",
+     "title": "Presleep Casein Protein Ingestion: Acceleration of Functional Recovery in Professional Soccer Players",
+     "first_author": "Abbott W",
+     "year": 2019,
+     "journal": "Int J Sports Physiol Perform",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Presleep CP accelerates functional recovery in professional soccer players",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41470882",
+     "doi": "10.3390/nu17243938",
+     "title": "Casein Supplementation Timing and Exercise Performance in Soccer Players: Pre-Sleep vs. Post-Exercise Intake-A Randomized Controlled Trial",
+     "first_author": "Bayrakdaroğlu S",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "revealed no statistically significant differences across all measured parameters (p > 0.05 for all)",
+     "funding_or_coi": "The authors report no conflicts. The comparison group got no drink at all."
+    },
+    {
+     "pmid": "33810526",
+     "doi": "10.3390/sports9040044",
+     "title": "The Acute Effects of a Relative Dose of Pre-Sleep Protein on Recovery Following Evening Resistance Exercise in Active Young Men",
+     "first_author": "Costa JV",
+     "year": 2021,
+     "journal": "Sports (Basel)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Values of peak torque and average power were similar between all supplement groups",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30597848",
+     "doi": "10.3390/sports7010005",
+     "title": "Pre-Bed Casein Protein Supplementation Does Not Enhance Acute Functional Recovery in Physically Active Males and Females When Exercise is Performed in the Morning",
+     "first_author": "Apweiler E",
+     "year": 2018,
+     "journal": "Sports (Basel)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "pre-bed supplementation with ~40 g of CP is no more beneficial than CON for accelerating the recovery following muscle-damaging exercise",
+     "funding_or_coi": "No outside funding."
+    },
+    {
+     "pmid": "35599912",
+     "doi": "10.1080/15502783.2022.2036451",
+     "title": "Pre-sleep protein supplementation after an acute bout of evening resistance exercise does not improve next day performance or recovery in resistance trained men",
+     "first_author": "Ormsbee MJ",
+     "year": 2022,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There were no significant differences between the groups in next morning performance or muscle damage biomarkers.",
+     "funding_or_coi": "Funded by Dymatize, a protein powder brand."
+    },
+    {
+     "pmid": "42413910",
+     "doi": "10.1123/ijsnem.2025-0205",
+     "title": "Presleep Whey but Not Casein Protein Ingestion Improves Sleep Quality After Resistance Exercise When Compared With an Isocaloric Control in Resistance Trained Individuals",
+     "first_author": "Aussieker T",
+     "year": 2026,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no differences in heart rate variability variables, gastrointestinal symptoms, and exercise performance between treatments (all p > .05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36686220",
+     "doi": "10.1080/15502783.2023.2166366",
+     "title": "Pre-sleep protein supplementation in professional cyclists during a training camp: a three-arm randomized controlled trial",
+     "first_author": "Valenzuela PL",
+     "year": 2023,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No significant between-group differences were found for any of the analyzed outcomes (all p > 0.05).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": null,
+   "counter_sources": [],
+   "counted_trials": [
+    {
+     "pmid": "30204517",
+     "who": "Abbott 2019",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41470882",
+     "who": "Bayrakdaroğlu 2025",
+     "result": "split"
+    },
+    {
+     "pmid": "33810526",
+     "who": "Costa 2021",
+     "result": "split"
+    },
+    {
+     "pmid": "30597848",
+     "who": "Apweiler 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "35599912",
+     "who": "Ormsbee 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "42413910",
+     "who": "Aussieker 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "36686220",
+     "who": "Valenzuela 2023",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "muscle-soreness",
+   "claim": "Muscle Soreness",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 8,
+   "studies_basis": "Counted by hand: trials that gave casein or a drink without protein around hard exercise and rated soreness. 1 found less soreness, 1 found it on a pressure test but not on ratings, and 6 found none. One of the six used hydrolyzed casein. Soreness there rose clearly on carbs and not on casein, but the summary doesn't show that the two drinks differed.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "6 of 8 trials found no less soreness than with a drink without protein. The one clear win was in 10 soccer players.",
+   "safety_label": null,
+   "effect_number": "Abbott 2019, 12 h after a match: 42 vs 72 mm on a soreness scale. Apweiler 2018, 24 h after drop jumps: 92 vs 90 mm; at 48 h, 90 vs 80 mm.",
+   "real_life": "In the largest trial, 39 people were just as sore a day after jumping workouts, whether they'd had casein or carbs.",
+   "groups": [
+    {
+     "group": "Against the same amount of another protein",
+     "finding": "In one trial of 10 men, soreness was lower with whey than with casein or a drink without protein. In another, of 9 people, whey beat the drink without protein and casein didn't."
+    },
+    {
+     "group": "When total protein for the day was matched",
+     "finding": "Not tested against a drink without protein."
+    },
+    {
+     "group": "In people already eating plenty (about 0.7 g per lb, 1.6 g/kg)",
+     "finding": "No help. In 18 trained men who already ate about this much, leg soreness the next morning wasn't clearly different. Pro cyclists eating over 1.1 g per lb (2.5 g/kg) were just as sore over a 6-day camp."
+    }
+   ],
+   "dose": "About 40 g before bed in most trials",
+   "duration": "One night in most trials, up to 6 days",
+   "plain_english": "Casein probably won't make you less sore. One small trial in soccer players found a big drop, but most others found nothing. If soreness is your reason to buy, save your money.",
+   "sources": [
+    {
+     "pmid": "30204517",
+     "doi": "10.1123/ijspp.2018-0385",
+     "title": "Presleep Casein Protein Ingestion: Acceleration of Functional Recovery in Professional Soccer Players",
+     "first_author": "Abbott W",
+     "year": 2019,
+     "journal": "Int J Sports Physiol Perform",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "was most likely greater in CON versus CP at 12 h postmatch (72; ±17 vs 42; ±20 mm)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30597848",
+     "doi": "10.3390/sports7010005",
+     "title": "Pre-Bed Casein Protein Supplementation Does Not Enhance Acute Functional Recovery in Physically Active Males and Females When Exercise is Performed in the Morning",
+     "first_author": "Apweiler E",
+     "year": 2018,
+     "journal": "Sports (Basel)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Subjective muscle soreness increased post-exercise, but no group differences were present at 24 h (CP: 92 ± 31 mm vs. CON: 90 ± 46 mm) or 48 h (CP: 90 ± 44 mm vs. CON: 80 ± 58 mm)",
+     "funding_or_coi": "No outside funding."
+    },
+    {
+     "pmid": "33810526",
+     "doi": "10.3390/sports9040044",
+     "title": "The Acute Effects of a Relative Dose of Pre-Sleep Protein on Recovery Following Evening Resistance Exercise in Active Young Men",
+     "first_author": "Costa JV",
+     "year": 2021,
+     "journal": "Sports (Basel)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No main effects of supplement were seen in measures of perceived soreness, or fatigue",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34201617",
+     "doi": "10.3390/nu13072153",
+     "title": "Casein and Whey Protein in the Breast Milk Ratio: Could It Promote Protein Metabolism Enhancement in Physically Active Adults?",
+     "first_author": "Martinez Galan BS",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The DOMS was significantly lower for WP, WP/CAS and CAS/WP compared to the CAS and PLA treatments.",
+     "funding_or_coi": "Brazilian public research money."
+    },
+    {
+     "pmid": "36686220",
+     "doi": "10.1080/15502783.2023.2166366",
+     "title": "Pre-sleep protein supplementation in professional cyclists during a training camp: a three-arm randomized controlled trial",
+     "first_author": "Valenzuela PL",
+     "year": 2023,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "post hoc analyses revealed no specific between-group differences",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19478339",
+     "doi": "10.1123/ijsnem.19.2.136",
+     "title": "Carbohydrate and protein hydrolysate coingestions improvement of late-exercise time-trial performance",
+     "first_author": "Saunders MJ",
+     "year": 2009,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Plasma CK levels and muscle-soreness ratings increased significantly after the CHO trial",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42413910",
+     "doi": "10.1123/ijsnem.2025-0205",
+     "title": "Presleep Whey but Not Casein Protein Ingestion Improves Sleep Quality After Resistance Exercise When Compared With an Isocaloric Control in Resistance Trained Individuals",
+     "first_author": "Aussieker T",
+     "year": 2026,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "WHEY led to a significant reduction in delayed onset of muscle soreness 12 and 24 hr posttraining when compared with CON (p < .05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35599912",
+     "doi": "10.1080/15502783.2022.2036451",
+     "title": "Pre-sleep protein supplementation after an acute bout of evening resistance exercise does not improve next day performance or recovery in resistance trained men",
+     "first_author": "Ormsbee MJ",
+     "year": 2022,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There were no significant differences between the groups in next morning performance or muscle damage biomarkers.",
+     "funding_or_coi": "Funded by Dymatize, a protein powder brand."
+    }
+   ],
+   "counter_evidence": null,
+   "counter_sources": [],
+   "counted_trials": [
+    {
+     "pmid": "30204517",
+     "who": "Abbott 2019",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33810526",
+     "who": "Costa 2021",
+     "result": "split"
+    },
+    {
+     "pmid": "30597848",
+     "who": "Apweiler 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "35599912",
+     "who": "Ormsbee 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "42413910",
+     "who": "Aussieker 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "34201617",
+     "who": "Martinez Galan 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "36686220",
+     "who": "Valenzuela 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "19478339",
+     "who": "Saunders 2009 (hydrolyzed casein)",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "endurance",
+   "claim": "Endurance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 8,
+   "studies_basis": "Counted by hand: trials that compared casein with a drink without protein and measured a time trial, a run to exhaustion or VO2max. 4 gave it daily for 6 days to 12 weeks, and 4 put it in a drink taken during or between efforts (3 of those used hydrolyzed casein). None was a clear win, 3 were split and 5 found nothing.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Not one of the 8 trials found a clear gain in performance. Three found something on one test or in one group only. In one of those, male runners were 2.8% slower with casein.",
+   "safety_label": null,
+   "effect_number": "Knuiman 2019: VO2max 49.9 to 55.4 vs 50.8 to 53.9 mL/kg/min, with no gain in performance. Jonvik 2019, 10 km cycling: 1070 to 904 s vs 1045 to 913 s, no clear difference. Saunders 2009, 60 km ride: 134.4 vs 135.0 min.",
+   "real_life": "After 12 weeks of training, both groups cut their 10 km ride from about 17.5 minutes to about 15. Casein added nothing you could count on.",
+   "groups": [
+    {
+     "group": "Daily use while you train",
+     "finding": "Four trials, no faster times. One found that fitness on a lab test (VO2max) rose more with casein. A larger one didn't."
+    },
+    {
+     "group": "In your drink during exercise",
+     "finding": "Three of these four trials used hydrolyzed casein. Added to carbs, it made riders less than a minute faster over the last 20 km of a 60 km ride in one, and did nothing in another. On an empty stomach, women cyclists did a bit better on it than on water and male runners did worse. In the fourth, plain casein with carbs was no better than carbs alone."
+    },
+    {
+     "group": "Against the same amount of another protein",
+     "finding": "After sweating in the heat, soldiers finished a 1.5-mile run sooner when they'd had whey than when they'd had casein. In cyclists, neither one beat carbs alone."
+    },
+    {
+     "group": "When total protein for the day was matched",
+     "finding": "Not tested against a drink without protein. Two trials swapped casein for the same calories from carbs, and times didn't improve."
+    },
+    {
+     "group": "In people already eating plenty (about 0.7 g per lb, 1.6 g/kg)",
+     "finding": "Pro cyclists already eating over 1.1 g per lb (2.5 g/kg) got no benefit in a 6-day camp."
+    }
+   ],
+   "dose": "20 to 41 g a day, or about 15 g an hour during exercise",
+   "duration": "One session, or 6 days to 12 weeks",
+   "plain_english": "Casein won't make you faster. Eight trials in runners, cyclists, soccer players and soldiers found no clear gain in performance. For long sessions, carbs are the fuel that matters.",
+   "sources": [
+    {
+     "pmid": "31525168",
+     "doi": "10.1249/mss.0000000000002028",
+     "title": "Protein Supplementation Does Not Augment Adaptations to Endurance Exercise Training",
+     "first_author": "Jonvik KL",
+     "year": 2019,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "these adaptations were not further augmented by supplementing ~30 g of protein after exercise and before sleep",
+     "funding_or_coi": "Dutch government funding. Authors have ties to the dairy company FrieslandCampina."
+    },
+    {
+     "pmid": "31240303",
+     "doi": "10.1093/ajcn/nqz093",
+     "title": "Protein supplementation elicits greater gains in maximal oxygen uptake capacity and stimulates lean mass accretion during prolonged endurance training: a double-blind randomized controlled trial",
+     "first_author": "Knuiman P",
+     "year": 2019,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "did not improve skeletal muscle oxidative capacity and endurance performance during 10 wk of endurance training in healthy, young males",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39039903",
+     "doi": "10.1080/15502783.2024.2382165",
+     "title": "The effect of probiotics and casein supplementation on aerobic capacity parameters of male soccer players",
+     "first_author": "Imanian B",
+     "year": 2024,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "CAS and PLA ( p = 0.65), CAS and PRO+CAS ( p = 0.73) in TTE",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36686220",
+     "doi": "10.1080/15502783.2023.2166366",
+     "title": "Pre-sleep protein supplementation in professional cyclists during a training camp: a three-arm randomized controlled trial",
+     "first_author": "Valenzuela PL",
+     "year": 2023,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "exerts no beneficial effects during a short-term strenuous training period in professional cyclists, who naturally consume a high-protein diet",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19478339",
+     "doi": "10.1123/ijsnem.19.2.136",
+     "title": "Carbohydrate and protein hydrolysate coingestions improvement of late-exercise time-trial performance",
+     "first_author": "Saunders MJ",
+     "year": 2009,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Mean 60-km times were 134.4 +/- 4.6 and 135.0 +/- 4.0 min for CHO+ProH and CHO beverages, respectively.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25941925",
+     "doi": "10.1055/s-0034-1398647",
+     "title": "Whey or Casein Hydrolysate with Carbohydrate for Metabolism and Performance in Cycling",
+     "first_author": "Oosthuyse T",
+     "year": 2015,
+     "journal": "Int J Sports Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "neither protein hydrolysate enhanced time trial performance when compared with carbohydrate-only",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33927115",
+     "doi": "10.1519/jsc.0000000000004046",
+     "title": "Carbohydrate-Restricted Exercise With Protein Increases Self-Selected Training Intensity in Female Cyclists but Not Male Runners and Cyclists",
+     "first_author": "Oosthuyse T",
+     "year": 2021,
+     "journal": "J Strength Cond Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "TT performance with protein vs. placebo ingestion was modestly compromised in runners (-2.8% [95% CI ± 2.2%], p = 0.0018)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37892449",
+     "doi": "10.3390/nu15204374",
+     "title": "Isolate Whey Protein Promotes Fluid Balance and Endurance Capacity Better Than Isolate Casein and Carbohydrate-Electrolyte Solution in a Warm, Humid Environment",
+     "first_author": "Gholizadeh M",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No significant differences were observed between CE and CEC trials (p = 0.215).",
+     "funding_or_coi": "No outside funding."
+    }
+   ],
+   "counter_evidence": null,
+   "counter_sources": [],
+   "counted_trials": [
+    {
+     "pmid": "31240303",
+     "who": "Knuiman 2019",
+     "result": "split"
+    },
+    {
+     "pmid": "19478339",
+     "who": "Saunders 2009",
+     "result": "split"
+    },
+    {
+     "pmid": "33927115",
+     "who": "Oosthuyse 2021",
+     "result": "split"
+    },
+    {
+     "pmid": "31525168",
+     "who": "Jonvik 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "39039903",
+     "who": "Imanian 2024 (same trial as Sadeghi 2025, PMID 40353739)",
+     "result": "none"
+    },
+    {
+     "pmid": "36686220",
+     "who": "Valenzuela 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "25941925",
+     "who": "Oosthuyse 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "37892449",
+     "who": "Gholizadeh 2023",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "body-fat",
+   "claim": "Body Fat",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 6,
+   "studies_basis": "Counted by hand: trials of at least 4 weeks (the longest ran 12) that compared casein with carbs or a placebo and measured body fat. 2 found more fat lost, 4 didn't. One of the two wins (Claessens 2009) reports casein and whey users together. The pooled number is from a 2025 review.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": "Tony's call (2026-12-31), from the grade review of the 38. The rules give a C. Don't move it back in a later check.",
+   "grade_reason": "The B comes from trials of whey, casein and milk protein taken together. Casein alone looks weaker: 4 of 6 trials found no extra fat loss, and the pooled result is almost exactly zero.",
+   "safety_label": null,
+   "effect_number": "Pooled, casein groups only: fat mass -0.06 kg (95% CI -0.69 to 0.55; 12 comparisons, some against whey). Knuiman 2019: -1.2 vs -0.2 kg over 10 weeks.",
+   "real_life": "For casein alone, the average difference is about 0.1 lb (0.06 kg), which you wouldn't notice. In the best trial, casein users lost about 2 lb (1 kg) more fat over 10 weeks of endurance training.",
+   "groups": [
+    {
+     "group": "Added or swapped",
+     "finding": "Swapped. All six compared casein with a carb drink of similar calories, so this shows what happens when protein replaces carbs."
+    },
+    {
+     "group": "After losing weight",
+     "finding": "People who had just finished a strict diet kept off about 4.9 lb (2.2 kg) more fat over 12 weeks with 50 g a day of casein or whey than with carbs."
+    },
+    {
+     "group": "Against the same amount of another protein",
+     "finding": "No steady winner against whey. Casein users lost less fat than whey users in one trial of 13 bodybuilders. In police officers on a diet, hydrolyzed casein did better than hydrolyzed whey."
+    },
+    {
+     "group": "When total protein for the day was matched",
+     "finding": "When trained people took 54 g in the morning or in the evening, fat didn't change either way."
+    },
+    {
+     "group": "In people already eating plenty (about 0.7 g per lb, 1.6 g/kg)",
+     "finding": "Not tested against a drink without protein. Trained people who added 54 g a day, reaching about 1.1 g per lb (2.4 g/kg), didn't lose or gain fat over 8 weeks."
+    }
+   ],
+   "dose": "20 to 54 g a day",
+   "duration": "4 to 12 weeks",
+   "plain_english": "Milk proteins as a group can help you lose a little fat when they replace other calories. Casein by itself hasn't clearly done that: in most trials people lost the same amount with it as without it. The good news is that a shake at night didn't add fat in these trials either.",
+   "sources": [
+    {
+     "pmid": "31240303",
+     "doi": "10.1093/ajcn/nqz093",
+     "title": "Protein supplementation elicits greater gains in maximal oxygen uptake capacity and stimulates lean mass accretion during prolonged endurance training: a double-blind randomized controlled trial",
+     "first_author": "Knuiman P",
+     "year": 2019,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "10 wk (-1.2 ± 0.4 vs -0.2 ± 0.2 kg; P < 0.05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19153580",
+     "doi": "10.1038/ijo.2008.278",
+     "title": "The effect of a low-fat, high-protein or high-carbohydrate ad libitum diet on weight loss maintenance and metabolic risk factors",
+     "first_author": "Claessens M",
+     "year": 2009,
+     "journal": "Int J Obes (Lond)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Subjects in the HP diet group showed significantly better weight maintenance after weight loss (2.3 kg difference, P=0.04) and fat mass reduction (2.2 kg difference, P=0.02) than subjects in the HC group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31525168",
+     "doi": "10.1249/mss.0000000000002028",
+     "title": "Protein Supplementation Does Not Augment Adaptations to Endurance Exercise Training",
+     "first_author": "Jonvik KL",
+     "year": 2019,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There was a significant decrease in total fat mass over time (P = 0.002), with no differences between PLA and PRO",
+     "funding_or_coi": "Dutch government funding. Authors have ties to the dairy company FrieslandCampina."
+    },
+    {
+     "pmid": "20377924",
+     "doi": "10.1017/s0007114510000991",
+     "title": "Effects of whey protein isolate on body composition, lipids, insulin and glucose in overweight and obese individuals",
+     "first_author": "Pal S",
+     "year": 2010,
+     "journal": "Br J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Subjects supplemented with whey protein had no significant change in body composition or serum glucose at 12 weeks compared with the control or casein group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25409324",
+     "doi": "10.1139/apnm-2014-0256",
+     "title": "The influence of nighttime feeding of carbohydrate or protein combined with exercise training on appetite and cardiometabolic risk in young obese women",
+     "first_author": "Ormsbee MJ",
+     "year": 2015,
+     "journal": "Appl Physiol Nutr Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Exercise training increased lean mass and strength, decreased body fat, and improved mood state in all groups. No other differences were noted.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25057266",
+     "doi": "10.1186/1550-2783-11-36",
+     "title": "Effects of soluble milk protein or casein supplementation on muscle fatigue following resistance training program: a randomized, double-blind, and placebo-controlled study",
+     "first_author": "Babault N",
+     "year": 2014,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "no significant difference was noticed for body mass, percent body fat or percent body fat free mass",
+     "funding_or_coi": "Paid for by Lactalis, the dairy company that made the casein. Two authors worked there."
+    },
+    {
+     "pmid": "28515842",
+     "doi": "10.70252/qwha8703",
+     "title": "Casein Protein Supplementation in Trained Men and Women: Morning versus Evening",
+     "first_author": "Antonio J",
+     "year": 2017,
+     "journal": "Int J Exerc Sci",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the additional consumption of protein calories did not result in an increase in fat mass despite the fact that exercise volume did not change",
+     "funding_or_coi": "MusclePharm supplied the casein. The lead author runs the International Society of Sports Nutrition."
+    },
+    {
+     "pmid": "17240782",
+     "doi": "10.1123/ijsnem.16.5.494",
+     "title": "The effect of whey isolate and resistance training on strength, body composition, and plasma glutamine",
+     "first_author": "Cribb PJ",
+     "year": 2006,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "a significant (P < 0.05) change in fat mass (-1.5 +/- 0.5 kg) compared to the C group (+0.2 +/- 0.3 kg)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10838463",
+     "doi": "10.1159/000012817",
+     "title": "Effect of a hypocaloric diet, increased protein intake and resistance training on lean mass gains and fat mass loss in overweight police officers",
+     "first_author": "Demling RH",
+     "year": 2000,
+     "journal": "Ann Nutr Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The mean fat loss was 2. 5 +/- 0.6, 7.0 +/- 2.1 and 4.2 +/- 0.9 kg in the three groups, respectively.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41470822",
+     "doi": "10.3390/nu17243877",
+     "title": "Effects of Supplementation with Milk Proteins on Body Composition and Anthropometric Parameters: A Systematic Review and Dose-Response Meta-Analysis",
+     "first_author": "Mohammadi S",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "It also significantly reduced body fat percentage (BFP) (WMD: -0.66%; 95% CI: -1.03, -0.28; p = 0.001)",
+     "funding_or_coi": "No outside funding. Some authors have ties to the supplement industry."
+    }
+   ],
+   "counter_evidence": null,
+   "counter_sources": [],
+   "counted_trials": [
+    {
+     "pmid": "31240303",
+     "who": "Knuiman 2019",
+     "result": "benefit"
+    },
+    {
+     "pmid": "19153580",
+     "who": "Claessens 2009",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25057266",
+     "who": "Babault 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "31525168",
+     "who": "Jonvik 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "25409324",
+     "who": "Ormsbee 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "20377924",
+     "who": "Pal 2010",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "body-weight",
+   "claim": "Body Weight",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 6,
+   "studies_basis": "Counted by hand: trials in adults of at least 4 weeks (the longest ran 16) that gave casein or a drink without protein, or no drink, and reported weight or BMI. 1 found an edge, 5 didn't. The one win reports casein and whey users together. The pooled number is from a 2025 review.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "5 of 6 trials found no difference on the scale, and the pooled change is under 1 lb and could be zero.",
+   "safety_label": null,
+   "effect_number": "Pooled, casein groups only: body weight -0.32 kg (95% CI -1.08 to 0.44; 11 comparisons, some against whey).",
+   "real_life": "About 0.7 lb (0.3 kg) on average, and it could easily be zero.",
+   "groups": [
+    {
+     "group": "Added or swapped",
+     "finding": "Mostly swapped. Five of the six compared it with a carb drink of about the same calories. In the sixth, adults aged 60 to 80 added 20 g a day to a healthy diet for 16 weeks, and their BMI changed no differently. Added on top of what you eat, it's still extra calories."
+    },
+    {
+     "group": "Keeping weight off",
+     "finding": "The one place it helped. After a strict diet, people who took 50 g a day of casein or whey kept off about 5 lb (2.3 kg) more over 12 weeks than people on carbs."
+    },
+    {
+     "group": "Kids and teens",
+     "finding": "In overweight teens, 35 g a day in milk-based drinks raised weight for height compared with water. That was extra food, not a swap."
+    }
+   ],
+   "dose": "20 to 56 g a day",
+   "duration": "4 to 16 weeks",
+   "plain_english": "Casein won't move the scale by itself. It may help you hold on to weight you've already lost, but that rests on one trial of 48 people. A shake still has calories, so count it.",
+   "sources": [
+    {
+     "pmid": "19153580",
+     "doi": "10.1038/ijo.2008.278",
+     "title": "The effect of a low-fat, high-protein or high-carbohydrate ad libitum diet on weight loss maintenance and metabolic risk factors",
+     "first_author": "Claessens M",
+     "year": 2009,
+     "journal": "Int J Obes (Lond)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Subjects in the HP diet group showed significantly better weight maintenance after weight loss (2.3 kg difference, P=0.04)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24801369",
+     "doi": "10.1038/ejcn.2014.84",
+     "title": "Comparative effects of whey and casein proteins on satiety in overweight and obese individuals: a randomized controlled trial",
+     "first_author": "Pal S",
+     "year": 2014,
+     "journal": "Eur J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "did not have any long-term effects on energy intake or body weight over 12 weeks compared with casein",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27797709",
+     "doi": "10.3945/ajcn.116.137919",
+     "title": "Whey protein lowers blood pressure and improves endothelial function and lipid biomarkers in adults with prehypertension and mild hypertension: results from the chronic Whey2Go randomized controlled trial",
+     "first_author": "Fekete ÁA",
+     "year": 2016,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There was no change in body weight or dietary intake apart from the inclusion of study products during the intervention.",
+     "funding_or_coi": "UK public research money, in partnership with Volac, a whey maker."
+    },
+    {
+     "pmid": "25057266",
+     "doi": "10.1186/1550-2783-11-36",
+     "title": "Effects of soluble milk protein or casein supplementation on muscle fatigue following resistance training program: a randomized, double-blind, and placebo-controlled study",
+     "first_author": "Babault N",
+     "year": 2014,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "no significant difference was noticed for body mass, percent body fat or percent body fat free mass",
+     "funding_or_coi": "Paid for by Lactalis, the dairy company that made the casein. Two authors worked there."
+    },
+    {
+     "pmid": "42739097",
+     "doi": "10.3390/nu18172925",
+     "title": "Investigating the Impact of Protein Supplementation from Different Sources on Advanced Glycation End Products in Older Adults in Singapore Following a Healthy Dietary Pattern",
+     "first_author": "Ting M",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Overall, there were no significant time by group effects from week 0 to week 16 for the parameters listed in Table 1.",
+     "funding_or_coi": "Used Myprotein powders."
+    },
+    {
+     "pmid": "25409324",
+     "doi": "10.1139/apnm-2014-0256",
+     "title": "The influence of nighttime feeding of carbohydrate or protein combined with exercise training on appetite and cardiometabolic risk in young obese women",
+     "first_author": "Ormsbee MJ",
+     "year": 2015,
+     "journal": "Appl Physiol Nutr Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No other differences were noted.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41470822",
+     "doi": "10.3390/nu17243877",
+     "title": "Effects of Supplementation with Milk Proteins on Body Composition and Anthropometric Parameters: A Systematic Review and Dose-Response Meta-Analysis",
+     "first_author": "Mohammadi S",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "No considerable effects were observed for muscle mass (MM), body mass index (BMI), and body weight (BW).",
+     "funding_or_coi": "No outside funding. Some authors have ties to the supplement industry."
+    },
+    {
+     "pmid": "23077192",
+     "doi": "10.3945/jn.112.161208",
+     "title": "Skim milk, whey, and casein increase body weight and whey and casein increase the plasma C-peptide concentration in overweight adolescents",
+     "first_author": "Arnberg K",
+     "year": 2012,
+     "journal": "J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "These data suggest that high intakes of skim milk, whey, and casein increase BAZs in overweight adolescents",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": null,
+   "counter_sources": [],
+   "counted_trials": [
+    {
+     "pmid": "19153580",
+     "who": "Claessens 2009",
+     "result": "benefit"
+    },
+    {
+     "pmid": "24801369",
+     "who": "Pal 2014 (same trial as Pal 2010, PMID 20377924)",
+     "result": "none"
+    },
+    {
+     "pmid": "27797709",
+     "who": "Fekete 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "25057266",
+     "who": "Babault 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "25409324",
+     "who": "Ormsbee 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "42739097",
+     "who": "Ting 2026 (same trial as Yao 2025, PMID 41284351)",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "appetite",
+   "claim": "Appetite",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "neutral",
+   "studies": 16,
+   "studies_basis": "Counted by hand: trials that compared casein with carbs, water or a placebo and rated hunger or measured how much people ate. 5 tested it during the day (1 win, 2 split, 2 none). 11 tested a bedtime shake and asked about hunger the next morning (1 win, 1 split, 9 none). The result of one of those (Trommelen 2018) comes from a review by the same team. A one-night trial in 44 women (Kinsey 2014) found nothing, but we left it out because it may share its volunteers with Ormsbee 2015.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "11 of 16 trials found no difference in hunger or eating, and we found no pooled number for casein. But some daytime trials did see less hunger for an hour or two, so the studies disagree. Whey and plant protein rate a step higher because their trials mostly looked at the next meal, while most casein trials asked about the next morning.",
+   "safety_label": null,
+   "effect_number": "Bowen 2006: people ate 10% more at a buffet after a sugar drink than after 55 g of casein, whey or lactose. Marsset-Baglieri 2014: 17 more minutes before asking for lunch. Hao 2022: morning fullness 43.9 vs 33.5 mm.",
+   "real_life": "In one trial, a 30 g protein snack held off lunch by about 17 minutes, but people then ate just as much.",
+   "groups": [
+    {
+     "group": "In the next few hours",
+     "finding": "A split. In 3 of 5 trials it helped at least a little: 55 g beat a sugar drink at the next meal, and 20 g half an hour before a meal beat water. Taken right before the meal, 20 g did nothing, and two trials found no help at all."
+    },
+    {
+     "group": "The next morning",
+     "finding": "Little to none. After 24 to 48 g at bedtime, breakfast hunger was usually the same."
+    },
+    {
+     "group": "Against whey",
+     "finding": "No clear winner. In a 12-week trial whey kept people fuller and casein didn't beat a sugar drink. In another trial the two did the same."
+    }
+   ],
+   "dose": "20 to 55 g",
+   "duration": "One serving in most trials, up to 12 weeks",
+   "plain_english": "Don't buy casein to control your hunger. Most trials found no difference, and a shake at bedtime usually didn't change hunger the next morning. In a few daytime trials it took the edge off for an hour or two, next to water or a sugary drink.",
+   "sources": [
+    {
+     "pmid": "16434457",
+     "doi": "10.1210/jc.2005-1856",
+     "title": "Energy intake, ghrelin, and cholecystokinin after different carbohydrate and protein preloads in overweight men",
+     "first_author": "Bowen J",
+     "year": 2006,
+     "journal": "J Clin Endocrinol Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Energy intake was 10 +/- 3% higher after the glucose preload compared with lactose and protein preloads (P < 0.05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24968280",
+     "doi": "10.1017/s0007114514001470",
+     "title": "Milk protein fractions moderately extend the duration of satiety compared with carbohydrates independently of their digestive kinetics in overweight subjects",
+     "first_author": "Marsset-Baglieri A",
+     "year": 2014,
+     "journal": "Br J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Compared with the control snack, proteins extended the duration of satiety (+17 min, P= 0·02), with no difference between the protein groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22196620",
+     "doi": "10.1186/1475-2891-10-139",
+     "title": "Effect of different protein sources on satiation and short-term satiety when consumed as a starter",
+     "first_author": "Abou-Samra R",
+     "year": 2011,
+     "journal": "Nutr J",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "In the first study, food intake was significantly lower only after casein and pea protein compared to water control",
+     "funding_or_coi": "The study was run at Nestlé's research center."
+    },
+    {
+     "pmid": "24801369",
+     "doi": "10.1038/ejcn.2014.84",
+     "title": "Comparative effects of whey and casein proteins on satiety in overweight and obese individuals: a randomized controlled trial",
+     "first_author": "Pal S",
+     "year": 2014,
+     "journal": "Eur J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "showed significantly higher satiety in the whey group compared with the casein (P=0.017 and P=0.025, respectively) or control",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36216216",
+     "doi": "10.1016/j.appet.2022.106339",
+     "title": "Effects of the maize-derived protein zein, and the milk proteins casein, whey, and α-lactalbumin, on subjective measures of satiety and food intake in normal-weight young men",
+     "first_author": "Chungchunlam SMS",
+     "year": 2023,
+     "journal": "Appetite",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no differences among the five preload mixed meals in the amount of chicken fried rice consumed at the ad libitum test meal",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35571934",
+     "doi": "10.3389/fnut.2022.873236",
+     "title": "Pre-sleep Protein Supplementation Affects Energy Metabolism and Appetite in Sedentary Healthy Adults",
+     "first_author": "Hao Y",
+     "year": 2022,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the fullness the next morning was significantly higher by 30.8% in PLA-PRO (43.9 ± 23.5 mm) than in PLA (33.5 ± 26.6 mm)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25409324",
+     "doi": "10.1139/apnm-2014-0256",
+     "title": "The influence of nighttime feeding of carbohydrate or protein combined with exercise training on appetite and cardiometabolic risk in young obese women",
+     "first_author": "Ormsbee MJ",
+     "year": 2015,
+     "journal": "Appl Physiol Nutr Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Nighttime feeding of CAS combined with exercise training increased morning satiety more than WH or CHO.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31905607",
+     "doi": "10.3390/nu12010090",
+     "title": "Pre-Sleep Casein Protein Ingestion Does Not Impact Next-Day Appetite, Energy Intake and Metabolism in Older Individuals",
+     "first_author": "Morehen S",
+     "year": 2019,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No between-group differences were observed for appetite and energy intake at breakfast.",
+     "funding_or_coi": "Funded by the University of Birmingham."
+    },
+    {
+     "pmid": "30249314",
+     "doi": "10.1017/s0007114518002416",
+     "title": "Pre-sleep protein in casein supplement or whole-food form has no impact on resting energy expenditure or hunger in women",
+     "first_author": "Leyh SM",
+     "year": 2018,
+     "journal": "Br J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Subjective measures of appetite were not different between groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23768612",
+     "doi": "10.1017/s000711451300192x",
+     "title": "Night-time consumption of protein or carbohydrate results in increased morning resting energy expenditure in active college-aged men",
+     "first_author": "Madzima TA",
+     "year": 2014,
+     "journal": "Br J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no significant differences in appetite measures among the groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27472361",
+     "doi": "10.3390/nu8080452",
+     "title": "The Effect of Casein Protein Prior to Sleep on Fat Metabolism in Obese Men",
+     "first_author": "Kinsey AW",
+     "year": 2016,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CAS consumption before sleep did not affect fat or glucose metabolism, REE, or suppress appetite in hyperinsulemic obese men.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32364091",
+     "doi": "10.1017/s0007114520001506",
+     "title": "The effects of pre-sleep consumption of casein protein on next-morning measures of RMR and appetite compared between sedentary pre- and postmenopausal women",
+     "first_author": "Schattinger CM",
+     "year": 2021,
+     "journal": "Br J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "When consumed pre-sleep CP did not alter RMR, RER or appetite compared with PL",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30544969",
+     "doi": "10.3390/sports6040172",
+     "title": "Influence of Resistance Exercise on Appetite and Affect Following Pre-Sleep Feeding",
+     "first_author": "Madzima TA",
+     "year": 2018,
+     "journal": "Sports (Basel)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Varying doses of WP and CP pre-sleep did not have an effect on morning appetite and cortisol",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33810526",
+     "doi": "10.3390/sports9040044",
+     "title": "The Acute Effects of a Relative Dose of Pre-Sleep Protein on Recovery Following Evening Resistance Exercise in Active Young Men",
+     "first_author": "Costa JV",
+     "year": 2021,
+     "journal": "Sports (Basel)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No differences between supplements were found in perceived next-morning hunger",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28536184",
+     "doi": "10.1152/ajpendo.00273.2016",
+     "title": "Presleep dietary protein-derived amino acids are incorporated in myofibrillar protein during postexercise overnight recovery",
+     "first_author": "Trommelen J",
+     "year": 2018,
+     "journal": "Am J Physiol Endocrinol Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Thirty minutes before sleep (2330), subjects ingested 30 g intrinsically",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30895177",
+     "doi": "10.3389/fnut.2019.00017",
+     "title": "The Impact of Pre-sleep Protein Ingestion on the Skeletal Muscle Adaptive Response to Exercise in Humans: An Update",
+     "first_author": "Snijders T",
+     "year": 2019,
+     "journal": "Front Nutr",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "our studies have shown no effect of pre-sleep protein ingestion on sleep onset latency, sleep quality, and/or next morning appetite in both young and older individuals",
+     "funding_or_coi": "Work on bedtime protein was paid for by GlaxoSmithKline and Top Institute Food and Nutrition. Authors have ties to FrieslandCampina, Nutricia and PepsiCo."
+    },
+    {
+     "pmid": "35599912",
+     "doi": "10.1080/15502783.2022.2036451",
+     "title": "Pre-sleep protein supplementation after an acute bout of evening resistance exercise does not improve next day performance or recovery in resistance trained men",
+     "first_author": "Ormsbee MJ",
+     "year": 2022,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "pre-sleep PRO resulted in a lower perception of hunger that approached significance the following morning when compared to PLA",
+     "funding_or_coi": "Funded by Dymatize, a protein powder brand."
+    }
+   ],
+   "counter_evidence": null,
+   "counter_sources": [],
+   "counted_trials": [
+    {
+     "pmid": "16434457",
+     "who": "Bowen 2006",
+     "result": "benefit"
+    },
+    {
+     "pmid": "35571934",
+     "who": "Hao 2022",
+     "result": "benefit"
+    },
+    {
+     "pmid": "24968280",
+     "who": "Marsset-Baglieri 2014",
+     "result": "split"
+    },
+    {
+     "pmid": "22196620",
+     "who": "Abou-Samra 2011",
+     "result": "split"
+    },
+    {
+     "pmid": "25409324",
+     "who": "Ormsbee 2015",
+     "result": "split"
+    },
+    {
+     "pmid": "36216216",
+     "who": "Chungchunlam 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "24801369",
+     "who": "Pal 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "23768612",
+     "who": "Madzima 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "27472361",
+     "who": "Kinsey 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "30249314",
+     "who": "Leyh 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "31905607",
+     "who": "Morehen 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "32364091",
+     "who": "Schattinger 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "30544969",
+     "who": "Madzima 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "33810526",
+     "who": "Costa 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "35599912",
+     "who": "Ormsbee 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "28536184",
+     "who": "Trommelen 2018",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "blood-glucose",
+   "claim": "Blood Glucose",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 5,
+   "studies_basis": "Counted by hand: trials of 4 to 16 weeks that gave adults casein, or a carb drink or nothing extra, and measured fasting sugar. 4 found no difference. In 1, sugar went up slightly more with protein, but that trial reports casein and whey users together. The pooled number is from a 2023 review.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "None of the five trials found lower fasting sugar with casein, and the pooled result can't rule out zero.",
+   "safety_label": null,
+   "effect_number": "Pooled, casein groups only: fasting glucose -7.53 mg/dL (95% CI -16.60 to 1.54; 4 comparisons that disagree widely). Claessens 2009: about 5 mg/dL (0.3 mmol/L) higher with protein than with carbs.",
+   "real_life": null,
+   "groups": [
+    {
+     "group": "Added or swapped",
+     "finding": "Mostly swapped. Four of the five compared casein with a carb drink of similar calories, in people who were overweight or had slightly high blood pressure. In the fifth, adults aged 60 to 80 added 20 g a day to a healthy diet."
+    },
+    {
+     "group": "People with diabetes",
+     "finding": "In the trials we found, casein was only there as the comparison for soy. In 20 people with type 2 diabetes, 6 weeks of 50 g a day left fasting sugar about the same as soy did. We found no trial in people with diabetes that compared it with a drink without protein."
+    }
+   ],
+   "dose": "20 to 56 g a day",
+   "duration": "4 to 16 weeks",
+   "plain_english": "Casein doesn't lower fasting blood sugar in any way you can count on. A protein shake raises sugar less than a carb drink does, but that's about skipping the carbs. It doesn't replace diabetes medicine.",
+   "sources": [
+    {
+     "pmid": "19153580",
+     "doi": "10.1038/ijo.2008.278",
+     "title": "The effect of a low-fat, high-protein or high-carbohydrate ad libitum diet on weight loss maintenance and metabolic risk factors",
+     "first_author": "Claessens M",
+     "year": 2009,
+     "journal": "Int J Obes (Lond)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "glucose (0.3 mM difference, P=0.02) concentration increased more in the HP diet group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27797709",
+     "doi": "10.3945/ajcn.116.137919",
+     "title": "Whey protein lowers blood pressure and improves endothelial function and lipid biomarkers in adults with prehypertension and mild hypertension: results from the chronic Whey2Go randomized controlled trial",
+     "first_author": "Fekete ÁA",
+     "year": 2016,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Glucose, mmol/L | 5.04 ± 0.1 | 5.02 ± 0.1 | −0.03 ± 0.01 | 5.03 ± 0.1 | 5.10 ± 0.1 | 0.07 ± 0.1 | 5.00 ± 0.1 | 5.12 ± 0.1 | 0.12 ± 0.1",
+     "funding_or_coi": "UK public research money, in partnership with Volac, a whey maker."
+    },
+    {
+     "pmid": "25409324",
+     "doi": "10.1139/apnm-2014-0256",
+     "title": "The influence of nighttime feeding of carbohydrate or protein combined with exercise training on appetite and cardiometabolic risk in young obese women",
+     "first_author": "Ormsbee MJ",
+     "year": 2015,
+     "journal": "Appl Physiol Nutr Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Nighttime feeding for 4 weeks did not impact insulin sensitivity",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20377924",
+     "doi": "10.1017/s0007114510000991",
+     "title": "Effects of whey protein isolate on body composition, lipids, insulin and glucose in overweight and obese individuals",
+     "first_author": "Pal S",
+     "year": 2010,
+     "journal": "Br J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Subjects supplemented with whey protein had no significant change in body composition or serum glucose at 12 weeks compared with the control or casein group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42739097",
+     "doi": "10.3390/nu18172925",
+     "title": "Investigating the Impact of Protein Supplementation from Different Sources on Advanced Glycation End Products in Older Adults in Singapore Following a Healthy Dietary Pattern",
+     "first_author": "Ting M",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Overall, there were no significant time by group effects from week 0 to week 16 for the parameters listed in Table 1.",
+     "funding_or_coi": "Used Myprotein powders."
+    },
+    {
+     "pmid": "11213870",
+     "doi": "10.2337/diacare.24.2.228",
+     "title": "Beneficial effects of a soy-based dietary supplement on lipid levels and cardiovascular risk markers in type 2 diabetic subjects",
+     "first_author": "Hermansen K",
+     "year": 2001,
+     "journal": "Diabetes Care",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "or placebo (casein [50 g/day] and cellulose [20 g/day]), separated by a 3-week wash-out period",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37798798",
+     "doi": "10.1186/s12937-023-00878-1",
+     "title": "Effects of supplementation with milk protein on glycemic parameters: a GRADE-assessed systematic review and dose-response meta-analysis",
+     "first_author": "Mohammadi S",
+     "year": 2023,
+     "journal": "Nutr J",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "supplementation with MP effectively reduced levels of fasting blood glucose (FBG) (weighted mean difference (WMD): -1.83 mg/dL, 95% CI: -3.28, -0.38; P = 0.013)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": null,
+   "counter_sources": [],
+   "counted_trials": [
+    {
+     "pmid": "19153580",
+     "who": "Claessens 2009",
+     "result": "worse"
+    },
+    {
+     "pmid": "20377924",
+     "who": "Pal 2010",
+     "result": "none"
+    },
+    {
+     "pmid": "27797709",
+     "who": "Fekete 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "25409324",
+     "who": "Ormsbee 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "42739097",
+     "who": "Ting 2026 (same trial as Yao 2025, PMID 41284351)",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "blood-pressure",
+   "claim": "Blood Pressure",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 4,
+   "studies_basis": "Counted by hand: trials in adults that gave casein powder, or a carb drink or nothing extra, for 4 to 16 weeks and measured blood pressure. 1 found a drop, 1 found it in the bottom number only, 2 found none. Trials of casein peptide pills are a different product and aren't counted.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Two of four trials saw some drop and two saw none. The most careful one, which tracked blood pressure for 24 hours, found nothing with casein but a drop with whey. The effect size follows Examine's rating.",
+   "safety_label": null,
+   "effect_number": "Figueroa 2014: top number down about 5 mmHg vs no change on carbs. Fekete 2016, 24-hour top number: +0.6 mmHg with caseinate vs +1.0 with carbs.",
+   "real_life": null,
+   "groups": [
+    {
+     "group": "Added or swapped",
+     "finding": "Both. Three trials swapped it for carbs. In the fourth, adults aged 60 to 80 added 20 g a day to a healthy diet, and nothing changed."
+    },
+    {
+     "group": "Teens",
+     "finding": "In overweight 12- to 15-year-olds, 35 g a day lowered the bottom number a little next to a group followed earlier. It didn't beat drinking water over the same 12 weeks."
+    },
+    {
+     "group": "Casein peptide pills",
+     "finding": "These are small fragments of casein sold for blood pressure, at milligram doses. Across 30 trials they lowered the top number by about 3 points, but the results look tilted by missing studies. A scoop of casein powder isn't the same thing."
+    }
+   ],
+   "dose": "20 to 56 g a day",
+   "duration": "4 to 16 weeks",
+   "plain_english": "Casein might take a few points off your blood pressure, but don't count on it. Two of four trials saw a drop, and the most careful one didn't. It doesn't replace medicine.",
+   "sources": [
+    {
+     "pmid": "24300595",
+     "doi": "10.1093/ajh/hpt224",
+     "title": "Effects of milk proteins and combined exercise training on aortic hemodynamics and arterial stiffness in young obese women with high blood pressure",
+     "first_author": "Figueroa A",
+     "year": 2014,
+     "journal": "Am J Hypertens",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Whey and casein supplementation significantly (P < 0.05) decreased bSBP (approximately 5mm Hg for both)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19893505",
+     "doi": "10.1038/oby.2009.397",
+     "title": "The chronic effects of whey proteins on blood pressure, vascular function, and inflammatory markers in overweight individuals",
+     "first_author": "Pal S",
+     "year": 2010,
+     "journal": "Obesity (Silver Spring)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "DBP decreased significantly in the whey and casein groups (P = 0.025, P = 0.038, respectively) at week 12 compared to the control group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27797709",
+     "doi": "10.3945/ajcn.116.137919",
+     "title": "Whey protein lowers blood pressure and improves endothelial function and lipid biomarkers in adults with prehypertension and mild hypertension: results from the chronic Whey2Go randomized controlled trial",
+     "first_author": "Fekete ÁA",
+     "year": 2016,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "were observed after whey-protein consumption compared with control intake",
+     "funding_or_coi": "UK public research money, in partnership with Volac, a whey maker."
+    },
+    {
+     "pmid": "42739097",
+     "doi": "10.3390/nu18172925",
+     "title": "Investigating the Impact of Protein Supplementation from Different Sources on Advanced Glycation End Products in Older Adults in Singapore Following a Healthy Dietary Pattern",
+     "first_author": "Ting M",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Overall, there were no significant time by group effects from week 0 to week 16 for the parameters listed in Table 1.",
+     "funding_or_coi": "Used Myprotein powders."
+    },
+    {
+     "pmid": "41284351",
+     "doi": "10.1039/d5fo03817k",
+     "title": "Impact of quantity and source of dietary protein intake within a healthy dietary pattern on cardiovascular disease risk factors in Singapore older adults: a randomized controlled trial",
+     "first_author": "Yao Y",
+     "year": 2025,
+     "journal": "Food Funct",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Blood pressure, lipid-lipoprotein profiles and composite CVD risk indicators were evaluated at the baseline and post-intervention.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25191599",
+     "doi": "10.1017/jns.2013.29",
+     "title": "Casein improves brachial and central aortic diastolic blood pressure in overweight adolescents: a randomised, controlled trial",
+     "first_author": "Arnberg K",
+     "year": 2013,
+     "journal": "J Nutr Sci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "within the casein group and the changes were significantly different from those of the pretest control group",
+     "funding_or_coi": "Arla, a dairy company, made the test drinks."
+    },
+    {
+     "pmid": "36235859",
+     "doi": "10.3390/nu14194207",
+     "title": "Effect of Casein Hydrolysate on Cardiovascular Risk Factors: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Zhou S",
+     "year": 2022,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "casein hydrolysate significantly reduced systolic blood pressure by 3.20 mmHg (-4.53 to -1.87 mmHg)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2024 review of 63 protein trials in people with metabolic disease put casein about 4 points lower on the top number, but the likely range ran from almost nothing to 8 points. We could only read its summary, so we can't tell whether it counted casein peptide pills.",
+   "counter_sources": [
+    {
+     "pmid": "38924998",
+     "doi": "10.1016/j.clnu.2024.06.013",
+     "title": "Effects of high-quality protein supplementation on cardiovascular risk factors in individuals with metabolic diseases: A systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Zhou S",
+     "year": 2024,
+     "journal": "Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Casein supplementation decreased SBP (-4.10 [-8.05, -0.14] mmHg).",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "24300595",
+     "who": "Figueroa 2014",
+     "result": "benefit"
+    },
+    {
+     "pmid": "19893505",
+     "who": "Pal 2010",
+     "result": "split"
+    },
+    {
+     "pmid": "27797709",
+     "who": "Fekete 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "42739097",
+     "who": "Ting 2026 (same trial as Yao 2025, PMID 41284351)",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "ldl-cholesterol",
+   "claim": "LDL Cholesterol",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 5,
+   "studies_basis": "Counted by hand: trials of 4 to 16 weeks that gave adults casein, or a carb drink or nothing extra, and measured LDL. None of the 5 found a difference.",
+   "participants": null,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "All five trials found LDL about the same with casein as without it.",
+   "safety_label": null,
+   "effect_number": "Fekete 2016: LDL -0.03 mmol/L with caseinate vs +0.01 with carbs (about 1 mg/dL).",
+   "real_life": null,
+   "groups": [
+    {
+     "group": "Added or swapped",
+     "finding": "Mostly swapped. Four of the five compared casein with a carb drink of similar calories, in people who were overweight or had slightly high blood pressure. In the fifth, adults aged 60 to 80 added 20 g a day to a healthy diet."
+    },
+    {
+     "group": "Against whey",
+     "finding": "Whey lowered LDL more than casein in a 12-week trial of 70 people."
+    },
+    {
+     "group": "Against soy",
+     "finding": "Soy protein is often tested against casein, and it comes out a little ahead on LDL."
+    }
+   ],
+   "dose": "20 to 56 g a day",
+   "duration": "4 to 16 weeks",
+   "plain_english": "Casein doesn't lower LDL, the \"bad\" cholesterol. It didn't raise it either. If cholesterol is your worry, soy has better results.",
+   "sources": [
+    {
+     "pmid": "27797709",
+     "doi": "10.3945/ajcn.116.137919",
+     "title": "Whey protein lowers blood pressure and improves endothelial function and lipid biomarkers in adults with prehypertension and mild hypertension: results from the chronic Whey2Go randomized controlled trial",
+     "first_author": "Fekete ÁA",
+     "year": 2016,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "both whey protein and calcium caseinate significantly lowered total cholesterol [-0.26 mmol/L (P = 0.013) and -0.20 mmol/L (P = 0.042), respectively]",
+     "funding_or_coi": "UK public research money, in partnership with Volac, a whey maker."
+    },
+    {
+     "pmid": "20377924",
+     "doi": "10.1017/s0007114510000991",
+     "title": "Effects of whey protein isolate on body composition, lipids, insulin and glucose in overweight and obese individuals",
+     "first_author": "Pal S",
+     "year": 2010,
+     "journal": "Br J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was a significant decrease in total cholesterol and LDL cholesterol at week 12 in the whey group compared with the casein (P = 0.026 and 0.045, respectively)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19153580",
+     "doi": "10.1038/ijo.2008.278",
+     "title": "The effect of a low-fat, high-protein or high-carbohydrate ad libitum diet on weight loss maintenance and metabolic risk factors",
+     "first_author": "Claessens M",
+     "year": 2009,
+     "journal": "Int J Obes (Lond)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Changes in total cholesterol, low-density lipoprotein-cholesterol, high-density lipoprotein-cholesterol, insulin, HOMAir index, HbA1c, leptin and adiponectin concentrations did not differ between the diets.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25409324",
+     "doi": "10.1139/apnm-2014-0256",
+     "title": "The influence of nighttime feeding of carbohydrate or protein combined with exercise training on appetite and cardiometabolic risk in young obese women",
+     "first_author": "Ormsbee MJ",
+     "year": 2015,
+     "journal": "Appl Physiol Nutr Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No other differences were noted.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42739097",
+     "doi": "10.3390/nu18172925",
+     "title": "Investigating the Impact of Protein Supplementation from Different Sources on Advanced Glycation End Products in Older Adults in Singapore Following a Healthy Dietary Pattern",
+     "first_author": "Ting M",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Overall, there were no significant time by group effects from week 0 to week 16 for the parameters listed in Table 1.",
+     "funding_or_coi": "Used Myprotein powders."
+    },
+    {
+     "pmid": "12081819",
+     "doi": "10.1093/ajcn/76.1.78",
+     "title": "A comparison of the effects of 2 doses of soy protein or casein on serum lipids, serum lipoproteins, and plasma total homocysteine in hypercholesterolemic subjects",
+     "first_author": "Tonstad S",
+     "year": 2002,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Adding 30-50 g soy protein/d to a lipid-lowering diet significantly reduced LDL-cholesterol concentrations",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One trial found total cholesterol about 8 mg/dL (0.20 mmol/L) lower with casein than with carbs, but its LDL didn't change.",
+   "counter_sources": [
+    {
+     "pmid": "27797709",
+     "doi": "10.3945/ajcn.116.137919",
+     "title": "Whey protein lowers blood pressure and improves endothelial function and lipid biomarkers in adults with prehypertension and mild hypertension: results from the chronic Whey2Go randomized controlled trial",
+     "first_author": "Fekete ÁA",
+     "year": 2016,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "both whey protein and calcium caseinate significantly lowered total cholesterol [-0.26 mmol/L (P = 0.013) and -0.20 mmol/L (P = 0.042), respectively]",
+     "funding_or_coi": "UK public research money, in partnership with Volac, a whey maker."
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "19153580",
+     "who": "Claessens 2009",
+     "result": "none"
+    },
+    {
+     "pmid": "20377924",
+     "who": "Pal 2010",
+     "result": "none"
+    },
+    {
+     "pmid": "27797709",
+     "who": "Fekete 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "25409324",
+     "who": "Ormsbee 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "42739097",
+     "who": "Ting 2026 (same trial as Yao 2025, PMID 41284351)",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "triglycerides",
+   "claim": "Triglycerides",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 5,
+   "studies_basis": "Counted by hand: trials of 4 to 16 weeks that gave adults casein, or a carb drink or nothing extra, and measured triglycerides. 1 found lower levels, but it reports casein and whey users together. 4 found no clear difference.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "4 of 5 trials found no clear drop with casein. In two of them whey did lower triglycerides.",
+   "safety_label": null,
+   "effect_number": "Fekete 2016: -0.12 mmol/L with caseinate vs +0.08 with carbs, not clear of chance. Claessens 2009: 0.6 mmol/L (about 53 mg/dL) lower with protein than with carbs.",
+   "real_life": null,
+   "groups": [
+    {
+     "group": "Added or swapped",
+     "finding": "Mostly swapped. Four of the five compared casein with a carb drink of similar calories, in people who were overweight or had slightly high blood pressure. In the fifth, adults aged 60 to 80 added 20 g a day to a healthy diet."
+    },
+    {
+     "group": "After losing weight",
+     "finding": "Triglycerides crept up less over 12 weeks on 50 g a day of casein or whey than on carbs. The carbs may be what raised them."
+    },
+    {
+     "group": "On top of a healthy diet",
+     "finding": "In 55 adults aged 60 to 80, triglycerides rose on the diet alone and held steady with 20 g a day of casein added. The gap between the groups wasn't clear."
+    }
+   ],
+   "dose": "20 to 56 g a day",
+   "duration": "4 to 16 weeks",
+   "plain_english": "Casein hasn't clearly lowered triglycerides, a blood fat. The one good result came from swapping out a carb drink after weight loss, so cutting the carbs may deserve the credit.",
+   "sources": [
+    {
+     "pmid": "19153580",
+     "doi": "10.1038/ijo.2008.278",
+     "title": "The effect of a low-fat, high-protein or high-carbohydrate ad libitum diet on weight loss maintenance and metabolic risk factors",
+     "first_author": "Claessens M",
+     "year": 2009,
+     "journal": "Int J Obes (Lond)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Triglyceride (0.6 mM difference, P=0.01) and glucagon (9.6 pg ml(-1) difference, P=0.02) concentrations increased more in the HC diet group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20377924",
+     "doi": "10.1017/s0007114510000991",
+     "title": "Effects of whey protein isolate on body composition, lipids, insulin and glucose in overweight and obese individuals",
+     "first_author": "Pal S",
+     "year": 2010,
+     "journal": "Br J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Fasting TAG levels were significantly lowered in the whey group compared with the control group at 6 weeks (P = 0.025) and 12 weeks (P = 0.035).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27797709",
+     "doi": "10.3945/ajcn.116.137919",
+     "title": "Whey protein lowers blood pressure and improves endothelial function and lipid biomarkers in adults with prehypertension and mild hypertension: results from the chronic Whey2Go randomized controlled trial",
+     "first_author": "Fekete ÁA",
+     "year": 2016,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "only whey protein decreased triacylglycerol (-0.23 mmol/L; P = 0.025) compared with the effect of the control",
+     "funding_or_coi": "UK public research money, in partnership with Volac, a whey maker."
+    },
+    {
+     "pmid": "42739097",
+     "doi": "10.3390/nu18172925",
+     "title": "Investigating the Impact of Protein Supplementation from Different Sources on Advanced Glycation End Products in Older Adults in Singapore Following a Healthy Dietary Pattern",
+     "first_author": "Ting M",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Overall, there were no significant time by group effects from week 0 to week 16 for the parameters listed in Table 1.",
+     "funding_or_coi": "Used Myprotein powders."
+    },
+    {
+     "pmid": "41284351",
+     "doi": "10.1039/d5fo03817k",
+     "title": "Impact of quantity and source of dietary protein intake within a healthy dietary pattern on cardiovascular disease risk factors in Singapore older adults: a randomized controlled trial",
+     "first_author": "Yao Y",
+     "year": 2025,
+     "journal": "Food Funct",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The Control group exhibited significant increases in triglyceride levels (+0.33 ± 0.1 mmol L -1 )",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25409324",
+     "doi": "10.1139/apnm-2014-0256",
+     "title": "The influence of nighttime feeding of carbohydrate or protein combined with exercise training on appetite and cardiometabolic risk in young obese women",
+     "first_author": "Ormsbee MJ",
+     "year": 2015,
+     "journal": "Appl Physiol Nutr Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No other differences were noted.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": null,
+   "counter_sources": [],
+   "counted_trials": [
+    {
+     "pmid": "19153580",
+     "who": "Claessens 2009",
+     "result": "benefit"
+    },
+    {
+     "pmid": "20377924",
+     "who": "Pal 2010",
+     "result": "none"
+    },
+    {
+     "pmid": "27797709",
+     "who": "Fekete 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "25409324",
+     "who": "Ormsbee 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "42739097",
+     "who": "Ting 2026 (same trial as Yao 2025, PMID 41284351)",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "sleep-quality",
+   "claim": "Sleep Quality",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 5,
+   "studies_basis": "Counted by hand: trials that gave casein, or a drink without protein or nothing extra, and measured or rated sleep. None of the 5 found a clear gain. One result (Trommelen 2018) comes from two later papers that describe it, one by the same team. Trials of a branded casein fragment sold for sleep (Lactium) are a different product and aren't counted.",
+   "participants": null,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "None of the five small trials found clearly better sleep with casein.",
+   "safety_label": null,
+   "effect_number": "Aussieker 2026: 16 min to fall asleep with casein, 19 with carbs and 9 with whey; only whey clearly beat carbs. Paterson 2026: total sleep 7.47 to 7.62 hours across all drinks.",
+   "real_life": null,
+   "groups": [
+    {
+     "group": "Does a bedtime shake keep you up?",
+     "finding": "No sign of it. 21 college athletes slept the same after 40 g of casein, carbs or a placebo, three nights each."
+    },
+    {
+     "group": "Over months",
+     "finding": "55 adults aged 60 to 80 ate a healthy diet for 16 weeks. Those who added 20 g of casein a day slept no better than those who didn't."
+    }
+   ],
+   "dose": "20 to 40 g, usually about 30 minutes before bed",
+   "duration": "1 night to 16 weeks",
+   "plain_english": "Casein is sold as a nighttime protein, but it isn't a sleep aid. Five small trials found no clear improvement. A shake before bed didn't ruin anyone's sleep either.",
+   "sources": [
+    {
+     "pmid": "42897977",
+     "doi": "10.1080/15502783.2026.2746899",
+     "title": "Pre-sleep milk-derived proteins do not impair sleep or recovery in elite female athletes",
+     "first_author": "Paterson KGP",
+     "year": 2026,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "did not impair objective or subjective measures of sleep or recovery compared with PLA",
+     "funding_or_coi": "Part-funded by Actus Nutrition and the National Dairy Council."
+    },
+    {
+     "pmid": "42897977",
+     "doi": "10.1080/15502783.2026.2746899",
+     "title": "Pre-sleep milk-derived proteins do not impair sleep or recovery in elite female athletes",
+     "first_author": "Paterson KGP",
+     "year": 2026,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "reported no differences in sleep time, sleep onset latency, sleep duration, sleep efficiency, or wake bouts following pre-sleep ingestion of a 30 g placebo, protein, or protein + 2 g of free Leucine",
+     "funding_or_coi": "Part-funded by Actus Nutrition and the National Dairy Council."
+    },
+    {
+     "pmid": "28536184",
+     "doi": "10.1152/ajpendo.00273.2016",
+     "title": "Presleep dietary protein-derived amino acids are incorporated in myofibrillar protein during postexercise overnight recovery",
+     "first_author": "Trommelen J",
+     "year": 2018,
+     "journal": "Am J Physiol Endocrinol Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Thirty minutes before sleep (2330), subjects ingested 30 g intrinsically",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30895177",
+     "doi": "10.3389/fnut.2019.00017",
+     "title": "The Impact of Pre-sleep Protein Ingestion on the Skeletal Muscle Adaptive Response to Exercise in Humans: An Update",
+     "first_author": "Snijders T",
+     "year": 2019,
+     "journal": "Front Nutr",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "our studies have shown no effect of pre-sleep protein ingestion on sleep onset latency, sleep quality, and/or next morning appetite in both young and older individuals",
+     "funding_or_coi": "Work on bedtime protein was paid for by GlaxoSmithKline and Top Institute Food and Nutrition. Authors have ties to FrieslandCampina, Nutricia and PepsiCo."
+    },
+    {
+     "pmid": "36686220",
+     "doi": "10.1080/15502783.2023.2166366",
+     "title": "Pre-sleep protein supplementation in professional cyclists during a training camp: a three-arm randomized controlled trial",
+     "first_author": "Valenzuela PL",
+     "year": 2023,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "no significant group-by-time interaction effect was observed for any of the items",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43209085",
+     "doi": "10.1039/d6fo04238d",
+     "title": "Effects of higher protein intake from different dietary sources on sleep quality and gut microbiota in older adults in Singapore: a randomized controlled trial",
+     "first_author": "Yu L",
+     "year": 2026,
+     "journal": "Food Funct",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no significant group-by-time interactions were detected",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42413910",
+     "doi": "10.1123/ijsnem.2025-0205",
+     "title": "Presleep Whey but Not Casein Protein Ingestion Improves Sleep Quality After Resistance Exercise When Compared With an Isocaloric Control in Resistance Trained Individuals",
+     "first_author": "Aussieker T",
+     "year": 2026,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Presleep whey protein ingestion improved sleep-onset latency (9.0 [8.0-11.0], 16.0 [10.0-19.0], and 19.0 [15.0-27.0] min in WHEY, CASEIN, and CON, respectively)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": null,
+   "counter_sources": [],
+   "counted_trials": [
+    {
+     "pmid": "42897977",
+     "who": "Paterson 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "42413910",
+     "who": "Aussieker 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "28536184",
+     "who": "Trommelen 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "36686220",
+     "who": "Valenzuela 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "43209085",
+     "who": "Yu 2026 (same trial as Yao 2025, PMID 41284351)",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "bone-density",
+   "claim": "Bone Density",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "We found no trial that gave casein alone against a drink without protein and measured bone density. The nearest evidence is a 2023 review of milk proteins as a group.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "We found no test of casein on its own for bone density. Milk proteins as a group made no difference in a review of up to 10 trials.",
+   "safety_label": null,
+   "effect_number": null,
+   "real_life": null,
+   "groups": [
+    {
+     "group": "Milk proteins as a group",
+     "finding": "No change in the spine (10 trials), hip (8) or whole body (7)."
+    }
+   ],
+   "dose": "No trial found",
+   "duration": "No trial found",
+   "plain_english": "We found no proper test of casein powder by itself for bone density. Milk proteins as a group didn't build bone, and they didn't harm it.",
+   "sources": [
+    {
+     "pmid": "37526672",
+     "doi": "10.1007/s00198-023-06840-5",
+     "title": "The skeletal safety of milk-derived proteins: A meta-analysis of randomized controlled trials",
+     "first_author": "Hidayat K",
+     "year": 2023,
+     "journal": "Osteoporos Int",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Our findings do not support the claim that proteins of dairy origin are detrimental to bone health.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": null,
+   "counter_sources": []
+  },
+  {
+   "id": "kidney-function",
+   "claim": "Kidney Function",
+   "type": "safety",
+   "applies_to": "Healthy adults at usual doses",
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "We found no trial that compared casein powder with little or no protein and checked the kidneys. The closest is a 14-day trial of 30 people, about 69 years old on average, who took casein as the comparison for glutamine.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "Unclear",
+   "grade_override": null,
+   "grade_reason": "The one small trial that measured it lasted two weeks and had no group without protein, so it can't settle anything. That's missing research, not a warning sign. High-protein diets in general didn't harm healthy kidneys in a review of 28 trials with 1,358 people.",
+   "safety_label": "Barely tested",
+   "effect_number": "Estimated kidney filtering: -2.9% after 14 days on casein, not a clear change (30 people, Galera 2010).",
+   "real_life": null,
+   "groups": [
+    {
+     "group": "Healthy kidneys",
+     "finding": "Reassuring, but mostly from protein in general. Kidney filtering changed about the same on higher and lower protein diets. Young lifters are covered by those diet trials, not by a trial of casein."
+    },
+    {
+     "group": "Kidney disease",
+     "finding": "Different story. Protein is often limited on purpose, so ask your kidney doctor before adding any powder. In 14 men with diabetes and kidney damage, 8 weeks of soy lowered the protein leaking into their urine more than casein did."
+    }
+   ],
+   "dose": "About 0.23 g per lb a day (0.5 g/kg) in that trial",
+   "duration": "14 days",
+   "plain_english": "We can't say much about casein itself, because it has barely been checked. If your kidneys are healthy, the comfort comes from trials of high-protein diets, which found no harm. If you have kidney disease, ask your doctor first.",
+   "sources": [
+    {
+     "pmid": "19765954",
+     "doi": "10.1016/j.nut.2009.05.013",
+     "title": "The safety of oral use of L-glutamine in middle-aged and elderly individuals",
+     "first_author": "Galera SC",
+     "year": 2010,
+     "journal": "Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no significant decrease in eGFR during calcium caseinate supplementation (-2.9%).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15284369",
+     "doi": "10.1093/jn/134.8.1874",
+     "title": "Isolated soy protein consumption reduces urinary albumin excretion and improves the serum lipid profile in men with type 2 diabetes mellitus and nephropathy",
+     "first_author": "Teixeira SR",
+     "year": 2004,
+     "journal": "J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "0.5 g/(kg. d) of the dietary protein was provided as either isolated soy protein (ISP) or casein, in random order",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30383278",
+     "doi": "10.1093/jn/nxy197",
+     "title": "Changes in Kidney Function Do Not Differ between Healthy Adults Consuming Higher- Compared with Lower- or Normal-Protein Diets: A Systematic Review and Meta-Analysis",
+     "first_author": "Devries MC",
+     "year": 2018,
+     "journal": "J Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Our analysis indicates that HP intakes do not adversely influence kidney function on GFR in healthy adults.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32829751",
+     "doi": "10.1053/j.ajkd.2020.05.006",
+     "title": "KDOQI Clinical Practice Guideline for Nutrition in CKD: 2020 Update",
+     "first_author": "Ikizler TA",
+     "year": 2020,
+     "journal": "Am J Kidney Dis",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "dietary protein and energy intake",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": null,
+   "counter_sources": [],
+   "counted_trials": []
+  },
+  {
+   "id": "allergic-reactions",
+   "claim": "Allergic Reactions",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "Two published case reports of reactions tied to milk protein shakes, plus a study of 30 adults with milk allergy and a survey of US adults. We found no trial built to measure allergy.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Casein is one of the main proteins people with milk allergy react to. Reactions have been reported in adults drinking protein shakes, including one who had never had an allergic reaction before.",
+   "safety_label": "Not safe with milk allergy",
+   "effect_number": null,
+   "real_life": "Nearly 2 in 100 US adults have a milk allergy. In a study of 30 adults who did, two in three said their reactions were severe.",
+   "groups": [
+    {
+     "group": "Milk allergy",
+     "finding": "Off limits. In allergy tests, some adults started to feel symptoms from as little as 0.3 mg of milk protein."
+    },
+    {
+     "group": "Lactose intolerance",
+     "finding": "A different problem. That's trouble with milk sugar, and it's about how much lactose is in the powder. Check the label."
+    },
+    {
+     "group": "Hidden casein",
+     "finding": "It also turns up as caseinate in foods you wouldn't expect. One report traced a severe reaction to canned coffee."
+    }
+   ],
+   "dose": "Any amount if you're allergic to milk",
+   "duration": "Can happen with a single use",
+   "plain_english": "Casein is a milk protein. If you have a milk allergy, skip it completely. Get emergency help for hives, swelling or trouble breathing. If milk only upsets your stomach, that's usually lactose, which is a different problem.",
+   "sources": [
+    {
+     "pmid": "18384430",
+     "doi": "10.1111/j.1365-2222.2008.02968.x",
+     "title": "Cow's milk allergy in adults is rare but severe: both casein and whey proteins are involved",
+     "first_author": "Lam HY",
+     "year": 2008,
+     "journal": "Clin Exp Allergy",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "The majority of CMA patients (20/30, 67%) reported severe symptoms.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35147750",
+     "doi": "10.1007/s00105-022-04955-0",
+     "title": "[Loss of tolerance : Anaphylaxis after milk protein shake consumption in an adult sportsman]",
+     "first_author": "Grünhagen J",
+     "year": 2022,
+     "journal": "Hautarzt",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "We describe the case of a man who developed an acute allergic reaction for the first time in his life directly after drinking a protein shake after a workout session.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29350021",
+     "doi": "10.23822/eurannaci.1764-1489.28",
+     "title": "Bodybuilding protein supplements and cow's milk allergy in adult",
+     "first_author": "Sousa MJCS",
+     "year": 2018,
+     "journal": "Eur Ann Allergy Clin Immunol",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "He reported the ingestion of a blend of hydrolyzed whey and casein proteins for bodybuilding for the last 2 years.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31519491",
+     "doi": "10.1016/j.alit.2019.08.005",
+     "title": "Anaphylaxis caused by sodium caseinate contained in canned coffee",
+     "first_author": "Nakagawa Y",
+     "year": 2020,
+     "journal": "Allergol Int",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Anaphylaxis caused by sodium caseinate contained in canned coffee",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30646188",
+     "doi": "10.1001/jamanetworkopen.2018.5630",
+     "title": "Prevalence and Severity of Food Allergies Among US Adults.",
+     "first_author": "Gupta RS",
+     "year": 2019,
+     "journal": "JAMA Netw Open",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "milk (1.9%; 95% CI, 1.8%-2.1%)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": null,
+   "counter_sources": []
+  },
+  {
+   "id": "heavy-metals",
+   "claim": "Heavy Metals",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "Lab tests of products on sale, not trials in people. We found four reports on protein powders. One of them (Horváth 2025) included a single casein powder, mixed with glutamine. The largest US one doesn't list casein.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "Unclear",
+   "grade_override": null,
+   "grade_reason": "Only one casein powder turned up in the tests we found. In a 2025 US test, 28% of whey and 77% of plant powders went over California's lead level, which is far stricter than other limits. That report doesn't list casein. So whey and plant powders get a caution, and casein is marked unclear. It hasn't been cleared, just barely checked.",
+   "safety_label": "Barely tested",
+   "effect_number": "160 powders from 70 US brands, January 2025 (Clean Label Project, a nonprofit that also sells a certification; not peer-reviewed): 28% of whey and 77% of plant-based powders over the Proposition 65 lead level (0.5 micrograms a day), no figure for casein. 30 powders in China, 2026: average lead 0.06 mg/kg in dairy powders vs 0.18 in plant powders; cadmium 0.01 vs 0.05 mg/kg (Chen 2026).",
+   "real_life": "By our math, a 30 g scoop of the average dairy-based powder in a 2026 lab test would carry about 2 micrograms of lead. California's level is very strict: 0.5 micrograms a day. The FDA's benchmark for women who could become pregnant is about 17 times higher, 8.8 micrograms a day from all food.",
+   "groups": [
+    {
+     "group": "The one casein powder",
+     "finding": "It was bought in Hungary. Lead, cadmium, arsenic and mercury were all too low to detect, as they were in the other 21 powders in that test."
+    },
+    {
+     "group": "Dairy or plant",
+     "finding": "In a 2026 test of 30 powders, dairy ones averaged about a third of the lead of plant ones."
+    },
+    {
+     "group": "Other checks",
+     "finding": "22 powders sold in Hungary were all within legal limits. A risk review found one to three servings a day didn't push metals past a level of concern, with whey the lowest."
+    }
+   ],
+   "dose": "One to three servings a day in the risk review",
+   "duration": "Not tracked in people",
+   "plain_english": "Dairy powders have tested cleaner than plant ones. The one casein powder we found a test for had too little lead or cadmium to detect, but one tub can't speak for every brand. Buy one with a recent outside lab report for that batch, especially if you're pregnant.",
+   "sources": [
+    {
+     "pmid": "41655677",
+     "doi": "10.1016/j.envres.2026.123988",
+     "title": "Heavy metal and Microplastic exposure from sports protein Supplements: Integrated health risk modeling and scenario analysis",
+     "first_author": "Chen M",
+     "year": 2026,
+     "journal": "Environ Res",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "plant-derived products exhibited higher mean Pb (0.18 mg/kg) and Cd (0.05 mg/kg) levels compared to dairy-derived products (0.06 and 0.01 mg/kg, respectively; P < 0.01)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40703701",
+     "doi": "10.1017/jns.2025.10024",
+     "title": "Analysis of heavy metal content in protein powders available on the Hungarian market: a reassuring snapshot, but not a reassuring quality guarantee",
+     "first_author": "Horváth IL",
+     "year": 2025,
+     "journal": "J Nutr Sci",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "which remained under the detection limit and could not be quantified for all the powders examined",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40703701",
+     "doi": "10.1017/jns.2025.10024",
+     "title": "Analysis of heavy metal content in protein powders available on the Hungarian market: a reassuring snapshot, but not a reassuring quality guarantee",
+     "first_author": "Horváth IL",
+     "year": 2025,
+     "journal": "J Nutr Sci",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Neither LIBS nor ICP-MS measurements detected significant heavy metal content in the investigated samples above the limit specified in the regulations.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33005567",
+     "doi": "10.1016/j.toxrep.2020.08.001",
+     "title": "A human health risk assessment of heavy metal ingestion among consumers of protein powder supplements",
+     "first_author": "Bandara SB",
+     "year": 2020,
+     "journal": "Toxicol Rep",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "the exposure concentrations of the studied metals do not pose an increased health risk (Hazard Index < 1)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39144282",
+     "doi": "10.3389/fnut.2024.1366231",
+     "title": "A multi-year heavy metal analysis of 72 dark chocolate and cocoa products in the USA.",
+     "first_author": "Hands JM",
+     "year": 2024,
+     "journal": "Front Nutr",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "The thresholds used to assess heavy metal contamination were set to Prop 65 maximum allowable dose levels (MADLs) of 0.5 mcg/day, 4.1 mcg/day, 10 mcg/day for Pb, Cd, and As, respectively.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35690180",
+     "doi": "10.1016/j.yrtph.2022.105202",
+     "title": "Updated interim reference levels for dietary lead to support FDA's Closer to Zero action plan.",
+     "first_author": "Flannery BM",
+     "year": 2022,
+     "journal": "Regul Toxicol Pharmacol",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "the FDA is updating its interim reference levels (IRLs) for lead from food to 2.2 μg/day for children and 8.8 μg/day for females of childbearing age",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": null,
+   "counter_sources": []
+  }
+ ],
+ "dosing": {
+  "typical": "Start with your daily total, not the scoop. If you lift, aim for about 0.7 g of protein per lb of body weight a day (1.6 g/kg), so 105 g a day if you weigh 150 lb. Count your food first, then use 20 to 40 g of casein to fill any gap.",
+  "timing": "Any time that helps you hit your total. Morning or bedtime gave the same results over 8 to 10 weeks when daily protein was the same. If you like it before bed, trials used about 30 to 40 g around 30 minutes before sleep, and 40 g is the serving that raised overnight muscle repair.",
+  "with_food": "Either way is fine. Casein thickens and leaves the stomach slowly, in about 6 hours against 2.5 for whey in one trial, so a big shake right before training may sit heavy.",
+  "sources": [
+   {
+    "pmid": "28698222",
+    "doi": "10.1136/bjsports-2017-097608",
+    "title": "A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults",
+    "first_author": "Morton RW",
+    "year": 2018,
+    "journal": "Br J Sports Med",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "protein intakes at amounts greater than ~1.6 g/kg/day do not further contribute RET-induced gains in FFM",
+    "funding_or_coi": "A 2020 correction disclosed that an author sat on the advisory board of Dymatize, a protein powder brand."
+   },
+   {
+    "pmid": "28642676",
+    "doi": "10.1186/s12970-017-0177-8",
+    "title": "International Society of Sports Nutrition Position Stand: protein and exercise",
+    "first_author": "Jäger R",
+    "year": 2017,
+    "journal": "J Int Soc Sports Nutr",
+    "type": "guideline",
+    "read": "full_text",
+    "finding_quote": "an absolute dose of 20-40 g",
+    "funding_or_coi": "Some authors work with supplement companies."
+   },
+   {
+    "pmid": "29764464",
+    "doi": "10.1186/s12970-018-0228-9",
+    "title": "Daytime and nighttime casein supplements similarly increase muscle size and strength in response to resistance training earlier in the day: a preliminary investigation",
+    "first_author": "Joy JM",
+    "year": 2018,
+    "journal": "J Int Soc Sports Nutr",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "The results support the strategy of achieving specific daily protein levels versus specific timing of protein ingestion for increasing muscle mass and performance.",
+    "funding_or_coi": "Funded by Dymatize and FrieslandCampina, which sell protein. Several authors worked for or were paid by them."
+   },
+   {
+    "pmid": "28855419",
+    "doi": "10.3945/jn.117.254532",
+    "title": "Protein Ingestion before Sleep Increases Overnight Muscle Protein Synthesis Rates in Healthy Older Men: A Randomized Controlled Trial",
+    "first_author": "Kouw IW",
+    "year": 2017,
+    "journal": "J Nutr",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Ingestion of 40 g protein before sleep increases myofibrillar protein synthesis rates during overnight sleep.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "24968280",
+    "doi": "10.1017/s0007114514001470",
+    "title": "Milk protein fractions moderately extend the duration of satiety compared with carbohydrates independently of their digestive kinetics in overweight subjects",
+    "first_author": "Marsset-Baglieri A",
+    "year": 2014,
+    "journal": "Br J Nutr",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Gastric emptying times were 2·5, 4 and 6 h for whey protein, mix and casein, respectively",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Micellar casein",
+   "what_we_know": "The slow one, and what most tubs called \"casein\" are. It's casein in its natural milk form. It thickens in your stomach and digests over hours. That's real, but slower digestion hasn't turned into more muscle.",
+   "sources": [
+    {
+     "pmid": "24968280",
+     "doi": "10.1017/s0007114514001470",
+     "title": "Milk protein fractions moderately extend the duration of satiety compared with carbohydrates independently of their digestive kinetics in overweight subjects",
+     "first_author": "Marsset-Baglieri A",
+     "year": 2014,
+     "journal": "Br J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Gastric emptying times were 2·5, 4 and 6 h for whey protein, mix and casein, respectively",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25057266",
+     "doi": "10.1186/1550-2783-11-36",
+     "title": "Effects of soluble milk protein or casein supplementation on muscle fatigue following resistance training program: a randomized, double-blind, and placebo-controlled study",
+     "first_author": "Babault N",
+     "year": 2014,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Increases in maximal muscle power, strength, endurance and thickness were not statistically different between groups.",
+     "funding_or_coi": "Paid for by Lactalis, the dairy company that made the casein. Two authors worked there."
+    }
+   ]
+  },
+  {
+   "form": "Calcium or sodium caseinate",
+   "what_we_know": "Casein that's been processed so it mixes easily. It's common in foods as well as powders. An 8-week trial gave 56 g a day of calcium caseinate and blood pressure didn't change against carbs. We didn't find a long lifting trial comparing it with micellar casein.",
+   "sources": [
+    {
+     "pmid": "27797709",
+     "doi": "10.3945/ajcn.116.137919",
+     "title": "Whey protein lowers blood pressure and improves endothelial function and lipid biomarkers in adults with prehypertension and mild hypertension: results from the chronic Whey2Go randomized controlled trial",
+     "first_author": "Fekete ÁA",
+     "year": 2016,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Forty-two participants were randomly assigned to consume 2 × 28 g whey protein/d, 2 × 28 g Ca caseinate/d, or 2 × 27 g maltodextrin (control)/d for 8 wk",
+     "funding_or_coi": "UK public research money, in partnership with Volac, a whey maker."
+    }
+   ]
+  },
+  {
+   "form": "Hydrolyzed casein",
+   "what_we_know": "Pre-broken into small pieces, so it digests faster than regular casein. That cancels the slow-release idea. In older men it still built less new muscle protein over a few hours than whey did. The best-known bedtime trial used half regular and half hydrolyzed casein, and three trials of casein during exercise used only this kind.",
+   "sources": [
+    {
+     "pmid": "30895177",
+     "doi": "10.3389/fnut.2019.00017",
+     "title": "The Impact of Pre-sleep Protein Ingestion on the Skeletal Muscle Adaptive Response to Exercise in Humans: An Update",
+     "first_author": "Snijders T",
+     "year": 2019,
+     "journal": "Front Nutr",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "ingested 27.5 g protein (50% casein + 50% casein hydrolysate) compared with a non-protein placebo prior to sleep",
+     "funding_or_coi": "Work on bedtime protein was paid for by GlaxoSmithKline and Top Institute Food and Nutrition. Authors have ties to FrieslandCampina, Nutricia and PepsiCo."
+    },
+    {
+     "pmid": "33927115",
+     "doi": "10.1519/jsc.0000000000004046",
+     "title": "Carbohydrate-Restricted Exercise With Protein Increases Self-Selected Training Intensity in Female Cyclists but Not Male Runners and Cyclists",
+     "first_author": "Oosthuyse T",
+     "year": 2021,
+     "journal": "J Strength Cond Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "We investigated the efficacy of ingesting casein protein hydrolysate",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21367943",
+     "doi": "10.3945/ajcn.110.008102",
+     "title": "Whey protein stimulates postprandial muscle protein accretion more effectively than do casein and casein hydrolysate in older men",
+     "first_author": "Pennings B",
+     "year": 2011,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "FSR values were higher after whey (0.15 ± 0.02%/h) than after casein (0.08 ± 0.01%/h; P < 0.01) and casein hydrolysate (0.10 ± 0.01%/h; P < 0.05) ingestion.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Milk protein",
+   "what_we_know": "Not the same thing as casein. Milk protein is about 80% casein and 20% whey, the same mix as in milk. We didn't count trials of it here. In one 9-week trial, a drink that was 80% casein built as much muscle as faster milk proteins.",
+   "sources": [
+    {
+     "pmid": "28422532",
+     "doi": "10.1123/ijsnem.2016-0333",
+     "title": "Effects of Postexercise Protein Intake on Muscle Mass and Strength During Resistance Training: Is There an Optimal Ratio Between Fast and Slow Proteins?",
+     "first_author": "Fabre M",
+     "year": 2017,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the RT-induced changes in lean body mass (p < .01), dynamic (p < .01), and isometric muscle strength (p < .05) increased similarly in all experimental groups",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Whey and casein blends",
+   "what_we_know": "Fine, but not proven better than either one alone. In 30 older men who lifted for 12 weeks, 40 g of a mostly whey blend made no difference, whether they took it after training or before bed.",
+   "sources": [
+    {
+     "pmid": "40539259",
+     "doi": "10.1080/15502783.2025.2519511",
+     "title": "Neither pre-sleep nor post-exercise protein consumption influences resistance exercise training adaptations in older adults",
+     "first_author": "Klemp AO",
+     "year": 2025,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Consuming 40 g of protein post-exercise or pre-sleep did not enhance RET-induced improvements in muscle thickness or strength in older adults",
+     "funding_or_coi": "Used a Dymatize protein powder."
+    }
+   ]
+  },
+  {
+   "form": "Cottage cheese and other dairy",
+   "what_we_know": "Food does the job too. 30 g of protein from cottage cheese before bed acted the same as 30 g from a casein shake for calorie burn and hunger the next morning. Muscle wasn't measured.",
+   "sources": [
+    {
+     "pmid": "30249314",
+     "doi": "10.1017/s0007114518002416",
+     "title": "Pre-sleep protein in casein supplement or whole-food form has no impact on resting energy expenditure or hunger in women",
+     "first_author": "Leyh SM",
+     "year": 2018,
+     "journal": "Br J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "These data suggest that the metabolic response from whole-food protein do not differ from the metabolic response of liquid protein.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "A2 casein",
+   "what_we_know": "Made from milk with one type of casein (A2) and not the other (A1). It may be easier on some stomachs, but we found no trial showing it builds more muscle.",
+   "sources": [
+    {
+     "pmid": "30722004",
+     "doi": "10.1093/nutrit/nuy063",
+     "title": "Milk A1 β-casein and health-related outcomes in humans: a systematic review",
+     "first_author": "Küllenberg de Gaudry D",
+     "year": 2019,
+     "journal": "Nutr Rev",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "provides moderate certainty for adverse digestive health effects of A1 β-casein compared with A2 β-casein but low or very low certainty for other health",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "We found no official limit for casein. Trials gave up to 56 g a day for 8 weeks and 54 g a day for 12 weeks. For total protein, a sports nutrition society says 0.6 to 0.9 g per lb a day (1.4 to 2.0 g/kg) is enough for most active people.",
+  "side_effects": "Few trials reported on side effects at all. The likely one is an upset stomach: bloating, gas or feeling too full, because casein is thick and digests slowly. In one trial of 41 people with touchy stomachs, milkshakes with 50 g of protein caused fewer symptoms when the casein had been partly broken down first. Very small amounts of casein can trigger a reaction if you have a milk allergy.",
+  "interactions": "Levodopa (Parkinson's): protein can block some of it from being absorbed, so ask your doctor how to space them. Thyroid pills (levothyroxine) and the antibiotic ciprofloxacin absorbed less when taken with milk. We found no test with casein powder, but it comes from milk and can carry calcium, so take them apart. Tested athletes: buy a batch certified for sport, since powders can be contaminated.",
+  "talk_to_clinician_first": "Milk allergy: don't take it. Kidney disease: ask your kidney doctor first, because protein is often limited on purpose. Taking levodopa: ask about timing. Pregnant: get your protein from food and ask your doctor before using a high-protein supplement, since one older trial linked them to more babies born small. PKU (phenylketonuria): casein contains phenylalanine, so only use what your clinic gives you.",
+  "sources": [
+   {
+    "pmid": "28642676",
+    "doi": "10.1186/s12970-017-0177-8",
+    "title": "International Society of Sports Nutrition Position Stand: protein and exercise",
+    "first_author": "Jäger R",
+    "year": 2017,
+    "journal": "J Int Soc Sports Nutr",
+    "type": "guideline",
+    "read": "full_text",
+    "finding_quote": "an overall daily protein intake in the range of 1.4-2.0 g protein/kg body weight/day (g/kg/d) is sufficient for most exercising individuals",
+    "funding_or_coi": "Some authors work with supplement companies."
+   },
+   {
+    "pmid": "27797709",
+    "doi": "10.3945/ajcn.116.137919",
+    "title": "Whey protein lowers blood pressure and improves endothelial function and lipid biomarkers in adults with prehypertension and mild hypertension: results from the chronic Whey2Go randomized controlled trial",
+    "first_author": "Fekete ÁA",
+    "year": 2016,
+    "journal": "Am J Clin Nutr",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "Forty-two participants were randomly assigned to consume 2 × 28 g whey protein/d, 2 × 28 g Ca caseinate/d, or 2 × 27 g maltodextrin (control)/d for 8 wk",
+    "funding_or_coi": "UK public research money, in partnership with Volac, a whey maker."
+   },
+   {
+    "pmid": "32708428",
+    "doi": "10.3390/nu12072140",
+    "title": "Randomised Controlled Trial: Partial Hydrolysation of Casein Protein in Milk Decreases Gastrointestinal Symptoms in Subjects with Functional Gastrointestinal Disorders",
+    "first_author": "Laatikainen R",
+    "year": 2020,
+    "journal": "Nutrients",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "The results suggest that the partial hydrolysation of milk proteins (mainly casein) reduces subjective symptoms to some extent in subjects with functional gastrointestinal disorders.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "18384430",
+    "doi": "10.1111/j.1365-2222.2008.02968.x",
+    "title": "Cow's milk allergy in adults is rare but severe: both casein and whey proteins are involved",
+    "first_author": "Lam HY",
+    "year": 2008,
+    "journal": "Clin Exp Allergy",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "ED are low, starting from 0.3 mg CM protein.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "37355689",
+    "doi": "10.1038/s41531-023-00541-w",
+    "title": "To restrict or not to restrict? Practical considerations for optimizing dietary protein interactions on levodopa absorption in Parkinson's disease",
+    "first_author": "Rusch C",
+    "year": 2023,
+    "journal": "NPJ Parkinsons Dis",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Dietary proteins which convert into amino acids after digestion are implicated as major factors that inhibit levodopa absorption.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "29589994",
+    "doi": "10.1089/thy.2017.0428",
+    "title": "Concurrent Milk Ingestion Decreases Absorption of Levothyroxine",
+    "first_author": "Chon DA",
+    "year": 2018,
+    "journal": "Thyroid",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Patients managed with thyroid hormone should be advised to avoid taking their levothyroxine simultaneously with cow's milk.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "1934862",
+    "doi": "10.1038/clpt.1991.174",
+    "title": "Interference of dairy products with the absorption of ciprofloxacin",
+    "first_author": "Neuvonen PJ",
+    "year": 1991,
+    "journal": "Clin Pharmacol Ther",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "We conclude that the absorption of ciprofloxacin can be reduced by concomitant ingestion of milk or yogurt.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "26031211",
+    "doi": "10.1002/14651858.cd000032.pub3",
+    "title": "Antenatal dietary education and supplementation to increase energy and protein intake",
+    "first_author": "Ota E",
+    "year": 2015,
+    "journal": "Cochrane Database Syst Rev",
+    "type": "systematic review",
+    "read": "abstract",
+    "finding_quote": "was associated with a significantly increased risk of small-for-gestational age babies (RR 1.58, 95% CI 1.03 to 2.41, moderate-quality evidence)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "32829751",
+    "doi": "10.1053/j.ajkd.2020.05.006",
+    "title": "KDOQI Clinical Practice Guideline for Nutrition in CKD: 2020 Update",
+    "first_author": "Ikizler TA",
+    "year": 2020,
+    "journal": "Am J Kidney Dis",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": "provides comprehensive up-to-date information on the understanding and care of patients with chronic kidney disease (CKD)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41468235",
+    "doi": "10.1123/ijsnem.2025-0177",
+    "title": "Navigating the Risks Beyond the Label: Unpacking Global Nutritional Supplement Safety",
+    "first_author": "Wardenaar FC",
+    "year": 2026,
+    "journal": "Int J Sport Nutr Exerc Metab",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "High-risk products (potential anti-doping rule violations), including certain herbal blends, preworkouts, and weight-management supplements, were reported across all regions.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40871699",
+    "doi": "10.3390/nu17162671",
+    "title": "Protein Substitute Absorption: A Randomised Controlled Trial Comparing CGMP vs. Amino Acids vs. Micellar Casein in Healthy Volunteers",
+    "first_author": "Daly A",
+    "year": 2025,
+    "journal": "Nutrients",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "There was a consistent delivery of AAs for casein demonstrated by a sustained curve",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "You need casein before bed to build muscle",
+   "reality": "Not if your daily protein is the same. In a 10-week trial, 13 men lifted and ate about 0.8 g of protein per lb (1.8 g/kg) a day. The ones who had 35 g of casein in the daytime gained as much as the ones who had it at night. An 8-week trial with 54 g found the same. These trials were small, so a slight edge could have been missed.",
+   "sources": [
+    {
+     "pmid": "29764464",
+     "doi": "10.1186/s12970-018-0228-9",
+     "title": "Daytime and nighttime casein supplements similarly increase muscle size and strength in response to resistance training earlier in the day: a preliminary investigation",
+     "first_author": "Joy JM",
+     "year": 2018,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Both NT and DT protein consumption as part of a 24-h nutrition approach are effective for increasing strength and hypertrophy.",
+     "funding_or_coi": "Funded by Dymatize and FrieslandCampina, which sell protein. Several authors worked for or were paid by them."
+    },
+    {
+     "pmid": "28515842",
+     "doi": "10.70252/qwha8703",
+     "title": "Casein Protein Supplementation in Trained Men and Women: Morning versus Evening",
+     "first_author": "Antonio J",
+     "year": 2017,
+     "journal": "Int J Exerc Sci",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the addition of 54 grams of casein protein in the morning or evening had no significant effects on body composition",
+     "funding_or_coi": "MusclePharm supplied the casein. The lead author runs the International Society of Sports Nutrition."
+    }
+   ]
+  },
+  {
+   "claim": "Casein before bed is proven, because a big study showed more muscle",
+   "reality": "That study is real. After 12 weeks, 44 young men gained more muscle and strength with a nightly casein drink (half of it hydrolyzed). But the other group got a drink with no protein and no calories, so the casein group ate more protein overall. It shows that extra protein can help. It doesn't show that bedtime is special.",
+   "sources": [
+    {
+     "pmid": "25926415",
+     "doi": "10.3945/jn.114.208371",
+     "title": "Protein Ingestion before Sleep Increases Muscle Mass and Strength Gains during Prolonged Resistance-Type Exercise Training in Healthy Young Men",
+     "first_author": "Snijders T",
+     "year": 2015,
+     "journal": "J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Protein ingestion before sleep represents an effective dietary strategy to augment muscle mass and strength gains during resistance exercise training in young men.",
+     "funding_or_coi": "The same group's later review lists bedtime-protein grants from GlaxoSmithKline and Top Institute Food and Nutrition, and author ties to FrieslandCampina, Nutricia and PepsiCo."
+    },
+    {
+     "pmid": "29764464",
+     "doi": "10.1186/s12970-018-0228-9",
+     "title": "Daytime and nighttime casein supplements similarly increase muscle size and strength in response to resistance training earlier in the day: a preliminary investigation",
+     "first_author": "Joy JM",
+     "year": 2018,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "as the control group did not receive an isocaloric or isonitrogenous comparator",
+     "funding_or_coi": "Funded by Dymatize and FrieslandCampina, which sell protein. Several authors worked for or were paid by them."
+    },
+    {
+     "pmid": "30895177",
+     "doi": "10.3389/fnut.2019.00017",
+     "title": "The Impact of Pre-sleep Protein Ingestion on the Skeletal Muscle Adaptive Response to Exercise in Humans: An Update",
+     "first_author": "Snijders T",
+     "year": 2019,
+     "journal": "Front Nutr",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Whether pre-sleep protein ingestion has surplus benefits compared with protein supplemented at other time points throughout the day remains to be established.",
+     "funding_or_coi": "Work on bedtime protein was paid for by GlaxoSmithKline and Top Institute Food and Nutrition. Authors have ties to FrieslandCampina, Nutricia and PepsiCo."
+    }
+   ]
+  },
+  {
+   "claim": "More overnight muscle repair means more muscle",
+   "reality": "Those are two different things. 40 g before bed raised muscle building for one night in young men after lifting and in older men. Smaller doses of 20 to 30 g didn't. When people were followed for 8 to 10 weeks on equal protein, bedtime casein didn't leave them with more muscle.",
+   "sources": [
+    {
+     "pmid": "22330017",
+     "doi": "10.1249/mss.0b013e31824cc363",
+     "title": "Protein ingestion before sleep improves postexercise overnight recovery",
+     "first_author": "Res PT",
+     "year": 2012,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Protein ingestion before sleep increased whole-body protein synthesis rates",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28536184",
+     "doi": "10.1152/ajpendo.00273.2016",
+     "title": "Presleep dietary protein-derived amino acids are incorporated in myofibrillar protein during postexercise overnight recovery",
+     "first_author": "Trommelen J",
+     "year": 2018,
+     "journal": "Am J Physiol Endocrinol Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the ingestion of 30 g casein protein with or without additional free leucine before sleep does not increase muscle protein synthesis rates during postexercise overnight recovery",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28855419",
+     "doi": "10.3945/jn.117.254532",
+     "title": "Protein Ingestion before Sleep Increases Overnight Muscle Protein Synthesis Rates in Healthy Older Men: A Randomized Controlled Trial",
+     "first_author": "Kouw IW",
+     "year": 2017,
+     "journal": "J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Ingestion of 40 g protein before sleep increases myofibrillar protein synthesis rates during overnight sleep.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Slow casein is better at night, fast whey is better after training",
+   "reality": "The two have been tested side by side at bedtime. After an evening workout, 45 g of either one raised overnight muscle building by about the same amount. Over a few daytime hours it's a split: whey did more in some trials, and the two tied in others. Over weeks of training, most trials found them about even.",
+   "sources": [
+    {
+     "pmid": "36857005",
+     "doi": "10.1007/s40279-023-01822-3",
+     "title": "Pre-sleep Protein Ingestion Increases Mitochondrial Protein Synthesis Rates During Overnight Recovery from Endurance Exercise: A Randomized Controlled Trial",
+     "first_author": "Trommelen J",
+     "year": 2023,
+     "journal": "Sports Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The overnight muscle protein synthetic response to whey and casein protein does not differ.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19589961",
+     "doi": "10.1152/japplphysiol.00076.2009",
+     "title": "Ingestion of whey hydrolysate, casein, or soy protein isolate: effects on mixed muscle protein synthesis at rest and following resistance exercise in young men",
+     "first_author": "Tang JE",
+     "year": 2009,
+     "journal": "J Appl Physiol (1985)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "MPS after consumption of whey was approximately 93% greater than casein (P < 0.01)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21045172",
+     "doi": "10.1152/ajpendo.00513.2010",
+     "title": "Whey and casein labeled with L-[1-13C]leucine and muscle protein synthesis: effect of resistance exercise and protein ingestion",
+     "first_author": "Reitelseder S",
+     "year": 2011,
+     "journal": "Am J Physiol Endocrinol Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Myofibrillar protein synthesis was equally increased 1-6 h postexercise after whey and casein intake",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21535185",
+     "doi": "10.1111/j.1600-0838.2011.01318.x",
+     "title": "Stimulation of muscle protein synthesis by whey and caseinate ingestion after resistance exercise in elderly individuals",
+     "first_author": "Dideriksen KJ",
+     "year": 2011,
+     "journal": "Scand J Med Sci Sports",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "MPS does not differ with whey and caseinate feeding immediately after heavy resistance exercise in elderly individuals",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24149728",
+     "doi": null,
+     "title": "The Effects of Pre- and Post-Exercise Whey vs. Casein Protein Consumption on Body Composition and Performance Measures in Collegiate Female Athletes",
+     "first_author": "Wilborn CD",
+     "year": 2013,
+     "journal": "J Sports Sci Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There does not appear to be a difference in the performance- enhancing effects between whey and casein proteins.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "A shake before bed makes you fat",
+   "reality": "Trials don't show that. Trained people who added 54 g of casein a day for 8 weeks didn't gain fat, whether they had it in the morning or at night. In 13 trained women and in men with obesity, casein at bedtime didn't slow overnight fat burning. The calories still count toward your day.",
+   "sources": [
+    {
+     "pmid": "31504693",
+     "doi": "10.1093/jn/nxz186",
+     "title": "Lipolysis and Fat Oxidation Are Not Altered with Presleep Compared with Daytime Casein Protein Intake in Resistance-Trained Women",
+     "first_author": "Allman BR",
+     "year": 2020,
+     "journal": "J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no differences in overnight SCAAT lipolysis between conditions",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28515842",
+     "doi": "10.70252/qwha8703",
+     "title": "Casein Protein Supplementation in Trained Men and Women: Morning versus Evening",
+     "first_author": "Antonio J",
+     "year": 2017,
+     "journal": "Int J Exerc Sci",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the additional consumption of protein calories did not result in an increase in fat mass despite the fact that exercise volume did not change",
+     "funding_or_coi": "MusclePharm supplied the casein. The lead author runs the International Society of Sports Nutrition."
+    },
+    {
+     "pmid": "27472361",
+     "doi": "10.3390/nu8080452",
+     "title": "The Effect of Casein Protein Prior to Sleep on Fat Metabolism in Obese Men",
+     "first_author": "Kinsey AW",
+     "year": 2016,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CAS may be consumed before sleep without impeding overnight or morning fat metabolism in young, obese men.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Casein keeps you full until morning",
+   "reality": "Usually not. A review of 11 studies found little to no effect on appetite from 24 to 48 g before bed. In the daytime a few trials saw less hunger for an hour or two, and others didn't.",
+   "sources": [
+    {
+     "pmid": "34070862",
+     "doi": "10.3390/nu13061872",
+     "title": "Pre-Sleep Casein Supplementation, Metabolism, and Appetite: A Systematic Review",
+     "first_author": "Dela Cruz J",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "limited to no effects on metabolism or appetite when ingesting 24-48 g of casein 30 min before sleep",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Casein helps you sleep",
+   "reality": "The powder hasn't. Five small trials of 20 to 40 g found no clear improvement, whether for one night or for 16 weeks. The sleep claims come from a different product, a milk fragment called Lactium, sold in capsules of a few hundred milligrams. Its own trials are small and don't fully agree.",
+   "sources": [
+    {
+     "pmid": "42897977",
+     "doi": "10.1080/15502783.2026.2746899",
+     "title": "Pre-sleep milk-derived proteins do not impair sleep or recovery in elite female athletes",
+     "first_author": "Paterson KGP",
+     "year": 2026,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "did not impair objective or subjective measures of sleep or recovery compared with PLA",
+     "funding_or_coi": "Part-funded by Actus Nutrition and the National Dairy Council."
+    },
+    {
+     "pmid": "39541860",
+     "doi": "10.1016/j.clnu.2024.10.039",
+     "title": "The impact of Alpha-s1 Casein hydrolysate on chronic insomnia: A randomized, double-blind controlled trial",
+     "first_author": "Chang CM",
+     "year": 2024,
+     "journal": "Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "participants in the ACH group received 600 mg of ACH daily",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31252661",
+     "doi": "10.3390/nu11071466",
+     "title": "A Double-Blind, Randomized, Placebo-Controlled Crossover Clinical Study of the Effects of Alpha-s1 Casein Hydrolysate on Sleep Disturbance",
+     "first_author": "Kim HJ",
+     "year": 2019,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "showed a similar tendency to improve during both ACH and placebo phases without significant group differences",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43209085",
+     "doi": "10.1039/d6fo04238d",
+     "title": "Effects of higher protein intake from different dietary sources on sleep quality and gut microbiota in older adults in Singapore: a randomized controlled trial",
+     "first_author": "Yu L",
+     "year": 2026,
+     "journal": "Food Funct",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no significant group-by-time interactions were detected",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [
+  {
+   "name": "Sleep Quality",
+   "why": "Added as a row (already in the vocabulary): casein is sold for bedtime and five trials measured sleep."
+  },
+  {
+   "name": "Allergic Reactions",
+   "why": "Added as a safety row (already in the vocabulary): milk allergy is the main reason not to take it."
+  },
+  {
+   "name": "Power Output",
+   "why": "Left out. One acute Ramadan trial (Demirli 2026, PMID 41824520), Sadeghi 2025 and Bayrakdaroglu 2025 measured sprint power, too mixed in design for a row."
+  }
+ ],
+ "unsure": [
+  "Muscle Mass is the grade most open to argument. Our own count (2 wins in 7) alone would read 'none' (D). It is 'mixed' (C) because the 2026 network review (Li Y 2026, PMID 42625626) has casein clear of zero while Mohammadi 2025 does not. Li's casein group lists Tieland 2012 and Leenders 2013 as casein, but Hidayat 2018's table says milk protein concentrate, and its table gives Babault's trial a wrong author and year. The review rates casein vs placebo as low certainty. Read it beside the whey page: head to head the two were mostly even.",
+  "Muscle Strength: the same network review ranks casein second for one-rep max (24 trials) but prints no casein number in the paper, only in a supplement not opened, and warns about mixing different lifts. The row stays on our own count.",
+  "Bedtime vs daytime: Yildiz 2025 (PMID 40944141) also found no difference over 12 weeks, but it was 15 g of casein-enriched milk after stomach surgery, so it is left off the page. Klemp 2025 used a mostly whey blend and sits under Forms.",
+  "The pooled casein numbers (lean mass +1.10 kg, fat -0.06 kg, weight -0.32 kg) come from the casein subgroup in Mohammadi 2025 (PMID 41470822). That subgroup includes trials where the comparison was whey or where training differed, so the page says 'some against whey'. No clean casein-only pool against a protein-free drink was found.",
+  "Verdijk 2009 (PMID 19106243): the abstract doesn't name the protein. Hidayat 2018's trial table lists casein hydrolysate and Labata-Lezaun 2020 lists casein, so it is counted.",
+  "Snijders 2015 (PMID 25926415): the protein was half casein, half casein hydrolysate (Snijders 2019). Daily protein of 1.9 vs 1.3 g/kg comes from Joy 2018's introduction.",
+  "Appetite: 11 of 16 trials found nothing, just over the two-thirds line, so it is 'none' (D). The daytime trials on their own (1 win, 2 split, 2 none) would read 'mixed'. Alfenas 2010 (PMID 20414547, 7 days of casein, whey, soy or control breakfasts) is not counted, because its abstract compares casein only with whey.",
+  "Read as abstracts only: Snijders 2015, Knuiman 2019, Verdijk 2009, Dulac 2021, Ormsbee 2015, Abbott 2019, Aussieker 2026, Claessens 2009, Pal 2010 (both), Figueroa 2014, Saunders 2009, Trommelen 2018, Yu 2026, Yao 2025, Galera 2010, Teixeira 2004, Hermansen 2001. Claessens reports casein and whey users together for its main results.",
+  "Kidney Function is Unclear. The one trial (Galera 2010, 14 days, 30 residents of a care home, read as an abstract) used caseinate only as the comparison for glutamine, with no protein-free group. Counting it anyway would make this Likely Safe.",
+  "Blood Pressure: Zhou 2024 (PMID 38924998) could only be read as an abstract. Its reference list includes a trial of lactotripeptide pills (Yoshizawa 2010), so its casein number may mix pills with powder. The C rests on the four powder trials.",
+  "Ting 2026, Yao 2025 and Yu 2026 report one Singapore trial (NCT05400005). It is counted once per row. Ting's full text gives no group difference for BMI, blood pressure, LDL, triglycerides and fasting sugar. Yao and Yu were read as abstracts.",
+  "Body Weight: Jonvik 2019 lists body mass only in a supplement that wasn't opened, and Knuiman 2019 doesn't give it in the abstract, so neither is counted.",
+  "Arnberg 2013 (PMID 25191599), in teens, isn't counted, because the rows cover adults. Against water it found no difference in blood pressure, LDL or triglycerides.",
+  "SAFETY: PKU advice (casein contains phenylalanine) rests on a trial in healthy volunteers of protein drinks made for PKU, not on a warning about casein powder. Someone should confirm the wording.",
+  "SAFETY: no test of casein powder with levothyroxine, ciprofloxacin or levodopa was found. The advice is carried over from milk (levothyroxine, ciprofloxacin) and from dietary protein (levodopa).",
+  "SAFETY: the EFSA and NIH pages on protein couldn't be opened from this session, so the 'no official limit' line rests on not finding one.",
+  "Heavy Metals: the Clean Label Project report (January 2025) was read in full. It isn't peer-reviewed, comes from a group that sells a certification, and has no DOI, so it is named in the text and not in the source list. It has no casein or milk protein category, so casein stays Unclear while whey is Caution."
+ ],
+ "search_log": [
+  {
+   "tool": "Europe PMC (PubMed records)",
+   "query": "(ABSTRACT:casein OR ABSTRACT:caseinate) AND (ABSTRACT:\"resistance training\" OR ABSTRACT:\"weight training\" OR ABSTRACT:\"strength training\" OR ABSTRACT:\"resistance exercise\") NOT (ABSTRACT:rats OR ABSTRACT:mice OR ABSTRACT:cows)",
+   "results": 64
+  },
+  {
+   "tool": "Europe PMC (PubMed records)",
+   "query": "(ABSTRACT:\"pre-sleep\" OR ABSTRACT:presleep OR ABSTRACT:\"before sleep\" OR ABSTRACT:\"before bed\" OR ABSTRACT:\"prior to sleep\" OR ABSTRACT:nighttime) AND ABSTRACT:protein AND (ABSTRACT:\"resistance training\" OR ABSTRACT:\"exercise\")",
+   "results": 77
+  },
+  {
+   "tool": "Europe PMC (PubMed records)",
+   "query": "(TITLE:\"presleep\" OR TITLE:\"pre-sleep\" OR TITLE:\"before sleep\" OR TITLE:\"bedtime\") AND TITLE:protein AND (TITLE:\"meta-analysis\" OR TITLE:review)",
+   "results": 1
+  },
+  {
+   "tool": "Europe PMC (PubMed records)",
+   "query": "(ABSTRACT:casein OR ABSTRACT:caseinate) AND (ABSTRACT:\"muscle damage\" OR ABSTRACT:soreness OR ABSTRACT:\"eccentric\") NOT (ABSTRACT:rats OR ABSTRACT:mice OR ABSTRACT:cows)",
+   "results": 13
+  },
+  {
+   "tool": "Europe PMC (PubMed records)",
+   "query": "(ABSTRACT:casein OR ABSTRACT:caseinate) AND (ABSTRACT:\"time trial\" OR ABSTRACT:\"time to exhaustion\" OR ABSTRACT:\"endurance performance\") NOT (ABSTRACT:rats OR ABSTRACT:mice OR ABSTRACT:cows)",
+   "results": 7
+  },
+  {
+   "tool": "Europe PMC (PubMed records)",
+   "query": "(ABSTRACT:casein OR ABSTRACT:caseinate) AND (ABSTRACT:appetite OR ABSTRACT:satiety OR ABSTRACT:hunger) AND (ABSTRACT:adults OR ABSTRACT:men OR ABSTRACT:women OR ABSTRACT:subjects) NOT (ABSTRACT:rats OR ABSTRACT:mice OR ABSTRACT:cows)",
+   "results": 50
+  },
+  {
+   "tool": "Europe PMC (PubMed records)",
+   "query": "(ABSTRACT:casein OR ABSTRACT:caseinate) AND ABSTRACT:sleep AND (ABSTRACT:randomized OR ABSTRACT:randomised OR ABSTRACT:crossover OR ABSTRACT:placebo) NOT (ABSTRACT:rats OR ABSTRACT:mice OR ABSTRACT:cows)",
+   "results": 30
+  },
+  {
+   "tool": "Europe PMC (PubMed records)",
+   "query": "(ABSTRACT:casein OR ABSTRACT:caseinate) AND (ABSTRACT:\"body weight\" OR ABSTRACT:\"fat mass\" OR ABSTRACT:\"weight loss\" OR ABSTRACT:\"body composition\") AND (ABSTRACT:randomized OR ABSTRACT:randomised) NOT (ABSTRACT:rats OR ABSTRACT:mice OR ABSTRACT:cows)",
+   "results": 62
+  },
+  {
+   "tool": "Europe PMC (PubMed records)",
+   "query": "(ABSTRACT:casein OR ABSTRACT:caseinate) AND (ABSTRACT:\"blood pressure\" OR ABSTRACT:\"LDL cholesterol\" OR ABSTRACT:triglycerides OR ABSTRACT:\"fasting glucose\") AND (ABSTRACT:randomized OR ABSTRACT:randomised) NOT (ABSTRACT:rats OR ABSTRACT:mice OR ABSTRACT:cows)",
+   "results": 55
+  },
+  {
+   "tool": "Europe PMC (PubMed records)",
+   "query": "(TITLE:casein OR TITLE:caseinate) AND ABSTRACT:\"bone mineral density\" AND (ABSTRACT:women OR ABSTRACT:men OR ABSTRACT:adults) NOT (ABSTRACT:rats OR ABSTRACT:mice OR ABSTRACT:cows)",
+   "results": 3
+  },
+  {
+   "tool": "Europe PMC (PubMed records)",
+   "query": "(ABSTRACT:casein OR ABSTRACT:caseinate) AND (ABSTRACT:\"kidney function\" OR ABSTRACT:\"renal function\" OR ABSTRACT:\"glomerular filtration\") AND (ABSTRACT:randomized OR ABSTRACT:randomised) NOT (ABSTRACT:rats OR ABSTRACT:mice OR ABSTRACT:cows)",
+   "results": 5
+  },
+  {
+   "tool": "Europe PMC (PubMed records)",
+   "query": "(TITLE:\"protein powder\" OR TITLE:\"protein powders\" OR TITLE:\"protein supplements\" OR TITLE:\"protein supplement\") AND (ABSTRACT:metals OR ABSTRACT:cadmium OR ABSTRACT:lead OR ABSTRACT:contamination)",
+   "results": 24
+  },
+  {
+   "tool": "Europe PMC (PubMed records)",
+   "query": "(TITLE:casein OR TITLE:caseinate) AND (TITLE:anaphylaxis OR TITLE:allergy OR TITLE:allergic)",
+   "results": 87
+  },
+  {
+   "tool": "Europe PMC (PubMed records)",
+   "query": "TITLE:levodopa AND TITLE:protein AND TITLE:diet*",
+   "results": 7
+  },
+  {
+   "tool": "Europe PMC (PubMed records)",
+   "query": "(TITLE:casein OR TITLE:\"protein supplement\" OR TITLE:whey) AND (TITLE:\"case report\" OR TITLE:\"liver injury\" OR TITLE:hepatotoxicity OR TITLE:acne)",
+   "results": 18
+  },
+  {
+   "tool": "PubMed",
+   "query": "casein supplementation resistance training randomized muscle mass strength",
+   "results": 16
+  },
+  {
+   "tool": "PubMed",
+   "query": "(pre-sleep OR presleep OR bedtime OR nighttime) AND casein AND (exercise OR muscle)",
+   "results": 38
+  },
+  {
+   "tool": "Europe PMC (PubMed records)",
+   "query": "casein or protein types AND meta-analysis AND protein AND (resistance, muscle, strength or body composition) in title, 2022 to 2026",
+   "results": 10
+  },
+  {
+   "tool": "PubMed",
+   "query": "casein AND (sleep quality OR sleep) AND (randomized OR placebo) AND protein supplementation",
+   "results": 10
+  },
+  {
+   "tool": "PubMed",
+   "query": "casein or caseinate, blood pressure, randomized, weeks or months, against whey, soy, carbohydrate or control",
+   "results": 15
+  },
+  {
+   "tool": "PubMed",
+   "query": "casein or caseinate AND kidney filtering, creatinine or kidney function, healthy or randomized, humans",
+   "results": 8
+  },
+  {
+   "tool": "PubMed",
+   "query": "casein or caseinate AND bone mineral density or content, randomized, supplement, adults",
+   "results": 2
+  },
+  {
+   "tool": "PubMed",
+   "query": "casein or caseinate, randomized, weeks, diabetes or glucose, supplement, humans",
+   "results": 9
+  },
+  {
+   "tool": "PubMed",
+   "query": "protein powder or supplement AND lead, cadmium, arsenic or heavy metals AND casein, milk protein or dairy",
+   "results": 16
+  },
+  {
+   "tool": "PubMed",
+   "query": "casein or caseinate AND appetite, satiety, hunger or food intake, randomized or crossover, humans",
+   "results": 42
+  },
+  {
+   "tool": "PubMed",
+   "query": "casein or caseinate AND levothyroxine, ciprofloxacin or levodopa AND absorption",
+   "results": 3
+  },
+  {
+   "tool": "PubMed",
+   "query": "micellar casein AND caseinate AND (training OR strength OR muscle)",
+   "results": 0
+  },
+  {
+   "tool": "WebSearch",
+   "query": "EFSA scientific opinion dietary reference values protein no tolerable upper intake level",
+   "results": 10
+  }
+ ]
+}

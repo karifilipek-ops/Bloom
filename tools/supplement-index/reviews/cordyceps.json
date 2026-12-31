@@ -1,0 +1,336 @@
+{
+ "slug": "cordyceps",
+ "reviewed": "2026-12-31",
+ "visitor_conclusion": "Don't buy it to race faster, get stronger or raise testosterone. It may help you last a bit longer in a lab-style effort, but the trials disagree. Avoid the wild kind, stop it before surgery, and don't treat it as kidney or diabetes medicine.",
+ "right_conclusion": true,
+ "blind_grades": [
+  {
+   "claim": "Endurance",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 8,
+   "why_if_different": "Same letter. Counts differ (11 vs 8): the page also counts Koh 2020, Xiao 1999 and Pasha 2024, which I had left out or doubted. Accepting them is reasonable. See F5 on how two are coded."
+  },
+  {
+   "claim": "Sprint Performance",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 2,
+   "why_if_different": "Same letter. The page also counts Wang 2021 swimmers through a review, which I had not read when I graded."
+  },
+  {
+   "claim": "Fatigue",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 3,
+   "why_if_different": "Same letter. The page misses the Cs-4 long COVID trial (F4)."
+  },
+  {
+   "claim": "Muscle Strength",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 2,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Testosterone",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 2,
+   "why_if_different": "Same letter. The page also counts Wang 2021 through a review; it rightly doesn't lean on it."
+  },
+  {
+   "claim": "Libido",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 0,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Kidney Function",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "moderate",
+   "my_studies": 115,
+   "why_if_different": "Same letter. I called the size moderate and counted the 115 trials that measured creatinine; the page uses all 157 and small. Either gives C."
+  },
+  {
+   "claim": "Blood Glucose",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 53,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Sleep Quality",
+   "ours": "D",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 4,
+   "why_if_different": "The page counts 2 trials. I found 4 with a comparison group (3 better, 1 worse), which is mixed with low consistency: C (F3)."
+  },
+  {
+   "claim": "Muscle Damage",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 2,
+   "why_if_different": "Same letter. The page also counts Wang 2021 through a review."
+  },
+  {
+   "claim": "Reaction Time",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 1,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Respiratory Infections",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 2,
+   "why_if_different": "Same letter, but the page misses the one trial that counted colds (F1)."
+  },
+  {
+   "claim": "Bleeding",
+   "ours": "Caution",
+   "mine": "Caution",
+   "my_effect": "case reports",
+   "my_studies": 0,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Heavy Metals",
+   "ours": "Caution",
+   "mine": "Caution",
+   "my_effect": "case reports",
+   "my_studies": 0,
+   "why_if_different": ""
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "rows/respiratory-infections (studies, studies_basis, counted_trials, grade_reason, plain_english, groups) and myths/2/reality",
+   "problem": "The page says nobody has counted colds in healthy people. That is untrue. Jung 2019 (J Nutr Health 52:258, DOI 10.4163/jnh.2019.52.3.258) gave C. militaris or placebo to 100 healthy adults for 12 weeks and tracked colds: no significant effect on how many they caught or on symptoms, even though NK activity and IgA rose. The page cites a different Jung 2019 paper (PMID 30925876).",
+   "fix": "Count it: 2 trials, both none. Grade stays D. Tell readers the one trial that counted colds found no fewer. Read as an abstract only; the publisher site was blocked.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "rows/kidney-function/groups/1/finding, counter_evidence, counter_sources/0/finding_quote",
+   "problem": "The page says the placebo trial of C. militaris contradicts itself because filtration ended lower (28.3 vs 32.8). The 2020 correction withdrew those numbers. Corrected eGFR rose from 31.8 to 45.6 on cordyceps, and corrected creatinine went from 217.5 to 149.1 umol/L against 213.0 to 204.0 on placebo. The page mentions the correction but still prints the withdrawn result.",
+   "fix": "Replace the text with the corrected numbers, and say the paper had to correct its main kidney numbers and gives no end-of-trial eGFR for placebo. Grade stays C.",
+   "evidence_pmids": [
+    "31049139",
+    "33354275"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "high",
+   "where": "rows/sleep-quality (effect, studies, counted_trials, grade and text)",
+   "problem": "The page says there are two trials with opposite answers. Two more exist: Amanda 2025 (120 adults with memory worries, placebo, 12 weeks, PSQI 2.90 points better, 95% CI 1.99 to 3.81; DOI 10.37275/ehi.v6i2.130) and Chen 2025 (110 long COVID patients, open, waitlist, insomnia score 2.9 points better, 95% CI 1.2 to 4.6; DOI 10.15212/amm-2024-0089). The page's own source Dziedzic 2026 describes the second.",
+   "fix": "Count 4 trials: 3 benefit, 1 worse. By RUBRIC.md that is mixed with low consistency, grade C. Say one was open with no placebo and that these two were read as abstracts. If the second reader rejects Amanda 2025 (small journal), 3 trials that disagree stay D and the count becomes 3.",
+   "evidence_pmids": [
+    "34858228",
+    "40726627",
+    "43176365"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "rows/fatigue (studies, counted_trials, grade_reason, plain_english)",
+   "problem": "'In the two trials that asked, people on it did no better' leaves out Chen 2025: 110 long COVID patients, fatigue score 8.1 points better than a waitlist (95% CI 2.0 to 14.2). It was open and had no placebo, but RUBRIC.md counts trials with a control group.",
+   "fix": "Count 3 trials (2 none, 1 benefit). Grade stays D. Say the good result came from an open trial with no placebo.",
+   "evidence_pmids": [
+    "43176365"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "rows/endurance/counted_trials and studies_basis",
+   "problem": "Chen 2010 and Xiao 1999 are coded split, but both abstracts report gains only inside the Cs-4 group, with no between-group result. RUBRIC.md codes that as none.",
+   "fix": "Code both none: 4 benefit, 1 split, 6 none. Effect mixed, low consistency and grade C still hold.",
+   "evidence_pmids": [
+    "20804368"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "high",
+   "where": "safety/side_effects and safety/interactions",
+   "problem": "The only fatal case report is missing. A 76-year-old man on the cancer drug sunitinib died of sudden liver failure after 2 months of cordyceps capsules (Jangsirikul 2016, conference abstract, DOI 10.14309/00000434-201610001-01918). Sunitinib can harm the liver by itself, so cause isn't proven. The page has no advice for people on cancer medicine.",
+   "fix": "Add one plain sentence under interactions and list the source.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "rows/endurance/groups/2, effect_number, dosing/timing",
+   "problem": "The 53-second gain after one dose is presented like any other result. Its only source is a Figshare record that isn't peer reviewed. The page tells colleagues this in unsure but not readers.",
+   "fix": "Add 'not yet published in a journal' where the 53 seconds appears.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "rows (missing claim: Cognition)",
+   "problem": "Amanda 2025's main outcome was thinking ability: MoCA 1.95 points better than placebo (95% CI 1.10 to 2.80) in 120 adults. Cognition is in the vocabulary and the page has no row. Reaction Time cites only a null mushroom mix.",
+   "fix": "Add a Cognition row: 1 trial, too little research, D, noting it is one trial in a small journal.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "rows/kidney-function/claim",
+   "problem": "validate.py fails: claims.json now asks for Kidney Disease, and the vocabulary keeps Kidney Function for harm to healthy kidneys.",
+   "fix": "Rename the claim to Kidney Disease and drop the matching proposed_claims entry.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F10",
+   "severity": "low",
+   "where": "rows/reaction-time/effect_number and real_life",
+   "problem": "Farzan 2026 disagrees with itself: the abstract gives 963.92 vs 1034.33 ms, the full-text table 964.08 vs 1042.83 ms. The page uses the abstract.",
+   "fix": "Say 'about 70 to 80 thousandths of a second', or note the mismatch in unsure.",
+   "evidence_pmids": [
+    "42455764"
+   ]
+  }
+ ],
+ "examine": [],
+ "overall": {
+  "accuracy": 7,
+  "clarity": 9,
+  "organization": 9,
+  "ready": "after fixes"
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Jung 2019 (DOI 10.4163/jnh.2019.52.3.258) is counted as none and the text now says the one trial that counted colds found no clear drop. Also added a placebo trial of leftover COVID-19 symptoms, so the row has 3 trials (2 none, 1 benefit) and stays D. The misleading NK cell quote from the other Jung 2019 paper was replaced.",
+   "evidence_pmids": [
+    "36640004",
+    "30925876"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Checked the correction in full. The withdrawn eGFR figures are gone; the row now cites the correction and says it gives no end figure for placebo. Grade stays C.",
+   "evidence_pmids": [
+    "33354275"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Both trials opened as abstracts and counted as benefit: 4 trials, 3 better, 1 worse, mixed with low consistency, C.",
+   "evidence_pmids": [
+    "40726627",
+    "34858228"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Chen 2025 (DOI 10.15212/amm-2024-0089) counted as benefit, with the lack of a placebo stated. 3 trials, still D.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Both recoded none. Two more null trials were found (Yoon 2001; Paik 2006, DOI 10.5352/jls.2006.16.7.1090), so the row is now 13 trials: 4 benefit, 1 split, 8 none. Still mixed, low consistency, C.",
+   "evidence_pmids": [
+    "20804368"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Sentence added under interactions with its source. A probable hepatitis case was also found, so there is a new Liver Injury row: Caution, three published cases, five small trials with no change in liver tests.",
+   "evidence_pmids": [
+    "34889735",
+    "38033616"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "The page now says the single-dose result isn't published in a journal yet, in the Endurance group, the numbers and the timing advice.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Cognition row added: 1 trial, too little research, D.",
+   "evidence_pmids": [
+    "29199566"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Claim renamed Kidney Disease and proposed_claims emptied. Kidney Function is now a safety row: Caution, because 11 kidney injury cases were reported in Thailand (DOI 10.21203/rs.3.rs-1420916/v1, preprint) against five small trials with no change.",
+   "evidence_pmids": [
+    "41947147"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Now says about 70 to 80 thousandths of a second and gives both sets of numbers.",
+   "evidence_pmids": [
+    "42455764"
+   ]
+  },
+  {
+   "id": "Sleep Quality",
+   "action": "fixed",
+   "what": "D to C, as the reviewer graded it. See F3.",
+   "evidence_pmids": [
+    "40726627",
+    "34858228"
+   ]
+  },
+  {
+   "id": "Bronchitis (new)",
+   "action": "fixed",
+   "what": "Found in the extra search, not by the reviewer: a 238-person placebo trial and two trials without a placebo. New row, C, because fewer than 4 trials are counted and only one had a placebo.",
+   "evidence_pmids": [
+    "39193337",
+    "39460586"
+   ]
+  },
+  {
+   "id": "Asthma Symptoms (new)",
+   "action": "fixed",
+   "what": "Found in the extra search: two readable trials, neither with a placebo. New row, D.",
+   "evidence_pmids": [
+    "28050193",
+    "42759678"
+   ]
+  },
+  {
+   "id": "Heavy Metals",
+   "action": "fixed",
+   "what": "Text updated: 10 farmed samples in Korea had only trace metals (DOI 10.14480/jm.2026.24.2.42). Caution stays.",
+   "evidence_pmids": []
+  }
+ ]
+}

@@ -1,0 +1,273 @@
+{
+ "slug": "mct-oil",
+ "reviewed": "2026-12-31",
+ "visitor_conclusion": "Swap it for other fat and you might lose a pound or two over months. You may eat a little less but won't feel less hungry. It isn't a proven brain or sports aid, it often causes diarrhea, and some people must avoid it.",
+ "right_conclusion": true,
+ "blind_grades": [
+  {
+   "claim": "Body Weight",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "trivial",
+   "my_studies": 13,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Body Fat",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 11,
+   "why_if_different": "Same letter. I called 0.89 kg small; the rubric puts anything under 1 kg at trivial, so theirs is right."
+  },
+  {
+   "claim": "Appetite",
+   "ours": "B",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 11,
+   "why_if_different": "Hunger did not change in the pooled review and only 4 of 15 trials clearly cut eating. Other pages with that pattern are C, mixed. I stand by C."
+  },
+  {
+   "claim": "Metabolic Rate",
+   "ours": "C",
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 8,
+   "why_if_different": "I now agree with their C. The size runs from about 30 to 120 kcal a day, both sides of the 50 kcal line, and it faded in the longer trials, so consistency is low."
+  },
+  {
+   "claim": "Cognition",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 10,
+   "why_if_different": "Same letter. I called it mixed; small with low consistency fits their pooled numbers."
+  },
+  {
+   "claim": "Muscle Strength",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 4,
+   "why_if_different": "Same letter. Fewer than 4 studies either way."
+  },
+  {
+   "claim": "Triglycerides",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 7,
+   "why_if_different": ""
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 6,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Blood Glucose",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 6,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Endurance",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 9,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Constipation",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 1,
+   "why_if_different": ""
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "rows/appetite: grade, effect, consistency, grade_reason",
+   "problem": "The B is one letter too high. The pooled review found people ate less but found little evidence of any change in hunger. Only 4 of 15 trials were a clear win. Ketone drinks (the mirror case: less hunger, no less eating), prebiotic fiber and plant protein have the same split and are all C, mixed, low.",
+   "fix": "Set effect mixed, consistency low, grade C. Say in grade_reason that eating dropped in some trials and hunger didn't. In the hunger group, change 'without noticing they were less hungry' to 'without feeling less hungry'. (Keeping effect small with low consistency also gives C.)",
+   "evidence_pmids": [
+    "32212947",
+    "31319633",
+    "32248292",
+    "11756059"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "medium",
+   "where": "safety/talk_to_clinician_first: cirrhosis sentence, and its source PMID 621424",
+   "problem": "The reason given is that people with cirrhosis already have high C8 in their blood. That 1978 study traced most of the C8 to the body's own breakdown of longer fats, not to MCT, and it tested no MCT. A 1974 trial gave MCT by mouth to people with cirrhosis and saw no harm. The advice to ask a doctor is still right.",
+   "fix": "Keep the warning, drop the C8 sentence, and cite Bach 1982, a review that discusses cirrhosis, ketosis and acidosis as contraindications.",
+   "evidence_pmids": [
+    "6814231",
+    "4841275",
+    "621424",
+    "12680910"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "rows/cognition: counted_trials, studies, studies_basis",
+   "problem": "A randomized, double-blind crossover trial of a store-bought C8 oil against olive oil in 20 people with Alzheimer's is missing and isn't listed as left out (Juby 2022). In its first blinded phase one of four scores was better with MCT. In the second, none was.",
+   "fix": "Add it as split. The count becomes 17: 8 improved, 5 split, 4 no benefit. The grade stays C.",
+   "evidence_pmids": [
+    "35310527"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "rows/cognition/effect_number: 0.64",
+   "problem": "The 0.64 comes from only four trials, and one of them tested virgin coconut oil, not MCT oil. The page says elsewhere that coconut oil isn't MCT oil. The number is also the biggest on the row.",
+   "fix": "Drop 0.64, or say it pools four trials and one used coconut oil. Then 'fairly big' in grade_reason needs the same caveat.",
+   "evidence_pmids": [
+    "37248908"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "rows/appetite/counted_trials: Van Wymelbeke 2001",
+   "problem": "The count is defined as MCT oil against another fat. In this trial dinner was smaller after MCT than after the fat-substitute and carb lunches. The summary reports no win over the lunch with regular fat.",
+   "fix": "Mark it none: 4 ate less, 5 split, 6 nothing.",
+   "evidence_pmids": [
+    "11684530"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "low",
+   "where": "rows/blood-glucose/groups: Insulin",
+   "problem": "It gives only the hopeful side. Yost 1994, already a source on this row, found the body's response to insulin was no better after 30 days.",
+   "fix": "Add one sentence with that result. A separate Insulin Sensitivity row isn't needed, because no size could be found.",
+   "evidence_pmids": [
+    "7706596",
+    "17570262"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "low",
+   "where": "safety/sources: MCAD deficiency",
+   "problem": "The warning is right, but its source was read only as an index entry.",
+   "fix": "Add Dobrowolski 2017, which says it outright in full text.",
+   "evidence_pmids": [
+    "29285339"
+   ]
+  }
+ ],
+ "examine": [],
+ "overall": {
+  "accuracy": 8,
+  "clarity": 9,
+  "organization": 9,
+  "ready": "after fixes"
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Recounted all trials against RUBRIC.md. Food eaten: the pooled drop is clear (-0.44, -0.81 to -0.08). Hunger: 7 of 9 trials that reported it found no difference. The claim covers both, so the row is mixed, low, C, and tells the two apart. Queasiness from Maher 2021's full text is added. One-liner and summary changed. Covers c1, c2, c4.",
+   "evidence_pmids": [
+    "32212947",
+    "32248292",
+    "31319633",
+    "23179202"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "C8 reason and PMID 621424 removed. The warning now rests on Bach 1982 (abstract), and the page also says Morgan 1974 saw no harm. Bach also backs the ketoacidosis line. Covers c5 and part of c6.",
+   "evidence_pmids": [
+    "6814231",
+    "4841275",
+    "621424",
+    "12680910"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Juby 2022 added as split from the full text: MoCA 25.4 vs 18.6 (P=.04) in phase 1, no score clear in phase 2. Now 17 trials: 8 improved, 5 split, 4 none. Covers c7.",
+   "evidence_pmids": [
+    "35310527"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "partly",
+   "what": "0.64 removed. The proposed replacement, 0.29, has the same flaw: Avgerinos 2020's full text shows its four pooled trials include Yang 2015, a coconut oil trial. Its three MCT-only trials give -0.54 points (-1.24 to 0.16), not clear. The one clear MCT-only pool is 0.15, under the 0.2 line, so the effect is now trivial, not small. Still C. Differs from c8.",
+   "evidence_pmids": [
+    "31870908",
+    "37248908",
+    "42063954"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "partly",
+   "what": "Van Wymelbeke 2001 is now none, as asked. The total is 14, not 15 (4 less, 5 split, 5 none). The count is MCT against another fat, and the two Kovacs trials had no other fat to compare, so they are out. Clegg 2013 (MCT vs sunflower oil, no satiety difference) was missing and is in. Differs from c3.",
+   "evidence_pmids": [
+    "11684530",
+    "11443511",
+    "11790414",
+    "23179202"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Insulin group now says mixed and gives Yost 1994's result. Covers c9.",
+   "evidence_pmids": [
+    "7706596",
+    "17570262"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Dobrowolski 2017 added, read in full text. GeneReviews kept beside it. Covers the rest of c6.",
+   "evidence_pmids": [
+    "29285339",
+    "20301597"
+   ]
+  },
+  {
+   "id": "Appetite",
+   "action": "fixed",
+   "what": "B to C, see F1 and F5.",
+   "evidence_pmids": [
+    "32212947"
+   ]
+  },
+  {
+   "id": "Metabolic Rate",
+   "action": "disputed",
+   "what": "Blind B not applied: the size runs from about 30 to 120 kcal a day and it faded in longer trials, so consistency is low and C holds. The reviewer now agrees. Kovacs 2001 left this count too, for the same reason as in F5: 16 trials, 12 more, 2 split, 2 none.",
+   "evidence_pmids": [
+    "8654328",
+    "31690357",
+    "10232626",
+    "12634436",
+    "11443511"
+   ]
+  }
+ ]
+}

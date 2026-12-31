@@ -1,0 +1,2416 @@
+{
+ "slug": "cinnamon",
+ "name": "Cinnamon",
+ "updated": "2026-12-31",
+ "rubric": "1.3",
+ "status": "reviewed",
+ "one_liner": "It may lower blood sugar a little in people with diabetes. For most other people it's a nice spice, and the common kind isn't one to take by the gram every day.",
+ "rows": [
+  {
+   "id": "blood-glucose",
+   "claim": "Blood Glucose",
+   "type": "benefit",
+   "applies_to": "People with high blood sugar",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 25,
+   "studies_basis": "Counted from the trial table in the 2025 review by Jafari: 25 separate trials in people with diabetes or raised blood sugar. We removed papers that repeat the same trial, and left out a 2003 trial its journal has issued a warning about. It's a floor, because newer trials aren't in it.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "B",
+   "grade_override": "Tony's call (2026-12-31), from the grade review of the 38. The rules give a C. Don't move it back in a later check.",
+   "grade_reason": "Fasting blood sugar drops in many trials, but reviews can't agree if it's about 5 or 15 points, so we call it small. A 2025 review rated the proof as very low quality, and its trials from the US and Europe showed no clear drop. A 2025 review of 21 reviews was kinder and called the proof on fasting sugar suggestive. The American Diabetes Association doesn't recommend cinnamon for blood sugar. The B follows Examine's rating.",
+   "safety_label": null,
+   "effect_number": "Fasting glucose in type 2 diabetes: -15.3 mg/dL (95% CI -22.2 to -8.3; I² 88%) in de Moura 2025, 28 trials; -4.95 mg/dL (-11.27 to 1.36, not significant) in Yu 2023. HbA1c: -0.56 points in de Moura, -0.02 (not significant) in Yu. Jafari 2025, standardized: -1.90 in prediabetes or diabetes, -0.34 (-1.02 to 0.35) in other conditions, -0.27 (not significant) in Europe and America. By kind, in Jafari 2025, standardized: cassia -1.68 (-2.83 to -0.54), 9 comparisons; Ceylon +0.02 (1 trial) and -0.13 (-0.56 to 0.29, 3 trials). PCOS: -7.72 mg/dL (-12.33 to -3.12; I² 91%) in Xiaomei 2024. Gou 2025, a review of 21 reviews in people with metabolic diseases, rated the fasting glucose evidence \"suggestive\" at best, and \"highly suggestive\" when it pooled the original trials again.",
+   "real_life": "If your fasting sugar is 150, the hopeful estimate brings it to about 135 and the cautious one to about 145. Keep checking your numbers and keep taking your medicine.",
+   "groups": [
+    {
+     "group": "Normal blood sugar",
+     "finding": "Don't expect a change. Across trials in people without diabetes or prediabetes, there was no clear drop in fasting sugar."
+    },
+    {
+     "group": "One meal",
+     "finding": "Mixed. 6 g stirred into rice pudding lowered the sugar rise in one small test, but 1 g and 3 g did nothing in the follow-up. 6 g of Ceylon cinnamon did nothing either. In 19 people with type 2 diabetes, 3 or 6 g stirred into water softened the sugar spike, while capsules did less or nothing. That test had no dummy drink."
+    },
+    {
+     "group": "Cassia",
+     "finding": "In the newest review, trials that named cassia showed a drop when pooled. That group includes a 2003 trial its own journal now warns about, so don't lean on it hard. Most trials never said which kind they used."
+    },
+    {
+     "group": "Ceylon",
+     "finding": "The review's 4 small Ceylon trials showed no clear drop. Two newer trials of a Ceylon extract, in 127 and 210 adults, did link it to lower fasting sugar once the researchers adjusted for other differences between people."
+    },
+    {
+     "group": "Trials in the US and Europe",
+     "finding": "No clear drop when pooled. One newer US trial did see a change: in 18 adults with obesity and prediabetes, 4 g a day for 4 weeks kept sugar slightly lower around the clock than a dummy pill did."
+    },
+    {
+     "group": "Women with PCOS",
+     "finding": "A 2024 review found fasting sugar about 8 points lower with cinnamon, but its trials disagreed a lot."
+    }
+   ],
+   "dose": "Usually 1 to 6 g a day of powder, or 250 to 1,000 mg of extract",
+   "duration": "4 weeks to 4 months",
+   "plain_english": "If your blood sugar is normal, don't expect cinnamon to change it. If you have diabetes or prediabetes, it may lower your fasting sugar a little, but it doesn't replace your medicine. Trials disagree a lot, most were weak, and diabetes experts don't recommend it for this.",
+   "sources": [
+    {
+     "pmid": "38917435",
+     "doi": "10.1093/nutrit/nuae058",
+     "title": "Effects of cinnamon supplementation on metabolic biomarkers in individuals with type 2 diabetes: a systematic review and meta-analysis.",
+     "first_author": "de Moura SL",
+     "year": 2025,
+     "journal": "Nutr Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Participants consuming cinnamon showed a significant reduction in fasting blood glucose (FBG) (WMD: -15.26 mg/dL; 95% CI: -22.23 to -8.30; I2 = 88%)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40611215",
+     "doi": "10.1186/s41043-025-00967-3",
+     "title": "The effect of cinnamon supplementation on cardiovascular risk factors in adults: a GRADE assessed systematic review, dose-response and meta-analysis of randomized controlled trials.",
+     "first_author": "Jafari A",
+     "year": 2025,
+     "journal": "J Health Popul Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "with the quality of evidence rated as very low across all outcomes",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41256917",
+     "doi": "10.3389/fnut.2025.1683477",
+     "title": "The effects of cinnamon on patients with metabolic diseases: an umbrella review of meta-analyses of randomized controlled trials.",
+     "first_author": "Gou H",
+     "year": 2025,
+     "journal": "Front Nutr",
+     "type": "umbrella review",
+     "read": "full_text",
+     "finding_quote": "cinnamon supplementation may improve FBG in patients with metabolic diseases, with the highest level of evidence rated as “suggestive.”",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39854533",
+     "doi": "10.1371/journal.pone.0317904",
+     "title": "Effects of Cinnamomum zeylanicum (Ceylon cinnamon) extract on lipid profile, glucose levels and its safety in adults: A randomized, double-blind, controlled trial.",
+     "first_author": "Muthukuda D",
+     "year": 2025,
+     "journal": "PLoS One",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "participants in the C. zeylanicum extract group showed significantly greater reductions in fasting blood sugar (FBS) levels",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41412108",
+     "doi": "10.1016/j.dsx.2025.103357",
+     "title": "Efficacy and Safety of Cinnamomum zeylanicum (Ceylon cinnamon) for diabetes mellitus: a randomized, double blind, placebo-controlled clinical trial.",
+     "first_author": "Ranasinghe P",
+     "year": 2025,
+     "journal": "Diabetes Metab Syndr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Regression analyses identified CZ extract treatment as a significant predictor of changes in both FPG and HbA1c.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17556692",
+     "doi": "10.1093/ajcn/85.6.1552",
+     "title": "Effect of cinnamon on postprandial blood glucose, gastric emptying, and satiety in healthy subjects.",
+     "first_author": "Hlebowicz J",
+     "year": 2007,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The intake of 6 g cinnamon with rice pudding reduces postprandial blood glucose and delays gastric emptying without affecting satiety.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38290699",
+     "doi": "10.1016/j.ajcnut.2024.01.008",
+     "title": "Effect of cinnamon spice on continuously monitored glycemic response in adults with prediabetes: a 4-week randomized controlled crossover trial.",
+     "first_author": "Zelicha H",
+     "year": 2024,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "When compared with placebo, 24-h glucose concentrations were significantly lower when cinnamon was administered",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39383145",
+     "doi": "10.1371/journal.pone.0311501",
+     "title": "Suppression of the postprandial hyperglycemia in patients with type 2 diabetes by a raw medicinal herb powder is weakened when consumed in ordinary hard gelatin capsules: A randomized crossover clinical trial.",
+     "first_author": "Moreira FD",
+     "year": 2024,
+     "journal": "PLoS One",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "When cinnamon was taken as capsules, these anti-hyperglycemic effects were lost or significantly diminished.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39053085",
+     "doi": "10.1016/j.ejogrb.2024.07.032",
+     "title": "Effect of cinnamon as a Chinese herbal medicine on markers of cardiovascular risk in women with polycystic ovary syndrome: A systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Xiaomei Z",
+     "year": 2024,
+     "journal": "Eur J Obstet Gynecol Reprod Biol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "there was a significant improvement in FBS levels (pooled WMD: -7.72 mg/dL, 95 % CI: -12.33 to -3.12, p < 0.001; I2 = 91.3 %)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One 2023 review found no clear drop in fasting sugar or in HbA1c, the 3-month average. An older Cochrane review called the evidence too thin to support cinnamon for diabetes, and a year-long US military trial finished in 2019, but we found no published paper with its main result. A 2003 trial that reported drops of 18 to 29% is now under a formal warning from its own journal, which couldn't reach the authors to check the data. The 2023 review doesn't include it.",
+   "counter_sources": [
+    {
+     "pmid": "37447309",
+     "doi": "10.3390/nu15132983",
+     "title": "The Effect of Cinnamon on Glycolipid Metabolism: A Dose-Response Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Yu T",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "the cinnamon intervention had no significant effect on the level of fasting blood glucose, glycated hemoglobin (HbA1c), or total cholesterol (TC) levels",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.2337/dc26-S005",
+     "title": "5. Facilitating Positive Health Behaviors and Well-being to Improve Health Outcomes: Standards of Care in Diabetes—2026",
+     "first_author": "Bajaj MS",
+     "year": 2025,
+     "journal": "Diabetes Care",
+     "type": "guideline",
+     "read": "full_text",
+     "finding_quote": "There is also insufficient evidence to support routine use of herbal supplements and micronutrients, such as cinnamon, curcumin (e.g., turmeric), aloe vera, or chromium, to improve glycemia in people with type 1 or type 2 diabetes.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22972104",
+     "doi": "10.1002/14651858.CD007170.pub2",
+     "title": "Cinnamon for diabetes mellitus.",
+     "first_author": "Leach MJ",
+     "year": 2012,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "There is insufficient evidence to support the use of cinnamon for type 1 or type 2 diabetes mellitus.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19158209",
+     "doi": "10.3945/ajcn.2008.26807",
+     "title": "Effects of 1 and 3 g cinnamon on gastric emptying, satiety, and postprandial blood glucose, insulin, glucose-dependent insulinotropic polypeptide, glucagon-like peptide 1, and ghrelin concentrations in healthy subjects.",
+     "first_author": "Hlebowicz J",
+     "year": 2009,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The addition of 1 or 3 g cinnamon had no significant effect on GER, satiety, glucose, GIP, or the ghrelin response.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21929834",
+     "doi": "10.1017/S0007114511005113",
+     "title": "Ceylon cinnamon does not affect postprandial plasma glucose or insulin in subjects with impaired glucose tolerance.",
+     "first_author": "Wickenberg J",
+     "year": 2012,
+     "journal": "Br J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The ingestion of 6 g C. zeylanicum had no significant effect on glucose level, insulin response, GI or GII.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "14633804",
+     "doi": "10.2337/diacare.26.12.3215",
+     "title": "Cinnamon improves glucose and lipids of people with type 2 diabetes.",
+     "first_author": "Khan A",
+     "year": 2003,
+     "journal": "Diabetes Care",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "all three levels of cinnamon reduced the mean fasting serum glucose (18-29%)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40834253",
+     "doi": "10.2337/dc25-ec09",
+     "title": "Expression of Concern. Alam Khan, Mahpara Safdar, Mohammad Muzaffar Ali Khan, Khan Nawaz Khattak, and Richard A. Anderson. Cinnamon Improves Glucose and Lipids of People With Type 2 Diabetes. Diabetes Care 2003;26:3215–3218. DOI: 10.2337/diacare.26.12.3215",
+     "first_author": "American Diabetes Association",
+     "year": 2025,
+     "journal": "Diabetes Care",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "the ADA is issuing this statement to alert readers to concerns involving the methodological approaches and, thus, the plausibility of the data reported in this study",
+     "funding_or_coi": null
+    }
+   ],
+   "studies_min": true
+  },
+  {
+   "id": "insulin-sensitivity",
+   "claim": "Insulin Sensitivity",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 14,
+   "studies_basis": "Counted from the trial table in the 2025 review by Jafari: 17 papers, which come from 14 separate trials once repeat papers on the same people are removed. It's a floor, because newer trials aren't in it.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "B",
+   "grade_override": "Tony's call (2026-12-31), from the grade review of the 38. The rules give a C. Don't move it back in a later check.",
+   "grade_reason": "Reviews find a small improvement on a score worked out from fasting blood. The one trial that measured insulin response directly found no change at all, though it had just 17 people. The proof overall was rated very low quality. The B follows Examine's rating.",
+   "safety_label": null,
+   "effect_number": "HOMA-IR: -0.76 points (95% CI -1.13 to -0.39) in type 2 diabetes, de Moura 2025. Standardized -0.54 (-0.82 to -0.26) in Jafari 2025. PCOS: standardized -0.84 (-1.52 to -0.16), 5 trials. No clear effect in Namazi 2019.",
+   "real_life": "This is a lab score, not something you'd feel. Your doctor can track it with a blood test.",
+   "groups": [
+    {
+     "group": "PCOS",
+     "finding": "Better than a dummy pill in 3 trials lasting 8 to 12 weeks, and no better in 2 trials lasting 6 months. A 2026 review pooled 3 trials and found a better score, but that didn't hold up when any one trial was left out."
+    },
+    {
+     "group": "Measured directly",
+     "finding": "12 g of cassia a day for 12 weeks changed nothing in 17 people with prediabetes."
+    },
+    {
+     "group": "Cassia or Ceylon",
+     "finding": "Too few trials named the kind. Two with cassia showed no clear change, and one with Ceylon, in women with PCOS, showed a better score."
+    }
+   ],
+   "dose": "1 to 3 g a day in most trials",
+   "duration": "8 weeks to 6 months",
+   "plain_english": "Cinnamon may help your body use insulin slightly better, going by a blood score. The changes are small and the trials are mostly weak. The best direct test, in a very small group, found nothing.",
+   "sources": [
+    {
+     "pmid": "40611215",
+     "doi": "10.1186/s41043-025-00967-3",
+     "title": "The effect of cinnamon supplementation on cardiovascular risk factors in adults: a GRADE assessed systematic review, dose-response and meta-analysis of randomized controlled trials.",
+     "first_author": "Jafari A",
+     "year": 2025,
+     "journal": "J Health Popul Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "HOMA-IR (SMD = − 0.54; 95% CI: − 0.82, − 0.26)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38917435",
+     "doi": "10.1093/nutrit/nuae058",
+     "title": "Effects of cinnamon supplementation on metabolic biomarkers in individuals with type 2 diabetes: a systematic review and meta-analysis.",
+     "first_author": "de Moura SL",
+     "year": 2025,
+     "journal": "Nutr Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "HOMA-IR (WMD = -0.76, 95% CI: -1.13 to -0.39; I2 = 22%)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33111340",
+     "doi": "10.1111/jfbc.13543",
+     "title": "The effect of cinnamon supplementation on glycemic control in women with polycystic ovary syndrome: A systematic review and meta-analysis.",
+     "first_author": "Heshmati J",
+     "year": 2021,
+     "journal": "J Food Biochem",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "cinnamon supplementation significantly reduced homeostatic model assessment for insulin resistance (HOMA-IR) scores in women with PCOS",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29250843",
+     "doi": "10.1002/ptr.5970",
+     "title": "Insulin resistance improvement by cinnamon powder in polycystic ovary syndrome: A randomized double-blind placebo controlled clinical trial.",
+     "first_author": "Hajimonfarednejad M",
+     "year": 2018,
+     "journal": "Phytother Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Fasting insulin (p = .024) and homeostatic model assessment for insulin resistance (p = .014) were reduced after 12 weeks in the cinnamon group compared with the placebo.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The only trial that measured insulin response directly found no effect, and an older review of diabetes trials found no clear change.",
+   "counter_sources": [
+    {
+     "pmid": "25249415",
+     "doi": "10.1186/1475-2891-13-96",
+     "title": "Cassia cinnamon does not change the insulin sensitivity or the liver enzymes in subjects with impaired glucose tolerance.",
+     "first_author": "Wickenberg J",
+     "year": 2014,
+     "journal": "Nutr J",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "had no significant effect on insulin sensitivity, HbA1c, fasting glucose or BMI",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30935562",
+     "doi": "10.1016/j.ctim.2019.01.002",
+     "title": "The impact of cinnamon on anthropometric indices and glycemic status in patients with type 2 diabetes: A systematic review and meta-analysis of clinical trials.",
+     "first_author": "Namazi N",
+     "year": 2019,
+     "journal": "Complement Ther Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "cinnamon did not change the serum levels of insulin and insulin resistance significantly",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24813595",
+     "doi": "10.1016/j.ajog.2014.05.009",
+     "title": "Preliminary evidence that cinnamon improves menstrual cyclicity in women with polycystic ovary syndrome: a randomized controlled trial.",
+     "first_author": "Kort DH",
+     "year": 2014,
+     "journal": "Am J Obstet Gynecol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Measures of insulin resistance or serum androgen levels did not change for either group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43093337",
+     "doi": "10.3390/ph19111752",
+     "title": "Nutritional and Related Interventions for Metabolic Markers in Polycystic Ovary Syndrome: A Systematic Review and Exploratory Meta-Analysis.",
+     "first_author": "Vajna RZ",
+     "year": 2026,
+     "journal": "Pharmaceuticals (Basel)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "this was not robust to omitting any single trial",
+     "funding_or_coi": null
+    }
+   ],
+   "studies_min": true
+  },
+  {
+   "id": "ldl-cholesterol",
+   "claim": "LDL Cholesterol",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 28,
+   "studies_basis": "From the 2025 review by Jafari: 28 trials. It's a floor, because several newer trials aren't in it.",
+   "participants": 1674,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "B",
+   "grade_override": "Tony's call (2026-12-31), from the grade review of the 38. The rules give a C. Don't move it back in a later check.",
+   "grade_reason": "Two reviews put the drop at 6 to 7 points, one found no clear drop, and a 2023 review of 11 reviews put it under 1 point. Trials in the US and Europe added up to zero. When cinnamon was tested next to a low-dose statin, it did nothing and the statin worked. The B follows Examine's rating.",
+   "safety_label": null,
+   "effect_number": "-6.78 mg/dL (95% CI -11.35 to -2.22) in Yu 2023; -6.49 (-12.69 to -0.29) with capsules in de Moura 2025; -2.48 (-9.70 to 4.72, not significant) in Fateh 2024; -0.82 (-1.57 to -0.07) in Sarmadi 2023, a review of 11 reviews. Gou 2025, a review of 21 reviews, rated the evidence \"weak\". Jafari 2025, standardized: -0.56 overall, +0.05 (-0.20 to 0.31) in Europe and America, 6 trials. SPORT: rosuvastatin 5 mg lowered LDL 35.2% more than placebo. By kind: cassia -0.19 (-0.60 to 0.21), Ceylon +0.10 and -0.22 (neither significant), not stated -0.73 (-1.15 to -0.32).",
+   "real_life": "If your LDL is 150, the best case is about 143. A low-dose statin takes off about a third.",
+   "groups": [
+    {
+     "group": "Next to a statin",
+     "finding": "In 190 US adults over 28 days, cinnamon lowered LDL no more than a dummy pill."
+    },
+    {
+     "group": "Cassia or Ceylon",
+     "finding": "Neither kind clearly lowered LDL when its trials were pooled alone. The drop comes from trials that didn't say which kind they used."
+    },
+    {
+     "group": "Ceylon extract",
+     "finding": "1,000 mg a day for 12 weeks gave no clear drop in 127 adults with raised LDL. A 4-month trial in type 2 diabetes did report lower LDL on 500 mg a day."
+    },
+    {
+     "group": "Trials in the US and Europe",
+     "finding": "No change when 6 trials were pooled."
+    }
+   ],
+   "dose": "1 to 3 g a day in most trials",
+   "duration": "4 weeks to 4 months",
+   "plain_english": "Cinnamon might take a few points off your LDL, or it might do nothing. The good results come mostly from small trials in Asia, and US and European trials found no change. Don't count on it to fix high cholesterol.",
+   "sources": [
+    {
+     "pmid": "37447309",
+     "doi": "10.3390/nu15132983",
+     "title": "The Effect of Cinnamon on Glycolipid Metabolism: A Dose-Response Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Yu T",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "low-density lipoprotein cholesterol (LDL-C) levels (mean difference = -6.78; 95%CI: -11.35, -2.22, p = 0.004) in type 2 diabetic patients",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40611215",
+     "doi": "10.1186/s41043-025-00967-3",
+     "title": "The effect of cinnamon supplementation on cardiovascular risk factors in adults: a GRADE assessed systematic review, dose-response and meta-analysis of randomized controlled trials.",
+     "first_author": "Jafari A",
+     "year": 2025,
+     "journal": "J Health Popul Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "with the quality of evidence rated as very low across all outcomes",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38917435",
+     "doi": "10.1093/nutrit/nuae058",
+     "title": "Effects of cinnamon supplementation on metabolic biomarkers in individuals with type 2 diabetes: a systematic review and meta-analysis.",
+     "first_author": "de Moura SL",
+     "year": 2025,
+     "journal": "Nutr Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "LDL-C (WMD: -6.49 mg/dL, 95% CI: -12.69 to -0.29; I2 = 92%)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41256917",
+     "doi": "10.3389/fnut.2025.1683477",
+     "title": "The effects of cinnamon on patients with metabolic diseases: an umbrella review of meta-analyses of randomized controlled trials.",
+     "first_author": "Gou H",
+     "year": 2025,
+     "journal": "Front Nutr",
+     "type": "umbrella review",
+     "read": "full_text",
+     "finding_quote": "improvements in CHOL, TG, and LDL, although the highest level of evidence supporting these effects was rated as “weak.”",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41412108",
+     "doi": "10.1016/j.dsx.2025.103357",
+     "title": "Efficacy and Safety of Cinnamomum zeylanicum (Ceylon cinnamon) for diabetes mellitus: a randomized, double blind, placebo-controlled clinical trial.",
+     "first_author": "Ranasinghe P",
+     "year": 2025,
+     "journal": "Diabetes Metab Syndr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "At four months, total and LDL cholesterol were significantly lower in the 500 mg CZ extract group (p < 0.05).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2024 review found no clear effect, and neither did the trial that put cinnamon next to a statin. A 2023 review of 11 reviews found a drop of less than 1 point.",
+   "counter_sources": [
+    {
+     "pmid": "38362130",
+     "doi": "10.7762/cnr.2024.13.1.74",
+     "title": "Effects of Cinnamon Supplementation on Lipid Profile: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Fateh HL",
+     "year": 2024,
+     "journal": "Clin Nutr Res",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The meta-analysis on the impact of Cinnamon on lipid profiles indicates a non-significant overall effect on low-density lipoprotein",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37500345",
+     "doi": "10.1016/j.numecd.2023.03.010",
+     "title": "The effect of cinnamon consumption on lipid profile, oxidative stress, and inflammation biomarkers in adults: An umbrella meta-analysis of randomized controlled trials.",
+     "first_author": "Sarmadi B",
+     "year": 2023,
+     "journal": "Nutr Metab Cardiovasc Dis",
+     "type": "umbrella review",
+     "read": "abstract",
+     "finding_quote": "low-density lipoprotein-cholesterol (LDL-C) (WMD = -0.82 mg/dL; 95% CI: -1.57, -0.07, p = 0.032)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36351465",
+     "doi": "10.1016/j.jacc.2022.10.013",
+     "title": "Comparative Effects of Low-Dose Rosuvastatin, Placebo, and Dietary Supplements on Lipids and Inflammatory Biomarkers.",
+     "first_author": "Laffin LJ",
+     "year": 2023,
+     "journal": "J Am Coll Cardiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "None of the dietary supplements demonstrated a significant decrease in LDL-C compared with",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39854533",
+     "doi": "10.1371/journal.pone.0317904",
+     "title": "Effects of Cinnamomum zeylanicum (Ceylon cinnamon) extract on lipid profile, glucose levels and its safety in adults: A randomized, double-blind, controlled trial.",
+     "first_author": "Muthukuda D",
+     "year": 2025,
+     "journal": "PLoS One",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "those in the C. zeylanicum extract arm had a lower LDL-C value than the placebo arm but the difference was not significant",
+     "funding_or_coi": null
+    }
+   ],
+   "studies_min": true
+  },
+  {
+   "id": "triglycerides",
+   "claim": "Triglycerides",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 30,
+   "studies_basis": "From the 2025 review by Jafari: 30 trials. It's a floor, because several newer trials aren't in it.",
+   "participants": 1780,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "B",
+   "grade_override": "Tony's call (2026-12-31), from the grade review of the 38. The rules give a C. Don't move it back in a later check.",
+   "grade_reason": "Most of the newer reviews find a drop, but the size runs from about 7 points to about 20, and a 2023 review of 11 reviews found no clear drop. The smaller figures would be too little to matter. Most trials were weak. The B follows Examine's rating.",
+   "safety_label": null,
+   "effect_number": "-7.31 mg/dL (95% CI -12.37 to -2.25) in Yu 2023; -6.88 (-12.62 to -1.15) in Fateh 2024; -19.75 (-33.71 to -5.80) with capsules in de Moura 2025; -0.13 (-0.58 to 0.32, not significant) in Sarmadi 2023, a review of 11 reviews. Gou 2025, a review of 21 reviews, rated the evidence \"weak\", and \"suggestive\" when it pooled the original trials again. Jafari 2025, standardized: -0.73 overall, -0.31 (-0.56 to -0.06) in Europe and America. By kind: cassia -0.23 (-0.50 to 0.04), Ceylon -0.07 and -0.03 (neither significant), not stated -1.06 (-1.54 to -0.58).",
+   "real_life": "If your triglycerides are 200, that's roughly 180 to 193. You wouldn't feel it.",
+   "groups": [
+    {
+     "group": "Cassia or Ceylon",
+     "finding": "Neither kind showed a clear drop when its trials were pooled alone. The drop comes from trials that didn't say which kind they used."
+    },
+    {
+     "group": "Ceylon extract",
+     "finding": "No drop after 12 weeks in 127 adults with raised cholesterol."
+    },
+    {
+     "group": "Type 2 diabetes, 3 g a day",
+     "finding": "No difference from a dummy pill after 90 days in a Brazilian trial."
+    },
+    {
+     "group": "Trials in the US and Europe",
+     "finding": "Still a drop, but a smaller one than in Asia."
+    }
+   ],
+   "dose": "1 to 3 g a day in most trials",
+   "duration": "4 weeks to 4 months",
+   "plain_english": "Cinnamon seems to lower triglycerides, a fat in your blood, by a small amount. Most reviews agree on the direction, but not on the size. It's a nice extra at best, not a treatment.",
+   "sources": [
+    {
+     "pmid": "37447309",
+     "doi": "10.3390/nu15132983",
+     "title": "The Effect of Cinnamon on Glycolipid Metabolism: A Dose-Response Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Yu T",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "cinnamon intervention was effective in controlling triglyceride (TG) levels (mean difference = -7.31; 95%CI: -12.37, -2.25, p = 0.005)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38362130",
+     "doi": "10.7762/cnr.2024.13.1.74",
+     "title": "Effects of Cinnamon Supplementation on Lipid Profile: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Fateh HL",
+     "year": 2024,
+     "journal": "Clin Nutr Res",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Triglycerides exhibit a significant overall reduction",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38917435",
+     "doi": "10.1093/nutrit/nuae058",
+     "title": "Effects of cinnamon supplementation on metabolic biomarkers in individuals with type 2 diabetes: a systematic review and meta-analysis.",
+     "first_author": "de Moura SL",
+     "year": 2025,
+     "journal": "Nutr Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "triglycerides (WND: -19.75 mg/dL; 95% CI, -33.71 to -5.80; I2 = 88%)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40611215",
+     "doi": "10.1186/s41043-025-00967-3",
+     "title": "The effect of cinnamon supplementation on cardiovascular risk factors in adults: a GRADE assessed systematic review, dose-response and meta-analysis of randomized controlled trials.",
+     "first_author": "Jafari A",
+     "year": 2025,
+     "journal": "J Health Popul Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "with the quality of evidence rated as very low across all outcomes",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41256917",
+     "doi": "10.3389/fnut.2025.1683477",
+     "title": "The effects of cinnamon on patients with metabolic diseases: an umbrella review of meta-analyses of randomized controlled trials.",
+     "first_author": "Gou H",
+     "year": 2025,
+     "journal": "Front Nutr",
+     "type": "umbrella review",
+     "read": "full_text",
+     "finding_quote": "improvements in CHOL, TG, and LDL, although the highest level of evidence supporting these effects was rated as “weak.”",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2023 review of 11 reviews found no clear drop. Two careful recent trials, one in Sri Lanka and one in Brazil, didn't find one either.",
+   "counter_sources": [
+    {
+     "pmid": "37500345",
+     "doi": "10.1016/j.numecd.2023.03.010",
+     "title": "The effect of cinnamon consumption on lipid profile, oxidative stress, and inflammation biomarkers in adults: An umbrella meta-analysis of randomized controlled trials.",
+     "first_author": "Sarmadi B",
+     "year": 2023,
+     "journal": "Nutr Metab Cardiovasc Dis",
+     "type": "umbrella review",
+     "read": "abstract",
+     "finding_quote": "but not triglyceride (TG) levels (WMD = -0.13 mg/dL; 95% CI: -0.58, 0.32, p = 0.570)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39854533",
+     "doi": "10.1371/journal.pone.0317904",
+     "title": "Effects of Cinnamomum zeylanicum (Ceylon cinnamon) extract on lipid profile, glucose levels and its safety in adults: A randomized, double-blind, controlled trial.",
+     "first_author": "Muthukuda D",
+     "year": 2025,
+     "journal": "PLoS One",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "-12.01 (-27.40, 3.38) p = 0.125",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37909519",
+     "doi": "10.1590/1983-1447.2023.20230051.en",
+     "title": "Effectiveness of cinnamon in the reduction of lipid levels in people with diabetes: a randomized clinical trial.",
+     "first_author": "Lira Neto JCG",
+     "year": 2023,
+     "journal": "Rev Gaucha Enferm",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "triglycerides (p= 0.969 | 95% CI -28.6-27.5)",
+     "funding_or_coi": null
+    }
+   ],
+   "studies_min": true
+  },
+  {
+   "id": "hdl-cholesterol",
+   "claim": "HDL Cholesterol",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 30,
+   "studies_basis": "From the 2025 review by Jafari: 30 trials. It's a floor, because several newer trials aren't in it.",
+   "participants": 1780,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "B",
+   "grade_override": "Tony's call (2026-12-31), from the grade review of the 38. The rules give a C. Don't move it back in a later check.",
+   "grade_reason": "HDL goes up by about 1 to 2 points. Another review found no clear change. The B and the effect size follow Examine's rating.",
+   "safety_label": null,
+   "effect_number": "+1.53 mg/dL (95% CI 1.01 to 2.05) in Yu 2023; +3.97 (-7.88 to 15.83, not significant) in Fateh 2024. Jafari 2025, standardized: +0.56 (0.23 to 0.89).",
+   "real_life": "Going from 45 to about 47 won't change anything you'd notice, and it isn't a reason to buy cinnamon.",
+   "groups": [
+    {
+     "group": "Cassia or Ceylon",
+     "finding": "Neither kind clearly raised HDL when its trials were pooled alone."
+    }
+   ],
+   "dose": "1 to 3 g a day in most trials",
+   "duration": "4 weeks to 4 months",
+   "plain_english": "HDL is the one people call good cholesterol. Cinnamon nudges it up by a point or two in people with diabetes. That's a small change, and it isn't a reason to buy it.",
+   "sources": [
+    {
+     "pmid": "37447309",
+     "doi": "10.3390/nu15132983",
+     "title": "The Effect of Cinnamon on Glycolipid Metabolism: A Dose-Response Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Yu T",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "it also was able to increase high-density lipoprotein cholesterol (HDL-C) levels in patients with type 2 diabetes (mean difference = 1.53; 95%CI: 1.01, 2.05, p < 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40611215",
+     "doi": "10.1186/s41043-025-00967-3",
+     "title": "The effect of cinnamon supplementation on cardiovascular risk factors in adults: a GRADE assessed systematic review, dose-response and meta-analysis of randomized controlled trials.",
+     "first_author": "Jafari A",
+     "year": 2025,
+     "journal": "J Health Popul Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "with the quality of evidence rated as very low across all outcomes",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2024 review found no clear change in HDL.",
+   "counter_sources": [
+    {
+     "pmid": "38362130",
+     "doi": "10.7762/cnr.2024.13.1.74",
+     "title": "Effects of Cinnamon Supplementation on Lipid Profile: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Fateh HL",
+     "year": 2024,
+     "journal": "Clin Nutr Res",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The overall effect on high-density lipoprotein is non-significant (WMD, 3.97; 95% CI, −7.877, 15.831)",
+     "funding_or_coi": null
+    }
+   ],
+   "studies_min": true
+  },
+  {
+   "id": "blood-pressure",
+   "claim": "Blood Pressure",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "moderate",
+   "direction": "improves",
+   "studies": 11,
+   "studies_basis": "From the 2025 review by Jafari: 11 trials. It's a floor, because newer trials aren't in it.",
+   "participants": 725,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "B",
+   "grade_override": "Tony's call (2026-12-31), from the grade review of the 38. The rules give a C. Don't move it back in a later check.",
+   "grade_reason": "Two reviews found the top number falls 5 to 6 points, and a third found under 1 point. In the newest review, the drop stopped being clear once a single trial was taken out. A 2025 review of 21 reviews rated most of the proof as weak. The B and the effect size follow Examine's rating.",
+   "safety_label": null,
+   "effect_number": "Top number: -6.23 mmHg (95% CI -10.69 to -1.77) in Mousavi 2020; -5.17 (-9.35 to -0.99) in Hadi 2020; -0.61 (-1.36 to 0.14, not significant) in Ghavami 2021; -2.36 in a 2024 review of reviews. Jafari 2025, standardized: -0.85 (-1.54 to -0.16), and not significant without one trial.",
+   "real_life": "A drop of 5 points would be worth having, but we can't promise you'd get it.",
+   "groups": [
+    {
+     "group": "High blood pressure",
+     "finding": "One trial gave 1.5 g a day for 90 days. The daytime top number fell more on cinnamon than on the dummy pill. But at the end, blood pressure in the two groups wasn't clearly different."
+    },
+    {
+     "group": "Type 2 diabetes, 12 weeks",
+     "finding": "One Israeli trial saw a small drop. Its authors blamed high starting numbers drifting back to normal, not the cinnamon."
+    },
+    {
+     "group": "Cassia or Ceylon",
+     "finding": "Two cassia trials showed a drop in the top number. Three Ceylon trials didn't, and one of those went the wrong way. That's too few to pick a kind for this."
+    }
+   ],
+   "dose": "1 to 3 g a day in most trials",
+   "duration": "8 to 16 weeks",
+   "plain_english": "Cinnamon may lower blood pressure, but the reviews don't agree on how much. In one trial of people with high blood pressure, the daytime top number fell more with cinnamon, but the two groups' final readings weren't clearly different. Don't use it in place of your pills.",
+   "sources": [
+    {
+     "pmid": "32220351",
+     "doi": "10.1016/j.clnesp.2020.01.002",
+     "title": "The effect of cinnamon supplementation on blood pressure in adults: A systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Hadi A",
+     "year": 2020,
+     "journal": "Clin Nutr ESPEN",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "cinnamon supplementation can improve blood pressure by a modest degree",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31617744",
+     "doi": "10.1080/10408398.2019.1678012",
+     "title": "Anti-hypertensive effects of cinnamon supplementation in adults: A systematic review and dose-response Meta-analysis of randomized controlled trials.",
+     "first_author": "Mousavi SM",
+     "year": 2020,
+     "journal": "Crit Rev Food Sci Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Cinnamon supplementation resulted in significant reduction in SBP (Weighted Mean Differences (WMD): -6.23 mmHg, 95% CI: -10.69 to -1.77, P = 0.006)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40611215",
+     "doi": "10.1186/s41043-025-00967-3",
+     "title": "The effect of cinnamon supplementation on cardiovascular risk factors in adults: a GRADE assessed systematic review, dose-response and meta-analysis of randomized controlled trials.",
+     "first_author": "Jafari A",
+     "year": 2025,
+     "journal": "J Health Popul Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "with the quality of evidence rated as very low across all outcomes",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41256917",
+     "doi": "10.3389/fnut.2025.1683477",
+     "title": "The effects of cinnamon on patients with metabolic diseases: an umbrella review of meta-analyses of randomized controlled trials.",
+     "first_author": "Gou H",
+     "year": 2025,
+     "journal": "Front Nutr",
+     "type": "umbrella review",
+     "read": "full_text",
+     "finding_quote": "However, the quality of evidence was mostly rated as “weak.”",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33628723",
+     "doi": null,
+     "title": "Cinnamon effects on blood pressure and metabolic profile: A double-blind, randomized, placebo-controlled trial in patients with stage 1 hypertension.",
+     "first_author": "Shirzad F",
+     "year": 2021,
+     "journal": "Avicenna J Phytomed",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A statistically significant decrease in mean change of day value of SBP was found in the cinnamon group, compared to the placebo.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One review found no clear change in the top number. In a trial of people with high blood pressure, final readings weren't clearly different from the dummy pill group's. And in a diabetes trial, the authors blamed their small drop on high starting numbers drifting back to normal.",
+   "counter_sources": [
+    {
+     "pmid": "32727334",
+     "doi": "10.2174/1871530320666200729143614",
+     "title": "What is the Impact of Cinnamon Supplementation on Blood Pressure? A Systematic Review and Meta-Analysis.",
+     "first_author": "Ghavami A",
+     "year": 2021,
+     "journal": "Endocr Metab Immune Disord Drug Targets",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The pooled effect size showed that SBP did not change following cinnamon supplementation.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21861719",
+     "doi": "10.1089/jmf.2010.0300",
+     "title": "Dietary cinnamon supplementation and changes in systolic blood pressure in subjects with type 2 diabetes.",
+     "first_author": "Wainstein J",
+     "year": 2011,
+     "journal": "J Med Food",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "a function of regression to the mean rather than a treatment-associated change",
+     "funding_or_coi": null
+    }
+   ],
+   "studies_min": true
+  },
+  {
+   "id": "body-weight",
+   "claim": "Body Weight",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 15,
+   "studies_basis": "From the 2025 review by Jafari: 16 papers, which come from 15 separate trials because one trial was published twice. It's a floor, because newer trials aren't in it.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "The newest review covering all adults found no clear weight loss, and we grade on that one. Two older reviews found a loss of about 2 pounds, and a third found nothing clear. Even in the newest review, the answer shifts if one trial is taken out, so this isn't fully settled.",
+   "safety_label": null,
+   "effect_number": "Jafari 2025, standardized: -0.08 (95% CI -0.41 to 0.25), 16 comparisons. Older pools: -0.92 kg (-1.51 to -0.33) in Yazdanpanah 2020 and -1.02 kg (-1.66 to -0.38) in Mousavi 2020. Lira Neto 2025: -0.8 kg vs placebo, not significant. Namazi 2019: no significant change. Without one trial (Pishdad 2018), Jafari's result becomes -0.25 (-0.46 to -0.03). PCOS only: -0.47 kg (-0.80 to -0.15) in Xiaomei 2024.",
+   "real_life": "Best case is about 2 pounds over 2 to 4 months. More likely, nothing.",
+   "groups": [
+    {
+     "group": "Type 2 diabetes, 3 g a day",
+     "finding": "About 2 pounds lighter than the dummy pill group after 90 days in 140 people, which could be chance."
+    },
+    {
+     "group": "Body fat",
+     "finding": "No clear change when 5 trials were pooled."
+    },
+    {
+     "group": "Cassia or Ceylon",
+     "finding": "No clear weight loss with either one."
+    },
+    {
+     "group": "Women with PCOS",
+     "finding": "A 2024 review found about 1 pound less than without cinnamon. That's too little to notice."
+    }
+   ],
+   "dose": "1 to 3 g a day in most trials",
+   "duration": "8 to 16 weeks",
+   "plain_english": "Don't count on cinnamon to lose weight. The newest review of trials in all adults found no clear change on the scale. Older reviews found a pound or two at most.",
+   "sources": [
+    {
+     "pmid": "40611215",
+     "doi": "10.1186/s41043-025-00967-3",
+     "title": "The effect of cinnamon supplementation on cardiovascular risk factors in adults: a GRADE assessed systematic review, dose-response and meta-analysis of randomized controlled trials.",
+     "first_author": "Jafari A",
+     "year": 2025,
+     "journal": "J Health Popul Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "cinnamon supplementation selectively reduced WC without significantly affecting overall body weight, BMI, or body fat",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30935562",
+     "doi": "10.1016/j.ctim.2019.01.002",
+     "title": "The impact of cinnamon on anthropometric indices and glycemic status in patients with type 2 diabetes: A systematic review and meta-analysis of clinical trials.",
+     "first_author": "Namazi N",
+     "year": 2019,
+     "journal": "Complement Ther Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "were not significant",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40667904",
+     "doi": "10.1590/0034-7167-2024-0380",
+     "title": "Efficacy of cinnamon in reducing anthropometric measurements in individuals with type 2 diabetes: a clinical trial.",
+     "first_author": "Lira Neto JCG",
+     "year": 2025,
+     "journal": "Rev Bras Enferm",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Reductions were observed in weight (-0.8 kg, p =0.11)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two older reviews did find a small loss of about 2 pounds, and a 2024 review of women with PCOS found about 1.",
+   "counter_sources": [
+    {
+     "pmid": "31800140",
+     "doi": "10.1002/ptr.6539",
+     "title": "Effects of cinnamon supplementation on body weight and composition in adults: A systematic review and meta-analysis of controlled clinical trials.",
+     "first_author": "Yazdanpanah Z",
+     "year": 2020,
+     "journal": "Phytother Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The meta-analysis showed that cinnamon supplementation significantly reduces BMI",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30799194",
+     "doi": "10.1016/j.clnu.2019.02.017",
+     "title": "Cinnamon supplementation positively affects obesity: A systematic review and dose-response meta-analysis of randomized controlled trials.",
+     "first_author": "Mousavi SM",
+     "year": 2020,
+     "journal": "Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The pooled results showed that cinnamon administration significantly decreased BW (WMD: -1.02 kg, 95% CI: -1.66 to -0.38, P = 0.002)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39053085",
+     "doi": "10.1016/j.ejogrb.2024.07.032",
+     "title": "Effect of cinnamon as a Chinese herbal medicine on markers of cardiovascular risk in women with polycystic ovary syndrome: A systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Xiaomei Z",
+     "year": 2024,
+     "journal": "Eur J Obstet Gynecol Reprod Biol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "the pooled weighted mean difference (WMD) was -0.47 kg (95 % CI: -0.80 to -0.15, p < 0.001; I2 = 0.0 %)",
+     "funding_or_coi": null
+    }
+   ],
+   "studies_min": true
+  },
+  {
+   "id": "inflammation",
+   "claim": "Inflammation",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 7,
+   "studies_basis": "From the 2025 review by Jafari: 7 trials that measured CRP, the main blood marker of inflammation.",
+   "participants": 462,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Added together, trials show a drop in CRP, a blood marker of inflammation. But single trials split, and two reviews of reviews found no clear effect. The D follows Examine's rating.",
+   "safety_label": null,
+   "effect_number": "CRP: -0.81 mg/L (95% CI -1.36 to -0.26) in Vallianou 2019, 6 trials, 285 people; -2.22 (-3.74 to -0.69) in Zhu 2020, a 12-trial review; -1.33 (-2.66 to 0.00, not significant) in two reviews of reviews, from 2023 and 2024. Jafari 2025, standardized: -0.78 (-1.28 to -0.27), 7 trials; the other marker it pooled, IL-6, didn't clearly change.",
+   "real_life": "This is a blood marker. A lower number doesn't mean less pain or fewer sick days.",
+   "groups": [
+    {
+     "group": "Rheumatoid arthritis",
+     "finding": "2 g a day for 8 weeks lowered CRP, pain and swollen joints in 36 women. That's one small trial."
+    },
+    {
+     "group": "Fatty liver",
+     "finding": "CRP fell with 1.5 g a day for 12 weeks in 50 people."
+    },
+    {
+     "group": "Large waist, high blood sugar and blood fats",
+     "finding": "No clear drop in CRP in 116 people taking 3 g a day for 16 weeks."
+    },
+    {
+     "group": "Athletes",
+     "finding": "Six weeks of 3 g a day didn't change IL-6, another marker, in young women who train."
+    }
+   ],
+   "dose": "1.5 to 3 g a day",
+   "duration": "8 to 16 weeks",
+   "plain_english": "Some trials show lower inflammation in blood tests, and others show nothing. The clearest drops were in people who were already ill. If you're healthy, there's no good reason to take cinnamon for this.",
+   "sources": [
+    {
+     "pmid": "30670254",
+     "doi": "10.1016/j.ctim.2018.12.005",
+     "title": "Effect of cinnamon (Cinnamomum Zeylanicum) supplementation on serum C-reactive protein concentrations: A meta-analysis and systematic review.",
+     "first_author": "Vallianou N",
+     "year": 2019,
+     "journal": "Complement Ther Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Pooled analysis showed significant reductions in serum CRP (WMD: -0.81 mg/L, 95% CI: -1.36 to -0.26, p = 0.004)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33066854",
+     "doi": "10.1016/j.ctim.2020.102517",
+     "title": "Impact of Cinnamon Supplementation on cardiometabolic Biomarkers of Inflammation and Oxidative Stress: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Zhu C",
+     "year": 2020,
+     "journal": "Complement Ther Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Cinnamon supplementation resulted in a significant reduction of C-reactive protein (CRP) (weight mean difference (WMD): -2.22 mg/L, 95 % CI: -3.74, -0.69, P = 0.004)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40611215",
+     "doi": "10.1186/s41043-025-00967-3",
+     "title": "The effect of cinnamon supplementation on cardiovascular risk factors in adults: a GRADE assessed systematic review, dose-response and meta-analysis of randomized controlled trials.",
+     "first_author": "Jafari A",
+     "year": 2025,
+     "journal": "J Health Popul Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "with the quality of evidence rated as very low across all outcomes",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29722610",
+     "doi": "10.1080/07315724.2018.1460733",
+     "title": "Cinnamon Consumption Improves Clinical Symptoms and Inflammatory Markers in Women With Rheumatoid Arthritis.",
+     "first_author": "Shishehbor F",
+     "year": 2018,
+     "journal": "J Am Coll Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "there was a significant decrease of serum levels of CRP (p < 0.001) and TNF-α (p < 0.001) in the cinnamon group as compared to the placebo group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24461315",
+     "doi": "10.1016/j.nutres.2013.11.005",
+     "title": "Cinnamon may have therapeutic benefits on lipid profile, liver enzymes, insulin resistance, and high-sensitivity C-reactive protein in nonalcoholic fatty liver disease patients.",
+     "first_author": "Askari F",
+     "year": 2014,
+     "journal": "Nutr Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "high-sensitivity C-reactive protein were seen",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two reviews of reviews, from 2023 and 2024, found no clear effect on CRP, and neither did a 116-person trial.",
+   "counter_sources": [
+    {
+     "pmid": "39299867",
+     "doi": "10.1016/j.numecd.2024.08.009",
+     "title": "Effect of cinnamon supplementation on blood pressure, oxidative stress, and inflammatory biomarkers in adults: An umbrella review of the meta-analyses of randomized controlled trials.",
+     "first_author": "Zhang K",
+     "year": 2024,
+     "journal": "Nutr Metab Cardiovasc Dis",
+     "type": "umbrella review",
+     "read": "abstract",
+     "finding_quote": "the results did not show any significant effect of cinnamon on malondialdehyde",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37500345",
+     "doi": "10.1016/j.numecd.2023.03.010",
+     "title": "The effect of cinnamon consumption on lipid profile, oxidative stress, and inflammation biomarkers in adults: An umbrella meta-analysis of randomized controlled trials.",
+     "first_author": "Sarmadi B",
+     "year": 2023,
+     "journal": "Nutr Metab Cardiovasc Dis",
+     "type": "umbrella review",
+     "read": "abstract",
+     "finding_quote": "C-reactive protein (CRP) levels (WMD = -1.33; 95% CI: -2.66, 0.00, p = 0.051)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28606084",
+     "doi": "10.1186/s12944-017-0504-8",
+     "title": "Effect of oral cinnamon intervention on metabolic profile and body composition of Asian Indians with metabolic syndrome: a randomized double -blind control trial.",
+     "first_author": "Gupta Jain S",
+     "year": 2017,
+     "journal": "Lipids Health Dis",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "16 weeks 2.5 (2.03–2.94) 2.6 (2.21–3.09) - 0.382",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23717759",
+     "doi": null,
+     "title": "Influence of ginger and cinnamon intake on inflammation and muscle soreness endued by exercise in Iranian female athletes.",
+     "first_author": "Mashhadi NS",
+     "year": 2013,
+     "journal": "Int J Prev Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no significant changes in the IL-6 cinnamon and ginger group when compared with the placebo group",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "period-pain",
+   "claim": "Period Pain",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "moderate",
+   "direction": "improves",
+   "studies": 3,
+   "studies_basis": "Counted by hand: 3 trials against a dummy pill. One was published as two papers, so we count it once. For the third, a trial of dried figs that also had a cinnamon group, the pain scores come from a 2026 review.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Two of the 3 trials found less pain than with a dummy pill, by about 2 points out of 10. The third didn't show a clear win. All are small, and a 2026 review rated the proof for herbs in general as low to very low.",
+   "safety_label": null,
+   "effect_number": "Pooled: 1.8 points lower on a 0 to 10 scale (95% CI 1.3 to 2.3), 2 trials. Pain at 24 hours: 4.1 vs 6.1 with placebo. On ibuprofen 400 mg three times a day: 2.0 at 24 hours. Third trial (Amanak 2020): 5.4 with cinnamon, 6.3 with placebo, 3.2 with dried figs.",
+   "real_life": "A 6 out of 10 might become a 4. Ibuprofen took it down to about a 2 in the same trial.",
+   "groups": [
+    {
+     "group": "Next to ibuprofen",
+     "finding": "Ibuprofen worked faster and better. Cinnamon was no better than the dummy pill at 4 hours, but it was by 8 hours."
+    },
+    {
+     "group": "Next to dried figs",
+     "finding": "In 99 students in Turkey, dried figs eased pain more than cinnamon or a dummy pill did over 3 periods."
+    },
+    {
+     "group": "Bleeding and nausea",
+     "finding": "Both were lower with cinnamon in the ibuprofen trial."
+    }
+   ],
+   "dose": "About 1.3 g a day in two trials and 3 g a day in the other, split into three",
+   "duration": "The first 3 days of a period",
+   "plain_english": "Two small trials found cinnamon capsules eased period cramps by about 2 points out of 10. In a third, cinnamon ended less than 1 point ahead of the dummy pill. Ibuprofen did clearly better when they were tested side by side. It's promising, but it needs bigger trials.",
+   "sources": [
+    {
+     "pmid": "26023350",
+     "doi": "10.5812/ircmj.17(4)2015.27032",
+     "title": "The effect of cinnamon on menstrual bleeding and systemic symptoms with primary dysmenorrhea.",
+     "first_author": "Jaafarpour M",
+     "year": 2015,
+     "journal": "Iran Red Crescent Med J",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The mean pain severity score in the cinnamon group was less than the placebo group at various intervals",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30396627",
+     "doi": "10.1016/j.ctcp.2018.08.001",
+     "title": "The effect of Cinnamon on primary dysmenorrhea: A randomized, double-blind clinical trial.",
+     "first_author": "Jahangirifar M",
+     "year": 2018,
+     "journal": "Complement Ther Clin Pract",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There is significantly more reduction in the intervention group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32603204",
+     "doi": "10.1177/0300060520936179",
+     "title": "Efficacy of herbal medicine (cinnamon/fennel/ginger) for primary dysmenorrhea: a systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Xu Y",
+     "year": 2020,
+     "journal": "J Int Med Res",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "only two RCTs on cinnamon were included in this meta-analysis",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Ibuprofen beat cinnamon in one trial, and dried figs beat it in another. A Cochrane review couldn't use the cinnamon data it found.",
+   "counter_sources": [
+    {
+     "pmid": "26023601",
+     "doi": "10.7860/JCDR/2015/12084.5783",
+     "title": "Comparative effect of cinnamon and Ibuprofen for treatment of primary dysmenorrhea: a randomized double-blind clinical trial.",
+     "first_author": "Jaafarpour M",
+     "year": 2015,
+     "journal": "J Clin Diagn Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "At various time intervals the mean pain severity in the Ibuprofen group were significantly less than Cinnamon and placebo groups (p< 0.001).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27000311",
+     "doi": "10.1002/14651858.CD002124.pub2",
+     "title": "Dietary supplements for dysmenorrhoea.",
+     "first_author": "Pattanittum P",
+     "year": 2016,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Data on chamomile and cinnamon versus placebo were unsuitable for analysis.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33320461",
+     "doi": null,
+     "title": "Effects of Dry Figs on Primary Dysmenorrhea Symptoms, perceived Stress Levels and the Quality of Life.",
+     "first_author": "Amanak K",
+     "year": 2020,
+     "journal": "P R Health Sci J",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the dried-fig group had significantly lower scores for pain severity and duration, menstrual distress, and perceived stress than did those of the cinnamon and placebo groups",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41983255",
+     "doi": "10.1002/ptr.70324",
+     "title": "Efficacy of Plant-Derived Therapies for Primary Dysmenorrhea: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Wu L",
+     "year": 2026,
+     "journal": "Phytother Res",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Dried figs 3.2 ± 2.6 Cinnamon 5.4 ± 2.7 Placebo 6.3 ± 0.5",
+     "funding_or_coi": "The authors declare no conflicts of interest."
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "26023350",
+     "who": "Jaafarpour 2015",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30396627",
+     "who": "Jahangirifar 2018",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33320461",
+     "who": "Amanak 2020 (pain scores from a review)",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "pcos-symptoms",
+   "claim": "PCOS Symptoms",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 4,
+   "studies_basis": "Counted by hand: 4 placebo-controlled trials that measured periods, ovaries or hormones. Trials that only looked at blood sugar or cholesterol aren't counted here.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Only one trial counted periods. They came more often with cinnamon, but just 17 of its 45 women finished. Testosterone fell in one trial and didn't in three others.",
+   "safety_label": null,
+   "effect_number": "Periods: a median of 0.75 a month vs 0.25 with placebo over 6 months (45 randomized, 17 finished). Testosterone lower than placebo in 1 of 4 trials.",
+   "real_life": "In that one trial, it was the difference between a period about every 6 weeks and one about every 4 months.",
+   "groups": [
+    {
+     "group": "Insulin and blood sugar",
+     "finding": "Blood tests improved in some PCOS trials. See Insulin Sensitivity on this page."
+    },
+    {
+     "group": "Herbal blends",
+     "finding": "An Australian trial with good results used cinnamon mixed with four other herbs, so it can't tell us what cinnamon does."
+    }
+   ],
+   "dose": "1.5 g a day",
+   "duration": "8 weeks to 6 months",
+   "plain_english": "One small trial found more regular periods with cinnamon, but most of the women dropped out before the end. Hormone results don't agree. It's a maybe, not a plan, so work with your doctor on PCOS.",
+   "sources": [
+    {
+     "pmid": "24813595",
+     "doi": "10.1016/j.ajog.2014.05.009",
+     "title": "Preliminary evidence that cinnamon improves menstrual cyclicity in women with polycystic ovary syndrome: a randomized controlled trial.",
+     "first_author": "Kort DH",
+     "year": 2014,
+     "journal": "Am J Obstet Gynecol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "menstrual cycles were more frequent in patients taking cinnamon compared with patients taking placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36523331",
+     "doi": "10.3389/fnut.2022.1071515",
+     "title": "A comparison of the effects of cinnamon, ginger, and metformin consumption on metabolic health, anthropometric indices, and sexual hormone levels in women with poly cystic ovary syndrome: A randomized double-blinded placebo-controlled clinical trial.",
+     "first_author": "Dastgheib M",
+     "year": 2022,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "While metformin and cinnamon significantly lowered testosterone levels (P < 0.05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28685911",
+     "doi": "10.1002/ptr.5858",
+     "title": "Combined Lifestyle and Herbal Medicine in Overweight Women with Polycystic Ovary Syndrome (PCOS): A Randomized Controlled Trial.",
+     "first_author": "Arentz S",
+     "year": 2017,
+     "journal": "Phytother Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Tablet 1 contained Cinnamomum verum, Glycyrrhiza glabra, Hypericum perforatum and Paeonia lactiflora. Tablet 2 contained Tribulus terrestris.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Three trials found no change in male-type hormones such as testosterone.",
+   "counter_sources": [
+    {
+     "pmid": "38966626",
+     "doi": "10.22038/AJP.2023.23357",
+     "title": "Metabolic and endocrine changes induced by cinnamon in women with polycystic ovarian syndrome: A pilot study.",
+     "first_author": "Peivandi S",
+     "year": 2024,
+     "journal": "Avicenna J Phytomed",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "has no effect on anthropometric parameters, lipid profile, insulin resistance, or androgen hormones",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29250843",
+     "doi": "10.1002/ptr.5970",
+     "title": "Insulin resistance improvement by cinnamon powder in polycystic ovary syndrome: A randomized double-blind placebo controlled clinical trial.",
+     "first_author": "Hajimonfarednejad M",
+     "year": 2018,
+     "journal": "Phytother Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "changes in other outcome measurements did not lead to statistically significant difference with placebo",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "24813595",
+     "who": "Kort 2014",
+     "result": "split"
+    },
+    {
+     "pmid": "36523331",
+     "who": "Dastgheib 2022",
+     "result": "benefit"
+    },
+    {
+     "pmid": "38966626",
+     "who": "Peivandi 2024",
+     "result": "split"
+    },
+    {
+     "pmid": "29250843",
+     "who": "Hajimonfarednejad 2018",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "migraines",
+   "claim": "Migraines",
+   "type": "benefit",
+   "applies_to": "People who get migraines",
+   "effect": "too_little_research",
+   "direction": "improves",
+   "studies": 1,
+   "studies_basis": "Counted by hand: 1 placebo-controlled trial, published as two papers.",
+   "participants": 50,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "There's a single trial of 50 people. It found fewer, milder and shorter attacks, but nobody has repeated it.",
+   "safety_label": null,
+   "effect_number": "50 people, 2 months, 1,800 mg a day: attack frequency, severity and length fell more than with placebo (the summary gives no sizes).",
+   "real_life": "One small trial isn't enough to plan around. Ask your doctor about options with more proof.",
+   "groups": [],
+   "dose": "1.8 g a day",
+   "duration": "2 months",
+   "plain_english": "One small trial found that cinnamon cut how often migraines came and how bad they were. That's encouraging, but it's just one trial. It needs repeating before anyone should count on it.",
+   "sources": [
+    {
+     "pmid": "32638445",
+     "doi": "10.1002/ptr.6721",
+     "title": "Effect of cinnamon on migraine attacks and inflammatory markers: A randomized double-blind placebo-controlled trial.",
+     "first_author": "Zareie A",
+     "year": 2020,
+     "journal": "Phytother Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The frequency, severity and duration of migraine attacks were significantly decreased in the cinnamon group compared with the control group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38948170",
+     "doi": "10.22038/AJP.2023.22874",
+     "title": "Effects of cinnamon on anthropometric indices and headache-related disability of patients with migraine: A randomized double-blind placebo-controlled trial.",
+     "first_author": "Zareie A",
+     "year": 2024,
+     "journal": "Avicenna J Phytomed",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Cinnamon seems to have beneficial effects on anthropometric indices and headache disability of migraine patients.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: cinnamon AND (migraine OR headache) (PubMed)",
+   "counter_sources": [],
+   "counted_trials": [
+    {
+     "pmid": "32638445",
+     "who": "Zareie 2020",
+     "result": "benefit"
+    }
+   ]
+  },
+  {
+   "id": "muscle-soreness",
+   "claim": "Muscle Soreness",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "Counted by hand: 1 placebo-controlled trial.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "There's one trial, in young women who train in taekwondo. Soreness was a bit lower with cinnamon, but the difference could be chance. Ginger did better in the same trial.",
+   "safety_label": null,
+   "effect_number": "49 women finished, 3 g a day for 6 weeks: soreness vs placebo P < 0.1 for cinnamon and P < 0.01 for ginger.",
+   "real_life": "Don't buy cinnamon to feel less sore after training.",
+   "groups": [],
+   "dose": "3 g a day",
+   "duration": "6 weeks",
+   "plain_english": "Only one small trial has checked. Cinnamon didn't clearly ease sore muscles, and ginger looked better in the same test. We can't say more than that yet.",
+   "sources": [
+    {
+     "pmid": "23717759",
+     "doi": null,
+     "title": "Influence of ginger and cinnamon intake on inflammation and muscle soreness endued by exercise in Iranian female athletes.",
+     "first_author": "Mashhadi NS",
+     "year": 2013,
+     "journal": "Int J Prev Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "there was a significant fall in muscle soreness in the cinnamon group and placebo (P < 0.1) and ginger group and placebo (P < 0.01)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: cinnamon AND (soreness OR exercise OR athletes) (PubMed)",
+   "counter_sources": [],
+   "counted_trials": [
+    {
+     "pmid": "23717759",
+     "who": "Mashhadi 2013",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "liver-injury",
+   "claim": "Liver Injury",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "worsens",
+   "studies": 7,
+   "studies_basis": "The count is the 7 trials, with 256 people, that a 2021 review found had checked liver blood tests. It's a floor, because newer trials aren't in it. The warning rests on about 15 published cases and on what's known about coumarin: 13 counted in a 2018 Japanese report, plus one from 2015 and one from 2025. The warning signs are ones the CDC lists for hepatitis B.",
+   "participants": 256,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Cassia, the common kind of cinnamon, contains coumarin, which can hurt the liver in some people. About 15 cases of liver injury have been published, some severe. Most were people on Japanese herbal medicines, and case reports can't prove the cause. Trials lasting weeks to months didn't see liver tests go up.",
+   "safety_label": "Coumarin in cassia cinnamon",
+   "effect_number": "European safe limit for coumarin: 0.1 mg per kg of body weight a day, so 6 mg at 132 pounds (60 kg). Coumarin per gram: 3.0 mg in a Japanese cinnamon bark, 3.9 mg on average in 60 jars from Czech stores, up to 10 mg in the strongest cassia. In 129 Japanese patients on medicines with cinnamon bark, abnormal liver tests were as common below the limit (19%) as above it (17%).",
+   "real_life": "A 132-pound person reaches Europe's daily coumarin limit with about 1.5 to 2 grams of average cassia, but with only about 0.6 grams of the strongest. The label won't tell you which you have. Stop and see a doctor the same day if your skin or eyes turn yellow or your urine turns dark.",
+   "groups": [
+    {
+     "group": "Cassia every day",
+     "finding": "This is where the risk sits. A shake on your oatmeal now and then isn't the worry. A gram or more a day for months is."
+    },
+    {
+     "group": "The 2025 case",
+     "finding": "A 34-year-old woman had drunk cinnamon boiled in water several times a week for 10 years to lose weight. In the month before she got jaundice, she'd gone up to twice a day. She recovered after stopping. She also took metformin, and the kind of cinnamon isn't known."
+    },
+    {
+     "group": "The 2018 case",
+     "finding": "A 40-year-old man in Japan got severe liver damage about 4 months into using two stomach medicines from the drugstore. Both had cinnamon and fennel in them, with 90 mg of cinnamon or less in a dose, so something else in them could be to blame."
+    },
+    {
+     "group": "Ceylon cinnamon",
+     "finding": "Only traces of coumarin, so it's the better pick if you take it daily."
+    },
+    {
+     "group": "On a statin or a medicine that's hard on the liver",
+     "finding": "Ask your doctor first. A 73-year-old woman on a statin got hepatitis about a week after starting cinnamon pills. She went back on the statin later without trouble."
+    },
+    {
+     "group": "Liver disease",
+     "finding": "Skip cassia supplements unless your doctor agrees."
+    },
+    {
+     "group": "Small children",
+     "finding": "They reach the limit sooner. A Norwegian study worked out that cinnamon on porridge several times a week could put a small child well over it."
+    }
+   ],
+   "dose": "Risk goes up with grams of cassia a day",
+   "duration": "From about a week to months of use in the cases we read",
+   "plain_english": "Most cinnamon sold in the US is cassia, and cassia carries coumarin, which can harm the liver in some people. About 15 cases of liver injury have been published, and some were severe. That isn't proof, because most of those people took herbal medicines that contain cinnamon. If you want cinnamon every day, pick Ceylon.",
+   "sources": [
+    {
+     "pmid": "20024932",
+     "doi": "10.1002/mnfr.200900281",
+     "title": "Toxicology and risk assessment of coumarin: focus on human data.",
+     "first_author": "Abraham K",
+     "year": 2010,
+     "journal": "Mol Nutr Food Res",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "This data revealed a subgroup of the human population being more susceptible for the hepatotoxic effect than the animal species investigated.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25923145",
+     "doi": "10.12659/AJCR.892804",
+     "title": "Do cinnamon supplements cause acute hepatitis?",
+     "first_author": "Brancheau D",
+     "year": 2015,
+     "journal": "Am J Case Rep",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "A combination of cinnamon supplement and statin can cause hepatitis, and it should be discouraged.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23627682",
+     "doi": "10.1021/jf4005862",
+     "title": "Cassia cinnamon as a source of coumarin in cinnamon-flavored food and food supplements in the United States.",
+     "first_author": "Wang YH",
+     "year": 2013,
+     "journal": "J Agric Food Chem",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "C. verum bark contained only traces of coumarin, whereas barks from all three cassia species, especially C. loureiroi and C. burmannii, contained substantial amounts of coumarin",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22178604",
+     "doi": "10.1016/j.fct.2011.12.005",
+     "title": "Risk assessment of coumarin using the bench mark dose (BMD) approach: children in Norway which regularly eat oatmeal porridge with cinnamon may exceed the TDI for coumarin with several folds.",
+     "first_author": "Fotland TØ",
+     "year": 2012,
+     "journal": "Food Chem Toxicol",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "small children eating oatmeal porridge several times a week sprinkled with cinnamon could have a coumarin intake of 1.63 mg/kg bw/day",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21462332",
+     "doi": "10.1002/mnfr.201000394",
+     "title": "Relative bioavailability of coumarin from cinnamon and cinnamon-containing foods compared to isolated coumarin: a four-way crossover study in human volunteers.",
+     "first_author": "Abraham K",
+     "year": 2011,
+     "journal": "Mol Nutr Food Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Cassia cinnamon contains high levels (up to 1 %) of coumarin.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30828560",
+     "doi": "10.5005/jp-journals-10018-1284",
+     "title": "A Case of Severe Drug-induced Liver Injury Caused by Over the Counter Herb (Cinnamon): Review of Literature",
+     "first_author": "Higaki H",
+     "year": 2018,
+     "journal": "Euroasian J Hepatogastroenterol",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "In the reported 13 cases of cinnamon-induced liver diseases, there has been a severe abnormality of PT and T-bil.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41158894",
+     "doi": "10.7759/cureus.93328",
+     "title": "Probable Cinnamon-Induced Mixed Hepatocellular-Cholestatic Liver Injury in a Young Woman: A Case Report",
+     "first_author": "Yesukumar SJ",
+     "year": 2025,
+     "journal": "Cureus",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "In the month prior to presentation, she had increased her cinnamon intake to twice daily.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22761548",
+     "doi": "10.1100/2012/263851",
+     "title": "Assessment of Coumarin Levels in Ground Cinnamon Available in the Czech Retail Market",
+     "first_author": "Blahová J",
+     "year": 2012,
+     "journal": "ScientificWorldJournal",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "all ground cinnamon samples purchased in the Czech retail markets were positive for coumarin with a mean content of 3 856 mg",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20853872",
+     "doi": "10.1021/jf102112p",
+     "title": "Quantification of flavoring constituents in cinnamon: high variation of coumarin in cassia bark from the German retail market and in authentic samples from indonesia.",
+     "first_author": "Woehrlin F",
+     "year": 2010,
+     "journal": "J Agric Food Chem",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "coumarin levels in cassia cinnamon can vary widely even within a single tree",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Liver tests didn't rise in the trials that checked, and Japanese patients who went over the limit had no more abnormal tests than the rest.",
+   "counter_sources": [
+    {
+     "pmid": "34212447",
+     "doi": "10.1002/ptr.7200",
+     "title": "What is the influence of cinnamon supplementation on liver enzymes? A systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Mousavi SM",
+     "year": 2021,
+     "journal": "Phytother Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The pooled analysis indicated that cinnamon supplementation had no significant effect on serum levels of ALT, AST, and ALP.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27378929",
+     "doi": "10.3389/fphar.2016.00174",
+     "title": "The Relation between Hepatotoxicity and the Total Coumarin Intake from Traditional Japanese Medicines Containing Cinnamon Bark.",
+     "first_author": "Iwata N",
+     "year": 2016,
+     "journal": "Front Pharmacol",
+     "type": "observational",
+     "read": "full_text",
+     "finding_quote": "The coumarin content in 1g cinnamon bark decoction was 3.0 mg.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25249415",
+     "doi": "10.1186/1475-2891-13-96",
+     "title": "Cassia cinnamon does not change the insulin sensitivity or the liver enzymes in subjects with impaired glucose tolerance.",
+     "first_author": "Wickenberg J",
+     "year": 2014,
+     "journal": "Nutr J",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No significant changes were seen in lipids or liver enzymes.",
+     "funding_or_coi": null
+    }
+   ],
+   "studies_min": true
+  },
+  {
+   "id": "heavy-metals",
+   "claim": "Heavy Metals",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "worsens",
+   "studies": 0,
+   "studies_basis": "No trial would test this, so the count is 0. This rests on a US poisoning outbreak, lab tests of store products and the FDA's list. The list comes from the FDA's website. That's a web page, not a research paper, so we name it but don't list it as a source.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "The FDA has been warning about ground cinnamon with too much lead since March 2024, and it was still adding products in December 2026. In 2023, cinnamon tainted with lead got into applesauce pouches and hundreds of US cases were reported, most of them children under 2.",
+   "safety_label": "Lead in some ground cinnamon",
+   "effect_number": "FDA list: 2.03 to 10.7 parts per million of lead, about 22 brands, as of December 14, 2026. 20 store-bought ground cinnamons: 19 had measurable lead and 1 was above 1 part per million. Applesauce pouches: 566 reported cases, 55% in children under 2.",
+   "real_life": "Check your jar against the FDA's list. Search for \"FDA ground cinnamon lead\". If yours is on it, throw it out, and talk to your doctor if you've been using it.",
+   "groups": [
+    {
+     "group": "Children",
+     "finding": "Be the most careful here. The FDA says the very young are the most easily harmed by lead."
+    },
+    {
+     "group": "Capsules",
+     "finding": "The FDA's list is about jars and bags of ground cinnamon, not pills. Pills can hold the same powder, so look for one with an outside lab's test results."
+    }
+   ],
+   "dose": "Depends on the product",
+   "duration": "Matters most over months to years",
+   "plain_english": "Some ground cinnamon has too much lead in it, and you can't see or taste it. Most jars aren't on the FDA's warning list, but tests found at least a little lead in nearly all of them. Check the list, and buy a brand that shares its lab results.",
+   "sources": [
+    {
+     "pmid": "40273027",
+     "doi": "10.15585/mmwr.mm7414a2",
+     "title": "Investigation of Lead and Chromium Exposure After Consumption of Contaminated Cinnamon-Containing Applesauce - United States, November 2023-April 2024.",
+     "first_author": "Troeschel AN",
+     "year": 2025,
+     "journal": "MMWR Morb Mortal Wkly Rep",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "FDA) identified lead in the cinnamon as the source of contamination",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43083270",
+     "doi": "10.3390/jox16070216",
+     "title": "Lead Contamination of Cinnamon-Estimating the Potential for Dietary Exposure and Impact on Blood Lead Levels of Young Children Under a Daily Intake Scenario.",
+     "first_author": "Camacho M",
+     "year": 2026,
+     "journal": "J Xenobiot",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Of the 20 products tested, 19 contained Pb at or above the method limit of detection, 0.04 μg/g; one product had Pb > 1 μg/g and two had Pb > 0.6 μg/g.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42516822",
+     "doi": "10.70387/001c.164879",
+     "title": "International Investigation of Lead and Chromium Contamination in Imported Apple Puree.",
+     "first_author": "Cataldo N",
+     "year": 2026,
+     "journal": "J Environ Health",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The investigation found that the lead and chromium in the apple cinnamon fruit puree pouches were likely due to lead chromate found in the ground cinnamon.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In the test of 20 store products, most had 0.6 parts per million or less.",
+   "counter_sources": [
+    {
+     "pmid": "43083270",
+     "doi": "10.3390/jox16070216",
+     "title": "Lead Contamination of Cinnamon-Estimating the Potential for Dietary Exposure and Impact on Blood Lead Levels of Young Children Under a Daily Intake Scenario.",
+     "first_author": "Camacho M",
+     "year": 2026,
+     "journal": "J Xenobiot",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Of the 20 products tested, 19 contained Pb at or above the method limit of detection, 0.04 μg/g; one product had Pb > 1 μg/g and two had Pb > 0.6 μg/g.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "There's no proven dose. Most trials used 1 to 3 grams a day of powder, and a few extracts used 250 to 1,000 mg. Reviews disagree on whether more works better. If you take it daily, choose Ceylon and don't go above the label.",
+  "timing": "Trials usually split it into 2 or 3 doses a day. Give it about 3 months, then check your blood tests. If nothing has moved, stop.",
+  "with_food": "With or after meals. In one trial, people who got a sore stomach were told to take it after eating.",
+  "sources": [
+   {
+    "pmid": "39854533",
+    "doi": "10.1371/journal.pone.0317904",
+    "title": "Effects of Cinnamomum zeylanicum (Ceylon cinnamon) extract on lipid profile, glucose levels and its safety in adults: A randomized, double-blind, controlled trial.",
+    "first_author": "Muthukuda D",
+    "year": 2025,
+    "journal": "PLoS One",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "administering the same dosage post-meals (following breakfast and dinner) for participants displaying signs of intolerance, such as gastritis",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40611215",
+    "doi": "10.1186/s41043-025-00967-3",
+    "title": "The effect of cinnamon supplementation on cardiovascular risk factors in adults: a GRADE assessed systematic review, dose-response and meta-analysis of randomized controlled trials.",
+    "first_author": "Jafari A",
+    "year": 2025,
+    "journal": "J Health Popul Nutr",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "with the optimal dose for most beneficial effects, aside from insulin, identified as 6000 mg/day",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "38917435",
+    "doi": "10.1093/nutrit/nuae058",
+    "title": "Effects of cinnamon supplementation on metabolic biomarkers in individuals with type 2 diabetes: a systematic review and meta-analysis.",
+    "first_author": "de Moura SL",
+    "year": 2025,
+    "journal": "Nutr Rev",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "Both doses (≤2 g/day and >2 g/day) reduced FBG and postprandial glucose.",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Cassia (regular cinnamon)",
+   "what_we_know": "This is what most US stores sell, usually labeled just \"cinnamon\". Pooled, the trials that named cassia lowered fasting sugar, but not clearly LDL or triglycerides. It has far more coumarin than Ceylon, and the amount varies a lot, so it's the wrong one to take by the gram for months.",
+   "sources": [
+    {
+     "pmid": "23627682",
+     "doi": "10.1021/jf4005862",
+     "title": "Cassia cinnamon as a source of coumarin in cinnamon-flavored food and food supplements in the United States.",
+     "first_author": "Wang YH",
+     "year": 2013,
+     "journal": "J Agric Food Chem",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "the cinnamon samples and the cinnamon in food supplements and flavored foods were probably Indonesian cassia, C. burmannii",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29947417",
+     "doi": "10.1002/cpt.1162",
+     "title": "Cinnamon and Cassia Nomenclature Confusion: A Challenge to the Applicability of Clinical Data.",
+     "first_author": "Oketch-Rabah HA",
+     "year": 2018,
+     "journal": "Clin Pharmacol Ther",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "clinical studies with Cinnamomum investigational products have been published that inadequately describe or lack botanical identification information",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40611215",
+     "doi": "10.1186/s41043-025-00967-3",
+     "title": "The effect of cinnamon supplementation on cardiovascular risk factors in adults: a GRADE assessed systematic review, dose-response and meta-analysis of randomized controlled trials.",
+     "first_author": "Jafari A",
+     "year": 2025,
+     "journal": "J Health Popul Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Regarding cinnamon types, C. cassia significantly reduced fasting glucose",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20853872",
+     "doi": "10.1021/jf102112p",
+     "title": "Quantification of flavoring constituents in cinnamon: high variation of coumarin in cassia bark from the German retail market and in authentic samples from indonesia.",
+     "first_author": "Woehrlin F",
+     "year": 2010,
+     "journal": "J Agric Food Chem",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "coumarin levels in cassia cinnamon can vary widely even within a single tree",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Ceylon (\"true\" cinnamon)",
+   "what_we_know": "Only traces of coumarin, so it's the safer pick for daily use. Safer doesn't mean proven: 4 small Ceylon trials showed no clear drop in blood sugar when pooled. Two newer trials of an extract did link it to lower fasting sugar, though one of them missed its main goal, lowering LDL.",
+   "sources": [
+    {
+     "pmid": "39854533",
+     "doi": "10.1371/journal.pone.0317904",
+     "title": "Effects of Cinnamomum zeylanicum (Ceylon cinnamon) extract on lipid profile, glucose levels and its safety in adults: A randomized, double-blind, controlled trial.",
+     "first_author": "Muthukuda D",
+     "year": 2025,
+     "journal": "PLoS One",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "C. zeylanicum extract did not have significantly reduce LDL-C but demonstrated a significant FBS-lowering effect",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23627682",
+     "doi": "10.1021/jf4005862",
+     "title": "Cassia cinnamon as a source of coumarin in cinnamon-flavored food and food supplements in the United States.",
+     "first_author": "Wang YH",
+     "year": 2013,
+     "journal": "J Agric Food Chem",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "C. verum bark contained only traces of coumarin",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40611215",
+     "doi": "10.1186/s41043-025-00967-3",
+     "title": "The effect of cinnamon supplementation on cardiovascular risk factors in adults: a GRADE assessed systematic review, dose-response and meta-analysis of randomized controlled trials.",
+     "first_author": "Jafari A",
+     "year": 2025,
+     "journal": "J Health Popul Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Regarding cinnamon types, C. cassia significantly reduced fasting glucose",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41412108",
+     "doi": "10.1016/j.dsx.2025.103357",
+     "title": "Efficacy and Safety of Cinnamomum zeylanicum (Ceylon cinnamon) for diabetes mellitus: a randomized, double blind, placebo-controlled clinical trial.",
+     "first_author": "Ranasinghe P",
+     "year": 2025,
+     "journal": "Diabetes Metab Syndr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Regression analyses identified CZ extract treatment as a significant predictor of changes in both FPG and HbA1c.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Extracts",
+   "what_we_know": "The dose is smaller, usually 250 to 1,000 mg a day. In a Chinese trial, 500 mg a day of one extract lowered fasting sugar. Results from one extract or species don't carry over to another, so a label that names neither tells you little.",
+   "sources": [
+    {
+     "pmid": "27774415",
+     "doi": "10.1016/j.jtcme.2015.03.005",
+     "title": "Cinnamon extract lowers glucose, insulin and cholesterol in people with elevated serum glucose.",
+     "first_author": "Anderson RA",
+     "year": 2016,
+     "journal": "J Tradit Complement Med",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "fasting glucose decreased (p < 0.001) in the cinnamon extract-supplemented group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29947417",
+     "doi": "10.1002/cpt.1162",
+     "title": "Cinnamon and Cassia Nomenclature Confusion: A Challenge to the Applicability of Clinical Data.",
+     "first_author": "Oketch-Rabah HA",
+     "year": 2018,
+     "journal": "Clin Pharmacol Ther",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "safety and efficacy data are not generalizable or transferable",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Powder or capsules?",
+   "what_we_know": "For a single meal it may matter. In a small trial of people with type 2 diabetes, powder stirred into water softened the sugar spike, while capsules did less or nothing. Over weeks, trials with capsules did show lower fasting sugar.",
+   "sources": [
+    {
+     "pmid": "39383145",
+     "doi": "10.1371/journal.pone.0311501",
+     "title": "Suppression of the postprandial hyperglycemia in patients with type 2 diabetes by a raw medicinal herb powder is weakened when consumed in ordinary hard gelatin capsules: A randomized crossover clinical trial.",
+     "first_author": "Moreira FD",
+     "year": 2024,
+     "journal": "PLoS One",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "When cinnamon was taken as capsules, these anti-hyperglycemic effects were lost or significantly diminished.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38917435",
+     "doi": "10.1093/nutrit/nuae058",
+     "title": "Effects of cinnamon supplementation on metabolic biomarkers in individuals with type 2 diabetes: a systematic review and meta-analysis.",
+     "first_author": "de Moura SL",
+     "year": 2025,
+     "journal": "Nutr Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "An intervention of cinnamon in capsule form reduced FBG",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "There's no official limit for cinnamon itself. For coumarin, Europe's daily limit is 0.1 mg per kg of body weight. For a 132-pound person that's about 1.5 to 2 grams a day of average cassia, but only about 0.6 grams of the strongest. The label won't tell you which you have. Ceylon has only traces.",
+  "side_effects": "Mostly mild: upset stomach and allergic reactions. Cinnamon gum, candy, toothpaste and mouthwash can make your mouth sore if you're allergic to it. One man's body swelled with fluid on 1,000 mg a day, and it went away when he stopped. Never swallow a dry spoonful for a dare: doctors have warned that it can be breathed into the lungs.",
+  "interactions": "Blood thinners: ask your doctor before you take more than food amounts. An 80-year-old man on the blood thinner dabigatran died of bleeding in his gut after 3 days of a boiled ginger and cinnamon drink. The ginger or the drug itself could be the cause. In a trial of 122 people on aspirin, one person bled in each group, with cinnamon or without. Diabetes medicine: cinnamon may add to it and push your sugar too low, so check more often and tell your doctor. Statins and other medicines that are hard on the liver: ask first, because of the coumarin in cassia. In a small trial, 6 grams a day of Ceylon cinnamon for 5 days didn't change levels of nicotine or the breast cancer drug letrozole.",
+  "talk_to_clinician_first": "You have liver disease or heart failure, or you take a blood thinner, medicine for diabetes, a statin or another medicine that can affect the liver. Surgery coming up: tell your surgeon. A 49-year-old man bled inside his belly after bowel cancer surgery, and his blood was slow to clot. He'd taken a tablespoon of Ceylon cinnamon a day for 10 months. The surgery itself can cause that bleeding, and Ceylon has very little coumarin, so the link isn't certain. Still, his doctors advise stopping herbal remedies 2 weeks before a planned operation. Pregnant or breastfeeding: stick to the amounts in food. We found no trial showing that cinnamon supplements are safe in pregnancy.",
+  "sources": [
+   {
+    "pmid": "29661513",
+    "doi": "10.1016/j.clnu.2018.03.013",
+    "title": "Cinnamon: A systematic review of adverse events.",
+    "first_author": "Hajimonfarednejad M",
+    "year": 2019,
+    "journal": "Clin Nutr",
+    "type": "systematic review",
+    "read": "abstract",
+    "finding_quote": "The most frequent adverse events were gastrointestinal disorders and allergic reactions which were self-limiting in the majority of cases.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "24004186",
+    "doi": "10.1111/odi.12170",
+    "title": "Oral adverse reactions due to cinnamon-flavoured chewing gums consumption.",
+    "first_author": "Calapai G",
+    "year": 2014,
+    "journal": "Oral Dis",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Cinnamon-flavoured products (toothpaste, chewing gum, food, candy and mouthwash) can cause oral adverse reactions",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "30201678",
+    "doi": "10.3122/jabfm.2018.05.180024",
+    "title": "Edema from Taking Cinnamon for Treatment of Diabetes: Similar Biochemistry and Pathophysiology to Thiazolidinedione Medications.",
+    "first_author": "Crawford P",
+    "year": 2018,
+    "journal": "J Am Board Fam Med",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Physicians should be aware that consumption of cinnamon bark powder could cause fluid retention and possibly worsen congestive heart failure.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "28826695",
+    "doi": "10.1016/j.jcjd.2017.06.014",
+    "title": "Natural Health Products and Diabetes: A Practical Review.",
+    "first_author": "Necyk C",
+    "year": 2017,
+    "journal": "Can J Diabetes",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Given the potential of NHPs to additively cause hypoglycemia when used concurrently with conventional medications",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "25923145",
+    "doi": "10.12659/AJCR.892804",
+    "title": "Do cinnamon supplements cause acute hepatitis?",
+    "first_author": "Brancheau D",
+    "year": 2015,
+    "journal": "Am J Case Rep",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Therefore, its concomitant use with hepatotoxic drugs should be avoided.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41622703",
+    "doi": "10.1002/cpt.70218",
+    "title": "Pharmacokinetic Evaluation of a Cinnamon Product on CYP2A6 Substrate Drugs: Application of a Novel Tool Involving the Nicotine Metabolite Ratio.",
+    "first_author": "Nguyen AP",
+    "year": 2026,
+    "journal": "Clin Pharmacol Ther",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "suggests that C. verum may be safe to consume with both drugs, as well as other CYP2A6 substrates",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "20024932",
+    "doi": "10.1002/mnfr.200900281",
+    "title": "Toxicology and risk assessment of coumarin: focus on human data.",
+    "first_author": "Abraham K",
+    "year": 2010,
+    "journal": "Mol Nutr Food Res",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Using the human data, a TDI of 0.1 mg/kg body weight was derived, confirming that of the European Food Safety Authority.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "27378929",
+    "doi": "10.3389/fphar.2016.00174",
+    "title": "The Relation between Hepatotoxicity and the Total Coumarin Intake from Traditional Japanese Medicines Containing Cinnamon Bark.",
+    "first_author": "Iwata N",
+    "year": 2016,
+    "journal": "Front Pharmacol",
+    "type": "observational",
+    "read": "full_text",
+    "finding_quote": "The coumarin content in 1g cinnamon bark decoction was 3.0 mg.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "23610205",
+    "doi": "10.1542/peds.2012-3418",
+    "title": "Ingesting and aspirating dry cinnamon by children and adolescents: the \"cinnamon challenge\".",
+    "first_author": "Grant-Alfieri A",
+    "year": 2013,
+    "journal": "Pediatrics",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Ingesting and aspirating dry cinnamon by children and adolescents",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "31508385",
+    "doi": "10.12890/2019_001190",
+    "title": "Adding Herbal Products to Direct-Acting Oral Anticoagulants Can Be Fatal",
+    "first_author": "Maadarani OS",
+    "year": 2019,
+    "journal": "Eur J Case Rep Intern Med",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "200 ml of a boiled mixture of ginger and cinnamon twice daily for 3 days before presentation to hospital",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "35569314",
+    "doi": "10.1016/j.ijscr.2022.107179",
+    "title": "Post-operative haemorrhage secondary to cinnamon use. A case report",
+    "first_author": "Chase C",
+    "year": 2022,
+    "journal": "Int J Surg Case Rep",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "the patient admitted he had been consuming one tablespoon of Ceylon cinnamon daily for the past ten months for its purported health benefits",
+    "funding_or_coi": "The authors declare that they have no conflict of interest."
+   },
+   {
+    "pmid": "35346499",
+    "doi": "10.1016/j.clinthera.2022.02.012",
+    "title": "Cinnamon and Aspirin for Mild Ischemic Stroke or Transient Ischemic Attack: A Pilot Trial.",
+    "first_author": "Zhang L",
+    "year": 2022,
+    "journal": "Clin Ther",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "One case of mild to moderate upper gastrointestinal bleeding in each group was observed.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "22761548",
+    "doi": "10.1100/2012/263851",
+    "title": "Assessment of Coumarin Levels in Ground Cinnamon Available in the Czech Retail Market",
+    "first_author": "Blahová J",
+    "year": 2012,
+    "journal": "ScientificWorldJournal",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "all ground cinnamon samples purchased in the Czech retail markets were positive for coumarin with a mean content of 3 856 mg",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "21462332",
+    "doi": "10.1002/mnfr.201000394",
+    "title": "Relative bioavailability of coumarin from cinnamon and cinnamon-containing foods compared to isolated coumarin: a four-way crossover study in human volunteers.",
+    "first_author": "Abraham K",
+    "year": 2011,
+    "journal": "Mol Nutr Food Res",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Cassia cinnamon contains high levels (up to 1 %) of coumarin.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "20853872",
+    "doi": "10.1021/jf102112p",
+    "title": "Quantification of flavoring constituents in cinnamon: high variation of coumarin in cassia bark from the German retail market and in authentic samples from indonesia.",
+    "first_author": "Woehrlin F",
+    "year": 2010,
+    "journal": "J Agric Food Chem",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "coumarin levels in cassia cinnamon can vary widely even within a single tree",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "It works like a diabetes drug",
+   "reality": "It doesn't. The hopeful estimate is a drop of about 15 points in fasting sugar, and other reviews found less or nothing clear. The American Diabetes Association doesn't recommend it for blood sugar. Never swap it for your medicine.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.2337/dc26-S005",
+     "title": "5. Facilitating Positive Health Behaviors and Well-being to Improve Health Outcomes: Standards of Care in Diabetes—2026",
+     "first_author": "Bajaj MS",
+     "year": 2025,
+     "journal": "Diabetes Care",
+     "type": "guideline",
+     "read": "full_text",
+     "finding_quote": "There is also insufficient evidence to support routine use of herbal supplements and micronutrients, such as cinnamon, curcumin (e.g., turmeric), aloe vera, or chromium, to improve glycemia in people with type 1 or type 2 diabetes.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37447309",
+     "doi": "10.3390/nu15132983",
+     "title": "The Effect of Cinnamon on Glycolipid Metabolism: A Dose-Response Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Yu T",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "the cinnamon intervention had no significant effect on the level of fasting blood glucose",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "A sprinkle cancels out dessert",
+   "reality": "Not at the amount you'd sprinkle. It took 6 grams stirred into rice pudding to lower the sugar rise in one small test. In the follow-up, 1 and 3 grams did nothing.",
+   "sources": [
+    {
+     "pmid": "17556692",
+     "doi": "10.1093/ajcn/85.6.1552",
+     "title": "Effect of cinnamon on postprandial blood glucose, gastric emptying, and satiety in healthy subjects.",
+     "first_author": "Hlebowicz J",
+     "year": 2007,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The intake of 6 g cinnamon with rice pudding reduces postprandial blood glucose",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19158209",
+     "doi": "10.3945/ajcn.2008.26807",
+     "title": "Effects of 1 and 3 g cinnamon on gastric emptying, satiety, and postprandial blood glucose, insulin, glucose-dependent insulinotropic polypeptide, glucagon-like peptide 1, and ghrelin concentrations in healthy subjects.",
+     "first_author": "Hlebowicz J",
+     "year": 2009,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The addition of 1 or 3 g cinnamon had no significant effect on GER, satiety, glucose",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It burns belly fat",
+   "reality": "The newest review found no clear change in weight or body fat. Waists were slightly smaller, but the proof was rated very low quality.",
+   "sources": [
+    {
+     "pmid": "40611215",
+     "doi": "10.1186/s41043-025-00967-3",
+     "title": "The effect of cinnamon supplementation on cardiovascular risk factors in adults: a GRADE assessed systematic review, dose-response and meta-analysis of randomized controlled trials.",
+     "first_author": "Jafari A",
+     "year": 2025,
+     "journal": "J Health Popul Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "cinnamon supplementation selectively reduced WC without significantly affecting overall body weight, BMI, or body fat",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It's a spice, so any amount is safe",
+   "reality": "Food amounts are fine for most adults. Grams of cassia every day are different. Coumarin can hurt the liver in some people, and with strong cassia, less than 1 gram a day can put you over Europe's limit. Ceylon has only traces of it.",
+   "sources": [
+    {
+     "pmid": "20024932",
+     "doi": "10.1002/mnfr.200900281",
+     "title": "Toxicology and risk assessment of coumarin: focus on human data.",
+     "first_author": "Abraham K",
+     "year": 2010,
+     "journal": "Mol Nutr Food Res",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Heavy consumers of cassia cinnamon may reach a daily coumarin intake corresponding to the TDI.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29661513",
+     "doi": "10.1016/j.clnu.2018.03.013",
+     "title": "Cinnamon: A systematic review of adverse events.",
+     "first_author": "Hajimonfarednejad M",
+     "year": 2019,
+     "journal": "Clin Nutr",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "its use may be associated with significant adverse effects in medicinal uses with larger doses or longer duration of use",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21462332",
+     "doi": "10.1002/mnfr.201000394",
+     "title": "Relative bioavailability of coumarin from cinnamon and cinnamon-containing foods compared to isolated coumarin: a four-way crossover study in human volunteers.",
+     "first_author": "Abraham K",
+     "year": 2011,
+     "journal": "Mol Nutr Food Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Cassia cinnamon contains high levels (up to 1 %) of coumarin.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22761548",
+     "doi": "10.1100/2012/263851",
+     "title": "Assessment of Coumarin Levels in Ground Cinnamon Available in the Czech Retail Market",
+     "first_author": "Blahová J",
+     "year": 2012,
+     "journal": "ScientificWorldJournal",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "The coumarin content of a sample imported directly from Sri Lanka was below the limit of detection, confirming its origin as Cinnamomum verum.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [],
+ "unsure": [
+  "SAFETY: no opened source settles cinnamon supplements in pregnancy or breastfeeding. NCCIH's page is blocked here, so its advice was taken out. PubMed had no safety trial: only animal and unrelated work, herb-use surveys (one from Morocco lists cinnamon among herbs used by women with birth complications) and a Swiss pilot of spices in gestational diabetes that looked at feasibility. \"Stick to the amounts in food\" is our caution.",
+  "SAFETY: the coumarin sums are ours: 6 mg a day at 60 kg, divided by 3.0 mg/g (Iwata 2016) and 3.9 mg/g (Blahova 2012, mean of 60 Czech packages) for average cassia, and by 10 mg/g (Abraham 2011, Woehrlin 2010) for strong cassia. No measured US average was found.",
+  "SAFETY: about 15 liver cases is 13 (Higaki 2018's abstract) plus Brancheau 2015 and Yesukumar 2025. Higaki's table lists 11, and it isn't clear if the 13 includes Higaki's own patient, so it could be 16. The older Japanese papers weren't opened.",
+  "Khan 2003 (10.2337/diacare.26.12.3215) is under an expression of concern. Pools that hold it: Jafari 2025 (table: cassia, fasting glucose, with its cholesterol and triglyceride results apparently in a separate 4-comparison pool) and Fateh 2024 (blood fats). Yu 2023's own trial table doesn't list it, so its unclear result is free of it. For de Moura 2025, Namazi 2019 and Leach 2012 only the abstract was seen, so they may hold it too.",
+  "Jafari 2025's text says cassia lowered LDL and triglycerides; its Table 3 shows neither was clear (LDL -0.19, -0.60 to 0.21; triglycerides -0.23, -0.50 to 0.04). The table is used. Its Ceylon subgroup also leaves out two trials its own trial table lists as C. verum (Zare 2019, Neto 2021), and Neto reported lower fasting sugar than placebo.",
+  "Amanak 2020 has a correction (PMID 33876922) with no abstract, so what it changed wasn't seen. Its cinnamon-against-placebo comparison has no test of its own in what was read; 5.4 vs 6.3 is counted as no clear win.",
+  "Body Weight is graded none because RUBRIC wants the main, newest pool clear of no effect. Jafari 2025 isn't, though it becomes so without Pishdad 2018. Yazdanpanah 2020 and Mousavi 2020 were clear of zero; Namazi 2019 wasn't. A 2024 pool in PCOS only (Xiaomei, -0.47 kg) was clear of zero but trivial. A careful grader could give C, trivial.",
+  "Repeat papers in Jafari 2025, matched on trial size and setting: Talaei/Mirmiran/Davari, Zare 2019/2020, Azimi 2014/2016, Ziegenfuss/Roussel. Tangvarasittichai 2015 and Sengsuk 2016 look like one Thai trial but aren't proven to be; Blood Glucose counts them once.",
+  "SAFETY: the FDA lead list was last read on 2026-12-31 (page dated 2026-12-14). It keeps growing, so recheck the brand count and range before launch.",
+  "SAFETY: the dry-cinnamon warning cites a Pediatrics paper (2013) of which only the title and index terms (aspiration pneumonia) could be seen.",
+  "The CiNNaMON trial (NCT01301521, US military, 229 people, 1 year, finished 2019) has results in the registry but no paper on its main diabetes result was found, and clinicaltrials.gov is blocked here.",
+  "The 2027 ADA Standards (10.2337/dc27-s005) came out in December 2026 and couldn't be opened (diabetesjournals.org is blocked). The page cites the 2026 edition.",
+  "Period pain: Akhavan Amjadi 2009 is named in Cochrane 2016, but its result couldn't be seen, so it isn't counted.",
+  "Jafari 2025's abstract and table give different pooled numbers for some outcomes (LDL -0.71 vs -0.56, fasting glucose -1.28 vs -1.45). The table's are used where shown.",
+  "Al Dhaheri 2024 has a correction (10.3390/nu16223791) to its baseline table.",
+  "Sarmadi 2023 (abstract only) pools reviews and gives LDL -0.82 and triglycerides -0.13 mg/dL, far below the single reviews. Some of those reviews report standardized numbers, so the mg/dL label may be off. It's shown as printed.",
+  "Blood Pressure: Shirzad 2021 (abstract only) says two things: no difference between the groups on day 90, and a clearly bigger fall in the daytime top number with cinnamon. Both are on the page. In a count by hand it would be split. The row's count comes from Jafari 2025, so it doesn't change."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "cinnamon OR Cinnamomum, with randomized trial and meta-analysis filters, then by outcome (glucose, insulin, lipids, blood pressure, weight, CRP, dysmenorrhea, PCOS, migraine, exercise, liver)",
+   "results": "abstracts of about 150 records read; full text of about 30"
+  },
+  {
+   "tool": "PubMed",
+   "query": "cinnamon AND (warfarin OR bleeding OR anticoagulant)",
+   "results": "48 hits; first screen missed two human cases, found in review and opened: Chase 2022, Maadarani 2019"
+  },
+  {
+   "tool": "PubMed",
+   "query": "cinnamon AND (pregnancy OR lactation) AND (safety OR review)",
+   "results": "8, then 19 with a wider search; no human study of cinnamon supplements in pregnancy"
+  },
+  {
+   "tool": "FDA website",
+   "query": "ground cinnamon lead public health alert",
+   "results": "https://www.fda.gov/food/alerts-advisories-safety-information/more-ground-cinnamon-products-added-fda-public-health-alert-due-presence-elevated-levels-lead (page dated 2026-12-14; first alert March 6, 2024)"
+  },
+  {
+   "tool": "CDC website",
+   "query": "hepatitis signs",
+   "results": "https://www.cdc.gov/hepatitis-b/signs-symptoms/index.html (dark urine, yellow skin or eyes)"
+  },
+  {
+   "tool": "WebSearch",
+   "query": "NCCIH cinnamon; BfR cinnamon coumarin FAQ",
+   "results": "extracts only; both sites are blocked in this session, so nothing on the page rests on them"
+  },
+  {
+   "tool": "ClinicalTrials.gov connector",
+   "query": "cinnamon",
+   "results": "NCT01301521 finished 2019, adverse events only: 0 serious in either group; NCT06976255 finished, no paper seen"
+  },
+  {
+   "tool": "PubMed",
+   "query": "cinnamon AND (hepatitis OR liver injury OR hepatotoxicity) AND case reports",
+   "results": "opened Higaki 2018, Yesukumar 2025, Brancheau 2015; other hits were senna, other plants or lab work"
+  },
+  {
+   "tool": "PubMed",
+   "query": "coumarin[Title] AND cinnamon AND (market OR content OR levels)",
+   "results": "12; Blahova 2012 and Woehrlin 2010 used"
+  },
+  {
+   "tool": "PubMed",
+   "query": "Ceylon cinnamon / C. verum / C. zeylanicum AND glucose, randomized trials",
+   "results": "9; Ranasinghe 2025 added"
+  }
+ ]
+}

@@ -1,0 +1,812 @@
+{
+ "slug": "folic-acid",
+ "checked": "2026-12-31",
+ "retracted": [
+  {
+   "pmid": "33749643",
+   "who": "Bai 2021 (folic acid with DHA, older adults with mild memory trouble; retracted 2023)",
+   "in": "The memory pool in Akhgarjand 2022 (36518821), as the draft already says.",
+   "effect_on_us": "None. Not counted, the page says the pool includes a retracted trial, and Cognition stays C without that pool."
+  },
+  {
+   "pmid": "15741530",
+   "who": "Sato 2005 (folate and B12 after stroke, hip fractures; retracted)",
+   "in": "Not among the 30 trials listed in Li 2016. Not checked in Zhang 2024 (38824900), which is closed.",
+   "effect_on_us": "None. Tested folate with B12, not folic acid alone."
+  },
+  {
+   "pmid": "24628390",
+   "who": "Bahmani 2014 (women with PCOS; expression of concern 2023)",
+   "in": "The CRP pool in Asbaghi 2021 (34371837), read in full. Three more trials from the same group are in it, with no notice on the two I opened.",
+   "effect_on_us": "Supports serious concerns and C for Inflammation. The page already mentions it."
+  },
+  {
+   "pmid": "24828019",
+   "who": "Asemi 2014 (women with PCOS; expression of concern 2023)",
+   "in": "The glucose pool in Asbaghi 2021 (34371867).",
+   "effect_on_us": "None. Blood Glucose is already trivial, and the page mentions it."
+  },
+  {
+   "pmid": "39243316",
+   "who": "Panda 2024 (folinic acid for autism; retracted January 2026)",
+   "in": "Not on our page.",
+   "effect_on_us": "Not used, but visitors will have heard of it: see c8."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "1677062",
+   "doi": null,
+   "how": "abstract",
+   "for": "Birth Defects B",
+   "confirms": true,
+   "note": "6 vs 21, RR 0.28 (0.12 to 0.71). All women had an earlier affected pregnancy, which the page's example leaves out."
+  },
+  {
+   "pmid": "26662928",
+   "doi": "10.1002/14651858.CD007950.pub3",
+   "how": "abstract",
+   "for": "Birth Defects B",
+   "confirms": true,
+   "note": "Five trials, RR 0.31, high quality. Full text not available from PubMed Central."
+  },
+  {
+   "pmid": "10559448",
+   "doi": "10.1056/NEJM199911113412001",
+   "how": "abstract",
+   "for": "Birth Defects B",
+   "confirms": true,
+   "note": "Rates match. Not randomized, and the page does not claim it was. A correction exists; its text was not opened."
+  },
+  {
+   "pmid": "37526713",
+   "doi": "10.1001/jama.2023.12876",
+   "how": "abstract",
+   "for": "Birth Defects B, dose",
+   "confirms": true,
+   "note": "A recommendation, high certainty, 0.4 to 0.8 mg a day."
+  },
+  {
+   "pmid": "41526993",
+   "doi": "10.1186/s40795-026-01244-0",
+   "how": "abstract",
+   "for": "Birth Defects B, 2026 evidence",
+   "confirms": true,
+   "note": "14 fortification studies, over 33 million: RR 0.56. Not on the page; supports the override."
+  },
+  {
+   "pmid": "42231372",
+   "doi": "10.1186/s40795-026-01343-y",
+   "how": "full_text",
+   "for": "Folate Levels A, Homocysteine B, heart events at 15 mg",
+   "confirms": true,
+   "note": "Numbers match. Its claim of more heart events at 15 mg is not supported by its own table: 77 on folic acid against 86 on placebo. Rightly left off the page."
+  },
+  {
+   "pmid": "16210710",
+   "doi": "10.1093/ajcn/82.4.806",
+   "how": "abstract",
+   "for": "Homocysteine B",
+   "confirms": true,
+   "note": "Percent drops by dose match."
+  },
+  {
+   "pmid": "27528407",
+   "doi": "10.1161/JAHA.116.003768",
+   "how": "full_text",
+   "for": "Stroke C, Heart Disease D",
+   "confirms": true,
+   "note": "Folic acid only: stroke 5 trials 0.79 (0.69 to 0.92); coronary heart disease 7 trials 1.13 (0.98 to 1.31); all heart and artery events 8 trials 0.90 (0.82 to 0.99)."
+  },
+  {
+   "pmid": "39155933",
+   "doi": "10.3389/fnut.2024.1288417",
+   "how": "full_text",
+   "for": "Stroke C",
+   "confirms": true,
+   "note": "First strokes: 0.78 without fortified grain, 1.06 with it."
+  },
+  {
+   "pmid": "23352552",
+   "doi": "10.1016/S0140-6736(12)62001-7",
+   "how": "full_text",
+   "for": "Cancer Risk Caution",
+   "confirms": true,
+   "note": "13 trials, 49,621 people, 1.06 (0.99 to 1.13)."
+  },
+  {
+   "pmid": "19276452",
+   "doi": "10.1093/jnci/djp019",
+   "how": "abstract",
+   "for": "Cancer Risk Caution",
+   "confirms": true,
+   "note": "Prostate cancer 9.7% vs 3.3%, HR 2.63."
+  },
+  {
+   "pmid": "26991917",
+   "doi": "10.1002/ijc.30094",
+   "how": "abstract",
+   "for": "Cancer Risk Caution",
+   "confirms": true,
+   "note": "116 cancers in each group, 1.12%."
+  },
+  {
+   "pmid": "37965303",
+   "doi": "10.2903/j.efsa.2023.8353",
+   "how": "full_text",
+   "for": "Upper limit",
+   "confirms": true,
+   "note": "1,000 mcg, pregnancy included. Its table 1 also gives the US limit for ages 14 to 18: 800 mcg."
+  },
+  {
+   "pmid": "30209050",
+   "doi": "10.1136/bmj.k3478",
+   "how": "full_text",
+   "for": "Preeclampsia D, Preterm Birth D",
+   "confirms": true,
+   "note": "14.8% vs 13.5%. Women could keep taking up to 1.1 mg a day of ordinary folic acid."
+  },
+  {
+   "pmid": "31987769",
+   "doi": "10.1016/j.preghy.2020.01.005",
+   "how": "abstract",
+   "for": "Preeclampsia D",
+   "confirms": false,
+   "note": "Fewer cases overall only with more than 50% compliance."
+  },
+  {
+   "pmid": "38748979",
+   "doi": "10.1212/WNL.0000000000209279",
+   "how": "abstract",
+   "for": "Seizure medicine",
+   "confirms": false,
+   "note": "Advises at least 0.4 mg a day for anyone on a seizure medicine who could become pregnant. The page doesn't say so."
+  },
+  {
+   "pmid": "41705996",
+   "doi": "10.1002/14651858.CD014217.pub2",
+   "how": "abstract",
+   "for": "Malaria drugs",
+   "confirms": true,
+   "note": "More treatment failure, mostly above 1 mg. Little or no difference in the one trial at 400 mcg."
+  },
+  {
+   "pmid": "29447631",
+   "doi": null,
+   "how": "abstract",
+   "for": "Methotrexate, folinic acid",
+   "confirms": true,
+   "note": "Daily folic acid doesn't seem to weaken methotrexate for skin disease; folinic acid close to the dose may."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "safety/interactions",
+   "now": "Seizure medicine: folic acid can lower phenytoin in your blood, and seizures can break through. Lamotrigine: in 202 people with bipolar depression, folic acid seemed to cancel out its benefit. Don't start or stop folic acid with either without your doctor. Methotrexate: doctors often prescribe folic acid with it to cut side effects, so follow their plan and don't add your own. Capecitabine, a cancer drug: folic acid may make its side effects worse. Two patients had severe diarrhea and hand-foot syndrome, so tell your cancer team. Malaria: folic acid, mostly above 1 mg a day, made treatments like sulfadoxine-pyrimethamine fail more often.",
+   "should_be": "Seizure medicine: folic acid can lower phenytoin in your blood, and seizures can break through. Lamotrigine: in 202 people with bipolar depression, folic acid seemed to cancel out its benefit. The folic acid label also warns about phenobarbital and primidone. Don't start or stop folic acid on your own with any seizure medicine. But if you could become pregnant, ask your doctor now, because US guidelines call for at least 400 mcg a day for people with epilepsy who take one. Methotrexate: doctors often prescribe folic acid with it to cut side effects, so follow their plan and don't add your own. Capecitabine or fluorouracil (5-FU), cancer drugs: don't take folic acid, or a multivitamin with it, unless your cancer team tells you to. It can make their side effects worse, and two patients had severe diarrhea and hand-foot syndrome. Malaria: folic acid, mostly above 1 mg a day, made treatments like sulfadoxine-pyrimethamine fail more often. In the one trial at 400 mcg a day, it made little or no difference, so ask your doctor before changing a pregnancy dose.",
+   "why": "The Xeloda label says not to take folic acid unless told to, and covers fluorouracil. People on seizure medicine who could become pregnant are advised to take at least 0.4 mg. Malaria needed the 400 mcg result.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": null,
+     "quote": "Instruct patients not to take products containing folic acid or folate analog products unless directed to do so by their healthcare provider.",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e702d84d-7162-4751-bf37-d724cc7e45a5"
+    },
+    {
+     "pmid": "38748979",
+     "doi": "10.1212/WNL.0000000000209279",
+     "quote": "Clinicians should prescribe at least 0.4 mg of folic acid supplementation daily preconceptionally and during pregnancy to any PWECP treated with an ASM"
+    },
+    {
+     "pmid": "41705996",
+     "doi": "10.1002/14651858.CD014217.pub2",
+     "quote": "One trial included folic acid at a dose of 400 μg/d (recommended dose for preventing neural tube defects) and showed little to no difference in parasite clearance or treatment failure."
+    },
+    {
+     "pmid": null,
+     "doi": null,
+     "quote": "orally administered folic acid was reported to increase the incidence of seizures in some epileptic patients receiving phenobarbital, primidone, or diphenylhydantoin",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4889d474-bd72-46ba-81d6-5511d8a85abb"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/birth-defects/real_life",
+   "now": "In the biggest trial there were 6 affected pregnancies with folic acid and 21 without, out of 1,195. In northern China, where these defects were common, the rate fell from about 5 in 1,000 pregnancies to 1 in 1,000.",
+   "should_be": "In the biggest trial, all in women with an earlier affected pregnancy, there were 6 affected pregnancies with folic acid and 21 without, out of 1,195. In northern China, where these defects were common, the rate fell from about 5 in 1,000 pregnancies to 1 in 1,000.",
+   "why": "Every woman in this trial had already had an affected pregnancy, so the rates are far above the ordinary risk.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "1677062",
+     "doi": null,
+     "quote": "A total of 1817 women at high risk of having a pregnancy with a neural tube defect, because of a previous affected pregnancy, were allocated at random"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "safety/talk_to_clinician_first",
+   "now": "Vegan, over 60 or on metformin? Get your B12 tested before taking more than 1,000 mcg. Folic acid can fix the anemia that gives a B12 shortage away while your nerves keep getting damaged. Planning a pregnancy with epilepsy, diabetes or an earlier affected baby? See your doctor before you try, because your dose may be different. That goes double with epilepsy: high doses are often advised, but a study in three Nordic countries linked them to more childhood cancer in that group. A link isn't proof, so don't stop on your own. Also ask first if you've had bowel polyps or prostate cancer and want 1 mg or more.",
+   "should_be": "Vegan, over 60 or on metformin? Get your B12 tested before taking more than 1,000 mcg. Folic acid can fix the anemia that gives a B12 shortage away while your nerves keep getting damaged. If you already know your B12 is low, folic acid alone is the wrong treatment. Planning a pregnancy with epilepsy, diabetes, an earlier affected baby, or spina bifida in either family? See your doctor before you try, because your dose may be different. That goes double with epilepsy: high doses are often advised, but a study in three Nordic countries linked them to more childhood cancer in that group. A link isn't proof, so don't stop on your own. Also ask first if you've had bowel polyps or prostate cancer and want 1 mg or more.",
+   "why": "Family history is on the cited guideline's list, and the label warns against folic acid alone for a B12 shortage.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "14608448",
+     "doi": "10.1016/s1701-2163(16)30248-1",
+     "quote": "high-risk categories for NTDs (NTD-affected previous pregnancy, family history, insulin-dependent diabetes, epilepsy treatment with valproic acid or carbamazepine)"
+    },
+    {
+     "pmid": null,
+     "doi": null,
+     "quote": "Administration of folic acid alone is improper therapy for pernicious anemia and other megaloblastic anemias in which vitamin B12 is deficient.",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4889d474-bd72-46ba-81d6-5511d8a85abb"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/preeclampsia/groups/1/finding",
+   "now": "In 1,576 Chinese women, 4 mg cut repeat cases compared with 0.4 mg. Its summary doesn't mention a dummy pill, and we found no second trial like it.",
+   "should_be": "In 1,576 Chinese women, 4 mg meant fewer severe and early cases than 0.4 mg. Cases overall fell only among women who took more than half their pills. We found no second trial like it.",
+   "why": "The abstract limits the overall drop to women with more than 50% compliance.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "31987769",
+     "doi": "10.1016/j.preghy.2020.01.005",
+     "quote": "Further, the incidence of pre-eclampsia was reduced in the HD group with compliance >50%."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows/preeclampsia/grade_reason",
+   "now": "The largest and best trial found no benefit from 4 mg a day. Three smaller ones agree. One Chinese trial did find fewer repeat cases.",
+   "should_be": "The largest and best trial found no benefit from 4 mg a day. Three smaller ones saw few cases or none, so they can't settle it. One Chinese trial found fewer severe cases.",
+   "why": "Two of the three small trials had no cases at all, so they can't agree with anything.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "19139780",
+     "doi": null,
+     "quote": "There was no presence of any type of hypertension in each group."
+    },
+    {
+     "pmid": "31987769",
+     "doi": "10.1016/j.preghy.2020.01.005",
+     "quote": "Further, the incidence of pre-eclampsia was reduced in the HD group with compliance >50%."
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "where": "rows/preeclampsia/counter_evidence",
+   "now": "One trial in women who had preeclampsia before found fewer repeat cases on 4 mg than on 0.4 mg. A review of studies that only follow people also linked folic acid to less preeclampsia, but it called that evidence low level.",
+   "should_be": "One trial in women who had preeclampsia before found fewer severe and early cases on 4 mg than on 0.4 mg. A review of studies that only follow people also linked folic acid to less preeclampsia, but it called that evidence low level.",
+   "why": "Same reason as c4.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "31987769",
+     "doi": "10.1016/j.preghy.2020.01.005",
+     "quote": "Further, the incidence of pre-eclampsia was reduced in the HD group with compliance >50%."
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "where": "safety/upper_limit",
+   "now": "1,000 mcg (1 mg) a day for adults in the US. Europe has the same limit, pregnancy included, and counts methylfolate too. For children, Europe's limit runs from 200 mcg a day at age 1 to 800 mcg at 15 to 17. Above that, take it only on a doctor's word. Add up your multivitamin, B-complex and fortified foods.",
+   "should_be": "1,000 mcg (1 mg) a day for adults in the US, and 800 mcg at 14 to 18, pregnant or not. Europe has the same limit, pregnancy included, and counts methylfolate too. For children, Europe's limit runs from 200 mcg a day at age 1 to 800 mcg at 15 to 17. Above that, take it only on a doctor's word. Add up your multivitamin, B-complex and fortified foods.",
+   "why": "The US limit for ages 14 to 18 is 800 mcg, pregnancy included (table 1).",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "37965303",
+     "doi": "10.2903/j.efsa.2023.8353",
+     "quote": "14–18 y – 800 a"
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "where": "forms/5/what_we_know",
+   "now": "A medicine, not an everyday supplement. Doctors use it for methotrexate poisoning. Taken close to a methotrexate dose, it may stop that drug from working, so don't swap it for folic acid.",
+   "should_be": "A medicine, not an everyday supplement. Doctors use it for methotrexate poisoning. In 2026 the FDA also approved it for a rare gene-linked shortage of folate in the brain, not for autism in general, and a trial that seemed to show it helps autism has been retracted. Taken close to a methotrexate dose, it may stop that drug from working, so don't swap it for folic acid.",
+   "why": "The 2026 approval is for a rare condition with a confirmed FOLR1 gene variant, and the autism trial was retracted.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "41606385",
+     "doi": "10.1007/s00431-026-06769-x",
+     "quote": "Retraction Note: Efficacy of oral folinic acid supplementation in children with autism spectrum disorder: a randomized double-blind, placebo-controlled trial."
+    },
+    {
+     "pmid": null,
+     "doi": null,
+     "quote": "approved expanded use of Wellcovorin (leucovorin calcium) tablets for the treatment of cerebral folate deficiency",
+     "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-treatment-patients-cerebral-folate-transport-deficiency"
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "where": "myths/1/reality",
+   "now": "Better late than never, but the best time has passed. The baby's brain and spine close over about 4 weeks in, often before you know you're pregnant. That's why the advice is to start at least a month before trying, and to take it if you could become pregnant at all.",
+   "should_be": "Better late than never, but the best time has passed. The baby's brain and spine close by about 4 weeks after conception, often before you know you're pregnant. That's why the advice is to start at least a month before trying, and to take it if you could become pregnant at all.",
+   "why": "Clearer, and says from when.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "11096742",
+     "doi": "10.1007/s11940-000-0013-2",
+     "quote": "neural tube defects occur between 23 and 28 days of gestation, often before women know they are pregnant."
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "SAFETY: the NIH Office of Dietary Supplements page answered 403 and MedlinePlus ",
+   "verdict": "settled",
+   "note": "The 1,000 mcg limit is confirmed in EFSA 2023, table 1 (US value). NIH page still 403."
+  },
+  {
+   "line": "SAFETY: capecitabine rests on two patients (Stefanelli 2022) and an older case t",
+   "verdict": "matters",
+   "note": "The US Xeloda label settles it and covers fluorouracil too: see c1."
+  },
+  {
+   "line": "SAFETY: sulfadoxine-pyrimethamine and similar malaria drugs: the one trial at 40",
+   "verdict": "accept",
+   "note": "Confirmed. The page should say what happened at 400 mcg: end of c1."
+  },
+  {
+   "line": "SAFETY: gestational diabetes. Several cohort studies link high-dose folic acid o",
+   "verdict": "accept",
+   "note": "Leave it off. Only studies that follow people link it, and results at 400 mcg are neutral. The advice to stay at the normal dose already covers it."
+  },
+  {
+   "line": "SAFETY: Long 2026 says more heart events occurred in trials at 15 mg a day (thre",
+   "verdict": "settled",
+   "note": "Leave it off. Long 2026's own table shows 77 events on 15 mg against 86 on placebo."
+  },
+  {
+   "line": "Official pages read and used as a check on the wording, with no DOI to cite: CDC",
+   "verdict": "settled",
+   "note": "CDC clinical overview and the folic acid label opened; both match."
+  },
+  {
+   "line": "Birth Defects: Laurence 1981 reports p = 0.04, but only when women who did not t",
+   "verdict": "accept",
+   "note": "As randomized it is 2 of 60 vs 4 of 51, not clear."
+  },
+  {
+   "line": "Birth Defects is one letter above the rules (see grade_override). ICMR 2000 and ",
+   "verdict": "settled",
+   "note": "B holds. See the blind grade note in the review."
+  },
+  {
+   "line": "Heart Disease: Li 2016 pools 8 folic-acid-alone trials for all heart and artery ",
+   "verdict": "accept",
+   "note": "D is right. The all-events pool (0.90) is driven by strokes, and heart disease alone is 1.13 (0.98 to 1.31)."
+  },
+  {
+   "line": "Stroke and Heart Disease counts (5 and 7) come from the subgroup table in Li 201",
+   "verdict": "settled",
+   "note": "Counts and numbers match Li 2016, table 3."
+  },
+  {
+   "line": "Cognition: Bai 2021 (PMID 33749643) and Sato (12220694, 15741530) are retracted ",
+   "verdict": "accept",
+   "note": "C holds either way."
+  },
+  {
+   "line": "Cognition: Liu W 2024 gives no direct folic acid against placebo number in its a",
+   "verdict": "accept",
+   "note": "Counting it as none is fair."
+  },
+  {
+   "line": "Depression: Venkatasubramanian 2013 (PMID 23507369) compared 5 mg with 1.5 mg an",
+   "verdict": "accept",
+   "note": "Fair."
+  },
+  {
+   "line": "Expressions of concern: Bahmani 2014 (PMID 24628390) is in the CRP pool and Asem",
+   "verdict": "settled",
+   "note": "Both notices confirmed in PubMed."
+  },
+  {
+   "line": "Blood Flow: the 2023 review has 21 trials for all artery markers, but only 7 com",
+   "verdict": "accept",
+   "note": "C holds: nothing at 400 to 800 mcg."
+  },
+  {
+   "line": "Birth Weight: could be read as none (D) if the newer review is preferred to Coch",
+   "verdict": "accept",
+   "note": "C is fair: two reviews disagree."
+  },
+  {
+   "line": "Sperm Quality: the Li X 2023 motility result is printed with a confidence interv",
+   "verdict": "accept",
+   "note": "D holds: five of six trials found no better sperm."
+  },
+  {
+   "line": "CSPPT and the Papakostas trials: funding and company ties were not in the abstra",
+   "verdict": "accept",
+   "note": "Not checked. Doesn't change a grade."
+  },
+  {
+   "line": "Scite check pending. Consensus and Scite were not used.",
+   "verdict": "accept",
+   "note": "Scite and Consensus not used, as instructed."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/",
+   "would_settle": "US limits by age and the medicine list in NIH's own words (403)",
+   "matters": false
+  },
+  {
+   "url": "https://www.uspreventiveservicestaskforce.org/",
+   "would_settle": "USPSTF's own list of people its 400 to 800 mcg advice doesn't cover",
+   "matters": false
+  },
+  {
+   "url": "https://www.nhs.uk/pregnancy/keeping-well/pregnancy-vitamins-and-supplements/",
+   "would_settle": "The NHS list of who needs 5 mg",
+   "matters": false
+  }
+ ],
+ "grades": "All hold. Birth Defects: the raise from C to B is right.",
+ "decisions": [
+  {
+   "id": "F1",
+   "verdict": "partly",
+   "why": "Firm advice holds on the Xeloda label (7.1). 'It can make these drugs more toxic' was firmer than the label's 'may', and both patients also carried other gene variants. Reworded; the 5-FU part rests on the capecitabine label, since 5-FU's own label says nothing.",
+   "evidence_pmids": [
+    "36355560",
+    "27474080"
+   ]
+  },
+  {
+   "id": "F2",
+   "verdict": "confirmed",
+   "why": "Guideline says at least 0.4 mg for anyone with epilepsy on seizure medicine. Added: don't stop the seizure medicine either, and lamotrigine users who could get pregnant still need folic acid.",
+   "evidence_pmids": [
+    "38748979",
+    "8520091",
+    "26687300"
+   ]
+  },
+  {
+   "id": "F3",
+   "verdict": "confirmed",
+   "why": "All women in MRC 1991 had an earlier affected pregnancy; the page says so.",
+   "evidence_pmids": [
+    "1677062"
+   ]
+  },
+  {
+   "id": "F4",
+   "verdict": "confirmed",
+   "why": "4.8 to 1.0 per 1,000 in the north, 1.0 to 0.6 in the south. 'Greatly lowers' fits RR 0.28 to 0.31.",
+   "evidence_pmids": [
+    "10559448",
+    "26662928",
+    "1677062"
+   ]
+  },
+  {
+   "id": "F5",
+   "verdict": "confirmed",
+   "why": "Zheng: fewer cases overall only above 50% compliance. FACT 14.8% vs 13.5%. Row matches; D holds.",
+   "evidence_pmids": [
+    "31987769",
+    "19139780",
+    "27166794",
+    "28217630",
+    "30209050"
+   ]
+  },
+  {
+   "id": "F6",
+   "verdict": "partly",
+   "why": "Family history and the B12 line are in. The test advice only started at 1,000 mcg, while the US label warns above 100 mcg. Widened to any daily use, without delaying a pregnancy dose.",
+   "evidence_pmids": [
+    "14608448",
+    "26334606",
+    "35691683",
+    "38987872"
+   ]
+  },
+  {
+   "id": "F7",
+   "verdict": "confirmed",
+   "why": "EFSA Table 1 gives the US limits: 300, 400, 600, 800 and 1,000, pregnancy included. Added that 400 mcg is plenty at 14 to 18.",
+   "evidence_pmids": [
+    "37965303"
+   ]
+  },
+  {
+   "id": "F8",
+   "verdict": "confirmed",
+   "why": "FDA release of March 10, 2026 limits approval to the FOLR1 type; the retraction notice is in PubMed.",
+   "evidence_pmids": [
+    "41606385",
+    "41819561",
+    "42547712"
+   ]
+  },
+  {
+   "id": "F9",
+   "verdict": "confirmed",
+   "why": "Matches the Cochrane abstract, including the 400 mcg trial.",
+   "evidence_pmids": [
+    "41705996"
+   ]
+  },
+  {
+   "id": "F10",
+   "verdict": "confirmed",
+   "why": "The source says days 23 to 28.",
+   "evidence_pmids": [
+    "11096742"
+   ]
+  },
+  {
+   "id": "F11",
+   "verdict": "confirmed",
+   "why": "Liem's 10 in 100 counts deaths from any cause too.",
+   "evidence_pmids": [
+    "12821232"
+   ]
+  },
+  {
+   "id": "F12",
+   "verdict": "confirmed",
+   "why": "1,488 of 5,144 is 29 in 100; RR 1.10 gives about 3 extra.",
+   "evidence_pmids": [
+    "41825593"
+   ]
+  },
+  {
+   "id": "F13",
+   "verdict": "confirmed",
+   "why": "CDC page opened: 400 mcg from a month before, 4,000 mcg after an affected pregnancy. It has no DOI, so it stays in the notes.",
+   "evidence_pmids": [
+    "10429019",
+    "42942903"
+   ]
+  },
+  {
+   "id": "F14",
+   "verdict": "refused",
+   "why": "Row removed. +4.79 kg of muscle can't fit with +2.32 kg of all fat-free mass and no group difference (p = 0.126) in the same paper. Ten men a group, not a claim folic acid is bought for.",
+   "evidence_pmids": [
+    "42627860"
+   ]
+  },
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "In the page. Capecitabine, lamotrigine and methotrexate lines tightened further.",
+   "evidence_pmids": [
+    "36355560",
+    "38748979",
+    "26687300",
+    "41705996"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "In the page and matches the trial.",
+   "evidence_pmids": [
+    "1677062"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "partly",
+   "why": "In the page; the 1,000 mcg testing point was replaced, see F6.",
+   "evidence_pmids": [
+    "38987872",
+    "26334606"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "In the page.",
+   "evidence_pmids": [
+    "31987769"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "In the page.",
+   "evidence_pmids": [
+    "19139780",
+    "27166794",
+    "28217630"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "confirmed",
+   "why": "In the page.",
+   "evidence_pmids": [
+    "31987769"
+   ]
+  },
+  {
+   "id": "c7",
+   "verdict": "confirmed",
+   "why": "In the page.",
+   "evidence_pmids": [
+    "37965303"
+   ]
+  },
+  {
+   "id": "c8",
+   "verdict": "confirmed",
+   "why": "In the page.",
+   "evidence_pmids": [
+    "41606385"
+   ]
+  },
+  {
+   "id": "c9",
+   "verdict": "confirmed",
+   "why": "In the page.",
+   "evidence_pmids": [
+    "11096742"
+   ]
+  },
+  {
+   "id": "Birth Defects (study count)",
+   "verdict": "confirmed",
+   "why": "Three trials isolate folic acid. Rules give C; B by override is earned by the large blinded trial, the high-quality Cochrane pool and falls after flour was fortified.",
+   "evidence_pmids": [
+    "1677062",
+    "26662928",
+    "10559448",
+    "41526993"
+   ]
+  },
+  {
+   "id": "Homocysteine",
+   "verdict": "confirmed",
+   "why": "B. 20 to 23% off 12 is 2.4 to 2.8, under the 3 line, so small.",
+   "evidence_pmids": [
+    "16210710",
+    "42231372"
+   ]
+  },
+  {
+   "id": "Homocysteine quote (16210710)",
+   "verdict": "confirmed",
+   "why": "The quoted drops by dose are in the abstract.",
+   "evidence_pmids": [
+    "16210710"
+   ]
+  },
+  {
+   "id": "Fertility",
+   "verdict": "confirmed",
+   "why": "C, mixed. One placebo trial in men was positive on an early test, the other only in one gene type. D is defensible.",
+   "evidence_pmids": [
+    "41825593",
+    "33925981",
+    "31127676"
+   ]
+  },
+  {
+   "id": "Blood Flow",
+   "verdict": "confirmed",
+   "why": "C. No change at 400 to 800 mcg (-0.07); all the gain is at 5 mg and up.",
+   "evidence_pmids": [
+    "17823424"
+   ]
+  },
+  {
+   "id": "Cognition (own correction)",
+   "verdict": "partly",
+   "why": "Both schizophrenia trials hold. A 1970 blinded trial in 51 people with epilepsy was missing and is now counted as none: 17 trials. Mixed and C hold.",
+   "evidence_pmids": [
+    "43069984",
+    "28289280",
+    "4922754",
+    "17240287"
+   ]
+  },
+  {
+   "id": "Stroke wording",
+   "verdict": "partly",
+   "why": "New: 'didn't show it' was too strong for small trials that lean the same way (one had 8 vs 18 strokes). Now 'too small to settle it'. C holds.",
+   "evidence_pmids": [
+    "27528407",
+    "39155933",
+    "25771069"
+   ]
+  },
+  {
+   "id": "Cancer Risk",
+   "verdict": "confirmed",
+   "why": "Caution. 1.06 (0.99 to 1.13) in 13 trials, no rise at 0.8 mg in China, more prostate cancer at 1 mg in one US trial.",
+   "evidence_pmids": [
+    "23352552",
+    "19276452",
+    "26991917"
+   ]
+  },
+  {
+   "id": "Depression Symptoms (later check)",
+   "verdict": "confirmed",
+   "why": "Two placebo-controlled add-on trials were missing: Sepehrmanesh 2016 (no PMID) and Kakar 2017 (methylfolate, no PMID). 13 trials, 7 benefit, 6 none. Mixed, C.",
+   "evidence_pmids": [
+    "29442609"
+   ]
+  },
+  {
+   "id": "Cognition (later check)",
+   "verdict": "confirmed",
+   "why": "Two favorable 2024 reviews and the 24-month report of Ma 2016 are now cited. The report has the same registration number, so the count stays 17. Mixed, C.",
+   "evidence_pmids": [
+    "38964091",
+    "38465839",
+    "29255930"
+   ]
+  },
+  {
+   "id": "Inflammation (later check)",
+   "verdict": "confirmed",
+   "why": "A second 2021 review found less CRP drop and lower IL-6 and TNF-alpha. The page now says the reviews disagree. Small with low consistency, C.",
+   "evidence_pmids": [
+    "34857394",
+    "34371837"
+   ]
+  },
+  {
+   "id": "Blood Pressure (later check)",
+   "verdict": "confirmed",
+   "why": "The 49-trial result is added as a special group with its high risk of bias. Trivial, C.",
+   "evidence_pmids": [
+    "28912716"
+   ]
+  },
+  {
+   "id": "Homocysteine (later check)",
+   "verdict": "confirmed",
+   "why": "The page says the count and the size come from two sets of trials.",
+   "evidence_pmids": [
+    "42231372",
+    "16210710"
+   ]
+  },
+  {
+   "id": "Sperm Quality (later check)",
+   "verdict": "confirmed",
+   "why": "The page gives the movement result as printed and says it doesn't add up.",
+   "evidence_pmids": [
+    "37539255"
+   ]
+  },
+  {
+   "id": "Fertility (later check)",
+   "verdict": "partly",
+   "why": "The page says plainly that the result in women is high dose against normal dose. Mixed, C with 5 trials. With placebo trials only: 2 trials, too little research, D.",
+   "evidence_pmids": [
+    "41825593"
+   ]
+  }
+ ]
+}

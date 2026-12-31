@@ -1,0 +1,1750 @@
+{
+ "slug": "hyaluronic-acid",
+ "name": "Oral Hyaluronic Acid",
+ "updated": "2026-12-31",
+ "rubric": "1.4",
+ "status": "reviewed",
+ "one_liner": "Swallowed, it may add a little moisture to facial skin over 1 to 3 months, though people in the biggest trial didn't notice. For wrinkles and sore knees it's hit or miss. Shots, fillers and creams are different products and aren't covered here.",
+ "rows": [
+  {
+   "id": "skin-hydration",
+   "claim": "Skin Hydration",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 11,
+   "studies_basis": "Hand count: 11 placebo-controlled trials of swallowed hyaluronic acid that measured skin moisture. Staff of companies that make it were authors on at least six, including three of the five that found a clear gain. For four of the 11 we read the result only in papers written mostly by makers' staff, not in the trial itself. One trial used an extract that's over 60 percent hyaluronic acid with a little collagen in it: about 20 mg a day at most, next to 5 grams in the collagen trial on this page. It counts, and it found no gain in moisture. Mixes with more collagen, herbs or other actives are left out.",
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "Nobile 2025, 42 adults in the pill arms (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "34203487",
+     "who": "Hsu 2021, 40 adults aged 35 to 64",
+     "result": "benefit"
+    },
+    {
+     "pmid": "34933842",
+     "who": "Michelotti 2021, 60 women",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41422283",
+     "who": "Dolečková 2025, 150 adults",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Oe 2024, 100 adults",
+     "result": "benefit"
+    },
+    {
+     "pmid": "38009035",
+     "who": "Gao 2023, 129 women; better at 200 mg, not at 100 mg",
+     "result": "split"
+    },
+    {
+     "pmid": "25834304",
+     "who": "Kawada 2015, 61 women; one of two sizes better, 2 weeks after stopping",
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "Sato 2007, 39 women with dry skin (from a review)",
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "Sato 2002, 35 people with dry skin (from a review)",
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "Kajimoto 2001, 22 people with dry skin (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "40498387",
+     "who": "Montero-Vilchez 2025, 60 women",
+     "result": "none"
+    }
+   ],
+   "participants": 738,
+   "studies_min": true,
+   "consistency": "moderate",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Five of 11 trials found clearly better skin moisture than the dummy product, four got mixed results, and two found nothing. But staff of companies that make hyaluronic acid were authors on at least six of them, and most were small. That holds a fairly steady result at a C.",
+   "safety_label": null,
+   "effect_number": "Cheek moisture +9.1% (60 mg) and +11.5% (120 mg) vs placebo after 3 months, 150 adults (Dolečková 2025). Pooled SMD 0.40 (95% CI 0.11 to 0.68), 4 trials, 196 people (Sun 2022).",
+   "real_life": "About 10 percent more moisture on a skin meter. In the biggest trial, people didn't notice it themselves when asked, though in a smaller one of 60 women the questionnaire agreed with the meter.",
+   "groups": [
+    {
+     "group": "Face or body",
+     "finding": "The gain shows up on the face. In the biggest trial the forearm didn't change. A 40-person trial found arms and waist better by percent change, but not by the final meter reading."
+    },
+    {
+     "group": "60 mg or 120 mg",
+     "finding": "Much the same in the biggest trial, which tested both."
+    },
+    {
+     "group": "People who already take collagen",
+     "finding": "Adding 30 mg of hyaluronic acid to 5 g of collagen did nothing extra for 87 women."
+    },
+    {
+     "group": "Dry skin",
+     "finding": "The older Japanese trials picked people with dry skin, and their results were the patchiest."
+    }
+   ],
+   "dose": "60 to 240 mg a day, most often 120 mg",
+   "duration": "4 to 12 weeks",
+   "plain_english": "This is the best reason to take it, and it's still a modest one. In about half the trials, facial skin clearly held a bit more water after 1 to 3 months. But that's a machine reading, and people in the biggest trial didn't notice a difference. A plain moisturizer is the simpler first step.",
+   "sources": [
+    {
+     "pmid": "41422283",
+     "doi": "10.1038/s41598-025-32758-5",
+     "title": "Oral sodium hyaluronate improves skin hydration, barrier function and signs of aging: a randomized, double-blind, placebo-controlled trial in 150 healthy adults",
+     "first_author": "Dolečková I",
+     "year": 2025,
+     "journal": "Sci Rep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "A statistically significant increase was observed in both the SH60 and SH120 groups (+ 9.1% and + 11.5%, respectively) compared to placebo",
+     "funding_or_coi": "Paid for by Contipro, which makes the hyaluronic acid tested; 6 of 7 authors work there"
+    },
+    {
+     "pmid": "34203487",
+     "doi": "10.3390/nu13072220",
+     "title": "Oral Hyaluronan Relieves Wrinkles and Improves Dry Skin: A 12-Week Double-Blinded, Placebo-Controlled Study",
+     "first_author": "Hsu TF",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The measurements performed on the arm and waist did not show significant differences between the HA and placebo groups.",
+     "funding_or_coi": "Paid for by Kewpie, which makes the ingredient tested; 3 authors work there"
+    },
+    {
+     "pmid": "34933842",
+     "doi": "10.1684/ejd.2021.4176",
+     "title": "Oral intake of a new full-spectrum hyaluronan improves skin profilometry and ageing: a randomized, double-blind, placebo-controlled clinical trial",
+     "first_author": "Michelotti A",
+     "year": 2021,
+     "journal": "Eur J Dermatol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "After only 28 days, subjects in the active arm showed a statistically significant improvement in all evaluated dermatological parameters related to skin aging.",
+     "funding_or_coi": "Tested a branded ingredient, ExceptionHYAL Star"
+    },
+    {
+     "pmid": null,
+     "doi": "10.4236/fns.2024.1511071",
+     "title": "Oral Sodium Hyaluronate Moisturizes Skin in Healthy Adults: An 8-Week, Randomized, Double-Blinded, Placebo-Controlled Study",
+     "first_author": "Oe M",
+     "year": 2024,
+     "journal": "Food and Nutrition Sciences",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Overall facial stratum corneum water content changes were significantly higher at 8 weeks in the SH group compared to the placebo group.",
+     "funding_or_coi": "Run by staff of Kewpie, which makes the hyaluronic acid tested"
+    },
+    {
+     "pmid": null,
+     "doi": "10.3390/cosmetics12020052",
+     "title": "Oral Intake and Topical Application of Hyaluronic Acid Ameliorates Skin Aging Signs: Efficacy Results of a Placebo-Controlled In&Out Trial",
+     "first_author": "Nobile V",
+     "year": 2025,
+     "journal": "Cosmetics",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The In&Out treatment resulted in a greater improvement with respect to the two other active groups and in significant intergroup differences with respect to its placebo counterpart.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25834304",
+     "doi": "10.3164/jcbn.14-81",
+     "title": "Ingestion of hyaluronans (molecular weights 800 k and 300 k) improves dry skin conditions: a randomized, double blind, controlled study",
+     "first_author": "Kawada C",
+     "year": 2015,
+     "journal": "J Clin Biochem Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The skin moisture content in the HA 300 k group was significantly higher than that in the placebo group 2 weeks after consumption ended (p<0.05).",
+     "funding_or_coi": "Run by staff of Kewpie, which makes the hyaluronic acid tested"
+    },
+    {
+     "pmid": "25014997",
+     "doi": "10.1186/1475-2891-13-70",
+     "title": "Ingested hyaluronan moisturizes dry skin",
+     "first_author": "Kawada C",
+     "year": 2014,
+     "journal": "Nutr J",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "240 and 120 mg/day of HA ingestion revealed that these 2 doses had equivalent effects on the skin.",
+     "funding_or_coi": "Written by Kewpie staff"
+    },
+    {
+     "pmid": "35719159",
+     "doi": "10.3389/fnut.2022.895192",
+     "title": "Effectiveness of Dietary Supplement for Skin Moisturizing in Healthy Adults: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Sun Q",
+     "year": 2022,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "SMD + 0.40 (95% CI 0.11, 0.68; p = 0.007) in comparison to placebo",
+     "funding_or_coi": "Public research grant; no conflict stated"
+    },
+    {
+     "pmid": "40911749",
+     "doi": "10.36849/jdd.8542",
+     "title": "Oral Hyaluronic Acid Supplement: Efficacy in Skin Hydration, Elasticity, and Wrinkle Depth Reduction",
+     "first_author": "Amin P",
+     "year": 2025,
+     "journal": "J Drugs Dermatol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The meta-analysis revealed statistically significant improvements in skin hydration, elasticity, and wrinkle depth following oral HA supplementation.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In a 12-week trial of 60 women, skin moisture rose about as much on the dummy pill. Adding hyaluronic acid to collagen did nothing extra in another trial. And in 2012, European food regulators turned down a claim that it protects skin from drying out, because they weren't given any human studies they could use. Most of the trials here came later.",
+   "counter_sources": [
+    {
+     "pmid": "40498387",
+     "doi": "10.1007/s13555-025-01447-6",
+     "title": "Oral Supplementation with a New Hyaluronic Acid Matrix Ingredient Improves Skin Brightness, Hydration, Smoothness, and Roughness: Results from a Randomized, Double-Blinded, Placebo-Controlled Study",
+     "first_author": "Montero-Vilchez T",
+     "year": 2025,
+     "journal": "Dermatol Ther (Heidelb)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Skin wrinkles and smoothness (6 weeks), and roughness (12 weeks) significantly improved in the HAm group compared with the placebo group.",
+     "funding_or_coi": "Paid for by Bioiberica, which makes the extract tested; 3 authors work there"
+    },
+    {
+     "pmid": "38931263",
+     "doi": "10.3390/nu16121908",
+     "title": "The Effects of Dietary Supplementation with Collagen and Vitamin C and Their Combination with Hyaluronic Acid on Skin Density, Texture and Other Parameters: A Randomised, Double-Blind, Placebo-Controlled Trial",
+     "first_author": "Žmitek K",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "As no superior effects of the addition of HA to collagen were observed on the assessed skin parameters, we cannot confirm the ability of HA to further improve the effects observed with collagen supplementation.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38009035",
+     "doi": "10.1111/srt.13531",
+     "title": "Oral administration of hyaluronic acid to improve skin conditions via a randomized double-blind clinical test",
+     "first_author": "Gao YR",
+     "year": 2023,
+     "journal": "Skin Res Technol",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "there was no change in the placebo group, but a significant improvement in low‐ and high‐administration groups after 4 and 8 weeks, respectively.",
+     "funding_or_coi": "Four of 7 authors work at Bloomage, which made the drinks; the paper says it got no funding"
+    },
+    {
+     "pmid": "42016094",
+     "doi": "10.2903/j.efsa.2012.2806",
+     "title": "Scientific Opinion on the substantiation of a health claim related to hyaluronic acid and protection of the skin against dehydration pursuant to Article 13(5) of Regulation (EC) No 1924/2006",
+     "first_author": "EFSA NDA Panel",
+     "year": 2012,
+     "journal": "EFSA Journal",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "A cause and effect relationship has not been established between the consumption of hyaluronic acid and protection of the skin against dehydration.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "skin-aging",
+   "claim": "Skin Aging",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 13,
+   "studies_basis": "Hand count: 13 placebo-controlled trials that measured wrinkles, elasticity or skin texture. Staff of companies that make it were authors on at least six, including two of the six that found a clear gain. For six of the 13 we read the result only in papers written mostly by makers' staff, not in the trial itself. One trial used an extract that's over 60 percent hyaluronic acid with a little collagen in it: about 20 mg a day at most, next to 5 grams in the collagen trial on this page. It counts, and it got a mixed result. Mixes with more collagen, herbs or other actives are left out.",
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "Nobile 2025, 42 adults in the pill arms (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "34203487",
+     "who": "Hsu 2021, 40 adults; percent change in wrinkles",
+     "result": "benefit"
+    },
+    {
+     "pmid": "34933842",
+     "who": "Michelotti 2021, 60 women",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41422283",
+     "who": "Dolečková 2025, 150 adults",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Kim, 52 women (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Watanabe, 28 women (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28761365",
+     "who": "Oe 2017, 60 adults; better at week 8 only",
+     "result": "split"
+    },
+    {
+     "pmid": "40498387",
+     "who": "Montero-Vilchez 2025, 60 women; eye wrinkles better at week 6, not 12",
+     "result": "split"
+    },
+    {
+     "pmid": "25834304",
+     "who": "Kawada 2015, 61 women",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Sato 2007, 39 women (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Sato 2002, 35 people (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Kajimoto 2001, 22 people (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "38009035",
+     "who": "Gao 2023, 129 women",
+     "result": "none"
+    }
+   ],
+   "participants": 778,
+   "studies_min": true,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Six of 13 trials found smoother or springier skin than the dummy product, two saw it come and go, and five found nothing. Most were small, and staff of companies that make hyaluronic acid were authors on at least six. Two reviews from 2025 disagree with each other.",
+   "safety_label": null,
+   "effect_number": "Elasticity: pooled SMD 1.88 (95% CI -1.06 to 4.83), 2 trials, 100 people, not significant (Yang 2025). Wrinkle depth and elasticity better in a pooled review of 7 trials (Amin 2025).",
+   "real_life": "Maybe slightly shallower fine lines on a skin scan. Don't expect a change other people would notice.",
+   "groups": [
+    {
+     "group": "Wrinkles",
+     "finding": "Better than the dummy product in about half the trials. In two others the gain was there halfway through and gone by week 12."
+    },
+    {
+     "group": "Elasticity",
+     "finding": "One 2025 review says it improves, another says it doesn't."
+    },
+    {
+     "group": "Firmness",
+     "finding": "No clear gain when the trials were combined."
+    }
+   ],
+   "dose": "60 to 240 mg a day",
+   "duration": "4 to 12 weeks",
+   "plain_english": "It won't erase wrinkles. Some trials measured slightly shallower lines or springier skin, while about as many found little or nothing, and a few gains faded before the trial ended. Nearly all of this was measured by camera or skin meter, so a change in the mirror is a long shot.",
+   "sources": [
+    {
+     "pmid": "41422283",
+     "doi": "10.1038/s41598-025-32758-5",
+     "title": "Oral sodium hyaluronate improves skin hydration, barrier function and signs of aging: a randomized, double-blind, placebo-controlled trial in 150 healthy adults",
+     "first_author": "Dolečková I",
+     "year": 2025,
+     "journal": "Sci Rep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "A statistically significant increase was observed in both the SH60 and SH120 groups (+ 9.1% and + 11.5%, respectively) compared to placebo",
+     "funding_or_coi": "Paid for by Contipro, which makes the hyaluronic acid tested; 6 of 7 authors work there"
+    },
+    {
+     "pmid": "34203487",
+     "doi": "10.3390/nu13072220",
+     "title": "Oral Hyaluronan Relieves Wrinkles and Improves Dry Skin: A 12-Week Double-Blinded, Placebo-Controlled Study",
+     "first_author": "Hsu TF",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The measurements performed on the arm and waist did not show significant differences between the HA and placebo groups.",
+     "funding_or_coi": "Paid for by Kewpie, which makes the ingredient tested; 3 authors work there"
+    },
+    {
+     "pmid": "34933842",
+     "doi": "10.1684/ejd.2021.4176",
+     "title": "Oral intake of a new full-spectrum hyaluronan improves skin profilometry and ageing: a randomized, double-blind, placebo-controlled clinical trial",
+     "first_author": "Michelotti A",
+     "year": 2021,
+     "journal": "Eur J Dermatol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "After only 28 days, subjects in the active arm showed a statistically significant improvement in all evaluated dermatological parameters related to skin aging.",
+     "funding_or_coi": "Tested a branded ingredient, ExceptionHYAL Star"
+    },
+    {
+     "pmid": "28761365",
+     "doi": "10.2147/CCID.S141845",
+     "title": "Oral hyaluronan relieves wrinkles: a double-blinded, placebo-controlled study over a 12-week period",
+     "first_author": "Oe M",
+     "year": 2017,
+     "journal": "Clin Cosmet Investig Dermatol",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "In the wrinkle volume ratio after 8 weeks ingestion (Figure 1C), the HA 300 k group showed significantly lower values than the placebo group (p < 0.05).",
+     "funding_or_coi": "Run by staff of Kewpie, which makes the hyaluronic acid tested"
+    },
+    {
+     "pmid": null,
+     "doi": "10.3390/cosmetics12020052",
+     "title": "Oral Intake and Topical Application of Hyaluronic Acid Ameliorates Skin Aging Signs: Efficacy Results of a Placebo-Controlled In&Out Trial",
+     "first_author": "Nobile V",
+     "year": 2025,
+     "journal": "Cosmetics",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The In&Out treatment resulted in a greater improvement with respect to the two other active groups and in significant intergroup differences with respect to its placebo counterpart.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40498387",
+     "doi": "10.1007/s13555-025-01447-6",
+     "title": "Oral Supplementation with a New Hyaluronic Acid Matrix Ingredient Improves Skin Brightness, Hydration, Smoothness, and Roughness: Results from a Randomized, Double-Blinded, Placebo-Controlled Study",
+     "first_author": "Montero-Vilchez T",
+     "year": 2025,
+     "journal": "Dermatol Ther (Heidelb)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Skin wrinkles and smoothness (6 weeks), and roughness (12 weeks) significantly improved in the HAm group compared with the placebo group.",
+     "funding_or_coi": "Paid for by Bioiberica, which makes the extract tested; 3 authors work there"
+    },
+    {
+     "pmid": "40911749",
+     "doi": "10.36849/jdd.8542",
+     "title": "Oral Hyaluronic Acid Supplement: Efficacy in Skin Hydration, Elasticity, and Wrinkle Depth Reduction",
+     "first_author": "Amin P",
+     "year": 2025,
+     "journal": "J Drugs Dermatol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The meta-analysis revealed statistically significant improvements in skin hydration, elasticity, and wrinkle depth following oral HA supplementation.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25014997",
+     "doi": "10.1186/1475-2891-13-70",
+     "title": "Ingested hyaluronan moisturizes dry skin",
+     "first_author": "Kawada C",
+     "year": 2014,
+     "journal": "Nutr J",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "240 and 120 mg/day of HA ingestion revealed that these 2 doses had equivalent effects on the skin.",
+     "funding_or_coi": "Written by Kewpie staff"
+    }
+   ],
+   "counter_evidence": "A 2025 review combined two trials on elasticity and concluded that hyaluronic acid doesn't improve sun-aged skin. A 12-week trial of 129 women didn't show a gain over the dummy product, and adding it to collagen did nothing extra for wrinkles or skin density.",
+   "counter_sources": [
+    {
+     "pmid": "40761858",
+     "doi": "10.3389/fmed.2025.1582946",
+     "title": "Effectiveness of dietary supplements for skin photoaging in healthy adults: a systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Yang Q",
+     "year": 2025,
+     "journal": "Front Med (Lausanne)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "This indicates that the intake of hyaluronic acid does not improve photoaging.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38009035",
+     "doi": "10.1111/srt.13531",
+     "title": "Oral administration of hyaluronic acid to improve skin conditions via a randomized double-blind clinical test",
+     "first_author": "Gao YR",
+     "year": 2023,
+     "journal": "Skin Res Technol",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "there was no change in the placebo group, but a significant improvement in low‐ and high‐administration groups after 4 and 8 weeks, respectively.",
+     "funding_or_coi": "Four of 7 authors work at Bloomage, which made the drinks; the paper says it got no funding"
+    },
+    {
+     "pmid": "25834304",
+     "doi": "10.3164/jcbn.14-81",
+     "title": "Ingestion of hyaluronans (molecular weights 800 k and 300 k) improves dry skin conditions: a randomized, double blind, controlled study",
+     "first_author": "Kawada C",
+     "year": 2015,
+     "journal": "J Clin Biochem Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The skin moisture content in the HA 300 k group was significantly higher than that in the placebo group 2 weeks after consumption ended (p<0.05).",
+     "funding_or_coi": "Run by staff of Kewpie, which makes the hyaluronic acid tested"
+    },
+    {
+     "pmid": "38931263",
+     "doi": "10.3390/nu16121908",
+     "title": "The Effects of Dietary Supplementation with Collagen and Vitamin C and Their Combination with Hyaluronic Acid on Skin Density, Texture and Other Parameters: A Randomised, Double-Blind, Placebo-Controlled Trial",
+     "first_author": "Žmitek K",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "As no superior effects of the addition of HA to collagen were observed on the assessed skin parameters, we cannot confirm the ability of HA to further improve the effects observed with collagen supplementation.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "joint-pain",
+   "claim": "Joint Pain",
+   "type": "benefit",
+   "applies_to": "People with knee arthritis or knee pain",
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 10,
+   "studies_basis": "Hand count: 10 placebo-controlled trials that measured pain. For two of them we read the result in a review or a short summary. Three of the 10, including two of the four that beat the dummy pill, used rooster comb extracts that are mostly hyaluronic acid. Makers' staff were authors on at least five, including three of those four wins, and a maker paid for a sixth. A 2018 paper on 148 people eating rooster comb yogurt also found less pain, but it overlaps a trial counted here, so it isn't counted again. Low-dose chicken comb blends and mixes with added collagen or herbs don't count.",
+   "counted_trials": [
+    {
+     "pmid": "24899570",
+     "who": "Nelson 2015, 40 people with knee arthritis and obesity",
+     "result": "benefit"
+    },
+    {
+     "pmid": "32650511",
+     "who": "Cicero 2020, 60 people with knee arthritis",
+     "result": "benefit"
+    },
+    {
+     "pmid": "38234616",
+     "who": "Sugiyama 2024, 56 people with knee discomfort, 31 analyzed",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25024048",
+     "who": "Sánchez 2014, 68 people with mild knee pain",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Iwaso 2009, 33 people; better only at ages 50 to 65 (from a review)",
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "Sato 2009, 37 people; better only with worse pain (from a review)",
+     "result": "split"
+    },
+    {
+     "pmid": "41479667",
+     "who": "Wang 2025, 66 people; the paper contradicts itself",
+     "result": "split"
+    },
+    {
+     "pmid": "18208600",
+     "who": "Kalman 2008, 20 people with knee arthritis",
+     "result": "none"
+    },
+    {
+     "pmid": "23226979",
+     "who": "Tashiro 2012, 60 people with knee arthritis, 12 months",
+     "result": "none"
+    },
+    {
+     "pmid": "25415767",
+     "who": "Jensen 2015, 78 people with chronic pain",
+     "result": "none"
+    }
+   ],
+   "participants": 518,
+   "studies_min": true,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Four of 10 trials beat the dummy pill, three gave mixed answers and three found nothing. The biggest had only 78 people, and staff of companies that make hyaluronic acid were authors on at least half. The longest one, at 12 months, found no clear difference.",
+   "safety_label": null,
+   "effect_number": "0 to 10 pain scale: 6.7 to 4.1 vs 6.4 to 6.0 on placebo, 60 people, 8 weeks (Cicero 2020). No difference: 6.3 vs 6.4 out of 20, 20 people, 8 weeks (Kalman 2008).",
+   "real_life": "The best result was about 2 points better on a 10-point pain scale, which you'd feel. Other trials saw little or no gap, so it's close to a coin flip.",
+   "groups": [
+    {
+     "group": "70 and under",
+     "finding": "In the 12-month trial, people up to 70 did better than the dummy group at 2 and 4 months, but not later."
+    },
+    {
+     "group": "Worse pain at the start",
+     "finding": "One trial found a gain only in people whose pain was worse to begin with."
+    },
+    {
+     "group": "Joints other than the knee",
+     "finding": "Barely tested. Nearly all of this is about knees."
+    }
+   ],
+   "dose": "80 to 240 mg a day",
+   "duration": "4 weeks to 12 months",
+   "plain_english": "It's a maybe for sore knees. A few small trials found real relief after 2 to 3 months, and others found nothing over a dummy pill. The one that ran for a full year, along with leg exercises, didn't show a clear difference. Don't stop pain medicine or knee exercises for it.",
+   "sources": [
+    {
+     "pmid": "32650511",
+     "doi": "10.3390/diseases8030026",
+     "title": "Short-Term Effect of a New Oral Sodium Hyaluronate Formulation on Knee Osteoarthritis: A Double-Blind, Randomized, Placebo-Controlled Clinical Trial",
+     "first_author": "Cicero AFG",
+     "year": 2020,
+     "journal": "Diseases",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "At 60 days, the VAS-p and the pain WOMAC score were significantly lower after FS-HA^®^ treatment when compared with placebo as well (p < 0.05)",
+     "funding_or_coi": "Roelmi, which makes the ingredient, supplied it; the paper says it got no outside funding"
+    },
+    {
+     "pmid": "24899570",
+     "doi": "10.1007/s00296-014-3047-6",
+     "title": "The effects of an oral preparation containing hyaluronic acid (Oralvisc®) on obese knee osteoarthritis patients determined by pain, function, bradykinin, leptin, inflammatory cytokines, and heavy water analyses",
+     "first_author": "Nelson FR",
+     "year": 2015,
+     "journal": "Rheumatol Int",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were statistically significant improvements in pain and function.",
+     "funding_or_coi": "One author works at Bioiberica; tested the branded product Oralvisc"
+    },
+    {
+     "pmid": "38234616",
+     "doi": "10.3892/etm.2023.12352",
+     "title": "Oral sodium hyaluronate relieves knee discomfort: A 12‑week double‑blinded, placebo‑controlled study",
+     "first_author": "Sugiyama K",
+     "year": 2024,
+     "journal": "Exp Ther Med",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "SH was demonstrated to be safe for use as a functional food with no adverse effects based on blood tests",
+     "funding_or_coi": "Paid for by Kewpie, which makes the hyaluronic acid tested; 5 authors work there"
+    },
+    {
+     "pmid": "25024048",
+     "doi": "10.1007/s12263-014-0417-3",
+     "title": "Blood cells transcriptomics as source of potential biomarkers of articular health improvement: effects of oral intake of a rooster combs extract rich in hyaluronic acid",
+     "first_author": "Sánchez J",
+     "year": 2014,
+     "journal": "Genes Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Mobilee™ supplementation reduced articular pain intensity and synovial effusion and improved knee muscular strength indicators as compared to placebo.",
+     "funding_or_coi": "Two authors work at Bioiberica, which makes the extract tested"
+    },
+    {
+     "pmid": "29888778",
+     "doi": "10.1039/c8fo00286j",
+     "title": "Effectiveness of a low-fat yoghurt supplemented with rooster comb extract on muscle strength in adults with mild knee pain and mechanisms of action on muscle regeneration",
+     "first_author": "Moriña D",
+     "year": 2018,
+     "journal": "Food Funct",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "RCE reduced synovial effusion by 11.8% and pain perception by 24.6%.",
+     "funding_or_coi": "Two authors also wrote the earlier trials as Bioiberica staff"
+    },
+    {
+     "pmid": "26818459",
+     "doi": "10.1186/s12937-016-0128-2",
+     "title": "Oral hyaluronan relieves knee pain: a review",
+     "first_author": "Oe M",
+     "year": 2016,
+     "journal": "Nutr J",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "There were no adverse events attributable to HA in any of the aforementioned clinical trials [34–44].",
+     "funding_or_coi": "Written by Kewpie staff"
+    },
+    {
+     "pmid": "39886281",
+     "doi": "10.31138/mjr.240724.oha",
+     "title": "Oral Hyaluronic Acid in Osteoarthritis and Low Back Pain: A Systematic Review",
+     "first_author": "de Carvalho JF",
+     "year": 2024,
+     "journal": "Mediterr J Rheumatol",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "Concerning outcome, 9/11 articles observed improvement in rheumatic diseases",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Three trials found no gap from the dummy pill, including the longest one, at 12 months. A 2025 trial of 66 people says in one place that pain improved over placebo and in another that there was no difference between the groups.",
+   "counter_sources": [
+    {
+     "pmid": "18208600",
+     "doi": "10.1186/1475-2891-7-3",
+     "title": "Effect of a natural extract of chicken combs with a high content of hyaluronic acid (Hyal-Joint) on pain relief and quality of life in subjects with knee osteoarthritis: a pilot randomized double-blind placebo-controlled trial",
+     "first_author": "Kalman DS",
+     "year": 2008,
+     "journal": "Nutr J",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the comparison of mean (SD) scores for the pain dimension between the study groups (primary efficacy variable) did not show statistically significant differences",
+     "funding_or_coi": "Paid for by Bioiberica, which makes the extract tested; the paper says it had no say in the results"
+    },
+    {
+     "pmid": "23226979",
+     "doi": "10.1100/2012/167928",
+     "title": "Oral administration of polymer hyaluronic acid alleviates symptoms of knee osteoarthritis: a double-blind, placebo-controlled study over a 12-month period",
+     "first_author": "Tashiro T",
+     "year": 2012,
+     "journal": "ScientificWorldJournal",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Although the ratio was lower with the HA group at all four time points after the initiation of administration, the difference between the groups was not significant at any time point.",
+     "funding_or_coi": "Four of 6 authors work at Kewpie, which makes hyaluronic acid"
+    },
+    {
+     "pmid": "25415767",
+     "doi": "10.1089/jmf.2013.0174",
+     "title": "Oral intake of a liquid high-molecular-weight hyaluronan associated with relief of chronic pain and reduced use of pain medication: results of a randomized, placebo-controlled double-blind pilot study",
+     "first_author": "Jensen GS",
+     "year": 2015,
+     "journal": "J Med Food",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A reduction in pain scores was seen after 2 weeks of consumption of both placebo (P<.1) and active (P<.065) product",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41479667",
+     "doi": "10.3389/fnut.2025.1691328",
+     "title": "Role of oral hyaluronic acid for joint health: insights from rat models and clinical trials",
+     "first_author": "Wang B",
+     "year": 2025,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There are no differences between-group differences in ∆WOMAC, ∆Pain, ∆Stiffness, and ∆Difficulty scores (Supplementary Material).",
+     "funding_or_coi": "Paid for by Bloomage, which makes the product and helped design and write up the trial; 4 authors work there"
+    }
+   ]
+  },
+  {
+   "id": "physical-function",
+   "claim": "Physical Function",
+   "type": "benefit",
+   "applies_to": "People with knee arthritis or knee pain",
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 7,
+   "studies_basis": "Hand count: 7 placebo-controlled trials that measured daily function or movement. For one we read the result in a review. Nelson 2015 is left out because its summary doesn't say whether function beat placebo. Two of the seven used rooster comb extracts that are mostly hyaluronic acid, and neither found a gain. Makers' staff were authors on at least four, and a maker paid for a fifth. Low-dose chicken comb blends and mixes with added collagen or herbs don't count.",
+   "counted_trials": [
+    {
+     "pmid": "41479667",
+     "who": "Wang 2025, 66 people; the paper contradicts itself",
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "Sato 2009, 37 people; better only with worse pain (from a review)",
+     "result": "split"
+    },
+    {
+     "pmid": "18208600",
+     "who": "Kalman 2008, 20 people with knee arthritis",
+     "result": "none"
+    },
+    {
+     "pmid": "23226979",
+     "who": "Tashiro 2012, 60 people with knee arthritis, 12 months",
+     "result": "none"
+    },
+    {
+     "pmid": "32650511",
+     "who": "Cicero 2020, 60 people with knee arthritis",
+     "result": "none"
+    },
+    {
+     "pmid": "38234616",
+     "who": "Sugiyama 2024, 56 people with knee discomfort, 31 analyzed",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Martinez-Puig 2012, 40 people with mild knee discomfort",
+     "result": "none"
+    }
+   ],
+   "participants": 339,
+   "studies_min": true,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Five of seven trials found no gain in daily function over the dummy pill, and the other two were mixed. Two trials that found less pain didn't show people moving better.",
+   "safety_label": null,
+   "effect_number": "WOMAC function (0 to 68): -13.1 vs -10.1 on placebo, P = 0.575, 20 people, 8 weeks (Kalman 2008).",
+   "real_life": "Don't expect stairs or long walks to get easier. In most trials, people on the dummy pill did about as well.",
+   "groups": [
+    {
+     "group": "Knee discomfort without arthritis",
+     "finding": "Balance and movement tests didn't change in 12 weeks."
+    },
+    {
+     "group": "Worse pain at the start",
+     "finding": "One trial saw daily activities improve only in this group."
+    }
+   ],
+   "dose": "80 to 200 mg a day",
+   "duration": "8 weeks to 12 months",
+   "plain_english": "This is where the joint pitch falls flat. People often said they moved better after a few months, but so did people on the dummy pill. Easier movement isn't a reason to buy it.",
+   "sources": [
+    {
+     "pmid": "18208600",
+     "doi": "10.1186/1475-2891-7-3",
+     "title": "Effect of a natural extract of chicken combs with a high content of hyaluronic acid (Hyal-Joint) on pain relief and quality of life in subjects with knee osteoarthritis: a pilot randomized double-blind placebo-controlled trial",
+     "first_author": "Kalman DS",
+     "year": 2008,
+     "journal": "Nutr J",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "WOMAC physical function (-13.1 [12.0] vs -10.1 [8.6]) and total symptoms (-18.6 [16.8] vs -15.8 [11.4]), although these between-group differences were not statistically significant.",
+     "funding_or_coi": "Paid for by Bioiberica, which makes the extract tested; the paper says it had no say in the results"
+    },
+    {
+     "pmid": "23226979",
+     "doi": "10.1100/2012/167928",
+     "title": "Oral administration of polymer hyaluronic acid alleviates symptoms of knee osteoarthritis: a double-blind, placebo-controlled study over a 12-month period",
+     "first_author": "Tashiro T",
+     "year": 2012,
+     "journal": "ScientificWorldJournal",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Although the ratio was lower with the HA group at all four time points after the initiation of administration, the difference between the groups was not significant at any time point.",
+     "funding_or_coi": "Four of 6 authors work at Kewpie, which makes hyaluronic acid"
+    },
+    {
+     "pmid": "32650511",
+     "doi": "10.3390/diseases8030026",
+     "title": "Short-Term Effect of a New Oral Sodium Hyaluronate Formulation on Knee Osteoarthritis: A Double-Blind, Randomized, Placebo-Controlled Clinical Trial",
+     "first_author": "Cicero AFG",
+     "year": 2020,
+     "journal": "Diseases",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "At 60 days, the VAS-p and the pain WOMAC score were significantly lower after FS-HA^®^ treatment when compared with placebo as well (p < 0.05)",
+     "funding_or_coi": "Roelmi, which makes the ingredient, supplied it; the paper says it got no outside funding"
+    },
+    {
+     "pmid": "38234616",
+     "doi": "10.3892/etm.2023.12352",
+     "title": "Oral sodium hyaluronate relieves knee discomfort: A 12‑week double‑blinded, placebo‑controlled study",
+     "first_author": "Sugiyama K",
+     "year": 2024,
+     "journal": "Exp Ther Med",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "SH was demonstrated to be safe for use as a functional food with no adverse effects based on blood tests",
+     "funding_or_coi": "Paid for by Kewpie, which makes the hyaluronic acid tested; 5 authors work there"
+    },
+    {
+     "pmid": null,
+     "doi": "10.3233/s12349-012-0108-9",
+     "title": "Efficacy of oral administration of yoghurt supplemented with a preparation containing hyaluronic acid (Mobilee™) in adults with mild joint discomfort: a randomized, double-blind, placebo-controlled intervention study",
+     "first_author": "Martinez-Puig D",
+     "year": 2012,
+     "journal": "Mediterranean Journal of Nutrition and Metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No differences were detected in the Lequesne score and SF-36 survey except for the social functioning subscale at 1 month follow-up.",
+     "funding_or_coi": "Two of 4 authors work at Bioiberica, which makes the extract tested"
+    },
+    {
+     "pmid": "41479667",
+     "doi": "10.3389/fnut.2025.1691328",
+     "title": "Role of oral hyaluronic acid for joint health: insights from rat models and clinical trials",
+     "first_author": "Wang B",
+     "year": 2025,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There are no differences between-group differences in ∆WOMAC, ∆Pain, ∆Stiffness, and ∆Difficulty scores (Supplementary Material).",
+     "funding_or_coi": "Paid for by Bloomage, which makes the product and helped design and write up the trial; 4 authors work there"
+    },
+    {
+     "pmid": "26818459",
+     "doi": "10.1186/s12937-016-0128-2",
+     "title": "Oral hyaluronan relieves knee pain: a review",
+     "first_author": "Oe M",
+     "year": 2016,
+     "journal": "Nutr J",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "the WOMAC total score and activity of daily living score were significantly improved in the HA group compared with the placebo group (p < 0.05)",
+     "funding_or_coi": "Written by Kewpie staff"
+    }
+   ],
+   "counter_evidence": "One trial in 40 people with obesity and knee arthritis reports better pain and function, but the summary doesn't make clear that function beat the dummy pill. We couldn't confirm it, so it isn't in the count.",
+   "counter_sources": [
+    {
+     "pmid": "24899570",
+     "doi": "10.1007/s00296-014-3047-6",
+     "title": "The effects of an oral preparation containing hyaluronic acid (Oralvisc®) on obese knee osteoarthritis patients determined by pain, function, bradykinin, leptin, inflammatory cytokines, and heavy water analyses",
+     "first_author": "Nelson FR",
+     "year": 2015,
+     "journal": "Rheumatol Int",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were statistically significant improvements in pain and function.",
+     "funding_or_coi": "One author works at Bioiberica; tested the branded product Oralvisc"
+    }
+   ]
+  },
+  {
+   "id": "muscle-strength",
+   "claim": "Muscle Strength",
+   "type": "benefit",
+   "applies_to": "People with mild knee pain",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 3,
+   "studies_basis": "Hand count: 3 placebo-controlled trials that measured thigh strength on a machine. All three used rooster comb extract that's mostly hyaluronic acid, and all three had authors who work for its maker, Bioiberica. A 2018 paper joins two of them, so it isn't counted again.",
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "Martinez-Puig 2012, 40 people with mild knee discomfort",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25024048",
+     "who": "Sánchez 2014, 68 people with mild knee pain",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26302034",
+     "who": "Solà 2015, 80 people with mild knee pain; better in men only",
+     "result": "split"
+    }
+   ],
+   "participants": 188,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Two of three trials found stronger knees than on the dummy yogurt, and the third found it in men but not in women. All three tested the same kind of rooster comb extract in people with mild knee pain, and staff of the company that makes it were authors on all three. It needs repeating by someone else.",
+   "safety_label": null,
+   "effect_number": "Peak knee strength +6.5 vs -1.0 Nm at 240 degrees per second (P < 0.05) and +7.6 vs +2.5 Nm at 180 degrees per second (P = 0.058), 40 people, 90 days (Martinez-Puig 2012). At least 11% better in men, no difference in women (Solà 2015).",
+   "real_life": "Roughly a tenth more push from a sore knee, on a machine. It isn't a gym supplement.",
+   "groups": [
+    {
+     "group": "Men",
+     "finding": "At least 11 percent better than the dummy yogurt in one trial."
+    },
+    {
+     "group": "Women",
+     "finding": "No difference in that same trial."
+    },
+    {
+     "group": "Healthy lifters",
+     "finding": "We found no trial."
+    }
+   ],
+   "dose": "80 mg a day of rooster comb extract, usually in yogurt",
+   "duration": "12 weeks to 90 days",
+   "plain_english": "A side finding from the knee trials. People with a mildly sore knee could push a little harder on a strength machine after about 3 months. That may just be a knee that hurts less, and one trial saw it only in men. Don't buy it to get stronger.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.3233/s12349-012-0108-9",
+     "title": "Efficacy of oral administration of yoghurt supplemented with a preparation containing hyaluronic acid (Mobilee™) in adults with mild joint discomfort: a randomized, double-blind, placebo-controlled intervention study",
+     "first_author": "Martinez-Puig D",
+     "year": 2012,
+     "journal": "Mediterranean Journal of Nutrition and Metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No differences were detected in the Lequesne score and SF-36 survey except for the social functioning subscale at 1 month follow-up.",
+     "funding_or_coi": "Two of 4 authors work at Bioiberica, which makes the extract tested"
+    },
+    {
+     "pmid": "25024048",
+     "doi": "10.1007/s12263-014-0417-3",
+     "title": "Blood cells transcriptomics as source of potential biomarkers of articular health improvement: effects of oral intake of a rooster combs extract rich in hyaluronic acid",
+     "first_author": "Sánchez J",
+     "year": 2014,
+     "journal": "Genes Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Mobilee™ supplementation reduced articular pain intensity and synovial effusion and improved knee muscular strength indicators as compared to placebo.",
+     "funding_or_coi": "Two authors work at Bioiberica, which makes the extract tested"
+    },
+    {
+     "pmid": "26302034",
+     "doi": "10.1039/c5fo00321k",
+     "title": "A low-fat yoghurt supplemented with a rooster comb extract on muscle joint function in adults with mild knee pain: a randomized, double blind, parallel, placebo-controlled, clinical trial of efficacy",
+     "first_author": "Solà R",
+     "year": 2015,
+     "journal": "Food Funct",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "increased the affected knee peak torque, total work and mean power at 180° s(-1), at least 11% in men (p < 0.05) with no differences in women.",
+     "funding_or_coi": "Two authors work at Bioiberica, which makes the extract tested"
+    },
+    {
+     "pmid": "29888778",
+     "doi": "10.1039/c8fo00286j",
+     "title": "Effectiveness of a low-fat yoghurt supplemented with rooster comb extract on muscle strength in adults with mild knee pain and mechanisms of action on muscle regeneration",
+     "first_author": "Moriña D",
+     "year": 2018,
+     "journal": "Food Funct",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "RCE improved total work and mean power in men, and also peak torque in extension by 10%.",
+     "funding_or_coi": "Two authors also wrote the earlier trials as Bioiberica staff"
+    }
+   ],
+   "counter_evidence": "In the largest of the three, women got nothing. We found no strength trial with plain hyaluronic acid, and none in people without knee trouble.",
+   "counter_sources": [
+    {
+     "pmid": "26302034",
+     "doi": "10.1039/c5fo00321k",
+     "title": "A low-fat yoghurt supplemented with a rooster comb extract on muscle joint function in adults with mild knee pain: a randomized, double blind, parallel, placebo-controlled, clinical trial of efficacy",
+     "first_author": "Solà R",
+     "year": 2015,
+     "journal": "Food Funct",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "increased the affected knee peak torque, total work and mean power at 180° s(-1), at least 11% in men (p < 0.05) with no differences in women.",
+     "funding_or_coi": "Two authors work at Bioiberica, which makes the extract tested"
+    }
+   ]
+  },
+  {
+   "id": "dry-eyes",
+   "claim": "Dry Eyes",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "improves",
+   "studies": 1,
+   "studies_basis": "Hand count: one trial that added a hyaluronic acid pill to hyaluronic acid eye drops. Drops alone are a different product and don't count.",
+   "counted_trials": [
+    {
+     "pmid": "31662894",
+     "who": "Kim 2019, 54 people with dry eye, pill plus drops against drops alone",
+     "result": "benefit"
+    }
+   ],
+   "participants": 54,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "One small trial, and everyone knew who was getting the pill, so hope alone could explain part of the result.",
+   "safety_label": null,
+   "effect_number": "Symptom score (0 to 100) 42.3 vs 49.0 at 3 months, P = 0.046. Tear break-up time no different (P = 0.166).",
+   "real_life": "People who added the pill to their eye drops ended about 7 points lower on a 100-point symptom scale. Their tears didn't last any longer.",
+   "groups": [],
+   "dose": "240 mg a day on top of eye drops",
+   "duration": "3 months",
+   "plain_english": "Eye drops with hyaluronic acid are common. Swallowing it for dry eyes is a different idea with one small trial behind it. That trial leaned the right way, but nobody took a dummy pill, so we can't tell yet.",
+   "sources": [
+    {
+     "pmid": "31662894",
+     "doi": "10.1155/2019/5491626",
+     "title": "Oral Hyaluronic Acid Supplementation for the Treatment of Dry Eye Disease: A Pilot Study",
+     "first_author": "Kim Y",
+     "year": 2019,
+     "journal": "J Ophthalmol",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "This study was a single-center, nonblinded prospective randomized controlled trial.",
+     "funding_or_coi": "Public research grants; no conflict stated"
+    }
+   ],
+   "counter_evidence": "In the same trial, tears stayed on the eye no longer than with drops alone, and symptoms were no different at 1 month.",
+   "counter_sources": [
+    {
+     "pmid": "31662894",
+     "doi": "10.1155/2019/5491626",
+     "title": "Oral Hyaluronic Acid Supplementation for the Treatment of Dry Eye Disease: A Pilot Study",
+     "first_author": "Kim Y",
+     "year": 2019,
+     "journal": "J Ophthalmol",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "This study was a single-center, nonblinded prospective randomized controlled trial.",
+     "funding_or_coi": "Public research grants; no conflict stated"
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "There's no official dose. Most trials used 120 to 200 mg a day. For skin, 60 mg did about as well as 120 mg for moisture and wrinkles in the biggest trial, but skin kept its springiness a little better only at 120 mg. Rooster comb extract was tested at 80 mg a day.",
+  "timing": "Once a day is fine. The biggest skin trial gave it in the morning, but we found no trial comparing times of day. Skin results showed up after 1 to 3 months and knee results after 2 to 3. Take it for 12 weeks, and if you can't see or feel a difference by then, save your money.",
+  "with_food": "We found no trial that compared it with and without food. Trials have mixed it into water, yogurt and meals, so take it however suits you.",
+  "sources": [
+   {
+    "pmid": "41422283",
+    "doi": "10.1038/s41598-025-32758-5",
+    "title": "Oral sodium hyaluronate improves skin hydration, barrier function and signs of aging: a randomized, double-blind, placebo-controlled trial in 150 healthy adults",
+    "first_author": "Dolečková I",
+    "year": 2025,
+    "journal": "Sci Rep",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "Although facial skin hydration significantly increased following oral SH supplementation, participants did not subjectively perceive this improvement, as indicated by questionnaire responses.",
+    "funding_or_coi": "Paid for by Contipro, which makes the hyaluronic acid tested; 6 of 7 authors work there"
+   },
+   {
+    "pmid": "38931263",
+    "doi": "10.3390/nu16121908",
+    "title": "The Effects of Dietary Supplementation with Collagen and Vitamin C and Their Combination with Hyaluronic Acid on Skin Density, Texture and Other Parameters: A Randomised, Double-Blind, Placebo-Controlled Trial",
+    "first_author": "Žmitek K",
+    "year": 2024,
+    "journal": "Nutrients",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "As no superior effects of the addition of HA to collagen were observed on the assessed skin parameters, we cannot confirm the ability of HA to further improve the effects observed with collagen supplementation.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "26302034",
+    "doi": "10.1039/c5fo00321k",
+    "title": "A low-fat yoghurt supplemented with a rooster comb extract on muscle joint function in adults with mild knee pain: a randomized, double blind, parallel, placebo-controlled, clinical trial of efficacy",
+    "first_author": "Solà R",
+    "year": 2015,
+    "journal": "Food Funct",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "increased the affected knee peak torque, total work and mean power at 180° s(-1), at least 11% in men (p < 0.05) with no differences in women.",
+    "funding_or_coi": "Two authors work at Bioiberica, which makes the extract tested"
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Plain hyaluronic acid (sodium hyaluronate)",
+   "what_we_know": "The one to pick for skin, because it's what most skin trials used. Sodium hyaluronate is the salt form of the same thing. It can be made by bacteria or taken from rooster combs, so check the label if you avoid animal products.",
+   "sources": [
+    {
+     "pmid": "41422283",
+     "doi": "10.1038/s41598-025-32758-5",
+     "title": "Oral sodium hyaluronate improves skin hydration, barrier function and signs of aging: a randomized, double-blind, placebo-controlled trial in 150 healthy adults",
+     "first_author": "Dolečková I",
+     "year": 2025,
+     "journal": "Sci Rep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Although facial skin hydration significantly increased following oral SH supplementation, participants did not subjectively perceive this improvement, as indicated by questionnaire responses.",
+     "funding_or_coi": "Paid for by Contipro, which makes the hyaluronic acid tested; 6 of 7 authors work there"
+    },
+    {
+     "pmid": "19636067",
+     "doi": "10.1177/1091581809337738",
+     "title": "Final report of the safety assessment of hyaluronic acid, potassium hyaluronate, and sodium hyaluronate",
+     "first_author": "Becker LC",
+     "year": 2009,
+     "journal": "Int J Toxicol",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "primarily obtained from bacterial fermentation and rooster combs",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Rooster comb extract (Hyal-Joint, Mobilee, Oralvisc)",
+   "what_we_know": "Made from chicken combs and sold for knees. An 80 mg dose has about 48 to 56 mg of hyaluronic acid, and the rest includes related joint compounds such as chondroitin and a little collagen. Several of the knee trials used it, with mixed results. It isn't vegetarian. Skip it if you react to chicken or other bird protein.",
+   "sources": [
+    {
+     "pmid": "26818459",
+     "doi": "10.1186/s12937-016-0128-2",
+     "title": "Oral hyaluronan relieves knee pain: a review",
+     "first_author": "Oe M",
+     "year": 2016,
+     "journal": "Nutr J",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "patients were administered an oral HA mixture at 80 mg/day (HA content, 48 mg/day) or placebo for 3 months",
+     "funding_or_coi": "Written by Kewpie staff"
+    },
+    {
+     "pmid": null,
+     "doi": "10.2903/j.efsa.2013.3260",
+     "title": "Scientific Opinion on Rooster Combs Extract",
+     "first_author": "EFSA NDA Panel",
+     "year": 2013,
+     "journal": "EFSA Journal",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "The Panel concludes that the novel food ingredient, Rooster Comb Extract, is safe under the proposed uses and use levels.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18208600",
+     "doi": "10.1186/1475-2891-7-3",
+     "title": "Effect of a natural extract of chicken combs with a high content of hyaluronic acid (Hyal-Joint) on pain relief and quality of life in subjects with knee osteoarthritis: a pilot randomized double-blind placebo-controlled trial",
+     "first_author": "Kalman DS",
+     "year": 2008,
+     "journal": "Nutr J",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the comparison of mean (SD) scores for the pain dimension between the study groups (primary efficacy variable) did not show statistically significant differences",
+     "funding_or_coi": "Paid for by Bioiberica, which makes the extract tested; the paper says it had no say in the results"
+    }
+   ]
+  },
+  {
+   "form": "Low, high or mixed molecular weight",
+   "what_we_know": "Labels make a lot of this. Small pieces get into the blood more easily in rats, but we found no trial showing they work better in people. Trials have found gains with very large, medium and mixed sizes, so don't pay extra for one.",
+   "sources": [
+    {
+     "pmid": "32681965",
+     "doi": "10.1016/j.ejpb.2020.07.007",
+     "title": "Transfer of orally administered hyaluronan to the lymph",
+     "first_author": "Sato Y",
+     "year": 2020,
+     "journal": "Eur J Pharm Biopharm",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "It is speculated that smaller molecules of HA are more easily absorbed.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41422283",
+     "doi": "10.1038/s41598-025-32758-5",
+     "title": "Oral sodium hyaluronate improves skin hydration, barrier function and signs of aging: a randomized, double-blind, placebo-controlled trial in 150 healthy adults",
+     "first_author": "Dolečková I",
+     "year": 2025,
+     "journal": "Sci Rep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Although facial skin hydration significantly increased following oral SH supplementation, participants did not subjectively perceive this improvement, as indicated by questionnaire responses.",
+     "funding_or_coi": "Paid for by Contipro, which makes the hyaluronic acid tested; 6 of 7 authors work there"
+    },
+    {
+     "pmid": "25834304",
+     "doi": "10.3164/jcbn.14-81",
+     "title": "Ingestion of hyaluronans (molecular weights 800 k and 300 k) improves dry skin conditions: a randomized, double blind, controlled study",
+     "first_author": "Kawada C",
+     "year": 2015,
+     "journal": "J Clin Biochem Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The skin moisture content in the HA 300 k group was significantly higher than that in the placebo group 2 weeks after consumption ended (p<0.05).",
+     "funding_or_coi": "Run by staff of Kewpie, which makes the hyaluronic acid tested"
+    },
+    {
+     "pmid": "34933842",
+     "doi": "10.1684/ejd.2021.4176",
+     "title": "Oral intake of a new full-spectrum hyaluronan improves skin profilometry and ageing: a randomized, double-blind, placebo-controlled clinical trial",
+     "first_author": "Michelotti A",
+     "year": 2021,
+     "journal": "Eur J Dermatol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "After only 28 days, subjects in the active arm showed a statistically significant improvement in all evaluated dermatological parameters related to skin aging.",
+     "funding_or_coi": "Tested a branded ingredient, ExceptionHYAL Star"
+    }
+   ]
+  },
+  {
+   "form": "Collagen with hyaluronic acid",
+   "what_we_know": "A popular pairing with a weak case. When 87 women took collagen with or without 30 mg of hyaluronic acid for 16 weeks, the extra did nothing. If you already take collagen, you don't need the version with hyaluronic acid added.",
+   "sources": [
+    {
+     "pmid": "38931263",
+     "doi": "10.3390/nu16121908",
+     "title": "The Effects of Dietary Supplementation with Collagen and Vitamin C and Their Combination with Hyaluronic Acid on Skin Density, Texture and Other Parameters: A Randomised, Double-Blind, Placebo-Controlled Trial",
+     "first_author": "Žmitek K",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "As no superior effects of the addition of HA to collagen were observed on the assessed skin parameters, we cannot confirm the ability of HA to further improve the effects observed with collagen supplementation.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Shots, fillers, creams and eye drops",
+   "what_we_know": "Same name, different job. They put hyaluronic acid right where it's needed, while a pill goes through your gut first. Results from one don't carry over to the other, so ignore ads that quote filler or knee shot studies to sell capsules.",
+   "sources": [
+    {
+     "pmid": "37182970",
+     "doi": "10.1016/j.carbpol.2023.120880",
+     "title": "Molecular weight and gut microbiota determine the bioavailability of orally administered hyaluronic acid",
+     "first_author": "Šimek M",
+     "year": 2023,
+     "journal": "Carbohydr Polym",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The poor bioavailability (~0.2 %) of oral hyaluronan indicates that the mechanism of action is the result of the systematic regulatory function of hyaluronan or its metabolites rather than the direct effects",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "We found no official limit for plain hyaluronic acid. European regulators cleared rooster comb extract at up to 80 mg a day in dairy foods. Trials of up to 240 mg a day for 8 weeks, and 200 mg a day for 12 months, reported no serious problems. We found no trial of it on its own that ran past a year.",
+  "side_effects": "Trials mostly found no more side effects than with a dummy pill. When something came up it was mild and in the stomach. In the 12-month trial, two people had stomach discomfort, one had acid reflux and one lost some appetite. These trials were small, so a rare side effect could be missed.",
+  "interactions": "We found no trials that set out to check whether it clashes with medicines, and no reports of a clash. That means it hasn't been checked, not that it's proven fine. If you take daily medicine, ask your pharmacist.",
+  "talk_to_clinician_first": "If you have or have had cancer, ask your cancer doctor first. A 2015 opinion paper, not a trial, said people with cancer shouldn't take hyaluronic acid by mouth, and that people who've had cancer should be careful with long-term use. Its reasoning is that hyaluronic acid can signal cells to multiply. In a 2014 test, mice with tumors got it by mouth for 4 weeks, and it made little difference to growth or spread, though a company that makes it helped run that study. We found no trial in people that checked whether it affects cancer. Pregnant or breastfeeding: leave it out unless your doctor says otherwise. The two pregnancy studies we found used it only in a mix with lipoic acid, magnesium and vitamins, and neither reported how the babies did long term. We found none in breastfeeding. European regulators also kept pregnant women and children out of their approval for rooster comb extract. Allergic to chicken or other bird protein: avoid rooster comb products.",
+  "sources": [
+   {
+    "pmid": null,
+    "doi": "10.2903/j.efsa.2013.3260",
+    "title": "Scientific Opinion on Rooster Combs Extract",
+    "first_author": "EFSA NDA Panel",
+    "year": 2013,
+    "journal": "EFSA Journal",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": "The target population is the general population, with the exception of pregnant women, children and people with adverse reactions to sodium hyaluronate and/or avian protein.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "26818459",
+    "doi": "10.1186/s12937-016-0128-2",
+    "title": "Oral hyaluronan relieves knee pain: a review",
+    "first_author": "Oe M",
+    "year": 2016,
+    "journal": "Nutr J",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "There were no adverse events attributable to HA in any of the aforementioned clinical trials [34–44].",
+    "funding_or_coi": "Written by Kewpie staff"
+   },
+   {
+    "pmid": "23226979",
+    "doi": "10.1100/2012/167928",
+    "title": "Oral administration of polymer hyaluronic acid alleviates symptoms of knee osteoarthritis: a double-blind, placebo-controlled study over a 12-month period",
+    "first_author": "Tashiro T",
+    "year": 2012,
+    "journal": "ScientificWorldJournal",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "Possible side effects in the HA group were gastric discomfort in 2 subjects, reflux esophagitis in 1, and appetite loss in another.",
+    "funding_or_coi": "Four of 6 authors work at Kewpie, which makes hyaluronic acid"
+   },
+   {
+    "pmid": "26410544",
+    "doi": "10.1007/s40261-015-0339-x",
+    "title": "Caution should be used in long-term treatment with oral compounds of hyaluronic acid in patients with a history of cancer",
+    "first_author": "Simone P",
+    "year": 2015,
+    "journal": "Clin Drug Investig",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "This interaction may be potentially hazardous in cancer patients for which these oral formulations should be contraindicated.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "24894153",
+    "doi": "10.1111/1750-3841.12500",
+    "title": "No influence of exogenous hyaluronan on the behavior of human cancer cells or endothelial cell capillary formation",
+    "first_author": "Seino S",
+    "year": 2014,
+    "journal": "J Food Sci",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Analysis using an in vivo imaging system revealed that tumor proliferation and metastasis were not greatly altered by HA administration.",
+    "funding_or_coi": "Mouse study; first author also worked at Kewpie, which makes hyaluronic acid"
+   },
+   {
+    "pmid": "35893598",
+    "doi": "10.3390/pathophysiology29030028",
+    "title": "Oral Preparation of Hyaluronic Acid, Chondroitin Sulfate, Curcumin, and Quercetin (Ialuril® Soft Gels) for the Prevention of LUTS after Intravesical Chemotherapy",
+    "first_author": "Manfredi C",
+    "year": 2022,
+    "journal": "Pathophysiology",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "Neither the pharmacokinetic profile of the administered compounds nor the oncological outcomes were evaluated",
+    "funding_or_coi": "Tested a branded mix with three other ingredients"
+   },
+   {
+    "pmid": "37736936",
+    "doi": "10.3390/clinpract13050100",
+    "title": "Effect of Oral High Molecular Weight Hyaluronic Acid (HMWHA), Alpha Lipoic Acid (ALA), Magnesium, Vitamin B6 and Vitamin D Supplementation in Pregnant Women: A Retrospective Observational Pilot Study",
+    "first_author": "Parente E",
+    "year": 2023,
+    "journal": "Clin Pract",
+    "type": "cohort",
+    "read": "full_text",
+    "finding_quote": "Although we did not record long-term data on the patients’ (mother and infant) outcomes, currently there is no reported scientific evidence showing harmful effects or contraindications",
+    "funding_or_coi": "One author works at Lo.Li Pharma, which makes the mix studied"
+   },
+   {
+    "pmid": "38337402",
+    "doi": "10.3390/jcm13030706",
+    "title": "The Association of High-Molecular-Weight Hyaluronic Acid (HMWHA), Alpha Lipoic Acid (ALA), Magnesium, Vitamin B6, and Vitamin D Improves Subchorionic Hematoma Resorption in Women with Threatened Miscarriage: A Pilot Clinical Study",
+    "first_author": "Porcaro G",
+    "year": 2024,
+    "journal": "J Clin Med",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "Therefore, other blinded studies with larger sample sizes will be useful to corroborate the reported evidence",
+    "funding_or_coi": "Tested a branded mix from Lo.Li Pharma"
+   },
+   {
+    "pmid": "39886281",
+    "doi": "10.31138/mjr.240724.oha",
+    "title": "Oral Hyaluronic Acid in Osteoarthritis and Low Back Pain: A Systematic Review",
+    "first_author": "de Carvalho JF",
+    "year": 2024,
+    "journal": "Mediterr J Rheumatol",
+    "type": "systematic review",
+    "read": "full_text",
+    "finding_quote": "Concerning outcome, 9/11 articles observed improvement in rheumatic diseases",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "It goes straight to your skin and joints",
+   "reality": "It doesn't. It's too big to absorb whole, so gut bacteria chop it into small pieces first. In mice, only about 0.2 percent of a dose became available to the body, and the researchers think any effect is indirect. How a pill would help skin isn't settled.",
+   "sources": [
+    {
+     "pmid": "37182970",
+     "doi": "10.1016/j.carbpol.2023.120880",
+     "title": "Molecular weight and gut microbiota determine the bioavailability of orally administered hyaluronic acid",
+     "first_author": "Šimek M",
+     "year": 2023,
+     "journal": "Carbohydr Polym",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The poor bioavailability (~0.2 %) of oral hyaluronan indicates that the mechanism of action is the result of the systematic regulatory function of hyaluronan or its metabolites rather than the direct effects",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26818459",
+     "doi": "10.1186/s12937-016-0128-2",
+     "title": "Oral hyaluronan relieves knee pain: a review",
+     "first_author": "Oe M",
+     "year": 2016,
+     "journal": "Nutr J",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "HA is not absorbed into the body as a high-molecular-weight polymer after ingestion.",
+     "funding_or_coi": "Written by Kewpie staff"
+    },
+    {
+     "pmid": "41422283",
+     "doi": "10.1038/s41598-025-32758-5",
+     "title": "Oral sodium hyaluronate improves skin hydration, barrier function and signs of aging: a randomized, double-blind, placebo-controlled trial in 150 healthy adults",
+     "first_author": "Dolečková I",
+     "year": 2025,
+     "journal": "Sci Rep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the vast majority (~97% of the administered dose) was degraded by gut microbiota into unsaturated oligosaccharides, primarily disaccharides",
+     "funding_or_coi": "Paid for by Contipro, which makes the hyaluronic acid tested; 6 of 7 authors work there"
+    }
+   ]
+  },
+  {
+   "claim": "A pill does what a knee shot does",
+   "reality": "Not shown. In a 60-person trial that put the two side by side, both groups had less pain after 3 months. But nobody got a dummy treatment, and the first pills also had boswellia in them, so it can't tell you what the hyaluronic acid did.",
+   "sources": [
+    {
+     "pmid": "27681813",
+     "doi": "10.1007/s12306-016-0428-x",
+     "title": "Clinical comparison of oral administration and viscosupplementation of hyaluronic acid (HA) in early knee osteoarthritis",
+     "first_author": "Ricci M",
+     "year": 2017,
+     "journal": "Musculoskelet Surg",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "AKSS of the patients in both groups was significantly increased by the treatment, and VAS score was significantly reduced.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It will plump your skin like filler",
+   "reality": "No. The biggest trial found cheeks about 10 percent moister on a skin meter, and people didn't notice it themselves. That isn't added volume.",
+   "sources": [
+    {
+     "pmid": "41422283",
+     "doi": "10.1038/s41598-025-32758-5",
+     "title": "Oral sodium hyaluronate improves skin hydration, barrier function and signs of aging: a randomized, double-blind, placebo-controlled trial in 150 healthy adults",
+     "first_author": "Dolečková I",
+     "year": 2025,
+     "journal": "Sci Rep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Although facial skin hydration significantly increased following oral SH supplementation, participants did not subjectively perceive this improvement, as indicated by questionnaire responses.",
+     "funding_or_coi": "Paid for by Contipro, which makes the hyaluronic acid tested; 6 of 7 authors work there"
+    }
+   ]
+  },
+  {
+   "claim": "Low molecular weight works better",
+   "reality": "Good for marketing, unproven in people. In one trial the smaller of two sizes did better for moisture, but the larger one kept skin looking more lustrous. The biggest trial used a very large size and still found a gain.",
+   "sources": [
+    {
+     "pmid": "25834304",
+     "doi": "10.3164/jcbn.14-81",
+     "title": "Ingestion of hyaluronans (molecular weights 800 k and 300 k) improves dry skin conditions: a randomized, double blind, controlled study",
+     "first_author": "Kawada C",
+     "year": 2015,
+     "journal": "J Clin Biochem Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The skin moisture content in the HA 300 k group was significantly higher than that in the placebo group 2 weeks after consumption ended (p<0.05).",
+     "funding_or_coi": "Run by staff of Kewpie, which makes the hyaluronic acid tested"
+    },
+    {
+     "pmid": "26236106",
+     "doi": "10.3164/jcbn.14-81_Erratum",
+     "title": "Erratum",
+     "first_author": "Kawada C",
+     "year": 2015,
+     "journal": "J Clin Biochem Nutr",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "the significant improvement in skin luster was maintained in the HA 800 k group 2 weeks after consumption ended",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41422283",
+     "doi": "10.1038/s41598-025-32758-5",
+     "title": "Oral sodium hyaluronate improves skin hydration, barrier function and signs of aging: a randomized, double-blind, placebo-controlled trial in 150 healthy adults",
+     "first_author": "Dolečková I",
+     "year": 2025,
+     "journal": "Sci Rep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Although facial skin hydration significantly increased following oral SH supplementation, participants did not subjectively perceive this improvement, as indicated by questionnaire responses.",
+     "funding_or_coi": "Paid for by Contipro, which makes the hyaluronic acid tested; 6 of 7 authors work there"
+    }
+   ]
+  },
+  {
+   "claim": "You need collagen and hyaluronic acid together",
+   "reality": "The trial that tested this found no bonus. Collagen with hyaluronic acid did no better than collagen without it over 16 weeks.",
+   "sources": [
+    {
+     "pmid": "38931263",
+     "doi": "10.3390/nu16121908",
+     "title": "The Effects of Dietary Supplementation with Collagen and Vitamin C and Their Combination with Hyaluronic Acid on Skin Density, Texture and Other Parameters: A Randomised, Double-Blind, Placebo-Controlled Trial",
+     "first_author": "Žmitek K",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "As no superior effects of the addition of HA to collagen were observed on the assessed skin parameters, we cannot confirm the ability of HA to further improve the effects observed with collagen supplementation.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Hyaluronic acid causes cancer",
+   "reality": "No study we found shows that. The worry comes from biology: hyaluronic acid can signal cells to grow. So a 2015 opinion paper said people with cancer shouldn't take it by mouth, and urged care with long-term use after cancer. In a 2014 test in mice with tumors, 4 weeks by mouth made little difference to growth or spread, though a maker helped run it. A 2009 safety review of cosmetics judged that it probably doesn't make cancer spread. We found no trial in people that checked, so ask your cancer doctor first.",
+   "sources": [
+    {
+     "pmid": "26410544",
+     "doi": "10.1007/s40261-015-0339-x",
+     "title": "Caution should be used in long-term treatment with oral compounds of hyaluronic acid in patients with a history of cancer",
+     "first_author": "Simone P",
+     "year": 2015,
+     "journal": "Clin Drug Investig",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "This interaction may be potentially hazardous in cancer patients for which these oral formulations should be contraindicated.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24894153",
+     "doi": "10.1111/1750-3841.12500",
+     "title": "No influence of exogenous hyaluronan on the behavior of human cancer cells or endothelial cell capillary formation",
+     "first_author": "Seino S",
+     "year": 2014,
+     "journal": "J Food Sci",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Analysis using an in vivo imaging system revealed that tumor proliferation and metastasis were not greatly altered by HA administration.",
+     "funding_or_coi": "Mouse study; first author also worked at Kewpie, which makes hyaluronic acid"
+    },
+    {
+     "pmid": "19636067",
+     "doi": "10.1177/1091581809337738",
+     "title": "Final report of the safety assessment of hyaluronic acid, potassium hyaluronate, and sodium hyaluronate",
+     "first_author": "Becker LC",
+     "year": 2009,
+     "journal": "Int J Toxicol",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Hyaluronic acid likely does not play a causal role in cancer metastasis; rather, increased expression of hyaluronic acid genes may be a consequence of metastatic growth.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [
+  {
+   "name": "Inflammation",
+   "why": "Already in the vocabulary. Two trials report lower inflammation markers (Nelson 2015, and Sinova 2026 in the same 150 people as Dolečková 2025). Too thin and too close to the makers for a row."
+  }
+ ],
+ "unsure": [
+  "Nobile 2025 (10.3390/cosmetics12020052) was only readable as an abstract, which reports that the pill plus cream group beat its placebo. The pill-only result comes from Table 2 of Dolečková 2025 (42 people, moisture +14.4%). If that table used the combined arm, take one benefit off both skin rows. Grades don't change.",
+  "Six older or Asian trials (Kajimoto 2001, Sato 2002, Sato 2007, Kim, Watanabe, and Yoshida 2009, which is the 300k arm of Kawada 2015 and counted once) are known only from reviews by Kewpie or Contipro staff. The two reviews differ on some of them: Kawada 2014 calls Sato 2002 and 2007 positive, Dolečková 2025 lists their moisture results as not significant. They are marked split. Kajimoto 2001 is marked none: its moisture gain was only before to after, and Dolečková 2025 lists +9.2%, not significant. Kawada 2014 does say a dermatologist's rating of dry skin beat placebo there.",
+  "Terashita 2011 (107 people) is left out: Kawada 2014 lists it as a mixture containing hyaluronic acid, at 37.52 mg a day and single-blind, while Dolečková 2025 lists it at 280 mg as pure and positive.",
+  "Montero-Vilchez 2025 (Dermial, 60 mg a day) is over 60% hyaluronic acid, over 5% sulfated glycosaminoglycans and over 5% collagen. That leaves at most about 21 mg of collagen, too little to explain a result by collagen trial doses, and it is the same kind of extract as the knee ones that count (Hyal-Joint also contains collagen). It found no moisture gain, so keeping it does not flatter the row. Without it: hydration 5 better, 4 mixed, 1 nothing; aging 6 better, 1 mixed, 5 nothing. C either way.",
+  "Kawada 2015 stays 'none' for Skin Aging: the elasticity meter and self-rated wrinkles did not beat placebo. Self-rated luster did (its 2015 erratum, PMID 26236106, says the two dose groups were swapped in that figure), but this row counts wrinkles, elasticity and texture. Marked split, the row would read 6 better, 3 mixed, 4 nothing. C either way.",
+  "Gao 2023 gives no comparison with placebo in the paper. The moisture result used here is Dolečková 2025's recalculation from the raw data (+21.6% at 200 mg, +6.9% and not significant at 100 mg).",
+  "Nelson 2015: the abstract says pain and function improved, and Oe 2016 confirms the comparison with placebo for pain and total score only. A correction exists (PMID 24985363) whose content could not be seen.",
+  "Wang 2025 states both a benefit over placebo and no between-group difference. Counted as split for pain and function.",
+  "Sato and Iwaso 2008 (Hyabest, Japanese) has no abstract, so its design and results are unknown and it is not counted.",
+  "Jensen 2015: the abstract describes chronic pain conditions; Oe 2016 calls the same people knee arthritis patients.",
+  "SAFETY: we found no trial of hyaluronic acid alone beyond 12 months, and that one had 60 people with 38 analyzed. Manfredi 2022 gave a mix containing 20 mg per capsule on and off for 13 months.",
+  "SAFETY: whether hyaluronic acid by mouth matters for people with cancer is untested. The page rests on one 2015 opinion paper, one 2014 mouse study co-run by Kewpie (both read as abstracts) and one cosmetic ingredient review from 2009. Two trials gave people with bladder or prostate cancer a mix containing it for bladder symptoms (Manfredi 2022, 34 people; the MISTIC trial 2021, 49 men, with bladder instillations too). The first says it did not evaluate cancer outcomes; the second was read as an abstract and reports urinary symptoms.",
+  "SAFETY: the review asked for 'no trials in pregnancy'. That is not true: Parente 2023 (250 pregnant women, looked back at records) and Porcaro 2024 (56 women with threatened miscarriage, randomized, open label) gave 200 mg a day in a mix with alpha lipoic acid, magnesium, vitamin B6 and vitamin D. Both favor the mix. They cannot show what hyaluronic acid did, so there is no row.",
+  "SAFETY: FDA GRAS notice GRN 976 (sodium hyaluronate from Bloomage) was withdrawn at the company's request in 2021. We only saw this in search results and could not open the FDA letter, so it is not on the page. Worth opening."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "oral hyaluronic acid or hyaluronan in title, randomized, skin or knee",
+   "results": 77
+  },
+  {
+   "tool": "PubMed",
+   "query": "\"oral hyaluronic acid\" and \"oral hyaluronan\" phrases",
+   "results": 60
+  },
+  {
+   "tool": "PubMed",
+   "query": "hyaluronic acid with nutraceutical, ingestion or capsule, randomized",
+   "results": 79
+  },
+  {
+   "tool": "PubMed",
+   "query": "Mobilee, Oralvisc, Hyal-Joint, chicken comb, ExceptionHYAL",
+   "results": 57
+  },
+  {
+   "tool": "PubMed",
+   "query": "oral hyaluronic acid meta-analysis or systematic review",
+   "results": 80
+  },
+  {
+   "tool": "PubMed",
+   "query": "oral hyaluronic acid wrinkles or hydration",
+   "results": 58
+  },
+  {
+   "tool": "PubMed",
+   "query": "oral hyaluronic acid with urinary infection, reflux, dry eye, sleep, strength, tendon or back pain",
+   "results": 26
+  },
+  {
+   "tool": "PubMed",
+   "query": "new trials, June 2025 to December 2026",
+   "results": 9
+  },
+  {
+   "tool": "PubMed",
+   "query": "oral hyaluronic acid and cancer or toxicity",
+   "results": 21
+  },
+  {
+   "tool": "PubMed",
+   "query": "swallowed hyaluronic acid and cancer, exogenous, supplement or dietary",
+   "results": 4
+  },
+  {
+   "tool": "PubMed",
+   "query": "oral hyaluronic acid, tumor growth or metastasis, mice or rats",
+   "results": 11
+  },
+  {
+   "tool": "PubMed",
+   "query": "oral hyaluronic acid trials in people with cancer",
+   "results": 3
+  },
+  {
+   "tool": "PubMed",
+   "query": "oral hyaluronic acid, 13 months to 2 years",
+   "results": 11
+  },
+  {
+   "tool": "PubMed",
+   "query": "oral hyaluronic acid with chondroitin and curcumin or quercetin",
+   "results": 6
+  },
+  {
+   "tool": "PubMed",
+   "query": "oral hyaluronic acid case reports of harm",
+   "results": 33
+  },
+  {
+   "tool": "PubMed",
+   "query": "oral hyaluronic acid drug interactions or pregnancy",
+   "results": 8
+  },
+  {
+   "tool": "PubMed",
+   "query": "swallowed hyaluronic acid in pregnancy, miscarriage, preterm birth or breastfeeding",
+   "results": 35
+  },
+  {
+   "tool": "PubMed",
+   "query": "oral hyaluronic acid 12 months or long term",
+   "results": 13
+  },
+  {
+   "tool": "PubMed",
+   "query": "oral hyaluronic acid compared with injection or filler",
+   "results": 4
+  },
+  {
+   "tool": "PubMed",
+   "query": "dry eye and oral hyaluronic acid",
+   "results": 3
+  },
+  {
+   "tool": "PubMed",
+   "query": "retracted papers on oral hyaluronic acid",
+   "results": 4
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "oral hyaluronic acid, 8 wordings at once",
+   "results": 309
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "oral hyaluronic acid trials, 7 more wordings",
+   "results": 329
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "EFSA opinions on hyaluronic acid and rooster comb extract",
+   "results": 11
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "oral hyaluronic acid safety and toxicology",
+   "results": 247
+  }
+ ]
+}

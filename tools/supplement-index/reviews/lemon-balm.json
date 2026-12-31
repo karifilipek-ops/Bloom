@@ -1,0 +1,394 @@
+{
+ "slug": "lemon-balm",
+ "reviewed": "2026-12-31",
+ "visitor_conclusion": "Lemon balm is a calming herb with a thin but real case for easier sleep and less anxiety if I am already stressed or unwell, and it reliably makes me less alert.",
+ "right_conclusion": false,
+ "blind_grades": [
+  {
+   "claim": "Anxiety",
+   "ours": "C",
+   "mine": "B",
+   "my_effect": "moderate",
+   "my_studies": 10,
+   "why_if_different": "I had B on 10 trials pointing one way. I accept C: the row's own count shows the two best-run healthy-adult trials found nothing, and ashwagandha's B rests on a pooled drop on a named scale, which lemon balm has not got."
+  },
+  {
+   "claim": "Stress",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 6,
+   "why_if_different": null
+  },
+  {
+   "claim": "Mood",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 5,
+   "why_if_different": null
+  },
+  {
+   "claim": "Sleep Quality",
+   "ours": "C",
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 7,
+   "why_if_different": "I had B. I accept C: the 3-point Pittsburgh figure comes from a trial whose baseline sleep differed between groups (p = 0.006), and the one trial with a device found total sleep time unchanged. See F5."
+  },
+  {
+   "claim": "Depression Symptoms",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 5,
+   "why_if_different": null
+  },
+  {
+   "claim": "Cognition",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 7,
+   "why_if_different": null
+  },
+  {
+   "claim": "Alertness",
+   "ours": "F",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 5,
+   "why_if_different": "Ours is F (direction worsens). I had mixed, which RUBRIC.md makes C: 2 of 4 counted trials worsened alertness at 600 and 900 mg, one improved it at 0.3 g and the largest (106 people, 300 mg) found nothing. I still lean C. See F1."
+  },
+  {
+   "claim": "PMS Symptoms",
+   "ours": "C",
+   "mine": "B",
+   "my_effect": "moderate",
+   "my_studies": 5,
+   "why_if_different": "I had B, counting the 2021 systematic review of 7 trials that the row does not cite. With only 2 trials counted, C is what the rubric gives. The review should still be named. See F4."
+  },
+  {
+   "claim": "Period Pain",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 3,
+   "why_if_different": null
+  },
+  {
+   "claim": "Heart Rhythm",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 2,
+   "why_if_different": null
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 6,
+   "why_if_different": null
+  },
+  {
+   "claim": "Triglycerides",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 5,
+   "why_if_different": null
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "trivial",
+   "my_studies": 5,
+   "why_if_different": null
+  },
+  {
+   "claim": "Blood Glucose",
+   "ours": "D",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 5,
+   "why_if_different": "I had C (mixed: 2 of 4 trials lower, 2 not). I accept D: the pooled analysis of 7 trials found no clear change, which the rubric calls `none`. But a second pooled analysis found HbA1c 0.35 points lower, so the 'no change when pooled' wording needs the caveat. See F7."
+  },
+  {
+   "claim": "Libido",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 1,
+   "why_if_different": null
+  },
+  {
+   "claim": "Liver Injury",
+   "ours": "Likely Safe",
+   "mine": "Likely Safe",
+   "my_effect": "none",
+   "my_studies": 5,
+   "why_if_different": null
+  },
+  {
+   "claim": "Thyroid Function",
+   "ours": "Unclear",
+   "mine": "Unclear",
+   "my_effect": "too_little_research",
+   "my_studies": 0,
+   "why_if_different": null
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "rows[alertness].grade / effect / direction, one_liner, Myths",
+   "problem": "F says the supplement makes alertness worse at the dose people take. The row's own four counted trials are 2 worse (600 mg and 900 mg single doses), 1 split (better on 0.3 g in yoghurt, more mental fatigue on 0.6 g) and 1 none - and the null is the largest trial (Mathews 2026, 106 people, 300 mg, alertness p = 0.63), closest to the page's own typical dose of 400 to 1000 mg a day. RUBRIC.md calls a real split `mixed` (C) and says a harm that shows up only above the usual dose is a Caution row, not an F. The only other Alertness F on the site, melatonin, rests on a pooled SMD of -0.74 in healthy adults; lemon balm has no pooled number at all, so the two are not held to the same standard.",
+   "fix": "Set effect `mixed`, direction `neutral`, grade C, and keep the sedation message where it already works (the myth, side_effects, the clinician line). If the F stays, it needs a pooled or dose-matched result at 300 to 600 mg, and the one_liner should stop calling the sedation a habit.",
+   "evidence_pmids": [
+    "12062586",
+    "15272110",
+    "25360512",
+    "41782777"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "rows[heart-rhythm].effect_number and sources[0] quote, visitor 'In real life' line",
+   "problem": "The page gives the palpitation comparison as 'P=0.0001 without a usable size'. The 2026 review the page itself cites read the full text and says p = 0.0001 is the active group's before-after comparison, that the endpoint between-group test was Mann-Whitney p = 0.01, and that the crude endpoint contrast was -0.39 episodes a week (95% CI -6.49 to 5.71). A usable size does exist and its interval crosses zero, so `moderate` cannot stand either.",
+   "fix": "Quote the endpoint p = 0.01 and the -0.39/week contrast with its interval, set effect `small`, and say in plain words that the difference between the groups is uncertain.",
+   "evidence_pmids": [
+    "25680840",
+    "43092965"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "high",
+   "where": "rows[heart-rhythm].studies / studies_basis, rows[period-pain].studies_basis",
+   "problem": "Both rows drop a controlled trial for having no placebo, while other rows on the same page count trials with an active or advice-only control: Kheirkhah 2021 (randomised, Holter-counted premature beats, lifestyle-advice control) is excluded from Heart Rhythm but counted as a benefit in Triglycerides and Blood Glucose, and Chehroudi 2017 against black tea is counted in Anxiety, Sleep and Depression. RUBRIC.md excludes trials with no placebo or control group; these have a control group.",
+   "fix": "Count Heart Rhythm as 2 studies with the open-label one marked, and apply the same test to the mefenamic-acid dysmenorrhea trial in Period Pain - count it or give the real reason, not 'no placebo group'.",
+   "evidence_pmids": [
+    "34309987",
+    "25680840"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "high",
+   "where": "rows[period-pain] and rows[pms-symptoms] sources and counter_evidence",
+   "problem": "A systematic review and meta-analysis devoted to exactly these two outcomes is missing: Mirghafourvand 2021, 7 trials, PMS severity SMD -0.93 with I2 = 0% and GRADE applied (DOI 10.2174/1573404817666210831165630). Period Pain also states 'No second placebo controlled trial has been published either way', but Mirabi 2018 (PMID 31011354, 90 students, placebo controlled) is a second placebo trial in dysmenorrhea - it measured bleeding and systemic symptoms, not pain severity. The stated reason for leaving it out, that it 'looks like the same group of students', is not in either paper: 2017 was 110 students at Zanjan, 2018 was 90 students with a different author group.",
+   "fix": "Cite the 2021 review in both rows, reconcile the counts with its 7 trials, and narrow the sentence to 'no second trial has measured pain severity against placebo'.",
+   "evidence_pmids": [
+    "31011354",
+    "29844788"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "rows[sleep-quality].effect_number and visitor 'In real life' line",
+   "problem": "The headline '3 points better on the 21 point Pittsburgh sleep score' comes from Bano 2023, where baseline PSQI differed between groups (p = 0.006, supplement group sleeping worse). The review the page cites says of that trial: 'The descriptive endpoint contrasts in Table S3 must therefore not be read as baseline-adjusted treatment effects.' The other trial with a PSQI contrast (Safari 2023) gives -0.50 points (95% CI -1.40 to 0.40).",
+   "fix": "Lead with the insomnia-score figure from the crossover trial, label the Pittsburgh figure as unadjusted and from a trial with unequal baselines, and drop 'the kind of change people notice' for it.",
+   "evidence_pmids": [
+    "37927585",
+    "43092965",
+    "37131158"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "rows[blood-pressure].effect_number and visitor 'In real life' line",
+   "problem": "Two problems in one row. 'roughly 5 to 8 mmHg' is a conversion of a standardised effect (-0.56) that no source gives, and the review the page cites warns against treating this literature's blood-pressure magnitudes as reliable mmHg effects. And 'the top number fell about 8 points more than in the control group' misreads Dehnayebi 2025: 8/4 mmHg is that group's own before-after fall; the abstract reports the between-group comparisons as significant without giving a size.",
+   "fix": "Give the pooled standardised effect without a mmHg gloss, and say the 8 mmHg is a before-after change.",
+   "evidence_pmids": [
+    "32614129",
+    "41101745",
+    "43092965"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "rows[ldl-cholesterol], rows[blood-glucose], rows[blood-pressure], rows[triglycerides] counter_evidence",
+   "problem": "A third pooled analysis is not named anywhere, and it disagrees with the page in both directions: Liao 2021 (4 trials, 244 people) reports LDL -11.33 mg/dL (95% CI -19.46 to -3.21), HbA1c -0.35% (-0.64 to -0.07), total cholesterol -7.55 mg/dL and SBP -0.89 mmHg (-1.69 to -0.09), with triglycerides and glucose not significant. The page says 'the two pooled analyses disagree', calls the LDL effect 'a few points', and states that pooling shows no clear change in HbA1c.",
+   "fix": "Name it, with its weak journal said plainly, and fix the three statements: three pooled analyses, an LDL estimate of about 11 mg/dL in one of them, and HbA1c lower in one pool and not the other.",
+   "evidence_pmids": [
+    "38575930",
+    "32614129"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "rows[liver-injury].counter_evidence and the visitor 'In real life' line",
+   "problem": "'A 2012 case report describes liver injury attributed to lemon balm in one older person' and 'The one case report in the medical literature is from 2012 and involved one person' are stated as fact, but the data file's own note says only the title of that report was available, so the attribution and the person's age were never read. Two PubMed searches here returned no such case report.",
+   "fix": "Drop the year, the age and the attribution, or cite the record that was actually opened. The LiverTox sentence alone carries the row.",
+   "evidence_pmids": [
+    "38381912"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "low",
+   "where": "rows[period-pain].effect vs its own 'In real life' and 'Why C' text",
+   "problem": "The header says Moderate; the body says 'A point of pain relief is noticeable but small'. The trial's second-cycle endpoint was 2.00 against 3.03 on a 10 cm scale (1.03 points, or 10 on a 0 to 100 scale) and the first cycle 2.79 against 3.49 (0.70), which sits right on the rubric's 10-point noticeable line rather than clearly past it.",
+   "fix": "Set effect `small` so the header and the body say the same thing.",
+   "evidence_pmids": [
+    "29844788"
+   ]
+  }
+ ],
+ "examine": [],
+ "overall": {
+  "accuracy": 7,
+  "clarity": 9,
+  "organization": 9,
+  "ready": "after fixes"
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "All the alertness trials were opened again: 2 worse (600 and 900 mg extract), 1 split, 3 no different, including the largest and Kennedy 2003, which neither the draft nor the review had counted. Now mixed, neutral, C, 6 trials, and the one-liner, myth and summary no longer say it dulls people.",
+   "evidence_pmids": [
+    "12062586",
+    "15272110",
+    "12888775",
+    "25360512",
+    "41782777",
+    "39458539"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "The number that fits is the end-of-trial gap between groups: 0.39 fewer a week (95% CI 6.49 fewer to 5.71 more), rank test P=0.01. P=0.0001 was a before-to-after result. Effect is now small.",
+   "evidence_pmids": [
+    "25680840",
+    "43092965"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "One rule for the whole page: any randomized trial with a real control group (placebo, ordinary drink, usual care or advice) counts; comparisons only with another active treatment don't. Heart Rhythm is 2 trials with the open-label one marked, and Rafieian-Kopaei 2018 now counts in Sleep. The mefenamic acid trial (Safdari 2016) stays out because its only comparison was a painkiller, and the row says so.",
+   "evidence_pmids": [
+    "34309987",
+    "25680840"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "partly",
+   "what": "The 2021 review is cited in both rows and the counter-evidence line is narrowed. Disputed: Mirabi 2017 and 2018 do look like one group, since both full texts give 620 screened, 304 with pain, 110 enrolled, 100 analyzed and identical ages. Akbarzadeh 2015 also does report a between-group test. The 7 pooled reports include a blend, active comparisons and overlapping reports, so PMS stays at 2 trials.",
+   "evidence_pmids": [
+    "29844788",
+    "31011354",
+    "26339667"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "The insomnia score from the crossover trial (6.8 against 9.7) now leads. The 3.1 point Pittsburgh gap is labeled unadjusted, with groups that slept differently at the start, and the 'change people notice' line is gone. Effect is now small.",
+   "evidence_pmids": [
+    "39683592",
+    "37927585",
+    "37131158",
+    "43092965"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "The converted 5 to 8 mmHg range and the 8 point before-to-after fall are gone. The row gives two pooled results, 0.89 mmHg and 0.56 standard deviations lower. The 15 point first-half gap in the crossover trial is shown with its high risk of bias.",
+   "evidence_pmids": [
+    "32614129",
+    "41101745",
+    "34766389",
+    "43092965"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Liao 2021 (DOI 10.12691/jfnr-9-7-5; 4 trials, 244 people) is cited or used in LDL, glucose, blood pressure and triglycerides. The LDL and HbA1c statements now give its figures.",
+   "evidence_pmids": [
+    "38575930",
+    "32614129"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "The 2012 record could only be seen as a title, so its details are off the page and it is only in the internal notes. A 2011 case report of a lavender and lemon balm tea (DOI 10.5262/tndt.2011.1002.15) was opened and is cited instead.",
+   "evidence_pmids": [
+    "38381912"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Period Pain is now small: 2.0 against 3.0 out of 10 in the second cycle and 2.8 against 3.5 in the first.",
+   "evidence_pmids": [
+    "29844788"
+   ]
+  },
+  {
+   "id": "Anxiety",
+   "action": "disputed",
+   "what": "Stays C. 13 trials (8 better, 1 split, 4 no different), serious bias concerns and low consistency give a C, and the reviewer accepts it.",
+   "evidence_pmids": [
+    "34449930",
+    "25360512",
+    "41782777"
+   ]
+  },
+  {
+   "id": "Sleep Quality",
+   "action": "disputed",
+   "what": "Stays C. 10 trials (8 better, 2 no different), but serious bias concerns cap it at C, and the reviewer accepts it.",
+   "evidence_pmids": [
+    "39683592",
+    "37927585",
+    "37131158"
+   ]
+  },
+  {
+   "id": "Alertness",
+   "action": "fixed",
+   "what": "F to C, mixed. See F1.",
+   "evidence_pmids": [
+    "12062586",
+    "15272110",
+    "12888775",
+    "25360512",
+    "41782777"
+   ]
+  },
+  {
+   "id": "PMS Symptoms",
+   "action": "disputed",
+   "what": "Stays C. Only 2 separate placebo trials of lemon balm alone could be confirmed, and fewer than 4 is a C. The reviewer accepts it.",
+   "evidence_pmids": [
+    "26339667"
+   ]
+  },
+  {
+   "id": "Blood Glucose",
+   "action": "disputed",
+   "what": "Stays D: both pooled analyses found no clear change in fasting sugar and half of the trials found nothing. The HbA1c drop in one of them is now stated.",
+   "evidence_pmids": [
+    "32614129",
+    "30548118",
+    "37131158"
+   ]
+  }
+ ]
+}

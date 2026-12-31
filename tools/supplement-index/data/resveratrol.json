@@ -1,0 +1,2868 @@
+{
+ "slug": "resveratrol",
+ "name": "Resveratrol",
+ "updated": "2026-12-31",
+ "rubric": "1.3",
+ "status": "reviewed",
+ "one_liner": "Helps arteries open a little wider. No proof it slows aging or helps you live longer, and it may blunt the gains from training.",
+ "rows": [
+  {
+   "id": "blood-flow",
+   "claim": "Blood Flow",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 9,
+   "studies_basis": "Counted by hand: placebo-controlled trials we found that measured how well arteries open up. The size comes from the artery-widening part of a 2022 review (Mohammadipoor): 8 comparisons, 603 people.",
+   "studies_min": true,
+   "counted_trials": [
+    {
+     "pmid": "20674311",
+     "who": "Wong 2011",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23743811",
+     "who": "Wong 2013",
+     "result": "benefit"
+    },
+    {
+     "pmid": "22240353",
+     "who": "Magyar 2012",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28604618",
+     "who": "van der Made 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "28329397",
+     "who": "Pollack 2017",
+     "result": "benefit"
+    },
+    {
+     "pmid": "37843843",
+     "who": "Gimblet 2024",
+     "result": "benefit"
+    },
+    {
+     "pmid": "29431520",
+     "who": "Marques 2018",
+     "result": "split"
+    },
+    {
+     "pmid": "32134713",
+     "who": "Ozemek 2020",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31429599",
+     "who": "Diaz 2020",
+     "result": "split"
+    }
+   ],
+   "participants": 239,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": "Tony's call (2026-12-31), from the grade review of the 38. The rules give a B. Don't move it back in a later check.",
+   "grade_reason": "Most of the trials point the same way, and two reviews agree. But a 2021 review that mixed in grape products found no clear change, every trial is small, four lasted three days or less, and one in overweight adults on 150 mg a day found nothing.",
+   "safety_label": null,
+   "effect_number": "How far an arm artery widens: +1.43 percentage points (95% CI 0.98 to 1.88), pooled. Best single trials: 7.7% vs 4.1% after one 270 mg dose; 23% better after 6 weeks of 75 mg. The trial with no effect: 2.9% vs 3.0% after 4 weeks of 150 mg. A 2021 review of resveratrol and other red wine compounds, 4 trials: 1.08 points lower (4.57 lower to 2.41 higher), not clear; without one outlier, 0.53 higher (1.29 lower to 2.34 higher).",
+   "real_life": "If your arm artery normally widens 5% when blood rushes through, it might widen about 6.4%. You won't feel that, and no trial shows it prevents heart attacks.",
+   "groups": [
+    {
+     "group": "Overweight adults",
+     "finding": "Two trials found arteries opened better. A third, on 150 mg a day for 4 weeks, found no change."
+    },
+    {
+     "group": "Diabetes with kidney disease",
+     "finding": "Arteries opened better after 6 weeks of 400 mg a day in 28 people."
+    },
+    {
+     "group": "Treated high blood pressure",
+     "finding": "One 300 mg dose helped women but not men."
+    },
+    {
+     "group": "Heart disease",
+     "finding": "In 10 patients, 3 days of it helped after bypass surgery but not after a procedure to open a blocked artery."
+    }
+   ],
+   "dose": "75 to 400 mg a day in most trials; the rest ranged from 10 to 3,000 mg",
+   "duration": "One dose up to 3 months",
+   "plain_english": "Resveratrol seems to help arteries relax and open a little wider. The trials are small, and nobody has shown that it leads to fewer heart problems.",
+   "sources": [
+    {
+     "pmid": "35833325",
+     "doi": "10.1002/ptr.7562",
+     "title": "Resveratrol supplementation efficiently improves endothelial health: A systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Mohammadipoor N",
+     "year": 2022,
+     "journal": "Phytother Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "resveratrol significantly change the concentrations of FMD (WMD: 1.43%; 95% CI: 0.98 to 1.88, p < .001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41987155",
+     "doi": "10.1186/s12937-026-01319-5",
+     "title": "Effects of resveratrol supplementation on multiple health outcomes: an umbrella review of systematic reviews and meta-analyses of randomized controlled trials.",
+     "first_author": "Sun JN",
+     "year": 2026,
+     "journal": "Nutr J",
+     "type": "umbrella review",
+     "read": "full_text",
+     "finding_quote": "Flow-mediated dilatation No limitation Mohammadipoor, 2022 [39] 8 (603)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31264084",
+     "doi": "10.1007/s40292-019-00324-6",
+     "title": "The Effects of Resveratrol Supplementation on Endothelial Function and Blood Pressures Among Patients with Metabolic Syndrome and Related Disorders: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Akbari M",
+     "year": 2019,
+     "journal": "High Blood Press Cardiovasc Prev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "resveratrol intervention significantly increased flow-mediated dilatation (FMD) levels (SMD 1.77; 95% CI 0.25, 3.29; P = 0.02",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20674311",
+     "doi": "10.1016/j.numecd.2010.03.003",
+     "title": "Acute resveratrol supplementation improves flow-mediated dilatation in overweight/obese individuals with mildly elevated blood pressure.",
+     "first_author": "Wong RH",
+     "year": 2011,
+     "journal": "Nutr Metab Cardiovasc Dis",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "increased from 4.1 ± 0.8% (placebo) to 7.7 ± 1.5% after 270 mg resveratrol",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23743811",
+     "doi": "10.1097/HJH.0b013e328362b9d6",
+     "title": "Chronic resveratrol consumption improves brachial flow-mediated dilatation in healthy obese adults.",
+     "first_author": "Wong RH",
+     "year": 2013,
+     "journal": "J Hypertens",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "resulted in a 23% increase in FMD compared with placebo (P=0.021, paired t-test)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22240353",
+     "doi": "10.3233/CH-2011-1424",
+     "title": "Cardioprotection by resveratrol: A human clinical trial in patients with stable coronary artery disease.",
+     "first_author": "Magyar K",
+     "year": 2012,
+     "journal": "Clin Hemorheol Microcirc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A significant improvement in endothelial function measured by FMD was also observed (p < 0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28329397",
+     "doi": "10.1093/gerona/glx041",
+     "title": "Resveratrol Improves Vascular Function and Mitochondrial Number but Not Glucose Metabolism in Older Adults.",
+     "first_author": "Pollack RM",
+     "year": 2017,
+     "journal": "J Gerontol A Biol Sci Med Sci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Fasting reactive hyperemia index improved with resveratrol (2.02 ± 0.2 vs 1.76 ± 0.02, p = .002).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37843843",
+     "doi": "10.2215/CJN.0000000000000337",
+     "title": "Effect of Resveratrol on Endothelial Function in Patients with CKD and Diabetes: A Randomized Controlled Trial.",
+     "first_author": "Gimblet CJ",
+     "year": 2024,
+     "journal": "Clin J Am Soc Nephrol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Resveratrol supplementation improved endothelial function in patients with CKD and diabetes.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32134713",
+     "doi": "10.1152/japplphysiol.00488.2019",
+     "title": "Effects of resveratrol or estradiol on postexercise endothelial function in estrogen-deficient postmenopausal women.",
+     "first_author": "Ozemek C",
+     "year": 2020,
+     "journal": "J Appl Physiol (1985)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Although resveratrol improved basal FMD, there was no apparent enhancement of FMD to acute exercise",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2021 review of resveratrol and other red wine compounds pooled 4 trials and found no clear change. A 4-week trial of 150 mg a day in 45 overweight adults found no change. In people on blood pressure medicine, one dose helped women but not men. In 10 heart patients, it helped after bypass surgery but not after a procedure to open a blocked artery.",
+   "counter_sources": [
+    {
+     "pmid": "28604618",
+     "doi": "10.3390/nu9060596",
+     "title": "Trans-Resveratrol Supplementation and Endothelial Function during the Fasting and Postprandial Phase: A Randomized Placebo-Controlled Trial in Overweight and Slightly Obese Participants.",
+     "first_author": "van der Made SM",
+     "year": 2017,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Compared with the placebo, trans-resveratrol did not affect fasting FMD (2.9 ± 1.4% vs. 3.0 ± 1.9%; p = 0.69).",
+     "funding_or_coi": "Capsules supplied by DSM Nutritional Products, which makes the resveratrol tested."
+    },
+    {
+     "pmid": "29431520",
+     "doi": "10.1080/10641963.2017.1288741",
+     "title": "Beneficial effects of acute trans-resveratrol supplementation in treated hypertensive patients with endothelial dysfunction.",
+     "first_author": "Marques BCAA",
+     "year": 2018,
+     "journal": "Clin Exp Hypertens",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "FMD was significantly increased in women (4.2 ± 0.5 vs 7.1 ± 1.3%, p = 0.026) but not in men",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31429599",
+     "doi": "10.1080/14017431.2019.1657584",
+     "title": "Acute resveratrol supplementation in coronary artery disease: towards patient stratification.",
+     "first_author": "Diaz M",
+     "year": 2020,
+     "journal": "Scand Cardiovasc J",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "RV improved FMD in patients who had undergone coronary artery bypass grafting (CABG; -1.4 vs. 5.0%; p = .004), but not in those who had undergone percutaneous coronary intervention",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32303823",
+     "doi": "10.1007/s00394-020-02247-8",
+     "title": "Fine wine or sour grapes? A systematic review and meta-analysis of the impact of red wine polyphenols on vascular health.",
+     "first_author": "Weaver SR",
+     "year": 2021,
+     "journal": "Eur J Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "No significant effects of RWP were seen in diastolic blood pressure or flow-mediated dilation (FMD) of the brachial artery.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "blood-glucose",
+   "claim": "Blood Glucose",
+   "type": "benefit",
+   "applies_to": "People with high blood sugar",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 15,
+   "studies_basis": "García-Martínez 2021: 15 results in people with type 2 diabetes. Another 17 results were in people without it.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Several reviews found a clear drop in type 2 diabetes, but others found none, and a careful 2020 review said there was too little good research to judge. Several of the trials weren't blinded.",
+   "safety_label": null,
+   "effect_number": "Fasting blood sugar in type 2 diabetes: 13.4 mg/dL lower (95% CI 5.6 to 21.1). Without diabetes: 0.2 higher (1.5 lower to 1.9 higher). HbA1c in type 2 diabetes: 0.22 points lower (0.04 to 0.40). Another review of 19 diabetes trials: 3.5 lower (12.5 lower to 5.4 higher), not clear. A 2022 review of 17 trials, 871 people with type 2 diabetes: 13.3 lower (4.0 to 22.7) at 500 mg a day or more. Another 2022 review: SMD -0.85 (-1.49 to -0.21), only in people with diabetes.",
+   "real_life": "With type 2 diabetes, a fasting reading of 150 mg/dL might come down to about 137, or might not move. If yours is normal, expect no change.",
+   "groups": [
+    {
+     "group": "Type 2 diabetes",
+     "finding": "About 13 mg/dL lower in two reviews, one of them only at 500 mg a day or more. No clear change in another."
+    },
+    {
+     "group": "No diabetes",
+     "finding": "No change across 17 results."
+    }
+   ],
+   "dose": "About 10 to 3,000 mg a day",
+   "duration": "4 weeks to 12 months",
+   "plain_english": "If your blood sugar is normal, don't expect a change. If you have type 2 diabetes, it may come down a little, but the reviews don't agree, and it doesn't replace your medicine. Tell your doctor before adding it, so your levels don't drop too low.",
+   "sources": [
+    {
+     "pmid": "33430470",
+     "doi": "10.3390/antiox10010069",
+     "title": "Hypoglycemic Effect of Resveratrol: A Systematic Review and Meta-Analysis.",
+     "first_author": "García-Martínez BI",
+     "year": 2021,
+     "journal": "Antioxidants (Basel)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "RV improves glucose and insulin levels in subjects with type 2 diabetes mellitus (T2DM) and aged 45-59 years",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34320173",
+     "doi": "10.1093/ajcn/nqab250",
+     "title": "The effects of resveratrol supplementation in patients with type 2 diabetes, metabolic syndrome, and nonalcoholic fatty liver disease: an umbrella review of meta-analyses of randomized controlled trials.",
+     "first_author": "Zeraattalab-Motlagh S",
+     "year": 2021,
+     "journal": "Am J Clin Nutr",
+     "type": "umbrella review",
+     "read": "abstract",
+     "finding_quote": "Current evidence does not support supplementation with resveratrol for the management of cardiometabolic risk factors in patients with T2D, MetS, and NAFLD.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33480264",
+     "doi": "10.1080/10408398.2021.1875980",
+     "title": "Resveratrol supplementation and type 2 diabetes: a systematic review and meta-analysis.",
+     "first_author": "Delpino FM",
+     "year": 2022,
+     "journal": "Crit Rev Food Sci Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "For fasting blood glucose, the results were significant only for individuals with diabetes [SMD: -0.85; CI 95%: -1.49, -0.21; p = 0.01",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34666902",
+     "doi": "10.1016/j.medcli.2021.06.028",
+     "title": "The effects of resveratrol on glycemic control and cardiometabolic parameters in patients with T2DM: A systematic review and meta-analysis.",
+     "first_author": "Abdelhaleem IA",
+     "year": 2022,
+     "journal": "Med Clin (Barc)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "resveratrol was superior to placebo on fasting blood glucose (FBG) and total cholesterol (TC) with doses ≥500mg",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2020 Cochrane review found no drop in fasting sugar in its small diabetes trials. A 2026 review of 10 earlier reviews found no clear effect on fasting sugar or HbA1c.",
+   "counter_sources": [
+    {
+     "pmid": "31978258",
+     "doi": "10.1002/14651858.CD011919.pub2",
+     "title": "Resveratrol for adults with type 2 diabetes mellitus.",
+     "first_author": "Jeyaraman MM",
+     "year": 2020,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Currently, research is insufficient for review authors to evaluate the safety and efficacy of resveratrol supplementation for treatment of adults with T2DM.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42268476",
+     "doi": "10.1007/s40199-026-00609-x",
+     "title": "The effects of resveratrol on glycemic indices and lipid profile in patients with type 2 diabetes: an umbrella review and meta-analysis.",
+     "first_author": "Ghalichi F",
+     "year": 2026,
+     "journal": "Daru",
+     "type": "umbrella review",
+     "read": "abstract",
+     "finding_quote": "resveratrol supplementation was not considered as a beneficial agent in declining glycemic indices and lipid profile in patients with T2DM",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35685602",
+     "doi": "10.1155/2022/9734738",
+     "title": "Effects of Resveratrol on Metabolic Indicators in Patients with Type 2 Diabetes: A Systematic Review and Meta-Analysis.",
+     "first_author": "Gu W",
+     "year": 2022,
+     "journal": "Int J Clin Pract",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "High-dose resveratrol can reduce fasting blood glucose in patients with type 2 diabetes",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "insulin-sensitivity",
+   "claim": "Insulin Sensitivity",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 26,
+   "studies_basis": "García-Martínez 2021: 26 trials that measured insulin resistance.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "A 2026 review found a clear improvement, but the largest set of trials in an earlier review did not. Any gain seems to be in people who already have type 2 diabetes.",
+   "safety_label": null,
+   "effect_number": "HOMA-IR, an insulin resistance score, in type 2 diabetes: 0.83 lower (95% CI 0.02 to 1.68). Without diabetes: 0.08 lower (0.33 lower to 0.17 higher), not clear. A 2026 review in obesity-related conditions: SMD -0.30 (-0.46 to -0.13).",
+   "real_life": "If your body already handles sugar well, you likely won't see any change on a blood test.",
+   "groups": [
+    {
+     "group": "Type 2 diabetes",
+     "finding": "A small improvement on average, only just clear of no effect."
+    },
+    {
+     "group": "No diabetes",
+     "finding": "No clear change."
+    },
+    {
+     "group": "After menopause",
+     "finding": "A 24-month trial in 125 women found a slight improvement on 75 mg twice a day."
+    }
+   ],
+   "dose": "About 10 to 3,000 mg a day",
+   "duration": "4 weeks to 12 months",
+   "plain_english": "It may help your body respond to insulin a bit better if you have type 2 diabetes. For everyone else, it does little or nothing.",
+   "sources": [
+    {
+     "pmid": "41760304",
+     "doi": "10.21873/invivo.14235",
+     "title": "Resveratrol Supplementation and its Potential Benefits in Obesity-related Non-communicable Diseases.",
+     "first_author": "Shen CY",
+     "year": 2026,
+     "journal": "In Vivo",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Resveratrol supplementation shows modest benefits on selected metabolic and inflammatory parameters but does not exert broad effects across all obesity-related NCD risk factors.",
+     "funding_or_coi": "Authors declare no conflicts."
+    },
+    {
+     "pmid": "33430470",
+     "doi": "10.3390/antiox10010069",
+     "title": "Hypoglycemic Effect of Resveratrol: A Systematic Review and Meta-Analysis.",
+     "first_author": "García-Martínez BI",
+     "year": 2021,
+     "journal": "Antioxidants (Basel)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "HOMA-IR does not exhibit significant changes after RV administration.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32900519",
+     "doi": "10.1016/j.clnu.2020.08.025",
+     "title": "Long-term effects of resveratrol on cognition, cerebrovascular function and cardio-metabolic markers in postmenopausal women: A 24-month randomised, double-blind, placebo-controlled, crossover study.",
+     "first_author": "Thaung Zaw JJ",
+     "year": 2021,
+     "journal": "Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "insulin resistance index (d = 0.102, P = 0.034)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Pooling every kind of adult, an earlier review found no clear change. A 6-week trial of 2 to 3 g a day in older adults with poor blood sugar control found none either.",
+   "counter_sources": [
+    {
+     "pmid": "33430470",
+     "doi": "10.3390/antiox10010069",
+     "title": "Hypoglycemic Effect of Resveratrol: A Systematic Review and Meta-Analysis.",
+     "first_author": "García-Martínez BI",
+     "year": 2021,
+     "journal": "Antioxidants (Basel)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "HOMA-IR does not exhibit significant changes after RV administration.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28329397",
+     "doi": "10.1093/gerona/glx041",
+     "title": "Resveratrol Improves Vascular Function and Mitochondrial Number but Not Glucose Metabolism in Older Adults.",
+     "first_author": "Pollack RM",
+     "year": 2017,
+     "journal": "J Gerontol A Biol Sci Med Sci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no changes in glucose tolerance, insulin sensitivity, weight, blood pressure, or lipid profile following resveratrol treatment.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "blood-pressure",
+   "claim": "Blood Pressure",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 17,
+   "studies_basis": "Fogacci 2019, which pooled 17 trials.",
+   "participants": 746,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Pooled across everyone, one review found no clear drop and two newer ones found a small drop, one of them only just clear. Two reviews report a big drop in diabetes, but in one it only appeared after two trials were taken out.",
+   "safety_label": null,
+   "effect_number": "Top number: 2.5 mmHg lower (95% CI 5.5 lower to 0.6 higher), not clear, 17 trials. Bottom number: 0.5 lower (2.2 lower to 1.3 higher). A 2021 review: 3.7 lower with resveratrol alone (0.0 to 7.3), 2.6 lower with all red wine compounds (0.4 to 4.8). A 2026 review in obesity-related conditions: SMD -0.24 (-0.42 to -0.06). Type 2 diabetes: 8.0 lower (5.3 to 10.6), after two trials were removed. Another 2022 review of type 2 diabetes: 7.9 lower (5.4 to 10.4).",
+   "real_life": "A reading of 140 might become 137 or 138. That's less than your pressure moves around in a normal day.",
+   "groups": [
+    {
+     "group": "Type 2 diabetes",
+     "finding": "About 8 points lower in two reviews. In one of them, that was only after it left out two trials."
+    },
+    {
+     "group": "Slightly high blood pressure",
+     "finding": "1,000 mg a day for 4 weeks worked no better than placebo."
+    },
+    {
+     "group": "Healthy young adults",
+     "finding": "In one 28-day trial, the bottom number went up."
+    }
+   ],
+   "dose": "8 to 3,000 mg a day; one review saw more effect at 300 mg or higher",
+   "duration": "10 days to 11 months",
+   "plain_english": "Resveratrol might lower blood pressure slightly, but the reviews don't agree. Don't count on it, and don't swap it for blood pressure medicine.",
+   "sources": [
+    {
+     "pmid": "29359958",
+     "doi": "10.1080/10408398.2017.1422480",
+     "title": "Effect of resveratrol on blood pressure: A systematic review and meta-analysis of randomized, controlled, clinical trials.",
+     "first_author": "Fogacci F",
+     "year": 2019,
+     "journal": "Crit Rev Food Sci Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Administration of resveratrol did not significantly affect neither systolic BP [weighted mean difference (WMD): -2.5 95% CI:(-5.5, 0.6) mmHg; p=0.116",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41760304",
+     "doi": "10.21873/invivo.14235",
+     "title": "Resveratrol Supplementation and its Potential Benefits in Obesity-related Non-communicable Diseases.",
+     "first_author": "Shen CY",
+     "year": 2026,
+     "journal": "In Vivo",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Resveratrol supplementation shows modest benefits on selected metabolic and inflammatory parameters",
+     "funding_or_coi": "Authors declare no conflicts."
+    },
+    {
+     "pmid": "35685602",
+     "doi": "10.1155/2022/9734738",
+     "title": "Effects of Resveratrol on Metabolic Indicators in Patients with Type 2 Diabetes: A Systematic Review and Meta-Analysis.",
+     "first_author": "Gu W",
+     "year": 2022,
+     "journal": "Int J Clin Pract",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "resveratrol reduced systolic blood pressure (WMD: -7.97 mmHg, 95% CI: -10.63, -5.31; P < 0.00001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34666902",
+     "doi": "10.1016/j.medcli.2021.06.028",
+     "title": "The effects of resveratrol on glycemic control and cardiometabolic parameters in patients with T2DM: A systematic review and meta-analysis.",
+     "first_author": "Abdelhaleem IA",
+     "year": 2022,
+     "journal": "Med Clin (Barc)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "systolic blood pressure {MD: -7.91, 95%CI [-10.44, -5.37], P<0.00001}",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32303823",
+     "doi": "10.1007/s00394-020-02247-8",
+     "title": "Fine wine or sour grapes? A systematic review and meta-analysis of the impact of red wine polyphenols on vascular health.",
+     "first_author": "Weaver SR",
+     "year": 2021,
+     "journal": "Eur J Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "with a greater improvement in pure-resveratrol studies alone (- 3.7 mmHg, 95% CI: [- 7.3, - 0.0])",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2025 trial in people with slightly high blood pressure found no gain over placebo, and one trial in healthy young adults saw the bottom number rise.",
+   "counter_sources": [
+    {
+     "pmid": "40854984",
+     "doi": "10.1038/s41598-025-17305-6",
+     "title": "Preliminary, randomized, double-blinded, placebo-controlled cross-over study with resveratrol in hypertensive patients.",
+     "first_author": "Shafiei E",
+     "year": 2025,
+     "journal": "Sci Rep",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "does not significantly lower blood pressure in pre-hypertension or stage 1 hypertension patients",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26344014",
+     "doi": "10.1017/S0007114515003037",
+     "title": "The effects of chronic trans-resveratrol supplementation on aspects of cognitive function, mood, sleep, health and cerebral blood flow in healthy, young humans.",
+     "first_author": "Wightman EL",
+     "year": 2015,
+     "journal": "Br J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "significantly increased diastolic blood pressure on day 28",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31264084",
+     "doi": "10.1007/s40292-019-00324-6",
+     "title": "The Effects of Resveratrol Supplementation on Endothelial Function and Blood Pressures Among Patients with Metabolic Syndrome and Related Disorders: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Akbari M",
+     "year": 2019,
+     "journal": "High Blood Press Cardiovasc Prev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "resveratrol supplements did not affect systolic blood pressure (SBP)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "ldl-cholesterol",
+   "claim": "LDL Cholesterol",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 15,
+   "studies_basis": "Cao 2022: 15 of its 17 trials measured LDL.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "The average drop is small and only just clear of no effect, and another large review found none. At 1,000 mg a day, one careful trial found LDL went up.",
+   "safety_label": null,
+   "effect_number": "LDL: 5.7 mg/dL lower (95% CI 0.3 to 11.1). Under 500 mg a day: 11.2 lower. 500 mg or more: 2.4 higher, not clear. Review of reviews: SMD -0.16 (-0.40 to 0.07), not clear.",
+   "real_life": "An LDL of 130 might drop to about 124. That won't change what your doctor tells you.",
+   "groups": [
+    {
+     "group": "Under 500 mg a day",
+     "finding": "LDL fell by about 11 mg/dL."
+    },
+    {
+     "group": "500 mg a day or more",
+     "finding": "No clear drop."
+    },
+    {
+     "group": "Men with belly fat and high blood sugar or pressure",
+     "finding": "1,000 mg a day for 16 weeks raised LDL compared with placebo."
+    }
+   ],
+   "dose": "Under 500 mg a day did better than more",
+   "duration": "4 weeks to 12 months",
+   "plain_english": "Any drop in LDL is small, and large doses may push it the wrong way. If your LDL is high, this isn't the fix.",
+   "sources": [
+    {
+     "pmid": "36145131",
+     "doi": "10.3390/nu14183755",
+     "title": "The Effect of Resveratrol on Blood Lipid Profile: A Dose-Response Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Cao X",
+     "year": 2022,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "low-density lipoprotein cholesterol (LDL-C) (mean difference = −5.69; 95%CI: −11.07, −0.31, p = 0.038)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41760304",
+     "doi": "10.21873/invivo.14235",
+     "title": "Resveratrol Supplementation and its Potential Benefits in Obesity-related Non-communicable Diseases.",
+     "first_author": "Shen CY",
+     "year": 2026,
+     "journal": "In Vivo",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Resveratrol supplementation shows modest benefits on selected metabolic and inflammatory parameters",
+     "funding_or_coi": "Authors declare no conflicts."
+    }
+   ],
+   "counter_evidence": "A 2024 review of reviews found no clear effect on LDL. A 16-week trial found that 1,000 mg a day raised it.",
+   "counter_sources": [
+    {
+     "pmid": "39255906",
+     "doi": "10.1016/j.prostaglandins.2024.106903",
+     "title": "Efficacy of resveratrol supplementation on lipid profile parameters: An umbrella of meta-analysis.",
+     "first_author": "Li Z",
+     "year": 2024,
+     "journal": "Prostaglandins Other Lipid Mediat",
+     "type": "umbrella review",
+     "read": "abstract",
+     "finding_quote": "these significant decreases are not clinically important",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28182820",
+     "doi": "10.1210/jc.2016-2160",
+     "title": "No Beneficial Effects of Resveratrol on the Metabolic Syndrome: A Randomized Placebo-Controlled Clinical Trial.",
+     "first_author": "Kjær TN",
+     "year": 2017,
+     "journal": "J Clin Endocrinol Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "On the contrary, RSVhigh significantly increased total cholesterol, LDL cholesterol, and fructosamine levels compared with placebo.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "triglycerides",
+   "claim": "Triglycerides",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "trivial",
+   "direction": "improves",
+   "studies": 17,
+   "studies_basis": "Cao 2022, which pooled 17 trials.",
+   "participants": 968,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "The drop shows up in several reviews, but it's too small to matter for your health.",
+   "safety_label": null,
+   "effect_number": "Triglycerides: 8.6 mg/dL lower (95% CI 4.8 to 12.4). Review of reviews: SMD -0.14 (-0.24 to -0.03). Type 2 diabetes: 4.5 lower (24.2 lower to 15.3 higher), not clear.",
+   "real_life": "A reading of 180 might become about 171. Both are still too high.",
+   "groups": [
+    {
+     "group": "Type 2 diabetes",
+     "finding": "No clear change."
+    }
+   ],
+   "dose": "About 10 to 3,000 mg a day",
+   "duration": "4 weeks to 12 months",
+   "plain_english": "Triglycerides may dip a little, but not enough to care about. It isn't a reason to take resveratrol.",
+   "sources": [
+    {
+     "pmid": "36145131",
+     "doi": "10.3390/nu14183755",
+     "title": "The Effect of Resveratrol on Blood Lipid Profile: A Dose-Response Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Cao X",
+     "year": 2022,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "suggest that resveratrol may be beneficial to reduce TC, TG, and LDL-C levels in the blood",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39255906",
+     "doi": "10.1016/j.prostaglandins.2024.106903",
+     "title": "Efficacy of resveratrol supplementation on lipid profile parameters: An umbrella of meta-analysis.",
+     "first_author": "Li Z",
+     "year": 2024,
+     "journal": "Prostaglandins Other Lipid Mediat",
+     "type": "umbrella review",
+     "read": "abstract",
+     "finding_quote": "these significant decreases are not clinically important",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Triglycerides rose slightly in a small 4-week trial of healthy inactive adults. In type 2 diabetes there was no clear change.",
+   "counter_sources": [
+    {
+     "pmid": "25051174",
+     "doi": "10.1139/apnm-2013-0547",
+     "title": "Effect of resveratrol on exercise capacity: a randomized placebo-controlled crossover pilot study.",
+     "first_author": "Voduc N",
+     "year": 2014,
+     "journal": "Appl Physiol Nutr Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "small but statistically significant increases in liver enzymes, total cholesterol, and triglycerides were observed",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35685602",
+     "doi": "10.1155/2022/9734738",
+     "title": "Effects of Resveratrol on Metabolic Indicators in Patients with Type 2 Diabetes: A Systematic Review and Meta-Analysis.",
+     "first_author": "Gu W",
+     "year": 2022,
+     "journal": "Int J Clin Pract",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "triglyceride levels (WMD: -4.49 mg/dL, 95% CI: -24.23, 15.25; P=0.66)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "inflammation",
+   "claim": "Inflammation",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 35,
+   "studies_basis": "Gorabi 2021, which pooled 35 trials that measured C-reactive protein, a blood marker of inflammation.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Reviews agree that the blood marker drops, but only slightly. Newer pooled results put it below the size that matters, and other markers didn't clearly change.",
+   "safety_label": null,
+   "effect_number": "C-reactive protein, high-sensitivity test: 0.40 mg/L lower (95% CI 0.09 to 0.70), 24 trials. Standard test: 0.31 lower (0.15 to 0.47), 11 trials. A 2026 review of 25 trials: SMD -0.18 (-0.33 to -0.03). IL-6 and TNF-alpha: no clear change.",
+   "real_life": "A blood marker of 3.0 might fall to about 2.6. You wouldn't feel any different.",
+   "groups": [
+    {
+     "group": "Men with belly fat and high blood sugar or pressure",
+     "finding": "No change after 16 weeks on 150 or 1,000 mg a day."
+    }
+   ],
+   "dose": "8 to 1,000 mg a day",
+   "duration": "4 to 48 weeks; 10 weeks or longer looked better",
+   "plain_english": "It nudges one blood marker of inflammation down a bit, mostly in people with a health condition. That doesn't mean you'll feel better or get sick less.",
+   "sources": [
+    {
+     "pmid": "34472150",
+     "doi": "10.1002/ptr.7262",
+     "title": "Effect of resveratrol on C-reactive protein: An updated meta-analysis of randomized controlled trials.",
+     "first_author": "Gorabi AM",
+     "year": 2021,
+     "journal": "Phytother Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "resveratrol supplementation significantly reduced the hs-CRP (MWD = -0.40 mg/L; 95% CI: -0.70 to -0.09 mg/L; p = .01)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42891800",
+     "doi": "10.1007/s10787-026-02424-x",
+     "title": "Effects of resveratrol supplementation on inflammatory and oxidative stress biomarkers in metabolic disorders: a systematic review and dose-response meta‑analysis of randomized controlled trials.",
+     "first_author": "Rahmati S",
+     "year": 2026,
+     "journal": "Inflammopharmacology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "RSV supplementation is associated with a modest reduction in CRP, supported by TSA; however, effects on other inflammatory and oxidative stress biomarkers were null or inconclusive.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 16-week trial in 74 men found no drop in inflammation at either 150 or 1,000 mg a day.",
+   "counter_sources": [
+    {
+     "pmid": "28182820",
+     "doi": "10.1210/jc.2016-2160",
+     "title": "No Beneficial Effects of Resveratrol on the Metabolic Syndrome: A Randomized Placebo-Controlled Clinical Trial.",
+     "first_author": "Kjær TN",
+     "year": 2017,
+     "journal": "J Clin Endocrinol Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "RSV treatment did not improve inflammatory status, glucose homeostasis, blood pressure, or hepatic lipid content in middle-aged men with MetS.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "body-weight",
+   "claim": "Body Weight",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 23,
+   "studies_basis": "Setayesh 2026, which pooled 23 trials in people with overweight or obesity.",
+   "participants": 1005,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "The newest review of 23 trials found no clear change in weight or body fat. An older review found about 1 pound.",
+   "safety_label": null,
+   "effect_number": "Weight: 1.42 kg lower (95% CI 3.19 lower to 0.35 higher), not clear. Fat mass: 0.47 kg higher (1.75 lower to 2.69 higher), not clear. Waist: 1.9 cm smaller (0.8 to 3.1). Older review, 28 trials: 0.51 kg lower (0.09 to 0.94).",
+   "real_life": "The one clear change was about three quarters of an inch off the waist, with no clear loss of weight or fat.",
+   "groups": [
+    {
+     "group": "Overweight or obese",
+     "finding": "No clear loss of weight or body fat."
+    }
+   ],
+   "dose": "Up to 3,000 mg a day",
+   "duration": "3 to 26 weeks in earlier reviews",
+   "plain_english": "It won't help you lose weight. Pooled trials show no clear drop on the scale and no loss of body fat.",
+   "sources": [
+    {
+     "pmid": "41455817",
+     "doi": "10.1038/s41366-025-01994-0",
+     "title": "The effect of resveratrol supplementation on anthropometric indices, adiponectin and leptin levels in individuals with overweight and obesity: a graded, systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Setayesh A",
+     "year": 2026,
+     "journal": "Int J Obes (Lond)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Resveratrol supplementation did not significantly affect body weight (WMD: -1.42 kg; 95% CI: -3.19, 0.35; P = 0.117)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41760304",
+     "doi": "10.21873/invivo.14235",
+     "title": "Resveratrol Supplementation and its Potential Benefits in Obesity-related Non-communicable Diseases.",
+     "first_author": "Shen CY",
+     "year": 2026,
+     "journal": "In Vivo",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "No consistent changes were observed for high-density lipoprotein (HDL) cholesterol, body weight (BW), body mass index (BMI), fat mass",
+     "funding_or_coi": "Authors declare no conflicts."
+    }
+   ],
+   "counter_evidence": "An older review of 28 trials found about 1 pound lost, and the newest one found a slightly smaller waist.",
+   "counter_sources": [
+    {
+     "pmid": "30515938",
+     "doi": "10.1111/obr.12775",
+     "title": "Resveratrol supplementation significantly influences obesity measures: a systematic review and dose-response meta-analysis of randomized controlled trials.",
+     "first_author": "Mousavi SM",
+     "year": 2019,
+     "journal": "Obes Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "resveratrol supplementation has beneficial effects to reduce BW, BMI and WC, but not FM",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "cognition",
+   "claim": "Cognition",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 9,
+   "studies_basis": "Counted by hand: placebo-controlled trials we found of resveratrol without other active ingredients, in people not diagnosed with memory problems. Three of them tested a single dose.",
+   "counted_trials": [
+    {
+     "pmid": "32900519",
+     "who": "Thaung Zaw 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28054939",
+     "who": "Evans 2017",
+     "result": "benefit"
+    },
+    {
+     "pmid": "27420093",
+     "who": "Wong 2016",
+     "result": "split"
+    },
+    {
+     "pmid": "29583015",
+     "who": "Anton 2018",
+     "result": "split"
+    },
+    {
+     "pmid": "29548848",
+     "who": "Huhn 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "26344014",
+     "who": "Wightman 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "24804871",
+     "who": "Wightman 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "23743811",
+     "who": "Wong 2013",
+     "result": "none"
+    },
+    {
+     "pmid": "20357044",
+     "who": "Kennedy 2010",
+     "result": "none"
+    }
+   ],
+   "participants": 466,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Two trials in women past menopause found better thinking, and both came from the same research team. Most of the others found nothing, and two reviews found no overall effect. The D follows Examine's rating.",
+   "safety_label": null,
+   "effect_number": "Women past menopause: overall thinking score better by a standardized 0.17 (p = 0.005) over 12 months, 125 women, and better after 14 weeks (p = 0.020), 80 women. Five trials: no clear effect. No reliable pooled number.",
+   "real_life": "Even in the best trial, the gain was too small for most people to notice day to day.",
+   "groups": [
+    {
+     "group": "Women past menopause",
+     "finding": "Slightly better scores on 75 mg twice a day. The longest trial ran 24 months, with 12 months on resveratrol."
+    },
+    {
+     "group": "Healthy young adults",
+     "finding": "No useful effect after one dose or 28 days."
+    },
+    {
+     "group": "Older adults",
+     "finding": "One 6-month trial found nothing. A 90-day pilot found faster scores on one test, at 1,000 mg only."
+    },
+    {
+     "group": "Alzheimer's disease",
+     "finding": "In two year-long trials, of 119 and 30 people, brain volume shrank faster on resveratrol than on placebo. Nobody knows yet what that means."
+    }
+   ],
+   "dose": "75 mg twice a day in the trials that worked",
+   "duration": "14 weeks to 12 months in the trials that worked",
+   "plain_english": "Don't count on it for a sharper mind. Two trials from one team found better thinking in women past menopause, but most of the others found nothing. Don't take it for Alzheimer's: in two trials, brain volume shrank faster on resveratrol than on placebo.",
+   "sources": [
+    {
+     "pmid": "32900519",
+     "doi": "10.1016/j.clnu.2020.08.025",
+     "title": "Long-term effects of resveratrol on cognition, cerebrovascular function and cardio-metabolic markers in postmenopausal women: A 24-month randomised, double-blind, placebo-controlled, crossover study.",
+     "first_author": "Thaung Zaw JJ",
+     "year": 2021,
+     "journal": "Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "resveratrol supplementation resulted a significant 33% improvement in overall cognitive performance (Cohen's d = 0.170, P = 0.005)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28054939",
+     "doi": "10.3390/nu9010027",
+     "title": "Effects of Resveratrol on Cognitive Performance, Mood and Cerebrovascular Function in Post-Menopausal Women; A 14-Week Randomised Placebo-Controlled Intervention Trial.",
+     "first_author": "Evans HM",
+     "year": 2017,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Significant improvements were observed in the performance of cognitive tasks in the domain of verbal memory (p = 0.041) and in overall cognitive performance (p = 0.020)",
+     "funding_or_coi": "Capsules supplied by DSM Nutritional Products, which makes the resveratrol tested."
+    },
+    {
+     "pmid": "27420093",
+     "doi": "10.3390/nu8070425",
+     "title": "Acute Resveratrol Consumption Improves Neurovascular Coupling Capacity in Adults with Type 2 Diabetes Mellitus.",
+     "first_author": "Wong RH",
+     "year": 2016,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Enhanced performance on the multi-tasking test battery was also evident following 75 mg and 300 mg of resveratrol.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29583015",
+     "doi": "10.1089/acm.2017.0398",
+     "title": "Effects of 90 Days of Resveratrol Supplementation on Cognitive Function in Elders: A Pilot Study.",
+     "first_author": "Anton SD",
+     "year": 2018,
+     "journal": "J Altern Complement Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "selectively improves psychomotor speed but does not significantly affect other domains of cognitive function in older adults",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two reviews found no overall effect on thinking, and trials in young adults and in healthy older adults came up empty. In Alzheimer's and milder memory problems, a 2026 review of 6 trials found no clear gain on the main thinking test in any of them.",
+   "counter_sources": [
+    {
+     "pmid": "33303422",
+     "doi": "10.1016/j.arr.2020.101199",
+     "title": "Resveratrol: A \"miracle\" drug in neuropsychiatry or a cognitive enhancer for mice only? A systematic review and meta-analysis.",
+     "first_author": "Khorshidi F",
+     "year": 2021,
+     "journal": "Ageing Res Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The effects, if any, of resveratrol on human cognition are likely to be small.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40771919",
+     "doi": "10.3389/fphar.2025.1588284",
+     "title": "Effects of resveratrol on postmenopausal women: a systematic review and meta-analysis.",
+     "first_author": "Wu W",
+     "year": 2025,
+     "journal": "Front Pharmacol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "no significant effects were observed on cognition and memory",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29548848",
+     "doi": "10.1016/j.neuroimage.2018.03.023",
+     "title": "Effects of resveratrol on memory performance, hippocampus connectivity and microstructure in older adults - A randomized controlled trial.",
+     "first_author": "Huhn S",
+     "year": 2018,
+     "journal": "Neuroimage",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "failed to show significant improvements in verbal memory after 6 months of resveratrol in healthy elderly with a wide BMI range",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26344014",
+     "doi": "10.1017/S0007114515003037",
+     "title": "The effects of chronic trans-resveratrol supplementation on aspects of cognitive function, mood, sleep, health and cerebral blood flow in healthy, young humans.",
+     "first_author": "Wightman EL",
+     "year": 2015,
+     "journal": "Br J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the lack of interpretable cognitive effects",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24804871",
+     "doi": "10.1017/S0007114514000737",
+     "title": "Effects of resveratrol alone or in combination with piperine on cerebral blood flow parameters and cognitive performance in human subjects: a randomised, double-blind, placebo-controlled, cross-over investigation.",
+     "first_author": "Wightman EL",
+     "year": 2014,
+     "journal": "Br J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Cognitive function, mood and blood pressure were not affected.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23743811",
+     "doi": "10.1097/HJH.0b013e328362b9d6",
+     "title": "Chronic resveratrol consumption improves brachial flow-mediated dilatation in healthy obese adults.",
+     "first_author": "Wong RH",
+     "year": 2013,
+     "journal": "J Hypertens",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "all components of the Stroop Color-Word Test were unaffected by chronic resveratrol supplementation",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20357044",
+     "doi": "10.3945/ajcn.2009.28641",
+     "title": "Effects of resveratrol on cerebral blood flow variables and cognitive performance in humans: a double-blind, placebo-controlled, crossover investigation.",
+     "first_author": "Kennedy DO",
+     "year": 2010,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Cognitive function was not affected.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26362286",
+     "doi": "10.1212/WNL.0000000000002035",
+     "title": "A randomized, double-blind, placebo-controlled trial of resveratrol for Alzheimer disease.",
+     "first_author": "Turner RS",
+     "year": 2015,
+     "journal": "Neurology",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Brain volume loss was increased by resveratrol treatment compared to placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43245188",
+     "doi": "10.1097/MD.0000000000051994",
+     "title": "Resveratrol and biomarker, cognitive, and neuroimaging outcomes in Alzheimer's disease, mild cognitive impairment, and mild cognitive decline: A systematic review.",
+     "first_author": "Aldoosery L",
+     "year": 2026,
+     "journal": "Medicine (Baltimore)",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "Two trials reported greater brain-volume loss with RV, of uncertain cause and significance.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "memory",
+   "claim": "Memory",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 6,
+   "studies_basis": "Sánchez-Nieto 2023, which pooled 6 trials in older adults.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Pooled together, 6 trials in older adults found no clear change in any kind of memory. A few single trials found small gains.",
+   "safety_label": null,
+   "effect_number": "Remembering right away: SMD 0.56 (95% CI -0.20 to 1.31), not clear. Holding things in mind: SMD -0.21 (-0.74 to 0.32), not clear. A wider review that included mixes with other ingredients: SMD 0.20 (0.03 to 0.36) for holding things in mind, 4 trials.",
+   "real_life": "You're unlikely to notice any difference in how well you remember names or lists.",
+   "groups": [
+    {
+     "group": "Older adults",
+     "finding": "No clear change after 6 months in a trial of 60 people."
+    },
+    {
+     "group": "Women past menopause",
+     "finding": "One 14-week trial found better memory for words."
+    }
+   ],
+   "dose": "72 to 1,000 mg a day",
+   "duration": "12 to 26 weeks",
+   "plain_english": "Resveratrol hasn't clearly improved memory. One small trial in women past menopause found a gain, but the pooled trials in older adults did not.",
+   "sources": [
+    {
+     "pmid": "37522434",
+     "doi": "10.20960/nh.04479",
+     "title": "[Effect of resveratrol on cognitive functions in older adults: a systematic review and meta-analysis].",
+     "first_author": "Sánchez-Nieto JM",
+     "year": 2023,
+     "journal": "Nutr Hosp",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "our results suggest that resveratrol does not have an effect on cognitive functions in older adults",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29548848",
+     "doi": "10.1016/j.neuroimage.2018.03.023",
+     "title": "Effects of resveratrol on memory performance, hippocampus connectivity and microstructure in older adults - A randomized controlled trial.",
+     "first_author": "Huhn S",
+     "year": 2018,
+     "journal": "Neuroimage",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "failed to show significant improvements in verbal memory after 6 months of resveratrol in healthy elderly with a wide BMI range",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A small trial of resveratrol mixed with quercetin found older adults remembered more words. A 14-week trial in women past menopause also found a gain.",
+   "counter_sources": [
+    {
+     "pmid": "24899709",
+     "doi": "10.1523/JNEUROSCI.0385-14.2014",
+     "title": "Effects of resveratrol on memory performance, hippocampal functional connectivity, and glucose metabolism in healthy older adults.",
+     "first_author": "Witte AV",
+     "year": 2014,
+     "journal": "J Neurosci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "significant effect of resveratrol on retention of words over 30 min compared with placebo (p = 0.038)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28054939",
+     "doi": "10.3390/nu9010027",
+     "title": "Effects of Resveratrol on Cognitive Performance, Mood and Cerebrovascular Function in Post-Menopausal Women; A 14-Week Randomised Placebo-Controlled Intervention Trial.",
+     "first_author": "Evans HM",
+     "year": 2017,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Significant improvements were observed in the performance of cognitive tasks in the domain of verbal memory (p = 0.041)",
+     "funding_or_coi": "Capsules supplied by DSM Nutritional Products, which makes the resveratrol tested."
+    }
+   ]
+  },
+  {
+   "id": "bone-density",
+   "claim": "Bone Density",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 3,
+   "studies_basis": "Counted by hand: the 3 placebo-controlled trials we found that measured bone density.",
+   "counted_trials": [
+    {
+     "pmid": "32564438",
+     "who": "Wong 2020",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30237505",
+     "who": "Bo 2018",
+     "result": "split"
+    },
+    {
+     "pmid": "25322274",
+     "who": "Ornstrup 2014",
+     "result": "split"
+    }
+   ],
+   "participants": 391,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Any gain is small. All 3 trials found a gain somewhere, but at different bones and different doses. A review that pooled the trials found no clear change.",
+   "safety_label": null,
+   "effect_number": "Women past menopause, 12 months: spine +0.016 g/cm² (about 1.5%), hip neck +0.005 g/cm². Type 2 diabetes, 500 mg for 6 months: whole body +0.01 vs -0.03 g/cm² on placebo. Obese men, 1,000 mg: spine +2.6% on one kind of scan, hip no clear change. Pooled: spine -0.02 g/cm² (95% CI -0.05 to 0.01), not clear.",
+   "real_life": "A 1.5% gain at the spine is small. None of these trials showed fewer broken bones.",
+   "groups": [
+    {
+     "group": "Women past menopause",
+     "finding": "Slightly denser spine after 12 months on 75 mg twice a day."
+    },
+    {
+     "group": "Type 2 diabetes",
+     "finding": "500 mg a day held bone steady over 6 months. 40 mg a day didn't."
+    },
+    {
+     "group": "Obese men",
+     "finding": "A denser spine at 1,000 mg only, and nothing clear at the hip."
+    }
+   ],
+   "dose": "75 mg twice a day in women past menopause; 500 mg a day in type 2 diabetes",
+   "duration": "4 to 12 months",
+   "plain_english": "It might slow bone loss a little, especially in women past menopause. But there are only three trials, and pooled together they don't show a clear gain. Don't rely on it for weak bones.",
+   "sources": [
+    {
+     "pmid": "32564438",
+     "doi": "10.1002/jbmr.4115",
+     "title": "Regular Supplementation With Resveratrol Improves Bone Mineral Density in Postmenopausal Women: A Randomized, Placebo-Controlled Trial.",
+     "first_author": "Wong RH",
+     "year": 2020,
+     "journal": "J Bone Miner Res",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "there were positive effects on bone density in the lumbar spine (+0.016 ± 0.003 g/cm^2^ ) and neck of femur (+0.005 ± 0.002 g/cm^2^ )",
+     "funding_or_coi": "Capsules supplied by Evolva, a resveratrol maker. Authors declare no conflicts."
+    },
+    {
+     "pmid": "30237505",
+     "doi": "10.1038/s41387-018-0059-4",
+     "title": "Effects of resveratrol on bone health in type 2 diabetic patients. A double-blind randomized-controlled trial.",
+     "first_author": "Bo S",
+     "year": 2018,
+     "journal": "Nutr Diabetes",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Supplementation with 500 mg resveratrol prevented bone density loss in patients with T2DM",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25322274",
+     "doi": "10.1210/jc.2014-2799",
+     "title": "Resveratrol increases bone mineral density and bone alkaline phosphatase in obese men: a randomized placebo-controlled trial.",
+     "first_author": "Ornstrup MJ",
+     "year": 2014,
+     "journal": "J Clin Endocrinol Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No consistent changes were detected in bone density at the hip.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2021 review found no clear effect on bone density at the spine, hip or whole body, and rated its certainty very low.",
+   "counter_sources": [
+    {
+     "pmid": "34420523",
+     "doi": "10.1186/s12906-021-03381-4",
+     "title": "Effects of resveratrol supplementation on bone quality: a systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Li Q",
+     "year": 2021,
+     "journal": "BMC Complement Med Ther",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Resveratrol supplementation did not show any significant effect on BMD or serum bone markers with the current evidence.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "endurance",
+   "claim": "Endurance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 9,
+   "studies_basis": "Counted by hand: placebo-controlled trials we found that measured fitness or time to exhaustion. The older men in Gliemann 2013 also appear in Olesen 2014, so they count once. Olesen's second trial, in 16 other men, counts on its own.",
+   "counted_trials": [
+    {
+     "pmid": "25051174",
+     "who": "Voduc 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "25211703",
+     "who": "Scribbans 2014",
+     "result": "worse"
+    },
+    {
+     "pmid": "33859520",
+     "who": "Tsao 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "23878368",
+     "who": "Gliemann 2013",
+     "result": "worse"
+    },
+    {
+     "pmid": "35066899",
+     "who": "Storgaard 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "33934389",
+     "who": "Løkken 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "24514907",
+     "who": "Olesen 2014 (men who didn't train)",
+     "result": "none"
+    },
+    {
+     "pmid": "28403379",
+     "who": "McDermott 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "28505227",
+     "who": "Alway 2017",
+     "result": "none"
+    }
+   ],
+   "participants": 195,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "None of the 9 trials found clearly better endurance than on placebo. In 2 of them, people training on resveratrol gained less than people on placebo.",
+   "safety_label": null,
+   "effect_number": "Older men, 8 weeks of training: fitness (VO2max) rose 45% more on placebo than on 250 mg a day. Young men, 4 weeks of intervals: peak power rose on placebo only. Poor leg circulation, 6 months: treadmill time changed by +0.5 minutes on 125 mg, -0.6 on 500 mg and +0.4 on placebo.",
+   "real_life": "If you train and take it, you could end up less fit than if you'd skipped it.",
+   "groups": [
+    {
+     "group": "Older adults who train",
+     "finding": "In one trial, fitness rose less on 250 mg a day than on placebo. In another, on 500 mg, there was no clear difference."
+    },
+    {
+     "group": "Older men who don't train",
+     "finding": "No gain in leg endurance after 8 weeks on 250 mg a day."
+    },
+    {
+     "group": "Young active men",
+     "finding": "Power went up on placebo but not on 150 mg a day."
+    },
+    {
+     "group": "Trained cyclists",
+     "finding": "No longer to exhaustion after 4 days of 480 mg."
+    },
+    {
+     "group": "Poor leg circulation",
+     "finding": "No consistent gain in walking after 6 months, in 66 older adults."
+    }
+   ],
+   "dose": "125 to 1,000 mg a day",
+   "duration": "4 days to 6 months",
+   "plain_english": "Resveratrol doesn't boost endurance. Worse, two small trials suggest it may cancel out some of the fitness you'd gain from training, though a third didn't see that. If you work out for fitness, skip it.",
+   "sources": [
+    {
+     "pmid": "25051174",
+     "doi": "10.1139/apnm-2013-0547",
+     "title": "Effect of resveratrol on exercise capacity: a randomized placebo-controlled crossover pilot study.",
+     "first_author": "Voduc N",
+     "year": 2014,
+     "journal": "Appl Physiol Nutr Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant changes in exercise duration or aerobic capacity (peak oxygen uptake) were observed.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33859520",
+     "doi": "10.7150/ijms.55633",
+     "title": "Oral Resveratrol supplementation attenuates exercise-induced Interleukin-6 but not Oxidative Stress after a high intensity cycling challenge in adults.",
+     "first_author": "Tsao JP",
+     "year": 2021,
+     "journal": "Int J Med Sci",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "4-day oral RES supplementation has no ergogenic property on enhancing the high-intensity cycling exercise performance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23878368",
+     "doi": "10.1113/jphysiol.2013.258061",
+     "title": "Resveratrol blunts the positive effects of exercise training on cardiovascular health in aged men.",
+     "first_author": "Gliemann L",
+     "year": 2013,
+     "journal": "J Physiol",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Exercise training led to a 45% greater (P < 0.05) increase in maximal oxygen uptake in the placebo group than in the resveratrol group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25211703",
+     "doi": "10.1139/apnm-2014-0070",
+     "title": "Resveratrol supplementation does not augment performance adaptations or fibre-type-specific responses to high-intensity interval training in humans.",
+     "first_author": "Scribbans TD",
+     "year": 2014,
+     "journal": "Appl Physiol Nutr Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "concurrent exercise training and RSV supplementation may alter the normal training response induced by low-volume HIIT",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35066899",
+     "doi": "10.1002/jimd.12479",
+     "title": "No effect of resveratrol on fatty acid oxidation or exercise capacity in patients with fatty acid oxidation disorders: A randomized clinical cross-over trial.",
+     "first_author": "Storgaard JH",
+     "year": 2022,
+     "journal": "J Inherit Metab Dis",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A daily dose of 1000 mg resveratrol does not improve exercise capacity",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33934389",
+     "doi": "10.1002/jimd.12393",
+     "title": "No effect of resveratrol in patients with mitochondrial myopathy: A cross-over randomized controlled trial.",
+     "first_author": "Løkken N",
+     "year": 2021,
+     "journal": "J Inherit Metab Dis",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "1000 mg RSV daily is ineffective in improving exercise capacity in adults with MM",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28403379",
+     "doi": "10.1001/jamacardio.2017.0538",
+     "title": "Effect of Resveratrol on Walking Performance in Older People With Peripheral Artery Disease: The RESTORE Randomized Clinical Trial.",
+     "first_author": "McDermott MM",
+     "year": 2017,
+     "journal": "JAMA Cardiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no consistent evidence that resveratrol improves walking performance in patients 65 years or older with PAD",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In one 12-week trial, 30 older adults who trained on 500 mg a day got stronger and tired less in a muscle test than those on placebo. In the trial where older men gained less fitness, their leg endurance improved about as much as on placebo. Critics also said the fitness gap was small, and that a step test improved more on resveratrol.",
+   "counter_sources": [
+    {
+     "pmid": "28505227",
+     "doi": "10.1093/gerona/glx089",
+     "title": "Resveratrol Enhances Exercise-Induced Cellular and Functional Adaptations of Skeletal Muscle in Older Men and Women.",
+     "first_author": "Alway SE",
+     "year": 2017,
+     "journal": "J Gerontol A Biol Sci Med Sci",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "exercise added to RSV treatment improved the indices of mitochondrial density, and muscle fatigue resistance more than placebo and exercise treatments",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24514907",
+     "doi": "10.1113/jphysiol.2013.270256",
+     "title": "Exercise training, but not resveratrol, improves metabolic and inflammatory status in skeletal muscle of aged men.",
+     "first_author": "Olesen J",
+     "year": 2014,
+     "journal": "J Physiol",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "time to exhaustion in the one-legged knee-extensor endurance exercise test by ∼1.2-fold, with no significant additive or adverse effects of resveratrol on these parameters",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24130323",
+     "doi": "10.1113/jphysiol.2013.262956",
+     "title": "Recent data do not provide evidence that resveratrol causes 'mainly negative' or 'adverse' effects on exercise training in humans.",
+     "first_author": "Smoliga JM",
+     "year": 2013,
+     "journal": "J Physiol",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "For the bench step test, the resveratrol group showed statistically significant improvement over the placebo group",
+     "funding_or_coi": "One of the two authors owns a company with a commercial interest in resveratrol."
+    }
+   ]
+  },
+  {
+   "id": "muscle-soreness",
+   "claim": "Muscle Soreness",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 3,
+   "studies_basis": "Counted by hand: placebo-controlled trials we found of resveratrol without other active plant extracts. Kristoffersen 2022, in 18 people, is left out: two reviews say pain was lower, but neither gives a comparison with placebo.",
+   "counted_trials": [
+    {
+     "pmid": "34579095",
+     "who": "Huang 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25147765",
+     "who": "Laupheimer 2014",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Dufour 2011 (conference summary)",
+     "result": "none"
+    }
+   ],
+   "participants": 51,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only three small trials tested resveratrol for soreness without mixing in other plant extracts. One found less pain. Two, in 7 and 8 runners, found no difference.",
+   "safety_label": null,
+   "effect_number": "No pooled number exists. How much pressure sore thighs could take a day after hard jumping: down 37% on placebo, 21% on 500 mg and 15% on 1,000 mg. After a marathon (7 runners) and in the 2 hours after a downhill run (8 runners): no clear difference in soreness or pain scores.",
+   "real_life": "You might be a bit less sore after a workout you aren't used to, but nobody can say how much.",
+   "groups": [
+    {
+     "group": "Young men who don't train",
+     "finding": "Sore thighs were less tender after hard jumping, in a trial of 36."
+    },
+    {
+     "group": "Trained runners",
+     "finding": "No clear difference in two trials, one with 7 runners and one with 8."
+    }
+   ],
+   "dose": "500 to 1,000 mg a day",
+   "duration": "7 to 14 days",
+   "plain_english": "It might take the edge off soreness after a workout you aren't used to. The trials are tiny and don't agree, so it's too soon to buy it for that.",
+   "sources": [
+    {
+     "pmid": "34579095",
+     "doi": "10.3390/nu13093217",
+     "title": "Protective and Recovery Effects of Resveratrol Supplementation on Exercise Performance and Muscle Damage following Acute Plyometric Exercise.",
+     "first_author": "Huang CC",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "For the detection of muscle pain after PEIMD, the RES supplement group was significantly better than the placebo group (p < 0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39830113",
+     "doi": "10.21315/mjms2024.31.6.7",
+     "title": "Effects of Resveratrol Supplementation on Delayed Onset Muscle Soreness and Muscle Recovery: A Systematic Review.",
+     "first_author": "Abidin NZ",
+     "year": 2024,
+     "journal": "Malays J Med Sci",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "RES reduced pain perception 24 h after exercise, but did not prevent force loss or affect muscle recruitment.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two trials in trained runners found no clear difference. One followed a marathon. The other used a downhill run and checked pain for only the first 2 hours.",
+   "counter_sources": [
+    {
+     "pmid": "25147765",
+     "doi": null,
+     "title": "Resveratrol exerts no effect on inflammatory response and delayed onset muscle soreness after a marathon in male athletes.: A randomised, double-blind, placebo-controlled pilot feasibility study.",
+     "first_author": "Laupheimer MW",
+     "year": 2014,
+     "journal": "Transl Med UniSa",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There were no differences in immune response or delayed onset muscle soreness between resveratrol and placebo after a marathon.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1186/1550-2783-8-S1-P15",
+     "title": "Effects of 14 days of prophylactic resveratrol supplementation in trained endurance runners upon the inflammatory markers TNF-a, IL1β, and IL-6 following a single bout of eccentric exercise",
+     "first_author": "Dufour R",
+     "year": 2011,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No differences were observed on pain scale values between groups resulting from the eccentric protocol (p > 0.05).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "joint-pain",
+   "claim": "Joint Pain",
+   "type": "benefit",
+   "applies_to": "People with knee arthritis",
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 5,
+   "studies_basis": "Counted by hand: placebo-controlled trials we found in knee arthritis. Three come from one research team and may share patients.",
+   "counted_trials": [
+    {
+     "pmid": "39137167",
+     "who": "Nguyen 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "30233159",
+     "who": "Hussain 2018",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41037125",
+     "who": "Karim 2025a",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40990472",
+     "who": "Karim 2025b",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41679011",
+     "who": "Karim 2026",
+     "result": "split"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "The most careful trial, in France, found no difference from placebo at a low dose. Four trials at 500 mg a day found less pain, but three are from one team and one added it to a painkiller. The D follows Examine's rating.",
+   "safety_label": null,
+   "effect_number": "French trial, 142 people, 40 mg a day: pain fell 15.7 points out of 100 vs 15.2 on placebo (difference 0.6, 95% CI -6.9 to 8.0). Trials at 500 mg a day report less pain (p < 0.05), but their summaries give no size.",
+   "real_life": "In the most careful trial, people felt just as much better on a dummy pill.",
+   "groups": [
+    {
+     "group": "40 mg a day",
+     "finding": "No better than placebo at 3 months."
+    },
+    {
+     "group": "500 mg a day",
+     "finding": "Less pain when walking in three trials from one team, and less pain when added to the painkiller meloxicam in another."
+    },
+    {
+     "group": "Women past menopause",
+     "finding": "Less overall pain in a 24-month trial of 75 mg twice a day, though it wasn't only joint pain."
+    }
+   ],
+   "dose": "500 mg a day in the trials that worked",
+   "duration": "12 to 18 weeks",
+   "plain_english": "Don't count on it for sore joints. Some trials saw less knee arthritis pain at 500 mg a day, but the best-run trial found nothing, though it used a much smaller dose. A larger trial at the higher dose would settle it.",
+   "sources": [
+    {
+     "pmid": "39137167",
+     "doi": "10.1371/journal.pmed.1004440",
+     "title": "Oral resveratrol in adults with knee osteoarthritis: A randomized placebo-controlled trial (ARTHROL).",
+     "first_author": "Nguyen C",
+     "year": 2024,
+     "journal": "PLoS Med",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "compared with placebo, oral resveratrol did not reduce knee pain in people with painful knee osteoarthritis",
+     "funding_or_coi": "Capsules and placebo supplied by Yvery, the maker."
+    },
+    {
+     "pmid": "30233159",
+     "doi": "10.2147/CIA.S172758",
+     "title": "Efficacy and safety of co-administration of resveratrol with meloxicam in patients with knee osteoarthritis: a pilot interventional study.",
+     "first_author": "Hussain SA",
+     "year": 2018,
+     "journal": "Clin Interv Aging",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Resveratrol significantly improves pain, functions, and associated symptoms compared with placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41037125",
+     "doi": "10.1007/s10787-025-01967-9",
+     "title": "Resveratrol supplementation improves functional performance in knee osteoarthritis by upregulating sirtuin 1: a randomized study.",
+     "first_author": "Karim A",
+     "year": 2025,
+     "journal": "Inflammopharmacology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Resveratrol treatment significantly reduced pain intensity and WOMAC scores",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40990472",
+     "doi": "10.1080/09637486.2025.2563670",
+     "title": "Resveratrol treatment increases sirtuin 1 levels and alleviates frailty phenotype in knee osteoarthritis patients: a randomised placebo-controlled clinical trial.",
+     "first_author": "Karim A",
+     "year": 2025,
+     "journal": "Int J Food Sci Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Resveratrol reduced frailty, pain during walking, and WOMAC scores, and improved OKS and HGS (all p < 0.05), without affecting ROM or gait speed.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32881835",
+     "doi": "10.1097/GME.0000000000001643",
+     "title": "Long-term resveratrol supplementation improves pain perception, menopausal symptoms, and overall well-being in postmenopausal women: findings from a 24-month randomized, controlled, crossover trial.",
+     "first_author": "Thaung Zaw JJ",
+     "year": 2020,
+     "journal": "Menopause",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Resveratrol supplementation reduced composite pain score (P < 0.001), especially in overweight individuals",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The French trial found no benefit. In one of the positive trials, pain at rest and one knee score didn't improve.",
+   "counter_sources": [
+    {
+     "pmid": "39137167",
+     "doi": "10.1371/journal.pmed.1004440",
+     "title": "Oral resveratrol in adults with knee osteoarthritis: A randomized placebo-controlled trial (ARTHROL).",
+     "first_author": "Nguyen C",
+     "year": 2024,
+     "journal": "PLoS Med",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "compared with placebo, oral resveratrol did not reduce knee pain in people with painful knee osteoarthritis",
+     "funding_or_coi": "Capsules and placebo supplied by Yvery, the maker."
+    },
+    {
+     "pmid": "41679011",
+     "doi": "10.1016/j.explore.2026.103341",
+     "title": "Improvement in postural imbalance with intake of resveratrol (polyphenolic phytoalexin) in patients of knee osteoarthritis.",
+     "first_author": "Karim A",
+     "year": 2026,
+     "journal": "Explore (NY)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "without affecting OKS or resting pain",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "pcos-symptoms",
+   "claim": "PCOS Symptoms",
+   "type": "benefit",
+   "applies_to": "Women with PCOS",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 4,
+   "studies_basis": "Ali Fadlalmola 2023, which pooled 4 trials.",
+   "participants": 218,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Any gain is small. One review found lower testosterone and another didn't. One trial found more regular periods but no change in hormones.",
+   "safety_label": null,
+   "effect_number": "Testosterone: SMD -0.40 (95% CI -0.71 to -0.10) in one review, no clear change in another. Regular periods after 3 months: 76% vs 52% on placebo (p = 0.03).",
+   "real_life": "In one trial, about 3 in 4 women had regular periods after 3 months, against about half on placebo.",
+   "groups": [
+    {
+     "group": "Periods",
+     "finding": "More regular in a trial of 78 women on 1,000 mg a day."
+    },
+    {
+     "group": "Hormones",
+     "finding": "Testosterone fell 23% in a trial of 30 women, but didn't change in the larger one."
+    },
+    {
+     "group": "Acne and body hair",
+     "finding": "Acne improved in one review. Unwanted hair didn't."
+    }
+   ],
+   "dose": "800 to 1,500 mg a day",
+   "duration": "40 days to 3 months",
+   "plain_english": "It might help periods become more regular, but the trials are few and disagree about hormones. It isn't a replacement for standard PCOS treatment. Stop if you could be pregnant.",
+   "sources": [
+    {
+     "pmid": "37333786",
+     "doi": "10.11604/pamj.2023.44.134.32404",
+     "title": "Efficacy of resveratrol in women with polycystic ovary syndrome: a systematic review and meta-analysis of randomized clinical trials.",
+     "first_author": "Ali Fadlalmola H",
+     "year": 2023,
+     "journal": "Pan Afr Med J",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Resveratrol significantly reduced testosterone (SMD = -0.40; 95% CI [-0.71, -0.10], P = 0.009)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33610422",
+     "doi": "10.1016/j.clnu.2021.02.004",
+     "title": "Effect of resveratrol on menstrual cyclicity, hyperandrogenism and metabolic profile in women with PCOS.",
+     "first_author": "Mansour A",
+     "year": 2021,
+     "journal": "Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Resveratrol improved menstrual cyclicity and hair loss, even though levels of androgens, insulin and lipids remained unchanged.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27754722",
+     "doi": "10.1210/jc.2016-1858",
+     "title": "Effects of Resveratrol on Polycystic Ovary Syndrome: A Double-blind, Randomized, Placebo-controlled Trial.",
+     "first_author": "Banaszewska B",
+     "year": 2016,
+     "journal": "J Clin Endocrinol Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Resveratrol treatment led to a significant decrease of total T by 23.1% (P = .01).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2024 review of 3 trials found no clear change in testosterone or body hair.",
+   "counter_sources": [
+    {
+     "pmid": "37568063",
+     "doi": "10.1007/s12020-023-03479-4",
+     "title": "Effects of resveratrol on polycystic ovarian syndrome: a systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Larik MO",
+     "year": 2024,
+     "journal": "Endocrine",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "cannot replace the current established treatment guidelines",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "liver-enzymes",
+   "claim": "Liver Enzymes",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 30,
+   "studies_basis": "Soltani 2023: 30 of its 37 trials were pooled for ALT, the main liver enzyme.",
+   "participants": 1747,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Across 30 trials there was no overall change in ALT, the main liver enzyme. It fell a little in people with liver problems and rose a little in older adults.",
+   "safety_label": null,
+   "effect_number": "No clear change overall. ALT, a liver enzyme: 7.8 U/L lower with liver disorders, 2.2 lower in younger adults, 2.3 higher in older adults. Above 1,000 mg a day, another enzyme (ALP) rose 5.1 U/L.",
+   "real_life": "Your liver blood tests will most likely look the same.",
+   "groups": [
+    {
+     "group": "Liver disorders",
+     "finding": "ALT fell by about 8 U/L on average."
+    },
+    {
+     "group": "Older adults",
+     "finding": "ALT rose slightly."
+    },
+    {
+     "group": "Above 1,000 mg a day",
+     "finding": "A liver enzyme called ALP rose slightly."
+    }
+   ],
+   "dose": "8 to 3,000 mg a day",
+   "duration": "4 to 48 weeks",
+   "plain_english": "For most people, it does nothing for the liver. Results look a bit better in people with liver problems, but large doses can nudge enzymes the wrong way.",
+   "sources": [
+    {
+     "pmid": "36642444",
+     "doi": "10.1002/ptr.7719",
+     "title": "The effect of resveratrol supplementation on biomarkers of liver health: A systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Soltani S",
+     "year": 2023,
+     "journal": "Phytother Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "We found resveratrol did not have a significant effect on liver health in the general population.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41987155",
+     "doi": "10.1186/s12937-026-01319-5",
+     "title": "Effects of resveratrol supplementation on multiple health outcomes: an umbrella review of systematic reviews and meta-analyses of randomized controlled trials.",
+     "first_author": "Sun JN",
+     "year": 2026,
+     "journal": "Nutr J",
+     "type": "umbrella review",
+     "read": "full_text",
+     "finding_quote": "Alanine aminotransferase No limitation Soltani, 2023 [16] 30 (1747)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In people with liver disorders, ALT came down. But a 6-month trial of 1,500 mg a day in fatty liver was no better than placebo on that test.",
+   "counter_sources": [
+    {
+     "pmid": "36642444",
+     "doi": "10.1002/ptr.7719",
+     "title": "The effect of resveratrol supplementation on biomarkers of liver health: A systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Soltani S",
+     "year": 2023,
+     "journal": "Phytother Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "resveratrol could be effective in patients with liver disorders",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26784973",
+     "doi": "10.3109/00365521.2015.1107620",
+     "title": "Placebo-controlled, randomised clinical trial: high-dose resveratrol treatment for non-alcoholic fatty liver disease.",
+     "first_author": "Heebøll S",
+     "year": 2016,
+     "journal": "Scand J Gastroenterol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Resveratrol treatment was generally not superior to placebo in improving plasma markers of liver injury (primary outcome: alanine transaminase, p = 0.51).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "testosterone",
+   "claim": "Testosterone",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "The one placebo-controlled trial we found in men.",
+   "counted_trials": [
+    {
+     "pmid": "25939591",
+     "who": "Kjaer 2015",
+     "result": "none"
+    }
+   ],
+   "participants": 66,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only one trial has tested it in men, and it found no change.",
+   "safety_label": null,
+   "effect_number": "Testosterone, free testosterone and DHT: unchanged after 4 months on 150 or 1,000 mg a day. At 1,000 mg, two hormones the body uses to make testosterone (DHEA and DHEAS) fell 41% and 50%.",
+   "real_life": "Don't expect a higher number on a testosterone test.",
+   "groups": [
+    {
+     "group": "Middle-aged men",
+     "finding": "No change in testosterone after 4 months."
+    }
+   ],
+   "dose": "150 or 1,000 mg a day",
+   "duration": "4 months",
+   "plain_english": "It didn't raise testosterone in the one trial we found in men. At 1,000 mg a day, some related hormones dropped by about half.",
+   "sources": [
+    {
+     "pmid": "25939591",
+     "doi": "10.1002/pros.23006",
+     "title": "Resveratrol reduces the levels of circulating androgen precursors but has no effect on, testosterone, dihydrotestosterone, PSA levels or prostate volume. A 4-month randomised trial in middle-aged men.",
+     "first_author": "Kjaer TN",
+     "year": 2015,
+     "journal": "Prostate",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "prostate size and circulating levels of PSA, testosterone, free testosterone, and dihydrotestosterone were unaffected",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: resveratrol testosterone men randomized",
+   "counter_sources": []
+  },
+  {
+   "id": "all-cause-mortality",
+   "claim": "All-Cause Mortality",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "We found no trial that tested whether resveratrol helps people live longer.",
+   "counted_trials": [],
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "D here means not tested. No trial has checked, and the study of resveratrol from food found no link to living longer.",
+   "safety_label": null,
+   "effect_number": "No trial data. In 783 older Italians followed for 9 years, 34.3% died. People with the least resveratrol in their urine were no more likely to die than people with the most (hazard ratio 0.80, 95% CI 0.54 to 1.17). Mice: no longer life at either of two doses.",
+   "real_life": "Nobody can tell you that resveratrol will add a day to your life.",
+   "groups": [
+    {
+     "group": "Older adults in Italy",
+     "finding": "More resveratrol from food and wine didn't go with a longer life."
+    },
+    {
+     "group": "Healthy mice",
+     "finding": "They lived no longer on it, in a careful study run at three labs."
+    }
+   ],
+   "dose": "No tested dose",
+   "duration": "No tested length",
+   "plain_english": "Living longer is resveratrol's big promise, and it's unproven. We found no trial that measured lifespan in people. Older adults who got more resveratrol from food and wine didn't live longer, and neither did healthy mice.",
+   "sources": [
+    {
+     "pmid": "24819981",
+     "doi": "10.1001/jamainternmed.2014.1582",
+     "title": "Resveratrol levels and all-cause mortality in older community-dwelling adults.",
+     "first_author": "Semba RD",
+     "year": 2014,
+     "journal": "JAMA Intern Med",
+     "type": "observational",
+     "read": "full_text",
+     "finding_quote": "Resveratrol levels achieved with a Western diet did not have a substantial influence on health status and mortality risk of the population in this study.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20974732",
+     "doi": "10.1093/gerona/glq178",
+     "title": "Rapamycin, but not resveratrol or simvastatin, extends life span of genetically heterogeneous mice.",
+     "first_author": "Miller RA",
+     "year": 2011,
+     "journal": "J Gerontol A Biol Sci Med Sci",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Resveratrol (at 300 and 1200 ppm food) and simvastatin (12 and 120 ppm) did not have significant effects on survival in male or female mice.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: resveratrol AND (mortality OR longevity OR lifespan) AND (cohort OR older adults OR placebo) AND humans",
+   "counter_sources": []
+  },
+  {
+   "id": "bleeding",
+   "claim": "Bleeding",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "worsens",
+   "studies": 0,
+   "studies_basis": "We found no human study of resveratrol with blood thinners. The warning comes from rat and mouse studies, and from a human study of the enzyme that clears warfarin.",
+   "counted_trials": [],
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "In rats and mice, large doses made warfarin work too strongly. In people, 1,000 mg a day slowed the enzyme that clears warfarin. We found no human study that tested the two together.",
+   "safety_label": "Risky with blood thinners",
+   "effect_number": "Human study, 1,000 mg a day for 4 weeks: a test of the enzyme CYP2C9, which clears warfarin, shifted by 171% (slower). No human data on clotting tests with warfarin.",
+   "real_life": "If you take warfarin, your blood could end up thinner than your clinic planned.",
+   "groups": [
+    {
+     "group": "On warfarin",
+     "finding": "Don't start it without your clinic's OK. If you already take it, ask for a clotting test."
+    },
+    {
+     "group": "Not on blood thinners",
+     "finding": "We found no trial that measured bleeding."
+    }
+   ],
+   "dose": "The human enzyme study used 1,000 mg a day",
+   "duration": "4 weeks in the enzyme study",
+   "plain_english": "If you take warfarin or another blood thinner, leave resveratrol alone unless your doctor agrees. Large doses slow the way your body clears some drugs, including warfarin.",
+   "sources": [
+    {
+     "pmid": "32985569",
+     "doi": "10.1038/s41598-020-72694-0",
+     "title": "Resveratrol stereoselectively affected (±)warfarin pharmacokinetics and enhanced the anticoagulation effect.",
+     "first_author": "Huang TY",
+     "year": 2020,
+     "journal": "Sci Rep",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "concomitant intake of RVT increased the systemic exposure of warfarin and enhanced the anticoagulation effect mainly via inhibitions on BCRP and CYP2C9",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20716633",
+     "doi": "10.1158/1940-6207.CAPR-09-0155",
+     "title": "Resveratrol modulates drug- and carcinogen-metabolizing enzymes in a healthy volunteer study.",
+     "first_author": "Chow HH",
+     "year": 2010,
+     "journal": "Cancer Prev Res (Phila)",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Four weeks of resveratrol intervention resulted in a significant increase in CYP2C9 phenotypic index (p < 0.0001).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.2903/j.efsa.2016.4368",
+     "title": "Safety of synthetic trans‐resveratrol as a novel food pursuant to Regulation (EC) No 258/97",
+     "first_author": "EFSA NDA Panel",
+     "year": 2016,
+     "journal": "EFSA Journal",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "may interact with medicines which are mainly metabolised by CYP2C9",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In mice, a dose ten times smaller did not interact with warfarin.",
+   "counter_sources": [
+    {
+     "pmid": "26947597",
+     "doi": "10.5551/jat.31765",
+     "title": "Trans-Resveratrol Enhances the Anticoagulant Activity of Warfarin in a Mouse Model.",
+     "first_author": "Chiba T",
+     "year": 2016,
+     "journal": "J Atheroscler Thromb",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The 0.05% trans-resveratrol did not interact with warfarin in a mouse model, whereas 0.5% trans-resveratrol may have enhanced the anticoagulant activity of warfarin.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "There's no proven dose. Many trials used 75 to 500 mg a day of trans-resveratrol. Europe's food safety agency is comfortable with up to 150 mg a day for adults, and that's a sensible ceiling if you want to try it. We'd stay well under 1,000 mg a day: stomach trouble gets common there, and LDL rose in one trial.",
+  "timing": "Morning looks best. In one small study, more got into the blood after a morning dose than later in the day.",
+  "with_food": "Take it with a normal breakfast, not a greasy one. A high-fat meal cut the amount absorbed by 45% in one study.",
+  "sources": [
+   {
+    "pmid": null,
+    "doi": "10.2903/j.efsa.2016.4368",
+    "title": "Safety of synthetic trans‐resveratrol as a novel food pursuant to Regulation (EC) No 258/97",
+    "first_author": "EFSA NDA Panel",
+    "year": 2016,
+    "journal": "EFSA Journal",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": "the Panel concludes that the intended intake level of 150 mg/day for adults does not raise safety concerns",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "19194969",
+    "doi": "10.1002/mnfr.200800177",
+    "title": "Pharmacokinetic and safety profile of trans-resveratrol in a rising multiple-dose study in healthy volunteers.",
+    "first_author": "Almeida L",
+    "year": 2009,
+    "journal": "Mol Nutr Food Res",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Bioavailability was higher after morning administration.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "20528005",
+    "doi": "10.2165/11531820-000000000-00000",
+    "title": "Steady-State pharmacokinetics and tolerability of trans-resveratrol 2000 mg twice daily with food, quercetin and alcohol (ethanol) in healthy human subjects.",
+    "first_author": "la Porte C",
+    "year": 2010,
+    "journal": "Clin Pharmacokinet",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "it should be taken with a standard breakfast and not with a high-fat meal",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "28182820",
+    "doi": "10.1210/jc.2016-2160",
+    "title": "No Beneficial Effects of Resveratrol on the Metabolic Syndrome: A Randomized Placebo-Controlled Clinical Trial.",
+    "first_author": "Kjær TN",
+    "year": 2017,
+    "journal": "J Clin Endocrinol Metab",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "On the contrary, RSVhigh significantly increased total cholesterol, LDL cholesterol, and fructosamine levels compared with placebo.",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Trans-resveratrol",
+   "what_we_know": "The form to look for, and the one most trials used. Check the label for the amount of trans-resveratrol, not just \"resveratrol complex\". Labels can be wrong: when a lab checked 14 brands, only 5 had close to what they claimed, and 2 had almost none.",
+   "sources": [
+    {
+     "pmid": "23090020",
+     "doi": "10.3390/molecules171012393",
+     "title": "trans-Resveratrol in nutraceuticals: issues in retail quality and effectiveness.",
+     "first_author": "Rossi D",
+     "year": 2012,
+     "journal": "Molecules",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Only five out of 14 brands had near label values, compliant with Good Manufacturing Practices (GMP) requirements",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Japanese knotweed extract",
+   "what_we_know": "A common plant source, also sold as Polygonum cuspidatum. The root holds other compounds too, including emodin, so it isn't the same as pure trans-resveratrol. Look for a label that states the trans-resveratrol amount.",
+   "sources": [
+    {
+     "pmid": "23075087",
+     "doi": "10.1021/np300392n",
+     "title": "Ultrasonic-assisted extraction of the botanical dietary supplement resveratrol and other constituents of Polygonum cuspidatum.",
+     "first_author": "Chen BY",
+     "year": 2012,
+     "journal": "J Nat Prod",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "produce several phenolic compounds, including trans-resveratrol (1), trans-piceid (2), and emodin (3), and are a commercial source of the botanical dietary supplement 1",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Micronized",
+   "what_we_know": "Ground extra fine so more gets into your blood. One study measured levels about 3.6 times higher than with the regular kind. Higher levels haven't been shown to work better.",
+   "sources": [
+    {
+     "pmid": "21680702",
+     "doi": "10.1158/1940-6207.CAPR-11-0148",
+     "title": "Phase I randomized, double-blind pilot study of micronized resveratrol (SRT501) in patients with hepatic metastases--safety, pharmacokinetics, and pharmacodynamics.",
+     "first_author": "Howells LM",
+     "year": 2011,
+     "journal": "Cancer Prev Res (Phila)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "exceeding those published for equivalent doses of nonmicronized resveratrol by 3.6-fold",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "With piperine (black pepper)",
+   "what_we_know": "Sold as better absorbed, but two small human studies found no clear rise in blood levels. Not worth paying extra for.",
+   "sources": [
+    {
+     "pmid": "32868637",
+     "doi": "10.1097/CEJ.0000000000000621",
+     "title": "A randomized, double-blind, dose-ranging, pilot trial of piperine with resveratrol on the effects on serum levels of resveratrol.",
+     "first_author": "Bailey HH",
+     "year": 2021,
+     "journal": "Eur J Cancer Prev",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "did not sufficiently alter the pharmacokinetics of resveratrol or resveratrol-glucuronide to demonstrate the significant enhancement observed in murine modeling",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24804871",
+     "doi": "10.1017/S0007114514000737",
+     "title": "Effects of resveratrol alone or in combination with piperine on cerebral blood flow parameters and cognitive performance in human subjects: a randomised, double-blind, placebo-controlled, cross-over investigation.",
+     "first_author": "Wightman EL",
+     "year": 2014,
+     "journal": "Br J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "without altering bioavailability",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Red wine",
+   "what_we_know": "Holds very little. A test of 112 Italian red wines found about 3 mg per liter on average, plus a related compound. You'd need around 64 bottles to get 150 mg.",
+   "sources": [
+    {
+     "pmid": "17625875",
+     "doi": "10.1021/jf070993l",
+     "title": "Positive correlation between high levels of ochratoxin A and resveratrol-related compounds in red wines.",
+     "first_author": "Perrone G",
+     "year": 2007,
+     "journal": "J Agric Food Chem",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The mean levels of total resveratrols and total piceids were 3.14 and 5.80 mg/L, respectively",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "Europe's food safety agency had no safety concerns at 150 mg a day for adults. Studies have gone up to 5,000 mg a day for a month, but stomach trouble was common at the high end.",
+  "side_effects": "Diarrhea, nausea and stomach upset are the main ones, and they get common at 1,000 mg a day and up. In one study of 4,000 mg a day, 6 of 8 people had diarrhea. In a 12-week study of 1,000 mg a day, 2 of 40 women got bad skin rashes and 1 had a sharp rise in liver enzymes, though there was no placebo group.",
+  "interactions": "Large doses slow the enzymes that clear many drugs. That could raise levels of blood thinners like warfarin, some anti-inflammatory painkillers and diabetes pills. In one study, 500 mg a day raised levels of the seizure drug carbamazepine. In animals, it raised levels of the transplant drug cyclosporine. It may also make the breast cancer drug tamoxifen work less well.",
+  "talk_to_clinician_first": "Anyone on regular medicine, especially blood thinners, seizure drugs, transplant drugs or tamoxifen. Skip it if you're pregnant or trying to get pregnant: in pregnant monkeys, it changed how the baby's pancreas grew. Skip it while breastfeeding too, because we found no study that checked if it's safe then. Avoid it if you have multiple myeloma, a blood cancer: in a trial of 5,000 mg a day, some patients' kidneys failed. Check first if you have a hormone-sensitive cancer, because resveratrol can both act like estrogen and block it. Check first with liver or kidney disease or Alzheimer's too.",
+  "sources": [
+   {
+    "pmid": null,
+    "doi": "10.2903/j.efsa.2016.4368",
+    "title": "Safety of synthetic trans‐resveratrol as a novel food pursuant to Regulation (EC) No 258/97",
+    "first_author": "EFSA NDA Panel",
+    "year": 2016,
+    "journal": "EFSA Journal",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": "diarrhoea or other gastrointestinal symptoms were reported in four uncontrolled intervention studies at doses of 1 g resveratrol/day or higher",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "20935227",
+    "doi": "10.1158/0008-5472.CAN-10-2364",
+    "title": "Repeat dose study of the cancer chemopreventive agent resveratrol in healthy volunteers: safety, pharmacokinetics, and effect on the insulin-like growth factor axis.",
+    "first_author": "Brown VA",
+    "year": 2010,
+    "journal": "Cancer Res",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Resveratrol was safe, but the 2.5 and 5 g doses caused mild to moderate gastrointestinal symptoms.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "20528005",
+    "doi": "10.2165/11531820-000000000-00000",
+    "title": "Steady-State pharmacokinetics and tolerability of trans-resveratrol 2000 mg twice daily with food, quercetin and alcohol (ethanol) in healthy human subjects.",
+    "first_author": "la Porte C",
+    "year": 2010,
+    "journal": "Clin Pharmacokinet",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Diarrhoea was reported in six of the eight subjects.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "25115686",
+    "doi": "10.1186/s12967-014-0223-0",
+    "title": "A pilot clinical study of resveratrol in postmenopausal women with high body mass index: effects on systemic sex steroid hormones.",
+    "first_author": "Chow HH",
+    "year": 2014,
+    "journal": "J Transl Med",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "One participant had asymptomatic Grade 4 elevation of liver enzymes at the end of study intervention. Two subjects had Grade 3 skin rashes.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "20716633",
+    "doi": "10.1158/1940-6207.CAPR-09-0155",
+    "title": "Resveratrol modulates drug- and carcinogen-metabolizing enzymes in a healthy volunteer study.",
+    "first_author": "Chow HH",
+    "year": 2010,
+    "journal": "Cancer Prev Res (Phila)",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "pharmacologic doses of resveratrol could potentially lead to increased adverse drug reactions or altered drug efficacy due to inhibition or induction of certain CYPs",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "20716633",
+    "doi": "10.1158/1940-6207.CAPR-09-0155",
+    "title": "Resveratrol modulates drug- and carcinogen-metabolizing enzymes in a healthy volunteer study.",
+    "first_author": "Chow HH",
+    "year": 2010,
+    "journal": "Cancer Prev Res (Phila)",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "It is possible that resveratrol could decrease the formation of endoxifen, thus affecting the chemopreventive or anticancer activity of tamoxifen.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "24527031",
+    "doi": "10.1155/2014/145325",
+    "title": "Cyclosporine and herbal supplement interactions.",
+    "first_author": "Colombo D",
+    "year": 2014,
+    "journal": "J Toxicol",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Increased CyA concentration has been reported in patients with grapefruit juice, chamomile, or berberine, and with cannabidiol or resveratrol in animal studies.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "25624269",
+    "doi": "10.1002/ptr.5302",
+    "title": "Effect of resveratrol on the pharmacokinetics of carbamazepine in healthy human volunteers.",
+    "first_author": "Bedada SK",
+    "year": 2015,
+    "journal": "Phytother Res",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "there is a potential pharmacokinetic interaction between RSV and CBZ including other CYP3A4 substrates",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "24563374",
+    "doi": "10.1096/fj.13-245472",
+    "title": "Beneficial and cautionary outcomes of resveratrol supplementation in pregnant nonhuman primates.",
+    "first_author": "Roberts VH",
+    "year": 2014,
+    "journal": "FASEB J",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "strongly cautions against the use of resveratrol by pregnant women",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "32273814",
+    "doi": "10.1002/rmb2.12303",
+    "title": "Preconception resveratrol intake against infertility: Friend or foe?",
+    "first_author": "Ochiai A",
+    "year": 2020,
+    "journal": "Reprod Med Biol",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "resveratrol should be avoided during the luteal phase and pregnancy",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "26362286",
+    "doi": "10.1212/WNL.0000000000002035",
+    "title": "A randomized, double-blind, placebo-controlled trial of resveratrol for Alzheimer disease.",
+    "first_author": "Turner RS",
+    "year": 2015,
+    "journal": "Neurology",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "The most common adverse events were nausea, diarrhea, and weight loss.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "43245188",
+    "doi": "10.1097/MD.0000000000051994",
+    "title": "Resveratrol and biomarker, cognitive, and neuroimaging outcomes in Alzheimer's disease, mild cognitive impairment, and mild cognitive decline: A systematic review.",
+    "first_author": "Aldoosery L",
+    "year": 2026,
+    "journal": "Medicine (Baltimore)",
+    "type": "systematic review",
+    "read": "full_text",
+    "finding_quote": "Two trials reported greater brain-volume loss with RV, of uncertain cause and significance.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "28989978",
+    "doi": "10.1038/s41698-017-0038-6",
+    "title": "The therapeutic potential of resveratrol: a review of clinical trials.",
+    "first_author": "Berman AY",
+    "year": 2017,
+    "journal": "NPJ Precis Oncol",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "the clinical trial found that it caused several severe adverse events, the most prominent of which was renal failure",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "32197410",
+    "doi": "10.3390/ijms21062084",
+    "title": "Potential Adverse Effects of Resveratrol: A Literature Review.",
+    "first_author": "Shaito A",
+    "year": 2020,
+    "journal": "Int J Mol Sci",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "In a phase II clinical trial on patients with refractory multiple myeloma, a daily dose of 5.0 g of RE was administered.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "32197410",
+    "doi": "10.3390/ijms21062084",
+    "title": "Potential Adverse Effects of Resveratrol: A Literature Review.",
+    "first_author": "Shaito A",
+    "year": 2020,
+    "journal": "Int J Mol Sci",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Although it is generally well tolerated, some adverse effects including nephrotoxicity and gastrointestinal problems were reported in human subjects",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "28315369",
+    "doi": "10.1016/j.fct.2017.03.024",
+    "title": "Resveratrol as MDR reversion molecule in breast cancer: An overview.",
+    "first_author": "Alamolhodaei NS",
+    "year": 2017,
+    "journal": "Food Chem Toxicol",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "The mixed agonist and antagonist role of resveratrol for the estrogen receptor makes it a controversial but interesting molecule in cancer therapy, especially in hormone dependent cancers.",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "It switches on longevity genes and slows aging",
+   "reality": "Not shown in people. When 11 trials were pooled, resveratrol didn't change sirtuin 1, the \"longevity\" protein it's famous for. In a careful mouse study, it didn't make healthy mice live longer.",
+   "sources": [
+    {
+     "pmid": "40158656",
+     "doi": "10.1016/j.jand.2025.03.011",
+     "title": "Impact of Resveratrol Supplementation on Human Sirtuin 1: A Grading of Recommendations Assessment, Development and Evaluation-Assessed Systematic Review and Dose-Response Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Mansouri F",
+     "year": 2025,
+     "journal": "J Acad Nutr Diet",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "no significant impact of resveratrol on Sirt1 gene expression",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20974732",
+     "doi": "10.1093/gerona/glq178",
+     "title": "Rapamycin, but not resveratrol or simvastatin, extends life span of genetically heterogeneous mice.",
+     "first_author": "Miller RA",
+     "year": 2011,
+     "journal": "J Gerontol A Biol Sci Med Sci",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "did not have significant effects on survival in male or female mice",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Red wine gives you enough",
+   "reality": "Not even close. Red wine has around 3 mg per liter, so matching a 150 mg capsule would take about 64 bottles. Older Italians who got more resveratrol from food and wine didn't live longer.",
+   "sources": [
+    {
+     "pmid": "17625875",
+     "doi": "10.1021/jf070993l",
+     "title": "Positive correlation between high levels of ochratoxin A and resveratrol-related compounds in red wines.",
+     "first_author": "Perrone G",
+     "year": 2007,
+     "journal": "J Agric Food Chem",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The mean levels of total resveratrols and total piceids were 3.14 and 5.80 mg/L, respectively",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24819981",
+     "doi": "10.1001/jamainternmed.2014.1582",
+     "title": "Resveratrol levels and all-cause mortality in older community-dwelling adults.",
+     "first_author": "Semba RD",
+     "year": 2014,
+     "journal": "JAMA Intern Med",
+     "type": "observational",
+     "read": "full_text",
+     "finding_quote": "Resveratrol levels achieved with a Western diet did not have a substantial influence on health status and mortality risk",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "More is better",
+   "reality": "Often the opposite. At 1,000 mg a day, one trial saw LDL go up, and a small one in overweight older adults saw two heart risk markers rise. The 300 mg dose didn't do that.",
+   "sources": [
+    {
+     "pmid": "28182820",
+     "doi": "10.1210/jc.2016-2160",
+     "title": "No Beneficial Effects of Resveratrol on the Metabolic Syndrome: A Randomized Placebo-Controlled Clinical Trial.",
+     "first_author": "Kjær TN",
+     "year": 2017,
+     "journal": "J Clin Endocrinol Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "On the contrary, RSVhigh significantly increased total cholesterol, LDL cholesterol, and fructosamine levels compared with placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31891746",
+     "doi": "10.1016/j.exger.2019.110821",
+     "title": "Higher dose of resveratrol elevated cardiovascular disease risk biomarker levels in overweight older adults - A pilot study.",
+     "first_author": "Mankowski RT",
+     "year": 2020,
+     "journal": "Exp Gerontol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Both sVCAM-1 and tPAI increased significantly more in the 1000 mg vs. 300 mg and placebo groups.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It works like exercise in a pill",
+   "reality": "No. In trials it didn't improve fitness on its own, and in one small trial, older men who trained while taking it gained less fitness than men on placebo.",
+   "sources": [
+    {
+     "pmid": "23878368",
+     "doi": "10.1113/jphysiol.2013.258061",
+     "title": "Resveratrol blunts the positive effects of exercise training on cardiovascular health in aged men.",
+     "first_author": "Gliemann L",
+     "year": 2013,
+     "journal": "J Physiol",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "concomitant resveratrol supplementation can blunt these effects",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25051174",
+     "doi": "10.1139/apnm-2013-0547",
+     "title": "Effect of resveratrol on exercise capacity: a randomized placebo-controlled crossover pilot study.",
+     "first_author": "Voduc N",
+     "year": 2014,
+     "journal": "Appl Physiol Nutr Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant changes in exercise duration or aerobic capacity (peak oxygen uptake) were observed.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [],
+ "unsure": [
+  "Blood Flow is a B on 9 small trials, four of them lasting three days or less, and one (Pollack 2017) used a fingertip test instead of an arm scan. With low consistency it would be a C.",
+  "Cognition is mixed rather than no effect because the longest and largest trial, plus one earlier trial, were positive. Both are from one team, the gain in the larger one is under our line for small, and two reviews found nothing. An expert could argue for D.",
+  "Bone Density: the 2021 review that pooled trials may not handle the 24-month crossover trial well, so the hand count of 3 trials is used.",
+  "Joint Pain: three positive trials come from one team (Karim), one was registered after the fact, and we could read only their summaries. They may share patients.",
+  "Memory: the review behind this grade prints an impossible range for delayed recall in its summary (0.85 to 2.23 around 0.69), so that number is left out.",
+  "Endurance: Storgaard 2022 and Løkken 2021 are in people with rare muscle and fat-burning disorders, and McDermott 2017 is in people with poor leg circulation. Without them, 6 trials remain and the grade doesn't change. Alway 2017 saw fitness rise only in the resveratrol group, but the gap with placebo wasn't clear (p = 0.09), so it counts as no effect.",
+  "Muscle Soreness: close to a C. We could read Kristoffersen 2022 only through two reviews, and neither gives a comparison with placebo. If it beat placebo, the count would be 2 of 4 and the grade C, mixed. Huang 2021 measured how much pressure sore muscles could take, not a soreness score, and its capsules held 5 mg of piperine.",
+  "SAFETY: Europe's 150 mg limit covers synthetic trans-resveratrol for adults only.",
+  "SAFETY: Brain volume shrank faster in two Alzheimer's trials, on up to 2,000 mg a day in one and 500 mg a day in the other. A 2026 review calls the cause and meaning uncertain, and the second trial (30 people) we know only from that review.",
+  "SAFETY: The tamoxifen caution comes from an enzyme study in people, and the hormone-sensitive cancer caution from lab work on estrogen receptors. Neither rests on patient outcomes, and one cell study found no interference with tamoxifen.",
+  "SAFETY: The US government's LiverTox page was blocked, so the liver wording rests on trials only."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "resveratrol[Title] AND (meta-analysis[Publication Type] OR meta-analysis[Title] OR umbrella review[Title])",
+   "results": 123
+  },
+  {
+   "tool": "PubMed",
+   "query": "resveratrol[Title/Abstract] AND randomized controlled trial[Publication Type]",
+   "results": 273
+  },
+  {
+   "tool": "PubMed",
+   "query": "resveratrol AND (adverse effects OR toxicity OR safety OR nephrotoxicity OR hepatotoxicity) AND (case report OR clinical trial OR safety assessment) AND humans",
+   "results": 314
+  },
+  {
+   "tool": "PubMed",
+   "query": "resveratrol AND (exercise OR endurance OR VO2max OR \"aerobic capacity\" OR training) AND (trial OR placebo OR randomized) AND humans[MeSH Terms]",
+   "results": 144
+  },
+  {
+   "tool": "PubMed",
+   "query": "resveratrol AND (warfarin OR bleeding OR \"drug interactions\" OR CYP2C9 OR CYP3A4) AND (volunteers OR patients OR case report)",
+   "results": 65
+  },
+  {
+   "tool": "PubMed",
+   "query": "resveratrol AND (flow-mediated dilation OR endothelial function OR vasodilation) AND placebo",
+   "results": 43
+  },
+  {
+   "tool": "PubMed",
+   "query": "resveratrol AND (pregnancy OR pregnant) AND (supplementation OR fetal pancreas OR trial)",
+   "results": 101
+  },
+  {
+   "tool": "PubMed",
+   "query": "resveratrol AND (mortality OR longevity OR lifespan) AND (cohort OR older adults OR placebo) AND humans[MeSH Terms]",
+   "results": 77
+  },
+  {
+   "tool": "PubMed",
+   "query": "SRT501 multiple myeloma bortezomib",
+   "results": 8
+  },
+  {
+   "tool": "PubMed",
+   "query": "resveratrol platelet aggregation humans trial bleeding",
+   "results": 0
+  },
+  {
+   "tool": "PubMed",
+   "query": "resveratrol high dose tolerability healthy volunteers pharmacokinetics diarrhea",
+   "results": 0
+  },
+  {
+   "tool": "PubMed",
+   "query": "resveratrol repeat dose healthy volunteers gastrointestinal",
+   "results": 1
+  },
+  {
+   "tool": "PubMed",
+   "query": "resveratrol endurance exercise performance placebo humans",
+   "results": 4
+  },
+  {
+   "tool": "PubMed",
+   "query": "resveratrol warfarin",
+   "results": 10
+  },
+  {
+   "tool": "PubMed",
+   "query": "resveratrol content red wine meta-analysis OR wine resveratrol concentration mg per liter",
+   "results": 0
+  },
+  {
+   "tool": "PubMed",
+   "query": "resveratrol lifespan mice Interventions Testing Program",
+   "results": 5
+  },
+  {
+   "tool": "PubMed",
+   "query": "resveratrol testosterone men randomized",
+   "results": 2
+  },
+  {
+   "tool": "PubMed",
+   "query": "Miller RA[Author] rapamycin resveratrol simvastatin life span mice",
+   "results": 1
+  },
+  {
+   "tool": "PubMed",
+   "query": "resveratrol how much wine do you have to drink to stay healthy",
+   "results": 0
+  },
+  {
+   "tool": "PubMed",
+   "query": "resveratrol estrogen receptor agonist breast cancer women supplement mammographic density estrogen metabolites",
+   "results": 0
+  },
+  {
+   "tool": "PubMed",
+   "query": "resveratrol[Title] endometriosis OR estradiol women supplementation serum SHBG",
+   "results": 73
+  },
+  {
+   "tool": "PubMed",
+   "query": "Chow HH[Author] resveratrol postmenopausal sex steroid hormones",
+   "results": 1
+  },
+  {
+   "tool": "PubMed",
+   "query": "resveratrol dietary supplements label content analysis trans-resveratrol HPLC commercial",
+   "results": 2
+  },
+  {
+   "tool": "PubMed",
+   "query": "(resveratrol[Title]) AND (red wine[Title/Abstract]) AND (mg/L[Title/Abstract]) AND (review[Publication Type] OR concentration[Title] OR content[Title] OR levels[Title])",
+   "results": 5
+  },
+  {
+   "tool": "PubMed",
+   "query": "(Polygonum cuspidatum[Title] OR Japanese knotweed[Title]) AND emodin AND resveratrol AND (supplements OR laxative OR diarrhea)",
+   "results": 2
+  },
+  {
+   "tool": "PubMed",
+   "query": "resveratrol content[Title/Abstract] red wines worldwide average mg/L Stervbo OR Goldberg resveratrol wine survey",
+   "results": 0
+  },
+  {
+   "tool": "PubMed",
+   "query": "resveratrol breastfeeding lactation LactMed",
+   "results": 1
+  },
+  {
+   "tool": "PubMed",
+   "query": "resveratrol[Title/Abstract] AND (soreness[Title/Abstract] OR \"muscle pain\"[Title/Abstract] OR \"muscle damage\"[Title/Abstract]) AND (placebo[Title/Abstract] OR randomized[Title/Abstract]) AND humans",
+   "results": 2
+  },
+  {
+   "tool": "PubMed",
+   "query": "Laupheimer resveratrol marathon",
+   "results": 1
+  },
+  {
+   "tool": "PubMed",
+   "query": "Kristoffersen Christensen Oliveira resveratrol",
+   "results": 0
+  },
+  {
+   "tool": "PubMed",
+   "query": "resveratrol AND (breastfeeding[Title/Abstract] OR \"breast milk\"[Title/Abstract] OR lactating[Title/Abstract]) AND women",
+   "results": 4
+  },
+  {
+   "tool": "PubMed",
+   "query": "resveratrol[Title] AND soreness",
+   "results": 5
+  }
+ ]
+}

@@ -1,0 +1,379 @@
+{
+ "slug": "nicotinamide-riboside",
+ "reviewed": "2026-12-31",
+ "visitor_conclusion": "Skip it for now. NR reliably raises a blood number, but that hasn't led to anything you'd feel, and people with Parkinson's did slightly worse on it over a year.",
+ "right_conclusion": true,
+ "blind_grades": [
+  {
+   "claim": "NAD Levels",
+   "ours": "A",
+   "mine": "A",
+   "my_effect": "large",
+   "my_studies": "10+",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Endurance",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": "4-5",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Physical Function",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": "5",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Muscle Strength",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": "6",
+   "why_if_different": "Same letter. I counted Lin 2026 (grip), which the page read as an abstract only."
+  },
+  {
+   "claim": "Muscle Mass",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": "4",
+   "why_if_different": "Same letter. I counted Lin 2026, so 3 of 4 are null and the effect is none."
+  },
+  {
+   "claim": "Insulin Sensitivity",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": "4",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Blood Glucose",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": "5",
+   "why_if_different": "Same letter; the page confirmed more trials than I did."
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": "6-7",
+   "why_if_different": "Same letter; the page confirmed more trials than I did."
+  },
+  {
+   "claim": "Artery Stiffness",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": "4 (3 null, 1 tiny positive in Werner syndrome)",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Inflammation",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": "5-6",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Cognition",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": "4",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Fatigue",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": "2",
+   "why_if_different": "Same letter. Lin 2026 also measured fatigue."
+  },
+  {
+   "claim": "Sleep Quality",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": "1",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Body Weight",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": "5-6",
+   "why_if_different": "Same letter; the page confirmed more trials than I did."
+  },
+  {
+   "claim": "Body Fat",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none (borderline mixed)",
+   "my_studies": "4",
+   "why_if_different": "Same letter. I counted Lin 2026."
+  },
+  {
+   "claim": "Metabolic Rate",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": "4",
+   "why_if_different": ""
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": "2-3",
+   "why_if_different": "Same letter. The page's 5 trials make it none, which is right; I had found fewer."
+  },
+  {
+   "claim": "Triglycerides",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": "3",
+   "why_if_different": "Same letter. The page's 6 trials make it none, which is right; I had found fewer."
+  },
+  {
+   "claim": "All-Cause Mortality",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": "0",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Cancer Risk",
+   "ours": "Unclear",
+   "mine": "Unclear",
+   "my_effect": "safety, animal data only",
+   "my_studies": "0",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Parkinson's Symptoms",
+   "ours": "not on the page",
+   "mine": "D",
+   "my_effect": "trivial worsening (2.72 points worse than placebo, under the 5.2-point threshold)",
+   "my_studies": "3",
+   "why_if_different": "The page has no row. The claim is new in the vocabulary."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "medium",
+   "where": "rows (missing Parkinson's Symptoms)",
+   "problem": "The largest and longest NR trial (NOPARK, 410 people, a year) tested exactly this and has no row, only the one-liner, safety and myth mentions. The page also never says that symptoms beyond movement got worse (4.22 points, P = .009).",
+   "fix": "Add the row in checks c3: D, trivial worsening, 3 trials, 460 people. The text must say 'slightly worse', because a D alone reads as 'does nothing'. Add a cut-off line to the rubric (c4).",
+   "evidence_pmids": [
+    "42848371",
+    "38016950",
+    "35235774"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "medium",
+   "where": "safety/side_effects (2PY and 4PY)",
+   "problem": "The heart question has its own row on nmn but is two sentences here, though NR has better evidence that it raises these leftovers (4PY 3.82 vs 0.48 µM on placebo) and a mouse study with more artery plaque. The page also leaves out the 13,108-patient study that found no extra heart problems with nicotinamide.",
+   "fix": "Add a Heart Disease safety row, Unclear, 0 trials (checks c1), and shorten side_effects (c2). Not Caution: no harm has been measured in people taking NR.",
+   "evidence_pmids": [
+    "38374343",
+    "31412242",
+    "40215896",
+    "40009360",
+    "41177359"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "rows/fatigue",
+   "problem": "'Only one trial asked people how tired they felt' is untrue. Lin 2026, already cited on the page, scored fatigue in 66 people and found no change.",
+   "fix": "Count 2 trials, 124 people, and fix the wording (checks c5). Stays D.",
+   "evidence_pmids": [
+    "42009009"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "low",
+   "where": "rows/muscle-strength, muscle-mass, body-fat, nad-levels",
+   "problem": "The same trial measured all four and is counted in none of them. In Body Fat it leans toward NR, so leaving it out isn't neutral.",
+   "fix": "Checks c6 to c9. No letter changes.",
+   "evidence_pmids": [
+    "42009009"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "low",
+   "where": "myths (NR slows Parkinson's)",
+   "problem": "'Two small trials looked hopeful, so researchers in Norway ran a proper one' has the order wrong. The big trial started enrolling in May 2020; the two small ones were published in 2022 and 2023.",
+   "fix": "Drop the 'so' (checks c11).",
+   "evidence_pmids": [
+    "42848371",
+    "35235774",
+    "38016950"
+   ]
+  }
+ ],
+ "examine": [],
+ "overall": {
+  "accuracy": 8,
+  "clarity": 9,
+  "organization": 9,
+  "ready": "after fixes"
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "partly",
+   "what": "Row added: D, trivial worsening, 3 trials, 460 people, with 'slightly worse', 2.72 points against the 5.2-point cut-off, and the 4.22-point worsening beyond movement. NOPARK opened on PubMed, PMC and jamanetwork.com: abstract only. One change to c3: NADPARK is counted 'none', not 'split'. Its abstract gives only a link among people whose brain NAD+ rose on NR, no result against placebo, and the rubric counts gains inside the supplement group as none. A 2023 review with full text describes it the same way. NR-SAFE stays split: total score p = 0.02 against placebo, no single part clear.",
+   "evidence_pmids": [
+    "42848371",
+    "38016950",
+    "35235774",
+    "37478182"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "partly",
+   "what": "Heart Disease row added, Unclear, 0 trials, near the nmn wording, and side_effects shortened. Two changes to c1. The mouse study found more plaque in the aortic root only; the whole-aorta measure showed no difference, and it cites one mouse study with less plaque, so the row says that. A 2026 heart failure review (NAD+ drips and NR pooled, hospital stays RR 0.63, 95% CI 0.36 to 1.09) is added as counter-evidence.",
+   "evidence_pmids": [
+    "38374343",
+    "31412242",
+    "40215896",
+    "40009360",
+    "41177359",
+    "40362700",
+    "43040090"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "partly",
+   "what": "Now 2 trials, 124 people. The proposed 'Only two trials asked' is also untrue: Martens 2018 used the Fatigue Severity Scale but prints no separate result. The row says two trials reported it, and studies_basis names Martens.",
+   "evidence_pmids": [
+    "42009009",
+    "41357333",
+    "29599478"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "partly",
+   "what": "Lin 2026 read in full and counted in all four rows. Muscle Mass: too little research to no effect (3 of 4 null). Body Fat went to 5 trials, not 4: Shoji 2025 measured belly fat too and found no clear change, so 3 of 5 are null, 149 people, no effect. No letter changes.",
+   "evidence_pmids": [
+    "42009009",
+    "40459998"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "The 'so' is gone. The gap is now given as about half of what doctors count as a meaningful worsening.",
+   "evidence_pmids": [
+    "42848371",
+    "35235774",
+    "38016950"
+   ]
+  },
+  {
+   "id": "c10",
+   "action": "fixed",
+   "what": "Lin 2026 marked full_text everywhere, with ChromaDex named as donor of the NR. Its subgroup result in children is added to Endurance as counter-evidence.",
+   "evidence_pmids": [
+    "42009009"
+   ]
+  },
+  {
+   "id": "Muscle Strength",
+   "action": "fixed",
+   "what": "6 trials, 152 people. Grip in Lin 2026: -0.2 kg (95% CI -2.5 to 2.1). D.",
+   "evidence_pmids": [
+    "42009009"
+   ]
+  },
+  {
+   "id": "Muscle Mass",
+   "action": "fixed",
+   "what": "4 trials, 125 people, effect none. D.",
+   "evidence_pmids": [
+    "42009009"
+   ]
+  },
+  {
+   "id": "Fatigue",
+   "action": "fixed",
+   "what": "2 trials, 124 people. D.",
+   "evidence_pmids": [
+    "42009009"
+   ]
+  },
+  {
+   "id": "Body Fat",
+   "action": "partly",
+   "what": "Effect none as proposed, but 5 trials. D. 3 of 5 null is a little under two thirds and there is no pooled result; graded none, not mixed, because both hints are tiny and one is an uncorrected side measure. Noted in unsure.",
+   "evidence_pmids": [
+    "42009009",
+    "40459998",
+    "32320006"
+   ]
+  },
+  {
+   "id": "Blood Glucose, Blood Pressure, Body Weight, LDL Cholesterol, Triglycerides",
+   "action": "disputed",
+   "what": "Same letters. Our higher counts stay, as the reviewer accepts: each trial is listed in counted_trials. Lin 2026 HbA1c (0.15 points lower on NR plus exercise than with neither) is added to Blood Glucose as counter-evidence.",
+   "evidence_pmids": [
+    "42009009"
+   ]
+  },
+  {
+   "id": "Parkinson's Symptoms",
+   "action": "fixed",
+   "what": "Added, see F1.",
+   "evidence_pmids": [
+    "42848371"
+   ]
+  },
+  {
+   "id": "Label test (found while fixing)",
+   "action": "fixed",
+   "what": "'39 products, only 5 with the full amount' was seen only in search summaries, and every page with it is blocked here. Taken off the page and noted in unsure.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "Doctor advice (found while fixing)",
+   "action": "fixed",
+   "what": "Liver disease was named with no source, so it was removed. Heart and kidney disease now cite a 2025 review.",
+   "evidence_pmids": [
+    "40362700"
+   ]
+  },
+  {
+   "id": "All-Cause Mortality (found while fixing)",
+   "action": "fixed",
+   "what": "'No human trial has checked' now says none was built to check, and the pooled heart failure deaths (RR 0.51, 95% CI 0.09 to 2.86, 238 people, NAD+ drips and NR mixed) are given. D, 0 trials.",
+   "evidence_pmids": [
+    "43040090"
+   ]
+  }
+ ]
+}

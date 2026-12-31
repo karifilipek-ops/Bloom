@@ -1,0 +1,589 @@
+{
+ "slug": "whey-protein",
+ "checked": "2026-12-31",
+ "retracted": [
+  {
+   "pmid": "17086017",
+   "who": "Pins 2006",
+   "in": "none of ours; not in Vajdi 2023's indexed reference list",
+   "effect_on_us": "None found."
+  },
+  {
+   "pmid": "34284269",
+   "who": "Rao 2021",
+   "in": "none of ours; not in Smedegaard 2023's or Mohammadi 2023's lists",
+   "effect_on_us": "None found."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "41635649",
+   "doi": "10.1155/tsm2/5557511",
+   "how": "full_text",
+   "for": "Muscle Mass, Muscle Strength",
+   "confirms": true,
+   "note": "Numbers match. The main text doesn't give the number of whey-placebo trials."
+  },
+  {
+   "pmid": "31041966",
+   "doi": "10.1039/c9fo00182d",
+   "how": "abstract",
+   "for": "Muscle Mass, Muscle Strength, Body Fat",
+   "confirms": true,
+   "note": "Matches. Its own p = 0.01 doesn't fit its range, which touches zero."
+  },
+  {
+   "pmid": "41470822",
+   "doi": "10.3390/nu17243877",
+   "how": "full_text",
+   "for": "Muscle Mass, Body Fat, Body Weight",
+   "confirms": true,
+   "note": "Whey subgroup numbers match. 51 of 150 trials rated high risk of bias."
+  },
+  {
+   "pmid": "42625626",
+   "doi": "10.3389/fnut.2026.1860234",
+   "how": "full_text",
+   "for": "Muscle Mass",
+   "confirms": false,
+   "note": "Not on the page. Whey +1.24 kg (0.61 to 1.87)."
+  },
+  {
+   "pmid": "42947921",
+   "doi": "10.3389/fnut.2026.1946052",
+   "how": "full_text",
+   "for": "Muscle Strength",
+   "confirms": true,
+   "note": "Bench +3.48 kg, squat +10.52 kg for whey, with trials disagreeing widely."
+  },
+  {
+   "pmid": "41228181",
+   "doi": "10.3390/healthcare13212814",
+   "how": "full_text",
+   "for": "Muscle Strength, Blood Glucose",
+   "confirms": false,
+   "note": "HOMA-IR also rose (SMD 0.41), which the page leaves out. The paper contradicts itself: its abstract credits whey plus lifting with lean mass, its results show the gain only without lifting."
+  },
+  {
+   "pmid": "39303495",
+   "doi": "10.1016/j.clnu.2024.08.033",
+   "how": "abstract",
+   "for": "Muscle Mass, Muscle Strength, Physical Function",
+   "confirms": true,
+   "note": "Matches."
+  },
+  {
+   "pmid": "29462923",
+   "doi": "10.3390/nu10020221",
+   "how": "full_text",
+   "for": "Recovery, Muscle Soreness",
+   "confirms": true,
+   "note": "Matches."
+  },
+  {
+   "pmid": "40851900",
+   "doi": "10.3389/fnut.2025.1663860",
+   "how": "full_text",
+   "for": "Endurance",
+   "confirms": true,
+   "note": "Whey 0.10 (-0.11 to 0.31). Time to exhaustion 0.45 is any protein."
+  },
+  {
+   "pmid": "37798798",
+   "doi": "10.1186/s12937-023-00878-1",
+   "how": "full_text",
+   "for": "Blood Glucose",
+   "confirms": true,
+   "note": "Whey -2.00 mg/dL matches."
+  },
+  {
+   "pmid": "37536867",
+   "doi": "10.1016/j.ajcnut.2023.05.012",
+   "how": "abstract",
+   "for": "Blood Glucose",
+   "confirms": true,
+   "note": "Matches. The retracted Rao 2021 isn't in its reference list."
+  },
+  {
+   "pmid": "37419751",
+   "doi": "10.1016/j.numecd.2023.05.025",
+   "how": "abstract",
+   "for": "Blood Pressure",
+   "confirms": true,
+   "note": "Matches. The retracted Pins 2006 isn't in its reference list as indexed by OpenAlex."
+  },
+  {
+   "pmid": "39939251",
+   "doi": "10.1016/j.numecd.2025.103858",
+   "how": "abstract",
+   "for": "Triglycerides, LDL Cholesterol",
+   "confirms": true,
+   "note": "Matches."
+  },
+  {
+   "pmid": "29072167",
+   "doi": "10.1016/j.clnesp.2017.04.002",
+   "how": "abstract",
+   "for": "Appetite",
+   "confirms": true,
+   "note": "Matches."
+  },
+  {
+   "pmid": "34201617",
+   "doi": "10.3390/nu13072153",
+   "how": "abstract",
+   "for": "Muscle Soreness",
+   "confirms": false,
+   "note": "Missing trial: less soreness with whey than with placebo or casein."
+  },
+  {
+   "pmid": "41655677",
+   "doi": "10.1016/j.envres.2026.123988",
+   "how": "abstract",
+   "for": "Heavy Metals",
+   "confirms": true,
+   "note": "Matches. Results are for dairy powders as a group."
+  },
+  {
+   "pmid": "38291989",
+   "doi": null,
+   "how": "abstract",
+   "for": "Acne",
+   "confirms": true,
+   "note": "Matches."
+  },
+  {
+   "pmid": "39057089",
+   "doi": "10.3390/cimb46070448",
+   "how": "full_text",
+   "for": "Safety, liver",
+   "confirms": true,
+   "note": "The abstract names a BCAA product, but the full text confirms he also took a whey protein powder."
+  },
+  {
+   "pmid": "25587471",
+   "doi": "10.1155/2014/216570",
+   "how": "full_text",
+   "for": "Safety, liver",
+   "confirms": true,
+   "note": "The product's ingredient list includes whey, and he also took steroids."
+  },
+  {
+   "pmid": "32162241",
+   "doi": null,
+   "how": "abstract",
+   "for": "Kidney Function",
+   "confirms": true,
+   "note": "Sarcopenic older adults. Kidney filtering rose slightly in the whey group."
+  },
+  {
+   "pmid": "39214521",
+   "doi": null,
+   "how": "abstract",
+   "for": "Kidney Function",
+   "confirms": true,
+   "note": "33 g twice a week, type 2 diabetes. Blood urea rose slightly, within normal limits."
+  }
+ ],
+ "changes": [
+  {
+   "id": "C1",
+   "where": "Muscle Mass: grade, consistency",
+   "now": "C, low",
+   "should_be": "B, moderate",
+   "why": "Whey pools are over 0.3 kg and four of five are clear of zero. See F2: a close call for the lead.",
+   "kind": "grade",
+   "evidence": [
+    {
+     "pmid": "41635649",
+     "doi": "10.1155/tsm2/5557511",
+     "quote": "followed by whey protein (SMD = 0.16; 95% CI: 0.05 to 0.28; p = 0.0051; SUCRA 60.23%)"
+    },
+    {
+     "pmid": "42625626",
+     "doi": "10.3389/fnut.2026.1860234",
+     "quote": "Whey protein showed the largest increase in LBM compared with the placebo group (MD = +1.24 kg; 95% CrI: 0.61–1.87; 95% PrI: −0.18 to 2.66)"
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "where": "Muscle Mass: effect_number and sources",
+   "now": "Li Y 2026 not cited",
+   "should_be": "Add whey +1.24 kg (95% range 0.61 to 1.87), with its limits",
+   "why": "Newest whey pool, already used on the casein and plant pages.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "42625626",
+     "doi": "10.3389/fnut.2026.1860234",
+     "quote": "whey protein ranked first (SUCRA = 0.91; MD vs. placebo: +1.24 kg, 95% CrI 0.61–1.87)"
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "where": "Muscle Soreness: count and counter_evidence",
+   "now": "23 trials, 1 benefit",
+   "should_be": "24 trials, 2 benefits",
+   "why": "Missing whey trial.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "34201617",
+     "doi": "10.3390/nu13072153",
+     "quote": "The DOMS was significantly lower for WP, WP/CAS and CAS/WP compared to the CAS and PLA treatments"
+    }
+   ]
+  },
+  {
+   "id": "C4",
+   "where": "Safety rows",
+   "now": "No allergy row",
+   "should_be": "Allergic Reactions, Caution, Not safe with milk allergy",
+   "why": "Same fact has a row on the casein page.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "30646188",
+     "doi": "10.1001/jamanetworkopen.2018.5630",
+     "quote": "milk (1.9%; 95% CI, 1.8%-2.1%)"
+    }
+   ]
+  },
+  {
+   "id": "C5",
+   "where": "Blood Glucose: Adults over 60",
+   "now": "slightly higher insulin",
+   "should_be": "Slightly higher insulin, and a measure of insulin resistance went up too (4 trials)",
+   "why": "The page gives only the helpful HOMA-IR result as a number.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "41228181",
+     "doi": "10.3390/healthcare13212814",
+     "quote": "HOMA-IR [SMD: 0.41 (95% CI: 0.09 to 0.74), p = 0.01; 4 trials]"
+    }
+   ]
+  },
+  {
+   "id": "C6",
+   "where": "Muscle Mass and Muscle Strength: 'In people already eating plenty'",
+   "now": "Includes trials where the comparison group ate 1.0 to 1.3 g/kg",
+   "should_be": "Move them to their own line",
+   "why": "They don't match the heading.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "40012045",
+     "doi": null,
+     "quote": "Participants received, on average, 1.3 g protein/kg body weight/day from their habitual diet"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Muscle Mass and Muscle Strength sit at C because 34 of 49 and 35 of 45 trials fo",
+   "verdict": "matters",
+   "note": "See F2. I'd give B for Muscle Mass. Strength stays C: pools fall on both sides of 0.2."
+  },
+  {
+   "line": "Appetite has no house cut-off. The long-term drop is about 4 points on a 100-poi",
+   "verdict": "accept",
+   "note": "Mixed fits. The long-term pool has only 3 trials."
+  },
+  {
+   "line": "Blood Glucose: people with fasting sugar over 100 improved more (about 4.5 point",
+   "verdict": "accept",
+   "note": "Whey result alone is the right basis."
+  },
+  {
+   "line": "LDL and triglycerides: the newest review doesn't give a separate trial count for",
+   "verdict": "accept",
+   "note": "Page already says 20 is the most it could be."
+  },
+  {
+   "line": "Body Fat, Body Weight and Blood Glucose trial counts were matched by hand from r",
+   "verdict": "accept",
+   "note": "Being off by one or two changes no letter."
+  },
+  {
+   "line": "Fernandes 2018 and Nabuco 2019 (PMID 30676196) look like the same trial of about",
+   "verdict": "accept",
+   "note": "Counted once is the cautious choice."
+  },
+  {
+   "line": "Consumer Reports and Clean Label Project tests of protein powders could only be ",
+   "verdict": "accept",
+   "note": "News summaries only; page is honest without it."
+  },
+  {
+   "line": "FDA's 8.8 microgram lead benchmark is written for women who could become pregnan",
+   "verdict": "settled",
+   "note": "The page says who the number is for."
+  },
+  {
+   "line": "Several Brazilian trials in older women (Nabuco, Fernandes, Sugihara) come from ",
+   "verdict": "accept",
+   "note": "Worth keeping. The letter doesn't rest on them."
+  },
+  {
+   "line": "Two whey trials have been retracted (Rao 2021 on whey before meals, Pins 2006 on",
+   "verdict": "settled",
+   "note": "Neither retracted trial is in the reference lists of the blood pressure or pre-meal reviews as indexed, nor in Mohammadi 2023's text."
+  },
+  {
+   "line": "Karakus and Akkurt and Burnley 2010 were only seen in a review's table, and Dale",
+   "verdict": "accept",
+   "note": "Two or three nulls from a review table; no letter moves."
+  },
+  {
+   "line": "Scite check pending.",
+   "verdict": "settled",
+   "note": "Scite wasn't used in this batch. All PMIDs in the data file were compared with the Retraction Watch file: no match."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "Supplement to Drummond 2026 (PMID 41635649)",
+   "would_settle": "How many trials compared whey directly with placebo",
+   "matters": false
+  },
+  {
+   "url": "Consumer Reports, October 2025 protein powder lead test",
+   "would_settle": "US lead numbers for dairy powders. News reports say dairy was lowest.",
+   "matters": false
+  },
+  {
+   "url": "Full text of Gataa 2025 (PMID 39939251)",
+   "would_settle": "Trial counts for LDL and triglycerides separately",
+   "matters": false
+  }
+ ],
+ "grades": "All hold except Muscle Mass (C to B, a close call). Endurance needs one rule across the three protein pages.",
+ "decisions": [
+  {
+   "id": "F1",
+   "verdict": "confirmed",
+   "why": "Li Y 2026 is on the page with its number, the range for a new trial and its table errors, worded the same on all three pages.",
+   "evidence_pmids": [
+    "42625626"
+   ]
+  },
+  {
+   "id": "F2",
+   "verdict": "refused",
+   "why": "B refused, back to C. The main whey-with-lifting pool is clear of zero, so it isn't `none`, but its SMD 0.16 is under the 0.2 trivial line, and the 0.54 kg is a conversion. Castro +0.26 kg crosses zero, women who lifted +0.23 not clear, Mohammadi muscle mass -0.02, nothing in Davis or Al-Rawhani. One good pool over the line and others under it is consistency `low` in RUBRIC.md, so C. Same rule as Muscle Strength.",
+   "evidence_pmids": [
+    "41635649",
+    "31480653",
+    "41470822",
+    "29688559",
+    "41454445",
+    "39303495",
+    "42625626"
+   ]
+  },
+  {
+   "id": "F3",
+   "verdict": "confirmed",
+   "why": "Martinez Galan 2021 is counted as a benefit. Only that trial shows whey beating casein; the casein page now says so.",
+   "evidence_pmids": [
+    "34201617",
+    "42413910"
+   ]
+  },
+  {
+   "id": "F4",
+   "verdict": "partly",
+   "why": "One rule now gives D on all three. Whey stays `none` (17 of 23 null, pool 0.10, -0.11 to 0.31). The time-to-exhaustion gain pools every protein. The plant page moved to D instead.",
+   "evidence_pmids": [
+    "40851900"
+   ]
+  },
+  {
+   "id": "F5",
+   "verdict": "confirmed",
+   "why": "Only the soldiers' trial is under that heading for muscle. The others have their own lines.",
+   "evidence_pmids": [
+    "30200582",
+    "40012045",
+    "27258300"
+   ]
+  },
+  {
+   "id": "F6",
+   "verdict": "confirmed",
+   "why": "Row present, Caution, sources opened.",
+   "evidence_pmids": [
+    "18384430",
+    "30646188"
+   ]
+  },
+  {
+   "id": "F7",
+   "verdict": "partly",
+   "why": "Whey stays Caution: 28% of whey powders were over a stated lead limit. Casein stays Unclear because the report has no casein category. Both pages now give the same facts and casein says why the grades differ.",
+   "evidence_pmids": [
+    "41655677",
+    "40703701"
+   ]
+  },
+  {
+   "id": "F8",
+   "verdict": "confirmed",
+   "why": "Went further: the two diabetes trials are out of the count too, and Nieman 2020 (whey against water, 5 days, no change in kidney filtering) is in. 4 trials, Safe.",
+   "evidence_pmids": [
+    "25844619",
+    "23317926",
+    "42016236",
+    "32784847"
+   ]
+  },
+  {
+   "id": "F9",
+   "verdict": "confirmed",
+   "why": "Present under adults over 60.",
+   "evidence_pmids": [
+    "41228181"
+   ]
+  },
+  {
+   "id": "F10",
+   "verdict": "confirmed",
+   "why": "Both trials are in Body Fat and Body Weight.",
+   "evidence_pmids": [
+    "19153580",
+    "28679554"
+   ]
+  },
+  {
+   "id": "F11",
+   "verdict": "confirmed",
+   "why": "The basis line says some trials may have used special whey products.",
+   "evidence_pmids": [
+    "37419751"
+   ]
+  },
+  {
+   "id": "F12",
+   "verdict": "confirmed",
+   "why": "Pal 2010 is under LDL.",
+   "evidence_pmids": [
+    "20377924"
+   ]
+  },
+  {
+   "id": "F13",
+   "verdict": "confirmed",
+   "why": "Rosa 2026 is counted. Two more missing trials added: Roschel 2021 (none, muscle and strength) and Brown 2004 (split, muscle). Now 55 (13 benefit, 3 split, 39 none) and 50 (4, 6, 40).",
+   "evidence_pmids": [
+    "41931150",
+    "34358827",
+    "15588291"
+   ]
+  },
+  {
+   "id": "F14",
+   "verdict": "confirmed",
+   "why": "All three pages count trials of at least 4 weeks by hand for muscle, strength and body fat.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F15",
+   "verdict": "confirmed",
+   "why": "About casein. Whey Appetite is 11 of 28 null, so `mixed` holds.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F16",
+   "verdict": "confirmed",
+   "why": "One rule on all three pages: only trials of the powder against little or no protein count.",
+   "evidence_pmids": [
+    "25844619",
+    "32784847"
+   ]
+  },
+  {
+   "id": "F17",
+   "verdict": "confirmed",
+   "why": "The heading is now 'Added or swapped' on all three pages, and the daily protein example is the same (105 g at 150 lb).",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F18",
+   "verdict": "confirmed",
+   "why": "Allergic Reactions is on all three. Other extra rows are fine.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "C1",
+   "verdict": "refused",
+   "why": "See F2: C, small, low.",
+   "evidence_pmids": [
+    "41635649",
+    "31480653"
+   ]
+  },
+  {
+   "id": "C2",
+   "verdict": "confirmed",
+   "why": "In the data, with its limits.",
+   "evidence_pmids": [
+    "42625626"
+   ]
+  },
+  {
+   "id": "C3",
+   "verdict": "confirmed",
+   "why": "24 trials, 2 benefits.",
+   "evidence_pmids": [
+    "34201617"
+   ]
+  },
+  {
+   "id": "C4",
+   "verdict": "confirmed",
+   "why": "Row present.",
+   "evidence_pmids": [
+    "30646188"
+   ]
+  },
+  {
+   "id": "C5",
+   "verdict": "confirmed",
+   "why": "Present.",
+   "evidence_pmids": [
+    "41228181"
+   ]
+  },
+  {
+   "id": "C6",
+   "verdict": "confirmed",
+   "why": "Own lines present.",
+   "evidence_pmids": [
+    "40012045"
+   ]
+  },
+  {
+   "id": "Muscle Mass",
+   "verdict": "refused",
+   "why": "The blind B isn't supported by the rubric's rule for pools on both sides of the line. See F2.",
+   "evidence_pmids": [
+    "41635649",
+    "31480653"
+   ]
+  },
+  {
+   "id": "Heavy Metals",
+   "verdict": "confirmed",
+   "why": "Caution holds on the shop test. The page now says how strict California's level is (0.5 micrograms a day against the FDA's 8.8).",
+   "evidence_pmids": [
+    "39144282",
+    "35690180",
+    "41655677"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,291 @@
+{
+ "slug": "nmn",
+ "reviewed": "2026-12-31",
+ "blind_grades": [
+  {
+   "claim": "NAD Levels",
+   "ours": "A",
+   "mine": "A",
+   "my_effect": "large, improves; high consistency, some concerns",
+   "my_studies": "11 or more",
+   "why_if_different": null
+  },
+  {
+   "claim": "Endurance",
+   "ours": "D",
+   "mine": "C",
+   "my_effect": "mixed, low consistency: threshold power up in one runner trial, no gain in peak power, VO2max or lactate-test speed in the others",
+   "my_studies": 4,
+   "why_if_different": "Change of mind: D holds. 3 of 4 trials found nothing and the fourth moved only a threshold, not top fitness or peak power. The one pooled gain (Gao 2026) mixes in walking tests, which this page counts under Physical Function, and the row says so."
+  },
+  {
+   "claim": "Physical Function",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed, low consistency: one trial with a big walking gain, pooled walking speed flat, longest high-dose trial flat",
+   "my_studies": 8,
+   "why_if_different": null
+  },
+  {
+   "claim": "Muscle Strength",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 7,
+   "why_if_different": null
+  },
+  {
+   "claim": "Muscle Mass",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 7,
+   "why_if_different": null
+  },
+  {
+   "claim": "Insulin Sensitivity",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none on HOMA-IR pool; one clamp trial positive in prediabetic women",
+   "my_studies": 5,
+   "why_if_different": null
+  },
+  {
+   "claim": "Blood Glucose",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 10,
+   "why_if_different": null
+  },
+  {
+   "claim": "Sleep Quality",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too little research: one trial better, one flat",
+   "my_studies": 2,
+   "why_if_different": null
+  },
+  {
+   "claim": "Fatigue",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too little research",
+   "my_studies": 1,
+   "why_if_different": null
+  },
+  {
+   "claim": "Quality of Life",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too little research: one trial better, one not significant",
+   "my_studies": 2,
+   "why_if_different": null
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": "D",
+   "mine": "C",
+   "my_effect": "mixed: top number not clear in two pools, bottom number about 2 mmHg lower in both",
+   "my_studies": 10,
+   "why_if_different": "Change of mind: D holds. The rubric sizes this claim on the top number, which is not clear in either 2026 pool. The clear drop of about 2 in the bottom number is stated in the row."
+  },
+  {
+   "claim": "Artery Stiffness",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too little research",
+   "my_studies": 2,
+   "why_if_different": null
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 9,
+   "why_if_different": null
+  },
+  {
+   "claim": "Triglycerides",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 9,
+   "why_if_different": null
+  },
+  {
+   "claim": "Body Weight",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 9,
+   "why_if_different": null
+  },
+  {
+   "claim": "Cognition",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too little research, no gain in the one trial",
+   "my_studies": 1,
+   "why_if_different": null
+  },
+  {
+   "claim": "All-Cause Mortality",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too little research, mice only",
+   "my_studies": 0,
+   "why_if_different": null
+  },
+  {
+   "claim": "Cancer Risk",
+   "ours": "Unclear",
+   "mine": "Unclear",
+   "my_effect": "no human trial measured it; animal results conflict",
+   "my_studies": 0,
+   "why_if_different": null
+  }
+ ],
+ "examine": [],
+ "visitor_conclusion": "Skip it: NMN raises a blood number but hasn't been shown to do anything you'd feel, and it looks fine for a few months at modest doses.",
+ "right_conclusion": "The same. A visitor should also know that whether it is good or bad for the heart hasn't been checked.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "myths/4 (NMN is illegal in the US)",
+   "problem": "No source is attached, and the lawsuit and the November 2026 ruling rest only on search summaries. The FDA letter (docket FDA-2023-P-0872-2754), the court opinion and the company filings are on hosts this session can't open. The main point does have an openable source: the European safety opinion this page already cites reports both the FDA's 2022 position and its 2025 change, with the FDA letter as its footnote.",
+   "fix": "Use the careful wording in checks/nmn.json c1, cite the European opinion, and drop the lawsuit and ruling until someone opens the opinion.",
+   "evidence_pmids": [
+    "42125559"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "medium",
+   "where": "safety/side_effects (2PY and 4PY)",
+   "problem": "The heart question is the best-supported safety worry on this page, yet it is one line at the end of a paragraph, while Cancer Risk, which rests on mice, has its own row. The line also leaves out the evidence on the other side: 13,108 patients, no extra major heart problems in those who took nicotinamide, which becomes the same leftovers. It is not a Caution: nobody has measured NMN itself and the human evidence conflicts.",
+   "fix": "Add a Heart Disease safety row graded Unclear, 0 trials (full row in checks/nmn.json c2, passes validate.py in a scratch copy), and take the line out of side_effects. Use the same row on nicotinamide-riboside when that page is written.",
+   "evidence_pmids": [
+    "38374343",
+    "40009360",
+    "41177359"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "rows/ldl-cholesterol and rows/triglycerides (studies, counted_trials)",
+   "problem": "The largest NMN trial on the page (Yi 2023, 80 people) reports LDL and triglycerides against placebo in its Table 3 and is missing from both counts. Its LDL result points the wrong way: at day 60 it was 146 mg/dL on 900 mg against 119 on placebo (p = 0.02). That group also started higher (133 against 114), so it is not proof of harm, but a visitor should see it.",
+   "fix": "Count Yi 2023 in both rows (LDL 8 trials, 340 people; triglycerides 7 trials, 310 people) and mention the 900 mg result. Both stay D.",
+   "evidence_pmids": [
+    "36482258"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "safety/side_effects",
+   "problem": "The longest high-dose trial (Igarashi 2026, 1,250 mg a day, 24 weeks) says careful safety monitoring is warranted. The page cites it under safety but doesn't pass that on.",
+   "fix": "Add one sentence (checks/nmn.json c3).",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F5",
+   "severity": "low",
+   "where": "safety/upper_limit",
+   "problem": "It says trials have gone up to 2,000 mg a day, but the page's own Cognition row mentions Abe 2026, which gave 3,000 mg a day, for 42 days.",
+   "fix": "Say the placebo-controlled trials we count went up to 2,000 mg.",
+   "evidence_pmids": [
+    "43030118"
+   ]
+  }
+ ],
+ "overall": {
+  "accuracy": 8,
+  "clarity": 9,
+  "organization": 9,
+  "ready": "after fixes"
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "The US myth now says only what the EFSA 2026 opinion reports (FDA position in 2022, changed in 2025) and cites it. The lawsuit, the ruling and the month are gone: every page about them is blocked here. That the FDA does not approve supplements was read on fda.gov.",
+   "evidence_pmids": [
+    "42125559"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Added a Heart Disease safety row: Unclear, 0 trials, saying nobody measured it for NMN itself. Not Caution: no direct measurement, and the human evidence conflicts. Counter-evidence from two nicotinamide cohorts added (13,108 patients; 3,231 matched pairs, read as abstracts). The line left side_effects.",
+   "evidence_pmids": [
+    "38374343",
+    "40009360",
+    "41177359",
+    "40362700"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Yi 2023 Table 3 confirmed. LDL is now 8 trials and 340 people, triglycerides 7 and 310. LDL on 900 mg (146 vs 119 mg/dL, p = 0.02) is shown with its higher start (133 vs 114); counted as none because the other two doses showed nothing. Both stay D.",
+   "evidence_pmids": [
+    "36482258"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "side_effects now says the 24-week trial at 1,250 mg a day was generally well tolerated but its authors call for careful safety checks (DOI 10.1038/s41514-026-00482-7, abstract).",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "upper_limit keeps 2,000 mg a day for the trials we count and now names the open-label study at 3,000 mg a day for 42 days, in which 9 people took NMN alone.",
+   "evidence_pmids": [
+    "43030118"
+   ]
+  },
+  {
+   "id": "Endurance",
+   "action": "disputed",
+   "what": "Stays D, as the reviewer also concluded. 3 of 4 trials found nothing, the fourth moved one threshold, and the pooled gain mixes in walking tests.",
+   "evidence_pmids": [
+    "34238308",
+    "41651893",
+    "42774067"
+   ]
+  },
+  {
+   "id": "Blood Pressure",
+   "action": "disputed",
+   "what": "Stays D, as the reviewer also concluded. The row is graded on the top number, which is not clear in either 2026 pool; the small drop in the bottom number is stated.",
+   "evidence_pmids": [
+    "41901064",
+    "42514320"
+   ]
+  },
+  {
+   "id": "Study counts",
+   "action": "partly",
+   "what": "Higher blind counts for strength, muscle mass, glucose, triglycerides, LDL and weight were not adopted beyond Yi: no other trial with a between-group result was found in the full texts we hold or in a new wide search of PubMed, OpenAlex and ClinicalTrials.gov. Yi gives no after-treatment glucose or weight. No grade depends on it.",
+   "evidence_pmids": [
+    "36482258",
+    "35215405",
+    "41540253"
+   ]
+  },
+  {
+   "id": "Doctor advice",
+   "action": "fixed",
+   "what": "Found while fixing: liver disease was named with no source, so it was removed. Heart and kidney disease now cite a 2025 review.",
+   "evidence_pmids": [
+    "40362700"
+   ]
+  }
+ ]
+}

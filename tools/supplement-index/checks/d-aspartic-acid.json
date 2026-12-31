@@ -1,0 +1,444 @@
+{
+ "slug": "d-aspartic-acid",
+ "checked": "2026-12-31",
+ "retracted": [],
+ "opened": [
+  {
+   "pmid": "28841667",
+   "doi": "10.1371/journal.pone.0182630",
+   "how": "full_text",
+   "confirms": false,
+   "note": "Numbers match except the 17%: that is both groups pooled. Strength table has 18 men.",
+   "for": "Testosterone, Muscle Strength, Muscle Mass, safety"
+  },
+  {
+   "pmid": "25844073",
+   "doi": "10.1186/s12970-015-0078-7",
+   "how": "full_text",
+   "confirms": false,
+   "note": "Levels and the drop at 6 g match. The starting-level analysis had 16 men, not 24.",
+   "for": "Testosterone, myths"
+  },
+  {
+   "pmid": "38201906",
+   "doi": "10.3390/nu16010076",
+   "how": "full_text",
+   "confirms": false,
+   "note": "No difference from control, but testosterone rose in both groups after the first low-oxygen night.",
+   "for": "Testosterone"
+  },
+  {
+   "pmid": "19860889",
+   "doi": "10.1186/1477-7827-7-120",
+   "how": "full_text",
+   "confirms": true,
+   "note": "450 to 640 ng/dL matches. Randomization and training status are not given.",
+   "for": "Testosterone"
+  },
+  {
+   "pmid": "28280794",
+   "doi": "10.29252/ijrm.15.1.1",
+   "how": "full_text",
+   "confirms": true,
+   "note": "Three of 20 men had side effects; the group is not given.",
+   "for": "Testosterone, safety"
+  },
+  {
+   "pmid": "24074738",
+   "doi": "10.1016/j.nutres.2013.07.010",
+   "how": "abstract",
+   "confirms": true,
+   "note": "No difference between groups. The full paper would not plausibly move a D.",
+   "for": "Testosterone, Strength, Mass, Body Fat"
+  },
+  {
+   "pmid": "29893592",
+   "doi": "10.1123/ijsnem.2018-0076",
+   "how": "abstract",
+   "confirms": true,
+   "note": "No effect on testosterone.",
+   "for": "Testosterone"
+  },
+  {
+   "pmid": null,
+   "doi": "10.1096/fasebj.30.1_supplement.898.12",
+   "how": "abstract",
+   "confirms": true,
+   "note": "Squat and bench gains match and are before to after only. The 2017 paper was seen as an abstract in OpenAlex; also before to after.",
+   "for": "Testosterone, Strength, Mass, Body Fat"
+  },
+  {
+   "pmid": "37697053",
+   "doi": "10.1038/s41443-023-00763-9",
+   "how": "abstract",
+   "confirms": true,
+   "note": "Newest systematic review; most boosters fail.",
+   "for": "Testosterone"
+  },
+  {
+   "pmid": "40248985",
+   "doi": "10.4081/aiua.2025.13554",
+   "how": "abstract",
+   "confirms": false,
+   "note": "Sperm numbers match. Its testosterone rise is not told to visitors.",
+   "for": "Sperm Quality, Testosterone"
+  },
+  {
+   "pmid": "31484465",
+   "doi": "10.3390/biom9090445",
+   "how": "full_text",
+   "confirms": true,
+   "note": "2-fold and 1.6-fold sperm concentration match. No control group described; its table lists no testosterone result for the 2012 study.",
+   "for": "Sperm Quality"
+  },
+  {
+   "pmid": "35185789",
+   "doi": "10.3389/fendo.2021.824078",
+   "how": "full_text",
+   "confirms": true,
+   "note": "2.6 g and 60 men match. It counts the 2012 study as a randomized trial.",
+   "for": "Sperm Quality"
+  },
+  {
+   "pmid": "30068354",
+   "doi": "10.1186/s12970-018-0242-y",
+   "how": "full_text",
+   "confirms": true,
+   "note": "Both quotes match.",
+   "for": "Strength, Mass, forms"
+  },
+  {
+   "pmid": "31385468",
+   "doi": "10.5534/wjmh.190043",
+   "how": "full_text",
+   "confirms": true,
+   "note": "9 of 45 products (20%) contained it.",
+   "for": "forms"
+  },
+  {
+   "pmid": "36818957",
+   "doi": "10.17159/2078-516X/2020/v32i1a7426",
+   "how": "full_text",
+   "confirms": true,
+   "note": "Rat study, general review and the 2009 study, as the page says.",
+   "for": "myths"
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/muscle-strength/real_life",
+   "now": "In men who lifted 4 days a week for 12 weeks, calf strength went up about 17% whether they took D-aspartic acid or placebo.",
+   "should_be": "In men who lifted 4 days a week for 12 weeks, calf strength went up about 17% on average across both groups, and the researchers found no difference between D-aspartic acid and placebo.",
+   "why": "17% is the pooled gain. Table 4 averages work out to about 11% on placebo (264.3 to 293.0) and 18% on D-aspartic acid (243.6 to 287.6).",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "28841667",
+     "doi": "10.1371/journal.pone.0182630",
+     "quote": "Both groups exhibited increases in isometric strength of the plantar flexors by 17%, 95% CI [7%, 28%] (p<0.05)"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/testosterone/counter_evidence",
+   "now": "A 2009 study is the one good result. Testosterone rose about 42% in 23 men after 12 days, and 20 of the 23 went up, while 20 men on placebo didn't change. But the paper doesn't say the groups were picked at random, and the men were untrained, so it doesn't tell lifters much.",
+   "should_be": "A 2009 study is the one good result for D-aspartic acid on its own. Testosterone rose about 42% in 23 men after 12 days, and 20 of the 23 went up, while 20 men on placebo didn't change. But the paper doesn't say the groups were picked at random, and the men were untrained, so it doesn't tell lifters much. In a 2025 trial, testosterone also rose about 16% from the start in 24 infertile men, but they took a mix with ubiquinol and zinc, and the summary doesn't give the placebo result.",
+   "why": "A second favorable testosterone result, from a trial we already cite for sperm, is left out. Grade and count stay.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "40248985",
+     "doi": "10.4081/aiua.2025.13554",
+     "quote": "they showed highly significant increase in total testosterone level (5.06 ± 1.74 vs 5.89 ± 1.62, p=0.009)"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "myths/2/reality",
+   "now": "Nobody has shown that. In 24 men who lift, where they started made no difference to how they responded. Ten overweight men who started near 300 ng/dL also saw no clear rise, though they took a mix and had no placebo group. Low testosterone has causes worth finding, so get a blood test.",
+   "should_be": "Nobody has shown that. In 16 men who lift and took it, where they started made no difference, but their average levels were normal, so that doesn't test low testosterone. Ten overweight men who started near 300 ng/dL also saw no clear rise, though they took a mix and had no placebo group. Low testosterone has causes worth finding, so get a blood test.",
+   "why": "The analysis covered only the men who took D-aspartic acid.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "25844073",
+     "doi": "10.1186/s12970-015-0078-7",
+     "quote": "linear regression analysis was conducted on the baseline and change scores of TT and FT, of the experimental groups (n = 16)"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/testosterone/groups/1/finding",
+   "now": "No rise in any of 3 trials, each 2 weeks long.",
+   "should_be": "No rise beyond placebo in any of 3 trials, each 2 weeks long.",
+   "why": "Testosterone did rise in the boxers, equally in both groups, during low-oxygen nights.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "38201906",
+     "doi": "10.3390/nu16010076",
+     "quote": "significant (p < 0.05) increase in T levels after the first night of the LH–TL protocol in the DAA and C groups (by 22.5% and 20.2%, respectively"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows/testosterone/groups/2/finding",
+   "now": "One 2-week trial saw testosterone fall by about 73 ng/dL in 8 men. A 12-week trial and one in boxers saw no clear change at the same dose.",
+   "should_be": "One 2-week trial saw testosterone fall by about 73 ng/dL in 8 men. A 12-week trial, and one in boxers sleeping in low-oxygen rooms, saw no difference from placebo at the same dose.",
+   "why": "Same reason as c4.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "38201906",
+     "doi": "10.3390/nu16010076",
+     "quote": "DAA supplementation at a dose of 6 g/day for 14 days does not affect the testosterone, cortisol, or hematological responses of athletes"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "SAFETY: status on the current WADA Prohibited List not confirmed. The WADA page ",
+   "verdict": "matters",
+   "note": "Still open safety point. The page tells tested athletes to check the list, which is honest meanwhile."
+  },
+  {
+   "line": "SAFETY: no EFSA, FDA or NIH ODS opinion or limit for D-aspartic acid turned up i",
+   "verdict": "accept",
+   "note": "My web search found no official limit or opinion either. EU legal status stays open; Jędrejko 2023 is open access but I did not open it."
+  },
+  {
+   "line": "SAFETY: Willoughby 2013 side effects (3 men: irritability, nervousness, rapid he",
+   "verdict": "accept",
+   "note": "Roshanzamir (full text) does not give the group, and the page says so. The full Willoughby paper would settle it."
+  },
+  {
+   "line": "SAFETY: the seizure advice is our own caution, drawn from the brain-stimulation ",
+   "verdict": "accept",
+   "note": "Reasonable caution, tied to the brain-stimulation result. No seizure report found."
+  },
+  {
+   "line": "Topo 2009 is not counted because the paper never says the groups were randomized",
+   "verdict": "accept",
+   "note": "My blind count was also 6. The paper gives no randomization, and the grade is D either way."
+  },
+  {
+   "line": "LaMacchia: one trial with three records: a 2015 poster (interim, 9 people), the ",
+   "verdict": "accept",
+   "note": "The 2017 abstract (OpenAlex) also gives only before-to-after gains. The full paper was not opened, so a between-group test cannot be ruled out."
+  },
+  {
+   "line": "Willoughby 2013 and Crewther 2019 were read as abstracts only. Crewther says 'ph",
+   "verdict": "accept",
+   "note": "The abstracts support what the page says."
+  },
+  {
+   "line": "D'Aniello 2012 was read as an abstract plus Di Fiore 2019 and Usiello 2020 (full",
+   "verdict": "accept",
+   "note": "Di Fiore describes no control group. Garolla, which says it took only randomized trials, includes it (review F8)."
+  },
+  {
+   "line": "GamalEl Din 2025 (mix) reports before-to-after numbers in the treated group; the",
+   "verdict": "matters",
+   "note": "The testosterone rise should be told to visitors; see c2. Grade unchanged."
+  },
+  {
+   "line": "The sodium figure (about 460 mg) is our arithmetic from the paper: 10 ml of a 2.",
+   "verdict": "settled",
+   "note": "Arithmetic holds: 10 ml of 2.0 M is 20 mmol of sodium, about 460 mg."
+  },
+  {
+   "line": "Bloomer 2015 (mix, 10 men, open label) is known through Roshanzamir 2017; the pu",
+   "verdict": "accept",
+   "note": "The page says it was a mix with no placebo group."
+  },
+  {
+   "line": "Lak 2022 (body composition review, 5 trials) was read as an abstract; the site w",
+   "verdict": "accept",
+   "note": "Site blocked here too. The row does not rest on it."
+  },
+  {
+   "line": "Cortisol (Crewther 2019 and Płoszczyca 2023, no effect in both) and Endurance (L",
+   "verdict": "accept",
+   "note": "Editorial choice. Neither would change the advice."
+  },
+  {
+   "line": "Retraction check: no trial cited here is in the retraction database or flagged b",
+   "verdict": "settled",
+   "note": "Rechecked: nothing for this supplement in the retraction file, and PubMed flagged papers matching \"D-aspartic acid\" are not trials of it."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.scirp.org/journal/PaperDownload.aspx?paperID=24016",
+   "would_settle": "D'Aniello 2012: whether it had a control group and random assignment. One study, so Sperm Quality would stay low.",
+   "matters": false
+  },
+  {
+   "url": "https://brieflands.com/articles/asjsm-120161.pdf",
+   "would_settle": "Lak 2022: which 5 trials it includes and where the 7.12 and 12 g doses come from.",
+   "matters": false
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "F1",
+   "verdict": "confirmed",
+   "why": "Melville 2017 in full: the 17% (95% CI 7 to 28) is both groups pooled. The page now says so. Table 4: placebo 264.3 to 293.0, D-aspartic acid 243.6 to 287.6.",
+   "evidence_pmids": [
+    "28841667"
+   ]
+  },
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Same as F1; the fix is in the data file.",
+   "evidence_pmids": [
+    "28841667"
+   ]
+  },
+  {
+   "id": "F2",
+   "verdict": "confirmed",
+   "why": "The mix trial's abstract gives testosterone 5.06 to 5.89 ng/mL (p = 0.009) and no placebo result. Topo 2009 in full: 4.5 to 6.4 against 4.6 to 4.7 ng/mL, 20 of 23 rose, randomization not mentioned.",
+   "evidence_pmids": [
+    "40248985",
+    "19860889"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "In the data file. 'Untrained' was rightly replaced, see F6.",
+   "evidence_pmids": [
+    "40248985",
+    "19860889"
+   ]
+  },
+  {
+   "id": "F3",
+   "verdict": "confirmed",
+   "why": "Melville 2015 in full: the regression covers the 16 men who took it (r = 0.10, P = 0.70), and their average starting levels were normal.",
+   "evidence_pmids": [
+    "25844073",
+    "36818957"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "In the data file.",
+   "evidence_pmids": [
+    "25844073"
+   ]
+  },
+  {
+   "id": "F4",
+   "verdict": "partly",
+   "why": "Płoszczyca 2023 in full: up 22.5% and 20.2% after the first low-oxygen night, area under the curve not different. But after 6 nights testosterone was still significantly up (15.6%) only in the D-aspartic acid group, and the page didn't say so. Added. Still no effect beyond placebo, so the count, effect and D stay.",
+   "evidence_pmids": [
+    "38201906"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "partly",
+   "why": "The wording holds; the six-night result was added, see F4.",
+   "evidence_pmids": [
+    "38201906"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "In the data file; no difference from placebo at 6 g in either trial.",
+   "evidence_pmids": [
+    "38201906",
+    "28841667"
+   ]
+  },
+  {
+   "id": "F5",
+   "verdict": "confirmed",
+   "why": "Free testosterone ended at 363.4 pmol/L at 6 g against 480.9 on placebo, P = 0.005.",
+   "evidence_pmids": [
+    "25844073"
+   ]
+  },
+  {
+   "id": "F6",
+   "verdict": "confirmed",
+   "why": "Topo gives no training details. Melville 2015 says sedentary and a table in Roshanzamir says healthy sedentary, so 'later papers describe them as inactive' is right.",
+   "evidence_pmids": [
+    "19860889",
+    "25844073",
+    "28280794"
+   ]
+  },
+  {
+   "id": "F7",
+   "verdict": "confirmed",
+   "why": "Strength table has 8 + 10 men, so 20 + 18 + 15 = 53. The muscle scans cover 19, so Muscle Mass stays 54.",
+   "evidence_pmids": [
+    "28841667"
+   ]
+  },
+  {
+   "id": "F8",
+   "verdict": "confirmed",
+   "why": "Garolla included only randomized trials and lists this one; Di Fiore and Usiello describe no control group, and the study's own abstract describes two treated patient groups. The full paper was blocked. Count stays 0. If it proves randomized, 1 trial is still too little research and a D.",
+   "evidence_pmids": [
+    "35185789",
+    "31484465",
+    "33218144"
+   ]
+  },
+  {
+   "id": "F9",
+   "verdict": "confirmed",
+   "why": "The sentence is gone.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "Lead: seizure caution",
+   "verdict": "confirmed",
+   "why": "I found no source tying the supplement to seizures in people. Rightly off the page and kept as an open note.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "Unsourced advice (house rule)",
+   "verdict": "confirmed",
+   "why": "Opened the sources: they support the text on cancer, under 18s, certification and the L form.",
+   "evidence_pmids": [
+    "29562364",
+    "28044048",
+    "42639281",
+    "33218144"
+   ]
+  },
+  {
+   "id": "second-reader-1",
+   "verdict": "confirmed",
+   "why": "Added a Women line to Testosterone: no trials found, and Melville 2017 says effects in women have yet to be explored.",
+   "evidence_pmids": [
+    "28841667"
+   ]
+  },
+  {
+   "id": "second-reader-2",
+   "verdict": "confirmed",
+   "why": "Open notes: WADA and official-limit lines updated, animal safety work recorded, and the two settled lines (sodium arithmetic, retraction check) taken out.",
+   "evidence_pmids": [
+    "38201906",
+    "28280794",
+    "21524945"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,330 @@
+{
+ "slug": "hyaluronic-acid",
+ "reviewed": "2026-12-31",
+ "blind_grades": [
+  {
+   "claim": "Skin Hydration",
+   "ours": "C",
+   "mine": "B",
+   "my_effect": "small, improves; moderate consistency; some_concerns (pooled SMD 0.40, 0.11 to 0.68, 4 trials, Sun 2022; C only if quality is rated serious)",
+   "my_studies": "about 12",
+   "why_if_different": "I read trial quality as some concerns, which gives B. The page rates it serious because makers ran or supplied nearly all of the trials, four are known only second-hand and most analyze completers only. RUBRIC.md then gives C with no override. I accept C. D has no route: five trials beat placebo and the pooled result is clear of zero (Sun 2022)."
+  },
+  {
+   "claim": "Skin Aging",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed; low consistency (wrinkle depth better in some trials, not in others; elasticity pool of 2 trials not clear of zero, Yang 2025)",
+   "my_studies": "about 12",
+   "why_if_different": null
+  },
+  {
+   "claim": "Joint Pain",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed; low consistency (Cicero, Sugiyama and rooster comb trials won; Kalman, Sato 2009, Tashiro did not)",
+   "my_studies": "about 10",
+   "why_if_different": null
+  },
+  {
+   "claim": "Physical Function",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none; most trials found no difference from placebo (Kalman, Tashiro, Sugiyama, Martinez-Puig, Cicero function score)",
+   "my_studies": "about 7",
+   "why_if_different": null
+  },
+  {
+   "claim": "Muscle Strength",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed; 3 maker-linked rooster comb yogurt trials, the largest won in men only",
+   "my_studies": "3",
+   "why_if_different": null
+  },
+  {
+   "claim": "Dry Eyes",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research; one unblinded add-on trial with eye drops",
+   "my_studies": "1",
+   "why_if_different": null
+  }
+ ],
+ "visitor_conclusion": "Swallowed hyaluronic acid may make facial skin slightly moister on a meter; wrinkles and knee pain are a maybe, it won't improve movement, and anyone with a cancer history should ask first.",
+ "right_conclusion": true,
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "safety.talk_to_clinician_first; myth 6 (Hyaluronic acid causes cancer)",
+   "problem": "The warning says more than its one opinion paper. The page has the paper saying people with a HISTORY of cancer shouldn't take it by mouth. The abstract says oral forms should be contraindicated in cancer PATIENTS, and its title asks for caution in LONG-TERM use after cancer. The page also states as plain fact that it 'can push cells to multiply', and never calls the source an opinion paper. It leaves out the one direct test we found: tumor-bearing mice given it by mouth for 4 weeks (Seino 2014, maker co-authored), with little change in tumor growth or spread.",
+   "fix": "Keep the warning and its place, but use the paper's own two statements, call it an opinion paper, and add the mouse study with its maker link. Changes c1, c2, c3.",
+   "evidence_pmids": [
+    "26410544",
+    "24894153"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "medium",
+   "where": "Skin Hydration, plain_english; copy summary",
+   "problem": "'In most trials' contradicts the row's own count: 5 of 11 beat the dummy product. The copy line adds 'people couldn't feel it' as if true of every trial; that is one trial of 150, and the page itself says a 60-woman trial's questionnaire agreed with the meter.",
+   "fix": "Say 'about half the trials' and tie the not-noticing to the biggest trial. Changes c4, c5.",
+   "evidence_pmids": [
+    "41422283",
+    "34933842"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "Skin Hydration, counted_trials, Kajimoto 2001",
+   "problem": "Marked split, but neither source shows a moisture win over placebo. Kawada 2014 describes a rise from before to after within the hyaluronic acid group, and Dolečková 2025 lists +9.2%, not significant. By our rule that is 'none'. Sato 2002 and Sato 2007 can stay split because the two sources really disagree.",
+   "fix": "Mark it none: 5 better, 4 mixed, 2 nothing. C stays. Changes c6, c7.",
+   "evidence_pmids": [
+    "25014997",
+    "41422283"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Skin Hydration and Skin Aging, studies_basis",
+   "problem": "The page says some results were read 'in a review'. It doesn't say who wrote those papers: Kewpie staff (Kawada 2014, Oe 2017) and mostly Contipro staff (Dolečková 2025), both makers. It matters because Kewpie's review calls Sato 2002 and Sato 2007 clear wins, while the Contipro table lists them as no gain or not significant.",
+   "fix": "Say those papers were written by makers' staff. Changes c8, c9.",
+   "evidence_pmids": [
+    "25014997",
+    "41422283",
+    "28761365"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Joint Pain and Physical Function, studies_basis",
+   "problem": "Rooster comb extracts that are 60 to 70% hyaluronic acid are fair to count if visitors are told. The page says they count but not how much rests on them: 3 of 10 pain trials (Nelson, Sánchez, Kalman), including 2 of the 4 wins, and 2 of 7 function trials (Kalman, Martinez-Puig). Muscle Strength does say it.",
+   "fix": "State the numbers. Changes c10, c11.",
+   "evidence_pmids": [
+    "24899570",
+    "25024048",
+    "18208600"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Skin Hydration and Skin Aging, Montero-Vilchez 2025",
+   "problem": "The basis says mixes with collagen are left out, yet this product (Dermial) is over 60% hyaluronic acid with over 5% collagen and over 5% chondroitin-type compounds. Counting it is consistent with the knee rows, but the sentence is untrue as written.",
+   "fix": "Say one trial used an extract that is mostly hyaluronic acid. Changes c8, c9.",
+   "evidence_pmids": [
+    "40498387"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Muscle Strength, grade_reason and funding notes",
+   "problem": "Visitors aren't told the maker was involved. Two of the four authors of the 2012 trial work at Bioibérica, which makes Mobilee, and both are also authors of Solà 2015 and Moriña 2018. Our funding notes for those two are blank.",
+   "fix": "Say it in the reason and fill the funding notes. Changes c12, c13. C holds: fewer than four trials.",
+   "evidence_pmids": [
+    "26302034",
+    "29888778"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "dosing.typical",
+   "problem": "'Older trials got the same from 120 mg as from 240 mg' rests on one sentence in a Kewpie staff review that compares two separate small trials (22 and 35 people). Dolečková 2025 lists neither as a significant moisture gain. No trial put the two doses side by side in that review.",
+   "fix": "Drop the clause. Change c14.",
+   "evidence_pmids": [
+    "25014997",
+    "41422283"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "Physical Function, grade_reason",
+   "problem": "'Even the trials that found less pain didn't show people moving better' covers Nelson 2015, which reports better pain and function and which the same row says it couldn't confirm.",
+   "fix": "Say 'Two trials that found less pain'. Change c15.",
+   "evidence_pmids": [
+    "32650511",
+    "38234616",
+    "24899570"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "low",
+   "where": "Joint Pain, grade_reason",
+   "problem": "'The biggest had only 78 people' leaves out Moriña 2018, a pooled paper on 148 people with rooster comb yogurt that found 24.6% less pain. It overlaps Sánchez 2014, so it can't be counted, but a visitor should know.",
+   "fix": "Add one sentence to the basis (in c10).",
+   "evidence_pmids": [
+    "29888778",
+    "26818459"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "low",
+   "where": "safety.talk_to_clinician_first, pregnancy",
+   "problem": "'Trials didn't include you' is a statement about every trial, and no source on the page shows it.",
+   "fix": "Say 'we found no trials in pregnancy or breastfeeding'. In change c1.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F12",
+   "severity": "low",
+   "where": "proposed_claims, Inflammation",
+   "problem": "Šínová 2026 (10.1038/s41598-026-80937-9), a 150-person placebo-controlled report by Contipro staff, found lower CRP at 120 mg. With Nelson 2015 that is two maker-linked trials: too little for a letter above D. Leaving it off is fine.",
+   "fix": "No change needed.",
+   "evidence_pmids": [
+    "24899570"
+   ]
+  }
+ ],
+ "examine": [],
+ "overall": {
+  "accuracy": 7,
+  "clarity": 8,
+  "organization": 9,
+  "ready": "after fixes"
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Safety text and myth now give the paper's two statements (people with cancer shouldn't take it by mouth; care with long-term use after cancer), call it an opinion paper and not a trial, and name the 2014 mouse test and its maker tie. 'No trial in people with cancer' was also wrong: small trials gave a mix containing it to people with bladder or prostate cancer for bladder symptoms, so the page now says no trial checked whether it affects cancer.",
+   "evidence_pmids": [
+    "26410544",
+    "24894153",
+    "35893598",
+    "34337507"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "The row now says about half the trials, and the copy line ties the not-noticing to the biggest trial.",
+   "evidence_pmids": [
+    "41422283",
+    "34933842"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Kajimoto 2001 is marked none: the moisture gain was before to after only, and the later table lists +9.2%, not significant. The count is now 5 better, 4 mixed, 2 nothing. The dermatologist's rating that did beat placebo is noted in unsure.",
+   "evidence_pmids": [
+    "25014997",
+    "41422283"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Both skin rows now say the second-hand results come from papers written mostly by makers' staff, and that makers' staff were authors on at least 6 of 11 and 6 of 13 trials.",
+   "evidence_pmids": [
+    "25014997",
+    "41422283",
+    "28761365",
+    "34203487",
+    "38009035",
+    "25834304",
+    "40498387"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Joint Pain now says 3 of 10 trials (2 of the 4 wins) used rooster comb extract, makers' staff were authors on at least 5 and a maker paid for a sixth. Physical Function says 2 of 7 used the extract, staff were authors on at least 4 and a maker paid for a fifth.",
+   "evidence_pmids": [
+    "24899570",
+    "25024048",
+    "18208600",
+    "38234616",
+    "41479667",
+    "23226979"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "The trial stays in the count and the text says why. The product is over 60% hyaluronic acid at 60 mg a day, so at most about 21 mg is collagen, against 5 g in the collagen trial on the page, and the knee extracts that count are the same kind of product. It found no moisture gain, so keeping it flatters nothing. C with or without it.",
+   "evidence_pmids": [
+    "40498387",
+    "38931263",
+    "18208600"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "The row and the funding notes now name the maker. Stronger than the review said: Bioiberica staff were authors on all three trials, Sánchez 2014 included, not on at least two.",
+   "evidence_pmids": [
+    "25024048",
+    "26302034",
+    "29888778"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "The 120 against 240 mg clause and its source are gone from the dosing text.",
+   "evidence_pmids": [
+    "25014997",
+    "41422283"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Now reads 'Two trials that found less pain'.",
+   "evidence_pmids": [
+    "32650511",
+    "38234616",
+    "24899570"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "The 2018 paper on 148 people is now named in the Joint Pain basis, with the reason it isn't counted again.",
+   "evidence_pmids": [
+    "29888778"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "partly",
+   "what": "The old sentence was unsupported and is gone. The proposed 'no trials in pregnancy' is disputed because it is false: Parente 2023 (250 pregnant women) and Porcaro 2024 (56, randomized) gave 200 mg a day in a mix with lipoic acid, magnesium and vitamins. The page now says so and still says to leave it out unless a doctor says otherwise.",
+   "evidence_pmids": [
+    "37736936",
+    "38337402"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "No change needed, as the review says.",
+   "evidence_pmids": [
+    "24899570"
+   ]
+  },
+  {
+   "id": "Skin Hydration",
+   "action": "disputed",
+   "what": "Stays C, not B. Quality is rated serious because makers' staff were authors on at least 6 of 11 trials and 3 of the 5 wins, four results are known only second-hand and most trials analyzed completers only. With that rating the rubric gives C, which the reviewer accepts.",
+   "evidence_pmids": [
+    "41422283",
+    "34203487",
+    "38009035",
+    "25834304",
+    "40498387",
+    "35719159"
+   ]
+  }
+ ]
+}

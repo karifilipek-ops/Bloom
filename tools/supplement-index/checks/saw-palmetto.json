@@ -1,0 +1,922 @@
+{
+ "slug": "saw-palmetto",
+ "checked": "2026-12-31",
+ "retracted": [
+  {
+   "pmid": "23173650",
+   "who": "Iacono 2012 (blend trial)",
+   "in": "none of ours",
+   "effect_on_us": "None"
+  },
+  {
+   "pmid": "24606563",
+   "who": "Minutoli 2014 (rats)",
+   "in": "none of ours",
+   "effect_on_us": "None"
+  },
+  {
+   "pmid": "27527161",
+   "who": "Tan 2016 (liver cancer cells and mice), expression of concern",
+   "in": "none of ours",
+   "effect_on_us": "None"
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "37345871",
+   "doi": "10.1002/14651858.CD001423.pub4",
+   "how": "abstract",
+   "for": "Urinary Symptoms",
+   "confirms": true,
+   "note": "-0.90 (-1.74 to -0.07), 9 studies, 1,681 men, high certainty. Little to no difference."
+  },
+  {
+   "pmid": "38164033",
+   "doi": "10.5534/wjmh.230222",
+   "how": "full_text",
+   "for": "Urinary Symptoms, Permixon form",
+   "confirms": false,
+   "note": "Numbers match, but the page credits the result to 19 trials (C4). Hexane against the rest p=0.23."
+  },
+  {
+   "pmid": "21954478",
+   "doi": "10.1001/jama.2011.1364",
+   "how": "full_text",
+   "for": "Urinary, Erectile, taking more",
+   "confirms": true,
+   "note": "14.42 to 12.22 against 14.69 to 11.70. IIEF -0.52 against -1.06."
+  },
+  {
+   "pmid": "23253958",
+   "doi": "10.1016/j.juro.2012.09.037",
+   "how": "full_text",
+   "for": "PSA advice",
+   "confirms": true,
+   "note": "+0.23 against +0.16, p=0.50. Authors say doctors need not adjust PSA."
+  },
+  {
+   "pmid": "41652806",
+   "doi": "10.1111/jocd.70717",
+   "how": "full_text",
+   "for": "Hair Growth",
+   "confirms": true,
+   "note": "300.0 to 318.6 against 306.9 to 296.8. Self-rated growth 70% against 65%."
+  },
+  {
+   "pmid": "38021422",
+   "doi": "10.2147/CCID.S435795",
+   "how": "full_text",
+   "for": "Hair Growth, DHT, serums",
+   "confirms": false,
+   "note": "Results match. The dose doesn't: 100 mg of oil in a 400 mg capsule (C2, C3)."
+  },
+  {
+   "pmid": "32620155",
+   "doi": "10.1186/s12894-020-00648-9",
+   "how": "full_text",
+   "for": "Testosterone, PSA",
+   "confirms": false,
+   "note": "Results match. The dose doesn't: 400 mg of oil a day (C1)."
+  },
+  {
+   "pmid": "23298508",
+   "doi": "10.1177/039463201202500435",
+   "how": "abstract",
+   "for": "Against finasteride for hair",
+   "confirms": true,
+   "note": "38% against 68%, no dummy pill."
+  },
+  {
+   "pmid": "7805711",
+   "doi": "10.1159/000475388",
+   "how": "abstract",
+   "for": "DHT, Testosterone, myth",
+   "confirms": true,
+   "note": "Finasteride 5 mg cut DHT 65% after one dose. Permixon like placebo."
+  },
+  {
+   "pmid": "8381228",
+   "doi": "10.1002/pros.2990220107",
+   "how": "abstract",
+   "for": "DHT counter evidence",
+   "confirms": false,
+   "note": "Likely the same trial as Strauch 1994 (C9)."
+  },
+  {
+   "pmid": "15114742",
+   "doi": null,
+   "how": "abstract",
+   "for": "DHT and Testosterone over 2 years",
+   "confirms": true,
+   "note": "No change, no comparison group. PSA unchanged too."
+  },
+  {
+   "pmid": "11337315",
+   "doi": "10.1016/s0090-4295(00)01052-9",
+   "how": "abstract",
+   "for": "DHT inside the prostate",
+   "confirms": false,
+   "note": "Not on the page. A blend cut tissue DHT 32% against placebo."
+  },
+  {
+   "pmid": "8876706",
+   "doi": "10.1002/(SICI)1097-0045(199610)29:4<231::AID-PROS4>3.0.CO;2-E",
+   "how": "abstract",
+   "for": "Against finasteride",
+   "confirms": true,
+   "note": "Numbers match. The page leaves out equal symptom scores (C13)."
+  },
+  {
+   "pmid": "42751554",
+   "doi": "10.1093/sexmed/qfag088",
+   "how": "full_text",
+   "for": "Erectile Function",
+   "confirms": true,
+   "note": "g -0.08 (-0.93 to 0.77), very low certainty."
+  },
+  {
+   "pmid": "33452912",
+   "doi": "10.1007/s00345-020-03577-2",
+   "how": "full_text",
+   "for": "Pelvic pain, Erectile",
+   "confirms": true,
+   "note": "4.18 points better, 73.0% against 32.9%. IIEF-5 +1.32 against +1.01, p=0.48."
+  },
+  {
+   "pmid": "30880074",
+   "doi": "10.1016/j.urology.2019.02.030",
+   "how": "abstract",
+   "for": "Urinary and Erectile counter evidence",
+   "confirms": true,
+   "note": "Better IPSS and IIEF. PSA was measured but no result is given."
+  },
+  {
+   "pmid": "12887481",
+   "doi": "10.1046/j.1464-410x.2003.04316.x",
+   "how": "abstract",
+   "for": "Erectile Function",
+   "confirms": true,
+   "note": "No difference on IIEF."
+  },
+  {
+   "pmid": "11744467",
+   "doi": "10.1016/s0090-4295(01)01442-x",
+   "how": "abstract",
+   "for": "Erectile Function",
+   "confirms": true,
+   "note": "No change in either group."
+  },
+  {
+   "pmid": null,
+   "doi": "10.4236/fns.2026.173021",
+   "how": "abstract",
+   "for": "Erectile Function",
+   "confirms": true,
+   "note": "80 enrolled, 62 analyzed. Sexual function better, p=0.041."
+  },
+  {
+   "pmid": "41507085",
+   "doi": "10.1002/bcp.70442",
+   "how": "abstract",
+   "for": "Lasting sexual and mood symptoms",
+   "confirms": true,
+   "note": "Forum for post-finasteride syndrome, 4.7 years on average, three full recoveries. No full text."
+  },
+  {
+   "pmid": "36304597",
+   "doi": "10.1080/08998280.2022.2121575",
+   "how": "abstract",
+   "for": "Stop 2 weeks before surgery",
+   "confirms": true,
+   "note": "General advice for all supplements. Same review says saw palmetto isn't linked to bleeding."
+  },
+  {
+   "pmid": "42480876",
+   "doi": "10.1016/j.jep.2026.122221",
+   "how": "abstract",
+   "for": "Aspirin and age 75, liver",
+   "confirms": true,
+   "note": "3.89 and 2.28 match. Liver and bile signal not told to visitors (C10)."
+  },
+  {
+   "pmid": "11489067",
+   "doi": "10.1046/j.1365-2796.2001.00851.x",
+   "how": "abstract",
+   "for": "Bleeding during an operation",
+   "confirms": true,
+   "note": "One man."
+  },
+  {
+   "pmid": "20120986",
+   "doi": null,
+   "how": "abstract",
+   "for": "Blood in urine",
+   "confirms": true,
+   "note": "One man. PubMed's index terms list aspirin and clopidogrel, so he may have been on both."
+  },
+  {
+   "pmid": "18090773",
+   "doi": "10.1097/01.prs.0000295972.18570.0b",
+   "how": "abstract",
+   "for": "Platelet test in 10 volunteers",
+   "confirms": true,
+   "note": "No effect in 2 weeks."
+  },
+  {
+   "pmid": null,
+   "doi": "10.1201/9781003760719-23",
+   "how": "abstract",
+   "for": "Pregnancy, breastfeeding, children, dose",
+   "confirms": true,
+   "note": "\"administration during pregnancy, nursing or to young children is contraindicated\"."
+  },
+  {
+   "pmid": "16800417",
+   "doi": "10.1097/01.smj.0000215642.76198.44",
+   "how": "abstract",
+   "for": "Liver and pancreas case",
+   "confirms": true,
+   "note": "55, came back on restarting."
+  },
+  {
+   "pmid": "20531057",
+   "doi": "10.1097/SMJ.0b013e3181e1e3ee",
+   "how": "abstract",
+   "for": "Pancreas case",
+   "confirms": true,
+   "note": "Man, 65, after one week."
+  },
+  {
+   "pmid": "21867545",
+   "doi": "10.1186/1752-1947-5-414",
+   "how": "abstract",
+   "for": "Pancreas case",
+   "confirms": true,
+   "note": "Man, 61."
+  },
+  {
+   "pmid": "42812739",
+   "doi": "10.7759/cureus.115418",
+   "how": "abstract",
+   "for": "Liver case",
+   "confirms": true,
+   "note": "About 4 months of use. An antibiotic and warfarin muddy the cause."
+  },
+  {
+   "pmid": "18534327",
+   "doi": "10.1016/j.ctim.2007.10.005",
+   "how": "abstract",
+   "for": "Liver Injury",
+   "confirms": true,
+   "note": "Small bilirubin difference; can't rule out rare harm."
+  },
+  {
+   "pmid": "23027164",
+   "doi": "10.1542/peds.2011-2679",
+   "how": "abstract",
+   "for": "Children",
+   "confirms": true,
+   "note": "Girl, 11, hot flashes."
+  },
+  {
+   "pmid": "26043832",
+   "doi": "10.1159/000431327",
+   "how": "abstract",
+   "for": "Children",
+   "confirms": true,
+   "note": "Girl, 10, hot flashes that came back on retrying."
+  },
+  {
+   "pmid": "24527031",
+   "doi": "10.1155/2014/145325",
+   "how": "abstract",
+   "for": "Cyclosporine",
+   "confirms": true,
+   "note": "\"concomitant use should be avoided\"."
+  },
+  {
+   "pmid": "28762712",
+   "doi": null,
+   "how": "abstract",
+   "for": "Other medicines",
+   "confirms": true,
+   "note": "Saw palmetto is in the low-likelihood list."
+  },
+  {
+   "pmid": "19591529",
+   "doi": "10.2165/00002018-200932080-00003",
+   "how": "abstract",
+   "for": "Side effects",
+   "confirms": true,
+   "note": "Mild and similar to placebo."
+  },
+  {
+   "pmid": "30372936",
+   "doi": "10.1016/j.foodchem.2018.08.093",
+   "how": "abstract",
+   "for": "Fakes",
+   "confirms": true,
+   "note": "9 commercial extracts, all outside the real range."
+  },
+  {
+   "pmid": "28723522",
+   "doi": "10.1016/j.euf.2016.04.002",
+   "how": "abstract",
+   "for": "Permixon night trips",
+   "confirms": true,
+   "note": "-0.31 a night."
+  },
+  {
+   "pmid": "29694707",
+   "doi": "10.1111/bju.14362",
+   "how": "abstract",
+   "for": "Permixon night trips",
+   "confirms": true,
+   "note": "-0.64 a night."
+  },
+  {
+   "pmid": "14665895",
+   "doi": "10.1097/01.ju.0000101487.83730.80",
+   "how": "abstract",
+   "for": "Older pelvic pain trial",
+   "confirms": true,
+   "note": "24.7 to 24.6 at 1 year, open label."
+  },
+  {
+   "pmid": "26010505",
+   "doi": "10.1111/ajd.12352",
+   "how": "abstract",
+   "for": "Scalp serums",
+   "confirms": true,
+   "note": "50 men, no placebo."
+  },
+  {
+   "pmid": "43197375",
+   "doi": "10.1007/s13555-026-02003-6",
+   "how": "abstract",
+   "for": "Blends, missed trial",
+   "confirms": false,
+   "note": "264 people, +8.26 hairs per cm2 over placebo (C8)."
+  },
+  {
+   "pmid": "39911983",
+   "doi": "10.1159/000540081",
+   "how": "abstract",
+   "for": "Blends, missed trial",
+   "confirms": false,
+   "note": "80 people, better than placebo at 6 months."
+  },
+  {
+   "pmid": "12006122",
+   "doi": "10.1089/acm.2002.8.143",
+   "how": "abstract",
+   "for": "Blends",
+   "confirms": true,
+   "note": "6 of 10. A 2026 review gives 11% on placebo."
+  },
+  {
+   "pmid": "42512824",
+   "doi": "10.3390/medicina62071282",
+   "how": "full_text",
+   "for": "Search for missed hair trials",
+   "confirms": true,
+   "note": "Covers only scalp products. No missed pill trial."
+  },
+  {
+   "pmid": "41561175",
+   "doi": "10.3389/fnut.2025.1719711",
+   "how": "full_text",
+   "for": "Search for missed hair trials",
+   "confirms": true,
+   "note": "Only Prager and Rossi for saw palmetto. No missed trial."
+  }
+ ],
+ "changes": [
+  {
+   "id": "C1",
+   "where": "rows/testosterone/dose",
+   "now": "320 mg to 1,000 mg a day",
+   "should_be": "320 to 400 mg a day",
+   "why": "1,000 mg is the weight of two capsules, mostly filler. The oil was 400 mg a day.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "32620155",
+     "doi": "10.1186/s12894-020-00648-9",
+     "quote": "500 mg capsule two times a day; 400 mg/day of saw palmetto oil in active treatment groups."
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "where": "rows/hair-growth/dose",
+   "now": "160 mg a day of a fatty acid extract, or a 400 mg enriched oil capsule",
+   "should_be": "160 mg a day of a fatty acid extract, or 100 mg a day of an enriched oil (in a 400 mg capsule)",
+   "why": "400 mg was the capsule, not the oil. A buyer would take four times the tested amount.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "38021422",
+     "doi": "10.2147/CCID.S435795",
+     "quote": "Each 400 mg capsule contained 100 mg of VISPO."
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "where": "rows/dht-levels/dose",
+   "now": "320 mg a day, or a 400 mg enriched oil capsule",
+   "should_be": "320 mg a day, or 100 mg a day of an enriched oil (in a 400 mg capsule)",
+   "why": "Same capsule weight error as Hair Growth.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "38021422",
+     "doi": "10.2147/CCID.S435795",
+     "quote": "Each 400 mg capsule contained 100 mg of VISPO."
+    }
+   ]
+  },
+  {
+   "id": "C4",
+   "where": "rows/urinary-symptoms/plain_english",
+   "now": "If you get up at night to pee because of your prostate, don't expect much. Across 19 trials it beat a dummy pill by less than most men can feel. See a doctor about new trouble peeing, so an infection or prostate cancer isn't missed.",
+   "should_be": "If you get up at night to pee because of your prostate, don't expect much. Across the 9 trials that could be pooled, it beat a dummy pill by less than most men can feel. See a doctor about new trouble peeing, so an infection or prostate cancer isn't missed.",
+   "why": "The 0.9 point result comes from 9 trials (1,681 men). 19 is how many trials exist.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "38164033",
+     "doi": "10.5534/wjmh.230222",
+     "quote": "9 studies, 1,681 participants; high CoE"
+    }
+   ]
+  },
+  {
+   "id": "C5",
+   "where": "rows/urinary-symptoms/studies_basis",
+   "now": "Placebo trials of saw palmetto on its own in the 2023 Cochrane review. At least four small trials have come out since or fell outside it.",
+   "should_be": "Placebo trials of saw palmetto on its own in the 2023 Cochrane review. Nine of them (1,681 men) make up the main 3 to 6 month result. At least four small trials have come out since or fell outside it.",
+   "why": "Says which trials the number comes from.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "38164033",
+     "doi": "10.5534/wjmh.230222",
+     "quote": "19 studies comparing Serenoa repens with placebo"
+    }
+   ]
+  },
+  {
+   "id": "C6",
+   "where": "rows/urinary-symptoms/quality",
+   "now": "some_concerns",
+   "should_be": "good",
+   "why": "Cochrane rates the main result high certainty, and RUBRIC.md maps high to good. The letter stays C because the effect is trivial.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "38164033",
+     "doi": "10.5534/wjmh.230222",
+     "quote": "For the primary comparison, the overall certainty in the evidence was high, except for adverse events where imprecision was identified."
+    }
+   ]
+  },
+  {
+   "id": "C7",
+   "where": "rows/hair-growth/real_life",
+   "now": "About 6 more thick hairs for every 100 you started with, after 6 months. That can be hard to see in a mirror.",
+   "should_be": "About 6 more thick hairs for every 100 you started with after 6 months, while people on the dummy pill lost about 3. That can be hard to see in a mirror: 70% on saw palmetto and 65% on the dummy pill felt their hair had grown.",
+   "why": "The 6 is the gain inside one group, not against placebo. Self-rated overall growth was about the same in both groups. Self-rated thickness did favor saw palmetto (62.5% against 35%), so don't say nobody noticed anything.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "41652806",
+     "doi": "10.1111/jocd.70717",
+     "quote": "the mean change in total terminal hair count was 18.6 (29.6) for the active group and −10.1 (30.5) for the placebo group"
+    },
+    {
+     "pmid": "41652806",
+     "doi": "10.1111/jocd.70717",
+     "quote": "Overall hair growth\t20 (50)\t28 (70)\t28 (70)\t9 (45)\t10 (50)\t13 (65)"
+    }
+   ]
+  },
+  {
+   "id": "C8",
+   "where": "forms/Hair and prostate blends/what_we_know",
+   "now": "If a blend works, you can't tell which ingredient did it. In an early hair trial of a blend, 6 of the 10 men taking it looked better, which is too few to go on.",
+   "should_be": "If a blend works, you can't tell which ingredient did it. In a 6-month trial of 264 people, a capsule mixing saw palmetto with pumpkin seed, hops, frankincense and vitamins added about 8 hairs per square centimeter over a dummy pill. Two of its authors work for a company, Lacer.",
+   "why": "The page rests on a 10-man pilot arm from 2002 and calls it too few to go on, though larger placebo trials of blends now exist. Add PMID 43197375 as a source (39911983 is a second, 80 people). Read as an abstract; two authors list Lacer S.A. as their employer; the abstract doesn't say who sells it.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "43197375",
+     "doi": "10.1007/s13555-026-02003-6",
+     "quote": "the placebo-adjusted difference in THD change from baseline at T24w was +8.26 hairs/cm^2^ [95% confidence interval (CI) 3.97 to 12.54; p < 0.001]"
+    }
+   ]
+  },
+  {
+   "id": "C9",
+   "where": "rows/dht-levels/counter_evidence",
+   "now": "A separate report on a 7-day trial also saw no drop with Permixon, and 2 years of Permixon left blood DHT unchanged in a study with no comparison group.",
+   "should_be": "Two years of Permixon also left blood DHT unchanged, in a study with no comparison group. Inside the prostate, DHT did fall in some studies, but that isn't the same as less DHT in the blood.",
+   "why": "Rhodes 1993 shares three authors with Strauch 1994 and looks like the same 7-day trial, as the file's own note says. Calling it separate counts one trial twice. Take Rhodes out of counter_sources.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "8381228",
+     "doi": "10.1002/pros.2990220107",
+     "quote": "in a 7 day human clinical trial, finasteride, but not Permixon or placebo, decreased serum DHT in men"
+    },
+    {
+     "pmid": "11337315",
+     "doi": "10.1016/s0090-4295(00)01052-9",
+     "quote": "tissue DHT levels were reduced by 32% from 6.49 to 4.40 ng/g in the SPHB group (P <0.005), with no significant change in the placebo group"
+    }
+   ]
+  },
+  {
+   "id": "C10",
+   "where": "rows/liver-injury/effect_number",
+   "now": "No meaningful difference in blood tests in 594 men over 12 to 18 months. The harm is known from single cases.",
+   "should_be": "No meaningful difference in blood tests in 594 men over 12 to 18 months. The harm is known from single cases, and liver and bile problems also stood out among 634 side effect reports sent to the FDA. Reports can't show cause.",
+   "why": "The row cites this database paper but never tells the visitor what it found about the liver.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "42480876",
+     "doi": "10.1016/j.jep.2026.122221",
+     "quote": "Among 634 reports, hepatobiliary and blood/lymphatic disorders emerged as significant signals."
+    }
+   ]
+  },
+  {
+   "id": "C11",
+   "where": "rows/erectile-function/plain_english",
+   "now": "It won't fix erections. Most trials found men on saw palmetto did the same as men on a dummy pill. The upside is that they didn't do worse either.",
+   "should_be": "It won't fix erections. Most trials found men on saw palmetto did the same as men on a dummy pill. That doesn't prove it's safe for your sex life: a few people have reported sexual problems that lasted years. Stop and see a doctor if yours changes.",
+   "why": "\"The upside is that they didn't do worse either\" reassures beyond the evidence. The pooled review rates certainty very low, and the caution sits only in a side note.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "42751554",
+     "doi": "10.1093/sexmed/qfag088",
+     "quote": "The overall certainty of the evidence was very low"
+    },
+    {
+     "pmid": "41507085",
+     "doi": "10.1002/bcp.70442",
+     "quote": "Symptoms were severe and persistent (mean duration 4.7 years), with complete remission in only three patients."
+    }
+   ]
+  },
+  {
+   "id": "C12",
+   "where": "safety/side_effects",
+   "now": "Usually mild: stomach pain, diarrhea, nausea, tiredness, headache, a runny nose or a lower sex drive. Trials found these about as often on a dummy pill. Rarely, people have had liver injury, an inflamed pancreas or serious bleeding. Doctors in Italy also described people with sexual and mood problems that lasted years after taking it. They came from an online forum, so this can't show how common it is or prove the cause. Stop and see a doctor if your sex drive, erections or mood change.",
+   "should_be": "Usually mild: stomach pain, diarrhea, nausea, tiredness, headache, a runny nose or a lower sex drive. Trials found these about as often on a dummy pill. Rarely, people have had liver injury, an inflamed pancreas or serious bleeding. Doctors in Italy also described people with sexual and mood problems that lasted years after taking it. They came from an online forum for people with lasting problems after finasteride, so this can't show how common it is or prove the cause. Stop and see a doctor if your sex drive, erections or mood change.",
+   "why": "The kind of forum matters to how far the series can be trusted.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "41507085",
+     "doi": "10.1002/bcp.70442",
+     "quote": "Cases were identified from self-reports submitted to an Italian online forum dedicated to post-finasteride syndrome."
+    }
+   ]
+  },
+  {
+   "id": "C13",
+   "where": "myths/It's natural finasteride/reality",
+   "now": "Not close. Finasteride cut DHT in the blood by 65% after one dose, while a week of saw palmetto did nothing. In a 2-year hair trial, 68% improved on finasteride and 38% on saw palmetto.",
+   "should_be": "Not close. Finasteride cut DHT in the blood by 65% after one dose, while a week of saw palmetto did nothing. In a 2-year hair trial, 68% improved on finasteride and 38% on saw palmetto. For prostate symptoms, the two came out about level in a trial of 1,098 men, but nobody took a dummy pill.",
+   "why": "\"Not close\" is right for DHT and hair, but the largest head-to-head trial found equal symptom scores and the page leaves that out. Add Carraro 1996 as a source here.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "8876706",
+     "doi": "10.1002/(SICI)1097-0045(199610)29:4<231::AID-PROS4>3.0.CO;2-E",
+     "quote": "Both Permixon and finasteride decreased the IPSS (-37% and -39%, respectively)"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "SAFETY: lasting sexual and mood symptoms after saw palmetto rest on one case ser",
+   "verdict": "accept",
+   "note": "The abstract supports every number. The limits are stated. Name the kind of forum (C12). Too weak for its own row."
+  },
+  {
+   "line": "SAFETY: pregnancy and breastfeeding advice rests on a 2026 handbook chapter abst",
+   "verdict": "accept",
+   "note": "The chapter says contraindicated in pregnancy and nursing. The extension to trying to conceive is cautious and fine."
+  },
+  {
+   "line": "SAFETY: pancreatitis has no vocabulary claim, so the three cases sit inside Live",
+   "verdict": "accept",
+   "note": "Three men, all confirmed. The symptom to watch for is given."
+  },
+  {
+   "line": "SAFETY: the 2 weeks before surgery comes from a general review of supplements (H",
+   "verdict": "settled",
+   "note": "Hatfield confirmed. The page presents it as care, not proof of bleeding."
+  },
+  {
+   "line": "SAFETY: people on blood thinners are told to ask first. This rests on case repor",
+   "verdict": "accept",
+   "note": "Asking first is right. No trial exists that I could find."
+  },
+  {
+   "line": "NIH (NCCIH, LiverTox), Memorial Sloan Kettering and European Medicines Agency pa",
+   "verdict": "matters",
+   "note": "Still blocked. See blocked: hormones and birth control pills are the open point."
+  },
+  {
+   "line": "Urinary Symptoms count is the 19 single-ingredient trials in Cochrane 2023. Outs",
+   "verdict": "settled",
+   "note": "Adding them wouldn't change the letter."
+  },
+  {
+   "line": "Cochrane calls the 0.9 point result \"little to no difference\". Our rubric gives ",
+   "verdict": "settled",
+   "note": "RUBRIC.md is explicit: range clear of zero, 4+ trials, trivial, so C. The page tells visitors it barely beats a dummy pill, which is right."
+  },
+  {
+   "line": "Hair Growth: the 90-day and 180-day Ablon papers are one trial and counted once.",
+   "verdict": "settled",
+   "note": "One trial, counted once. Correct."
+  },
+  {
+   "line": "DHT Levels: Rhodes 1993 describes a 7-day human trial that looks like the same o",
+   "verdict": "settled",
+   "note": "Not counted twice, but the text still calls it separate (C9)."
+  },
+  {
+   "line": "Erectile Function: Bent 2006 was read through the 2026 pooled review; Gerber 200",
+   "verdict": "settled",
+   "note": "Dropping or adding any of these keeps D."
+  },
+  {
+   "line": "Bleeding: Pecoraro 2004 and Anceschi 2010 compared pretreatment with no treatmen",
+   "verdict": "settled",
+   "note": "Correct, and the page says no dummy pill was used."
+  },
+  {
+   "line": "Two saw palmetto papers are retracted (Iacono 2012 blend trial, PMID 23173650; M",
+   "verdict": "settled",
+   "note": "Confirmed. An unrelated Tradamixina trial (Iacono 2015) sits in Cochrane's blend pool, which we don't use."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.nccih.nih.gov/health/saw-palmetto",
+   "would_settle": "Pregnancy, breastfeeding, PSA and bleeding wording. A search summary says it calls pregnancy and breastfeeding use possibly unsafe and PSA unaffected, which agrees with us. Not opened.",
+   "matters": false
+  },
+  {
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK548378/",
+   "would_settle": "LiverTox rating. A search summary gives D, possible rare cause, which agrees with Caution. Stopped by a browser check.",
+   "matters": false
+  },
+  {
+   "url": "https://www.merckmanuals.com/home/special-subjects/dietary-supplements-and-vitamins/saw-palmetto",
+   "would_settle": "Whether to tell people on birth control pills or estrogen to ask first. A search summary says the manual warns about both. Our page says most other medicines are unlikely to be a problem. Not opened.",
+   "matters": true
+  },
+  {
+   "url": "https://www.ema.europa.eu/en/medicines/herbal/sabalis-serrulatae-fructus",
+   "would_settle": "European medicine status and its official warnings",
+   "matters": false
+  },
+  {
+   "url": "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/saw-palmetto",
+   "would_settle": "Bleeding, surgery and hormone interaction advice",
+   "matters": true
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "F1/C1",
+   "verdict": "confirmed",
+   "why": "Table 1 of Sudeep 2020: 200 mg of oil in each 500 mg capsule, two a day. The fix is in the file and names the extract or oil.",
+   "evidence_pmids": [
+    "32620155"
+   ]
+  },
+  {
+   "id": "F2/C2",
+   "verdict": "confirmed",
+   "why": "\"Each 400 mg capsule contained 100 mg of VISPO.\" Every other dose on the page was checked: all name extract or oil.",
+   "evidence_pmids": [
+    "38021422"
+   ]
+  },
+  {
+   "id": "F3/C3",
+   "verdict": "confirmed",
+   "why": "Same capsule. In the file.",
+   "evidence_pmids": [
+    "38021422"
+   ]
+  },
+  {
+   "id": "F4/C4",
+   "verdict": "confirmed",
+   "why": "The 0.90 point result pools 9 trials, 1,681 men. In the file.",
+   "evidence_pmids": [
+    "38164033",
+    "37345871"
+   ]
+  },
+  {
+   "id": "F5/C6",
+   "verdict": "confirmed",
+   "why": "Authors rate the main comparison high certainty, which the rubric maps to good. No effect on the letter: trivial, range clear of zero, 4 or more trials gives C.",
+   "evidence_pmids": [
+    "38164033"
+   ]
+  },
+  {
+   "id": "F6/C7",
+   "verdict": "confirmed",
+   "why": "+18.6 on 300 against -10.1 on 306.9, and 70% against 65% in the self-rating table.",
+   "evidence_pmids": [
+    "41652806"
+   ]
+  },
+  {
+   "id": "F7/C8",
+   "verdict": "confirmed",
+   "why": "Numbers match. The fixer was right that it was a capsule or a drink. The 80-person trial was missing who paid: ISDIN, the maker. Added.",
+   "evidence_pmids": [
+    "43197375",
+    "39911983"
+   ]
+  },
+  {
+   "id": "F8/C9",
+   "verdict": "confirmed",
+   "why": "Rhodes is gone from the text and sources. The prostate tissue results are as stated.",
+   "evidence_pmids": [
+    "11337315",
+    "9759701",
+    "15114742"
+   ]
+  },
+  {
+   "id": "F9/C10",
+   "verdict": "confirmed",
+   "why": "634 reports, liver and bile problems a significant signal. In the file with the limit.",
+   "evidence_pmids": [
+    "42480876"
+   ]
+  },
+  {
+   "id": "F10/C11",
+   "verdict": "confirmed",
+   "why": "The caution is in the row and no stronger than its source. The fixer's own wording is better than the suggested one. Added under side effects that the doctors rated the cause probable in 54% of reports, so the page isn't weaker than the source either.",
+   "evidence_pmids": [
+    "41507085",
+    "42751554"
+   ]
+  },
+  {
+   "id": "F11/C13",
+   "verdict": "confirmed",
+   "why": "IPSS -37% and -39%. In the file.",
+   "evidence_pmids": [
+    "8876706"
+   ]
+  },
+  {
+   "id": "F12/C5",
+   "verdict": "partly",
+   "why": "Confirmed, but \"on its own\" wasn't quite right: some controls got no treatment, and in 4 of the 19 trials both groups also took tamsulosin (Table 1). Reworded.",
+   "evidence_pmids": [
+    "38164033"
+   ]
+  },
+  {
+   "id": "F13/C12",
+   "verdict": "confirmed",
+   "why": "The kind of forum is named.",
+   "evidence_pmids": [
+    "41507085"
+   ]
+  },
+  {
+   "id": "Urinary Symptoms count",
+   "verdict": "refused",
+   "why": "19 stays: Cochrane lists 19 trials of saw palmetto without other herbs. The page says 9 make the pooled number.",
+   "evidence_pmids": [
+    "38164033",
+    "37345871"
+   ]
+  },
+  {
+   "id": "Erectile Function count",
+   "verdict": "refused",
+   "why": "7 stays. Rao 2026 is a placebo trial with an erection score (doi 10.4236/fns.2026.173021). 5 of 7 found nothing, so the effect is none and the grade D.",
+   "evidence_pmids": [
+    "18534327",
+    "21954478",
+    "12887481",
+    "11744467",
+    "33452912",
+    "30880074"
+   ]
+  },
+  {
+   "id": "Liver Injury count",
+   "verdict": "confirmed",
+   "why": "4 is right. Both Sudeep trials ran liver blood tests with no change.",
+   "evidence_pmids": [
+    "32620155",
+    "38021422",
+    "23063633",
+    "18534327"
+   ]
+  },
+  {
+   "id": "Blood Test Errors grade",
+   "verdict": "refused",
+   "why": "Likely Safe stays: three trials with readable results, and one of them saw a small drop.",
+   "evidence_pmids": [
+    "23253958",
+    "16467543",
+    "32620155"
+   ]
+  },
+  {
+   "id": "S1 (second reader)",
+   "verdict": "confirmed",
+   "why": "Who paid. The 6-month hair trial was sponsored by Valensa, which its 90-day report says and the later one leaves out. One of the two Permixon reviews was funded by Pierre Fabre (OpenAlex and Europe PMC records). Both are now on the page.",
+   "evidence_pmids": [
+    "41319217",
+    "29694707"
+   ]
+  },
+  {
+   "id": "S2 (second reader)",
+   "verdict": "confirmed",
+   "why": "The hexane side is now told in full: European urology guidelines still suggest a hexane extract, weakly, and say the benefit may be modest. Read in the Cochrane paper.",
+   "evidence_pmids": [
+    "38164033"
+   ]
+  },
+  {
+   "id": "S3 (second reader)",
+   "verdict": "confirmed",
+   "why": "\"Most men couldn't tell it from a dummy pill\" was not a finding. Replaced with 0.9 points against the 3 men usually need to notice.",
+   "evidence_pmids": [
+    "38164033"
+   ]
+  },
+  {
+   "id": "S4 (second reader)",
+   "verdict": "confirmed",
+   "why": "Bent 2006 on erections was cited from the 2026 pooled review, which calls that trial's result different and seems to read its standard errors as standard deviations. Avins 2008 gives the real result: difference 0.08, range -0.31 to 0.49. Still none.",
+   "evidence_pmids": [
+    "18534327",
+    "42751554"
+   ]
+  },
+  {
+   "id": "S5 (second reader)",
+   "verdict": "confirmed",
+   "why": "A missed liver case: a man of 58, one week, 900 mg of extract plus 660 mg of berry powder a day, normal 10 days after stopping. Added.",
+   "evidence_pmids": [
+    "20573093"
+   ]
+  },
+  {
+   "id": "S6 (second reader)",
+   "verdict": "confirmed",
+   "why": "Pregnancy warning now says why (drugs that block DHT harm male animal babies), covers people who could become pregnant, and sits in the hair row where women read it. Warfarin is named.",
+   "evidence_pmids": [
+    "33150030"
+   ]
+  },
+  {
+   "id": "S7 (second reader)",
+   "verdict": "partly",
+   "why": "Birth control pills and hormone therapy: the page now says to ask first, resting on possible estrogen antagonism (doi 10.1201/9781003760719-23). The Merck Manual page that is said to warn of weaker birth control could not be opened.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "S8 (second reader)",
+   "verdict": "confirmed",
+   "why": "PSA: sources say no adjustment is needed, so telling the doctor is now tied to finasteride, which does lower PSA. Cataract surgery note added, with the study that found no proven link.",
+   "evidence_pmids": [
+    "23253958",
+    "8876706",
+    "33150030",
+    "19243826"
+   ]
+  }
+ ]
+}

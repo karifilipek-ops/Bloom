@@ -1,0 +1,2124 @@
+{
+ "slug": "potassium",
+ "name": "Potassium",
+ "updated": "2026-12-31",
+ "rubric": "1.4",
+ "status": "reviewed",
+ "one_liner": "Potassium can lower high blood pressure, and prescription potassium citrate can help stop kidney stones coming back. But both take far more than the 99 mg in a typical store-bought pill. It's unproven for cramps, and it can be dangerous if your kidneys are weak, you take certain medicines or you swallow a lot at once.",
+ "rows": [
+  {
+   "id": "blood-pressure",
+   "claim": "Blood Pressure",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "moderate",
+   "direction": "improves",
+   "studies": 32,
+   "studies_basis": "32 trials of potassium pills, powders or liquids lasting 4 weeks or more (Filippini 2020). Salt substitutes and food aren't in the count.",
+   "participants": 1764,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "32 trials average out to a clear drop, and several other reviews land close to it. It isn't an A because only 5 of the trials ran 12 weeks or longer, and some good trials found nothing. The effect size follows Examine's rating.",
+   "safety_label": null,
+   "effect_number": "Top number 3.9 points lower (95% CI 2.6 to 5.2) and bottom number 2.4 lower (1.1 to 3.8), 32 trials (Filippini 2020). In untreated high blood pressure: 5.3 and 4.5 points lower, 19 trials, 803 people; top number 2.8 lower when measured over 24 hours (Ravichagua Ashiyama 2026).",
+   "real_life": "About 4 points off the top number, like 138 down to 134. Even the smallest dose tested, about 1,200 mg extra a day, is far more than a store-bought pill holds. Don't stack pills to get there.",
+   "groups": [
+    {
+     "group": "High blood pressure, no medicine yet",
+     "finding": "The clearest results: about 5 points off the top number at the clinic, and about 3 when it was measured around the clock."
+    },
+    {
+     "group": "Normal blood pressure",
+     "finding": "Little to gain. One review of 12 supplement trials (1,065 people) found a drop of about 2 points. An older one, 3 trials with 757 people, found none."
+    },
+    {
+     "group": "People who eat a lot of salt",
+     "finding": "Might help more, but that isn't proven. In one review the top number fell about 7 points in 5 trials with more than 4,000 mg of sodium a day, and about 2 points in 15 trials with 2,000 to 4,000 mg. The gap could be chance. A few trials in that review used food, not pills."
+    },
+    {
+     "group": "Already on blood pressure medicine",
+     "finding": "Don't add potassium unless your doctor agrees. Some of these medicines raise potassium too, and adding more can be dangerous. The drops were also smaller, and very high amounts looked like they might push blood pressure up."
+    },
+    {
+     "group": "Salt substitutes (not in the count)",
+     "finding": "Swapping regular salt for one took about 5 points off the top number in 21 trials of 29,570 people. That also cuts sodium, so potassium can't take all the credit."
+    },
+    {
+     "group": "Food (not in the count)",
+     "finding": "Mixed. Extra fruit and vegetables did nothing for 48 people in one trial, and potatoes made no clear difference for 30 people in another."
+    }
+   ],
+   "dose": "1,200 to 5,500 mg of potassium a day, mostly as potassium chloride",
+   "duration": "4 to 15 weeks",
+   "plain_english": "Potassium can bring high blood pressure down, but it doesn't replace blood pressure medicine. If yours is normal, don't expect much. The trials used far more than a store-bought pill holds, so don't try to copy them without a doctor. Food or a salt substitute is an easier way to get more, but ask first if you have kidney disease or take blood pressure or heart medicine.",
+   "sources": [
+    {
+     "pmid": "32500831",
+     "doi": "10.1161/JAHA.119.015719",
+     "title": "Potassium Intake and Blood Pressure: A Dose-Response Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Filippini T",
+     "year": 2020,
+     "journal": "Journal of the American Heart Association",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The BP-lowering effects of potassium supplementation were stronger in participants with hypertension and at higher levels of sodium intake.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42960746",
+     "doi": "10.1161/JAHA.125.048590",
+     "title": "Oral Potassium Supplementation Lowers Clinic Blood Pressure in Untreated Primary Hypertension-Systematic Review and Meta-Analysis of Randomized Trials.",
+     "first_author": "Ravichagua Ashiyama J",
+     "year": 2026,
+     "journal": "Journal of the American Heart Association",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Potassium reduced clinic systolic BP by 5.3 mm Hg (95% CI, 4.4-6.3) and diastolic BP by 4.5 mm Hg (95% CI, 3.9-5.1).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28419159",
+     "doi": "10.1371/journal.pone.0174967",
+     "title": "Oral potassium supplementation for management of essential hypertension: A meta-analysis of randomized controlled trials.",
+     "first_author": "Poorolajal J",
+     "year": 2017,
+     "journal": "PloS one",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "potassium supplementation resulted in modest but significant reductions in both SBP (MD -4.25 mmHg; 95% CI: -5.96 to -2.53; I2 = 41%) and DBP",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40612568",
+     "doi": "10.1093/ckj/sfaf173",
+     "title": "Effect of changes in potassium intake on blood pressure: a dose-response meta-analysis of randomized clinical trials (2000-2024).",
+     "first_author": "Granal M",
+     "year": 2025,
+     "journal": "Clinical kidney journal",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "a 50 mmol/day increase in urinary potassium excretion was associated with a 0.5 mmHg reduction in systolic BP (SBP) and a 0.12 mmHg reduction in diastolic BP (DBP) in subjects without hypertension, and a 5.3 mmHg reduction in SBP",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23558164",
+     "doi": "10.1136/bmj.f1378",
+     "title": "Effect of increased potassium intake on cardiovascular risk factors and disease: systematic review and meta-analyses.",
+     "first_author": "Aburto NJ",
+     "year": 2013,
+     "journal": "BMJ (Clinical research ed.)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "the greatest decrease in systolic blood pressure (6.91 (2.29 to 11.53) mm Hg) was seen in the group of studies with the highest sodium consumption (>4 g sodium/day)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39519450",
+     "doi": "10.3390/nu16213617",
+     "title": "Magnesium and Potassium Supplementation for Systolic Blood Pressure Reduction in the General Normotensive Population: A Systematic Review and Subgroup Meta-Analysis for Optimal Dosage and Treatment Length.",
+     "first_author": "Behers BJ",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "having previously discovered that both reduce SBP by -2.79 and -2.10 mm Hg, respectively.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41920118",
+     "doi": "10.1016/j.jacasi.2026.02.014",
+     "title": "Blood Pressure Reduction Effects of Salt Substitutes in Different Application Settings A Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Zhang X",
+     "year": 2026,
+     "journal": "JACC. Asia",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Salt substitutes significantly reduced systolic blood pressure (SBP) by 4.7 mm Hg (95% CI: -5.7 to -3.6",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2006 Cochrane review of 5 to 6 longer trials found no clear drop. The longest trial, 287 men on a low-salt diet for about 2 years, found no difference, and as many men had to go back on their medicine. Berry 2010, Dreier 2020, Stone 2021 and Duus 2026 found no drop either. The last three aren't in the 32.",
+   "counter_sources": [
+    {
+     "pmid": "16856053",
+     "doi": "10.1002/14651858.CD004641.pub2",
+     "title": "Potassium supplementation for the management of primary hypertension in adults.",
+     "first_author": "Dickinson HO",
+     "year": 2006,
+     "journal": "Cochrane Database of Systematic Reviews",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "This systematic review found no statistically significant effect of potassium supplementation on blood pressure.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "2406601",
+     "doi": "10.1056/NEJM199003013220901",
+     "title": "The influence of oral potassium chloride on blood pressure in hypertensive men on a low-sodium diet.",
+     "first_author": "Grimm RH",
+     "year": 1990,
+     "journal": "The New England journal of medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant differences in systolic or diastolic blood pressure were observed between the two groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20673378",
+     "doi": "10.1017/S0007114510002904",
+     "title": "Increased potassium intake from fruit and vegetables or supplements does not lower blood pressure or improve vascular function in UK men and women with early hypertension: a randomised controlled trial.",
+     "first_author": "Berry SE",
+     "year": 2010,
+     "journal": "The British journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The present study provides no evidence to support dietary advice to increase K intake above usual UK intakes in the subjects with early stages of hypertension.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32596729",
+     "doi": "10.1093/ndt/gfaa114",
+     "title": "Effect of increased potassium intake on the renin-angiotensin-aldosterone system and subcutaneous resistance arteries: a randomized crossover study.",
+     "first_author": "Dreier R",
+     "year": 2020,
+     "journal": "Nephrology, dialysis, transplantation",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Four weeks of increased potassium intake activates the RAAS in normotensive men without changing BP",
+     "funding_or_coi": "A correction was published in 2021; we could not open its text."
+    },
+    {
+     "pmid": "34064968",
+     "doi": "10.3390/nu13051610",
+     "title": "Short-Term RCT of Increased Dietary Potassium from Potato or Potassium Gluconate: Effect on Blood Pressure, Microcirculation, and Potassium and Sodium Retention in Pre-Hypertensive-to-Hypertensive Adults.",
+     "first_author": "Stone MS",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no significant differences among treatments for end-of-treatment BP, change in BP over time, or endothelial function using a mixed-model ANOVA.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41345453",
+     "doi": "10.1038/s41371-025-01104-7",
+     "title": "Sodium reduction is the key ingredient in dietary treatment of hypertension - a randomized controlled trial on sodium, potassium and nitrate.",
+     "first_author": "Duus CL",
+     "year": 2026,
+     "journal": "Journal of human hypertension",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "BRJ with nitrate and potassium chloride supplements did not assist in decreasing BP during this short-time intervention.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "kidney-stones",
+   "claim": "Kidney Stones",
+   "type": "benefit",
+   "applies_to": "Prescription potassium citrate, if you've had stones",
+   "effect": "large",
+   "direction": "improves",
+   "studies": 7,
+   "studies_basis": "Cochrane review (Phillips 2015): 7 randomized trials. 3 used plain potassium citrate, 3 mixed it with sodium citrate and 1 with magnesium citrate. 477 is everyone who joined the 7 trials, and 324 is how many are in the new-stone result. Potassium chloride and salt substitutes weren't tested.",
+   "participants": 477,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "Six of 7 trials beat the comparison group, and the gap is big. It isn't an A because there are only 7 trials, most are small, and only 3 used potassium citrate by itself, though those 3 agree with the rest. The newest review, from 2026, only goes as far as saying it may help and rates the proof as weak.",
+   "safety_label": null,
+   "effect_number": "New stones: 74% fewer people (RR 0.26, 95% CI 0.10 to 0.68), 7 trials, 324 people. Plain potassium citrate only: also 74% fewer (RR 0.26, 0.11 to 0.64), 3 trials, 144 people. Quitting because of side effects: about 4 times as likely (RR 4.45, 1.28 to 15.50).",
+   "real_life": "In one 3-year trial, people on potassium citrate made about 1 new stone every 10 years. People on placebo made about 1 a year.",
+   "groups": [
+    {
+     "group": "Kidney disease, or on spironolactone, triamterene or amiloride",
+     "finding": "Not for you. The US label for the prescription tablets says not to take them, because potassium can climb to a dangerous level."
+    },
+    {
+     "group": "On other blood pressure medicine, or regular ibuprofen",
+     "finding": "Tell the doctor who prescribes it. The US label says potassium has to be watched closely with medicines like lisinopril and with painkillers like ibuprofen."
+    },
+    {
+     "group": "Plain potassium citrate",
+     "finding": "3 trials, 247 people. All 3 came out ahead, with about 74% fewer people getting new stones."
+    },
+    {
+     "group": "Potassium-sodium citrate",
+     "finding": "3 trials, 166 people. Two came out ahead and one found no difference."
+    },
+    {
+     "group": "Potassium-magnesium citrate",
+     "finding": "1 trial, 64 people. New stones in 13% on the drug and 64% on placebo."
+    },
+    {
+     "group": "Never had a stone",
+     "finding": "Not tested in these trials. Don't take it just in case. Potassium chloride and salt substitutes weren't tested for stones either."
+    }
+   ],
+   "dose": "About 1,600 to 2,350 mg of potassium a day in the 3 trials of plain potassium citrate. That's prescription strength.",
+   "duration": "1 to 4 years",
+   "plain_english": "The doses in these studies are prescription strength, so this is something to do with a doctor, not with store-bought pills. If you keep getting calcium kidney stones, potassium citrate can cut the odds of another one a lot. Only 3 of the 7 trials used it without sodium or magnesium citrate mixed in, but their result matched all 7 together.",
+   "sources": [
+    {
+     "pmid": "26439475",
+     "doi": "10.1002/14651858.CD010057.pub2",
+     "title": "Citrate salts for preventing and treating calcium containing kidney stones in adults.",
+     "first_author": "Phillips R",
+     "year": 2015,
+     "journal": "Cochrane Database of Systematic Reviews",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "New stone formation was significantly lower with citrate therapy compared to control (7 studies, 324 participants: RR 0.26, 95% CI 0.10 to 0.68).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23546565",
+     "doi": "10.7326/0003-4819-158-7-201304020-00005",
+     "title": "Medical management to prevent recurrent nephrolithiasis in adults: a systematic review for an American College of Physicians Clinical Guideline.",
+     "first_author": "Fink HA",
+     "year": 2013,
+     "journal": "Annals of internal medicine",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "moderate-strength evidence showed that thiazides (RR, 0.52 [CI, 0.39 to 0.69]), citrates (RR, 0.25 [CI, 0.14 to 0.44]), and allopurinol (RR, 0.59 [CI, 0.42 to 0.84]) each further reduced composite stone recurrence risk",
+     "funding_or_coi": "A correction was published in 2013; we could not open its text."
+    },
+    {
+     "pmid": "41871357",
+     "doi": "10.7326/ANNALS-25-04452",
+     "title": "Prevention of Recurrent Nephrolithiasis in Adults and Children : A Systematic Review.",
+     "first_author": "Asher GN",
+     "year": 2026,
+     "journal": "Annals of internal medicine",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "For adults with calcium oxalate or phosphate stones, increased water intake; a diet with normal to high calcium, low protein, and low sodium; thiazides; alkali treatment; and allopurinol may reduce stone recurrence (low SOE).",
+     "funding_or_coi": "Funded by the Patient-Centered Outcomes Research Institute and the Agency for Healthcare Research and Quality."
+    },
+    {
+     "pmid": "40891477",
+     "doi": "10.23736/S2724-6051.25.06296-2",
+     "title": "Preventing and treating kidney stones: an umbrella review of meta-analyses of non-surgical randomized controlled trials.",
+     "first_author": "Veronese N",
+     "year": 2025,
+     "journal": "Minerva urology and nephrology",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "The use of potassium citrate was able to prevent the risk of nephrolithiasis recurrence of 79%, supported by a high level of evidence.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "8230497",
+     "doi": "10.1016/s0022-5347(17)35888-3",
+     "title": "Randomized double-blind study of potassium citrate in idiopathic hypocitraturic calcium nephrolithiasis.",
+     "first_author": "Barcelo P",
+     "year": 1993,
+     "journal": "The Journal of urology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The stone formation rate during potassium citrate treatment was significantly lower than during the placebo treatment (0.1 +/- 0.2 versus 1.1 +/- 0.3 per patient year, p < 0.001).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "9366314",
+     "doi": "10.1016/s0022-5347(01)68155-2",
+     "title": "Potassium-magnesium citrate is an effective prophylaxis against recurrent calcium oxalate nephrolithiasis.",
+     "first_author": "Ettinger B",
+     "year": 1997,
+     "journal": "The Journal of urology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "New calculi formed in 63.6% of subjects receiving placebo and in 12.9% of subjects receiving potassium-magnesium citrate.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41858317",
+     "doi": "10.1016/j.ekir.2026.106346",
+     "title": "Prevention of Recurrent Kidney Stones: A CARI Guidelines Summary.",
+     "first_author": "Tunnicliffe DJ",
+     "year": 2026,
+     "journal": "Kidney international reports",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "Although nutrition therapy should precede pharmacological interventions in most cases, the use of potassium citrate and thiazide diuretics may be considered when nutrition therapy alone is insufficient.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Hofbauer 1994 (50 people) found citrate no better than advice on drinking and diet. A small study outside the review, with 10 treated people, found citrate plus water no better than water alone.",
+   "counter_sources": [
+    {
+     "pmid": "8199822",
+     "doi": "10.1111/j.1464-410x.1994.tb07597.x",
+     "title": "Alkali citrate prophylaxis in idiopathic recurrent calcium oxalate urolithiasis--a prospective randomized study.",
+     "first_author": "Hofbauer J",
+     "year": 1994,
+     "journal": "British journal of urology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "An objective benefit of alkali citrate could not be established.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "8442301",
+     "doi": "10.1016/0090-4295(93)90560-w",
+     "title": "Can citrate therapy prevent nephrolithiasis?",
+     "first_author": "Abdulhadi MH",
+     "year": 1993,
+     "journal": "Urology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "oral citrate therapy and hydration were no better than hydration alone in reducing the incidence of recurrent stones.",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "8230497",
+     "who": "Barcelo 1993: 57 people, potassium citrate, 3 years",
+     "result": "benefit"
+    },
+    {
+     "pmid": "12028622",
+     "who": "Soygür 2002: 90 people after stone treatment, potassium citrate",
+     "result": "benefit"
+    },
+    {
+     "pmid": "11789361",
+     "who": "Jiménez Verdejo 2001: 100 people after stone treatment, potassium citrate",
+     "result": "benefit"
+    },
+    {
+     "pmid": "8199822",
+     "who": "Hofbauer 1994: 50 people, potassium-sodium citrate",
+     "result": "none"
+    },
+    {
+     "pmid": "22099273",
+     "who": "Lojanapiwat 2011: 76 people after stone treatment, potassium-sodium citrate",
+     "result": "benefit"
+    },
+    {
+     "pmid": "8254832",
+     "who": "Cicerello 1994: 40 people with calcium stone pieces, potassium-sodium citrate",
+     "result": "benefit"
+    },
+    {
+     "pmid": "9366314",
+     "who": "Ettinger 1997: 64 people, potassium-magnesium citrate, up to 3 years",
+     "result": "benefit"
+    }
+   ]
+  },
+  {
+   "id": "stroke",
+   "claim": "Stroke",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "We found no trial that tested whether potassium pills prevent strokes. The big trials swapped regular salt for a salt substitute, so they're described below and not counted.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "There is no pill trial to grade. The good news comes from salt substitutes, which also cut sodium, and from surveys of what people eat.",
+   "safety_label": null,
+   "effect_number": "Pills: none. Salt substitute, one trial of 20,995 people: 29.1 vs 33.7 strokes per 1,000 people a year (rate ratio 0.86, 95% CI 0.77 to 0.96). Food surveys: 1,640 mg a day more went with 21% lower risk.",
+   "real_life": "With the salt substitute: about 29 strokes a year for every 1,000 people, compared with 34 on regular salt. Most of them had already had a stroke.",
+   "groups": [
+    {
+     "group": "Potassium pills",
+     "finding": "No trial found."
+    },
+    {
+     "group": "Salt substitutes",
+     "finding": "14% fewer strokes over about 5 years in 600 Chinese villages, using salt that was one quarter potassium chloride. It also meant less sodium."
+    },
+    {
+     "group": "Food",
+     "finding": "People who eat more potassium have fewer strokes, about 21% fewer in studies of 247,510 people. That kind of study can't prove the potassium did it."
+    }
+   ],
+   "dose": "No pill dose has been tested for this",
+   "duration": "About 5 years in the salt substitute trial",
+   "plain_english": "We found no trial that tested whether potassium pills prevent strokes. A salt substitute did in one very large trial, mostly in people who'd already had a stroke. That swap makes more sense than a pill, but ask first if you have kidney disease or take blood pressure or heart medicine.",
+   "sources": [
+    {
+     "pmid": "34459569",
+     "doi": "10.1056/NEJMoa2105675",
+     "title": "Effect of Salt Substitution on Cardiovascular Events and Death.",
+     "first_author": "Neal B",
+     "year": 2021,
+     "journal": "The New England journal of medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The rate of stroke was lower with the salt substitute than with regular salt (29.14 events vs. 33.65 events per 1000 person-years; rate ratio, 0.86; 95% confidence interval [CI], 0.77 to 0.96; P = 0.006)",
+     "funding_or_coi": "The trial was funded by the National Health and Medical Research Council of Australia."
+    },
+    {
+     "pmid": "21371638",
+     "doi": "10.1016/j.jacc.2010.09.070",
+     "title": "Potassium intake, stroke, and cardiovascular disease a meta-analysis of prospective studies.",
+     "first_author": "D'Elia L",
+     "year": 2011,
+     "journal": "Journal of the American College of Cardiology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "a 1.64-g (42 mmol) per day higher potassium intake was associated with a 21% lower risk of stroke (RR: 0.79; 95% CI: 0.68 to 0.90; p = 0.0007)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23558164",
+     "doi": "10.1136/bmj.f1378",
+     "title": "Effect of increased potassium intake on cardiovascular risk factors and disease: systematic review and meta-analyses.",
+     "first_author": "Aburto NJ",
+     "year": 2013,
+     "journal": "BMJ (Clinical research ed.)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "An inverse statistically significant association was seen between potassium intake and risk of incident stroke (risk ratio 0.76, 0.66 to 0.89).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A Cochrane review of salt substitutes was less sure: non-fatal strokes 10% lower, but the range ran from 20% lower to 1% higher.",
+   "counter_sources": [
+    {
+     "pmid": "35944931",
+     "doi": "10.1002/14651858.CD015207",
+     "title": "Replacing salt with low-sodium salt substitutes (LSSS) for cardiovascular health in adults, children and pregnant women.",
+     "first_author": "Brand A",
+     "year": 2022,
+     "journal": "Cochrane Database of Systematic Reviews",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "LSSS interventions probably reduce non-fatal stroke events slightly.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "heart-disease",
+   "claim": "Heart Disease",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "We found no trial that tested whether potassium pills alone prevent heart attacks or heart deaths. One heart rhythm trial used pills, a potassium-raising medicine or both, so it's described below and not counted.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "We found no trial of the pills alone. Salt substitutes look good in older people at high risk, but they also cut sodium, so they can't tell you what a pill does.",
+   "safety_label": null,
+   "effect_number": "Pills alone: none. Salt substitute, 20,995 people: 49.1 vs 56.3 heart attacks, strokes and other major events per 1,000 people a year (rate ratio 0.87, 95% CI 0.80 to 0.94). Food surveys: 12% lower risk, but not clear (0.70 to 1.11).",
+   "real_life": "With the salt substitute: about 49 heart attacks, strokes and similar events a year for every 1,000 people, compared with 56 on regular salt.",
+   "groups": [
+    {
+     "group": "Potassium pills",
+     "finding": "No trial of pills alone found."
+    },
+    {
+     "group": "Salt substitutes",
+     "finding": "13% fewer major heart and stroke events, and 12% fewer deaths, in 20,995 people. Most had already had a stroke."
+    },
+    {
+     "group": "Food",
+     "finding": "People who eat more potassium didn't clearly have less heart disease."
+    },
+    {
+     "group": "People with an implanted defibrillator",
+     "finding": "Doctors raised potassium with pills, medicine or both in 600 people and checked their blood. Fewer had a dangerous rhythm, a hospital stay or died (23% vs 29%). That's not something to try at home."
+    }
+   ],
+   "dose": "No pill dose has been tested for this",
+   "duration": "About 3 to 5 years in the related trials",
+   "plain_english": "Potassium pills aren't proven to prevent heart disease. Swapping regular salt for a potassium salt substitute cut heart attacks and strokes in one very large trial of older people at high risk. Ask before you try one if you have kidney disease or take blood pressure or heart medicine. If you have heart trouble, let your doctor manage your potassium, because too much can stop your heart.",
+   "sources": [
+    {
+     "pmid": "34459569",
+     "doi": "10.1056/NEJMoa2105675",
+     "title": "Effect of Salt Substitution on Cardiovascular Events and Death.",
+     "first_author": "Neal B",
+     "year": 2021,
+     "journal": "The New England journal of medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "as were the rates of major cardiovascular events (49.09 events vs. 56.29 events per 1000 person-years; rate ratio, 0.87; 95% CI, 0.80 to 0.94; P<0.001) and death",
+     "funding_or_coi": "The trial was funded by the National Health and Medical Research Council of Australia."
+    },
+    {
+     "pmid": "40879429",
+     "doi": "10.1056/NEJMoa2509542",
+     "title": "Increasing the Potassium Level in Patients at High Risk for Ventricular Arrhythmias.",
+     "first_author": "Jøns C",
+     "year": 2025,
+     "journal": "The New England journal of medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A primary end-point event occurred in 136 participants (22.7%; 7.3 events per 100 person-years) in the high-normal potassium group, as compared with 175 participants (29.2%; 9.6 events per 100 person-years)",
+     "funding_or_coi": "Funded by the Independent Research Fund Denmark and others."
+    },
+    {
+     "pmid": "23558164",
+     "doi": "10.1136/bmj.f1378",
+     "title": "Effect of increased potassium intake on cardiovascular risk factors and disease: systematic review and meta-analyses.",
+     "first_author": "Aburto NJ",
+     "year": 2013,
+     "journal": "BMJ (Clinical research ed.)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Associations between potassium intake and incident cardiovascular disease (risk ratio 0.88, 0.70 to 1.11) or coronary heart disease (0.96, 0.78 to 1.19) were not statistically significant.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21075579",
+     "doi": "10.1016/j.ajem.2010.08.029",
+     "title": "Life-threatening hyperkalemia from nutritional supplements: uncommon or undiagnosed?",
+     "first_author": "John SK",
+     "year": 2011,
+     "journal": "The American journal of emergency medicine",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "This occurs most commonly in patients with renal impairment or those who take potassium-sparing diuretics, angiotensin receptor blockers, or angiotensin-converting enzyme inhibitors.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2024 review of salt substitute trials rated the evidence for fewer major heart and stroke events as very low, and most of those trials were done in China or Taiwan.",
+   "counter_sources": [
+    {
+     "pmid": "38588546",
+     "doi": "10.7326/M23-2626",
+     "title": "Long-Term Effect of Salt Substitution for Cardiovascular Outcomes : A Systematic Review and Meta-analysis.",
+     "first_author": "Greenwood H",
+     "year": 2024,
+     "journal": "Annals of internal medicine",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Salt substitute may result in a slight reduction in MACE (3 RCTs; 23 215 participants; RR, 0.85 [CI, 0.71 to 1.00]; very low certainty)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-cramps",
+   "claim": "Muscle Cramps",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "We found no trial of potassium pills, or of potassium alone, for cramps. Trials of mixed electrolyte drinks are on the Electrolytes page.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "We found no trial to grade. The clues we do have point away from it: athletes who cramp don't have low potassium.",
+   "safety_label": null,
+   "effect_number": null,
+   "real_life": "Two servings of banana barely moved blood potassium after an hour (4.6 compared with 4.4), which is too little and too late to stop a cramp.",
+   "groups": [
+    {
+     "group": "Potassium pills",
+     "finding": "No cramp trial found."
+    },
+    {
+     "group": "Bananas",
+     "finding": "Tested for blood potassium in 9 men, never for cramps. The rise was tiny and slow."
+    },
+    {
+     "group": "Athletes who cramp",
+     "finding": "After races their potassium was a bit higher than in athletes who didn't cramp, not lower."
+    }
+   ],
+   "dose": "No dose has been tested for this",
+   "duration": "Not tested",
+   "plain_english": "Don't take potassium for cramps. We found no trial showing it works, and athletes who cramp aren't low in it. If you cramp a lot, or you take a water pill, ask your doctor for a blood test instead of guessing.",
+   "sources": [
+    {
+     "pmid": "41812583",
+     "doi": "10.1016/j.identj.2026.109488",
+     "title": "The Role of Electrolytes in Muscle Pain Syndromes: A Systematic Review and Meta-Analysis With Implications for Temporomandibular Disorder.",
+     "first_author": "Patil S",
+     "year": 2026,
+     "journal": "International dental journal",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Sodium-based solutions reduced cramp susceptibility in exercise and cirrhosis, while calcium and potassium lacked supportive evidence.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42693659",
+     "doi": "10.1002/mus.70389",
+     "title": "Risk Factors for Exercise-Associated Muscle Cramps: A Systematic Review With Meta-Analysis.",
+     "first_author": "Costa LDS",
+     "year": 2026,
+     "journal": "Muscle & nerve",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Higher post-race serum potassium (moderate evidence) and magnesium (limited evidence) concentrations were also observed in individuals with EAMC.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23182013",
+     "doi": "10.4085/1062-6050-47.6.05",
+     "title": "Plasma potassium concentration and content changes after banana ingestion in exercised men.",
+     "first_author": "Miller KC",
+     "year": 2012,
+     "journal": "Journal of athletic training",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "these data suggested bananas are unlikely to relieve EAMCs",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: potassium with muscle cramps, leg cramps, cramping, supplementation, tablets (PubMed)",
+   "counter_sources": []
+  },
+  {
+   "id": "hydration",
+   "claim": "Hydration",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "neutral",
+   "studies": 4,
+   "studies_basis": "4 small lab trials where potassium was added to a drink or taken before exercise, 33 people in all. Coconut water and juice trials aren't counted.",
+   "participants": 33,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Four tiny trials, four different answers: one better than a sugar drink, one better than water on one measure only, one worse for filling the blood back up and one with no change.",
+   "safety_label": null,
+   "effect_number": "Fluid still missing the next morning: 467 mL with a potassium drink, 405 mL with a sodium drink, 745 mL with a sugar drink (Maughan 1994, 8 men).",
+   "real_life": "In 8 dehydrated men, a potassium drink left them about 9 oz less dehydrated the next morning than a sugar drink. A salty drink did just as well.",
+   "groups": [
+    {
+     "group": "Compared with sodium",
+     "finding": "No better in the trials we found. A 2026 review of 32 drink studies credits sodium, not potassium, for holding on to fluid."
+    },
+    {
+     "group": "Coconut water (not in the count)",
+     "finding": "It rehydrates about as well as water. In one trial it was no different from water or a sports drink."
+    }
+   ],
+   "dose": "About 1,000 mg of potassium per liter of drink in the trial that helped",
+   "duration": "One session",
+   "plain_english": "Potassium isn't what makes a drink hydrating. Sodium is. Adding potassium on top of sodium didn't help any further, so don't pay extra for a high-potassium drink.",
+   "sources": [
+    {
+     "pmid": "8001531",
+     "doi": "10.1007/BF01094790",
+     "title": "Post-exercise rehydration in man: effects of electrolyte addition to ingested fluids.",
+     "first_author": "Maughan RJ",
+     "year": 1994,
+     "journal": "European journal of applied physiology and occupational physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no differences at any time between the three electrolyte-containing solutions in urine output or net fluid balance.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25017113",
+     "doi": "10.1139/apnm-2013-0434",
+     "title": "Postexercise rehydration: potassium-rich drinks versus water and a sports drink.",
+     "first_author": "Pérez-Idárraga A",
+     "year": 2014,
+     "journal": "Applied physiology, nutrition, and metabolism = Physiologie appliquee, nutrition et metabolisme",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "additional potassium in FCW and NEW did not result in additional rehydration benefits over those already found in a conventional sports drink with sodium.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43179389",
+     "doi": "10.1007/s40279-026-02581-7",
+     "title": "Beverage Composition and Post-exercise Fluid Retention: Evidence from a Rapid Review, Meta-analysis, and Meta-regression of Randomized Controlled Trials.",
+     "first_author": "Rezaei S",
+     "year": 2026,
+     "journal": "Sports medicine (Auckland, N.Z.)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Sodium was the beverage component most consistently associated with post-exercise fluid retention, in a positive concentration-response pattern.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42601056",
+     "doi": "10.1123/ijsnem.2026-0016",
+     "title": "Comparing the Effects of Water, Sodium-Potassium, and Potassium-Rich Solutions on Fluid Balance and Thermal Strain Following Exercise in the Heat: A Randomized Triple-Blind Crossover Study.",
+     "first_author": "Killick JA",
+     "year": 2026,
+     "journal": "International journal of sport nutrition and exercise metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no significant differences were observed between hydration strategies (p ≥ .152) for all measures",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In 6 men, a high-potassium drink refilled the blood less than the comparison drink did. In 7 men, potassium-magnesium aspartate before a long walk didn't change how much weight they lost.",
+   "counter_sources": [
+    {
+     "pmid": "3732259",
+     "doi": "10.1007/BF02343806",
+     "title": "Fluid balance in exercise dehydration and rehydration with different glucose-electrolyte drinks.",
+     "first_author": "Nielsen B",
+     "year": 1986,
+     "journal": "European journal of applied physiology and occupational physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The final plasma volumes after the Na-drink (+14%) and C-drink (+9%) were significantly higher than after the K- and S-drinks.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "7138632",
+     "doi": "10.1055/s-2008-1026085",
+     "title": "Absence of effect of potassium-magnesium aspartate on physiologic responses to prolonged work in aerobically trained men.",
+     "first_author": "Hagan RD",
+     "year": 1982,
+     "journal": "International journal of sports medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "there were no differences between the three trials for exercise-induced decreases in body weight",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "8001531",
+     "who": "Maughan 1994: 8 men, potassium chloride drink compared with a sugar drink",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25017113",
+     "who": "Pérez-Idárraga 2014: 12 people, potassium-rich drink compared with water",
+     "result": "split"
+    },
+    {
+     "pmid": "3732259",
+     "who": "Nielsen 1986: 6 men, high-potassium drink",
+     "result": "worse"
+    },
+    {
+     "pmid": "7138632",
+     "who": "Hagan 1982: 7 men, potassium-magnesium aspartate before a treadmill walk",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "bone-density",
+   "claim": "Bone Density",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 5,
+   "studies_basis": "5 trials of 1 to 3 years that gave alkaline potassium (citrate or bicarbonate) and scanned bones. The head count is for 4 of them.",
+   "participants": 721,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Two trials, both run by the same group, found slightly denser bones. Three found nothing, including the largest one, which ran 2 years. The D follows Examine's rating.",
+   "safety_label": null,
+   "effect_number": "Spine: +1.7% (95% CI 1.0 to 2.3) over placebo after 2 years in 201 older adults. +1.9% over potassium chloride after 1 year in 161 women. No difference in the other 3 trials.",
+   "real_life": "At best, a spine about 2% denser after a year or two. We found no trial showing that it prevents broken bones.",
+   "groups": [
+    {
+     "group": "Potassium citrate or bicarbonate",
+     "finding": "The kinds that were tested, because they counter acid from food. Results are split."
+    },
+    {
+     "group": "Potassium chloride",
+     "finding": "Used as the comparison pill in one trial, and bones got thinner on it."
+    },
+    {
+     "group": "Food",
+     "finding": "An extra 300 g of fruit and vegetables a day didn't change bone wear markers over 2 years."
+    }
+   ],
+   "dose": "700 to 2,350 mg of potassium a day in the citrate trials",
+   "duration": "1 to 2 years",
+   "plain_english": "Don't buy it for your bones. Two trials from one group found slightly denser bones, but the largest found nothing, and a review that pooled the trials found no change in bone density.",
+   "sources": [
+    {
+     "pmid": "23162100",
+     "doi": "10.1210/jc.2012-3099",
+     "title": "Effect of potassium citrate on bone density, microarchitecture, and fracture risk in healthy older adults without osteoporosis: a randomized controlled trial.",
+     "first_author": "Jehle S",
+     "year": 2013,
+     "journal": "The Journal of clinical endocrinology and metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "K-citrate increased aBMD at lumbar spine from baseline by 1.7 ± 1.5% [95% confidence interval (CI) = 1.0-2.3, P < 0.001] net of placebo after 24 months.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17035614",
+     "doi": "10.1681/ASN.2006030233",
+     "title": "Partial neutralization of the acidogenic Western diet with potassium citrate increases bone mass in postmenopausal women with osteopenia.",
+     "first_author": "Jehle S",
+     "year": 2006,
+     "journal": "Journal of the American Society of Nephrology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Compared with the women who received KCl, women who received Kcitrate exhibited an intergroup increase in BMD (+/-SE) of 1.87 +/- 0.50% at L2 through L4 (P < 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25572045",
+     "doi": "10.1007/s00198-014-3006-9",
+     "title": "The effect of supplementation with alkaline potassium salts on bone metabolism: a meta-analysis.",
+     "first_author": "Lambert H",
+     "year": 2015,
+     "journal": "Osteoporosis international",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "There was no effect on bone formation markers or BMD.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Macdonald 2008 (276 women, 2 years), Gregory 2015 (83 women, 1 year) and a California trial of potassium bicarbonate found no gain in bone density.",
+   "counter_sources": [
+    {
+     "pmid": "18689384",
+     "doi": "10.1093/ajcn/88.2.465",
+     "title": "Effect of potassium citrate supplementation or increased fruit and vegetable intake on bone metabolism in healthy postmenopausal women: a randomized controlled trial.",
+     "first_author": "Macdonald HM",
+     "year": 2008,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Two-year potassium citrate supplementation does not reduce bone turnover or increase BMD in healthy postmenopausal women",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26401577",
+     "doi": "10.4158/EP15738.OR",
+     "title": "POTASSIUM CITRATE DECREASES BONE RESORPTION IN POSTMENOPAUSAL WOMEN WITH OSTEOPENIA: A RANDOMIZED, DOUBLE-BLIND CLINICAL TRIAL.",
+     "first_author": "Gregory NS",
+     "year": 2015,
+     "journal": "Endocrine practice",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant change was seen in lumbar or hip BMD between the 2 groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23093337",
+     "doi": "10.1038/ejcn.2012.151",
+     "title": "No evidence that the skeletal non-response to potassium alkali supplements in healthy postmenopausal women depends on blood pressure or sodium chloride intake.",
+     "first_author": "Frassetto LA",
+     "year": 2012,
+     "journal": "European journal of clinical nutrition",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "We found no effect of dietary alkali treatment on BMD change or bone resorption for either centre.",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "17035614",
+     "who": "Jehle 2006: 161 women with low bone mass, citrate compared with chloride",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23162100",
+     "who": "Jehle 2013: 201 older adults",
+     "result": "benefit"
+    },
+    {
+     "pmid": "18689384",
+     "who": "Macdonald 2008: 276 women, 2 years",
+     "result": "none"
+    },
+    {
+     "pmid": "26401577",
+     "who": "Gregory 2015: 83 women with low bone mass",
+     "result": "none"
+    },
+    {
+     "pmid": "23093337",
+     "who": "California trial, reported in Frassetto 2012",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "blood-flow",
+   "claim": "Blood Flow",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 5,
+   "studies_basis": "5 trials of potassium pills or capsules that tested how well blood vessels widen. Meal and diet trials aren't counted.",
+   "participants": 191,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Two of 5 trials found arteries opened wider and three found no change. The two reviews of this disagree as well.",
+   "safety_label": null,
+   "effect_number": "How far an arm artery widens: +0.74 percentage points (95% CI 0.22 to 1.25) in D'Elia 2023, which pooled its own set of 5 studies and 332 people, pills and diets together. After allowing for missing studies: +0.27 (0.01 to 0.55). The 5 trials counted here are pills only.",
+   "real_life": "You wouldn't feel it. It's a small change on an ultrasound, and pills only managed it in 2 of 5 trials.",
+   "groups": [
+    {
+     "group": "Potassium pills",
+     "finding": "2 trials found a gain and 3 found nothing, in people with normal to mildly raised blood pressure."
+    },
+    {
+     "group": "Food (not in the count)",
+     "finding": "After one high-potassium meal, about what's in two and a half servings of bananas, arteries kept more of their ability to widen than after a low-potassium meal."
+    }
+   ],
+   "dose": "1,600 to 3,500 mg of potassium a day",
+   "duration": "4 to 6 weeks",
+   "plain_english": "Potassium might help your arteries open a little wider, but the trials split and the change is small. Don't expect a pump in the gym from it. That hasn't been tested in any trial we found.",
+   "sources": [
+    {
+     "pmid": "36839211",
+     "doi": "10.3390/nu15040853",
+     "title": "Effect of Potassium Supplementation on Endothelial Function: A Systematic Review and Meta-Analysis of Intervention Studies.",
+     "first_author": "D'Elia L",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "In the pooled analysis, potassium supplementation was associated with a significant increase in FMD (MD: 0.74%)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20083724",
+     "doi": "10.1161/HYPERTENSIONAHA.109.147488",
+     "title": "Effects of potassium chloride and potassium bicarbonate on endothelial function, cardiovascular risk factors, and bone turnover in mild hypertensives.",
+     "first_author": "He FJ",
+     "year": 2010,
+     "journal": "Hypertension (Dallas, Tex.",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "both potassium chloride and potassium bicarbonate significantly improved endothelial function as measured by brachial artery flow-mediated dilatation",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26343780",
+     "doi": "10.1017/S0007114515002986",
+     "title": "Effects of sodium and potassium supplementation on endothelial function: a fully controlled dietary intervention study.",
+     "first_author": "Gijsbers L",
+     "year": 2015,
+     "journal": "The British journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Increased K intake had a beneficial effect on FMD and possibly IL-8, without affecting other circulating endothelial or inflammatory biomarkers.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24119989",
+     "doi": "10.1016/j.numecd.2013.06.014",
+     "title": "Postprandial effects of potassium supplementation on vascular function and blood pressure: a randomised cross-over study.",
+     "first_author": "Blanch N",
+     "year": 2014,
+     "journal": "Nutrition, metabolism, and cardiovascular diseases",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A high potassium meal, which contains a similar amount of potassium as 2.5 serves of bananas, can lessen the postprandial reduction in brachial artery FMD when compared to a low potassium meal.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Tang 2017 pooled 7 trials and found no clear gain in artery widening. Berry 2010, Graham 2014 and Dreier 2020 found none either.",
+   "counter_sources": [
+    {
+     "pmid": "27865190",
+     "doi": "10.1016/j.ijcard.2016.10.119",
+     "title": "Effect of potassium supplementation on vascular function: A meta-analysis of randomized controlled trials.",
+     "first_author": "Tang X",
+     "year": 2017,
+     "journal": "International journal of cardiology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Potassium supplementation was associated with significant improvement of PP, rather than other measurements of vascular function.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20673378",
+     "doi": "10.1017/S0007114510002904",
+     "title": "Increased potassium intake from fruit and vegetables or supplements does not lower blood pressure or improve vascular function in UK men and women with early hypertension: a randomised controlled trial.",
+     "first_author": "Berry SE",
+     "year": 2010,
+     "journal": "The British journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Arterial stiffness, endothelial function, and urinary and plasma isoprostane and C-reactive protein (CRP) concentrations did not differ significantly between the diets.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24048291",
+     "doi": "10.1038/jhh.2013.89",
+     "title": "A randomised controlled trial evaluating the effect of potassium supplementation on vascular function and the renin-angiotensin-aldosterone system.",
+     "first_author": "Graham UM",
+     "year": 2014,
+     "journal": "Journal of human hypertension",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "We found that potassium supplementation had no effect on endothelial function or pulse-wave analysis.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32596729",
+     "doi": "10.1093/ndt/gfaa114",
+     "title": "Effect of increased potassium intake on the renin-angiotensin-aldosterone system and subcutaneous resistance arteries: a randomized crossover study.",
+     "first_author": "Dreier R",
+     "year": 2020,
+     "journal": "Nephrology, dialysis, transplantation",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "higher potassium intake did not affect endothelial function as assessed by acetylcholine",
+     "funding_or_coi": "A correction was published in 2021; we could not open its text."
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "20083724",
+     "who": "He 2010: 42 people with mildly raised blood pressure",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26343780",
+     "who": "Gijsbers 2015: 36 people, artery test in 22 to 24 of them",
+     "result": "benefit"
+    },
+    {
+     "pmid": "20673378",
+     "who": "Berry 2010: 48 people",
+     "result": "none"
+    },
+    {
+     "pmid": "24048291",
+     "who": "Graham 2014: 40 people at some heart risk",
+     "result": "none"
+    },
+    {
+     "pmid": "32596729",
+     "who": "Dreier 2020: 25 healthy men, tested on small arteries taken from them",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "high-potassium",
+   "claim": "High Potassium",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "worsens",
+   "studies": 20,
+   "studies_basis": "Review of 20 trials of potassium pills, powders and liquids that measured blood potassium (Cappuccio 2016). The serious cases below come from case reports, which aren't counted.",
+   "participants": 1216,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "In trials of mostly healthy people the rise was small. But people have had cardiac arrests from supplements and salt substitutes, most often with weak kidneys or certain medicines.",
+   "safety_label": "Risky with weak kidneys",
+   "effect_number": "Blood potassium up 0.14 mmol/L (95% CI 0.09 to 0.19) in 20 trials of 22 to 140 mmol (860 to 5,500 mg) a day. Case reports from food, salt substitutes and pills: average 8.2 mEq/L at the hospital.",
+   "real_life": "In trials, potassium pills nudged a healthy person's level up a little. Weak muscles, vomiting, trouble breathing or a pounding heartbeat is a reason to go to the ER. If you swallowed a lot at once, go even if you feel fine, because dangerous levels often come with no warning signs.",
+   "groups": [
+    {
+     "group": "Kidney disease",
+     "finding": "Don't take potassium pills or use a salt substitute unless your kidney doctor says yes."
+    },
+    {
+     "group": "On blood pressure or heart medicine",
+     "finding": "Don't add potassium unless your doctor agrees. Lisinopril, losartan, spironolactone and similar medicines raise it too, and people taking them have ended up in the hospital after adding potassium pills or a salt substitute."
+    },
+    {
+     "group": "On an antibiotic for a bladder infection",
+     "finding": "Check whether it contains trimethoprim (Bactrim does). That raises potassium too, so ask your pharmacist before taking any potassium with it. Older people on spironolactone were far more likely to land in the hospital with high potassium after this antibiotic than after amoxicillin."
+    },
+    {
+     "group": "Healthy kidneys",
+     "finding": "Serious cases look rare, and the reported ones mostly came from taking a lot of a supplement or salt substitute. Never swallow several pills together. After overdoses, people with healthy kidneys have had life-threatening heart changes or needed emergency dialysis, and some have died."
+    },
+    {
+     "group": "Salt substitutes in trials",
+     "finding": "No clear rise in high potassium in 5 trials of 22,849 people, but the trials left out people known to be at risk. That says nothing about people with kidney disease."
+    }
+   ],
+   "dose": "860 to 5,500 mg a day in the trials",
+   "duration": "2 to 24 weeks",
+   "plain_english": "Your kidneys get rid of extra potassium. If they can't keep up, it builds up and can stop your heart. Healthy people in trials handled normal doses, but never swallow several pills at once: overdoses have killed people, including some with healthy kidneys. If you have kidney disease or heart failure, or take blood pressure or heart medicine or an antibiotic for a bladder infection, ask before any potassium pill or salt substitute.",
+   "sources": [
+    {
+     "pmid": "27566636",
+     "doi": "10.1136/bmjopen-2016-011716",
+     "title": "Systematic review and meta-analysis of randomised controlled trials on the effects of potassium supplements on serum potassium and creatinine.",
+     "first_author": "Cappuccio FP",
+     "year": 2016,
+     "journal": "BMJ open",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "In the pooled analysis, potassium supplementation caused a small but significant increase in circulating potassium levels (weighted mean difference (WMD) 0.14 mmol/L, 95% CI 0.09 to 0.19",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27566636",
+     "doi": "10.1136/bmjopen-2016-011716",
+     "title": "Systematic review and meta-analysis of randomised controlled trials on the effects of potassium supplements on serum potassium and creatinine.",
+     "first_author": "Cappuccio FP",
+     "year": 2016,
+     "journal": "BMJ open",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "in 2 cases fatal hyperkalaemia (serum K 8.9 and 10.8 mmol/L) following K overdoses of up to 723 mmol (28 200 mg) in a day.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21075579",
+     "doi": "10.1016/j.ajem.2010.08.029",
+     "title": "Life-threatening hyperkalemia from nutritional supplements: uncommon or undiagnosed?",
+     "first_author": "John SK",
+     "year": 2011,
+     "journal": "The American journal of emergency medicine",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "This occurs most commonly in patients with renal impairment or those who take potassium-sparing diuretics, angiotensin receptor blockers, or angiotensin-converting enzyme inhibitors.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29588531",
+     "doi": "10.1038/s41430-018-0154-6",
+     "title": "Review of case reports on hyperkalemia induced by dietary intake: not restricted to chronic kidney disease patients.",
+     "first_author": "Te Dorsthorst RPM",
+     "year": 2019,
+     "journal": "European Journal of Clinical Nutrition",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Main symptoms encompassed muscle weakness (29.5%), vomiting (20.4%), and dyspnea (15.9%).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29588531",
+     "doi": "10.1038/s41430-018-0154-6",
+     "title": "Review of case reports on hyperkalemia induced by dietary intake: not restricted to chronic kidney disease patients.",
+     "first_author": "Te Dorsthorst RPM",
+     "year": 2019,
+     "journal": "European Journal of Clinical Nutrition",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "In patients with normal kidney function, intake of salt substitutes or supplements was the main cause of hyperkalemia.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29588531",
+     "doi": "10.1038/s41430-018-0154-6",
+     "title": "Review of case reports on hyperkalemia induced by dietary intake: not restricted to chronic kidney disease patients.",
+     "first_author": "Te Dorsthorst RPM",
+     "year": 2019,
+     "journal": "European Journal of Clinical Nutrition",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Three, non-renal impaired, patients passed away.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11762675",
+     "doi": "10.1081/clt-100108499",
+     "title": "Sustained-release potassium chloride overdose.",
+     "first_author": "Su M",
+     "year": 2001,
+     "journal": "Journal of toxicology. Clinical toxicology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "We report 2 cases of hyperkalemia in patients with normal renal function who developed hyperkalemia after ingesting sustained-release potassium preparations",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22778452",
+     "doi": "10.1136/bcr.02.2012.5773",
+     "title": "Parallel haemodialysis and surgery saves a life after massive overdose of potassium pills.",
+     "first_author": "Nilsson TS",
+     "year": 2012,
+     "journal": "BMJ case reports",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "A 30-year-old healthy woman presented to the emergency department after ingestion of 300 slow-release pills of potassium-chloride with serum potassium of 9.5 mmol/l, and poor cardiovascular function.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39809248",
+     "doi": "10.1159/000543385",
+     "title": "EMCREG-International Multidisciplinary Consensus Panel on Management of Hyperkalemia in Chronic Kidney Disease and Heart Failure.",
+     "first_author": "Kreitzer N",
+     "year": 2025,
+     "journal": "Cardiorenal Medicine",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Its prevalence and severity increase in patients with chronic kidney disease (CKD), diabetes mellitus, and heart failure (HF), particularly when compounded by medications like angiotensin converting inhibitors, angiotensin receptor blockers, and potassium sparing diuretics.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39809248",
+     "doi": "10.1159/000543385",
+     "title": "EMCREG-International Multidisciplinary Consensus Panel on Management of Hyperkalemia in Chronic Kidney Disease and Heart Failure.",
+     "first_author": "Kreitzer N",
+     "year": 2025,
+     "journal": "Cardiorenal Medicine",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "These patients may be taking other medications concomitantly that increase the risk of hyperkalemia, such as non-steroidal anti-inflammatory drugs (NSAIDS), cyclooxygenase-2 (COX-2) inhibitors, certain antibiotics (such as trimethoprim-sulfamethoxazole), and heparin.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21911446",
+     "doi": "10.1136/bmj.d5228",
+     "title": "Trimethoprim-sulfamethoxazole induced hyperkalaemia in elderly patients receiving spironolactone: nested case-control study.",
+     "first_author": "Antoniou T",
+     "year": 2011,
+     "journal": "BMJ",
+     "type": "observational",
+     "read": "full_text",
+     "finding_quote": "Compared with amoxicillin, prescription of trimethoprim-sulfamethoxazole was associated with a marked increase in the risk of admission to hospital for hyperkalaemia (adjusted odds ratio 12.4, 95% confidence interval 7.1 to 21.6).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10516744",
+     "doi": "10.1038/sj.jhh.1000890",
+     "title": "Severe hyperkalaemia due to the concomitant use of salt substitutes and ACE inhibitors in hypertension: a potentially life threatening interaction.",
+     "first_author": "Ray K",
+     "year": 1999,
+     "journal": "Journal of human hypertension",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "We report two cases of hyperkalaemia related to the use of the salt substitute 'Lo Salt' in hypertensive patients on treatment with ACE inhibitors.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "1605901",
+     "doi": "10.2165/00002018-199207020-00007",
+     "title": "Life-threatening hyperkalaemia in an elderly patient receiving captopril, furosemide (frusemide) and potassium supplements.",
+     "first_author": "Chan TY",
+     "year": 1992,
+     "journal": "Drug safety",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "An elderly patient with congestive heart failure developed serious hyperkalaemia and reversible nonoliguric renal failure during combined therapy with captopril, furosemide (frusemide) and potassium supplements.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27924248",
+     "doi": "10.7759/cureus.859",
+     "title": "Hyperkalemia from Dietary Supplements.",
+     "first_author": "Batra V",
+     "year": 2016,
+     "journal": "Cureus",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Potassium toxicity might cause generalized weakness, paralysis, nausea, vomiting, and ileus, but in the majority of cases it presents asymptomatically.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Cochrane's review of salt substitutes found little to no difference in high potassium, and the trial in people with implanted defibrillators saw similar numbers of hospital stays for it in both groups.",
+   "counter_sources": [
+    {
+     "pmid": "35944931",
+     "doi": "10.1002/14651858.CD015207",
+     "title": "Replacing salt with low-sodium salt substitutes (LSSS) for cardiovascular health in adults, children and pregnant women.",
+     "first_author": "Brand A",
+     "year": 2022,
+     "journal": "Cochrane Database of Systematic Reviews",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "LSSS interventions likely result in little to no difference in hyperkalaemia.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40879429",
+     "doi": "10.1056/NEJMoa2509542",
+     "title": "Increasing the Potassium Level in Patients at High Risk for Ventricular Arrhythmias.",
+     "first_author": "Jøns C",
+     "year": 2025,
+     "journal": "The New England journal of medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The incidence of hospitalization for hyperkalemia or hypokalemia was similar in the two groups.",
+     "funding_or_coi": "Funded by the Independent Research Fund Denmark and others."
+    }
+   ]
+  },
+  {
+   "id": "stomach-bleeding",
+   "claim": "Stomach Bleeding",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "worsens",
+   "studies": 5,
+   "studies_basis": "5 placebo-controlled reports that looked inside the stomach with a camera after 1 to 2 weeks of potassium chloride. All are from the 1980s, and most added a drug that slows the stomach.",
+   "participants": 499,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Three of the 5 found more sores with slow-release wax tablets than with placebo, and two found no difference. None reported bleeding. Real bleeds and gut ulcers do happen, but rarely.",
+   "safety_label": "Tablets can cause sores",
+   "effect_number": "Sores after 2 weeks: 14 of 30 men on wax tablets, 7 of 30 on powder in liquid, 2 of 30 on coated beads in capsules and 1 of 30 on placebo (Sinar 1986). Bleeding in hospital patients on potassium chloride: 26 of 13,728 (0.2%).",
+   "real_life": "Most sores didn't hurt, so you may not know you have one. Black stools, vomiting blood or strong belly pain means stop and get help right away.",
+   "groups": [
+    {
+     "group": "Slow-release wax tablets",
+     "finding": "The worst for sores: 14 of 30 men got one, compared with 1 of 30 on placebo."
+    },
+    {
+     "group": "Liquid, or powder mixed in water",
+     "finding": "Fewer sores than wax tablets."
+    },
+    {
+     "group": "On a medicine that slows the gut",
+     "finding": "Bleeding was more than twice as likely in hospital patients who took one with potassium chloride. Ask your pharmacist if any of yours do this."
+    },
+    {
+     "group": "Ulcers lower down",
+     "finding": "A Swedish study put it at about 3 cases for every 100,000 years of slow-release tablet use. About a quarter of those patients died."
+    }
+   ],
+   "dose": "About 2,300 mg a day in the trial of 120 men",
+   "duration": "1 to 2 weeks",
+   "plain_english": "Potassium chloride tablets can burn a sore into your stomach or throat if they sit in one spot. Actual bleeding is rare. If your doctor has you on them, take them with food and a full glass of water, stay upright, and don't crush or chew slow-release ones.",
+   "sources": [
+    {
+     "pmid": "3698061",
+     "doi": null,
+     "title": "Effects of oral potassium supplements on upper gastrointestinal mucosa: multicenter clinical comparison of three formulations and placebo.",
+     "first_author": "Sinar DR",
+     "year": 1986,
+     "journal": "Clinical therapeutics",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Single or multiple erosions were also observed in 14/30 men given the wax/polymer matrix tablet, in 7/30 given the powder, and in 1/30 given placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "6734038",
+     "doi": "10.1038/clpt.1984.124",
+     "title": "Effect of potassium chloride supplements on upper gastrointestinal mucosa.",
+     "first_author": "McMahon FG",
+     "year": 1984,
+     "journal": "Clinical pharmacology and therapeutics",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Results indicate that upper mucosal injury, particularly erosions (43%) and ulcerations (11%), were more frequent after wax-matrix tablets.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "3680575",
+     "doi": "10.1002/j.1552-4604.1987.tb02185.x",
+     "title": "Evaluation of the ulcerogenic effect of potassium chloride by endoscopy and fecal blood loss.",
+     "first_author": "Lech Y",
+     "year": 1987,
+     "journal": "Journal of clinical pharmacology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The total endoscopic group score for the wax-matrix formulation was significantly higher than the score for placebo (P less than .05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33068044",
+     "doi": "10.1111/bcp.14616",
+     "title": "Concomitant oral potassium chloride and anticholinergic therapy is associated with upper gastrointestinal bleeding: A cohort study.",
+     "first_author": "Gueta I",
+     "year": 2021,
+     "journal": "British journal of clinical pharmacology",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Hospitalized patients treated concomitantly with oral KCI and anticholinergic agents have significantly increased risk for UGIB.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "4013604",
+     "doi": null,
+     "title": "Ulceration of the small intestine due to slow-release potassium chloride tablets.",
+     "first_author": "Leijonmarck CE",
+     "year": 1985,
+     "journal": "Acta chirurgica Scandinavica",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Since 1970 the frequency of potassium-induced ulceration has been low--3 cases per 100 000 patient-years of slow-release tablet use.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "7424872",
+     "doi": null,
+     "title": "Ulceration and stricture of the esophagus due to oral potassium chloride (slow release tablet) therapy.",
+     "first_author": "Lambert JR",
+     "year": 1980,
+     "journal": "The American journal of gastroenterology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "A patient with no pre-existing history of gastrointestinal disease developed a benign stricture of the esophagus after taking potassium chloride slow-release tablets (Slow-K) while in the recumbent position",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two placebo-controlled trials, in 90 and 30 healthy people, found no more sores with potassium chloride than with placebo.",
+   "counter_sources": [
+    {
+     "pmid": "6747020",
+     "doi": "10.1002/j.1552-4604.1984.tb02779.x",
+     "title": "The effects of five potassium chloride preparations on the upper gastrointestinal mucosa in healthy subjects receiving glycopyrrolate.",
+     "first_author": "Alsop WR",
+     "year": 1984,
+     "journal": "Journal of clinical pharmacology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No statistically significant differences between the various KCl groups or between KCl groups and placebo were seen.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "3891194",
+     "doi": "10.1038/clpt.1985.129",
+     "title": "Endoscopic evaluation of slow-release potassium chloride preparations.",
+     "first_author": "Kendall C",
+     "year": 1985,
+     "journal": "Clinical pharmacology and therapeutics",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "One subject in both of the KCl treatment groups and six subjects in the placebo group developed submucosal lesions.",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "3698061",
+     "who": "Sinar 1986: 120 men, 2 weeks",
+     "result": "worse"
+    },
+    {
+     "pmid": "6734038",
+     "who": "McMahon 1984: 8 short experiments, 225 men, plus 18 people with high blood pressure",
+     "result": "worse"
+    },
+    {
+     "pmid": "3680575",
+     "who": "Lech 1987: 16 volunteers, 9 days on each",
+     "result": "worse"
+    },
+    {
+     "pmid": "6747020",
+     "who": "Alsop 1984: 90 healthy people, 7 days",
+     "result": "none"
+    },
+    {
+     "pmid": "3891194",
+     "who": "Kendall 1985: 30 healthy people, 1 week",
+     "result": "none"
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "Get it from food first. If you have kidney disease, ask your doctor before eating more of it too. US goals are 3,400 mg a day for men and 2,600 mg for women, from everything you eat and drink. The blood pressure trials added about 1,200 to 5,500 mg a day on top. About 1,200 mg got most of the drop, and more didn't work better. Don't copy that with pills on your own. Let a doctor check your kidneys and blood first.",
+  "timing": "Any time of day. If your doctor prescribes a big dose, split it up: the US label for the tablets caps it at 20 mEq (about 780 mg) at once.",
+  "with_food": "Yes, with a meal and a full glass of water. That lowers the chance of an upset or damaged stomach.",
+  "sources": [
+   {
+    "pmid": "32500831",
+    "doi": "10.1161/JAHA.119.015719",
+    "title": "Potassium Intake and Blood Pressure: A Dose-Response Meta-Analysis of Randomized Controlled Trials.",
+    "first_author": "Filippini T",
+    "year": 2020,
+    "journal": "Journal of the American Heart Association",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "We observed a U-shaped relationship between 24-hour active and control arm differences in potassium excretion and BP levels, with weakening of the BP reduction effect above differences of 30 mmol/d and a BP increase above differences ≈80 mmol/d.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42960746",
+    "doi": "10.1161/JAHA.125.048590",
+    "title": "Oral Potassium Supplementation Lowers Clinic Blood Pressure in Untreated Primary Hypertension-Systematic Review and Meta-Analysis of Randomized Trials.",
+    "first_author": "Ravichagua Ashiyama J",
+    "year": 2026,
+    "journal": "Journal of the American Heart Association",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "Potassium reduced clinic systolic BP by 5.3 mm Hg (95% CI, 4.4-6.3) and diastolic BP by 4.5 mm Hg (95% CI, 3.9-5.1).",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "99 mg pills",
+   "what_we_know": "What most US stores sell. One pill is about 3% to 4% of what you need in a day, and even the smallest dose in the blood pressure trials was far bigger. Don't stack pills to make up the gap. We found no trial of a single 99 mg pill.",
+   "sources": [
+    {
+     "pmid": "32500831",
+     "doi": "10.1161/JAHA.119.015719",
+     "title": "Potassium Intake and Blood Pressure: A Dose-Response Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Filippini T",
+     "year": 2020,
+     "journal": "Journal of the American Heart Association",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The BP-lowering effects of potassium supplementation were stronger in participants with hypertension and at higher levels of sodium intake.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Potassium chloride",
+   "what_we_know": "Used in 28 of the 32 blood pressure trials, and the kind in most salt substitutes. It tastes bitter, and slow-release tablets can irritate your stomach. We found no trial of it for preventing kidney stones.",
+   "sources": [
+    {
+     "pmid": "32500831",
+     "doi": "10.1161/JAHA.119.015719",
+     "title": "Potassium Intake and Blood Pressure: A Dose-Response Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Filippini T",
+     "year": 2020,
+     "journal": "Journal of the American Heart Association",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The BP-lowering effects of potassium supplementation were stronger in participants with hypertension and at higher levels of sodium intake.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27455317",
+     "doi": "10.3390/nu8070444",
+     "title": "Potassium Intake, Bioavailability, Hypertension, and Glucose Control.",
+     "first_author": "Stone MS",
+     "year": 2016,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "The quantity of potassium needed to fill the gap requires large amounts of supplements or fortification, and the compounds are bitter, thus having low palatability.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Potassium citrate",
+   "what_we_know": "The one that was tested for kidney stones, at doses that are prescription strength in the US, so it takes a doctor. For blood pressure it's less certain: in one trial of 30 people the chloride lowered nighttime blood pressure and the citrate didn't.",
+   "sources": [
+    {
+     "pmid": "26439475",
+     "doi": "10.1002/14651858.CD010057.pub2",
+     "title": "Citrate salts for preventing and treating calcium containing kidney stones in adults.",
+     "first_author": "Phillips R",
+     "year": 2015,
+     "journal": "Cochrane Database of Systematic Reviews",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "New stone formation was significantly lower with citrate therapy compared to control (7 studies, 324 participants: RR 0.26, 95% CI 0.10 to 0.68).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27448942",
+     "doi": "10.1016/j.amjcard.2016.06.041",
+     "title": "Effects of Potassium Magnesium Citrate Supplementation on 24-Hour Ambulatory Blood Pressure and Oxidative Stress Marker in Prehypertensive and Hypertensive Subjects.",
+     "first_author": "Vongpatanasin W",
+     "year": 2016,
+     "journal": "The American journal of cardiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "KCl supplementation for 4 weeks induced a significant reduction in nighttime SBP compared with placebo (116 ± 12 vs 121 ± 15 mm Hg, respectively, p <0.01 vs placebo), whereas KMgCit and KCit had no significant effect",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Potassium gluconate",
+   "what_we_know": "Your body absorbs it well, about as well as the potassium in potatoes. In 35 healthy people, up to 2,350 mg a day for 5 days didn't change blood pressure.",
+   "sources": [
+    {
+     "pmid": "27413123",
+     "doi": "10.3945/ajcn.115.127225",
+     "title": "Bioavailability of potassium from potatoes and potassium gluconate: a randomized dose response trial.",
+     "first_author": "Macdonald-Clarke CJ",
+     "year": 2016,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The bioavailability of potassium is as high from potatoes as from potassium gluconate supplements.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Salt substitutes",
+   "what_we_know": "Regular salt with some or all of the sodium swapped for potassium chloride. This has the best evidence for fewer strokes. One brand has 610 mg of potassium in a quarter teaspoon, so it adds up fast. Not for you if you have kidney disease or take blood pressure or heart medicine, unless your doctor agrees.",
+   "sources": [
+    {
+     "pmid": "34459569",
+     "doi": "10.1056/NEJMoa2105675",
+     "title": "Effect of Salt Substitution on Cardiovascular Events and Death.",
+     "first_author": "Neal B",
+     "year": 2021,
+     "journal": "The New England journal of medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The rate of stroke was lower with the salt substitute than with regular salt (29.14 events vs. 33.65 events per 1000 person-years; rate ratio, 0.86; 95% confidence interval [CI], 0.77 to 0.96; P = 0.006)",
+     "funding_or_coi": "The trial was funded by the National Health and Medical Research Council of Australia."
+    },
+    {
+     "pmid": "27924248",
+     "doi": "10.7759/cureus.859",
+     "title": "Hyperkalemia from Dietary Supplements.",
+     "first_author": "Batra V",
+     "year": 2016,
+     "journal": "Cureus",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "The salt substitute he was consuming had 610 mg of potassium in ¼ teaspoon (1.2 g).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Food",
+   "what_we_know": "The easy way to get a real amount. Potatoes, fruit, vegetables and milk are good sources. Two and a half servings of bananas have about 1,400 mg. If you have kidney disease, ask your doctor first, because high potassium can come from food too.",
+   "sources": [
+    {
+     "pmid": "23674806",
+     "doi": "10.3945/an.112.003533",
+     "title": "Potassium and health.",
+     "first_author": "Weaver CM",
+     "year": 2013,
+     "journal": "Advances in nutrition",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Potatoes are the highest source of dietary potassium, but the addition of salt should be limited.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24119989",
+     "doi": "10.1016/j.numecd.2013.06.014",
+     "title": "Postprandial effects of potassium supplementation on vascular function and blood pressure: a randomised cross-over study.",
+     "first_author": "Blanch N",
+     "year": 2014,
+     "journal": "Nutrition, metabolism, and cardiovascular diseases",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A high potassium meal, which contains a similar amount of potassium as 2.5 serves of bananas, can lessen the postprandial reduction in brachial artery FMD when compared to a low potassium meal.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29588531",
+     "doi": "10.1038/s41430-018-0154-6",
+     "title": "Review of case reports on hyperkalemia induced by dietary intake: not restricted to chronic kidney disease patients.",
+     "first_author": "Te Dorsthorst RPM",
+     "year": 2019,
+     "journal": "European Journal of Clinical Nutrition",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Main symptoms encompassed muscle weakness (29.5%), vomiting (20.4%), and dyspnea (15.9%).",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "We didn't find an official upper limit for healthy adults. That doesn't make big doses safe. Never swallow several potassium pills at once. After overdoses, people with healthy kidneys have had life-threatening heart changes or needed emergency dialysis, and some have died. Trials went up to about 5,500 mg a day for a few weeks, with blood tests along the way. In the blood pressure trials, adding more than about 3,100 mg a day looked like it might raise blood pressure instead of lowering it.",
+  "side_effects": "Mostly your stomach: nausea, belly pain, gas, diarrhea or vomiting. In blood pressure trials, about 13% of people on potassium had a side effect, compared with 3% without it. Tablets can also cause sores in your throat, stomach or gut. Stop and get help for black stools, vomiting blood or strong belly pain. Go to the ER for weak muscles, vomiting, trouble breathing or a pounding heartbeat, which can mean too much potassium. If you swallowed a lot at once, go even if you feel fine.",
+  "interactions": "Some blood pressure and heart medicines raise potassium: lisinopril and similar pills, losartan and similar pills, and the water pills spironolactone, eplerenone, triamterene and amiloride. So does trimethoprim, which comes inside a common antibiotic for bladder infections (Bactrim is one brand), and so do the blood thinner heparin and the medicines cyclosporine and tacrolimus. Adding potassium to any of these can be dangerous. On spironolactone, US labels say to avoid potassium pills and salt substitutes. On losartan, they say not to use either without asking your doctor. Never combine potassium chloride tablets with triamterene or amiloride. Regular use of ibuprofen, naproxen or similar painkillers can raise it too, and so can beta blockers and verapamil, which are heart and blood pressure medicines. Medicines that slow your gut can keep a tablet stuck in one place and raise the chance of bleeding.",
+  "talk_to_clinician_first": "Anyone with kidney disease, heart failure or diabetes, anyone taking blood pressure or heart medicine or anything else listed above, and anyone who has had an ulcer or trouble swallowing pills. Ask before using a salt substitute too. If you're pregnant or breastfeeding, ask first, because we found no good research on the pills. If a doctor already prescribes you potassium, don't add more on your own.",
+  "sources": [
+   {
+    "pmid": "21075579",
+    "doi": "10.1016/j.ajem.2010.08.029",
+    "title": "Life-threatening hyperkalemia from nutritional supplements: uncommon or undiagnosed?",
+    "first_author": "John SK",
+    "year": 2011,
+    "journal": "The American journal of emergency medicine",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "This occurs most commonly in patients with renal impairment or those who take potassium-sparing diuretics, angiotensin receptor blockers, or angiotensin-converting enzyme inhibitors.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "39809248",
+    "doi": "10.1159/000543385",
+    "title": "EMCREG-International Multidisciplinary Consensus Panel on Management of Hyperkalemia in Chronic Kidney Disease and Heart Failure.",
+    "first_author": "Kreitzer N",
+    "year": 2025,
+    "journal": "Cardiorenal Medicine",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Its prevalence and severity increase in patients with chronic kidney disease (CKD), diabetes mellitus, and heart failure (HF), particularly when compounded by medications like angiotensin converting inhibitors, angiotensin receptor blockers, and potassium sparing diuretics.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "39809248",
+    "doi": "10.1159/000543385",
+    "title": "EMCREG-International Multidisciplinary Consensus Panel on Management of Hyperkalemia in Chronic Kidney Disease and Heart Failure.",
+    "first_author": "Kreitzer N",
+    "year": 2025,
+    "journal": "Cardiorenal Medicine",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "These patients may be taking other medications concomitantly that increase the risk of hyperkalemia, such as non-steroidal anti-inflammatory drugs (NSAIDS), cyclooxygenase-2 (COX-2) inhibitors, certain antibiotics (such as trimethoprim-sulfamethoxazole), and heparin.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "21911446",
+    "doi": "10.1136/bmj.d5228",
+    "title": "Trimethoprim-sulfamethoxazole induced hyperkalaemia in elderly patients receiving spironolactone: nested case-control study.",
+    "first_author": "Antoniou T",
+    "year": 2011,
+    "journal": "BMJ",
+    "type": "observational",
+    "read": "full_text",
+    "finding_quote": "In combination with sulfamethoxazole, trimethoprim is commonly used for the treatment of urinary tract infections.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "11762675",
+    "doi": "10.1081/clt-100108499",
+    "title": "Sustained-release potassium chloride overdose.",
+    "first_author": "Su M",
+    "year": 2001,
+    "journal": "Journal of toxicology. Clinical toxicology",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "We report 2 cases of hyperkalemia in patients with normal renal function who developed hyperkalemia after ingesting sustained-release potassium preparations",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "22778452",
+    "doi": "10.1136/bcr.02.2012.5773",
+    "title": "Parallel haemodialysis and surgery saves a life after massive overdose of potassium pills.",
+    "first_author": "Nilsson TS",
+    "year": 2012,
+    "journal": "BMJ case reports",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "A 30-year-old healthy woman presented to the emergency department after ingestion of 300 slow-release pills of potassium-chloride with serum potassium of 9.5 mmol/l, and poor cardiovascular function.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "27566636",
+    "doi": "10.1136/bmjopen-2016-011716",
+    "title": "Systematic review and meta-analysis of randomised controlled trials on the effects of potassium supplements on serum potassium and creatinine.",
+    "first_author": "Cappuccio FP",
+    "year": 2016,
+    "journal": "BMJ open",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "in 2 cases fatal hyperkalaemia (serum K 8.9 and 10.8 mmol/L) following K overdoses of up to 723 mmol (28 200 mg) in a day.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "29588531",
+    "doi": "10.1038/s41430-018-0154-6",
+    "title": "Review of case reports on hyperkalemia induced by dietary intake: not restricted to chronic kidney disease patients.",
+    "first_author": "Te Dorsthorst RPM",
+    "year": 2019,
+    "journal": "European Journal of Clinical Nutrition",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Three, non-renal impaired, patients passed away.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "27566636",
+    "doi": "10.1136/bmjopen-2016-011716",
+    "title": "Systematic review and meta-analysis of randomised controlled trials on the effects of potassium supplements on serum potassium and creatinine.",
+    "first_author": "Cappuccio FP",
+    "year": 2016,
+    "journal": "BMJ open",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "In the pooled analysis, potassium supplementation caused a small but significant increase in circulating potassium levels (weighted mean difference (WMD) 0.14 mmol/L, 95% CI 0.09 to 0.19",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42960746",
+    "doi": "10.1161/JAHA.125.048590",
+    "title": "Oral Potassium Supplementation Lowers Clinic Blood Pressure in Untreated Primary Hypertension-Systematic Review and Meta-Analysis of Randomized Trials.",
+    "first_author": "Ravichagua Ashiyama J",
+    "year": 2026,
+    "journal": "Journal of the American Heart Association",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "Adverse events were more frequent with potassium (12.8% versus 3.2%)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "32500831",
+    "doi": "10.1161/JAHA.119.015719",
+    "title": "Potassium Intake and Blood Pressure: A Dose-Response Meta-Analysis of Randomized Controlled Trials.",
+    "first_author": "Filippini T",
+    "year": 2020,
+    "journal": "Journal of the American Heart Association",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "The BP increase with high potassium excretion was noted in participants with antihypertensive drug-treated hypertension but not in their untreated counterparts.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "27924248",
+    "doi": "10.7759/cureus.859",
+    "title": "Hyperkalemia from Dietary Supplements.",
+    "first_author": "Batra V",
+    "year": 2016,
+    "journal": "Cureus",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "The salt substitute he was consuming had 610 mg of potassium in ¼ teaspoon (1.2 g).",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "30002937",
+    "doi": "10.1155/2018/6360381",
+    "title": "Acute Ascending Flaccid Paralysis Secondary to Multiple Trigger Factor Induced Hyperkalemia.",
+    "first_author": "Hemachandra KHDT",
+    "year": 2018,
+    "journal": "Case reports in neurological medicine",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "He was on Losartan and Spironolactone for ischemic heart disease. Dietary history revealed excessive intake of king coconut water (Cocos nucifera) over past one week.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "33068044",
+    "doi": "10.1111/bcp.14616",
+    "title": "Concomitant oral potassium chloride and anticholinergic therapy is associated with upper gastrointestinal bleeding: A cohort study.",
+    "first_author": "Gueta I",
+    "year": 2021,
+    "journal": "British journal of clinical pharmacology",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "Hospitalized patients treated concomitantly with oral KCI and anticholinergic agents have significantly increased risk for UGIB.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "4013604",
+    "doi": null,
+    "title": "Ulceration of the small intestine due to slow-release potassium chloride tablets.",
+    "first_author": "Leijonmarck CE",
+    "year": 1985,
+    "journal": "Acta chirurgica Scandinavica",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "Most ulcers had caused stenosis of 1-2 cm of gut, and in four of these cases there was also perforation of the bowel wall.",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "Eat a banana to stop a cramp",
+   "reality": "We found no trial that tested bananas against cramps. In 9 men, two servings barely changed blood potassium after an hour, far too slow to stop a cramp.",
+   "sources": [
+    {
+     "pmid": "23182013",
+     "doi": "10.4085/1062-6050-47.6.05",
+     "title": "Plasma potassium concentration and content changes after banana ingestion in exercised men.",
+     "first_author": "Miller KC",
+     "year": 2012,
+     "journal": "Journal of athletic training",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "these data suggested bananas are unlikely to relieve EAMCs",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "A 99 mg pill covers what your diet is missing",
+   "reality": "It barely counts. Men need about 3,400 mg a day and women about 2,600 mg, so one pill is 3% to 4% of that. An extra serving of potatoes or fruit does more.",
+   "sources": [
+    {
+     "pmid": "32500831",
+     "doi": "10.1161/JAHA.119.015719",
+     "title": "Potassium Intake and Blood Pressure: A Dose-Response Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Filippini T",
+     "year": 2020,
+     "journal": "Journal of the American Heart Association",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "the 87/66 mmol/d (3400–2600 mg/d) in men/women, recommended by the US National Academy of Medicine",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Salt substitutes prevent strokes, so potassium pills do too",
+   "reality": "Not shown. The salt substitute added potassium and cut sodium at the same time, for about 5 years. We found no trial that tested pills for strokes.",
+   "sources": [
+    {
+     "pmid": "34459569",
+     "doi": "10.1056/NEJMoa2105675",
+     "title": "Effect of Salt Substitution on Cardiovascular Events and Death.",
+     "first_author": "Neal B",
+     "year": 2021,
+     "journal": "The New England journal of medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The rate of stroke was lower with the salt substitute than with regular salt (29.14 events vs. 33.65 events per 1000 person-years; rate ratio, 0.86; 95% confidence interval [CI], 0.77 to 0.96; P = 0.006)",
+     "funding_or_coi": "The trial was funded by the National Health and Medical Research Council of Australia."
+    }
+   ]
+  },
+  {
+   "claim": "Cream of tartar is a natural potassium cleanse",
+   "reality": "Don't try it. Two people swallowed a lot of it to \"clean themselves out\" and got life-threatening potassium levels. Both recovered after hospital treatment.",
+   "sources": [
+    {
+     "pmid": "22926733",
+     "doi": "10.1007/s13181-012-0255-x",
+     "title": "Life-threatening hyperkalemia from cream of tartar ingestion.",
+     "first_author": "Rusyniak DE",
+     "year": 2013,
+     "journal": "Journal of medical toxicology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "In both cases, individuals ingested a large quantity of cream of tartar in an effort to \"clean themselves out\".",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Extra potassium is only a problem if your kidneys are bad",
+   "reality": "Weak kidneys are the biggest risk, but not the only one. In a review of 44 cases of high potassium from food, salt substitutes and supplements, 17 were in people without kidney trouble, and three of those people died.",
+   "sources": [
+    {
+     "pmid": "29588531",
+     "doi": "10.1038/s41430-018-0154-6",
+     "title": "Review of case reports on hyperkalemia induced by dietary intake: not restricted to chronic kidney disease patients.",
+     "first_author": "Te Dorsthorst RPM",
+     "year": 2019,
+     "journal": "European Journal of Clinical Nutrition",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Three, non-renal impaired, patients passed away.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [
+  {
+   "name": "Heart Rhythm",
+   "why": "POTCAST (2025, 1,200 people with implanted defibrillators) raised potassium with pills, a potassium-raising medicine or both. It can't be split into a pill result, so it sits under Heart Disease for now."
+  },
+  {
+   "name": "Heart Rate",
+   "why": "22 trials, 1,086 people, no change (+0.19 beats a minute, 95% CI -0.44 to 0.82; Gijsbers 2016, PMID 27289164). Left out because people don't buy potassium for it."
+  }
+ ],
+ "unsure": [
+  "Kidney Stones, the one grade an expert could dispute: 7 trials counts every potassium citrate salt, as Cochrane does. Counting only the 3 trials of plain potassium citrate gives a C under our rules. We kept B because the full Cochrane text shows the plain kind did the same (RR 0.26, 0.11 to 0.64, 144 people) as all 7 together.",
+  "Bone Density: the fifth trial is the California bicarbonate trial, which we only saw through Frassetto 2012 (266 women with the Scottish trial together). Its own head count wasn't given in the abstract, so participants covers the other four. Jehle 2006 compared citrate with chloride, not with a dummy pill.",
+  "Take with meals and a full glass of water, swallow whole, no more than 20 mEq at once, never with triamterene or amiloride, and the eplerenone and stomach warnings come from the US label for potassium chloride extended-release tablets on DailyMed, opened in this session (setid 02707146-331f-4511-a187-0152fc8bca85). It has no DOI or PMID, so it can't be listed as a source.",
+  "Kidney Stones: 'prescription strength' and the warning about kidney disease, spironolactone, triamterene and amiloride come from the US label for Urocit-K potassium citrate tablets on DailyMed (setid 72cdea1b-2240-41db-987d-86d5c6aaa978), opened in this session: 'Rx only', 5, 10 and 15 mEq tablets, starting dose 30 or 60 mEq a day (about 1,170 or 2,350 mg of potassium). No DOI or PMID. We didn't check whether anyone sells similar amounts without a prescription.",
+  "Kidney Stones: the newest review (Asher 2026) was read as an abstract only. It doesn't say how many of its 31 studies tested citrate or give a pooled number. A 2025 review of reviews rates the same evidence as high certainty, Fink 2013 as moderate. We went with the middle, some concerns. A lime-based supplement also cut stones in a 2025 trial of 173 people (PMID 41348736), and one trial in children (PMID 29117629) favored potassium citrate. Neither is in the 7.",
+  "Trimethoprim: the brand name Bactrim and its use for urinary infections were checked on the US label on DailyMed (setid f59d0c04-9c66-4d53-a0e1-cb55570deb62), which also warns about high potassium. The hospital study (Antoniou 2011) was in people 66 and older on spironolactone, not people taking potassium pills.",
+  "Overdoses: we left tablet counts off the page on purpose, because several cases were suicide attempts. We didn't add 'don't double up after a missed day' because no page we opened says it. The three deaths without kidney trouble (Te Dorsthorst 2019) come from an abstract covering food, salt substitutes and supplements, and it doesn't say which each person took.",
+  "The NIH potassium page refused to open (403). That US pills are usually 99 mg or less was seen only in search summaries of that page. The daily goals of 3,400 and 2,600 mg are quoted from Filippini 2020.",
+  "SAFETY: search summaries say the 99 mg habit traces to an FDA rule asking for a bowel-ulcer warning on some potassium salts (21 CFR 201.306) and isn't a legal cap. We couldn't open the rule, so the page doesn't explain why pills are 99 mg. Worth checking by hand.",
+  "SAFETY: the page says we didn't find an official upper limit. A search summary of the National Academies' 2019 report says none was set for healthy adults, but the US, European and WHO pages themselves could not be opened.",
+  "SAFETY: WHO's January 2025 guideline suggests potassium salt substitutes for adults but not for pregnant women, children or people with kidney problems. Seen only in search summaries, so it isn't on the page.",
+  "The spironolactone and losartan advice (no potassium pills or potassium salt substitutes) comes from US labels on DailyMed (setids bd5ec154-b092-4c4d-8e72-ca2a2ef71a6d and 25c32a8b-0389-2ed6-e054-00144ff8d46c), opened 2026-12-31. No DOI or PMID, so it can't be listed as a source."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "potassium supplementation AND blood pressure AND (meta-analysis OR systematic review)",
+   "results": "Filippini 2020, Ravichagua Ashiyama 2026, Granal 2025, Poorolajal 2017, Binia 2015, Aburto 2013, Dickinson 2006 and others; full trial tables read in Filippini 2020 and Ravichagua Ashiyama 2026"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(potassium chloride, dietary potassium, potassium citrate or potassium compounds [MeSH]) AND blood pressure [MeSH] AND randomized controlled trial, 2016 to 2026",
+   "results": "27 hits, all titles read; newer pill trials are Dreier 2020, Stone 2021 and Duus 2026"
+  },
+  {
+   "tool": "PubMed",
+   "query": "salt substitute AND blood pressure or stroke or cardiovascular AND (randomized OR meta-analysis)",
+   "results": "Zhang 2026, Lai 2026, Brand 2022, Greenwood 2024, Neal 2021; kept apart from pills"
+  },
+  {
+   "tool": "PubMed",
+   "query": "potassium supplementation AND (stroke OR cardiovascular events OR mortality) AND randomized",
+   "results": "No trial of potassium pills alone with these outcomes; POTCAST 2025 mixes pills and medicine"
+  },
+  {
+   "tool": "PubMed",
+   "query": "potassium AND (muscle cramps OR leg cramps OR cramping) AND (supplementation OR oral OR tablets OR ingestion)",
+   "results": "47 hits, all titles read; no trial of potassium alone"
+  },
+  {
+   "tool": "PubMed",
+   "query": "potassium AND rehydration or fluid balance AND (drink OR beverage) AND exercise",
+   "results": "Maughan 1994, Nielsen 1986, Pérez-Idárraga 2014, Hagan 1982, Rezaei 2026, Killick 2026"
+  },
+  {
+   "tool": "PubMed",
+   "query": "potassium AND bone mineral density AND (citrate OR bicarbonate) AND randomized",
+   "results": "12 hits, all titles read"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(potassium citrate OR alkali citrate) AND (nephrolithiasis OR kidney stones) AND randomized",
+   "results": "The 7 Cochrane trials plus Abdulhadi 1993, Fernández-Rodríguez 2006 and newer reviews to 2026, Asher 2026 and Veronese 2025 among them; 23 randomized trials since 2015 checked, none newer of a potassium citrate pill against no citrate for new stones in adults"
+  },
+  {
+   "tool": "PubMed",
+   "query": "potassium AND (endothelial function OR flow-mediated dilation OR vascular function) AND supplementation",
+   "results": "D'Elia 2023 (full text), Tang 2017 and the single trials"
+  },
+  {
+   "tool": "PubMed",
+   "query": "potassium chloride AND (endoscopy OR blood loss OR erosions OR mucosal injury OR ulceration) AND (volunteers OR randomized OR placebo) AND oral forms",
+   "results": "27 hits, all titles read; 5 placebo-controlled reports"
+  },
+  {
+   "tool": "PubMed",
+   "query": "hyperkalemia AND (potassium supplement OR salt substitute OR dietary) AND case report",
+   "results": "Te Dorsthorst 2019 review of 44 cases, plus John 2011, Batra 2016, Ayach 2014, Ray 1999, Chan 1992, Rusyniak 2013"
+  },
+  {
+   "tool": "PubMed",
+   "query": "potassium AND pregnancy AND (leg cramps OR potassium supplementation OR potassium chloride) AND oral",
+   "results": "16 hits; no trial of potassium pills in pregnancy"
+  },
+  {
+   "tool": "PubMed",
+   "query": "Retraction Watch list, papers with potassium in the title",
+   "results": "No paper used here"
+  },
+  {
+   "tool": "WebFetch",
+   "query": "DailyMed label, potassium chloride extended-release tablets",
+   "results": "Opened; dosing and medicine warnings"
+  },
+  {
+   "tool": "WebFetch",
+   "query": "DailyMed labels, Urocit-K potassium citrate and Bactrim",
+   "results": "Opened; prescription status, doses, who shouldn't take it, high potassium warning"
+  },
+  {
+   "tool": "PubMed",
+   "query": "potassium chloride tablets AND overdose; trimethoprim-sulfamethoxazole AND hyperkalemia",
+   "results": "Su 2001, Nilsson 2012 and other overdose reports; Antoniou 2010, 2011, 2015 and Fralick 2014"
+  },
+  {
+   "tool": "WebSearch",
+   "query": "potassium supplements 99 mg; WHO 2025 salt substitute guideline",
+   "results": "Summaries only; official pages could not be opened"
+  },
+  {
+   "tool": "PubMed",
+   "query": "potassium citrate AND stones AND randomized; potassium AND fracture AND randomized; potassium in title AND cramps AND trial",
+   "results": "Second reading. Nothing that changes a row. Full Cochrane text of Phillips 2015 opened on PMC for doses and the plain-citrate subgroup"
+  }
+ ]
+}

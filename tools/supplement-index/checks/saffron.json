@@ -1,0 +1,788 @@
+{
+ "slug": "saffron",
+ "checked": "2026-12-31",
+ "retracted": [],
+ "opened": [
+  {
+   "pmid": null,
+   "doi": "10.5812/archneurosci.14332",
+   "how": "abstract",
+   "for": "Anxiety",
+   "confirms": false,
+   "note": "Missing from the count. Beat placebo."
+  },
+  {
+   "pmid": "39754520",
+   "doi": "10.1002/ptr.8424",
+   "how": "full_text",
+   "for": "Depression",
+   "confirms": false,
+   "note": "Split, not a clear benefit. 32 of 40 had bipolar disorder."
+  },
+  {
+   "pmid": "40077679",
+   "doi": "10.3390/nu17050809",
+   "how": "full_text",
+   "for": "Depression, Anxiety, Mood",
+   "confirms": true,
+   "note": "No session by group interaction on BDI or STAI-S. \"None\" is right although the abstract sounds positive."
+  },
+  {
+   "pmid": "41151539",
+   "doi": "10.4082/kjfm.24.0259",
+   "how": "full_text",
+   "for": "PMS, Period Pain",
+   "confirms": true,
+   "note": "Pools match. Cramps effect vanishes after trim and fill."
+  },
+  {
+   "pmid": "43114403",
+   "doi": "10.1186/s12986-026-01207-z",
+   "how": "full_text",
+   "for": "Body Weight",
+   "confirms": true,
+   "note": "23 trials, -1.09 kg, Egger p = 0.012. Almost all Iran; one each from France and Greece."
+  },
+  {
+   "pmid": "42964506",
+   "doi": "10.1155/da/8303882",
+   "how": "full_text",
+   "for": "Depression, Anxiety",
+   "confirms": false,
+   "note": "Lists three placebo trials the page does not count."
+  },
+  {
+   "pmid": "36141931",
+   "doi": "10.3390/ijerph191811658",
+   "how": "full_text",
+   "for": "Sleep Quality",
+   "confirms": true,
+   "note": "Very low quality rating; five of eight studies declared company funding."
+  },
+  {
+   "pmid": "34444896",
+   "doi": "10.3390/nu13082736",
+   "how": "full_text",
+   "for": "Blood Pressure",
+   "confirms": true,
+   "note": "8 trials, all Iran. Numbers match."
+  },
+  {
+   "pmid": "38559777",
+   "doi": "10.3389/fnut.2024.1349006",
+   "how": "full_text",
+   "for": "Blood Glucose",
+   "confirms": true,
+   "note": "10 trials, 562 people, all Iran. Egger p = 0.036 for fasting glucose."
+  },
+  {
+   "pmid": "36570145",
+   "doi": "10.3389/fnut.2022.1055517",
+   "how": "full_text",
+   "for": "LDL, Triglycerides, Blood Pressure",
+   "confirms": true,
+   "note": "Numbers match. All listed trials are from Iran except one from France."
+  },
+  {
+   "pmid": "39931766",
+   "doi": "10.1002/ptr.8421",
+   "how": "full_text",
+   "for": "LDL, Triglycerides",
+   "confirms": true,
+   "note": "No clear change in LDL or triglycerides, as the page says."
+  },
+  {
+   "pmid": "42895808",
+   "doi": "10.1002/brb3.71822",
+   "how": "full_text",
+   "for": "ADHD",
+   "confirms": true,
+   "note": "Direction right. 54 assigned and 43 analysed, not 58."
+  },
+  {
+   "pmid": "42389708",
+   "doi": "10.3389/fnut.2026.1838513",
+   "how": "full_text",
+   "for": "Depression, Sleep Quality",
+   "confirms": true,
+   "note": "DASS depression gap 2.37; sleep disturbance p = 0.786."
+  },
+  {
+   "pmid": "29391933",
+   "doi": "10.15171/jcvtr.2017.35",
+   "how": "full_text",
+   "for": "Appetite",
+   "confirms": true,
+   "note": "Hunger 46.20 to 42.88 vs 42.36 to 42.28 on placebo."
+  },
+  {
+   "pmid": "40414301",
+   "doi": "10.1016/j.tjnut.2025.05.024",
+   "how": "abstract",
+   "for": "Depression, Anxiety, Sleep, Stress",
+   "confirms": true,
+   "note": "Depression better; no other secondary outcome differed."
+  },
+  {
+   "pmid": "40698027",
+   "doi": "10.1016/j.sleepx.2025.100147",
+   "how": "abstract",
+   "for": "Sleep Quality, Stress",
+   "confirms": true,
+   "note": "AIS -0.95; PSS -1.87 and -1.89."
+  },
+  {
+   "pmid": "39593185",
+   "doi": "10.1186/s13098-024-01530-6",
+   "how": "abstract",
+   "for": "Blood Pressure, LDL, Blood Glucose",
+   "confirms": true,
+   "note": "SBP -5.33 is not on the page."
+  },
+  {
+   "pmid": "38796446",
+   "doi": "10.1186/s12986-024-00806-y",
+   "how": "abstract",
+   "for": "Blood Pressure",
+   "confirms": false,
+   "note": "SBP -7.49 is not on the page."
+  },
+  {
+   "pmid": "42057871",
+   "doi": "10.1002/hsr2.72212",
+   "how": "full_text",
+   "for": "Safety",
+   "confirms": true,
+   "note": "About 17.5% had a side effect across all 102 trials."
+  },
+  {
+   "pmid": "42186868",
+   "doi": "10.1177/2515690x261455162",
+   "how": "full_text",
+   "for": "Safety: pregnancy",
+   "confirms": true,
+   "note": "10.6% vs 0% miscarriage; over 5 g toxic, 20 g may be fatal."
+  },
+  {
+   "pmid": "28180016",
+   "doi": "10.5812/ircmj.27241",
+   "how": "abstract",
+   "for": "Safety: pregnancy",
+   "confirms": true,
+   "note": "50 women at 39 to 41 weeks, three 250 mg pills in 24 hours; Bishop score higher."
+  },
+  {
+   "pmid": "22228962",
+   "doi": "10.4103/0973-7847.70919",
+   "how": "full_text",
+   "for": "Safety: gram doses, pregnancy",
+   "confirms": false,
+   "note": "Reports a death after 1.5 g; contraindicated in pregnancy."
+  },
+  {
+   "pmid": "28293386",
+   "doi": "10.22038/ijbms.2017.8230",
+   "how": "full_text",
+   "for": "Safety: gram doses",
+   "confirms": true,
+   "note": "1.2 to 2 g with vomiting and bleeding; also calls 4 g a day non-toxic."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/anxiety/studies",
+   "now": 21,
+   "should_be": 22,
+   "why": "Jafarnia 2017 was missed. Add it to counted_trials as benefit, with its source.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.5812/archneurosci.14332",
+     "quote": "saffron was more effective than the placebo in reducing the mean HAM-A score of patients (-17.25 ± 2.67 vs. -15.35 ± 2.30; P value = 0.029)"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/anxiety/studies_basis",
+   "now": "Counted by hand: 21 placebo-controlled trials that scored anxiety. 9 beat placebo, 2 were split and 10 didn't.",
+   "should_be": "Counted by hand: 22 placebo-controlled trials that scored anxiety. 10 beat placebo, 2 were split and 10 didn't. Nine of the 10 wins are from Iran, and the maker paid for the other.",
+   "why": "Count and concentration.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.5812/archneurosci.14332",
+     "quote": "saffron was more effective than the placebo in reducing the mean HAM-A score of patients (-17.25 ± 2.67 vs. -15.35 ± 2.30; P value = 0.029)"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/depression-symptoms/counted_trials (39754520)/result",
+   "now": "benefit",
+   "should_be": "split",
+   "why": "Repeated-measures test not significant, week 8 t test significant.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "39754520",
+     "doi": "10.1002/ptr.8424",
+     "quote": "no significant effect of saffron supplementation on changes in MADRS total score was observed during the study"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/depression-symptoms/studies_basis",
+   "now": "Counted by hand: 34 randomized trials that gave saffron or crocin against a placebo or a matching control and scored depression. 21 beat it, 3 were split and 10 didn't. Trials that only compared saffron with a medicine, and blends, aren't counted. By chance, a 2026 review of depression, anxiety and mood together (Mahmoudi) also lists 34 trials.",
+   "should_be": "Counted by hand: 34 randomized trials that gave saffron or crocin against a placebo or a matching control and scored depression. 20 beat it, 4 were split and 10 didn't. Trials that only compared saffron with a medicine, and blends, aren't counted. By chance, a 2026 review of depression, anxiety and mood together (Mahmoudi) also lists 34 trials.",
+   "why": "Follows from the change above.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "39754520",
+     "doi": "10.1002/ptr.8424",
+     "quote": "no significant effect of saffron supplementation on changes in MADRS total score was observed during the study"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "safety/upper_limit",
+   "now": "There's no official limit that we found. Trials mostly stayed between 15 and 100 mg a day without a clear rise in side effects. Few went higher. One safety review says more than 5 grams can be toxic and 20 grams may be fatal. Another lists vomiting, diarrhea and bleeding at just 1.2 to 2 grams, so stay in milligrams.",
+   "should_be": "There's no official limit that we found. Trials mostly stayed between 15 and 100 mg a day without a clear rise in side effects. Few went higher. One safety review says more than 5 grams can be toxic and 20 grams may be fatal. Others list vomiting, diarrhea and bleeding at 1.2 to 2 grams, and a death after just 1.5 grams. None shows the original cases, so stay in milligrams.",
+   "why": "A lower reported fatal dose was left out.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "22228962",
+     "doi": "10.4103/0973-7847.70919",
+     "quote": "Its extensive use as an abortifacient decreased following reports of fatalities; death has occurred after ingestion of 1.5 g."
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "where": "copy/dose_note",
+   "now": "Stay in milligrams, because grams can be toxic. Don't take it if you're pregnant, and ask your doctor first if you take a blood thinner.",
+   "should_be": "Stay in milligrams, because grams can be toxic. Don't take it if you're pregnant or trying to be, and ask your doctor first if you take a blood thinner.",
+   "why": "The top-of-page warning should match the safety section, which covers trying to conceive.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "42186868",
+     "doi": "10.1177/2515690x261455162",
+     "quote": "High doses (more than 10 grams) are used in ethnomedicine to terminate pregnancy."
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "where": "safety/talk_to_clinician_first",
+   "now": "Pregnant or trying: don't take saffron pills. Big doses have been used to end pregnancies, and women working in saffron fields had more miscarriages in one small study. Breastfeeding: one trial treated new mothers, but ask your doctor first. Bipolar disorder: skip it unless your doctor agrees, because a few people in trials got unusually high. Having chemo, about to have surgery, or on a blood thinner or antidepressant: ask first. If you feel hopeless or think about hurting yourself, call or text 988 in the US right away. Don't wait for a supplement to work.",
+   "should_be": "Pregnant or trying: don't take saffron pills. Big doses have been used to end pregnancies, and women working in saffron fields had more miscarriages in one small study. In a trial at full term, it helped ripen the cervix for labor. Breastfeeding: one trial treated new mothers, but ask your doctor first. Bipolar disorder: skip it unless your doctor agrees, because a few people in trials got unusually high. Having chemo, about to have surgery, or on a blood thinner or antidepressant: ask first. If you feel hopeless or think about hurting yourself, call or text 988 in the US right away. Don't wait for a supplement to work.",
+   "why": "The only placebo trial in pregnancy is listed as a source but not mentioned.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "28180016",
+     "doi": "10.5812/ircmj.27241",
+     "quote": "Saffron can increase the readiness of the cervix in term pregnancies."
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "where": "rows/period-pain/plain_english",
+   "now": "Saffron might ease cramps a bit, but the evidence is thin. Ordinary pain relievers are a safer bet. The two cramp trials used about three times the usual saffron dose.",
+   "should_be": "Saffron might ease cramps a bit, but the evidence is thin. Ordinary pain relievers are a safer bet. The two cramp trials used about three times the usual saffron dose. Don't use it if you're trying to get pregnant or might be.",
+   "why": "Same warning the PMS row already carries.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "22228962",
+     "doi": "10.4103/0973-7847.70919",
+     "quote": "Contraindicated in pregnancy."
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "where": "rows/libido/plain_english",
+   "now": "For women, saffron may help sex feel better, and desire went up in two of three trials. For men there's no sign it raises desire. The trials are small and all come from one country.",
+   "should_be": "For women, saffron may help sex feel better, and desire went up in two of three trials. For men there's no sign it raises desire. The trials are small and all come from one country. Don't use it if you're trying to get pregnant or might be.",
+   "why": "Same warning the PMS row already carries.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "22228962",
+     "doi": "10.4103/0973-7847.70919",
+     "quote": "Contraindicated in pregnancy."
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "where": "rows/menopause-symptoms/plain_english",
+   "now": "Saffron may help the mood side of menopause, with less worry and fewer low days. Don't count on it for hot flashes, because the two trials disagree.",
+   "should_be": "Saffron may help the mood side of menopause, with less worry and fewer low days. Don't count on it for hot flashes, because the two trials disagree. If you still get periods, don't take it if you might be pregnant.",
+   "why": "One of the two trials was in perimenopause, when pregnancy is still possible.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "22228962",
+     "doi": "10.4103/0973-7847.70919",
+     "quote": "Contraindicated in pregnancy."
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "where": "rows/period-pain/counter_evidence",
+   "now": "One of the three trials found no clear effect, and the review calls the result weaker than the one for PMS.",
+   "should_be": "One of the three trials found no clear effect, and the review calls the result weaker than the one for PMS. When the review corrected for missing trials, the effect vanished (-0.01, 95% CI -0.66 to 0.46).",
+   "why": "Left out.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "41151539",
+     "doi": "10.4082/kjfm.24.0259",
+     "quote": "after accounting for missing studies, we estimated the overall effect size (SMD, ‒0.01; 95% CI, ‒0.66 to 0.46)"
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "where": "rows/blood-pressure/counter_evidence",
+   "now": "A second review found a bigger drop of about 3 points, but called the evidence very low quality.",
+   "should_be": "A second review found a bigger drop of about 3 points, but called the evidence very low quality. Two 2024 reviews of people with diabetes or metabolic problems found bigger drops, of about 5 and 7 points.",
+   "why": "Bigger pools in the people most likely to take blood pressure medicine.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "39593185",
+     "doi": "10.1186/s13098-024-01530-6",
+     "quote": "SBP (MD: - 5.33 mmHg, 95% CI [- 8.99-1.67], P = 0.04)"
+    },
+    {
+     "pmid": "38796446",
+     "doi": "10.1186/s12986-024-00806-y",
+     "quote": "systolic blood pressure(SBP) (WMD:-7.49;95% CI [-11.67,-3.30]"
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "where": "rows/adhd-symptoms/effect_number",
+   "now": "Newest trial (58 children): a standardized effect of 0.85 on parents' scores, but no clear difference on computer tests of attention. Earlier trial (70 children): parents' ADHD score ended at 19 with saffron added, against 27 with medicine alone.",
+   "should_be": "Newest trial (54 children, 43 analysed): a standardized effect of 0.85 on parents' scores, but no clear difference on computer tests of attention. Earlier trial (70 children): parents' ADHD score ended at 19 with saffron added, against 27 with medicine alone.",
+   "why": "58 were screened, 54 assigned. Also fix counted_trials.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "42895808",
+     "doi": "10.1002/brb3.71822",
+     "quote": "Consequently, 54 participants were enrolled in the study."
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "where": "rows/pms-symptoms/effect_number",
+   "now": "Standardized effect -0.64 (95% CI -0.84 to -0.44) in a 2026 review, which includes one trial without a placebo.",
+   "should_be": "Standardized effect -0.64 (95% CI -0.84 to -0.44) in a 2026 review, which includes one trial without a placebo and one menopause trial.",
+   "why": "Lopresti 2021 is in the pool.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "41151539",
+     "doi": "10.4082/kjfm.24.0259",
+     "quote": "saffron could improve the symptoms of PMS in women (SMD, ‒0.64; 95% CI, ‒0.84 to ‒0.44)"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "SAFETY: the gram doses called toxic (over 5 g) and fatal (20 g) come from review",
+   "verdict": "accept",
+   "note": "Real disagreement between reviews. Add the 1.5 g death (PMID 22228962), see c5."
+  },
+  {
+   "line": "SAFETY: saffron with an antidepressant. A 4-week safety trial in 20 people on an",
+   "verdict": "accept",
+   "note": "Ask first is enough: no case found and several add-on trials without serious trouble."
+  },
+  {
+   "line": "SAFETY: hypomania is listed as a side effect in several trials in a 2026 review ",
+   "verdict": "settled",
+   "note": "The 2026 side effect review does list hypomania in several trials. The bipolar line is right. Corridori 2025 gave it to 32 people with bipolar disorder for 8 weeks."
+  },
+  {
+   "line": "SAFETY: the blood thinner warning rests on one case (rivaroxaban). A search for ",
+   "verdict": "accept",
+   "note": "One case. The page says it is one man."
+  },
+  {
+   "line": "SAFETY: a 2026 review of herbal supplements (PMID 41901246) lists a 35-year-old ",
+   "verdict": "accept",
+   "note": "No original report, so leaving it off is right."
+  },
+  {
+   "line": "SAFETY: pregnancy. The miscarriage study is small (41 and 38 women) and about fi",
+   "verdict": "matters",
+   "note": "Warning is needed and correct. Extend it to dose_note, Period Pain, Libido and Menopause, and mention the term trial."
+  },
+  {
+   "line": "Depression: the 34 counted trials are a hand count. It happens to match the 34 t",
+   "verdict": "settled",
+   "note": "Chance match. After the fixes the split is 20, 4 and 10, and three crocin trials are still uncounted."
+  },
+  {
+   "line": "Depression: Sahraian 2016 and Jelodar 2018 look like one trial (same team, 40 pe",
+   "verdict": "accept",
+   "note": "Counting it once is the cautious choice."
+  },
+  {
+   "line": "Depression, Sleep Quality, Anxiety and Mood: Shah 2026 (PMID 42465135) reports a",
+   "verdict": "accept",
+   "note": "No grade depends on it. It is the only anxiety win from outside Iran."
+  },
+  {
+   "line": "Erectile Function: Safarinejad, lead author of the largest trial (PMID 20520621)",
+   "verdict": "accept",
+   "note": "Not in the retraction data. The page already warns about the author."
+  },
+  {
+   "line": "Sleep Quality: a 2022 review rated the evidence very low quality. We kept 'some ",
+   "verdict": "accept",
+   "note": "B holds: the newer placebo trials are bigger. Company money is stated."
+  },
+  {
+   "line": "Sleep Quality: Nishide 2018 (0.6 mg a day) and Shahdadi 2017 were read only thro",
+   "verdict": "accept",
+   "note": "Both are small and no grade depends on them."
+  },
+  {
+   "line": "Period Pain: the review doesn't say in the text which of its 3 trials found noth",
+   "verdict": "accept",
+   "note": "The text gives -0.01 (-1.54 to 0.34) for the null trial without naming it. Only the figure would show it."
+  },
+  {
+   "line": "Libido: Tajaddini 2021 (PMID 33960081) measured desire, but the abstract doesn't",
+   "verdict": "accept",
+   "note": "Row is mixed either way."
+  },
+  {
+   "line": "Most affron, Safr'Inside and Saffr'Activ trials were paid for by the maker or ha",
+   "verdict": "matters",
+   "note": "Stated for some rows only. Add the country to ADHD, Erectile Function, Blood Pressure, LDL, Triglycerides and Period Pain."
+  },
+  {
+   "line": "Scite check pending.",
+   "verdict": "settled",
+   "note": "Not run, by rule. Retraction data and PubMed show none for the trials behind the rows."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://brieflands.com/articles/ans-14332",
+   "would_settle": "Full text of Jafarnia 2017; the abstract already gives the result",
+   "matters": false
+  },
+  {
+   "url": "https://doi.org/10.1080/07357907.2024.2319754",
+   "would_settle": "Ebrahimi 2024 depression and anxiety scores (abstract gives none; closed access, not tried)",
+   "matters": false
+  },
+  {
+   "url": "https://www.mskcc.org",
+   "would_settle": "An independent page on saffron, pregnancy and toxic doses",
+   "matters": false
+  },
+  {
+   "url": "https://www.webmd.com",
+   "would_settle": "Same",
+   "matters": false
+  },
+  {
+   "url": "https://www.ncbi.nlm.nih.gov/books (LactMed)",
+   "would_settle": "Breastfeeding advice",
+   "matters": false
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "F1",
+   "verdict": "confirmed",
+   "why": "Jafarnia 2017 opened: 2.95 vs 5.05 on HAM-A at 450 mg a day on sertraline. In the count and the groups.",
+   "evidence_pmids": [
+    "10.5812/archneurosci.14332"
+   ]
+  },
+  {
+   "id": "F2",
+   "verdict": "confirmed",
+   "why": "Srivastava says a death followed 1.5 g and shows no case. The limit text says the reviews don't show their cases; the spice myth, dose note, one-liner and dosing now say so or say 'may'.",
+   "evidence_pmids": [
+    "22228962",
+    "28293386",
+    "42186868"
+   ]
+  },
+  {
+   "id": "F3",
+   "verdict": "confirmed",
+   "why": "'Trying' is in the safety text, dose note and the PMS, Period Pain, Libido and Menopause rows.",
+   "evidence_pmids": [
+    "42186868"
+   ]
+  },
+  {
+   "id": "F4",
+   "verdict": "confirmed",
+   "why": "Corrected figure (-0.01) is in counter_evidence and both Iranian cramp trials are named.",
+   "evidence_pmids": [
+    "41151539"
+   ]
+  },
+  {
+   "id": "F5",
+   "verdict": "confirmed",
+   "why": "Corridori: no effect over the whole study, only at week 8. Split.",
+   "evidence_pmids": [
+    "39754520"
+   ]
+  },
+  {
+   "id": "F6",
+   "verdict": "partly",
+   "why": "Abedimanesh, Ebrahimi and Nishide stay out: no readable result against placebo. The basis says so.",
+   "evidence_pmids": [
+    "38385429"
+   ]
+  },
+  {
+   "id": "F7",
+   "verdict": "confirmed",
+   "why": "Both 2024 reviews opened: 5.33 and 7.49 points. Row says about 5 to 7. Stays C.",
+   "evidence_pmids": [
+    "39593185",
+    "38796446",
+    "34444896"
+   ]
+  },
+  {
+   "id": "F8",
+   "verdict": "confirmed",
+   "why": "The Iran concentration is stated in the rows named.",
+   "evidence_pmids": [
+    "36570145"
+   ]
+  },
+  {
+   "id": "F9",
+   "verdict": "confirmed",
+   "why": "54 assigned, 43 analysed, no placebo: stated.",
+   "evidence_pmids": [
+    "42895808"
+   ]
+  },
+  {
+   "id": "F10",
+   "verdict": "confirmed",
+   "why": "Tahmasbi found no HbA1c change, Zamani 2022 found -0.18. Both are in.",
+   "evidence_pmids": [
+    "35866520",
+    "36570145"
+   ]
+  },
+  {
+   "id": "F11",
+   "verdict": "confirmed",
+   "why": "The row says one pooled trial had no placebo and one was about menopause.",
+   "evidence_pmids": [
+    "41151539"
+   ]
+  },
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Jafarnia added. Count is now 23 after the second reader's changes below.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c2",
+   "verdict": "partly",
+   "why": "Superseded: 10 beat placebo, 3 split, 10 didn't; all 10 wins are from Iran.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "Split, as Corridori's whole-study test was not significant.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c4",
+   "verdict": "partly",
+   "why": "Superseded: Depression is now 37 (21 benefit, 6 split, 10 none).",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "In place.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c6",
+   "verdict": "confirmed",
+   "why": "Kept 'or trying'; dose note reworded with bipolar disorder and antidepressants.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c7",
+   "verdict": "confirmed",
+   "why": "In place, then extended with an antidepressant line and what to do if mood shoots up.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c8",
+   "verdict": "confirmed",
+   "why": "In place.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c9",
+   "verdict": "confirmed",
+   "why": "In place.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c10",
+   "verdict": "confirmed",
+   "why": "In place.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c11",
+   "verdict": "confirmed",
+   "why": "In place.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c12",
+   "verdict": "confirmed",
+   "why": "In place.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c13",
+   "verdict": "confirmed",
+   "why": "In place.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c14",
+   "verdict": "confirmed",
+   "why": "In place.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "grade/pms-symptoms (override C)",
+   "verdict": "confirmed",
+   "why": "Upheld. The B rests only on a maker's preprint (-1.88 slope, 5.96 points at day 63). Without it: three small Iranian trials, a C.",
+   "evidence_pmids": [
+    "18271889",
+    "33457343",
+    "41151539"
+   ]
+  },
+  {
+   "id": "grade/erectile-function (override C)",
+   "verdict": "confirmed",
+   "why": "Upheld. Five small Iranian trials; only two in ordinary erection problems, one with no pill in the control group. The 346-man open trial found nothing.",
+   "evidence_pmids": [
+    "22552758",
+    "30795785",
+    "20520621"
+   ]
+  },
+  {
+   "id": "grade/blood-glucose",
+   "verdict": "confirmed",
+   "why": "C holds: all main-pool trials from Iran, signs of missing trials, reviews disagree on HbA1c.",
+   "evidence_pmids": [
+    "36570145",
+    "35866520",
+    "39931766"
+   ]
+  },
+  {
+   "id": "grade/muscle-soreness",
+   "verdict": "confirmed",
+   "why": "D holds: two tiny trials.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "grade/muscle-strength",
+   "verdict": "confirmed",
+   "why": "D holds: two small trials that disagree.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "new/mania-row",
+   "verdict": "refused",
+   "why": "No row. Three placebo trials list hypomania, 6 on saffron and 3 on placebo in all, never a clear difference. No published case in PubMed or Europe PMC, and a review of herb-linked mania lists 11 herbs, none of them saffron. Kept in the safety text.",
+   "evidence_pmids": [
+    "42057871",
+    "28293386",
+    "30034348"
+   ]
+  },
+  {
+   "id": "safety/antidepressants",
+   "verdict": "confirmed",
+   "why": "'Ask first' is enough: add-on trials of 4 to 8 weeks showed no serious trouble and no serotonin syndrome case was found. Now also in the dose note, with 'don't stop your medicine' and a stop-and-call line.",
+   "evidence_pmids": [
+    "25484177",
+    "22552758",
+    "39754520"
+   ]
+  },
+  {
+   "id": "count/sleep-quality",
+   "verdict": "partly",
+   "why": "Nishide 2018 removed: the review gives only a within-group trend (P = .050). 21 to 20 trials; 12 benefit, 4 split, 4 none. B unchanged.",
+   "evidence_pmids": [
+    "35325766",
+    "32056539",
+    "40698027"
+   ]
+  },
+  {
+   "id": "count/anxiety",
+   "verdict": "partly",
+   "why": "Shah 2026 removed (only a combined DASS-21 total) and Izadi 2024 moved to split (P = 0.177 at week 8). 24 to 23 trials. C unchanged.",
+   "evidence_pmids": [
+    "42465135",
+    "38408971"
+   ]
+  },
+  {
+   "id": "count/depression-symptoms",
+   "verdict": "partly",
+   "why": "Shah 2026 removed for the same reason. 38 to 37 trials. The other added trials belong. B unchanged.",
+   "evidence_pmids": [
+    "42465135",
+    "41693488",
+    "40414301"
+   ]
+  }
+ ]
+}

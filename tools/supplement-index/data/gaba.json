@@ -1,0 +1,1829 @@
+{
+ "slug": "gaba",
+ "name": "GABA",
+ "updated": "2026-12-31",
+ "rubric": "1.4",
+ "status": "reviewed",
+ "one_liner": "If you lie awake, this is a long shot with a little behind it: two small trials had poor sleepers dropping off a few minutes sooner. It didn't clearly improve sleep quality, and the calm-in-a-capsule pitch is weak, partly because it's unclear that swallowed GABA reaches the brain.",
+ "rows": [
+  {
+   "id": "falling-asleep",
+   "claim": "Falling Asleep",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 3,
+   "studies_min": true,
+   "studies_basis": "Counted by hand: controlled trials that timed how long people took to fall asleep using brain-wave recording. Two found GABA beat the dummy pill. The third, in 16 poor sleepers, found only a drift in the same direction when compared with the dummy pill, according to a 2020 review of 14 trials. More trials may exist in Japanese, so the count is a floor.",
+   "counted_trials": [
+    {
+     "pmid": "29856155",
+     "who": "Byun 2018",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30263304",
+     "who": "Yamatsu 2016",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26052150",
+     "who": "Yamatsu 2015 (from a review)",
+     "result": "none"
+    }
+   ],
+   "participants": 66,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Two of three small trials recorded brain waves overnight and had people dropping off sooner than on the dummy pill, which is the strongest thing GABA has going for it. But one had only 10 people on the dummy pill, whose own falling-asleep time got worse during the trial, and the other two were run by the company that sells the ingredient.",
+   "safety_label": null,
+   "effect_number": "Byun 2018, 300 mg for 4 weeks in 40 people with insomnia symptoms: time to fall asleep went from 13.4 minutes to 5.7 on GABA, and from 7.0 to 15.2 on the dummy pill (p = 0.009 for the difference in change). Yamatsu 2015, 100 mg for 1 week in 16 poor sleepers: 5.3 minutes shorter on GABA, not clearly better than the dummy pill. Yamatsu 2016, 100 mg for 1 week in 10 poor sleepers: shorter than on the dummy pill, no minutes given in the abstract.",
+   "real_life": "Call it a few minutes sooner, in people who already sleep badly. In the best trial the GABA group got about 8 minutes quicker while the dummy pill group got about 8 minutes slower. That is a gap of about 16, but part of it comes from the dummy pill group getting worse, so we don't promise the 10 minutes we would call noticeable.",
+   "groups": [
+    {
+     "group": "People sleeping badly already",
+     "finding": "All three trials enrolled people who scored poorly on a sleep questionnaire, so that is who the result is for."
+    },
+    {
+     "group": "Good sleepers",
+     "finding": "The trials we counted didn't include them, so we can't say it helps someone who already falls asleep quickly."
+    },
+    {
+     "group": "Doses under 100 mg",
+     "finding": "The sleep trials that recorded brain waves used 100 to 300 mg. A cup of GABA tea held about 2 mg, which is 50 to 150 times less."
+    }
+   ],
+   "dose": "100 to 300 mg before bed; the 300 mg trial gave it 1 hour before sleeping",
+   "duration": "1 to 4 weeks of nightly use",
+   "plain_english": "This is the best supported of GABA's sleep claims, and it is still thin. In two of three small trials, people who slept badly dropped off a few minutes sooner on 100 to 300 mg at night than on a dummy pill, measured with brain-wave recording rather than self-report. One of those trials had just 10 people in the comparison group, so treat it as a hint.",
+   "sources": [
+    {
+     "pmid": "29856155",
+     "doi": "10.3988/jcn.2018.14.3.291",
+     "title": "Safety and Efficacy of Gamma-Aminobutyric Acid from Fermented Rice Germ in Patients with Insomnia Symptoms: A Randomized, Double-Blind Trial.",
+     "first_author": "Byun JI",
+     "year": 2018,
+     "journal": "Journal of clinical neurology",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": null,
+     "finding_quote": "A significant interaction between group and time was found only for sleep latency [F(1, 38)=7.510, p=0.009]."
+    },
+    {
+     "pmid": "30263304",
+     "doi": "10.1007/s10068-016-0076-9",
+     "title": "Effect of oral γ-aminobutyric acid (GABA) administration on sleep and its absorption in humans.",
+     "first_author": "Yamatsu A",
+     "year": 2016,
+     "journal": "Food science and biotechnology",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": "Every author worked for Pharma Foods International, which sells the PharmaGABA ingredient.",
+     "finding_quote": "GABA significantly shortened sleep latency and increased the total non-rapid eye movement (non-REM) sleep time."
+    },
+    {
+     "pmid": "26052150",
+     "doi": "10.3177/jnsv.61.182",
+     "title": "The Improvement of Sleep by Oral Intake of GABA and Apocynum venetum Leaf Extract.",
+     "first_author": "Yamatsu A",
+     "year": 2015,
+     "journal": "Journal of nutritional science and vitaminology",
+     "type": "other",
+     "read": "abstract",
+     "funding_or_coi": "The lead author worked for Pharma Foods International, which sells a GABA ingredient.",
+     "finding_quote": "GABA shortened sleep latency by 5.3 min and AVLE increased non-rapid eye movement (REM) sleep time by 7.6%."
+    },
+    {
+     "pmid": "33041752",
+     "doi": "10.3389/fnins.2020.00923",
+     "title": "Effects of Oral Gamma-Aminobutyric Acid (GABA) Administration on Stress and Sleep in Humans: A Systematic Review.",
+     "first_author": "Hepsomali P",
+     "year": 2020,
+     "journal": "Frontiers in neuroscience",
+     "type": "systematic review",
+     "read": "full_text",
+     "funding_or_coi": "The lead author was employed by Unilever.",
+     "finding_quote": "Yamatsu et al. (2015), studying middle aged sleepers who reported having poor sleep, observed a trend for reduced sleep latency only in 100 mg GABA capsule (vs. control) condition"
+    }
+   ],
+   "counter_evidence": "The 2020 review of 14 placebo-controlled trials of oral GABA called the sleep evidence very limited, and in one of the three trials here the difference from the dummy pill was only a drift.",
+   "counter_sources": [
+    {
+     "pmid": "33041752",
+     "doi": "10.3389/fnins.2020.00923",
+     "title": "Effects of Oral Gamma-Aminobutyric Acid (GABA) Administration on Stress and Sleep in Humans: A Systematic Review.",
+     "first_author": "Hepsomali P",
+     "year": 2020,
+     "journal": "Frontiers in neuroscience",
+     "type": "systematic review",
+     "read": "full_text",
+     "funding_or_coi": "The lead author was employed by Unilever.",
+     "finding_quote": "there is limited evidence for stress and very limited evidence for sleep benefits of oral GABA intake"
+    }
+   ]
+  },
+  {
+   "id": "sleep-quality",
+   "claim": "Sleep Quality",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 6,
+   "studies_min": true,
+   "studies_basis": "Counted by hand: controlled trials that scored how well people slept against a comparison. Four found nothing clearly better. Two found one item better and not the rest. We left out a 90-day trial in 30 women, because its summary says the GABA group improved but not that it beat the dummy pill, and a GABA chocolate trial that never compared its two groups. Three trials were read only through a 2020 review, so the count is a floor.",
+   "counted_trials": [
+    {
+     "pmid": "29856155",
+     "who": "Byun 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "37495019",
+     "who": "de Bie 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "26052150",
+     "who": "Yamatsu 2015 (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Yoshida 2015, GABA rice (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "30263304",
+     "who": "Yamatsu 2016",
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "Okada 2000, GABA rice (from a review)",
+     "result": "split"
+    }
+   ],
+   "participants": 177,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Four of the six trials found no clear gain in sleep quality over the comparison. The best measured one, 4 weeks of 300 mg, saw sleep scores improve about equally on GABA and on the dummy pill. The other two each found a single item better: how people felt on waking, and a sleep question on a menopause checklist.",
+   "safety_label": null,
+   "effect_number": "Byun 2018, 300 mg for 4 weeks in 40 people: sleep questionnaire total fell from 11.0 to 9.8 of 21 on GABA and from 11.0 to 9.9 on the dummy pill, and insomnia severity fell from 14.6 to 11.5 on GABA against 16.9 to 12.9 on the dummy pill, with no difference between the groups. Yamatsu 2016, 100 mg for 1 week in 10 people: better feelings on waking, but the questionnaire total and sleep satisfaction were only trends.",
+   "real_life": "Don't expect to feel better rested. We look for 3 points on that 21-point questionnaire before calling a change noticeable, and in the trial that measured it over 4 weeks the gap from the dummy pill was about a tenth of a point.",
+   "groups": [
+    {
+     "group": "People with insomnia symptoms",
+     "finding": "In the 4-week trial their sleep scores and insomnia severity both improved, but so did the dummy pill group's, so the improvement can't be credited to GABA."
+    },
+    {
+     "group": "People at risk of diabetes",
+     "finding": "In 52 adults aged 50 to 70, 1,500 mg a day for 95 days did not change the sleep quality they reported."
+    },
+    {
+     "group": "GABA rice",
+     "finding": "One small trial in women past menopause found a better sleep item than on ordinary rice after 4 weeks. Another, in 39 adults over 8 weeks, found only a drift in how they felt on waking."
+    },
+    {
+     "group": "Women who were also exercising",
+     "finding": "In a 90-day trial of 200 mg in 30 women with overweight or obesity, sleep scores improved in the GABA group. The summary we could read doesn't say whether that beat the dummy pill."
+    }
+   ],
+   "dose": "100 to 300 mg at night, up to 1,500 mg a day, or about 17 to 79 mg a day from rice",
+   "duration": "1 week to 95 days",
+   "plain_english": "Sold hard for sleep, but sleep quality is where it falls short. In the 4-week trial that recorded sleep overnight, sleep scores improved just as much on the dummy pill, and most of the other trials found no clear gain either. The one sleep result that held up is falling asleep a little sooner, which has its own row on this page.",
+   "sources": [
+    {
+     "pmid": "29856155",
+     "doi": "10.3988/jcn.2018.14.3.291",
+     "title": "Safety and Efficacy of Gamma-Aminobutyric Acid from Fermented Rice Germ in Patients with Insomnia Symptoms: A Randomized, Double-Blind Trial.",
+     "first_author": "Byun JI",
+     "year": 2018,
+     "journal": "Journal of clinical neurology",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": null,
+     "finding_quote": "no significant effects on groups or significant interactions between group and time were found"
+    },
+    {
+     "pmid": "37495019",
+     "doi": "10.1016/j.ajcnut.2023.07.017",
+     "title": "Effects of γ-aminobutyric acid supplementation on glucose control in adults with prediabetes: A double-blind, randomized, placebo-controlled trial.",
+     "first_author": "de Bie TH",
+     "year": 2023,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "After correction for the false discovery rate, all other outcomes (including fasting plasma GABA concentration) showed no significant effects from GABA intervention at a group level."
+    },
+    {
+     "pmid": "33041752",
+     "doi": "10.3389/fnins.2020.00923",
+     "title": "Effects of Oral Gamma-Aminobutyric Acid (GABA) Administration on Stress and Sleep in Humans: A Systematic Review.",
+     "first_author": "Hepsomali P",
+     "year": 2020,
+     "journal": "Frontiers in neuroscience",
+     "type": "systematic review",
+     "read": "full_text",
+     "funding_or_coi": "The lead author was employed by Unilever.",
+     "finding_quote": "Trends for improved PSQI, sleep satisfaction, and ease of falling asleep scores and increased light Non-REM (N1, N2) sleep time and sleep efficiency in GABA (vs. control) condition after treatment"
+    },
+    {
+     "pmid": "38321713",
+     "doi": "10.1080/19390211.2024.2308262",
+     "title": "GABA Supplementation, Increased Heart-Rate Variability, Emotional Response, Sleep Efficiency and Reduced Depression in Sedentary Overweight Women Undergoing Physical Exercise: Placebo-Controlled, Randomized Clinical Trial.",
+     "first_author": "Guimarães AP",
+     "year": 2024,
+     "journal": "Journal of dietary supplements",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "the intervention group demonstrated enhancements in habitual sleep efficiency, as indicated by reductions in Pittsburgh Sleep Quality Index (PSQI) scores"
+    }
+   ],
+   "counter_evidence": "Two trials did find something. After 1 week of 100 mg, 10 poor sleepers felt better on waking than on the dummy pill and had more non-dreaming sleep. In 20 women past menopause, GABA rice improved the sleep item on a symptom checklist at week 4.",
+   "counter_sources": [
+    {
+     "pmid": "30263304",
+     "doi": "10.1007/s10068-016-0076-9",
+     "title": "Effect of oral γ-aminobutyric acid (GABA) administration on sleep and its absorption in humans.",
+     "first_author": "Yamatsu A",
+     "year": 2016,
+     "journal": "Food science and biotechnology",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": "Every author worked for Pharma Foods International, which sells the PharmaGABA ingredient.",
+     "finding_quote": "Questionnaires showed that subjects receiving GABA realized its effects on sleep."
+    },
+    {
+     "pmid": "33041752",
+     "doi": "10.3389/fnins.2020.00923",
+     "title": "Effects of Oral Gamma-Aminobutyric Acid (GABA) Administration on Stress and Sleep in Humans: A Systematic Review.",
+     "first_author": "Hepsomali P",
+     "year": 2020,
+     "journal": "Frontiers in neuroscience",
+     "type": "systematic review",
+     "read": "full_text",
+     "funding_or_coi": "The lead author was employed by Unilever.",
+     "finding_quote": "consumption of 26.4 mg GABA rice 3 times a day (compared to control rice) improved insomnia score of Kupperman Menopause Index at the 4th week of the treatment"
+    }
+   ]
+  },
+  {
+   "id": "stress",
+   "claim": "Stress",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 4,
+   "studies_min": true,
+   "studies_basis": "Counted by hand: controlled trials that asked people how tense, worried or worn out they felt. One found no change in feelings. The other three each found some scores better and others not. We left out a 90-day trial in 30 women, because its summary doesn't say the GABA group beat the dummy pill, and small trials that measured only heart rhythm, cortisol or a stress protein, so the count is a floor.",
+   "counted_trials": [
+    {
+     "pmid": "22203366",
+     "who": "Yoto 2012 (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "40507139",
+     "who": "Hara 2025",
+     "result": "split"
+    },
+    {
+     "pmid": "21512285",
+     "who": "Kanehira 2011",
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "Yoshida 2015, GABA rice (from a review)",
+     "result": "split"
+    }
+   ],
+   "participants": 140,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Any effect is small. People felt less tired in two small trials, but tension and anxiety scores didn't move in any of the three trials that took them. Body measurements such as cortisol, heart rhythm and a stress protein moved GABA's way more often than feelings did. A 2020 review noted that 11 of the 14 trials it gathered had an author employed by a company.",
+   "safety_label": null,
+   "effect_number": "Hara 2025, 200 mg before 18 rounds of a video game in 8 men: confusion scored 42.0 against 45.6 on the dummy pill and tiredness 35.8 against 41.5; tension and anxiety did not differ. Kanehira 2011, a drink with 50 mg before a math task in 30 adults: less tired than on the same drink without GABA; tension and anxiety did not differ. Yoto 2012, 100 mg in 63 adults: brain-wave activity held up better during a stressful task, but tension and relaxation scores did not differ.",
+   "real_life": "At best you might feel a bit less worn out during something demanding. In the one trial we could read in full, the difference was about 4 to 6 points on a mood questionnaire, in 8 people.",
+   "groups": [
+    {
+     "group": "During a stressful task",
+     "finding": "This is where the positive results sit: a math task and 18 rounds of a video game. People felt less tired, not less tense."
+    },
+    {
+     "group": "Everyday stress over weeks",
+     "finding": "In 39 adults eating GABA rice for 8 weeks, calmness and worry scores were better at week 4 and the gain did not last."
+    },
+    {
+     "group": "Women who were also exercising",
+     "finding": "After 90 days of 200 mg, the GABA group in a trial of 30 women reported less negative feeling and lower depression scores. The summary we could read doesn't say whether that beat the dummy pill."
+    }
+   ],
+   "dose": "50 to 200 mg as a single dose, or about 17 mg a day from rice",
+   "duration": "One dose, or 8 weeks of GABA rice",
+   "plain_english": "GABA's calm reputation rests more on body measurements, like cortisol, heart rhythm and brain waves, than on how people feel. When trials asked, people were less tired during a demanding task in two of them, but tension and anxiety scores came back the same as on the dummy product. The trials are tiny and mostly tied to companies, so keep expectations low.",
+   "sources": [
+    {
+     "pmid": "40507139",
+     "doi": "10.3390/nu17111870",
+     "title": "γ-Aminobutyric Acid Intake Improves Psychological State and Performance in Esports: A Randomized, Placebo-Controlled, Double-Blind Crossover Study.",
+     "first_author": "Hara Y",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": "Five of the seven authors worked for Pharma Foods International, which sells the GABA ingredient used.",
+     "finding_quote": "No significant differences were observed in the other parameters."
+    },
+    {
+     "pmid": "21512285",
+     "doi": "10.3177/jnsv.57.9",
+     "title": "Relieving occupational fatigue by consumption of a beverage containing γ-amino butyric acid.",
+     "first_author": "Kanehira T",
+     "year": 2011,
+     "journal": "Journal of nutritional science and vitaminology",
+     "type": "other",
+     "read": "abstract",
+     "funding_or_coi": "The lead author worked for Coca-Cola (Japan).",
+     "finding_quote": "Psychological fatigue assessed by the Visual Analogue Scale (VAS) was significantly lower in the group administrated the beverage containing 50 mg GABA than in the control group (p<0.05)."
+    },
+    {
+     "pmid": "22203366",
+     "doi": "10.1007/s00726-011-1206-6",
+     "title": "Oral intake of γ-aminobutyric acid affects mood and activities of central nervous system during stressed condition induced by mental tasks.",
+     "first_author": "Yoto A",
+     "year": 2012,
+     "journal": "Amino acids",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": "Co-authors from Pharma Foods International, which sells a GABA ingredient, and from Mitsubishi Corporation.",
+     "finding_quote": "the condition of 30 min after GABA intake diminished this decrease compared with the placebo condition"
+    },
+    {
+     "pmid": "33041752",
+     "doi": "10.3389/fnins.2020.00923",
+     "title": "Effects of Oral Gamma-Aminobutyric Acid (GABA) Administration on Stress and Sleep in Humans: A Systematic Review.",
+     "first_author": "Hepsomali P",
+     "year": 2020,
+     "journal": "Frontiers in neuroscience",
+     "type": "systematic review",
+     "read": "full_text",
+     "funding_or_coi": "The lead author was employed by Unilever.",
+     "finding_quote": "Tension/anxiety, arousal, and relaxation scores—not significant"
+    },
+    {
+     "pmid": "33041752",
+     "doi": "10.3389/fnins.2020.00923",
+     "title": "Effects of Oral Gamma-Aminobutyric Acid (GABA) Administration on Stress and Sleep in Humans: A Systematic Review.",
+     "first_author": "Hepsomali P",
+     "year": 2020,
+     "journal": "Frontiers in neuroscience",
+     "type": "systematic review",
+     "read": "full_text",
+     "funding_or_coi": "The lead author was employed by Unilever.",
+     "finding_quote": "The majority of the studies did not find significant subjective improvements of stress scores after consuming a single dose of either natural or biosynthetic forms of GABA."
+    }
+   ],
+   "counter_evidence": "The 2020 review of 14 placebo-controlled trials called the stress evidence limited and said most single-dose trials found no change in how stressed people said they felt.",
+   "counter_sources": [
+    {
+     "pmid": "33041752",
+     "doi": "10.3389/fnins.2020.00923",
+     "title": "Effects of Oral Gamma-Aminobutyric Acid (GABA) Administration on Stress and Sleep in Humans: A Systematic Review.",
+     "first_author": "Hepsomali P",
+     "year": 2020,
+     "journal": "Frontiers in neuroscience",
+     "type": "systematic review",
+     "read": "full_text",
+     "funding_or_coi": "The lead author was employed by Unilever.",
+     "finding_quote": "there is limited evidence for stress and very limited evidence for sleep benefits of oral GABA intake"
+    }
+   ]
+  },
+  {
+   "id": "anxiety",
+   "claim": "Anxiety",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 3,
+   "studies_basis": "Counted by hand: controlled trials that scored tension and anxiety on a mood questionnaire. All three found no difference. A 168-person trial before surgery compared GABA with theanine and a sedative but had no dummy pill, so it isn't counted, and neither are trials of GABA mixed with herbs.",
+   "counted_trials": [
+    {
+     "pmid": "22203366",
+     "who": "Yoto 2012 (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "40507139",
+     "who": "Hara 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "21512285",
+     "who": "Kanehira 2011 (from a review)",
+     "result": "none"
+    }
+   ],
+   "participants": 101,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "We found no trial that set out to test GABA for anxiety against a dummy pill. Three small trials scored tension and anxiety as a side question and found no difference. The one trial aimed at anxiety, before surgery, had no dummy pill.",
+   "safety_label": null,
+   "effect_number": "No difference in tension and anxiety scores at 100 mg in 63 adults, 200 mg in 8 men, and 25 or 50 mg in 30 adults. Before surgery, without a dummy pill, anxiety on a sliding scale fell from 2.9 to 1.9 an hour after 500 mg of GABA, from 2.8 to 2.7 on theanine and from 2.9 to 1.1 on alprazolam.",
+   "real_life": "There is little here to act on. If anxiety is the problem you are trying to solve, this isn't a supplement with good evidence behind it.",
+   "groups": [
+    {
+     "group": "Before surgery",
+     "finding": "In 168 patients, 500 mg of GABA eased anxiety more than theanine and less than alprazolam, a prescription sedative. It also made people sleepier. Without a dummy pill, nobody can say how much was GABA."
+    },
+    {
+     "group": "People with an anxiety disorder",
+     "finding": "Our searches didn't turn up a trial of plain GABA in them."
+    },
+    {
+     "group": "GABA with herbs",
+     "finding": "A trial of GABA plus lemon balm in 18 people with a bowel condition improved one emotional score, but the lemon balm could explain it."
+    }
+   ],
+   "dose": "25 to 200 mg against a dummy product, or 500 mg before surgery",
+   "duration": "One dose",
+   "plain_english": "Calm in a bottle is the pitch, but the proof isn't there. Three small trials scored tension and anxiety as a side question and found no difference from a dummy product. One larger trial, before surgery, did see anxiety drop after 500 mg, but it had no dummy pill, so it can't show that GABA was the reason.",
+   "sources": [
+    {
+     "pmid": "33041752",
+     "doi": "10.3389/fnins.2020.00923",
+     "title": "Effects of Oral Gamma-Aminobutyric Acid (GABA) Administration on Stress and Sleep in Humans: A Systematic Review.",
+     "first_author": "Hepsomali P",
+     "year": 2020,
+     "journal": "Frontiers in neuroscience",
+     "type": "systematic review",
+     "read": "full_text",
+     "funding_or_coi": "The lead author was employed by Unilever.",
+     "finding_quote": "Tension/anxiety, arousal, and relaxation scores—not significant"
+    },
+    {
+     "pmid": "40507139",
+     "doi": "10.3390/nu17111870",
+     "title": "γ-Aminobutyric Acid Intake Improves Psychological State and Performance in Esports: A Randomized, Placebo-Controlled, Double-Blind Crossover Study.",
+     "first_author": "Hara Y",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": "Five of the seven authors worked for Pharma Foods International, which sells the GABA ingredient used.",
+     "finding_quote": "No significant differences were observed in the other parameters."
+    },
+    {
+     "pmid": "33041752",
+     "doi": "10.3389/fnins.2020.00923",
+     "title": "Effects of Oral Gamma-Aminobutyric Acid (GABA) Administration on Stress and Sleep in Humans: A Systematic Review.",
+     "first_author": "Hepsomali P",
+     "year": 2020,
+     "journal": "Frontiers in neuroscience",
+     "type": "systematic review",
+     "read": "full_text",
+     "funding_or_coi": "The lead author was employed by Unilever.",
+     "finding_quote": "Lower cortisol and CgA after ingestion of both 25 and 50 mg GABA (vs. control) only in chronic fatigue group - Tension/anxiety score—not significant"
+    }
+   ],
+   "counter_evidence": "Before surgery, 168 patients got GABA, theanine or alprazolam, and anxiety fell more on GABA than on theanine. A small brain-wave study by the ingredient's maker also concluded that GABA reduces anxiety, but it inferred that from brain waves.",
+   "counter_sources": [
+    {
+     "pmid": "40026748",
+     "doi": "10.4103/joacp.joacp_417_23",
+     "title": "Comparison of the effects of two amino acids, Gamma-aminobutyric acid (GABA) and L-theanine, on sedation, anxiety, and cognition in preoperative surgical patients - A randomized controlled study.",
+     "first_author": "Deshpande SS",
+     "year": 2025,
+     "journal": "Journal of anaesthesiology, clinical pharmacology",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": null,
+     "finding_quote": "Both oral L-theanine and oral GABA decrease anxiety, and GABA produces a greater decrease in anxiety than L-theanine."
+    },
+    {
+     "pmid": "16971751",
+     "doi": "10.1002/biof.5520260305",
+     "title": "Relaxation and immunity enhancement effects of gamma-aminobutyric acid (GABA) administration in humans.",
+     "first_author": "Abdou AM",
+     "year": 2006,
+     "journal": "BioFactors",
+     "type": "other",
+     "read": "abstract",
+     "funding_or_coi": "Four of the six authors worked for Pharma Foods International, which sells the PharmaGABA ingredient.",
+     "finding_quote": "These findings denote that GABA not only induces relaxation but also reduces anxiety."
+    }
+   ]
+  },
+  {
+   "id": "blood-pressure",
+   "claim": "Blood Pressure",
+   "type": "benefit",
+   "applies_to": "People with high blood pressure",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 9,
+   "studies_min": true,
+   "studies_basis": "Counted by hand: controlled trials in people whose blood pressure was already high or a little high. Five found a drop against the comparison, one found it only in home readings taken in the morning, two found none, and one found slightly higher readings. Seven of the nine used foods, and in a few of those GABA wasn't the only thing that differed. Four were read through a 2021 United States Pharmacopeia review. We left out two more in that review because it doesn't say clearly that GABA beat the dummy product, so the count is a floor.",
+   "counted_trials": [
+    {
+     "pmid": "12627188",
+     "who": "Inoue 2003, fermented milk",
+     "result": "benefit"
+    },
+    {
+     "pmid": "19811362",
+     "who": "Shimada 2009, chlorella",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "88 adults, 80 mg tablets, 12 weeks (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "80 mg a day, 8 weeks (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "177 adults, soy sauce, 12 weeks (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26870683",
+     "who": "Nishimura 2016, rice",
+     "result": "split"
+    },
+    {
+     "pmid": "26579797",
+     "who": "Becerra-Tomás 2015, bread",
+     "result": "none"
+    },
+    {
+     "pmid": "19590713",
+     "who": "Tanaka 2009, fermented drink",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "86 adults, fermented milk, 12 weeks (from a review)",
+     "result": "worse"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Five of nine trials in people with raised readings found a drop, typically about 5 percent, both with plain GABA tablets and with GABA foods. But the results run from a 17-point fall to slightly higher readings, nobody has combined them, and many tested a company's own food product. That spread is what holds it at a C.",
+   "safety_label": null,
+   "effect_number": "GABA tablets, 80 mg a day for 12 weeks in 88 people: about 5 percent lower than the dummy pill, but it didn't last. Soy sauce with 120 mg for 12 weeks in 177 people: top number 4.6 mmHg lower than the comparison sauces, bottom number unchanged. Inoue 2003, fermented milk with 10 to 12 mg for 12 weeks in 39 people: top number down 17.4 mmHg. Another fermented milk, 10 mg in 86 people: readings about 5 percent higher than on the control milk.",
+   "real_life": "If your readings are high, about 5 mmHg off the top number is a fair guess, which is right around our line for a change worth having. Some trials found nothing. It isn't a replacement for blood pressure medicine.",
+   "groups": [
+    {
+     "group": "Plain GABA tablets",
+     "finding": "In people with mildly high readings, 80 mg a day came out about 5 percent lower than the dummy pill in both a 12-week and an 8-week trial."
+    },
+    {
+     "group": "GABA foods",
+     "finding": "Milk, soy sauce and chlorella lowered the top number in some trials. GABA bread and a fermented drink did no better than the versions without GABA."
+    },
+    {
+     "group": "People not picked for high blood pressure",
+     "finding": "No change. That includes 1,500 mg a day for 95 days in 52 adults with prediabetes, 200 mg a day for 90 days in 26 women with obesity, and a single dose of vegetable tablets in 7 healthy young adults."
+    },
+    {
+     "group": "How long it lasts",
+     "finding": "Readings went back to where they started within a few days of stopping."
+    }
+   ],
+   "dose": "80 mg a day as tablets, or about 10 to 120 mg a day in foods",
+   "duration": "4 to 12 weeks",
+   "plain_english": "This only makes sense if your readings are already high. In those people, 80 mg a day of plain GABA, or foods with GABA added, took about 5 percent off in several trials, and the effect faded within days of stopping. Other trials found nothing, and one found readings slightly higher. People who weren't picked for high blood pressure saw no change.",
+   "sources": [
+    {
+     "pmid": "34444905",
+     "doi": "10.3390/nu13082742",
+     "title": "United States Pharmacopeia (USP) Safety Review of Gamma-Aminobutyric Acid (GABA).",
+     "first_author": "Oketch-Rabah HA",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "funding_or_coi": "Written by staff of the United States Pharmacopeia with co-authors from Procter & Gamble and the NIH Office of Dietary Supplements.",
+     "finding_quote": "A significant but transient change in BP was observed (−5%; p < 0.01) in subjects receiving GABA compared to those in the placebo group."
+    },
+    {
+     "pmid": "34444905",
+     "doi": "10.3390/nu13082742",
+     "title": "United States Pharmacopeia (USP) Safety Review of Gamma-Aminobutyric Acid (GABA).",
+     "first_author": "Oketch-Rabah HA",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "funding_or_coi": "Written by staff of the United States Pharmacopeia with co-authors from Procter & Gamble and the NIH Office of Dietary Supplements.",
+     "finding_quote": "the average systolic blood pressure (SBP) was lower by 4.6 mm Hg (p < 0.05) in the GABA-treated group compared to the control groups"
+    },
+    {
+     "pmid": "12627188",
+     "doi": "10.1038/sj.ejcn.1601555",
+     "title": "Blood-pressure-lowering effect of a novel fermented milk containing gamma-aminobutyric acid (GABA) in mild hypertensives.",
+     "first_author": "Inoue K",
+     "year": 2003,
+     "journal": "European journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": "Co-authors from the Yakult Central Institute, which makes the fermented milk tested.",
+     "finding_quote": "the mean decrease after 12 weeks was 17.4+/-4.3 mmHg in the systolic BP (SBP) and 7.2+/-5.7 mmHg in the diastolic BP (DBP)"
+    },
+    {
+     "pmid": "19811362",
+     "doi": "10.1080/10641960902977908",
+     "title": "Anti-hypertensive effect of gamma-aminobutyric acid (GABA)-rich Chlorella on high-normal blood pressure and borderline hypertension in placebo-controlled double blind study.",
+     "first_author": "Shimada M",
+     "year": 2009,
+     "journal": "Clinical and experimental hypertension",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": "Co-authors from Chlorella Industry Co., which sells the product tested.",
+     "finding_quote": "Systolic blood pressure in the subjects given GABA-rich Chlorella significantly decreased compared with placebo (p < 0.01)"
+    },
+    {
+     "pmid": "26870683",
+     "doi": "10.1016/j.jtcme.2014.11.022",
+     "title": "Effects of white rice containing enriched gamma-aminobutyric acid on blood pressure.",
+     "first_author": "Nishimura M",
+     "year": 2016,
+     "journal": "Journal of traditional and complementary medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": "Two authors worked for Satake, which developed the GABA rice tested.",
+     "finding_quote": "Although the hospital BP and evening BP measurements of the participants showed no significant change, consumption of the GABA rice improved the morning BP compared with the placebo rice"
+    },
+    {
+     "pmid": "37495019",
+     "doi": "10.1016/j.ajcnut.2023.07.017",
+     "title": "Effects of γ-aminobutyric acid supplementation on glucose control in adults with prediabetes: A double-blind, randomized, placebo-controlled trial.",
+     "first_author": "de Bie TH",
+     "year": 2023,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "After correction for the false discovery rate, all other outcomes (including fasting plasma GABA concentration) showed no significant effects from GABA intervention at a group level."
+    },
+    {
+     "pmid": "40345658",
+     "doi": "10.1016/j.clnesp.2025.04.028",
+     "title": "Effects of combined gamma aminobutyric acid supplementation and exercise training on the body composition of women: A randomized double-blind trial.",
+     "first_author": "de Medeiros Pires LV",
+     "year": 2025,
+     "journal": "Clinical nutrition ESPEN",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "There were no differences in daily macronutrient intake, BMR, body mass, body fat, fat mass, fat-free mass, hip circumference, waist-hip ratio, blood pressure, heart rate"
+    },
+    {
+     "pmid": "19483370",
+     "doi": "10.2114/jpa2.28.101",
+     "title": "Effects of vegetable containing gamma-aminobutyric acid on the cardiac autonomic nervous system in healthy young people.",
+     "first_author": "Okita Y",
+     "year": 2009,
+     "journal": "Journal of physiological anthropology",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "There was no significant difference between the vegetable and control tablet trials in stroke volume, cardiac output, total peripheral resistance, systolic or diastolic blood pressure, HF, or LF."
+    }
+   ],
+   "counter_evidence": "In 30 people with raised readings, bread with added GABA did no better than bread without it. A fermented drink lowered readings about as much with the GABA left out. And in one trial of 86 people, readings were slightly higher on GABA milk than on the control milk.",
+   "counter_sources": [
+    {
+     "pmid": "26579797",
+     "doi": "10.1097/MD.0000000000001807",
+     "title": "Effect of Functional Bread Rich in Potassium, γ-Aminobutyric Acid and Angiotensin-Converting Enzyme Inhibitors on Blood Pressure, Glucose Metabolism and Endothelial Function: A Double-blind Randomized Crossover Clinical Trial.",
+     "first_author": "Becerra-Tomás N",
+     "year": 2015,
+     "journal": "Medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": null,
+     "finding_quote": "no greater beneficial effects on 24-hour BP, endothelial function, or glucose metabolism were demonstrated after the consumption of LSB + G"
+    },
+    {
+     "pmid": "19590713",
+     "doi": "10.3164/jcbn.09-04",
+     "title": "The Effects of gamma-Aminobutyric Acid, Vinegar, and Dried Bonito on Blood Pressure in Normotensive and Mildly or Moderately Hypertensive Volunteers.",
+     "first_author": "Tanaka H",
+     "year": 2009,
+     "journal": "Journal of clinical biochemistry and nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": null,
+     "finding_quote": "These findings indicated that vinegar and dried bonito with or without GABA might have an effect on BP in mildly or moderately hypertensive patients."
+    },
+    {
+     "pmid": "34444905",
+     "doi": "10.3390/nu13082742",
+     "title": "United States Pharmacopeia (USP) Safety Review of Gamma-Aminobutyric Acid (GABA).",
+     "first_author": "Oketch-Rabah HA",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "funding_or_coi": "Written by staff of the United States Pharmacopeia with co-authors from Procter & Gamble and the NIH Office of Dietary Supplements.",
+     "finding_quote": "the average systolic and diastolic blood pressures were slightly but significantly higher in the GABA group by ~5% (p < 0.01) compared to the controls"
+    }
+   ]
+  },
+  {
+   "id": "muscle-mass",
+   "claim": "Muscle Mass",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 2,
+   "studies_basis": "Counted by hand: randomized trials that measured lean or fat-free mass with a body scan. One gave GABA with whey protein against whey protein alone in 21 men who lifted for 12 weeks, the other gave GABA with exercise training in 26 women with obesity for 90 days. Short-term growth hormone trials are not counted here because a hormone spike is not muscle.",
+   "counted_trials": [
+    {
+     "pmid": "31143310",
+     "who": "Sakashita 2019",
+     "result": "split"
+    },
+    {
+     "pmid": "40345658",
+     "who": "de Medeiros Pires 2025",
+     "result": "none"
+    }
+   ],
+   "participants": 47,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Two small trials that disagree. One found more whole-body fat-free mass than whey protein alone, but no clear difference in the arms and legs and no difference in strength, and it was run by the company selling the ingredient. The other found nothing.",
+   "safety_label": null,
+   "effect_number": "Sakashita 2019, 100 mg of GABA with 10 g of whey against 10 g of whey, twice-weekly lifting for 12 weeks in 21 men: whole-body fat-free mass up 1,340 g against 146 g, but arm and leg lean mass 765 g against 586 g, no difference, and no difference in any of the five lifts. De Medeiros Pires 2025, 200 mg for 90 days with training in 26 women: no difference in fat-free mass, fat mass or body weight.",
+   "real_life": "Nothing you could count on. The one positive result didn't clearly show up in the arms and legs, and strength was no better than with whey alone.",
+   "groups": [
+    {
+     "group": "People who lift",
+     "finding": "One 12-week trial in untrained middle-aged men. The gain appeared in whole-body fat-free mass but not clearly in arm and leg lean mass, and not in strength."
+    },
+    {
+     "group": "Growth hormone",
+     "finding": "A single 3 g dose raised the peak of growth hormone about 400 percent at rest in 11 trained men. The authors say it is unknown how much that adds to muscle. In a small study of 18 g a day for 4 days, growth hormone release was blunted instead."
+    },
+    {
+     "group": "On its own",
+     "finding": "Both trials paired GABA with training, and one added whey protein, so neither shows what GABA does alone."
+    }
+   ],
+   "dose": "100 mg a day with whey protein, or 200 mg a day alongside training",
+   "duration": "12 weeks to 90 days",
+   "plain_english": "The gym story is built on a hormone spike, not on muscle. A big dose of GABA does raise growth hormone for a short while, but only two trials we found measured lean mass. One found more whole-body fat-free mass alongside whey protein, with no clear gain in the arms and legs, and the other found nothing.",
+   "sources": [
+    {
+     "pmid": "31143310",
+     "doi": "10.14740/jocmr3817",
+     "title": "Oral Supplementation Using Gamma-Aminobutyric Acid and Whey Protein Improves Whole Body Fat-Free Mass in Men After Resistance Training.",
+     "first_author": "Sakashita M",
+     "year": 2019,
+     "journal": "Journal of clinical medicine research",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": "Run and ethically approved by Pharma Foods International, which sells the GABA ingredient used, with a co-author from Mitsubishi Corporation.",
+     "finding_quote": "There was no significant inter-group difference in arm and leg lean mass (Fig. 2b) after 12 weeks (WP: 586 ± 265 g vs. WP + GABA: 765 ± 164 g; P = 0.58)"
+    },
+    {
+     "pmid": "40345658",
+     "doi": "10.1016/j.clnesp.2025.04.028",
+     "title": "Effects of combined gamma aminobutyric acid supplementation and exercise training on the body composition of women: A randomized double-blind trial.",
+     "first_author": "de Medeiros Pires LV",
+     "year": 2025,
+     "journal": "Clinical nutrition ESPEN",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "There were no differences in daily macronutrient intake, BMR, body mass, body fat, fat mass, fat-free mass, hip circumference, waist-hip ratio, blood pressure, heart rate"
+    },
+    {
+     "pmid": "18091016",
+     "doi": "10.1249/mss.0b013e318158b518",
+     "title": "Growth hormone isoform responses to GABA ingestion at rest and after exercise.",
+     "first_author": "Powers ME",
+     "year": 2008,
+     "journal": "Medicine and science in sports and exercise",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "At rest, GABA ingestion elevated both irGH and ifGH compared with placebo. Specifically, peak concentrations of both hormones were elevated by about 400%"
+    },
+    {
+     "pmid": "34444905",
+     "doi": "10.3390/nu13082742",
+     "title": "United States Pharmacopeia (USP) Safety Review of Gamma-Aminobutyric Acid (GABA).",
+     "first_author": "Oketch-Rabah HA",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "funding_or_coi": "Written by staff of the United States Pharmacopeia with co-authors from Procter & Gamble and the NIH Office of Dietary Supplements.",
+     "finding_quote": "In the group that received 18 g of GABA for 4 days, there was a significant (p < 0.01) blunting of overall GH release"
+    }
+   ],
+   "counter_evidence": "One trial did find a gain: 1,340 g more whole-body fat-free mass over 12 weeks with GABA and whey, against 146 g with whey alone. It had 21 men and was run by the ingredient's maker.",
+   "counter_sources": [
+    {
+     "pmid": "31143310",
+     "doi": "10.14740/jocmr3817",
+     "title": "Oral Supplementation Using Gamma-Aminobutyric Acid and Whey Protein Improves Whole Body Fat-Free Mass in Men After Resistance Training.",
+     "first_author": "Sakashita M",
+     "year": 2019,
+     "journal": "Journal of clinical medicine research",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": "Run and ethically approved by Pharma Foods International, which sells the GABA ingredient used, with a co-author from Mitsubishi Corporation.",
+     "finding_quote": "the WP + GABA group exhibited greater increases in whole body fat-free mass (Fig. 2a) after 12 weeks than the WP group (WP: 146 ± 207 g vs. WP + GABA: 1,340 ± 443 g; P < 0.05)"
+    }
+   ]
+  },
+  {
+   "id": "cognition",
+   "claim": "Cognition",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "improves",
+   "studies": 3,
+   "studies_basis": "Counted by hand: controlled trials that set healthy adults a thinking or attention task after GABA. One improved one attention measure and not another, one raised game scores, and one improved accuracy on a math task. A widely cited trial of GABA and choosing between actions was retracted in 2022, so it is left out, and so are trials of seaweed or bacteria that contain or make GABA.",
+   "counted_trials": [
+    {
+     "pmid": "29222993",
+     "who": "Leonte 2018",
+     "result": "split"
+    },
+    {
+     "pmid": "40507139",
+     "who": "Hara 2025",
+     "result": "benefit"
+    },
+    {
+     "pmid": "21512285",
+     "who": "Kanehira 2011",
+     "result": "benefit"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Three single-dose trials, each with a different task, so none has been repeated. One had 8 people, and two had authors from companies selling GABA or drinks. European food regulators looked at the evidence on GABA and thinking and found no established link.",
+   "safety_label": null,
+   "effect_number": "Hara 2025, 200 mg in 8 gamers: total score 1,171 against 1,075 on the dummy pill, with no difference in map awareness. Kanehira 2011, 50 mg in a drink in 30 adults: more accurate on a math task than with the same drink without GABA. Leonte 2018, young adults: fewer mistakes in the order of two things shown close together, no change on a visual search.",
+   "real_life": "A couple of lab tasks and a video game score. Nothing here tells you whether your work, study or training would go better.",
+   "groups": [
+    {
+     "group": "Attention",
+     "finding": "One trial found a narrow gain in ordering two things shown in quick succession, and no gain in finding a target on screen."
+    },
+    {
+     "group": "Memory",
+     "finding": "Older adults given fermented seaweed that contains GABA, for 6 weeks, scored better on memory tests than a dummy group. Seaweed has other active ingredients, so it doesn't show that GABA did it."
+    }
+   ],
+   "dose": "50 to 200 mg as a single dose, where the dose is known",
+   "duration": "Single dose",
+   "plain_english": "Barely tested, and what exists is small. One dose helped a little on a math task, a video game and one of two attention tests, but each was tried once and none of them shows whether it helps in daily life over time. European regulators found no established link, and a headline trial people cite was retracted.",
+   "sources": [
+    {
+     "pmid": "29222993",
+     "doi": "10.1016/j.bandc.2017.11.004",
+     "title": "Supplementation of gamma-aminobutyric acid (GABA) affects temporal, but not spatial visual attention.",
+     "first_author": "Leonte A",
+     "year": 2018,
+     "journal": "Brain and cognition",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "Although spatial attention was unaffected by GABA supplementation altogether, we found evidence supporting improved performance in the temporal attention task."
+    },
+    {
+     "pmid": "40507139",
+     "doi": "10.3390/nu17111870",
+     "title": "γ-Aminobutyric Acid Intake Improves Psychological State and Performance in Esports: A Randomized, Placebo-Controlled, Double-Blind Crossover Study.",
+     "first_author": "Hara Y",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": "Five of the seven authors worked for Pharma Foods International, which sells the GABA ingredient used.",
+     "finding_quote": "the game scores were significantly higher in the GABA group compared to the placebo group"
+    },
+    {
+     "pmid": "21512285",
+     "doi": "10.3177/jnsv.57.9",
+     "title": "Relieving occupational fatigue by consumption of a beverage containing γ-amino butyric acid.",
+     "first_author": "Kanehira T",
+     "year": 2011,
+     "journal": "Journal of nutritional science and vitaminology",
+     "type": "other",
+     "read": "abstract",
+     "funding_or_coi": "The lead author worked for Coca-Cola (Japan).",
+     "finding_quote": "The 50-mg-GABA group also showed higher score on UKT by solving the arithmetic task more accurately than the control group (p<0.01)."
+    },
+    {
+     "pmid": "30008787",
+     "doi": "10.1155/2018/8109621",
+     "title": "The Effects of Fermented Laminaria japonica on Short-Term Working Memory and Physical Fitness in the Elderly.",
+     "first_author": "Reid SNS",
+     "year": 2018,
+     "journal": "Evidence-based complementary and alternative medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": "One author worked for Marine Bioprocesses Co.",
+     "finding_quote": "We demonstrated that FST significantly improved neuropsychological test scores, including higher scores in the K-MMSE, numerical memory test, Raven test, and iconic memory, compared to the CON group."
+    }
+   ],
+   "counter_evidence": "The European Food Safety Authority reviewed the claim that GABA helps thinking and concluded that a cause and effect had not been established. It is also unclear how swallowed GABA would act on the brain: in rats it leaves the brain about 16 times faster than it enters.",
+   "counter_sources": [
+    {
+     "pmid": "34444905",
+     "doi": "10.3390/nu13082742",
+     "title": "United States Pharmacopeia (USP) Safety Review of Gamma-Aminobutyric Acid (GABA).",
+     "first_author": "Oketch-Rabah HA",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "funding_or_coi": "Written by staff of the United States Pharmacopeia with co-authors from Procter & Gamble and the NIH Office of Dietary Supplements.",
+     "finding_quote": "provided a scientific opinion on health claims related to GABA and cognitive function and concluded that a cause-and-effect relationship had not been established"
+    },
+    {
+     "pmid": "34444905",
+     "doi": "10.3390/nu13082742",
+     "title": "United States Pharmacopeia (USP) Safety Review of Gamma-Aminobutyric Acid (GABA).",
+     "first_author": "Oketch-Rabah HA",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "funding_or_coi": "Written by staff of the United States Pharmacopeia with co-authors from Procter & Gamble and the NIH Office of Dietary Supplements.",
+     "finding_quote": "the GABA efflux rate through the BBB of rats exceeded influx by approximately 16-fold"
+    }
+   ]
+  },
+  {
+   "id": "liver-injury",
+   "claim": "Liver Injury",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 2,
+   "studies_min": true,
+   "studies_basis": "Two placebo-controlled trials reported liver blood tests by name, and neither saw a rise. Both used GABA foods with small amounts, about 17 and 70 mg a day. Other blood pressure trials ran general blood tests, but we couldn't confirm which ones, so the count is a floor. The caution comes from a 6-month trial with no dummy pill, which is not in the count. A third of the men in it also took a sedative for 3 months, but liver tests rose equally often without it.",
+   "counted_trials": [
+    {
+     "pmid": "19590713",
+     "who": "Tanaka 2009, fermented drink, 12 weeks",
+     "result": "none"
+    },
+    {
+     "pmid": "26870683",
+     "who": "Nishimura 2016, rice, 8 weeks",
+     "result": "none"
+    }
+   ],
+   "participants": 75,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "In one 6-month trial, nine of the 33 men taking GABA had a raised liver enzyme that doctors thought might come from it. One rise was sevenfold and was reported as a serious reaction. There was no dummy pill, all the men had type 1 diabetes, and the authors say hard exercise or alcohol could explain some of it. That is a signal, not proof.",
+   "safety_label": "Raised liver tests, unproven",
+   "effect_number": "Hill 2025, 200 or 600 mg a day for 6 months: a raised liver enzyme in 9 of 33 men, about the same at either dose. One reached seven times higher, on 200 mg a day. The other rises were smaller.",
+   "real_life": "The man with the sevenfold rise had no symptoms, so only a blood test caught it. His results were back to normal within a couple of days of stopping. A second man was also taken off GABA. In the rest, the rise passed while they kept taking it.",
+   "groups": [
+    {
+     "group": "People who train hard",
+     "finding": "Hard exercise can raise the same enzymes, and many men in the trial reported it. If you get a blood test, tell the doctor about both your training and the GABA."
+    },
+    {
+     "group": "Small amounts in food",
+     "finding": "About 17 to 70 mg a day from rice or a fermented drink didn't raise liver tests over 8 to 12 weeks (75 people)."
+    },
+    {
+     "group": "High doses",
+     "finding": "In an older study, 3 g a day was followed by mild rises in about 2 percent of people, according to a later paper."
+    }
+   ],
+   "dose": "200 to 600 mg a day, slow-release",
+   "duration": "6 months",
+   "plain_english": "One trial raised a flag here. Over 6 months, nine of 33 men on 200 to 600 mg a day had a raised liver enzyme, and one had a sevenfold rise that doctors called probably related to GABA. All of them had type 1 diabetes and nobody got a dummy pill, so it isn't proven. If you have a liver problem or plan to take it for months, talk to a doctor first.",
+   "sources": [
+    {
+     "pmid": "40185824",
+     "doi": "10.1038/s41598-025-95751-y",
+     "title": "Long-term gamma-aminobutyric acid (GABA) treatment fails to regain beta-cell function in longstanding type 1 diabetes in a randomized trial.",
+     "first_author": "Hill H",
+     "year": 2025,
+     "journal": "Scientific reports",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": null,
+     "finding_quote": "a severe idiosyncratic liver reaction deemed probably related to the GABA treatment (AST and ALT values increased sevenfold but without giving rise to any symptoms)"
+    },
+    {
+     "pmid": "40185824",
+     "doi": "10.1038/s41598-025-95751-y",
+     "title": "Long-term gamma-aminobutyric acid (GABA) treatment fails to regain beta-cell function in longstanding type 1 diabetes in a randomized trial.",
+     "first_author": "Hill H",
+     "year": 2025,
+     "journal": "Scientific reports",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": null,
+     "finding_quote": "Safety concerns included elevated aspartate aminotransferase (AST) in nine subjects, leading to the withdrawal of two subjects."
+    },
+    {
+     "pmid": "34635547",
+     "doi": "10.1136/bmjdrc-2021-002442",
+     "title": "GABA induces a hormonal counter-regulatory response in subjects with long-standing type 1 diabetes",
+     "first_author": "Espes D",
+     "year": 2021,
+     "journal": "BMJ open diabetes research & care",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "In another study, 3 g of GABA caused mild transaminase increases in 2% of study subjects.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two placebo-controlled trials found no rise in liver tests, though with far less GABA. In six men who took up to 1,200 mg a day for 11 days, liver enzymes didn't change. And the authors of the 6-month trial say exercise or alcohol may have caused some of the rises.",
+   "counter_sources": [
+    {
+     "pmid": "19590713",
+     "doi": "10.3164/jcbn.09-04",
+     "title": "The Effects of gamma-Aminobutyric Acid, Vinegar, and Dried Bonito on Blood Pressure in Normotensive and Mildly or Moderately Hypertensive Volunteers.",
+     "first_author": "Tanaka H",
+     "year": 2009,
+     "journal": "Journal of clinical biochemistry and nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": null,
+     "finding_quote": "In this study, no marked changes were observed in any of the hematologic or clinical chemistry indexes measured."
+    },
+    {
+     "pmid": "26870683",
+     "doi": "10.1016/j.jtcme.2014.11.022",
+     "title": "Effects of white rice containing enriched gamma-aminobutyric acid on blood pressure.",
+     "first_author": "Nishimura M",
+     "year": 2016,
+     "journal": "Journal of traditional and complementary medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": "Two authors worked for Satake, which developed the GABA rice tested.",
+     "finding_quote": "Minimal changes were seen in the parameters of liver function (aspartate aminotransferase, alkaline phosphatase, and glutamyl transpeptidase)"
+    },
+    {
+     "pmid": "34635547",
+     "doi": "10.1136/bmjdrc-2021-002442",
+     "title": "GABA induces a hormonal counter-regulatory response in subjects with long-standing type 1 diabetes",
+     "first_author": "Espes D",
+     "year": 2021,
+     "journal": "BMJ open diabetes research & care",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "ALT, AST, bilirubin and creatinine levels were unaffected, whereas alkaline phosphate levels slightly decreased during the high-dose treatment",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40185824",
+     "doi": "10.1038/s41598-025-95751-y",
+     "title": "Long-term gamma-aminobutyric acid (GABA) treatment fails to regain beta-cell function in longstanding type 1 diabetes in a randomized trial.",
+     "first_author": "Hill H",
+     "year": 2025,
+     "journal": "Scientific reports",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": null,
+     "finding_quote": "It is therefore possible that other causes than study drug intake caused these events, e.g. substantial physical exercise or alcohol intake"
+    }
+   ]
+  },
+  {
+   "id": "daytime-grogginess",
+   "claim": "Daytime Grogginess",
+   "type": "safety",
+   "applies_to": "Healthy adults at usual doses",
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "One randomized trial with a dummy pill recorded side effects including drowsiness, at 300 mg a night for 4 weeks. A 168-person trial before surgery scored sedation an hour after a dose but had no dummy pill. Neither tested next-day reaction time or driving.",
+   "counted_trials": [
+    {
+     "pmid": "29856155",
+     "who": "Byun 2018",
+     "result": "none"
+    }
+   ],
+   "participants": 40,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "Likely Safe",
+   "grade_override": null,
+   "grade_reason": "In the 4-week insomnia trial, drowsiness was reported by 1 of 30 people on GABA and 1 of 10 on the dummy pill, and the authors noted that unlike sleeping pills it did not cut into deep or dreaming sleep. A larger dose taken before surgery did make people sleepier within the hour, so the timing matters.",
+   "safety_label": "No clear grogginess seen",
+   "effect_number": "Byun 2018: side effects in 3 of 30 people on GABA (stomach discomfort in two, headache in one, drowsiness in one) and 1 of 10 on the dummy pill (drowsiness).",
+   "real_life": "Based on one small trial of bedtime use, a groggy morning doesn't look like the thing to worry about. Taking it in the daytime is another matter: it may make you sleepy within an hour.",
+   "groups": [
+    {
+     "group": "Taken in the daytime",
+     "finding": "An hour after 500 mg, most surgical patients scored as calm and sleepier than before, though less sedated than on alprazolam. There was no dummy pill to compare with."
+    },
+    {
+     "group": "Deep and dreaming sleep",
+     "finding": "Unlike sleeping pills that act on the same system, 4 weeks of 300 mg did not reduce deep or dreaming sleep on the overnight recording."
+    },
+    {
+     "group": "Driving and next-day performance",
+     "finding": "The trials here didn't measure it, so don't assume it is fine."
+    }
+   ],
+   "dose": "300 mg at night in the trial that recorded side effects",
+   "duration": "4 weeks",
+   "plain_english": "One 4-week trial recorded side effects, and one person on 300 mg of GABA and one on the dummy pill reported drowsiness. It didn't cut into deep or dreaming sleep the way sleeping pills do. That is a single small trial, and it didn't measure reaction time or driving the morning after.",
+   "sources": [
+    {
+     "pmid": "29856155",
+     "doi": "10.3988/jcn.2018.14.3.291",
+     "title": "Safety and Efficacy of Gamma-Aminobutyric Acid from Fermented Rice Germ in Patients with Insomnia Symptoms: A Randomized, Double-Blind Trial.",
+     "first_author": "Byun JI",
+     "year": 2018,
+     "journal": "Journal of clinical neurology",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": null,
+     "finding_quote": "Only two patients (5%) reported drowsiness, which has been a major limitation of sedative hypnotics."
+    },
+    {
+     "pmid": "29856155",
+     "doi": "10.3988/jcn.2018.14.3.291",
+     "title": "Safety and Efficacy of Gamma-Aminobutyric Acid from Fermented Rice Germ in Patients with Insomnia Symptoms: A Randomized, Double-Blind Trial.",
+     "first_author": "Byun JI",
+     "year": 2018,
+     "journal": "Journal of clinical neurology",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": null,
+     "finding_quote": "Three patients in the RFE-GABA treatment group complained of mild abdominal discomfort (n=2), headache (n=1), and drowsiness (n=1), and the single patient in the placebo group reported drowsiness (n=1)."
+    }
+   ],
+   "counter_evidence": "In 168 patients before surgery, sedation scores rose within an hour of a 500 mg dose of GABA. That is sleepiness soon after a daytime dose, not the morning after, and there was no dummy pill.",
+   "counter_sources": [
+    {
+     "pmid": "40026748",
+     "doi": "10.4103/joacp.joacp_417_23",
+     "title": "Comparison of the effects of two amino acids, Gamma-aminobutyric acid (GABA) and L-theanine, on sedation, anxiety, and cognition in preoperative surgical patients - A randomized controlled study.",
+     "first_author": "Deshpande SS",
+     "year": 2025,
+     "journal": "Journal of anaesthesiology, clinical pharmacology",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": null,
+     "finding_quote": "Oral GABA and oral alprazolam produce significant sedation, and alprazolam produces more sedation than GABA."
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "100 to 300 mg at night is the range in the trials that timed falling asleep, and 300 mg from fermented rice germ has the longest of them, at 4 weeks. The blood pressure tablets used 80 mg a day. Going higher hasn't bought more so far: 1,500 mg a day for 95 days did nothing for sleep quality, blood pressure or blood sugar in 52 adults with prediabetes. US labels go as high as 3,000 mg a day, so read the serving size.",
+  "timing": "Blood levels peak about 30 minutes after a dose and then fall. The 4-week sleep trial gave it 1 hour before sleeping, so 30 to 60 minutes before bed is a sensible window.",
+  "with_food": "We can't say that a meal matters either way. GABA from pureed tomatoes was absorbed about as well as GABA dissolved in water, and the trials used capsules, tablets, chocolate, coffee, rice and tea.",
+  "sources": [
+   {
+    "pmid": "30263304",
+    "doi": "10.1007/s10068-016-0076-9",
+    "title": "Effect of oral γ-aminobutyric acid (GABA) administration on sleep and its absorption in humans.",
+    "first_author": "Yamatsu A",
+    "year": 2016,
+    "journal": "Food science and biotechnology",
+    "type": "RCT",
+    "read": "abstract",
+    "funding_or_coi": "Every author worked for Pharma Foods International, which sells the PharmaGABA ingredient.",
+    "finding_quote": "GABA was quickly absorbed, and the blood level of GABA was the highest 30 min after oral administration, with a subsequent decrease in concentration."
+   },
+   {
+    "pmid": "34444905",
+    "doi": "10.3390/nu13082742",
+    "title": "United States Pharmacopeia (USP) Safety Review of Gamma-Aminobutyric Acid (GABA).",
+    "first_author": "Oketch-Rabah HA",
+    "year": 2021,
+    "journal": "Nutrients",
+    "type": "other",
+    "read": "full_text",
+    "funding_or_coi": "Written by staff of the United States Pharmacopeia with co-authors from Procter & Gamble and the NIH Office of Dietary Supplements.",
+    "finding_quote": "GABA-containing products found in the DSLD recommend intake amounts of up to 3 g per day (range of 45 mg to 3000 mg per day)"
+   },
+   {
+    "pmid": "35852458",
+    "doi": "10.1039/d2fo01358d",
+    "title": "The influence of a tomato food matrix on the bioavailability and plasma kinetics of oral gamma-aminobutyric acid (GABA) and its precursor glutamate in healthy men.",
+    "first_author": "de Bie TH",
+    "year": 2022,
+    "journal": "Food & function",
+    "type": "RCT",
+    "read": "abstract",
+    "funding_or_coi": null,
+    "finding_quote": "GABA from pureed tomatoes showed similar bioavailability to that of a solution in water."
+   },
+   {
+    "pmid": "37495019",
+    "doi": "10.1016/j.ajcnut.2023.07.017",
+    "title": "Effects of γ-aminobutyric acid supplementation on glucose control in adults with prediabetes: A double-blind, randomized, placebo-controlled trial.",
+    "first_author": "de Bie TH",
+    "year": 2023,
+    "journal": "The American journal of clinical nutrition",
+    "type": "RCT",
+    "read": "abstract",
+    "funding_or_coi": null,
+    "finding_quote": "GABA supplementation does not change the postprandial glucose response in individuals at risk of developing type 2 diabetes."
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Fermented GABA (PharmaGABA and similar)",
+   "what_we_know": "Fermentation by bacteria is the preferred way to make GABA commercially. One branded version, PharmaGABA, turns up again and again in this research, and that is the catch: its maker employed authors of two of the sleep trials, the esports trial, the whey protein trial and the brain-wave trials. We found nothing showing that fermented GABA works better than any other GABA.",
+   "sources": [
+    {
+     "pmid": "34444905",
+     "doi": "10.3390/nu13082742",
+     "title": "United States Pharmacopeia (USP) Safety Review of Gamma-Aminobutyric Acid (GABA).",
+     "first_author": "Oketch-Rabah HA",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "funding_or_coi": "Written by staff of the United States Pharmacopeia with co-authors from Procter & Gamble and the NIH Office of Dietary Supplements.",
+     "finding_quote": "Microbial fermentation is the preferred manufacturing method for commercial use, and although bacteria and fungi are good sources of GABA production, lactic acid bacteria genera have been most extensively used for GABA production."
+    },
+    {
+     "pmid": "40507139",
+     "doi": "10.3390/nu17111870",
+     "title": "γ-Aminobutyric Acid Intake Improves Psychological State and Performance in Esports: A Randomized, Placebo-Controlled, Double-Blind Crossover Study.",
+     "first_author": "Hara Y",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": "Five of the seven authors worked for Pharma Foods International, which sells the GABA ingredient used.",
+     "finding_quote": "more than 95% purity of naturally fermented GABA, Pharma Foods International Co., Ltd., Kyoto, Japan"
+    }
+   ]
+  },
+  {
+   "form": "Plain GABA powder and capsules",
+   "what_we_know": "Plain GABA tablets were used in the Japanese blood pressure trials, at 80 mg a day. The US Pharmacopeia is drafting a quality standard that asks for 98 to 102 percent of the pure compound. Labels go as high as 3,000 mg a day, so read the serving size rather than trusting the front of the tub.",
+   "sources": [
+    {
+     "pmid": "34444905",
+     "doi": "10.3390/nu13082742",
+     "title": "United States Pharmacopeia (USP) Safety Review of Gamma-Aminobutyric Acid (GABA).",
+     "first_author": "Oketch-Rabah HA",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "funding_or_coi": "Written by staff of the United States Pharmacopeia with co-authors from Procter & Gamble and the NIH Office of Dietary Supplements.",
+     "finding_quote": "The proposed USP monograph draft currently under development defines GABA to contain not less than (NLT) 98.0% and not more than (NMT) 102.0% of gamma-aminobutyric acid"
+    },
+    {
+     "pmid": "34444905",
+     "doi": "10.3390/nu13082742",
+     "title": "United States Pharmacopeia (USP) Safety Review of Gamma-Aminobutyric Acid (GABA).",
+     "first_author": "Oketch-Rabah HA",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "funding_or_coi": "Written by staff of the United States Pharmacopeia with co-authors from Procter & Gamble and the NIH Office of Dietary Supplements.",
+     "finding_quote": "An intake of 80 mg/day of GABA was associated with a significant reduction of the BP in adults with mild hypertension, and no adverse effects were reported."
+    }
+   ]
+  },
+  {
+   "form": "GABA-enriched foods",
+   "what_we_know": "GABA rice, GABA oolong tea, fermented milk, soy sauce and chlorella tablets carry much of the blood pressure evidence and a little of the sleep evidence. The doses are small next to a capsule: a 200 mL cup of GABA oolong tea held about 2 mg, the fermented milks 10 to 12 mg, and GABA rice about 17 mg a day in one trial and 26 mg three times a day in another. The 300 mg in the insomnia trial came from a concentrated rice germ extract, not from eating rice.",
+   "sources": [
+    {
+     "pmid": "26870683",
+     "doi": "10.1016/j.jtcme.2014.11.022",
+     "title": "Effects of white rice containing enriched gamma-aminobutyric acid on blood pressure.",
+     "first_author": "Nishimura M",
+     "year": 2016,
+     "journal": "Journal of traditional and complementary medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": "Two authors worked for Satake, which developed the GABA rice tested.",
+     "finding_quote": "consumption of the GABA rice improved the morning BP compared with the placebo rice"
+    },
+    {
+     "pmid": "29856155",
+     "doi": "10.3988/jcn.2018.14.3.291",
+     "title": "Safety and Efficacy of Gamma-Aminobutyric Acid from Fermented Rice Germ in Patients with Insomnia Symptoms: A Randomized, Double-Blind Trial.",
+     "first_author": "Byun JI",
+     "year": 2018,
+     "journal": "Journal of clinical neurology",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": null,
+     "finding_quote": "Lactobacillus sakei B2-16 was cultivated in fermented rice germ extract medium containing 4% sucrose, 1% yeast extract, and 7% monosodium glutamate; this process produced RFE-GABA containing 15% GABA."
+    },
+    {
+     "pmid": "33041752",
+     "doi": "10.3389/fnins.2020.00923",
+     "title": "Effects of Oral Gamma-Aminobutyric Acid (GABA) Administration on Stress and Sleep in Humans: A Systematic Review.",
+     "first_author": "Hepsomali P",
+     "year": 2020,
+     "journal": "Frontiers in neuroscience",
+     "type": "systematic review",
+     "read": "full_text",
+     "funding_or_coi": "The lead author was employed by Unilever.",
+     "finding_quote": "I: 2.01 mg GABA in 200 ml GABA Oolong Tea C: 0.25 mg GABA in 200 ml Oolong Tea"
+    }
+   ]
+  },
+  {
+   "form": "GABA with L-theanine or herbs",
+   "what_we_know": "Common in sleep blends, with very little behind it. The GABA plus theanine evidence we found is a mouse study and a 19-person study with no dummy pill, where sleep scores improved from 9.4 to 6.3 on a 21-point questionnaire with nothing to compare against. A GABA plus lemon balm product helped bowel symptoms in 18 people, which tells you nothing about sleep. With a blend you can't tell which ingredient, if any, did the work.",
+   "sources": [
+    {
+     "pmid": "41636292",
+     "doi": "10.26355/eurrev_202601_37647",
+     "title": "Effects of combined GABA and L-theanine supplementation on sleep quality: an exploratory study.",
+     "first_author": "Konno H",
+     "year": 2026,
+     "journal": "European review for medical and pharmacological sciences",
+     "type": "other",
+     "read": "abstract",
+     "funding_or_coi": "The contact author's address is at Nestle.",
+     "finding_quote": "found a significant improvement in the total PSQI score (mean ± standard deviation), from 9.42 ± 1.80 before to 6.26 ± 1.66 after supplement intake"
+    },
+    {
+     "pmid": "34444905",
+     "doi": "10.3390/nu13082742",
+     "title": "United States Pharmacopeia (USP) Safety Review of Gamma-Aminobutyric Acid (GABA).",
+     "first_author": "Oketch-Rabah HA",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "funding_or_coi": "Written by staff of the United States Pharmacopeia with co-authors from Procter & Gamble and the NIH Office of Dietary Supplements.",
+     "finding_quote": "The oral administration of a mixture of GABA and L-theanine (100/20 mg/kg) to ICR mice was found to decrease sleep latency and prolong sleep duration compared to GABA or L- theanine treatment alone"
+    },
+    {
+     "pmid": "42197028",
+     "doi": "10.3390/nu18101569",
+     "title": "Effects of γ-Aminobutyric Acid (GABA) Supplementation on Symptoms, Quality of Life, Intestinal Permeability, Systemic Inflammation and Gut Microbiota in Patients with IBS-D: A Randomized, Double Blind, Placebo-Controlled, Crossover Pilot Study.",
+     "first_author": "Lambiase C",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": null,
+     "finding_quote": "A clinical response (≥50-point reduction in IBS-SSS) was observed in 66.7% of patients during GABA treatment versus 33.3% with placebo."
+    }
+   ]
+  },
+  {
+   "form": "Phenibut, sold as a GABA relative",
+   "what_we_know": "Avoid it. Phenibut is a drug derived from GABA, developed in the former Soviet Union. More than 80 cases of coma and death have been associated with using it and coming off it, and it can cause lethargy, delirium and psychosis. The FDA says it is not permitted in supplements. When researchers tested four products labeled as containing it after that warning, all four did, from 21 mg to 1,164 mg per serving, against 250 mg in a typical Russian tablet.",
+   "sources": [
+    {
+     "pmid": "34550038",
+     "doi": "10.1080/15563650.2021.1973020",
+     "title": "Quantity of phenibut in dietary supplements before and after FDA warnings.",
+     "first_author": "Cohen PA",
+     "year": 2022,
+     "journal": "Clinical toxicology",
+     "type": "other",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "After the FDA warning, all four products contained phenibut, ranging in dosages from 21 mg to 1,164 mg per serving."
+    },
+    {
+     "pmid": "39197876",
+     "doi": "10.1111/bcpt.14075",
+     "title": "Phenibut: A drug with one too many \"buts\".",
+     "first_author": "Gurley BJ",
+     "year": 2024,
+     "journal": "Basic & clinical pharmacology & toxicology",
+     "type": "other",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "Available literature points to adverse side effects associated with intoxication, withdrawal, and addiction to phenibut."
+    },
+    {
+     "pmid": "34550038",
+     "doi": "10.1080/15563650.2021.1973020",
+     "title": "Quantity of phenibut in dietary supplements before and after FDA warnings.",
+     "first_author": "Cohen PA",
+     "year": 2022,
+     "journal": "Clinical toxicology",
+     "type": "other",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "More than 80 cases of coma and death have been associated with phenibut consumption and withdrawal"
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "We found no official US limit. A 2021 US Pharmacopeia review found no serious side effects at up to 18 g a day for 4 days, or 120 mg a day for 12 weeks, but also found no trial designed to test GABA's safety in healthy people. Since then, a 2025 trial has reported one serious liver reaction, without symptoms, at 200 mg a day. Health Canada's guidance is 50 to 3,000 mg a day with no more than 750 mg at once, and it says to check with a practitioner before taking 300 mg a day or more for longer than 4 weeks.",
+  "side_effects": "Usually mild: in the 4-week insomnia trial two people on GABA had stomach discomfort, one had a headache and one felt drowsy. Single doses of 5 g gave some people a burning throat, sometimes with brief shortness of breath, and some felt weak in the legs. In a 6-month trial of 200 or 600 mg a day in men with type 1 diabetes, 30 of 33 had some side effect, mostly mild, with nausea, tiredness, dizziness and raised liver tests the most common. That trial had no dummy pill, so we can't tell how much was the GABA. The liver results have their own row in the table.",
+  "interactions": "Blood pressure medicine: GABA lowered readings by up to about 10 percent in some trials, so the two together could in principle drop it too far. Sedatives: in mice, GABA with theanine made a sedative's sleep last longer. Epilepsy medicine: one study found that phosphatidylserine raised how much GABA reached the brain, so reviewers flag a possible clash. Alcohol: in one trial, a rice extract with 200 mg of GABA, taken 2 hours before drinking, left women feeling more stimulated and more sedated, and men less sedated. So it can change how a drink hits you.",
+  "talk_to_clinician_first": "Pregnancy and breastfeeding: skip it. Reviewers found no human studies, and GABA can raise growth hormone and prolactin, which is why they advise caution. A rat study at up to 2,500 mg per kg a day found no harm to fertility or pups, but that isn't human evidence. Ask first if you take medicine for blood pressure, sleep or epilepsy, if you have liver problems, or if you plan to take it for months, because liver tests rose in some men in a 6-month trial. If you have type 1 diabetes, don't count on it: trials in children and adults didn't restore insulin production. Most labels are written for adults 18 and over.",
+  "sources": [
+   {
+    "pmid": "34444905",
+    "doi": "10.3390/nu13082742",
+    "title": "United States Pharmacopeia (USP) Safety Review of Gamma-Aminobutyric Acid (GABA).",
+    "first_author": "Oketch-Rabah HA",
+    "year": 2021,
+    "journal": "Nutrients",
+    "type": "other",
+    "read": "full_text",
+    "funding_or_coi": "Written by staff of the United States Pharmacopeia with co-authors from Procter & Gamble and the NIH Office of Dietary Supplements.",
+    "finding_quote": "no serious side effects were associated with the administration of pure GABA at doses of up to 18 g daily for 4 days"
+   },
+   {
+    "pmid": "29856155",
+    "doi": "10.3988/jcn.2018.14.3.291",
+    "title": "Safety and Efficacy of Gamma-Aminobutyric Acid from Fermented Rice Germ in Patients with Insomnia Symptoms: A Randomized, Double-Blind Trial.",
+    "first_author": "Byun JI",
+    "year": 2018,
+    "journal": "Journal of clinical neurology",
+    "type": "RCT",
+    "read": "full_text",
+    "funding_or_coi": null,
+    "finding_quote": "Three patients in the RFE-GABA treatment group complained of mild abdominal discomfort (n=2), headache (n=1), and drowsiness (n=1), and the single patient in the placebo group reported drowsiness (n=1)."
+   },
+   {
+    "pmid": "42011235",
+    "doi": "10.1016/j.toxrep.2026.102249",
+    "title": "Repeated oral administration of gamma-aminobutyric acid (GABA) does not cause reproductive or developmental toxicity in rats.",
+    "first_author": "Li X",
+    "year": 2026,
+    "journal": "Toxicology reports",
+    "type": "other",
+    "read": "full_text",
+    "funding_or_coi": "Funded by Pharma Foods International, which sells a GABA ingredient; five authors were employed by or hold stock in it.",
+    "finding_quote": "repeated oral GABA administration in SD rats up to 2500 mg/kg/day produced no adverse effects on parental health, reproductive outcomes, or offspring development"
+   },
+   {
+    "pmid": "40185824",
+    "doi": "10.1038/s41598-025-95751-y",
+    "title": "Long-term gamma-aminobutyric acid (GABA) treatment fails to regain beta-cell function in longstanding type 1 diabetes in a randomized trial.",
+    "first_author": "Hill H",
+    "year": 2025,
+    "journal": "Scientific reports",
+    "type": "RCT",
+    "read": "full_text",
+    "funding_or_coi": null,
+    "finding_quote": "Thirty out of the 33 subjects included in the safety population experienced AEs during the study."
+   },
+   {
+    "pmid": "36566274",
+    "doi": "10.1038/s41467-022-35544-3",
+    "title": "A randomized trial of oral gamma aminobutyric acid (GABA) or the combination of GABA with glutamic acid decarboxylase (GAD) on pancreatic islet endocrine function in children with newly diagnosed type 1 diabetes.",
+    "first_author": "Martin A",
+    "year": 2022,
+    "journal": "Nature communications",
+    "type": "RCT",
+    "read": "abstract",
+    "funding_or_coi": null,
+    "finding_quote": "GABA alone or in combination with GAD-alum did nor preserve beta-cell function in this trial"
+   },
+   {
+    "pmid": "26010143",
+    "doi": "10.1111/acer.12746",
+    "title": "Effect of GABA Extract of Black Sticky Rice with Giant Embryo on Alcohol-Related Indices After Acute Alcohol Intake in Social Drinkers.",
+    "first_author": "Jung WY",
+    "year": 2015,
+    "journal": "Alcoholism, clinical and experimental research",
+    "type": "RCT",
+    "read": "abstract",
+    "funding_or_coi": null,
+    "finding_quote": "both were significantly higher in the GA than in the PA group of females"
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "Swallowing GABA tops up the GABA in your brain",
+   "reality": "That hasn't been shown. A 2020 review found no human data on GABA crossing from the blood into the brain, and in rats it leaves about 16 times faster than it enters. Twelve weeks of 80 mg a day didn't raise GABA in the blood either. One idea is that swallowed GABA acts on the nerves of the gut instead.",
+   "sources": [
+    {
+     "pmid": "34444905",
+     "doi": "10.3390/nu13082742",
+     "title": "United States Pharmacopeia (USP) Safety Review of Gamma-Aminobutyric Acid (GABA).",
+     "first_author": "Oketch-Rabah HA",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "funding_or_coi": "Written by staff of the United States Pharmacopeia with co-authors from Procter & Gamble and the NIH Office of Dietary Supplements.",
+     "finding_quote": "the GABA efflux rate through the BBB of rats exceeded influx by approximately 16-fold"
+    },
+    {
+     "pmid": "33041752",
+     "doi": "10.3389/fnins.2020.00923",
+     "title": "Effects of Oral Gamma-Aminobutyric Acid (GABA) Administration on Stress and Sleep in Humans: A Systematic Review.",
+     "first_author": "Hepsomali P",
+     "year": 2020,
+     "journal": "Frontiers in neuroscience",
+     "type": "systematic review",
+     "read": "full_text",
+     "funding_or_coi": "The lead author was employed by Unilever.",
+     "finding_quote": "to date, there are no data showing GABA's BBB permeability in humans"
+    },
+    {
+     "pmid": "34444905",
+     "doi": "10.3390/nu13082742",
+     "title": "United States Pharmacopeia (USP) Safety Review of Gamma-Aminobutyric Acid (GABA).",
+     "first_author": "Oketch-Rabah HA",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "funding_or_coi": "Written by staff of the United States Pharmacopeia with co-authors from Procter & Gamble and the NIH Office of Dietary Supplements.",
+     "finding_quote": "It has been suggested that GABA supplementation could affect the enteric nervous system"
+    }
+   ]
+  },
+  {
+   "claim": "GABA raises growth hormone, so it builds muscle",
+   "reality": "The hormone spike is real: a single 3 g dose raised its peak about 400 percent. Whether that adds muscle is unknown, by the authors' own account. The one trial that found more whole-body fat-free mass used GABA with whey protein, and saw no clear gain in the arms and legs and none in strength. In a small study, 18 g a day for 4 days blunted growth hormone instead of raising it.",
+   "sources": [
+    {
+     "pmid": "18091016",
+     "doi": "10.1249/mss.0b013e318158b518",
+     "title": "Growth hormone isoform responses to GABA ingestion at rest and after exercise.",
+     "first_author": "Powers ME",
+     "year": 2008,
+     "journal": "Medicine and science in sports and exercise",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "peak concentrations of both hormones were elevated by about 400%, and the area under the curve (AUC) was elevated by about 375% (P < 0.05)"
+    },
+    {
+     "pmid": "31143310",
+     "doi": "10.14740/jocmr3817",
+     "title": "Oral Supplementation Using Gamma-Aminobutyric Acid and Whey Protein Improves Whole Body Fat-Free Mass in Men After Resistance Training.",
+     "first_author": "Sakashita M",
+     "year": 2019,
+     "journal": "Journal of clinical medicine research",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": "Run and ethically approved by Pharma Foods International, which sells the GABA ingredient used, with a co-author from Mitsubishi Corporation.",
+     "finding_quote": "There was no significant inter-group difference in arm and leg lean mass (Fig. 2b) after 12 weeks (WP: 586 ± 265 g vs. WP + GABA: 765 ± 164 g; P = 0.58)"
+    },
+    {
+     "pmid": "34444905",
+     "doi": "10.3390/nu13082742",
+     "title": "United States Pharmacopeia (USP) Safety Review of Gamma-Aminobutyric Acid (GABA).",
+     "first_author": "Oketch-Rabah HA",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "funding_or_coi": "Written by staff of the United States Pharmacopeia with co-authors from Procter & Gamble and the NIH Office of Dietary Supplements.",
+     "finding_quote": "In the group that received 18 g of GABA for 4 days, there was a significant (p < 0.01) blunting of overall GH release"
+    }
+   ]
+  },
+  {
+   "claim": "A cup of GABA tea does what a capsule does",
+   "reality": "Not close. A 200 mL cup of GABA-fortified oolong tea held about 2 mg of GABA. The trials that timed falling asleep used 100 to 300 mg, which is 50 to 150 cups.",
+   "sources": [
+    {
+     "pmid": "33041752",
+     "doi": "10.3389/fnins.2020.00923",
+     "title": "Effects of Oral Gamma-Aminobutyric Acid (GABA) Administration on Stress and Sleep in Humans: A Systematic Review.",
+     "first_author": "Hepsomali P",
+     "year": 2020,
+     "journal": "Frontiers in neuroscience",
+     "type": "systematic review",
+     "read": "full_text",
+     "funding_or_coi": "The lead author was employed by Unilever.",
+     "finding_quote": "I: 2.01 mg GABA in 200 ml GABA Oolong Tea C: 0.25 mg GABA in 200 ml Oolong Tea"
+    }
+   ]
+  },
+  {
+   "claim": "It is a natural sleeping pill",
+   "reality": "Prescription sedatives of this kind make your brain's own GABA signal stronger, which isn't the same as swallowing GABA. The measured result here is narrow: people with poor sleep fell asleep a few minutes sooner, and overall sleep scores improved as much on the dummy pill. It also left deep and dreaming sleep alone, which is one way it compares well with those drugs.",
+   "sources": [
+    {
+     "pmid": "29856155",
+     "doi": "10.3988/jcn.2018.14.3.291",
+     "title": "Safety and Efficacy of Gamma-Aminobutyric Acid from Fermented Rice Germ in Patients with Insomnia Symptoms: A Randomized, Double-Blind Trial.",
+     "first_author": "Byun JI",
+     "year": 2018,
+     "journal": "Journal of clinical neurology",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": null,
+     "finding_quote": "The preservation of slow-wave sleep and REM sleep is an advantage of RFE-GABA treatment over treatment with conventional hypnotic drugs."
+    },
+    {
+     "pmid": "33041752",
+     "doi": "10.3389/fnins.2020.00923",
+     "title": "Effects of Oral Gamma-Aminobutyric Acid (GABA) Administration on Stress and Sleep in Humans: A Systematic Review.",
+     "first_author": "Hepsomali P",
+     "year": 2020,
+     "journal": "Frontiers in neuroscience",
+     "type": "systematic review",
+     "read": "full_text",
+     "funding_or_coi": "The lead author was employed by Unilever.",
+     "finding_quote": "there is limited evidence for stress and very limited evidence for sleep benefits of oral GABA intake"
+    },
+    {
+     "pmid": "33041752",
+     "doi": "10.3389/fnins.2020.00923",
+     "title": "Effects of Oral Gamma-Aminobutyric Acid (GABA) Administration on Stress and Sleep in Humans: A Systematic Review.",
+     "first_author": "Hepsomali P",
+     "year": 2020,
+     "journal": "Frontiers in neuroscience",
+     "type": "systematic review",
+     "read": "full_text",
+     "funding_or_coi": "The lead author was employed by Unilever.",
+     "finding_quote": "act by increasing the binding of GABA to GABAa receptors in order to enhance inhibitory signals"
+    }
+   ]
+  },
+  {
+   "claim": "Alpha brain waves prove it is relaxing you",
+   "reality": "Alpha waves are the most quoted GABA evidence and tell a buyer the least. The two trials here had 13 and 63 people and authors from the ingredient's maker. In the larger one, people's own ratings of tension and relaxation didn't differ from the dummy pill, according to a later review. A change in brain waves isn't the same as feeling calmer.",
+   "sources": [
+    {
+     "pmid": "16971751",
+     "doi": "10.1002/biof.5520260305",
+     "title": "Relaxation and immunity enhancement effects of gamma-aminobutyric acid (GABA) administration in humans.",
+     "first_author": "Abdou AM",
+     "year": 2006,
+     "journal": "BioFactors",
+     "type": "other",
+     "read": "abstract",
+     "funding_or_coi": "Four of the six authors worked for Pharma Foods International, which sells the PharmaGABA ingredient.",
+     "finding_quote": "After 60 minutes of administration, GABA significantly increases alpha waves and decreases beta waves compared to water or L-theanine."
+    },
+    {
+     "pmid": "33041752",
+     "doi": "10.3389/fnins.2020.00923",
+     "title": "Effects of Oral Gamma-Aminobutyric Acid (GABA) Administration on Stress and Sleep in Humans: A Systematic Review.",
+     "first_author": "Hepsomali P",
+     "year": 2020,
+     "journal": "Frontiers in neuroscience",
+     "type": "systematic review",
+     "read": "full_text",
+     "funding_or_coi": "The lead author was employed by Unilever.",
+     "finding_quote": "Tension/anxiety, arousal, and relaxation scores—not significant"
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [],
+ "unsure": [
+  "SAFETY: there is no human pregnancy or breastfeeding data of any kind. The only reassurance is a 2026 rat study funded by the ingredient maker. Our text says skip it; confirm that is the line we want.",
+  "SAFETY: the Liver Injury row (Caution) was added by the second reader. It rests on Hill 2025: no placebo, 33 men with type 1 diabetes on a slow-release product, nine with raised AST and one serious liver reaction judged probably related at 200 mg a day. The older 3 g a day study was seen only as cited in Hill 2025 and Espes 2021. Confirm the row and its wording.",
+  "SAFETY: the one serious adverse report found in a national database (a 23-year-old on 500 mg a day for 247 days, with anxiety, mood swings, pins and needles and withdrawal) also involved 5-HTP and a multi-ingredient product, so the role of GABA is unknown. Left out of the page; check whether it belongs in side effects.",
+  "Guimarães 2024 (200 mg, 90 days, 30 women): the abstract describes gains in the GABA group without saying they beat placebo, and the full text is paywalled. It is counted nowhere and only mentioned in groups. If someone opens it and finds between-group results, Sleep Quality and Stress should be looked at again. It also looks like the same Brazilian trial as de Medeiros Pires 2025 (26 women), which neither abstract says.",
+  "Yoto 2012's abstract says the brain-wave effect 'corresponded with the results of the POMS scores', while the Hepsomali 2020 table records tension/anxiety, arousal and relaxation as not significant. The paper was not free, so Stress and Anxiety follow the review's table.",
+  "Four counted blood pressure trials (88 people on tablets, 80 mg for 8 weeks, 177 people on soy sauce, 86 people on fermented milk) were read only through the USP review, which does not give the size of the 8-week trial, so participants is null. A 4-week dose-finding study and a 108-person fermented milk trial are left out because the review doesn't state a result against placebo.",
+  "Okada 2000 and Yoshida 2015 (rice), the tension result of Kanehira 2011 and the between-group result of Yamatsu 2015 were read only through Hepsomali 2020. Yamatsu 2015's own abstract says GABA shortened the time to fall asleep by 5.3 minutes without giving a comparison; the review calls it a trend against control, so it counts as none.",
+  "Steenbergen 2015 (PMID 26227783) was retracted in 2022 and is neither cited nor counted. Leonte 2018, which we do count, could be read only as an abstract that gives no dose and no number of people, so the page gives neither and Cognition participants is null.",
+  "Conflicts of interest run through this literature: Pharma Foods International, which sells PharmaGABA, employed authors of Yamatsu 2015 and 2016, Abdou 2006, Hara 2025, Sakashita 2019, Yoto 2012 and the 2026 rat study.",
+  "Deshpande 2025 (168 surgical patients, no dummy pill) found anxiety fell more on GABA than on theanine, which barely moved it. If theanine is accepted as a stand-in for a dummy pill, Anxiety would have one positive trial out of four. We kept it out because the rubric doesn't count trials without a placebo or control group.",
+  "The USP review contradicts itself on labels: one section says most products suggest 100 mg a day, another says more than 70 percent of 38 sampled suggest 600 to 750 mg. The page gives only the top of the range."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "(gamma-aminobutyric acid[Title] OR GABA[Title]) AND (oral OR supplementation OR intake OR ingestion) AND (meta-analysis OR systematic review)",
+   "results": "9, no meta-analysis of oral GABA exists; Hepsomali 2020 systematic review is the only pooled source"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(gamma-aminobutyric acid[Title] OR GABA[Title]) AND sleep AND (placebo OR randomized) AND (oral OR supplement OR intake OR administration) AND humans",
+   "results": "23"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(GABA[Title] OR aminobutyric[Title]) AND (sleep[Title] OR insomnia[Title] OR sleep quality[Title]), newest first",
+   "results": "268, scanned the 40 newest"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(gamma-aminobutyric acid[Title/Abstract] OR GABA[Title/Abstract]) AND blood pressure AND (placebo OR randomized) AND (food OR milk OR tablet OR supplement OR oral intake OR fermented)",
+   "results": "24"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(gamma-aminobutyric acid[Title] OR GABA[Title] OR gamma-aminobutyric[Title]) AND (stress OR anxiety OR mood OR fatigue OR cortisol) AND (oral OR intake OR ingestion OR food OR supplement) AND (placebo OR randomized) AND humans",
+   "results": "36"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(gamma-aminobutyric acid[Title] OR GABA[Title]) AND (supplementation OR ingestion OR oral) AND (exercise OR resistance training OR growth hormone OR muscle OR lean mass) AND (placebo OR randomized) AND humans",
+   "results": "28"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(gamma-aminobutyric acid[Title] OR GABA[Title]) AND (administration OR intake OR supplementation) AND (cognition OR attention OR cognitive OR memory OR task) AND (placebo OR randomized) AND oral AND humans",
+   "results": "13"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(GABA OR gamma-aminobutyric) AND whey protein AND resistance training AND fat-free mass",
+   "results": "1"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(GABA OR gamma-aminobutyric) AND (phenibut OR dietary supplement) AND (case report OR toxicity OR withdrawal OR dependence)",
+   "results": "97"
+  },
+  {
+   "tool": "PubMed",
+   "query": "gamma-aminobutyric acid safety assessment supplement adverse events tolerability humans dose",
+   "results": "0, found the USP safety review through a web search instead"
+  },
+  {
+   "tool": "WebSearch",
+   "query": "EFSA safety gamma-aminobutyric acid GABA novel food opinion 2020 daily intake",
+   "results": "no EFSA novel food opinion found; led to the USP 2021 safety review"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "resolve_references on the 25 DOIs in the first draft",
+   "results": "25 exact matches, 0 retracted"
+  },
+  {
+   "tool": "Retraction Watch",
+   "query": "retractions.py rw.csv gaba / aminobutyric",
+   "results": "Steenbergen 2015 (PMID 26227783) retracted 2022; no other human GABA supplement trial flagged"
+  },
+  {
+   "tool": "PubMed",
+   "query": "GABA[Title] AND (sleep OR stress OR fatigue OR blood pressure) AND (tablet OR capsule OR supplement OR food), randomized trials since 2018",
+   "results": "10, no further trial of plain GABA to add"
+  },
+  {
+   "tool": "PubMed",
+   "query": "GABA[Title] AND (supplementation OR ingestion OR oral intake) AND (anxiety disorder OR panic disorder), clinical trials",
+   "results": "0"
+  },
+  {
+   "tool": "PubMed",
+   "query": "GABA[Title] AND (supplementation OR intake) AND (next day OR driving OR reaction time OR drowsiness) AND humans",
+   "results": "6, none tested next-day performance after a GABA supplement"
+  },
+  {
+   "tool": "PubMed",
+   "query": "GABA AND fermented AND (memory OR cognitive) AND older adults AND placebo",
+   "results": "1, Reid 2018 (seaweed)"
+  },
+  {
+   "tool": "PubMed",
+   "query": "GABA[Title] AND type 1 diabetes AND (oral OR trial) AND humans",
+   "results": "11, including Martin 2022 and Hill 2025"
+  },
+  {
+   "tool": "PubMed",
+   "query": "GABA rice, authors Okada T or Yoshida S",
+   "results": "3, found Nishimura 2016 on blood pressure"
+  }
+ ]
+}

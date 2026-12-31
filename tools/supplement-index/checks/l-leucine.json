@@ -1,0 +1,779 @@
+{
+ "slug": "l-leucine",
+ "checked": "2026-12-31",
+ "retracted": [
+  {
+   "pmid": null,
+   "who": "No retracted or questioned leucine trial found in PubMed or the Retraction Watch database",
+   "in": "none of ours",
+   "effect_on_us": "None."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "35845777",
+   "doi": "10.3389/fnut.2022.929891",
+   "how": "full_text",
+   "for": "Muscle Mass, Muscle Strength numbers",
+   "confirms": true,
+   "note": "0.03 kg, 1.23 kg and -1.35 kg match. Leucine-only results rest on 2 or 3 small trials."
+  },
+  {
+   "pmid": "35174663",
+   "doi": "10.1002/jcsm.12934",
+   "how": "full_text",
+   "for": "Physical Function, Mass, Strength, Insulin, safety",
+   "confirms": true,
+   "note": "SPPB 0.1, muscle -0.3 kg, walking speed 0.00 all match. Also holds a newer leucine pool the page doesn't use for grip or muscle."
+  },
+  {
+   "pmid": "39739679",
+   "doi": "10.1371/journal.pone.0312997",
+   "how": "full_text",
+   "for": "Lifters, dileucine",
+   "confirms": true,
+   "note": "No leucine benefit against placebo. Dileucine leg press gain matches."
+  },
+  {
+   "pmid": "28869573",
+   "doi": "10.3390/nu9090972",
+   "how": "full_text",
+   "for": "New lifters, protein powder form",
+   "confirms": true,
+   "note": "No group by time effect. 75 finished."
+  },
+  {
+   "pmid": "32079916",
+   "doi": "10.1249/MSS.0000000000002307",
+   "how": "abstract",
+   "for": "Lifters eating enough protein",
+   "confirms": true,
+   "note": "8.0% vs 8.4% and 19% vs 21% match. A 2021 corrigendum (33323831) exists, but its text couldn't be opened."
+  },
+  {
+   "pmid": "32118385",
+   "doi": "10.23736/S0022-4707.20.09742-X",
+   "how": "abstract",
+   "for": "Muscle Mass, Body Fat counter evidence",
+   "confirms": true,
+   "note": "Leucine beat placebo for lean mass and fat, not bench press."
+  },
+  {
+   "pmid": "21487148",
+   "doi": "10.1123/ijspp.6.1.38",
+   "how": "abstract",
+   "for": "Muscle Strength counter evidence",
+   "confirms": true,
+   "note": "40.8% vs 31.0%, 26 men, no extra lean mass."
+  },
+  {
+   "pmid": "28444456",
+   "doi": "10.1007/s00726-017-2427-0",
+   "how": "abstract",
+   "for": "New lifters",
+   "confirms": true,
+   "note": "No difference."
+  },
+  {
+   "pmid": "32230954",
+   "doi": "10.3390/nu12040932",
+   "how": "full_text",
+   "for": "Physical Function",
+   "confirms": false,
+   "note": "Raw walking time at the end not different (p = 0.285), only change from baseline (p = 0.011). Split, not a benefit."
+  },
+  {
+   "pmid": "25926725",
+   "doi": "10.2147/CIA.S75271",
+   "how": "full_text",
+   "for": "Strength, Physical Function, tolerance",
+   "confirms": true,
+   "note": "7 of 15 on leucine didn't tolerate it. 4 of 15 on placebo refused the full amount, which the page leaves out."
+  },
+  {
+   "pmid": "40926079",
+   "doi": "10.1007/s11357-025-01877-2",
+   "how": "full_text",
+   "for": "Older women who lift",
+   "confirms": true,
+   "note": "No added benefit."
+  },
+  {
+   "pmid": "42884706",
+   "doi": "10.3390/nu18193255",
+   "how": "full_text",
+   "for": "Dieting older men",
+   "confirms": true,
+   "note": "No interaction for body composition or glucose."
+  },
+  {
+   "pmid": "37923932",
+   "doi": "10.1038/s41430-023-01360-1",
+   "how": "full_text",
+   "for": "Dieting adults",
+   "confirms": true,
+   "note": "Fat-free mass p = 0.045, larger effect in men, no glucose effect."
+  },
+  {
+   "pmid": "41745577",
+   "doi": "10.3390/metabo16020094",
+   "how": "full_text",
+   "for": "Endurance, Strength, Power",
+   "confirms": true,
+   "note": "VO2max higher at the end, no race test."
+  },
+  {
+   "pmid": "39854288",
+   "doi": "10.1371/journal.pone.0316603",
+   "how": "full_text",
+   "for": "Sprint",
+   "confirms": true,
+   "note": "17.4 to 16.2 s vs 17.3 to 17.1 s."
+  },
+  {
+   "pmid": "38257103",
+   "doi": "10.3390/nu16020210",
+   "how": "full_text",
+   "for": "Cancer trial, capsules",
+   "confirms": true,
+   "note": "18 capsules for 7.2 g. No difference between groups."
+  },
+  {
+   "pmid": "41786247",
+   "doi": "10.1016/j.clnesp.2026.103100",
+   "how": "abstract",
+   "for": "Muscle Mass split",
+   "confirms": true,
+   "note": "Benefit only in the group without cancer."
+  },
+  {
+   "pmid": "42785008",
+   "doi": "10.1016/j.nut.2026.113408",
+   "how": "abstract",
+   "for": "Muscle Strength, missed trial",
+   "confirms": false,
+   "note": "Not on our page. 49 people with cirrhosis, 7.5 g a day, 12 weeks, no effect."
+  },
+  {
+   "pmid": "40805998",
+   "doi": "10.3390/nu17152413",
+   "how": "full_text",
+   "for": "Newest review in older adults",
+   "confirms": false,
+   "note": "Not shown to the visitor. Positive overall, unclear without vitamin D, and includes protein mixes."
+  },
+  {
+   "pmid": "31965179",
+   "doi": "10.1093/jn/nxaa006",
+   "how": "abstract",
+   "for": "Cerebral palsy",
+   "confirms": true,
+   "note": "Strength up 25.4%, muscle volume up 3.6%."
+  },
+  {
+   "pmid": "23260415",
+   "doi": "10.1016/j.rehab.2012.11.002",
+   "how": "abstract",
+   "for": "Knee surgery",
+   "confirms": true,
+   "note": "One of several measures better."
+  },
+  {
+   "pmid": "29770871",
+   "doi": "10.1007/s00726-018-2565-z",
+   "how": "abstract",
+   "for": "Recovery, Muscle Damage",
+   "confirms": true,
+   "note": "8 vs 7 men, 5 sets of 20 drop jumps."
+  },
+  {
+   "pmid": "21562819",
+   "doi": "10.1007/s00726-011-0928-9",
+   "how": "abstract",
+   "for": "Recovery, Soreness",
+   "confirms": true,
+   "note": "Force held up better, soreness higher."
+  },
+  {
+   "pmid": "20634736",
+   "doi": "10.1519/JSC.0b013e3181dc3a10",
+   "how": "abstract",
+   "for": "Recovery, Soreness, Damage",
+   "confirms": true,
+   "note": "No difference."
+  },
+  {
+   "pmid": "34055154",
+   "doi": "10.70252/QLQR5371",
+   "how": "abstract",
+   "for": "Recovery, Soreness, Damage",
+   "confirms": true,
+   "note": "No difference."
+  },
+  {
+   "pmid": "16265600",
+   "doi": "10.1007/s00421-005-0036-1",
+   "how": "abstract",
+   "for": "Endurance, Power",
+   "confirms": true,
+   "note": "77.6 to 88.3 min, 6.7 vs 6.0 W/kg, 6 vs 7 people."
+  },
+  {
+   "pmid": "12836063",
+   "doi": "10.1007/s00726-002-0343-3",
+   "how": "abstract",
+   "for": "Power, Sprint",
+   "confirms": true,
+   "note": "No difference."
+  },
+  {
+   "pmid": "26718415",
+   "doi": "10.3945/ajcn.115.112359",
+   "how": "abstract",
+   "for": "Bed rest",
+   "confirms": true,
+   "note": "Strength -7% vs -15%, endurance -2% vs -14%."
+  },
+  {
+   "pmid": "33310174",
+   "doi": "10.1016/j.diabres.2020.108618",
+   "how": "abstract",
+   "for": "Blood Glucose in type 2 diabetes",
+   "confirms": true,
+   "note": "No effect. Given by stomach tube."
+  },
+  {
+   "pmid": "37062432",
+   "doi": "10.1016/j.advnut.2023.04.004",
+   "how": "abstract",
+   "for": "Upper limit",
+   "confirms": true,
+   "note": "35 g young, 30 g older, no agency limit."
+  },
+  {
+   "pmid": "27934655",
+   "doi": "10.3945/jn.116.234930",
+   "how": "abstract",
+   "for": "Upper limit, older adults",
+   "confirms": true,
+   "note": "24.5 g for 70 kg as the cautious figure."
+  },
+  {
+   "pmid": "6694694",
+   "doi": "10.1056/NEJM198402233100802",
+   "how": "abstract",
+   "for": "Levodopa warning",
+   "confirms": true,
+   "note": "100 mg/kg reversed the effect, 9 patients in the study."
+  },
+  {
+   "pmid": "8255440",
+   "doi": "10.1212/wnl.43.12.2466",
+   "how": "abstract",
+   "for": "ALS warning",
+   "confirms": true,
+   "note": "24 vs 13 deaths, stopped early."
+  },
+  {
+   "pmid": "41542879",
+   "doi": "10.1002/14651858.CD001939.pub5",
+   "how": "abstract",
+   "for": "Liver caution",
+   "confirms": true,
+   "note": "Offered as the missing source."
+  },
+  {
+   "pmid": "32829751",
+   "doi": "10.1053/j.ajkd.2020.05.006",
+   "how": "abstract",
+   "for": "Kidney caution",
+   "confirms": true,
+   "note": "Offered as the missing source. Only the abstract, which covers protein intake in general."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/muscle-strength/studies, participants, studies_basis, counted_trials, grade_reason",
+   "now": {
+    "studies": 22,
+    "participants": 792,
+    "studies_basis": "Counted by hand: placebo-controlled trials of leucine alone, lasting a week or more, that measured maximum strength. No benefit in 17. A benefit in 3: Ispoglou 2011 (new lifters), English 2016 (bed rest) and Theis 2021 (cerebral palsy). Split in 2: Trabal 2015 (nursing home and day center residents) and Li 2026 (teen skiers).",
+    "grade_reason": "Of 22 trials, 17 found no extra strength. The best result for lifters came from 26 beginners, and three similar trials in beginners couldn't repeat it."
+   },
+   "should_be": {
+    "studies": 23,
+    "participants": 841,
+    "studies_basis": "Counted by hand: placebo-controlled trials of leucine alone, lasting a week or more, that measured maximum strength. No benefit in 18. A benefit in 3: Ispoglou 2011 (new lifters), English 2016 (bed rest) and Theis 2021 (cerebral palsy). Split in 2: Trabal 2015 (nursing home and day center residents) and Li 2026 (teen skiers).",
+    "add_to_counted_trials": {
+     "pmid": "42785008",
+     "who": "Chaves Santos 2027",
+     "result": "none"
+    },
+    "grade_reason": "Of 23 trials, 18 found no extra strength. The best result for lifters came from 26 beginners, and three similar trials in beginners couldn't repeat it."
+   },
+   "why": "A placebo-controlled trial of leucine alone, 49 people, was missed. Same grade.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "42785008",
+     "doi": "10.1016/j.nut.2026.113408",
+     "quote": "LEU supplementation had no significant effect on muscle strength in patients with cirrhosis."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/muscle-strength/effect_number",
+   "now": "Older adults, leucine alone, pooled: grip 1.23 kg (95% range -0.58 to 3.03), leg press -1.35 kg (-7.46 to 4.77). By hand count: 17 of 22 trials found no difference, 3 found a benefit and 2 were split.",
+   "should_be": "Older adults, leucine alone, newest pool: grip -0.4 kg (95% range -2.4 to 1.5, 3 trials) and thigh strength -0.7 kg (-2.6 to 1.3, 2 trials). Neither is clear. By hand count: 18 of 23 trials found no difference, 3 found a benefit and 2 were split.",
+   "why": "The newer pool includes the largest leucine-only trial. The older one doesn't. The count goes with c1.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "35174663",
+     "doi": "10.1002/jcsm.12934",
+     "quote": "−0.4 (−2.4, 1.5)"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/muscle-mass/effect_number",
+   "now": "Older adults, leucine alone, pooled: 0.03 kg of lean mass (95% range -0.51 to 0.57). By hand count: 17 of 24 trials found no difference, 4 found a benefit and 3 were split.",
+   "should_be": "Older adults, leucine alone, pooled: 0.03 kg of lean mass (95% range -0.51 to 0.57). A newer pool with the 12-month trial added (5 trials, 289 people) found no difference either. By hand count: 17 of 24 trials found no difference, 4 found a benefit and 3 were split.",
+   "why": "Same reason as c2.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "35174663",
+     "doi": "10.1002/jcsm.12934",
+     "quote": "−0.04 (−0.27 to 0.19)"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/physical-function/studies_basis and counted_trials (32230954)",
+   "now": "Counted by hand: placebo-controlled trials of leucine alone in older adults that tested walking, standing up from a chair or balance. No benefit in 6. A benefit in 1: Martínez-Arnau 2020 (walking time). Split in 1: Trabal 2015 (one timed walking test better, others not).",
+   "should_be": {
+    "studies_basis": "Counted by hand: placebo-controlled trials of leucine alone in older adults that tested walking, standing up from a chair or balance. No benefit in 6. Split in 2: Martínez-Arnau 2020 (walking time better as a change from the start, not at the end) and Trabal 2015 (one timed walking test better, others not).",
+    "counted_trials_result": "split"
+   },
+   "why": "Only one of its two walking comparisons differed. Same grade.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "32230954",
+     "doi": "10.3390/nu12040932",
+     "quote": "walking time values were: leucine group: 8.27 ± 1.10 vs. placebo group: 9.92 ± 1.05; p = 0.285"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows/physical-function/counter_evidence",
+   "now": "Two small trials found something. In a Spanish nursing home trial, walking held steady with leucine and got slower with placebo. In 30 frail adults who also lifted, one stand-up-and-walk test improved, but balance and a short walk didn't, and only 11 people finished.",
+   "should_be": "Two small trials found something. In a Spanish nursing home trial, walking held steady with leucine and got slower with placebo. In 30 frail adults who also lifted, one stand-up-and-walk test improved, but balance and a short walk didn't, and only 11 people finished. A 2025 review of 11 studies in older adults with muscle loss found slightly faster walking (0.05 m/s), but it counted protein drinks too. In the studies without added vitamin D, the gain wasn't clear.",
+   "why": "The newest review leans the other way and the visitor should know why it doesn't change the grade. Add 40805998 to counter_sources.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "40805998",
+     "doi": "10.3390/nu17152413",
+     "quote": "When vitamin D was not combined with leucine, there was no significant difference between the leucine group and the control group (p = 0.18, mean difference = 0.05)"
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "where": "safety/sources",
+   "now": "no source for the kidney or liver disease caution",
+   "should_be": "Add 41542879 (liver) and 32829751 (kidney). Wording stays.",
+   "why": "Every warning needs an opened source.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "41542879",
+     "doi": "10.1002/14651858.CD001939.pub5",
+     "quote": "Nausea and diarrhoea, considered as serious adverse events, occurred in 58 of 477 (12%) participants in the BCAAs group and 16 of 538 (3%) participants in the control intervention group (diets)."
+    },
+    {
+     "pmid": "32829751",
+     "doi": "10.1053/j.ajkd.2020.05.006",
+     "quote": "The updated guideline statements focus on 6 primary areas: nutritional assessment, medical nutrition therapy (MNT), dietary protein and energy intake, nutritional supplementation, micronutrients, and electrolytes."
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "where": "safety/side_effects",
+   "now": "Most trials reported no serious problems. The longest one, 12 months at 7.5 g a day in people over 70, saw about as many side effects as with placebo, though the leucine group rated their health slightly lower. Taste and tolerance are the main complaint: in one trial of frail adults, 7 of 15 quit because of it. In tiny one-day tests, doses above about 35 to 39 g a day raised ammonia in the blood.",
+   "should_be": "Most trials reported no serious problems. The longest one, 12 months at 7.5 g a day in people over 70, saw about as many side effects as with placebo, though the leucine group rated their health slightly lower. Taste and tolerance are the main complaint: in one trial of frail adults, 7 of 15 quit because of it, and 4 of 15 on placebo refused to take their full amount. In tiny one-day tests, doses above about 35 to 39 g a day raised ammonia in the blood.",
+   "why": "The placebo group had trouble too.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "25926725",
+     "doi": "10.2147/CIA.S75271",
+     "quote": "in CG, four subjects refused to take the established amount of supplement"
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "where": "forms/Leucine powder/what_we_know",
+   "now": "The plain version, and the same thing many trials used. It has a strong taste, so some trials hid it with flavoring. In a trial of frail adults around 84 years old, 7 of the 15 people given 10 g a day dropped out because they couldn't tolerate it.",
+   "should_be": "The plain version, and the same thing many trials used. It has a taste of its own, so one trial hid it with lemon-lime flavoring. In a trial of frail adults around 84 years old, 7 of the 15 people given 10 g a day dropped out because they couldn't tolerate it. On placebo, 4 of 15 refused to take their full amount.",
+   "why": "The source backs one trial and a 'characteristic' taste, not 'strong' or 'some trials'.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "25926725",
+     "doi": "10.2147/CIA.S75271",
+     "quote": "Both supplement and placebo were accompanied with a lemon and lime flavor"
+    },
+    {
+     "pmid": "25926725",
+     "doi": "10.2147/CIA.S75271",
+     "quote": "in CG, four subjects refused to take the established amount of supplement"
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "where": "rows/blood-glucose/groups (Healthy people, one dose with carbs)",
+   "now": "Three of four small lab tests found a lower blood sugar rise when about 7 to 10 g of leucine was taken with or before a sugary drink.",
+   "should_be": "Three small lab tests found a lower blood sugar rise when about 7 to 10 g of leucine was taken with or before a sugary drink. In two of them it went in through a stomach tube.",
+   "why": "Only three tests are cited, so 'three of four' can't be checked. If the author can name the fourth, keep the count and cite it.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "27655440",
+     "doi": "10.3945/ajcn.116.140640",
+     "quote": "leucine-10g decreased the blood glucose area under the curve (AUC) (P < 0.05)"
+    },
+    {
+     "pmid": "34064996",
+     "doi": "10.3390/nu13051613",
+     "quote": "either 10 g of leucine, 10 g of isoleucine, 10 g of valine or control, intragastrically, 30 min before a mixed-nutrient drink"
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "where": "myths/You need to hit a leucine threshold at every meal/reality",
+   "now": "It isn't that exact. A 2023 review of studies done after lifting found that more leucine went with a bigger muscle-building response in older adults, but not in younger ones, and it found no cutoff. A normal serving of meat, dairy, eggs or protein powder has plenty.",
+   "should_be": "It isn't that exact. A 2023 review of studies done after lifting found that more leucine went with a bigger muscle-building response in older adults, but not in younger ones, and it found no cutoff. A sports nutrition group suggests roughly 0.7 to 3 g of leucine in each serving of protein, along with the other essential amino acids.",
+   "why": "The food claim has no source. This is what the cited paper says.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "28642676",
+     "doi": "10.1186/s12970-017-0177-8",
+     "quote": "Acute protein doses should strive to contain 700-3000 mg of leucine and/or a higher relative leucine content, in addition to a balanced array of the essential amino acids (EAAs)."
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "SAFETY: no controlled safety trial of leucine in pregnancy or breastfeeding was ",
+   "verdict": "accept",
+   "note": "No trial in pregnancy found by me either. The page says so."
+  },
+  {
+   "line": "SAFETY: no trial of leucine together with insulin or diabetes pills was found. T",
+   "verdict": "accept",
+   "note": "I found none either. The page says so."
+  },
+  {
+   "line": "SAFETY: the ALS warning comes from BCAA trials, not leucine alone. The BCAA page",
+   "verdict": "accept",
+   "note": "The page names BCAAs, not leucine alone. 24 vs 13 deaths confirmed."
+  },
+  {
+   "line": "SAFETY: nothing longer than 12 months. In LACE (PMID 35174663) the leucine arm s",
+   "verdict": "settled",
+   "note": "Confirmed in the full text: EQ-5D -0.06 (-0.11 to -0.01), P = 0.03. The page mentions it."
+  },
+  {
+   "line": "All counts are by hand. Muscle Mass sits near the two-thirds line (17 of 24 none",
+   "verdict": "accept",
+   "note": "17 of 24 is 71%. Two pools in older adults and both trained-lifter trials are null, so 'none' holds."
+  },
+  {
+   "line": "Read in full: LACE, Hagele, Mobley, Trabal, Pathak, Martínez-Arnau, Pang (older ",
+   "verdict": "accept",
+   "note": "The abstract-only trials can't move a D by themselves."
+  },
+  {
+   "line": "Waldron 2018: the abstract names interactions for strength, jump and CK but not ",
+   "verdict": "accept",
+   "note": "Same reading from the abstracts. No grade depends on it."
+  },
+  {
+   "line": "Jacob is one trial in three papers (31149709, 33553232, 40926079). Funderburk 20",
+   "verdict": "settled",
+   "note": "Confirmed. Each is counted once."
+  },
+  {
+   "line": "Participants: Pang 2026 is entered as all 61 men, which includes its whey group.",
+   "verdict": "accept",
+   "note": "Participant totals are approximate. No grade depends on them."
+  },
+  {
+   "line": "Martínez-Arnau 2020 claims better walking and lean mass index in its abstract. T",
+   "verdict": "settled",
+   "note": "Confirmed in the full text. It should be counted as split for walking (c4)."
+  },
+  {
+   "line": "Li 2026: abstract says ankle strength rose with leucine, but in the table the le",
+   "verdict": "settled",
+   "note": "Split is fair. The paper's text and table don't fully agree."
+  },
+  {
+   "line": "Obradović 2020 tested pull-ups but the abstract gives no result for them, so it ",
+   "verdict": "accept",
+   "note": "Nothing in the abstract to count."
+  },
+  {
+   "line": "Left out of the counts: Pang 2026 in young men (43229373, four leucine doses, no",
+   "verdict": "accept",
+   "note": "Fair to leave out: no zero dose in one, no placebo in the others."
+  },
+  {
+   "line": "Komar 2015 and the Gielen 2021 umbrella review speak well of leucine in older ad",
+   "verdict": "matters",
+   "note": "Fair, but the newest such review, Huang 2025, should be shown to the visitor (c5)."
+  },
+  {
+   "line": "Appetite was left out: three single-dose lab studies (Ullrich 2016, Meyer-Gerspa",
+   "verdict": "accept",
+   "note": "Single-dose appetite studies don't support a row."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33323831/",
+   "would_settle": "What the 2021 corrigendum to de Andrade 2020 changed. PubMed Central sent no text.",
+   "matters": false
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32191600/",
+   "would_settle": "Full results of the 7-day bed rest trial",
+   "matters": false
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26718415/",
+   "would_settle": "Full results of the 14-day bed rest trial",
+   "matters": false
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34055154/",
+   "would_settle": "Reps and soreness numbers in Jacinto 2021",
+   "matters": false
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "partly",
+   "why": "Chaves Santos (49 people, no effect on strength) belongs in the count and is in. The final numbers are higher than proposed, 27 trials and 21 null, because the author's wider search added four more trials that I also opened.",
+   "evidence_pmids": [
+    "42785008",
+    "29772844",
+    "36259583",
+    "6399927"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "The newer pool in the 12-month trial reads grip -0.4 kg (-2.4 to 1.5) and thigh strength -0.7 kg (-2.6 to 1.3). Both are on the page, with the older pool beside them.",
+   "evidence_pmids": [
+    "35174663",
+    "35845777"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "The newer muscle pool (5 trials, 289 people, -0.04, -0.27 to 0.19) is on the page.",
+   "evidence_pmids": [
+    "35174663"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "Change in walking time p = 0.011, walking time at the end p = 0.285. Split is right and is in the file.",
+   "evidence_pmids": [
+    "32230954"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "Walking 0.05 m/s overall (p = 0.008), not clear without vitamin D (p = 0.18). The studies include protein drinks. The page says all of it.",
+   "evidence_pmids": [
+    "40805998"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "confirmed",
+   "why": "Both sources open and are listed under safety. The kidney guideline covers protein in general, not leucine.",
+   "evidence_pmids": [
+    "41542879",
+    "32829751"
+   ]
+  },
+  {
+   "id": "c7",
+   "verdict": "confirmed",
+   "why": "7 of 15 on leucine didn't tolerate it and 4 of 15 on placebo refused the set amount. Both are on the page.",
+   "evidence_pmids": [
+    "25926725"
+   ]
+  },
+  {
+   "id": "c8",
+   "verdict": "confirmed",
+   "why": "The paper says 'characteristic taste' and one lemon-lime flavoring. The page now matches.",
+   "evidence_pmids": [
+    "25926725"
+   ]
+  },
+  {
+   "id": "c9",
+   "verdict": "partly",
+   "why": "The count was kept because the author named the fourth test, which found no effect of leucine on blood sugar. Two of the other three gave it into the stomach, as the page says.",
+   "evidence_pmids": [
+    "31689951",
+    "27655440",
+    "34064996",
+    "19013300"
+   ]
+  },
+  {
+   "id": "c10",
+   "verdict": "confirmed",
+   "why": "The position stand says 700 to 3000 mg of leucine per protein dose. The unsourced food line is gone.",
+   "evidence_pmids": [
+    "28642676",
+    "37537134"
+   ]
+  },
+  {
+   "id": "F1",
+   "verdict": "confirmed",
+   "why": "See c1.",
+   "evidence_pmids": [
+    "42785008"
+   ]
+  },
+  {
+   "id": "F2",
+   "verdict": "confirmed",
+   "why": "See c2 and c3.",
+   "evidence_pmids": [
+    "35174663",
+    "35845777"
+   ]
+  },
+  {
+   "id": "F3",
+   "verdict": "confirmed",
+   "why": "See c4.",
+   "evidence_pmids": [
+    "32230954"
+   ]
+  },
+  {
+   "id": "F4",
+   "verdict": "confirmed",
+   "why": "See c5. Also named under Muscle Strength.",
+   "evidence_pmids": [
+    "40805998"
+   ]
+  },
+  {
+   "id": "F5",
+   "verdict": "confirmed",
+   "why": "See c6.",
+   "evidence_pmids": [
+    "41542879",
+    "32829751"
+   ]
+  },
+  {
+   "id": "F6",
+   "verdict": "confirmed",
+   "why": "See c7 and c8.",
+   "evidence_pmids": [
+    "25926725"
+   ]
+  },
+  {
+   "id": "F7",
+   "verdict": "partly",
+   "why": "See c9.",
+   "evidence_pmids": [
+    "31689951"
+   ]
+  },
+  {
+   "id": "F8",
+   "verdict": "confirmed",
+   "why": "See c10.",
+   "evidence_pmids": [
+    "28642676"
+   ]
+  },
+  {
+   "id": "F9",
+   "verdict": "confirmed",
+   "why": "Arm muscle area P = 0.002, calf size P = 0.071 at 12 weeks. Split is fair, and Muscle Mass stays none (21 of 29).",
+   "evidence_pmids": [
+    "25926725"
+   ]
+  },
+  {
+   "id": "Endurance",
+   "verdict": "refused",
+   "why": "The move from D to C doesn't hold. The conference summary (Iwashita 2006) is fine to count and is a null. The C rested on calling Crowe 2006 a benefit, but its abstract only gives the leucine group's own gain and an unchanged placebo group, which the rubric counts as none. With English 2016 added the count is 0 benefit, 1 split, 4 none, so the effect is none and the grade is D. The blind reviewer also gave a D. Crowe's full text couldn't be opened; a clear win over placebo there would make it a C.",
+   "evidence_pmids": [
+    "16265600",
+    "41745577",
+    "32191600",
+    "26718415"
+   ]
+  },
+  {
+   "id": "s1",
+   "verdict": "confirmed",
+   "why": "Missed trial: English 2016 also measured peak fitness and found no group difference. Added to Endurance.",
+   "evidence_pmids": [
+    "26718415"
+   ]
+  },
+  {
+   "id": "s2",
+   "verdict": "confirmed",
+   "why": "Arentson-Lantz 2020: knee torque on one test fell more with leucine (24.8 against 16.3 Nm, P = 0.05). The page only said leucine didn't protect strength. Now stated. The grade stays D.",
+   "evidence_pmids": [
+    "32191600"
+   ]
+  },
+  {
+   "id": "grades",
+   "verdict": "confirmed",
+   "why": "No blind grade differs from the page in letter once Endurance is back at D. The page has no A, B, Caution or Harm row. Every other letter was worked out again from the rubric and holds.",
+   "evidence_pmids": [
+    "16265600"
+   ]
+  }
+ ]
+}

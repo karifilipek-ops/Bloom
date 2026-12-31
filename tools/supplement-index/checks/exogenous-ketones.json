@@ -1,0 +1,645 @@
+{
+ "slug": "exogenous-ketones",
+ "checked": "2026-12-31",
+ "retracted": [],
+ "opened": [
+  {
+   "pmid": null,
+   "doi": "10.3390/nu18244216",
+   "how": "full_text",
+   "for": "endurance",
+   "confirms": true,
+   "note": "-0.88% (-2.04 to 0.29) time trials; 1.22% (-4.28 to 7.04) to exhaustion; no dose link. MCT and multi-day use excluded."
+  },
+  {
+   "pmid": "42063954",
+   "doi": "10.3389/fnut.2026.1802531",
+   "how": "full_text",
+   "for": "cognition",
+   "confirms": true,
+   "note": "0.37 is the ester subgroup; 0.29 is mostly MCT oil trials and the page says it includes MCT. Company ties confirmed."
+  },
+  {
+   "pmid": "35380602",
+   "doi": "10.1093/advances/nmac036",
+   "how": "full_text",
+   "for": "blood-glucose",
+   "confirms": true,
+   "note": "First 100,000 of 136,607 characters read. Fasting glucose did not differ after prolonged use."
+  },
+  {
+   "pmid": "39190580",
+   "doi": "10.1113/EP091794",
+   "how": "full_text",
+   "for": "cognition",
+   "confirms": false,
+   "note": "6.8 answers a minute is right; 16 analyzed, not 23."
+  },
+  {
+   "pmid": "40035490",
+   "doi": "10.1152/ajpregu.00057.2024",
+   "how": "abstract",
+   "for": "cognition",
+   "confirms": false,
+   "note": "Missing null trial."
+  },
+  {
+   "pmid": "37991451",
+   "doi": "10.1152/ajpendo.00332.2023",
+   "how": "abstract",
+   "for": "blood-glucose",
+   "confirms": true,
+   "note": "14-day null right; its single-drink null is not shown."
+  },
+  {
+   "pmid": "41305632",
+   "doi": "10.3390/nu17223582",
+   "how": "full_text",
+   "for": "body-weight, body-fat",
+   "confirms": true,
+   "note": "-3.05 kg against -1.51 kg, group by time p=0.09."
+  },
+  {
+   "pmid": "36714318",
+   "doi": "10.3389/fphys.2022.1063956",
+   "how": "full_text",
+   "for": "body-weight, body-fat",
+   "confirms": true,
+   "note": "3.2 against 3.8 kg; fat loss similar."
+  },
+  {
+   "pmid": "43119525",
+   "doi": "10.1016/j.ajcnut.2026.101547",
+   "how": "abstract",
+   "for": "body-fat",
+   "confirms": true,
+   "note": "Lactate and butanediol ester."
+  },
+  {
+   "pmid": "38145410",
+   "doi": "10.1080/19390211.2023.2289961",
+   "how": "abstract",
+   "for": "blood-pressure, heart-rate",
+   "confirms": true,
+   "note": "All pooled figures match."
+  },
+  {
+   "pmid": "37259248",
+   "doi": "10.1249/MSS.0000000000003231",
+   "how": "full_text",
+   "for": "sleep-quality",
+   "confirms": true,
+   "note": "94.5% against 91.5%, about 17 minutes."
+  },
+  {
+   "pmid": "42958814",
+   "doi": "10.1080/02640414.2026.2750608",
+   "how": "abstract",
+   "for": "recovery",
+   "confirms": true,
+   "note": "0.39 (-0.29 to 1.07)."
+  },
+  {
+   "pmid": "29105987",
+   "doi": "10.1002/oby.22051",
+   "how": "full_text",
+   "for": "appetite",
+   "confirms": true,
+   "note": "About 50% lower for 1.5 to 4 hours."
+  },
+  {
+   "pmid": "33553236",
+   "doi": "10.3389/fnut.2020.626480",
+   "how": "full_text",
+   "for": "appetite",
+   "confirms": true,
+   "note": "964 against 997 kcal."
+  },
+  {
+   "pmid": "29109686",
+   "doi": "10.3389/fphys.2017.00806",
+   "how": "full_text",
+   "for": "anti-doping",
+   "confirms": true,
+   "note": "Supports the 2017 statement only."
+  },
+  {
+   "pmid": "40139871",
+   "doi": "10.1016/j.jacbts.2024.10.014",
+   "how": "full_text",
+   "for": "safety: SGLT2",
+   "confirms": true,
+   "note": "Open label, 20 people, single drink; type 1 diabetes excluded."
+  },
+  {
+   "pmid": "40043832",
+   "doi": "10.1016/j.cardfail.2025.01.028",
+   "how": "full_text",
+   "for": "safety: type 1 and SGLT2",
+   "confirms": true,
+   "note": "Best available source for the warning."
+  },
+  {
+   "pmid": "40349325",
+   "doi": "10.1113/JP287320",
+   "how": "abstract",
+   "for": "safety: brain blood flow",
+   "confirms": true,
+   "note": "10.6%, 14.6% and 19.1%."
+  }
+ ],
+ "changes": [
+  {
+   "id": "C1",
+   "where": "cognition: studies, and every '33' in studies_basis, why and counter_evidence",
+   "now": "33 trials; 14 found nothing",
+   "should_be": "34 trials; 15 found nothing (9 helped, 10 split)",
+   "why": "McClure 2025 was missed.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "40035490",
+     "doi": "10.1152/ajpregu.00057.2024",
+     "quote": "There were no differences between conditions for blood gases, respiratory gas exchange, blood pressure, or cognitive performance."
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "where": "cognition: participants",
+   "now": "968",
+   "should_be": "981",
+   "why": "Minus 7 who dropped out of McClure 2024, plus 20 in McClure 2025.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "39190580",
+     "doi": "10.1113/EP091794",
+     "quote": "Data analyses were thus performed based on the n = 16 participants who completed both experimental visits."
+    },
+    {
+     "pmid": "40035490",
+     "doi": "10.1152/ajpregu.00057.2024",
+     "quote": "There were no differences between conditions for blood gases, respiratory gas exchange, blood pressure, or cognitive performance."
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "where": "cognition: counted_trials",
+   "now": "McClure 2024, 23 men, severe low oxygen",
+   "should_be": "McClure 2024, 16 men, severe low oxygen; and add 40035490, McClure 2025, 20 adults at rest, ester or salts = none",
+   "why": "Analyzed number, and the missing trial.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "39190580",
+     "doi": "10.1113/EP091794",
+     "quote": "Data analyses were thus performed based on the n = 16 participants who completed both experimental visits."
+    },
+    {
+     "pmid": "40035490",
+     "doi": "10.1152/ajpregu.00057.2024",
+     "quote": "There were no differences between conditions for blood gases, respiratory gas exchange, blood pressure, or cognitive performance."
+    }
+   ]
+  },
+  {
+   "id": "C4",
+   "where": "cognition: groups [Ketone salts]",
+   "now": "Two trials in college-aged men found nothing.",
+   "should_be": "Three trials in young adults found nothing. Two longer ones, in patients with fatigue and in dieters, helped on some tests only.",
+   "why": "The row's own list has two split salt trials.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "40035490",
+     "doi": "10.1152/ajpregu.00057.2024",
+     "quote": "There were no differences between conditions for blood gases, respiratory gas exchange, blood pressure, or cognitive performance."
+    },
+    {
+     "pmid": "36248655",
+     "doi": "10.3389/fnins.2022.971144",
+     "quote": "Performance in the math processing and go/no-go cognitive tests were lower for KD + PL and LFD participants, respectively, compared to KD + KS."
+    }
+   ]
+  },
+  {
+   "id": "C5",
+   "where": "safety: talk_to_clinician_first",
+   "now": "Don't take ketones without your doctor's OK if you have type 1 diabetes, use insulin or have ever had ketoacidosis.",
+   "should_be": "Don't take ketones without your doctor's OK if you have type 1 diabetes, use insulin, have ever had ketoacidosis, or take an SGLT2 drug (such as Farxiga, Jardiance or Invokana) for any reason. Stop them if you get sick or dehydrated, or have to fast for a procedure.",
+   "why": "The strongest line leaves out SGLT2 drugs and sick-day advice.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "40043832",
+     "doi": "10.1016/j.cardfail.2025.01.028",
+     "quote": "Patients who develop acute illness or severe dehydration should immediately cease all ketosisinducing practices (so-called sick-day management, which includes withholding exogenous ketones and SGLT2 inhibitors)."
+    },
+    {
+     "pmid": "40043832",
+     "doi": "10.1016/j.cardfail.2025.01.028",
+     "quote": "Hence, these patients should be strongly discouraged from initiating ketosisinducing practices, especially in the absence of close medical monitoring."
+    }
+   ]
+  },
+  {
+   "id": "C6",
+   "where": "safety: talk_to_clinician_first",
+   "now": "If you have diabetes, get emergency help for",
+   "should_be": "If you have diabetes or take one of those drugs, get emergency help for",
+   "why": "SGLT2 drugs are also used for heart failure.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "40139871",
+     "doi": "10.1016/j.jacbts.2024.10.014",
+     "quote": "In particular, there are theoretical concerns of co-administration with SGLT2i, given their own risk for ketoacidosis."
+    }
+   ]
+  },
+  {
+   "id": "C7",
+   "where": "safety: interactions",
+   "now": "Adding ketones on top hasn't been properly tested, so ask your doctor first.",
+   "should_be": "Adding ketones on top has barely been tested. One early trial gave a single drink to 20 people with heart failure, 10 of them on these drugs, and saw no serious harm, but it was far too small to prove it's safe. Ask your doctor first.",
+   "why": "A first trial of the pair exists.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "40139871",
+     "doi": "10.1016/j.jacbts.2024.10.014",
+     "quote": "No gastrointestinal adverse effects were reported, nor were serious adverse events observed."
+    }
+   ]
+  },
+  {
+   "id": "C8",
+   "where": "blood-glucose: groups, new line after [Type 2 diabetes, one drink]",
+   "now": "(missing)",
+   "should_be": "[Type 2 diabetes, one drink on an empty stomach] No drop in blood sugar.",
+   "why": "The null single-drink result in the same people is left out.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "37991451",
+     "doi": "10.1152/ajpendo.00332.2023",
+     "quote": "acute or repeated ketone monoester ingestion in adults with T2D did not lower blood glucose when consumed acutely in a fasted state"
+    }
+   ]
+  },
+  {
+   "id": "C9",
+   "where": "blood-glucose: studies_basis",
+   "now": "The 43 trials and 586 people in a 2022 review, nearly all of a single drink.",
+   "should_be": "The 43 trials and 586 people in a 2022 review, nearly all of a single drink. Not all were randomized: 36 of its 58 comparisons were, and the blood sugar figure comes from the 33 that had a comparison drink.",
+   "why": "Reads as 43 controlled trials.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "35380602",
+     "doi": "10.1093/advances/nmac036",
+     "quote": "36 randomized and 22 nonrandomized comparisons"
+    }
+   ]
+  },
+  {
+   "id": "C10",
+   "where": "copy: summary",
+   "now": "Ketone drinks may sharpen thinking a little for an hour or two, but most trials found they don't make you faster.",
+   "should_be": "Ketone esters may sharpen thinking a little for an hour or two, but most trials found ketone drinks don't make you faster.",
+   "why": "The benefit is credited to esters only.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "31751935",
+     "doi": "10.1123/ijsnem.2019-0122",
+     "quote": "KSs are not effective aids for enhancing cognitive performance during a DSC"
+    }
+   ]
+  },
+  {
+   "id": "C11",
+   "where": "body-fat: verdict",
+   "now": "in 10 adults with obesity, 4 weeks of one version added some fat",
+   "should_be": "in 10 adults with obesity, 4 weeks of a drink combining ketones and lactate added some fat",
+   "why": "Different product.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "43119525",
+     "doi": "10.1016/j.ajcnut.2026.101547",
+     "quote": "is a new supplement that offers dual supplementation of lactate and βHB"
+    }
+   ]
+  },
+  {
+   "id": "C12",
+   "where": "cognition: source 39190580 funding_or_coi",
+   "now": "null",
+   "should_be": "One author held stock in ketone companies, including HVMN, whose ester was tested, and worked there when the study was planned.",
+   "why": "Declared in the paper.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "39190580",
+     "doi": "10.1113/EP091794",
+     "quote": "Brianna J. Stubbs has stock and stock options in companies that produce ketone products (H.V.M.N. Inc., Juvenescence Ltd, BHB Therapeutics Ltd, Selah Ltd)"
+    }
+   ]
+  },
+  {
+   "id": "C13",
+   "where": "power-output: source 36214993 type",
+   "now": "systematic review",
+   "should_be": "other",
+   "why": "PubMed lists it as a review.",
+   "kind": "source",
+   "evidence": []
+  }
+ ],
+ "unsure": [
+  {
+   "line": "The full text of the December 2026 performance review (doi 10.3390/nu18244216) c",
+   "verdict": "settled",
+   "note": "I read the full text. The page's figures and the no-dose-link statement match it."
+  },
+  {
+   "line": "The correction to Katsuya 2023 (PMID 37940581) and the erratum to Nijssen 2026 (",
+   "verdict": "accept",
+   "note": "Neither text can be read. Both papers are used cautiously, and no grade rests on them alone."
+  },
+  {
+   "line": "FDA pages, UCI and NIH ODS could not be opened, so no US safety letter or cyclin",
+   "verdict": "matters",
+   "note": "The anti-doping and SGLT2 lines would be stronger with official pages. The SGLT2 part can be sourced from PMID 40043832."
+  },
+  {
+   "line": "Vestergaard 2021 is counted as less hunger from its title and conclusion; the sc",
+   "verdict": "accept",
+   "note": "The abstract's conclusion speaks of a suppressive effect on appetite scores. Moving it would leave Appetite mixed, C."
+  },
+  {
+   "line": "Blood Glucose: an expert might want a D, since weeks-long trials are mostly null",
+   "verdict": "settled",
+   "note": "C is right: a short-lived effect of one drink, unproven over weeks."
+  },
+  {
+   "line": "Cox 2016: size of the performance study (8 athletes) and the result come from a ",
+   "verdict": "accept",
+   "note": "Matches what later papers say, and it is one trial of 45."
+  },
+  {
+   "line": "Holm 2023 (PMID 36867127), an ester letter titled 'decreases appetite in healthy",
+   "verdict": "accept",
+   "note": "No abstract, and it shares authors with Vestergaard 2021, so it may be the same men. Appetite stays C either way."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.wada-ama.org/en/prohibited-list",
+   "would_settle": "whether the 2027 list or monitoring program names ketones (page came back empty)",
+   "matters": true
+  },
+  {
+   "url": "https://www.usada.org/spirit-of-sport/ketones-frequently-asked-questions/",
+   "would_settle": "a current US anti-doping statement on ketones",
+   "matters": true
+  },
+  {
+   "url": "https://www.uci.org/pressrelease/uci-declaration-concerning-the-use-of-ketone-supplements-by-cyclists/i4RNiOalWYxGqYtQ6h2rt",
+   "would_settle": "the UCI's advice to riders",
+   "matters": true
+  },
+  {
+   "url": "https://www.cyclingnews.com/news/wada-says-ketones-do-not-meet-criteria-to-be-prohibited",
+   "would_settle": "WADA's quoted position",
+   "matters": false
+  }
+ ],
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "C1",
+   "verdict": "confirmed",
+   "why": "McClure 2025 abstract: 20 people, no difference in thinking tests. The list now holds 34 trials: 9 helped, 10 split, 15 none.",
+   "evidence_pmids": [
+    "40035490"
+   ]
+  },
+  {
+   "id": "C2",
+   "verdict": "confirmed",
+   "why": "The list adds up to 981 people, with one trial giving no number.",
+   "evidence_pmids": [
+    "39190580",
+    "40035490"
+   ]
+  },
+  {
+   "id": "C3",
+   "verdict": "confirmed",
+   "why": "16 men were analyzed in McClure 2024; McClure 2025 is listed as none.",
+   "evidence_pmids": [
+    "39190580",
+    "40035490"
+   ]
+  },
+  {
+   "id": "C4",
+   "verdict": "confirmed",
+   "why": "Salt trials: 3 null, 2 split. All opened as abstracts.",
+   "evidence_pmids": [
+    "39575959",
+    "36248655",
+    "40035490"
+   ]
+  },
+  {
+   "id": "C5",
+   "verdict": "confirmed",
+   "why": "Type 1 diabetes and SGLT2 drugs open the first safety line. The review supports it as a precaution under a doctor, which is what the line says.",
+   "evidence_pmids": [
+    "40043832"
+   ]
+  },
+  {
+   "id": "C6",
+   "verdict": "confirmed",
+   "why": "In the data. The drugs are also used for heart failure.",
+   "evidence_pmids": [
+    "40139871"
+   ]
+  },
+  {
+   "id": "C7",
+   "verdict": "confirmed",
+   "why": "20 people with heart failure, one ester drink, 10 on SGLT2 drugs, no serious events, type 1 left out.",
+   "evidence_pmids": [
+    "40139871"
+   ]
+  },
+  {
+   "id": "C8",
+   "verdict": "confirmed",
+   "why": "18 people with type 2 diabetes, one drink on an empty stomach, no drop.",
+   "evidence_pmids": [
+    "37991451"
+   ]
+  },
+  {
+   "id": "C9",
+   "verdict": "confirmed",
+   "why": "43 trials, 586 people, randomized and not, confirmed in the abstract. I could not open the full text, so 36 of 58 and 33 rest on the reviewer and the fixer.",
+   "evidence_pmids": [
+    "35380602"
+   ]
+  },
+  {
+   "id": "C10",
+   "verdict": "confirmed",
+   "why": "The pooled gain is for esters only.",
+   "evidence_pmids": [
+    "42063954"
+   ]
+  },
+  {
+   "id": "C11",
+   "verdict": "confirmed",
+   "why": "The drink is a lactate and butanediol ester.",
+   "evidence_pmids": [
+    "43119525"
+   ]
+  },
+  {
+   "id": "C12",
+   "verdict": "confirmed",
+   "why": "Field filled as the paper declares.",
+   "evidence_pmids": [
+    "39190580"
+   ]
+  },
+  {
+   "id": "C13",
+   "verdict": "confirmed",
+   "why": "PubMed does not list it as a systematic review.",
+   "evidence_pmids": [
+    "36214993"
+   ]
+  },
+  {
+   "id": "F1",
+   "verdict": "confirmed",
+   "why": "Fixed in the data. See C1 to C3.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F2",
+   "verdict": "confirmed",
+   "why": "Fixed in the data. See C4.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F3",
+   "verdict": "confirmed",
+   "why": "Fixed in the data. See C5 to C7.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F4",
+   "verdict": "confirmed",
+   "why": "Fixed in the data. See C8.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F5",
+   "verdict": "confirmed",
+   "why": "Fixed in the data. See C9.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F7",
+   "verdict": "confirmed",
+   "why": "Fixed in the data. See C10.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F8",
+   "verdict": "confirmed",
+   "why": "Fixed in the data. See C11.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F9",
+   "verdict": "confirmed",
+   "why": "Fixed in the data. See C12.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F10",
+   "verdict": "confirmed",
+   "why": "Fixed in the data. See C13.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F6",
+   "verdict": "partly",
+   "why": "The wording is honest: a 2017 paper about 2017, nothing about today, check the current list. The WADA page was empty again and UCI and USADA are blocked, so 2027 status stays open.",
+   "evidence_pmids": [
+    "29109686"
+   ]
+  },
+  {
+   "id": "F11",
+   "verdict": "confirmed",
+   "why": "Now reads mostly healthy people.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "blind: Sleep Quality D",
+   "verdict": "refused",
+   "why": "C holds. The reviewer's sixth trial was a 5-man subgroup. A real sixth trial turned up (S1): now 1 better, 2 split, 3 none, which is mixed with low consistency.",
+   "evidence_pmids": [
+    "42937137",
+    "42841497"
+   ]
+  },
+  {
+   "id": "S1",
+   "verdict": "confirmed",
+   "why": "New: a missed 7-week ester trial with sleep lab nights, 24 men. REM sleep held up, sleep efficiency and rated sleep did not differ. Added as split. It may share men with Robberechts 2026, which is not counted for sleep.",
+   "evidence_pmids": [
+    "42841497"
+   ]
+  },
+  {
+   "id": "S2",
+   "verdict": "confirmed",
+   "why": "New: the search log said no harm case existed. One does: type 2 diabetes, no SGLT2 drug, long fasts, keto diet and an ester three times a day, pH 6.81, two days in intensive care. Side effects and the clinician line now cover it. The SGLT2 warning is now called a precaution, because no such case was found.",
+   "evidence_pmids": [
+    "34295588",
+    "40043832"
+   ]
+  },
+  {
+   "id": "S3",
+   "verdict": "confirmed",
+   "why": "Form named where it was missing: Power Output, Body Fat, Migraines, Appetite, low oxygen group and the pooled figures. The low oxygen group had also left out a helpful trial and a split one.",
+   "evidence_pmids": [
+    "32407242",
+    "34503629",
+    "42560222",
+    "36714318"
+   ]
+  },
+  {
+   "id": "S4",
+   "verdict": "confirmed",
+   "why": "Three of four authors of the belly fat trial worked at Osaka Gas. Field filled in all three rows.",
+   "evidence_pmids": [
+    "37121721"
+   ]
+  }
+ ]
+}
