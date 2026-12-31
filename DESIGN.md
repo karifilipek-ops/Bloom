@@ -446,7 +446,7 @@ Depth comes from flat tonal layering (sky → island → paper) plus one kind of
 - **Diet chart:** [Calculator] weight against weeks, from today to the goal, with the fast and slow finish marked by date. It draws itself once; reduced motion shows it finished.
 - **Section:** [Calculator] Island fill, 1px Quiet Edge, 16px radius, 24px 20px padding, flat.
 - **Next up card:** [Calculator] a flat white card holding only the label "Next up:" and one small button that names what you get ("Get my protein target"). No heading or description (Tony, Dec 23). [Legacy] On the home-style island it is a lavender tile with a lip.
-- **Unanswered questions:** [Calculator] sex, workout hours, age range and goal start empty (`data-unset`). Calculate asks for the first one missing, top to bottom, with the form error. The Calorie Calculator still opens on Male.
+- **Unanswered questions:** [Calculator] sex, workout hours, age range and goal start empty (`data-unset`). Calculate asks for the first one missing, top to bottom, with the form error.
 - **Old answers:** [Calculator] changing any answer, the units included, hides the results until the button is pressed again. Switching units converts the numbers already typed; switching straight back restores them exactly. `calc.js` does both.
 - **Coming back:** [Calculator] Back, Forward or a refresh brings back every answer and the result, at once and where the visitor was. `calc.js` does it. Fiber stores nothing, so it starts over.
 - **Body fat slider:** [Calculator] starts at 20% for men and 28% for women, follows a change of sex, and stays put once it's set. `calc.js` does it.

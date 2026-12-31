@@ -50,8 +50,8 @@
       <div class="fields">
         <div class="field full half-seg">
           <span class="label">Sex</span>
-          <div class="seg" data-name="sex">
-            <button data-value="m" aria-pressed="true">Male</button>
+          <div class="seg" id="sex" data-name="sex" data-unset>
+            <button data-value="m">Male</button>
             <button data-value="f">Female</button>
           </div>
         </div>
@@ -266,7 +266,7 @@
       var B = Bloom;
       var bodyFat = B.bodyFat();
       var units = B.unitSystem(function () { if (shoe) renderSteps(); });
-      var sex = B.seg("sex", bodyFat.render);
+      var sex = B.seg("sex", function (v) { bodyFat.render(v || "m"); });
       // Workout hours: four tiles (0-1, 2-4, 5-6, 7-8+ hrs); each tile's value is the middle of its range.
       // Each weekly hour adds 1/32 of BMR a day (about 400 cal an hour at 185 lb, around what hard lifting measures).
       var hoursSeg = B.seg("hours");
@@ -509,8 +509,8 @@
         e.preventDefault();
         var u = units();
         var w = B.num("weight"), pct = bodyFat.value();
-        var noHours = w > 0 && !hoursSeg();
-        if (!B.error(form, !(w > 0) ? "Please enter your weight." : noHours ? "Please pick your weekly workout hours." : "", noHours ? "hours" : "weight")) return;
+        var ask = !sex() ? ["Please pick male or female.", "sex"] : !(w > 0) ? ["Please enter your weight.", "weight"] : !hoursSeg() ? ["Please pick your weekly workout hours.", "hours"] : ["", "weight"];
+        if (!B.error(form, ask[0], ask[1])) return;
 
         var lbm = w - w * pct * 0.01;                                   // in the units entered
         var lbmCoef = u === "metric" ? 21.61 : 9.82;

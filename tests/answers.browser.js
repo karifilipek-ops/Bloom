@@ -149,7 +149,7 @@ const PAGES = {
     },
     async "Nothing is answered for the visitor: each choice starts empty and is asked for in turn"() {
       const ASK = { sex: "Please pick male or female.", hours: "Please pick your weekly workout hours.", age: "Please pick your age range.", goal: "Please pick your goal." };
-      for (const [dir, names, typed] of [["protein-calculator-1", ["sex", "hours", "age", "goal"], { weight: "180" }], ["calorie-calculator-tdee", ["hours"], { weight: "180" }],
+      for (const [dir, names, typed] of [["protein-calculator-1", ["sex", "hours", "age", "goal"], { weight: "180" }], ["calorie-calculator-tdee", ["sex", "hours"], { weight: "180" }],
         ["vo2-max-calculator", ["sex"], { age: "30", rhr: "17" }], ["how-long-should-i-diet-calculator", ["sex"], { weight: "200", goal: "15" }], ["muscle-gain-potential-calculator", ["sex"], PAGES["muscle-gain-potential-calculator"].fill]]) {
         const p = await open(dir, 390, BASE, true), seg = (n) => `#form .seg[data-name="${n}"]`;
         for (const n of names) eq(await p.locator(seg(n) + ' button[aria-pressed="true"]').count(), 0, `${dir}: ${n} starts empty`);
