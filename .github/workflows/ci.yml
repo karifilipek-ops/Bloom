@@ -108,7 +108,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [members, flows, tools, habits, launch]
+        shard: [members, weight, flows, tools, site, photos, habits, pages, launch]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

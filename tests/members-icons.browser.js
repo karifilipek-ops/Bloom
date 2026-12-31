@@ -15,7 +15,7 @@
 // Before P12 the rows drew 8x8 and 12x12 pixel glyphs (profile.js STAT_IC, PEN_IC, GOAL_IC, BOOK_IC, SAVE_IC,
 // body-entry.js CAMERA and RULER, members.js ICON.weight, lock and gear) and Your stats came first.
 // Synthetic data on the in-memory stand-in (tests/members-harness.js). Needs the site served on BASE.
-// Run: node tests/members-icons.browser.js   (shard 'members' in tests/run-browser.js)
+// Run: node tests/members-icons.browser.js   (shard 'weight' in tests/run-browser.js)
 "use strict";
 const { chromium } = require("playwright");
 const { member } = require("./members-harness");
