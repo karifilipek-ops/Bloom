@@ -1,13 +1,13 @@
 {
  "slug": "ginger",
  "reviewed": "2026-12-31",
- "visitor_conclusion": "",
+ "visitor_conclusion": "Ginger is worth trying for morning sickness (ask first) and period cramps, may help nausea after surgery, and isn't worth it for travel sickness, weight loss or training. Never mix it with blood thinners without a doctor.",
  "right_conclusion": true,
  "blind_note": "The job message named two of our grades (Nausea B, Period Pain B moderate) before grading, so those two were not fully blind.",
  "blind_grades": [
   {
    "claim": "Nausea",
-   "ours": null,
+   "ours": "B",
    "mine": "B",
    "my_effect": "small benefit, moderate consistency: clear for nausea in pregnancy, modest after surgery, recent chemotherapy pools null, 2026 motion sickness review says it does not prevent it",
    "my_studies": "60+ (no single review covers every cause)",
@@ -15,7 +15,7 @@
   },
   {
    "claim": "Period Pain",
-   "ours": null,
+   "ours": "B",
    "mine": "B",
    "my_effect": "moderate to large (about 1.5 to 2.9 points out of 10), high scatter",
    "my_studies": "7+ against placebo",
@@ -23,15 +23,15 @@
   },
   {
    "claim": "Joint Pain",
-   "ours": null,
+   "ours": "C",
    "mine": "B",
    "my_effect": "small (about 8 points out of 100, SMD -0.30)",
    "my_studies": "6+",
-   "why_if_different": null
+   "why_if_different": "I graded on Bartels 2015 and Araya-Quintanilla 2020. A November 2026 review (Bowden, 5 trials, 436 people) found no clear pain benefit: SMD -0.74 (-2.07 to 0.58). Our C is right."
   },
   {
    "claim": "Indigestion",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small, two positive symptom trials of special extracts, two small null ones",
    "my_studies": "4",
@@ -39,39 +39,39 @@
   },
   {
    "claim": "Blood Glucose",
-   "ours": null,
+   "ours": "C",
    "mine": "B",
    "my_effect": "small to moderate in type 2 diabetes, 14 to 16 mg/dL",
    "my_studies": "about 9 to 13",
-   "why_if_different": null
+   "why_if_different": "Two reviews in type 2 diabetes found no clear change, so low consistency and our C are fair. The low-consistency rule and the high-blood-sugar rule both hold it at C."
   },
   {
    "claim": "Inflammation",
-   "ours": null,
+   "ours": "C",
    "mine": "B",
    "my_effect": "moderate (CRP -0.86 mg/L), wide scatter",
    "my_studies": "count for CRP needs the full paper, 16+",
-   "why_if_different": null
+   "why_if_different": "Same number, different read of scatter. The authors themselves ask for caution over high heterogeneity. Our C is fair."
   },
   {
    "claim": "Blood Pressure",
-   "ours": null,
+   "ours": "C",
    "mine": "B",
    "my_effect": "small to moderate (-2.7 to -5.0 mmHg), borderline C because the diabetes pool is only -1.6",
    "my_studies": "12",
-   "why_if_different": null
+   "why_if_different": "The diabetes pool (-1.62) falls under the 2-point line and one 2026 review was not clear, so low consistency and C follow the rubric."
   },
   {
    "claim": "Body Weight",
-   "ours": null,
+   "ours": "D",
    "mine": "C",
    "my_effect": "mixed: 27-trial pool -1.5 kg, newer 36-trial pool no change",
    "my_studies": "27+",
-   "why_if_different": null
+   "why_if_different": "The rubric keeps 'none' for when every pooled result is unclear or about two thirds of trials found nothing. Rafieipour 2024 is clear at -1.52 kg, so by the letter this is 'mixed', C. See F6."
   },
   {
    "claim": "Muscle Soreness",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed: two positive (Black 2010), several null",
    "my_studies": "6+",
@@ -79,7 +79,7 @@
   },
   {
    "claim": "Endurance",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": "4",
@@ -87,7 +87,7 @@
   },
   {
    "claim": "LDL Cholesterol",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "about 5 mg/dL, on the trivial line, reviews split",
    "my_studies": "20+",
@@ -95,23 +95,23 @@
   },
   {
    "claim": "Triglycerides",
-   "ours": null,
+   "ours": "C",
    "mine": "B",
    "my_effect": "small, 12 to 17 mg/dL, moderate consistency",
    "my_studies": "20+",
-   "why_if_different": null
+   "why_if_different": "The diabetes reviews disagree with each other. Our C is fair."
   },
   {
    "claim": "Migraines",
-   "ours": null,
+   "ours": "D",
    "mine": "C",
    "my_effect": "too few trials of ginger alone against placebo",
    "my_studies": "3 to 5",
-   "why_if_different": null
+   "why_if_different": "Our count stops at 2 trials. Atkins 2026 also pools two add-on prevention trials that favored ginger. That is a split, so C. See F3."
   },
   {
    "claim": "IBS Symptoms",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too little research, one null pilot",
    "my_studies": "1",
@@ -119,7 +119,7 @@
   },
   {
    "claim": "Metabolic Rate",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": "4",
@@ -127,22 +127,195 @@
   },
   {
    "claim": "Milk Supply",
-   "ours": null,
+   "ours": "D",
    "mine": "C",
    "my_effect": "mixed: works after vaginal birth, not after C-section",
    "my_studies": "2",
-   "why_if_different": null
+   "why_if_different": "Two small trials, and the helpful one had faded by day 7. Our D is fair."
   },
   {
    "claim": "Bleeding",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "case reports and one cohort signal with blood thinners, platelet trials split",
    "my_studies": "8 platelet trials, none on bleeding itself",
    "why_if_different": null
   }
  ],
- "findings": [],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "safety.talk_to_clinician_first",
+   "problem": "Missing warning: gallstones. The page says nothing, and the note under `unsure` says no indexed source was opened.",
+   "fix": "Add \"gallstones\" to the ask-first list. Citable: Shawahna 2017 (opened, full text) lists the warning that ginger may stimulate bile and should be avoided by people with a history of gallstones. It is an expert-consensus item written for pregnant women, not trial evidence. For balance, 1,200 mg did not change gallbladder emptying in 19 healthy men (Chuah 2011), so say \"ask first\", not \"causes attacks\".",
+   "evidence_pmids": [
+    "28390419",
+    "22148111"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "safety.talk_to_clinician_first (pregnancy)",
+   "problem": "One-sided safety. It says a Norwegian study found no added risk of stillbirth, but leaves out Choi 2015: 159 Korean women given dried ginger had more stillbirths than 306 controls (OR 7.8, 95% CI 0.9 to 70.3, borderline). The authors say doses varied, other herbs were taken too, and it needs confirming.",
+   "fix": "Add one sentence: a smaller Korean study saw more stillbirths, but the women also took other herbs, so it is not settled.",
+   "evidence_pmids": [
+    "25093607",
+    "22706624"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "high",
+   "where": "rows.Migraines",
+   "problem": "The row is D on 2 trials and says \"a 2026 review says the same\". That review (Atkins 2026) also pooled 2 prevention trials, 183 people, where ginger added to a preventive drug beat the drug alone on pain at 3 months: -3.18 (-3.94 to -2.42), low certainty. The page never mentions it.",
+   "fix": "Add the add-on prevention result. The evidence is then split (attack trial and add-on trials helped, prevention alone did not), which is mixed, C. Keep the line that the review calls it too uncertain.",
+   "evidence_pmids": [
+    "42601183",
+    "31398997",
+    "29768938"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "rows.Joint Pain",
+   "problem": "The newest review is missing, and it changes the story. Bowden 2026 (5 trials, 436 people) found no clear pain benefit: SMD -0.74 (-2.07 to 0.58), very low certainty. The page says \"Pooled reviews show a small drop in pain\".",
+   "fix": "Cite it in counter_evidence and change the grade reason to \"older pooled reviews show a small drop, the newest does not\". C stays.",
+   "evidence_pmids": [
+    "43214720",
+    "25300574",
+    "32214292"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "rows.Joint Pain.studies_basis",
+   "problem": "The count misses placebo trials of ginger alone. Zakeri 2011 (103 on ginger, 101 on placebo) is listed in two reviews; one of them says the pain drop against placebo was not statistically significant, though the authors call ginger effective. Haghighi 2005/2006 (40 per group, ginger, ibuprofen, placebo) was seen only as a search extract reporting ginger beat placebo.",
+   "fix": "Set studies_min to true, or add Zakeri 2011 \"(from a review)\" and open Haghighi. Then rewrite \"Three of the five trials\".",
+   "evidence_pmids": [
+    "38474869",
+    "41126953"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "rows.Body Weight",
+   "problem": "\"None\" does not meet the rubric wording: one of the four pooled reviews is clear (-1.52 kg, 0.66 to 2.37), and no source shows two thirds of trials were null. By the letter it is mixed, C.",
+   "fix": "Lead to decide. Either move to mixed, C, or keep D with a stated reason. The advice not to buy it for weight loss holds either way.",
+   "evidence_pmids": [
+    "38261398",
+    "41101746"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "missing row: Body Fat",
+   "problem": "Body Fat is its own claim on other pages, and body fat percentage counts for it. Two 2025 to 2026 reviews found a clear drop: 1.49 points (Rjabi 2025) and 1.44 points in type 2 diabetes (Keshavarz 2026). Here it is one line inside Body Weight.",
+   "fix": "Add a Body Fat row, or say why not. The trial count for body fat needs the full papers.",
+   "evidence_pmids": [
+    "41101746",
+    "42968062"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "rows.Inflammation, Body Weight, LDL Cholesterol, Triglycerides (studies)",
+   "problem": "29, 36, 26 and 26 are whole-review totals. The rubric says never to use the whole review's total. The page admits this for CRP and weight, but not for blood fats.",
+   "fix": "Get the per-outcome counts from Rjabi 2025 and Asghari-Jafarabadi 2022 full text. The 2026 umbrella review gives people per outcome, not trials.",
+   "evidence_pmids": [
+    "41123858",
+    "41101746",
+    "36165525",
+    "42178586"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "rows.Nausea (Travel) and myth 1",
+   "problem": "\"Only 1 of 5 placebo trials\" leaves out Mowrey and Clayson 1982, a controlled trial with placebo and dimenhydrinate arms that reviews describe as favoring ginger. A 2026 journal paper titled \"Evidence that ginger does not prevent motion sickness in adults\" (Abukmail) is also uncited.",
+   "fix": "Say \"of the 5 trials we counted\", and note the 1982 trial. Add Abukmail 2026 once its text can be read. The conclusion stands.",
+   "evidence_pmids": [
+    "6121968",
+    "42400873"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "medium",
+   "where": "rows.Nausea.counted_trials",
+   "problem": "Two trials do not fit the count. Konmun 2017 tested isolated 6-gingerol, not ginger, and its main result was no vomiting or rescue medicine. Nocerino 2021 measured vomiting in children. Dropping them leaves 58, still a B.",
+   "fix": "Drop Konmun and Nocerino, or say in studies_basis that vomiting-only trials are included. Fix the \"kids with a stomach bug\" line: it was vomiting, not nausea.",
+   "evidence_pmids": [
+    "28349496",
+    "34018223"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "medium",
+   "where": "copy/ginger.json summary",
+   "problem": "It leads with morning sickness and has no pregnancy caution, while official bodies disagree on supplements.",
+   "fix": "Use the dose_note or summary to add \"Pregnant? Ask your doctor or midwife before taking capsules.\"",
+   "evidence_pmids": [
+    "29614764",
+    "30611269"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "medium",
+   "where": "safety (pregnancy, official advice)",
+   "problem": "The page tells pregnant women to ask first, which is right, but does not say that official advice conflicts.",
+   "fix": "Add: \"Official advice differs by country, and some advise against ginger supplements in pregnancy.\" Citable: Stanisiere 2018 (allowed in France and Belgium, barred in Finland and Russia; authors work for a supplement company) and Volqvartz 2019 (Danish food authority does not recommend ginger supplements).",
+   "evidence_pmids": [
+    "29614764",
+    "30611269"
+   ]
+  },
+  {
+   "id": "F13",
+   "severity": "low",
+   "where": "rows.Period Pain",
+   "problem": "The floor of 6 is fair, but Abadi 2020 (placebo-controlled, 70 per group) is missing. A review gives its result for days in pain only: 1.61 vs 2.12, p = 0.052. \"Every placebo trial we found points the same way\" stays true, but not every one was clear.",
+   "fix": "Mention it in studies_basis. B, moderate stands.",
+   "evidence_pmids": [
+    "33842121"
+   ]
+  },
+  {
+   "id": "F14",
+   "severity": "low",
+   "where": "rows.Period Pain.groups (Heavy periods)",
+   "problem": "\"One trial\" of heavy bleeding is not the whole picture. A second placebo trial (Eshaghian 2019) found no difference between groups in the amount of bleeding.",
+   "fix": "Add: \"A second found no difference in the amount of bleeding.\"",
+   "evidence_pmids": [
+    "30670277",
+    "25298352"
+   ]
+  },
+  {
+   "id": "F15",
+   "severity": "low",
+   "where": "rows.Bleeding.effect_number",
+   "problem": "\"Survey of 171 people\" undersells the study. It was a prospective 16-week diary study.",
+   "fix": "Say \"A 16-week diary study of 171 people on warfarin\".",
+   "evidence_pmids": [
+    "17723077"
+   ]
+  }
+ ],
  "examine": [],
- "overall": {}
+ "overall": {
+  "accuracy": 7,
+  "clarity": 9,
+  "organization": 9,
+  "ready": "after fixes"
+ }
 }

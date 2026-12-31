@@ -1,150 +1,291 @@
 {
  "slug": "chromium",
  "reviewed": "2026-12-31",
+ "visitor_conclusion": "Most people can skip chromium. It may ease cravings a little, it may lower blood sugar in type 2 diabetes but trials disagree, it won't build muscle, and weight loss is 1 to 2 pounds. Don't go over 250 mcg a day, and ask a doctor first with kidney or liver disease or diabetes medicine.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Blood Glucose",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "moderate",
    "my_studies": 28,
-   "why_if_different": ""
+   "why_if_different": "Same letter. I used the 28 pooled trials, ours counts 26 by hand. I called the drop moderate with low consistency; ours says mixed."
   },
   {
    "claim": "Cravings",
-   "ours": null,
+   "ours": "C",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 3,
-   "why_if_different": ""
+   "why_if_different": "I read the first trial in full: only fatty-food cravings beat placebo, by 0.2 points. The second is a side finding. Two trials that disagree are too little research."
   },
   {
    "claim": "Insulin Sensitivity",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 20,
-   "why_if_different": ""
+   "why_if_different": "Same letter. Mine was an estimate; ours names 23, and one must go."
   },
   {
    "claim": "Body Weight",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "trivial",
    "my_studies": 19,
-   "why_if_different": ""
+   "why_if_different": "Same grade."
   },
   {
    "claim": "Body Fat",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "trivial",
    "my_studies": 12,
-   "why_if_different": ""
+   "why_if_different": "Same grade. I estimated 12 trials, ours lists 20."
   },
   {
    "claim": "Muscle Mass",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 9,
-   "why_if_different": ""
+   "why_if_different": "Same grade. I estimated 9 trials, ours lists 15."
   },
   {
    "claim": "Muscle Strength",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 8,
-   "why_if_different": ""
+   "why_if_different": "Same grade."
   },
   {
    "claim": "LDL Cholesterol",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 30,
-   "why_if_different": ""
+   "why_if_different": "Same grade. I estimated 30 trials, ours lists 29."
   },
   {
    "claim": "Triglycerides",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 30,
-   "why_if_different": ""
+   "why_if_different": "Same grade. I estimated 30 trials, ours lists 36."
   },
   {
    "claim": "HDL Cholesterol",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 30,
-   "why_if_different": ""
+   "why_if_different": "Same grade. I estimated 30 trials, ours lists 32."
   },
   {
    "claim": "Blood Pressure",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 11,
-   "why_if_different": ""
+   "why_if_different": "Same grade."
   },
   {
    "claim": "Inflammation",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small",
    "my_studies": 9,
-   "why_if_different": ""
+   "why_if_different": "Same grade. I estimated 9 trials, ours lists 11."
   },
   {
    "claim": "Depression Symptoms",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 3,
-   "why_if_different": ""
+   "why_if_different": "Same grade."
   },
   {
    "claim": "Cognition",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 1,
-   "why_if_different": ""
+   "why_if_different": "Same grade."
   },
   {
    "claim": "PCOS Symptoms",
-   "ours": null,
+   "ours": "D",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 7,
-   "why_if_different": ""
+   "why_if_different": "I read the pooled reviews (insulin, testosterone, ovulation) as mixed. Ours grades only periods and ovulation, with 2 trials that disagree. That scope is fair and the D follows, so no change asked."
   },
   {
    "claim": "Kidney Function",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "rare case reports",
    "my_studies": 4,
-   "why_if_different": ""
+   "why_if_different": "Same grade. I estimated 4 trials, ours lists 5."
   },
   {
    "claim": "Liver Injury",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "rare case report, trials clean",
    "my_studies": 4,
-   "why_if_different": ""
+   "why_if_different": "Same grade. I estimated 4 trials, ours lists 5."
   },
   {
    "claim": "Low Blood Sugar",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "unsettled signal with diabetes medicine",
    "my_studies": 0,
-   "why_if_different": ""
+   "why_if_different": "Same grade."
   }
- ]
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "rows/cravings, one_liner, copy summary",
+   "problem": "Wrong grade and a misleading line. The page says one trial cut fat cravings and one cut carb cravings, and leads with cravings as its best finding. Read in full, Anton 2008 shows carb, sweet and fast-food cravings falling on placebo too. Only fatty-food cravings beat placebo, by 0.2 points (P < 0.05, not the P < 0.0001 in its summary). The page also says no size exists. The second trial's win is a side item in 75 of 113 people whose main goals failed. The maker supplied the pills in the first trial, and the row doesn't say so.",
+   "fix": "D, too little research, as with PCOS on the same page. Say that carb and sweet cravings didn't beat placebo, give the 0.2 points, note the maker, and stop leading with cravings. See c1 to c8.",
+   "evidence_pmids": [
+    "18715218",
+    "16184071"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "rows/triglycerides, hdl-cholesterol, ldl-cholesterol, blood-glucose, blood-pressure",
+   "problem": "The newest and largest review, Wan 2023 (64 trials, 3,004 people), was read by the researcher and left off the page without a word. It found better triglycerides and HDL in all adults, and lower fasting sugar in people without diabetes. So 'the two broadest reviews find no clear drop', 'reviews of all adults find no clear change' and 'No benefit' at normal blood sugar aren't true as written.",
+   "fix": "Cite it in all five rows and say reviews disagree. Its text gives no sizes, so the letters stay for now. See c13 to c19.",
+   "evidence_pmids": [
+    "38938494"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "high",
+   "where": "rows/insulin-sensitivity, triglycerides, unsure",
+   "problem": "A PCOS trial under a formal expression of concern (Jamilian 2015) is counted as a win and cited as support. The page tells readers that flagged trials were left out, and the notes say this one carries no notice. PubMed shows the notice.",
+   "fix": "Take it out: 22 trials with 7 wins for insulin, 35 for triglycerides. Swap the source and correct the note. No letter changes. See c9 to c12.",
+   "evidence_pmids": [
+    "26279073",
+    "37334989"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "high",
+   "where": "rows/low-blood-sugar, safety/interactions",
+   "problem": "The page says the US National Institutes of Health warns about chromium with insulin or diabetes medicine. That was read only in search extracts, never on an opened page.",
+   "fix": "Rest the warning on papers that were opened: a 2004 review that warns of low blood sugar, and a trial where medicine doses fell. See c20, c21 and c23.",
+   "evidence_pmids": [
+    "14983576",
+    "11376359"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "rows/low-blood-sugar/plain_english",
+   "problem": "The row rests on two case reports known only by title. Neither title says the person took diabetes medicine, and the visible text doesn't admit this.",
+   "fix": "Say that only the titles could be read.",
+   "evidence_pmids": [
+    "9664781",
+    "20687403"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "rows/liver-injury, kidney-function (sources)",
+   "problem": "LiverTox is quoted as a read abstract under PMID 31644161. It was seen only in search extracts, and PubMed returns no record for that number. The Cerulli quote in the liver row is about kidneys.",
+   "fix": "Drop LiverTox from both rows and quote Cerulli's liver results.",
+   "evidence_pmids": [
+    "9562138"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "rows/kidney-function",
+   "problem": "'Three people whose kidneys failed while taking chromium picolinate' includes a man with one kidney who took a stimulant workout blend for 2 weeks.",
+   "fix": "Say so in the main text.",
+   "evidence_pmids": [
+    "16492795",
+    "9054292"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "safety/side_effects",
+   "problem": "Cochrane's safety result is missing: only 3 of 9 weight trials reported side effects, with serious events in 3 people on chromium and 1 on placebo. 'About as often as with placebo' comes from diabetes trials.",
+   "fix": "Add it and name which trials the placebo line is from.",
+   "evidence_pmids": [
+    "24293292"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "dosing/typical",
+   "problem": "'200 mcg a day stays under the 250 mcg a day limit' ignores that the European figure is for total chromium, food and other pills included.",
+   "fix": "Say the 250 counts everything.",
+   "evidence_pmids": [
+    "42004120"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "medium",
+   "where": "rows/hdl-cholesterol/plain_english",
+   "problem": "The visible text never says the small rise is found in type 2 diabetes, and it leads with one trial of 72 men on beta-blockers. Triglycerides and Blood Glucose do name diabetes clearly.",
+   "fix": "Lead with the diabetes finding.",
+   "evidence_pmids": [
+    "28677892",
+    "33813266"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "medium",
+   "where": "rows/inflammation, pcos-symptoms",
+   "problem": "The reviews behind the CRP number, and both PCOS reviews, cite Jamilian 2016, which is under an expression of concern. Readers of those rows aren't told.",
+   "fix": "Add one sentence to each. The type 2 diabetes pools don't cover PCOS trials.",
+   "evidence_pmids": [
+    "26613790",
+    "39671146",
+    "33321447",
+    "41067797",
+    "28929602"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "low",
+   "where": "rows/ldl-cholesterol/counter_evidence",
+   "problem": "'A 1990 crossover trial of 28 people also saw a drop' doesn't say that the drop was against the start, not against placebo.",
+   "fix": "Add 'compared with the start'.",
+   "evidence_pmids": [
+    "2408233"
+   ]
+  }
+ ],
+ "examine": [],
+ "overall": {
+  "accuracy": 7,
+  "clarity": 9,
+  "organization": 9,
+  "ready": "after fixes"
+ }
 }

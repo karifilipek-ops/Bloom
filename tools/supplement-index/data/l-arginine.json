@@ -1586,7 +1586,7 @@
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "Three reviews agree that it lowers blood pressure, by 4 to 6 points on the top number. It stays a B because the results vary a lot the drop is smaller when people wear a monitor all day, and it's unclear how long it lasts.",
+   "grade_reason": "Three reviews agree that it lowers blood pressure, by 4 to 6 points on the top number. It stays a B because the results vary a lot, the drop is smaller when people wear a monitor all day, and it's unclear how long it lasts.",
    "safety_label": null,
    "effect_number": "Top number -6.4 mmHg (95% CI -8.7 to -4.1), bottom number -2.6 (-3.9 to -1.4), 22 trials. Measured over 24 hours: -4.2 (-5.9 to -2.6), 5 trials, 202 people.",
    "real_life": "Something like 130 going to 125 within the first few weeks of daily use.",
@@ -2606,7 +2606,7 @@
    "effect": "mixed",
    "direction": "worsens",
    "studies": 3,
-   "studies_basis": "Counted by hand: the three placebo-controlled trials we found that gave arginine by mouth in the weeks after a heart attack. One (153 people) was stopped early because of deaths. One (792 people) found no clear difference in heart problems. One (110 finished) found better walking, and its summary doesn't mention deaths.",
+   "studies_basis": "Counted by hand: the three placebo-controlled trials we found that gave arginine by mouth for weeks or months after a heart attack. A 3-day trial of 22 people is left out. One (153 people) was stopped early because of deaths. One (792 people) found no clear difference in heart problems. One (110 finished) found better walking, and its summary doesn't mention deaths.",
    "counted_trials": [
     {
      "pmid": "16391217",
@@ -2653,7 +2653,7 @@
    ],
    "dose": "3.3 to 9 g a day",
    "duration": "3 weeks to 6 months",
-   "plain_english": "If you've had a heart attack, don't take arginine unless your heart doctor tells you to. Three trials have given it to people after one. In the longest, 6 people on arginine died and none on placebo. The two shorter ones looked fine, but they lasted a month or less. Healthy people weren't tested, so this doesn't mean it causes heart attacks.",
+   "plain_english": "If you've had a heart attack, don't take arginine unless your heart doctor tells you to. Three placebo trials have given it for weeks or months to people who'd had one. In the longest, 6 people on arginine died and none on placebo. The two shorter ones looked fine, but they lasted a month or less. Healthy people weren't tested, so this doesn't mean it causes heart attacks.",
    "sources": [
     {
      "pmid": "16391217",
@@ -2764,7 +2764,7 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 1,
-   "studies_basis": "Counted by hand: one controlled trial in healthy adults that checked blood and urine safety tests.",
+   "studies_basis": "Counted by hand: the one controlled trial we found that was set up to test the safety of large doses in healthy adults.",
    "counted_trials": [
     {
      "pmid": "29858688",
@@ -2784,12 +2784,12 @@
    "groups": [
     {
      "group": "People with kidney disease",
-     "finding": "In one 6-month placebo trial, people with moderate kidney failure saw no change in how well their kidneys filtered. That's one small study, so ask your doctor first."
+     "finding": "In one 6-month placebo trial, people with moderate kidney failure saw no change in how well their kidneys filtered. That's one study, so ask your doctor first."
     }
    ],
    "dose": "15 or 30 g a day",
    "duration": "90 days",
-   "plain_english": "In healthy adults, large doses for three months didn't upset kidney tests. We didn't find a trial that checked years of use. People with kidney disease should ask their doctor before taking any amino acid supplement.",
+   "plain_english": "In healthy adults, large doses for three months didn't upset kidney tests. We didn't find a trial that checked kidneys over years of use. People with kidney disease should ask their doctor before taking any amino acid supplement.",
    "sources": [
     {
      "pmid": "29858688",
@@ -3488,7 +3488,7 @@
   "SAFETY: nitrates. Three small trials found: Stokes 2003 (isosorbide mononitrate, bigger drop in systolic pressure when no ACE inhibitor or ARB was taken), Kernohan 2005 (arginine glutamate plus yohimbine with nitroglycerin by vein, no clear extra drop) and Parker 2002 (patches in angina, blood pressure not given in the abstract). None settles safety; the warning stays.",
   "SAFETY: heart attack. Sun 2009 pooled VINTAGE MI and ARAMI and found no clear difference (RR 0.93, 0.74 to 1.17), which hides the 6 against 0 deaths in VINTAGE MI because ARAMI's combined end point is far bigger. Mone 2022 is counted for its walking test; the full paper couldn't be opened, so deaths and side effects in it are unknown. Ceremuzynski 1997 (22 people with angina and a healed heart attack, 3 days, exercised longer) and Tripathi 2009 (20 people, 15 days, no placebo) are left out.",
   "Endurance could be called mixed: Rezaei 2021 found +0.11 L/min VO2max from five arginine-alone trials, and Viribay 2020 SMD 0.84. Trexler 2025 showed Viribay's number used standard errors as standard deviations; the authors accepted this. No trial shows faster finishing, so it's none.",
-  "Erectile Function: the B does not rest on the add-on trials. Placebo trials of arginine alone are 5 (3 benefit, 1 split, 1 none), and Petre 2023 finds +3.22 (1.80 to 4.63) on the IIEF from two of them; the other two it pooled used different scales (KEED and O'Leary, also in favor). Mozaffari-Khosravi 2017 (5 g a day, 2 months, 69 men with type 2 diabetes) is known from Petre 2023's table. Abu El-Hamd 2020 had a placebo group, but its abstract gives no arginine against placebo result, so it's counted as an add-on trial.",
+  "Erectile Function: the B does not rest on the add-on trials. Placebo trials of arginine alone are 5 (3 benefit, 1 split, 1 none), and Petre 2023 finds +3.22 (1.80 to 4.63) on the IIEF from two of them; the other two it pooled used different scales (KEED and O'Leary, also in favor). Mozaffari-Khosravi 2017 (5 g a day, 2 months, 69 men with type 2 diabetes) is known from Petre 2023's table; Menafra 2022 gives its length as 1 month. Abu El-Hamd 2020 had a placebo group, but its abstract gives no arginine against placebo result, so it's counted as an add-on trial.",
   "Blood Flow: Böger 2007, Yin 2005 and Palloshi 2004 left out because no placebo comparison for arginine alone was reported. Lerman 1998 measured flow in heart arteries and Hambrecht 2000 had an untreated control group; both are counted.",
   "Preeclampsia: the four trials in Makama 2025 include Vadillo-Ortega twice (BMJ 2011 and a 2012 Chilean paper that may describe the same women) and Facchinetti 2007, which began with a drip. Hand count uses trials by mouth only and may miss some, so it's marked as a floor.",
   "Shiraseb 2022 (blood pressure) could be read only as an abstract. It says both that the drop held regardless of duration and body weight, and that it wasn't clear over 24 days or in obese people. The page now says so.",

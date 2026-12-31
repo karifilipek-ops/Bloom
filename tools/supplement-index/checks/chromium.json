@@ -1,0 +1,896 @@
+{
+ "slug": "chromium",
+ "checked": "2026-12-31",
+ "retracted": [
+  {
+   "pmid": "26279073",
+   "who": "Jamilian & Asemi 2015, women with PCOS (expression of concern 2023, notice 37334989)",
+   "in": "Insulin Sensitivity: counted as a win and cited. Triglycerides: counted. Also cited by Tarrahi 2021 and Hamsho 2025.",
+   "effect_on_us": "Drop from both counts and from the sources. No letter changes. The page wrongly says it carries no notice."
+  },
+  {
+   "pmid": "26613790",
+   "who": "Jamilian 2016, women with PCOS (expression of concern 2020, Retraction Watch; PubMed shows none)",
+   "in": "Left out of our counts. Cited by Zhang 2021 and Gholami 2025 (Inflammation), Hamsho 2025 and Tang 2018 (PCOS).",
+   "effect_on_us": "The CRP number may lean on it. Say so. No letter changes."
+  },
+  {
+   "pmid": "30977089",
+   "who": "Jamilian 2020, chromium with carnitine in PCOS (expression of concern 2020)",
+   "in": "none of ours",
+   "effect_on_us": "None. A mix, and left out."
+  },
+  {
+   "pmid": "37809394",
+   "who": "Gossa Al-Saadde 2023, narrative review (retracted November 2025)",
+   "in": "none of ours",
+   "effect_on_us": "None. It pooled no numbers and isn't cited."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "38938494",
+   "doi": "10.1016/j.jacadv.2023.100729",
+   "how": "full_text",
+   "for": "Blood Glucose, Triglycerides, HDL, LDL, Blood Pressure",
+   "confirms": false,
+   "note": "Largest review (64 trials, 3,004 people). Contradicts three of our sentences and is not on the page. Sizes only in a figure we could not see."
+  },
+  {
+   "pmid": "18715218",
+   "doi": "10.1089/dia.2007.0292",
+   "how": "full_text",
+   "for": "Cravings",
+   "confirms": false,
+   "note": "PMC2753428. High-fat foods won by 0.2 points; carbs, sweets and fast food fell on placebo too. Pills from Nutrition 21."
+  },
+  {
+   "pmid": "16184071",
+   "doi": "10.1097/00131746-200509000-00004",
+   "how": "abstract",
+   "for": "Cravings, Depression",
+   "confirms": true,
+   "note": "Craving gain is a side item in 75 evaluable people and in a 41-person subset; both main goals missed."
+  },
+  {
+   "pmid": "23751236",
+   "doi": "10.1016/j.jpsychores.2013.03.092",
+   "how": "full_text",
+   "for": "Cravings (left out), Depression",
+   "confirms": true,
+   "note": "24 people, binges not clearly fewer. Did not score cravings."
+  },
+  {
+   "pmid": "32730903",
+   "doi": "10.1016/j.phrs.2020.105098",
+   "how": "abstract",
+   "for": "Blood Glucose",
+   "confirms": true,
+   "note": "-19.00 (-36.15 to -1.85), 28 trials, diabetes only, so the PCOS trials should not be in it."
+  },
+  {
+   "pmid": "28677892",
+   "doi": "10.1002/mnfr.201700438",
+   "how": "abstract",
+   "for": "Blood Glucose, Triglycerides, HDL",
+   "confirms": true,
+   "note": "Type 2 diabetes only. -11.71 and +1.73 match."
+  },
+  {
+   "pmid": "33813266",
+   "doi": "10.1016/j.jtemb.2021.126741",
+   "how": "abstract",
+   "for": "LDL, Triglycerides, HDL",
+   "confirms": true,
+   "note": "Type 2 diabetes only. -6.54, +2.23, -8.54 match."
+  },
+  {
+   "pmid": "33197598",
+   "doi": "10.1016/j.phrs.2020.105308",
+   "how": "abstract",
+   "for": "LDL, Triglycerides",
+   "confirms": true,
+   "note": "38 studies. Only total cholesterol moved. Cites the flagged trial 26279073."
+  },
+  {
+   "pmid": "24293356",
+   "doi": "10.1007/s12011-013-9863-9",
+   "how": "abstract",
+   "for": "Blood Glucose",
+   "confirms": true,
+   "note": "0.02 (-0.12 to 0.16), 16 trials."
+  },
+  {
+   "pmid": "27261273",
+   "doi": "10.1093/nutrit/nuw011",
+   "how": "abstract",
+   "for": "Blood Glucose",
+   "confirms": true,
+   "note": "5 of 20 reached the fasting target."
+  },
+  {
+   "pmid": "40245649",
+   "doi": "10.1016/j.jtemb.2025.127645",
+   "how": "abstract",
+   "for": "Insulin Sensitivity, Blood Glucose",
+   "confirms": true,
+   "note": "Numbers match. The summary contradicts itself on blood pressure and liver enzymes."
+  },
+  {
+   "pmid": "26279073",
+   "doi": "10.1159/000438465",
+   "how": "abstract",
+   "for": "Insulin Sensitivity",
+   "confirms": false,
+   "note": "Expression of concern on PubMed. Must not be counted or cited."
+  },
+  {
+   "pmid": "19015754",
+   "doi": "10.3164/jcbn.2008064",
+   "how": "full_text",
+   "for": "Blood Glucose, Insulin, Kidney, Liver",
+   "confirms": true,
+   "note": "10 on chromium alone against 10 on placebo; wins at 6 months; kidney and liver tests normal."
+  },
+  {
+   "pmid": "22674882",
+   "doi": "10.1002/mnfr.201100719",
+   "how": "full_text",
+   "for": "Kidney, Liver",
+   "confirms": true,
+   "note": "Creatinine and liver tests unchanged in the picolinate group."
+  },
+  {
+   "pmid": "23194380",
+   "doi": "10.1186/1472-6823-12-31",
+   "how": "full_text",
+   "for": "Kidney, Insulin Sensitivity",
+   "confirms": true,
+   "note": "Clamp trial, no gain; creatinine unchanged. Pills from Nutrition 21."
+  },
+  {
+   "pmid": "9562138",
+   "doi": "10.1345/aph.17327",
+   "how": "abstract",
+   "for": "Kidney, Liver",
+   "confirms": true,
+   "note": "Dose, liver enzymes, dialysis, recovery and normal tests a year later all match."
+  },
+  {
+   "pmid": "16492795",
+   "doi": "10.1345/aph.1G469",
+   "how": "abstract",
+   "for": "Kidney",
+   "confirms": true,
+   "note": "Multi-ingredient product, one kidney, 2 weeks."
+  },
+  {
+   "pmid": "9054292",
+   "doi": "10.7326/0003-4819-126-5-199703010-00019",
+   "how": "abstract",
+   "for": "Kidney",
+   "confirms": false,
+   "note": "No summary exists. Title and index terms only."
+  },
+  {
+   "pmid": "9664781",
+   "doi": "10.1016/S0033-3182(98)71351-9",
+   "how": "abstract",
+   "for": "Low Blood Sugar",
+   "confirms": false,
+   "note": "No summary. Index terms add type 1 diabetes and weight lifting."
+  },
+  {
+   "pmid": "20687403",
+   "doi": "10.14310/horm.2002.1269",
+   "how": "abstract",
+   "for": "Low Blood Sugar",
+   "confirms": false,
+   "note": "No summary. Title says \"possible\". Index terms do not mention diabetes."
+  },
+  {
+   "pmid": "14983576",
+   "doi": null,
+   "how": "abstract",
+   "for": "Low Blood Sugar",
+   "confirms": true,
+   "note": "Opened source for the warning. Not on the page yet."
+  },
+  {
+   "pmid": "11376359",
+   "doi": null,
+   "how": "abstract",
+   "for": "Low Blood Sugar",
+   "confirms": true,
+   "note": "Medicine doses fell on chromium."
+  },
+  {
+   "pmid": "17725434",
+   "doi": "10.1089/thy.2007.0060",
+   "how": "abstract",
+   "for": "Levothyroxine",
+   "confirms": true,
+   "note": "7 volunteers, taken together, less absorbed."
+  },
+  {
+   "pmid": "42004120",
+   "doi": "10.2903/j.efsa.2010.1883",
+   "how": "abstract",
+   "for": "Upper limit, DNA myth",
+   "confirms": true,
+   "note": "250 is for total chromium."
+  },
+  {
+   "pmid": "42087961",
+   "doi": "10.2903/j.efsa.2014.3845",
+   "how": "abstract",
+   "for": "Low in chromium myth",
+   "confirms": true,
+   "note": "No requirement or adequate intake set."
+  },
+  {
+   "pmid": null,
+   "doi": "10.2903/j.efsa.2014.3595",
+   "how": "abstract",
+   "for": "Upper limit",
+   "confirms": true,
+   "note": "EFSA 2014: 0.3 mg per kg a day, from rats. Summary read in OpenAlex."
+  },
+  {
+   "pmid": "24293292",
+   "doi": "10.1002/14651858.CD010063.pub2",
+   "how": "full_text",
+   "for": "Body Weight, side effects",
+   "confirms": true,
+   "note": "-1.1 kg matches. Serious events: 2 of 15 at 1,000 mcg, 1 of 39 at 400 mcg, 1 of 18 on placebo."
+  },
+  {
+   "pmid": "41840296",
+   "doi": "10.1007/s12011-025-04950-1",
+   "how": "abstract",
+   "for": "HDL, Blood Pressure, DNA myth",
+   "confirms": true,
+   "note": "48 randomized, 40 finished; HDL gain faded after adjusting."
+  },
+  {
+   "pmid": "39671146",
+   "doi": "10.1007/s12011-024-04486-w",
+   "how": "abstract",
+   "for": "Inflammation",
+   "confirms": true,
+   "note": "-0.58 (-0.95 to -0.22) matches."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/cravings/grade+effect",
+   "now": "C, small",
+   "should_be": "D, too_little_research (direction neutral; studies stay 2; count both trials as split)",
+   "why": "Two small trials that don't agree. In the first, sweet, carb and fast-food cravings fell just as much on placebo; only one of four scales won, by 0.2 points. In the second the win is a side item in 75 of 113 people. Same rule as PCOS Symptoms on this page (2 trials that disagree, D).",
+   "kind": "grade",
+   "evidence": [
+    {
+     "pmid": "18715218",
+     "doi": "10.1089/dia.2007.0292",
+     "quote": "Participants receiving CrPic decreased their cravings on the High-Fat Foods subscale (e.g., bacon) to a greater extent than participants assigned to placebo treatment (between group difference = −0.2, P < 0.05)."
+    },
+    {
+     "pmid": "18715218",
+     "doi": "10.1089/dia.2007.0292",
+     "quote": "Participants receiving placebo had lower scores on all subscales as well: Carbohydrates/Starches (Δ = −0.3), Fast-Food Fats (Δ = −0.4), High-Fat Foods (Δ = −0.2), and Sweets (Δ = −0.5)"
+    },
+    {
+     "pmid": "16184071",
+     "doi": "10.1097/00131746-200509000-00004",
+     "quote": "There was no significant difference between the CrPic and placebo groups in both the ITT and evaluable populations on the primary efficacy measures"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/cravings/effect_number",
+   "now": "No size given in the summaries we could read. Anton 2008: fat cravings lower than placebo (P < 0.0001). Docherty 2005: carb craving item better in the 75 people who followed the plan; no difference on the main scores in all 110.",
+   "should_be": "Anton 2008: high-fat food cravings 0.2 points lower than placebo on a questionnaire (P < 0.05). Carb, sweet and fast-food cravings fell on placebo too, with no added gain reported. Docherty 2005: carb craving item better in the 75 people who followed the plan; no difference on the main scores in all 110.",
+   "why": "A size exists. The full text is free (PMC2753428). Its results section says P < 0.05, not the P < 0.0001 in the summary.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "18715218",
+     "doi": "10.1089/dia.2007.0292",
+     "quote": "Participants receiving CrPic decreased their cravings on the High-Fat Foods subscale (e.g., bacon) to a greater extent than participants assigned to placebo treatment (between group difference = −0.2, P < 0.05)."
+    },
+    {
+     "pmid": "18715218",
+     "doi": "10.1089/dia.2007.0292",
+     "quote": "Participants receiving placebo had lower scores on all subscales as well: Carbohydrates/Starches (Δ = −0.3), Fast-Food Fats (Δ = −0.4), High-Fat Foods (Δ = −0.2), and Sweets (Δ = −0.5)"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/cravings/plain_english",
+   "now": "This is the most interesting thing chromium might do, and it's barely been tested. Two small trials saw fewer cravings: one for fat, one for carbs. Both ran 8 weeks in people who already had strong cravings or depression, and both used far more than a multivitamin has.",
+   "should_be": "Chromium might take the edge off some cravings, but it's barely been tested. In a trial of 42 women who craved carbs, cravings for fatty food eased a little more than on placebo. Cravings for carbs and sweets didn't. A second trial, in people with depression, saw fewer carb cravings, but only as a side finding.",
+   "why": "The line 'one for fat, one for carbs' hides that carb and sweet cravings didn't beat placebo in women picked because they craved carbs.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "18715218",
+     "doi": "10.1089/dia.2007.0292",
+     "quote": "Participants receiving CrPic decreased their cravings on the High-Fat Foods subscale (e.g., bacon) to a greater extent than participants assigned to placebo treatment (between group difference = −0.2, P < 0.05)."
+    },
+    {
+     "pmid": "18715218",
+     "doi": "10.1089/dia.2007.0292",
+     "quote": "Participants receiving placebo had lower scores on all subscales as well: Carbohydrates/Starches (Δ = −0.3), Fast-Food Fats (Δ = −0.4), High-Fat Foods (Δ = −0.2), and Sweets (Δ = −0.5)"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/cravings/grade_reason",
+   "now": "Only two trials asked, and neither is strong proof. One saw fewer fat cravings. The other saw fewer carb cravings, but only among the people who took their pills as told, and not on its main goals.",
+   "should_be": "Only two trials asked, and they don't agree. In one, only cravings for fatty food beat placebo, and by very little. In the other, carb cravings eased, but only among people who took their pills as told, and not on its main goals.",
+   "why": "Follows the new grade.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "18715218",
+     "doi": "10.1089/dia.2007.0292",
+     "quote": "Participants receiving CrPic decreased their cravings on the High-Fat Foods subscale (e.g., bacon) to a greater extent than participants assigned to placebo treatment (between group difference = −0.2, P < 0.05)."
+    },
+    {
+     "pmid": "16184071",
+     "doi": "10.1097/00131746-200509000-00004",
+     "quote": "There was no significant difference between the CrPic and placebo groups in both the ITT and evaluable populations on the primary efficacy measures"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows/cravings/real_life",
+   "now": "Some people may feel less pull toward snacks. Nobody has shown how much less.",
+   "should_be": "In the trial that measured it, the gain was 0.2 points on a cravings questionnaire. You may not notice it.",
+   "why": "The size is published.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "18715218",
+     "doi": "10.1089/dia.2007.0292",
+     "quote": "Participants receiving CrPic decreased their cravings on the High-Fat Foods subscale (e.g., bacon) to a greater extent than participants assigned to placebo treatment (between group difference = −0.2, P < 0.05)."
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "where": "rows/cravings/sources/18715218",
+   "now": "read: abstract, funding_or_coi null",
+   "should_be": "read: full_text, funding_or_coi: 'Nutrition 21, which sells chromium picolinate, supplied the pills'; quote the high-fat result from the results section",
+   "why": "The maker supplied the pills and the page doesn't say so in this row.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "18715218",
+     "doi": "10.1089/dia.2007.0292",
+     "quote": "chromium picolinate was supplied as Chromax by Nutrition 21"
+    },
+    {
+     "pmid": "18715218",
+     "doi": "10.1089/dia.2007.0292",
+     "quote": "Participants receiving CrPic decreased their cravings on the High-Fat Foods subscale (e.g., bacon) to a greater extent than participants assigned to placebo treatment (between group difference = −0.2, P < 0.05)."
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "where": "one_liner",
+   "now": "Most people can skip it. Chromium might ease cravings, though only two small trials have checked. It may lower blood sugar in type 2 diabetes, but trials disagree. It won't build muscle, and any weight loss is about 1 to 2 pounds.",
+   "should_be": "Most people can skip it. It may lower blood sugar in type 2 diabetes, but trials disagree. It might ease some cravings, but that's barely been tested. It won't build muscle, and any weight loss is about 1 to 2 pounds.",
+   "why": "Cravings can't be the lead finding on this evidence.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "18715218",
+     "doi": "10.1089/dia.2007.0292",
+     "quote": "Participants receiving CrPic decreased their cravings on the High-Fat Foods subscale (e.g., bacon) to a greater extent than participants assigned to placebo treatment (between group difference = −0.2, P < 0.05)."
+    },
+    {
+     "pmid": "18715218",
+     "doi": "10.1089/dia.2007.0292",
+     "quote": "Participants receiving placebo had lower scores on all subscales as well: Carbohydrates/Starches (Δ = −0.3), Fast-Food Fats (Δ = −0.4), High-Fat Foods (Δ = −0.2), and Sweets (Δ = −0.5)"
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "where": "copy/chromium.json summary",
+   "now": "Chromium may ease cravings a little, but only two small trials say so. It won't build muscle, and weight loss is just 1 to 2 pounds.",
+   "should_be": "Chromium won't build muscle, and weight loss is just 1 to 2 pounds. It may lower blood sugar in type 2 diabetes, but trials disagree.",
+   "why": "The Compare line sells cravings, the weakest claim on the page.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "18715218",
+     "doi": "10.1089/dia.2007.0292",
+     "quote": "Participants receiving placebo had lower scores on all subscales as well: Carbohydrates/Starches (Δ = −0.3), Fast-Food Fats (Δ = −0.4), High-Fat Foods (Δ = −0.2), and Sweets (Δ = −0.5)"
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "where": "rows/insulin-sensitivity/counted_trials+studies+studies_basis",
+   "now": "23 trials: 8 beat the comparison group, 2 split, 13 none. 'Two PCOS trials (Jamilian 2016 and 2020) are left out because their journals published formal warnings about them.'",
+   "should_be": "22 trials: 7 beat the comparison group, 2 split, 13 none. 'Three PCOS trials (Jamilian 2015, 2016 and 2020) are left out because their journals published formal warnings about them.'",
+   "why": "The page counts Jamilian 2015 as a win and cites it. PubMed carries an expression of concern on it (2023). The rule the page states for itself must cover it. The C stays.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "26279073",
+     "doi": "10.1159/000438465",
+     "quote": "homeostasis model of assessment-insulin resistance (HOMA-IR; -0.8 ± 1.6 vs. +0.9 ± 1.5, p < 0.001)"
+    },
+    {
+     "pmid": "37334989",
+     "doi": "10.1159/000529289",
+     "quote": "Expression of Concern."
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "where": "rows/insulin-sensitivity/sources/26279073",
+   "now": "cited as support",
+   "should_be": "Remove. Cite Ashoush 2016 (26663540) or Farrokhian 2020 (31243685) in its place.",
+   "why": "A paper under a formal warning can't be shown as support.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "37334989",
+     "doi": "10.1159/000529289",
+     "quote": "Expression of Concern."
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "where": "rows/triglycerides/counted_trials+studies",
+   "now": 36,
+   "should_be": "35 (drop 26279073; still 4 wins)",
+   "why": "Same flagged trial, counted here as 'borderline'. The D stays.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "37334989",
+     "doi": "10.1159/000529289",
+     "quote": "Expression of Concern."
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "where": "unsure (integrity line)",
+   "now": "Other trials from the same Iranian network (26279073, 29307112, 31243685) carry no notice and are counted.",
+   "should_be": "26279073 has an expression of concern (notice 37334989) and is no longer counted. 29307112 and 31243685 carry no notice and are counted.",
+   "why": "Untrue as written.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "37334989",
+     "doi": "10.1159/000529289",
+     "quote": "Expression of Concern."
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "where": "rows/triglycerides/grade_reason",
+   "now": "For adults in general, the two broadest reviews find no clear drop, and most single trials found nothing. A small drop shows up only in type 2 diabetes.",
+   "should_be": "Reviews of adults in general disagree: two find no clear drop, and one bigger review does. Most single trials found nothing. In type 2 diabetes there's a small drop.",
+   "why": "'The two broadest reviews' is untrue. Wan 2023 pooled 64 trials, was read in full (search log) and isn't mentioned anywhere on the page.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "38938494",
+     "doi": "10.1016/j.jacadv.2023.100729",
+     "quote": "A total of 64 studies consisting of 3,004 participants aged 18 to 90 years (median 54.2 years) were included, of which 34 RCTs were done in T2D patients and 30 in participants without T2D."
+    },
+    {
+     "pmid": "38938494",
+     "doi": "10.1016/j.jacadv.2023.100729",
+     "quote": "Chromium supplementation lowered all the glycemic parameters (FBG, A1C, and FBI), all blood lipid parameters (LDL-C, HDL-C, TC, and TG), and SBP in the total population"
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "where": "rows/triglycerides/counter_evidence (and add source 38938494)",
+   "now": "In type 2 diabetes, two reviews found a small drop. In a crossover trial of 28 people with diabetes, triglycerides were 17% lower on chromium than on placebo.",
+   "should_be": "In type 2 diabetes, two reviews found a small drop. In a crossover trial of 28 people with diabetes, triglycerides were 17% lower on chromium than on placebo. A 2023 review of 64 trials found a drop with or without diabetes, but its text gives no size.",
+   "why": "Largest review, opposite result, left out.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "38938494",
+     "doi": "10.1016/j.jacadv.2023.100729",
+     "quote": "In non-T2D participants, chromium improved FBG and all blood lipid parameters except LDL-C."
+    }
+   ]
+  },
+  {
+   "id": "c15",
+   "where": "rows/hdl-cholesterol/grade_reason",
+   "now": "Reviews of all adults find no clear change. In type 2 diabetes HDL goes up by about 2 mg/dL, which is too little to matter.",
+   "should_be": "Reviews of all adults disagree: one review of eight reviews finds no clear change, and a bigger pool of 64 trials finds a rise. In type 2 diabetes HDL goes up by about 2 mg/dL, which is too little to matter.",
+   "why": "Untrue as written: Wan 2023 found HDL better in all adults and in people without diabetes.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "38938494",
+     "doi": "10.1016/j.jacadv.2023.100729",
+     "quote": "Chromium supplementation lowered all the glycemic parameters (FBG, A1C, and FBI), all blood lipid parameters (LDL-C, HDL-C, TC, and TG), and SBP in the total population"
+    },
+    {
+     "pmid": "38938494",
+     "doi": "10.1016/j.jacadv.2023.100729",
+     "quote": "In non-T2D participants, chromium improved FBG and all blood lipid parameters except LDL-C."
+    }
+   ]
+  },
+  {
+   "id": "c16",
+   "where": "rows/hdl-cholesterol/plain_english",
+   "now": "Chromium does little for HDL, the \"good\" cholesterol. Men on beta-blockers, a heart medicine, saw a small rise in one trial. Most other trials saw none.",
+   "should_be": "Chromium does little for HDL, the \"good\" cholesterol. In type 2 diabetes it may rise by about 2 mg/dL, which is too little to matter. In one trial, men on beta-blockers, a heart medicine, saw a bigger rise.",
+   "why": "The visible text never says the small rise is a diabetes finding, and it leads with one trial of 72 men.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "28677892",
+     "doi": "10.1002/mnfr.201700438",
+     "quote": "high-density lipoprotein cholesterol (WMD, 1.73 mg/dL; 95% CI, 0.50 to 2.96; p = 0.006)"
+    }
+   ]
+  },
+  {
+   "id": "c17",
+   "where": "rows/ldl-cholesterol/counter_evidence (and add source 38938494)",
+   "now": "A few small trials saw LDL fall. In 41 people with type 2 diabetes it dropped about 30 mg/dL over 8 weeks, but that placebo group started with much higher LDL. A 1990 crossover trial of 28 people also saw a drop.",
+   "should_be": "A few small trials saw LDL fall. In 41 people with type 2 diabetes it dropped about 30 mg/dL over 8 weeks, but that placebo group started with much higher LDL. A 1990 crossover trial of 28 people also saw a drop. A 2023 review of 64 trials did find lower LDL when everyone was pooled, but not in people without diabetes.",
+   "why": "Same missing review.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "38938494",
+     "doi": "10.1016/j.jacadv.2023.100729",
+     "quote": "Chromium supplementation lowered all the glycemic parameters (FBG, A1C, and FBI), all blood lipid parameters (LDL-C, HDL-C, TC, and TG), and SBP in the total population"
+    },
+    {
+     "pmid": "38938494",
+     "doi": "10.1016/j.jacadv.2023.100729",
+     "quote": "In non-T2D participants, chromium improved FBG and all blood lipid parameters except LDL-C."
+    }
+   ]
+  },
+  {
+   "id": "c18",
+   "where": "rows/blood-glucose/groups/Normal blood sugar",
+   "now": "No benefit. A review of 41 trials found none in people without diabetes.",
+   "should_be": "Not much to expect. A review of 41 trials found no benefit in people without diabetes. A newer review of 64 trials did see lower fasting sugar in them, but its text doesn't say by how much.",
+   "why": "The newest and largest review contradicts 'No benefit'. The letter and the lead sentence can stay.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "38938494",
+     "doi": "10.1016/j.jacadv.2023.100729",
+     "quote": "In non-T2D participants, chromium improved FBG and all blood lipid parameters except LDL-C."
+    },
+    {
+     "pmid": "17519436",
+     "doi": "10.2337/dc06-0996",
+     "quote": "There was no benefit in individuals without diabetes."
+    }
+   ]
+  },
+  {
+   "id": "c19",
+   "where": "rows/blood-pressure/grade_reason (and add source 38938494)",
+   "now": "Two reviews of nearly the same trials disagree. One finds the top number about 2.5 points lower, the other finds nothing.",
+   "should_be": "Reviews disagree. One finds the top number about 2.5 points lower, and a 2023 review of 64 trials of all kinds also finds it lower. A third finds nothing.",
+   "why": "Wan 2023 pooled systolic pressure too. The C stays.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "38938494",
+     "doi": "10.1016/j.jacadv.2023.100729",
+     "quote": "Chromium supplementation lowered all the glycemic parameters (FBG, A1C, and FBI), all blood lipid parameters (LDL-C, HDL-C, TC, and TG), and SBP in the total population"
+    }
+   ]
+  },
+  {
+   "id": "c20",
+   "where": "rows/low-blood-sugar/grade_reason",
+   "now": "Two published case reports link chromium to low blood sugar, and the US National Institutes of Health warns it might happen with insulin or diabetes medicine. No trial has measured how often.",
+   "should_be": "Two published case reports link chromium to low blood sugar. In one trial of people with type 2 diabetes, some needed less medicine while taking it, and a 2004 medical review warns about it. No trial we found has measured how often it happens.",
+   "why": "The NIH sentence was never read on an opened page. Two papers that were opened carry the same warning.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "14983576",
+     "doi": null,
+     "quote": "individual patients with type-2 diabetes mellitus may have an increased risk of hypoglycaemic episodes when taking chromium supplements as self-medication"
+    },
+    {
+     "pmid": "11376359",
+     "doi": null,
+     "quote": "The mean drug dosage decreased slightly (and significantly in case of Glibenclamide) after both supplements and some patients no longer required insulin."
+    }
+   ]
+  },
+  {
+   "id": "c21",
+   "where": "rows/low-blood-sugar/sources",
+   "now": "9664781, 20687403, 11376359, 24635480",
+   "should_be": "Add 14983576 (Kleefstra 2004, review in Dutch, English summary read)",
+   "why": "Opened source for the warning.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "14983576",
+     "doi": null,
+     "quote": "individual patients with type-2 diabetes mellitus may have an increased risk of hypoglycaemic episodes when taking chromium supplements as self-medication"
+    }
+   ]
+  },
+  {
+   "id": "c22",
+   "where": "rows/low-blood-sugar/plain_english",
+   "now": "Chromium might push blood sugar too low if you already take insulin or diabetes medicine. Two cases have been published. We found no trial that measured how often it happens.",
+   "should_be": "Chromium might push blood sugar too low if you already take insulin or diabetes medicine. Two single cases have been published, and we could read only their titles. We found no trial that measured how often it happens.",
+   "why": "The row rests on two titles. The reader should see that in the text, not only in the basis note. The titles don't say that either person took diabetes medicine.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "20687403",
+     "doi": "10.14310/horm.2002.1269",
+     "quote": "Hypoglycaemia: possible mediation by chromium salt medication."
+    },
+    {
+     "pmid": "9664781",
+     "doi": "10.1016/S0033-3182(98)71351-9",
+     "quote": "Chromium-induced hypoglycemia."
+    }
+   ]
+  },
+  {
+   "id": "c23",
+   "where": "safety/interactions",
+   "now": "Insulin and diabetes medicine: the US National Institutes of Health warns that adding chromium might drop your blood sugar too low. Levothyroxine: in 7 healthy people, chromium picolinate taken at the same time cut how much of the thyroid medicine got absorbed. Take them 3 to 4 hours apart.",
+   "should_be": "Insulin and diabetes medicine: adding chromium might drop your blood sugar too low. In one trial of people with type 2 diabetes, some needed less medicine while taking it. Levothyroxine: in 7 healthy people, chromium picolinate taken at the same time cut how much of the thyroid medicine got absorbed. Take them 3 to 4 hours apart.",
+   "why": "Same NIH extract. The levothyroxine part is confirmed on an opened paper.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "14983576",
+     "doi": null,
+     "quote": "individual patients with type-2 diabetes mellitus may have an increased risk of hypoglycaemic episodes when taking chromium supplements as self-medication"
+    },
+    {
+     "pmid": "11376359",
+     "doi": null,
+     "quote": "The mean drug dosage decreased slightly (and significantly in case of Glibenclamide) after both supplements and some patients no longer required insulin."
+    }
+   ]
+  },
+  {
+   "id": "c24",
+   "where": "safety/side_effects",
+   "now": "Trials found side effects about as often as with placebo. People have reported loose stools, dizziness, headaches and hives. Serious reports are rare: kidney failure (3 cases), one with liver damage, muscle breakdown after 1,200 mcg in 48 hours, and skin reactions.",
+   "should_be": "Diabetes trials found side effects about as often as with placebo. In the weight loss trials, only 3 of 9 reported on them: 3 people on chromium and 1 on placebo had a serious problem. People have reported loose stools, dizziness, headaches and hives. Serious reports are rare: kidney failure (3 cases), one with liver damage, muscle breakdown after 1,200 mcg in 48 hours, and skin reactions.",
+   "why": "Cochrane's safety finding is on file and missing from the page. 'About as often as placebo' comes from diabetes trials alone.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "24293292",
+     "doi": "10.1002/14651858.CD010063.pub2",
+     "quote": "There were two serious adverse events and study dropouts in participants taking 1000 µg CrP, and one serious adverse event in an individual taking 400 µg CrP."
+    },
+    {
+     "pmid": "24293292",
+     "doi": "10.1002/14651858.CD010063.pub2",
+     "quote": "Only three studies provided information on adverse events (low‐quality evidence (GRADE))."
+    }
+   ]
+  },
+  {
+   "id": "c25",
+   "where": "rows/liver-injury + kidney-function: source 31644161 (LiverTox)",
+   "now": "Quoted as a read abstract, PMID 31644161",
+   "should_be": "Remove from both rows. Use Cerulli's own words on the liver.",
+   "why": "LiverTox was seen only in search extracts, and PubMed returns no record for that PMID. Both rows stand without it.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "9562138",
+     "doi": "10.1345/aph.17327",
+     "quote": "liver dysfunction (aminotransferase enzymes 15-20 times normal, total bilirubin 3 times normal), and renal failure (serum creatinine 5.3 mg/dL; blood urea nitrogen 152 mg/dL)"
+    }
+   ]
+  },
+  {
+   "id": "c26",
+   "where": "rows/liver-injury/sources/9562138/finding_quote",
+   "now": "Chromium supplements may cause serious renal impairment when ingested in excess.",
+   "should_be": "liver dysfunction (aminotransferase enzymes 15-20 times normal, total bilirubin 3 times normal)",
+   "why": "The quote shown in the liver row is about kidneys.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "9562138",
+     "doi": "10.1345/aph.17327",
+     "quote": "liver dysfunction (aminotransferase enzymes 15-20 times normal, total bilirubin 3 times normal), and renal failure (serum creatinine 5.3 mg/dL; blood urea nitrogen 152 mg/dL)"
+    }
+   ]
+  },
+  {
+   "id": "c27",
+   "where": "rows/kidney-function/plain_english",
+   "now": "Kidney tests stayed normal in trials. Still, doctors have reported three people whose kidneys failed while taking chromium picolinate, one of them on a very high dose. It's rare, and other causes may have played a part, but it's a good reason not to take more than the label says.",
+   "should_be": "Kidney tests stayed normal in trials. Still, doctors have reported three people whose kidneys failed after taking products with chromium picolinate. One was on a very high dose, and one took a workout blend and had a single kidney. It's rare, and other causes may have played a part, but it's a good reason not to take more than the label says.",
+   "why": "The page rolls a stimulant blend into 'taking chromium picolinate'. The third case is known by title only, which its group line already says.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "16492795",
+     "doi": "10.1345/aph.1G469",
+     "quote": "The main ingredients in the supplement discussed here were chromium picolinate, Sida cordifolia, synephrine, and guarana."
+    },
+    {
+     "pmid": "9054292",
+     "doi": "10.7326/0003-4819-126-5-199703010-00019",
+     "quote": "Chronic renal failure after ingestion of over-the-counter chromium picolinate."
+    }
+   ]
+  },
+  {
+   "id": "c28",
+   "where": "dosing/typical",
+   "now": "There's no proven dose. Most trials used 200 to 1,000 mcg a day, and reviews disagree on whether more works better. If you still want to try it, 200 mcg a day stays under the 250 mcg a day limit European safety experts use.",
+   "should_be": "There's no proven dose. Most trials used 200 to 1,000 mcg a day, and reviews disagree on whether more works better. If you still want to try it, 200 mcg a day is the low end. European safety experts want your total, counting food and other pills, to stay at or under 250 mcg a day.",
+   "why": "EFSA's 250 is for total chromium. '200 stays under' ignores food and a multivitamin.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "42004120",
+     "doi": "10.2903/j.efsa.2010.1883",
+     "quote": "would not be of concern provided that the amount of total chromium does not exceed 250 μg/day, the value established by the WHO for supplemental intake of chromium that should not be exceeded"
+    }
+   ]
+  },
+  {
+   "id": "c29",
+   "where": "rows/inflammation/grade_reason",
+   "now": "Two reviews find lower CRP, a blood sign of inflammation. But the result depends on where the trials were run, and trials in obese adults and in people with HIV found no change.",
+   "should_be": "Two reviews find lower CRP, a blood sign of inflammation. But the result depends on where the trials were run, and trials in obese adults and in people with HIV found no change. Both reviews also cite a trial that its journal has formally questioned.",
+   "why": "Zhang 2021 and Gholami 2025 both cite Jamilian 2016 (26613790, expression of concern, Retraction Watch 2020), which reported lower CRP. Reference lists checked in OpenAlex; whether it's inside each pool needs the full text. Farrokhian, cited in this row, is from the same group. The C stays.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "26613790",
+     "doi": "10.1007/s12011-015-0570-6",
+     "quote": "serum high-sensitivity C-reactive protein (hs-CRP) (-717.0 ± 1496.1 vs. +227.1 ± 1669.6 ng/mL, P = 0.02)"
+    }
+   ]
+  },
+  {
+   "id": "c30",
+   "where": "rows/pcos-symptoms/grade_reason",
+   "now": "Two trials tracked periods or ovulation, and they disagree. One saw clear gains at a high dose, the other saw none at a low dose. A 2025 review was hopeful, while a 2018 review wasn't.",
+   "should_be": "Two trials tracked periods or ovulation, and they disagree. One saw clear gains at a high dose, the other saw none at a low dose. A 2025 review was hopeful, while a 2018 review wasn't. Both reviews cite a trial that its journal has formally questioned.",
+   "why": "Hamsho 2025 and Tang 2018 both cite 26613790; Hamsho also cites 26279073. The D stays.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "41067797",
+     "doi": "10.1016/j.endien.2025.501578",
+     "quote": "A total of 10 randomized controlled trials involving 683 women were included in the analysis."
+    },
+    {
+     "pmid": "28929602",
+     "doi": "10.1111/jog.13462",
+     "quote": "Supplementation with chromium may not have significant benefits for women with PCOS."
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Blood Glucose is held at C, mixed. The largest pooled number (-19 mg/dL) would b",
+   "verdict": "settled",
+   "note": "C holds. The letter and the opening lines depend on having high blood sugar, and the page says so. I also graded it C blind."
+  },
+  {
+   "line": "Triglycerides and HDL are graded on all adults (none, D). In type 2 diabetes alo",
+   "verdict": "accept",
+   "note": "D for all adults follows the rubric while Wan 2023 gives no readable size. If its figure shows a clear pooled gain with 4+ trials, both become a C (trivial). The page must name diabetes in the HDL text."
+  },
+  {
+   "line": "Cravings is a C from two small trials. The Docherty craving result comes from 75",
+   "verdict": "settled",
+   "note": "Full text of Anton 2008 is free. It makes the case weaker. D, too little research."
+  },
+  {
+   "line": "Trials counted as no benefit because only a change from the start is given: Shar",
+   "verdict": "accept",
+   "note": "Counting them as no win follows the rules. None would change a letter alone."
+  },
+  {
+   "line": "Integrity: expressions of concern on PMID 26613790 and 30977089 (Jamilian, PCOS)",
+   "verdict": "matters",
+   "note": "Wrong about 26279073: it has an expression of concern. See c9 to c12."
+  },
+  {
+   "line": "Kaats 1996 and 1998, positive body fat trials in older reviews, have no abstract",
+   "verdict": "accept",
+   "note": "Left out and said so."
+  },
+  {
+   "line": "NIH fact sheet pages were blocked. The insulin and diabetes medicine warning was",
+   "verdict": "matters",
+   "note": "No warning may rest on extracts. The diabetes medicine warning now has opened sources (c20 to c23). LiverTox goes (c25). The warning signs in the doctor line (little urine, dark urine, yellow skin) still have no opened page: keep them as plain precautions, name no source for them."
+  },
+  {
+   "line": "SAFETY: Wasser 1997 (kidney failure), Bunner 1998 and Bharmal 2010 (low blood su",
+   "verdict": "matters",
+   "note": "Confirmed: titles and index terms only. The Caution labels hold because a real worry gets Caution, but the low blood sugar text must say so (c22)."
+  },
+  {
+   "line": "SAFETY: the US has no upper limit we could confirm on an official page, because ",
+   "verdict": "accept",
+   "note": "EFSA 250 confirmed from its summary. Say it counts food (c28). The later, much higher European figure from rats can stay off the page."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://ods.od.nih.gov/factsheets/Chromium-HealthProfessional/",
+   "would_settle": "US view on an upper limit, insulin, metformin and levothyroxine",
+   "matters": true
+  },
+  {
+   "url": "https://ods.od.nih.gov/factsheets/Chromium-Consumer/",
+   "would_settle": "The kidney and liver disease caution in the NIH's own words",
+   "matters": true
+  },
+  {
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK548854/",
+   "would_settle": "LiverTox wording and whether its low likelihood score covers chromium",
+   "matters": true
+  },
+  {
+   "url": "https://medlineplus.gov/ency/article/000501.htm",
+   "would_settle": "Warning signs of kidney failure",
+   "matters": true
+  },
+  {
+   "url": "https://doi.org/10.1016/j.jacadv.2023.100729 (Figure 1)",
+   "would_settle": "Pooled sizes for triglycerides, HDL and fasting sugar in people without diabetes",
+   "matters": true
+  },
+  {
+   "url": "https://doi.org/10.7326/0003-4819-126-5-199703010-00019",
+   "would_settle": "Dose and other causes in the 1997 kidney case",
+   "matters": false
+  },
+  {
+   "url": "https://doi.org/10.1016/S0033-3182(98)71351-9",
+   "would_settle": "Whether the man was on insulin",
+   "matters": false
+  },
+  {
+   "url": "https://doi.org/10.14310/horm.2002.1269",
+   "would_settle": "Whether the woman had diabetes",
+   "matters": false
+  }
+ ],
+ "grades": "One letter should change: Cravings C to D (too little research). The other 17 follow the rubric. Blood Glucose C, Triglycerides D and HDL D hold, with Wan 2023 added to the text; if its figure shows a clear pooled gain, Triglycerides and HDL would be a C. The three Caution labels hold."
+}

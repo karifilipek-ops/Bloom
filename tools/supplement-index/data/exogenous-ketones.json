@@ -3,7 +3,7 @@
  "name": "Exogenous Ketones",
  "updated": "2026-12-31",
  "rubric": "1.3",
- "status": "draft",
+ "status": "reviewed",
  "one_liner": "Ketone drinks really do raise your blood ketones. That hasn't made people faster, stronger or leaner. Esters may sharpen thinking a little for an hour or two, but the studies disagree.",
  "rows": [
   {
@@ -14,7 +14,7 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 45,
-   "studies_basis": "Counted by hand from PubMed, OpenAlex and the reference lists of reviews: 45 placebo-controlled trials of ketone esters, salts or butanediol in healthy people that measured a time trial, time to exhaustion or peak workload. Left out: products mixed with MCT oil, caffeine on one side only, or amino acids; patients with muscle or brain disease; theses.",
+   "studies_basis": "Counted by hand from PubMed, OpenAlex and the reference lists of reviews: 45 placebo-controlled trials of ketone esters, salts or butanediol in mostly healthy people that measured a time trial, time to exhaustion or peak workload. Left out: products mixed with MCT oil, caffeine on one side only, or amino acids; patients with muscle or brain disease; theses.",
    "participants": 694,
    "consistency": "moderate",
    "quality": "some_concerns",
@@ -31,7 +31,7 @@
     },
     {
      "group": "Taken without breakfast",
-     "finding": "The famous 2016 win, about 2% better in 8 athletes, was after an overnight fast. Later trials that fed people properly didn't repeat it."
+     "finding": "The famous 2016 win, about 2% better in 8 athletes on an ester, was after an overnight fast. Later trials that fed people properly didn't repeat it."
     },
     {
      "group": "Esters",
@@ -47,16 +47,16 @@
     },
     {
      "group": "Weeks of use after training",
-     "finding": "Split. 28 trained men who took 25 g after rides and before bed for 8 weeks ended up with 4% more power. The same plan did nothing extra for 18 cyclists over 6 weeks of altitude training."
+     "finding": "Split. 28 trained men who took 25 g of an ester after rides and before bed for 8 weeks ended up with 4% more power. The same plan did nothing extra for 18 cyclists over 6 weeks of altitude training."
     },
     {
      "group": "With baking soda",
-     "finding": "9 cyclists made 5% more power when they took both, but a second study by the same team found ketones still cost 1.5%."
+     "finding": "9 cyclists made 5% more power when they took it with an ester, but a second study by the same team found the ester still cost 1.5%."
     }
    ],
    "dose": "Mostly 25 to 65 g of an ester, or 0.14 g per lb of salts (about 25 g for a 180 lb person)",
    "duration": "One session in most trials, up to 8 weeks",
-   "plain_english": "Ketone drinks do raise your blood ketones. That hasn't made people faster. Most trials found no difference, and twice as many found people did worse as clearly did better. Taking them daily for weeks helped in two studies and did nothing in most.",
+   "plain_english": "Esters, salts and butanediol drinks all raise your blood ketones. That hasn't made people faster. Most trials found no difference, and twice as many found people did worse as clearly did better. Daily use for weeks helped in two ester studies and did nothing in most.",
    "sources": [
     {
      "pmid": null,
@@ -167,7 +167,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Four trials were clearly better with ketones: 8 fasted athletes, 17 people in the heat (8.9 against 7.0 minutes to exhaustion), 28 men over 8 weeks of training, and women on a strict diet who held their level while the placebo group slipped 2.5%.",
+   "counter_evidence": "Four trials were clearly better, all with an ester: 8 fasted athletes, 17 people in the heat (8.9 against 7.0 minutes to exhaustion), 28 men over 8 weeks of training, and women on a strict diet who held their level while the placebo group slipped 2.5%.",
    "counter_sources": [
     {
      "pmid": "27475046",
@@ -479,7 +479,7 @@
    "groups": [
     {
      "group": "Older men",
-     "finding": "12 men aged 65 to 85 had better peak power in a small shin-muscle test. 12 young men had none."
+     "finding": "On an ester, 12 men aged 65 to 85 had better peak power in a small shin-muscle test. 12 young men didn't."
     },
     {
      "group": "Jumping",
@@ -488,7 +488,7 @@
    ],
    "dose": "11 g of salts, or mostly 50 to 65 g of an ester",
    "duration": "One session, except one 6-week trial",
-   "plain_english": "Don't expect more pop. Jumps and sprints came out the same with ketones or placebo. One small study saw a boost in men over 65, in a single shin muscle. We found no repeat of it.",
+   "plain_english": "Don't expect more pop. Jumps and sprints came out the same with ketones or placebo. One small study of an ester saw a boost in men over 65, in a single shin muscle. We found no repeat of it.",
    "sources": [
     {
      "pmid": "29451991",
@@ -545,13 +545,13 @@
      "first_author": "Evans M",
      "year": 2022,
      "journal": "Sports Med",
-     "type": "systematic review",
+     "type": "other",
      "read": "full_text",
      "finding_quote": "Average power output (W): KS: 715.4 ± 93.5 PLA: 713.8 ± 92.5",
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "One trial found more peak power in older men, and one found faster force in a pulling test an hour after the drink.",
+   "counter_evidence": "One ester trial found more peak power in older men, and another found faster force in a pulling test an hour after the drink.",
    "counter_sources": [
     {
      "pmid": "41644499",
@@ -626,21 +626,21 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 33,
-   "studies_basis": "Counted by hand: 33 placebo-controlled trials of ketone esters, salts or butanediol with thinking tests. The people total leaves out 1 trial whose summary gives no number. Left out: MCT oil, people with dementia, and conference reports. The combined figure comes from a 2026 review.",
-   "participants": 968,
+   "studies": 34,
+   "studies_basis": "Counted by hand: 34 placebo-controlled trials of ketone esters, salts or butanediol with thinking tests. The people total leaves out 1 trial whose summary gives no number. Left out: MCT oil, people with dementia, and conference reports. The combined figure comes from a 2026 review.",
+   "participants": 981,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "A review that combined trials found a small gain with esters, but the trials disagree: 9 clearly helped, 10 helped on some tests only and 14 found nothing.",
+   "grade_reason": "A review that combined trials found a small gain with esters, but the trials disagree: 9 clearly helped, 10 helped on some tests only and 15 found nothing.",
    "safety_label": null,
    "effect_number": "Ketone esters: standardized effect 0.37 (0.14 to 0.60) in the 2026 review, which counts as small. All ketone products, including MCT oil: 0.29 (0.16 to 0.41), 29 comparisons, 1,117 people.",
-   "real_life": "In one trial, 14 adults with obesity got about 3 more answers right on a timed symbol test after 14 days.",
+   "real_life": "In one trial, 14 adults with obesity got about 3 more answers right on a timed symbol test after 14 days of an ester.",
    "groups": [
     {
      "group": "Low oxygen",
-     "finding": "Split. In severe low oxygen, people got about 7 more answers a minute than on placebo. Three other low-oxygen trials found nothing."
+     "finding": "Split. In severe low oxygen, 16 men got about 7 more answers a minute on an ester than on placebo. Three other low-oxygen trials found nothing."
     },
     {
      "group": "After hard exercise",
@@ -648,15 +648,15 @@
     },
     {
      "group": "Short on sleep",
-     "finding": "32 adults did 8% better on a speed test in a shooting simulator, both before and after four nights of half their usual sleep."
+     "finding": "On a butanediol ester, 32 adults did 8% better on a speed test in a shooting simulator, both before and after four nights of half their usual sleep."
     },
     {
      "group": "Ketone salts",
-     "finding": "Two trials in college-aged men found nothing."
+     "finding": "Three trials in young adults found nothing. Two longer ones, in patients with fatigue and in people on a keto diet, helped on some tests only."
     },
     {
      "group": "Older adults",
-     "finding": "No change in 23 people over 65 after 12 weeks at 25 g a day. In 18 older men, a single drink sped up reactions but not memory."
+     "finding": "No change in 23 people over 65 after 12 weeks on 25 g a day of a butanediol ester. In 18 older men, a single drink of an ester sped up reactions but not memory."
     }
    ],
    "dose": "Mostly 25 to 50 g of an ester",
@@ -695,9 +695,9 @@
      "year": 2024,
      "journal": "Exp Physiol",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "were attenuated with KME leading to 6.8 (95% CL: 1.0, 12.6) more correct responses per minute compared to PLA (P = 0.018)",
-     "funding_or_coi": null
+     "funding_or_coi": "One author held stock in ketone companies, including HVMN, whose ester was tested, and worked there when the study was planned."
     },
     {
      "pmid": "37141424",
@@ -736,8 +736,44 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "14 of 33 trials found no benefit, including two of ketone salts, a 12-week trial in older adults and one in people with type 2 diabetes.",
+   "counter_evidence": "15 of 34 trials found no benefit, including three that tested ketone salts, a 12-week trial in older adults and one in people with type 2 diabetes.",
    "counter_sources": [
+    {
+     "pmid": "40035490",
+     "doi": "10.1152/ajpregu.00057.2024",
+     "title": "Multisystem impact of altering acid load of ingested exogenous ketone supplements at rest in young healthy adults.",
+     "first_author": "McClure TS",
+     "year": 2025,
+     "journal": "Am J Physiol Regul Integr Comp Physiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no differences between conditions for blood gases, respiratory gas exchange, blood pressure, or cognitive performance.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39575959",
+     "doi": "10.17116/jnevro202412410148",
+     "title": "[The technology of induction of physiological ketosis in asthenia of various origins and decreased resistance to cognitive and physical activity].",
+     "first_author": "Morozova MA",
+     "year": 2024,
+     "journal": "Zh Nevrol Psikhiatr Im S S Korsakova",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "By the end of the study, the experimental group showed a significant improvement in all cognitive tests.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36248655",
+     "doi": "10.3389/fnins.2022.971144",
+     "title": "The effects of a 6-week controlled, hypocaloric ketogenic diet, with and without exogenous ketone salts, on cognitive performance and mood states in overweight and obese adults.",
+     "first_author": "Kackley ML",
+     "year": 2022,
+     "journal": "Front Neurosci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Performance in the math processing and go/no-go cognitive tests were lower for KD + PL and LFD participants, respectively, compared to KD + KS.",
+     "funding_or_coi": "Two authors worked for Metagenics."
+    },
     {
      "pmid": "31751935",
      "doi": "10.1123/ijsnem.2019-0122",
@@ -783,7 +819,7 @@
     },
     {
      "pmid": "39190580",
-     "who": "McClure 2024, 23 men, severe low oxygen",
+     "who": "McClure 2024, 16 men, severe low oxygen",
      "result": "benefit"
     },
     {
@@ -932,6 +968,11 @@
      "result": "none"
     },
     {
+     "pmid": "40035490",
+     "who": "McClure 2025, 20 adults at rest, ester or salts",
+     "result": "none"
+    },
+    {
      "pmid": null,
      "who": "Waldman 2023, women, low dose (doi 10.1007/s41465-023-00275-w)",
      "result": "none"
@@ -957,14 +998,14 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "3 of 8 small trials found less hunger, 4 found no change and 1 found it only in healthier people. When researchers measured food eaten, the total didn't clearly drop.",
+   "grade_reason": "3 of 8 small trials found less hunger, all with an ester. 4 found no change and 1 found it only in healthier people. When researchers measured food eaten, the total didn't clearly drop.",
    "safety_label": null,
-   "effect_number": "Hunger was about 50% lower 1.5 to 4 hours after an ester than after sugar in 15 adults. Food eaten after exercise: 964 calories with ketones, 997 with sugar in 13 adults.",
-   "real_life": "You may feel less hungry for a couple of hours. That hasn't turned into eating clearly less.",
+   "effect_number": "Hunger was about 50% lower 1.5 to 4 hours after an ester than after sugar in 15 adults. Food eaten after exercise: 964 calories with an ester, 997 with sugar in 13 adults.",
+   "real_life": "You may feel less hungry for a couple of hours after an ester. That hasn't turned into eating clearly less.",
    "groups": [
     {
      "group": "Metabolic syndrome, prediabetes or type 2 diabetes",
-     "finding": "No change in hunger in three small trials."
+     "finding": "No change in hunger in three small trials of an ester."
     },
     {
      "group": "Ketone salts",
@@ -973,7 +1014,7 @@
    ],
    "dose": "25 to 65 g of an ester",
    "duration": "One drink, followed for a few hours",
-   "plain_english": "A strong ketone drink can take the edge off hunger for a few hours. It worked in some small trials and not in others. The drink has calories too, and nobody has shown it makes you eat clearly less over a day.",
+   "plain_english": "A ketone ester can take the edge off hunger for a few hours. It worked in some small trials and not in others. The drink has calories too, and nobody has shown it makes you eat clearly less over a day.",
    "sources": [
     {
      "pmid": "29105987",
@@ -1114,28 +1155,32 @@
    "effect": "mixed",
    "direction": "improves",
    "studies": 43,
-   "studies_basis": "The 43 trials and 586 people in a 2022 review, nearly all of a single drink. We checked the week-to-month trials ourselves, one by one.",
+   "studies_basis": "The 43 trials and 586 people in a 2022 review, nearly all of a single drink. Not all were randomized: 36 of its 58 comparisons were. The blood sugar figure comes from the 33 that had a comparison drink. We checked the week-to-month trials ourselves, one by one.",
    "participants": 586,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "One drink lowers blood sugar for a few hours in trial after trial. Taken daily for weeks, it hasn't reliably improved long-term blood sugar.",
+   "grade_reason": "One drink usually lowers blood sugar for a few hours, but not in every group. Taken daily for weeks, it hasn't reliably improved long-term blood sugar.",
    "safety_label": null,
    "effect_number": "About 8.5 mg/dL lower than placebo after a drink (range 6.5 to 10.3), in a 2022 review.",
    "real_life": "That's a dip for a few hours, not a lower number at your next checkup.",
    "groups": [
     {
-     "group": "Type 2 diabetes, one drink",
-     "finding": "Blood sugar after a meal rose 36% less with 30 g of an ester and 22% less with salts."
+     "group": "Type 2 diabetes, one drink before a meal",
+     "finding": "Blood sugar rose 36% less with 30 g of an ester and 22% less with salts, in 14 people."
+    },
+    {
+     "group": "Type 2 diabetes, one drink on an empty stomach",
+     "finding": "No drop in blood sugar in 18 people on an ester."
     },
     {
      "group": "Type 2 diabetes, 14 days",
-     "finding": "No change in average blood sugar."
+     "finding": "No change in average blood sugar with an ester three times a day."
     },
     {
      "group": "Type 2 diabetes, 90 days",
-     "finding": "Glucose sensors read lower, but 40% of the ketone group quit, against 10% on placebo."
+     "finding": "Glucose sensors read lower with a drink of BHB and butanediol, but 40% of that group quit, against 10% on placebo."
     },
     {
      "group": "Obesity, 14 days",
@@ -1148,7 +1193,7 @@
    ],
    "dose": "Mostly 10 to 50 g of an ester, 15 to 30 minutes before a meal",
    "duration": "A few hours in most trials, up to 90 days",
-   "plain_english": "Ketone drinks pull blood sugar down for a few hours, esters more than salts. That part is well tested. What's missing is proof that it adds up. Trials lasting weeks are small and disagree, so don't use this in place of diabetes treatment.",
+   "plain_english": "Ketone drinks usually pull blood sugar down for a few hours, esters more than salts. That part is well tested, though it failed in people with type 2 diabetes who drank an ester on an empty stomach. What's missing is proof that it adds up. Trials lasting weeks are small and disagree, so don't use this in place of diabetes treatment.",
    "sources": [
     {
      "pmid": "35380602",
@@ -1158,7 +1203,7 @@
      "year": 2022,
      "journal": "Adv Nutr",
      "type": "meta-analysis",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "when compared with placebo, blood BHB increased (MD = 1.98 mM; 95% CI: 1.52, 2.45 mM; P < 0.001) and blood glucose decreased (MD = -0.47 mM; 95% CI: -0.57, -0.36 mM; P < 0.001).",
      "funding_or_coi": null
     },
@@ -1199,7 +1244,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 14-day trial in type 2 diabetes, a 12-week trial of BHB and an 8-week trial of salts found no lasting change.",
+   "counter_evidence": "In type 2 diabetes, one ester drink on an empty stomach and 14 days of daily use both did nothing. A 12-week trial of BHB and an 8-week trial of salts found no lasting change.",
    "counter_sources": [
     {
      "pmid": "37991451",
@@ -1256,7 +1301,7 @@
    "grade_reason": "6 of 7 trials found no faster recovery. A 2026 review of 16 studies also found little benefit.",
    "safety_label": null,
    "effect_number": "Muscle soreness in a 2026 review: standardized effect 0.39 (range -0.29 to 1.07), no clear difference.",
-   "real_life": "Two days after a brutal leg workout, strength was down just as much with ketones as without.",
+   "real_life": "Two days after a brutal leg workout, strength was down just as much with an ester as without.",
    "groups": [
     {
      "group": "Three weeks of extreme training",
@@ -1264,7 +1309,7 @@
     },
     {
      "group": "Refilling muscle fuel",
-     "finding": "No better in 8 or 9 men who drank ketones after exercise. One trial saw 50% more, but only with sugar dripped into a vein."
+     "finding": "No better in 8 or 9 men who drank an ester after exercise. One ester trial saw 50% more, but only with sugar dripped into a vein."
     },
     {
      "group": "8-day races",
@@ -1273,7 +1318,7 @@
    ],
    "dose": "25 to 80 g of an ester a day after exercise",
    "duration": "Hours to 3 weeks",
-   "plain_english": "Recovery is the newer sales pitch, and it isn't holding up. Strength came back no faster, and two trials in 8-day races found nothing. One study of brutal overtraining looked good, but most people never train like that.",
+   "plain_english": "Recovery is the newer sales pitch, and it isn't holding up. Strength came back no faster, and two trials in 8-day races found nothing. One study of an ester during brutal overtraining looked good, but most people never train like that.",
    "sources": [
     {
      "pmid": "42958814",
@@ -1336,7 +1381,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "One 3-week overload trial found ketone users handled more training. One trial with a sugar drip found faster refilling of muscle fuel.",
+   "counter_evidence": "One 3-week overload trial found that men on an ester handled more training. One ester trial with a sugar drip found faster refilling of muscle fuel.",
    "counter_sources": [
     {
      "pmid": "31039280",
@@ -1427,7 +1472,7 @@
    ],
    "dose": "3 to 60 g a day",
    "duration": "4 to 12 weeks",
-   "plain_english": "Being in ketosis from a drink isn't the same as burning your own fat. In every trial that weighed people, ketones did no clearly better than placebo.",
+   "plain_english": "Being in ketosis from a drink isn't the same as burning your own fat. In every trial that weighed people, an ester, salts or plain BHB did no clearly better than placebo.",
    "sources": [
     {
      "pmid": "36714318",
@@ -1490,7 +1535,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "none found after searching: exogenous ketones or ketone ester or ketone salts or beta-hydroxybutyrate with body weight, weight loss or body composition, in randomized trials. One 8-week trial leaned toward ketones without a clear difference.",
+   "counter_evidence": "none found after searching: exogenous ketones or ketone ester or ketone salts or beta-hydroxybutyrate with body weight, weight loss or body composition, in randomized trials. One 8-week trial leaned toward salts without a clear difference.",
    "counter_sources": [],
    "counted_trials": [
     {
@@ -1534,19 +1579,19 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "3 of 5 trials found no difference, 1 found more fat, and 1 found a little less deep belly fat with no change overall.",
+   "grade_reason": "3 of 5 trials found no difference. 1 found more fat, with a drink that also delivers lactate, and 1 found a little less deep belly fat with no change overall.",
    "safety_label": null,
    "effect_number": "Adults on a diet lost 4.3 lb of fat with salts and 1.8 lb with placebo in 8 weeks, not a clear difference. Women on a diet lost about 5.7 lb in every group.",
    "real_life": null,
    "groups": [
     {
      "group": "Belly fat",
-     "finding": "44 Japanese adults took about 3 g a day or placebo for 12 weeks. Deep belly fat ended a little lower with ketones, but weight and overall fat didn't differ."
+     "finding": "44 Japanese adults took about 3 g a day of plain BHB or placebo for 12 weeks. Deep belly fat ended a little lower with BHB, but weight and overall fat didn't differ."
     }
    ],
    "dose": "3 to 60 g a day",
    "duration": "4 to 12 weeks",
-   "plain_english": "Ketone powders are often sold as fat burners. The trials don't back that up. A ketone drink is extra fuel, and in 10 adults with obesity, 4 weeks of one version added some fat.",
+   "plain_english": "Ketone powders are often sold as fat burners. The trials don't back that up. A ketone drink is extra fuel, and in 10 adults with obesity, 4 weeks of a drink combining ketones and lactate added some fat.",
    "sources": [
     {
      "pmid": "36714318",
@@ -1597,7 +1642,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "One 12-week trial found less deep belly fat with about 3 g a day. A correction to the paper was published later, and we couldn't open it.",
+   "counter_evidence": "One 12-week trial found less deep belly fat with about 3 g a day of plain BHB. A correction to the paper was published later, and we couldn't open it.",
    "counter_sources": [
     {
      "pmid": "37121721",
@@ -1666,7 +1711,7 @@
    ],
    "dose": "25 g of an ester after exercise and again 30 minutes before bed",
    "duration": "One night to 8 days",
-   "plain_english": "One small lab study found that cyclists slept a bit better after a punishing day. Two longer trials during 8-day races found nothing. There's no reason to buy it for sleep yet.",
+   "plain_english": "One small lab study found that cyclists slept a bit better on an ester after a punishing day. Two longer trials during 8-day races, one of an ester and one of butanediol, found nothing. There's no reason to buy it for sleep yet.",
    "sources": [
     {
      "pmid": "37259248",
@@ -1781,7 +1826,7 @@
    "groups": [
     {
      "group": "Healthy young adults",
-     "finding": "No change at rest or under stress in 19 people."
+     "finding": "No change in 19 people on an ester, at rest or under stress, or in 20 people at rest on an ester or salts."
     }
    ],
    "dose": "Varied",
@@ -1823,9 +1868,21 @@
      "read": "abstract",
      "finding_quote": "acute KME ingestion did not modulate neuro-cardiovascular measures at rest or during stress in healthy young adults",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "40035490",
+     "doi": "10.1152/ajpregu.00057.2024",
+     "title": "Multisystem impact of altering acid load of ingested exogenous ketone supplements at rest in young healthy adults.",
+     "first_author": "McClure TS",
+     "year": 2025,
+     "journal": "Am J Physiol Regul Integr Comp Physiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no differences between conditions for blood gases, respiratory gas exchange, blood pressure, or cognitive performance.",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2026 trial of 34 people at altitude found lower morning blood pressure with ketones.",
+   "counter_evidence": "A 2026 trial of 34 people at altitude found lower morning blood pressure with an ester.",
    "counter_sources": [
     {
      "pmid": "42709151",
@@ -1901,23 +1958,23 @@
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Across the review the rise wasn't clear, but it grew with the dose, and newer trials with 50 g or so saw a real jump. The trials were short and mostly in healthy people.",
+   "grade_reason": "Across the review the rise wasn't clear, but it grew with the dose, and newer trials with 50 g or so of an ester saw a real jump. The trials were short and mostly in healthy people.",
    "safety_label": "Rises with bigger doses",
-   "effect_number": "Resting heart rate: standardized effect 0.17 (range -0.14 to 0.47), larger at higher doses. In one 50 g trial it rose 13 beats a minute, against 4 on placebo.",
+   "effect_number": "Resting heart rate: standardized effect 0.17 (range -0.14 to 0.47), larger at higher doses. With 50 g of a butanediol ester it rose 13 beats a minute, against 4 on placebo.",
    "real_life": "Your watch may show a higher number for a couple of hours.",
    "groups": [
     {
      "group": "Lower doses",
-     "finding": "No change in 19 young adults at about 0.18 g per lb, or 33 g for a 180 lb person."
+     "finding": "No change in 19 young adults on an ester at about 0.18 g per lb, or 33 g for a 180 lb person."
     },
     {
      "group": "During exercise",
-     "finding": "19 trained adults had a higher heart rate at the same pace, and no better result."
+     "finding": "19 trained adults on an ester had a higher heart rate at the same pace, and no better result."
     }
    ],
    "dose": "Mostly at 50 g or more",
    "duration": "A few hours",
-   "plain_english": "A big ketone drink can make your heart beat faster for a while, at rest and during exercise. These trials were mostly in healthy people, so if you have a heart condition, ask your doctor first.",
+   "plain_english": "A big dose of a ketone ester can make your heart beat faster for a while, at rest and during exercise. These trials were mostly in healthy people, so if you have a heart condition, ask your doctor first.",
    "sources": [
     {
      "pmid": "38145410",
@@ -1956,7 +2013,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A trial of 19 healthy young adults found no change in heart rate.",
+   "counter_evidence": "A trial of 19 healthy young adults found no change in heart rate with an ester.",
    "counter_sources": [
     {
      "pmid": "41047637",
@@ -1975,8 +2032,8 @@
  ],
  "dosing": {
   "typical": "There's no proven dose, because no benefit is firm yet. Studies mostly used 25 to 50 g of a ketone ester at a time. Salt studies used roughly 10 to 25 g. If you try it, start small: stomach trouble goes up with the dose.",
-  "timing": "Blood ketones peak within about an hour and are back to normal in 3 to 4 hours. Try it on a training day first, never for the first time on race day.",
-  "with_food": "Food blunts it. A meal beforehand cut the peak in blood ketones by a third in 16 people.",
+  "timing": "After the most-studied ester, or after salts, blood ketones are back to normal in 3 to 4 hours. A butanediol ester can take 2 hours to peak. Try it on a training day first, never for the first time on race day.",
+  "with_food": "Food blunts it. A meal before an ester cut the peak in blood ketones by a third in 16 people.",
   "sources": [
    {
     "pmid": "29163194",
@@ -2000,6 +2057,18 @@
     "type": "RCT",
     "read": "full_text",
     "finding_quote": "KE intake transiently increased blood d-β-hydroxybutyrate to ~3 mM",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42294671",
+    "doi": "10.1519/JSC.0000000000005564",
+    "title": "Exogenous Ketones Preserve Rate of Force Development in Young Adults.",
+    "first_author": "Stoner JT",
+    "year": 2026,
+    "journal": "J Strength Cond Res",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Capillary R -BHB concentrations rose incrementally post-BO-BD ingestion and peaked at 120-minutes",
     "funding_or_coi": null
    },
    {
@@ -2058,7 +2127,7 @@
      "first_author": "Evans M",
      "year": 2022,
      "journal": "Sports Med",
-     "type": "systematic review",
+     "type": "other",
      "read": "full_text",
      "finding_quote": "currently, most commercially available ingestible KS are a racemic mixture of R-βHB and S-βHB enantiomers of βHB",
      "funding_or_coi": null
@@ -2151,11 +2220,71 @@
   }
  ],
  "safety": {
-  "upper_limit": "No official upper limit exists that we could find. Among the longest trials, one gave older adults 25 g a day of an ester for 12 weeks and one gave people with type 2 diabetes 30 g a day for 90 days, each against placebo. We found no trial lasting years.",
-  "side_effects": "Nausea, reflux and diarrhea have all been reported. They're mostly mild, and worse with big doses of salts. One pro cyclist dropped out of a study after long vomiting and dizziness. In a 90-day trial, 40% of the ketone group quit, mostly over stomach trouble and taste. A big dose also makes your blood slightly more acidic, can raise your heart rate, and cuts blood flow to the brain by roughly 10% to 19% for a while. We don't know if that matters over time.",
-  "interactions": "Diabetes pills called SGLT2 inhibitors (such as Farxiga, Jardiance and Invokana) can cause ketoacidosis, a dangerous acid buildup, even with normal blood sugar. Adding ketones on top hasn't been properly tested, so ask your doctor first. Ketones also lower blood sugar for a few hours, which matters if you take insulin or other diabetes medicine. In 10 people, a ketone drink before alcohol lowered their breath alcohol reading. Never use it to feel or seem sober enough to drive.",
-  "talk_to_clinician_first": "Don't take ketones without your doctor's OK if you have type 1 diabetes, use insulin or have ever had ketoacidosis. Ketones from a drink would also muddy a home ketone test. If you have diabetes, get emergency help for belly pain, vomiting, trouble breathing or extreme tiredness. Ask first if you have heart, kidney or liver disease, or have been told to limit salt. Pregnant or breastfeeding: leave it out, because trials shut these women out and we found no safety research. Tested athletes: a 2017 study said the World Anti-Doping Agency doesn't ban ketones. Check the current list, and pick a batch tested for sport.",
+  "upper_limit": "No official upper limit exists that we could find. Among the longest trials, one gave older adults 25 g a day of an ester for 12 weeks and one gave people with type 2 diabetes 30 g a day of BHB and butanediol for 90 days, each against placebo. We found no trial lasting years.",
+  "side_effects": "Nausea, reflux and diarrhea have all been reported. They're mostly mild, and worse with big doses of salts. One pro cyclist dropped out of an ester study after long vomiting and dizziness. In a 90-day trial of a BHB and butanediol drink, 40% of the ketone group quit, mostly over stomach trouble and taste. A big dose of an ester also makes your blood slightly more acidic, can raise your heart rate, and cuts blood flow to the brain by roughly 10% to 19% for a while. We don't know if that matters over time.",
+  "interactions": "SGLT2 drugs (such as Farxiga, Jardiance and Invokana) are taken for diabetes and heart failure. They can cause ketoacidosis, a dangerous acid buildup, even with normal blood sugar. Adding ketones on top has barely been tested. One early trial gave a single ester drink to 20 people with heart failure, 10 of them on these drugs, and saw no serious harm. That's far too small to prove it's safe, and it left out people with type 1 diabetes. Ketones also lower blood sugar for a few hours, which matters if you take insulin or other diabetes medicine. In 10 people, a drink of BHB and butanediol before alcohol lowered their breath alcohol reading. Never use it to feel or seem sober enough to drive.",
+  "talk_to_clinician_first": "Don't use ketones if you have type 1 diabetes or take an SGLT2 drug (such as Farxiga, Jardiance or Invokana), even for heart failure, unless your diabetes doctor or the doctor who prescribes the drug agrees. The same goes if you use insulin or have ever had ketoacidosis. Stop ketones right away if you get sick or badly dehydrated, and ask your doctor about pausing the SGLT2 drug too. Stop a few days before any procedure you have to fast for. If you have diabetes or take one of those drugs, get emergency help for belly pain, vomiting, trouble breathing or extreme tiredness, even if your blood sugar looks normal. Ketones from a drink would also muddy a home ketone test. Ask first if you have heart, kidney or liver disease, or have been told to limit salt. Pregnant or breastfeeding: leave it out, because trials shut these women out and we found no safety research. Tested athletes: a 2017 study said ketones were not on the World Anti-Doping Agency's banned list then. That's old and can't tell you today's rules, so check the current list yourself. Supplements can carry doping risks, so pick a batch tested for sport.",
   "sources": [
+   {
+    "pmid": "40043832",
+    "doi": "10.1016/j.cardfail.2025.01.028",
+    "title": "Therapeutic Ketosis for Heart Failure: A State-of-the-Art Review.",
+    "first_author": "Kodur N",
+    "year": 2025,
+    "journal": "J Card Fail",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Patients who develop acute illness or severe dehydration should immediately cease all ketosisinducing practices (so-called sick-day management, which includes withholding exogenous ketones and SGLT2 inhibitors).",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40139871",
+    "doi": "10.1016/j.jacbts.2024.10.014",
+    "title": "Metabolic and Pharmacokinetic Profiling of a Ketone Ester by Background SGLT2 Inhibitor Therapy in HFrEF.",
+    "first_author": "Selvaraj S",
+    "year": 2025,
+    "journal": "JACC Basic Transl Sci",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "No gastrointestinal adverse effects were reported, nor were serious adverse events observed.",
+    "funding_or_coi": "Paid for by the US National Institutes of Health and the American Heart Association. Several authors have ties to drug companies."
+   },
+   {
+    "pmid": "42679839",
+    "doi": "10.1016/S2213-8587(26)00162-2",
+    "title": "Ketoacidosis with SGLT2 inhibitors in routine clinical practice of type 2 diabetes: Scandinavian cohort and nested case-control study.",
+    "first_author": "Kadesjö E",
+    "year": 2026,
+    "journal": "Lancet Diabetes Endocrinol",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "patients should be instructed to pause treatment during acute illness and stress",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "37441367",
+    "doi": "10.1155/2023/6615624",
+    "title": "Diabetic Ketoacidosis Associated with Sodium-Glucose Cotransporter 2 Inhibitors: Clinical and Biochemical Characteristics of 29 Cases.",
+    "first_author": "Stamatiades GA",
+    "year": 2023,
+    "journal": "Int J Endocrinol",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "Clinicians should consider the possibility of DKA in SGLT2i-treated patients presenting with these symptoms, even in absence of marked hyperglycemia.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41570809",
+    "doi": "10.1123/ijsnem.2025-0111",
+    "title": "UCI Sports Nutrition Project: Considerations and Applications for the Use of Sports Foods and Supplements to Improve Performance in Cycling.",
+    "first_author": "Whitfield J",
+    "year": 2026,
+    "journal": "Int J Sport Nutr Exerc Metab",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "highlighting key considerations surrounding the safety and anti-doping risks that supplements pose among athletes",
+    "funding_or_coi": null
+   },
    {
     "pmid": "39137624",
     "doi": "10.1016/j.jnha.2024.100329",
@@ -2371,7 +2500,7 @@
   },
   {
    "claim": "Pro cyclists use ketones, so they must work",
-   "reality": "Pros have been tested. 10 of them were 2% slower over about 19 miles after a ketone drink, and most trials in trained riders found no gain. One trial in 28 pros did find 3% more power early in a ride, with baking soda taken alongside. No gain was reported in the repeat test hours later.",
+   "reality": "Pros have been tested. 10 of them were 2% slower over about 19 miles after a ketone ester, and most trials in trained riders found no gain. One trial in 28 pros did find 3% more power early in a ride, on an ester with baking soda alongside. No gain was reported in the repeat test hours later.",
    "sources": [
     {
      "pmid": "29109686",
@@ -2401,7 +2530,7 @@
   },
   {
    "claim": "Higher ketones mean better performance",
-   "reality": "A review of 16 studies looked for that and found no link between dose and results. In one trial the bigger dose lowered peak power while the smaller one didn't.",
+   "reality": "A review of 16 studies looked for that and found no link between dose and results. In one trial the bigger dose of an ester lowered peak power while the smaller one didn't.",
    "sources": [
     {
      "pmid": null,
@@ -2437,11 +2566,11 @@
   }
  ],
  "unsure": [
-  "The full text of the December 2026 performance review (doi 10.3390/nu18244216) could not be opened because mdpi.com is blocked here; abstract only.",
+  "The full text of the December 2026 performance review (doi 10.3390/nu18244216) could not be opened by the researcher because mdpi.com is blocked; the reviewer read it and the figures match.",
   "The correction to Katsuya 2023 (PMID 37940581) and the erratum to Nijssen 2026 (PMID 42456615) have no abstract and could not be read.",
-  "FDA pages, UCI and NIH ODS could not be opened, so no US safety letter or cycling federation position is quoted.",
+  "FDA, WADA, USADA, UCI and NIH ODS pages could not be opened. No current anti-doping status is stated: only a 2017 paper supports the banned-list line, and a new list starts January 1, 2027.",
   "Vestergaard 2021 is counted as less hunger from its title and conclusion; the scores are not in the abstract.",
-  "Blood Glucose: an expert might want a D, since weeks-long trials are mostly null, or a B for the single-drink effect alone.",
+  "Blood Glucose stays C: the reviewer agreed. One drink works for hours in most groups, and weeks of use are unproven.",
   "Cox 2016: size of the performance study (8 athletes) and the result come from a 2022 review and later full texts, not the abstract."
  ],
  "search_log": [
@@ -2494,6 +2623,16 @@
    "tool": "WebSearch",
    "query": "EFSA, FDA GRAS, UCI and WADA pages on ketone supplements",
    "results": "EFSA 2022 opinion opened through PubMed; FDA and UCI pages blocked"
+  },
+  {
+   "tool": "PubMed",
+   "query": "SGLT2 inhibitors AND previous ketoacidosis AND (risk factors OR consensus)",
+   "results": "38, first 12 read; two used in safety"
+  },
+  {
+   "tool": "PubMed",
+   "query": "exogenous ketones AND (anti-doping OR WADA OR UCI)",
+   "results": "42, first 20 returned, 12 opened; no current status found"
   },
   {
    "tool": "Retraction Watch file",

@@ -308,5 +308,141 @@
   "clarity": 9,
   "organization": 9,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Jafarnia 2017 (DOI 10.5812/archneurosci.14332) added as a win, with its own group line. Two more missed trials found and added too: Zamani 2026 (DOI 10.5812/jjnpp-172452) and Shahdadi 2017 (DOI 10.4314/tjpr.v16i11.24). Now 24 trials: 12 benefit, 2 split, 10 none. The basis says 11 of the 12 wins are from Iran and the maker paid for the other. Three labor-anxiety trials are named as left out. Letter stays C.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "The 1.5 g death is in the upper limit and the spice myth, worded as a secondhand report. The text now says the reviews disagree, don't show the original cases, and that any dose in grams is risky.",
+   "evidence_pmids": [
+    "22228962",
+    "42186868",
+    "28293386"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "'Pregnant or trying to be' is in dose_note. Period Pain, Libido and Menopause Symptoms each carry one short sentence. Safety mentions the cervix trials: there are two (Sadi 2016 and DOI 10.22038/ijp.2020.50061.3992), so it says two, not one. No Miscarriage row, and it's no longer proposed.",
+   "evidence_pmids": [
+    "28180016",
+    "42186868"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "The adjusted result, -0.01 (-0.66 to 0.46), is in effect_number and in plain words in counter_evidence. The row says only two trials tested cramps, both in Iran. Pain relievers are called better tested, not safer, with a Cochrane source.",
+   "evidence_pmids": [
+    "41151539",
+    "26224322"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Corridori 2025 is now split and named as bipolar disorder or depression, 40 people, 33 finished, with a group line. The total is 38 trials (22 benefit, 6 split, 10 none) after adding Zamani 2026, Helvian 2025, Lalezari 2024 and Lopresti 2026 in children. Letter stays B.",
+   "evidence_pmids": [
+    "39754520"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "partly",
+   "what": "Abedimanesh 2017, Ebrahimi 2024 and Nishide 2018 are left out of the depression count, and the basis and unsure list say so. Abedimanesh reports only change within each group, and we couldn't read results against placebo for the other two. No letter depends on them.",
+   "evidence_pmids": [
+    "42964506",
+    "38385429"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Row now rests on Zamani 2022 (9 trials, 564 people, 3.42 points), so the effect went from trivial to small. 5.33 and 7.49 are in the groups and plain text with the people named, and 'under 1 point' is tied to adults in general. The 3.42 fits the row because it pools more trials and is newer than the 0.65 review. All Iran is stated. Letter stays C.",
+   "evidence_pmids": [
+    "36570145",
+    "34444896",
+    "39593185",
+    "38796446"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Iran is named in ADHD, Erectile Function, Blood Pressure, Period Pain, LDL, Triglycerides and Libido, and also in Anxiety, Appetite, Cognition, Muscle Strength and Bleeding. LDL and triglycerides say 'all', not 'nearly all': the one French trial in that review isn't in either pool.",
+   "evidence_pmids": [
+    "34444896",
+    "36570145",
+    "42895808"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Changed to 54 children, 43 of them analyzed. 58 is the number before four were excluded.",
+   "evidence_pmids": [
+    "42895808"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Counter-evidence now gives both 2022 reviews: one with no clear change in HbA1c, one with a drop of 0.18 points.",
+   "evidence_pmids": [
+    "35866520",
+    "36570145"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "The PMS pool is described as five trials including one without a placebo and one that was really about menopause. A fourth placebo trial, a 2026 maker preprint (DOI 10.64898/2026.10.19.26365879), is counted. The rules would then give a B; an override holds it at C.",
+   "evidence_pmids": [
+    "41151539"
+   ]
+  },
+  {
+   "id": "Erectile Function",
+   "action": "fixed",
+   "what": "From the lead's note, not a finding: Safarinejad compared saffron with sildenafil and had no placebo, so it's no longer counted. Five controlled trials are (4 benefit, 1 none), so the effect went from mixed to small. The rules give a B; an override holds it at C because only two trials were in men with ordinary erection problems.",
+   "evidence_pmids": [
+    "20520621",
+    "22552758",
+    "30795785"
+   ]
+  },
+  {
+   "id": "Blood Glucose",
+   "action": "disputed",
+   "what": "Kept at C, which the reviewer accepts. All 10 trials in the main review are from Iran, its fasting glucose result shows signs of missing trials (Egger p = 0.036), and reviews disagree on HbA1c, so consistency is low.",
+   "evidence_pmids": [
+    "38559777",
+    "35866520",
+    "36570145",
+    "39818282"
+   ]
+  },
+  {
+   "id": "Muscle Soreness",
+   "action": "disputed",
+   "what": "Kept at D, which the reviewer accepts. A second trial was found (a 2018 Canadian thesis, OpenAlex W7239937847, split), so there are two tiny trials without a clear answer: too little research.",
+   "evidence_pmids": [
+    "24915175"
+   ]
+  },
+  {
+   "id": "Muscle Strength",
+   "action": "disputed",
+   "what": "Kept at D, which the reviewer accepts. A second trial was found (Moghadam 2018, OpenAlex W2913473431, no difference), so the two trials disagree: too little research.",
+   "evidence_pmids": [
+    "26811090"
+   ]
+  }
+ ]
 }
