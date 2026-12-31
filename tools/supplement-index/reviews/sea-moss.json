@@ -1,12 +1,12 @@
 {
  "slug": "sea-moss",
  "reviewed": "2026-12-31",
- "visitor_conclusion": null,
- "right_conclusion": null,
+ "visitor_conclusion": "It isn't proven for anything. One small company-linked trial hints at better cardio, from a capsule. The iodine can hurt people with thyroid trouble. If I like it as food, buy one with iodine and metals listed.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Endurance",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 1,
@@ -14,7 +14,7 @@
   },
   {
    "claim": "Fatigue",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 1,
@@ -22,15 +22,15 @@
   },
   {
    "claim": "Blood Glucose",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 2,
-   "why_if_different": null
+   "why_if_different": "Same letter, different count: page says 3, I said 2 blind. Going by who was assigned at random, only 1 of the 3 says so (the 2006 thesis). See f3."
   },
   {
    "claim": "Body Weight",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 0,
@@ -38,7 +38,7 @@
   },
   {
    "claim": "Thyroid Function",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 0,
@@ -46,7 +46,7 @@
   },
   {
    "claim": "Gut Bacteria",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 0,
@@ -54,7 +54,7 @@
   },
   {
    "claim": "Skin Hydration",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 0,
@@ -62,7 +62,7 @@
   },
   {
    "claim": "Respiratory Infections",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 0,
@@ -70,7 +70,7 @@
   },
   {
    "claim": "Thyroid Problems",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "can trigger or worsen an overactive thyroid; case reports only",
    "my_studies": 0,
@@ -78,7 +78,7 @@
   },
   {
    "claim": "Heavy Metals",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "arsenic and mercury found in some dried products; amounts vary",
    "my_studies": 0,
@@ -86,7 +86,7 @@
   },
   {
    "claim": "Food Poisoning",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "Salmonella and other germs isolated from products sold in the US; Gracilaria poisonings abroad",
    "my_studies": 0,
@@ -94,7 +94,7 @@
   },
   {
    "claim": "High Potassium",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "one case, kidney disease and losartan",
    "my_studies": 0,
@@ -102,14 +102,126 @@
   },
   {
    "claim": "Liver Injury",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "two case reports, one with other herbs",
    "my_studies": 0,
    "why_if_different": null
   }
  ],
- "findings": [],
+ "findings": [
+  {
+   "id": "f1",
+   "severity": "high",
+   "where": "rows/skin-hydration: plain_english, studies_basis, grade_reason, groups, counter_evidence; proposed_claims/0",
+   "problem": "Untrue 'no human trial' statement. The page says no trial has tested eating it or wearing it. A 2026 randomized, triple-blind trial in 28 healthy people put a serum made with Kappaphycus alvarezii (also sold as Eucheuma cottonii, which the page counts as sea moss) on the hand, and moisture rose at 60 minutes. The comparison was a hyaluronic acid serum, with no blank control, so it doesn't show the seaweed did it. Doi 10.3390/cosmetics13030123.",
+   "fix": "Either drop the row (my pick) and correct the reason given for dropping it, or use the wording in checks c1 to c5. Grade stays D, 0 studies.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "f2",
+   "severity": "medium",
+   "where": "safety/interactions, first sentence",
+   "problem": "'Extra iodine can work against it' has no source, and it isn't what the NIH iodine sheet describes (read through search extracts, page refused): high-dose iodine taken with an antithyroid medicine such as methimazole can add to it and leave the body short of thyroid hormone. The advice to ask first is right.",
+   "fix": "Use checks c6.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "f3",
+   "severity": "medium",
+   "where": "rows/blood-glucose: studies, participants, studies_basis, counter_evidence",
+   "problem": "Counts 3 trials, but only the 2006 thesis is described as randomized. The 2014 study gave the same 10 students two meals a week apart without random order, and the 1997 summary doesn't say. The page leaves out other studies for not being randomized, so the count breaks its own rule. counter_evidence also carries a note to colleagues about the missing DOI.",
+   "fix": "Count 1, participants 30, and describe the other two as not counted. Grade stays D. See checks c7 to c10.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "f4",
+   "severity": "medium",
+   "where": "rows (missing claim): Iron Levels",
+   "problem": "The human use of these seaweeds I found the most studies on is missing. Several small studies gave Eucheuma to anemic pregnant women: Salma 2021, Hanifa 2026 (36 women, 14 days, hemoglobin 9.72 to 11.12 against 9.68 to 10.28 g/dL, doi 10.55606/ijhs.v6i2.7670), Uluwiyatun 2014, Noflidaputri 2018, Gusriani 2022 (10 women, no comparison group, doi 10.51601/ijhp.v2i2.72). None I found was randomized.",
+   "fix": "Consider an Iron Levels row: D, 0 studies counted, with a plain line that the women were on iron pills in the compared studies and that sea moss is something to skip in pregnancy. It has more human data than any of the four empty rows proposed for dropping.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "f5",
+   "severity": "medium",
+   "where": "rows/food-poisoning/real_life",
+   "problem": "The botulism signs are right but leave out trouble breathing, slurred speech and double vision, which the CDC page lists. Trouble breathing is the most urgent to name. No source is given.",
+   "fix": "Use checks c11. CDC page opened: cdc.gov/botulism/signs-symptoms.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "f6",
+   "severity": "medium",
+   "where": "rows/endurance/real_life",
+   "problem": "'The group started near 34, so that's about 5%' is not in the source the page cites. Search extracts of the paper do show 33.68 to 35.22, but the paper itself could not be opened.",
+   "fix": "Cut the sentence until the full paper has been read.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "f7",
+   "severity": "medium",
+   "where": "forms/2 (capsules and gummies)",
+   "problem": "'Many gummies are blends' has no source, and I found none.",
+   "fix": "Say 'Some products are blends' only if a label or product survey is cited. Otherwise: 'Check how much sea moss you get and whether iodine is listed.'",
+   "evidence_pmids": []
+  },
+  {
+   "id": "f8",
+   "severity": "medium",
+   "where": "rows/heavy-metals/real_life",
+   "problem": "'Some metals build up' has no source. FDA's cadmium page says years of low exposure can build up cadmium in the kidneys and liver. I found support for cadmium only, and the page has no cadmium result for sea moss sold in the US.",
+   "fix": "Use checks c12.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "f9",
+   "severity": "medium",
+   "where": "rows/thyroid-function/real_life; rows/skin-hydration/real_life",
+   "problem": "'If you use iodized salt or eat dairy and seafood, you likely get some already' and 'a plain moisturizer is the surer buy' are stated as fact with no source, and I could not confirm either from a page I opened.",
+   "fix": "Both go if these rows are dropped. Otherwise source them or cut them.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "f10",
+   "severity": "medium",
+   "where": "rows/food-poisoning/groups (Homemade or fresh gel); forms/1",
+   "problem": "Storage advice (clean spoon, small batches, throw out if it smells, changes color or molds) has no source. FDA supports keeping perishables at 40°F or below. Smell and looks also can't show that a gel is safe, so listing them alone could reassure people wrongly.",
+   "fix": "Say 'Keep it at 40°F or below. We found no study showing how long it lasts, and it can carry germs you can't see or smell.' Second half is a caution, so keep it only with a CDC or FDA page behind it.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "f11",
+   "severity": "low",
+   "where": "safety and forms, sentences now backed by a source I could open or see quoted",
+   "problem": "Lisinopril and spironolactone raising potassium (DailyMed labels), losartan (label), heart danger from very high potassium (lisinopril label), older, pregnant and weak-immune people at higher risk (FDA), bladderwrack bringing iodine (PMID 33889064), chaparral and liver harm (LiverTox, search extract only), thyroid storm signs (MedlinePlus, search extract only), yellow skin and dark urine (LiverTox, search extract only), acid keeping botulism in check (21 CFR 114, search extract only), carrageenan in plant milks and deli meat (PMC reviews, search extract only).",
+   "fix": "Keep the sentences and add the sources. Links are in checks under opened and unsure.",
+   "evidence_pmids": [
+    "33889064"
+   ]
+  },
+  {
+   "id": "f12",
+   "severity": "low",
+   "where": "rows/body-weight/plain_english",
+   "problem": "'It might fill you up, but that's a guess' could now mention that a trial has been done: NCT07127393 gave 30 young men an omelette with Chondrus crispus and measured appetite. It is listed as finished in March 2026 with no results posted.",
+   "fix": "Add one line if the row stays.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "f13",
+   "severity": "low",
+   "where": "copy/sea-moss.json summary",
+   "problem": "'The gel itself has barely been tested' is softer than the page, which says no finished trial of the jarred gel was found.",
+   "fix": "'The big letdown: we found no finished trial of the gel itself.'",
+   "evidence_pmids": []
+  }
+ ],
  "examine": [],
- "overall": null
+ "overall": {
+  "accuracy": 8,
+  "clarity": 9,
+  "organization": 7,
+  "ready": "after fixes"
+ }
 }

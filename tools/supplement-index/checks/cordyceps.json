@@ -1,0 +1,707 @@
+{
+ "slug": "cordyceps",
+ "checked": "2026-12-31",
+ "retracted": [
+  {
+   "pmid": "26694071",
+   "who": "Sharma 2015, lab or animal paper",
+   "in": "none of ours",
+   "effect_on_us": "None. Not a human trial."
+  },
+  {
+   "pmid": "25878715",
+   "who": "Sharma 2015, lab or animal paper",
+   "in": "none of ours",
+   "effect_on_us": "None. Not a human trial."
+  },
+  {
+   "pmid": "36051477",
+   "who": "Basit 2022, insect control in cotton",
+   "in": "none of ours",
+   "effect_on_us": "None. Not a human trial."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "15118196",
+   "doi": "10.1123/ijsnem.14.2.236",
+   "how": "abstract",
+   "for": "Endurance",
+   "confirms": true,
+   "note": "Time trial 61.4 vs 62.1 min, no effect."
+  },
+  {
+   "pmid": "38931190",
+   "doi": "10.3390/nu16121835",
+   "how": "full_text",
+   "for": "Endurance, Testosterone, Muscle Damage",
+   "confirms": true,
+   "note": "5 km, testosterone and CK numbers match. CK differed at 16 weeks only; no main outcome named."
+  },
+  {
+   "pmid": "41280379",
+   "doi": "10.3389/fnut.2025.1670416",
+   "how": "full_text",
+   "for": "Endurance",
+   "confirms": true,
+   "note": "Pool of 2 cordyceps trials, p = 0.05. Savioli described as improved 5 km time."
+  },
+  {
+   "pmid": "42455764",
+   "doi": "10.1371/journal.pone.0351725",
+   "how": "full_text",
+   "for": "Reaction Time",
+   "confirms": true,
+   "note": "Abstract and table disagree on the post-exercise numbers."
+  },
+  {
+   "pmid": "41829950",
+   "doi": "10.3390/nu18050781",
+   "how": "full_text",
+   "for": "Sprint Performance, Testosterone, Muscle Damage",
+   "confirms": true,
+   "note": "Wang 2021 and Pasha 2024 numbers match; no starting values for power or run times."
+  },
+  {
+   "pmid": "20804368",
+   "doi": "10.1089/acm.2009.0226",
+   "how": "abstract",
+   "for": "Endurance",
+   "confirms": false,
+   "note": "Gain inside the Cs-4 group only; page codes it split."
+  },
+  {
+   "pmid": "38716236",
+   "doi": "10.3389/fphar.2024.1360633",
+   "how": "full_text",
+   "for": "Kidney, Blood Glucose",
+   "confirms": true,
+   "note": "157 trials, 13,143 people, none with placebo; glucose in 53 trials, 4,549 people."
+  },
+  {
+   "pmid": "31049139",
+   "doi": "10.1155/2019/7850863",
+   "how": "full_text",
+   "for": "Kidney",
+   "confirms": false,
+   "note": "Original eGFR result was replaced by a correction."
+  },
+  {
+   "pmid": "33354275",
+   "doi": "10.1155/2020/1981636",
+   "how": "full_text",
+   "for": "Kidney",
+   "confirms": false,
+   "note": "Correction: eGFR rose from 31.8 to 45.6 on cordyceps."
+  },
+  {
+   "pmid": "25519252",
+   "doi": "10.1002/14651858.CD008353.pub2",
+   "how": "abstract",
+   "for": "Kidney",
+   "confirms": true,
+   "note": "Creatinine -60.76 umol/L, 14 studies."
+  },
+  {
+   "pmid": "31201013",
+   "doi": "10.1053/j.jrn.2019.03.083",
+   "how": "abstract",
+   "for": "Kidney, Blood Glucose",
+   "confirms": true,
+   "note": "Numbers match."
+  },
+  {
+   "pmid": "36375237",
+   "doi": "10.1016/j.phymed.2022.154531",
+   "how": "abstract",
+   "for": "Kidney, Blood Glucose",
+   "confirms": true,
+   "note": "Numbers match."
+  },
+  {
+   "pmid": "29849721",
+   "doi": "10.1155/2018/6806943",
+   "how": "abstract",
+   "for": "Blood Glucose",
+   "confirms": true,
+   "note": "26 trials; no change in fasting sugar or HbA1c."
+  },
+  {
+   "pmid": "40726627",
+   "doi": "10.3389/fneur.2025.1555010",
+   "how": "full_text",
+   "for": "Sleep Quality",
+   "confirms": true,
+   "note": "PSQI -6.45 vs -1.00; drink and placebo supplied by the maker."
+  },
+  {
+   "pmid": "34858228",
+   "doi": "10.3389/fpsyt.2021.754921",
+   "how": "full_text",
+   "for": "Sleep Quality",
+   "confirms": true,
+   "note": "AIS numbers match; placebo did better. No sexual function result reported."
+  },
+  {
+   "pmid": null,
+   "doi": "10.37275/ehi.v6i2.130",
+   "how": "abstract",
+   "for": "Sleep Quality",
+   "confirms": false,
+   "note": "Missing from the page."
+  },
+  {
+   "pmid": null,
+   "doi": "10.15212/amm-2024-0089",
+   "how": "abstract",
+   "for": "Sleep Quality, Fatigue",
+   "confirms": false,
+   "note": "Missing from the page. Open, waitlist control."
+  },
+  {
+   "pmid": null,
+   "doi": "10.4163/jnh.2019.52.3.258",
+   "how": "abstract",
+   "for": "Respiratory Infections",
+   "confirms": false,
+   "note": "Missing from the page. No effect on colds."
+  },
+  {
+   "pmid": "37727187",
+   "doi": "10.7759/cureus.43731",
+   "how": "abstract",
+   "for": "Respiratory Infections",
+   "confirms": true,
+   "note": "6.6 vs 7.3 days, p > 0.05."
+  },
+  {
+   "pmid": "37829299",
+   "doi": "10.3389/fphar.2023.1271776",
+   "how": "full_text",
+   "for": "Bleeding",
+   "confirms": true,
+   "note": "Man, 58, on sertraline, ticagrelor and aspirin."
+  },
+  {
+   "pmid": "30195658",
+   "doi": "10.1016/j.oooo.2018.07.005",
+   "how": "abstract",
+   "for": "Bleeding",
+   "confirms": true,
+   "note": "Bleeding after a tooth was pulled."
+  },
+  {
+   "pmid": "8854946",
+   "doi": "10.1016/0048-9697(96)05054-1",
+   "how": "abstract",
+   "for": "Heavy Metals",
+   "confirms": true,
+   "note": "Blood lead 130 and 46 ug/dL."
+  },
+  {
+   "pmid": "33680057",
+   "doi": "10.1155/2021/6651498",
+   "how": "abstract",
+   "for": "Heavy Metals",
+   "confirms": true,
+   "note": "Arsenic 5.77 to 13.20 ug/g, mean 8.85."
+  },
+  {
+   "pmid": "43176365",
+   "doi": "10.3390/ijms272310929",
+   "how": "full_text",
+   "for": "Heavy Metals, safety",
+   "confirms": true,
+   "note": "Describes the long COVID trial the page leaves out."
+  },
+  {
+   "pmid": null,
+   "doi": "10.14309/00000434-201610001-01918",
+   "how": "abstract",
+   "for": "Safety",
+   "confirms": false,
+   "note": "Fatal liver failure with sunitinib; missing from the page."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/respiratory-infections/studies",
+   "now": 1,
+   "should_be": 2,
+   "why": "Jung 2019 was missed. Add it to counted_trials as none, add the source, and set duration to 'During the illness, or 12 weeks'.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.4163/jnh.2019.52.3.258",
+     "quote": "showed no significant impact on the incidence and symptomatology of URI compared to the placebo group"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/respiratory-infections/studies_basis",
+   "now": "Counted by hand: the one placebo-controlled trial we found that gave cordyceps by itself to people with a respiratory infection. We found no trial that tested whether it prevents colds.",
+   "should_be": "Counted by hand: placebo-controlled trials that gave cordyceps by itself and tracked colds or a respiratory infection. Neither found a clear benefit.",
+   "why": "Says no prevention trial exists.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.4163/jnh.2019.52.3.258",
+     "quote": "showed no significant impact on the incidence and symptomatology of URI compared to the placebo group"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/respiratory-infections/grade_reason",
+   "now": "One trial tested it as an add-on for COVID-19, and people didn't clearly recover faster. Nobody seems to have counted colds in healthy people taking it.",
+   "should_be": "Only two trials looked at illness itself. One counted colds in healthy adults and one tested it as an add-on for COVID-19. Neither found a clear benefit.",
+   "why": "Untrue statement.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.4163/jnh.2019.52.3.258",
+     "quote": "showed no significant impact on the incidence and symptomatology of URI compared to the placebo group"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/respiratory-infections/plain_english",
+   "now": "Cordyceps is sold for immunity, but we found no trial showing you'd catch fewer colds. A few studies found more active immune cells in the blood, which isn't the same thing. In one COVID-19 trial, people on it didn't clearly recover faster.",
+   "should_be": "Cordyceps is sold for immunity, but it hasn't been shown to stop colds. In the one trial that counted them, 100 healthy adults took it or a placebo for 12 weeks, and it made no clear difference. Their immune cells were more active in blood tests, which isn't the same thing. In one COVID-19 trial, people on it didn't clearly recover faster.",
+   "why": "Leaves out the deciding trial.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.4163/jnh.2019.52.3.258",
+     "quote": "showed no significant impact on the incidence and symptomatology of URI compared to the placebo group"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows/respiratory-infections/groups/1/finding",
+   "now": "Immune cells were more active in blood tests in a few trials. Those trials didn't count who got sick.",
+   "should_be": "In 100 adults who often caught colds, 12 weeks of Cordyceps militaris didn't clearly change how many colds they got or how bad they felt.",
+   "why": "Untrue as a summary of the research.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.4163/jnh.2019.52.3.258",
+     "quote": "showed no significant impact on the incidence and symptomatology of URI compared to the placebo group"
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "where": "myths/2/reality",
+   "now": "Some trials found more active immune cells in blood tests. The ones we found didn't count colds or sick days, so nobody knows if it keeps you healthier.",
+   "should_be": "Some trials found more active immune cells in blood tests. The one that also counted colds, in 100 healthy adults over 12 weeks, found no clear drop.",
+   "why": "Untrue: one trial did count colds.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.4163/jnh.2019.52.3.258",
+     "quote": "showed no significant impact on the incidence and symptomatology of URI compared to the placebo group"
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "where": "rows/kidney-function/groups/1/finding",
+   "now": "One 98-person trial used a placebo. Creatinine fell, but so did estimated filtration, which is the wrong direction. The two results don't fit together.",
+   "should_be": "One 98-person trial used a placebo. Creatinine fell more with cordyceps, and estimated filtration rose from where it started. The paper later had to correct its main kidney numbers, so treat it with care.",
+   "why": "Prints a result the authors withdrew.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "33354275",
+     "doi": "10.1155/2020/1981636",
+     "quote": "the values of eGFR (45.6 ± 8.4 mL/min/1.73 m^2^) were increased significantly when compared with before therapy (31.8 ± 7.9 mL/min/1.73 m^2^, P < 0.05)"
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "where": "rows/kidney-function/counter_evidence",
+   "now": "The one placebo trial of Cordyceps militaris contradicts itself: creatinine improved while estimated filtration ended lower than with placebo (28.3 vs 32.8). A correction to it was published in 2020.",
+   "should_be": "The one placebo trial of Cordyceps militaris had to correct its creatinine and filtration numbers in 2020. The corrected paper reports a gain, but it doesn't give the placebo group's filtration at the end.",
+   "why": "Prints a result the authors withdrew.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "33354275",
+     "doi": "10.1155/2020/1981636",
+     "quote": "the values of eGFR (45.6 ± 8.4 mL/min/1.73 m^2^) were increased significantly when compared with before therapy (31.8 ± 7.9 mL/min/1.73 m^2^, P < 0.05)"
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "where": "rows/kidney-function/counter_sources/0",
+   "now": "PMID 31049139, quote: After the three-month therapy, the values of eGFR (28.3 ± 5.2) were reduced significantly when compared with the CG group (32.8 ± 9.2, P < 0.05).",
+   "should_be": "Cite the correction, PMID 33354275, DOI 10.1155/2020/1981636, with the quote in evidence",
+   "why": "The quoted sentence was replaced by the correction.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "33354275",
+     "doi": "10.1155/2020/1981636",
+     "quote": "the values of eGFR (45.6 ± 8.4 mL/min/1.73 m^2^) were increased significantly when compared with before therapy (31.8 ± 7.9 mL/min/1.73 m^2^, P < 0.05)"
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "where": "rows/kidney-function/claim",
+   "now": "Kidney Function",
+   "should_be": "Kidney Disease",
+   "why": "claims.json requires this name and validate.py fails without it.",
+   "kind": "wording",
+   "evidence": []
+  },
+  {
+   "id": "c11",
+   "where": "rows/sleep-quality/studies",
+   "now": 2,
+   "should_be": 4,
+   "why": "Two trials were missed. Add Amanda 2025 and Chen 2025 to counted_trials as benefit, and add both sources.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.37275/ehi.v6i2.130",
+     "quote": "PSQI (AMD: -2.90 [95% CI: -3.81, -1.99], p < 0.001)"
+    },
+    {
+     "pmid": null,
+     "doi": "10.15212/amm-2024-0089",
+     "quote": "insomnia (MD, −2.9; 95% CI, −4.6 to −1.2; P = 0.001)"
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "where": "rows/sleep-quality/effect",
+   "now": "too_little_research",
+   "should_be": "mixed",
+   "why": "4 trials, 3 better and 1 worse. Consistency is already low.",
+   "kind": "grade",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.37275/ehi.v6i2.130",
+     "quote": "PSQI (AMD: -2.90 [95% CI: -3.81, -1.99], p < 0.001)"
+    },
+    {
+     "pmid": null,
+     "doi": "10.15212/amm-2024-0089",
+     "quote": "insomnia (MD, −2.9; 95% CI, −4.6 to −1.2; P = 0.001)"
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "where": "rows/sleep-quality/grade",
+   "now": "D",
+   "should_be": "C",
+   "why": "RUBRIC.md: mixed is C.",
+   "kind": "grade",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.37275/ehi.v6i2.130",
+     "quote": "PSQI (AMD: -2.90 [95% CI: -3.81, -1.99], p < 0.001)"
+    },
+    {
+     "pmid": null,
+     "doi": "10.15212/amm-2024-0089",
+     "quote": "insomnia (MD, −2.9; 95% CI, −4.6 to −1.2; P = 0.001)"
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "where": "rows/sleep-quality/studies_basis",
+   "now": "Counted by hand: placebo-controlled trials that gave cordyceps by itself and scored sleep. One found a clear gain and one found placebo did better.",
+   "should_be": "Counted by hand: trials that gave cordyceps by itself, had a comparison group and scored sleep. Three found better sleep and one found placebo did better. One of the three had no placebo, so people knew what they were taking.",
+   "why": "Count changed.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.37275/ehi.v6i2.130",
+     "quote": "PSQI (AMD: -2.90 [95% CI: -3.81, -1.99], p < 0.001)"
+    },
+    {
+     "pmid": null,
+     "doi": "10.15212/amm-2024-0089",
+     "quote": "insomnia (MD, −2.9; 95% CI, −4.6 to −1.2; P = 0.001)"
+    }
+   ]
+  },
+  {
+   "id": "c15",
+   "where": "rows/sleep-quality/grade_reason",
+   "now": "Two trials, opposite answers. The good result came from a special fermented drink, and its maker supplied it. The bad one used 3 g a day of Cordyceps militaris.",
+   "should_be": "The trials disagree. Three found better sleep, but one of those had no placebo and another used a special drink supplied by its maker. In people treated for depression, the placebo group did better.",
+   "why": "'Two trials, opposite answers' is wrong.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.37275/ehi.v6i2.130",
+     "quote": "PSQI (AMD: -2.90 [95% CI: -3.81, -1.99], p < 0.001)"
+    },
+    {
+     "pmid": null,
+     "doi": "10.15212/amm-2024-0089",
+     "quote": "insomnia (MD, −2.9; 95% CI, −4.6 to −1.2; P = 0.001)"
+    }
+   ]
+  },
+  {
+   "id": "c16",
+   "where": "rows/sleep-quality/plain_english",
+   "now": "It's too early to buy it for sleep. One trial of a fermented cordyceps drink found much better sleep in people with insomnia. Another, in people being treated for depression, found the placebo group did better.",
+   "should_be": "It might help some people sleep, but the trials don't agree. Three found better sleep, in people with insomnia, memory worries or long COVID. A fourth, in people being treated for depression, found the placebo group did better.",
+   "why": "Leaves out two trials.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.37275/ehi.v6i2.130",
+     "quote": "PSQI (AMD: -2.90 [95% CI: -3.81, -1.99], p < 0.001)"
+    },
+    {
+     "pmid": null,
+     "doi": "10.15212/amm-2024-0089",
+     "quote": "insomnia (MD, −2.9; 95% CI, −4.6 to −1.2; P = 0.001)"
+    }
+   ]
+  },
+  {
+   "id": "c17",
+   "where": "rows/fatigue/studies",
+   "now": 2,
+   "should_be": 3,
+   "why": "Chen 2025 had a waitlist control and scored fatigue. Add it to counted_trials as benefit, and add the source.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.15212/amm-2024-0089",
+     "quote": "Cs4 recipients also experienced improvement in fatigue (MD, −8.1; 95% CI, −14.2 to −2.0; P = 0.011)"
+    }
+   ]
+  },
+  {
+   "id": "c18",
+   "where": "rows/fatigue/studies_basis",
+   "now": "Counted by hand: placebo-controlled trials that gave cordyceps by itself and scored how tired people felt. Neither beat placebo. A 1997 trial in older adults says the capsules eased symptoms but doesn't say whether they beat placebo, so it isn't counted.",
+   "should_be": "Counted by hand: trials that gave cordyceps by itself, had a comparison group and scored how tired people felt. The two with a placebo found no difference. The third, in long COVID, had no placebo and found less fatigue. A 1997 trial in older adults says the capsules eased symptoms but doesn't say whether they beat placebo, so it isn't counted.",
+   "why": "Count changed.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.15212/amm-2024-0089",
+     "quote": "Cs4 recipients also experienced improvement in fatigue (MD, −8.1; 95% CI, −14.2 to −2.0; P = 0.011)"
+    }
+   ]
+  },
+  {
+   "id": "c19",
+   "where": "rows/fatigue/grade_reason",
+   "now": "Two small trials asked people how tired they felt, and neither found a difference from placebo. That's too few to close the case.",
+   "should_be": "Two small placebo trials found no difference in how tired people felt. A third, in long COVID, found less fatigue, but people knew they were taking it. That's too little to go on.",
+   "why": "Leaves out a trial.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.15212/amm-2024-0089",
+     "quote": "Cs4 recipients also experienced improvement in fatigue (MD, −8.1; 95% CI, −14.2 to −2.0; P = 0.011)"
+    }
+   ]
+  },
+  {
+   "id": "c20",
+   "where": "rows/fatigue/plain_english",
+   "now": "Cordyceps is sold for energy, but there's no good sign it makes you feel less tired day to day. In the two trials that asked, people on it did no better than people on placebo. Both were small.",
+   "should_be": "Cordyceps is sold for energy, but there's no good sign it makes healthy people feel less tired day to day. In two small placebo trials, it did no better than placebo. People with long COVID felt less tired on it in one trial, but they knew they were taking it.",
+   "why": "'In the two trials that asked' is wrong.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.15212/amm-2024-0089",
+     "quote": "Cs4 recipients also experienced improvement in fatigue (MD, −8.1; 95% CI, −14.2 to −2.0; P = 0.011)"
+    }
+   ]
+  },
+  {
+   "id": "c21",
+   "where": "rows/endurance/counted_trials (Chen 2010 and Xiao 1999)",
+   "now": "split",
+   "should_be": "none",
+   "why": "Gains only inside the Cs-4 group count as none in RUBRIC.md.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "20804368",
+     "doi": "10.1089/acm.2009.0226",
+     "quote": "there were no changes in Vo(2) max in either group"
+    },
+    {
+     "pmid": null,
+     "doi": "10.1097/00005768-199905001-00773",
+     "quote": "VO2max and VO2θ were significantly increased, whereas after placebo they were unchanged"
+    }
+   ]
+  },
+  {
+   "id": "c22",
+   "where": "rows/endurance/studies_basis",
+   "now": "4 beat placebo, 3 were split and 4 found no difference.",
+   "should_be": "4 beat placebo, 1 was split and 6 found no difference.",
+   "why": "Follows from the recoding.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "20804368",
+     "doi": "10.1089/acm.2009.0226",
+     "quote": "there were no changes in Vo(2) max in either group"
+    }
+   ]
+  },
+  {
+   "id": "c23",
+   "where": "rows/endurance/groups/2/finding",
+   "now": "Three small trials found people lasted longer. In one, 12 active men rode about 53 seconds longer after a single gram.",
+   "should_be": "Three small trials found people lasted longer. In one, 12 active men rode about 53 seconds longer after a single gram. That one isn't published in a journal yet.",
+   "why": "The only source for this number isn't peer reviewed.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.6084/m9.figshare.33136385",
+     "quote": "mean difference 53.5 s, 95% CI 19.9–87.1; p = 0.0049"
+    }
+   ]
+  },
+  {
+   "id": "c24",
+   "where": "safety/interactions",
+   "now": "Blood thinners, aspirin and similar medicines: ask first, because of the bleeding cases. The same goes for antidepressants like sertraline, after one case. Diabetes medicine: your sugar could drop further, so check it. Drugs that calm the immune system, such as after a transplant: cordyceps can make immune cells more active, so don't mix them on your own. Tested athletes: buy a batch certified for sport.",
+   "should_be": "Blood thinners, aspirin and similar medicines: ask first, because of the bleeding cases. The same goes for antidepressants like sertraline, after one case. Diabetes medicine: your sugar could drop further, so check it. Drugs that calm the immune system, such as after a transplant: cordyceps can make immune cells more active, so don't mix them on your own. Cancer medicine: ask your cancer doctor first. One man on sunitinib died of liver failure after 2 months of cordyceps capsules, though the drug can harm the liver by itself. Tested athletes: buy a batch certified for sport.",
+   "why": "The only fatal case report is missing. Add the source to safety/sources.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.14309/00000434-201610001-01918",
+     "quote": "acute fulminant liver failure with multi-organ failure within 2 weeks after taking “dong chong xia cao” (Ophiocordyceps sinensis) for 2 months as well as sunitinib for 8 months"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "SAFETY: no survey of heavy metals in US store products (Cordyceps militaris or C",
+   "verdict": "accept",
+   "note": "Page says so plainly. Keep looking for a store-product survey."
+  },
+  {
+   "line": "SAFETY: pregnancy advice rests on having found no human trials plus one 2026 cel",
+   "verdict": "accept",
+   "note": "Advice is cautious and says why. Dziedzic 2026 says it found no pregnancy safety concerns, but cites no trial."
+  },
+  {
+   "line": "Kidney Function is a benefit row for people with kidney disease, not the usual s",
+   "verdict": "settled",
+   "note": "claims.json and the vocabulary now have Kidney Disease; rename the row (c10)."
+  },
+  {
+   "line": "Sprint Performance could be graded C by the letter rules (3 trials all in favor,",
+   "verdict": "accept",
+   "note": "D follows from RUBRIC.md for 0 to 3 trials with no clear answer."
+  },
+  {
+   "line": "Endurance: Savioli 2022 and Thongsawang 2021 were read through Shu 2025 and Dzie",
+   "verdict": "matters",
+   "note": "The two reviews differ on Savioli (22 vs 30 runners). Neither spells out the comparison with placebo for the 5 km gain, which the page calls its best evidence. The full paper would settle it. C holds either way."
+  },
+  {
+   "line": "Farzan 2026 (PLoS One) and Koushki Jahromi 2026 (Figshare dissertation record) a",
+   "verdict": "accept",
+   "note": "Counting them once is right. Readers should be told the second isn't published in a journal (c23)."
+  },
+  {
+   "line": "Koh 2020 (Tunku Abdul Rahman University College, eprints.tarc.edu.my/15495) has ",
+   "verdict": "accept",
+   "note": "The library record confirms no difference from placebo on any measure."
+  },
+  {
+   "line": "Yan 2023: its abstract says blood glucose improved in one sentence and that fast",
+   "verdict": "accept",
+   "note": "The specific sentence is the right one to use."
+  },
+  {
+   "line": "Zhao 2025 (sleep) reports mean changes of -6.45 and -1.00 but calls the differen",
+   "verdict": "accept",
+   "note": "Confirmed in the full text; the two changes and the stated difference don't match."
+  },
+  {
+   "line": "A 2018 paper titled as if C. militaris improved sleep in depression (DOI 10.4103",
+   "verdict": "settled",
+   "note": "Confirmed: it is a protocol with the same registration number as Zhou 2021."
+  },
+  {
+   "line": "Not given rows: LDL cholesterol (no change in healthy adults, lower in one kidne",
+   "verdict": "accept",
+   "note": "Fine to leave out. Cognition does need a row (review F8)."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://doi.org/10.1016/j.hermed.2022.100570",
+   "would_settle": "Whether Savioli's 5 km gain beat placebo, and how many runners",
+   "matters": true
+  },
+  {
+   "url": "https://e-jnh.org/Synapse/Data/PDFData/1124JNH/jnh-52-258.pdf",
+   "would_settle": "Cold counts in Jung 2019; the abstract already gives the answer",
+   "matters": false
+  },
+  {
+   "url": "https://doi.org/10.7752/jpes.2024.12316",
+   "would_settle": "Peak power sizes in Thongsawang 2024",
+   "matters": false
+  },
+  {
+   "url": "https://doi.org/10.3923/ajbs.2024.85.92",
+   "would_settle": "Starting run times in Pasha 2024",
+   "matters": false
+  },
+  {
+   "url": "https://doi.org/10.15747/jcn.2015.7.3.81",
+   "would_settle": "Fatigue scores in Heo 2015",
+   "matters": false
+  },
+  {
+   "url": "https://www.sciencedirect.com/science/article/pii/S2667142526000965/pdf",
+   "would_settle": "Side-effect counts in a 2026 safety review of C. militaris",
+   "matters": false
+  }
+ ],
+ "grades": "Sleep Quality D to C. All others hold."
+}

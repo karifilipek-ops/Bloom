@@ -1,0 +1,368 @@
+{
+ "slug": "glycerol",
+ "checked": "2026-12-31",
+ "retracted": [
+  {
+   "pmid": null,
+   "who": "No retracted or questioned trial of glycerol for hydration or exercise found",
+   "in": "none of ours",
+   "effect_on_us": "None. PubMed gave 15 notices for glycerol, none among our cited or counted trials."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "41138915",
+   "doi": "10.1016/j.ajcnut.2025.10.011",
+   "how": "abstract",
+   "for": "Hydration, missed trial",
+   "confirms": false,
+   "note": "Not on our page. 37 people, benefit from 1.5% glycerol alone by the model. Full text is free but the site is blocked here."
+  },
+  {
+   "pmid": "40880737",
+   "doi": "10.3389/fnut.2025.1630462",
+   "how": "full_text",
+   "for": "Fatigue group; weight myth",
+   "confirms": true,
+   "note": "30 runners, RPE 9.51 against 8.52, 1.34 kg heavier, not double blinded."
+  },
+  {
+   "pmid": "38676933",
+   "doi": "10.1080/15502783.2024.2346563",
+   "how": "full_text",
+   "for": "Hydration, Fatigue",
+   "confirms": true,
+   "note": "Weight loss 2.48 against 2.23 kg. Urine 1,341 against 1,624 mL, not significant. No RPE difference."
+  },
+  {
+   "pmid": "41637472",
+   "doi": "10.1371/journal.pone.0341245",
+   "how": "full_text",
+   "for": "Hydration number",
+   "confirms": true,
+   "note": "58.1% against 31.6% at 180 minutes."
+  },
+  {
+   "pmid": "37490269",
+   "doi": "10.1007/s40279-023-01885-2",
+   "how": "full_text",
+   "for": "Endurance and Hydration counts",
+   "confirms": true,
+   "note": "Its tables support the trials we take from it."
+  },
+  {
+   "pmid": "25494972",
+   "doi": "10.1139/apnm-2014-0243",
+   "how": "abstract",
+   "for": "Against salt",
+   "confirms": true,
+   "note": "1,144 against 795 mL in 17 men."
+  },
+  {
+   "pmid": "26849790",
+   "doi": "10.1519/JSC.0000000000001371",
+   "how": "abstract",
+   "for": "Salt form",
+   "confirms": true,
+   "note": "1,150, 905 and 800 mL in 16 men. Total drunk 1,948 mL, which gives about 14.6 g of salt."
+  },
+  {
+   "pmid": "29140136",
+   "doi": "10.1123/ijsnem.2017-0310",
+   "how": "abstract",
+   "for": "Glycerol and salt together",
+   "confirms": true,
+   "note": "1,435, 1,127 and 729 mL in 15 men."
+  },
+  {
+   "pmid": "12544649",
+   "doi": "10.1097/00005768-200301000-00023",
+   "how": "abstract",
+   "for": "Sprint Performance",
+   "confirms": true,
+   "note": "11 players, about 900 mL more held, no sprint difference."
+  },
+  {
+   "pmid": "15574077",
+   "doi": "10.1519/14743.1",
+   "how": "abstract",
+   "for": "Muscle Strength",
+   "confirms": true,
+   "note": "8 people, no change in torque."
+  },
+  {
+   "pmid": "20649069",
+   "doi": null,
+   "how": "abstract",
+   "for": "False triglyceride reading",
+   "confirms": true,
+   "note": "77 to 1,815 mg/dL on glycerol, normal on day 3."
+  },
+  {
+   "pmid": null,
+   "doi": "10.1249/01.mss.0000761636.04994.c6",
+   "how": "abstract",
+   "for": "Endurance pooled effect",
+   "confirms": true,
+   "note": "0.12, range -0.01 to 0.26, 21 studies."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/hydration/studies",
+   "now": 28,
+   "should_be": 29,
+   "why": "Baker 2026 is missing: same fluid volume with and without glycerol, 37 people, benefit.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "41138915",
+     "doi": "10.1016/j.ajcnut.2025.10.011",
+     "quote": "Relatively low concentrations of GLY by itself (≥1.5%) or in combination with electrolytes (≥0.75% GLY plus ≥15 mM SOD) promoted better fluid balance than placebo."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/hydration/participants",
+   "now": 269,
+   "should_be": 306,
+   "why": "269 + 37.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "41138915",
+     "doi": "10.1016/j.ajcnut.2025.10.011",
+     "quote": "Thirty-seven participants (n = 22 male; n = 15 female; 30 ± 8 y; 75.5 ± 12.4 kg) consumed 28 oz of beverage followed by urine and body mass measurements for 210 min."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/hydration/counted_trials",
+   "now": "(28 entries)",
+   "should_be": {
+    "append": {
+     "pmid": "41138915",
+     "who": "Baker 2026 (37, smaller doses)",
+     "result": "benefit"
+    }
+   },
+   "why": "Baker 2026 is missing: same fluid volume with and without glycerol, 37 people, benefit.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "41138915",
+     "doi": "10.1016/j.ajcnut.2025.10.011",
+     "quote": "Relatively low concentrations of GLY by itself (≥1.5%) or in combination with electrolytes (≥0.75% GLY plus ≥15 mM SOD) promoted better fluid balance than placebo."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/hydration/studies_basis",
+   "now": "Counted by hand from PubMed and a 2023 review: 28 trials that gave glycerol with the same amount of fluid as the comparison drink, and measured urine, body water or blood volume. 20 found people held on to more fluid, 2 were split and 6 found no difference. Left out: trials where the glycerol group simply drank more water, trials that compared glycerol only with salt, and one arm-strength study that did not say how much the comparison group drank. One trial does not give its size in the summary, so the head count is slightly low.",
+   "should_be": "Counted by hand from PubMed and a 2023 review: 29 trials that gave glycerol with the same amount of fluid as the comparison drink, and measured urine, body water or blood volume. 21 found people held on to more fluid, 2 were split and 6 found no difference. Left out: trials where the glycerol group simply drank more water, trials that compared glycerol only with salt, and one arm-strength study that did not say how much the comparison group drank. One trial does not give its size in the summary, so the head count is slightly low.",
+   "why": "Matches the new count.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "41138915",
+     "doi": "10.1016/j.ajcnut.2025.10.011",
+     "quote": "Relatively low concentrations of GLY by itself (≥1.5%) or in combination with electrolytes (≥0.75% GLY plus ≥15 mM SOD) promoted better fluid balance than placebo."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows/hydration/grade_reason",
+   "now": "20 of 28 trials found people held on to more fluid, and a review that combined 14 comparisons agrees. It isn't an A because the trials are tiny, 6 found no difference, and plain salt does the same job better.",
+   "should_be": "21 of 29 trials found people held on to more fluid, and a review that combined 14 comparisons agrees. It isn't an A because most trials are tiny, 6 found no difference, and plain salt does the same job better.",
+   "why": "Matches the new count.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "41138915",
+     "doi": "10.1016/j.ajcnut.2025.10.011",
+     "quote": "Relatively low concentrations of GLY by itself (≥1.5%) or in combination with electrolytes (≥0.75% GLY plus ≥15 mM SOD) promoted better fluid balance than placebo."
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "where": "rows/hydration/groups",
+   "now": "(4 groups, none on smaller doses)",
+   "should_be": {
+    "append": {
+     "group": "Smaller doses",
+     "finding": "In a 37-person trial paid for and run by PepsiCo, which makes Gatorade, 28 oz of water with about 12 g or more of glycerol held slightly more fluid than the same drink without it, by the study's own estimate. For a 180 lb person that's about 4 to 8 oz more after 3.5 hours."
+    }
+   },
+   "why": "The page says only huge doses work. 1.5% of 828 mL is about 12 g and 4.6% is about 38 g. The gap from placebo is 0.14 to 0.29% of body weight, or 4 to 8 oz at 180 lb. The 1.5% cut-off comes from the paper's model.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "41138915",
+     "doi": "10.1016/j.ajcnut.2025.10.011",
+     "quote": "fluid balance was predicted to be greater with ingestion of ≥1.5% GLY alone (‒0.55 ± 0.07% to ‒0.40 ± 0.06%)"
+    },
+    {
+     "pmid": "41138915",
+     "doi": "10.1016/j.ajcnut.2025.10.011",
+     "quote": "compared with placebo (‒0.69 ± 0.06%)"
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "where": "dosing/typical",
+   "now": "There's no proven dose for a pump or more reps. The scoop is tiny next to the studies: one tested pump product had 1.2 g of glycerol per serving. The hydration studies used 0.45 to 0.55 g per lb, which is about 80 to 100 g for a 180 lb person, with 55 to 75 oz of water. We don't suggest that for the gym. If you race for hours in the heat, try it in training first, or use salt, which holds more water.",
+   "should_be": "There's no proven dose for a pump or more reps. The scoop is tiny next to the studies: one tested pump product had 1.2 g of glycerol per serving. Most hydration studies used 0.45 to 0.55 g per lb, which is about 80 to 100 g for a 180 lb person, with 55 to 75 oz of water. We don't suggest that for the gym. It's also 8 to 10 times the cautious one-drink line European reviewers set in 2026. If you race for hours in the heat, talk to a doctor or sports dietitian first, then test it in training. Salty drinks hold more water, but the study amount was about 15 g of salt, so skip that if you have high blood pressure, kidney disease or heart failure.",
+   "why": "Puts the safety line and the salt warning where the advice is given.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "26849790",
+     "doi": "10.1519/JSC.0000000000001371",
+     "quote": "Total fluid intake was 1948 ± 182 ml."
+    },
+    {
+     "pmid": "25494972",
+     "doi": "10.1139/apnm-2014-0243",
+     "quote": "an artificial sweetener + 7.45 g/L of table salt (SIH)"
+    },
+    {
+     "pmid": "42095189",
+     "doi": "10.2903/j.efsa.2026.10057",
+     "quote": "the Panel derived an ARfD of 125 mg glycerol/kg body weight for a single consumption event."
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "where": "forms/4/what_we_know",
+   "now": "If holding water is the goal, salt does it better. In 15 to 17 men per study, a drink with about 7.5 g of table salt per liter (roughly a quart) held 12 to 13 oz more than glycerol after 3 hours. It tastes very salty, and it's a bad idea if you have high blood pressure. Salt tablets with the same water only tied with glycerol.",
+   "should_be": "If holding water is the goal, salt does it better. In 15 to 17 men per study, a drink with about 7.5 g of table salt per liter (roughly a quart) held 12 to 13 oz more than glycerol after 3 hours. That came to about 15 g of salt in an hour, which is more than twice the sodium suggested for a whole day. It tastes very salty, and it's a bad idea if you have high blood pressure, kidney disease or heart failure. Salt tablets with the same water only tied with glycerol.",
+   "why": "1.95 L at 7.5 g per liter is 14.6 g of salt, about 5,700 mg of sodium. Our electrolytes page gives 2,300 mg as the suggested daily amount.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "26849790",
+     "doi": "10.1519/JSC.0000000000001371",
+     "quote": "Total fluid intake was 1948 ± 182 ml."
+    },
+    {
+     "pmid": "26849790",
+     "doi": "10.1519/JSC.0000000000001371",
+     "quote": "participants swallowed 7.5, 1 g each, sodium chloride tablets with every liter of solution"
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "where": "myths/1/reality",
+   "now": "Not even close. The water-holding studies used about 80 to 100 g for a 180 lb person, with half a gallon of water. One tested pump product had 1.2 g. A small scoop is fine to take, but don't expect the results from those studies.",
+   "should_be": "Not even close. Most of the water-holding studies used about 80 to 100 g for a 180 lb person, with half a gallon of water. One newer study estimated that about 12 g helps, but only a little. One tested pump product had 1.2 g. A small scoop is fine to take, but don't expect the results from those studies.",
+   "why": "Baker 2026 used 0 to about 38 g.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "41138915",
+     "doi": "10.1016/j.ajcnut.2025.10.011",
+     "quote": "Relatively low concentrations of GLY by itself (≥1.5%) or in combination with electrolytes (≥0.75% GLY plus ≥15 mM SOD) promoted better fluid balance than placebo."
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "SAFETY: the sport dose (1 to 1.2 g/kg) is about 8 to 10 times the 125 mg/kg sing",
+   "verdict": "accept",
+   "note": "The page states the 8 to 10 times figure and tells gym-goers not to. c7 moves it into the dosing line with a doctor or dietitian first. A flat ban is stricter than the evidence in healthy adults."
+  },
+  {
+   "line": "SAFETY: no study of glycerol with common medicines was found (30 PubMed hits rea",
+   "verdict": "accept",
+   "note": "Cautious and honestly worded. Patrick 2026 full text confirms its exclusions covered kidney and liver disease, diuretics and migraine."
+  },
+  {
+   "line": "SAFETY: low blood sodium was not reported in the glycerol trials we read. The wa",
+   "verdict": "accept",
+   "note": "General overdrinking advice from Hew-Butler 2019, worded as such."
+  },
+  {
+   "line": "WADA: removal in 2018 comes from Jardine 2023 and web search summaries of WADA, ",
+   "verdict": "matters",
+   "note": "Still open. The WADA site returned empty pages and USADA was blocked. Search results describe removal on 1 January 2018, and an excerpt of the 2027 list names albumin, dextran, hydroxyethyl starch and mannitol, not glycerol. Someone must open the list before publishing."
+  },
+  {
+   "line": "The 65% glycerol figure for HydroMax and GlycerSize comes from maker and seller ",
+   "verdict": "accept",
+   "note": "Maker figure, and the page says makers list it."
+  },
+  {
+   "line": "La Monica 2023 was read as an abstract only (the PDF site was blocked). Funding ",
+   "verdict": "accept",
+   "note": "The page says there was no version without glycerol, so it can't credit it."
+  },
+  {
+   "line": "The false triglyceride reading is in the safety text, not a row, because the hum",
+   "verdict": "accept",
+   "note": "One case report does not support a row. The safety text covers it."
+  },
+  {
+   "line": "Unpublished as a paper: Aphamis 2011 (PhD thesis, Loughborough; OpenAlex W658125",
+   "verdict": "accept",
+   "note": "Fits the grades and is rightly not cited."
+  },
+  {
+   "line": "Endurance could be argued down to a D with no effect: the largest pooled review ",
+   "verdict": "accept",
+   "note": "9 of 23 found a benefit, so 61% null is under the two-thirds line. Mixed and C follow the rubric. My blind grade was also C."
+  },
+  {
+   "line": "McCullagh 2013: the abstract claims 2.04% better overall performance, but gives ",
+   "verdict": "accept",
+   "note": "Counting it as no benefit is the careful choice."
+  },
+  {
+   "line": "Hydration size: the pooled standardized effect (1.64) would allow large. Kept mo",
+   "verdict": "accept",
+   "note": "B either way. I had large in the blind grade, but matching electrolytes is fair because salt beats it."
+  },
+  {
+   "line": "Marino 2003 for Hydration: the lower urine volume before exercise (312 against 4",
+   "verdict": "settled",
+   "note": "Martínez-Noguera 2024 full text gives 312 against 430 mL (p ≤ 0.05), and 24-hour urine not significantly different."
+  },
+  {
+   "line": "Montner 1999 (6 people) and Dini 2007 for Hydration, and Knight 2010 for its sam",
+   "verdict": "accept",
+   "note": "Left out openly."
+  },
+  {
+   "line": "Most trials were read as abstracts. Full text read: Jardine 2023, Ross 2012, Jol",
+   "verdict": "accept",
+   "note": "The page's numbers I checked match the abstracts or full texts."
+  },
+  {
+   "line": "Cited DOIs were checked in OpenAlex, with no retractions flagged for the 60 pape",
+   "verdict": "settled",
+   "note": "My PubMed retraction search found 15 notices, none of them on our trials."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.wada-ama.org/en/prohibited-list",
+   "would_settle": "Whether glycerol is still off the banned list in 2027",
+   "matters": true
+  },
+  {
+   "url": "https://doi.org/10.1016/j.ajcnut.2025.10.011",
+   "would_settle": "Baker 2026 measured results for each drink and stomach symptoms",
+   "matters": false
+  }
+ ],
+ "grades": "All 7 letters match my blind grades and follow the rubric. Hydration stays a B with Baker 2026 added (21 of 29). Muscle Pump needs its own row (0 studies, D): see F2 in the review."
+}

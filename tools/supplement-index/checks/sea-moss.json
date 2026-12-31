@@ -1,0 +1,449 @@
+{
+ "slug": "sea-moss",
+ "checked": "2026-12-31",
+ "retracted": [],
+ "opened": [
+  {
+   "pmid": null,
+   "doi": "10.29011/2574-7754.102637",
+   "how": "abstract",
+   "for": "Endurance, Fatigue",
+   "confirms": true,
+   "note": "57 adults, 30 days, 500 mg, 250 mg or placebo; +1.54 matches. Starting value not in the summary."
+  },
+  {
+   "pmid": null,
+   "doi": "10.31983/jrg.v2i1.141",
+   "how": "abstract",
+   "for": "Blood Glucose",
+   "confirms": false,
+   "note": "Numbers match, but the 10 students were not assigned at random. See c7."
+  },
+  {
+   "pmid": null,
+   "doi": "10.1163/9789004684102_014",
+   "how": "abstract",
+   "for": "Blood Glucose",
+   "confirms": false,
+   "note": "No change in people, but the summary doesn't say randomized or how many. See c7."
+  },
+  {
+   "pmid": null,
+   "doi": "10.3390/cosmetics13030123",
+   "how": "abstract",
+   "for": "Skin Hydration",
+   "confirms": false,
+   "note": "A randomized trial the page says doesn't exist. See c1 to c5."
+  },
+  {
+   "pmid": "42710593",
+   "doi": "10.1016/j.jfp.2026.100915",
+   "how": "abstract",
+   "for": "Heavy Metals, Food Poisoning",
+   "confirms": true,
+   "note": "66 products, metals and germs as written. No amounts, no word on lead or cadmium."
+  },
+  {
+   "pmid": "15377161",
+   "doi": "10.1021/tx0498556",
+   "how": "abstract",
+   "for": "Food Poisoning",
+   "confirms": true,
+   "note": "8 deaths among 36 people."
+  },
+  {
+   "pmid": null,
+   "doi": "10.1155/crie/4422523",
+   "how": "abstract",
+   "for": "Thyroid Problems",
+   "confirms": true,
+   "note": "Thyroid storm after a short crash diet."
+  },
+  {
+   "pmid": null,
+   "doi": "10.1210/jendso/bvab048.1849",
+   "how": "abstract",
+   "for": "Thyroid Problems",
+   "confirms": true,
+   "note": "Graves' disease, sea moss with bladderwrack."
+  },
+  {
+   "pmid": null,
+   "doi": "10.1681/asn.2024j55s2mr1",
+   "how": "abstract",
+   "for": "High Potassium",
+   "confirms": true,
+   "note": "Matches the page."
+  },
+  {
+   "pmid": null,
+   "doi": "10.14309/01.ajg.0000963324.65625.aa",
+   "how": "abstract",
+   "for": "Liver Injury",
+   "confirms": true,
+   "note": "Matches the page."
+  },
+  {
+   "pmid": null,
+   "doi": "10.14309/01.ajg.0001047972.75456.95",
+   "how": "abstract",
+   "for": "Liver Injury",
+   "confirms": true,
+   "note": "Matches the page."
+  },
+  {
+   "pmid": "33889064",
+   "doi": "10.29219/fnr.v65.7584",
+   "how": "full_text",
+   "for": "Forms: bladderwrack brings its own iodine",
+   "confirms": true,
+   "note": "PMC8035890. One bladderwrack capsule product had 144 mcg in a serving, another 78. Dried Irish moss: 16 mcg per gram in one product, about 128 mcg in 8 g."
+  },
+  {
+   "pmid": null,
+   "doi": null,
+   "how": "full_text",
+   "for": "Losartan raises potassium",
+   "confirms": true,
+   "note": "DailyMed label 394398e1-119e-4943-b414-27261f5d4842: 'Coadministration of losartan with other drugs that raise serum potassium levels may result in hyperkalemia.'"
+  },
+  {
+   "pmid": null,
+   "doi": null,
+   "how": "full_text",
+   "for": "Who should be extra careful with food germs",
+   "confirms": true,
+   "note": "FDA page on people at higher risk: children under 5, pregnancy, older age, weakened immunity. fda.gov/food/hfp-constituent-updates/national-food-safety-education-month-2023-people-higher-risk"
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/skin-hydration/plain_english",
+   "now": "The glowing-skin claim has no human trial behind it that we can find, whether you eat the gel or wear it. If your skin feels softer after a mask, that may just be the water in the gel.",
+   "should_be": "We found no trial of eating sea moss for your skin. One small trial tested a serum made with a similar seaweed, and hands were moister an hour later. It was compared with another moisturizing serum, not with nothing, so it doesn't prove the seaweed did it.",
+   "why": "The page says no trial exists for wearing it. One does.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.3390/cosmetics13030123",
+     "quote": "In vivo results demonstrated a moisturizing effect for both formulations, with a significant increase in palmar hydration 60 min after application of the K. alvarezii serum."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/skin-hydration/studies_basis",
+   "now": "We found no trial of eating sea moss, or putting the gel on, that measured skin moisture.",
+   "should_be": "We found no trial of eating sea moss, or of putting the homemade gel on, that measured skin moisture. One trial of a store-style serum made with Kappaphycus alvarezii, a related seaweed, isn't counted because it had no group without a moisturizer.",
+   "why": "Same.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.3390/cosmetics13030123",
+     "quote": "In vivo results demonstrated a moisturizing effect for both formulations, with a significant increase in palmar hydration 60 min after application of the K. alvarezii serum."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/skin-hydration/grade_reason",
+   "now": "D here means not tested, not proven useless. We searched for sea moss and skin moisture in people and found nothing.",
+   "should_be": "D here means not tested, not proven useless. The one trial we found tested a serum for an hour, not the gel, and had no untreated group.",
+   "why": "'Found nothing' is untrue.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.3390/cosmetics13030123",
+     "quote": "In vivo results demonstrated a moisturizing effect for both formulations, with a significant increase in palmar hydration 60 min after application of the K. alvarezii serum."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/skin-hydration/groups/1/finding",
+   "now": "No trial that we could find. Homemade gel can grow germs, so keep it off broken skin.",
+   "should_be": "No trial of the gel as a mask that we could find. In 28 healthy people, a serum with a similar seaweed raised hand moisture after an hour. Homemade gel can grow germs, so keep it off broken skin.",
+   "why": "Same.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.3390/cosmetics13030123",
+     "quote": "In vivo results demonstrated a moisturizing effect for both formulations, with a significant increase in palmar hydration 60 min after application of the K. alvarezii serum."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows/skin-hydration/counter_evidence",
+   "now": "none found after searching: sea moss, Irish moss, Chondrus, Gracilaria, Eucheuma with skin, hydration, moisture, wrinkles (PubMed, OpenAlex)",
+   "should_be": "In 28 healthy people, a hyaluronic acid serum moisturized hands too, so the seaweed serum isn't shown to be special.",
+   "why": "'None found' is untrue.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.3390/cosmetics13030123",
+     "quote": "In vivo results demonstrated a moisturizing effect for both formulations, with a significant increase in palmar hydration 60 min after application of the K. alvarezii serum."
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "where": "safety/interactions (first sentence)",
+   "now": "Thyroid medicine: extra iodine can work against it, so ask first.",
+   "should_be": "Thyroid medicine: ask first. A lot of iodine on top of methimazole can leave you with too little thyroid hormone.",
+   "why": "No source for the present wording; the NIH sheet describes an added effect.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://ods.od.nih.gov/factsheets/Iodine-HealthProfessional/",
+     "quote": null
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "where": "rows/blood-glucose/studies",
+   "now": 3,
+   "should_be": 1,
+   "why": "Only one of the three is described as randomized.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://openalex.org/W80049263",
+     "quote": null
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "where": "rows/blood-glucose/participants",
+   "now": 40,
+   "should_be": 30,
+   "why": "Follows from the count.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://openalex.org/W80049263",
+     "quote": null
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "where": "rows/blood-glucose/studies_basis",
+   "now": "Hand count of three small studies that ate Eucheuma cottonii, a tropical seaweed sold as sea moss, and compared it with not eating it: a 2006 student thesis in 30 people with type 2 diabetes, a 2014 study in 10 students, and a 1997 meal test in healthy people. The 1997 summary doesn't give its number of people, so 40 covers the other two. We could only read summaries.",
+   "should_be": "Hand count. One study assigned people at random: a 2006 student thesis in 30 people with type 2 diabetes. We don't count two others. In a 2014 study, the same 10 students ate two test meals a week apart, not in random order. A 1997 meal test doesn't say how people were assigned or how many there were. We could only read summaries.",
+   "why": "Same. counted_trials should then list only the thesis.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.31983/jrg.v2i1.141",
+     "quote": null
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "where": "rows/blood-glucose/counter_evidence",
+   "now": "The 2006 thesis in type 2 diabetes is the one positive result. It has no DOI, so we describe it but can't list it as a source.",
+   "should_be": "The one positive result is a student thesis from 2006 that was never published in a journal, as far as we can find. Two studies in healthy people found no change after a meal.",
+   "why": "The present text is a note to colleagues about a DOI.",
+   "kind": "wording",
+   "evidence": []
+  },
+  {
+   "id": "c11",
+   "where": "rows/food-poisoning/real_life",
+   "now": "Blurry vision, droopy eyelids, trouble swallowing or weak muscles after eating a jarred gel can be botulism. Go to the ER right away.",
+   "should_be": "Trouble breathing or swallowing, slurred speech, blurry or double vision, droopy eyelids or weak muscles after eating a jarred gel can be botulism. Go to the ER right away.",
+   "why": "Leaves out trouble breathing, which CDC lists.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.cdc.gov/botulism/signs-symptoms/index.html",
+     "quote": "Botulism is a medical emergency"
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "where": "rows/heavy-metals/real_life",
+   "now": "A one-off serving isn't the worry. A spoonful every day for years is, because some metals build up.",
+   "should_be": "A one-off serving isn't the worry. A spoonful every day for years is a bigger one, because metals like cadmium can build up in your body.",
+   "why": "'Some metals build up' had no source; FDA's page supports cadmium.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.fda.gov/food/environmental-contaminants-food/cadmium-food-and-foodwares",
+     "quote": "years of exposure to low levels of cadmium can result in cadmium accumulation in the kidneys, liver"
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "where": "rows/endurance/real_life",
+   "now": "The gain was 1.54 points of VO2 max, the score for how much oxygen you can use. The group started near 34, so that's about 5%. Regular cardio is still the thing to spend your effort on.",
+   "should_be": "The gain was 1.54 points of VO2 max, the score for how much oxygen you can use. Regular cardio is still the thing to spend your effort on.",
+   "why": "The starting value isn't in the cited summary and the paper couldn't be opened.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.29011/2574-7754.102637",
+     "quote": "The 500 mg/day group demonstrated significant improvement in VO 2 max (+1.54 ml/kg.min -1 ; p<0.01)"
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "where": "forms/2/what_we_know",
+   "now": "Easier to dose. The only fitness trial used capsules, at 500 mg a day of Chondrus crispus. Many gummies are blends, so check how much sea moss you get and whether iodine is listed.",
+   "should_be": "Easier to dose. The only fitness trial used capsules, at 500 mg a day of Chondrus crispus. Check how much sea moss you get and whether iodine is listed.",
+   "why": "No source for 'many gummies are blends'.",
+   "kind": "source",
+   "evidence": []
+  }
+ ],
+ "unsure": [
+  {
+   "line": "SAFETY: no peer-reviewed survey of iodine per serving in US-sold sea moss gels w",
+   "verdict": "accept",
+   "note": "Published ranges are wide; the page says iodine varies and to buy a product that lists it."
+  },
+  {
+   "line": "SAFETY: the Cornell summary (42710593) does not mention lead or cadmium and give",
+   "verdict": "matters",
+   "note": "The full Cornell paper would show whether lead and cadmium were tested and how much was found. The page is honest that it doesn't know."
+  },
+  {
+   "line": "SAFETY: blood thinner interaction rests on a lab extract only (28147712); no hum",
+   "verdict": "accept",
+   "note": "The page says it's a lab test only."
+  },
+  {
+   "line": "SAFETY: whether either liver case was caused by sea moss is unproven (alcohol in",
+   "verdict": "accept",
+   "note": "The page names the other possible causes."
+  },
+  {
+   "line": "SAFETY: how long homemade gel stays safe in the fridge has no study we found, so",
+   "verdict": "accept",
+   "note": "No study found. The page gives no day count."
+  },
+  {
+   "line": "Every source here was read as an abstract or summary. The trial (10.29011/2574-7",
+   "verdict": "accept",
+   "note": "Same sites refused me too. The page says it read summaries."
+  },
+  {
+   "line": "The fitness trial: the starting VO2 max near 34 (33.68 to 35.22), group sizes 20",
+   "verdict": "matters",
+   "note": "Search extracts again show 33.68 to 35.22 and a smaller stepper gain on placebo (p=0.001), but no between-group result for VO2 max. The full paper would settle the direction. The D stands either way."
+  },
+  {
+   "line": "Andersen 2019 prints Chondrus iodine as 47 mg/g, which must be mcg/g by its own ",
+   "verdict": "accept",
+   "note": "The arithmetic only works as mcg per gram, and the page uses the 2.1 mg total."
+  },
+  {
+   "line": "The 0.1 g a day figure for Gracilaria verrucosa is a rough estimate in the Dutch",
+   "verdict": "accept",
+   "note": "The page calls it a rough estimate."
+  },
+  {
+   "line": "The third thyroid case (Uwaifo 2024, 10.1016/j.eprac.2024.03.034) is known by ti",
+   "verdict": "accept",
+   "note": "The page says one case is known only by its title."
+  },
+  {
+   "line": "The recall facts come from the FDA page for Diva Fam / True Sea Moss (January 20",
+   "verdict": "settled",
+   "note": "FDA recall facts confirmed. The NIH iodine sheet still refuses, but search extracts show 1,100 mcg for adults."
+  },
+  {
+   "line": "Not counted as trials: seaweed snacks for low iron in pregnancy (Salma 2021, Sep",
+   "verdict": "accept",
+   "note": "Right to leave them out. But see the review, f4: these iron studies are a reason to add an Iron Levels row."
+  },
+  {
+   "line": "Losartan is named in the case report. Lisinopril and spironolactone, chaparral's",
+   "verdict": "settled",
+   "note": "Lisinopril and spironolactone: DailyMed labels opened (setids b1fc2d5d-9a3c-48b3-aea2-2585b155b844 and 2efb4720-625f-6616-b6f0-8b13a17c9d7e). Botulism signs: CDC page opened. Chaparral: LiverTox NBK548355, seen only in search extracts; the page itself refused."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.gavinpublishers.com/article/view/effects-of-chondrus-crispus-marine-algae-supplementation-on-vo2max-and-aerobic-performance-in-healthy-adults",
+   "would_settle": "Whether the capsule beat placebo on VO2 max.",
+   "matters": true
+  },
+  {
+   "url": "https://ods.od.nih.gov/factsheets/Iodine-HealthProfessional/",
+   "would_settle": "Exact words on iodine with thyroid medicine (seen only in search extracts).",
+   "matters": true
+  },
+  {
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK548355/",
+   "would_settle": "LiverTox on chaparral (seen only in search extracts).",
+   "matters": false
+  },
+  {
+   "url": "https://ecommons.cornell.edu",
+   "would_settle": "Metal amounts, and whether lead and cadmium were tested.",
+   "matters": true
+  },
+  {
+   "url": "https://www.nepjol.info",
+   "would_settle": "Full 80-person capsule comparison (Palmieri 2018).",
+   "matters": false
+  },
+  {
+   "url": "https://oamjms.eu",
+   "would_settle": "Full iron study in pregnancy (Salma 2021).",
+   "matters": false
+  },
+  {
+   "url": "https://eprints.undip.ac.id",
+   "would_settle": "The 2006 thesis and later Eucheuma theses.",
+   "matters": false
+  },
+  {
+   "url": "https://www.michigan.gov",
+   "would_settle": "The 2022 sea moss gel advisory.",
+   "matters": false
+  },
+  {
+   "url": "https://health.clevelandclinic.org",
+   "would_settle": "General safety advice.",
+   "matters": false
+  },
+  {
+   "url": "https://medlineplus.gov",
+   "would_settle": "Thyroid storm signs (seen only in search extracts).",
+   "matters": false
+  },
+  {
+   "url": "https://www.ecfr.gov",
+   "would_settle": "The pH line for acidified foods (seen only in search extracts).",
+   "matters": false
+  }
+ ],
+ "grades": "all hold"
+}

@@ -1,0 +1,3651 @@
+{
+ "slug": "whey-protein",
+ "name": "Whey Protein",
+ "updated": "2026-12-31",
+ "rubric": "1.3",
+ "status": "draft",
+ "one_liner": "An easy way to hit your protein, not a muscle builder on its own. If you lift and your diet falls short, whey can add about a pound of muscle over a few months. If you already eat enough protein, you can skip it.",
+ "rows": [
+  {
+   "id": "muscle-mass",
+   "claim": "Muscle Mass",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 49,
+   "studies_basis": "Counted by hand: randomized trials of at least 4 weeks that gave whey during a training program, against a carb drink, a placebo or nothing, and measured lean or muscle mass. 13 found more muscle with whey, 2 were split and 34 found no clear difference. A gain inside the whey group alone doesn't count as a benefit. Whey with extra leucine, creatine or vitamin D is left out. Several papers from one trial count once. The pooled numbers come from the reviews listed.",
+   "counted_trials": [
+    {
+     "pmid": "24015719",
+     "who": "Volek 2013",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23647357",
+     "who": "Farup 2014 (same trial as Rahbek 2014, PMID 25005782)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "18661258",
+     "who": "Hulmi 2009",
+     "result": "benefit"
+    },
+    {
+     "pmid": "17277594",
+     "who": "Cribb 2007",
+     "result": "benefit"
+    },
+    {
+     "pmid": "16948480",
+     "who": "Candow 2006",
+     "result": "benefit"
+    },
+    {
+     "pmid": "11591884",
+     "who": "Burke 2001",
+     "result": "benefit"
+    },
+    {
+     "pmid": "29751507",
+     "who": "Nabuco 2018 (same trial as PMID 30639252)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31221297",
+     "who": "Nabuco 2019",
+     "result": "benefit"
+    },
+    {
+     "pmid": "29252039",
+     "who": "Sugihara Junior 2018",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30113122",
+     "who": "Mori 2018",
+     "result": "benefit"
+    },
+    {
+     "pmid": "36839361",
+     "who": "Kim 2023",
+     "result": "benefit"
+    },
+    {
+     "pmid": "29752998",
+     "who": "Fernandes 2018 (likely same trial as Nabuco 2019, PMID 30676196)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42426859",
+     "who": "Seyhan 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31565912",
+     "who": "Duarte 2020",
+     "result": "split"
+    },
+    {
+     "pmid": "26677350",
+     "who": "Hulmi 2015",
+     "result": "split"
+    },
+    {
+     "pmid": "22806076",
+     "who": "Weisgarber 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "22460474",
+     "who": "Erskine 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "19284589",
+     "who": "Denysschen 2009",
+     "result": "none"
+    },
+    {
+     "pmid": "18309444",
+     "who": "Eliot 2008 (same trial as Bemben 2010, PMID 20126965)",
+     "result": "none"
+    },
+    {
+     "pmid": "28530448",
+     "who": "Naclerio 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "28910233",
+     "who": "Naclerio 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "28869573",
+     "who": "Mobley 2017 (same trial as PMID 33521042)",
+     "result": "none"
+    },
+    {
+     "pmid": "28328712",
+     "who": "Hwang 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "27710436",
+     "who": "Lockwood 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "25628520",
+     "who": "Babault 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "25923479",
+     "who": "Weisgarber 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "23486511",
+     "who": "Arnarson 2013",
+     "result": "none"
+    },
+    {
+     "pmid": "23114462",
+     "who": "Chalé 2013",
+     "result": "none"
+    },
+    {
+     "pmid": "22718030",
+     "who": "Weinheimer 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "34896568",
+     "who": "Griffen 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "39214521",
+     "who": "Furtado 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "37239618",
+     "who": "Soares 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "29251686",
+     "who": "Gaffney 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "40573144",
+     "who": "Murray 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "36986095",
+     "who": "Zbinden-Foncea 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "32118385",
+     "who": "Obradović 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "41713391",
+     "who": "Zimmerman 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "35240263",
+     "who": "de Azevedo Bach 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "32498755",
+     "who": "Dulac 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "30200582",
+     "who": "McAdam 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "23442287",
+     "who": "Herda 2013",
+     "result": "none"
+    },
+    {
+     "pmid": "25409324",
+     "who": "Ormsbee 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "32152642",
+     "who": "Zhang 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "41515201",
+     "who": "Kim 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "40012045",
+     "who": "Karpouzi 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "32604068",
+     "who": "Herda 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "26842665",
+     "who": "Taylor 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "28399016",
+     "who": "Sharp 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "39953174",
+     "who": "Baek 2025",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "The pooled gain is real but small, and reviews disagree on whether it holds. One by one, 34 of 49 trials found no clear difference. The clearest wins came when people started low on protein, or trained for months.",
+   "safety_label": null,
+   "effect_number": "Whey vs placebo with lifting: fat-free mass SMD 0.16 (95% CI 0.05 to 0.28), about +0.54 kg (Drummond 2026). Lean mass +0.46 kg (-0.02 to 0.94; 21 RCTs, Li 2019). Whey with or without exercise: fat-free mass +0.84 kg (0.54 to 1.15), lean body mass +0.33 kg (0.09 to 0.57) (Mohammadi 2025). Women: +0.37 kg (0.06 to 0.67; Bergia 2018).",
+   "real_life": "Pooled together, people who lifted and took whey ended up with roughly 1 lb more lean mass than people who lifted without it, usually after 2 to 3 months. You wouldn't see that in the mirror.",
+   "groups": [
+    {
+     "group": "Against the same amount of another protein",
+     "finding": "About the same. In 18 studies of active adults, whey and other proteins such as soy, beef and casein led to similar muscle and fat changes. Collagen is the exception: over 10 weeks, whey built thicker muscles than collagen with leucine added, but not more strength."
+    },
+    {
+     "group": "When total protein for the day was matched",
+     "finding": "Rarely tested, and never against a protein-free drink, because the whey group always ends up eating more. In one 9-month trial the whey and soy groups both ate about 0.6 g per lb a day (1.4 g/kg). Whey added 7.3 lb of lean mass and soy 4.0 lb."
+    },
+    {
+     "group": "In people already eating plenty (about 0.7 g per lb, 1.6 g/kg)",
+     "finding": "No extra muscle in the trials we found. Soldiers eating about 1.3 g per lb a day (2.8 g/kg) with whey gained no more than those given carbs. Pilates-trained women who added whey to an already decent diet didn't either."
+    },
+    {
+     "group": "People who start low on protein",
+     "finding": "The best case for whey. 32 untrained men were fed meals with only about 10% of calories from protein. The ones who added 60 g of whey a day gained a little muscle in 4 weeks (about 0.7 lb) and the others gained none."
+    },
+    {
+     "group": "Adults over 60",
+     "finding": "Don't expect much. Pooled across 11 trials, whey made no difference to lean mass. Frail or very low-muscle people did better in two other reviews."
+    },
+    {
+     "group": "Women",
+     "finding": "13 trials: about 0.8 lb more lean mass. The gain was clearest while dieting (about 2 lb) and not clear in the lifting trials alone."
+    }
+   ],
+   "dose": "Usually 20 to 50 g a day, often right after training",
+   "duration": "4 weeks to 9 months, mostly 8 to 12 weeks",
+   "plain_english": "Whey helps lifters gain a little more muscle, about a pound, and mainly by filling a gap in your diet. The training does most of the work. If you already eat enough protein, a shake adds little or nothing. One shake does raise muscle building for a few hours, but that isn't the same as muscle you can measure months later.",
+   "sources": [
+    {
+     "pmid": "41635649",
+     "doi": "10.1155/tsm2/5557511",
+     "title": "Which Protein-Based Dietary Supplements Most Effectively Enhance Fat-Free Mass and Strength Gains in Healthy Adults Undergoing Resistance Training? A Network Meta-Analysis.",
+     "first_author": "Drummond MDM",
+     "year": 2026,
+     "journal": "Transl Sports Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "followed by whey protein (SMD = 0.16; 95% CI: 0.05 to 0.28; p = 0.0051; SUCRA 60.23%)",
+     "funding_or_coi": "No outside funding and no conflicts reported"
+    },
+    {
+     "pmid": "31041966",
+     "doi": "10.1039/c9fo00182d",
+     "title": "Effect of whey protein supplementation during resistance training sessions on body mass and muscular strength: a meta-analysis.",
+     "first_author": "Li M",
+     "year": 2019,
+     "journal": "Food Funct",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "WP-RT exhibited improved lean mass (MD 0.46 kg [-0.02, 0.94]; p = 0.01)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41470822",
+     "doi": "10.3390/nu17243877",
+     "title": "Effects of Supplementation with Milk Proteins on Body Composition and Anthropometric Parameters: A Systematic Review and Dose-Response Meta-Analysis.",
+     "first_author": "Mohammadi S",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "MP supplementation substantially increased lean body mass (LBM) (weighted mean difference (WMD): 0.41 kg; 95% CI: 0.19, 0.62; p < 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29688559",
+     "doi": "10.1093/nutrit/nuy017",
+     "title": "Effect of whey protein supplementation on body composition changes in women: a systematic review and meta-analysis.",
+     "first_author": "Bergia RE",
+     "year": 2018,
+     "journal": "Nutr Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "WP supplementation increased lean mass (WMD, 0.37 kg; 95% confidence interval [CI], 0.06 to 0.67)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43251711",
+     "doi": "10.1080/15502783.2026.2780120",
+     "title": "Effects of whey protein compared with other protein sources on body composition in physically active adults: a systematic review and meta-analysis.",
+     "first_author": "Ebrahimi D",
+     "year": 2026,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Whey protein supplementation may not improve body composition differently in physically active adults compared with other protein sources",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24015719",
+     "doi": "10.1080/07315724.2013.793580",
+     "title": "Whey protein supplementation during resistance training augments lean body mass.",
+     "first_author": "Volek JS",
+     "year": 2013,
+     "journal": "J Am Coll Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Lean body mass gains were significantly (p < 0.05) greater in whey (3.3 ± 1.5 kg) than carb (2.3 ± 1.7 kg) and soy (1.8 ± 1.6 kg)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36839361",
+     "doi": "10.3390/nu15041003",
+     "title": "Effects of Whey Protein Supplement on 4-Week Resistance Exercise-Induced Improvements in Muscle Mass and Isokinetic Muscular Function under Dietary Control.",
+     "first_author": "Kim CB",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "there was a significant interaction between groups in terms of muscle mass increase (p = 0.033, η^2^ = 0.14), with a greater increase in the PSG",
+     "funding_or_coi": "Powder and placebo were made by Maeil Health Nutrition"
+    },
+    {
+     "pmid": "35042187",
+     "doi": "10.1123/ijsnem.2021-0265",
+     "title": "Whey Protein Supplementation Is Superior to Leucine-Matched Collagen Peptides to Increase Muscle Thickness During a 10-Week Resistance Training Program in Untrained Young Adults.",
+     "first_author": "Jacinto JL",
+     "year": 2022,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Supplementation with WP was superior to leucine content-matched CP supplementation in increasing muscle size, but not strength and power",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40871607",
+     "doi": "10.3390/nu17162579",
+     "title": "Whey Protein Supplementation Combined with Exercise on Muscle Protein Synthesis and the AKT/mTOR Pathway in Healthy Adults: A Systematic Review and Meta-Analysis.",
+     "first_author": "Ji X",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The combination of whey protein supplementation and exercise improves MPS in a time- and dose-dependent manner",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39303495",
+     "doi": "10.1016/j.clnu.2024.08.033",
+     "title": "Effectiveness of whey protein supplementation on muscle strength and physical performance of older adults: A systematic review and meta-analysis of randomized clinical trials.",
+     "first_author": "Al-Rawhani AH",
+     "year": 2024,
+     "journal": "Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "LBM (n = 11, SMD: 0.02; 95%CI: -0.13, 0.17; I^2^ = 0%)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two reviews that kept to athletes or to adults aged 18 to 30 found no clear muscle gain from whey. In older adults, 24 weeks of whey without exercise did nothing for muscle. And the biggest single-trial wins are hard to trust: one old trial of 13 men reported 11 lb of extra lean mass in 10 weeks. One 2026 review also ranked collagen above whey, which clashes with the one trial here that compared them head to head.",
+   "counter_sources": [
+    {
+     "pmid": "31480653",
+     "doi": "10.3390/nu11092047",
+     "title": "Comparative Meta-Analysis of the Effect of Concentrated, Hydrolyzed, and Isolated Whey Protein Supplementation on Body Composition of Physical Activity Practitioners.",
+     "first_author": "A Castro LH",
+     "year": 2019,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "There was no significant effect on FFM in any of the scenarios investigated (p > 0.05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41454445",
+     "doi": "10.1080/19390211.2025.2604679",
+     "title": "The Impact of Whey and Soy Protein Supplementation on Resistance Training in Young Adults: A Systematic Review and Meta-Analysis.",
+     "first_author": "Davis BE",
+     "year": 2026,
+     "journal": "J Diet Suppl",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The analysis found no significant effect of either whey or soy protein supplementation on LBM",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41780731",
+     "doi": "10.1016/j.ajcnut.2026.101257",
+     "title": "Independent effects of whey protein and alkali supplementation on muscle health in healthy older adults: factorial randomized controlled trial.",
+     "first_author": "Ceglia L",
+     "year": 2026,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No group differences were noted in physical performance or muscle mass",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30200582",
+     "doi": "10.3390/nu10091248",
+     "title": "Effect of Whey Protein Supplementation on Physical Performance and Body Composition in Army Initial Entry Training Soldiers.",
+     "first_author": "McAdam JS",
+     "year": 2018,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no significant change in run performance (F = 3.50, p = 0.065) or fat-free mass (F = 0.70, p = 0.41)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40012045",
+     "doi": "10.1080/15502783.2025.2472891",
+     "title": "Effects of protein supplementation during pilates training on body composition, core muscle endurance, and joint flexibility in trained women: a randomized controlled trial.",
+     "first_author": "Karpouzi C",
+     "year": 2025,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "these adaptations were not enhanced by daily supplementation with 0.6 g of protein per kilogram body weight",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17240782",
+     "doi": "10.1123/ijsnem.16.5.494",
+     "title": "The effect of whey isolate and resistance training on strength, body composition, and plasma glutamine.",
+     "first_author": "Cribb PJ",
+     "year": 2006,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The WI group achieved a significantly greater gain (P < 0.01) in lean mass than the C group (5.0 +/- 0.3 vs. 0.8 +/- 0.4 kg for WI and C, respectively)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-strength",
+   "claim": "Muscle Strength",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 45,
+   "studies_basis": "Counted by hand: randomized trials of at least 4 weeks that gave whey during a training program, against a carb drink, a placebo or nothing, and tested strength. 4 found more strength with whey, 6 were split (some lifts improved, others didn't) and 35 found no clear difference. Whey with extra leucine or creatine is left out. The pooled numbers come from the reviews listed.",
+   "counted_trials": [
+    {
+     "pmid": "17277594",
+     "who": "Cribb 2007",
+     "result": "benefit"
+    },
+    {
+     "pmid": "16948480",
+     "who": "Candow 2006",
+     "result": "benefit"
+    },
+    {
+     "pmid": "29252039",
+     "who": "Sugihara Junior 2018",
+     "result": "benefit"
+    },
+    {
+     "pmid": "29751507",
+     "who": "Nabuco 2018 (same trial as PMID 30639252)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "11591884",
+     "who": "Burke 2001",
+     "result": "split"
+    },
+    {
+     "pmid": "26842665",
+     "who": "Taylor 2016",
+     "result": "split"
+    },
+    {
+     "pmid": "32118385",
+     "who": "Obradović 2020",
+     "result": "split"
+    },
+    {
+     "pmid": "37239618",
+     "who": "Soares 2023",
+     "result": "split"
+    },
+    {
+     "pmid": "39203849",
+     "who": "Reljic 2024",
+     "result": "split"
+    },
+    {
+     "pmid": "36839361",
+     "who": "Kim 2023",
+     "result": "split"
+    },
+    {
+     "pmid": "23647357",
+     "who": "Farup 2014 (same trial as Rahbek 2014, PMID 25005782)",
+     "result": "none"
+    },
+    {
+     "pmid": "22806076",
+     "who": "Weisgarber 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "25923479",
+     "who": "Weisgarber 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "22460474",
+     "who": "Erskine 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "19284589",
+     "who": "Denysschen 2009",
+     "result": "none"
+    },
+    {
+     "pmid": "18309444",
+     "who": "Eliot 2008 (same trial as Bemben 2010, PMID 20126965)",
+     "result": "none"
+    },
+    {
+     "pmid": "28530448",
+     "who": "Naclerio 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "28869573",
+     "who": "Mobley 2017 (same trial as PMID 33521042)",
+     "result": "none"
+    },
+    {
+     "pmid": "28328712",
+     "who": "Hwang 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "27710436",
+     "who": "Lockwood 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "26677350",
+     "who": "Hulmi 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "25628520",
+     "who": "Babault 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "23486511",
+     "who": "Arnarson 2013",
+     "result": "none"
+    },
+    {
+     "pmid": "23114462",
+     "who": "Chalé 2013",
+     "result": "none"
+    },
+    {
+     "pmid": "31221297",
+     "who": "Nabuco 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "30113122",
+     "who": "Mori 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "34896568",
+     "who": "Griffen 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "39214521",
+     "who": "Furtado 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "29251686",
+     "who": "Gaffney 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "40573144",
+     "who": "Murray 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "36986095",
+     "who": "Zbinden-Foncea 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "31565912",
+     "who": "Duarte 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "28399016",
+     "who": "Sharp 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "41713391",
+     "who": "Zimmerman 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "35240263",
+     "who": "de Azevedo Bach 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "32498755",
+     "who": "Dulac 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "32141277",
+     "who": "Forbes 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "23442287",
+     "who": "Herda 2013",
+     "result": "none"
+    },
+    {
+     "pmid": "32604068",
+     "who": "Herda 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "25409324",
+     "who": "Ormsbee 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "32152642",
+     "who": "Zhang 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "40362749",
+     "who": "Karpouzi 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "41515201",
+     "who": "Kim 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "39953174",
+     "who": "Baek 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "30676196",
+     "who": "Nabuco 2019 (older women, isokinetic strength)",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Reviews agree there's a small edge, but it sits right at the line of being too small to matter. One by one, 35 of 45 trials found no clear difference.",
+   "safety_label": null,
+   "effect_number": "Whey vs placebo with lifting: SMD 0.15 (95% CI 0.03 to 0.27), about +2.21 kg (0.44 to 3.99) on a one-rep max (Drummond 2026). SMD 0.25 (0.11 to 0.38; 21 RCTs, Li 2019). Adults 60+ who trained: lower body SMD 0.25 (0.05 to 0.45; 11 RCTs, Al-Rawhani 2024).",
+   "real_life": "Averaged over the trials, whey added about 5 lb to a one-rep max on top of what training did. Over 2 or 3 months of lifting, that's hard to tell apart from a good night's sleep.",
+   "groups": [
+    {
+     "group": "Against the same amount of another protein",
+     "finding": "No clear difference. Whey matched soy, rice, beef and casein in most head-to-head trials, and leucine-boosted collagen built the same strength."
+    },
+    {
+     "group": "When total protein for the day was matched",
+     "finding": "Not tested against a protein-free drink. A trial can't match total protein when only one group gets protein."
+    },
+    {
+     "group": "In people already eating plenty (about 0.7 g per lb, 1.6 g/kg)",
+     "finding": "No benefit. Men who pushed their protein to about 1.6 g per lb a day (3.5 g/kg) with whey got no stronger than those eating about 0.5 g per lb (1.2 g/kg). Going from 0.45 to 0.7 g per lb (1.0 to 1.6 g/kg) didn't help in a 6-week trial either."
+    },
+    {
+     "group": "Beginners, 4 weeks to 3 months",
+     "finding": "A mixed bag. Some lifts went up a little more with whey, others didn't, often in the same trial."
+    },
+    {
+     "group": "Adults over 60 who train",
+     "finding": "Slightly stronger legs across 11 trials. Grip strength didn't change."
+    }
+   ],
+   "dose": "Usually 20 to 50 g a day, often right after training",
+   "duration": "4 weeks to 6 months, mostly 8 to 12 weeks",
+   "plain_english": "Whey may add a few pounds to your lifts over a couple of months of training. Most single trials couldn't detect even that. If you already eat plenty of protein, don't expect any extra strength.",
+   "sources": [
+    {
+     "pmid": "41635649",
+     "doi": "10.1155/tsm2/5557511",
+     "title": "Which Protein-Based Dietary Supplements Most Effectively Enhance Fat-Free Mass and Strength Gains in Healthy Adults Undergoing Resistance Training? A Network Meta-Analysis.",
+     "first_author": "Drummond MDM",
+     "year": 2026,
+     "journal": "Transl Sports Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "followed by whey protein (SMD = 0.15; 95% CI: 0.03 to 0.27; p = 0.0145; SUCRA 64.34%)",
+     "funding_or_coi": "No outside funding and no conflicts reported"
+    },
+    {
+     "pmid": "31041966",
+     "doi": "10.1039/c9fo00182d",
+     "title": "Effect of whey protein supplementation during resistance training sessions on body mass and muscular strength: a meta-analysis.",
+     "first_author": "Li M",
+     "year": 2019,
+     "journal": "Food Funct",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "muscular strength (SMD 0.25 [0.11, 0.38]; p = 0.0003) in healthy individuals but not in individuals with a pathological condition",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39303495",
+     "doi": "10.1016/j.clnu.2024.08.033",
+     "title": "Effectiveness of whey protein supplementation on muscle strength and physical performance of older adults: A systematic review and meta-analysis of randomized clinical trials.",
+     "first_author": "Al-Rawhani AH",
+     "year": 2024,
+     "journal": "Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "statistically significant positive effects of WPS on lower body strength were observed (n = 11, SMD: 0.25; 95%CI: 0.05, 0.45; I^2^ = 0%)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41228181",
+     "doi": "10.3390/healthcare13212814",
+     "title": "Effects of Whey Protein Supplementation on Body Composition, Muscular Strength, and Cardiometabolic Health in Older Adults: A Systematic Review with Pairwise Meta-Analysis.",
+     "first_author": "Khalafi M",
+     "year": 2025,
+     "journal": "Healthcare (Basel)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "WP supplementation increased lower-body muscular strength [SMD: 0.16 (95% CI: 0.04 to 0.28), p = 0.007; 19 trials]",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16948480",
+     "doi": "10.1123/ijsnem.16.3.233",
+     "title": "Effect of whey and soy protein supplementation combined with resistance training in young adults.",
+     "first_author": "Candow DG",
+     "year": 2006,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "young adults who supplement with protein during a structured resistance training program experience minimal beneficial effects in lean tissue mass and strength",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40362749",
+     "doi": "10.3390/nu17091441",
+     "title": "Effects of Protein Supplementation During High-Intensity Functional Training on Physical Performance in Recreationally Trained Males and Females: A Randomized Controlled Trial.",
+     "first_author": "Karpouzi C",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "increasing protein intake from 1.0 to 1.6 g/kg/day did not further enhance performance",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2026 review of young adults reported much bigger gains, about 8 lb on the bench and 23 lb on the squat. But its trials disagreed wildly with each other, and the squat number rests on 6 comparisons. A trial that doubled protein intake with whey, to about 3.5 g/kg a day, found nothing.",
+   "counter_sources": [
+    {
+     "pmid": "42947921",
+     "doi": "10.3389/fnut.2026.1946052",
+     "title": "Protein supplementation and resistance training-induced strength gains in young adults: a meta-analysis.",
+     "first_author": "Zhang C",
+     "year": 2026,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "its incremental benefit appears conditional on intervention duration, nutrient timing, training background, and baseline protein status rather than universally applicable",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32141277",
+     "doi": "10.23736/S0022-4707.20.10314-1",
+     "title": "Whey protein isolate or concentrate combined with concurrent training does not augment performance, cardiorespiratory fitness, or strength adaptations.",
+     "first_author": "Forbes SC",
+     "year": 2020,
+     "journal": "J Sports Med Phys Fitness",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Whey protein supplementation did not differentially influence performance, cardiorespiratory fitness, upper and lower body strength",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28869573",
+     "doi": "10.3390/nu9090972",
+     "title": "Effects of Whey, Soy or Leucine Supplementation with 12 Weeks of Resistance Training on Strength, Body Composition, and Skeletal Muscle and Adipose Tissue Histological Attributes in College-Aged Males.",
+     "first_author": "Mobley CB",
+     "year": 2017,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "does not provide added benefit in increasing whole-body skeletal muscle mass or strength above PLA following 3 months of training",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "recovery",
+   "claim": "Recovery",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 26,
+   "studies_basis": "Counted by hand: controlled trials that gave whey around one or more hard sessions and measured how fast strength, power or performance came back, against carbs, water or a placebo. 1 found a clear benefit, 7 were split (better on some tests or days only), 17 found no difference and 1 found slower recovery. Two results are taken from the table in Pearson 2023. Plain milk, casein and blends are left out.",
+   "counted_trials": [
+    {
+     "pmid": "20860817",
+     "who": "Cooke 2010",
+     "result": "benefit"
+    },
+    {
+     "pmid": "18768358",
+     "who": "Buckley 2010",
+     "result": "split"
+    },
+    {
+     "pmid": "28680370",
+     "who": "Ives 2017",
+     "result": "split"
+    },
+    {
+     "pmid": "28696380",
+     "who": "West 2017",
+     "result": "split"
+    },
+    {
+     "pmid": "29106812",
+     "who": "Brown 2018",
+     "result": "split"
+    },
+    {
+     "pmid": "33726784",
+     "who": "Kritikos 2021",
+     "result": "split"
+    },
+    {
+     "pmid": "20157419",
+     "who": "Blacker 2010",
+     "result": "split"
+    },
+    {
+     "pmid": "42942929",
+     "who": "Xu 2026",
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "Burnley 2010 (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Dale 2015 (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "25063205",
+     "who": "Farup 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "31531144",
+     "who": "Gee 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "31409363",
+     "who": "Grubic 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "29114510",
+     "who": "Kim 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "32784847",
+     "who": "Nieman 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "32664290",
+     "who": "Saracino 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "18284676",
+     "who": "White 2008",
+     "result": "none"
+    },
+    {
+     "pmid": "19767814",
+     "who": "Betts 2009",
+     "result": "none"
+    },
+    {
+     "pmid": "33114186",
+     "who": "McKinlay 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "36678213",
+     "who": "Spoelder 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "38460318",
+     "who": "Koopmans 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "37981793",
+     "who": "Barenie 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "41500363",
+     "who": "Rogers 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "42413910",
+     "who": "Aussieker 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "36432469",
+     "who": "Fabre 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "33012216",
+     "who": "Hilkens 2021",
+     "result": "worse"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "When 8 studies were pooled, strength came back a bit faster at some time points and not at others. Of all 26 trials, 17 found no difference and only 1 found a clear benefit.",
+   "safety_label": null,
+   "effect_number": "Pooled effect on strength and power after lifting (8 studies, 152 people, Davies 2018): under 24 h 0.6 (95% CI 0.1 to 1.0), 24 h 0.4 (0.1 to 0.8), 48 h 0.4 (-0.1 to 0.9), 72 h 0.7 (0.2 to 1.3), 96 h 0.4, not clear.",
+   "real_life": "In the most positive trial, men who took whey were stronger a week after a brutal leg session than men who took carbs. In a later trial of the same kind, the whey group's strength came back more slowly.",
+   "groups": [
+    {
+     "group": "Against the same amount of another protein",
+     "finding": "No clear winner. Pea, soy and mealworm protein did about as well as whey."
+    },
+    {
+     "group": "When total protein for the day was matched",
+     "finding": "One 7-day trial matched protein with a different drink while 16 trained men lifted hard. Whey didn't speed up recovery."
+    },
+    {
+     "group": "In people already eating plenty (about 0.7 g per lb, 1.6 g/kg)",
+     "finding": "No benefit in that same trial, where the men's diet already gave them about 0.8 g per lb a day (1.7 g/kg)."
+    },
+    {
+     "group": "Back-to-back training days",
+     "finding": "Cyclists and runners in tough training weeks mostly recovered the same with whey as with carbs. Orienteers at one training camp did better."
+    }
+   ],
+   "dose": "20 to 40 g after the session, or up to 0.4 g per lb (0.9 g/kg) a day",
+   "duration": "One dose to 2 weeks around the hard session",
+   "plain_english": "Whey might help your strength bounce back a little sooner after a session that wrecks you, but the trials don't agree. Most of them found no difference. For normal training, sleep, food and time matter more.",
+   "sources": [
+    {
+     "pmid": "29462923",
+     "doi": "10.3390/nu10020221",
+     "title": "The Effect of Whey Protein Supplementation on the Temporal Recovery of Muscle Function Following Resistance Training: A Systematic Review and Meta-Analysis.",
+     "first_author": "Davies RW",
+     "year": 2018,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Overall small to medium ergogenic effects were observed for WP supplementation restoring muscle contractile function following RT from < 24 to 96 h (ES range = 0.4–0.7)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20860817",
+     "doi": "10.1186/1550-2783-7-30",
+     "title": "Whey protein isolate attenuates strength decline after eccentrically-induced muscle damage in healthy individuals.",
+     "first_author": "Cooke MB",
+     "year": 2010,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "whey protein isolate supplementation attenuated the impairment in isometric and isokinetic muscle forces during recovery from exercise-induced muscle injury",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28696380",
+     "doi": "10.3390/nu9070735",
+     "title": "Whey Protein Supplementation Enhances Whole Body Protein Metabolism and Performance Recovery after Resistance Exercise: A Double-Blind Crossover Study.",
+     "first_author": "West DWD",
+     "year": 2017,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "may improve acute recovery of exercise performance after a strenuous bout of resistance exercise",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32245197",
+     "doi": "10.3390/nu12030845",
+     "title": "The Effect of Whey Protein Supplementation on Myofibrillar Protein Synthesis and Performance Recovery in Resistance-Trained Men.",
+     "first_author": "Davies RW",
+     "year": 2020,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "does not enhance day-to-day measures of myoPS or postexercise recovery in resistance-trained men",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The better controlled recent trials lean toward no effect. In a 2021 trial, strength came back more slowly with whey, and in a 2026 trial that controlled people's meals, neither whey nor a lab-made whey protein helped.",
+   "counter_sources": [
+    {
+     "pmid": "33012216",
+     "doi": "10.1080/02640414.2020.1820184",
+     "title": "Whey protein supplementation does not accelerate recovery from a single bout of eccentric exercise.",
+     "first_author": "Hilkens L",
+     "year": 2021,
+     "journal": "J Sports Sci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "whey protein supplementation does not accelerate recovery of muscle function or attenuate muscle soreness and inflammation during 3 days of recovery from a single bout of eccentric exercise",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41500363",
+     "doi": "10.1016/j.tjnut.2025.101321",
+     "title": "Muscle Recovery and Myofibrillar Protein Synthesis after Damaging Exercise with Recombinant Bovine β-Lactoglobulin, Dairy-Derived Whey or Carbohydrate Supplementation in Young Healthy Adults.",
+     "first_author": "Rogers LM",
+     "year": 2026,
+     "journal": "J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "further rBLG or WHEY supplementation did not influence muscle recovery or iMyoPS rates",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-soreness",
+   "claim": "Muscle Soreness",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 23,
+   "studies_basis": "Counted by hand: controlled trials that gave whey around a hard session and asked people how sore they were, against carbs, water or a placebo. 19 found no difference, 2 were split, 1 found less soreness and 1 found more. Two results are taken from the table in Pearson 2023. Plain milk, casein and blends are left out.",
+   "counted_trials": [
+    {
+     "pmid": "42413910",
+     "who": "Aussieker 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33114186",
+     "who": "McKinlay 2020",
+     "result": "split"
+    },
+    {
+     "pmid": "36432469",
+     "who": "Fabre 2022",
+     "result": "split"
+    },
+    {
+     "pmid": "18768358",
+     "who": "Buckley 2010",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Burnley 2010 (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "25063205",
+     "who": "Farup 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "31531144",
+     "who": "Gee 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "31409363",
+     "who": "Grubic 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "28680370",
+     "who": "Ives 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "29114510",
+     "who": "Kim 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "32784847",
+     "who": "Nieman 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "22525650",
+     "who": "Samadi 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "32664290",
+     "who": "Saracino 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "18284676",
+     "who": "White 2008",
+     "result": "none"
+    },
+    {
+     "pmid": "29106812",
+     "who": "Brown 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "33012216",
+     "who": "Hilkens 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "33726784",
+     "who": "Kritikos 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "36678213",
+     "who": "Spoelder 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "38460318",
+     "who": "Koopmans 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "37981793",
+     "who": "Barenie 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "41500363",
+     "who": "Rogers 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "42942929",
+     "who": "Xu 2026",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Karakus and Akkurt (year not seen) (from a review)",
+     "result": "worse"
+    }
+   ],
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "19 of 23 trials found no difference, and a review of whey after lifting said none of its trials showed less soreness.",
+   "safety_label": null,
+   "effect_number": "No pooled whey-only number. Davies 2018 (8 studies): no effect on soreness in any study.",
+   "real_life": "If your legs hurt on the stairs two days after squats, a shake won't change that.",
+   "groups": [
+    {
+     "group": "Against the same amount of another protein",
+     "finding": "No difference. Pea, soy, mealworm and lab-made whey protein left people just as sore."
+    },
+    {
+     "group": "When total protein for the day was matched",
+     "finding": "No difference in one 7-day trial that matched protein with another drink."
+    },
+    {
+     "group": "In people already eating plenty (about 0.7 g per lb, 1.6 g/kg)",
+     "finding": "No difference in that same trial of men eating about 0.8 g per lb a day (1.7 g/kg)."
+    }
+   ],
+   "dose": "20 to 40 g after the session, or up to 0.4 g per lb (0.9 g/kg) a day",
+   "duration": "One dose to 2 weeks around the hard session",
+   "plain_english": "Whey doesn't make you less sore. Nearly every trial that asked found people just as achy with whey as without it.",
+   "sources": [
+    {
+     "pmid": "29462923",
+     "doi": "10.3390/nu10020221",
+     "title": "The Effect of Whey Protein Supplementation on the Temporal Recovery of Muscle Function Following Resistance Training: A Systematic Review and Meta-Analysis.",
+     "first_author": "Davies RW",
+     "year": 2018,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "No temporal beneficial effect for WP was observed for CK activity or muscle soreness in any study",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37981793",
+     "doi": "10.1080/19390211.2023.2282470",
+     "title": "Grass-Fed and Non-Grass-Fed Whey Protein Consumption Do Not Attenuate Exercise-Induced Muscle Damage and Soreness in Resistance-Trained Individuals: A Randomized, Placebo-Controlled Trial.",
+     "first_author": "Barenie MJ",
+     "year": 2024,
+     "journal": "J Diet Suppl",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "neither PRWP nor CWP attenuate indirect markers of muscle damage and soreness following eccentric exercise in resistance-trained individuals",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32784847",
+     "doi": "10.3390/nu12082382",
+     "title": "Effects of Whey and Pea Protein Supplementation on Post-Eccentric Exercise Muscle Damage: A Randomized Trial.",
+     "first_author": "Nieman DC",
+     "year": 2020,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Whey and pea protein compared to water supplementation had no significant effects on post-exercise DOMS and the fitness tests",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One 2026 trial found less soreness 12 and 24 hours after lifting when people drank whey before bed.",
+   "counter_sources": [
+    {
+     "pmid": "42413910",
+     "doi": "10.1123/ijsnem.2025-0205",
+     "title": "Presleep Whey but Not Casein Protein Ingestion Improves Sleep Quality After Resistance Exercise When Compared With an Isocaloric Control in Resistance Trained Individuals.",
+     "first_author": "Aussieker T",
+     "year": 2026,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Presleep whey protein ingestion may enhance sleep quality after resistance training and reduce muscle soreness",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "endurance",
+   "claim": "Endurance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 23,
+   "studies_basis": "Counted by hand: controlled trials that gave whey during weeks of training, a training camp or one long session and measured a time trial, a run, time to exhaustion or aerobic fitness. 3 improved, 2 were split, 17 found no difference and 1 got slower. When whey came mixed with carbs, it counts as a benefit only if it beat carbs with the same calories.",
+   "counted_trials": [
+    {
+     "pmid": "41713391",
+     "who": "Zimmerman 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25029703",
+     "who": "Hansen 2015",
+     "result": "benefit"
+    },
+    {
+     "pmid": "37892449",
+     "who": "Gholizadeh 2023",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23134234",
+     "who": "Highton 2013",
+     "result": "split"
+    },
+    {
+     "pmid": "17852694",
+     "who": "Betts 2007",
+     "result": "split"
+    },
+    {
+     "pmid": "30881958",
+     "who": "Forbes 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "32141277",
+     "who": "Forbes 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "32894140",
+     "who": "Hansen 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "32757065",
+     "who": "Alghannam 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "36235536",
+     "who": "Reljic 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "39203849",
+     "who": "Reljic 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "40362749",
+     "who": "Karpouzi 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "29251686",
+     "who": "Gaffney 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "22718030",
+     "who": "Weinheimer 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "30200582",
+     "who": "McAdam 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "25941925",
+     "who": "Oosthuyse 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "26949378",
+     "who": "Hansen 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "30632413",
+     "who": "Larsen 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "34453013",
+     "who": "Kontro 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "37010270",
+     "who": "Sollie 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "22538083",
+     "who": "Kerasioti 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "42739027",
+     "who": "Song 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "16676704",
+     "who": "Macdermid 2006",
+     "result": "worse"
+    }
+   ],
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "17 of 23 trials found no difference, and pooled together whey didn't clearly raise aerobic fitness.",
+   "safety_label": null,
+   "effect_number": "Whey during endurance training, aerobic fitness: SMD 0.10 (95% CI -0.11 to 0.31; 14 comparisons, 356 people, Xiao 2025). Any protein: time trials -0.02 (10 studies); time to exhaustion 0.45 (0.15 to 0.76; 5 studies).",
+   "real_life": "Cyclists who added about 0.45 g of whey per lb of body weight a day got no faster than cyclists on a placebo.",
+   "groups": [
+    {
+     "group": "Against the same amount of another protein",
+     "finding": "Unclear. Egg white did the same as whey over 6 weeks. In one trial whey beat casein in a 1.5-mile run after a sweaty session, and in another only casein beat water."
+    },
+    {
+     "group": "When total protein for the day was matched",
+     "finding": "Not tested."
+    },
+    {
+     "group": "In people already eating plenty (about 0.7 g per lb, 1.6 g/kg)",
+     "finding": "No benefit in most tests, including cyclists and runners in hard training weeks who already ate plenty."
+    },
+    {
+     "group": "Swapping carbs for whey",
+     "finding": "This can backfire. Seven cyclists who replaced carbs with whey for a week took 153 minutes to finish a ride that took 127 on the high-carb diet."
+    },
+    {
+     "group": "Teenage soccer players",
+     "finding": "Aerobic fitness rose more with whey over a 10-week season in one small trial. Sprints didn't."
+    }
+   ],
+   "dose": "20 to 60 g a day, or about 14 to 15 g an hour mixed with carbs",
+   "duration": "One session to 12 weeks",
+   "plain_english": "Whey won't make you a faster runner or cyclist. Carbs are the fuel for that. Protein still matters for repairing muscle, but it doesn't have to come from a shake.",
+   "sources": [
+    {
+     "pmid": "40851900",
+     "doi": "10.3389/fnut.2025.1663860",
+     "title": "Effects of protein supplementation on body composition, physiological adaptations, and performance during endurance training: a systematic review and meta-analysis.",
+     "first_author": "Xiao Y",
+     "year": 2025,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Although aerobic and anaerobic capacities were assessed, protein supplementation did not lead to significant changes in these outcomes",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30881958",
+     "doi": "10.3389/fnut.2019.00019",
+     "title": "Whey Protein Isolate Supplementation While Endurance Training Does Not Alter Cycling Performance or Immune Responses at Rest or After Exercise.",
+     "first_author": "Forbes SC",
+     "year": 2019,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "whey protein isolate supplementation while endurance training did not differentially change cycling performance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26949378",
+     "doi": "10.1186/s12970-016-0120-4",
+     "title": "Protein intake during training sessions has no effect on performance and recovery during a strenuous training camp for elite cyclists.",
+     "first_author": "Hansen M",
+     "year": 2016,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the addition of protein to a carbohydrate supplement consumed during exercise does not improve recovery or performance in elite cyclists",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16676704",
+     "doi": "10.1123/ijsnem.16.1.65",
+     "title": "A whey-supplemented, high-protein diet versus a high-carbohydrate diet: effects on endurance cycling performance.",
+     "first_author": "Macdermid PW",
+     "year": 2006,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Performance was significantly (P = 0.010) impaired following H-Pro (153 +/- 36) compared with H-CHO (127 +/- 34 min)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Elite orienteers at a 1-week camp ran better with whey plus carbs than with carbs, and people lasted longer in tests of riding or running until they quit when any protein was pooled.",
+   "counter_sources": [
+    {
+     "pmid": "25029703",
+     "doi": "10.1123/ijsnem.2014-0083",
+     "title": "Effect of whey protein hydrolysate on performance and recovery of top-class orienteering runners.",
+     "first_author": "Hansen M",
+     "year": 2015,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "ingestion of whey protein hydrolysate before and after each exercise session improves performance and reduces markers of muscle damage during a strenuous 1-week training camp",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37892449",
+     "doi": "10.3390/nu15204374",
+     "title": "Isolate Whey Protein Promotes Fluid Balance and Endurance Capacity Better Than Isolate Casein and Carbohydrate-Electrolyte Solution in a Warm, Humid Environment.",
+     "first_author": "Gholizadeh M",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the inclusion of isolate whey protein in a CE solution yields superior outcomes in terms of rehydration and enhanced endurance capacity",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "body-fat",
+   "claim": "Body Fat",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "trivial",
+   "direction": "improves",
+   "studies": 75,
+   "studies_basis": "Number of whey trials with a body fat result in Mohammadi 2025, matched by hand from its reference lists and trial table (85 results, because some trials tested more than one group). It covers trials with and without exercise.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "good",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "75 trials show a real drop in fat, but it averages about 1.5 lb, under the 2.2 lb we need to call it more than tiny.",
+   "safety_label": null,
+   "effect_number": "Whey: fat mass -0.70 kg (95% CI -1.02 to -0.38; 85 results); body fat -0.73 percentage points (-1.09 to -0.37; 61 results); waist -0.71 cm (-1.29 to -0.13) (Mohammadi 2025). With lifting: -0.62 kg (-1.05 to -0.19; 21 RCTs, Li 2019).",
+   "real_life": "About 1.5 lb of fat over 2 to 3 months. Skipping one sugary soda a day would likely do more.",
+   "groups": [
+    {
+     "group": "Swapped or added",
+     "finding": "In more than half of the whey groups, the comparison drink was carbs with similar calories. So most of these trials show what happens when whey replaces carbs, not when you add a shake on top of your usual food."
+    },
+    {
+     "group": "People with obesity",
+     "finding": "A bit more: about 2.6 lb, in trials of whey, casein and milk protein together."
+    },
+    {
+     "group": "Adults over 60",
+     "finding": "No clear change in 15 trials."
+    },
+    {
+     "group": "While lifting",
+     "finding": "About 1.4 lb less fat than lifting without whey."
+    }
+   ],
+   "dose": "Usually 20 to 60 g a day",
+   "duration": "2 weeks to about 2 years",
+   "plain_english": "Whey can help you lose a little fat, about 1.5 lb, mostly when it replaces carbs or other calories. It isn't a fat burner. Add shakes on top of everything you already eat and you've just added calories.",
+   "sources": [
+    {
+     "pmid": "41470822",
+     "doi": "10.3390/nu17243877",
+     "title": "Effects of Supplementation with Milk Proteins on Body Composition and Anthropometric Parameters: A Systematic Review and Dose-Response Meta-Analysis.",
+     "first_author": "Mohammadi S",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "fat mass (FM) (WMD: -0.66 kg; 95% CI: -0.91, -0.41; p < 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31041966",
+     "doi": "10.1039/c9fo00182d",
+     "title": "Effect of whey protein supplementation during resistance training sessions on body mass and muscular strength: a meta-analysis.",
+     "first_author": "Li M",
+     "year": 2019,
+     "journal": "Food Funct",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "fat mass (MD -0.62 kg [-1.05, -0.19]; p = 0.004)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31480653",
+     "doi": "10.3390/nu11092047",
+     "title": "Comparative Meta-Analysis of the Effect of Concentrated, Hydrolyzed, and Isolated Whey Protein Supplementation on Body Composition of Physical Activity Practitioners.",
+     "first_author": "A Castro LH",
+     "year": 2019,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The weighted mean difference (WMD) was statistically significant for FM loss (WMD = -0.96, 95% CI = -1.37, -0.55, p < 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39303495",
+     "doi": "10.1016/j.clnu.2024.08.033",
+     "title": "Effectiveness of whey protein supplementation on muscle strength and physical performance of older adults: A systematic review and meta-analysis of randomized clinical trials.",
+     "first_author": "Al-Rawhani AH",
+     "year": 2024,
+     "journal": "Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "FM (n = 15, SMD: -0.04; 95%CI: -0.18, 0.10; I^2^ = 0%)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A review of women found no clear fat loss. After a diet, whey didn't stop people from regaining fat over 24 weeks. A smaller review of adults with overweight found more, about 2.5 lb.",
+   "counter_sources": [
+    {
+     "pmid": "29688559",
+     "doi": "10.1093/nutrit/nuy017",
+     "title": "Effect of whey protein supplementation on body composition changes in women: a systematic review and meta-analysis.",
+     "first_author": "Bergia RE",
+     "year": 2018,
+     "journal": "Nutr Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "while not influencing changes in fat mass (-0.20 kg; 95%CI, -0.67 to 0.27) relative to non-WP control",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28679554",
+     "doi": "10.3945/ajcn.115.129528",
+     "title": "Protein supplements after weight loss do not improve weight maintenance compared with recommended dietary protein intake despite beneficial effects on appetite sensation and energy expenditure: a randomized, controlled, double-blinded trial.",
+     "first_author": "Kjølbæk L",
+     "year": 2017,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The control and 3 protein supplements did not result in different mean ± SD weight regains",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29087242",
+     "doi": "10.1080/07315724.2017.1344591",
+     "title": "Whey Protein Supplementation Improves Body Composition and Cardiovascular Risk Factors in Overweight and Obese Patients: A Systematic Review and Meta-Analysis.",
+     "first_author": "Wirunsawanya K",
+     "year": 2018,
+     "journal": "J Am Coll Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "fat mass (MD = 1.12, 95% CI: 0.77-1.47) favoring the whey protein group",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "body-weight",
+   "claim": "Body Weight",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 94,
+   "studies_basis": "Number of whey trials with a body weight result in Mohammadi 2025, matched by hand from its reference lists and trial table (104 results, because some trials tested more than one group). It covers trials with and without exercise.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "good",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "94 trials found no clear change on the scale, up or down.",
+   "safety_label": null,
+   "effect_number": "Whey: -0.22 kg (95% CI -0.61 to 0.15; 104 results, Mohammadi 2025).",
+   "real_life": "The scale moved by about half a pound, which is less than it moves after a big glass of water.",
+   "groups": [
+    {
+     "group": "Swapped or added",
+     "finding": "In more than half of the whey groups, the comparison was a carb drink with similar calories, so the scale isn't expected to move much. In 9 months with a 400-calorie shake a day plus exercise, weight stayed the same with whey or carbs."
+    },
+    {
+     "group": "People with obesity",
+     "finding": "About 3.3 lb lighter, in trials of whey, casein and milk protein together."
+    },
+    {
+     "group": "Adults over 60",
+     "finding": "About 1 lb heavier, in the same pooled trials. That can be good news if you're losing muscle."
+    },
+    {
+     "group": "Trying to gain weight",
+     "finding": "Calories do the work. In 8 weeks of lifting, a 2,010-calorie shake with 106 g of protein added about 7 lb, and a carb-only shake with the same calories added the same."
+    }
+   ],
+   "dose": "Usually 20 to 60 g a day",
+   "duration": "2 weeks to about 2 years",
+   "plain_english": "Whey on its own won't make you gain or lose weight. Your total calories decide that. It can make hitting your protein easier while you diet, but the trials don't show a lower number on the scale.",
+   "sources": [
+    {
+     "pmid": "41470822",
+     "doi": "10.3390/nu17243877",
+     "title": "Effects of Supplementation with Milk Proteins on Body Composition and Anthropometric Parameters: A Systematic Review and Dose-Response Meta-Analysis.",
+     "first_author": "Mohammadi S",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "No considerable effects were observed for muscle mass (MM), body mass index (BMI), and body weight (BW)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22718030",
+     "doi": "10.3945/jn.111.153619",
+     "title": "Whey protein supplementation does not affect exercise training-induced changes in body composition and indices of metabolic syndrome in middle-aged overweight and obese adults.",
+     "first_author": "Weinheimer EM",
+     "year": 2012,
+     "journal": "J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Body weight was unchanged (0.1 ± 3.7 kg, P = 0.80)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28679554",
+     "doi": "10.3945/ajcn.115.129528",
+     "title": "Protein supplements after weight loss do not improve weight maintenance compared with recommended dietary protein intake despite beneficial effects on appetite sensation and energy expenditure: a randomized, controlled, double-blinded trial.",
+     "first_author": "Kjølbæk L",
+     "year": 2017,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Protein supplements after weight loss do not improve weight maintenance compared with recommended dietary protein intake",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12094125",
+     "doi": null,
+     "title": "Effects of high-calorie supplements on body composition and muscular strength following resistance training.",
+     "first_author": "Rozenek R",
+     "year": 2002,
+     "journal": "J Sports Med Phys Fitness",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "once individual protein requirements are met, energy content of the diet has the largest effect on body composition",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One review of 9 trials in adults with overweight found weight about 1.2 lb lower with whey.",
+   "counter_sources": [
+    {
+     "pmid": "29087242",
+     "doi": "10.1080/07315724.2017.1344591",
+     "title": "Whey Protein Supplementation Improves Body Composition and Cardiovascular Risk Factors in Overweight and Obese Patients: A Systematic Review and Meta-Analysis.",
+     "first_author": "Wirunsawanya K",
+     "year": 2018,
+     "journal": "J Am Coll Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "There was a significant reduction of body weight (MD = 0.56, 95% CI: 0.30-0.81)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "appetite",
+   "claim": "Appetite",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 28,
+   "studies_basis": "Counted by hand: controlled trials that compared whey with a drink or food without added protein and measured hunger, fullness or how much people ate next. 10 found less appetite, 7 were split (for example less hungry but ate the same) and 11 found no difference. Mixes of whey and fiber, and trials that only compared whey with another protein, are left out.",
+   "counted_trials": [
+    {
+     "pmid": "28679554",
+     "who": "Kjølbæk 2017",
+     "result": "benefit"
+    },
+    {
+     "pmid": "24801369",
+     "who": "Pal 2014",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28730743",
+     "who": "Reimer 2017",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28863364",
+     "who": "Jakubowicz 2017",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30678029",
+     "who": "Rigamonti 2019",
+     "result": "benefit"
+    },
+    {
+     "pmid": "32183423",
+     "who": "Rigamonti 2020",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30822749",
+     "who": "Melson 2019",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26537944",
+     "who": "Hutchison 2015",
+     "result": "benefit"
+    },
+    {
+     "pmid": "20164320",
+     "who": "Akhavan 2010",
+     "result": "benefit"
+    },
+    {
+     "pmid": "20733582",
+     "who": "Akhavan 2011",
+     "result": "benefit"
+    },
+    {
+     "pmid": "32948867",
+     "who": "Fuglsang-Nielsen 2021",
+     "result": "split"
+    },
+    {
+     "pmid": "24698990",
+     "who": "Chungchunlam 2014 (same trial as PMID 25563737)",
+     "result": "split"
+    },
+    {
+     "pmid": "21255627",
+     "who": "Poppitt 2011",
+     "result": "split"
+    },
+    {
+     "pmid": "26290103",
+     "who": "Giezenaar 2015",
+     "result": "split"
+    },
+    {
+     "pmid": "30006513",
+     "who": "Giezenaar 2018",
+     "result": "split"
+    },
+    {
+     "pmid": "17700578",
+     "who": "Bellissimo 2008",
+     "result": "split"
+    },
+    {
+     "pmid": "18948128",
+     "who": "Lam 2009",
+     "result": "split"
+    },
+    {
+     "pmid": "26130302",
+     "who": "Wiessing 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "34915106",
+     "who": "Lim 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "28747330",
+     "who": "Giezenaar 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "28804009",
+     "who": "Giezenaar 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "29360778",
+     "who": "Giezenaar 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "30572966",
+     "who": "Allerton 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "26927166",
+     "who": "Allerton 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "26987021",
+     "who": "Campbell 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "32713395",
+     "who": "Smith 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "17593904",
+     "who": "Bowen 2007",
+     "result": "none"
+    },
+    {
+     "pmid": "25409324",
+     "who": "Ormsbee 2015",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "A small review found slightly less hunger over weeks but nothing clear in the hours after one drink. One by one, the trials split almost evenly: 10 found less appetite and 11 found no difference.",
+   "safety_label": null,
+   "effect_number": "Weeks of use: combined appetite score -4.13 mm on a 100 mm line (95% CI -6.57 to -1.96; 3 trials). Hours after one serving, against carbs: -0.39 mm (-2.07 to 1.30; 5 trials) (Mollahosseini 2017).",
+   "real_life": "In the trials that worked, people ate about 115 to 180 fewer calories at the next meal. But the shake itself had calories too, so that doesn't guarantee eating less over the day.",
+   "groups": [
+    {
+     "group": "Before or with a meal",
+     "finding": "Young adults who drank 30 to 70 g of whey ate about 150 to 180 fewer calories at lunch than after salty water. Weak drinks, like water with 2% to 4% whey, did nothing."
+    },
+    {
+     "group": "Against another protein",
+     "finding": "Often no difference. Whey and soy at breakfast cut lunch by about the same amount."
+    },
+    {
+     "group": "Older adults",
+     "finding": "Whey barely touched their appetite, which is useful if you're older and struggle to eat enough."
+    },
+    {
+     "group": "Men and women",
+     "finding": "In one trial men ate less after whey and women hardly did."
+    }
+   ],
+   "dose": "10 to 70 g in one drink, or 45 to 54 g a day",
+   "duration": "One drink, or 12 to 24 weeks",
+   "plain_english": "A whey shake may take the edge off your hunger, but the trials are split on it. When it works, the effect is modest. Don't count on it for weight loss: people in the longer trials didn't end up lighter.",
+   "sources": [
+    {
+     "pmid": "29072167",
+     "doi": "10.1016/j.clnesp.2017.04.002",
+     "title": "Effect of whey protein supplementation on long and short term appetite: A meta-analysis of randomized controlled trials.",
+     "first_author": "Mollahosseini M",
+     "year": 2017,
+     "journal": "Clin Nutr ESPEN",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The meta-analysis showed a significant reduction in long term appetite by 4.13 mm in combined appetite score (CAS)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26537944",
+     "doi": "10.3945/ajcn.115.117556",
+     "title": "Acute load-dependent effects of oral whey protein on gastric emptying, gut hormone release, glycemia, appetite, and energy intake in healthy men.",
+     "first_author": "Hutchison AT",
+     "year": 2015,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Energy intake was suppressed by both L and H drinks compared with control (P < 0.05) (control: 1174 ± 91 kcal; L: 1027 ± 81 kcal; and H: 997 ± 71 kcal)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30822749",
+     "doi": "10.1016/j.nut.2018.11.007",
+     "title": "The effects of whey and soy liquid breakfast on appetite response, energy metabolism, and subsequent energy intake.",
+     "first_author": "Melson CE",
+     "year": 2019,
+     "journal": "Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "energy intake at lunch was observed after CHO (769 ± 259 kcal) compared with WP (654 ± 252 kcal)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28730743",
+     "doi": "10.1002/mnfr.201700484",
+     "title": "Inulin-type fructans and whey protein both modulate appetite but only fructans alter gut microbiota in adults with overweight/obesity: A randomized controlled trial.",
+     "first_author": "Reimer RA",
+     "year": 2017,
+     "journal": "Mol Nutr Food Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Hunger, desire to eat and prospective food consumption were all lower with ITF, Whey protein and ITF + Whey protein compared to Control at 12 wks",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Against a drink with the same calories from carbs, one serving of whey made no clear difference. Sixty women with overweight were no less hungry after water with a little whey in it.",
+   "counter_sources": [
+    {
+     "pmid": "26130302",
+     "doi": "10.1038/ejcn.2015.107",
+     "title": "No evidence of enhanced satiety following whey protein- or sucrose-enriched water beverages: a dose response trial in overweight women.",
+     "first_author": "Wiessing KR",
+     "year": 2015,
+     "journal": "Eur J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Neither protein nor sucrose preloads decreased any of hunger, fullness, thoughts of food or satisfaction when compared with the sweetened water control beverage",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29360778",
+     "doi": "10.3390/nu10020113",
+     "title": "Effects of Substitution, and Adding of Carbohydrate and Fat to Whey-Protein on Energy Intake, Appetite, Gastric Emptying, Glucose, Insulin, Ghrelin, CCK and GLP-1 in Healthy Older Men-A Randomized Controlled Trial.",
+     "first_author": "Giezenaar C",
+     "year": 2018,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "energy intake was not suppressed, compared to a control",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32768415",
+     "doi": "10.1016/j.physbeh.2020.113123",
+     "title": "Effect of short- and long-term protein consumption on appetite and appetite-regulating gastrointestinal hormones, a systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Kohanmoo A",
+     "year": 2020,
+     "journal": "Physiol Behav",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Results of long-term trials are inconclusive",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "blood-glucose",
+   "claim": "Blood Glucose",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "trivial",
+   "direction": "improves",
+   "studies": 27,
+   "studies_basis": "Number of whey trials with a fasting blood sugar result in Mohammadi 2023, matched by hand from its reference list and trial table (29 results). Most compared whey with carbs, a few with another protein or usual food.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "27 trials show a real drop in fasting blood sugar, but only by about 2 points, and long-term blood sugar didn't change. The clearest effect is a smaller spike after a meal.",
+   "safety_label": null,
+   "effect_number": "Fasting glucose -2.00 mg/dL (95% CI -3.77 to -0.23; 29 results); HbA1c -0.04 points (-0.23 to 0.13); HOMA-IR -0.25 (-0.40 to -0.11) (Mohammadi 2023). Whey before a meal: peak glucose -1.4 mmol/L, about -25 mg/dL (-1.9 to -0.9; 16 crossover trials, 244 people, Smedegaard 2023).",
+   "real_life": "A fasting reading of 95 would become about 93. A normal meter can't tell those apart.",
+   "groups": [
+    {
+     "group": "Swapped or added",
+     "finding": "Most trials swapped whey for carbs with similar calories. Some of the benefit may be from eating fewer carbs."
+    },
+    {
+     "group": "People with high fasting sugar (over 100)",
+     "finding": "About 4.5 points lower, in trials of whey, casein and milk protein together. People under 100 saw no clear change."
+    },
+    {
+     "group": "Drinking whey before a meal",
+     "finding": "The most reliable use. A dose of 4 to 55 g before eating cut the after-meal peak by about 25 points, and more in people with type 2 diabetes."
+    },
+    {
+     "group": "People with diabetes who lift",
+     "finding": "In three small trials, whey didn't improve blood sugar beyond what training did."
+    },
+    {
+     "group": "Adults over 60",
+     "finding": "A 2025 review found no change in blood sugar and slightly higher insulin."
+    }
+   ],
+   "dose": "Usually 20 to 60 g a day, or 4 to 55 g before a meal",
+   "duration": "3 to 72 weeks, or one meal",
+   "plain_english": "If your blood sugar is normal, whey won't change it in a way you'd notice. Drinking some before a meal does blunt the spike that follows, most of all in type 2 diabetes. It doesn't replace diabetes medicine.",
+   "sources": [
+    {
+     "pmid": "37798798",
+     "doi": "10.1186/s12937-023-00878-1",
+     "title": "Effects of supplementation with milk protein on glycemic parameters: a GRADE-assessed systematic review and dose-response meta-analysis.",
+     "first_author": "Mohammadi S",
+     "year": 2023,
+     "journal": "Nutr J",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "effectively reduced serum concentrations of FBG in the MP supplement-treated group compared with their untreated counterparts (WMD: -1.83 mg/dL, 95% CI: -3.28, -0.38; P = 0.01)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37536867",
+     "doi": "10.1016/j.ajcnut.2023.05.012",
+     "title": "Whey Protein Premeal Lowers Postprandial Glucose Concentrations in Adults Compared with Water-The Effect of Timing, Dose, and Metabolic Status: a Systematic Review and Meta-analysis.",
+     "first_author": "Smedegaard S",
+     "year": 2023,
+     "journal": "Am J Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Whey protein premeals lowered peak glucose concentration by -1.4 mmol/L [-1.9 mmol/L; -0.9 mmol/L]",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35605541",
+     "doi": "10.1016/j.nutres.2022.04.002",
+     "title": "Whey protein supplementation improves postprandial glycemia in persons with type 2 diabetes mellitus: A systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Chiang SW",
+     "year": 2022,
+     "journal": "Nutr Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "premeal WP supplementation is beneficial for postprandial glycemia in persons with mild or well-controlled T2DM",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29251686",
+     "doi": "10.1249/MSS.0000000000001404",
+     "title": "Nil Whey Protein Effect on Glycemic Control after Intense Mixed-Mode Training in Type 2 Diabetes.",
+     "first_author": "Gaffney KA",
+     "year": 2018,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A clinically meaningful enhancement in glycemic control after 10 wk of MMIT was not clearly advanced with peritraining whey protein supplementation",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A review of people with metabolic syndrome and related problems found no clear change in fasting sugar, and a review of older adults saw insulin go up.",
+   "counter_sources": [
+    {
+     "pmid": "41228181",
+     "doi": "10.3390/healthcare13212814",
+     "title": "Effects of Whey Protein Supplementation on Body Composition, Muscular Strength, and Cardiometabolic Health in Older Adults: A Systematic Review with Pairwise Meta-Analysis.",
+     "first_author": "Khalafi M",
+     "year": 2025,
+     "journal": "Healthcare (Basel)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "WP supplementation increased fasting insulin and homeostatic model assessment of insulin resistance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32958070",
+     "doi": "10.1186/s12944-020-01384-7",
+     "title": "Effects of whey protein on glycemic control and serum lipoproteins in patients with metabolic syndrome and related conditions: a systematic review and meta-analysis of randomized controlled clinical trials.",
+     "first_author": "Amirani E",
+     "year": 2020,
+     "journal": "Lipids Health Dis",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "homeostasis model assessment-estimated insulin resistance (HOMA-IR) (WMD: -0.20; 95% CI: − 0.36, − 0.05)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "blood-pressure",
+   "claim": "Blood Pressure",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "trivial",
+   "direction": "improves",
+   "studies": 18,
+   "studies_basis": "Trials in Vajdi 2023, a review of whey and blood pressure (18 studies, 1,177 people).",
+   "participants": 1177,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "18 studies show a real drop in the top number, but only by about 1.5 points. The bottom number didn't clearly change, and a newer review calls the effect too small to matter.",
+   "safety_label": null,
+   "effect_number": "Top number -1.54 mmHg (95% CI -2.85 to -0.23); bottom number -0.27 mmHg (-1.14 to 0.59) (18 studies, 1,177 people, Vajdi 2023).",
+   "real_life": "A reading of 130 would become about 128.",
+   "groups": [
+    {
+     "group": "Swapped or added",
+     "finding": "The clearest results come from trials that swapped carbs for whey. In one, 56 g of whey a day for 8 weeks lowered blood pressure in people whose readings were already a bit high."
+    },
+    {
+     "group": "People with high blood pressure",
+     "finding": "The bottom number improved in this group and at doses over 30 g a day."
+    },
+    {
+     "group": "Lifters with normal blood pressure",
+     "finding": "Little reason to expect a change."
+    }
+   ],
+   "dose": "Usually 20 to 60 g a day",
+   "duration": "Weeks to months",
+   "plain_english": "Whey may lower your blood pressure by a point or two, too little to notice. It's a nice side effect, not a reason to buy it, and it doesn't replace medicine.",
+   "sources": [
+    {
+     "pmid": "37419751",
+     "doi": "10.1016/j.numecd.2023.05.025",
+     "title": "The effects of whey protein on blood pressure: A systematic review and dose-response meta-analysis of randomized controlled trials.",
+     "first_author": "Vajdi M",
+     "year": 2023,
+     "journal": "Nutr Metab Cardiovasc Dis",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "whey protein supplementation resulted in a significant reduction in systolic blood pressure (WMD: -1.54 mmHg; 95% CI: -2.85 to -0.23, p = 0.021)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27797709",
+     "doi": "10.3945/ajcn.116.137919",
+     "title": "Whey protein lowers blood pressure and improves endothelial function and lipid biomarkers in adults with prehypertension and mild hypertension: results from the chronic Whey2Go randomized controlled trial.",
+     "first_author": "Fekete ÁA",
+     "year": 2016,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Whey-protein supplementation also lowered 24-h ambulatory SBP and DBP",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40471664",
+     "doi": "10.1093/nutrit/nuaf068",
+     "title": "Impacts of Milk Protein Supplementation on Lipid Profile, Blood Pressure, Oxidative Stress, and Liver Enzymes: A Systematic Review and Meta-analysis.",
+     "first_author": "Mohammadi S",
+     "year": 2026,
+     "journal": "Nutr Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "systolic blood pressure (SBP) (WMD: -1.99 mmHg; 95% CI: -3.16, -0.82; P < .001)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2025 review of 21 trials found no meaningful effect on blood pressure.",
+   "counter_sources": [
+    {
+     "pmid": "39647241",
+     "doi": "10.1016/j.clnu.2024.12.003",
+     "title": "The effects of whey protein supplementation on indices of cardiometabolic health: A systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Prokopidis K",
+     "year": 2025,
+     "journal": "Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "There was no clinically relevant effect of whey protein supplementation on blood pressure and HOMA-IR",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "ldl-cholesterol",
+   "claim": "LDL Cholesterol",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 20,
+   "studies_basis": "Trials in Gataa 2025, the newest review of whey and blood fats (20 trials, 1,638 people). Its summary doesn't say how many of the 20 measured LDL, so this is the most it could be.",
+   "participants": 1638,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "The two reviews that looked at whey and LDL in all kinds of adults found no clear change. A drop showed up in some groups only.",
+   "safety_label": null,
+   "effect_number": "No clear effect in 20 trials (Gataa 2025). LDL -0.08 mmol/L, about -3 mg/dL (95% CI -0.23 to 0.07 mmol/L; 13 trials, Zhang 2016). With exercise: -5.38 mg/dL (-8.87 to -1.88; Prokopidis 2025).",
+   "real_life": "Your cholesterol test will most likely look the same.",
+   "groups": [
+    {
+     "group": "Swapped or added",
+     "finding": "Most trials swapped carbs for whey with similar calories."
+    },
+    {
+     "group": "People who also exercise",
+     "finding": "About 5 points lower in one review, and also in adults under 50."
+    },
+    {
+     "group": "People with metabolic syndrome and related problems",
+     "finding": "One review found a drop of about 8 points, but nothing in the trials that ran 12 weeks or longer."
+    }
+   ],
+   "dose": "Usually 20 to 60 g a day",
+   "duration": "Weeks to months",
+   "plain_english": "Whey doesn't reliably lower LDL, the cholesterol that clogs arteries. A small drop turned up in people who also exercised, and that may come from the training as much as the shake.",
+   "sources": [
+    {
+     "pmid": "39939251",
+     "doi": "10.1016/j.numecd.2025.103858",
+     "title": "Impact of whey protein on lipid profiles: A systematic review and meta-analysis.",
+     "first_author": "Gataa IS",
+     "year": 2025,
+     "journal": "Nutr Metab Cardiovasc Dis",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "WP intake can improve TG and HDL-c significantly without significant effects on TC, and LDL-c levels",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27026427",
+     "doi": "10.1038/ejcn.2016.39",
+     "title": "Effect of whey protein on blood lipid profiles: a meta-analysis of randomized controlled trials.",
+     "first_author": "Zhang JW",
+     "year": 2016,
+     "journal": "Eur J Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "whey protein had no effects on circulating TC (-0.11 mmol/l, 95% CI: -0.27, 0.05 mmol/l), LDL-C (-0.08 mmol/l, 95% CI: -0.23, 0.07 mmol/l)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40471664",
+     "doi": "10.1093/nutrit/nuaf068",
+     "title": "Impacts of Milk Protein Supplementation on Lipid Profile, Blood Pressure, Oxidative Stress, and Liver Enzymes: A Systematic Review and Meta-analysis.",
+     "first_author": "Mohammadi S",
+     "year": 2026,
+     "journal": "Nutr Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "there were no statistically substantial impacts on diastolic blood pressure, serum levels of glutathione, nitric oxide, apolipoprotein (Apo) A, high-density-lipoprotein cholesterol, Apo B, alanine transaminase, malondialdehyde, aspartate transaminase, and low-density-lipoprotein cholesterol",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One 2025 review found LDL about 5 points lower when whey was combined with exercise. Another review found a drop in people with metabolic syndrome, but not in longer trials.",
+   "counter_sources": [
+    {
+     "pmid": "39647241",
+     "doi": "10.1016/j.clnu.2024.12.003",
+     "title": "The effects of whey protein supplementation on indices of cardiometabolic health: A systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Prokopidis K",
+     "year": 2025,
+     "journal": "Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "a reduction in LDL-cholesterol in individuals aged <50 years (P < 0.01) and when combined with exercise (MD: -5.38, 95 % confidence interval (95 % CI): -8.87 to -1.88",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32958070",
+     "doi": "10.1186/s12944-020-01384-7",
+     "title": "Effects of whey protein on glycemic control and serum lipoproteins in patients with metabolic syndrome and related conditions: a systematic review and meta-analysis of randomized controlled clinical trials.",
+     "first_author": "Amirani E",
+     "year": 2020,
+     "journal": "Lipids Health Dis",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Whey protein intake did not have an effect on LDL-cholesterol levels in studies which were performed on adults (WMD: -1.73; 95% CI: − 5.32, 1.87)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "triglycerides",
+   "claim": "Triglycerides",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 20,
+   "studies_basis": "Trials in Gataa 2025, the newest review of whey and blood fats (20 trials, 1,638 people). Its summary doesn't say how many of the 20 measured triglycerides, so this is the most it could be.",
+   "participants": 1638,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Every review finds a drop, but they disagree on whether it's big enough to matter: about 12 points in one, 6 to 10 in others.",
+   "safety_label": null,
+   "effect_number": "-12.21 mg/dL (95% CI -20.16 to -4.26; 20 trials, Gataa 2025). -0.11 mmol/L, about -10 mg/dL (-0.21 to 0 mmol/L; 13 trials, Zhang 2016). -6.61 mg/dL (-11.06 to -2.17) at 12 weeks or longer (Prokopidis 2025).",
+   "real_life": "A reading of 150 would become about 140. Normal ups and downs between two tests are bigger than that.",
+   "groups": [
+    {
+     "group": "Swapped or added",
+     "finding": "Most trials swapped carbs for whey. Eating fewer refined carbs lowers triglycerides by itself, so whey may not deserve all the credit."
+    },
+    {
+     "group": "People with metabolic syndrome and related problems",
+     "finding": "A bigger drop, about 17 points in one review."
+    },
+    {
+     "group": "Lean people, low doses, or while training",
+     "finding": "No clear drop in one of the reviews."
+    }
+   ],
+   "dose": "Usually 20 to 60 g a day",
+   "duration": "Weeks to months",
+   "plain_english": "Whey lowers triglycerides, a fat in your blood, by roughly 6 to 12 points. That's small, and it shows up mostly in people who carry extra weight. If yours are high, cutting sugar and alcohol does more.",
+   "sources": [
+    {
+     "pmid": "39939251",
+     "doi": "10.1016/j.numecd.2025.103858",
+     "title": "Impact of whey protein on lipid profiles: A systematic review and meta-analysis.",
+     "first_author": "Gataa IS",
+     "year": 2025,
+     "journal": "Nutr Metab Cardiovasc Dis",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The current meta-analysis demonstrates a significant reduction in TG (WMD: -12.21 mg/dL; %95CI: -20.16, -4.26; P = 0.003)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27026427",
+     "doi": "10.1038/ejcn.2016.39",
+     "title": "Effect of whey protein on blood lipid profiles: a meta-analysis of randomized controlled trials.",
+     "first_author": "Zhang JW",
+     "year": 2016,
+     "journal": "Eur J Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "whey supplementation significantly reduced the circulating TG level by 0.11 mmol/l (95% CI: -0.21, 0 mmol/l)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32958070",
+     "doi": "10.1186/s12944-020-01384-7",
+     "title": "Effects of whey protein on glycemic control and serum lipoproteins in patients with metabolic syndrome and related conditions: a systematic review and meta-analysis of randomized controlled clinical trials.",
+     "first_author": "Amirani E",
+     "year": 2020,
+     "journal": "Lipids Health Dis",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "A significant reduction in triglycerides levels (WMD: -17.12; 95% CI: − 26.52, − 7.72)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In lean people, at low doses and during training or dieting, the drop disappeared. A review of 25 trials in older adults found no change in blood fats.",
+   "counter_sources": [
+    {
+     "pmid": "39647241",
+     "doi": "10.1016/j.clnu.2024.12.003",
+     "title": "The effects of whey protein supplementation on indices of cardiometabolic health: A systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Prokopidis K",
+     "year": 2025,
+     "journal": "Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Whey protein supplementation of ≥12 weeks was associated with reduced triglyceride levels (MD: -6.61, 95 % CI: -11.06 to -2.17",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41228181",
+     "doi": "10.3390/healthcare13212814",
+     "title": "Effects of Whey Protein Supplementation on Body Composition, Muscular Strength, and Cardiometabolic Health in Older Adults: A Systematic Review with Pairwise Meta-Analysis.",
+     "first_author": "Khalafi M",
+     "year": 2025,
+     "journal": "Healthcare (Basel)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "without significantly changing upper-body muscular strength, body composition, or other cardiometabolic health markers",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "bone-density",
+   "claim": "Bone Density",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 5,
+   "studies_basis": "Counted by hand: randomized trials of whey against a drink with little or no protein that scanned bone density. All 5 found no difference. Three ran for 9 to 24 months, long enough to show a change. Two ran only 8 and 12 weeks. Trials that added vitamin D or calcium to the whey only are left out.",
+   "counted_trials": [
+    {
+     "pmid": "25844619",
+     "who": "Kerstetter 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "28003538",
+     "who": "Wright 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "21590739",
+     "who": "Zhu 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "32604068",
+     "who": "Herda 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "42426859",
+     "who": "Seyhan 2026",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "high",
+   "quality": "good",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "All 5 trials found no difference, including three that ran for 9 months to 2 years.",
+   "safety_label": null,
+   "effect_number": "No difference between groups in the spine, hip or whole body over 9, 18 and 24 months (186, 208 and 219 people).",
+   "real_life": "Two years of a daily shake left older women's hip bones no stronger and no weaker than a placebo did.",
+   "groups": [
+    {
+     "group": "Older adults",
+     "finding": "Two trials, 18 months and 2 years, with 30 to 45 g a day: no difference."
+    },
+    {
+     "group": "Adults with overweight who train",
+     "finding": "20, 40 or 60 g a day for 9 months: no difference at any dose."
+    },
+    {
+     "group": "People who eat very little protein",
+     "finding": "Not tested. The women in the 2-year trial already ate enough."
+    }
+   ],
+   "dose": "20 to 60 g a day",
+   "duration": "8 weeks to 2 years",
+   "plain_english": "Whey doesn't build bone. It doesn't weaken it either, so you can drop the old worry that protein drains calcium from your skeleton. Lifting, calcium and vitamin D matter more.",
+   "sources": [
+    {
+     "pmid": "25844619",
+     "doi": "10.1210/jc.2014-3792",
+     "title": "The Effect of a Whey Protein Supplement on Bone Mass in Older Caucasian Adults.",
+     "first_author": "Kerstetter JE",
+     "year": 2015,
+     "journal": "J Clin Endocrinol Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "protein supplementation above the recommended dietary allowance (0.8 g/kg) may preserve fat-free mass without adversely affecting skeletal health or renal function in healthy older adults",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28003538",
+     "doi": "10.3945/jn.116.240473",
+     "title": "Whey Protein Supplementation and Higher Total Protein Intake Do Not Influence Bone Quantity in Overweight and Obese Adults Following a 36-Week Exercise and Diet Intervention.",
+     "first_author": "Wright CS",
+     "year": 2017,
+     "journal": "J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "WP supplementation and total dietary protein intake did not negatively or beneficially influence bone quantity in overweight and obese adults during a 9-mo exercise intervention",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21590739",
+     "doi": "10.1002/jbmr.429",
+     "title": "The effects of a two-year randomized, controlled trial of whey protein supplementation on bone structure, IGF-1, and urinary calcium excretion in older postmenopausal women.",
+     "first_author": "Zhu K",
+     "year": 2011,
+     "journal": "J Bone Miner Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "30 g of extra protein increased IGF-1 but did not have beneficial or deleterious effects on bone mass or strength",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37526672",
+     "doi": "10.1007/s00198-023-06840-5",
+     "title": "The skeletal safety of milk-derived proteins: A meta-analysis of randomized controlled trials.",
+     "first_author": "Hidayat K",
+     "year": 2023,
+     "journal": "Osteoporos Int",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Our findings do not support the claim that proteins of dairy origin are detrimental to bone health",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Milk basic protein, a tiny part of whey sold on its own in Japan, raised bone density in small trials. It isn't the same as a scoop of whey powder.",
+   "counter_sources": [
+    {
+     "pmid": "11388472",
+     "doi": "10.1271/bbb.65.913",
+     "title": "Controlled trial of the effects of milk basic protein (MBP) supplementation on bone metabolism in healthy adult women.",
+     "first_author": "Aoe S",
+     "year": 2001,
+     "journal": "Biosci Biotechnol Biochem",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A daily MBP supplementation of 40 mg in healthy adult women can significantly increase their BMD independent of dietary intake of minerals and vitamins",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "physical-function",
+   "claim": "Physical Function",
+   "type": "benefit",
+   "applies_to": "Older adults",
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 9,
+   "studies_basis": "Trials with the get-up-and-walk test in Al-Rawhani 2024, the largest of its movement tests. The same review pooled 4 trials of walking speed and 5 of the 6-minute walk.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Pooled across 9 trials, older adults got up and walked no faster with whey than without. Walking speed and distance didn't change either.",
+   "safety_label": null,
+   "effect_number": "Get up and go test: SMD 0.0 (95% CI -0.15 to 0.14; 9 trials). Walking speed: -0.08 (-0.43 to 0.28; 4 trials). 6-minute walk: -0.08 (-0.31 to 0.16; 5 trials) (Al-Rawhani 2024).",
+   "real_life": "For most people over 60, a daily shake doesn't make stairs or getting out of a chair any easier. Exercise does.",
+   "groups": [
+    {
+     "group": "Older adults who are frail or have lost a lot of muscle",
+     "finding": "Better news. In two reviews whey improved walking speed in this group."
+    },
+    {
+     "group": "Healthy older adults",
+     "finding": "No clear change."
+    },
+    {
+     "group": "Whey plus vitamin D",
+     "finding": "Looks better in one review, probably because many older people are low on vitamin D."
+    }
+   ],
+   "dose": "Often 20 to 45 g a day",
+   "duration": "Often 12 weeks to 6 months",
+   "plain_english": "If you're over 60 and healthy, whey by itself won't make everyday movement easier. If you're frail, eating too little or losing muscle, it may help you walk faster, and it's worth raising with a doctor.",
+   "sources": [
+    {
+     "pmid": "39303495",
+     "doi": "10.1016/j.clnu.2024.08.033",
+     "title": "Effectiveness of whey protein supplementation on muscle strength and physical performance of older adults: A systematic review and meta-analysis of randomized clinical trials.",
+     "first_author": "Al-Rawhani AH",
+     "year": 2024,
+     "journal": "Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "does not seem to have a significant beneficial effect on handgrip strength, physical performance, or body composition",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41780731",
+     "doi": "10.1016/j.ajcnut.2026.101257",
+     "title": "Independent effects of whey protein and alkali supplementation on muscle health in healthy older adults: factorial randomized controlled trial.",
+     "first_author": "Ceglia L",
+     "year": 2026,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No group differences were noted in physical performance or muscle mass",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In older adults with little muscle, whey improved walking speed in two reviews. A 2026 trial of 92 older adults in China also saw faster walking after 6 months.",
+   "counter_sources": [
+    {
+     "pmid": "37196876",
+     "doi": "10.1016/j.advnut.2023.05.011",
+     "title": "Whey Protein Supplementation with or without Vitamin D on Sarcopenia-Related Measures: A Systematic Review and Meta-Analysis.",
+     "first_author": "Nasimi N",
+     "year": 2023,
+     "journal": "Adv Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Whey protein supplementation improved LM and function in sarcopenic/frail older adults but had no positive effect in healthy older persons",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38350303",
+     "doi": "10.1016/j.jnha.2024.100184",
+     "title": "Improving sarcopenia in older adults: a systematic review and meta-analysis of randomized controlled trials of whey protein supplementation with or without resistance training.",
+     "first_author": "Li ML",
+     "year": 2024,
+     "journal": "J Nutr Health Aging",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "gait speed (SMD: 1.13, 95%CI: 0.82, 1.44) in older patients with sarcopenia",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42016236",
+     "doi": "10.1002/fsn3.71552",
+     "title": "The Impact of Oral Whey Protein and Yeast Protein Supplementation for 6 Months on Skeletal Muscle Mass, Strength, and Function in the Elderly: A Randomized, Controlled, Parallel Study.",
+     "first_author": "Huijing B",
+     "year": 2026,
+     "journal": "Food Sci Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Both intervention groups showed greater improvement in 6-m walk speed and SPPB scores versus control (p < 0.05)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "kidney-function",
+   "claim": "Kidney Function",
+   "type": "safety",
+   "applies_to": "Healthy adults at usual doses",
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 6,
+   "studies_basis": "Counted by hand: randomized trials that gave whey against a drink with little or no protein, or nothing, and checked kidney function. None of the 6 found harm. The longest ran 18 months. Two used whey with added leucine or vitamin D.",
+   "counted_trials": [
+    {
+     "pmid": "25844619",
+     "who": "Kerstetter 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "34520104",
+     "who": "Kirk 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "37239618",
+     "who": "Soares 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "39214521",
+     "who": "Furtado 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "23317926",
+     "who": "Ramel 2013",
+     "result": "none"
+    },
+    {
+     "pmid": "32162241",
+     "who": "Bauer 2020",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "Safe",
+   "grade_override": null,
+   "grade_reason": "None of 6 trials found kidney harm, the longest over 18 months. Most people in them were healthy, so this doesn't cover people with kidney disease.",
+   "safety_label": "No harm found",
+   "effect_number": "No difference in kidney filtering (eGFR) at 18 months (208 people, 45 g a day). 16 weeks at 1.5 g/kg a day: no difference (100 people).",
+   "real_life": "Older adults who drank 45 g of whey a day for a year and a half had the same kidney results as those who drank carbs.",
+   "groups": [
+    {
+     "group": "Healthy adults",
+     "finding": "No harm in the trials. Pooled trials of high-protein diets in general say the same."
+    },
+    {
+     "group": "People with type 2 diabetes",
+     "finding": "Two 12-week trials in older adults: kidney tests stayed in the normal range."
+    },
+    {
+     "group": "People with kidney disease",
+     "finding": "Don't start on your own. Many are told to limit protein, and these trials included few of them."
+    },
+    {
+     "group": "People who get kidney stones",
+     "finding": "A short trial found no change on average, but some people's urine moved in the wrong direction."
+    }
+   ],
+   "dose": "20 to 60 g a day, or up to 1.5 g/kg of total protein",
+   "duration": "12 weeks to 18 months",
+   "plain_english": "If your kidneys are healthy, normal amounts of whey don't harm them. Nobody has tested very large amounts for many years. If you have kidney disease, ask your doctor before adding any protein powder.",
+   "sources": [
+    {
+     "pmid": "25844619",
+     "doi": "10.1210/jc.2014-3792",
+     "title": "The Effect of a Whey Protein Supplement on Bone Mass in Older Caucasian Adults.",
+     "first_author": "Kerstetter JE",
+     "year": 2015,
+     "journal": "J Clin Endocrinol Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no difference in estimated glomerular filtration rate at 18 months",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34520104",
+     "doi": "10.1002/jcsm.12805",
+     "title": "Leucine-enriched whey protein supplementation, resistance-based exercise, and cardiometabolic health in older adults: a randomized controlled trial.",
+     "first_author": "Kirk B",
+     "year": 2021,
+     "journal": "J Cachexia Sarcopenia Muscle",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "kidney function (eGFR) remained unaltered",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23317926",
+     "doi": "10.1016/j.nut.2012.10.002",
+     "title": "Glomerular filtration rate after a 12-wk resistance exercise program with post-exercise protein ingestion in community dwelling elderly.",
+     "first_author": "Ramel A",
+     "year": 2013,
+     "journal": "Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A 12-wk resistance exercise program combined with protein supplementation in community dwelling older adults does not negatively affect GFR",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32162241",
+     "doi": "10.1007/s40520-020-01519-x",
+     "title": "Safety and tolerability of 6-month supplementation with a vitamin D, calcium and leucine-enriched whey protein medical nutrition drink in sarcopenic older adults.",
+     "first_author": "Bauer JM",
+     "year": 2020,
+     "journal": "Aging Clin Exp Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "did neither result in kidney function deterioration nor symptoms of vitamin D or calcium toxicity",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30383278",
+     "doi": "10.1093/jn/nxy197",
+     "title": "Changes in Kidney Function Do Not Differ between Healthy Adults Consuming Higher- Compared with Lower- or Normal-Protein Diets: A Systematic Review and Meta-Analysis.",
+     "first_author": "Devries MC",
+     "year": 2018,
+     "journal": "J Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "when the change in GFR from baseline was compared, there was no difference between the HP and NLP groups",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2021 review warned about kidney and liver effects from heavy long-term use, but it leaned on 11 mixed papers, and other scientists published a critique of it.",
+   "counter_sources": [
+    {
+     "pmid": "32702243",
+     "doi": "10.1139/apnm-2020-0370",
+     "title": "Whey protein supplementation and its potentially adverse effects on health: a systematic review.",
+     "first_author": "Vasconcelos QDJS",
+     "year": 2021,
+     "journal": "Appl Physiol Nutr Metab",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "chronic and without professional guidance use of whey protein supplementation may cause some adverse effects specially on kidney and liver function",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28331937",
+     "doi": "10.1007/s00240-017-0975-0",
+     "title": "Whey protein and albumin effects upon urinary risk factors for stone formation.",
+     "first_author": "Hattori CM",
+     "year": 2017,
+     "journal": "Urolithiasis",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "the wide individual variation and relevant increases/decreases observed for urinary calcium, sodium, and pH suggest the need of a closer surveillance",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "heavy-metals",
+   "claim": "Heavy Metals",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "worsens",
+   "studies": 0,
+   "studies_basis": "No trial has tested this. The evidence is lab tests of powders bought in shops, plus estimates of how much a person would swallow.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Lab tests keep finding traces of lead, cadmium and arsenic in protein powders. Whey usually has the least. One scoop a day stays under safety limits in the estimates, but several scoops of a bad product may not.",
+   "safety_label": "Buy a lab-tested brand",
+   "effect_number": "30 powders in China, 2026: lead 0.06 mg/kg in dairy-based powders, 0.18 in plant-based; cadmium 0.01 vs 0.05 mg/kg. Hazard index 0.45 at 30 g a day and 0.90 at 90 g a day for all powders together (1 is the limit), with 1.28 at the high end of heavy use.",
+   "real_life": "By our math, a 30 g scoop of an average dairy-based powder in that test would carry about 2 micrograms of lead. The FDA's benchmark for women who could become pregnant is 8.8 micrograms a day from all food.",
+   "groups": [
+    {
+     "group": "Whey against plant powders",
+     "finding": "In both tests that compared them, whey or dairy powders carried less metal."
+    },
+    {
+     "group": "One scoop or several",
+     "finding": "Risk grows with the amount. Mass gainers and three scoops a day came closest to the limit."
+    },
+    {
+     "group": "Pregnant people and children",
+     "finding": "The least room for error, because lead harms a developing brain."
+    }
+   ],
+   "dose": null,
+   "duration": null,
+   "plain_english": "Whey is the cleaner choice next to plant powders, but it isn't free of metals. Buy one tested by an outside lab, such as NSF Certified for Sport or Informed Sport, and stick to a scoop or two a day.",
+   "sources": [
+    {
+     "pmid": "41655677",
+     "doi": "10.1016/j.envres.2026.123988",
+     "title": "Heavy metal and Microplastic exposure from sports protein Supplements: Integrated health risk modeling and scenario analysis.",
+     "first_author": "Chen M",
+     "year": 2026,
+     "journal": "Environ Res",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "plant-derived products exhibited higher mean Pb (0.18 mg/kg) and Cd (0.05 mg/kg) levels compared to dairy-derived products (0.06 and 0.01 mg/kg, respectively; P < 0.01)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33005567",
+     "doi": "10.1016/j.toxrep.2020.08.001",
+     "title": "A human health risk assessment of heavy metal ingestion among consumers of protein powder supplements.",
+     "first_author": "Bandara SB",
+     "year": 2020,
+     "journal": "Toxicol Rep",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "the lowest calculated HI levels were in whey protein powders",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35690180",
+     "doi": "10.1016/j.yrtph.2022.105202",
+     "title": "Updated interim reference levels for dietary lead to support FDA's Closer to Zero action plan.",
+     "first_author": "Flannery BM",
+     "year": 2022,
+     "journal": "Regul Toxicol Pharmacol",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "the FDA is updating its interim reference levels (IRLs) for lead from food to 2.2 μg/day for children and 8.8 μg/day for females of childbearing age",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41239695",
+     "doi": "10.1097/MD.0000000000045970",
+     "title": "The Citizens Protein Project 2: The first publicly crowd-funded observational study on exhaustive analysis of popular whey protein supplements in India reveal poor quality and deceptive marketing claims of medical pharmaceutical- compared to nutraceutical- industry powders.",
+     "first_author": "Philips CA",
+     "year": 2025,
+     "journal": "Medicine (Baltimore)",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "No product contained detectable pesticides or mercury",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A test of 22 powders sold in Hungary found none over the legal limits, and the US estimate concluded that metals in these powders don't add a health risk at normal amounts.",
+   "counter_sources": [
+    {
+     "pmid": "40703701",
+     "doi": "10.1017/jns.2025.10024",
+     "title": "Analysis of heavy metal content in protein powders available on the Hungarian market: a reassuring snapshot, but not a reassuring quality guarantee.",
+     "first_author": "Horváth IL",
+     "year": 2025,
+     "journal": "J Nutr Sci",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Neither LIBS nor ICP-MS measurements detected significant heavy metal content in the investigated samples above the limit specified in the regulations",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "acne",
+   "claim": "Acne",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "worsens",
+   "studies": 1,
+   "studies_basis": "One randomized trial in 49 men with acne. The rest is one survey-style comparison, one follow-up of gym-goers without a control group and 16 case reports, which don't count as trials.",
+   "counted_trials": [
+    {
+     "pmid": "38291989",
+     "who": "Sompochpruetikul 2024",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Doctors have reported real breakouts after starting whey, including one that came back when the teen restarted it. The only trial found no worsening, but it was small, so the worry isn't settled.",
+   "safety_label": "May trigger breakouts",
+   "effect_number": "Trial, 6 months, 30 g a day: change in face spots -5.99 compared with no whey (95% CI -13.18 to 1.19), so no worsening. Case-control study of 201 young men: 47% of those with acne used whey vs 27.7% of those without.",
+   "real_life": "In a series of five teenage athletes, acne started soon after they began whey. It cleared in most of them once they stopped.",
+   "groups": [
+    {
+     "group": "Men who already have acne",
+     "finding": "In the trial, 30 g a day for 6 months didn't make it worse."
+    },
+    {
+     "group": "Teens and young gym-goers",
+     "finding": "This is where the case reports come from. In a study of young men in Jordan, those with acne were more likely to use whey, which doesn't prove whey caused it."
+    },
+    {
+     "group": "If you break out",
+     "finding": "Stop for a month or two and see. A plant-based powder is an easy swap."
+    }
+   ],
+   "dose": "30 g a day in the trial",
+   "duration": "6 months",
+   "plain_english": "Whey may trigger breakouts in some people, mostly teens and young men. It's not proven, and the only trial found no problem. If your skin gets worse after you start, stop and see if it clears.",
+   "sources": [
+    {
+     "pmid": "38291989",
+     "doi": "10.1111/1346-8138.17109",
+     "title": "Whey protein and male acne: A double-blind, randomized controlled trial.",
+     "first_author": "Sompochpruetikul K",
+     "year": 2024,
+     "journal": "J Dermatol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "men with acne who undertook WP supplementation showed a noninferior difference in the changes in total acne lesions",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22988649",
+     "doi": null,
+     "title": "Whey protein precipitating moderate to severe acne flares in 5 teenaged athletes.",
+     "first_author": "Silverberg NB",
+     "year": 2012,
+     "journal": "Cutis",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "1 patient's acne flared after reinitiation of the whey protein supplement",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38633058",
+     "doi": "10.1155/2024/2158229",
+     "title": "The Effect of Whey Protein Supplements on Acne Vulgaris among Male Adolescents and Young Adults: A Case-Control Study from North of Jordan.",
+     "first_author": "Muhaidat J",
+     "year": 2024,
+     "journal": "Dermatol Res Pract",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "considerably more participants in the acne group (47%) were taking whey protein supplements than in the control group (27.7%) (p=0.0047)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24474098",
+     "doi": "10.1590/abd1806-4841.20132024",
+     "title": "Incidence of acne vulgaris in young adult users of protein-calorie supplements in the city of João Pessoa--PB.",
+     "first_author": "Pontes Tde C",
+     "year": 2013,
+     "journal": "An Bras Dermatol",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "This study showed the onset of acne with the progressive use of protein-calorie supplementation, in a two-month period",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The one randomized trial points the other way: no worsening over 6 months.",
+   "counter_sources": [
+    {
+     "pmid": "38291989",
+     "doi": "10.1111/1346-8138.17109",
+     "title": "Whey protein and male acne: A double-blind, randomized controlled trial.",
+     "first_author": "Sompochpruetikul K",
+     "year": 2024,
+     "journal": "J Dermatol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Whey protein and male acne: A double-blind, randomized controlled trial",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "One scoop with 20 to 40 g of protein, on days your food falls short. What counts is your total for the day: about 0.7 g per lb of body weight (1.6 g/kg) is plenty for building muscle, so 105 g a day if you weigh 150 lb. Count what you eat first, then use whey to fill the gap.",
+  "timing": "Any time that suits you. Trials that compared protein before and after training found no real difference in muscle gain. For blood sugar after a meal, drink it shortly before you eat.",
+  "with_food": "Either is fine for building muscle. Water keeps it light, and milk adds more protein and calories. If you're about to run, a big shake may leave you bloated.",
+  "sources": [
+   {
+    "pmid": "28698222",
+    "doi": "10.1136/bjsports-2017-097608",
+    "title": "A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults.",
+    "first_author": "Morton RW",
+    "year": 2018,
+    "journal": "Br J Sports Med",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "Protein supplementation beyond total protein intakes of 1.62 g/kg/day resulted in no further RET-induced gains in FFM",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "28642676",
+    "doi": "10.1186/s12970-017-0177-8",
+    "title": "International Society of Sports Nutrition Position Stand: protein and exercise.",
+    "first_author": "Jäger R",
+    "year": 2017,
+    "journal": "J Int Soc Sports Nutr",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": "General recommendations are 0.25 g of a high-quality protein per kg of body weight, or an absolute dose of 20-40 g",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40647175",
+    "doi": "10.3390/nu17132070",
+    "title": "Does Protein Ingestion Timing Affect Exercise-Induced Adaptations? A Systematic Review with Meta-Analysis.",
+    "first_author": "Casuso RA",
+    "year": 2025,
+    "journal": "Nutrients",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "Protein timing does not importantly modify exercise-induced changes in lean body mass",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "37536867",
+    "doi": "10.1016/j.ajcnut.2023.05.012",
+    "title": "Whey Protein Premeal Lowers Postprandial Glucose Concentrations in Adults Compared with Water-The Effect of Timing, Dose, and Metabolic Status: a Systematic Review and Meta-analysis.",
+    "first_author": "Smedegaard S",
+    "year": 2023,
+    "journal": "Am J Clin Nutr",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "Whey protein premeals lowered peak glucose concentration by -1.4 mmol/L [-1.9 mmol/L; -0.9 mmol/L]",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41556283",
+    "doi": "10.1080/15502783.2026.2615270",
+    "title": "Whey protein intakes up to 0.4g/kg body mass are well tolerated before a 10km run at 85% of race pace: a clinical trial.",
+    "first_author": "Shaw K",
+    "year": 2026,
+    "journal": "J Int Soc Sports Nutr",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "0.4 g/kg body mass of protein was associated with increased bloating",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Concentrate",
+   "what_we_know": "The basic, cheapest kind, usually up to about 80% protein, with some milk sugar left in. One 80% powder used in a trial was 6.8% lactose, about 2 g in a 30 g scoop. It builds muscle as well as pricier kinds do.",
+   "sources": [
+    {
+     "pmid": "35249118",
+     "doi": "10.1007/s00394-022-02844-9",
+     "title": "The effect of Bacillus coagulans Unique IS-2 supplementation on plasma amino acid levels and muscle strength in resistance trained males consuming whey protein: a double-blind, placebo-controlled study.",
+     "first_author": "Tarik M",
+     "year": 2022,
+     "journal": "Eur J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The whey protein concentrate (WPC-80) given to both groups had a lactose content of 6.8%",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Isolate",
+   "what_we_know": "Filtered further, so there's more protein and less lactose per scoop. Worth it if milk upsets your stomach. For training results it did no better than concentrate in a 6-week trial, though neither beat the placebo there.",
+   "sources": [
+    {
+     "pmid": "32141277",
+     "doi": "10.23736/S0022-4707.20.10314-1",
+     "title": "Whey protein isolate or concentrate combined with concurrent training does not augment performance, cardiorespiratory fitness, or strength adaptations.",
+     "first_author": "Forbes SC",
+     "year": 2020,
+     "journal": "J Sports Med Phys Fitness",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Whey protein isolate or concentrate combined with concurrent training does not augment performance",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Hydrolysate",
+   "what_we_know": "Already broken into smaller pieces, so it absorbs faster. It costs more and tastes bitter. Over 8 weeks of lifting it built no more muscle or strength than concentrate. One trial saw less body fat, and one saw quicker recovery than with isolate, but both were small.",
+   "sources": [
+    {
+     "pmid": "27710436",
+     "doi": "10.1080/07315724.2016.1140094",
+     "title": "Effects of Hydrolyzed Whey versus Other Whey Protein Supplements on the Physiological Response to 8 Weeks of Resistance Exercise in College-Aged Males.",
+     "first_author": "Lockwood CM",
+     "year": 2017,
+     "journal": "J Am Coll Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "WPH may augment fat loss but did not provide any other advantages when used in combination with resistance training",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18768358",
+     "doi": "10.1016/j.jsams.2008.06.007",
+     "title": "Supplementation with a whey protein hydrolysate enhances recovery of muscle force-generating capacity following eccentric exercise.",
+     "first_author": "Buckley JD",
+     "year": 2010,
+     "journal": "J Sci Med Sport",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "may be a useful supplement for assisting athletes to recover from fatiguing eccentric exercise",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Native or grass-fed whey",
+   "what_we_know": "Mostly a label. Grass-fed whey did no more for sore muscles than regular whey, and native whey built no more muscle than the same protein from milk in trials.",
+   "sources": [
+    {
+     "pmid": "37981793",
+     "doi": "10.1080/19390211.2023.2282470",
+     "title": "Grass-Fed and Non-Grass-Fed Whey Protein Consumption Do Not Attenuate Exercise-Induced Muscle Damage and Soreness in Resistance-Trained Individuals: A Randomized, Placebo-Controlled Trial.",
+     "first_author": "Barenie MJ",
+     "year": 2024,
+     "journal": "J Diet Suppl",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Grass-Fed and Non-Grass-Fed Whey Protein Consumption Do Not Attenuate Exercise-Induced Muscle Damage and Soreness in Resistance-Trained Individuals: A Randomized, Placebo-Controlled Trial",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30157103",
+     "doi": "10.1249/MSS.0000000000001758",
+     "title": "No Difference between Spray Dried Milk and Native Whey Supplementation with Strength Training.",
+     "first_author": "Hamarsland H",
+     "year": 2019,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Supplementation with milk or native whey during a 12-wk strength training period did not differentially affect muscle mass and strength in young untrained individuals",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Mass gainers",
+   "what_we_know": "Whey plus a lot of sugar or starch. They do add weight, because of the calories. A shake of pure carbs with the same calories added just as much. They also came closest to the metal limits in one estimate, because a serving is so big.",
+   "sources": [
+    {
+     "pmid": "12094125",
+     "doi": null,
+     "title": "Effects of high-calorie supplements on body composition and muscular strength following resistance training.",
+     "first_author": "Rozenek R",
+     "year": 2002,
+     "journal": "J Sports Med Phys Fitness",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "high-calorie supplements are effective in increasing BM and FFM when combined with RT",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33005567",
+     "doi": "10.1016/j.toxrep.2020.08.001",
+     "title": "A human health risk assessment of heavy metal ingestion among consumers of protein powder supplements.",
+     "first_author": "Bandara SB",
+     "year": 2020,
+     "journal": "Toxicol Rep",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "the calculated CDIs for weight gainer products were higher than whey protein products",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Milk protein blends",
+   "what_we_know": "Milk protein is about 80% casein and 20% whey, so it digests more slowly. That makes it a different product, and its trials aren't counted here.",
+   "sources": []
+  }
+ ],
+ "safety": {
+  "upper_limit": "We found no official limit for whey. One review calls about 0.9 g of total protein per lb a day (2 g/kg) safe long term for healthy adults, counting food. Trials of whey have mostly used 20 to 60 g a day for up to 18 months.",
+  "side_effects": "Mostly your stomach: bloating, gas or loose stools, more likely with big shakes, before a hard run, or if lactose bothers you. In a 16-week trial of 100 older adults, 10 people quit over the taste and 5 over an upset stomach. A few people have had liver trouble while using whey together with other things, such as creatine, green tea or steroids, so nobody can say whey was the cause. Stop and see a doctor if your skin or eyes turn yellow or your urine turns dark.",
+  "interactions": "These come from studies of milk or dietary protein, not whey itself, but the reasons should carry over. Thyroid pills (levothyroxine): milk cut how much was absorbed, so keep whey well away from your pill. Some antibiotics, such as ciprofloxacin: milk and yogurt cut absorption by about a third. Parkinson's medicine (levodopa): protein competes with it, so ask your doctor how to time your shakes. Tested athletes: some powders have been found with hidden steroids, so buy a batch certified for sport.",
+  "talk_to_clinician_first": "Milk allergy: don't take it. Whey is milk, and nearly 2% of US adults are allergic. Get emergency help for swelling, trouble breathing or faintness. Kidney disease: ask first, because extra protein may be the wrong move. Also ask if you've had kidney stones, have liver disease, or take medicine for diabetes and plan to drink whey before meals. Pregnant: get your protein from food unless your doctor says otherwise. In one older trial, high-protein supplements were linked to more small babies. Teens rarely need it, and it may stir up acne.",
+  "sources": [
+   {
+    "pmid": "26797090",
+    "doi": "10.1039/c5fo01530h",
+    "title": "Dietary protein intake and human health.",
+    "first_author": "Wu G",
+    "year": 2016,
+    "journal": "Food Funct",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Long-term consumption of protein at 2 g per kg BW per day is safe for healthy adults",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "34520104",
+    "doi": "10.1002/jcsm.12805",
+    "title": "Leucine-enriched whey protein supplementation, resistance-based exercise, and cardiometabolic health in older adults: a randomized controlled trial.",
+    "first_author": "Kirk B",
+    "year": 2021,
+    "journal": "J Cachexia Sarcopenia Muscle",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "15 dropped out due to issues with the supplement (undesirable taste: n = 10; gastrointestinal discomfort: n = 5)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "18452122",
+    "doi": "10.1055/s-2008-1073122",
+    "title": "Cholestatic liver injury associated with whey protein and creatine supplements.",
+    "first_author": "Whitt KN",
+    "year": 2008,
+    "journal": "Semin Liver Dis",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "We present a case of acute cholestatic liver injury associated with the combination of whey protein and creatine supplements",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "39057089",
+    "doi": "10.3390/cimb46070448",
+    "title": "Phytotherapy-Induced Hepatocytotoxicity: A Case Report.",
+    "first_author": "Malnick S",
+    "year": 2024,
+    "journal": "Curr Issues Mol Biol",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "In susceptible individuals, the combination of protein and herbal tea produces mitochondrial toxicity",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "25587471",
+    "doi": "10.1155/2014/216570",
+    "title": "Severe Aplastic Anemia following Acute Hepatitis from Toxic Liver Injury: Literature Review and Case Report of a Successful Outcome.",
+    "first_author": "Qureshi K",
+    "year": 2014,
+    "journal": "Case Reports Hepatol",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "AH resulting from the intake of muscle building protein supplements and anabolic steroids",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "29589994",
+    "doi": "10.1089/thy.2017.0428",
+    "title": "Concurrent Milk Ingestion Decreases Absorption of Levothyroxine.",
+    "first_author": "Chon DA",
+    "year": 2018,
+    "journal": "Thyroid",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "concurrent cow's milk ingestion reduces oral levothyroxine absorption",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "1934862",
+    "doi": "10.1038/clpt.1991.174",
+    "title": "Interference of dairy products with the absorption of ciprofloxacin.",
+    "first_author": "Neuvonen PJ",
+    "year": 1991,
+    "journal": "Clin Pharmacol Ther",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "was reduced by 30% to 36% by milk and yogurt",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "28701947",
+    "doi": "10.3389/fnagi.2017.00206",
+    "title": "Protein-Restricted Diets for Ameliorating Motor Fluctuations in Parkinson's Disease.",
+    "first_author": "Wang L",
+    "year": 2017,
+    "journal": "Front Aging Neurosci",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Protein-rich diets and elevated plasma concentrations of large neutral amino acids have been proved to impair the therapeutic effect of levodopa",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41097223",
+    "doi": "10.3390/nu17193146",
+    "title": "Adulteration of Sports Supplements with Anabolic Steroids-From Innocent Athlete to Vicious Cheater.",
+    "first_author": "Puscasiu D",
+    "year": 2025,
+    "journal": "Nutrients",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Some protein food supplements intended for athletes may be adulterated with pharmacologically active substances, including anabolic steroids and prohormones",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "30646188",
+    "doi": "10.1001/jamanetworkopen.2018.5630",
+    "title": "Prevalence and Severity of Food Allergies Among US Adults.",
+    "first_author": "Gupta RS",
+    "year": 2019,
+    "journal": "JAMA Netw Open",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "milk (1.9%; 95% CI, 1.8%-2.1%)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "32829751",
+    "doi": "10.1053/j.ajkd.2020.05.006",
+    "title": "KDOQI Clinical Practice Guideline for Nutrition in CKD: 2020 Update.",
+    "first_author": "Ikizler TA",
+    "year": 2020,
+    "journal": "Am J Kidney Dis",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": "KDOQI Clinical Practice Guideline for Nutrition in CKD: 2020 Update",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "28331937",
+    "doi": "10.1007/s00240-017-0975-0",
+    "title": "Whey protein and albumin effects upon urinary risk factors for stone formation.",
+    "first_author": "Hattori CM",
+    "year": 2017,
+    "journal": "Urolithiasis",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "suggest the need of a closer surveillance of these parameters and adequacy of diet in case of supplementation by stone formers",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "26031211",
+    "doi": "10.1002/14651858.CD000032.pub3",
+    "title": "Antenatal dietary education and supplementation to increase energy and protein intake.",
+    "first_author": "Ota E",
+    "year": 2015,
+    "journal": "Cochrane Database Syst Rev",
+    "type": "systematic review",
+    "read": "abstract",
+    "finding_quote": "High-protein supplementation does not seem to be beneficial and may be harmful to the fetus",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "You have to drink it within 30 minutes of your workout",
+   "reality": "No. A 2025 review pooled trials that gave protein before or after training, and it made no difference to muscle gain. Your total for the day matters more than the clock.",
+   "sources": [
+    {
+     "pmid": "40647175",
+     "doi": "10.3390/nu17132070",
+     "title": "Does Protein Ingestion Timing Affect Exercise-Induced Adaptations? A Systematic Review with Meta-Analysis.",
+     "first_author": "Casuso RA",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Lean body mass was not differently modulated by protein supplementation timing",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Your body can only use 30 g of protein at a time",
+   "reality": "Your body uses more, just more slowly. After 100 g in one sitting, muscle building was higher and lasted longer (over 12 hours) than after 25 g. That was measured over hours in a lab, so it doesn't mean giant shakes build more muscle.",
+   "sources": [
+    {
+     "pmid": "38118410",
+     "doi": "10.1016/j.xcrm.2023.101324",
+     "title": "The anabolic response to protein ingestion during recovery from exercise has no upper limit in magnitude and duration in vivo in humans.",
+     "first_author": "Trommelen J",
+     "year": 2023,
+     "journal": "Cell Rep Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the ingestion of 100 g protein results in a greater and more prolonged (>12 h) anabolic response when compared to the ingestion of 25 g protein",
+     "funding_or_coi": "Several authors have ties to the dairy industry"
+    }
+   ]
+  },
+  {
+   "claim": "Whey builds more muscle than any other protein",
+   "reality": "Not in most fair tests. Across 18 studies of active adults, muscle and fat changes were about the same with whey as with other proteins. Collagen is weaker for muscle size. Pick what you like, can afford and digest well.",
+   "sources": [
+    {
+     "pmid": "43251711",
+     "doi": "10.1080/15502783.2026.2780120",
+     "title": "Effects of whey protein compared with other protein sources on body composition in physically active adults: a systematic review and meta-analysis.",
+     "first_author": "Ebrahimi D",
+     "year": 2026,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Whey protein supplementation may not improve body composition differently in physically active adults compared with other protein sources",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42954267",
+     "doi": "10.1080/15502783.2026.2752317",
+     "title": "Is plant-based protein supplementation as effective as whey protein? A systematic review and meta-analysis in untrained adults undergoing resistance training.",
+     "first_author": "Callegari IOM",
+     "year": 2026,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "both plant-based and whey protein supplementation were associated with improvements in lean body mass (LBM) and body fat mass (BFM), with no significant between-group differences observed",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Whey wrecks your kidneys",
+   "reality": "Not healthy ones, at normal amounts. Six controlled trials checked and found no harm. If you already have kidney disease, that's different: ask your doctor first.",
+   "sources": [
+    {
+     "pmid": "30383278",
+     "doi": "10.1093/jn/nxy197",
+     "title": "Changes in Kidney Function Do Not Differ between Healthy Adults Consuming Higher- Compared with Lower- or Normal-Protein Diets: A Systematic Review and Meta-Analysis.",
+     "first_author": "Devries MC",
+     "year": 2018,
+     "journal": "J Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "there was no difference between the HP and NLP groups",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "More protein always means more muscle",
+   "reality": "It levels off. Once people who lift reach about 0.7 g per lb a day (1.6 g/kg) from all sources, extra protein stopped adding muscle in a review of 49 studies.",
+   "sources": [
+    {
+     "pmid": "28698222",
+     "doi": "10.1136/bjsports-2017-097608",
+     "title": "A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults.",
+     "first_author": "Morton RW",
+     "year": 2018,
+     "journal": "Br J Sports Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "With protein supplementation, protein intakes at amounts greater than ~1.6 g/kg/day do not further contribute RET-induced gains in FFM",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Whey gives you \"bulk\" even if you don't train",
+   "reality": "No. Without training, 24 weeks of whey did nothing for muscle in healthy older adults. On the scale, whey makes no clear difference either.",
+   "sources": [
+    {
+     "pmid": "41780731",
+     "doi": "10.1016/j.ajcnut.2026.101257",
+     "title": "Independent effects of whey protein and alkali supplementation on muscle health in healthy older adults: factorial randomized controlled trial.",
+     "first_author": "Ceglia L",
+     "year": 2026,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Neither WP nor KHCO_3_ affected muscle power compared with their respective placebo",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [],
+ "unsure": [
+  "Muscle Mass and Muscle Strength sit at C because 34 of 49 and 35 of 45 trials found no clear difference. An expert who weighs the pooled results more could argue for a B.",
+  "Appetite has no house cut-off. The long-term drop is about 4 points on a 100-point line, which would be under the 5-point line used for pain. It is marked as mixed because the single trials split.",
+  "Blood Glucose: people with fasting sugar over 100 improved more (about 4.5 points), but that number pools whey, casein and milk protein, so the grade stays on the whey result for everyone.",
+  "LDL and triglycerides: the newest review doesn't give a separate trial count for each in its summary. The full paper wasn't free.",
+  "Body Fat, Body Weight and Blood Glucose trial counts were matched by hand from reference lists and could be off by one or two.",
+  "Fernandes 2018 and Nabuco 2019 (PMID 30676196) look like the same trial of about 30 older women. They are counted once for muscle mass.",
+  "Consumer Reports and Clean Label Project tests of protein powders could only be read in news summaries, so they aren't used.",
+  "FDA's 8.8 microgram lead benchmark is written for women who could become pregnant. No current FDA number for other adults was found.",
+  "Several Brazilian trials in older women (Nabuco, Fernandes, Sugihara) come from one research group and make up 4 of the 13 positive muscle trials.",
+  "Scite check pending."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "whey protein resistance training lean mass meta-analysis / randomized trial (several wordings, to Dec 2026)",
+   "results": "Reviews by Drummond 2026, Li 2026, Mohammadi 2025, Ebrahimi 2026, Davis 2026, Li 2019, Castro 2019, Bergia 2018; 49 trials for muscle and 45 for strength after screening"
+  },
+  {
+   "tool": "PubMed",
+   "query": "whey protein recovery exercise-induced muscle damage soreness",
+   "results": "Davies 2018, Pearson 2023 and 26 recovery and 23 soreness trials after screening"
+  },
+  {
+   "tool": "PubMed",
+   "query": "whey protein endurance performance time trial VO2max",
+   "results": "Xiao 2025 and 23 trials after screening"
+  },
+  {
+   "tool": "PubMed",
+   "query": "whey protein appetite satiety energy intake",
+   "results": "Mollahosseini 2017, Kohanmoo 2020 and 28 trials after screening"
+  },
+  {
+   "tool": "PubMed",
+   "query": "whey protein glucose OR insulin OR blood pressure OR lipids meta-analysis",
+   "results": "Mohammadi 2023, Smedegaard 2023, Amirani 2020, Connolly 2023, Vajdi 2023, Prokopidis 2025, Gataa 2025, Zhang 2016"
+  },
+  {
+   "tool": "PubMed",
+   "query": "whey protein bone mineral density trial",
+   "results": "Kerstetter 2015, Wright 2017, Zhu 2011, Herda 2021, Seyhan 2026, Hidayat 2023"
+  },
+  {
+   "tool": "PubMed",
+   "query": "whey protein older adults sarcopenia physical performance",
+   "results": "Al-Rawhani 2024, Khalafi 2025, Nasimi 2023, Li 2024, Ceglia 2026, Huijing 2026"
+  },
+  {
+   "tool": "PubMed",
+   "query": "whey protein kidney function; high protein GFR meta-analysis; kidney stones",
+   "results": "Devries 2018, Van Elswyk 2018, Vasconcelos 2021 with critique, Hattori 2017 and 6 controlled whey trials"
+  },
+  {
+   "tool": "PubMed",
+   "query": "protein powder heavy metals lead cadmium",
+   "results": "Chen 2026, Bandara 2020, Philips 2025, Horvath 2025, Flannery 2022"
+  },
+  {
+   "tool": "PubMed",
+   "query": "whey protein acne; liver injury; allergy; levodopa; levothyroxine milk; ciprofloxacin dairy; pregnancy protein supplement",
+   "results": "Sompochpruetikul 2024, Muhaidat 2024, Pontes 2013, case series; Whitt 2008; Gupta 2019; Wang 2017; Chon 2018; Neuvonen 1991; Ota 2015"
+  },
+  {
+   "tool": "WebSearch",
+   "query": "Consumer Reports protein powder lead 2025; Clean Label Project protein powder; FDA interim reference level lead",
+   "results": "Summaries only, not cited"
+  }
+ ]
+}

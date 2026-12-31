@@ -1,75 +1,222 @@
 {
  "slug": "citicoline",
  "reviewed": "2026-12-31",
- "visitor_conclusion": "",
- "right_conclusion": null,
+ "visitor_conclusion": "Not worth much for a healthy young lifter. Daily use for weeks might sharpen attention a little, or help memory if I'm over 50 and forgetful. One pill before a workout or a game isn't proven, and any quick kick is probably caffeine. Skip it if pregnant.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Cognition",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 5,
-   "why_if_different": "Attention tests: McGlade 2012 and 2019 and Al-Kuraishy better than placebo; Knott 2015 helped low scorers and hurt high scorers; Nakazaki's three attention tests found nothing. Cochrane 2005 found no attention effect."
+   "why_if_different": "Same letter. I called it mixed, the page says small. Both give C."
   },
   {
    "claim": "Memory",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 5,
-   "why_if_different": "Nakazaki 2021 missed its main outcome (Spatial Span) and won on two secondary ones; Spiers 1996 only in low scorers; Alvarez 1997 tiny and open label; EFSA 2024 found no cause and effect."
+   "why_if_different": "Agrees."
   },
   {
    "claim": "Reaction Time",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 2,
-   "why_if_different": "Al-Kuraishy 2020 (badly reported) and Knott's single-dose trial."
+   "why_if_different": "Agrees."
   },
   {
    "claim": "Mood",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 1,
-   "why_if_different": "One trial against no pill, not placebo."
+   "why_if_different": "Same letter. I counted the Russian trial against no pill; the page counts 0 because it had no placebo. Fine."
   },
   {
    "claim": "Depression Symptoms",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 5,
-   "why_if_different": "2 of 5 trials beat placebo, all in people with depression, bipolar disorder or addiction."
+   "why_if_different": "Agrees."
   },
   {
    "claim": "Dementia",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 3,
-   "why_if_different": "The placebo-controlled oral trials (Cohen 2003, Alvarez 1999) were essentially negative; the pooled benefit rests on non-randomized studies."
+   "why_if_different": "Same letter. I looked at treatment trials in patients; the page grades prevention, where there are none, and says so."
   },
   {
    "claim": "Stroke",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 11,
-   "why_if_different": "Cochrane 2020: 10 trials, no difference in death, disability or recovery; Agarwal 2022 the same. Several used injections."
+   "why_if_different": "Same letter. I used Cochrane's 10 trials plus Agarwal 2022; the page counts only the 6 placebo trials given wholly or mostly by mouth, which fits the oral-only scope better."
   },
   {
    "claim": "Eye Pressure",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 2,
-   "why_if_different": "Lanza 2019 and Anton 2022: no change in eye pressure from oral citicoline."
+   "why_if_different": "Same letter. The page found a third trial (Parisi 2025) with pressure data in its full text. The effect word differs: see F11."
   }
  ],
- "findings": [],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "rows/dementia/groups/2/finding",
+   "problem": "The page says some of the citicoline was injected. All of it was, in all three trials, and none was blinded.",
+   "fix": "Use the text in checks/citicoline.json, c1.",
+   "evidence_pmids": [
+    "41426989"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "safety/talk_to_clinician_first",
+   "problem": "Published case with a repeat on restarting. Parents buy citicoline for ADHD, and the page has an ADHD line but no such warning. Add the case report to the safety sources.",
+   "fix": "Use the text in checks/citicoline.json, c2.",
+   "evidence_pmids": [
+    "41562580"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "safety/upper_limit",
+   "problem": "The European clearance covers a named age group, not everyone. A reader in their 20s would think it covers them.",
+   "fix": "Use the text in checks/citicoline.json, c3.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "safety/interactions",
+   "problem": "The page's own Depression Symptoms section describes a trial that added it to citalopram, so 'no trials testing it with other common medicines' isn't true as written.",
+   "fix": "Use the text in checks/citicoline.json, c4.",
+   "evidence_pmids": [
+    "28085707"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "rows/memory/groups/1/finding",
+   "problem": "The page repeats the 1996 summary as fact. EFSA's reading of the full paper contradicts it, and only our private notes say so.",
+   "fix": "Use the text in checks/citicoline.json, c5.",
+   "evidence_pmids": [
+    "38966137"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "rows/memory/counter_evidence",
+   "problem": "Alvarez 1997 is counted and its numbers quoted, but the page never says it was open-label or that one of its three groups also took nimodipine.",
+   "fix": "Use the text in checks/citicoline.json, c6.",
+   "evidence_pmids": [
+    "38966137",
+    "9203170"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "rows/memory/groups/4/finding",
+   "problem": "This line has no source on the page. Add Cochrane 2005 (15846601) to the Memory sources.",
+   "fix": "Use the text in checks/citicoline.json, c7.",
+   "evidence_pmids": [
+    "15846601"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "rows/cognition/counter_evidence",
+   "problem": "The one Cochrane review that looked at attention found nothing, and the page doesn't mention it. Add it to the counter sources.",
+   "fix": "Use the text in checks/citicoline.json, c8.",
+   "evidence_pmids": [
+    "15846601"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "rows/dementia/groups/0/finding",
+   "problem": "The only placebo-controlled trial we found in Alzheimer's is missing. Add 10669911 to the sources.",
+   "fix": "Use the text in checks/citicoline.json, c9.",
+   "evidence_pmids": [
+    "10669911",
+    "38966137"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "medium",
+   "where": "rows/stroke/counter_evidence",
+   "problem": "The newest review (2025, 13 studies) reaches the opposite conclusion and isn't mentioned. In its direct comparisons, 2,000 mg was no better than control (RR 1.06, 0.94 to 1.18), so the grade holds.",
+   "fix": "Use the text in checks/citicoline.json, c10.",
+   "evidence_pmids": [
+    "27234918",
+    "40255575"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "low",
+   "where": "Eye Pressure (effect)",
+   "problem": "The effect is 'none' on 3 small trials. RUBRIC.md asks for 4 or more trials, or one very large one. Other pages have done the same (taurine, Muscle Soreness), and all three trials here agree. The letter is D either way.",
+   "fix": "Lead's call: 'too_little_research' is the strict reading. If it stays 'none', soften 'It won't bring your eye pressure down' to 'It hasn't lowered eye pressure in the three small trials we found'.",
+   "evidence_pmids": [
+    "36294916",
+    "31611797",
+    "41517474"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "medium",
+   "where": "rows/eye-pressure/groups/0/finding",
+   "problem": "A newer and larger review exists. Add 43081280 to the sources.",
+   "fix": "Use the text in checks/citicoline.json, c11.",
+   "evidence_pmids": [
+    "43081280"
+   ]
+  },
+  {
+   "id": "F13",
+   "severity": "low",
+   "where": "Depression Symptoms (Brown 2019)",
+   "problem": "This trial shut out anyone in a current major depressive episode, so finding no change in depression scores was likely. The page counts it as one of three failures without saying so.",
+   "fix": "Say it in the trial's 'who' line. Without it the split is 2 to 2, still mixed and C.",
+   "evidence_pmids": [
+    "30457668"
+   ]
+  },
+  {
+   "id": "F14",
+   "severity": "low",
+   "where": "copy/aliases",
+   "problem": "Plain choline is a different supplement and nutrient. This would send everyone who searches for it to citicoline.",
+   "fix": "Use the text in checks/citicoline.json, c12.",
+   "evidence_pmids": []
+  }
+ ],
  "examine": [],
- "overall": {}
+ "overall": {
+  "accuracy": 7,
+  "clarity": 9,
+  "organization": 9,
+  "ready": "after fixes"
+ }
 }

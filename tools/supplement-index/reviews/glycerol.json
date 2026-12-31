@@ -1,28 +1,28 @@
 {
  "slug": "glycerol",
  "reviewed": "2026-12-31",
- "visitor_conclusion": null,
- "right_conclusion": null,
+ "visitor_conclusion": "Skip it for the gym: nobody has shown it adds reps, and a pre-workout scoop is tiny. It helps you hold water before a long, hot event in big doses, but salt does that better.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Hydration",
-   "ours": null,
+   "ours": "B",
    "mine": "B",
    "my_effect": "large, improves, consistency moderate, quality some_concerns",
    "my_studies": 14,
-   "why_if_different": null
+   "why_if_different": "Same letter. I read the pooled 1.64 as large; ours is moderate to match electrolytes, and salt holds more. I hand-counted 14, ours lists 28 with names."
   },
   {
    "claim": "Endurance",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed, consistency low, quality some_concerns",
    "my_studies": 20,
-   "why_if_different": null
+   "why_if_different": "Same letter and effect. I counted 20, ours lists 23 by name."
   },
   {
    "claim": "Muscle Endurance",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 0,
@@ -30,7 +30,7 @@
   },
   {
    "claim": "Muscle Strength",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research (one null trial)",
    "my_studies": 1,
@@ -38,15 +38,15 @@
   },
   {
    "claim": "Power Output",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research (null)",
    "my_studies": 1,
-   "why_if_different": null
+   "why_if_different": "Same letter. I counted 1 trial, ours counts 2 (Marino 2003 and McKenna 2017)."
   },
   {
    "claim": "Sprint Performance",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research (null)",
    "my_studies": 2,
@@ -54,14 +54,69 @@
   },
   {
    "claim": "Fatigue",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none (effort ratings during exercise)",
    "my_studies": 10,
-   "why_if_different": null
+   "why_if_different": "Same letter. I counted 10, ours counts 8."
   }
  ],
- "findings": [],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "rows/hydration (studies, participants, studies_basis, grade_reason, groups)",
+   "problem": "The largest glycerol hydration trial is missing. Baker 2026 (Am J Clin Nutr, online October 2025) was double blind and randomized, with 37 people drinking 28 oz with 0 to 4.6% glycerol. It found better fluid balance than placebo from 1.5% glycerol alone, by its model. That is about 12 g, far under the 80 to 100 g the page gives as the study dose. PepsiCo funded and staffed it.",
+   "fix": "Count it: 29 trials, 21 with a benefit, 306 people. Add a group on smaller doses, with the small size and the funding. The B stays.",
+   "evidence_pmids": [
+    "41138915"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "medium",
+   "where": "rows (missing Muscle Pump)",
+   "problem": "claims.json now lists Muscle Pump for glycerol, and validate.py fails because there is no row. It is the main reason people buy it. The page only covers it inside Muscle Endurance.",
+   "fix": "Add a Muscle Pump row: too_little_research, 0 studies, D. Use the blend result (13.5% against 7.6% arm swelling in 8 men) as counter evidence and say it isn't glycerol alone. I also found no trial of glycerol alone for the pump.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "dosing/typical and forms/4 (Salt instead)",
+   "problem": "The page tells people to use salt instead without giving the total or a warning in the dosing line. In those studies people drank about 2 liters at 7.5 g per liter, so about 15 g of salt, or close to 6,000 mg of sodium, in an hour. The warning in forms names only high blood pressure, not kidney disease or heart failure.",
+   "fix": "Give the total, and warn people with high blood pressure, kidney disease or heart failure in both places.",
+   "evidence_pmids": [
+    "26849790",
+    "25494972"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "dosing/typical",
+   "problem": "It tells long-event racers to try 80 to 100 g in training, but the fact that this is 8 to 10 times Europe's 2026 one-drink line is only in the safety section.",
+   "fix": "Say it in the dosing text and send people to a doctor or sports dietitian first.",
+   "evidence_pmids": [
+    "42095189"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "myths/1/reality",
+   "problem": "\"The water-holding studies used about 80 to 100 g\" is no longer true of all of them once Baker 2026 is counted (up to about 38 g).",
+   "fix": "Say most of them did, and that about 12 g was the least that helped in one study.",
+   "evidence_pmids": [
+    "41138915"
+   ]
+  }
+ ],
  "examine": [],
- "overall": null
+ "overall": {
+  "accuracy": 8,
+  "clarity": 9,
+  "organization": 9,
+  "ready": "after fixes"
+ }
 }
