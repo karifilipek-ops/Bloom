@@ -1,20 +1,20 @@
 {
  "slug": "msm",
  "reviewed": "2026-12-31",
- "visitor_conclusion": "",
- "right_conclusion": null,
+ "visitor_conclusion": "If you have knee arthritis, MSM is a cheap 12-week try that might ease pain a little. For soreness, recovery, inflammation, skin or cholesterol, don't buy it. Ask first if you take a blood thinner or have had angle-closure glaucoma.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Joint Pain",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small",
    "my_studies": 6,
-   "why_if_different": ""
+   "why_if_different": "Same grade. I count 6, not 7: the summary of Eda 2021 doesn't say people were assigned by chance, and it had no placebo."
   },
   {
    "claim": "Physical Function",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small",
    "my_studies": 5,
@@ -22,7 +22,7 @@
   },
   {
    "claim": "Muscle Soreness",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 4,
@@ -30,15 +30,15 @@
   },
   {
    "claim": "Muscle Damage",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 3,
-   "why_if_different": ""
+   "why_if_different": "Same grade. I had 3 trials blind. The page also has a 2009 thesis (16 men, no difference in LDH), which I then opened: its count of 4 and 'none' are right."
   },
   {
    "claim": "Recovery",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 1,
@@ -46,7 +46,7 @@
   },
   {
    "claim": "Inflammation",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 5,
@@ -54,7 +54,7 @@
   },
   {
    "claim": "Skin Aging",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 1,
@@ -62,7 +62,7 @@
   },
   {
    "claim": "HDL Cholesterol",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 1,
@@ -70,14 +70,104 @@
   },
   {
    "claim": "Eye Pressure",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "one case report",
    "my_studies": 0,
    "why_if_different": ""
   }
  ],
- "findings": [],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "rows/joint-pain/effect_number and real_life",
+   "problem": "The page says Kim 2006 beat placebo by 14.6 points. 14.6 is how far the MSM group fell by itself. Placebo fell 7.3, so the gap is 7.3 points (0.2 to 14.4), half of what we print and below the 10 people notice. The error comes from a sentence in Debbi 2011.",
+   "fix": "Use 7.3 points and 'about 7 to 12 points better'. Changes c1 and c2.",
+   "evidence_pmids": [
+    "19474240",
+    "21708034"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "rows/physical-function/effect_number and real_life",
+   "problem": "Same mistake. Kim's 15.7 is the MSM group's own drop; placebo dropped 8.8, so the gap is 6.9, not 15.7. 'About 15 points easier' is true of one trial, not two.",
+   "fix": "Use 6.9 points and 'about 7 to 15 points'. Changes c3 and c4.",
+   "evidence_pmids": [
+    "19474240"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "high",
+   "where": "safety/interactions",
+   "problem": "'No trial has tested MSM with common medicines' is untrue. The back pain trial this page uses for its blood tests gave all 100 people naproxen plus MSM or placebo. The next lines then name naproxen as a possible clash from a Cleveland Clinic page nobody could open.",
+   "fix": "Drop the untrue line and the Cleveland Clinic line, and say what the naproxen trial and Norway's review found. Keep the blood thinner warning, which an opened review supports. Change c5.",
+   "evidence_pmids": [
+    "31331587",
+    "42941743"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "rows/joint-pain/studies and counted_trials",
+   "problem": "Eda 2021 is counted as a randomized trial. Its summary says only that 120 people were 'divided equally into four groups'. It never says by chance, there was no placebo, and the article is blocked here.",
+   "fix": "Leave it out: 6 trials, 3 better, 2 split, 1 no difference. The grade stays C. Changes c6 to c10.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "safety/interactions",
+   "problem": "'We found no bleeding case pinned on MSM by itself' leaves out a published case of a woman with bleeding ulcers in the small intestine on glucosamine with MSM. She had taken no anti-inflammatory painkillers, and it cleared a month after she stopped.",
+   "fix": "Add one sentence saying it was a mix, so MSM may not be the cause. In change c5.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "myths/2 (hair and nails)",
+   "problem": "The 63-person hair study and its author were seen only in search summaries. The entry has no source, and we couldn't find the study in PubMed or OpenAlex.",
+   "fix": "Take the study out and keep what we can stand behind. Change c11.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "rows/skin-aging/sources",
+   "problem": "A 2026 systematic review of MSM for skin is missing. It calls pills for sun-aged skin the best supported use, which is more hopeful than this page. The visitor should know that, and why the grade is still D.",
+   "fix": "Add it as counter-evidence. Change c12.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F8",
+   "severity": "low",
+   "where": "rows/muscle-damage and inflammation, counted_trials",
+   "problem": "'Nakhostin-Roohi 2009 (university report)' is a thesis whose first author is Niknam. The same 16-man trial looks to be in a journal as PMID 24523764, so a reader could be given a link.",
+   "fix": "Rename it. Changes c13 and c14.",
+   "evidence_pmids": [
+    "24523764"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "low",
+   "where": "safety/side_effects",
+   "problem": "Rashes and allergic reactions aren't listed, though a review we opened names both and the page tells people to get help for hives.",
+   "fix": "Add them, with that review as the source. Change c15.",
+   "evidence_pmids": [
+    "19474240"
+   ]
+  }
+ ],
  "examine": [],
- "overall": {}
+ "overall": {
+  "accuracy": 6,
+  "clarity": 8,
+  "organization": 8,
+  "ready": "after fixes"
+ }
 }

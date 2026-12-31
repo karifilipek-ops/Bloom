@@ -123,7 +123,7 @@ return function (X) {
 
  // ---------- the home graph ----------
  const XS = X.xScale                                // a tenfold step in studies, in drawing units
- const scaleX = n => 46 + XS * Math.log10(n), scaleY = h => 174 - 140 * h      // h: from 0 to 1, how strong its best benefits are (build-site.js)
+ const scaleX = n => 46 + XS * Math.log10(Math.max(1, n)), scaleY = h => 174 - 140 * h      // h: from 0 to 1, how strong its best benefits are (build-site.js)
  const radius = t => 2.22 * Math.sqrt(t.total)
  const num = v => +v.toFixed(2)
  function homePoint(id) { const t = stats(id); return { x: scaleX(t.trials), y: scaleY(t.high), r: radius(t) } }

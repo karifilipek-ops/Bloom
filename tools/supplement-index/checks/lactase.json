@@ -545,5 +545,166 @@
    "matters": true
   }
  ],
- "grades": "Change one: Abdominal Pain B to C. Keep Lactose Digestion B, Bloating C, Diarrhea C, IBS Symptoms D, Allergic Reactions Caution."
+ "grades": "Change one: Abdominal Pain B to C. Keep Lactose Digestion B, Bloating C, Diarrhea C, IBS Symptoms D, Allergic Reactions Caution.",
+ "decisions": [
+  {
+   "id": "F1 / c1 / c2 / blind grade Abdominal Pain",
+   "verdict": "confirmed",
+   "why": "B to C holds. 4 of 8 trials found less pain, 1 split, 3 nothing, no pooled range, so consistency is low and the rubric gives C. The effect word also moves from small to mixed, as the blind reader had it: no tablet trial gives a size, and half the trials found nothing. Not `none`: 3 of 8 is far from two thirds.",
+   "evidence_pmids": [
+    "1534729",
+    "9725505",
+    "34681517",
+    "36149331",
+    "8147360",
+    "8223076",
+    "25042846"
+   ]
+  },
+  {
+   "id": "F2 / c3 / c6 / c7",
+   "verdict": "confirmed",
+   "why": "Lin 1993 names pain, bloating and diarrhea only at 50 g, with no difference. At 20 g it gives symptoms overall. None is right in all three rows.",
+   "evidence_pmids": [
+    "8223076"
+   ]
+  },
+  {
+   "id": "Medow 1990 left out of the symptom rows",
+   "verdict": "confirmed",
+   "why": "The abstract gives pain (89%), bloating (83%) and diarrhea (61%) for placebo only, then says symptoms fell overall. No between-group result by symptom, so it is treated like the other five overall-only trials. No open full text, and the 2010 US review page is blocked. Counted as a benefit it would make 5 of 9, 5 of 9 and 3 of 7: same letters. It stays in Lactose Digestion. Its placebo-only rates are now off the pain and diarrhea rows, because the page showed them with nothing to compare.",
+   "evidence_pmids": [
+    "2122719"
+   ]
+  },
+  {
+   "id": "c4 / c5",
+   "verdict": "partly",
+   "why": "The tally is 4, 1 and 3 of 8, not 5, 1 and 3 of 9, because Medow is out. 'The biggest review' had no source, so it now reads 'a 2010 review of 36 trials'.",
+   "evidence_pmids": [
+    "2122719",
+    "20404262"
+   ]
+  },
+  {
+   "id": "c8 / c9 / Diarrhea none or mixed",
+   "verdict": "partly",
+   "why": "Mixed, C. 3 of 6 trials found nothing, which is half, not two thirds, and there are no pooled results for the other `none` rule. Rasinkangas trial 1 is a fair split: 11 vs 19 of 33 had a bowel movement (P = 0.020), while the symptom scores for other symptoms did not differ. The three nulls are weak: diarrhea was rare in Aguilera, Lin's 50 g was too much for the enzyme, and trial 2 leaned the same way (8 vs 14 of 34). If trial 1 were called none it would be 4 of 6 and a D.",
+   "evidence_pmids": [
+    "1534729",
+    "9725505",
+    "36149331",
+    "8223076",
+    "34681517"
+   ]
+  },
+  {
+   "id": "F3 / c10 / c11 / Bloating",
+   "verdict": "partly",
+   "why": "Gas belongs in this row by claims.json, and the proposed Gas claim is gone. 8 trials: 4 less, 2 split, 2 none. 5 of 7 on gas and 2 of 6 on bloating alone both check out. Low consistency, C. Effect moves from small to mixed: the two halves of the claim point different ways and no size is given for tablets.",
+   "evidence_pmids": [
+    "36149331",
+    "25042846",
+    "9725505",
+    "8223076",
+    "34681517",
+    "1534729",
+    "8147360"
+   ]
+  },
+  {
+   "id": "F4 / Lactose Digestion",
+   "verdict": "confirmed",
+   "why": "Recounted from the abstracts and three full texts: 14 benefit, 3 split, 1 little difference; swallowed 7 of 10, stirred in 7 of 8. No pooled range and four trials short of a clear win, so consistency is moderate and the letter is B. Moderate or large effect makes no difference to it.",
+   "evidence_pmids": [
+    "6434367",
+    "3918430",
+    "3918431",
+    "3106927",
+    "2122719",
+    "1534729",
+    "1543816",
+    "9725505",
+    "15674309",
+    "20391953",
+    "25042846",
+    "33490624",
+    "34681517",
+    "36149331",
+    "8223076",
+    "8147360",
+    "2499174"
+   ]
+  },
+  {
+   "id": "F5 / c12",
+   "verdict": "confirmed",
+   "why": "The powder was blended into the drink, and Montalto's score adds four symptoms together. Both fixes are in the file.",
+   "evidence_pmids": [
+    "36149331",
+    "15674309"
+   ]
+  },
+  {
+   "id": "F6 / c13",
+   "verdict": "confirmed",
+   "why": "Two 7,500 unit tablets, 96 people, one hour before. Fix is in.",
+   "evidence_pmids": [
+    "24967391"
+   ]
+  },
+  {
+   "id": "F7",
+   "verdict": "partly",
+   "why": "Both reasons are right and on the page. A third study belonged there: DiPalma 1989 (10 people, 50 g, untreated tests first, no placebo) found less bloating and gas, but no difference in pain, cramps or diarrhea. Now named in all three rows.",
+   "evidence_pmids": [
+    "33490624",
+    "19021701",
+    "2502573"
+   ]
+  },
+  {
+   "id": "F8",
+   "verdict": "confirmed",
+   "why": "Blood sugar rose in 8 people (100 g) and did not differ in 24 (50 g). Fix is in.",
+   "evidence_pmids": [
+    "9725505",
+    "1534729"
+   ]
+  },
+  {
+   "id": "F9",
+   "verdict": "confirmed",
+   "why": "Nothing for a visitor to read changed. A search for lactase trials since mid-2025 found none of lactase alone in adults.",
+   "evidence_pmids": [
+    "39201943",
+    "43151063"
+   ]
+  },
+  {
+   "id": "c14",
+   "verdict": "confirmed",
+   "why": "The summary in the copy file says 'may ease gas and cramps'. It matches a C and needs no further change.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "Allergic Reactions",
+   "verdict": "confirmed",
+   "why": "Caution holds. Voisin 2016 and Lohrenz 2023 read in full: throat swelling and breathing trouble after tablets, positive skin tests to the tablet. Binkley 1996 is a milder mouth and throat reaction, described in both. 27 of 94 workers checks out. No controlled trial, so 0 studies.",
+   "evidence_pmids": [
+    "27999602",
+    "37452363",
+    "10359899",
+    "36237416"
+   ]
+  },
+  {
+   "id": "Doses in the symptom rows",
+   "verdict": "partly",
+   "why": "'3,000 to 9,900 units with 12 to 100 g' put the 100 g trial inside a unit range it never gave. Xenos 1998 states its capsule as 100 u/ml. Now said apart.",
+   "evidence_pmids": [
+    "9725505"
+   ]
+  }
+ ]
 }

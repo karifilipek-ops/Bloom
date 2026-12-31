@@ -300,5 +300,168 @@
   "clarity": 9,
   "organization": 8,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Horváth 2025 re-read in full: sample 1 is micellar casein with glutamine, and lead, cadmium, arsenic and mercury were below detection in all 22 powders. The row now says one casein powder was tested and can't speak for every brand. Label 'Barely tested', still Unclear.",
+   "evidence_pmids": [
+    "40703701"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Added Trommelen 2018 and Valenzuela 2023, plus a fifth trial found in the search, Yu 2026 (55 older adults, 16 weeks, no group difference). 5 trials, all none, effect 'none', still D. The myth and dose match.",
+   "evidence_pmids": [
+    "28536184",
+    "36686220",
+    "43209085",
+    "30895177",
+    "42897977"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Zhou 2024 added as counter evidence, with the caveat that its casein group may include peptide pills (only the abstract is readable, and its references include a lactotripeptide trial). The C rests on four powder trials: 1 benefit, 1 split, 2 none. The fourth, Ting 2026, is new.",
+   "evidence_pmids": [
+    "38924998",
+    "42739097",
+    "41284351",
+    "24300595",
+    "19893505",
+    "27797709"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "partly",
+   "what": "The untrue line is gone, and Galera 2010 and Teixeira 2004 are both on the row. The word moves to Likely Safe instead of staying Unclear: RUBRIC.md gives that when 1 to 3 trials measured it directly and none found harm. The row says it was one 14-day trial of 30 people with casein as the comparison.",
+   "evidence_pmids": [
+    "19765954",
+    "15284369"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "The diabetes line now gives Hermansen 2001 (20 people, 6 weeks, casein as the comparison for soy, fasting sugar about the same) and says we found no trial against a drink without protein.",
+   "evidence_pmids": [
+    "11213870"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "26 changed to 30 trials.",
+   "evidence_pmids": [
+    "36235859"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Burk 2009 is called a mostly casein blend (82%) under Muscle Mass and Strength, and Fabre 2017's slow drink a milk protein mix (80% casein).",
+   "evidence_pmids": [
+    "19628107",
+    "28422532"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "The Hydrolyzed casein form and the bedtime myth say the best-known trial was half hydrolyzed. Endurance says three of its four during-exercise trials used hydrolyzed casein.",
+   "evidence_pmids": [
+    "30895177",
+    "19478339",
+    "25941925",
+    "33927115"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Only Demling 2000 could be traced, so 'two others' became that one trial, named as hydrolyzed casein in police officers and cited on both rows. The five even trials are Wilborn, Fabre, Dulac, Ormsbee 2015 and Karelis, all cited now.",
+   "evidence_pmids": [
+    "10838463",
+    "25923482",
+    "24149728"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Whey is no longer recommended on LDL or Muscle Soreness. The soreness line matches the whey page. Two trials that also rated soreness were added (Valenzuela 2023, Saunders 2009): 6 of 8 none, still D.",
+   "evidence_pmids": [
+    "34201617",
+    "42413910",
+    "36686220",
+    "19478339"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "Trommelen 2018 counted from the same team's review: 11 of 16 none, no pooled gain, so effect 'none' and D.",
+   "evidence_pmids": [
+    "28536184",
+    "30895177"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "Body Weight now uses at least 4 weeks like Body Fat. Ormsbee 2015 and Ting 2026 were added: 5 of 6 none, still D. Jonvik 2019 gives body mass only in a supplement that wasn't opened, so it isn't counted (noted in unsure).",
+   "evidence_pmids": [
+    "25409324",
+    "42739097",
+    "31525168"
+   ]
+  },
+  {
+   "id": "F13",
+   "action": "fixed",
+   "what": "'Only just clear of chance' added to the 22% overnight rise.",
+   "evidence_pmids": [
+    "22330017"
+   ]
+  },
+  {
+   "id": "F14",
+   "action": "fixed",
+   "what": "The heading is 'Added or swapped' on every row here, as on the plant page. Whether the whey page has a milk allergy row is for the lead.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "Appetite",
+   "action": "fixed",
+   "what": "C to D. 11 of 16 trials null and no pooled number is `none` under RUBRIC.md and PROTEINS.md rule 3.",
+   "evidence_pmids": [
+    "28536184",
+    "30895177"
+   ]
+  },
+  {
+   "id": "Blood Pressure",
+   "action": "fixed",
+   "what": "D to C. Four powder trials split (1 benefit, 1 split, 2 none), which is `mixed`. The letter doesn't lean on Zhou 2024.",
+   "evidence_pmids": [
+    "24300595",
+    "19893505",
+    "27797709",
+    "42739097"
+   ]
+  },
+  {
+   "id": "Kidney Function",
+   "action": "fixed",
+   "what": "Unclear to Likely Safe, the reviewer's blind word, but resting on the one casein trial (studies 1), not on the 28 diet trials, which stay as background.",
+   "evidence_pmids": [
+    "19765954",
+    "30383278"
+   ]
+  }
+ ]
 }
