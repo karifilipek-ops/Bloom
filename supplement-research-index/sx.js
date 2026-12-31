@@ -550,6 +550,6 @@
     if (target) failed(target);
   });
   var idle = window.requestIdleCallback || function (f) { setTimeout(f, 400); };
-  idle(function () { V.X.list.slice(0, 10).forEach(function (d) { if (d.r) load(d.id).catch(function () {}); }); });
+  idle(function () { V.X.list.slice(0, 8).forEach(function (d) { if (d.r) load(d.id).catch(function () {}); }); });
   window.sxReady = first;
 })();
