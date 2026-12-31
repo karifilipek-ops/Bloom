@@ -969,8 +969,6 @@
     var area = document.createElementNS(NS, "path"); under.appendChild(area);
     var old = document.createElement("div"); old.className = "mb-grow-old wt-member"; old.innerHTML = g.html || "";
     var oc = old.firstElementChild; if (oc) { oc.style.margin = "0"; oc.style.width = from.w + "px"; }
-    // arriving at Weight: its own "logged today" row is above the card, so the leaving card's copy of it isn't shown
-    if (kind === "weight") old.querySelectorAll(".mb-logged").forEach(function (x) { x.style.visibility = "hidden"; });
     var nu = document.createElement("div"); nu.className = "mb-grow-new wt-member";
     ov.appendChild(under); ov.appendChild(old); ov.appendChild(nu);
     var top = document.createElementNS(NS, "svg"); top.setAttribute("class", "mb-grow-line"); top.setAttribute("aria-hidden", "true");
