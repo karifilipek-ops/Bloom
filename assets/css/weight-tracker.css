@@ -450,6 +450,8 @@ html:not(.mb-on) .tracker input[type="date"]:focus-within { outline: 3px solid #
 }
 @keyframes wt-grow { from { transform: scaleY(var(--wt-k)); } to { transform: scaleY(1); } }
 .wt-foot .wc-dates { display: block; overflow: visible; }
+/* Safari measures a picture's words again for every frame it moves (a dozen labels made the tab slide stutter), unless told not to; the letters look the same */
+.wt-chart svg text, .wt-foot svg text { text-rendering: optimizeSpeed; }
 
 /* v15: Apple Health sync */
 .wt-heart { width: 18px; height: 18px; fill: #ff2d55; flex: none; }

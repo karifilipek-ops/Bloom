@@ -154,14 +154,14 @@
       if (ui.goalEdit == null || ui.goalEdit === false && !ui.goalShown) { ui.goalEdit = true; ui.goalShown = true; }
       h = '<h1 class="mb-title">' + esc(C.goalTitle) + "</h1>" + (n ? goalCard() : '<p class="mb-note">Log a weigh-in first, then set a goal from your trend.</p>');
     } else {
-      h = '<div class="mb-titlerow"><h1 class="mb-title">Trending weight</h1><button type="button" class="mb-help" data-act="help" aria-label="How the trend works">?</button></div>';
+      h = '<div class="mb-titlerow"><h1 class="mb-title">Trending weight</h1></div>';
       h += t ? '<div class="mb-logged mb-loggedtop">' + M.ICON.tick + "<span>" + esc(fmtW(goalUnitConv(t.weight, t.unit))) + ' logged today</span><button type="button" data-act="sheet" data-date="' + t.date + '">Edit</button></div>'
         : '<button type="button" class="mb-btn mb-logfirst" data-act="sheet">+ Log today&rsquo;s weight</button>';
       if (n) h += trendCard().replace('<section class="pf-box wt-trend">', '<section class="pf-box wt-trend mb-wtcard" id="mb-wchart">') + below(milestoneCard() + predictCard() +   // Tony's order (2026-12-30)
         '<div class="mb-list mb-booklist"><a class="mb-row mb-booklink" href="/trending-weight-tracker/?view=logbook"><img src="/assets/icons/book.svg" alt=""><span class="mb-rl">' + esc(C.logbookTitle) + "</span>" + M.ICON.chev + "</a></div>");
       else h += '<section class="mb-card mb-main"><p class="mb-note" style="margin:0">Log your first weigh-in to start your trend. Daily weights bounce around; the trend shows the direction.</p></section>';
     }
-    root.innerHTML = '<div class="mb-page wt-member">' + ask + h + "</div>";
+    M.put(root, '<div class="mb-page wt-member">' + ask + h + "</div>");
     afterRender();
     var wcd = root.querySelector("#mb-wchart");
     if (wcd) { var plot = wcd.querySelector(".wt-chart svg") || wcd.querySelector(".wt-chart"); M.growIn("weight", wcd, plot); M.growMark("weight", wcd, plot); }
@@ -205,17 +205,6 @@
       onSaved: function () { recompute(); render(); M.announce(C.saved || "Weigh-in saved."); },
       onDeleted: function () { recompute(); render(); } });
   }
-  function helpSheet() {
-    // the last 30 real days (up to the last weigh-in), never the held days after it
-    var d = res ? realDays().slice(-30) : [], from = d.length ? fromKg(d[0].filtered) : null, to = res ? fromKg(res.trend) : null;
-    var line = from != null && d.length > 1 ? "Over the last " + d.length + " days, your trend went from " + fmt(from) + " to " + fmt(to) + " " + C.units[unit] + ". That&rsquo;s " +
-      (Math.abs(to - from) < 0.05 ? "no change" : fmt(Math.abs(to - from)) + " " + C.units[unit] + (to < from ? " down" : " up")) + ", even with a few higher weigh-ins." : "Log a few days to see what your trend is doing.";
-    if (res && res.daysSince >= 2) line += " " + esc(C.lastWeighinAgo(res.daysSince));
-    var sh = M.sheet('<p class="mb-body">Each dot is a weigh-in. Your trend line smooths out daily changes so you can see the direction over time.</p><p class="mb-body">' + line + "</p>" +
-      '<button type="button" class="mb-btn" data-mb="close">Got it</button>', { title: "How the trend works" });
-    return sh;
-  }
-
   function whereNote() {
     // inside an app's browser the sign-in box (with the app warning) comes first, then (saving on this device) what can happen to the data
     if (inApp()) return '<div class="wt-where wt-inapp" data-signin="weight"></div>' + (S.mode === "local" && !LAND ? storageNote() : "");   // BMAuth.mountSignIn (afterRender)
@@ -945,7 +934,6 @@
       return;
     }
     if (act === "sheet") { openSheet(b.dataset.date || null, S.entries.length ? null : "first"); return; }
-    if (act === "help") { helpSheet(); return; }
     if (act === "past-toggle") { ui.pastOpen = !ui.pastOpen; render(); return; }
     if (act === "local-add") {
       b.disabled = true; ui.localErr = false; var le = root.querySelector(".mb-import .mb-err"); if (le) le.remove();
@@ -1119,7 +1107,7 @@
       unit = S.settings.preferred_unit || (S.entries.length ? S.entries[S.entries.length - 1].unit : "lb");
       if (S.mode === "account") return P.loadProfile(A).then(function (p) { charSpec = window.BMCharacters.normalize(p.character || {}); profName = p.display_name || (A.firstName && A.firstName()) || ""; }).catch(function () {});
       charSpec = null;
-    }).then(function () { if (!same()) return; loaded = true; render(); hkApply(); if (tapped) { var t = root.querySelector('[data-act="' + tapped + '"]'); tapped = null; if (t) t.click(); } }, function (e) {
+    }).then(function () { if (M && M.whenStill) return new Promise(function (ok) { M.whenStill(ok); }); }).then(function () { if (!same()) return; loaded = true; render(); hkApply(); if (tapped) { var t = root.querySelector('[data-act="' + tapped + '"]'); tapped = null; if (t) t.click(); } }, function (e) {
       if (e && e.stale) return;
       // couldn't load: say so, with a way to try again (a quiet refresh never comes here). A member gets the Weight
       // tab's frame (its card and button styles live under the members shell); anyone else the tracker's own box.

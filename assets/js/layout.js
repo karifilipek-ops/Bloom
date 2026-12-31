@@ -19,21 +19,33 @@
   //   assets/js/members.js  early() fallback for pages that load it before this file
   //   habits/demo/index.html, api/_lib/habits.mjs PRODUCTION_HOSTS (these two also list the legacy trainbloom.com)
   window.BM_PUBLIC_HOST = /^((www\.)?bodymath\.io|trainbloom-calculators\.vercel\.app)$/.test(location.hostname);
+  // The shared test site (a vercel.app address) shows what bodymath.io shows: Habits, photos, measurements, XP and Learn
+  // stay out of sight, so what Tony reviews there is what would go live. To work on one of those, open the site once with
+  // ?unlaunched=1 (kept in that browser; ?unlaunched=0 ends it), or go straight to its own page. Local copies show everything.
+  window.BM_UNLAUNCHED = (function () {
+    if (window.BM_PUBLIC_HOST) return undefined;           // the live site has its own switches
+    if (!/\.vercel\.app$/.test(location.hostname) || /^\/(habits|progress-photos|body-measurements|learn|lab|tools)\//.test(location.pathname)) return true;
+    try {
+      var q = /[?&]unlaunched=([01])/.exec(location.search);
+      if (q) { if (q[1] === "1") localStorage.setItem("bm.unlaunched", "1"); else localStorage.removeItem("bm.unlaunched"); }
+      return localStorage.getItem("bm.unlaunched") === "1";
+    } catch (e) { return false; }
+  })();
   try { localStorage.removeItem("bm.accounts"); } catch (e) {}   // clears an override left by an older version
   // Off the public hosts the member UI stays available; auth.js then uses the staging database when this host has
   // one (/api/habits/env), and otherwise turns accounts off (bm:auth-ready below undoes the early UI).
   window.BM_ACCOUNTS_ON = ACCOUNTS_LIVE || !window.BM_PUBLIC_HOST;
   // XP toasts after a save on the weight, profile and calculator pages ("+10 XP · Weight logged"): false keeps them off
-  // on the live site; the test site always has them. Flipped to true in the Habits launch deploy. No URL override.
+  // on the live site; the test site has them with ?unlaunched=1. Flipped to true in the Habits launch deploy. No URL override.
   var XP_LIVE = false;
-  window.BM_XP_ON = XP_LIVE || !window.BM_PUBLIC_HOST;
+  window.BM_XP_ON = XP_LIVE || window.BM_UNLAUNCHED === true;
 
   // ===================== LAUNCH SWITCH (Learn: Muscle Map) =====================================================
   // false: /learn/ and /learn/muscle-map/ only work on Vercel preview links and local copies. On bodymath.io they
   //        just say "not available yet" (no override), and nothing links to them: no menu entry, no tool listing,
   //        no sitemap entry. Flip to true only when Tony approves the public launch (see learn/README.md).
   var LEARN_LIVE = false;
-  window.BM_LEARN_ON = LEARN_LIVE || !window.BM_PUBLIC_HOST;
+  window.BM_LEARN_ON = LEARN_LIVE || window.BM_UNLAUNCHED === true;
   // ==============================================================================================================
 
   // Members beta: a member who was just on a member screen in this tab gets the member chrome (no Calculators menu)

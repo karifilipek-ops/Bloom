@@ -143,10 +143,10 @@ const barState = (p) => p.evaluate(() => {
     // what the page shows is written down every frame (Playwright can't read a page whose next document is on its way)
     await p.evaluate(() => {
       const bar = document.querySelector(".mb-tabs"), pill = bar.querySelector(".mb-pill"), x0 = pill.getBoundingClientRect().left;
-      bar.addEventListener("click", (e) => { const t = e.timeStamp; let moved = null;
+      bar.addEventListener("click", (e) => { const t = e.timeStamp; let answered = null;
         const f = () => { const to = bar.querySelector(".mb-tab.mb-to"), pr = pill.getBoundingClientRect(), w = bar.querySelector(".mb-tab[href='/trending-weight-tracker/']"), sl = w.querySelector(".mb-tslot").getBoundingClientRect();
-          if (moved == null && to && Math.abs(pr.left - x0) > 1) moved = performance.now() - t;
-          sessionStorage.setItem("__held", JSON.stringify({ ms: performance.now() - t, moved, under: Math.abs(pr.left + pr.width / 2 - (sl.left + sl.width / 2)) < 1, to: w.classList.contains("mb-to"), color: getComputedStyle(w).color,
+          if (answered == null && to) answered = performance.now() - t;
+          sessionStorage.setItem("__held", JSON.stringify({ ms: performance.now() - t, answered, stays: Math.abs(pr.left - x0) < 1, to: w.classList.contains("mb-to"), color: getComputedStyle(w).color,
             cur: (bar.querySelector(".mb-tab[aria-current='page']") || {}).getAttribute("href") }));
           requestAnimationFrame(f); };
         requestAnimationFrame(f); }, true);
@@ -155,8 +155,8 @@ const barState = (p) => p.evaluate(() => {
     await p.mouse.click(bx.x + bx.width / 2, bx.y + bx.height / 2);
     await p.waitForURL("**/trending-weight-tracker/", { timeout: 10000 });
     const h = await p.evaluate(() => JSON.parse(sessionStorage.getItem("__held") || "null"));
-    ok(h && h.moved > 0 && h.moved < TAP_MS, "the indicator starts moving to Weight " + (h && Math.round(h.moved)) + " ms after the tap (under " + TAP_MS + " ms)");
-    ok(h && h.ms > 700 && h.under && h.to && h.color === "rgb(29, 27, 46)", "the last frame of Profile, " + (h && Math.round(h.ms)) + " ms after the tap (the next page was held): the indicator under Weight, Weight's label Midnight Ink");
+    ok(h && h.answered > 0 && h.answered < TAP_MS, "Weight's label answers " + (h && Math.round(h.answered)) + " ms after the tap (under " + TAP_MS + " ms)");
+    ok(h && h.ms > 700 && h.stays && h.to && h.color === "rgb(29, 27, 46)", "the last frame of Profile, " + (h && Math.round(h.ms)) + " ms after the tap (the next page was held): Weight's label Midnight Ink, the indicator still with the screen it belongs to (it travels with the screens, never ahead)");
     ok(h && h.cur === "/profile/", "aria-current stayed on Profile until the next page was there (it was still the page shown)");
     await p.waitForURL("**/trending-weight-tracker/", { timeout: 10000 }); await sleep(1500);
     const s2 = await barState(p);
@@ -237,7 +237,7 @@ const barState = (p) => p.evaluate(() => {
   // On every page: where the indicator was on its last frame, and what each frame of an arrival shows.
   const WATCH = () => {
     const pill = () => { const e = document.querySelector(".mb-pill"); return e ? e.getBoundingClientRect().left : null; };
-    addEventListener("pagehide", () => sessionStorage.setItem("__left", JSON.stringify({ path: location.pathname, x: pill(), moving: document.querySelectorAll(".mb-pill").length && document.querySelector(".mb-pill").getAnimations().length, told: (JSON.parse(sessionStorage.getItem("bm.mbGo") || "null") || {}).x })));
+    addEventListener("pagehide", () => sessionStorage.setItem("__left", JSON.stringify({ path: location.pathname, x: pill(), moving: document.querySelectorAll(".mb-pill").length && document.querySelector(".mb-pill").getAnimations().length })));
     // the character: where he is as the real room is made, and as its page is left
     let R; Object.defineProperty(window, "BMRoom", { configurable: true, get: () => R, set: (v) => { const mount = v.mount; R = Object.assign({}, v, { mount: function () { const r = mount.apply(v, arguments), s = r._state(); window.__spot = [s.x, s.y].map(Math.round).join();
       addEventListener("pagehide", () => { const e = r._state(); sessionStorage.setItem("__spot", [e.x, e.y].map(Math.round).join()); }); return r; } }); } });
@@ -248,11 +248,11 @@ const barState = (p) => p.evaluate(() => {
       const x = (p) => { const s = getComputedStyle(de, p); return s.transform && s.transform !== "none" ? new DOMMatrixReadOnly(s.transform).e : 0; };
       const frame = () => {
         if (t.done) return;
-        const as = document.getAnimations(), ps = as.map((a) => a.effect && a.effect.pseudoElement).filter(Boolean), slide = as.find((a) => a.animationName === "mb-go-in" && /\(page-/.test(a.effect.pseudoElement)), pa = as.find((a) => a.effect && a.effect.target && a.effect.target.classList && a.effect.target.classList.contains("mb-pill"));
+        const as = document.getAnimations(), ps = as.map((a) => a.effect && a.effect.pseudoElement).filter(Boolean), slide = as.find((a) => a.animationName === "mb-go-in" && /\(page-/.test(a.effect.pseudoElement)), pa = as.find((a) => a.animationName === "mb-go-pill");
         const nw = ps.find((p) => /^::view-transition-new\(page-/.test(p)), old = ps.find((p) => /^::view-transition-old\(page-/.test(p));
         const cv = document.querySelector("canvas.pf-room-cv"); let blank = false;
         if (cv && !cv.style.background) { const d = document.createElement("canvas"); d.width = d.height = 1; const c = d.getContext("2d"); c.drawImage(cv, cv.width / 2, cv.height / 2, 1, 1, 0, 0, 1, 1); blank = !c.getImageData(0, 0, 1, 1).data[3]; }
-        t.frames.push({ pill: pill(), nw: nw && x(nw), old: old && x(old), st: slide && slide.currentTime, len: slide && slide.effect.getComputedTiming().endTime, pt: pa && pa.currentTime, head: ps.some((p) => /mb-head-(in|out)/.test(p)), blank });
+        t.frames.push({ held: de.classList.contains("mb-hold"), pill: pill() == null ? null : pill() + x("::view-transition-new(mb-pill)"), nw: nw && x(nw), old: old && x(old), st: slide && slide.currentTime, len: slide && slide.effect.getComputedTiming().endTime, pt: pa && pa.currentTime, head: ps.some((p) => /mb-head-(in|out)/.test(p)), blank });
         requestAnimationFrame(frame);
       };
       e.viewTransition.ready.then(() => requestAnimationFrame(frame), () => {});
@@ -282,6 +282,9 @@ const barState = (p) => p.evaluate(() => {
     await p.goto(m.BASE + "/profile/"); await sleep(2800);
     for (const k of ["weight", "calc", "profile"]) { await p.click(`.mb-tab[href='${TABS[k][0]}']`); await sleep(2200); }     // each has its last view
     await trip(p, "Profile > Weight", 1, tap(p, "weight")); const was = await p.evaluate(() => sessionStorage.getItem("__spot"));
+    // the real screen takes the copy's place whole: one page left, in its own place, its words cheap to move (Safari)
+    await sleep(500); const one = await p.evaluate(() => { const r = document.querySelector("#tracker"), g = r.querySelectorAll(".mb-page"), c = getComputedStyle(g[0]); return { n: g.length, o: c.opacity, pos: c.position, ids: document.querySelectorAll("#wt-chart").length, held: r.classList.contains("mb-held"), text: getComputedStyle(r.querySelector(".wt-chart svg text")).textRendering }; });
+    ok(one.n === 1 && one.o === "1" && one.pos === "relative" && one.ids === 1 && !one.held && one.text === "optimizespeed", "Weight: the real screen has replaced the copy (" + JSON.stringify(one) + ")");
     await trip(p, "Weight > Calculators", 1, tap(p, "calc"));
     ok(await p.evaluate(() => !document.querySelector(".tagline .caret, .typing") && !document.documentElement.classList.contains("loading")), "home arrives whole: it doesn't play its first-visit entrance after the slide");
     await trip(p, "Calculators > Profile", -1, tap(p, "profile"));
@@ -308,22 +311,18 @@ const barState = (p) => p.evaluate(() => {
   await step(async () => {
     const m = await member(b, { seed, tester: true, width: 390, phone: true }); const p = m.page; await m.ctx.addInitScript(WATCH);
     await p.goto(m.BASE + "/profile/"); await sleep(2800);
-    await p.route(/\/trending-weight-tracker\/$/, async (r) => { await sleep(1500); r.fallback().catch(() => {}); });
-    // a page too busy to draw: on screen the indicator goes on moving, so the next page must be told where it really is, not
-    // where the busy page last drew it (it jumped back to its start there). Busy from right after the first frame that shows
-    // it on its way, and the next page is held until then: one that is there sooner takes over from where the indicator
-    // stands at that moment, and that can rightly be its start.
-    let busyNow; const isBusy = new Promise((r) => { busyNow = r; }); p.on("console", (c) => { if (c.text() === "busy now") busyNow(); });
-    await p.route(/\/habits\/$/, async (r) => { await isBusy; r.fallback().catch(() => {}); });
-    await p.evaluate(() => { document.querySelector(".mb-tab[href='/habits/']").click(); const busy = () => { console.log("busy now"); const t = performance.now(); while (performance.now() - t < 500); };
-      (function off() { if (document.querySelector(".mb-pill").getAnimations().length) requestAnimationFrame(() => setTimeout(busy, 0)); else setTimeout(off, 0); })(); });
-    await p.waitForURL(at("habits")); await sleep(2200);
-    const told = await p.evaluate(() => JSON.parse(sessionStorage.getItem("__left")).told); ok(told > 150, "a busy page: the next one is told where the indicator is on screen (" + Math.round(told) + ", from 25), so it never jumps back");
-    const last = await p.evaluate(() => JSON.parse(sessionStorage.getItem("__left"))); ok(last.moving === 0 && Math.abs(last.x - last.told) < 1.5, "a busy page: its last picture has the indicator standing where the next page takes over (" + JSON.stringify(last) + ")");
+    // a page that is still busy drawing itself as it arrives: the slide waits for it, then runs whole (an iPhone showed it
+    // half way across on its first frame: Tony's recording, 2026-12-30)
+    await m.ctx.addInitScript(() => { if (!sessionStorage.getItem("__beBusy") || location.pathname !== "/trending-weight-tracker/") return; sessionStorage.removeItem("__beBusy"); addEventListener("pagereveal", (e) => { if (!e.viewTransition) return; let n = 0;
+      e.viewTransition.ready.then(() => requestAnimationFrame(function f() { const t = performance.now(); while (performance.now() - t < 50); window.__busyTill = performance.now(); if (++n < 4) requestAnimationFrame(f); })); }); });
+    await p.evaluate(() => sessionStorage.setItem("__beBusy", "1")); await trip(p, "a busy Weight", 1, tap(p, "weight"));
+    const bz = await p.evaluate(() => window.__trip.frames), go = bz.find((x) => !x.held && x.st > 0);
+    ok(bz.filter((x) => x.held).length >= 3 && bz.every((x) => !x.held || !x.st) && go && go.st < 60, "a busy page: nothing moves while it draws, then the slide sets off from its start (first moving frame at " + (go && Math.round(go.st)) + " of 380 ms)");
     await p.goto(m.BASE + "/profile/"); await sleep(2800);
-    // a next page that takes a moment: the indicator is already on its way, and the arrival takes it from there
+    await p.route(/\/trending-weight-tracker\/$/, async (r) => { await sleep(1500); r.fallback().catch(() => {}); });
+    // a next page that takes a moment: the indicator waits with the screen, and they set off together
     await trip(p, "a slow Weight", 1, tap(p, "weight"));
-    const got = await p.evaluate(() => JSON.parse(sessionStorage.getItem("__left")).x); ok(got > 100, "a slow Weight: the indicator had set off while the page loaded (at " + Math.round(got) + ", from 25)");
+    const got = await p.evaluate(() => JSON.parse(sessionStorage.getItem("__left")).x); ok(got < 30, "a slow Weight: the indicator stayed with the screen while the page loaded (at " + Math.round(got) + ")");
     await p.goto(m.BASE + "/profile/"); await sleep(2800);
     // a changed mind: Weight, then Calculators while Weight is still on its way
     await p.evaluate(() => { document.querySelector(".mb-tab[href='/trending-weight-tracker/']").click(); setTimeout(() => document.querySelector(".mb-tab[href='/']").click(), 300); });

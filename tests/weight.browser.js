@@ -902,10 +902,7 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     ok(!g.out.length, "Profile → Weight grow, ~300 ms in: every weight and name outside #tracker has a ph-no-capture ancestor" + (g.out.length ? " (" + g.out.slice(0, 4).join(" | ") + ")" : ""));
     ok(await p.evaluate(() => { const l = document.querySelector(".mb-growlayer"); return !!l && l.classList.contains("ph-no-capture"); }), "the grow layer has class ph-no-capture");
     await sleep(2500);
-    await p.click("[data-act=help]"); await sleep(900);
-    const h = await exposed(p);
-    ok(await p.locator("dialog.mb-sheet[open]").count() === 1 && h.seen > 0 && !h.out.length, "the help sheet open: every weight and name outside #tracker is in a ph-no-capture region (" + h.seen + " checked" + (h.out.length ? "; " + h.out.slice(0, 4).join(" | ") : "") + ")");
-    await p.keyboard.press("Escape"); await sleep(900);
+    ok(await p.locator("[data-act=help], .mb-help").count() === 0, "no '?' button beside the title (Tony, 30 Dec 2026)");
     await p.click(".mb-loggedtop [data-act=sheet]"); await p.waitForSelector("dialog.mb-sheet[open] form"); await sleep(900);
     const s = await exposed(p);
     ok(s.seen > 0 && !s.out.length, "the log sheet open: every weight and name outside #tracker is in a ph-no-capture region (" + s.seen + " checked" + (s.out.length ? "; " + s.out.slice(0, 4).join(" | ") : "") + ")");
@@ -1094,7 +1091,6 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
     await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
     await sweep(p, "member Weight tab", []);
-    await box(p, ".mb-help", "the '?' help button (was 44x44)");
     await box(p, "html.mb-on .wt-member .mb-wtcard .wt-ranges button[aria-pressed='false']", "a range button (was 44 tall)");
     await p.click(".mb-loggedtop [data-act=sheet]"); await p.waitForSelector("dialog.mb-sheet[open] form"); await sleep(600);
     await sweep(p, "the edit sheet", []);

@@ -764,10 +764,6 @@ const dbRules = { weight_log: (row, op) => {
     ok(!/Goal reached/.test(body) && !/You.ve reached your target/.test(body), "Weight: no false 'Goal reached'");
     ok(st[2] === "—" && /Log a weigh-in to update your pace\./.test(body), `Weight: the pace cell shows '—' and 'Log a weigh-in to update your pace.' (${st[2]})`);
     ok(/Predictions pick up again after your next weigh-in\./.test(body) && !(await p.locator("#wt-proj, .wt-predlist").count()), "Weight: no prediction dates, the predictStale note instead");
-    await p.click("[data-act=help]"); await sleep(700);
-    const help = await p.textContent("dialog.mb-sheet[open]");
-    ok(!/no change/.test(help) && /Your last weigh-in was 60 days ago\./.test(help), "help sheet: real days only, and 'Your last weigh-in was 60 days ago.'");
-    await p.click("dialog.mb-sheet[open] [data-mb=close]"); await sleep(500);
     for (const k of ["7D", "30D", "90D", "1Y"]) { await p.locator(".wt-ranges button", { hasText: k }).click(); await sleep(400); }
     ok(!m.errors.length && await p.locator("#wt-chart svg").count() === 1, "every range (7D, 30D, 90D, 1Y) draws with no page errors " + m.errors.join("; "));
     await p.locator(".wt-ranges button", { hasText: "30D" }).click(); await sleep(300);

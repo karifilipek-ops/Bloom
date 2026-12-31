@@ -2,13 +2,14 @@
 // Tony picked direction 2 (2026-12-19): check-in keys, two pressable keys right under the weight card, beside the
 // day's weigh-in. profile.js only asks this module for HTML at named places; it never knows the layout.
 // Settings > Your data gets the same two rows (a settings list is a list of rows).
-// Shown only when photos and measurements are switched on for this host (A.photos from F1; until then the test site).
+// Shown only when photos and measurements are switched on for this host (A.photos), and not while the test site is
+// showing just what the live site shows (layout.js BM_UNLAUNCHED).
 (function () {
   // the tool icon family (assets/icons; P12), drawn inline by BMMembers.lic: a camera, and the tape-measure ruler
   // (muscle.svg, the Body Measurements icon). 26 px in a settings row, as beside them; 24 px on the keys, as before.
   function glyph(name, size) { return window.BMMembers && window.BMMembers.lic ? window.BMMembers.lic(name, size || 26) : ""; }
   function chev() { return (window.BMMembers && window.BMMembers.ICON.chev) || ""; }
-  function on(A) { return !!A && (A.photos === true || (A.photos === undefined && !!A.staging)); }
+  function on(A) { return !!A && window.BM_UNLAUNCHED !== false && (A.photos === true || (A.photos === undefined && !!A.staging)); }
 
   // ---------- check-in keys under the weight card ----------
   // Photos and measurements sit beside the day's weigh-in as two pressable keys: the profile's daily check-in, in one place.

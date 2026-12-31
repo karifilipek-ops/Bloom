@@ -153,8 +153,8 @@ svg.mb-lic { flex: none; display: block; }
 /* Four equal cells, whatever the label: the tab is the whole cell (at least 48 px either way), its glyph (the tool icon
    family, 26 px box, Dusk Ink) sits in a 56 x 32 slot over a 17 px label. The selected tab is marked by shape, not
    colour alone: one Starlight Lavender indicator with a Midnight Ink edge (the selected range button's treatment) sits
-   behind its glyph, and its label turns Midnight Ink. A tap sets the indicator off at once, before the next page is even
-   asked for, and it arrives together with that page (members.js, "one motion between the tabs"). The bar is opaque down through the home indicator (viewport-fit=cover on every member page). */
+   behind its glyph, and its label turns Midnight Ink. It travels with the screens, on their clock
+   (members.js, "one motion between the tabs"). The bar is opaque down through the home indicator (viewport-fit=cover on every member page). */
 .mb-tabs {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
   padding: 6px max(6px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px)) max(6px, env(safe-area-inset-left, 0px));
@@ -176,7 +176,7 @@ svg.mb-lic { flex: none; display: block; }
 .mb-tab:active .mb-tslot { transform: scale(.94); }                /* the press (80 ms) */
 .mb-pill {
   position: absolute; left: 0; top: 0; z-index: 0; width: 56px; height: 32px; border-radius: 10px; pointer-events: none;
-  background: #bcb2f6; box-shadow: inset 0 0 0 1.5px #1d1b2e; transform: translate(var(--mb-px, -200px), var(--mb-py, 0px));
+  view-transition-name: mb-pill; background: #bcb2f6; box-shadow: inset 0 0 0 1.5px #1d1b2e; transform: translate(var(--mb-px, -200px), var(--mb-py, 0px));
 }
 .mb-tabs a:focus-visible { outline: 3px solid var(--mb-ink); outline-offset: -3px; }
 @media (min-width: 720px) {
@@ -188,17 +188,31 @@ svg.mb-lic { flex: none; display: block; }
   html.mb-on main.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 }
 /* ---------- one motion between the tabs (members.js sets html.mb-go, --mb-way and the one duration and easing) ----------
-   The bar is one still layer, live from the first frame: its indicator finishes the journey it began on the page being
-   left. The old screen leaves and the new one follows it in from the side its tab is on, edge to edge on a phone, so
+   The bar is three layers: the white bar and the tabs (glyphs, labels), both still, and the indicator gliding between
+   them, so it always passes behind the glyphs. Nothing moves until the new page is drawn (html.mb-hold). The old screen leaves and the new one follows it in from the side its tab is on, edge to edge on a phone, so
    the two are never on top of each other. On a wide screen a whole-window push is a long way for a short trip: there
    the old one clears first and the new one settles in from 56px. */
 ::view-transition-group(mb-tabs) { animation: none; z-index: 50; }
 ::view-transition-old(mb-tabs) { display: none; }
 ::view-transition-new(mb-tabs) { animation: none; }
+.mb-tab[data-tab="profile"] { view-transition-name: mb-t-profile; } .mb-tab[data-tab="weight"] { view-transition-name: mb-t-weight; }
+.mb-tab[data-tab="habits"] { view-transition-name: mb-t-habits; } .mb-tab[data-tab="calc"] { view-transition-name: mb-t-calc; }
+.mb-tab { view-transition-class: mb-t; }
+::view-transition-group(*.mb-t) { animation: none; z-index: 52; }
+::view-transition-old(*.mb-t), ::view-transition-old(mb-pill) { display: none; }
+::view-transition-new(*.mb-t) { animation: none; opacity: 1; }
+/* the indicator moves the way the screens do, by transform alone: the browser's own group move also carries a size, which an
+   iPhone runs apart from the screens, and the indicator fell behind them */
+::view-transition-group(mb-pill) { z-index: 51; animation: none; }
+::view-transition-new(mb-pill) { animation: mb-go-pill var(--mb-go-ms, 380ms) var(--mb-go-ease, cubic-bezier(.4, 0, .2, 1)) both; mix-blend-mode: normal; opacity: 1; }
+@keyframes mb-go-pill { from { transform: translateX(var(--mb-from, 0px)); } }
+html.mb-hold::view-transition-group(*), html.mb-hold::view-transition-old(*), html.mb-hold::view-transition-new(*) { animation-play-state: paused !important; }
 html.mb-on.mb-go::view-transition { pointer-events: none; }            /* taps reach the page underneath */
 html.mb-on.mb-go::view-transition-old(*.content) { animation: mb-go-out var(--mb-go-ms) var(--mb-go-ease) both; mix-blend-mode: normal; }
 html.mb-on.mb-go::view-transition-new(*.content) { animation: mb-go-in var(--mb-go-ms) var(--mb-go-ease) both; mix-blend-mode: normal; }
-html.mb-on.mb-go::view-transition-group(brand) { animation-duration: var(--mb-go-ms); animation-timing-function: var(--mb-go-ease); z-index: 52; }   /* home's larger wordmark and the header's, on the same clock */
+html.mb-on.mb-go::view-transition-group(brand) { animation: none; z-index: 52; }
+html.mb-on.mb-go::view-transition-new(brand) { animation: mb-go-mark var(--mb-go-ms) var(--mb-go-ease) both; transform-origin: 0 0; }   /* home's larger wordmark and the header's: by transform, on the same clock */
+@keyframes mb-go-mark { from { transform: var(--mb-mark, none); } }
 html.mb-on.mb-go::view-transition-old(mb-head) { animation: bm-fade-out .18s ease both; mix-blend-mode: normal; }
 html.mb-on.mb-go::view-transition-new(mb-head):only-child { animation: bm-fade-in var(--mb-go-ms) var(--mb-go-ease) both; }      /* from home: only the Settings button is new */
 /* one of the two pages is scrolled: the header goes with its page */
@@ -290,7 +304,6 @@ html.mb-on :is(.tracker, dialog.mb-sheet) input[type="date"]:focus-within { outl
 }
 
 /* ---------- Weight tab (mockups 8, 26-29) ---------- */
-.mb-help { width: 48px; height: 48px; border-radius: 50%; border: 1px solid #c9cbe6; background: #fff; font-family: var(--vt-native); font-size: 24px; color: var(--mb-ink); cursor: pointer; flex: none; }
 .wt-member .mb-loggedtop { margin: 0 0 18px; }
 .wt-member .mb-logfirst { margin: 0 0 22px; }
 html.mb-on .wt-member .mb-wtcard .wt-th { display: none; }

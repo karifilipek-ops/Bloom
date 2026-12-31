@@ -221,7 +221,7 @@
   // won't tell (outside the Habits mode habit_xp_state answers 'habits unavailable').
   var xpTotal = null, xpChain = Promise.resolve();
   function xpCheck(label) {
-    if (!(STAGING || window.BM_XP_ON === true) || HABITS || !user) return Promise.resolve(null);
+    if (!(window.BM_XP_ON === true) || HABITS || !user) return Promise.resolve(null);
     var uid = user.id;
     xpChain = xpChain.then(function () {
       return client().then(function (c) { return c.rpc("habit_xp_state"); }).then(function (r) {

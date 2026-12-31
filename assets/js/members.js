@@ -127,6 +127,7 @@
   var habitsData = {};                                   // uid -> true when habit_me (no access) says habit rows remain (has_data)
   var habitsUnknown = {};                                // uid -> true when habit_me failed (an error or no answer): access unknown
   function habitsAllowed(A) {
+    if (window.BM_UNLAUNCHED === false) return Promise.resolve(false);      // the test site showing what the live site shows (layout.js)
     if (!A || !A.enabled || !A.client || !A.user || !A.user()) return Promise.resolve(false);
     var uid = A.user().id, key = "bm.habitsOk." + uid, t = Date.now();
     try {
@@ -250,7 +251,7 @@
       return '<a class="mb-tab" data-tab="' + t[0] + '" href="' + t[1] + '"' + (on ? ' aria-current="page"' : "") + '><i class="mb-tslot">' + t[3] + "</i><span>" + t[2] + "</span></a>";
     }).join(""));
     setH(); if (!drawTabs.rs) { drawTabs.rs = 1; window.addEventListener("resize", setH); }
-    // The indicator and the label set off for the tapped tab at once, so the bar answers before the next page has loaded.
+    // The tapped tab answers at once (its press and its label); the indicator travels with the screens, never ahead of them.
     // The same tab again does nothing more; another tab on the way out changes the destination.
     bar.onclick = function (e) {
       var a = e.target.closest && e.target.closest("a.mb-tab"); if (!a || !opensHere(e)) return;
@@ -258,7 +259,7 @@
       if (bar.dataset.going === a.dataset.tab && Date.now() - bar.goingAt < 4000) { e.preventDefault(); return; }
       var was = bar.dataset.going; bar.dataset.going = a.dataset.tab; bar.goingAt = Date.now();
       // once every click handler has had its say: a trip something else cancelled leaves the bar as it was
-      setTimeout(function () { if (e.defaultPrevented || !bar || !a.isConnected) { if (bar) { if (was) bar.dataset.going = was; else delete bar.dataset.going; } return; } select(a, true); }, 0);
+      setTimeout(function () { if (e.defaultPrevented || !bar || !a.isConnected) { if (bar) { if (was) bar.dataset.going = was; else delete bar.dataset.going; } return; } select(a); }, 0);
     };
   }
   // While the screens slide, the browser holds the bar as a picture and a tap on it lands on the page instead: it still
@@ -278,14 +279,13 @@
     pill.style.visibility = "";
     pill.style.setProperty("--mb-px", (r.left - b.left - bar.clientLeft) + "px"); pill.style.setProperty("--mb-py", (r.top - b.top - bar.clientTop) + "px");
   }
-  function select(a, lean) {
+  function select(a) {
     clearTimeout(giveUp); giveUp = setTimeout(comeBack, 20000);
     bar.querySelectorAll(".mb-tab").forEach(function (t) { t.classList.toggle("mb-to", t === a); });
-    setOff(a, lean);
   }
   window.addEventListener("pageshow", function (e) {
     if (bar) delete bar.dataset.going;
-    if (e.persisted) { swapped = false; clearTimeout(giveUp); if (!rootHas("mb-go")) tidy(); if (bar) pillTo(bar.querySelector('.mb-tab[aria-current="page"]')); }
+    if (e.persisted) { clearTimeout(giveUp); if (!rootHas("mb-go")) tidy(); if (bar) pillTo(bar.querySelector('.mb-tab[aria-current="page"]')); }
     // back/forward from the browser's page cache: if the account changed since, this page is someone else's; reload it
     if (e.persisted && document.documentElement.classList.contains("mb-on")) {
       var s = null; try { s = JSON.parse(sessionStorage.getItem(SHELL) || "null"); } catch (x) {}
@@ -301,6 +301,7 @@
   function rootEl() { return document.querySelector(ROOTS); }
   function snapKey() { return SNAP + location.pathname + location.search; }
   function capture() {
+    if (under) under();
     var r = rootEl(), de = document.documentElement;
     if (!r || held || !de.classList.contains("mb-on") || !r.querySelector(".mb-page, .hb-main, .hb-wrap, main")) return;
     var s = null; try { s = JSON.parse(sessionStorage.getItem(SHELL) || "null"); } catch (e) {}
@@ -325,30 +326,19 @@
   }
   window.addEventListener("pageswap", capture);
   // ---------- one motion between the tabs ----------
-  // Tap a tab and the lavender indicator travels to it while the screens move with it: the new one comes from the
-  // side its tab is on, the old one leaves the other way, on one duration and one easing. The tab bar, the wordmark and
-  // the sky stay where they are.
-  //   This page (setOff): the indicator takes off at the tap and drifts on toward the tab, and the screen leans the same
-  //   way with it, so a next page that takes a moment never feels dead. Nothing here waits for the network.
-  //   The next page (arrive): the browser hands over both pages (pagereveal), and from exactly where the indicator had got
-  //   to, it and the two screens finish together (members.css, html.mb-go).
+  // Tap a tab and the lavender indicator travels to it while the screens move with it: the new one comes from the side its
+  // tab is on, the old one leaves the other way. The tab bar, the wordmark and the sky stay where they are.
+  // All of it is one page transition the browser runs by itself (members.css, html.mb-go), on one clock, and it starts only
+  // when the new page has finished putting itself on screen (hold). Started any sooner, an iPhone spends the first part of
+  // the slide drawing the page and then shows it half way across: that was the leap in Tony's recording of 2026-12-30.
   // The same trip runs whichever way the tab changes: the bar, the home tile, the wordmark, Back and Forward (the
   // direction is the order of the tabs, so Back runs it in reverse). The Weight card's own link and Back from it keep the
   // grow (below); only the indicator slides then. Without the browser's page transition the new page makes the last few
   // steps of the trip by itself; with reduced motion none of this runs.
-  var GO = "bm.mbGo", GO_MS = 420, GO_EASE = "cubic-bezier(.3, 0, .1, 1)", DRIFT_MS = 900, TAKEOFF = 26, LEAN = 10;
-  var ORDER = ["profile", "weight", "habits", "calc"], cameBy = null, lastLink = null, leans = [], moved = [], off = {}, swapped = false;
+  var GO = "bm.mbGo", GO_MS = 380, GO_EASE = "cubic-bezier(.4, 0, .2, 1)", HOLD_MS = 320, FIRST_MS = 900;
+  var ORDER = ["profile", "weight", "habits", "calc"], cameBy = null, lastLink = null, moved = [], sliding = null, landed = [], under = null;
   var pageMoves = "onpagereveal" in window && !!document.startViewTransition;
   function rootHas(c) { return document.documentElement.classList.contains(c); }
-  function pillX() {                                      // where the indicator is right now, in the bar
-    var p = bar && bar.querySelector(".mb-pill"); if (!p || !bar.offsetHeight || p.style.visibility === "hidden") return null;
-    // a busy page's own clock stands still while the indicator goes on moving on screen: read it by the real time
-    var m = p.getAnimations().filter(function (x) { return x === off.move && x.playState === "running"; })[0], s = m && m.startTime, now = performance.now(), x;
-    if (m && (s != null || off.at)) m.currentTime = Math.min(DRIFT_MS - 1, Math.max(0, now - (s != null ? s : off.at)));
-    x = p.getBoundingClientRect().left - bar.getBoundingClientRect().left - bar.clientLeft;
-    if (m && s != null) m.startTime = s;
-    return x;
-  }
   function pillRest(a) { var s = a && a.querySelector(".mb-tslot"); return s ? s.getBoundingClientRect().left - bar.getBoundingClientRect().left - bar.clientLeft : null; }
   function pillMove(frames, o) {
     var p = bar.querySelector(".mb-pill"), y = p.style.getPropertyValue("--mb-py") || "0px";
@@ -359,56 +349,36 @@
   function screenEl() { return document.querySelector("main:not(.hb-main)") || rootEl(); }
   function footEl() { var f = document.querySelector(".site-footer"), r = f && f.getBoundingClientRect(); return r && r.height && r.top < innerHeight && r.bottom > 0 ? f : null; }
   function headEl() { return document.querySelector("main.home") ? null : document.querySelector(".site-header"); }
-  // on the page being left
-  function setOff(a, lean) {
-    var from = pillX(), to = pillRest(a), here = tabFor(); pillTo(a);
-    if (reduced || from == null || to == null || !bar.animate) return;
-    var d = to - from, jump = Math.min(Math.abs(d) * .4, TAKEOFF) * (d < 0 ? -1 : 1), o = off = { at: 0 };
-    requestAnimationFrame(function () { o.at = performance.now(); });
-    off.move = pillMove([{ x: from, at: 0, ease: "cubic-bezier(.2, .8, .4, 1)" }, { x: from + jump, at: .14, ease: "cubic-bezier(.3, .3, .4, 1)" }, { x: to, at: 1 }], { duration: DRIFT_MS });
-    leans.forEach(function (x) { x.cancel(); }); leans = [];
-    if (!lean || a.dataset.tab === here) return;
-    var way = ORDER.indexOf(a.dataset.tab) > ORDER.indexOf(here) ? -1 : 1;
-    [screenEl(), footEl(), window.scrollY > 1 ? headEl() : null].forEach(function (el) {
-      if (el) leans.push(el.animate([{ translate: "0 0", easing: "cubic-bezier(.2, .8, .4, 1)" }, { translate: way * LEAN * .5 + "px 0", offset: .14, easing: "cubic-bezier(.3, .3, .4, 1)" }, { translate: way * LEAN + "px 0" }], { duration: DRIFT_MS, fill: "forwards" }));
-    });
-  }
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[href]");
     if (!a || a.origin !== location.origin || a.target === "_blank" || a.hasAttribute("download") || !opensHere(e)) return;
     lastLink = { path: a.pathname, t: Date.now() };
     if (!bar || a.classList.contains("mb-tab")) return;
     // another way to a tab: the home tile, the wordmark, a card. The bar answers it like a tap on the tab.
-    var tab = tabFor(a.pathname), here = tabFor(), t = tab && tab !== here && bar.querySelector('.mb-tab[data-tab="' + tab + '"]'), card = !!a.closest("#mb-wcard, #mb-wchart");
-    if (t) setTimeout(function () { if (!e.defaultPrevented && bar && t.isConnected) select(t, !card); }, 0);
+    var tab = tabFor(a.pathname), here = tabFor(), t = tab && tab !== here && bar.querySelector('.mb-tab[data-tab="' + tab + '"]');
+    if (t) setTimeout(function () { if (!e.defaultPrevented && bar && t.isConnected) select(t); }, 0);
   }, true);
-  // The trip was called off (Stop, no answer): everything goes back to the tab that is on screen.
+  // The trip was called off (Stop, no answer): the label goes back to the tab that is on screen.
   var giveUp = 0;
   function comeBack() {
-    var a = bar && bar.querySelector('.mb-tab[aria-current="page"]'), from = a && pillX(), o = { duration: GO_MS, easing: GO_EASE };
-    if (!a || !bar.querySelector(".mb-to")) return;
+    if (!bar || !bar.querySelector(".mb-to")) return;
     delete bar.dataset.going; bar.querySelectorAll(".mb-to").forEach(function (t) { t.classList.remove("mb-to"); });
-    pillTo(a);
-    if (!reduced && from != null && bar.animate) pillMove([{ x: from }, { x: pillRest(a) }], o);
-    leans.forEach(function (x) { var el = x.effect.target, at = getComputedStyle(el).translate; x.cancel(); el.animate([{ translate: at }, { translate: "0 0" }], o); }); leans = [];
   }
   if (window.navigation && navigation.addEventListener) navigation.addEventListener("navigateerror", function () { if (!lastLink || Date.now() - lastLink.t > 200) comeBack(); });   // (a second tap calls off the first trip too)
   function named(el, name, cls) { if (!el) return; moved.push([el, el.style.viewTransitionName, el.style.viewTransitionClass]); el.style.viewTransitionName = name; if (cls) el.style.viewTransitionClass = cls; }
   function tidy() {                                       // everything back as it was (after a trip, or a page brought back from the browser's memory)
     var de = document.documentElement;
     moved.reverse().forEach(function (m) { m[0].style.viewTransitionName = m[1] || ""; m[0].style.viewTransitionClass = m[2] || ""; }); moved = [];
-    leans.forEach(function (x) { x.cancel(); }); leans = [];
-    de.classList.remove("mb-go", "mb-go-y"); ["--mb-way", "--mb-go-ms", "--mb-go-ease"].forEach(function (k) { de.style.removeProperty(k); });
+    de.classList.remove("mb-go", "mb-go-y", "mb-hold"); ["--mb-way", "--mb-from", "--mb-mark", "--mb-go-ms", "--mb-go-ease"].forEach(function (k) { de.style.removeProperty(k); });
     if (bar && !bar.dataset.going) { bar.querySelectorAll(".mb-to").forEach(function (t) { t.classList.remove("mb-to"); }); }
   }
+  // the wordmark's box: home's is larger than the header's, and it glides from one to the other
+  function markBox() { var m = document.querySelector("main.home > .brand > h1, .site-header .brand-mark"), r = m && m.getBoundingClientRect(); return r && r.width ? [r.left, r.top, r.width] : null; }
   // Where the page being left stands. Its header stays put only while both pages are at their top: on a scrolled page
   // the header (and home's wordmark) belongs to the page, and travels with it.
   function leave(e) {
     if (!rootHas("mb-on") || !bar || !tabFor()) return;
-    if (e.type === "pageswap") swapped = !!e.viewTransition; else if (swapped) return;     // the screen froze at pageswap: that is where the indicator is
-    var at = pillX(), p = bar.querySelector(".mb-pill");
-    if (at != null) { p.style.setProperty("--mb-px", at + "px"); p.getAnimations().forEach(function (m) { m.cancel(); }); }   // it stands there in this page's last picture too, so what the next page is told is what was seen
-    try { sessionStorage.setItem(GO, JSON.stringify({ tab: tabFor(), path: location.pathname, y: window.scrollY || 0, x: at, t: Date.now() })); } catch (x) {}
+    try { sessionStorage.setItem(GO, JSON.stringify({ tab: tabFor(), path: location.pathname, y: window.scrollY || 0, mark: markBox(), t: Date.now() })); } catch (x) {}
     if (e.type !== "pageswap" || !e.viewTransition || reduced) return;
     var to = null; try { to = new URL(e.activation.entry.url).pathname; } catch (x) { if (lastLink && Date.now() - lastLink.t < 30000) to = lastLink.path; }
     if (to && (!tabFor(to) || tabFor(to) === tabFor())) return;
@@ -435,35 +405,73 @@
     tidy(); try { sessionStorage.removeItem(GO); } catch (x) {}
     cameBy = null;
     if (!t || !a) return;
-    var grow = !!(run && !run.done) || growPending(), way = ORDER.indexOf(here) > ORDER.indexOf(t.tab) ? 1 : -1, rest = pillRest(a), pill = null;
+    var grow = !!(run && !run.done) || growPending(), way = ORDER.indexOf(here) > ORDER.indexOf(t.tab) ? 1 : -1;
     cameBy = grow ? "grow" : "slide";
     bar.querySelectorAll(".mb-to").forEach(function (x) { x.classList.remove("mb-to"); });
     pillTo(a);
-    if (t.x != null && rest != null && bar.offsetHeight) { pill = pillMove([{ x: t.x }, { x: rest }], { duration: GO_MS, easing: GO_EASE, fill: "backwards" }); pill.pause(); }
+    var was = pillRest(bar.querySelector('.mb-tab[data-tab="' + t.tab + '"]')), now = pillRest(a);
+    if (was != null && now != null) de.style.setProperty("--mb-from", (was - now) + "px");      // how far the indicator has to come
     if (!grow) {
       if (rootHas("loading") && window.bloomShow) window.bloomShow();
       de.classList.remove("nav-in", "nav-again", "from-home");       // it arrives with the slide, whole: no second entrance after it lands
       de.classList.add("mb-go"); de.style.setProperty("--mb-way", way); de.style.setProperty("--mb-go-ms", GO_MS + "ms"); de.style.setProperty("--mb-go-ease", GO_EASE);
       if (!held && !document.querySelector("main.home")) lateIn(way);
     }
-    var go = function () {
-      if (!pill || pill.playState !== "paused") return;
-      var s = null; try { s = document.getAnimations().filter(function (x) { return x.animationName === "mb-go-in" || x.animationName === "mb-go-out"; })[0]; } catch (x) {}
-      if (!s) { pill.play(); return; }
-      s.ready.then(function () { if (pill.playState === "paused") pill.startTime = s.startTime; }, function () { pill.play(); });
-    };
     if (!vt) {                                            // no page transition here: the old page is gone, and this one makes the end of the trip
-      go(); if (grow) return;
+      if (!pageMoves && was != null && now != null && bar.animate) pillMove([{ x: was }, { x: now }], { duration: GO_MS, easing: GO_EASE });
+      if (grow) return;
       if (pageMoves) { setTimeout(tidy, GO_MS); return; }   // a typed address, or a transition the browser left out: the page is simply there, never blank first
       var el = screenEl(); if (el && el.animate) el.animate([{ opacity: 0, translate: way * 28 + "px 0" }, { opacity: 1, translate: "0 0" }], { duration: GO_MS, easing: GO_EASE });
       setTimeout(tidy, GO_MS); return;
     }
     if (!grow) {
       if (t.y > 1 || window.scrollY > 1) { de.classList.add("mb-go-y"); named(headEl(), "mb-head-in", "content"); named(document.querySelector("main.home > .brand > h1"), "none"); }
-      else if (t.tab === "calc") named(document.querySelector(".site-header .brand-mark"), "brand");
+      else {
+        if (t.tab === "calc") named(document.querySelector(".site-header .brand-mark"), "brand");
+        var m = markBox(); if (m && t.mark) de.style.setProperty("--mb-mark", "translate(" + (t.mark[0] - m[0]) + "px, " + (t.mark[1] - m[1]) + "px) scale(" + t.mark[2] / m[2] + ")");
+      }
       named(footEl(), "mb-foot-in", "content");
     }
-    vt.ready.then(go, go); vt.finished.then(tidy, tidy);
+    if (!grow) hold(vt);
+    var done = function () { tidy(); setTimeout(land, 120); };      // (the page takes its own place back first: both at once, and Safari drew neither in time)
+    vt.finished.then(done, done);
+  }
+  // The slide stands at its start, the page being left still whole on screen, until the new page draws two frames in a row
+  // on time; then everything sets off together. A page that never gets there goes anyway: after HOLD_MS, or FIRST_MS when
+  // it has nothing to show yet.
+  function hold(vt) {
+    var de = document.documentElement, off = false, t0 = 0, last = 0, good = 0, seen = 0, r = rootEl();
+    var go = function () { if (off) return; off = true; de.classList.remove("mb-hold"); };
+    var drawn = function () { return !r || !!r.querySelector(".mb-page, .hb-main"); };       // a tab opened for the first time has no copy: its own content is worth a moment's wait
+    de.classList.add("mb-hold"); sliding = true;
+    vt.ready.then(function () {
+      t0 = performance.now();
+      requestAnimationFrame(function look(n) {
+        var t = performance.now() - t0;
+        if (!seen && drawn()) { seen = t || 1; last = 0; }          // count from when there is something to draw
+        good = last && n - last < 25 ? good + 1 : 0; last = n;
+        if (seen ? good >= 2 || t - seen > HOLD_MS : t > FIRST_MS) go(); else requestAnimationFrame(look);
+      });
+      setTimeout(go, FIRST_MS + HOLD_MS);
+    }, go);
+  }
+  // What a page draws from its data waits for the slide to land: redrawing a screen that is moving is what makes it stutter.
+  // The copy of its last view is on screen meanwhile, or the page's own placeholder.
+  function land() { sliding = null; landed.splice(0).forEach(function (f) { f(); }); }
+  function whenStill(f) { var r = rootEl(); if (sliding && (!rootHas("mb-hold") || !r || r.querySelector(".mb-page, .hb-main"))) landed.push(f); else f(); }
+  // The first real screen after the copy of the last view: it waits over the copy, all but unseen, until it is painted,
+  // and then takes its place. Safari shows a new sticky or animated part empty until then (about 50 ms), and the graph blinked.
+  function put(r, html) {
+    var old = holding(r) && r.querySelector(":scope > .mb-page"); if (under) under();
+    if (!old) { r.innerHTML = html; return; }
+    var t = document.createElement("template"); t.innerHTML = html;
+    var page = t.content.firstElementChild, css = page.style.cssText, pos = r.style.position, id;
+    old.setAttribute("aria-hidden", "true");               // (the new one comes before it: an id finds the new one)
+    if (getComputedStyle(r).position === "static") r.style.position = "relative";
+    page.style.cssText += ";position:absolute;z-index:1;opacity:.01;top:" + old.offsetTop + "px;left:" + old.offsetLeft + "px;width:" + old.offsetWidth + "px;margin:0";
+    r.insertBefore(t.content, old);
+    under = function () { under = null; clearTimeout(id); old.remove(); page.style.cssText = css + ";position:relative"; r.style.position = pos; if (!r.getAttribute("style")) r.removeAttribute("style"); };
+    id = setTimeout(under, 160);
   }
   window.addEventListener("pagereveal", arrive);
   // A tab opened for the first time has no last view: its content comes when its data does, from the same side.
@@ -472,6 +480,7 @@
     var mo = new MutationObserver(function () {
       if (!r.querySelector(".mb-page, .hb-main")) return;
       mo.disconnect();
+      if (rootHas("mb-hold")) return;                     // in time for the slide: it comes in whole, with its page
       if (r.animate) r.animate([{ opacity: 0, translate: way * 28 + "px 0" }, { opacity: 1, translate: "0 0" }], { duration: GO_MS, easing: GO_EASE });
     });
     mo.observe(r, { childList: true, subtree: true });
@@ -1222,6 +1231,6 @@
     });
   }
 
-  window.BMMembers = { memberAllowed: memberAllowed, inviteOnly: inviteOnly, deleteAccount: deleteAccount, deleteWarning: deleteWarning, openDelete: openDelete, DELETE_COPY: DELETE_COPY, early: early, holding: holding, announce: announce, shell: shell, unshell: unshell, sheet: sheet, logWeight: logWeight, weightRuler: weightRuler, weightRef: weightRef, plausText: plausText, errKind: errKind, errText: errText, habitsAllowed: habitsAllowed, growMark: growMark, growIn: growIn, ICON: ICON, lic: lic, setLeaveGuard: setLeaveGuard };
+  window.BMMembers = { whenStill: whenStill, put: put, memberAllowed: memberAllowed, inviteOnly: inviteOnly, deleteAccount: deleteAccount, deleteWarning: deleteWarning, openDelete: openDelete, DELETE_COPY: DELETE_COPY, early: early, holding: holding, announce: announce, shell: shell, unshell: unshell, sheet: sheet, logWeight: logWeight, weightRuler: weightRuler, weightRef: weightRef, plausText: plausText, errKind: errKind, errText: errText, habitsAllowed: habitsAllowed, growMark: growMark, growIn: growIn, ICON: ICON, lic: lic, setLeaveGuard: setLeaveGuard };
   early();
 })();
