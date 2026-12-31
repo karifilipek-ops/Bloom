@@ -626,3 +626,11 @@ html body.clean.sx .seg.sx-kinds button { flex:1 1 0;min-height:52px;font:400 23
 /* the list's own way back to every tool: an arrow on phones, the full button from a laptop up */
 html body.clean.sx[data-view="index"] .site-header .nav, html body.clean.sx[data-view="index"] .site-header .nav:not(:focus-within) { position: static; grid-column: 1; grid-row: 1; justify-self: start; width: auto; height: auto; overflow: visible; clip-path: none; }
 @media (max-width: 859px) { html body.clean.sx[data-view="index"] .site-header .alltools { width: 40px; padding: 0; gap: 0; font-size: 0; } }
+
+/* the list: the study count under the name, the supplement's overall grade at the end of the row */
+.sx .sx-list-head { display:flex;justify-content:flex-end;margin:0 2px 2px }
+.sx .sx-list-head .sx-guide { min-height:44px;flex-direction:row-reverse }
+.sx.sx .sx-diritem .sx-dirtext { line-height:1.02;padding-block:9px 8px }
+.sx.sx .sx-diritem .sx-dir-n { display:block;font-size:1.16rem;line-height:1.05;margin-top:2px;color:#c3c4e0 }
+.sx.sx .sx-diritem .sx-badge { min-width:35px }
+@container (min-width:621px) { .sx.sx .sx-diritem .sx-dir-n { font-size:1.3rem } }

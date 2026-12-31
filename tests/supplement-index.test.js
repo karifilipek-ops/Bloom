@@ -91,6 +91,9 @@ check("search: a word finds what begins with it, not what contains it", found("f
   check("search: everyday wording finds the goal or the supplement" + (off.length ? ": " + off.map((q) => q + " -> " + first(q)).join(", ") : ""), !off.length);
   check("search: \"vitamins\" lists the vitamins, and no benefit is promised where nothing was reviewed", ["vitamin-d", "vitamin-c", "vitamin-b12", "multivitamin"].every((id) => found("vitamins").includes(id)) && !first("hangover"));
   check("a mouse over a panel never underlines all of its text", !/[^n]\.sx-guide:hover/.test(read("supplement-research-index/sx.css")));
+  // one grade a supplement: the middle of its three best, worked out here again from the research files
+  const wrong = X.list.filter((d) => { const g = json("supplement-research-index/data/" + d.id + ".json").rows.filter((r) => r.type === "benefit").map((r) => r.grade).sort().slice(0, 3), want = g[Math.min(1, g.length - 1)], row = (view.directory("", "supplements").match(new RegExp('data-do="open:' + d.id + '"[\\s\\S]*?</button>')) || [""])[0]; return !row.includes('aria-label="Overall grade ' + want + '"') || !/sx-dir-n">[\d,]+\+? stud(y|ies)</.test(row); });
+  check("every supplement in the list shows its study count and the middle one of its three best grades" + (wrong.length ? ": " + wrong.map((d) => d.id).join(", ") : ""), !wrong.length);
   check("nothing visitors read calls the grades a draft", !/draft (grade|research)/i.test(["guide", "indexinfo"].map((kind) => view.sheet({ kind }, { page: "index", mode: "supplements" }).body).join("") + home + read("supplement-research-index/index.html")));
 }
 
