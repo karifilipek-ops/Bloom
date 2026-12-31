@@ -200,7 +200,7 @@
    "grade_reason": "12 of 35 trials found better flow, 4 found it only some of the time and 19 didn't. Most of the good results are in people whose arteries already worked poorly.",
    "safety_label": null,
    "effect_number": "How far an arm artery widens: +0.53 percentage points before eating (95% CI 0.12 to 0.93, I² 92%, 2021 review of 19 trials) and +2.0 points after a meal (0.9 to 3.1). When it started above 7%: -0.27 points (-1.5 to 1.0), no clear change.",
-   "real_life": "If you're young and healthy, expect no extra flow. In 15 to 24 people per trial, 7 to 12 g around lifting didn't push more blood through the arm.",
+   "real_life": "If you're young and healthy, expect no extra flow. In two trials with 42 men in total, taking it before an arm workout didn't push more blood through the arm.",
    "groups": [
     {
      "group": "Lifters and other active adults",
@@ -217,7 +217,7 @@
    ],
    "dose": "3 to 24 g a day",
    "duration": "One dose to 6 months",
-   "plain_english": "This is what arginine is sold on: your body turns it into nitric oxide, which relaxes blood vessels. In healthy people that mostly hasn't led to more blood flow, probably because they already have enough arginine. It looks more useful when arteries aren't working well, and even there the trials disagree.",
+   "plain_english": "This is what arginine is sold on: your body turns it into nitric oxide, which relaxes blood vessels. In healthy people that mostly hasn't led to more blood flow, and one review found it only helps when arteries widen poorly to begin with. It looks more useful when arteries aren't working well, and even there the trials disagree.",
    "sources": [
     {
      "pmid": "32980186",
@@ -401,7 +401,7 @@
    "groups": [
     {
      "group": "During rest between sets",
-     "finding": "6 g raised the amount of blood in the biceps between three sets of 10, compared with placebo."
+     "finding": "6 g raised the amount of blood in the arm muscle between three sets of 10, compared with placebo."
     },
     {
      "group": "Arm size after a workout",
@@ -817,14 +817,14 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "3 of 9 trials found more power, 2 found it on only some tests and 4 found none. The recent good results come from small studies, and two of them share a research team.",
+   "grade_reason": "3 of 9 trials found more power, 2 found it on only some tests and 4 found none. All the recent good results come from small studies by the same research team.",
    "safety_label": null,
    "effect_number": "2020 review, all short hard efforts together: SMD 0.24 (95% CI 0.05 to 0.43). Peak power in the 2026 trials: 677 vs 632 W, and 543 vs 495 W.",
    "real_life": "In 16 taekwondo athletes, 6 g took peak power on an all-out bike sprint from 632 to 677 watts, about 7% more. Average power over the sprint didn't change.",
    "groups": [
     {
      "group": "One 6 g dose before all-out efforts",
-     "finding": "Two 2026 trials, with 34 people in total, found higher peak power and jumps about 1 inch higher (2.5 to 3.3 cm)."
+     "finding": "Two 2026 trials from one team, with 34 people in total, found higher peak power and jumps about 1 inch higher (2.5 to 3.3 cm)."
     },
     {
      "group": "Several days or weeks",
@@ -837,7 +837,7 @@
    ],
    "dose": "2 to 12 g",
    "duration": "One dose 1 to 3 hours before, or up to 8 weeks",
-   "plain_english": "A single 6 g dose might add a little to a jump or an all-out sprint on a bike. The trials that say so are small and new, and older ones found nothing. Creatine is the safer bet if power is what you want.",
+   "plain_english": "A single 6 g dose might add a little to a jump or an all-out sprint on a bike. The trials that say so are small, new and from one research team. Most others found nothing. Creatine is the safer bet if power is what you want.",
    "sources": [
     {
      "pmid": "41958907",
@@ -1530,7 +1530,7 @@
    ],
    "dose": "4 to 24 g a day",
    "duration": "4 days to several months",
-   "plain_english": "This is the best-supported reason to take arginine. Taken every day, it brings blood pressure down a little, about as much as cutting back on salt might. It doesn't replace blood pressure medicine.",
+   "plain_english": "This is the best-supported reason to take arginine. Taken every day, it brings blood pressure down a little. It doesn't replace blood pressure medicine.",
    "sources": [
     {
      "pmid": "34967840",
@@ -1679,7 +1679,7 @@
     }
    ],
    "dose": "1.5 to 6 g a day",
-   "duration": "2 weeks to 3 months",
+   "duration": "17 days to 3 months",
    "plain_english": "Arginine may help men with mild to moderate erection problems, if they take enough of it every day for weeks. It's weaker than prescription drugs. Erection problems can be an early sign of heart disease or diabetes, so see a doctor before treating them yourself, and don't add it to other medicine without asking.",
    "sources": [
     {
@@ -1833,7 +1833,7 @@
    "groups": [
     {
      "group": "Starting before 24 weeks",
-     "finding": "In the largest trial, starting early worked best."
+     "finding": "The largest trial found a clear drop when women started before 24 weeks and none when they started later. That gap could be chance."
     },
     {
      "group": "Women who already have preeclampsia",
@@ -1850,7 +1850,7 @@
    ],
    "dose": "3 to 6.6 g a day",
    "duration": "From about week 14 to 32 of pregnancy until birth",
-   "plain_english": "Preeclampsia is dangerous high blood pressure in pregnancy. In women at high risk, arginine looks like it may prevent some cases, but only a few trials have tested it. This isn't something to try on your own: talk to your doctor or midwife, who can also offer better-tested options.",
+   "plain_english": "Preeclampsia is dangerous high blood pressure in pregnancy. In women at high risk, arginine looks like it may prevent some cases, but only a few trials have tested it. This isn't something to try on your own: talk to your doctor or midwife, who can tell you what else lowers the risk.",
    "sources": [
     {
      "pmid": "39800868",
@@ -1962,8 +1962,8 @@
      "finding": "8.3 g a day improved daily blood sugar in a 3-week trial of 33 people."
     }
    ],
-   "dose": "3 to 10 g a day",
-   "duration": "A few weeks to 18 months",
+   "dose": "6.4 to 8.3 g a day in the trials described here",
+   "duration": "3 weeks to 18 months",
    "plain_english": "Arginine isn't a blood sugar supplement. The average change is tiny and may be nothing. One long study in people with prediabetes had an interesting result years later, but it needs repeating. It doesn't replace diabetes medicine.",
    "sources": [
     {
@@ -2059,8 +2059,8 @@
      "finding": "45 days on 2 g a day changed neither weight nor body fat in 56 soccer players."
     }
    ],
-   "dose": "2 to 10 g a day",
-   "duration": "A few weeks to several months",
+   "dose": "Varied between trials, 2 g a day in the soccer players",
+   "duration": "45 days in the soccer players, over 8 weeks in some others",
    "plain_english": "Arginine won't help you lose weight. Eight trials together found no real change on the scale. One review saw slightly smaller waists, which would need better trials to believe.",
    "sources": [
     {
@@ -2121,15 +2121,15 @@
    "grade_reason": "Two reviews agree on a real drop, but it's too small to matter.",
    "safety_label": null,
    "effect_number": "-6 mg/dL (95% CI -12 to -0.07), 13 trials. A second 2019 review: -7 mg/dL (-11 to -3).",
-   "real_life": "About 150 going to 144. A doctor wouldn't treat that as a change.",
+   "real_life": "About 150 going to 144. You wouldn't notice, and neither would your next blood test.",
    "groups": [
     {
      "group": "Cholesterol",
      "finding": "The same reviews found no change in LDL (the bad kind) or HDL (the good kind)."
     }
    ],
-   "dose": "A few grams up to 20 g a day",
-   "duration": "Weeks to months",
+   "dose": "Varied between trials",
+   "duration": "Varied between trials",
    "plain_english": "Triglycerides are a type of fat in your blood. Arginine lowers them by a hair, not enough to do anything for your heart that you could count on. It doesn't touch cholesterol.",
    "sources": [
     {
@@ -2185,7 +2185,7 @@
     }
    ],
    "dose": "Varied between trials",
-   "duration": "Weeks to months",
+   "duration": "Varied between trials",
    "plain_english": "Arginine doesn't calm inflammation. Two reviews looked at the usual blood markers and found no change. In people over 60 one marker even went up.",
    "sources": [
     {
@@ -2335,7 +2335,7 @@
      "journal": "Journal of the American Society of Hypertension : JASH",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "subjects treated with placebo decreased their TMTB times by 57.3 ± 52.5 seconds",
+     "finding_quote": "subjects treated with placebo decreased their Trail Making Test Part B times by 57.3 ± 52.5 seconds",
      "funding_or_coi": null
     }
    ]
@@ -2837,7 +2837,7 @@
   "upper_limit": "We found no official limit. Two reviews list 20 g and 30 g a day as amounts with no harm seen in healthy adults. In the largest dose test, 101 adults took up to 30 g a day for 90 days without problems. Long-term use hasn't been studied well.",
   "side_effects": "An upset stomach, nausea or diarrhea, more often with single doses over 9 g. Doses of 3 to 6 g rarely cause trouble. In erection trials, about 8 in 100 men had side effects, against 2 in 100 on placebo, none severe. Three people went to the ER with a racing heart, dizziness or fainting after \"nitric oxide\" products, though those products may have held other ingredients.",
   "interactions": "It lowers blood pressure, so it can add to blood pressure medicine, nitrates for chest pain (like nitroglycerin) and erection drugs (like Viagra or Cialis). Four trials that added it to erection drugs saw no clear rise in side effects, but they don't prove it's safe for everyone. We found no trial that tested it safely with nitrates, so don't combine those unless your doctor says so.",
-  "talk_to_clinician_first": "Don't take it after a heart attack: in one trial 6 people on arginine died and none on placebo did. Ask a doctor first if you have heart disease, narrowed leg arteries, low blood pressure or kidney disease, take any medicine named above, or are pregnant. Herpes viruses need arginine to grow in the lab. We found two published reports of repeat shingles in the eye in lifters taking over 40 g a day, possibly the same person, and no trial on cold sores or genital herpes. If you get outbreaks, ask first and stop if they become more frequent.",
+  "talk_to_clinician_first": "Don't take it after a heart attack: in one trial 6 people on arginine died and none on placebo did. Ask a doctor first if you have heart disease, narrowed leg arteries, low blood pressure or kidney disease, take any medicine named above, or are pregnant. In the lab, herpes viruses grow better with arginine. We found two published reports of repeat shingles in the eye in lifters taking over 40 g a day, possibly the same person, and no trial on cold sores or genital herpes. If you get outbreaks, ask first and stop if they become more frequent.",
   "sources": [
    {
     "pmid": "18325648",
@@ -3126,7 +3126,7 @@
   },
   {
    "claim": "Arginine gives you cold sores",
-   "reality": "Nobody has tested it. The virus needs arginine to grow in the lab, but in one small diet study of 16 people with herpes, most were already eating more lysine than arginine. If you get outbreaks, it's reasonable to be careful with large doses.",
+   "reality": "Nobody has tested it. In the lab, the virus grows better with arginine, but a small 1987 diet study found that people with herpes ate no more arginine than people without it. If you get outbreaks, it's reasonable to be careful with large doses.",
    "sources": [
     {
      "pmid": "3117869",
@@ -3137,7 +3137,7 @@
      "journal": "Journal of the American Dietetic Association",
      "type": "observational",
      "read": "abstract",
-     "finding_quote": "The mean daily intakes of lysine and arginine for the 16 subjects studied were 8.11 gm +/- 2.28 and 6.32 gm +/- 1.74, respectively",
+     "finding_quote": "dietary intake of the amino acids lysine and arginine did not differ significantly between normal controls and patients with herpes virus",
      "funding_or_coi": null
     },
     {
