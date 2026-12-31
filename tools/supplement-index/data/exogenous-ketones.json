@@ -1472,7 +1472,7 @@
    ],
    "dose": "3 to 60 g a day",
    "duration": "4 to 12 weeks",
-   "plain_english": "Being in ketosis from a drink isn't the same as burning your own fat. In every trial that weighed people, an ester, salts or plain BHB did no clearly better than placebo.",
+   "plain_english": "Being in ketosis from a drink isn't the same as burning your own fat. In all 5 trials that weighed people, no form of ketones did clearly better than placebo.",
    "sources": [
     {
      "pmid": "36714318",
@@ -1970,12 +1970,28 @@
     {
      "group": "During exercise",
      "finding": "19 trained adults on an ester had a higher heart rate at the same pace, and no better result."
+    },
+    {
+     "group": "With baking soda",
+     "finding": "Resting heart rate rose in 20 young adults who took an ester with baking soda."
     }
    ],
    "dose": "Mostly at 50 g or more",
    "duration": "A few hours",
    "plain_english": "A big dose of a ketone ester can make your heart beat faster for a while, at rest and during exercise. These trials were mostly in healthy people, so if you have a heart condition, ask your doctor first.",
    "sources": [
+    {
+     "pmid": "40035490",
+     "doi": "10.1152/ajpregu.00057.2024",
+     "title": "Multisystem impact of altering acid load of ingested exogenous ketone supplements at rest in young healthy adults.",
+     "first_author": "McClure TS",
+     "year": 2025,
+     "journal": "Am J Physiol Regul Integr Comp Physiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Heart rate was elevated, and autonomic function was altered in KME + BIC.",
+     "funding_or_coi": null
+    },
     {
      "pmid": "38145410",
      "doi": "10.1080/19390211.2023.2289961",

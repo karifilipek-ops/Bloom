@@ -77,14 +77,14 @@
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "Ten of 11 trials beat a dummy pill, and the relief is big enough to notice. It stops at a B because the trials are small, at least 6 had authors who worked for a company behind the product, and one review found signs that failed trials went unpublished.",
+   "grade_reason": "Ten of 11 trials beat a dummy pill, and the relief is big enough to notice. It stops at a B because the trials are small, at least 7 had authors who worked for a company behind the product, and one review found signs that failed trials went unpublished.",
    "safety_label": null,
    "effect_number": "Pain on a 0 to 100 scale, against the comparison groups: 10.71 points lower, 9 trials, 712 people (Dubey 2024). 8.33 lower (95% CI 5.46 to 11.19), 7 trials, 545 people, some of them on blends (Yu 2020). Highest estimate: 17.26 lower than placebo (8.06 to 26.52) (Zhang 2025).",
    "real_life": "If your knee pain is a 6 out of 10, the supplement itself might take it to about a 5, or a 4 if you do well on it.",
    "groups": [
     {
      "group": "Aflapin and other strong extracts",
-     "finding": "The biggest drops came from Aflapin, about 16 points out of 100 against about 5 for the other extracts in one review. Many of those trials have ties to the maker."
+     "finding": "The biggest drops came from Aflapin, about 16 points out of 100 against about 5 for the other extracts in one review. Most of those trials have ties to the maker."
     },
     {
      "group": "Outside company-run trials in India",
@@ -105,7 +105,7 @@
    ],
    "dose": "100 to 250 mg a day of a strong extract, or 300 to 1,000 mg of others",
    "duration": "30 to 180 days",
-   "plain_english": "If your knees ache from arthritis, boswellia may take the edge off. Pain dropped about 1 to 2 points out of 10 more than on a dummy pill. Some people noticed it within a week, but give it 1 to 3 months. Most of the research comes from companies that sell it, so expect a bit less than the ads promise.",
+   "plain_english": "If your knees ache from arthritis, boswellia may take the edge off. Pain dropped about 1 to 2 points out of 10 more than on a dummy pill. Some people noticed it within a week, but give it 1 to 3 months. Most of the trials have ties to companies that sell it, so expect a bit less than the ads promise.",
    "sources": [
     {
      "pmid": "38365549",
@@ -237,7 +237,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "WOMAC sub-scores (pain, stiffness, and function) and VAS pain scores also showed significant reductions at days 60 and 90.",
-     "funding_or_coi": null
+     "funding_or_coi": "Several authors worked for Daehan Chemtech, Cosmax Bio or Katra Phytochem, companies tied to the extract."
     },
     {
      "pmid": "42760675",
@@ -611,7 +611,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "However, no significant changes were observed in SF-36 scores.",
-     "funding_or_coi": null
+     "funding_or_coi": "Several authors worked for Daehan Chemtech, Cosmax Bio or Katra Phytochem, companies tied to the extract."
     },
     {
      "pmid": "42760675",
@@ -732,7 +732,7 @@
      "finding": "A year of 2,400 mg a day didn't improve blood markers of inflammation."
     }
    ],
-   "dose": "60 to 600 mg of extract a day in most trials, up to 3,600 mg",
+   "dose": "60 to 1,000 mg of extract a day in most trials, 3,600 mg in one",
    "duration": "10 to 180 days",
    "plain_english": "Boswellia is sold as an anti-inflammatory, and some trials do show a lower inflammation marker in the blood. Others show nothing. Don't count on it to treat an inflammatory disease like rheumatoid arthritis or Crohn's.",
    "sources": [
@@ -782,7 +782,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "TNF-α and hs-CRP levels decreased significantly (-104.75 ng/L and -5.67 ng/mL, respectively; P < .05) at day 90.",
-     "funding_or_coi": null
+     "funding_or_coi": "Several authors worked for Daehan Chemtech, Cosmax Bio or Katra Phytochem, companies tied to the extract."
     },
     {
      "pmid": "39917273",
@@ -901,7 +901,7 @@
    ],
    "dose": "100 to 1,000 mg of extract a day",
    "duration": "8 weeks to 6 months",
-   "plain_english": "It might slow cartilage loss, but this isn't proven. One 6-month MRI trial found better-looking cartilage than on a dummy pill. That needs repeating by someone who doesn't sell the extract, so buy it for pain, not to rebuild your knees.",
+   "plain_english": "It might help cartilage, but this isn't proven. One 6-month MRI trial found better-looking cartilage than on a dummy pill. That needs repeating by an independent team, so buy it for pain, not to rebuild your knees.",
    "sources": [
     {
      "pmid": "39700461",
@@ -1151,7 +1151,7 @@
    ],
    "dose": "500 to 800 mg of resin a day",
    "duration": "8 to 12 weeks",
-   "plain_english": "If your blood sugar is normal, don't expect a change. In type 2 diabetes, one trial found a clear drop and the other found nothing. It doesn't replace your diabetes medicine, and if you add it, watch your readings.",
+   "plain_english": "If your blood sugar is normal, don't expect a change. If you have diabetes, it doesn't replace your medicine. One trial in type 2 diabetes found a clear drop in blood sugar and the other found nothing. If you add it, watch your readings.",
    "sources": [
     {
      "pmid": "25276202",
@@ -1255,7 +1255,7 @@
    "grade_reason": "Half the trials helped, but they're small, they test very different people, and two of the better results come from the same branded extract.",
    "safety_label": null,
    "effect_number": "Alzheimer's, 6 months: 3.1 points better than placebo on a common memory and thinking test, 85 people. Another Alzheimer's trial with frankincense gum, 18 weeks: no difference, 72 people. No pooled number exists.",
-   "real_life": "If you're healthy and want a sharper mind, there's almost nothing here for you. We found one trial in healthy people: 20 older men learning a movement task.",
+   "real_life": "If you're healthy and want a sharper mind, there's almost nothing here for you. We found one trial in people without a brain disease or injury: 20 older men learning a movement task.",
    "groups": [
     {
      "group": "Alzheimer's disease",
@@ -1270,13 +1270,13 @@
      "finding": "Visual memory improved in 2 months. Word memory and thinking speed didn't."
     },
     {
-     "group": "Healthy older men",
+     "group": "Older men",
      "finding": "4 weeks of 1,000 mg a day helped them learn and keep a movement skill."
     }
    ],
    "dose": "600 to 1,600 mg a day where the dose was given",
    "duration": "4 weeks to 6 months",
-   "plain_english": "A few small trials hint that boswellia may help thinking in people with Alzheimer's or a brain injury. Others found nothing. For healthy people it's basically untested, so don't buy it as a brain booster.",
+   "plain_english": "A few small trials hint that boswellia may help thinking in people with Alzheimer's or a brain injury. Others found nothing. For everyone else it's basically untested, so don't buy it as a brain booster.",
    "sources": [
     {
      "pmid": "37248896",
@@ -1288,7 +1288,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "a 3.1- and 1.6-unit improvement in MMSE and CDR-SOB scores, respectively, when compared to patients on placebo",
-     "funding_or_coi": "Two authors were linked to the maker of the extract."
+     "funding_or_coi": "Several authors worked for Kondor Pharma or Behbalin, companies tied to the extract."
     },
     {
      "pmid": "35385330",
@@ -1464,7 +1464,7 @@
    "effect": "too_little_research",
    "direction": "worsens",
    "studies": 1,
-   "studies_basis": "One small placebo trial checked blood clotting, in people who weren't being tested for a mix with blood thinners. The warning comes from 2 reports of people on warfarin, which aren't counted.",
+   "studies_basis": "One small placebo trial checked blood clotting, in people in the hospital with COVID-19. The warning comes from 2 reports of people on warfarin, which aren't counted.",
    "counted_trials": [
     {
      "pmid": "35201518",
@@ -1477,7 +1477,7 @@
    "quality": "serious_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Two people on warfarin had their blood get too thin within 10 days of starting boswellia for arthritis. It went back to normal when they stopped, and the reviewers called boswellia the probable cause. We found no trial in people on blood thinners.",
+   "grade_reason": "Two people on warfarin had their blood get too thin within 10 days of starting boswellia for arthritis. It went back to normal when they stopped, and the safety reviewers called boswellia the probable cause. We found no trial in people on blood thinners.",
    "safety_label": "Risky with warfarin",
    "effect_number": "Italian safety reports, 2002 to 2009: a clotting test (INR) went up in 2 women on warfarin, aged 64 and 73, who took 1,200 and 1,500 mg of boswellia extract a day. In a trial of 47 hospital patients, clotting tests didn't differ from placebo.",
    "real_life": "INR is the clotting test people on warfarin get. A higher number means thinner blood. These two people were taking boswellia for the same reason most buyers do: sore joints.",
@@ -1491,8 +1491,8 @@
      "finding": "We found no studies, so ask your doctor first."
     },
     {
-     "group": "Not on a blood thinner",
-     "finding": "A 2-week trial found no change in clotting tests."
+     "group": "In the hospital with COVID-19",
+     "finding": "A 2-week trial found no change in clotting tests compared with placebo."
     }
    ],
    "dose": "1,200 to 1,500 mg of extract a day in the two reports",
@@ -1542,7 +1542,7 @@
   }
  ],
  "dosing": {
-  "typical": "100 to 250 mg a day of a strong extract (one labeled 20% to 30% AKBA, the resin's most talked-about compound). For an ordinary extract, one trial used about 1,000 mg a day. Go by the label for your extract, because the strengths aren't the same.",
+  "typical": "100 to 250 mg a day of a strong extract (one labeled 20% to 30% AKBA, one of the resin's active acids). For an ordinary extract, one trial used about 1,000 mg a day. Go by the label for your extract, because the strengths aren't the same.",
   "timing": "Take it every day. Some people in trials felt better within 5 to 7 days, but give it at least 4 weeks. If your knees feel no better after 3 months, stop.",
   "with_food": "With a meal. A high-fat meal raised the amount that reached the blood several times over. In a 90-day trial people took it after breakfast and dinner.",
   "sources": [
@@ -1623,7 +1623,7 @@
  "forms": [
   {
    "form": "Aflapin (also sold as AprèsFlex)",
-   "what_we_know": "The best-tested one for knees. It's made to have 20% AKBA, and trials used just 100 mg a day. In one review it eased pain more than other extracts did, but many of those trials have ties to the maker.",
+   "what_we_know": "The best-tested one for knees. It's made to have 20% AKBA, and trials used just 100 mg a day. In one review it eased pain more than other extracts did, but most of those trials have ties to the maker.",
    "sources": [
     {
      "pmid": "35512759",
@@ -1725,7 +1725,7 @@
   },
   {
    "form": "Plain resin extract",
-   "what_we_know": "The cheaper kind, often sold by its total boswellic acids (65% is common). You need more of it: about 1,000 mg a day in the main knee trial. That trial had only 30 people.",
+   "what_we_know": "Usually sold by its total boswellic acids (65% is common on labels). You need more of it: about 1,000 mg a day in the first knee trial, which had only 30 people.",
    "sources": [
     {
      "pmid": "12622457",
@@ -1821,7 +1821,7 @@
   },
   {
    "form": "What to look for on the label",
-   "what_we_know": "The resin named (Boswellia serrata), the amount of AKBA, and testing by an outside lab. Quality is patchy: 7 of 17 top sellers didn't match their label, and only 2 of 14 extracts in a later test met the standard. In a 2026 test of herbal products, 3 of 42 supplements had too much lead.",
+   "what_we_know": "The resin named (Boswellia serrata), the amount of AKBA, and testing by an outside lab. Quality is patchy: 7 of 17 top sellers didn't match their label, and only 2 of 14 extracts in a later test met the standard. In a 2026 test of turmeric, boswellia and similar herbal products, 3 of 42 supplements had too much lead.",
    "sources": [
     {
      "pmid": "27054914",
@@ -1864,9 +1864,9 @@
  ],
  "safety": {
   "upper_limit": "We found no official limit. Knee trials mostly used 100 to 1,000 mg of extract a day. In a trial of 82 people with Crohn's disease, 2,400 mg a day for up to a year caused no more problems than placebo. More hasn't been shown to work better, so stay with the dose on the label.",
-  "side_effects": "Usually mild: an upset stomach, nausea, diarrhea, acid reflux, a headache or an itchy rash. In trials, side effects were about as common as on placebo. Serious problems are rare but have been reported. One woman of 38 had a seizure from very low sodium after 3 weeks on 1,000 mg a day. She recovered after stopping, and her doctors think boswellia was the likely cause. Stop and call 911 for a seizure or if someone is very drowsy and hard to wake. Stop and see a doctor for new weakness with nausea, or a rash that spreads.",
+  "side_effects": "Usually mild: an upset stomach, nausea, diarrhea, stomach acid, a headache or a skin rash. In trials, side effects were about as common as on placebo. Serious problems are rare but have been reported. One woman of 38 had a seizure from very low sodium after 3 weeks on 1,000 mg a day. She recovered after stopping, and her doctors suspect boswellia. She'd also had a COVID-19 vaccine 4 weeks before, so nobody can be sure. Stop and call 911 for a seizure or if someone is very drowsy and hard to wake. Stop and see a doctor for new weakness with nausea, or a rash.",
   "interactions": "Warfarin: don't mix them unless your doctor agrees. Two people had their blood get too thin within 10 days. Other blood thinners: we found no studies, so ask first. Diabetes medicine: one trial found lower blood sugar when it was added to metformin, so check your readings. Lab work also hints it could change how some medicines are absorbed or broken down. If you take any daily medicine, ask your pharmacist.",
-  "talk_to_clinician_first": "Pregnant or trying: skip the supplements. A safety review says high doses of the resin may cause a miscarriage. Breastfeeding: we found no safety trials, so ask first. Also ask first if you take a blood thinner, have surgery coming up, or have had low sodium or seizures. Asthma, Crohn's disease or rheumatoid arthritis: never swap your medicine for it. See a doctor soon if a joint is hot, red and swollen.",
+  "talk_to_clinician_first": "Pregnant or trying: skip the supplements. A safety review says high doses of the resin may cause a miscarriage. Breastfeeding: we found no safety trials, so ask first. Also ask first if you take a blood thinner, have surgery coming up, or have had low sodium or seizures. Asthma, Crohn's disease or rheumatoid arthritis: never swap your medicine for it.",
   "sources": [
    {
     "pmid": "20848527",
