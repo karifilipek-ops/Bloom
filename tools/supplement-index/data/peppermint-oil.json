@@ -123,7 +123,7 @@
      "finding": "The 2019 Canadian IBS guideline suggests peppermint oil as an option."
     }
    ],
-   "dose": "About 180 to 225 mg per capsule, 2 to 4 capsules a day",
+   "dose": "About 180 to 225 mg per capsule, usually 2 to 4 capsules a day",
    "duration": "2 to 12 weeks",
    "plain_english": "Coated peppermint oil capsules may ease IBS, and it's a cheap thing to try. Plenty of people feel better on them, but a lot of people feel better on placebo too. Give it about 4 weeks. If nothing has changed by then, stop.",
    "sources": [
@@ -281,7 +281,7 @@
    "claim": "Abdominal Pain",
    "type": "benefit",
    "applies_to": null,
-   "effect": "moderate",
+   "effect": "small",
    "direction": "improves",
    "studies": 14,
    "studies_basis": "Counted by hand: randomized trials of peppermint oil capsules against placebo that scored belly pain. 8 found less pain, 1 is split and 5 found no difference. All but one were in people with IBS or children with repeated belly pain. The other was in women after surgery. Nash 1986, Wildgrube 1988 and Lech 1988 were read through reviews. Kline 2001 is left out because its summary doesn't give the pain result on placebo.",
@@ -1087,8 +1087,8 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 4,
-   "studies_basis": "Counted by hand: randomized trials of peppermint taken by mouth that measured blood pressure. 2 found a drop and 2 didn't. Sinclair 2023 was read through a 2024 review and the team's 2026 paper. Sultan 2021 used peppermint powder, and its summary reports a change only with ginger. Trials of menthol alone, spearmint or other mints are left out.",
+   "studies": 3,
+   "studies_basis": "Counted by hand: randomized trials of swallowed peppermint oil that measured blood pressure. 2 found a drop and 1 didn't. Sinclair 2023 was read through a 2024 review and the team's 2026 paper. Sultan 2021 is left out because it used dried peppermint powder. Trials of menthol alone, spearmint or other mints are left out.",
    "counted_trials": [
     {
      "pmid": null,
@@ -1104,19 +1104,14 @@
      "pmid": "25050303",
      "who": "Meamarbashi 2014",
      "result": "none"
-    },
-    {
-     "pmid": null,
-     "who": "Sultan 2021",
-     "result": "none"
     }
    ],
-   "participants": null,
+   "participants": 105,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "2 of 4 trials found a drop, and both came from the same research team. A review of 7 mint trials found no clear effect overall.",
+   "grade_reason": "2 of 3 trials found a drop, and both came from the same research team. A review of 7 mint trials found no clear effect overall.",
    "safety_label": null,
    "effect_number": "Sinclair 2026, 40 people: systolic 8.48 mmHg lower than placebo (95% CI 2.73 to 14.24), diastolic 4.57 lower (0.15 to 8.98). Pooled, 7 trials of any mint: systolic -1.23 mmHg (-6.61 to 4.16). Meamarbashi 2014, one dose: 129.9 to 128.2 with peppermint, 133.0 to 120.1 on water.",
    "real_life": "In people with slightly high blood pressure, the top number went from about 130 to 122 in 20 days. On placebo it stayed at 131.",
@@ -1169,18 +1164,6 @@
      "read": "full_text",
      "finding_quote": "Systolic blood pressure as well as heart rate and breath rate were significantly changed after five minutes as compared with baseline.",
      "funding_or_coi": null
-    },
-    {
-     "pmid": null,
-     "doi": "10.1590/fst.24820",
-     "title": "Analgesic effect of ginger and peppermint on adolescent girls with primary dysmenorrhea",
-     "first_author": "Sultan S",
-     "year": 2021,
-     "journal": "Food Sci Technol",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "ginger intervention exhibited gradual betterment of 10% in symptoms of dysmenorrhea but also affected blood pressure positively",
-     "funding_or_coi": null
     }
    ],
    "counter_evidence": "A 2024 review of 7 trials of mint, menthol and spearmint found no clear drop overall.",
@@ -1204,48 +1187,37 @@
    "claim": "Period Pain",
    "type": "benefit",
    "applies_to": null,
-   "effect": "small",
-   "direction": "improves",
-   "studies": 2,
-   "studies_basis": "Counted by hand: placebo-controlled trials of peppermint capsules for period pain, both read through a 2025 review. Both found less pain. Rizk 2013 is left out because the oil was massaged into the skin. Another trial compared peppermint with a painkiller and had no placebo group, so it isn't counted.",
-   "counted_trials": [
-    {
-     "pmid": null,
-     "who": "Heshmati 2016 (from a review)",
-     "result": "benefit"
-    },
-    {
-     "pmid": null,
-     "who": "Sultan 2021 (from a review)",
-     "result": "benefit"
-    }
-   ],
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "We found no placebo-controlled trial that we could confirm used swallowed peppermint oil. Sultan 2021 used dried peppermint powder. For Heshmati 2016 we could only read other papers' descriptions, and they say \"peppermint capsules\" without saying what was inside. Masoumi 2016 used oil capsules but had no placebo group. Rizk 2013 massaged the oil into the skin.",
+   "counted_trials": [],
    "participants": null,
-   "consistency": "moderate",
+   "consistency": "low",
    "quality": "serious_concerns",
-   "grade": "C",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "Both placebo-controlled trials found less pain. But there are only two, one was rated low quality, and we couldn't see how big the relief was.",
+   "grade_reason": "The one trial of oil capsules had no placebo group. The two that beat placebo used peppermint powder, or capsules whose contents we couldn't confirm.",
    "safety_label": null,
-   "effect_number": "Heshmati 2016: pain severity lower than placebo (p < 0.05), pain duration not (p > 0.05). Sultan 2021: lower than control (p < 0.05), ginger did better. Size not given in what we could read. Masoumi 2016, 122 students analyzed, no placebo group, not counted: no clear difference in pain from mefenamic acid.",
-   "real_life": "One trial had no placebo group and compared peppermint capsules with the painkiller mefenamic acid. Students' period pain eased about equally on both, and it ended sooner with the drug.",
+   "effect_number": "No placebo-controlled result for the oil. Masoumi 2016, oil capsules, 122 students analyzed, no placebo group: no clear difference in pain from mefenamic acid. Heshmati 2016, contents unclear: pain severity lower than placebo (p < 0.05), duration not (p > 0.05). Sultan 2021, dried powder: lower than control (p < 0.05), ginger did better.",
+   "real_life": "One trial compared oil capsules with the painkiller mefenamic acid. Students' period pain eased about equally on both, and it ended sooner with the drug. Nobody got a placebo, so we can't say how much of that was the oil.",
    "groups": [
     {
-     "group": "Against placebo",
-     "finding": "Two trials found milder pain. In the better one, the pain didn't end any sooner."
+     "group": "Peppermint against placebo",
+     "finding": "Two trials found milder pain, but one used dried powder and we couldn't confirm what the other used."
     },
     {
-     "group": "Against a painkiller",
+     "group": "Oil against a painkiller",
      "finding": "In a trial with no placebo group, pain dropped about the same as with mefenamic acid, with less nausea and diarrhea. Bleeding was lighter with the drug."
     },
     {
      "group": "Against ginger",
-     "finding": "In one trial, ginger worked better."
+     "finding": "In one trial, ginger worked better than peppermint powder."
     }
    ],
-   "dose": "330 mg of peppermint 3 times a day, or three 187 mg peppermint oil capsules once a day",
+   "dose": "Tested without a placebo group: three 187 mg peppermint oil capsules once a day",
    "duration": "First 3 days of the period",
-   "plain_english": "It may make cramps milder, but the proof is thin. If ordinary painkillers upset your stomach, it could be worth a try for the first three days.",
+   "plain_english": "We can't say yet if the oil helps cramps. Peppermint in other forms has shown some promise, but that doesn't tell you what an oil capsule does. If your period pain is strong or getting worse, see a doctor.",
    "sources": [
     {
      "pmid": "41311590",
@@ -1272,7 +1244,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "One trial found ginger clearly better than peppermint.",
+   "counter_evidence": "One trial found ginger clearly better than peppermint powder.",
    "counter_sources": [
     {
      "pmid": null,
@@ -1445,9 +1417,9 @@
    "quality": "serious_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Doctors reported 1 clear case, in a man taking far more than the label said, and 1 possible case in a German study. Two trials that ran blood tests saw no liver harm, so it looks rare.",
+   "grade_reason": "Doctors reported 1 clear case, in a man taking far more than the label said, and 1 possible case in a German study, where aspirin with vitamin C was the likelier cause. Two trials that ran blood tests saw no liver harm, so it looks rare.",
    "safety_label": "Rare liver cases reported",
-   "effect_number": "Ali 2025, 1 case: AST 408 U/L, ALT 172 U/L, bilirubin normal; better within 6 weeks of stopping. Douros 2016: 1 possible case among 198 people with liver injury. Liu 1997, 110 people: no change in liver tests.",
+   "effect_number": "Ali 2025, 1 case: AST 408 U/L, ALT 172 U/L, bilirubin normal; better within 6 weeks of stopping. Douros 2016: 1 possible case among 198 people with liver injury; aspirin with vitamin C was rated probable in the same patient. Liu 1997, 110 people: no change in liver tests.",
    "real_life": "An 18-year-old man combined two peppermint oil products and took up to 9 capsules a day. His liver tests went up. They came down over the weeks after he stopped.",
    "groups": [
     {
@@ -1485,6 +1457,18 @@
      "type": "other",
      "read": "full_text",
      "finding_quote": "indicates a hepatotoxic potential for herbs such as Pelargonium sidoides, Hypericum perforatum or Mentha piperita that were rarely associated with liver injury before",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26784183",
+     "doi": "10.3390/ijms17010114",
+     "title": "Herb-Induced Liver Injury in the Berlin Case-Control Surveillance Study.",
+     "first_author": "Douros A",
+     "year": 2016,
+     "journal": "Int J Mol Sci",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "possible Metoprolol (4) Metformin (5) Mentha piperita (3)",
      "funding_or_coi": null
     },
     {
@@ -1604,7 +1588,7 @@
  ],
  "dosing": {
   "typical": "One coated capsule with about 180 to 200 mg of peppermint oil, 2 or 3 times a day. That's what most IBS trials used. Follow the label, and don't take two peppermint products at once.",
-  "timing": "Trials had people take it 15 to 60 minutes before a meal. Give it about 4 weeks. If your IBS hasn't changed by then, it probably won't.",
+  "timing": "Trials had people take it anywhere from 15 to 90 minutes before a meal. Give it about 4 weeks. If your IBS hasn't changed by then, stop.",
   "with_food": "Before food, not with it. Swallow the capsule whole. In one trial, a person who chewed theirs got heartburn.",
   "sources": [
    {
@@ -1726,7 +1710,7 @@
   },
   {
    "form": "Bottled essential oil",
-   "what_we_know": "Very concentrated, and easy to overdo. A woman thought to have swallowed a large amount ended up in a coma on a ventilator, then recovered. Uncoated oil also loosens the valve that keeps acid down.",
+   "what_we_know": "Very concentrated, and easy to overdo. A woman thought to have swallowed a large amount ended up in a coma on a ventilator, then recovered. Uncoated oil also loosens the valve that keeps acid down. Every grade here is for swallowing peppermint. We didn't grade smelling it or rubbing it on.",
    "sources": [
     {
      "pmid": "23325948",
@@ -1792,9 +1776,9 @@
   }
  ],
  "safety": {
-  "upper_limit": "We didn't find an official daily limit we could open. Most IBS trials stayed at or under 540 mg a day, and a few used 900 mg. There's no reason to go over the label.",
-  "side_effects": "Usually mild. The ones people notice are heartburn, minty burps, and a burning feeling when you poop. They're more common on the oil than on placebo. In the newest pooled review, 485 people on the oil reported 460 side effects between them, and 313 people in the comparison groups reported 137. Most of those came from one Dutch trial. In a separate 2026 trial, about 5 in 100 people got heartburn on the oil and none on the comparison drug. Swallowing a large amount can be dangerous: one woman ended up in a coma and in shock, and recovered.",
-  "interactions": "If you take antacids or other heartburn medicine, ask your pharmacist how far apart to space them. They make the stomach less acidic, and in lab tests some coated pellets lost part of their dose too early in weaker acid. We didn't find a test of this with peppermint capsules. In a study of 12 healthy people, a big dose (600 mg) raised blood levels of the blood pressure drug felodipine by about 40%, a smaller version of what grapefruit juice does. If any of your medicines come with a grapefruit warning, ask your pharmacist before you start.",
+  "upper_limit": "We didn't find an official daily limit we could open. Most IBS trials stayed at or under 540 mg a day. A few went higher, up to about 1,100 mg. There's no reason to go over the label.",
+  "side_effects": "Usually mild. The ones people notice are heartburn, minty burps, and a burning feeling when you poop. They're more common on the oil. In a 2022 review of 10 trials, people taking it were about 1.6 times as likely to have a side effect as people on placebo. In a 2026 trial, about 5 in 100 people got heartburn on the oil and none on the comparison drug. Swallowing a large amount can be dangerous: one woman ended up in a coma and in shock, and recovered.",
+  "interactions": "If you take antacids or other heartburn medicine, ask your pharmacist how far apart to space them. They make the stomach less acidic, which might open the coating too soon. This is a precaution: we didn't find a test of it with peppermint capsules. It comes from lab tests of a different coated medicine, omeprazole, where some brands lost part of their dose early in weaker acid. In a study of 12 healthy people, a big dose (600 mg) raised blood levels of the blood pressure drug felodipine by about 40%, a smaller version of what grapefruit juice does. If any of your medicines come with a grapefruit warning, ask your pharmacist before you start.",
   "talk_to_clinician_first": "Get new belly pain checked before you treat it yourself. Skip peppermint oil, or ask a doctor first, if you have acid reflux, a hiatal hernia or kidney stones. The same goes for gallstones or bile duct problems, because the oil stopped the gallbladder from emptying in a small study. Ask first if you have liver disease. Pregnant or breastfeeding: ask your doctor or midwife first. Children: talk to the child's doctor before giving it. In the largest trial, ages 8 to 18, it didn't beat placebo. Peanut or soy allergy: check the ingredients, because some capsules contain peanut oil.",
   "sources": [
    {
@@ -1940,18 +1924,6 @@
     "read": "abstract",
     "finding_quote": "Arachis (peanut) oil is contained within one frequently prescribed peppermint formulation: Colpermin.",
     "funding_or_coi": null
-   },
-   {
-    "pmid": "42572206",
-    "doi": "10.1002/ptr.70421",
-    "title": "Systematic Review and Meta-Analysis: Plant-Based Therapy for Irritable Bowel Syndrome.",
-    "first_author": "Meyer A",
-    "year": 2026,
-    "journal": "Phytother Res",
-    "type": "meta-analysis",
-    "read": "full_text",
-    "finding_quote": "with 460 adverse events reported by 485 patients in the intervention group and 137 in 313 patients in the control group",
-    "funding_or_coi": "Authors declare no conflicts of interest"
    },
    {
     "pmid": "43189258",
@@ -2109,21 +2081,23 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "SAFETY: the official European and UK pages (EMA herbal monograph, NHS) and the U.S. NCCIH page were blocked here. Search previews suggest an age limit and a 2-hour gap from indigestion medicines. Neither number is on the page. Someone with access should check and add them.",
+  "SAFETY: the official pages (EMA herbal monograph, NHS, NCCIH) and the capsule leaflets were blocked here. Search previews of the New Zealand Colpermin leaflet (medsafe.govt.nz/consumers/cmi/c/colpermin.pdf) say to take it at least 2 hours before or after indigestion medicines, and previews of the UK and Irish leaflets say not to take them at the same time. The NHS preview gives an age limit. None of these numbers is on the page. Someone with access should open them and add them.",
   "SAFETY: the antacid advice rests on lab tests of coated omeprazole pellets (Mohylyuk 2021) and on evidence that antacids and lansoprazole make the stomach less acidic (Derendorf 2005), not on a test of peppermint capsules. In 12 volunteers, omeprazole didn't change uptake of one other coated drug (Kees 2012), so it depends on the product.",
   "SAFETY: the page says to ask a doctor first with gallstones. That rests on Goerg 2003 (gallbladder emptying blocked in 12 healthy people), not on a trial in people with gallstones.",
-  "Ingrosso 2022 is the deciding IBS review and could be read only as an abstract. Its very low rating is what makes the quality serious_concerns, which holds IBS Symptoms and Abdominal Pain at C. The reviewer agreed.",
-  "IBS Symptoms has no line in the cut-off table. The size was judged by the share of people who improved (about 63% more than control), which is past the 20% line.",
+  "Ingrosso 2022, the deciding IBS review, could be read only as an abstract. Its very low rating is what holds IBS Symptoms and Abdominal Pain at C.",
+  "IBS Symptoms stays moderate: 35% fewer people failed to improve (Ingrosso 2022) and 63% more improved (Meyer 2026), clearly past the 20% line. Abdominal Pain is small: 24% fewer (range 7 to 38%) only just passes it, and the best adult trials missed their main goals. Both sizes could be argued.",
   "Mosaffa-Jahromi 2016: 52.5% symptom-free on peppermint oil and 35% on placebo, 40 per group. The abstract gives no direct test of those two groups. Counted as none.",
   "Dehury 2022: only the abstract was read. It says both scores fell compared with placebo, without numbers.",
   "Tayarani-Najaran 2013: the nausea table and the text contradict each other, and the oil analysis looks more like spearmint. Counted as split.",
-  "Sultan 2021 gives 150 girls in its abstract, while the 2024 and 2025 reviews list 30 per group, so Blood Pressure and Period Pain have no total.",
+  "Period Pain went from C to D. Sultan 2021 used dried powder (table in the 2024 blood pressure review). Heshmati 2016 is described only as \"peppermint capsules, 330 mg\". If its full text shows they held the oil, the row becomes one counted trial and could go back to C.",
   "Endurance: a thesis by the same author as Miranda Neto 2023 extends that trial to 40 runners (104.0 vs 95.5 minutes, p = 0.011). It has no DOI and isn't on the page. The D stands: 4 of 5 trials found nothing.",
   "Meamarbashi 2014 also reports better grip, jumps and reaction time in 30 students after one dose. No rows were added: one unblinded trial with comparisons mostly inside each group.",
   "The 2026 trial of peppermint oil alone for functional dyspepsia (10.1016/s0016-5107(26)04344-0) is known only by title. When its result can be read, the Indigestion row needs a new grade.",
-  "Side effects: 368 of the 460 reports on the oil and 100 of the 137 in the comparison groups come from Weerts 2020, which had two oil groups. These are reports, not people.",
+  "Side effects: the newest review (Meyer 2026) counts 460 reports among 485 people on the oil and 137 among 313 in the comparison groups. These are reports, not people, and 368 and 100 of them come from Weerts 2020, which had two oil groups. Left off the page because it reads as if nearly everyone had one.",
   "Ismaiel 2026 (network review of 29 IBS trials) was read only as an abstract, because its journal site was blocked. It ranks small-intestine release peppermint oil second for easing anxiety. No Anxiety row was added, because the abstract gives no number for it.",
-  "Scite check pending. DOIs were checked with OpenAlex instead, and none was flagged as retracted."
+  "DOIs were checked with OpenAlex, and none was flagged as retracted.",
+  "PMS Symptoms is moderate on one trial of 50 students whose groups started 7 points apart (30.3 and 23.2). Small could be argued. The letter is C either way.",
+  "Nausea: the drops and ice were made with peppermint oil or mint extract, and the summaries don't always say which. The row says drops and ice, not coated capsules."
  ],
  "search_log": [
   {

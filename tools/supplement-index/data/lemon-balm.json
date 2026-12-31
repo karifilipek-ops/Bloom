@@ -823,7 +823,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "none found after searching: (Melissa officinalis OR lemon balm) AND (depression OR depressive) AND (randomized OR placebo), in PubMed; (\"lemon balm\" OR \"Melissa officinalis\") AND (depression OR depressive OR \"major depressive disorder\") AND (randomized OR randomized OR placebo), in OpenAlex.",
+   "counter_evidence": "none found after searching: (Melissa officinalis OR lemon balm) AND (depression OR depressive) AND (randomized OR placebo), in PubMed; (\"lemon balm\" OR \"Melissa officinalis\") AND (depression OR depressive) AND (\"clinical trial\" OR \"double-blind\"), in OpenAlex.",
    "counter_sources": []
   },
   {
@@ -2367,7 +2367,7 @@
  "dosing": {
   "typical": "400 to 1000 mg a day of extract or leaf, split into two doses, covers many of the sleep, mood and premenstrual trials. Trials of plain leaf powder went up to 3000 mg a day.",
   "timing": "For sleep, trials gave it 30 to 60 minutes before bed. For calm, single doses were tested 1 to 6 hours after taking them, and some people felt less alert after 600 mg or more.",
-  "with_food": "Nothing says you need food with it. One trial gave it after meals and another let people take it with or without. In a study of 11 people, a meal slowed how fast an extract's main compound reached the blood, and more of it seemed to get in, but that varied a lot between people.",
+  "with_food": "You don't seem to need food with it. One trial gave it after meals and another let people take it with or without. In a study of 11 people, a meal slowed how fast an extract's main compound reached the blood, and more of it seemed to get in, but that varied a lot between people.",
   "sources": [
    {
     "pmid": "37927585",

@@ -209,5 +209,155 @@
   "clarity": 9,
   "organization": 9,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Dose is now 320 mg a day of extract, or 400 mg a day of oil. Table 1 of the paper gives 200 mg of oil in each 500 mg capsule, two a day.",
+   "evidence_pmids": [
+    "32620155"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Dose uses the reviewer's text: 100 mg a day of oil in a 400 mg capsule. All other doses were checked too: each now names the extract or oil, the VISPO form gives both oil amounts, and dosing says to go by the extract or oil weight, not the capsule.",
+   "evidence_pmids": [
+    "38021422",
+    "32620155",
+    "41652806"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Same correction as Hair Growth.",
+   "evidence_pmids": [
+    "38021422"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "The text now says the 9 trials that could be pooled.",
+   "evidence_pmids": [
+    "38164033"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Quality is good. The authors rate the main comparison high certainty. The letter stays C because the effect is trivial.",
+   "evidence_pmids": [
+    "38164033"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "The gain is shown against the loss on placebo, with the 70% and 65% self-ratings from the paper's Table 10. The thickness and shedding ratings, which point opposite ways, are in unsure.",
+   "evidence_pmids": [
+    "41652806"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "partly",
+   "what": "The 264-person trial replaces the 10-man pilot, and the 80-person trial is added. We changed one thing in the suggested text: the 264 people were split between a capsule and a drink, so we say capsule or drink (+8.26 and +7.85 hairs).",
+   "evidence_pmids": [
+    "43197375",
+    "39911983"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Rhodes 1993 is out of the text and the sources. Marks 2001 (a blend) is added for DHT inside the prostate.",
+   "evidence_pmids": [
+    "8381228",
+    "11337315"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "The FDA report signal for liver and bile problems is in the row, with the limit that reports can't show cause.",
+   "evidence_pmids": [
+    "42480876"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "partly",
+   "what": "The reassuring line is gone and the caution is in the row. We used our own wording because the suggested text left out how weak the source is. The side note now gives the very low certainty.",
+   "evidence_pmids": [
+    "41507085",
+    "42751554"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "Both sides are in the myth now: hair and DHT favor finasteride, prostate symptoms came out level. The prostate size myth says the same.",
+   "evidence_pmids": [
+    "8876706"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "The basis line names the nine pooled trials and 1,681 men.",
+   "evidence_pmids": [
+    "38164033"
+   ]
+  },
+  {
+   "id": "F13",
+   "action": "fixed",
+   "what": "The kind of forum is named in side effects.",
+   "evidence_pmids": [
+    "41507085"
+   ]
+  },
+  {
+   "id": "Urinary Symptoms",
+   "action": "disputed",
+   "what": "Same letter. The count stays 19, the number of single-ingredient trials the Cochrane review lists. The page says 9 of them make up the main result.",
+   "evidence_pmids": [
+    "38164033",
+    "37345871"
+   ]
+  },
+  {
+   "id": "Erectile Function",
+   "action": "disputed",
+   "what": "Same letter. The count stays 7: Rao 2026 is a placebo trial that reports an erection score (doi 10.4236/fns.2026.173021). Without it the count is 6 and the grade is still D.",
+   "evidence_pmids": [
+    "42751554"
+   ]
+  },
+  {
+   "id": "Liver Injury",
+   "action": "fixed",
+   "what": "The count is now 4. The two enriched oil trials also ran liver blood tests and found no change. Still Caution.",
+   "evidence_pmids": [
+    "32620155",
+    "38021422",
+    "23063633",
+    "18534327"
+   ]
+  },
+  {
+   "id": "Blood Test Errors",
+   "action": "disputed",
+   "what": "Stays Likely Safe with 3 trials, as the reviewer advises. Ye 2019 measured PSA but its abstract gives no result.",
+   "evidence_pmids": [
+    "30880074",
+    "23253958",
+    "16467543",
+    "32620155"
+   ]
+  }
+ ]
 }
