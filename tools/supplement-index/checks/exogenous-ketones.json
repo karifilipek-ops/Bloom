@@ -418,5 +418,228 @@
    "matters": false
   }
  ],
- "grades": "all hold"
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "C1",
+   "verdict": "confirmed",
+   "why": "McClure 2025 abstract: 20 people, no difference in thinking tests. The list now holds 34 trials: 9 helped, 10 split, 15 none.",
+   "evidence_pmids": [
+    "40035490"
+   ]
+  },
+  {
+   "id": "C2",
+   "verdict": "confirmed",
+   "why": "The list adds up to 981 people, with one trial giving no number.",
+   "evidence_pmids": [
+    "39190580",
+    "40035490"
+   ]
+  },
+  {
+   "id": "C3",
+   "verdict": "confirmed",
+   "why": "16 men were analyzed in McClure 2024; McClure 2025 is listed as none.",
+   "evidence_pmids": [
+    "39190580",
+    "40035490"
+   ]
+  },
+  {
+   "id": "C4",
+   "verdict": "confirmed",
+   "why": "Salt trials: 3 null, 2 split. All opened as abstracts.",
+   "evidence_pmids": [
+    "39575959",
+    "36248655",
+    "40035490"
+   ]
+  },
+  {
+   "id": "C5",
+   "verdict": "confirmed",
+   "why": "Type 1 diabetes and SGLT2 drugs open the first safety line. The review supports it as a precaution under a doctor, which is what the line says.",
+   "evidence_pmids": [
+    "40043832"
+   ]
+  },
+  {
+   "id": "C6",
+   "verdict": "confirmed",
+   "why": "In the data. The drugs are also used for heart failure.",
+   "evidence_pmids": [
+    "40139871"
+   ]
+  },
+  {
+   "id": "C7",
+   "verdict": "confirmed",
+   "why": "20 people with heart failure, one ester drink, 10 on SGLT2 drugs, no serious events, type 1 left out.",
+   "evidence_pmids": [
+    "40139871"
+   ]
+  },
+  {
+   "id": "C8",
+   "verdict": "confirmed",
+   "why": "18 people with type 2 diabetes, one drink on an empty stomach, no drop.",
+   "evidence_pmids": [
+    "37991451"
+   ]
+  },
+  {
+   "id": "C9",
+   "verdict": "confirmed",
+   "why": "43 trials, 586 people, randomized and not, confirmed in the abstract. I could not open the full text, so 36 of 58 and 33 rest on the reviewer and the fixer.",
+   "evidence_pmids": [
+    "35380602"
+   ]
+  },
+  {
+   "id": "C10",
+   "verdict": "confirmed",
+   "why": "The pooled gain is for esters only.",
+   "evidence_pmids": [
+    "42063954"
+   ]
+  },
+  {
+   "id": "C11",
+   "verdict": "confirmed",
+   "why": "The drink is a lactate and butanediol ester.",
+   "evidence_pmids": [
+    "43119525"
+   ]
+  },
+  {
+   "id": "C12",
+   "verdict": "confirmed",
+   "why": "Field filled as the paper declares.",
+   "evidence_pmids": [
+    "39190580"
+   ]
+  },
+  {
+   "id": "C13",
+   "verdict": "confirmed",
+   "why": "PubMed does not list it as a systematic review.",
+   "evidence_pmids": [
+    "36214993"
+   ]
+  },
+  {
+   "id": "F1",
+   "verdict": "confirmed",
+   "why": "Fixed in the data. See C1 to C3.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F2",
+   "verdict": "confirmed",
+   "why": "Fixed in the data. See C4.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F3",
+   "verdict": "confirmed",
+   "why": "Fixed in the data. See C5 to C7.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F4",
+   "verdict": "confirmed",
+   "why": "Fixed in the data. See C8.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F5",
+   "verdict": "confirmed",
+   "why": "Fixed in the data. See C9.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F7",
+   "verdict": "confirmed",
+   "why": "Fixed in the data. See C10.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F8",
+   "verdict": "confirmed",
+   "why": "Fixed in the data. See C11.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F9",
+   "verdict": "confirmed",
+   "why": "Fixed in the data. See C12.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F10",
+   "verdict": "confirmed",
+   "why": "Fixed in the data. See C13.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F6",
+   "verdict": "partly",
+   "why": "The wording is honest: a 2017 paper about 2017, nothing about today, check the current list. The WADA page was empty again and UCI and USADA are blocked, so 2027 status stays open.",
+   "evidence_pmids": [
+    "29109686"
+   ]
+  },
+  {
+   "id": "F11",
+   "verdict": "confirmed",
+   "why": "Now reads mostly healthy people.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "blind: Sleep Quality D",
+   "verdict": "refused",
+   "why": "C holds. The reviewer's sixth trial was a 5-man subgroup. A real sixth trial turned up (S1): now 1 better, 2 split, 3 none, which is mixed with low consistency.",
+   "evidence_pmids": [
+    "42937137",
+    "42841497"
+   ]
+  },
+  {
+   "id": "S1",
+   "verdict": "confirmed",
+   "why": "New: a missed 7-week ester trial with sleep lab nights, 24 men. REM sleep held up, sleep efficiency and rated sleep did not differ. Added as split. It may share men with Robberechts 2026, which is not counted for sleep.",
+   "evidence_pmids": [
+    "42841497"
+   ]
+  },
+  {
+   "id": "S2",
+   "verdict": "confirmed",
+   "why": "New: the search log said no harm case existed. One does: type 2 diabetes, no SGLT2 drug, long fasts, keto diet and an ester three times a day, pH 6.81, two days in intensive care. Side effects and the clinician line now cover it. The SGLT2 warning is now called a precaution, because no such case was found.",
+   "evidence_pmids": [
+    "34295588",
+    "40043832"
+   ]
+  },
+  {
+   "id": "S3",
+   "verdict": "confirmed",
+   "why": "Form named where it was missing: Power Output, Body Fat, Migraines, Appetite, low oxygen group and the pooled figures. The low oxygen group had also left out a helpful trial and a split one.",
+   "evidence_pmids": [
+    "32407242",
+    "34503629",
+    "42560222",
+    "36714318"
+   ]
+  },
+  {
+   "id": "S4",
+   "verdict": "confirmed",
+   "why": "Three of four authors of the belly fat trial worked at Osaka Gas. Field filled in all three rows.",
+   "evidence_pmids": [
+    "37121721"
+   ]
+  }
+ ]
 }
