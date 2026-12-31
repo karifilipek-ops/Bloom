@@ -28,6 +28,7 @@ html.mb-on .bm-acct { display: none !important; }               /* account lives
 .mb-title { font-family: var(--vt-native); font-size: 38px; letter-spacing: .03em; line-height: 1.05; margin: 10px 0 18px; text-shadow: var(--px-drop); font-weight: 400; }
 .mb-titlerow { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .mb-titlerow .mb-title { margin-bottom: 14px; }
+.wt-member .mb-titlerow .mb-title { margin: 4px 0 8px; }      /* the Logbook */
 .mb-sec { font-family: var(--vt-native); font-size: 23.5px; letter-spacing: .105em; text-transform: uppercase; margin: 22px 0 10px; font-weight: 400; }
 html body main .mb-page :is(h2, .mb-k, .mb-sec) { text-shadow: none; }
 .mb-sechead { display: flex; align-items: baseline; justify-content: space-between; }
@@ -134,7 +135,7 @@ svg.mb-lic { flex: none; display: block; }
 .mb-name { display: inline-flex; flex-direction: column; align-items: center; gap: 8px; max-width: 100%; margin: 6px 0 0; font-family: var(--vt-native); color: var(--mb-ink); text-decoration: none; font-weight: 400; }
 .pf-nametext { max-width: 100%; font-size: 32px; line-height: 1; letter-spacing: .05em; margin-right: -.05em; overflow-wrap: anywhere; }
 .pf-editchar { display: inline-flex; align-items: center; gap: 7px; font-size: 21px; line-height: 1; letter-spacing: .03em; }
-.pf-editchar svg { position: relative; top: 1px; color: var(--mb-ink); }
+#profile .pf-editchar svg.mb-lic { position: relative; top: 1px; color: var(--mb-ink); }
 .mb-name:active .pf-editchar { transform: translateY(1px); }      /* the press */
 .pf-editchar > span { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .mb-welcome { font-family: var(--vt-native); font-size: 34px; letter-spacing: .06em; margin: 8px 0 0; font-weight: 400; text-shadow: var(--px-drop); }

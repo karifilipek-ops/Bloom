@@ -964,7 +964,7 @@ const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
     // the person's own calendar day decides 'today', so each zone's seeds are computed in that zone
     const zoneISO = (tz, ms) => new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(ms);
     const zoneDay = (tz, k) => { const [y, mo, d] = zoneISO(tz, Date.now()).split("-").map(Number); return new Date(Date.UTC(y, mo - 1, d - k)).toISOString().slice(0, 10); };
-    const zoneLabel = (tz, ms) => new Intl.DateTimeFormat("en-US", { timeZone: tz, month: "short", day: "numeric" }).format(ms);
+    const zoneLabel = (tz, ms) => new Intl.DateTimeFormat("en-US", { timeZone: tz, month: "short", day: "numeric", year: zoneISO(tz, ms).slice(0, 4) !== zoneISO(tz, Date.now()).slice(0, 4) ? "numeric" : undefined }).format(ms);   // last year's dates carry their year (New Year comes to Kiritimati first)
     const wrow = (date, w) => ({ id: "tz-" + date, user_id: "U", logged_on: date, weight: w, unit: "lb", note: null, tags: [], updated_at: new Date().toISOString() });
     const now = new Date(), U = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - 3);
     const T1 = U + 5 * 3600000, T2 = U + 11 * 3600000;   // 05:00 and 11:00 UTC, three days ago: different days in some zones
