@@ -224,6 +224,14 @@
 
   var room = null;
   function dropRoom() { if (room) { room.destroy(); room = null; } }
+  // Signed out: the same room, with the first character in it, over the sign-in box. It walks about and answers a tap, as a member's does.
+  var guest = null;
+  function dropGuest() { if (guest) { guest.destroy(); guest = null; } }
+  function guestRoom() {
+    var box = root.querySelector(":scope > .pf-signin"); if (!box) return;
+    if (!guest) { guest = window.BMRoom.mount(window.BMCharacters.normalize({})); guest.el.classList.add("pf-guest"); }
+    if (guest.el.nextElementSibling !== box) root.insertBefore(guest.el, box);
+  }
   function name() { return prof.display_name || A.firstName() || "You"; }
 
   // ---------- render ----------
@@ -231,9 +239,10 @@
   function draw0() {
     if (!(M.holding && M.holding(root))) P.setBusy(root, false);   // loading() marks it busy again
     if (state !== "ready" || !A || !A.enabled || !A.user()) dropRoom();
+    if (A && (!A.enabled || A.user())) dropGuest();
     if (!A || !A.enabled) { M.unshell(); return P.notAvailable(root); }
     if (!A.known()) return P.loading(root);
-    if (!A.user()) { M.unshell(); return P.signInPanel(root, A, "Sign in to see your profile"); }
+    if (!A.user()) { M.unshell(); P.signInPanel(root, A, "Sign in to make it yours"); return guestRoom(); }
     if (state === "invite" || state === "inviteerr") return M.inviteOnly(root, state === "inviteerr", A);
     if (state === "loading") return P.loading(root, "Loading your profile");   // the tabs wait for the membership answer
     M.shell(A, { tab: "profile", back: VIEW === "privacy" ? "/profile/?view=settings" : VIEW ? "/profile/" : null });

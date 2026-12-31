@@ -128,19 +128,20 @@
             <div class="goal-diff" id="g-diff"></div>
           </div>
         </div>
-        <p class="goal-foot">Estimates based on your TDEE.</p>
         <div class="callout callout-tip callout-warn" id="g-tip" hidden></div>
         <div class="callout" id="g-note" hidden>
           <strong style="font-weight:600">Important note:</strong> My calculator offers an estimate based off standard formula, please remember extreme calorie restriction can do much more harm than good. For some smaller, less active individuals the suggested intake may calculate to below 1,200 calories. Intake lower than this likely won't provide essential nutrients your body needs, risk of muscle loss, other health concerns, and is not recommended. Always consult a registered dietitian before making major dietary adjustments.
         </div>
 
         <h2 class="bd-h">Where your calories go</h2>
-        <div class="stats bd-stats">
-          <div class="stat"><div class="k">LBM <button class="info" type="button" aria-expanded="false" aria-controls="i-lbm" aria-label="What is LBM?">?</button><div class="info-pop" id="i-lbm" role="note" hidden><b>Lean body mass.</b> Everything you weigh that isn&rsquo;t fat: muscle, bone, organs and water.</div></div><div class="v" id="r-lbm"></div><div class="s">Lean body mass</div></div>
-          <div class="stat"><div class="k">BMR <button class="info" type="button" aria-expanded="false" aria-controls="i-bmr" aria-label="What is BMR?">?</button><div class="info-pop" id="i-bmr" role="note" hidden><b>Basal metabolic rate.</b> The calories your body burns at complete rest, just keeping you alive. Roughly what you&rsquo;d burn lying in bed all day.</div></div><div class="v" id="r-bmr"></div><div class="s">Burned at rest</div></div>
+        <div class="sum">
+          <div class="sum-row"><div class="k">BMR <small>(basal metabolic rate)</small> <button class="info" type="button" aria-expanded="false" aria-controls="i-bmr" aria-label="What is BMR?">?</button><div class="info-pop" id="i-bmr" role="note" hidden><b>Basal metabolic rate.</b> The calories your body burns at complete rest, just keeping you alive. Roughly what you&rsquo;d burn lying in bed all day.</div></div><div class="v"><span class="sr-only" id="r-bmr"></span><span id="r-s0" aria-hidden="true"></span></div><i id="r-b0"></i></div>
+          <div class="sum-row"><div class="k">NEAT <small>(steps and daily movement)</small></div><div class="v" id="r-s1"></div><i id="r-b1"></i></div>
+          <div class="sum-row"><div class="k">TEF <small>(digesting food)</small></div><div class="v" id="r-s2"></div><i id="r-b2"></i></div>
+          <div class="sum-row"><div class="k">EAT <small>(exercise)</small></div><div class="v" id="r-s3"></div><i id="r-b3"></i></div>
+          <div class="sum-row sum-all"><div class="k">TDEE <small>(your whole day)</small></div><div class="v" id="r-s4"></div><i style="--w:100%"></i></div>
         </div>
-        <div class="stack" id="r-stack"></div>
-        <div class="legend" id="r-legend" style="flex-direction:column;align-items:flex-start"></div>
+        <div class="sum-lean">Worked out from <span class="v" id="r-lbm"></span> of lean mass <button class="info" type="button" aria-expanded="false" aria-controls="i-lbm" aria-label="What is LBM?">?</button><div class="info-pop" id="i-lbm" role="note" hidden><b>Lean body mass.</b> Everything you weigh that isn&rsquo;t fat: muscle, bone, organs and water.</div></div>
 
         <details class="more">
           <summary>Compare activity levels</summary>
@@ -153,7 +154,7 @@
           </div>
         </details>
         <a class="next-card" href="/protein-calculator-1/">
-          <div class="next-k">Next up:</div>
+          <div class="next-k">Next up</div>
           <span class="btn next-btn">Get my protein target &gt;</span>
         </a>
       </div>
@@ -164,8 +165,8 @@
       <p class="learn-sub">TDEE = Total Daily Energy Expenditure<br>(aka where you burn calories in a day)</p>
 
       <div class="tdee-fig" role="img" aria-label="TDEE equals BMR plus NEAT plus TEF plus EAT. A typical split: BMR about 65%, NEAT about 20%, TEF about 10%, exercise about 5%.">
-        <div class="tf-eq"><span class="tf-total">TDEE</span> <span class="tf-plus">=</span> <span class="tf-chip" style="background:#9d91be;color:#242424">BMR</span> <span class="tf-plus">+</span> <span class="tf-chip" style="background:#e9e6f3;color:#242424">NEAT</span> <span class="tf-plus">+</span> <span class="tf-chip" style="background:#e2e2e8;color:#242424">TEF</span> <span class="tf-plus">+</span> <span class="tf-chip" style="background:#242424;color:#fff">EAT</span></div>
-        <div class="tf-bar"><div style="flex:65;background:#9d91be;color:#242424"><b>BMR</b><span>~65%</span></div><div style="flex:20;background:#e9e6f3;color:#242424"><b>NEAT</b><span>~20%</span></div><div style="flex:10;background:#e2e2e8;color:#242424"><b>TEF</b><span>~10%</span></div><div style="flex:5;background:#242424;color:#fff"><b>EAT</b><span>~5%</span></div></div>
+        <div class="tf-eq"><span class="tf-total">TDEE</span> <span class="tf-plus">=</span> <span class="tf-chip" style="background:#8c80dc;color:#1d1b2e">BMR</span> <span class="tf-plus">+</span> <span class="tf-chip" style="background:#bcb2f6;color:#1d1b2e">NEAT</span> <span class="tf-plus">+</span> <span class="tf-chip" style="background:#dedafb;color:#1d1b2e">TEF</span> <span class="tf-plus">+</span> <span class="tf-chip" style="background:#4d5170;color:#fff">EAT</span></div>
+        <div class="tf-bar"><div style="flex:65;background:#8c80dc;color:#1d1b2e"><b>BMR</b><span>~65%</span></div><div style="flex:20;background:#bcb2f6;color:#1d1b2e"><b>NEAT</b><span>~20%</span></div><div style="flex:10;background:#dedafb;color:#1d1b2e"><b>TEF</b><span>~10%</span></div><div style="flex:5;background:#4d5170;color:#fff"><b>EAT</b><span>~5%</span></div></div>
         <p class="tf-cap">* A typical day. Your own split is in your results above.</p>
       </div>
 
@@ -173,22 +174,22 @@
       <summary>See what each part means</summary>
       <div class="parts">
         <div class="part">
-          <div class="part-top"><i style="background:#9d91be"></i><span class="part-k">BMR</span><span class="part-share">~65%</span></div>
+          <div class="part-top"><i style="background:#8c80dc"></i><span class="part-k">BMR</span><span class="part-share">~65%</span></div>
           <div class="part-name">Basal metabolic rate</div>
           <p>Your BMR is what your body burns at complete rest, just keeping your heart beating, lungs breathing and brain running 24/7. It&rsquo;s about 65% of your day, and it&rsquo;s the part certain conditions can suppress (hypothyroidism can lower it 5&ndash;15%).</p>
         </div>
         <div class="part">
-          <div class="part-top"><i style="background:#e9e6f3"></i><span class="part-k">NEAT</span><span class="part-share">Varies</span></div>
+          <div class="part-top"><i style="background:#bcb2f6"></i><span class="part-k">NEAT</span><span class="part-share">Varies</span></div>
           <div class="part-name">Non-exercise activity thermogenesis</div>
           <p>NEAT is everything you burn moving that isn&rsquo;t a workout: steps, fidgeting, standing instead of sitting. Depending on your lifestyle it&rsquo;s your smallest chunk or your second biggest, and it&rsquo;s one of the best places to burn more.</p>
         </div>
         <div class="part">
-          <div class="part-top"><i style="background:#e2e2e8"></i><span class="part-k">TEF</span><span class="part-share">10&ndash;15%</span></div>
+          <div class="part-top"><i style="background:#dedafb"></i><span class="part-k">TEF</span><span class="part-share">10&ndash;15%</span></div>
           <div class="part-name">Thermic effect of food</div>
           <p>TEF is what you burn digesting food: about 10&ndash;15% of your TDEE, the 3rd biggest chunk. My calculator uses 10%. Pretty cool, huh? Protein costs the most to digest (eat 100 calories, burn 20&ndash;30), fat the least (about 0&ndash;3).</p>
         </div>
         <div class="part">
-          <div class="part-top"><i style="background:#242424"></i><span class="part-k">EAT</span><span class="part-share">~5%</span></div>
+          <div class="part-top"><i style="background:#4d5170"></i><span class="part-k">EAT</span><span class="part-share">~5%</span></div>
           <div class="part-name">Exercise activity thermogenesis</div>
           <p>EAT is what you burn in actual workouts. Shockingly, for most people it&rsquo;s the smallest part, about 5% of TDEE.</p>
         </div>
@@ -199,7 +200,6 @@
 
     <section class="learn faq" aria-labelledby="faq-h">
       <h2 class="learn-h" id="faq-h">TDEE FAQ</h2>
-      <p class="learn-sub">Tap a question to open it.</p>
       <details>
         <summary>Is TDEE the same as maintenance calories?</summary>
         <div class="body">
@@ -524,16 +524,16 @@
 
         // Breakdown: each part's share of that total.
         var parts = [["BMR", bmr, "#9d91be", "#242424"], ["NEAT", neat, "#e9e6f3", "#242424"], ["TEF", tdee * TEF, "#e2e2e8", "#242424"], ["EAT", eat, "#242424", "#e9e6f3"]];
-        parts.forEach(function (p) { p[1] = Math.round(p[1] / tdee * 100); });
-        parts[0][1] += 100 - parts.reduce(function (t, p) { return t + p[1]; }, 0);   // keep total at 100%
-        var NAMES = { BMR: "Basal metabolic rate", NEAT: "Steps & daily movement", TEF: "Digesting food", EAT: "Exercise" };
-        document.getElementById("r-stack").innerHTML = parts.filter(function (p) { return p[1] > 0.05; }).map(function (p) {
-          return '<div style="flex:' + p[1] + ' 1 0;min-width:max-content;padding:0 6px;background:' + p[2] + ';color:' + p[3] + '" title="' + p[0] + ': ' + Math.round(p[1]) + '%">' +
-            Math.round(p[1]) + "%</div>";
-        }).join("");
-        document.getElementById("r-legend").innerHTML = parts.map(function (p) {
-          return '<span><i style="background:' + p[2] + '"></i><strong style="font-weight:600">' + p[0] + " " + Math.round(p[1]) + "%</strong> · " + NAMES[p[0]] + "</span>";
-        }).join("");
+        // whole calories that add up to the total shown: digesting food, an estimate itself, takes the rounding
+        var cals = parts.map(function (p) { return Math.round(p[1]); }), all = Math.round(tdee), from = 0;
+        cals[2] = all - cals[0] - cals[1] - cals[3];
+        cals.forEach(function (c, i) {
+          var bar = document.getElementById("r-b" + i);
+          document.getElementById("r-s" + i).textContent = B.fmt(c);
+          bar.style.setProperty("--x", from / all * 100 + "%"); bar.style.setProperty("--w", c / all * 100 + "%");
+          from += c;
+        });
+        document.getElementById("r-s4").textContent = B.fmt(all);
 
         document.getElementById("r-lbm").textContent = B.fmt(lbm) + (u === "metric" ? " kg" : " lb");
         document.getElementById("r-bmr").textContent = B.fmt(bmr) + " cal";

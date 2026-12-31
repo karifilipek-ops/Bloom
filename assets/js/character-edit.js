@@ -71,8 +71,6 @@
     var html = '<h1 class="pf-title mb-title">Edit character</h1>' +
       (restored ? '<div class="mb-logged pf-restore" role="status"><span>' + COPY.restored + '</span><button type="button" data-act="discard">' + COPY.discard + "</button></div>" : "") +
       '<div class="pf-stage" id="pf-avatar"></div>' +
-      '<label class="pf-label" for="pf-name">Display name</label>' +
-      '<input class="pf-text" id="pf-name" maxlength="40" autocomplete="nickname" placeholder="' + esc(A.firstName() || "Your name") + '">' +
       '<div class="pf-label" id="pf-g-char">Character</div><div class="pf-picks" role="radiogroup" aria-labelledby="pf-g-char">';
     C.list.forEach(function (id) {
       html += '<button type="button" class="pf-pick" role="radio" aria-checked="false" tabindex="-1" data-char="' + id + '"><span class="pf-pick-art" data-art="' + id + '"></span><span>' + esc(C.defs[id].name) + "</span></button>";
@@ -88,12 +86,11 @@
       html += "</div>";
     });
     // clothing: one slot each; items come from assets/js/character-items.js
-    html += '<div class="pf-label">Clothing</div><div class="pf-slots">';
-    C.SLOTS.forEach(function (slot) {
+    var slots = C.SLOTS.filter(function (slot) { return C.itemsFor(spec.id, slot).length; });      // a slot shows once there is something to wear in it
+    if (slots.length) html += '<div class="pf-label">Clothing</div><div class="pf-slots">';
+    slots.forEach(function (slot) {
       var items = C.itemsFor(spec.id, slot), name = slot.charAt(0).toUpperCase() + slot.slice(1);
-      if (!items.length) {
-        html += '<div class="pf-slot pf-slot-empty"><b>' + name + "</b><span>Coming soon</span></div>";
-      } else {
+      {
         html += '<div class="pf-slot"><b aria-hidden="true">' + name + '</b><div class="pf-chips" role="radiogroup" aria-label="' + name + '">' +
           '<button type="button" class="pf-chip" role="radio" aria-checked="false" tabindex="-1" data-slot="' + slot + '" data-val="">None</button>' +
           items.map(function (it) {
@@ -101,7 +98,9 @@
           }).join("") + "</div></div>";
       }
     });
-    html += "</div>" +
+    html += (slots.length ? "</div>" : "") +
+      '<label class="pf-label" for="pf-name">Display name</label>' +
+      '<input class="pf-text" id="pf-name" maxlength="40" autocomplete="nickname" placeholder="' + esc(A.firstName() || "Your name") + '">' +
       '<p class="pf-dirty" role="status"></p>' +
       '<button type="button" class="btn pf-log" data-act="save"' + (saving ? " disabled" : "") + ">" + (saving ? "Saving&hellip;" : "Save profile") + "</button>" +
       '<p class="pf-err" role="alert" hidden></p>';

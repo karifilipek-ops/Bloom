@@ -166,8 +166,10 @@ const PAGES = {
         await pick(p, "sex", sex); await write(p, "weight", String(w)); await slide(p, "bf", bf); await slide(p, "steps", steps); await pick(p, "hours", await p.evaluate((h) => [...document.querySelectorAll(".seg[data-name=hours] button")][["0.5", "3", "5.5", "7.5"].indexOf(h)].dataset.value, tile)); await go(p);
         const bmr = 370 + 9.82 * w * (1 - bf / 100), neat = bmr * 0.15 + steps * 0.0005 * w / 2.20462, eat = bmr / 32 * hrs, want = (bmr + neat + eat) / 0.9, who = `TDEE ${sex} ${w} lb ${tile} h`;
         ok(Math.abs(await n("r-tdee") - want) <= 1, `${who}: ${await n("r-tdee")}, want ${Math.round(want)}`);
-        const bar = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll("#r-legend strong")].map((e) => [e.textContent.split(" ")[0], parseInt(e.textContent.split(" ")[1], 10)])));
-        ok(Math.abs(bar.BMR - await n("r-bmr") / await n("r-tdee") * 100) <= 1.6 && bar.TEF === 10 && Object.values(bar).reduce((a, b) => a + b) === 100, `${who}: the bar agrees with the numbers above it ${JSON.stringify(bar)}`);
+        const sum = await p.evaluate(() => [0, 1, 2, 3, 4].map((k) => ({ n: Number(document.getElementById("r-s" + k).textContent.replace(/,/g, "")), w: k < 4 ? parseFloat(document.getElementById("r-b" + k).style.getPropertyValue("--w")) : 100, t: document.getElementById("r-s" + k).closest(".sum-row").textContent })));
+        const all = sum[4].n, parts = sum.slice(0, 4);
+        ok(all === await n("r-tdee") && parts[0].n === await n("r-bmr") && parts.reduce((a, x) => a + x.n, 0) === all && Math.abs(parts[2].n - all * .1) <= 2, `${who}: where the calories go adds up to the TDEE ${JSON.stringify(sum.map((x) => x.n))}`);
+        ok(parts.every((x) => Math.abs(x.w - x.n / all * 100) < .01) && !sum.some((x) => /[+=]/.test(x.t)), `${who}: each bar is as long as its number, and no row has a plus sign`);
       }
       await p.context().close();
     },

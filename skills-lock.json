@@ -21,6 +21,15 @@
       "skillPath": "skills/transitions-polish/SKILL.md",
       "source": "Jakubantalik/transitions.dev",
       "sourceType": "github"
+    },
+    "unslop": {
+      "commit": "86c7e48a902b3ebab404a79489efdf16ae068773",
+      "license": "CC-BY-4.0",
+      "localChange": "disable-model-invocation: true added to SKILL.md; LICENSE and NOTICE.md added",
+      "skillFileSha256": "fba6d17aefcc4035d883821f02766e01063b46d40ac7e5a492c1d5e97c4e3daf",
+      "skillPath": ".claude/skills/unslop/SKILL.md",
+      "source": "heydamir/unslop",
+      "sourceType": "github"
     }
   },
   "version": 2

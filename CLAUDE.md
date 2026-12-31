@@ -67,6 +67,13 @@ Load them with the Skill tool; Tony can also type them as slash commands. A skil
 - **Use judgment:** animate only when it explains a change, confirms an action or marks a real moment. Otherwise leave it still.
 - **Not done until it has been watched in a browser**, at phone and desktop widths and with reduced motion (see "Motion and navigation check"). If that isn't possible, say so.
 
+## Optional skill: Unslop
+`unslop` (`.claude/skills/unslop/`, by Damir Sokolovsky, CC BY 4.0) finds generic AI-looking design and copy. It is **not** part of the design workflow above and never starts by itself (`disable-model-invocation: true`): it runs only when Tony types `/unslop` or asks for it by name. If he asks in words and the Skill tool refuses, read its `SKILL.md` and follow it by hand.
+- **Bodymath wins every conflict** (PRODUCT.md, DESIGN.md, this file). Its defaults that don't apply here: swapping VT323 for another family, sentence case on buttons and keys, a neutral grey ramp instead of the lavender, removing the night panels, the lips or the characters, and its lucide icons.
+- It audits and proposes. Changing an existing page still needs Tony's approval.
+- Its story video and generated images need tools and money it must ask about first.
+- Keep its credit, `LICENSE` and `NOTICE.md` in place. `.claude/` never deploys (`.vercelignore`).
+
 ## Inspecting with Playwright
 - Chromium and Playwright are preinstalled in cloud sessions. `require('playwright')` works from any folder. Don't run `playwright install`. Put scripts and screenshots in the scratchpad, not the repo.
 - Serve the repo (`python3 -m http.server 8765 &`), then open `http://localhost:8765/<page>/`.
