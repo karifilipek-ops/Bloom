@@ -131,7 +131,7 @@
   function one(s, i) { var l = all(s); return l[i || 0]; }
   function type(n, v) { var P = n.tagName === "SELECT" ? HTMLSelectElement.prototype : HTMLInputElement.prototype; Object.getOwnPropertyDescriptor(P, "value").set.call(n, v); n.dispatchEvent(new Event("input", { bubbles: true })); n.dispatchEvent(new Event("change", { bubbles: true })); }
   function key(n, k) { ["keydown", "keyup"].forEach(function (t) { n.dispatchEvent(new KeyboardEvent(t, { key: k, bubbles: true, cancelable: true })); }); }
-  function calc() {      // proposal 03 starts Protein and Calories with nothing picked: pick what the site picks today, so both sides answer the same thing
+  function calc() {      // choices start empty on the site; anything a view's steps leave open gets its first option, the same on both sides
     if (one(".seg[data-unset]") && one("#weight") && one("#weight").value) all(".seg[data-unset]").forEach(function (g) { if (!g.dataset.value) g.querySelector("button").click(); });
     one("#form [type=submit]").click();
   }

@@ -1,5 +1,5 @@
 // Supplement Research Index, the list: 62 rows say a name twice (HMB / HMB) and a study count, but not what the research found.
-// Each row gets the outcome that already stands first on that supplement's own page, with its grade. Nothing new is graded.
+// Each row gets that supplement's best graded outcome from its own page. Nothing new is graded.
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -8,8 +8,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../../../.."), DIR =
 const VIEW = DIR + "sx-view.js", CSS = DIR + "sx.css", PAGE = DIR + "index.html";
 const COUNT = "least(d.n, d.f) + (d.n === 1 && !d.f ? ' study' : ' studies')";
 const ENTRY = "btn('open:' + d.id + (worry ? ':safety' : ''), `${tag(d)}<span class=\"sx-dirtext\">${esc(d.name)}</span><span class=\"sx-dir-count\">${worry ? 'Safety' : " + COUNT + "}</span>${icon('more', 18)}`, 'sx-diritem')";
-const LEAD = ` // what a supplement's own page opens with: its best graded outcome
- const lead = d => d.rows.find(r => r.grade !== 'F') || d.rows[0]
+const LEAD = ` // a supplement's best graded outcome: one that got better, and not its own level in the blood (a test, not a benefit)
+ const lead = d => { const r = d.rows.filter(r => r.grade !== 'F' && r.id !== d.id + '-levels'), top = r[0] || d.rows[0]; return r.find(x => x.grade === top.grade && x.direction === 'improves') || top }
  const leadHead = '<div class="sx-lead-head"><span>Supplement</span><span>Best evidence for</span>' + infoLink('Grades') + '</div>'
 `;
 const make = (row, css, foot) => {

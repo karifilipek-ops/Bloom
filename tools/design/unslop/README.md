@@ -1,0 +1,24 @@
+# Unslop audit, December 2026
+
+A second design opinion, made with the optional `unslop` skill. Eleven changes and three bigger ideas, waiting for Tony's pick. **None of them is on the site.** This folder is never deployed (`.vercelignore`).
+
+- `ASSESSMENT.md`: the independent assessment, committed before the Impeccable audit in `tools/design/audit/` was opened. Its item 12 (the VO2 "How to do the test" row) was cut as too small.
+- `changes/NN-*.mjs`: one proposal each, as exact edits to the site's files. An edit that no longer fits stops with an error. A and B are two versions of the same change: use one.
+- `apply.mjs`: `--list` shows them, `--dry` only checks that they fit.
+- `serve.mjs`: the site with proposals applied in memory: `node tools/design/unslop/serve.mjs 8790 02A 04`.
+- `preview/build.mjs <out.html>`: the before-and-after page. BEFORE is this checkout; AFTER is the same files through `apply.mjs`'s own `patch()`. `items.mjs` holds the words and the views.
+
+**The numbers are not the Impeccable audit's.** Tony's reply reads "Implement **Unslop** changes 02A and 04." Then, on the session's branch:
+
+```bash
+node tools/design/unslop/apply.mjs 02A 04 --root .
+```
+
+Any mix applies, in any order. Don't rewrite them: what was approved is what the preview showed. Then:
+
+1. Update the tests that describe the old design. With all eleven applied these fail for that reason only: `answers` (03A removes the gauge, 05 the old bar and its legend) and `fiber` (06 keeps "89 cal" together with a non-breaking space). See the audit's closing note for the member suites.
+2. Update `DESIGN.md` where a rule changed (03 range bar, 04 digit lip, 05 sum rows, X2 rulers), then rebuild `.impeccable/design.json`.
+3. **02** changes the index list's template as well as its page: run `node tools/supplement-index/build-site.js --check`.
+4. **X1** stores the last answer in `localStorage` (`bloom.last`) and adds the line about it to the privacy policy. Both go live together or not at all.
+5. Do the "Motion and navigation check" and the "Fresh-eyes test" in CLAUDE.md before asking to launch.
+6. Once the picked ones are live, delete this folder.

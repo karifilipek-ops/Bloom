@@ -11,7 +11,7 @@ import { items, extras, site } from "./items.mjs";
 const HERE = dirname(fileURLToPath(import.meta.url)), REPO = join(HERE, "../../../.."), OUT = process.argv[2] || join(HERE, "preview.html"), require = createRequire(import.meta.url);
 const text = (p) => readFileSync(join(REPO, p), "utf8"), here = (p) => readFileSync(join(HERE, p), "utf8");
 const page = (p) => [`/${p}/`, `${p}/index.html`];
-const routes = Object.fromEntries([["/", "index.html"], ["/nowhere/", "404.html"], ...["calorie-calculator-tdee", "protein-calculator-1", "fiber-calculator", "vo2-max-calculator", "1-rep-max-calculator", "muscle-gain-potential-calculator", "how-long-should-i-diet-calculator", "where-do-you-rank", "supplement-research-index", "trending-weight-tracker", "profile", "privacy", "terms", "consumer-health-data"].map(page)]);
+const routes = Object.fromEntries([["/", "index.html"], ["/nowhere/", "404.html"], ...["calorie-calculator-tdee", "protein-calculator-1", "fiber-calculator", "vo2-max-calculator", "1-rep-max-calculator", "muscle-gain-potential-calculator", "how-long-should-i-diet-calculator", "where-do-you-rank", "supplement-research-index", "trending-weight-tracker", "profile", "profile/character", "privacy", "terms", "consumer-health-data"].map(page)]);
 const files = {}, pics = {}, fonts = {}, TYPE = { svg: "image/svg+xml", png: "image/png", webp: "image/webp", woff2: "font/woff2" };
 const uri = (p) => `data:${TYPE[p.split(".").pop()]};base64,` + readFileSync(join(REPO, p)).toString("base64");
 const add = (p) => { if (!(p in files) && existsSync(join(REPO, p))) files[p] = text(p); };
@@ -20,7 +20,7 @@ for (const f of Object.values(routes)) { add(f); for (const m of files[f].matchA
 ["members", "auth", "consent", "signin", "auth-member", "body-entry", "legal", "seo-faq", "analytics", "character-items", "characters", "line-icons", "profile-common", "dial-fields", "weight-copy", "weigh-ruler"].forEach((n) => add(`assets/js/${n}.js`));
 add("assets/js/vendor/supabase-js-2.119.0.js"); add("assets/js/rep-chart.mjs"); add("assets/js/crest.mjs"); add("assets/room/manifest.json"); add("fiber-calculator/foods.csv");
 readdirSync(join(REPO, "assets/css")).filter((f) => /^(members|auth|day|site|profile|weight-tracker|rank|consent|signin|character)/.test(f)).forEach((f) => add("assets/css/" + f));
-["bcaas", "beetroot", "beta-alanine", "caffeine", "citrulline", "creatine", "fish-oil", "magnesium", "protein-powder", "vitamin-d"].forEach((n) => add(`supplement-research-index/data/${n}.json`)); add("supplement-research-index/data/index.js");
+readdirSync(join(REPO, "supplement-research-index/data")).filter((f) => /\.json$/.test(f)).forEach((f) => add("supplement-research-index/data/" + f)); add("supplement-research-index/data/index.js");
 readdirSync(join(REPO, "where-do-you-rank/data")).filter((f) => /\.json$/.test(f)).forEach((f) => add("where-do-you-rank/data/" + f));
 files["api/habits/env"] = `window.BM_HABITS_ENV={"enabled":true,"live":true,"vapidPublicKey":null,"pushReady":false};`;
 files["ingest/static/array.js"] = "window.posthog={init(){},register(){},capture(){},identify(){},reset(){},get_distinct_id(){return 'anon'},opt_out_capturing(){},opt_in_capturing(){},has_opted_out_capturing(){return true}};";
@@ -39,7 +39,7 @@ const session = { ls: { "sb-ibuoklisbfeomrtjedui-auth-token": JSON.stringify(far
 const names = new Set(); for (const [p, t] of Object.entries(files)) if (p !== "__db.js") for (const m of t.matchAll(/\/?(assets\/[\w./-]+\.(?:svg|png|webp|woff2))/g)) names.add(m[1]);
 for (const d of ["assets/img/bodyfat", "assets/icons", "assets/icons/rank"]) readdirSync(join(REPO, d)).filter((f) => /\.(svg|png|webp)$/.test(f)).forEach((f) => names.add(`${d}/${f}`));
 ["kiki", "tiny"].forEach((c) => [1, 2, 3, 4].forEach((n) => names.add(`assets/img/${c}-build-${n}.png`))); readdirSync(join(REPO, "assets/room")).filter((f) => /\.(png|webp)$/.test(f) && !/preview|source/.test(f)).forEach((f) => names.add("assets/room/" + f));
-const skipped = []; for (const n of [...names].sort()) { if (!existsSync(join(REPO, n)) || /img\/og\/|room\/(oobi|headphones)/.test(n)) continue; const u = uri(n); if (u.length > 9e5 && !/observatory|sprites/.test(n)) { skipped.push(n); continue; } (/woff2$/.test(n) ? fonts : pics)["/" + n] = u; }
+const skipped = []; for (const n of [...names].sort()) { if (!existsSync(join(REPO, n)) || /img\/og\//.test(n)) continue; const u = uri(n); if (u.length > 9e5 && !/observatory|sprites|mask/.test(n)) { skipped.push(n); continue; } (/woff2$/.test(n) ? fonts : pics)["/" + n] = u; }
 const all = await load(), changes = Object.fromEntries(Object.entries(all).map(([k, c]) => [k, { id: c.id, variant: c.variant, ops: c.ops }]));
 patch(Object.values(changes).filter((c) => c.variant !== "B"), (p) => (p in files ? files[p] : null));      // stops here if a change touches a file that isn't in the preview
 const json = (id, o) => `<script type="application/json" id="${id}">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;

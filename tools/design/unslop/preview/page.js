@@ -32,7 +32,7 @@
 
   function doc(P, side, view, o) {
     var sel = side === "after" ? P.sel() : [], path = view.path, file = routes[bare(path)], html = read(file, sel), seed = view.seed;
-    var ls = o.ls || (seed ? SESSION.ls : {}), V = { id: P.id + ":" + side + ":" + o.n, path: path, steps: o.fast ? view.steps : [], at: o.fast ? view.at : null, play: view.play || [], fast: o.fast, ls: ls, ss: o.ss || {} };
+    var ls = o.ls || view.ls || (seed ? SESSION.ls : {}), V = { id: P.id + ":" + side + ":" + o.n, path: path, steps: o.fast ? view.steps : [], at: o.fast ? view.at : null, play: view.play || [], fast: o.fast, ls: ls, ss: o.ss || {} };
     var tag = function (js, a) { return "<script" + (a || "") + ">" + close(js) + "<\/script>"; };
     var head = "<style>" + FRAME_CSS + "</style>" + tag("window.__BM_ANALYTICS_TEST=true;window.__V=" + JSON.stringify(V) + ";window.__V.pics=" + JSON.stringify(seed || path.indexOf("/profile") === 0 ? pics : light) + ";") + tag(frame) + (seed ? tag(files["__db.js"]) + tag("window.__SB=window.__DB(" + JSON.stringify(seed) + ");") : "") + tag(mods(sel));
     html = html.replace(/<link\b[^>]*>/g, function (l) {
@@ -53,7 +53,7 @@
   function inlineHtml(s) { return s.replace(/(<script\b[\s\S]*?<\/script>)|(\/assets\/[\w.\/-]+\.(?:svg|png|webp)(?:\?v=\w+)?)/g, function (m, sc) { return sc || pics[bare(m)] || m; }); }
 
   // ---- picks
-  var picked = {}, KEY = "bm-design-picks"; try { picked = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  var picked = {}, KEY = "bm-unslop-picks"; try { picked = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
   var variant = {}; items.concat(extras).forEach(function (it) { if (it.variants) variant[it.id] = picked[it.id] && it.variants[picked[it.id]] ? picked[it.id] : it.pick; });
   var full = function (it) { return it.id + (it.variants ? variant[it.id] : ""); };
   function chosen() { return items.concat(extras).filter(function (i) { return picked[i.id]; }).map(full); }
@@ -66,7 +66,7 @@
     press(g, first); return g;
   }
   var SIZE = { phone: [390, 760], ipad: [820, 1080], laptop: [1280, 860] }, pairs = {};
-  function view(v) { var o = v[4] || {}; return { path: v[1], steps: v[2], at: v[3], seed: o.seed, play: o.play }; }
+  function view(v) { var o = v[4] || {}; return { path: v[1], steps: v[2], at: v[3], seed: o.seed, play: o.play, ls: o.ls }; }
 
   function stage(id, views, opt) {
     var s = el("div", "stage"), P = pairs[id] = { id: id, stage: s, frames: {}, next: {}, rate: 1, n: 0, state: "off", view: view(views[0]), dev: opt.device || "phone", sel: opt.sel };
@@ -145,7 +145,7 @@
     var s = el("section", "item"), head = el("div", "head"), name = el("div", "name"), h = el("h2", "", it.title), dl = el("dl", "say"); s.id = "c" + it.id; h.id = "h" + it.id; s.setAttribute("aria-labelledby", h.id);
     name.appendChild(el("div", "num", it.id)); name.appendChild(h);
     var b = el("button", "pickme"); b.type = "button"; b.dataset.pick = it.id; b.addEventListener("click", function () { if (picked[it.id]) delete picked[it.id]; else picked[it.id] = it.variants ? variant[it.id] : 1; draw(); }); name.appendChild(b);
-    [["Now", it.now], ["Change", it.new], ["Why", it.why]].forEach(function (r) { var d = el("div"); d.appendChild(el("dt", "", r[0])); d.appendChild(el("dd", "", r[1])); dl.appendChild(d); });
+    [["Now", it.now], ["Change", it.new], ["Why", it.why], ["My call", it.verdict], ["Impeccable", it.vs]].forEach(function (r) { var d = el("div"); d.appendChild(el("dt", "", r[0])); d.appendChild(el("dd", "", r[1])); dl.appendChild(d); });
     head.appendChild(name); head.appendChild(dl); s.appendChild(head);
     s.appendChild(stage(it.id, it.views, { device: small.matches && it.device === "laptop" ? "laptop" : it.device, motion: it.motion, tip: "Try it: " + it.tip, variants: it.variants, first: variant[it.id], sel: function () { return [full(it)]; },
       onVariant: function (v) { variant[it.id] = v; if (picked[it.id]) picked[it.id] = v; draw(); load(pairs[it.id]); } }));
@@ -157,8 +157,8 @@
   items.concat(extras).forEach(function (it) { var a = el("a"); a.href = "#c" + it.id; a.dataset.id = it.id; a.appendChild(el("i", "", it.id)); a.appendChild(el("b", "", it.title)); a.appendChild(el("em", "", "Picked")); index.appendChild(a); });
   each(index.children, function (a) { a.addEventListener("click", function (e) { e.preventDefault(); $("#c" + a.dataset.id).scrollIntoView(); }); });
 
-  var mode = "all", which = tabs("which", "Which changes", [["all", "All fourteen"], ["mine", "My picks"]], "all", function (v) { mode = v; load(pairs.site); });
-  $("#site").appendChild(stage("site", site, { wrap: true, extra: which, sel: function () { return mode === "all" ? items.map(full) : chosen(); }, tip: "The links work: go from page to page and both sides go with you." })); pairs.site.title = "The whole site";
+  var mode = "all", which = tabs("which", "Which changes", [["all", "All eleven"], ["max", "Plus the three ideas"], ["mine", "My picks"]], "all", function (v) { mode = v; load(pairs.site); });
+  $("#site").appendChild(stage("site", site, { wrap: true, extra: which, sel: function () { return mode === "all" ? items.map(full) : mode === "max" ? items.concat(extras).map(full) : chosen(); }, tip: "The links work: go from page to page and both sides go with you." })); pairs.site.title = "The whole site";
 
   // ---- only what is on screen runs
   var near = new IntersectionObserver(function (es) { es.forEach(function (e) { var P = pairs[e.target.dataset.id]; if (e.isIntersecting) { if (P.state === "off") load(P); } else if (open !== P) { drop(P); P.played = false; } }); }, { rootMargin: "350px 0px" });
@@ -169,7 +169,7 @@
 
   // ---- the reply
   var line = $("#pick"), copy = $("#copy"), back;
-  function reply() { var l = chosen(); return l.length ? "Implement design changes " + (l.length > 1 ? l.slice(0, -1).join(", ") + " and " + l[l.length - 1] : l[0]) + "." : ""; }
+  function reply() { var l = chosen(); return l.length ? "Implement Unslop changes " + (l.length > 1 ? l.slice(0, -1).join(", ") + " and " + l[l.length - 1] : l[0]) + "." : ""; }
   function draw() {
     try { localStorage.setItem(KEY, JSON.stringify(picked)); } catch (e) {}
     var r = reply(); line.textContent = r || "Pick the ones you want"; copy.disabled = !r; copy.textContent = "Copy reply"; clearTimeout(back);

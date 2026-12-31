@@ -51,6 +51,9 @@ h1, h2, h3 { font-weight: 400; }
 .band { margin-top: 24px; padding-block: 56px 20px; border-top: 2px solid var(--ink); max-width: 1192px; } .band > h2 { font-size: 44px; line-height: 1; letter-spacing: .02em; }
 #site { margin-top: 28px; } #site .tip { margin-bottom: 24px; } #extras .item { padding-inline: 0; }
 
+.notes .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 56px; margin: 28px 0 40px; } .notes h3 { font-size: 26px; } .notes ul { margin: 8px 0 0; padding-left: 1.1em; color: var(--dusk); } .notes li { margin-top: 8px; line-height: 1.22; } .notes b { font-weight: 400; color: var(--ink); } .notes .cols p { margin-top: 12px; color: var(--dusk); line-height: 1.22; }
+@media (max-width: 700px) { .notes .cols { grid-template-columns: minmax(0, 1fr); } }
+
 /* Full size: the same two frames, filling the screen (they are not reloaded, so what you typed is still there) */
 .stage.full { position: fixed; inset: 0; z-index: 20; background: var(--sky); display: flex; flex-direction: column; padding: env(safe-area-inset-top) 0 0; }
 .stage.full .ctl { order: 2; margin: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line); justify-content: center; flex-wrap: nowrap; }

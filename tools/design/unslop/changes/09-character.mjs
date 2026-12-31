@@ -24,7 +24,7 @@ export default {
       '<div class="pf-label" id="pf-g-char">` },
     { file: CSS, append: `/* Edit character: everything that changes how they look fits one phone screen with them, and the boxes are drawn like every other box on the site */
 html.mb-on .profile:has(> .pf-picks) { gap: 14px; }
-html.mb-on .profile:has(> .pf-picks) .pf-title.mb-title { margin: 2px 0 -34px; }
+html.mb-on .profile:has(> .pf-picks) .pf-title.mb-title { margin: 2px 0 -26px; }
 html.mb-on .profile:has(> .pf-picks) #pf-avatar.pf-stage { height: 128px; padding-top: 0; }
 html body .profile:has(> .pf-picks) .pf-label { margin: 4px 0 -4px; }
 .profile:has(> .pf-picks) :is(.pf-pick, .pf-chip, .pf-text) { border: 1px solid #c9cad2; }
