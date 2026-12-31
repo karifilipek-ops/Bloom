@@ -364,5 +364,146 @@
    "matters": false
   }
  ],
- "grades": "all hold"
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "F1/c1",
+   "verdict": "confirmed",
+   "why": "Berman 2017 full text: 24 myeloma patients on 5.0 g a day, renal failure the most prominent serious event. It does not say the trial was stopped or how many were affected, so the softer wording is right and is on the page.",
+   "evidence_pmids": [
+    "28989978",
+    "32197410"
+   ]
+  },
+  {
+   "id": "F1/c2",
+   "verdict": "confirmed",
+   "why": "Both reviews are in safety.sources and carry the warning.",
+   "evidence_pmids": [
+    "28989978",
+    "32197410"
+   ]
+  },
+  {
+   "id": "F2/c3",
+   "verdict": "confirmed",
+   "why": "Alamolhodaei's abstract names the mixed action on the estrogen receptor. The source is on the page.",
+   "evidence_pmids": [
+    "28315369"
+   ]
+  },
+  {
+   "id": "F2/c4",
+   "verdict": "confirmed",
+   "why": "Chow 2010 full text has the tamoxifen sentence word for word; the paper is listed with both quotes.",
+   "evidence_pmids": [
+    "20716633"
+   ]
+  },
+  {
+   "id": "F3/c5",
+   "verdict": "confirmed",
+   "why": "'May blunt' is right: two small trials, one of them disputed in print, and Alway 2017 didn't see it.",
+   "evidence_pmids": [
+    "23878368",
+    "25211703",
+    "24130323",
+    "28505227"
+   ]
+  },
+  {
+   "id": "F3/c6",
+   "verdict": "partly",
+   "why": "Olesen belongs on the row, but not as 'another trial'. Its full text says it is part of a larger study whose heart and fitness results are Gliemann 2013: same ethics number, same trained groups (13 and 14). It also reports a second randomized trial in 16 men who didn't train. The sentence now says it is the same trial, and the second trial is counted.",
+   "evidence_pmids": [
+    "24514907",
+    "23878368"
+   ]
+  },
+  {
+   "id": "F4/c7",
+   "verdict": "confirmed",
+   "why": "Turner 2015 full text: more brain-volume loss, p = 0.025, 119 people. The 2026 review's table: Gu 2021, 15 and 15 people, 52 weeks, 500 mg a day, p = 0.011 between groups.",
+   "evidence_pmids": [
+    "26362286",
+    "43245188"
+   ]
+  },
+  {
+   "id": "F5/c8",
+   "verdict": "confirmed",
+   "why": "Sun 2026, Table 1: ALT, Soltani 2023, 30 trials, 1,747 people.",
+   "evidence_pmids": [
+    "41987155",
+    "36642444"
+   ]
+  },
+  {
+   "id": "F5/c9",
+   "verdict": "confirmed",
+   "why": "The basis matches the count.",
+   "evidence_pmids": [
+    "41987155"
+   ]
+  },
+  {
+   "id": "F6/c10",
+   "verdict": "confirmed",
+   "why": "Diaz 2020 abstract gives the split result; the nine trials add up to 239 people. The pool behind the size is 8 comparisons, 603 people (Sun 2026, Table 1).",
+   "evidence_pmids": [
+    "31429599",
+    "41987155"
+   ]
+  },
+  {
+   "id": "F7",
+   "verdict": "confirmed",
+   "why": "'Grape extract' is gone from the copy file.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F8",
+   "verdict": "partly",
+   "why": "The row is worth having and D holds, but its count was wrong. Kristoffersen 2022 was counted as a benefit from reviews that say only 'reduced pain perception', with no comparison with placebo: taken out, and said so. Dufour 2011, a conference summary with a between-group result (8 runners, no difference), had been missed: added. Now 1 benefit, 2 none, 51 people. If Kristoffersen beat placebo, it would be C, mixed.",
+   "evidence_pmids": [
+    "34579095",
+    "25147765",
+    "39830113"
+   ]
+  },
+  {
+   "id": "Endurance count",
+   "verdict": "confirmed",
+   "why": "Three more placebo-controlled results fit the row's own definition: Olesen's second trial (16), McDermott 2017 (66, treadmill time) and Alway 2017 (30, VO2max, interaction p = 0.09). Now 9 trials, 195 people. None beat placebo, so D holds.",
+   "evidence_pmids": [
+    "24514907",
+    "28403379",
+    "28505227"
+   ]
+  },
+  {
+   "id": "Bleeding: Caution vs Unclear",
+   "verdict": "confirmed",
+   "why": "Caution stays. Chow 2010: 1 g a day for 4 weeks slowed CYP2C9, the enzyme that clears warfarin, and the paper names blood thinners. Rats and mice had stronger warfarin effects at large doses. No human study of the pair, and the page says so.",
+   "evidence_pmids": [
+    "20716633"
+   ]
+  },
+  {
+   "id": "Blood Flow: B",
+   "verdict": "confirmed",
+   "why": "All nine trials and both reviews opened. Six benefits, two splits, one null, small effect, moderate consistency: B by the rubric. With low consistency it would be C.",
+   "evidence_pmids": [
+    "20674311",
+    "23743811",
+    "22240353",
+    "28604618",
+    "28329397",
+    "37843843",
+    "29431520",
+    "32134713",
+    "31429599"
+   ]
+  }
+ ]
 }

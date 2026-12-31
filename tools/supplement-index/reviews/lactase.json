@@ -1,0 +1,60 @@
+{
+ "slug": "lactase",
+ "reviewed": "2026-12-31",
+ "blind_grades": [
+  {
+   "claim": "Lactose Digestion",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "large",
+   "my_studies": "18 (12 tablet/capsule/powder trials, 6 with enzyme added to milk at the meal)",
+   "why_if_different": "",
+   "my_basis": "Breath hydrogen falls about half to 88% at 12-25 g lactose, but not at 50 g in Lin 1993, not in one of two Rasinkangas trials, and only one of three products in Ramirez: moderate consistency, small trials."
+  },
+  {
+   "claim": "Abdominal Pain",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": "9 (5 benefit, 1 split, 3 no clear effect)",
+   "why_if_different": "",
+   "my_basis": "No pooled result. de Vrese's lactase-only arms, Booster Omega and Lin at 50 g found nothing for pain; the only systematic review (Shaukat 2010) calls symptom evidence insufficient."
+  },
+  {
+   "claim": "Bloating",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": "9, bloating or gas together as the claim list defines it",
+   "why_if_different": "",
+   "my_basis": "Gas falls more reliably than bloating itself; Booster Alpha helped gas and not bloating, Booster Omega neither."
+  },
+  {
+   "claim": "Diarrhea",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": "7",
+   "why_if_different": "",
+   "my_basis": "Helped in Sanders, Xenos and probably Medow; nothing in Rasinkangas x2, Aguilera, Lin at 50 g."
+  },
+  {
+   "claim": "IBS Symptoms",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": "1",
+   "why_if_different": "",
+   "my_basis": "One 12-person crossover, no effect."
+  },
+  {
+   "claim": "Allergic Reactions",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "rare allergy, some severe",
+   "my_studies": "0",
+   "why_if_different": "",
+   "my_basis": "Two swallowed-supplement case reports, plus worker sensitization."
+  }
+ ]
+}

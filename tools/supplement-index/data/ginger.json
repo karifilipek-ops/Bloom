@@ -4,7 +4,7 @@
  "updated": "2026-12-31",
  "rubric": "1.4",
  "status": "draft",
- "one_liner": "Good for morning sickness and period cramps. It won’t help you lose weight or train harder, and it doesn’t mix with blood thinners.",
+ "one_liner": "Good for morning sickness and period cramps. It won't help you lose weight or train harder, and it doesn't mix with blood thinners.",
  "rows": [
   {
    "id": "nausea",
@@ -330,11 +330,11 @@
    "groups": [
     {
      "group": "Pregnancy",
-     "finding": "The best case for ginger. Nausea eased in all 10 trials we counted, but vomiting often didn’t. Ask your doctor or midwife first."
+     "finding": "The best case for ginger. Nausea eased in all 10 trials we counted, but vomiting often didn't. Ask your doctor or midwife first."
     },
     {
      "group": "After surgery",
-     "finding": "About a third less nausea once 6 hours had passed. Don’t take it before an operation unless your surgical team agrees."
+     "finding": "About a third less nausea once 6 hours had passed. Don't take it before an operation unless your surgical team agrees."
     },
     {
      "group": "Chemo",
@@ -351,7 +351,7 @@
    ],
    "dose": "Mostly 1 to 2 g of ginger powder a day, or a matching extract",
    "duration": "One dose before surgery, a few days in pregnancy or chemo",
-   "plain_english": "This is what ginger does best. It takes the edge off morning sickness, and it can cut nausea after surgery. Don’t count on it for car or sea sickness, because most of those trials came up empty. With chemo, the results are split, so ask your cancer team before you add it.",
+   "plain_english": "This is what ginger does best. It takes the edge off morning sickness, and it can cut nausea after surgery. Don't count on it for car or sea sickness, because most of those trials came up empty. With chemo, the results are split. If you're pregnant or in cancer treatment, ask your care team first.",
    "sources": [
     {
      "pmid": "24642205",
@@ -556,7 +556,7 @@
    "groups": [
     {
      "group": "Against painkillers",
-     "finding": "In small trials it did about as well as ibuprofen or mefenamic acid. That doesn’t prove they’re equal."
+     "finding": "In small trials it did about as well as ibuprofen or mefenamic acid. That doesn't prove they're equal."
     },
     {
      "group": "Heavy periods",
@@ -565,7 +565,7 @@
    ],
    "dose": "750 to 2,000 mg of ginger powder a day",
    "duration": "The first 3 to 4 days of your period, sometimes starting a day or two before",
-   "plain_english": "Ginger can take a real bite out of cramps. You don’t need it all month. Most trials used it only for the first 3 to 4 days of a period. The studies are small, so treat this as promising rather than proven.",
+   "plain_english": "Ginger can take a real bite out of cramps. You don't need it all month. Most trials used it only for the first 3 to 4 days of a period. The studies are small, so treat this as promising rather than proven.",
    "sources": [
     {
      "pmid": "38770631",
@@ -700,7 +700,7 @@
    "grade_reason": "Pooled reviews show a small drop in pain, but most ginger-only trials found no clear difference, so this is a C.",
    "safety_label": null,
    "effect_number": "Pain, standardized: SMD -0.30 (95% CI -0.50 to -0.09), 5 trials, 593 people. In knee arthritis: 7.88 points lower on a 0 to 100 scale (3.85 to 11.92).",
-   "real_life": "A knee that hurts 50 out of 100 might drop to about 42. That’s small enough that some people won’t notice.",
+   "real_life": "A knee that hurts 50 out of 100 might drop to about 42. That's small enough that some people won't notice.",
    "groups": [
     {
      "group": "Against ibuprofen",
@@ -713,7 +713,7 @@
    ],
    "dose": "125 to 1,000 mg a day, depending on powder or extract",
    "duration": "3 weeks to 6 months",
-   "plain_english": "Ginger might ease a sore, arthritic knee a little, but don’t expect much. Three of the five trials found no clear difference from a dummy pill. People on ginger were also about twice as likely to quit the trial.",
+   "plain_english": "Ginger might ease a sore, arthritic knee a little, but don't expect much. Three of the five trials found no clear difference from a dummy pill. People on ginger were also about twice as likely to quit the trial.",
    "sources": [
     {
      "pmid": "25300574",
@@ -867,20 +867,20 @@
    "grade_reason": "Two trials of branded extracts look good, but they are small and use products unlike plain ginger. The other two are less clear, so this is a C.",
    "safety_label": null,
    "effect_number": "Best result (Panda 2022, 50 people): 79% felt better on a ginger extract vs 21% on placebo after 4 weeks. No pooled number exists.",
-   "real_life": "If heavy, too-full feelings after meals bother you often, a daily extract may help over a few weeks. One dose probably won’t.",
+   "real_life": "If heavy, too-full feelings after meals bother you often, a daily extract may help over a few weeks. One dose probably won't.",
    "groups": [
     {
      "group": "One dose",
-     "finding": "It emptied the stomach faster in people with indigestion (about 12 minutes against 16 to get halfway), but they didn’t feel any better."
+     "finding": "It emptied the stomach faster in people with indigestion (about 12 minutes against 16 to get halfway), but they didn't feel any better."
     },
     {
      "group": "Healthy people",
-     "finding": "Indigestion scores improved in one trial, but gut symptoms overall didn’t."
+     "finding": "Indigestion scores improved in one trial, but gut symptoms overall didn't."
     }
    ],
    "dose": "400 to 480 mg of extract a day, or 1.2 g of powder once",
    "duration": "4 to 12 weeks for the trials that helped",
-   "plain_english": "Ginger does move food out of the stomach faster. Whether you feel better is less certain. Two small trials of special extracts found less bloating and fullness, but a single dose of plain ginger didn’t change symptoms.",
+   "plain_english": "Ginger does move food out of the stomach faster. Whether you feel better is less certain. Two small trials of special extracts found less bloating and fullness, but a single dose of plain ginger didn't change symptoms.",
    "sources": [
     {
      "pmid": "33305631",
@@ -919,7 +919,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "In people with ongoing indigestion, one dose of ginger sped up the stomach but didn’t change symptoms.",
+   "counter_evidence": "In people with ongoing indigestion, one dose of ginger sped up the stomach but didn't change symptoms.",
    "counter_sources": [
     {
      "pmid": "21218090",
@@ -965,7 +965,7 @@
    ],
    "dose": "1,200 to 3,000 mg of ginger powder a day",
    "duration": "4 to 12 weeks",
-   "plain_english": "If your blood sugar is normal, don’t expect a change. If you have type 2 diabetes, ginger may lower it a little, but it doesn’t replace your medicine. Trials disagree a lot on how much it helps. If you take diabetes medicine, tell your doctor before you add it.",
+   "plain_english": "If your blood sugar is normal, don't expect a change. If you have type 2 diabetes, ginger may lower it a little, but it doesn't replace your medicine. Trials disagree a lot on how much it helps. If you take diabetes medicine, tell your doctor before you add it.",
    "sources": [
     {
      "pmid": "43114039",
@@ -1052,7 +1052,7 @@
    "effect": "small",
    "direction": "improves",
    "studies": 29,
-   "studies_basis": "Rjabi 2025: 29 randomized trials across all markers of inflammation. Its summary doesn’t say how many of them measured CRP.",
+   "studies_basis": "Rjabi 2025: 29 randomized trials across all markers of inflammation. Its summary doesn't say how many of them measured CRP.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
@@ -1061,7 +1061,7 @@
    "grade_reason": "The drop in CRP is clear, but the trials differ a lot, and it shows up mostly in people who are already ill. The authors ask for caution, so this is a C.",
    "safety_label": null,
    "effect_number": "CRP, a blood marker of inflammation: 0.86 mg/L lower (95% CI 0.62 to 1.10). In type 2 diabetes, high-sensitivity CRP: 0.42 lower (0.05 to 0.78).",
-   "real_life": "This is a number on a lab report. You won’t feel it, and nobody has shown it prevents disease.",
+   "real_life": "This is a number on a lab report. You won't feel it, and nobody has shown it prevents disease.",
    "groups": [
     {
      "group": "People with a health condition",
@@ -1072,9 +1072,9 @@
      "finding": "A smaller drop, from 5 trials that all had a high risk of bias."
     }
    ],
-   "dose": "Usually 1 to 3 g a day",
-   "duration": "Usually 4 to 12 weeks",
-   "plain_english": "Ginger lowers a blood marker of inflammation called CRP. That’s a lab result, not something you’ll feel. It works best in people who already have a health condition, and the trials don’t agree on how much.",
+   "dose": "0.5 to 3 g a day in most ginger trials",
+   "duration": "Up to 3 months",
+   "plain_english": "Ginger lowers a blood marker of inflammation called CRP. That's a lab result, not something you'll feel. It works best in people who already have a health condition, and the trials don't agree on how much.",
    "sources": [
     {
      "pmid": "41123858",
@@ -1098,6 +1098,18 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "Ginger supplementation may improve inflammatory and antioxidant biomarkers, particularly in individuals with underlying health conditions.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34857250",
+     "doi": "10.1016/j.clnesp.2021.10.013",
+     "title": "The effects of the ginger supplements on inflammatory parameters in type 2 diabetes patients: A systematic review and meta-analysis of randomised controlled trials.",
+     "first_author": "Mohammad A",
+     "year": 2021,
+     "journal": "Clin Nutr ESPEN",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "ginger supplementations had significantly reduced hs-CRP (WMD -0.42 mg/L; 95% CI, -0.78, -0.05, P = 0.03)",
      "funding_or_coi": null
     }
    ],
@@ -1142,12 +1154,12 @@
     },
     {
      "group": "2 g a day or more",
-     "finding": "Lower doses didn’t show a clear drop when they were pooled on their own."
+     "finding": "Lower doses didn't show a clear drop when they were pooled on their own."
     }
    ],
    "dose": "Clearest at 2 g a day or more",
    "duration": "Short trials, mostly weeks to a few months",
-   "plain_english": "Ginger may bring blood pressure down a few points, mostly if it’s high to begin with. The trials are short and don’t agree well. It isn’t a swap for blood pressure medicine, and if you take some, tell your doctor first.",
+   "plain_english": "Ginger may bring blood pressure down a few points, mostly if it's high to begin with. The trials are short and don't agree well. It isn't a swap for blood pressure medicine, and if you take some, tell your doctor first.",
    "sources": [
     {
      "pmid": "42566667",
@@ -1174,15 +1186,15 @@
      "funding_or_coi": null
     },
     {
-     "pmid": "30972845",
-     "doi": "10.1002/ptr.6362",
-     "title": "Does ginger supplementation lower blood pressure? A systematic review and meta-analysis of clinical trials.",
-     "first_author": "Hasani H",
-     "year": 2019,
-     "journal": "Phytother Res",
+     "pmid": "42337792",
+     "doi": "10.1186/s13643-026-03251-5",
+     "title": "Meta-analysis of the effects of ginger supplementation on glycemic control, blood pressure and lipid profile in patients with type 2 diabetes.",
+     "first_author": "Chen X",
+     "year": 2026,
+     "journal": "Syst Rev",
      "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "ginger supplementation has favorable effects on BP",
+     "read": "full_text",
+     "finding_quote": "systolic blood pressure (MD -1.62, 95% CI (-3.01, -0.24), I^2^ = 6.09%)",
      "funding_or_coi": null
     }
    ],
@@ -1222,7 +1234,7 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 36,
-   "studies_basis": "Rjabi 2025: 36 randomized trials of ginger and body size. Its summary doesn’t say how many of them reported weight itself.",
+   "studies_basis": "Rjabi 2025: 36 randomized trials of ginger and body size. Its summary doesn't say how many of them reported weight itself.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
@@ -1231,7 +1243,7 @@
    "grade_reason": "Three of four pooled reviews, including the largest, found no clear change in weight. An older one found about 1.5 kg. We side with the larger, newer result.",
    "safety_label": null,
    "effect_number": "Largest review: no clear change in weight or BMI (number not in the summary). Waist: 0.65 cm smaller (95% CI 0.24 to 1.07). Body fat: 1.49 points lower (0.32 to 2.65). Type 2 diabetes: weight 0.02 kg lower (0.15 lower to 0.10 higher). A 2024 review: 1.52 kg lower (0.66 to 2.37), low certainty.",
-   "real_life": "Your waist might shrink by about a quarter of an inch. That’s less than you can measure reliably with a tape.",
+   "real_life": "Your waist might shrink by about a quarter of an inch. That's less than you can measure reliably with a tape.",
    "groups": [
     {
      "group": "Type 2 diabetes",
@@ -1246,9 +1258,9 @@
      "finding": "Two 80-person trials of the same branded kind of extract found a small drop over 12 weeks."
     }
    ],
-   "dose": "Usually 1 to 3 g a day",
-   "duration": "Usually 8 to 12 weeks",
-   "plain_english": "Don’t buy ginger to lose weight. The biggest review of trials found no clear change on the scale. One older review did find about 3 pounds, but its authors rated that evidence as low certainty.",
+   "dose": "0.5 to 3 g a day in most ginger trials",
+   "duration": "Up to 3 months",
+   "plain_english": "Don't buy ginger to lose weight. The biggest review of trials found no clear change on the scale. One older review did find about 3 pounds, but its authors rated that evidence as low certainty.",
    "sources": [
     {
      "pmid": "41101746",
@@ -1302,15 +1314,15 @@
      "funding_or_coi": null
     },
     {
-     "pmid": "38261398",
-     "doi": "10.1093/nutrit/nuad149",
-     "title": "Ginger intervention on body weight and body composition in adults: a GRADE-assessed systematic review and dose-response meta-analysis of 27 randomized controlled trials.",
-     "first_author": "Rafieipour N",
-     "year": 2024,
-     "journal": "Nutr Rev",
-     "type": "meta-analysis",
+     "pmid": "41599979",
+     "doi": "10.3390/nu18020366",
+     "title": "Efficacy and Safety of Steamed Ginger Extract for Body Weight and Body Fat Reduction in Overweight Adults: A Randomized, Double-Blind, Placebo-Controlled Clinical Trial.",
+     "first_author": "Kwon JE",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "RCT",
      "read": "abstract",
-     "finding_quote": "The effective dose of ginger intervention for body mass reduction was determined to be 2 g/d in dose-response analysis.",
+     "finding_quote": "significant decreases in body weight, BMI, waist circumference, and hip circumference were observed following GGE03 supplementation",
      "funding_or_coi": null
     }
    ]
@@ -1384,11 +1396,11 @@
    "grade_reason": "A real split: four trials found less soreness and four found none. Most are small, so this is a C.",
    "safety_label": null,
    "effect_number": "After 11 days of 2 g a day: 23% to 25% less arm pain than placebo a day after hard exercise. No pooled number exists.",
-   "real_life": "In the best trials, soreness that would be a 4 out of 10 was about a 3.",
+   "real_life": "In the trials where it helped, soreness that would be a 4 out of 10 was about a 3.",
    "groups": [
     {
      "group": "Taken daily for a week or more",
-     "finding": "Two trials of 11 days and one of 6 weeks found less soreness. A 4-week trial in trained cyclists didn’t."
+     "finding": "Two trials of 11 days and one of 6 weeks found less soreness. A 4-week trial in trained cyclists didn't."
     },
     {
      "group": "One dose",
@@ -1397,7 +1409,7 @@
    ],
    "dose": "1 to 4 g a day",
    "duration": "From one dose to 6 weeks",
-   "plain_english": "Studies split down the middle. If ginger helps sore muscles at all, it’s probably from taking it daily for a week or more, not from one dose after a hard workout. Even then, some good trials found nothing.",
+   "plain_english": "Studies split down the middle. If ginger helps sore muscles at all, it's probably from taking it daily for a week or more, not from one dose after a hard workout. Even then, some good trials found nothing.",
    "sources": [
     {
      "pmid": "20418184",
@@ -1459,7 +1471,7 @@
      "journal": "Sports (Basel)",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "No significant differences were observed between ginger and placebo conditions for time to completion, VO2, power output, heart rate, or perceived muscle soreness",
+     "finding_quote": "No significant differences were observed between ginger and placebo conditions for time to completion, VO_2_, power output, heart rate, or perceived muscle soreness",
      "funding_or_coi": null
     },
     {
@@ -1529,7 +1541,7 @@
    ],
    "dose": "1 to 3 g a day, or two ginger shots a day",
    "duration": "One dose to 6 weeks",
-   "plain_english": "Ginger won’t make you faster. Trained cyclists who drank ginger shots for 4 weeks rode no better than on ginger ale, which was the dummy drink. One small CrossFit trial did find a few extra reps, but it stands alone.",
+   "plain_english": "Ginger won't make you faster. Trained cyclists who drank ginger shots for 4 weeks rode no better than on ginger ale, which was the dummy drink. One small CrossFit trial did find a few extra reps, but it stands alone.",
    "sources": [
     {
      "pmid": "42043058",
@@ -1540,7 +1552,7 @@
      "journal": "Sports (Basel)",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "No significant differences were observed between ginger and placebo conditions for time to completion, VO2, power output, heart rate, or perceived muscle soreness",
+     "finding_quote": "No significant differences were observed between ginger and placebo conditions for time to completion, VO_2_, power output, heart rate, or perceived muscle soreness",
      "funding_or_coi": null
     },
     {
@@ -1620,13 +1632,13 @@
      "finding": "Two 2026 reviews found no clear change in LDL. A third found a small drop."
     },
     {
-     "group": "HDL, the “good” kind",
+     "group": "HDL, the \"good\" kind",
      "finding": "Up about 1 point, too little to matter."
     }
    ],
    "dose": "Trials ran from under 1.5 g to over 1.5 g a day, and both worked about the same",
    "duration": "Around 8 weeks, some longer",
-   "plain_english": "Ginger may shave a few points off LDL, the “bad” cholesterol. That’s small, and not every review finds it. If your doctor has talked to you about cholesterol, ginger won’t do the job on its own.",
+   "plain_english": "Ginger may shave a few points off LDL, the \"bad\" cholesterol. That's small, and not every review finds it. If your doctor has talked to you about cholesterol, ginger won't do the job on its own.",
    "sources": [
     {
      "pmid": "36165525",
@@ -1719,7 +1731,7 @@
    ],
    "dose": "Trials ran from under 1.5 g to over 1.5 g a day",
    "duration": "Around 8 weeks, some longer",
-   "plain_english": "Ginger may lower triglycerides, a fat in your blood, by a small amount. Reviews don’t all agree. It’s a minor extra, not a treatment.",
+   "plain_english": "Ginger may lower triglycerides, a fat in your blood, by a small amount. Reviews don't all agree. It's a minor extra, not a treatment.",
    "sources": [
     {
      "pmid": "36165525",
@@ -1800,10 +1812,10 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "One trial for each question isn’t enough to go on, and a 2026 review says the same.",
+   "grade_reason": "One trial for each question isn't enough to go on, and a 2026 review says the same.",
    "safety_label": null,
    "effect_number": "Attack trial: pain 1.27 points lower at 2 hours when ginger was added to a painkiller (95% CI 1.08 to 1.46), 60 people. Prevention trial: no difference after 3 months, 107 people.",
-   "real_life": "It might help a painkiller work a bit better during an attack. Taking it every day didn’t cut attacks.",
+   "real_life": "It might help a painkiller work a bit better during an attack. Taking it every day didn't cut attacks.",
    "groups": [
     {
      "group": "During an attack",
@@ -1816,7 +1828,7 @@
    ],
    "dose": "400 mg of extract once, or 600 mg a day",
    "duration": "One attack, or 3 months",
-   "plain_english": "It’s too early to say. One small trial found ginger helped a hospital painkiller work better during an attack. Another found that taking it every day didn’t prevent migraines.",
+   "plain_english": "It's too early to say. One small trial found ginger helped a hospital painkiller work better during an attack. Another found that taking it every day didn't prevent migraines.",
    "sources": [
     {
      "pmid": "29768938",
@@ -1887,7 +1899,7 @@
    "groups": [],
    "dose": "1 or 2 g a day",
    "duration": "28 days",
-   "plain_english": "The one trial we found doesn’t look good. People with IBS did no better on ginger than on a dummy pill. It’s too small to be the last word.",
+   "plain_english": "The one trial we found doesn't look good. People with IBS did no better on ginger than on a dummy pill. It's too small to be the last word.",
    "sources": [
     {
      "pmid": "24559811",
@@ -1961,16 +1973,16 @@
    "grade_reason": "Four of five trials found no change in calories burned, including the only long one.",
    "safety_label": null,
    "effect_number": "600 mg of extract a day for 3 months: no change in calories burned at rest, 66 women. Best single result: about 43 extra calories after a meal, 10 men.",
-   "real_life": "Even the best result is about half a banana’s worth of calories.",
+   "real_life": "Even the best result is about 43 calories a day, too little to change your weight.",
    "groups": [
     {
      "group": "Appetite",
      "finding": "In the same 10-man study, people felt less hungry after a hot ginger drink. A bigger-meal study found no change in appetite."
     }
    ],
-   "dose": "400 mg of extract to 20 g of fresh ginger",
+   "dose": "600 mg of extract a day, or 2 to 20 g of ginger in one go",
    "duration": "One dose to 3 months",
-   "plain_english": "Ginger feels warming, but it doesn’t speed up your metabolism in any way that counts. Three months of a daily extract didn’t change how many calories women burned at rest.",
+   "plain_english": "Ginger feels warming, but it doesn't speed up your metabolism in any way that counts. Three months of a daily extract didn't change how many calories women burned at rest.",
    "sources": [
     {
      "pmid": "36058007",
@@ -2041,7 +2053,7 @@
    "grade_override": null,
    "grade_reason": "Two small trials that disagree. The one that helped only did so for a few days.",
    "safety_label": null,
-   "effect_number": "After vaginal birth: more milk than placebo on day 3, but not on day 7 (80 vs 112 mL in one hour of pumping, not a clear difference).",
+   "effect_number": "After vaginal birth: more milk than placebo on day 3, but not on day 7 (80 vs 112 mL in a one-hour test, not a clear difference).",
    "real_life": "Any boost seems to be gone within a week.",
    "groups": [
     {
@@ -2053,9 +2065,9 @@
      "finding": "No clear increase."
     }
    ],
-   "dose": "Dried ginger capsules",
+   "dose": "1,000 mg of dried ginger a day",
    "duration": "7 days after birth",
-   "plain_english": "There’s too little to go on. In one trial ginger gave new mothers more milk on day 3, but the difference was gone by day 7. If supply worries you, talk to your doctor or a lactation consultant first.",
+   "plain_english": "There's too little to go on. In one trial ginger gave new mothers more milk on day 3, but the difference was gone by day 7. If supply worries you, talk to your doctor or a lactation consultant first.",
    "sources": [
     {
      "pmid": "33789272",
@@ -2106,7 +2118,7 @@
    "effect": "too_little_research",
    "direction": "worsens",
    "studies": 6,
-   "studies_basis": "Counted by hand: 6 controlled trials that checked clotting or bleeding. 4 found no change, 1 slowed clotting, and 1 did so only after a single 10 g dose. Case reports are not counted: we found 4 published cases in people on blood thinners.",
+   "studies_basis": "Counted by hand: 6 controlled trials that checked clotting or bleeding. 4 found no change, 1 slowed clotting, and 1 did so only after a single 10 g dose. Case reports are not counted: we found at least 4 published cases in people on blood thinners.",
    "counted_trials": [
     {
      "pmid": "8119760",
@@ -2144,14 +2156,14 @@
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Normal doses didn’t change clotting in most trials of healthy people. But 4 case reports describe trouble in people on blood thinners, and a survey of warfarin users links ginger to more bleeding.",
+   "grade_reason": "Normal doses didn't change clotting in most trials of healthy people. But at least 4 case reports describe trouble in people on blood thinners, and a survey of warfarin users links ginger to more bleeding.",
    "safety_label": "Risky with blood thinners",
    "effect_number": "Survey of 171 people on warfarin: 3.2 times the odds of reporting a bleed while using ginger (95% CI 2.42 to 4.24). One woman on a warfarin-type drug: INR, a blood clotting test, rose to 10 with nosebleeds.",
-   "real_life": "For most healthy people, ginger in food or 1 to 2 g a day isn’t likely to cause bleeding. On a blood thinner, the stakes are much higher.",
+   "real_life": "For most healthy people, ginger in food or 1 to 2 g a day isn't likely to cause bleeding. On a blood thinner, the stakes are much higher.",
    "groups": [
     {
      "group": "On warfarin or a similar drug",
-     "finding": "Don’t start it without your doctor or clinic."
+     "finding": "Don't start it without your doctor or clinic."
     },
     {
      "group": "On newer blood thinners",
@@ -2159,7 +2171,7 @@
     },
     {
      "group": "Healthy adults",
-     "finding": "2 g of dried ginger didn’t change bleeding time. A single 10 g dose did slow clotting in people with heart disease."
+     "finding": "2 g of dried ginger didn't change bleeding time. A single 10 g dose did slow clotting in people with heart disease."
     },
     {
      "group": "After tonsil surgery",
@@ -2168,7 +2180,7 @@
    ],
    "dose": "Effects on clotting showed up at 5 to 10 g",
    "duration": "One dose to 3 months",
-   "plain_english": "If you take a blood thinner, don’t add ginger supplements or drink a lot of ginger tea unless your doctor agrees. A few people have bled badly, and one died. If you’re healthy, normal doses didn’t change clotting in most trials. Having surgery soon? Tell your surgical team you take it.",
+   "plain_english": "If you take a blood thinner, don't add ginger supplements or drink a lot of ginger tea unless your doctor agrees. A few people have had serious bleeding, and one died after a ginger and cinnamon drink. If you're healthy, normal doses didn't change clotting in most trials. Having surgery soon? Tell your surgical team you take it.",
    "sources": [
     {
      "pmid": "17723077",
@@ -2255,7 +2267,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "In healthy people, ginger didn’t change how warfarin works, and 2 g didn’t affect bleeding time.",
+   "counter_evidence": "In healthy people, ginger didn't change how warfarin works, and 2 g didn't affect bleeding time.",
    "counter_sources": [
     {
      "pmid": "15801937",
@@ -2297,9 +2309,9 @@
   }
  ],
  "dosing": {
-  "typical": "About 1 g (1,000 mg) of dried ginger powder a day, split into 2 to 4 doses, is the best-tested amount for nausea. For period pain, trials used 750 to 2,000 mg a day. Extracts are stronger, so follow the label and don’t swap them gram for gram. More didn’t work better for morning sickness.",
+  "typical": "About 1 g (1,000 mg) of dried ginger powder a day, split into 2 to 4 doses, is the best-tested amount for nausea. For period pain, trials used 750 to 2,000 mg a day. Extracts are stronger, so follow the label and don't swap them gram for gram. More didn't work better for morning sickness.",
   "timing": "For cramps, take it for the first 3 to 4 days of your period. Surgery trials gave it about an hour before, but only do that if your surgical team says so. For soreness, trials that worked used it daily for 11 days or more.",
-  "with_food": "We didn’t find a trial that compared taking it with and without food.",
+  "with_food": "We didn't find a trial that compared taking it with and without food.",
   "sources": [
    {
     "pmid": "24642205",
@@ -2335,6 +2347,18 @@
     "type": "meta-analysis",
     "read": "abstract",
     "finding_quote": "effectiveness of 750-2000 mg ginger powder during the first 3-4 days of menstrual cycle for primary dysmenorrhea",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "26793652",
+    "doi": null,
+    "title": "Acute effects of ginger extract on biochemical and functional symptoms of delayed onset muscle soreness.",
+    "first_author": "Hoseinzadeh K",
+    "year": 2015,
+    "journal": "Med J Islam Repub Iran",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "60 mg of ginger extract (equivalent of 2 g dried ginger powder)",
     "funding_or_coi": null
    },
    {
@@ -2384,7 +2408,7 @@
   },
   {
    "form": "Concentrated extracts",
-   "what_we_know": "Small doses, often 100 to 600 mg a day, made to hold a set amount of the active compounds. Each brand is different, so a result for one doesn’t carry over to another.",
+   "what_we_know": "Small doses, often 100 to 600 mg a day, made to hold a set amount of the active compounds. Each brand is different, so a result for one doesn't carry over to another.",
    "sources": [
     {
      "pmid": "40732990",
@@ -2414,7 +2438,7 @@
   },
   {
    "form": "Steamed ginger extract",
-   "what_we_know": "A Korean extract taken at 480 mg a day for 12 weeks. It helped indigestion and mild knee arthritis in single trials, but we haven’t seen it tested for nausea.",
+   "what_we_know": "A Korean extract taken at 480 mg a day for 12 weeks. It helped indigestion and mild knee arthritis in single trials, but we haven't seen it tested for nausea.",
    "sources": [
     {
      "pmid": "39212491",
@@ -2444,7 +2468,7 @@
   },
   {
    "form": "Fresh ginger and food",
-   "what_we_know": "Fine for flavor, and hard to measure as a dose. Eating 15 g of raw ginger a day for 2 weeks didn’t affect clotting in healthy people. Raw and heated ginger worked equally well for sore muscles.",
+   "what_we_know": "Fine for flavor, and hard to measure as a dose. Eating 15 g of raw ginger a day for 2 weeks didn't affect clotting in healthy people. Raw and heated ginger worked equally well for sore muscles.",
    "sources": [
     {
      "pmid": "8933126",
@@ -2474,7 +2498,7 @@
   },
   {
    "form": "Ginger tea",
-   "what_we_know": "You can’t tell how much you’re getting. A cup is not a problem for most people, but liters a day is a lot: one man on a blood thinner coughed up blood after a month of 3 liters a day.",
+   "what_we_know": "You can't tell how much you're getting. Don't drink it by the liter if you take a blood thinner: one man on rivaroxaban coughed up blood after a month of 3 liters a day.",
    "sources": [
     {
      "pmid": "30881279",
@@ -2492,7 +2516,7 @@
   },
   {
    "form": "Ginger shots",
-   "what_we_know": "Two small shots a day held the juice of 53 g of ginger in one trial. Four weeks of them didn’t make trained cyclists any faster or less sore.",
+   "what_we_know": "Two small shots a day held the juice of 53 g of ginger in one trial. Four weeks of them didn't make trained cyclists any faster or less sore.",
    "sources": [
     {
      "pmid": "42043058",
@@ -2510,7 +2534,7 @@
   },
   {
    "form": "Blends",
-   "what_we_know": "Ginger is often mixed with galangal, artichoke, feverfew or turmeric. If a blend works, you can’t tell which part did it, so we don’t count those trials here.",
+   "what_we_know": "Ginger is often mixed with galangal, artichoke, feverfew or turmeric. If a blend works, you can't tell which part did it, so we don't count those trials here.",
    "sources": [
     {
      "pmid": "30411974",
@@ -2528,10 +2552,10 @@
   }
  ],
  "safety": {
-  "upper_limit": "We found no official limit. Most trials stayed between 0.5 and 3 g a day for up to 3 months. A single 10 g dose slowed clotting in people with heart disease, so don’t go above 3 g without a doctor.",
+  "upper_limit": "We found no official limit. Most trials stayed between 0.5 and 3 g a day for up to 3 months. A single 10 g dose slowed clotting in people with heart disease, so don't go above 3 g without a doctor.",
   "side_effects": "Mostly mild. Heartburn is the one to expect. A review of 109 trials also lists belly pain, bloating, gas and, now and then, nausea or diarrhea. In an 8-week study of people with indigestion, about 13 in 100 had heartburn and 11 in 100 had diarrhea.",
   "interactions": "Blood thinners (warfarin, phenprocoumon, rivaroxaban, dabigatran): bleeding has been reported, once fatal. Nifedipine, a blood pressure drug: ginger added to its effect on clotting. Crizotinib, a cancer drug: one serious interaction has been published. Diabetes and blood pressure medicine: ginger may lower both a little, so tell your doctor.",
-  "talk_to_clinician_first": "Ask first if you take a blood thinner, have surgery coming up, take diabetes or blood pressure medicine, or are being treated for cancer. Pregnant: ask your doctor or midwife before you take capsules. A Norwegian study of 68,522 women, 1,020 of them ginger users, found no added risk of birth defects or stillbirth, but doses weren’t controlled. Get emergency help if you throw up blood or your stool turns black.",
+  "talk_to_clinician_first": "Ask first if you take a blood thinner, have surgery coming up, take diabetes or blood pressure medicine, or are being treated for cancer. Pregnant: ask your doctor or midwife before you take capsules. A Norwegian study of 68,522 women, 1,020 of them ginger users, found no added risk of birth defects or stillbirth, but doses weren't controlled. Get emergency help if you throw up blood or your stool turns black.",
   "sources": [
    {
     "pmid": "35147170",
@@ -2688,7 +2712,7 @@
   },
   {
    "claim": "It burns fat",
-   "reality": "No. The largest review found no clear change in weight, and 3 months of a daily extract didn’t raise calories burned at rest.",
+   "reality": "No. The largest review found no clear change in weight, and 3 months of a daily extract didn't raise calories burned at rest.",
    "sources": [
     {
      "pmid": "41101746",
@@ -2717,7 +2741,7 @@
    ]
   },
   {
-   "claim": "It’s natural, so it’s safe with any medicine",
+   "claim": "It's natural, so it's safe with any medicine",
    "reality": "Not with blood thinners. People have bled badly after adding ginger, and one man died after starting a ginger and cinnamon drink.",
    "sources": [
     {
@@ -2735,7 +2759,7 @@
    ]
   },
   {
-   "claim": "It’s as strong as ibuprofen",
+   "claim": "It's as strong as ibuprofen",
    "reality": "Not proven. For cramps, small trials found no difference between them. For arthritis, ibuprofen did better.",
    "sources": [
     {
@@ -2766,7 +2790,7 @@
   },
   {
    "claim": "Ginger ale does the same thing",
-   "reality": "Don’t count on it. In one trial, ginger ale with less than 2% ginger extract was used as the dummy drink.",
+   "reality": "Don't count on it. In one trial, ginger ale with less than 2% ginger extract was used as the dummy drink.",
    "sources": [
     {
      "pmid": "42043058",
@@ -2802,7 +2826,7 @@
   },
   {
    "claim": "It can replace diabetes medicine",
-   "reality": "No. It may lower blood sugar a little in type 2 diabetes, but reviews disagree and the authors say it shouldn’t replace treatment.",
+   "reality": "No. It may lower blood sugar a little in type 2 diabetes, but reviews disagree and the authors say it shouldn't replace treatment.",
    "sources": [
     {
      "pmid": "43114039",
@@ -2821,7 +2845,7 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "SAFETY: gallstones. NCCIH’s travel health page tells people with gallstone disease to avoid ginger. The page could only be seen as a web search extract (the site is blocked here) and no indexed source was opened, so it is not on the page. Decide whether to add it.",
+  "SAFETY: gallstones. NCCIH's travel health page tells people with gallstone disease to avoid ginger. The page could only be seen as a web search extract (the site is blocked here) and no indexed source was opened, so it is not on the page. Decide whether to add it.",
   "SAFETY: pregnancy. Official bodies differ. NCCIH says ginger may be safe in pregnancy, the EMA public summary lists pregnancy and breastfeeding as reasons not to use it, and the UK advises supplements only after asking a pharmacist or doctor. All were read as search extracts only. The page says to ask first.",
   "Body Weight could be read as small with low consistency (C), because Rafieipour 2024 found -1.52 kg. We went with none because the largest review and two others found no clear change.",
   "Migraines: one benefit for attacks and one null for prevention could also be called mixed (C).",

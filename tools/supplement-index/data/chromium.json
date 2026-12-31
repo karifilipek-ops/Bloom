@@ -947,7 +947,7 @@
    "effect": "trivial",
    "direction": "improves",
    "studies": 20,
-   "studies_basis": "Counted by hand: randomized or placebo-controlled trials of chromium by itself that measured body fat. 2 beat placebo, 1 was split and 17 found no clear difference. Kaats 1996 and 1998 are left out because we couldn't open any results. The pooled number is from Tsang 2019.",
+   "studies_basis": "Counted by hand: randomized or placebo-controlled trials of chromium by itself that measured body fat. 2 beat placebo, 1 was split and 17 found no clear difference. Kaats 1996 and 1998 are left out because we found no results we could read. The pooled number is from Tsang 2019.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
@@ -1158,13 +1158,13 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 15,
-   "studies_basis": "Counted by hand: randomized or placebo-controlled trials of chromium by itself that measured muscle or lean mass. 13 found no clear difference and 2 were split. Kaats 1996 and 1998 are left out because we couldn't open any results.",
+   "studies_basis": "Counted by hand: randomized or placebo-controlled trials of chromium by itself that measured muscle or lean mass. 13 found no clear difference and 2 were split. Kaats 1996 and 1998 are left out because we found no results we could read.",
    "participants": null,
    "consistency": "high",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "13 of 15 trials found no extra muscle and the other 2 were split. Most had people lifting weights, which was the best chance for it to work.",
+   "grade_reason": "13 of 15 trials found no extra muscle and the other 2 were split. More than half had people training, which was the best chance for it to work.",
    "safety_label": null,
    "effect_number": "No pooled number. None of the lifting trials found more lean mass than placebo.",
    "real_life": "Don't expect any extra muscle.",
@@ -1184,7 +1184,7 @@
    ],
    "dose": "50 to 1,000 mcg a day",
    "duration": "6 to 26 weeks",
-   "plain_english": "Chromium was once sold to lifters as a muscle builder. It doesn't work. In trial after trial, people who lifted gained the same muscle with or without it.",
+   "plain_english": "Chromium has been marketed to athletes as a muscle builder. It doesn't work. In trial after trial, people who lifted gained the same muscle with or without it.",
    "sources": [
     {
      "pmid": "9887110",
@@ -3211,7 +3211,7 @@
  "forms": [
   {
    "form": "Chromium picolinate",
-   "what_we_know": "The most common pill and the one most trials used. More of it gets into the blood than other forms, but the body flushes most of it out again, so you end up keeping the same tiny amount. The kidney failure reports involve this form.",
+   "what_we_know": "A common pill, and the form used in many of the trials. More of it gets into the blood than other forms, but the body flushes most of it out again, so you end up keeping the same tiny amount. The kidney failure reports involve this form.",
    "sources": [
     {
      "pmid": "17499152",
@@ -3253,7 +3253,7 @@
   },
   {
    "form": "Chromium nicotinate or polynicotinate",
-   "what_we_know": "Chromium joined to niacin (vitamin B3). Less is absorbed than from picolinate. In 56 people with type 2 diabetes, 50 or 200 mcg a day did nothing for blood sugar.",
+   "what_we_know": "Less is absorbed than from picolinate. In 56 people with type 2 diabetes, 50 or 200 mcg a day did nothing for blood sugar.",
    "sources": [
     {
      "pmid": "17499152",
@@ -3283,7 +3283,7 @@
   },
   {
    "form": "Chromium chloride",
-   "what_we_know": "The cheap form, mostly found in multivitamins. Reviews disagree on it: one found no clear drop in fasting blood sugar, another found chloride and picolinate were the forms that worked.",
+   "what_we_know": "Mostly found in multivitamins. Reviews disagree on it: one found no clear drop in fasting blood sugar, another found chloride and picolinate were the forms that worked.",
    "sources": [
     {
      "pmid": "17499152",
@@ -3325,7 +3325,7 @@
   },
   {
    "form": "Brewer's yeast and chromium yeast",
-   "what_we_know": "In one review of 14 trials, brewer's yeast was the only form that clearly lowered fasting blood sugar in type 2 diabetes, by about 19 mg/dL. Another review favored other forms. It has other nutrients too, so chromium may not get the credit. Yeast with added chromium wasn't clear.",
+   "what_we_know": "In one review of 14 trials, brewer's yeast was the only form that clearly lowered fasting blood sugar in type 2 diabetes, by about 19 mg/dL. Another review favored other forms. It never clearly lowered the 3-month average, HbA1c. Yeast with added chromium wasn't clear.",
    "sources": [
     {
      "pmid": "25971249",
@@ -3397,7 +3397,7 @@
   }
  ],
  "safety": {
-  "upper_limit": "European safety experts say chromium picolinate isn't a concern as long as your total chromium stays at or under 250 mcg a day, a limit set by the World Health Organization for supplements. Many pills have more than that. Trials of up to 1,000 mcg a day for up to 6 months mostly went fine, but they were small.",
+  "upper_limit": "European safety experts say chromium picolinate isn't a concern as long as your total chromium stays at or under 250 mcg a day, a limit set by the World Health Organization for supplements. Some pills have more than that. Trials of up to 1,000 mcg a day for up to 6 months mostly went fine, but they were small.",
   "side_effects": "Trials found side effects about as often as with placebo. People have reported loose stools, dizziness, headaches and hives. Serious reports are rare: kidney failure (3 cases), one with liver damage, muscle breakdown after 1,200 mcg in 48 hours, and skin reactions.",
   "interactions": "Insulin and diabetes medicine: the US National Institutes of Health warns that adding chromium might drop your blood sugar too low. Levothyroxine: in 7 healthy people, chromium picolinate taken at the same time cut how much of the thyroid medicine got absorbed. Take them 3 to 4 hours apart.",
   "talk_to_clinician_first": "Talk to a doctor first if you have kidney or liver disease, or take insulin, diabetes medicine or thyroid medicine. Skip it if chromium has ever given you a rash. If you're pregnant or breastfeeding, skip supplement doses: we found no good human safety trials, and very high doses caused bone defects in unborn mice. Stop and get medical help if you pass little or no urine, your urine turns dark, or your skin turns yellow.",
