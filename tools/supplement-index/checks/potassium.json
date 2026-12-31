@@ -61,7 +61,7 @@
   },
   {
    "pmid": "29588531",
-   "doi": "10.1093/ndt/gfy049",
+   "doi": "10.1038/s41430-018-0154-6",
    "how": "abstract",
    "for": "severe hyperkalaemia from supplements in people with normal kidneys",
    "confirms": true,
@@ -273,5 +273,221 @@
    "matters": false
   }
  ],
- "grades": "All ten letters hold. Kidney Stones B stands only on counting all 7 citrate-salt trials, which the file discloses; on plain potassium citrate alone it is 3 trials and a C, and either way the row must say the dose is a prescription medicine. Hydration keeps C but its direction should be neutral, not improves."
+ "grades": "All ten letters hold. Kidney Stones B stands only on counting all 7 citrate-salt trials, which the file discloses; on plain potassium citrate alone it is 3 trials and a C, and either way the row must say the dose is a prescription medicine. Hydration keeps C but its direction should be neutral, not improves.",
+ "decisions": [
+  {
+   "id": "F1",
+   "verdict": "confirmed",
+   "why": "Kreitzer's full text lists trimethoprim, heparin, cyclosporine and tacrolimus as causes. All are on the page, in the interactions and in a High Potassium group. Same table lists beta blockers and verapamil, which I added.",
+   "evidence_pmids": [
+    "39809248",
+    "21911446"
+   ]
+  },
+  {
+   "id": "F2",
+   "verdict": "confirmed",
+   "why": "The Urocit-K label is Rx only and starts at 30 or 60 mEq a day. The row's subtitle, first sentence, dose and form all say prescription.",
+   "evidence_pmids": [
+    "26439475",
+    "8230497"
+   ]
+  },
+  {
+   "id": "F3",
+   "verdict": "confirmed",
+   "why": "Cappuccio lists two fatal overdoses and Te Dorsthorst three deaths in people without kidney trouble. 'Never several at once' is in the High Potassium row, the upper limit and the card. I added: go to the ER after swallowing a lot at once even if you feel fine, since the label and Batra say dangerous levels often cause no symptoms.",
+   "evidence_pmids": [
+    "27566636",
+    "29588531",
+    "27924248"
+   ]
+  },
+  {
+   "id": "F4",
+   "verdict": "confirmed",
+   "why": "Asher 2026 (low strength) and Veronese 2025 (high) are both cited, and consistency is moderate. Middle ground, some concerns, is fair.",
+   "evidence_pmids": [
+    "41871357",
+    "40891477"
+   ]
+  },
+  {
+   "id": "F5",
+   "verdict": "partly",
+   "why": "The salt numbers match Aburto, but Aburto says the difference wasn't significant. The group opened with 'The biggest drop'. Reworded to 'Might help more, but that isn't proven', with the numbers after it.",
+   "evidence_pmids": [
+    "23558164",
+    "32500831"
+   ]
+  },
+  {
+   "id": "F6",
+   "verdict": "confirmed",
+   "why": "One benefit, one split, one worse, one none. Direction is neutral in the file.",
+   "evidence_pmids": [
+    "8001531",
+    "25017113",
+    "3732259",
+    "7138632"
+   ]
+  },
+  {
+   "id": "F7",
+   "verdict": "confirmed",
+   "why": "Both head counts are explained in studies_basis and match Cochrane.",
+   "evidence_pmids": [
+    "26439475"
+   ]
+  },
+  {
+   "id": "F8",
+   "verdict": "confirmed",
+   "why": "The pooled figure is named as D'Elia's own set.",
+   "evidence_pmids": [
+    "36839211"
+   ]
+  },
+  {
+   "id": "F9",
+   "verdict": "confirmed",
+   "why": "Behers (12 trials, 1,065 people, -2.10) and Aburto (3 trials, 757 people, 0.09) both checked in full text.",
+   "evidence_pmids": [
+    "39519450",
+    "23558164"
+   ]
+  },
+  {
+   "id": "F10",
+   "verdict": "partly",
+   "why": "I couldn't open an official page either. A search summary of the 2019 National Academies report says no upper limit was set for healthy adults. The careful wording stays, and the note is in unsure.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Same as F1.",
+   "evidence_pmids": [
+    "39809248"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "Trimethoprim has its own group. I also widened the medicine group to any blood pressure or heart medicine.",
+   "evidence_pmids": [
+    "39809248",
+    "21911446"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "Same as F6.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "Same as F4.",
+   "evidence_pmids": [
+    "41871357"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "Same as F7.",
+   "evidence_pmids": [
+    "26439475"
+   ]
+  },
+  {
+   "id": "grade-kidney-stones",
+   "verdict": "confirmed",
+   "why": "B kept. The rubric counts the trials in the best review, and all 7 gave a potassium citrate salt: large effect, moderate consistency, under 10 trials gives B. The strict count of 3 plain-citrate trials gives C. The full Cochrane text, which nobody had opened, gives plain citrate RR 0.26 (0.11 to 0.64, 144 people), the same as the pool, so the mix isn't carrying the result. The mix is now in the first paragraph a reader sees.",
+   "evidence_pmids": [
+    "26439475",
+    "8230497",
+    "12028622",
+    "11789361"
+   ]
+  },
+  {
+   "id": "grade-blood-pressure",
+   "verdict": "confirmed",
+   "why": "B, small. 3.9 points overall and 5.3 in untreated people at the clinic, but 2.8 over 24 hours. That doesn't clearly pass the 5-point line.",
+   "evidence_pmids": [
+    "32500831",
+    "42960746"
+   ]
+  },
+  {
+   "id": "grade-stroke",
+   "verdict": "confirmed",
+   "why": "D, 0 trials. The big trial swapped cooking salt, which also cut sodium, so it isn't a pill trial.",
+   "evidence_pmids": [
+    "34459569",
+    "35944931"
+   ]
+  },
+  {
+   "id": "grade-heart-disease",
+   "verdict": "confirmed",
+   "why": "D, 0 trials. Neal 2021 is a salt substitute and Jons 2025 mixed pills and medicine.",
+   "evidence_pmids": [
+    "34459569",
+    "40879429"
+   ]
+  },
+  {
+   "id": "grade-hydration",
+   "verdict": "confirmed",
+   "why": "C, mixed, on four trials that split four ways.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "s1",
+   "verdict": "confirmed",
+   "why": "Mine. Kidney Stones dose said 1,200 to 3,200 mg. The top came from Lojanapiwat's 81 mEq, a potassium-sodium mix. Plain citrate trials used 40 to 60 mEq, about 1,600 to 2,350 mg. Follow-up ran to 4 years, not 3.",
+   "evidence_pmids": [
+    "26439475",
+    "22099273"
+   ]
+  },
+  {
+   "id": "s2",
+   "verdict": "confirmed",
+   "why": "Mine. Removed 'equal twelve 99 mg pills', 'twelve times' and 'fourteen 99 mg pills'. They read like a recipe for stacking pills.",
+   "evidence_pmids": [
+    "27566636"
+   ]
+  },
+  {
+   "id": "s3",
+   "verdict": "confirmed",
+   "why": "Mine. Every line that suggests a salt substitute or food now tells people with kidney disease to ask first, and salt substitute lines add blood pressure or heart medicine. Fruit and vegetables were the most common cause in the case reports.",
+   "evidence_pmids": [
+    "29588531",
+    "39809248"
+   ]
+  },
+  {
+   "id": "s4",
+   "verdict": "confirmed",
+   "why": "Mine. 'Many of the trials left out people at risk' understated it. Cochrane says all 26 did.",
+   "evidence_pmids": [
+    "35944931"
+   ]
+  },
+  {
+   "id": "s5",
+   "verdict": "confirmed",
+   "why": "Mine. 'None found bleeding' is now 'None reported bleeding', because two abstracts don't mention it. 'Nobody has shown' for broken bones is now 'We found no trial'.",
+   "evidence_pmids": [
+    "3698061",
+    "3891194"
+   ]
+  }
+ ]
 }
