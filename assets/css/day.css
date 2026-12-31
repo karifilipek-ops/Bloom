@@ -1440,3 +1440,6 @@ html body.clean main a.next-card:hover, html body.clean main a.next-card:active 
   html body main.home > .panel > .foot { grid-column: 1 / -1; }
   html body main.home .tiles { gap: 14px 12px; }
 }
+
+/* the diet result's sentence: lines of even length, so no word stands alone */
+html body.clean main #r-sentence { text-wrap: balance; }
