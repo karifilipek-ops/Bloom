@@ -3,7 +3,7 @@
  "name": "Selenium",
  "updated": "2026-12-31",
  "rubric": "1.3",
- "status": "draft",
+ "status": "reviewed",
  "one_liner": "Most people get enough from food and can skip it. It won't prevent cancer or heart disease, and years at 200 mcg a day may slightly raise your risk of type 2 diabetes.",
  "rows": [
   {
@@ -11,27 +11,35 @@
    "claim": "Thyroid Function",
    "type": "benefit",
    "applies_to": "People with Hashimoto's, an autoimmune thyroid disease",
-   "effect": "trivial",
-   "direction": "improves",
+   "effect": "none",
+   "direction": "neutral",
    "studies": 24,
    "studies_basis": "Counted by hand: randomized trials of selenium in Hashimoto's that reported TSH, the main thyroid blood test. 22 come from the table in Huwiler 2024, plus CATALYST 2024 and AkbariRad 2024. In 6, TSH fell more than in the comparison group. In 1 it rose, and in 17 there was no clear difference. One retracted trial is left out.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "C",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "17 of 24 trials found no change in TSH, and the average shift is tiny. Selenium does lower thyroid antibodies, but in the biggest trial that didn't make people feel better or need less medicine.",
+   "grade_reason": "17 of 24 trials found no change in TSH, the main thyroid blood test, and the average for everyone could be no effect at all. Antibodies do fall, but in the biggest trial people didn't feel better or need less medicine.",
    "safety_label": null,
-   "effect_number": "TSH in people not taking thyroid pills: standardized difference -0.21 (95% CI -0.41 to -0.02; 7 comparisons, 869 people). Everyone pooled: -0.21 (-0.43 to 0.01; 26 comparisons, 2,063 people). TPO antibodies: -0.96 (-1.36 to -0.56; 29 comparisons, 2,358 people), low certainty. (Huwiler 2024.)",
+   "effect_number": "TSH, everyone pooled: standardized difference -0.21 (95% CI -0.43 to 0.01; 26 comparisons, 2,063 people). TSH in people not on thyroid pills: -0.21 (-0.41 to -0.02; 7 comparisons, 869 people). Thyroid hormone (free T4): 0.05 (-0.15 to 0.25). TPO antibodies: -0.96 (-1.36 to -0.56; 29 comparisons, 2,358 people), low certainty. (Huwiler 2024.)",
    "real_life": "Your antibody test may look better. You probably won't feel it, and you shouldn't expect to lower your thyroid dose.",
    "groups": [
     {
-     "group": "Taking levothyroxine",
-     "finding": "412 people took 200 mcg a day or placebo for 12 months. TSH, medicine dose and quality of life all came out the same, though antibodies fell a bit more."
+     "group": "Antibodies (a blood test)",
+     "finding": "These fall on selenium in the pooled trials, though not in every trial. Lower antibodies haven't been shown to make people feel better."
     },
     {
-     "group": "Not on thyroid pills yet",
-     "finding": "This is the one group where TSH dropped a little, in 7 comparisons with 869 people."
+     "group": "Thyroid hormone levels",
+     "finding": "Free T4, a main thyroid hormone, didn't change across 21 comparisons. TSH dipped a little in people not on thyroid pills."
+    },
+    {
+     "group": "How people feel on thyroid pills",
+     "finding": "412 people took 200 mcg a day or placebo for 12 months. Quality of life and medicine dose came out the same."
+    },
+    {
+     "group": "Low in iodine too",
+     "finding": "In 52 children in central Africa who were short of iodine and selenium, 50 mcg of selenium a day cut the thyroid hormone T4 by about a third in 2 months."
     },
     {
      "group": "Healthy thyroid",
@@ -40,15 +48,11 @@
     {
      "group": "Overactive thyroid (Graves' disease)",
      "finding": "430 people took 200 mcg a day or placebo on top of normal treatment. About 54% weren't in remission either way."
-    },
-    {
-     "group": "Low selenium to start",
-     "finding": "Most trials that checked had people who were low to begin with. In the 412-person trial, starting low didn't change the quality of life result."
     }
    ],
    "dose": "60 to 400 mcg a day, usually 200 mcg",
    "duration": "2 to 12 months",
-   "plain_english": "In Hashimoto's, selenium lowers the antibodies on your lab report, but the main thyroid test barely moves. In the biggest trial, people on thyroid pills felt no better and needed the same dose. If your thyroid is healthy, there's nothing to fix.",
+   "plain_english": "If you have Hashimoto's, selenium can lower the antibodies on your lab report. That's a blood test, not a cure. Thyroid hormone levels barely move, and in the biggest trial people felt no better. If you're low in iodine, selenium alone can make your thyroid worse.",
    "sources": [
     {
      "pmid": "38243784",
@@ -59,7 +63,7 @@
      "journal": "Thyroid",
      "type": "meta-analysis",
      "read": "full_text",
-     "finding_quote": "selenium supplementation decreased TSH in patients without THRT (SMD -0.21 [confidence interval, CI -0.43 to -0.02]; 7 cohorts, 869 participants; I^2^ = 0%)",
+     "finding_quote": "TPOAb (SMD -0.96 [CI -1.36 to -0.56]; 29 cohorts; 2358 participants; I^2^ = 90%)",
      "funding_or_coi": null
     },
     {
@@ -73,18 +77,6 @@
      "read": "full_text",
      "finding_quote": "no difference between the two groups was observed in the ThyPRO-39 composite score",
      "funding_or_coi": "Danish public research councils; Pharma Nord supplied the tablets; one author holds shares in a company that sells selenium tests"
-    },
-    {
-     "pmid": "40898469",
-     "doi": "10.1097/MD.0000000000044043",
-     "title": "Clinical efficacy of selenium supplementation in patients with Hashimoto thyroiditis: A systematic review and meta-analysis.",
-     "first_author": "Zhang H",
-     "year": 2025,
-     "journal": "Medicine (Baltimore)",
-     "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "Significant effects on declining the TSH titers were found after 6 months (SMD = -0.18, 95%CI = -0.35 to -0.01; P = .03).",
-     "funding_or_coi": null
     },
     {
      "pmid": "18258627",
@@ -133,10 +125,58 @@
      "read": "abstract",
      "finding_quote": "there is a greater decrease in the level of TSH compared to the control group",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "1424183",
+     "doi": "10.1111/j.1365-2265.1992.tb02268.x",
+     "title": "Effect of selenium supplementation on thyroid hormone metabolism in an iodine and selenium deficient population.",
+     "first_author": "Contempré B",
+     "year": 1992,
+     "journal": "Clin Endocrinol (Oxf)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "After 2 months of selenium supplementation, mean +/- SD serum T4 decreased from 73.1 +/- 45.4 to 48.3 +/- 23.7 nmol/l (P less than 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "8427203",
+     "doi": "10.1093/ajcn/57.2.271S",
+     "title": "Selenium deficiency mitigates hypothyroxinemia in iodine-deficient subjects.",
+     "first_author": "Vanderpas JB",
+     "year": 1993,
+     "journal": "Am J Clin Nutr",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Selenium supplementation is thus not indicated without iodine or thyroid hormone supplementation in cases of combined selenium and iodine deficiencies.",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Several single trials saw no effect even on antibodies. In a 6-month trial of women with thyroid antibodies, selenium changed neither the antibodies, TSH nor quality of life.",
+   "counter_evidence": "One review saw a small TSH drop at 6 months, and another saw one in people not on thyroid pills. Two Hashimoto's trials we read saw no change even in antibodies. In 8 women who got enough selenium and were only slightly low in iodine, selenium did no harm to the thyroid.",
    "counter_sources": [
+    {
+     "pmid": "40898469",
+     "doi": "10.1097/MD.0000000000044043",
+     "title": "Clinical efficacy of selenium supplementation in patients with Hashimoto thyroiditis: A systematic review and meta-analysis.",
+     "first_author": "Zhang H",
+     "year": 2025,
+     "journal": "Medicine (Baltimore)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Significant effects on declining the TSH titers were found after 6 months (SMD = -0.18, 95%CI = -0.35 to -0.01; P = .03).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38243784",
+     "doi": "10.1089/thy.2023.0556",
+     "title": "Selenium Supplementation in Patients with Hashimoto Thyroiditis: A Systematic Review and Meta-Analysis of Randomized Clinical Trials.",
+     "first_author": "Huwiler VV",
+     "year": 2024,
+     "journal": "Thyroid",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The meta-analysis demonstrated a significant decrease in TSH levels after selenium supplementation compared with the control group in patients without THRT",
+     "funding_or_coi": null
+    },
     {
      "pmid": "23844613",
      "doi": "10.1111/cen.12284",
@@ -159,6 +199,281 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "No significant difference in the TPOAb levels was found after Se administration",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "8227976",
+     "doi": "10.1007/BF03348886",
+     "title": "Selenium administration does not cause thyroid insufficiency in subjects with mild iodine deficiency and sufficient selenium intake.",
+     "first_author": "Roti E",
+     "year": 1993,
+     "journal": "J Endocrinol Invest",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "the supplementation of selenium did not decompensate thyroid hormone synthesis of euthyroid subjects with reduced thyroid iodine organification",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "18565817",
+     "who": "Balázs 2008 (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "20526530",
+     "who": "Bonfig 2010 (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "27730079",
+     "who": "Chakrabarti 2016 (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25894865",
+     "who": "de Farias 2015 (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "12656658",
+     "who": "Duntas 2003 (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "23844613",
+     "who": "Eskes 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "11932302",
+     "who": "Gärtner 2002 (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "33650299",
+     "who": "Hu 2021 (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "29456972",
+     "who": "Kachouei 2018 (TSH rose; from a review)",
+     "result": "worse"
+    },
+    {
+     "pmid": "18302514",
+     "who": "Karanikas 2008 (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "30182359",
+     "who": "Karimi 2019 (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Krysiak 2012 (164 women; from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "30306604",
+     "who": "Kyrgios 2019 (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "25758370",
+     "who": "Mahmoodianfard 2015 (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "20039895",
+     "who": "Nacamulli 2010",
+     "result": "none"
+    },
+    {
+     "pmid": "27493883",
+     "who": "Negro 2016 (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "26835425",
+     "who": "Pilli 2015 (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "28042649",
+     "who": "Pirola 2016 (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Preda 2017 (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Shabalina 2019 (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "32676110",
+     "who": "Tian 2020 (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "30398407",
+     "who": "Wang 2018 (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "38215286",
+     "who": "CATALYST, Larsen 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "38807724",
+     "who": "AkbariRad 2024",
+     "result": "benefit"
+    }
+   ]
+  },
+  {
+   "id": "thyroid-eye-disease",
+   "claim": "Thyroid Eye Disease",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 5,
+   "studies_basis": "The 5 randomized trials with 303 people in Kostadinov 2026.",
+   "participants": 303,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "A score for red, swollen eyes improved on selenium, mainly in mild disease. But quality of life and vision didn't clearly improve across the trials, and all of them were small.",
+   "safety_label": null,
+   "effect_number": "Eye activity score: -1.05 points (95% CI -1.61 to -0.48; 5 trials, 303 people in all; Kostadinov 2026). Mild disease only: -1.41 (-1.95 to -0.88). Quality of life improved: RR 1.72 (0.43 to 6.92). Visual function: +6.3 points (-1.4 to 14.0).",
+   "real_life": "If it's mild, your eyes may get a bit less red and swollen. Don't count on clearer vision or a lasting change.",
+   "groups": [
+    {
+     "group": "Mild disease",
+     "finding": "In a 159-person trial in Europe, 6 months of selenium beat placebo for quality of life and eye signs, and slowed the disease."
+    },
+    {
+     "group": "Already enough selenium",
+     "finding": "In Korea, 70 people finished a trial. Selenium looked better at 3 months, but quality of life was the same at 6 months."
+    },
+    {
+     "group": "Moderate to severe disease",
+     "finding": "No clear drop in the eye activity score. In 25 people in Thailand, eyelids improved but quality of life didn't."
+    },
+    {
+     "group": "5 years later",
+     "finding": "In a Chinese trial of 74 people, selenium helped early on, but both groups ended up about the same."
+    }
+   ],
+   "dose": "200 mcg a day",
+   "duration": "6 months",
+   "plain_english": "Thyroid eye disease makes eyes red, swollen or bulging, mostly in people with Graves' disease. If yours is mild, 6 months of selenium may calm it, mainly if you're low in selenium. Let your eye doctor guide it, because 200 mcg plus food gets close to the daily limit.",
+   "sources": [
+    {
+     "pmid": "42355878",
+     "doi": "10.3390/jcm15124710",
+     "title": "Efficacy of Selenium Supplementation in Graves' Orbitopathy: A Systematic Review and Meta-Analysis of Randomized Controlled Trials with Trial Sequential Analysis.",
+     "first_author": "Kostadinov N",
+     "year": 2026,
+     "journal": "J Clin Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Sel supplementation was associated with a significant reduction in clinical activity score (MD -1.05; 95% CI -1.61 to -0.48; I^2^ = 52%; p < 0.01).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21591944",
+     "doi": "10.1056/NEJMoa1012985",
+     "title": "Selenium and the course of mild Graves' orbitopathy.",
+     "first_author": "Marcocci C",
+     "year": 2011,
+     "journal": "N Engl J Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "was associated with an improved quality of life (P<0.001) and less eye involvement (P=0.01) and slowed the progression of Graves' orbitopathy (P=0.01), as compared with placebo",
+     "funding_or_coi": "University of Pisa and the Italian Ministry for Education, University and Research"
+    },
+    {
+     "pmid": "39138905",
+     "doi": "10.1111/cen.15128",
+     "title": "The efficacy and safety of selenium supplementation versus placebo in the treatment of Graves' orbitopathy: A systematic review and meta-analysis of randomised controlled trials.",
+     "first_author": "Sharabati I",
+     "year": 2024,
+     "journal": "Clin Endocrinol (Oxf)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Selenium is effective in reducing CAS and improving the palpebral aperture and GO-QOL in patients with GO.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34297684",
+     "doi": "10.1530/EJE-21-0479",
+     "title": "The 2021 European Group on Graves' orbitopathy (EUGOGO) clinical practice guidelines for the medical management of Graves' orbitopathy.",
+     "first_author": "Bartalena L",
+     "year": 2021,
+     "journal": "Eur J Endocrinol",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "In mild and active GO, control of risk factors, local treatments, and selenium (selenium-deficient areas) are usually sufficient",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Across 5 trials, quality of life and vision didn't clearly improve. A Korean trial in people with enough selenium found no gain at 6 months, and a Chinese one found no lasting difference at 5 years.",
+   "counter_sources": [
+    {
+     "pmid": "42355878",
+     "doi": "10.3390/jcm15124710",
+     "title": "Efficacy of Selenium Supplementation in Graves' Orbitopathy: A Systematic Review and Meta-Analysis of Randomized Controlled Trials with Trial Sequential Analysis.",
+     "first_author": "Kostadinov N",
+     "year": 2026,
+     "journal": "J Clin Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "No significant differences were observed in QoL improvement (RR 1.72; 95% CI 0.43 to 6.92; I^2^ = 86%; p = 0.24) or visual function (MD 6.31; 95% CI -1.40 to 14.03; I^2^ = 45%; p = 0.11).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40014353",
+     "doi": "10.1001/jamaophthalmol.2024.6337",
+     "title": "Selenium vs Control for Graves Ophthalmopathy in a Selenium-Sufficient Area: A Randomized Clinical Trial.",
+     "first_author": "Ahn HY",
+     "year": 2025,
+     "journal": "JAMA Ophthalmol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "selenium supplementation did not improve QOL or clinical parameters in patients with mild to moderate GO in selenium-sufficient regions at 6 months",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38374579",
+     "doi": "10.1080/01676830.2024.2315566",
+     "title": "Selenium supplementation in inactive moderate to severe Graves' orbitopathy patients: a randomized controlled trial.",
+     "first_author": "Potita P",
+     "year": 2024,
+     "journal": "Orbit",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "GO-QOL and CAS score improvement showed no statistically significant difference between both groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38200401",
+     "doi": "10.1007/s12020-023-03672-5",
+     "title": "Selenium in the treatment of mild-to-moderate Graves' orbitopathy: a 5-year prospective controlled cohort study.",
+     "first_author": "Wang C",
+     "year": 2024,
+     "journal": "Endocrine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "this regimen makes no difference in long-term outcomes",
      "funding_or_coi": null
     }
    ]
@@ -304,12 +619,12 @@
    "grade_override": null,
    "grade_reason": "Cochrane pooled the best trials and found no protection, and rated that evidence as high certainty. The one trial that looked promising in the 1990s wasn't confirmed by a much larger one.",
    "safety_label": null,
-   "effect_number": "Any cancer: RR 1.01 (95% CI 0.93 to 1.10; 3 low-bias trials, 19,475 people). Cancer deaths: 1.02 (0.80 to 1.30). Prostate cancer: 1.01 (0.90 to 1.14). In SELECT, 837 of 8,752 men on selenium got cancer and 824 of 8,696 on placebo.",
+   "effect_number": "Any cancer: RR 1.01 (95% CI 0.93 to 1.10; 3 low-bias trials, 19,475 people). Cancer deaths: 1.02 (0.80 to 1.30). Prostate cancer: 1.01 (0.90 to 1.14). SELECT, prostate cancer: HR 1.09 (99% CI 0.93 to 1.27). Any cancer in SELECT: 837 of 8,752 men on selenium and 824 of 8,696 on placebo.",
    "real_life": "About 96 of every 1,000 men got cancer on selenium over 5 and a half years, and about 95 on placebo.",
    "groups": [
     {
      "group": "Prostate cancer",
-     "finding": "SELECT gave 200 mcg a day to thousands of men. Prostate cancer wasn't less common: 432 cases on selenium, 416 on placebo."
+     "finding": "SELECT gave 200 mcg a day to thousands of men. With longer follow-up, 575 men on selenium got prostate cancer and 529 on placebo, a gap that could be chance."
     },
     {
      "group": "Already high selenium",
@@ -429,7 +744,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The 1996 skin cancer trial saw fewer cancers overall (77 against 119) and half the cancer deaths, though those weren't its main goals. A small Chinese trial saw less liver cancer in people with hepatitis B. A later look at SELECT found fewer melanomas on selenium.",
+   "counter_evidence": "The 1996 skin cancer trial saw fewer cancers overall (77 against 119) and half the cancer deaths, though those weren't its main goals. A small Chinese trial saw less liver cancer in people with hepatitis B. A later look at SELECT found fewer melanomas on selenium. Some other cancers leaned the other way, but none clearly.",
    "counter_sources": [
     {
      "pmid": "8971064",
@@ -478,6 +793,18 @@
      "read": "full_text",
      "finding_quote": "for melanoma, HR 0.71, 95% CI 0.54-0.95",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "42581651",
+     "doi": "10.1093/aje/kwag189",
+     "title": "The Selenium and Vitamin E Cancer Prevention Trial (SELECT): a secondary, post-intervention analysis on potential excess chronic disease incidence induced by selenium administration.",
+     "first_author": "Vinceti M",
+     "year": 2026,
+     "journal": "Am J Epidemiol",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "an increased risk of myeloma (HR 1.28, 95% CI 0.73-2.26",
+     "funding_or_coi": null
     }
    ]
   },
@@ -495,7 +822,7 @@
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "All 5 trials lean the same way and European safety experts call the link causal, with moderate certainty. But the average rise is small and other reviews say it could still be chance.",
+   "grade_reason": "All 5 trials lean the same way and European safety experts call the link causal, with moderate certainty. But the average rise is small, and some reviews say it could still be chance.",
    "safety_label": "May slightly raise the risk",
    "effect_number": "RR 1.11 (95% CI 1.00 to 1.24; 5 trials) in the EFSA 2023 review. SELECT: 724 new cases on selenium (10.0%) and 669 on placebo (9.3%), RR 1.07 (99% CI 0.94 to 1.22). Skin cancer trial: 58 against 39 cases, HR 1.55 (1.03 to 2.33).",
    "real_life": "In the biggest trial, about 100 of 1,000 men on selenium got diabetes over 5 and a half years, against about 93 on placebo. That gap could be chance.",
@@ -510,7 +837,7 @@
     },
     {
      "group": "Already have type 2 diabetes",
-     "finding": "In one trial, fasting sugar and HbA1c ended up higher on selenium than on placebo."
+     "finding": "The trials clash. In one, blood sugar ended up higher on selenium than on placebo. In a small 2026 trial, it dropped over 8 weeks."
     }
    ],
    "dose": "200 to 400 mcg a day",
@@ -578,7 +905,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Three other reviews found a similar small rise that could be chance. A lung cancer trial of 1,561 people saw no increase in diabetes.",
+   "counter_evidence": "Three other reviews found a similar small rise that could be chance. A fourth put it at 11%, just clear of chance (1.01 to 1.22). A lung cancer trial of 1,561 people saw no increase in diabetes.",
    "counter_sources": [
     {
      "pmid": "24858736",
@@ -617,6 +944,18 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "29974401",
+     "doi": "10.1007/s10654-018-0422-8",
+     "title": "Selenium exposure and the risk of type 2 diabetes: a systematic review and meta-analysis.",
+     "first_author": "Vinceti M",
+     "year": 2018,
+     "journal": "Eur J Epidemiol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "selenium supplementation increased the risk of diabetes by 11% (RR 1.11, 95% CI 1.01-1.22)",
+     "funding_or_coi": null
+    },
+    {
      "pmid": "24002495",
      "doi": "10.1200/JCO.2013.49.2173",
      "title": "Randomized, double-blind, placebo-controlled, phase III chemoprevention trial of selenium supplementation in patients with resected stage I non-small-cell lung cancer: ECOG 5597.",
@@ -626,6 +965,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "No increase in diabetes mellitus or skin cancer was detected.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42631762",
+     "doi": "10.1007/s00394-026-04091-8",
+     "title": "Impact of organic selenium supplementation on glycaemic control and quality of life in patients with diabetic neuropathy: a randomized placebo-controlled trial.",
+     "first_author": "Bahari P",
+     "year": 2026,
+     "journal": "Eur J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Selenium supplementation significantly reduced FBS [adjusted mean difference (aMD) (95% CI): -33.95 mg/dL(- 64.2 to - 5.5); p=0.021]",
      "funding_or_coi": null
     }
    ],
@@ -980,19 +1331,19 @@
    "id": "sperm-quality",
    "claim": "Sperm Quality",
    "type": "benefit",
-   "applies_to": "Men with fertility problems",
-   "effect": "mixed",
-   "direction": "improves",
-   "studies": 5,
-   "studies_basis": "Counted by hand: randomized trials of selenium by itself that tested semen. None was a clean win: 1 split, 3 with no benefit over the comparison group, and 1 with worse results. Two of them had healthy men. The largest positive trial is left out because its journal has warned readers about its data.",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 3,
+   "studies_basis": "Counted by hand: placebo-controlled trials of selenium by itself that tested semen. 1 was split, 1 found nothing and 1 had worse results. Trials without a placebo group and mixes are left out, and so is the largest positive trial, because its journal has warned readers about its data.",
    "participants": null,
    "consistency": "low",
    "quality": "serious_concerns",
-   "grade": "C",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "One review finds sperm swim better on selenium, but from just two trials. Other trials found nothing, and one in healthy men saw sperm swim worse.",
+   "grade_reason": "Only three placebo-controlled trials tested selenium alone. One leaned positive, one found nothing, and in one, sperm swam worse.",
    "safety_label": null,
-   "effect_number": "Share of moving sperm: +15.3 percentage points (95% CI 11.7 to 18.8; 2 trials, low certainty) in Michaelsen 2025. Hawkes 2001, healthy men eating about 300 mcg a day: down 32% at 13 weeks, and 18% below the start at the end.",
+   "effect_number": "No pooled number for selenium alone. Michaelsen 2025 gives +15.3 percentage points of moving sperm (95% CI 11.7 to 18.8), but one of its two trials added vitamin E. Hawkes 2001, healthy men eating about 300 mcg a day: down 32% at 13 weeks, and 18% below the start at the end.",
    "real_life": "There's no good evidence that it helps you have a baby.",
    "groups": [
     {
@@ -1004,26 +1355,14 @@
      "finding": "300 mcg a day for 48 weeks did nothing for sperm in one trial. In 11 men eating a high-selenium diet, sperm moved less."
     },
     {
-     "group": "Antioxidant blends",
-     "finding": "174 men took a mix that included selenium or placebo. Sperm didn't improve and live births were no higher: 15% against 24%."
+     "group": "Mixed with other antioxidants",
+     "finding": "In a 60-man trial, sperm moved better after 3 months on selenium plus vitamin E. Selenium with vitamin E and folic acid did nothing in another trial, and in 174 men a bigger mix didn't raise live births: 15% against 24% on placebo."
     }
    ],
    "dose": "100 to 300 mcg a day",
    "duration": "3 to 11 months",
-   "plain_english": "It might help sperm swim better if you're low in selenium, but the trials are small and don't agree. A big antioxidant trial found no gain. If you're trying for a baby, see a doctor before you spend money on this.",
+   "plain_english": "Selenium hasn't been shown to improve sperm by itself. A few small trials don't agree, and in one, healthy men's sperm moved less. A 174-man trial of an antioxidant mix found no gain either. If you're trying for a baby, see a doctor before you spend money on this.",
    "sources": [
-    {
-     "pmid": "40431450",
-     "doi": "10.3390/nu17101710",
-     "title": "The Effect of Dietary Supplements on Male Infertility in Terms of Pregnancy, Live Birth, and Sperm Parameters: A Systematic Review and Meta-Analysis.",
-     "first_author": "Michaelsen MP",
-     "year": 2025,
-     "journal": "Nutrients",
-     "type": "meta-analysis",
-     "read": "full_text",
-     "finding_quote": "selenium, carnitine, and coenzyme Q10 improved motility",
-     "funding_or_coi": null
-    },
     {
      "pmid": "9698665",
      "doi": "10.1046/j.1464-410x.1998.00683.x",
@@ -1033,36 +1372,9 @@
      "journal": "Br J Urol",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "selenium supplementation in subfertile men with low selenium status can improve sperm motility and the chance of successful conception",
+     "finding_quote": "Sperm motility increased in both selenium-treated groups, in contrast to a slight decline in the placebo group, but the difference was not significant.",
      "funding_or_coi": null
     },
-    {
-     "pmid": "32572802",
-     "doi": "10.1007/s12011-020-02251-3",
-     "title": "Impact of Coenzyme Q10 and Selenium on Seminal Fluid Parameters and Antioxidant Status in Men with Idiopathic Infertility.",
-     "first_author": "Alahmar AT",
-     "year": 2021,
-     "journal": "Biol Trace Elem Res",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "treatment with CoQ10 (200 mg) or selenium (200 μg) could improve sperm concentration, motility, and antioxidant status in infertile men with idiopathic OAT with CoQ10 providing the higher improvement",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "31160241",
-     "doi": "10.1016/j.rbmo.2019.03.099",
-     "title": "Influence of oral vitamin and mineral supplementation on male infertility: a meta-analysis and systematic review.",
-     "first_author": "Buhling K",
-     "year": 2019,
-     "journal": "Reprod Biomed Online",
-     "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "This analysis suggests supplementation with selenium (alone or combined with N-acetylcysteine)",
-     "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "Selenium did nothing for sperm in 42 healthy men, or in men with fertility problems given two different forms. A high-selenium diet made sperm move less. In a 174-person trial of an antioxidant mix, neither sperm nor live births improved.",
-   "counter_sources": [
     {
      "pmid": "19342701",
      "doi": "10.2164/jandrol.108.006940",
@@ -1073,18 +1385,6 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Se supplementation had no effect on sperm Se, serum androgen concentrations, or sperm count, motility, progressive velocity, or morphology",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "8575984",
-     "doi": null,
-     "title": "Selenium supplementation enhances the element concentration in blood and seminal fluid but does not change the spermatozoal quality characteristics in subfertile men.",
-     "first_author": "Iwanier K",
-     "year": 1995,
-     "journal": "J Androl",
-     "type": "other",
-     "read": "abstract",
-     "finding_quote": "Se supplementation did not improve the spermatozoal quality characteristics of sperm count, motility and, morphology.",
      "funding_or_coi": null
     },
     {
@@ -1110,6 +1410,69 @@
      "read": "abstract",
      "finding_quote": "Antioxidants do not improve semen parameters or DNA integrity among men with male factor infertility.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "33497041",
+     "doi": "10.22074/ijfs.2021.6236",
+     "title": "The Effect of Daily Intake of Selenium, Vitamin E and Folic Acid on Sperm Parameters in Males with Idiopathic Infertility: A Single-Blind Randomized Controlled Clinical Trial.",
+     "first_author": "Bahmyari R",
+     "year": 2021,
+     "journal": "Int J Fertil Steril",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Consumption of selenium, vitamin E and folic acid in infertile men with asthenozoospermia was not effective",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One review says sperm swim better on selenium, but it leans on two small trials, and one of them added vitamin E. In a trial against CoQ10, sperm improved on both, but nobody got a placebo.",
+   "counter_sources": [
+    {
+     "pmid": "40431450",
+     "doi": "10.3390/nu17101710",
+     "title": "The Effect of Dietary Supplements on Male Infertility in Terms of Pregnancy, Live Birth, and Sperm Parameters: A Systematic Review and Meta-Analysis.",
+     "first_author": "Michaelsen MP",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "selenium, carnitine, and coenzyme Q10 improved motility",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34516655",
+     "doi": "10.22037/uj.v18i.6325",
+     "title": "Effect of Selenium and Vitamin E on the Level of Sperm HSPA2+, Intracellular Superoxide Anion and Chromatin Integrity in Idiopathic Asthenoteratozoospermia: A Double-Blind, Randomized, Placebo- Controlled Trial.",
+     "first_author": "Sabeti P",
+     "year": 2021,
+     "journal": "Urol J",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "administration of vitamin E and selenium for three months may improve sperm motility and viability",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "9698665",
+     "doi": "10.1046/j.1464-410x.1998.00683.x",
+     "title": "The effect of oral selenium supplementation on human sperm motility.",
+     "first_author": "Scott R",
+     "year": 1998,
+     "journal": "Br J Urol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "selenium supplementation in subfertile men with low selenium status can improve sperm motility and the chance of successful conception",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32572802",
+     "doi": "10.1007/s12011-020-02251-3",
+     "title": "Impact of Coenzyme Q10 and Selenium on Seminal Fluid Parameters and Antioxidant Status in Men with Idiopathic Infertility.",
+     "first_author": "Alahmar AT",
+     "year": 2021,
+     "journal": "Biol Trace Elem Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "treatment with CoQ10 (200 mg) or selenium (200 μg) could improve sperm concentration, motility, and antioxidant status in infertile men with idiopathic OAT with CoQ10 providing the higher improvement",
+     "funding_or_coi": null
     }
    ],
    "counted_trials": [
@@ -1119,11 +1482,6 @@
      "result": "split"
     },
     {
-     "pmid": "8575984",
-     "who": "Iwanier 1995 (two forms compared, no placebo, no change)",
-     "result": "none"
-    },
-    {
      "pmid": "11545288",
      "who": "Hawkes 2001 (11 healthy men, high-selenium diet)",
      "result": "worse"
@@ -1131,11 +1489,6 @@
     {
      "pmid": "19342701",
      "who": "Hawkes 2009 (42 healthy men)",
-     "result": "none"
-    },
-    {
-     "pmid": "32572802",
-     "who": "Alahmar 2021 (compared with CoQ10, no placebo)",
      "result": "none"
     }
    ]
@@ -1147,8 +1500,8 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 25,
-   "studies_basis": "The 25 trials in Saadh 2024. That count covers all its blood fat results, so a few may not have measured LDL.",
+   "studies": 17,
+   "studies_basis": "At least 17 trials. That's how many list LDL among their results in the table of trials in Yang 2026.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
@@ -1174,7 +1527,7 @@
    ],
    "dose": "Often 200 mcg a day; 100 to 300 mcg in the longest trial",
    "duration": "Up to 5 years",
-   "plain_english": "Selenium isn't a cholesterol supplement. Averaged over 25 trials, LDL stayed where it was. If yours is high, work on proven options with your doctor.",
+   "plain_english": "Selenium isn't a cholesterol supplement. Averaged over many trials, LDL stayed about where it was. If yours is high, work on proven options with your doctor.",
    "sources": [
     {
      "pmid": "39260819",
@@ -1263,7 +1616,8 @@
      "finding_quote": "should not be used to justify the use of selenium supplementation as additional or alternative therapy for dyslipidemia",
      "funding_or_coi": null
     }
-   ]
+   ],
+   "studies_min": true
   },
   {
    "id": "triglycerides",
@@ -1272,8 +1626,8 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 25,
-   "studies_basis": "The 25 trials in Saadh 2024. That count covers all its blood fat results, so a few may not have measured triglycerides.",
+   "studies": 19,
+   "studies_basis": "At least 19 trials. That's how many list triglycerides among their results in the table of trials in Yang 2026.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
@@ -1356,7 +1710,8 @@
      "finding_quote": "triglycerides (p = 0.02)",
      "funding_or_coi": null
     }
-   ]
+   ],
+   "studies_min": true
   },
   {
    "id": "hdl-cholesterol",
@@ -1365,8 +1720,8 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 25,
-   "studies_basis": "The 25 trials in Saadh 2024. That count covers all its blood fat results, so a few may not have measured HDL.",
+   "studies": 18,
+   "studies_basis": "At least 18 trials. That's how many list HDL among their results in the table of trials in Yang 2026.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
@@ -1437,7 +1792,8 @@
      "finding_quote": "selenium increased HDL-C (WMD = 2.63 mg/dL; 95% CI: 0.01, 5.26; low certainty)",
      "funding_or_coi": null
     }
-   ]
+   ],
+   "studies_min": true
   },
   {
    "id": "blood-glucose",
@@ -1453,14 +1809,14 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Two reviews found no clear change in fasting sugar or HbA1c, the 3-month average. In people with type 2 diabetes, one trial saw sugar go up.",
+   "grade_reason": "Two reviews found no clear change in fasting sugar or HbA1c, the 3-month average. In people with type 2 diabetes, one trial saw sugar go up and a small one saw it fall.",
    "safety_label": null,
    "effect_number": "Fasting glucose: -2.2 mg/dL (95% CI -6.4 to 2.1; 28 reports, 2,655 people) and HbA1c -0.21 points (-0.63 to 0.20) in Yang 2026. Vajdi 2023: -1.3 mg/dL (-4.0 to 1.4).",
    "real_life": "Don't expect your blood sugar to change.",
    "groups": [
     {
      "group": "Type 2 diabetes",
-     "finding": "In one trial, fasting sugar and HbA1c ended up higher on selenium than on placebo."
+     "finding": "In one trial, fasting sugar and HbA1c ended up higher on selenium than on placebo. A small 2026 trial of 50 people found the opposite, a drop over 8 weeks."
     },
     {
      "group": "Healthy older adults",
@@ -1473,7 +1829,7 @@
    ],
    "dose": "Usually 200 mcg a day",
    "duration": "From a few weeks to 5 years",
-   "plain_english": "Selenium doesn't lower blood sugar. If you have diabetes, don't take it for that: one trial saw sugar get worse, and years of high doses may raise the odds of diabetes in the first place.",
+   "plain_english": "Across all the trials, selenium doesn't lower blood sugar. In people with diabetes the results clash: one trial saw sugar get worse, and a small, short one saw it drop. Years of high doses may raise the odds of getting diabetes, so don't take it for this.",
    "sources": [
     {
      "pmid": "42958331",
@@ -1536,8 +1892,20 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "In the Danish trial, HbA1c was slightly lower at 6 months on 100 mcg a day, but the doses didn't clearly differ and it was gone by 2 years.",
+   "counter_evidence": "In 50 people with type 2 diabetes and nerve damage, fasting sugar fell by about 34 mg/dL more than on placebo over 8 weeks. That's a surprisingly big drop from one small trial. In the Danish trial, HbA1c was slightly lower at 6 months on 100 mcg a day, but the doses didn't clearly differ and it was gone by 2 years.",
    "counter_sources": [
+    {
+     "pmid": "42631762",
+     "doi": "10.1007/s00394-026-04091-8",
+     "title": "Impact of organic selenium supplementation on glycaemic control and quality of life in patients with diabetic neuropathy: a randomized placebo-controlled trial.",
+     "first_author": "Bahari P",
+     "year": 2026,
+     "journal": "Eur J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Selenium supplementation significantly reduced FBS [adjusted mean difference (aMD) (95% CI): -33.95 mg/dL(- 64.2 to - 5.5); p=0.021]",
+     "funding_or_coi": null
+    },
     {
      "pmid": "30280459",
      "doi": "10.1111/dom.13549",
@@ -1556,24 +1924,32 @@
    "id": "insulin-sensitivity",
    "claim": "Insulin Sensitivity",
    "type": "benefit",
-   "applies_to": "People with type 2 diabetes or related conditions",
+   "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
    "studies": 18,
-   "studies_basis": "The 18 reports with 980 people that measured insulin resistance (HOMA-IR) in Yang 2026.",
+   "studies_basis": "The 18 reports with 980 people that measured insulin resistance in Yang 2026.",
    "participants": 980,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Short trials, mostly from Iran, find a gain. Longer trials and trials outside Asia don't, and several papers in this area have been flagged for data problems.",
+   "grade_reason": "Short trials, all from Asia, find a gain. A US trial of almost 3 years didn't, and several papers in this area have been flagged for data problems.",
    "safety_label": null,
-   "effect_number": "HOMA-IR: -0.58 (95% CI -0.84 to -0.31; 18 reports, 980 people) in Yang 2026, low certainty. Vajdi 2023: -0.82 (-2.14 to 0.50), not clear, but fasting insulin fell 3.0 units (-5.1 to -0.9).",
+   "effect_number": "Insulin resistance score (HOMA-IR): -0.58 (95% CI -0.84 to -0.31; 18 reports, 980 people) in Yang 2026, low certainty. Vajdi 2023: -0.82 (-2.14 to 0.50), not clear, but fasting insulin fell 3.0 units (-5.1 to -0.9).",
    "real_life": "Maybe a small change on a lab test. It hasn't turned into lower blood sugar.",
    "groups": [
     {
+     "group": "With type 2 or pregnancy diabetes",
+     "finding": "The average gain wasn't clear. One small 2026 trial did see a gain over 8 weeks."
+    },
+    {
+     "group": "Without diabetes",
+     "finding": "The gain was clear here, but only in short trials."
+    },
+    {
      "group": "Long-term use",
-     "finding": "People took 200 mcg a day or placebo for almost 3 years. Insulin sensitivity didn't change."
+     "finding": "People in the US took 200 mcg a day or placebo for almost 3 years. Insulin sensitivity didn't change."
     }
    ],
    "dose": "Usually 200 mcg a day",
@@ -1603,9 +1979,21 @@
      "read": "abstract",
      "finding_quote": "Pooled analysis showed that selenium intake significantly reduced fasting insulin (WMD: -3.02 µIu/mL, 95% CI; -5.13, -0.90, P = 0.005)",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "42631762",
+     "doi": "10.1007/s00394-026-04091-8",
+     "title": "Impact of organic selenium supplementation on glycaemic control and quality of life in patients with diabetic neuropathy: a randomized placebo-controlled trial.",
+     "first_author": "Bahari P",
+     "year": 2026,
+     "journal": "Eur J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "HOMA-IR [aMD (95% CI): -1.57 (- 3.06 to - 0.08); p=0.039)",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A trial of almost 3 years found no change in insulin sensitivity. Two reviews found no clear change in HOMA-IR.",
+   "counter_evidence": "A US trial of almost 3 years found no change in how well insulin works. Two reviews found no clear change in insulin resistance.",
    "counter_sources": [
     {
      "pmid": "30899530",
@@ -1758,21 +2146,25 @@
    "id": "cognition",
    "claim": "Cognition",
    "type": "benefit",
-   "applies_to": "People with memory problems or thyroid disease",
-   "effect": "too_little_research",
+   "applies_to": null,
+   "effect": "none",
    "direction": "neutral",
-   "studies": 4,
-   "studies_basis": "Counted by hand: randomized trials with a selenium-only group that tested thinking. 1 beat its comparison group, 1 was split and 2 showed no clear benefit. All were small, and all were in patients.",
+   "studies": 5,
+   "studies_basis": "Counted by hand: randomized trials with a selenium-only group that tested thinking or counted dementia. The one large trial found no protection from dementia. Of 4 small ones in patients, 1 beat its comparison group, 1 was split and 2 showed no clear benefit.",
    "participants": null,
    "consistency": "low",
-   "quality": "serious_concerns",
+   "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Just four small trials, all in patients. None tested healthy adults.",
+   "grade_reason": "A trial of 7,540 older men found no clear protection from dementia. Four small trials in patients don't agree, and none tested healthy adults' thinking.",
    "safety_label": null,
-   "effect_number": "No pooled number for selenium alone. Brazil nut trial: better word finding (P = 0.007) and shape copying (P = 0.031), 20 finishers. Graves' disease trial: about 1.9 points better on a 30-point memory test (95% CI 1.2 to 2.0).",
-   "real_life": "Too early to say.",
+   "effect_number": "Dementia: HR 0.83 (95% CI 0.60 to 1.13); 325 of 7,338 men got it across all four groups (4.4%). No pooled number for thinking tests. Brazil nut trial: better word finding (P = 0.007) and shape copying (P = 0.031), 20 finishers. Graves' disease trial: about 1.9 points better on a 30-point thinking test (95% CI 1.2 to 2.0).",
+   "real_life": "Don't expect it to sharpen your memory or protect it.",
    "groups": [
+    {
+     "group": "Dementia in older men",
+     "finding": "7,540 men 60 and older took selenium, vitamin E, both or placebo for years. Dementia wasn't clearly less common on selenium."
+    },
     {
      "group": "Mild memory problems",
      "finding": "20 older adults finished a trial of one Brazil nut a day for 6 months. They did better on 2 thinking tests than people who got none."
@@ -1783,35 +2175,23 @@
     },
     {
      "group": "Overactive thyroid",
-     "finding": "124 people with Graves' disease and low memory scores got normal treatment with or without selenium. Scores improved more with it, but there was no placebo."
+     "finding": "124 people with Graves' disease and low scores on a thinking test got normal treatment with or without selenium. Scores improved more with it, but there was no placebo."
     }
    ],
-   "dose": "One Brazil nut or 200 mcg a day; one trial used a much higher drug dose",
-   "duration": "12 weeks to 6 months",
-   "plain_english": "There's no good test of selenium for memory or focus in healthy people. A few small trials in patients hint at a gain. In more than 7,000 older men, it didn't prevent dementia.",
+   "dose": "200 mcg a day or one Brazil nut; one trial used a much higher drug dose",
+   "duration": "12 weeks to about 5 years",
+   "plain_english": "In more than 7,000 older men, selenium didn't clearly prevent dementia. There's no good test of it for memory or focus in healthy people. A few small trials in patients hint at a gain, but they don't agree.",
    "sources": [
     {
-     "pmid": "25567069",
-     "doi": "10.1007/s00394-014-0829-2",
-     "title": "Effects of Brazil nut consumption on selenium status and cognitive performance in older adults with mild cognitive impairment: a randomized controlled pilot trial.",
-     "first_author": "Rita Cardoso B",
-     "year": 2016,
-     "journal": "Eur J Nutr",
+     "pmid": "28319243",
+     "doi": "10.1001/jamaneurol.2016.5778",
+     "title": "Association of Antioxidant Supplement Use and Dementia in the Prevention of Alzheimer's Disease by Vitamin E and Selenium Trial (PREADViSE).",
+     "first_author": "Kryscio RJ",
+     "year": 2017,
+     "journal": "JAMA Neurol",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "After 6 months, improvements in verbal fluency (p = 0.007) and constructional praxis (p = 0.031) were significantly greater on the supplemented group when compared with the control group.",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "42844756",
-     "doi": "10.1177/10815589261497366",
-     "title": "Effects of selenium supplementation on cognitive function in patients with hyperthyroidism caused by Graves' disease: A randomized prospective study.",
-     "first_author": "Huang J",
-     "year": 2026,
-     "journal": "J Investig Med",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "the MoCA scores, blood selenium concentrations and TSH levels in the combined treatment group were significantly higher than those in the conventional treatment group (all p < 0.05)",
+     "finding_quote": "Neither supplement prevented dementia.",
      "funding_or_coi": null
     },
     {
@@ -1839,8 +2219,32 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "In the drug-strength Alzheimer's trial, only people whose spinal fluid selenium rose held steady, and that split was made after the fact. A 7,540-man trial found no protection from dementia.",
+   "counter_evidence": "A Brazil nut a day helped on 2 thinking tests in 20 older adults, and selenium helped in a Graves' disease trial with no placebo. In a drug-strength Alzheimer's trial, only people whose spinal fluid selenium rose held steady, and that split was made after the fact.",
    "counter_sources": [
+    {
+     "pmid": "25567069",
+     "doi": "10.1007/s00394-014-0829-2",
+     "title": "Effects of Brazil nut consumption on selenium status and cognitive performance in older adults with mild cognitive impairment: a randomized controlled pilot trial.",
+     "first_author": "Rita Cardoso B",
+     "year": 2016,
+     "journal": "Eur J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "After 6 months, improvements in verbal fluency (p = 0.007) and constructional praxis (p = 0.031) were significantly greater on the supplemented group when compared with the control group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42844756",
+     "doi": "10.1177/10815589261497366",
+     "title": "Effects of selenium supplementation on cognitive function in patients with hyperthyroidism caused by Graves' disease: A randomized prospective study.",
+     "first_author": "Huang J",
+     "year": 2026,
+     "journal": "J Investig Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the MoCA scores, blood selenium concentrations and TSH levels in the combined treatment group were significantly higher than those in the conventional treatment group (all p < 0.05)",
+     "funding_or_coi": null
+    },
     {
      "pmid": "30215171",
      "doi": "10.1007/s13311-018-0662-z",
@@ -1852,21 +2256,14 @@
      "read": "abstract",
      "finding_quote": "responsive group did not deteriorate in Mini-Mental Status Examination (MMSE) as non-responsive group (p = 0.03)",
      "funding_or_coi": null
-    },
-    {
-     "pmid": "28319243",
-     "doi": "10.1001/jamaneurol.2016.5778",
-     "title": "Association of Antioxidant Supplement Use and Dementia in the Prevention of Alzheimer's Disease by Vitamin E and Selenium Trial (PREADViSE).",
-     "first_author": "Kryscio RJ",
-     "year": 2017,
-     "journal": "JAMA Neurol",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Neither supplement prevented dementia.",
-     "funding_or_coi": null
     }
    ],
    "counted_trials": [
+    {
+     "pmid": "28319243",
+     "who": "Kryscio 2017 (men 60 and older)",
+     "result": "none"
+    },
     {
      "pmid": "25567069",
      "who": "Cardoso 2016 (one Brazil nut a day, mild memory problems: better on 2 of the tests)",
@@ -1890,103 +2287,11 @@
    ]
   },
   {
-   "id": "dementia",
-   "claim": "Dementia",
-   "type": "benefit",
-   "applies_to": "Older men",
-   "effect": "none",
-   "direction": "neutral",
-   "studies": 1,
-   "studies_basis": "One large trial, PREADViSE, which ran inside SELECT.",
-   "participants": 7540,
-   "consistency": "moderate",
-   "quality": "some_concerns",
-   "grade": "D",
-   "grade_override": null,
-   "grade_reason": "One large, long trial found no clear protection. It's just one trial, and only in men.",
-   "safety_label": null,
-   "effect_number": "HR 0.83 (95% CI 0.60 to 1.13). 325 of 7,338 men got dementia across all four groups (4.4%).",
-   "real_life": "No clear protection.",
-   "groups": [],
-   "dose": "200 mcg a day",
-   "duration": "About 5 years of pills, with follow-up after",
-   "plain_english": "Thousands of men 60 and older took selenium or placebo for years. Dementia wasn't clearly less common on selenium.",
-   "sources": [
-    {
-     "pmid": "28319243",
-     "doi": "10.1001/jamaneurol.2016.5778",
-     "title": "Association of Antioxidant Supplement Use and Dementia in the Prevention of Alzheimer's Disease by Vitamin E and Selenium Trial (PREADViSE).",
-     "first_author": "Kryscio RJ",
-     "year": 2017,
-     "journal": "JAMA Neurol",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Dementia incidence (325 of 7338 men [4.4%]) was not different among the 4 study arms.",
-     "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "none found after searching: selenium[Title] AND (dementia OR Alzheimer) AND randomized controlled trial[Publication Type]",
-   "counter_sources": [],
-   "counted_trials": [
-    {
-     "pmid": "28319243",
-     "who": "Kryscio 2017 (men 60 and older)",
-     "result": "none"
-    }
-   ]
-  },
-  {
-   "id": "cataracts",
-   "claim": "Cataracts",
-   "type": "benefit",
-   "applies_to": "Older men",
-   "effect": "none",
-   "direction": "neutral",
-   "studies": 1,
-   "studies_basis": "One large trial that ran inside SELECT.",
-   "participants": 11267,
-   "consistency": "moderate",
-   "quality": "good",
-   "grade": "D",
-   "grade_override": null,
-   "grade_reason": "One large trial found no clear difference. It's just one trial, and only in men.",
-   "safety_label": null,
-   "effect_number": "HR 0.91 (95% CI 0.75 to 1.11): 185 cataracts with selenium and 204 without, over 5.6 years.",
-   "real_life": "No clear protection.",
-   "groups": [],
-   "dose": "200 mcg a day",
-   "duration": "5.6 years on average",
-   "plain_english": "In more than 11,000 men, cataracts were about as common with selenium as without it.",
-   "sources": [
-    {
-     "pmid": "25232809",
-     "doi": "10.1001/jamaophthalmol.2014.3478",
-     "title": "Age-related cataract in men in the selenium and vitamin e cancer prevention trial eye endpoints study: a randomized clinical trial.",
-     "first_author": "Christen WG",
-     "year": 2015,
-     "journal": "JAMA Ophthalmol",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "There were 185 cataracts in the selenium group and 204 in the no selenium group (hazard ratio, 0.91; 95 % CI, 0.75-1.11; P = .37).",
-     "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "none found after searching: selenium AND cataract AND (randomized OR trial) AND supplementation",
-   "counter_sources": [],
-   "counted_trials": [
-    {
-     "pmid": "25232809",
-     "who": "Christen 2015 (healthy older men)",
-     "result": "none"
-    }
-   ]
-  },
-  {
    "id": "mood",
    "claim": "Mood",
    "type": "benefit",
    "applies_to": null,
-   "effect": "none",
+   "effect": "too_little_research",
    "direction": "neutral",
    "studies": 3,
    "studies_basis": "Counted by hand: trials of selenium by itself that measured general mood in healthy people. The largest and one tiny one found nothing, and one small older trial found a benefit.",
@@ -2099,17 +2404,17 @@
    "id": "depression-symptoms",
    "claim": "Depression Symptoms",
    "type": "benefit",
-   "applies_to": "Pregnancy, after birth, or depression treatment",
+   "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 6,
-   "studies_basis": "Counted by hand: placebo-controlled trials of selenium by itself that scored depression. 4 beat placebo and 2 didn't.",
+   "studies": 7,
+   "studies_basis": "Counted by hand: placebo-controlled trials of selenium by itself that scored depression. 4 beat placebo and 3 didn't.",
    "participants": null,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Four small Iranian trials found lower scores. Only about half the women finished one of them, and two small trials outside Iran found nothing.",
+   "grade_reason": "Four small Iranian trials found lower scores, but only about half the women finished one of them. Three other small trials found no clear effect.",
    "safety_label": null,
    "effect_number": "Points on a depression score against placebo: -2.8 (95% CI -4.6 to -1.0) on selenium yeast and -1.8 (-3.5 to 0.0) on selenite after birth. In high-risk pregnancy: -5.6 (-7.0 to -4.3). Added to sertraline: a mean change of -5.1.",
    "real_life": "A small drop in the score in some trials. It's not a stand-in for treatment.",
@@ -2127,8 +2432,8 @@
      "finding": "42 adults with major depression finished a trial that added 55 mcg of nano-selenium to sertraline. Scores fell more than with sertraline and placebo."
     },
     {
-     "group": "Graves' disease or HIV",
-     "finding": "Two small trials found no effect on depression."
+     "group": "Graves' disease, HIV or migraine",
+     "finding": "Three small trials found no clear effect on depression."
     }
    ],
    "dose": "55 to 200 mcg a day",
@@ -2196,7 +2501,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2022 review said there isn't enough evidence that selenium helps depression. Trials in people with Graves' disease and with HIV found no effect on it.",
+   "counter_evidence": "A 2022 review said there isn't enough evidence that selenium helps depression. Trials in people with Graves' disease, HIV and migraine found no clear effect on it.",
    "counter_sources": [
     {
      "pmid": "36314383",
@@ -2233,6 +2538,18 @@
      "read": "abstract",
      "finding_quote": "No apparent selenium-related affect on depression or distress was observed.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "38757125",
+     "doi": "10.3389/fnut.2024.1369373",
+     "title": "The effect of selenium supplementation on oxidative stress, clinical and physiological symptoms in patients with migraine: a double-blinded randomized clinical trial.",
+     "first_author": "Balali A",
+     "year": 2024,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "For other outcome variables, we found no significant effect.",
+     "funding_or_coi": null
     }
    ],
    "counted_trials": [
@@ -2265,6 +2582,11 @@
      "pmid": "12906343",
      "who": "Shor-Posner 2003 (HIV)",
      "result": "none"
+    },
+    {
+     "pmid": "38757125",
+     "who": "Balali 2024 (migraine)",
+     "result": "none"
     }
    ]
   },
@@ -2275,14 +2597,14 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 10,
-   "studies_basis": "Counted by hand: trials of selenium by itself that asked people how they feel overall. 7 found no difference, 2 small thyroid trials found a gain and 1 was split. Trials in thyroid eye disease are left out because they used an eye questionnaire.",
+   "studies": 11,
+   "studies_basis": "Counted by hand: trials of selenium by itself that asked people how they feel overall. 8 found no difference, 2 small thyroid trials found a gain and 1 was split. Trials in thyroid eye disease are left out because they used an eye questionnaire. They're under Eye Disease.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Seven of ten trials found no difference, including the three largest.",
+   "grade_reason": "Eight of eleven trials found no difference, including the three largest.",
    "safety_label": null,
    "effect_number": "Hashimoto's on thyroid pills (412 people): 28.8 on selenium and 28.0 on placebo after 12 months, where lower is better (P = 0.602). No pooled number for all groups.",
    "real_life": "Don't expect to feel better overall.",
@@ -2292,13 +2614,13 @@
      "finding": "Two small trials found a gain. The 412-person trial and three smaller ones didn't."
     },
     {
-     "group": "Mild thyroid eye disease",
-     "finding": "This is the one place it looked useful. In a 159-person trial, quality of life and the eyes did better on selenium than on placebo. A trial in Korea, where people get plenty of selenium, found no gain at 6 months."
+     "group": "Type 2 diabetes with nerve damage",
+     "finding": "In 50 people, 8 weeks on 200 mcg a day didn't beat placebo for quality of life."
     }
    ],
    "dose": "80 to 300 mcg a day",
-   "duration": "3 to 30 months",
-   "plain_english": "People don't feel better on selenium in most trials, whether they're healthy, have asthma or have a thyroid problem. Mild thyroid eye disease may be an exception if your selenium is low. Ask your eye doctor about that one.",
+   "duration": "8 weeks to 30 months",
+   "plain_english": "People don't feel better on selenium in most trials, whether they're healthy, have asthma or have a thyroid problem. Mild thyroid eye disease may be an exception. See Eye Disease for that one.",
    "sources": [
     {
      "pmid": "38215286",
@@ -2383,9 +2705,21 @@
      "read": "abstract",
      "finding_quote": "No significant change in thyroid echogenicity, thyroid volume and quality of life was observed within and between the groups.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "42631762",
+     "doi": "10.1007/s00394-026-04091-8",
+     "title": "Impact of organic selenium supplementation on glycaemic control and quality of life in patients with diabetic neuropathy: a randomized placebo-controlled trial.",
+     "first_author": "Bahari P",
+     "year": 2026,
+     "journal": "Eur J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Improvements in WHOQOL-BREF and sleep quality were observed within the selenium group but did not reach statistical significance in between-group analyses",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Two small Hashimoto's trials reported better well-being. In rheumatoid arthritis, two parts of a quality of life survey improved. In a 159-person trial of mild thyroid eye disease, people did better on 200 mcg a day than on placebo.",
+   "counter_evidence": "Two small Hashimoto's trials reported better well-being. In rheumatoid arthritis, two parts of a quality of life survey improved.",
    "counter_sources": [
     {
      "pmid": "38243784",
@@ -2409,30 +2743,6 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "When examining the quality of life a significant (p<0.01) improvement in arm movements and health feeling was evidenced in selenium-treated patients.",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "21591944",
-     "doi": "10.1056/NEJMoa1012985",
-     "title": "Selenium and the course of mild Graves' orbitopathy.",
-     "first_author": "Marcocci C",
-     "year": 2011,
-     "journal": "N Engl J Med",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "was associated with an improved quality of life (P<0.001) and less eye involvement (P=0.01)",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "40014353",
-     "doi": "10.1001/jamaophthalmol.2024.6337",
-     "title": "Selenium vs Control for Graves Ophthalmopathy in a Selenium-Sufficient Area: A Randomized Clinical Trial.",
-     "first_author": "Ahn HY",
-     "year": 2025,
-     "journal": "JAMA Ophthalmol",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "selenium supplementation did not improve QOL or clinical parameters in patients with mild to moderate GO in selenium-sufficient regions at 6 months",
      "funding_or_coi": null
     }
    ],
@@ -2486,271 +2796,11 @@
      "pmid": "11578015",
      "who": "Peretz 2001 (rheumatoid arthritis)",
      "result": "split"
-    }
-   ]
-  },
-  {
-   "id": "endurance",
-   "claim": "Endurance",
-   "type": "benefit",
-   "applies_to": "Men in endurance training",
-   "effect": "too_little_research",
-   "direction": "neutral",
-   "studies": 1,
-   "studies_basis": "One placebo-controlled trial of selenium by itself, published in several papers.",
-   "participants": 24,
-   "consistency": "low",
-   "quality": "some_concerns",
-   "grade": "D",
-   "grade_override": null,
-   "grade_reason": "One trial of 24 men, which found nothing.",
-   "safety_label": null,
-   "effect_number": "No size given: selenium had no effect on physical performance over 10 weeks of training.",
-   "real_life": "No reason to expect a faster run.",
-   "groups": [],
-   "dose": "180 or 240 mcg a day (the papers disagree)",
-   "duration": "10 weeks",
-   "plain_english": "Selenium hasn't been shown to help you train harder or longer. In the one trial we found, 24 men did 10 weeks of endurance training, and selenium added nothing.",
-   "sources": [
-    {
-     "pmid": "7752866",
-     "doi": null,
-     "title": "Selenium and training effects on the glutathione system and aerobic performance.",
-     "first_author": "Tessier F",
-     "year": 1995,
-     "journal": "Med Sci Sports Exerc",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Se supplementation at the dose used had no effect on physical performance.",
-     "funding_or_coi": null
     },
     {
-     "pmid": "9176870",
-     "doi": "10.1016/S0946-672X(97)80008-9",
-     "title": "Effects of endurance training on skeletal muscle oxidative capacities with and without selenium supplementation.",
-     "first_author": "Margaritis I",
-     "year": 1997,
-     "journal": "J Trace Elem Med Biol",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "selenium supplementation has no effect on endurance training-induced adaptations",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "30909645",
-     "doi": "10.3390/nu11030696",
-     "title": "The Role of Mineral and Trace Element Supplementation in Exercise and Athletic Performance: A Systematic Review.",
-     "first_author": "Heffernan SM",
-     "year": 2019,
-     "journal": "Nutrients",
-     "type": "systematic review",
-     "read": "abstract",
-     "finding_quote": "there is little evidence to support the use of MTE supplementation to improve physiological markers of athletic performance",
-     "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "none found after searching: selenium[Title] AND (exercise OR endurance OR athletes) AND randomized controlled trial[Publication Type]",
-   "counter_sources": [],
-   "counted_trials": [
-    {
-     "pmid": "7752866",
-     "who": "Tessier 1995 (24 men)",
+     "pmid": "42631762",
+     "who": "Bahari 2026 (type 2 diabetes with nerve damage)",
      "result": "none"
-    }
-   ]
-  },
-  {
-   "id": "muscle-strength",
-   "claim": "Muscle Strength",
-   "type": "benefit",
-   "applies_to": "Older women with thin bones",
-   "effect": "too_little_research",
-   "direction": "neutral",
-   "studies": 1,
-   "studies_basis": "One placebo-controlled trial of selenium by itself that tested grip strength.",
-   "participants": 120,
-   "consistency": "low",
-   "quality": "good",
-   "grade": "D",
-   "grade_override": null,
-   "grade_reason": "One good trial of 120 women, and it found nothing. We found no trial that paired selenium with lifting.",
-   "safety_label": null,
-   "effect_number": "No difference in grip strength after 26 weeks on 50 or 200 mcg a day.",
-   "real_life": "Don't expect to get stronger.",
-   "groups": [],
-   "dose": "50 or 200 mcg a day",
-   "duration": "26 weeks",
-   "plain_english": "Selenium didn't make older women stronger over 6 months. We found no trial in people who lift.",
-   "sources": [
-    {
-     "pmid": "33842907",
-     "doi": "10.1016/S2666-7568(21)00051-9",
-     "title": "Effect of selenium supplementation on musculoskeletal health in older women: a randomised, double-blind, placebo-controlled trial.",
-     "first_author": "Walsh JS",
-     "year": 2021,
-     "journal": "Lancet Healthy Longev",
-     "type": "RCT",
-     "read": "full_text",
-     "finding_quote": "Selenium supplementation at these doses does not affect musculoskeletal health in postmenopausal women.",
-     "funding_or_coi": "UK National Institute for Health Research"
-    }
-   ],
-   "counter_evidence": "none found after searching: selenium[Title] AND (muscle strength OR resistance training) AND randomized controlled trial[Publication Type]",
-   "counter_sources": [],
-   "counted_trials": [
-    {
-     "pmid": "33842907",
-     "who": "Walsh 2021 (women after menopause)",
-     "result": "none"
-    }
-   ]
-  },
-  {
-   "id": "bone-density",
-   "claim": "Bone Density",
-   "type": "benefit",
-   "applies_to": "Older adults",
-   "effect": "none",
-   "direction": "neutral",
-   "studies": 2,
-   "studies_basis": "Counted by hand: placebo-controlled trials of selenium by itself that measured bone. One measured bone density and blood markers of bone loss, the other blood markers only. Neither found a benefit.",
-   "participants": null,
-   "consistency": "high",
-   "quality": "good",
-   "grade": "D",
-   "grade_override": null,
-   "grade_reason": "Two well-run trials, one of them 5 years long, found no effect on bones.",
-   "safety_label": null,
-   "effect_number": "No difference in bone breakdown markers at 26 weeks, or in four bone markers at 5 years (P = 0.53 to 0.79).",
-   "real_life": "It won't strengthen your bones.",
-   "groups": [
-    {
-     "group": "Women with thin bones",
-     "finding": "120 women past menopause took 50 or 200 mcg a day or placebo for 26 weeks, with no benefit."
-    },
-    {
-     "group": "Older Danes",
-     "finding": "Blood markers of bone didn't change after 5 years on up to 300 mcg a day."
-    }
-   ],
-   "dose": "50 to 300 mcg a day",
-   "duration": "26 weeks to 5 years",
-   "plain_english": "Researchers tested selenium pills for bones in older adults. They didn't help, even after 5 years.",
-   "sources": [
-    {
-     "pmid": "33842907",
-     "doi": "10.1016/S2666-7568(21)00051-9",
-     "title": "Effect of selenium supplementation on musculoskeletal health in older women: a randomised, double-blind, placebo-controlled trial.",
-     "first_author": "Walsh JS",
-     "year": 2021,
-     "journal": "Lancet Healthy Longev",
-     "type": "RCT",
-     "read": "full_text",
-     "finding_quote": "Selenium supplementation at these doses does not affect musculoskeletal health in postmenopausal women.",
-     "funding_or_coi": "UK National Institute for Health Research"
-    },
-    {
-     "pmid": "36093566",
-     "doi": "10.1002/jbmr.4703",
-     "title": "Long-Term Selenium-Yeast Supplementation Does Not Affect Bone Turnover Markers: A Randomized Placebo-Controlled Trial.",
-     "first_author": "Perri G",
-     "year": 2022,
-     "journal": "J Bone Miner Res",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "There was no significant effect of selenium supplementation on OC (6 months p = 0.37; 5 years p = 0.63)",
-     "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "In the 26-week trial, spine density differed slightly from placebo at 50 mcg but not at 200 mcg. The authors think that was chance.",
-   "counter_sources": [
-    {
-     "pmid": "33842907",
-     "doi": "10.1016/S2666-7568(21)00051-9",
-     "title": "Effect of selenium supplementation on musculoskeletal health in older women: a randomised, double-blind, placebo-controlled trial.",
-     "first_author": "Walsh JS",
-     "year": 2021,
-     "journal": "Lancet Healthy Longev",
-     "type": "RCT",
-     "read": "full_text",
-     "finding_quote": "in the absence of any effect on bone turnover or any BMD effect in the 200 μg group, this is likely to be a spurious result",
-     "funding_or_coi": "UK National Institute for Health Research"
-    }
-   ],
-   "counted_trials": [
-    {
-     "pmid": "33842907",
-     "who": "Walsh 2021 (women after menopause)",
-     "result": "none"
-    },
-    {
-     "pmid": "36093566",
-     "who": "Perri 2022 (older Danes, blood markers)",
-     "result": "none"
-    }
-   ]
-  },
-  {
-   "id": "asthma-symptoms",
-   "claim": "Asthma Symptoms",
-   "type": "benefit",
-   "applies_to": "Adults with asthma",
-   "effect": "none",
-   "direction": "neutral",
-   "studies": 2,
-   "studies_basis": "Counted by hand: placebo-controlled trials of selenium by itself in asthma. The large one found nothing and the small one was split.",
-   "participants": 221,
-   "consistency": "moderate",
-   "quality": "some_concerns",
-   "grade": "D",
-   "grade_override": null,
-   "grade_reason": "The larger, longer trial found no benefit. A trial of 24 people saw better overall ratings but no change in lung function.",
-   "safety_label": null,
-   "effect_number": "Asthma quality of life score: -0.05 against placebo (95% CI -0.19 to 0.09; 197 people, 24 weeks).",
-   "real_life": "It won't ease your asthma.",
-   "groups": [],
-   "dose": "100 mcg a day",
-   "duration": "14 to 24 weeks",
-   "plain_english": "Selenium doesn't help asthma. In 197 adults, 24 weeks of it did nothing for symptoms, lung function or inhaler use. Keep taking your regular medicine.",
-   "sources": [
-    {
-     "pmid": "17234657",
-     "doi": "10.1136/thx.2006.071563",
-     "title": "Randomised, double blind, placebo-controlled trial of selenium supplementation in adult asthma.",
-     "first_author": "Shaheen SO",
-     "year": 2007,
-     "journal": "Thorax",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Selenium supplementation was not associated with any significant improvement in secondary outcomes compared with placebo.",
-     "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "In a 24-person trial, doctors rated more people as improved on selenium. Their lung function tests didn't back that up.",
-   "counter_sources": [
-    {
-     "pmid": "8457023",
-     "doi": null,
-     "title": "Selenium supplementation in intrinsic asthma.",
-     "first_author": "Hasselmark L",
-     "year": 1993,
-     "journal": "Allergy",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "This improvement could, however, not be validated by significant changes in the separate clinical parameters of lung function and airway hyperresponsiveness.",
-     "funding_or_coi": null
-    }
-   ],
-   "counted_trials": [
-    {
-     "pmid": "17234657",
-     "who": "Shaheen 2007 (197 adults)",
-     "result": "none"
-    },
-    {
-     "pmid": "8457023",
-     "who": "Hasselmark 1993 (24 adults: better overall rating, same lung function)",
-     "result": "split"
     }
    ]
   },
@@ -2761,18 +2811,22 @@
    "applies_to": "People with rheumatoid arthritis",
    "effect": "mixed",
    "direction": "improves",
-   "studies": 7,
-   "studies_basis": "The 7 studies with 367 people in Long 2025. That count covers all its results, so not every study measured pain.",
-   "participants": 367,
+   "studies": 3,
+   "studies_basis": "At least 3: the placebo-controlled trials we could confirm measured pain or tender joints. 1 did better on selenium and 2 didn't beat placebo. A 2025 review pooled 7 arthritis trials, but doesn't say in its summary how many measured pain.",
+   "participants": null,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "One review found less pain, but swelling, stiffness and blood markers didn't improve. Two placebo trials we read found no clear gain.",
+   "grade_reason": "One review found less pain, but swelling, stiffness and blood markers didn't improve. The single trials clash, and an older review found no convincing evidence.",
    "safety_label": null,
    "effect_number": "Pain: -12.7 points on a 100-point scale (95% CI -19.1 to -6.3; Long 2025). Morning stiffness: 0.00 (-0.13 to 0.13).",
    "real_life": "Pain may ease a little in some people. Stiffness and swelling don't.",
    "groups": [
+    {
+     "group": "Selenium with fish oil",
+     "finding": "70 people all took fish oil. After 3 months, those who also got 200 mcg of selenium a day had fewer tender or swollen joints and less morning stiffness."
+    },
     {
      "group": "200 mcg a day for 90 days",
      "finding": "55 people got better on selenium and on placebo, with no difference between them."
@@ -2783,8 +2837,8 @@
     }
    ],
    "dose": "200 to 400 mcg a day",
-   "duration": "About 12 weeks",
-   "plain_english": "One review says selenium eases joint pain in rheumatoid arthritis. But in two placebo trials, people on selenium didn't clearly do better, and across all the trials swelling and stiffness didn't change. Don't use it in place of your arthritis medicine.",
+   "duration": "About 3 to 6 months",
+   "plain_english": "One review says selenium eases joint pain in rheumatoid arthritis, but swelling and stiffness didn't change. Single trials clash, and in one, people on placebo did just as well. Don't use it in place of your arthritis medicine.",
    "sources": [
     {
      "pmid": "40695138",
@@ -2796,6 +2850,18 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "Meta-analysis revealed that selenium supplementation has beneficial effects on joint pain in patients with rheumatoid arthritis.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "9417493",
+     "doi": "10.1007/BF03041958",
+     "title": "[Selenium concentration in erythrocytes of patients with rheumatoid arthritis. Clinical and laboratory chemistry infection markers during administration of selenium].",
+     "first_author": "Heinle K",
+     "year": 1997,
+     "journal": "Med Klin (Munich)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "At the end of the experimental period the selenium supplemented group showed less tender or swollen joints, and morning stiffness.",
      "funding_or_coi": null
     },
     {
@@ -2811,7 +2877,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "In a 55-person trial, pain fell just as much on placebo. In another, the gap in disease activity was gone once starting differences were taken into account.",
+   "counter_evidence": "In a 55-person trial, pain fell just as much on placebo. A 6-month trial of 40 people found no benefit on 256 mcg a day. In another, the gap in disease activity was gone once starting differences were taken into account. A 2007 review found no convincing evidence.",
    "counter_sources": [
     {
      "pmid": "11578015",
@@ -2836,6 +2902,48 @@
      "read": "abstract",
      "finding_quote": "after adjusting for baseline values, the observed difference between groups did not remain significant",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "3909379",
+     "doi": "10.3109/03009748509102039",
+     "title": "Selenium treatment in rheumatoid arthritis.",
+     "first_author": "Tarp U",
+     "year": 1985,
+     "journal": "Scand J Rheumatol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no significant antirheumatic effect of selenium could be demonstrated",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17522095",
+     "doi": "10.1093/rheumatology/kem116",
+     "title": "The antioxidant vitamins A, C, E and selenium in the treatment of arthritis: a systematic review of randomized clinical trials.",
+     "first_author": "Canter PH",
+     "year": 2007,
+     "journal": "Rheumatology (Oxford)",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "There is presently no convincing evidence that selenium, vitamin A, vitamin C or the combination product selenium ACE is effective in the treatment of any type of arthritis.",
+     "funding_or_coi": null
+    }
+   ],
+   "studies_min": true,
+   "counted_trials": [
+    {
+     "pmid": "11578015",
+     "who": "Peretz 2001 (55 people)",
+     "result": "none"
+    },
+    {
+     "pmid": "9417493",
+     "who": "Heinle 1997 (70 people, all on fish oil)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "37306592",
+     "who": "Mehrpooya 2023 (51 people; compared with their own start only)",
+     "result": "none"
     }
    ]
   },
@@ -2892,26 +3000,26 @@
    "applies_to": "Pregnant women",
    "effect": "too_little_research",
    "direction": "improves",
-   "studies": 2,
-   "studies_basis": "Counted by hand: placebo-controlled trials of selenium by itself that counted preeclampsia or pregnancy high blood pressure. 1 found a benefit and 1 didn't.",
+   "studies": 3,
+   "studies_basis": "Counted by hand: placebo-controlled trials of selenium by itself that counted preeclampsia or pregnancy high blood pressure. 1 found a benefit and 2 didn't.",
    "participants": null,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Two small trials with few cases can't settle this.",
+   "grade_reason": "Three small trials with few cases can't settle this. A 2023 review set aside 11 reports after checking whether they could be trusted, and still called the evidence limited.",
    "safety_label": null,
-   "effect_number": "Tara 2010: 0 cases on selenium and 3 on placebo, not a clear difference. Han 1994 (100 women): fewer cases of pregnancy high blood pressure, no size given in the summary.",
+   "effect_number": "Pooled: RR 0.28 (95% CI 0.09 to 0.84; 3 trials, 439 women; Xu 2016). Tara 2010: 0 cases on selenium and 3 on placebo, not a clear difference. UK trial (230 women): no clear difference, and OR 0.30 (0.09 to 1.00) after leaving out women who skipped pills.",
    "real_life": "Too early to say.",
    "groups": [
     {
      "group": "Low selenium in early pregnancy",
-     "finding": "In a UK trial, a blood marker tied to preeclampsia was lower on selenium, but only in the women who started lowest."
+     "finding": "In a UK trial of 230 women, a blood marker tied to preeclampsia was lower on selenium, but only in the women who started lowest."
     }
    ],
-   "dose": "100 mcg a day",
+   "dose": "60 to 100 mcg a day",
    "duration": "6 to 8 weeks late in pregnancy, or from the first trimester to birth",
-   "plain_english": "A few small trials hint that selenium might lower the risk of preeclampsia, a dangerous rise in blood pressure during pregnancy. It isn't proven. Don't add it without asking your doctor or midwife.",
+   "plain_english": "A few small trials hint that selenium might lower the risk of preeclampsia, a dangerous rise in blood pressure during pregnancy. There were too few cases to know. Don't add it without asking your doctor or midwife.",
    "sources": [
     {
      "pmid": "7867399",
@@ -2923,6 +3031,30 @@
      "type": "other",
      "read": "abstract",
      "finding_quote": "Se supplement on the pregnant women prevented and decreased the incidence of PIH and gestational edema",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26516080",
+     "doi": "10.1007/s12011-015-0545-7",
+     "title": "Selenium and Preeclampsia: a Systematic Review and Meta-analysis.",
+     "first_author": "Xu M",
+     "year": 2016,
+     "journal": "Biol Trace Elem Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "the relative risk for preeclampsia was 0.28 (0.09 to 0.84) for selenium supplementation (p = 0.02)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37716440",
+     "doi": "10.1016/j.ajogmf.2023.101160",
+     "title": "The effect of selenium supplementation in pregnant women on maternal, fetal, and newborn outcomes: a systematic review and meta-analysis.",
+     "first_author": "McDougall AR",
+     "year": 2023,
+     "journal": "Am J Obstet Gynecol MFM",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "There is limited evidence on the effects of selenium supplementation during pregnancy.",
      "funding_or_coi": null
     },
     {
@@ -2938,7 +3070,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "In the Iranian trial, 3 women on placebo and none on selenium got preeclampsia, which could be chance.",
+   "counter_evidence": "In the Iranian trial, 3 women on placebo and none on selenium got preeclampsia, which could be chance. In the UK trial, selenium only looked better after leaving out women who skipped their pills.",
    "counter_sources": [
     {
      "pmid": "20708525",
@@ -2951,12 +3083,41 @@
      "read": "abstract",
      "finding_quote": "The incidence of preeclampsia was lower in the selenium group (n = 0) than in the control group (n = 3), although this was not statistically significant (p > 0.05).",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "24708917",
+     "doi": "10.1017/S0007114514000531",
+     "title": "Effect of selenium on markers of risk of pre-eclampsia in UK pregnant women: a randomised, controlled pilot trial.",
+     "first_author": "Rayman MP",
+     "year": 2014,
+     "journal": "Br J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "None of the secondary outcome measures was significantly affected by treatment.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25571960",
+     "doi": "10.1017/S000711451400364X",
+     "title": "Selenium status in U.K. pregnant women and its relationship with hypertensive conditions of pregnancy.",
+     "first_author": "Rayman MP",
+     "year": 2015,
+     "journal": "Br J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "On excluding non-compliers with Se treatment, Se supplementation also significantly reduced the OR for PE/PIH (OR 0.30, 95% CI 0.09, 1.00, P= 0.049)",
+     "funding_or_coi": null
     }
    ],
    "counted_trials": [
     {
      "pmid": "20708525",
      "who": "Tara 2010 (Iran)",
+     "result": "none"
+    },
+    {
+     "pmid": "24708917",
+     "who": "Rayman 2014 (UK, 230 women)",
      "result": "none"
     },
     {
@@ -3342,10 +3503,10 @@
   }
  ],
  "safety": {
-  "upper_limit": "European experts set the limit at 255 mcg a day for adults, including in pregnancy and breastfeeding. It counts food and pills together. The US limit is older and higher, at 400 mcg. We'd go with the lower one, because hair loss showed up in a trial at about 330 mcg a day in total. Limits for kids are much lower: 70 mcg at ages 1 to 3, and 130 mcg at ages 7 to 10.",
-  "side_effects": "At around 200 mcg a day, side effects were about as common as on placebo in thyroid trials, but the biggest trial had a bit more hair loss and mild skin rash. Signs of too much: brittle or ridged nails, hair loss, garlic breath, rash, tiredness, and tingling or weakness. A big overdose brings nausea, vomiting, diarrhea, belly pain, a fast heartbeat, shaking or confusion. If you get these, stop taking it and get medical help right away. There's no proven antidote.",
-  "interactions": "Simvastatin with niacin: in a 160-person trial, adding antioxidants that included selenium weakened the rise in good cholesterol, and more people had heart events (14% against 3%). Chemo: a trial of 48 people on cisplatin tested a mix with selenium and it didn't protect the kidneys or hearing. Reviewers say it still isn't clear that selenium leaves cancer treatment working at full strength, so ask your cancer team first. Other pills: multivitamins and thyroid or hair formulas may already have selenium, so add it all up.",
-  "talk_to_clinician_first": "Talk to a doctor first if you have type 2 diabetes or a high risk of it, have had skin cancer, have thyroid disease, are in cancer treatment, or are pregnant or breastfeeding. Don't give selenium pills to a child unless a doctor says to.",
+  "upper_limit": "European experts set the limit at 255 mcg a day for adults, including in pregnancy and breastfeeding. It counts food, nuts and pills together. Brazil nuts alone can push you over: five or six can hold anywhere from about 100 to 2,000 mcg. The US limit is older and higher, at 400 mcg. We'd go with the lower one, because hair loss showed up in a trial at about 330 mcg a day in total. Limits for kids are much lower: 70 mcg at ages 1 to 3, and 130 mcg at ages 7 to 10.",
+  "side_effects": "Signs of too much: hair loss, brittle or ridged nails, garlic breath, rash, tiredness, and tingling or weakness. A big overdose brings nausea, vomiting, diarrhea, belly pain, a fast heartbeat, shaking or confusion. If you get these, stop taking it and get medical help right away. There's no proven antidote. At around 200 mcg a day, side effects were about as common as on placebo in thyroid trials, but the biggest trial had a bit more hair loss and mild skin rash. Years at that dose may also slightly raise the odds of type 2 diabetes.",
+  "interactions": "Low iodine: if you're low in iodine too, selenium alone can lower your thyroid hormone. It happened within 2 months in children short of both, on just 50 mcg a day. Fix the iodine first, with a doctor. Simvastatin with niacin: in a 160-person trial, adding selenium with vitamins C and E and beta-carotene weakened the rise in good cholesterol, and more people had heart events (14% against 3%). Chemo: cisplatin can lower selenium levels, but in 48 people on it, a mix with selenium didn't protect the kidneys or hearing. Reviewers say it still isn't clear that selenium leaves cancer treatment working at full strength, so ask your cancer team first. Other pills: multivitamins and thyroid or hair formulas may already have selenium, so add it all up.",
+  "talk_to_clinician_first": "Talk to a doctor first if you have thyroid disease or might be low in iodine, have type 2 diabetes or a high risk of it, have had skin cancer, are in cancer treatment, or are pregnant or breastfeeding. Don't give selenium pills to a child unless a doctor says to.",
   "sources": [
    {
     "pmid": "36698500",
@@ -3357,6 +3518,66 @@
     "type": "guideline",
     "read": "full_text",
     "finding_quote": "A UL of 255 μg/day is established for adult men and women (including pregnant and lactating women).",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "36698500",
+    "doi": "10.2903/j.efsa.2023.7704",
+    "title": "Scientific opinion on the tolerable upper intake level for selenium.",
+    "first_author": "EFSA Panel on Nutrition, Novel Foods and Food Allergens (NDA)",
+    "year": 2023,
+    "journal": "EFSA J",
+    "type": "guideline",
+    "read": "full_text",
+    "finding_quote": "a serving of 5 or 6 Brazil nuts could contribute approximately between 100 and 2,000 μg selenium",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "36698500",
+    "doi": "10.2903/j.efsa.2023.7704",
+    "title": "Scientific opinion on the tolerable upper intake level for selenium.",
+    "first_author": "EFSA Panel on Nutrition, Novel Foods and Food Allergens (NDA)",
+    "year": 2023,
+    "journal": "EFSA J",
+    "type": "guideline",
+    "read": "full_text",
+    "finding_quote": "≥ 19 y 400 ^(d)^ 400 ^(d)^",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "1424183",
+    "doi": "10.1111/j.1365-2265.1992.tb02268.x",
+    "title": "Effect of selenium supplementation on thyroid hormone metabolism in an iodine and selenium deficient population.",
+    "first_author": "Contempré B",
+    "year": 1992,
+    "journal": "Clin Endocrinol (Oxf)",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "After 2 months of selenium supplementation, mean +/- SD serum T4 decreased from 73.1 +/- 45.4 to 48.3 +/- 23.7 nmol/l (P less than 0.001)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "8427203",
+    "doi": "10.1093/ajcn/57.2.271S",
+    "title": "Selenium deficiency mitigates hypothyroxinemia in iodine-deficient subjects.",
+    "first_author": "Vanderpas JB",
+    "year": 1993,
+    "journal": "Am J Clin Nutr",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Selenium supplementation is thus not indicated without iodine or thyroid hormone supplementation in cases of combined selenium and iodine deficiencies.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "2045471",
+    "doi": "10.1210/jcem-73-1-213",
+    "title": "Effect of selenium supplementation in hypothyroid subjects of an iodine and selenium deficient area: the possible danger of indiscriminate supplementation of iodine-deficient subjects with selenium.",
+    "first_author": "Contempre B",
+    "year": 1991,
+    "journal": "J Clin Endocrinol Metab",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "to induce a dramatic fall of the already impaired thyroid function in clinically hypothyroid subjects",
     "funding_or_coi": null
    },
    {
@@ -3478,6 +3699,30 @@
     "read": "abstract",
     "finding_quote": "it increases the risk of squamous cell carcinoma and total nonmelanoma skin cancer",
     "funding_or_coi": null
+   },
+   {
+    "pmid": "11498460",
+    "doi": "10.1161/hq0801.095151",
+    "title": "Antioxidant supplements block the response of HDL to simvastatin-niacin therapy in patients with coronary artery disease and low HDL.",
+    "first_author": "Cheung MC",
+    "year": 2001,
+    "journal": "Arterioscler Thromb Vasc Biol",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "antioxidants (vitamins E and C, beta-carotene, and selenium)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "2453267",
+    "doi": "10.1016/0304-3835(88)90265-0",
+    "title": "Cisplatin-induced changes of selenium levels and glutathione peroxidase activities in blood of testis tumor patients.",
+    "first_author": "Vernie LN",
+    "year": 1988,
+    "journal": "Cancer Lett",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "plasma selenium levels of all patients dropped within each course of chemotherapy, and progressively with each subsequent course",
+    "funding_or_coi": null
    }
   ]
  },
@@ -3514,7 +3759,7 @@
   },
   {
    "claim": "Everyone with a thyroid problem should take it",
-   "reality": "It lowers antibodies in Hashimoto's, but in 412 people on thyroid pills it didn't help them feel better or cut their dose. In Graves' disease, it didn't help people get into remission either.",
+   "reality": "It lowers antibodies in Hashimoto's, but in 412 people on thyroid pills it didn't help them feel better or cut their dose. In Graves' disease, it didn't help people get into remission. And if you're low in iodine, selenium alone can make your thyroid worse.",
    "sources": [
     {
      "pmid": "38243784",
@@ -3539,6 +3784,18 @@
      "read": "full_text",
      "finding_quote": "There was no beneficial effect of selenium, as compared with placebo, on any ThyPRO scale.",
      "funding_or_coi": "Danish public research councils and foundations; one author holds shares in a company that sells selenium tests"
+    },
+    {
+     "pmid": "8427203",
+     "doi": "10.1093/ajcn/57.2.271S",
+     "title": "Selenium deficiency mitigates hypothyroxinemia in iodine-deficient subjects.",
+     "first_author": "Vanderpas JB",
+     "year": 1993,
+     "journal": "Am J Clin Nutr",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Selenium supplementation is thus not indicated without iodine or thyroid hormone supplementation in cases of combined selenium and iodine deficiencies.",
+     "funding_or_coi": null
     }
    ]
   },
@@ -3606,7 +3863,11 @@
  "proposed_claims": [
   {
    "name": "Thyroid Eye Disease",
-   "why": "Not in the vocabulary, and it's selenium's best real use. Marcocci 2011 (159 people, mild disease, NEJM) beat placebo on quality of life and eye signs; Ahn 2025 in selenium-sufficient Korea didn't at 6 months; Kostadinov 2026 pooled 5 trials (303 people): eye activity score -1.05 (-1.61 to -0.48), quality of life unclear. EUGOGO 2021 suggests it for mild active disease in selenium-deficient areas. It would likely be a C. For now it sits in a group under Quality of Life."
+   "why": "The row uses the existing name 'Eye Disease' with applies_to. Saffron and zinc use the same name for macular degeneration, so a separate 'Thyroid Eye Disease' name would be clearer."
+  },
+  {
+   "name": "Dropped rows",
+   "why": "Dropped as single small nulls few people look up: Muscle Strength (Walsh 2021, 33842907), Endurance (Tessier 1995, 7752866), Bone Density (Walsh 2021; Perri 2022 measured blood markers only), Asthma Symptoms (Shaheen 2007, 17234657; Hasselmark 1993, 8457023) and Cataracts (Christen 2015, 25232809, HR 0.91, 0.75 to 1.11). All were D. Dementia (Kryscio 2017) moved into Cognition."
   },
   {
    "name": "Blood Pressure",
@@ -3622,21 +3883,21 @@
   }
  ],
  "unsure": [
-  "Thyroid Function is C (trivial). 17 of 24 trials (71%) were null, which could make it 'none' and a D. We kept trivial because Zhang 2025 finds a clear small TSH drop at 6 months and Huwiler 2024 finds one in people not on pills. Huwiler's abstract gives the interval for people not on pills as -0.43 to -0.02 and its table as -0.41 to -0.02; the page uses the table.",
+  "Thyroid Function moved from C (trivial) to D (none): the pool for everyone is -0.21 (-0.43 to 0.01) and 17 of 24 trials are null. The clear TSH results are a subgroup (not on pills) and one time point (6 months, Zhang 2025). Huwiler's abstract gives the interval for people not on pills as -0.43 to -0.02 and its table as -0.41 to -0.02; the page uses the table. We couldn't pin a PubMed number on three trials in its table (Krysiak 2012, Preda 2017, Shabalina 2019).",
+  "Sperm Quality moved from C to D. Michaelsen 2025's motility pool is Sabeti 2021 (selenium plus vitamin E) and Scott 1998. Iwanier 1995 and Alahmar 2021 had no placebo group and no longer count.",
+  "Cognition now includes the dementia trial (Kryscio 2017), so it's 'none' on 5 trials, 3 null with one very large. Without it, 4 small trials. Huang 2026 (Graves' disease) had no placebo. Tamtaji 2019's summary gives no direct test of selenium alone against placebo for memory. Cardoso 2016 has a published correction (33399977) whose text we couldn't read.",
+  "LDL, HDL and triglycerides: trial counts are ours, from the outcomes column of Table 1 in Yang 2026 (17, 18 and 19). Saadh 2024 and Kelishadi 2022 find no change; Yang 2026 finds small gains on all three, under the size that matters.",
+  "Joint Pain: 3 is a floor. Long 2025 has 7 trials in all, and only its summary was open. Tarp 1985 tested arthritis overall and its summary doesn't mention pain, so it's cited but not counted. Mehrpooya 2023 only reports before-to-after changes.",
+  "Eye Disease: Kostadinov 2026's trial table lists 200 mcg twice a day for one trial (Potita 2024), but that trial's own summary says 200 mcg a day in total, so the row says 200. Ahn 2025 was open-label and gave vitamin B complex with the selenium. Sharabati 2024 (4 trials) found a clear quality of life gain; the 2026 review, with Ahn added, didn't.",
+  "Migraines stays D: one 72-person trial is too little research, even though it was positive.",
   "Huwiler 2024 includes Sun 2021 (34745288), since retracted. We left it out of the count but the pooled numbers still contain it.",
   "Type 2 Diabetes Risk uses the EFSA 2023 pooled RR 1.11 (1.00 to 1.24) and its 'causal, moderate certainty' conclusion. Mao 2014, Kohler 2018 and Cochrane 2013 call similar numbers unclear. SELECT carries 85% of the weight.",
-  "Sperm Quality is C (mixed) because the pooled motility gain in Michaelsen 2025 is clear, although no hand-counted trial is a clean win. A stricter reader could call it none, D. We couldn't identify one of the two trials behind that number.",
-  "Cognition is too little research, D. Huang 2026 (Graves' disease) had no placebo. Tamtaji 2019's summary doesn't give a direct test of selenium alone against placebo for memory. Cardoso 2016 has a published correction (33399977) whose text we couldn't read.",
-  "LDL, HDL and triglycerides use Saadh 2024's 25 trials, a count for the review as a whole. Yang 2026 finds small gains on all three, under the size that matters.",
-  "Joint Pain: 7 is the study count for the whole of Long 2025, not for pain alone.",
   "Integrity: expressions of concern on 19091331 (Safarinejad 2009, sperm), 26439877, 27647263, 26686847, 29936923, 28528475, 27928721 and 25510442; retractions on 30057015 and 34745288. None is cited or counted. The same research network dominates the reviews of blood sugar, insulin, blood fats and CRP, and Yang 2026 includes several flagged trials. Mesdaghinia 2023 (35224710) and Tamtaji 2019 (30642737) come from that network, carry no notice and are counted.",
-  "Endurance: the Tessier/Margaritis trial is given as 180 mcg a day in 9176870 and 240 mcg in 7779558. Drăgan 1990 (2094341, 33 swimmers) measured blood markers only, so it isn't counted.",
-  "Muscle Strength: Rannem 1995 (8577010) gave selenium by vein to 10 people with severe deficiency and saw no strength change. Örndahl 1994 (8120515) used selenium with vitamin E in myotonic dystrophy. Neither is counted.",
   "Mood: Benton 1990 and 1991 report the same 50 people and count once.",
   "Clark 1996 has a correction (JAMA 1997;277:1520) and Mao 2014 has one (26910397). We couldn't read either text.",
-  "SAFETY: the NIH selenium fact sheets were blocked. The US target (55 mcg) and US limit (400 mcg) come from MacFarquhar 2010, read in full. Search excerpts of the NIH page agree, and also say selenium and cisplatin may interact.",
   "SAFETY: the advice to get medical help right away and the list of who should ask a doctor are our own caution, built from EFSA 2023 and the trials. Poison center details weren't checked, so none are given.",
-  "SAFETY: that the antioxidants in Brown 2001 included selenium comes from PubMed's subject tags, not the summary text, which doesn't list the ingredients. The full paper wasn't free."
+  "SAFETY: the NIH selenium fact sheets were blocked. The US target (55 mcg) comes from MacFarquhar 2010 and the US limit (400 mcg) from EFSA 2023's Table 1, both read in full. The cisplatin line rests on Vernie 1988 (15 patients).",
+  "SAFETY: the iodine warning rests on small studies from one very iodine-poor area (Contempré 1991 and 1992, Vanderpas 1993). Roti 1993 (8 women with enough selenium and slightly low iodine) saw no harm, and the Thyroid row says so."
  ],
  "search_log": [
   {
@@ -3676,12 +3937,32 @@
   },
   {
    "tool": "PubMed",
-   "query": "last check for missed trials: dementia, cataract, exercise, muscle strength, migraine (the queries shown in those rows)",
-   "results": "5, 7, 8, 3 and 6; no new trial to count"
+   "query": "selenium AND iodine deficiency AND supplementation AND thyroid",
+   "results": "35; Contempré 1991 and 1992, Vanderpas 1993, Roti 1993"
+  },
+  {
+   "tool": "PubMed",
+   "query": "selenium AND thyroid eye disease / Graves' orbitopathy, all years, plus 2026 only",
+   "results": "109 and 13; the 5 trials in Kostadinov 2026, no newer trial"
+  },
+  {
+   "tool": "PubMed",
+   "query": "selenium AND rheumatoid arthritis trials",
+   "results": "18; Tarp 1985, Heinle 1997, Canter 2007"
+  },
+  {
+   "tool": "PubMed",
+   "query": "cisplatin AND plasma selenium levels",
+   "results": "24; Vernie 1988"
+  },
+  {
+   "tool": "PubMed",
+   "query": "selenium AND (sperm OR semen OR male infertility) AND (placebo OR randomized) AND supplementation",
+   "results": "46; no further placebo trial of selenium alone"
   },
   {
    "tool": "Full text",
-   "query": "Huwiler 2024, Larsen 2024, Cramon 2026, Lippman 2009, Vinceti 2026, Jenkins 2020, Michaelsen 2025, Yang 2026, Walsh 2021, MacFarquhar 2010, EFSA 2023",
+   "query": "Huwiler 2024, Larsen 2024, Cramon 2026, Lippman 2009, Vinceti 2026, Jenkins 2020, Michaelsen 2025, Yang 2026, Walsh 2021, MacFarquhar 2010, EFSA 2023, Kostadinov 2026, Jacobs 2019",
    "results": "read"
   },
   {

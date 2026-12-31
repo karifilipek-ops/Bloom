@@ -3,8 +3,8 @@
  "name": "Folic Acid (Vitamin B9)",
  "updated": "2026-12-31",
  "rubric": "1.4",
- "status": "draft",
- "one_liner": "If you could get pregnant, take it: 400 to 800 mcg a day prevents most cases of spina bifida. For your heart, mood or memory, there's little reason to buy it.",
+ "status": "reviewed",
+ "one_liner": "If you could get pregnant, take it: 400 to 800 mcg a day greatly lowers the chance of spina bifida. For your heart, mood or memory, there's little reason to buy it.",
  "rows": [
   {
    "id": "birth-defects",
@@ -22,16 +22,20 @@
    "grade_override": "Rules give C (fewer than 4 trials of folic acid by itself). Raised one letter to B: the main trial was large, blinded and stopped early for benefit, five pooled trials with multivitamin arms agree (RR 0.31, rated high quality by Cochrane), and 400 mcg alone cut rates in about 248,000 Chinese women. New placebo trials would be unethical. Matches the Multivitamin page.",
    "grade_reason": "The biggest and best trial was stopped early because folic acid worked so well, and a huge program in China saw the same thing. It isn't an A because only three trials tested folic acid by itself, and no more are likely, since withholding it would now be wrong.",
    "safety_label": null,
-   "effect_number": "Folic acid, women with an earlier affected pregnancy: RR 0.28 (95% CI 0.12 to 0.71), 1,195 completed pregnancies (MRC 1991). Five trials, alone or in a multivitamin: RR 0.31 (0.17 to 0.58). China, 400 mcg alone: 4.8 down to 1.0 per 1,000 in the north and 1.0 to 0.6 per 1,000 in the south.",
-   "real_life": "In the biggest trial there were 6 affected pregnancies with folic acid and 21 without, out of 1,195. In northern China, where these defects were common, the rate fell from about 5 in 1,000 pregnancies to 1 in 1,000.",
+   "effect_number": "Folic acid, women with an earlier affected pregnancy: RR 0.28 (95% CI 0.12 to 0.71), 1,195 completed pregnancies (MRC 1991). Five trials, alone or in a multivitamin: RR 0.31 (0.17 to 0.58). After an earlier affected pregnancy, four trials: RR 0.34 (0.18 to 0.64). No earlier affected pregnancy, one multivitamin trial: RR 0.07 (0.00 to 1.32). China, 400 mcg alone: 4.8 down to 1.0 per 1,000 in the north, and 1.0 to 0.6 per 1,000 in the south (41% lower, 95% CI 3 to 64). Fortified flour, 14 before-and-after studies: RR 0.56, and 0.46 in North America.",
+   "real_life": "Every woman in the biggest trial had already had an affected pregnancy. It happened again in 6 pregnancies with folic acid and 21 without, out of 1,195. In China, 400 mcg a day took the rate from about 5 in 1,000 pregnancies to 1 in 1,000 in the north, and from 1 to 0.6 in 1,000 in the south, where these defects were already rare.",
    "groups": [
     {
      "group": "No earlier affected pregnancy",
-     "finding": "400 mcg a day by itself lowered the rate in both high-risk and low-risk parts of China."
+     "finding": "The best proof is a huge program in China. Taking 400 mcg a day by itself went with about 8 in 10 fewer cases in the north and 4 in 10 fewer in the south. The one trial in this group gave a multivitamin. It saw no cases with folic acid, but too few without it to rule out chance."
     },
     {
      "group": "An earlier affected pregnancy",
-     "finding": "The proof is strongest here. The trials used about 0.4 to 4 mg a day. The higher dose needs a doctor."
+     "finding": "The proof is strongest here. In the biggest trial, 4 mg a day meant about 7 in 10 fewer repeat cases. That dose needs a doctor."
+    },
+    {
+     "group": "Places with fortified flour, like the US",
+     "finding": "These defects fell by about half in North America after folic acid was added to flour. How much a pill adds on top is less clear, but US experts still advise one."
     },
     {
      "group": "4 mg against 0.4 mg",
@@ -44,7 +48,7 @@
    ],
    "dose": "0.4 to 4 mg a day. 4 mg was used after an earlier affected pregnancy, on a doctor's advice.",
    "duration": "From before pregnancy through the first weeks or months",
-   "plain_english": "This is the reason to take folic acid. It prevents most cases of spina bifida and similar defects of the brain and spine. It has to be in your body before you know you're pregnant, so official advice is 400 to 800 mcg a day for anyone who could become pregnant, starting at least a month before trying.",
+   "plain_english": "This is the reason to take folic acid. It greatly lowers the chance of spina bifida and similar defects of the brain and spine. It has to be in your body before you know you're pregnant, so official advice is 400 to 800 mcg a day for anyone who could become pregnant, starting at least a month before trying.",
    "sources": [
     {
      "pmid": "1677062",
@@ -140,6 +144,30 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "FA 4.0 mg supplementation was not associated with different occurrence of CMs, compared to FA 0.4 mg supplementation.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41526993",
+     "doi": "10.1186/s40795-026-01244-0",
+     "title": "The effectiveness of mandatory folic acid fortification compared with pre-fortification periods on reducing neural tube defects (NTDs): a systematic review and meta-analysis",
+     "first_author": "Moges",
+     "year": 2026,
+     "journal": "BMC Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "North American studies showed a 54% reduction in NTDs risk (RR = 0.46), while South American studies reported a 38.8% reduction (RR = 0.61).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37526714",
+     "doi": "10.1001/jama.2023.9864",
+     "title": "Folic Acid Supplementation to Prevent Neural Tube Defects: Updated Evidence Report and Systematic Review for the US Preventive Services Task Force",
+     "first_author": "Viswanathan",
+     "year": 2023,
+     "journal": "JAMA",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "but this association occurred for only the later of 2 periods studied (2006-2013 and not 1999-2005).",
      "funding_or_coi": null
     }
    ],
@@ -375,7 +403,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The argument is about whether lowering it matters. In 593 heart patients, folic acid cut homocysteine by 18% and they had just as many heart problems.",
+   "counter_evidence": "The argument is about whether lowering it matters. In 593 heart patients, folic acid cut homocysteine by 18% and they had just as many deaths and heart problems.",
    "counter_sources": [
     {
      "pmid": "12821232",
@@ -534,7 +562,7 @@
    "grade_reason": "Lowering homocysteine was supposed to protect the heart, and it didn't. Neither the big Chinese trial nor the smaller ones in heart and kidney patients found fewer heart attacks.",
    "safety_label": null,
    "effect_number": "Coronary heart disease, folic acid without B6 or B12, 7 trials: RR 1.13 (95% CI 0.98 to 1.31). Heart attack in CSPPT: HR 1.04 (0.60 to 1.82). Heart disease and stroke counted together, 8 trials: RR 0.90 (0.82 to 0.99).",
-   "real_life": "In 593 people with heart disease, about 10 in 100 had another heart or artery event over 2 years, with folic acid or without it.",
+   "real_life": "In 593 people with heart disease, about 10 in 100 died or had another heart or artery event over 2 years, with folic acid or without it.",
    "groups": [
     {
      "group": "Heart disease and stroke counted together",
@@ -671,10 +699,10 @@
    "claim": "Cognition",
    "type": "benefit",
    "applies_to": null,
-   "effect": "small",
+   "effect": "mixed",
    "direction": "improves",
-   "studies": 14,
-   "studies_basis": "Hand count of trials that compared folic acid by itself with placebo or no folic acid on tests of memory or thinking. Seven found a benefit, two were split and five found none. Two trials that were later retracted are left out.",
+   "studies": 16,
+   "studies_basis": "Hand count of trials that compared folic acid by itself with placebo or no folic acid on tests of memory or thinking. Seven found a benefit, two were split and seven found none. Two trials that were later retracted are left out.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
@@ -700,6 +728,10 @@
     {
      "group": "Healthy people",
      "finding": "Four or five weeks did little or nothing."
+    },
+    {
+     "group": "Schizophrenia",
+     "finding": "No change in thinking in two trials, on 1 mg of folic acid or 15 mg of methylfolate a day."
     },
     {
      "group": "People low in omega-3",
@@ -870,6 +902,30 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "43069984",
+     "doi": "10.18502/ijps.v21i3.21863",
+     "title": "Effects of Vitamin B12 and Folic Acid Supplementation on Negative Symptoms as the Primary Outcome and Positive and Cognitive Symptoms as Secondary Outcomes in Schizophrenia: A Randomized Controlled Trial",
+     "first_author": "Shah Ali",
+     "year": 2026,
+     "journal": "Iran J Psychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no significant changes were detected in positive symptoms or global cognitive performance.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28289280",
+     "doi": "10.1038/mp.2017.41",
+     "title": "Biochemical, physiological and clinical effects of l-methylfolate in schizophrenia: a randomized controlled trial",
+     "first_author": "Roffman",
+     "year": 2018,
+     "journal": "Mol Psychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No treatment differences were seen in other symptom rating scales or cognitive composite scores.",
+     "funding_or_coi": null
+    },
+    {
      "pmid": "12967058",
      "doi": "10.1177/0891988703256052",
      "title": "Folic acid supplementation in dementia: a preliminary report",
@@ -964,6 +1020,16 @@
     {
      "pmid": "23848107",
      "who": "Loria-Kohen 2013",
+     "result": "none"
+    },
+    {
+     "pmid": "43069984",
+     "who": "Shah Ali 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "28289280",
+     "who": "Roffman 2018 (methylfolate)",
      "result": "none"
     }
    ]
@@ -1453,7 +1519,7 @@
    "grade_reason": "In women, a high dose went with slightly more pregnancies than the standard dose. In men, the two trials helped only some couples or only on an early test. None of it shows that a normal dose helps you conceive.",
    "safety_label": null,
    "effect_number": "Women, 4 to 5 mg against 0.4 mg, 3 trials, 5,144 women: pregnancy RR 1.10 (95% CI 1.02 to 1.18); miscarriage among those who conceived 0.73 (0.56 to 0.94), or 0.79 (0.61 to 1.04) counting every woman. Men, 15 mg before IVF, 162 couples: positive test 44.1% vs 22.4% (p = 0.01), confirmed pregnancy 35.6% vs 20.4% (p = 0.08).",
-   "real_life": "In women, the high dose meant about 10% more pregnancies than the standard dose. If 40 in 100 would conceive, that's about 44.",
+   "real_life": "In the three trials in women, about 29 in 100 got pregnant. The high dose meant about 10% more pregnancies than the standard dose, or roughly 3 extra per 100 women.",
    "groups": [
     {
      "group": "Women",
@@ -1624,7 +1690,7 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "The largest and best trial found no benefit from 4 mg a day. Three smaller ones agree. One Chinese trial did find fewer repeat cases.",
+   "grade_reason": "The largest and best trial found no benefit from 4 mg a day. Three smaller ones saw few cases or none, so they can't settle it. One Chinese trial found fewer severe cases, but fewer cases overall only in women who took more than half their pills.",
    "safety_label": null,
    "effect_number": "FACT, 2,301 high-risk women, 4 mg a day: 14.8% vs 13.5% on placebo, RR 1.10 (95% CI 0.90 to 1.34). Twins in the same trial: 17.2% vs 9.9%, RR 1.58 after adjusting (0.95 to 2.63).",
    "real_life": "In high-risk women, about 15 in 100 got preeclampsia on high-dose folic acid and 14 in 100 on a dummy pill.",
@@ -1635,7 +1701,7 @@
     },
     {
      "group": "Preeclampsia last time",
-     "finding": "In 1,576 Chinese women, 4 mg cut repeat cases compared with 0.4 mg. Its summary doesn't mention a dummy pill, and we found no second trial like it."
+     "finding": "In 1,576 Chinese women, 4 mg meant fewer severe and early cases than 0.4 mg. Cases overall fell only among women who took more than half their pills. Its summary doesn't mention hiding who got which dose, and we found no second trial like it."
     }
    ],
    "dose": "4 to 5 mg a day against 0 to 1 mg",
@@ -1703,7 +1769,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "One trial in women who had preeclampsia before found fewer repeat cases on 4 mg than on 0.4 mg. A review of studies that only follow people also linked folic acid to less preeclampsia, but it called that evidence low level.",
+   "counter_evidence": "One trial in women who had preeclampsia before found fewer severe and early cases on 4 mg than on 0.4 mg. A review of studies that only follow people also linked folic acid to less preeclampsia, but it called that evidence low level.",
    "counter_sources": [
     {
      "pmid": "31987769",
@@ -1714,7 +1780,7 @@
      "journal": "Pregnancy Hypertens",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "a high dosage of FA supplement from 3 months before pregnancy until the entire pregnancy reduces the recurrent pre-eclampsia.",
+     "finding_quote": "Further, the incidence of pre-eclampsia was reduced in the HD group with compliance >50%.",
      "funding_or_coi": null
     },
     {
@@ -1754,7 +1820,7 @@
     {
      "pmid": "31987769",
      "who": "Zheng 2020",
-     "result": "benefit"
+     "result": "split"
     }
    ]
   },
@@ -2370,10 +2436,56 @@
      "result": "benefit"
     }
    ]
+  },
+  {
+   "id": "muscle-mass",
+   "claim": "Muscle Mass",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "One trial compared folic acid, lifting, both, and neither. It is the only one we found.",
+   "participants": 40,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "One small trial, with only 10 men in each group, and nobody has repeated it. Folic acid without lifting added no muscle.",
+   "safety_label": null,
+   "effect_number": "Skeletal muscle over 8 weeks: +4.79 kg with lifting plus folic acid, +0.91 kg with lifting alone, +1.03 kg with folic acid alone, +0.96 kg with neither (p < 0.01 for the combination against each). Body fat: -1.49 kg with both, -0.98 kg with lifting alone.",
+   "real_life": "Men who lifted and took folic acid gained about 10 lb of muscle in 8 weeks. Lifting alone gave 2 lb, the same as doing nothing, so treat these numbers with care.",
+   "groups": null,
+   "dose": "400 mcg a day",
+   "duration": "8 weeks",
+   "plain_english": "Don't buy folic acid to build muscle. One small trial in young men reported a big gain when they lifted and took it. But the men who gained didn't end up with more folate in their blood, and what they ate wasn't tracked closely. Wait until someone repeats it.",
+   "sources": [
+    {
+     "pmid": "42627860",
+     "doi": "10.1080/15502783.2026.2720733",
+     "title": "Effects of folic acid combined with resistance training on body composition and blood biomarkers in adult males",
+     "first_author": "Yang",
+     "year": 2026,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the RF produced the greatest increase in skeletal muscle mass (SMM; + 4.79 ± 2.42 kg)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: (folic acid OR folate OR methylfolate) AND (muscle OR resistance training OR strength OR lean mass OR body composition)",
+   "counter_sources": [],
+   "counted_trials": [
+    {
+     "pmid": "42627860",
+     "who": "Yang 2026",
+     "result": "split"
+    }
+   ]
   }
  ],
  "dosing": {
-  "typical": "If you could become pregnant: 400 to 800 mcg of folic acid a day. Start at least a month before you try, and keep going through the first 2 to 3 months of pregnancy. If an earlier pregnancy was affected by spina bifida or a similar defect, a doctor may prescribe about 4 mg a day. Don't take that much on your own. Everyone else: no benefit here is solid enough to make a daily pill worthwhile, unless a doctor finds you're low.",
+  "typical": "If you could become pregnant: 400 to 800 mcg of folic acid a day. Start at least a month before you try, and keep going through the first 2 to 3 months of pregnancy. If an earlier pregnancy was affected by spina bifida or a similar defect, a doctor may prescribe about 4 mg a day, from a month before you try through the first 3 months. Don't take that much on your own. Everyone else: no benefit here is solid enough to make a daily pill worthwhile, unless a doctor finds you're low.",
   "timing": "Any time of day. We didn't find a trial comparing morning with evening. What matters is starting before you're pregnant.",
   "with_food": "With or without food is fine. In one small study, folate was absorbed about 15% less with porridge, which is too little to worry about. Swallow it with water, not tea: in a small lab study, green or black tea cut absorption of a 400 mcg tablet by about 18 to 27%.",
   "sources": [
@@ -2387,6 +2499,18 @@
     "type": "guideline",
     "read": "abstract",
     "finding_quote": "The USPSTF recommends that all persons planning to or who could become pregnant take a daily supplement containing 0.4 to 0.8 mg (400 to 800 μg) of folic acid.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "10429019",
+    "doi": "10.1542/peds.104.2.325",
+    "title": "Folic acid for the prevention of neural tube defects. American Academy of Pediatrics. Committee on Genetics",
+    "first_author": "",
+    "year": 1999,
+    "journal": "Pediatrics",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": "recommends increasing the intake of folic acid to 4000 microgram per day beginning at least 1 month before conception and continuing through the first trimester.",
     "funding_or_coi": null
    },
    {
@@ -2616,7 +2740,7 @@
   },
   {
    "form": "Folinic acid (leucovorin)",
-   "what_we_know": "A medicine, not an everyday supplement. Doctors use it for methotrexate poisoning. Taken close to a methotrexate dose, it may stop that drug from working, so don't swap it for folic acid.",
+   "what_we_know": "A medicine, not an everyday supplement. Doctors use it for methotrexate poisoning. In 2026 the FDA also approved it for a rare gene-linked shortage of folate in the brain, but not for autism. A trial that seemed to show it helps autism was retracted that year. Taken close to a methotrexate dose, it may stop that drug from working, so don't swap it for folic acid.",
    "sources": [
     {
      "pmid": "29447631",
@@ -2628,6 +2752,42 @@
      "type": "other",
      "read": "abstract",
      "finding_quote": "dosing of folinic acid close to methotrexate administration may hinder methotrexate efficacy.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41819561",
+     "doi": "10.1136/bmj.s485",
+     "title": "FDA approves leucovorin-but not for autism, despite Trump hype",
+     "first_author": "Fielding",
+     "year": 2026,
+     "journal": "BMJ",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "FDA approves leucovorin-but not for autism",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42547712",
+     "doi": "10.1007/s13181-026-01147-3",
+     "title": "ACMT Position Statement: Current Evidence Does Not Support Routine Use of Leucovorin for Autism Spectrum Disorder",
+     "first_author": "Mazer-Amirshahi",
+     "year": 2026,
+     "journal": "J Med Toxicol",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "Current Evidence Does Not Support Routine Use of Leucovorin for Autism Spectrum Disorder",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41606385",
+     "doi": "10.1007/s00431-026-06769-x",
+     "title": "Retraction Note: Efficacy of oral folinic acid supplementation in children with autism spectrum disorder: a randomized double-blind, placebo-controlled trial",
+     "first_author": "Panda",
+     "year": 2026,
+     "journal": "Eur J Pediatr",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Retraction Note: Efficacy of oral folinic acid supplementation in children with autism spectrum disorder",
      "funding_or_coi": null
     }
    ]
@@ -2664,10 +2824,10 @@
   }
  ],
  "safety": {
-  "upper_limit": "1,000 mcg (1 mg) a day for adults in the US. Europe has the same limit, pregnancy included, and counts methylfolate too. For children, Europe's limit runs from 200 mcg a day at age 1 to 800 mcg at 15 to 17. Above that, take it only on a doctor's word. Add up your multivitamin, B-complex and fortified foods.",
+  "upper_limit": "1,000 mcg (1 mg) a day for adults in the US, pregnant or not. Under 19 it's lower: 800 mcg at 14 to 18 (also in pregnancy), 600 at 9 to 13, 400 at 4 to 8 and 300 at 1 to 3. Europe has the same adult limit and counts methylfolate too. Above that, take it only on a doctor's word. Add up your multivitamin, B-complex and fortified foods.",
   "side_effects": "Most people notice nothing. In a trial of 20,702 people taking 0.8 mg for 4.5 years, side effects were as common without it. Allergic reactions are rare but real, and people allergic to folic acid can react to methotrexate too. A few people have had hives, trouble breathing or shock after a pill, so get emergency help if that happens.",
-  "interactions": "Seizure medicine: folic acid can lower phenytoin in your blood, and seizures can break through. Lamotrigine: in 202 people with bipolar depression, folic acid seemed to cancel out its benefit. Don't start or stop folic acid with either without your doctor. Methotrexate: doctors often prescribe folic acid with it to cut side effects, so follow their plan and don't add your own. Capecitabine, a cancer drug: folic acid may make its side effects worse. Two patients had severe diarrhea and hand-foot syndrome, so tell your cancer team. Malaria: folic acid, mostly above 1 mg a day, made treatments like sulfadoxine-pyrimethamine fail more often.",
-  "talk_to_clinician_first": "Vegan, over 60 or on metformin? Get your B12 tested before taking more than 1,000 mcg. Folic acid can fix the anemia that gives a B12 shortage away while your nerves keep getting damaged. Planning a pregnancy with epilepsy, diabetes or an earlier affected baby? See your doctor before you try, because your dose may be different. That goes double with epilepsy: high doses are often advised, but a study in three Nordic countries linked them to more childhood cancer in that group. A link isn't proof, so don't stop on your own. Also ask first if you've had bowel polyps or prostate cancer and want 1 mg or more.",
+  "interactions": "Capecitabine or fluorouracil (5-FU) for cancer: don't take folic acid, methylfolate or a multivitamin with folic acid unless your cancer team tells you to. It can make these drugs more toxic. Two patients on capecitabine had severe diarrhea and hand-foot syndrome. Seizure medicine: never change your folic acid dose without the doctor who prescribes it. Folic acid can lower phenytoin in your blood, and seizures can break through. The US label also warns about phenobarbital and primidone. But if you could get pregnant, don't stop or skip folic acid. US guidelines call for at least 400 mcg a day on any seizure medicine, so if you aren't taking it, ask your doctor now. Lamotrigine for bipolar depression: in 202 people, folic acid seemed to cancel out its benefit, so ask your prescriber. Methotrexate: doctors often prescribe folic acid with it to cut side effects, so follow their plan and don't add your own. Malaria: folic acid, mostly above 1 mg a day, made drugs like sulfadoxine-pyrimethamine fail more often. In the one trial of 400 mcg it made little or no difference, so don't drop a pregnancy dose without asking your doctor.",
+  "talk_to_clinician_first": "Know you're short on B12? Don't treat it with folic acid alone. Folic acid can fix the anemia that gives a B12 shortage away while your nerves keep getting damaged. Vegan, over 60 or on metformin? Get your B12 tested before taking more than 1,000 mcg. See your doctor before trying for a baby if you have epilepsy or diabetes, if you or your partner had an earlier affected pregnancy, or if spina bifida or a similar defect runs in either family. Your dose may be different. With epilepsy, high doses are often advised, but a study in three Nordic countries linked them to more childhood cancer in that group. A link isn't proof, so don't stop on your own. Also ask first if you've had bowel polyps or prostate cancer and want 1 mg or more.",
   "sources": [
    {
     "pmid": "27043623",
@@ -2761,8 +2921,44 @@
     "year": 2022,
     "journal": "Pharmaceuticals (Basel)",
     "type": "other",
+    "read": "full_text",
+    "finding_quote": "The risk of increased capecitabine-related toxicity may also occur with folate supplements because of the similarity between folinic acid/LV and folic acid",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "27474080",
+    "doi": "10.1016/j.clcc.2016.06.001",
+    "title": "Pretreatment Serum Folate Levels and Toxicity/Efficacy in Colorectal Cancer Patients Treated With 5-Fluorouracil and Folinic Acid",
+    "first_author": "Yan",
+    "year": 2016,
+    "journal": "Clin Colorectal Cancer",
+    "type": "observational",
     "read": "abstract",
-    "finding_quote": "the patients were taking folic acid during the treatment with capecitabine at a dosage higher than 2000 mg/m 2 , which is the maximum tolerated dose when folate is administered.",
+    "finding_quote": "high folate levels showed a trend toward a greater incidence of severe toxicities",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "38748979",
+    "doi": "10.1212/wnl.0000000000209279",
+    "title": "Teratogenesis, Perinatal, and Neurodevelopmental Outcomes After In Utero Exposure to Antiseizure Medication: Practice Guideline From the AAN, AES, and SMFM",
+    "first_author": "Pack",
+    "year": 2024,
+    "journal": "Neurology",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": "Clinicians should prescribe at least 0.4 mg of folic acid supplementation daily preconceptionally and during pregnancy to any PWECP treated with an ASM to decrease the risk of NTDs",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "26334606",
+    "doi": "10.1016/s1701-2163(15)30230-9",
+    "title": "Pre-conception Folic Acid and Multivitamin Supplementation for the Primary and Secondary Prevention of Neural Tube Defects and Other Folic Acid-Sensitive Congenital Anomalies",
+    "first_author": "Wilson",
+    "year": 2015,
+    "journal": "J Obstet Gynaecol Can",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": "a male partner with a personal history of neural tube defect, or history of a previous neural tube defect pregnancy in either partner require a diet of folate-rich foods and a daily oral supplement with 4.0 mg folic acid",
     "funding_or_coi": null
    },
    {
@@ -2774,7 +2970,7 @@
     "journal": "Cochrane Database Syst Rev",
     "type": "systematic review",
     "read": "abstract",
-    "finding_quote": "had increased treatment failure (days 7, 14, 28). Most of the included trials provided folic acid with doses above the tolerable UL (> 1.0 mg).",
+    "finding_quote": "One trial included folic acid at a dose of 400 μg/d (recommended dose for preventing neural tube defects) and showed little to no difference in parasite clearance or treatment failure.",
     "funding_or_coi": null
    },
    {
@@ -2872,7 +3068,7 @@
   },
   {
    "claim": "You can start when the test is positive",
-   "reality": "Better late than never, but the best time has passed. The baby's brain and spine close over about 4 weeks in, often before you know you're pregnant. That's why the advice is to start at least a month before trying, and to take it if you could become pregnant at all.",
+   "reality": "Better late than never, but the best time has passed. The baby's brain and spine close by about 4 weeks after conception, often before you know you're pregnant. That's why the advice is to start at least a month before trying, and to take it if you could become pregnant at all.",
    "sources": [
     {
      "pmid": "11096742",
@@ -2992,7 +3188,7 @@
   },
   {
    "claim": "Lower homocysteine means a safer heart",
-   "reality": "It sounds logical, but it failed the test. In 593 heart patients, folic acid cut homocysteine by 18% and they had just as many heart problems.",
+   "reality": "It sounds logical, but it failed the test. In 593 heart patients, folic acid cut homocysteine by 18% and they had just as many deaths and heart problems.",
    "sources": [
     {
      "pmid": "12821232",
@@ -3025,22 +3221,29 @@
   {
    "name": "Kidney Disease",
    "why": "One large substudy only (CSPPT, PMID 27548766, 15,104 people). Medical use in kidney patients, so left out."
+  },
+  {
+   "name": "Schizophrenia Symptoms",
+   "why": "Not in the vocabulary. A 2018 review (PMID 29785555) finds a small gain in negative symptoms next to an antipsychotic (5 trials, 281 people, SMD -0.25, -0.49 to -0.01) but none overall; Shah Ali 2026 (PMID 43069984) agrees and Hill 2011 (PMID 21334854) does not. Some of the pooled trials used folinic acid or methylfolate. A psychiatric add-on, not a reason people buy folic acid, so left out."
   }
  ],
  "unsure": [
-  "SAFETY: the NIH Office of Dietary Supplements page answered 403 and MedlinePlus and NHS pages were not reachable. The US limit of 1,000 mcg is cited from Orozco 2016 (PMID 27043623), as on the B-complex page.",
-  "SAFETY: capecitabine rests on two patients (Stefanelli 2022) and an older case title (Clippe 2003, PMID 12924465, no abstract). The same worry probably applies to 5-FU, but no source for that was opened, so it is not on the page.",
-  "SAFETY: sulfadoxine-pyrimethamine and similar malaria drugs: the one trial at 400 mcg a day in the 2026 Cochrane review saw little or no difference; the harm is at higher doses.",
-  "SAFETY: gestational diabetes. Several cohort studies link high-dose folic acid or high blood levels to it (for example PMID 43125886, 1,659 women). Observational only, not on the page. A reviewer may want it there.",
-  "SAFETY: Long 2026 says more heart events occurred in trials at 15 mg a day (three studies, 35 events), without a comparison. ASFAST (15 mg, 315 people) found no rise. Not on the page.",
-  "Official pages read and used as a check on the wording, with no DOI to cite: CDC About Folic Acid (400 mcg daily; 4,000 mcg after an affected pregnancy, with a doctor), CDC clinical overview (4,000 mcg from one month before through the first 3 months), CDC MTHFR, CDC folic acid safety, and the DailyMed label for 1 mg tablets (setid 4889d474-bd72-46ba-81d6-5511d8a85abb: masks pernicious anemia, phenytoin, rare allergic reactions with rash and bronchospasm).",
+  "SAFETY: the US limits (300, 400, 600 and 800 mcg by age, 1,000 for adults, pregnancy included at 14 and over) were read in Table 1 of EFSA 2023 (PMID 37965303), which gives the 1998 US values. The NIH Office of Dietary Supplements page still answers 403.",
+  "SAFETY: the capecitabine and 5-FU warning follows the US Xeloda label (DailyMed setid e702d84d-7162-4751-bf37-d724cc7e45a5, section 7.1): folic acid may raise fluorouracil's toxicity, and patients should not take it unless told to. The fluorouracil injection label itself (setid fdf2a165-2ca4-48be-89c1-570e6010b47c) says nothing on folic acid, and one study of 105 people (PMID 18230560) found no link between blood folate and toxicity. The firm wording is kept because capecitabine turns into fluorouracil.",
+  "SAFETY: gestational diabetes. Several cohort studies link high-dose folic acid or high blood levels to it (for example PMID 43125886, 1,659 women). They only follow people, so it is left off the page. The review agrees.",
+  "SAFETY: Long 2026 says in its text that more heart events occurred in trials at 15 mg a day, but its own table shows 77 with folic acid against 86 with placebo. Left off the page.",
+  "SAFETY: official pages with no DOI, read and used as a check on the wording: CDC clinical overview (400 mcg from at least 1 month before; 4,000 mcg after an affected pregnancy through the first 3 months), CDC MTHFR and folic acid safety pages, the 1 mg folic acid label on DailyMed (setid 4889d474-bd72-46ba-81d6-5511d8a85abb: not for a B12 shortage alone; phenytoin, phenobarbital, primidone; allergic reactions) and the FDA release of March 10, 2026 on leucovorin for FOLR1 cerebral folate deficiency.",
   "Birth Defects: Laurence 1981 reports p = 0.04, but only when women who did not take the tablets are moved to the control side. As randomized it is 2 of 60 against 4 of 51, so it is counted as none.",
   "Birth Defects is one letter above the rules (see grade_override). ICMR 2000 and the Hungarian trials gave folic acid inside a multivitamin and are not counted here.",
   "Heart Disease: Li 2016 pools 8 folic-acid-alone trials for all heart and artery events including stroke (RR 0.90, 0.82 to 0.99). An expert could grade that instead and get C small. We graded coronary heart disease, as on the Vitamin B Complex page, because the pooled gain is strokes.",
   "Stroke and Heart Disease counts (5 and 7) come from the subgroup table in Li 2016. It does not list which trials are in each subgroup.",
   "Cognition: Bai 2021 (PMID 33749643) and Sato (12220694, 15741530) are retracted and not counted. The Akhgarjand 2022 memory pool includes Bai 2021. Sensitive to how open-label Chinese trials are scored.",
   "Cognition: Liu W 2024 gives no direct folic acid against placebo number in its abstract. The combined arm was not clearly better than placebo (0.456) and barely differed from folic acid alone (0.038), so it is counted as none.",
+  "Cognition: two trials in schizophrenia (Shah Ali 2026, Roffman 2018) were added in the fix round. Seven of 16 trials found a benefit, so the effect reads mixed rather than small. The C does not move.",
   "Depression: Venkatasubramanian 2013 (PMID 23507369) compared 5 mg with 1.5 mg and had no control group, so it is not counted. Godfrey 1990 mixed depression with schizophrenia.",
+  "SAFETY: the folic acid label says more than 100 mcg a day may hide pernicious anemia. The page keeps 1,000 mcg as the point to test B12, as the B12 and B-complex pages do, because the usual pregnancy dose is above 100 mcg.",
+  "SAFETY: guidelines disagree on who needs a high dose. Canada 2003 and 2015 list family history, epilepsy and diabetes; its 2022 update keeps 4 to 5 mg for an earlier affected pregnancy. So the page says the dose may be different and to ask.",
+  "Muscle Mass: the one trial reports 4.8 kg of muscle in 8 weeks by a body composition scale. Blood folate did not rise in that group. Hard to believe, so D whatever the p value.",
   "Expressions of concern: Bahmani 2014 (PMID 24628390) is in the CRP pool and Asemi 2014 (PMID 24828019) in the glucose pool.",
   "Blood Flow: the 2023 review has 21 trials for all artery markers, but only 7 comparisons for the percentage measure, so the count of 14 is from de Bree 2007 and is a floor.",
   "Birth Weight: could be read as none (D) if the newer review is preferred to Cochrane 2013.",
@@ -3093,6 +3296,26 @@
    "tool": "OpenAlex resolve_references",
    "query": "all 113 DOIs",
    "results": "113 exact matches, 0 retracted"
+  },
+  {
+   "tool": "Europe PMC",
+   "query": "folic acid OR folate AND (muscle OR resistance training OR strength OR lean mass OR body composition) in title",
+   "results": "93, one human trial of folic acid by itself on muscle"
+  },
+  {
+   "tool": "Europe PMC",
+   "query": "folic acid AND capecitabine OR fluorouracil; folic acid AND (seizure OR epilepsy OR lamotrigine OR phenobarbital) in title",
+   "results": "50 titles read for seizure medicine"
+  },
+  {
+   "tool": "PubMed",
+   "query": "31987769, 41705996, 38748979, 16210710, 41606385, 42547712, 41819561",
+   "results": "Full abstracts or titles read"
+  },
+  {
+   "tool": "WebFetch",
+   "query": "DailyMed labels for Xeloda, fluorouracil and folic acid 1 mg; FDA leucovorin release; CDC clinical overview",
+   "results": "Opened"
   },
   {
    "tool": "WebFetch",

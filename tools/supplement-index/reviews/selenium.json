@@ -420,5 +420,195 @@
   "clarity": 9,
   "organization": 7,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Now D, too little research, 3 trials, applies_to null. Michaelsen's motility pool is Sabeti 2021 (with vitamin E) and Scott 1998; Iwanier and Alahmar had no placebo. Sabeti and Bahmyari sit with the mixes.",
+   "evidence_pmids": [
+    "34516655",
+    "9698665",
+    "11545288",
+    "19342701",
+    "40431450",
+    "33497041"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Now D, none. The pool for everyone is -0.21 (-0.43 to 0.01) and 17 of 24 trials are null. The untreated subgroup, the 6-month result, antibodies, hormone levels and how people feel are kept apart, and all 24 trials are listed.",
+   "evidence_pmids": [
+    "38243784",
+    "40898469",
+    "38215286",
+    "38807724"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Recounted from Yang 2026's Table 1: 17 for LDL, 19 for triglycerides, 18 for HDL, all marked as floors. The 'over 25 trials' wording is gone.",
+   "evidence_pmids": [
+    "42958331",
+    "39260819"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Low-iodine warning added to interactions, who should ask a doctor, the Thyroid row and the thyroid myth. Contempré 1991 also cited, and Roti 1993 (no harm in 8 women with enough selenium) added for balance.",
+   "evidence_pmids": [
+    "1424183",
+    "8427203",
+    "2045471",
+    "8227976"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Found a paper that shows it: plasma selenium fell in every one of 15 patients during cisplatin courses. 'Cisplatin can lower selenium levels' is now in the text.",
+   "evidence_pmids": [
+    "2453267",
+    "15251161",
+    "22073154"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Vinceti 2018 (11%, 1.01 to 1.22) added beside the three unclear reviews. Caution stays.",
+   "evidence_pmids": [
+    "29974401",
+    "36698500"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Bahari 2026 added to Blood Glucose, Type 2 Diabetes Risk and Insulin Sensitivity, and counted as a null in Quality of Life. Text now says the diabetes trials clash.",
+   "evidence_pmids": [
+    "42631762",
+    "23633679"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Row dropped (see F15). The colleague note says Perri 2022 measured blood markers only.",
+   "evidence_pmids": [
+    "33842907",
+    "36093566"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Now 3 trials, with the UK case result, the 2016 pool and the 2023 integrity review. D stays, dose is 60 to 100 mcg.",
+   "evidence_pmids": [
+    "24708917",
+    "25571960",
+    "26516080",
+    "37716440"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Now 3 as a floor, participants null, listed by hand. Heinle 1997, Tarp 1985 and Canter 2007 added. Tarp is cited but not counted, because its summary doesn't mention pain.",
+   "evidence_pmids": [
+    "11578015",
+    "9417493",
+    "37306592",
+    "3909379",
+    "17522095"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "applies_to null, the reason now says all short trials were in Asia, and the groups show the diabetes and non-diabetes results. Jacobs 2019's full text confirms US clinics. 'HOMA-IR' is out of the counter evidence.",
+   "evidence_pmids": [
+    "42958331",
+    "30899530"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "Row added as 'Eye Disease' for people with thyroid eye disease: C, mixed, 5 trials, 303 people. Dose is 200 mcg a day; the review's 400 for Potita 2024 contradicts that trial's own summary.",
+   "evidence_pmids": [
+    "42355878",
+    "21591944",
+    "40014353",
+    "38374579",
+    "38200401",
+    "39138905",
+    "34297684"
+   ]
+  },
+  {
+   "id": "F13",
+   "action": "fixed",
+   "what": "Prostate line now uses 575 against 529 cases (HR 1.09, 99% CI 0.93 to 1.27), and the cancers that leaned the other way are mentioned with the myeloma figure as source.",
+   "evidence_pmids": [
+    "21990298",
+    "42581651"
+   ]
+  },
+  {
+   "id": "F14",
+   "action": "fixed",
+   "what": "EFSA 2023's Table 1 cited for the US 400 mcg, Cheung 2001 for the ingredients. Both doubts removed.",
+   "evidence_pmids": [
+    "36698500",
+    "11498460"
+   ]
+  },
+  {
+   "id": "F15",
+   "action": "fixed",
+   "what": "Muscle Strength, Endurance, Asthma Symptoms, Bone Density and Cataracts dropped. Dementia folded into Cognition, which is now 'none' on 5 trials, still D. 22 rows.",
+   "evidence_pmids": [
+    "28319243"
+   ]
+  },
+  {
+   "id": "F16",
+   "action": "fixed",
+   "what": "Balali 2024 added to Depression (4 of 7 positive, C stays), Mood is too little research, and the MoCA is called a thinking test. Asthma is gone.",
+   "evidence_pmids": [
+    "38757125",
+    "16181615",
+    "42844756"
+   ]
+  },
+  {
+   "id": "Thyroid Function",
+   "action": "fixed",
+   "what": "Blind C and our C both become D, for the reason in F2.",
+   "evidence_pmids": [
+    "38243784"
+   ]
+  },
+  {
+   "id": "Sperm Quality",
+   "action": "fixed",
+   "what": "Blind C and our C both become D, for the reason in F1.",
+   "evidence_pmids": [
+    "34516655",
+    "9698665"
+   ]
+  },
+  {
+   "id": "Migraines",
+   "action": "disputed",
+   "what": "Kept at D against the blind C. It's one trial of 72 people, never repeated that we found, so it counts as too little research. The reviewer agrees D fits and asked for no change.",
+   "evidence_pmids": [
+    "38757125"
+   ]
+  }
+ ]
 }
