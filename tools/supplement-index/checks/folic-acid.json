@@ -464,5 +464,289 @@
    "matters": false
   }
  ],
- "grades": "All hold. Birth Defects: the raise from C to B is right."
+ "grades": "All hold. Birth Defects: the raise from C to B is right.",
+ "decisions": [
+  {
+   "id": "F1",
+   "verdict": "partly",
+   "why": "Firm advice holds on the Xeloda label (7.1). 'It can make these drugs more toxic' was firmer than the label's 'may', and both patients also carried other gene variants. Reworded; the 5-FU part rests on the capecitabine label, since 5-FU's own label says nothing.",
+   "evidence_pmids": [
+    "36355560",
+    "27474080"
+   ]
+  },
+  {
+   "id": "F2",
+   "verdict": "confirmed",
+   "why": "Guideline says at least 0.4 mg for anyone with epilepsy on seizure medicine. Added: don't stop the seizure medicine either, and lamotrigine users who could get pregnant still need folic acid.",
+   "evidence_pmids": [
+    "38748979",
+    "8520091",
+    "26687300"
+   ]
+  },
+  {
+   "id": "F3",
+   "verdict": "confirmed",
+   "why": "All women in MRC 1991 had an earlier affected pregnancy; the page says so.",
+   "evidence_pmids": [
+    "1677062"
+   ]
+  },
+  {
+   "id": "F4",
+   "verdict": "confirmed",
+   "why": "4.8 to 1.0 per 1,000 in the north, 1.0 to 0.6 in the south. 'Greatly lowers' fits RR 0.28 to 0.31.",
+   "evidence_pmids": [
+    "10559448",
+    "26662928",
+    "1677062"
+   ]
+  },
+  {
+   "id": "F5",
+   "verdict": "confirmed",
+   "why": "Zheng: fewer cases overall only above 50% compliance. FACT 14.8% vs 13.5%. Row matches; D holds.",
+   "evidence_pmids": [
+    "31987769",
+    "19139780",
+    "27166794",
+    "28217630",
+    "30209050"
+   ]
+  },
+  {
+   "id": "F6",
+   "verdict": "partly",
+   "why": "Family history and the B12 line are in. The test advice only started at 1,000 mcg, while the US label warns above 100 mcg. Widened to any daily use, without delaying a pregnancy dose.",
+   "evidence_pmids": [
+    "14608448",
+    "26334606",
+    "35691683",
+    "38987872"
+   ]
+  },
+  {
+   "id": "F7",
+   "verdict": "confirmed",
+   "why": "EFSA Table 1 gives the US limits: 300, 400, 600, 800 and 1,000, pregnancy included. Added that 400 mcg is plenty at 14 to 18.",
+   "evidence_pmids": [
+    "37965303"
+   ]
+  },
+  {
+   "id": "F8",
+   "verdict": "confirmed",
+   "why": "FDA release of March 10, 2026 limits approval to the FOLR1 type; the retraction notice is in PubMed.",
+   "evidence_pmids": [
+    "41606385",
+    "41819561",
+    "42547712"
+   ]
+  },
+  {
+   "id": "F9",
+   "verdict": "confirmed",
+   "why": "Matches the Cochrane abstract, including the 400 mcg trial.",
+   "evidence_pmids": [
+    "41705996"
+   ]
+  },
+  {
+   "id": "F10",
+   "verdict": "confirmed",
+   "why": "The source says days 23 to 28.",
+   "evidence_pmids": [
+    "11096742"
+   ]
+  },
+  {
+   "id": "F11",
+   "verdict": "confirmed",
+   "why": "Liem's 10 in 100 counts deaths from any cause too.",
+   "evidence_pmids": [
+    "12821232"
+   ]
+  },
+  {
+   "id": "F12",
+   "verdict": "confirmed",
+   "why": "1,488 of 5,144 is 29 in 100; RR 1.10 gives about 3 extra.",
+   "evidence_pmids": [
+    "41825593"
+   ]
+  },
+  {
+   "id": "F13",
+   "verdict": "confirmed",
+   "why": "CDC page opened: 400 mcg from a month before, 4,000 mcg after an affected pregnancy. It has no DOI, so it stays in the notes.",
+   "evidence_pmids": [
+    "10429019",
+    "42942903"
+   ]
+  },
+  {
+   "id": "F14",
+   "verdict": "refused",
+   "why": "Row removed. +4.79 kg of muscle can't fit with +2.32 kg of all fat-free mass and no group difference (p = 0.126) in the same paper. Ten men a group, not a claim folic acid is bought for.",
+   "evidence_pmids": [
+    "42627860"
+   ]
+  },
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "In the page. Capecitabine, lamotrigine and methotrexate lines tightened further.",
+   "evidence_pmids": [
+    "36355560",
+    "38748979",
+    "26687300",
+    "41705996"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "In the page and matches the trial.",
+   "evidence_pmids": [
+    "1677062"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "partly",
+   "why": "In the page; the 1,000 mcg testing point was replaced, see F6.",
+   "evidence_pmids": [
+    "38987872",
+    "26334606"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "In the page.",
+   "evidence_pmids": [
+    "31987769"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "In the page.",
+   "evidence_pmids": [
+    "19139780",
+    "27166794",
+    "28217630"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "confirmed",
+   "why": "In the page.",
+   "evidence_pmids": [
+    "31987769"
+   ]
+  },
+  {
+   "id": "c7",
+   "verdict": "confirmed",
+   "why": "In the page.",
+   "evidence_pmids": [
+    "37965303"
+   ]
+  },
+  {
+   "id": "c8",
+   "verdict": "confirmed",
+   "why": "In the page.",
+   "evidence_pmids": [
+    "41606385"
+   ]
+  },
+  {
+   "id": "c9",
+   "verdict": "confirmed",
+   "why": "In the page.",
+   "evidence_pmids": [
+    "11096742"
+   ]
+  },
+  {
+   "id": "Birth Defects (study count)",
+   "verdict": "confirmed",
+   "why": "Three trials isolate folic acid. Rules give C; B by override is earned by the large blinded trial, the high-quality Cochrane pool and falls after flour was fortified.",
+   "evidence_pmids": [
+    "1677062",
+    "26662928",
+    "10559448",
+    "41526993"
+   ]
+  },
+  {
+   "id": "Homocysteine",
+   "verdict": "confirmed",
+   "why": "B. 20 to 23% off 12 is 2.4 to 2.8, under the 3 line, so small.",
+   "evidence_pmids": [
+    "16210710",
+    "42231372"
+   ]
+  },
+  {
+   "id": "Homocysteine quote (16210710)",
+   "verdict": "confirmed",
+   "why": "The quoted drops by dose are in the abstract.",
+   "evidence_pmids": [
+    "16210710"
+   ]
+  },
+  {
+   "id": "Fertility",
+   "verdict": "confirmed",
+   "why": "C, mixed. One placebo trial in men was positive on an early test, the other only in one gene type. D is defensible.",
+   "evidence_pmids": [
+    "41825593",
+    "33925981",
+    "31127676"
+   ]
+  },
+  {
+   "id": "Blood Flow",
+   "verdict": "confirmed",
+   "why": "C. No change at 400 to 800 mcg (-0.07); all the gain is at 5 mg and up.",
+   "evidence_pmids": [
+    "17823424"
+   ]
+  },
+  {
+   "id": "Cognition (own correction)",
+   "verdict": "partly",
+   "why": "Both schizophrenia trials hold. A 1970 blinded trial in 51 people with epilepsy was missing and is now counted as none: 17 trials. Mixed and C hold.",
+   "evidence_pmids": [
+    "43069984",
+    "28289280",
+    "4922754",
+    "17240287"
+   ]
+  },
+  {
+   "id": "Stroke wording",
+   "verdict": "partly",
+   "why": "New: 'didn't show it' was too strong for small trials that lean the same way (one had 8 vs 18 strokes). Now 'too small to settle it'. C holds.",
+   "evidence_pmids": [
+    "27528407",
+    "39155933",
+    "25771069"
+   ]
+  },
+  {
+   "id": "Cancer Risk",
+   "verdict": "confirmed",
+   "why": "Caution. 1.06 (0.99 to 1.13) in 13 trials, no rise at 0.8 mg in China, more prostate cancer at 1 mg in one US trial.",
+   "evidence_pmids": [
+    "23352552",
+    "19276452",
+    "26991917"
+   ]
+  }
+ ]
 }

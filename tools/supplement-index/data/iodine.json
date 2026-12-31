@@ -2,9 +2,9 @@
  "slug": "iodine",
  "name": "Iodine",
  "updated": "2026-12-31",
- "rubric": "1.3",
+ "rubric": "1.4",
  "status": "draft",
- "one_liner": "A mineral your thyroid cannot work without. If you are short of it, a small daily dose fixes that and can shrink a swollen thyroid. If you are not, it does nothing good, and too much tips the thyroid the wrong way.",
+ "one_liner": "A mineral your thyroid cannot work without. Most adults who use iodized salt or eat dairy, eggs or fish already get enough, and a pill does nothing good for them. If you are short of it, a small daily dose fixes that and can shrink a swollen thyroid. Too much tips the thyroid the wrong way.",
  "rows": [
   {
    "id": "iodine-levels",
@@ -13,17 +13,17 @@
    "applies_to": "A urine test, not a health result",
    "effect": "large",
    "direction": "improves",
-   "studies": 10,
-   "studies_basis": "Hand count of 10 trials with a placebo or no-iodine comparison group that measured iodine in urine. All 10 found more iodine in the urine on the supplement.",
-   "participants": 1458,
+   "studies": 11,
+   "studies_basis": "Hand count of 11 trials with a placebo or no-iodine comparison group that measured iodine in urine. All 11 found more iodine in the urine on the supplement. The count is a floor: trials of multi-nutrient supplements, where iodine was not the only difference, are left out.",
+   "participants": 1567,
    "consistency": "high",
    "quality": "some_concerns",
    "grade": "A",
    "grade_override": null,
-   "grade_reason": "Ten controlled trials in children, adults and pregnant women all found more iodine in the urine within weeks, at doses from 80 to 400 mcg a day. This is the one thing iodine pills do reliably. It measures what you swallowed, not how you feel.",
+   "grade_reason": "Eleven controlled trials in children, adults and pregnant women all found more iodine in the urine within weeks, at daily doses from 80 mcg up to 2,000 mcg, and in one trial from a single 400 mg capsule of iodized oil. This is the one thing iodine pills do reliably. It measures what you swallowed, not how you feel.",
    "safety_label": null,
    "effect_number": "Urinary iodine 168 vs 79 mcg/L after 24 weeks on 150 mcg a day (p<0.001). In adults with goiter on 200 mcg a day, 213 vs 33 mcg per 24 hours.",
-   "real_life": "Within a few weeks your urine shows the extra iodine. Doctors use the same test to check whether you are short of it, so a test before and after is the only way to see your own numbers.",
+   "real_life": "Within a few weeks your urine shows the extra iodine. The same test is how iodine is judged across a whole town or country, but a single sample cannot place one person: in one study it took about ten separate urine samples to pin down one woman's iodine status.",
    "groups": [
     {
      "group": "People short on iodine",
@@ -31,16 +31,16 @@
     },
     {
      "group": "People already getting enough",
-     "finding": "Urine iodine still rises, because your body dumps what it cannot use. Nothing else improves."
+     "finding": "Urine iodine still rises, because nearly all of what you swallow comes back out in the urine. Nothing else improves."
     },
     {
      "group": "Pregnancy",
-     "finding": "Four trials in mildly short pregnant women raised urine iodine; two of them took the group into the range recommended in pregnancy."
+     "finding": "Four trials in mildly short pregnant women raised urine iodine. In the Swedish trial the supplemented group reached a median of 139 mcg/L, just under the 150 recommended in pregnancy."
     }
    ],
-   "dose": "80 to 400 mcg a day",
+   "dose": "80 to 2,000 mcg a day, or a single 400 mg capsule of iodized oil",
    "duration": "4 weeks to 12 months",
-   "plain_english": "Iodine pills put more iodine in your urine. Every controlled trial we counted found that, in children, adults and pregnant women alike. It is a sign the pill went in, not a sign anything got better. Buy it to fix a shortage, not to raise a number.",
+   "plain_english": "Iodine pills put more iodine in your urine. Every controlled trial we counted found that, in children, adults, breastfeeding mothers and pregnant women alike. It is a sign the pill went in, not a sign anything got better. Buy it to fix a shortage, not to raise a number.",
    "sources": [
     {
      "pmid": "26891118",
@@ -173,6 +173,54 @@
      "read": "abstract",
      "finding_quote": "According to the results of the meta-analysis, supplementation of 200 μg/day of iodine was able to change urinary iodine concentration during pregnancy, thus contributing to adequate intake.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "20702609",
+     "doi": "10.3945/ajcn.2010.29630",
+     "title": "Breast-milk iodine concentration declines over the first 6 mo postpartum in iodine-deficient women.",
+     "first_author": "Mulrine HM",
+     "year": 2010,
+     "journal": "The American Journal of Clinical Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "supplementation with 75 or 150 μg I/d increased the BMIC but was insufficient to ensure adequate iodine status in women or their infants"
+    },
+    {
+     "pmid": "33620551",
+     "doi": "10.1007/s00394-021-02515-1",
+     "title": "A randomized, double-blind study of iodine supplementation during pregnancy in Sweden: pilot evaluation of maternal iodine status and thyroid function.",
+     "first_author": "Manousou S",
+     "year": 2021,
+     "journal": "European Journal of Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "The intervention group reached iodine sufficiency with median UIC (IQR) 139 μg/L (89-234) and 136 μg/L (91-211) in the second and third trimester, respectively"
+    },
+    {
+     "pmid": "12146713",
+     "doi": null,
+     "title": "Bioavailability of seaweed iodine in human beings.",
+     "first_author": "Aquaron R",
+     "year": 2002,
+     "journal": "Cellular and Molecular Biology",
+     "type": "other",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "As a control we studied in a normal man the bioavailability of pure mineral iodine such as potassium iodide which was excellent i.e. 96.4%"
+    },
+    {
+     "pmid": "21918061",
+     "doi": "10.3945/jn.111.144071",
+     "title": "Ten repeat collections for urinary iodine from spot samples or 24-hour samples are needed to reliably estimate individual iodine status in women.",
+     "first_author": "Konig F",
+     "year": 2011,
+     "journal": "The Journal of Nutrition",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "In this population, 10 spot urine samples or 24-h urine samples were needed to assess individual iodine status with 20% precision.",
+     "funding_or_coi": null
     }
    ],
    "counter_evidence": "none found after searching: iodine supplementation urinary iodine randomized trial; iodized oil trials; kelp and potassium iodide trials in healthy adults",
@@ -227,8 +275,14 @@
      "pmid": "33620551",
      "who": "200 pregnant women, Sweden",
      "result": "benefit"
+    },
+    {
+     "pmid": "20702609",
+     "who": "109 breastfeeding women, New Zealand",
+     "result": "benefit"
     }
-   ]
+   ],
+   "studies_min": true
   },
   {
    "id": "thyroid-function",
@@ -237,17 +291,17 @@
    "applies_to": "Adults whose thyroid already works normally",
    "effect": "none",
    "direction": "neutral",
-   "studies": 6,
-   "studies_basis": "Hand count of 6 placebo-controlled trials in adults that measured thyroid hormones. None found better hormone levels on iodine, and four found the pituitary signal TSH went up.",
-   "participants": 651,
+   "studies": 7,
+   "studies_basis": "Hand count of 7 placebo-controlled trials in adults that measured thyroid hormones. In people who already had enough iodine none found better hormone levels, and four found the pituitary signal TSH went up at higher doses. The seventh was in women who were short of iodine, and there TSH fell back toward normal.",
+   "participants": 814,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Six controlled trials measured thyroid hormones in adults. At 150 mcg a day nothing changed. At 400 mcg a day and above, and with kelp, the gland was pushed to work harder, which is not better. Only in people who were short of iodine did any marker move in a good direction.",
+   "grade_reason": "Seven controlled trials measured thyroid hormones in adults. At 150 mcg a day nothing changed. At 400 mcg a day and above, and with kelp, the gland was pushed to work harder, which is not better. The one trial where a marker moved in a good direction was in women who were short of iodine to begin with.",
    "safety_label": null,
    "effect_number": "On 150 mcg a day for 24 weeks, no change in TSH or free T4. In iodine-short overweight women on 200 mcg a day, TSH was 33% lower than placebo.",
-   "real_life": "If your thyroid tests are normal, iodine will not make them better. If you feel tired or cold, get the blood test rather than guessing with a supplement, because taking more can push the numbers the wrong way.",
+   "real_life": "A normal thyroid panel does not rule out a shortage, so if you feel tired or cold, ask a doctor rather than guessing with a supplement. No single test settles iodine status for one person, and taking more can push the numbers the wrong way.",
    "groups": [
     {
      "group": "Adults getting enough iodine",
@@ -268,7 +322,7 @@
    ],
    "dose": "80 to 2,000 mcg a day",
    "duration": "14 days to 6 months",
-   "plain_english": "If you already get enough iodine, pills do not improve your thyroid hormones. In healthy adults the main change at higher doses is that the thyroid has to work harder, which is the opposite of what the label promises. People who are truly short of iodine are the exception, and a blood test tells you which one you are.",
+   "plain_english": "If you already get enough iodine, pills do not improve your thyroid hormones. In healthy adults the main change at higher doses is that the thyroid has to work harder, which is the opposite of what the label promises. People who are truly short of iodine are the exception, and a routine thyroid panel will not tell you which one you are: in a mild shortage TSH and free T4 sit in the normal range and only thyroglobulin moves.",
    "sources": [
     {
      "pmid": "26891118",
@@ -357,7 +411,7 @@
     {
      "pmid": "42359139",
      "doi": "10.3389/fpubh.2026.1846475",
-     "title": "Effects of different iodine supplementation strategies on thyroid function in iodine-deficient pregnant women: a systematic review and meta-analysis.",
+     "title": "Effects of different iodine supplementation strategies on thyroid function in iodine-deficient pregnant women: a meta-analysis.",
      "first_author": "Lv Y",
      "year": 2026,
      "journal": "Frontiers in Public Health",
@@ -377,9 +431,69 @@
      "read": "abstract",
      "finding_quote": "In 3 RCTs, it prevented or diminished the increase in maternal thyroid volume during pregnancy.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "26203098",
+     "doi": "10.3945/jn.115.213439",
+     "title": "Iodine Supplementation Decreases Hypercholesterolemia in Iodine-Deficient, Overweight Women: A Randomized Controlled Trial.",
+     "first_author": "Herter-Aeberli I",
+     "year": 2015,
+     "journal": "Journal of Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "After 6 mo of intervention, TSH was 33% lower in the treatment group than in the placebo group (P = 0.024)."
+    },
+    {
+     "pmid": "21918061",
+     "doi": "10.3945/jn.111.144071",
+     "title": "Ten repeat collections for urinary iodine from spot samples or 24-hour samples are needed to reliably estimate individual iodine status in women.",
+     "first_author": "Konig F",
+     "year": 2011,
+     "journal": "The Journal of Nutrition",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "In this population, 10 spot urine samples or 24-h urine samples were needed to assess individual iodine status with 20% precision.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19888863",
+     "doi": "10.1089/thy.2009.0094",
+     "title": "Estimation of iodine intake from various urinary iodine measurements in population studies.",
+     "first_author": "Vejbjerg P",
+     "year": 2009,
+     "journal": "Thyroid",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "makes the iodine measurement in spot urine samples unreliable for evaluating individuals for iodine deficiency",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28222819",
+     "doi": "10.1017/S0007114517000162",
+     "title": "Reliability of thyroglobulin in serum compared with urinary iodine when assessing individual and population iodine nutrition status.",
+     "first_author": "Andersen S",
+     "year": 2017,
+     "journal": "British Journal of Nutrition",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "In an individual ten times more samples were needed to depict I deficiency when using urinary I excretion compared with serum-thyroglobulin.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38870258",
+     "doi": "10.1210/endrev/bnae019",
+     "title": "Risks of Iodine Excess.",
+     "first_author": "Sohn SY",
+     "year": 2024,
+     "journal": "Endocrine Reviews",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Methods to assess population iodine status include the measurement of urinary iodine concentrations, blood thyroglobulin levels, prevalence of elevated neonatal thyrotropin levels, and thyroid volume.",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Two findings point the other way, both in people who were short of iodine. In 163 iodine-deficient overweight women, 200 mcg a day lowered TSH by a third and raised T4. Pooled trials in iodine-deficient pregnant women show small drops in TSH and thyroglobulin.",
+   "counter_evidence": "The exception is people who were short of iodine to start with. In 163 iodine-deficient overweight women, 200 mcg a day lowered TSH by a third and raised T4, which is why that trial is counted here. Pooled trials in iodine-deficient pregnant women show small drops in TSH and thyroglobulin.",
    "counter_sources": [
     {
      "pmid": "26203098",
@@ -396,7 +510,7 @@
     {
      "pmid": "42359139",
      "doi": "10.3389/fpubh.2026.1846475",
-     "title": "Effects of different iodine supplementation strategies on thyroid function in iodine-deficient pregnant women: a systematic review and meta-analysis.",
+     "title": "Effects of different iodine supplementation strategies on thyroid function in iodine-deficient pregnant women: a meta-analysis.",
      "first_author": "Lv Y",
      "year": 2026,
      "journal": "Frontiers in Public Health",
@@ -436,6 +550,11 @@
      "pmid": "9761130",
      "who": "33 men, high-dose iodine for 14 days",
      "result": "worse"
+    },
+    {
+     "pmid": "26203098",
+     "who": "163 iodine-short overweight women, 200 mcg",
+     "result": "benefit"
     }
    ]
   },
@@ -446,15 +565,15 @@
    "applies_to": "People short on iodine",
    "effect": "moderate",
    "direction": "improves",
-   "studies": 4,
+   "studies": 8,
    "studies_min": true,
-   "studies_basis": "Hand count of 4 controlled trials of iodine against placebo or no iodine that measured thyroid size. Two more children's trials sit inside the 2026 Cochrane review without names, so the real count is higher.",
-   "participants": 404,
+   "studies_basis": "Hand count of 8 controlled trials of iodine against placebo or no iodine that measured thyroid size, including four older trials in people with endemic goiter. Two more children's trials sit inside the 2026 Cochrane review without names, so the real count is higher.",
+   "participants": 712,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "In adults with a goiter from low iodine, 200 mcg a day shrank the thyroid by more than a third in a year while placebo did nothing. Three pregnancy trials stopped the usual pregnancy swelling. The children's evidence is thinner, and the pooled result there is uncertain.",
+   "grade_reason": "In adults with a goiter from low iodine, 200 mcg a day shrank the thyroid by more than a third in a year while placebo did nothing, and three older trials in endemic goiter found the same. Two of three pregnancy trials held back the usual pregnancy swelling, and in the third the mothers' glands ended up the same size as the control group's. The children's evidence is thinner, and the pooled result there is uncertain.",
    "safety_label": null,
    "effect_number": "Thyroid volume 29 mL down to 18 mL in 12 months on 200 mcg a day, with no change on placebo. In the cleanest children's trial, 69% fewer had a goiter.",
    "real_life": "A goiter from low iodine can shrink back toward normal over a year, and in pregnancy iodine stops the gland growing the way it otherwise would. None of this applies to a lump or a goiter from another cause.",
@@ -464,15 +583,19 @@
      "finding": "Thyroid shrank 38% in a year on 200 mcg a day, and stayed smaller 6 months after stopping."
     },
     {
+     "group": "Adults with endemic goiter in older trials",
+     "finding": "In three trials from the 1980s and 1990s, neck or thyroid size fell on iodine and did not change on placebo."
+    },
+    {
      "group": "Pregnant women short on iodine",
-     "finding": "The gland grew about 30% on placebo. Iodine held that back in three trials, though one found no difference by the end."
+     "finding": "The gland grew about 30% on placebo. Iodine held that back in two trials. In a third the mothers' thyroid size matched the control group by the end, and only their newborns' glands were smaller."
     },
     {
      "group": "Children in low-iodine areas",
-     "finding": "One trial found far fewer goiters, another found none, so the pooled answer is unclear."
+     "finding": "One of the two trials pooled by the 2026 Cochrane review found far fewer goiters. The two disagree so much that the review calls the pooled answer very uncertain."
     }
    ],
-   "dose": "150 to 300 mcg a day",
+   "dose": "100 to 400 mcg a day, or a single dose of iodized oil",
    "duration": "6 to 18 months",
    "plain_english": "If low iodine made your thyroid swell, iodine can bring it back down, and that takes months. In pregnancy it keeps the gland from growing as much. If your iodine is fine, there is nothing here for you, and a swollen thyroid or a lump needs a doctor either way.",
    "sources": [
@@ -547,9 +670,45 @@
      "read": "abstract",
      "finding_quote": "In 3 RCTs, it prevented or diminished the increase in maternal thyroid volume during pregnancy.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "1309390",
+     "doi": "10.1056/NEJM199201233260405",
+     "title": "Efficacy of low oral doses of iodized oil in the control of iodine deficiency in Zaire.",
+     "first_author": "Tonglet R",
+     "year": 1992,
+     "journal": "The New England Journal of Medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Goiter size decreased in most of the subjects who received either dose of iodized oil.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "3486112",
+     "doi": null,
+     "title": "Treatment of endemic goitre with iodine and thyroid hormones, alone or in combination. (Preliminary report).",
+     "first_author": "Koutras DA",
+     "year": 1986,
+     "journal": "Endocrinologia Experimentalis",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "After 6 months of continuous treatment, goitre size decreased significantly in the 7 actively treated groups, but not in the one treated with placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "4029877",
+     "doi": "10.1055/s-2007-1013543",
+     "title": "Therapy of endemic goitre: controlled study on the effect of iodine and thyroxine.",
+     "first_author": "Hintze G",
+     "year": 1985,
+     "journal": "Hormone and Metabolic Research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The means of the neck circumference and of the estimated thyroid volume decreased significantly during treatment in both groups, whereas no significant difference was observed in the placebo group.",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The 2026 Cochrane review calls the children's evidence very uncertain: pooling two trials, goiter was 32% less likely but the range ran from 85% less to three times more. In one pregnancy trial, mothers' thyroid size matched the control group by the end, and in another the difference between groups was small.",
+   "counter_evidence": "The 2026 Cochrane review calls the children's evidence very uncertain: pooling two trials, goiter was 32% less likely but the range ran from 85% less to three times more. In one pregnancy trial, mothers' thyroid size matched the control group by the end, and in another the difference between groups was small. In a 2026 pooling of iodine-short pregnant women, thyroid size actually went up on iodine in the European trials and in women who kept taking it after the birth. And in 1,024 people with thyroid nodules in a region with plenty of iodine, iodine alone shrank the gland by about 2.5%, which was not a real difference from placebo.",
    "counter_sources": [
     {
      "pmid": "42720098",
@@ -586,6 +745,30 @@
      "read": "abstract",
      "finding_quote": "TV increased by +Δ7.43% in the Iodine group, and by +Δ11.17% in the Placebo group.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "42359139",
+     "doi": "10.3389/fpubh.2026.1846475",
+     "title": "Effects of different iodine supplementation strategies on thyroid function in iodine-deficient pregnant women: a meta-analysis.",
+     "first_author": "Lv Y",
+     "year": 2026,
+     "journal": "Frontiers in Public Health",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "funding_or_coi": null,
+     "finding_quote": "In the “Europe” subgroup, the thyroid volume significantly increased after iodine supplementation for iodine deficiency in pregnant women (SMD = 0.39; 95% CI: 0.14, 0.65; Pz = 0.002)."
+    },
+    {
+     "pmid": "21715542",
+     "doi": "10.1210/jc.2011-0356",
+     "title": "Reduction of thyroid nodule volume by levothyroxine and iodine alone and in combination: a randomized, placebo-controlled trial.",
+     "first_author": "Grussendorf M",
+     "year": 2011,
+     "journal": "Journal of Clinical Endocrinology and Metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Thyroid volume reductions were -7.9% (95% CI -11.8/-3.9%, P < 0.001), -5.2% (95% CI -8.7/-1.6%, P = 0.024) and -2.5% (95% CI -6.2/+1.4%, P = 0.207), respectively.",
+     "funding_or_coi": null
     }
    ],
    "counted_trials": [
@@ -608,6 +791,26 @@
      "pmid": "8640295",
      "who": "108 pregnant women, Germany",
      "result": "split"
+    },
+    {
+     "pmid": "1309390",
+     "who": "75 adults with visible goiter, Zaire, single iodized oil dose",
+     "result": "benefit"
+    },
+    {
+     "pmid": "3486112",
+     "who": "108 adults with endemic goiter, 150 mcg potassium iodide",
+     "result": "benefit"
+    },
+    {
+     "pmid": "4029877",
+     "who": "35 adults with endemic goiter, 400 mcg",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31689890",
+     "who": "90 pregnant women, Italy, 225 mcg",
+     "result": "none"
     }
    ]
   },
@@ -625,7 +828,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Two trials in iodine-short children found small gains on reasoning and speed tests. Three others found nothing, including the two largest, which gave iodine in pregnancy and tested the children at 18 months and at 5 years. Nobody has shown anything in a well-fed adult.",
+   "grade_reason": "Two trials in iodine-short children found small gains on reasoning and speed tests. Three others found nothing: the largest of all, 832 pregnant women whose children were tested at 5 to 6 years, a second pregnancy trial stopped early with 59 women, and a trial in 305 children given a single large dose of iodized oil. Nobody has shown anything in a well-fed adult.",
    "safety_label": null,
    "effect_number": "Overall score 0.19 standard deviations above placebo in mildly short children, and better on 4 of 7 tests in Albania. In pregnancy, verbal IQ 89.5 vs 90.2 at age 5 to 6.",
    "real_life": "In children who were short on iodine, the gain was a fraction of what separates one child from the next. For an adult buying iodine to think more clearly, there is no trial to point to.",
@@ -636,7 +839,7 @@
     },
     {
      "group": "Children whose mothers took iodine in pregnancy",
-     "finding": "No difference in IQ, language or motor scores in two trials."
+     "finding": "No difference in IQ, language or motor scores in two trials: 832 women whose children were tested at 5 to 6 years, and 59 women in a trial that was stopped early, whose children were tested at 18 months."
     },
     {
      "group": "Healthy adults",
@@ -644,8 +847,8 @@
     }
    ],
    "dose": "150 to 200 mcg a day, or one 400 mg capsule of iodized oil that lasts months",
-   "duration": "4 to 28 weeks, with children followed to age 6",
-   "plain_english": "In children who were genuinely short of iodine, two trials found small gains on thinking tests. Three more found nothing, including the big trials that gave iodine during pregnancy. Severe iodine shortage really does harm a developing brain, which is why salt is iodized. A pill for a well-fed brain is a different claim, and it has not been shown.",
+   "duration": "24 to 28 weeks in the children's trials, and from early pregnancy to birth in the pregnancy trials, whose children were tested at 18 months or at 5 to 6 years",
+   "plain_english": "In children who were genuinely short of iodine, two trials found small gains on thinking tests. Three more found nothing, including the largest trial of all, which gave iodine to pregnant women and tested their children at 5 to 6 years. Severe iodine shortage really does harm a developing brain, which is why many countries add iodine to salt. A pill for a well-fed brain is a different claim, and it has not been shown.",
    "sources": [
     {
      "pmid": "19726593",
@@ -732,7 +935,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Two meta-analyses of the pregnancy trials found no effect on children's thinking: one pooled two trials and found scores slightly lower on iodine, the other found the same across cognitive, language and motor scores.",
+   "counter_evidence": "Two meta-analyses of the pregnancy trials found no effect on children's thinking: one pooled two trials and found no difference in cognitive, language or motor scores, and the other found the same across the first two years of life.",
    "counter_sources": [
     {
      "pmid": "32320029",
@@ -755,7 +958,7 @@
      "journal": "European Journal of Endocrinology",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "In the meta-analysis, no differences were found in weight (-0.11 (95% CI: -0.23 to 0.01)), length (-0.06 (95% CI: -0.21 to 0.09)), and head circumference (0.26 (95% CI: -0.35 to 0.88)) at birth",
+     "finding_quote": "or in cognitive (0.07 (95% CI: -0.07 to 0.20)), language (0.06 (95% CI: -0.22 to 0.35)), and motor (0.07 (95% CI: -0.06 to 0.21)) development during the first 2 years of life",
      "funding_or_coi": null
     }
    ],
@@ -812,15 +1015,15 @@
     },
     {
      "group": "Children in low-iodine areas",
-     "finding": "Weight was the same as placebo in three trials."
+     "finding": "Weight was the same as placebo in three trials, and the review rates that evidence low quality."
     },
     {
      "group": "Kelp products",
-     "finding": "One 8-week Japanese trial of low-iodine kelp powder found less body fat in the men only. That is the seaweed, not the iodine."
+     "finding": "One 8-week Japanese trial of iodine-reduced kelp powder found less body fat in the men only. The powder still supplied about 1,030 mcg of iodine a day, close to the daily limit, and the effect looks like the seaweed rather than the iodine."
     }
    ],
    "dose": "Not established for weight",
-   "duration": "4 weeks to 10 months in the children's trials",
+   "duration": "3 to 22 months across the children's trials, and 8 weeks in the kelp trial",
    "plain_english": "Iodine is sold as a metabolism booster, and no trial has tested it for weight loss in adults. In children's trials weight came out the same as placebo. If your thyroid is normal, there is no reason to expect the scale to move.",
    "sources": [
     {
@@ -858,9 +1061,21 @@
      "read": "abstract",
      "finding_quote": "Basal metabolic rate did not change significantly in any study group during the 4-week study period.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "42720098",
+     "doi": "10.1002/14651858.CD014475.pub2",
+     "title": "Iodine supplementation for preventing iodine deficiency disorders in children and adolescents.",
+     "first_author": "Velasco I",
+     "year": 2026,
+     "journal": "Cochrane Database of Systematic Reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "funding_or_coi": "The review reports no dedicated funding.",
+     "finding_quote": "Follow-up ranged from 3 to 22 months."
     }
    ],
-   "counter_evidence": "One 8-week trial in 50 overweight Japanese adults gave kelp powder with the iodine stripped out and found body fat down in the men. The product was the seaweed rather than iodine, and nothing changed in the women.",
+   "counter_evidence": "One 8-week trial in 50 overweight Japanese adults gave kelp powder with its iodine reduced, though it still supplied about 1,030 mcg of iodine a day, and found body fat down in the men. The product was the seaweed rather than iodine, and nothing changed in the women.",
    "counter_sources": [
     {
      "pmid": "34206160",
@@ -881,19 +1096,19 @@
    "claim": "Birth Outcomes",
    "type": "benefit",
    "applies_to": "Pregnant people short on iodine",
-   "effect": "too_little_research",
+   "effect": "none",
    "direction": "neutral",
-   "studies": 2,
-   "studies_basis": "The 2017 Cochrane review found only 2 trials reporting early birth and 2 reporting low birth weight, too few to answer either question.",
+   "studies": 5,
+   "studies_basis": "The 2021 review pooled 5 trials for birth weight, length and head size and found no difference. The 2017 Cochrane review found only 2 trials reporting early birth and 2 reporting low birth weight, with 377 women between them.",
    "participants": 377,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Only two trials each have reported early birth and low birth weight, and both ranges cover everything from a real benefit to a real harm. Where iodine shortage was severe, older studies that were not randomized found heavier babies, which is the best hint that this matters most in places where the shortage is bad.",
+   "grade_reason": "Five trials pooled for birth weight, length and head size found no difference. Only two trials each have reported early birth and low birth weight, and both ranges cover everything from a real benefit to a real harm. Where iodine shortage was severe, older studies that were not randomized found heavier babies, which is the best hint that this matters most in places where the shortage is bad.",
    "safety_label": null,
    "effect_number": "Early birth 0.71 times as likely (0.30 to 1.66) and low birth weight 0.56 times as likely (0.26 to 1.23). Birth size itself: no difference across 5 trials.",
-   "real_life": "In a country where iodine shortage is severe, iodine in pregnancy is a public health priority. In the US, where most pregnant people are close to the mark, there is no trial showing it changes how big or how early the baby arrives.",
+   "real_life": "In a country where iodine shortage is severe, iodine in pregnancy is a public health priority. In the US the general population gets enough, but pregnant people are the group most often short, and recent national surveys put their median below the level recommended in pregnancy. Even so, no trial shows iodine changes how big or how early the baby arrives.",
    "groups": [
     {
      "group": "Severe iodine shortage",
@@ -905,7 +1120,7 @@
     },
     {
      "group": "Infant survival",
-     "finding": "One trial in a severely short area found fewer infant deaths, and the review calls that evidence very uncertain."
+     "finding": "One trial gave a single 100 mg dose of iodized oil to infants themselves, not to pregnancies, in a part of Indonesia where shortage was common. Deaths were about two thirds lower, which the 2026 Cochrane review rates as moderate certainty."
     }
    ],
    "dose": "150 to 300 mcg a day",
@@ -947,9 +1162,33 @@
      "read": "abstract",
      "finding_quote": "Iodine supplementation of severely iodine-deficient pregnant women increased mean birthweight [mean difference (MD): 200 g; 95% CI: 183, 217 g; n = 635; 2 non-RCTs] compared to controls, but the quality of this evidence was assessed as very low.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "41398564",
+     "doi": "10.1186/s12884-025-08554-4",
+     "title": "Some subgroups of U.S. childbearing women are still at risk of iodine deficiency in the 21 st century: a cross-sectional analysis of NHANES 2001-2020.",
+     "first_author": "Cheng L",
+     "year": 2025,
+     "journal": "BMC Pregnancy and Childbirth",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "The median UIC for both pregnant and lactating women fell below the adequate range during 2007-2014 (138.6 µg/L and 70.6 µg/L, respectively) and 2015-2020 (142.8 µg/L and 100.7 µg/L, respectively).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40096706",
+     "doi": "10.1093/nutrit/nuaf025",
+     "title": "Resurgence of Iodine Deficiency in the United States During Pregnancy: Potential Implications for Cognitive Development in Children.",
+     "first_author": "Daniel KS",
+     "year": 2025,
+     "journal": "Nutrition Reviews",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Prevalence of inadequate iodine status ranged from 23% to 59% in pregnant women.",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Two signals suggest a real benefit where shortage is severe: babies about 7 oz (200 g) heavier in two older studies that were not randomized, and fewer infant deaths in one trial pooled by the 2026 Cochrane review.",
+   "counter_evidence": "Two signals suggest a real benefit where shortage is severe: babies about 7 oz (200 g) heavier in two older studies that were not randomized, and about two thirds fewer deaths in one trial that dosed infants directly, which the 2026 Cochrane review rates as moderate certainty.",
    "counter_sources": [
     {
      "pmid": "29767700",
@@ -972,8 +1211,20 @@
      "journal": "Cochrane Database of Systematic Reviews",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "It likely reduces hypothyroidism and the risk of death in infants, but the evidence is very uncertain about its effect on the reduction of goitre.",
+     "finding_quote": "Iodine supplementation likely reduces all-cause mortality in infants compared to placebo (RR 0.32, 95% CI 0.14 to 0.73; 1 study, 617 participants; moderate-certainty evidence).",
      "funding_or_coi": "The review reports no dedicated funding."
+    },
+    {
+     "pmid": "9109607",
+     "doi": "10.1093/jn/127.4.574",
+     "title": "Infant survival is improved by oral iodine supplementation.",
+     "first_author": "Cobra C",
+     "year": 1997,
+     "journal": "The Journal of Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Infants were allocated to receive placebo or oral iodized oil (100 mg) at about 6 wk of age and were followed to 6 mo of age.",
+     "funding_or_coi": null
     }
    ]
   },
@@ -994,7 +1245,7 @@
    "grade_reason": "Most people handle extra iodine, but not everyone. At 400 mcg a day and up, healthy adults turned mildly underactive in a month. At 200 to 250 mcg a day, people with a goiter or with Hashimoto's went off in one direction or the other. Case reports describe an overactive thyroid after kelp tablets and a badly underactive one after high-dose drops.",
    "safety_label": "Too much upsets the thyroid",
    "effect_number": "Mildly underactive thyroid in 5% of healthy adults on 400 mcg a day and 15% to 47% on 500 to 2,000 mcg a day, within 4 weeks.",
-   "real_life": "Stay under 1,100 mcg a day from everything combined and keep to 150 mcg unless a doctor says otherwise. If your heart races, you feel shaky or you lose weight without trying, stop and see a doctor. Tiredness, cold and weight gain point the other way and also need a test.",
+   "real_life": "Stay under 1,100 mcg a day from everything combined and keep to 150 mcg unless a doctor says otherwise. If your heart races, you feel shaky or you lose weight without trying, stop and see a doctor. Tiredness, weight gain and feeling the cold point the other way and also need a test.",
    "groups": [
     {
      "group": "Thyroid disease now or in the past",
@@ -1006,15 +1257,15 @@
     },
     {
      "group": "Healthy adults at 150 mcg a day",
-     "finding": "No thyroid trouble in trials at this dose."
+     "finding": "TSH and free T4 did not change over 24 weeks at this dose, and a review of the mild-shortage trials found no excess thyroid trouble in any of them."
     },
     {
      "group": "Breastfed babies",
-     "finding": "Iodine passes into milk. Three infants whose mothers ate seaweed soup daily needed treatment for a slow thyroid, and all recovered."
+     "finding": "Iodine passes into breast milk, and supplements raise the amount in it. Three infants whose mothers ate seaweed soup daily needed treatment for a slow thyroid, and all recovered."
     },
     {
      "group": "Children",
-     "finding": "None of the 8 children's trials in the 2026 Cochrane review reported a single side effect."
+     "finding": "None of the 8 children's trials in the 2026 Cochrane review reported adverse events at all, so they say nothing either way. Most of them gave a single dose of 400 to 490 mg, far above anything on a shelf."
     }
    ],
    "dose": "200 mcg a day and up in trials; kelp tablets and high-dose drops in the case reports",
@@ -1140,9 +1391,57 @@
      "read": "abstract",
      "finding_quote": "Seaweed soup (miyeok-guk) is traditionally consumed daily by Korean women during pregnancy and postpartum, often resulting in maternal iodine intake exceeding 2000 µg/day, which can induce neonatal hypothyroidism (NH) in breastfed infants.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "39368843",
+     "doi": "10.1016/S0140-6736(24)01614-3",
+     "title": "Hypothyroidism.",
+     "first_author": "Taylor PN",
+     "year": 2024,
+     "journal": "The Lancet",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The classic symptoms of hypothyroidism include fatigue, lethargy, weight gain, and cold intolerance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40834371",
+     "doi": null,
+     "title": "Hyperthyroidism: Diagnosis and Treatment.",
+     "first_author": "Mounsey A",
+     "year": 2025,
+     "journal": "American Family Physician",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The most common symptoms of hyperthyroidism are weakness, palpitations, weight loss, and heat intolerance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20702609",
+     "doi": "10.3945/ajcn.2010.29630",
+     "title": "Breast-milk iodine concentration declines over the first 6 mo postpartum in iodine-deficient women.",
+     "first_author": "Mulrine HM",
+     "year": 2010,
+     "journal": "The American Journal of Clinical Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "supplementation with 75 or 150 μg I/d increased the BMIC but was insufficient to ensure adequate iodine status in women or their infants"
+    },
+    {
+     "pmid": "26891118",
+     "doi": "10.1210/jc.2015-3591",
+     "title": "Iodine Supplementation of Mildly Iodine-Deficient Adults Lowers Thyroglobulin: A Randomized Controlled Trial.",
+     "first_author": "Ma ZF",
+     "year": 2016,
+     "journal": "Journal of Clinical Endocrinology and Metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "there were no significant changes in TSH and FT4"
     }
    ],
-   "counter_evidence": "Trials at normal doses look clean. None of the 8 children's trials in the 2026 Cochrane review reported a side effect, a 2014 review found no excess thyroid trouble in any trial it pooled, and in pregnancy an overactive thyroid after birth was 68% less likely on iodine across three trials.",
+   "counter_evidence": "Trials at normal doses look clean, up to a point. None of the 8 children's trials in the 2026 Cochrane review reported adverse events at all, so they say nothing either way. A 2014 review found no excess thyroid trouble in any trial it pooled, and in pregnancy an overactive thyroid after birth was 68% less likely on iodine across three trials.",
    "counter_sources": [
     {
      "pmid": "42720098",
@@ -1177,8 +1476,20 @@
      "journal": "Cochrane Database of Systematic Reviews",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "Iodine supplementation decreased the likelihood of the adverse effect of postpartum hyperthyroidism by 68% (average risk ratio (RR) 0.32; 95% confidence interval (CI) 0.11 to 0.91, three trials, 543 women).",
+     "finding_quote": "Iodine supplementation decreased the likelihood of the adverse effect of postpartum hyperthyroidism by 68%",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "42720098",
+     "doi": "10.1002/14651858.CD014475.pub2",
+     "title": "Iodine supplementation for preventing iodine deficiency disorders in children and adolescents.",
+     "first_author": "Velasco I",
+     "year": 2026,
+     "journal": "Cochrane Database of Systematic Reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "funding_or_coi": "The review reports no dedicated funding.",
+     "finding_quote": "iodine supplementation was done in a single dose: 100 mg in a study on infants younger than 1 year, and a dose between 400 mg and 490 mg for children 6 to 17 years"
     }
    ],
    "counted_trials": [
@@ -1211,9 +1522,9 @@
   }
  ],
  "dosing": {
-  "typical": "150 mcg a day is what an adult needs, and that is the amount in most multivitamins that contain it. Pregnant and breastfeeding people are usually told to take 150 mcg on top of what they eat. Keep the total from food and pills under 1,100 mcg a day, and count kelp, sea moss and bladderwrack toward it. If you eat iodized salt, dairy, eggs or fish, you are probably already there.",
-  "timing": "One dose a day in every trial. Nothing suggests the time of day matters, and nothing tells us how many years of it is fine.",
-  "with_food": "Trials gave it with or without food, and several gave it inside a daily multivitamin. In pregnancy, one trial reported more upset stomachs on iodine than on placebo.",
+  "typical": "150 mcg a day is what an adult needs, and that is the amount in most multivitamins that contain it. Pregnant and breastfeeding people are usually told to take 150 mcg on top of what they eat, as potassium iodide in a prenatal rather than as kelp or sea moss. Keep the total from food and pills under 1,100 mcg a day, and count kelp, sea moss and bladderwrack toward it. If you eat iodized salt, dairy, eggs or fish, you are probably already there.",
+  "timing": "The daily trials gave one dose a day, and nothing suggests the time of day matters. Some trials instead gave a single large capsule of iodized oil that lasted months, which is a public health measure rather than something on a shop shelf. Nothing tells us how many years of daily use is fine.",
+  "with_food": "No trial compared taking it with food or on an empty stomach. Several gave the iodine inside a daily multivitamin. In pregnancy, upset stomachs were much more common on iodine than on placebo in one small trial.",
   "sources": [
    {
     "pmid": "33889064",
@@ -1254,7 +1565,7 @@
    {
     "pmid": "42359139",
     "doi": "10.3389/fpubh.2026.1846475",
-    "title": "Effects of different iodine supplementation strategies on thyroid function in iodine-deficient pregnant women: a systematic review and meta-analysis.",
+    "title": "Effects of different iodine supplementation strategies on thyroid function in iodine-deficient pregnant women: a meta-analysis.",
     "first_author": "Lv Y",
     "year": 2026,
     "journal": "Frontiers in Public Health",
@@ -1286,13 +1597,85 @@
     "read": "abstract",
     "finding_quote": "The available evidence suggested that iodine supplementation decreases the likelihood of postpartum hyperthyroidism and increases the likelihood of the adverse effect of digestive intolerance in pregnancy - both considered potential adverse effects.",
     "funding_or_coi": null
+   },
+   {
+    "pmid": "42720098",
+    "doi": "10.1002/14651858.CD014475.pub2",
+    "title": "Iodine supplementation for preventing iodine deficiency disorders in children and adolescents.",
+    "first_author": "Velasco I",
+    "year": 2026,
+    "journal": "Cochrane Database of Systematic Reviews",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "funding_or_coi": "The review reports no dedicated funding.",
+    "finding_quote": "iodine supplementation was done in a single dose: 100 mg in a study on infants younger than 1 year, and a dose between 400 mg and 490 mg for children 6 to 17 years"
+   },
+   {
+    "pmid": "33620551",
+    "doi": "10.1007/s00394-021-02515-1",
+    "title": "A randomized, double-blind study of iodine supplementation during pregnancy in Sweden: pilot evaluation of maternal iodine status and thyroid function.",
+    "first_author": "Manousou S",
+    "year": 2021,
+    "journal": "European Journal of Nutrition",
+    "type": "RCT",
+    "read": "abstract",
+    "funding_or_coi": null,
+    "finding_quote": "assigned (1:1) to daily intake of a multivitamin tablet with or without 150 μg of iodine"
+   },
+   {
+    "pmid": "28260263",
+    "doi": "10.1002/14651858.CD011761.pub2",
+    "title": "Iodine supplementation for women during the preconception, pregnancy and postpartum period.",
+    "first_author": "Harding KB",
+    "year": 2017,
+    "journal": "Cochrane Database of Systematic Reviews",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "funding_or_coi": null,
+    "finding_quote": "increased the likelihood of the adverse effect of digestive intolerance in pregnancy by 15 times (average RR 15.33; 95% CI 2.07 to 113.70, one trial in a mild-deficiency setting, 76 women, very low-quality evidence)"
+   },
+   {
+    "pmid": "30266075",
+    "doi": "10.1089/thy.2018.0386",
+    "title": "Iodine Content of the Best-Selling United States Adult and Prenatal Multivitamin Preparations.",
+    "first_author": "Patel A",
+    "year": 2019,
+    "journal": "Thyroid",
+    "type": "other",
+    "read": "abstract",
+    "funding_or_coi": "Two authors are from the Council for Responsible Nutrition, a supplement industry group.",
+    "finding_quote": "Of iodine-containing PMV, 73.5% used potassium iodide, 23.5% kelp, and 2.9% inactivated Saccharomyces cerevisiae as an iodine source."
+   },
+   {
+    "pmid": "33889064",
+    "doi": "10.29219/fnr.v65.7584",
+    "title": "Commercially available kelp and seaweed products - valuable iodine source or risk of excess intake?",
+    "first_author": "Aakre I",
+    "year": 2021,
+    "journal": "Food and Nutrition Research",
+    "type": "other",
+    "read": "full_text",
+    "funding_or_coi": null,
+    "finding_quote": "In macroalgae-containing foods, the iodine content ranged from 30 to 25,300 μg per portion, and in supplements it ranged from 5 to 5,600 μg per daily dose."
+   },
+   {
+    "pmid": "21323596",
+    "doi": "10.1089/thy.2010.0077",
+    "title": "Iodine status of the U.S. population, National Health and Nutrition Examination Survey, 2005-2006 and 2007-2008.",
+    "first_author": "Caldwell KL",
+    "year": 2011,
+    "journal": "Thyroid",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "These findings affirm the stabilization of UI concentration and adequate iodine nutrition in the general U.S. population since 2000.",
+    "funding_or_coi": null
    }
   ]
  },
  "forms": [
   {
    "form": "Potassium iodide tablets or drops",
-   "what_we_know": "The form used in almost every trial, and the one in iodine-containing adult multivitamins. It is absorbed about as completely as iodine gets: in one test of a single person, 96% of a potassium iodide dose came back out in the urine. Doses on the shelf run from 150 mcg to many times that, so read the number, not the name.",
+   "what_we_know": "The form used in almost every trial, and the one in iodine-containing adult multivitamins. It is absorbed about as completely as iodine gets: in one test of a single person, 96% of a potassium iodide dose came back out in the urine. Doses on the shelf run from 150 mcg to many times that, so read the number, not the name. The emergency tablets stocked for a nuclear accident are a different product at a far bigger dose, in tens of milligrams; they are taken only when the authorities say so, and only for as long as they say.",
    "sources": [
     {
      "pmid": "12146713",
@@ -1329,12 +1712,48 @@
      "read": "abstract",
      "finding_quote": "At 24 weeks, the median UIC of the placebo and supplemented groups was significantly different, 79 and 168 μg/L, respectively (P < .001).",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "11349833",
+     "doi": "10.1089/10507250152039082",
+     "title": "Iodine kinetics and effectiveness of stable iodine prophylaxis after intake of radioactive iodine: a review.",
+     "first_author": "Verger P",
+     "year": 2001,
+     "journal": "Thyroid",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "In adults with normal thyroid function, ingestion of 100 mg of iodide just before exposure to radioactive iodine blocks at least 95% of the thyroid dose.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38241789",
+     "doi": "10.1530/ETJ-23-0139",
+     "title": "Review of the PRIODAC project on thyroid protection from radioactive iodine by repeated iodine intake in individuals aged 12.",
+     "first_author": "Martin JC",
+     "year": 2024,
+     "journal": "European Thyroid Journal",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "a daily repetitive intake of the treatment up to 7 days unless otherwise instructed by the competent authorities",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38989660",
+     "doi": "10.1111/bcpt.14052",
+     "title": "Clinical and forensic aspects of potassium iodide: Suddenly in high demand across Europe due to fears of radiation poisoning from a nuclear attack in Ukraine.",
+     "first_author": "da Silva Lopes JP",
+     "year": 2024,
+     "journal": "Basic & Clinical Pharmacology & Toxicology",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "potassium iodide protects the thyroid from radioiodine and does not impact the body's absorption of other radioactive materials or defend against external radiation exposure",
+     "funding_or_coi": null
     }
    ]
   },
   {
    "form": "Kelp and seaweed capsules",
-   "what_we_know": "Amounts swing wildly. Across 14 seaweed supplements, a daily dose held anywhere from 5 to 5,600 mcg, and for 54 of 96 seaweed products one portion or dose went past the daily limit. Four weeks of kelp raised the thyroid signal in healthy adults, and a 70-year-old with no thyroid history became overactive after three months of kelp tablets. One seaweed supplement also carried a high level of inorganic arsenic.",
+   "what_we_know": "Amounts swing wildly. Across 14 seaweed supplements, a daily dose held anywhere from 5 to 5,600 mcg, and for 54 of 96 seaweed products one portion or dose went past Europe's 600 mcg limit. Four weeks of kelp raised the thyroid signal in healthy adults, and a 70-year-old with no thyroid history became overactive after three months of kelp tablets. One seaweed supplement also carried a high level of inorganic arsenic.",
    "sources": [
     {
      "pmid": "33889064",
@@ -1442,7 +1861,7 @@
   },
   {
    "form": "High-dose drops and tablets",
-   "what_we_know": "Lugol's solution and similar products sell doses in milligrams, which is thousands of micrograms, many times what anyone needs. Two people with Hashimoto's developed severe, symptomatic hypothyroidism on one such product, and the doctors who reported it concluded there is no good reason to take them.",
+   "what_we_know": "Some products sell iodine by the milligram instead of the microgram, which is thousands of times what a day needs. Two people with Hashimoto's developed severe, symptomatic hypothyroidism on one of them, and the doctors who reported it concluded there is no good reason to take the high-dose ones.",
    "sources": [
     {
      "pmid": "23529350",
@@ -1502,10 +1921,10 @@
   }
  ],
  "safety": {
-  "upper_limit": "1,100 mcg a day for adults from food and pills together. Europe uses a stricter 600 mcg. Adults need 150 mcg a day, so the gap between enough and too much is narrower than for most supplements. In pregnancy the American Thyroid Association puts the ceiling lower still, at 500 mcg a day from everything.",
-  "side_effects": "At 150 mcg a day, trials report nothing. Higher doses can tip the thyroid either way, usually without symptoms you would notice, which is why it shows up on a blood test first. In pregnancy, one trial found more upset stomachs on iodine than on placebo. Stop and see a doctor for a racing heart, shaking or weight loss you cannot explain.",
-  "interactions": "Thyroid medicine: ask first. In one report, a high-iodine product made an overactive thyroid worse in a woman already taking methimazole, and two people with Hashimoto's became badly underactive on a high-dose product. Count the iodine in any kelp, sea moss, bladderwrack or prenatal you already take, since the total is what matters.",
-  "talk_to_clinician_first": "Ask first if you have, or ever had, any thyroid problem, including Hashimoto's, Graves' disease, a goiter or a nodule. Those are the people who react at doses only a little above normal. In pregnancy and breastfeeding, 150 mcg a day is the usual advice, but large amounts of seaweed are not: three breastfed babies needed treatment for a slow thyroid after their mothers ate seaweed soup daily. Don't give high-dose iodine to children.",
+  "upper_limit": "1,100 mcg a day for adults from food and pills together. Europe uses a stricter 600 mcg. Adults need 150 mcg a day, so the gap between enough and too much is narrower than for most supplements. In pregnancy, a 2026 review gives the American Thyroid Association's ceiling as 500 mcg a day from everything.",
+  "side_effects": "At 150 mcg a day, trials report nothing: TSH and free T4 did not move over 24 weeks at that dose, and a review of the mild-shortage trials found no excess thyroid trouble in any of them. Higher doses can tip the thyroid either way. That is usually mild and passes after stopping, which is why it tends to show on a blood test before you feel it. In pregnancy, upset stomachs were much more common on iodine than on placebo in one small trial. Stop and see a doctor for a racing heart, shaking or weight loss you cannot explain.",
+  "interactions": "Thyroid medicine: ask first. Amiodarone, a heart rhythm drug, is 37% iodine by weight and already releases large amounts of it, and about one in five people taking it end up with a thyroid that is under or over active, so do not add iodine on top of it. Antithyroid pills such as methimazole: extra iodine can make an overactive thyroid worse and can work against the drug, and in one report a high-iodine product did exactly that in a woman taking methimazole. Lithium: it brings on an underactive thyroid in 5 to 15% of people who take it and a swollen thyroid in up to 37%, and iodine is one of the things that adds to that, so ask the doctor who prescribes it. Two people with Hashimoto's became badly underactive on a high-dose product. Count the iodine in any kelp, sea moss, bladderwrack or prenatal you already take, since the total is what matters.",
+  "talk_to_clinician_first": "Ask first if you have, or ever had, any thyroid problem, including Hashimoto's, Graves' disease, a goiter or a nodule, and if you have had thyroid surgery or radioactive iodine treatment. Those are the people who react at doses only a little above normal, and the ones in whom the thyroid's usual way of shrugging off a big iodine load can fail. If you are treated for an overactive thyroid or take thyroid hormone, ask before adding any. In pregnancy and breastfeeding, 150 mcg a day is the usual advice, and take it as potassium iodide in a prenatal rather than as kelp or sea moss, where a daily dose can hold anywhere from 5 to 5,600 mcg. Iodine passes into breast milk, and three breastfed babies needed treatment for a slow thyroid after their mothers ate seaweed soup daily. High-dose iodine is not for children, and newborns and babies are the most sensitive to its side effects.",
   "sources": [
    {
     "pmid": "32803579",
@@ -1534,7 +1953,7 @@
    {
     "pmid": "42359139",
     "doi": "10.3389/fpubh.2026.1846475",
-    "title": "Effects of different iodine supplementation strategies on thyroid function in iodine-deficient pregnant women: a systematic review and meta-analysis.",
+    "title": "Effects of different iodine supplementation strategies on thyroid function in iodine-deficient pregnant women: a meta-analysis.",
     "first_author": "Lv Y",
     "year": 2026,
     "journal": "Frontiers in Public Health",
@@ -1650,6 +2069,150 @@
     "read": "abstract",
     "finding_quote": "Odds ratio of overt and subclinical hypothyroidism between excess and adequate populations were 2.78 (CI:1.47 to 5.27) and 2.03 (CI:1.58 to 2.62) in adults, respectively.",
     "funding_or_coi": null
+   },
+   {
+    "pmid": "33159436",
+    "doi": "10.1210/clinem/dgaa686",
+    "title": "Evaluation and Treatment of Amiodarone-Induced Thyroid Disorders.",
+    "first_author": "Ylli D",
+    "year": 2021,
+    "journal": "Journal of Clinical Endocrinology and Metabolism",
+    "type": "systematic review",
+    "read": "abstract",
+    "finding_quote": "Deiodination of amiodarone releases large amounts of iodine that can impair thyroid function, causing either hypothyroidism or thyrotoxicosis in susceptible individuals reflecting ~20% of patients administered the drug.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "11396708",
+    "doi": "10.1089/105072501300176453",
+    "title": "Iodine excess and hyperthyroidism.",
+    "first_author": "Roti E",
+    "year": 2001,
+    "journal": "Thyroid",
+    "type": "systematic review",
+    "read": "abstract",
+    "finding_quote": "Euthyroid patients previously treated with antithyroid drugs for Graves' disease are prone to develop iodine-induced hyperthyroidism. As well, excess iodine in hyperthyroid Graves' disease patients may reduce the effectiveness of the antithyroid drugs.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "11396709",
+    "doi": "10.1089/105072501300176462",
+    "title": "Iodine-Induced hypothyroidism.",
+    "first_author": "Markou K",
+    "year": 2001,
+    "journal": "Thyroid",
+    "type": "systematic review",
+    "read": "abstract",
+    "finding_quote": "Graves' disease patients previously treated with radioimmunoassay (RAI), surgery or antithyroid drugs, the escape from the inhibitory effect of large doses of iodides is not achieved and clinical or subclinical hypothyroidism ensues",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "39510448",
+    "doi": "10.1016/j.eprac.2024.10.014",
+    "title": "Iodine and Hyperthyroidism: A Double-Edged Sword.",
+    "first_author": "Braverman KD",
+    "year": 2025,
+    "journal": "Endocrine Practice",
+    "type": "systematic review",
+    "read": "abstract",
+    "finding_quote": "Iodine-induced hyperthyroidism occurs most frequently in historically iodine-deficient regions, where there is an increased prevalence of autonomously functioning thyroid nodules, but this can also occur in regions with optimal background iodine intakes.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "8527019",
+    "doi": "10.2165/00002018-199513010-00006",
+    "title": "Drug-induced thyroid disorders.",
+    "first_author": "Gittoes NJ",
+    "year": 1995,
+    "journal": "Drug Safety",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Lithium therapy causes overt hypothyroidism in 5 to 15% of patients, and goitre in up to 37%.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "9827658",
+    "doi": "10.1089/thy.1998.8.909",
+    "title": "The effects of lithium therapy on thyroid and thyrotropin-releasing hormone.",
+    "first_author": "Lazarus JH",
+    "year": 1998,
+    "journal": "Thyroid",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Iodine exposure, dietary goitrogens, and immunogenetic background may all contribute to the occurrence of goiter and hypothyroidism during long-term lithium therapy.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "26891118",
+    "doi": "10.1210/jc.2015-3591",
+    "title": "Iodine Supplementation of Mildly Iodine-Deficient Adults Lowers Thyroglobulin: A Randomized Controlled Trial.",
+    "first_author": "Ma ZF",
+    "year": 2016,
+    "journal": "Journal of Clinical Endocrinology and Metabolism",
+    "type": "RCT",
+    "read": "abstract",
+    "funding_or_coi": null,
+    "finding_quote": "there were no significant changes in TSH and FT4"
+   },
+   {
+    "pmid": "24088547",
+    "doi": "10.1530/EJE-13-0651",
+    "title": "Therapy of endocrine disease: Impact of iodine supplementation in mild-to-moderate iodine deficiency: systematic review and meta-analysis.",
+    "first_author": "Taylor PN",
+    "year": 2014,
+    "journal": "European Journal of Endocrinology",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "funding_or_coi": null,
+    "finding_quote": "None of the intervention trials recorded an excess frequency of thyroid dysfunction in contrast to observational studies."
+   },
+   {
+    "pmid": "20702609",
+    "doi": "10.3945/ajcn.2010.29630",
+    "title": "Breast-milk iodine concentration declines over the first 6 mo postpartum in iodine-deficient women.",
+    "first_author": "Mulrine HM",
+    "year": 2010,
+    "journal": "The American Journal of Clinical Nutrition",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "supplementation with 75 or 150 μg I/d increased the BMIC but was insufficient to ensure adequate iodine status in women or their infants",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "23475155",
+    "doi": "10.1007/s00411-013-0462-0",
+    "title": "Potassium iodide (KI) to block the thyroid from exposure to I-131: current questions and answers to be discussed.",
+    "first_author": "Reiners C",
+    "year": 2013,
+    "journal": "Radiation and Environmental Biophysics",
+    "type": "systematic review",
+    "read": "abstract",
+    "finding_quote": "Newborns and babies, however, may be more sensitive to side effects.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "33889064",
+    "doi": "10.29219/fnr.v65.7584",
+    "title": "Commercially available kelp and seaweed products - valuable iodine source or risk of excess intake?",
+    "first_author": "Aakre I",
+    "year": 2021,
+    "journal": "Food and Nutrition Research",
+    "type": "other",
+    "read": "full_text",
+    "funding_or_coi": null,
+    "finding_quote": "In macroalgae-containing foods, the iodine content ranged from 30 to 25,300 μg per portion, and in supplements it ranged from 5 to 5,600 μg per daily dose."
+   },
+   {
+    "pmid": "28260263",
+    "doi": "10.1002/14651858.CD011761.pub2",
+    "title": "Iodine supplementation for women during the preconception, pregnancy and postpartum period.",
+    "first_author": "Harding KB",
+    "year": 2017,
+    "journal": "Cochrane Database of Systematic Reviews",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "funding_or_coi": null,
+    "finding_quote": "increased the likelihood of the adverse effect of digestive intolerance in pregnancy by 15 times (average RR 15.33; 95% CI 2.07 to 113.70, one trial in a mild-deficiency setting, 76 women, very low-quality evidence)"
    }
   ]
  },

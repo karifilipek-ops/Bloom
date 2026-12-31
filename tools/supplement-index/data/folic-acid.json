@@ -446,7 +446,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Almost all of the benefit comes from one large Chinese trial in people with high blood pressure who got little folate from food. The smaller trials of folic acid alone didn't show it, and it disappears where flour is fortified.",
+   "grade_reason": "Almost all of the benefit comes from one large Chinese trial in people with high blood pressure who got little folate from food. The smaller trials of folic acid alone are too small to settle it, and the benefit disappears where flour is fortified.",
    "safety_label": null,
    "effect_number": "Folic acid without B6 or B12, 5 trials: RR 0.79 (95% CI 0.69 to 0.92). CSPPT, China, 20,702 people: HR 0.79 (0.68 to 0.93). All folic acid trials, with or without other B vitamins, 21 trials: RR 0.90 (0.83 to 0.98); 0.83 (0.75 to 0.93) with little or no fortified grain and 1.04 with it.",
    "real_life": "In China, 27 in 1,000 people had a stroke over 4.5 years with folic acid added to their blood pressure pill, against 34 in 1,000 without it.",
@@ -701,8 +701,8 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 16,
-   "studies_basis": "Hand count of trials that compared folic acid by itself with placebo or no folic acid on tests of memory or thinking. Seven found a benefit, two were split and seven found none. Two trials that were later retracted are left out.",
+   "studies": 17,
+   "studies_basis": "Hand count of trials that compared folic acid by itself with placebo or no folic acid on tests of memory or thinking. Seven found a benefit, two were split and eight found none. Two trials that were later retracted are left out.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
@@ -736,6 +736,10 @@
     {
      "group": "People low in omega-3",
      "finding": "They gained the most in the Dutch trial."
+    },
+    {
+     "group": "Epilepsy with low folate",
+     "finding": "No change in thinking in 51 people who took 15 mg a day or a dummy pill for at least 6 months."
     }
    ],
    "dose": "400 mcg to 15 mg a day, mostly 400 to 800 mcg",
@@ -948,6 +952,18 @@
      "read": "abstract",
      "finding_quote": "Supplementation had a significant positive effect on some measures of memory performance only, and no effect on mood.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "4922754",
+     "doi": "10.1136/bmj.4.5736.644",
+     "title": "Folic acid in folate-deficient patients with epilepsy.",
+     "first_author": "Grant",
+     "year": 1970,
+     "journal": "Br Med J",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no significant changes in the frequency of seizures, behaviour, and personality, or in a number of cognitive functions.",
+     "funding_or_coi": null
     }
    ],
    "studies_min": true,
@@ -1030,6 +1046,11 @@
     {
      "pmid": "28289280",
      "who": "Roffman 2018 (methylfolate)",
+     "result": "none"
+    },
+    {
+     "pmid": "4922754",
+     "who": "Grant 1970",
      "result": "none"
     }
    ]
@@ -2436,52 +2457,6 @@
      "result": "benefit"
     }
    ]
-  },
-  {
-   "id": "muscle-mass",
-   "claim": "Muscle Mass",
-   "type": "benefit",
-   "applies_to": null,
-   "effect": "too_little_research",
-   "direction": "neutral",
-   "studies": 1,
-   "studies_basis": "One trial compared folic acid, lifting, both, and neither. It is the only one we found.",
-   "participants": 40,
-   "consistency": "low",
-   "quality": "serious_concerns",
-   "grade": "D",
-   "grade_override": null,
-   "grade_reason": "One small trial, with only 10 men in each group, and nobody has repeated it. Folic acid without lifting added no muscle.",
-   "safety_label": null,
-   "effect_number": "Skeletal muscle over 8 weeks: +4.79 kg with lifting plus folic acid, +0.91 kg with lifting alone, +1.03 kg with folic acid alone, +0.96 kg with neither (p < 0.01 for the combination against each). Body fat: -1.49 kg with both, -0.98 kg with lifting alone.",
-   "real_life": "Men who lifted and took folic acid gained about 10.5 lb of muscle in 8 weeks. Lifting alone gave 2 lb, the same as doing nothing, so treat these numbers with care.",
-   "groups": null,
-   "dose": "400 mcg a day",
-   "duration": "8 weeks",
-   "plain_english": "Don't buy folic acid to build muscle. One small trial in young men reported a big gain when they lifted and took it. But the men who gained didn't end up with more folate in their blood, and what they ate wasn't tracked closely. Wait until someone repeats it.",
-   "sources": [
-    {
-     "pmid": "42627860",
-     "doi": "10.1080/15502783.2026.2720733",
-     "title": "Effects of folic acid combined with resistance training on body composition and blood biomarkers in adult males",
-     "first_author": "Yang",
-     "year": 2026,
-     "journal": "J Int Soc Sports Nutr",
-     "type": "RCT",
-     "read": "full_text",
-     "finding_quote": "the RF produced the greatest increase in skeletal muscle mass (SMM; + 4.79 ± 2.42 kg)",
-     "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "none found after searching: (folic acid OR folate OR methylfolate) AND (muscle OR resistance training OR strength OR lean mass OR body composition)",
-   "counter_sources": [],
-   "counted_trials": [
-    {
-     "pmid": "42627860",
-     "who": "Yang 2026",
-     "result": "split"
-    }
-   ]
   }
  ],
  "dosing": {
@@ -2824,10 +2799,10 @@
   }
  ],
  "safety": {
-  "upper_limit": "1,000 mcg (1 mg) a day for adults in the US, pregnant or not. Under 19 it's lower: 800 mcg at 14 to 18 (also in pregnancy), 600 at 9 to 13, 400 at 4 to 8 and 300 at 1 to 3. Europe has the same adult limit and counts methylfolate too. Above that, take it only on a doctor's word. Add up your multivitamin, B-complex and fortified foods.",
+  "upper_limit": "1,000 mcg (1 mg) a day for adults in the US, pregnant or not. Under 19 it's lower: 800 mcg at 14 to 18 (also in pregnancy, so 400 mcg is plenty at that age), 600 at 9 to 13, 400 at 4 to 8 and 300 at 1 to 3. Europe has the same adult limit and counts methylfolate too. The limit was set because of nerve damage in people short on B12. Above it, take folic acid only on a doctor's word. Add up your multivitamin, B-complex and fortified foods.",
   "side_effects": "Most people notice nothing. In a trial of 20,702 people taking 0.8 mg for 4.5 years, side effects were as common without it. Allergic reactions are rare but real, and people allergic to folic acid can react to methotrexate too. A few people have had hives, trouble breathing or shock after a pill, so get emergency help if that happens.",
-  "interactions": "Capecitabine or fluorouracil (5-FU) for cancer: don't take folic acid, methylfolate or a multivitamin with folic acid unless your cancer team tells you to. It can make these drugs more toxic. Two patients on capecitabine had severe diarrhea and hand-foot syndrome. Seizure medicine: never change your folic acid dose without the doctor who prescribes it. Folic acid can lower phenytoin in your blood, and seizures can break through. The US label also warns about phenobarbital and primidone. But if you could get pregnant, don't stop or skip folic acid. US guidelines call for at least 400 mcg a day on any seizure medicine, so if you aren't taking it, ask your doctor now. Lamotrigine for bipolar depression: in 202 people, folic acid seemed to cancel out its benefit, so talk to your prescriber instead of stopping either one yourself. Methotrexate: doctors often prescribe folic acid with it to cut side effects, so follow their plan and don't add your own. Malaria: folic acid, mostly above 1 mg a day, made drugs like sulfadoxine-pyrimethamine fail more often. In the one trial of 400 mcg it made little or no difference, so don't drop a pregnancy dose without asking your doctor.",
-  "talk_to_clinician_first": "Know you're short on B12? Don't treat it with folic acid alone. Folic acid can fix the anemia that gives a B12 shortage away while your nerves keep getting damaged. Vegan, over 60 or on metformin? Get your B12 tested before taking more than 1,000 mcg. See your doctor before trying for a baby if you have epilepsy or diabetes, or if spina bifida or a similar defect has affected you, your partner, an earlier pregnancy or either family. Your dose may be different. With epilepsy, high doses are often advised, but a study in three Nordic countries linked them to more childhood cancer in that group. A link isn't proof, so don't stop on your own. Also ask first if you've had bowel polyps or prostate cancer and want 1 mg or more.",
+  "interactions": "Capecitabine or fluorouracil (5-FU) for cancer: don't take folic acid, methylfolate or a multivitamin with folic acid unless your cancer team tells you to. The capecitabine label warns that it may make the treatment more toxic, and capecitabine turns into 5-FU in your body. Two patients taking both had severe side effects, though other causes may have played a part. Seizure medicine: never change your folic acid dose without the doctor who prescribes it. Folic acid can lower phenytoin in your blood, and seizures can break through. The US label also warns about phenobarbital and primidone. But if you could get pregnant, don't stop your seizure medicine, and don't stop or skip folic acid. US guidelines call for at least 400 mcg a day for people with epilepsy who take any seizure medicine, so if you aren't taking it, ask your doctor now. Lamotrigine for bipolar depression: in 202 people, folic acid seemed to cancel out its benefit. Talk to your prescriber instead of stopping either one yourself. If you could get pregnant, you still need folic acid, so call before you try. Methotrexate: for arthritis or psoriasis, doctors often prescribe folic acid with it to cut side effects, so follow their plan and don't stop either one on your own. For cancer, folic acid may make it work less well, so take it only if your cancer team says to. Methotrexate can harm an unborn baby, so if you could get pregnant, talk to your doctor before you try. Malaria: folic acid, mostly above 1 mg a day, made drugs like sulfadoxine-pyrimethamine fail more often. In the one trial of 400 mcg it made little or no difference, so don't drop a pregnancy dose without asking your doctor.",
+  "talk_to_clinician_first": "Know you're short on B12? Don't treat it with folic acid alone. Folic acid can fix the anemia that gives a B12 shortage away while your nerves keep getting damaged. The US label says this may happen above 100 mcg a day, so an ordinary pill counts too. Vegan, over 60 or on metformin? Get your B12 tested before you start taking folic acid every day. But if you could get pregnant, don't wait for the test: take your 400 mcg and ask for one. See your doctor before trying for a baby if you have epilepsy or diabetes, or if spina bifida or a similar defect has affected you, your partner, an earlier pregnancy or either family. Your dose may be different. With epilepsy, high doses are often advised, but a study in three Nordic countries linked them to more childhood cancer in that group. A link isn't proof, so don't stop on your own. Also ask first if you've had bowel polyps or prostate cancer and want 1 mg or more.",
   "sources": [
    {
     "pmid": "27043623",
@@ -3019,6 +2994,18 @@
     "type": "RCT",
     "read": "abstract",
     "finding_quote": "the estimated probability of being diagnosed with prostate cancer over a 10-year period was 9.7% (95% confidence interval [CI] = 6.5% to 14.5%) in the folic acid group and 3.3%",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "28925645",
+    "doi": null,
+    "title": "Vitamin B12 Deficiency: Recognition and Management.",
+    "first_author": "Langan",
+    "year": 2017,
+    "journal": "Am Fam Physician",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "use of metformin for more than four months, use of proton pump inhibitors or histamine H2 blockers for more than 12 months, vegans or strict vegetarians, and adults older than 75 years",
     "funding_or_coi": null
    }
   ]
@@ -3225,6 +3212,10 @@
   {
    "name": "Schizophrenia Symptoms",
    "why": "Not in the vocabulary. A 2018 review (PMID 29785555) finds a small gain in negative symptoms next to an antipsychotic (5 trials, 281 people, SMD -0.25, -0.49 to -0.01) but none overall; Shah Ali 2026 (PMID 43069984) agrees and Hill 2011 (PMID 21334854) does not. Some of the pooled trials used folinic acid or methylfolate. A psychiatric add-on, not a reason people buy folic acid, so left out."
+  },
+  {
+   "name": "Muscle Mass",
+   "why": "Already in the vocabulary. One trial only (Yang 2026, PMID 42627860, 40 men, 10 per group, 8 weeks). It reports +4.79 kg of skeletal muscle with lifting plus folic acid, but total fat-free mass rose only 2.32 kg in the same men, with no difference between groups (p = 0.126). Both can't be right. Body composition scale, food not controlled, and folate did not rise in that group. Nobody buys folic acid for this, so left out."
   }
  ],
  "unsure": [
@@ -3239,17 +3230,17 @@
   "Stroke and Heart Disease counts (5 and 7) come from the subgroup table in Li 2016. It does not list which trials are in each subgroup.",
   "Cognition: Bai 2021 (PMID 33749643) and Sato (12220694, 15741530) are retracted and not counted. The Akhgarjand 2022 memory pool includes Bai 2021. Sensitive to how open-label Chinese trials are scored.",
   "Cognition: Liu W 2024 gives no direct folic acid against placebo number in its abstract. The combined arm was not clearly better than placebo (0.456) and barely differed from folic acid alone (0.038), so it is counted as none.",
-  "Cognition: two trials in schizophrenia (Shah Ali 2026, Roffman 2018) were added in the fix round. Seven of 16 trials found a benefit, so the effect reads mixed rather than small. The C does not move.",
+  "Cognition: 7 of 17 trials found a benefit, 2 split, 8 none, and the pooled reviews are null. Read strictly, that could be none and a D. Mixed is kept because the longest and best trial (FACIT) found a gain. Connelly 2008 is a borderline split: the main thinking test did not change.",
   "Depression: Venkatasubramanian 2013 (PMID 23507369) compared 5 mg with 1.5 mg and had no control group, so it is not counted. Godfrey 1990 mixed depression with schizophrenia.",
-  "SAFETY: the folic acid label says more than 100 mcg a day may hide pernicious anemia. The page keeps 1,000 mcg as the point to test B12, as the B12 and B-complex pages do, because the usual pregnancy dose is above 100 mcg.",
+  "SAFETY: two thresholds for hiding a B12 shortage. The US 1 mg folic acid label says doses above 100 mcg a day may obscure pernicious anemia. The 1,000 mcg limit (IOM 1998, EFSA 2023) was set on nerve damage in people short on B12, and the earlier European committee, as EFSA reports, judged masking unlikely up to that dose. Miller 2024 places the old cases above 5 mg a day. The page now gives both and asks people at risk to test before any daily use, but not to delay a pregnancy dose, because Canada 2015 (PMID 26334606) says no test is needed first. The B12 and B-complex pages still give only about 1,000 mcg.",
   "SAFETY: guidelines disagree on who needs a high dose. Canada 2003 and 2015 list family history, epilepsy and diabetes; its 2022 update keeps 4 to 5 mg for an earlier affected pregnancy. So the page says the dose may be different and to ask.",
-  "Muscle Mass: the one trial reports 4.8 kg of muscle in 8 weeks by a body composition scale. Blood folate did not rise in that group. Hard to believe, so D whatever the p value.",
+  "Methotrexate: the wording on cancer, pregnancy and taking folic acid only as directed follows the US methotrexate label on DailyMed (section 5.10 and the pregnancy sections), which has no DOI.",
   "Expressions of concern: Bahmani 2014 (PMID 24628390) is in the CRP pool and Asemi 2014 (PMID 24828019) in the glucose pool.",
   "Blood Flow: the 2023 review has 21 trials for all artery markers, but only 7 comparisons for the percentage measure, so the count of 14 is from de Bree 2007 and is a floor.",
   "Birth Weight: could be read as none (D) if the newer review is preferred to Cochrane 2013.",
   "Sperm Quality: the Li X 2023 motility result is printed with a confidence interval that crosses zero and p = 0.003, so one of them is a misprint. da Silva 2013 (JBRA Assist Reprod) was only seen inside that review.",
   "CSPPT and the Papakostas trials: funding and company ties were not in the abstracts, so funding_or_coi is empty for them. Worth checking in the full papers.",
-  "Scite check pending. Consensus and Scite were not used."
+  "Fertility: with no placebo trial in women, too little research and a D could be defended."
  ],
  "search_log": [
   {
