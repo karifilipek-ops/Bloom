@@ -154,7 +154,8 @@ const PAGES = {
         const p = await open(dir, 390, BASE, true), seg = (n) => `#form .seg[data-name="${n}"]`;
         for (const n of names) eq(await p.locator(seg(n) + ' button[aria-pressed="true"]').count(), 0, `${dir}: ${n} starts empty`);
         await fill(p, typed); if (dir.startsWith("muscle")) { await slide(p, "bf", "20"); await pick(p, "years", "0"); }
-        for (const n of names) { await go(p); const t = await p.innerText("#form"); ok(t.includes(ASK[n]) && !await shown(p), `${dir}: without ${n} it asks for it and gives no result`); await p.click(seg(n) + " button >> nth=0"); }
+        for (const n of names) { await go(p); const t = await p.innerText("#form"); ok(t.includes(ASK[n]) && !await shown(p), `${dir}: without ${n} it asks for it and gives no result`); await p.click(seg(n) + " button >> nth=0");
+          eq(await p.evaluate(() => [document.querySelectorAll("#form .field-invalid").length, [...document.querySelectorAll("#form .form-error")].filter((e) => e.offsetParent).length]), [0, 0], `${dir}: picking ${n} clears its mark and message`); }
         await go(p); ok(await shown(p), `${dir}: with everything picked it answers`); await p.context().close();
       }
     },
