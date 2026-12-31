@@ -1,0 +1,2879 @@
+{
+ "slug": "ginger",
+ "name": "Ginger",
+ "updated": "2026-12-31",
+ "rubric": "1.4",
+ "status": "draft",
+ "one_liner": "Good for morning sickness and period cramps. It won’t help you lose weight or train harder, and it doesn’t mix with blood thinners.",
+ "rows": [
+  {
+   "id": "nausea",
+   "claim": "Nausea",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 60,
+   "studies_basis": "Counted by hand: 60 randomized trials against placebo or usual care. 32 helped, 11 were split and 17 found nothing. By cause: pregnancy 10, surgery 21, chemo 20, travel or motion 5, other causes 4. One ginger biscuit trial in pregnancy was seen only in a review, so it is not counted.",
+   "studies_min": true,
+   "counted_trials": [
+    {
+     "pmid": "1988321",
+     "who": "Fischer-Rasmussen 1991, pregnancy",
+     "result": "benefit"
+    },
+    {
+     "pmid": "11275030",
+     "who": "Vutyavanich 2001, pregnancy",
+     "result": "benefit"
+    },
+    {
+     "pmid": "12233808",
+     "who": "Keating 2002, pregnancy",
+     "result": "benefit"
+    },
+    {
+     "pmid": "14712970",
+     "who": "Willetts 2003, pregnancy",
+     "result": "benefit"
+    },
+    {
+     "pmid": "19250006",
+     "who": "Ozgoli 2009, pregnancy",
+     "result": "benefit"
+    },
+    {
+     "pmid": "22545357",
+     "who": "Mohammadbeigi 2011, pregnancy",
+     "result": "benefit"
+    },
+    {
+     "pmid": "24616799",
+     "who": "Saberi 2013, pregnancy",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25414888",
+     "who": "Saberi 2014, pregnancy",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26664238",
+     "who": "Firouzbakht 2014, pregnancy",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28629250",
+     "who": "Sharifzadeh 2018, pregnancy",
+     "result": "benefit"
+    },
+    {
+     "pmid": "2205121",
+     "who": "Bone 1990, surgery",
+     "result": "benefit"
+    },
+    {
+     "pmid": "8214465",
+     "who": "Phillips 1993, surgery",
+     "result": "benefit"
+    },
+    {
+     "pmid": "12757064",
+     "who": "Pongrojpaw 2003, surgery",
+     "result": "benefit"
+    },
+    {
+     "pmid": "17725149",
+     "who": "Nanthakomon 2006, surgery",
+     "result": "benefit"
+    },
+    {
+     "pmid": "24497743",
+     "who": "Mandal 2014, surgery",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28243400",
+     "who": "Seidi 2017, surgery",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30533389",
+     "who": "Albooghobeish 2018, surgery",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31903330",
+     "who": "Sedigh Maroufi 2019, surgery",
+     "result": "benefit"
+    },
+    {
+     "pmid": "35304019",
+     "who": "Beiranvand 2022, surgery",
+     "result": "benefit"
+    },
+    {
+     "pmid": "36536711",
+     "who": "Sihombing 2022, surgery",
+     "result": "benefit"
+    },
+    {
+     "pmid": "17214049",
+     "who": "Apariman 2006, surgery",
+     "result": "split"
+    },
+    {
+     "pmid": "23510951",
+     "who": "Kalava 2013, surgery",
+     "result": "split"
+    },
+    {
+     "pmid": "24693389",
+     "who": "Montazeri 2013, surgery",
+     "result": "split"
+    },
+    {
+     "pmid": "27847700",
+     "who": "Zeraati 2016, surgery",
+     "result": "split"
+    },
+    {
+     "pmid": "41112738",
+     "who": "Kaewborisutsakul 2025, surgery",
+     "result": "split"
+    },
+    {
+     "pmid": "7485935",
+     "who": "Arfeen 1995, surgery",
+     "result": "none"
+    },
+    {
+     "pmid": "9659029",
+     "who": "Visalyaputra 1998, surgery",
+     "result": "none"
+    },
+    {
+     "pmid": "12651648",
+     "who": "Eberhart 2003, surgery",
+     "result": "none"
+    },
+    {
+     "pmid": "17163253",
+     "who": "Tavlan 2006, surgery",
+     "result": "none"
+    },
+    {
+     "pmid": "28877566",
+     "who": "Kocak 2018, surgery",
+     "result": "none"
+    },
+    {
+     "pmid": "29629059",
+     "who": "Bameshki 2018, surgery",
+     "result": "none"
+    },
+    {
+     "pmid": "20842754",
+     "who": "Pillai 2011, chemo",
+     "result": "benefit"
+    },
+    {
+     "pmid": "21818642",
+     "who": "Ryan 2012, chemo",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23853643",
+     "who": "Yekta 2012, chemo",
+     "result": "benefit"
+    },
+    {
+     "pmid": "24693415",
+     "who": "Montazeri 2013, chemo",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26414587",
+     "who": "Arslan 2015, chemo",
+     "result": "benefit"
+    },
+    {
+     "pmid": "27644672",
+     "who": "Sanaati 2016, chemo",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28349496",
+     "who": "Konmun 2017, chemo",
+     "result": "benefit"
+    },
+    {
+     "pmid": "22313739",
+     "who": "Panahi 2012, chemo",
+     "result": "split"
+    },
+    {
+     "pmid": "28805667",
+     "who": "Marx 2017, chemo",
+     "result": "split"
+    },
+    {
+     "pmid": "31834519",
+     "who": "Uthaipaisanwong 2020, chemo",
+     "result": "split"
+    },
+    {
+     "pmid": "37699474",
+     "who": "Crichton 2024, chemo",
+     "result": "split"
+    },
+    {
+     "pmid": "38461442",
+     "who": "Chenbing 2024, chemo",
+     "result": "split"
+    },
+    {
+     "pmid": "15571611",
+     "who": "Manusirivithaya 2004, chemo",
+     "result": "none"
+    },
+    {
+     "pmid": "19005687",
+     "who": "Zick 2009, chemo",
+     "result": "none"
+    },
+    {
+     "pmid": "24250368",
+     "who": "Fahimi 2011, chemo",
+     "result": "none"
+    },
+    {
+     "pmid": "27644633",
+     "who": "Ansari 2016, chemo",
+     "result": "none"
+    },
+    {
+     "pmid": "27714530",
+     "who": "Thamlikitkul 2017, chemo",
+     "result": "none"
+    },
+    {
+     "pmid": "28666335",
+     "who": "Bossi 2017, chemo",
+     "result": "none"
+    },
+    {
+     "pmid": "29417850",
+     "who": "Li 2018, chemo",
+     "result": "none"
+    },
+    {
+     "pmid": "38140826",
+     "who": "Santos 2023, chemo",
+     "result": "none"
+    },
+    {
+     "pmid": "3277342",
+     "who": "Grontved 1988, seasickness",
+     "result": "split"
+    },
+    {
+     "pmid": "11538042",
+     "who": "Wood 1988, motion sickness",
+     "result": "none"
+    },
+    {
+     "pmid": "2062873",
+     "who": "Stewart 1991, motion sickness",
+     "result": "none"
+    },
+    {
+     "pmid": "12576305",
+     "who": "Lien 2003, motion sickness",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23152846",
+     "who": "Weimer 2012, motion sickness",
+     "result": "none"
+    },
+    {
+     "pmid": "24820858",
+     "who": "Dabaghzadeh 2014, HIV medicine",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26948519",
+     "who": "Emrani 2016, tuberculosis medicine",
+     "result": "benefit"
+    },
+    {
+     "pmid": "34018223",
+     "who": "Nocerino 2021, children with a stomach bug",
+     "result": "benefit"
+    },
+    {
+     "pmid": "37891539",
+     "who": "Foshati 2023, multiple sclerosis",
+     "result": "benefit"
+    }
+   ],
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "The pregnancy and surgery results are clear. Chemo and travel trials disagree, and many trials are small with weak methods, so this stops at a B.",
+   "safety_label": null,
+   "effect_number": "Pregnancy: nausea 1.20 points lower on a 0 to 10 scale than placebo (95% CI 0.56 to 1.84), no clear effect on vomiting. Surgery: nausea after 6 hours RR 0.68 (0.55 to 0.85). Chemo: same-day nausea RR 0.83 (0.60 to 1.15), later nausea RR 0.92 (0.66 to 1.28), neither clear.",
+   "real_life": "In one small trial, about 30 out of 100 people felt sick after day surgery with ginger, against about 58 out of 100 on placebo. Other surgery trials found less or nothing.",
+   "groups": [
+    {
+     "group": "Pregnancy",
+     "finding": "The best case for ginger. Nausea eased in all 10 trials we counted, but vomiting often didn’t. Ask your doctor or midwife first."
+    },
+    {
+     "group": "After surgery",
+     "finding": "About a third less nausea once 6 hours had passed. Don’t take it before an operation unless your surgical team agrees."
+    },
+    {
+     "group": "Chemo",
+     "finding": "Trials disagree. The newest review found no clear drop in nausea or vomiting."
+    },
+    {
+     "group": "Travel",
+     "finding": "Weak. Only 1 of 5 trials clearly helped nausea, and 3 found nothing."
+    },
+    {
+     "group": "Other causes",
+     "finding": "It also helped in single trials of people on HIV medicine, people on tuberculosis medicine, and kids with a stomach bug."
+    }
+   ],
+   "dose": "Mostly 1 to 2 g of ginger powder a day, or a matching extract",
+   "duration": "One dose before surgery, a few days in pregnancy or chemo",
+   "plain_english": "This is what ginger does best. It takes the edge off morning sickness, and it can cut nausea after surgery. Don’t count on it for car or sea sickness, because most of those trials came up empty. With chemo, the results are split, so ask your cancer team before you add it.",
+   "sources": [
+    {
+     "pmid": "24642205",
+     "doi": "10.1186/1475-2891-13-20",
+     "title": "A systematic review and meta-analysis of the effect and safety of ginger in the treatment of pregnancy-associated nausea and vomiting.",
+     "first_author": "Viljoen E",
+     "year": 2014,
+     "journal": "Nutr J",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Ginger significantly improved the symptoms of nausea when compared to placebo (MD 1.20, 95% CI 0.56-1.84",
+     "funding_or_coi": "The authors say they have no competing interests."
+    },
+    {
+     "pmid": "34312974",
+     "doi": "10.1111/jnu.12691",
+     "title": "Efficacy of Ginger in Preventing Postoperative Nausea and Vomiting: A Systematic Review and Meta-Analysis.",
+     "first_author": "Zhu W",
+     "year": 2021,
+     "journal": "J Nurs Scholarsh",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The ginger group had significantly lower incidence of nausea and vomiting over 6 h after operation (RR = 0.68, 95% CI = 0.55-0.85, p < 0.001",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11275030",
+     "doi": "10.1016/s0029-7844(00)01228-x",
+     "title": "Ginger for nausea and vomiting in pregnancy: randomized, double-masked, placebo-controlled trial.",
+     "first_author": "Vutyavanich T",
+     "year": 2001,
+     "journal": "Obstet Gynecol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Likert scales showed that 28 of 32 in the ginger group had improvement in nausea symptoms compared with 10 of 35 in the placebo group (P <.001).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12757064",
+     "doi": null,
+     "title": "The efficacy of ginger in prevention of post-operative nausea and vomiting after outpatient gynecological laparoscopy.",
+     "first_author": "Pongrojpaw D",
+     "year": 2003,
+     "journal": "J Med Assoc Thai",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was a significant difference in the incidence of the nausea between group A [12 (30%)] and group B [23 (57.50%)].",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21818642",
+     "doi": "10.1007/s00520-011-1236-3",
+     "title": "Ginger (Zingiber officinale) reduces acute chemotherapy-induced nausea: a URCC CCOP study of 576 patients.",
+     "first_author": "Ryan JL",
+     "year": 2012,
+     "journal": "Support Care Cancer",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Ginger supplementation at a daily dose of 0.5 g-1.0 g significantly aids in reduction of the severity of acute chemotherapy-induced nausea in adult cancer patients.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24820858",
+     "doi": "10.1517/14740338.2014.914170",
+     "title": "Ginger for prevention of antiretroviral-induced nausea and vomiting: a randomized clinical trial.",
+     "first_author": "Dabaghzadeh F",
+     "year": 2014,
+     "journal": "Expert Opin Drug Saf",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Ginger was effective in ameliorating of antiretroviral-induced N/V.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26948519",
+     "doi": "10.1002/ptr.5607",
+     "title": "Ginger for Prevention of Antituberculosis-induced Gastrointestinal Adverse Reactions Including Hepatotoxicity: A Randomized Pilot Clinical Trial.",
+     "first_author": "Emrani Z",
+     "year": 2016,
+     "journal": "Phytother Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Nausea was more common in the placebo than the ginger group [27 (90%) vs 21 (70%), respectively, p = 0.05].",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34018223",
+     "doi": "10.1111/apt.16404",
+     "title": "Efficacy of ginger as antiemetic in children with acute gastroenteritis: a randomised controlled trial.",
+     "first_author": "Nocerino R",
+     "year": 2021,
+     "journal": "Aliment Pharmacol Ther",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Oral administration of ginger is effective and safe at improving vomiting in children with AGE.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The newest chemo review found no clear drop in nausea or vomiting. In a motion sickness test, ginger gave no protection. In one chemo trial, people who took ginger with the drug aprepitant had worse same-day nausea than people on aprepitant alone.",
+   "counter_sources": [
+    {
+     "pmid": "42959837",
+     "doi": "10.2478/abm-2026-0030",
+     "title": "The efficacy of ginger for treating chemotherapy-induced nausea and vomiting in patients with cancer: a systematic review and meta-analysis.",
+     "first_author": "Li M",
+     "year": 2026,
+     "journal": "Asian Biomed (Res Rev News)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "This meta-analysis indicated that ginger could not significantly alter the risk of nausea and vomiting after chemotherapy.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "2062873",
+     "doi": "10.1159/000138781",
+     "title": "Effects of ginger on motion sickness susceptibility and gastric function.",
+     "first_author": "Stewart JJ",
+     "year": 1991,
+     "journal": "Pharmacology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "We conclude that ginger does not possess antimotion sickness activity, nor does it significantly alter gastric function during motion sickness.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19005687",
+     "doi": "10.1007/s00520-008-0528-8",
+     "title": "Phase II trial of encapsulated ginger as a treatment for chemotherapy-induced nausea and vomiting.",
+     "first_author": "Zick SM",
+     "year": 2009,
+     "journal": "Support Care Cancer",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Participants who took both ginger and aprepitant had more severe acute nausea than participants who took only aprepitant.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "3277342",
+     "doi": "10.3109/00016488809119444",
+     "title": "Ginger root against seasickness. A controlled trial on the open sea.",
+     "first_author": "Grøntved A",
+     "year": 1988,
+     "journal": "Acta Otolaryngol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Remarkably fewer symptoms of nausea and vertigo were reported after ginger root ingestion, but the difference was not statistically significant.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "period-pain",
+   "claim": "Period Pain",
+   "type": "benefit",
+   "applies_to": "Women with period pain",
+   "effect": "moderate",
+   "direction": "improves",
+   "studies": 6,
+   "studies_basis": "Counted by hand: 6 randomized trials of ginger alone against placebo, and all 6 found less pain. Trials against painkillers or exercise are not counted. The largest review (Moshfeghinia 2024) pooled 12 studies, including some against painkillers.",
+   "studies_min": true,
+   "counted_trials": [
+    {
+     "pmid": "22781186",
+     "who": "Rahnama 2012",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23865123",
+     "who": "Jenabi 2013",
+     "result": "benefit"
+    },
+    {
+     "pmid": "24559600",
+     "who": "Kashefi 2014",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31777743",
+     "who": "Pakniat 2019",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42829743",
+     "who": "Negi 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42765050",
+     "who": "Kumar Babu 2026",
+     "result": "benefit"
+    }
+   ],
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "Every placebo trial we found points the same way, and the drop is big enough to feel. The trials are small, many have weak methods, and the size varies a lot between them, so it stops at a B.",
+   "safety_label": null,
+   "effect_number": "Pain on a 0 to 10 scale: 1.55 points lower than placebo (95% CI 0.68 to 2.43). Largest review, standardized: SMD -1.13 (-1.59 to -0.68), I² 81%. Against NSAID painkillers: no clear difference, SMD 0.01 (-0.24 to 0.25).",
+   "real_life": "If cramps are usually a 6 out of 10, ginger might bring them to about a 4 or 5.",
+   "groups": [
+    {
+     "group": "Against painkillers",
+     "finding": "In small trials it did about as well as ibuprofen or mefenamic acid. That doesn’t prove they’re equal."
+    },
+    {
+     "group": "Heavy periods",
+     "finding": "One trial of women with heavy bleeding found lighter periods with ginger than with placebo."
+    }
+   ],
+   "dose": "750 to 2,000 mg of ginger powder a day",
+   "duration": "The first 3 to 4 days of your period, sometimes starting a day or two before",
+   "plain_english": "Ginger can take a real bite out of cramps. You don’t need it all month. Most trials used it only for the first 3 to 4 days of a period. The studies are small, so treat this as promising rather than proven.",
+   "sources": [
+    {
+     "pmid": "38770631",
+     "doi": "10.1089/jicm.2023.0799",
+     "title": "Ginger for Pain Management in Primary Dysmenorrhea: A Systematic Review and Meta-Analysis.",
+     "first_author": "Moshfeghinia R",
+     "year": 2024,
+     "journal": "J Integr Complement Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "ginger is notably more effective than placebo in reducing both the intensity (SMD = -1.13; 95% CI = -1.59 to -0.68, I^2^ = 81.05%) and duration of pain",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27274753",
+     "doi": "10.1155/2016/6295737",
+     "title": "Efficacy of Oral Ginger (Zingiber officinale) for Dysmenorrhea: A Systematic Review and Meta-Analysis.",
+     "first_author": "Chen CX",
+     "year": 2016,
+     "journal": "Evid Based Complement Alternat Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The weighted mean difference on a 10 cm visual analogue scale was 1.55 cm (favoring ginger) (95% CI 0.68 to 2.43).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26177393",
+     "doi": "10.1111/pme.12853",
+     "title": "Efficacy of Ginger for Alleviating the Symptoms of Primary Dysmenorrhea: A Systematic Review and Meta-analysis of Randomized Clinical Trials.",
+     "first_author": "Daily JW",
+     "year": 2015,
+     "journal": "Pain Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "effectiveness of 750-2000 mg ginger powder during the first 3-4 days of menstrual cycle for primary dysmenorrhea",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19216660",
+     "doi": "10.1089/acm.2008.0311",
+     "title": "Comparison of effects of ginger, mefenamic acid, and ibuprofen on pain in women with primary dysmenorrhea.",
+     "first_author": "Ozgoli G",
+     "year": 2009,
+     "journal": "J Altern Complement Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Ginger was as effective as mefenamic acid and ibuprofen in relieving pain in women with primary dysmenorrhea.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25298352",
+     "doi": "10.1002/ptr.5235",
+     "title": "Effect of ginger (Zingiber officinale) on heavy menstrual bleeding: a placebo-controlled, randomized clinical trial.",
+     "first_author": "Kashefi F",
+     "year": 2015,
+     "journal": "Phytother Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The decrease of blood loss in ginger-receiving group was significantly more remarkable than that of participants receiving placebo (p<0.001).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2016 Cochrane review said there is no high quality evidence for any supplement for period pain. The authors of the largest ginger review also warn about bias in the studies.",
+   "counter_sources": [
+    {
+     "pmid": "27000311",
+     "doi": "10.1002/14651858.CD002124.pub2",
+     "title": "Dietary supplements for dysmenorrhoea.",
+     "first_author": "Pattanittum P",
+     "year": 2016,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "There is no high quality evidence to support the effectiveness of any dietary supplement for dysmenorrhoea, and evidence of safety is lacking.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38770631",
+     "doi": "10.1089/jicm.2023.0799",
+     "title": "Ginger for Pain Management in Primary Dysmenorrhea: A Systematic Review and Meta-Analysis.",
+     "first_author": "Moshfeghinia R",
+     "year": 2024,
+     "journal": "J Integr Complement Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The findings are limited due to risk of bias in the included studies and the unclear risk-benefit ratio.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "joint-pain",
+   "claim": "Joint Pain",
+   "type": "benefit",
+   "applies_to": "People with knee arthritis",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 5,
+   "studies_basis": "Counted by hand: 5 placebo trials of ginger alone. 1 helped, 1 was split and 3 found nothing overall. A bigger trial (Altman 2001, 261 people) is left out because its capsule also held a second plant, galangal.",
+   "counted_trials": [
+    {
+     "pmid": "10607493",
+     "who": "Bliddal 2000",
+     "result": "none"
+    },
+    {
+     "pmid": "14609531",
+     "who": "Wigler 2003",
+     "result": "split"
+    },
+    {
+     "pmid": "23964445",
+     "who": "Niempoog 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "39212491",
+     "who": "Baek 2024",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40732990",
+     "who": "Broeckel 2025",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Pooled reviews show a small drop in pain, but most ginger-only trials found no clear difference, so this is a C.",
+   "safety_label": null,
+   "effect_number": "Pain, standardized: SMD -0.30 (95% CI -0.50 to -0.09), 5 trials, 593 people. In knee arthritis: 7.88 points lower on a 0 to 100 scale (3.85 to 11.92).",
+   "real_life": "A knee that hurts 50 out of 100 might drop to about 42. That’s small enough that some people won’t notice.",
+   "groups": [
+    {
+     "group": "Against ibuprofen",
+     "finding": "In a trial that tested both, ibuprofen came out ahead of ginger."
+    },
+    {
+     "group": "Ginger with galangal",
+     "finding": "The largest trial, of a two-plant extract, found less knee pain on standing. It also caused stomach trouble in more people: 59 on the extract against 21 on placebo."
+    }
+   ],
+   "dose": "125 to 1,000 mg a day, depending on powder or extract",
+   "duration": "3 weeks to 6 months",
+   "plain_english": "Ginger might ease a sore, arthritic knee a little, but don’t expect much. Three of the five trials found no clear difference from a dummy pill. People on ginger were also about twice as likely to quit the trial.",
+   "sources": [
+    {
+     "pmid": "25300574",
+     "doi": "10.1016/j.joca.2014.09.024",
+     "title": "Efficacy and safety of ginger in osteoarthritis patients: a meta-analysis of randomized placebo-controlled trials.",
+     "first_author": "Bartels EM",
+     "year": 2015,
+     "journal": "Osteoarthritis Cartilage",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Ginger was modestly efficacious and reasonably safe for treatment of OA.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25300574",
+     "doi": "10.1016/j.joca.2014.09.024",
+     "title": "Efficacy and safety of ginger in osteoarthritis patients: a meta-analysis of randomized placebo-controlled trials.",
+     "first_author": "Bartels EM",
+     "year": 2015,
+     "journal": "Osteoarthritis Cartilage",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Patients given ginger were more than twice as likely to discontinue treatment compared to placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32214292",
+     "doi": null,
+     "title": "Effectiveness of Ginger on Pain and Function in Knee Osteoarthritis: A PRISMA Systematic Review and Meta-Analysis.",
+     "first_author": "Araya-Quintanilla F",
+     "year": 2020,
+     "journal": "Pain Physician",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "mean difference for pain was -7.88 mm; 95% confidence interval (CI), 11.92 to 3.85 (P = 0.00)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39212491",
+     "doi": "10.1039/d4fo01640h",
+     "title": "Effectiveness and safety of steamed ginger extract on mild osteoarthritis: a randomized, double-blind, placebo-controlled clinical trial.",
+     "first_author": "Baek HI",
+     "year": 2024,
+     "journal": "Food Funct",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "it has beneficial effects in terms of improving joint pain as well as managing or preventing knee OA without side effects",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11710709",
+     "doi": "10.1002/1529-0131(200111)44:11<2531::aid-art433>3.0.co;2-j",
+     "title": "Effects of a ginger extract on knee pain in patients with osteoarthritis.",
+     "first_author": "Altman RD",
+     "year": 2001,
+     "journal": "Arthritis Rheum",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Patients receiving ginger extract experienced more gastrointestinal (GI) adverse events than did the placebo group (59 patients versus 21 patients).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "1 g of plain powder a day for 8 weeks did nothing for knee pain in one trial. Another found no overall difference from placebo. A 2020 review called the evidence insufficient.",
+   "counter_sources": [
+    {
+     "pmid": "23964445",
+     "doi": null,
+     "title": "The efficacy of powdered ginger in osteoarthritis of the knee.",
+     "first_author": "Niempoog S",
+     "year": 2012,
+     "journal": "J Med Assoc Thai",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "one gram per day of powdered ginger could not relieve joint pain and improve symptoms and the quality of life during eight weeks",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10607493",
+     "doi": "10.1053/joca.1999.0264",
+     "title": "A randomized, placebo-controlled, cross-over study of ginger extracts and ibuprofen in osteoarthritis.",
+     "first_author": "Bliddal H",
+     "year": 2000,
+     "journal": "Osteoarthritis Cartilage",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "In the cross-over study, no significant difference between placebo and ginger extract could be demonstrated",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40732990",
+     "doi": "10.3390/nu17142365",
+     "title": "Effects of Ginger Supplementation on Markers of Inflammation and Functional Capacity in Individuals with Mild to Moderate Joint Pain.",
+     "first_author": "Broeckel J",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "time effects were observed in each of these markers with no significant differences observed between groups",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32214292",
+     "doi": null,
+     "title": "Effectiveness of Ginger on Pain and Function in Knee Osteoarthritis: A PRISMA Systematic Review and Meta-Analysis.",
+     "first_author": "Araya-Quintanilla F",
+     "year": 2020,
+     "journal": "Pain Physician",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "There is insufficient evidence to support the use of oral ginger compared with placebo in the pain relief and function improvement in patients with knee osteoarthritis.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "indigestion",
+   "claim": "Indigestion",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 4,
+   "studies_basis": "Counted by hand: 4 placebo trials of ginger alone. 2 helped, 1 was split and 1 found nothing. Trials of ginger mixed with artichoke are not counted.",
+   "counted_trials": [
+    {
+     "pmid": "33305631",
+     "who": "Panda 2022",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40878144",
+     "who": "Baek 2025",
+     "result": "benefit"
+    },
+    {
+     "pmid": "37690779",
+     "who": "Crichton 2023",
+     "result": "split"
+    },
+    {
+     "pmid": "21218090",
+     "who": "Hu 2011",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Two trials of branded extracts look good, but they are small and use products unlike plain ginger. The other two are less clear, so this is a C.",
+   "safety_label": null,
+   "effect_number": "Best result (Panda 2022, 50 people): 79% felt better on a ginger extract vs 21% on placebo after 4 weeks. No pooled number exists.",
+   "real_life": "If heavy, too-full feelings after meals bother you often, a daily extract may help over a few weeks. One dose probably won’t.",
+   "groups": [
+    {
+     "group": "One dose",
+     "finding": "It emptied the stomach faster in people with indigestion (about 12 minutes against 16 to get halfway), but they didn’t feel any better."
+    },
+    {
+     "group": "Healthy people",
+     "finding": "Indigestion scores improved in one trial, but gut symptoms overall didn’t."
+    }
+   ],
+   "dose": "400 to 480 mg of extract a day, or 1.2 g of powder once",
+   "duration": "4 to 12 weeks for the trials that helped",
+   "plain_english": "Ginger does move food out of the stomach faster. Whether you feel better is less certain. Two small trials of special extracts found less bloating and fullness, but a single dose of plain ginger didn’t change symptoms.",
+   "sources": [
+    {
+     "pmid": "33305631",
+     "doi": "10.1080/19390211.2020.1856996",
+     "title": "A Randomized, Double-Blind, Placebo Controlled, Parallel-Group, Comparative Clinical Study to Evaluate the Efficacy and Safety of OLNP-06 versus Placebo in Subjects with Functional Dyspepsia.",
+     "first_author": "Panda MPharm SK",
+     "year": 2022,
+     "journal": "J Diet Suppl",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Total 79% of the subjects receiving OLNP-06 and 21% of the subjects receiving placebo (p < .05) were classified as responders",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40878144",
+     "doi": "10.1039/d5fo01172h",
+     "title": "Efficacy and safety of steamed ginger extract for gastric health: a randomized, double-blind, placebo-controlled multi-center clinical trial.",
+     "first_author": "Baek HI",
+     "year": 2025,
+     "journal": "Food Funct",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "significantly improved gastrointestinal symptom rating scale (GSRS) total score and sub-scores (abdominal pain, constipation, indigestion, and reflux) compared to the placebo group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37690779",
+     "doi": "10.1016/j.tjnut.2023.09.002",
+     "title": "Effect of Ginger Root Powder on Gastrointestinal Bacteria Composition, Gastrointestinal Symptoms, Mental Health, Fatigue, and Quality of Life: A Double-Blind Placebo-Controlled Trial.",
+     "first_author": "Crichton M",
+     "year": 2023,
+     "journal": "J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "An improvement in indigestion symptoms was observed with ginger supplementation (U: 196.0; z: -2.4; P = 0.015).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In people with ongoing indigestion, one dose of ginger sped up the stomach but didn’t change symptoms.",
+   "counter_sources": [
+    {
+     "pmid": "21218090",
+     "doi": "10.3748/wjg.v17.i1.105",
+     "title": "Effect of ginger on gastric motility and symptoms of functional dyspepsia.",
+     "first_author": "Hu ML",
+     "year": 2011,
+     "journal": "World J Gastroenterol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Ginger stimulated gastric emptying and antral contractions in patients with functional dyspepsia, but had no impact on gastrointestinal symptoms or gut peptides.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "blood-glucose",
+   "claim": "Blood Glucose",
+   "type": "benefit",
+   "applies_to": "People with high blood sugar",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 9,
+   "studies_basis": "Zhang 2026: 9 separate groups of people with type 2 diabetes, 589 people, from 11 papers. Another 2026 review (Chen) pooled 13 papers, but some of those report on the same people twice.",
+   "participants": 589,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "The average drop is clear in most reviews, but the trials disagree a lot and two reviews found no clear change. It only applies to people with diabetes, so it is held at a C.",
+   "safety_label": null,
+   "effect_number": "Fasting blood sugar in type 2 diabetes: 13.98 mg/dL lower (95% CI 2.82 to 25.15), I² 96%. Second 2026 review: 16.27 lower (6.80 to 25.75). HbA1c, a 3-month average: 0.48 points lower (1.13 lower to 0.16 higher), not clear, and 0.41 lower (0.20 to 0.63) in the second.",
+   "real_life": "With type 2 diabetes, a fasting reading of 160 mg/dL might come down to about 145. The real range runs from almost nothing to 25 points.",
+   "groups": [
+    {
+     "group": "Type 2 diabetes",
+     "finding": "About 14 to 16 mg/dL lower on top of usual care. A small bonus, not a treatment."
+    },
+    {
+     "group": "People without diabetes",
+     "finding": "A one-meal study in 10 overweight men found no change in blood sugar or insulin."
+    }
+   ],
+   "dose": "1,200 to 3,000 mg of ginger powder a day",
+   "duration": "4 to 12 weeks",
+   "plain_english": "If your blood sugar is normal, don’t expect a change. If you have type 2 diabetes, ginger may lower it a little, but it doesn’t replace your medicine. Trials disagree a lot on how much it helps. If you take diabetes medicine, tell your doctor before you add it.",
+   "sources": [
+    {
+     "pmid": "43114039",
+     "doi": "10.1177/27683605261510801",
+     "title": "Effects of Ginger (Zingiber officinale) Supplementation on Glycemic Control and Lipid Profile in Adults with Type 2 Diabetes Mellitus: A Systematic Review and Meta-Analysis of Randomized Clinical Trials.",
+     "first_author": "Zhang W",
+     "year": 2026,
+     "journal": "J Integr Complement Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Ginger reduced FBG (mean difference [MD] = -13.98 mg/dL; 95% CI: -25.15 to -2.82; p = 0.0211; I^2^ = 95.7%), whereas the HbA1c reduction was not statistically significant",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43114039",
+     "doi": "10.1177/27683605261510801",
+     "title": "Effects of Ginger (Zingiber officinale) Supplementation on Glycemic Control and Lipid Profile in Adults with Type 2 Diabetes Mellitus: A Systematic Review and Meta-Analysis of Randomized Clinical Trials.",
+     "first_author": "Zhang W",
+     "year": 2026,
+     "journal": "J Integr Complement Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "ginger should not replace established diabetes care",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42337792",
+     "doi": "10.1186/s13643-026-03251-5",
+     "title": "Meta-analysis of the effects of ginger supplementation on glycemic control, blood pressure and lipid profile in patients with type 2 diabetes.",
+     "first_author": "Chen X",
+     "year": 2026,
+     "journal": "Syst Rev",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Ginger should be considered an adjunctive, rather than a primary, therapeutic option",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22538118",
+     "doi": "10.1016/j.metabol.2012.03.016",
+     "title": "Ginger consumption enhances the thermic effect of food and promotes feelings of satiety without affecting metabolic and hormonal parameters in overweight men: a pilot study.",
+     "first_author": "Mansour MS",
+     "year": 2012,
+     "journal": "Metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no effects of ginger on glucose, insulin, lipids, or inflammatory markers.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2024 review of people with type 2 diabetes found no clear change in fasting sugar or HbA1c, and a 2019 review found no change in fasting sugar.",
+   "counter_sources": [
+    {
+     "pmid": "39053695",
+     "doi": "10.1016/j.clnesp.2024.07.011",
+     "title": "The effect of oral supplementation of ginger on glycemic control of patients with type 2 diabetes mellitus - A systematic review and meta-analysis.",
+     "first_author": "Schumacher JC",
+     "year": 2024,
+     "journal": "Clin Nutr ESPEN",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Meta-analysis results indicated no significant effect of ginger supplementation on FBS or HbA1c.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30921234",
+     "doi": "10.1097/MD.0000000000015054",
+     "title": "Dietary ginger as a traditional therapy for blood sugar control in patients with type 2 diabetes mellitus: A systematic review and meta-analysis.",
+     "first_author": "Huang FY",
+     "year": 2019,
+     "journal": "Medicine (Baltimore)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "This analysis involving patients with T2DM showed no significant difference in FBS with ginger consumption.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "inflammation",
+   "claim": "Inflammation",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 29,
+   "studies_basis": "Rjabi 2025: 29 randomized trials across all markers of inflammation. Its summary doesn’t say how many of them measured CRP.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "The drop in CRP is clear, but the trials differ a lot, and it shows up mostly in people who are already ill. The authors ask for caution, so this is a C.",
+   "safety_label": null,
+   "effect_number": "CRP, a blood marker of inflammation: 0.86 mg/L lower (95% CI 0.62 to 1.10). In type 2 diabetes, high-sensitivity CRP: 0.42 lower (0.05 to 0.78).",
+   "real_life": "This is a number on a lab report. You won’t feel it, and nobody has shown it prevents disease.",
+   "groups": [
+    {
+     "group": "People with a health condition",
+     "finding": "Most of the benefit shows up here."
+    },
+    {
+     "group": "Type 2 diabetes",
+     "finding": "A smaller drop, from 5 trials that all had a high risk of bias."
+    }
+   ],
+   "dose": "Usually 1 to 3 g a day",
+   "duration": "Usually 4 to 12 weeks",
+   "plain_english": "Ginger lowers a blood marker of inflammation called CRP. That’s a lab result, not something you’ll feel. It works best in people who already have a health condition, and the trials don’t agree on how much.",
+   "sources": [
+    {
+     "pmid": "41123858",
+     "doi": "10.1007/s10787-025-01994-6",
+     "title": "Antioxidant and anti-inflammatory effects of ginger supplementation in adults: a GRADE-assessed systematic review and dose-response meta-analysis of randomised controlled trials.",
+     "first_author": "Rjabi S",
+     "year": 2025,
+     "journal": "Inflammopharmacology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "CRP (WMD = -0.86 mg/L; 95% CI = - 1.10, - 0.62)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41123858",
+     "doi": "10.1007/s10787-025-01994-6",
+     "title": "Antioxidant and anti-inflammatory effects of ginger supplementation in adults: a GRADE-assessed systematic review and dose-response meta-analysis of randomised controlled trials.",
+     "first_author": "Rjabi S",
+     "year": 2025,
+     "journal": "Inflammopharmacology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Ginger supplementation may improve inflammatory and antioxidant biomarkers, particularly in individuals with underlying health conditions.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The authors of the largest review say the trials differ too much to lean on the number.",
+   "counter_sources": [
+    {
+     "pmid": "41123858",
+     "doi": "10.1007/s10787-025-01994-6",
+     "title": "Antioxidant and anti-inflammatory effects of ginger supplementation in adults: a GRADE-assessed systematic review and dose-response meta-analysis of randomised controlled trials.",
+     "first_author": "Rjabi S",
+     "year": 2025,
+     "journal": "Inflammopharmacology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Given the high heterogeneity among studies, findings should be interpreted cautiously.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "blood-pressure",
+   "claim": "Blood Pressure",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 12,
+   "studies_basis": "Karimi 2026: 12 randomized trials in adults.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "The average drop is clear, but the trials vary a lot, they are short, and the drop in people with diabetes was under 2 points in one 2026 review. The authors rate their certainty as low.",
+   "safety_label": null,
+   "effect_number": "Top number: 5.03 mmHg lower (95% CI 1.57 to 8.49). Bottom number: 2.03 lower (0.15 to 3.90). Type 2 diabetes only: top number 1.62 lower (0.24 to 3.01), 4 trials.",
+   "real_life": "A reading of 140 might come down to about 135. In people with diabetes it was closer to 138.",
+   "groups": [
+    {
+     "group": "High blood pressure to start",
+     "finding": "This is where the drop showed up most clearly."
+    },
+    {
+     "group": "2 g a day or more",
+     "finding": "Lower doses didn’t show a clear drop when they were pooled on their own."
+    }
+   ],
+   "dose": "Clearest at 2 g a day or more",
+   "duration": "Short trials, mostly weeks to a few months",
+   "plain_english": "Ginger may bring blood pressure down a few points, mostly if it’s high to begin with. The trials are short and don’t agree well. It isn’t a swap for blood pressure medicine, and if you take some, tell your doctor first.",
+   "sources": [
+    {
+     "pmid": "42566667",
+     "doi": "10.1111/jhn.70329",
+     "title": "Ginger Supplementation and Blood Pressure in Adults: A GRADE-Based Systematic Review and Dose-Response Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Karimi M",
+     "year": 2026,
+     "journal": "J Hum Nutr Diet",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "SBP (WMD: -5.03 mmHg, 95% CI: -8.49, -1.57; p = 0.004) and DBP (WMD: -2.03 mmHg, 95% CI: -3.90, -0.15; p = 0.034)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42566667",
+     "doi": "10.1111/jhn.70329",
+     "title": "Ginger Supplementation and Blood Pressure in Adults: A GRADE-Based Systematic Review and Dose-Response Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Karimi M",
+     "year": 2026,
+     "journal": "J Hum Nutr Diet",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Subgroup-specific reductions were observed in trials enrolling participants with elevated baseline BP, using doses ≥ 2000 mg/day",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30972845",
+     "doi": "10.1002/ptr.6362",
+     "title": "Does ginger supplementation lower blood pressure? A systematic review and meta-analysis of clinical trials.",
+     "first_author": "Hasani H",
+     "year": 2019,
+     "journal": "Phytother Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "ginger supplementation has favorable effects on BP",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The newest review warns that the trials vary a lot and are short. Another 2026 review, in type 2 diabetes, found no clear change in blood pressure.",
+   "counter_sources": [
+    {
+     "pmid": "42566667",
+     "doi": "10.1111/jhn.70329",
+     "title": "Ginger Supplementation and Blood Pressure in Adults: A GRADE-Based Systematic Review and Dose-Response Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Karimi M",
+     "year": 2026,
+     "journal": "J Hum Nutr Diet",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "substantial heterogeneity, short trial durations, and limited robustness of the DBP findings reduce confidence in these estimates",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42776175",
+     "doi": "10.2478/acph-2026-0020",
+     "title": "A meta-analysis of the effects of Zingiber officinale on metabolic indices among patients with type 2 diabetes.",
+     "first_author": "Li Q",
+     "year": 2026,
+     "journal": "Acta Pharm",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "systolic and diastolic blood pressure did not meet the threshold of statistical significance",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "body-weight",
+   "claim": "Body Weight",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 36,
+   "studies_basis": "Rjabi 2025: 36 randomized trials of ginger and body size. Its summary doesn’t say how many of them reported weight itself.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Three of four pooled reviews, including the largest, found no clear change in weight. An older one found about 1.5 kg. We side with the larger, newer result.",
+   "safety_label": null,
+   "effect_number": "Largest review: no clear change in weight or BMI (number not in the summary). Waist: 0.65 cm smaller (95% CI 0.24 to 1.07). Body fat: 1.49 points lower (0.32 to 2.65). Type 2 diabetes: weight 0.02 kg lower (0.15 lower to 0.10 higher). A 2024 review: 1.52 kg lower (0.66 to 2.37), low certainty.",
+   "real_life": "Your waist might shrink by about a quarter of an inch. That’s less than you can measure reliably with a tape.",
+   "groups": [
+    {
+     "group": "Type 2 diabetes",
+     "finding": "No change in weight across 12 trials."
+    },
+    {
+     "group": "Body fat and waist",
+     "finding": "Both came down slightly in the largest review, but not enough to see in the mirror."
+    },
+    {
+     "group": "Steamed ginger extract",
+     "finding": "Two 80-person trials of the same branded kind of extract found a small drop over 12 weeks."
+    }
+   ],
+   "dose": "Usually 1 to 3 g a day",
+   "duration": "Usually 8 to 12 weeks",
+   "plain_english": "Don’t buy ginger to lose weight. The biggest review of trials found no clear change on the scale. One older review did find about 3 pounds, but its authors rated that evidence as low certainty.",
+   "sources": [
+    {
+     "pmid": "41101746",
+     "doi": "10.1016/j.ctim.2025.103260",
+     "title": "Impact of ginger supplementation on obesity indices and Adipokine profiles in adults: A GRADE-based systematic review and dose-response meta-analysis of randomized controlled trials.",
+     "first_author": "Rjabi S",
+     "year": 2025,
+     "journal": "Complement Ther Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Ginger supplementation does not seem effective in improving major measurements/indices of weight, including body weight and BMI.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42968062",
+     "doi": "10.1186/s12906-026-05492-2",
+     "title": "Effects of ginger intervention on anthropometric and body composition indices in patients with type 2 diabetes: a GRADE-assessed systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Keshavarz A",
+     "year": 2026,
+     "journal": "BMC Complement Med Ther",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The pooled effect of ginger supplementation showed no significant change in BW of type 2 diabetes patients",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36165525",
+     "doi": "10.2174/1381612828666220926093847",
+     "title": "The Effect of Ginger (Zingiber officinale) on Improving Blood Lipids and Body Weight; A Systematic Review and Multivariate Meta-analysis of Clinical Trials.",
+     "first_author": "Asghari-Jafarabadi M",
+     "year": 2022,
+     "journal": "Curr Pharm Des",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "reductions in body weight (-0.52 (-1.48 to 0.43)) were not statistically significant",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2024 review of 27 trials found people on ginger ended up about 1.5 kg (3 pounds) lighter. Small Korean trials of a steamed extract also found a benefit.",
+   "counter_sources": [
+    {
+     "pmid": "38261398",
+     "doi": "10.1093/nutrit/nuad149",
+     "title": "Ginger intervention on body weight and body composition in adults: a GRADE-assessed systematic review and dose-response meta-analysis of 27 randomized controlled trials.",
+     "first_author": "Rafieipour N",
+     "year": 2024,
+     "journal": "Nutr Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "a reduction in body weight (WMD, -1.52 kg; 95%CI, -2.37, -0.66; P < 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38261398",
+     "doi": "10.1093/nutrit/nuad149",
+     "title": "Ginger intervention on body weight and body composition in adults: a GRADE-assessed systematic review and dose-response meta-analysis of 27 randomized controlled trials.",
+     "first_author": "Rafieipour N",
+     "year": 2024,
+     "journal": "Nutr Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The effective dose of ginger intervention for body mass reduction was determined to be 2 g/d in dose-response analysis.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-soreness",
+   "claim": "Muscle Soreness",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 10,
+   "studies_basis": "Counted by hand: 10 placebo trials. 4 helped, 2 were split and 4 found nothing. One paper reports two separate trials.",
+   "counted_trials": [
+    {
+     "pmid": "20418184",
+     "who": "Black 2010, raw ginger",
+     "result": "benefit"
+    },
+    {
+     "pmid": "20418184",
+     "who": "Black 2010, heated ginger",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23717759",
+     "who": "Mashhadi 2013",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26793652",
+     "who": "Hoseinzadeh 2015",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41010475",
+     "who": "Demirli 2025",
+     "result": "split"
+    },
+    {
+     "pmid": "30299178",
+     "who": "Wilson 2020",
+     "result": "split"
+    },
+    {
+     "pmid": "19164834",
+     "who": "Black 2008",
+     "result": "none"
+    },
+    {
+     "pmid": "21031618",
+     "who": "Black 2010, single dose",
+     "result": "none"
+    },
+    {
+     "pmid": "25787877",
+     "who": "Matsumura 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "42043058",
+     "who": "Kurtz 2026",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "A real split: four trials found less soreness and four found none. Most are small, so this is a C.",
+   "safety_label": null,
+   "effect_number": "After 11 days of 2 g a day: 23% to 25% less arm pain than placebo a day after hard exercise. No pooled number exists.",
+   "real_life": "In the best trials, soreness that would be a 4 out of 10 was about a 3.",
+   "groups": [
+    {
+     "group": "Taken daily for a week or more",
+     "finding": "Two trials of 11 days and one of 6 weeks found less soreness. A 4-week trial in trained cyclists didn’t."
+    },
+    {
+     "group": "One dose",
+     "finding": "Two trials found no effect on muscle pain soon after a single 2 g dose."
+    }
+   ],
+   "dose": "1 to 4 g a day",
+   "duration": "From one dose to 6 weeks",
+   "plain_english": "Studies split down the middle. If ginger helps sore muscles at all, it’s probably from taking it daily for a week or more, not from one dose after a hard workout. Even then, some good trials found nothing.",
+   "sources": [
+    {
+     "pmid": "20418184",
+     "doi": "10.1016/j.jpain.2009.12.013",
+     "title": "Ginger (Zingiber officinale) reduces muscle pain caused by eccentric exercise.",
+     "first_author": "Black CD",
+     "year": 2010,
+     "journal": "J Pain",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Daily supplementation with ginger reduced muscle pain caused by eccentric exercise, and this effect was not enhanced by heat treating the ginger.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42186281",
+     "doi": "10.1093/nutrit/nuaf309",
+     "title": "Influence of Ginger on Exercise-Induced Muscle Pain.",
+     "first_author": "O'Connor PJ",
+     "year": 2026,
+     "journal": "Nutr Rev",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "After 11 continuous days of consuming 2 g of either raw or heat-treated ginger, delayed-onset muscle pain caused by eccentric exercise was reduced by 23%-25% compared with placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23717759",
+     "doi": null,
+     "title": "Influence of ginger and cinnamon intake on inflammation and muscle soreness endued by exercise in Iranian female athletes.",
+     "first_author": "Mashhadi NS",
+     "year": 2013,
+     "journal": "Int J Prev Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "showed a decrease in muscle soreness in the cinnamon and ginger groups",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 5-day trial at 4 g a day, a 4-week trial in cyclists and two single-dose trials found no less soreness.",
+   "counter_sources": [
+    {
+     "pmid": "25787877",
+     "doi": "10.1002/ptr.5328",
+     "title": "The Effects of Pre-Exercise Ginger Supplementation on Muscle Damage and Delayed Onset Muscle Soreness.",
+     "first_author": "Matsumura MD",
+     "year": 2015,
+     "journal": "Phytother Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "does not influence indicators of muscle damage or DOMS",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42043058",
+     "doi": "10.3390/sports14040126",
+     "title": "The Influence of Ginger Supplementation on Cycling Performance.",
+     "first_author": "Kurtz JA",
+     "year": 2026,
+     "journal": "Sports (Basel)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant differences were observed between ginger and placebo conditions for time to completion, VO2, power output, heart rate, or perceived muscle soreness",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21031618",
+     "doi": "10.1002/ptr.3148",
+     "title": "Acute effects of dietary ginger on muscle pain induced by eccentric exercise.",
+     "first_author": "Black CD",
+     "year": 2010,
+     "journal": "Phytother Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "a single 2 g dose of ginger does not attenuate eccentric exercise-induced muscle pain, inflammation or dysfunction 45 min after ingestion",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "endurance",
+   "claim": "Endurance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 5,
+   "studies_basis": "Counted by hand: 5 placebo trials that timed or scored a workout. 4 found nothing and 1 helped.",
+   "counted_trials": [
+    {
+     "pmid": "42043058",
+     "who": "Kurtz 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "41010475",
+     "who": "Demirli 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "23717766",
+     "who": "Mashhadi 2013",
+     "result": "none"
+    },
+    {
+     "pmid": "30299178",
+     "who": "Wilson 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "42647342",
+     "who": "Lage 2026",
+     "result": "benefit"
+    }
+   ],
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Four of five trials found no gain in how fast or how long people could go, so this is a D.",
+   "safety_label": null,
+   "effect_number": "75 km bike time trial after 4 weeks: no difference. 10-minute CrossFit workout after 9 days: 242 reps vs 226 on placebo, 32 people.",
+   "real_life": "Expect the same time on the clock.",
+   "groups": [
+    {
+     "group": "CrossFit",
+     "finding": "One small trial found about 16 more reps in a 10-minute workout. Nobody has repeated it yet."
+    }
+   ],
+   "dose": "1 to 3 g a day, or two ginger shots a day",
+   "duration": "One dose to 6 weeks",
+   "plain_english": "Ginger won’t make you faster. Trained cyclists who drank ginger shots for 4 weeks rode no better than on ginger ale, which was the dummy drink. One small CrossFit trial did find a few extra reps, but it stands alone.",
+   "sources": [
+    {
+     "pmid": "42043058",
+     "doi": "10.3390/sports14040126",
+     "title": "The Influence of Ginger Supplementation on Cycling Performance.",
+     "first_author": "Kurtz JA",
+     "year": 2026,
+     "journal": "Sports (Basel)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant differences were observed between ginger and placebo conditions for time to completion, VO2, power output, heart rate, or perceived muscle soreness",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41010475",
+     "doi": "10.3390/nu17182949",
+     "title": "Synergistic Effects of Green Tea Extract and Ginger Supplementation on Endurance Performance and Thermal Perception in Normothermic and Cold Environments: A Randomized, Placebo-Controlled, Double-Blind Crossover Trial.",
+     "first_author": "Demirli A",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Ginger alone showed no significant effect on TTE or RER",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30299178",
+     "doi": "10.1080/19390211.2018.1492484",
+     "title": "A Randomized Double-Blind Trial of Ginger Root for Reducing Muscle Soreness and Improving Physical Performance Recovery Among Experienced Recreational Distance Runners.",
+     "first_author": "Wilson PB",
+     "year": 2020,
+     "journal": "J Diet Suppl",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "likely irrelevant effects on recovery of physical performance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23717766",
+     "doi": null,
+     "title": "Effect of Ginger and Cinnamon Intake on Oxidative Stress and Exercise Performance and Body Composition in Iranian Female Athletes",
+     "first_author": "Mashhadi NS",
+     "year": 2013,
+     "journal": "Int J Prev Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "did not show any significant change in MDA level, body composition, and exercise performance as compared with the placebo group",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One 9-day trial in 32 CrossFit athletes found more reps with ginger.",
+   "counter_sources": [
+    {
+     "pmid": "42647342",
+     "doi": "10.3390/jfmk11030301",
+     "title": "Ginger Supplementation Improves Performance and Attenuates Perceived Exertion and Neuromuscular Fatigue in CrossFit^®^ Athletes.",
+     "first_author": "Lage EB",
+     "year": 2026,
+     "journal": "J Funct Morphol Kinesiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Ginger supplementation significantly improved AMRAP performance compared with placebo (241.6 ± 18.2 vs. 225.9 ± 17.5 repetitions",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "ldl-cholesterol",
+   "claim": "LDL Cholesterol",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 26,
+   "studies_basis": "Asghari-Jafarabadi 2022: 26 randomized trials that measured blood fats.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "The largest review finds a drop just over the line that matters. Other reviews find no clear change, so this is a C.",
+   "safety_label": null,
+   "effect_number": "LDL: 5.14 mg/dL lower (95% CI 1.50 to 8.79). HDL: 1.13 higher (0.35 to 1.91). Type 2 diabetes: LDL 5.36 lower (12.37 lower to 1.65 higher), not clear.",
+   "real_life": "An LDL of 140 might come down to about 135.",
+   "groups": [
+    {
+     "group": "Type 2 diabetes",
+     "finding": "Two 2026 reviews found no clear change in LDL. A third found a small drop."
+    },
+    {
+     "group": "HDL, the “good” kind",
+     "finding": "Up about 1 point, too little to matter."
+    }
+   ],
+   "dose": "Trials ran from under 1.5 g to over 1.5 g a day, and both worked about the same",
+   "duration": "Around 8 weeks, some longer",
+   "plain_english": "Ginger may shave a few points off LDL, the “bad” cholesterol. That’s small, and not every review finds it. If your doctor has talked to you about cholesterol, ginger won’t do the job on its own.",
+   "sources": [
+    {
+     "pmid": "36165525",
+     "doi": "10.2174/1381612828666220926093847",
+     "title": "The Effect of Ginger (Zingiber officinale) on Improving Blood Lipids and Body Weight; A Systematic Review and Multivariate Meta-analysis of Clinical Trials.",
+     "first_author": "Asghari-Jafarabadi M",
+     "year": 2022,
+     "journal": "Curr Pharm Des",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "LDL (-5.14 (-8.79 to -1.50)), and HDL (1.13 (0.35 to 1.91))",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42776175",
+     "doi": "10.2478/acph-2026-0020",
+     "title": "A meta-analysis of the effects of Zingiber officinale on metabolic indices among patients with type 2 diabetes.",
+     "first_author": "Li Q",
+     "year": 2026,
+     "journal": "Acta Pharm",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "low-density lipoprotein cholesterol (LDL-C) (WMD -5.5 mg per 100 mL, 95 % CI (-10.98, -0.01)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2023 review and two 2026 reviews in people with diabetes found no clear change in LDL.",
+   "counter_sources": [
+    {
+     "pmid": "36786398",
+     "doi": "10.1002/ptr.7769",
+     "title": "Effect of ginger (Zingiber officinale) intake on human serum lipid profile: Systematic review and meta-analysis.",
+     "first_author": "Salih AK",
+     "year": 2023,
+     "journal": "Phytother Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "it has no significant effect on improving HDL-C (SMD 0.40; 95% CI: -0.01, 0.80; p = 0.057) and LDL-C (SMD -0.34; 95% CI: -0.81, 0.13; p = 0.153)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43114039",
+     "doi": "10.1177/27683605261510801",
+     "title": "Effects of Ginger (Zingiber officinale) Supplementation on Glycemic Control and Lipid Profile in Adults with Type 2 Diabetes Mellitus: A Systematic Review and Meta-Analysis of Randomized Clinical Trials.",
+     "first_author": "Zhang W",
+     "year": 2026,
+     "journal": "J Integr Complement Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "No statistically significant effects were found for insulin, homeostatic model assessment for insulin resistance, body mass index, or lipid outcomes.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42337792",
+     "doi": "10.1186/s13643-026-03251-5",
+     "title": "Meta-analysis of the effects of ginger supplementation on glycemic control, blood pressure and lipid profile in patients with type 2 diabetes.",
+     "first_author": "Chen X",
+     "year": 2026,
+     "journal": "Syst Rev",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "no significant effects were observed on total cholesterol, LDL-C, HOMA-IR, or diastolic blood pressure",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "triglycerides",
+   "claim": "Triglycerides",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 26,
+   "studies_basis": "Asghari-Jafarabadi 2022: 26 randomized trials that measured blood fats.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "The average drop is clear but small, and reviews in people with diabetes disagree with each other, so this is a C.",
+   "safety_label": null,
+   "effect_number": "12.54 mg/dL lower (95% CI 5.08 to 20.01). Type 2 diabetes: 17.10 lower (3.07 to 31.13) in one 2026 review, no clear change in another.",
+   "real_life": "A reading of 180 might come down to about 167.",
+   "groups": [
+    {
+     "group": "People with obesity or diabetes",
+     "finding": "One review found a bigger drop here. Two reviews in diabetes found nothing clear."
+    }
+   ],
+   "dose": "Trials ran from under 1.5 g to over 1.5 g a day",
+   "duration": "Around 8 weeks, some longer",
+   "plain_english": "Ginger may lower triglycerides, a fat in your blood, by a small amount. Reviews don’t all agree. It’s a minor extra, not a treatment.",
+   "sources": [
+    {
+     "pmid": "36165525",
+     "doi": "10.2174/1381612828666220926093847",
+     "title": "The Effect of Ginger (Zingiber officinale) on Improving Blood Lipids and Body Weight; A Systematic Review and Multivariate Meta-analysis of Clinical Trials.",
+     "first_author": "Asghari-Jafarabadi M",
+     "year": 2022,
+     "journal": "Curr Pharm Des",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "(-12.54 (-20.01 to -5.08))",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36786398",
+     "doi": "10.1002/ptr.7769",
+     "title": "Effect of ginger (Zingiber officinale) intake on human serum lipid profile: Systematic review and meta-analysis.",
+     "first_author": "Salih AK",
+     "year": 2023,
+     "journal": "Phytother Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Ginger supplementation decreased TG in obese and diabetic subjects more efficiently.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two reviews of people with type 2 diabetes found no clear change in triglycerides.",
+   "counter_sources": [
+    {
+     "pmid": "43114039",
+     "doi": "10.1177/27683605261510801",
+     "title": "Effects of Ginger (Zingiber officinale) Supplementation on Glycemic Control and Lipid Profile in Adults with Type 2 Diabetes Mellitus: A Systematic Review and Meta-Analysis of Randomized Clinical Trials.",
+     "first_author": "Zhang W",
+     "year": 2026,
+     "journal": "J Integr Complement Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "No statistically significant effects were found for insulin, homeostatic model assessment for insulin resistance, body mass index, or lipid outcomes.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35031435",
+     "doi": "10.1016/j.ctim.2022.102802",
+     "title": "The effect of ginger supplementation on metabolic profiles in patients with type 2 diabetes mellitus: A systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Ebrahimzadeh A",
+     "year": 2022,
+     "journal": "Complement Ther Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "ginger supplementation had no significant influence on lipid profile involving TG, TC, LDL and HDL",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "migraines",
+   "claim": "Migraines",
+   "type": "benefit",
+   "applies_to": "People who get migraines",
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 2,
+   "studies_basis": "Counted by hand: 2 placebo trials of ginger alone, 167 people. One treated attacks and one tried to prevent them. A trial against sumatriptan had no placebo, and mixes with feverfew or other herbs are not counted.",
+   "counted_trials": [
+    {
+     "pmid": "29768938",
+     "who": "Martins 2019, treating an attack",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31398997",
+     "who": "Martins 2020, preventing attacks",
+     "result": "none"
+    }
+   ],
+   "participants": 167,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "One trial for each question isn’t enough to go on, and a 2026 review says the same.",
+   "safety_label": null,
+   "effect_number": "Attack trial: pain 1.27 points lower at 2 hours when ginger was added to a painkiller (95% CI 1.08 to 1.46), 60 people. Prevention trial: no difference after 3 months, 107 people.",
+   "real_life": "It might help a painkiller work a bit better during an attack. Taking it every day didn’t cut attacks.",
+   "groups": [
+    {
+     "group": "During an attack",
+     "finding": "400 mg of extract on top of a painkiller given by vein eased pain within 1 to 2 hours in one trial."
+    },
+    {
+     "group": "Preventing attacks",
+     "finding": "600 mg a day for 3 months worked no better than placebo."
+    }
+   ],
+   "dose": "400 mg of extract once, or 600 mg a day",
+   "duration": "One attack, or 3 months",
+   "plain_english": "It’s too early to say. One small trial found ginger helped a hospital painkiller work better during an attack. Another found that taking it every day didn’t prevent migraines.",
+   "sources": [
+    {
+     "pmid": "29768938",
+     "doi": "10.1177/0333102418776016",
+     "title": "Double-blind placebo-controlled randomized clinical trial of ginger ( Zingiber officinale Rosc.) addition in migraine acute treatment.",
+     "first_author": "Martins LB",
+     "year": 2019,
+     "journal": "Cephalalgia",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Patients treated with ginger showed significantly better clinical response after 1 h ( p = 0.04), 1.5 h ( p = 0.01) and 2 h ( p = 0.04).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42601183",
+     "doi": "10.1136/bmjebm-2025-114382",
+     "title": "Ginger for the treatment and prevention of migraine headaches: a systematic review and meta-analysis of randomised controlled trials.",
+     "first_author": "Atkins T",
+     "year": 2026,
+     "journal": "BMJ Evid Based Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "it is currently too uncertain if ginger is effective either as an acute or preventative treatment",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The prevention trial found nothing.",
+   "counter_sources": [
+    {
+     "pmid": "31398997",
+     "doi": "10.1177/0333102419869319",
+     "title": "Double-blind placebo-controlled randomized clinical trial of ginger (Zingiber officinale Rosc.) in the prophylactic treatment of migraine.",
+     "first_author": "Martins LB",
+     "year": 2020,
+     "journal": "Cephalalgia",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Ginger provides no greater benefit in the prophylactic treatment of migraine when compared to placebo.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "ibs-symptoms",
+   "claim": "IBS Symptoms",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "One randomized, placebo-controlled trial in 45 people with irritable bowel syndrome.",
+   "counted_trials": [
+    {
+     "pmid": "24559811",
+     "who": "van Tilburg 2014",
+     "result": "none"
+    }
+   ],
+   "participants": 45,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "A single small trial, and ginger did no better than placebo in it.",
+   "safety_label": null,
+   "effect_number": "Felt at least 25% better after 28 days: 57% on placebo, 47% on 1 g of ginger, 33% on 2 g.",
+   "real_life": "In this trial, more people got better on the dummy pill than on ginger.",
+   "groups": [],
+   "dose": "1 or 2 g a day",
+   "duration": "28 days",
+   "plain_english": "The one trial we found doesn’t look good. People with IBS did no better on ginger than on a dummy pill. It’s too small to be the last word.",
+   "sources": [
+    {
+     "pmid": "24559811",
+     "doi": "10.1016/j.ctim.2013.12.015",
+     "title": "Is ginger effective for the treatment of irritable bowel syndrome? A double blind randomized controlled pilot trial.",
+     "first_author": "van Tilburg MA",
+     "year": 2014,
+     "journal": "Complement Ther Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were 57.1% responders to placebo, 46.7% to 1g and 33.3% to 2g of ginger.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24559811",
+     "doi": "10.1016/j.ctim.2013.12.015",
+     "title": "Is ginger effective for the treatment of irritable bowel syndrome? A double blind randomized controlled pilot trial.",
+     "first_author": "van Tilburg MA",
+     "year": 2014,
+     "journal": "Complement Ther Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "ginger is well tolerated but did not perform better than placebo",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: ginger AND irritable bowel syndrome",
+   "counter_sources": []
+  },
+  {
+   "id": "metabolic-rate",
+   "claim": "Metabolic Rate",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 5,
+   "studies_basis": "Counted by hand: 5 controlled trials that measured calories burned. 4 found nothing and 1 was split.",
+   "counted_trials": [
+    {
+     "pmid": "36058007",
+     "who": "Braga Tibaes 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "33487261",
+     "who": "Fagundes 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "23021155",
+     "who": "Gregersen 2013",
+     "result": "none"
+    },
+    {
+     "pmid": "21031618",
+     "who": "Black 2010",
+     "result": "none"
+    },
+    {
+     "pmid": "22538118",
+     "who": "Mansour 2012",
+     "result": "split"
+    }
+   ],
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Four of five trials found no change in calories burned, including the only long one.",
+   "safety_label": null,
+   "effect_number": "600 mg of extract a day for 3 months: no change in calories burned at rest, 66 women. Best single result: about 43 extra calories after a meal, 10 men.",
+   "real_life": "Even the best result is about half a banana’s worth of calories.",
+   "groups": [
+    {
+     "group": "Appetite",
+     "finding": "In the same 10-man study, people felt less hungry after a hot ginger drink. A bigger-meal study found no change in appetite."
+    }
+   ],
+   "dose": "400 mg of extract to 20 g of fresh ginger",
+   "duration": "One dose to 3 months",
+   "plain_english": "Ginger feels warming, but it doesn’t speed up your metabolism in any way that counts. Three months of a daily extract didn’t change how many calories women burned at rest.",
+   "sources": [
+    {
+     "pmid": "36058007",
+     "doi": "10.1016/j.nut.2022.111803",
+     "title": "Ginger supplementation does not increase energy expenditure in female adults.",
+     "first_author": "Braga Tibaes JR",
+     "year": 2022,
+     "journal": "Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Ginger extract consumption for 3 mo did not change the REE, anthropometric, and clinical data of female adults with excess adiposity.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33487261",
+     "doi": "10.1016/j.clnesp.2020.10.001",
+     "title": "Acute effects of dry extract of ginger on energy expenditure in eutrophic women: A randomized clinical trial.",
+     "first_author": "Fagundes GBP",
+     "year": 2021,
+     "journal": "Clin Nutr ESPEN",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "gingerol did not modify the acute TEF in healthy women",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23021155",
+     "doi": "10.1017/S0007114512001201",
+     "title": "Acute effects of mustard, horseradish, black pepper and ginger on energy expenditure, appetite, ad libitum energy intake and energy balance in human subjects.",
+     "first_author": "Gregersen NT",
+     "year": 2013,
+     "journal": "Br J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no reliable treatment effects on appetite, EI or energy balance were observed",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In 10 overweight men, a hot drink with 2 g of ginger raised calories burned after breakfast by about 43 a day, but not at rest.",
+   "counter_sources": [
+    {
+     "pmid": "22538118",
+     "doi": "10.1016/j.metabol.2012.03.016",
+     "title": "Ginger consumption enhances the thermic effect of food and promotes feelings of satiety without affecting metabolic and hormonal parameters in overweight men: a pilot study.",
+     "first_author": "Mansour MS",
+     "year": 2012,
+     "journal": "Metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was a significant effect of ginger on thermic effect of food (ginger vs control=42.7±21.4 kcal/d, P=.049) but the area under the curve was not different (P=.43).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "milk-supply",
+   "claim": "Milk Supply",
+   "type": "benefit",
+   "applies_to": "New mothers who are breastfeeding",
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 2,
+   "studies_basis": "Dilokthornsakul 2022: 2 randomized trials of ginger alone, one after vaginal births (helped) and one after C-sections (did not). Three more trials used herb mixes and are not counted.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Two small trials that disagree. The one that helped only did so for a few days.",
+   "safety_label": null,
+   "effect_number": "After vaginal birth: more milk than placebo on day 3, but not on day 7 (80 vs 112 mL in one hour of pumping, not a clear difference).",
+   "real_life": "Any boost seems to be gone within a week.",
+   "groups": [
+    {
+     "group": "After a vaginal birth",
+     "finding": "More milk on day 3, no difference by day 7."
+    },
+    {
+     "group": "After a C-section",
+     "finding": "No clear increase."
+    }
+   ],
+   "dose": "Dried ginger capsules",
+   "duration": "7 days after birth",
+   "plain_english": "There’s too little to go on. In one trial ginger gave new mothers more milk on day 3, but the difference was gone by day 7. If supply worries you, talk to your doctor or a lactation consultant first.",
+   "sources": [
+    {
+     "pmid": "33789272",
+     "doi": "10.1159/000515630",
+     "title": "Efficacy and Safety of Ginger regarding Human Milk Volume and Related Clinical Outcomes: A Systematic Review of Randomized Controlled Trials.",
+     "first_author": "Dilokthornsakul W",
+     "year": 2022,
+     "journal": "Complement Med Res",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "It failed to improve human milk volume in mothers with cesarian section (C-section).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27505611",
+     "doi": "10.1089/bfm.2016.0073",
+     "title": "The Effect of Ginger on Breast Milk Volume in the Early Postpartum Period: A Randomized, Double-Blind Controlled Trial.",
+     "first_author": "Paritakul P",
+     "year": 2016,
+     "journal": "Breastfeed Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the seventh day milk volume in the ginger group does not differ from the placebo group",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The day 3 increase was gone by day 7, and the C-section trial found no increase.",
+   "counter_sources": [
+    {
+     "pmid": "33789272",
+     "doi": "10.1159/000515630",
+     "title": "Efficacy and Safety of Ginger regarding Human Milk Volume and Related Clinical Outcomes: A Systematic Review of Randomized Controlled Trials.",
+     "first_author": "Dilokthornsakul W",
+     "year": 2022,
+     "journal": "Complement Med Res",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Ginger could be used to enhance human milk volume in mothers with vaginal births, but not in mothers with C-section.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "bleeding",
+   "claim": "Bleeding",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "worsens",
+   "studies": 6,
+   "studies_basis": "Counted by hand: 6 controlled trials that checked clotting or bleeding. 4 found no change, 1 slowed clotting, and 1 did so only after a single 10 g dose. Case reports are not counted: we found 4 published cases in people on blood thinners.",
+   "counted_trials": [
+    {
+     "pmid": "8119760",
+     "who": "Verma 1993, 5 g a day with butter",
+     "result": "worse"
+    },
+    {
+     "pmid": "9175175",
+     "who": "Bordia 1997, 4 g a day and one 10 g dose",
+     "result": "split"
+    },
+    {
+     "pmid": "8165628",
+     "who": "Lumb 1994, 2 g",
+     "result": "none"
+    },
+    {
+     "pmid": "8933126",
+     "who": "Janssen 1996, raw or stem ginger",
+     "result": "none"
+    },
+    {
+     "pmid": "15801937",
+     "who": "Jiang 2005, with one dose of warfarin",
+     "result": "none"
+    },
+    {
+     "pmid": "28877566",
+     "who": "Kocak 2018, after tonsil surgery",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Normal doses didn’t change clotting in most trials of healthy people. But 4 case reports describe trouble in people on blood thinners, and a survey of warfarin users links ginger to more bleeding.",
+   "safety_label": "Risky with blood thinners",
+   "effect_number": "Survey of 171 people on warfarin: 3.2 times the odds of reporting a bleed while using ginger (95% CI 2.42 to 4.24). One woman on a warfarin-type drug: INR, a blood clotting test, rose to 10 with nosebleeds.",
+   "real_life": "For most healthy people, ginger in food or 1 to 2 g a day isn’t likely to cause bleeding. On a blood thinner, the stakes are much higher.",
+   "groups": [
+    {
+     "group": "On warfarin or a similar drug",
+     "finding": "Don’t start it without your doctor or clinic."
+    },
+    {
+     "group": "On newer blood thinners",
+     "finding": "A man on rivaroxaban coughed up blood after drinking 3 liters of ginger tea a day. An 80-year-old man on dabigatran died from stomach bleeding after starting a boiled ginger and cinnamon mix."
+    },
+    {
+     "group": "Healthy adults",
+     "finding": "2 g of dried ginger didn’t change bleeding time. A single 10 g dose did slow clotting in people with heart disease."
+    },
+    {
+     "group": "After tonsil surgery",
+     "finding": "No extra bleeding in one trial."
+    }
+   ],
+   "dose": "Effects on clotting showed up at 5 to 10 g",
+   "duration": "One dose to 3 months",
+   "plain_english": "If you take a blood thinner, don’t add ginger supplements or drink a lot of ginger tea unless your doctor agrees. A few people have bled badly, and one died. If you’re healthy, normal doses didn’t change clotting in most trials. Having surgery soon? Tell your surgical team you take it.",
+   "sources": [
+    {
+     "pmid": "17723077",
+     "doi": "10.1592/phco.27.9.1237",
+     "title": "Risk of warfarin-related bleeding events and supratherapeutic international normalized ratios associated with complementary and alternative medicine: a longitudinal analysis.",
+     "first_author": "Shalansky S",
+     "year": 2007,
+     "journal": "Pharmacotherapy",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "ginger (OR 3.20, 95% CI 2.42-4.24)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "14742762",
+     "doi": "10.1345/aph.1D225",
+     "title": "Ginger-associated overanticoagulation by phenprocoumon.",
+     "first_author": "Krüth P",
+     "year": 2004,
+     "journal": "Ann Pharmacother",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "she developed an elevated INR up to 10 and epistaxis",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30881279",
+     "doi": null,
+     "title": "Increased Bleeding Risk in a Patient with Oral Anticoagulant Therapy and Concomitant Herbal Intake - A Case Report.",
+     "first_author": "Gressenberger P",
+     "year": 2019,
+     "journal": "EJIFCC",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "the patient reported a constant intake of three liters of home-brewn ginger tea per day in the last month",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31508385",
+     "doi": "10.12890/2019_001190",
+     "title": "Adding Herbal Products to Direct-Acting Oral Anticoagulants Can Be Fatal.",
+     "first_author": "Maadarani O",
+     "year": 2019,
+     "journal": "Eur J Case Rep Intern Med",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The interaction of ginger and cinnamon with dabigatran led to fatal bleeding.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31281366",
+     "doi": "10.1155/2019/8784029",
+     "title": "Effects of Oral Ginger Supplementation on the INR.",
+     "first_author": "Rubin D",
+     "year": 2019,
+     "journal": "Case Rep Med",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The literature has sparse recent information about the potential conflict between warfarin and ginger.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "9175175",
+     "doi": "10.1016/s0952-3278(97)90587-1",
+     "title": "Effect of ginger (Zingiber officinale Rosc.) and fenugreek (Trigonella foenumgraecum L.) on blood lipids, blood sugar and platelet aggregation in patients with coronary artery disease.",
+     "first_author": "Bordia A",
+     "year": 1997,
+     "journal": "Prostaglandins Leukot Essent Fatty Acids",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "a single dose of 10 g powdered ginger administered to CAD patients produced a significant reduction in platelet aggregation induced by the two agonists",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26488162",
+     "doi": "10.1371/journal.pone.0141119",
+     "title": "The Effect of Ginger (Zingiber officinale) on Platelet Aggregation: A Systematic Literature Review.",
+     "first_author": "Marx W",
+     "year": 2015,
+     "journal": "PLoS One",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "the evidence is equivocal with multiple limitations, particularly within the clinical data, which prevents firm recommendations being made",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In healthy people, ginger didn’t change how warfarin works, and 2 g didn’t affect bleeding time.",
+   "counter_sources": [
+    {
+     "pmid": "15801937",
+     "doi": "10.1111/j.1365-2125.2005.02322.x",
+     "title": "Effect of ginkgo and ginger on the pharmacokinetics and pharmacodynamics of warfarin in healthy subjects.",
+     "first_author": "Jiang X",
+     "year": 2005,
+     "journal": "Br J Clin Pharmacol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Ginkgo and ginger at recommended doses do not significantly affect clotting status, the pharmacokinetics or pharmacodynamics of warfarin in healthy subjects.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "8165628",
+     "doi": null,
+     "title": "Effect of dried ginger on human platelet function.",
+     "first_author": "Lumb AB",
+     "year": 1994,
+     "journal": "Thromb Haemost",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no differences between ginger and placebo in any of the variables measured.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28877566",
+     "doi": "10.21053/ceo.2017.00374",
+     "title": "Is Ginger Effective in Reducing Post-tonsillectomy Morbidity? A Prospective Randomised Clinical Trial.",
+     "first_author": "Koçak İ",
+     "year": 2018,
+     "journal": "Clin Exp Otorhinolaryngol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "It did not result in postoperative bleeding or any other complications.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "About 1 g (1,000 mg) of dried ginger powder a day, split into 2 to 4 doses, is the best-tested amount for nausea. For period pain, trials used 750 to 2,000 mg a day. Extracts are stronger, so follow the label and don’t swap them gram for gram. More didn’t work better for morning sickness.",
+  "timing": "For cramps, take it for the first 3 to 4 days of your period. Surgery trials gave it about an hour before, but only do that if your surgical team says so. For soreness, trials that worked used it daily for 11 days or more.",
+  "with_food": "We didn’t find a trial that compared taking it with and without food.",
+  "sources": [
+   {
+    "pmid": "24642205",
+    "doi": "10.1186/1475-2891-13-20",
+    "title": "A systematic review and meta-analysis of the effect and safety of ginger in the treatment of pregnancy-associated nausea and vomiting.",
+    "first_author": "Viljoen E",
+    "year": 2014,
+    "journal": "Nutr J",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "Most studies provided 1000 mg of ginger powder for a period of 4 days to women",
+    "funding_or_coi": "The authors say they have no competing interests."
+   },
+   {
+    "pmid": "24642205",
+    "doi": "10.1186/1475-2891-13-20",
+    "title": "A systematic review and meta-analysis of the effect and safety of ginger in the treatment of pregnancy-associated nausea and vomiting.",
+    "first_author": "Viljoen E",
+    "year": 2014,
+    "journal": "Nutr J",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "Subgroup analyses seemed to favor the lower daily dosage of <1500 mg ginger for nausea relief.",
+    "funding_or_coi": "The authors say they have no competing interests."
+   },
+   {
+    "pmid": "26177393",
+    "doi": "10.1111/pme.12853",
+    "title": "Efficacy of Ginger for Alleviating the Symptoms of Primary Dysmenorrhea: A Systematic Review and Meta-analysis of Randomized Clinical Trials.",
+    "first_author": "Daily JW",
+    "year": 2015,
+    "journal": "Pain Med",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "effectiveness of 750-2000 mg ginger powder during the first 3-4 days of menstrual cycle for primary dysmenorrhea",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "12757064",
+    "doi": null,
+    "title": "The efficacy of ginger in prevention of post-operative nausea and vomiting after outpatient gynecological laparoscopy.",
+    "first_author": "Pongrojpaw D",
+    "year": 2003,
+    "journal": "J Med Assoc Thai",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "2 capsules of ginger (1 capsule contain 0.5 g of ginger powder) 1 h before the procedure",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "35147170",
+    "doi": "10.1093/ajcn/nqac035",
+    "title": "Orally consumed ginger and human health: an umbrella review.",
+    "first_author": "Crichton M",
+    "year": 2022,
+    "journal": "Am J Clin Nutr",
+    "type": "umbrella review",
+    "read": "abstract",
+    "finding_quote": "dosage of 0.5-3 g/d in capsule form administered for up to 3 mo was consistently reported as effective",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Dried powder capsules",
+   "what_we_know": "The form most trials used, and the best pick for nausea or cramps. Strength varies a lot: in a test of 10 store-bought brands, one active compound ranged from none to 9.43 mg per gram. Look for a brand tested by an outside lab.",
+   "sources": [
+    {
+     "pmid": "16738161",
+     "doi": "10.1097/01.AOG.0000217697.33787.8c",
+     "title": "Variation in concentration and labeling of ginger root dietary supplements.",
+     "first_author": "Schwertner HA",
+     "year": 2006,
+     "journal": "Obstet Gynecol",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The 6-gingerol concentration of the ginger powder dietary supplements ranged from 0.0 to 9.43 mg/g",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Concentrated extracts",
+   "what_we_know": "Small doses, often 100 to 600 mg a day, made to hold a set amount of the active compounds. Each brand is different, so a result for one doesn’t carry over to another.",
+   "sources": [
+    {
+     "pmid": "40732990",
+     "doi": "10.3390/nu17142365",
+     "title": "Effects of Ginger Supplementation on Markers of Inflammation and Functional Capacity in Individuals with Mild to Moderate Joint Pain.",
+     "first_author": "Broeckel J",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "125 mg/d of a placebo or ginger (standardized to contain 10% total gingerols and no more than 3% total shogaols) for 58 days",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31398997",
+     "doi": "10.1177/0333102419869319",
+     "title": "Double-blind placebo-controlled randomized clinical trial of ginger (Zingiber officinale Rosc.) in the prophylactic treatment of migraine.",
+     "first_author": "Martins LB",
+     "year": 2020,
+     "journal": "Cephalalgia",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "200 mg of dry extract of ginger (5% active ingredient)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Steamed ginger extract",
+   "what_we_know": "A Korean extract taken at 480 mg a day for 12 weeks. It helped indigestion and mild knee arthritis in single trials, but we haven’t seen it tested for nausea.",
+   "sources": [
+    {
+     "pmid": "39212491",
+     "doi": "10.1039/d4fo01640h",
+     "title": "Effectiveness and safety of steamed ginger extract on mild osteoarthritis: a randomized, double-blind, placebo-controlled clinical trial.",
+     "first_author": "Baek HI",
+     "year": 2024,
+     "journal": "Food Funct",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "pain visual analog scale (VAS) Korean-Western Ontario and McMaster University Osteoarthritis Index (K-WOMAC; total scores, sub-scores) and patient global assessment (PGA) were found to be decreased",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40878144",
+     "doi": "10.1039/d5fo01172h",
+     "title": "Efficacy and safety of steamed ginger extract for gastric health: a randomized, double-blind, placebo-controlled multi-center clinical trial.",
+     "first_author": "Baek HI",
+     "year": 2025,
+     "journal": "Food Funct",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "GGE03 has the potential to be used as a health functional food for improving gastric health",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Fresh ginger and food",
+   "what_we_know": "Fine for flavor, and hard to measure as a dose. Eating 15 g of raw ginger a day for 2 weeks didn’t affect clotting in healthy people. Raw and heated ginger worked equally well for sore muscles.",
+   "sources": [
+    {
+     "pmid": "8933126",
+     "doi": null,
+     "title": "Consumption of ginger (Zingiber officinale roscoe) does not affect ex vivo platelet thromboxane production in humans.",
+     "first_author": "Janssen PL",
+     "year": 1996,
+     "journal": "Eur J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Subjects consumed 15 g of raw ginger root, 40 g of cooked stem ginger, or placebo daily for two weeks.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20418184",
+     "doi": "10.1016/j.jpain.2009.12.013",
+     "title": "Ginger (Zingiber officinale) reduces muscle pain caused by eccentric exercise.",
+     "first_author": "Black CD",
+     "year": 2010,
+     "journal": "J Pain",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "this effect was not enhanced by heat treating the ginger",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Ginger tea",
+   "what_we_know": "You can’t tell how much you’re getting. A cup is not a problem for most people, but liters a day is a lot: one man on a blood thinner coughed up blood after a month of 3 liters a day.",
+   "sources": [
+    {
+     "pmid": "30881279",
+     "doi": null,
+     "title": "Increased Bleeding Risk in a Patient with Oral Anticoagulant Therapy and Concomitant Herbal Intake - A Case Report.",
+     "first_author": "Gressenberger P",
+     "year": 2019,
+     "journal": "EJIFCC",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "the patient reported a constant intake of three liters of home-brewn ginger tea per day in the last month",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Ginger shots",
+   "what_we_know": "Two small shots a day held the juice of 53 g of ginger in one trial. Four weeks of them didn’t make trained cyclists any faster or less sore.",
+   "sources": [
+    {
+     "pmid": "42043058",
+     "doi": "10.3390/sports14040126",
+     "title": "The Influence of Ginger Supplementation on Cycling Performance.",
+     "first_author": "Kurtz JA",
+     "year": 2026,
+     "journal": "Sports (Basel)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "contained 53 g juiced ginger in lemon juice",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Blends",
+   "what_we_know": "Ginger is often mixed with galangal, artichoke, feverfew or turmeric. If a blend works, you can’t tell which part did it, so we don’t count those trials here.",
+   "sources": [
+    {
+     "pmid": "30411974",
+     "doi": "10.1089/bfm.2018.0159",
+     "title": "Effects of Fenugreek, Ginger, and Turmeric Supplementation on Human Milk Volume and Nutrient Content in Breastfeeding Mothers: A Randomized Double-Blind Controlled Trial.",
+     "first_author": "Bumrungpert A",
+     "year": 2018,
+     "journal": "Breastfeed Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "mixed herbal supplementation, including fenugreek, ginger, and turmeric",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "We found no official limit. Most trials stayed between 0.5 and 3 g a day for up to 3 months. A single 10 g dose slowed clotting in people with heart disease, so don’t go above 3 g without a doctor.",
+  "side_effects": "Mostly mild. Heartburn is the one to expect. A review of 109 trials also lists belly pain, bloating, gas and, now and then, nausea or diarrhea. In an 8-week study of people with indigestion, about 13 in 100 had heartburn and 11 in 100 had diarrhea.",
+  "interactions": "Blood thinners (warfarin, phenprocoumon, rivaroxaban, dabigatran): bleeding has been reported, once fatal. Nifedipine, a blood pressure drug: ginger added to its effect on clotting. Crizotinib, a cancer drug: one serious interaction has been published. Diabetes and blood pressure medicine: ginger may lower both a little, so tell your doctor.",
+  "talk_to_clinician_first": "Ask first if you take a blood thinner, have surgery coming up, take diabetes or blood pressure medicine, or are being treated for cancer. Pregnant: ask your doctor or midwife before you take capsules. A Norwegian study of 68,522 women, 1,020 of them ginger users, found no added risk of birth defects or stillbirth, but doses weren’t controlled. Get emergency help if you throw up blood or your stool turns black.",
+  "sources": [
+   {
+    "pmid": "35147170",
+    "doi": "10.1093/ajcn/nqac035",
+    "title": "Orally consumed ginger and human health: an umbrella review.",
+    "first_author": "Crichton M",
+    "year": 2022,
+    "journal": "Am J Clin Nutr",
+    "type": "umbrella review",
+    "read": "abstract",
+    "finding_quote": "dosage of 0.5-3 g/d in capsule form administered for up to 3 mo was consistently reported as effective",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "9175175",
+    "doi": "10.1016/s0952-3278(97)90587-1",
+    "title": "Effect of ginger (Zingiber officinale Rosc.) and fenugreek (Trigonella foenumgraecum L.) on blood lipids, blood sugar and platelet aggregation in patients with coronary artery disease.",
+    "first_author": "Bordia A",
+    "year": 1997,
+    "journal": "Prostaglandins Leukot Essent Fatty Acids",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "a single dose of 10 g powdered ginger administered to CAD patients produced a significant reduction in platelet aggregation induced by the two agonists",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "31935866",
+    "doi": "10.3390/nu12010157",
+    "title": "Ginger on Human Health: A Comprehensive Systematic Review of 109 Randomized Controlled Trials",
+    "first_author": "Anh NH",
+    "year": 2020,
+    "journal": "Nutrients",
+    "type": "systematic review",
+    "read": "full_text",
+    "finding_quote": "Other GI symptoms included abdominal pain, bloating, gas, and epigastric distress.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "31935866",
+    "doi": "10.3390/nu12010157",
+    "title": "Ginger on Human Health: A Comprehensive Systematic Review of 109 Randomized Controlled Trials",
+    "first_author": "Anh NH",
+    "year": 2020,
+    "journal": "Nutrients",
+    "type": "systematic review",
+    "read": "full_text",
+    "finding_quote": "Heartburn, a general symptom of gastroesophageal reflux disease, was reported in sixteen studies.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40474983",
+    "doi": "10.1016/j.curtheres.2025.100792",
+    "title": "Evaluation of Adverse Effects and Tolerability of Dietary Ginger Supplementation in Patients With Functional Dyspepsia.",
+    "first_author": "Aregawi LG",
+    "year": 2025,
+    "journal": "Curr Ther Res Clin Exp",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "mild and transient adverse effects reported, including bloating (14.9%), heartburn (12.8%), and diarrhea (10.6%)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "31508385",
+    "doi": "10.12890/2019_001190",
+    "title": "Adding Herbal Products to Direct-Acting Oral Anticoagulants Can Be Fatal.",
+    "first_author": "Maadarani O",
+    "year": 2019,
+    "journal": "Eur J Case Rep Intern Med",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "presented with a 1-day history of haematemesis and black stool",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "14742762",
+    "doi": "10.1345/aph.1D225",
+    "title": "Ginger-associated overanticoagulation by phenprocoumon.",
+    "first_author": "Krüth P",
+    "year": 2004,
+    "journal": "Ann Pharmacother",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "the adverse drug event as a result of the phenprocoumon and ginger interaction was probable",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "16883626",
+    "doi": "10.1142/S0192415X06004089",
+    "title": "Synergistic effect of ginger and nifedipine on human platelet aggregation: a study in hypertensive patients and normal volunteers.",
+    "first_author": "Young HY",
+    "year": 2006,
+    "journal": "Am J Chin Med",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Either aspirin or ginger could potentiate the anti-platelet aggregation effect of nifedipine in normal volunteer and hypertensive patients.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "30701569",
+    "doi": "10.1111/bcp.13862",
+    "title": "Pharmacokinetic herb-drug interaction between ginger and crizotinib.",
+    "first_author": "Revol B",
+    "year": 2020,
+    "journal": "Br J Clin Pharmacol",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "the first case of interaction between ginger and anticancer drug, with serious consequences for the patient",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "22706624",
+    "doi": "10.1007/s00228-012-1331-5",
+    "title": "Safety of ginger use in pregnancy: results from a large population-based cohort study.",
+    "first_author": "Heitmann K",
+    "year": 2013,
+    "journal": "Eur J Clin Pharmacol",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "The use of ginger during pregnancy was not associated with any increased risk of congenital malformations.",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "It works for car and sea sickness",
+   "reality": "Mostly not. Only 1 of 5 placebo trials clearly cut nausea from motion. A test at sea found less vomiting, but no clear drop in nausea.",
+   "sources": [
+    {
+     "pmid": "2062873",
+     "doi": "10.1159/000138781",
+     "title": "Effects of ginger on motion sickness susceptibility and gastric function.",
+     "first_author": "Stewart JJ",
+     "year": 1991,
+     "journal": "Pharmacology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "provided no protection against motion sickness",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "3277342",
+     "doi": "10.3109/00016488809119444",
+     "title": "Ginger root against seasickness. A controlled trial on the open sea.",
+     "first_author": "Grøntved A",
+     "year": 1988,
+     "journal": "Acta Otolaryngol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Ginger root reduced the tendency to vomiting and cold sweating significantly better than placebo did",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It burns fat",
+   "reality": "No. The largest review found no clear change in weight, and 3 months of a daily extract didn’t raise calories burned at rest.",
+   "sources": [
+    {
+     "pmid": "41101746",
+     "doi": "10.1016/j.ctim.2025.103260",
+     "title": "Impact of ginger supplementation on obesity indices and Adipokine profiles in adults: A GRADE-based systematic review and dose-response meta-analysis of randomized controlled trials.",
+     "first_author": "Rjabi S",
+     "year": 2025,
+     "journal": "Complement Ther Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Ginger supplementation does not seem effective in improving major measurements/indices of weight, including body weight and BMI.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36058007",
+     "doi": "10.1016/j.nut.2022.111803",
+     "title": "Ginger supplementation does not increase energy expenditure in female adults.",
+     "first_author": "Braga Tibaes JR",
+     "year": 2022,
+     "journal": "Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Ginger extract consumption for 3 mo did not change the REE",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It’s natural, so it’s safe with any medicine",
+   "reality": "Not with blood thinners. People have bled badly after adding ginger, and one man died after starting a ginger and cinnamon drink.",
+   "sources": [
+    {
+     "pmid": "31508385",
+     "doi": "10.12890/2019_001190",
+     "title": "Adding Herbal Products to Direct-Acting Oral Anticoagulants Can Be Fatal.",
+     "first_author": "Maadarani O",
+     "year": 2019,
+     "journal": "Eur J Case Rep Intern Med",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Combining herbal products (ginger and cinnamon) with DOACs can be fatal.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It’s as strong as ibuprofen",
+   "reality": "Not proven. For cramps, small trials found no difference between them. For arthritis, ibuprofen did better.",
+   "sources": [
+    {
+     "pmid": "38770631",
+     "doi": "10.1089/jicm.2023.0799",
+     "title": "Ginger for Pain Management in Primary Dysmenorrhea: A Systematic Review and Meta-Analysis.",
+     "first_author": "Moshfeghinia R",
+     "year": 2024,
+     "journal": "J Integr Complement Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "There were no differences between ginger and nonsteroidal anti-inflammatory drugs (NSAIDs)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10607493",
+     "doi": "10.1053/joca.1999.0264",
+     "title": "A randomized, placebo-controlled, cross-over study of ginger extracts and ibuprofen in osteoarthritis.",
+     "first_author": "Bliddal H",
+     "year": 2000,
+     "journal": "Osteoarthritis Cartilage",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Ibuprofen>ginger extract>placebo was found for visual analogue scale of pain",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Ginger ale does the same thing",
+   "reality": "Don’t count on it. In one trial, ginger ale with less than 2% ginger extract was used as the dummy drink.",
+   "sources": [
+    {
+     "pmid": "42043058",
+     "doi": "10.3390/sports14040126",
+     "title": "The Influence of Ginger Supplementation on Cycling Performance.",
+     "first_author": "Kurtz JA",
+     "year": 2026,
+     "journal": "Sports (Basel)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The placebo was ginger ale matched for carbohydrate and energy content, containing <2% ginger extract.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "More is better",
+   "reality": "Not for morning sickness. Under 1.5 g a day seemed to work at least as well as more, though that rests on only a few trials. Very large doses can slow clotting.",
+   "sources": [
+    {
+     "pmid": "24642205",
+     "doi": "10.1186/1475-2891-13-20",
+     "title": "A systematic review and meta-analysis of the effect and safety of ginger in the treatment of pregnancy-associated nausea and vomiting.",
+     "first_author": "Viljoen E",
+     "year": 2014,
+     "journal": "Nutr J",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Subgroup analyses seemed to favor the lower daily dosage of <1500 mg ginger for nausea relief.",
+     "funding_or_coi": "The authors say they have no competing interests."
+    }
+   ]
+  },
+  {
+   "claim": "It can replace diabetes medicine",
+   "reality": "No. It may lower blood sugar a little in type 2 diabetes, but reviews disagree and the authors say it shouldn’t replace treatment.",
+   "sources": [
+    {
+     "pmid": "43114039",
+     "doi": "10.1177/27683605261510801",
+     "title": "Effects of Ginger (Zingiber officinale) Supplementation on Glycemic Control and Lipid Profile in Adults with Type 2 Diabetes Mellitus: A Systematic Review and Meta-Analysis of Randomized Clinical Trials.",
+     "first_author": "Zhang W",
+     "year": 2026,
+     "journal": "J Integr Complement Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "ginger should not replace established diabetes care",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [],
+ "unsure": [
+  "SAFETY: gallstones. NCCIH’s travel health page tells people with gallstone disease to avoid ginger. The page could only be seen as a web search extract (the site is blocked here) and no indexed source was opened, so it is not on the page. Decide whether to add it.",
+  "SAFETY: pregnancy. Official bodies differ. NCCIH says ginger may be safe in pregnancy, the EMA public summary lists pregnancy and breastfeeding as reasons not to use it, and the UK advises supplements only after asking a pharmacist or doctor. All were read as search extracts only. The page says to ask first.",
+  "Body Weight could be read as small with low consistency (C), because Rafieipour 2024 found -1.52 kg. We went with none because the largest review and two others found no clear change.",
+  "Migraines: one benefit for attacks and one null for prevention could also be called mixed (C).",
+  "Nausea: judged on pregnancy and surgery alone it would be moderate. Chemo and travel pull it to small.",
+  "Negi 2026 (period pain) is described as a crossover but analyzed as three groups of 128, which the paper does not explain.",
+  "Joint Pain: Naderi 2016 and Mozaffari-Khosravi 2016 are the same 120 people with knee arthritis and report only blood markers, so they are not counted."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "ginger AND nausea AND (randomized OR placebo), by cause: pregnancy, postoperative, chemotherapy, motion sickness",
+   "results": "Reference lists of the 2014 to 2026 reviews checked. 60 trials counted."
+  },
+  {
+   "tool": "PubMed",
+   "query": "Zingiber AND randomized AND (nausea OR vomiting) AND placebo",
+   "results": "78 records, all titles read, no uncounted trial of ginger by mouth."
+  },
+  {
+   "tool": "PubMed",
+   "query": "ginger AND dysmenorrhea AND (randomized OR placebo)",
+   "results": "6 placebo trials, 4 against active treatments or exercise."
+  },
+  {
+   "tool": "PubMed",
+   "query": "ginger AND (osteoarthritis OR joint pain OR dyspepsia OR irritable bowel OR migraine OR muscle soreness OR exercise)",
+   "results": "Trials counted per row."
+  },
+  {
+   "tool": "PubMed",
+   "query": "ginger AND meta-analysis AND (glucose OR lipids OR blood pressure OR body weight OR CRP)",
+   "results": "Reviews from 2015 to 2026 compared per row."
+  },
+  {
+   "tool": "PubMed",
+   "query": "ginger AND (platelet aggregation OR coagulation OR bleeding time) AND (randomized OR placebo)",
+   "results": "16 records. 6 controlled trials counted."
+  },
+  {
+   "tool": "PubMed",
+   "query": "ginger AND (breast milk OR lactation OR breastfeeding) AND (randomized OR placebo)",
+   "results": "18 records. 2 trials of ginger alone, through one review."
+  },
+  {
+   "tool": "Retraction Watch file",
+   "query": "ginger",
+   "results": "One retracted trial (Al-Rawaf 2019) found and not used."
+  },
+  {
+   "tool": "WebSearch",
+   "query": "NCCIH ginger; EMA ginger monograph; NHS ginger pregnancy; LiverTox ginger",
+   "results": "Official pages seen as search extracts only."
+  }
+ ]
+}
