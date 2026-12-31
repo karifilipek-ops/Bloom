@@ -297,6 +297,54 @@
    "confirms": true,
    "note": "Supplements never tested; spirulina and chlorella both taken",
    "for": "Heavy Metals"
+  },
+  {
+   "pmid": "37701187",
+   "doi": "10.1002/fsn3.3479",
+   "how": "full_text",
+   "confirms": true,
+   "note": "Table 4: lean mass -0.27 kg (-0.92 to 0.37), p = .49",
+   "for": "Muscle Mass"
+  },
+  {
+   "pmid": "39259404",
+   "doi": "10.1007/s42000-024-00595-2",
+   "how": "abstract",
+   "confirms": true,
+   "note": "60 men, 4 groups of 15, single-blind. With training beat all other groups; alone, only a drop from the start",
+   "for": "Appetite"
+  },
+  {
+   "pmid": "26888417",
+   "doi": "10.3109/09637486.2016.1144719",
+   "how": "abstract",
+   "confirms": true,
+   "note": "Math test better at 4 hours and 8 weeks, no figures given",
+   "for": "Cognition"
+  },
+  {
+   "pmid": "37263369",
+   "doi": "10.1016/j.phrs.2023.106802",
+   "how": "abstract",
+   "confirms": true,
+   "note": "20 trials, 1,076 people; LDL and triglycerides SMD -0.6, HDL 0.3",
+   "for": "LDL, HDL, Triglycerides"
+  },
+  {
+   "pmid": "37778464",
+   "doi": "10.1016/j.phrs.2023.106944",
+   "how": "abstract",
+   "confirms": true,
+   "note": "High certainty for weight, -1.77 kg (-2.77 to -0.78)",
+   "for": "Body Weight"
+  },
+  {
+   "pmid": "26813468",
+   "doi": null,
+   "how": "abstract",
+   "confirms": true,
+   "note": "40 people enrolled, though Lak 2025, Fu 2025 and Machowiec 2021 list 80",
+   "for": "Body Weight"
   }
  ],
  "changes": [
@@ -845,7 +893,7 @@
   {
    "id": "c10",
    "verdict": "refused",
-   "why": "The Rahnama count isn't used any more. Fu gives a count per blood fat: 10 randomized.",
+   "why": "Rahnama isn't used for the count: Fu gives one per blood fat, 10 randomized. Rahnama is now cited for its pooled result.",
    "evidence_pmids": [
     "40655486"
    ]
@@ -908,9 +956,10 @@
   },
   {
    "id": "Cognition",
-   "verdict": "refused",
-   "why": "D stays. Three of four found nothing overall (Choi's total: +1.58 vs +1.49), and Tamtaji's gain is under 1 point of 30.",
+   "verdict": "partly",
+   "why": "Johnson 2016 added later: 2 of 5 beat placebo, 3 found nothing. The rubric leans to mixed and a C. The letter was left at D for the coordinator to settle.",
    "evidence_pmids": [
+    "26888417",
     "36145090",
     "36861852",
     "43200976",
@@ -949,6 +998,50 @@
    "why": "My own finding: the page didn't say Karizi saw the 3-month average fall by 1.43 points, or give the big review's -5.51 mg/dL. Both are in now. C holds.",
    "evidence_pmids": [
     "36598187",
+    "40953712"
+   ]
+  },
+  {
+   "id": "late-muscle-mass",
+   "verdict": "confirmed",
+   "why": "Rezaiyan 2023 counts: randomized, placebo, lean mass measured. Now 6: 1 benefit, 1 split, 3 null, 1 worse. C holds.",
+   "evidence_pmids": [
+    "37701187"
+   ]
+  },
+  {
+   "id": "late-appetite",
+   "verdict": "partly",
+   "why": "Hossein 2025 counts, but as split: it beat placebo only on top of training. Now 4. C holds.",
+   "evidence_pmids": [
+    "39259404"
+   ]
+  },
+  {
+   "id": "late-rahnama",
+   "verdict": "confirmed",
+   "why": "Cited in LDL, HDL and Triglycerides. No mg/dL and no count per blood fat in the abstract.",
+   "evidence_pmids": [
+    "37263369"
+   ]
+  },
+  {
+   "id": "late-weight-certainty",
+   "verdict": "confirmed",
+   "why": "Three reviews rate certainty high. Lak lists Miczke as 80 people, the trial had 40. C holds on low consistency.",
+   "evidence_pmids": [
+    "40953712",
+    "40528207",
+    "37778464",
+    "26813468"
+   ]
+  },
+  {
+   "id": "late-ldl-consistency",
+   "verdict": "partly",
+   "why": "Fu rates LDL moderate, now on the page. By the rubric both LDL and Triglycerides are moderate consistency, which makes LDL a B. Not changed: for the coordinator.",
+   "evidence_pmids": [
+    "40655486",
     "40953712"
    ]
   }

@@ -20,7 +20,7 @@
    "quality": "some_concerns",
    "grade": "A",
    "grade_override": null,
-   "grade_reason": "Eleven controlled trials in children, adults and pregnant women all found more iodine in the urine within weeks, at daily doses from 80 mcg up to 2,000 mcg, and in one trial from a single 400 mg capsule of iodized oil. This is the one thing iodine pills do reliably. It measures what you swallowed, not how you feel.",
+   "grade_reason": "Eleven controlled trials in children, adults and pregnant women all found more iodine in the urine within weeks, at daily doses from 75 mcg up to 2,000 mcg, and in one trial from a single 400 mg capsule of iodized oil. This is the one thing iodine pills do reliably. It measures what you swallowed, not how you feel.",
    "safety_label": null,
    "effect_number": "Urinary iodine 168 vs 79 mcg/L after 24 weeks on 150 mcg a day (p<0.001). In adults with goiter on 200 mcg a day, 213 vs 33 mcg per 24 hours.",
    "real_life": "Within a few weeks your urine shows the extra iodine. The same test is how iodine is judged across a whole town or country, but a single sample cannot place one person: in one study it took about ten separate urine samples to pin down one woman's iodine status.",
@@ -38,7 +38,7 @@
      "finding": "Four trials in mildly short pregnant women raised urine iodine. In the Swedish trial the supplemented group reached a median of 139 mcg/L, just under the 150 recommended in pregnancy."
     }
    ],
-   "dose": "80 to 2,000 mcg a day, or a single 400 mg capsule of iodized oil",
+   "dose": "75 to 2,000 mcg a day, or a single 400 mg capsule of iodized oil",
    "duration": "4 weeks to 12 months",
    "plain_english": "Iodine pills put more iodine in your urine. Every controlled trial we counted found that, in children, adults, breastfeeding mothers and pregnant women alike. It is a sign the pill went in, not a sign anything got better. Buy it to fix a shortage, not to raise a number.",
    "sources": [
@@ -1004,7 +1004,7 @@
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Nobody has run a weight-loss trial of iodine in adults. The only weight data come from three trials in children in low-iodine areas, where weight ended up the same as placebo, and the review rates even that as low quality.",
+   "grade_reason": "We found no weight-loss trial of iodine in adults. The only weight data come from three trials in children in low-iodine areas, where weight ended up the same as placebo, and the review rates even that as low quality.",
    "safety_label": null,
    "effect_number": "Children weighed 0.4 lb less than placebo (0.2 kg), anywhere from 4 lb lighter to 3 lb heavier.",
    "real_life": "The gap between iodine and placebo in those trials was under half a pound, smaller than a day of normal fluctuation on the scale. Iodine only changes your metabolism if a shortage was slowing your thyroid, and that is a diagnosis, not a guess.",
@@ -2309,7 +2309,7 @@
   },
   {
    "claim": "\"Everyone is iodine deficient, because the soil is depleted.\"",
-   "reality": "Who is short of iodine depends on where you live and what you eat. The trials that found a benefit were run in places with genuine shortage, such as Albania, Bangladesh and parts of New Zealand, in people whose urine tests confirmed it. The test is cheap and the answer is personal, so get it rather than assume.",
+   "reality": "Who is short of iodine depends on where you live and what you eat. The general US population has tested as having enough since 2000. Pregnant women are the exception: recent national surveys put their median below the pregnancy target, and the main reason given is that people drink less milk. The trials that found a benefit were run where shortage was real, such as Albania and parts of New Zealand, in people whose urine tests confirmed it, and no single test settles it for one person, so ask a doctor rather than assume.",
    "sources": [
     {
      "pmid": "26891118",
@@ -2346,6 +2346,108 @@
      "read": "abstract",
      "finding_quote": "Individuals with preexisting thyroid disease or those previously exposed to iodine deficiency may be more susceptible to thyroid disorders due to an increase in iodine intake, in some cases at intakes only slightly above physiological needs.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "21323596",
+     "doi": "10.1089/thy.2010.0077",
+     "title": "Iodine status of the U.S. population, National Health and Nutrition Examination Survey, 2005-2006 and 2007-2008.",
+     "first_author": "Caldwell KL",
+     "year": 2011,
+     "journal": "Thyroid",
+     "type": "observational",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "These findings affirm the stabilization of UI concentration and adequate iodine nutrition in the general U.S. population since 2000."
+    },
+    {
+     "pmid": "41398564",
+     "doi": "10.1186/s12884-025-08554-4",
+     "title": "Some subgroups of U.S. childbearing women are still at risk of iodine deficiency in the 21 st century: a cross-sectional analysis of NHANES 2001-2020.",
+     "first_author": "Cheng L",
+     "year": 2025,
+     "journal": "BMC Pregnancy and Childbirth",
+     "type": "observational",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "The median UIC for both pregnant and lactating women fell below the adequate range during 2007-2014 (138.6 µg/L and 70.6 µg/L, respectively) and 2015-2020 (142.8 µg/L and 100.7 µg/L, respectively)."
+    },
+    {
+     "pmid": "40096706",
+     "doi": "10.1093/nutrit/nuaf025",
+     "title": "Resurgence of Iodine Deficiency in the United States During Pregnancy: Potential Implications for Cognitive Development in Children.",
+     "first_author": "Daniel KS",
+     "year": 2025,
+     "journal": "Nutrition Reviews",
+     "type": "systematic review",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "The primary contributing factor to declining iodine status is dietary changes, specifically reduced milk consumption."
+    },
+    {
+     "pmid": "21918061",
+     "doi": "10.3945/jn.111.144071",
+     "title": "Ten repeat collections for urinary iodine from spot samples or 24-hour samples are needed to reliably estimate individual iodine status in women.",
+     "first_author": "Konig F",
+     "year": 2011,
+     "journal": "The Journal of Nutrition",
+     "type": "observational",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "In this population, 10 spot urine samples or 24-h urine samples were needed to assess individual iodine status with 20% precision."
+    }
+   ]
+  },
+  {
+   "claim": "\"Iodine pills protect you from radiation, so keep some in the cupboard.\"",
+   "reality": "The emergency tablets are a different product at a much bigger dose, in tens of milligrams, and they are taken only when the authorities say so and only for as long as they say. They block radioactive iodine from reaching the thyroid and do nothing about any other kind of radiation. A daily 150 mcg supplement is not a stand-in, and in older people the risk of tipping the thyroid can outweigh the benefit.",
+   "sources": [
+    {
+     "pmid": "11349833",
+     "doi": "10.1089/10507250152039082",
+     "title": "Iodine kinetics and effectiveness of stable iodine prophylaxis after intake of radioactive iodine: a review.",
+     "first_author": "Verger P",
+     "year": 2001,
+     "journal": "Thyroid",
+     "type": "systematic review",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "In adults with normal thyroid function, ingestion of 100 mg of iodide just before exposure to radioactive iodine blocks at least 95% of the thyroid dose."
+    },
+    {
+     "pmid": "38241789",
+     "doi": "10.1530/ETJ-23-0139",
+     "title": "Review of the PRIODAC project on thyroid protection from radioactive iodine by repeated iodine intake in individuals aged 12.",
+     "first_author": "Martin JC",
+     "year": 2024,
+     "journal": "European Thyroid Journal",
+     "type": "systematic review",
+     "read": "full_text",
+     "funding_or_coi": null,
+     "finding_quote": "a daily repetitive intake of the treatment up to 7 days unless otherwise instructed by the competent authorities"
+    },
+    {
+     "pmid": "38989660",
+     "doi": "10.1111/bcpt.14052",
+     "title": "Clinical and forensic aspects of potassium iodide: Suddenly in high demand across Europe due to fears of radiation poisoning from a nuclear attack in Ukraine.",
+     "first_author": "da Silva Lopes JP",
+     "year": 2024,
+     "journal": "Basic & Clinical Pharmacology & Toxicology",
+     "type": "systematic review",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "potassium iodide protects the thyroid from radioiodine and does not impact the body's absorption of other radioactive materials or defend against external radiation exposure"
+    },
+    {
+     "pmid": "11349833",
+     "doi": "10.1089/10507250152039082",
+     "title": "Iodine kinetics and effectiveness of stable iodine prophylaxis after intake of radioactive iodine: a review.",
+     "first_author": "Verger P",
+     "year": 2001,
+     "journal": "Thyroid",
+     "type": "systematic review",
+     "read": "abstract",
+     "funding_or_coi": null,
+     "finding_quote": "For the elderly, the benefits of KI may be lower than the risk of iodine-induced hyperthyroidism."
     }
    ]
   }
@@ -2358,23 +2460,31 @@
   {
    "name": "Breast Pain",
    "why": "Two randomized trials have given iodine for cyclic breast pain, which is a common reason people buy it. In 111 women, 3 to 6 mg a day of molecular iodine beat placebo on a pain scale, but the only author works for the company that makes it. A later trial of a formula with iodine, selenium and an oil found pain fell the same amount in both groups. The doses are far above the daily limit, so the row would need a safety note."
+  },
+  {
+   "name": "LDL Cholesterol",
+   "why": "One randomized placebo-controlled trial in 163 iodine-deficient overweight women had cholesterol as its main outcome: total cholesterol fell 11% in the women who started above 5 mmol/L, and 21.5% were still above that cutoff on iodine against 34.8% on placebo, while the fall in raised LDL itself was not significant. One trial in a deficient group makes it a D at most, and the site has no total cholesterol claim, so it would sit under LDL Cholesterol with a note that LDL itself did not move."
   }
  ],
  "unsure": [
-  "SAFETY: the NIH Office of Dietary Supplements iodine fact sheet refused to open from this session, so its list of medicine interactions could not be checked. The interactions here rest on case reports and trials only.",
-  "SAFETY: no trial we found tested iodine supplements against thyroid medicine, lithium or amiodarone, all of which affect the thyroid. Only a case series covering a high-iodine product and methimazole was available.",
-  "SAFETY: the FDA page on potassium iodide for radiation emergencies says a 130 mg tablet is only for a declared emergency and only blocks radioactive iodine, which is worth a myth entry, but the schema has no place for a source without a DOI or PMID, so it was left out.",
-  "Thyroid Function is graded D for no benefit, yet four of the six counted trials found the thyroid signal rising at higher doses. The rubric puts a harm above the usual dose in the safety row, so that is where it sits. A reviewer may want the row renamed or the grade argued.",
-  "The Iodine Levels count of 10 excludes Herter-Aeberli 2015, where the urine rise is reported within the iodine group only, and Soriguer 2011 and Antonangeli 2002, which compared doses with no placebo group.",
-  "The Goiter count of 4 is a floor. The 2026 Cochrane review pools 2 children's trials for goiter whose names its summary does not give, and its full text could not be opened.",
+  "SAFETY: the NIH Office of Dietary Supplements iodine fact sheet refused to open from this session, so its list of medicine interactions could not be checked. The interactions here rest on reviews, trials and case reports.",
+  "SAFETY: the sea moss page warns about losartan, lisinopril and spironolactone because sea moss itself carries potassium. We found no source showing that an iodine supplement raises potassium, so that warning is not repeated here. A search for potassium iodide and high potassium returned one case of rebound high potassium after treatment for thyrotoxic paralysis, which is not an interaction.",
+  "SAFETY: no trial has tested an iodine supplement against amiodarone, antithyroid drugs or lithium, and none is likely. The warnings here come from reviews describing the mechanism and from one case series, not from trials.",
+  "SAFETY: propylthiouracil was asked for by name, but no source we opened names it, so the interactions line says antithyroid pills such as methimazole.",
+  "SAFETY: no source we opened gives a US emergency dose of potassium iodide in milligrams with a DOI or PMID. The indexed reviews give 100 mg blocking at least 95% of the thyroid dose and a World Health Organization scheme in tens of milligrams, so the page gives the size in general terms.",
+  "Thyroid Function is graded D for no benefit, yet four of the seven counted trials found the thyroid signal rising at higher doses. The rubric puts a harm above the usual dose in the safety row, so that is where it sits. A reviewer may want the row renamed or the grade argued.",
+  "The Iodine Levels count of 11 is a floor. It leaves out Herter-Aeberli 2015, where the urine rise is reported within the iodine group only, Soriguer 2011 and Antonangeli 2002, which had no placebo group, and two trials of multi-nutrient supplements where iodine was not the only difference.",
+  "The Goiter count of 8 is still a floor. The 2026 Cochrane review pools 2 children's trials for goiter whose names its summary does not give, and its full text could not be opened.",
+  "Birth Outcomes counts the 5 trials the 2021 review pooled for birth size, which is why the effect reads as no effect rather than too little research. The 2 trials behind early birth and low birth weight are the smaller set, and the row says both.",
   "The PoppiE trial of prenatal iodine has a published protocol and a 2025 analysis plan but no results yet. It is the next trial likely to change the pregnancy rows.",
-  "Three of the four cognition trials that found nothing were in pregnancy, and the two that found gains gave iodine to the children themselves. Whether that is the reason for the split is a judgment, not a finding."
+  "Three of the four cognition trials that found nothing were in pregnancy, and the two that found gains gave iodine to the children themselves. Whether that is the reason for the split is a judgment, not a finding.",
+  "Farebrother 2018 on growth carries a published correction (Advances in Nutrition 2018;9(5):654) that we could not open. What we take from it comes from the abstract."
  ],
  "search_log": [
   {
    "tool": "PubMed",
    "query": "iodine supplementation AND (meta-analysis OR systematic review)",
-   "results": "82 hits; titles read; 12 reviews used"
+   "results": "82 hits; titles read; the reviews used are listed in the sources"
   },
   {
    "tool": "PubMed",
@@ -2409,7 +2519,7 @@
   {
    "tool": "PubMed",
    "query": "potassium iodide thyroid blocking radiation emergency",
-   "results": "no hits; the FDA page was read instead"
+   "results": "no hits for that phrasing; later searches found indexed reviews (PRIODAC 2024, Verger 2001, Reiners 2013, da Silva Lopes 2024), which are now cited"
   },
   {
    "tool": "PubMed",
@@ -2418,8 +2528,8 @@
   },
   {
    "tool": "Retraction Watch database",
-   "query": "iodine, plus each cited PMID",
-   "results": "no cited paper is retracted; Kumar 2018 and a withdrawn 2002 Cochrane review were excluded"
+   "query": "every cited PMID and DOI matched against the OriginalPaperPubMedID and OriginalPaperDOI columns",
+   "results": "no cited paper appears in the database. An earlier check searched titles only and proved nothing, so it was redone against the ID columns"
   },
   {
    "tool": "WebFetch",
@@ -2430,6 +2540,36 @@
    "tool": "WebFetch",
    "query": "NIH Office of Dietary Supplements iodine fact sheet; American Thyroid Association iodine page",
    "results": "both refused; one returned 403 and the other could not be reached"
+  },
+  {
+   "tool": "PubMed",
+   "query": "amiodarone thyroid; iodine excess hyperthyroidism; iodine-induced hypothyroidism; lithium thyroid disorders",
+   "results": "Ylli 2021, Roti 2001, Markou 2001, Braverman 2025, Gittoes 1995 and Lazarus 1998 used for the interactions"
+  },
+  {
+   "tool": "PubMed",
+   "query": "urinary iodine individual status repeat samples; thyroglobulin versus urinary iodine",
+   "results": "Konig 2011, Vejbjerg 2009 and Andersen 2017 used for the testing line"
+  },
+  {
+   "tool": "PubMed",
+   "query": "NHANES median urinary iodine United States; iodine deficiency pregnancy United States resurgence",
+   "results": "7 and 9 hits; Caldwell 2011, Lieberman 2025, Cheng 2025 and Daniel 2025 used"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(spironolactone OR ACE inhibitor OR hyperkalemia OR potassium) AND potassium iodide",
+   "results": "83 hits, all dermatology or thyroid storm; nothing showing an iodine supplement raises potassium"
+  },
+  {
+   "tool": "PubMed",
+   "query": "iodized oil goiter placebo trials; endemic goitre iodine thyroxine controlled",
+   "results": "Tonglet 1992, Koutras 1986, Hintze 1985 and the LISA nodule trial added to the Goiter row"
+  },
+  {
+   "tool": "PubMed",
+   "query": "propylthiouracil OR methimazole AND iodine excess Graves antithyroid drug",
+   "results": "3 hits; none names propylthiouracil with iodine, so it is left out of the interactions"
   }
  ]
 }

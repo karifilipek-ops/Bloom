@@ -20,9 +20,9 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Most reviews find a drop, but its size runs from about 8 to 41 mg/dL depending on the review. LDL fell in only 8 of 13 trials in overweight adults. The biggest review rates the proof as low quality, another found no clear change, and healthy people saw nothing.",
+   "grade_reason": "Most reviews find a drop, but it runs from about 8 to 41 mg/dL, and LDL fell in only 8 of 13 trials in overweight adults. The biggest review rates the proof as low, and another rates it as moderate. One more found no clear change, and healthy people saw nothing.",
    "safety_label": null,
-   "effect_number": "LDL -7.69 mg/dL (p < 0.001) in the 2025 review of 35 trials. An older review of 7 trials had -41.32 mg/dL. Fu 2025, 13 trials in overweight adults: SMD -0.71 (95% CI -1.13 to -0.29).",
+   "effect_number": "LDL -7.69 mg/dL (p < 0.001) in the 2025 review of 35 trials. An older review of 7 trials had -41.32 mg/dL. Fu 2025, 13 trials in overweight adults: SMD -0.71 (95% CI -1.13 to -0.29). Rahnama 2023, 20 trials and 1,076 people: SMD -0.6 (95% CI -0.9 to -0.2).",
    "real_life": "Picture an LDL of 140 going to about 132. That's a nudge, not a replacement for a statin.",
    "groups": [
     {
@@ -89,6 +89,18 @@
      "read": "abstract",
      "finding_quote": "This meta-analysis showed a significant effect of supplementation with Spirulina in reducing plasma concentrations of total cholesterol, LDL-C, triglycerides and elevating those of HDL-C.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "37263369",
+     "doi": "10.1016/j.phrs.2023.106802",
+     "title": "The effect of Spirulina supplementation on lipid profile: GRADE-assessed systematic review and dose-response meta-analysis of data from randomized controlled trials.",
+     "first_author": "Rahnama I",
+     "year": 2023,
+     "journal": "Pharmacological research",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "20 studies (with 23 arms and 1076 participants) indicated that Spirulina intervention significantly reduced LDL-C (SMD: -0.6, 95% CI: -0.9, -0.2, P<0.05)",
+     "funding_or_coi": null
     }
    ],
    "counter_evidence": "Another 2025 review, which pooled 6 spirulina trials, found no clear change in blood fats, and a 17-day trial in 35 healthy adults found none either.",
@@ -136,7 +148,7 @@
    "grade_override": null,
    "grade_reason": "Most reviews agree on a drop, and the biggest rates the proof as moderate. It isn't higher because the size runs from about 15 to 44 mg/dL depending on the review, one review rates the proof as low, another found no clear change, and healthy people saw nothing.",
    "safety_label": null,
-   "effect_number": "Triglycerides -14.75 mg/dL (p < 0.001) in the 2025 review of 35 trials. Fu 2025, 13 trials in overweight adults: SMD -0.64 (95% CI -1.00 to -0.28). An older review of 7 trials: -44.23 mg/dL (95% CI -50.22 to -38.24). Type 2 diabetes, 8 trials: -30.99 mg/dL (95% CI -45.20 to -16.77).",
+   "effect_number": "Triglycerides -14.75 mg/dL (p < 0.001) in the 2025 review of 35 trials. Fu 2025, 13 trials in overweight adults: SMD -0.64 (95% CI -1.00 to -0.28). An older review of 7 trials: -44.23 mg/dL (95% CI -50.22 to -38.24). Type 2 diabetes, 8 trials: -30.99 mg/dL (95% CI -45.20 to -16.77). Rahnama 2023, 20 trials and 1,076 people: SMD -0.6 (95% CI -0.9 to -0.2).",
    "real_life": "Someone at 180 might land near 165. People with diabetes tended to drop about twice as much.",
    "groups": [
     {
@@ -202,6 +214,18 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "This meta-analysis showed a significant effect of supplementation with Spirulina in reducing plasma concentrations of total cholesterol, LDL-C, triglycerides and elevating those of HDL-C.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37263369",
+     "doi": "10.1016/j.phrs.2023.106802",
+     "title": "The effect of Spirulina supplementation on lipid profile: GRADE-assessed systematic review and dose-response meta-analysis of data from randomized controlled trials.",
+     "first_author": "Rahnama I",
+     "year": 2023,
+     "journal": "Pharmacological research",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "TG (SMD: -0.6, 95% CI: -0.9, -0.2, P<0.05) levels",
      "funding_or_coi": null
     }
    ],
@@ -420,7 +444,7 @@
    "grade_override": null,
    "grade_reason": "The rise is real on paper but only about 2 mg/dL, which is too small to matter.",
    "safety_label": null,
-   "effect_number": "HDL +1.9 mg/dL (p < 0.001) in the 2025 review of 35 trials. Fu 2025, 13 trials in overweight adults: SMD 0.53 (95% CI 0.04 to 1.02).",
+   "effect_number": "HDL +1.9 mg/dL (p < 0.001) in the 2025 review of 35 trials. Fu 2025, 13 trials in overweight adults: SMD 0.53 (95% CI 0.04 to 1.02). Rahnama 2023, 20 trials and 1,076 people: SMD 0.3 (95% CI 0.0 to 0.6).",
    "real_life": "An HDL of 45 would become 47. That's inside the wobble of a normal blood test.",
    "groups": [
     {
@@ -459,6 +483,18 @@
      "read": "full_text",
      "finding_quote": "increasing high-density lipoprotein cholesterol (HDL-C; g = 0.53, 95% CI: 0.04 to 1.02)",
      "funding_or_coi": "Authors declare no conflicts of interest."
+    },
+    {
+     "pmid": "37263369",
+     "doi": "10.1016/j.phrs.2023.106802",
+     "title": "The effect of Spirulina supplementation on lipid profile: GRADE-assessed systematic review and dose-response meta-analysis of data from randomized controlled trials.",
+     "first_author": "Rahnama I",
+     "year": 2023,
+     "journal": "Pharmacological research",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "HDL-C levels were significantly increased (SMD: 0.3, 95% CI: 0.0, 0.6, P<0.05)",
+     "funding_or_coi": null
     }
    ],
    "counter_evidence": "A 17-day trial in 35 healthy adults found no change in blood fats.",
@@ -606,9 +642,9 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The average loss is about 2 pounds, and it isn't sturdy. Take out either of two trials and the loss is no longer clear. Without the strongest one, it shrinks to under a pound.",
+   "grade_reason": "Three reviews rate the proof as high, but the loss is only about 2 to 4 pounds and it isn't sturdy. In one of them, taking out either of two trials leaves no clear loss. That review also lists its strongest trial as 80 people, when the trial had 40.",
    "safety_label": null,
-   "effect_number": "-1.07 kg (95% CI -1.94 to -0.21), 649 people. 12 weeks or longer: -1.79 kg (-3.09 to -0.49). Under 12 weeks: -0.03 kg, no change. Without Miczke 2016: -0.41 kg (-0.88 to 0.05). Without Yousefi 2018: -0.90 kg (-1.80 to 0.00).",
+   "effect_number": "-1.07 kg (95% CI -1.94 to -0.21), 649 people. 12 weeks or longer: -1.79 kg (-3.09 to -0.49). Under 12 weeks: -0.03 kg, no change. Without Miczke 2016: -0.41 kg (-0.88 to 0.05). Without Yousefi 2018: -0.90 kg (-1.80 to 0.00). Shiri 2025: -1.78 kg (p = 0.003). Shahinfar 2023, adults with overweight or obesity: -1.77 kg (-2.77 to -0.78).",
    "real_life": "Three months of daily spirulina works out to around 2 to 4 pounds, on the generous side.",
    "groups": [
     {
@@ -649,7 +685,7 @@
      "journal": "Complementary therapies in medicine",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "reduced anthropometric indexes (weight; WMD: -1.78 kg; P = 0.003",
+     "finding_quote": "Based on GRADE analysis, LDL-C, FBG, and HbA1c had of low quality, while the outcome for weight was of high quality.",
      "funding_or_coi": "Funded by Tehran University of Medical Sciences."
     },
     {
@@ -662,6 +698,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "weight (75.5 ± 11.8 vs. 70.5 ± 10.3 kg, p < 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37778464",
+     "doi": "10.1016/j.phrs.2023.106944",
+     "title": "Comparative effects of nutraceuticals on body weight in adults with overweight or obesity: A systematic review and network meta-analysis of 111 randomized clinical trials.",
+     "first_author": "Shahinfar H",
+     "year": 2023,
+     "journal": "Pharmacological research",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "there was high certainty of evidence for supplementation of spirulina (MD: -1.77 kg, 95% CI: -2.77, -0.78)",
      "funding_or_coi": null
     }
    ],
@@ -1195,8 +1243,8 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "neutral",
-   "studies": 5,
-   "studies_basis": "Counted by hand: placebo trials of spirulina by itself that measured muscle or lean mass. 1 beat placebo, 1 was split, 2 found no difference and 1 was worse.",
+   "studies": 6,
+   "studies_basis": "Counted by hand: placebo trials of spirulina by itself that measured muscle or lean mass. 1 beat placebo, 1 was split, 3 found no difference and 1 was worse.",
    "counted_trials": [
     {
      "pmid": "33715648",
@@ -1206,6 +1254,11 @@
     {
      "pmid": "40786577",
      "who": "Ghaem Far 2025, 41 adults with high blood pressure",
+     "result": "none"
+    },
+    {
+     "pmid": "37701187",
+     "who": "Rezaiyan 2023, 40 people with type 2 diabetes",
      "result": "none"
     },
     {
@@ -1229,9 +1282,9 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Five small trials point in different directions.",
+   "grade_reason": "Six small trials point in different directions, and half of them found no difference.",
    "safety_label": null,
-   "effect_number": "Wrestlers cutting weight lost the same muscle on spirulina as on placebo (1.4 vs 1.5 kg). After weight loss surgery, 15 women on 2 g a day kept more muscle than 15 on placebo.",
+   "effect_number": "Wrestlers cutting weight lost the same muscle on spirulina as on placebo (1.4 vs 1.5 kg). After weight loss surgery, 15 women on 2 g a day kept more muscle than 15 on placebo. In 40 people with type 2 diabetes, 2 g a day for 2 months made no difference to lean mass (-0.27 kg, 95% CI -0.92 to 0.37).",
    "real_life": "Wrestlers on spirulina lost just as much muscle while cutting as wrestlers on placebo.",
    "groups": [
     {
@@ -1243,13 +1296,17 @@
      "finding": "Women on spirulina lost less muscle in the first 30 days."
     },
     {
+     "group": "Type 2 diabetes",
+     "finding": "No difference in 40 people after 2 months."
+    },
+    {
      "group": "Women doing intervals",
      "finding": "Lean mass dropped a little more with spirulina."
     }
    ],
    "dose": "2 to 6 g a day",
    "duration": "2 to 12 weeks",
-   "plain_english": "Spirulina isn't a muscle builder. One trial saved some muscle after weight loss surgery, one lost some, and wrestlers cutting weight saw no difference.",
+   "plain_english": "Spirulina isn't a muscle builder. One trial saved some muscle after weight loss surgery and one lost some. Three saw no difference, including one in wrestlers cutting weight.",
    "sources": [
     {
      "pmid": "33715648",
@@ -1286,6 +1343,18 @@
      "read": "abstract",
      "finding_quote": "no significance between-group difference was observed in terms of FFM and FM changes",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "37701187",
+     "doi": "10.1002/fsn3.3479",
+     "title": "The effect of spirulina sauce on glycemic index, lipid profile, and oxidative stress in type 2 diabetic patients: A randomized double-blind clinical trial.",
+     "first_author": "Rezaiyan M",
+     "year": 2023,
+     "journal": "Food science & nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Body composition characteristics, including fat mass, fat free mass, and total body water did not change statistically significantly between the two groups",
+     "funding_or_coi": "Funded by Shiraz University of Medical Sciences. Authors declare no conflicts of interest."
     }
    ],
    "counter_evidence": "In women doing interval training, the group that added spirulina lost lean mass.",
@@ -2241,12 +2310,17 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 4,
-   "studies_basis": "Counted by hand: controlled trials that tested thinking skills in general. 1 beat placebo and 3 found no difference. One of the 3 used an extract.",
+   "studies": 5,
+   "studies_basis": "Counted by hand: controlled trials that tested thinking skills. 2 beat placebo and 3 found no difference. One of the 3 used an extract. One of the 2 used a math test meant to measure mental tiredness.",
    "counted_trials": [
     {
      "pmid": "36861852",
      "who": "Tamtaji 2023, 60 people with Alzheimer's disease",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26888417",
+     "who": "Johnson 2016, healthy men, math test",
      "result": "benefit"
     },
     {
@@ -2270,10 +2344,10 @@
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Three of four trials found no gain in overall thinking, and the fourth found one too small to notice.",
+   "grade_reason": "Three of five trials found no gain in thinking. One found a gain too small to notice, and one small trial found a gain on a math test.",
    "safety_label": null,
-   "effect_number": "Thinking test (0 to 30) in 60 people with Alzheimer's disease after 12 weeks: +0.30 vs -0.38 on placebo. Another 30-point test in older adults with mild memory problems: +1.58 vs +1.49, no difference.",
-   "real_life": "The one positive trial moved a 30-point test by less than 1 point.",
+   "effect_number": "Thinking test (0 to 30) in 60 people with Alzheimer's disease after 12 weeks: +0.30 vs -0.38 on placebo. Another 30-point test in older adults with mild memory problems: +1.58 vs +1.49, no difference. Healthy men on 3 g a day did better on a math test at 4 hours and at 8 weeks.",
+   "real_life": "One of the two positive trials moved a 30-point test by less than 1 point. The other rests on a single math test.",
    "groups": [
     {
      "group": "Alzheimer's disease",
@@ -2282,6 +2356,10 @@
     {
      "group": "Memory",
      "finding": "In one trial of 80 older adults with mild memory problems, a special extract raised scores on two memory tests but not on the overall thinking test."
+    },
+    {
+     "group": "Healthy men",
+     "finding": "Better on a math test at 4 hours and at 8 weeks, in one small trial."
     },
     {
      "group": "Healthy young adults",
@@ -2294,7 +2372,7 @@
    ],
    "dose": "1 to 3 g a day",
    "duration": "8 to 12 weeks",
-   "plain_english": "Don't expect sharper thinking. Three of four trials found no gain in overall thinking, and the fourth found less than 1 point out of 30 in people with Alzheimer's disease. A special extract helped on two memory tests in one trial, but that isn't regular powder.",
+   "plain_english": "Don't expect sharper thinking. Three of five trials found no gain. One found less than 1 point out of 30 in people with Alzheimer's disease, and in a small one, healthy men did better on a math test.",
    "sources": [
     {
      "pmid": "43200976",
@@ -2321,7 +2399,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "People with Alzheimer's disease scored slightly better than placebo after 12 weeks. An extract helped on two memory tests in one trial of older adults with mild memory problems.",
+   "counter_evidence": "In a small trial, healthy men on 3 g a day did better on a math test within 4 hours and again at 8 weeks. People with Alzheimer's disease scored slightly better than placebo after 12 weeks. An extract helped on two memory tests in one trial of older adults with mild memory problems.",
    "counter_sources": [
     {
      "pmid": "36145090",
@@ -2346,6 +2424,18 @@
      "read": "abstract",
      "finding_quote": "Compared with placebo, spirulina intake resulted in a significant improvement in MMSE score",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "26888417",
+     "doi": "10.3109/09637486.2016.1144719",
+     "title": "A randomized, double blind, placebo controlled study of spirulina supplementation on indices of mental and physical fatigue in men.",
+     "first_author": "Johnson M",
+     "year": 2016,
+     "journal": "International journal of food sciences and nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A mathematical based mental fatigue test showed improved performance 4 h after the first time of supplementation as well as 8 weeks later.",
+     "funding_or_coi": null
     }
    ]
   },
@@ -2356,8 +2446,8 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 3,
-   "studies_basis": "Counted by hand: placebo trials that scored hunger. 2 beat placebo and 1 improved only inside the spirulina group.",
+   "studies": 4,
+   "studies_basis": "Counted by hand: placebo trials that scored hunger. 2 beat placebo. 1 was split: spirulina with training beat training with placebo, but without training we only know that hunger fell from the start. 1 improved only inside the spirulina group.",
    "counted_trials": [
     {
      "pmid": "28431534",
@@ -2373,6 +2463,11 @@
      "pmid": "30219433",
      "who": "Yousefi 2018, 38 adults on a diet",
      "result": "none"
+    },
+    {
+     "pmid": "39259404",
+     "who": "Hossein 2025, 60 men with extra weight: better with training, unclear alone",
+     "result": "split"
     }
    ],
    "participants": null,
@@ -2380,7 +2475,7 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Three small trials lean the same way, but one didn't beat its placebo group.",
+   "grade_reason": "Four small trials lean the same way, but in two of them spirulina by itself didn't clearly beat placebo.",
    "safety_label": null,
    "effect_number": "Appetite score lower with 1 g a day for 12 weeks (64 adults with obesity, p = 0.008). Hunger lower with 2 g a day for 2 months (40 people with type 2 diabetes).",
    "real_life": "A little less hungry, which fits the couple of pounds people lost.",
@@ -2392,11 +2487,15 @@
     {
      "group": "Type 2 diabetes",
      "finding": "Less hunger with spirulina in a sauce."
+    },
+    {
+     "group": "With circuit weight training",
+     "finding": "Hunger fell more in men who trained and took 1 g a day for 8 weeks than in men who trained on placebo."
     }
    ],
    "dose": "1 to 2 g a day",
    "duration": "8 to 12 weeks",
-   "plain_english": "Spirulina may take the edge off hunger. Three small trials lean that way, all in people with obesity or diabetes.",
+   "plain_english": "Spirulina may take the edge off hunger. Four small trials lean that way, all in people with extra weight or diabetes.",
    "sources": [
     {
      "pmid": "28431534",
@@ -2421,9 +2520,21 @@
      "read": "full_text",
      "finding_quote": "Hunger index significantly decreased and fullness increased marginally significantly.",
      "funding_or_coi": "Funded by Shiraz University of Medical Sciences. Authors declare no conflicts of interest."
+    },
+    {
+     "pmid": "39259404",
+     "doi": "10.1007/s42000-024-00595-2",
+     "title": "Spirulina supplementation and circuit resistance training (CRT) reduce serum asprosin and appetite and improve energy balance in men with obesity and overweight.",
+     "first_author": "Hossein N",
+     "year": 2025,
+     "journal": "Hormones (Athens, Greece)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The mean changes of the research indicators in the training plus spirulina group were significantly more than those of the other groups (p < 0.001).",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "In a trial of 38 people on a diet, appetite fell compared with the start, not clearly compared with placebo.",
+   "counter_evidence": "In a trial of 38 people on a diet, appetite fell compared with the start, not clearly compared with placebo. In a trial of 60 men, training without spirulina cut hunger too.",
    "counter_sources": [
     {
      "pmid": "30219433",
@@ -3391,19 +3502,22 @@
   "SAFETY: the severe skin reaction (Stevens-Johnson syndrome, PMID 20527277) was in a person with Cushing's disease one week after a product described as from seaweed. One uncertain case.",
   "Expression of concern: Mazloomi 2022 (fatty liver, PMID 35154670; notice PMID 39901988, reason not readable). It is in Casas-Agustench 2025 (blood pressure: -3 mmHg on both spirulina and placebo) and in Lak 2025 (weight; its leave-one-out test names only Miczke and Yousefi as changing the result). It is not in Fu 2025, whose full text and reference list don't name it, nor in Machowiec 2021 or Hatami 2021, which are older. Shiri 2025 (both papers) could be read only as abstracts, so whether it is in them is unknown. It is not in any count here.",
   "Shiri 2025 (35 trials) is abstract only, so its trial count per outcome and its confidence intervals are unknown. Counts for blood fats come from Fu 2025: 13 trials for each fat, 3 of them listed as not randomized (Mani, Rostami, Bandarrigi), so 10.",
-  "LDL Cholesterol C against Triglycerides B is a close call. Both have a clear pooled drop, a wide spread between reviews (LDL about 8 to 41 mg/dL, triglycerides about 15 to 44) and one null review (Pinto-Leite 2025, 6 spirulina trials). Shiri rates LDL low and triglycerides moderate; Fu rates them the other way round. At moderate consistency LDL would be a B; at low consistency triglycerides would be a C.",
+  "LDL Cholesterol C against Triglycerides B: under RUBRIC.md both look like moderate consistency. Both have clear pooled drops, a wide spread between reviews (LDL about 8 to 41 mg/dL, triglycerides about 15 to 44) and one null review (Pinto-Leite 2025, 6 spirulina trials, no size given in mg/dL). Low needs one good pool under the trivial line (5 and 10 mg/dL), and none was found for either. Shiri rates LDL low and triglycerides moderate; Fu rates them the other way round. At moderate consistency LDL would be a B. Not changed here.",
   "Blood Pressure: Machowiec 2021 lists Miczke as 80 people, though the trial had 40, and includes a phycocyanin extract trial (Jensen 2016) and one with no placebo (Lee 2008). Pinto-Leite 2025 pooled 9 spirulina trials in all, but only 3 with blood pressure (Lee 2008, Jensen 2016, Miczke 2016).",
   "Endurance: 10 of 14 trials found nothing (71%), so it is 'none'. Counting Lu 2006 and Johnson 2016 as benefits would still leave 71% null. A master's thesis (Zhang 2023, 20 football players, extract 3 g a day for 8 weeks) appears in Wei 2026 only as 'up', with no comparison against the control group, so it is not counted. One more gain would leave 10 of 15. Liu 2019 and Özkasap 2023 were read as abstracts.",
   "Muscle Damage: Wei 2026 pools all algae (-0.78). Only its spirulina subgroup is used (SMD -0.39, no interval in the text). A boxers' thesis (Castro Zamora 2018, no DOI) reports creatine kinase rising later on spirulina and is not counted.",
-  "Body Weight: Shariat 2019 and Zeinalian 2017 have the same 56 people, ages and BMI in Lak 2025's table. Miczke is listed as 80 people, though the trial had 40, and its abstract contradicts itself on weight.",
+  "Body Weight: Shariat 2019 and Zeinalian 2017 have the same 56 people, ages and BMI in Lak 2025's table. Miczke is listed as 80 people, though the trial had 40, and its abstract contradicts itself on weight. Shiri 2025 and Shahinfar 2023 (both abstract only) and Lak 2025 (full text) rate the certainty for weight as high. Fu 2025 and Machowiec 2021 also list Miczke as 80. Whether Shiri or Shahinfar did couldn't be seen, nor whether Lak's calculation used 80 or only its table. Lak marks a serious risk-of-bias limit and prints three of four quality marks next to the word High, so its rating may really be moderate.",
   "Body Fat: Lak 2025 gives 8 study arms and no list of trials in the text. Its table shows at most 2 arms per trial, which gives the floor of 4.",
   "Blood Glucose: five of Hatami's 8 trials were randomized and two were blinded (read in full). Hatami prints an HDL change with the wrong sign, so its HDL figure is not used.",
-  "Cognition: Choi 2022 (extract) is counted on its overall MoCA-K score, +1.58 vs +1.49, p = 0.75. It beat placebo on 1 of 6 visual learning scores and on visual working memory (p = 0.007 and 0.024), which is memory, so that stays a group line. With the approved name Memory it would be a D with 1 trial. Karimi 2025 found no change in self-rated thinking on a quality of life form and is not counted.",
+  "Cognition: Choi 2022 (extract) is counted on its overall MoCA-K score, +1.58 vs +1.49, p = 0.75. It beat placebo on 1 of 6 visual learning scores and on visual working memory (p = 0.007 and 0.024), which is memory, so that stays a group line. With the approved name Memory it would be a D with 1 trial. Karimi 2025 found no change in self-rated thinking on a quality of life form and is not counted. Johnson 2016 is counted from its abstract, which gives no figures and doesn't spell out the comparison with placebo; the math test (Uchida-Kraepelin) was used to measure mental fatigue, so it also counts under Fatigue. With 2 of 5 positive and 3 of 5 null (60%, under the two-thirds line) and no pooled result, the rubric leans to 'mixed' and a C. Not changed here.",
   "Insulin Sensitivity: Shiri 2025 gives HOMA-IR -0.68 but no trial count could be read, so there is no row.",
   "Rows taken out as too thin for a buyer: IBS Symptoms (1 trial, Nasab 2025, PMID 40259354) and Quality of Life (3 trials in patients). Memory, Muscle Soreness and Artery Stiffness are now lines inside Cognition, Muscle Damage and Blood Pressure.",
   "A 2025 trial in healthy adults (DOI 10.1186/s41110-025-00386-8, Nutrire) reports better blood fats and lean mass by its title. No abstract or full text could be read, so it is not counted.",
   "The greens powder page has no warning on autoimmune disease, PKU or microcystins, though blends contain spirulina. That file belongs to another writer.",
-  "Depression Symptoms and Anxiety count Clay 2026 through its mood questionnaire (depression and tension scales). Its control group was not described as a placebo group in the parts read."
+  "Depression Symptoms and Anxiety count Clay 2026 through its mood questionnaire (depression and tension scales). Its control group was not described as a placebo group in the parts read.",
+  "Appetite: Hossein 2025 (PMID 39259404, 60 men in four groups of 15, single-blind) was read as its abstract; the journal's site was blocked. Spirulina with training beat every other group. For spirulina alone the abstract gives only a drop from the start (p = 0.015), so it is 'split'.",
+  "Muscle Mass: Rezaiyan 2023 added from its Table 4 (-0.27 kg, -0.92 to 0.37, p = .49). Of 6 trials, 1 is a benefit, 1 split, 3 null and 1 worse. No pooled result for spirulina and muscle mass was found, so 'mixed' holds.",
+  "Rahnama 2023 (20 trials, 1,076 people) was read as its abstract. It gives no mg/dL figures, no trial count for each blood fat and no certainty rating, so it is cited but not used for the counts."
  ],
  "search_log": [
   {
