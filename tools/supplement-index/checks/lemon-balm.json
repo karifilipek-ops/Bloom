@@ -1,0 +1,225 @@
+{
+ "slug": "lemon-balm",
+ "checked": "2026-12-31",
+ "retracted": [
+  {
+   "pmid": "36655201",
+   "who": "Behzadi 2023, 'Antiviral Potential of Melissa officinalis L.: A Literature Review', retracted 30 Oct 2025 for plagiarism and journal investigation",
+   "in": "none of ours",
+   "effect_on_us": "Not cited on the page and not a trial behind any row. Nothing changes."
+  },
+  {
+   "pmid": "39071243",
+   "who": "Sharifi-Rad 2021, 'Phytochemical Constituents, Biological Activities, and Health-Promoting Effects of the Melissa officinalis', retracted 9 Jan 2024 for compromised peer review",
+   "in": "none of ours",
+   "effect_on_us": "Not cited on the page. Nothing changes."
+  },
+  {
+   "pmid": "32549364",
+   "who": "ALS-L1023 mouse papers from the product's own developers (also 28420164) are retracted; the PubMed retraction search returns no human lemon balm trial",
+   "in": "Kim 2023 (DOI 10.3390/ph16040623), counted in Triglycerides, LDL and Liver Injury, is the human trial of that same fraction and is not retracted",
+   "effect_on_us": "No change to any grade, but if the page ever leans on ALS-L1023 preclinical work it should not."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "43092965",
+   "doi": null,
+   "how": "full_text",
+   "for": "Heart Rhythm, Sleep Quality, Blood Pressure, Alertness",
+   "confirms": false,
+   "note": "The review the page cites contradicts two of the page's numbers. Palpitations: 'Table 2 reports endpoint Mann-Whitney p = 0.01; p = 0.0001 refers to the active group's before/after comparison despite broader wording in the abstract.' Crude endpoint contrast -0.39/week (95% CI -6.49 to 5.71). Sleep: 'The descriptive endpoint contrasts in Table S3 must therefore not be read as baseline-adjusted treatment effects.'"
+  },
+  {
+   "pmid": "29844788",
+   "doi": "10.22038/ijp.2017.21915.1826",
+   "how": "full_text",
+   "for": "Period Pain",
+   "confirms": true,
+   "note": "Table 2: Melissa 7.63 to 2.79 to 2.00, placebo 7.09 to 3.49 to 3.03 on a 10 cm scale; baseline p = 0.267. The page's 'about 1 point lower than placebo' is right for the second cycle; 'moderate' is not, since 1.03 of 10 sits on the rubric's noticeable line and cycle one was 0.70."
+  },
+  {
+   "pmid": "26339667",
+   "doi": null,
+   "how": "full_text",
+   "for": "PMS Symptoms",
+   "confirms": true,
+   "note": "Table 1: intervention 42.56 to 13.90, placebo 39.28 to 28.38 on a 0 to 57 tool, so the page's 'about 14 points lower than placebo on a 57 point scale' checks out. All reported p values are within-group; no between-group test is published."
+  },
+  {
+   "pmid": "37927585",
+   "doi": "10.3389/fnut.2023.1250560",
+   "how": "full_text",
+   "for": "Sleep Quality",
+   "confirms": false,
+   "note": "'baseline PSQI score (p = 0.006) between the two groups, with the supplement group reporting higher PSQI scores'. The 3-point Pittsburgh headline rests on this trial."
+  },
+  {
+   "pmid": "31011354",
+   "doi": null,
+   "how": "abstract",
+   "for": "Period Pain",
+   "confirms": false,
+   "note": "A second placebo-controlled dysmenorrhea trial, 90 students, Babol/Shahid Beheshti authors, measuring bleeding and systemic symptoms rather than pain severity. It is not obviously the same cohort as the 2017 trial (110 students, Zanjan), so the page's reason for setting it aside is not sourced."
+  },
+  {
+   "pmid": null,
+   "doi": "10.2174/1573404817666210831165630",
+   "how": "abstract",
+   "for": "PMS Symptoms, Period Pain",
+   "confirms": false,
+   "note": "Missed review. Mirghafourvand 2021, systematic review and meta-analysis of Melissa officinalis for PMS and primary dysmenorrhea: 'Ultimately, 7 articles were included in the study', PMS severity SMD -0.93, I2 = 0%, GRADE used. The abstract prints the interval as '-.19 to -0.67', so the lower bound needs the full text before any number is used."
+  },
+  {
+   "pmid": null,
+   "doi": "10.12691/jfnr-9-7-5",
+   "how": "abstract",
+   "for": "LDL Cholesterol, Blood Glucose, Blood Pressure, Triglycerides",
+   "confirms": false,
+   "note": "Missed third pooled analysis. Liao 2021, 4 trials, 244 people: LDL -11.33 mg/dL (95% CI -19.46 to -3.21), HbA1c -0.35% (-0.64 to -0.07), total cholesterol -7.55 mg/dL, SBP -0.89 mmHg (-1.69 to -0.09), nothing else significant. Journal of Food and Nutrition Research is a weak venue and should be named as such, not ignored."
+  },
+  {
+   "pmid": "34309987",
+   "doi": null,
+   "how": "abstract",
+   "for": "Heart Rhythm",
+   "confirms": false,
+   "note": "Randomised, control group given lifestyle advice, 24-h Holter read by a masked technician: adjusted premature beats 2142.39 (95% CI 1573.68-2711.09) against 3126.05 (2567.06-3685.04), p = 0.017. A control group exists, so the rubric counts it; the page counts it in two other rows but not here."
+  },
+  {
+   "pmid": "41101745",
+   "doi": null,
+   "how": "abstract",
+   "for": "Blood Pressure",
+   "confirms": false,
+   "note": "'The Melissa officinalis group had the greatest decrease in SBP (8 mmHg) and DBP (4 mmHg)' is a within-group fall; the between-group comparisons are reported as significant with no size. The visitor text turns the 8 mmHg into a difference from the control group."
+  }
+ ],
+ "changes": [
+  {
+   "id": "C1",
+   "where": "rows[alertness]",
+   "now": "grade F, effect small, direction worsens",
+   "should_be": "grade C, effect mixed, direction neutral",
+   "why": "Two of four counted trials worsened alertness, at 600 and 900 mg; one improved it at 0.3 g and the largest, at the usual 300 mg, found nothing. RUBRIC.md calls that mixed, and reserves F for worsening at the dose people take.",
+   "kind": "grade",
+   "evidence": [
+    {
+     "pmid": "41782777",
+     "doi": null,
+     "quote": "For the primary outcome, no changes in overall calmness emerged."
+    },
+    {
+     "pmid": "12062586",
+     "doi": null,
+     "quote": "\"alertness\" was significantly reduced at all time points following the highest dose"
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "where": "rows[heart-rhythm].effect_number",
+   "now": "Palpitation episodes per week fell further than placebo; the trial reports the comparison as P=0.0001 without a usable size",
+   "should_be": "Palpitation episodes fell from 10.6 to 6.7 a week against 7.4 to 7.09 on placebo; the endpoint comparison between groups was p = 0.01 and the crude endpoint difference -0.39 episodes a week (95% CI -6.49 to 5.71)",
+   "why": "The full-text appraisal the page cites says p = 0.0001 is the before-after comparison inside the active group, not the placebo comparison.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "43092965",
+     "doi": null,
+     "quote": "Table 2 reports endpoint Mann-Whitney p = 0.01; p = 0.0001 refers to the active group's before/after comparison despite broader wording in the abstract."
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "where": "rows[heart-rhythm].studies",
+   "now": "1",
+   "should_be": "2",
+   "why": "Kheirkhah 2021 is randomised with a control group and a masked Holter outcome. The rubric excludes trials with no placebo or control group; this has a control group, and the page already counts it in Triglycerides and Blood Glucose.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "34309987",
+     "doi": null,
+     "quote": "Significantly reduced frequency of 24-hour premature ventricular beats"
+    }
+   ]
+  },
+  {
+   "id": "C4",
+   "where": "rows[period-pain].effect",
+   "now": "moderate",
+   "should_be": "small",
+   "why": "1.03 points of 10 at cycle two and 0.70 at cycle one sits on the rubric's 10-of-100 noticeable line, and the row's own text calls it 'noticeable but small'.",
+   "kind": "grade",
+   "evidence": [
+    {
+     "pmid": "29844788",
+     "doi": null,
+     "quote": "the pain severity in the Melissa group decreased from 7.63 to 2.00 and in the placebo group from 7.09 to 3.03 in the second cycle"
+    }
+   ]
+  },
+  {
+   "id": "C5",
+   "where": "rows[blood-pressure] visitor line",
+   "now": "the top number fell about 8 points more than in the control group",
+   "should_be": "the top number fell about 8 points over four weeks, which is the group's own before-after change, not the gap from the control group",
+   "why": "The abstract reports 8/4 mmHg as that group's decrease and the between-group comparisons separately, without a size.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "41101745",
+     "doi": null,
+     "quote": "The Melissa officinalis group had the greatest decrease in SBP (8 mmHg) and DBP (4 mmHg)."
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "SAFETY: Thyroid. Laboratory work from 1985 shows lemon balm extracts",
+   "verdict": "settled",
+   "note": "The page handles it as Unclear with 0 studies and a talk-to-your-doctor line. That is what the rubric asks for when nobody has measured the outcome."
+  },
+  {
+   "line": "SAFETY: Added sedation. Both the EMA assessment and the 2026 review",
+   "verdict": "settled",
+   "note": "The interactions text says plainly that no trial has measured it."
+  },
+  {
+   "line": "SAFETY: Dependence. A single 2015 case report describes withdrawal-like",
+   "verdict": "settled",
+   "note": "Reported on the page as one case report, which is what it is."
+  },
+  {
+   "line": "SAFETY: Liver. One 2012 case report of liver injury attributed to lemon",
+   "verdict": "matters",
+   "note": "The page states the year, the attribution and the person's age in visitor text although only a title was seen, and two PubMed searches here found no such report. See F8."
+  },
+  {
+   "line": "SAFETY: Surgery. Consumer pages advise stopping lemon balm 2 weeks",
+   "verdict": "settled",
+   "note": "Left off the page for want of an official source, which is right."
+  },
+  {
+   "line": "Three trials counted in the anxiety and sleep rows (Soltanpour 2019, Cheh",
+   "verdict": "accept",
+   "note": "Counting them is within RUBRIC.md: a trial counts when a source you opened gives its result against the comparison group, and no identifier is required. The sleep row marks the one with no DOI or PMID; the burns trial against black tea should be marked the same way. None of them decides a letter."
+  },
+  {
+   "line": "The two premenstrual trials and the heart palpitation trial come from a s",
+   "verdict": "accept",
+   "note": "The page says this in its own text. The palpitation trial's problem is bigger than inflation, though: the headline p value is a within-group one. See F2."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "the 2012 lemon balm liver injury case report named in the data file",
+   "would_settle": "whether the liver row's 'one case report from 2012, in one older person' can stay in visitor text",
+   "matters": true
+  }
+ ],
+ "grades": "Two letters do not follow the rubric as written: Alertness F should be C (mixed, and the largest trial at the usual dose found nothing), and Heart Rhythm keeps its C but on two trials, not one, with a between-group number that the page currently misreports."
+}

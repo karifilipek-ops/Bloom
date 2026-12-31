@@ -1,0 +1,426 @@
+{
+ "slug": "l-arginine",
+ "checked": "2026-12-31",
+ "retracted": [
+  {
+   "pmid": "23812551",
+   "who": "Zhao 2013 (arginine-enriched tube feeding, retracted 2015)",
+   "in": "not settled: may sit in the reviews behind Inflammation (Nazarian 2019, Sepandi 2019), whose trial lists we could not open",
+   "effect_on_us": "None expected. The row is already \"none\", D."
+  },
+  {
+   "pmid": "34120108",
+   "who": "Fernandes 2021 (narrative review of soccer supplements)",
+   "in": "none of ours",
+   "effect_on_us": "None."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "34967840",
+   "doi": "10.1093/advances/nmab155",
+   "how": "abstract",
+   "for": "Blood Pressure",
+   "confirms": true,
+   "note": "Numbers match. The caveat on duration and obesity is not shown to visitors (c4)."
+  },
+  {
+   "pmid": "34973154",
+   "doi": "10.1007/s40618-021-01704-3",
+   "how": "full_text",
+   "for": "Erectile Function",
+   "confirms": true,
+   "note": "6 g a day for 3 months; matches."
+  },
+  {
+   "pmid": "37686709",
+   "doi": "10.3390/nu15173677",
+   "how": "full_text",
+   "for": "Erectile Function",
+   "confirms": true,
+   "note": "Arginine alone, 4 trials, 246 men. Not in our sources (c3)."
+  },
+  {
+   "pmid": "39279185",
+   "doi": "10.1093/jsxmed/qdae123",
+   "how": "abstract",
+   "for": "Erectile Function",
+   "confirms": true,
+   "note": "Arginine alone beat placebo, ranked below the drugs. Not in our sources."
+  },
+  {
+   "pmid": "32192966",
+   "doi": "10.1016/j.esxm.2020.02.003",
+   "how": "abstract",
+   "for": "Erectile Function, interactions",
+   "confirms": false,
+   "note": "No placebo group. Side effects 11, 53 and 67 per 100 men (c1)."
+  },
+  {
+   "pmid": "31267684",
+   "doi": "10.1111/andr.12671",
+   "how": "abstract",
+   "for": "Erectile Function",
+   "confirms": true,
+   "note": "19.8 vs 18.5 with a p value of 0.05: borderline. More gastritis with both."
+  },
+  {
+   "pmid": "32441833",
+   "doi": "10.1111/and.13640",
+   "how": "abstract",
+   "for": "Erectile Function",
+   "confirms": true,
+   "note": "Counted for arginine plus tadalafil against tadalafil."
+  },
+  {
+   "pmid": "39800868",
+   "doi": "10.1111/1471-0528.18070",
+   "how": "abstract",
+   "for": "Preeclampsia",
+   "confirms": true,
+   "note": "RR 0.52 (0.35 to 0.78), four trials, low certainty."
+  },
+  {
+   "pmid": "42942946",
+   "doi": "10.3390/nu18203375",
+   "how": "full_text",
+   "for": "Fatigue",
+   "confirms": true,
+   "note": "Numbers match. Other scales and late registration are not mentioned (c6)."
+  },
+  {
+   "pmid": "35339987",
+   "doi": "10.1124/jpet.122.001149",
+   "how": "abstract",
+   "for": "Heart Attack",
+   "confirms": false,
+   "note": "Third placebo trial after a heart attack, not on the page (c7)."
+  },
+  {
+   "pmid": "30057253",
+   "doi": "10.1016/j.jash.2018.07.002",
+   "how": "full_text",
+   "for": "Cognition, Blood Flow",
+   "confirms": true,
+   "note": "57.3 seconds and worse finger flow both match."
+  },
+  {
+   "pmid": "42783813",
+   "doi": "10.3390/metabo16090688",
+   "how": "full_text",
+   "for": "Power Output, Sprint, Cognition",
+   "confirms": true,
+   "note": "Arginine-alone numbers match; the stored quote is about the creatine mix."
+  },
+  {
+   "pmid": "41958907",
+   "doi": "10.3389/fnut.2026.1788549",
+   "how": "full_text",
+   "for": "Power Output",
+   "confirms": true,
+   "note": "Arginine-alone peak power matches."
+  },
+  {
+   "pmid": "39714103",
+   "doi": "10.1080/15502783.2024.2445609",
+   "how": "full_text",
+   "for": "Power Output, Endurance",
+   "confirms": true,
+   "note": "Split and none are right. Ozan, Buzdağlı and Uçar are authors of all three trials, so \"same research team\" holds."
+  },
+  {
+   "pmid": "35337088",
+   "doi": "10.3390/ph15030290",
+   "how": "full_text",
+   "for": "Muscle Strength, Endurance, Muscle Mass",
+   "confirms": false,
+   "note": "Missed trial (c9 to c11)."
+  },
+  {
+   "pmid": "41364169",
+   "doi": "10.26402/jpp.2025.5.05",
+   "how": "abstract",
+   "for": "Triglycerides",
+   "confirms": false,
+   "note": "Contrary trial exists (c8)."
+  },
+  {
+   "pmid": "15606445",
+   "doi": "10.1111/j.1365-2125.2004.02243.x",
+   "how": "abstract",
+   "for": "Safety: nitrates",
+   "confirms": false,
+   "note": "Mixture with yohimbine plus nitroglycerin by vein, 12 healthy men."
+  },
+  {
+   "pmid": "11923046",
+   "doi": "10.1016/s0735-1097(02)01729-1",
+   "how": "abstract",
+   "for": "Safety: nitrates",
+   "confirms": false,
+   "note": "Arginine alone with nitroglycerin patches, 14 people with angina."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "safety/interactions",
+   "now": "It lowers blood pressure, so it can add to blood pressure medicine, nitrates for chest pain (like nitroglycerin) and erection drugs (like Viagra or Cialis). Four trials that added it to erection drugs saw no clear rise in side effects, but they don't prove it's safe for everyone. We found no trial that checked whether it's safe with nitrates, so don't combine those unless your doctor says so.",
+   "should_be": "It lowers blood pressure, so it can add to blood pressure medicine, nitrates for chest pain (like nitroglycerin) and erection drugs (like Viagra or Cialis). A review of trials that added it to erection drugs found no clear rise in side effects, but the largest one counted 67 with both and 53 with Cialis alone, with 100 men in each group. With nitrates we found two small trials, one of a mixture, and neither shows it's safe, so don't combine those unless your doctor says so.",
+   "why": "The no-trial statement is untrue, and the largest add-on trial counted more side effects.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "15606445",
+     "doi": "10.1111/j.1365-2125.2004.02243.x",
+     "quote": "no significant hypotensive interaction with intravenous GTN was detected at the doses investigated"
+    },
+    {
+     "pmid": "11923046",
+     "doi": "10.1016/s0735-1097(02)01729-1",
+     "quote": "The administration of L-arginine modified or prevented the development of nitrate tolerance during continuous TD-GTN therapy."
+    },
+    {
+     "pmid": "32192966",
+     "doi": "10.1016/j.esxm.2020.02.003",
+     "quote": "We report a total of 11, 53, and 67 cases of adverse events in group A, B, and C respectively."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/erectile-function/grade_reason",
+   "now": "5 of 7 trials found better erections at 2.5 to 6 g a day, and a review agrees. The gain is modest, and several trials were small or not fully blinded.",
+   "should_be": "5 of 7 trials found better erections at 2.5 to 6 g a day. Two of those five compared it with placebo and three added it to an erection drug. The gain is modest, and several trials were small or not fully blinded.",
+   "why": "A visitor would take all five as arginine against placebo.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "31267684",
+     "doi": "10.1111/andr.12671",
+     "quote": "one group received sildenafil 50 mg every other day, while the other group received a combination of sildenafil (every other day)/l-arginine on a daily base"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/erectile-function/effect_number (and sources: add 37686709, 39279185)",
+   "now": "Best placebo trial (98 men, 6 g a day for 3 months): score from 20 to 24 out of 30, no change on placebo. 2019 review of 10 trials, some with mixtures: odds of improving 3.4 times higher (95% CI 1.3 to 8.8).",
+   "should_be": "2023 review of 4 trials of arginine alone, 246 men: +3.2 points on an erection score (95% CI 1.8 to 4.6). Best placebo trial (98 men, 6 g a day for 3 months): from 20 to 24 out of 30, no change on placebo.",
+   "why": "A newer review of arginine alone replaces one that mixes in other ingredients.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "37686709",
+     "doi": "10.3390/nu15173677",
+     "quote": "pooled MD = 3.22, [95% CI 1.80, 4.63], p < 0.00001, I^2^ = 71%"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/blood-pressure/counter_evidence",
+   "now": "In one 4-week trial only the 12 g dose lowered blood pressure, not 6 g. In resistance-trained men a dose before lifting changed nothing, and a 2026 review found no clear drop in the top number after a single workout.",
+   "should_be": "The 2022 review found no clear drop in trials longer than 24 days or in people with obesity, though its summary contradicts itself on this. In one 4-week trial only the 12 g dose lowered blood pressure, not 6 g. In resistance-trained men a dose before lifting changed nothing, and a 2026 review found no clear drop in the top number after a single workout.",
+   "why": "The page says \"after a few weeks\" without this caveat.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "34967840",
+     "doi": "10.1093/advances/nmab155",
+     "quote": "No significant changes were observed with dosages >9 g/d, trial duration >24 d, or in obese individuals."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "myths/4/reality",
+   "now": "It may help mild problems at 2.5 to 6 g a day over weeks. It doesn't work on demand, and drugs like Cialis beat it when the two were compared.",
+   "should_be": "It may help mild problems at 2.5 to 6 g a day over weeks. Those trials used it daily, not as something to take right before sex, and drugs like Cialis beat it when the two were compared.",
+   "why": "\"It doesn't work on demand\" has no source, and on-demand mixtures with arginine beat placebo.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "12074777",
+     "doi": "10.1016/s0302-2838(02)00175-6",
+     "quote": "the on-demand oral administration of the L-arginine glutamate 6g and 6 mg yohimbine combination is effective in improving erectile function"
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "where": "rows/fatigue/counter_evidence",
+   "now": "Workouts didn't feel easier in three small trials, and in the main trial tiredness was still above the starting cut-off for joining the study.",
+   "should_be": "In the main trial, two other tiredness scales showed no clear difference from placebo, and people were still above the starting cut-off for joining the study. Workouts didn't feel easier in three small trials of healthy people.",
+   "why": "Only the scale that worked is shown.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "42942946",
+     "doi": "10.3390/nu18203375",
+     "quote": "neither the MFS nor the VAS showed a clear between-group difference"
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "where": "rows/heart-attack/counter_evidence (and counter_sources: add 35339987)",
+   "now": "The larger trial, with 792 people for 30 days, saw no serious side effects and slightly fewer heart problems on arginine, a gap that could be chance.",
+   "should_be": "The larger trial, with 792 people for 30 days, saw no serious side effects and slightly fewer heart problems on arginine, a gap that could be chance. In a 3-week trial of people in rehab after a heart attack (110 finished), those on 3.3 g a day walked farther than those on placebo. That's too short to show it's safe.",
+   "why": "A third placebo trial after a heart attack is missing. The Caution and the advice stay.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "35339987",
+     "doi": "10.1124/jpet.122.001149",
+     "quote": "The 6MWT distance increased significantly in the L-arginine group compared with both baseline and placebo (P < 0.0001)."
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "where": "rows/triglycerides/counter_evidence (and counter_sources: add 41364169)",
+   "now": "none found after searching: arginine triglycerides meta-analysis; arginine lipid profile randomized",
+   "should_be": "A 2025 trial of 100 people with narrowed leg arteries found no change in triglycerides or cholesterol after 60 days on 6 g a day.",
+   "why": "\"None found\" is untrue.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "41364169",
+     "doi": "10.26402/jpp.2025.5.05",
+     "quote": "No significant effects were observed on ABI (right or left) or on cholesterol and triglyceride concentrations."
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "where": "rows/muscle-strength/counted_trials and studies",
+   "now": "10 trials: 1 benefit, 9 none",
+   "should_be": "11 trials: add 35337088 Córdova-Martínez 2022 = none (1 benefit, 10 none). Update studies_basis, grade_reason, real_life and plain_english to match.",
+   "why": "Missed placebo trial. D stays.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "35337088",
+     "doi": "10.3390/ph15030290",
+     "quote": "No significant effects were noticed with l-arginine or beetroot extract supplementation regarding strength, endurance and SPPB index."
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "where": "rows/endurance/counted_trials and studies",
+   "now": "19 trials: 3 benefit, 1 split, 14 none, 1 worse",
+   "should_be": "20 trials: add 35337088 Córdova-Martínez 2022 = none (6-minute distance; 3 benefit, 1 split, 15 none, 1 worse). Update every sentence that quotes 19, 15 of 19, or ten race and time-trial results.",
+   "why": "Missed placebo trial. D stays.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "35337088",
+     "doi": "10.3390/ph15030290",
+     "quote": "No significant effects were noticed with l-arginine or beetroot extract supplementation regarding strength, endurance and SPPB index."
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "where": "rows/muscle-mass/counted_trials and studies",
+   "now": "7 trials: 2 benefit, 5 none",
+   "should_be": "9 trials: add 35337088 Córdova-Martínez 2022 = none and 36571754 Irandoust 2022 = none (2 benefit, 7 none). Update studies_basis and grade_reason to match.",
+   "why": "Two missed trials. D stays.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "35337088",
+     "doi": "10.3390/ph15030290",
+     "quote": "no changes in anthropometric parameters were observed"
+    },
+    {
+     "pmid": "36571754",
+     "doi": null,
+     "quote": "There were no significant differences between groups in BMI, BFP, or LBM."
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "SAFETY: herpes. Two case reports of repeat eye shingles (LoBue 2019, 46.5 g a da",
+   "verdict": "settled",
+   "note": "Accurate. No trial on cold sores or genital herpes turned up. The page says it rests on two case reports and advises care."
+  },
+  {
+   "line": "SAFETY: nitrates (nitroglycerin) plus oral arginine. No trial of the combination",
+   "verdict": "matters",
+   "note": "Two small trials exist (c1). Neither shows the combination is safe, so the warning must stay."
+  },
+  {
+   "line": "SAFETY: heart attack. Sun 2009 pooled VINTAGE MI and ARAMI and found no clear di",
+   "verdict": "accept",
+   "note": "Caution holds. Schulman 2006 and Bednarz 2005 match. The risk itself is unsettled, and the page says so. Add Mone 2022 (c7)."
+  },
+  {
+   "line": "Endurance could be called mixed: Rezaei 2021 found +0.11 L/min VO2max from five ",
+   "verdict": "accept",
+   "note": "None is right: 15 of 19 found nothing and no trial showed a faster finish. Trexler 2025 undercuts the large pooled number."
+  },
+  {
+   "line": "Erectile Function counts add-on trials (same drug in both arms) as well as place",
+   "verdict": "accept",
+   "note": "B holds. The pooled gain for arginine alone is +3.22 (1.80 to 4.63) in Petre 2023. The page should say three of the five positives were add-on trials (c2)."
+  },
+  {
+   "line": "Blood Flow: Böger 2007, Yin 2005 and Palloshi 2004 left out because no placebo c",
+   "verdict": "accept",
+   "note": "Reasonable choices; the grade would not move."
+  },
+  {
+   "line": "Preeclampsia: the four trials in Makama 2025 include Vadillo-Ortega twice (BMJ 2",
+   "verdict": "accept",
+   "note": "Three trials by mouth, marked as a floor. Low certainty is stated. Vadillo-Ortega gave arginine in food bars with vitamins and is compared with vitamins alone, which is fair."
+  },
+  {
+   "line": "Shiraseb 2022 (blood pressure) could be read only as an abstract. The abstract s",
+   "verdict": "matters",
+   "note": "The abstract does contradict itself. The full paper was not available from PMC. Visitors should see the caveat (c4). The B does not depend on it: two other reviews agree."
+  },
+  {
+   "line": "Hurst 2014, Birol 2019 and Mor 2018 are known only from the tables of Viribay 20",
+   "verdict": "accept",
+   "note": "Four trial results rest on a review table or a loosely named outcome. No grade depends on them."
+  },
+  {
+   "line": "Bailey 2010 used a drink that also held small amounts of vitamins, other amino a",
+   "verdict": "accept",
+   "note": "Arginine was the main ingredient, and the row is D even with this trial counted as a benefit."
+  },
+  {
+   "line": "Scite check pending. NIH ODS pages couldn't be opened from this environment, so ",
+   "verdict": "settled",
+   "note": "Settled under CHECK.md: all sources were compared with Retraction Watch. We quote no NIH limit, which is honest."
+  },
+  {
+   "line": "SAFETY: high potassium (new line from this check, not on the page)",
+   "verdict": "accept",
+   "note": "Arginine HCl with lysine by vein raised potassium in most of 31 cancer patients (PMID 21553088, 25 g of each). We found no trial showing this at supplement doses by mouth. The page already sends people with kidney disease to a doctor."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9340976/",
+   "would_settle": "Shiraseb 2022: whether the blood pressure drop holds past 24 days and in obesity",
+   "matters": true
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6653673/",
+   "would_settle": "Sun 2009: deaths pooled across the two heart attack trials",
+   "matters": false
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9190231/",
+   "would_settle": "Mone 2022: deaths and side effects in people after a heart attack",
+   "matters": false
+  }
+ ],
+ "grades": "all hold"
+}

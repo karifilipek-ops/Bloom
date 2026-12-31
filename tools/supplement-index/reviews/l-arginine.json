@@ -1,44 +1,44 @@
 {
  "slug": "l-arginine",
  "reviewed": "2026-12-31",
- "visitor_conclusion": "",
- "right_conclusion": null,
+ "visitor_conclusion": "Arginine may lower blood pressure a little and may help mild to moderate erection problems if taken daily for weeks. It does nothing for lifting, and I should stay away from it after a heart attack.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Blood Flow",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small",
    "my_studies": 19,
-   "why_if_different": ""
+   "why_if_different": "Same letter. I called the pooled gain in artery widening small; ours says mixed because 18 of 35 trials found nothing. Ours counts 16 more trials, which I checked afterwards. Mixed fits."
   },
   {
    "claim": "Muscle Pump",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 5,
-   "why_if_different": ""
+   "why_if_different": "Same letter. I also counted limb blood flow trials, which ours keeps under Blood Flow."
   },
   {
    "claim": "Muscle Endurance",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 7,
-   "why_if_different": ""
+   "why_if_different": "Same letter. One trial apart in the count."
   },
   {
    "claim": "Muscle Strength",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 9,
-   "why_if_different": ""
+   "why_if_different": "Same letter. One trial apart in the count. A further trial is missing from both (F9)."
   },
   {
    "claim": "Power Output",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 9,
@@ -46,55 +46,55 @@
   },
   {
    "claim": "Sprint Performance",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 4,
-   "why_if_different": ""
+   "why_if_different": "Same letter. One trial apart in the count."
   },
   {
    "claim": "Endurance",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 16,
-   "why_if_different": ""
+   "why_if_different": "Same letter. Ours counts 3 more trials."
   },
   {
    "claim": "Muscle Mass",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 4,
-   "why_if_different": ""
+   "why_if_different": "Same letter. Ours counts 3 more trials, all read."
   },
   {
    "claim": "Blood Pressure",
-   "ours": null,
+   "ours": "B",
    "mine": "B",
    "my_effect": "moderate",
    "my_studies": 22,
-   "why_if_different": ""
+   "why_if_different": "Same letter. -6.4 mmHg is over the 5-point line, so I wrote moderate. Ours says small because all-day monitoring shows -4.2 and an older review -5.4. That is a fair reading."
   },
   {
    "claim": "Erectile Function",
-   "ours": null,
+   "ours": "B",
    "mine": "B",
    "my_effect": "small",
    "my_studies": 4,
-   "why_if_different": ""
+   "why_if_different": "Same letter. I counted the placebo trials only. Ours adds three trials of arginine on top of a drug (F3)."
   },
   {
    "claim": "Preeclampsia",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "large",
    "my_studies": 3,
-   "why_if_different": ""
+   "why_if_different": "Same letter. A 48% lower risk is large by size, but rests on four trials of low certainty, so moderate is a fair, careful word."
   },
   {
    "claim": "Blood Glucose",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 12,
@@ -102,7 +102,7 @@
   },
   {
    "claim": "Body Weight",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 8,
@@ -110,7 +110,7 @@
   },
   {
    "claim": "Triglycerides",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "trivial",
    "my_studies": 13,
@@ -118,7 +118,7 @@
   },
   {
    "claim": "Inflammation",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 11,
@@ -126,15 +126,15 @@
   },
   {
    "claim": "Cognition",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small",
    "my_studies": 3,
-   "why_if_different": ""
+   "why_if_different": "Same letter. I missed Beckman 2018 when grading blind; with it the results split, so ours is right."
   },
   {
    "claim": "Fatigue",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small",
    "my_studies": 1,
@@ -142,7 +142,7 @@
   },
   {
    "claim": "Heart Attack",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "harm signal",
    "my_studies": 2,
@@ -150,14 +150,191 @@
   },
   {
    "claim": "Kidney Function",
-   "ours": null,
+   "ours": "Likely Safe",
    "mine": "Likely Safe",
    "my_effect": "no harm",
    "my_studies": 1,
    "why_if_different": ""
   }
  ],
- "findings": [],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "medium",
+   "where": "safety/interactions: nitrates",
+   "problem": "\"We found no trial that checked whether it's safe with nitrates\" is not quite true. Kernohan 2005 gave 6 g arginine glutamate plus yohimbine, then nitroglycerin by vein, to 12 healthy men and saw no significant extra drop in blood pressure. Parker 2002 gave 2.8 g a day of arginine alone with nitroglycerin patches to 14 people with angina; it kept the patches working. Neither settles safety. The advice not to combine them is right and should stay.",
+   "fix": "Say what was tested and keep the warning. Exact text in checks c1.",
+   "evidence_pmids": [
+    "15606445",
+    "11923046"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "medium",
+   "where": "safety/interactions: erection drugs",
+   "problem": "\"Four trials that added it to erection drugs saw no clear rise in side effects\" leaves out that Gallo 2020, with 100 men per group, counted 67 side effects on both against 53 on Cialis alone, and that El-Wakeel 2020 saw more gastritis with both. The pooled review did find no obvious difference.",
+   "fix": "Give both sides. Exact text in checks c1.",
+   "evidence_pmids": [
+    "32192966",
+    "31267684",
+    "33587304"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "Erectile Function: grade_reason",
+   "problem": "\"5 of 7 trials found better erections at 2.5 to 6 g a day\" reads as arginine against placebo. Three of the five (Abu El-Hamd, El-Wakeel, Gallo) compared arginine plus Cialis or Viagra with the drug alone. Only studies_basis says so. Against placebo it is 2 better, 1 split, 1 none. The B holds.",
+   "fix": "Say in grade_reason that three of the five added arginine to a drug.",
+   "evidence_pmids": [
+    "32441833",
+    "31267684",
+    "32192966",
+    "34973154",
+    "31326304"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Erectile Function: reviews",
+   "problem": "Two newer reviews that look at arginine alone are missing. Petre 2023 pooled 4 trials, 246 men: +3.22 points (1.80 to 4.63). Barbonetti 2024 (network review, 15 trials, 1,000 men) also found arginine alone beat placebo. The page leans on Rhim 2019, which mixes in products with yohimbine and others.",
+   "fix": "Lead effect_number with Petre 2023 and add both as sources. They support the B; half of the Petre trials were at high risk of bias.",
+   "evidence_pmids": [
+    "37686709",
+    "39279185",
+    "30770070"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Blood Pressure: counter_evidence, and \"give it several weeks\" in dosing",
+   "problem": "The abstract of the main review says no significant change was seen in trials over 24 days or in people with obesity. It contradicts itself on this. Our unsure list notes it, but the visitor is told \"after a few weeks of daily use\" with no hint of it.",
+   "fix": "Add one sentence to counter_evidence.",
+   "evidence_pmids": [
+    "34967840"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Fatigue: counter_evidence",
+   "problem": "In the one trial, two other tiredness scales (MFS and VAS) showed no clear difference, and a third (CIS) did not hold after correction. It was also registered only after it finished. The page gives only the scale that worked. The C still follows from the rubric.",
+   "fix": "Add the other scales to counter_evidence.",
+   "evidence_pmids": [
+    "42942946"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Heart Attack and Fatigue: missing trial",
+   "problem": "Mone 2022 gave 3.3 g a day or placebo for 3 weeks to people in rehab after a heart attack (110 finished). Walking distance rose more and effort felt easier on arginine. It is a third placebo trial after a heart attack, and the page doesn't mention it. The abstract reports no deaths or safety count, so it does not soften the warning. It also goes against \"it felt just as hard\" under Fatigue, though in heart patients.",
+   "fix": "Mention it in the heart row's counter_evidence with the reason it does not change the advice. Keep the Caution.",
+   "evidence_pmids": [
+    "35339987"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "Triglycerides: counter_evidence",
+   "problem": "\"none found after searching\" is untrue. Micker 2025, 100 people with narrowed leg arteries on 6 g a day for 60 days, found no effect on triglycerides or cholesterol.",
+   "fix": "Replace the line with that trial.",
+   "evidence_pmids": [
+    "41364169"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "Muscle Strength, Endurance, Muscle Mass: hand counts",
+   "problem": "Missed: Córdova-Martínez 2022, 3 g a day for 6 weeks against placebo in adults over 60 (66 people in three groups): no gain in grip strength, 6-minute distance or lean mass. Irandoust 2022 (48 men, 6 weeks) also found no difference in lean mass or body fat. Both back the D grades.",
+   "fix": "Add them as \"none\" and update the counts and the sentences that quote them.",
+   "evidence_pmids": [
+    "35337088",
+    "36571754"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "medium",
+   "where": "myths: natural Viagra",
+   "problem": "\"It doesn't work on demand\" has no source. The cited trials gave it daily. Mixtures taken 1 to 2 hours before sex (with yohimbine, or with AMP) did beat placebo, so the honest line is that arginine alone was tested as a daily dose.",
+   "fix": "Reword; see checks c5.",
+   "evidence_pmids": [
+    "12074777",
+    "23413135"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "low",
+   "where": "Power Output and Sprint Performance: Eken 2026 quote",
+   "problem": "The finding_quote is about arginine plus creatine, not arginine alone. The numbers on the page (543 vs 495 W) are the right ones for arginine alone.",
+   "fix": "Quote the arginine-against-placebo comparison from the table instead.",
+   "evidence_pmids": [
+    "42783813"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "low",
+   "where": "Muscle Strength: Fricke 2008",
+   "problem": "studies_basis counts peak force, and jump force per kg rose significantly more on arginine, but the trial is counted as \"none\" on grip alone. It is already \"split\" under Power.",
+   "fix": "Say the row counts lifting, joint and grip strength, or count it as split. D either way.",
+   "evidence_pmids": [
+    "18510549"
+   ]
+  },
+  {
+   "id": "F13",
+   "severity": "low",
+   "where": "Endurance: Sandbakk 2015",
+   "problem": "Arginine was added to nitrate and compared with nitrate alone. That is a fair test of arginine but not arginine on its own, and the page does not say so.",
+   "fix": "Add a few words to studies_basis.",
+   "evidence_pmids": [
+    "25445632"
+   ]
+  },
+  {
+   "id": "F14",
+   "severity": "low",
+   "where": "safety/side_effects",
+   "problem": "The 8 in 100 against 2 in 100 comes from Rhim 2019, whose trials include mixtures, some with yohimbine.",
+   "fix": "Add \"some used mixtures\".",
+   "evidence_pmids": [
+    "30770070"
+   ]
+  },
+  {
+   "id": "F15",
+   "severity": "low",
+   "where": "Preeclampsia: groups",
+   "problem": "\"Women on the arginine bars\" is the first mention of bars. A reader won't know the largest trial used food bars.",
+   "fix": "Say \"In the largest trial, which used food bars\".",
+   "evidence_pmids": [
+    "21596735"
+   ]
+  },
+  {
+   "id": "F16",
+   "severity": "low",
+   "where": "Blood Flow next to citrulline",
+   "problem": "Near-identical patterns (12 of 35 and 5 of 17 clear gains) are called mixed here and small on citrulline. Both are C.",
+   "fix": "Leave, or use one word on both pages.",
+   "evidence_pmids": [
+    "32980186"
+   ]
+  }
+ ],
  "examine": [],
- "overall": {}
+ "overall": {
+  "accuracy": 8,
+  "clarity": 8.5,
+  "organization": 8.5,
+  "ready": "after fixes"
+ }
 }

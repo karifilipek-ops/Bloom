@@ -513,5 +513,231 @@
    "matters": true
   }
  ],
- "grades": "all hold"
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "NCT05999682 gave apigenin alone to people and Borges 2022 fed it to healthy men, so \"no one\" was untrue. The new line holds after repeat searches in PubMed, OpenAlex, the registry and the web.",
+   "evidence_pmids": [
+    "35452808"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "Gurney preprint abstract and Kazemi abstract both read; the counter evidence now says neither tests apigenin.",
+   "evidence_pmids": [
+    "39106912"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "Kazemi: 10 trials and 772 people in the review, 5 in the pooled -1.88.",
+   "evidence_pmids": [
+    "39106912"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "Mastrofini full text: 25 on the evening product, 27 on placebo, 103 across four groups.",
+   "evidence_pmids": [
+    "42829807"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "Gurney is a second blend trial with apigenin. Lines reworded again to say \"we found\", and long use corrected: Hoensch 2008 gave a mixture with 20 mg of apigenin for over a year.",
+   "evidence_pmids": [
+    "42829807",
+    "18407592"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "confirmed",
+   "why": "Zick table: 50.3 to 34.2 against 33.9 to 32.9 minutes, p=0.41. The row is folded into Sleep Quality and the wording is right there.",
+   "evidence_pmids": [
+    "21939549"
+   ]
+  },
+  {
+   "id": "c7",
+   "verdict": "confirmed",
+   "why": "Same table; the uneven start is now stated.",
+   "evidence_pmids": [
+    "21939549"
+   ]
+  },
+  {
+   "id": "c8",
+   "verdict": "confirmed",
+   "why": "Wang 2026 only accepted animal studies, so it cannot show that human trials do not exist.",
+   "evidence_pmids": [
+    "42488186"
+   ]
+  },
+  {
+   "id": "c9",
+   "verdict": "confirmed",
+   "why": "Seven of 21 studies measured anxiety; Table 2 mostly points to calm. Zanoli found no calming effect, so \"went the other way\" was softened.",
+   "evidence_pmids": [
+    "42488186",
+    "10930722"
+   ]
+  },
+  {
+   "id": "c10",
+   "verdict": "confirmed",
+   "why": "Schwartz 2023 full text: 12 healthy adults, a week each, no change in clotting tests, nobody on warfarin. Letter stays Unclear.",
+   "evidence_pmids": [
+    "37730613",
+    "9459373"
+   ]
+  },
+  {
+   "id": "c11",
+   "verdict": "confirmed",
+   "why": "Group sizes confirmed; the paper contradicts itself on time awake, so leaving that out is right.",
+   "evidence_pmids": [
+    "42829807"
+   ]
+  },
+  {
+   "id": "c12",
+   "verdict": "confirmed",
+   "why": "Kramer gives about 1% for usual extracts; Zick gives 3.9 mg in 90 mg, six a day.",
+   "evidence_pmids": [
+    "38476603",
+    "21939549"
+   ]
+  },
+  {
+   "id": "c13",
+   "verdict": "confirmed",
+   "why": "Wu 2024 abstract reports proteins tied to testosterone, not a drop in the hormone in the mice.",
+   "evidence_pmids": [
+    "38964181"
+   ]
+  },
+  {
+   "id": "c14",
+   "verdict": "confirmed",
+   "why": "Ostovar abstract: most common events mild, 28 trials with no data.",
+   "evidence_pmids": [
+    "40374153"
+   ]
+  },
+  {
+   "id": "c15",
+   "verdict": "confirmed",
+   "why": "claims.json asks only for Sleep Quality, Anxiety and Testosterone. No human NAD result found, and the myth covers it.",
+   "evidence_pmids": [
+    "38476603"
+   ]
+  },
+  {
+   "id": "F1",
+   "verdict": "confirmed",
+   "why": "See c1.",
+   "evidence_pmids": [
+    "35452808"
+   ]
+  },
+  {
+   "id": "F2",
+   "verdict": "partly",
+   "why": "The second trial is real and now on the page. Only its abstract and search extracts could be read; the adviser role, share and donated product were seen again in a neutral search.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F3",
+   "verdict": "confirmed",
+   "why": "See c6.",
+   "evidence_pmids": [
+    "21939549"
+   ]
+  },
+  {
+   "id": "F4",
+   "verdict": "confirmed",
+   "why": "See c8.",
+   "evidence_pmids": [
+    "42488186"
+   ]
+  },
+  {
+   "id": "F5",
+   "verdict": "confirmed",
+   "why": "See c3.",
+   "evidence_pmids": [
+    "39106912"
+   ]
+  },
+  {
+   "id": "F6",
+   "verdict": "confirmed",
+   "why": "See c10.",
+   "evidence_pmids": [
+    "37730613"
+   ]
+  },
+  {
+   "id": "F7",
+   "verdict": "confirmed",
+   "why": "See c4.",
+   "evidence_pmids": [
+    "42829807"
+   ]
+  },
+  {
+   "id": "F8",
+   "verdict": "confirmed",
+   "why": "See c12.",
+   "evidence_pmids": [
+    "21939549",
+    "38476603"
+   ]
+  },
+  {
+   "id": "F9",
+   "verdict": "confirmed",
+   "why": "See c15.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F10",
+   "verdict": "confirmed",
+   "why": "The anxiety summary now gives the overall lean of the animal work, and the diet survey is described as a link only.",
+   "evidence_pmids": [
+    "42488186",
+    "38476603"
+   ]
+  },
+  {
+   "id": "second-read-1",
+   "verdict": "confirmed",
+   "why": "Added by the second reader: Zhang 2022 studied people with diagnosed or borderline anxiety, so it moved out of the everyday anxiety group.",
+   "evidence_pmids": [
+    "35378276"
+   ]
+  },
+  {
+   "id": "second-read-2",
+   "verdict": "confirmed",
+   "why": "Added by the second reader: \"nothing on months of daily use\" was untrue for mixtures. Hoensch 2008 added to the safety text, with its limits.",
+   "evidence_pmids": [
+    "18407592"
+   ]
+  },
+  {
+   "id": "second-read-3",
+   "verdict": "confirmed",
+   "why": "Added by the second reader: \"chamomile extract\" removed from the search aliases, because it treats a different product as apigenin.",
+   "evidence_pmids": []
+  }
+ ]
 }
