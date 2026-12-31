@@ -26,7 +26,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Tests (synthetic fixtures only)
@@ -44,7 +44,7 @@ jobs:
       # The "main protection" ruleset blocks direct pushes to main. GitHub Actions can't be on a personal repo's bypass
       # list, so the data commit is pushed with a deploy key that is (D6). Without the secret, checkout falls back to
       # the default token, as before.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ssh-key: ${{ secrets.SUPPLEMENT_DEPLOY_KEY }}
       - uses: actions/setup-node@v4
