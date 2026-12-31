@@ -1002,13 +1002,12 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     const m = await member(b, { seed: predSeed, reduced: true }); const p = m.page;
     await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
     ok(await p.locator(".wt-predwhen").count() > 0, "predictions with dates on the member Weight tab");
-    await is(p, ".wt-predlist li > b", "color", DUSK, "prediction days and dates (was purple #8467d4)");
-    await is(p, ".wt-predwhen small", "color", "#6c7090", "the dates under them stay Haze on white");
+    await is(p, ".wt-predwhen", "color", "#ffffff", "how long it takes, white on the night panel");
+    await is(p, ".wt-predwhen small", "color", "#cfc8f5", "the dates, quiet lavender on the night panel");
     await is(p, ".wt-trend .wc-label", "fill", DUSK, "trend chart labels (was #6d6787)");
-    await is(p, ".wt-predict .wc-label", "fill", DUSK, "predictions chart labels (was #6d6787)");
-    await is(p, ".wc-chipday", "fill", DUSK, "the 7d / 30d chip days (was #6d6787)");
+    await is(p, ".wt-predict .wc-label", "fill", "#cfc8f5", "predictions chart labels on the night panel");
+    await is(p, ".wc-chipday", "fill", "#cfc8f5", "the 7d / 30d chip days on the night panel");
     await is(p, "html.mb-on .wt-member .mb-wtcard .wt-st:first-child b", "color", INK, "the big Trend number (was #6e5eae)");
-    ok(await probe(p, '<svg class="wt-predict"><text class="wc-markday">7d</text><text class="wp-label">Today</text></svg>', ".wc-markday", "fill") === DUSK, "the 7- and 30-day point labels: .wc-markday fill " + DUSK);
     ok(await probe(p, '<svg><text class="wp-label">Today</text></svg>', ".wp-label", "fill") === DUSK, "the projection chart's labels: .wp-label fill " + DUSK);
     await m.ctx.close();
   });
@@ -1033,13 +1032,13 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
   await step(async () => {
     const m = await member(b, { signedIn: false, reduced: true }); const p = m.page;
     await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
-    await is(p, ".wt-hero .wt-hook:not(.wt-caption)", "color", INK, "landing hook (was purple #8467d4)");
+    await is(p, ".wt-head .wt-lede", "color", DUSK, "the line under the tool's name, as on every calculator");
     await is(p, ".wt-caption", "color", INK, "landing caption (was purple #8467d4)");
     await is(p, ".wt-example .wt-st:first-child b", "color", INK, "landing example's Trend number (was #6e5eae)");
     await is(p, ".wt-example .wc-label", "fill", DUSK, "landing chart labels");
     const sel = ".wt-trend .wt-ranges button[aria-pressed='true']";
-    await is(p, sel, "backgroundColor", LAV, "selected range (was #a58ae0)"); await is(p, sel, "borderTopColor", INK, "selected range edge (an Ink edge, section 26; was Lavender)"); await is(p, sel, "color", INK, "selected range text (was white)");
-    await edge(p, ".wt-trend .wt-ranges button[aria-pressed='false']", "an unselected range button");
+    await is(p, sel, "backgroundColor", "#ffffff", "selected range: the site's white tab"); await is(p, sel, "color", INK, "selected range text (was white)");
+    await is(p, ".wt-trend .wt-ranges button[aria-pressed='false']", "color", DUSK, "an unselected range");
     ok(await probe(p, '<p class="wt-extag">Example</p>', ".wt-extag", "color") === INK, "the plain landing's example tag: .wt-extag " + INK + " (was #8467d4)");
     ok(await probe(p, '<p class="wt-ctanote"><button class="pf-link">Sign in</button></p>', ".wt-ctanote .pf-link", "color") === INK, "the CTA note link: .wt-ctanote .pf-link " + INK + " (was #8467d4)");
     ok(await probe(p, '<p class="wt-toward">x</p>', ".wt-toward", "color") === INK, ".wt-toward text is ink (was #8c80dc)");
@@ -1314,7 +1313,7 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     await colourIs(p, ".mb-sechead a", A3F.INK, "Profile section links (.mb-sechead a, was #6e5eae)");
     await colourIs(p, ".pf-statlist .pf-plus", "#ffffff", "Your stats '+' (.pf-plus) on its dark panel (Tony, Dec 30)");
     ok(await probeIn(p, "main", '<a class="pf-gcol pf-gset" href="#"><span class="pf-gv pf-plus">+</span></a>', ".pf-gset .pf-plus") === A3F.INK, "a goal not yet set: its '+' is Midnight Ink (was #6e5eae)");
-    await colourIs(p, ".pf-gk", A3F.DUSK, "Profile goal labels (--mb-muted, was #5d5a78)");
+    await colourIs(p, ".pf-gk", "#cfc8f5", "Profile goal labels, on the night panel");
     ok(await probeIn(p, "main", '<a class="pf-gcol pf-gset" href="#"><span class="pf-gu">lb</span></a>', ".pf-gset .pf-gu") === A3F.INK, "a goal not yet set: .pf-gset .pf-gu is Midnight Ink (was #6e5eae)");
     await colourIs(p, ".mb-tab:not([aria-current='page'])", A3F.DUSK, "Profile: tab labels Dusk Ink");
     await p.goto(m.BASE + "/habits/"); await sleep(2800);
@@ -1335,7 +1334,7 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
   const AXE_EXCLUDE = [];   // A4: the @trainbloom handle is Midnight Ink now, so nothing is excluded
   // Delete entry in Flare Red is one of A3f's approved colours, a destructive action rather than an error message
   const COLOUR_EXC = [{ sel: ".mb-link.mb-danger", colours: ["#c42b3c"], why: "A3f: Delete in Flare Red" },
-    { sel: ".mb-night", colours: ["#e3defa", "#cfc8f5"], why: "Next milestone on the night panel (Tony, 2026-12-30): the calculators' dark result text (day.css); axe checks its contrast" },
+    { sel: ".mb-night", colours: ["#ffffff", "#e3defa", "#cfc8f5", "#ff9385"], why: "Next milestone and Predictions on the night panel (Tony, 2026-12-30 and 31): the calculators' dark result text (day.css); axe checks its contrast" },
     { sel: ".mb-ruler", colours: ["#fcfbff", "#c9c8e5", "#83e5f6", "#77779c"], why: "the weight ruler (Tony, Dec 2026): Where Do You Rank's night panel and its colours; its numbers fade towards the sides, and the weight itself is never faded" }];
   const STORAGE23 = ["@storage"];
   const hkRoute = (m) => m.ctx.route("**/assets/js/weight-tracker.js", async (route) => { const r = await route.fetch(); route.fulfill({ response: r, body: (await r.text()).replace('HK_LINK = ""', 'HK_LINK = "https://www.icloud.com/shortcuts/test"') }); });
@@ -1481,7 +1480,7 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
       });
     }
   }
-  console.log("26. The selected range and unit (W11, pending A3d): the selected state's edge is >= 3:1 against what is around it");
+  console.log("26. The selected range is the site's white tab; the selected unit's edge is >= 3:1 against what is around it");
   // WCAG 1.4.11: what marks the selected button must stand out at >= 3:1 from the track or card behind it. Measured: the
   // selected button's visible edge (an inset box-shadow ring, else its border when it has one, else its fill) against
   // the first opaque background behind the button. Member Weight tab, the landing's example chart, the local unit toggle.
@@ -1500,18 +1499,25 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     const x = await selEdge(p, sel), e = hex26(x.edge), g = hex26(x.bg), r = cr26(e, g);
     ok(r >= 3 && hex26(x.fill) === "#bcb2f6" && hex26(x.text) === "#1d1b2e", what + ": Starlight Lavender with Midnight Ink text, its edge " + e + " on " + g + " at " + r.toFixed(2) + ":1 (>= 3:1)");
   };
+  // the range tabs are the site's tab strip (Tony, 2026-12-31: no black line round the chosen one): white with a lip on
+  // Orbit Track, no edge, and the rest flat in it
+  const tabOk = async (p, scope, what) => {
+    const x = await p.evaluate((s) => { const st = document.querySelector(s + " .wt-ranges"), on = st.querySelector("[aria-pressed=true]"), off = st.querySelector("[aria-pressed=false]"), c = getComputedStyle(on), o = getComputedStyle(off);
+      return { strip: getComputedStyle(st).backgroundColor, fill: c.backgroundColor, text: c.color, border: c.borderTopWidth, lip: c.boxShadow, offFill: o.backgroundColor, offBorder: o.borderTopWidth, h: on.getBoundingClientRect().height, px: parseFloat(c.fontSize) }; }, scope);
+    ok(hex26(x.strip) === "#e3e6f4" && hex26(x.fill) === "#ffffff" && hex26(x.text) === "#1d1b2e" && x.border === "0px" && x.offBorder === "0px" && /0px 2px 0px/.test(x.lip) && /, 0\)$/.test(x.offFill) && x.h >= 48 && x.px >= 18, what + ": a white tab on the strip, no line round it (" + JSON.stringify(x) + ")");
+  };
   await step(async () => {
     const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
     await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
-    await selOk(p, "html.mb-on .wt-member .mb-wtcard .wt-ranges button[aria-pressed='true']", "member Weight tab, the selected range (was a white pill on #e7e8f6, 1.22:1)");
+    await tabOk(p, ".mb-wtcard", "member Weight tab, the selected range");
     await p.click("html.mb-on .wt-member .mb-wtcard .wt-ranges button[aria-pressed='false']"); await sleep(400);
-    await selOk(p, "html.mb-on .wt-member .mb-wtcard .wt-ranges button[aria-pressed='true']", "member Weight tab, another range picked");
+    await tabOk(p, ".mb-wtcard", "member Weight tab, another range picked");
     await m.ctx.close();
   });
   await step(async () => {
     const m = await member(b, { signedIn: false, local: local20(), reduced: true }); const p = m.page;
     await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
-    await selOk(p, ".wt-trend .wt-ranges button[aria-pressed='true']", "local mode, the selected range (was a Lavender border on white, 1.94:1)");
+    await tabOk(p, ".wt-trend", "local mode, the selected range");
     await openLocalLog(p);
     await selOk(p, ".wt-unitseg button[aria-pressed='true']", "local mode, the selected unit (was a Lavender fill beside white, 1.94:1)");
     await m.ctx.close();
@@ -1519,7 +1525,7 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
   await step(async () => {
     const m = await member(b, { signedIn: false, reduced: true }); const p = m.page;
     await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
-    await selOk(p, ".wt-example .wt-ranges button[aria-pressed='true']", "signed-out landing, the selected range");
+    await tabOk(p, ".wt-example", "signed-out landing, the selected range");
     await m.ctx.close();
   });
 
