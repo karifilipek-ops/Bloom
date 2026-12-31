@@ -175,7 +175,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "none found after searching: iodine supplementation urinary iodine randomized trial; iodized oil trials; kelp and potassium iodide trials in healthy adults. No controlled trial we read failed to raise urinary iodine.",
+   "counter_evidence": "none found after searching: iodine supplementation urinary iodine randomized trial; iodized oil trials; kelp and potassium iodide trials in healthy adults",
    "counter_sources": [],
    "counted_trials": [
     {
@@ -244,7 +244,7 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Six controlled trials measured thyroid hormones in adults. At 150 mcg a day nothing changed. At 400 mcg a day and above, and with kelp, the thyroid signal rose, which is the body working harder, not better. Only people who were genuinely short of iodine saw their numbers improve.",
+   "grade_reason": "Six controlled trials measured thyroid hormones in adults. At 150 mcg a day nothing changed. At 400 mcg a day and above, and with kelp, the gland was pushed to work harder, which is not better. Only in people who were short of iodine did any marker move in a good direction.",
    "safety_label": null,
    "effect_number": "On 150 mcg a day for 24 weeks, no change in TSH or free T4. In iodine-short overweight women on 200 mcg a day, TSH was 33% lower than placebo.",
    "real_life": "If your thyroid tests are normal, iodine will not make them better. If you feel tired or cold, get the blood test rather than guessing with a supplement, because taking more can push the numbers the wrong way.",
@@ -268,7 +268,7 @@
    ],
    "dose": "80 to 2,000 mcg a day",
    "duration": "14 days to 6 months",
-   "plain_english": "If you already get enough iodine, pills do not improve your thyroid hormones. In healthy adults the main change is that the thyroid signal creeps up at higher doses, which is the opposite of what the label promises. People who are truly short of iodine are the exception, and a blood test tells you which one you are.",
+   "plain_english": "If you already get enough iodine, pills do not improve your thyroid hormones. In healthy adults the main change at higher doses is that the thyroid has to work harder, which is the opposite of what the label promises. People who are truly short of iodine are the exception, and a blood test tells you which one you are.",
    "sources": [
     {
      "pmid": "26891118",
@@ -643,7 +643,7 @@
      "finding": "No trial has looked at thinking or focus in adults who get enough iodine."
     }
    ],
-   "dose": "150 to 200 mcg a day, or a single 400 mg dose of iodized oil",
+   "dose": "150 to 200 mcg a day, or one 400 mg capsule of iodized oil that lasts months",
    "duration": "4 to 28 weeks, with children followed to age 6",
    "plain_english": "In children who were genuinely short of iodine, two trials found small gains on thinking tests. Three more found nothing, including the big trials that gave iodine during pregnancy. Severe iodine shortage really does harm a developing brain, which is why salt is iodized. A pill for a well-fed brain is a different claim, and it has not been shown.",
    "sources": [
@@ -804,7 +804,7 @@
    "grade_reason": "Nobody has run a weight-loss trial of iodine in adults. The only weight data come from three trials in children in low-iodine areas, where weight ended up the same as placebo, and the review rates even that as low quality.",
    "safety_label": null,
    "effect_number": "Children weighed 0.4 lb less than placebo (0.2 kg), anywhere from 4 lb lighter to 3 lb heavier.",
-   "real_life": "That difference is smaller than a day of normal fluctuation on the scale. Iodine only changes your metabolism if a shortage was slowing your thyroid, and that is a diagnosis, not a guess.",
+   "real_life": "The gap between iodine and placebo in those trials was under half a pound, smaller than a day of normal fluctuation on the scale. Iodine only changes your metabolism if a shortage was slowing your thyroid, and that is a diagnosis, not a guess.",
    "groups": [
     {
      "group": "Adults trying to lose weight",
@@ -1788,6 +1788,10 @@
   }
  ],
  "proposed_claims": [
+  {
+   "name": "Metabolic Rate",
+   "why": "Iodine is sold as a metabolism booster, the claim already exists on the site, and one placebo-controlled trial measured it: resting metabolic rate did not change over 4 weeks of kelp even though the thyroid signal rose. One trial in 36 people makes it a D, but it answers the question buyers actually ask, and right now the answer only lives in a myth entry."
+  },
   {
    "name": "Breast Pain",
    "why": "Two randomized trials have given iodine for cyclic breast pain, which is a common reason people buy it. In 111 women, 3 to 6 mg a day of molecular iodine beat placebo on a pain scale, but the only author works for the company that makes it. A later trial of a formula with iodine, selenium and an oil found pain fell the same amount in both groups. The doses are far above the daily limit, so the row would need a safety note."

@@ -3,7 +3,7 @@
  "name": "Cinnamon",
  "updated": "2026-12-31",
  "rubric": "1.3",
- "status": "draft",
+ "status": "reviewed",
  "one_liner": "It may lower blood sugar a little in people with diabetes. For most other people it's a nice spice, and the common kind isn't one to take by the gram every day.",
  "rows": [
   {
@@ -35,7 +35,7 @@
     },
     {
      "group": "Cassia",
-     "finding": "In the newest review, trials that named cassia showed a drop when pooled. That group includes the 2003 trial with the warning, so don't lean on it hard. Most trials never said which kind they used."
+     "finding": "In the newest review, trials that named cassia showed a drop when pooled. That group includes a 2003 trial its own journal now warns about, so don't lean on it hard. Most trials never said which kind they used."
     },
     {
      "group": "Ceylon",
@@ -1379,7 +1379,7 @@
     },
     {
      "group": "The 2025 case",
-     "finding": "A 34-year-old woman had drunk cinnamon boiled in water several times a week for 10 years to lose weight. A month after going up to twice a day, she got jaundice. She recovered after stopping. She also took metformin, and nobody knew which kind of cinnamon it was."
+     "finding": "A 34-year-old woman had drunk cinnamon boiled in water several times a week for 10 years to lose weight. In the month before she got jaundice, she'd gone up to twice a day. She recovered after stopping. She also took metformin, and the kind of cinnamon isn't known."
     },
     {
      "group": "The 2018 case",
@@ -1858,8 +1858,8 @@
  "safety": {
   "upper_limit": "There's no official limit for cinnamon itself. For coumarin, Europe's daily limit is 0.1 mg per kg of body weight. For a 132-pound person that's about 1.5 to 2 grams a day of average cassia, but only about 0.6 grams of the strongest. The label won't tell you which you have. Ceylon has only traces.",
   "side_effects": "Mostly mild: upset stomach and allergic reactions. Cinnamon gum, candy, toothpaste and mouthwash can make your mouth sore if you're allergic to it. One man's body swelled with fluid on 1,000 mg a day, and it went away when he stopped. Never swallow a dry spoonful for a dare: doctors have warned that it can be breathed into the lungs.",
-  "interactions": "Blood thinners: ask your doctor before you take more than food amounts. An 80-year-old man on dabigatran (Pradaxa) died of stomach bleeding after 3 days of a boiled ginger and cinnamon drink. Ginger or the drug itself could be the cause. In a trial of 122 people on aspirin, one person bled in each group, with cinnamon or without. Diabetes medicine: cinnamon may add to it and push your sugar too low, so check more often and tell your doctor. Statins and other medicines that are hard on the liver: ask first, because of the coumarin in cassia. In a small trial, 6 grams a day of Ceylon cinnamon for 5 days didn't change levels of nicotine or the breast cancer drug letrozole.",
-  "talk_to_clinician_first": "You have liver disease or heart failure, or you take a blood thinner, medicine for diabetes, a statin or another medicine that can affect the liver. Surgery coming up: tell your surgeon. A 49-year-old man bled inside his belly after bowel cancer surgery, and his blood was slow to clot. He'd taken a tablespoon of Ceylon cinnamon a day for 10 months. The surgery itself can cause that bleeding, but his doctors advise stopping herbal remedies 2 weeks before a planned operation. Pregnant or breastfeeding: stick to the amounts in food. We looked for safety studies of cinnamon supplements in pregnant women and found none.",
+  "interactions": "Blood thinners: ask your doctor before you take more than food amounts. An 80-year-old man on the blood thinner dabigatran died of bleeding in his gut after 3 days of a boiled ginger and cinnamon drink. The ginger or the drug itself could be the cause. In a trial of 122 people on aspirin, one person bled in each group, with cinnamon or without. Diabetes medicine: cinnamon may add to it and push your sugar too low, so check more often and tell your doctor. Statins and other medicines that are hard on the liver: ask first, because of the coumarin in cassia. In a small trial, 6 grams a day of Ceylon cinnamon for 5 days didn't change levels of nicotine or the breast cancer drug letrozole.",
+  "talk_to_clinician_first": "You have liver disease or heart failure, or you take a blood thinner, medicine for diabetes, a statin or another medicine that can affect the liver. Surgery coming up: tell your surgeon. A 49-year-old man bled inside his belly after bowel cancer surgery, and his blood was slow to clot. He'd taken a tablespoon of Ceylon cinnamon a day for 10 months. The surgery itself can cause that bleeding, and Ceylon has very little coumarin, so the link isn't certain. Still, his doctors advise stopping herbal remedies 2 weeks before a planned operation. Pregnant or breastfeeding: stick to the amounts in food. We looked for safety studies of cinnamon supplements in pregnant women and found none.",
   "sources": [
    {
     "pmid": "29661513",
@@ -1973,7 +1973,7 @@
     "pmid": "31508385",
     "doi": "10.12890/2019_001190",
     "title": "Adding Herbal Products to Direct-Acting Oral Anticoagulants Can Be Fatal",
-    "first_author": "Maadarani O",
+    "first_author": "Maadarani OS",
     "year": 2019,
     "journal": "Eur J Case Rep Intern Med",
     "type": "other",
@@ -2184,6 +2184,7 @@
   "SAFETY: about 15 liver cases is 13 (Higaki 2018's abstract) plus Brancheau 2015 and Yesukumar 2025. Higaki's table lists 11, and it isn't clear if the 13 includes Higaki's own patient, so it could be 16. The older Japanese papers weren't opened.",
   "Khan 2003 (10.2337/diacare.26.12.3215) is under an expression of concern. Pools that hold it: Jafari 2025 (table: cassia, fasting glucose, with its cholesterol and triglyceride results apparently in a separate 4-comparison pool) and Fateh 2024 (blood fats). Yu 2023's text doesn't name it. For de Moura 2025, Namazi 2019 and Leach 2012 only the abstract was seen, so they may hold it too.",
   "Jafari 2025's text says cassia lowered LDL and triglycerides; its Table 3 shows neither was clear (LDL -0.19, -0.60 to 0.21; triglycerides -0.23, -0.50 to 0.04). The table is used. Its Ceylon subgroup also leaves out two trials its own trial table lists as C. verum (Zare 2019, Neto 2021), and Neto reported lower fasting sugar than placebo.",
+  "Amanak 2020 has a correction (PMID 33876922) with no abstract, so what it changed wasn't seen. Its cinnamon-against-placebo comparison has no test of its own in what was read; 5.4 vs 6.3 is counted as no clear win.",
   "Body Weight is graded none because RUBRIC wants the main, newest pool clear of no effect. Jafari 2025 isn't, though it becomes so without Pishdad 2018. Yazdanpanah 2020 and Mousavi 2020 were clear of zero; Namazi 2019 wasn't.",
   "Repeat papers in Jafari 2025, matched on trial size and setting: Talaei/Mirmiran/Davari, Zare 2019/2020, Azimi 2014/2016, Ziegenfuss/Roussel. Tangvarasittichai 2015 and Sengsuk 2016 look like one Thai trial but aren't proven to be; Blood Glucose counts them once.",
   "SAFETY: the FDA lead list was last read on 2026-12-31 (page dated 2026-12-14). It keeps growing, so recheck the brand count and range before launch.",

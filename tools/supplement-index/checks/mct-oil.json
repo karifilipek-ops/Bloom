@@ -547,5 +547,177 @@
    "matters": false
   }
  ],
- "grades": "Appetite B should be C (mixed, low); the other ten hold"
+ "grades": "Appetite B should be C (mixed, low); the other ten hold",
+ "decisions": [
+  {
+   "id": "F1",
+   "verdict": "confirmed",
+   "why": "Opened the abstracts of all counted trials and three full texts. Eating: pooled -0.44 (-0.81 to -0.08), but only 4 of 14 are clear wins. Hunger: 7 of the 9 trials that reported it found no difference. The claim covers both, so mixed, low, C. The row states both results.",
+   "evidence_pmids": [
+    "32212947",
+    "31319633",
+    "32248292",
+    "25074387"
+   ]
+  },
+  {
+   "id": "F2",
+   "verdict": "confirmed",
+   "why": "Bach 1982's abstract names cirrhosis, ketosis and acidosis as contraindications. 621424 gave no MCT and traced most C8 to longer fats, so it's rightly gone. Morgan 1974 found no harm by mouth, and the page says so.",
+   "evidence_pmids": [
+    "6814231",
+    "4841275",
+    "621424",
+    "12680910"
+   ]
+  },
+  {
+   "id": "F3",
+   "verdict": "confirmed",
+   "why": "Juby 2022: one of four scores better in the first phase, none in the second. Split. 8, 5 and 4 make 17. Letter unchanged.",
+   "evidence_pmids": [
+    "35310527"
+   ]
+  },
+  {
+   "id": "F4",
+   "verdict": "partly",
+   "why": "The 0.64 does include a coconut oil trial, but so does the 0.29 the reviewer kept: Avgerinos adds Yang 2015. Dropping both is right. Its three MCT-only trials give -0.54 (-1.24 to 0.16), not clear of zero.",
+   "evidence_pmids": [
+    "37248908",
+    "31870908",
+    "42063954"
+   ]
+  },
+  {
+   "id": "F5",
+   "verdict": "partly",
+   "why": "Van Wymelbeke 2001 is none: the smaller dinner was against fat substitute and carbs. The final tally is 4, 5 and 5 of 14, not 4, 5 and 6 of 15, because Kovacs 2001 had no other fat to compare and Clegg 2013 came in.",
+   "evidence_pmids": [
+    "11684530",
+    "23179202"
+   ]
+  },
+  {
+   "id": "F6",
+   "verdict": "confirmed",
+   "why": "Yost 1994: fasting sugar and insulin-driven sugar use not improved after 30 days in 5 people. Now on the row.",
+   "evidence_pmids": [
+    "7706596",
+    "17570262"
+   ]
+  },
+  {
+   "id": "F7",
+   "verdict": "confirmed",
+   "why": "Dobrowolski 2017's full text states the contraindication outright.",
+   "evidence_pmids": [
+    "29285339"
+   ]
+  },
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "See F1. Mixed or low consistency gives C in the rubric. Four other pages with the same split are C.",
+   "evidence_pmids": [
+    "32212947"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "The reason explains the C. Numbers follow the final count of 14.",
+   "evidence_pmids": [
+    "32212947"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "partly",
+   "why": "Van Wymelbeke is none, but the final split is 4, 5 and 5 of 14. See F5.",
+   "evidence_pmids": [
+    "11684530"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "Maher 2019's full text: no difference in hunger, fullness or desire to eat, while the liquid-breakfast lunch was smaller.",
+   "evidence_pmids": [
+    "31319633"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "See F2.",
+   "evidence_pmids": [
+    "6814231",
+    "4841275"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "confirmed",
+   "why": "Both sources are in the safety list and say what the page says.",
+   "evidence_pmids": [
+    "6814231",
+    "29285339"
+   ]
+  },
+  {
+   "id": "c7",
+   "verdict": "confirmed",
+   "why": "See F3.",
+   "evidence_pmids": [
+    "35310527"
+   ]
+  },
+  {
+   "id": "c8",
+   "verdict": "partly",
+   "why": "Went further than proposed: 0.29 is out too, because it also holds a coconut oil trial. The lead number is Bonnechère 2026's MCT part, 0.15 (0.06 to 0.25). Its full text says the coconut oil study was left out of it. Under 0.2, clear of zero, 17 trials: trivial, C.",
+   "evidence_pmids": [
+    "42063954",
+    "31870908",
+    "37248908"
+   ]
+  },
+  {
+   "id": "c9",
+   "verdict": "confirmed",
+   "why": "See F6.",
+   "evidence_pmids": [
+    "7706596"
+   ]
+  },
+  {
+   "id": "blind: Metabolic Rate",
+   "verdict": "refused",
+   "why": "The reviewer's B doesn't hold. Sizes run from about 30 to 120 kcal, on both sides of the 50 kcal line, and the effect faded by day 14 in one trial and day 28 in another. Small with low consistency is C.",
+   "evidence_pmids": [
+    "8654328",
+    "10348498",
+    "12634436"
+   ]
+  },
+  {
+   "id": "blind: Body Fat, Cognition and Muscle Strength effect words",
+   "verdict": "refused",
+   "why": "Letters agree. Body fat 0.89 kg is under the 1 kg line and cognition 0.15 is under the 0.2 line, so both are trivial. Muscle Strength has 3 trials all leaning one way: small, C.",
+   "evidence_pmids": [
+    "25651239",
+    "42063954",
+    "31334544"
+   ]
+  },
+  {
+   "id": "second reader: adding it on top",
+   "verdict": "confirmed",
+   "why": "Added to Body Weight: in Hoang 2024's Table 2 the MCT and butter coffee group averaged 74.2 kg before and 76.1 kg after, with no significant difference from plain coffee. The page only said no clear change.",
+   "evidence_pmids": [
+    "39027784"
+   ]
+  }
+ ]
 }

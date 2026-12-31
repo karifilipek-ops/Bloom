@@ -241,5 +241,132 @@
   "clarity": 9,
   "organization": 9,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Higaki 2018 and Yesukumar 2025 opened in full. The row now says about 15 published cases (13 counted by Higaki, plus Brancheau 2015 and Yesukumar 2025), some severe, mostly on Japanese herbal medicines, and tells the two newer cases with what else could explain them. Count stays at the 7 trials that checked, as RUBRIC asks; the blind count of 10 named no source.",
+   "evidence_pmids": [
+    "30828560",
+    "41158894",
+    "25923145",
+    "34212447"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Chase 2022 and Maadarani 2019 opened in full and told in interactions and talk-to-a-doctor, with what each man took and the other possible causes, plus the 2-week stop before surgery (from Chase) and the aspirin trial. One correction to the finding: Chase doesn't say there was no other cause; the authors suspect a surgical bleed made worse by slow clotting. The wrong unsure line is gone.",
+   "evidence_pmids": [
+    "35569314",
+    "31508385",
+    "35346499"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Both sums are given in Liver Injury, the upper limit and the myth: about 1.5 to 2 g of average cassia (3.0 to 3.9 mg per gram) and about 0.6 g of the strongest (10 mg per gram) for 132 pounds, that the label doesn't say, and that Ceylon has traces.",
+   "evidence_pmids": [
+    "22761548",
+    "20853872",
+    "21462332",
+    "27378929"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "partly",
+   "what": "Cassia and Ceylon are now told apart in seven rows and both forms. Disputed: that cassia lowered LDL and triglycerides. Jafari's text says so, but its Table 3 gives LDL -0.19 (-0.60 to 0.21) and triglycerides -0.23 (-0.50 to 0.04). Also, Ceylon isn't simply negative for blood sugar: Muthukuda 2025 and Ranasinghe 2025 (210 people) link an extract to lower fasting sugar after adjustment.",
+   "evidence_pmids": [
+    "40611215",
+    "39854533",
+    "41412108"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "disputed",
+   "what": "Stays D, none. RUBRIC takes the main result from the newest good review and says a range that includes no effect is none, not trivial: Jafari 2025 is -0.08 (-0.41 to 0.25), and Namazi 2019 and Lira Neto 2025 weren't clear either. Other pages' letters aren't evidence for this one. The reason, the older 2-pound results and the effect of dropping Pishdad 2018 are now in the row.",
+   "evidence_pmids": [
+    "40611215",
+    "31800140",
+    "30799194",
+    "30935562",
+    "40667904"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Amanak 2020 added as none (cinnamon 5.4, placebo 6.3; only figs are reported as winning), so 3 trials, still C. The Iran wording is gone and Wu 2026, opened in full, is cited.",
+   "evidence_pmids": [
+    "33320461",
+    "41983255"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "partly",
+   "what": "The count now comes from Jafari 2025, but as 25+, not 30. Its table lists the same trial more than once (Talaei, Mirmiran and Davari; Zare 2019 and 2020; Ziegenfuss and Roussel; Tangvarasittichai and Sengsuk), RUBRIC counts each trial once, and Khan 2003 is left out. No participant total fits that count, so it is null.",
+   "evidence_pmids": [
+    "40611215"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "partly",
+   "what": "Stays small, and the row now says why: one good pool is over the 5-point line (-15.3) and another is under it and not clear (-4.95), which RUBRIC makes small with low consistency. The letter is C either way.",
+   "evidence_pmids": [
+    "38917435",
+    "37447309"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "The Expression of Concern was opened in full and is in counter_evidence with Khan 2003. Khan isn't counted as a win or in the study count, and the pools that hold it, or may, are named in unsure.",
+   "evidence_pmids": [
+    "40834253",
+    "14633804",
+    "40611215",
+    "38362130"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "The Japan wording is replaced with average cassia, now also resting on 60 Czech store packages (mean 3.9 mg per gram). The liver test split was confirmed in Iwata's full text: 6 of 31 (19.4%) and 17 of 98 (17.3%).",
+   "evidence_pmids": [
+    "27378929",
+    "22761548"
+   ]
+  },
+  {
+   "id": "Pregnancy (reviewer unsure 1)",
+   "action": "fixed",
+   "what": "The NCCIH sentence is removed because the page can't be opened. A wider PubMed search found no human study of cinnamon supplements in pregnancy, and the page says that.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "Body Weight",
+   "action": "disputed",
+   "what": "D kept against the blind C; see F5.",
+   "evidence_pmids": [
+    "40611215"
+   ]
+  },
+  {
+   "id": "PCOS Symptoms",
+   "action": "disputed",
+   "what": "C, mixed, kept against the blind D. There are 4 placebo-controlled trials, not 3 (Kort 2014, Dastgheib 2022, Peivandi 2024, Hajimonfarednejad 2018), and they split, so too little research (0 to 3 trials) doesn't fit.",
+   "evidence_pmids": [
+    "24813595",
+    "36523331",
+    "38966626",
+    "29250843"
+   ]
+  }
+ ]
 }
