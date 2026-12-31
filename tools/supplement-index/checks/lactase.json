@@ -1,0 +1,549 @@
+{
+ "slug": "lactase",
+ "checked": "2026-12-31",
+ "retracted": [
+  {
+   "pmid": "28690131",
+   "who": "Storhaug 2017",
+   "in": "PubMed: lactase, retracted or expression of concern",
+   "effect_on_us": "none: not cited on our page. Don't use its figure that 68% of people have trouble digesting lactose."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "6434367",
+   "doi": null,
+   "how": "abstract",
+   "for": "Lactose Digestion",
+   "confirms": true,
+   "note": "62% less breath hydrogen; enzyme added to the milk 5 minutes before"
+  },
+  {
+   "pmid": "3918430",
+   "doi": "10.1093/ajcn/41.2.209",
+   "how": "abstract",
+   "for": "Lactose Digestion",
+   "confirms": true,
+   "note": "Enzyme stirred into milk, not a tablet"
+  },
+  {
+   "pmid": "3918431",
+   "doi": "10.1093/ajcn/41.2.222",
+   "how": "abstract",
+   "for": "Lactose Digestion",
+   "confirms": true,
+   "note": "Enzyme stirred into milk, not a tablet"
+  },
+  {
+   "pmid": "3106927",
+   "doi": null,
+   "how": "abstract",
+   "for": "Lactose Digestion",
+   "confirms": true,
+   "note": "Enzyme stirred into milk, not a tablet"
+  },
+  {
+   "pmid": "1543816",
+   "doi": "10.1111/j.1365-2036.1992.tb00545.x",
+   "how": "abstract",
+   "for": "Lactose Digestion",
+   "confirms": true,
+   "note": "Enzyme stirred into milk, not a tablet"
+  },
+  {
+   "pmid": "15674309",
+   "doi": "10.1038/sj.ejcn.1602098",
+   "how": "abstract",
+   "for": "Lactose Digestion, Abdominal Pain",
+   "confirms": true,
+   "note": "51.46 vs 13.97 ppm and score 3.7 vs 0.96 match; enzyme stirred in; score is combined symptoms, not pain"
+  },
+  {
+   "pmid": "36149331",
+   "doi": "10.1093/ajcn/nqac264",
+   "how": "full_text",
+   "for": "Lactose Digestion, Abdominal Pain, Bloating, Diarrhea",
+   "confirms": true,
+   "note": "All page numbers match; powder blended into the drink; gas odds 0.25, P = 0.007"
+  },
+  {
+   "pmid": "2122719",
+   "doi": "10.1001/archpedi.1990.02150350093034",
+   "how": "abstract",
+   "for": "Lactose Digestion, Abdominal Pain, Bloating, Diarrhea",
+   "confirms": true,
+   "note": "About 60 vs 7 ppm; each symptom rate given for placebo only, so the pain result is inferred"
+  },
+  {
+   "pmid": "1534729",
+   "doi": null,
+   "how": "abstract",
+   "for": "Lactose Digestion, Abdominal Pain, Bloating, Diarrhea",
+   "confirms": true,
+   "note": "Cramping and diarrhea lower in first 8 hours, bloating only in the next 8; no difference in blood sugar"
+  },
+  {
+   "pmid": "9725505",
+   "doi": "10.1007/BF03189363",
+   "how": "abstract",
+   "for": "Abdominal Pain, Diarrhea, diabetes warning",
+   "confirms": true,
+   "note": "8 people, 100 g lactose; gas also fell"
+  },
+  {
+   "pmid": "20391953",
+   "doi": null,
+   "how": "abstract",
+   "for": "Lactose Digestion",
+   "confirms": true,
+   "note": "Combined symptom score only"
+  },
+  {
+   "pmid": "25042846",
+   "doi": "10.1016/j.clnu.2014.06.012",
+   "how": "abstract",
+   "for": "Lactose Digestion, Abdominal Pain",
+   "confirms": true,
+   "note": "29% and 33% lower; lactase alone eased gas, pain fell with the combination"
+  },
+  {
+   "pmid": "33490624",
+   "doi": "10.1002/jgh3.12463",
+   "how": "full_text",
+   "for": "Lactose Digestion",
+   "confirms": true,
+   "note": "55% lower; symptom scores already differed at time 0"
+  },
+  {
+   "pmid": "34681517",
+   "doi": "10.3390/foods10102468",
+   "how": "full_text",
+   "for": "Abdominal Pain, Bloating, Diarrhea",
+   "confirms": true,
+   "note": "Pain, bloating and gas lower, diarrhea no different; no placebo tablet"
+  },
+  {
+   "pmid": "8223076",
+   "doi": "10.1007/BF01297079",
+   "how": "abstract",
+   "for": "Abdominal Pain, Bloating, Diarrhea",
+   "confirms": false,
+   "note": "Pain, bloating and diarrhea are named only at 50 g, with no difference: none, not split"
+  },
+  {
+   "pmid": "8147360",
+   "doi": null,
+   "how": "abstract",
+   "for": "Lactose Digestion, Abdominal Pain, Bloating",
+   "confirms": true,
+   "note": "Three brands, different results: split is right"
+  },
+  {
+   "pmid": "2499174",
+   "doi": "10.1093/ajcn/49.6.1233",
+   "how": "abstract",
+   "for": "Lactose Digestion",
+   "confirms": true,
+   "note": "Tablet 29 vs milk 33 ppm"
+  },
+  {
+   "pmid": "24967391",
+   "doi": "10.1155/2014/680196",
+   "how": "full_text",
+   "for": "Lactose Digestion, upper limit",
+   "confirms": false,
+   "note": "15,000 units one hour before; the page says trials stopped at 13,500"
+  },
+  {
+   "pmid": "20404262",
+   "doi": "10.7326/0003-4819-152-12-201006150-00241",
+   "how": "abstract",
+   "for": "Abdominal Pain",
+   "confirms": true,
+   "note": "Evidence insufficient for symptoms"
+  },
+  {
+   "pmid": "19021701",
+   "doi": "10.1111/j.1365-2362.2008.02035.x",
+   "how": "abstract",
+   "for": "left-out trial",
+   "confirms": true,
+   "note": "134 people, placebo test always first; leaving it out is right"
+  },
+  {
+   "pmid": "27706451",
+   "doi": "10.1590/S0004-28032016000400004",
+   "how": "abstract",
+   "for": "Safety",
+   "confirms": true,
+   "note": "128 analysed, 42 days, compared with Lactaid"
+  },
+  {
+   "pmid": "2500848",
+   "doi": null,
+   "how": "abstract",
+   "for": "IBS Symptoms",
+   "confirms": true,
+   "note": "12 people, no effect"
+  },
+  {
+   "pmid": "39201943",
+   "doi": "10.3390/children11081009",
+   "how": "full_text",
+   "for": "Interactions",
+   "confirms": true,
+   "note": "Babies: 13 of 22 helped with simethicone vs 85 of 91 without"
+  },
+  {
+   "pmid": "38426798",
+   "doi": "10.1002/jpn3.12144",
+   "how": "abstract",
+   "for": "Colic",
+   "confirms": true,
+   "note": "Five trials; two pooled found no clear difference"
+  },
+  {
+   "pmid": "10978944",
+   "doi": "10.1155/2000/794232",
+   "how": "abstract",
+   "for": "left-out trial",
+   "confirms": true,
+   "note": "Seven tablets, unblinded; abstract gives no unit count"
+  },
+  {
+   "pmid": "28690131",
+   "doi": "10.1016/S2468-1253(17)30154-1",
+   "how": "abstract",
+   "for": "retraction check",
+   "confirms": true,
+   "note": "Retracted; not used on our page"
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/abdominal-pain/grade",
+   "now": "B",
+   "should_be": "C",
+   "why": "Low consistency is a C under RUBRIC.md: no pooled range, 5 of 9 trials, and the one review calls the evidence insufficient.",
+   "kind": "grade",
+   "evidence": [
+    {
+     "pmid": "8223076",
+     "doi": "10.1007/BF01297079",
+     "quote": "symptom scores for bloating, cramping, nausea, pain, diarrhea, and flatus were not different between treatments and the control"
+    },
+    {
+     "pmid": "25042846",
+     "doi": "10.1016/j.clnu.2014.06.012",
+     "quote": "both the higher dose lactase and the combination preparation significantly reduced the symptoms most closely associated with H(2)-exhalation, namely flatulences and abdominal pain, respectively"
+    },
+    {
+     "pmid": "20404262",
+     "doi": "10.7326/0003-4819-152-12-201006150-00241",
+     "quote": "Evidence was insufficient that lactose-reduced solution or milk with a lactose content of 0 to 2 g, compared with greater than 12 g, is effective in reducing symptoms of lactose intolerance"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/abdominal-pain/consistency",
+   "now": "moderate",
+   "should_be": "low",
+   "why": "Moderate needs a pooled range clear of no effect. There is none.",
+   "kind": "grade",
+   "evidence": [
+    {
+     "pmid": "8223076",
+     "doi": "10.1007/BF01297079",
+     "quote": "symptom scores for bloating, cramping, nausea, pain, diarrhea, and flatus were not different between treatments and the control"
+    },
+    {
+     "pmid": "20404262",
+     "doi": "10.7326/0003-4819-152-12-201006150-00241",
+     "quote": "Evidence was insufficient that lactose-reduced solution or milk with a lactose content of 0 to 2 g, compared with greater than 12 g, is effective in reducing symptoms of lactose intolerance"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/abdominal-pain/counted_trials (Lin 1993, 8223076)",
+   "now": "split",
+   "should_be": "none",
+   "why": "Pain is named only at 50 g, with no difference.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "8223076",
+     "doi": "10.1007/BF01297079",
+     "quote": "symptom scores for bloating, cramping, nausea, pain, diarrhea, and flatus were not different between treatments and the control"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/abdominal-pain/studies_basis",
+   "now": "Counted by hand: controlled trials that gave lactase with lactose and reported stomach pain or cramping by name. 5 found less, 2 were split and 2 found no clear difference. Another 5 trials gave only one overall symptom result, so they are not counted here. All 5 improved.",
+   "should_be": "Counted by hand: controlled trials that gave lactase with lactose and reported stomach pain or cramping by name. 5 found less, 1 was split and 3 found no clear difference. Another 5 trials gave only one overall symptom result, so they are not counted here. All 5 improved.",
+   "why": "Follows from c3.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "8223076",
+     "doi": "10.1007/BF01297079",
+     "quote": "symptom scores for bloating, cramping, nausea, pain, diarrhea, and flatus were not different between treatments and the control"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows/abdominal-pain/grade_reason",
+   "now": "5 of the 9 trials found less pain, 2 were split and 2 found no clear change. None found more. Most were small, and few said how big the difference was.",
+   "should_be": "5 of the 9 trials found less pain, 1 was split and 3 found no clear change. None found more. One of the 5 had no placebo tablet, and another gave its pain figure only for the placebo.",
+   "why": "The tally and the reason for the C.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "8223076",
+     "doi": "10.1007/BF01297079",
+     "quote": "symptom scores for bloating, cramping, nausea, pain, diarrhea, and flatus were not different between treatments and the control"
+    },
+    {
+     "pmid": "25042846",
+     "doi": "10.1016/j.clnu.2014.06.012",
+     "quote": "both the higher dose lactase and the combination preparation significantly reduced the symptoms most closely associated with H(2)-exhalation, namely flatulences and abdominal pain, respectively"
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "where": "rows/bloating/counted_trials (Lin 1993, 8223076)",
+   "now": "split",
+   "should_be": "none",
+   "why": "Bloating and gas are named only at 50 g, with no difference.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "8223076",
+     "doi": "10.1007/BF01297079",
+     "quote": "symptom scores for bloating, cramping, nausea, pain, diarrhea, and flatus were not different between treatments and the control"
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "where": "rows/diarrhea/counted_trials (Lin 1993, 8223076)",
+   "now": "split",
+   "should_be": "none",
+   "why": "Diarrhea is named only at 50 g, with no difference.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "8223076",
+     "doi": "10.1007/BF01297079",
+     "quote": "symptom scores for bloating, cramping, nausea, pain, diarrhea, and flatus were not different between treatments and the control"
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "where": "rows/diarrhea/studies_basis",
+   "now": "Counted by hand: controlled trials that gave lactase with lactose and reported diarrhea by name. 3 found less, 2 were split and 2 found no clear difference. Trials that gave only a combined symptom score, and trials in babies and sick toddlers, are left out.",
+   "should_be": "Counted by hand: controlled trials that gave lactase with lactose and reported diarrhea by name. 3 found less, 1 was split and 3 found no clear difference. Trials that gave only a combined symptom score, and trials in babies and sick toddlers, are left out.",
+   "why": "Follows from c7.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "8223076",
+     "doi": "10.1007/BF01297079",
+     "quote": "symptom scores for bloating, cramping, nausea, pain, diarrhea, and flatus were not different between treatments and the control"
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "where": "rows/diarrhea/grade_reason",
+   "now": "3 of the 7 trials found less diarrhea, 2 were split and 2 found no clear difference. Two of the three wins came with 50 to 100 g of lactose, more than most people would have at once.",
+   "should_be": "3 of the 7 trials found less diarrhea, 1 was split and 3 found no clear difference. Two of the three wins came with 50 to 100 g of lactose, more than most people would have at once.",
+   "why": "Follows from c7.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "8223076",
+     "doi": "10.1007/BF01297079",
+     "quote": "symptom scores for bloating, cramping, nausea, pain, diarrhea, and flatus were not different between treatments and the control"
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "where": "proposed_claims/Gas",
+   "now": "Proposed as a new claim: \"The vocabulary has no such claim.\"",
+   "should_be": "Remove it. Count gas inside Bloating, which claims.json defines as \"Bloating or gas.\"",
+   "why": "The claim already exists, and probiotics and prebiotic-fiber count gas there.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "36149331",
+     "doi": "10.1093/ajcn/nqac264",
+     "quote": "Odds of abdominal pain (compared with placebo: 0.32, P = 0.036) and flatulence (compared with placebo: 0.25, P = 0.007) were lower with lactase in Booster Alpha"
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "where": "rows/bloating/studies and studies_basis",
+   "now": "7. Counted by hand: controlled trials that gave lactase with lactose and reported bloating by name. 3 found less, 2 were split and 2 found no clear difference. Another 5 trials gave only one overall symptom result, so they are not counted here. All 5 improved.",
+   "should_be": "9. Counted by hand: controlled trials that gave lactase with lactose and reported bloating or gas by name. 5 found less, 2 were split and 2 found no clear difference. Trials that gave only one overall symptom result are not counted here.",
+   "why": "Adds Xenos 1998 and de Vrese 2015 (gas, benefit) and makes Rasinkangas 2022 trial 1 split (gas yes, bloating no). Stays low consistency and C; grade_reason needs the same tally.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "36149331",
+     "doi": "10.1093/ajcn/nqac264",
+     "quote": "Odds of abdominal pain (compared with placebo: 0.32, P = 0.036) and flatulence (compared with placebo: 0.25, P = 0.007) were lower with lactase in Booster Alpha"
+    },
+    {
+     "pmid": "25042846",
+     "doi": "10.1016/j.clnu.2014.06.012",
+     "quote": "both the higher dose lactase and the combination preparation significantly reduced the symptoms most closely associated with H(2)-exhalation, namely flatulences and abdominal pain, respectively"
+    },
+    {
+     "pmid": "8223076",
+     "doi": "10.1007/BF01297079",
+     "quote": "symptom scores for bloating, cramping, nausea, pain, diarrhea, and flatus were not different between treatments and the control"
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "where": "rows/abdominal-pain/effect_number",
+   "now": "Odds of worse pain with 4,662 FCC against placebo: 0.32 (P = 0.036) with 25 g lactose in milk (33 adults); no clear difference with 25 g in water (34 adults) (Rasinkangas 2022). Combined symptom score: 0.96 vs 3.7 (Montalto 2005, 6,000 units).",
+   "should_be": "Odds of worse pain with 4,662 FCC mixed into the drink, against placebo: 0.32 (P = 0.036) with 25 g lactose in milk (33 adults); no clear difference with 25 g in water (34 adults) (Rasinkangas 2022).",
+   "why": "The powder was mixed into the drink, not swallowed as a tablet, and the Montalto score is combined symptoms, not pain.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "36149331",
+     "doi": "10.1093/ajcn/nqac264",
+     "quote": "Odds of abdominal pain (compared with placebo: 0.32, P = 0.036) and flatulence (compared with placebo: 0.25, P = 0.007) were lower with lactase in Booster Alpha"
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "where": "safety/upper_limit",
+   "now": "We found no official upper limit. Trials went up to 13,500 units at once. In a 6-week trial, 128 people took a tablet three times a day with no serious problems tied to it. We found little on years of daily use.",
+   "should_be": "We found no official upper limit. Trials went up to 15,000 units at once. In a 6-week trial, 128 people took a tablet three times a day with no serious problems tied to it. We found little on years of daily use.",
+   "why": "The Ibba 2014 study on this same page gave 15,000 units at once.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "24967391",
+     "doi": "10.1155/2014/680196",
+     "quote": "15000 Units of an acid-resistant Beta-Galactosidase obtained from Aspergillus oryzae"
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "where": "copy/lactase.json/summary",
+   "now": "Helps you digest dairy with less gas and cramping if you're lactose intolerant. Results for bloating are hit or miss.",
+   "should_be": "Helps you digest dairy if you're lactose intolerant, and may ease gas and cramps. Results for bloating are hit or miss.",
+   "why": "With pain at C, less cramping can only be a maybe.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "8223076",
+     "doi": "10.1007/BF01297079",
+     "quote": "symptom scores for bloating, cramping, nausea, pain, diarrhea, and flatus were not different between treatments and the control"
+    },
+    {
+     "pmid": "25042846",
+     "doi": "10.1016/j.clnu.2014.06.012",
+     "quote": "both the higher dose lactase and the combination preparation significantly reduced the symptoms most closely associated with H(2)-exhalation, namely flatulences and abdominal pain, respectively"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Most older trials were read as abstracts only (free full text: Baijal 2021, Agui",
+   "verdict": "accept",
+   "note": "Medow's pain, bloating and diarrhea benefits are inferred from one overall sentence. Fine to count, but it is part of why pain is a C (F1)."
+  },
+  {
+   "line": "de Vrese 2015: the abstract says the higher dose and the combination reduced fla",
+   "verdict": "settled",
+   "note": "The abstract supports that reading: lactase alone eased gas, not pain. Marking it none for pain is right."
+  },
+  {
+   "line": "Rasinkangas 2022 trial 2 (water) is split for digestion: the main measure missed",
+   "verdict": "accept",
+   "note": "Trial 2's main measure missed (ratio 0.49, 0.21 to 1.16) while peak and total gas fell. Split is right in both places."
+  },
+  {
+   "line": "Barillas 1987 and Corazza 1992 are tagged controlled clinical trials; their abst",
+   "verdict": "accept",
+   "note": "The rubric counts controlled trials; leaving out Rosado 1986 doesn't change the letter."
+  },
+  {
+   "line": "Szilagyi 2000 (seven lactase tablets, 19 people, 25 g lactose) was left out: tab",
+   "verdict": "accept",
+   "note": "The abstract confirms no blind and a separate first test. Leaving it out is right."
+  },
+  {
+   "line": "Aguilera 2021 has no placebo tablet, so its symptom results could partly be expe",
+   "verdict": "matters",
+   "note": "It is one of only 5 pain benefits, so it bears on the pain letter (F1). grade_reason should say it had no placebo tablet."
+  },
+  {
+   "line": "Baijal 2021: symptom scores already differed at time 0 (0.265 vs 1.306), before ",
+   "verdict": "accept",
+   "note": "Confirmed in the full text. Leaving it out of the symptom rows is right, but the page should say why (F7)."
+  },
+  {
+   "line": "IU and FCC units are both used in the trials and the page calls them \"units\". Mo",
+   "verdict": "accept",
+   "note": "The units aren't the same, but no conclusion rests on converting them."
+  },
+  {
+   "line": "Binkley 1996 has no abstract; its case is described from Voisin 2016 and Lohrenz",
+   "verdict": "accept",
+   "note": "Both papers read in full describe it as a milder reaction in the mouth and throat."
+  },
+  {
+   "line": "The EFSA 2009 opinion behind the 4,500 FCC claim, the NIDDK page and the Health ",
+   "verdict": "accept",
+   "note": "The 4,500 figure matches Rasinkangas 2022 and the trials."
+  },
+  {
+   "line": "No source of their own: that blends may not list lactase units, that whey isolat",
+   "verdict": "accept",
+   "note": "The blends line is practical advice, not a health claim."
+  },
+  {
+   "line": "Mean age for Rasinkangas trial 2 differs between the paper (40.2) and the EFSA r",
+   "verdict": "accept",
+   "note": "Not used on the page."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK44187/",
+   "would_settle": "Results by trial in the 2010 US government review",
+   "matters": false
+  },
+  {
+   "url": "https://www.europeanreview.org (Ojetti 2010)",
+   "would_settle": "Whether Ojetti gives pain and bloating separately",
+   "matters": true
+  },
+  {
+   "url": "https://www.nature.com/articles/1602098 (Montalto 2005)",
+   "would_settle": "Whether Montalto gives pain and bloating separately",
+   "matters": true
+  }
+ ],
+ "grades": "Change one: Abdominal Pain B to C. Keep Lactose Digestion B, Bloating C, Diarrhea C, IBS Symptoms D, Allergic Reactions Caution."
+}

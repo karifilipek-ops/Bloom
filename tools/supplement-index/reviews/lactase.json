@@ -1,37 +1,39 @@
 {
  "slug": "lactase",
  "reviewed": "2026-12-31",
+ "visitor_conclusion": "If dairy upsets me because I can't digest lactose, a lactase tablet with the first bite is worth trying: it usually helps me digest the milk sugar and may ease gas and cramps, less surely bloating. It won't help other gut trouble, and it doesn't make dairy safe with a milk allergy.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Lactose Digestion",
-   "ours": null,
+   "ours": "B",
    "mine": "B",
    "my_effect": "large",
    "my_studies": "18 (12 tablet/capsule/powder trials, 6 with enzyme added to milk at the meal)",
-   "why_if_different": "",
+   "why_if_different": "Same letter and same 18 trials. I guessed a large effect; moderate is fair, because 50 g of lactose and some brands beat the enzyme.",
    "my_basis": "Breath hydrogen falls about half to 88% at 12-25 g lactose, but not at 50 g in Lin 1993, not in one of two Rasinkangas trials, and only one of three products in Ramirez: moderate consistency, small trials."
   },
   {
    "claim": "Abdominal Pain",
-   "ours": null,
+   "ours": "B",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": "9 (5 benefit, 1 split, 3 no clear effect)",
-   "why_if_different": "",
+   "why_if_different": "One letter apart. See F1. I keep C: only 5 of 9 trials found less pain, one of those is inferred and one had no placebo tablet, there is no pooled result, and the one systematic review calls the symptom evidence insufficient. That is low consistency under RUBRIC.md, the same as the Bloating row.",
    "my_basis": "No pooled result. de Vrese's lactase-only arms, Booster Omega and Lin at 50 g found nothing for pain; the only systematic review (Shaukat 2010) calls symptom evidence insufficient."
   },
   {
    "claim": "Bloating",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": "9, bloating or gas together as the claim list defines it",
-   "why_if_different": "",
+   "why_if_different": "Same letter. I counted 9 trials because claims.json defines the claim as bloating or gas; the page counts 7, bloating only. See F3.",
    "my_basis": "Gas falls more reliably than bloating itself; Booster Alpha helped gas and not bloating, Booster Omega neither."
   },
   {
    "claim": "Diarrhea",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": "7",
@@ -40,7 +42,7 @@
   },
   {
    "claim": "IBS Symptoms",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": "1",
@@ -49,12 +51,132 @@
   },
   {
    "claim": "Allergic Reactions",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "rare allergy, some severe",
    "my_studies": "0",
    "why_if_different": "",
    "my_basis": "Two swallowed-supplement case reports, plus worker sensitization."
   }
- ]
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "rows/abdominal-pain/grade",
+   "problem": "B is one letter too high. There is no pooled result, so nothing shows a range clear of no effect, which `moderate` consistency needs. Only 5 of the 9 counted trials are a benefit, and two of those are weak: Medow 1990 gives the pain rate only for placebo (89%), and Aguilera 2021 had no placebo tablet. Lin 1993 is marked split, but the only result it gives for pain by name (50 g lactose) is no difference; at 20 g the abstract says only that symptoms fell overall, and the row says such trials aren't counted. de Vrese 2015 (lactase alone) and Rasinkangas 2022 trial 2 found nothing. That makes 5 benefit, 1 split, 3 none. The only systematic review (Shaukat 2010) says the evidence is insufficient. Bloating, with the same kind of record, is already low consistency and C.",
+   "fix": "Set consistency to low and grade to C, mark Lin 1993 as none, and correct the tally in studies_basis and grade_reason. Keep the effect small. Soften 'less gas and cramping' in copy/lactase.json (c14). Texts are in checks/lactase.json (c1 to c5).",
+   "evidence_pmids": [
+    "2122719",
+    "34681517",
+    "8223076",
+    "25042846",
+    "36149331",
+    "20404262"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "medium",
+   "where": "rows/bloating/counted_trials and rows/diarrhea/counted_trials",
+   "problem": "Lin 1993 is marked split in both rows. Its abstract names bloating and diarrhea only at 50 g of lactose, where neither differed from the control. At 20 g it reports symptoms overall, which both rows say they leave out.",
+   "fix": "Mark it none in both rows. Diarrhea becomes 3 benefit, 1 split, 3 none. Bloating becomes 3, 1 and 3 on bloating alone, or see F3 for the count with gas. Both letters stay C.",
+   "evidence_pmids": [
+    "8223076"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "proposed_claims (Gas) and rows/bloating",
+   "problem": "Gas belongs inside Bloating, not in a row of its own. claims.json defines Bloating as 'Bloating or gas.', so the note that the vocabulary has no such claim is untrue. The probiotics and prebiotic-fiber Bloating rows already count gas. Because this row counts bloating only, it leaves out two trials where lactase eased gas (Xenos 1998, de Vrese 2015) and the clearest gas number: odds 0.25, P = 0.007 in Rasinkangas 2022 trial 1.",
+   "fix": "Drop the proposed Gas claim. Count bloating or gas: 9 trials, 5 benefit (Medow, Sanders, Aguilera, Xenos, de Vrese), 2 split (Ramirez; Rasinkangas trial 1, gas yes and bloating no), 2 none (Lin; Rasinkangas trial 2). It stays low consistency and C. Add a groups line that gas eased more often than bloating, with the 0.25 figure.",
+   "evidence_pmids": [
+    "9725505",
+    "25042846",
+    "36149331",
+    "8223076"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "rows/lactose-digestion/studies_basis, groups, effect_number",
+   "problem": "The row mixes two ways of taking lactase without giving tablets their own result. In 8 of the 18 counted trials the enzyme was stirred into the drink just before (Rosado 1984, both Solomons 1985, Barillas 1987, Corazza 1992, Montalto 2005, both Rasinkangas 2022 trials). The biggest numbers (51 to 14 ppm, 62% lower, ratio 0.19) come from those, not from tablets, yet the page's advice is a tablet with the first bite. By my count the 10 trials of swallowed lactase gave 7 benefit, 2 split (Lin, Ramirez) and 1 little difference (Onwulata); the de Vrese abstract doesn't say what form it used. Milk treated hours ahead and probiotics are properly kept out of the counts.",
+   "fix": "Add a groups line for swallowed lactase on its own, and say which numbers came from lactase stirred into the drink. The letter stays B.",
+   "evidence_pmids": [
+    "6434367",
+    "3918430",
+    "3918431",
+    "3106927",
+    "1543816",
+    "15674309",
+    "36149331",
+    "2499174"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "rows/abdominal-pain/effect_number",
+   "problem": "Neither number is from a tablet and the line doesn't say so: Rasinkangas used a powder blended into the drink, and Montalto stirred the enzyme into the milk. The Montalto figure (0.96 vs 3.7) is a combined symptom score, not pain.",
+   "fix": "Say the lactase was mixed into the drink, and move the combined score to Lactose Digestion, whose definition covers symptoms after a measured amount of lactose.",
+   "evidence_pmids": [
+    "36149331",
+    "15674309"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "safety/upper_limit",
+   "problem": "'Trials went up to 13,500 units at once' is wrong. The page's own Ibba 2014 study gave 96 people 15,000 units at once (confirmed in the full text), and the Lactose Digestion row says so.",
+   "fix": "Change to 15,000.",
+   "evidence_pmids": [
+    "24967391"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "low",
+   "where": "rows/abdominal-pain, bloating and diarrhea/studies_basis",
+   "problem": "Two larger trials are left out with no reason a visitor can see. Baijal 2021 (47 people, placebo tablets) names pain, bloating and gas at one time point; it was dropped because scores already differed before the lactose. Portincasa 2008 (134 people, 6,750 and 11,250 units) saw breath gas fall 75% and 87%, but the placebo test always came first. Both omissions are right.",
+   "fix": "Add one sentence with the two reasons.",
+   "evidence_pmids": [
+    "33490624",
+    "19021701"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "low",
+   "where": "safety/talk_to_clinician_first (diabetes)",
+   "problem": "The warning rests on 8 people who took 100 g of lactose. Sanders 1992 (24 people, 50 g) found no difference in blood sugar, and the page doesn't say so. The advice to check is still harmless.",
+   "fix": "Keep the advice; add that a second trial saw no change.",
+   "evidence_pmids": [
+    "9725505",
+    "1534729"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "low",
+   "where": "search_log and safety/interactions",
+   "problem": "The interaction search was logged as 53 hits with titles unread. The same words return 2 today. I read every title from that search and four wider versions of it (73 hits in the largest). Nearly all are lab, animal or gene studies that use beta-galactosidase as a marker. None tests swallowed lactase with a medicine in adults, and none needs a warning. One small study found omeprazole raised people's own lactase, which is no concern. The simethicone study in babies is already on the page.",
+   "fix": "No change to the visitor's text. Update the search_log entry to say titles were read.",
+   "evidence_pmids": [
+    "41105359",
+    "24266719",
+    "7871380",
+    "39201943"
+   ]
+  }
+ ],
+ "examine": [],
+ "overall": {
+  "accuracy": 7,
+  "clarity": 8,
+  "organization": 8,
+  "ready": "after fixes"
+ }
 }
