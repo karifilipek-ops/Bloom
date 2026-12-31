@@ -1,21 +1,193 @@
 {
  "slug": "potassium",
  "reviewed": "2026-12-31",
- "visitor_conclusion": "PENDING",
+ "visitor_conclusion": "Potassium takes a few points off high blood pressure and potassium citrate stops repeat calcium kidney stones, but both take far more than the 99 mg pills US stores sell, it does nothing proven for cramps or hydration, and it can be dangerous if your kidneys are weak or you take certain heart or blood pressure medicines.",
  "right_conclusion": true,
  "blind_grades": [
-  {"claim": "Blood Pressure", "ours": null, "mine": "B", "my_effect": "small", "my_studies": 19, "why_if_different": "Clinic SBP -5.33 mmHg (95% CI -6.25 to -4.40) in 19 trials of untreated primary hypertension (Ravichagua Ashiyama 2026); 24-hour ambulatory only -2.80 (-4.32 to -1.28), random-effects -2.4 (-5.2 to 0.4). Poorolajal 2017 -4.25 (-5.96 to -2.53) in 23 trials; Aburto 2013 -3.49 with the effect seen in hypertension but not in people without it; Granal 2025 only -0.5 mmHg per 50 mmol in people without hypertension vs -5.3 with. Filippini 2020 U-shaped: benefit fades above a 30 mmol/d difference and BP rises above about 80 mmol/d, strongest at high sodium intake. Around 4-5 mmHg clinic sits in the small band (house line 5 noticeable / 2 trivial), heterogeneity I2 92%, RoB2 mostly some concerns: 10+ studies but moderate consistency means B, not A."},
-  {"claim": "Kidney Stones", "ours": null, "mine": "C", "my_effect": "large", "my_studies": 3, "why_if_different": "Cochrane (Phillips 2015) pooled 7 trials, 477 people: new stone formation RR 0.26 (0.10 to 0.68). But only 3 of those 7 (247 people) tested potassium citrate itself; 3 used potassium-sodium citrate and 1 potassium-magnesium citrate, which the rubric's own 'count only trials of the supplement itself' rule excludes. Three trials means fewer than 4, so C by the letter rules even though the effect is large. The doses (30 to 60 mEq/day, 1,170 to 2,340 mg potassium) are prescription potassium citrate, not a 99 mg store pill, and the page must say so."},
-  {"claim": "Stroke", "ours": null, "mine": "C", "my_effect": "small", "my_studies": 1, "why_if_different": "No randomized trial of potassium pills has measured stroke. The evidence is the SSaSS salt-substitute trial (Neal 2021, 20,995 people, 29.14 vs 33.65 strokes per 1,000 person-years, rate ratio 0.86, 0.77 to 0.96) and cohort studies (D'Elia 2011 RR 0.79; Aburto 2013 RR 0.76 from cohorts only). One very large trial of a 75/25 salt substitute, not a pill: C at most, and the row must say the trial changed the salt people cooked with."},
-  {"claim": "Heart Disease", "ours": null, "mine": "C", "my_effect": "small", "my_studies": 2, "why_if_different": "SSaSS (Neal 2021) major cardiovascular events 49.09 vs 56.29 per 1,000 person-years, rate ratio 0.87 (0.80 to 0.94); POTCAST (Jons 2025, 1,200 people with an implanted defibrillator) hazard ratio 0.76 (0.61 to 0.95) for arrhythmia, hospitalization or death. Aburto 2013 found no clear cohort link for cardiovascular disease (RR 0.88, 0.70 to 1.11) or coronary heart disease. Two trials, neither of a plain potassium pill in healthy adults: C."},
-  {"claim": "Muscle Cramps", "ours": null, "mine": "D", "my_effect": "too_little_research", "my_studies": 0, "why_if_different": "Patil 2026 (13 trials of electrolytes for cramps and myalgia) concludes calcium and potassium 'remain unsupported'; no potassium arm to pool. Costa 2026 found higher, not lower, post-race serum potassium in people who cramped. Miller 2012 showed two servings of banana raise plasma potassium only 0.2 mmol/L, too slowly to treat a cramp. No controlled trial of a potassium supplement preventing cramps."},
-  {"claim": "Hydration", "ours": null, "mine": "D", "my_effect": "none", "my_studies": 4, "why_if_different": "Maughan 1994: a 25 mmol/L KCl drink matched a 60 mmol/L NaCl drink and the mixed drink, with no difference between the three electrolyte drinks. Perez-Idarraga 2014: 'additional potassium in FCW and NEW did not result in additional rehydration benefits' over a sports drink. Killick 2026: no difference between water, sodium-potassium and potassium-rich solutions on fluid balance or thermal strain (p >= .152). Rezaei 2026 meta-regression of 32 studies found sodium the consistent predictor of fluid retention, with potassium not among them. Studied and it does not move: D."},
-  {"claim": "Bone Density", "ours": null, "mine": "C", "my_effect": "mixed", "my_studies": 5, "why_if_different": "Two trials positive: Jehle 2013 (201 older adults, 60 mEq K-citrate, spine aBMD +1.7% net of placebo over 24 months) and Jehle 2006 (161 postmenopausal women, +1.87% vs potassium chloride at 12 months). Against them, Lambert 2015 meta-analysis of 14 studies found 'no effect on bone formation markers or BMD', Macdonald 2008 (276 women, 2 years) found no BMD gain, and Moseley 2015 and Gregorio 2018 moved only turnover markers. Gains of 1.7 to 1.9% sit between the trivial line (1%) and the noticeable line (3%), and good reviews point both ways, so mixed and C."},
-  {"claim": "Blood Flow", "ours": null, "mine": "C", "my_effect": "small", "my_studies": 5, "why_if_different": "D'Elia 2023 pooled 5 studies / 8 cohorts (332 people): flow-mediated dilation +0.74% (0.22 to 1.25), but with funnel asymmetry (Begg p=0.05, Egger p=0.03) and a trim-and-fill estimate of only +0.27% (0.01 to 0.55). An earlier meta-analysis (Tang 2017, 7 trials, 409 people) found no FMD effect (SMD 0.278, -0.321 to 0.877) and only pulse pressure improved. Two decent reviews disagree, and FMD is a lab measure, not something a buyer feels: C."},
-  {"claim": "High Potassium", "ours": null, "mine": "Caution", "my_effect": "Harm in kidney disease and on certain drugs", "my_studies": 20, "why_if_different": "Cappuccio 2016 (20 trials, 1,216 people, 22 to 140 mmol/day) found serum potassium up only 0.14 mmol/L (0.09 to 0.19) and no creatinine change, with no serious hazardous effects in trials. But the same paper lists two fatal cases (serum potassium 8.9 and 10.8 mmol/L) after overdoses up to 723 mmol in a day, and cases at 70 to 133 mmol/day of salt substitute with an ACE inhibitor. Te Dorsthorst 2019: 35 case reports, 44 episodes, mean serum potassium 8.2 mmol/L, 17 of them with normal kidneys, 3 deaths. Harm in identifiable people at reachable doses: Caution, never Safe."},
-  {"claim": "Stomach Bleeding", "ours": null, "mine": "Caution", "my_effect": "Pills can injure the gut lining", "my_studies": 3, "why_if_different": "McMahon 1984 (225 men): erosions in 43% and ulcers in 11% on wax-matrix potassium chloride, against 0% erosions on liquid and 10.5% erosions / 1.2% ulcers on microencapsulated. Sinar 1986 (120 men, randomized, placebo-controlled): erosions in 14 of 30 on the wax matrix tablet and 1 of 30 on placebo, with one gastric ulcer. Lech 1987 found the microencapsulated capsule caused three ulcers. Leijonmarck 1985 reported 22 small-bowel ulcerations with slow-release tablets, 27% of that series died. Real harm from the dose form: Caution."}
+  {
+   "claim": "Blood Pressure",
+   "ours": "B",
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 19,
+   "why_if_different": "Clinic SBP -5.33 mmHg (95% CI -6.25 to -4.40) in 19 trials of untreated primary hypertension (Ravichagua Ashiyama 2026); 24-hour ambulatory only -2.80 (-4.32 to -1.28), random-effects -2.4 (-5.2 to 0.4). Poorolajal 2017 -4.25 (-5.96 to -2.53) in 23 trials; Aburto 2013 -3.49 with the effect seen in hypertension but not in people without it; Granal 2025 only -0.5 mmHg per 50 mmol in people without hypertension vs -5.3 with. Filippini 2020 U-shaped: benefit fades above a 30 mmol/d difference and BP rises above about 80 mmol/d, strongest at high sodium intake. Around 4-5 mmHg clinic sits in the small band (house line 5 noticeable / 2 trivial), heterogeneity I2 92%, RoB2 mostly some concerns: 10+ studies but moderate consistency means B, not A. AFTER OPENING THE FILE: ours is B too, with 32 trials (Filippini 2020) where I had counted the 19 untreated-hypertension trials of Ravichagua Ashiyama 2026; both sets sit behind the same letter, and the file's wider count is the better base. I stand by B."
+  },
+  {
+   "claim": "Kidney Stones",
+   "ours": "B",
+   "mine": "C",
+   "my_effect": "large",
+   "my_studies": 3,
+   "why_if_different": "Cochrane (Phillips 2015) pooled 7 trials, 477 people: new stone formation RR 0.26 (0.10 to 0.68). But only 3 of those 7 (247 people) tested potassium citrate itself; 3 used potassium-sodium citrate and 1 potassium-magnesium citrate, which the rubric's own 'count only trials of the supplement itself' rule excludes. Three trials means fewer than 4, so C by the letter rules even though the effect is large. The doses (30 to 60 mEq/day, 1,170 to 2,340 mg potassium) are prescription potassium citrate, not a 99 mg store pill, and the page must say so. AFTER OPENING THE FILE: ours is B on 7 trials. The file states the salt mix openly (3 plain potassium citrate, 3 potassium-sodium citrate, 1 potassium-magnesium citrate) and all 7 gave a potassium citrate salt against no citrate, so counting 7 is a fair reading of 'the supplement itself' and B follows from the rubric; my C was the strict reading and I no longer press it. What is missing is not the letter but the words: at 30 to 60 mEq/day this is a prescription medicine (Urocit-K label, 'Rx only'). My blind note's '1,170 to 2,340 mg' is my own conversion of 30 to 60 mEq."
+  },
+  {
+   "claim": "Stroke",
+   "ours": "D",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 1,
+   "why_if_different": "No randomized trial of potassium pills has measured stroke. The evidence is the SSaSS salt-substitute trial (Neal 2021, 20,995 people, 29.14 vs 33.65 strokes per 1,000 person-years, rate ratio 0.86, 0.77 to 0.96) and cohort studies (D'Elia 2011 RR 0.79; Aburto 2013 RR 0.76 from cohorts only). One very large trial of a 75/25 salt substitute, not a pill: C at most, and the row must say the trial changed the salt people cooked with. AFTER OPENING THE FILE: ours is D with 0 trials, and ours is right. SSaSS changed the salt people cooked with, so it is not a pill trial and should not be counted as one; the file puts it in a group instead, which is the correct place. I withdraw my C."
+  },
+  {
+   "claim": "Heart Disease",
+   "ours": "D",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 2,
+   "why_if_different": "SSaSS (Neal 2021) major cardiovascular events 49.09 vs 56.29 per 1,000 person-years, rate ratio 0.87 (0.80 to 0.94); POTCAST (Jons 2025, 1,200 people with an implanted defibrillator) hazard ratio 0.76 (0.61 to 0.95) for arrhythmia, hospitalization or death. Aburto 2013 found no clear cohort link for cardiovascular disease (RR 0.88, 0.70 to 1.11) or coronary heart disease. Two trials, neither of a plain potassium pill in healthy adults: C. AFTER OPENING THE FILE: ours is D with 0 trials, and ours is right. SSaSS is a salt substitute and POTCAST gave pills and/or a potassium-raising drug to people with defibrillators, so neither is a trial of a plain potassium pill. I withdraw my C."
+  },
+  {
+   "claim": "Muscle Cramps",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 0,
+   "why_if_different": "Patil 2026 (13 trials of electrolytes for cramps and myalgia) concludes calcium and potassium 'remain unsupported'; no potassium arm to pool. Costa 2026 found higher, not lower, post-race serum potassium in people who cramped. Miller 2012 showed two servings of banana raise plasma potassium only 0.2 mmol/L, too slowly to treat a cramp. No controlled trial of a potassium supplement preventing cramps."
+  },
+  {
+   "claim": "Hydration",
+   "ours": "C",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 4,
+   "why_if_different": "Maughan 1994: a 25 mmol/L KCl drink matched a 60 mmol/L NaCl drink and the mixed drink, with no difference between the three electrolyte drinks. Perez-Idarraga 2014: 'additional potassium in FCW and NEW did not result in additional rehydration benefits' over a sports drink. Killick 2026: no difference between water, sodium-potassium and potassium-rich solutions on fluid balance or thermal strain (p >= .152). Rezaei 2026 meta-regression of 32 studies found sodium the consistent predictor of fluid retention, with potassium not among them. Studied and it does not move: D. AFTER OPENING THE FILE: ours is C/mixed on the same 4 trials. Re-reading the rubric, 'mixed' (a real split: 1 benefit, 1 split, 1 worse, 1 none) is defensible and D is not clearly forced, so I withdraw the letter and press instead on direction: the row says direction 'improves' while its own plain_english says potassium is not what hydrates. Also, in my blind note I listed Killick among the counted trials: its potassium-rich drink was coconut water, which the file correctly keeps out of the count."
+  },
+  {
+   "claim": "Bone Density",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 5,
+   "why_if_different": "Two trials positive: Jehle 2013 (201 older adults, 60 mEq K-citrate, spine aBMD +1.7% net of placebo over 24 months) and Jehle 2006 (161 postmenopausal women, +1.87% vs potassium chloride at 12 months). Against them, Lambert 2015 meta-analysis of 14 studies found 'no effect on bone formation markers or BMD', Macdonald 2008 (276 women, 2 years) found no BMD gain, and Moseley 2015 and Gregorio 2018 moved only turnover markers. Gains of 1.7 to 1.9% sit between the trivial line (1%) and the noticeable line (3%), and good reviews point both ways, so mixed and C. AFTER OPENING THE FILE: ours is C/mixed on 5 trials, same as mine. Two corrections to my own blind text: the null trial I called 'Moseley 2015' is Gregory 2015 (PMID 26401577), and I never saw the author name for PMID 30213095, which I called 'Gregorio 2018' and which measured turnover markers, not density."
+  },
+  {
+   "claim": "Blood Flow",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 5,
+   "why_if_different": "D'Elia 2023 pooled 5 studies / 8 cohorts (332 people): flow-mediated dilation +0.74% (0.22 to 1.25), but with funnel asymmetry (Begg p=0.05, Egger p=0.03) and a trim-and-fill estimate of only +0.27% (0.01 to 0.55). An earlier meta-analysis (Tang 2017, 7 trials, 409 people) found no FMD effect (SMD 0.278, -0.321 to 0.877) and only pulse pressure improved. Two decent reviews disagree, and FMD is a lab measure, not something a buyer feels: C. AFTER OPENING THE FILE: ours is C as well; we differ only on the word for the effect (ours 'mixed', mine 'small'). Ours is the better label, because Tang 2017 found no FMD effect at all and D'Elia 2023 survives trim-and-fill at only +0.27%."
+  },
+  {
+   "claim": "High Potassium",
+   "ours": "Caution",
+   "mine": "Caution",
+   "my_effect": "Harm in kidney disease and on certain drugs",
+   "my_studies": 20,
+   "why_if_different": "Cappuccio 2016 (20 trials, 1,216 people, 22 to 140 mmol/day) found serum potassium up only 0.14 mmol/L (0.09 to 0.19) and no creatinine change, with no serious hazardous effects in trials. But the same paper lists two fatal cases (serum potassium 8.9 and 10.8 mmol/L) after overdoses up to 723 mmol in a day, and cases at 70 to 133 mmol/day of salt substitute with an ACE inhibitor. Te Dorsthorst 2019: 35 case reports, 44 episodes, mean serum potassium 8.2 mmol/L, 17 of them with normal kidneys, 3 deaths. Harm in identifiable people at reachable doses: Caution, never Safe. AFTER OPENING THE FILE: ours is Caution on the same 20 trials, same reasoning. Te Dorsthorst's 3 deaths and 17 normal-kidney episodes are in the file's sources (PMID 29588531)."
+  },
+  {
+   "claim": "Stomach Bleeding",
+   "ours": "Caution",
+   "mine": "Caution",
+   "my_effect": "Pills can injure the gut lining",
+   "my_studies": 3,
+   "why_if_different": "McMahon 1984 (225 men): erosions in 43% and ulcers in 11% on wax-matrix potassium chloride, against 0% erosions on liquid and 10.5% erosions / 1.2% ulcers on microencapsulated. Sinar 1986 (120 men, randomized, placebo-controlled): erosions in 14 of 30 on the wax matrix tablet and 1 of 30 on placebo, with one gastric ulcer. Lech 1987 found the microencapsulated capsule caused three ulcers. Leijonmarck 1985 reported 22 small-bowel ulcerations with slow-release tablets, 27% of that series died. Real harm from the dose form: Caution. AFTER OPENING THE FILE: ours is Caution with 5 placebo-controlled endoscopy trials where I counted 3; ours is right, because Alsop 1984 and Kendall 1985 are placebo-controlled and null, and counting them is what makes consistency 'low' honest. The '27% of that series died' in my blind note is Leijonmarck's mortality figure for the small-bowel ulcer series."
+  }
  ],
- "findings": [],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "safety/interactions and rows/high-potassium/groups",
+   "problem": "Trimethoprim is missing from the drugs that raise potassium, although the page's own source says so. The EMCREG consensus (Kreitzer 2025, PMID 39809248, cited on this page) lists 'Trimethoprim' and 'trimethoprim-sulfamethoxazole' with the potassium-sparing diuretics, and also names chronic heparin and calcineurin inhibitors (cyclosporine, tacrolimus). Trimethoprim is a common antibiotic a buyer can be on for a week without thinking about potassium.",
+   "fix": "Add trimethoprim (Bactrim/co-trimoxazole) to safety.interactions beside the potassium-sparing diuretics, and to the 'On lisinopril, losartan, spironolactone or a similar medicine' group in the High Potassium row. Heparin and cyclosporine or tacrolimus can go in the same sentence from the same source.",
+   "evidence_pmids": [
+    "39809248"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "rows/kidney-stones/plain_english, dose, groups and copy/potassium.json",
+   "problem": "The page never says that potassium citrate at the doses that worked is a prescription medicine in the US. It says 'do this with your doctor' and 'at doses a doctor should set', which reads like strong advice about a supplement. The US label (Urocit-K, Mission Pharmacal, DailyMed setid 72cdea1b-2240-41db-987d-86d5c6aaa978, opened this session) is marked 'Rx only' and 'HUMAN PRESCRIPTION DRUG LABEL', comes as 5, 10 and 15 mEq tablets, and starts at 30 mEq/day for mild to moderate hypocitraturia and 60 mEq/day for severe. A visitor reading the row could go looking for a store pill that cannot legally hold that dose.",
+   "fix": "Say it plainly in the row and in the one-liner: at 30 to 60 mEq a day potassium citrate is a prescription drug in the US, not a supplement, and the same label is contraindicated in renal insufficiency and with triamterene, spironolactone or amiloride. The DailyMed label has no DOI or PMID, so list it the way the potassium chloride label is already handled in unsure.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F3",
+   "severity": "high",
+   "where": "safety/upper_limit and rows/high-potassium (real_life, plain_english, groups)",
+   "problem": "Nothing on the page tells a reader not to swallow a lot of pills at once, which is how healthy people get hurt. 'Healthy people handle normal doses fine' sits beside 'mostly come from taking a lot at once' in a group, and neither says don't. The page's own full-text source (Cappuccio 2016, PMID 27566636) records overdoses up to 723 mmol in a day with two fatal cases (serum potassium 8.9 and 10.8 mmol/L), and Te Dorsthorst 2019 (PMID 29588531, cited) found 17 of 44 severe episodes in people with normal kidney function, with 3 deaths.",
+   "fix": "Add one plain sentence to safety and to the High Potassium row: never swallow several pills at once or double up to catch up on a day you missed; large single doses have killed people whose kidneys were normal. Keep it next to 'Healthy people handle normal doses fine' so the two are read together.",
+   "evidence_pmids": [
+    "27566636",
+    "29588531"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "rows/kidney-stones/sources, consistency and grade_reason",
+   "problem": "A newer and much larger review of the same question is missing. Asher 2026 (PMID 41871357, Annals of Internal Medicine, AHRQ review, searched through December 2025, 31 studies) concludes alkali treatment 'may reduce stone recurrence' at LOW strength of evidence. A 2025 umbrella review (Veronese, PMID 40891477) instead reports potassium citrate cutting recurrence by 79% with high-certainty GRADE. The page rests on Cochrane 2015 and Fink 2013 and calls consistency 'high', with no sign that the newest review rates the certainty low.",
+   "fix": "Cite Asher 2026 (and Veronese 2025 if a second review is wanted), and either drop consistency to moderate or add a clause to grade_reason saying the 2026 AHRQ review calls this low-certainty evidence. The direction and the B letter can stand.",
+   "evidence_pmids": [
+    "41871357",
+    "40891477"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "rows/blood-pressure/groups",
+   "problem": "There is no group for salt intake, although it is the biggest thing that decides whether potassium does anything for a given reader, and the page's own full-text source says so. Filippini 2020 (PMID 32500831) reports the BP-lowering effect 'stronger ... at higher levels of sodium intake' and much weaker in the lowest sodium category, under about 3,000 mg/day. The row has groups for treated, untreated and normal blood pressure but says nothing about how salty the reader's diet is.",
+   "fix": "Add a group: on a high-salt diet (about 4 g sodium a day or more) the drop is biggest; on a low-salt diet, under about 3,000 mg a day, there is little left to gain.",
+   "evidence_pmids": [
+    "32500831"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "rows/hydration/direction",
+   "problem": "The Hydration row is set to direction 'improves' while everything else in it says the opposite: effect 'mixed', consistency 'low', quality 'serious_concerns', one benefit against one split, one worse and one null trial, a plain_english that reads 'Potassium isn't what makes a drink hydrating. Sodium is.', and a 2026 review of 32 drink studies that credits sodium. A row flagged as improving is read as a reason to buy.",
+   "fix": "Set direction to 'neutral' (the grade stays C under the rubric). If the row is reread as 'studied and it does not move', effect 'none' with direction 'neutral' gives D, which is also defensible; 'improves' is not.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F7",
+   "severity": "low",
+   "where": "rows/kidney-stones/participants and effect_number",
+   "problem": "The row carries participants 477 while the quoted result beside it is '7 trials, 324 people'. Both come from Cochrane, but nothing on the page explains why the headline count and the outcome count differ, and a careful reader will take one of them for an error.",
+   "fix": "Say in studies_basis that 477 is everyone randomized in the 7 trials and 324 is the number in the new-stone analysis.",
+   "evidence_pmids": [
+    "26439475"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "low",
+   "where": "rows/blood-flow/effect_number",
+   "problem": "The effect_number quotes D'Elia 2023's '5 studies, 332 people', which is not the row's own 5 trials and 191 people. Two different sets of five sit in the same row and read as one.",
+   "fix": "Name the pooled figure as D'Elia's, or align the counts.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F9",
+   "severity": "low",
+   "where": "rows/blood-pressure/groups ('Normal blood pressure')",
+   "problem": "The group for people with normal blood pressure rests on a single 25-man trial, when pooled estimates exist: Aburto 2013 found no effect in people without hypertension, Granal 2025 about -0.5 mmHg per 50 mmol, and a 2024 review in normotensives (PMID 39519450) about -2 mmHg overall.",
+   "fix": "Replace the single trial with a pooled line, or keep it and add the pooled figure beside it.",
+   "evidence_pmids": [
+    "39519450"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "low",
+   "where": "forms/'99 mg pills' and safety/upper_limit",
+   "problem": "Two gaps the file already admits in unsure are still open after my own attempts. No official page could be opened here to explain why US pills hold only 99 mg (eCFR and accessdata.fda.gov do not resolve in this session, the NIH ODS page returns 403, NCBI Bookshelf serves a captcha), and none to confirm that no upper limit has been set. Stone 2016 (PMID 27455317, full text, already cited) does support the gap itself: the US adequate intake is 4,700 mg/day against an average intake of 2,591 mg/day, with only about 3% of adults meeting it, and supplements are 'less attractive' because the quantity needed is large and the compounds bitter.",
+   "fix": "Leave the 99 mg reason out until a source opens, as the page already does, and keep the honest 'We didn't find an official upper limit'. Stone 2016 can carry the size of the gap in the 99 mg form entry.",
+   "evidence_pmids": [
+    "27455317"
+   ]
+  }
+ ],
  "examine": [],
- "overall": {"accuracy": 0, "clarity": 0, "organization": 0, "ready": "after fixes"}
+ "overall": {
+  "accuracy": 8,
+  "clarity": 9,
+  "organization": 9,
+  "ready": "after fixes"
+ }
 }
