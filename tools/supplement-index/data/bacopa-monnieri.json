@@ -100,7 +100,7 @@
    "grade_reason": "Seven of the 15 trials found better memory than placebo, three found it on some tests only, and five found nothing. Reviews split the same way. The trials are small and use different tests, so nobody can say how big a real gain would be.",
    "safety_label": null,
    "effect_number": "Brimson 2021, trials with placebo: remembering a word list after a delay, SMD 0.85 (95% CI −0.22 to 1.91; 4 trials, 239 people), unclear; remembering a short story, SMD 1.11 (0.43 to 1.80; 3 trials, 162 people), clear. Marsh 2026, healthy working-age adults: memory overall 95% CI −0.22 to 0.17, P = .80. Tiemtad 2026: 300 to under 600 mg a day beat placebo on delayed memory; 600 mg or more beat placebo on working memory, SMD 2.03 (1.28 to 2.78), an unusually large figure. Raghav 2006: total memory score 57.4 to 70.2 on bacopa, 57.5 to 64.6 on placebo.",
-   "real_life": "In one good result, adults over 55 with memory complaints gained about 13 points on a memory test after 12 weeks. The placebo group gained about 7 just from practice. Other trials saw no gap at all.",
+   "real_life": "In one good result, adults over 55 with memory complaints gained about 13 points on a memory test after 12 weeks. The placebo group gained about 7. Other trials saw no gap at all.",
    "groups": [
     {
      "group": "Over 55",
@@ -125,7 +125,7 @@
    ],
    "dose": "Mostly 300 mg of extract a day, with a range of 160 to 600 mg",
    "duration": "6 to 13 weeks, usually 12",
-   "plain_english": "Bacopa may help you hold on to new information a bit better, but only after about 12 weeks of daily use. Around half the trials found a gain and a third found nothing. Older adults have the better odds. The biggest recent trial found no memory benefit at all.",
+   "plain_english": "Bacopa may help you hold on to new information a bit better, but give it about 12 weeks of daily use. Around half the trials found a gain and a third found nothing. Older adults have the better odds. The biggest recent trial found no memory benefit at all.",
    "sources": [
     {
      "pmid": "33436817",
@@ -1077,7 +1077,7 @@
    ],
    "dose": "300 mg of extract a day in the trial that states its dose; 320 or 640 mg as one dose",
    "duration": "One dose, or 12 weeks",
-   "plain_english": "Taken daily for about 12 weeks, bacopa may help you feel a bit less stressed. That rests on two small trials, so treat it as a maybe. One dose before a stressful day did nothing.",
+   "plain_english": "Taken daily for about 12 weeks, bacopa may help you feel a bit less stressed. That rests on just two trials, so treat it as a maybe. A single dose didn't make a hard mental test feel any less stressful.",
    "sources": [
     {
      "pmid": null,
@@ -1723,7 +1723,7 @@
  "forms": [
   {
    "form": "CDRI 08 (KeenMind)",
-   "what_we_know": "One of the two most studied extracts. Each capsule in the trials had 150 or 160 mg, taken twice a day, with at least 55% bacosides, the plant's active compounds. Results are mixed: early trials found some memory gains and a 2021 trial found none.",
+   "what_we_know": "One of the two most studied extracts. Each capsule in the trials had 150 or 160 mg, two a day, with at least 55% bacosides, the plant's active compounds. Results are mixed: early trials found some memory gains and a 2021 trial found none.",
    "sources": [
     {
      "pmid": "34315377",
@@ -1814,6 +1814,18 @@
      "read": "abstract",
      "finding_quote": "there were no significant differences between the two groups on any of the cognitive measures. However, there was a trend for lower state anxiety in the B. monniera (Brahmi) group as compared to placebo group.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "41575193",
+     "doi": "10.1093/ijnp/pyag003",
+     "title": "The efficacy of nutritional phytochemical compounds in improving cognition.",
+     "first_author": "Marsh A",
+     "year": 2026,
+     "journal": "The international journal of neuropsychopharmacology",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Bacomind^129^ (BaMo extract), 225 mg twice daily for 12 weeks",
+     "funding_or_coi": null
     }
    ]
   },
@@ -1894,7 +1906,7 @@
   "upper_limit": "We found no official maximum. Trials in adults have used up to 600 mg of extract a day for 12 weeks without serious problems. We found no placebo trial longer than about 14 weeks, so long-term safety is unknown.",
   "side_effects": "Mostly your stomach: nausea, cramps and more trips to the bathroom. In the 2025 trial, people on bacopa reported more side effects than people on placebo, mainly stomach complaints and headaches. In one early trial, dry mouth, thirst and a pounding or racing heartbeat were also more common than on placebo.",
   "interactions": "Ask your doctor or pharmacist first if you take any daily medicine. Lab tests suggest bacopa can slow how your body clears some drugs. Take extra care with thyroid hormone, antidepressants, and medicines for Alzheimer's or dry mouth that raise or copy a nerve chemical called acetylcholine. There are single reports of a bad reaction with cevimeline, a dry-mouth medicine, and of a heart attack in a man taking the antidepressant moclobemide. Those reports can't prove bacopa was the cause.",
-  "talk_to_clinician_first": "Pregnant or breastfeeding: skip it, because it hasn't been studied. Check with a doctor first if you have an overactive thyroid, a slow heartbeat, stomach ulcers, asthma, COPD or trouble passing urine. Trying for a baby? In male mice, high doses lowered sperm count until they stopped. Nobody has checked that in men.",
+  "talk_to_clinician_first": "Pregnant or breastfeeding: skip it, because nobody has studied whether it's safe then. Check with a doctor first if you have an overactive thyroid, a slow heartbeat, stomach ulcers, asthma, COPD or trouble passing urine. Trying for a baby? In male mice, high doses lowered sperm count until they stopped. We found no study of that in men.",
   "sources": [
    {
     "pmid": "23320031",
