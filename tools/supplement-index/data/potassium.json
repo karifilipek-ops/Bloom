@@ -23,7 +23,7 @@
    "grade_reason": "32 trials average out to a clear but small drop, and several other reviews land close to it. It isn't an A because the drop is under 5 points, only 5 of the trials ran 12 weeks or longer, and some good trials found nothing.",
    "safety_label": null,
    "effect_number": "Top number 3.9 points lower (95% CI 2.6 to 5.2) and bottom number 2.4 lower (1.1 to 3.8), 32 trials (Filippini 2020). In untreated high blood pressure: 5.3 and 4.5 points lower, 19 trials, 803 people; top number 2.8 lower when measured over 24 hours (Ravichagua Ashiyama 2026).",
-   "real_life": "About 4 points off the top number, like 138 down to 134. Getting there took about 1,200 mg of extra potassium a day. That's twelve 99 mg pills.",
+   "real_life": "About 4 points off the top number, like 138 down to 134. The smallest doses that were tested, about 1,200 mg extra a day, equal twelve 99 mg pills.",
    "groups": [
     {
      "group": "High blood pressure, no medicine yet",
@@ -48,7 +48,7 @@
    ],
    "dose": "1,200 to 5,500 mg of potassium a day, mostly as potassium chloride",
    "duration": "4 to 15 weeks",
-   "plain_english": "Potassium can bring high blood pressure down a little. If yours is normal, don't expect much. The trials used far more than a store-bought pill holds, so talk to your doctor before trying to copy them. Food or a salt substitute is an easier way to get that much, as long as your kidneys are healthy.",
+   "plain_english": "Potassium can bring high blood pressure down a little. If yours is normal, don't expect much. The trials used far more than a store-bought pill holds, so talk to your doctor before trying to copy them. Food or a salt substitute is an easier way to get that much, as long as your kidneys are healthy and you don't take a medicine that raises potassium.",
    "sources": [
     {
      "pmid": "32500831",
@@ -367,7 +367,7 @@
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "We found no trial of the pills. The good news comes from salt substitutes, which also cut sodium, and from surveys of what people eat.",
+   "grade_reason": "There is no pill trial to grade. The good news comes from salt substitutes, which also cut sodium, and from surveys of what people eat.",
    "safety_label": null,
    "effect_number": "Pills: none. Salt substitute, one trial of 20,995 people: 29.1 vs 33.7 strokes per 1,000 people a year (rate ratio 0.86, 95% CI 0.77 to 0.96). Food surveys: 1,640 mg a day more went with 21% lower risk.",
    "real_life": "With the salt substitute: about 29 strokes a year for every 1,000 people, compared with 34 on regular salt. Most of them had already had a stroke.",
@@ -387,7 +387,7 @@
    ],
    "dose": "No pill dose has been tested for this",
    "duration": "About 5 years in the salt substitute trial",
-   "plain_english": "Nobody has shown that potassium pills prevent strokes. A salt substitute did in one very large trial, mostly in people who'd already had a stroke. If your kidneys are healthy and you don't take a medicine that raises potassium, that swap makes more sense than a pill.",
+   "plain_english": "We found no trial that tested whether potassium pills prevent strokes. A salt substitute did in one very large trial, mostly in people who'd already had a stroke. If your kidneys are healthy and you don't take a medicine that raises potassium, that swap makes more sense than a pill.",
    "sources": [
     {
      "pmid": "34459569",
@@ -1500,7 +1500,7 @@
   },
   {
    "form": "Potassium gluconate",
-   "what_we_know": "Common in store-bought pills. Your body absorbs it well, about as well as the potassium in potatoes. In 35 healthy people, up to 2,350 mg a day for 5 days didn't change blood pressure.",
+   "what_we_know": "Your body absorbs it well, about as well as the potassium in potatoes. In 35 healthy people, up to 2,350 mg a day for 5 days didn't change blood pressure.",
    "sources": [
     {
      "pmid": "27413123",
@@ -1696,7 +1696,7 @@
  "myths": [
   {
    "claim": "Eat a banana to stop a cramp",
-   "reality": "Bananas have never been tested against cramps in any trial we found. In 9 men, two servings barely changed blood potassium after an hour, far too slow to stop a cramp.",
+   "reality": "We found no trial that tested bananas against cramps. In 9 men, two servings barely changed blood potassium after an hour, far too slow to stop a cramp.",
    "sources": [
     {
      "pmid": "23182013",
@@ -1725,7 +1725,7 @@
      "journal": "Journal of the American Heart Association",
      "type": "meta-analysis",
      "read": "full_text",
-     "finding_quote": "the 87/66 mmol/d (3400-2600 mg/d) in men/women, recommended by the US National Academy of Medicine",
+     "finding_quote": "the 87/66 mmol/d (3400–2600 mg/d) in men/women, recommended by the US National Academy of Medicine",
      "funding_or_coi": null
     }
    ]
