@@ -343,7 +343,7 @@
     settle(); if (run) run();
     var head = document.querySelector(".site-header"), brand = head.querySelector(".brand-mark"), foot = document.querySelector(".site-footer"), acct = document.querySelector(".bm-acct");
     var still = o.quiet || calm.matches || !main.animate || document.hidden, seen = head.getBoundingClientRect().bottom > 24;
-    var fades = [main, foot, backBtn, findBtn].filter(Boolean), outs = [], y0 = head.getBoundingClientRect().top;
+    var fades = [main, foot, backBtn, findBtn, head.querySelector(".nav")].filter(Boolean), outs = [], y0 = head.getBoundingClientRect().top;
     root.classList.remove("nav-in", "sx-wait");      // the page's own arrival animation has had its turn
     if (!seen) fades.push(brand);                    // scrolled off the top, it fades in with the rest
     if (acct && !seen) fades.push(acct);

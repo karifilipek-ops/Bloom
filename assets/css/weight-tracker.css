@@ -1,7 +1,11 @@
 /* Trending Weight Tracker (/trending-weight-tracker/). Builds on profile.css (boxes, buttons, sheets). */
 .tracker { gap: 18px; }
-.wt-head { text-align: center; display: grid; gap: 10px; justify-items: center; margin-top: 10px; }
-.wt-head h1 { font-family: var(--vt); font-weight: 400; font-size: 37.5px; line-height: 1; margin: 0; color: var(--text); text-transform: none; text-shadow: none; }
+/* the page's header, the same as every calculator's (day.css, .hero.sm and .lede): icon, name, one line on what it does */
+.wt-head { text-align: center; padding-top: 14px; }      /* 22 under "Back to all tools", as on a calculator */
+.wt-hicon { display: block; width: auto; height: var(--h-icon-hero); margin: 0 auto 9px; }
+html body .wt-head h1 { font-family: var(--f-type); font-weight: 400; font-size: var(--t-title); letter-spacing: var(--tr-title); line-height: 1; margin: 0; color: var(--text); text-transform: none; text-shadow: var(--px-drop); }
+html body .wt-lede { font-family: var(--f-type); font-size: var(--t-desc); letter-spacing: var(--tr-desc); line-height: var(--lh-desc); color: var(--ink-soft); margin: 8px auto 0; max-width: 340px; text-wrap: balance; }
+.wt-head .wt-intro { margin: 8px auto 0; }
 .wt-intro { margin: 0; color: var(--ink-soft); font-family: var(--vt); font-size: 20px; line-height: 1.45; max-width: 520px; }
 .wt-units { width: 140px; }
 .tracker .seg { margin: 0; }
@@ -88,7 +92,7 @@ html:not(.mb-on) .tracker input[type="date"]:focus-within { outline: 3px solid #
 .wt-mini { margin-top: 10px; }
 .wc svg { display: block; overflow: visible; }
 .wc-grid { stroke: var(--line, #e1e4f3); stroke-width: 1; }
-.wc-label { font-family: var(--vt), monospace; font-size: 15px; fill: var(--muted, #6c7090); }
+.wc-label { font-family: var(--vt), monospace; font-size: 17px; fill: var(--muted, #6c7090); }
 .wc-band { fill: var(--accent, #bcb2f6); opacity: .28; }
 .wc-dot { fill: var(--dim, #8d91ab); opacity: .75; }
 .wc-rawline { fill: none; stroke: var(--dim, #8d91ab); stroke-width: 1; opacity: .6; }
@@ -124,7 +128,6 @@ html:not(.mb-on) .tracker input[type="date"]:focus-within { outline: 3px solid #
 .wt-export { text-align: center; margin: 0; }
 
 @media (max-width: 480px) {
-  .wt-head h1 { font-size: 33px; }
   .wt-big { font-size: 46px; }
   .wt-four { grid-template-columns: repeat(2, 1fr); }
   .wt-table { font-size: 17px; }
@@ -150,8 +153,6 @@ html:not(.mb-on) .tracker input[type="date"]:focus-within { outline: 3px solid #
 .wt-stats dd { margin: 2px 0 0; font-family: var(--pixel); font-size: 22px; line-height: 1; color: var(--text); }
 .wt-stats small { font-family: var(--vt); font-size: 15px; color: var(--ink-soft); }
 .wt-main { margin-top: 14px; }
-.wt-ranges { margin-top: 10px; }
-.wt-ranges button { font-size: 17px; }
 .wc-vgrid { stroke-dasharray: 2 4; }
 .wc-fill { stroke: none; }
 .wc-fill-good { fill: var(--wt-good-fill); opacity: .38; }
@@ -234,17 +235,19 @@ html:not(.mb-on) .tracker input[type="date"]:focus-within { outline: 3px solid #
 .wt-st { padding: 10px 8px 9px; min-width: 0; }
 .wt-st + .wt-st { border-left: 1px solid var(--line, #e1e4f3); }
 .wt-st:first-child { padding-left: 0; }
-.wt-st span { display: block; font-family: var(--pixel); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.wt-st span { display: block; font-family: var(--pixel); font-size: 17px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
 .wt-st b { display: block; margin-top: 3px; font-family: var(--vt); font-weight: 400; font-size: 30px; line-height: 1; color: var(--text); white-space: nowrap; }
-.wt-st b small { font-size: 19px; color: var(--ink-soft); }
+.wt-st b { word-spacing: -.24em; }                          /* the unit stands by its own number, not half way to the next one */
+.wt-st b small { font-size: 19px; color: var(--ink-soft); word-spacing: 0; }
 .wt-st b.wt-soon { font-size: 22px; color: var(--muted); }
 .wt-st b.wt-toward, .wt-st b.wt-away { color: var(--text); }
-.wt-trend .wt-sub { margin-top: 8px; }
+.wt-trend .wt-sub { margin-top: 10px; line-height: 1.25; }
+.wt-trend .wt-st .wt-sub { margin-top: 5px; line-height: 1; white-space: nowrap; }
 .wt-main { margin-top: 10px; }
 /* chart */
 .wt-trend .wc-grid { stroke: #e3def5; }
 .wt-trend .wc-vgrid { stroke-dasharray: none; stroke: #efebfa; }
-.wt-trend .wc-label { font-size: 15px; fill: #4d5170; }
+.wt-trend .wc-label { font-size: 17px; fill: #4d5170; }
 .wt-trend .wc-startlbl { fill: var(--text); }
 .wt-trend .wc-fill-good { fill: var(--wt-purple-fill); opacity: .42; }
 .wt-trend .wc-fill-bad { fill: var(--wt-coral-fill); opacity: .6; }
@@ -261,11 +264,11 @@ html:not(.mb-on) .tracker input[type="date"]:focus-within { outline: 3px solid #
 .wt-trend .wt-l-branch { position: relative; width: 2px; height: 14px; background: var(--wt-purple); margin: 0 3px; }
 .wt-trend .wt-l-branch::before { content: ""; position: absolute; top: -3px; left: -2px; width: 6px; height: 6px; border-radius: 50%; background: var(--wt-purple); }
 .wt-l-fill { display: inline-block; width: 20px; height: 14px; border-radius: 4px; background: var(--wt-purple-fill); opacity: .65; }
-/* range buttons (outlined, the chosen one filled) */
-.wt-trend .wt-ranges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line, #e1e4f3); background: none; }
-.wt-trend .wt-ranges button { font-family: var(--vt); font-size: 20px; letter-spacing: 0; line-height: 1; padding: 9px 0 8px; min-height: 48px; min-width: 48px; cursor: pointer;
-  color: var(--text); background: var(--paper, #fff); border: 1.5px solid #6c7090; border-radius: 10px; box-shadow: none; }   /* W11 (A3d): a Haze edge, >= 3:1 on the card */
-.wt-trend .wt-ranges button[aria-pressed="true"] { background: #bcb2f6; border-color: #1d1b2e; color: #1d1b2e; }   /* the Ink edge carries the selected state at >= 3:1 (Lavender on white is 1.94:1) */
+/* the range tabs: the site's one tab strip (rank.css, .rk-tabs): Orbit Track, and the chosen one a raised white tab. No
+   edge drawn round it (Tony, 2026-12-31: "make it like any other highlighted tab button on the site") */
+.wt-trend .wt-ranges { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-top: 12px; padding: 4px; background: var(--tabs, #e3e6f4); border-radius: 12px; }
+.wt-trend .wt-ranges button { line-height: 1; padding: 0; min-height: 48px; min-width: 48px; cursor: pointer; color: #4d5170; background: none; border: 0; border-radius: 9px; box-shadow: none; }
+.wt-trend .wt-ranges button[aria-pressed="true"] { background: var(--tab, #fff); color: var(--text); box-shadow: 0 2px 0 var(--tab-lip, #c6cae6); }
 
 /* logbook: date, weight, trend */
 .wt-logbook .wt-table { table-layout: auto; font-family: var(--vt); font-size: 20px; }
@@ -284,20 +287,12 @@ html:not(.mb-on) .tracker input[type="date"]:focus-within { outline: 3px solid #
 .wt-logbook .wt-ask td { background: var(--wt-lav-row); height: auto; }
 
 /* predictions: small */
-.wt-predict { padding-top: 16px; padding-bottom: 14px; }
-.wt-predict .wt-th { margin-bottom: 8px; }
 .wt-predrate { margin: 0 0 4px; font-family: var(--vt); font-size: 18px; color: var(--ink-soft); }
 .wt-predlist { list-style: none; margin: 0; padding: 0; }
-.wt-predlist li { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--line); font-family: var(--vt); font-size: 20px; color: var(--ink-soft); }
-.wt-predlist li b { font-weight: 400; color: var(--text); }
-.wt-predlist li > b { color: #4d5170; white-space: nowrap; }
-.wt-prednote { margin: 6px 0 0; font-family: var(--vt); font-size: 16px; color: var(--muted); }
-.wt-predict .wt-predaway { font-size: 18px; margin: 4px 0 0; }
 
 @media (max-width: 420px) {
   .wt-st b { font-size: 25px; }
   .wt-st b small { font-size: 16px; }
-  .wt-trend .wt-ranges { gap: 7px; }
   .wt-logbook .wt-table { font-size: 19px; }
 }
 .wt-trend .wc-startlbl, .wc-chglbl { paint-order: stroke; stroke: var(--paper, #fff); stroke-width: 5px; stroke-linejoin: round; }
@@ -317,11 +312,6 @@ html:not(.mb-on) .tracker input[type="date"]:focus-within { outline: 3px solid #
 .wt-log .wt-past summary { font-family: var(--vt); font-size: 20px; color: var(--lav-dark); text-decoration: underline; text-underline-offset: 3px; min-height: 48px; display: flex; align-items: center; }
 .wt-log .wt-past summary::after { content: " >"; margin-left: 6px; text-decoration: none; }
 .wt-log .wt-past[open] summary::after { content: " ▾"; }
-.wt-predtop { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--wt-lav-row, #ece6fa); border-radius: 12px; margin-bottom: 8px; }
-.wt-predtop div { padding: 10px 12px 9px; min-width: 0; }
-.wt-predtop div + div { border-left: 1px solid #d9d1f1; }
-.wt-predtop span { display: block; font-family: var(--pixel); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
-.wt-predtop b { display: block; margin-top: 3px; font-family: var(--vt); font-weight: 400; font-size: 28px; line-height: 1; color: var(--text); white-space: nowrap; }
 /* units live next to the weight field */
 .wt-wlabel { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .wt-wlabel label { font-family: var(--vt); font-size: 18px; color: var(--ink-soft); }
@@ -331,7 +321,6 @@ html:not(.mb-on) .tracker input[type="date"]:focus-within { outline: 3px solid #
 /* v5: room above the milestone line for taller characters; projection chart */
 .wt-track { height: 96px; margin-top: 26px; }
 .wt-walker { height: auto; }
-.wt-predhead { margin: 10px 0 2px; font-family: var(--vt); font-size: 21px; line-height: 1.15; color: var(--text); }
 .wt-projchart { margin: 8px 0 4px; }
 .wt-projchart svg { display: block; }
 .wp-future { fill: #f3effc; }
@@ -345,32 +334,17 @@ html:not(.mb-on) .tracker input[type="date"]:focus-within { outline: 3px solid #
 .wp-pole { stroke: var(--text); stroke-width: 1.5; }
 .wp-flag { fill: #f7a99b; }
 .wp-now { fill: var(--paper, #fff); stroke: var(--wt-purple, #8467d4); stroke-width: 3; }
-.wt-predwhen { text-align: right; }
-.wt-predwhen small { display: block; font-size: 15px; color: var(--muted); }
 
 /* v6: the predictions chart is the trend chart carried forward */
-.wc-future { fill: #f5f1fd; }
 .wc-proj { stroke: var(--wt-purple, #8467d4); stroke-width: 3; stroke-dasharray: 7 6; stroke-linecap: round; }
 .wc-proj.wc-away { stroke: #e9877a; }
 .wc-mark { fill: var(--paper, #fff); stroke: var(--wt-purple, #8467d4); stroke-width: 2; }
 .wc-goal { fill: var(--wt-purple, #8467d4); }
 .wc-pole { stroke: var(--text); stroke-width: 1.5; }
 .wc-flag { fill: #f7a99b; }
-.wt-predict .wc-grid { stroke: #e3def5; }
-.wt-predict .wc-vgrid { stroke: #efebfa; }
-.wt-predict .wc-label { font-size: 15px; fill: #4d5170; }
-.wt-predict .wc-fill-good { fill: var(--wt-purple-fill); opacity: .42; }
-.wt-predict .wc-fill-bad { fill: var(--wt-coral-fill); opacity: .6; }
-.wt-predict .wc-base { stroke: var(--wt-purple); stroke-width: 1.5; opacity: .75; }
-.wt-predict .wc-branch { stroke: var(--wt-purple); stroke-width: 1.4; opacity: .85; }
-.wt-predict .wc-tip-dot { fill: var(--wt-purple); }
-.wt-predict .wc-trend2 { stroke: var(--wt-purple); stroke-width: 3.5; }
-.wt-predict .wc-end { fill: var(--paper, #fff); stroke: var(--wt-purple); stroke-width: 3; r: 4.5; }
 .wt-projchart { margin: 10px 0 6px; }
 
 /* v7: labelled 7- and 30-day points */
-.wc-marklbl { font-family: var(--vt), monospace; font-size: 18px; fill: var(--text); paint-order: stroke; stroke: #f5f1fd; stroke-width: 5px; stroke-linejoin: round; }
-.wc-markday { font-family: var(--vt), monospace; font-size: 15px; fill: #4d5170; paint-order: stroke; stroke: #f5f1fd; stroke-width: 5px; stroke-linejoin: round; }
 .wc-chipbg { fill: var(--paper, #fff); stroke: #cfc6ee; stroke-width: 1.5; }
 .wc-chip text { font-family: var(--vt), monospace; font-size: 18px; }
 .wc-chipday { fill: #4d5170; }
@@ -389,9 +363,7 @@ html:not(.mb-on) .tracker input[type="date"]:focus-within { outline: 3px solid #
 .wt-li { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
 
 /* v9: the signed-out landing page */
-.wt-hero { margin-top: 18px; gap: 12px; }
 .wt-hook { margin: 0; font-family: var(--vt); font-size: 26px; line-height: 1.1; color: #1d1b2e; }
-.wt-hero .wt-intro { font-size: 20px; }
 .wt-ctabox { display: grid; justify-items: center; gap: 8px; margin: 18px 0 20px; }
 .wt-cta { width: 100%; max-width: 560px; font-size: 28px; }
 .wt-ctanote { margin: 0; font-family: var(--vt); font-size: 18px; color: var(--ink-soft); text-align: center; }
@@ -405,7 +377,7 @@ html:not(.mb-on) .tracker input[type="date"]:focus-within { outline: 3px solid #
 .wt-points li::before { content: ""; position: absolute; left: 2px; top: 3px; width: 16px; height: 16px; border-radius: 5px; background: var(--wt-purple-fill, #cbbcf2);
   box-shadow: inset 0 0 0 1.5px var(--wt-purple, #8467d4); }
 .wt-points li::after { content: ""; position: absolute; left: 7px; top: 6px; width: 5px; height: 8px; border: solid var(--wt-purple, #8467d4); border-width: 0 2px 2px 0; transform: rotate(45deg); }
-.wt-hook, .wt-hero .wt-intro, .wt-ctanote { text-wrap: balance; }
+.wt-hook, .wt-head .wt-intro, .wt-ctanote { text-wrap: balance; }
 .wt-ctanote { line-height: 1.45; }
 .wt-ctanote .pf-link { text-transform: none; letter-spacing: 0; font-family: var(--vt); font-size: 19px; color: #1d1b2e; }
 
@@ -472,9 +444,8 @@ html:not(.mb-on) .tracker input[type="date"]:focus-within { outline: 3px solid #
 .wt-hklast { flex-basis: 100%; margin: -2px 0 0; text-align: center; font-family: var(--vt); font-size: 17px; color: var(--ink-soft); }
 
 /* ===== Type & spacing system (site.css tokens): Trending Weight Tracker ===== */
-html body .wt-head h1 { font-family: var(--f-type); font-size: var(--t-title); letter-spacing: var(--tr-title); }
-html body .wt-intro, html body .wt-hero .wt-intro { font-family: var(--f-type); font-size: var(--t-desc); letter-spacing: var(--tr-desc); line-height: var(--lh-desc); }
-html body .wt-trend .wt-ranges button, html body .wt-ranges button { font-family: var(--f-type); font-size: var(--t-tab); letter-spacing: var(--tr-tab); }
+html body .wt-intro { font-family: var(--f-type); font-size: var(--t-desc); letter-spacing: var(--tr-desc); line-height: var(--lh-desc); }
+html body .wt-trend .wt-ranges button, html body .wt-ranges button { font-family: var(--f-type); font-size: 19px; letter-spacing: var(--tr-tab); }
 html body .wt-wlabel label, html body .tracker .wt-f > label { font-family: var(--f-type); font-size: var(--t-label); letter-spacing: var(--tr-label); color: var(--text); }
 html body .wt-unitseg button { font-family: var(--f-type); font-size: var(--t-unit); letter-spacing: var(--tr-unit); min-height: 48px; min-width: 48px; }
 html body .tracker input[type="number"], html body .tracker input.bm-num { font-family: var(--f-type); font-size: var(--t-num); letter-spacing: var(--tr-num); }
@@ -485,3 +456,55 @@ html body .tracker input[type="number"], html body .tracker input.bm-num { font-
 /* W11 (A3a): the lb/kg segment clips what is outside it (overflow hidden, for its rounded corners), so its buttons take the
    same Midnight Ink ring inset (offset -3px): the whole ring stays visible on both buttons */
 html:not(.mb-on) .tracker .wt-unitseg button:focus-visible, html.mb-on .tracker .wt-unitseg button:focus-visible { outline: 3px solid #1d1b2e; outline-offset: -3px; }
+
+/* ---------- Predictions: the whole box is a night panel (Tony, 2026-12-31), like Next milestone above it ----------
+   The dark result box's ground, edge and lip (day.css), sky.js's stars behind it (.mb-night), white for the answers,
+   #e3defa for a sentence, #cfc8f5 for labels and dates. Nothing in it is set under 17px. */
+.tracker .wt-predict.mb-night { padding: 18px 18px 16px; background: #1d1b2e; border: 2px solid #1d1b2e; box-shadow: 0 6px 0 var(--accent-lip, #8c80dc); color: #fff; }
+.wt-predict .pf-box-h { margin-bottom: 12px; }
+.wt-predict .pf-box-h h2 { color: #fff; line-height: 1; }
+.wt-predtop { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: solid rgba(255, 255, 255, .18); border-width: 1px 0; }   /* ruled like the trend card's numbers, not a box in a box */
+.wt-predtop div { padding: 11px 0 11px; min-width: 0; }
+.wt-predtop div + div { padding-left: 16px; border-left: 1px solid rgba(255, 255, 255, .18); }
+.wt-predtop span { display: block; font-family: var(--vt-native); font-size: 17px; line-height: 1; letter-spacing: .06em; text-transform: uppercase; color: #cfc8f5; }
+.wt-predtop b { display: block; margin-top: 6px; font-family: var(--vt-native); font-weight: 400; font-size: 28px; line-height: 1; color: #fff; white-space: nowrap; }
+.wt-predhead { margin: 14px 0 0; font-family: var(--vt-native); font-size: 21px; line-height: 1.2; letter-spacing: .01em; color: #fff; text-wrap: balance; }
+.wt-predict .wt-projchart { margin: 12px 0 0; }
+.wt-predhead + .wt-projchart { margin-top: 2px; }
+/* the rows: what it is and its date on one line, how much and how long on the next, so both sides sit on the same two
+   baselines and the pair is centred between the rules */
+.wt-predlist { margin-top: 10px; }
+.wt-predlist li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, .18); }
+.wt-predlist li > span, .wt-predwhen { display: flex; flex-direction: column; gap: 5px; font-family: var(--vt-native); font-weight: 400; font-size: 19px; line-height: 1; letter-spacing: .02em; color: #cfc8f5; }
+.wt-predlist li > span b { font-weight: 400; font-size: 25px; color: #fff; white-space: nowrap; }
+.wt-predwhen { flex-direction: column-reverse; align-items: flex-end; font-size: 25px; color: #fff; white-space: nowrap; }
+.wt-predwhen small { font-size: 19px; color: #cfc8f5; }
+.wt-predlist li > span:only-child { flex: 1; flex-direction: row; align-items: baseline; justify-content: space-between; }   /* no goal: "In 7 days ... 204.3 lb" */
+.wt-prednote { margin: 0; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .18); font-family: var(--vt-native); font-size: 19px; line-height: 1.25; letter-spacing: .02em; color: #cfc8f5; text-wrap: pretty; }
+.wt-predtop + .wt-prednote { padding-top: 14px; border-top: 0; color: #e3defa; text-wrap: balance; }
+.wt-predict .wt-predaway { margin: 12px 0 0; font-size: 20px; line-height: 1.25; color: #ff9385; text-wrap: balance; }
+/* its chart, in the dark: the trend and the way ahead in Starlight Lavender, thin quiet lines behind them */
+.wc-future { fill: rgba(188, 178, 246, .1); }
+.wt-predict .wc-grid { stroke: #353450; }
+.wt-predict .wc-vgrid { stroke: #45426a; }
+.wt-predict .wc-label { font-size: 17px; fill: #cfc8f5; }
+.wt-predict .wc-fill-good { fill: #8f83d8; opacity: .38; }
+.wt-predict .wc-fill-bad { fill: #ff9385; opacity: .3; }
+.wt-predict .wc-base { stroke: #a9a3cf; stroke-width: 1.5; opacity: .7; }
+.wt-predict .wc-branch { stroke: #8f83d8; stroke-width: 1.4; opacity: .9; }
+.wt-predict .wc-tip-dot { fill: #a9a3cf; }
+.wt-predict .wc-trend2 { stroke: #bcb2f6; stroke-width: 3.5; }
+.wt-predict .wc-proj { stroke: #bcb2f6; }
+.wt-predict .wc-proj.wc-away { stroke: #ff9385; }
+.wt-predict .wc-mark { fill: #1d1b2e; stroke: #fff; }
+.wt-predict .wc-end { fill: #1d1b2e; stroke: #fff; stroke-width: 3; r: 4.5; }
+.wt-predict .wc-cross { stroke: #a9a3cf; }
+.wt-predict .wc-chipbg { fill: #2b2947; stroke: #6a6494; stroke-width: 1.5; }
+.wt-predict .wc-chip text { font-size: 19px; }
+.wt-predict .wc-chipday { fill: #cfc8f5; }
+.wt-predict .wc-chipw { fill: #fff; }
+@media (max-width: 360px) {      /* the pace is the longer of the two: it takes the room it needs */
+  .wt-predtop { grid-template-columns: minmax(0, 1fr) auto; }
+  .wt-predtop div + div { padding-left: 12px; }
+  .wt-predtop b { font-size: 25px; }
+}

@@ -57,6 +57,7 @@ async function plain(b, o = {}) {
     window.__BM_ANALYTICS_TEST = true;
     if (gpc) Object.defineProperty(Navigator.prototype, "globalPrivacyControl", { get: () => true, configurable: true });
   }, !!o.gpc);
+  await ctx.addInitScript(require("./lib/choices.js").choices);
   const rec = await ingest(ctx);
   const page = await ctx.newPage(); const errors = []; page.on("pageerror", (e) => errors.push(e.message));
   return { ctx, page, rec, errors };

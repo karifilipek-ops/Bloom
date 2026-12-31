@@ -41,10 +41,10 @@ const MAIN = {
   "/where-do-you-rank/": [38, 843564],
   "/supplement-research-index/": [28, 1295011],   // 780 KB of it is the ten listed supplements' research files, fetched once the page is idle
 };
-// The budget: main plus what a branch adds on purpose. No new request on any of these pages, and 48 KB (it was one request and 56 KB while
-// the monitor was new). These pages load auth-off.js (under 2 KB) while accounts are off: auth.js (over 90 KB), members.css (over 80 KB) or
+// The budget: main plus what a branch adds on purpose. No new request on any of these pages, and 58 KB (it was one request and 56 KB while
+// the monitor was new, then 48; the December 2026 design changes add 8.5 KB to day.css, about 2 KB compressed). These pages load auth-off.js (under 2 KB) while accounts are off: auth.js (over 90 KB), members.css (over 80 KB) or
 // members.js (over 100 KB) coming back there breaks the byte limit.
-const EXTRA_REQUESTS = 0, EXTRA_BYTES = 48 * 1024;
+const EXTRA_REQUESTS = 0, EXTRA_BYTES = 58 * 1024;
 
 // One page load on a public host name, served from the local copy. Returns the first-party requests made by the time
 // the page has loaded and the network has been quiet for a moment.

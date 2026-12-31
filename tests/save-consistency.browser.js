@@ -53,6 +53,7 @@ async function setup(browser, o = {}) {
     if (u.includes("/rest/v1/")) return json(200, []);
     return route.fulfill({ status: 404, body: "" });
   });
+  await ctx.addInitScript(require("./lib/choices.js").choices);
   await ctx.addInitScript(({ s, key, signedIn, blockStorage }) => {
     window.__BM_ANALYTICS_TEST = true;
     if (signedIn) localStorage.setItem(key, JSON.stringify(s));

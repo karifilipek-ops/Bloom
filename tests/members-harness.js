@@ -545,6 +545,7 @@ async function member(browser, o = {}) {
   const api = await require("./lib/account-api.js").route(ctx, { plan: [], log: [], project: sb.handle,
     env: { SUPABASE_URL: SB, SUPABASE_PUBLISHABLE_KEY: "sb_publishable_review", SUPABASE_SECRET_KEY: "sb_secret_test_review", PHOTOS_LIVE: o.photosLive ? "1" : "" } });
   if (o.local) await ctx.addInitScript((l) => { if (!sessionStorage.getItem("__lw")) { localStorage.setItem("bm.weighins", JSON.stringify(l)); sessionStorage.setItem("__lw", "1"); } }, o.local);
+  await ctx.addInitScript(require("./lib/choices.js").choices);
   await ctx.addInitScript(({ s, key, signedIn }) => { window.__BM_ANALYTICS_TEST = true; if (signedIn && !sessionStorage.getItem("__seeded")) { localStorage.setItem(key, JSON.stringify(s)); sessionStorage.setItem("__seeded", "1"); } }, { s: session, key: KEY, signedIn: o.signedIn !== false });
   const page = await ctx.newPage(); const errors = sb.errors; page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => { if (m.type() === "error" && !/Failed to load resource/.test(m.text())) errors.push("console: " + m.text()); });

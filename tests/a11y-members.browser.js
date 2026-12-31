@@ -215,7 +215,7 @@ async function tabWalk(p, label, max) {
       ok(h.length === 1 && t === TITLE[v] + " | Bodymath.io", (v || "home") + ": one h1 (" + h.join(" / ") + ") and title '" + t + "'");
     }
     await p.goto(m.BASE + "/profile/character/"); await settle(p);
-    let h = await h1s(p); ok(h.length === 1 && h[0] === "Edit profile" && (await p.title()) === "Edit profile | Bodymath.io", "character: one h1 'Edit profile' and title '" + (await p.title()) + "'");
+    let h = await h1s(p); ok(h.length === 1 && h[0] === "Edit character" && (await p.title()) === "Edit character | Bodymath.io", "character: one h1 'Edit character' and title '" + (await p.title()) + "'");
     await m.ctx.close();
     const s = await member(b, { seed: "established", reduced: true, signedIn: false }); const q = s.page;
     for (const path of ["/profile/", "/profile/character/"]) {

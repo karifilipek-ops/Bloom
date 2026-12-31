@@ -109,7 +109,7 @@ function survey([scopes, fileMap]) {
       }
       if (url === "/profile/") {
         ok(r.order === true, "Profile: Current goals comes before Your stats");
-        ok(r.heads.join(",") === "Current goals,Your stats", "Profile: the section headings, in order (" + r.heads.join(", ") + ")");
+        ok(r.heads.join(",") === "Weight trend,Current goals,Your stats", "Profile: the section headings, in order (" + r.heads.join(", ") + ")");
       }
     }
     // outside those places the icon keeps its context's colour: a badge coloured like Habits' Move badge

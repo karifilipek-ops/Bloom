@@ -44,14 +44,14 @@
     </header>
     <p class="lede">Find your maintenance calories and daily calorie target.</p>
 
-    <form class="calc split" id="form" novalidate>
+    <form class="calc split form-left" id="form" novalidate>
       <section class="calc-sec" aria-labelledby="sec-body">
       <h2 id="sec-body">Your body</h2>
       <div class="fields">
         <div class="field full half-seg">
-          <span class="label">Gender</span>
-          <div class="seg" data-name="sex">
-            <button data-value="m" aria-pressed="true">Male</button>
+          <span class="label">Sex</span>
+          <div class="seg" id="sex" data-name="sex" data-unset>
+            <button data-value="m">Male</button>
             <button data-value="f">Female</button>
           </div>
         </div>
@@ -78,8 +78,8 @@
         <div class="field full has-info">
           <span class="label" id="hours-label">Weekly workout hours <button class="info" type="button" aria-expanded="false" aria-controls="i-hours" aria-label="What counts as workout hours?">?</button></span>
           <div class="info-pop" id="i-hours" role="note" hidden>Any exercise counts, not just lifting: cardio, sports, classes. Walking goes in steps.</div>
-          <div class="seg hr-tiles" data-name="hours" role="group" aria-labelledby="hours-label">
-            <button data-value="0.5" aria-pressed="true"><span class="hr-fig"><img src="/assets/img/tiny-build-1.png?v=4" style="--w:44;--h:88" data-f="/assets/img/kiki-build-1.png?v=3" data-fw="44.43" data-fh="104" alt=""></span><span>0&ndash;1 hr</span></button>
+          <div class="seg hr-tiles" id="hours" data-name="hours" data-unset role="group" aria-labelledby="hours-label">
+            <button data-value="0.5"><span class="hr-fig"><img src="/assets/img/tiny-build-1.png?v=4" style="--w:44;--h:88" data-f="/assets/img/kiki-build-1.png?v=3" data-fw="44.43" data-fh="104" alt=""></span><span>0&ndash;1 hr</span></button>
             <button data-value="3"><span class="hr-fig"><img src="/assets/img/tiny-build-2.png?v=5" style="--w:45.01;--h:87" data-f="/assets/img/kiki-build-2.png?v=3" data-fw="46.12" data-fh="104" alt=""></span><span>2&ndash;4 hr</span></button>
             <button data-value="5.5"><span class="hr-fig"><img src="/assets/img/tiny-build-3.png?v=4" style="--w:64;--h:88" data-f="/assets/img/kiki-build-3.png?v=3" data-fw="46.36" data-fh="104" alt=""></span><span>5&ndash;6 hr</span></button>
             <button data-value="7.5"><span class="hr-fig"><img src="/assets/img/tiny-build-4.png?v=4" style="--w:100;--h:104" data-f="/assets/img/kiki-build-4.png?v=3" data-fw="48.04" data-fh="104" alt=""></span><span>7&ndash;8+ hr</span></button>
@@ -105,14 +105,6 @@
           <div class="v"><span id="r-tdee"></span> <small>cal</small></div>
           <div class="s">Maintenance calories per day</div>
         </div>
-
-        <div class="stats">
-          <div class="stat"><div class="k">LBM <button class="info" type="button" aria-expanded="false" aria-controls="i-lbm" aria-label="What is LBM?">?</button><div class="info-pop" id="i-lbm" role="note" hidden><b>Lean body mass.</b> Everything you weigh that isn&rsquo;t fat: muscle, bone, organs and water.</div></div><div class="v" id="r-lbm"></div><div class="s">Lean body mass</div></div>
-          <div class="stat"><div class="k">BMR <button class="info" type="button" aria-expanded="false" aria-controls="i-bmr" aria-label="What is BMR?">?</button><div class="info-pop" id="i-bmr" role="note" hidden><b>Basal metabolic rate.</b> The calories your body burns at complete rest, just keeping you alive. Roughly what you&rsquo;d burn lying in bed all day.</div></div><div class="v" id="r-bmr"></div><div class="s">Burned at rest</div></div>
-        </div>
-        <div class="sub-h">Where your calories go</div>
-        <div class="stack" id="r-stack"></div>
-        <div class="legend" id="r-legend" style="flex-direction:column;align-items:flex-start"></div>
 
         <h2 style="margin-top:28px">Find your daily target</h2>
         <div class="goal-k goal-ask" id="goal-k">Goal</div>
@@ -141,6 +133,14 @@
         <div class="callout" id="g-note" hidden>
           <strong style="font-weight:600">Important note:</strong> My calculator offers an estimate based off standard formula, please remember extreme calorie restriction can do much more harm than good. For some smaller, less active individuals the suggested intake may calculate to below 1,200 calories. Intake lower than this likely won't provide essential nutrients your body needs, risk of muscle loss, other health concerns, and is not recommended. Always consult a registered dietitian before making major dietary adjustments.
         </div>
+
+        <h2 class="bd-h">Where your calories go</h2>
+        <div class="stats bd-stats">
+          <div class="stat"><div class="k">LBM <button class="info" type="button" aria-expanded="false" aria-controls="i-lbm" aria-label="What is LBM?">?</button><div class="info-pop" id="i-lbm" role="note" hidden><b>Lean body mass.</b> Everything you weigh that isn&rsquo;t fat: muscle, bone, organs and water.</div></div><div class="v" id="r-lbm"></div><div class="s">Lean body mass</div></div>
+          <div class="stat"><div class="k">BMR <button class="info" type="button" aria-expanded="false" aria-controls="i-bmr" aria-label="What is BMR?">?</button><div class="info-pop" id="i-bmr" role="note" hidden><b>Basal metabolic rate.</b> The calories your body burns at complete rest, just keeping you alive. Roughly what you&rsquo;d burn lying in bed all day.</div></div><div class="v" id="r-bmr"></div><div class="s">Burned at rest</div></div>
+        </div>
+        <div class="stack" id="r-stack"></div>
+        <div class="legend" id="r-legend" style="flex-direction:column;align-items:flex-start"></div>
 
         <details class="more">
           <summary>Compare activity levels</summary>
@@ -249,9 +249,9 @@
       <details>
         <summary>Does my TDEE change as I lose weight?</summary>
         <div class="body">
-          <p class="tldr"><span class="tldr-k">Short answer</span>Yes. A lighter body burns fewer calories, so recalculate every 10 lbs or so.</p>
+          <p class="tldr"><span class="tldr-k">Short answer</span>Yes. A lighter body burns fewer calories, so recalculate every 10 lb or so.</p>
           <p>Less body weight means less energy to move and maintain it, and when you diet your daily movement (NEAT) tends to drop without you noticing. That's a big part of why fat loss slows down over time.</p>
-          <p>Run the calculator again every 10 lbs (about 5 kg) or every month, whichever comes first. If you've been in a deficit for a long time, a week or two at maintenance can help with hunger and energy before you push again.</p>
+          <p>Run the calculator again every 10 lb (about 5 kg) or every month, whichever comes first. If you've been in a deficit for a long time, a week or two at maintenance can help with hunger and energy before you push again.</p>
         </div>
       </details>
     </section>
@@ -266,7 +266,7 @@
       var B = Bloom;
       var bodyFat = B.bodyFat();
       var units = B.unitSystem(function () { if (shoe) renderSteps(); });
-      var sex = B.seg("sex", bodyFat.render);
+      var sex = B.seg("sex", function (v) { bodyFat.render(v || "m"); });
       // Workout hours: four tiles (0-1, 2-4, 5-6, 7-8+ hrs); each tile's value is the middle of its range.
       // Each weekly hour adds 1/32 of BMR a day (about 400 cal an hour at 185 lb, around what hard lifting measures).
       var hoursSeg = B.seg("hours");
@@ -509,7 +509,8 @@
         e.preventDefault();
         var u = units();
         var w = B.num("weight"), pct = bodyFat.value();
-        if (!B.error(form, !(w > 0) ? "Please enter your weight." : "", "weight")) return;
+        var ask = !sex() ? ["Please pick male or female.", "sex"] : !(w > 0) ? ["Please enter your weight.", "weight"] : !hoursSeg() ? ["Please pick your weekly workout hours.", "hours"] : ["", "weight"];
+        if (!B.error(form, ask[0], ask[1])) return;
 
         var lbm = w - w * pct * 0.01;                                   // in the units entered
         var lbmCoef = u === "metric" ? 21.61 : 9.82;
@@ -534,7 +535,7 @@
           return '<span><i style="background:' + p[2] + '"></i><strong style="font-weight:600">' + p[0] + " " + Math.round(p[1]) + "%</strong> · " + NAMES[p[0]] + "</span>";
         }).join("");
 
-        document.getElementById("r-lbm").textContent = B.fmt(lbm) + (u === "metric" ? " kg" : " lbs");
+        document.getElementById("r-lbm").textContent = B.fmt(lbm) + (u === "metric" ? " kg" : " lb");
         document.getElementById("r-bmr").textContent = B.fmt(bmr) + " cal";
         document.getElementById("r-tdee").textContent = B.fmt(tdee);
         goalState = { tdee: tdee, bmr: bmr, lbs: lbs, kgs: kgs, metric: u === "metric" };

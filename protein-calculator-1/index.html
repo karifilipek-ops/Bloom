@@ -44,14 +44,14 @@
     </header>
     <p class="lede">Find how much protein you actually&nbsp;need.</p>
 
-    <form class="calc split" id="form" novalidate>
+    <form class="calc split form-left" id="form" novalidate>
       <section class="calc-sec" aria-labelledby="sec-1">
       <h2 id="sec-1">Your body</h2>
       <div class="fields">
         <div class="field full half-seg">
-          <span class="label">Gender</span>
-          <div class="seg" data-name="sex">
-            <button data-value="m" aria-pressed="true">Male</button>
+          <span class="label">Sex</span>
+          <div class="seg" id="sex" data-name="sex" data-unset>
+            <button data-value="m">Male</button>
             <button data-value="f">Female</button>
           </div>
         </div>
@@ -78,8 +78,8 @@
         <div class="field full has-info">
           <span class="label" id="hours-label">Weekly workout hours <button class="info" type="button" aria-expanded="false" aria-controls="i-hours" aria-label="What counts as workout hours?">?</button></span>
           <div class="info-pop" id="i-hours" role="note" hidden>Any exercise counts, not just lifting: cardio, sports, classes. Everyday walking doesn&rsquo;t.</div>
-          <div class="seg hr-tiles" data-name="hours" role="group" aria-labelledby="hours-label">
-            <button data-value="0.5" aria-pressed="true"><span class="hr-fig"><img src="/assets/img/tiny-build-1.png?v=4" style="--w:44;--h:88" data-f="/assets/img/kiki-build-1.png?v=3" data-fw="44.43" data-fh="104" alt=""></span><span>0&ndash;1 hr</span></button>
+          <div class="seg hr-tiles" id="hours" data-name="hours" data-unset role="group" aria-labelledby="hours-label">
+            <button data-value="0.5"><span class="hr-fig"><img src="/assets/img/tiny-build-1.png?v=4" style="--w:44;--h:88" data-f="/assets/img/kiki-build-1.png?v=3" data-fw="44.43" data-fh="104" alt=""></span><span>0&ndash;1 hr</span></button>
             <button data-value="3"><span class="hr-fig"><img src="/assets/img/tiny-build-2.png?v=5" style="--w:45.01;--h:87" data-f="/assets/img/kiki-build-2.png?v=3" data-fw="46.12" data-fh="104" alt=""></span><span>2&ndash;4 hr</span></button>
             <button data-value="5.5"><span class="hr-fig"><img src="/assets/img/tiny-build-3.png?v=4" style="--w:64;--h:88" data-f="/assets/img/kiki-build-3.png?v=3" data-fw="46.36" data-fh="104" alt=""></span><span>5&ndash;6 hr</span></button>
             <button data-value="7.5"><span class="hr-fig"><img src="/assets/img/tiny-build-4.png?v=4" style="--w:100;--h:104" data-f="/assets/img/kiki-build-4.png?v=3" data-fw="48.04" data-fh="104" alt=""></span><span>7&ndash;8+ hr</span></button>
@@ -88,8 +88,8 @@
         <div class="field full has-info">
           <span class="label">Age range <button class="info" type="button" aria-expanded="false" aria-controls="i-age" aria-label="Why does age matter?">?</button></span>
           <div class="info-pop" id="i-age" role="note" hidden>Protein needs slightly increase with age.</div>
-          <div class="seg" data-name="age">
-            <button data-value="1" aria-pressed="true">Under 35</button>
+          <div class="seg" id="age" data-name="age" data-unset>
+            <button data-value="1">Under 35</button>
             <button data-value="1.15">35–60</button>
             <button data-value="1.3">61+</button>
           </div>
@@ -104,8 +104,8 @@
         </div>
         <div class="field full">
           <span class="label">Your goal</span>
-          <div class="seg seg-stack3" data-name="goal">
-            <button data-value="cut" aria-pressed="true">Lose fat</button>
+          <div class="seg seg-stack3" id="goal" data-name="goal" data-unset>
+            <button data-value="cut">Lose fat</button>
             <button data-value="maintain">Maintain</button>
             <button data-value="build">Build muscle</button>
           </div>
@@ -152,7 +152,7 @@
         <summary>Why is my protein based on lean body mass instead of my total weight?</summary>
         <div class="body">
           <p class="tldr"><span class="tldr-k">Short answer</span>Your muscle and other lean tissue drive your protein needs. Body fat barely needs any.</p>
-          <p>Take two people who both weigh 200 lbs: one at 12% body fat, one at 35%. The leaner person carries about 46 lbs more lean mass, so they need noticeably more protein.</p>
+          <p>Take two people who both weigh 200 lb: one at 12% body fat, one at 35%. The leaner person carries about 46 lb more lean mass, so they need noticeably more protein.</p>
           <p>Basing it on total weight would overshoot for anyone carrying extra fat, sometimes by a lot, making the goal harder to hit for no extra benefit. Lean body mass keeps your number matched to what your body actually uses.</p>
         </div>
       </details>
@@ -256,7 +256,7 @@
       var B = Bloom;
       var bodyFat = B.bodyFat();
       var units = B.unitSystem();
-      var sex = B.seg("sex", bodyFat.render);
+      var sex = B.seg("sex", function (v) { bodyFat.render(v || "m"); });
       var age = B.seg("age");
       var plant = B.seg("plant");
       var goal = B.seg("goal");
@@ -275,7 +275,10 @@
         e.preventDefault();
         var u = units();
         var w = B.num("weight");
-        if (!B.error(form, !(w > 0) ? "Please enter your weight." : "", "weight")) return;
+        // the first question they haven't answered, top to bottom
+        var ask = !sex() ? ["Please pick male or female.", "sex"] : !(w > 0) ? ["Please enter your weight.", "weight"] : !hoursSeg() ? ["Please pick your weekly workout hours.", "hours"] :
+          !age() ? ["Please pick your age range.", "age"] : !goal() ? ["Please pick your goal.", "goal"] : ["", "weight"];
+        if (!B.error(form, ask[0], ask[1])) return;
 
         var factor = (GENDER[sex()] + parseFloat(age()) + hours() + parseFloat(plant()) + GOAL[goal()]) / 5;
         var lbm = w - w * bodyFat.value() * 0.01;                      // lean body mass, in the units entered
@@ -286,7 +289,7 @@
         document.getElementById("r-min").textContent = B.fmt(min);
         document.getElementById("r-max").textContent = B.fmt(max);
         document.getElementById("r-opt").textContent = B.fmt(opt);
-        document.getElementById("r-basis").textContent = "Based on your lean body mass of " + B.fmt(lbm) + (u === "metric" ? " kg." : " lbs.");
+        document.getElementById("r-basis").textContent = "Based on your lean body mass of " + B.fmt(lbm) + (u === "metric" ? " kg." : " lb.");
 
         // Gauge: scale runs from 0 to 125% of the maximum
         var end = max * 1.25, pct = function (v) { return Math.max(0, Math.min(100, v / end * 100)); };

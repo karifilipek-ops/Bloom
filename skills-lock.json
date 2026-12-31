@@ -1,5 +1,13 @@
 {
   "skills": {
+    "impeccable": {
+      "commit": "98b3a9d307d5e2477bac5fba66b557c8728bf3ad",
+      "skillFileSha256": "60c6951607fd8baf393d49ddf512eb43ef0445f1a172b519af9cc3f62621a710",
+      "skillPath": ".claude/skills/impeccable/SKILL.md",
+      "source": "pbakaus/impeccable",
+      "sourceType": "github",
+      "version": "4.13.22"
+    },
     "transitions-dev": {
       "commit": "cc33d357f8b58122b30d722fd08468a16ca30716",
       "computedHash": "e305ce269cd8463d75195dcb15cb5c82258f6d462284213fd1a213532b24eb2d",
