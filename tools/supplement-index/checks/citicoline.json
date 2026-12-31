@@ -471,5 +471,196 @@
    "matters": "Some. It could back up the under-18 warning."
   }
  ],
- "grades": "all hold"
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Full text opened: all three trials (358 people) injected both products into a muscle, with no blinding. The fix is in the file.",
+   "evidence_pmids": [
+    "41426989"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "Full text opened: a 7-year-old on methylphenidate, 100 mg phosphatidylserine plus 250 mg citicoline, suicidal behavior, and symptoms back the day both were restarted. The authors can't say which was to blame. In the file. See n1 for a second report.",
+   "evidence_pmids": [
+    "41562580"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "EFSA's 2013 summary names middle-aged to elderly adults for 500 mg a day and medical foods for 1,000 mg. In the file.",
+   "evidence_pmids": [],
+   "evidence_dois": [
+    "10.2903/j.efsa.2013.3421"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "partly",
+   "why": "The trial exists and the old line was wrong. But the 50 people were split between citicoline and placebo, so '50 people took it' overstated it. Reworded.",
+   "evidence_pmids": [
+    "28085707"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "EFSA read the full report and saw no effect in the full sample or in people with weaker memory. Reworded, because 'either group' didn't say that plainly.",
+   "evidence_pmids": [
+    "38966137",
+    "8624220"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "partly",
+   "why": "The fixer's version holds: EFSA counted a gain in 2021 and none in 1996, and set the 1997 trial aside as open-label with many people on medicines that can affect memory. 'One good trial' would have been too kind. In the file.",
+   "evidence_pmids": [
+    "38966137",
+    "9203170"
+   ]
+  },
+  {
+   "id": "c7",
+   "verdict": "confirmed",
+   "why": "The Cochrane summary reports a benefit on memory over 14 studies, and EFSA notes that some gave it by injection. In the file with its source.",
+   "evidence_pmids": [
+    "15846601",
+    "38966137"
+   ]
+  },
+  {
+   "id": "c8",
+   "verdict": "confirmed",
+   "why": "The Cochrane summary says there was no sign of an effect on attention. In the file with its source.",
+   "evidence_pmids": [
+    "15846601"
+   ]
+  },
+  {
+   "id": "c9",
+   "verdict": "confirmed",
+   "why": "30 people, 12 weeks: no overall gain, only in those with APOE4. In the file.",
+   "evidence_pmids": [
+    "10669911",
+    "38966137"
+   ]
+  },
+  {
+   "id": "c10",
+   "verdict": "confirmed",
+   "why": "Zhao 2025 took in non-randomized trials; 2,000 mg against control gave RR 1.06 (0.94 to 1.18). The first and last authors of the 2016 review worked for Ferrer. Both reviews are named on the page; Stroke stays none and D.",
+   "evidence_pmids": [
+    "40255575",
+    "27234918"
+   ]
+  },
+  {
+   "id": "c11",
+   "verdict": "confirmed",
+   "why": "The 2026 review of 15 studies says the data are insufficient for routine use. In the file.",
+   "evidence_pmids": [
+    "43081280"
+   ]
+  },
+  {
+   "id": "c12",
+   "verdict": "confirmed",
+   "why": "Plain choline is a different supplement. The alias is gone from the copy file.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F11",
+   "verdict": "confirmed",
+   "why": "Opened the papers on all three trials: none reports a pressure difference (73, 60 and 29 people). The rubric keeps 'none' for four or more trials or one very large one, so too_little_research and D.",
+   "evidence_pmids": [
+    "36294916",
+    "31611797",
+    "41517474",
+    "37768938"
+   ]
+  },
+  {
+   "id": "F13",
+   "verdict": "confirmed",
+   "why": "Full text opened: people in a current depressive episode were kept out. The page says so. It still counts as none, and Depression Symptoms stays mixed and C.",
+   "evidence_pmids": [
+    "30457668"
+   ]
+  },
+  {
+   "id": "grade-cognition",
+   "verdict": "refused",
+   "why": "The blind grade read 'mixed'. Three of five trials found a gain, one split and one none, which other pages in this index call small with low consistency. The letter is C either way.",
+   "evidence_pmids": [
+    "26179181",
+    "33613880",
+    "33978188",
+    "25681529"
+   ]
+  },
+  {
+   "id": "grade-stroke",
+   "verdict": "refused",
+   "why": "The blind count of 11 includes trials that only injected it. The row covers capsules, so six. D either way.",
+   "evidence_pmids": [
+    "22691567",
+    "32860632"
+   ]
+  },
+  {
+   "id": "grade-eye-pressure",
+   "verdict": "refused",
+   "why": "The blind count was two. Three randomized oral trials compared pressure between groups. D either way.",
+   "evidence_pmids": [
+    "36294916",
+    "31611797",
+    "41517474"
+   ]
+  },
+  {
+   "id": "grade-mood-dementia",
+   "verdict": "refused",
+   "why": "The blind counts were 1 and 3. The mood study had no placebo, and the dementia trials were in people already ill, not on prevention. Both stay 0 and D.",
+   "evidence_pmids": [
+    "30698554",
+    "36678257"
+   ]
+  },
+  {
+   "id": "n1",
+   "verdict": "confirmed",
+   "why": "New, found by the second reader. A letter published December 25, 2026: two children with ADHD on no medicine became more hyperactive on 250 mg citicoline plus 150 mg phosphatidylserine, and improved about a week after stopping. Added to the safety text and sources.",
+   "evidence_pmids": [],
+   "evidence_dois": [
+    "10.14744/DAJPNS.2026.00362"
+   ]
+  },
+  {
+   "id": "n2",
+   "verdict": "confirmed",
+   "why": "New. 'More is better' was answered with a flat no for attention, but in teenage boys a higher dose for body weight went with better scores. The myth now says both, and the dosing line says 'in women'.",
+   "evidence_pmids": [
+    "26179181"
+   ],
+   "evidence_dois": [
+    "10.4236/fns.2012.36103"
+   ]
+  },
+  {
+   "id": "n3",
+   "verdict": "confirmed",
+   "why": "New, funding notes. The 2012 stroke trial was funded by Ferrer Grupo (it had no note). Three authors of McGlade 2019 worked for Kyowa Hakko, not one. For the 2002 stroke analysis, 'several authors' wasn't shown in anything opened, so it names only Secades.",
+   "evidence_pmids": [
+    "22691567",
+    "26179181",
+    "12468781",
+    "27234918"
+   ]
+  }
+ ]
 }

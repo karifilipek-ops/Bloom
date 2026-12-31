@@ -1,0 +1,75 @@
+{
+ "slug": "gaba",
+ "reviewed": "2026-12-31",
+ "visitor_conclusion": null,
+ "right_conclusion": null,
+ "blind_grades": [
+  {
+   "claim": "Falling Asleep",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 4,
+   "why_if_different": "3 to 4 placebo-controlled trials measured sleep latency (Byun 2018 300 mg, between-group interaction p=0.009; Yamatsu 2016 n=10; Yamatsu 2015 trend only). Small, mostly industry-run, Hepsomali 2020 calls sleep evidence 'very limited'. Fewer than 4 clean trials plus low consistency gives C; D is arguable."
+  },
+  {
+   "claim": "Sleep Quality",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 5,
+   "why_if_different": "Byun 2018 PSQI/ISI improved within the GABA group but there was no between-group difference; Yamatsu 2016 PSQI trend only; Yamatsu 2015 PSQI ns; de Bie 2023 self-reported sleep quality null after FDR; Yamatsu 2013 no between-group analysis. Most trials null between groups, so effect none -> D."
+  },
+  {
+   "claim": "Stress",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 10,
+   "why_if_different": "Hepsomali 2020: 14 trials, 'limited evidence for stress'. Autonomic and salivary markers (CgA, cortisol, HRV, EEG) often move, but subjective stress and tension scores are mostly null (Yoto 2012, Kanehira 2011, Hinton 2019). Mixed with serious concerns (11 of 14 had industry-employed authors) -> C."
+  },
+  {
+   "claim": "Anxiety",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 3,
+   "why_if_different": "Subjective anxiety measures are null wherever they were taken against placebo (Yoto 2012 POMS tension/anxiety ns, Kanehira 2011 ns, Hara 2025 n=8). Deshpande 2025 has no placebo arm (GABA vs L-theanine vs alprazolam), so under the rubric it is not a counted trial. -> D."
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 10,
+   "why_if_different": "USP 2021 reviewed 16 oral-GABA BP trials: a consistent but small transient drop under 10 percent. Kajimoto GABA tablets 80 mg/day about 5 percent lower; soy sauce 120 mg -4.6 mmHg SBP; Shimada 2009 GABA-rich Chlorella lower SBP vs placebo; Becerra-Tomas 2015 bread null. 5 mmHg is our noticeable line, so small effect, moderate consistency -> B."
+  },
+  {
+   "claim": "Muscle Mass",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 2,
+   "why_if_different": "Only two randomized trials: Sakashita 2019 (GABA 100 mg + 10 g whey vs whey alone, n=21, greater fat-free mass, Pharma Foods authors) and de Medeiros Pires 2025 (n=26 women, no between-group difference in fat-free mass or fat mass). Powers 2008 measured growth hormone only. -> D."
+  },
+  {
+   "claim": "Cognition",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 3,
+   "why_if_different": "Leonte 2018 (acute, temporal attention improved at one lag, spatial unaffected), Hara 2025 (8 esports players). EFSA 2009 found no cause-and-effect for GABA and cognitive function. Two or three small acute trials -> D."
+  },
+  {
+   "claim": "Daytime Grogginess",
+   "ours": null,
+   "mine": "Likely Safe",
+   "my_effect": "none",
+   "my_studies": 2,
+   "why_if_different": "Byun 2018 recorded drowsiness in 1 of 30 on GABA and 1 of 10 on placebo over 4 weeks; Deshpande 2025 found less sedation and better psychomotor/cognitive scores with GABA than alprazolam. Two trials measured it directly and found no harm, so Likely Safe rather than Safe."
+  }
+ ],
+ "findings": [],
+ "examine": [],
+ "overall": {}
+}
