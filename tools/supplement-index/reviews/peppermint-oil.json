@@ -176,5 +176,72 @@
   "clarity": 9,
   "organization": 9,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Interactions now opens with antacids and heartburn medicines: ask the pharmacist how far apart to space them. It rests on a lab study of coated pellets in weaker acid and a paper showing these medicines make the stomach less acidic. The page says no test with peppermint capsules was found. The 2 hours stay off until the NHS page is opened.",
+   "evidence_pmids": [
+    "34159427",
+    "15951475",
+    "21903891"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "The 2019 figures are gone. The page gives the newest count, 460 reports among 485 people against 137 among 313, as side effects reported. It adds that most came from one Dutch trial (368 and 100 of them), and gives heartburn by itself: 5 of 107 against 0 of 104.",
+   "evidence_pmids": [
+    "42572206",
+    "43189258"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "The example now says the trial had no placebo group and compared peppermint with mefenamic acid. The 127 is gone, and the numbers line gives the 122 analyzed.",
+   "evidence_pmids": [
+    "27563318"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "The 2026 network review is in the counter evidence for Abdominal Pain and IBS Symptoms. Only its abstract could be read. It gives no pain result for peppermint oil, so both letters stay C.",
+   "evidence_pmids": [
+    "42470701"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "The line now says to talk to the child's doctor before giving it. No age is given, because no opened source sets one.",
+   "evidence_pmids": [
+    "41610933",
+    "26023339"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Quality is now serious_concerns. The letter stays C.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "The 2018 conference summary is named in the study count as left out, because only its title could be read.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "Endurance",
+   "action": "disputed",
+   "what": "D stays, as the reviewer accepts. 4 of 5 placebo trials found no gain; the one win was time to exhaustion in 14 runners.",
+   "evidence_pmids": [
+    "37665425",
+    "28177705"
+   ]
+  }
+ ]
 }
