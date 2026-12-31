@@ -108,7 +108,7 @@ donts = [l[2:].strip() for l in dd.split("### Don't:")[1].split('\n## ')[0].stri
 
 CHECK = '<svg viewBox="0 0 12 12" width="10" height="10" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1d1b2e" d="M9 2h2v2H9zM8 4h2v2H8zM7 5h2v2H7zM6 6h2v2H6zM5 7h2v2H5zM4 8h2v2H4zM3 7h2v2H3zM2 6h2v2H2zM1 5h2v2H1z"/></svg>'
 ARROW = '<svg class="ds-tile-ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg>'
-VT = '"VT323", "Courier New", monospace'; J10 = '"Jersey 10", "VT323", "Courier New", monospace'
+VT = '"VT323", "Courier New", monospace'; J10 = '"BM Pixel", "VT323", "Courier New", monospace'
 components = [
  {'name':'Primary Button','kind':'button','refersTo':'button-primary','description':'The lavender key cap: Calculate and Save. The only loud pressable on a page.',
   'html':'<button class="ds-btn">Calculate</button>',
@@ -122,7 +122,7 @@ components = [
  {'name':'Number Input','kind':'input','refersTo':'input-field','description':'White field with the unit pinned inside; lavender focus, red error.',
   'html':'<label class="ds-field"><span class="ds-label">Weight</span><span class="ds-unit-wrap"><input class="ds-input" type="number" placeholder="e.g. 175"><span class="ds-u">lb</span></span></label>',
   'css':f'.ds-field {{ display: block; }} .ds-label {{ display: block; text-align: center; font-family: {J10}; font-size: 19px; line-height: 24px; letter-spacing: .03em; color: #1d1b2e; margin: 0 0 10px; }} .ds-unit-wrap {{ position: relative; display: block; }} .ds-input {{ box-sizing: border-box; width: 100%; min-height: 48px; font-family: {VT}; font-size: 22px; line-height: 1.1; color: #1d1b2e; background: #fff; border: 1px solid #c9cad2; border-radius: 10px; padding: 11px 46px 11px 14px; -moz-appearance: textfield; }} .ds-input::placeholder {{ color: #8d91ab; }} .ds-input:hover {{ border-color: #b8b9c3; }} .ds-input:focus, .ds-input:focus-visible {{ outline: 2px solid #aa9ff0; outline-offset: 0; border-color: #aa9ff0; }} .ds-input:active {{ border-color: #aa9ff0; }} .ds-u {{ position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-family: {VT}; font-size: 19px; color: #6c7090; pointer-events: none; }}'},
- {'name':'Answer Card','kind':'card','refersTo':'answer-card','description':'The one main result: wash fill, 2px lavender edge, Jersey 10 number.',
+ {'name':'Answer Card','kind':'card','refersTo':'answer-card','description':'The one main result: wash fill, 2px lavender edge, the number in VT323.',
   'html':'<div class="ds-answer"><div class="ds-k">Estimated TDEE</div><div class="ds-v">2,126 <small>cal</small></div><p class="ds-s">Your estimated maintenance calories per day</p></div>',
   'css':f'.ds-answer {{ text-align: center; background: #eeedfc; border: 2px solid #aa9ff0; border-radius: 14px; padding: 20px 16px; color: #1d1b2e; }} .ds-k {{ font-family: {J10}; font-size: 17px; letter-spacing: .1em; text-transform: uppercase; }} .ds-v {{ font-family: {J10}; font-size: clamp(56px, 15vw, 72px); line-height: 1.05; letter-spacing: .06em; }} .ds-v small {{ font-size: .42em; letter-spacing: .15em; text-transform: uppercase; color: #6c7090; }} .ds-s {{ margin: 6px 0 0; font-family: {VT}; font-size: 21px; line-height: 1.2; color: #4d5170; }}'},
  {'name':'Stat Card','kind':'card','refersTo':'stat-card','description':'Supporting numbers: flat white, thin border, two to a row.',
@@ -175,9 +175,9 @@ out = {
      'typography':'Single family VT323 (self-hosted via next/font), 11-34px, tracking ~0.06em body, 0.14em caps buttons, up to 0.3em titles; caps for UI labels.',
      'learn':'One pixel family, deliberate tracking, quiet muted chrome, the illustrated pixel world carries the personality.',
      'avoid':'Dark ocean palette, CRT scanlines, chromatic-aberration logo, sharp-cornered outlined boxes, 11-15px body sizes.'}],
-  'verification': {'date':'2026-12-11',
-     'fonts':'CDP getPlatformFontsForNode on TDEE, Protein, home, Supplement Check: all calculator text renders in VT323 or Jersey 10 webfonts, zero system fallback; Poppins 400 preloaded on calculators but no visible calculator text uses it.',
-     'accessibility':'axe-core 4 (WCAG 2.2 AA tags) at 390px on 5 pages: only color-contrast violations. Keyboard order logical; slider focus ring visible in Chromium; reduced motion stops all animation. Known gaps listed in DESIGN.md Accessibility.'},
+  'verification': {'date':'2026-12-31',
+     'fonts':'CDP getPlatformFontsForNode on every calculator, home, member, legal and 404 pages: VT323 throughout, except Poppins on the legacy pages and system fallbacks for characters VT323 lacks (the VO2 subscript, the footer arrow, emoji).',
+     'accessibility':'axe-core 4 (WCAG 2.2 AA tags) at 390 and 1280px on 44 states: one violation, the home tagline on phones (4.04:1). Keyboard order logical; slider focus ring visible in Chromium; reduced motion stops all animation. Known gaps listed in DESIGN.md Accessibility.'},
   'breakpoints': [
    {'name':'small-phone','value':'380px'},
    {'name':'phone','value':'560px'},

@@ -84,13 +84,13 @@ typography:
     lineHeight: 1.1
     letterSpacing: "0"
   answer:
-    fontFamily: "Jersey 10, VT323, Courier New, monospace"
+    fontFamily: "BM Pixel, VT323, Courier New, monospace"
     fontSize: "72px"
     fontWeight: 400
     lineHeight: 1.05
     letterSpacing: "0.06em"
   stat-value:
-    fontFamily: "Jersey 10, VT323, Courier New, monospace"
+    fontFamily: "BM Pixel, VT323, Courier New, monospace"
     fontSize: "26px"
     fontWeight: 400
     lineHeight: 1.2
@@ -102,13 +102,13 @@ typography:
     lineHeight: 1.3
     letterSpacing: "0"
   label:
-    fontFamily: "Jersey 10, VT323, Courier New, monospace"
+    fontFamily: "BM Pixel, VT323, Courier New, monospace"
     fontSize: "19px"
     fontWeight: 400
     lineHeight: "24px"
     letterSpacing: "0.03em"
   label-caps:
-    fontFamily: "Jersey 10, VT323, Courier New, monospace"
+    fontFamily: "BM Pixel, VT323, Courier New, monospace"
     fontSize: "17px"
     fontWeight: 400
     lineHeight: 1.2
@@ -271,7 +271,7 @@ Each rule below carries one of four tags.
 The frontmatter tokens are the values in use today. For existing surfaces they are binding. For new work they are the default palette and scale. New tokens are added to the frontmatter when they ship, following the rules below.
 
 **Key Characteristics:**
-- Pixel type throughout (VT323 to read, Jersey 10 for numbers and labels), set large because pixel faces read small.
+- Pixel type throughout (VT323 for everything), set large because pixel faces read small.
 - One sky, many islands: a fixed, animated pixel starfield with flat surfaces resting on it.
 - Lavender means yours: your selection, your main action, your result.
 - Tactile versus flat: a hard, blur-free lip marks what you press. Information stays clean and flat.
@@ -326,11 +326,13 @@ A cool, low-contrast daylight palette: periwinkle sky, near-white surfaces, one 
 
 ## Typography
 
-### Verified rendering (2026-12-11)
-Checked in Chromium through DevTools (`CSS.getPlatformFontsForNode`) on the TDEE, Protein, home and Supplement Check pages:
-- Every calculator element renders in the real **VT323** or **Jersey 10** webfont, with no system fallback glyphs. Both fonts are self-hosted WOFF2 in `assets/fonts/`, preloaded, and use `font-display: block`. The page holds until the fonts are ready (1.5s at most).
-- The fallback stacks are VT323 → Courier New → monospace and Jersey 10 → VT323.
-- Calculators and the home page render no visible text in Poppins. It appears only on Supplement Check hints and results, the privacy page and the Google sign-in button.
+### Verified rendering (2026-12-31)
+**VT323 is the site's only typeface.** Jersey 10 was retired in December 2026. `assets/css/fonts.css` serves VT323 under three names, all self-hosted WOFF2 with `font-display: block`:
+- **`VT323`**: the site's cut (0.06em spacing built in), drawn at 86% of the size asked for. So 21px text has letters about 18px tall: judge line spacing on the drawn letters, not on the CSS number.
+- **`BM Pixel`**: the same file at 96%, for the roles Jersey 10 used to fill (numbers, labels, section headings, buttons).
+- **`VT323 Native`**: the original VT323 at full size, for the wordmark, the member pages, the Supplement Research Index and the fiber food list.
+
+Checked in Chromium through DevTools on every calculator, the home, member, legal and 404 pages and the Supplement Index: text renders in VT323 apart from Poppins on the pages listed under Families, and a few characters VT323 doesn't have, which fall back to a system face: the subscript in "VO₂", the footer's "↗", and emoji. Write "VO2" in new copy.
 
 ### Principles
 - **[Principle] The calculator typography is the approved reference.** That means the TDEE results (answer number, stat values), section headings and supporting text. Preserve how it looks.
@@ -339,9 +341,9 @@ Checked in Chromium through DevTools (`CSS.getPlatformFontsForNode`) on the TDEE
 - **[Principle] Bodymath reads larger than its references.** Pixel faces read small, so body text sits at 21px, not Krillion's 17px or a web-default 16px. Never take sizes down to match a reference.
 
 ### Families
-- **VT323** (reading and headings): [Principle] a thin terminal pixel face for titles, body, inputs, buttons and FAQ text.
-- **Jersey 10** (numbers and labels): [Principle] a heavier pixel face for the answer number, stat values, field labels, result keys and the "Built by Tony" credit. Use it for numbers and labels. Don't use it for headlines or running text, where it tips into arcade.
-- **Poppins**: [Legacy] it remains the `body` default family in `site.css`. It is still preloaded on calculator pages even though no visible calculator text uses it (about 8KB), and it is still used on the surfaces listed above. Never use it in new work. Replacing it on those surfaces needs approval.
+- **VT323**: [Principle] the only face, for reading, headings, numbers, labels, inputs and buttons. Hierarchy comes from size, spacing, case and the hard lilac shadow, never from a second family.
+- **BM Pixel** (`--pixel`): [Default] VT323 drawn a step larger, for numbers, field labels, result keys and the "Built by Tony" credit. A size role, not a second font.
+- **Poppins**: [Legacy] it remains the `body` default family in `site.css`, and shows on the 404, Privacy, Terms and Health data pages, Supplement Check, one line on Profile, parts of the Workout tracker and the Google sign-in button (Google's own brand rule). Never use it in new work. Replacing it on those surfaces needs approval.
 
 The odd sizes in the scale (16.667px, 33.333px, 41.667px) are the project's own tokens (`--fs-xs`, `--fs-xl`). [Default] Copy them exactly. Don't round them.
 
@@ -350,11 +352,11 @@ The odd sizes in the scale (16.667px, 33.333px, 41.667px) are the project's own 
 - **Page Title** (VT323, 34px): [Calculator] centred under the calculator's icon.
 - **Section Title** (VT323, 34px; 32px on phones): [Calculator] "Your body", "Your results", left-aligned in each section.
 - **Title** (VT323, 28px, line-height 1.1): [Default] sub-heads.
-- **Answer** (Jersey 10, `clamp(56px, 15vw, 72px)`, tracking 0.06em): [Default] the one main number on a screen. Nothing else is this big.
-- **Stat Value** (Jersey 10, 26px, tracking 0.05em): [Default] supporting numbers.
+- **Answer** (BM Pixel, `clamp(56px, 15vw, 72px)`, tracking 0.06em): [Default] the one main number on a screen. Nothing else is this big.
+- **Stat Value** (BM Pixel, 26px, tracking 0.05em): [Default] supporting numbers.
 - **Body** (VT323, 21px, line-height 1.3): [Default] descriptions and answers, in Dusk Ink.
-- **Label** (Jersey 10, 19px, sentence case, tracking 0.03em): [Default] field labels (centred on calculators).
-- **Label Caps** (Jersey 10, 17px, caps, tracking 0.1em): [Default] result keys like "ESTIMATED TDEE".
+- **Label** (BM Pixel, 19px, sentence case, tracking 0.03em): [Default] field labels (centred on calculators).
+- **Label Caps** (BM Pixel, 17px, caps, tracking 0.1em): [Default] result keys like "ESTIMATED TDEE".
 - **Button / Control** (VT323, 26px / 20px, caps, tracking 0.14em; 0.06em on phones): [Default] buttons, tabs, toggles, the nav tab. The tracking matches Krillion's.
 - **Question** (VT323, 21px, caps, tracking 0.06em): [Calculator] FAQ and "How this is calculated" rows.
 - **Input** (VT323, 22px; 24px on phones): [Default] typed values, with the unit in Haze inside the field.
@@ -502,7 +504,7 @@ Depth comes from flat tonal layering (sky → island → paper) plus one kind of
 - **Do** keep Starlight Lavender (#bcb2f6) for selection, the main action and the answer.
 - **Do** set words in Midnight Ink (#1d1b2e) or Dusk Ink (#4d5170). Use Haze (#6c7090) only on Paper or Island.
 - **Do** give a solid lip only to pressables, and keep information flat.
-- **Do** keep the approved calculator typography (VT323 / Jersey 10 at the sizes above). Fix readability with size, spacing and contrast.
+- **Do** keep the approved calculator typography (VT323 at the sizes above). Fix readability with size, spacing and contrast.
 - **Do** choose the layout that fits the feature, mobile-first, with 48px tap targets.
 - **Do** keep pixel art simple, on one grid per family, at whole-pixel scale.
 - **Do** introduce a secondary color only with a named job, a token, and passing contrast.
