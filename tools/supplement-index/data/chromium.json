@@ -39,7 +39,7 @@
     },
     {
      "group": "Form",
-     "finding": "In one review of 14 trials, only brewer's yeast lowered fasting sugar. Picolinate, the common pill, didn't clearly do it."
+     "finding": "In one review of 14 trials, only brewer's yeast lowered fasting sugar. A bigger review said the opposite: picolinate and chloride did best. So no form is a clear winner."
     }
    ],
    "dose": "42 to 1,000 mcg a day, most often 200 to 1,000 mcg",
@@ -420,7 +420,7 @@
    "groups": [
     {
      "group": "Overweight women who crave carbs",
-     "finding": "42 women took 1,000 mcg a day for 8 weeks. They ate less, felt less hungry and craved fat less. The drop in weight wasn't clear."
+     "finding": "42 women took 1,000 mcg a day for 8 weeks. They ate less, felt less hungry and craved fat less than on placebo. The drop in weight wasn't clear."
     },
     {
      "group": "Depression with overeating",
@@ -964,7 +964,7 @@
     },
     {
      "group": "Type 2 diabetes",
-     "finding": "Pooled trials found no clear drop. In one trial, people on a pill that causes weight gain put on less fat with chromium."
+     "finding": "Pooled trials found no clear drop overall, though people 55 and older and those on picolinate did a bit better. In one trial, people on a pill that causes weight gain put on less fat with chromium."
     }
    ],
    "dose": "50 to 1,000 mcg a day",
@@ -1390,7 +1390,7 @@
    ],
    "dose": "About 170 to 924 mcg a day",
    "duration": "6 to 14 weeks",
-   "plain_english": "Chromium doesn't make you stronger. Eight trials paired it with weight training, in athletes, beginners and older adults. Everyone got stronger from the lifting, and chromium added nothing.",
+   "plain_english": "Chromium doesn't make you stronger. Eight trials paired it with weight training, in athletes, beginners and older adults. People got stronger from the lifting, and chromium added nothing.",
    "sources": [
     {
      "pmid": "9887110",
@@ -1505,14 +1505,14 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 28,
-   "studies_basis": "Counted by hand: randomized trials of chromium by itself that reported LDL or a full cholesterol panel. 1 beat placebo and 27 didn't. In 3 of those, LDL fell on chromium but the summary gives no direct comparison with placebo.",
+   "studies": 29,
+   "studies_basis": "Counted by hand: randomized trials of chromium by itself that reported LDL or a full cholesterol panel. 1 beat placebo and 28 didn't. In 3 of those, LDL fell on chromium but the summary gives no direct comparison with placebo.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Three reviews agree there's no clear drop in LDL, and only 1 of the 28 trials we counted beat placebo.",
+   "grade_reason": "Three reviews agree there's no clear drop in LDL, and only 1 of the 29 trials we counted beat placebo.",
    "safety_label": null,
    "effect_number": "Type 2 diabetes: -8.5 mg/dL (95% CI -19.6 to 2.5; 24 trials for blood fats overall), not clear. The largest review of all adults and a review of 8 reviews also found no effect.",
    "real_life": "Don't expect your LDL to move.",
@@ -1574,7 +1574,7 @@
      "journal": "Clin Nutr Res",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "LDL-C (mg/dL)\t139.4 ± 46.3\t109.6 ± 41.1",
+     "finding_quote": "LDL-C (mg/dL) 139.4 ± 46.3 109.6 ± 41.1",
      "funding_or_coi": null
     },
     {
@@ -1717,6 +1717,11 @@
      "result": "none"
     },
     {
+     "pmid": "41840296",
+     "who": "Ebrahimzadehkour 2026",
+     "result": "none"
+    },
+    {
      "pmid": "2408233",
      "who": "Press 1990 (fell on chromium, no direct comparison given)",
      "result": "none"
@@ -1740,7 +1745,7 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 35,
+   "studies": 36,
    "studies_basis": "Counted by hand: randomized trials of chromium by itself that reported triglycerides or a full cholesterol panel. 4 beat the comparison group and the rest didn't. In 4 of those, triglycerides fell on chromium but the summary gives no direct comparison with placebo.",
    "participants": null,
    "consistency": "moderate",
@@ -1968,6 +1973,11 @@
      "result": "none"
     },
     {
+     "pmid": "41840296",
+     "who": "Ebrahimzadehkour 2026",
+     "result": "none"
+    },
+    {
      "pmid": "1390605",
      "who": "Uusitupa 1992",
      "result": "none"
@@ -2027,7 +2037,7 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 32,
-   "studies_basis": "Counted by hand: randomized trials of chromium by itself that reported HDL or a full cholesterol panel. 4 beat placebo and the rest didn't.",
+   "studies_basis": "Counted by hand: randomized trials of chromium by itself that reported HDL or a full cholesterol panel. 3 beat placebo, 1 was split and the rest found no clear difference.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
@@ -2117,8 +2127,8 @@
     },
     {
      "pmid": "41840296",
-     "who": "Ebrahimzadehkour 2026 (metabolic syndrome)",
-     "result": "benefit"
+     "who": "Ebrahimzadehkour 2026 (better at first look, but it faded after adjusting for other factors)",
+     "result": "split"
     },
     {
      "pmid": "6351586",
@@ -2287,7 +2297,7 @@
     },
     {
      "group": "Metabolic syndrome",
-     "finding": "A 2026 trial with 40 finishers saw the top number fall about 5 points."
+     "finding": "A 2026 trial that 40 people finished saw the top number fall about 5 points."
     }
    ],
    "dose": "200 to 1,000 mcg a day",
@@ -2908,7 +2918,7 @@
    "quality": "serious_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Liver tests stayed normal in five trials, and the US government's liver database rates chromium an unlikely cause of liver injury. But one woman on a very high dose had serious liver damage along with kidney failure.",
+   "grade_reason": "Five trials found no harm on liver tests. But one woman on a very high dose had serious liver damage along with kidney failure.",
    "safety_label": "One serious high-dose case",
    "effect_number": "Type 2 diabetes: no clear change in the liver enzymes ALT and AST (pooled trials, Asbaghi 2021). Case reports: 1, with liver enzymes 15 to 20 times normal on 1,200 to 2,400 mcg a day.",
    "real_life": "Very unlikely at normal doses. Stick to the label.",
@@ -2924,7 +2934,7 @@
    ],
    "dose": "Trials: 400 to 1,000 mcg a day. Case report: up to 2,400 mcg",
    "duration": "Up to 6 months",
-   "plain_english": "Liver trouble from chromium looks very rare. Trials that checked found normal tests. The one serious case we found was a woman taking up to 2,400 mcg a day, and she recovered.",
+   "plain_english": "Liver trouble from chromium looks very rare. Trials that checked liver tests found no harm. The one serious case we found was a woman taking up to 2,400 mcg a day, and she recovered.",
    "sources": [
     {
      "pmid": "15467101",
@@ -2971,7 +2981,7 @@
      "journal": "LiverTox: Clinical and Research Information on Drug-Induced Liver Injury (NIDDK)",
      "type": "other",
      "read": "abstract",
-     "finding_quote": "all can be considered unlikely causes of clinically apparent liver injury",
+     "finding_quote": "one of which was accompanied by transient liver injury with features of acute hepatic necrosis",
      "funding_or_coi": null
     },
     {
@@ -2999,7 +3009,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Five controlled trials and a pooled review in type 2 diabetes found no harm to liver tests. LiverTox, the US liver safety database, rates it an unlikely cause.",
+   "counter_evidence": "Five controlled trials and a pooled review in type 2 diabetes found no harm to liver tests. ",
    "counter_sources": [
     {
      "pmid": "15467101",
@@ -3014,15 +3024,15 @@
      "funding_or_coi": null
     },
     {
-     "pmid": "31644161",
-     "doi": null,
-     "title": "Trace Elements and Metals.",
-     "first_author": "LiverTox",
-     "year": 2024,
-     "journal": "LiverTox: Clinical and Research Information on Drug-Induced Liver Injury (NIDDK)",
-     "type": "other",
+     "pmid": "32804855",
+     "doi": "10.1097/MEG.0000000000001830",
+     "title": "Chromium picolinate balances the metabolic and clinical markers in nonalcoholic fatty liver disease: a randomized, double-blind, placebo-controlled trial.",
+     "first_author": "Kooshki F",
+     "year": 2021,
+     "journal": "Eur J Gastroenterol Hepatol",
+     "type": "RCT",
      "read": "abstract",
-     "finding_quote": "all can be considered unlikely causes of clinically apparent liver injury",
+     "finding_quote": "it does not affect liver enzymes",
      "funding_or_coi": null
     }
    ],
@@ -3132,7 +3142,7 @@
   }
  ],
  "dosing": {
-  "typical": "There's no proven dose. Trials used 200 to 1,000 mcg a day, and a review of 28 diabetes trials found more didn't work better. If you still want to try it, 200 mcg a day stays under the 250 mcg a day limit European safety experts use.",
+  "typical": "There's no proven dose. Most trials used 200 to 1,000 mcg a day, and reviews disagree on whether more works better. If you still want to try it, 200 mcg a day stays under the 250 mcg a day limit European safety experts use.",
   "timing": "We found no trial that compared times of day. If you take levothyroxine, a thyroid medicine, take that first and wait 3 to 4 hours. Give it 2 to 3 months, then stop if nothing has changed.",
   "with_food": "We found no trial that compared it with and without food, so take it whichever way sits better.",
   "sources": [
@@ -3146,6 +3156,18 @@
     "type": "meta-analysis",
     "read": "abstract",
     "finding_quote": "were not dependent on the chromium dose and duration of supplementation",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "24635480",
+    "doi": "10.1111/jcpt.12147",
+    "title": "Systematic review and meta-analysis of the efficacy and safety of chromium supplementation in diabetes.",
+    "first_author": "Suksomboon N",
+    "year": 2014,
+    "journal": "J Clin Pharm Ther",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "Glycaemic control may improve with chromium monosupplementation of more than 200 μg daily.",
     "funding_or_coi": null
    },
    {
@@ -3261,7 +3283,7 @@
   },
   {
    "form": "Chromium chloride",
-   "what_we_know": "The cheap form, mostly found in multivitamins. When a review pooled the diabetes trials that used it, fasting blood sugar didn't clearly drop.",
+   "what_we_know": "The cheap form, mostly found in multivitamins. Reviews disagree on it: one found no clear drop in fasting blood sugar, another found chloride and picolinate were the forms that worked.",
    "sources": [
     {
      "pmid": "17499152",
@@ -3286,12 +3308,24 @@
      "read": "full_text",
      "finding_quote": "Cr chloride did not have a statistically significant effect on lowering FPG in patients with T2DM when compared to placebo -6.74 mg/dL",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "28677892",
+     "doi": "10.1002/mnfr.201700438",
+     "title": "Chromium supplementation for adjuvant treatment of type 2 diabetes mellitus: Results from a pooled analysis.",
+     "first_author": "Huang H",
+     "year": 2018,
+     "journal": "Mol Nutr Food Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "these notably favorable effects were presented in T2DM subjects ingesting chromium chloride and chromium picolinate formulations",
+     "funding_or_coi": null
     }
    ]
   },
   {
    "form": "Brewer's yeast and chromium yeast",
-   "what_we_know": "In one review of 14 trials, brewer's yeast was the only form that clearly lowered fasting blood sugar in type 2 diabetes, by about 19 mg/dL. It has other nutrients too, so chromium may not get the credit. Yeast with added chromium wasn't clear.",
+   "what_we_know": "In one review of 14 trials, brewer's yeast was the only form that clearly lowered fasting blood sugar in type 2 diabetes, by about 19 mg/dL. Another review favored other forms. It has other nutrients too, so chromium may not get the credit. Yeast with added chromium wasn't clear.",
    "sources": [
     {
      "pmid": "25971249",
@@ -3366,7 +3400,7 @@
   "upper_limit": "European safety experts say chromium picolinate isn't a concern as long as your total chromium stays at or under 250 mcg a day, a limit set by the World Health Organization for supplements. Many pills have more than that. Trials of up to 1,000 mcg a day for up to 6 months mostly went fine, but they were small.",
   "side_effects": "Trials found side effects about as often as with placebo. People have reported loose stools, dizziness, headaches and hives. Serious reports are rare: kidney failure (3 cases), one with liver damage, muscle breakdown after 1,200 mcg in 48 hours, and skin reactions.",
   "interactions": "Insulin and diabetes medicine: the US National Institutes of Health warns that adding chromium might drop your blood sugar too low. Levothyroxine: in 7 healthy people, chromium picolinate taken at the same time cut how much of the thyroid medicine got absorbed. Take them 3 to 4 hours apart.",
-  "talk_to_clinician_first": "Talk to a doctor first if you have kidney or liver disease, take insulin or diabetes medicine, take thyroid medicine, or have a chromium allergy. If you're pregnant or breastfeeding, skip supplement doses: we found no good human safety trials, and very high doses caused bone defects in unborn mice. Stop and get medical help if you pass much less urine, your urine turns dark, or your skin or eyes turn yellow.",
+  "talk_to_clinician_first": "Talk to a doctor first if you have kidney or liver disease, or take insulin, diabetes medicine or thyroid medicine. Skip it if chromium has ever given you a rash. If you're pregnant or breastfeeding, skip supplement doses: we found no good human safety trials, and very high doses caused bone defects in unborn mice. Stop and get medical help if you pass little or no urine, your urine turns dark, or your skin turns yellow.",
   "sources": [
    {
     "pmid": "42004120",
@@ -3546,18 +3580,6 @@
     "type": "other",
     "read": "abstract",
     "finding_quote": "High maternal oral exposures to chromium picolinate can cause morphological defects in developing offspring of mice.",
-    "funding_or_coi": null
-   },
-   {
-    "pmid": "31644161",
-    "doi": null,
-    "title": "Trace Elements and Metals.",
-    "first_author": "LiverTox",
-    "year": 2024,
-    "journal": "LiverTox: Clinical and Research Information on Drug-Induced Liver Injury (NIDDK)",
-    "type": "other",
-    "read": "abstract",
-    "finding_quote": "all can be considered unlikely causes of clinically apparent liver injury",
     "funding_or_coi": null
    }
   ]
@@ -3741,7 +3763,7 @@
   "Trials counted as no benefit because only a change from the start is given: Sharma 2011, Bahijiri 2000, Yanni 2018, Parsaeyan 2012, Aghdassi 2010, Chen 2014, Press 1990, Riales 1981. Full texts could move some of them.",
   "Integrity: expressions of concern on PMID 26613790 and 30977089 (Jamilian, PCOS), and a retraction of the review PMID 37809394. None is cited or counted. Other trials from the same Iranian network (26279073, 29307112, 31243685) carry no notice and are counted. Pooled reviews probably include the flagged trials.",
   "Kaats 1996 and 1998, positive body fat trials in older reviews, have no abstract we could open, so their results aren't used.",
-  "NIH fact sheet pages were blocked. The insulin and diabetes medicine warning was read in search excerpts of the NIH consumer fact sheet ('Taking chromium together with insulin might cause low blood sugar levels'; 'People with kidney disease or liver disease should be cautious about taking high amounts of chromium'). LiverTox (NBK548854, updated April 3, 2024) was also read only in search excerpts.",
+  "NIH fact sheet pages were blocked. The insulin and diabetes medicine warning was read in search excerpts of the NIH consumer fact sheet ('Taking chromium together with insulin might cause low blood sugar levels'; 'People with kidney disease or liver disease should be cautious about taking high amounts of chromium'). LiverTox (NBK548854, updated April 3, 2024) was also read only in search excerpts. Its line that other trace elements are unlikely causes of liver injury (score E) isn't used, because the excerpts disagreed on whether it covers chromium. The warning signs (little or no urine, yellow skin, dark urine) come from MedlinePlus search excerpts (medlineplus.gov/ency/article/000501.htm and 000489.htm).",
   "SAFETY: Wasser 1997 (kidney failure), Bunner 1998 and Bharmal 2010 (low blood sugar) and De Marchi 2014 (skin) could only be read as titles, so doses and other causes are unknown.",
   "SAFETY: the US has no upper limit we could confirm on an official page, because the NIH professional sheet was blocked. The page gives only the European 250 mcg figure. A separate 2014 EFSA panel set a much higher tolerable intake for this kind of chromium (0.3 mg per kg a day, doi 10.2903/j.efsa.2014.3595), based on rats."
  ],
@@ -3804,7 +3826,7 @@
   {
    "tool": "WebSearch",
    "query": "NIH ODS chromium fact sheets; LiverTox trace elements; EFSA chromium",
-   "results": "excerpts only; ods.od.nih.gov, efsa.europa.eu and NCBI Bookshelf could not be opened"
+   "results": "excerpts only; also MedlinePlus for warning signs; ods.od.nih.gov, efsa.europa.eu and NCBI Bookshelf could not be opened"
   }
  ]
 }

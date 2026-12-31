@@ -1308,8 +1308,8 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 6,
-   "studies_basis": "Counted by hand: placebo-controlled trials we found that measured fitness or time to exhaustion. Olesen 2014 is not counted because it looks like the same men as Gliemann 2013.",
+   "studies": 9,
+   "studies_basis": "Counted by hand: placebo-controlled trials we found that measured fitness or time to exhaustion. The older men in Gliemann 2013 also appear in Olesen 2014, so they count once. Olesen's second trial, in 16 other men, counts on its own.",
    "counted_trials": [
     {
      "pmid": "25051174",
@@ -1340,21 +1340,40 @@
      "pmid": "33934389",
      "who": "Løkken 2021",
      "result": "none"
+    },
+    {
+     "pmid": "24514907",
+     "who": "Olesen 2014 (men who didn't train)",
+     "result": "none"
+    },
+    {
+     "pmid": "28403379",
+     "who": "McDermott 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "28505227",
+     "who": "Alway 2017",
+     "result": "none"
     }
    ],
-   "participants": 83,
+   "participants": 195,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "None of the 6 trials found better endurance. In 2 of them, people training on resveratrol gained less than people on placebo.",
+   "grade_reason": "None of the 9 trials found clearly better endurance than on placebo. In 2 of them, people training on resveratrol gained less than people on placebo.",
    "safety_label": null,
-   "effect_number": "Older men, 8 weeks of training: fitness (VO2max) rose 45% more on placebo than on 250 mg a day. Young men, 4 weeks of intervals: peak power rose on placebo only. Inactive adults and trained cyclists: no difference in time to exhaustion.",
+   "effect_number": "Older men, 8 weeks of training: fitness (VO2max) rose 45% more on placebo than on 250 mg a day. Young men, 4 weeks of intervals: peak power rose on placebo only. Poor leg circulation, 6 months: treadmill time changed by +0.5 minutes on 125 mg, -0.6 on 500 mg and +0.4 on placebo.",
    "real_life": "If you train and take it, you could end up less fit than if you'd skipped it.",
    "groups": [
     {
-     "group": "Older men who train",
-     "finding": "Fitness rose less on resveratrol than on placebo."
+     "group": "Older adults who train",
+     "finding": "In one trial, fitness rose less on 250 mg a day than on placebo. In another, on 500 mg, there was no clear difference."
+    },
+    {
+     "group": "Older men who don't train",
+     "finding": "No gain in leg endurance after 8 weeks on 250 mg a day."
     },
     {
      "group": "Young active men",
@@ -1369,9 +1388,9 @@
      "finding": "No consistent gain in walking after 6 months, in 66 older adults."
     }
    ],
-   "dose": "150 to 1,000 mg a day",
-   "duration": "4 days to 8 weeks",
-   "plain_english": "Resveratrol doesn't boost endurance. Worse, two small trials suggest it may cancel out some of the fitness you'd gain from training. If you work out for fitness, skip it.",
+   "dose": "125 to 1,000 mg a day",
+   "duration": "4 days to 6 months",
+   "plain_english": "Resveratrol doesn't boost endurance. Worse, two small trials suggest it may cancel out some of the fitness you'd gain from training, though a third didn't see that. If you work out for fitness, skip it.",
    "sources": [
     {
      "pmid": "25051174",
@@ -1405,7 +1424,7 @@
      "year": 2013,
      "journal": "J Physiol",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "Exercise training led to a 45% greater (P < 0.05) increase in maximal oxygen uptake in the placebo group than in the resveratrol group",
      "funding_or_coi": null
     },
@@ -1458,7 +1477,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "In one 12-week trial, 30 older adults who trained on 500 mg a day got stronger and tired less in a muscle test than those on placebo. In an 8-week trial of older men, 250 mg a day neither helped nor hurt how much longer they could exercise after training.",
+   "counter_evidence": "In one 12-week trial, 30 older adults who trained on 500 mg a day got stronger and tired less in a muscle test than those on placebo. In the trial where older men gained less fitness, their leg endurance improved about as much as on placebo. Critics also said the fitness gap was small, and that a step test improved more on resveratrol.",
    "counter_sources": [
     {
      "pmid": "28505227",
@@ -1468,7 +1487,7 @@
      "year": 2017,
      "journal": "J Gerontol A Biol Sci Med Sci",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "exercise added to RSV treatment improved the indices of mitochondrial density, and muscle fatigue resistance more than placebo and exercise treatments",
      "funding_or_coi": null
     },
@@ -1480,9 +1499,21 @@
      "year": 2014,
      "journal": "J Physiol",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "time to exhaustion in the one-legged knee-extensor endurance exercise test by ∼1.2-fold, with no significant additive or adverse effects of resveratrol on these parameters",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "24130323",
+     "doi": "10.1113/jphysiol.2013.262956",
+     "title": "Recent data do not provide evidence that resveratrol causes 'mainly negative' or 'adverse' effects on exercise training in humans.",
+     "first_author": "Smoliga JM",
+     "year": 2013,
+     "journal": "J Physiol",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "For the bench step test, the resveratrol group showed statistically significant improvement over the placebo group",
+     "funding_or_coi": "One of the two authors owns a company with a commercial interest in resveratrol."
     }
    ]
   },
@@ -1492,9 +1523,9 @@
    "type": "benefit",
    "applies_to": null,
    "effect": "too_little_research",
-   "direction": "improves",
+   "direction": "neutral",
    "studies": 3,
-   "studies_basis": "Counted by hand: placebo-controlled trials that tested resveratrol without other active plant extracts, from a 2024 review (Abidin). One of them we know only from that review.",
+   "studies_basis": "Counted by hand: placebo-controlled trials we found of resveratrol without other active plant extracts. Kristoffersen 2022, in 18 people, is left out: two reviews say pain was lower, but neither gives a comparison with placebo.",
    "counted_trials": [
     {
      "pmid": "34579095",
@@ -1508,18 +1539,18 @@
     },
     {
      "pmid": null,
-     "who": "Kristoffersen 2022 (from a review)",
-     "result": "benefit"
+     "who": "Dufour 2011 (conference summary)",
+     "result": "none"
     }
    ],
-   "participants": 61,
+   "participants": 51,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Only three small trials tested resveratrol for soreness without mixing in other plant extracts. Two found less pain, and one in marathon runners found no difference.",
+   "grade_reason": "Only three small trials tested resveratrol for soreness without mixing in other plant extracts. One found less pain. Two, in 7 and 8 runners, found no difference.",
    "safety_label": null,
-   "effect_number": "No pooled number exists. How much pressure sore thighs could take a day after hard jumping: down 37% on placebo, 21% on 500 mg and 15% on 1,000 mg. After a marathon, with 7 runners: no difference in soreness scores.",
+   "effect_number": "No pooled number exists. How much pressure sore thighs could take a day after hard jumping: down 37% on placebo, 21% on 500 mg and 15% on 1,000 mg. After a marathon (7 runners) and in the 2 hours after a downhill run (8 runners): no clear difference in soreness or pain scores.",
    "real_life": "You might be a bit less sore after a workout you aren't used to, but nobody can say how much.",
    "groups": [
     {
@@ -1527,12 +1558,12 @@
      "finding": "Sore thighs were less tender after hard jumping, in a trial of 36."
     },
     {
-     "group": "Marathon runners",
-     "finding": "No difference after a week on 600 mg a day, in a trial of just 7."
+     "group": "Trained runners",
+     "finding": "No clear difference in two trials, one with 7 runners and one with 8."
     }
    ],
    "dose": "500 to 1,000 mg a day",
-   "duration": "3 to 10 days",
+   "duration": "7 to 14 days",
    "plain_english": "It might take the edge off soreness after a workout you aren't used to. The trials are tiny and don't agree, so it's too soon to buy it for that.",
    "sources": [
     {
@@ -1560,7 +1591,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A pilot trial in marathon runners found no difference in soreness.",
+   "counter_evidence": "Two trials in trained runners found no clear difference. One followed a marathon. The other used a downhill run and checked pain for only 2 hours, before soreness usually peaks.",
    "counter_sources": [
     {
      "pmid": "25147765",
@@ -1570,8 +1601,20 @@
      "year": 2014,
      "journal": "Transl Med UniSa",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "There were no differences in immune response or delayed onset muscle soreness between resveratrol and placebo after a marathon.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1186/1550-2783-8-S1-P15",
+     "title": "Effects of 14 days of prophylactic resveratrol supplementation in trained endurance runners upon the inflammatory markers TNF-a, IL1β, and IL-6 following a single bout of eccentric exercise",
+     "first_author": "Dufour R",
+     "year": 2011,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No differences were observed on pain scale values between groups resulting from the eccentric protocol (p > 0.05).",
      "funding_or_coi": null
     }
    ]
@@ -2567,7 +2610,7 @@
      "year": 2013,
      "journal": "J Physiol",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "concomitant resveratrol supplementation can blunt these effects",
      "funding_or_coi": null
     },
@@ -2593,8 +2636,8 @@
   "Bone Density: the 2021 review that pooled trials may not handle the 24-month crossover trial well, so the hand count of 3 trials is used.",
   "Joint Pain: three positive trials come from one team (Karim), one was registered after the fact, and we could read only their summaries. They may share patients.",
   "Memory: the review behind this grade prints an impossible range for delayed recall in its summary (0.85 to 2.23 around 0.69), so that number is left out.",
-  "Endurance: Storgaard 2022 and Løkken 2021 are in people with rare muscle and fat-burning disorders. Without them, 4 trials remain and the grade doesn't change. Olesen 2014 shares authors, dose and length with Gliemann 2013 and is likely the same men, so it isn't counted. Counting it wouldn't change the D.",
-  "Muscle Soreness: Kristoffersen 2022 isn't in PubMed or OpenAlex, so we know it only from the 2024 review. Huang 2021 measured how much pressure sore muscles could take, not a soreness score, and its capsules held 5 mg of piperine.",
+  "Endurance: Storgaard 2022 and Løkken 2021 are in people with rare muscle and fat-burning disorders, and McDermott 2017 is in people with poor leg circulation. Without them, 6 trials remain and the grade doesn't change. Alway 2017 saw fitness rise only in the resveratrol group, but the gap with placebo wasn't clear (p = 0.09), so it counts as no effect.",
+  "Muscle Soreness: close to a C. We could read Kristoffersen 2022 only through two reviews, and neither gives a comparison with placebo. If it beat placebo, the count would be 2 of 4 and the grade C, mixed. Huang 2021 measured how much pressure sore muscles could take, not a soreness score, and its capsules held 5 mg of piperine.",
   "SAFETY: Europe's 150 mg limit covers synthetic trans-resveratrol for adults only.",
   "SAFETY: Brain volume shrank faster in two Alzheimer's trials, on up to 2,000 mg a day in one and 500 mg a day in the other. A 2026 review calls the cause and meaning uncertain, and the second trial (30 people) we know only from that review.",
   "SAFETY: The tamoxifen caution comes from an enzyme study in people, and the hormone-sensitive cancer caution from lab work on estrogen receptors. Neither rests on patient outcomes, and one cell study found no interference with tamoxifen.",
