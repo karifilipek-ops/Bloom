@@ -1,0 +1,2631 @@
+{
+ "slug": "carbohydrate-powder",
+ "name": "Carbohydrate Powders & Gels",
+ "updated": "2026-12-31",
+ "rubric": "1.3",
+ "status": "draft",
+ "one_liner": "Fuel for long, hard efforts. Carbs during a run, ride or match that lasts well over an hour help you hold your pace. For a normal lifting session after a meal, they do little, and they don't build extra muscle.",
+ "rows": [
+  {
+   "id": "endurance",
+   "claim": "Endurance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "moderate",
+   "direction": "improves",
+   "studies": 136,
+   "studies_basis": "The largest review of carbohydrate taken during endurance exercise, which combined 136 studies. Its summary doesn't give the number of people. A second review of 96 studies was read in full for the detail by time and amount.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "A review of 136 studies found a clear benefit, and it grows with the length of the effort. It isn't an A because the help fades out below about an hour, and trials that copied a real race, with fed athletes, were split down the middle.",
+   "safety_label": null,
+   "effect_number": "Across 96 studies the standardized effect was 0.43 (0.35 to 0.51). By length: 0.15 under 1 hour (could be zero), 0.41 at 1 to 2 hours, 0.51 at 2 to 4 hours. In an older review of 50 studies, time trials improved by about 2% and time to exhaustion by about 15%.",
+   "real_life": "About 2% in a time trial, or roughly 2 and a half minutes off a 2-hour race. In one study, 11 trained runners did a 5K after 2 hours of running. They finished in 19:54 with a regular carb drink and 21:05 with a placebo.",
+   "groups": [
+    {
+     "group": "Under about an hour",
+     "finding": "Little or no benefit from the carbs themselves. 19 active people rode hard to exhaustion, about 32 to 38 minutes, and three different doses did no better than a placebo."
+    },
+    {
+     "group": "Just rinsing your mouth",
+     "finding": "A separate trick from fueling. For efforts of about an hour, one review concluded that simply tasting carbs, by swishing or drinking, may be what helps, whatever the amount."
+    },
+    {
+     "group": "1 to 4 hours",
+     "finding": "This is where it works best. The benefit was clear for efforts of 1 to 2 hours and a little bigger for 2 to 4 hours."
+    },
+    {
+     "group": "Over 4 hours",
+     "finding": "Fewer trials, and the result wasn't clear. That's thin evidence, not proof that it stops working."
+    },
+    {
+     "group": "Fed athletes, race-style tests",
+     "finding": "Mixed. Half of 22 tests improved. Only 1 of the 5 lasting up to 68 minutes did, against 10 of 17 lasting 70 minutes or more."
+    },
+    {
+     "group": "Hot weather",
+     "finding": "5 of 9 trials improved and 4 didn't."
+    }
+   ],
+   "dose": "30 to 80 g an hour in most trials",
+   "duration": "One session, sipped or eaten during the effort",
+   "plain_english": "This is what carb drinks and gels are for. If you run, ride or play hard for well over an hour, topping up as you go helps you hold your pace late. Under an hour, a normal meal beforehand has you covered. The longer you go, the more it matters.",
+   "sources": [
+    {
+     "pmid": "37449467",
+     "doi": "10.1080/10408398.2023.2233633",
+     "title": "The ergogenic effects of acute carbohydrate feeding on endurance performance: a systematic review, meta-analysis and meta-regression.",
+     "first_author": "Ramos-Campo DJ",
+     "year": 2024,
+     "journal": "Crit Rev Food Sci Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "the effectiveness of CHO supplementation was greater the longer the duration of the events",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34959776",
+     "doi": "10.3390/nu13124223",
+     "title": "Meta-Analysis of Carbohydrate Solution Intake during Prolonged Exercise in Adults: From the Last 45+ Years’ Perspective",
+     "first_author": "Bourdas DI",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Overall, SMD [95% CI] of 0.43 [0.35, 0.51] was significant (p < 0.001).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21411610",
+     "doi": "10.3945/jn.110.137075",
+     "title": "Carbohydrate ingestion during endurance exercise improves performance in adults.",
+     "first_author": "Temesi J",
+     "year": 2011,
+     "journal": "J Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The weighted mean improvement in exercise performance favored CHO ingestion (7.5 and 2.0%, respectively).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24951297",
+     "doi": "10.1139/apnm-2014-0027",
+     "title": "Systematic review: Carbohydrate supplementation on exercise performance or capacity of varying durations.",
+     "first_author": "Stellingwerff T",
+     "year": 2014,
+     "journal": "Appl Physiol Nutr Metab",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "82% showed statistically significant performance benefits (n = 50 studies), with 18% showing no change compared with placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34334720",
+     "doi": "10.1249/MSS.0000000000002764",
+     "title": "Glucose and Fructose Hydrogel Enhances Running Performance, Exogenous Carbohydrate Oxidation, and Gastrointestinal Tolerance.",
+     "first_author": "Rowe JT",
+     "year": 2022,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Time-trial performance was 7.6% and 5.6% faster after hydrogel ([min:s] 19:29 ± 2:24, P < 0.001) and nonhydrogel (19:54 ± 2:23, P = 0.002), respectively, versus placebo (21:05 ± 2:34).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41885724",
+     "doi": "10.23736/S0022-4707.25.17488-4",
+     "title": "Interest of carbohydrate consumption during endurance exercise: a systematic review of systematic and meta-analyses of RCTs.",
+     "first_author": "Tarrit B",
+     "year": 2026,
+     "journal": "J Sports Med Phys Fitness",
+     "type": "umbrella review",
+     "read": "abstract",
+     "finding_quote": "A total of 102 studies (44%) revealed significant positive effect of CHO consumption on performance",
+     "funding_or_coi": "Two of the review's authors worked for companies that sell carbohydrate products (NIGAY SAS and Nutrifizz)"
+    }
+   ],
+   "counter_evidence": "A review of race-like trials in fed athletes found half showed no gain, mostly the shorter ones. A 2026 review of reviews counted a clear benefit in 44% of trials and rated most of the reviews low quality. 4 of 9 trials in the heat found nothing.",
+   "counter_sources": [
+    {
+     "pmid": "23356905",
+     "doi": "10.1186/1475-2891-12-16",
+     "title": "Carbohydrates and exercise performance in non-fasted athletes: a systematic review of studies mimicking real-life.",
+     "first_author": "Colombani PC",
+     "year": 2013,
+     "journal": "Nutr J",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "an unlikely effect with bouts up to perhaps 70 min and a possible but not compelling ergogenic effect with performance durations longer than about 70 min",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40516036",
+     "doi": "10.1002/ejsc.12326",
+     "title": "Effect of Low-To-Moderate Exogenous Carbohydrate Supplementation on Time to Exhaustion During Constant Load Intense Cycling in Healthy Individuals. A Double-Blind, Randomised and Placebo-Controlled Crossover Trial.",
+     "first_author": "Schierbauer J",
+     "year": 2025,
+     "journal": "Eur J Sport Sci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "when exercising for less than 60 min at high intensities, exogenous CHO supplementation is not necessary if a CHO rich diet is followed prior to exercise",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42105255",
+     "doi": "10.1080/15502783.2026.2669307",
+     "title": "Carbohydrate supplementation for endurance exercise in the heat: a systematic review with practical recommendations.",
+     "first_author": "Salame A",
+     "year": 2026,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Carbohydrate intake during endurance exercise in the heat does not consistently improve exercise performance.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41885724",
+     "doi": "10.23736/S0022-4707.25.17488-4",
+     "title": "Interest of carbohydrate consumption during endurance exercise: a systematic review of systematic and meta-analyses of RCTs.",
+     "first_author": "Tarrit B",
+     "year": 2026,
+     "journal": "J Sports Med Phys Fitness",
+     "type": "umbrella review",
+     "read": "abstract",
+     "finding_quote": "A total of 102 studies (44%) revealed significant positive effect of CHO consumption on performance",
+     "funding_or_coi": "Two of the review's authors worked for companies that sell carbohydrate products (NIGAY SAS and Nutrifizz)"
+    }
+   ]
+  },
+  {
+   "id": "recovery",
+   "claim": "Recovery",
+   "type": "benefit",
+   "applies_to": "A second hard session within hours",
+   "effect": "moderate",
+   "direction": "improves",
+   "studies": 45,
+   "studies_basis": "A review that combined 45 trials with 486 people. Each compared carbs plus water with water alone after exercise, then tested performance again within 4 hours.",
+   "participants": 486,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "45 trials point to better performance in a second session a few hours later. It isn't an A because the gain shrinks if you've already eaten, and carbs didn't speed up recovery of strength or ease soreness in the lifting-type studies we found.",
+   "safety_label": null,
+   "effect_number": "Average power in the second session was 4.0% higher (3.2% to 4.7%) with about 100 g of carbs.",
+   "real_life": "In one study, people ran for 90 minutes, rested 4 hours, then ran to exhaustion. The carb group lasted 62 minutes and the placebo group 40.",
+   "groups": [
+    {
+     "group": "If you've already eaten",
+     "finding": "The gain is smaller when you had a meal 2 to 4 hours before the first session."
+    },
+    {
+     "group": "Adding protein",
+     "finding": "No extra help for the second session. 13 trials with 125 people compared the two."
+    },
+    {
+     "group": "Training again the next day",
+     "finding": "Small studies lean toward yes. 9 men managed about 5 fewer hard intervals the next day when their carbs were held back for 3 hours after training, even though they ate the same total."
+    },
+    {
+     "group": "Soreness and lost strength after hard lifting",
+     "finding": "No help. In 8 people, and in another study of 26 untrained men, carbs didn't bring strength back faster than a placebo."
+    }
+   ],
+   "dose": "About 100 g on average, or 0.35 g per lb each hour",
+   "duration": "The first few hours after training",
+   "plain_english": "If you have to go hard again within a few hours, like a tournament or a two-a-day, carbs in between help. With a full day in between, the evidence is much thinner. It won't fix sore legs.",
+   "sources": [
+    {
+     "pmid": "29098657",
+     "doi": "10.1007/s40279-017-0800-5",
+     "title": "Post-exercise Ingestion of Carbohydrate, Protein and Water: A Systematic Review and Meta-analysis for Effects on Subsequent Athletic Performance.",
+     "first_author": "McCartney D",
+     "year": 2018,
+     "journal": "Sports Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Ingesting CHO + W (102 ± 50 g CHO; 0.8 ± 0.6 g CHO kg^-1^ h^-1^) improved exercise performance compared with W (1.6 ± 0.7 L)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "8605516",
+     "doi": "10.1123/ijsn.5.4.285",
+     "title": "The influence of ingesting a carbohydrate-electrolyte beverage during 4 hours of recovery on subsequent endurance capacity.",
+     "first_author": "Fallowfield JL",
+     "year": 1995,
+     "journal": "Int J Sport Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The CHO group ran 22.2 (+/- 3.5) min longer than the P group during R2",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20975104",
+     "doi": "10.1123/ijsnem.20.5.361",
+     "title": "The effects of postexercise consumption of high-molecular-weight versus low-molecular-weight carbohydrate solutions on subsequent high-intensity interval-running capacity.",
+     "first_author": "McGlory C",
+     "year": 2010,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no substantial difference (2 min; 95% CI for differences: -5 to 10; p=.709) in exercise capacity between LMW and HMW solutions.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39263899",
+     "doi": "10.1111/apha.14215",
+     "title": "Delaying post-exercise carbohydrate intake impairs next-day exercise capacity but not muscle glycogen or molecular responses.",
+     "first_author": "Díaz-Lara J",
+     "year": 2024,
+     "journal": "Acta Physiol (Oxf)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Delaying carbohydrate intake reduced next-day HIIE capacity (5 ± 3 intervals) and increased RPE (~2 ratings)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37535337",
+     "doi": "10.1249/MSS.0000000000003264",
+     "title": "Carbohydrate Ingestion during Prolonged Cycling Improves Next-Day Time Trial Performance and Alters Amino Acid Concentrations.",
+     "first_author": "Clauss M",
+     "year": 2023,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Next-day performance during TT was better after CHO ingestion (CHO, 41:49 ± 1:38 min; PLA, 42:50 ± 1:46 min; P = 0.020; effect size d = 0.23, small)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28919842",
+     "doi": "10.1186/s12970-017-0189-4",
+     "title": "International society of sports nutrition position stand: nutrient timing.",
+     "first_author": "Kerksick CM",
+     "year": 2017,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "guideline",
+     "read": "full_text",
+     "finding_quote": "aggressive carbohydrate refeeding (1.2 g/kg/h)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "After muscle-damaging exercise, carbs didn't beat a placebo for strength or soreness in the small trials we found.",
+   "counter_sources": [
+    {
+     "pmid": "11915776",
+     "doi": "10.1123/ijsnem.11.4.406",
+     "title": "Comparison of carbohydrate and milk-based beverages on muscle damage and glycogen following exercise.",
+     "first_author": "Wojcik JR",
+     "year": 2001,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "there were no influences of any post-exercise beverage on muscle glycogen replacement, inflammation, or muscle function",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18156658",
+     "doi": "10.1123/ijsnem.17.6.507",
+     "title": "Effect of carbohydrate intake during recovery from eccentric exercise on interleukin-6 and muscle-damage markers.",
+     "first_author": "Miles MP",
+     "year": 2007,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Changes in muscle soreness, arm circumference, strength, and serum CK activity were consistent with small amounts of muscle damage and did not differ between conditions.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle_endurance",
+   "claim": "Muscle Endurance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 25,
+   "studies_basis": "Counted by hand from PubMed and two reviews: 25 trials that gave carbs alone before or during resistance exercise and measured reps, volume or time to failure. 7 found a benefit, 3 were split and 15 found none. 7 of them are known only through the reviews. Left out: carbs mixed with protein, mouth rinses, and meals compared only with water.",
+   "counted_trials": [
+    {
+     "pmid": "11447365",
+     "who": "Haff 2001",
+     "result": "benefit"
+    },
+    {
+     "pmid": "22614150",
+     "who": "Wax 2012",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23442284",
+     "who": "Wax 2013",
+     "result": "benefit"
+    },
+    {
+     "pmid": "38595179",
+     "who": "Elghobashy 2024",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41316585",
+     "who": "Hatami 2025",
+     "result": "benefit"
+    },
+    {
+     "pmid": "27843418",
+     "who": "Krings 2016",
+     "result": "split"
+    },
+    {
+     "pmid": "39644922",
+     "who": "Morenas-Aguilar 2025",
+     "result": "split"
+    },
+    {
+     "pmid": "10660864",
+     "who": "Dalton 1999",
+     "result": "none"
+    },
+    {
+     "pmid": "10997956",
+     "who": "Haff 2000",
+     "result": "none"
+    },
+    {
+     "pmid": "18545201",
+     "who": "Kulik 2008",
+     "result": "none"
+    },
+    {
+     "pmid": "29910421",
+     "who": "Rountree 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "29244956",
+     "who": "Smith 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "32174286",
+     "who": "Naharudin 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "40029149",
+     "who": "King 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "43104578",
+     "who": "Engeroff 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "38390927",
+     "who": "Grijota 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "39671024",
+     "who": "Triviño 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "36501158",
+     "who": "Eckstein 2022",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Haff 1999 (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Santos (8 men, 20 g) (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Welikonich (thesis) (from a review)",
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "Fayh (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Lambert 1991 (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Raposo (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Wilburn (from a review)",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Only 7 of 25 trials found a clear benefit. The good results came mostly from long workouts, many sets, or people who hadn't eaten.",
+   "safety_label": null,
+   "effect_number": "A review that combined 12 trials (121 people) found a standardized effect of 0.61 on total volume (0.11 to 1.11). Sessions over 45 minutes: 1.02 (0.07 to 1.97). Under 45 minutes: 0.23, which could be zero.",
+   "real_life": "Nothing you'd notice in a normal workout after a meal. In one long test of light leg extensions, 12 people lasted 113 minutes with sugar and 81 without, but few gym sessions look like that.",
+   "groups": [
+    {
+     "group": "Long, high-volume sessions",
+     "finding": "The best case for it. One review saw a benefit past 45 minutes, and more hard sets meant more benefit."
+    },
+    {
+     "group": "Short workouts",
+     "finding": "No clear benefit under 45 minutes."
+    },
+    {
+     "group": "Training on an empty stomach",
+     "finding": "More likely to help after 8 hours or more without food."
+    },
+    {
+     "group": "Against a fake breakfast",
+     "finding": "In 22 lifters, a carb breakfast gave 44 squat reps and a breakfast that only looked and tasted the part gave 43. Water gave 38. Feeling fed did most of the work."
+    },
+    {
+     "group": "Cyclic dextrin",
+     "finding": "30 people did 5 sets of 8 on three lifts with 45 g or a placebo. The men's reps were faster and the women's weren't."
+    }
+   ],
+   "dose": "20 g up to about 85 g an hour",
+   "duration": "One workout",
+   "plain_english": "For a normal lifting session, you probably don't need this. If you've eaten in the last few hours and train for 45 minutes or so, don't expect extra reps. It may help if you train fasted, or grind through a long session with loads of sets.",
+   "sources": [
+    {
+     "pmid": "35809162",
+     "doi": "10.1007/s40279-022-01716-w",
+     "title": "The Ergogenic Effects of Acute Carbohydrate Feeding on Resistance Exercise Performance: A Systematic Review and Meta-analysis",
+     "first_author": "King A",
+     "year": 2022,
+     "journal": "Sports Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Sub-group analysis revealed a significant benefit of CHO ingestion during sessions longer than 45 min (SMD = 1.02) and after a fast duration of 8 h or longer (SMD = 0.39).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35215506",
+     "doi": "10.3390/nu14040856",
+     "title": "The Effect of Carbohydrate Intake on Strength and Resistance Training Performance: A Systematic Review.",
+     "first_author": "Henselmans M",
+     "year": 2022,
+     "journal": "Nutrients",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "Acutely, higher carbohydrate intake did not improve performance in 13 studies and enhanced performance in six studies, primarily in those with fasted control groups and workouts with over 10 sets per muscle group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38595179",
+     "doi": "10.1249/MSS.0000000000003440",
+     "title": "Carbohydrate Ingestion Increases Interstitial Glucose and Mitigates Neuromuscular Fatigue during Single-Leg Knee Extensions.",
+     "first_author": "Elghobashy ME",
+     "year": 2024,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CHO ingestion increased time to task failure over PLA (113 ± 69 vs 81 ± 49 min, mean ± SD; P < 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39644922",
+     "doi": "10.1016/j.clnesp.2024.12.002",
+     "title": "Highly branched cyclic dextrin supplementation and resistance training: A randomized double-blinded crossover trial examining mechanical, metabolic, and perceptual responses.",
+     "first_author": "Morenas-Aguilar MD",
+     "year": 2025,
+     "journal": "Clin Nutr ESPEN",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "led to improved repetition velocity during RT in men but not in women",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "15 trials found no benefit. In a review of 19 studies, no trial that matched calories favored carbs. Believing you had carbs helps too: men given a fake carb drink pushed about 6% harder on leg extensions.",
+   "counter_sources": [
+    {
+     "pmid": "35215506",
+     "doi": "10.3390/nu14040856",
+     "title": "The Effect of Carbohydrate Intake on Strength and Resistance Training Performance: A Systematic Review.",
+     "first_author": "Henselmans M",
+     "year": 2022,
+     "journal": "Nutrients",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "Acutely, higher carbohydrate intake did not improve performance in 13 studies and enhanced performance in six studies, primarily in those with fasted control groups and workouts with over 10 sets per muscle group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40914414",
+     "doi": "10.1016/j.physbeh.2025.115083",
+     "title": "Placebo effect of carbohydrates on muscle force production in male collegiate athletes: The role of misinformation and feedback-reinforced cues.",
+     "first_author": "Lee MY",
+     "year": 2025,
+     "journal": "Physiol Behav",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "After CHO-PLA ingestion, the MIS and MIS+R groups showed a 5.7 and 6.9 % increase in knee extension strength, respectively (p < 0.05).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "fatigue",
+   "claim": "Fatigue",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 49,
+   "studies_basis": "Counted by hand from PubMed: 49 trials that compared carbs with a placebo or water and asked how hard the exercise felt or how tired people were. 13 found it felt easier, 1 was split and 35 found no difference. Left out: carbs mixed with protein or caffeine, and mouth rinses.",
+   "counted_trials": [
+    {
+     "pmid": "15179174",
+     "who": "Utter 2004",
+     "result": "benefit"
+    },
+    {
+     "pmid": "10408318",
+     "who": "Utter 1999",
+     "result": "benefit"
+    },
+    {
+     "pmid": "17468589",
+     "who": "Utter 2007",
+     "result": "benefit"
+    },
+    {
+     "pmid": "16260979",
+     "who": "Backhouse 2005",
+     "result": "benefit"
+    },
+    {
+     "pmid": "17316376",
+     "who": "Backhouse 2007",
+     "result": "benefit"
+    },
+    {
+     "pmid": "2020274",
+     "who": "Burgess 1991",
+     "result": "benefit"
+    },
+    {
+     "pmid": "11822474",
+     "who": "Collardeau 2001",
+     "result": "benefit"
+    },
+    {
+     "pmid": "3246466",
+     "who": "Riley 1988",
+     "result": "benefit"
+    },
+    {
+     "pmid": "11932585",
+     "who": "Welsh 2002",
+     "result": "benefit"
+    },
+    {
+     "pmid": "7670452",
+     "who": "Kreider 1995",
+     "result": "benefit"
+    },
+    {
+     "pmid": "7670454",
+     "who": "Ball 1995",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30672619",
+     "who": "Learsi 2019",
+     "result": "benefit"
+    },
+    {
+     "pmid": "9813876",
+     "who": "Sugiura 1998",
+     "result": "benefit"
+    },
+    {
+     "pmid": "12739159",
+     "who": "Carter 2003",
+     "result": "split"
+    },
+    {
+     "pmid": "12439083",
+     "who": "Utter 2002",
+     "result": "none"
+    },
+    {
+     "pmid": "14600557",
+     "who": "Timmons 2003",
+     "result": "none"
+    },
+    {
+     "pmid": "12381742",
+     "who": "Chinevere 2002",
+     "result": "none"
+    },
+    {
+     "pmid": "8508191",
+     "who": "Tsintzas 1993",
+     "result": "none"
+    },
+    {
+     "pmid": "1668907",
+     "who": "Burgess 1991",
+     "result": "none"
+    },
+    {
+     "pmid": "1886479",
+     "who": "Murray 1991",
+     "result": "none"
+    },
+    {
+     "pmid": "2583144",
+     "who": "Murray 1989",
+     "result": "none"
+    },
+    {
+     "pmid": "17024464",
+     "who": "de Sousa 2007",
+     "result": "none"
+    },
+    {
+     "pmid": "24352094",
+     "who": "Goedecke 2013",
+     "result": "none"
+    },
+    {
+     "pmid": "16287372",
+     "who": "Utter 2005",
+     "result": "none"
+    },
+    {
+     "pmid": "39671024",
+     "who": "Triviño 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "39308061",
+     "who": "Vigh-Larsen 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "32610573",
+     "who": "Keane 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "23837918",
+     "who": "Cooper 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "25915424",
+     "who": "Naclerio 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "30441819",
+     "who": "Baldassarre 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "40516036",
+     "who": "Schierbauer 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "30300016",
+     "who": "Pomportes 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "39644922",
+     "who": "Morenas-Aguilar 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "28138315",
+     "who": "Ali 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "28349730",
+     "who": "Lee 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "31906976",
+     "who": "Tavares-Silva 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "20391081",
+     "who": "Rollo 2010",
+     "result": "none"
+    },
+    {
+     "pmid": "22436075",
+     "who": "Acker-Hewitt 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "19461531",
+     "who": "Steiner 2009",
+     "result": "none"
+    },
+    {
+     "pmid": "17489012",
+     "who": "Schisler 2007",
+     "result": "none"
+    },
+    {
+     "pmid": "33771945",
+     "who": "Heidorn 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "23347391",
+     "who": "O'Neal 2013",
+     "result": "none"
+    },
+    {
+     "pmid": "24383508",
+     "who": "Heesch 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "35049585",
+     "who": "Martínez-Olcina 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "16823355",
+     "who": "Francescato 2006",
+     "result": "none"
+    },
+    {
+     "pmid": "41316585",
+     "who": "Hatami 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "43104578",
+     "who": "Engeroff 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "22704463",
+     "who": "Too 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "43209256",
+     "who": "Ljung 2026",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "13 of 49 trials found exercise felt easier, mostly in long sessions, and 35 found no difference.",
+   "safety_label": null,
+   "effect_number": "No good pooled number for felt effort. A review of 136 endurance studies linked carbs with lower felt effort but its summary gives no size.",
+   "real_life": "In a 3-hour run, 16 marathoners felt the last part was easier with carbs. In a simulated 90-minute soccer match, 22 players rated the end just as hard either way.",
+   "groups": [
+    {
+     "group": "Long, steady efforts",
+     "finding": "This is where it shows up. Most of the wins came from sessions of about 90 minutes to 3 hours."
+    },
+    {
+     "group": "Around an hour or less",
+     "finding": "Usually no difference."
+    },
+    {
+     "group": "Lifting",
+     "finding": "No clear change in how hard the workout felt."
+    },
+    {
+     "group": "Sitting around",
+     "finding": "It can backfire. Across 31 studies, people felt more tired and less alert in the first hour after carbs."
+    }
+   ],
+   "dose": "Mostly sports drinks sipped every 15 to 20 minutes",
+   "duration": "One session",
+   "plain_english": "Late in a long run or ride, carbs can make the effort feel a bit easier. In a normal workout, most people don't notice anything. And if you're just tired at your desk, a sugary drink is more likely to make you sleepier than perk you up.",
+   "sources": [
+    {
+     "pmid": "37449467",
+     "doi": "10.1080/10408398.2023.2233633",
+     "title": "The ergogenic effects of acute carbohydrate feeding on endurance performance: a systematic review, meta-analysis and meta-regression.",
+     "first_author": "Ramos-Campo DJ",
+     "year": 2024,
+     "journal": "Crit Rev Food Sci Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "a lower rate of perceived exertion and higher power and heart rate are significantly associated with the ingestion of CHO during endurance exercise",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15179174",
+     "doi": "10.1249/01.mss.0000128164.19223.d9",
+     "title": "Carbohydrate supplementation and perceived exertion during prolonged running.",
+     "first_author": "Utter AC",
+     "year": 2004,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "with attenuated RPE responses found in the latter part of the 3 h run",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11932585",
+     "doi": "10.1097/00005768-200204000-00025",
+     "title": "Carbohydrates and physical/mental performance during intermittent exercise to fatigue.",
+     "first_author": "Welsh RS",
+     "year": 2002,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CHO ingestion resulted in a 37% longer run time to fatigue and faster 20-m sprint time during QTR-4 (P < 0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16260979",
+     "doi": "10.1249/01.mss.0000181837.77380.80",
+     "title": "Effect of carbohydrate and prolonged exercise on affect and perceived exertion.",
+     "first_author": "Backhouse SH",
+     "year": 2005,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "RPE increased (P < 0.05) over the course of the bout of cycling and was lower (P < 0.05) 75 min into exercise in the CHO trial.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "35 trials found no difference, including a soccer-match test of 22 players and a lifting study of 30 people. At rest, carbs made people feel more tired.",
+   "counter_sources": [
+    {
+     "pmid": "24352094",
+     "doi": "10.3390/nu5125193",
+     "title": "The effect of carbohydrate ingestion on performance during a simulated soccer match.",
+     "first_author": "Goedecke JH",
+     "year": 2013,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "RPE values for the final stage of the simulated soccer match were 8.5 ± 1.7 and 8.6 ± 1.5 for the CHO and placebo drinks respectively (p = 0.87).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39644922",
+     "doi": "10.1016/j.clnesp.2024.12.002",
+     "title": "Highly branched cyclic dextrin supplementation and resistance training: A randomized double-blinded crossover trial examining mechanical, metabolic, and perceptual responses.",
+     "first_author": "Morenas-Aguilar MD",
+     "year": 2025,
+     "journal": "Clin Nutr ESPEN",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "did not significantly influence the perception of fatigue",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23347391",
+     "doi": "10.1186/1550-2783-10-4",
+     "title": "Post-prandial carbohydrate ingestion during 1-h of moderate-intensity, intermittent cycling does not improve mood, perceived exertion, or subsequent power output in recreationally-active exercisers.",
+     "first_author": "O'Neal EK",
+     "year": 2013,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Drinking caloric sport beverages does not benefit recreational exercisers in a non-fasted state.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30951762",
+     "doi": "10.1016/j.neubiorev.2019.03.016",
+     "title": "Sugar rush or sugar crash? A meta-analysis of carbohydrate effects on mood.",
+     "first_author": "Mantantzis K",
+     "year": 2019,
+     "journal": "Neurosci Biobehav Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "CHO administration was associated with higher levels of fatigue and less alertness compared with placebo within the first hour post-ingestion",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "sprint_performance",
+   "claim": "Sprint Performance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 43,
+   "studies_basis": "Counted by hand from PubMed: 43 trials that compared carbs with a placebo or water and timed sprints or measured short all-out efforts. 13 found a benefit, 6 were split and 24 found none. Left out: carbs with caffeine or protein, and mouth rinses.",
+   "counted_trials": [
+    {
+     "pmid": "17986904",
+     "who": "Ali 2007",
+     "result": "benefit"
+    },
+    {
+     "pmid": "11932585",
+     "who": "Welsh 2002",
+     "result": "benefit"
+    },
+    {
+     "pmid": "15692328",
+     "who": "Winnick 2005",
+     "result": "benefit"
+    },
+    {
+     "pmid": "9813876",
+     "who": "Sugiura 1998",
+     "result": "benefit"
+    },
+    {
+     "pmid": "7670454",
+     "who": "Ball 1995",
+     "result": "benefit"
+    },
+    {
+     "pmid": "11083133",
+     "who": "MaClaren DPM 2000",
+     "result": "benefit"
+    },
+    {
+     "pmid": "16960527",
+     "who": "Dougherty 2006",
+     "result": "benefit"
+    },
+    {
+     "pmid": "9509824",
+     "who": "Ferrauti 1997",
+     "result": "benefit"
+    },
+    {
+     "pmid": "36432469",
+     "who": "Fabre 2022",
+     "result": "benefit"
+    },
+    {
+     "pmid": "29910297",
+     "who": "Pomportes 2016",
+     "result": "benefit"
+    },
+    {
+     "pmid": "43209256",
+     "who": "Ljung 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "35045098",
+     "who": "Dobbin 2022",
+     "result": "benefit"
+    },
+    {
+     "pmid": "38306312",
+     "who": "Ermidis 2024",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28182508",
+     "who": "Krings 2017",
+     "result": "split"
+    },
+    {
+     "pmid": "21881155",
+     "who": "Lee 2011",
+     "result": "split"
+    },
+    {
+     "pmid": "24901305",
+     "who": "Afman 2014",
+     "result": "split"
+    },
+    {
+     "pmid": "28483560",
+     "who": "Harper 2017",
+     "result": "split"
+    },
+    {
+     "pmid": "24855458",
+     "who": "Lee 2014",
+     "result": "split"
+    },
+    {
+     "pmid": "24668608",
+     "who": "Chong 2014",
+     "result": "split"
+    },
+    {
+     "pmid": "12800859",
+     "who": "Morris 2003",
+     "result": "none"
+    },
+    {
+     "pmid": "20229023",
+     "who": "Phillips 2010",
+     "result": "none"
+    },
+    {
+     "pmid": "21750974",
+     "who": "Phillips 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "28067762",
+     "who": "Funnell 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "32722454",
+     "who": "McMahon 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "39308061",
+     "who": "Vigh-Larsen 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "26115589",
+     "who": "Harper 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "30507267",
+     "who": "Rodriguez-Giustiniani 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "27186470",
+     "who": "Mizuno 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "32610573",
+     "who": "Keane 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "23837918",
+     "who": "Cooper 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "25915424",
+     "who": "Naclerio 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "1844994",
+     "who": "Criswell 1991",
+     "result": "none"
+    },
+    {
+     "pmid": "17507739",
+     "who": "Marjerrison 2007",
+     "result": "none"
+    },
+    {
+     "pmid": "8000815",
+     "who": "Jenkins 1994",
+     "result": "none"
+    },
+    {
+     "pmid": "20521199",
+     "who": "Roberts 2010",
+     "result": "none"
+    },
+    {
+     "pmid": "23802055",
+     "who": "Khorshidi-Hosseini 2013",
+     "result": "none"
+    },
+    {
+     "pmid": "9286597",
+     "who": "Wouassi 1997",
+     "result": "none"
+    },
+    {
+     "pmid": "21719902",
+     "who": "Carvalho 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "18347684",
+     "who": "Coso 2008",
+     "result": "none"
+    },
+    {
+     "pmid": "7670452",
+     "who": "Kreider 1995",
+     "result": "none"
+    },
+    {
+     "pmid": "23347391",
+     "who": "O'Neal 2013",
+     "result": "none"
+    },
+    {
+     "pmid": "33771945",
+     "who": "Heidorn 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "33291535",
+     "who": "Zhu 2020",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "13 of 43 trials found faster or stronger sprints, 6 were split and 24 found nothing. The gains tend to come late in a long game, not when you're fresh.",
+   "safety_label": null,
+   "effect_number": "In 16 soccer players, sprints averaged 2.50 seconds with carbs and 2.53 without over 90 minutes of running, about 1% faster. We found no pooled number for sprints.",
+   "real_life": "Maybe a small edge in the last quarter of a game. For a handful of fresh sprints, nothing you'd notice.",
+   "groups": [
+    {
+     "group": "Late in a game",
+     "finding": "The best case. 10 players sprinted faster in the fourth quarter of a basketball-style test and then ran 37% longer before giving out."
+    },
+    {
+     "group": "Running low on fuel",
+     "finding": "The soccer players above had drained their legs the evening before and skipped breakfast. That makes a benefit easier to find."
+    },
+    {
+     "group": "Fed and fresh",
+     "finding": "No help. 36 people did three 30-second all-out sprints after nearly an hour of moderate cycling, and carbs changed nothing."
+    },
+    {
+     "group": "A big sugar drink 45 minutes before",
+     "finding": "It went both ways in one basketball test: slower sprints in the first quarter, better held in the last."
+    }
+   ],
+   "dose": "30 to 60 g an hour in most team-sport trials",
+   "duration": "One game or session",
+   "plain_english": "Carbs won't make you faster off the line. They may help you keep your speed late in a long match or tournament, especially if you didn't eat well beforehand. For short sprint workouts, skip it.",
+   "sources": [
+    {
+     "pmid": "26184303",
+     "doi": "10.3390/nu7075249",
+     "title": "Acute Effects of Carbohydrate Supplementation on Intermittent Sports Performance.",
+     "first_author": "Baker LB",
+     "year": 2015,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "studies have shown mixed results with regards to the acute effects of carbohydrate intake on sprinting, jumping, skill, change of direction speed, and cognition",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17986904",
+     "doi": "10.1249/mss.0b013e31814fb3e3",
+     "title": "The influence of carbohydrate-electrolyte ingestion on soccer skill performance.",
+     "first_author": "Ali A",
+     "year": 2007,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Sprint performance during the LIST was quicker in the CHO-E trial (2.50 +/- 0.13 vs 2.53 +/- 0.13 s, P < 0.01).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11932585",
+     "doi": "10.1097/00005768-200204000-00025",
+     "title": "Carbohydrates and physical/mental performance during intermittent exercise to fatigue.",
+     "first_author": "Welsh RS",
+     "year": 2002,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CHO ingestion resulted in a 37% longer run time to fatigue and faster 20-m sprint time during QTR-4 (P < 0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "9813876",
+     "doi": "10.1097/00005768-199811000-00011",
+     "title": "Effect of carbohydrate ingestion on sprint performance following continuous and intermittent exercise.",
+     "first_author": "Sugiura K",
+     "year": 1998,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "indicated higher sprint performance compared with P (mean power of CON trials: 614.3 +/- 23.3 W vs 574.0 +/- 22.7 W, P < 0.001",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24901305",
+     "doi": "10.1123/ijsnem.2013-0168",
+     "title": "Effect of carbohydrate or sodium bicarbonate ingestion on performance during a validated basketball simulation test.",
+     "first_author": "Afman G",
+     "year": 2014,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Preexercise carbohydrate ingestion resulted in marked hypoglycemia (< 3.5 mmol · l(-1)) throughout the first quarter, coincident with impaired sprinting",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "24 trials found no sprint benefit, including 18 academy soccer players who took 60 g before each half.",
+   "counter_sources": [
+    {
+     "pmid": "30507267",
+     "doi": "10.1123/ijsnem.2018-0214",
+     "title": "Ingesting a 12% Carbohydrate-Electrolyte Beverage Before Each Half of a Soccer Match Simulation Facilitates Retention of Passing Performance and Improves High-Intensity Running Capacity in Academy Players.",
+     "first_author": "Rodriguez-Giustiniani P",
+     "year": 2019,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Dribbling speed/accuracy and sprint speed remained unchanged throughout the SMS.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23347391",
+     "doi": "10.1186/1550-2783-10-4",
+     "title": "Post-prandial carbohydrate ingestion during 1-h of moderate-intensity, intermittent cycling does not improve mood, perceived exertion, or subsequent power output in recreationally-active exercisers.",
+     "first_author": "O'Neal EK",
+     "year": 2013,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Drinking caloric sport beverages does not benefit recreational exercisers in a non-fasted state.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24901305",
+     "doi": "10.1123/ijsnem.2013-0168",
+     "title": "Effect of carbohydrate or sodium bicarbonate ingestion on performance during a validated basketball simulation test.",
+     "first_author": "Afman G",
+     "year": 2014,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Preexercise carbohydrate ingestion resulted in marked hypoglycemia (< 3.5 mmol · l(-1)) throughout the first quarter, coincident with impaired sprinting",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "cognition",
+   "claim": "Cognition",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 37,
+   "studies_basis": "A review of 37 trials of glucose or table sugar against a placebo in healthy people. Its summary doesn't give the number of people. A second review of 10 trials looked at athletes.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "37 trials gave mixed results, and 24 of them had a high risk of bias in how people were assigned. Only one kind of memory test clearly improved.",
+   "safety_label": null,
+   "effect_number": "Remembering a word list right away: standardized effect 0.61 (0.20 to 1.02), and only in studies that compared separate groups. In 10 trials of athletes, reaction speed and accuracy didn't clearly change.",
+   "real_life": "Maybe a few more words recalled from a list. Nothing you'd notice at work.",
+   "groups": [
+    {
+     "group": "Word memory",
+     "finding": "The one bright spot: recalling a list right after hearing it."
+    },
+    {
+     "group": "Athletes during exercise",
+     "finding": "No clear effect on focus or quick decisions across 10 trials."
+    }
+   ],
+   "dose": "One drink of glucose or sugar",
+   "duration": "Tested soon after one drink",
+   "plain_english": "Sugar isn't a study aid. It might help you hold on to a word list for a moment, but most other thinking tests came back mixed, and many of the studies weren't tightly run.",
+   "sources": [
+    {
+     "pmid": "32585003",
+     "doi": "10.1093/nutrit/nuaa036",
+     "title": "Effect of glucose and sucrose on cognition in healthy humans: a systematic review and meta-analysis of interventional studies.",
+     "first_author": "García CR",
+     "year": 2021,
+     "journal": "Nutr Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Meta-analyses revealed a significantly positive effect of glucose compared with control, but only when a verbal performance test (immediate word recall) was used in parallel-design studies",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37637918",
+     "doi": "10.3389/fpsyg.2023.1183460",
+     "title": "Effects of carbohydrate drinks ingestion on executive function in athletes: a systematic review and meta-analysis.",
+     "first_author": "Yang J",
+     "year": 2023,
+     "journal": "Front Psychol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "the intake of carbohydrate drinks before or during exercise did not have a significant effect on the reduction of EF after exercise",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In 10 trials of athletes, carb drinks didn't clearly protect focus or decision speed after exercise.",
+   "counter_sources": [
+    {
+     "pmid": "37637918",
+     "doi": "10.3389/fpsyg.2023.1183460",
+     "title": "Effects of carbohydrate drinks ingestion on executive function in athletes: a systematic review and meta-analysis.",
+     "first_author": "Yang J",
+     "year": 2023,
+     "journal": "Front Psychol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "the intake of carbohydrate drinks before or during exercise did not have a significant effect on the reduction of EF after exercise",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle_strength",
+   "claim": "Muscle Strength",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 12,
+   "studies_basis": "Counted by hand from PubMed and a review: 12 trials that gave carbs without extra protein and measured a one-rep max, grip or peak force. None found a clear benefit. One is known only through the review.",
+   "counted_trials": [
+    {
+     "pmid": "33301383",
+     "who": "Krings 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "42356347",
+     "who": "Henselmans 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "12094125",
+     "who": "Rozenek 2002",
+     "result": "none"
+    },
+    {
+     "pmid": "16917926",
+     "who": "Holm 2006",
+     "result": "none"
+    },
+    {
+     "pmid": "7670452",
+     "who": "Kreider 1995",
+     "result": "none"
+    },
+    {
+     "pmid": "26691410",
+     "who": "Fairchild 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "10997956",
+     "who": "Haff 2000",
+     "result": "none"
+    },
+    {
+     "pmid": "11447365",
+     "who": "Haff 2001",
+     "result": "none"
+    },
+    {
+     "pmid": "43104578",
+     "who": "Engeroff 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "38390927",
+     "who": "Grijota 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "18347684",
+     "who": "Coso 2008",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Aoki (from a review)",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "None of the 12 trials found a clear strength gain, whether from one drink or weeks of use.",
+   "safety_label": null,
+   "effect_number": "In a 2026 trial of 20 trained men, 50 g a day for 8 weeks changed squat one-rep max by 1.5 kg more than without it, a gap small enough to be chance (-3.5 to 6.6 kg).",
+   "real_life": "No extra weight on the bar.",
+   "groups": [
+    {
+     "group": "Right after a drink",
+     "finding": "75 g of glucose didn't change peak leg force at any point over 90 minutes in 17 people."
+    },
+    {
+     "group": "Over 8 weeks of training",
+     "finding": "Lifters taking a 2,000-calorie carb shake every day got no stronger than those taking nothing."
+    },
+    {
+     "group": "Once muscles are worn out",
+     "finding": "Different story. Carbs can slow the drop in force during very long efforts, which is covered under Muscle Endurance."
+    }
+   ],
+   "dose": "Up to 75 g in one go, or daily for 4 to 12 weeks",
+   "duration": "One session up to 12 weeks",
+   "plain_english": "Carbs won't raise your max. A scoop before you lift doesn't change it, and neither do weeks of daily use.",
+   "sources": [
+    {
+     "pmid": "26691410",
+     "doi": "10.1519/JSC.0000000000001057",
+     "title": "Glucose Ingestion Does Not Improve Maximal Isokinetic Force.",
+     "first_author": "Fairchild TJ",
+     "year": 2016,
+     "journal": "J Strength Cond Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The ingestion of glucose does not alter performance of maximal isokinetic efforts in recreationally active young individuals.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42356347",
+     "doi": "10.3390/nu18121961",
+     "title": "Effects of Modest Carbohydrate-Energy Supplementation on Resistance Training Adaptations in Trained Men: A Crossover Trial.",
+     "first_author": "Henselmans M",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant differences between conditions were observed for any outcome",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12094125",
+     "doi": null,
+     "title": "Effects of high-calorie supplements on body composition and muscular strength following resistance training.",
+     "first_author": "Rozenek R",
+     "year": 2002,
+     "journal": "J Sports Med Phys Fitness",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant differences in strength measures were observed among groups following training.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35215506",
+     "doi": "10.3390/nu14040856",
+     "title": "The Effect of Carbohydrate Intake on Strength and Resistance Training Performance: A Systematic Review.",
+     "first_author": "Henselmans M",
+     "year": 2022,
+     "journal": "Nutrients",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "Acutely, higher carbohydrate intake did not improve performance in 13 studies and enhanced performance in six studies, primarily in those with fasted control groups and workouts with over 10 sets per muscle group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16917926",
+     "doi": "10.1002/jor.20147",
+     "title": "The effect of protein and carbohydrate supplementation on strength training outcome of rehabilitation in ACL patients.",
+     "first_author": "Holm L",
+     "year": 2006,
+     "journal": "J Orthop Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Peak torque of the quadriceps muscle at constant velocity 60 degrees.s-1 was significantly elevated in the PC group only",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In a review of 17 longer studies, mostly of whole diets, 15 found no strength difference, 1 favored more carbs and 1 favored fewer.",
+   "counter_sources": [
+    {
+     "pmid": "35215506",
+     "doi": "10.3390/nu14040856",
+     "title": "The Effect of Carbohydrate Intake on Strength and Resistance Training Performance: A Systematic Review.",
+     "first_author": "Henselmans M",
+     "year": 2022,
+     "journal": "Nutrients",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "Acutely, higher carbohydrate intake did not improve performance in 13 studies and enhanced performance in six studies, primarily in those with fasted control groups and workouts with over 10 sets per muscle group.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle_mass",
+   "claim": "Muscle Mass",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 7,
+   "studies_basis": "Counted by hand from PubMed and a 2026 review: 7 trials that added carbs to weight training for 4 weeks or more and measured muscle or lean mass. 2 found a benefit and 5 didn't. One is known only through the review. The review itself also combined 11 trials, mostly of whole diets.",
+   "counted_trials": [
+    {
+     "pmid": "11905937",
+     "who": "Tarpenning 2001",
+     "result": "benefit"
+    },
+    {
+     "pmid": "12094125",
+     "who": "Rozenek 2002",
+     "result": "benefit"
+    },
+    {
+     "pmid": "16456674",
+     "who": "Bird 2006",
+     "result": "none"
+    },
+    {
+     "pmid": "33301383",
+     "who": "Krings 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "42356347",
+     "who": "Henselmans 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "16917926",
+     "who": "Holm 2006",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Santos 2021 (17 untrained people) (from a review)",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "5 of 7 trials found no extra muscle, and a 2026 review that combined 11 trials agrees. One of the two wins came from adding about 2,000 calories a day.",
+   "safety_label": null,
+   "effect_number": "Across 11 trials: standardized effect 0.15 (-0.10 to 0.40), which could be zero. In 20 trained men, 50 g a day for 8 weeks gave 0.76 kg more lean mass, small enough to be chance (-0.19 to 1.69 kg).",
+   "real_life": "No extra muscle you could count on, as long as you already eat enough food and protein.",
+   "groups": [
+    {
+     "group": "If you struggle to eat enough",
+     "finding": "This is the one real use. Men who added about 2,000 calories a day of carbs gained about 7 lb in 8 weeks, more than men who added nothing. They were eating a lot more, and there was no placebo."
+    },
+    {
+     "group": "Untrained men",
+     "finding": "Split. In one 12-week study muscle fibers grew more with a 6% carb drink. In another, carbs only beat the placebo when essential amino acids were added."
+    },
+    {
+     "group": "After an ACL injury",
+     "finding": "In 26 people doing rehab, the group that got protein with the carbs grew the most muscle. Carbs alone didn't match it."
+    }
+   ],
+   "dose": "About 40 to 50 g with training, up to about 2,000 calories a day in one study",
+   "duration": "4 to 12 weeks",
+   "plain_english": "Carbs during your workout don't build extra muscle if you're already eating enough. Protein, hard sets and total food do that. A carb powder is just easy calories, which is handy only if you can't eat enough to gain weight.",
+   "sources": [
+    {
+     "pmid": "41712097",
+     "doi": "10.1007/s40279-025-02341-z",
+     "title": "The Effect of Carbohydrate Intake on Muscle Hypertrophy: A Systematic Review and Meta-analysis.",
+     "first_author": "Henselmans M",
+     "year": 2026,
+     "journal": "Sports Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "A pooled analysis revealed no significant effect of carbohydrate intake on muscle hypertrophy (SMD = 0.15, p = 0.23), with negligible heterogeneity across studies.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42356347",
+     "doi": "10.3390/nu18121961",
+     "title": "Effects of Modest Carbohydrate-Energy Supplementation on Resistance Training Adaptations in Trained Men: A Crossover Trial.",
+     "first_author": "Henselmans M",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant differences between conditions were observed for any outcome",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12094125",
+     "doi": null,
+     "title": "Effects of high-calorie supplements on body composition and muscular strength following resistance training.",
+     "first_author": "Rozenek R",
+     "year": 2002,
+     "journal": "J Sports Med Phys Fitness",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Significant (p= or <0.05) increases in body mass (BM) and fat-free mass (FFM) were observed in CHO/PRO and CHO compared to CTRL.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11905937",
+     "doi": "10.1016/s1440-2440(01)80052-9",
+     "title": "Influence of weight training exercise and modification of hormonal response on skeletal muscle growth.",
+     "first_author": "Tarpenning KM",
+     "year": 2001,
+     "journal": "J Sci Med Sport",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Weight training exercise with CHO ingestion resulted in significantly greater gains in both type I (19.1%) and type II (22.5%) muscle fibre area than weight training exercise alone.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16456674",
+     "doi": "10.1007/s00421-005-0127-z",
+     "title": "Independent and combined effects of liquid carbohydrate/essential amino acid ingestion on hormonal and muscular adaptations following resistance training in untrained men.",
+     "first_author": "Bird SP",
+     "year": 2006,
+     "journal": "Eur J Appl Physiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "with CHO + EAA displaying the greatest gains in fCSA relative to PLA (P<0.05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16917926",
+     "doi": "10.1002/jor.20147",
+     "title": "The effect of protein and carbohydrate supplementation on strength training outcome of rehabilitation in ACL patients.",
+     "first_author": "Holm L",
+     "year": 2006,
+     "journal": "J Orthop Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Peak torque of the quadriceps muscle at constant velocity 60 degrees.s-1 was significantly elevated in the PC group only",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two trials found more muscle: one with a carb drink during training for 12 weeks, and one that added about 2,000 calories a day with no placebo.",
+   "counter_sources": [
+    {
+     "pmid": "11905937",
+     "doi": "10.1016/s1440-2440(01)80052-9",
+     "title": "Influence of weight training exercise and modification of hormonal response on skeletal muscle growth.",
+     "first_author": "Tarpenning KM",
+     "year": 2001,
+     "journal": "J Sci Med Sport",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Weight training exercise with CHO ingestion resulted in significantly greater gains in both type I (19.1%) and type II (22.5%) muscle fibre area than weight training exercise alone.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12094125",
+     "doi": null,
+     "title": "Effects of high-calorie supplements on body composition and muscular strength following resistance training.",
+     "first_author": "Rozenek R",
+     "year": 2002,
+     "journal": "J Sports Med Phys Fitness",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Significant (p= or <0.05) increases in body mass (BM) and fat-free mass (FFM) were observed in CHO/PRO and CHO compared to CTRL.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "mood",
+   "claim": "Mood",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 31,
+   "studies_basis": "A review that combined 31 studies with 1,259 people, testing mood after one serving of carbs against a placebo.",
+   "participants": 1259,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "31 studies with 1,259 people found no lift in any part of mood at any point after eating carbs.",
+   "safety_label": null,
+   "effect_number": "No positive effect on any mood measure at any time. Tiredness was higher and alertness lower in the first hour.",
+   "real_life": "No sugar rush. If anything, a bit more tired within the hour.",
+   "groups": [
+    {
+     "group": "In the first hour",
+     "finding": "People felt more tired and less alert than with a placebo."
+    },
+    {
+     "group": "During an hour of moderate cycling",
+     "finding": "In 36 regular exercisers, a sports drink didn't change mood compared with water."
+    }
+   ],
+   "dose": "One serving",
+   "duration": "Up to a few hours after one serving",
+   "plain_english": "The sugar rush is a myth. When researchers pooled the studies, carbs didn't lift anyone's mood, and people felt a little more tired in the first hour.",
+   "sources": [
+    {
+     "pmid": "30951762",
+     "doi": "10.1016/j.neubiorev.2019.03.016",
+     "title": "Sugar rush or sugar crash? A meta-analysis of carbohydrate effects on mood.",
+     "first_author": "Mantantzis K",
+     "year": 2019,
+     "journal": "Neurosci Biobehav Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "revealed no positive effect of CHOs on any aspect of mood at any time-point following their consumption",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23347391",
+     "doi": "10.1186/1550-2783-10-4",
+     "title": "Post-prandial carbohydrate ingestion during 1-h of moderate-intensity, intermittent cycling does not improve mood, perceived exertion, or subsequent power output in recreationally-active exercisers.",
+     "first_author": "O'Neal EK",
+     "year": 2013,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Drinking caloric sport beverages does not benefit recreational exercisers in a non-fasted state.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Long exercise may be different. In one trial of 9 people, 2 hours of cycling felt more pleasant with carbs than with a placebo.",
+   "counter_sources": [
+    {
+     "pmid": "16260979",
+     "doi": "10.1249/01.mss.0000181837.77380.80",
+     "title": "Effect of carbohydrate and prolonged exercise on affect and perceived exertion.",
+     "first_author": "Backhouse SH",
+     "year": 2005,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Ratings of pleasure-displeasure were more positive during recovery in the CHO trial compared with the PLA trial (P < 0.05)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "respiratory_infections",
+   "claim": "Respiratory Infections",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 2,
+   "studies_basis": "Counted by hand from PubMed: 2 trials with 115 people that gave carbs around hard exercise and then tracked who got sick. Many others only measured blood or saliva markers, so they aren't counted.",
+   "counted_trials": [
+    {
+     "pmid": "11774070",
+     "who": "Nieman 2002",
+     "result": "none"
+    },
+    {
+     "pmid": "17111013",
+     "who": "Sellar 2006",
+     "result": "none"
+    }
+   ],
+   "participants": 115,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only 2 small trials tracked actual illness, and neither found a clear difference.",
+   "safety_label": null,
+   "effect_number": "After a marathon, 6 runners in the carb group and 10 in the placebo group reported a cold or similar illness (93 runners returned logs). That gap could easily be chance.",
+   "real_life": "Nobody has shown it keeps you from getting sick.",
+   "groups": [
+    {
+     "group": "Marathon runners",
+     "finding": "6 got sick with carbs and 10 without over the next 15 days, too close to call."
+    },
+    {
+     "group": "Rowers",
+     "finding": "In 22 men, a carb drink around a one-hour row made little difference to illness over 2 weeks."
+    }
+   ],
+   "dose": "About 60 g an hour during a marathon",
+   "duration": "One event, then about 2 weeks of tracking",
+   "plain_english": "Carb drinks calm some stress signals in the blood after a long, hard session, and that gets sold as immune support. But only two small studies checked who actually caught something, and neither showed a real difference.",
+   "sources": [
+    {
+     "pmid": "11774070",
+     "doi": "10.1055/s-2002-19375",
+     "title": "Change in salivary IgA following a competitive marathon race.",
+     "first_author": "Nieman DC",
+     "year": 2002,
+     "journal": "Int J Sports Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Of the 16 runners, six were in the C group and 10 in the P group (Chi square = 1.11, p = 0.293).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17111013",
+     "doi": "10.1139/h06-036",
+     "title": "The effect of dietary control and carbohydrate supplementation on the immune and hormonal responses to rowing exercise.",
+     "first_author": "Sellar CM",
+     "year": 2006,
+     "journal": "Appl Physiol Nutr Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "had little effect on the ability of PBMCs to produce cytokines following stimulation, natural killer cell activity, stress hormone concentrations, exercise performance, or self-reported incidence of illness during the 14 d period",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17136044",
+     "doi": "10.1038/sj.ejcn.1602549",
+     "title": "Nutritional modulation of exercise-induced immunodepression in athletes: a systematic review and meta-analysis.",
+     "first_author": "Moreira A",
+     "year": 2007,
+     "journal": "Eur J Clin Nutr",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "The available evidence failed to support a role for other nutritional supplements in preventing exercise-induced immune suppression.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: carbohydrate and upper respiratory illness in athletes; carbohydrate drink infection marathon",
+   "counter_sources": []
+  }
+ ],
+ "dosing": {
+  "typical": "Regular gym workout, and you've eaten in the last few hours: you don't need any. Hard exercise for more than an hour: 30 to 60 g an hour, which is the usual sports nutrition advice. In a drink, that means mixing it at 6% to 8%, or about 14 to 19 g per 8 oz of water. For very long events you can work up to 90 g an hour, using a mix of glucose (or maltodextrin) and fructose. Going past 90 hasn't been shown to help. Check the label, because gels and scoops differ.",
+  "timing": "Take it in small amounts during the effort, about every 10 to 15 minutes for a drink. Taking it during worked better than only taking it before. If you have a second hard session within 4 hours, the usual advice is about 0.5 g per lb each hour in between. A big sugary drink 15 to 75 minutes before you start can briefly drop your blood sugar. In one study of 8 cyclists that didn't hurt performance. In a basketball test, players sprinted slower at first.",
+  "with_food": "A normal meal a few hours before does most of the job, and carbs help less when you've already eaten. Practice with the exact product in training before you use it in a race. Training your gut this way looks promising for cutting stomach trouble.",
+  "sources": [
+   {
+    "pmid": "28919842",
+    "doi": "10.1186/s12970-017-0189-4",
+    "title": "International society of sports nutrition position stand: nutrient timing.",
+    "first_author": "Kerksick CM",
+    "year": 2017,
+    "journal": "J Int Soc Sports Nutr",
+    "type": "guideline",
+    "read": "full_text",
+    "finding_quote": "carbohydrate should be consumed at a rate of ~30–60 g of carbohydrate/h in a 6–8% carbohydrate-electrolyte solution (6–12 fluid ounces) every 10–15 min",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "28919842",
+    "doi": "10.1186/s12970-017-0189-4",
+    "title": "International society of sports nutrition position stand: nutrient timing.",
+    "first_author": "Kerksick CM",
+    "year": 2017,
+    "journal": "J Int Soc Sports Nutr",
+    "type": "guideline",
+    "read": "full_text",
+    "finding_quote": "aggressive carbohydrate refeeding (1.2 g/kg/h)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "34959776",
+    "doi": "10.3390/nu13124223",
+    "title": "Meta-Analysis of Carbohydrate Solution Intake during Prolonged Exercise in Adults: From the Last 45+ Years’ Perspective",
+    "first_author": "Bourdas DI",
+    "year": 2021,
+    "journal": "Nutrients",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "Overall, SMD [95% CI] of 0.43 [0.35, 0.51] was significant (p < 0.001).",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42968311",
+    "doi": "10.1177/19417381261499157",
+    "title": "Fueling the Modern Endurance Athlete: The High-Carbohydrate Revolution, Exogenous Ketones, and an Evidence-Based Approach for the Sports Medicine Clinician.",
+    "first_author": "Meininger AK",
+    "year": 2026,
+    "journal": "Sports Health",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "with the understanding that a performance benefit >90 g/h remains unproven",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "20574242",
+    "doi": "10.1097/MCO.0b013e328339de9f",
+    "title": "Carbohydrate and exercise performance: the role of multiple transportable carbohydrates.",
+    "first_author": "Jeukendrup AE",
+    "year": 2010,
+    "journal": "Curr Opin Clin Nutr Metab Care",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Multiple transportable carbohydrates, ingested at high rates, can be beneficial during endurance sports in which the duration of exercise is 3 h or more.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "12527977",
+    "doi": "10.1007/s00421-002-0728-8",
+    "title": "Effects of timing of pre-exercise ingestion of carbohydrate on subsequent metabolism and cycling performance.",
+    "first_author": "Moseley L",
+    "year": 2003,
+    "journal": "Eur J Appl Physiol",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Hypoglycaemia was observed in some subjects during the first 10 min but this did not affect performance.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "24901305",
+    "doi": "10.1123/ijsnem.2013-0168",
+    "title": "Effect of carbohydrate or sodium bicarbonate ingestion on performance during a validated basketball simulation test.",
+    "first_author": "Afman G",
+    "year": 2014,
+    "journal": "Int J Sport Nutr Exerc Metab",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Preexercise carbohydrate ingestion resulted in marked hypoglycemia (< 3.5 mmol · l(-1)) throughout the first quarter, coincident with impaired sprinting",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "23356905",
+    "doi": "10.1186/1475-2891-12-16",
+    "title": "Carbohydrates and exercise performance in non-fasted athletes: a systematic review of studies mimicking real-life.",
+    "first_author": "Colombani PC",
+    "year": 2013,
+    "journal": "Nutr J",
+    "type": "systematic review",
+    "read": "abstract",
+    "finding_quote": "an unlikely effect with bouts up to perhaps 70 min and a possible but not compelling ergogenic effect with performance durations longer than about 70 min",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40650376",
+    "doi": "10.1080/15502783.2025.2529910",
+    "title": "Nutritional strategies for minimizing gastrointestinal symptoms during endurance exercise: systematic review of the literature.",
+    "first_author": "Mlinaric J",
+    "year": 2025,
+    "journal": "J Int Soc Sports Nutr",
+    "type": "systematic review",
+    "read": "abstract",
+    "finding_quote": "Hydrogel carbohydrate products, at present, do not demonstrate any benefits over standard carbohydrate products.",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Maltodextrin and dextrose powder",
+   "what_we_know": "The plain option, and what many of the studies used. A big review found that the type of carb didn't change how much it helped. It works fine for most people.",
+   "sources": [
+    {
+     "pmid": "37449467",
+     "doi": "10.1080/10408398.2023.2233633",
+     "title": "The ergogenic effects of acute carbohydrate feeding on endurance performance: a systematic review, meta-analysis and meta-regression.",
+     "first_author": "Ramos-Campo DJ",
+     "year": 2024,
+     "journal": "Crit Rev Food Sci Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "the effectiveness of CHO supplementation was greater the longer the duration of the events",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26184303",
+     "doi": "10.3390/nu7075249",
+     "title": "Acute Effects of Carbohydrate Supplementation on Intermittent Sports Performance.",
+     "first_author": "Baker LB",
+     "year": 2015,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "studies have shown mixed results with regards to the acute effects of carbohydrate intake on sprinting, jumping, skill, change of direction speed, and cognition",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Glucose plus fructose mixes",
+   "what_we_know": "Your gut takes up glucose and fructose by different routes, so a mix lets you use more per hour. That matters for events of about 3 hours or more. In 10 cyclists on a high dose, a nearly even mix was easier on the stomach than a mix with twice as much maltodextrin. In a 2-hour soccer test, 90 g of the mix was no better than 60 g of glucose, and it caused more cramps.",
+   "sources": [
+    {
+     "pmid": "20574242",
+     "doi": "10.1097/MCO.0b013e328339de9f",
+     "title": "Carbohydrate and exercise performance: the role of multiple transportable carbohydrates.",
+     "first_author": "Jeukendrup AE",
+     "year": 2010,
+     "journal": "Curr Opin Clin Nutr Metab Care",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Multiple transportable carbohydrates, ingested at high rates, can be beneficial during endurance sports in which the duration of exercise is 3 h or more.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21071509",
+     "doi": "10.1152/ajpgi.00419.2010",
+     "title": "Fructose-maltodextrin ratio in a carbohydrate-electrolyte solution differentially affects exogenous carbohydrate oxidation rate, gut comfort, and performance.",
+     "first_author": "O'Brien WJ",
+     "year": 2011,
+     "journal": "Am J Physiol Gastrointest Liver Physiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Increases in stomach fullness, abdominal cramping, and nausea were lowest with the 0.8- followed by the 1.25-Ratio solution.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40537112",
+     "doi": "10.1123/ijsnem.2024-0253",
+     "title": "Negligible Effects of Fructose-Glucose Composite Carbohydrates on Performance Across a Prolonged Soccer Match Simulation Compared With a Glucose-Only Control in Semiprofessional Soccer Players.",
+     "first_author": "Fischer A",
+     "year": 2025,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Abdominal cramps were greater in the fructose-glucose group at 45 (p < .001, d = 1.7) and 90 min (p < .001, d = 1.6).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Gels, chews, bars and drinks",
+   "what_we_know": "Pick what your stomach likes. In 12 cyclists, gels and drinks did about equally well, while bars caused more nausea, fullness and cramps. In 11 runners, plain raisins worked as well as sport chews.",
+   "sources": [
+    {
+     "pmid": "27997257",
+     "doi": "10.1123/ijsnem.2016-0211",
+     "title": "Solid, Gel, and Liquid Carbohydrate Format Effects on Gut Comfort and Performance.",
+     "first_author": "Guillochon M",
+     "year": 2017,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Relative to a gel, carbohydrate bar ingestion reduced peak power, gut comfort, and ease of exertion",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22704463",
+     "doi": "10.1186/1550-2783-9-27",
+     "title": "Natural versus commercial carbohydrate supplementation and endurance running performance.",
+     "first_author": "Too BW",
+     "year": 2012,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Running performance was similar between the raisins and chews, with no significant GI differences.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Cyclic dextrin (Cluster Dextrin)",
+   "what_we_know": "Little to show for it in the gym. 15 g made exercise feel a bit easier than maltodextrin in one endurance study. In 21 CrossFit athletes, 30 g did no better than a placebo. In 30 lifters it sped up reps for men but not for women.",
+   "sources": [
+    {
+     "pmid": "25080121",
+     "doi": "10.1080/09168451.2014.943654",
+     "title": "Effects of ingesting highly branched cyclic dextrin during endurance exercise on rating of perceived exertion and blood components associated with energy metabolism.",
+     "first_author": "Furuyashiki T",
+     "year": 2014,
+     "journal": "Biosci Biotechnol Biochem",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The RPE increased during exercise and its increase was significantly less at 30 and 60 min after ingesting HBCD than maltodextrin.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38390927",
+     "doi": "10.3390/jfmk9010027",
+     "title": "Acute Effects of 30 g Cyclodextrin Intake during CrossFit^®^ Training on Performance and Fatigue.",
+     "first_author": "Grijota FJ",
+     "year": 2024,
+     "journal": "J Funct Morphol Kinesiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Supplementation with 30 g of cyclodextrin did not have any metabolic or performance effects in CF tests.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39644922",
+     "doi": "10.1016/j.clnesp.2024.12.002",
+     "title": "Highly branched cyclic dextrin supplementation and resistance training: A randomized double-blinded crossover trial examining mechanical, metabolic, and perceptual responses.",
+     "first_author": "Morenas-Aguilar MD",
+     "year": 2025,
+     "journal": "Clin Nutr ESPEN",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "led to improved repetition velocity during RT in men but not in women",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Waxy maize and other special starches",
+   "what_we_know": "Mixed at best. In 9 cyclists, a modified waxy maize starch raised blood sugar less than maltodextrin, but that isn't the same as going faster. A similar modified starch made 10 cyclists more nauseous and no faster than regular sugar. A heavy-molecule carb gave 16 lifters about 3% more squat power than a regular one, but only after a draining ride. Another heavy-molecule drink was no better than a light one in 6 runners.",
+   "sources": [
+    {
+     "pmid": "20951003",
+     "doi": "10.1016/j.nut.2010.07.008",
+     "title": "Ingestion of a high-molecular-weight hydrothermally modified waxy maize starch alters metabolic responses to prolonged exercise in trained cyclists.",
+     "first_author": "Roberts MD",
+     "year": 2011,
+     "journal": "Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Ingestion of a low-glycemic HMS before prolonged cycling exercise blunted the initial spike in serum glucose and insulin and increased the breakdown in fat compared with MAL.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27347999",
+     "doi": "10.3390/nu8070392",
+     "title": "Slow-Absorbing Modified Starch before and during Prolonged Cycling Increases Fat Oxidation and Gastrointestinal Distress without Changing Performance.",
+     "first_author": "Baur DA",
+     "year": 2016,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "nausea was increased during repeated sprints with ingestion of Iso HMS (17 scale units; ±18; likely) and Low HMS (18; ±14; likely) vs. G",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27636206",
+     "doi": "10.1371/journal.pone.0163009",
+     "title": "Ingestion of High Molecular Weight Carbohydrate Enhances Subsequent Repeated Maximal Power: A Randomized Controlled Trial.",
+     "first_author": "Oliver JM",
+     "year": 2016,
+     "journal": "PLoS One",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "with the 3.1% (90% CI 4.3, 2.0%) almost certain additional gain in power after HMW-LMW ingestion attributed to higher movement velocity",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20975104",
+     "doi": "10.1123/ijsnem.20.5.361",
+     "title": "The effects of postexercise consumption of high-molecular-weight versus low-molecular-weight carbohydrate solutions on subsequent high-intensity interval-running capacity.",
+     "first_author": "McGlory C",
+     "year": 2010,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no substantial difference (2 min; 95% CI for differences: -5 to 10; p=.709) in exercise capacity between LMW and HMW solutions.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Hydrogels",
+   "what_we_know": "Sold as easier on the gut. A 2025 review found no benefit over regular carb products so far. One study of 11 runners did see a faster 5K and a calmer stomach, but studies of 9 cyclists and others didn't back it up.",
+   "sources": [
+    {
+     "pmid": "40650376",
+     "doi": "10.1080/15502783.2025.2529910",
+     "title": "Nutritional strategies for minimizing gastrointestinal symptoms during endurance exercise: systematic review of the literature.",
+     "first_author": "Mlinaric J",
+     "year": 2025,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Hydrogel carbohydrate products, at present, do not demonstrate any benefits over standard carbohydrate products.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31598781",
+     "doi": "10.1007/s00421-019-04240-4",
+     "title": "Carbohydrate hydrogel beverage provides no additional cycling performance benefit versus carbohydrate alone.",
+     "first_author": "Baur DA",
+     "year": 2019,
+     "journal": "Eur J Appl Physiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "ingestion of a maltodextrin/fructose hydrogel beverage during high-intensity cycling does not improve gastrointestinal comfort or performance compared to MF or MD beverages",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34334720",
+     "doi": "10.1249/MSS.0000000000002764",
+     "title": "Glucose and Fructose Hydrogel Enhances Running Performance, Exogenous Carbohydrate Oxidation, and Gastrointestinal Tolerance.",
+     "first_author": "Rowe JT",
+     "year": 2022,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Time-trial performance was 7.6% and 5.6% faster after hydrogel ([min:s] 19:29 ± 2:24, P < 0.001) and nonhydrogel (19:54 ± 2:23, P = 0.002), respectively, versus placebo (21:05 ± 2:34).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Isomaltulose (Palatinose)",
+   "what_we_know": "Digests slowly, which is a drawback in a hard effort. In 9 cyclists, taking 63 g an hour caused strong cramps and bloating by the end, and they were about a minute and a half slower than with a maltodextrin and fructose mix.",
+   "sources": [
+    {
+     "pmid": "25811946",
+     "doi": "10.1123/ijsnem.2014-0178",
+     "title": "Ingesting Isomaltulose Versus Fructose-Maltodextrin During Prolonged Moderate-Heavy Exercise Increases Fat Oxidation but Impairs Gastrointestinal Comfort and Cycling Performance.",
+     "first_author": "Oosthuyse T",
+     "year": 2015,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "ingesting isomaltulose at a continuous high frequency to meet the recommended carbohydrate replacement dose, results in severe gastrointestinal symptoms during prolonged or high intensity exercise",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "There's no set limit for carbs. During exercise, going past 90 g an hour hasn't been shown to help and is harder on your stomach unless you've trained for it. Outside of long training, treat it like any sugary food. US guidelines have said to keep added sugar under 10% of your calories, which is about 50 g on a 2,000-calorie day.",
+  "side_effects": "Stomach trouble is the main one: bloating, cramps, nausea or a rush to the bathroom. In 10-mile runs with a lot of gels (60 g an hour or more), most people had mild symptoms, but about 10% to 20% had serious ones. Start low and practice. Some people get a short dip in blood sugar if they take a lot in the hour or so before exercise. Teeth: a review of 4 studies in 567 athletes didn't find that sports drinks alone wear down enamel, though one study of swimmers did, and the evidence is thin.",
+  "interactions": "If you take insulin, exercise can push your blood sugar too low, and extra carbs or a dose change can lower that risk. Work out both with your diabetes team, because the carbs also raise your sugar when you don't need them. Tested athletes: supplements sold in the US still turn up with banned substances in them. Pick a product that's been third-party tested.",
+  "talk_to_clinician_first": "Check with your doctor first if you have any kind of diabetes or get low blood sugar. If you have hereditary fructose intolerance, don't use anything with fructose or table sugar (sucrose), which rules out a lot of gels and drinks. The only treatment is avoiding both, so read every label. If you have hypokalemic periodic paralysis, a rare condition that causes sudden weakness, big carb loads and rest after exercise are known triggers. For kids, keep sports drinks occasional. Pediatricians warn that having them often can raise the risk of obesity.",
+  "sources": [
+   {
+    "pmid": "42968311",
+    "doi": "10.1177/19417381261499157",
+    "title": "Fueling the Modern Endurance Athlete: The High-Carbohydrate Revolution, Exogenous Ketones, and an Evidence-Based Approach for the Sports Medicine Clinician.",
+    "first_author": "Meininger AK",
+    "year": 2026,
+    "journal": "Sports Health",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "with the understanding that a performance benefit >90 g/h remains unproven",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "33573299",
+    "doi": "10.3390/nu13020471",
+    "title": "Added Sugars in School Meals and the Diets of School-Age Children.",
+    "first_author": "Fox MK",
+    "year": 2021,
+    "journal": "Nutrients",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "2015-2020 Dietary Guidelines for Americans (DGA) recommended that added sugars be limited to less than 10% of total calories",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "19910651",
+    "doi": "10.1123/ijsnem.19.5.485",
+    "title": "The effect of carbohydrate gels on gastrointestinal tolerance during a 16-km run.",
+    "first_author": "Pfeiffer B",
+    "year": 2009,
+    "journal": "Int J Sport Nutr Exerc Metab",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Nevertheless, some runners (~10-20%) experienced serious problems, and individualized feeding strategies might be required.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "12527977",
+    "doi": "10.1007/s00421-002-0728-8",
+    "title": "Effects of timing of pre-exercise ingestion of carbohydrate on subsequent metabolism and cycling performance.",
+    "first_author": "Moseley L",
+    "year": 2003,
+    "journal": "Eur J Appl Physiol",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Hypoglycaemia was observed in some subjects during the first 10 min but this did not affect performance.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "24901305",
+    "doi": "10.1123/ijsnem.2013-0168",
+    "title": "Effect of carbohydrate or sodium bicarbonate ingestion on performance during a validated basketball simulation test.",
+    "first_author": "Afman G",
+    "year": 2014,
+    "journal": "Int J Sport Nutr Exerc Metab",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Preexercise carbohydrate ingestion resulted in marked hypoglycemia (< 3.5 mmol · l(-1)) throughout the first quarter, coincident with impaired sprinting",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "39940260",
+    "doi": "10.3390/nu17030403",
+    "title": "Erosive Potential of Sports, Energy Drinks, and Isotonic Solutions on Athletes' Teeth: A Systematic Review.",
+    "first_author": "Gálvez-Bravo F",
+    "year": 2025,
+    "journal": "Nutrients",
+    "type": "systematic review",
+    "read": "abstract",
+    "finding_quote": "The available evidence suggests that the consumption of sports drinks alone is not associated with dental erosion.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "33047481",
+    "doi": "10.1111/pedi.13105",
+    "title": "Glucose management for exercise using continuous glucose monitoring (CGM) and intermittently scanned CGM (isCGM) systems in type 1 diabetes: position statement of the European Association for the Study of Diabetes (EASD) and of the International Society for Pediatric and Adolescent Diabetes (ISPAD) endorsed by JDRF and supported by the American Diabetes Association (ADA).",
+    "first_author": "Moser O",
+    "year": 2020,
+    "journal": "Pediatr Diabetes",
+    "type": "guideline",
+    "read": "full_text",
+    "finding_quote": "Risk of hypoglycaemia during and after exercise can be lowered when insulin‐dose adjustments are made and/or additional carbohydrates are consumed.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "28850291",
+    "doi": "10.1177/1941738117727736",
+    "title": "Prohibited Contaminants in Dietary Supplements.",
+    "first_author": "Mathews NM",
+    "year": 2018,
+    "journal": "Sports Health",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Poor manufacturing processes and intentional contamination with many banned substances continue to occur in dietary supplements sold in the United States.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "38534968",
+    "doi": "10.3390/diseases12030044",
+    "title": "Clinical Practice Guidelines for the Diagnosis and Management of Hereditary Fructose Intolerance.",
+    "first_author": "Úbeda F",
+    "year": 2024,
+    "journal": "Diseases",
+    "type": "guideline",
+    "read": "full_text",
+    "finding_quote": "The only effective treatment for HFI is a fructose- and sucrose-free diet",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "36964512",
+    "doi": "10.1186/s12882-023-03131-3",
+    "title": "Steroid-induced hypokalemic periodic paralysis: a case report and literature review.",
+    "first_author": "Tai HT",
+    "year": 2023,
+    "journal": "BMC Nephrol",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Well-known trigger factors include carbohydrate-rich meals, exercise followed by rest, stress, cold weather, and alcohol consumption.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "21624882",
+    "doi": "10.1542/peds.2011-0965",
+    "title": "Sports drinks and energy drinks for children and adolescents: are they appropriate?",
+    "first_author": "Committee on Nutrition and the Council on Sports Medicine and Fitness",
+    "year": 2011,
+    "journal": "Pediatrics",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": "frequent or excessive intake of caloric sports drinks can substantially increase the risk for overweight or obesity in children and adolescents",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "You need carbs during your workout to build muscle",
+   "reality": "No. A 2026 review that combined 11 trials found no clear extra growth from more carbs when protein was the same. If you eat enough over the day, sipping carbs between sets doesn't add muscle.",
+   "sources": [
+    {
+     "pmid": "41712097",
+     "doi": "10.1007/s40279-025-02341-z",
+     "title": "The Effect of Carbohydrate Intake on Muscle Hypertrophy: A Systematic Review and Meta-analysis.",
+     "first_author": "Henselmans M",
+     "year": 2026,
+     "journal": "Sports Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "A pooled analysis revealed no significant effect of carbohydrate intake on muscle hypertrophy (SMD = 0.15, p = 0.23), with negligible heterogeneity across studies.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42356347",
+     "doi": "10.3390/nu18121961",
+     "title": "Effects of Modest Carbohydrate-Energy Supplementation on Resistance Training Adaptations in Trained Men: A Crossover Trial.",
+     "first_author": "Henselmans M",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant differences between conditions were observed for any outcome",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Sugar gives you a quick burst of energy",
+   "reality": "Not when you're sitting around. Across 31 studies, carbs didn't lift mood, and people felt more tired and less alert in the first hour. It's different deep into a long run, when your fuel is running low.",
+   "sources": [
+    {
+     "pmid": "30951762",
+     "doi": "10.1016/j.neubiorev.2019.03.016",
+     "title": "Sugar rush or sugar crash? A meta-analysis of carbohydrate effects on mood.",
+     "first_author": "Mantantzis K",
+     "year": 2019,
+     "journal": "Neurosci Biobehav Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "CHO administration was associated with higher levels of fatigue and less alertness compared with placebo within the first hour post-ingestion",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15179174",
+     "doi": "10.1249/01.mss.0000128164.19223.d9",
+     "title": "Carbohydrate supplementation and perceived exertion during prolonged running.",
+     "first_author": "Utter AC",
+     "year": 2004,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "with attenuated RPE responses found in the latter part of the 3 h run",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Fancy starches beat plain maltodextrin",
+   "reality": "Rarely. A review of 136 studies found the type of carb didn't change the size of the benefit. One modified starch just made cyclists more nauseous.",
+   "sources": [
+    {
+     "pmid": "37449467",
+     "doi": "10.1080/10408398.2023.2233633",
+     "title": "The ergogenic effects of acute carbohydrate feeding on endurance performance: a systematic review, meta-analysis and meta-regression.",
+     "first_author": "Ramos-Campo DJ",
+     "year": 2024,
+     "journal": "Crit Rev Food Sci Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "the effectiveness of CHO supplementation was greater the longer the duration of the events",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27347999",
+     "doi": "10.3390/nu8070392",
+     "title": "Slow-Absorbing Modified Starch before and during Prolonged Cycling Increases Fat Oxidation and Gastrointestinal Distress without Changing Performance.",
+     "first_author": "Baur DA",
+     "year": 2016,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "nausea was increased during repeated sprints with ingestion of Iso HMS (17 scale units; ±18; likely) and Low HMS (18; ±14; likely) vs. G",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "More grams per hour is always better",
+   "reality": "Not past a point. A 2026 review says a benefit above 90 g an hour is still unproven. In a 2-hour soccer test, 90 g an hour didn't beat 60 g.",
+   "sources": [
+    {
+     "pmid": "42968311",
+     "doi": "10.1177/19417381261499157",
+     "title": "Fueling the Modern Endurance Athlete: The High-Carbohydrate Revolution, Exogenous Ketones, and an Evidence-Based Approach for the Sports Medicine Clinician.",
+     "first_author": "Meininger AK",
+     "year": 2026,
+     "journal": "Sports Health",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "with the understanding that a performance benefit >90 g/h remains unproven",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40537112",
+     "doi": "10.1123/ijsnem.2024-0253",
+     "title": "Negligible Effects of Fructose-Glucose Composite Carbohydrates on Performance Across a Prolonged Soccer Match Simulation Compared With a Glucose-Only Control in Semiprofessional Soccer Players.",
+     "first_author": "Fischer A",
+     "year": 2025,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Abdominal cramps were greater in the fructose-glucose group at 45 (p < .001, d = 1.7) and 90 min (p < .001, d = 1.6).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "You have to slam carbs right after lifting",
+   "reality": "Only if you're going hard again soon. The clear benefit is for a second session within about 4 hours. We found no good sign that rushing carbs in after lifting builds more muscle.",
+   "sources": [
+    {
+     "pmid": "29098657",
+     "doi": "10.1007/s40279-017-0800-5",
+     "title": "Post-exercise Ingestion of Carbohydrate, Protein and Water: A Systematic Review and Meta-analysis for Effects on Subsequent Athletic Performance.",
+     "first_author": "McCartney D",
+     "year": 2018,
+     "journal": "Sports Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Ingesting CHO + W (102 ± 50 g CHO; 0.8 ± 0.6 g CHO kg^-1^ h^-1^) improved exercise performance compared with W (1.6 ± 0.7 L)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41712097",
+     "doi": "10.1007/s40279-025-02341-z",
+     "title": "The Effect of Carbohydrate Intake on Muscle Hypertrophy: A Systematic Review and Meta-analysis.",
+     "first_author": "Henselmans M",
+     "year": 2026,
+     "journal": "Sports Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "A pooled analysis revealed no significant effect of carbohydrate intake on muscle hypertrophy (SMD = 0.15, p = 0.23), with negligible heterogeneity across studies.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [],
+ "unsure": [
+  "SAFETY: acarbose (a diabetes drug) slows the breakdown of table sugar and starch, so low blood sugar on it is usually said to need plain glucose. The label pages were blocked and PubMed had nothing usable, so it isn't on the page. Should it be added from an official label?",
+  "SAFETY: pregnancy and gestational diabetes. No source on carb powders in pregnancy was found. The page only says to check with a doctor if you have any kind of diabetes.",
+  "SAFETY: gels and chews for toddlers. The CDC choking page lists gummy candies and chewy fruit snacks, but it has no DOI, so the validator can't take it as a source. Not on the page.",
+  "Endurance could be argued up to an A for efforts of 1 to 4 hours. It is held at B because under an hour the pooled effect could be zero, half of the race-like trials in fed athletes were null, and the 2026 umbrella review rates most reviews low quality.",
+  "Muscle Endurance: the pooled volume result favors carbs (0.61), but most single trials are null and the certainty was rated low, so it is mixed. Seven trials are known only through the two reviews.",
+  "Sprint and Fatigue counts come mostly from abstracts. A trial was called a benefit only if the abstract reported a clear difference against the comparison drink.",
+  "Vijayakumar 2014 on thyrotoxic periodic paralysis (PMID 24695373) was retracted in 2021, so Tai 2023, a case report and literature review, supports that warning instead."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "carbohydrate ingestion endurance performance meta-analysis / systematic review",
+   "results": "Ramos-Campo 2024 (136 studies), Bourdas 2021 (read in full), Temesi 2011, Stellingwerff 2014, Colombani 2013, Pochmuller 2016, Vandenbogaerde 2011, Tarrit 2026, two 2026 heat reviews"
+  },
+  {
+   "tool": "PubMed",
+   "query": "carbohydrate resistance exercise volume repetitions; strength; hypertrophy (several wordings)",
+   "results": "King 2022 and Henselmans 2022 and 2026 read in full; single trials from 2024 to 2026 added by hand"
+  },
+  {
+   "tool": "PubMed",
+   "query": "carbohydrate sprint / intermittent / soccer / rugby / basketball / Wingate placebo",
+   "results": "43 trials counted by hand"
+  },
+  {
+   "tool": "PubMed",
+   "query": "carbohydrate rating of perceived exertion / fatigue / mood",
+   "results": "49 trials counted by hand; Mantantzis 2019 for mood at rest"
+  },
+  {
+   "tool": "PubMed",
+   "query": "carbohydrate recovery second bout; muscle damage; soreness",
+   "results": "McCartney 2018 (45 trials); small null trials for strength and soreness"
+  },
+  {
+   "tool": "PubMed",
+   "query": "carbohydrate upper respiratory infection / illness athletes",
+   "results": "2 trials that tracked illness; 2 reviews of immune markers"
+  },
+  {
+   "tool": "PubMed",
+   "query": "glucose OR sucrose cognition meta-analysis; carbohydrate executive function athletes",
+   "results": "Garcia 2021 (37 trials), Yang 2023 (10 trials)"
+  },
+  {
+   "tool": "PubMed",
+   "query": "hydrogel; cyclic dextrin; waxy maize; isomaltulose; gel vs bar vs drink",
+   "results": "used under Forms"
+  },
+  {
+   "tool": "PubMed",
+   "query": "hereditary fructose intolerance; type 1 diabetes exercise; hypokalemic periodic paralysis carbohydrate; sports drinks teeth; sports drinks children",
+   "results": "used under Safety"
+  },
+  {
+   "tool": "PubMed",
+   "query": "acarbose AND sucrose AND hypoglycemia; gestational diabetes AND sugar-sweetened beverages (titles)",
+   "results": "0 hits"
+  },
+  {
+   "tool": "WebFetch",
+   "query": "FDA added sugars page; CDC choking hazards page",
+   "results": "opened; not cited because they have no DOI"
+  }
+ ]
+}
