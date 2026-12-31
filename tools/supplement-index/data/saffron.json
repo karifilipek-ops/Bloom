@@ -4,7 +4,7 @@
  "updated": "2026-12-31",
  "rubric": "1.3",
  "status": "reviewed",
- "one_liner": "A small lift for low mood and maybe for poor sleep, after weeks of daily use. It isn't a fat burner, and big doses can be harmful.",
+ "one_liner": "A small lift for low mood and maybe for poor sleep, after weeks of daily use. It isn't a fat burner, and doses in grams may be dangerous.",
  "rows": [
   {
    "id": "depression-symptoms",
@@ -13,8 +13,8 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 38,
-   "studies_basis": "Counted by hand: 38 randomized trials that gave saffron or crocin against a placebo or a matching control and scored depression. 22 beat it, 6 were split and 10 didn't. Most were done in Iran. Trials that only compared saffron with a medicine, and blends, aren't counted. Four small trials are left out because we couldn't read how they compared with placebo.",
+   "studies": 37,
+   "studies_basis": "Counted by hand: 37 randomized trials that gave saffron or crocin against a placebo or another control group and scored depression. 21 beat it, 6 were split and 10 didn't. Most were done in Iran. Trials that only compared saffron with a medicine, and blends, aren't counted. Four small trials are left out because we couldn't read how they compared with placebo, and a fifth because it only gave one score for depression, anxiety and stress together.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
@@ -175,7 +175,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "10 of the 38 trials found no gain over placebo, including one after heart surgery and one adding saffron to fluoxetine. A 2019 review found signs of unpublished failed trials and too few trials from outside one region.",
+   "counter_evidence": "10 of the 37 trials found no gain over placebo, including one after heart surgery and one adding saffron to fluoxetine. A 2019 review found signs of unpublished failed trials and too few trials from outside one region.",
    "counter_sources": [
     {
      "pmid": "41693488",
@@ -378,11 +378,6 @@
      "result": "benefit"
     },
     {
-     "pmid": "42465135",
-     "who": "Shah 2026: adults with low mood",
-     "result": "benefit"
-    },
-    {
      "pmid": "38408971",
      "who": "Izadi 2024: women, saffron plus vitamin E against vitamin E",
      "result": "benefit"
@@ -486,8 +481,8 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 21,
-   "studies_basis": "Counted by hand: 21 placebo-controlled trials that scored sleep. 13 beat placebo, 4 were split and 4 didn't. One is counted from a review, and one hasn't been checked by other scientists yet. Crocetin from gardenia fruit and blends aren't counted, and neither is one 2026 trial with no placebo.",
+   "studies": 20,
+   "studies_basis": "Counted by hand: 20 placebo-controlled trials that scored sleep. 12 beat placebo, 4 were split and 4 didn't. One hasn't been checked by other scientists yet. A small trial of a tiny dose is left out because it only improved against its own start. Crocetin from gardenia fruit and blends aren't counted, and neither is one 2026 trial with no placebo.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
@@ -741,11 +736,6 @@
      "result": "benefit"
     },
     {
-     "pmid": null,
-     "who": "Nishide 2018: 21 healthy adults, 0.6 mg a day (from a review)",
-     "result": "benefit"
-    },
-    {
      "pmid": "33925432",
      "who": "Pachikian 2021: 66 adults with poor sleep and anxiety",
      "result": "split"
@@ -794,17 +784,17 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 24,
-   "studies_basis": "Counted by hand: 24 placebo-controlled trials that scored anxiety. 12 beat placebo, 2 were split and 10 didn't. 11 of the 12 wins are from Iran, and the maker paid for the other one. Three trials of anxiety during labor are left out, because you shouldn't take saffron pills in pregnancy. One helped, one didn't and one wasn't clear.",
+   "studies": 23,
+   "studies_basis": "Counted by hand: 23 placebo-controlled trials that scored anxiety. 10 beat placebo, 3 were split and 10 didn't. All 10 wins are from Iran. Three trials of anxiety during labor are left out, because you shouldn't take saffron pills in pregnancy. One helped, one didn't and one wasn't clear.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Half the trials found a gain, and most of the rest found nothing. The good results come mostly from small trials in people who were already ill, and the largest trial found no gain in anxiety.",
+   "grade_reason": "Fewer than half the trials found a clear gain, and just as many found nothing. The good results come mostly from small trials in people who were already ill, and the largest trial found no gain in anxiety.",
    "safety_label": null,
    "effect_number": "Self-rated anxiety score (BAI): 5.06 points lower (95% CI 1.68 to 8.44; 6 trials, 339 people, and they disagreed a lot). On the clinician-rated Hamilton scale the same review found no clear difference.",
-   "real_life": "It's close to a coin flip. In half the trials, people on saffron felt calmer than those on placebo. In the rest, they mostly didn't.",
+   "real_life": "It's close to a coin flip. In 10 of 23 trials, people on saffron felt calmer than those on placebo. In 10 others they didn't, and 3 were split.",
    "groups": [
     {
      "group": "Diagnosed with an anxiety disorder",
@@ -1027,14 +1017,9 @@
      "result": "benefit"
     },
     {
-     "pmid": "42465135",
-     "who": "Shah 2026: adults with low mood (combined depression, anxiety and stress score)",
-     "result": "benefit"
-    },
-    {
      "pmid": "38408971",
-     "who": "Izadi 2024: women, saffron plus vitamin E against vitamin E",
-     "result": "benefit"
+     "who": "Izadi 2024: women, saffron plus vitamin E against vitamin E (better at week 4, not at week 8)",
+     "result": "split"
     },
     {
      "pmid": "29510352",
@@ -3382,7 +3367,7 @@
   }
  ],
  "dosing": {
-  "typical": "28 to 30 mg a day of a saffron extract is what most trials used, often as 14 or 15 mg twice a day. Don't go above what the label says. More hasn't been shown to work better for mood, and big doses carry real risks.",
+  "typical": "28 to 30 mg a day of a saffron extract is what most trials used, often as 14 or 15 mg twice a day. Don't go above what the label says. More hasn't been shown to work better for mood, and reviews warn of harm at doses in grams.",
   "timing": "For mood, split it between morning and evening and give it 6 to 12 weeks. For sleep, trials gave it about an hour before bed for 4 weeks.",
   "with_food": "Either way. In one 12-week trial people could take it with or without food.",
   "sources": [
@@ -3668,9 +3653,9 @@
  ],
  "safety": {
   "upper_limit": "There's no official limit that we found. Trials mostly stayed between 15 and 100 mg a day without a clear rise in side effects. Few went higher. Nobody can tell you the exact dose where it turns dangerous, because the reviews don't agree and don't show the original cases. One says more than 5 grams can be toxic and 20 grams may be fatal. Another lists vomiting, diarrhea and bleeding at 1.2 to 2 grams. A third says someone died after just 1.5 grams. So treat any dose in grams as risky, and stay in milligrams.",
-  "side_effects": "Mostly mild: upset stomach, nausea, headache or a change in appetite. A review of 102 trials counted side effects in about 17 or 18 out of 100 people who took it. A few people in trials became unusually high or wired (hypomania), but that happened on placebo too. In one breast cancer trial, people taking crocin during chemo had low white blood cells more often. Workers who pick saffron can become allergic to it.",
-  "interactions": "Blood thinners: one man on rivaroxaban bled after adding saffron. Antidepressants: several trials gave the two together without serious trouble, but only for 4 to 8 weeks, and both may act on serotonin, so ask your doctor first. We found no published case of serotonin syndrome from saffron. Blood pressure and diabetes medicine: it may lower both a little. Lab work also hints it can slow a liver enzyme (CYP3A4) that clears many medicines.",
-  "talk_to_clinician_first": "Pregnant or trying: don't take saffron pills. Big doses have been used to end pregnancies. In two trials at full term, it helped ripen the cervix for labor. Women working in saffron fields had more miscarriages in one small study. Breastfeeding: one trial treated new mothers, but ask your doctor first. Bipolar disorder: skip it unless your doctor agrees, because a few people in trials got unusually high. Having chemo, about to have surgery, or on a blood thinner or antidepressant: ask first. If you feel hopeless or think about hurting yourself, call or text 988 in the US right away. Don't wait for a supplement to work.",
+  "side_effects": "Mostly mild: upset stomach, nausea, headache or a change in appetite. A review of 102 trials counted side effects in about 17 or 18 out of 100 people who took it. A few people in trials became unusually high or wired (hypomania), but that happened on placebo too, and we found no published case of full mania from saffron. In one breast cancer trial, people taking crocin during chemo had low white blood cells more often. Workers who pick saffron can become allergic to it.",
+  "interactions": "Blood thinners: one man on rivaroxaban bled after adding saffron. Antidepressants: several trials gave the two together without serious trouble, but only for 4 to 8 weeks, and both may act on serotonin. Ask your doctor before you add it, and don't stop or cut your medicine on your own. We found no published case of serotonin syndrome from saffron. Blood pressure and diabetes medicine: it may lower both a little. Lab work also hints it can slow a liver enzyme (CYP3A4) that clears many medicines.",
+  "talk_to_clinician_first": "Pregnant or trying: don't take saffron pills. Big doses have been used to end pregnancies. In two trials at full term, it helped ripen the cervix for labor. Women working in saffron fields had more miscarriages in one small study. Breastfeeding: one trial treated new mothers, but ask your doctor first. Bipolar disorder: skip it unless your doctor agrees, because a few people in trials got unusually high. On an antidepressant: ask first. Whoever you are, if you suddenly feel wired, barely need sleep or start taking risks, stop it and call your doctor. Having chemo, about to have surgery, or on a blood thinner: ask first. If you feel hopeless or think about hurting yourself, call or text 988 in the US right away. Don't wait for a supplement to work.",
   "sources": [
    {
     "pmid": "42057871",
@@ -3875,6 +3860,18 @@
     "read": "abstract",
     "finding_quote": "miscarriage rate was significantly higher (10.6% vs. 0%, P = 0.03) among female farmers who had saffron exposure",
     "funding_or_coi": null
+   },
+   {
+    "pmid": "30034348",
+    "doi": "10.3389/fpsyt.2018.00280",
+    "title": "Mania Associated With Herbal Medicines, Other Than Cannabis: A Systematic Review and Quality Assessment of Case Reports.",
+    "first_author": "Bostock E",
+    "year": 2018,
+    "journal": "Front Psychiatry",
+    "type": "systematic review",
+    "read": "abstract",
+    "finding_quote": "A total of 11 herbal medicines were implicated.",
+    "funding_or_coi": null
    }
   ]
  },
@@ -4001,7 +3998,7 @@
   },
   {
    "claim": "It's a spice, so you can't take too much",
-   "reality": "You can. A pinch in rice is fine, but grams are a different story. Reviews describe vomiting and bleeding at 1.2 to 2 grams, and one says a person died after 1.5 grams.",
+   "reality": "Don't bet on it. A pinch in rice is fine, but grams are a different story. Reviews describe vomiting and bleeding at 1.2 to 2 grams, and one says a person died after 1.5 grams. None of them shows the original case, so nobody can say exactly where the line is.",
    "sources": [
     {
      "pmid": "28293386",
@@ -4082,19 +4079,19 @@
  ],
  "unsure": [
   "SAFETY: the gram doses come from reviews that repeat older sources: toxic over 5 g and maybe fatal at 20 g (PMID 42186868), vomiting and bleeding at 1.2 to 2 g (PMID 28293386, which also calls 4 g a day non-toxic), and a death after 1.5 g (PMID 22228962). We didn't see an original human report for any of them.",
-  "SAFETY: saffron with an antidepressant. A 4-week safety trial in 20 people on an SSRI (Mansoori 2011, OpenAlex W2152804188, abstract only) found no change in blood tests. PubMed has no saffron case of serotonin syndrome (the search 'saffron AND serotonin syndrome' gives 1 general review), but the add-on trials lasted only 4 to 8 weeks. Is 'ask your doctor first' strong enough?",
-  "SAFETY: hypomania is listed as a side effect in several trials in a 2026 review (PMID 42057871), with 1 or 2 people each. In the PMS trial it was 2 on saffron and 2 on placebo. We couldn't check whether they had bipolar disorder. The page tells people with bipolar disorder to skip it unless their doctor agrees.",
+  "SAFETY: saffron with an antidepressant. The add-on trials lasted only 4 to 8 weeks. A 4-week safety trial in 20 people on an SSRI (Mansoori 2011, OpenAlex W2152804188, abstract only) found no change in blood tests. No published case of serotonin syndrome or mania was found, so the page says 'ask first' rather than 'don't'. Nobody has tested it for longer.",
+  "SAFETY: hypomania. Three placebo trials list it (PMID 42057871, 28293386): 6 people on saffron and 3 on placebo in all, never a clear difference. No published case was found, so there is no Mania row. Whether those people had bipolar disorder isn't known.",
   "SAFETY: the blood thinner warning rests on one case (rivaroxaban). A search for saffron with warfarin or other anticoagulants gave 39 records and no trial in people on these medicines.",
   "SAFETY: a 2026 review of herbal supplements (PMID 41901246) lists a 35-year-old woman with a dangerous fast heartbeat after taking too much saffron. The reference it gives is about kava, and we couldn't find the original report, so it isn't on the page.",
   "SAFETY: pregnancy. The miscarriage study is small (41 and 38 women) and about field work, not pills. Two trials at term ripened the cervix: 750 mg over 24 hours (PMID 28180016) and 250 mg a night for 3 nights (DOI 10.22038/ijp.2020.50061.3992).",
   "Depression: left out because we couldn't read a result against placebo: Abedimanesh 2017 (DOI 10.5812/ircmj.13676), Ebrahimi 2024 (PMID 38385429), Nishide 2018 and Karakus 2026 (DOI 10.33545/30810620.2026.v3.i2.a.50). No grade depends on them.",
-  "PMS Symptoms: with the 2026 preprint counted (DOI 10.64898/2026.10.19.26365879) the rules give a B. We held it at a C because that trial is the maker's own, isn't peer reviewed and was read as a summary only.",
+  "PMS Symptoms: with the 2026 preprint counted (DOI 10.64898/2026.10.19.26365879) the rules give a B. The second reader kept the C. Look again when it is peer reviewed.",
   "Trials counted without a DOI, so not in the source lists: Takeda 2020 (OpenAlex W3030950129), Soltani 2023 (W7218492319), Rahmati 2017 (W2749212213), Wark 2018 (W7239937847) and Moghadam 2018 (W2913473431).",
   "Depression: Sahraian 2016 and Jelodar 2018 look like one trial (same team, 40 people on fluoxetine) and are counted once.",
-  "Depression, Sleep Quality, Anxiety and Mood: Shah 2026 (PMID 42465135) reports a far bigger gain than any other trial, and was paid for by the maker. It counts as one trial. No grade depends on it.",
+  "Sleep Quality and Mood: Shah 2026 (PMID 42465135) reports a far bigger gain than any other trial, and was paid for by the maker. It gives only one combined score for depression, anxiety and stress, so it isn't counted for Depression or Anxiety. No grade depends on it.",
   "Erectile Function: Safarinejad, lead author of the trial against sildenafil (PMID 20520621), has about 20 retractions and more than a dozen expressions of concern in the Retraction Watch data. This trial isn't listed there. It had no placebo, so it isn't counted. Bazrafshan 2025 says 36 men took part but lists 12 per group, and the other group got no pill.",
   "Sleep Quality: a 2022 review rated the evidence very low quality. We kept 'some concerns' because the larger placebo trials came later. A stricter reader would give it a C.",
-  "Sleep Quality: Nishide 2018 (0.6 mg a day) was read only through a review (PMID 36141931).",
+  "Sleep Quality: Nishide 2018 (0.6 mg a day) isn't counted. The review that describes it (PMC10357048) gives only a before-and-after trend in the saffron group (P = .050).",
   "Period Pain: the review doesn't say in the text which of its 3 trials found nothing.",
   "Cognition: Kouchaki 2024, crocin in multiple sclerosis (DOI 10.48307/iahsj.2024.420035.1073), couldn't be read, so it isn't counted. Ghodrat 2014 (DOI 10.1007/s11062-014-9436-3) was read through a summary and a review.",
   "Libido: Tajaddini 2021 (PMID 33960081) measured desire, but the abstract doesn't give the result. A 2026 trial of saffron and curcumin (PMID 41396719) has no abstract. Neither is counted.",

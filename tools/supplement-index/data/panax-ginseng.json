@@ -35,16 +35,16 @@
     },
     {
      "group": "Men with erection problems on berry extract",
-     "finding": "1,400 mg a day for 8 weeks nudged the erection score from 17.2 to 18.6 in a trial of 119 men."
+     "finding": "1,400 mg a day for 8 weeks nudged the erection score from 17.2 to 18.6 in a trial of 119 men. The trial's summary doesn't say whether that beat placebo."
     },
     {
      "group": "Compared with prescription pills",
-     "finding": "No trial has compared ginseng with drugs like Viagra."
+     "finding": "We found no trial comparing ginseng with drugs like Viagra."
     }
    ],
    "dose": "1,800 to 3,000 mg of red ginseng a day, split into 2 or 3 doses",
    "duration": "8 to 12 weeks",
-   "plain_english": "Red ginseng may help a little with erections if you take it daily for 8 to 12 weeks. Expect a nudge, not what a prescription pill does. Talk to a doctor as well, so you don't miss a treatment with more proof behind it.",
+   "plain_english": "Red ginseng may help a little with erections if you take it daily for 8 to 12 weeks. Expect a nudge, not a fix. Talk to a doctor as well, so you don't miss a treatment with more proof behind it.",
    "sources": [
     {
      "pmid": "34169686",
@@ -857,7 +857,7 @@
    "effect": "mixed",
    "direction": "neutral",
    "studies": 15,
-   "studies_basis": "Counted by hand: placebo trials of Panax ginseng on its own that gave thinking, attention or memory tests. Mixes and single purified parts of ginseng are left out, and so are dementia trials with no placebo.",
+   "studies_basis": "Counted by hand: placebo trials of Panax ginseng on its own that gave thinking, attention or memory tests. Mixes and single purified parts of ginseng are left out, and so are dementia trials with no placebo. Six of them are also counted under Memory.",
    "counted_trials": [
     {
      "pmid": "16401645",
@@ -950,8 +950,8 @@
      "finding": "Better at some mental math, with slower attention in one trial."
     },
     {
-     "group": "Older adults with memory complaints",
-     "finding": "Two trials of 3 to 6 months found better memory test scores."
+     "group": "Adults 55 to 75 with memory complaints",
+     "finding": "In one 12-week trial of 80 people, ginseng sprout extract beat placebo on a test of overall thinking."
     },
     {
      "group": "People with mild memory problems or dementia",
@@ -1036,6 +1036,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "there was no statistically significant difference between ginseng, Ginkgo or placebo on driving performance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38931306",
+     "doi": "10.3390/nu16121952",
+     "title": "Efficacy and Safety of Panax ginseng Sprout Extract in Subjective Memory Impairment: A Randomized, Double-Blind, Placebo-Controlled Clinical Trial.",
+     "first_author": "Baek HI",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "significant differences in SVLT, RCFT, MoCA-K, PSQI-K, and AChE were observed between the two groups",
      "funding_or_coi": null
     }
    ],
@@ -2965,70 +2977,6 @@
    ]
   },
   {
-   "id": "urinary-symptoms",
-   "claim": "Urinary Symptoms",
-   "type": "benefit",
-   "applies_to": null,
-   "effect": "too_little_research",
-   "direction": "improves",
-   "studies": 1,
-   "studies_basis": "Counted by hand: placebo trials of Panax ginseng on its own that scored trouble peeing.",
-   "counted_trials": [
-    {
-     "pmid": "37652660",
-     "who": "Shin 2024 (red ginseng oil)",
-     "result": "benefit"
-    }
-   ],
-   "participants": null,
-   "consistency": "low",
-   "quality": "some_concerns",
-   "grade": "D",
-   "grade_override": null,
-   "grade_reason": "Only one trial, and a ginseng company supplied the capsules. The men felt much better, but their urine flow didn't measurably change. It needs repeating.",
-   "safety_label": null,
-   "effect_number": "Symptom score, 88 men, 12 weeks: 5.87 on red ginseng oil vs 13.38 on placebo (p < 0.0001). Both started near 12 to 13. Peak flow: no significant difference.",
-   "real_life": "Men on red ginseng oil went from about 12 to 6 on a symptom score. The placebo group stayed at about 13.",
-   "groups": [
-    {
-     "group": "Men 40 to 75 with moderate symptoms",
-     "finding": "Less urgency, fewer night trips and a stronger stream by their own rating."
-    }
-   ],
-   "dose": "1,000 mg a day of red ginseng oil",
-   "duration": "12 weeks",
-   "plain_english": "One trial looks promising, but one isn't enough. It also used red ginseng oil, not the usual root extract. See a doctor about new trouble peeing.",
-   "sources": [
-    {
-     "pmid": "37652660",
-     "doi": "10.5534/wjmh.230172",
-     "title": "Safety and Efficacy Assessment of Red Ginseng Oil (RXGIN) in Men with Lower Urinary Tract Symptoms in a Randomized, Double-Blind, Placebo-Controlled Trial.",
-     "first_author": "Shin D",
-     "year": 2024,
-     "journal": "The world journal of men's health",
-     "type": "RCT",
-     "read": "full_text",
-     "finding_quote": "The total IPSS and IPSS subscores (residual urine sensation, frequency, intermittency, urgency, weak stream, straining, nocturia, and quality of life) were significantly improved in the RXGIN group compared to the control group",
-     "funding_or_coi": "Korea Ginseng Corporation supplied the capsules."
-    }
-   ],
-   "counter_evidence": "In the same trial, urine flow and the amount left in the bladder didn't clearly change.",
-   "counter_sources": [
-    {
-     "pmid": "37652660",
-     "doi": "10.5534/wjmh.230172",
-     "title": "Safety and Efficacy Assessment of Red Ginseng Oil (RXGIN) in Men with Lower Urinary Tract Symptoms in a Randomized, Double-Blind, Placebo-Controlled Trial.",
-     "first_author": "Shin D",
-     "year": 2024,
-     "journal": "The world journal of men's health",
-     "type": "RCT",
-     "read": "full_text",
-     "finding_quote": "although there was no significant difference compared to the placebo group",
-     "funding_or_coi": "Korea Ginseng Corporation supplied the capsules."
-    }
-   ]
-  },
-  {
    "id": "blood-clots",
    "claim": "Blood Clots",
    "type": "safety",
@@ -3071,10 +3019,6 @@
     {
      "group": "American ginseng",
      "finding": "In a placebo trial it did weaken warfarin. Labels aren't always clear about which ginseng you have."
-    },
-    {
-     "group": "People not on blood thinners",
-     "finding": "One man had a clot in his lungs while using a mix of three herbs, ginseng among them. The report doesn't show that ginseng caused it."
     }
    ],
    "dose": "1,000 mg of red ginseng a day in the heart valve trial",
@@ -3152,18 +3096,6 @@
      "read": "abstract",
      "finding_quote": "although discrepancies in the direction of the interaction (whether it increased or decreased anticoagulant effect) were observed",
      "funding_or_coi": null
-    },
-    {
-     "pmid": "23760126",
-     "doi": "10.5543/tkda.2013.48154",
-     "title": "[Acute massive pulmonary embolism in a patient using clavis panax].",
-     "first_author": "Yüksel IO",
-     "year": 2013,
-     "journal": "Turk Kardiyoloji Dernegi arsivi : Turk Kardiyoloji Derneginin yayin organidir",
-     "type": "other",
-     "read": "abstract",
-     "finding_quote": "we present a case with acute massive pulmonary embolism while using an herbal combination in the context of Tribulus terrestris, Avena sativa and Panax ginseng",
-     "funding_or_coi": null
     }
    ],
    "counter_evidence": "Three trials found no significant effect on warfarin: 12 healthy people, 25 stroke patients and 25 heart valve patients.",
@@ -3232,9 +3164,9 @@
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "One trial found no bleeding risk, even with aspirin. But 2 of 28 women bled from the vagina while on red ginseng in another, and there are two separate reports of the same thing. One heart surgery patient bled heavily, and the doctors blamed a high intake of ginseng.",
+   "grade_reason": "One trial found no bleeding risk, even with aspirin. But two women in a 32-woman trial bled from the vagina while on red ginseng, and there are two separate reports of the same thing. One heart surgery patient bled heavily, and the doctors blamed a high intake of ginseng.",
    "safety_label": "Rare unexpected bleeding",
-   "effect_number": "2 cases of vaginal bleeding in a 28-woman trial. No significant bleeding in the ginseng group of a clotting trial, alone or with aspirin.",
+   "effect_number": "2 cases of vaginal bleeding in a 32-woman trial. No significant bleeding in the ginseng group of a clotting trial, alone or with aspirin.",
    "real_life": "Two women past menopause bled during a trial of red ginseng. Nobody showed that ginseng was the cause.",
    "groups": [
     {
@@ -3482,10 +3414,10 @@
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Liver tests stayed normal across the trials. But three people had liver injury while taking ginseng. One took imatinib, a cancer drug. One took raltegravir, an HIV drug, and also had hepatitis C. The third was a healthy woman with no other medicine mentioned.",
+   "grade_reason": "Liver enzymes didn't change across the trials, though bilirubin, another liver test, rose a little. But three people had liver injury while taking ginseng. One took imatinib, a cancer drug. One took raltegravir, an HIV drug, and also had hepatitis C. The third was a healthy woman with no other medicine mentioned.",
    "safety_label": "Rare liver injury reports",
    "effect_number": "14 trials, 992 people: no significant change in ALT or AST. Bilirubin rose slightly at 3 g a day or more, or in people who were ill. Healthy woman's case: AST 717, ALT 343.",
-   "real_life": "A healthy 45-year-old had taken ginseng tea and supplements for almost 3 months when her liver tests came back very high. Six weeks later they were normal.",
+   "real_life": "A healthy 45-year-old had taken ginseng tea and supplements for almost 3 months when her liver tests came back very high. Six weeks later they were normal. The report doesn't say which kind of ginseng it was.",
    "groups": [
     {
      "group": "People on imatinib or raltegravir",
@@ -3954,8 +3886,8 @@
  ],
  "safety": {
   "upper_limit": "No official safe limit that we found. The best safety trial gave 1,000 healthy adults 2 g of red ginseng or placebo a day for 24 weeks, and side effects were about equal. Some trials went up to 8 g a day for a few weeks. We found no good data on daily use past 6 months.",
-  "side_effects": "Usually mild: itching, headache, diarrhea, dizziness, upset stomach or trouble sleeping. In the largest trial these were about as common on placebo, but in a 6-month trial of 401 people, rash and itching were more common on ginseng. Rare reports include allergic reactions, asthma in a ginseng worker, breast swelling in a 12-year-old boy, irregular heartbeat, liver injury and mania. Stop and get medical help for any allergic reaction, a racing heart or a sudden, extreme high mood.",
-  "interactions": "Warfarin: ginseng may make it weaker or, less often, stronger, so don't mix them without your doctor. Haloperidol: 6 cases of serious heart rhythm trouble on the mix. Antidepressants: linked to mania, phenelzine above all, and to serotonin syndrome, a drug reaction. Lamotrigine: one severe skin and organ reaction. Imatinib and raltegravir: one report each of liver harm. Diabetes medicine or insulin: both can lower blood sugar, so watch for lows. Digoxin: ginseng can throw off some blood tests for it.",
+  "side_effects": "Usually mild: itching, headache, diarrhea, dizziness, upset stomach or trouble sleeping. In the largest trial these were about as common on placebo, but in a 6-month trial of 401 people, rash and itching were more common on ginseng. Rare reports include allergic reactions, breast swelling in a 12-year-old boy, irregular heartbeat, liver injury and mania. Stop and get medical help for any allergic reaction, a racing heart or a sudden, extreme high mood.",
+  "interactions": "Warfarin: ginseng may make it weaker or, less often, stronger, so don't mix them without your doctor. Haloperidol: 6 cases of serious heart rhythm trouble on the mix. Antidepressants: linked to mania and to serotonin syndrome, a drug reaction. Sleeping pills and sedatives: ginseng may make them hit harder and cloud your thinking. Lamotrigine: one probable severe skin and organ reaction. Imatinib and raltegravir: one report each of liver harm. Diabetes medicine or insulin: both can lower blood sugar, so watch for lows. Digoxin: ginseng can throw off some blood tests for it.",
   "talk_to_clinician_first": "Skip it if you're pregnant or breastfeeding unless your doctor says it's fine: reviewers urge caution, most of all in the first 3 months. Ask first if you take any medicine listed above, have a heart rhythm problem (long QT above all) or high blood pressure, or have ever had mania, bipolar disorder or depression. Tell your surgeon, and stop 2 weeks before an operation. Don't give it to a child without a doctor.",
   "sources": [
    {
@@ -4004,18 +3936,6 @@
     "type": "other",
     "read": "abstract",
     "finding_quote": "Several culprits identified including Andrographis paniculata, Echinacea species, bee products, Ginkgo biloba and Ginseng are discussed here.",
-    "funding_or_coi": null
-   },
-   {
-    "pmid": "18437005",
-    "doi": "10.3346/jkms.2008.23.2.232",
-    "title": "Korean ginseng-induced occupational asthma and determination of IgE binding components.",
-    "first_author": "Kim KM",
-    "year": 2008,
-    "journal": "Journal of Korean medical science",
-    "type": "other",
-    "read": "abstract",
-    "finding_quote": "occupation asthma induced by Korean ginseng is induced via an IgE-mediated mechanism",
     "funding_or_coi": null
    },
    {
@@ -4392,12 +4312,12 @@
  "unsure": [
   "SAFETY: three warnings from the draft are gone because we could read only their titles and no review we opened backs them: a valve clot on warfarin (PMID 12711887), atorvastatin and the liver (30980549), and water pills (8773630).",
   "SAFETY: the individual mania reports 11593083 and 8748439 have no abstract. Their details come from two reviews read in full (26045681, 26457296). The drugs each patient took are in a supplementary table of the 2018 review that could not be opened.",
-  "SAFETY: the haloperidol, serotonin syndrome, lamotrigine, long QT and heart surgery reports were read as abstracts only. The haloperidol abstract doesn't name the ginseng species, and the liver case names only the genus Panax.",
+  "SAFETY: the haloperidol, serotonin syndrome, sedative, lamotrigine, long QT and heart surgery reports were read as abstracts only. The haloperidol abstract doesn't name the ginseng species, and the liver case names only the genus Panax.",
   "SAFETY: the NCCIH and European Medicines Agency ginseng pages could not be opened. The European dose range comes from a 2025 review that quotes it. No official source was read for use in children. An 8-week trial in 70 children with attention problems reported no serious side effects, which is too thin to call it safe.",
   "Fatigue could be argued up to a B: two pooled reviews are clear of no effect (general fatigue and illness-related fatigue). We kept C because the pool of ginseng on its own is not, and 12 of 22 trials were null or split.",
   "Erectile Function: the Cochrane authors call the 3.5-point change trivial against a 4-point bar. Our cut-offs call 2 to 5 points small.",
   "Blood Glucose: the 2022 pool (fasting sugar down 7 mg/dL) mixes Panax ginseng with American ginseng and gives no figure by species, so we left the number off the page. The other 2022 pool is Panax ginseng only but includes some healthy people.",
-  "Urinary Symptoms rests on one company-supplied trial.",
+  "Trouble peeing has no entry: the only trial we found (PMID 37652660) used red ginseng oil supplied by a ginseng company, not the root products people buy. It still counts under Libido and Testosterone.",
   "LDL Cholesterol and Blood Pressure: the 2022 review lists two Park 2020 reports with the same design and size, which may be one trial counted twice.",
   "Yoon 2008 (endurance) and Hwang 2019 (colds) were read only as described in reviews.",
   "Chen 2021 reports time to exhaustion of 15.1 vs 9.9 minutes, which is hard to believe for 6 weeks of a supplement.",

@@ -317,5 +317,228 @@
   "clarity": 9,
   "organization": 9,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Gallstones is on the ask-first list, credited to an expert panel, with the 19-man gallbladder test for balance. unsure says the panel wrote for pregnant women (also C1).",
+   "evidence_pmids": [
+    "28390419",
+    "22148111"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "The Korean stillbirth signal is now told with its size (about 8 times the odds, 159 users, range from no added risk to 70 times), that it could be chance and that the women took other herbs, next to the Norwegian result (also C2).",
+   "evidence_pmids": [
+    "25093607",
+    "22706624"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "The pooled add-on prevention result is in the row. The evidence now splits, so the effect is mixed. The 2 add-on trials stay out of the count, because only their combined result could be seen (also C3).",
+   "evidence_pmids": [
+    "42601183",
+    "29768938",
+    "31398997"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Bowden 2026 is cited in the numbers, plain text and counter evidence, and the grade reason says the newest review doesn't show the drop. C stays (also C4).",
+   "evidence_pmids": [
+    "43214720",
+    "25300574",
+    "32214292"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "partly",
+   "what": "Zakeri 2011 is counted as finding nothing clear, marked as seen in a review, and the count is a floor: 6 trials, 4 of them null. Haghighi is named as not counted, because it isn't in PubMed and couldn't be opened (also C5).",
+   "evidence_pmids": [
+    "38474869",
+    "41126953"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "disputed",
+   "what": "Kept at none, D. RUBRIC.md goes by the main pooled result, which isn't clear of zero in the largest and newest review, three of four reviews agree, and 6 of 11 counted trials found nothing. The row says an older review found about 3 pounds and that 5 trials found a drop.",
+   "evidence_pmids": [
+    "41101746",
+    "36165525",
+    "42968062",
+    "38261398"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Body Fat row added: small, low consistency, C. Three pooled reviews find 0.87 to 1.49 points, but 4 of the 6 trials we could check found nothing.",
+   "evidence_pmids": [
+    "41101746",
+    "42968062",
+    "38261398",
+    "41599979",
+    "32064135",
+    "25899896",
+    "38892617",
+    "36058007",
+    "23717766"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Whole-review totals are gone. The papers with per-outcome counts have no free full text, so trials with a between-group result were counted by hand as floors: Inflammation 13, Body Weight 11, LDL 14, Triglycerides 15. Blood Glucose also moved from 9 to the 8 comparisons that measured fasting sugar.",
+   "evidence_pmids": [
+    "41123858",
+    "41101746",
+    "36165525",
+    "42178586",
+    "43114039"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Row and myth now say 'of the 5 trials we counted'. The 1982 trial is named as not counted, and Abukmail 2026 is in unsure, because neither text could be read.",
+   "evidence_pmids": [
+    "6121968",
+    "42400873"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Konmun 2017 and Nocerino 2021 are out. The count is 58: 30 helped, 11 split, 17 none. The line about kids is gone. B stays (also C6).",
+   "evidence_pmids": [
+    "28349496",
+    "34018223"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "dose_note now carries both the blood thinner warning and 'Pregnant? Ask your doctor or midwife before taking capsules.'",
+   "evidence_pmids": [
+    "29614764",
+    "30611269"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "The safety text says official advice conflicts and names the countries, with both papers cited and the GYNOV jobs of one paper's authors shown.",
+   "evidence_pmids": [
+    "29614764",
+    "30611269"
+   ]
+  },
+  {
+   "id": "F13",
+   "action": "fixed",
+   "what": "Abadi 2020 is described in studies_basis but not counted, because the review gives only days in pain. 'Every placebo trial' is now 'All 6 placebo trials that scored pain'. B stays.",
+   "evidence_pmids": [
+    "33842121"
+   ]
+  },
+  {
+   "id": "F14",
+   "action": "fixed",
+   "what": "Added the second heavy-bleeding trial, which found no difference in the amount of bleeding (also C7).",
+   "evidence_pmids": [
+    "30670277",
+    "25298352"
+   ]
+  },
+  {
+   "id": "F15",
+   "action": "fixed",
+   "what": "Now called a 16-week diary study of 171 people, in the numbers and the grade reason (also C8).",
+   "evidence_pmids": [
+    "17723077"
+   ]
+  },
+  {
+   "id": "Joint Pain",
+   "action": "disputed",
+   "what": "C kept. The newest review isn't clear of zero and 4 of 6 trials found nothing clear. The reviewer agrees C is right.",
+   "evidence_pmids": [
+    "43214720"
+   ]
+  },
+  {
+   "id": "Blood Glucose",
+   "action": "disputed",
+   "what": "C kept. Two reviews in type 2 diabetes found no clear change, so consistency is low. The reviewer calls C fair.",
+   "evidence_pmids": [
+    "39053695",
+    "30921234",
+    "43114039"
+   ]
+  },
+  {
+   "id": "Inflammation",
+   "action": "disputed",
+   "what": "C kept. The drop is clear, but the largest review's own authors ask for caution over how much the trials differ. The reviewer calls C fair.",
+   "evidence_pmids": [
+    "41123858"
+   ]
+  },
+  {
+   "id": "Blood Pressure",
+   "action": "disputed",
+   "what": "C kept. The pooled drop in type 2 diabetes (1.62) is under the 2-point line and another 2026 review wasn't clear, so consistency is low.",
+   "evidence_pmids": [
+    "42337792",
+    "42776175",
+    "42566667"
+   ]
+  },
+  {
+   "id": "Body Weight",
+   "action": "disputed",
+   "what": "D kept, by the main pooled result. See F6.",
+   "evidence_pmids": [
+    "41101746",
+    "36165525",
+    "42968062",
+    "38261398"
+   ]
+  },
+  {
+   "id": "Triglycerides",
+   "action": "disputed",
+   "what": "C kept. Diabetes reviews disagree and 8 of the 15 trials we counted found nothing. The reviewer calls C fair.",
+   "evidence_pmids": [
+    "43114039",
+    "35031435",
+    "42337792"
+   ]
+  },
+  {
+   "id": "Migraines",
+   "action": "fixed",
+   "what": "Now mixed, C. See F3.",
+   "evidence_pmids": [
+    "42601183"
+   ]
+  },
+  {
+   "id": "Milk Supply",
+   "action": "disputed",
+   "what": "D kept. Two small trials, one null, and the helpful one had faded by day 7. The reviewer calls D fair.",
+   "evidence_pmids": [
+    "33789272",
+    "27505611"
+   ]
+  }
+ ]
 }
