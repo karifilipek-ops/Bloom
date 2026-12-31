@@ -703,5 +703,436 @@
    "matters": false
   }
  ],
- "grades": "Sleep Quality D to C. All others hold."
+ "grades": "Sleep Quality D to C. All others hold.",
+ "decisions": [
+  {
+   "id": "F1",
+   "verdict": "confirmed",
+   "why": "Opened Jung 2019 (abstract): 100 adults, 12 weeks, no effect on how many colds or on symptoms. In the row, the text and the myth. D holds.",
+   "evidence_pmids": [
+    "36640004"
+   ],
+   "evidence_dois": [
+    "10.4163/jnh.2019.52.3.258"
+   ]
+  },
+  {
+   "id": "F2",
+   "verdict": "confirmed",
+   "why": "Read the 2020 correction in full: eGFR 31.8 to 45.6 on cordyceps, creatinine 217.5 to 149.1 vs 213.0 to 204.0, no end eGFR for placebo. The withdrawn numbers are gone from the page.",
+   "evidence_pmids": [
+    "33354275",
+    "31049139"
+   ]
+  },
+  {
+   "id": "F3",
+   "verdict": "confirmed",
+   "why": "See the Sleep Quality decision.",
+   "evidence_pmids": [
+    "40726627",
+    "34858228"
+   ],
+   "evidence_dois": [
+    "10.37275/ehi.v6i2.130",
+    "10.15212/amm-2024-0089"
+   ]
+  },
+  {
+   "id": "F4",
+   "verdict": "confirmed",
+   "why": "Chen 2025 abstract: waitlist control, fatigue -8.1 (-14.2 to -2.0). Counted, lack of placebo stated, still D.",
+   "evidence_pmids": [],
+   "evidence_dois": [
+    "10.15212/amm-2024-0089"
+   ]
+  },
+  {
+   "id": "F5",
+   "verdict": "confirmed",
+   "why": "Both abstracts give gains only inside the Cs-4 group, so none by the rubric. The two added null trials (Yoon 2001, OpenAlex W2414222759; Paik 2006) were opened as abstracts and found no difference in exercise time. 4 benefit, 1 split, 8 none: mixed, low, C.",
+   "evidence_pmids": [
+    "20804368"
+   ],
+   "evidence_dois": [
+    "10.1097/00005768-199905001-00773",
+    "10.5352/jls.2006.16.7.1090"
+   ]
+  },
+  {
+   "id": "F6",
+   "verdict": "confirmed",
+   "why": "Abstract opened: man of 76, sunitinib 8 months, cordyceps 2 months, died; 'may be triggered by'. The warning and its source are on the page.",
+   "evidence_pmids": [
+    "34889735",
+    "38033616"
+   ],
+   "evidence_dois": [
+    "10.14309/00000434-201610001-01918"
+   ]
+  },
+  {
+   "id": "F7",
+   "verdict": "confirmed",
+   "why": "Figshare record opened: 861.0 vs 807.5 s, +53.5 s (19.9 to 87.1), not a journal paper. Said in all three places.",
+   "evidence_pmids": [],
+   "evidence_dois": [
+    "10.6084/m9.figshare.33136385"
+   ]
+  },
+  {
+   "id": "F8",
+   "verdict": "confirmed",
+   "why": "Row is there: one placebo trial, +1.95 on MoCA (1.10 to 2.80), D.",
+   "evidence_pmids": [
+    "29199566"
+   ],
+   "evidence_dois": [
+    "10.37275/ehi.v6i2.130"
+   ]
+  },
+  {
+   "id": "F9",
+   "verdict": "confirmed",
+   "why": "Row is named Kidney Disease; validate.py passes.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F10",
+   "verdict": "confirmed",
+   "why": "PubMed abstract gives 963.92 vs 1034.33 ms; the page now gives both sets.",
+   "evidence_pmids": [
+    "42455764"
+   ]
+  },
+  {
+   "id": "c1",
+   "verdict": "partly",
+   "why": "Jung 2019 is in. The count is 3, not 2, because a placebo trial of leftover COVID-19 symptoms was also found. Right by the rubric.",
+   "evidence_pmids": [
+    "36640004"
+   ],
+   "evidence_dois": [
+    "10.4163/jnh.2019.52.3.258"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "partly",
+   "why": "Untrue sentence gone; text covers 3 trials instead of 2.",
+   "evidence_pmids": [
+    "36640004"
+   ],
+   "evidence_dois": [
+    "10.4163/jnh.2019.52.3.258"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "partly",
+   "why": "Untrue sentence gone; text covers 3 trials instead of 2.",
+   "evidence_pmids": [
+    "36640004"
+   ],
+   "evidence_dois": [
+    "10.4163/jnh.2019.52.3.258"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "In the data file and matches the Jung 2019 abstract.",
+   "evidence_pmids": [],
+   "evidence_dois": [
+    "10.4163/jnh.2019.52.3.258"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "In the data file and matches the Jung 2019 abstract.",
+   "evidence_pmids": [],
+   "evidence_dois": [
+    "10.4163/jnh.2019.52.3.258"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "confirmed",
+   "why": "In the data file and matches the Jung 2019 abstract.",
+   "evidence_pmids": [],
+   "evidence_dois": [
+    "10.4163/jnh.2019.52.3.258"
+   ]
+  },
+  {
+   "id": "c7",
+   "verdict": "confirmed",
+   "why": "Checked against the full correction. Now in the Kidney Disease row.",
+   "evidence_pmids": [
+    "33354275"
+   ]
+  },
+  {
+   "id": "c8",
+   "verdict": "confirmed",
+   "why": "Checked against the full correction. Now in the Kidney Disease row.",
+   "evidence_pmids": [
+    "33354275"
+   ]
+  },
+  {
+   "id": "c9",
+   "verdict": "confirmed",
+   "why": "Checked against the full correction. Now in the Kidney Disease row.",
+   "evidence_pmids": [
+    "33354275"
+   ]
+  },
+  {
+   "id": "c10",
+   "verdict": "confirmed",
+   "why": "Renamed; validate.py passes.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c11",
+   "verdict": "confirmed",
+   "why": "In the data file. See the Sleep Quality decision.",
+   "evidence_pmids": [
+    "40726627",
+    "34858228"
+   ],
+   "evidence_dois": [
+    "10.37275/ehi.v6i2.130",
+    "10.15212/amm-2024-0089"
+   ]
+  },
+  {
+   "id": "c12",
+   "verdict": "confirmed",
+   "why": "In the data file. See the Sleep Quality decision.",
+   "evidence_pmids": [
+    "40726627",
+    "34858228"
+   ],
+   "evidence_dois": [
+    "10.37275/ehi.v6i2.130",
+    "10.15212/amm-2024-0089"
+   ]
+  },
+  {
+   "id": "c13",
+   "verdict": "confirmed",
+   "why": "In the data file. See the Sleep Quality decision.",
+   "evidence_pmids": [
+    "40726627",
+    "34858228"
+   ],
+   "evidence_dois": [
+    "10.37275/ehi.v6i2.130",
+    "10.15212/amm-2024-0089"
+   ]
+  },
+  {
+   "id": "c14",
+   "verdict": "confirmed",
+   "why": "In the data file. See the Sleep Quality decision.",
+   "evidence_pmids": [
+    "40726627",
+    "34858228"
+   ],
+   "evidence_dois": [
+    "10.37275/ehi.v6i2.130",
+    "10.15212/amm-2024-0089"
+   ]
+  },
+  {
+   "id": "c15",
+   "verdict": "confirmed",
+   "why": "In the data file. See the Sleep Quality decision.",
+   "evidence_pmids": [
+    "40726627",
+    "34858228"
+   ],
+   "evidence_dois": [
+    "10.37275/ehi.v6i2.130",
+    "10.15212/amm-2024-0089"
+   ]
+  },
+  {
+   "id": "c16",
+   "verdict": "confirmed",
+   "why": "In the data file. See the Sleep Quality decision.",
+   "evidence_pmids": [
+    "40726627",
+    "34858228"
+   ],
+   "evidence_dois": [
+    "10.37275/ehi.v6i2.130",
+    "10.15212/amm-2024-0089"
+   ]
+  },
+  {
+   "id": "c17",
+   "verdict": "confirmed",
+   "why": "In the data file and matches the Chen 2025 abstract.",
+   "evidence_pmids": [],
+   "evidence_dois": [
+    "10.15212/amm-2024-0089"
+   ]
+  },
+  {
+   "id": "c18",
+   "verdict": "confirmed",
+   "why": "In the data file and matches the Chen 2025 abstract.",
+   "evidence_pmids": [],
+   "evidence_dois": [
+    "10.15212/amm-2024-0089"
+   ]
+  },
+  {
+   "id": "c19",
+   "verdict": "confirmed",
+   "why": "In the data file and matches the Chen 2025 abstract.",
+   "evidence_pmids": [],
+   "evidence_dois": [
+    "10.15212/amm-2024-0089"
+   ]
+  },
+  {
+   "id": "c20",
+   "verdict": "confirmed",
+   "why": "In the data file and matches the Chen 2025 abstract.",
+   "evidence_pmids": [],
+   "evidence_dois": [
+    "10.15212/amm-2024-0089"
+   ]
+  },
+  {
+   "id": "c21",
+   "verdict": "confirmed",
+   "why": "Both coded none. See F5.",
+   "evidence_pmids": [
+    "20804368"
+   ],
+   "evidence_dois": [
+    "10.1097/00005768-199905001-00773"
+   ]
+  },
+  {
+   "id": "c22",
+   "verdict": "partly",
+   "why": "Recoding is right, but the totals are now 4, 1 and 8 because two more null trials were found.",
+   "evidence_pmids": [
+    "20804368"
+   ],
+   "evidence_dois": [
+    "10.1097/00005768-199905001-00773",
+    "10.5352/jls.2006.16.7.1090"
+   ]
+  },
+  {
+   "id": "c23",
+   "verdict": "confirmed",
+   "why": "In the data file. See F7.",
+   "evidence_pmids": [],
+   "evidence_dois": [
+    "10.6084/m9.figshare.33136385"
+   ]
+  },
+  {
+   "id": "c24",
+   "verdict": "confirmed",
+   "why": "In the data file. See F6.",
+   "evidence_pmids": [],
+   "evidence_dois": [
+    "10.14309/00000434-201610001-01918"
+   ]
+  },
+  {
+   "id": "Sleep Quality",
+   "verdict": "confirmed",
+   "why": "C, worked out from the rubric: 4 controlled trials, 3 better and 1 worse, is mixed with low consistency. The rubric counts a trial with any control group, so the waitlist trial counts. A close call: Amanda 2025 (small journal) and Chen 2025 were read as abstracts, and without Amanda it is 3 trials that disagree, a D. Added that doctors' own ratings in Zhou 2021 showed no difference (p = 0.60).",
+   "evidence_pmids": [
+    "40726627",
+    "34858228"
+   ],
+   "evidence_dois": [
+    "10.37275/ehi.v6i2.130",
+    "10.15212/amm-2024-0089"
+   ]
+  },
+  {
+   "id": "Bronchitis (new row)",
+   "verdict": "partly",
+   "why": "Both sources read in full; numbers and C hold (3 counted trials, one placebo). Added what was left out: flare-ups were no shorter and cough during them was rated worse on the capsule (2.21 vs 1.98). Looked at six newer papers: none is a finished placebo trial.",
+   "evidence_pmids": [
+    "39193337",
+    "39460586"
+   ]
+  },
+  {
+   "id": "Cognition (new row)",
+   "verdict": "confirmed",
+   "why": "Abstract opened, numbers match. One trial, D. The null mushroom mix trial matches too.",
+   "evidence_pmids": [
+    "29199566"
+   ],
+   "evidence_dois": [
+    "10.37275/ehi.v6i2.130"
+   ]
+  },
+  {
+   "id": "Asthma Symptoms (new row)",
+   "verdict": "confirmed",
+   "why": "Wang 2016 read in full, Zhang 2013 (OpenAlex W2368276790) and Yu 2026 as abstracts. Both trials favor it but had no placebo, so D holds. Some would say C.",
+   "evidence_pmids": [
+    "28050193",
+    "42759678"
+   ]
+  },
+  {
+   "id": "Kidney Function (new row)",
+   "verdict": "partly",
+   "why": "Caution holds and the numbers match the abstract. Only the grade reason told visitors that the 11 cases come from a report other scientists haven't checked. It now says so in the main text, the numbers, the side effects and the Cordyceps militaris form. One version since May 2022 and no journal paper found. Full text blocked, so dose, time and product contents stay unknown.",
+   "evidence_pmids": [
+    "41947147"
+   ],
+   "evidence_dois": [
+    "10.21203/rs.3.rs-1420916/v1"
+   ]
+  },
+  {
+   "id": "Liver Injury (new row)",
+   "verdict": "partly",
+   "why": "Caution holds. Kaur 2023 read in full: a tablet a day for 5 years, RUCAM 4, only 'possible'. The page said the link was believable in both survivors; it now says probable in one and possible in the other. Dose and duration filled in, source marked full text.",
+   "evidence_pmids": [
+    "38033616",
+    "34889735"
+   ],
+   "evidence_dois": [
+    "10.14309/00000434-201610001-01918"
+   ]
+  },
+  {
+   "id": "Bleeding",
+   "verdict": "confirmed",
+   "why": "All four sources opened. Case reports only, so Caution.",
+   "evidence_pmids": [
+    "30195658",
+    "37829299",
+    "36304597"
+   ]
+  },
+  {
+   "id": "Heavy Metals",
+   "verdict": "confirmed",
+   "why": "Lead poisoning, arsenic and Korean survey sources opened. Caution holds.",
+   "evidence_pmids": [],
+   "evidence_dois": [
+    "10.14480/jm.2026.24.2.42"
+   ]
+  }
+ ]
 }

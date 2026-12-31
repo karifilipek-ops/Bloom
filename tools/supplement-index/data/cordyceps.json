@@ -1008,7 +1008,7 @@
      "funding_or_coi": "Funded by a Chinese national science and technology project."
     }
    ],
-   "counter_evidence": "An earlier review of 15 COPD trials found no trial with a placebo and none of high quality. In the placebo trial, lung function was no better than with placebo.",
+   "counter_evidence": "An earlier review of 15 COPD trials found no trial with a placebo and none of high quality. In the placebo trial, lung function was no better than with placebo. Flare-ups were fewer but no shorter, and people on the capsule rated their cough a bit worse during them.",
    "counter_sources": [
     {
      "pmid": "31073318",
@@ -1083,7 +1083,7 @@
     },
     {
      "group": "People on an antidepressant",
-     "finding": "With 3 g a day of Cordyceps militaris added, sleep improved less than with placebo."
+     "finding": "With 3 g a day of Cordyceps militaris added, people rated their own sleep as improving less than with placebo. Doctors' ratings of their sleep showed no difference."
     },
     {
      "group": "Adults 45 to 65 with memory worries",
@@ -1645,7 +1645,7 @@
    "quality": "serious_concerns",
    "grade": "Caution",
    "grade_reason": "Doctors in Thailand reported 11 people with sudden kidney injury while taking Cordyceps militaris supplements. They judged the link probable. Their report was posted online before other scientists had checked it, and the products may have held other things.",
-   "effect_number": "11 cases in Thailand from 2018 to 2021, 2 needing dialysis. In five placebo trials lasting 8 to 16 weeks, kidney blood tests didn't differ or stayed normal.",
+   "effect_number": "11 cases in Thailand from 2018 to 2021, 2 needing dialysis, from a report other scientists haven't checked yet. In five placebo trials lasting 8 to 16 weeks, kidney blood tests didn't differ or stayed normal.",
    "groups": [
     {
      "group": "Older adults and people with kidney disease",
@@ -1662,7 +1662,7 @@
    ],
    "dose": "Not given in the summary we read",
    "duration": "Not given in the summary we read",
-   "plain_english": "Skip it if you have kidney disease, unless your kidney doctor says otherwise. In Thailand, 11 people had sudden kidney injury while taking cordyceps supplements, and 2 needed dialysis. It isn't proven, and small trials in healthy adults saw no kidney trouble. But if you're older, ask your doctor first.",
+   "plain_english": "Skip it if you have kidney disease, unless your kidney doctor says otherwise. Doctors in Thailand reported 11 people with sudden kidney injury while taking cordyceps supplements, and 2 needed dialysis. Other scientists haven't checked that report yet, it can't prove the cause, and small trials in healthy adults saw no kidney trouble. Still, if you're older, ask your doctor first.",
    "sources": [
     {
      "pmid": null,
@@ -1905,7 +1905,7 @@
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "Caution",
-   "grade_reason": "We found three published cases, and one person died. That person was also on a cancer drug that can harm the liver. In the other two, the liver improved after stopping cordyceps, so the link is believable.",
+   "grade_reason": "We found three published cases, and one person died. That person was also on a cancer drug that can harm the liver. The other two got better after stopping cordyceps. Doctors called the link probable in one and only possible in the other.",
    "effect_number": "Three published cases. In five placebo trials lasting 8 to 16 weeks, liver blood tests didn't differ or stayed normal.",
    "groups": [
     {
@@ -1914,15 +1914,15 @@
     },
     {
      "group": "Everyone else",
-     "finding": "One person got hepatitis after a cordyceps supplement. Doctors ruled out other causes and called the link probable. It cleared up after stopping."
+     "finding": "One person got hepatitis after a cordyceps supplement. Doctors ruled out other causes and called the link probable. It cleared up after stopping. An 81-year-old woman took a tablet a day for 5 years and had damaged liver blood vessels. Her doctors called that link possible."
     },
     {
      "group": "Adults with mild liver problems",
      "finding": "1.5 g a day for 8 weeks didn't change liver blood tests against placebo."
     }
    ],
-   "dose": "Not given in the summaries we read",
-   "duration": "2 months in one case",
+   "dose": "One tablet a day in one case, strength not given",
+   "duration": "2 months in one case, 5 years in another",
    "plain_english": "Liver trouble with cordyceps looks rare, but three cases have been published and one person died. If you have liver disease or take cancer medicine, ask your doctor first. Stop and get checked if your urine goes dark or your skin or eyes turn yellow.",
    "sources": [
     {
@@ -1957,7 +1957,7 @@
      "year": 2023,
      "journal": "ACG Case Rep J",
      "type": "other",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "Ultimately, the patient's features of HPS improved with the cessation of Cordyceps.",
      "funding_or_coi": null
     },
@@ -2240,7 +2240,7 @@
   },
   {
    "form": "Cordyceps militaris",
-   "what_we_know": "The mushroom that's easy to farm, so it costs far less than wild cordyceps. It usually has more cordycepin, the compound many labels brag about. College runners got no faster over 5 km after 16 weeks. It's also the kind in the kidney injury cases from Thailand. When 65 products sold online there were checked, over half weren't what they claimed, so buy one with an outside lab test.",
+   "what_we_know": "The mushroom that's easy to farm, so it costs far less than wild cordyceps. It usually has more cordycepin, the compound many labels brag about. College runners got no faster over 5 km after 16 weeks. It's also the kind in the kidney injury cases from Thailand, which come from a report other scientists haven't checked yet. When 65 products sold online there were checked, over half weren't what they claimed, so buy one with an outside lab test.",
    "sources": [
     {
      "pmid": "38931190",
@@ -2373,7 +2373,7 @@
  ],
  "safety": {
   "upper_limit": "We found no official limit. Exercise trials mostly used 1 to 4.5 g a day for up to 16 weeks. One trial gave 6 g a day of a Chinese medical capsule for 48 weeks, and side effects were about as common as with placebo. Trials this size can miss rare harm.",
-  "side_effects": "Trials found few problems, usually mild stomach or bathroom changes. In a 48-week trial of 238 people, side effects were about as common as with placebo. Case reports are more serious: 11 people with sudden kidney injury in Thailand, three with liver injury (one died), a few with bleeding, and food allergy.",
+  "side_effects": "Trials found few problems, usually mild stomach or bathroom changes. In a 48-week trial of 238 people, side effects were about as common as with placebo. Case reports are more serious: 11 people with sudden kidney injury in Thailand (a report other scientists haven't checked yet), three with liver injury (one died), a few with bleeding, and food allergy.",
   "interactions": "Blood thinners, aspirin and similar medicines: ask first, because of the bleeding cases. The same goes for antidepressants like sertraline, after one case. Diabetes medicine: your sugar could drop further, so check it. Drugs that calm the immune system, such as after a transplant: cordyceps can make immune cells more active, so don't mix them on your own. Cancer medicine: ask your cancer doctor first. One man on sunitinib died of liver failure after 2 months of cordyceps capsules, though the drug can harm the liver by itself. Tested athletes: buy a batch certified for sport.",
   "talk_to_clinician_first": "Pregnant or breastfeeding: skip it. We found no human safety trials, and in lab cells its main compound slowed a step the placenta needs. If you have kidney disease, skip it unless your kidney doctor says it's fine. Talk to a doctor first if you're elderly or have liver disease, an autoimmune disease, a transplant, a bleeding problem or blood cancer. Stop 2 weeks before surgery or dental work. Don't give it to children: a 9-year-old with epilepsy had seizures and hallucinations after taking mushroom supplements that included it. Avoid it if you've reacted to silkworm or to cordyceps before. Never eat wild insect fungus you or a friend picked. A related species poisoned 60 people in Vietnam, and one died.",
   "sources": [
@@ -2409,7 +2409,7 @@
     "year": 2023,
     "journal": "ACG Case Rep J",
     "type": "other",
-    "read": "abstract",
+    "read": "full_text",
     "finding_quote": "Ultimately, the patient's features of HPS improved with the cessation of Cordyceps.",
     "funding_or_coi": null
    },
@@ -2713,7 +2713,9 @@
   "Not counted for Fatigue: a 98-woman placebo trial of a 'women's cordyceps capsule' (Zhou 2018, DOI 10.7661/j.cjim.20180616.027) found less tiredness, but its ingredients aren't stated.",
   "Bronchitis: Shu 2024 is the only placebo trial. A 2026 trial of 100 people on Bailing plus usual care (DOI 10.64090/3080-4302.202609467) also found fewer attacks, but lists no authors, so it is not counted. A trial comparing a C. militaris type capsule with Bailing (PMID 41295088) had no placebo.",
   "Asthma Symptoms: Zhang 2013 (OpenAlex W2368276790) has no DOI, so it is counted but not listed as a source. Deng 2021 (PMID 34342404) has no abstract. Yu 2026 says Bailing makes up 10.4% of 192 asthma publications, so more Chinese trials exist that we could not find or read; all rated poor quality as a group.",
-  "Finished but unpublished: NCT07310108 (Cordyceps militaris, 32 adults, completed November 2025)."
+  "Finished but unpublished: NCT07310108 (Cordyceps militaris, 32 adults, completed November 2025).",
+  "SAFETY: Kaur 2023 (PMID 38033616) scored the liver link 4 on the RUCAM scale, which is only 'possible'. Liver enzymes stayed normal; the harm was to blood vessels, with an enlarged spleen and low platelets.",
+  "Bronchitis: Shu 2024 overlapped with COVID-19 controls, which its authors say may have cut flare-ups in both groups. Everyone in it had 2 or more flare-ups the year before."
  ],
  "search_log": [
   {

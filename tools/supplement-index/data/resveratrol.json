@@ -3,8 +3,8 @@
  "name": "Resveratrol",
  "updated": "2026-12-31",
  "rubric": "1.3",
- "status": "draft",
- "one_liner": "Helps arteries open a little wider. No proof it slows aging or helps you live longer, and it can blunt the gains from training.",
+ "status": "reviewed",
+ "one_liner": "Helps arteries open a little wider. No proof it slows aging or helps you live longer, and it may blunt the gains from training.",
  "rows": [
   {
    "id": "blood-flow",
@@ -13,8 +13,8 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 8,
-   "studies_basis": "Counted by hand: placebo-controlled trials we found that measured how well arteries open up. The size comes from a 2022 review (Mohammadipoor) that pooled 17 studies on artery health.",
+   "studies": 9,
+   "studies_basis": "Counted by hand: placebo-controlled trials we found that measured how well arteries open up. The size comes from the artery-widening part of a 2022 review (Mohammadipoor): 8 comparisons, 603 people.",
    "studies_min": true,
    "counted_trials": [
     {
@@ -56,14 +56,19 @@
      "pmid": "32134713",
      "who": "Ozemek 2020",
      "result": "benefit"
+    },
+    {
+     "pmid": "31429599",
+     "who": "Diaz 2020",
+     "result": "split"
     }
    ],
-   "participants": 229,
+   "participants": 239,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "Most of the trials point the same way, and two reviews agree. But every trial is small, three gave only one dose, and one in overweight adults on 150 mg a day found nothing.",
+   "grade_reason": "Most of the trials point the same way, and two reviews agree. But every trial is small, four lasted three days or less, and one in overweight adults on 150 mg a day found nothing.",
    "safety_label": null,
    "effect_number": "How far an arm artery widens: +1.43 percentage points (95% CI 0.98 to 1.88), pooled. Best single trials: 7.7% vs 4.1% after one 270 mg dose; 23% better after 6 weeks of 75 mg. The trial with no effect: 2.9% vs 3.0% after 4 weeks of 150 mg.",
    "real_life": "If your arm artery normally widens 5% when blood rushes through, it might widen about 6.4%. You won't feel that, and no trial shows it prevents heart attacks.",
@@ -79,9 +84,13 @@
     {
      "group": "Treated high blood pressure",
      "finding": "One 300 mg dose helped women but not men."
+    },
+    {
+     "group": "Heart disease",
+     "finding": "In 10 patients, 3 days of it helped after bypass surgery but not after a procedure to open a blocked artery."
     }
    ],
-   "dose": "75 to 400 mg a day in most trials; one used 10 mg and another 2,000 to 3,000 mg",
+   "dose": "75 to 400 mg a day in most trials; the rest ranged from 10 to 3,000 mg",
    "duration": "One dose up to 3 months",
    "plain_english": "Resveratrol seems to help arteries relax and open a little wider. This is the best-supported thing it does. The trials are small, though, and nobody has shown that it leads to fewer heart problems.",
    "sources": [
@@ -95,6 +104,18 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "resveratrol significantly change the concentrations of FMD (WMD: 1.43%; 95% CI: 0.98 to 1.88, p < .001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41987155",
+     "doi": "10.1186/s12937-026-01319-5",
+     "title": "Effects of resveratrol supplementation on multiple health outcomes: an umbrella review of systematic reviews and meta-analyses of randomized controlled trials.",
+     "first_author": "Sun JN",
+     "year": 2026,
+     "journal": "Nutr J",
+     "type": "umbrella review",
+     "read": "full_text",
+     "finding_quote": "Flow-mediated dilatation No limitation Mohammadipoor, 2022 [39] 8 (603)",
      "funding_or_coi": null
     },
     {
@@ -182,7 +203,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 4-week trial of 150 mg a day in 45 overweight adults found no change. In people on blood pressure medicine, one dose helped women but not men.",
+   "counter_evidence": "A 4-week trial of 150 mg a day in 45 overweight adults found no change. In people on blood pressure medicine, one dose helped women but not men. In 10 heart patients, it helped after bypass surgery but not after a procedure to open a blocked artery.",
    "counter_sources": [
     {
      "pmid": "28604618",
@@ -206,6 +227,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "FMD was significantly increased in women (4.2 ± 0.5 vs 7.1 ± 1.3%, p = 0.026) but not in men",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31429599",
+     "doi": "10.1080/14017431.2019.1657584",
+     "title": "Acute resveratrol supplementation in coronary artery disease: towards patient stratification.",
+     "first_author": "Diaz M",
+     "year": 2020,
+     "journal": "Scand Cardiovasc J",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "RV improved FMD in patients who had undergone coronary artery bypass grafting (CABG; -1.4 vs. 5.0%; p = .004), but not in those who had undergone percutaneous coronary intervention",
      "funding_or_coi": null
     }
    ]
@@ -837,7 +870,7 @@
    "effect": "mixed",
    "direction": "improves",
    "studies": 9,
-   "studies_basis": "Counted by hand: placebo-controlled trials we found of resveratrol without other active ingredients. Three of them tested a single dose.",
+   "studies_basis": "Counted by hand: placebo-controlled trials we found of resveratrol without other active ingredients, in people not diagnosed with memory problems. Three of them tested a single dose.",
    "counted_trials": [
     {
      "pmid": "32900519",
@@ -909,12 +942,12 @@
     },
     {
      "group": "Alzheimer's disease",
-     "finding": "In a year-long trial of 119 people, brain volume shrank faster on resveratrol than on placebo. Nobody knows yet what that means."
+     "finding": "In two year-long trials, of 119 and 30 people, brain volume shrank faster on resveratrol than on placebo. Nobody knows yet what that means."
     }
    ],
    "dose": "75 mg twice a day in the trials that worked",
    "duration": "14 weeks to 12 months in the trials that worked",
-   "plain_english": "It might sharpen thinking a little in women past menopause. For everyone else, trials mostly show nothing. Don't take it for Alzheimer's: brain volume shrank faster in people who took large doses.",
+   "plain_english": "It might sharpen thinking a little in women past menopause. For everyone else, trials mostly show nothing. Don't take it for Alzheimer's: in two trials, brain volume shrank faster on resveratrol than on placebo.",
    "sources": [
     {
      "pmid": "32900519",
@@ -965,7 +998,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Two reviews found no overall effect on thinking, and trials in young adults and in healthy older adults came up empty.",
+   "counter_evidence": "Two reviews found no overall effect on thinking, and trials in young adults and in healthy older adults came up empty. In Alzheimer's and milder memory problems, a 2026 review of 6 trials found no clear gain on the main thinking test in any of them.",
    "counter_sources": [
     {
      "pmid": "33303422",
@@ -1061,6 +1094,18 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "Brain volume loss was increased by resveratrol treatment compared to placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43245188",
+     "doi": "10.1097/MD.0000000000051994",
+     "title": "Resveratrol and biomarker, cognitive, and neuroimaging outcomes in Alzheimer's disease, mild cognitive impairment, and mild cognitive decline: A systematic review.",
+     "first_author": "Aldoosery L",
+     "year": 2026,
+     "journal": "Medicine (Baltimore)",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "Two trials reported greater brain-volume loss with RV, of uncertain cause and significance.",
      "funding_or_coi": null
     }
    ]
@@ -1184,7 +1229,7 @@
    "grade_reason": "All 3 trials found a gain somewhere, but at different bones and different doses. A review that pooled the trials found no clear change.",
    "safety_label": null,
    "effect_number": "Women past menopause, 12 months: spine +0.016 g/cm² (about 1.5%), hip neck +0.005 g/cm². Type 2 diabetes, 500 mg for 6 months: whole body +0.01 vs -0.03 g/cm² on placebo. Obese men, 1,000 mg: spine +2.6% on one kind of scan, hip no clear change. Pooled: spine -0.02 g/cm² (95% CI -0.05 to 0.01), not clear.",
-   "real_life": "A gain of 1.5% at the spine is about what calcium supplements do. No trial has tested whether it prevents broken bones.",
+   "real_life": "A 1.5% gain at the spine is small. None of these trials showed fewer broken bones.",
    "groups": [
     {
      "group": "Women past menopause",
@@ -1264,7 +1309,7 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 6,
-   "studies_basis": "Counted by hand: placebo-controlled trials we found that measured fitness or time to exhaustion.",
+   "studies_basis": "Counted by hand: placebo-controlled trials we found that measured fitness or time to exhaustion. Olesen 2014 is not counted because it looks like the same men as Gliemann 2013.",
    "counted_trials": [
     {
      "pmid": "25051174",
@@ -1326,7 +1371,7 @@
    ],
    "dose": "150 to 1,000 mg a day",
    "duration": "4 days to 8 weeks",
-   "plain_english": "Resveratrol doesn't boost endurance. Worse, two small trials suggest it can cancel out some of the fitness you'd gain from training. If you work out for fitness, skip it.",
+   "plain_english": "Resveratrol doesn't boost endurance. Worse, two small trials suggest it may cancel out some of the fitness you'd gain from training. If you work out for fitness, skip it.",
    "sources": [
     {
      "pmid": "25051174",
@@ -1413,7 +1458,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "In one 12-week trial, 30 older adults who trained on 500 mg a day got stronger and tired less in a muscle test than those on placebo.",
+   "counter_evidence": "In one 12-week trial, 30 older adults who trained on 500 mg a day got stronger and tired less in a muscle test than those on placebo. In an 8-week trial of older men, 250 mg a day neither helped nor hurt how much longer they could exercise after training.",
    "counter_sources": [
     {
      "pmid": "28505227",
@@ -1425,6 +1470,108 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "exercise added to RSV treatment improved the indices of mitochondrial density, and muscle fatigue resistance more than placebo and exercise treatments",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24514907",
+     "doi": "10.1113/jphysiol.2013.270256",
+     "title": "Exercise training, but not resveratrol, improves metabolic and inflammatory status in skeletal muscle of aged men.",
+     "first_author": "Olesen J",
+     "year": 2014,
+     "journal": "J Physiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "time to exhaustion in the one-legged knee-extensor endurance exercise test by ∼1.2-fold, with no significant additive or adverse effects of resveratrol on these parameters",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-soreness",
+   "claim": "Muscle Soreness",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "improves",
+   "studies": 3,
+   "studies_basis": "Counted by hand: placebo-controlled trials that tested resveratrol without other active plant extracts, from a 2024 review (Abidin). One of them we know only from that review.",
+   "counted_trials": [
+    {
+     "pmid": "34579095",
+     "who": "Huang 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25147765",
+     "who": "Laupheimer 2014",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Kristoffersen 2022 (from a review)",
+     "result": "benefit"
+    }
+   ],
+   "participants": 61,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only three small trials tested resveratrol for soreness without mixing in other plant extracts. Two found less pain, and one in marathon runners found no difference.",
+   "safety_label": null,
+   "effect_number": "No pooled number exists. How much pressure sore thighs could take a day after hard jumping: down 37% on placebo, 21% on 500 mg and 15% on 1,000 mg. After a marathon, with 7 runners: no difference in soreness scores.",
+   "real_life": "You might be a bit less sore after a workout you aren't used to, but nobody can say how much.",
+   "groups": [
+    {
+     "group": "Young men who don't train",
+     "finding": "Sore thighs were less tender after hard jumping, in a trial of 36."
+    },
+    {
+     "group": "Marathon runners",
+     "finding": "No difference after a week on 600 mg a day, in a trial of just 7."
+    }
+   ],
+   "dose": "500 to 1,000 mg a day",
+   "duration": "3 to 10 days",
+   "plain_english": "It might take the edge off soreness after a workout you aren't used to. The trials are tiny and don't agree, so it's too soon to buy it for that.",
+   "sources": [
+    {
+     "pmid": "34579095",
+     "doi": "10.3390/nu13093217",
+     "title": "Protective and Recovery Effects of Resveratrol Supplementation on Exercise Performance and Muscle Damage following Acute Plyometric Exercise.",
+     "first_author": "Huang CC",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "For the detection of muscle pain after PEIMD, the RES supplement group was significantly better than the placebo group (p < 0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39830113",
+     "doi": "10.21315/mjms2024.31.6.7",
+     "title": "Effects of Resveratrol Supplementation on Delayed Onset Muscle Soreness and Muscle Recovery: A Systematic Review.",
+     "first_author": "Abidin NZ",
+     "year": 2024,
+     "journal": "Malays J Med Sci",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "RES reduced pain perception 24 h after exercise, but did not prevent force loss or affect muscle recruitment.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A pilot trial in marathon runners found no difference in soreness.",
+   "counter_sources": [
+    {
+     "pmid": "25147765",
+     "doi": null,
+     "title": "Resveratrol exerts no effect on inflammatory response and delayed onset muscle soreness after a marathon in male athletes.: A randomised, double-blind, placebo-controlled pilot feasibility study.",
+     "first_author": "Laupheimer MW",
+     "year": 2014,
+     "journal": "Transl Med UniSa",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no differences in immune response or delayed onset muscle soreness between resveratrol and placebo after a marathon.",
      "funding_or_coi": null
     }
    ]
@@ -1677,14 +1824,14 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 37,
-   "studies_basis": "Soltani 2023, which pooled 37 trials.",
-   "participants": null,
+   "studies": 30,
+   "studies_basis": "Soltani 2023: 30 of its 37 trials were pooled for ALT, the main liver enzyme.",
+   "participants": 1747,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Across 37 trials there was no overall change. Enzymes fell a little in people with liver problems and rose a little in older adults.",
+   "grade_reason": "Across 30 trials there was no overall change in ALT, the main liver enzyme. It fell a little in people with liver problems and rose a little in older adults.",
    "safety_label": null,
    "effect_number": "No clear change overall. ALT, a liver enzyme: 7.8 U/L lower with liver disorders, 2.2 lower in younger adults, 2.3 higher in older adults. Above 1,000 mg a day, another enzyme (ALP) rose 5.1 U/L.",
    "real_life": "Your liver blood tests will most likely look the same.",
@@ -1702,8 +1849,8 @@
      "finding": "A liver enzyme called ALP rose slightly."
     }
    ],
-   "dose": "About 10 to 3,000 mg a day",
-   "duration": "4 weeks to 12 months",
+   "dose": "8 to 3,000 mg a day",
+   "duration": "4 to 48 weeks",
    "plain_english": "For most people, it does nothing for the liver. Results look a bit better in people with liver problems, but large doses can nudge enzymes the wrong way.",
    "sources": [
     {
@@ -1716,6 +1863,18 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "We found resveratrol did not have a significant effect on liver health in the general population.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41987155",
+     "doi": "10.1186/s12937-026-01319-5",
+     "title": "Effects of resveratrol supplementation on multiple health outcomes: an umbrella review of systematic reviews and meta-analyses of randomized controlled trials.",
+     "first_author": "Sun JN",
+     "year": 2026,
+     "journal": "Nutr J",
+     "type": "umbrella review",
+     "read": "full_text",
+     "finding_quote": "Alanine aminotransferase No limitation Soltani, 2023 [16] 30 (1747)",
      "funding_or_coi": null
     }
    ],
@@ -1829,7 +1988,7 @@
    ],
    "dose": "No tested dose",
    "duration": "No tested length",
-   "plain_english": "Living longer is the main reason people buy it, and it's unproven. We found no trial that measured lifespan in people. Older adults who got more resveratrol from food and wine didn't live longer, and neither did healthy mice.",
+   "plain_english": "Living longer is resveratrol's big promise, and it's unproven. We found no trial that measured lifespan in people. Older adults who got more resveratrol from food and wine didn't live longer, and neither did healthy mice.",
    "sources": [
     {
      "pmid": "24819981",
@@ -1890,7 +2049,7 @@
    ],
    "dose": "The human enzyme study used 1,000 mg a day",
    "duration": "4 weeks in the enzyme study",
-   "plain_english": "If you take warfarin or another blood thinner, leave resveratrol alone unless your doctor agrees. Large doses slow the way your body clears some drugs, including warfarin. If you have surgery coming up, tell your surgeon you take it.",
+   "plain_english": "If you take warfarin or another blood thinner, leave resveratrol alone unless your doctor agrees. Large doses slow the way your body clears some drugs, including warfarin.",
    "sources": [
     {
      "pmid": "32985569",
@@ -2108,8 +2267,8 @@
  "safety": {
   "upper_limit": "Europe's food safety agency had no safety concerns at 150 mg a day for adults. Studies have gone up to 5,000 mg a day for a month, but stomach trouble was common at the high end.",
   "side_effects": "Diarrhea, nausea and stomach upset are the main ones, and they get common at 1,000 mg a day and up. In one study of 4,000 mg a day, 6 of 8 people had diarrhea. In a 12-week study of 1,000 mg a day, 2 of 40 women got bad skin rashes and 1 had a sharp rise in liver enzymes, though there was no placebo group.",
-  "interactions": "Large doses slow the enzymes that clear many drugs. That could raise levels of blood thinners like warfarin, some anti-inflammatory painkillers and diabetes pills. In one study, 500 mg a day raised levels of the seizure drug carbamazepine. It may also make the breast cancer drug tamoxifen work less well.",
-  "talk_to_clinician_first": "Anyone on regular medicine, especially blood thinners, seizure drugs, cancer drugs or transplant drugs. Skip it if you're pregnant, trying to get pregnant or breastfeeding: in pregnant monkeys, it changed how the baby's pancreas grew. Avoid it if you have multiple myeloma, a blood cancer: a trial of 5,000 mg a day was stopped after several patients' kidneys failed. Check first if you have a hormone-sensitive cancer, liver or kidney disease, or Alzheimer's, or if surgery is coming up. In a tested sport, pick a batch-tested product.",
+  "interactions": "Large doses slow the enzymes that clear many drugs. That could raise levels of blood thinners like warfarin, some anti-inflammatory painkillers and diabetes pills. In one study, 500 mg a day raised levels of the seizure drug carbamazepine. In animals, it raised levels of the transplant drug cyclosporine. It may also make the breast cancer drug tamoxifen work less well.",
+  "talk_to_clinician_first": "Anyone on regular medicine, especially blood thinners, seizure drugs, transplant drugs or tamoxifen. Skip it if you're pregnant or trying to get pregnant: in pregnant monkeys, it changed how the baby's pancreas grew. Skip it while breastfeeding too, because we found no study that checked if it's safe then. Avoid it if you have multiple myeloma, a blood cancer: in a trial of 5,000 mg a day, some patients' kidneys failed. Check first if you have a hormone-sensitive cancer, because resveratrol can both act like estrogen and block it. Check first with liver or kidney disease or Alzheimer's too.",
   "sources": [
    {
     "pmid": null,
@@ -2172,6 +2331,30 @@
     "funding_or_coi": null
    },
    {
+    "pmid": "20716633",
+    "doi": "10.1158/1940-6207.CAPR-09-0155",
+    "title": "Resveratrol modulates drug- and carcinogen-metabolizing enzymes in a healthy volunteer study.",
+    "first_author": "Chow HH",
+    "year": 2010,
+    "journal": "Cancer Prev Res (Phila)",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "It is possible that resveratrol could decrease the formation of endoxifen, thus affecting the chemopreventive or anticancer activity of tamoxifen.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "24527031",
+    "doi": "10.1155/2014/145325",
+    "title": "Cyclosporine and herbal supplement interactions.",
+    "first_author": "Colombo D",
+    "year": 2014,
+    "journal": "J Toxicol",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Increased CyA concentration has been reported in patients with grapefruit juice, chamomile, or berberine, and with cannabidiol or resveratrol in animal studies.",
+    "funding_or_coi": null
+   },
+   {
     "pmid": "25624269",
     "doi": "10.1002/ptr.5302",
     "title": "Effect of resveratrol on the pharmacokinetics of carbamazepine in healthy human volunteers.",
@@ -2217,6 +2400,66 @@
     "type": "RCT",
     "read": "full_text",
     "finding_quote": "The most common adverse events were nausea, diarrhea, and weight loss.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "43245188",
+    "doi": "10.1097/MD.0000000000051994",
+    "title": "Resveratrol and biomarker, cognitive, and neuroimaging outcomes in Alzheimer's disease, mild cognitive impairment, and mild cognitive decline: A systematic review.",
+    "first_author": "Aldoosery L",
+    "year": 2026,
+    "journal": "Medicine (Baltimore)",
+    "type": "systematic review",
+    "read": "full_text",
+    "finding_quote": "Two trials reported greater brain-volume loss with RV, of uncertain cause and significance.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "28989978",
+    "doi": "10.1038/s41698-017-0038-6",
+    "title": "The therapeutic potential of resveratrol: a review of clinical trials.",
+    "first_author": "Berman AY",
+    "year": 2017,
+    "journal": "NPJ Precis Oncol",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "the clinical trial found that it caused several severe adverse events, the most prominent of which was renal failure",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "32197410",
+    "doi": "10.3390/ijms21062084",
+    "title": "Potential Adverse Effects of Resveratrol: A Literature Review.",
+    "first_author": "Shaito A",
+    "year": 2020,
+    "journal": "Int J Mol Sci",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "In a phase II clinical trial on patients with refractory multiple myeloma, a daily dose of 5.0 g of RE was administered.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "32197410",
+    "doi": "10.3390/ijms21062084",
+    "title": "Potential Adverse Effects of Resveratrol: A Literature Review.",
+    "first_author": "Shaito A",
+    "year": 2020,
+    "journal": "Int J Mol Sci",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Although it is generally well tolerated, some adverse effects including nephrotoxicity and gastrointestinal problems were reported in human subjects",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "28315369",
+    "doi": "10.1016/j.fct.2017.03.024",
+    "title": "Resveratrol as MDR reversion molecule in breast cancer: An overview.",
+    "first_author": "Alamolhodaei NS",
+    "year": 2017,
+    "journal": "Food Chem Toxicol",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "The mixed agonist and antagonist role of resveratrol for the estrogen receptor makes it a controversial but interesting molecule in cancer therapy, especially in hormone dependent cancers.",
     "funding_or_coi": null
    }
   ]
@@ -2314,7 +2557,7 @@
   },
   {
    "claim": "It works like exercise in a pill",
-   "reality": "No. In trials it didn't improve fitness on its own, and older men who trained while taking it gained less fitness than men on placebo.",
+   "reality": "No. In trials it didn't improve fitness on its own, and in one small trial, older men who trained while taking it gained less fitness than men on placebo.",
    "sources": [
     {
      "pmid": "23878368",
@@ -2345,16 +2588,16 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Blood Flow is a B on 8 small trials, three of them single-dose, and one (Pollack 2017) used a fingertip test instead of an arm scan. With low consistency it would be a C.",
+  "Blood Flow is a B on 9 small trials, four of them lasting three days or less, and one (Pollack 2017) used a fingertip test instead of an arm scan. With low consistency it would be a C.",
   "Cognition is mixed rather than no effect because the longest and largest trial, plus one earlier trial, were positive. Both are from one team, the gain in the larger one is under our line for small, and two reviews found nothing. An expert could argue for D.",
   "Bone Density: the 2021 review that pooled trials may not handle the 24-month crossover trial well, so the hand count of 3 trials is used.",
   "Joint Pain: three positive trials come from one team (Karim), one was registered after the fact, and we could read only their summaries. They may share patients.",
   "Memory: the review behind this grade prints an impossible range for delayed recall in its summary (0.85 to 2.23 around 0.69), so that number is left out.",
-  "Endurance: Storgaard 2022 and Løkken 2021 are in people with rare muscle and fat-burning disorders. Without them, 4 trials remain and the grade doesn't change.",
-  "SAFETY: The multiple myeloma warning rests on news reports of the company's statement (5 patients with acute kidney failure, trial of 5 g a day halted in 2010). The published trial (Popat 2013) has no summary we could read, so it isn't cited. Is the wording right?",
-  "SAFETY: Europe's 150 mg limit covers synthetic trans-resveratrol for adults only. EU labels also tell people on medicines to use it under medical supervision, but we saw that rule only in a search summary.",
-  "SAFETY: Brain volume shrank faster on up to 2,000 mg a day in the Alzheimer's trial. The authors don't call it harm. Is 'nobody knows yet what that means' the right strength?",
-  "SAFETY: The tamoxifen and hormone-sensitive cancer cautions come from enzyme studies and from resveratrol acting on estrogen receptors, not from patient outcomes.",
+  "Endurance: Storgaard 2022 and Løkken 2021 are in people with rare muscle and fat-burning disorders. Without them, 4 trials remain and the grade doesn't change. Olesen 2014 shares authors, dose and length with Gliemann 2013 and is likely the same men, so it isn't counted. Counting it wouldn't change the D.",
+  "Muscle Soreness: Kristoffersen 2022 isn't in PubMed or OpenAlex, so we know it only from the 2024 review. Huang 2021 measured how much pressure sore muscles could take, not a soreness score, and its capsules held 5 mg of piperine.",
+  "SAFETY: Europe's 150 mg limit covers synthetic trans-resveratrol for adults only.",
+  "SAFETY: Brain volume shrank faster in two Alzheimer's trials, on up to 2,000 mg a day in one and 500 mg a day in the other. A 2026 review calls the cause and meaning uncertain, and the second trial (30 people) we know only from that review.",
+  "SAFETY: The tamoxifen caution comes from an enzyme study in people, and the hormone-sensitive cancer caution from lab work on estrogen receptors. Neither rests on patient outcomes, and one cell study found no interference with tamoxifen.",
   "SAFETY: The US government's LiverTox page was blocked, so the liver wording rests on trials only."
  ],
  "search_log": [
@@ -2487,6 +2730,36 @@
    "tool": "PubMed",
    "query": "resveratrol content[Title/Abstract] red wines worldwide average mg/L Stervbo OR Goldberg resveratrol wine survey",
    "results": 0
+  },
+  {
+   "tool": "PubMed",
+   "query": "resveratrol breastfeeding lactation LactMed",
+   "results": 1
+  },
+  {
+   "tool": "PubMed",
+   "query": "resveratrol[Title/Abstract] AND (soreness[Title/Abstract] OR \"muscle pain\"[Title/Abstract] OR \"muscle damage\"[Title/Abstract]) AND (placebo[Title/Abstract] OR randomized[Title/Abstract]) AND humans",
+   "results": 2
+  },
+  {
+   "tool": "PubMed",
+   "query": "Laupheimer resveratrol marathon",
+   "results": 1
+  },
+  {
+   "tool": "PubMed",
+   "query": "Kristoffersen Christensen Oliveira resveratrol",
+   "results": 0
+  },
+  {
+   "tool": "PubMed",
+   "query": "resveratrol AND (breastfeeding[Title/Abstract] OR \"breast milk\"[Title/Abstract] OR lactating[Title/Abstract]) AND women",
+   "results": 4
+  },
+  {
+   "tool": "PubMed",
+   "query": "resveratrol[Title] AND soreness",
+   "results": 5
   }
  ]
 }

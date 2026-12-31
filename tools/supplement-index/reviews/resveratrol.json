@@ -241,5 +241,89 @@
   "clarity": 9,
   "organization": 9,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "The warning now says that in a trial of 5,000 mg a day, some patients' kidneys failed. Berman 2017 and Shaito 2020 (both read in full) are cited, and the line resting on news reports is gone.",
+   "evidence_pmids": [
+    "28989978",
+    "32197410"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Added Alamolhodaei 2017 for hormone-sensitive cancer, and Chow 2010's own tamoxifen sentence beside its general one. 'May' stays.",
+   "evidence_pmids": [
+    "28315369",
+    "20716633",
+    "38408073"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "The one-liner and Endurance text now say 'may', and Olesen 2014 is in counter_evidence. It isn't counted because it shares authors, dose and length with Gliemann 2013, so it is likely the same men. D holds.",
+   "evidence_pmids": [
+    "24514907",
+    "23878368"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Cognition now says brain volume shrank faster in two trials (119 and 30 people), citing the 2026 review, read in full. 'Nobody knows yet what that means' stays.",
+   "evidence_pmids": [
+    "43245188",
+    "26362286"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Studies is now 30 with 1,747 people, the ALT pool; 37 is the whole review. Dose and length now match that pool, and D holds.",
+   "evidence_pmids": [
+    "41987155",
+    "36642444"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Added Diaz 2020 as split: 9 trials, 239 people. The basis now names the artery-widening pool (8 comparisons, 603 people). B holds.",
+   "evidence_pmids": [
+    "31429599",
+    "35833325",
+    "41987155"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Removed 'grape extract', and 'red wine extract' for the same reason.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Added a Muscle Soreness row, D, too little research. Of the review's 10 trials, 3 tested soreness with resveratrol not mixed with other plant extracts: Huang 2021 and Kristoffersen 2022 found less pain, Laupheimer 2014 found no difference.",
+   "evidence_pmids": [
+    "39830113",
+    "34579095",
+    "25147765"
+   ]
+  },
+  {
+   "id": "Bleeding",
+   "action": "disputed",
+   "what": "Kept at Caution, which the reviewer accepts after opening the sources. 1,000 mg a day slowed the enzyme that clears warfarin in people, and warfarin worked too strongly in rats and mice.",
+   "evidence_pmids": [
+    "20716633",
+    "32985569",
+    "26947597"
+   ]
+  }
+ ]
 }

@@ -179,7 +179,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "we show how this unique metabolic state improves physical endurance by altering fuel competition for oxidative respiration",
-     "funding_or_coi": "Lead scientists at Oxford held ketone patents or worked for TdeltaS, which sells this ester."
+     "funding_or_coi": "From this Oxford group's 2017 paper: members are inventors on ketone patents, and one directs TdeltaS, which sells this ester."
     },
     {
      "pmid": "41757674",
@@ -225,8 +225,8 @@
      "year": 2022,
      "journal": "Front Physiol",
      "type": "RCT",
-     "read": "full_text",
-     "finding_quote": "The drop in fat mass was similar between treatments",
+     "read": "abstract",
+     "finding_quote": "time to exhaustion during the VO_2_max test decreased in PLA (by 2.5 ± .7%, p < .05) but not in KE and PROT",
      "funding_or_coi": null
     }
    ],
@@ -486,7 +486,7 @@
      "finding": "No change in 20 active adults on 50 g of an ester. They kept 8% faster force in one pulling test an hour later, but not a higher jump."
     }
    ],
-   "dose": "11 g of salts, or 50 to 75 g of an ester",
+   "dose": "11 g of salts, or mostly 50 to 65 g of an ester",
    "duration": "One session, except one 6-week trial",
    "plain_english": "Don't expect more pop. Jumps and sprints came out the same with ketones or placebo. One small study saw a boost in men over 65, in a single shin muscle, and nobody has repeated it.",
    "sources": [
@@ -627,8 +627,8 @@
    "effect": "small",
    "direction": "improves",
    "studies": 33,
-   "studies_basis": "Counted by hand: 33 placebo-controlled trials of ketone esters, salts or butanediol with thinking tests. The people total leaves out 3 trials whose summaries give no number. Left out: MCT oil, people with dementia, and conference reports. The combined figure comes from a 2026 review.",
-   "participants": 927,
+   "studies_basis": "Counted by hand: 33 placebo-controlled trials of ketone esters, salts or butanediol with thinking tests. The people total leaves out 1 trial whose summary gives no number. Left out: MCT oil, people with dementia, and conference reports. The combined figure comes from a 2026 review.",
+   "participants": 968,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
@@ -648,7 +648,7 @@
     },
     {
      "group": "Short on sleep",
-     "finding": "32 adults on half their usual sleep did 8% better in a shooting simulator."
+     "finding": "32 adults did 8% better on a speed test in a shooting simulator, both before and after four nights of half their usual sleep."
     },
     {
      "group": "Ketone salts",
@@ -783,7 +783,7 @@
     },
     {
      "pmid": "39190580",
-     "who": "McClure 2024, severe low oxygen",
+     "who": "McClure 2024, 23 men, severe low oxygen",
      "result": "benefit"
     },
     {
@@ -893,7 +893,7 @@
     },
     {
      "pmid": "39804761",
-     "who": "Baranowski 2025, adults with type 2 diabetes",
+     "who": "Baranowski 2025, 18 adults with type 2 diabetes",
      "result": "none"
     },
     {
@@ -996,7 +996,7 @@
      "journal": "J Appl Physiol (1985)",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "KE ingestion decreased the perception of hunger",
+     "finding_quote": "ketone ester intake during exercise may reduce appetite immediately after exercise",
      "funding_or_coi": null
     },
     {
@@ -1359,8 +1359,8 @@
      "journal": "Med Sci Sports Exerc",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "12 well-trained male athletes completed a randomized, three-arm, blinded crossover recovery study",
-     "funding_or_coi": "Lead scientists at Oxford held ketone patents or worked for TdeltaS, which sells this ester."
+     "finding_quote": "muscle glycogen was 50% higher (246 vs 164 mmol glycosyl units per kilogram dry weight, P < 0.05) than after the control drink",
+     "funding_or_coi": "From this Oxford group's 2017 paper: members are inventors on ketone patents, and one directs TdeltaS, which sells this ester."
     }
    ],
    "counted_trials": [
@@ -1850,7 +1850,7 @@
    "groups": [],
    "dose": "18 g a day of BHB salts",
    "duration": "12 weeks",
-   "plain_english": "A keto diet is what got researchers interested. Swapping the diet for a powder didn't clearly cut migraine days in the one trial that tried it.",
+   "plain_english": "In the one trial, 41 people with migraines took ketone salts for 12 weeks. They had about as many migraine days as they did on placebo.",
    "sources": [
     {
      "pmid": "34541914",
@@ -1892,7 +1892,7 @@
    "grade_reason": "Across the review the rise wasn't clear, but it grew with the dose, and newer trials with 50 g saw a real jump. It passed within hours and nobody was reported harmed.",
    "safety_label": "Rises with bigger doses",
    "effect_number": "Resting heart rate: standardized effect 0.17 (range -0.14 to 0.47), larger at higher doses. In one 50 g trial it rose 13 beats a minute, against 4 on placebo.",
-   "real_life": "Your watch may show a higher number for a couple of hours. Stop and get help if you also feel faint or have chest pain.",
+   "real_life": "Your watch may show a higher number for a couple of hours.",
    "groups": [
     {
      "group": "Lower doses",
@@ -1976,7 +1976,7 @@
     "type": "RCT",
     "read": "abstract",
     "finding_quote": "Food lowered blood D-βHB C_max_ by 33% (Fed 2.2 mM, Fasted 3.3 mM, P < 0.001)",
-    "funding_or_coi": "Lead scientists at Oxford held ketone patents or worked for TdeltaS, which sells this ester."
+    "funding_or_coi": "From this Oxford group's 2017 paper: members are inventors on ketone patents, and one directs TdeltaS, which sells this ester."
    },
    {
     "pmid": "32407242",
@@ -2007,7 +2007,7 @@
  "forms": [
   {
    "form": "Ketone esters",
-   "what_we_know": "The strongest kind, and the one most good studies used. The same amount raised blood ketones almost 3 times as high as salts (2.8 against 1.0). They're known for tasting bad.",
+   "what_we_know": "The strongest kind, and the one most good studies used. The same amount raised blood ketones almost 3 times as high as salts (2.8 against 1.0). Many people dislike the taste.",
    "sources": [
     {
      "pmid": "29163194",
@@ -2019,7 +2019,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Food lowered blood D-βHB C_max_ by 33% (Fed 2.2 mM, Fasted 3.3 mM, P < 0.001)",
-     "funding_or_coi": "Lead scientists at Oxford held ketone patents or worked for TdeltaS, which sells this ester."
+     "funding_or_coi": "From this Oxford group's 2017 paper: members are inventors on ketone patents, and one directs TdeltaS, which sells this ester."
     },
     {
      "pmid": "36847287",
@@ -2079,7 +2079,7 @@
   },
   {
    "form": "1,3-butanediol drinks",
-   "what_we_know": "Your liver turns this alcohol-type compound into ketones, more slowly and to a lower level than an ester. Ketone-IQ is one. It didn't help cyclists in a 40 km test or an 8-day race.",
+   "what_we_know": "This is a type of alcohol your liver turns into ketones. It raises them less than an ester does. Ketone-IQ is one. It didn't help cyclists in a 40 km test or an 8-day race.",
    "sources": [
     {
      "pmid": "36847287",
@@ -2139,10 +2139,10 @@
   }
  ],
  "safety": {
-  "upper_limit": "No official upper limit exists that we could find. The longest placebo-controlled trials gave 25 g a day of an ester for 12 weeks to 30 older adults and 30 g a day for 90 days to 40 people with type 2 diabetes. Nobody has tested years of use.",
-  "side_effects": "Nausea, stomach cramps, burping and diarrhea are the usual ones. They're mostly mild, and worse with big doses of salts. One pro cyclist dropped out of a study after long vomiting and dizziness. In a 90-day trial, 40% of the ketone group quit, mostly over stomach trouble and taste. A big dose also makes your blood slightly more acidic, raises your heart rate and cuts blood flow to the brain by roughly 10% to 19% for a while. Healthy people in the trials came through that fine.",
-  "interactions": "Diabetes pills called SGLT2 inhibitors (such as Farxiga, Jardiance and Invokana) can cause ketoacidosis, a dangerous acid buildup, even with normal blood sugar. Adding ketones on top hasn't been properly tested, so ask your doctor first. Ketones also lower blood sugar for a few hours, which matters if you take insulin or other diabetes medicine. In 10 people, a ketone drink before alcohol lowered their breath alcohol reading. Never use it to feel or seem sober enough to drive.",
-  "talk_to_clinician_first": "Don't take ketones without your doctor's OK if you have type 1 diabetes, use insulin or have ever had ketoacidosis. Ketones from a drink would also muddy a home ketone test. Get emergency help if you have diabetes and get belly pain, vomiting, fast breathing or confusion. Ask first if you have heart, kidney or liver disease, or have been told to limit salt. Pregnant or breastfeeding: leave it out, because trials shut these women out and we found no safety research. Tested athletes: a 2017 study said the World Anti-Doping Agency doesn't ban ketones. Check the current list, and pick a batch tested for sport.",
+  "upper_limit": "No official upper limit exists that we could find. Among the longest trials, one gave older adults 25 g a day of an ester for 12 weeks and one gave people with type 2 diabetes 30 g a day for 90 days, each against placebo. We found no trial lasting years.",
+  "side_effects": "Nausea, reflux and diarrhea have all been reported. They're mostly mild, and worse with big doses of salts. One pro cyclist dropped out of a study after long vomiting and dizziness. In a 90-day trial, 40% of the ketone group quit, mostly over stomach trouble and taste. A big dose also makes your blood slightly more acidic, can raise your heart rate, and cuts blood flow to the brain by roughly 10% to 19% for a while. We don't know if that matters over time.",
+  "interactions": "Diabetes pills called SGLT2 inhibitors (such as Jardiance and Invokana) can cause ketoacidosis, a dangerous acid buildup, even with normal blood sugar. Adding ketones on top hasn't been properly tested, so ask your doctor first. Ketones also lower blood sugar for a few hours, which matters if you take insulin or other diabetes medicine. In 10 people, a ketone drink before alcohol lowered their breath alcohol reading. Never use it to feel or seem sober enough to drive.",
+  "talk_to_clinician_first": "Don't take ketones without your doctor's OK if you have type 1 diabetes, use insulin or have ever had ketoacidosis. Ketones from a drink would also muddy a home ketone test. If you have diabetes, get emergency help for belly pain, vomiting, trouble breathing or extreme tiredness. Ask first if you have heart, kidney or liver disease, or have been told to limit salt. Pregnant or breastfeeding: leave it out, because trials shut these women out and we found no safety research. Tested athletes: a 2017 study said the World Anti-Doping Agency doesn't ban ketones. Check the current list, and pick a batch tested for sport.",
   "sources": [
    {
     "pmid": "39137624",
@@ -2225,7 +2225,79 @@
     "journal": "J Physiol",
     "type": "RCT",
     "read": "abstract",
-    "finding_quote": "it is currently unknown how acute KME ingestion impacts resting CBF",
+    "finding_quote": "At 45 min post-ingestion, gCBF was significantly reduced by 10.6% in Low-KME and by 14.6% in High-KME compared to baseline.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "39556629",
+    "doi": null,
+    "title": "Diabetic Ketoacidosis: Evaluation and Treatment.",
+    "first_author": "Veauthier B",
+    "year": 2024,
+    "journal": "Am Fam Physician",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Polyuria and polydipsia are the most common symptoms, followed by nausea, vomiting, abdominal pain, weight loss, severe fatigue, dyspnea, and preceding febrile illness.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "33889468",
+    "doi": "10.7759/cureus.14580",
+    "title": "A Case of Severe Metabolic Acidosis due to Jardiance-Induced Euglycemic Diabetic Ketoacidosis.",
+    "first_author": "Dyatlova N",
+    "year": 2021,
+    "journal": "Cureus",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Jardiance® (empagliflozin) (Boehringer Ingelheim Pharmaceuticals, Inc., Ridgefield, USA) is a sodium-glucose co-transporter 2 (SGLT2) inhibitor",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "26229348",
+    "doi": "10.4103/0976-0105.160753",
+    "title": "Acute pancreatitis in the use of canagliflozin: A rare side-effect of the novel therapy for type 2 diabetes mellitus.",
+    "first_author": "Srivali N",
+    "year": 2015,
+    "journal": "J Basic Clin Pharm",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Canagliflozin (Invokana) is an innovative treatment for type 2 diabetes mellitus (DM) approved in a new class acknowledged as sodium-glucose co-transporter 2 inhibitors.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "33869263",
+    "doi": "10.3389/fnut.2021.618520",
+    "title": "The Effects of a 6-Week Controlled, Hypocaloric Ketogenic Diet, With and Without Exogenous Ketone Salts, on Body Composition Responses.",
+    "first_author": "Buga A",
+    "year": 2021,
+    "journal": "Front Nutr",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "One KS serving contained 11.8 g BHB, 1,874 mg sodium, 570 mg calcium, and 57 mg magnesium.",
+    "funding_or_coi": "Funded by Metagenics; two authors worked there."
+   },
+   {
+    "pmid": "38145410",
+    "doi": "10.1080/19390211.2023.2289961",
+    "title": "Effect of Acute and Chronic Ingestion of Exogenous Ketone Supplements on Blood Pressure: A Systematic Review and Meta-Analysis.",
+    "first_author": "Marcotte-Chénard A",
+    "year": 2024,
+    "journal": "J Diet Suppl",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "suggesting that higher supplement doses lead to a higher resting heart rate",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "32407242",
+    "doi": "10.1152/japplphysiol.00092.2020",
+    "title": "Exogenous ketosis impacts neither performance nor muscle glycogen breakdown in prolonged endurance exercise.",
+    "first_author": "Poffé C",
+    "year": 2020,
+    "journal": "J Appl Physiol (1985)",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "Blood pH concomitantly decreased from approximately 7.42 to 7.36",
     "funding_or_coi": null
    },
    {
