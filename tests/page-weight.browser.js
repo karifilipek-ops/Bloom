@@ -32,19 +32,19 @@ const MEMBERS = /^\/assets\/(css\/members\.css|js\/members\.js)$/;
 // 2026-12-30, the rulers (dial.js): four more files on 1-Rep Max and Muscle Gain Potential (dial.css, haptics.js, dial.js, dial-fields.js, 51 KB,
 // about 19 KB compressed) and the drawings in their HTML (+4.6 KB, +17.3 KB); the rank tool's ruler styles are their own file now (+1).
 // Then 1-Rep Max's graph (orm-result.css, orm-result.mjs, rep-chart.mjs): three more files, and two more rulers in its HTML (bodyweight and age).
+// 2026-12-30 (evening), all of it measured again on main as it is live (4f4f7078), after the rulers, 1-Rep Max's graph and the calculators' new
+// motion: the error monitor is now in main's own numbers (one request), so the allowance below no longer holds it.
 const MAIN = {
-  "/": [28, 455444], "/calorie-calculator-tdee/": [23, 720234], "/protein-calculator-1/": [23, 700965],
-  "/fiber-calculator/": [23, 497988], "/vo2-max-calculator/": [15, 446904], "/1-rep-max-calculator/": [23, 535642],
-  "/muscle-gain-potential-calculator/": [19, 514733], "/how-long-should-i-diet-calculator/": [15, 439172],
-  "/where-do-you-rank/": [37, 827969],
-  "/supplement-research-index/": [28, 1289729],   // 2026-12-30, main as launched (32ea385b); its first count, on the branch that added it, was 27 and 1258346: 780 KB of it is the ten listed supplements' research files, fetched once the page is idle
+  "/": [28, 461130], "/calorie-calculator-tdee/": [24, 733204], "/protein-calculator-1/": [24, 714006],
+  "/fiber-calculator/": [24, 512742], "/vo2-max-calculator/": [16, 459934], "/1-rep-max-calculator/": [24, 553708],
+  "/muscle-gain-potential-calculator/": [20, 531248], "/how-long-should-i-diet-calculator/": [16, 452202],
+  "/where-do-you-rank/": [38, 843564],
+  "/supplement-research-index/": [28, 1295011],   // 780 KB of it is the ten listed supplements' research files, fetched once the page is idle
 };
-// The budget: main plus what this branch adds on purpose to every one of these pages with accounts off. One request:
-// the error monitor (assets/js/monitor.js, 9,089 B). Bytes: the monitor and the growth of layout.js (about +8.5 KB) and
-// analytics.js (+996 B). Since 2026-12-19 these pages load auth-off.js (under 2 KB) in place of auth.js (main's: 37,495 B),
-// so they weigh less than main's; auth.js (over 90 KB) coming back here breaks the byte limit.
-// members.css (48.6 KB) or members.js (53.7 KB) coming back breaks both limits.
-const EXTRA_REQUESTS = 1, EXTRA_BYTES = 56 * 1024;
+// The budget: main plus what a branch adds on purpose. No new request on any of these pages, and 48 KB (it was one request and 56 KB while
+// the monitor was new). These pages load auth-off.js (under 2 KB) while accounts are off: auth.js (over 90 KB), members.css (over 80 KB) or
+// members.js (over 100 KB) coming back there breaks the byte limit.
+const EXTRA_REQUESTS = 0, EXTRA_BYTES = 48 * 1024;
 
 // One page load on a public host name, served from the local copy. Returns the first-party requests made by the time
 // the page has loaded and the network has been quiet for a moment.
@@ -142,7 +142,7 @@ async function frameAndSheet(page) {
         ok(!w.errors.length, `${name}${p}: no page errors` + (w.errors.length ? " (" + w.errors[0] + ")" : ""));
         if (host !== HOSTS[0]) continue;
         const [mr, mb] = MAIN[p];
-        ok(w.requests <= mr + EXTRA_REQUESTS, `${name}${p}: ${w.requests} first-party requests, budget ${mr + EXTRA_REQUESTS} (main ${mr} + the error monitor)`);
+        ok(w.requests <= mr + EXTRA_REQUESTS, `${name}${p}: ${w.requests} first-party requests, budget ${mr + EXTRA_REQUESTS} (main ${mr})`);
         ok(w.bytes <= mb + EXTRA_BYTES, `${name}${p}: ${w.bytes} B, budget ${mb + EXTRA_BYTES} (main ${mb} + ${EXTRA_BYTES})`);
       }
     }
