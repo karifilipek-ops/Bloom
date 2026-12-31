@@ -243,7 +243,9 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     await p.fill("#wt-weight", "182.4"); await p.fill("#wt-notetext", "after run"); await p.fill("#wt-date", day(1));
     await p.click("[data-unit=kg]"); await sleep(300);
     const s = await state(p);
-    ok(s.w === "182.4" && s.note === "after run" && s.d === day(1) && (await p.getAttribute("[data-unit=kg]", "aria-pressed")) === "true", "182.4 typed, tap kg: the unit changes, the number, note and date stay (" + JSON.stringify(s) + ")");
+    ok(s.w === "82.7" && s.note === "after run" && s.d === day(1) && (await p.getAttribute("[data-unit=kg]", "aria-pressed")) === "true", "182.4 lb typed, tap kg: the same weight in kg, as in the weigh-in sheet; the note and date stay (" + JSON.stringify(s) + ")");
+    await p.click("[data-unit=lb]"); await sleep(300); ok((await state(p)).w === "182.4", "and back to lb: exactly 182.4 again"); await p.click("[data-unit=kg]"); await sleep(300);
+    await p.fill("#wt-weight", "182.4");
     await p.click("form[data-form=log] button[type=submit]"); await sleep(500);
     // 182.4 kg against a 184.2 lb weigh-in reads like a unit mix-up: asked once, the second tap saves it as typed
     ok(/Did you mean 182\.4 lb\?/.test(await p.textContent("form[data-form=log] .pf-err")), "182.4 kg against 184.2 lb: 'Did you mean 182.4 lb?' first");
@@ -672,7 +674,7 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
       "landing: 'Or try it on this device first' is a button under the CTA");
     await tl.click(); await sleep(500);
     ok(!(await p.locator(".wt-ctabox, .wt-example").count()) && await p.locator("#wt-weight").count() === 1, "one tap: the open log card, no landing");
-    ok(await p.evaluate(() => document.activeElement && document.activeElement.id) === "wt-weight", "the weight field has focus");
+    ok(await p.evaluate(() => { const e = document.activeElement; return !!e && e.getAttribute("role") === "slider" && !!e.closest(".mb-ruler").querySelector("#wt-weight"); }), "the weight ruler has focus, so no keyboard comes up");
     await p.reload(); await sleep(2400);
     ok(await p.locator("#wt-weight").count() === 1 && !(await p.locator(".wt-ctabox").count()), "reload before saving: still the log card (kept for this tab)");
     await p.fill("#wt-weight", "200"); await p.click("form[data-form=log] button[type=submit]"); await sleep(700);
@@ -900,10 +902,7 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     ok(!g.out.length, "Profile → Weight grow, ~300 ms in: every weight and name outside #tracker has a ph-no-capture ancestor" + (g.out.length ? " (" + g.out.slice(0, 4).join(" | ") + ")" : ""));
     ok(await p.evaluate(() => { const l = document.querySelector(".mb-growlayer"); return !!l && l.classList.contains("ph-no-capture"); }), "the grow layer has class ph-no-capture");
     await sleep(2500);
-    await p.click("[data-act=help]"); await sleep(900);
-    const h = await exposed(p);
-    ok(await p.locator("dialog.mb-sheet[open]").count() === 1 && h.seen > 0 && !h.out.length, "the help sheet open: every weight and name outside #tracker is in a ph-no-capture region (" + h.seen + " checked" + (h.out.length ? "; " + h.out.slice(0, 4).join(" | ") : "") + ")");
-    await p.keyboard.press("Escape"); await sleep(900);
+    ok(await p.locator("[data-act=help], .mb-help").count() === 0, "no '?' button beside the title (Tony, 30 Dec 2026)");
     await p.click(".mb-loggedtop [data-act=sheet]"); await p.waitForSelector("dialog.mb-sheet[open] form"); await sleep(900);
     const s = await exposed(p);
     ok(s.seen > 0 && !s.out.length, "the log sheet open: every weight and name outside #tracker is in a ph-no-capture region (" + s.seen + " checked" + (s.out.length ? "; " + s.out.slice(0, 4).join(" | ") : "") + ")");
@@ -1028,7 +1027,7 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     await is(p, ".mb-book .mb-tr", "color", INK, "member logbook trend column (was #6e5eae)");
     await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
     await p.click(".mb-loggedtop [data-act=sheet]"); await p.waitForSelector("dialog.mb-sheet[open] form"); await sleep(500);
-    await edge(p, "dialog.mb-sheet[open] .mb-step", "the sheet's weight field");
+    await edge(p, "dialog.mb-sheet[open] .mb-ruler", "the sheet's weight ruler", "backgroundColor");
     await m.ctx.close();
   });
   await step(async () => {
@@ -1054,7 +1053,7 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     const u = ".wt-unitseg button[aria-pressed='true']";
     await is(p, u, "backgroundColor", LAV, "selected unit (was #a58ae0)"); await is(p, u, "color", INK, "selected unit text (was white)");
     await edge(p, ".wt-unitseg", "the unit toggle");
-    await edge(p, "#wt-weight", "the weight field (#wt-weight)");
+    await edge(p, ".wt-log .mb-ruler", "the weight ruler (round #wt-weight)", "backgroundColor");
     await m.ctx.close();
   });
 
@@ -1092,7 +1091,6 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
     await p.goto(m.BASE + "/trending-weight-tracker/"); await sleep(2600);
     await sweep(p, "member Weight tab", []);
-    await box(p, ".mb-help", "the '?' help button (was 44x44)");
     await box(p, "html.mb-on .wt-member .mb-wtcard .wt-ranges button[aria-pressed='false']", "a range button (was 44 tall)");
     await p.click(".mb-loggedtop [data-act=sheet]"); await p.waitForSelector("dialog.mb-sheet[open] form"); await sleep(600);
     await sweep(p, "the edit sheet", []);
@@ -1314,7 +1312,8 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
     const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
     await p.goto(m.BASE + "/profile/"); await sleep(2800);
     await colourIs(p, ".mb-sechead a", A3F.INK, "Profile section links (.mb-sechead a, was #6e5eae)");
-    await colourIs(p, ".pf-plus", A3F.INK, "Profile '+' (.pf-plus, was #6e5eae)");
+    await colourIs(p, ".pf-statlist .pf-plus", "#ffffff", "Your stats '+' (.pf-plus) on its dark panel (Tony, Dec 30)");
+    ok(await probeIn(p, "main", '<a class="pf-gcol pf-gset" href="#"><span class="pf-gv pf-plus">+</span></a>', ".pf-gset .pf-plus") === A3F.INK, "a goal not yet set: its '+' is Midnight Ink (was #6e5eae)");
     await colourIs(p, ".pf-gk", A3F.DUSK, "Profile goal labels (--mb-muted, was #5d5a78)");
     ok(await probeIn(p, "main", '<a class="pf-gcol pf-gset" href="#"><span class="pf-gu">lb</span></a>', ".pf-gset .pf-gu") === A3F.INK, "a goal not yet set: .pf-gset .pf-gu is Midnight Ink (was #6e5eae)");
     await colourIs(p, ".mb-tab:not([aria-current='page'])", A3F.DUSK, "Profile: tab labels Dusk Ink");
@@ -1335,7 +1334,9 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
   const { axe: axeRun } = require("./lib/axe");
   const AXE_EXCLUDE = [];   // A4: the @trainbloom handle is Midnight Ink now, so nothing is excluded
   // Delete entry in Flare Red is one of A3f's approved colours, a destructive action rather than an error message
-  const COLOUR_EXC = [{ sel: ".mb-link.mb-danger", colours: ["#c42b3c"], why: "A3f: Delete in Flare Red" }];
+  const COLOUR_EXC = [{ sel: ".mb-link.mb-danger", colours: ["#c42b3c"], why: "A3f: Delete in Flare Red" },
+    { sel: ".mb-night", colours: ["#e3defa", "#cfc8f5"], why: "Next milestone on the night panel (Tony, 2026-12-30): the calculators' dark result text (day.css); axe checks its contrast" },
+    { sel: ".mb-ruler", colours: ["#fcfbff", "#c9c8e5", "#83e5f6", "#77779c"], why: "the weight ruler (Tony, Dec 2026): Where Do You Rank's night panel and its colours; its numbers fade towards the sides, and the weight itself is never faded" }];
   const STORAGE23 = ["@storage"];
   const hkRoute = (m) => m.ctx.route("**/assets/js/weight-tracker.js", async (route) => { const r = await route.fetch(); route.fulfill({ response: r, body: (await r.text()).replace('HK_LINK = ""', 'HK_LINK = "https://www.icloud.com/shortcuts/test"') }); });
   const STATES = [
@@ -1405,20 +1406,19 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
   // (printed, as pending), then adds that rule exactly as it is written on claude/youthful-hopper-2u9hml-pending-A3a and walks
   // again: every stop must then show a >= 2px ring at >= 3:1 against what is behind it, so nothing on the Weight screens
   // (an outline: none, a clipped ring, a dark fill) is left for the Profile change to miss. Two rings that rule can't give
-  // are this branch's own (members.css, A3a): the weigh-in number (the rule leaves .mb-step input out, so its .mb-step box
-  // is checked) and a date input, whose own fields take the focus.
-  const PROFILE_A3A = 'html.mb-on body :is(a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):not(.mb-step input):focus-visible { outline: 3px solid var(--mb-ink); outline-offset: 2px; }';
+  // are this branch's own (members.css, A3a): the weight ruler, a night panel with a cyan ring (the rule leaves it out) and a date input, whose own fields take the focus.
+  const PROFILE_A3A = 'html.mb-on body :is(a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):not(.mb-ruler *):focus-visible { outline: 3px solid var(--mb-ink); outline-offset: 2px; }';
   const memberWalk = async (p, max) => {
     await p.evaluate(() => { const d = document.querySelector("dialog.mb-sheet[open]"); if (d) d.focus(); else { document.activeElement && document.activeElement.blur(); window.scrollTo(0, 0); } });
     const stops = [];
     for (let i = 0; i < max; i++) {
       await p.keyboard.press("Tab");
       const f = await p.evaluate(() => { const e = document.activeElement; if (!e || !e.closest("#tracker, .mb-tabs, dialog.mb-sheet[open]") || e.matches("#wt-file")) return null;
-        const step = e.matches(".mb-step input") ? e.closest(".mb-step") : null, t = step || e, cs = getComputedStyle(t);
+        const step = e.closest(".mb-ruler"), t = e, cs = getComputedStyle(t);
         let bg = "rgb(255, 255, 255)";
         for (let n = t.parentElement; n; n = n.parentElement) { const c = getComputedStyle(n).backgroundColor; if (c && c !== "transparent" && !/, 0\)$/.test(c)) { bg = c; break; } }
         const name = e.tagName.toLowerCase() + " '" + (e.innerText || e.value || e.getAttribute("aria-label") || "").trim().slice(0, 24) + "'";
-        return { name: name + (step ? " (its .mb-step box)" : ""), style: cs.outlineStyle, w: parseFloat(cs.outlineWidth), c: cs.outlineColor, bg }; });
+        return { name: name + (step ? " (on the weight ruler)" : ""), style: cs.outlineStyle, w: parseFloat(cs.outlineWidth), c: cs.outlineColor, bg }; });
       if (!f) continue;
       const c = toHex(f.c), r = cr(c, toHex(f.bg));
       stops.push({ name: f.name, style: f.style, w: f.w, c, bad: f.style === "none" || f.w < 2 || r < 3, desc: f.name + " " + f.style + " " + f.w + "px " + c + " on " + toHex(f.bg) + " " + r.toFixed(2) + ":1" });
@@ -1541,6 +1541,7 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
   await step(async () => {
     const m = await member(b, { seed: "established", reduced: true }); const p = m.page;
     await p.goto(m.BASE + "/trending-weight-tracker/"); await p.waitForSelector(".mb-booklink"); await sleep(2400);
+    await p.evaluate(() => scrollTo(0, 1e6)); await sleep(200);        // the last card on the page (Tony's order, 2026-12-30)
     const s = await p.evaluate(() => {
       const a = document.querySelector(".mb-booklink"), card = a.parentElement, c = getComputedStyle(card), r = a.getBoundingClientRect(), cr = card.getBoundingClientRect();
       return { cardCls: card.className, bg: c.backgroundColor, border: c.borderTopWidth + " " + c.borderTopStyle, radius: c.borderTopLeftRadius, lip: c.boxShadow,
@@ -1551,7 +1552,7 @@ const weightGets = (m) => m.log.filter((x) => x.m === "GET" && x.path === "/rest
       "the Logbook link sits on the site's white list card: background, 1 px edge, 17 px corners, 4 px lip (" + JSON.stringify([s.cardCls, s.bg, s.border, s.radius, s.lip]) + ")");
     ok(/\bmb-row\b/.test(s.rowCls) && s.chev && s.name === "Logbook" && s.href === "/trending-weight-tracker/?view=logbook",
       "it is a list row with the chevron, named 'Logbook', going to the logbook (" + JSON.stringify([s.rowCls, s.chev, s.name, s.href]) + ")");
-    ok(s.h >= 48 && s.w >= 48 && s.cardBottom <= s.tabs, "the target is " + s.w + " x " + s.h + " px (48 or more) and the card ends above the tabs (" + s.cardBottom + " <= " + s.tabs + ")");
+    ok(s.h >= 48 && s.w >= 48 && s.cardBottom <= s.tabs, "the target is " + s.w + " x " + s.h + " px (48 or more) and, scrolled to the end, the card ends above the tabs (" + s.cardBottom + " <= " + s.tabs + ")");
     await p.focus(".mb-booklink");
     const ring = await p.$eval(".mb-booklink", (e) => { const c = getComputedStyle(e); return c.outlineStyle + " " + c.outlineWidth + " " + c.outlineColor; });
     ok(/^solid 3px rgb\(29, 27, 46\)$/.test(ring), "keyboard focus shows the 3 px ink ring (" + ring + ")");

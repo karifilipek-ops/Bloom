@@ -58,7 +58,7 @@ const SHARDS = {
     "tests/photos-consent.browser.js"],
   // Where Do You Rank runs alone (SERIAL), so little else is here.
   launch: ["tests/where-do-you-rank.browser.js", "tests/production-mode.browser.js", "tests/fonts.browser.js",
-    "tests/privacy.browser.js", "tests/no-network.browser.js"],
+    "tests/privacy.browser.js", "tests/no-network.browser.js", "tests/weight-ruler.browser.js"],
 };
 // Suites known to fail until the named fix lands: suite -> id of the fix that turns it green.
 const EXPECTED_FAIL = {

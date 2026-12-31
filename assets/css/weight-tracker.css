@@ -17,6 +17,7 @@
 .wt-log-top h2 { margin-bottom: 6px; }
 .wt-avatar { min-height: 84px; display: flex; align-items: flex-end; }
 .wt-logrow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.wt-log .wt-logrow { grid-template-columns: minmax(0, 1fr); gap: 12px; }   /* the weight ruler needs the width */
 .wt-f { display: grid; gap: 4px; }
 .wt-f span { font-family: var(--vt); font-size: 18px; color: var(--ink-soft); }
 .tracker input[type="number"], .tracker input.bm-num, .tracker input[type="date"], .tracker input[type="text"], .tracker textarea {
@@ -83,7 +84,7 @@ html:not(.mb-on) .tracker input[type="date"]:focus-within { outline: 3px solid #
 .wt-dots i.on { background: var(--accent); }
 
 /* charts (weight-chart.js) */
-.wt-chart { position: relative; margin-top: 12px; touch-action: pan-y; }
+.wt-chart { position: relative; margin-top: 12px; touch-action: pan-y pinch-zoom; }
 .wt-mini { margin-top: 10px; }
 .wc svg { display: block; overflow: visible; }
 .wc-grid { stroke: var(--line, #e1e4f3); stroke-width: 1; }
@@ -233,7 +234,7 @@ html:not(.mb-on) .tracker input[type="date"]:focus-within { outline: 3px solid #
 .wt-st { padding: 10px 8px 9px; min-width: 0; }
 .wt-st + .wt-st { border-left: 1px solid var(--line, #e1e4f3); }
 .wt-st:first-child { padding-left: 0; }
-.wt-st span { display: block; font-family: var(--pixel); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.wt-st span { display: block; font-family: var(--pixel); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
 .wt-st b { display: block; margin-top: 3px; font-family: var(--vt); font-weight: 400; font-size: 30px; line-height: 1; color: var(--text); white-space: nowrap; }
 .wt-st b small { font-size: 19px; color: var(--ink-soft); }
 .wt-st b.wt-soon { font-size: 22px; color: var(--muted); }
@@ -411,11 +412,46 @@ html:not(.mb-on) .tracker input[type="date"]:focus-within { outline: 3px solid #
 /* v13: the trend chart grows as the page scrolls (the plot is squeezed by a transform; strokes stay crisp) */
 .wc-plot line, .wc-plot path, .wc-plot rect { vector-effect: non-scaling-stroke; }
 .wc .wc-label { transition: opacity .18s ease; }
-.wc .wc-label.wc-lblhide, .wc .wc-grid.wc-lblhide { opacity: 0; }
+.wc .wc-crowd .wc-odd { opacity: 0; }
 .wc .wc-grid { transition: opacity .18s ease; }
 .wc .wc-new .wc-label, .wc .wc-new .wc-grid, .wc-new .wc-hmin { transition: none; }
 .wc-hmin { transition: opacity .2s ease; }
 .wc-tight .wc-hmin { opacity: 0; }
+
+/* v16: the page's cards are the site's standard card (white, a soft edge, a soft lip), signed in or not */
+.tracker { --wt-edge: #d6d8ec; --wt-lip: #c9cbe6; }
+.tracker .pf-box { border: 1px solid var(--wt-edge); border-radius: 17px; box-shadow: 0 4px 0 var(--wt-lip); }
+.wt-rest { display: grid; grid-template-columns: minmax(0, 1fr); gap: inherit; }
+.tracker > .wt-below { gap: 18px; }
+.wt-slide, .wt-member .wt-rest { display: flow-root; }
+/* While the trend chart grows with the scroll (weight-chart.js, slide()) the card is drawn as two pieces: its body, which
+   scrolls like any page, and its foot (dates, legend, ranges, the bottom edge), which is sticky with --wt-d of room and
+   slides down over the body's end. The rest of the page is sticky in the same way, and so is the plot (.wc-pin), which
+   stands on the foot; .wc-fit stretches it up to the body's top with the scroll as its clock. No script moves any of them. */
+.wt-trend.wt-grows { position: relative; isolation: isolate; border-color: transparent !important; background: none !important; box-shadow: none !important; }
+.wt-trend.wt-grows::before { content: ""; position: absolute; z-index: -1; inset: calc(-1 * var(--wt-bw)) calc(-1 * var(--wt-bw)) 24px; box-sizing: border-box; pointer-events: none;
+  background: var(--paper, #fff); border: var(--wt-bw) solid var(--wt-edge); border-bottom: 0; border-radius: 17px 17px 0 0; }
+.wt-grows .wt-slide { margin-bottom: calc(-1 * (var(--wt-d) + var(--wt-pb) + var(--wt-bw))); }
+.wt-grows .wt-slide::after, .wt-below.wt-grows::after { content: ""; display: block; height: var(--wt-d); }
+.wt-grows .wt-foot { position: sticky; z-index: 1; box-sizing: border-box; margin: 0 calc(-1 * (var(--wt-px) + var(--wt-bw))); padding: 0 var(--wt-px) var(--wt-pb);
+  background: linear-gradient(var(--paper, #fff), var(--paper, #fff)) 0 12px / 100% 100% no-repeat,   /* clear of the lowest weight label */
+    linear-gradient(var(--paper, #fff), var(--paper, #fff)) calc(var(--wt-px) + var(--wt-gut)) 0 / 100% 12px no-repeat;
+  border: solid var(--wt-edge); border-width: 0 var(--wt-bw) var(--wt-bw); border-radius: 0 0 17px 17px; box-shadow: 0 4px 0 var(--wt-lip); }
+/* on the trip to and from the home page (handoff.js) the moving surface is the card: its edge and lip are drawn there, once.
+   The body stands in for them, down to where the foot has slid (--wt-more), while the page being left is still on screen. */
+.wt-grows.wt-ride .wt-foot { border-color: transparent; box-shadow: none; background-clip: content-box; }
+.wt-trend.wt-grows.wt-ride::before { bottom: calc(-1 * var(--wt-bw) - var(--wt-more, 0px)); border-bottom: var(--wt-bw) solid var(--wt-edge); border-radius: 17px; box-shadow: 0 4px 0 var(--wt-lip); }
+.wt-below.wt-grows > .wt-rest { position: sticky; }
+.wt-grows .wc-pin { position: sticky; }
+.wc-fit { height: 100%; transform-origin: 0 100%; }
+.wc-fit > svg { transform-origin: 0 0; will-change: transform; }    /* its own layer: a frame of growth repaints the plot and nothing else */
+@supports (animation-timeline: scroll(root)) {
+  .wt-grows .wc-fit { animation: wt-grow linear both; animation-timeline: scroll(root block); animation-range: var(--wt-s0) calc(var(--wt-s0) + var(--wt-d)); }
+}
+@keyframes wt-grow { from { transform: scaleY(var(--wt-k)); } to { transform: scaleY(1); } }
+.wt-foot .wc-dates { display: block; overflow: visible; }
+/* Safari measures a picture's words again for every frame it moves (a dozen labels made the tab slide stutter), unless told not to; the letters look the same */
+.wt-chart svg text, .wt-foot svg text { text-rendering: optimizeSpeed; }
 
 /* v15: Apple Health sync */
 .wt-heart { width: 18px; height: 18px; fill: #ff2d55; flex: none; }

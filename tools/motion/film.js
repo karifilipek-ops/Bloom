@@ -25,6 +25,7 @@ const openMax = async (p, lift = "bench") => { await p.goto(BASE + "/1-rep-max-c
 const drag = async (p, id, by, n, gap) => { const b = await p.locator(`#${id} [data-part=weight]`).boundingBox(), x = b.x + b.width / 2, y = b.y + b.height / 2; await p.mouse.move(x, y); await p.mouse.down(); for (let i = 1; i <= n; i++) { await p.mouse.move(x + by * i / n, y); await sleep(p, gap); } await p.mouse.up(); };
 const aboutMe = async (p) => { await p.click("#sex [data-value=m]"); await p.click("#you-dial [data-part=number]"); await p.click("#you-dial [data-part=reps]"); };      // 180 lb, 30 years old
 const openMuscle = async (p, id) => { await p.goto(BASE + "/muscle-gain-potential-calculator/"); await sleep(p, 1800); await p.locator("#" + id).evaluate((e) => e.scrollIntoView({ block: "center" })); await sleep(p, 500); };
+const openFoot = async (p) => { await p.goto(BASE + "/protein-calculator-1/"); await sleep(p, 2500); await p.locator(".bm-acct-foot .bm-acct-btn").scrollIntoViewIfNeeded(); await sleep(p, 3500); };
 const SCENES = {
   "home:open": { before: async () => {}, act: (p) => p.goto(BASE + "/"), ms: 4200 },      // the panel arrives and the tagline types itself
   "rank:open": { before: async () => {}, act: (p) => p.goto(BASE + RANK), ms: 2600 },      // the example draws itself
@@ -109,6 +110,10 @@ const SCENES = {
   "muscle:sex": { before: (p) => openMuscle(p, "tbf-dial"), act: (p) => p.evaluate(() => document.querySelector("[data-name=sex] [data-value=f]").click()), ms: 700 },      // the target goes 10 to 20 by itself
   "muscle:sex-height": { before: (p) => openMuscle(p, "height-dial"), act: (p) => p.click("[data-name=sex] [data-value=f]"), ms: 700 },      // the suggestions turn into a woman's
   "muscle:error": { before: (p) => openMuscle(p, "height-dial"), act: (p) => p.evaluate(() => document.querySelector("#form [type=submit]").click()), ms: 700 },
+  // The footer's "sign in" and its sheet (accounts have to be on: PUBLIC=1)
+  "signin:open": { before: openFoot, act: (p) => p.click(".bm-acct-foot .bm-acct-btn"), ms: 900 },
+  "signin:email": { before: async (p) => { await openFoot(p); await p.click(".bm-acct-foot .bm-acct-btn"); await sleep(p, 1500); }, act: (p) => p.click('dialog [data-si="open"]'), ms: 600 },
+  "signin:close": { before: async (p) => { await openFoot(p); await p.click(".bm-acct-foot .bm-acct-btn"); await sleep(p, 1500); }, act: (p) => p.click('dialog [data-mb="close"]'), ms: 900 },
   "rank:home": { before: openResult, act: (p) => p.click(".site-header a[href='/']"), ms: 1400 },
 };
 const scene = (n) => { const m = n.match(/^(trip|back|direct|fwd):(\/.*)$/); if (!m) return SCENES[n]; const path = m[2];

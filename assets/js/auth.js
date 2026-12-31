@@ -221,7 +221,7 @@
   // won't tell (outside the Habits mode habit_xp_state answers 'habits unavailable').
   var xpTotal = null, xpChain = Promise.resolve();
   function xpCheck(label) {
-    if (!(STAGING || window.BM_XP_ON === true) || HABITS || !user) return Promise.resolve(null);
+    if (!(window.BM_XP_ON === true) || HABITS || !user) return Promise.resolve(null);
     var uid = user.id;
     xpChain = xpChain.then(function () {
       return client().then(function (c) { return c.rpc("habit_xp_state"); }).then(function (r) {
@@ -865,14 +865,15 @@
 
   // Google sign-in is Supabase's redirect flow only. The privacy page says this site keeps nothing in the browser for
   // third parties: that statement must change before any third-party sign-in widget is added here.
-  function googleSignIn() {
+  // failed(message): where it was tapped says that it didn't start. Without it, a toast does.
+  function googleSignIn(failed) {
     if (IN_APP) return;
     rememberPlace();
     client().then(function (c) {
       return c.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname } });
     }).then(function (r) { if (r && r.error) throw sbErr(r); }).catch(function (e) {
       if (e && e.load) report({ method: "google", step: "load", status: 0 });
-      toast("Sign-in didn't start. Check your connection and try again.");
+      (typeof failed === "function" ? failed : toast)("Sign-in didn't start. Check your connection and try again.");
     });
   }
 
@@ -924,7 +925,7 @@
     });
     if (!siP) siP = Promise.all([siCss,
       lazy("/assets/js/signin.js", "BMSignIn", { IN_APP: IN_APP, APP_NAME: APP_NAME, SI: SI, esc: esc, el: el, report: report, legalHTML: legalHTML,
-        emailCode: emailCode, verifyCode: verifyCode, googleSignIn: googleSignIn, copyLink: copyLink,
+        emailCode: emailCode, verifyCode: verifyCode, googleSignIn: googleSignIn, copyLink: copyLink, toast: toast,
         verified: function () { if (!user) signingIn = true; } })
     ]).then(function (v) { return v[1]; }, function (e) { siP = null; throw e; });
     return siP;
@@ -965,33 +966,54 @@
     if (siDown) failed(); else load(false);
     return { el: root, destroy: function () { gone = true; if (h) h.destroy(); else if (root.parentNode) root.parentNode.removeChild(root); } };
   }
-  // ---------- top right: "sign in" when signed out, their initial when signed in ----------
+  // ---------- "sign in" in the footer when signed out; top right, their initial when signed in ----------
   // Redrawn only when the signed-in account actually changes, so an auth event never resets the open menu.
-  var acct = null, authKnown = !get(TOKEN_KEY), acctShown = null, acctSignIn = null;   // with a stored session, wait to hear if it's still valid
+  var acct = null, authKnown = !get(TOKEN_KEY), acctShown = null;   // with a stored session, wait to hear if it's still valid
+  // The sign-in sheet: the members' bottom sheet (members.js) with the sign-in component in it. Home and the calculators
+  // have members.js already; the few pages that don't (Privacy, Terms, ...) get it on the first tap.
+  function sheetMod() {
+    var has = function () { return window.BMMembers && window.BMMembers.sheet ? window.BMMembers : null; };
+    if (has()) return Promise.resolve(has());
+    var add = function (tag, at, src) {
+      return new Promise(function (res, rej) { var x = document.createElement(tag); if (tag === "link") x.rel = "stylesheet"; x[at] = src; x.onload = res; x.onerror = rej; document.head.appendChild(x); });
+    };
+    return Promise.all([add("link", "href", "/assets/css/members.css"), window.BMErrors ? null : add("script", "src", "/assets/js/sb-errors.js")])
+      .then(function () { return add("script", "src", "/assets/js/members.js"); }).then(function () { if (!has()) throw new Error("members.js"); return has(); });
+  }
+  var signSheet = null;                                  // the open sheet, or one on its way (a second tap does nothing)
+  function openSignIn() {
+    if (signSheet || user) return;
+    if (!IN_APP) client().catch(function () {});         // warm up so the Google button is instant
+    var s = signSheet = { sh: null };
+    // the component's own files first, so the sheet rises with everything in it (without them it says so itself)
+    Promise.all([sheetMod(), signinMod().catch(function () {})]).then(function (v) {
+      if (user) { signSheet = null; return; }
+      var si = null;
+      s.sh = v[0].sheet('<p class="mb-body">' + (HABITS ? "Sign in to use Habits." : "Sign in to see and save results to your profile.") + '</p><div class="bm-si-host"></div>', { title: "Sign in", cls: "bm-signsheet",
+        onClose: function () { if (si) si.destroy(); signSheet = null; },
+        returnFocus: function () { var b = acct && acct.querySelector(".bm-acct-btn"); if (b && b.getClientRects().length) b.focus({ preventScroll: true }); } });
+      si = mountSignIn(s.sh.el.querySelector(".bm-si-host"), { context: "menu", onDone: function () { s.sh.close(); } });
+    }, function () { signSheet = null; location.href = "/profile/"; });   // no sheet to open: the profile page has its own sign-in
+  }
   function renderAccount() {
     if (!authKnown) return;
+    var tapped = false;
     if (!acct) {
       acct = document.querySelector(".bm-acct[data-early]");   // layout.js drew it with the page
-      var tapped = !!acct && acct.hasAttribute("data-tapped");
-      if (acct) { acct.removeAttribute("data-early"); acct.removeAttribute("data-tapped"); acct.firstChild.onclick = null; }
-      else {
-        acct = el("div", "bm-acct ph-no-capture");
-        acct.innerHTML = '<button type="button" class="bm-acct-btn" aria-expanded="false" aria-controls="bm-acct-menu"></button><div class="bm-acct-menu" id="bm-acct-menu" hidden></div>';
-        document.body.appendChild(acct);
-      }
-      var btn = acct.querySelector(".bm-acct-btn"), menu = acct.querySelector(".bm-acct-menu");
-      acct.open = function (on) { menu.hidden = !on; btn.setAttribute("aria-expanded", on ? "true" : "false"); };
+      if (acct) { tapped = acct.hasAttribute("data-tapped"); acct.removeAttribute("data-early"); acct.removeAttribute("data-tapped"); acct.firstChild.onclick = null; }
+      else acct = el("div", "bm-acct ph-no-capture", '<button type="button" class="bm-acct-btn"></button>');
+      var drop = el("div", "bm-acct-menu"); drop.id = "bm-acct-menu"; drop.hidden = true; acct.appendChild(drop);
+      var btn = acct.querySelector(".bm-acct-btn"), menu = drop;
+      acct.open = function (on) { menu.hidden = !on; if (user) btn.setAttribute("aria-expanded", on ? "true" : "false"); };
       btn.addEventListener("click", function (e) {
         e.stopPropagation();
-        if (menu.hidden && !user && !IN_APP) client().catch(function () {});   // warm up so the Google button is instant
-        acct.open(menu.hidden);
+        if (user) acct.open(menu.hidden); else openSignIn();
       });
-      // a click outside closes it (by the event's path: a control inside may have been redrawn by then)
+      // a click outside closes the menu (by the event's path: a control inside may have been redrawn by then)
       document.addEventListener("click", function (e) { if (acct && (e.composedPath ? e.composedPath() : [e.target]).indexOf(acct) < 0 && !acct.contains(e.target)) acct.open(false); });
       // Escape closes it and gives focus back to the button, only when it was open
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && acct && !menu.hidden) { acct.open(false); btn.focus(); } });
-      // focus moving to something else on the page closes it; switching apps (blur, a hidden tab) never does,
-      // so the code screen is still there after fetching the code from Mail
+      // focus moving to something else on the page closes it; switching apps (blur, a hidden tab) never does
       acct.addEventListener("focusout", function (e) { var t = e.relatedTarget; if (t && t.nodeType === 1 && !acct.contains(t)) acct.open(false); });
       menu.addEventListener("click", function (e) {
         var b = e.target.closest && e.target.closest("button");
@@ -1006,29 +1028,48 @@
     if (shown === acctShown) return;
     acctShown = shown;
     var btn = acct.querySelector(".bm-acct-btn"), menu = acct.querySelector(".bm-acct-menu");
-    if (acctSignIn) { acctSignIn.destroy(); acctSignIn = null; }
     acct.classList.toggle("in", !!user);
+    acct.open(false);
     if (user) {
       var email = user.email || "";
+      acct.classList.remove("bm-acct-foot");
+      if (acct.parentNode !== document.body) document.body.appendChild(acct);
       btn.textContent = (email.charAt(0) || "?").toUpperCase();
       btn.setAttribute("aria-label", "Account menu");
+      btn.removeAttribute("aria-haspopup"); btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", "bm-acct-menu");
       menu.innerHTML = '<div class="bm-acct-who"></div>' + (HABITS && !STAGING ? "" : '<a class="bm-acct-link" href="/profile/">Your profile</a>') +
         '<button type="button" class="bm-acct-out" data-act="out">Sign out</button>';
       menu.querySelector(".bm-acct-who").textContent = email ? "Signed in as " + email : "Signed in";
+      if (signSheet && signSheet.sh) signSheet.sh.close();   // signed in some other way (another tab) while it was open
     } else {
       btn.textContent = "sign in";
-      btn.removeAttribute("aria-label");
+      btn.removeAttribute("aria-label"); btn.removeAttribute("aria-expanded"); btn.removeAttribute("aria-controls"); btn.setAttribute("aria-haspopup", "dialog");
       menu.innerHTML = "";
-      acctSignIn = mountSignIn(menu, { context: "menu", note: HABITS ? "Sign in to use Habits." : "Sign in to see and save results to your profile." });
+      // Habits has no footer: there it stays in its app header's corner
+      if (!acct.classList.contains("bm-acct-foot") && (HABITS || !window.BMAcctPlace || !window.BMAcctPlace(acct))) document.body.appendChild(acct);
+      signinMod().catch(function () {});                 // here before the tap, so the sheet opens at once
     }
-    if (tapped && !user) acct.open(true);                // tapped before this file was here
+    if (tapped && !user) openSignIn();                   // tapped before this file was here
   }
 
   // ---------- toast ----------
   var toastEl = null, toastT = 0;
+  // An open sheet is modal: what is outside it is behind it, and isn't read out. So the toast goes in the sheet, over it
+  // (a popover, where the browser has them), above its top edge as far as the screen allows; when the sheet closes, back out.
+  function toastIn(home) {
+    var sheet = home !== document.body, pop = sheet && !!toastEl.showPopover;
+    if (toastEl.parentNode !== home) {
+      toastEl.classList.remove("on"); toastEl.removeAttribute("popover"); home.appendChild(toastEl);
+      if (pop) { toastEl.setAttribute("popover", "manual"); toastEl.showPopover(); }
+      if (sheet) home.addEventListener("close", function () { if (toastEl.parentNode === home) { var on = toastEl.classList.contains("on"); toastIn(document.body); toastEl.classList.toggle("on", on); } }, { once: true });
+      toastEl.offsetWidth;                               // in its place before it comes up, so it rises there too
+    }
+    toastEl.style.bottom = pop ? innerHeight - Math.max(home.offsetTop - 12, toastEl.offsetHeight + 8) + "px" : "";
+  }
   function toast(msg) {
-    if (!toastEl) { toastEl = el("div", "bm-toast ph-no-capture"); toastEl.setAttribute("role", "status"); document.body.appendChild(toastEl); }
+    if (!toastEl) { toastEl = el("div", "bm-toast ph-no-capture"); toastEl.setAttribute("role", "status"); }
     toastEl.textContent = msg;
+    toastIn(Array.prototype.slice.call(document.querySelectorAll("dialog[open]:not(.mb-out)")).pop() || document.body);
     toastEl.classList.add("on");
     clearTimeout(toastT);
     toastT = setTimeout(function () { toastEl.classList.remove("on"); }, 4200);

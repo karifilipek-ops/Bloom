@@ -88,6 +88,8 @@ window.BM_WEIGHT_COPY = {
   updated: "Weigh-in updated.",
   replaces: function (w) { return "You already have " + w + " for this date. Saving replaces it."; },
   enterWeight: "Enter a weight.",
+  slideHint: "Slide, or tap the number to type.",   // under the weight ruler, before a weight is set
+  setWeight: "Set your weight first.",              // Save without one
   futureDate: "That date is in the future.",
   saveFailed: "Couldn’t save just now. Try again.",
   // the database refused the value or the date (BMMembers.errText picks these; a lost connection keeps the message above)

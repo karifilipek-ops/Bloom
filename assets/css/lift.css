@@ -11,6 +11,11 @@
 body[data-view="workout"] .lift-legal { display: none; }
 body[data-view="setup"] .lift-legal { margin-top: calc(-1 * (94px + var(--safe-b))); padding-bottom: calc(110px + var(--safe-b)); }
 body.resting .lift-legal { padding-bottom: calc(var(--tab-h) + var(--safe-b) + 100px); }
+/* signed out: the "sign in" button stands above those links, in the same reserved space (layout.js BMAcctPlace) */
+.lift-page .bm-acct-foot { margin: calc(-1 * (var(--tab-h) + var(--safe-b) - 4px)) auto 12px; }
+body.lift-page[data-view="setup"] .bm-acct-foot { margin-top: calc(-1 * (78px + var(--safe-b))); }
+body.lift-page[data-view="workout"] .bm-acct-foot { display: none; }
+body.lift-page .bm-acct-foot + .lift-legal { margin-top: 0; }
 .lift {
   width: 100%; max-width: 560px; margin: 0 auto; padding: 14px 16px calc(var(--tab-h) + var(--safe-b) + 28px);
   font-variant-numeric: tabular-nums;

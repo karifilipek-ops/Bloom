@@ -19,26 +19,37 @@
   //   assets/js/members.js  early() fallback for pages that load it before this file
   //   habits/demo/index.html, api/_lib/habits.mjs PRODUCTION_HOSTS (these two also list the legacy trainbloom.com)
   window.BM_PUBLIC_HOST = /^((www\.)?bodymath\.io|trainbloom-calculators\.vercel\.app)$/.test(location.hostname);
+  // The shared test site (a vercel.app address) shows what bodymath.io shows: Habits, photos, measurements, XP and Learn
+  // stay out of sight, so what Tony reviews there is what would go live. To work on one of those, open the site once with
+  // ?unlaunched=1 (kept in that browser; ?unlaunched=0 ends it), or go straight to its own page. Local copies show everything.
+  window.BM_UNLAUNCHED = (function () {
+    if (window.BM_PUBLIC_HOST) return undefined;           // the live site has its own switches
+    if (!/\.vercel\.app$/.test(location.hostname) || /^\/(habits|progress-photos|body-measurements|learn|lab|tools)\//.test(location.pathname)) return true;
+    try {
+      var q = /[?&]unlaunched=([01])/.exec(location.search);
+      if (q) { if (q[1] === "1") localStorage.setItem("bm.unlaunched", "1"); else localStorage.removeItem("bm.unlaunched"); }
+      return localStorage.getItem("bm.unlaunched") === "1";
+    } catch (e) { return false; }
+  })();
   try { localStorage.removeItem("bm.accounts"); } catch (e) {}   // clears an override left by an older version
   // Off the public hosts the member UI stays available; auth.js then uses the staging database when this host has
   // one (/api/habits/env), and otherwise turns accounts off (bm:auth-ready below undoes the early UI).
   window.BM_ACCOUNTS_ON = ACCOUNTS_LIVE || !window.BM_PUBLIC_HOST;
   // XP toasts after a save on the weight, profile and calculator pages ("+10 XP · Weight logged"): false keeps them off
-  // on the live site; the test site always has them. Flipped to true in the Habits launch deploy. No URL override.
+  // on the live site; the test site has them with ?unlaunched=1. Flipped to true in the Habits launch deploy. No URL override.
   var XP_LIVE = false;
-  window.BM_XP_ON = XP_LIVE || !window.BM_PUBLIC_HOST;
+  window.BM_XP_ON = XP_LIVE || window.BM_UNLAUNCHED === true;
 
   // ===================== LAUNCH SWITCH (Learn: Muscle Map) =====================================================
   // false: /learn/ and /learn/muscle-map/ only work on Vercel preview links and local copies. On bodymath.io they
   //        just say "not available yet" (no override), and nothing links to them: no menu entry, no tool listing,
   //        no sitemap entry. Flip to true only when Tony approves the public launch (see learn/README.md).
   var LEARN_LIVE = false;
-  window.BM_LEARN_ON = LEARN_LIVE || !window.BM_PUBLIC_HOST;
+  window.BM_LEARN_ON = LEARN_LIVE || window.BM_UNLAUNCHED === true;
   // ==============================================================================================================
 
-  // Members beta: a member who was just on a member screen in this tab gets the member chrome (no Calculators menu,
-  // no footer) from the first frame, so moving between Profile, Weight, Habits and Calculators never shows the public
-  // header or footer in between. members.js draws the tab bar at once and confirms (or undoes) this when sign-in is known.
+  // Members beta: a member who was just on a member screen in this tab gets the member chrome (no Calculators menu)
+  // from the first frame, so moving between Profile, Weight, Habits and Calculators never shows the public header in between. members.js draws the tab bar at once and confirms (or undoes) this when sign-in is known.
   (function () {
     if (!window.BM_ACCOUNTS_ON) return;
     try {
@@ -197,25 +208,6 @@
   // Anything marked data-guests (a Coming soon teaser for a tool testers already have) is hidden while accounts are on,
   // so a tester sees one entry per tool. 
   if (window.BM_ACCOUNTS_ON) Array.prototype.forEach.call(document.querySelectorAll("[data-guests]"), function (el) { el.hidden = true; });
-
-  // The "sign in" button, top right, from the first frame. auth.js draws it, but auth.js arrives after the page has: the
-  // button used to vanish and pop back in on every page change. Drawn here only when it's certain (the live site, accounts
-  // on, nobody signed in on this browser); auth.js takes this same element over (renderAccount) and fills its menu, and
-  // opens it then if it was tapped first. Its look before auth.css is in day.css, so only pages with the sky.
-  if (window.BM_ACCOUNTS_ON && window.BM_PUBLIC_HOST && !HABITS_PAGE && !/^\/(lab|tools)\//.test(location.pathname) &&
-      document.body && document.getElementById("sky") && !sessionHint() && !document.querySelector(".bm-acct")) {
-    var pill = document.createElement("div");
-    pill.className = "bm-acct ph-no-capture"; pill.setAttribute("data-early", "");
-    var pTpl = document.createElement("template");           // a <template>, as for the header below
-    pTpl.innerHTML = '<button type="button" class="bm-acct-btn" aria-expanded="false" aria-controls="bm-acct-menu">sign in</button><div class="bm-acct-menu" id="bm-acct-menu" hidden></div>';
-    pill.appendChild(pTpl.content);
-    pill.firstChild.onclick = function () { pill.setAttribute("data-tapped", ""); };
-    document.body.appendChild(pill);
-    var dropPill = function () { if (pill.hasAttribute("data-early") && pill.parentNode) pill.parentNode.removeChild(pill); };
-    // no sign-in after all (accounts off, or auth.js didn't load): never a button that does nothing
-    document.addEventListener("bm:auth-ready", function () { if (!(window.BMAuth && window.BMAuth.enabled)) dropPill(); }, { once: true });
-    document.addEventListener("error", function (e) { if (e.target && e.target.tagName === "SCRIPT" && /\/auth\.js$/.test(e.target.src)) dropPill(); }, true);
-  }
 
   var here = location.pathname.replace(/index\.html$/, "");
   if (here.slice(-1) !== "/") here += "/";
@@ -1424,12 +1416,41 @@
       return n;
     };
     var legalFooter = document.querySelector("body > footer.site-footer");
+    if (legalFooter) legalFooter.style.setProperty("--foot", "foot-" + (location.pathname.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"));   // members.css: its own layer between member screens
     if (legalFooter && !legalFooter.querySelector(".bm-legal")) {
       Array.prototype.forEach.call(legalFooter.querySelectorAll(".by-legal"), function (el) { el.parentNode.removeChild(el); });
       legalFooter.appendChild(legalNav(FOOTER_LEGAL === "B" ? "bm-legal bm-legal-b" : "bm-legal"));
     }
     var liftTabs = document.querySelector("body.lift-page > nav.tabbar");
     if (liftTabs && !document.querySelector(".lift-legal")) liftTabs.parentNode.insertBefore(legalNav("bm-legal lift-legal"), liftTabs);
+  }
+
+  // The "sign in" button: centred under Tiny and his credit, above the legal links (the Workout tracker hides the shared
+  // footer, so there it sits above its own legal links). auth.js puts its button in the same place with this.
+  window.BMAcctPlace = function (el) {
+    var foot = document.querySelector("body > footer.site-footer"), legal = document.querySelector(".lift-legal") || (foot && foot.querySelector("nav.bm-legal"));
+    if (!legal && !foot) return false;
+    el.classList.add("bm-acct-foot");
+    if (legal) legal.parentNode.insertBefore(el, legal); else foot.appendChild(el);
+    return true;
+  };
+  // It is there from the first frame. auth.js draws it, but auth.js arrives after the page has, and the legal links would
+  // move down as it did. Drawn here only when it's certain (the live site, accounts on, nobody signed in on this
+  // browser); auth.js takes this same element over (renderAccount), and opens the sign-in sheet then if it was tapped
+  // first. Its look is in site.css, which every page has.
+  if (window.BM_ACCOUNTS_ON && window.BM_PUBLIC_HOST && !HABITS_PAGE && !/^\/(lab|tools)\//.test(location.pathname) &&
+      document.body && !sessionHint() && !document.querySelector(".bm-acct")) {
+    var pill = document.createElement("div");
+    pill.className = "bm-acct ph-no-capture"; pill.setAttribute("data-early", "");
+    var pTpl = document.createElement("template");           // a <template>, as for the header above
+    pTpl.innerHTML = '<button type="button" class="bm-acct-btn" aria-haspopup="dialog">sign in</button>';
+    pill.appendChild(pTpl.content);
+    pill.firstChild.onclick = function () { pill.setAttribute("data-tapped", ""); };
+    window.BMAcctPlace(pill);
+    var dropPill = function () { if (pill.hasAttribute("data-early") && pill.parentNode) pill.parentNode.removeChild(pill); };
+    // no sign-in after all (accounts off, or auth.js didn't load): never a button that does nothing
+    document.addEventListener("bm:auth-ready", function () { if (!(window.BMAuth && window.BMAuth.enabled)) dropPill(); }, { once: true });
+    document.addEventListener("error", function (e) { if (e.target && e.target.tagName === "SCRIPT" && /\/auth\.js$/.test(e.target.src)) dropPill(); }, true);
   }
 
   // Header banners (calculator pages and the home page): star dots that each drift on their own
@@ -1488,6 +1509,9 @@
       // A member back in this tab (its member shell: html.mb-pre) sees the page at once, as members.js's early() asks:
       // the member chrome and the last view are already there. Everyone else gets the fade-in below.
       if (document.documentElement.classList.contains("mb-pre")) return plainShow();
+      // The trip between the home page and a tool (handoff.js, html.bm-a) is the entrance: when the scripts were slow this
+      // runs before the page's first frame, and a second entrance under the trip left every piece 16px off when it ended.
+      if (document.documentElement.classList.contains("bm-a")) return plainShow();
       var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
       var seq = [], vh = window.innerHeight;
       var add = function (el, d) { if (el && el.getBoundingClientRect().top < vh) seq.push([el, d]); };

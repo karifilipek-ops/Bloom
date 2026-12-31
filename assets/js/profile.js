@@ -213,7 +213,7 @@
         readSaved(c),
         P.loadProfile(A), S.open(A)
       ]);
-    }).then(function (res) {
+    }).then(function (res) { return new Promise(function (ok) { M.whenStill(function () { ok(res); }); }); }).then(function (res) {
       if (res[0].error) throw res[0].error;
       if (!A.user() || A.user().id !== uid) { var x = new Error("stale"); x.stale = true; throw x; }   // answered after a sign-out or switch: dropped
       data = { rows: res[0].data || [] }; data.full = data.rows.length >= SAVED_CAP; prof = res[1]; state = "ready";
@@ -317,7 +317,7 @@
   // with a trend, today's confirmation names the scale weight.
   function weightCard() {
     var tr = trendNow(), today = S.find(P.todayISO()), n = S.entries.length;
-    var h = '<section class="mb-card mb-main mb-wcard" id="mb-wcard" data-hl="s:weight">';
+    var h = '<section class="mb-card mb-wcard" id="mb-wcard" data-hl="s:weight">';
     if (tr) {
       var pw = tr.perWeek, pace = tr.stale ? "—" : pw == null ? "Pace after a week of weigh-ins" : (Math.abs(pw) < 0.05 ? "Steady" : (pw < 0 ? "-" : "+") + one(Math.abs(pw)) + " " + tr.unit + " / week");
       h += '<div class="mb-kline"><h2 class="mb-k">Weight trend</h2><a href="/trending-weight-tracker/" data-grow="1">30 days &rsaquo;</a></div>' +
@@ -607,7 +607,7 @@
       '<a class="mb-row" href="/trending-weight-tracker/?view=logbook">' + M.lic("book", 26) + '<span class="mb-rl">Weight log &amp; export</span>' + I.chev + "</a>" +
       BE.settingsRows({ A: A }) +
       // Photos on: withdraw photo consent (BMPhotos.withdrawConsent when the photo module is on this page, else its page)
-      (A.photos ? '<a class="mb-row" href="/progress-photos/" data-act="photo-withdraw">' + M.lic("camera", 26) + '<span class="mb-rl">Withdraw photo consent</span>' + I.chev + "</a>" : "") +
+      (A.photos && window.BM_UNLAUNCHED !== false ? '<a class="mb-row" href="/progress-photos/" data-act="photo-withdraw">' + M.lic("camera", 26) + '<span class="mb-rl">Withdraw photo consent</span>' + I.chev + "</a>" : "") +
       // health data consent (X6's string, C34): only with X6's BMAuth functions, and only while consent is on
       (hcSupported() && hc.uid === uidNow() && hc.on === true ? '<button type="button" class="mb-row" data-act="hc-withdraw">' + M.lic("heart", 26) + '<span class="mb-rl">Health data consent: On &middot; Withdraw</span>' + I.chev + "</button>" : "") +
       '<a class="mb-row" href="/profile/?view=privacy">' + M.lic("lock", 26) + '<span class="mb-rl">Privacy &amp; support</span>' + I.chev + "</a></div>" +
@@ -648,7 +648,7 @@
     var el = root.querySelector(".mb-setav"); if (!el || !window.BMCharacters) return;
     try { window.BMCharacters.mount(el, window.BMCharacters.normalize(prof.character || {}), { height: 88, expression: "neutral" }); } catch (e) {}   // 88: Tiny's art height, so it is drawn at a whole-pixel scale on every screen (64 gave 88 px on 1x screens, 44 px on 2x)
   }
-  // The legal pages, from assets/js/legal.js (members don't see the site footer, so they are here). Under the
+  // The legal pages, from assets/js/legal.js (the footer leaves its own three out while these are on the screen: members.css). Under the
   // Download my data row; X6 adds the health-data consent row to the same list.
   var LEGAL_ROWS = [["PRIVACY_URL", "Privacy policy"], ["HEALTH_DATA_URL", "Health data policy"], ["TERMS_URL", "Terms"]];
   var LEGAL_DEFAULT = { PRIVACY_URL: "/privacy/", HEALTH_DATA_URL: "/consumer-health-data/", TERMS_URL: "/terms/" };   // if legal.js didn't load
@@ -656,7 +656,7 @@
   // What the account keeps, as the code stores it today (interim: X6 rewrites this from docs/data-inventory.md).
   function keptCopy() {
     return "Your account keeps your saved results (the numbers you entered, the result and its date), weigh-ins with their notes and tags, your goals and weight units, and your name and character." +
-      (A.photos ? " Measurements and progress photos, if you use them, with their dates." : "") +
+      (A.photos && window.BM_UNLAUNCHED !== false ? " Measurements and progress photos, if you use them, with their dates." : "") +
       " If you use Habits, it keeps your habits, check-ins and XP.";
   }
   function privacyView() {
@@ -669,7 +669,7 @@
       '<a class="mb-row" href="/profile/?view=results">' + M.lic("save", 26) + '<span class="mb-rl">Review saved results</span>' + I.chev + "</a>" +
       '<a class="mb-row" href="/profile/?view=settings">' + M.lic("gear", 26) + '<span class="mb-rl">Account settings</span>' + I.chev + "</a>" +
       '<button type="button" class="mb-row" data-act="export">' + M.lic("download", 26) + '<span class="mb-rl">' + EXPORT_COPY.row + "</span>" + I.chev + "</button>" +
-      (A.photos ? '<a class="mb-row" href="/progress-photos/#pp-zip">' + M.lic("download", 26) + '<span class="mb-rl">Download all photos</span>' + I.chev + '</a>' : '') +
+      (A.photos && window.BM_UNLAUNCHED !== false ? '<a class="mb-row" href="/progress-photos/#pp-zip">' + M.lic("download", 26) + '<span class="mb-rl">Download all photos</span>' + I.chev + '</a>' : '') +
       LEGAL_ROWS.map(function (r) { return '<a class="mb-row" data-legal href="' + esc(legal()[r[0]]) + '">' + M.lic("lock", 26) + '<span class="mb-rl">' + r[1] + "</span>" + I.chev + "</a>"; }).join("") + "</div>" +
       '<p class="mb-foot" id="pf-export-status" role="status"></p><p class="mb-err" id="pf-export-err" role="alert" hidden></p>' +
       '<p class="mb-foot">Need help? <a href="mailto:anthony@trainbloom.com" style="color:inherit">Contact Bodymath</a></p>';

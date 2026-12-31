@@ -10,7 +10,7 @@
 // loads no line-icons.js), gives both Download rows the download icon, Withdraw photo consent the camera and Health
 // data consent the heart, so the Settings list has one lock (Privacy & support).
 // Colour: an inline tool icon takes its context's colour (currentColor) unless it stands for a tool. Every icon checked
-// here is Dusk Ink (#4d5170), and one drawn inside a coloured badge outside these places keeps the badge's colour
+// here is Dusk Ink (#4d5170), except in Your stats, a dark panel, where it is #cfc8f5 (Tony, Dec 30), and one drawn inside a coloured badge outside these places keeps the badge's colour
 // (Habits, P12 follow-up: a shared Dusk Ink rule had turned its Move badge icon Dusk Ink).
 // Before P12 the rows drew 8x8 and 12x12 pixel glyphs (profile.js STAT_IC, PEN_IC, GOAL_IC, BOOK_IC, SAVE_IC,
 // body-entry.js CAMERA and RULER, members.js ICON.weight, lock and gear) and Your stats came first.
@@ -55,7 +55,7 @@ function survey([scopes, fileMap]) {
       const r = ic.getBoundingClientRect();
       if (ic.tagName.toLowerCase() === "img") return out.rows.push({ label, kind: "img", src: ic.getAttribute("src"), alt: ic.getAttribute("alt"), w: r.width });
       const name = ic.getAttribute("data-ic");
-      out.rows.push({ label, kind: "svg", name, col: getComputedStyle(ic).color, cls: ic.getAttribute("class") || "", box: ic.getAttribute("viewBox"), hidden: ic.getAttribute("aria-hidden"), w: r.width,
+      out.rows.push({ label, kind: "svg", name, col: getComputedStyle(ic).color, dark: !!row.closest(".pf-statlist"), cls: ic.getAttribute("class") || "", box: ic.getAttribute("viewBox"), hidden: ic.getAttribute("aria-hidden"), w: r.width,
         same: window.BMLineIcons ? !!(name && window.BMLineIcons[name] && ic.innerHTML === norm(window.BMLineIcons[name]))
           : !!(name && fileMap[name] && geom(ic) !== "" && geom(ic) === geomOf(fileMap[name])) });
     }));
@@ -102,7 +102,8 @@ function survey([scopes, fileMap]) {
         } else if (row.kind === "svg") {
           ok(/\bmb-lic\b/.test(row.cls) && !!row.name && row.box === "0 0 992 992" && row.hidden === "true" && row.same,
             tag + "an inline tool icon (data-ic " + row.name + ", viewBox " + row.box + ", class " + row.cls + ", aria-hidden " + row.hidden + ", art matches the map: " + row.same + ")");
-          ok(row.col === "rgb(77, 81, 112)", tag + "drawn in Dusk Ink #4d5170 (" + row.col + ")");
+          if (row.dark) ok(row.col === "rgb(207, 200, 245)", tag + "on the dark panel, drawn in its light lavender #cfc8f5 (" + row.col + ")");
+          else ok(row.col === "rgb(77, 81, 112)", tag + "drawn in Dusk Ink #4d5170 (" + row.col + ")");
           if (row.name) files.add(row.name);
         } else ok(false, tag + "has an icon");
       }

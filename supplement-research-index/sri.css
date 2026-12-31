@@ -4,6 +4,7 @@
  color:var(--ink);font:400 100%/1.1 VT323,monospace;background:var(--sky);font-synthesis:none;
 }
 *{box-sizing:border-box}
+:where(*){touch-action:manipulation} /* a double tap never zooms, a pinch still does: as in site.css */
 [hidden]{display:none!important}
 body,h1,h2,p{margin:0}
 body{min-height:100svh;-webkit-tap-highlight-color:transparent}

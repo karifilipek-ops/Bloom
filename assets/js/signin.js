@@ -50,6 +50,7 @@
       if (IN_APP && em.step === 1) h += '<p class="bm-si-note">' + esc(SI.inApp()) + "</p>";   // at step 2 the code is what matters
       else if (m.o.note) h += '<p class="bm-si-note">' + esc(m.o.note) + "</p>";
       if (!IN_APP) h += '<button type="button" class="bm-google' + (m.o.context === "save" ? " bm-google-wide" : "") + '" data-si="google">' + G_LOGO + "<span>Continue with Google</span></button>" +
+        (m.failed ? '<p class="bm-si-err" data-si-err="google" role="alert">' + esc(m.failed) + "</p>" : "") +
         '<button type="button" class="bm-si-alt" data-si="open" aria-expanded="' + open + '" aria-controls="' + id + '-f">Continue with email</button>';
       if (open) {
         var err = em.error ? ' aria-invalid="true"' : "";
@@ -84,7 +85,33 @@
       if (any && !siTick) siTick = setInterval(siTimers, 1000);
       if (!any && siTick) { clearInterval(siTick); siTick = 0; }
     }
+    // In a sheet, a change of step (or an error line) never makes it jump: the sheet grows or shrinks to its new height and
+    // what is new fades in. inSheet(m) is the open sheet this component sits in, or null.
+    function inSheet(m) { return m.root.closest ? m.root.closest("dialog.mb-sheet[open]") : null; }
+    function calm() { return !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); }
+    function siGrow(m, d, from) {
+      if (m.grow) { m.grow.cancel(); m.grow = null; }
+      var to = d.offsetHeight, form = m.body.querySelector(".bm-si-form"), view = form ? em.step : 0, same = m.view === view;
+      m.view = view;
+      if (calm() || !d.animate) return;
+      if (Math.abs(to - from) > 1) m.grow = d.animate([{ height: from + "px", overflow: "hidden" }, { height: to + "px", overflow: "hidden" }], { duration: 300, easing: "cubic-bezier(.22, 1, .36, 1)" });
+      if (form && !same) form.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: "ease-out" });
+    }
+    // With the phone's keyboard up the sheet stands on top of it, no taller than what is left, its field and button in view.
+    function siKeys(m) {
+      var vv = window.visualViewport, d = inSheet(m); if (!vv || !d) return;
+      var keys = vv.scale > 1.01 ? 0 : innerHeight - vv.height - vv.offsetTop, up = keys > 60;   // less is a browser bar, not a keyboard
+      d.style.bottom = up ? Math.round(keys) + "px" : ""; d.style.maxHeight = up ? Math.round(vv.height - 14) + "px" : "";
+      var f = up && m.body.querySelector(".bm-si-form"); if (!f || !f.contains(document.activeElement)) return;
+      var over = f.getBoundingClientRect().bottom - f.getBoundingClientRect().top + f.offsetTop + 14 - d.clientHeight;
+      if (over > d.scrollTop) d.scrollTop = over;
+    }
     function siRender(m) {
+      var sheet = inSheet(m), high = sheet ? sheet.offsetHeight : 0;
+      siDraw(m);
+      if (sheet) { siGrow(m, sheet, high); siKeys(m); }
+    }
+    function siDraw(m) {
       var a = document.activeElement, key = null, sel = null;
       if (a && m.body.contains(a)) { key = a.getAttribute("data-si") || a.name || null; try { sel = [a.selectionStart, a.selectionEnd]; } catch (e) {} }
       // through a <template> (the same nodes as innerHTML): in Chrome 153, a div's innerHTML holding the Google SVG ended
@@ -137,7 +164,7 @@
       });
     }
     function mount(root, o) {                              // root: the .bm-signin element auth.js already placed
-      var m = { id: ++siSeq, o: o || {}, root: root, focus: null };
+      var m = { id: ++siSeq, o: o || {}, root: root, focus: null, failed: "" };   // failed: why Google didn't start
       m.body = el("div", "bm-si-body"); m.status = el("p", "sr-only"); m.status.setAttribute("role", "status");
       m.root.appendChild(m.body); m.root.appendChild(m.status);
       m.root.addEventListener("click", function (e) {
@@ -146,7 +173,17 @@
         e.preventDefault();                                 // a card's component sits inside the calculator form
         var act = b.getAttribute("data-si");
         if (b.getAttribute("aria-disabled") === "true") return;
-        if (act === "google") { if (m.o.onStart) m.o.onStart("google"); googleSignIn(); }
+        if (m.failed || act === "google" && em.error) {     // the next try: what the last one said goes
+          m.failed = ""; if (act === "google") em.error = "";
+          siAll();
+        }
+        if (act === "google") {
+          if (m.o.onStart) m.o.onStart("google");
+          googleSignIn(function (msg) {                     // it didn't start: said under its button (closed since then: a toast)
+            if (mounts.indexOf(m) < 0 || !m.root.isConnected) return h.toast(msg);
+            m.failed = msg; siRender(m);
+          });
+        }
         if (act === "open") { em.open = !em.open || IN_APP; if (em.step === 2) em.open = true; m.focus = em.open ? "email" : "open"; siAll(); }
         if (act === "send") siSend(m, em.draft);
         if (act === "verify") siVerify(m);
@@ -159,7 +196,7 @@
         if (t.name === "email") em.draft = t.value;
         else if (t.name === "code") { var d = t.value.replace(/\D/g, "").slice(0, 10); if (d !== t.value) t.value = d; em.code = d; }
         else return;
-        if (em.error) { em.error = ""; mounts.forEach(function (x) { var p = x.body.querySelector(".bm-si-err"); if (p) p.textContent = ""; var i = x.body.querySelector(".bm-si-input"); if (i) i.removeAttribute("aria-invalid"); }); }
+        if (em.error) { em.error = ""; mounts.forEach(function (x) { var p = x.body.querySelector(".bm-si-form .bm-si-err"); if (p) p.textContent = ""; var i = x.body.querySelector(".bm-si-input"); if (i) i.removeAttribute("aria-invalid"); }); }
         siTimers();
         // 6 digits typed, pasted or AutoFilled: verify straight away, once (siVerify ignores a call while em.busy);
         // the Verify button stays for longer codes and as the fallback.
@@ -173,8 +210,11 @@
       });
       mounts.push(m);
       legalReady();
-      siRender(m);
-      return { destroy: function () { mounts = mounts.filter(function (x) { return x !== m; }); if (m.root.parentNode) m.root.parentNode.removeChild(m.root); siTimers(); } };
+      siDraw(m);
+      m.view = m.body.querySelector(".bm-si-form") ? em.step : 0;
+      var keys = function () { siKeys(m); }, vv = window.visualViewport;
+      if (vv && inSheet(m)) { vv.addEventListener("resize", keys); vv.addEventListener("scroll", keys); }
+      return { destroy: function () { if (vv) { vv.removeEventListener("resize", keys); vv.removeEventListener("scroll", keys); } mounts = mounts.filter(function (x) { return x !== m; }); if (m.root.parentNode) m.root.parentNode.removeChild(m.root); siTimers(); } };
     }
     // The sign-in sheet after Save while signed out (members beta). The result waits in bm.saveQueue. Closing the sheet
     // drops it only before sign-in started ('Maybe later', X or Escape at the email step); once a code was sent, closing
@@ -231,6 +271,7 @@
         });
       });
     }
+    legalReady();                                          // with this file, so a sheet opens with its legal line already in it
     return { mount: mount, step: function () { return em.step; }, saveSheet: saveSheet, confirmSignOut: confirmSignOut };
   };
 })();

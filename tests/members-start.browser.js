@@ -15,8 +15,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); let pass = 0, fail 
   await p.click("dialog.mb-sheet[open] .bm-google"); await sleep(3500);
   ok(await p.locator("dialog.mb-sheet[open] form").count() === 1 && /first|weigh/i.test(await p.textContent("dialog.mb-sheet[open]")), "signed in with no weigh-ins: lands in the first weigh-in sheet");
   ok(m.db.weight_log.length === 0, "the example's sample weigh-ins were not imported (" + m.db.weight_log.length + " rows)");
-  const stepper = await p.evaluate(() => { const b = document.querySelector("dialog.mb-sheet[open] .mb-step button"); return b ? b.getBoundingClientRect().height : 0; });
-  ok(stepper >= 56, "the larger weight stepper (" + stepper + " px buttons)");
+  const ruler = await p.evaluate(() => { const r = document.querySelector("dialog.mb-sheet[open] .mb-ruler [role=slider]"); return r ? [r.getBoundingClientRect().height, r.getAttribute("aria-valuetext")] : [0]; });
+  ok(ruler[0] >= 56 && /not set yet$/.test(ruler[1]), "the weight ruler, on a suggestion that doesn't count yet (" + ruler.join(" px, ") + ")");
   await p.click("dialog.mb-sheet[open] .mb-x"); await sleep(900);
   ok(!(await p.locator("dialog.mb-sheet[open]").count()) && m.db.weight_log.length === 0, "cancelling the first weigh-in: nothing saved, back on the tracker");
   ok(!m.errors.length, "no page errors " + m.errors.join("; "));

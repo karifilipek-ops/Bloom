@@ -108,6 +108,11 @@ async function tdeeResult(p, m) {
     const kept = await p.evaluate(() => { const f = document.querySelector("dialog.mb-sheet[open] form"); return f ? f.querySelector("input[name=w]").value : null; });
     ok(kept === "207.8", "the weigh-in sheet stays open with the entry (" + kept + ")");
     ok((await toastText(p)).includes(DECLINED), "the toast says: " + DECLINED);
+    // it was drawn behind the weigh-in sheet, which is modal: nobody saw it (Dec 2026)
+    const over = () => p.evaluate(() => { const e = document.querySelector(".bm-toast"), r = e.getBoundingClientRect(), d = document.querySelector("dialog[open]"); e.style.pointerEvents = "auto"; const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); e.style.pointerEvents = ""; return [e.classList.contains("on"), top === e, !d || d.contains(e), r.x >= 0 && r.right <= innerWidth && r.y >= 0 && r.bottom <= innerHeight].join(); });
+    ok(await over() === "true,true,true,true", "in front of the open sheet, whole, and part of it, so it is read out (" + await over() + ")");
+    await p.evaluate(() => { BMAuth.toast("One more."); }); await p.click("dialog.mb-sheet[open] [data-mb=close]"); await sleep(1000); ok(await over() === "true,true,true,true" && !(await p.$("dialog[open]")), "the sheet closed: it is still there, on the page (" + await over() + ")");
+    await p.locator("#mb-wcard [data-act=log]").first().click(); await p.waitForSelector("dialog.mb-sheet[open] form"); await sleep(700); await p.fill("dialog.mb-sheet[open] input[name=w]", "207.8");
     const err3 = await p.evaluate(() => { const e = document.querySelector("dialog.mb-sheet[open] .mb-err"); return e && !e.hidden ? e.textContent : ""; });
     ok(!err3 && !/connection/i.test(await p.innerText("dialog.mb-sheet[open]")), "no generic 'check your connection' error in the sheet (" + err3 + ")");
     await p.click("dialog.mb-sheet[open] button[type=submit]"); await sleep(1000);

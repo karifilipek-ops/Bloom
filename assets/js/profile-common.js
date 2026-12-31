@@ -133,20 +133,23 @@
   }
 
   // ---------- the animated character ----------
-  function avatar(el, spec, height) {
-    var C = window.BMCharacters, m = C.mount(el, spec, { height: height, expression: "neutral" });
+  // rest: the face it keeps between reactions ("neutral" unless asked). Happy eyes are already closed arcs, so a figure
+  // that rests happy doesn't blink.
+  function avatar(el, spec, height, rest) {
+    rest = rest || "neutral";
+    var C = window.BMCharacters, m = C.mount(el, spec, { height: height, expression: rest });
     var hold = null, holdUntil = 0, blinkT = 0, reduced = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
     function show(ex) { m.express(ex); el.setAttribute("data-expression", ex); }   // the attribute is for tests
-    function base() { show(hold && Date.now() < holdUntil ? hold : "neutral"); }
+    function base() { show(hold && Date.now() < holdUntil ? hold : rest); }
     function blink() {                                    // idle: a blink every few seconds
       clearTimeout(blinkT);
-      if (reduced) return;
+      if (reduced || rest === "happy") return;
       blinkT = setTimeout(function () {
         if (!(hold && Date.now() < holdUntil)) { show("blink"); setTimeout(base, 140); }
         blink();
       }, 2600 + Math.random() * 3400);
     }
-    el.setAttribute("data-expression", "neutral");
+    el.setAttribute("data-expression", rest);
     blink();
     // The same little idle bounce as the home page Tiny: every 520 ms he sits one art pixel lower, then back up.
     // One art pixel is a whole number of screen pixels, so the sprite stays crisp. Off for reduced motion.
@@ -163,7 +166,7 @@
     bounce();
     function flash(ex, ms) { hold = ex; holdUntil = Date.now() + ms; show(ex); setTimeout(function () { if (Date.now() >= holdUntil) { hold = null; base(); } }, ms + 20); }
     return {
-      set: function (s) { m = C.mount(el, s, { height: height, expression: "neutral" }); base(); },
+      set: function (s) { m = C.mount(el, s, { height: height, expression: rest }); base(); },
       happy: function () { flash("happy", 2200); },
       surprised: function () { flash("surprised", 2200); },
       effort: function (on) { if (on) { hold = "effort"; holdUntil = Date.now() + 60000; show("effort"); } else { hold = null; base(); } },

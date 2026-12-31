@@ -98,7 +98,8 @@ html body main .mb-page :is(h2, .mb-k, .mb-sec) { text-shadow: none; }
 .mb-row > svg[shape-rendering]:not(.mb-chev) { width: 24px; height: 24px; }
 /* The tool icon family drawn inline (BMMembers.lic, P12) takes its context's colour (currentColor), so a badge or a
    state can colour it. Where it stands for a tool (Profile and its Settings lists, the body-entry keys, home's My tools,
-   the header gear, the weigh-in date row) it is Dusk Ink at full opacity like every tool icon (DESIGN.md "Tool icons").
+   the header gear, the weigh-in date row) it is Dusk Ink at full opacity like every tool icon (DESIGN.md "Tool icons");
+   on Your stats' dark panel it is that panel's light lavender.
    Sized by its box: 26 px in a row (as the calculator icons in Saved results), 24 px on a key and in the header, 22 px
    beside a card title, 20 px after the profile name. */
 svg.mb-lic { flex: none; display: block; }
@@ -152,8 +153,8 @@ svg.mb-lic { flex: none; display: block; }
 /* Four equal cells, whatever the label: the tab is the whole cell (at least 48 px either way), its glyph (the tool icon
    family, 26 px box, Dusk Ink) sits in a 56 x 32 slot over a 17 px label. The selected tab is marked by shape, not
    colour alone: one Starlight Lavender indicator with a Midnight Ink edge (the selected range button's treatment) sits
-   behind its glyph, and its label turns Midnight Ink. A tap moves the indicator at once (180 ms), before the next page
-   is even asked for. The bar is opaque down through the home indicator (viewport-fit=cover on every member page). */
+   behind its glyph, and its label turns Midnight Ink. It travels with the screens, on their clock
+   (members.js, "one motion between the tabs"). The bar is opaque down through the home indicator (viewport-fit=cover on every member page). */
 .mb-tabs {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
   padding: 6px max(6px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px)) max(6px, env(safe-area-inset-left, 0px));
@@ -175,9 +176,8 @@ svg.mb-lic { flex: none; display: block; }
 .mb-tab:active .mb-tslot { transform: scale(.94); }                /* the press (80 ms) */
 .mb-pill {
   position: absolute; left: 0; top: 0; z-index: 0; width: 56px; height: 32px; border-radius: 10px; pointer-events: none;
-  background: #bcb2f6; box-shadow: inset 0 0 0 1.5px #1d1b2e; transform: translate(var(--mb-px, -200px), var(--mb-py, 0px));
+  view-transition-name: mb-pill; background: #bcb2f6; box-shadow: inset 0 0 0 1.5px #1d1b2e; transform: translate(var(--mb-px, -200px), var(--mb-py, 0px));
 }
-.mb-tabs.mb-glide .mb-pill { transition: transform 180ms cubic-bezier(.22, 1, .36, 1); }
 .mb-tabs a:focus-visible { outline: 3px solid var(--mb-ink); outline-offset: -3px; }
 @media (min-width: 720px) {
   .mb-tabs { grid-auto-columns: minmax(0, 150px); justify-content: center; }
@@ -187,10 +187,43 @@ svg.mb-lic { flex: none; display: block; }
 @supports (padding: max(0px)) {
   html.mb-on main.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 }
-/* between member screens the bar is one still layer: the indicator has already moved on the page being left */
+/* ---------- one motion between the tabs (members.js sets html.mb-go, --mb-way and the one duration and easing) ----------
+   The bar is three layers: the white bar and the tabs (glyphs, labels), both still, and the indicator gliding between
+   them, so it always passes behind the glyphs. Nothing moves until the new page is drawn (html.mb-hold). The old screen leaves and the new one follows it in from the side its tab is on, edge to edge on a phone, so
+   the two are never on top of each other. On a wide screen a whole-window push is a long way for a short trip: there
+   the old one clears first and the new one settles in from 56px. */
 ::view-transition-group(mb-tabs) { animation: none; z-index: 50; }
 ::view-transition-old(mb-tabs) { display: none; }
 ::view-transition-new(mb-tabs) { animation: none; }
+.mb-tab[data-tab="profile"] { view-transition-name: mb-t-profile; } .mb-tab[data-tab="weight"] { view-transition-name: mb-t-weight; }
+.mb-tab[data-tab="habits"] { view-transition-name: mb-t-habits; } .mb-tab[data-tab="calc"] { view-transition-name: mb-t-calc; }
+.mb-tab { view-transition-class: mb-t; }
+::view-transition-group(*.mb-t) { animation: none; z-index: 52; }
+::view-transition-old(*.mb-t), ::view-transition-old(mb-pill) { display: none; }
+::view-transition-new(*.mb-t) { animation: none; opacity: 1; }
+/* the indicator moves the way the screens do, by transform alone: the browser's own group move also carries a size, which an
+   iPhone runs apart from the screens, and the indicator fell behind them */
+::view-transition-group(mb-pill) { z-index: 51; animation: none; }
+::view-transition-new(mb-pill) { animation: mb-go-pill var(--mb-go-ms, 380ms) var(--mb-go-ease, cubic-bezier(.4, 0, .2, 1)) both; mix-blend-mode: normal; opacity: 1; }
+@keyframes mb-go-pill { from { transform: translateX(var(--mb-from, 0px)); } }
+html.mb-hold::view-transition-group(*), html.mb-hold::view-transition-old(*), html.mb-hold::view-transition-new(*) { animation-play-state: paused !important; }
+html.mb-on.mb-go::view-transition { pointer-events: none; }            /* taps reach the page underneath */
+html.mb-on.mb-go::view-transition-old(*.content) { animation: mb-go-out var(--mb-go-ms) var(--mb-go-ease) both; mix-blend-mode: normal; }
+html.mb-on.mb-go::view-transition-new(*.content) { animation: mb-go-in var(--mb-go-ms) var(--mb-go-ease) both; mix-blend-mode: normal; }
+html.mb-on.mb-go::view-transition-group(brand) { animation: none; z-index: 52; }
+html.mb-on.mb-go::view-transition-new(brand) { animation: mb-go-mark var(--mb-go-ms) var(--mb-go-ease) both; transform-origin: 0 0; }   /* home's larger wordmark and the header's: by transform, on the same clock */
+@keyframes mb-go-mark { from { transform: var(--mb-mark, none); } }
+html.mb-on.mb-go::view-transition-old(mb-head) { animation: bm-fade-out .18s ease both; mix-blend-mode: normal; }
+html.mb-on.mb-go::view-transition-new(mb-head):only-child { animation: bm-fade-in var(--mb-go-ms) var(--mb-go-ease) both; }      /* from home: only the Settings button is new */
+/* one of the two pages is scrolled: the header goes with its page */
+html.mb-on.mb-go.mb-go-y::view-transition-old(mb-head):only-child, html.mb-on.mb-go.mb-go-y::view-transition-old(brand):only-child { animation: mb-go-out var(--mb-go-ms) var(--mb-go-ease) both; opacity: 1; }
+@keyframes mb-go-out { to { transform: translateX(calc(var(--mb-way) * -100vw)); } }
+@keyframes mb-go-in { from { transform: translateX(calc(var(--mb-way) * 100vw)); } }
+@keyframes bm-fade-in { from { opacity: 0; } }
+@media (min-width: 720px) {
+  @keyframes mb-go-out { 40% { opacity: 0; } to { opacity: 0; transform: translateX(calc(var(--mb-way) * -56px)); } }
+  @keyframes mb-go-in { from { opacity: 0; transform: translateX(calc(var(--mb-way) * 56px)); } 30% { opacity: 0; } }
+}
 
 /* ---------- bottom sheets (log weight, help, details) ---------- */
 dialog.mb-sheet {
@@ -202,10 +235,11 @@ dialog.mb-sheet::backdrop { background: rgba(29, 27, 46, .34); }
 dialog.mb-sheet.mb-in { animation: mb-sheet-in 340ms cubic-bezier(.22, 1, .36, 1) both; }      /* the pace of Where Do You Rank's sheet, so a sheet is one thing across the site */
 dialog.mb-sheet.mb-in::backdrop { animation: mb-fade 260ms ease-out both; }
 dialog.mb-sheet.mb-out { animation: mb-sheet-out 240ms cubic-bezier(.5, 0, .8, .4) both; }
-dialog.mb-sheet.mb-out::backdrop { animation: mb-fade 240ms ease-out reverse both; }
+dialog.mb-sheet.mb-out::backdrop { animation: mb-unfade 240ms ease-in both; }   /* its own name: mb-fade reversed is the finished one, so the dimming snapped off */
 @keyframes mb-sheet-in { from { transform: translateY(100%); } to { transform: none; } }
 @keyframes mb-sheet-out { from { transform: none; } to { transform: translateY(100%); } }
 @keyframes mb-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mb-unfade { from { opacity: 1; } to { opacity: 0; } }
 .mb-grab { width: 58px; height: 5px; border-radius: 3px; background: #cfcfe0; margin: 0 auto 10px; }
 .mb-sheethead { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--mb-edge); }
 .mb-sheethead h2 { font-family: var(--vt-native); font-size: 28px; text-shadow: none; letter-spacing: .01em; margin: 0; font-weight: 400; }
@@ -222,20 +256,34 @@ dialog.mb-sheet.mb-out::backdrop { animation: mb-fade 240ms ease-out reverse bot
 .mb-wl { display: flex; align-items: center; justify-content: space-between; margin: 12px 0 10px; font-family: var(--vt-native); font-size: 24px; letter-spacing: .03em; }
 .mb-wl .mb-seg { width: 142px; }
 .mb-wl .mb-seg button { min-height: 40px; font-size: 20px; }
-.mb-step { display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid #6c7090; border-radius: 14px; background: #f8f8fd; }
-.mb-step button { width: 64px; height: 64px; flex: none; border: 0; border-radius: 10px; background: #e6e3fa; font-size: 34px; color: var(--mb-ink); cursor: pointer; font-family: var(--vt-native); }
-.mb-step label { flex: 1; display: flex; align-items: baseline; justify-content: center; gap: 6px; font-family: var(--vt-native); }
-.mb-step input { width: 100%; max-width: 150px; text-align: right; border: 0; border-radius: 0; box-shadow: none; background: none; font-family: var(--vt-native); font-size: 44px; color: var(--mb-ink); padding: 0; min-height: 0; height: auto; -moz-appearance: textfield; appearance: textfield; }
-html body .mb-step input:focus { box-shadow: none; border: 0; }
-.mb-step input::-webkit-outer-spin-button, .mb-step input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-.mb-step input:focus { outline: none; }
-.mb-step:focus-within { border-color: var(--mb-good); box-shadow: 0 0 0 3px #e6e3fa; }
-/* W11 (A3a): the two focus rings the members-wide :focus-visible rule can't give. The weigh-in number has no outline of its
-   own (its box lights up), so the box gets the Midnight Ink ring while the number is focused; a date input's own fields
-   take the focus, where Chromium stops matching :focus-visible on the input, so it gets the ring on :focus-within */
-html.mb-on .mb-step:has(input:focus),
+/* the weight ruler (members.js weightRuler; weigh-ruler.js draws and moves it): Where Do You Rank's night panel, 400 x 146 scaled to
+   the form's width. The top part is the number, and a text field for it lies over it, unseen until it has the keyboard; the
+   rest is the ruler. Zones are percentages of the panel: 62 of its 146 for the number (48px at the narrowest). */
+.mb-ruler {
+  position: relative; box-sizing: border-box; width: 100%; min-height: 48px; margin: 0 0 4px; border-radius: 14px; background: #201f37; color: #fcfbff; box-shadow: 0 4px 0 #9286da; isolation: isolate;
+  font: 400 16px/1 var(--vt-native); letter-spacing: normal; text-transform: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+.mb-ruler > svg { display: block; width: 100%; height: auto; aspect-ratio: 400 / 146; pointer-events: none; }
+.mb-ruler [role="slider"], .mb-ruler .dial-feel { position: absolute; left: 0; right: 0; top: max(48px, 42.5%); bottom: 0; border-radius: 0 0 14px 14px; cursor: grab; touch-action: pan-y pinch-zoom; -webkit-tap-highlight-color: transparent; }
+.mb-ruler [role="slider"]:active { cursor: grabbing; }
+html body .mb-ruler.mb-ruler input.bm-num {
+  -webkit-appearance: none; appearance: none; box-sizing: border-box; width: 100%; height: 48px; min-width: 0; min-height: 48px; margin: 0; padding: 0; border: 0; border-radius: 8px; background: #201f37; color: #fcfbff; caret-color: #83e5f6; box-shadow: none;
+  font: 400 44px/48px var(--vt-native); letter-spacing: 0; text-align: center; -webkit-user-select: text; user-select: text;
+}
+html body .mb-ruler.mb-ruled input.bm-num { position: absolute; left: 22%; top: 0; width: 56%; height: max(48px, 42.5%); text-align: left; cursor: text; }
+html body .mb-ruler.mb-ruled:not(.is-typing) input.bm-num { opacity: 0; }
+html body .mb-ruler.is-typing input.bm-num { min-height: 0; border-radius: 6px; }      /* its place and size come from weigh-ruler.js: exactly over the number it stands for */
+html body .mb-ruler.is-typing input.bm-num[aria-invalid="true"] { color: #ff9385; }
+.mb-ruler input.bm-num::placeholder { color: #77779c; opacity: 1; }
+.mb-ruler input.bm-num::selection { background: #83e5f6; color: #1d1d36; }
+/* on the night panel the ring is the ruler's own cyan (11:1; Midnight Ink wouldn't show) */
+html body .mb-ruler.mb-ruler :is(input.bm-num, [role="slider"]):focus-visible { outline: 2px solid #83e5f6; outline-offset: -2px; }
+html body .mb-ruler.is-typing input.bm-num:focus { outline: 2px solid #83e5f6; outline-offset: 0; }
+@media (forced-colors: active) { .mb-ruler { forced-color-adjust: none; outline: 1px solid CanvasText; } }
+.mb-how { margin-top: 10px; }
+/* W11 (A3a): the focus ring the members-wide :focus-visible rule can't give: a date input's own fields take the focus, where
+   Chromium stops matching :focus-visible on the input, so it gets the ring on :focus-within */
 html.mb-on :is(.tracker, dialog.mb-sheet) input[type="date"]:focus-within { outline: 3px solid var(--mb-ink); outline-offset: 2px; }
-.mb-step .mb-u { font-size: 20px; color: var(--mb-muted); }
 .mb-nl { display: flex; justify-content: space-between; align-items: baseline; margin: 16px 0 8px; font-family: var(--vt-native); font-size: 24px; letter-spacing: .03em; }
 .mb-nl small { font-size: 18px; color: var(--mb-muted); letter-spacing: .04em; }
 .mb-note-in { width: 100%; min-height: 50px; padding: 12px 16px; border: 1px solid #c9cbe6; border-radius: 14px; font-family: var(--vt-native); font-size: 20px; letter-spacing: .03em; color: var(--mb-ink); background: #fff; }
@@ -246,22 +294,18 @@ html.mb-on :is(.tracker, dialog.mb-sheet) input[type="date"]:focus-within { outl
 
 @media (prefers-reduced-motion: reduce) {
   dialog.mb-sheet.mb-in, dialog.mb-sheet.mb-out, dialog.mb-sheet.mb-in::backdrop, dialog.mb-sheet.mb-out::backdrop { animation-duration: 1ms; }
-  .mb-tabs.mb-glide .mb-pill, .mb-tab .mb-tslot, .mb-tabs .mb-tab { transition: none !important; }
+  .mb-tab .mb-tslot, .mb-tabs .mb-tab { transition: none !important; }
   .mb-tab:active .mb-tslot { transform: none; }
 }
 @media (max-width: 360px) {
   .mb-big { font-size: 40px; }
   .mb-title { font-size: 33px; }
-  .mb-step button { width: 56px; height: 56px; }
-  .mb-step input { font-size: 40px; }
   .mb-btn { font-size: 20px; letter-spacing: .07em; }
 }
 
 /* ---------- Weight tab (mockups 8, 26-29) ---------- */
-.mb-help { width: 48px; height: 48px; border-radius: 50%; border: 1px solid #c9cbe6; background: #fff; font-family: var(--vt-native); font-size: 24px; color: var(--mb-ink); cursor: pointer; flex: none; }
 .wt-member .mb-loggedtop { margin: 0 0 18px; }
 .wt-member .mb-logfirst { margin: 0 0 22px; }
-html.mb-on .wt-member .pf-box.mb-wtcard { border: 1px solid var(--mb-ink); border-radius: 17px; box-shadow: 0 5px 0 var(--mb-lip); padding: 16px 18px 18px; margin: 0 0 22px; background: #fff; }
 html.mb-on .wt-member .mb-wtcard .wt-th { display: none; }
 html.mb-on .wt-member .mb-wtcard .wt-ranges { background: #e7e8f6; border-radius: 12px; padding: 4px; gap: 4px; }
 html.mb-on .wt-member .mb-wtcard .wt-ranges button { border: 0; background: none; box-shadow: none; min-height: 48px; font-family: var(--vt-native); font-size: 20px; color: var(--mb-muted); border-radius: 9px; }
@@ -271,9 +315,9 @@ html.mb-on .wt-member .mb-wtcard .wt-ranges button[aria-pressed="true"] { backgr
 .mb-togo { font-family: var(--vt-native); font-size: 20px; letter-spacing: .03em; }
 .mb-msc .mb-track { margin: 4px 6px 0; height: 52px; }
 .mb-msends { font-family: var(--vt-native); font-size: 19px; letter-spacing: .03em; margin-top: 2px; }
-.wt-member .wt-predict { margin-top: 12px; }
+.wt-member .wt-predict { margin: 12px 0 14px; }
 .wt-member .wt-logbook .pf-box-h { display: none; }
-.wt-member .wt-logbook { border-color: var(--mb-ink); border-radius: 17px; }
+.wt-member .mb-card.mb-main { border-color: var(--mb-edge); box-shadow: 0 4px 0 var(--mb-lip); }   /* the Weight tab has one card style: no dark edge (Tony, 2026-12-30) */
 .wt-caption { margin: 18px auto 0; max-width: 340px; text-align: center; }
 .mb-signin { margin-top: 18px; }
 .mb-signin .bm-acct-note { display: none; }
@@ -317,15 +361,21 @@ dialog.mb-sheet { --mb-ink: #1d1b2e; --mb-action: #bcb2f6; --mb-action-edge: #1d
 .mb-mt { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 14px; background: #fff; border: 1px solid #dcdde3; border-radius: 12px; box-shadow: 0 4px 0 #cfd0d8;
   color: #1d1b2e; text-decoration: none; font-family: var(--vt-native); font-size: 22px; letter-spacing: .03em; }
 .mb-mt span { flex: 1; }
-html.mb-on main.home { padding-bottom: 12px; }
 /* the card that grows between Profile and Weight: one frame, the details inside it, the shared trend line on top */
 .mb-growlayer { position: fixed; inset: 0; z-index: 55; pointer-events: none; view-transition-name: mb-grow; contain: strict; }
 ::view-transition-group(mb-grow) { animation: none; z-index: 52; }
 ::view-transition-old(mb-grow) { display: none; }
 ::view-transition-new(mb-grow) { animation: none; }
-.mb-grow { position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; box-sizing: border-box; background: #fff; border: 1px solid #1d1b2e; border-radius: 17px; box-shadow: 0 5px 0 #c9cbe6; overflow: hidden; transform-origin: 0 0; contain: layout; }
+.mb-grow { position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; box-sizing: border-box; background: #fff; border: 1px solid #d6d8ec; border-radius: 17px; box-shadow: 0 4px 0 #c9cbe6; overflow: hidden; transform-origin: 0 0; contain: layout; }
 .mb-grow-old, .mb-grow-new { position: absolute; left: 0; top: 0; }
 .mb-grow-old > *, .mb-grow-new > * { border-color: transparent !important; box-shadow: none !important; background: none !important; margin: -1px 0 0 -1px !important; }
+/* the Weight card in two pieces (weight-chart.js, slide()): in the frame both are clear, and the foot is where it was */
+.mb-growlayer { --wt-purple: #8467d4; }                                          /* the legend's marks, outside .tracker */
+.mb-growlayer .wt-grows::before { display: none; }
+.mb-growlayer .wc-plotbg { fill: rgba(127, 120, 247, .065) !important; }          /* the same tint, see-through: the moving fill is behind it */
+.mb-growlayer .wc-pin { position: relative !important; top: var(--wt-g, 0px) !important; }
+.mb-growlayer .wc-fit { animation: none; }                                       /* a copy keeps the size it was taken at */
+.mb-growlayer .wt-foot { position: relative !important; top: var(--wt-g, 0px) !important; background: none !important; border-color: transparent !important; box-shadow: none !important; }
 .mb-grow-under { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
 svg.mb-grow-line { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; }
 svg.mb-grow-line path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
@@ -359,7 +409,13 @@ html.mb-on .mb-wcard .mb-logged { margin-top: 10px; }
 .mb-page .mb-sec { margin: 8px 0 8px; line-height: 1.1; }
 /* the tab bar is opaque down through the home indicator; the page reserves its real height (set from the bar) */
 html.mb-on body { padding-bottom: calc(var(--mb-tabs-real, calc(var(--mb-tabs-h) + env(safe-area-inset-bottom, 0px))) + 12px); }
-html.mb-on .site-footer { display: none; }                   /* member views: no public footer between screens */
+/* the site's footer (Tiny, the credit, the legal links) ends every member screen too, clear of the bar. The screen above it
+   always fills the first view, so the footer waits below it: it never rides up while a screen is loading, then drops */
+html.mb-on .site-footer { padding-bottom: 12px; view-transition-name: var(--foot, none); view-transition-class: foot; }   /* named per page (layout.js), so a leaving footer fades where it stood, with its screen */
+html.mb-on:has(main a[data-legal]) .site-footer .bm-legal { display: none; }   /* Privacy & support lists the same three itself */
+html.mb-on main .profile { margin-bottom: 22px; }            /* about the same clear sky over Tiny's head on every screen as home leaves (some 50px) */
+html.mb-on main .profile:not(:has(> .mb-page)) { margin-bottom: 44px; }   /* the character editor: no page padding of its own */
+html.mb-on main.wrap { min-height: calc(100vh - 76px - var(--mb-tabs-real, var(--mb-tabs-h))); min-height: calc(100svh - 76px - var(--mb-tabs-real, var(--mb-tabs-h))); }
 
 /* Weight (08, 26): the trend leads; the card drops from ~446 to ~350 px so the milestone and Logbook come into view */
 .wt-member .mb-titlerow .mb-title { margin: 6px 0 10px; }
@@ -376,7 +432,7 @@ html.mb-on .wt-member .mb-wtcard .wt-ranges, .wt-example .wt-ranges { margin-top
 html.mb-on .wt-member .mb-wtcard .wt-ranges button { min-height: 48px; }
 .mb-wtcard .wc-tip-dot, .wt-example .wc-tip-dot { fill: #a99be6; }
 .mb-wtcard .wc-branch, .wt-example .wc-branch { stroke: #c4baf0; stroke-width: 1.2; opacity: 1; }
-.mb-wtcard .wc-grid:not(.wc-vgrid), .wt-example .wc-grid:not(.wc-vgrid) { stroke: #e3e1f3; }
+.mb-wtcard .wc-grid:not(.wc-vgrid), .wt-example .wc-grid:not(.wc-vgrid) { stroke: #dcd5f1; }
 .mb-wtcard .wc-vgrid, .wt-example .wc-vgrid { display: none; }
 .mb-wtcard .wc-plotbg, .wt-example .wc-plotbg { fill: #f7f6fe; }
 .mb-wtcard .wt-l-branch, .wt-example .wt-l-branch { opacity: .7; }
@@ -387,7 +443,8 @@ html.mb-on .wt-member .mb-wtcard .wt-ranges button { min-height: 48px; }
 .mb-msends { margin-top: 0; font-size: 18px; }
 /* the way into the Logbook: one row on the site's white list card, so it reads as tappable (Tony's iPhone test);
    a 48 px row keeps the card above the tabs on a 390 x 844 phone */
-.mb-booklist { margin: 0 0 10px; }
+.mb-booklist { margin: 0; }
+.mb-page:has(> .wt-below) { padding-bottom: 22px; }   /* as on Profile: the last card ends 64px above "Built by Tony" */
 .mb-booklist .mb-booklink { min-height: 48px; padding: 0; }
 
 /* Signed-out example (22): title, example, caption, button and note fit in the first view at 390 x 844 */
@@ -406,23 +463,39 @@ html body .wt-member-land .wt-hero, .wt-landing-m .wt-hero { margin-top: 6px; ga
 .mb-wtcard .wt-st b, .wt-example .wt-st b { line-height: 1; }
 .mb-wtcard .wt-st span, .wt-example .wt-st span { line-height: 1.2; }
 .wt-member .mb-loggedtop { min-height: 44px; padding: 6px 14px; }
-.mb-msc { margin-bottom: 6px; }
+.mb-msc { margin-bottom: 16px; }
+/* Next milestone on the site's night panel (the calculators' dark result box, day.css; sky.js paints its stars) */
+.mb-card.mb-night { background: #1d1b2e; border: 2px solid #1d1b2e; box-shadow: 0 6px 0 var(--accent-lip); color: #fff; }
+.mb-night .mb-track { margin-top: 14px; }                                         /* Tiny walks under the numbers, never over them */
+.mb-night .mb-k, .mb-night .mb-msv, .mb-night .mb-big { color: #fff; }
+.mb-night .mb-link { --mb-ink: #fff; position: relative; }                        /* its text and its focus ring */
+.mb-night .mb-link::after { content: ""; position: absolute; top: 50%; left: 50%; width: max(100%, 48px); height: max(100%, 48px); transform: translate(-50%, -50%); }
+.mb-night :is(.mb-togo, .mb-note) { color: #e3defa; }
+.mb-night :is(.mb-msends, .mb-big small) { color: #cfc8f5; }
+.mb-night .wt-track-line { background: repeating-linear-gradient(90deg, #77779c 0 6px, transparent 6px 11px); }
+.mb-night .wt-track-line i, .mb-night .wt-node.on { background: #bcb2f6; border-color: #bcb2f6; }
+.mb-night .wt-node { background: #1d1b2e; border-color: #a9a3cf; }
+.mb-night .wt-node.last { border-color: #fff; }
 
 /* Habits as a member tab: the same header as Profile and Weight (Habits doesn't load the daylight styles, so the
    wordmark's look is spelled out here), its own app header hidden, the TEST marker beside the wordmark */
 html.mb-on .hb-top { display: none; }
 .site-header.mb-header { position: relative; top: auto; display: block; background: none; border: 0; text-align: center; padding: max(22px, env(safe-area-inset-top)) 16px 0; min-height: 76px; z-index: 20; box-sizing: border-box; }
 .mb-header .brand-mark { display: inline-flex; align-items: center; gap: 12px; font-family: "VT323 Native", VT323, "Courier New", monospace; font-size: 41.667px; line-height: 41.667px; font-weight: 400; color: #1d1b2e; text-decoration: none; view-transition-name: brand; }
+/* every member screen's wordmark wears the home wordmark's pixel shadow, as the calculators' does (day.css): one picture at two sizes */
+:is(html.mb-on, html:has(#profile, #tracker, #photos)) .site-header .brand-mark { text-shadow: var(--px-drop); }   /* signed out too */
 .mb-header .brand-mark svg { flex: none; display: block; margin-top: -2px; }
 .mb-header .brand-mark .io { color: #6c7090; }
+.mb-header .brand-mark > span { position: relative; z-index: 1; }   /* over the link's see-through tap area, so the letters are what a pointer (and the contrast check) finds there */
 .mb-testchip { position: absolute; left: 50%; top: calc(max(22px, env(safe-area-inset-top)) + 44px); transform: translateX(-50%); font-family: "VT323 Native", VT323, monospace; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: #6e5eae; background: #efe9ff; border: 1px solid #c9c3ef; border-radius: 6px; padding: 0 6px; line-height: 18px; }
 html.mb-on body.habits .hb { padding-top: 8px; }
 /* Habits doesn't load the daylight styles: members get the same page transition and the same sky there */
 @view-transition { navigation: auto; }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }      /* as in day.css: reduced motion is a clean cut, so a page that loads this file late agrees with one that has it */
 html.mb-on #sky { view-transition-name: sky; }
-/* between member screens: no public entrance. The wordmark, sky and tab bar stay; the old screen clears in 180 ms
-   while the new one (or its last view) is already there underneath; no second fade-in, no 0.9 s step-in */
+/* between member screens: no public entrance, no second fade-in, no 0.9 s step-in. From tab to tab the screens slide
+   (html.mb-go, above). Within a tab (Settings, Goals, the card's grow) the old screen clears in 180 ms while the new one
+   is already there underneath. */
 @media (prefers-reduced-motion: no-preference) {
   html.mb-on.nav-in main.wrap > *, html.mb-on.nav-in .hero.sm > * { animation: none; }
 }
@@ -430,9 +503,11 @@ html.mb-on::view-transition-old(root) { animation: bm-fade-out .18s ease both; }
 html.mb-on::view-transition-new(root) { animation: none; }
 html.mb-on::view-transition-old(*.content) { animation: bm-fade-out .18s ease both; }
 html.mb-on::view-transition-new(*.content) { animation: none; }
+html.mb-on::view-transition-old(*.foot) { animation: bm-fade-out .18s ease both; }
+html.mb-on::view-transition-new(*.foot) { animation: none; }
 @keyframes bm-fade-out { to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {                       /* Habits doesn't load day.css's rule: the swap is instant */
-  html.mb-on::view-transition-old(root), html.mb-on::view-transition-old(*.content) { animation: none; }
+  html.mb-on::view-transition-old(root), html.mb-on::view-transition-old(*.content), html.mb-on::view-transition-old(*.foot) { animation: none; }
 }
 
 /* the member header (wordmark, settings, back) is one layer that stays put between member screens */
@@ -607,8 +682,7 @@ body.habits .mb-hbundo button { color: #1d1b2e; min-height: 48px; }
 
 /* the main Profile (stats-first proof, Dec 2026): under the room and name, the weight panel, then Your stats and
    Current goals. As wide as the column (788px on desktop, the room stays at 560px); the page scrolls. */
-.mb-page.pf-page { max-width: none; padding-bottom: 20px; }
-.profile.pf-home { margin-bottom: 0; }   /* with the body's 12px: the goals card's lip ends 28px above the tab bar (the bar's real height, safe area included, is reserved separately) */
+.mb-page.pf-page { max-width: none; padding-bottom: 22px; }
 .mb-page.pf-page .mb-hero { margin: 0 0 22px; }
 .pf-page .mb-wcard { margin: 0; }
 .pf-page .mb-sechead { align-items: center; margin: 20px 2px 12px; line-height: 1; }
@@ -619,12 +693,24 @@ body.habits .mb-hbundo button { color: #1d1b2e; min-height: 48px; }
 .pf-wlast { margin-top: 12px; }
 .pf-wfirst { font-family: var(--vt-native); font-size: 25px; letter-spacing: .03em; margin: 18px 0 0; color: var(--mb-ink); }
 .pf-wnote { font-size: 17px; margin-top: 6px; }
-/* Your stats: five rows, the value right with its unit in small type, + where it's still empty */
-.pf-statlist { padding: 0 16px; }
-.pf-statlist .mb-row { min-height: 50px; gap: 12px; font-size: 20px; }
+/* Your stats: five rows, the value right with its unit in small type, + where it's still empty. The site's dark panel, as
+   the calculators' main result (day.css): Midnight Ink, the 6px lavender lip, white words, #cfc8f5 for the quiet parts,
+   and sky.js's moving stars behind them. Each row reaches 8px past its text on both sides, so its pressed tint and its
+   rings don't touch the icon; the divider is drawn text edge to text edge. */
+.pf-statlist { padding: 0 15px; background: #1d1b2e; border: 2px solid #1d1b2e; box-shadow: 0 6px 0 var(--accent-lip); }
+.pf-statlist .mb-row { min-height: 50px; gap: 12px; font-size: 20px; color: #fff; margin: 0 -8px; padding-left: 8px; padding-right: 8px; width: calc(100% + 16px); border-radius: 8px;
+  border-top-color: transparent; background: linear-gradient(rgba(255, 255, 255, .18) 0 0) 8px 0 / calc(100% - 16px) 1px no-repeat border-box;
+  transition: background-color .12s ease; -webkit-tap-highlight-color: rgba(188, 178, 246, .16); }
+.pf-statlist .mb-row:first-child { background-image: none; }
+.pf-statlist .mb-row:active { background-color: rgba(188, 178, 246, .16); }
+@media (hover: hover) { .pf-statlist .mb-row:hover { background-color: rgba(188, 178, 246, .16); } }
+html.mb-on body #profile .pf-statlist .mb-row:focus-visible { outline: 3px solid #bcb2f6; outline-offset: -3px; }
+#profile .pf-statlist svg.mb-lic, .pf-statlist .mb-chev, .pf-statlist .mb-rl small { color: #cfc8f5; }
+.pf-statlist .pf-plus { color: #fff; }
+.pf-page .pf-headlink { z-index: 1; }   /* sky.js positions the dark panel: 'History' keeps the bottom of its 48px tap area over it */
 .pf-statlist .mb-rl sub { font-size: .65em; vertical-align: -.25em; line-height: 0; }
 .pf-statlist .mb-rv { font-size: 22px; letter-spacing: .02em; }
-.pf-statlist .mb-rv small { font-size: 16px; color: var(--mb-muted); margin-left: 2px; }
+.pf-statlist .mb-rv small { font-size: 16px; color: #cfc8f5; margin-left: 2px; }
 .pf-statlist .mb-row > .mb-chev { width: 9px; height: 14px; }
 .pf-plus { font-family: var(--vt-native); font-size: 28px; line-height: 1; color: var(--mb-ink, #1d1b2e); padding: 0 1px; }
 /* Current goals: three equal columns, a thin rule between them */
@@ -638,7 +724,7 @@ body.habits .mb-hbundo button { color: #1d1b2e; min-height: 48px; }
 .pf-gset .pf-gu { color: var(--mb-ink, #1d1b2e); }
 .pf-gset .pf-plus { font-size: 32px; }
 @media (max-width: 360px) {
-  .pf-statlist { padding: 0 12px; }
+  .pf-statlist { padding: 0 11px; }
   .pf-statlist .mb-row { font-size: 18px; gap: 9px; }
   .pf-statlist .mb-rv { font-size: 20px; }
   .pf-gk { font-size: 14px; letter-spacing: .08em; }
@@ -648,7 +734,7 @@ body.habits .mb-hbundo button { color: #1d1b2e; min-height: 48px; }
 /* a value just saved (on a calculator, or a weigh-in): the lavender selection ring for a moment, then gone */
 @keyframes pf-hl { 0%, 55% { outline-color: #bcb2f6; } 100% { outline-color: rgba(188, 178, 246, 0); } }
 .pf-hl { outline: 3px solid #bcb2f6; outline-offset: 2px; animation: pf-hl 2.6s ease-out both; }
-.pf-statlist .mb-row.pf-hl { outline-offset: -1px; border-radius: 10px; }
+.pf-statlist .mb-row.pf-hl { outline-offset: -3px; }
 .pf-gcol.pf-hl { border-radius: 10px; }
 .pf-headlink span.pf-hl { border-radius: 6px; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .pf-hl { animation: none; } }
@@ -662,8 +748,8 @@ body.habits .mb-hbundo button { color: #1d1b2e; min-height: 48px; }
 
 /* ---------- focus ring (A3a; DESIGN.md gap 3): Midnight Ink, 3px, 2px out, on every member control ----------
    16.8:1 on white and about 15:1 on the sky, replacing the lavender ring (1.9:1) and the browser's thin default.
-   The weigh-in number keeps its box's own focus style (the whole box lights up). */
-html.mb-on body :is(a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):not(.mb-step input):focus-visible {
+   The weight ruler is a night panel and keeps its own cyan one. */
+html.mb-on body :is(a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):not(.mb-ruler *):focus-visible {
   outline: 3px solid var(--mb-ink); outline-offset: 2px;
 }
 
@@ -689,8 +775,6 @@ html.mb-on .site-header .brand-mark::after, .mb-hbtn::after, .pf-headlink::after
 /* "30 days" / "Logbook" / "Edit" on a card's first line: the trend link starts 6px below, so it grows upward */
 .mb-kline a { position: relative; }
 .mb-kline a::after { content: ""; position: absolute; top: -24px; bottom: -6px; left: min(0px, calc(50% - 24px)); right: min(0px, calc(50% - 24px)); }
-/* the weigh-in number field: borderless inside its box, so a 48px-tall field looks the same */
-html body dialog.mb-sheet .mb-step input { min-height: 48px; }
 /* ---------- A9a: where members find Progress photos and Measurements (body-entry.js; Tony picked direction 2) ---------- */
 /* check-in keys, two pressable keys right under the weight card */
 .a9a-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0 0; }
