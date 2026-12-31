@@ -39,7 +39,7 @@ const MAIN = {
   "/fiber-calculator/": [24, 512742], "/vo2-max-calculator/": [16, 459934], "/1-rep-max-calculator/": [24, 553708],
   "/muscle-gain-potential-calculator/": [20, 531248], "/how-long-should-i-diet-calculator/": [16, 452202],
   "/where-do-you-rank/": [38, 843564],
-  "/supplement-research-index/": [28, 1295011],   // most of it is the first listed supplements' research files (ten then, eight since Protein Powder became three), fetched once the page is idle
+  "/supplement-research-index/": [28, 1295011],   // most of it is the first listed supplements' research files (ten then, seven since Protein Powder became three), fetched once the page is idle
 };
 // The budget: main plus what a branch adds on purpose. No new request on any of these pages, and 62 KB (it was one request and 56 KB while
 // the monitor was new, then 48; the December 2026 design changes add 8.5 KB to day.css, about 2 KB compressed; Tony's nine Unslop changes of 31 December 4 KB more,
