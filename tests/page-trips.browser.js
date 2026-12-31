@@ -42,7 +42,7 @@ addEventListener("pagereveal", (e) => {
     const riding = () => document.getAnimations().map((a) => a.effect && a.effect.pseudoElement).filter(Boolean);
     // While the two wordmarks blend, the star and the word of one lie on those of the other; and the page's title and the home
     // page's tagline never show through each other (above the panel, where nothing covers them).
-    let ghost = 0, both = 0;
+    let ghost = 0, both = 0, tab = null;      // tab: how solid Back to all tools is near the end of the trip
     const layers = (r) => {
       const s = document.querySelector(".bm-source"), o = s ? +getComputedStyle(s).opacity : 0;
       if (o > .05 && o < .95 && s.children.length === 2) for (const i of [0, 1]) { const a = s.children[i].getBoundingClientRect(), b = s.parentNode.children[i].getBoundingClientRect(); ghost = Math.max(ghost, Math.abs(a.left - b.left), Math.abs(a.right - b.right)); }
@@ -55,6 +55,9 @@ addEventListener("pagereveal", (e) => {
     const gap = () => {
       if (t.done) return;
       const r = riding(); layers(r);
+      const nav = document.querySelector(".site-header .nav");      // hidden but for a keyboard, it is one pixel wide
+      const ride = nav && nav.offsetWidth > 1 && document.getAnimations().find((a) => a.effect && a.effect.pseudoElement === "::view-transition-group(navtab)"), far = ride ? ride.effect.getComputedTiming().progress : 0;
+      if (far > .85 && far < 1) tab = +getComputedStyle(document.documentElement, "::view-transition-group(navtab)").opacity;
       if (r.includes("::view-transition-group(bm-surface)")) {
         pg = pg || (r.map((x) => (x.match(/^::view-transition-group\((page-(?!home\)).+)\)$/) || [])[1]).filter(Boolean))[0];
         const g = pg ? at(pg).top - at("bm-surface").bottom : NaN;
@@ -68,6 +71,7 @@ addEventListener("pagereveal", (e) => {
       const end = document.documentElement.classList.contains("home") || location.pathname === "/" ? gaps[0] : gaps[gaps.length - 1];
       if (ghost > 1.5) t.off.push("the two wordmarks lie " + ghost.toFixed(1) + "px apart as they blend: two words show");
       if (both > .15) t.off.push("the title and the tagline show through each other, both at " + both.toFixed(2));
+      if (t.kind === "A" && tab !== null && tab < .8) t.off.push("Back to all tools is only " + tab.toFixed(2) + " solid as the trip ends: it pops in");
       if (t.kind === "A" && gaps.length < 5) t.off.push("what is below the first panel was not measured (" + gaps.length + " frames)");
       if (gaps.length && Math.min(...gaps) < end - 3) t.off.push("what is below the first panel starts " + Math.round(end - Math.min(...gaps)) + "px too high, behind the panel");
       if (Math.max(...peeks) > 16) t.off.push("the title shows " + Math.max(...peeks) + "px above the panel's edge while it is still fading: on top of home's header");

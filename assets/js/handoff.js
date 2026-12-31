@@ -254,8 +254,6 @@
     [].filter.call(sf.children, function (c) { return c.offsetParent; }).forEach(function (c, i) { nm(c, "bm-f" + i); });
     nm(sxOn(".sx-titleblock") || sxOn(".sx-profile-intro"), "bm-title");
     nm(document.querySelector(".site-header .brand-mark"), "brand");
-    var nav = document.querySelector(".site-header .nav");      // on the list it is in view, beside the wordmark; on a supplement it is a keyboard's only
-    if (nav && nav.offsetWidth > 1) nm(nav, "navtab");
     return true;
   }
   // how that surface looks at rest, so the moving one ends (or starts) exactly like it
