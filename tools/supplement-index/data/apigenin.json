@@ -3,8 +3,8 @@
  "name": "Apigenin",
  "updated": "2026-12-31",
  "rubric": "1.4",
- "status": "draft",
- "one_liner": "Nobody has tested apigenin on its own in people for sleep, calm or testosterone, so there's nothing yet to say it works. The sleep research you've read about is chamomile, which is only about 1% apigenin.",
+ "status": "reviewed",
+ "one_liner": "We found no trial of apigenin on its own for sleep, calm or testosterone, so there's nothing yet to say it works. The sleep research you've read about is chamomile, a different product that is usually only about 1% apigenin.",
  "rows": [
   {
    "id": "sleep-quality",
@@ -14,33 +14,41 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 0,
-   "studies_basis": "No randomized trial has given apigenin on its own and measured sleep quality, after PubMed searches aimed at it and a look through every apigenin study registered on ClinicalTrials.gov. The one trial with apigenin in the bottle gave 50 mg inside an evening blend with magnesium and L-theanine, so it can't be counted for apigenin. Chamomile trials are a different product and are not counted.",
+   "studies_basis": "Covers falling asleep as well as sleep quality. We found no randomized trial that gave apigenin on its own and measured either, after PubMed and OpenAlex searches aimed at it and a look through the apigenin studies registered on ClinicalTrials.gov. Two trials gave apigenin inside a blend of three or six ingredients, so neither can be counted for apigenin. Chamomile trials are a different product and are not counted.",
    "participants": 0,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "D here means barely tested, not proven useless. We looked for a human trial of apigenin on its own that measured sleep quality and found none. The closest thing is a 2-week trial where 50 mg of apigenin was one of three ingredients in an evening capsule, and that capsule did nothing for sleep.",
+   "grade_reason": "D here means barely tested, not proven useless. We found no human trial of apigenin on its own that measured sleep quality or how fast people fall asleep. Two small trials put it in a blend with other ingredients, and they disagree: one found nothing, the other found better sleep.",
    "safety_label": null,
    "effect_number": null,
-   "real_life": "Nothing here tells you whether a nightly apigenin capsule will change how you sleep. The chamomile numbers below are the closest thing, and chamomile is a different product.",
+   "real_life": "Nothing here tells you whether a nightly apigenin capsule will help you fall asleep or sleep better. The chamomile numbers below are the closest thing, and chamomile is a different product.",
    "groups": [
     {
-     "group": "The one trial with apigenin in it",
-     "finding": "In 103 healthy active adults, an evening capsule holding 50 mg of apigenin, magnesium L-threonate and L-theanine for 2 weeks did not beat placebo on sleep quality scores or on a sleep-tracking ring. The morning ashwagandha capsule in the same trial did help."
+     "group": "Blend with magnesium and L-theanine",
+     "finding": "25 healthy active adults took an evening capsule with 50 mg of apigenin for 2 weeks and 27 took placebo. The blend did no better on sleep quality scores, or on time to fall asleep measured by a sleep-tracking ring."
     },
     {
-     "group": "Chamomile extract",
-     "finding": "Ten chamomile trials in 772 people were pooled in 2024. Sleep quality scores came out 1.9 points better than placebo on a 21-point scale, below the 3 points we count as noticeable, and the trials disagreed with each other a lot."
+     "group": "Six-ingredient magnesium blend",
+     "finding": "14 active adults took a blend with apigenin, magnesium, L-theanine, tart cherry and two other ingredients for 2 weeks, and placebo for another 2. They rated their sleep better and fell asleep more easily on the blend. This one hasn't been checked by other scientists yet, and its author owns shares in the company behind the product."
+    },
+    {
+     "group": "Chamomile",
+     "finding": "A 2024 review found ten chamomile trials. In the five that could be pooled, sleep scores came out 1.9 points better than placebo on a 21-point scale, below the 3 points we count as noticeable. Falling asleep got easier in three of the four trials that looked at it."
     },
     {
      "group": "People with long-running insomnia",
-     "finding": "34 adults took 540 mg of chamomile extract a day for 28 days. Nothing in their sleep diaries beat placebo, and total sleep time slightly favored the placebo group."
+     "finding": "34 adults took chamomile extract or placebo for 28 days. Time to fall asleep dropped about 16 minutes on chamomile (50 to 34) and about 1 on placebo (34 to 33), but the groups started far apart, so the gap could be chance. No other sleep diary measure clearly beat placebo either."
+    },
+    {
+     "group": "Mice",
+     "finding": "Apigenin given with magnesium raised sleep time in mice by about a third to just under a half, more than either one alone."
     }
    ],
-   "dose": "No tested dose for apigenin on its own. The one blend trial used 50 mg in the evening.",
-   "duration": "No tested length. The blend trial ran 2 weeks.",
-   "plain_english": "Nobody has tested apigenin by itself for sleep quality in people, as far as we can find. The sleep research everyone quotes is on chamomile, which holds about 1% apigenin plus dozens of other compounds. In the one trial where apigenin was in the bottle it came with magnesium and L-theanine, and that evening capsule did nothing for sleep or stress. So the honest answer is that nobody knows yet.",
+   "dose": "No tested dose for apigenin on its own. One blend trial used 50 mg in the evening.",
+   "duration": "No tested length. Both blend trials ran 2 weeks.",
+   "plain_english": "This covers falling asleep as well as sleep quality. We found no trial that tested apigenin by itself for either one. Two small trials tested it mixed with other ingredients: one found nothing, the other found better sleep, and neither can tell you what the apigenin did. The sleep research everyone quotes is on chamomile, a different product.",
    "sources": [
     {
      "pmid": "38476603",
@@ -63,8 +71,20 @@
      "journal": "Journal of the International Society of Sports Nutrition",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "morning-only supplementation with ashwagandha and R. rosea was sufficient to elicit significant improvements across multiple outcome measures, whereas evening-only supplementation was insufficient.",
+     "finding_quote": "No effects were observed for SQI, sleep efficiency, sleep latency, sleep duration, total sleep time, wake transitions, and average heart rate (p > 0.05).",
      "funding_or_coi": "The finished products were produced by Momentous LLC, which the trial's registry entry lists as a collaborator."
+    },
+    {
+     "pmid": null,
+     "doi": "10.51224/sportrxiv.1090",
+     "title": "A Magnesium-Based Multi-Ingredient Supplement Improves Subjective Sleep Quality but Not Short-Term Recovery Following Exercise-Induced Muscle Damage in Recreationally Active Adults",
+     "first_author": "Gurney T",
+     "year": 2026,
+     "journal": "SportRxiv (preprint, not peer reviewed)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Sleep quality was significantly improved during supplementation compared with placebo, with lower GSQS total scores indicating reduced sleep disturbance (β = -0.388, 95% CI -0.688 to -0.089, p = 0.011).",
+     "funding_or_coi": "The author is an unpaid scientific adviser to, and minority shareholder in, 8hours B.V., the company behind the product (read in a search extract of the preprint; the file itself could not be opened)."
     },
     {
      "pmid": "39106912",
@@ -87,101 +107,8 @@
      "journal": "BMC Complementary and Alternative Medicine",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "There were no significant differences between groups in changes in sleep diary measures, including total sleep time (TST), sleep efficiency, sleep latency, wake after sleep onset (WASO), sleep quality, and number of awakenings.",
+     "finding_quote": "Sleep Latency (min) 33.9 ± 32.2 32.9 ± 4.3 50.3 ± 53.0 34.2 ± 6.6 0.47 0.41",
      "funding_or_coi": "Funded by the US National Institutes of Health through the University of Michigan. The authors declare no competing interests."
-    }
-   ],
-   "counter_evidence": "The case people make for apigenin is the chamomile research, and it points both ways. Pooling ten chamomile trials in 2024 gave better sleep quality scores than placebo, while the only chamomile trial in people with long-running insomnia found nothing in any sleep diary measure. Neither is a test of apigenin.",
-   "counter_sources": [
-    {
-     "pmid": "39106912",
-     "doi": "10.1016/j.ctim.2024.103071",
-     "title": "Effects of chamomile (Matricaria chamomilla L.) on sleep: A systematic review and meta-analysis of clinical trials.",
-     "first_author": "Kazemi A",
-     "year": 2024,
-     "journal": "Complementary Therapies in Medicine",
-     "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "Chamomile improved sleep, especially the number of awakenings after sleep or staying asleep; however, it did not lead to an improvement in the duration of sleep, percentage of sleep efficiency, and daytime functioning measures.",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "31006899",
-     "doi": "10.1002/ptr.6349",
-     "title": "Therapeutic efficacy and safety of chamomile for state anxiety, generalized anxiety disorder, insomnia, and sleep quality: A systematic review and meta-analysis of randomized trials and quasi-randomized trials.",
-     "first_author": "Hieu TH",
-     "year": 2019,
-     "journal": "Phytotherapy Research",
-     "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "Noteworthy, our meta-analysis showed a significant improvement in sleep quality after chamomile administration (standardized mean difference = -0.73, 95% CI [-1.23, -0.23], P < 0.005).",
-     "funding_or_coi": null
-    }
-   ]
-  },
-  {
-   "id": "falling-asleep",
-   "claim": "Falling Asleep",
-   "type": "benefit",
-   "applies_to": null,
-   "effect": "too_little_research",
-   "direction": "neutral",
-   "studies": 0,
-   "studies_basis": "No randomized trial has given apigenin on its own and timed how long people took to fall asleep. Searched in PubMed and across the registered apigenin studies on ClinicalTrials.gov. The blend trial measured sleep latency but gave apigenin with two other ingredients, so it isn't counted. Chamomile trials are a different product.",
-   "participants": 0,
-   "consistency": "low",
-   "quality": "some_concerns",
-   "grade": "D",
-   "grade_override": null,
-   "grade_reason": "D here means barely tested, not proven useless. We found no human trial of apigenin on its own that timed falling asleep. The blend trial that included apigenin measured it two ways and found no change.",
-   "safety_label": null,
-   "effect_number": null,
-   "real_life": "If you lie awake for an hour, nothing we found says a 50 mg apigenin capsule will shorten that. The best-looking numbers belong to chamomile, and even those didn't hold up in the one insomnia trial.",
-   "groups": [
-    {
-     "group": "The one trial with apigenin in it",
-     "finding": "The evening capsule with 50 mg of apigenin, magnesium and L-theanine made no difference to how long people took to fall asleep, measured both by questionnaire and by a sleep-tracking ring."
-    },
-    {
-     "group": "Chamomile extract",
-     "finding": "Across the chamomile trials pooled in 2024, falling asleep got easier in three of the four trials that measured it."
-    },
-    {
-     "group": "People with long-running insomnia",
-     "finding": "In 34 adults on chamomile extract for 28 days, the time to fall asleep dropped from about 50 minutes to 34, but it also fell in the placebo group, so the gap was not clear."
-    },
-    {
-     "group": "Mice",
-     "finding": "Apigenin given with magnesium raised sleep time in mice by about a third to a half, more than either alone. The authors say the combination has not been tried in people."
-    }
-   ],
-   "dose": "No tested dose for apigenin on its own. The one blend trial used 50 mg in the evening.",
-   "duration": "No tested length. The blend trial ran 2 weeks.",
-   "plain_english": "No human trial has tested apigenin on its own for how fast you fall asleep. In the one trial where it was part of an evening capsule, people fell asleep no faster than on placebo. Chamomile trials look slightly better here, but chamomile holds about 1% apigenin, so they don't settle it. Mouse studies are where the sleep story comes from.",
-   "sources": [
-    {
-     "pmid": "42829807",
-     "doi": "10.1080/15502783.2026.2740227",
-     "title": "Modulating stress and sleep through a multi-compound dietary supplement: a randomized, double-blind, placebo-controlled trial",
-     "first_author": "Mastrofini GF",
-     "year": 2026,
-     "journal": "Journal of the International Society of Sports Nutrition",
-     "type": "RCT",
-     "read": "full_text",
-     "finding_quote": "No effects were observed for SQI, sleep efficiency, sleep latency, sleep duration, total sleep time, wake transitions, and average heart rate (p > 0.05).",
-     "funding_or_coi": "The finished products were produced by Momentous LLC, which the trial's registry entry lists as a collaborator."
-    },
-    {
-     "pmid": "39106912",
-     "doi": "10.1016/j.ctim.2024.103071",
-     "title": "Effects of chamomile (Matricaria chamomilla L.) on sleep: A systematic review and meta-analysis of clinical trials.",
-     "first_author": "Kazemi A",
-     "year": 2024,
-     "journal": "Complementary Therapies in Medicine",
-     "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "Sleep onset latency or ease of getting to sleep were improved in three of the four studies.",
-     "funding_or_coi": null
     },
     {
      "pmid": "21939549",
@@ -206,22 +133,22 @@
      "read": "abstract",
      "finding_quote": "While apigenin and magnesium individually exhibit sleep-promoting properties, their combined potential remains unexplored.",
      "funding_or_coi": null
-    },
-    {
-     "pmid": "38476603",
-     "doi": "10.3389/fnut.2024.1359176",
-     "title": "Apigenin: a natural molecule at the intersection of sleep and aging.",
-     "first_author": "Kramer DJ",
-     "year": 2024,
-     "journal": "Frontiers in Nutrition",
-     "type": "other",
-     "read": "full_text",
-     "finding_quote": "More clinical studies are also needed to assess the ability of apigenin on its own – as opposed to apigenin in chamomile extract – to impact sleep-relevant parameters.",
-     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Chamomile is the reason people expect this to work: in three of four chamomile trials, getting to sleep became easier. The insomnia trial that timed it carefully found the placebo group improved just as much.",
+   "counter_evidence": "Two things point the other way. A small trial of a six-ingredient blend with apigenin in it found better self-rated sleep than placebo, though it isn't peer reviewed yet and can't say which ingredient helped. Chamomile trials, pooled, also came out better than placebo, but people did not sleep longer or function better the next day. Neither is a test of apigenin.",
    "counter_sources": [
+    {
+     "pmid": null,
+     "doi": "10.51224/sportrxiv.1090",
+     "title": "A Magnesium-Based Multi-Ingredient Supplement Improves Subjective Sleep Quality but Not Short-Term Recovery Following Exercise-Induced Muscle Damage in Recreationally Active Adults",
+     "first_author": "Gurney T",
+     "year": 2026,
+     "journal": "SportRxiv (preprint, not peer reviewed)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Sleep quality was significantly improved during supplementation compared with placebo, with lower GSQS total scores indicating reduced sleep disturbance (β = -0.388, 95% CI -0.688 to -0.089, p = 0.011).",
+     "funding_or_coi": "The author is an unpaid scientific adviser to, and minority shareholder in, 8hours B.V., the company behind the product (read in a search extract of the preprint; the file itself could not be opened)."
+    },
     {
      "pmid": "39106912",
      "doi": "10.1016/j.ctim.2024.103071",
@@ -232,6 +159,30 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "Sleep onset latency or ease of getting to sleep were improved in three of the four studies.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39106912",
+     "doi": "10.1016/j.ctim.2024.103071",
+     "title": "Effects of chamomile (Matricaria chamomilla L.) on sleep: A systematic review and meta-analysis of clinical trials.",
+     "first_author": "Kazemi A",
+     "year": 2024,
+     "journal": "Complementary Therapies in Medicine",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "it did not lead to an improvement in the duration of sleep, percentage of sleep efficiency, and daytime functioning measures.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31006899",
+     "doi": "10.1002/ptr.6349",
+     "title": "Therapeutic efficacy and safety of chamomile for state anxiety, generalized anxiety disorder, insomnia, and sleep quality: A systematic review and meta-analysis of randomized trials and quasi-randomized trials.",
+     "first_author": "Hieu TH",
+     "year": 2019,
+     "journal": "Phytotherapy Research",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Noteworthy, our meta-analysis showed a significant improvement in sleep quality after chamomile administration (standardized mean difference = -0.73, 95% CI [-1.23, -0.23], P < 0.005).",
      "funding_or_coi": null
     }
    ]
@@ -244,24 +195,24 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 0,
-   "studies_basis": "No randomized trial has given apigenin on its own and measured anxiety. Searched PubMed for apigenin with anxiety and with randomized trials, and checked the registered apigenin studies on ClinicalTrials.gov. A 2026 review of apigenin for anxiety and depression found 21 studies, all in rats and mice. Chamomile trials are a different product and are not counted.",
+   "studies_basis": "We found no randomized trial that gave apigenin on its own and measured anxiety, after our own PubMed and OpenAlex searches for apigenin with anxiety and with randomized trials, and a look through the apigenin studies registered on ClinicalTrials.gov. A 2026 review covers animal studies only, so it can't settle whether human trials exist. Chamomile trials are a different product and are not counted.",
    "participants": 0,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "D here means barely tested, not proven useless. Every anxiety study of apigenin we found was in rodents. A 2026 review looking for exactly this counted 21 of them and no human trials.",
+   "grade_reason": "D here means barely tested, not proven useless. We searched for a human trial of apigenin on its own for anxiety and found none. What exists is a handful of rodent studies, seven of them in a 2026 review that looked only at animals.",
    "safety_label": null,
    "effect_number": null,
    "real_life": "Nothing tells you what apigenin does to a stressful week. Chamomile, which people treat as the same thing, came out no better than placebo for everyday anxiety when three trials were pooled.",
    "groups": [
     {
      "group": "Rats and mice",
-     "finding": "A 2026 review found 21 rodent studies and said apigenin eased anxious behavior across them. In an older rat study, apigenin made the animals less active but, unlike a related flavonoid, did not calm them."
+     "finding": "A 2026 review of animal studies found seven that measured anxiety, and most pointed toward calmer behavior. One rat study went the other way: apigenin made the animals less active but did not calm them."
     },
     {
      "group": "Chamomile for everyday anxiety",
-     "finding": "Three chamomile trials pooled in 2019 found no difference from placebo. A 2022 comparison of 12 herbs reached the same conclusion for chamomile."
+     "finding": "Three chamomile trials pooled in 2019 found no difference from placebo. A 2022 comparison of medicinal herbs said there wasn't enough evidence to call chamomile either way."
     },
     {
      "group": "Chamomile for diagnosed anxiety disorder",
@@ -269,12 +220,12 @@
     },
     {
      "group": "Stress in healthy adults",
-     "finding": "The evening capsule with 50 mg of apigenin, magnesium and L-theanine did not lower perceived stress over 2 weeks in 103 active adults."
+     "finding": "25 active adults took an evening capsule with 50 mg of apigenin, magnesium and L-theanine for 2 weeks. Their stress scores did no better than the 27 on placebo."
     }
    ],
-   "dose": "No tested dose for apigenin on its own. The one blend trial used 50 mg in the evening.",
-   "duration": "No tested length. The blend trial ran 2 weeks.",
-   "plain_english": "Nobody has tested apigenin on its own for anxiety in people. The calm claims come from rodents and from chamomile. When three chamomile trials in people with everyday anxiety were pooled, chamomile was no better than placebo; it looked modestly better only in people diagnosed with an anxiety disorder. One rat study found apigenin made animals sluggish without making them calmer.",
+   "dose": "No tested dose for apigenin on its own. One blend trial that measured stress used 50 mg in the evening.",
+   "duration": "No tested length. That blend trial ran 2 weeks.",
+   "plain_english": "We found no trial that tested apigenin on its own for anxiety in people. The calm claims come from rodents, where most studies did point toward calmer behavior, and from chamomile. Chamomile did no better than placebo for everyday anxiety, and only modestly better in people diagnosed with an anxiety disorder.",
    "sources": [
     {
      "pmid": "42488186",
@@ -284,8 +235,20 @@
      "year": 2026,
      "journal": "Iranian Journal of Pharmaceutical Research",
      "type": "systematic review",
-     "read": "abstract",
-     "finding_quote": "Of 953 screened records, 21 studies met the inclusion criteria. Preclinical evidence consistently indicated that apigenin ameliorated depressive- and anxiety-like behaviors across diverse rodent models",
+     "read": "full_text",
+     "finding_quote": "Anxiety-like behaviors were assessed in 7 studies (5 anxiety-only and 2 depression/anxiety studies)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42488186",
+     "doi": "10.5812/ijpr-167153",
+     "title": "Apigenin for Depression and Anxiety: A Systematic Review of Preclinical Studies.",
+     "first_author": "Wang J",
+     "year": 2026,
+     "journal": "Iranian Journal of Pharmaceutical Research",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "This review included peer-reviewed, preclinical in vivo studies evaluating the effects of apigenin in animal models using established laboratory methodologies.",
      "funding_or_coi": null
     },
     {
@@ -397,7 +360,7 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 0,
-   "studies_basis": "No human trial has measured testosterone with apigenin, after a PubMed search for apigenin with testosterone (42 hits, titles read, all cells, animals or reviews) and a look through the registered apigenin studies on ClinicalTrials.gov.",
+   "studies_basis": "We found no human trial that measured testosterone with apigenin, after a PubMed search for apigenin with testosterone (42 hits, titles read, all cells, animals or reviews), a second search limited to people, and a look through the apigenin studies registered on ClinicalTrials.gov.",
    "participants": 0,
    "consistency": "low",
    "quality": "some_concerns",
@@ -410,11 +373,11 @@
    "groups": [
     {
      "group": "Mouse cells",
-     "finding": "In mouse testosterone-making cells, apigenin switched on the protein that starts testosterone production. This is a dish of cells, not a person."
+     "finding": "In mouse testosterone-making cells, apigenin boosted the hormone-making process and a protein it depends on. This is a dish of cells, not a person."
     },
     {
      "group": "Obese mice",
-     "finding": "10 mg per kg of body weight a day eased the testicular damage and the drop in testosterone caused by a high-fat diet."
+     "finding": "10 mg per kg of body weight eased the testicular damage caused by a high-fat diet and restored proteins tied to making testosterone."
     },
     {
      "group": "Female rats",
@@ -423,7 +386,7 @@
    ],
    "dose": "No tested dose that we found",
    "duration": "No tested length that we found",
-   "plain_english": "No human trial has measured testosterone with apigenin, so there is nothing behind the booster talk. The claim comes from cells and animals, and they disagree: in mouse cells apigenin turned on testosterone-making machinery, while female rats given apigenin on its own ended up with less testosterone. Animal doses were also far above what a capsule gives you.",
+   "plain_english": "We found no human trial that measured testosterone with apigenin, so there is nothing behind the booster talk. The claim comes from cells and animals, and they disagree. In mouse cells apigenin turned up testosterone-making machinery, while female rats given apigenin on its own ended up with less testosterone.",
    "sources": [
     {
      "pmid": "20537519",
@@ -466,66 +429,6 @@
    "counter_sources": []
   },
   {
-   "id": "nad-levels",
-   "claim": "NAD Levels",
-   "type": "benefit",
-   "applies_to": "A blood test, not something you feel",
-   "effect": "too_little_research",
-   "direction": "neutral",
-   "studies": 0,
-   "studies_basis": "No trial has measured NAD in people taking apigenin. Searched PubMed for apigenin with NAD or CD38 alongside clinical trial, randomized or placebo (2 hits, neither a human trial), and checked the registered apigenin studies on ClinicalTrials.gov.",
-   "participants": 0,
-   "consistency": "low",
-   "quality": "some_concerns",
-   "grade": "D",
-   "grade_override": null,
-   "grade_reason": "D here means not tested. The NAD story rests on mice and on cell work showing apigenin blocks CD38, an enzyme that uses NAD up. Nobody has drawn blood from people on apigenin and measured it.",
-   "safety_label": null,
-   "effect_number": null,
-   "real_life": "Even if a pill did raise this number, nobody has shown that raising it makes you feel or perform any different. There is no result here to go on either way.",
-   "groups": [
-    {
-     "group": "Mice",
-     "finding": "Injected apigenin, 100 mg per kg of body weight a day for a week, nearly doubled NAD in the liver. That dose by injection is nothing like a capsule."
-    },
-    {
-     "group": "Aging claims",
-     "finding": "The 2024 review of apigenin and aging says clinical studies have yet to look at whether apigenin affects aging at all."
-    }
-   ],
-   "dose": "No tested dose that we found",
-   "duration": "No tested length that we found",
-   "plain_english": "Apigenin is sold as an NAD booster because it blocks CD38, an enzyme that burns NAD up. That has been shown in mice, where injected apigenin nearly doubled NAD in the liver. We found no study that measured NAD in a person taking apigenin, by mouth or otherwise. So this is an animal result being sold as a human one.",
-   "sources": [
-    {
-     "pmid": "38476603",
-     "doi": "10.3389/fnut.2024.1359176",
-     "title": "Apigenin: a natural molecule at the intersection of sleep and aging.",
-     "first_author": "Kramer DJ",
-     "year": 2024,
-     "journal": "Frontiers in Nutrition",
-     "type": "other",
-     "read": "full_text",
-     "finding_quote": "Clinical studies have yet to directly investigate apigenin's ability to influence aging.",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "35452808",
-     "doi": "10.1016/j.freeradbiomed.2022.04.007",
-     "title": "Absorption, distribution, metabolism and excretion of apigenin and its glycosides in healthy male adults.",
-     "first_author": "Borges G",
-     "year": 2022,
-     "journal": "Free Radical Biology and Medicine",
-     "type": "other",
-     "read": "abstract",
-     "finding_quote": "Apigenin per se was poorly absorbed with metabolites equivalent to 0.5% of intake excreted in urine 0-24 h post-intake.",
-     "funding_or_coi": "One author works for Mars Inc., which the trial's registry entry lists as a collaborator."
-    }
-   ],
-   "counter_evidence": "none found after searching: apigenin AND (NAD OR CD38) AND (clinical trial OR randomized OR placebo) (PubMed, 2 hits, neither in people); apigenin supplementation AND humans AND NAD+ (PubMed, 3 hits, no trial)",
-   "counter_sources": []
-  },
-  {
    "id": "bleeding",
    "claim": "Bleeding",
    "type": "safety",
@@ -533,33 +436,37 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 0,
-   "studies_basis": "No controlled trial has given an apigenin supplement and checked clotting or bleeding. A 1998 crossover trial fed 18 healthy people dried parsley holding 84 mg of apigenin a day for a week and measured platelets and clotting, but parsley is food rather than the supplement, so it is not counted here. One case report names chamomile products, not apigenin.",
+   "studies_basis": "We found no controlled trial that gave an isolated apigenin supplement and checked clotting or bleeding. Two small crossover trials in healthy people come close, one with dried parsley (18 people, 84 mg of apigenin a day) and one with chamomile tea and capsules (12 people). Parsley and chamomile are different products, so neither is counted here. One case report names chamomile products, not apigenin.",
    "participants": 0,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "Unclear",
    "grade_override": null,
-   "grade_reason": "Nobody has measured bleeding in people taking an apigenin supplement, so this is missing research rather than a warning. There is one published case of serious bleeding, in a 70-year-old woman on warfarin who had been using chamomile tea and lotion. The one human measurement of apigenin itself, from parsley, found no change in clotting.",
+   "grade_reason": "We found nobody who has measured clotting or bleeding with an apigenin capsule, so this is missing research rather than proof of harm. Two small human studies, one of parsley and one of chamomile, found no change in clotting in healthy people. Neither covers people on blood thinners, and there is one published case of serious bleeding in a woman on warfarin who used chamomile.",
    "safety_label": "Not measured on its own",
    "effect_number": null,
-   "real_life": "In 18 healthy people, a week of parsley giving 84 mg of apigenin a day left platelets and clotting unchanged. That is reassuring about parsley at dinner. It says nothing about a capsule taken alongside a blood thinner.",
+   "real_life": "A week of parsley or a week of strong chamomile left clotting tests unchanged in healthy people. That is reassuring about food and tea. It says nothing about a capsule taken alongside a blood thinner.",
    "groups": [
     {
      "group": "People on warfarin",
-     "finding": "One case report: a 70-year-old woman on warfarin was admitted to hospital with internal bleeding after using chamomile tea and body lotion. The chamomile insomnia trial would not enroll anyone taking warfarin."
+     "finding": "One case report: a 70-year-old woman on warfarin was admitted to the hospital with internal bleeding after using chamomile tea and body lotion. She also had a chest or airway infection and took other medicines that may have played a part, so chamomile isn't proven to be the cause."
     },
     {
-     "group": "Test tubes",
-     "finding": "Apigenin slows CYP2C9, the liver enzyme that clears warfarin and losartan, at concentrations used in the lab. Whether a capsule reaches those levels in a person is unknown, and very little swallowed apigenin gets into the blood."
+     "group": "Healthy people taking chamomile",
+     "finding": "12 healthy adults took chamomile capsules (1.2% apigenin), 9 tea bags a day, or placebo, for a week each. Clotting tests did not change. Nobody in the study took warfarin."
     },
     {
      "group": "Healthy people eating parsley",
      "finding": "A week of 5 g of dried parsley a day, giving 84 mg of apigenin, changed nothing in platelets or clotting in 18 adults."
+    },
+    {
+     "group": "Test tubes",
+     "finding": "Apigenin slows CYP2C9, the liver enzyme that clears the most active part of warfarin, at concentrations used in the lab. We found nothing showing whether a capsule gets that high in a person, and very little swallowed pure apigenin is absorbed."
     }
    ],
    "dose": "No tested dose for this. The parsley trial gave 84 mg of apigenin a day.",
-   "duration": "One week in the parsley trial.",
-   "plain_english": "The real question here is blood thinners. In test tubes apigenin slows CYP2C9, the liver enzyme that clears warfarin, which would in theory push warfarin levels up. Nobody has tested that in people on apigenin capsules, and the one human measurement, from parsley, found no change in clotting. There is a single case report of serious bleeding in a woman on warfarin who used chamomile products. If you take a blood thinner, ask your doctor before you start.",
+   "duration": "One week in each of the parsley and chamomile trials.",
+   "plain_english": "The real question here is blood thinners. In test tubes apigenin slows the liver enzyme that clears warfarin, which could in theory push warfarin levels up, and we found no study of that in people. Parsley and chamomile didn't change clotting tests in healthy people, but one woman on warfarin bled seriously after using chamomile. If you take a blood thinner, ask your doctor before you start.",
    "sources": [
     {
      "pmid": "27287328",
@@ -583,6 +490,42 @@
      "type": "other",
      "read": "abstract",
      "finding_quote": "We describe the case of a 70-year-old woman who, while being treated with warfarin, was admitted to hospital with multiple internal hemorrhages after having used chamomile products (tea and body lotion)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37730613",
+     "doi": "10.1186/s13741-023-00339-7",
+     "title": "Effect of chamomile intake on blood coagulation tests in healthy volunteers: a randomized, placebo-controlled, crossover trial.",
+     "first_author": "Schwartz JA",
+     "year": 2023,
+     "journal": "Perioperative Medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Each of these capsules contains 500 mg of a chamomile extract which has been standardized by the manufacturer to 1.2% apigenin content by weight.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37730613",
+     "doi": "10.1186/s13741-023-00339-7",
+     "title": "Effect of chamomile intake on blood coagulation tests in healthy volunteers: a randomized, placebo-controlled, crossover trial.",
+     "first_author": "Schwartz JA",
+     "year": 2023,
+     "journal": "Perioperative Medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "chamomile constituents only weakly inhibit the CYP2C9 isozyme that metabolizes the highly active S-enantiomer of warfarin",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37730613",
+     "doi": "10.1186/s13741-023-00339-7",
+     "title": "Effect of chamomile intake on blood coagulation tests in healthy volunteers: a randomized, placebo-controlled, crossover trial.",
+     "first_author": "Schwartz JA",
+     "year": 2023,
+     "journal": "Perioperative Medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Interestingly, the authors did not discuss the potential role of the patient’s respiratory tract infection and concurrent use of alendronate, amiodarone, and camphor lotion (which may contain salicylates) on warfarin sensitivity",
      "funding_or_coi": null
     },
     {
@@ -610,8 +553,32 @@
      "funding_or_coi": "One author works for Mars Inc., which the trial's registry entry lists as a collaborator."
     }
    ],
-   "counter_evidence": "The one human measurement points the other way: a week of parsley at 84 mg of apigenin a day did not change platelets, clotting or factor VII in 18 healthy adults, and the authors concluded the lab effect needs concentrations the body cannot reach.",
+   "counter_evidence": "Two small human studies point the other way. A week of parsley at 84 mg of apigenin a day did not change platelets or clotting in 18 healthy adults, and a week of chamomile capsules or strong tea did not change clotting tests in 12. Neither study included people on blood thinners.",
    "counter_sources": [
+    {
+     "pmid": "37730613",
+     "doi": "10.1186/s13741-023-00339-7",
+     "title": "Effect of chamomile intake on blood coagulation tests in healthy volunteers: a randomized, placebo-controlled, crossover trial.",
+     "first_author": "Schwartz JA",
+     "year": 2023,
+     "journal": "Perioperative Medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Chamomile intake by tea or capsule does not prolong PT.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37730613",
+     "doi": "10.1186/s13741-023-00339-7",
+     "title": "Effect of chamomile intake on blood coagulation tests in healthy volunteers: a randomized, placebo-controlled, crossover trial.",
+     "first_author": "Schwartz JA",
+     "year": 2023,
+     "journal": "Perioperative Medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Our study excluded subjects actively taking warfarin, thus it is theoretically possible that chamomile might still potentiate warfarin effects.",
+     "funding_or_coi": null
+    },
     {
      "pmid": "9459373",
      "doi": "10.1093/ajcn/67.2.255",
@@ -628,9 +595,9 @@
   }
  ],
  "dosing": {
-  "typical": "No dose has been shown to do anything in people. The one trial with apigenin in the bottle used 50 mg in the evening, mixed with magnesium and L-theanine. A registered hospital study gave 50 mg a day to 20 older intensive care patients for 4 days; its results have not been posted.",
-  "timing": "Sold as an evening supplement, on the strength of mouse work and chamomile. We found no trial comparing times of day, and no trial of apigenin on its own at any time of day.",
-  "with_food": "What you take it with may matter more than the dose. In healthy men, pure apigenin was barely absorbed: markers equal to 0.5% of the dose showed up in urine over 24 hours, against 11% from a parsley drink and 34% from chamomile tea. Nobody has compared taking a capsule with and without food.",
+  "typical": "No dose of apigenin on its own has been shown to help with sleep, anxiety or testosterone. One blend trial used 50 mg in the evening, mixed with magnesium and L-theanine. A registered hospital study (NCT05999682) compared 50 mg a day with placebo for 4 days in 20 older people with sepsis; its results have not been posted.",
+  "timing": "We found no trial comparing times of day. The blend trial that used 50 mg gave it in the evening.",
+  "with_food": "What the apigenin comes in may matter more than the dose. In healthy men, pure apigenin was barely absorbed: markers equal to 0.5% of the dose showed up in urine over 24 hours, against 11% from a parsley drink and 34% from chamomile tea. We found no study comparing a capsule with and without food.",
   "sources": [
    {
     "pmid": "42829807",
@@ -641,7 +608,7 @@
     "journal": "Journal of the International Society of Sports Nutrition",
     "type": "RCT",
     "read": "full_text",
-    "finding_quote": "morning-only supplementation with ashwagandha and R. rosea was sufficient to elicit significant improvements across multiple outcome measures, whereas evening-only supplementation was insufficient.",
+    "finding_quote": "The active PM product contained 2 g Magnesium L-threonate (delivering 145 mg of magnesium) (Magtein^®^), 200 mg L-theanine, and 50 mg apigenin (from grapefruit).",
     "funding_or_coi": "The finished products were produced by Momentous LLC, which the trial's registry entry lists as a collaborator."
    },
    {
@@ -665,7 +632,19 @@
     "journal": "Free Radical Biology and Medicine",
     "type": "other",
     "read": "abstract",
-    "finding_quote": "Consumption of chamomile tea containing apigenin-7'-O-glucoside resulted in a 2 h C_max_ of Ap-4'-GlcUA, in keeping with absorption in the upper GIT. Urinary excretion was equivalent to 34% of intake.",
+    "finding_quote": "Urinary excretion of the three metabolites corresponded to 11.2% of intake.",
+    "funding_or_coi": "One author works for Mars Inc., which the trial's registry entry lists as a collaborator."
+   },
+   {
+    "pmid": "35452808",
+    "doi": "10.1016/j.freeradbiomed.2022.04.007",
+    "title": "Absorption, distribution, metabolism and excretion of apigenin and its glycosides in healthy male adults.",
+    "first_author": "Borges G",
+    "year": 2022,
+    "journal": "Free Radical Biology and Medicine",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Urinary excretion was equivalent to 34% of intake.",
     "funding_or_coi": "One author works for Mars Inc., which the trial's registry entry lists as a collaborator."
    }
   ]
@@ -673,19 +652,19 @@
  "forms": [
   {
    "form": "Pure apigenin capsules",
-   "what_we_know": "The only trial we found with apigenin in a capsule used 50 mg from grapefruit, alongside magnesium and L-theanine, for 2 weeks. On its own it has never been tested in people for sleep, calm or testosterone. Pure apigenin is also the worst absorbed form: markers equal to about 0.5% of the dose turned up in urine in healthy men.",
+   "what_we_know": "We found no trial of these for sleep, calm or testosterone. Pure apigenin was also the worst absorbed form in healthy men: markers equal to about 0.5% of the dose turned up in urine.",
    "sources": [
     {
-     "pmid": "42829807",
-     "doi": "10.1080/15502783.2026.2740227",
-     "title": "Modulating stress and sleep through a multi-compound dietary supplement: a randomized, double-blind, placebo-controlled trial",
-     "first_author": "Mastrofini GF",
-     "year": 2026,
-     "journal": "Journal of the International Society of Sports Nutrition",
-     "type": "RCT",
+     "pmid": "38476603",
+     "doi": "10.3389/fnut.2024.1359176",
+     "title": "Apigenin: a natural molecule at the intersection of sleep and aging.",
+     "first_author": "Kramer DJ",
+     "year": 2024,
+     "journal": "Frontiers in Nutrition",
+     "type": "other",
      "read": "full_text",
-     "finding_quote": "morning-only supplementation with ashwagandha and R. rosea was sufficient to elicit significant improvements across multiple outcome measures, whereas evening-only supplementation was insufficient.",
-     "funding_or_coi": "The finished products were produced by Momentous LLC, which the trial's registry entry lists as a collaborator."
+     "finding_quote": "More clinical studies are also needed to assess the ability of apigenin on its own – as opposed to apigenin in chamomile extract – to impact sleep-relevant parameters.",
+     "funding_or_coi": null
     },
     {
      "pmid": "35452808",
@@ -702,9 +681,21 @@
    ]
   },
   {
-   "form": "Chamomile extract (about 1% apigenin)",
-   "what_we_know": "This is where nearly all the human research sits. At about 1% apigenin, a 500 mg chamomile capsule holds roughly 5 mg, so a 50 mg apigenin capsule is a different thing altogether. Chamomile has its own results, good and bad, and its own authors say they cannot tell whether those come from apigenin or from everything else in the plant.",
+   "form": "Chamomile extract (usually about 1% apigenin)",
+   "what_we_know": "This is where most of the human research sits. Extracts are usually about 1% apigenin, so a 500 mg capsule holds roughly 5 mg. The one in the insomnia trial was stronger, at about 4%, or roughly 23 mg of apigenin a day. Reviewers say they can't tell whether chamomile's results come from apigenin or from something else in the plant.",
    "sources": [
+    {
+     "pmid": "38476603",
+     "doi": "10.3389/fnut.2024.1359176",
+     "title": "Apigenin: a natural molecule at the intersection of sleep and aging.",
+     "first_author": "Kramer DJ",
+     "year": 2024,
+     "journal": "Frontiers in Nutrition",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Many of these studies utilize chamomile extract, which is often about 1% apigenin by mass (0.8–1.2%) and in which apigenin is a bioactive ingredient.",
+     "funding_or_coi": null
+    },
     {
      "pmid": "38476603",
      "doi": "10.3389/fnut.2024.1359176",
@@ -718,22 +709,22 @@
      "funding_or_coi": null
     },
     {
-     "pmid": "39106912",
-     "doi": "10.1016/j.ctim.2024.103071",
-     "title": "Effects of chamomile (Matricaria chamomilla L.) on sleep: A systematic review and meta-analysis of clinical trials.",
-     "first_author": "Kazemi A",
-     "year": 2024,
-     "journal": "Complementary Therapies in Medicine",
-     "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "A significant reduction in PSQI score (WMD: -1.88, 95 %CI: -3.46, -0.31, I2: 88.4 %, n = 5) was found.",
-     "funding_or_coi": null
+     "pmid": "21939549",
+     "doi": "10.1186/1472-6882-11-78",
+     "title": "Preliminary examination of the efficacy and safety of a standardized chamomile extract for chronic primary insomnia: a randomized placebo-controlled pilot study.",
+     "first_author": "Zick SM",
+     "year": 2011,
+     "journal": "BMC Complementary and Alternative Medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "90 mg of chamomile extract contained 3.9 mg of apigenin",
+     "funding_or_coi": "Funded by the US National Institutes of Health through the University of Michigan. The authors declare no competing interests."
     }
    ]
   },
   {
    "form": "Chamomile tea",
-   "what_we_know": "Far more of the apigenin in chamomile tea reaches your blood than from a pure apigenin capsule: markers equal to 34% of the dose came out in urine, against 0.5% for pure apigenin. The chamomile tea trials test the tea, not apigenin.",
+   "what_we_know": "Apigenin from chamomile tea was absorbed far better than pure apigenin in healthy men: markers equal to 34% of the dose came out in urine, against 0.5%. Trials of chamomile tea test the tea, not apigenin.",
    "sources": [
     {
      "pmid": "35452808",
@@ -744,14 +735,26 @@
      "journal": "Free Radical Biology and Medicine",
      "type": "other",
      "read": "abstract",
-     "finding_quote": "Consumption of chamomile tea containing apigenin-7'-O-glucoside resulted in a 2 h C_max_ of Ap-4'-GlcUA, in keeping with absorption in the upper GIT. Urinary excretion was equivalent to 34% of intake.",
+     "finding_quote": "Urinary excretion was equivalent to 34% of intake.",
+     "funding_or_coi": "One author works for Mars Inc., which the trial's registry entry lists as a collaborator."
+    },
+    {
+     "pmid": "35452808",
+     "doi": "10.1016/j.freeradbiomed.2022.04.007",
+     "title": "Absorption, distribution, metabolism and excretion of apigenin and its glycosides in healthy male adults.",
+     "first_author": "Borges G",
+     "year": 2022,
+     "journal": "Free Radical Biology and Medicine",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Apigenin per se was poorly absorbed with metabolites equivalent to 0.5% of intake excreted in urine 0-24 h post-intake.",
      "funding_or_coi": "One author works for Mars Inc., which the trial's registry entry lists as a collaborator."
     }
    ]
   },
   {
    "form": "Parsley, celery and other food",
-   "what_we_know": "Apigenin turns up in parsley, celery, chamomile, thyme, oregano, basil, tea, beer, wine and citrus. Five grams of dried parsley a day gives about 84 mg of apigenin, more than the 50 mg used in the one supplement trial, and a week of it changed nothing in clotting tests in 18 healthy adults. Nobody has tested whether eating it does anything for sleep.",
+   "what_we_know": "Apigenin turns up in parsley, celery, onions, chamomile, thyme, oregano, basil, tea, beer, wine, grapefruit and oranges. Five grams of dried parsley a day gives about 84 mg. In one survey, people who ate little apigenin slept worse, but a survey link can't show that apigenin was the reason.",
    "sources": [
     {
      "pmid": "38476603",
@@ -762,7 +765,19 @@
      "journal": "Frontiers in Nutrition",
      "type": "other",
      "read": "full_text",
-     "finding_quote": "Apigenin is found in a variety of fruits, vegetables, herbs, and beverages including parsley, celery, onions, chamomile, thyme, oregano, basil, tea, beer, wine, grapefruit, and oranges.",
+     "finding_quote": "Apigenin is present, mainly in a glycosylated form, in several vegetables, herbs, beverages, and fruit, including parsley, celery, onions, chamomile, thyme, oregano, basil, tea, beer, wine, grapefruit, and oranges",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38476603",
+     "doi": "10.3389/fnut.2024.1359176",
+     "title": "Apigenin: a natural molecule at the intersection of sleep and aging.",
+     "first_author": "Kramer DJ",
+     "year": 2024,
+     "journal": "Frontiers in Nutrition",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Specifically, a low level of dietary apigenin intake was associated with worse sleep quality",
      "funding_or_coi": null
     },
     {
@@ -780,9 +795,21 @@
    ]
   },
   {
-   "form": "Evening sleep blends with magnesium and L-theanine",
-   "what_we_know": "This is how most people meet apigenin. The one trial of that combination, 50 mg of apigenin with magnesium L-threonate and L-theanine for 2 weeks in 103 active adults, found nothing for sleep or stress against placebo, while the morning ashwagandha blend in the same trial did help. The products were made by the supplement company behind the blend.",
+   "form": "Sleep blends with magnesium and L-theanine",
+   "what_we_know": "Two trials, both 2 weeks long, and they disagree. A three-ingredient evening capsule with 50 mg of apigenin did nothing for sleep or stress in 25 people against 27 on placebo. A six-ingredient blend improved self-rated sleep in 14 people, but that trial isn't peer reviewed yet and its author owns shares in the company behind it. Neither shows what apigenin adds.",
    "sources": [
+    {
+     "pmid": "42829807",
+     "doi": "10.1080/15502783.2026.2740227",
+     "title": "Modulating stress and sleep through a multi-compound dietary supplement: a randomized, double-blind, placebo-controlled trial",
+     "first_author": "Mastrofini GF",
+     "year": 2026,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The active PM product contained 2 g Magnesium L-threonate (delivering 145 mg of magnesium) (Magtein^®^), 200 mg L-theanine, and 50 mg apigenin (from grapefruit).",
+     "funding_or_coi": "The finished products were produced by Momentous LLC, which the trial's registry entry lists as a collaborator."
+    },
     {
      "pmid": "42829807",
      "doi": "10.1080/15502783.2026.2740227",
@@ -794,15 +821,27 @@
      "read": "full_text",
      "finding_quote": "morning-only supplementation with ashwagandha and R. rosea was sufficient to elicit significant improvements across multiple outcome measures, whereas evening-only supplementation was insufficient.",
      "funding_or_coi": "The finished products were produced by Momentous LLC, which the trial's registry entry lists as a collaborator."
+    },
+    {
+     "pmid": null,
+     "doi": "10.51224/sportrxiv.1090",
+     "title": "A Magnesium-Based Multi-Ingredient Supplement Improves Subjective Sleep Quality but Not Short-Term Recovery Following Exercise-Induced Muscle Damage in Recreationally Active Adults",
+     "first_author": "Gurney T",
+     "year": 2026,
+     "journal": "SportRxiv (preprint, not peer reviewed)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Sleep quality was significantly improved during supplementation compared with placebo, with lower GSQS total scores indicating reduced sleep disturbance (β = -0.388, 95% CI -0.688 to -0.089, p = 0.011).",
+     "funding_or_coi": "The author is an unpaid scientific adviser to, and minority shareholder in, 8hours B.V., the company behind the product (read in a search extract of the preprint; the file itself could not be opened)."
     }
    ]
   }
  ],
  "safety": {
-  "upper_limit": "We found no official safe limit. The longest human use we found with apigenin in the bottle was 2 weeks, inside a blend, so nothing is known about months of daily use. In mice, apigenin injected at 100 and 200 mg per kg of body weight damaged the liver, and 50 mg per kg a day for 2 weeks caused slight liver cell damage. Those are injections at doses far above a capsule, in animals, and we found no report of liver trouble in a person taking apigenin.",
-  "side_effects": "Little to go on. In the 2-week blend trial, nobody in the evening group dropped out for side effects; the two people who stopped for possible side effects were in the morning ashwagandha group. For chamomile, a 2025 review of 72 trials in 2,896 people counted 65 side effects across 10 trials, mostly stomach trouble and drowsiness, none of them serious. The same review found 11 case reports, 6 of them allergic reactions, including 3 severe ones.",
-  "interactions": "Nobody has tested apigenin with medicines in people. In test tubes it slows CYP2C9, the liver enzyme that clears warfarin, losartan and other common medicines, which in theory could push their levels up. There is one case report of serious bleeding in a woman on warfarin who used chamomile tea and lotion, and the chamomile insomnia trial refused anyone taking warfarin or cyclosporine, a transplant medicine. Treat a blood thinner as a reason to ask first, not a reason to guess.",
-  "talk_to_clinician_first": "Ask a doctor first if you take a blood thinner, or any medicine where the dose has to be exact. Don't take it if you're pregnant or breastfeeding: there is no human safety research on apigenin, and a 2025 review found there isn't enough data on chamomile in pregnancy or breastfeeding either. If you react to ragweed, daisies or marigolds, be careful with chamomile products in particular: severe allergic reactions have been reported with chamomile.",
+  "upper_limit": "We found no official safe limit. The two blend trials with apigenin in them each ran 2 weeks, and we found nothing on months of daily use. In mice, apigenin injected at 100 and 200 mg per kg of body weight damaged the liver, and 50 mg per kg a day for 2 weeks caused slight liver cell damage. Those are injections in animals, at doses far above a capsule.",
+  "side_effects": "Little to go on. In the 2-week evening blend trial, nobody in the evening group dropped out for side effects; the two people who stopped for possible side effects were in the morning ashwagandha group. For chamomile, a 2025 review of 72 trials counted 65 side effects among 2,896 people. The most common were stomach trouble and drowsiness, which passed on their own, but 28 of the trials gave no side-effect data at all. The same review found 11 case reports, 6 of them allergic reactions, 3 of those severe.",
+  "interactions": "We found no study of apigenin with medicines in people. In test tubes it slows CYP2C9, a liver enzyme that clears warfarin and losartan, which in theory could push their levels up. One woman on warfarin bled seriously after using chamomile tea and lotion. Raised levels of cyclosporine, a medicine that holds back the immune system, have been reported in patients using chamomile. The chamomile insomnia trial refused anyone taking warfarin or cyclosporine.",
+  "talk_to_clinician_first": "Ask a doctor first if you take a blood thinner, cyclosporine, or any medicine where the dose has to be exact. Don't take it if you're pregnant or breastfeeding: we found no human safety research on apigenin there, and a 2025 review found there isn't enough data on chamomile either. If you're allergic to ragweed, be careful with chamomile products in particular: the insomnia trial kept people with that allergy out, and severe allergic reactions to chamomile have been reported.",
   "sources": [
    {
     "pmid": "22359648",
@@ -849,7 +888,31 @@
     "journal": "Complementary Therapies in Medicine",
     "type": "systematic review",
     "read": "abstract",
-    "finding_quote": "In these trials, 2896 patients received chamomile, and 65 adverse events were reported across 10 trials. The most common adverse events were gastrointestinal complications and drowsiness",
+    "finding_quote": "In these trials, 2896 patients received chamomile, and 65 adverse events were reported across 10 trials.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40374153",
+    "doi": "10.1016/j.ctim.2025.103192",
+    "title": "Chamomile: A systematic review of adverse events.",
+    "first_author": "Ostovar M",
+    "year": 2025,
+    "journal": "Complementary Therapies in Medicine",
+    "type": "systematic review",
+    "read": "abstract",
+    "finding_quote": "The most common adverse events were gastrointestinal complications and drowsiness, both of which were self-limiting and non-serious.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40374153",
+    "doi": "10.1016/j.ctim.2025.103192",
+    "title": "Chamomile: A systematic review of adverse events.",
+    "first_author": "Ostovar M",
+    "year": 2025,
+    "journal": "Complementary Therapies in Medicine",
+    "type": "systematic review",
+    "read": "abstract",
+    "finding_quote": "Unfortunately, the incomplete reporting of adverse events in these trials, along with the absence of any data on adverse events in 28 trials, limited the scope of our review.",
     "funding_or_coi": null
    },
    {
@@ -889,6 +952,18 @@
     "funding_or_coi": null
    },
    {
+    "pmid": "37730613",
+    "doi": "10.1186/s13741-023-00339-7",
+    "title": "Effect of chamomile intake on blood coagulation tests in healthy volunteers: a randomized, placebo-controlled, crossover trial.",
+    "first_author": "Schwartz JA",
+    "year": 2023,
+    "journal": "Perioperative Medicine",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "chamomile constituents only weakly inhibit the CYP2C9 isozyme that metabolizes the highly active S-enantiomer of warfarin",
+    "funding_or_coi": null
+   },
+   {
     "pmid": "16636327",
     "doi": "10.1503/cmaj.051191",
     "title": "Warfarin interaction with Matricaria chamomilla.",
@@ -901,6 +976,18 @@
     "funding_or_coi": null
    },
    {
+    "pmid": "24527031",
+    "doi": "10.1155/2014/145325",
+    "title": "Cyclosporine and herbal supplement interactions.",
+    "first_author": "Colombo D",
+    "year": 2014,
+    "journal": "Journal of Toxicology",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Increased CyA concentration has been reported in patients with grapefruit juice, chamomile, or berberine, and with cannabidiol or resveratrol in animal studies.",
+    "funding_or_coi": "Two of the three authors work for Novartis Farma."
+   },
+   {
     "pmid": "21939549",
     "doi": "10.1186/1472-6882-11-78",
     "title": "Preliminary examination of the efficacy and safety of a standardized chamomile extract for chronic primary insomnia: a randomized placebo-controlled pilot study.",
@@ -909,7 +996,7 @@
     "journal": "BMC Complementary and Alternative Medicine",
     "type": "RCT",
     "read": "full_text",
-    "finding_quote": "There were no significant differences between groups in changes in sleep diary measures, including total sleep time (TST), sleep efficiency, sleep latency, wake after sleep onset (WASO), sleep quality, and number of awakenings.",
+    "finding_quote": "known allergy or sensitivity to chamomile or members of the ragweed family; and currently taking cyclosporine, warfarin, or any hypnotic medication",
     "funding_or_coi": "Funded by the US National Institutes of Health through the University of Michigan. The authors declare no competing interests."
    }
   ]
@@ -917,7 +1004,7 @@
  "myths": [
   {
    "claim": "The chamomile research proves apigenin works",
-   "reality": "Chamomile is about 1% apigenin plus dozens of other compounds, and the researchers who review it say they cannot tell which part does what. The 2024 review of apigenin and sleep asks, in plain words, for trials of apigenin on its own.",
+   "reality": "Chamomile extract is usually only about 1% apigenin, though the one in the insomnia trial held about 4%. Researchers who reviewed it say they can't tell whether apigenin or something else in the plant does the work. They ask, in plain words, for trials of apigenin on its own.",
    "sources": [
     {
      "pmid": "38476603",
@@ -942,12 +1029,36 @@
      "read": "full_text",
      "finding_quote": "It is difficult to be certain whether the effects observed from chamomile extract in these studies are solely due to apigenin, other components of chamomile, or a combination of both.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "38476603",
+     "doi": "10.3389/fnut.2024.1359176",
+     "title": "Apigenin: a natural molecule at the intersection of sleep and aging.",
+     "first_author": "Kramer DJ",
+     "year": 2024,
+     "journal": "Frontiers in Nutrition",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Many of these studies utilize chamomile extract, which is often about 1% apigenin by mass (0.8–1.2%) and in which apigenin is a bioactive ingredient.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21939549",
+     "doi": "10.1186/1472-6882-11-78",
+     "title": "Preliminary examination of the efficacy and safety of a standardized chamomile extract for chronic primary insomnia: a randomized placebo-controlled pilot study.",
+     "first_author": "Zick SM",
+     "year": 2011,
+     "journal": "BMC Complementary and Alternative Medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "90 mg of chamomile extract contained 3.9 mg of apigenin",
+     "funding_or_coi": "Funded by the US National Institutes of Health through the University of Michigan. The authors declare no competing interests."
     }
    ]
   },
   {
    "claim": "It raises your NAD and slows aging",
-   "reality": "That comes from mice, where apigenin injected at 100 mg per kg of body weight a day for a week nearly doubled NAD in the liver. The review that reports it also says clinical studies have yet to look at apigenin and aging at all.",
+   "reality": "That comes from mice, where apigenin injected at 100 mg per kg of body weight a day for a week nearly doubled NAD in the liver. We found no study that measured NAD in people taking apigenin. The review that reports the mouse result says clinical studies have yet to look directly at apigenin and aging.",
    "sources": [
     {
      "pmid": "38476603",
@@ -958,14 +1069,26 @@
      "journal": "Frontiers in Nutrition",
      "type": "other",
      "read": "full_text",
-     "finding_quote": "Clinical studies have yet to directly investigate apigenin's ability to influence aging.",
+     "finding_quote": "Specifically, mouse NAD^+^ levels in the liver were nearly doubled in response to apigenin",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38476603",
+     "doi": "10.3389/fnut.2024.1359176",
+     "title": "Apigenin: a natural molecule at the intersection of sleep and aging.",
+     "first_author": "Kramer DJ",
+     "year": 2024,
+     "journal": "Frontiers in Nutrition",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Clinical studies have yet to directly investigate apigenin’s ability to influence aging.",
      "funding_or_coi": null
     }
    ]
   },
   {
    "claim": "The magnesium, theanine and apigenin sleep stack is proven",
-   "reality": "The one trial of that evening combination found nothing. Over 2 weeks in 103 healthy active adults it did not beat placebo on perceived stress, sleep quality scores or anything measured by a sleep-tracking ring, and time awake during the night went up in that group after two weeks.",
+   "reality": "The one trial we found of that exact trio found nothing: 25 active adults did no better than 27 on placebo for stress, sleep quality scores or time to fall asleep. A six-ingredient blend that also has tart cherry did better in 14 people, but that trial isn't peer reviewed yet. Two small trials that disagree aren't proof.",
    "sources": [
     {
      "pmid": "42829807",
@@ -988,14 +1111,26 @@
      "journal": "Journal of the International Society of Sports Nutrition",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "The AM group (p = 0.049; d = 0.62) and PM group (p = 0.009; d = 0.94) had an increase in WASO after treatment week 2.",
+     "finding_quote": "No effects were observed for SQI, sleep efficiency, sleep latency, sleep duration, total sleep time, wake transitions, and average heart rate (p > 0.05).",
      "funding_or_coi": "The finished products were produced by Momentous LLC, which the trial's registry entry lists as a collaborator."
+    },
+    {
+     "pmid": null,
+     "doi": "10.51224/sportrxiv.1090",
+     "title": "A Magnesium-Based Multi-Ingredient Supplement Improves Subjective Sleep Quality but Not Short-Term Recovery Following Exercise-Induced Muscle Damage in Recreationally Active Adults",
+     "first_author": "Gurney T",
+     "year": 2026,
+     "journal": "SportRxiv (preprint, not peer reviewed)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Sleep quality was significantly improved during supplementation compared with placebo, with lower GSQS total scores indicating reduced sleep disturbance (β = -0.388, 95% CI -0.688 to -0.089, p = 0.011).",
+     "funding_or_coi": "The author is an unpaid scientific adviser to, and minority shareholder in, 8hours B.V., the company behind the product (read in a search extract of the preprint; the file itself could not be opened)."
     }
    ]
   },
   {
    "claim": "It's a natural testosterone booster",
-   "reality": "No human trial has measured testosterone with apigenin. In a dish of mouse cells it switched on testosterone-making machinery, and female rats given apigenin on its own ended up with lower testosterone. That is not evidence for a man taking a capsule.",
+   "reality": "We found no human trial that measured testosterone with apigenin. In a dish of mouse cells it turned up testosterone-making machinery, and female rats given apigenin on its own ended up with lower testosterone. That is not evidence for a man taking a capsule.",
    "sources": [
     {
      "pmid": "20537519",
@@ -1025,7 +1160,7 @@
   },
   {
    "claim": "A bigger number on the label means more apigenin in you",
-   "reality": "Pure apigenin is poorly absorbed. In healthy men, markers equal to 0.5% of a pure apigenin dose came out in urine, against 11% from a parsley drink and 34% from chamomile tea. The form matters more than the milligrams on the front of the bottle.",
+   "reality": "Pure apigenin is poorly absorbed. In healthy men, markers equal to 0.5% of a pure apigenin dose came out in urine, against 11% from a parsley drink and 34% from chamomile tea. The form can matter more than the milligrams on the front of the bottle.",
    "sources": [
     {
      "pmid": "35452808",
@@ -1038,28 +1173,53 @@
      "read": "abstract",
      "finding_quote": "Apigenin per se was poorly absorbed with metabolites equivalent to 0.5% of intake excreted in urine 0-24 h post-intake.",
      "funding_or_coi": "One author works for Mars Inc., which the trial's registry entry lists as a collaborator."
+    },
+    {
+     "pmid": "35452808",
+     "doi": "10.1016/j.freeradbiomed.2022.04.007",
+     "title": "Absorption, distribution, metabolism and excretion of apigenin and its glycosides in healthy male adults.",
+     "first_author": "Borges G",
+     "year": 2022,
+     "journal": "Free Radical Biology and Medicine",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Urinary excretion of the three metabolites corresponded to 11.2% of intake.",
+     "funding_or_coi": "One author works for Mars Inc., which the trial's registry entry lists as a collaborator."
+    },
+    {
+     "pmid": "35452808",
+     "doi": "10.1016/j.freeradbiomed.2022.04.007",
+     "title": "Absorption, distribution, metabolism and excretion of apigenin and its glycosides in healthy male adults.",
+     "first_author": "Borges G",
+     "year": 2022,
+     "journal": "Free Radical Biology and Medicine",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Urinary excretion was equivalent to 34% of intake.",
+     "funding_or_coi": "One author works for Mars Inc., which the trial's registry entry lists as a collaborator."
     }
    ]
   }
  ],
  "proposed_claims": [],
  "unsure": [
-  "Nothing on this page is a trial of apigenin on its own, because we found none. If a reviewer finds one, every row changes.",
-  "The evening blend trial (Mastrofini 2026) is the only human study with apigenin in the product. Its funding statement was not in the full text we could read; the manufacturer line comes from the methods, which say Momentous LLC produced the finished products, and from the registry entry (NCT06889584) listing Momentous as a collaborator. Worth confirming the declared funding and conflicts.",
-  "A registered trial of apigenin alone exists: NCT05999682, 50 mg a day by feeding tube for 4 days in 20 intensive care patients aged 65 and over, completed January 2024, no results posted. Registry entries can't be cited as sources in this schema, so the page mentions it only in the dose text. Worth checking whether it has published since. NCT05696665 pairs apigenin with crocin for Parkinson's; its status was unclear.",
-  "Zick 2011's full text gives about 3.9 mg of apigenin per chamomile tablet, which works out at roughly 23 mg a day on the trial's schedule. The page states only the 540 mg daily extract dose, because the tablet count was not clear enough to publish the apigenin figure.",
-  "Three searches did not run in this session (human apigenin trials for sleep, anxiety, mood or testosterone; apigenin with Leydig, StAR or aromatase and testosterone; apigenin pharmacokinetics in volunteers). Overlapping searches did run and found nothing in people, but a reviewer should repeat these three.",
-  "No official page was opened. nccih.nih.gov could not be reached from this session and the LactMed page returned a captcha, so the pregnancy and breastfeeding line rests on the chamomile adverse-event review rather than on a government source.",
-  "Scite was not used. The 21 DOIs cited here were among 24 checked with OpenAlex resolve_references: all 24 matched exactly, none retracted. Two retracted apigenin papers exist in the retraction database (Calvo-Guirado, bone healing in dogs) and neither is used. Scite check pending.",
+  "No row counts a trial of apigenin on its own, because neither we nor the reviewer found one for sleep, anxiety or testosterone. Apigenin alone has been given to people for other reasons: an absorption study in healthy men (Borges 2022), a skin cream trial (Choi 2016, PMID 27279007) and NCT05999682.",
+  "NCT05999682 enrolled 20 people in total, across the apigenin and placebo groups, aged 65 and over with sepsis; 50 mg a day by stomach tube for 4 days; completed January 2024, no results posted. Registry entries can't be cited as sources in this schema, so the page names it only in the dose text. Worth checking whether it has published since.",
+  "Gurney 2026 (SportRxiv preprint) was read as an abstract only, because sportrxiv.org can't be reached from this session. The author's adviser role and shares in 8hours B.V. come from a search engine's extract of the preprint, which also gives 50 mg of apigenin per serving; the page leaves that dose out. Funding, who supplied the product and side effects are not known. Open the file when the site can be reached.",
+  "Mastrofini 2026: no funding statement was in the full text we could read. The manufacturer line comes from the methods, which say Momentous LLC produced the finished products, and from the registry entry (NCT06889584) listing Momentous as a collaborator. The paper contradicts itself on time awake at night in the evening group (results say it rose, discussion says it fell), so the page leaves that out.",
+  "Zick 2011's apigenin figure of about 23 mg a day is our arithmetic: 3.9 mg per 90 mg of extract, 540 mg a day. The paper measured the extract one year after the trial began.",
+  "Wang 2026: \"most pointed toward calmer behavior\" is our reading of the review's Table 2, where five of the seven anxiety studies are listed as less anxiety or anxiolytic, one as no effect (Zanoli 2000) and one only as changed behavior.",
+  "No official page was opened. nccih.nih.gov could not be reached and the LactMed page returned a captcha, so the pregnancy and breastfeeding line rests on the chamomile adverse-event review.",
+  "Scite was not used; DOIs were checked with OpenAlex resolve_references and none was retracted. Two retracted apigenin papers on bone healing exist in the retraction database (Calvo-Guirado) and neither is used. Scite check pending.",
   "Chamomile aromatherapy, massage, nasal spray and tea-blend trials were left out of the chamomile comparisons on purpose: they test a smell or a mixture, not a swallowed extract, and they are even further from apigenin.",
-  "The Bleeding row's grade rests on a judgment call: the parsley trial measured clotting in people at 84 mg of apigenin a day and found nothing, which would support Likely Safe, but parsley is food rather than the supplement, so the row stays Unclear with no counted trials. A reviewer may disagree.",
-  "Daytime Grogginess was considered as a safety row and left out: no apigenin trial measured it, and the drowsiness reported in chamomile trials belongs to chamomile."
+  "The Bleeding row's grade rests on a judgment call: parsley (84 mg of apigenin a day) and chamomile (1.2% apigenin) left clotting unchanged in healthy people, but neither is an isolated apigenin supplement, so the row stays Unclear with no counted trials.",
+  "Daytime Grogginess was considered as a safety row and left out: no apigenin trial we found measured it, and the drowsiness reported in chamomile trials belongs to chamomile."
  ],
  "search_log": [
   {
    "tool": "PubMed search_articles",
    "query": "apigenin[Title/Abstract] AND randomized controlled trial[Publication Type]",
-   "results": "12 hits, all titles and abstracts read. Only one gave apigenin to people as a supplement (Mastrofini 2026, inside a blend). The rest were chamomile, parsley, topical or lab studies."
+   "results": "12 hits, all titles and abstracts read. Only one gave apigenin to people in a supplement (Mastrofini 2026, inside a blend). The rest were chamomile, parsley, topical or lab studies."
   },
   {
    "tool": "PubMed search_articles",
@@ -1124,7 +1284,7 @@
   {
    "tool": "ClinicalTrials.gov search_trials",
    "query": "intervention: apigenin",
-   "results": "17 registered studies. None tests apigenin on its own for sleep, anxiety or testosterone. The only one of apigenin alone against usual care is a 20-patient intensive care study with no posted results."
+   "results": "17 registered studies. None tests apigenin on its own for sleep, anxiety or testosterone. NCT05999682 gives apigenin alone against placebo to 20 people with sepsis in total, no posted results."
   },
   {
    "tool": "OpenAlex resolve_references",
@@ -1135,6 +1295,26 @@
    "tool": "Retraction database check",
    "query": "apigenin",
    "results": "two retracted bone-healing papers by the same group, neither used here"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "apigenin[Title/Abstract] AND (sleep OR anxiety OR stress OR testosterone) AND (volunteers OR participants OR placebo) AND humans",
+   "results": "16 hits (fix pass). Mastrofini 2026 was already known; four of the newest others were opened and are reviews or lab work. The rest were not opened in this pass."
+  },
+  {
+   "tool": "OpenAlex search_works",
+   "query": "apigenin AND (placebo OR randomized OR randomised OR crossover) AND (sleep OR insomnia OR anxiety OR stress OR testosterone) AND (participants OR adults OR volunteers)",
+   "results": "17 hits, titles read (fix pass). Two blend trials: Mastrofini 2026 and the Gurney 2026 preprint. No trial of apigenin on its own."
+  },
+  {
+   "tool": "WebSearch",
+   "query": "Gurney 2026 preprint: funding, conflicts and dose (sportrxiv.org only)",
+   "results": "extract of the preprint names the product and the author's adviser role and shares; no funding statement seen"
+  },
+  {
+   "tool": "OpenAlex resolve_references",
+   "query": "4 DOIs added or opened in the fix pass (Gurney, Schwartz, Choi, Colombo)",
+   "results": "4 exact matches, 0 retracted"
   }
  ]
 }

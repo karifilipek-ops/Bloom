@@ -160,5 +160,91 @@
   "clarity": 8,
   "organization": 7,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Summary, one-liner and rows now say we found no trial of apigenin alone for sleep, calm or testosterone. The dose text names NCT05999682 and says its 20 people were split between apigenin and placebo.",
+   "evidence_pmids": [
+    "35452808",
+    "27279007"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "partly",
+   "what": "Gurney 2026 (doi 10.51224/sportrxiv.1090) is now in Sleep Quality as a group, a source and counter-evidence, and in the forms and myths; no text calls Mastrofini the only blend trial. It is marked not peer reviewed, with the author's shares in the maker, and is not counted. Read as an abstract only: sportrxiv.org could not be opened, so its 50 mg dose is left out.",
+   "evidence_pmids": [
+    "42829807"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Checked in Zick's Table 2: chamomile 50.3 to 34.2 minutes, placebo 33.9 to 32.9, p=0.41, 17 people each. The sentence saying placebo improved just as much is gone.",
+   "evidence_pmids": [
+    "21939549"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Checked in the full text: animal studies only, and 7 of 21 measured anxiety. The row says so and rests the missing human trials on our own searches.",
+   "evidence_pmids": [
+    "42488186"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "The 1.9-point result is now tied to the five pooled trials, not to all ten.",
+   "evidence_pmids": [
+    "39106912"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Full text opened. Schwartz 2023 is a group, a source and counter-evidence; the case report now mentions the infection and other medicines. Grade stays Unclear and the warfarin warning stays.",
+   "evidence_pmids": [
+    "37730613",
+    "9459373",
+    "16636327"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Arm sizes are now 25 and 27 everywhere. The time-awake sentence is gone; the paper's results and discussion contradict each other on it.",
+   "evidence_pmids": [
+    "42829807"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Now \"usually about 1%\", with the insomnia trial's extract at about 4% (3.9 mg per 90 mg, roughly 23 mg a day) in the forms and the first myth.",
+   "evidence_pmids": [
+    "21939549",
+    "38476603",
+    "37730613"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "NAD Levels row removed and its myth kept. Falling Asleep folded into Sleep Quality, which says plainly that it covers falling asleep too.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Anxiety now says most of the seven rodent studies pointed toward calmer behavior (five of seven in the review's Table 2). The food section gives the survey link and says it can't show cause.",
+   "evidence_pmids": [
+    "42488186",
+    "38476603"
+   ]
+  }
+ ]
 }

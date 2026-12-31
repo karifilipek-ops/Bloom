@@ -56,7 +56,7 @@
    ],
    "dose": "Mostly 25 to 65 g of an ester, or 0.14 g per lb of salts (about 25 g for a 180 lb person)",
    "duration": "One session in most trials, up to 8 weeks",
-   "plain_english": "Ketone drinks do raise your blood ketones. That hasn't made people faster. Most trials found no difference, and twice as many found people did worse as clearly did better. Taking them after training for weeks looked good in one study and did nothing in others.",
+   "plain_english": "Ketone drinks do raise your blood ketones. That hasn't made people faster. Most trials found no difference, and twice as many found people did worse as clearly did better. Taking them daily for weeks helped in two studies and did nothing in most.",
    "sources": [
     {
      "pmid": null,
@@ -91,7 +91,7 @@
      "journal": "Int J Sport Nutr Exerc Metab",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "Mean TT power output was 2.4% (0.6% to 4.1%;",
+     "finding_quote": "Mean TT power output was 2.4% (0.6% to 4.1%; mean [95% confidence interval]) lower after KE versus PL (255 ± 54 vs. 261 ± 54 W, p < .01; dz = 0.60).",
      "funding_or_coi": null
     },
     {
@@ -488,7 +488,7 @@
    ],
    "dose": "11 g of salts, or mostly 50 to 65 g of an ester",
    "duration": "One session, except one 6-week trial",
-   "plain_english": "Don't expect more pop. Jumps and sprints came out the same with ketones or placebo. One small study saw a boost in men over 65, in a single shin muscle, and nobody has repeated it.",
+   "plain_english": "Don't expect more pop. Jumps and sprints came out the same with ketones or placebo. One small study saw a boost in men over 65, in a single shin muscle. We found no repeat of it.",
    "sources": [
     {
      "pmid": "29451991",
@@ -644,7 +644,7 @@
     },
     {
      "group": "After hard exercise",
-     "finding": "Split. Reactions stayed quick in 18 runners during a 100 km race attempt, while the placebo group slowed. Combined, the exercise trials show no clear gain."
+     "finding": "Split. During a 100 km run attempt, reactions stayed quick in 9 runners on an ester and slowed in 9 on placebo. Combined, the exercise trials show no clear gain."
     },
     {
      "group": "Short on sleep",
@@ -661,7 +661,7 @@
    ],
    "dose": "Mostly 25 to 50 g of an ester",
    "duration": "One drink in most trials, up to 12 weeks",
-   "plain_english": "Some people think a little faster for an hour or two after a ketone ester, mainly when they're tired or short on oxygen. It's not reliable. Plenty of trials found nothing, and several of the people behind the main review have ties to ketone companies.",
+   "plain_english": "Some people think a little faster for an hour or two after a ketone ester, often in trials where they were tired or short on oxygen. It's not reliable. Plenty of trials found nothing, and several of the people behind the main review have ties to ketone companies.",
    "sources": [
     {
      "pmid": "42063954",
@@ -1159,7 +1159,7 @@
      "journal": "Adv Nutr",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "decreased mean blood glucose (MD = -0.54 mM; 95% CI: -0.68, -0.40 mM; P < 0.001)",
+     "finding_quote": "when compared with placebo, blood BHB increased (MD = 1.98 mM; 95% CI: 1.52, 2.45 mM; P < 0.001) and blood glucose decreased (MD = -0.47 mM; 95% CI: -0.57, -0.36 mM; P < 0.001).",
      "funding_or_coi": null
     },
     {
@@ -1801,6 +1801,18 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "33869263",
+     "doi": "10.3389/fnut.2021.618520",
+     "title": "The Effects of a 6-Week Controlled, Hypocaloric Ketogenic Diet, With and Without Exogenous Ketone Salts, on Body Composition Responses.",
+     "first_author": "Buga A",
+     "year": 2021,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "One KS serving contained 11.8 g BHB, 1,874 mg sodium, 570 mg calcium, and 57 mg magnesium.",
+     "funding_or_coi": "Funded by Metagenics; two authors worked there."
+    },
+    {
      "pmid": "41047637",
      "doi": "10.14814/phy2.70584",
      "title": "Effects of acute ketone monoester ingestion on heart rate, blood pressure and muscle sympathetic nerve activity at rest and stress in healthy adults.",
@@ -1850,7 +1862,7 @@
    "groups": [],
    "dose": "18 g a day of BHB salts",
    "duration": "12 weeks",
-   "plain_english": "In the one trial, 41 people with migraines took ketone salts for 12 weeks. They had about as many migraine days as they did on placebo.",
+   "plain_english": "In the one trial, 41 people with migraines took ketone salts for 12 weeks. They didn't have clearly fewer migraine days than on placebo.",
    "sources": [
     {
      "pmid": "34541914",
@@ -1889,7 +1901,7 @@
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Across the review the rise wasn't clear, but it grew with the dose, and newer trials with 50 g saw a real jump. It passed within hours and nobody was reported harmed.",
+   "grade_reason": "Across the review the rise wasn't clear, but it grew with the dose, and newer trials with 50 g or so saw a real jump. The trials were short and mostly in healthy people.",
    "safety_label": "Rises with bigger doses",
    "effect_number": "Resting heart rate: standardized effect 0.17 (range -0.14 to 0.47), larger at higher doses. In one 50 g trial it rose 13 beats a minute, against 4 on placebo.",
    "real_life": "Your watch may show a higher number for a couple of hours.",
@@ -1905,7 +1917,7 @@
    ],
    "dose": "Mostly at 50 g or more",
    "duration": "A few hours",
-   "plain_english": "A big ketone drink can make your heart beat faster for a while, at rest and during exercise. It looks harmless in healthy people. If you have a heart condition, ask your doctor first.",
+   "plain_english": "A big ketone drink can make your heart beat faster for a while, at rest and during exercise. These trials were mostly in healthy people, so if you have a heart condition, ask your doctor first.",
    "sources": [
     {
      "pmid": "38145410",
@@ -2141,7 +2153,7 @@
  "safety": {
   "upper_limit": "No official upper limit exists that we could find. Among the longest trials, one gave older adults 25 g a day of an ester for 12 weeks and one gave people with type 2 diabetes 30 g a day for 90 days, each against placebo. We found no trial lasting years.",
   "side_effects": "Nausea, reflux and diarrhea have all been reported. They're mostly mild, and worse with big doses of salts. One pro cyclist dropped out of a study after long vomiting and dizziness. In a 90-day trial, 40% of the ketone group quit, mostly over stomach trouble and taste. A big dose also makes your blood slightly more acidic, can raise your heart rate, and cuts blood flow to the brain by roughly 10% to 19% for a while. We don't know if that matters over time.",
-  "interactions": "Diabetes pills called SGLT2 inhibitors (such as Jardiance and Invokana) can cause ketoacidosis, a dangerous acid buildup, even with normal blood sugar. Adding ketones on top hasn't been properly tested, so ask your doctor first. Ketones also lower blood sugar for a few hours, which matters if you take insulin or other diabetes medicine. In 10 people, a ketone drink before alcohol lowered their breath alcohol reading. Never use it to feel or seem sober enough to drive.",
+  "interactions": "Diabetes pills called SGLT2 inhibitors (such as Farxiga, Jardiance and Invokana) can cause ketoacidosis, a dangerous acid buildup, even with normal blood sugar. Adding ketones on top hasn't been properly tested, so ask your doctor first. Ketones also lower blood sugar for a few hours, which matters if you take insulin or other diabetes medicine. In 10 people, a ketone drink before alcohol lowered their breath alcohol reading. Never use it to feel or seem sober enough to drive.",
   "talk_to_clinician_first": "Don't take ketones without your doctor's OK if you have type 1 diabetes, use insulin or have ever had ketoacidosis. Ketones from a drink would also muddy a home ketone test. If you have diabetes, get emergency help for belly pain, vomiting, trouble breathing or extreme tiredness. Ask first if you have heart, kidney or liver disease, or have been told to limit salt. Pregnant or breastfeeding: leave it out, because trials shut these women out and we found no safety research. Tested athletes: a 2017 study said the World Anti-Doping Agency doesn't ban ketones. Check the current list, and pick a batch tested for sport.",
   "sources": [
    {
@@ -2241,27 +2253,27 @@
     "funding_or_coi": null
    },
    {
-    "pmid": "33889468",
-    "doi": "10.7759/cureus.14580",
-    "title": "A Case of Severe Metabolic Acidosis due to Jardiance-Induced Euglycemic Diabetic Ketoacidosis.",
-    "first_author": "Dyatlova N",
-    "year": 2021,
-    "journal": "Cureus",
+    "pmid": "39093237",
+    "doi": "10.1016/j.jhsa.2024.05.018",
+    "title": "Update on Perioperative Medication Management for the Hand Surgeon: A Focus on Diabetes, Weight Loss, Rheumatologic, and Antithrombotic Medications.",
+    "first_author": "Xu W",
+    "year": 2024,
+    "journal": "J Hand Surg Am",
     "type": "other",
     "read": "abstract",
-    "finding_quote": "Jardiance® (empagliflozin) (Boehringer Ingelheim Pharmaceuticals, Inc., Ridgefield, USA) is a sodium-glucose co-transporter 2 (SGLT2) inhibitor",
+    "finding_quote": "sodium glucose co-transporter 2 inhibitors, such as dapagliflozin (Farxiga) and empagliflozin (Jardiance), have emerged as treatment options",
     "funding_or_coi": null
    },
    {
-    "pmid": "26229348",
-    "doi": "10.4103/0976-0105.160753",
-    "title": "Acute pancreatitis in the use of canagliflozin: A rare side-effect of the novel therapy for type 2 diabetes mellitus.",
-    "first_author": "Srivali N",
-    "year": 2015,
-    "journal": "J Basic Clin Pharm",
+    "pmid": "27088018",
+    "doi": "10.1155/2016/1656182",
+    "title": "Severe Ketoacidosis Associated with Canagliflozin (Invokana): A Safety Concern.",
+    "first_author": "Gelaye A",
+    "year": 2016,
+    "journal": "Case Rep Crit Care",
     "type": "other",
     "read": "abstract",
-    "finding_quote": "Canagliflozin (Invokana) is an innovative treatment for type 2 diabetes mellitus (DM) approved in a new class acknowledged as sodium-glucose co-transporter 2 inhibitors.",
+    "finding_quote": "some serious side effects, including severe anion gap metabolic acidosis and euglycemic diabetic ketoacidosis (DKA), have been reported",
     "funding_or_coi": null
    },
    {
@@ -2359,7 +2371,7 @@
   },
   {
    "claim": "Pro cyclists use ketones, so they must work",
-   "reality": "Pros have been tested. 10 of them were 2% slower over about 19 miles after a ketone drink, and most trials in trained riders found no gain. One trial in 28 pros did find 3% more power early in a ride, with baking soda taken alongside, and it was gone later that day.",
+   "reality": "Pros have been tested. 10 of them were 2% slower over about 19 miles after a ketone drink, and most trials in trained riders found no gain. One trial in 28 pros did find 3% more power early in a ride, with baking soda taken alongside. No gain was reported in the repeat test hours later.",
    "sources": [
     {
      "pmid": "29109686",

@@ -176,5 +176,84 @@
   "clarity": 9,
   "organization": 9,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Opened the 2017 paper that describes Negi 2000 (36 children with ADHD, 50 mg twice a day, better memory tests than placebo). Reworded the ADHD basis, reason, plain text and myth, and added a group line. Count stays 1, grade stays D.",
+   "evidence_pmids": [
+    "29204115",
+    "35041248"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "partly",
+   "what": "Removed the '14 weeks' line and added the 16-week placebo trial and the 52-week trial, where only 46.1% of the bacopa group finished. The page says 'one placebo trial ran 16 weeks', not 'the longest': Mandal's summary gives no ages, and a 6-month placebo study in children (OpenAlex W1728534319) and a planned 12-month trial (ARCLI) exist.",
+   "evidence_pmids": [
+    "33688125",
+    "22390677"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Mandal 2011, Hingorani 2012 and Singh 2026 are now named in the Memory basis by year and size, with the reason: their summaries don't clearly give a result against placebo. The 600 mg dosing line now says few of the daily trials went that high. Mandal has no DOI or PMID, so it is in the text and unsure list, not in sources.",
+   "evidence_pmids": [
+    "42102930"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Added Eraiah 2024's 3-hour concentration result to the same-day group, the counting note, the sources and the one-capsule myth, saying we could read only the summary. Conclusion stays 'small and unreliable'.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Swapped the quotes. Memory: Peth-Nui (quality of memory), Eraiah (memory result), McPhee (delayed word recall, P = 0.818), Delfan (cognitive score). Reaction Time: Brimson's two pooled rows and Kumar's choice reaction time row.",
+   "evidence_pmids": [
+    "33436817",
+    "27803728",
+    "33692683",
+    "23320031",
+    "38538390"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "BacoMind now says 450 mg a day helped older adults recall a word list in 2008 but found nothing at ages 35 to 60, with the 2008 trial as a source.",
+   "evidence_pmids": [
+    "23354535"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Added the dropouts: 13 on bacopa against 4 on placebo, 9 of the 13 because of side effects, with two quotes from the 2021 review.",
+   "evidence_pmids": [
+    "33436817",
+    "20590480"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Capsule dose is now 160 mg, citing the corrigendum (10.1002/ptr.5441). The ADHD dose now gives the protocol's planned 160 or 320 mg by weight, in pounds first.",
+   "evidence_pmids": [
+    "26633481"
+   ]
+  },
+  {
+   "id": "lead-note",
+   "action": "fixed",
+   "what": "Searched PubMed and OpenAlex against every 'only', 'no trial', 'none', 'longest' and 'nobody' line. Softened the ones for stress, sleep, fatigue, pregnancy, depression and memory; kept 'we found no' for adult ADHD, brand comparisons, time of day and sperm in men, where nothing turned up.",
+   "evidence_pmids": [
+    "39631219"
+   ]
+  }
+ ]
 }

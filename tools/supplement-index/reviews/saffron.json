@@ -1,12 +1,12 @@
 {
  "slug": "saffron",
  "reviewed": "2026-12-31",
- "visitor_conclusion": "",
- "right_conclusion": null,
+ "visitor_conclusion": "Saffron at about 30 mg a day may lift low mood a little over 6 to 12 weeks and may help poor sleep a bit. Most other claims are weak, many trials come from Iran or were paid for by makers, it won't cause real weight loss, and it should be avoided in pregnancy and never taken in grams.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Depression Symptoms",
-   "ours": null,
+   "ours": "B",
    "mine": "B",
    "my_effect": "moderate",
    "my_studies": 22,
@@ -14,7 +14,7 @@
   },
   {
    "claim": "Sleep Quality",
-   "ours": null,
+   "ours": "B",
    "mine": "B",
    "my_effect": "small",
    "my_studies": 12,
@@ -22,7 +22,7 @@
   },
   {
    "claim": "Anxiety",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 14,
@@ -30,7 +30,7 @@
   },
   {
    "claim": "Mood",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 8,
@@ -38,7 +38,7 @@
   },
   {
    "claim": "Stress",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 7,
@@ -46,7 +46,7 @@
   },
   {
    "claim": "Appetite",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 3,
@@ -54,7 +54,7 @@
   },
   {
    "claim": "Body Weight",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "trivial",
    "my_studies": 23,
@@ -62,7 +62,7 @@
   },
   {
    "claim": "PMS Symptoms",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "moderate",
    "my_studies": 3,
@@ -70,7 +70,7 @@
   },
   {
    "claim": "Period Pain",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small",
    "my_studies": 2,
@@ -78,7 +78,7 @@
   },
   {
    "claim": "Menopause Symptoms",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 2,
@@ -86,7 +86,7 @@
   },
   {
    "claim": "Erectile Function",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 4,
@@ -94,7 +94,7 @@
   },
   {
    "claim": "Libido",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 4,
@@ -102,7 +102,7 @@
   },
   {
    "claim": "ADHD Symptoms",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "moderate",
    "my_studies": 3,
@@ -110,7 +110,7 @@
   },
   {
    "claim": "Eye Disease",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small",
    "my_studies": 6,
@@ -118,15 +118,15 @@
   },
   {
    "claim": "Blood Glucose",
-   "ours": null,
+   "ours": "C",
    "mine": "B",
    "my_effect": "small",
    "my_studies": 10,
-   "why_if_different": ""
+   "why_if_different": "I rated consistency moderate because every pool lands at about 7 to 9 mg/dL lower. The page's C is defensible: all 10 trials are from Iran, Egger p = 0.036 for fasting glucose, and a 2025 review calls the effect not clinically important. I accept C."
   },
   {
    "claim": "Blood Pressure",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "trivial",
    "my_studies": 9,
@@ -134,7 +134,7 @@
   },
   {
    "claim": "LDL Cholesterol",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small",
    "my_studies": 18,
@@ -142,7 +142,7 @@
   },
   {
    "claim": "Triglycerides",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "trivial",
    "my_studies": 18,
@@ -150,7 +150,7 @@
   },
   {
    "claim": "Cognition",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 3,
@@ -158,30 +158,155 @@
   },
   {
    "claim": "Muscle Soreness",
-   "ours": null,
+   "ours": "D",
    "mine": "C",
    "my_effect": "moderate",
    "my_studies": 1,
-   "why_if_different": ""
+   "why_if_different": "One small trial with an implausible zero-pain result. I called it C, but the page's too_little_research (D) follows the 0 to 3 trials rule. I accept D."
   },
   {
    "claim": "Muscle Strength",
-   "ours": null,
+   "ours": "D",
    "mine": "C",
    "my_effect": "moderate",
    "my_studies": 1,
-   "why_if_different": ""
+   "why_if_different": "One 28-person trial. I called it C, but the page's too_little_research (D) follows the 0 to 3 trials rule. I accept D."
   },
   {
    "claim": "Bleeding",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "case report only; 2 to 3 short controlled trials show no clotting change",
    "my_studies": 3,
    "why_if_different": ""
   }
  ],
- "findings": [],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "rows/anxiety (studies, studies_basis, counted_trials, plain_english, grade_reason, groups)",
+   "problem": "The one placebo-controlled trial in people with a diagnosed anxiety disorder is missing. Jafarnia 2017 (DOI 10.5812/archneurosci.14332, Iran, 40 adults with generalized anxiety disorder on sertraline, 450 mg saffron a day or placebo, 6 weeks) found a bigger fall in HAM-A with saffron (-17.25 vs -15.35, P = 0.029). So '21 trials, 9 beat placebo' is wrong. The gap is about 2 points on a scale where both groups fell by more than 15.",
+   "fix": "Count it: 22 trials, 10 benefit, 2 split, 10 none. Add a group line for diagnosed anxiety. Grade stays C (small, consistency low). Of the 10 wins, 9 are from Iran and the other is the maker-paid Shah trial, and the page should say so.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F2",
+   "severity": "medium",
+   "where": "safety/upper_limit",
+   "problem": "The text gives 5 grams as toxic and 20 grams as possibly fatal. A review we opened (Srivastava 2010) reports a death at far less: 'death has occurred after ingestion of 1.5 g', in a passage on saffron used to end pregnancy. The advice to stay in milligrams is right, but the 20 gram figure alone makes a few grams sound survivable. All these figures are secondhand.",
+   "fix": "Add the 1.5 gram report beside the 20 gram figure and say the reviews disagree and don't show the original cases.",
+   "evidence_pmids": [
+    "22228962",
+    "42186868",
+    "28293386"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "safety/talk_to_clinician_first, copy/dose_note, rows/period-pain, rows/libido, rows/menopause-symptoms (plain_english)",
+   "problem": "The pregnancy warning is correct and already comes first in the safety section, and the copy's dose_note has it too. But dose_note says only 'pregnant', not 'trying'. The Period Pain and Libido rows, read by people who could be pregnant, have no warning, while PMS does. The Menopause row has none either, and one of its two trials was in perimenopausal women. The safety text also never mentions the one placebo trial in pregnancy, though it lists it as a source: at term, 750 mg over 24 hours ripened the cervix (Sadi 2016).",
+   "fix": "Where it should stand: (1) dose_note at the top, with 'or trying to be'; (2) first line of the safety section, as now, plus the cervix trial; (3) one short sentence in Period Pain and Libido, as in PMS, and a perimenopause version in Menopause. Don't make a graded Miscarriage row: the evidence is one small farm-work study (10.6% vs 0%), a 50-woman trial at term and reports of traditional use.",
+   "evidence_pmids": [
+    "42186868",
+    "28180016",
+    "22228962"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "rows/period-pain (effect_number, counter_evidence)",
+   "problem": "The row prints -0.51 (-1.01 to -0.01) but leaves out that the same review's correction for missing trials wipes it out: -0.01 (-0.66 to 0.46). Only two of the three trials were about cramps, and both are from Iran.",
+   "fix": "Add the corrected figure to counter_evidence. Grade C holds (3 trials, serious concerns, low consistency).",
+   "evidence_pmids": [
+    "41151539"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "rows/depression-symptoms/counted_trials (Corridori 2025), studies_basis",
+   "problem": "Counted as a clear benefit, but the full text is split. Over the 8 weeks MADRS total didn't differ (treatment P = 0.089, interaction P = 0.124); only a t test at week 8 did (55% vs 30% fall, P < 0.05). It analysed 33 of 40 (5 saffron and 2 placebo dropouts), and 32 of the 40 had bipolar disorder, which the entry doesn't say.",
+   "fix": "Code it split: 20 benefit, 4 split, 10 none. Name the bipolar patients. Grade stays B.",
+   "evidence_pmids": [
+    "39754520"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "rows/depression-symptoms and rows/anxiety (counted_trials)",
+   "problem": "Three more placebo-controlled crocin trials scored depression and aren't in the 34: Abedimanesh 2017 (coronary artery disease, 38 people, BDI), Ebrahimi 2024 (esophageal cancer, 46 people, BDI and BAI) and Nishide 2018 (21 healthy adults, DASS). Ebrahimi and Nishide also scored anxiety. All three are in the table of a 2026 crocin review (PMID 42964506). The page counts Nishide for sleep only. I couldn't read their separate results.",
+   "fix": "Get the results from the review's forest plot and add them, or say in the basis that three are left out because their results couldn't be read. No grade depends on them.",
+   "evidence_pmids": [
+    "42964506",
+    "38385429"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "rows/blood-pressure (plain_english, effect_number, counter_evidence)",
+   "problem": "The row says the change is 'under one point' and names one other review at about 3 points. Two 2024 reviews in people with diabetes or metabolic problems found much bigger drops in the top number: 5.33 (1.67 to 8.99) and 7.49 (3.30 to 11.67). The people most likely to take blood pressure medicine are told the smallest number.",
+   "fix": "Add both to counter_evidence with the population named, and limit 'under one point' to adults overall. Grade stays C. All 8 trials behind the row are from Iran; say so.",
+   "evidence_pmids": [
+    "39593185",
+    "38796446",
+    "34444896"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "rows/adhd-symptoms, erectile-function, blood-pressure, ldl-cholesterol, triglycerides, period-pain (studies_basis or grade_reason)",
+   "problem": "All or nearly all of the trials behind these rows come from Iran, but only some rows on the page (PMS, Libido, Blood Glucose, Body Weight, Depression) tell the reader. For Libido, 3 of the 4 trials come from one Tehran group.",
+   "fix": "Add 'all done in Iran' (LDL and triglycerides: 'nearly all') to those rows, and 'three of them by one research group' to Libido.",
+   "evidence_pmids": [
+    "34444896",
+    "36570145",
+    "42895808"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "low",
+   "where": "rows/adhd-symptoms (effect_number, counted_trials, studies_basis)",
+   "problem": "The newest trial's abstract says 58 children were randomized, but its Methods say 4 of the 58 were excluded first and 54 were assigned (27 and 27). 43 were analysed. It had no placebo, so this is saffron added to methylphenidate against methylphenidate alone.",
+   "fix": "Write '54 children, 43 of them analysed'.",
+   "evidence_pmids": [
+    "42895808"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "low",
+   "where": "rows/blood-glucose/counter_evidence",
+   "problem": "'A 2022 review found no clear change in HbA1c' is true of Tahmasbi, but the other 2022 review, which the page uses for LDL, found a drop (-0.18 points), as did reviews in 2024. One-sided.",
+   "fix": "Say that one 2022 review found no change and another found a small drop.",
+   "evidence_pmids": [
+    "35866520",
+    "36570145",
+    "39593185"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "low",
+   "where": "rows/pms-symptoms/effect_number",
+   "problem": "The -0.64 pool has five trials. The page flags the one without a placebo, but not that another (Lopresti 2021) was a menopause trial.",
+   "fix": "Add 'and one menopause trial'. The hand count of 3 is right.",
+   "evidence_pmids": [
+    "41151539"
+   ]
+  }
+ ],
  "examine": [],
- "overall": {}
+ "overall": {
+  "accuracy": 8,
+  "clarity": 9,
+  "organization": 9,
+  "ready": "after fixes"
+ }
 }
