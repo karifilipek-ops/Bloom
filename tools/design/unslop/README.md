@@ -8,7 +8,7 @@ A second design opinion, made with the optional `unslop` skill. Eleven changes a
 - `serve.mjs`: the site with proposals applied in memory: `node tools/design/unslop/serve.mjs 8790 02A 04`.
 - `preview/build.mjs <out.html>`: the before-and-after page. BEFORE is this checkout; AFTER is the same files through `apply.mjs`'s own `patch()`. `items.mjs` holds the words and the views.
 
-**The numbers are not the Impeccable audit's.** Tony's reply reads "Implement **Unslop** changes 02A and 04." Then, on the session's branch:
+**The numbers are not the Impeccable audit's.** Tony's reply reads "Implement **Unslop** changes 02A and 04.", and may carry a note per change (a note can sit on one he did not pick). Then, on the session's branch:
 
 ```bash
 node tools/design/unslop/apply.mjs 02A 04 --root .

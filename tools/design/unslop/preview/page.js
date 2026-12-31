@@ -55,6 +55,14 @@
   // ---- picks
   var picked = {}, KEY = "bm-unslop-picks"; try { picked = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
   var variant = {}; items.concat(extras).forEach(function (it) { if (it.variants) variant[it.id] = picked[it.id] && it.variants[picked[it.id]] ? picked[it.id] : it.pick; });
+  // notes: kept in this browser like the picks, and carried across a republish
+  var notes = {}, NOTES = "bm-unslop-notes", boxes = {}; try { notes = JSON.parse(localStorage.getItem(NOTES)) || {}; } catch (e) {}
+  function noteBox(id, label, hint) {
+    var w = el("div", "note"), l = el("label", "", label), t = el("textarea"); t.id = "note-" + id; l.htmlFor = t.id; t.rows = 2; t.placeholder = hint; t.value = notes[id] || ""; boxes[id] = t;
+    t.addEventListener("input", function () { if (t.value.trim()) notes[id] = t.value; else delete notes[id]; try { localStorage.setItem(NOTES, JSON.stringify(notes)); } catch (e) {} grow(t); say(); });
+    w.appendChild(l); w.appendChild(t); return w;
+  }
+  function grow(t) { t.style.height = "auto"; t.style.height = t.scrollHeight + 2 + "px"; }
   var full = function (it) { return it.id + (it.variants ? variant[it.id] : ""); };
   function chosen() { return items.concat(extras).filter(function (i) { return picked[i.id]; }).map(full); }
 
@@ -144,7 +152,7 @@
   function section(it, optional) {
     var s = el("section", "item"), head = el("div", "head"), name = el("div", "name"), h = el("h2", "", it.title), dl = el("dl", "say"); s.id = "c" + it.id; h.id = "h" + it.id; s.setAttribute("aria-labelledby", h.id);
     name.appendChild(el("div", "num", it.id)); name.appendChild(h);
-    var b = el("button", "pickme"); b.type = "button"; b.dataset.pick = it.id; b.addEventListener("click", function () { if (picked[it.id]) delete picked[it.id]; else picked[it.id] = it.variants ? variant[it.id] : 1; draw(); }); name.appendChild(b);
+    var b = el("button", "pickme"); b.type = "button"; b.dataset.pick = it.id; b.addEventListener("click", function () { if (picked[it.id]) delete picked[it.id]; else picked[it.id] = it.variants ? variant[it.id] : 1; draw(); }); name.appendChild(b); name.appendChild(noteBox(it.id, "Your note", "What you'd keep, change or drop"));
     [["Now", it.now], ["Change", it.new], ["Why", it.why], ["My call", it.verdict], ["Impeccable", it.vs]].forEach(function (r) { var d = el("div"); d.appendChild(el("dt", "", r[0])); d.appendChild(el("dd", "", r[1])); dl.appendChild(d); });
     head.appendChild(name); head.appendChild(dl); s.appendChild(head);
     s.appendChild(stage(it.id, it.views, { device: small.matches && it.device === "laptop" ? "laptop" : it.device, motion: it.motion, tip: "Try it: " + it.tip, variants: it.variants, first: variant[it.id], sel: function () { return [full(it)]; },
@@ -154,8 +162,10 @@
   var index = $("#index");
   items.forEach(function (it) { $("#items").appendChild(section(it)); });
   extras.forEach(function (it) { $("#extras").appendChild(section(it, true)); });
-  items.concat(extras).forEach(function (it) { var a = el("a"); a.href = "#c" + it.id; a.dataset.id = it.id; a.appendChild(el("i", "", it.id)); a.appendChild(el("b", "", it.title)); a.appendChild(el("em", "", "Picked")); index.appendChild(a); });
+  items.concat(extras).forEach(function (it) { var a = el("a"); a.href = "#c" + it.id; a.dataset.id = it.id; a.appendChild(el("i", "", it.id)); a.appendChild(el("b", "", it.title)); a.appendChild(el("em", "n", "Note")); a.appendChild(el("em", "p", "Picked")); index.appendChild(a); });
   each(index.children, function (a) { a.addEventListener("click", function (e) { e.preventDefault(); $("#c" + a.dataset.id).scrollIntoView(); }); });
+
+  $("#general").appendChild(noteBox("all", "Anything else", "Notes on the whole site, or anything not covered above"));
 
   var mode = "all", which = tabs("which", "Which changes", [["all", "All eleven"], ["max", "Plus the three ideas"], ["mine", "My picks"]], "all", function (v) { mode = v; load(pairs.site); });
   $("#site").appendChild(stage("site", site, { wrap: true, extra: which, sel: function () { return mode === "all" ? items.map(full) : mode === "max" ? items.concat(extras).map(full) : chosen(); }, tip: "The links work: go from page to page and both sides go with you." })); pairs.site.title = "The whole site";
@@ -169,18 +179,33 @@
 
   // ---- the reply
   var line = $("#pick"), copy = $("#copy"), back;
-  function reply() { var l = chosen(); return l.length ? "Implement Unslop changes " + (l.length > 1 ? l.slice(0, -1).join(", ") + " and " + l[l.length - 1] : l[0]) + "." : ""; }
+  function said() { return items.concat(extras).filter(function (i) { return notes[i.id]; }); }
+  function sentence() { var l = chosen(); return l.length ? "Implement Unslop changes " + (l.length > 1 ? l.slice(0, -1).join(", ") + " and " + l[l.length - 1] : l[0]) + "." : ""; }
+  function reply() {
+    var tidy = function (t) { return t.trim().replace(/\n\s*\n+/g, "\n"); }, list = said().map(function (i) { return (picked[i.id] ? full(i) : i.id + " (not picked)") + ": " + tidy(notes[i.id]); });
+    if (notes.all) list.push("General: " + tidy(notes.all));
+    return [sentence() || (list.length ? "No Unslop changes picked yet." : ""), list.length ? "Notes:\n" + list.join("\n") : ""].filter(Boolean).join("\n\n");
+  }
+  function say() {
+    var n = said().length + (notes.all ? 1 : 0), count = n ? n + (n > 1 ? " notes" : " note") : "";
+    line.textContent = [sentence(), count && (chosen().length ? "With " + count + "." : "No picks yet, " + count + ".")].filter(Boolean).join(" ") || "Pick the ones you want"; copy.disabled = !reply(); copy.textContent = "Copy reply"; clearTimeout(back);
+    each(index.children, function (a) { a.dataset.on = picked[a.dataset.id] ? "1" : ""; a.dataset.note = notes[a.dataset.id] ? "1" : ""; });
+  }
   function draw() {
     try { localStorage.setItem(KEY, JSON.stringify(picked)); } catch (e) {}
-    var r = reply(); line.textContent = r || "Pick the ones you want"; copy.disabled = !r; copy.textContent = "Copy reply"; clearTimeout(back);
+    say();
     each(document.querySelectorAll("[data-pick]"), function (b) { var i = b.dataset.pick, on = !!picked[i], it = items.concat(extras).find(function (x) { return x.id === i; }); b.setAttribute("aria-pressed", String(on)); b.textContent = on ? full(it) + " picked" : "Pick " + full(it); });
-    each(index.children, function (a) { a.dataset.on = picked[a.dataset.id] ? "1" : ""; });
     if (mode === "mine" && pairs.site.state !== "off") load(pairs.site);
   }
   copy.addEventListener("click", function () {
     var done = function (t) { copy.textContent = t; clearTimeout(back); back = setTimeout(function () { copy.textContent = "Copy reply"; }, 1800); };
-    var byHand = function () { var r = document.createRange(); r.selectNodeContents(line); var s = getSelection(); s.removeAllRanges(); s.addRange(r); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} done(ok ? "Copied" : "Select to copy"); };
+    var byHand = function () { line.textContent = reply(); var r = document.createRange(); r.selectNodeContents(line); var s = getSelection(); s.removeAllRanges(); s.addRange(r); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} done(ok ? "Copied" : "Select to copy"); };
     navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(reply()).then(function () { done("Copied"); }, byHand) : byHand();
   });
-  draw(); window.__pairs = pairs;
+  function growAll() { Object.keys(boxes).forEach(function (k) { grow(boxes[k]); }); }
+  draw(); growAll(); if (document.fonts) document.fonts.ready.then(growAll); window.addEventListener("resize", growAll);
+  var hot = window.claude && window.claude.hot;      // a new version of this page keeps what was typed and picked
+  if (hot && hot.snapshot) hot.snapshot(function () { return { picked: picked, notes: notes }; });
+  if (hot && hot.ready) hot.ready(function (d) { if (!d || !d.notes) return; Object.keys(d.notes).forEach(function (k) { if (boxes[k] && !notes[k]) { notes[k] = d.notes[k]; boxes[k].value = notes[k]; } }); if (!Object.keys(picked).length) picked = d.picked || {}; try { localStorage.setItem(NOTES, JSON.stringify(notes)); } catch (e) {} draw(); growAll(); });
+  window.__pairs = pairs;
 })();
