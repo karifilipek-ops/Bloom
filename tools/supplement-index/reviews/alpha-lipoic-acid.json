@@ -1,12 +1,12 @@
 {
   "slug": "alpha-lipoic-acid",
   "reviewed": "2026-12-31",
-  "visitor_conclusion": "",
+  "visitor_conclusion": "Most people can skip it. If I have diabetic nerve damage, 600 mg a day may ease burning and tingling for a few weeks. It barely moves weight or blood sugar, can very rarely make blood sugar crash, and must be kept away from children.",
   "right_conclusion": true,
   "blind_grades": [
     {
       "claim": "Blood Glucose",
-      "ours": null,
+      "ours": "C",
       "mine": "C",
       "my_effect": "small, consistency low",
       "my_studies": 11,
@@ -14,7 +14,7 @@
     },
     {
       "claim": "Insulin Sensitivity",
-      "ours": null,
+      "ours": "C",
       "mine": "C",
       "my_effect": "small, consistency low",
       "my_studies": 10,
@@ -22,7 +22,7 @@
     },
     {
       "claim": "Nerve Pain",
-      "ours": null,
+      "ours": "C",
       "mine": "C",
       "my_effect": "mixed: short pill trials help, the 6-month and 4-year ones do not",
       "my_studies": 6,
@@ -30,7 +30,7 @@
     },
     {
       "claim": "Body Weight",
-      "ours": null,
+      "ours": "C",
       "mine": "C",
       "my_effect": "trivial (about 0.6-0.7 kg)",
       "my_studies": 12,
@@ -38,7 +38,7 @@
     },
     {
       "claim": "Body Fat",
-      "ours": null,
+      "ours": "C",
       "mine": "C",
       "my_effect": "small, consistency low, abstract only",
       "my_studies": 5,
@@ -46,7 +46,7 @@
     },
     {
       "claim": "Inflammation",
-      "ours": null,
+      "ours": "C",
       "mine": "C",
       "my_effect": "small, consistency low",
       "my_studies": 12,
@@ -54,7 +54,7 @@
     },
     {
       "claim": "LDL Cholesterol",
-      "ours": null,
+      "ours": "D",
       "mine": "D",
       "my_effect": "none",
       "my_studies": 9,
@@ -62,7 +62,7 @@
     },
     {
       "claim": "Triglycerides",
-      "ours": null,
+      "ours": "C",
       "mine": "C",
       "my_effect": "trivial overall, larger only in type 2 diabetes",
       "my_studies": 10,
@@ -70,7 +70,7 @@
     },
     {
       "claim": "Blood Pressure",
-      "ours": null,
+      "ours": "D",
       "mine": "D",
       "my_effect": "none",
       "my_studies": 7,
@@ -78,7 +78,7 @@
     },
     {
       "claim": "Migraines",
-      "ours": null,
+      "ours": "C",
       "mine": "C",
       "my_effect": "small to moderate, only 3 trials",
       "my_studies": 3,
@@ -86,14 +86,130 @@
     },
     {
       "claim": "Low Blood Sugar",
-      "ours": null,
+      "ours": "Caution",
       "mine": "Caution",
       "my_effect": "rare, from case reports; no trial shows it",
       "my_studies": 1,
       "why_if_different": null
     }
   ],
-  "findings": [],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "high",
+      "where": "Nerve Pain and the one-liner: long trials",
+      "problem": "The page says trials of 6 months or more found little or no difference. Our own table counts El-Nahas 2020 (200 people, 1,200 mg, 6 months) as a benefit: it beat placebo on symptoms and pain. The Cochrane symptom result (-0.16) comes from 1 study of 330 people. By its size and doses that looks like ALADIN III, which began with 3 weeks of infusions, so the group headed 'pills' isn't a pure pill result.",
+      "fix": "Say the longer trials disagree and name all three. Mark ALADIN III as infusions first. The C and 'mixed' stay.",
+      "evidence_pmids": [
+        "32370731",
+        "38205823",
+        "10480774",
+        "21775755"
+      ]
+    },
+    {
+      "id": "F2",
+      "severity": "high",
+      "where": "Nerve Pain: Hsieh 2023 shown as pills only",
+      "problem": "The page calls -1.69 the result of 'all oral trials' and '10 trials of pills'. The review includes Ametov 2003 (SYDNEY), a trial of daily infusions. Its printed range (-1.57 to -1.08) doesn't even contain -1.69, and its pain-only result is not significant. This is the main support for the pills helping.",
+      "fix": "Use the pills-only result from Shen 2026, already cited on the page: -1.54 points (95% CI -3.04 to -0.04). Keep Hsieh out of the numbers, or say it mixes in an infusion trial.",
+      "evidence_pmids": [
+        "37630823",
+        "12610036",
+        "42643396"
+      ]
+    },
+    {
+      "id": "F3",
+      "severity": "high",
+      "where": "Safety, side effects: NATHAN 1",
+      "problem": "In the longest trial serious side effects were more common on alpha-lipoic acid: 88 people (38.1%) against 63 (28.0%). By my own calculation that is risk ratio 1.36 (95% CI 1.04 to 1.78), p = 0.02; the paper gives no p value. We cite this trial for its results but never say this, while telling readers side effects are 'usually mild' and that a big review found 'no higher risk of any side effect'. It belongs on the page, without alarm: no single cause stood out and there were fewer deaths (3 against 6).",
+      "fix": "Add to side effects: 'In the longest trial (460 people with diabetes, 600 mg a day for 4 years), 38 in 100 people on alpha-lipoic acid had a serious health problem, against 28 in 100 on placebo. No single kind of problem explained the gap, the researchers had no firm explanation, and fewer people on it died (3 against 6). It may be chance, but the supplement hasn't been cleared.' Mention it in the Low Blood Sugar counter-evidence too. No new row.",
+      "evidence_pmids": [
+        "21775755"
+      ]
+    },
+    {
+      "id": "F4",
+      "severity": "high",
+      "where": "Safety, upper limit: how few pills can poison",
+      "problem": "The page only warns about ten 600 mg pills (6 g). A published case (Polat 2020) had a healthy 16-year-old, 60 kg, take three 600 mg pills at half-hour intervals for a headache. She had seizures and needed intensive care. 1,800 mg is a daily dose the page lists from trials, so a reader could think three pills together are safe.",
+      "fix": "Add the three-pill case next to the ten-pill deaths, and tell people not to take extra pills for pain.",
+      "evidence_pmids": [
+        "33061765"
+      ]
+    },
+    {
+      "id": "F5",
+      "severity": "medium",
+      "where": "Safety, side effects: severe allergic reactions",
+      "problem": "Italy's side effect system lists 116 reports, 45 of them serious, including three cases of dangerous swelling and one of anaphylactic shock, and also liver reactions. The page stops at itching and hives, and 'one report of liver injury' reads as if it were the only one.",
+      "fix": "Add: swelling of the face, lips or throat, or trouble breathing, means call 911. Change 'one report' to 'a published case'.",
+      "evidence_pmids": [
+        "32778460",
+        "21672886"
+      ]
+    },
+    {
+      "id": "F6",
+      "severity": "medium",
+      "where": "Safety, upper limit: Denmark's 42 mg",
+      "problem": "The figure is true and fair to show, but beside 600 mg trials it reads as if normal doses were 14 times too high. It is a dose that did no harm in rats (60 mg/kg) divided by 100 for safety. It wasn't built on harm in people and doesn't cover the low blood sugar reaction.",
+      "fix": "Keep it, and explain in one sentence where it comes from.",
+      "evidence_pmids": [
+        "34122657"
+      ]
+    },
+    {
+      "id": "F7",
+      "severity": "medium",
+      "where": "Seven rows led by Mohammadi 2026",
+      "problem": "Blood Glucose, Insulin Sensitivity, Body Weight, Body Fat, LDL, Triglycerides and Blood Pressure all lead with a review read only as an abstract. '63 trials' covers all outcomes, and the abstract doesn't say how many fed each one, whether infusions were in, or who was studied. The size words for Body Fat (small) and Triglycerides (trivial) rest on it alone. No letter depends on it: Body Fat stays C on consistency, and the others are backed by other reviews or our own trial counts.",
+      "fix": "Say in each effect number that only the summary was open to us. Don't let '63 trials' stand as if it were per outcome.",
+      "evidence_pmids": [
+        "41077538"
+      ]
+    },
+    {
+      "id": "F8",
+      "severity": "medium",
+      "where": "Blood Glucose: whose number is it?",
+      "problem": "The row is for people with high blood sugar, but 'about 5 mg/dL' is the pooled result for everyone. The type 2 diabetes figure we already cite is about 6 mg/dL per 500 mg a day (Jibril 2022, low certainty). The opening line for people with normal sugar is right, and so is the C.",
+      "fix": "Use 'about 6 mg/dL' and name type 2 diabetes. Change the 140 to 135 example to 134.",
+      "evidence_pmids": [
+        "36006850",
+        "41077538"
+      ]
+    },
+    {
+      "id": "F9",
+      "severity": "medium",
+      "where": "Missing row: Sperm Quality",
+      "problem": "Buyers look for this and other pages here have the row. A 2025 review pools 5 trials of pills with 250 infertile men: more moving sperm (+13.5 points, 95% CI 3.5 to 23.5), no clear change in pregnancies. A wider 2025 review found only better sperm shape. One of the 5 trials has an expression of concern, and a 2026 trial found no difference between groups.",
+      "fix": "Add the row: C, mixed or low consistency, infertile men only, with the questioned trial left out of the count. If not, one honest sentence.",
+      "evidence_pmids": [
+        "40327515",
+        "40431450",
+        "26051095",
+        "42571056"
+      ]
+    },
+    {
+      "id": "F10",
+      "severity": "low",
+      "where": "Low Blood Sugar: what to do",
+      "problem": "The 66 cases are described correctly and the advice (sugar, stop, doctor that day, 911 if passed out) is sound. A doctor who isn't told about the pills could miss it.",
+      "fix": "Add: 'Take the bottle with you and ask about insulin antibodies.'",
+      "evidence_pmids": [
+        "43200105"
+      ]
+    }
+  ],
   "examine": [],
-  "overall": {}
+  "overall": {
+    "accuracy": 7,
+    "clarity": 9,
+    "organization": 9,
+    "ready": "after fixes"
+  }
 }

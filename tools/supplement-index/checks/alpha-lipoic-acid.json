@@ -1,0 +1,540 @@
+{
+  "slug": "alpha-lipoic-acid",
+  "checked": "2026-12-31",
+  "retracted": [
+    {
+      "pmid": "26051095",
+      "who": "Haghighian 2015, sperm trial (expression of concern 2025, PMID 41052827)",
+      "in": "none of ours; it is in the sperm review 40327515",
+      "effect_on_us": "None now. Leave it out of any Sperm Quality row."
+    },
+    {
+      "pmid": "30745578",
+      "who": "Boccardi 2019, blood pressure review (retracted)",
+      "in": "none of ours",
+      "effect_on_us": "None."
+    },
+    {
+      "pmid": "18227494",
+      "who": "Ziegler 2008, review (retracted)",
+      "in": "none of ours",
+      "effect_on_us": "None."
+    },
+    {
+      "pmid": "34450170",
+      "who": "Alzheimer's review (retracted)",
+      "in": "none of ours",
+      "effect_on_us": "None."
+    },
+    {
+      "pmid": "19019027",
+      "who": "Review (retracted, plagiarism)",
+      "in": "none of ours",
+      "effect_on_us": "None."
+    },
+    {
+      "pmid": "30564928",
+      "who": "Sammour, cesarean trial (expression of concern, PMID 38530442)",
+      "in": "none of ours",
+      "effect_on_us": "None."
+    }
+  ],
+  "opened": [
+    {
+      "pmid": "38205823",
+      "doi": "10.1002/14651858.CD012967.pub2",
+      "how": "abstract",
+      "for": "Nerve Pain",
+      "confirms": true,
+      "note": "-0.16 (-0.83 to 0.51) is right, but from 1 study of 330 people."
+    },
+    {
+      "pmid": "37630823",
+      "doi": "10.3390/nu15163634",
+      "how": "full_text",
+      "for": "Nerve Pain",
+      "confirms": false,
+      "note": "Not all pills: includes Ametov 2003, infusions. Printed range [-1.57, -1.08] excludes its mean -1.69. Pain alone -0.32 (-0.82 to 0.19)."
+    },
+    {
+      "pmid": "42643396",
+      "doi": "10.3389/fneur.2026.1904967",
+      "how": "full_text",
+      "for": "Nerve Pain, pills only",
+      "confirms": true,
+      "note": "Oral against placebo -1.54 (-3.04 to -0.04)."
+    },
+    {
+      "pmid": "12610036",
+      "doi": "10.2337/diacare.26.3.770",
+      "how": "abstract",
+      "for": "Nerve Pain",
+      "confirms": true,
+      "note": "SYDNEY: infusions."
+    },
+    {
+      "pmid": "32370731",
+      "doi": "10.2174/1871530320666200506081407",
+      "how": "abstract",
+      "for": "Nerve Pain, 6 months",
+      "confirms": true,
+      "note": "Benefit at 1,200 mg, 200 people. Contradicts our 'longer trials' line."
+    },
+    {
+      "pmid": "10480774",
+      "doi": "10.2337/diacare.22.8.1296",
+      "how": "abstract",
+      "for": "Nerve Pain, 7 months",
+      "confirms": true,
+      "note": "3 weeks of infusions, then pills."
+    },
+    {
+      "pmid": "17065669",
+      "doi": "10.2337/dc06-1216",
+      "how": "abstract",
+      "for": "Nerve Pain, SYDNEY 2",
+      "confirms": true,
+      "note": "62% against 26% responders."
+    },
+    {
+      "pmid": "21775755",
+      "doi": "10.2337/dc11-0503",
+      "how": "full_text",
+      "for": "NATHAN 1: symptoms and serious side effects",
+      "confirms": true,
+      "note": "88 (38.1%) against 63 (28.0%). Heart 13.4 v 8.9% (P=0.125). Deaths 3 v 6 (P=0.294). Maker MEDA supplied the drug."
+    },
+    {
+      "pmid": "42056717",
+      "doi": "10.1111/dom.70795",
+      "how": "full_text",
+      "for": "Nerve Pain, added to pregabalin",
+      "confirms": true,
+      "note": "No clear gain."
+    },
+    {
+      "pmid": "36006850",
+      "doi": "10.1530/EC-22-0322",
+      "how": "full_text",
+      "for": "Blood Glucose, type 2 diabetes",
+      "confirms": true,
+      "note": "-6.08 mg/dL per 500 mg a day (-9.74 to -2.42), low certainty."
+    },
+    {
+      "pmid": "41077538",
+      "doi": "10.1016/j.numecd.2025.104370",
+      "how": "abstract",
+      "for": "Seven rows",
+      "confirms": true,
+      "note": "Numbers match the abstract. Trials per outcome, route and who was studied aren't in it."
+    },
+    {
+      "pmid": "40180416",
+      "doi": "10.1136/bmjopen-2024-088363",
+      "how": "full_text",
+      "for": "LDL Cholesterol",
+      "confirms": true,
+      "note": "Backs none."
+    },
+    {
+      "pmid": "43200105",
+      "doi": "10.1186/s13098-026-02372-0",
+      "how": "full_text",
+      "for": "Low Blood Sugar",
+      "confirms": true,
+      "note": "66 cases, 47 of 48 improved."
+    },
+    {
+      "pmid": "34122657",
+      "doi": "10.2903/j.efsa.2021.6577",
+      "how": "full_text",
+      "for": "Low Blood Sugar; Denmark's 42 mg",
+      "confirms": true,
+      "note": "60 mg/kg in rats divided by 100, times 70 kg."
+    },
+    {
+      "pmid": "33061765",
+      "doi": "10.14744/TurkPediatriArs.2019.66564",
+      "how": "full_text",
+      "for": "Poisoning",
+      "confirms": true,
+      "note": "Not on our page: seizures after 1,800 mg."
+    },
+    {
+      "pmid": "36806430",
+      "doi": "10.1016/j.jemermed.2022.12.016",
+      "how": "abstract",
+      "for": "Fatal overdose, adult",
+      "confirms": true,
+      "note": "6 g."
+    },
+    {
+      "pmid": "24810749",
+      "doi": "10.1055/s-0034-1372622",
+      "how": "abstract",
+      "for": "Fatal poisoning, teen",
+      "confirms": true,
+      "note": "At least ten 600 mg pills."
+    },
+    {
+      "pmid": "26216607",
+      "doi": "10.1016/j.ejpn.2015.07.002",
+      "how": "abstract",
+      "for": "Poisoning, 14-month-old",
+      "confirms": true,
+      "note": "No safe dose for children reported."
+    },
+    {
+      "pmid": "32778460",
+      "doi": "10.1016/j.clnu.2020.07.028",
+      "how": "abstract",
+      "for": "Side effects",
+      "confirms": true,
+      "note": "Not on our page: 116 reports, 45 serious."
+    },
+    {
+      "pmid": "40327515",
+      "doi": "10.1590/S1677-5538.IBJU.2024.0614",
+      "how": "full_text",
+      "for": "Sperm Quality, missing row",
+      "confirms": true,
+      "note": "5 trials, 250 men. Motility +13.49 (3.52 to 23.46), I2 93%. Pregnancy RR 2.28 (0.66 to 7.85)."
+    },
+    {
+      "pmid": "40431450",
+      "doi": "10.3390/nu17101710",
+      "how": "abstract",
+      "for": "Sperm Quality, missing row",
+      "confirms": true,
+      "note": "Only sperm shape improved with alpha-lipoic acid. No convincing effect of any supplement."
+    },
+    {
+      "pmid": "33032908",
+      "doi": "10.1016/j.rbmo.2020.08.013",
+      "how": "abstract",
+      "for": "Sperm Quality",
+      "confirms": true,
+      "note": "600 mg, 80 days after varicocele surgery: more motility."
+    },
+    {
+      "pmid": "35023797",
+      "doi": "10.1080/14647273.2021.2025271",
+      "how": "abstract",
+      "for": "Sperm Quality",
+      "confirms": true,
+      "note": "80 men, 600 mg, 90 days: more motility."
+    }
+  ],
+  "changes": [
+    {
+      "id": "c1",
+      "where": "one_liner",
+      "now": "Most people can skip it. In diabetic nerve damage it may ease burning and tingling for the first weeks, but longer trials found little or no difference. The drops in weight and blood sugar are small. Very rarely it makes blood sugar crash, even in people without diabetes, and swallowing a lot at once can kill, so keep it away from children.",
+      "should_be": "Most people can skip it. In diabetic nerve damage it may ease burning and tingling for the first weeks, but the longer trials disagree. The drops in weight and blood sugar are small. Very rarely it makes blood sugar crash, even in people without diabetes, and swallowing a lot at once can kill, so keep it away from children.",
+      "why": "Untrue as written: El-Nahas 2020 ran 6 months and beat placebo.",
+      "kind": "wording",
+      "evidence": [
+        {
+          "pmid": "32370731",
+          "doi": "10.2174/1871530320666200506081407",
+          "quote": "ALA-treated patients had significantly better results regarding almost all the outcome parameters (NSS, NDS, VAS, VPT)"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "where": "rows/nerve-pain/plain_english",
+      "now": "This is the best-known reason people take it. If you have diabetic nerve damage, 600 mg a day may take the edge off burning, tingling and pain over the first weeks. The catch is that trials lasting 6 months or more found little or no difference in symptoms. New numbness, weakness or a sore on your foot needs a doctor, not a supplement.",
+      "should_be": "This is the best-known reason people take it. If you have diabetic nerve damage, 600 mg a day may take the edge off burning, tingling and pain over the first weeks. The catch is that the longer trials disagree: a 6-month trial of 200 people on 1,200 mg did better than placebo, but a 7-month trial and a 4-year trial found no real difference in symptoms. New numbness, weakness or a sore on your foot needs a doctor, not a supplement.",
+      "why": "Same.",
+      "kind": "wording",
+      "evidence": [
+        {
+          "pmid": "32370731",
+          "doi": "10.2174/1871530320666200506081407",
+          "quote": "ALA-treated patients had significantly better results regarding almost all the outcome parameters (NSS, NDS, VAS, VPT)"
+        },
+        {
+          "pmid": "10480774",
+          "doi": "10.2337/diacare.22.8.1296",
+          "quote": "a 3-week intravenous treatment with alpha-lipoic acid, followed by a 6-month oral treatment"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "where": "rows/nerve-pain/groups/1/group",
+      "now": "6 months or longer, pills",
+      "should_be": "6 months or longer",
+      "why": "ALADIN III started with 3 weeks of infusions.",
+      "kind": "wording",
+      "evidence": [
+        {
+          "pmid": "10480774",
+          "doi": "10.2337/diacare.22.8.1296",
+          "quote": "a 3-week intravenous treatment with alpha-lipoic acid, followed by a 6-month oral treatment"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "where": "rows/nerve-pain/groups/1/finding",
+      "now": "Probably little or no difference in symptoms. A 4-year trial of 460 people missed its main goal, though a doctor's exam of nerve function in the legs came out a little better.",
+      "should_be": "The trials disagree. One 6-month trial of 200 people on 1,200 mg found clearly better symptoms than placebo. A 7-month trial, which began with 3 weeks of infusions, found no real difference. A 4-year trial of 460 people missed its main goal, though a doctor's exam of nerve function in the legs came out a little better.",
+      "why": "Cochrane's symptom result rests on one trial, and it leaves out a positive 6-month trial we count.",
+      "kind": "wording",
+      "evidence": [
+        {
+          "pmid": "38205823",
+          "doi": "10.1002/14651858.CD012967.pub2",
+          "quote": "1 study, 330 participants; moderate-certainty evidence"
+        },
+        {
+          "pmid": "32370731",
+          "doi": "10.2174/1871530320666200506081407",
+          "quote": "ALA-treated patients had significantly better results regarding almost all the outcome parameters (NSS, NDS, VAS, VPT)"
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "where": "rows/nerve-pain/grade_reason",
+      "now": "Short trials and long trials point different ways. Over 3 to 12 weeks symptoms usually eased more than on placebo. The strictest review, which only took trials of 6 months or longer, found probably little or no benefit.",
+      "should_be": "The trials disagree. Over 3 to 12 weeks symptoms usually eased more than on placebo. Of the three longest trials, one found a benefit and two found none. The strictest review found probably little or no benefit after 6 months, from one trial of 330 people.",
+      "why": "Letter unchanged.",
+      "kind": "wording",
+      "evidence": [
+        {
+          "pmid": "38205823",
+          "doi": "10.1002/14651858.CD012967.pub2",
+          "quote": "1 study, 330 participants; moderate-certainty evidence"
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "where": "rows/nerve-pain/effect_number",
+      "now": "Symptom score, 0 to 14.64 (lower is better). Trials of 6 months or more: -0.16 points vs placebo (95% CI -0.83 to 0.51), Cochrane 2024. All oral trials: -1.69 (Hsieh 2023). SYDNEY 2, 5 weeks: -4.9 at 600 mg vs -2.9 on placebo. NATHAN 1, 4 years: -0.22 vs -0.21. Pain scale alone in Hsieh 2023: -0.32 (-0.82 to 0.19).",
+      "should_be": "Symptom score, 0 to 14.64 (lower is better). Trials of 6 months or more: -0.16 points vs placebo (95% CI -0.83 to 0.51), Cochrane 2024. Pills only: -1.54 (95% CI -3.04 to -0.04), Shen 2026. SYDNEY 2, 5 weeks: -4.9 at 600 mg vs -2.9 on placebo. NATHAN 1, 4 years: -0.22 vs -0.21. Pain scale alone in Hsieh 2023: -0.32 (-0.82 to 0.19).",
+      "why": "Hsieh 2023 includes an infusion trial, and its printed range doesn't contain its own average.",
+      "kind": "number",
+      "evidence": [
+        {
+          "pmid": "42643396",
+          "doi": "10.3389/fneur.2026.1904967",
+          "quote": "oral ALA was the sole intervention that achieved a statistically significant difference compared to placebo (MD = −1.54, 95% CI [−3.04 to −0.04])"
+        },
+        {
+          "pmid": "12610036",
+          "doi": "10.2337/diacare.26.3.770",
+          "quote": "infused daily intravenously for 5 days/week for 14 treatments"
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "where": "rows/nerve-pain/counter_evidence",
+      "now": "Hsieh 2023 pooled 10 trials of pills and found a clear drop in the symptom score, bigger at higher doses. An older review (Mijnhout 2012) also found a drop with pills but said it was unclear whether patients would notice it.",
+      "should_be": "Shen 2026 looked at pills on their own and found about a 1.5-point drop in the symptom score, with a range from almost nothing to 3 points. Hsieh 2023 found a similar drop, but it mixed in a trial of infusions. An older review (Mijnhout 2012) also found a drop with pills but said it was unclear whether patients would notice it.",
+      "why": "Same.",
+      "kind": "wording",
+      "evidence": [
+        {
+          "pmid": "42643396",
+          "doi": "10.3389/fneur.2026.1904967",
+          "quote": "oral ALA was the sole intervention that achieved a statistically significant difference compared to placebo (MD = −1.54, 95% CI [−3.04 to −0.04])"
+        },
+        {
+          "pmid": "12610036",
+          "doi": "10.2337/diacare.26.3.770",
+          "quote": "infused daily intravenously for 5 days/week for 14 treatments"
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "where": "rows/blood-glucose/plain_english",
+      "now": "If your blood sugar is normal, don't expect a change. If it's high, this doesn't replace your medicine. On average it takes about 5 mg/dL off fasting blood sugar, and most single trials found no difference at all. If you take insulin or diabetes pills, talk to your doctor first because the two together could push you too low.",
+      "should_be": "If your blood sugar is normal, don't expect a change. If it's high, this doesn't replace your medicine. In type 2 diabetes it takes about 6 mg/dL off fasting blood sugar on average, and most single trials found no difference at all. If you take insulin or diabetes pills, talk to your doctor first because the two together could push you too low.",
+      "why": "The row is for people with high blood sugar; 5 mg/dL is everyone pooled. 6.08 mg/dL per 500 mg a day is the diabetes figure we already cite.",
+      "kind": "number",
+      "evidence": [
+        {
+          "pmid": "36006850",
+          "doi": "10.1530/EC-22-0322",
+          "quote": "MD: −6.08 mg/dL; 95% CI: −9.74 to −2.42, P = 0.001"
+        }
+      ]
+    },
+    {
+      "id": "c9",
+      "where": "rows/blood-glucose/grade_reason",
+      "now": "The average drop is small, about 5 mg/dL, and 12 of the 16 trials we counted found no difference. The two biggest and longest, lasting 2 and 4 years, saw no change in HbA1c.",
+      "should_be": "The average drop in type 2 diabetes is small, about 6 mg/dL, and 12 of the 16 trials we counted found no difference. The two biggest and longest, lasting 2 and 4 years, saw no change in HbA1c.",
+      "why": "Same.",
+      "kind": "number",
+      "evidence": [
+        {
+          "pmid": "36006850",
+          "doi": "10.1530/EC-22-0322",
+          "quote": "MD: −6.08 mg/dL; 95% CI: −9.74 to −2.42, P = 0.001"
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "where": "rows/blood-glucose/real_life",
+      "now": "Fasting blood sugar of 140 mg/dL might come down to about 135. That's too small to replace or delay treatment.",
+      "should_be": "Fasting blood sugar of 140 mg/dL might come down to about 134. That's too small to replace or delay treatment.",
+      "why": "Same.",
+      "kind": "number",
+      "evidence": [
+        {
+          "pmid": "36006850",
+          "doi": "10.1530/EC-22-0322",
+          "quote": "MD: −6.08 mg/dL; 95% CI: −9.74 to −2.42, P = 0.001"
+        }
+      ]
+    },
+    {
+      "id": "c11",
+      "where": "safety/side_effects",
+      "now": "Usually mild: nausea, heartburn or a burning throat, dizziness, and itching or hives. They're more common at 1,200 to 1,800 mg. The serious ones are rare: blood sugar crashes (see Low Blood Sugar) and one report of liver injury at 600 mg a day that came back when the man restarted it. He had fever, itching, nausea and tiredness, so stop and see a doctor if you get those. An overdose can cause vomiting, confusion and seizures within hours. If someone takes too much or a child swallows any, call Poison Control (1-800-222-1222 in the US) right away, even if they seem fine. Call 911 if they collapse, have a seizure, have trouble breathing or can't be woken.",
+      "should_be": "Usually mild: nausea, heartburn or a burning throat, dizziness, and itching or hives. They're more common at 1,200 to 1,800 mg. The serious reactions known so far are rare: blood sugar crashes (see Low Blood Sugar), severe allergic reactions, and a published case of liver injury at 600 mg a day that came back when the man restarted it. He had fever, itching, nausea and tiredness, so stop and see a doctor if you get those. Call 911 for swelling of the face, lips or throat, or trouble breathing. In the longest trial (460 people with diabetes, 600 mg a day for 4 years), 38 in 100 people on alpha-lipoic acid had a serious health problem, against 28 in 100 on placebo. No single kind of problem explained the gap, the researchers had no firm explanation, and fewer people on it died (3 against 6). It may be chance, but the supplement hasn't been cleared. An overdose can cause vomiting, confusion and seizures within hours. If someone takes too much or a child swallows any, call Poison Control (1-800-222-1222 in the US) right away, even if they seem fine. Call 911 if they collapse, have a seizure, have trouble breathing or can't be woken.",
+      "why": "The only 4-year trial, already cited on the page, had more serious events on the supplement. Also adds the severe allergic reactions from Gatti 2021 and stops 'one report' reading as the only liver case.",
+      "kind": "warning",
+      "evidence": [
+        {
+          "pmid": "21775755",
+          "doi": "10.2337/dc11-0503",
+          "quote": "The rates of serious adverse events were higher on ALA (38.1%) than on placebo (28.0%)."
+        },
+        {
+          "pmid": "21775755",
+          "doi": "10.2337/dc11-0503",
+          "quote": "There is no firm explanation for the higher incidence of SAEs on ALA than placebo"
+        },
+        {
+          "pmid": "32778460",
+          "doi": "10.1016/j.clnu.2020.07.028",
+          "quote": "four DMEs (3 angioedema and one anaphylactic shock)"
+        }
+      ]
+    },
+    {
+      "id": "c12",
+      "where": "rows/low-blood-sugar/counter_evidence",
+      "now": "A review of 71 trials with 4,749 people found no higher risk of any side effect, and the only trial that reported low-sugar symptoms saw them in the placebo group. That's reassuring for most people, but trials this size can't rule out a reaction this rare.",
+      "should_be": "A review of 71 trials with 4,749 people found no higher risk of any type of side effect it pooled, though the longest single trial had more serious health problems on it (see side effects), and the only trial that reported low-sugar symptoms saw them in the placebo group. That's reassuring for most people, but trials this size can't rule out a reaction this rare.",
+      "why": "Too reassuring beside NATHAN 1.",
+      "kind": "warning",
+      "evidence": [
+        {
+          "pmid": "21775755",
+          "doi": "10.2337/dc11-0503",
+          "quote": "The rates of serious adverse events were higher on ALA (38.1%) than on placebo (28.0%)."
+        }
+      ]
+    },
+    {
+      "id": "c13",
+      "where": "safety/upper_limit",
+      "now": "There's no agreed safe upper limit. Europe's food safety agency looked for one in 2021 and couldn't set it, because the rare low blood sugar reaction has been seen at 200 mg a day and nobody knows if lower doses are safe. Danish advisers set 42 mg a day for a 154 lb adult, based on rat studies. Most trials used 600 mg. Never swallow several pills at once: about 6 g, or ten 600 mg pills, has killed a teen and an adult.",
+      "should_be": "There's no agreed safe upper limit. Europe's food safety agency looked for one in 2021 and couldn't set it, because the rare low blood sugar reaction has been seen at 200 mg a day and nobody knows if lower doses are safe. Danish food scientists worked out 42 mg a day for a 154 lb adult by taking a dose that didn't harm rats and dividing it by 100 for safety. It isn't a dose shown to hurt people, and it doesn't cover the blood sugar reaction. Most trials used 600 mg. Never swallow several pills at once. Three 600 mg pills taken half an hour apart gave a healthy 16-year-old seizures and put her in intensive care. About 6 g, or ten 600 mg pills, has killed a teen and an adult.",
+      "why": "Denmark: true, but misleading without its origin. Poisoning: published at 1,800 mg, far below 6 g.",
+      "kind": "warning",
+      "evidence": [
+        {
+          "pmid": "34122657",
+          "doi": "10.2903/j.efsa.2021.6577",
+          "quote": "Using an uncertainty factor of 100 to take into account inter and intra‐species variability"
+        },
+        {
+          "pmid": "33061765",
+          "doi": "10.14744/TurkPediatriArs.2019.66564",
+          "quote": "the patient took three pills, each of 600 mg ALA to self-treat her headache with intervals of half-an-hour"
+        }
+      ]
+    }
+  ],
+  "unsure": [
+    {
+      "line": "SAFETY: MedlinePlus, NIDDK, MSKCC and the Linus Pauling Institute pages couldn't",
+      "verdict": "accept",
+      "note": "General US first-aid advice, correct as written. I couldn't open an official page here either."
+    },
+    {
+      "line": "SAFETY: Denmark's 42 mg a day limit is reported by EFSA and comes from rat studi",
+      "verdict": "settled",
+      "note": "Show it, with where it comes from (c13). Not a human harm dose."
+    },
+    {
+      "line": "SAFETY: NATHAN 1 had more serious side effects on alpha-lipoic acid (38.1%) than",
+      "verdict": "matters",
+      "note": "It belongs on the page. Wording in c11 and c12."
+    },
+    {
+      "line": "Interactions come from one 2025 narrative review (Mangarov). We found no human i",
+      "verdict": "accept",
+      "note": "The page already says this isn't from good human trials."
+    },
+    {
+      "line": "Nerve Pain is graded mixed. An expert could argue small (Hsieh 2023) or none (Co",
+      "verdict": "settled",
+      "note": "C. The trials disagree even among the long ones, and the pills-only pooled result is small with a wide range."
+    },
+    {
+      "line": "Blood Pressure and LDL Cholesterol are graded none on the newest review and most",
+      "verdict": "accept",
+      "note": "D for both holds: Luo, Ebada and Jibril back it for LDL, and 11 of 14 counted trials for blood pressure."
+    },
+    {
+      "line": "Mohammadi 2026 (63 trials) was read as an abstract only. Its trial list per outc",
+      "verdict": "matters",
+      "note": "No letter hangs on it, but the size words for Body Fat and Triglycerides do. Say it was the summary only."
+    },
+    {
+      "line": "Vajdi 2023 lists starting blood pressures for Gargari 2015 and Mohammadi 2015 th",
+      "verdict": "accept",
+      "note": "One trial of 14; the letter doesn't move."
+    },
+    {
+      "line": "Gianturco 2013 (weight) is called a benefit from means and spreads in Kucukgoncu",
+      "verdict": "accept",
+      "note": "One trial of 22; the letter doesn't move."
+    },
+    {
+      "line": "Mendoza-Nunez 2019 (PMID 31285784) isn't randomized and isn't counted anywhere.",
+      "verdict": "settled",
+      "note": "Right to leave out."
+    },
+    {
+      "line": "Sperm and PCOS trials exist (Sallam 2026, Morsy 2025, Khadem 2026). One older sp",
+      "verdict": "matters",
+      "note": "Sperm Quality has 5 pooled trials and should get a C row. PCOS can wait."
+    },
+    {
+      "line": "Burning mouth: one early positive trial and three that found nothing. No row add",
+      "verdict": "accept",
+      "note": "Small and mostly null."
+    },
+    {
+      "line": "Retracted and not used: PMID 30745578 (2019 blood pressure review), 18227494, 19",
+      "verdict": "settled",
+      "note": "Confirmed: none is cited or counted."
+    }
+  ],
+  "blocked": [
+    {
+      "url": "https://doi.org/10.1002/14651858.CD012967.pub2",
+      "would_settle": "Which trial is the '1 study, 330 participants' (we infer ALADIN III) and why El-Nahas 2020 isn't in the symptom result",
+      "matters": true
+    },
+    {
+      "url": "https://doi.org/10.1016/j.numecd.2025.104370",
+      "would_settle": "Trials per outcome, pills or infusions, and results by who was studied, for seven rows",
+      "matters": true
+    }
+  ],
+  "grades": "all hold"
+}

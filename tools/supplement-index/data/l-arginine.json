@@ -3,7 +3,7 @@
  "name": "L-Arginine",
  "updated": "2026-12-31",
  "rubric": "1.3",
- "status": "draft",
+ "status": "reviewed",
  "one_liner": "It may bring blood pressure down a little and help men with mild erection problems. It won't add reps, strength or muscle, and you shouldn't take it after a heart attack.",
  "rows": [
   {
@@ -598,8 +598,8 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 10,
-   "studies_basis": "Counted by hand: placebo-controlled trials that tested maximum strength (one-rep max, peak force or grip). 1 beat placebo and 9 found no difference.",
+   "studies": 11,
+   "studies_basis": "Counted by hand: placebo-controlled trials that tested one-rep max, the strength of a joint, or grip. 1 beat placebo and 10 found no difference. Jump tests are counted under Power Output.",
    "counted_trials": [
     {
      "pmid": "16928472",
@@ -650,6 +650,11 @@
      "pmid": "39228968",
      "who": "Kim 2024",
      "result": "none"
+    },
+    {
+     "pmid": "35337088",
+     "who": "Córdova-Martínez 2022",
+     "result": "none"
     }
    ],
    "participants": null,
@@ -657,10 +662,10 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "9 of 10 trials found no strength gain. The one that did used 12 g of arginine AKG a day for 8 weeks, and nobody has repeated it.",
+   "grade_reason": "10 of 11 trials found no strength gain. The one that did used 12 g of arginine AKG a day for 8 weeks, and we found no second trial that backs it up.",
    "safety_label": null,
    "effect_number": "No pooled number. After 8 weeks of lifting, max strength was 47 kg (104 lb) with arginine and 48 kg (106 lb) with placebo in one trial of 20 people.",
-   "real_life": "Nothing you'd see on your bench or squat in 9 of the 10 trials.",
+   "real_life": "In 10 of the 11 trials, you'd have ended up as strong on placebo.",
    "groups": [
     {
      "group": "One dose before lifting",
@@ -673,11 +678,15 @@
     {
      "group": "Women after menopause",
      "finding": "Six months on about 14 g a day didn't improve grip strength."
+    },
+    {
+     "group": "Adults over 60",
+     "finding": "Six weeks of arginine alongside training didn't improve grip strength either."
     }
    ],
    "dose": "3 to 14 g a day",
    "duration": "One dose, or 4 weeks to 6 months",
-   "plain_english": "Arginine doesn't make you stronger. One 2006 trial found a better bench press, but nine others found nothing. Training and enough protein do far more.",
+   "plain_english": "Arginine doesn't make you stronger. One 2006 trial found a better bench press, but ten others found nothing. Training and enough protein do far more.",
    "sources": [
     {
      "pmid": "22510253",
@@ -737,6 +746,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "the increased vasodilation due to acute resistance exercise was not enhanced by acute supplementation with L-arginine nor was exercise performance augmented",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35337088",
+     "doi": "10.3390/ph15030290",
+     "title": "l-Arginine and Beetroot Extract Supplementation in the Prevention of Sarcopenia.",
+     "first_author": "Córdova-Martínez A",
+     "year": 2022,
+     "journal": "Pharmaceuticals (Basel, Switzerland)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No significant effects were noticed with l-arginine or beetroot extract supplementation regarding strength, endurance and SPPB index.",
      "funding_or_coi": null
     }
    ],
@@ -860,7 +881,7 @@
      "journal": "Metabolites",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "LA+CR produced higher PP than CG (MD 99.01 W; p < 0.001), LA (MD 51.29 W; p = 0.002)",
+     "finding_quote": "LA vs. CG | 32.82 [20.30, 45.34] | <0.001 | 47.71 [23.45, 71.98] | 0.004",
      "funding_or_coi": "No conflicts declared."
     },
     {
@@ -1047,7 +1068,7 @@
      "journal": "Metabolites",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "LA+CR produced higher PP than CG (MD 99.01 W; p < 0.001), LA (MD 51.29 W; p = 0.002)",
+     "finding_quote": "LA vs. CG | 32.82 [20.30, 45.34] | <0.001 | 47.71 [23.45, 71.98] | 0.004",
      "funding_or_coi": "No conflicts declared."
     }
    ]
@@ -1059,8 +1080,8 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 19,
-   "studies_basis": "Counted by hand: controlled trials in healthy people with a race, time trial, time to exhaustion or fitness (VO2max) test. 3 beat placebo, 1 did on one measure only, 14 found no difference and 1 found a slower marathon. One is known only from a review.",
+   "studies": 20,
+   "studies_basis": "Counted by hand: controlled trials in healthy people with a race, time trial, distance test, time to exhaustion or fitness (VO2max) test. 3 beat placebo, 1 did on one measure only, 15 found no difference and 1 found a slower marathon. One is known only from a review. One gave arginine with nitrate and compared it with nitrate alone.",
    "counted_trials": [
     {
      "pmid": "20724562",
@@ -1153,6 +1174,11 @@
      "result": "none"
     },
     {
+     "pmid": "35337088",
+     "who": "Córdova-Martínez 2022",
+     "result": "none"
+    },
+    {
      "pmid": "10452229",
      "who": "Buchman 1999",
      "result": "worse"
@@ -1163,18 +1189,22 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "15 of 19 trials found no gain, and no trial found people finishing a race or time trial faster. The one review with a big positive number had errors in its math, which its authors have accepted.",
+   "grade_reason": "16 of 20 trials found no gain, and none of the ten with a race or time trial found people finishing faster. The one review with a big positive number had errors in its math, which its authors have accepted.",
    "safety_label": null,
    "effect_number": "Finishing faster: 0 of 10 trials. Lasting longer at a set effort: 2 of 5. Fitness test (VO2max): 1 of 4. A 2021 review of VO2max found +0.11 L/min from arginine alone (95% CI 0.08 to 0.14).",
    "real_life": "Runners' 5 km times and swimmers' 100 and 200 m times came out the same with arginine as with placebo.",
    "groups": [
     {
      "group": "Races and time trials",
-     "finding": "Ten trials in runners, swimmers, skiers, cyclists and others found nobody finishing faster."
+     "finding": "Ten trials in runners, swimmers, skiers, cyclists and others found no faster finishes."
     },
     {
      "group": "Lasting longer at a set pace",
      "finding": "Two small trials found people lasted longer, about 6% in wrestlers and 26% in 9 men. The same lab that found the 26% later tested arginine twice more and found nothing."
+    },
+    {
+     "group": "Adults over 60",
+     "finding": "Six weeks on arginine didn't help people cover more ground in 6 minutes."
     },
     {
      "group": "Marathon runners",
@@ -1268,6 +1298,18 @@
      "read": "abstract",
      "finding_quote": "l-Arginine supplementation provided little enhancement of athletic performance or improvements in recovery.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "35337088",
+     "doi": "10.3390/ph15030290",
+     "title": "l-Arginine and Beetroot Extract Supplementation in the Prevention of Sarcopenia.",
+     "first_author": "Córdova-Martínez A",
+     "year": 2022,
+     "journal": "Pharmaceuticals (Basel, Switzerland)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No significant effects were noticed with l-arginine or beetroot extract supplementation regarding strength, endurance and SPPB index.",
+     "funding_or_coi": null
     }
    ],
    "counter_evidence": "Three small trials found a gain: two in time to exhaustion and one in a fitness test after 45 days on 2 g a day. A 2020 review reported a large benefit, but a 2025 critique showed it had mixed up two kinds of numbers, which made some trials look far better than they were.",
@@ -1353,8 +1395,8 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 7,
-   "studies_basis": "Counted by hand: controlled trials that measured lean mass or muscle size. 2 found more than the comparison group and 5 found no difference.",
+   "studies": 9,
+   "studies_basis": "Counted by hand: controlled trials that measured lean mass or muscle size. 2 found more than the comparison group and 7 found no difference.",
    "counted_trials": [
     {
      "pmid": "36673550",
@@ -1390,6 +1432,16 @@
      "pmid": "39228968",
      "who": "Kim 2024",
      "result": "none"
+    },
+    {
+     "pmid": "35337088",
+     "who": "Córdova-Martínez 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "36571754",
+     "who": "Irandoust 2022",
+     "result": "none"
     }
    ],
    "participants": null,
@@ -1397,7 +1449,7 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "5 of 7 trials found no extra muscle. The one good result in lifters had no placebo, so everyone knew who was taking it.",
+   "grade_reason": "7 of 9 trials found no extra muscle. The one good result in lifters had no placebo, so everyone knew who was taking it.",
    "safety_label": null,
    "effect_number": "No pooled number. Muscle after 8 weeks of lifting: 37.4 kg (82 lb) with arginine and 37.4 kg with placebo in one trial of 20 people.",
    "real_life": "After 8 weeks of lifting, people on arginine and people on placebo ended up with the same amount of muscle.",
@@ -1409,6 +1461,10 @@
     {
      "group": "People losing weight",
      "finding": "In 33 people with type 2 diabetes on a low-calorie diet with exercise, 8.3 g a day helped keep lean mass over 3 weeks."
+    },
+    {
+     "group": "Adults over 60",
+     "finding": "Six weeks of arginine alongside training didn't add lean mass."
     }
    ],
    "dose": "2 to 14 g a day",
@@ -1462,6 +1518,30 @@
      "read": "abstract",
      "finding_quote": "arginine does not enhance mixed or myofibrillar MPS either at rest or after resistance exercise beyond that achieved by feeding alone",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "35337088",
+     "doi": "10.3390/ph15030290",
+     "title": "l-Arginine and Beetroot Extract Supplementation in the Prevention of Sarcopenia.",
+     "first_author": "Córdova-Martínez A",
+     "year": 2022,
+     "journal": "Pharmaceuticals (Basel, Switzerland)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "At the end of this period, no changes in anthropometric parameters were observed.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36571754",
+     "doi": null,
+     "title": "High intensity interval training and L-Arginine supplementation decrease interleukin-6 levels in adult trained males.",
+     "first_author": "Irandoust K",
+     "year": 2022,
+     "journal": "La Tunisie medicale",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There were no significant differences between groups in BMI, BFP, or LBM.",
+     "funding_or_coi": null
     }
    ],
    "counter_evidence": "One 6-month trial of 70 men who lift found a slightly bigger muscle gain with 5 g before workouts, without a placebo. One 3-week trial in people with type 2 diabetes on a diet found better-kept lean mass.",
@@ -1506,10 +1586,10 @@
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "Three reviews agree that it lowers blood pressure, by 4 to 6 points on the top number. It stays a B because the results vary a lot and the drop is smaller when people wear a monitor all day.",
+   "grade_reason": "Three reviews agree that it lowers blood pressure, by 4 to 6 points on the top number. It stays a B because the results vary a lot the drop is smaller when people wear a monitor all day, and it's unclear how long it lasts.",
    "safety_label": null,
    "effect_number": "Top number -6.4 mmHg (95% CI -8.7 to -4.1), bottom number -2.6 (-3.9 to -1.4), 22 trials. Measured over 24 hours: -4.2 (-5.9 to -2.6), 5 trials, 202 people.",
-   "real_life": "Something like 130 going to 125 after a few weeks of daily use.",
+   "real_life": "Something like 130 going to 125 within the first few weeks of daily use.",
    "groups": [
     {
      "group": "Measured all day with a monitor",
@@ -1530,7 +1610,7 @@
    ],
    "dose": "4 to 24 g a day",
    "duration": "4 days to several months",
-   "plain_english": "This is the best-supported reason to take arginine. Taken every day, it brings blood pressure down a little. It doesn't replace blood pressure medicine.",
+   "plain_english": "This is the best-supported reason to take arginine. Taken every day, it brings blood pressure down a little. It isn't clear how well the drop holds up over months. It doesn't replace blood pressure medicine.",
    "sources": [
     {
      "pmid": "34967840",
@@ -1569,8 +1649,20 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "In one 4-week trial only the 12 g dose lowered blood pressure, not 6 g. In resistance-trained men a dose before lifting changed nothing, and a 2026 review found no clear drop in the top number after a single workout.",
+   "counter_evidence": "The 2022 review contradicts itself on whether the drop holds past 24 days or in people with obesity: one line says yes, the next says there was no clear change. In one 4-week trial only the 12 g dose lowered blood pressure, not 6 g. In resistance-trained men a dose before lifting changed nothing, and a 2026 review found no clear drop in the top number after a single workout.",
    "counter_sources": [
+    {
+     "pmid": "34967840",
+     "doi": "10.1093/advances/nmab155",
+     "title": "Effect of l-Arginine Supplementation on Blood Pressure in Adults: A Systematic Review and Dose-Response Meta-analysis of Randomized Clinical Trials.",
+     "first_author": "Shiraseb F",
+     "year": 2022,
+     "journal": "Advances in nutrition (Bethesda, Md.)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "No significant changes were observed with dosages >9 g/d, trial duration >24 d, or in obese individuals.",
+     "funding_or_coi": null
+    },
     {
      "pmid": "20424555",
      "doi": "10.1016/s1734-1140(10)71182-8",
@@ -1616,8 +1708,8 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 7,
-   "studies_basis": "Counted by hand: randomized trials in men with erection problems where arginine was the only difference between two groups, either against placebo or added to a drug such as Cialis or Viagra. 5 found better erections, 1 found it on men's own ratings only and 1 found no difference.",
+   "studies": 8,
+   "studies_basis": "Counted by hand: randomized trials in men with erection problems where arginine was the only difference between two groups. Five tested arginine on its own against placebo: 3 better, 1 better on men's own ratings only, 1 no different. Three more added it to Cialis or Viagra and beat the drug alone. One of the eight is known only from a review.",
    "counted_trials": [
     {
      "pmid": "34973154",
@@ -1630,18 +1722,8 @@
      "result": "benefit"
     },
     {
-     "pmid": "32441833",
-     "who": "Abu El-Hamd 2020",
-     "result": "benefit"
-    },
-    {
-     "pmid": "31267684",
-     "who": "El-Wakeel 2020",
-     "result": "benefit"
-    },
-    {
-     "pmid": "32192966",
-     "who": "Gallo 2020",
+     "pmid": null,
+     "who": "Mozaffari-Khosravi 2017 (from a review)",
      "result": "benefit"
     },
     {
@@ -1653,6 +1735,21 @@
      "pmid": "10743698",
      "who": "Klotz 1999",
      "result": "none"
+    },
+    {
+     "pmid": "32441833",
+     "who": "Abu El-Hamd 2020 (added to a drug)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31267684",
+     "who": "El-Wakeel 2020 (added to a drug)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "32192966",
+     "who": "Gallo 2020 (added to a drug)",
+     "result": "benefit"
     }
    ],
    "participants": null,
@@ -1660,27 +1757,31 @@
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "5 of 7 trials found better erections at 2.5 to 6 g a day, and a review agrees. The gain is modest, and several trials were small or not fully blinded.",
+   "grade_reason": "On its own, arginine beat placebo in 3 of 5 trials. Added to an erection drug, it beat the drug alone in all 3 trials that tested just that. The gain is modest, and several trials were small or not fully blinded.",
    "safety_label": null,
-   "effect_number": "Best placebo trial (98 men, 6 g a day for 3 months): score from 20 to 24 out of 30, no change on placebo. 2019 review of 10 trials, some with mixtures: odds of improving 3.4 times higher (95% CI 1.3 to 8.8).",
+   "effect_number": "Arginine alone, 2023 review: +3.2 points on a standard erection score (95% CI 1.8 to 4.6), from the two trials that used that score. Best placebo trial (98 men, 6 g a day for 3 months): from 20 to 24 out of 30, no change on placebo.",
    "real_life": "After 3 months on 6 g a day, the typical man went from 20 to 24 on a 30-point erection score. About 1 in 4 was back in the normal range.",
    "groups": [
     {
-     "group": "Low doses",
-     "finding": "1.5 g a day for 17 days worked no better than placebo."
+     "group": "Arginine on its own",
+     "finding": "Five placebo trials. The three that found better erections used 5 to 6 g a day for 2 to 3 months. In a fourth, 9 of 29 men on 5 g felt better, against 2 of 17 on placebo, but nothing the doctors measured had changed. The fifth gave just 1.5 g a day for 17 days, and it did nothing."
     },
     {
-     "group": "Mild to moderate problems",
-     "finding": "At 6 g a day the score rose by about 4 points. Men with severe blood flow problems gained too, but the blood flow itself didn't improve."
+     "group": "Added to Cialis or Viagra",
+     "finding": "Men who took 2.5 to 5 g a day with the drug did a little better than men on the drug alone. In the largest trial, with 100 men in each group, scores reached 22 out of 30 with both and 21 with Cialis alone. Nobody was blinded in that one."
     },
     {
      "group": "Against erection drugs",
-     "finding": "Drugs like Cialis work better than arginine alone. Adding arginine to them helped a little more, about 1 point out of 25 in one trial."
+     "finding": "The drugs work better than arginine alone. In the largest trial, men gained 6 points on Cialis and 3 on 2.5 g of arginine."
+    },
+    {
+     "group": "Severe problems",
+     "finding": "In the best placebo trial, men with severe blood flow problems improved too, but their blood flow didn't. In the largest drug trial, 2.5 g did nothing for severe cases."
     }
    ],
    "dose": "1.5 to 6 g a day",
    "duration": "17 days to 3 months",
-   "plain_english": "Arginine may help men with mild to moderate erection problems, if they take enough of it every day for weeks. It's weaker than prescription drugs. Erection problems can be an early sign of heart disease or diabetes, so see a doctor before treating them yourself, and don't add it to other medicine without asking.",
+   "plain_english": "On its own, arginine helped men with erection problems in 3 of 5 placebo trials, and those three used 5 to 6 g every day for months. In three more trials it added a little to Cialis or Viagra. It's weaker than those drugs. Erection problems can be an early sign of heart disease or diabetes, so see a doctor before treating them yourself, and don't add it to other medicine without asking.",
    "sources": [
     {
      "pmid": "34973154",
@@ -1695,15 +1796,27 @@
      "funding_or_coi": "No outside funding."
     },
     {
-     "pmid": "30770070",
-     "doi": "10.1016/j.jsxm.2018.12.002",
-     "title": "The Potential Role of Arginine Supplements on Erectile Dysfunction: A Systemic Review and Meta-Analysis.",
-     "first_author": "Rhim HC",
-     "year": 2019,
+     "pmid": "37686709",
+     "doi": "10.3390/nu15173677",
+     "title": "Dietary Supplements for Erectile Dysfunction: Analysis of Marketed Products, Systematic Review, Meta-Analysis and Rational Use.",
+     "first_author": "Petre GC",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The intervention was associated with a significant improvement in erectile performance as assessed using IIEF-15 and IIEF-6 (pooled MD = 3.22, [95% CI 1.80, 4.63]",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39279185",
+     "doi": "10.1093/jsxmed/qdae123",
+     "title": "Nutraceutical interventions for erectile dysfunction: a systematic review and network meta-analysis.",
+     "first_author": "Barbonetti A",
+     "year": 2024,
      "journal": "The journal of sexual medicine",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "The adverse effect rate in the arginine-treated group was 8.3%, and that in the placebo group was 2.3%, none of which were severe.",
+     "finding_quote": "followed by L-Arginine + Tadalafil (84%), Sildenafil (79%), Tadalafil (72%), and L-Arginine (52%)",
      "funding_or_coi": null
     },
     {
@@ -1726,7 +1839,7 @@
      "year": 2020,
      "journal": "Sexual medicine",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "Combination therapy was superior to monotherapies.",
      "funding_or_coi": null
     },
@@ -1765,9 +1878,21 @@
      "read": "abstract",
      "finding_quote": "the combination of L-arginine and PDE5Is had no obvious difference relative to PDE5Is alone in terms of various adverse events",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "30770070",
+     "doi": "10.1016/j.jsxm.2018.12.002",
+     "title": "The Potential Role of Arginine Supplements on Erectile Dysfunction: A Systemic Review and Meta-Analysis.",
+     "first_author": "Rhim HC",
+     "year": 2019,
+     "journal": "The journal of sexual medicine",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The adverse effect rate in the arginine-treated group was 8.3%, and that in the placebo group was 2.3%, none of which were severe.",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A trial of 32 men on 1.5 g a day found no benefit. In another, 9 of 29 men on 5 g a day felt better, against 2 of 17 on placebo, but nothing the doctors measured had changed.",
+   "counter_evidence": "A trial of 32 men on 1.5 g a day found no benefit. In another, 9 of 29 men on 5 g a day felt better, against 2 of 17 on placebo, but nothing the doctors measured had changed. The 2023 review judged about half of its arginine evidence to be at high risk of bias.",
    "counter_sources": [
     {
      "pmid": "10743698",
@@ -1791,6 +1916,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Nine of 29 (31%) patients taking L-arginine and two of 17 controls reported a significant subjective improvement in sexual function. All objective variables assessed remained unchanged.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37686709",
+     "doi": "10.3390/nu15173677",
+     "title": "Dietary Supplements for Erectile Dysfunction: Analysis of Marketed Products, Systematic Review, Meta-Analysis and Rational Use.",
+     "first_author": "Petre GC",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The overall risk of bias was 50% high, about 37% unclear and low for the remaining percentage",
      "funding_or_coi": null
     }
    ]
@@ -1845,7 +1982,7 @@
     },
     {
      "group": "Side effects",
-     "finding": "Women on the arginine bars had more nausea, indigestion, dizziness, palpitations and headaches than women on placebo."
+     "finding": "In the largest trial, which gave arginine in food bars, women had more nausea, indigestion, dizziness, palpitations and headaches than on placebo bars."
     }
    ],
    "dose": "3 to 6.6 g a day",
@@ -2157,8 +2294,21 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "none found after searching: arginine triglycerides meta-analysis; arginine lipid profile randomized",
-   "counter_sources": []
+   "counter_evidence": "A 2025 trial of 100 people with narrowed leg arteries found no change in triglycerides or cholesterol after 60 days on 6 g a day.",
+   "counter_sources": [
+    {
+     "pmid": "41364169",
+     "doi": "10.26402/jpp.2025.5.05",
+     "title": "Assessment of the effectiveness and safety of two-month oral supplementation with L-arginine depending on the type of lipid metabolism disorder in patients with atherosclerotic lower limb ischemia.",
+     "first_author": "Micker M",
+     "year": 2025,
+     "journal": "Journal of physiology and pharmacology : an official journal of the Polish Physiological Society",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant effects were observed on ABI (right or left) or on cholesterol and triglyceride concentrations.",
+     "funding_or_coi": null
+    }
+   ]
   },
   {
    "id": "inflammation",
@@ -2361,7 +2511,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "One decent trial found a modest gain at the higher dose. It was paid for by a company, and nobody has repeated it.",
+   "grade_reason": "One decent trial found a modest gain at the higher dose. It was paid for by a company, and we found no second trial of arginine on its own.",
    "safety_label": null,
    "effect_number": "Fatigue score (9 to 63): -6.4 with 6 g a day, -2.2 with placebo. With 3 g a day, no difference from placebo.",
    "real_life": "Tiredness fell by about 4 points more than on placebo, on a scale from 9 to 63. Most people were still tired at the end.",
@@ -2376,7 +2526,7 @@
     },
     {
      "group": "How hard exercise feels",
-     "finding": "Three small trials that asked people during or after exercise found it felt just as hard with arginine."
+     "finding": "Three small trials in healthy people found it felt just as hard with arginine. In one trial of people in rehab after a heart attack, a walking test felt easier."
     }
    ],
    "dose": "3 or 6 g a day",
@@ -2396,7 +2546,7 @@
      "funding_or_coi": "Funded by ARI BnC Co.; Daesang Wellife supplied the products."
     }
    ],
-   "counter_evidence": "Workouts didn't feel easier in three small trials, and in the main trial tiredness was still above the starting cut-off for joining the study.",
+   "counter_evidence": "In the same trial, two other tiredness scales showed no clear difference from placebo, and a third one's gain could have been chance. People were still tired enough at the end to have qualified for the study. It was also entered in a public trial register only after it had finished.",
    "counter_sources": [
     {
      "pmid": "38260064",
@@ -2421,6 +2571,30 @@
      "read": "full_text",
      "finding_quote": "mean FSS scores remained above the enrollment threshold, indicating a reduction in, rather than resolution of, persistent fatigue",
      "funding_or_coi": "Funded by ARI BnC Co.; Daesang Wellife supplied the products."
+    },
+    {
+     "pmid": "42942946",
+     "doi": "10.3390/nu18203375",
+     "title": "Effects of Oral L-Arginine on Everyday Persistent Fatigue, Sleep, and Post-Exercise Lactate Recovery in Community-Dwelling Working-Age Adults: A Double-Blind, Placebo-Controlled Randomized Trial.",
+     "first_author": "Kang EB",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "neither the MFS nor the VAS showed a clear between-group difference",
+     "funding_or_coi": "Funded by ARI BnC Co.; Daesang Wellife supplied the products."
+    },
+    {
+     "pmid": "35339987",
+     "doi": "10.1124/jpet.122.001149",
+     "title": "L-Arginine Enhances the Effects of Cardiac Rehabilitation on Physical Performance: New Insights for Managing Cardiovascular Patients During the COVID-19 Pandemic.",
+     "first_author": "Mone P",
+     "year": 2022,
+     "journal": "The Journal of pharmacology and experimental therapeutics",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "we observed a significant improvement in the BRPE in patients treated with L-arginine but not in the placebo group",
+     "funding_or_coi": null
     }
    ]
   },
@@ -2431,8 +2605,8 @@
    "applies_to": "People who have had a heart attack",
    "effect": "mixed",
    "direction": "worsens",
-   "studies": 2,
-   "studies_basis": "Counted by hand: the two placebo-controlled trials that gave arginine by mouth right after a heart attack. One was stopped early because of deaths and one found no harm.",
+   "studies": 3,
+   "studies_basis": "Counted by hand: the three placebo-controlled trials we found that gave arginine by mouth in the weeks after a heart attack. One (153 people) was stopped early because of deaths. One (792 people) found no clear difference in heart problems. One (110 finished) found better walking, and its summary doesn't mention deaths.",
    "counted_trials": [
     {
      "pmid": "16391217",
@@ -2443,34 +2617,43 @@
      "pmid": "15928719",
      "who": "Bednarz 2005 (ARAMI)",
      "result": "none"
+    },
+    {
+     "pmid": "35339987",
+     "who": "Mone 2022 (walking test)",
+     "result": "benefit"
     }
    ],
-   "participants": 945,
+   "participants": 1055,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "One trial was stopped early after 6 deaths on arginine and none on placebo. A larger but shorter trial found no harm, so the risk isn't settled, and arginine didn't help in either.",
+   "grade_reason": "One trial was stopped early after 6 deaths on arginine and none on placebo. A larger one saw no harm, but it lasted 30 days, and a third lasted 3 weeks. So the risk isn't settled, and the longest trial is the one with the deaths.",
    "safety_label": "Avoid after a heart attack",
-   "effect_number": "Deaths over 6 months: 6 (8.6%) with 9 g a day, 0 with placebo, 153 people (P = 0.01). In the 30-day trial of 792 people, serious heart problems: 24% with arginine, 27% with placebo.",
-   "real_life": "About 9 in 100 people on arginine died within 6 months, and none on placebo.",
+   "effect_number": "Deaths over 6 months: 6 (8.6%) with 9 g a day, 0 with placebo, 153 people (P = 0.01). Serious heart problems over 30 days: 24% with arginine, 27% with placebo, 792 people (OR 0.63, 95% CI 0.39 to 1.02).",
+   "real_life": "In the trial that was stopped, about 9 in 100 people on arginine died within 6 months, and none on placebo.",
    "groups": [
     {
-     "group": "6 months at 9 g a day",
-     "finding": "6 deaths on arginine and none on placebo among 153 people. The researchers stopped the trial and advised against arginine after a heart attack."
+     "group": "6 months at 9 g a day, 153 people",
+     "finding": "6 deaths on arginine and none on placebo. The researchers stopped the trial and advised against arginine after a heart attack."
     },
     {
-     "group": "30 days at 9 g a day",
-     "finding": "792 people had about as many serious heart problems on arginine as on placebo."
+     "group": "30 days at 9 g a day, 792 people",
+     "finding": "Serious heart problems hit 24% on arginine and 27% on placebo, a gap that could be chance."
+    },
+    {
+     "group": "3 weeks at 3.3 g a day, 110 people",
+     "finding": "These people were in rehab after a heart attack. Those on arginine walked farther in 6 minutes than those on placebo. That's too short to show it's safe."
     },
     {
      "group": "Narrowed leg arteries",
-     "finding": "In 133 people, 6 months of arginine didn't help. Walking distance improved less than on placebo."
+     "finding": "The trials disagree. In 133 people, 6 months at 3 g a day led to a smaller gain in walking distance than placebo. A 12-week trial of 80 people found no difference, and a 60-day trial of 100 people found they could walk farther without pain."
     }
    ],
-   "dose": "9 g a day",
-   "duration": "30 days to 6 months",
-   "plain_english": "If you've had a heart attack, don't take arginine unless your heart doctor tells you to. In one trial people taking it were more likely to die, and it didn't help their hearts. The trials didn't test healthy people, so this doesn't mean it causes heart attacks.",
+   "dose": "3.3 to 9 g a day",
+   "duration": "3 weeks to 6 months",
+   "plain_english": "If you've had a heart attack, don't take arginine unless your heart doctor tells you to. Three trials have given it to people after one. In the longest, 6 people on arginine died and none on placebo. The two shorter ones looked fine, but they lasted a month or less. Healthy people weren't tested, so this doesn't mean it causes heart attacks.",
    "sources": [
     {
      "pmid": "16391217",
@@ -2485,15 +2668,27 @@
      "funding_or_coi": null
     },
     {
-     "pmid": "19938054",
-     "doi": "10.1002/clc.20616",
-     "title": "Oral L-arginine supplementation in acute myocardial infarction therapy: a meta-analysis of randomized controlled trials.",
-     "first_author": "Sun T",
-     "year": 2009,
-     "journal": "Clinical cardiology",
-     "type": "meta-analysis",
+     "pmid": "15928719",
+     "doi": null,
+     "title": "Efficacy and safety of oral l-arginine in acute myocardial infarction. Results of the multicenter, randomized, double-blind, placebo-controlled ARAMI pilot trial.",
+     "first_author": "Bednarz B",
+     "year": 2005,
+     "journal": "Kardiologia polska",
+     "type": "RCT",
      "read": "abstract",
-     "finding_quote": "None of the 2 studies showed a significant difference in event rate between the L-arginine and placebo groups.",
+     "finding_quote": "The end point was observed less frequently in 226 patients with hyperlipidemia (19 vs 31, p<0.05). No serious adverse effects were observed during L-arginine supplementation.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35339987",
+     "doi": "10.1124/jpet.122.001149",
+     "title": "L-Arginine Enhances the Effects of Cardiac Rehabilitation on Physical Performance: New Insights for Managing Cardiovascular Patients During the COVID-19 Pandemic.",
+     "first_author": "Mone P",
+     "year": 2022,
+     "journal": "The Journal of pharmacology and experimental therapeutics",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The 6MWT distance increased significantly in the L-arginine group compared with both baseline and placebo ( P < 0.0001).",
      "funding_or_coi": null
     },
     {
@@ -2507,9 +2702,33 @@
      "read": "abstract",
      "finding_quote": "the improvement in the L-arginine-treated group was significantly less than that in the placebo group (28.3% versus 11.5%; P=0.024)",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "16444855",
+     "doi": "10.1191/1358863x05vm637oa",
+     "title": "A pilot study of L-arginine supplementation on functional capacity in peripheral arterial disease.",
+     "first_author": "Oka RK",
+     "year": 2005,
+     "journal": "Vascular medicine (London, England)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no significant difference observed in absolute claudication distance between the groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41364169",
+     "doi": "10.26402/jpp.2025.5.05",
+     "title": "Assessment of the effectiveness and safety of two-month oral supplementation with L-arginine depending on the type of lipid metabolism disorder in patients with atherosclerotic lower limb ischemia.",
+     "first_author": "Micker M",
+     "year": 2025,
+     "journal": "Journal of physiology and pharmacology : an official journal of the Polish Physiological Society",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "extended PFWD ( p <0.001), were observed across all subgroups receiving L-arginine compared with controls",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The larger trial, with 792 people for 30 days, saw no serious side effects and slightly fewer heart problems on arginine, a gap that could be chance.",
+   "counter_evidence": "The larger trial, with 792 people for 30 days, saw no serious side effects and slightly fewer heart problems on arginine, a gap that could be chance. A 2009 review of the two larger trials found no clear difference overall.",
    "counter_sources": [
     {
      "pmid": "15928719",
@@ -2522,6 +2741,18 @@
      "read": "abstract",
      "finding_quote": "oral L-arginine supplementation was well tolerated",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "19938054",
+     "doi": "10.1002/clc.20616",
+     "title": "Oral L-arginine supplementation in acute myocardial infarction therapy: a meta-analysis of randomized controlled trials.",
+     "first_author": "Sun T",
+     "year": 2009,
+     "journal": "Clinical cardiology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "None of the 2 studies showed a significant difference in event rate between the L-arginine and placebo groups.",
+     "funding_or_coi": null
     }
    ]
   },
@@ -2533,7 +2764,7 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 1,
-   "studies_basis": "Counted by hand: one controlled trial that checked kidney tests on purpose.",
+   "studies_basis": "Counted by hand: one controlled trial in healthy adults that checked blood and urine safety tests.",
    "counted_trials": [
     {
      "pmid": "29858688",
@@ -2553,12 +2784,12 @@
    "groups": [
     {
      "group": "People with kidney disease",
-     "finding": "Not covered by this trial. Ask your doctor first."
+     "finding": "In one 6-month placebo trial, people with moderate kidney failure saw no change in how well their kidneys filtered. That's one small study, so ask your doctor first."
     }
    ],
    "dose": "15 or 30 g a day",
    "duration": "90 days",
-   "plain_english": "In healthy adults, large doses for three months didn't upset kidney tests. Nobody has checked for years of use, and people with kidney disease should ask their doctor before taking any amino acid supplement.",
+   "plain_english": "In healthy adults, large doses for three months didn't upset kidney tests. We didn't find a trial that checked years of use. People with kidney disease should ask their doctor before taking any amino acid supplement.",
    "sources": [
     {
      "pmid": "29858688",
@@ -2583,6 +2814,18 @@
      "read": "abstract",
      "finding_quote": "adverse effects are unlikely to occur with the routine doses",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "10432408",
+     "doi": "10.1046/j.1523-1755.1999.00582.x",
+     "title": "Randomized, double-blind, placebo-controlled study of arginine supplementation in chronic renal failure.",
+     "first_author": "De Nicola L",
+     "year": 1999,
+     "journal": "Kidney international",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "blood pressure, proteinuria, glomerular filtration rate, and renal plasma flow did not vary",
+     "funding_or_coi": null
     }
    ],
    "counter_evidence": "The 2019 review also says arginine can have both good and bad effects on the kidneys, without trials in athletes that settle it.",
@@ -2603,8 +2846,8 @@
   }
  ],
  "dosing": {
-  "typical": "For blood pressure: 4 to 9 g a day, split into 2 or 3 doses. For erections, trials that worked used 2.5 to 6 g a day. For the gym, no dose is proven to add reps or strength. Trials mostly used about 6 g before training.",
-  "timing": "For blood pressure or erections, take it every day and give it several weeks. Before exercise, trials gave it 1 to 1.5 hours ahead.",
+  "typical": "For blood pressure: 4 to 9 g a day, split into 2 or 3 doses. For erections, the trials of arginine on its own that worked used 5 to 6 g a day. For the gym, no dose is proven to add reps or strength. Trials mostly used about 6 g before training.",
+  "timing": "For blood pressure or erections, take it every day. Give erections 2 to 3 months. Blood pressure trials found a drop within the first few weeks, and it isn't clear it lasts. Before exercise, trials gave it 1 to 1.5 hours ahead.",
   "with_food": "We found no trial that compared taking it with and without food. Keep each dose under about 9 g, because bigger single doses are what usually cause diarrhea.",
   "sources": [
    {
@@ -2835,8 +3078,8 @@
  ],
  "safety": {
   "upper_limit": "We found no official limit. Two reviews list 20 g and 30 g a day as amounts with no harm seen in healthy adults. In the largest dose test, 101 adults took up to 30 g a day for 90 days without problems. Long-term use hasn't been studied well.",
-  "side_effects": "An upset stomach, nausea or diarrhea, more often with single doses over 9 g. Doses of 3 to 6 g rarely cause trouble. In erection trials, about 8 in 100 men had side effects, against 2 in 100 on placebo, none severe. Three people went to the ER with a racing heart, dizziness or fainting after \"nitric oxide\" products, though those products may have held other ingredients.",
-  "interactions": "It lowers blood pressure, so it can add to blood pressure medicine, nitrates for chest pain (like nitroglycerin) and erection drugs (like Viagra or Cialis). Four trials that added it to erection drugs saw no clear rise in side effects, but they don't prove it's safe for everyone. We found no trial that checked whether it's safe with nitrates, so don't combine those unless your doctor says so.",
+  "side_effects": "An upset stomach, nausea or diarrhea, more often with single doses over 9 g. Doses of 3 to 6 g rarely cause trouble. In erection trials, about 8 in 100 men had side effects, against 2 in 100 on placebo, none severe. Some of those trials used mixtures. Three people went to the ER with a racing heart, dizziness or fainting after \"nitric oxide\" products, though those products may have held other ingredients.",
+  "interactions": "It lowers blood pressure, so it can add to blood pressure medicine, nitrates for chest pain (like nitroglycerin) and erection drugs (like Viagra or Cialis). Nitrates: don't combine them unless your doctor says so. We found three small trials. In 14 older people with high blood pressure, adding arginine to a nitrate pushed their pressure lower, except in those already on an ACE inhibitor or similar medicine. In 12 healthy men, an arginine and yohimbine mix caused no clear extra drop. In 14 people with angina, it helped nitroglycerin patches keep working. None is big enough to show it's safe. Erection drugs: in the largest trial, 100 men taking arginine with Cialis had 67 side effects, 100 on Cialis alone had 53, and 100 on arginine alone had 11. Headaches (11 against 8), upset stomach (14 against 11) and trouble sleeping (7 against 0) were more common with both than with Cialis alone. That trial left out men with heart disease or on nitrates. A review of four trials found no clear difference in side effects.",
   "talk_to_clinician_first": "Don't take it after a heart attack: in one trial 6 people on arginine died and none on placebo did. Ask a doctor first if you have heart disease, narrowed leg arteries, low blood pressure or kidney disease, take any medicine named above, or are pregnant. Two lifters taking over 40 g a day got repeat shingles in the eye, which a herpes virus causes. One had also used steroids, so arginine may not be to blame. We found no trial on cold sores or genital herpes. If you get outbreaks, ask first and stop if they become more frequent.",
   "sources": [
    {
@@ -2921,6 +3164,66 @@
     "type": "meta-analysis",
     "read": "abstract",
     "finding_quote": "the combination of L-arginine and PDE5Is had no obvious difference relative to PDE5Is alone in terms of various adverse events",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "32192966",
+    "doi": "10.1016/j.esxm.2020.02.003",
+    "title": "The Daily Therapy With L-Arginine 2,500 mg and Tadalafil 5 mg in Combination and in Monotherapy for the Treatment of Erectile Dysfunction: A Prospective, Randomized Multicentre Study.",
+    "first_author": "Gallo L",
+    "year": 2020,
+    "journal": "Sexual medicine",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "We report a total of 11, 53, and 67 cases of adverse events in group A, B, and C respectively.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "31267684",
+    "doi": "10.1111/andr.12671",
+    "title": "Efficacy and tolerability of sildenafil/l-arginine combination relative to sildenafil alone in patients with organic erectile dysfunction.",
+    "first_author": "El-Wakeel LM",
+    "year": 2020,
+    "journal": "Andrology",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Side effects were more or less the same between the two groups except for gastritis which was more common on combination group.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "12944028",
+    "doi": "10.1016/s0895-7061(03)00979-8",
+    "title": "Interactions of L-arginine, isosorbide mononitrate, and angiotensin II inhibitors on arterial pulse wave.",
+    "first_author": "Stokes GS",
+    "year": 2003,
+    "journal": "American journal of hypertension",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "L-arginine enhanced these effects (P <.001) in the subjects without AII inhibition, but not in those receiving AII inhibitors.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "15606445",
+    "doi": "10.1111/j.1365-2125.2004.02243.x",
+    "title": "An oral yohimbine/L-arginine combination (NMI 861) for the treatment of male erectile dysfunction: a pharmacokinetic, pharmacodynamic and interaction study with intravenous nitroglycerine in healthy male subjects.",
+    "first_author": "Kernohan AF",
+    "year": 2005,
+    "journal": "British journal of clinical pharmacology",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "There was no significant difference in the hypotensive response induced by GTN between the NMI 861 and placebo treatments.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "11923046",
+    "doi": "10.1016/s0735-1097(02)01729-1",
+    "title": "The effect of supplemental L-arginine on tolerance development during continuous transdermal nitroglycerin therapy.",
+    "first_author": "Parker JO",
+    "year": 2002,
+    "journal": "Journal of the American College of Cardiology",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "The administration of L-arginine modified or prevented the development of nitrate tolerance during continuous TD-GTN therapy.",
     "funding_or_coi": null
    },
    {
@@ -3066,7 +3369,7 @@
   },
   {
    "claim": "It's good for every heart",
-   "reality": "It can lower blood pressure a little, but after a heart attack it may be dangerous, and in people with narrowed leg arteries 6 months of it did no good.",
+   "reality": "It can lower blood pressure a little, but after a heart attack it may be dangerous, and in people with narrowed leg arteries the trials disagree on whether it helps at all.",
    "sources": [
     {
      "pmid": "16391217",
@@ -3091,12 +3394,24 @@
      "read": "abstract",
      "finding_quote": "the improvement in the L-arginine-treated group was significantly less than that in the placebo group (28.3% versus 11.5%; P=0.024)",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "41364169",
+     "doi": "10.26402/jpp.2025.5.05",
+     "title": "Assessment of the effectiveness and safety of two-month oral supplementation with L-arginine depending on the type of lipid metabolism disorder in patients with atherosclerotic lower limb ischemia.",
+     "first_author": "Micker M",
+     "year": 2025,
+     "journal": "Journal of physiology and pharmacology : an official journal of the Polish Physiological Society",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "extended PFWD ( p <0.001), were observed across all subgroups receiving L-arginine compared with controls",
+     "funding_or_coi": null
     }
    ]
   },
   {
    "claim": "It's natural Viagra",
-   "reality": "It may help mild problems at 2.5 to 6 g a day over weeks. It doesn't work on demand, and drugs like Cialis beat it when the two were compared.",
+   "reality": "On its own it may help mild problems at 5 to 6 g a day over 2 to 3 months. Those trials used it daily, not as something to take right before sex, and drugs like Cialis beat it when the two were compared.",
    "sources": [
     {
      "pmid": "33587304",
@@ -3121,6 +3436,18 @@
      "read": "full_text",
      "finding_quote": "The relative changes (Δ%) from T0 to T1 in IIEF-6 score (p < 0.0001) and PSV values (p < 0.0001) were significantly higher in l-ARG compared to placebo groups",
      "funding_or_coi": "No outside funding."
+    },
+    {
+     "pmid": "32192966",
+     "doi": "10.1016/j.esxm.2020.02.003",
+     "title": "The Daily Therapy With L-Arginine 2,500 mg and Tadalafil 5 mg in Combination and in Monotherapy for the Treatment of Erectile Dysfunction: A Prospective, Randomized Multicentre Study.",
+     "first_author": "Gallo L",
+     "year": 2020,
+     "journal": "Sexual medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "We report a total of 11, 53, and 67 cases of adverse events in group A, B, and C respectively.",
+     "funding_or_coi": null
     }
    ]
   },
@@ -3158,16 +3485,16 @@
  "proposed_claims": [],
  "unsure": [
   "SAFETY: herpes. Two case reports of repeat eye shingles (LoBue 2019, 46.5 g a day; LoBue 2020, over 40 g a day plus anabolic steroids) are two different men (aged 39 and 34) from one group. LoBue 2020 also says lab results conflict. No trial of arginine and cold sores or genital herpes found in PubMed or Europe PMC. The page says so and advises care.",
-  "SAFETY: nitrates (nitroglycerin) plus oral arginine. No trial of the combination's safety found, so the warning rests on both lowering blood pressure.",
-  "SAFETY: heart attack. Sun 2009 pooled VINTAGE MI and ARAMI and found no clear difference (RR 0.93, 0.74 to 1.17), which hides the 6 against 0 deaths in VINTAGE MI because ARAMI's combined end point is far bigger. Graded Caution on the single trial stopped for deaths.",
+  "SAFETY: nitrates. Three small trials found: Stokes 2003 (isosorbide mononitrate, bigger drop in systolic pressure when no ACE inhibitor or ARB was taken), Kernohan 2005 (arginine glutamate plus yohimbine with nitroglycerin by vein, no clear extra drop) and Parker 2002 (patches in angina, blood pressure not given in the abstract). None settles safety; the warning stays.",
+  "SAFETY: heart attack. Sun 2009 pooled VINTAGE MI and ARAMI and found no clear difference (RR 0.93, 0.74 to 1.17), which hides the 6 against 0 deaths in VINTAGE MI because ARAMI's combined end point is far bigger. Mone 2022 is counted for its walking test; the full paper couldn't be opened, so deaths and side effects in it are unknown. Ceremuzynski 1997 (22 people with angina and a healed heart attack, 3 days, exercised longer) and Tripathi 2009 (20 people, 15 days, no placebo) are left out.",
   "Endurance could be called mixed: Rezaei 2021 found +0.11 L/min VO2max from five arginine-alone trials, and Viribay 2020 SMD 0.84. Trexler 2025 showed Viribay's number used standard errors as standard deviations; the authors accepted this. No trial shows faster finishing, so it's none.",
-  "Erectile Function counts add-on trials (same drug in both arms) as well as placebo trials. With placebo trials of arginine alone only (Menafra 2022, El Taieb 2019, Chen 1999, Klotz 1999) it would be 2 benefit, 1 split, 1 none, and a C is defensible.",
+  "Erectile Function: the B does not rest on the add-on trials. Placebo trials of arginine alone are 5 (3 benefit, 1 split, 1 none), and Petre 2023 finds +3.22 (1.80 to 4.63) on the IIEF from two of them; the other two it pooled used different scales (KEED and O'Leary, also in favor). Mozaffari-Khosravi 2017 (5 g a day, 2 months, 69 men with type 2 diabetes) is known from Petre 2023's table. Abu El-Hamd 2020 had a placebo group, but its abstract gives no arginine against placebo result, so it's counted as an add-on trial.",
   "Blood Flow: Böger 2007, Yin 2005 and Palloshi 2004 left out because no placebo comparison for arginine alone was reported. Lerman 1998 measured flow in heart arteries and Hambrecht 2000 had an untreated control group; both are counted.",
   "Preeclampsia: the four trials in Makama 2025 include Vadillo-Ortega twice (BMJ 2011 and a 2012 Chilean paper that may describe the same women) and Facchinetti 2007, which began with a drip. Hand count uses trials by mouth only and may miss some, so it's marked as a floor.",
-  "Shiraseb 2022 (blood pressure) could be read only as an abstract. The abstract says both that the drop held regardless of duration and body weight, and that it wasn't clear over 24 days or in obese people.",
-  "Hurst 2014, Birol 2019 and Mor 2018 are known only from the tables of Viribay 2020. Bernardo 2015 calls its outcome muscular power; it's counted under strength.",
+  "Shiraseb 2022 (blood pressure) could be read only as an abstract. It says both that the drop held regardless of duration and body weight, and that it wasn't clear over 24 days or in obese people. The page now says so.",
+  "Hurst 2014, Birol 2019 and Mor 2018 are known only from the tables of Viribay 2020. Bernardo 2015 calls its outcome muscular power; it's counted under strength. Fricke 2008 is counted on grip under strength and on jump force under power. Radmilovic 2024 (single 500 mg dose, not randomized, no placebo) is left out of strength.",
   "Bailey 2010 used a drink that also held small amounts of vitamins, other amino acids and fructose (noted by Yavuz 2014). It's counted because arginine was the main ingredient.",
-  "Scite check pending. NIH ODS pages couldn't be opened from this environment, so no NIH limit is quoted."
+  "Walking with narrowed leg arteries has three trials by mouth that disagree (Wilson 2007 worse, Oka 2005 none, Micker 2025 better). It's told under Heart Attack and has no row of its own. NIH ODS pages couldn't be opened from this environment, so no NIH limit is quoted."
  ],
  "search_log": [
   {
@@ -3193,7 +3520,7 @@
   {
    "tool": "PubMed and Europe PMC",
    "query": "arginine myocardial infarction mortality; peripheral arterial disease; herpes; shingles; case report; kidney; nitroglycerin; sildenafil",
-   "results": "2 heart attack trials, 1 leg artery trial, 2 shingles case reports, 1 three-patient emergency report, no trial with nitrates or cold sores"
+   "results": "3 placebo trials after a heart attack, 3 leg artery trials, 3 small nitrate trials, 2 shingles case reports, 1 three-patient emergency report, no trial on cold sores"
   },
   {
    "tool": "Retraction Watch data",

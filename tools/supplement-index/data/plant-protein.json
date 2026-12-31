@@ -2,8 +2,8 @@
  "slug": "plant-protein",
  "name": "Plant-Based Protein",
  "updated": "2026-12-31",
- "rubric": "1.3",
- "status": "draft",
+ "rubric": "1.4",
+ "status": "reviewed",
  "one_liner": "A fair stand-in for whey if you skip dairy, and an easy way to fill a protein gap. On its own it hasn't clearly built more muscle than training alone. Soy is the best studied. Plant powders tend to carry more lead than whey, so buy one that's been tested by an outside lab.",
  "rows": [
   {
@@ -13,17 +13,12 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 16,
-   "studies_basis": "Counted by hand: randomized trials of at least 6 weeks that gave a plant protein powder or bar during a training program, against a protein-free drink or nothing, and measured lean or muscle mass. 2 found more muscle, 4 were split and 10 found no clear difference. 14 used soy (two of them in a mixed supplement), 1 pea and 1 peanut. Left out: trials without a training program, equal mixes of soy and dairy protein, and old trials that only compared before with after.",
+   "studies": 14,
+   "studies_basis": "Counted by hand: randomized trials of at least 4 weeks that gave a plant protein powder or bar during a training program, against a protein-free drink or nothing, and measured lean or muscle mass. 1 found more muscle, 3 were split and 10 found no clear difference. 12 used soy, 1 pea and 1 peanut. In one, both groups also drank milk, so soy was the only difference. Left out: trials without a training program, products that mix soy with dairy, honey or other extras, a small trial of chia flour that found no extra muscle, and a 1992 trial of soy in 66 rowers and paddlers that gave no clear numbers for the comparison.",
    "counted_trials": [
     {
      "pmid": "16948480",
      "who": "27 untrained young adults, soy, 6 weeks",
-     "result": "benefit"
-    },
-    {
-     "pmid": "43238662",
-     "who": "30 older adults, supplement containing soy, home exercise, 12 weeks",
      "result": "benefit"
     },
     {
@@ -39,11 +34,6 @@
     {
      "pmid": "33317565",
      "who": "39 older adults, peanut protein, 6 to 10 weeks",
-     "result": "split"
-    },
-    {
-     "pmid": "22066824",
-     "who": "35 middle-aged men, soy-based supplement, 12 weeks",
      "result": "split"
     },
     {
@@ -102,10 +92,10 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "10 of 16 trials found no extra muscle, and the pooled gains for soy and for pea could both be zero. The averages do lean the right way, so a small gain isn't ruled out.",
+   "grade_reason": "10 of 14 trials found no extra muscle, and the pooled gains for soy and for pea could both be zero. The averages do lean the right way, so a small gain isn't ruled out.",
    "safety_label": null,
-   "effect_number": "With lifting, vs placebo, lean mass: soy +0.55 kg (95% range -0.15 to 1.25), pea +0.48 kg (-0.20 to 1.16), rice +0.96 kg (-0.12 to 2.04; 2 studies), blends +0.62 kg (-0.34 to 1.58) (Li 2026, 36 trials of all protein types). Whey in the same review: +1.24 kg (0.61 to 1.87).",
-   "real_life": "In the one review that ranked them side by side, lifters on soy gained about 1.2 lb more lean mass than lifters on a protein-free drink. For pea it was about 1.1 lb. Both could really be zero.",
+   "effect_number": "With lifting, vs placebo, lean mass: soy +0.55 kg (95% range -0.15 to 1.25), pea +0.48 kg (-0.20 to 1.16), rice +0.96 kg (-0.12 to 2.04; 2 studies, both against whey, so this is an indirect estimate) (Li 2026, 36 trials of all protein types). Whey in the same review: +1.24 kg (0.61 to 1.87). The range expected in a new trial crosses zero for every protein, and the review's list of trials has errors. A second review (Davis 2026, 12 trials of whey or soy, 261 young adults) found no clear lean mass gain from either.",
+   "real_life": "In a 2026 review, lifters on soy gained about 1.2 lb (0.55 kg) more lean mass than lifters on a drink without protein. For pea it was about 1.1 lb (0.48 kg). Both could really be zero, and the review made some mistakes in its list of trials.",
    "groups": [
     {
      "group": "Against the same amount of another protein",
@@ -117,11 +107,11 @@
     },
     {
      "group": "In people already eating plenty (about 0.7 g per lb, 1.6 g/kg)",
-     "finding": "In four trials, people eating about 0.7 to 0.9 g per lb a day did as well on rice, pea or a plant blend as on whey. None had a protein-free group, so nobody knows if the powder added anything."
+     "finding": "Not tested against a protein-free drink. Against whey, it was a tie: in three trials where everyone ate about 0.8 g per lb a day (1.7 to 1.9 g/kg), rice, pea, and a soy and pea blend each did as well."
     },
     {
      "group": "Soy",
-     "finding": "Of 14 trials, 2 found more muscle, 2 were split and 10 found no clear difference."
+     "finding": "Of 12 trials, 1 found more muscle, 1 was split and 10 found no clear difference."
     },
     {
      "group": "Pea",
@@ -174,6 +164,30 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "We found no significant change between soya protein supplementation and body composition parameters",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41454445",
+     "doi": "10.1080/19390211.2025.2604679",
+     "title": "The Impact of Whey and Soy Protein Supplementation on Resistance Training in Young Adults: A Systematic Review and Meta-Analysis.",
+     "first_author": "Davis BE",
+     "year": 2026,
+     "journal": "J Diet Suppl",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The analysis found no significant effect of either whey or soy protein supplementation on LBM",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36986095",
+     "doi": "10.3390/nu15061365",
+     "title": "Neither Chia Flour nor Whey Protein Supplementation Further Improves Body Composition or Strength Gains after a Resistance Training Program in Young Subjects with a Habitual High Daily Protein Intake.",
+     "first_author": "Zbinden-Foncea H",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "neither chia flour nor whey protein supplementation elicited an enhanced effect on FFM and strength gains",
      "funding_or_coi": null
     },
     {
@@ -273,18 +287,6 @@
      "funding_or_coi": null
     },
     {
-     "pmid": "35938106",
-     "doi": "10.3389/fnut.2022.934438",
-     "title": "A Novel Plant-Based Protein Has Similar Effects Compared to Whey Protein on Body Composition, Strength, Power, and Aerobic Performance in Professional and Semi-Professional Futsal Players.",
-     "first_author": "Teixeira FJ",
-     "year": 2022,
-     "journal": "Front Nutr",
-     "type": "RCT",
-     "read": "full_text",
-     "finding_quote": "additional protein supplementation does not affect body composition or performance in trained futsal players, regardless of protein type/source",
-     "funding_or_coi": "Four authors work for the company that made the plant blend."
-    },
-    {
      "pmid": "33261645",
      "doi": "10.1186/s12970-020-00394-1",
      "title": "Effects of daily 24-gram doses of rice or whey protein on resistance training adaptations in trained males.",
@@ -345,7 +347,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Two small soy trials did find more muscle. In one, 27 beginners took a large dose for 6 weeks. In the other, 30 older adults exercised at home. Reviews of protein supplements as a whole do find a small gain for lifters. Without lifting, older adults with low muscle kept more of it over 6 months on soy than on their usual diet.",
+   "counter_evidence": "One small soy trial did find more muscle: 27 beginners took a large dose for 6 weeks. A mixed product with soy in it also added about 1.8 lb (0.8 kg) in 30 older adults, but its authors say the soy can't be given the credit. Reviews of protein supplements as a whole do find a small gain for lifters. Without lifting, older adults with low muscle kept more of it over 6 months on soy than on their usual diet.",
    "counter_sources": [
     {
      "pmid": "16948480",
@@ -368,7 +370,19 @@
      "journal": "J Funct Morphol Kinesiol",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "The baseline-adjusted between-group difference in FFM favored CB (0.812 kg; 95% confidence interval [CI], 0.233-1.391; p = 0.008)",
+     "finding_quote": "Soy protein-specific effects and clinical importance remain uncertain",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "1306084",
+     "doi": null,
+     "title": "Studies regarding the efficiency of Supro isolated soy protein in Olympic athletes.",
+     "first_author": "Drăgan I",
+     "year": 1992,
+     "journal": "Rev Roum Physiol (1990)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Two months soy protein supply induced increases of body mass (about 3 kg, especially by lean body mass)",
      "funding_or_coi": null
     },
     {
@@ -404,8 +418,8 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 13,
-   "studies_basis": "Counted by hand: randomized trials of at least 6 weeks that gave a plant protein powder during a training program, against a protein-free drink or nothing, and tested strength. 2 found more strength, 3 were split, 7 found no clear difference and 1 found less. 11 used soy (two of them in a mixed supplement), 1 pea and 1 peanut. The nine-month soy trial isn't counted, because its free summary gives no strength result.",
+   "studies": 11,
+   "studies_basis": "Counted by hand: randomized trials of at least 4 weeks that gave a plant protein powder during a training program, against a protein-free drink or nothing, and tested strength. 2 found more strength, 1 was split, 7 found no clear difference and 1 found less. 9 used soy, 1 pea and 1 peanut. In one, both groups also drank milk, so soy was the only difference. Left out: mixed products, a small trial of chia flour that found no extra strength, and a nine-month soy trial whose free summary gives no strength result.",
    "counted_trials": [
     {
      "pmid": "16948480",
@@ -418,18 +432,8 @@
      "result": "benefit"
     },
     {
-     "pmid": "43238662",
-     "who": "30 older adults, supplement containing soy, home exercise, 12 weeks",
-     "result": "split"
-    },
-    {
      "pmid": "33317565",
      "who": "39 older adults, peanut protein, 6 to 10 weeks",
-     "result": "split"
-    },
-    {
-     "pmid": "22066824",
-     "who": "35 middle-aged men, soy-based supplement, 12 weeks",
      "result": "split"
     },
     {
@@ -478,9 +482,9 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "One review finds a small strength gain against little or no protein. But 7 of 13 trials found no clear difference, and in one the soy group gained less strength than the group that got nothing.",
+   "grade_reason": "One review finds a small strength gain against little or no protein. But 7 of 11 trials found no clear difference, and in one the soy group gained less strength than the group that got nothing.",
    "safety_label": null,
-   "effect_number": "Strength, all plant proteins together vs little or no protein: SMD 0.23 (95% range 0.09 to 0.38) by change and 0.37 (0.12 to 0.65) by final score; vs other proteins: -0.13 (-0.24 to -0.03) (Zhao 2024). Plant vs animal, lower body: -0.19 (-0.44 to 0.05; Reid-McCann 2025).",
+   "effect_number": "Strength, all plant proteins together vs little or no protein: SMD 0.23 (95% range 0.09 to 0.38) by change and 0.37 (0.12 to 0.65) by final score; vs other proteins: -0.13 (-0.24 to -0.03) (Zhao 2024; some of its trials used mixed products). Plant vs animal, lower body: -0.19 (-0.44 to 0.05; Reid-McCann 2025).",
    "real_life": "In the best trial, women past menopause who added 25 g of soy a day put 28 lb on their bench press in 16 weeks, against 15 lb without it. In another, older adults on soy gained less than those who changed nothing (63% against 92%).",
    "groups": [
     {
@@ -493,7 +497,7 @@
     },
     {
      "group": "In people already eating plenty (about 0.7 g per lb, 1.6 g/kg)",
-     "finding": "Rice, pea and plant blends matched whey in four trials. None had a protein-free group, so any extra from the powder is untested."
+     "finding": "Not tested against a protein-free drink. Against whey, rice, pea, and a soy and pea blend each did as well in three trials where everyone ate about 0.8 g per lb a day (1.7 to 1.9 g/kg)."
     },
     {
      "group": "Pea against a carb drink",
@@ -629,6 +633,42 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "33261645",
+     "doi": "10.1186/s12970-020-00394-1",
+     "title": "Effects of daily 24-gram doses of rice or whey protein on resistance training adaptations in trained males.",
+     "first_author": "Moon JM",
+     "year": 2020,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "led to similar changes in body composition and performance outcomes",
+     "funding_or_coi": "Funded by Axiom Foods, a rice protein maker; two authors work for Increnovo."
+    },
+    {
+     "pmid": "30621129",
+     "doi": "10.3390/sports7010012",
+     "title": "The Effects of Whey vs. Pea Protein on Physical Adaptations Following 8-Weeks of High-Intensity Functional Training (HIFT): A Pilot Study.",
+     "first_author": "Banaszek A",
+     "year": 2019,
+     "journal": "Sports (Basel)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "ingestion of whey and pea protein produce similar outcomes in measurements of body composition, muscle thickness, force production",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36986095",
+     "doi": "10.3390/nu15061365",
+     "title": "Neither Chia Flour nor Whey Protein Supplementation Further Improves Body Composition or Strength Gains after a Resistance Training Program in Young Subjects with a Habitual High Daily Protein Intake.",
+     "first_author": "Zbinden-Foncea H",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "neither chia flour nor whey protein supplementation elicited an enhanced effect on FFM and strength gains",
+     "funding_or_coi": null
+    },
+    {
      "pmid": "38745486",
      "doi": "10.1093/ageing/afae031",
      "title": "Impact of increased protein intake in older adults: a 12-week double-blind randomised controlled trial.",
@@ -742,7 +782,11 @@
     },
     {
      "group": "In people already eating plenty (about 0.7 g per lb, 1.6 g/kg)",
-     "finding": "Not tested on its own. In 16 vegetarians, adding pea protein to go from about 0.55 to 0.9 g per lb a day (1.2 to 2.0 g/kg) didn't speed recovery."
+     "finding": "Not tested."
+    },
+    {
+     "group": "Going from about 0.55 to 0.9 g per lb a day (1.2 to 2.0 g/kg)",
+     "finding": "16 vegetarians did this with pea protein. It didn't speed recovery."
     },
     {
      "group": "Soccer players",
@@ -814,7 +858,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The authors of a 4-week soy trial in 40 athletes say it helped recovery, but mostly by comparing each group with itself. A 3-month trial in marathon runners saw lower blood markers of muscle stress after the race with a soy-based drink, but no faster race.",
+   "counter_evidence": "The authors of a 4-week soy trial in 40 athletes say it helped recovery, but mostly by comparing each group with itself. Two trials of mixed products aren't counted, because the plant protein can't be given the credit. In one, 10 trained men on a vegan protein mix jumped and squatted better a day later than men on carbs. In the other, marathon runners on a soy-based drink had lower blood markers of muscle stress, but no faster race.",
    "counter_sources": [
     {
      "pmid": "27826398",
@@ -826,6 +870,18 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "is effective, in ameliorating the negative effects of EIMD in trained athletic population",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33063541",
+     "doi": "10.1080/19390211.2020.1832640",
+     "title": "Ingesting a Post-Workout Vegan-Protein Multi-Ingredient Expedites Recovery after Resistance Training in Trained Young Males.",
+     "first_author": "Naclerio PhD F",
+     "year": 2021,
+     "journal": "J Diet Suppl",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Ingesting a Post-Workout Vegan-Protein Multi-Ingredient Expedites Recovery after Resistance Training in Trained Young Males",
      "funding_or_coi": null
     },
     {
@@ -903,7 +959,11 @@
     },
     {
      "group": "In people already eating plenty (about 0.7 g per lb, 1.6 g/kg)",
-     "finding": "Not tested on its own. In 16 vegetarians, going from about 0.55 to 0.9 g per lb a day (1.2 to 2.0 g/kg) with pea protein didn't ease soreness."
+     "finding": "Not tested."
+    },
+    {
+     "group": "Going from about 0.55 to 0.9 g per lb a day (1.2 to 2.0 g/kg)",
+     "finding": "16 vegetarians did this with pea protein. They were just as sore."
     }
    ],
    "dose": "25 to 50 g a day, or up to about 0.4 g per lb (0.9 g/kg)",
@@ -994,8 +1054,8 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 6,
-   "studies_basis": "Counted by hand: randomized trials that gave a plant protein powder against a protein-free drink or nothing and tested endurance. 1 found a gain, 2 were split and 3 found no difference. 5 used soy (one of them in a drink with milk and honey) and 1 fava bean. Left out: whole-pea powder, and a fermented soy extract that isn't a protein powder.",
+   "studies": 4,
+   "studies_basis": "Counted by hand: randomized trials that gave a plant protein powder against a protein-free drink or nothing and tested endurance. 1 found a gain, 1 was split and 2 found no difference. 3 used soy and 1 fava bean. Left out: two trials of soy drinks mixed with other ingredients, soy and hemp drinks that carried more carbs than the drink they were tested against, whole-pea powder, and a fermented soy extract that isn't a protein powder.",
    "counted_trials": [
     {
      "pmid": "20601739",
@@ -1003,19 +1063,9 @@
      "result": "benefit"
     },
     {
-     "pmid": "22876725",
-     "who": "30 sports students, soy, 6 weeks",
-     "result": "split"
-    },
-    {
      "pmid": "14625516",
      "who": "12 young judo athletes, soy, 4 weeks",
      "result": "split"
-    },
-    {
-     "pmid": "34578807",
-     "who": "Marathon runners, soy-based drink, 3 months",
-     "result": "none"
     },
     {
      "pmid": "34831554",
@@ -1033,10 +1083,10 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The only clear win was a ride to exhaustion in 8 cyclists. Runs, a marathon and a shuttle test didn't improve, so the results don't agree and none is big.",
+   "grade_reason": "The only clear win was a ride to exhaustion in 8 cyclists, and we count that kind of test as a mixed result. Two running and exercise tests didn't improve. Whey and casein sit lower because they have more trials and still no clear gain. Here the evidence is just thin.",
    "safety_label": null,
-   "effect_number": "Endurance, all plant proteins together vs little or no protein: SMD 0.42 (95% range 0.18 to 0.66), rated low certainty and mixing sprint-type and longer tests (Zhao 2024). Marathon: 3:54 with a soy-based drink vs 3:59 without, not a clear difference.",
-   "real_life": "After 3 months on a soy-based drink, runners finished a marathon in 3:54 on average, against 3:59 for runners without it. That gap is small enough to be chance.",
+   "effect_number": "Endurance, all plant proteins together vs little or no protein: SMD 0.42 (95% range 0.18 to 0.66), rated low certainty. That pool combines sprint-type and longer tests and includes mixed products, so it can't be credited to plant protein alone (Zhao 2024). Ride to exhaustion, soy with starch vs starch alone: 7.5 vs 5.5 minutes (8 cyclists).",
+   "real_life": "Eight cyclists took starch with 15 g of soy protein during an hour of riding, then lasted 7.5 minutes in an all-out ride. On starch alone they lasted 5.5.",
    "groups": [
     {
      "group": "Against the same amount of another protein",
@@ -1051,8 +1101,16 @@
      "finding": "Not tested against a protein-free drink."
     },
     {
-     "group": "During a ride",
-     "finding": "Eight cyclists took starch with 15 g of soy protein during an hour of riding. They then lasted 7.5 minutes in an all-out ride, against 5.5 with starch alone. That's a test of hanging on, not of racing."
+     "group": "Hanging on or finishing faster",
+     "finding": "The one clear win was in hanging on longer. No trial of plant protein by itself has shown a faster race."
+    },
+    {
+     "group": "Mixed drinks",
+     "finding": "After 3 months on a soy-based drink with honey, milk powder and other extras, runners finished a marathon in 3:54, against 3:59 without it. That gap is small enough to be chance."
+    },
+    {
+     "group": "Judo athletes",
+     "finding": "In 12 young athletes, aerobic fitness rose more with soy over 4 weeks (about 0.23 g per lb a day). The gap was gone 3 months after they stopped."
     },
     {
      "group": "Women doing aerobics",
@@ -1060,8 +1118,8 @@
     }
    ],
    "dose": "20 to 60 g a day, or 15 g with carbs during a ride",
-   "duration": "One session to 3 months",
-   "plain_english": "Don't buy it to run or ride faster. The one clear gain came from riding to exhaustion in a tiny soy trial, and race and running tests didn't improve. Carbs are what fuel long efforts.",
+   "duration": "One session to 8 weeks",
+   "plain_english": "Don't buy it to run or ride faster. The one clear gain came from riding to exhaustion in a tiny soy trial, and it hasn't been shown to make anyone faster. Carbs are what fuel long efforts.",
    "sources": [
     {
      "pmid": "39203884",
@@ -1124,18 +1182,6 @@
      "funding_or_coi": "Funded by Marigot Ltd."
     },
     {
-     "pmid": "22876725",
-     "doi": null,
-     "title": "A soy-based supplement alters energy metabolism but not the exercise-induced stress response.",
-     "first_author": "Berg A",
-     "year": 2012,
-     "journal": "Exerc Immunol Rev",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Subjects in the G1 group showed significant improvements in running velocity and lower lactate values following the intervention",
-     "funding_or_coi": null
-    },
-    {
      "pmid": "14625516",
      "doi": null,
      "title": "Increased adaptability of young judo sportsmen after protein supplementation.",
@@ -1160,8 +1206,32 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A fermented soy extract cut 13 seconds off a 20 km time trial in 25 cyclists. It was tested for its plant compounds, not as a protein powder.",
+   "counter_evidence": "Soy and hemp chocolate drinks beat a nearly calorie-free drink by about 3 minutes in a 20 km ride, but those drinks also carried a lot of carbs. Students on a mixed soy drink ran faster after 6 weeks, compared with their own start. A fermented soy extract cut 13 seconds off a 20 km time trial in 25 cyclists. It was tested for its plant compounds, not as a protein powder.",
    "counter_sources": [
+    {
+     "pmid": "26314086",
+     "doi": "10.1123/ijsnem.2015-0056",
+     "title": "Cycling Time Trial Performance 4 Hours After Glycogen-Lowering Exercise Is Similarly Enhanced by Recovery Nondairy Chocolate Beverages Versus Chocolate Milk.",
+     "first_author": "Upshaw AU",
+     "year": 2016,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "postexercise macronutrient and total energy intake are more important for same-day 20-km cycling time trial performance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22876725",
+     "doi": null,
+     "title": "A soy-based supplement alters energy metabolism but not the exercise-induced stress response.",
+     "first_author": "Berg A",
+     "year": 2012,
+     "journal": "Exerc Immunol Rev",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Subjects in the G1 group showed significant improvements in running velocity and lower lactate values following the intervention",
+     "funding_or_coi": null
+    },
     {
      "pmid": "31343517",
      "doi": "10.1249/mss.0000000000002102",
@@ -1183,8 +1253,8 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 10,
-   "studies_basis": "Counted by hand: randomized trials of at least 6 weeks that gave a plant protein powder against a protein-free drink, a low-protein diet or nothing, and measured body fat. 8 found no difference, 1 was split and 1 found less fat. 8 used soy, 1 a pea and rice mix and 1 peanut.",
+   "studies": 9,
+   "studies_basis": "Counted by hand: randomized trials of at least 4 weeks that gave a plant protein powder against a protein-free drink, a low-protein diet or nothing, and measured body fat. 8 found no difference and 1 found less fat. 7 used soy, 1 a pea and rice blend and 1 peanut. A mixed soy, yogurt and honey product is left out.",
    "counted_trials": [
     {
      "pmid": "21677076",
@@ -1227,11 +1297,6 @@
      "result": "none"
     },
     {
-     "pmid": "22066824",
-     "who": "35 middle-aged men, soy-based supplement, 12 weeks",
-     "result": "split"
-    },
-    {
      "pmid": "34831554",
      "who": "16 women, soy with aerobics, 8 weeks",
      "result": "benefit"
@@ -1242,14 +1307,14 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "8 of 10 trials found no difference. The largest pool of soy trials found no overall effect on fat either.",
+   "grade_reason": "8 of 9 trials found no difference. The largest pool of soy trials found no overall effect on fat either.",
    "safety_label": null,
    "effect_number": "Soy, all people: no clear effect on fat mass (Akhlaghi 2017, 24 trials). People with overweight: -0.32 kg (-0.61 to -0.03; 16 trials of soy products, Mu 2019) and -0.99 kg (-1.73 to -0.24; 7 trials, Wu 2013).",
    "real_life": "In one 23-week trial, adults with overweight added 56 g of soy protein a day. They ended up with the same body fat as people who added carbs instead.",
    "groups": [
     {
      "group": "Added or swapped",
-     "finding": "The 10 trials added protein, usually against the same calories from carbs. Most trials in the big soy pool swapped soy for another protein. Neither kind moved body fat for people in general."
+     "finding": "The 9 trials added protein, usually against the same calories from carbs. Most trials in the big soy pool swapped soy for another protein. Neither kind moved body fat for people in general."
     },
     {
      "group": "Against whey",
@@ -2622,17 +2687,12 @@
    "applies_to": "Healthy adults at usual doses",
    "effect": "none",
    "direction": "neutral",
-   "studies": 5,
-   "studies_basis": "Counted by hand: controlled trials that gave plant protein to people without kidney disease, or with only early signs of it, and checked kidney function. None of the 5 found harm. 2 used soy, 1 pea powder and 2 mixed plant protein from food. They were small or short, from 1 week to 6 months.",
+   "studies": 6,
+   "studies_basis": "Counted by hand: controlled trials that gave a plant protein powder or soy flour to people without kidney disease and checked their kidney tests. None of the 6 found harm. 4 used pea and 2 used soy. Three lasted 5 to 10 days, and the longest ran 6 months. Trials of plant protein from food, and trials in people with diabetes, aren't counted.",
    "counted_trials": [
     {
-     "pmid": "11744802",
-     "who": "14 healthy people, extra vegetable protein, 1 week",
-     "result": "none"
-    },
-    {
      "pmid": "24877660",
-     "who": "270 women with slightly raised blood pressure, soy flour, 6 months",
+     "who": "270 women past menopause with slightly raised blood pressure, soy flour, 6 months",
      "result": "none"
     },
     {
@@ -2641,13 +2701,23 @@
      "result": "none"
     },
     {
-     "pmid": "16047639",
-     "who": "12 young adults with type 1 diabetes, soy, 8 weeks",
+     "pmid": "1306084",
+     "who": "66 Olympic rowers and paddlers, soy, 8 weeks",
      "result": "none"
     },
     {
-     "pmid": "12145221",
-     "who": "17 people with type 2 diabetes, plant protein meals, 6 weeks",
+     "pmid": "40288581",
+     "who": "27 adults aged 50 to 70, pea, 10 days",
+     "result": "none"
+    },
+    {
+     "pmid": "37810915",
+     "who": "12 young soccer players, pea, 10 days",
+     "result": "none"
+    },
+    {
+     "pmid": "32784847",
+     "who": "92 men, pea after hard exercise, 5 days",
      "result": "none"
     }
    ],
@@ -2656,14 +2726,22 @@
    "quality": "some_concerns",
    "grade": "Safe",
    "grade_override": null,
-   "grade_reason": "None of 5 plant protein trials found kidney harm, and neither did 28 pooled trials of high-protein diets in healthy adults. This doesn't cover people with kidney disease or very large amounts for years.",
+   "grade_reason": "None of 6 trials of pea or soy protein in people with healthy kidneys found harm, and our rules call that safe from 4 trials up. The biggest was in women past menopause. For young lifters, the comfort comes mainly from 28 pooled trials of high-protein diets, not from trials of this powder.",
    "safety_label": "No harm found",
    "effect_number": "High vs lower protein from any source, change in kidney filtering: SMD 0.11 (95% range -0.05 to 0.27; 28 trials, 1,358 people without kidney disease, Devries 2018). 40 g of soy flour a day for 6 months: no harm (253 women finished, Liu 2014).",
    "real_life": "Women who had 40 g of soy flour a day for 6 months had kidney tests as good as those of women who had milk powder.",
    "groups": [
     {
      "group": "Healthy adults",
-     "finding": "No harm. In 14 healthy people, adding vegetable protein for a week didn't make the kidneys work harder. 12 weeks of pea protein changed no kidney blood test in a way that worried the doctors."
+     "finding": "No harm. 12 weeks of pea protein changed no blood test in a way that worried the doctors. In 27 people aged 50 to 70, 10 days on a pea-supplemented diet left kidney tests where they were."
+    },
+    {
+     "group": "People who train hard",
+     "finding": "Short or old trials, no harm. 66 Olympic rowers and paddlers were split into two groups, and the soy group took about 0.7 g per lb a day (1.5 g/kg) for 8 weeks. 12 young soccer players had the same kidney tests after 10 days on pea as on whey. In 92 men, 5 days of pea after a brutal session didn't change kidney filtering."
+    },
+    {
+     "group": "Food instead of powder",
+     "finding": "Same answer. In 14 healthy people, extra vegetable protein for a week didn't make the kidneys work harder."
     },
     {
      "group": "People with diabetes",
@@ -2674,9 +2752,9 @@
      "finding": "Don't start on your own. Swapping animal protein for soy looked helpful in 18 small trials, but that was part of a planned diet, not an extra scoop."
     }
    ],
-   "dose": "20 to 40 g a day in the powder and flour trials",
-   "duration": "1 week to 6 months",
-   "plain_english": "If your kidneys are healthy, normal amounts of plant protein don't harm them. Nobody has tested big daily amounts for years. If you have kidney disease, ask your doctor before adding any protein powder.",
+   "dose": "40 g of soy flour a day, or up to about 0.7 g of protein per lb (1.5 g/kg)",
+   "duration": "5 days to 6 months",
+   "plain_english": "If your kidneys are healthy, normal amounts of pea or soy protein don't harm them. Rice and hemp haven't been checked by themselves, and nobody has tested big daily amounts for years. If you have kidney disease, ask your doctor before adding any protein powder.",
    "sources": [
     {
      "pmid": "30383278",
@@ -2727,6 +2805,54 @@
      "funding_or_coi": "Roquette, which makes the pea protein, supplied it, and some authors work there."
     },
     {
+     "pmid": "40288581",
+     "doi": "10.1016/j.ajcnut.2025.04.019",
+     "title": "Resistance training increases myofibrillar protein synthesis in middle-to-older aged adults consuming a typical diet with no influence of protein source: a randomized controlled trial.",
+     "first_author": "Korzepa M",
+     "year": 2025,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Training and diet did not affect intracellular anabolic signaling, muscle architecture, strength, metabolic rate, renal function, or WBNB",
+     "funding_or_coi": "Funded by Volac, a whey protein company."
+    },
+    {
+     "pmid": "32784847",
+     "doi": "10.3390/nu12082382",
+     "title": "Effects of Whey and Pea Protein Supplementation on Post-Eccentric Exercise Muscle Damage: A Randomized Trial.",
+     "first_author": "Nieman DC",
+     "year": 2020,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Post-hoc analysis for AST, ALT, BUN, and LDH did not show any significant differences between groups at any time point",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "1306084",
+     "doi": null,
+     "title": "Studies regarding the efficiency of Supro isolated soy protein in Olympic athletes.",
+     "first_author": "Drăgan I",
+     "year": 1992,
+     "journal": "Rev Roum Physiol (1990)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No damages of liver, kidney and metabolism tests were noticed in all athletes",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37810915",
+     "doi": "10.3389/fnut.2023.1210215",
+     "title": "Comparison of the effects of pea protein and whey protein on the metabolic profile of soccer athletes: a randomized, double-blind, crossover trial.",
+     "first_author": "Loureiro LL",
+     "year": 2023,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Comparing the values of the biochemical markers between the supplemented, LA differed in the post-game",
+     "funding_or_coi": null
+    },
+    {
      "pmid": "16047639",
      "doi": "10.5414/cnp64001",
      "title": "Effect of soy protein-rich diet on renal function in young adults with insulin-dependent diabetes mellitus.",
@@ -2763,7 +2889,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "One review warns that more than about 0.9 g of total protein per lb a day (2 g/kg) for a long time may cause kidney and other problems, and says to avoid it.",
+   "counter_evidence": "In 92 men, one blood marker (urea) ran slightly higher over 5 days on pea than on water, but not to a worrying level. One review warns that more than about 0.9 g of total protein per lb a day (2 g/kg) for a long time may cause kidney and other problems, and says to avoid it.",
    "counter_sources": [
     {
      "pmid": "26797090",
@@ -2793,18 +2919,18 @@
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Lab tests keep finding lead and cadmium in plant powders, usually more than in whey. One scoop a day stays under safety limits in the estimates, but several scoops of a bad product may not.",
+   "grade_reason": "Lab tests keep finding lead and cadmium in plant powders, usually more than in whey. In a 2025 US test, 77% of the plant powders went over California's strict lead level, against 28% of the whey ones. Estimates still put one scoop of an average powder a day under other safety limits.",
    "safety_label": "More lead than whey on average",
-   "effect_number": "30 powders in China, 2026: lead 0.18 mg/kg in plant-based vs 0.06 in dairy-based; cadmium 0.05 vs 0.01 mg/kg; worst product (brown rice with cocoa) lead 0.60, cadmium 0.15, arsenic 0.30. 56 plant powders in Europe, 2025: lead 0.07, cadmium 0.09 mg/kg. Hazard index 0.45 at 30 g a day and 0.90 at 90 g a day for all powders together (1 is the limit).",
+   "effect_number": "160 powders from 70 US brands, January 2025 (Clean Label Project, a nonprofit that also sells a certification; not peer-reviewed): 77% of plant-based and 28% of whey powders over the Proposition 65 lead level; plant-based had three times the lead and five times the cadmium of whey. 30 powders in China, 2026: lead 0.18 mg/kg in plant-based vs 0.06 in dairy-based; cadmium 0.05 vs 0.01 mg/kg; worst product (brown rice with cocoa) lead 0.60, cadmium 0.15, arsenic 0.30. 56 plant powders in Europe, 2025: lead 0.07, cadmium 0.09 mg/kg. Hazard index 0.45 at 30 g a day and 0.90 at 90 g a day for all powders together (1 is the limit).",
    "real_life": "By our math, a 30 g scoop of the average plant powder in the 2026 test carries about 5 micrograms of lead, and the worst one about 18. The FDA's benchmark for women who could become pregnant is 8.8 micrograms a day from all food.",
    "groups": [
     {
      "group": "Plant powders against whey",
-     "finding": "About three times the lead and five times the cadmium of dairy powders in the 2026 test. Plants take metals up from soil, air and water."
+     "finding": "About three times the lead and five times the cadmium, both in the 2025 US test and in a 2026 test in China. Plants take metals up from soil, air and water."
     },
     {
-     "group": "Which plants",
-     "finding": "The worst product in that test was brown rice with cocoa. That's one product, not proof about every rice powder."
+     "group": "Which products",
+     "finding": "The US test found more lead in chocolate and organic powders. The worst product in the Chinese test was brown rice with cocoa. That's one product, not proof about every rice powder."
     },
     {
      "group": "One scoop or several",
@@ -2999,6 +3125,285 @@
    ],
    "counter_evidence": "none found after searching: pea protein safe in peanut allergy; soy protein powder allergy trial; hemp seed allergy",
    "counter_sources": []
+  },
+  {
+   "id": "thyroid-function",
+   "claim": "Thyroid Function",
+   "type": "safety",
+   "applies_to": "People with an underactive thyroid",
+   "effect": "small",
+   "direction": "worsens",
+   "studies": 12,
+   "studies_basis": "Counted by hand: controlled trials that gave soy protein or soy flour for a week or longer and measured thyroid hormones. In 4 the numbers moved the wrong way, 2 were split and 6 found no change. Three were in people with a mildly underactive thyroid. All 12 used soy. We found no trial of pea, rice or hemp protein that measured this.",
+   "counted_trials": [
+    {
+     "pmid": "21325465",
+     "who": "60 people with a mildly underactive thyroid, 30 g soy, 8 weeks",
+     "result": "worse"
+    },
+    {
+     "pmid": "30254609",
+     "who": "44 people with a mildly underactive thyroid, 30 g soy, 8 weeks",
+     "result": "none"
+    },
+    {
+     "pmid": "29264497",
+     "who": "80 people with a mildly underactive thyroid, 30 g soy without isoflavones, 8 weeks",
+     "result": "none"
+    },
+    {
+     "pmid": "27465911",
+     "who": "200 women early in menopause, 15 g soy with isoflavones, 6 months",
+     "result": "worse"
+    },
+    {
+     "pmid": "27797674",
+     "who": "200 men with type 2 diabetes, 15 g soy with isoflavones, 3 months",
+     "result": "worse"
+    },
+    {
+     "pmid": "12351466",
+     "who": "32 women with type 2 diabetes, 30 g soy with isoflavones, 12 weeks",
+     "result": "worse"
+    },
+    {
+     "pmid": "11756072",
+     "who": "73 women past menopause, 40 g soy, 6 months",
+     "result": "split"
+    },
+    {
+     "pmid": "9920082",
+     "who": "14 women, soy powder, about 3 months",
+     "result": "split"
+    },
+    {
+     "pmid": "17316115",
+     "who": "35 healthy young men, soy, 8 weeks",
+     "result": "none"
+    },
+    {
+     "pmid": "17472472",
+     "who": "25 women past menopause, 67.5 g soy, 1 week",
+     "result": "none"
+    },
+    {
+     "pmid": "33564828",
+     "who": "Men after prostate surgery, 20 g soy, 2 years",
+     "result": "none"
+    },
+    {
+     "pmid": "34494323",
+     "who": "270 women past menopause, 40 g soy flour, 6 months",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "In healthy people soy barely moves the thyroid. In people whose thyroid is already mildly underactive, one trial saw more of them get worse, and a later one didn't repeat it. That isn't settled, so ask first.",
+   "safety_label": "Ask first if underactive",
+   "effect_number": "Soy (powders, foods and extracts), 18 studies: TSH, the signal that tells the thyroid to work, +0.25 mIU/L (95% range 0.00 to 0.49); thyroid hormones unchanged. Healthy people only: TSH +0.13 (-0.11 to 0.37). People with a mildly underactive thyroid: +0.69 (0.33 to 1.05) (Otun 2019).",
+   "real_life": "If your thyroid is healthy, a soy shake won't change anything you'd feel. If a blood test ever showed yours running a little slow, check with your doctor before you make soy powder a daily habit.",
+   "groups": [
+    {
+     "group": "Healthy people",
+     "finding": "No real change in the thyroid hormones. 35 young men had 8 weeks of soy protein powder, and 270 women had 40 g of soy flour a day for 6 months. Neither trial found a difference."
+    },
+    {
+     "group": "A mildly underactive thyroid",
+     "finding": "Two trials gave 30 g of soy protein a day for 8 weeks and don't line up. In the first, with 60 people, 6 women went on to a fully underactive thyroid after soy that kept 16 mg of its natural plant estrogens. In the later one, with 44 people and 66 mg, only 2 did, and the authors found no raised rate. A third, in 80 people, used soy with the plant estrogens taken out and found no change."
+    },
+    {
+     "group": "Women early in menopause and men with type 2 diabetes",
+     "finding": "With 66 mg of plant estrogens added to 15 g of soy protein, TSH rose and one thyroid hormone fell, in two trials of 200 people each. Soy protein without them didn't do that."
+    },
+    {
+     "group": "Pea, rice and hemp",
+     "finding": "Not tested. Most of the worry is about soy's plant estrogens, but nobody has checked the thyroid on these powders, so we can't call them proven safe for it."
+    },
+    {
+     "group": "If you take thyroid pills",
+     "finding": "A separate problem: soy powder right after the pill can cut how much gets in. Keep them well apart."
+    }
+   ],
+   "dose": "15 to 67.5 g of soy protein a day",
+   "duration": "1 week to 2 years",
+   "plain_english": "Soy is fine for a healthy thyroid at normal amounts. If yours is underactive, even mildly, ask your doctor before using soy powder every day. Pea, rice and hemp haven't been tested for this, so there's no proof either way.",
+   "sources": [
+    {
+     "pmid": "30850697",
+     "doi": "10.1038/s41598-019-40647-x",
+     "title": "Systematic Review and Meta-analysis on the Effect of Soy on Thyroid Function.",
+     "first_author": "Otun J",
+     "year": 2019,
+     "journal": "Sci Rep",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Soy supplementation has no effect on the thyroid hormones and only very modestly raises TSH levels",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21325465",
+     "doi": "10.1210/jc.2010-2255",
+     "title": "The effect of soy phytoestrogen supplementation on thyroid status and cardiovascular risk markers in patients with subclinical hypothyroidism: a randomized, double-blind, crossover study.",
+     "first_author": "Sathyapalan T",
+     "year": 2011,
+     "journal": "J Clin Endocrinol Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Six female patients in the study progressed into overt hypothyroidism with a standardized rate ratio of 3.6 (95% confidence interval, 1.9, 6.2) after 16-mg phytoestrogen supplementation",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30254609",
+     "doi": "10.3389/fendo.2018.00531",
+     "title": "The Effect of Phytoestrogen on Thyroid in Subclinical Hypothyroidism: Randomized, Double Blind, Crossover Study.",
+     "first_author": "Sathyapalan T",
+     "year": 2018,
+     "journal": "Front Endocrinol (Lausanne)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "did not increase the overt thyroid failure rate or alter thyroid function tests in patients with subclinical hypothyroidism",
+     "funding_or_coi": "Funded by the UK Food Standards Agency."
+    },
+    {
+     "pmid": "29264497",
+     "doi": "10.1210/js.2016-1068",
+     "title": "Soy Protein Improves Cardiovascular Risk in Subclinical Hypothyroidism: A Randomized Double-Blinded Crossover Study.",
+     "first_author": "Sathyapalan T",
+     "year": 2017,
+     "journal": "J Endocr Soc",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "SP alone had no effect on thyroid function in patients with subclinical hypothyroidism",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27465911",
+     "doi": "10.1002/jbmr.2927",
+     "title": "Soy Reduces Bone Turnover Markers in Women During Early Menopause: A Randomized Controlled Trial.",
+     "first_author": "Sathyapalan T",
+     "year": 2017,
+     "journal": "J Bone Miner Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was a significant increase in TSH and reduction in free thyroxine (p < 0.01) with SPI supplementation though free tri-iodothyronine was unchanged",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27797674",
+     "doi": "10.1210/jc.2016-2875",
+     "title": "Effect of Soy in Men With Type 2 Diabetes Mellitus and Subclinical Hypogonadism: A Randomized Controlled Study.",
+     "first_author": "Sathyapalan T",
+     "year": 2017,
+     "journal": "J Clin Endocrinol Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was also a substantial increase in TSH and a reduction in fT4",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12351466",
+     "doi": "10.2337/diacare.25.10.1709",
+     "title": "Beneficial effects of soy phytoestrogen intake in postmenopausal women with type 2 diabetes.",
+     "first_author": "Jayagopal V",
+     "year": 2002,
+     "journal": "Diabetes Care",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "free thyroxine (2.50 +/- 8.47%, P = 0.004)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11756072",
+     "doi": "10.1093/ajcn/75.1.145",
+     "title": "Effect of soy protein on endogenous hormones in postmenopausal women.",
+     "first_author": "Persky VW",
+     "year": 2002,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "soy protein may have small effects on thyroid hormone values that are unlikely to be clinically important",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "9920082",
+     "doi": "10.1210/jcem.84.1.5387",
+     "title": "Soy isoflavones exert modest hormonal effects in premenopausal women.",
+     "first_author": "Duncan AM",
+     "year": 1999,
+     "journal": "J Clin Endocrinol Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The high isoflavone diet decreased free T3 (P = 0.02)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11421567",
+     "doi": "10.4158/ep.7.3.193",
+     "title": "Use of soy protein supplement and resultant need for increased dose of levothyroxine.",
+     "first_author": "Bell DS",
+     "year": 2001,
+     "journal": "Endocr Pract",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Administration of levothyroxine concurrently with a soy protein dietary supplement results in decreased absorption of levothyroxine",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Most trials in people with a healthy thyroid found nothing, including one that ran for 2 years in men after prostate surgery.",
+   "counter_sources": [
+    {
+     "pmid": "17316115",
+     "doi": "10.1089/thy.2006.0206",
+     "title": "Soy protein isolates of varied isoflavone content do not influence serum thyroid hormones in healthy young men.",
+     "first_author": "Dillingham BL",
+     "year": 2007,
+     "journal": "Thyroid",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "soy isoflavones in a protein matrix do not significantly influence circulating thyroid hormones in healthy young men",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33564828",
+     "doi": "10.1093/ajcn/nqaa390",
+     "title": "Soy protein supplementation in men following radical prostatectomy: a 2-year randomized, placebo-controlled clinical trial.",
+     "first_author": "Bosland MC",
+     "year": 2021,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Compared with casein, soy supplementation did not affect body weight, blood pressure, serum total cholesterol, calcium, phosphorus, and thyroid hormones",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34494323",
+     "doi": "10.1002/ptr.7244",
+     "title": "The 6-month effect of whole soy and purified isoflavones daidzein on thyroid function-A double-blind, randomized, placebo controlled trial among Chinese equol-producing postmenopausal women.",
+     "first_author": "Liu ZM",
+     "year": 2021,
+     "journal": "Phytother Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no significant difference in the 6-month changes of thyroid markers among the three groups",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17472472",
+     "doi": "10.1089/jmf.2005.056",
+     "title": "Seaweed and soy: companion foods in Asian cuisine and their effects on thyroid function in American women.",
+     "first_author": "Teas J",
+     "year": 2007,
+     "journal": "J Med Food",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Soy supplementation did not affect thyroid end points",
+     "funding_or_coi": null
+    }
+   ]
   }
  ],
  "dosing": {
@@ -3377,10 +3782,10 @@
   }
  ],
  "safety": {
-  "upper_limit": "We found no official limit for plant protein powder. One review calls about 0.9 g of total protein per lb a day (2 g/kg) safe long term for healthy adults, counting food. With plant powders, metals are the tighter limit: at 30 g a day, a test of 56 of them stayed within safety limits, so one scoop a day is a sensible ceiling unless a lab has tested yours.",
+  "upper_limit": "We found no official limit for plant protein powder. One review calls about 0.9 g of total protein per lb a day (2 g/kg) safe long term for healthy adults, counting food. With plant powders, metals are the tighter limit: at 30 g a day, a test of 56 of them stayed within safety limits, so one scoop a day is a sensible ceiling unless a lab has tested yours. A 2025 US test was less kind: 77% of plant powders went over California's strict lead level.",
   "side_effects": "Mostly mild. In a 12-week trial of 161 men, the pea group had fewer complaints than the placebo group, and none had stomach trouble. In 12 weeks of soy and pea blend, nobody reported a side effect. Rice protein did upset some stomachs in a trial of frail older adults, though half as often as whey did. If your gut is sensitive, start with half a scoop. Severe allergic reactions to soy, pea and hemp are rare but real.",
   "interactions": "Thyroid pills (levothyroxine): in one patient, a soy protein drink right after the pill cut how much was absorbed. Other studies found little effect, but keep them well apart and ask your pharmacist how long to wait. Warfarin: one patient's blood thinner worked less well after starting soy milk, so tell your clinic before you begin or stop daily soy. Parkinson's medicine (levodopa): protein competes with it, so ask your doctor how to time your shakes. Tested athletes: some supplements contain banned drugs, so buy a batch certified for sport.",
-  "talk_to_clinician_first": "Allergy: skip any powder made from a food you react to. If you're allergic to peanuts, ask an allergist before trying pea protein. Get emergency help for swelling, trouble breathing or faintness. Kidney disease: ask first, because extra protein may be the wrong move. Pregnant: get your protein from food unless your doctor says otherwise. In one older trial, high-protein supplements were linked to more small babies, and lead is a bigger worry in pregnancy. Children: don't give them plant powders without asking a doctor. Also ask if you take levothyroxine, warfarin or levodopa, or have had breast cancer.",
+  "talk_to_clinician_first": "Allergy: skip any powder made from a food you react to. If you're allergic to peanuts, ask an allergist before trying pea protein. Get emergency help for swelling, trouble breathing or faintness. Kidney disease: ask first, because extra protein may be the wrong move. Pregnant: get your protein from food unless your doctor says otherwise. In one older trial, high-protein supplements were linked to more small babies, and lead is a bigger worry in pregnancy. Children: don't give them plant powders without asking a doctor. Underactive thyroid, even a mild one: ask before using soy powder every day, because one trial saw some mild cases get worse. Pea, rice and hemp haven't been tested for that. Also ask if you take levothyroxine, warfarin or levodopa, have had breast cancer, or take medicine for diabetes and plan to drink it with meals, since it can blunt the sugar spike.",
   "sources": [
    {
     "pmid": "26797090",
@@ -3464,6 +3869,42 @@
     "type": "other",
     "read": "abstract",
     "finding_quote": "The inference of soy products on L-T4 absorption, if present, seems to have little clinical impact",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "21325465",
+    "doi": "10.1210/jc.2010-2255",
+    "title": "The effect of soy phytoestrogen supplementation on thyroid status and cardiovascular risk markers in patients with subclinical hypothyroidism: a randomized, double-blind, crossover study.",
+    "first_author": "Sathyapalan T",
+    "year": 2011,
+    "journal": "J Clin Endocrinol Metab",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "There is a 3-fold increased risk of developing overt hypothyroidism with dietary supplementation of 16 mg soy phytoestrogens with subclinical hypothyroidism",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "30254609",
+    "doi": "10.3389/fendo.2018.00531",
+    "title": "The Effect of Phytoestrogen on Thyroid in Subclinical Hypothyroidism: Randomized, Double Blind, Crossover Study.",
+    "first_author": "Sathyapalan T",
+    "year": 2018,
+    "journal": "Front Endocrinol (Lausanne)",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "did not increase the overt thyroid failure rate or alter thyroid function tests in patients with subclinical hypothyroidism",
+    "funding_or_coi": "Funded by the UK Food Standards Agency."
+   },
+   {
+    "pmid": "41615946",
+    "doi": "10.1371/journal.pone.0340386",
+    "title": "A randomized controlled trial in healthy participants to compare the insulinogenic effects of whey protein and pea protein co-ingested with glucose.",
+    "first_author": "Thondre PS",
+    "year": 2026,
+    "journal": "PLoS One",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "a superior effect of pea protein over whey protein in reducing glycaemic response",
     "funding_or_coi": null
    },
    {
@@ -3555,7 +3996,7 @@
  "myths": [
   {
    "claim": "Plant protein can't build muscle like whey",
-   "reality": "Gram for gram it mostly keeps up. Rice, pea, soy and a soy and pea blend all matched whey in training trials of 8 to 12 weeks. Soy did lose to whey in one 9-month trial, and a review found plants other than soy a bit behind animal protein. If you use one, a slightly bigger scoop is a fair hedge.",
+   "reality": "Gram for gram it mostly keeps up. Rice, pea, soy and a soy and pea blend each matched whey in training trials of 8 to 12 weeks. Soy did lose to whey in one 9-month trial, and a review found plants other than soy a bit behind animal protein. If you use one, a slightly bigger scoop is a fair hedge.",
    "sources": [
     {
      "pmid": "41059835",
@@ -3699,7 +4140,7 @@
   },
   {
    "claim": "Plant-based means cleaner",
-   "reality": "Often the opposite. In a 2026 lab test of 30 powders, plant ones averaged about three times the lead of dairy ones. Look for a seal from an outside lab, not a leaf on the label.",
+   "reality": "Often the opposite. In a 2026 lab test of 30 powders, plant ones averaged about three times the lead of dairy ones, and a 2025 US test of 160 powders found the same gap against whey. It also found more lead in organic powders. Look for a seal from an outside lab, not a leaf on the label.",
    "sources": [
     {
      "pmid": "41655677",
@@ -3717,7 +4158,7 @@
   },
   {
    "claim": "Soy wrecks your thyroid",
-   "reality": "Not in healthy people. A review of 18 papers found no change in thyroid hormones, only a tiny rise in the signal that controls them. The real catch is thyroid pills: soy powder taken right after one can cut how much gets in.",
+   "reality": "Not in healthy people. A review of 18 studies found no change in thyroid hormones, only a tiny rise in the signal that controls them. If yours is already mildly underactive, ask your doctor first. In one trial of 60 such people, 6 women got worse on 30 g a day of soy protein that kept some of its plant estrogens. A later trial of 44 found no raised rate. The other catch is thyroid pills: soy powder right after one can cut how much gets in.",
    "sources": [
     {
      "pmid": "30850697",
@@ -3727,9 +4168,33 @@
      "year": 2019,
      "journal": "Sci Rep",
      "type": "meta-analysis",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "Soy supplementation has no effect on the thyroid hormones and only very modestly raises TSH levels",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "21325465",
+     "doi": "10.1210/jc.2010-2255",
+     "title": "The effect of soy phytoestrogen supplementation on thyroid status and cardiovascular risk markers in patients with subclinical hypothyroidism: a randomized, double-blind, crossover study.",
+     "first_author": "Sathyapalan T",
+     "year": 2011,
+     "journal": "J Clin Endocrinol Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There is a 3-fold increased risk of developing overt hypothyroidism with dietary supplementation of 16 mg soy phytoestrogens with subclinical hypothyroidism",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30254609",
+     "doi": "10.3389/fendo.2018.00531",
+     "title": "The Effect of Phytoestrogen on Thyroid in Subclinical Hypothyroidism: Randomized, Double Blind, Crossover Study.",
+     "first_author": "Sathyapalan T",
+     "year": 2018,
+     "journal": "Front Endocrinol (Lausanne)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "did not increase the overt thyroid failure rate or alter thyroid function tests in patients with subclinical hypothyroidism",
+     "funding_or_coi": "Funded by the UK Food Standards Agency."
     },
     {
      "pmid": "11421567",
@@ -3780,21 +4245,19 @@
   {
    "name": "Inflammation",
    "why": "A 2023 review of 31 trials of whey and soy found soy lowered one marker (TNF-alpha) by a small amount and didn't clearly lower CRP. Few buy plant protein for this."
-  },
-  {
-   "name": "Thyroid Function",
-   "why": "People worry about soy and the thyroid. A 2019 review found hormones unchanged and TSH up slightly (0.25 mIU/L). It's covered in the myths and interactions for now."
   }
  ],
  "unsure": [
-  "SAFETY: the newest US shop tests of lead in protein powders (Consumer Reports, October 2025; Clean Label Project, January 2025) blocked our access, so they were only seen in search summaries. They are said to show plant powders far above dairy. The one-scoop advice rests on a 30-product test from China and a 56-product test from Europe; someone should read the US reports before launch.",
-  "Muscle Mass is a D because 10 of 16 trials and every pooled number for soy, pea, rice and blends show no clear gain. All the averages lean about a pound the right way, so an expert could argue for a C. Whey sits at C with a pooled gain that does clear zero.",
-  "Endurance is a C on the house rule that a gain seen only in rides to exhaustion counts as mixed. It rests on 8 cyclists and a review that mixes sprint-type and longer tests. A D would also be defensible.",
+  "Heavy Metals: the Clean Label Project report (January 2025) was read in full, but it isn't peer-reviewed, gives no amounts per scoop, and comes from a group that sells a certification. It has no DOI, so it is named in the text and not in the source list. Consumer Reports' October 2025 test is still blocked, so it isn't quoted.",
+  "Muscle Mass is a D because 10 of 14 trials found nothing and the pooled numbers for soy, pea and rice could all be zero. The averages lean about a pound the right way, so an expert could argue for a C. Whey sits higher because its pooled gain does clear zero.",
+  "Endurance is a C on the house rule that a gain seen only in rides to exhaustion counts as mixed. It rests on 4 trials, one win in 8 cyclists, and a review that combines sprint-type and longer tests and includes mixed products. Whey and casein are a D, so a D would also be defensible.",
+  "Kidney Function is Safe on 6 trials of a powder or flour. Three lasted 5 to 10 days, three compared pea only with whey, and the oldest (Dragan 1992) reports its kidney result in one sentence. Counting only the longer ones leaves 3, which would make it Likely Safe.",
+  "Thyroid Function: the three trials in people with a mildly underactive thyroid come from one UK group. In 4 of the 12 trials what moved the numbers was soy with its isoflavones, tested against soy protein without them or a filler, so the warning is about ordinary soy powder, not about protein.",
   "LDL Cholesterol: the two reviews closest to soy powder land just under the 5-point line (4.76 and 4.83) and two wider ones land above it, so the size is called small with low agreement. Calling it too small to matter gives the same C.",
   "Blood Pressure: 2.21 points in one review and 1.70 in another, on either side of the 2-point line. Same C either way.",
   "The LDL, triglyceride, blood pressure, glucose and weight reviews mix soy powders with soy foods. No review gave clean numbers for scoops of powder alone.",
   "Several trials that favored pea or rice were paid for by the companies that make them (Roquette, Axiom Foods, Increnovo), and a whey industry group helped pay for one that favored whey (Baer 2011).",
-  "Volek 2013, Hartman 2007, Candow 2006, Maesta 2007, Orsatti 2018, Roschel 2021, Maltais 2016, Thomson 2016, Imaoka 2026, Suzuki 2026 and Deibert 2011 were read as summaries only. Volek's strength result isn't in its summary, so it isn't counted there.",
+  "Volek 2013, Hartman 2007, Candow 2006, Maesta 2007, Orsatti 2018, Roschel 2021, Maltais 2016, Thomson 2016, Imaoka 2026, Laskowski 2003, Dragan 1992 and the first thyroid trial (Sathyapalan 2011) were read as summaries only. Volek's strength result isn't in its summary, so it isn't counted there.",
   "Two papers on allergic reactions (Lavine 2019 on pea, Stadtmauer 2003 on hemp) have no summary, so only their titles were used.",
   "Appetite: which trials count as split was a judgment call for 4 of 13."
  ],
@@ -3802,7 +4265,7 @@
   {
    "tool": "PubMed, Europe PMC",
    "query": "soy, pea, rice, hemp, peanut, mung bean, fava bean or blended plant protein with resistance training, lean mass and strength (several wordings, to Dec 2026)",
-   "results": "Reviews by Li 2026, Reid-McCann 2025, Yimam 2026, Zhao 2024, Stoodley 2023, Piri Damaghi 2022, Fognani 2026; 16 trials for muscle and 13 for strength after screening"
+   "results": "Reviews by Li 2026, Davis 2026, Reid-McCann 2025, Yimam 2026, Zhao 2024, Stoodley 2023, Piri Damaghi 2022, Fognani 2026; 14 trials for muscle and 11 for strength after screening (at least 4 weeks, mixed products out)"
   },
   {
    "tool": "PubMed, Europe PMC",
@@ -3812,12 +4275,12 @@
   {
    "tool": "PubMed, Europe PMC",
    "query": "pea, soy, rice protein with muscle damage, recovery, soreness, endurance, time trial, marathon",
-   "results": "6 recovery, 6 soreness and 6 endurance trials after screening"
+   "results": "6 recovery, 6 soreness and 4 endurance trials after screening"
   },
   {
    "tool": "PubMed, Europe PMC",
    "query": "soy or plant protein with body weight, body fat, appetite, energy intake",
-   "results": "Akhlaghi 2017, Mu 2019, Wu 2013, Baer 2011; 10 body fat and 13 appetite trials after screening"
+   "results": "Akhlaghi 2017, Mu 2019, Wu 2013, Baer 2011; 9 body fat and 13 appetite trials after screening"
   },
   {
    "tool": "PubMed, Europe PMC",
@@ -3827,7 +4290,17 @@
   {
    "tool": "PubMed, Europe PMC",
    "query": "soy protein with bone mineral density; soy with testosterone, estrogen, thyroid; plant protein with kidney function",
-   "results": "Shams-White 2018 and 5 bone trials; Reed 2021, Hamilton-Reeves 2010, Viscardi 2025; Otun 2019; Devries 2018, Zhixiang 2025 and 5 kidney trials"
+   "results": "Shams-White 2018 and 5 bone trials; Reed 2021, Hamilton-Reeves 2010, Viscardi 2025; Otun 2019; Devries 2018, Zhixiang 2025 and 6 kidney trials of a powder or flour"
+  },
+  {
+   "tool": "PubMed, Europe PMC",
+   "query": "soy protein with thyroid function, TSH, subclinical hypothyroidism; pea, rice or hemp protein with thyroid function",
+   "results": "Otun 2019 and 12 soy trials; no human trial of pea, rice or hemp protein"
+  },
+  {
+   "tool": "Clean Label Project (cleanlabelproject.org)",
+   "query": "2024-25 Protein Powder Category Report, all pages read",
+   "results": "160 products from 70 brands; percent over the Proposition 65 lead level by type"
   },
   {
    "tool": "PubMed, Europe PMC",
