@@ -1,91 +1,232 @@
 {
-  "slug": "boswellia",
-  "reviewed": "2026-12-31",
-  "visitor_conclusion": "",
-  "right_conclusion": null,
-  "blind_grades": [
-    {
-      "claim": "Joint Pain",
-      "ours": null,
-      "mine": "B",
-      "my_effect": "moderate",
-      "my_studies": 11,
-      "why_if_different": ""
-    },
-    {
-      "claim": "Physical Function",
-      "ours": null,
-      "mine": "B",
-      "my_effect": "moderate",
-      "my_studies": 10,
-      "why_if_different": ""
-    },
-    {
-      "claim": "Inflammation",
-      "ours": null,
-      "mine": "C",
-      "my_effect": "mixed",
-      "my_studies": 7,
-      "why_if_different": ""
-    },
-    {
-      "claim": "Cartilage Loss",
-      "ours": null,
-      "mine": "C",
-      "my_effect": "small",
-      "my_studies": 3,
-      "why_if_different": ""
-    },
-    {
-      "claim": "Muscle Soreness",
-      "ours": null,
-      "mine": "C",
-      "my_effect": "small",
-      "my_studies": 1,
-      "why_if_different": ""
-    },
-    {
-      "claim": "Asthma Symptoms",
-      "ours": null,
-      "mine": "C",
-      "my_effect": "moderate",
-      "my_studies": 1,
-      "why_if_different": ""
-    },
-    {
-      "claim": "Blood Glucose",
-      "ours": null,
-      "mine": "D",
-      "my_effect": "too_little_research",
-      "my_studies": 2,
-      "why_if_different": ""
-    },
-    {
-      "claim": "Cognition",
-      "ours": null,
-      "mine": "C",
-      "my_effect": "small",
-      "my_studies": 4,
-      "why_if_different": ""
-    },
-    {
-      "claim": "Diarrhea",
-      "ours": null,
-      "mine": "C",
-      "my_effect": "small",
-      "my_studies": 2,
-      "why_if_different": ""
-    },
-    {
-      "claim": "Bleeding",
-      "ours": null,
-      "mine": "Caution",
-      "my_effect": "case reports only",
-      "my_studies": 0,
-      "why_if_different": ""
-    }
-  ],
-  "findings": [],
-  "examine": [],
-  "overall": {}
+ "slug": "boswellia",
+ "reviewed": "2026-12-31",
+ "visitor_conclusion": "Boswellia may ease arthritic knees a bit within 1 to 3 months. The trials are small and mostly tied to sellers. Don't take it with warfarin, and don't expect it to rebuild cartilage or treat rheumatoid arthritis.",
+ "right_conclusion": true,
+ "blind_grades": [
+  {
+   "claim": "Joint Pain",
+   "ours": "B",
+   "mine": "B",
+   "my_effect": "moderate",
+   "my_studies": 11,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Physical Function",
+   "ours": "B",
+   "mine": "B",
+   "my_effect": "moderate",
+   "my_studies": 10,
+   "why_if_different": "Same letter. Mine says moderate: the pools (10.7) sit on the 10-point line, so small is a fair, cautious call."
+  },
+  {
+   "claim": "Inflammation",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 7,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Cartilage Loss",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 3,
+   "why_if_different": "Same letter. Mixed fits: 2 of 4 beat placebo."
+  },
+  {
+   "claim": "Muscle Soreness",
+   "ours": "D",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 1,
+   "why_if_different": "The gap was 4, 5 and 8 points out of 100. On two of three days, and at the peak, that is under our 0.7-of-10 trivial line. One trial and trivial gives a D. I accept ours."
+  },
+  {
+   "claim": "Asthma Symptoms",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "moderate",
+   "my_studies": 1,
+   "why_if_different": "Same letter. The page counts a trial with no placebo, and says so."
+  },
+  {
+   "claim": "Blood Glucose",
+   "ours": "C",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 2,
+   "why_if_different": "Two small trials that disagree. RUBRIC calls 0 to 3 trials with no clear answer too little research, which is a D. Ours reads the split as mixed. See F4."
+  },
+  {
+   "claim": "Cognition",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 4,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Diarrhea",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 2,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Bleeding",
+   "ours": "Caution",
+   "mine": "Caution",
+   "my_effect": "case reports only",
+   "my_studies": 0,
+   "why_if_different": "Same label. The one counted trial did check clotting tests."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "rows/joint-pain/counter_evidence and plain_english",
+   "problem": "The main counter-review (Dalmonte 2024) is misreported for pain. It found signs of missing negative trials, took out the lopsided results, and only then found no clear pain relief (VAS SMD -0.10, 95% CI -0.35 to 0.14). The page blames blends and medicine comparisons instead. It also says placebo-only trials showed a benefit. That was the WOMAC score. On the pain scale, the type of comparison made no clear difference (p=0.0817). So visitors hear that trials may be missing, but not that the gain shrank once that was allowed for.",
+   "fix": "Use the wording in check changes c1 and c2. The grade stays B and moderate: the two main pools give 8 and 11 points, and the rubric already lowers consistency when a decent review disagrees.",
+   "evidence_pmids": [
+    "39314013"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "rows/diarrhea/dose and groups[0].finding",
+   "problem": "The dose is wrong. The page says 250 mg a day of the lecithin form. The paper's methods say 250 mg twice a day, so 500 mg a day. The page read only the abstract, which leaves out 'twice a day'.",
+   "fix": "Say 250 mg twice a day in both places, and mark the source as full text.",
+   "evidence_pmids": [
+    "35565826"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "rows/joint-pain/sources[0], rows/physical-function/sources[0], forms (Aflapin)",
+   "problem": "The first number shown (10.71 points) and the claim that Aflapin works best come from Dubey 2024. All its authors work for Sundyota Numandis Probioceuticals, a company. The page leaves funding_or_coi empty and doesn't tell visitors.",
+   "fix": "Fill in funding_or_coi. Lead the number with Yu 2020 (8.33), or say the Dubey review was written by company staff.",
+   "evidence_pmids": [
+    "38365549",
+    "32680575"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "rows/blood-glucose/grade",
+   "problem": "Two small trials disagree. The rubric defines 0 to 3 trials with no clear answer as too little research, which is a D. The page uses mixed and gets a C. A third small trial with no placebo (Ahangarpour 2014, 60 people, 900 mg a day, 6 weeks) isn't mentioned. Its long-term sugar marker, fructosamine, wasn't clearly lower than in the control group.",
+   "fix": "Make it too_little_research, D, or record why a two-trial split stays mixed (ginger for migraines does the same). Name Ahangarpour 2014 in studies_basis.",
+   "evidence_pmids": [
+    "25276202",
+    "29774768",
+    "24495344"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "rows/diarrhea/grade_reason and sources[0]",
+   "problem": "The row calls the 49-person trial 'one good short trial' and lists no ties. Three of its authors work for Indena, which makes the product.",
+   "fix": "Add the tie to funding_or_coi and to grade_reason.",
+   "evidence_pmids": [
+    "35565826"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "rows/cognition/studies",
+   "problem": "A 2025 placebo trial in 58 people with Parkinson's disease is missing. It tested thinking (MoCA) and found a slight gain that wasn't clear. It also scored Parkinson's symptoms: stable on boswellia, worse on placebo.",
+   "fix": "Count it as no benefit under Cognition: 7 trials, 433 people, 3 helped, 2 split, 2 didn't. The grade stays C. Mention the symptom result in a group.",
+   "evidence_pmids": [
+    "41037121"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "rows/joint-pain/effect_number (Zhang 2025)",
+   "problem": "The 17.26 figure is shown as boswellia against placebo, but 2 of the 8 trials behind it used blends. The page says so for Yu 2020 but not here.",
+   "fix": "Add 'some of them on blends' to the Zhang figure. No blend is in our own counts, which is right.",
+   "evidence_pmids": [
+    "40806131"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "safety/talk_to_clinician_first (pregnancy)",
+   "problem": "The source lists frankincense as safe in moderate amounts and warns only about high doses. It is also about a different species, Boswellia sacra. The page gives only the warning. The advice to skip it is still right, because nobody has tested the extracts in pregnancy.",
+   "fix": "Say that the extracts haven't been tested in pregnancy, and that the review's warning is about high doses of frankincense resin.",
+   "evidence_pmids": [
+    "29137614"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "low",
+   "where": "rows/joint-pain and rows/physical-function counted_trials (Karlapudi 2023, Sengupta 2008 and 2010)",
+   "problem": "Karlapudi's abstract isn't clear about the comparison with placebo. The page leaves it out of Inflammation for that reason but counts it as a benefit for pain and movement. In the two Sengupta trials, movement didn't clearly beat placebo in one of the arms (p=0.100 and p=0.078).",
+   "fix": "Mark the Sengupta trials as split for movement: 8 beat placebo, 2 split, 1 didn't. Add a note on Karlapudi. Grades don't change.",
+   "evidence_pmids": [
+    "35512759",
+    "18667054",
+    "21060724"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "low",
+   "where": "rows/inflammation and rows/bleeding, Barzin Tond 2022",
+   "problem": "Several authors work for Kondor Pharma and Behbalin. funding_or_coi is empty.",
+   "fix": "Fill it in.",
+   "evidence_pmids": [
+    "35201518"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "low",
+   "where": "rows/physical-function/effect_number",
+   "problem": "Zhang's 14.00 points is on the scale the paper calls 0 to 96, not 0 to 100.",
+   "fix": "Drop 'on a 0 to 100 scale' for that figure, or name its scale.",
+   "evidence_pmids": [
+    "40806131"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "low",
+   "where": "rows/joint-pain/counter_sources",
+   "problem": "A newer network review of 20 trials and 1,633 people (Inprasit 2026) isn't cited. In it only a curcumin form clearly lowered pain on the 0 to 10 scale. Boswellia improved WOMAC pain, stiffness and movement.",
+   "fix": "Add it to counter_sources. The grade doesn't change.",
+   "evidence_pmids": [
+    "41082950"
+   ]
+  },
+  {
+   "id": "F13",
+   "severity": "low",
+   "where": "safety/side_effects (low sodium)",
+   "problem": "'She recovered after stopping' leaves out that she was in intensive care and needed treatment.",
+   "fix": "Say 'She recovered after hospital treatment and stopping it'.",
+   "evidence_pmids": [
+    "38922237"
+   ]
+  }
+ ],
+ "examine": [],
+ "overall": {
+  "accuracy": 8,
+  "clarity": 9,
+  "organization": 9,
+  "ready": "after fixes"
+ }
 }

@@ -13,16 +13,16 @@
    "applies_to": "People with high blood sugar",
    "effect": "small",
    "direction": "improves",
-   "studies": 28,
-   "studies_basis": "From the 2025 review by de Moura: 28 trials in people with type 2 diabetes. It's a floor, because it leaves out trials in people with prediabetes and several newer ones.",
-   "participants": 3054,
+   "studies": 25,
+   "studies_basis": "Counted from the trial table in the 2025 review by Jafari: 25 separate trials in people with diabetes or raised blood sugar. We removed papers that repeat the same trial, and left out a 2003 trial its journal has issued a warning about. It's a floor, because newer trials aren't in it.",
+   "participants": null,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Fasting blood sugar drops in many trials, but reviews can't agree if it's about 5 or 15 points. A 2025 review rated the proof as very low quality, and its trials from the US and Europe showed no clear drop. The American Diabetes Association doesn't recommend cinnamon for blood sugar.",
+   "grade_reason": "Fasting blood sugar drops in many trials, but reviews can't agree if it's about 5 or 15 points, so we call it small. A 2025 review rated the proof as very low quality, and its trials from the US and Europe showed no clear drop. The American Diabetes Association doesn't recommend cinnamon for blood sugar.",
    "safety_label": null,
-   "effect_number": "Fasting glucose in type 2 diabetes: -15.3 mg/dL (95% CI -22.2 to -8.3; I² 88%) in de Moura 2025, 28 trials; -4.95 mg/dL (-11.27 to 1.36, not significant) in Yu 2023. HbA1c: -0.56 points in de Moura, -0.02 (not significant) in Yu. Jafari 2025, standardized: -1.90 in prediabetes or diabetes, -0.34 (-1.02 to 0.35) in other conditions, -0.27 (not significant) in Europe and America.",
+   "effect_number": "Fasting glucose in type 2 diabetes: -15.3 mg/dL (95% CI -22.2 to -8.3; I² 88%) in de Moura 2025, 28 trials; -4.95 mg/dL (-11.27 to 1.36, not significant) in Yu 2023. HbA1c: -0.56 points in de Moura, -0.02 (not significant) in Yu. Jafari 2025, standardized: -1.90 in prediabetes or diabetes, -0.34 (-1.02 to 0.35) in other conditions, -0.27 (not significant) in Europe and America. By kind, in Jafari 2025, standardized: cassia -1.68 (-2.83 to -0.54), 9 comparisons; Ceylon +0.02 (1 trial) and -0.13 (-0.56 to 0.29, 3 trials).",
    "real_life": "If your fasting sugar is 150, the hopeful estimate brings it to about 135 and the cautious one to about 145. Keep checking your numbers and keep taking your medicine.",
    "groups": [
     {
@@ -34,8 +34,12 @@
      "finding": "Mixed. 6 g stirred into rice pudding lowered the sugar rise in one small test, but 1 g and 3 g did nothing in the follow-up. 6 g of Ceylon cinnamon did nothing either."
     },
     {
-     "group": "Ceylon extract, 12 weeks",
-     "finding": "Fasting sugar ended about 9 points lower than with a dummy pill in 127 adults. Most of that came from the people who had diabetes."
+     "group": "Cassia",
+     "finding": "In the newest review, trials that named cassia showed a drop when pooled. That group includes the 2003 trial with the warning, so don't lean on it hard. Most trials never said which kind they used."
+    },
+    {
+     "group": "Ceylon",
+     "finding": "The review's 4 small Ceylon trials showed no clear drop. Two newer trials of a Ceylon extract, in 127 and 210 adults, did link it to lower fasting sugar once the researchers adjusted for other differences between people."
     },
     {
      "group": "Trials in the US and Europe",
@@ -83,6 +87,18 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "41412108",
+     "doi": "10.1016/j.dsx.2025.103357",
+     "title": "Efficacy and Safety of Cinnamomum zeylanicum (Ceylon cinnamon) for diabetes mellitus: a randomized, double blind, placebo-controlled clinical trial.",
+     "first_author": "Ranasinghe P",
+     "year": 2025,
+     "journal": "Diabetes Metab Syndr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Regression analyses identified CZ extract treatment as a significant predictor of changes in both FPG and HbA1c.",
+     "funding_or_coi": null
+    },
+    {
      "pmid": "17556692",
      "doi": "10.1093/ajcn/85.6.1552",
      "title": "Effect of cinnamon on postprandial blood glucose, gastric emptying, and satiety in healthy subjects.",
@@ -95,7 +111,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "One 2023 review found no clear drop in fasting sugar or in HbA1c, the 3-month average. An older Cochrane review called the evidence too thin to support cinnamon for diabetes, and a year-long US military trial finished in 2019, but we found no published paper with its main result.",
+   "counter_evidence": "One 2023 review found no clear drop in fasting sugar or in HbA1c, the 3-month average. An older Cochrane review called the evidence too thin to support cinnamon for diabetes, and a year-long US military trial finished in 2019, but we found no published paper with its main result. A 2003 trial that reported drops of 18 to 29% is now under a formal warning from its own journal, which couldn't reach the authors to check the data.",
    "counter_sources": [
     {
      "pmid": "37447309",
@@ -156,6 +172,30 @@
      "read": "abstract",
      "finding_quote": "The ingestion of 6 g C. zeylanicum had no significant effect on glucose level, insulin response, GI or GII.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "14633804",
+     "doi": "10.2337/diacare.26.12.3215",
+     "title": "Cinnamon improves glucose and lipids of people with type 2 diabetes.",
+     "first_author": "Khan A",
+     "year": 2003,
+     "journal": "Diabetes Care",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "all three levels of cinnamon reduced the mean fasting serum glucose (18-29%)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40834253",
+     "doi": "10.2337/dc25-ec09",
+     "title": "Expression of Concern. Alam Khan, Mahpara Safdar, Mohammad Muzaffar Ali Khan, Khan Nawaz Khattak, and Richard A. Anderson. Cinnamon Improves Glucose and Lipids of People With Type 2 Diabetes. Diabetes Care 2003;26:3215–3218. DOI: 10.2337/diacare.26.12.3215",
+     "first_author": "American Diabetes Association",
+     "year": 2025,
+     "journal": "Diabetes Care",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "the ADA is issuing this statement to alert readers to concerns involving the methodological approaches and, thus, the plausibility of the data reported in this study",
+     "funding_or_coi": null
     }
    ],
    "studies_min": true
@@ -186,6 +226,10 @@
     {
      "group": "Measured directly",
      "finding": "12 g of cassia a day for 12 weeks changed nothing in 17 people with prediabetes."
+    },
+    {
+     "group": "Cassia or Ceylon",
+     "finding": "Too few trials named the kind. Two with cassia showed no clear change, and one with Ceylon, in women with PCOS, showed a better score."
     }
    ],
    "dose": "1 to 3 g a day in most trials",
@@ -298,7 +342,7 @@
    "grade_override": null,
    "grade_reason": "Two reviews put the drop at 6 to 7 points, and one found no clear drop. Trials in the US and Europe added up to zero. When cinnamon was tested next to a low-dose statin, it did nothing and the statin worked.",
    "safety_label": null,
-   "effect_number": "-6.78 mg/dL (95% CI -11.35 to -2.22) in Yu 2023; -6.49 (-12.69 to -0.29) with capsules in de Moura 2025; -2.48 (-9.70 to 4.72, not significant) in Fateh 2024. Jafari 2025, standardized: -0.56 overall, +0.05 (-0.20 to 0.31) in Europe and America, 6 trials. SPORT: rosuvastatin 5 mg lowered LDL 35.2% more than placebo.",
+   "effect_number": "-6.78 mg/dL (95% CI -11.35 to -2.22) in Yu 2023; -6.49 (-12.69 to -0.29) with capsules in de Moura 2025; -2.48 (-9.70 to 4.72, not significant) in Fateh 2024. Jafari 2025, standardized: -0.56 overall, +0.05 (-0.20 to 0.31) in Europe and America, 6 trials. SPORT: rosuvastatin 5 mg lowered LDL 35.2% more than placebo. By kind: cassia -0.19 (-0.60 to 0.21), Ceylon +0.10 and -0.22 (neither significant), not stated -0.73 (-1.15 to -0.32).",
    "real_life": "If your LDL is 150, the best case is about 143. A low-dose statin takes off about a third.",
    "groups": [
     {
@@ -306,8 +350,12 @@
      "finding": "In 190 US adults over 28 days, cinnamon lowered LDL no more than a dummy pill."
     },
     {
+     "group": "Cassia or Ceylon",
+     "finding": "Neither kind clearly lowered LDL when its trials were pooled alone. The drop comes from trials that didn't say which kind they used."
+    },
+    {
      "group": "Ceylon extract",
-     "finding": "1,000 mg a day for 12 weeks gave no clear drop in 127 adults with raised LDL."
+     "finding": "1,000 mg a day for 12 weeks gave no clear drop in 127 adults with raised LDL. A 4-month trial in type 2 diabetes did report lower LDL on 500 mg a day."
     },
     {
      "group": "Trials in the US and Europe",
@@ -352,6 +400,18 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "LDL-C (WMD: -6.49 mg/dL, 95% CI: -12.69 to -0.29; I2 = 92%)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41412108",
+     "doi": "10.1016/j.dsx.2025.103357",
+     "title": "Efficacy and Safety of Cinnamomum zeylanicum (Ceylon cinnamon) for diabetes mellitus: a randomized, double blind, placebo-controlled clinical trial.",
+     "first_author": "Ranasinghe P",
+     "year": 2025,
+     "journal": "Diabetes Metab Syndr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "At four months, total and LDL cholesterol were significantly lower in the 500 mg CZ extract group (p < 0.05).",
      "funding_or_coi": null
     }
    ],
@@ -412,9 +472,13 @@
    "grade_override": null,
    "grade_reason": "The newest reviews all find a drop, but the size runs from about 7 points to about 20. The smaller figures would be too little to matter. Most trials were weak.",
    "safety_label": null,
-   "effect_number": "-7.31 mg/dL (95% CI -12.37 to -2.25) in Yu 2023; -6.88 (-12.62 to -1.15) in Fateh 2024; -19.75 (-33.71 to -5.80) with capsules in de Moura 2025. Jafari 2025, standardized: -0.73 overall, -0.31 (-0.56 to -0.06) in Europe and America.",
+   "effect_number": "-7.31 mg/dL (95% CI -12.37 to -2.25) in Yu 2023; -6.88 (-12.62 to -1.15) in Fateh 2024; -19.75 (-33.71 to -5.80) with capsules in de Moura 2025. Jafari 2025, standardized: -0.73 overall, -0.31 (-0.56 to -0.06) in Europe and America. By kind: cassia -0.23 (-0.50 to 0.04), Ceylon -0.07 and -0.03 (neither significant), not stated -1.06 (-1.54 to -0.58).",
    "real_life": "If your triglycerides are 200, that's roughly 180 to 193. You wouldn't feel it.",
    "groups": [
+    {
+     "group": "Cassia or Ceylon",
+     "finding": "Neither kind showed a clear drop when its trials were pooled alone. The drop comes from trials that didn't say which kind they used."
+    },
     {
      "group": "Ceylon extract",
      "finding": "No drop after 12 weeks in 127 adults with raised cholesterol."
@@ -528,7 +592,12 @@
    "safety_label": null,
    "effect_number": "+1.53 mg/dL (95% CI 1.01 to 2.05) in Yu 2023; +3.97 (-7.88 to 15.83, not significant) in Fateh 2024. Jafari 2025, standardized: +0.56 (0.23 to 0.89).",
    "real_life": "Going from 45 to about 47 won't change anything you'd notice, and it isn't a reason to buy cinnamon.",
-   "groups": [],
+   "groups": [
+    {
+     "group": "Cassia or Ceylon",
+     "finding": "Neither kind clearly raised HDL when its trials were pooled alone."
+    }
+   ],
    "dose": "1 to 3 g a day in most trials",
    "duration": "4 weeks to 4 months",
    "plain_english": "HDL is the one people call good cholesterol. Cinnamon nudges it up by a point or two in people with diabetes. That's too small to matter.",
@@ -601,6 +670,10 @@
     {
      "group": "Type 2 diabetes, 12 weeks",
      "finding": "One Israeli trial saw a small drop. Its authors blamed high starting numbers drifting back to normal, not the cinnamon."
+    },
+    {
+     "group": "Cassia or Ceylon",
+     "finding": "Two cassia trials showed a drop in the top number. Three Ceylon trials didn't, and one of those went the wrong way. That's too few to pick a kind for this."
     }
    ],
    "dose": "1 to 3 g a day in most trials",
@@ -699,9 +772,9 @@
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "The newest and widest review found no clear weight loss. Older reviews put it at about 1 to 2 pounds, which is too little to notice.",
+   "grade_reason": "The newest and widest review found no clear weight loss, and we grade on that one. Two older reviews found a loss of about 2 pounds, and a third found nothing clear. Even in the newest review, the answer shifts if one trial is taken out, so this isn't fully settled.",
    "safety_label": null,
-   "effect_number": "Jafari 2025, standardized: -0.08 (95% CI -0.41 to 0.25), 16 comparisons. Older pools: -0.92 kg (-1.51 to -0.33) in Yazdanpanah 2020 and -1.02 kg (-1.66 to -0.38) in Mousavi 2020. Lira Neto 2025: -0.8 kg vs placebo, not significant.",
+   "effect_number": "Jafari 2025, standardized: -0.08 (95% CI -0.41 to 0.25), 16 comparisons. Older pools: -0.92 kg (-1.51 to -0.33) in Yazdanpanah 2020 and -1.02 kg (-1.66 to -0.38) in Mousavi 2020. Lira Neto 2025: -0.8 kg vs placebo, not significant. Namazi 2019: no significant change. Without one trial (Pishdad 2018), Jafari's result becomes -0.25 (-0.46 to -0.03).",
    "real_life": "Best case is about 2 pounds over 2 to 4 months. More likely, nothing.",
    "groups": [
     {
@@ -711,6 +784,10 @@
     {
      "group": "Body fat",
      "finding": "No clear change when 5 trials were pooled."
+    },
+    {
+     "group": "Cassia or Ceylon",
+     "finding": "No clear weight loss with either one."
     }
    ],
    "dose": "1 to 3 g a day in most trials",
@@ -919,16 +996,16 @@
    "applies_to": null,
    "effect": "moderate",
    "direction": "improves",
-   "studies": 2,
-   "studies_basis": "Counted by hand: 2 trials against a dummy pill. One of them was published as two papers, so we count it once.",
+   "studies": 3,
+   "studies_basis": "Counted by hand: 3 trials against a dummy pill. One was published as two papers, so we count it once. For the third, a trial of dried figs that also had a cinnamon group, the pain scores come from a 2026 review.",
    "participants": null,
    "consistency": "moderate",
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Both trials found less pain than a dummy pill, by about 2 points out of 10. But they're small, both come from Iran, and a Cochrane review found no high-quality proof for any supplement for period pain.",
+   "grade_reason": "Two of the 3 trials found less pain than with a dummy pill, by about 2 points out of 10. The third didn't show a clear win. All are small, and a 2026 review rated the proof for herbs in general as low to very low.",
    "safety_label": null,
-   "effect_number": "Pooled: 1.8 points lower on a 0 to 10 scale (95% CI 1.3 to 2.3), 2 trials. Pain at 24 hours: 4.1 vs 6.1 with placebo. On ibuprofen 400 mg three times a day: 2.0 at 24 hours.",
+   "effect_number": "Pooled: 1.8 points lower on a 0 to 10 scale (95% CI 1.3 to 2.3), 2 trials. Pain at 24 hours: 4.1 vs 6.1 with placebo. On ibuprofen 400 mg three times a day: 2.0 at 24 hours. Third trial (Amanak 2020): 5.4 with cinnamon, 6.3 with placebo, 3.2 with dried figs.",
    "real_life": "A 6 out of 10 might become a 4. Ibuprofen took it down to about a 2 in the same trial.",
    "groups": [
     {
@@ -936,13 +1013,17 @@
      "finding": "Ibuprofen worked faster and better. Cinnamon was no better than the dummy pill at 4 hours, but it was by 8 hours."
     },
     {
+     "group": "Next to dried figs",
+     "finding": "In 99 students in Turkey, dried figs eased pain more than cinnamon or a dummy pill did over 3 periods."
+    },
+    {
      "group": "Bleeding and nausea",
-     "finding": "Both were lower with cinnamon in the same trial."
+     "finding": "Both were lower with cinnamon in the ibuprofen trial."
     }
    ],
-   "dose": "About 1.3 g a day in one trial and 3 g a day in the other, split into three",
+   "dose": "About 1.3 g a day in two trials and 3 g a day in the other, split into three",
    "duration": "The first 3 days of a period",
-   "plain_english": "Two small trials found cinnamon capsules eased period cramps by about 2 points out of 10. Ibuprofen did clearly better in one of them. It's promising, but it needs bigger trials outside Iran.",
+   "plain_english": "Two small trials found cinnamon capsules eased period cramps by about 2 points out of 10. In a third, cinnamon ended less than 1 point ahead of the dummy pill. Ibuprofen did clearly better when they were tested side by side. It's promising, but it needs bigger trials.",
    "sources": [
     {
      "pmid": "26023350",
@@ -981,7 +1062,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Ibuprofen beat cinnamon in the same trial, and a Cochrane review couldn't use the cinnamon data it found.",
+   "counter_evidence": "Ibuprofen beat cinnamon in one trial, and dried figs beat it in another. A Cochrane review couldn't use the cinnamon data it found.",
    "counter_sources": [
     {
      "pmid": "26023601",
@@ -1006,6 +1087,30 @@
      "read": "abstract",
      "finding_quote": "Data on chamomile and cinnamon versus placebo were unsuitable for analysis.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "33320461",
+     "doi": null,
+     "title": "Effects of Dry Figs on Primary Dysmenorrhea Symptoms, perceived Stress Levels and the Quality of Life.",
+     "first_author": "Amanak K",
+     "year": 2020,
+     "journal": "P R Health Sci J",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the dried-fig group had significantly lower scores for pain severity and duration, menstrual distress, and perceived stress than did those of the cinnamon and placebo groups",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41983255",
+     "doi": "10.1002/ptr.70324",
+     "title": "Efficacy of Plant-Derived Therapies for Primary Dysmenorrhea: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Wu L",
+     "year": 2026,
+     "journal": "Phytother Res",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Dried figs 3.2 ± 2.6 Cinnamon 5.4 ± 2.7 Placebo 6.3 ± 0.5",
+     "funding_or_coi": "The authors declare no conflicts of interest."
     }
    ],
    "counted_trials": [
@@ -1018,6 +1123,11 @@
      "pmid": "30396627",
      "who": "Jahangirifar 2018",
      "result": "benefit"
+    },
+    {
+     "pmid": "33320461",
+     "who": "Amanak 2020 (pain scores from a review)",
+     "result": "none"
     }
    ]
   },
@@ -1252,20 +1362,28 @@
    "effect": "small",
    "direction": "worsens",
    "studies": 7,
-   "studies_basis": "The count is the 7 trials, with 256 people, that a 2021 review found had checked liver blood tests. It's a floor, because newer trials aren't in it. The warning rests on one case report and on what's known about coumarin. The warning signs are ones the CDC lists for hepatitis B.",
+   "studies_basis": "The count is the 7 trials, with 256 people, that a 2021 review found had checked liver blood tests. It's a floor, because newer trials aren't in it. The warning rests on about 15 published cases and on what's known about coumarin: 13 counted in a 2018 Japanese report, plus one from 2015 and one from 2025. The warning signs are ones the CDC lists for hepatitis B.",
    "participants": 256,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Cassia, the common kind of cinnamon, contains coumarin, which can hurt the liver in some people. Trials lasting weeks to months didn't see liver tests go up. We found one hepatitis case, in a woman who was also taking a statin.",
+   "grade_reason": "Cassia, the common kind of cinnamon, contains coumarin, which can hurt the liver in some people. About 15 cases of liver injury have been published, some severe. Most were people on Japanese herbal medicines, and case reports can't prove the cause. Trials lasting weeks to months didn't see liver tests go up.",
    "safety_label": "Coumarin in cassia cinnamon",
-   "effect_number": "European safe limit for coumarin: 0.1 mg per kg of body weight a day. Cinnamon bark measured about 3 mg per gram in a Japanese study, and cassia can hold up to 1% (10 mg per gram). In 129 Japanese patients on medicines with cinnamon bark, abnormal liver tests were as common below the limit (19%) as above it (17%).",
-   "real_life": "At the level measured in Japan, a 132-pound (60 kg) person reaches the European daily limit with about 2 grams of cinnamon. Stop and see a doctor the same day if your skin or eyes turn yellow or your urine turns dark.",
+   "effect_number": "European safe limit for coumarin: 0.1 mg per kg of body weight a day, so 6 mg at 132 pounds (60 kg). Coumarin per gram: 3.0 mg in a Japanese cinnamon bark, 3.9 mg on average in 60 jars from Czech stores, up to 10 mg in the strongest cassia. In 129 Japanese patients on medicines with cinnamon bark, abnormal liver tests were as common below the limit (19%) as above it (17%).",
+   "real_life": "A 132-pound person reaches Europe's daily coumarin limit with about 1.5 to 2 grams of average cassia, but with only about 0.6 grams of the strongest. The label won't tell you which you have. Stop and see a doctor the same day if your skin or eyes turn yellow or your urine turns dark.",
    "groups": [
     {
      "group": "Cassia every day",
-     "finding": "This is where the risk sits. A shake on your oatmeal now and then isn't the worry. Grams a day for months is."
+     "finding": "This is where the risk sits. A shake on your oatmeal now and then isn't the worry. A gram or more a day for months is."
+    },
+    {
+     "group": "The 2025 case",
+     "finding": "A 34-year-old woman had drunk cinnamon boiled in water several times a week for 10 years to lose weight. A month after going up to twice a day, she got jaundice. She recovered after stopping. She also took metformin, and nobody knew which kind of cinnamon it was."
+    },
+    {
+     "group": "The 2018 case",
+     "finding": "A 40-year-old man in Japan got severe liver damage about 4 months into using two stomach medicines from the drugstore. Both had cinnamon and fennel in them, with 90 mg of cinnamon or less in a dose, so something else in them could be to blame."
     },
     {
      "group": "Ceylon cinnamon",
@@ -1285,8 +1403,8 @@
     }
    ],
    "dose": "Risk goes up with grams of cassia a day",
-   "duration": "1 week in the one case report",
-   "plain_english": "Most cinnamon sold in the US is cassia, and cassia carries coumarin, which can harm the liver in some people. We found just one case report of hepatitis, and it isn't proof. If you want cinnamon every day, pick Ceylon.",
+   "duration": "From about a week to months of use in the cases we read",
+   "plain_english": "Most cinnamon sold in the US is cassia, and cassia carries coumarin, which can harm the liver in some people. About 15 cases of liver injury have been published, and some were severe. That isn't proof, because most of those people took herbal medicines that contain cinnamon. If you want cinnamon every day, pick Ceylon.",
    "sources": [
     {
      "pmid": "20024932",
@@ -1346,6 +1464,54 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Cassia cinnamon contains high levels (up to 1 %) of coumarin.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30828560",
+     "doi": "10.5005/jp-journals-10018-1284",
+     "title": "A Case of Severe Drug-induced Liver Injury Caused by Over the Counter Herb (Cinnamon): Review of Literature",
+     "first_author": "Higaki H",
+     "year": 2018,
+     "journal": "Euroasian J Hepatogastroenterol",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "In the reported 13 cases of cinnamon-induced liver diseases, there has been a severe abnormality of PT and T-bil.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41158894",
+     "doi": "10.7759/cureus.93328",
+     "title": "Probable Cinnamon-Induced Mixed Hepatocellular-Cholestatic Liver Injury in a Young Woman: A Case Report",
+     "first_author": "Yesukumar SJ",
+     "year": 2025,
+     "journal": "Cureus",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "In the month prior to presentation, she had increased her cinnamon intake to twice daily.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22761548",
+     "doi": "10.1100/2012/263851",
+     "title": "Assessment of Coumarin Levels in Ground Cinnamon Available in the Czech Retail Market",
+     "first_author": "Blahová J",
+     "year": 2012,
+     "journal": "ScientificWorldJournal",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "all ground cinnamon samples purchased in the Czech retail markets were positive for coumarin with a mean content of 3 856 mg",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20853872",
+     "doi": "10.1021/jf102112p",
+     "title": "Quantification of flavoring constituents in cinnamon: high variation of coumarin in cassia bark from the German retail market and in authentic samples from indonesia.",
+     "first_author": "Woehrlin F",
+     "year": 2010,
+     "journal": "J Agric Food Chem",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "coumarin levels in cassia cinnamon can vary widely even within a single tree",
      "funding_or_coi": null
     }
    ],
@@ -1522,7 +1688,7 @@
  "forms": [
   {
    "form": "Cassia (regular cinnamon)",
-   "what_we_know": "This is what most US stores sell, usually labeled just \"cinnamon\". Many trials used it or didn't say which kind they used. It has far more coumarin than Ceylon, so it's the wrong one to take by the gram for months.",
+   "what_we_know": "This is what most US stores sell, usually labeled just \"cinnamon\". Pooled, the trials that named cassia lowered fasting sugar, but not clearly LDL or triglycerides. It has far more coumarin than Ceylon, and the amount varies a lot, so it's the wrong one to take by the gram for months.",
    "sources": [
     {
      "pmid": "23627682",
@@ -1547,12 +1713,36 @@
      "read": "abstract",
      "finding_quote": "clinical studies with Cinnamomum investigational products have been published that inadequately describe or lack botanical identification information",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "40611215",
+     "doi": "10.1186/s41043-025-00967-3",
+     "title": "The effect of cinnamon supplementation on cardiovascular risk factors in adults: a GRADE assessed systematic review, dose-response and meta-analysis of randomized controlled trials.",
+     "first_author": "Jafari A",
+     "year": 2025,
+     "journal": "J Health Popul Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Regarding cinnamon types, C. cassia significantly reduced fasting glucose",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20853872",
+     "doi": "10.1021/jf102112p",
+     "title": "Quantification of flavoring constituents in cinnamon: high variation of coumarin in cassia bark from the German retail market and in authentic samples from indonesia.",
+     "first_author": "Woehrlin F",
+     "year": 2010,
+     "journal": "J Agric Food Chem",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "coumarin levels in cassia cinnamon can vary widely even within a single tree",
+     "funding_or_coi": null
     }
    ]
   },
   {
    "form": "Ceylon (\"true\" cinnamon)",
-   "what_we_know": "Only traces of coumarin, so it's the safer pick for daily use. It has fewer trials. A 12-week trial of a Ceylon extract missed its main goal, lowering LDL, but fasting blood sugar came down.",
+   "what_we_know": "Only traces of coumarin, so it's the safer pick for daily use. Safer doesn't mean proven: 4 small Ceylon trials showed no clear drop in blood sugar when pooled. Two newer trials of an extract did link it to lower fasting sugar, though one of them missed its main goal, lowering LDL.",
    "sources": [
     {
      "pmid": "39854533",
@@ -1576,6 +1766,30 @@
      "type": "other",
      "read": "abstract",
      "finding_quote": "C. verum bark contained only traces of coumarin",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40611215",
+     "doi": "10.1186/s41043-025-00967-3",
+     "title": "The effect of cinnamon supplementation on cardiovascular risk factors in adults: a GRADE assessed systematic review, dose-response and meta-analysis of randomized controlled trials.",
+     "first_author": "Jafari A",
+     "year": 2025,
+     "journal": "J Health Popul Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Regarding cinnamon types, C. cassia significantly reduced fasting glucose",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41412108",
+     "doi": "10.1016/j.dsx.2025.103357",
+     "title": "Efficacy and Safety of Cinnamomum zeylanicum (Ceylon cinnamon) for diabetes mellitus: a randomized, double blind, placebo-controlled clinical trial.",
+     "first_author": "Ranasinghe P",
+     "year": 2025,
+     "journal": "Diabetes Metab Syndr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Regression analyses identified CZ extract treatment as a significant predictor of changes in both FPG and HbA1c.",
      "funding_or_coi": null
     }
    ]
@@ -1642,10 +1856,10 @@
   }
  ],
  "safety": {
-  "upper_limit": "There's no official limit for cinnamon itself. For coumarin, Europe's daily limit is 0.1 mg per kg of body weight. For a 132-pound person, about 2 grams of cassia a day can reach that. Ceylon has far less.",
+  "upper_limit": "There's no official limit for cinnamon itself. For coumarin, Europe's daily limit is 0.1 mg per kg of body weight. For a 132-pound person that's about 1.5 to 2 grams a day of average cassia, but only about 0.6 grams of the strongest. The label won't tell you which you have. Ceylon has only traces.",
   "side_effects": "Mostly mild: upset stomach and allergic reactions. Cinnamon gum, candy, toothpaste and mouthwash can make your mouth sore if you're allergic to it. One man's body swelled with fluid on 1,000 mg a day, and it went away when he stopped. Never swallow a dry spoonful for a dare: doctors have warned that it can be breathed into the lungs.",
-  "interactions": "Diabetes medicine: cinnamon may add to it and push your sugar too low, so check more often and tell your doctor. Statins and other medicines that are hard on the liver: ask first, because of the coumarin in cassia. In a small trial, 6 grams a day of Ceylon cinnamon for 5 days didn't change levels of nicotine or the breast cancer drug letrozole.",
-  "talk_to_clinician_first": "You have liver disease or heart failure, you take medicine for diabetes, or you take a statin or another medicine that can affect the liver. Pregnant or breastfeeding: stick to the amounts in food. The US government's center for supplement research (NCCIH) says larger amounts of Ceylon cinnamon aren't considered safe in pregnancy, and little is known about breastfeeding.",
+  "interactions": "Blood thinners: ask your doctor before you take more than food amounts. An 80-year-old man on dabigatran (Pradaxa) died of stomach bleeding after 3 days of a boiled ginger and cinnamon drink. Ginger or the drug itself could be the cause. In a trial of 122 people on aspirin, one person bled in each group, with cinnamon or without. Diabetes medicine: cinnamon may add to it and push your sugar too low, so check more often and tell your doctor. Statins and other medicines that are hard on the liver: ask first, because of the coumarin in cassia. In a small trial, 6 grams a day of Ceylon cinnamon for 5 days didn't change levels of nicotine or the breast cancer drug letrozole.",
+  "talk_to_clinician_first": "You have liver disease or heart failure, or you take a blood thinner, medicine for diabetes, a statin or another medicine that can affect the liver. Surgery coming up: tell your surgeon. A 49-year-old man bled inside his belly after bowel cancer surgery, and his blood was slow to clot. He'd taken a tablespoon of Ceylon cinnamon a day for 10 months. The surgery itself can cause that bleeding, but his doctors advise stopping herbal remedies 2 weeks before a planned operation. Pregnant or breastfeeding: stick to the amounts in food. We looked for safety studies of cinnamon supplements in pregnant women and found none.",
   "sources": [
    {
     "pmid": "29661513",
@@ -1754,6 +1968,78 @@
     "read": "abstract",
     "finding_quote": "Ingesting and aspirating dry cinnamon by children and adolescents",
     "funding_or_coi": null
+   },
+   {
+    "pmid": "31508385",
+    "doi": "10.12890/2019_001190",
+    "title": "Adding Herbal Products to Direct-Acting Oral Anticoagulants Can Be Fatal",
+    "first_author": "Maadarani O",
+    "year": 2019,
+    "journal": "Eur J Case Rep Intern Med",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "200 ml of a boiled mixture of ginger and cinnamon twice daily for 3 days before presentation to hospital",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "35569314",
+    "doi": "10.1016/j.ijscr.2022.107179",
+    "title": "Post-operative haemorrhage secondary to cinnamon use. A case report",
+    "first_author": "Chase C",
+    "year": 2022,
+    "journal": "Int J Surg Case Rep",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "the patient admitted he had been consuming one tablespoon of Ceylon cinnamon daily for the past ten months for its purported health benefits",
+    "funding_or_coi": "The authors declare that they have no conflict of interest."
+   },
+   {
+    "pmid": "35346499",
+    "doi": "10.1016/j.clinthera.2022.02.012",
+    "title": "Cinnamon and Aspirin for Mild Ischemic Stroke or Transient Ischemic Attack: A Pilot Trial.",
+    "first_author": "Zhang L",
+    "year": 2022,
+    "journal": "Clin Ther",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "One case of mild to moderate upper gastrointestinal bleeding in each group was observed.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "22761548",
+    "doi": "10.1100/2012/263851",
+    "title": "Assessment of Coumarin Levels in Ground Cinnamon Available in the Czech Retail Market",
+    "first_author": "Blahová J",
+    "year": 2012,
+    "journal": "ScientificWorldJournal",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "all ground cinnamon samples purchased in the Czech retail markets were positive for coumarin with a mean content of 3 856 mg",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "21462332",
+    "doi": "10.1002/mnfr.201000394",
+    "title": "Relative bioavailability of coumarin from cinnamon and cinnamon-containing foods compared to isolated coumarin: a four-way crossover study in human volunteers.",
+    "first_author": "Abraham K",
+    "year": 2011,
+    "journal": "Mol Nutr Food Res",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Cassia cinnamon contains high levels (up to 1 %) of coumarin.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "20853872",
+    "doi": "10.1021/jf102112p",
+    "title": "Quantification of flavoring constituents in cinnamon: high variation of coumarin in cassia bark from the German retail market and in authentic samples from indonesia.",
+    "first_author": "Woehrlin F",
+    "year": 2010,
+    "journal": "J Agric Food Chem",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "coumarin levels in cassia cinnamon can vary widely even within a single tree",
+    "funding_or_coi": null
    }
   ]
  },
@@ -1838,7 +2124,7 @@
   },
   {
    "claim": "It's a spice, so any amount is safe",
-   "reality": "Food amounts are fine for most adults. Grams of cassia every day is different, because it can put you over Europe's limit for coumarin, which can hurt the liver in some people.",
+   "reality": "Food amounts are fine for most adults. Grams of cassia every day are different. Coumarin can hurt the liver in some people, and with strong cassia, less than 1 gram a day can put you over Europe's limit. Ceylon has only traces of it.",
    "sources": [
     {
      "pmid": "20024932",
@@ -1863,23 +2149,49 @@
      "read": "abstract",
      "finding_quote": "its use may be associated with significant adverse effects in medicinal uses with larger doses or longer duration of use",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "21462332",
+     "doi": "10.1002/mnfr.201000394",
+     "title": "Relative bioavailability of coumarin from cinnamon and cinnamon-containing foods compared to isolated coumarin: a four-way crossover study in human volunteers.",
+     "first_author": "Abraham K",
+     "year": 2011,
+     "journal": "Mol Nutr Food Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Cassia cinnamon contains high levels (up to 1 %) of coumarin.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22761548",
+     "doi": "10.1100/2012/263851",
+     "title": "Assessment of Coumarin Levels in Ground Cinnamon Available in the Czech Retail Market",
+     "first_author": "Blahová J",
+     "year": 2012,
+     "journal": "ScientificWorldJournal",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "The coumarin content of a sample imported directly from Sri Lanka was below the limit of detection, confirming its origin as Cinnamomum verum.",
+     "funding_or_coi": null
     }
    ]
   }
  ],
  "proposed_claims": [],
  "unsure": [
-  "SAFETY: the pregnancy and breastfeeding advice comes from NCCIH's cinnamon page, seen only as a web search extract (www.nccih.nih.gov is blocked here). Someone should open the page before launch.",
-  "SAFETY: about 2 g of cassia for a 60 kg person is our sum from 0.1 mg/kg and 3 mg/g (Iwata 2016, a decoction). A search extract of the German BfR's FAQ gives the same 2 g; the page itself is blocked here. Cassia can hold up to 10 mg/g, which would make it 0.6 g.",
-  "SAFETY: no human case of cinnamon with warfarin or another blood thinner was found (48 PubMed hits screened), so the page doesn't mention blood thinners. Is that the right call?",
+  "SAFETY: no opened source settles cinnamon supplements in pregnancy or breastfeeding. NCCIH's page is blocked here, so its advice was taken out. PubMed (19 hits) had rat, cell and unrelated studies only. \"Stick to the amounts in food\" is our caution.",
+  "SAFETY: the coumarin sums are ours: 6 mg a day at 60 kg, divided by 3.0 mg/g (Iwata 2016) and 3.9 mg/g (Blahova 2012, mean of 60 Czech packages) for average cassia, and by 10 mg/g (Abraham 2011, Woehrlin 2010) for strong cassia. No measured US average was found.",
+  "SAFETY: about 15 liver cases is 13 (Higaki 2018's abstract) plus Brancheau 2015 and Yesukumar 2025. Higaki's table lists 11, and it isn't clear if the 13 includes Higaki's own patient, so it could be 16. The older Japanese papers weren't opened.",
+  "Khan 2003 (10.2337/diacare.26.12.3215) is under an expression of concern. Pools that hold it: Jafari 2025 (table: cassia, fasting glucose, with its cholesterol and triglyceride results apparently in a separate 4-comparison pool) and Fateh 2024 (blood fats). Yu 2023's text doesn't name it. For de Moura 2025, Namazi 2019 and Leach 2012 only the abstract was seen, so they may hold it too.",
+  "Jafari 2025's text says cassia lowered LDL and triglycerides; its Table 3 shows neither was clear (LDL -0.19, -0.60 to 0.21; triglycerides -0.23, -0.50 to 0.04). The table is used. Its Ceylon subgroup also leaves out two trials its own trial table lists as C. verum (Zare 2019, Neto 2021), and Neto reported lower fasting sugar than placebo.",
+  "Body Weight is graded none because RUBRIC wants the main, newest pool clear of no effect. Jafari 2025 isn't, though it becomes so without Pishdad 2018. Yazdanpanah 2020 and Mousavi 2020 were clear of zero; Namazi 2019 wasn't.",
+  "Repeat papers in Jafari 2025, matched on trial size and setting: Talaei/Mirmiran/Davari, Zare 2019/2020, Azimi 2014/2016, Ziegenfuss/Roussel. Tangvarasittichai 2015 and Sengsuk 2016 look like one Thai trial but aren't proven to be; Blood Glucose counts them once.",
   "SAFETY: the FDA lead list was last read on 2026-12-31 (page dated 2026-12-14). It keeps growing, so recheck the brand count and range before launch.",
   "SAFETY: the dry-cinnamon warning cites a Pediatrics paper (2013) of which only the title and index terms (aspiration pneumonia) could be seen.",
   "The CiNNaMON trial (NCT01301521, US military, 229 people, 1 year, finished 2019) has results in the registry but no paper on its main diabetes result was found, and clinicaltrials.gov is blocked here.",
   "The 2027 ADA Standards (10.2337/dc27-s005) came out in December 2026 and couldn't be opened (diabetesjournals.org is blocked). The page cites the 2026 edition.",
   "Period pain: Akhavan Amjadi 2009 is named in Cochrane 2016, but its result couldn't be seen, so it isn't counted.",
-  "Body Weight could be argued as trivial (C): three older pools show 0.7 to 1.0 kg with ranges clear of zero. Graded none because the newest, widest pool and Namazi 2019 include zero.",
   "Jafari 2025's abstract and table give different pooled numbers for some outcomes (LDL -0.71 vs -0.56, fasting glucose -1.28 vs -1.45). The table's are used where shown.",
-  "Repeat papers in Jafari 2025, matched on trial size and setting: Talaei/Mirmiran/Davari, Zare 2019/2020, Azimi 2014/2016. Tangvarasittichai 2015 and Sengsuk 2016 look like one Thai trial but aren't proven to be.",
   "Al Dhaheri 2024 has a correction (10.3390/nu16223791) to its baseline table."
  ],
  "search_log": [
@@ -1891,12 +2203,12 @@
   {
    "tool": "PubMed",
    "query": "cinnamon AND (warfarin OR bleeding OR anticoagulant)",
-   "results": "48, no human case"
+   "results": "48 hits; first screen missed two human cases, found in review and opened: Chase 2022, Maadarani 2019"
   },
   {
    "tool": "PubMed",
    "query": "cinnamon AND (pregnancy OR lactation) AND (safety OR review)",
-   "results": "8, none settles safety in pregnancy"
+   "results": "8, then 19 with a wider search; no human study of cinnamon supplements in pregnancy"
   },
   {
    "tool": "FDA website",
@@ -1911,12 +2223,27 @@
   {
    "tool": "WebSearch",
    "query": "NCCIH cinnamon; BfR cinnamon coumarin FAQ",
-   "results": "extracts only; both sites are blocked in this session. NCCIH: cassia is the most common kind in the US and Canada; pregnancy and breastfeeding advice"
+   "results": "extracts only; both sites are blocked in this session, so nothing on the page rests on them"
   },
   {
    "tool": "ClinicalTrials.gov connector",
    "query": "cinnamon",
    "results": "NCT01301521 finished 2019, adverse events only: 0 serious in either group; NCT06976255 finished, no paper seen"
+  },
+  {
+   "tool": "PubMed",
+   "query": "cinnamon AND (hepatitis OR liver injury OR hepatotoxicity) AND case reports",
+   "results": "opened Higaki 2018, Yesukumar 2025, Brancheau 2015; other hits were senna, other plants or lab work"
+  },
+  {
+   "tool": "PubMed",
+   "query": "coumarin[Title] AND cinnamon AND (market OR content OR levels)",
+   "results": "12; Blahova 2012 and Woehrlin 2010 used"
+  },
+  {
+   "tool": "PubMed",
+   "query": "Ceylon cinnamon / C. verum / C. zeylanicum AND glucose, randomized trials",
+   "results": "9; Ranasinghe 2025 added"
   }
  ]
 }

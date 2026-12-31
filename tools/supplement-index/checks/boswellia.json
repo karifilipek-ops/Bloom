@@ -1,0 +1,555 @@
+{
+ "slug": "boswellia",
+ "checked": "2026-12-31",
+ "retracted": [
+  {
+   "pmid": "23533463",
+   "who": "Hussain 2012",
+   "in": "none of ours",
+   "effect_on_us": "None. Not a human trial."
+  },
+  {
+   "pmid": "23500016",
+   "who": "Lab cancer paper with a notice (also 22066019 and 19147543)",
+   "in": "none of ours",
+   "effect_on_us": "None. Cell and mouse studies we don't cite."
+  },
+  {
+   "pmid": "43172319",
+   "who": "Erratum to Nirvanashetty 2026",
+   "in": "rows/joint-pain, physical-function, inflammation",
+   "effect_on_us": "None. Swapped labels in one table. Conclusions unchanged."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "39314013",
+   "doi": "10.1002/ptr.8336",
+   "how": "full_text",
+   "for": "Joint Pain, Physical Function",
+   "confirms": false,
+   "note": "No clear effect after removing lopsided data sets. The placebo-only benefit (SMD 0.5954, 15 data sets) is for WOMAC, not pain on VAS."
+  },
+  {
+   "pmid": "38365549",
+   "doi": "10.1016/j.explore.2024.02.001",
+   "how": "abstract",
+   "for": "Joint Pain, Physical Function",
+   "confirms": true,
+   "note": "Numbers match. All authors work for a company."
+  },
+  {
+   "pmid": "32680575",
+   "doi": "10.1186/s12906-020-02985-6",
+   "how": "full_text",
+   "for": "Joint Pain, Physical Function",
+   "confirms": true,
+   "note": "Numbers match. Some trials are blends, and the page says so."
+  },
+  {
+   "pmid": "40806131",
+   "doi": "10.3390/nu17152547",
+   "how": "full_text",
+   "for": "Joint Pain, Physical Function",
+   "confirms": true,
+   "note": "Numbers match. 2 of 8 boswellia trials are blends, which the page doesn't say. Function is on a 0 to 96 scale."
+  },
+  {
+   "pmid": "24848732",
+   "doi": "10.1002/14651858.CD002947.pub2",
+   "how": "abstract",
+   "for": "Joint Pain, Physical Function",
+   "confirms": true,
+   "note": "17 points for pain and 8 for function, 85 people."
+  },
+  {
+   "pmid": "29622343",
+   "doi": "10.1016/j.semarthrit.2018.03.001",
+   "how": "full_text",
+   "for": "Joint Pain",
+   "confirms": true,
+   "note": "4 placebo trials, all with company ties. The authors couldn't test for missing trials."
+  },
+  {
+   "pmid": "41082950",
+   "doi": "10.1016/j.ctim.2025.103256",
+   "how": "abstract",
+   "for": "Joint Pain",
+   "confirms": false,
+   "note": "Not on our page. 20 trials. Only a curcumin form clearly lowered VAS pain."
+  },
+  {
+   "pmid": "18667054",
+   "doi": "10.1186/ar2461",
+   "how": "full_text",
+   "for": "Joint Pain, Physical Function",
+   "confirms": true,
+   "note": "Pain beat placebo. Movement at 100 mg wasn't clear (p=0.100)."
+  },
+  {
+   "pmid": "21060724",
+   "doi": "10.7150/ijms.7.366",
+   "how": "full_text",
+   "for": "Joint Pain, Physical Function",
+   "confirms": true,
+   "note": "Aflapin beat placebo on both. 5-Loxin wasn't clear on movement (p=0.078)."
+  },
+  {
+   "pmid": "22022214",
+   "doi": "10.7150/ijms.8.615",
+   "how": "full_text",
+   "for": "Joint Pain, Physical Function",
+   "confirms": true,
+   "note": "Beat placebo over 30 days."
+  },
+  {
+   "pmid": "30838706",
+   "doi": "10.1002/ptr.6338",
+   "how": "full_text",
+   "for": "Joint Pain, Physical Function, Inflammation, Cartilage Loss",
+   "confirms": true,
+   "note": "X-rays are described without numbers, so split is fair."
+  },
+  {
+   "pmid": "39092235",
+   "doi": "10.3389/fphar.2024.1428440",
+   "how": "full_text",
+   "for": "Joint Pain, Physical Function, Inflammation",
+   "confirms": true,
+   "note": "6-minute walk 309.4 to 375 m at 150 mg, 322.8 to 330 m on placebo. That matches 215 and 25 feet."
+  },
+  {
+   "pmid": "37686880",
+   "doi": "10.3390/nu15173848",
+   "how": "full_text",
+   "for": "Joint Pain, Physical Function",
+   "confirms": true,
+   "note": "Split on pain, no gain in movement."
+  },
+  {
+   "pmid": "42760675",
+   "doi": "10.1097/MD.0000000000050686",
+   "how": "full_text",
+   "for": "Joint Pain, Physical Function, Inflammation",
+   "confirms": true,
+   "note": "Its erratum (43172319) swaps two labels and leaves the conclusion as it was."
+  },
+  {
+   "pmid": "35512759",
+   "doi": "10.1080/07315724.2021.2014370",
+   "how": "abstract",
+   "for": "Joint Pain, Physical Function",
+   "confirms": true,
+   "note": "Reports improvements, but the comparison with placebo isn't spelled out."
+  },
+  {
+   "pmid": "39700461",
+   "doi": "10.1080/27697061.2024.2438894",
+   "how": "abstract",
+   "for": "Joint Pain, Physical Function, Inflammation, Cartilage Loss",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": "41220252",
+   "doi": "10.1177/1096620X251392467",
+   "how": "abstract",
+   "for": "Joint Pain, Physical Function, Inflammation",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": "42356227",
+   "doi": "10.3390/nu18121839",
+   "how": "full_text",
+   "for": "Joint Pain, Muscle Soreness",
+   "confirms": true,
+   "note": "12 people, p=0.539."
+  },
+  {
+   "pmid": "39917273",
+   "doi": "10.3389/fspor.2025.1488821",
+   "how": "full_text",
+   "for": "Muscle Soreness, Inflammation",
+   "confirms": true,
+   "note": "Gaps of 4, 5 and 8 out of 100. The main effect on blood markers wasn't clear."
+  },
+  {
+   "pmid": "20640388",
+   "doi": "10.4104/pcrj.2010.00041",
+   "how": "abstract",
+   "for": "Asthma Symptoms",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": "25276202",
+   "doi": null,
+   "how": "full_text",
+   "for": "Blood Glucose",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": "29774768",
+   "doi": "10.1177/2515690X18772728",
+   "how": "full_text",
+   "for": "Blood Glucose",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": "39449720",
+   "doi": "10.3389/fcdhc.2024.1466408",
+   "how": "full_text",
+   "for": "Blood Glucose",
+   "confirms": true,
+   "note": "The pooled drop in fasting sugar wasn't clear."
+  },
+  {
+   "pmid": "24495344",
+   "doi": "10.1186/2251-6581-13-29",
+   "how": "full_text",
+   "for": "Blood Glucose",
+   "confirms": false,
+   "note": "Not on our page. 60 people, no placebo. Fructosamine wasn't clearly lower than in the control group."
+  },
+  {
+   "pmid": "29228792",
+   "doi": "10.1177/2156587217696929",
+   "how": "abstract",
+   "for": "Blood Glucose",
+   "confirms": true,
+   "note": "A blend with milk thistle and nettle. Right to leave out."
+  },
+  {
+   "pmid": "35565826",
+   "doi": "10.3390/nu14091858",
+   "how": "full_text",
+   "for": "Diarrhea",
+   "confirms": false,
+   "note": "Result matches. The dose was 250 mg twice a day, not once."
+  },
+  {
+   "pmid": "17764013",
+   "doi": "10.1007/s00384-007-0364-1",
+   "how": "abstract",
+   "for": "Diarrhea",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": "20848527",
+   "doi": "10.1002/ibd.21345",
+   "how": "abstract",
+   "for": "Diarrhea, Inflammation, safety",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": "41037121",
+   "doi": "10.1007/s10787-025-01950-4",
+   "how": "abstract",
+   "for": "Cognition",
+   "confirms": false,
+   "note": "Not on our page. 58 people with Parkinson's disease, MoCA not clearly better."
+  },
+  {
+   "pmid": "35201518",
+   "doi": "10.1007/s10787-022-00928-w",
+   "how": "full_text",
+   "for": "Inflammation, Bleeding",
+   "confirms": true,
+   "note": "Clotting tests didn't differ. Several authors work for companies."
+  },
+  {
+   "pmid": "21274401",
+   "doi": "10.1155/2011/612150",
+   "how": "full_text",
+   "for": "Bleeding",
+   "confirms": true,
+   "note": "Two women on warfarin, aged 64 and 73. INR rose within 10 days and boswellia was the probable cause. A third report, in a man on several herbs (INR 8), was rated possible."
+  },
+  {
+   "pmid": "38922237",
+   "doi": "10.62675/2965-2774.20240049-en",
+   "how": "full_text",
+   "for": "Low sodium warning",
+   "confirms": true,
+   "note": "One woman, 38. 1,000 mg a day for 3 weeks, seizure, low sodium."
+  },
+  {
+   "pmid": "29137614",
+   "doi": "10.1186/s12906-017-1995-6",
+   "how": "full_text",
+   "for": "Pregnancy warning",
+   "confirms": true,
+   "note": "The warning is about high doses of Boswellia sacra resin. Moderate amounts are listed as safe."
+  },
+  {
+   "pmid": "30670277",
+   "doi": null,
+   "how": "abstract",
+   "for": "Heavy periods",
+   "confirms": false,
+   "note": "Not on our page, and we have no claim name for it. 102 women in 3 groups. The amount of bleeding was no different from placebo."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/joint-pain/counter_evidence",
+   "now": "One 2024 review of 13 studies found no clear effect overall, though it mixed in blends and comparisons with medicines. Against placebo alone it did find a benefit. A bigger 2025 comparison ranked boswellia first for pain, then warned that this leans on weaker studies.",
+   "should_be": "A 2024 review of 13 studies found signs that failed trials were missing. Once it took out the most lopsided results, pain relief was no longer clear. It also mixed in blends and comparisons with medicines. A bigger 2025 comparison ranked boswellia first for pain, then warned that this leans on weaker studies.",
+   "why": "F1. The placebo-only benefit was on WOMAC, not the pain scale, and the null result came after correcting for missing trials.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "39314013",
+     "doi": "10.1002/ptr.8336",
+     "quote": "A significant publication bias was found in both the WOMAC (p < 0.0001) and the VAS score (p < 0.0001) groups."
+    },
+    {
+     "pmid": "39314013",
+     "doi": "10.1002/ptr.8336",
+     "quote": "These data sets were not included in the meta‐analysis."
+    },
+    {
+     "pmid": "39314013",
+     "doi": "10.1002/ptr.8336",
+     "quote": "did not detect significant differences between the control and the treatment groups (p = 0.3966, SMD = −0.1049, 95% CI = −0.3473 to 0.1376)"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/joint-pain/plain_english",
+   "now": "If your knees ache from arthritis, boswellia may take the edge off. Pain dropped about 1 to 2 points out of 10 more than on a dummy pill. Some people noticed it within a week, but give it 1 to 3 months. Most of the trials have ties to companies that sell it, so expect a bit less than the ads promise.",
+   "should_be": "If your knees ache from arthritis, boswellia may take the edge off. Pain dropped about 1 to 2 points out of 10 more than on a dummy pill. Some people noticed it within a week, but give it 1 to 3 months. Most of the trials have ties to companies that sell it, and failed ones may be missing, so the real gain could be smaller.",
+   "why": "F1. Tells visitors what the bias does to the size.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "39314013",
+     "doi": "10.1002/ptr.8336",
+     "quote": "A significant publication bias was found in both the WOMAC (p < 0.0001) and the VAS score (p < 0.0001) groups."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/diarrhea/dose",
+   "now": "250 mg of a lecithin form, or 1,200 mg of plain extract a day",
+   "should_be": "250 mg of a lecithin form twice a day, or 1,200 mg of plain extract a day",
+   "why": "F2. 'bid' means twice a day.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "35565826",
+     "doi": "10.3390/nu14091858",
+     "quote": "250 mg or placebo, bid for 5 days"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/diarrhea/groups[0]/finding",
+   "now": "250 mg a day of a lecithin form for 5 days also eased belly pain and nausea.",
+   "should_be": "250 mg of a lecithin form twice a day for 5 days also eased belly pain and nausea.",
+   "why": "F2.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "35565826",
+     "doi": "10.3390/nu14091858",
+     "quote": "250 mg or placebo, bid for 5 days"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows/diarrhea/sources[0]/funding_or_coi",
+   "now": null,
+   "should_be": "Three authors work for Indena, the maker of the product.",
+   "why": "F5.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "35565826",
+     "doi": "10.3390/nu14091858",
+     "quote": "R&D Department, Indena SpA, 20139 Milan, Italy."
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "where": "rows/joint-pain/sources[0]/funding_or_coi (and every other copy of Dubey 2024)",
+   "now": null,
+   "should_be": "All the authors work for Sundyota Numandis Probioceuticals, a company.",
+   "why": "F3.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "38365549",
+     "doi": "10.1016/j.explore.2024.02.001",
+     "quote": "Sundyota Numandis Probioceuticals Pvt. Ltd., Ahmedabad, Gujarat, India"
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "where": "rows/blood-glucose/effect and grade",
+   "now": "mixed, C",
+   "should_be": "too_little_research, D",
+   "why": "F4. Two small trials with no clear answer. The lead should check it against the other two-trial splits first.",
+   "kind": "grade",
+   "evidence": [
+    {
+     "pmid": "25276202",
+     "doi": null,
+     "quote": "The Olibanum gum resin lowered the FBS, HbA1c, Insulin, Chol, LDL and TG levels significantly"
+    },
+    {
+     "pmid": "29774768",
+     "doi": "10.1177/2515690X18772728",
+     "quote": "had no better glucose and lipid-lowering effect than placebo in diabetic patients"
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "where": "rows/cognition/studies and participants",
+   "now": "6, 375",
+   "should_be": "7, 433",
+   "why": "F6. Missing trial: 3 beat placebo, 2 split, 2 didn't.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "41037121",
+     "doi": "10.1007/s10787-025-01950-4",
+     "quote": "MoCA scores showed a slight but non-significant improvement in the treatment group, while no improvement was observed in the placebo group."
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "where": "safety/talk_to_clinician_first",
+   "now": "Pregnant or trying: skip the supplements. A safety review says high doses of the resin may cause a miscarriage. Breastfeeding: we found no safety trials, so ask first. Also ask first if you take a blood thinner, have surgery coming up, or have had low sodium or seizures. Asthma, Crohn's disease or rheumatoid arthritis: never swap your medicine for it.",
+   "should_be": "Pregnant or trying: skip the supplements. We found no trials of these extracts in pregnancy, and a safety review says high doses of frankincense resin may cause a miscarriage. Breastfeeding: we found no safety trials, so ask first. Also ask first if you take a blood thinner, have surgery coming up, or have had low sodium or seizures. Asthma, Crohn's disease or rheumatoid arthritis: never swap your medicine for it.",
+   "why": "F8. The source is about high doses of another species' resin, and calls moderate amounts not harmful.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "29137614",
+     "doi": "10.1186/s12906-017-1995-6",
+     "quote": "Not harmful to human mother or fetus in moderate doses for mild ailments"
+    },
+    {
+     "pmid": "29137614",
+     "doi": "10.1186/s12906-017-1995-6",
+     "quote": "Its resin in high doses is an emmenagogue and may induce abortion"
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "where": "safety/side_effects",
+   "now": "Usually mild: an upset stomach, nausea, diarrhea, stomach acid, a headache or a skin rash. In trials, side effects were about as common as on placebo. Serious problems are rare but have been reported. One woman of 38 had a seizure from very low sodium after 3 weeks on 1,000 mg a day. She recovered after stopping, and her doctors suspect boswellia. She'd also had a COVID-19 vaccine 4 weeks before, so nobody can be sure. Stop and call 911 for a seizure or if someone is very drowsy and hard to wake. Stop and see a doctor for new weakness with nausea, or a rash.",
+   "should_be": "Usually mild: an upset stomach, nausea, diarrhea, stomach acid, a headache or a skin rash. In trials, side effects were about as common as on placebo. Serious problems are rare but have been reported. One woman of 38 had a seizure from very low sodium after 3 weeks on 1,000 mg a day. She recovered after hospital treatment and stopping it, and her doctors suspect boswellia. She'd also had a COVID-19 vaccine 4 weeks before, so nobody can be sure. Stop and call 911 for a seizure or if someone is very drowsy and hard to wake. Stop and see a doctor for new weakness with nausea, or a rash.",
+   "why": "F13.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "38922237",
+     "doi": "10.62675/2965-2774.20240049-en",
+     "quote": "she was admitted to the intensive care unit because of a first, unprovoked generalized tonic-clonic seizure"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "SAFETY: low sodium with a seizure rests on one case (PMID 38922237). It also came 4 weeks after a COVID vaccine. PubMed search 'boswellia AND (hyponatremia OR SIADH)' gives only this record. Is the wording on the page right for a single case?",
+   "verdict": "settled",
+   "note": "The wording is fair for one case. Its own source calls boswellia the likely cause and the vaccine unlikely."
+  },
+  {
+   "line": "SAFETY: the warfarin warning rests on 2 'probable' reports (PMID 21274401), plus a third 'possible' one in a man taking several herbs (INR 8). We found no trial in people on any blood thinner.",
+   "verdict": "settled",
+   "note": "Both reports match the source. We found no other reports of bleeding."
+  },
+  {
+   "line": "SAFETY: pregnancy. The miscarriage line comes from a table in one review (PMID 29137614) about Boswellia sacra resin. The same table calls moderate amounts not harmful. No trial of an extract in pregnancy was found.",
+   "verdict": "matters",
+   "note": "The advice is right, but the reason needs the wording in c9."
+  },
+  {
+   "line": "SAFETY: breastfeeding. No study found, and the official US pages couldn't be opened here (www.nccih.nih.gov, medlineplus.gov).",
+   "verdict": "accept",
+   "note": "We found no study either, and the official pages can't be opened here."
+  },
+  {
+   "line": "SAFETY: a review of side effects (DOI 10.18502/tim.v10i3.19766, abstract only) lists one case of lung inflammation from an allergy to boswellia. We didn't find the original report, so it isn't on the page.",
+   "verdict": "accept",
+   "note": "A single case we can't trace. Fine to leave off."
+  },
+  {
+   "line": "SAFETY: people with brain tumors use 4,000 mg or more a day for brain swelling (PMID 39993542). That's medical use and isn't covered on the page. Add a line telling them to ask their team?",
+   "verdict": "accept",
+   "note": "Medical use, outside this page. Fine to leave off."
+  },
+  {
+   "line": "Physical Function: the pooled gain (10.7 of 100) sits right on the line between small and moderate. The grade is B either way.",
+   "verdict": "accept",
+   "note": "Small is the cautious call. The letter is B either way."
+  },
+  {
+   "line": "Joint Pain and Physical Function: 5 of the 11 trials (Kimmatkar, Karlapudi, Kumar, Jayaram, and the X-ray result in Majeed 2019) rest on abstracts or lack numbers. In Sengupta 2010, movement clearly beat placebo for Aflapin but not for 5-Loxin.",
+   "verdict": "accept",
+   "note": "Pain holds. For movement, the Sengupta trials are better marked split (F9). The grade doesn't change."
+  },
+  {
+   "line": "Joint Pain: Nirvanashetty 2026 has an erratum (PMID 43172319) fixing swapped labels in one table. The corrected table still favors boswellia. Its placebo group ended with far more pain than in other trials.",
+   "verdict": "settled",
+   "note": "The erratum swaps labels only. The conclusion stands."
+  },
+  {
+   "line": "Cognition: Karima 2023 used a product with the extract as 'main ingredient'. The abstract doesn't say what else is in it.",
+   "verdict": "accept",
+   "note": "It is a branded capsule with the extract as its main ingredient. Keep the note."
+  },
+  {
+   "line": "Asthma Symptoms: a stricter reader would give this a D (too little research), since one trial is weak and the other had no placebo.",
+   "verdict": "accept",
+   "note": "C follows the rules: 2 trials, both in favor, serious concerns."
+  },
+  {
+   "line": "Inflammation: a 2017 dissertation in rheumatoid arthritis (OpenAlex W2785855678) also measured CRP and isn't counted.",
+   "verdict": "accept",
+   "note": "It would only add one more trial to a row that is already mixed."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://medlineplus.gov/druginfo/natural/63.html",
+   "would_settle": "Official US wording on pregnancy, breastfeeding and drug interactions",
+   "matters": false
+  },
+  {
+   "url": "https://www.nccih.nih.gov/health/boswellia",
+   "would_settle": "Same",
+   "matters": false
+  },
+  {
+   "url": "https://www.mskcc.org",
+   "would_settle": "Its list of drug interactions",
+   "matters": false
+  },
+  {
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK548537/",
+   "would_settle": "Whether LiverTox lists boswellia as a liver risk",
+   "matters": true
+  }
+ ],
+ "grades": "Nine of 10 letters follow from RUBRIC.md. Blood Glucose should be a D by the letter of the rules. Joint Pain stays B, moderate, at the edge once missing trials are weighed. Rheumatoid arthritis is handled the way the rubric asks: inside the knee arthritis row as its own group, and not counted."
+}

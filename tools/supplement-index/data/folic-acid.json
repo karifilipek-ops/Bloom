@@ -1,0 +1,3086 @@
+{
+ "slug": "folic-acid",
+ "name": "Folic Acid (Vitamin B9)",
+ "updated": "2026-12-31",
+ "rubric": "1.4",
+ "status": "draft",
+ "one_liner": "If you could get pregnant, take it: 400 to 800 mcg a day prevents most cases of spina bifida. For your heart, mood or memory, there's little reason to buy it.",
+ "rows": [
+  {
+   "id": "birth-defects",
+   "claim": "Birth Defects",
+   "type": "benefit",
+   "applies_to": "Women who could become pregnant",
+   "effect": "large",
+   "direction": "improves",
+   "studies": 3,
+   "studies_basis": "Hand count of the randomized trials that tested folic acid by itself, or in a way that separates it from other vitamins. A Cochrane review pools five trials, but in some of them folic acid came inside a multivitamin.",
+   "participants": 2282,
+   "consistency": "high",
+   "quality": "good",
+   "grade": "B",
+   "grade_override": "Rules give C (fewer than 4 trials of folic acid by itself). Raised one letter to B: the main trial was large, blinded and stopped early for benefit, five pooled trials with multivitamin arms agree (RR 0.31, rated high quality by Cochrane), and 400 mcg alone cut rates in about 248,000 Chinese women. New placebo trials would be unethical. Matches the Multivitamin page.",
+   "grade_reason": "The biggest and best trial was stopped early because folic acid worked so well, and a huge program in China saw the same thing. It isn't an A because only three trials tested folic acid by itself, and no more are likely, since withholding it would now be wrong.",
+   "safety_label": null,
+   "effect_number": "Folic acid, women with an earlier affected pregnancy: RR 0.28 (95% CI 0.12 to 0.71), 1,195 completed pregnancies (MRC 1991). Five trials, alone or in a multivitamin: RR 0.31 (0.17 to 0.58). China, 400 mcg alone: 4.8 down to 1.0 per 1,000 in the north and 1.0 to 0.6 per 1,000 in the south.",
+   "real_life": "In the biggest trial there were 6 affected pregnancies with folic acid and 21 without, out of 1,195. In northern China, where these defects were common, the rate fell from about 5 in 1,000 pregnancies to 1 in 1,000.",
+   "groups": [
+    {
+     "group": "No earlier affected pregnancy",
+     "finding": "400 mcg a day by itself lowered the rate in both high-risk and low-risk parts of China."
+    },
+    {
+     "group": "An earlier affected pregnancy",
+     "finding": "The proof is strongest here. The trials used about 0.4 to 4 mg a day. The higher dose needs a doctor."
+    },
+    {
+     "group": "4 mg against 0.4 mg",
+     "finding": "In 1,060 Italian women, ten times the dose didn't clearly mean fewer birth defects: 3.5% against 4.4%."
+    },
+    {
+     "group": "Cleft lip, heart and other defects",
+     "finding": "No clear effect in the pooled trials."
+    }
+   ],
+   "dose": "0.4 to 4 mg a day. 4 mg was used after an earlier affected pregnancy, on a doctor's advice.",
+   "duration": "From before pregnancy through the first weeks or months",
+   "plain_english": "This is the reason to take folic acid. It prevents most cases of spina bifida and similar defects of the brain and spine. It has to be in your body before you know you're pregnant, so official advice is 400 to 800 mcg a day for anyone who could become pregnant, starting at least a month before trying.",
+   "sources": [
+    {
+     "pmid": "1677062",
+     "doi": null,
+     "title": "Prevention of neural tube defects: results of the Medical Research Council Vitamin Study. MRC Vitamin Study Research Group",
+     "first_author": "",
+     "year": 1991,
+     "journal": "Lancet",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Folic acid supplementation starting before pregnancy can now be firmly recommended for all women who have had an affected pregnancy",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26662928",
+     "doi": "10.1002/14651858.CD007950.pub3",
+     "title": "Effects and safety of periconceptional oral folate supplementation for preventing birth defects",
+     "first_author": "De-Regil",
+     "year": 2015,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Folic acid, alone or in combination with vitamins and minerals, prevents NTDs, but does not have a clear effect on other birth defects.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10559448",
+     "doi": "10.1056/nejm199911113412001",
+     "title": "Prevention of neural-tube defects with folic acid in China. China-U.S. Collaborative Project for Neural Tube Defect Prevention",
+     "first_author": "Berry",
+     "year": 1999,
+     "journal": "N Engl J Med",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Periconceptional intake of 400 microg of folic acid daily can reduce the risk of neural-tube defects in areas with high rates of these defects and in areas with low rates.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "6786536",
+     "doi": "10.1136/bmj.282.6275.1509",
+     "title": "Double-blind randomised controlled trial of folate treatment before conception to prevent recurrence of neural-tube defects",
+     "first_author": "Laurence",
+     "year": 1981,
+     "journal": "Br Med J (Clin Res Ed)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no recurrences among the compliant mothers but two among the non-compliers and four among the women in the placebo group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "1489222",
+     "doi": "10.1136/adc.67.12.1442",
+     "title": "A randomised trial of low dose folic acid to prevent neural tube defects. The Irish Vitamin Study Group",
+     "first_author": "Kirke",
+     "year": 1992,
+     "journal": "Arch Dis Child",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was one NTD recurrence in the 89 infants/fetuses of women in the multivitamin group and no recurrence in the 172 infants/fetuses of women in the folic acid groups",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37526713",
+     "doi": "10.1001/jama.2023.12876",
+     "title": "Folic Acid Supplementation to Prevent Neural Tube Defects: US Preventive Services Task Force Reaffirmation Recommendation Statement",
+     "first_author": "US Preventive Services Task Force",
+     "year": 2023,
+     "journal": "JAMA",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "The USPSTF recommends that all persons planning to or who could become pregnant take a daily supplement containing 0.4 to 0.8 mg (400 to 800 μg) of folic acid.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34959975",
+     "doi": "10.3390/nu13124422",
+     "title": "Efficacy of 4.0 mg versus 0.4 mg Folic Acid Supplementation on the Reproductive Outcomes: A Randomized Controlled Trial",
+     "first_author": "Bortolus",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "FA 4.0 mg supplementation was not associated with different occurrence of CMs, compared to FA 0.4 mg supplementation.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The two smaller trials were too small to be sure. In the Welsh one, all the clear benefit was in women who actually took the tablets. The Irish one stopped before it had enough women.",
+   "counter_sources": [
+    {
+     "pmid": "1489222",
+     "doi": "10.1136/adc.67.12.1442",
+     "title": "A randomised trial of low dose folic acid to prevent neural tube defects. The Irish Vitamin Study Group",
+     "first_author": "Kirke",
+     "year": 1992,
+     "journal": "Arch Dis Child",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was one NTD recurrence in the 89 infants/fetuses of women in the multivitamin group and no recurrence in the 172 infants/fetuses of women in the folic acid groups",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "1677062",
+     "who": "MRC Vitamin Study 1991",
+     "result": "benefit"
+    },
+    {
+     "pmid": "6786536",
+     "who": "Laurence 1981",
+     "result": "none"
+    },
+    {
+     "pmid": "1489222",
+     "who": "Kirke 1992",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "folate-levels",
+   "claim": "Folate Levels",
+   "type": "benefit",
+   "applies_to": "A blood test, not a health benefit",
+   "effect": "large",
+   "direction": "improves",
+   "studies": 23,
+   "studies_basis": "A 2026 review of folic acid by itself in adults with high homocysteine: 23 trials measured blood folate. A separate 2014 review of 19 trials in healthy adults agrees.",
+   "participants": 19946,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "A",
+   "grade_override": null,
+   "grade_reason": "Every review finds a clear rise. How big it is varies a lot between trials, and many trials were loosely run, but the direction isn't in doubt. This grade is about the blood test, not about how you feel.",
+   "safety_label": null,
+   "effect_number": "SMD 1.61 (95% CI 1.30 to 1.93), 23 trials, 19,946 people. Healthy adults: doubling the dose, up to 400 mcg a day, raised serum folate 63% and red cell folate 31%. FACIT, 800 mcg for 3 years: serum folate up 576%.",
+   "real_life": "In one Dutch trial, 800 mcg a day for 3 years raised folate in the blood almost sevenfold. In healthy adults, taking more than 400 mcg didn't add much in any predictable way.",
+   "groups": [
+    {
+     "group": "Folic acid or methylfolate",
+     "finding": "Matched doses raised folate inside red blood cells about equally in 110 pregnant women."
+    },
+    {
+     "group": "Before a pregnancy",
+     "finding": "In 198 German women taking a multivitamin, 800 mcg reached a protective level faster than 400 mcg."
+    }
+   ],
+   "dose": "200 mcg to 15 mg a day",
+   "duration": "Weeks to 3 years",
+   "plain_english": "If your folate is low, this fixes it, and cheap folic acid does the job. A higher number on the test isn't a benefit by itself. It matters most before and early in pregnancy, or if a doctor has told you that you're short.",
+   "sources": [
+    {
+     "pmid": "42231372",
+     "doi": "10.1186/s40795-026-01343-y",
+     "title": "Efficacy and safety of folic acid on homocysteine and cardiovascular surrogate biomarkers in hyperhomocysteinemia: a systematic review and meta-analysis of RCTs",
+     "first_author": "Long",
+     "year": 2026,
+     "journal": "BMC Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Folate concentrations increased (SMD = 1.61; 95% CI 1.30-1.93).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24225357",
+     "doi": "10.3945/ajcn.113.062752",
+     "title": "Biomarker responses to folic acid intervention in healthy adults: a meta-analysis of randomized controlled trials",
+     "first_author": "Duffy",
+     "year": 2014,
+     "journal": "Am J Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Folate biomarkers (serum/plasma and red blood cell folate) increased in response to folic acid in a dose-response manner only up to an intake of 400 μg/d.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17240287",
+     "doi": "10.1016/s0140-6736(07)60109-3",
+     "title": "Effect of 3-year folic acid supplementation on cognitive function in older adults in the FACIT trial: a randomised, double blind, controlled trial",
+     "first_author": "Durga",
+     "year": 2007,
+     "journal": "Lancet",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Serum folate concentrations increased by 576% (95% CI 539 to 614)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42716224",
+     "doi": "10.1016/j.clnesp.2026.105107",
+     "title": "Comparative bioavailability of 5-methyltetrahydrofolate and folic acid in pregnant women: A randomized controlled trial",
+     "first_author": "Ernawati",
+     "year": 2026,
+     "journal": "Clin Nutr ESPEN",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Both interventions significantly increased RBC folate (FA: +262.00 ng/mL [IQR: 245.50]; 5-MTHF: +244.50 ng/mL [IQR: 233.50]; p = 0.714)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28447203",
+     "doi": "10.1007/s00394-017-1461-8",
+     "title": "The effectiveness of daily supplementation with 400 or 800 µg/day folate in reaching protective red blood folate concentrations in non-pregnant women: a randomized trial",
+     "first_author": "Obeid",
+     "year": 2018,
+     "journal": "Eur J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Women with low RBC-folate were unlikely to achieve desirable levels within 4-8 weeks, unless they receive 800 µg/day.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Raising the number isn't the same as helping: in 20,702 Chinese adults it did nothing for heart attacks or deaths. The reviewers rated the certainty as low because many trials were loosely run.",
+   "counter_sources": [
+    {
+     "pmid": "25771069",
+     "doi": "10.1001/jama.2015.2274",
+     "title": "Efficacy of folic acid therapy in primary prevention of stroke among adults with hypertension in China: the CSPPT randomized clinical trial",
+     "first_author": "Huo",
+     "year": 2015,
+     "journal": "JAMA",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The risks of hemorrhagic stroke (HR, 0.93; 95% CI, 0.65-1.34), MI (HR, 1.04; 95% CI, 0.60-1.82), and all-cause deaths (HR, 0.94; 95% CI, 0.81-1.10) did not differ significantly between the 2 treatment groups.",
+     "funding_or_coi": null
+    }
+   ],
+   "studies_min": true
+  },
+  {
+   "id": "homocysteine",
+   "claim": "Homocysteine",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 36,
+   "studies_basis": "A 2026 review of 36 trials of folic acid by itself in adults with high homocysteine. The size of the drop comes from an older review that used the original data from 25 trials, some of them also with B12 or B6.",
+   "participants": 21727,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "It goes down in review after review. It isn't an A because the drop is modest at normal doses, and small, loosely run trials probably make it look bigger than it is.",
+   "safety_label": null,
+   "effect_number": "From a starting level of 12 µmol/L: 20% lower at 0.4 mg a day (95% CI 17 to 22), 23% at 0.8 mg (21 to 26), 25% at 5 mg (22 to 28), which is about 2.4 to 3.0 µmol/L (HLTC 2005, 25 trials). Folic acid alone: SMD -0.99 (-1.15 to -0.83), I2 90%, 36 trials (Long 2026).",
+   "real_life": "If you start at 12, a typical level, 400 mcg a day takes off about 2.4 points. You won't feel it.",
+   "groups": [
+    {
+     "group": "Bigger doses",
+     "finding": "They barely add anything. In 2,163 Chinese adults the effect leveled off above 1.2 mg a day."
+    },
+    {
+     "group": "High starting level or low folate",
+     "finding": "Expect a bigger drop."
+    },
+    {
+     "group": "Methylfolate",
+     "finding": "In 144 women it lowered homocysteine about as much as folic acid, not more."
+    },
+    {
+     "group": "Adding B12",
+     "finding": "Takes off about another 7%. B6 adds nothing clear."
+    }
+   ],
+   "dose": "200 mcg to 15 mg a day",
+   "duration": "4 weeks to 3 years",
+   "plain_english": "Homocysteine is something in your blood that's linked to heart disease when it runs high. Folic acid lowers it, and 400 to 800 mcg gets you almost all the way. But a better number hasn't meant fewer heart attacks, so don't take it as proof that your heart is safer.",
+   "sources": [
+    {
+     "pmid": "42231372",
+     "doi": "10.1186/s40795-026-01343-y",
+     "title": "Efficacy and safety of folic acid on homocysteine and cardiovascular surrogate biomarkers in hyperhomocysteinemia: a systematic review and meta-analysis of RCTs",
+     "first_author": "Long",
+     "year": 2026,
+     "journal": "BMC Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Folic acid supplementation was associated with dose-dependent reductions in tHcy levels",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16210710",
+     "doi": "10.1093/ajcn/82.4.806",
+     "title": "Dose-dependent effects of folic acid on blood concentrations of homocysteine: a meta-analysis of the randomized trials",
+     "first_author": "Homocysteine Lowering Trialists' Collaboration",
+     "year": 2005,
+     "journal": "Am J Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "daily doses of 0.2, 0.4, 0.8, 2.0, and 5.0 mg folic acid were associated with reductions in homocysteine of 13% (95% CI: 10%, 16%), 20% (17%, 22%), 23% (21%, 26%), 23% (20%, 26%), and 25% (22%, 28%), respectively.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38478042",
+     "doi": "10.1007/s00394-024-03344-8",
+     "title": "Optimal folic acid dosage in lowering homocysteine: Precision Folic Acid Trial to lower homocysteine (PFAT-Hcy)",
+     "first_author": "Huang",
+     "year": 2024,
+     "journal": "Eur J Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the efficacy of FA in lowering tHcy reaches a plateau if the daily dosage exceeds 1.2 mg, and only has a small gain by increasing the dosage from 0.8 to 1.2 mg.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "14985224",
+     "doi": "10.1093/ajcn/79.3.473",
+     "title": "Supplementation with [6S]-5-methyltetrahydrofolate or folic acid equally reduces plasma total homocysteine concentrations in healthy women",
+     "first_author": "Lamers",
+     "year": 2004,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "[6S]-5-MTHF was shown to be an adequate alternative to folic acid in reducing tHcy concentrations.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The argument is about whether lowering it matters. In 593 heart patients, folic acid cut homocysteine by 18% and they had just as many heart problems.",
+   "counter_sources": [
+    {
+     "pmid": "12821232",
+     "doi": "10.1016/s0735-1097(03)00485-6",
+     "title": "Secondary prevention with folic acid: effects on clinical outcomes",
+     "first_author": "Liem",
+     "year": 2003,
+     "journal": "J Am Coll Cardiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Homocysteine might therefore merely be a modifiable marker of disease.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42231372",
+     "doi": "10.1186/s40795-026-01343-y",
+     "title": "Efficacy and safety of folic acid on homocysteine and cardiovascular surrogate biomarkers in hyperhomocysteinemia: a systematic review and meta-analysis of RCTs",
+     "first_author": "Long",
+     "year": 2026,
+     "journal": "BMC Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "no conclusions can be drawn regarding the reduction of clinical cardiovascular events based on the current evidence.",
+     "funding_or_coi": null
+    }
+   ],
+   "studies_min": true
+  },
+  {
+   "id": "stroke",
+   "claim": "Stroke",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 5,
+   "studies_basis": "The five trials that gave folic acid without other B vitamins and counted strokes, as pooled in a 2016 review. One Chinese trial supplies most of the people.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Almost all of the benefit comes from one large Chinese trial in people with high blood pressure who got little folate from food. The smaller trials of folic acid alone didn't show it, and it disappears where flour is fortified.",
+   "safety_label": null,
+   "effect_number": "Folic acid without B6 or B12, 5 trials: RR 0.79 (95% CI 0.69 to 0.92). CSPPT, China, 20,702 people: HR 0.79 (0.68 to 0.93). All folic acid trials, with or without other B vitamins, 21 trials: RR 0.90 (0.83 to 0.98); 0.83 (0.75 to 0.93) with little or no fortified grain and 1.04 with it.",
+   "real_life": "In China, 27 in 1,000 people had a stroke over 4.5 years with folic acid added to their blood pressure pill, against 34 in 1,000 without it.",
+   "groups": [
+    {
+     "group": "Places without folic acid in flour",
+     "finding": "This is where the benefit is. In a 2024 review, first strokes were about 22% less common."
+    },
+    {
+     "group": "The US and other places with fortified flour",
+     "finding": "No drop. You already get folic acid from bread and cereal."
+    },
+    {
+     "group": "People who already had a stroke or heart attack",
+     "finding": "The benefit was much smaller and not clear."
+    }
+   ],
+   "dose": "0.5 to 15 mg a day, and 0.8 mg in the trial that worked",
+   "duration": "1 to 7 years",
+   "plain_english": "If you live in the US, don't take folic acid to prevent a stroke: flour there already has it added, and trials in countries like that found no benefit. Where flour isn't fortified it may help, mostly if you have high blood pressure. Treating the blood pressure itself matters far more.",
+   "sources": [
+    {
+     "pmid": "25771069",
+     "doi": "10.1001/jama.2015.2274",
+     "title": "Efficacy of folic acid therapy in primary prevention of stroke among adults with hypertension in China: the CSPPT randomized clinical trial",
+     "first_author": "Huo",
+     "year": 2015,
+     "journal": "JAMA",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the enalapril-folic acid group had a significant risk reduction in first stroke (2.7% of participants in the enalapril-folic acid group vs 3.4% in the enalapril alone group; hazard ratio [HR], 0.79; 95% CI, 0.68-0.93)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27528407",
+     "doi": "10.1161/jaha.116.003768",
+     "title": "Folic Acid Supplementation and the Risk of Cardiovascular Diseases: A Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Li",
+     "year": 2016,
+     "journal": "J Am Heart Assoc",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Our meta-analysis indicated a 10% lower risk of stroke and a 4% lower risk of overall CVD with folic acid supplementation.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38824900",
+     "doi": "10.1016/j.clnu.2024.05.034",
+     "title": "Folic acid supplementation for stroke prevention: A systematic review and meta-analysis of 21 randomized clinical trials worldwide",
+     "first_author": "Zhang",
+     "year": 2024,
+     "journal": "Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "folic acid efficacy was greater in areas without fortified grain or with partially-fortified grain (RR = 0.83, 95% CI 0.75 to 0.93; RR = 1.04 in areas with grain fortification, P-interaction = 0.003).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39155933",
+     "doi": "10.3389/fnut.2024.1288417",
+     "title": "Folic acid for the primary prevention of stroke: a systematic review and meta-analysis",
+     "first_author": "Yang",
+     "year": 2024,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "folic acid supplementation is effective in stroke primary prevention only in areas without grain fortification.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Pooling 12 trials of people who had never had a stroke, a 2024 review found no clear drop overall. In North and South America there was none at all.",
+   "counter_sources": [
+    {
+     "pmid": "39155933",
+     "doi": "10.3389/fnut.2024.1288417",
+     "title": "Folic acid for the primary prevention of stroke: a systematic review and meta-analysis",
+     "first_author": "Yang",
+     "year": 2024,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "folic acid supplementation was not associated with the stroke primary prevention (RR:0.92; 95% CI: 0.80-1.05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28404799",
+     "doi": "10.1212/wnl.0000000000003909",
+     "title": "Meta-analysis of folic acid efficacy trials in stroke prevention: Insight into effect modifiers",
+     "first_author": "Zhao",
+     "year": 2017,
+     "journal": "Neurology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "compared to high folate regions (7 trials, n = 14,655; America, 1.05, 0.90-1.23)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "heart-disease",
+   "claim": "Heart Disease",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 7,
+   "studies_basis": "The seven trials that gave folic acid without other B vitamins and counted coronary heart disease, such as heart attacks, as pooled in a 2016 review. The Vitamin B Complex page covers the trials that added B6 and B12.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Lowering homocysteine was supposed to protect the heart, and it didn't. Neither the big Chinese trial nor the smaller ones in heart and kidney patients found fewer heart attacks.",
+   "safety_label": null,
+   "effect_number": "Coronary heart disease, folic acid without B6 or B12, 7 trials: RR 1.13 (95% CI 0.98 to 1.31). Heart attack in CSPPT: HR 1.04 (0.60 to 1.82). Heart disease and stroke counted together, 8 trials: RR 0.90 (0.82 to 0.99).",
+   "real_life": "In 593 people with heart disease, about 10 in 100 had another heart or artery event over 2 years, with folic acid or without it.",
+   "groups": [
+    {
+     "group": "Heart disease and stroke counted together",
+     "finding": "About 10% lower in the pooled trials, but that comes from fewer strokes in China, not fewer heart attacks."
+    },
+    {
+     "group": "Kidney failure",
+     "finding": "Two placebo trials, in 315 and 186 people, found no fewer heart problems at 10 mg three times a week or 15 mg a day."
+    },
+    {
+     "group": "After a stent",
+     "finding": "In 200 people, 1 mg a day didn't stop the artery from narrowing again."
+    }
+   ],
+   "dose": "0.5 to 15 mg a day",
+   "duration": "3 months to 7 years",
+   "plain_english": "Don't take folic acid for your heart. It lowers homocysteine, but people who took it had just as many heart attacks. Some trials do show fewer strokes, which is a separate question.",
+   "sources": [
+    {
+     "pmid": "27528407",
+     "doi": "10.1161/jaha.116.003768",
+     "title": "Folic Acid Supplementation and the Risk of Cardiovascular Diseases: A Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Li",
+     "year": 2016,
+     "journal": "J Am Heart Assoc",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Folic acid supplementation had no significant effect on risk of coronary heart disease.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25771069",
+     "doi": "10.1001/jama.2015.2274",
+     "title": "Efficacy of folic acid therapy in primary prevention of stroke among adults with hypertension in China: the CSPPT randomized clinical trial",
+     "first_author": "Huo",
+     "year": 2015,
+     "journal": "JAMA",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "MI (HR, 1.04; 95% CI, 0.60-1.82)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12821232",
+     "doi": "10.1016/s0735-1097(03)00485-6",
+     "title": "Secondary prevention with folic acid: effects on clinical outcomes",
+     "first_author": "Liem",
+     "year": 2003,
+     "journal": "J Am Coll Cardiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "folic acid does not seem to reduce clinical end points in patients with stable coronary artery disease (CAD) while on statin treatment.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "14975544",
+     "doi": "10.1016/j.ijcard.2003.02.001",
+     "title": "Efficacy of folic acid when added to statin therapy in patients with hypercholesterolemia following acute myocardial infarction: a randomised pilot trial",
+     "first_author": "Liem",
+     "year": 2004,
+     "journal": "Int J Cardiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "folic acid did not demonstrate any beneficial additive effects on cardiovascular mortality or morbidity in post-MI patients with hypercholesterolemia",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16545638",
+     "doi": "10.1016/j.jacc.2005.10.064",
+     "title": "Cardiovascular morbidity and mortality in the Atherosclerosis and Folic Acid Supplementation Trial (ASFAST) in chronic renal failure: a multicenter, randomized, controlled trial",
+     "first_author": "Zoungas",
+     "year": 2006,
+     "journal": "J Am Coll Cardiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "High-dose folic acid does not slow atheroma progression or improve cardiovascular morbidity or mortal",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17403173",
+     "doi": "10.1111/j.1542-4758.2007.00171.x",
+     "title": "Uremic hyperhomocysteinemia: a randomized trial of folate treatment for the prevention of cardiovascular events",
+     "first_author": "Vianna",
+     "year": 2007,
+     "journal": "Hemodial Int",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "38 patients (folic acid group 17 vs. placebo group 21; p=0.47) died from cardiovascular disease.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16649350",
+     "doi": null,
+     "title": "Efficacy of folic acid therapy for prevention of in-stent restenosis: a randomized clinical trial",
+     "first_author": "Namazi",
+     "year": 2006,
+     "journal": "Arch Iran Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Treatment with folic acid does not decrease the rate of restenosis",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2025 review found 18% fewer heart and artery problems overall with folic acid alone, strokes included. In 51 heart transplant patients, a year of high-dose methylfolate went with better survival 7 years later, but that's one tiny trial.",
+   "counter_sources": [
+    {
+     "pmid": "41194300",
+     "doi": "10.1186/s40795-025-01178-z",
+     "title": "Efficacy of folic acid supplementation in the prevention of cardiovascular disease - a systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Ghattas Hasbun",
+     "year": 2025,
+     "journal": "BMC Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The group receiving folic acid alone showed statistically significant results with no heterogeneity (RR: 0.82, 95% CI: 0.73 to 0.91, I²=0%).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18431235",
+     "doi": "10.1097/tp.0b013e31816b2602",
+     "title": "Long-term effect of folic acid therapy in heart transplant recipients: follow-up analysis of a randomized study",
+     "first_author": "Potena",
+     "year": 2008,
+     "journal": "Transplantation",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Estimated 7-year survival was better in recipients randomized to folate (88%+/-6% vs. 61%+/-9%, P=0.04).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "cognition",
+   "claim": "Cognition",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 14,
+   "studies_basis": "Hand count of trials that compared folic acid by itself with placebo or no folic acid on tests of memory or thinking. Seven found a benefit, two were split and five found none. Two trials that were later retracted are left out.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "A good 3-year Dutch trial and several Chinese trials found gains. But most short trials and two pooled reviews found nothing clear, and some of the Chinese trials had no dummy pill.",
+   "safety_label": null,
+   "effect_number": "FACIT, 818 adults, 3 years: memory +0.132 (95% CI 0.032 to 0.233) and speed +0.087 (0.016 to 0.158) in standard units. Small vessel disease, 220 people, 6 months: +1.27 points on a 30-point test (0.52 to 2.03). Pooled memory, 9 trials: SMD 0.12 (-0.17 to 0.40), which includes one retracted trial. Pooled thinking, 9 trials with or without other B vitamins: 0.01 (-0.08 to 0.10).",
+   "real_life": "In people whose thinking was already affected by small vessel disease in the brain, 6 months of folic acid was worth about 1 extra point on a 30-point test.",
+   "groups": [
+    {
+     "group": "Adults 50 to 70 with high homocysteine",
+     "finding": "Memory and thinking speed held up slightly better over 3 years on 800 mcg a day, in a country without fortified flour."
+    },
+    {
+     "group": "Mild memory problems",
+     "finding": "Three of five Chinese trials found small gains with 400 to 800 mcg a day."
+    },
+    {
+     "group": "Alzheimer's disease",
+     "finding": "Mixed. One open trial saw slightly better scores. A small blinded one saw no change on the main test."
+    },
+    {
+     "group": "Healthy people",
+     "finding": "Four or five weeks did little or nothing."
+    },
+    {
+     "group": "People low in omega-3",
+     "finding": "They gained the most in the Dutch trial."
+    }
+   ],
+   "dose": "400 mcg to 15 mg a day, mostly 400 to 800 mcg",
+   "duration": "4 weeks to 3 years",
+   "plain_english": "It might help a little if you're older, your homocysteine is high and your food isn't fortified. If you're young or already get enough folate, don't expect a sharper mind. Memory getting worse is a reason to see a doctor, not to buy a vitamin.",
+   "sources": [
+    {
+     "pmid": "17240287",
+     "doi": "10.1016/s0140-6736(07)60109-3",
+     "title": "Effect of 3-year folic acid supplementation on cognitive function in older adults in the FACIT trial: a randomised, double blind, controlled trial",
+     "first_author": "Durga",
+     "year": 2007,
+     "journal": "Lancet",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Folic acid supplementation for 3 years significantly improved domains of cognitive function that tend to decline with age.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40945966",
+     "doi": "10.1016/j.tjpad.2025.100369",
+     "title": "Folic acid supplementation improves cognitive function in participants with cerebral small vascular disease-related cognitive impairment: a randomized controlled trial",
+     "first_author": "Liu",
+     "year": 2026,
+     "journal": "J Prev Alzheimers Dis",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "FA improved cognitive outcomes in CSVD-CI",
+     "funding_or_coi": "One author group works at Beijing Silian Pharmaceutical. The authors report no conflicts."
+    },
+    {
+     "pmid": "26508298",
+     "doi": "10.1093/gerona/glv183",
+     "title": "Effects of 6-Month Folic Acid Supplementation on Cognitive Function and Blood Biomarkers in Mild Cognitive Impairment: A Randomized Controlled Trial in China",
+     "first_author": "Ma",
+     "year": 2016,
+     "journal": "J Gerontol A Biol Sci Med Sci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Folic acid supplementation improved Full Scale IQ (p = .031; effect size d = 0.168), Digit Span (p = .009; d = 0.176), and Block Design (p = .036; effect size d = 0.146) scores at 6 months",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32856190",
+     "doi": "10.1007/s00394-020-02373-3",
+     "title": "Effect of folic acid combined with docosahexaenoic acid intervention on mild cognitive impairment in elderly: a randomized double-blind, placebo-controlled trial",
+     "first_author": "Li",
+     "year": 2021,
+     "journal": "Eur J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Daily oral FA, DHA and their combined use for 6 months significantly improved the full-scale intelligence quotient (FSIQ)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38952108",
+     "doi": "10.1159/000540021",
+     "title": "Cognitive Benefits of Folic Acid, Docosahexaenoic Acid, and a Combination of Both Nutrients in Mild Cognitive Impairment: Possible Alterations through Mitochondrial Function and DNA Damage",
+     "first_author": "Li",
+     "year": 2024,
+     "journal": "Gerontology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Supplementation of FA and DHA, alone or combined, for 12 months can improve cognitive function in MCI participants",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27340344",
+     "doi": "10.1155/2016/5912146",
+     "title": "Folic Acid Supplementation Mitigates Alzheimer's Disease by Reducing Inflammation: A Randomized Controlled Trial",
+     "first_author": "Chen",
+     "year": 2016,
+     "journal": "Mediators Inflamm",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The mean MMSE was slightly increased in the intervention group compared to that in the control group (P < 0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33564824",
+     "doi": "10.1093/ajcn/nqaa373",
+     "title": "Positive effects of folic acid supplementation on cognitive aging are dependent on ω-3 fatty acid status: a post hoc analysis of the FACIT trial",
+     "first_author": "van Soest",
+     "year": 2021,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The treatment effect of folic acid was significantly larger in participants in the low compared to high ω-3 fatty acid tertile for global cognition",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two pooled reviews found no clear effect, and in 24 healthy older adults 4 weeks of 5 mg did nothing. In a trial of 240 people, folic acid worked clearly less well alone than with B12.",
+   "counter_sources": [
+    {
+     "pmid": "36518821",
+     "doi": "10.3389/fnagi.2022.966933",
+     "title": "Does folic acid supplementation have a positive effect on improving memory? A systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Akhgarjand",
+     "year": 2022,
+     "journal": "Front Aging Neurosci",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "folic acid supplementation did not significantly change memory score compared to placebo (SMD: 0.12; 95% CI: -0.17, 0.40",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20569758",
+     "doi": "10.1016/j.amjmed.2010.01.017",
+     "title": "Effect of folic acid, with or without other B vitamins, on cognitive decline: meta-analysis of randomized trials",
+     "first_author": "Wald",
+     "year": 2010,
+     "journal": "Am J Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Randomized trials show no effect of folic acid, with or without other B vitamins, on cognitive function within 3 years of the start of treatment.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16359741",
+     "doi": "10.1016/j.archger.2005.10.002",
+     "title": "Effects of folic acid supplementation on psychomotor performance and hemorheology in healthy elderly subjects",
+     "first_author": "Pathansali",
+     "year": 2006,
+     "journal": "Arch Gerontol Geriatr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Short-term folic acid supplementation does not enhance psychomotor performance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31345146",
+     "doi": "10.2174/1567205016666190725144629",
+     "title": "Effects of Folic Acid and Vitamin B12, Alone and in Combination on Cognitive Function and Inflammatory Factors in the Elderly with Mild Cognitive Impairment: A Single-blind Experimental Design",
+     "first_author": "Ma",
+     "year": 2019,
+     "journal": "Curr Alzheimer Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "folic acid and vitamin B12 supplementation was significantly more effective than folic acid alone for all endpoints.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39559875",
+     "doi": "10.14283/jpad.2024.165",
+     "title": "Effects of Vitamin D3 Combined with Folic Acid on Domain and Specific Cognitive Function among Patients with Mild Cognitive Impairment: A Randomized Clinical Trial",
+     "first_author": "Liu",
+     "year": 2024,
+     "journal": "J Prev Alzheimers Dis",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the adjusted Least Squares Means (LSM) differences between the FA+1600IU VD3 group and the placebo or FA group were 0.456 (95% CI -0.198 to 1.11; p=0.171)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17600848",
+     "doi": "10.1002/gps.1856",
+     "title": "A randomised double-blind placebo-controlled trial of folic acid supplementation of cholinesterase inhibitors in Alzheimer's disease",
+     "first_author": "Connelly",
+     "year": 2008,
+     "journal": "Int J Geriatr Psychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "but not change in MMSE scores",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12967058",
+     "doi": "10.1177/0891988703256052",
+     "title": "Folic acid supplementation in dementia: a preliminary report",
+     "first_author": "Sommer",
+     "year": 2003,
+     "journal": "J Geriatr Psychiatry Neurol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "there was a trend for the folate group to perform worse on two specific cognitive measures",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12042457",
+     "doi": "10.1093/jn/132.6.1345",
+     "title": "Short-term folate, vitamin B-12 or vitamin B-6 supplementation slightly affects memory performance but not mood in women of various ages",
+     "first_author": "Bryan",
+     "year": 2002,
+     "journal": "J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Supplementation had a significant positive effect on some measures of memory performance only, and no effect on mood.",
+     "funding_or_coi": null
+    }
+   ],
+   "studies_min": true,
+   "counted_trials": [
+    {
+     "pmid": "17240287",
+     "who": "Durga 2007 (FACIT)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26508298",
+     "who": "Ma 2016",
+     "result": "benefit"
+    },
+    {
+     "pmid": "32856190",
+     "who": "Li M 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "38952108",
+     "who": "Li M 2024",
+     "result": "benefit"
+    },
+    {
+     "pmid": "27340344",
+     "who": "Chen 2016",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40945966",
+     "who": "Liu Y 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "18653121",
+     "who": "Fioravanti 1998",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31345146",
+     "who": "Ma 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "39559875",
+     "who": "Liu W 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "17600848",
+     "who": "Connelly 2008",
+     "result": "split"
+    },
+    {
+     "pmid": "12967058",
+     "who": "Sommer 2003",
+     "result": "none"
+    },
+    {
+     "pmid": "16359741",
+     "who": "Pathansali 2006",
+     "result": "none"
+    },
+    {
+     "pmid": "12042457",
+     "who": "Bryan 2002",
+     "result": "split"
+    },
+    {
+     "pmid": "23848107",
+     "who": "Loria-Kohen 2013",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "depression-symptoms",
+   "claim": "Depression Symptoms",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 11,
+   "studies_basis": "Hand count of trials that compared folic acid or methylfolate with placebo or no folate on depression, nearly all added to a prescription medicine. Five found a benefit and six didn't.",
+   "participants": 1335,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "The trials disagree. Small ones look good, but the biggest and best-run one, in 475 people taking antidepressants, found nothing. High-dose methylfolate won one trial after a lower dose lost the one before it.",
+   "safety_label": null,
+   "effect_number": "Added to an antidepressant, 5 trials: 2.16 points lower on the Hamilton scale (95% CI 0.69 to 3.62). Methylfolate, 4 studies: SMD -0.38 (-0.59 to -0.17). FolATED, 475 people, 5 mg for 12 weeks: no gain on any measure.",
+   "real_life": "Where it helped, the gain was about 2 points on a common depression scale, less than most people would notice. In the largest trial there was none.",
+   "groups": [
+    {
+     "group": "Folic acid with an antidepressant",
+     "finding": "Two small trials with fluoxetine found better scores, in one of them only in women. The largest trial, at 5 mg a day, found nothing."
+    },
+    {
+     "group": "Methylfolate, 15 mg a day",
+     "finding": "In 75 people whose antidepressant wasn't working well enough, about 1 in 6 got better because of it. At 7.5 mg, 148 people saw no gain."
+    },
+    {
+     "group": "Bipolar depression",
+     "finding": "No benefit, and it seemed to cancel out the drug lamotrigine."
+    },
+    {
+     "group": "After having a baby, or young people at risk",
+     "finding": "No clear benefit in two small trials."
+    }
+   ],
+   "dose": "0.5 to 10 mg folic acid or 0.8 to 15 mg methylfolate a day, usually added to medicine",
+   "duration": "4 weeks to 3 years",
+   "plain_english": "Don't count on it. As an add-on to an antidepressant it has helped in some small trials and failed in the largest. High-dose methylfolate is something to discuss with your doctor, not a do-it-yourself fix. Never swap your medicine for it.",
+   "sources": [
+    {
+     "pmid": "25052890",
+     "doi": "10.3310/hta18480",
+     "title": "Folate Augmentation of Treatment--Evaluation for Depression (FolATED): randomised trial and economic evaluation",
+     "first_author": "Bedson",
+     "year": 2014,
+     "journal": "Health Technol Assess",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Folic acid did not significantly improve any of these measures.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10967371",
+     "doi": "10.1016/s0165-0327(00)00153-1",
+     "title": "Enhancement of the antidepressant action of fluoxetine by folic acid: a randomised, placebo controlled trial",
+     "first_author": "Coppen",
+     "year": 2000,
+     "journal": "J Affect Disord",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Overall there was a significantly greater improvement in the fluoxetine plus folic acid group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23212058",
+     "doi": "10.1176/appi.ajp.2012.11071114",
+     "title": "L-methylfolate as adjunctive therapy for SSRI-resistant major depression: results of two randomized, double-blind, parallel-sequential trials",
+     "first_author": "Papakostas",
+     "year": 2012,
+     "journal": "Am J Psychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "In the first trial, no significant difference was observed in outcomes between the treatment groups. In the second trial, adjunctive L-methylfolate at 15 mg/day showed significantly greater efficacy",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18716414",
+     "doi": "10.1159/000151527",
+     "title": "Effect of folic acid combined with fluoxetine in patients with major depression on plasma homocysteine and vitamin B12, and serotonin levels in lymphocytes",
+     "first_author": "Resler",
+     "year": 2008,
+     "journal": "Neuroimmunomodulation",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The HDRS score was significantly lower in patients receiving fluoxetine and folic acid compared with those receiving fluoxetine and placebo after 6 weeks of treatment",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "1974941",
+     "doi": "10.1016/0140-6736(90)91942-4",
+     "title": "Enhancement of recovery from psychiatric illness by methylfolate",
+     "first_author": "Godfrey",
+     "year": 1990,
+     "journal": "Lancet",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Among both depressed and schizophrenic patients methylfolate significantly improved clinical and social recovery.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39844190",
+     "doi": "10.1186/s40360-025-00846-x",
+     "title": "Effect of combination therapy of methylfolate with antidepressants in patients with depressive disorder",
+     "first_author": "Siddique",
+     "year": 2025,
+     "journal": "BMC Pharmacol Toxicol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "patients on low dose methylfolate and antidepressant combination therapy showed a 40.33% improvement in depression symptoms, compared to 26.43% in patients on antidepressant monotherapy",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34450256",
+     "doi": "10.1016/j.ctim.2021.102770",
+     "title": "Folate as adjunct therapy to SSRI/SNRI for major depressive disorder: Systematic review & meta-analysis",
+     "first_author": "Altaf",
+     "year": 2021,
+     "journal": "Complement Ther Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "significantly lower Hamilton Depression Rating Scale (HAM-D) score in individuals treated with adjunct therapy with l-Methylfolate/folic acid [Mean Difference (MD): -2.16 (95 % CI -3.62 to -0.69), p = 0.004]",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34794190",
+     "doi": "10.1055/a-1681-2047",
+     "title": "Systematic Review and Meta-Analysis of L-Methylfolate Augmentation in Depressive Disorders",
+     "first_author": "Maruf",
+     "year": 2022,
+     "journal": "Pharmacopsychiatry",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Adjunctive L-methylfolate may have modest efficacy in antidepressant-treated adults with MDD.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The largest trial found nothing and saw slightly worse self-rated mental health with folic acid. A trial in bipolar depression also found no benefit. A favorable 2022 review of methylfolate was paid for by the company that sells it.",
+   "counter_sources": [
+    {
+     "pmid": "26687300",
+     "doi": "10.1016/s2215-0366(15)00450-2",
+     "title": "Comparative evaluation of quetiapine plus lamotrigine combination versus quetiapine monotherapy (and folic acid versus placebo) in bipolar depression (CEQUEL): a 2 × 2 factorial randomised trial",
+     "first_author": "Geddes",
+     "year": 2016,
+     "journal": "Lancet Psychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Folic acid was not superior to placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42277704",
+     "doi": "10.1186/s12884-026-09429-y",
+     "title": "Taking folic acid supplementation on postpartum depression in women: a clinical trial",
+     "first_author": "Mohammadizadeh",
+     "year": 2026,
+     "journal": "BMC Pregnancy Childbirth",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "there was no statistically significant relationship between folic acid supplement consumption and reducing the score on maternal depression.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25010374",
+     "doi": "10.1016/j.jad.2014.06.011",
+     "title": "Folic acid supplementation for prevention of mood disorders in young people at familial risk: a randomised, double blind, placebo controlled trial",
+     "first_author": "Sharpley",
+     "year": 2014,
+     "journal": "J Affect Disord",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "there was no evidence that it reduced the incidence of mood disorder compared to those taking placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23848107",
+     "doi": "10.3305/nh.2013.28.3.6335",
+     "title": "A pilot study of folic acid supplementation for improving homocysteine levels, cognitive and depressive status in eating disorders",
+     "first_author": "Loria-Kohen",
+     "year": 2013,
+     "journal": "Nutr Hosp",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Cognitive and depressive status questionnaires were administered",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35370812",
+     "doi": "10.3389/fpsyt.2022.840116",
+     "title": "L-Methylfolate in Antidepressant Non-responders: The Impact of Body Weight and Inflammation",
+     "first_author": "Macaluso",
+     "year": 2022,
+     "journal": "Front Psychiatry",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "This study/publication received funding from Alfasigma USA, Inc.",
+     "funding_or_coi": "Funded by Alfasigma USA, maker of the methylfolate product Deplin."
+    }
+   ],
+   "studies_min": true,
+   "counted_trials": [
+    {
+     "pmid": "10967371",
+     "who": "Coppen 2000",
+     "result": "benefit"
+    },
+    {
+     "pmid": "18716414",
+     "who": "Resler 2008",
+     "result": "benefit"
+    },
+    {
+     "pmid": "1974941",
+     "who": "Godfrey 1990",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23212058",
+     "who": "Papakostas 2012, trial 2",
+     "result": "benefit"
+    },
+    {
+     "pmid": "39844190",
+     "who": "Siddique 2025",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23212058",
+     "who": "Papakostas 2012, trial 1",
+     "result": "none"
+    },
+    {
+     "pmid": "25052890",
+     "who": "Bedson 2014 (FolATED)",
+     "result": "none"
+    },
+    {
+     "pmid": "26687300",
+     "who": "Geddes 2016 (CEQUEL)",
+     "result": "none"
+    },
+    {
+     "pmid": "42277704",
+     "who": "Mohammadizadeh 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "25010374",
+     "who": "Sharpley 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "23848107",
+     "who": "Loria-Kohen 2013",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "cancer-risk",
+   "claim": "Cancer Risk",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "worsens",
+   "studies": 6,
+   "studies_basis": "Hand count of trials that gave folic acid by itself and tracked cancer or bowel growths that can turn into cancer. One found more, three found no difference and two found fewer. Trials that added B12 are on the Vitamin B Complex page.",
+   "participants": 24268,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "The trials point in different directions. One US trial at 1 mg a day saw more prostate cancer in men and more bowel growths, while a far larger Chinese trial at 0.8 mg saw no extra cancer. Nothing links the usual 400 mcg to cancer in these trials, but high doses for years aren't cleared.",
+   "safety_label": "Unsettled at 1 mg or more",
+   "effect_number": "Any cancer, 0.8 mg for 4.5 years in 20,702 people: HR 1.00 (95% CI 0.77 to 1.29). Prostate cancer, 1 mg: HR 2.63 (1.23 to 5.65) in 643 men. New bowel growths: RR 0.98 (0.82 to 1.17), three trials pooled. All folic acid trials, most with B12, 13 trials, 49,621 people: RR 1.06 (0.99 to 1.13).",
+   "real_life": "In the US trial, about 10 in 100 men got prostate cancer over 10 years on folic acid, against 3 in 100 on a dummy pill. In China, 11 in 1,000 people got cancer in both groups.",
+   "groups": [
+    {
+     "group": "Men",
+     "finding": "The prostate signal comes from one trial. Pooling 13 trials found no clear rise."
+    },
+    {
+     "group": "People who have had bowel polyps",
+     "finding": "Three years of folic acid neither helped nor hurt in the pooled trials. In one trial, those who kept going longer had more of one type of growth."
+    },
+    {
+     "group": "People who never had polyps",
+     "finding": "In 791 Chinese adults over 50, 1 mg a day went with about half as many first growths. The trial had no dummy pill."
+    },
+    {
+     "group": "Folic acid with B12",
+     "finding": "Two Norwegian trials saw more cancer. See the Vitamin B Complex page."
+    }
+   ],
+   "dose": "0.5 to 5 mg a day",
+   "duration": "3 to 10 years",
+   "plain_english": "We can't call it a cancer risk or a protection. At 400 mcg, the amount advised before pregnancy, these trials give no reason to worry. For men, and anyone who has had bowel polyps, there's no good reason to take 1 mg or more for years without a doctor.",
+   "sources": [
+    {
+     "pmid": "26991917",
+     "doi": "10.1002/ijc.30094",
+     "title": "Effect of folic acid supplementation on cancer risk among adults with hypertension in China: A randomized clinical trial",
+     "first_author": "Qin",
+     "year": 2017,
+     "journal": "Int J Cancer",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There is no evidence that 0.8 mg daily folic acid supplementation can increase the risk of cancer incidence among adults with hypertension without history of stroke or MI in China.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17551129",
+     "doi": "10.1001/jama.297.21.2351",
+     "title": "Folic acid for the prevention of colorectal adenomas: a randomized clinical trial",
+     "first_author": "Cole",
+     "year": 2007,
+     "journal": "JAMA",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Folic acid was associated with higher risks of having 3 or more adenomas and of noncolorectal cancers.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19276452",
+     "doi": "10.1093/jnci/djp019",
+     "title": "Folic acid and risk of prostate cancer: results from a randomized clinical trial",
+     "first_author": "Figueiredo",
+     "year": 2009,
+     "journal": "J Natl Cancer Inst",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the estimated probability of being diagnosed with prostate cancer over a 10-year period was 9.7% (95% confidence interval [CI] = 6.5% to 14.5%) in the folic acid group and 3.3%",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23352552",
+     "doi": "10.1016/s0140-6736(12)62001-7",
+     "title": "Effects of folic acid supplementation on overall and site-specific cancer incidence during the randomised trials: meta-analyses of data on 50,000 individuals",
+     "first_author": "Vollset",
+     "year": 2013,
+     "journal": "Lancet",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "there was no significant effect of folic acid supplementation on the incidence of cancer of the large intestine, prostate, lung, breast, or any other specific site.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21170989",
+     "doi": "10.1002/ijc.25872",
+     "title": "Folic acid and prevention of colorectal adenomas: a combined analysis of randomized clinical trials",
+     "first_author": "Figueiredo",
+     "year": 2011,
+     "journal": "Int J Cancer",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "there is no clear decrease or increase in the occurrence of new adenomas in patients with a history of adenoma.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31401653",
+     "doi": "10.1093/ajcn/nqz160",
+     "title": "Folic acid supplementation and risk of colorectal neoplasia during long-term follow-up of a randomized clinical trial",
+     "first_author": "Passarelli",
+     "year": 2019,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Increased risk of SSA/P with extended folic acid supplementation was statistically significant during the second surveillance interval (RR: 1.94; 95% CI: 1.02, 3.68; P = 0.04).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18022173",
+     "doi": "10.1053/j.gastro.2007.10.014",
+     "title": "Aspirin and folic acid for the prevention of recurrent colorectal adenomas",
+     "first_author": "Logan",
+     "year": 2008,
+     "journal": "Gastroenterology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Aspirin and folic acid for the prevention of recurrent colorectal adenomas",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19864409",
+     "doi": "10.3945/ajcn.2009.28319",
+     "title": "A randomized trial on folic acid supplementation and risk of recurrent colorectal adenoma",
+     "first_author": "Wu",
+     "year": 2009,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Incidence of at least one recurrent adenoma was not significantly associated with folic acid supplementation [relative risk (RR): 0.82; 95% CI: 0.59,1.13; P = 0.22].",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37965303",
+     "doi": "10.2903/j.efsa.2023.8353",
+     "title": "Scientific opinion on the tolerable upper intake level for folate",
+     "first_author": "EFSA NDA Panel",
+     "year": 2023,
+     "journal": "EFSA J",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "The evidence is insufficient to conclude on a positive and causal relationship between the dietary intake of folate and impaired cognitive function, risk of colorectal and prostate cancer.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two trials found fewer bowel growths: half as many first ones in China, and fewer repeat ones among 94 US veterans on 5 mg a day.",
+   "counter_sources": [
+    {
+     "pmid": "23682073",
+     "doi": "10.1158/1940-6207.capr-13-0013",
+     "title": "Folic acid prevents the initial occurrence of sporadic colorectal adenoma in Chinese older than 50 years of age: a randomized clinical trial",
+     "first_author": "Gao",
+     "year": 2013,
+     "journal": "Cancer Prev Res (Phila)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "primary prevention with 1 mg/day folic acid supplementation could reduce the incidence of CRA",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18680228",
+     "doi": "10.3748/wjg.14.4492",
+     "title": "Folic acid supplementation inhibits recurrence of colorectal adenomas: a randomized chemoprevention trial",
+     "first_author": "Jaszewski",
+     "year": 2008,
+     "journal": "World J Gastroenterol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "High dose folic acid supplementation is associated with a significant reduction in the recurrence of colonic adenomas",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "26991917",
+     "who": "Qin 2017 (CSPPT)",
+     "result": "none"
+    },
+    {
+     "pmid": "17551129",
+     "who": "Cole 2007 (AFPPS)",
+     "result": "worse"
+    },
+    {
+     "pmid": "18022173",
+     "who": "Logan 2008 (ukCAP)",
+     "result": "none"
+    },
+    {
+     "pmid": "19864409",
+     "who": "Wu 2009",
+     "result": "none"
+    },
+    {
+     "pmid": "23682073",
+     "who": "Gao 2013",
+     "result": "benefit"
+    },
+    {
+     "pmid": "18680228",
+     "who": "Jaszewski 2008",
+     "result": "benefit"
+    }
+   ]
+  },
+  {
+   "id": "fertility",
+   "claim": "Fertility",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 5,
+   "studies_basis": "Three trials in women that compared a high dose with the standard dose, pooled in a 2026 review, plus two placebo trials in men. We found no trial of folic acid against placebo in women that was built to see if it helps them conceive.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "In women, a high dose went with slightly more pregnancies than the standard dose. In men, the two trials helped only some couples or only on an early test. None of it shows that a normal dose helps you conceive.",
+   "safety_label": null,
+   "effect_number": "Women, 4 to 5 mg against 0.4 mg, 3 trials, 5,144 women: pregnancy RR 1.10 (95% CI 1.02 to 1.18); miscarriage among those who conceived 0.73 (0.56 to 0.94), or 0.79 (0.61 to 1.04) counting every woman. Men, 15 mg before IVF, 162 couples: positive test 44.1% vs 22.4% (p = 0.01), confirmed pregnancy 35.6% vs 20.4% (p = 0.08).",
+   "real_life": "In women, the high dose meant about 10% more pregnancies than the standard dose. If 40 in 100 would conceive, that's about 44.",
+   "groups": [
+    {
+     "group": "Women",
+     "finding": "Every trial compared two doses, so they can't tell us what folic acid does against nothing."
+    },
+    {
+     "group": "Men having IVF or ICSI with their partner",
+     "finding": "15 mg a day for 3 months gave more positive tests, but confirmed pregnancies weren't clearly higher."
+    },
+    {
+     "group": "Men with low sperm counts",
+     "finding": "0.8 mg helped only men with one gene type, MTHFR 677 TT."
+    }
+   ],
+   "dose": "0.4 to 5 mg a day in women, 0.8 to 15 mg in men",
+   "duration": "3 to 12 months",
+   "plain_english": "Take folic acid when you're trying because it protects the baby, not because it helps you get pregnant. There are hints that a high dose does a little more, but 4 mg or more is a doctor's decision.",
+   "sources": [
+    {
+     "pmid": "41825593",
+     "doi": "10.1016/j.ajogmf.2026.101934",
+     "title": "High versus standard dose folic acid supplementation for miscarriage prevention: systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Vinti",
+     "year": 2026,
+     "journal": "Am J Obstet Gynecol MFM",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "High-dose folic acid supplementation (4 mg/day) may reduce the risk of miscarriage and increase pregnancy rates in women trying to conceive.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33925981",
+     "doi": "10.3390/jcm10091876",
+     "title": "High-Dose Supplementation of Folic Acid in Infertile Men Improves IVF-ICSI Outcomes: A Randomized Controlled Trial (FOLFIV Trial)",
+     "first_author": "Mathieu d'Argent",
+     "year": 2021,
+     "journal": "J Clin Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "We observed an increase in the biochemical pregnancy rate and a trend for a higher clinical pregnancy rate in the folic acid group compared to placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31127676",
+     "doi": "10.1111/andr.12652",
+     "title": "Effects of folic acid on oligozoospermia with MTHFR polymorphisms in term of seminal parameters, DNA fragmentation, and live birth rate: a double-blind, randomized, placebo-controlled trial",
+     "first_author": "Huang",
+     "year": 2020,
+     "journal": "Andrology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "folic acid treatment did not exhibit any advantage in MTHFR 677 CT, 1298 AC, 1298 CC, 1793 GA, or combined 677 CT/1298 AC genotype.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "On miscarriage, a Cochrane review of folic acid against no folic acid found no drop.",
+   "counter_sources": [
+    {
+     "pmid": "26662928",
+     "doi": "10.1002/14651858.CD007950.pub3",
+     "title": "Effects and safety of periconceptional oral folate supplementation for preventing birth defects",
+     "first_author": "De-Regil",
+     "year": 2015,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "miscarriages (RR 1.10, 95% CI 0.94 to 1.28; five studies; 7391 pregnancies; moderate quality evidence)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "preterm-birth",
+   "claim": "Preterm Birth",
+   "type": "benefit",
+   "applies_to": "Pregnant people",
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 6,
+   "studies_basis": "Five trials pooled in a 2016 review, plus the large FACT trial from 2018.",
+   "participants": 7646,
+   "consistency": "high",
+   "quality": "good",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "A pooled review and a large trial both land on almost exactly no difference.",
+   "safety_label": null,
+   "effect_number": "RR 0.99 (95% CI 0.82 to 1.18), 5 trials, 5,332 women. FACT, 4 mg a day: RR 0.99 (0.86 to 1.13).",
+   "real_life": "In the pooled trials, 22.6% of babies came early with folic acid and 22.9% without.",
+   "groups": [
+    {
+     "group": "High-risk pregnancies",
+     "finding": "4 mg a day from the second trimester made no difference in 2,314 women: 26% came early in both groups."
+    },
+    {
+     "group": "Very low folate diets",
+     "finding": "An old South African study saw fewer early births in women who ate little folate, and none of that in women who ate well."
+    }
+   ],
+   "dose": "0.2 to 5 mg a day",
+   "duration": "From early or mid pregnancy to birth",
+   "plain_english": "Folic acid doesn't stop babies from coming early. You should still take it before and early in pregnancy, because of what it does for the baby's brain and spine.",
+   "sources": [
+    {
+     "pmid": "26901401",
+     "doi": "10.1016/j.ejogrb.2016.01.042",
+     "title": "Folic acid supplementation in pregnancy to prevent preterm birth: a systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Saccone",
+     "year": 2016,
+     "journal": "Eur J Obstet Gynecol Reprod Biol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "FA supplementation during pregnancy does not prevent PTB <37 weeks.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30209050",
+     "doi": "10.1136/bmj.k3478",
+     "title": "Effect of high dose folic acid supplementation in pregnancy on pre-eclampsia (FACT): double blind, phase III, randomised controlled, international, multicentre trial",
+     "first_author": "Wen",
+     "year": 2018,
+     "journal": "BMJ",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There was no evidence of differences between the groups for any other adverse maternal or neonatal outcomes.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23543547",
+     "doi": "10.1002/14651858.CD006896.pub2",
+     "title": "Folic acid supplementation during pregnancy for maternal health and pregnancy outcomes",
+     "first_author": "Lassi",
+     "year": 2013,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "folic acid supplementation has no impact on pregnancy outcomes such as preterm birth (risk ratio (RR) 1.01, 95% confidence interval (CI) 0.73 to 1.38; three studies, 2959 participants)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Folic acid went with fewer early births in one 1970 study of South African women with very little folate in their diet.",
+   "counter_sources": [
+    {
+     "pmid": "5460838",
+     "doi": "10.1136/bmj.1.5687.16",
+     "title": "Reduction of incidence of prematurity by folic acid supplementation in pregnancy",
+     "first_author": "Baumslag",
+     "year": 1970,
+     "journal": "Br Med J",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Folic acid administered to pregnant Bantu, whose diet is low in folate, was associated with a significant reduction in the incidence of prematurity. No such effect could be demonstrated in White patients subsisting on an average Western diet.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "preeclampsia",
+   "claim": "Preeclampsia",
+   "type": "benefit",
+   "applies_to": "Pregnant people",
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 5,
+   "studies_basis": "Hand count: one large placebo trial and four trials that compared 4 or 5 mg a day with 0.4 to 1 mg. Most women in the placebo trial also took ordinary folic acid, so all five really ask whether more is better.",
+   "participants": 5483,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "The largest and best trial found no benefit from 4 mg a day. Three smaller ones agree. One Chinese trial did find fewer repeat cases.",
+   "safety_label": null,
+   "effect_number": "FACT, 2,301 high-risk women, 4 mg a day: 14.8% vs 13.5% on placebo, RR 1.10 (95% CI 0.90 to 1.34). Twins in the same trial: 17.2% vs 9.9%, RR 1.58 after adjusting (0.95 to 2.63).",
+   "real_life": "In high-risk women, about 15 in 100 got preeclampsia on high-dose folic acid and 14 in 100 on a dummy pill.",
+   "groups": [
+    {
+     "group": "Pregnant with twins",
+     "finding": "No benefit. The rate was higher with 4 mg a day, though that could be chance."
+    },
+    {
+     "group": "Preeclampsia last time",
+     "finding": "In 1,576 Chinese women, 4 mg cut repeat cases compared with 0.4 mg. No blinding was reported, and nobody has repeated it."
+    }
+   ],
+   "dose": "4 to 5 mg a day against 0 to 1 mg",
+   "duration": "From before pregnancy or the first months, until birth",
+   "plain_english": "Extra folic acid doesn't prevent preeclampsia, a dangerous rise in blood pressure in pregnancy. Stick to the normal dose unless your doctor says otherwise. If you're at high risk, ask what does help.",
+   "sources": [
+    {
+     "pmid": "30209050",
+     "doi": "10.1136/bmj.k3478",
+     "title": "Effect of high dose folic acid supplementation in pregnancy on pre-eclampsia (FACT): double blind, phase III, randomised controlled, international, multicentre trial",
+     "first_author": "Wen",
+     "year": 2018,
+     "journal": "BMJ",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Supplementation with 4.0 mg/day folic acid beyond the first trimester does not prevent pre-eclampsia in women at high risk for this condition.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28217630",
+     "doi": "10.4103/2277-9175.190944",
+     "title": "Comparison of high dose and low dose folic acid supplementation on prevalence, onset and severity of preeclampsia",
+     "first_author": "Shahraki",
+     "year": 2016,
+     "journal": "Adv Biomed Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Incidence rate of PE was 3.8% in 1 mg group and 2.4% in 5 mg group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27166794",
+     "doi": "10.1371/journal.pone.0154400",
+     "title": "The Effect of High Dose Folic Acid throughout Pregnancy on Homocysteine (Hcy) Concentration and Pre-Eclampsia: A Randomized Clinical Trial",
+     "first_author": "Sayyah-Melli",
+     "year": 2016,
+     "journal": "PLoS One",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No cases of pre-eclampsia or eclampsia were observed in the two groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19139780",
+     "doi": null,
+     "title": "Comparison study on the effect of prenatal administration of high dose and low dose folic acid",
+     "first_author": "Manizheh",
+     "year": 2009,
+     "journal": "Saudi Med J",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no presence of any type of hypertension in each group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32067533",
+     "doi": "10.1080/14767058.2020.1725882",
+     "title": "Effect of high-dose folic acid supplementation on the prevention of preeclampsia in twin pregnancy",
+     "first_author": "Corsi",
+     "year": 2022,
+     "journal": "J Matern Fetal Neonatal Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "High-dose folic acid supplementation was not significantly associated with preeclampsia in a subgroup of twin pregnancies.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One trial in women who had preeclampsia before found fewer repeat cases on 4 mg than on 0.4 mg. A review of studies that only follow people also linked folic acid to less preeclampsia, but it called that evidence low level.",
+   "counter_sources": [
+    {
+     "pmid": "31987769",
+     "doi": "10.1016/j.preghy.2020.01.005",
+     "title": "The effect of folic acid throughout pregnancy among pregnant women at high risk of pre-eclampsia: A randomized clinical trial",
+     "first_author": "Zheng",
+     "year": 2020,
+     "journal": "Pregnancy Hypertens",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "a high dosage of FA supplement from 3 months before pregnancy until the entire pregnancy reduces the recurrent pre-eclampsia.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29882975",
+     "doi": "10.1111/ppe.12476",
+     "title": "Maternal folic acid supplementation for the prevention of preeclampsia: A systematic review and meta-analysis",
+     "first_author": "Bulloch",
+     "year": 2018,
+     "journal": "Paediatr Perinat Epidemiol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Low level evidence is available for a modest association between maternal folic acid supplementation and reduction in preeclampsia risk.",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "30209050",
+     "who": "Wen 2018 (FACT)",
+     "result": "none"
+    },
+    {
+     "pmid": "28217630",
+     "who": "Shahraki 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "27166794",
+     "who": "Sayyah-Melli 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "19139780",
+     "who": "Manizheh 2009",
+     "result": "none"
+    },
+    {
+     "pmid": "31987769",
+     "who": "Zheng 2020",
+     "result": "benefit"
+    }
+   ]
+  },
+  {
+   "id": "birth-weight",
+   "claim": "Birth Weight",
+   "type": "benefit",
+   "applies_to": "Pregnant people",
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 5,
+   "studies_basis": "A 2016 review of five trials of folic acid in pregnancy. It doesn't say how many of the five reported weight.",
+   "participants": 5332,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Two reviews disagree. An older one found babies about 5 ounces heavier, while a newer one found a smaller gain that could be chance. The biggest single trial they draw on saw no difference.",
+   "safety_label": null,
+   "effect_number": "Newer review: +86 g (95% CI -55 to 226), 5 trials, 5,332 women. Cochrane 2013: +136 g (48 to 224). Low birth weight: RR 0.79 (0.49 to 1.28).",
+   "real_life": "Somewhere between nothing and about 5 ounces heavier.",
+   "groups": [
+    {
+     "group": "Large 1960s trial",
+     "finding": "2,928 women in Scotland or nearby, at 200 mcg or 5 mg a day. No difference in birth weight."
+    },
+    {
+     "group": "5 mg against 0.5 mg",
+     "finding": "Babies were slightly heavier with the high dose in one trial of 460 women in Iran."
+    }
+   ],
+   "dose": "0.2 to 5 mg a day",
+   "duration": "From early or mid pregnancy to birth",
+   "plain_english": "It may help babies grow a little, but the reviews disagree. This isn't a reason to take more than the usual dose in pregnancy.",
+   "sources": [
+    {
+     "pmid": "26901401",
+     "doi": "10.1016/j.ejogrb.2016.01.042",
+     "title": "Folic acid supplementation in pregnancy to prevent preterm birth: a systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Saccone",
+     "year": 2016,
+     "journal": "Eur J Obstet Gynecol Reprod Biol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "we found no significant differences in birth weight (mean difference 85.58g, 95% CI -55.17-226.34)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23543547",
+     "doi": "10.1002/14651858.CD006896.pub2",
+     "title": "Folic acid supplementation during pregnancy for maternal health and pregnancy outcomes",
+     "first_author": "Lassi",
+     "year": 2013,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "improvements were seen in the mean birthweight (mean difference (MD) 135.75, 95% CI 47.85 to 223.68).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27166794",
+     "doi": "10.1371/journal.pone.0154400",
+     "title": "The Effect of High Dose Folic Acid throughout Pregnancy on Homocysteine (Hcy) Concentration and Pre-Eclampsia: A Randomized Clinical Trial",
+     "first_author": "Sayyah-Melli",
+     "year": 2016,
+     "journal": "PLoS One",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Results of neonatal outcomes showed no significant differences between groups except for birth weight which was significantly higher in group 2 (p<0.03)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In 2,928 pregnant women, folic acid made no difference to birth weight.",
+   "counter_sources": [
+    {
+     "pmid": "15787886",
+     "doi": "10.1111/j.1365-3016.2005.00633.x",
+     "title": "Folic acid supplements in pregnancy and birth outcome: re-analysis of a large randomised controlled trial and update of Cochrane review",
+     "first_author": "Charles",
+     "year": 2005,
+     "journal": "Paediatr Perinat Epidemiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Folic acid supplementation was not associated with any difference in mean birthweight, placental weight or gestational age.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "sperm-quality",
+   "claim": "Sperm Quality",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 6,
+   "studies_basis": "Hand count of placebo trials with a group of men who took folic acid by itself. Trials that only gave it with zinc aren't counted.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Five of six trials found no better sperm with folic acid by itself. The sixth helped only men with one gene type.",
+   "safety_label": null,
+   "effect_number": "Pooled, infertile men: sperm count +2.53 million/mL (95% CI -1.68 to 6.73) and normal shape -0.02 points (-0.29 to 0.24), neither clear. For movement the review prints +3.63 points with a range of -1.22 to 6.05, which doesn't match its own p value.",
+   "real_life": null,
+   "groups": [
+    {
+     "group": "Men with the MTHFR 677 TT gene type",
+     "finding": "0.8 mg a day for 3 months improved their sperm in one trial. Other gene types saw nothing."
+    },
+    {
+     "group": "Sperm DNA",
+     "finding": "Two trials saw less damage with 5 or 15 mg a day, but count and movement didn't improve."
+    },
+    {
+     "group": "With zinc",
+     "finding": "A pooled review found no gain from the pair either."
+    }
+   ],
+   "dose": "0.8 to 15 mg a day",
+   "duration": "3 to 6 months",
+   "plain_english": "Folic acid by itself doesn't give you more or faster sperm. If you've been trying for a while, a check-up for both of you will tell you more than a supplement.",
+   "sources": [
+    {
+     "pmid": "37539255",
+     "doi": "10.1016/j.heliyon.2023.e18224",
+     "title": "Effects of folic acid and folic acid plus zinc supplements on the sperm characteristics and pregnancy outcomes of infertile men: A systematic review and meta-analysis",
+     "first_author": "Li",
+     "year": 2023,
+     "journal": "Heliyon",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "did not affect the sperm concentration (MD, 2.53; 95% CI, -1.68 to 6.73;",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11872201",
+     "doi": "10.1016/s0015-0282(01)03229-0",
+     "title": "Effects of folic acid and zinc sulfate on male factor subfertility: a double-blind, randomized, placebo-controlled trial",
+     "first_author": "Wong",
+     "year": 2002,
+     "journal": "Fertil Steril",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Total normal sperm count increases after combined zinc sulfate and folic acid treatment in both subfertile and fertile men.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24147895",
+     "doi": "10.1111/and.12180",
+     "title": "The micronutrient supplements, zinc sulphate and folic acid, did not ameliorate sperm functional parameters in oligoasthenoteratozoospermic men",
+     "first_author": "Raigani",
+     "year": 2014,
+     "journal": "Andrologia",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "zinc sulphate and folic acid supplementation did not ameliorate sperm quality in infertile men with severely compromised sperm parameters",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26817175",
+     "doi": null,
+     "title": "Comparative Study of the Effects of Tamoxifen Citrate and Folate on Semen Quality of the Infertile Male with Semen Abnormality",
+     "first_author": "Boonyarangkul",
+     "year": 2015,
+     "journal": "J Med Assoc Thai",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Folate alone and Tamoxifen plus Folate significantly decreased DNA tail length at 3-month",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33925981",
+     "doi": "10.3390/jcm10091876",
+     "title": "High-Dose Supplementation of Folic Acid in Infertile Men Improves IVF-ICSI Outcomes: A Randomized Controlled Trial (FOLFIV Trial)",
+     "first_author": "Mathieu d'Argent",
+     "year": 2021,
+     "journal": "J Clin Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Even if no changes in sperm characteristics were observed, a decrease in DNA fragmentation in the folic acid group was noted",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One trial found better sperm, but only in men with the MTHFR 677 TT gene type.",
+   "counter_sources": [
+    {
+     "pmid": "31127676",
+     "doi": "10.1111/andr.12652",
+     "title": "Effects of folic acid on oligozoospermia with MTHFR polymorphisms in term of seminal parameters, DNA fragmentation, and live birth rate: a double-blind, randomized, placebo-controlled trial",
+     "first_author": "Huang",
+     "year": 2020,
+     "journal": "Andrology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "could significantly improve the seminal parameters in patients with MTHFR 677 TT genotype in comparison with that receiving placebo.",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "11872201",
+     "who": "Wong 2002",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "da Silva 2013 (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "24147895",
+     "who": "Raigani 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "26817175",
+     "who": "Boonyarangkul 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "33925981",
+     "who": "Mathieu d'Argent 2021 (FOLFIV)",
+     "result": "none"
+    },
+    {
+     "pmid": "31127676",
+     "who": "Huang 2020",
+     "result": "split"
+    }
+   ]
+  },
+  {
+   "id": "blood-pressure",
+   "claim": "Blood Pressure",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "trivial",
+   "direction": "improves",
+   "studies": 22,
+   "studies_basis": "A review of 22 trials. We could read only its summary, which doesn't say whether every trial gave folic acid by itself.",
+   "participants": 41633,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "The drop is real on paper but about 1 point, too small to matter. Two newer trials that added folic acid to a blood pressure pill found no extra drop.",
+   "safety_label": null,
+   "effect_number": "Top number: -1.10 mmHg (95% CI -1.93 to -0.28). Bottom number: -0.24 mmHg (-0.37 to -0.10). 22 trials, 41,633 people.",
+   "real_life": "About 1 point off the top number, such as 140 to 139.",
+   "groups": [
+    {
+     "group": "5 mg a day or more",
+     "finding": "The drop showed up mainly at these high doses, which need a doctor's say."
+    },
+    {
+     "group": "People already on amlodipine",
+     "finding": "Adding 0.4 or 0.8 mg made no difference to blood pressure in 540 people."
+    }
+   ],
+   "dose": "0.4 to 15 mg a day",
+   "duration": "4 weeks to several years",
+   "plain_english": "Don't take folic acid for your blood pressure. The average change is about 1 point. If your blood pressure is high, see a doctor.",
+   "sources": [
+    {
+     "pmid": "34478339",
+     "doi": "10.1080/10408398.2021.1968787",
+     "title": "Folic acid supplementation and blood pressure: a GRADE-assessed systematic review and dose-response meta-analysis of 41,633 participants",
+     "first_author": "Asbaghi",
+     "year": 2023,
+     "journal": "Crit Rev Food Sci Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "folic acid supplementation significantly decreased systolic BP (SBP) (WMD: -1.10 mmHg; 95% CI: -1.93 to -0.28;",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In 540 people with high blood pressure, amlodipine with folic acid lowered blood pressure no more than amlodipine alone.",
+   "counter_sources": [
+    {
+     "pmid": "42861767",
+     "doi": "10.1097/hjh.0000000000004420",
+     "title": "Blood pressure and homocysteine-lowering effects of the amlodipine/folic acid combination in patients with hypertension and serum homocysteine concentration ≥10 μmol/l (H-type hypertension): a multicenter, randomized, double-blind, parallel-controlled clinical trial",
+     "first_author": "Li",
+     "year": 2026,
+     "journal": "J Hypertens",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The efficacy of BP lowering and safety profile were comparable among the three treatment groups.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "blood-glucose",
+   "claim": "Blood Glucose",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "trivial",
+   "direction": "improves",
+   "studies": 24,
+   "studies_basis": "A review of 24 trials of folic acid that measured fasting blood sugar or related markers. Trials that mixed in other vitamins were left out.",
+   "participants": 34614,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Fasting sugar drops by about 2 points, far too little to matter, and the 3-month average (HbA1c) doesn't clearly change. The reviewers rated the certainty as very low.",
+   "safety_label": null,
+   "effect_number": "Fasting glucose -2.17 mg/dL (95% CI -3.69 to -0.65), I2 81.5%. HbA1c -0.27 points (-0.73 to 0.18), not clear. HOMA-IR -0.40 (-0.70 to -0.09). New diabetes in CSPPT: HR 0.92 (0.76 to 1.12).",
+   "real_life": "About 2 mg/dL off a fasting reading, such as 100 to 98.",
+   "groups": [
+    {
+     "group": "Fasting sugar of 100 or more",
+     "finding": "About 4 points lower on average, still small."
+    },
+    {
+     "group": "Preventing diabetes",
+     "finding": "No. Over 4.5 years, 2.0% developed it with folic acid and 2.1% without."
+    }
+   ],
+   "dose": "0.4 to 15 mg a day",
+   "duration": "3 weeks to 4.5 years",
+   "plain_english": "Not a reason to take it. The change is tiny, and it didn't prevent diabetes in 20,702 Chinese adults. Don't use it in place of diabetes medicine.",
+   "sources": [
+    {
+     "pmid": "34371867",
+     "doi": "10.3390/nu13072355",
+     "title": "Folic Acid Supplementation Improves Glycemic Control for Diabetes Prevention and Management: A Systematic Review and Dose-Response Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Asbaghi",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "These reductions were small, which may limit clinical applications for adults with type II diabetes.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26455512",
+     "doi": "10.1111/1753-0407.12346",
+     "title": "Effect of folic acid supplementation on risk of new-onset diabetes in adults with hypertension in China: Findings from the China Stroke Primary Prevention Trial (CSPPT)",
+     "first_author": "Qin",
+     "year": 2016,
+     "journal": "J Diabetes",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "folic acid supplementation had no significant effect on the risk of new-onset diabetes.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "An earlier review of 18 trials also found no clear effect on HbA1c or on who gets diabetes. One trial in the main pool, in women with PCOS, now carries a journal warning about its data.",
+   "counter_sources": [
+    {
+     "pmid": "29501221",
+     "doi": "10.1016/j.annepidem.2018.02.001",
+     "title": "The effects of folate supplementation on glucose metabolism and risk of type 2 diabetes: a systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Zhao",
+     "year": 2018,
+     "journal": "Ann Epidemiol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "had no clear effect on diabetes or HbA 1c",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "blood-flow",
+   "claim": "Blood Flow",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 14,
+   "studies_basis": "A review of 14 blinded placebo trials of folic acid that measured how far an artery in the arm opens. A 2023 review covers more trials and agrees.",
+   "participants": 732,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Arteries open a bit more in a lab test, but only at doses of 5 mg or more. At 400 to 800 mcg there was no change, and it hasn't led to fewer heart attacks.",
+   "safety_label": null,
+   "effect_number": "How far an arm artery widens: +1.08 percentage points (95% CI 0.57 to 1.59), 14 trials, 732 people. At 400 to 800 mcg: -0.07 (-0.37 to 0.22). At 5 mg: +1.37. At 10 mg: +2.04 (1.43 to 2.65). A 2023 review: +2.59 (1.51 to 3.67).",
+   "real_life": "It's a reading on a scan, not something you'd feel. The dose in ordinary supplements didn't move it.",
+   "groups": [
+    {
+     "group": "Ordinary doses",
+     "finding": "400 to 800 mcg a day did nothing here."
+    },
+    {
+     "group": "Stiffness of the arteries",
+     "finding": "No clear change in a 2023 review."
+    }
+   ],
+   "dose": "0.4 to 10 mg a day",
+   "duration": "Weeks to months",
+   "plain_english": "High-dose folic acid makes arteries relax a little better in lab tests. That sounds good, but it takes at least five times the daily limit, and it hasn't been shown to protect your heart. Not worth taking for this.",
+   "sources": [
+    {
+     "pmid": "17823424",
+     "doi": "10.1093/ajcn/86.3.610",
+     "title": "Folic acid improves vascular reactivity in humans: a meta-analysis of randomized controlled trials",
+     "first_author": "de Bree",
+     "year": 2007,
+     "journal": "Am J Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "the change in FMD was -0.07 (95% CI: -0.37, 0.22) percentage points at doses between 400 and 800 microg/d",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36829207",
+     "doi": "10.1186/s12937-023-00843-y",
+     "title": "The effects of folic acid supplementation on endothelial function in adults: a systematic review and dose-response meta-analysis of randomized controlled trials",
+     "first_author": "Zamani",
+     "year": 2023,
+     "journal": "Nutr J",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "folic acid supplementation may improve endothelial function by increasing FMD and FMD% levels.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37761721",
+     "doi": "10.3390/healthcare11182524",
+     "title": "The Effect of Folic Acid Supplementation on Endothelial Function and Arterial Stiffness Markers in Adults: A Systematic Review and Meta-Analysis",
+     "first_author": "Bokayeva",
+     "year": 2023,
+     "journal": "Healthcare (Basel)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "folic acid might have a favourable effect on endothelial function but may not affect arterial stiffness.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In a 3.6-year trial of 315 people with kidney failure, 15 mg a day didn't improve any measure of how their arteries worked.",
+   "counter_sources": [
+    {
+     "pmid": "16545638",
+     "doi": "10.1016/j.jacc.2005.10.064",
+     "title": "Cardiovascular morbidity and mortality in the Atherosclerosis and Folic Acid Supplementation Trial (ASFAST) in chronic renal failure: a multicenter, randomized, controlled trial",
+     "first_author": "Zoungas",
+     "year": 2006,
+     "journal": "J Am Coll Cardiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no significant difference between the treatment groups in rate of change of IMT or any measure of artery function.",
+     "funding_or_coi": null
+    }
+   ],
+   "studies_min": true
+  },
+  {
+   "id": "inflammation",
+   "claim": "Inflammation",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 11,
+   "studies_basis": "A 2021 review: 11 trials of folic acid that measured CRP, the most common blood marker of inflammation.",
+   "participants": 1279,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "One marker drops a little on average, but two others don't, the trials vary widely, and nearly all had weak spots in how they were run. One of them carries a journal warning about its data.",
+   "safety_label": null,
+   "effect_number": "CRP -0.59 mg/L (95% CI -0.85 to -0.32), I2 91%, 11 trials, 1,279 people. IL-6 -0.12 pg/mL (-0.95 to 0.72) and TNF-alpha -0.18 pg/mL (-0.86 to 0.49), not clear.",
+   "real_life": "About 0.6 mg/L lower on a blood test. You wouldn't feel that.",
+   "groups": [
+    {
+     "group": "Higher doses",
+     "finding": "They went with bigger drops."
+    },
+    {
+     "group": "Other markers",
+     "finding": "No clear change in IL-6 or TNF-alpha, in three small trials each."
+    }
+   ],
+   "dose": "0.4 to 10 mg a day",
+   "duration": "4 weeks to 1 year",
+   "plain_english": "It may lower one blood marker of inflammation slightly. Nobody has shown that this makes you healthier or eases pain or swelling, so it isn't a reason to buy it.",
+   "sources": [
+    {
+     "pmid": "34371837",
+     "doi": "10.3390/nu13072327",
+     "title": "Effects of Folic Acid Supplementation on Inflammatory Markers: A Grade-Assessed Systematic Review and Dose-Response Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Asbaghi",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "folic acid supplementation may improve inflammation by attenuating serum concentrations of CRP but without significant effects on IL-6 and TNF-α.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The two other markers in the same review didn't clearly move.",
+   "counter_sources": [
+    {
+     "pmid": "34371837",
+     "doi": "10.3390/nu13072327",
+     "title": "Effects of Folic Acid Supplementation on Inflammatory Markers: A Grade-Assessed Systematic Review and Dose-Response Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Asbaghi",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "folic acid supplementation may improve inflammation by attenuating serum concentrations of CRP but without significant effects on IL-6 and TNF-α.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "menopause-symptoms",
+   "claim": "Menopause Symptoms",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 3,
+   "studies_basis": "Hand count of placebo trials of folic acid for hot flashes.",
+   "participants": 280,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Two small, short trials found fewer hot flashes. The largest and best one couldn't confirm it.",
+   "safety_label": null,
+   "effect_number": "Largest trial, 164 women, 5 mg for 12 weeks: hot flash score 2.41 points lower than placebo (95% CI 5.68 lower to 0.87 higher), not clear.",
+   "real_life": "In the largest trial, hot flash scores fell by about 7 points on folic acid and 5 on a dummy pill. That gap could be chance.",
+   "groups": [
+    {
+     "group": "Best trial",
+     "finding": "164 women in England, 5 mg a day for 12 weeks. No clear drop in hot flashes, though they rated their quality of life a bit higher at 8 weeks."
+    },
+    {
+     "group": "Smaller trials",
+     "finding": "70 women on 1 mg and 46 women on 5 mg, both for 4 weeks. Both reported fewer or milder hot flashes."
+    }
+   ],
+   "dose": "1 to 5 mg a day",
+   "duration": "4 to 12 weeks",
+   "plain_english": "It might take the edge off hot flashes, but the best trial wasn't convincing. The doses reached 5 mg a day, five times the daily limit, so this isn't one to try without your doctor.",
+   "sources": [
+    {
+     "pmid": "33982872",
+     "doi": "10.1111/1471-0528.16739",
+     "title": "Folic acid supplementation in postmenopausal women with hot flushes: phase III randomised double-blind placebo-controlled trial",
+     "first_author": "Ewies",
+     "year": 2021,
+     "journal": "BJOG",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The study was not able to demonstrate that folic acid had a statistically significant greater benefit in reducing Hot Flush Score over 12 weeks",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25276719",
+     "doi": "10.5681/jcs.2013.016",
+     "title": "The effect of folic Acid on menopausal hot flashes: a randomized clinical trial",
+     "first_author": "Bani",
+     "year": 2013,
+     "journal": "J Caring Sci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "folic acid was effective in reducing the severity, duration, and frequency of hot flashes during menopause.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20230331",
+     "doi": "10.3109/09513591003686288",
+     "title": "Folic acid supplementation may cure hot flushes in postmenopausal women: a prospective cohort study",
+     "first_author": "Gaweesh",
+     "year": 2010,
+     "journal": "Gynecol Endocrinol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The number of women who reported improvement in hot flushes was significantly higher in the treatment group.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The largest trial found no clear drop in hot flashes.",
+   "counter_sources": [
+    {
+     "pmid": "33982872",
+     "doi": "10.1111/1471-0528.16739",
+     "title": "Folic acid supplementation in postmenopausal women with hot flushes: phase III randomised double-blind placebo-controlled trial",
+     "first_author": "Ewies",
+     "year": 2021,
+     "journal": "BJOG",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The study was not able to demonstrate that folic acid had a statistically significant greater benefit in reducing Hot Flush Score over 12 weeks",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "33982872",
+     "who": "Ewies 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "25276719",
+     "who": "Bani 2013",
+     "result": "benefit"
+    },
+    {
+     "pmid": "20230331",
+     "who": "Gaweesh 2010",
+     "result": "benefit"
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "If you could become pregnant: 400 to 800 mcg of folic acid a day. Start at least a month before you try, and keep going through the first 2 to 3 months of pregnancy. If an earlier pregnancy was affected by spina bifida or a similar defect, a doctor may prescribe about 4 mg a day. Don't take that much on your own. Everyone else: no benefit here is solid enough to make a daily pill worthwhile, unless a doctor finds you're low.",
+  "timing": "Any time of day. We didn't find a trial comparing morning with evening. What matters is starting before you're pregnant.",
+  "with_food": "With or without food is fine. In one small study, folate was absorbed about 15% less with porridge, which is too little to worry about. Swallow it with water, not tea: in a small lab study, green or black tea cut absorption of a 400 mcg tablet by about 18 to 27%.",
+  "sources": [
+   {
+    "pmid": "37526713",
+    "doi": "10.1001/jama.2023.12876",
+    "title": "Folic Acid Supplementation to Prevent Neural Tube Defects: US Preventive Services Task Force Reaffirmation Recommendation Statement",
+    "first_author": "US Preventive Services Task Force",
+    "year": 2023,
+    "journal": "JAMA",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": "The USPSTF recommends that all persons planning to or who could become pregnant take a daily supplement containing 0.4 to 0.8 mg (400 to 800 μg) of folic acid.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42942903",
+    "doi": "10.3390/nu18203332",
+    "title": "Folic Acid Supplementation Adherence During Pregnancy: Evidence from a Cross-Sectional Survey in Italy",
+    "first_author": "Licata",
+    "year": 2026,
+    "journal": "Nutrients",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "starting at least one month before conception and continuing through the first two to three months of pregnancy.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "35691683",
+    "doi": "10.1016/j.jogc.2022.04.004",
+    "title": "Guideline No. 427: Folic Acid and Multivitamin Supplementation for Prevention of Folic Acid-Sensitive Congenital Anomalies",
+    "first_author": "Wilson",
+    "year": 2022,
+    "journal": "J Obstet Gynaecol Can",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": "High-dosage folic acid supplementation is recommended only for women who can become pregnant and have had a previous pregnancy affected by a neural tube defect or other folate-sensitive congenital anomaly.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "6786536",
+    "doi": "10.1136/bmj.282.6275.1509",
+    "title": "Double-blind randomised controlled trial of folate treatment before conception to prevent recurrence of neural-tube defects",
+    "first_author": "Laurence",
+    "year": 1981,
+    "journal": "Br Med J (Clin Res Ed)",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Sixty women were allocated before conception to take 4 mg of folic acid a day before and during early pregnancy",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "14564940",
+    "doi": "10.1177/15648265030243s104",
+    "title": "Bioavailability of iron, zinc, folate, and vitamin C in the IRIS multi-micronutrient supplement: effect of combination with a milk-based cornstarch porridge",
+    "first_author": "Kamp",
+    "year": 2003,
+    "journal": "Food Nutr Bull",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Relative bioavailability was lower (p < .05) than 100% for iron (80%), zinc (70%), and folate (85%).",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "18551467",
+    "doi": "10.1002/bdd.617",
+    "title": "Influence of green and black tea on folic acid pharmacokinetics in healthy volunteers: potential risk of diminished folic acid bioavailability",
+    "first_author": "Alemdaroglu",
+    "year": 2008,
+    "journal": "Biopharm Drug Dispos",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "green and black tea reduced the mean C(max) of serum folate by 39.2% and 38.6%, and the mean AUC(0 --> infinity) by 26.6% and 17.9%, respectively.",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Folic acid",
+   "what_we_know": "The one to pick. It's cheap, it's absorbed well, and it's the only form proven in large trials to prevent birth defects. Look for 400 mcg on the label.",
+   "sources": [
+    {
+     "pmid": "41277701",
+     "doi": "10.1093/nutrit/nuaf216",
+     "title": "Comparative Analysis of Treatment With Folate Forms in Clinical Practice",
+     "first_author": "Skavinska",
+     "year": 2026,
+     "journal": "Nutr Rev",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "sFA remains the only folate form with proven efficacy in large randomized clinical trials for preventing neural tube defects (NTDs)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Methylfolate (5-MTHF)",
+   "what_we_know": "Also sold as L-methylfolate or \"active\" folate. It raises folate and lowers homocysteine about as well as folic acid, not better. It hasn't been tested for preventing birth defects in large trials, so it isn't the first choice before pregnancy.",
+   "sources": [
+    {
+     "pmid": "14985224",
+     "doi": "10.1093/ajcn/79.3.473",
+     "title": "Supplementation with [6S]-5-methyltetrahydrofolate or folic acid equally reduces plasma total homocysteine concentrations in healthy women",
+     "first_author": "Lamers",
+     "year": 2004,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "[6S]-5-MTHF was shown to be an adequate alternative to folic acid in reducing tHcy concentrations.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42716224",
+     "doi": "10.1016/j.clnesp.2026.105107",
+     "title": "Comparative bioavailability of 5-methyltetrahydrofolate and folic acid in pregnant women: A randomized controlled trial",
+     "first_author": "Ernawati",
+     "year": 2026,
+     "journal": "Clin Nutr ESPEN",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Both interventions significantly increased RBC folate (FA: +262.00 ng/mL [IQR: 245.50]; 5-MTHF: +244.50 ng/mL [IQR: 233.50]; p = 0.714)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41277701",
+     "doi": "10.1093/nutrit/nuaf216",
+     "title": "Comparative Analysis of Treatment With Folate Forms in Clinical Practice",
+     "first_author": "Skavinska",
+     "year": 2026,
+     "journal": "Nutr Rev",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "sFA remains the only folate form with proven efficacy in large randomized clinical trials for preventing neural tube defects (NTDs)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Prenatal multivitamin",
+   "what_we_know": "Works too. Folic acid prevented birth defects whether it came alone or with other vitamins. Check that yours has at least 400 mcg of folic acid, and don't add a separate pill on top without counting both.",
+   "sources": [
+    {
+     "pmid": "26662928",
+     "doi": "10.1002/14651858.CD007950.pub3",
+     "title": "Effects and safety of periconceptional oral folate supplementation for preventing birth defects",
+     "first_author": "De-Regil",
+     "year": 2015,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Folic acid, alone or in combination with vitamins and minerals, prevents NTDs, but does not have a clear effect on other birth defects.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37526713",
+     "doi": "10.1001/jama.2023.12876",
+     "title": "Folic Acid Supplementation to Prevent Neural Tube Defects: US Preventive Services Task Force Reaffirmation Recommendation Statement",
+     "first_author": "US Preventive Services Task Force",
+     "year": 2023,
+     "journal": "JAMA",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "The USPSTF recommends that all persons planning to or who could become pregnant take a daily supplement containing 0.4 to 0.8 mg (400 to 800 μg) of folic acid.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "High-dose folic acid (4 or 5 mg)",
+   "what_we_know": "For people a doctor has picked out, such as those with an earlier affected pregnancy. In 1,060 women without that special risk, 4 mg prevented no more birth defects than 0.4 mg.",
+   "sources": [
+    {
+     "pmid": "35691683",
+     "doi": "10.1016/j.jogc.2022.04.004",
+     "title": "Guideline No. 427: Folic Acid and Multivitamin Supplementation for Prevention of Folic Acid-Sensitive Congenital Anomalies",
+     "first_author": "Wilson",
+     "year": 2022,
+     "journal": "J Obstet Gynaecol Can",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "High-dosage folic acid supplementation is recommended only for women who can become pregnant and have had a previous pregnancy affected by a neural tube defect or other folate-sensitive congenital anomaly.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34959975",
+     "doi": "10.3390/nu13124422",
+     "title": "Efficacy of 4.0 mg versus 0.4 mg Folic Acid Supplementation on the Reproductive Outcomes: A Randomized Controlled Trial",
+     "first_author": "Bortolus",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "FA 4.0 mg supplementation was not associated with different occurrence of CMs, compared to FA 0.4 mg supplementation.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "High-dose methylfolate (7.5 or 15 mg)",
+   "what_we_know": "Used next to an antidepressant, and sold on prescription as Deplin. 15 mg helped in one trial of 75 people. 7.5 mg didn't help in the trial before it. That's many times the daily limit, so it's for you and your doctor to decide.",
+   "sources": [
+    {
+     "pmid": "23212058",
+     "doi": "10.1176/appi.ajp.2012.11071114",
+     "title": "L-methylfolate as adjunctive therapy for SSRI-resistant major depression: results of two randomized, double-blind, parallel-sequential trials",
+     "first_author": "Papakostas",
+     "year": 2012,
+     "journal": "Am J Psychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "In the first trial, no significant difference was observed in outcomes between the treatment groups. In the second trial, adjunctive L-methylfolate at 15 mg/day showed significantly greater efficacy",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35370812",
+     "doi": "10.3389/fpsyt.2022.840116",
+     "title": "L-Methylfolate in Antidepressant Non-responders: The Impact of Body Weight and Inflammation",
+     "first_author": "Macaluso",
+     "year": 2022,
+     "journal": "Front Psychiatry",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "is a prescription medical food approved by the US Food and Drug Administration",
+     "funding_or_coi": "Funded by Alfasigma USA, maker of the methylfolate product Deplin."
+    },
+    {
+     "pmid": "37965303",
+     "doi": "10.2903/j.efsa.2023.8353",
+     "title": "Scientific opinion on the tolerable upper intake level for folate",
+     "first_author": "EFSA NDA Panel",
+     "year": 2023,
+     "journal": "EFSA J",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "The ULs apply to the combined intake of folic acid, (6S)-5-methyltetrahydrofolic acid glucosamine and l-5-methyltetrahydrofolic acid calcium salts",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Folinic acid (leucovorin)",
+   "what_we_know": "A medicine, not an everyday supplement. Doctors use it for methotrexate poisoning. Taken close to a methotrexate dose, it may stop that drug from working, so don't swap it for folic acid.",
+   "sources": [
+    {
+     "pmid": "29447631",
+     "doi": "10.5070/d32311037244",
+     "title": "Does daily folic acid supplementation reduce methotrexate efficacy?",
+     "first_author": "Cline",
+     "year": 2017,
+     "journal": "Dermatol Online J",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "dosing of folinic acid close to methotrexate administration may hinder methotrexate efficacy.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Folate from food",
+   "what_we_know": "Your body gets about 80% as much from fruit, vegetables and liver as from folic acid. Good to eat, but the birth defect trials used pills, so don't rely on food alone if you could become pregnant.",
+   "sources": [
+    {
+     "pmid": "17284745",
+     "doi": "10.1093/ajcn/85.2.465",
+     "title": "Bioavailability of food folates is 80% of that of folic acid",
+     "first_author": "Winkels",
+     "year": 2007,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The aggregate bioavailability of folates from fruit, vegetables, and liver is approximately 80% of that of folic acid.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37526713",
+     "doi": "10.1001/jama.2023.12876",
+     "title": "Folic Acid Supplementation to Prevent Neural Tube Defects: US Preventive Services Task Force Reaffirmation Recommendation Statement",
+     "first_author": "US Preventive Services Task Force",
+     "year": 2023,
+     "journal": "JAMA",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "The USPSTF recommends that all persons planning to or who could become pregnant take a daily supplement containing 0.4 to 0.8 mg (400 to 800 μg) of folic acid.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "1,000 mcg (1 mg) a day for adults in the US. Europe has the same limit, pregnancy included, and counts methylfolate too. For children, Europe's limit runs from 200 mcg a day at age 1 to 800 mcg at 15 to 17. Above that, take it only on a doctor's word. Add up your multivitamin, B-complex and fortified foods.",
+  "side_effects": "Most people notice nothing. In a trial of 20,702 people taking 0.8 mg for 4.5 years, side effects were as common without it. Allergic reactions are rare but real, and people allergic to folic acid can react to methotrexate too. Hives, swelling or trouble breathing after a pill is an emergency.",
+  "interactions": "Seizure medicine: folic acid can lower phenytoin in your blood, and seizures can break through. Lamotrigine: in 202 people with bipolar depression, folic acid seemed to cancel out its benefit. Don't start or stop folic acid with either without your doctor. Methotrexate: doctors often prescribe folic acid with it to cut side effects, so follow their plan and don't add your own. Capecitabine, a cancer drug: folic acid may make its side effects worse. Two patients had severe diarrhea and hand-foot syndrome, so tell your cancer team. Malaria: folic acid, mostly above 1 mg a day, made treatments like sulfadoxine-pyrimethamine fail more often.",
+  "talk_to_clinician_first": "Vegan, over 60 or on metformin? Get your B12 tested before taking more than 1,000 mcg. Folic acid can fix the anemia that gives a B12 shortage away while your nerves keep getting damaged. Planning a pregnancy with epilepsy, diabetes or an earlier affected baby? See your doctor before you try, because your dose may be different. That goes double with epilepsy: high doses are often advised, but a study in three Nordic countries linked them to more childhood cancer in that group. A link isn't proof, so don't stop on your own. Also ask first if you've had bowel polyps or prostate cancer and want 1 mg or more.",
+  "sources": [
+   {
+    "pmid": "27043623",
+    "doi": "10.3390/nu8040195",
+    "title": "Characteristics of U.S. Adults with Usual Daily Folic Acid Intake above the Tolerable Upper Intake Level: National Health and Nutrition Examination Survey, 2003-2010",
+    "first_author": "Orozco",
+    "year": 2016,
+    "journal": "Nutrients",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "The Institute of Medicine established the tolerable upper intake level (UL) for folic acid (1000 µg/day for adults) in 1998.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "37965303",
+    "doi": "10.2903/j.efsa.2023.8353",
+    "title": "Scientific opinion on the tolerable upper intake level for folate",
+    "first_author": "EFSA NDA Panel",
+    "year": 2023,
+    "journal": "EFSA J",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": "The ULs apply to the combined intake of folic acid, (6S)-5-methyltetrahydrofolic acid glucosamine and l-5-methyltetrahydrofolic acid calcium salts",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "25771069",
+    "doi": "10.1001/jama.2015.2274",
+    "title": "Efficacy of folic acid therapy in primary prevention of stroke among adults with hypertension in China: the CSPPT randomized clinical trial",
+    "first_author": "Huo",
+    "year": 2015,
+    "journal": "JAMA",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "There were no significant differences between the 2 treatment groups in the frequencies of adverse events.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40864808",
+    "doi": "10.3390/cimb47080654",
+    "title": "Hypersensitivity to Folic Acid and/or Folinic Acid-A Review of Clinical Cases, Potential Mechanism, Possible Cross-Allergies and Current Diagnostic Options",
+    "first_author": "Lis",
+    "year": 2025,
+    "journal": "Curr Issues Mol Biol",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "In people allergic to folates, cross-reactions are possible following exposure to folic acid analogues (including antifolates, e.g., methotrexate).",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "8520091",
+    "doi": "10.1177/106002809502907-816",
+    "title": "Phenytoin-folic acid interaction",
+    "first_author": "Lewis",
+    "year": 1995,
+    "journal": "Ann Pharmacother",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "usually leading to lower serum phenytoin concentrations and possible seizure breakthrough.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "26687300",
+    "doi": "10.1016/s2215-0366(15)00450-2",
+    "title": "Comparative evaluation of quetiapine plus lamotrigine combination versus quetiapine monotherapy (and folic acid versus placebo) in bipolar depression (CEQUEL): a 2 × 2 factorial randomised trial",
+    "first_author": "Geddes",
+    "year": 2016,
+    "journal": "Lancet Psychiatry",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "There was a significant interaction (p=0·028), with folic acid reducing the effectiveness of lamotrigine at 12 weeks.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "24737913",
+    "doi": "10.3899/jrheum.130738",
+    "title": "Folic acid and folinic acid for reducing side effects in patients receiving methotrexate for rheumatoid arthritis",
+    "first_author": "Shea",
+    "year": 2014,
+    "journal": "J Rheumatol",
+    "type": "systematic review",
+    "read": "abstract",
+    "finding_quote": "a 26% relative (9% absolute) risk reduction was seen for the incidence of gastrointestinal side effects such as nausea, vomiting, or abdominal pain",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "36355560",
+    "doi": "10.3390/ph15111388",
+    "title": "Concomitant Administration of Capecitabine and Folate Supplements: Need to Encourage Medication Reconciliation",
+    "first_author": "Stefanelli",
+    "year": 2022,
+    "journal": "Pharmaceuticals (Basel)",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "the patients were taking folic acid during the treatment with capecitabine at a dosage higher than 2000 mg/m 2 , which is the maximum tolerated dose when folate is administered.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41705996",
+    "doi": "10.1002/14651858.CD014217.pub2",
+    "title": "Folic acid supplementation and malaria susceptibility and severity among people taking antifolate antimalarial drugs in endemic areas",
+    "first_author": "Qi",
+    "year": 2026,
+    "journal": "Cochrane Database Syst Rev",
+    "type": "systematic review",
+    "read": "abstract",
+    "finding_quote": "had increased treatment failure (days 7, 14, 28). Most of the included trials provided folic acid with doses above the tolerable UL (> 1.0 mg).",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "38987872",
+    "doi": "10.1177/03795721241229503",
+    "title": "Excess Folic Acid and Vitamin B12 Deficiency: Clinical Implications?",
+    "first_author": "Miller",
+    "year": 2024,
+    "journal": "Food Nutr Bull",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "masked the underlying B12 deficiency and possibly exacerbated its neuropathological progression",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "14608448",
+    "doi": "10.1016/s1701-2163(16)30248-1",
+    "title": "The use of folic acid for the prevention of neural tube defects and other congenital anomalies",
+    "first_author": "Wilson",
+    "year": 2003,
+    "journal": "J Obstet Gynaecol Can",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": "Women in intermediate- to high-risk categories for NTDs (NTD-affected previous pregnancy, family history, insulin-dependent diabetes, epilepsy treatment with valproic acid or carbamazepine) should be advised that high-dose folic acid",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "36156660",
+    "doi": "10.1001/jamaneurol.2022.2977",
+    "title": "Cancer Risk in Children of Mothers With Epilepsy and High-Dose Folic Acid Use During Pregnancy",
+    "first_author": "Vegrim",
+    "year": 2022,
+    "journal": "JAMA Neurol",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "Prenatal exposure to high-dose folic acid was associated with increased risk of cancer in children of mothers with epilepsy.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "19276452",
+    "doi": "10.1093/jnci/djp019",
+    "title": "Folic acid and risk of prostate cancer: results from a randomized clinical trial",
+    "first_author": "Figueiredo",
+    "year": 2009,
+    "journal": "J Natl Cancer Inst",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "the estimated probability of being diagnosed with prostate cancer over a 10-year period was 9.7% (95% confidence interval [CI] = 6.5% to 14.5%) in the folic acid group and 3.3%",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "With an MTHFR gene variant, you need methylfolate",
+   "reality": "Common MTHFR variants lower folate in your blood a little, by about 13 to 16% for the strongest type. Folic acid still works, and in one trial it lowered homocysteine even more in people with that type. US genetics experts advise against routine testing for it.",
+   "sources": [
+    {
+     "pmid": "25788000",
+     "doi": "10.3945/ajcn.114.099994",
+     "title": "Assessing the association between the methylenetetrahydrofolate reductase (MTHFR) 677C>T polymorphism and blood folate concentrations: a systematic review and meta-analysis of trials and observational studies",
+     "first_author": "Tsang",
+     "year": 2015,
+     "journal": "Am J Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The percentage difference was greatest for CC > TT [S/P: 13%",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38478042",
+     "doi": "10.1007/s00394-024-03344-8",
+     "title": "Optimal folic acid dosage in lowering homocysteine: Precision Folic Acid Trial to lower homocysteine (PFAT-Hcy)",
+     "first_author": "Huang",
+     "year": 2024,
+     "journal": "Eur J Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "participants with the TT genotype showed greater efficacy of FA in tHcy lowering.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23288205",
+     "doi": "10.1038/gim.2012.165",
+     "title": "ACMG Practice Guideline: lack of evidence for MTHFR polymorphism testing",
+     "first_author": "Hickey",
+     "year": 2013,
+     "journal": "Genet Med",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "MTHFR polymorphism testing has minimal clinical utility and, therefore should not be ordered as a part of a routine evaluation for thrombophilia.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "You can start when the test is positive",
+   "reality": "Better late than never, but the best time has passed. The baby's brain and spine close over in the first trimester, often before you know you're pregnant. That's why the advice is to start at least a month before trying, and to take it if you could become pregnant at all.",
+   "sources": [
+    {
+     "pmid": "30209050",
+     "doi": "10.1136/bmj.k3478",
+     "title": "Effect of high dose folic acid supplementation in pregnancy on pre-eclampsia (FACT): double blind, phase III, randomised controlled, international, multicentre trial",
+     "first_author": "Wen",
+     "year": 2018,
+     "journal": "BMJ",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Although the neural tube closes in the first trimester",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42942903",
+     "doi": "10.3390/nu18203332",
+     "title": "Folic Acid Supplementation Adherence During Pregnancy: Evidence from a Cross-Sectional Survey in Italy",
+     "first_author": "Licata",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "starting at least one month before conception and continuing through the first two to three months of pregnancy.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37526713",
+     "doi": "10.1001/jama.2023.12876",
+     "title": "Folic Acid Supplementation to Prevent Neural Tube Defects: US Preventive Services Task Force Reaffirmation Recommendation Statement",
+     "first_author": "US Preventive Services Task Force",
+     "year": 2023,
+     "journal": "JAMA",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "The USPSTF recommends that all persons planning to or who could become pregnant take a daily supplement containing 0.4 to 0.8 mg (400 to 800 μg) of folic acid.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "More folic acid means more protection",
+   "reality": "Not for most people. In 1,060 women, 4 mg prevented no more birth defects than 0.4 mg. For homocysteine, the effect levels off a little above 1 mg.",
+   "sources": [
+    {
+     "pmid": "34959975",
+     "doi": "10.3390/nu13124422",
+     "title": "Efficacy of 4.0 mg versus 0.4 mg Folic Acid Supplementation on the Reproductive Outcomes: A Randomized Controlled Trial",
+     "first_author": "Bortolus",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "FA 4.0 mg supplementation was not associated with different occurrence of CMs, compared to FA 0.4 mg supplementation.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38478042",
+     "doi": "10.1007/s00394-024-03344-8",
+     "title": "Optimal folic acid dosage in lowering homocysteine: Precision Folic Acid Trial to lower homocysteine (PFAT-Hcy)",
+     "first_author": "Huang",
+     "year": 2024,
+     "journal": "Eur J Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the efficacy of FA in lowering tHcy reaches a plateau if the daily dosage exceeds 1.2 mg",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Folic acid is synthetic, so it builds up and harms you",
+   "reality": "Some of it does stay unchanged in your blood for a while, and methylfolate leaves less of it. But a 2026 review of 61 studies found no consistent link between that leftover folic acid and any health problem. It's still a reason not to take more than you need.",
+   "sources": [
+    {
+     "pmid": "42739064",
+     "doi": "10.3390/nu18172887",
+     "title": "Unmetabolized Folic Acid: Biology, Epidemiology, and Clinical Consequences: A Systematic Review",
+     "first_author": "Frye",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Observational UMFA-outcome associations were inconsistent, confounded by total folate, and unreplicated.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41971363",
+     "doi": "10.3389/fnut.2026.1679067",
+     "title": "Using 6S-5-methyltetrahydrofolate instead of folic acid in prenatal multivitamin reduces unmetabolized folic acid concentrations in the mother-fetus dyad: a 24-week randomized controlled trial",
+     "first_author": "Draicchio",
+     "year": 2026,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were significantly fewer participants (7% vs. 31%) with detectable UMFA",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Folic acid in pregnancy causes autism or twins",
+   "reality": "US experts went looking for exactly this in 2023. Across nine studies they found no clear rise in twins, autism or cancer in mothers.",
+   "sources": [
+    {
+     "pmid": "37526714",
+     "doi": "10.1001/jama.2023.9864",
+     "title": "Folic Acid Supplementation to Prevent Neural Tube Defects: Updated Evidence Report and Systematic Review for the US Preventive Services Task Force",
+     "first_author": "Viswanathan",
+     "year": 2023,
+     "journal": "JAMA",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "No study reported statistically significant harms (multiple gestation, autism, and maternal cancer) associated with pregnancy-related folic acid exposure.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Lower homocysteine means a safer heart",
+   "reality": "It sounds logical, but it failed the test. In 593 heart patients, folic acid cut homocysteine by 18% and they had just as many heart problems.",
+   "sources": [
+    {
+     "pmid": "12821232",
+     "doi": "10.1016/s0735-1097(03)00485-6",
+     "title": "Secondary prevention with folic acid: effects on clinical outcomes",
+     "first_author": "Liem",
+     "year": 2003,
+     "journal": "J Am Coll Cardiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Homocysteine might therefore merely be a modifiable marker of disease.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [
+  {
+   "name": "Triglycerides",
+   "why": "Already in the vocabulary. A 2022 review (PMID 34002661, 34 trials for all blood fats) finds 9.78 mg/dL lower (95% CI 4.0 to 15.5), just under the trivial line of 10. Left out: only the abstract is open, it does not say how many trials measured triglycerides, and nobody buys folic acid for this."
+  },
+  {
+   "name": "LDL Cholesterol",
+   "why": "Same review: -0.97 mg/dL (95% CI -6.82 to 4.89), no clear effect. Long 2026 (4 trials, 400 people with high homocysteine) finds -3.64 (-5.91 to -1.36). Trivial or none either way."
+  },
+  {
+   "name": "Uric Acid",
+   "why": "One large substudy only (CSPPT, PMID 28148501, 15,364 people): 4 micromol/L less rise than control. Too small to matter."
+  },
+  {
+   "name": "Kidney Disease",
+   "why": "One large substudy only (CSPPT, PMID 27548766, 15,104 people). Medical use in kidney patients, so left out."
+  }
+ ],
+ "unsure": [
+  "SAFETY: the NIH Office of Dietary Supplements page answered 403 and MedlinePlus and NHS pages were not reachable. The US limit of 1,000 mcg is cited from Orozco 2016 (PMID 27043623), as on the B-complex page.",
+  "SAFETY: capecitabine rests on two patients (Stefanelli 2022) and an older case title (Clippe 2003, PMID 12924465, no abstract). The same worry probably applies to 5-FU, but no source for that was opened, so it is not on the page.",
+  "SAFETY: sulfadoxine-pyrimethamine and similar malaria drugs: the one trial at 400 mcg a day in the 2026 Cochrane review saw little or no difference; the harm is at higher doses.",
+  "SAFETY: gestational diabetes. Several cohort studies link high-dose folic acid or high blood levels to it (for example PMID 43125886, 1,659 women). Observational only, not on the page. A reviewer may want it there.",
+  "SAFETY: Long 2026 says more heart events occurred in trials at 15 mg a day (three studies, 35 events), without a comparison. ASFAST (15 mg, 315 people) found no rise. Not on the page.",
+  "Official pages read and used as a check on the wording, with no DOI to cite: CDC About Folic Acid (400 mcg daily; 4,000 mcg after an affected pregnancy, with a doctor), CDC clinical overview (4,000 mcg from one month before through the first 3 months), CDC MTHFR, CDC folic acid safety, and the DailyMed label for 1 mg tablets (setid 4889d474-bd72-46ba-81d6-5511d8a85abb: masks pernicious anemia, phenytoin, rare allergic reactions with rash and bronchospasm).",
+  "Birth Defects: Laurence 1981 reports p = 0.04, but only when women who did not take the tablets are moved to the control side. As randomized it is 2 of 60 against 4 of 51, so it is counted as none.",
+  "Birth Defects is one letter above the rules (see grade_override). ICMR 2000 and the Hungarian trials gave folic acid inside a multivitamin and are not counted here.",
+  "Heart Disease: Li 2016 pools 8 folic-acid-alone trials for all heart and artery events including stroke (RR 0.90, 0.82 to 0.99). An expert could grade that instead and get C small. We graded coronary heart disease, as on the Vitamin B Complex page, because the pooled gain is strokes.",
+  "Stroke and Heart Disease counts (5 and 7) come from the subgroup table in Li 2016. It does not list which trials are in each subgroup.",
+  "Cognition: Bai 2021 (PMID 33749643) and Sato (12220694, 15741530) are retracted and not counted. The Akhgarjand 2022 memory pool includes Bai 2021. Sensitive to how open-label Chinese trials are scored.",
+  "Cognition: Liu W 2024 gives no direct folic acid against placebo number in its abstract. The combined arm was not clearly better than placebo (0.456) and barely differed from folic acid alone (0.038), so it is counted as none.",
+  "Depression: Venkatasubramanian 2013 (PMID 23507369) compared 5 mg with 1.5 mg and had no control group, so it is not counted. Godfrey 1990 mixed depression with schizophrenia.",
+  "Expressions of concern: Bahmani 2014 (PMID 24628390) is in the CRP pool and Asemi 2014 (PMID 24828019) in the glucose pool.",
+  "Blood Flow: the 2023 review has 21 trials for all artery markers, but only 7 comparisons for the percentage measure, so the count of 14 is from de Bree 2007 and is a floor.",
+  "Birth Weight: could be read as none (D) if the newer review is preferred to Cochrane 2013.",
+  "Sperm Quality: the Li X 2023 motility result is printed with a confidence interval that crosses zero and p = 0.003, so one of them is a misprint. da Silva 2013 (JBRA Assist Reprod) was only seen inside that review.",
+  "CSPPT and the Papakostas trials: funding and company ties were not in the abstracts, so funding_or_coi is empty for them. Worth checking in the full papers.",
+  "Scite check pending. Consensus and Scite were not used."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed and Europe PMC",
+   "query": "folic acid OR folate OR methylfolate AND randomized, by outcome: neural tube defects, stroke, cardiovascular, homocysteine, cognition, dementia, depression, cancer, adenoma, blood pressure, glucose, CRP, endothelial, hot flushes, fertility, sperm, preterm, preeclampsia, birth weight",
+   "results": "Titles read for every outcome; full texts opened for 18 papers"
+  },
+  {
+   "tool": "Europe PMC",
+   "query": "(folate OR folic acid OR methylfolate) AND TITLE:(depression OR depressive) AND randomized",
+   "results": "49"
+  },
+  {
+   "tool": "Europe PMC",
+   "query": "folic acid AND TITLE:(time of day OR morning OR evening OR bedtime)",
+   "results": "16, none on folic acid timing"
+  },
+  {
+   "tool": "Europe PMC",
+   "query": "folic acid with or without food, absorption",
+   "results": "No trial of a plain folic acid tablet with and without a meal among the titles read"
+  },
+  {
+   "tool": "Europe PMC",
+   "query": "unmetabolized folic acid in title",
+   "results": "21"
+  },
+  {
+   "tool": "Europe PMC",
+   "query": "folic acid AND capecitabine in title",
+   "results": "9"
+  },
+  {
+   "tool": "Europe PMC",
+   "query": "folic acid AND (adverse event OR safety OR toxicity) in title",
+   "results": "232, first 40 read"
+  },
+  {
+   "tool": "Retraction Watch database",
+   "query": "asbaghi; folic; folate; PMIDs of counted trials",
+   "results": "Retracted: 33749643, 12220694, 15741530, 23937678, 39243316. None is counted"
+  },
+  {
+   "tool": "WebFetch",
+   "query": "CDC folic acid pages (about, clinical overview, MTHFR, safety); DailyMed folic acid 1 mg label",
+   "results": "Opened"
+  }
+ ]
+}
