@@ -14,13 +14,13 @@
    "effect": "too_little_research",
    "direction": "improves",
    "studies": 1,
-   "studies_basis": "Hand count. One placebo-controlled trial (Simas 2026) gave a sea moss capsule and measured fitness. We could only read its summary.",
+   "studies_basis": "Hand count. One placebo-controlled trial (Simas 2026) gave a sea moss supplement and measured fitness. We could only read its summary.",
    "participants": 57,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "One company-linked trial found a small fitness gain. That's a single 30-day study of a capsule, so it can't settle it, and nobody has repeated it that we could find.",
+   "grade_reason": "One company-linked trial found a small fitness gain, but the part we could read doesn't show that VO2 max rose more than on placebo. It's a single 30-day study, and nobody has repeated it that we could find.",
    "safety_label": null,
    "effect_number": "VO2 max +1.54 mL/kg/min in the 500 mg group (p<0.01). The placebo group's change isn't in the summary.",
    "real_life": "The gain was 1.54 points of VO2 max, the score for how much oxygen you can use. Regular cardio is still the thing to spend your effort on.",
@@ -34,9 +34,9 @@
      "finding": "The summary gives no result for this dose."
     }
    ],
-   "dose": "500 mg a day, in a capsule",
+   "dose": "500 mg a day",
    "duration": "30 days",
-   "plain_english": "One small trial says a sea moss capsule may help your cardio a little. The authors work for a company in Brazil, and the part we could read doesn't show how the placebo group's fitness changed. It also tested a capsule, not the gel. Don't buy a jar for this yet.",
+   "plain_english": "One small trial says a small daily dose of sea moss may help your cardio a little. The authors work for a company in Brazil, and the part we could read doesn't show how the placebo group's fitness changed. It also tested 500 mg a day, not spoonfuls of gel. Don't buy a jar for this yet.",
    "sources": [
     {
      "pmid": null,
@@ -71,7 +71,7 @@
      "pmid": null,
      "doi": "10.29011/2574-7754.102637",
      "who": "Simas 2026: 57 healthy adults, 30 days",
-     "result": "benefit"
+     "result": "split"
     }
    ]
   },
@@ -103,9 +103,9 @@
      "finding": "After 3 weeks on capsules, 74% on one kind of sea moss and 37% on another said their health was better. With no placebo group, you can't tell what the seaweed did."
     }
    ],
-   "dose": "500 mg a day, in a capsule",
+   "dose": "500 mg a day",
    "duration": "30 days",
-   "plain_english": "\"More energy\" is a big reason people buy sea moss, and only one small trial backs it. It tested a capsule and doesn't give the size of the change. Treat it as a maybe.",
+   "plain_english": "\"More energy\" is a big reason people buy sea moss, and only one small trial backs it. It tested 500 mg a day, not spoonfuls of gel, and its summary doesn't give the size of the change. Treat it as a maybe.",
    "sources": [
     {
      "pmid": null,
@@ -164,14 +164,14 @@
    "groups": [
     {
      "group": "Type 2 diabetes",
-     "finding": "In 30 people on diabetes pills, those who also ate 100 g of seaweed pudding a day for 14 days saw fasting sugar fall 18 mg/dL, against 5 without it. Two hours after eating it fell 42, against 2. Nobody has repeated it that we could find."
+     "finding": "In 30 people on diabetes pills, those who also got a pudding with 100 g of red seaweed in it for 14 days saw fasting sugar fall 18 mg/dL, against 5 without it. Two hours after eating it fell 42, against 2. Nobody has repeated it that we could find."
     },
     {
      "group": "Healthy people",
      "finding": "No clear change after a meal in 10 students who ate 100 g of seaweed pudding, and none in a second study that added the seaweed's fiber to a meal. Neither says people were assigned at random, so we don't count them."
     }
    ],
-   "dose": "100 g of seaweed pudding a day",
+   "dose": "Pudding with 100 g of red seaweed in it",
    "duration": "14 days",
    "plain_english": "One student project in people with type 2 diabetes found a big drop in blood sugar on a pudding made from Eucheuma, a warm-water seaweed sold as sea moss. It needs a proper trial before anyone relies on it. In healthy people, two other studies saw no change after a meal.",
    "sources": [
@@ -465,11 +465,11 @@
    "grade_override": null,
    "grade_reason": "A 2026 Cornell test of 66 US products found arsenic and mercury in dried sea moss. The gels did better: arsenic was too low to detect and mercury showed up only in traces. The part we could read doesn't give amounts.",
    "safety_label": "Arsenic in dried products",
-   "effect_number": "66 US products (53 dried, 13 gels): arsenic, cobalt and mercury detected in dried; in gels, arsenic and cobalt below detection and mercury at trace levels. Separate test: the toxic form of arsenic at 8.9 mcg per gram in one seaweed supplement, type of seaweed not given.",
+   "effect_number": "66 US products (53 dried, 13 gels): arsenic, cobalt and mercury detected in dried; in gels, arsenic and cobalt below detection and mercury at trace levels. Separate test: the toxic form of arsenic at 8.9 mcg per gram in one seaweed supplement sold for thyroid support, type of seaweed not given.",
    "real_life": "A one-off serving isn't the worry. A spoonful every day for years is a bigger one. The FDA says cadmium, one of the metals seaweed can carry, leaves the body slowly and builds up over years.",
    "groups": [
     {
-     "group": "Dried sea moss and powders",
+     "group": "Dried sea moss",
      "finding": "Where the metals turned up. Buy one with a batch report showing real numbers for arsenic, lead, cadmium and mercury."
     },
     {
@@ -505,7 +505,7 @@
      "year": 2022,
      "journal": "Chemosphere",
      "type": "other",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "Inorganic arsenic was only detectable in the seaweed samples, and was elevated (8900 ng g^-1^) in one product.",
      "funding_or_coi": null
     },
@@ -558,7 +558,7 @@
    "effect": "small",
    "direction": "worsens",
    "studies": 0,
-   "studies_basis": "No trial would test this, so the count is 0. This rests on a lab test of 66 US products, a 2026 recall, and two reports of poisoning from wild-picked Gracilaria. The recall comes from the FDA's website, the warning signs from the CDC's, and the storage advice from both. Those are web pages, not research papers, so we name them but don't list them as sources.",
+   "studies_basis": "No trial would test this, so the count is 0. This rests on a lab test of 66 US products, a 2026 recall, and two reports of poisoning from eating Gracilaria. The recall comes from the FDA's website, the warning signs from the CDC's, and the storage advice from both. Those are web pages, not research papers, so we name them but don't list them as sources.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
@@ -566,7 +566,7 @@
    "grade_override": null,
    "grade_reason": "A test of 66 US products found germs that included Salmonella. In January 2026 every flavor of one big brand's gel was recalled over a possible botulism risk, though nobody was reported sick. The gels ran from very acidic to not acidic at all, and the CDC says low-acid foods are commonly linked to botulism.",
    "safety_label": "Germs found, one big recall",
-   "effect_number": "66 US products: gel acidity ran from pH 2.7 to 7.1, and germs identified in the set included Salmonella, Cronobacter, Staphylococcus and Escherichia. The summary doesn't say how many products had each. Wild seaweed poisoning in the Philippines, 2002 to 2003: 36 sick, 8 deaths.",
+   "effect_number": "66 US products: gel acidity ran from pH 2.7 to 7.1, and germs identified in the set included Salmonella, Cronobacter, Staphylococcus and Escherichia. The summary doesn't say how many products had each. Seaweed poisoning in the Philippines, 2002 to 2003: 36 sick, 8 deaths.",
    "real_life": "Botulism is a medical emergency. The CDC's warning signs are trouble breathing or swallowing, slurred speech, blurry or double vision, droopy eyelids, trouble moving your eyes and weak muscles. Vomiting, nausea, stomach pain or diarrhea can come too. If you get these after eating a gel, go to the ER right away. Don't wait.",
    "groups": [
     {
@@ -579,7 +579,7 @@
     },
     {
      "group": "Picking your own",
-     "finding": "Don't. Wild Gracilaria has killed people in the Philippines and Japan. In the Philippines, the cause was a natural toxin in the seaweed."
+     "finding": "Don't. Eating Gracilaria has killed people in the Philippines and Japan. In the Philippines, the cause was a natural toxin in the seaweed."
     },
     {
      "group": "Be extra careful",
@@ -659,7 +659,7 @@
     },
     {
      "group": "Healthy kidneys",
-     "finding": "We found no sea moss case. The one report was an extreme diet, not a spoonful a day. But large amounts of fruit or salt substitutes have raised potassium this way even in people without kidney disease."
+     "finding": "We found no sea moss case. The one report was an extreme diet, not a spoonful a day. But salt substitutes and supplements have pushed potassium too high even in people with healthy kidneys."
     }
    ],
    "dose": "Not given in the report",
@@ -784,7 +784,7 @@
   }
  ],
  "dosing": {
-  "typical": "No dose is proven, and we found no finished trial of the jarred gel. The one fitness trial used a 500 mg capsule a day, which tells you nothing about tablespoons of gel. If you eat it anyway, go by iodine, not spoonfuls: adults need about 150 mcg a day and shouldn't pass 1,100 mcg from everything combined. No iodine number on the label? Pick another product.",
+  "typical": "No dose is proven, and we found no finished trial of the jarred gel. The one fitness trial used 500 mg a day, which tells you nothing about tablespoons of gel. If you eat it anyway, go by iodine, not spoonfuls: adults need about 150 mcg a day and shouldn't pass 1,100 mcg from everything combined. No iodine number on the label? Pick another product.",
   "timing": "Not studied. The fitness trial ran for 30 days. No study tells us how long is safe, so we can't promise daily use for months is fine.",
   "with_food": "Not studied. In one study, people took their capsules after meals.",
   "sources": [
@@ -889,7 +889,7 @@
   },
   {
    "form": "Capsules, powder and gummies",
-   "what_we_know": "Easier to dose. The only fitness trial used capsules, at 500 mg a day of Chondrus crispus. Check how much sea moss you get and whether iodine is listed.",
+   "what_we_know": "Easier to dose. The only fitness trial used 500 mg a day of Chondrus crispus, but the part we could read doesn't say in what form. Check how much sea moss you get and whether iodine is listed.",
    "sources": [
     {
      "pmid": null,
@@ -907,7 +907,7 @@
   },
   {
    "form": "Which seaweed is it?",
-   "what_we_know": "\"Sea moss\" can mean true Irish moss (Chondrus crispus) or warm-water seaweeds like Gracilaria and Eucheuma. It matters for iodine. A Dutch report put a safe amount at about 26 g a day for Chondrus, but only 0.1 g for one Gracilaria. Look for the Latin name, and for a tested iodine number, because even Irish moss varies.",
+   "what_we_know": "\"Sea moss\" can mean true Irish moss (Chondrus crispus) or warm-water seaweeds like Gracilaria and Eucheuma. It matters for iodine. A Dutch report's rough guess at a safe amount was about 26 g a day for Chondrus, but only 0.1 g for one Gracilaria. Look for the Latin name, and for a tested iodine number, because even Irish moss varies.",
    "sources": [
     {
      "pmid": null,
@@ -1331,7 +1331,7 @@
   },
   {
    "claim": "\"Wildcrafted means it's cleaner.\"",
-   "reality": "The metals in sea moss come from the water it grew in, and \"wildcrafted\" doesn't tell you what was in that water. Wild-picked Gracilaria has even caused deadly poisonings in Asia. A batch lab report tells you more than the word does.",
+   "reality": "The metals in sea moss come from the water it grew in, and \"wildcrafted\" doesn't tell you what was in that water. Gracilaria has even caused deadly poisonings in Asia. A batch lab report tells you more than the word does.",
    "sources": [
     {
      "pmid": "41730053",
@@ -1399,7 +1399,7 @@
   "SAFETY: how long homemade gel stays safe in the fridge has no study we found, so no day count is given.",
   "SAFETY: the NIH iodine sheet refused to open. Search extracts say high-dose iodine can add to methimazole; the case we could read (23529350) went the other way, with an overactive thyroid getting worse. The page gives only the case and says ask first.",
   "Almost every source here was read as an abstract or summary. The fitness trial (10.29011/2574-7754.102637), the Cornell paper, Knaub 2026 and the Indonesian studies sit on sites this session could not reach.",
-  "The fitness trial: a seller's page, seen second hand, says the paper's own between-group comparisons were not clear. If the full text shows that, Endurance and Fatigue become direction neutral. The D stands either way.",
+  "The fitness trial: a seller's page, seen second hand, says the paper's own between-group comparisons were not clear, and search extracts give the VO2 max gain (33.68 to 35.22) and the drop in fatigue as changes from the start. The summary doesn't say whether it was a capsule, powder or gel. If the full text shows that, Endurance and Fatigue become direction neutral. The D stands either way.",
   "Andersen 2019 prints Chondrus iodine as 47 mg/g, which must be mcg/g by its own arithmetic (45 g gave 2.1 mg). We used the 2.1 mg. The summary does not say whether the 45 g was fresh or dried.",
   "The 0.1 g a day figure for Gracilaria verrucosa is a rough estimate in the Dutch report, built on a small study that picked that seaweed for its high iodine. Shop Gracilaria may hold much less.",
   "The third thyroid case (Uwaifo 2024, 10.1016/j.eprac.2024.03.034) is known by title only, so it is not listed as a source. The Knaub case also appeared as a 2024 abstract and is counted once.",
@@ -1461,6 +1461,11 @@
    "tool": "OpenAlex resolve_references",
    "query": "All DOIs and PMIDs cited",
    "results": "All matched, none flagged as retracted"
+  },
+  {
+   "tool": "PubMed",
+   "query": "sea moss species AND (retracted OR expression of concern); seaweed Gracilaria poisoning papers",
+   "results": "4 retracted papers (lab, mouse, review, seaweed disease), none used here; no poisoning summary says the seaweed was wild-picked"
   }
  ]
 }

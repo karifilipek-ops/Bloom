@@ -445,5 +445,236 @@
    "matters": false
   }
  ],
- "grades": "all hold"
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "partly",
+   "why": "The serum trial (10.3390/cosmetics13030123) is real and compared two moisturizing serums. The skin row was dropped, so the finding now sits in the skin myth instead.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c2",
+   "verdict": "partly",
+   "why": "The serum trial (10.3390/cosmetics13030123) is real and compared two moisturizing serums. The skin row was dropped, so the finding now sits in the skin myth instead.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c3",
+   "verdict": "partly",
+   "why": "The serum trial (10.3390/cosmetics13030123) is real and compared two moisturizing serums. The skin row was dropped, so the finding now sits in the skin myth instead.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c4",
+   "verdict": "partly",
+   "why": "The serum trial (10.3390/cosmetics13030123) is real and compared two moisturizing serums. The skin row was dropped, so the finding now sits in the skin myth instead.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c5",
+   "verdict": "partly",
+   "why": "The serum trial (10.3390/cosmetics13030123) is real and compared two moisturizing serums. The skin row was dropped, so the finding now sits in the skin myth instead.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c6",
+   "verdict": "partly",
+   "why": "The unsourced sentence is gone. The proposed wording is refused: the NIH page would not open for me either. The page uses the methimazole case that can be read.",
+   "evidence_pmids": [
+    "23529350"
+   ]
+  },
+  {
+   "id": "c7",
+   "verdict": "confirmed",
+   "why": "Only the 2006 thesis (openalex W80049263) is described as randomized.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c8",
+   "verdict": "confirmed",
+   "why": "The thesis has 30 people.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c9",
+   "verdict": "confirmed",
+   "why": "Nafisah 2014 ran two test meals in order in 10 students; Bentouimou 1997 states no random assignment and no number of people.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c10",
+   "verdict": "confirmed",
+   "why": "The note to colleagues is gone and the two studies with no change are described.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c11",
+   "verdict": "confirmed",
+   "why": "CDC's botulism page lists the signs now on the page.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c12",
+   "verdict": "confirmed",
+   "why": "FDA's cadmium page says the body clears it slowly and it builds up over years.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c13",
+   "verdict": "confirmed",
+   "why": "The 5% line is gone: the starting value isn't in the summary.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c14",
+   "verdict": "partly",
+   "why": "The gummies line had no source and is gone. The rest of the proposed wording says the trial used capsules, which the summary never states, so that went too (see s1).",
+   "evidence_pmids": []
+  },
+  {
+   "id": "f1",
+   "verdict": "confirmed",
+   "why": "A skin trial of a serum exists; the page now says so in the skin myth.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "f2",
+   "verdict": "partly",
+   "why": "Unsourced wording removed; the proposed replacement has no source I could open.",
+   "evidence_pmids": [
+    "23529350"
+   ]
+  },
+  {
+   "id": "f3",
+   "verdict": "confirmed",
+   "why": "One randomized study, 30 people.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "f4",
+   "verdict": "partly",
+   "why": "The studies exist, but none with a comparison group says it was randomized, so no Iron Levels row. The low iron myth covers it.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "f5",
+   "verdict": "confirmed",
+   "why": "Fix is in the file and the claim now has a source, or is gone.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "f6",
+   "verdict": "confirmed",
+   "why": "Fix is in the file and the claim now has a source, or is gone.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "f7",
+   "verdict": "confirmed",
+   "why": "Fix is in the file and the claim now has a source, or is gone.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "f8",
+   "verdict": "confirmed",
+   "why": "Fix is in the file and the claim now has a source, or is gone.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "f9",
+   "verdict": "confirmed",
+   "why": "Fix is in the file and the claim now has a source, or is gone.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "f10",
+   "verdict": "confirmed",
+   "why": "Fix is in the file and the claim now has a source, or is gone.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "f11",
+   "verdict": "confirmed",
+   "why": "DailyMed labels for lisinopril and spironolactone opened: both can raise potassium.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "f12",
+   "verdict": "confirmed",
+   "why": "NCT07127393 (30 men, completed, no results posted) and NCT07985679 (not yet recruiting) opened.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "f13",
+   "verdict": "confirmed",
+   "why": "The summary now says no finished trial of the gel was found.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "grade:Blood Glucose",
+   "verdict": "confirmed",
+   "why": "Blind counts were 2 and 3. The right count is 1; the letter is D either way.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "s1",
+   "verdict": "confirmed",
+   "why": "New. The Simas summary never says capsule. Removed from Endurance, Fatigue, dosing and forms.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "s2",
+   "verdict": "confirmed",
+   "why": "New. The VO2 max gain is given only for the 500 mg group, so the Endurance trial is counted as split, not benefit. Still D.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "s3",
+   "verdict": "confirmed",
+   "why": "New. The thesis added 100 g of red seaweed to a pudding; it was not 100 g of pudding.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "s4",
+   "verdict": "confirmed",
+   "why": "New. The review blames salt substitutes and supplements, not fruit, when kidneys are normal.",
+   "evidence_pmids": [
+    "29588531"
+   ]
+  },
+  {
+   "id": "s5",
+   "verdict": "confirmed",
+   "why": "New. Neither poisoning summary says the seaweed was wild-picked. Wild removed in four places.",
+   "evidence_pmids": [
+    "15377161",
+    "7725321"
+   ]
+  },
+  {
+   "id": "s6",
+   "verdict": "confirmed",
+   "why": "New. The US product test covers dried sea moss and gels, not powders.",
+   "evidence_pmids": [
+    "42710593"
+   ]
+  },
+  {
+   "id": "s7",
+   "verdict": "confirmed",
+   "why": "New. Read in full: the product with 8.9 mcg per gram was a seaweed supplement sold for thyroid support.",
+   "evidence_pmids": [
+    "35182530"
+   ]
+  },
+  {
+   "id": "s8",
+   "verdict": "confirmed",
+   "why": "New. The Dutch safe amounts are rough estimates, and the page now says so in the forms text too.",
+   "evidence_pmids": []
+  }
+ ]
 }

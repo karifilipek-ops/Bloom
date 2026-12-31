@@ -4,7 +4,7 @@
  "updated": "2026-12-31",
  "rubric": "1.4",
  "status": "draft",
- "one_liner": "Worth a try if you lie awake and want something gentle: two small trials had poor sleepers dropping off a few minutes sooner. The calm-in-a-capsule pitch is weaker, because very little swallowed GABA reaches the brain.",
+ "one_liner": "If you lie awake, this is a long shot with a little behind it: two small trials had poor sleepers dropping off a few minutes sooner. The calm-in-a-capsule pitch is weaker, because very little swallowed GABA reaches the brain.",
  "rows": [
   {
    "id": "falling-asleep",
@@ -35,7 +35,7 @@
    "grade_override": null,
    "grade_reason": "Two small trials recorded brain waves overnight and both had people dropping off sooner, which is the strongest thing GABA has going for it. But one had only 10 people on the dummy pill, whose own falling-asleep time got worse during the trial, and the other was run by the company that sells the ingredient.",
    "safety_label": null,
-   "effect_number": "Byun 2018, 300 mg for 4 weeks in 40 people with insomnia symptoms: time to fall asleep 13.4 minutes before and 5.7 after on GABA, against 7.0 and 15.2 on placebo; the group-by-time test was the one clear result in the trial (p = 0.009). Yamatsu 2016, 100 mg for 1 week in 10 poor sleepers: shorter time to fall asleep than placebo, no minutes given in the abstract.",
+   "effect_number": "Byun 2018, 300 mg for 4 weeks in 40 people with insomnia symptoms: time to fall asleep 13.4 minutes before and 5.7 after on GABA, against 7.0 and 15.2 on the dummy pill; the group-by-time test was the one clear result in the trial (p = 0.009). Yamatsu 2016, 100 mg for 1 week in 10 poor sleepers: shorter time to fall asleep than on the dummy pill, no minutes given in the abstract.",
    "real_life": "Call it a few minutes sooner, in people who already take a while to drop off. We want 10 minutes before we call it noticeable, and the best measured result here was about 8.",
    "groups": [
     {
@@ -157,9 +157,9 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The trials point different ways. The best measured one, 4 weeks of 300 mg with overnight recording, saw sleep scores improve about equally on GABA and on the dummy pill. A 90-day trial in 30 women and a 1-week trial in 10 poor sleepers each found part of their sleep score better than placebo.",
+   "grade_reason": "The trials point different ways. The best measured one, 4 weeks of 300 mg with overnight recording, saw sleep scores improve about equally on GABA and on the dummy pill. A 90-day trial in 30 women and a 1-week trial in 10 poor sleepers each found part of their sleep score better than the dummy pill.",
    "safety_label": null,
-   "effect_number": "Byun 2018, 300 mg for 4 weeks: sleep questionnaire total fell from 11.0 to 9.8 of 21 on GABA and 11.0 to 9.9 on placebo, with no difference between the groups. Guimarães 2024, 200 mg for 90 days in 30 sedentary women with overweight or obesity who also exercised: habitual sleep efficiency on the same questionnaire improved against placebo. Yamatsu 2016, 100 mg for 1 week: better scores for how people felt on waking, and more non-dreaming sleep.",
+   "effect_number": "Byun 2018, 300 mg for 4 weeks: sleep questionnaire total fell from 11.0 to 9.8 of 21 on GABA and 11.0 to 9.9 on the dummy pill, and insomnia severity fell from 14.6 to 11.5 on GABA against 16.9 to 12.9 on the dummy pill, with no difference between the groups on either. Guimarães 2024, 200 mg for 90 days in 30 sedentary women with overweight or obesity who also exercised: habitual sleep efficiency on the same questionnaire improved against the dummy pill. Yamatsu 2016, 100 mg for 1 week: better scores for how people felt on waking, and more non-dreaming sleep.",
    "real_life": "Nobody can tell you how many points of a sleep score to expect. Our line for a change people notice on that 21-point questionnaire is 3 points, and the trial that measured it carefully found no gap against the dummy pill at all.",
    "groups": [
     {
@@ -168,7 +168,7 @@
     },
     {
      "group": "People at risk of diabetes",
-     "finding": "In 52 adults aged 50 to 70 taking 1,500 mg a day for 95 days, self-reported sleep quality did not change."
+     "finding": "In 52 adults aged 50 to 70 taking 1,500 mg a day for 95 days, the sleep quality they reported did not change."
     },
     {
      "group": "GABA-enriched foods",
@@ -278,23 +278,23 @@
    "grade_override": null,
    "grade_reason": "The body measurements look better than the way people felt. Heart rhythm, cortisol and a stress protein moved GABA's way in several small trials, while the questionnaires that asked people how tense they felt mostly did not budge. Most of these trials were run by, or with, the company selling the ingredient.",
    "safety_label": null,
-   "effect_number": "Hara 2025, 200 mg before 18 rounds of a video game in 8 men: confusion scored 42.0 against 45.6 on placebo (p = 0.040) and tiredness 35.8 against 41.5 (p = 0.048), on a scale set so that 50 is average; tension and anxiety did not differ. Yoto 2012, 100 mg in 63 adults doing arithmetic under pressure: brain-wave activity held up better than on placebo. Guimarães 2024, 200 mg for 90 days in 30 women: lower negative feeling and lower low-mood scores.",
+   "effect_number": "Hara 2025, 200 mg before 18 rounds of a video game in 8 men: confusion scored 42.0 against 45.6 on the dummy pill and tiredness 35.8 against 41.5, on a scale set so that 50 is average; tension and anxiety did not differ. Yoto 2012, 100 mg in 63 adults doing arithmetic under pressure: brain-wave activity held up better than on the dummy pill. Guimarães 2024, 200 mg for 90 days in 30 women: lower negative feeling and lower low-mood scores.",
    "real_life": "At best a small nudge in how frazzled you feel during something demanding. In the one trial that put a number on it, the difference was about 4 to 6 points on a scale where 10 points is one standard step.",
    "groups": [
     {
      "group": "During a stressful task",
-     "finding": "This is where the positive results sit: arithmetic under time pressure, 18 rounds of a video game, crossing a high bridge. The measurements taken were mostly of the body, not of how people said they felt."
+     "finding": "This is where the positive results sit: mental arithmetic under time pressure, 18 rounds of a video game, crossing a high bridge. The measurements taken were mostly of the body, not of how people said they felt."
     },
     {
      "group": "Everyday stress over weeks",
-     "finding": "Only two long trials exist. Eight weeks of GABA rice improved calmness and worry scores at week 4 and not after, and 90 days of 200 mg lowered negative feeling in 30 women who were also exercising."
+     "finding": "Only two trials have run for weeks. Eight weeks of GABA rice improved calmness and worry scores at week 4 and not after, and 90 days of 200 mg lowered negative feeling in 30 women who were also exercising."
     },
     {
      "group": "Tiredness",
      "finding": "In the video game trial people felt less worn out on GABA. One small trial in people with long-term fatigue found lower cortisol, but their tension scores did not change."
     }
    ],
-   "dose": "100 to 200 mg as a single dose in the acute trials, 200 mg a day in the 90-day trial",
+   "dose": "100 to 200 mg as a single dose, or 200 mg a day in the 90-day trial",
    "duration": "One dose up to 90 days",
    "plain_english": "GABA's calm reputation rests mostly on body measurements: heart rhythm, cortisol, a stress protein in saliva, brain-wave patterns. When trials actually asked people how stressed or tense they felt, the answers usually came back the same as on the dummy pill. The exceptions were small and run by people with something to sell, so keep expectations low.",
    "sources": [
@@ -637,7 +637,7 @@
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Two small trials, and the one that found a gain is hard to believe. It reported 1.3 kg more whole-body fat-free mass than whey protein alone, but no difference in the arms and legs, which is where lifting adds muscle, and no difference in strength. It was run by the company selling the ingredient.",
+   "grade_reason": "Two small trials, and the one that found a gain does not add up. It reported 1.3 kg more whole-body fat-free mass than whey protein alone, but no difference in the arms and legs, which is where lifting adds muscle, and no difference in strength. It was run by the company selling the ingredient.",
    "safety_label": null,
    "effect_number": "Sakashita 2019, 100 mg of GABA with 10 g of whey against 10 g of whey, twice-weekly lifting for 12 weeks in 21 men: whole-body fat-free mass up 1,340 g against 146 g, but arm and leg lean mass 765 g against 586 g, no difference, and no difference in any of the five lifts. De Medeiros Pires 2025, 200 mg for 90 days with training in 26 women: no difference in fat-free mass, fat mass or body weight.",
    "real_life": "Nothing you could count on. The one positive result did not show up in the arms and legs, and nobody got stronger.",
@@ -752,7 +752,7 @@
    "grade_override": null,
    "grade_reason": "Two tiny trials, one of them run by the ingredient's maker in 8 people. European food regulators looked at the cognitive claims in 2009 and found no established link, and the most quoted trial in this area was retracted for data problems.",
    "safety_label": null,
-   "effect_number": "Leonte 2018, 800 mg in 30 young adults: fewer ordering mistakes when two targets flashed close together, no change in visual search speed or accuracy. Hara 2025, 200 mg in 8 gamers: total score 1,171 against 1,075 on placebo (p = 0.006), with no difference in map awareness.",
+   "effect_number": "Leonte 2018, 800 mg in 30 young adults: fewer ordering mistakes when two targets flashed close together, no change in visual search speed or accuracy. Hara 2025, 200 mg in 8 gamers: total score 1,171 against 1,075 on the dummy pill, with no difference in map awareness.",
    "real_life": "A couple of lab tasks and a video game score. Nothing here tells you whether your work, study or training would go better.",
    "groups": [
     {

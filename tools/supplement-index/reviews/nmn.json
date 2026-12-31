@@ -207,5 +207,85 @@
   "clarity": 9,
   "organization": 9,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "The US myth now says only what the EFSA 2026 opinion reports (FDA position in 2022, changed in 2025) and cites it. The lawsuit, the ruling and the month are gone: every page about them is blocked here. That the FDA does not approve supplements was read on fda.gov.",
+   "evidence_pmids": [
+    "42125559"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Added a Heart Disease safety row: Unclear, 0 trials, saying nobody measured it for NMN itself. Not Caution: no direct measurement, and the human evidence conflicts. Counter-evidence from two nicotinamide cohorts added (13,108 patients; 3,231 matched pairs, read as abstracts). The line left side_effects.",
+   "evidence_pmids": [
+    "38374343",
+    "40009360",
+    "41177359",
+    "40362700"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Yi 2023 Table 3 confirmed. LDL is now 8 trials and 340 people, triglycerides 7 and 310. LDL on 900 mg (146 vs 119 mg/dL, p = 0.02) is shown with its higher start (133 vs 114); counted as none because the other two doses showed nothing. Both stay D.",
+   "evidence_pmids": [
+    "36482258"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "side_effects now says the 24-week trial at 1,250 mg a day was generally well tolerated but its authors call for careful safety checks (DOI 10.1038/s41514-026-00482-7, abstract).",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "upper_limit keeps 2,000 mg a day for the trials we count and now names the open-label study at 3,000 mg a day for 42 days, in which 9 people took NMN alone.",
+   "evidence_pmids": [
+    "43030118"
+   ]
+  },
+  {
+   "id": "Endurance",
+   "action": "disputed",
+   "what": "Stays D, as the reviewer also concluded. 3 of 4 trials found nothing, the fourth moved one threshold, and the pooled gain mixes in walking tests.",
+   "evidence_pmids": [
+    "34238308",
+    "41651893",
+    "42774067"
+   ]
+  },
+  {
+   "id": "Blood Pressure",
+   "action": "disputed",
+   "what": "Stays D, as the reviewer also concluded. The row is graded on the top number, which is not clear in either 2026 pool; the small drop in the bottom number is stated.",
+   "evidence_pmids": [
+    "41901064",
+    "42514320"
+   ]
+  },
+  {
+   "id": "Study counts",
+   "action": "partly",
+   "what": "Higher blind counts for strength, muscle mass, glucose, triglycerides, LDL and weight were not adopted beyond Yi: no other trial with a between-group result was found in the full texts we hold or in a new wide search of PubMed, OpenAlex and ClinicalTrials.gov. Yi gives no after-treatment glucose or weight. No grade depends on it.",
+   "evidence_pmids": [
+    "36482258",
+    "35215405",
+    "41540253"
+   ]
+  },
+  {
+   "id": "Doctor advice",
+   "action": "fixed",
+   "what": "Found while fixing: liver disease was named with no source, so it was removed. Heart and kidney disease now cite a 2025 review.",
+   "evidence_pmids": [
+    "40362700"
+   ]
+  }
+ ]
 }

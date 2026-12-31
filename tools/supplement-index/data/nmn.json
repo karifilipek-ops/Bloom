@@ -3,7 +3,7 @@
  "name": "NMN",
  "updated": "2026-12-31",
  "rubric": "1.3",
- "status": "draft",
+ "status": "reviewed",
  "one_liner": "Skip it for now. NMN reliably raises NAD+ in your blood, but in trials that hasn't turned into more strength, better endurance or lower blood sugar, and we found no human trial of whether it helps people live longer. It looks safe over a few months at modest doses, but bottles don't always contain what they claim.",
  "rows": [
   {
@@ -33,7 +33,7 @@
     },
     {
      "pmid": null,
-     "who": "Igarashi 2026 (no PMID yet, DOI 10.1038/s41514-026-00482-7)",
+     "who": "Igarashi 2026 (DOI 10.1038/s41514-026-00482-7)",
      "result": "benefit"
     },
     {
@@ -214,7 +214,7 @@
     },
     {
      "pmid": null,
-     "who": "Nishimura 2025 (no PMID, DOI 10.7600/jpfsm.2024.049)",
+     "who": "Nishimura 2025 (DOI 10.7600/jpfsm.2024.049)",
      "result": "none"
     },
     {
@@ -362,7 +362,7 @@
     },
     {
      "pmid": null,
-     "who": "Igarashi 2026 (no PMID yet, DOI 10.1038/s41514-026-00482-7)",
+     "who": "Igarashi 2026 (DOI 10.1038/s41514-026-00482-7)",
      "result": "none"
     }
    ],
@@ -933,7 +933,7 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 2,
-   "studies_basis": "Counted by hand: placebo-controlled trials that used a standard sleep questionnaire (PSQI). 1 found a benefit and 1 found none. A 58-person trial from 2022 reports better sleep, but it has no DOI or PMID, so it isn't counted.",
+   "studies_basis": "Counted by hand: placebo-controlled trials that used a standard sleep questionnaire (PSQI). 1 found a benefit and 1 found none. A 58-person trial from 2022 reports better sleep, but we couldn't confirm its record, so it isn't counted.",
    "counted_trials": [
     {
      "pmid": "38789831",
@@ -1311,8 +1311,8 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 7,
-   "studies_basis": "Counted by hand: placebo-controlled trials we could confirm on LDL. 1 found a drop and 6 found none.",
+   "studies": 8,
+   "studies_basis": "Counted by hand: placebo-controlled trials we could confirm on LDL. 1 found a drop and 7 didn't. In Yi 2023, LDL ended higher on 900 mg than on placebo, but that group also started higher, and 300 and 600 mg made no difference, so it counts as no effect.",
    "counted_trials": [
     {
      "pmid": "36740954",
@@ -1348,26 +1348,35 @@
      "pmid": "33888596",
      "who": "Yoshino 2021",
      "result": "none"
+    },
+    {
+     "pmid": "36482258",
+     "who": "Yi 2023",
+     "result": "none"
     }
    ],
-   "participants": 260,
+   "participants": 340,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "6 of 7 trials found no change, and a 2026 review found no effect overall. The exception used the highest dose, 2,000 mg a day.",
+   "grade_reason": "7 of 8 trials found no drop, and a 2026 review found no effect overall. The exception used the highest dose, 2,000 mg a day.",
    "safety_label": null,
-   "effect_number": "No clear pooled effect (Yang 2026, low certainty). Pencina 2023, 1,000 mg twice a day for 28 days: -18.73 mg/dL (95% CI -31.85 to -5.60).",
+   "effect_number": "No clear pooled effect (Yang 2026, low certainty). Pencina 2023, 1,000 mg twice a day for 28 days: -18.73 mg/dL (95% CI -31.85 to -5.60). Yi 2023, day 60: 146 mg/dL on 900 mg vs 119 on placebo, p = 0.02 (at the start: 133 vs 114, p = 0.10); 300 mg p = 0.82, 600 mg p = 0.29.",
    "real_life": null,
    "groups": [
     {
      "group": "Very high doses",
-     "finding": "In 30 overweight adults, 2,000 mg a day for 4 weeks lowered LDL by about 19 mg/dL. Nobody has repeated that, and it's far above what most bottles suggest."
+     "finding": "In 30 overweight adults, 2,000 mg a day for 4 weeks lowered LDL by about 19 mg/dL. We found no trial that repeated it."
+    },
+    {
+     "group": "The largest trial",
+     "finding": "In 80 adults, LDL after 60 days was 146 mg/dL on 900 mg a day and 119 on placebo. That group started higher too, at 133 against 114, and lower doses made no difference. So this isn't proof that NMN raises LDL."
     }
    ],
    "dose": "250 to 2,000 mg a day",
    "duration": "4 to 12 weeks",
-   "plain_english": "At normal doses NMN doesn't lower LDL, the \"bad\" cholesterol. One small trial at 2,000 mg a day did see a real drop, but six others saw nothing. It's worth a bigger trial, not a purchase.",
+   "plain_english": "At normal doses NMN doesn't lower LDL, the \"bad\" cholesterol. One small trial at 2,000 mg a day did see a real drop, but seven others didn't. It's worth a bigger trial, not a purchase.",
    "sources": [
     {
      "pmid": "42514320",
@@ -1417,8 +1426,8 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 6,
-   "studies_basis": "Counted by hand: placebo-controlled trials we could confirm on triglycerides. All 6 found no difference.",
+   "studies": 7,
+   "studies_basis": "Counted by hand: placebo-controlled trials we could confirm on triglycerides. All 7 found no difference.",
    "counted_trials": [
     {
      "pmid": "35821806",
@@ -1449,16 +1458,21 @@
      "pmid": "36797393",
      "who": "Katayoshi 2023",
      "result": "none"
+    },
+    {
+     "pmid": "36482258",
+     "who": "Yi 2023",
+     "result": "none"
     }
    ],
-   "participants": 230,
+   "participants": 310,
    "consistency": "high",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "All 6 trials we could confirm found no change, and a 2026 review agrees.",
+   "grade_reason": "All 7 trials we could confirm found no change, and a 2026 review agrees.",
    "safety_label": null,
-   "effect_number": "No clear pooled effect (Yang 2026, moderate certainty). Huang 2022: p = 0.75.",
+   "effect_number": "No clear pooled effect (Yang 2026, moderate certainty). Huang 2022: p = 0.75. Yi 2023: p = 0.29, 0.19 and 0.57 for 300, 600 and 900 mg.",
    "real_life": null,
    "groups": [],
    "dose": "250 to 1,250 mg a day",
@@ -1799,10 +1813,96 @@
      "funding_or_coi": null
     }
    ]
+  },
+  {
+   "id": "heart-disease",
+   "claim": "Heart Disease",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "No human trial of NMN that we found tracked heart attacks or strokes. The question comes from blood tests in people having their hearts checked.",
+   "counted_trials": [],
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "Unclear",
+   "grade_override": null,
+   "grade_reason": "NMN raises two vitamin B3 leftovers that were tied to heart trouble in a 2024 study. A 2025 study of people taking nicotinamide, a similar vitamin, found no extra heart trouble. Nobody has measured it for NMN itself.",
+   "safety_label": "Not measured for NMN",
+   "effect_number": "No NMN data. Highest vs lowest quarter of blood levels, death, heart attack or stroke over 3 years (Ferrell 2024): 4PY HR 1.89 (95% CI 1.26 to 2.84) in US patients and 1.99 (1.26 to 3.14) in Europeans; 2PY 1.64 (1.10 to 2.42) and 2.02 (1.29 to 3.18). A gene-based test in the same paper found no sign of cause, but it was too small to rule one out. Nicotinamide users vs non-users (Wheless 2025): veterans with no earlier event HR 1.07 (0.75 to 1.17), with one 1.04 (0.53 to 2.06); hospital patients 2.02 (0.81 to 5.05) and 0.46 (0.22 to 0.95).",
+   "real_life": "Nobody can tell you yet whether NMN is good, bad or neutral for your heart.",
+   "groups": [
+    {
+     "group": "People having their hearts checked",
+     "finding": "Those with the most of these leftovers in their blood were more likely to die or have a heart attack or stroke over 3 years. They weren't tested on NMN, so this can't show that NMN is to blame."
+    },
+    {
+     "group": "People taking nicotinamide",
+     "finding": "In the records of 13,108 patients, mostly older men, those who took this form of vitamin B3 had no more major heart problems than those who didn't."
+    }
+   ],
+   "dose": "No tested dose in people",
+   "duration": "No tested length in people",
+   "plain_english": "Your body breaks down spare NMN into two leftovers called 2PY and 4PY. In one study, heart patients with more of them had more heart attacks, strokes and deaths. A later study of people taking nicotinamide, a similar vitamin, found no extra risk. Nobody has checked NMN itself. If you have heart or kidney disease, ask your doctor before taking it.",
+   "sources": [
+    {
+     "pmid": "38374343",
+     "doi": "10.1038/s41591-023-02793-8",
+     "title": "A terminal metabolite of niacin promotes vascular inflammation and contributes to cardiovascular disease risk.",
+     "first_author": "Ferrell M",
+     "year": 2024,
+     "journal": "Nat Med",
+     "type": "observational",
+     "read": "full_text",
+     "finding_quote": "2PY and 4PY are also raised by the NAD-raising molecules nicotinamide riboside and nicotinamide mononucleotide",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40362700",
+     "doi": "10.3390/ijms26094463",
+     "title": "High Concentrations of Circulating 2PY and 4PY-Potential Risk Factor of Cardiovascular Disease in Patients with Chronic Kidney Disease.",
+     "first_author": "Dettlaff-Pokora A",
+     "year": 2025,
+     "journal": "Int J Mol Sci",
+     "type": "review",
+     "read": "abstract",
+     "finding_quote": "Due to the increase in circulating 2PY and 4PY levels during treatment with NAD+ boosters, these precursors should be used with caution, especially in patients with increased CVD risk.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2025 study of 13,108 patients found no extra major heart problems in people who took nicotinamide. In a second study, skin patients who took it had fewer heart attacks of one serious type than those who didn't.",
+   "counter_sources": [
+    {
+     "pmid": "40009360",
+     "doi": "10.1001/jamadermatol.2025.0001",
+     "title": "Risk of Major Adverse Cardiovascular Events Following Nicotinamide Exposure.",
+     "first_author": "Wheless L",
+     "year": 2025,
+     "journal": "JAMA Dermatol",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "there was no increased risk of MACE in patients with nicotinamide exposure",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41177359",
+     "doi": "10.1016/j.jaad.2025.10.115",
+     "title": "Decreased risk of cardiovascular disease in dermatology patients taking niacinamide: A TriNetX cohort study.",
+     "first_author": "Salem Y",
+     "year": 2026,
+     "journal": "J Am Acad Dermatol",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Niacinamide supplementation is associated with reductions in certain types of cardiovascular events",
+     "funding_or_coi": null
+    }
+   ]
   }
  ],
  "dosing": {
-  "typical": "No dose has been shown to do something you'd notice. Trials used 250 to 2,000 mg a day, most often 250 to 300 mg. Even 250 mg raises NAD+ in the blood. If you still want to try it, 300 mg a day is the most that Europe's food safety agency has judged safe for adults.",
+  "typical": "No dose has been shown to do something you'd notice. Most trials used 250 to 2,000 mg a day, most often 250 to 300 mg. Even 250 mg raises NAD+ in the blood. If you still want to try it, 300 mg a day is the most that Europe's food safety agency has judged safe for adults.",
   "timing": "One 12-week trial of 108 older adults compared morning with later-in-the-day doses. Overall sleep and tiredness scores were no better than placebo either way. NAD+ in the blood goes back to where it started within about 4 weeks of stopping.",
   "with_food": "We found no trial that compared taking NMN with food and on an empty stomach.",
   "sources": [
@@ -1967,10 +2067,10 @@
   }
  ],
  "safety": {
-  "upper_limit": "There's no official US limit for NMN itself. In 2026, Europe's food safety agency judged up to 300 mg a day safe for adults who aren't pregnant or breastfeeding. Trials have gone up to 2,000 mg a day, but only for about 4 weeks. The longest trials we found ran 24 weeks, at up to 1,250 mg a day.",
-  "side_effects": "Short trials look reassuring. Pooling 10 of them, about 25% of people on NMN and 25% on placebo or no NMN reported any problem. Stomach trouble wasn't more common on NMN, and liver tests didn't change. Nobody knows about years of use. Very high doses changed the reproductive organs of rats, at far more than people take. One more open question: in a 2024 study, people with more of two niacin leftovers in their blood had more serious heart problems over 3 years. NMN raises those same leftovers, but nobody has shown NMN itself harms the heart.",
+  "upper_limit": "There's no official US limit for NMN itself. In 2026, Europe's food safety agency judged up to 300 mg a day safe for adults who aren't pregnant or breastfeeding. The highest dose in the trials we count was 2,000 mg a day, for about 4 weeks. One looser study, where people weren't blinded, gave 3,000 mg a day for 42 days, but only 9 people took NMN alone. The longest trials we found ran 24 weeks, at up to 1,250 mg a day.",
+  "side_effects": "Short trials look reassuring. Pooling 10 of them, about 25% of people on NMN and 25% on placebo or no NMN reported any problem. Stomach trouble wasn't more common on NMN, and liver tests didn't change. A newer 24-week trial at 1,250 mg a day in adults 65 and older found it generally well tolerated, but its authors still call for careful safety checks. Nobody knows about years of use. Very high doses changed the reproductive organs of rats, at far more than people take.",
   "interactions": "We found no human study of NMN with any medicine, so nobody has really checked. Be most careful with cancer treatment: in mice with pancreatic cancer, NMN made chemo work less well. It may lower blood pressure slightly, so keep an eye on yours if you take blood pressure pills.",
-  "talk_to_clinician_first": "Don't take it if you're pregnant or breastfeeding, because there's no safety research. Ask your cancer doctor first if you have cancer or have had it. Check with a doctor if you have heart, kidney or liver disease, or take daily medicine.",
+  "talk_to_clinician_first": "Don't take it if you're pregnant or breastfeeding, because there's no safety research. Ask your cancer doctor first if you have cancer or have had it. Check with a doctor if you have heart or kidney disease, or take daily medicine.",
   "sources": [
    {
     "pmid": "42125559",
@@ -2005,19 +2105,43 @@
     "journal": "npj Aging",
     "type": "RCT",
     "read": "abstract",
-    "finding_quote": "No significant improvement was observed in the primary endpoint of auditory function or in physical performance measures.",
+    "finding_quote": "generally well tolerated, although careful safety monitoring is warranted, and did not induce significant adverse effects",
     "funding_or_coi": null
    },
    {
-    "pmid": "38374343",
-    "doi": "10.1038/s41591-023-02793-8",
-    "title": "A terminal metabolite of niacin promotes vascular inflammation and contributes to cardiovascular disease risk.",
-    "first_author": "Ferrell M",
-    "year": 2024,
-    "journal": "Nat Med",
-    "type": "observational",
+    "pmid": "43030118",
+    "doi": "10.3390/nu18213490",
+    "title": "Unlocking the Healthy Aging Potential of Novel NMN-Based Nutritional Formulations: Cardiopulmonary, Cognitive, and Aging-Related Outcomes in a 42-Day Open-Label Study.",
+    "first_author": "Abe T",
+    "year": 2026,
+    "journal": "Nutrients",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "42-day, open-label, four-arm exploratory clinical study",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41901064",
+    "doi": "10.3390/nu18060890",
+    "title": "Effects of Nicotinamide Mononucleotide Supplementation on Blood Pressure: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+    "first_author": "Zhang M",
+    "year": 2026,
+    "journal": "Nutrients",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "NMN supplementation was associated with a statistically significant but modest reduction in resting DBP",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40362700",
+    "doi": "10.3390/ijms26094463",
+    "title": "High Concentrations of Circulating 2PY and 4PY-Potential Risk Factor of Cardiovascular Disease in Patients with Chronic Kidney Disease.",
+    "first_author": "Dettlaff-Pokora A",
+    "year": 2025,
+    "journal": "Int J Mol Sci",
+    "type": "review",
     "read": "abstract",
-    "finding_quote": "the terminal breakdown products of excess niacin, 2PY and 4PY, are both associated with residual CVD risk",
+    "finding_quote": "these precursors should be used with caution, especially in patients with increased CVD risk",
     "funding_or_coi": null
    },
    {
@@ -2121,8 +2245,21 @@
   },
   {
    "claim": "NMN is illegal in the US",
-   "reality": "Not now. The FDA said in 2022 that it couldn't be sold as a supplement, because it was being studied as a drug. In September 2025 the agency reversed that. Niagen, which sells the rival NR, is suing to undo the change, and in November 2026 a judge let the case go ahead. So NMN is allowed as of December 2026, but that could change. Allowed doesn't mean the FDA has approved it or checked what's in the bottle.",
-   "sources": []
+   "reality": "Not any more, as far as we can tell. In 2022 the FDA treated NMN as shut out of the supplement rules, because it had already been studied as a drug. In 2025 the agency changed its mind and said NMN can count as a supplement. It has flipped once, so it could change again. And the FDA doesn't approve supplements, so being allowed isn't a stamp of safety.",
+   "sources": [
+    {
+     "pmid": "42125559",
+     "doi": "10.2903/j.efsa.2026.10007",
+     "title": "Safety of beta-nicotinamide mononucleotide (β-NMN) pursuant the regulation (EU) 2015/2283 and the bioavailability of nicotinamide from this source in the context of Directive 2002/46/EC.",
+     "first_author": "EFSA NDA Panel",
+     "year": 2026,
+     "journal": "EFSA J",
+     "type": "guideline",
+     "read": "full_text",
+     "finding_quote": "In 2025, the FDA reconsidered its position and concluded that β-NMN can be considered as a dietary supplement.",
+     "funding_or_coi": null
+    }
+   ]
   },
   {
    "claim": "More is better",
@@ -2157,11 +2294,11 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "SAFETY: niacin breakdown products 2PY and 4PY. Ferrell 2024 (PMID 38374343, has a published correction we didn't read) links them to more major heart events over 3 years; NMN raises both. No trial shows NMN causes harm. The page mentions it in side effects; a reviewer should decide whether it deserves its own Caution row.",
+  "SAFETY, settled in review: 2PY and 4PY have their own Heart Disease row, graded Unclear. Never measured for NMN, and the human evidence conflicts (Ferrell 2024 against; Wheless 2025 and Salem 2025 on nicotinamide reassuring). Not Caution, because the rubric says missing research is not a warning. L-Carnitine is Caution for a similar marker (TMAO), but there a trial measured arteries. A 2025 conference abstract on the same question (Lee, 10.1016/j.jid.2025.06.325) and a published letter criticizing Salem 2025 (PMID 42705349) could not be read. Ferrell 2024 has a publisher correction (PMID 38448791) with no abstract; not read.",
   "SAFETY: cancer. Mouse evidence conflicts (Nakazzi 2026 against, Kane 2024 preprint reassuring). An AACR 2025 abstract (10.1158/1538-7445.am2025-4168) also reports more UV skin tumors in mice; it is not on the page because we saw only a conference abstract. Graded Unclear.",
   "SAFETY: the exact NIH upper limit for niacin (35 mg a day, for flushing) was seen only in a search summary because ods.od.nih.gov refused the page. It isn't on the page. NMN isn't known to cause the flush, but nobody states how the US limit applies to it.",
-  "US legal status comes from search summaries of trade and legal press and a hosted copy of the court opinion (Niagen v. FDA, 1:26-cv-00309, filed 2026-02-03, motion to dismiss denied 2026-11-19). The FDA letter (docket FDA-2023-P-0872) and the opinion were not opened: those hosts are blocked here. The myth has no source attached for that reason. Re-check before going public.",
-  "Read as abstracts only: Igarashi 2026 (nature.com blocked), Nishimura 2025 and Nakajima 2025 (jstage.jst.go.jp blocked), Morifuji 2024 and Pencina 2023 (PMC gave no full text), Pencina 2025, Akasaka 2023, Gao 2026 diabetes trial, Wang 2025, Zhang J 2025, Gallagher 2026, Trętowicz 2026, Nakazzi 2026, Kane 2024. Sample sizes for Igarashi 2026 and Nishimura 2025 are not in their abstracts.",
+  "US legal status: the page rests on the EFSA 2026 opinion (PMID 42125559), which reports the FDA 2022 position and the 2025 change. That the FDA does not approve supplements was read on fda.gov (Questions and Answers on Dietary Supplements). Left off the page because no source could be opened: a lawsuit to undo the change, Niagen v. FDA, 1:26-cv-00309, which search summaries say survived a motion to dismiss on 2026-11-19. Re-check before going public.",
+  "Read as abstracts only: Wheless 2025 and Salem 2025 (heart row), Igarashi 2026 (nature.com blocked), Nishimura 2025 and Nakajima 2025 (jstage.jst.go.jp blocked), Morifuji 2024 and Pencina 2023 (PMC gave no full text), Pencina 2025, Akasaka 2023, Gao 2026 diabetes trial, Wang 2025, Zhang J 2025, Gallagher 2026, Trętowicz 2026, Nakazzi 2026, Kane 2024. Sample sizes for Igarashi 2026 and Nishimura 2025 are not in their abstracts.",
   "Pencina 2023 strength and thigh-muscle results come from Prokopidis 2025, not the paper itself.",
   "Gao 2026 (PMID 43240593): 112 people with type 2 diabetes. If the full paper shows NMN beat placebo, add it to Blood Glucose as a benefit. The grade would stay a D.",
   "Endurance: the Gao 2026 network review finds a benefit at 600 mg and up. It pools six-minute walk tests (including Yi 2023) with fitness tests. An expert could argue for a C, mixed.",
@@ -2169,7 +2306,9 @@
   "Zhao 2022 (Am J Transl Med 6(4):167-176), 58 adults, 12 weeks, reports better sleep than its control group. No DOI or PMID, so it isn't counted.",
   "Qiu 2023 gives the length as 6 weeks in most places and 30 days in its methods.",
   "Sport rules: a search summary says NMN isn't named on the 2026 banned list and that large IV drips may break infusion rules. The list itself wasn't opened, so the page says nothing about it.",
-  "Scite check pending. OpenAlex and PubMed showed no retraction notice on the trials we cite."
+  "Igarashi 2026 reports small lipid and body composition changes that did not hold after correcting for many tests. The abstract gives no direction or numbers, so it is not counted under LDL, Triglycerides, Body Weight or Muscle Mass.",
+  "Yi 2023 also ran a random blood sugar test, but its results table has no after-treatment value, so it is not counted under Blood Glucose.",
+  "Retractions: the reviewer compared the citations with Retraction Watch on 2026-12-31 and found no hit; PubMed shows no retraction notice."
  ],
  "search_log": [
   {
@@ -2231,6 +2370,26 @@
    "tool": "PubMed",
    "query": "EFSA NMN novel food opinion",
    "results": "EFSA 2026 (PMID 42125559), read in full."
+  },
+  {
+   "tool": "PubMed",
+   "query": "Review round: NMN in title/abstract AND (randomized OR placebo OR clinical trial), 2024 onward; and a looser NMN AND (placebo OR volunteers OR participants OR men OR women), 2025-2026",
+   "results": "35 and 69 hits, all titles read. No placebo-controlled NMN trial beyond those listed."
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "Review round: ten wordings covering sleep, fatigue, exercise, cognition, glucose, lipids, blood pressure, muscle, women, safety; 2024 onward",
+   "results": "209 hits, 200 titles read. No new placebo-controlled trial of NMN alone."
+  },
+  {
+   "tool": "ClinicalTrials.gov",
+   "query": "nicotinamide mononucleotide OR NMN (intervention)",
+   "results": "41 records. Several finished trials have no paper we could find, including NCT04664361 (131 active adults), NCT04571008 (56), NCT05878119 (124 fit young adults, with training), NCT06907329 (124 with metabolic disorders)."
+  },
+  {
+   "tool": "PubMed + OpenAlex",
+   "query": "2PY/4PY AND cardiovascular; nicotinamide AND cardiovascular events, 2024 onward",
+   "results": "Wheless 2025, Salem 2025, Dettlaff-Pokora 2025 added. A mouse study of the cousin NR (PMID 40215896) found more artery plaque at a high dose."
   },
   {
    "tool": "WebSearch",
