@@ -4,7 +4,7 @@
  "updated": "2026-12-31",
  "rubric": "1.3",
  "status": "reviewed",
- "one_liner": "An easy way to hit your protein, not a muscle builder on its own. If you lift and your diet falls short, whey may add about a pound of muscle over a few months. If you already eat enough protein, you can skip it.",
+ "one_liner": "An easy way to hit your protein, not a muscle builder on its own. If you lift, whey may add about a pound of muscle over a few months. If your meals already give you plenty of protein, there's little proof it adds more.",
  "rows": [
   {
    "id": "muscle-mass",
@@ -297,9 +297,9 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Reviews lean toward a small gain, but they don't agree. One review of whey in people who lift puts it at about 1 lb (0.5 kg). Others, in athletes, young adults and people over 60, found no clear gain. One by one, 39 of 55 trials found no clear difference.",
+   "grade_reason": "The pooled gain is small, about 1 lb (0.5 kg), and reviews land on both sides of the line where we'd call it too small to matter. Inside the two main reviews the trials barely differ from each other, and one of them rates its lean mass proof for milk proteins as high certainty. But reviews of athletes, young adults and people over 60 found no clear gain, and neither did 39 of 55 single trials.",
    "safety_label": null,
-   "effect_number": "Whey vs placebo with lifting: fat-free mass SMD 0.16 (95% CI 0.05 to 0.28), about +0.54 kg (Drummond 2026). Lean mass +0.46 kg (-0.02 to 0.94; 21 RCTs, Li 2019). Athletes: +0.26 kg (-0.32 to 0.83; 8 RCTs, Castro 2019). Whey with or without exercise: fat-free mass +0.84 kg (0.54 to 1.15), lean body mass +0.33 kg (0.09 to 0.57), muscle mass -0.02 kg (-0.54 to 0.49) (Mohammadi 2025). Women: +0.37 kg (0.06 to 0.67), and +0.23 kg (-0.17 to 0.63) in the lifting trials alone (Bergia 2018). The highest estimate is +1.24 kg (0.61 to 1.87; Li Y 2026, 36 trials of several proteins), but the range it expects in a new trial crosses zero (-0.18 to 2.66) and its table of trials has errors.",
+   "effect_number": "Whey vs placebo with lifting: fat-free mass SMD 0.16 (95% CI 0.05 to 0.28), about +0.54 kg (Drummond 2026). Lean mass +0.46 kg (-0.02 to 0.94; 21 RCTs, Li 2019). Athletes: +0.26 kg (-0.32 to 0.83; 8 RCTs, Castro 2019). Whey with or without exercise: fat-free mass +0.84 kg (0.54 to 1.15), lean body mass +0.33 kg (0.09 to 0.57), muscle mass -0.02 kg (-0.54 to 0.49) (Mohammadi 2025). Women: +0.37 kg (0.06 to 0.67), and +0.23 kg (-0.17 to 0.63) in the lifting trials alone (Bergia 2018). The highest estimate is +1.24 kg (0.61 to 1.87; Li Y 2026, 36 trials of several proteins), but the range it expects in a new trial crosses zero (-0.18 to 2.66) and its table of trials has errors. All kinds of protein with lifting, not whey alone: SMD 0.22 (0.14 to 0.30; 62 studies, Nunes 2022) and +0.30 kg (0.09 to 0.52; Morton 2018, a review of 49 studies). In Nunes, by total protein eaten: under 1.2 g/kg a day -0.14 (-0.56 to 0.27; 4 studies), 1.2 to 1.59 g/kg 0.17 (0.06 to 0.28; 24 studies), 1.6 g/kg or more 0.30 (0.17 to 0.43; 23 studies).",
    "real_life": "Pooled together, people who lifted and took whey ended up with roughly 1 lb more lean mass than people who lifted without it, usually after 2 to 3 months. A 2026 review puts it higher, at 2.7 lb, but its trial table has errors, so we go with the lower number.",
    "groups": [
     {
@@ -311,8 +311,16 @@
      "finding": "Rarely tested, and never against a protein-free drink, because the whey group always ends up eating more. In one 9-month trial the whey and soy groups both ate about 0.6 g per lb a day (1.4 g/kg). Whey added 7.3 lb of lean mass and soy 4.0 lb."
     },
     {
+     "group": "People who already eat an average amount",
+     "finding": "Still a small gain, going by reviews of all kinds of protein, not whey alone. In a 2018 review of 49 studies, people averaged about 0.6 g per lb a day (1.4 g/kg) at the start, and extra protein still added about 0.7 lb of lean mass. A 2022 review of 62 lifting studies found a small gain too."
+    },
+    {
      "group": "In people already eating plenty (about 0.7 g per lb, 1.6 g/kg)",
-     "finding": "No extra muscle in the one trial we found. 69 soldiers in basic training were already eating about 0.7 g per lb a day (1.6 g/kg). Whey took one group to about 1.3 g per lb (2.8 g/kg), and they gained no more lean mass than the group given carbs."
+     "finding": "No extra muscle in the one trial we found, which is too little to settle it. 69 soldiers in basic training were already eating about 0.7 g per lb a day (1.6 g/kg). Whey took one group to about 1.3 g per lb (2.8 g/kg), and they gained no more lean mass than the group given carbs."
+    },
+    {
+     "group": "Where extra protein stops adding muscle",
+     "finding": "Not settled. In the 2018 review, gains leveled off at about 0.7 g per lb a day in total (1.6 g/kg). But the real point could be anywhere from about 0.5 to 1 g per lb, and it could be chance. In the 2022 review, lifters under 65 still gained when extra protein took them to 0.7 g per lb a day or more."
     },
     {
      "group": "Going from about 0.6 to 0.9 g per lb (1.3 to 1.9 g/kg)",
@@ -324,7 +332,7 @@
     },
     {
      "group": "People who start low on protein",
-     "finding": "The best case for whey. 32 untrained men were fed meals with only about 10% of calories from protein. The ones who added 60 g of whey a day gained a little muscle in 4 weeks (about 0.7 lb) and the others gained none."
+     "finding": "Whey won in one small trial. 32 untrained men were fed meals with only about 10% of calories from protein. The ones who added 60 g of whey a day gained a little muscle in 4 weeks (about 0.7 lb) and the others gained none. But in the 2022 review of all kinds of protein, 4 studies where people still ate under about 0.55 g per lb a day (1.2 g/kg) in total showed no clear gain."
     },
     {
      "group": "Adults over 60",
@@ -333,11 +341,15 @@
     {
      "group": "Women",
      "finding": "13 trials: about 0.8 lb more lean mass. The gain was clearest while dieting (about 2 lb) and not clear in the lifting trials alone."
+    },
+    {
+     "group": "Muscle building in the hours after a shake",
+     "finding": "One shake after training does raise muscle building for a few hours. That isn't the same as muscle you can measure months later."
     }
    ],
    "dose": "Usually 20 to 50 g a day, often right after training",
    "duration": "4 weeks to 9 months, mostly 8 to 12 weeks",
-   "plain_english": "Whey may help lifters gain a little more muscle, about a pound, mainly by filling a gap in your diet. The reviews don't all agree on that. The training does most of the work. If you already eat enough protein, a shake probably adds little or nothing. One shake does raise muscle building for a few hours, but that isn't the same as muscle you can measure months later.",
+   "plain_english": "Pooled together, trials put whey about 1 lb (0.5 kg) of muscle ahead of lifting alone, though not every review agrees. In reviews of all kinds of protein, lifters who already ate an average amount still gained a little. Adding whey when you already eat plenty has barely been tested, so don't count on more muscle there. The training does most of the work.",
    "sources": [
     {
      "pmid": "41635649",
@@ -374,6 +386,30 @@
      "read": "full_text",
      "finding_quote": "MP supplementation substantially increased lean body mass (LBM) (weighted mean difference (WMD): 0.41 kg; 95% CI: 0.19, 0.62; p < 0.001)",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "35187864",
+     "doi": "10.1002/jcsm.12922",
+     "title": "Systematic review and meta-analysis of protein intake to support muscle mass and function in healthy adults.",
+     "first_author": "Nunes EA",
+     "year": 2022,
+     "journal": "J Cachexia Sarcopenia Muscle",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "increasing daily protein ingestion may enhance gains in LBM in studies enrolling subjects in RE (SMD [standardized mean difference] = 0.22, 95% CI [95% confidence interval] 0.14:0.30, P < 0.01, 62 studies",
+     "funding_or_coi": "Funded through ILSI Europe. Three authors worked for Abbott Nutrition, Givaudan and International Flavors & Fragrances. Senior author S. Phillips holds a patent (Exerkine) and has had payments from dairy and beef groups."
+    },
+    {
+     "pmid": "28698222",
+     "doi": "10.1136/bjsports-2017-097608",
+     "title": "A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults.",
+     "first_author": "Morton RW",
+     "year": 2018,
+     "journal": "Br J Sports Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "the mean baseline protein intake for the 1863 participants was ~1.4 g protein/kg/day, which is 75% greater than the current US/Canadian recommended dietary allowance (RDA),[78] an average supplementation of ~35 g protein/day still augmented RET-stimulated gain in FFM",
+     "funding_or_coi": "A 2020 correction says one author sat on the advisory board of a sports supplement maker (Dymatize)."
     },
     {
      "pmid": "29688559",
@@ -850,9 +886,9 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Reviews agree there's an edge but not on its size. One puts it just under the line where we'd call it too small to matter, and another just over it. One by one, 40 of 50 trials found no clear difference.",
+   "grade_reason": "Reviews agree there's an edge but not on its size. One puts it just under the line where we'd call it too small to matter, another just over it, and two reviews of young adults put it well above. One by one, 40 of 50 trials found no clear difference.",
    "safety_label": null,
-   "effect_number": "Whey vs placebo with lifting: SMD 0.15 (95% CI 0.03 to 0.27), about +2.21 kg (0.44 to 3.99) on a one-rep max (Drummond 2026). SMD 0.25 (0.11 to 0.38; 21 RCTs, Li 2019). Adults 60+ who trained: lower body SMD 0.25 (0.05 to 0.45; 11 RCTs, Al-Rawhani 2024).",
+   "effect_number": "Whey vs placebo with lifting: SMD 0.15 (95% CI 0.03 to 0.27), about +2.21 kg (0.44 to 3.99) on a one-rep max (Drummond 2026). SMD 0.25 (0.11 to 0.38; 21 RCTs, Li 2019). Adults 60+ who trained: lower body SMD 0.25 (0.05 to 0.45; 11 RCTs, Al-Rawhani 2024). Young adults: bench press +3.48 kg (0.66 to 6.31) and squat +10.52 kg (2.07 to 18.97) with whey, from trials that disagree widely (Zhang C 2026). Ages 18 to 30: bench press +8.87 (5.95 to 11.79) and squat +9.60 (5.61 to 13.60), units not given in its summary (Davis 2026).",
    "real_life": "Averaged over the trials, whey added about 5 lb to a one-rep max on top of what training did. That's about one 2.5 lb plate on each side of the bar.",
    "groups": [
     {
@@ -886,7 +922,7 @@
    ],
    "dose": "Usually 20 to 50 g a day, often right after training",
    "duration": "4 weeks to 6 months, mostly 8 to 12 weeks",
-   "plain_english": "Whey may add a few pounds to your lifts over a couple of months of training. Most single trials couldn't detect even that. If you already eat plenty of protein, don't count on any extra strength.",
+   "plain_english": "Whey may add a few pounds to your lifts over a couple of months of training. Most single trials couldn't detect even that. It's barely been tested in people who already eat plenty of protein, so don't count on extra strength there.",
    "sources": [
     {
      "pmid": "41635649",
@@ -922,6 +958,30 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "statistically significant positive effects of WPS on lower body strength were observed (n = 11, SMD: 0.25; 95%CI: 0.05, 0.45; I^2^ = 0%)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42947921",
+     "doi": "10.3389/fnut.2026.1946052",
+     "title": "Protein supplementation and resistance training-induced strength gains in young adults: a meta-analysis.",
+     "first_author": "Zhang C",
+     "year": 2026,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "whey protein (WMD: 3.48 kg, 95% CI: 0.66–6.31, p = 0.015)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41454445",
+     "doi": "10.1080/19390211.2025.2604679",
+     "title": "The Impact of Whey and Soy Protein Supplementation on Resistance Training in Young Adults: A Systematic Review and Meta-Analysis.",
+     "first_author": "Davis BE",
+     "year": 2026,
+     "journal": "J Diet Suppl",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "whey protein significantly improved bench press (mean difference [MD] 8.87; 95% CI: 5.95-11.79) and squat performance (MD 9.60; 95% CI: 5.61-13.60), with low to no heterogeneity",
      "funding_or_coi": null
     },
     {
@@ -961,32 +1021,8 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2026 review of young adults reported much bigger gains, about 8 lb on the bench and 23 lb on the squat. Another review of adults aged 18 to 30 also found clear gains on both lifts. But the trials in the first one disagreed wildly with each other. A trial that nearly tripled protein with whey, to about 3.5 g/kg a day, found nothing.",
+   "counter_evidence": "The bigger numbers are shaky. A 2026 review of young adults put the gain from whey at about 8 lb on the bench and 23 lb on the squat, but its trials disagreed wildly with each other. The other review with big gains, in adults aged 18 to 30, covered only 12 trials of whey or soy and 261 people. A trial that nearly tripled protein with whey, to about 3.5 g/kg a day, found nothing.",
    "counter_sources": [
-    {
-     "pmid": "42947921",
-     "doi": "10.3389/fnut.2026.1946052",
-     "title": "Protein supplementation and resistance training-induced strength gains in young adults: a meta-analysis.",
-     "first_author": "Zhang C",
-     "year": 2026,
-     "journal": "Front Nutr",
-     "type": "meta-analysis",
-     "read": "full_text",
-     "finding_quote": "its incremental benefit appears conditional on intervention duration, nutrient timing, training background, and baseline protein status rather than universally applicable",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "41454445",
-     "doi": "10.1080/19390211.2025.2604679",
-     "title": "The Impact of Whey and Soy Protein Supplementation on Resistance Training in Young Adults: A Systematic Review and Meta-Analysis.",
-     "first_author": "Davis BE",
-     "year": 2026,
-     "journal": "J Diet Suppl",
-     "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "whey protein significantly improved bench press (mean difference [MD] 8.87; 95% CI: 5.95-11.79)",
-     "funding_or_coi": null
-    },
     {
      "pmid": "32141277",
      "doi": "10.23736/S0022-4707.20.10314-1",
@@ -2638,7 +2674,7 @@
    "grade_override": null,
    "grade_reason": "18 studies show a real drop in the top number, but only by about 1.5 points. The bottom number didn't clearly change, and a newer review calls the effect too small to matter.",
    "safety_label": null,
-   "effect_number": "Top number -1.54 mmHg (95% CI -2.85 to -0.23); bottom number -0.27 mmHg (-1.14 to 0.59) (18 studies, 1,177 people, Vajdi 2023).",
+   "effect_number": "Top number -1.54 mmHg (95% CI -2.85 to -0.23); bottom number -0.27 mmHg (-1.14 to 0.59) (18 studies, 1,177 people, Vajdi 2023). People with metabolic diseases: top number -2.20 (-3.89 to -0.51), bottom number -1.07 (-1.98 to -0.16) (Zhou 2024).",
    "real_life": "A reading of 130 would become about 128.",
    "groups": [
     {
@@ -2648,6 +2684,10 @@
     {
      "group": "People with high blood pressure",
      "finding": "The bottom number improved in this group and at doses over 30 g a day."
+    },
+    {
+     "group": "People with metabolic diseases",
+     "finding": "About 2 points off the top number and 1 off the bottom in a 2024 review."
     },
     {
      "group": "Lifters with normal blood pressure",
@@ -2693,6 +2733,18 @@
      "read": "abstract",
      "finding_quote": "systolic blood pressure (SBP) (WMD: -1.99 mmHg; 95% CI: -3.16, -0.82; P < .001)",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "38924998",
+     "doi": "10.1016/j.clnu.2024.06.013",
+     "title": "Effects of high-quality protein supplementation on cardiovascular risk factors in individuals with metabolic diseases: A systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Zhou S",
+     "year": 2024,
+     "journal": "Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Whey supplementation decreased SBP (-2.20 [-3.89, -0.51] mmHg), diastolic blood pressure (DBP, -1.07 [-1.98, -0.16] mmHg)",
+     "funding_or_coi": null
     }
    ],
    "counter_evidence": "A 2025 review of 21 trials found no meaningful effect on blood pressure.",
@@ -2727,7 +2779,7 @@
    "grade_override": null,
    "grade_reason": "The two reviews that looked at whey and LDL in all kinds of adults found no clear change. A drop showed up in some groups only.",
    "safety_label": null,
-   "effect_number": "No clear effect in 20 trials (Gataa 2025). LDL -0.08 mmol/L, about -3 mg/dL (95% CI -0.23 to 0.07 mmol/L; 13 trials, Zhang 2016). With exercise: -5.38 mg/dL (-8.87 to -1.88; Prokopidis 2025).",
+   "effect_number": "No clear effect in 20 trials (Gataa 2025). LDL -0.08 mmol/L, about -3 mg/dL (95% CI -0.23 to 0.07 mmol/L; 13 trials, Zhang 2016). With exercise: -5.38 mg/dL (-8.87 to -1.88; Prokopidis 2025). People with metabolic diseases: -0.09 mmol/L, about -3.5 mg/dL (-0.16 to -0.01 mmol/L; Zhou 2024).",
    "real_life": "Your cholesterol test will most likely look the same.",
    "groups": [
     {
@@ -2740,7 +2792,7 @@
     },
     {
      "group": "People with metabolic syndrome and related problems",
-     "finding": "One review found a drop of about 8 points, but nothing in the trials that ran 12 weeks or longer."
+     "finding": "One review found a drop of about 8 points, but nothing in the trials that ran 12 weeks or longer. A 2024 review put it at about 3.5 points, too small to matter."
     },
     {
      "group": "Against casein",
@@ -2788,7 +2840,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "One 2025 review found LDL about 5 points lower when whey was combined with exercise. Another review found a drop in people with metabolic syndrome, but not in longer trials. One trial of 70 adults with overweight also found lower LDL with whey.",
+   "counter_evidence": "One 2025 review found LDL about 5 points lower when whey was combined with exercise. Another review found a drop in people with metabolic syndrome, but not in longer trials. A 2024 review of people with metabolic diseases found LDL about 3.5 points lower with whey, a real drop but a tiny one. One trial of 70 adults with overweight also found lower LDL with whey.",
    "counter_sources": [
     {
      "pmid": "39647241",
@@ -2825,6 +2877,18 @@
      "read": "abstract",
      "finding_quote": "There was a significant decrease in total cholesterol and LDL cholesterol at week 12 in the whey group compared with the casein (P = 0.026 and 0.045, respectively) and control groups",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "38924998",
+     "doi": "10.1016/j.clnu.2024.06.013",
+     "title": "Effects of high-quality protein supplementation on cardiovascular risk factors in individuals with metabolic diseases: A systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Zhou S",
+     "year": 2024,
+     "journal": "Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "TC (-0.18 [-0.35, -0.01] mmol/L), LDL-C (-0.09 [-0.16, -0.01] mmol/L)",
+     "funding_or_coi": null
     }
    ]
   },
@@ -2844,7 +2908,7 @@
    "grade_override": null,
    "grade_reason": "Every review finds a drop, but they disagree on whether it's big enough to matter: about 12 points in one, 6 to 10 in others.",
    "safety_label": null,
-   "effect_number": "-12.21 mg/dL (95% CI -20.16 to -4.26; 20 trials, Gataa 2025). -0.11 mmol/L, about -10 mg/dL (-0.21 to 0 mmol/L; 13 trials, Zhang 2016). -6.61 mg/dL (-11.06 to -2.17) at 12 weeks or longer (Prokopidis 2025).",
+   "effect_number": "-12.21 mg/dL (95% CI -20.16 to -4.26; 20 trials, Gataa 2025). -0.11 mmol/L, about -10 mg/dL (-0.21 to 0 mmol/L; 13 trials, Zhang 2016). -6.61 mg/dL (-11.06 to -2.17) at 12 weeks or longer (Prokopidis 2025). People with metabolic diseases: -0.10 mmol/L, about -9 mg/dL (-0.17 to -0.03 mmol/L; Zhou 2024).",
    "real_life": "A reading of 150 would become about 140.",
    "groups": [
     {
@@ -2853,7 +2917,7 @@
     },
     {
      "group": "People with metabolic syndrome and related problems",
-     "finding": "A bigger drop, about 17 points in one review."
+     "finding": "A bigger drop, about 17 points, in one review. A 2024 review put it at about 9."
     },
     {
      "group": "Lean people, low doses, or while training",
@@ -2898,6 +2962,18 @@
      "type": "meta-analysis",
      "read": "full_text",
      "finding_quote": "A significant reduction in triglycerides levels (WMD: -17.12; 95% CI: - 26.52, - 7.72)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38924998",
+     "doi": "10.1016/j.clnu.2024.06.013",
+     "title": "Effects of high-quality protein supplementation on cardiovascular risk factors in individuals with metabolic diseases: A systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Zhou S",
+     "year": 2024,
+     "journal": "Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "triglycerides (-0.10 [-0.17, -0.03] mmol/L)",
      "funding_or_coi": null
     }
    ],
@@ -3696,7 +3772,7 @@
   }
  ],
  "dosing": {
-  "typical": "One scoop with 20 to 40 g of protein, on days your food falls short. What counts is your total for the day: about 0.7 g per lb of body weight (1.6 g/kg) is plenty for building muscle, so 105 g a day if you weigh 150 lb. Count what you eat first, then use whey to fill the gap.",
+  "typical": "One scoop with 20 to 40 g of protein, on days your food falls short. What counts is your total for the day: about 0.7 g per lb of body weight (1.6 g/kg) is a good target for building muscle, so 105 g a day if you weigh 150 lb. Count what you eat first, then use whey to fill the gap.",
   "timing": "Any time that suits you. Trials that compared protein before and after training found no real difference in muscle gain. For blood sugar after a meal, drink it shortly before you eat.",
   "with_food": "Whatever sits well with you. Trials have mixed it with water or juice, often right after training. If you're about to run, a big shake may leave you bloated.",
   "sources": [
@@ -4339,7 +4415,7 @@
   },
   {
    "claim": "More protein always means more muscle",
-   "reality": "It levels off. Once people who lift reach about 0.7 g per lb a day (1.6 g/kg) from all sources, extra protein stopped adding muscle in a review of 49 studies.",
+   "reality": "Not always. In a review of 49 studies, gains seemed to level off once people who lift reached about 0.7 g per lb a day (1.6 g/kg) from all sources. That line is rough, though: it could sit anywhere from about 0.5 to 1 g per lb.",
    "sources": [
     {
      "pmid": "28698222",
@@ -4349,9 +4425,9 @@
      "year": 2018,
      "journal": "Br J Sports Med",
      "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "With protein supplementation, protein intakes at amounts greater than ~1.6 g/kg/day do not further contribute RET-induced gains in FFM",
-     "funding_or_coi": null
+     "read": "full_text",
+     "finding_quote": "(break point=1.62 (1.03, 2.20) g/kg/day, slope=1.75, R^2^=0.19, df=36) and is presented as a segmental regression despite not being statistically significant",
+     "funding_or_coi": "A 2020 correction says one author sat on the advisory board of a sports supplement maker (Dymatize)."
     }
    ]
   },
@@ -4377,6 +4453,8 @@
  "proposed_claims": [],
  "unsure": [
   "Muscle Mass is a C, and an expert could still argue for a B. The main review (Drummond 2026) is clear of zero, so the many null trials don't make it a D. But its size, SMD 0.16, is under our 0.2 line for too small to matter, and the 0.54 kg is a conversion that borrows its spread from elsewhere. Other reviews land on both sides: athletes +0.26 kg (crosses zero), women who lifted +0.23 kg (not clear), muscle mass on its own -0.02 kg, nothing clear in adults 18 to 30 or over 60. One good result over the line and others under it is low consistency, the same rule that makes Muscle Strength a C.",
+  "Muscle Mass: Nunes 2022 and Morton 2018 pool every kind of protein (65 of the 74 studies in Nunes gave animal protein), so they're cited as that and don't move the whey letter. Nunes's 1.6 g/kg group is the total people ate with the extra protein, not what they ate before it.",
+  "Muscle Strength: Davis 2026's summary gives its bench and squat gains without units. They're most likely kg, so the page doesn't turn them into pounds.",
   "Li Y 2026 gives whey the highest muscle number (+1.24 kg). Its expected range in a new trial crosses zero, and its trial table lists a trial of 327 middle-aged adults as 34 young adults, so we lean on the older, lower estimates.",
   "Appetite has no house cut-off. The long-term drop is about 4 points on a 100-point line, which would be under the 5-point line used for pain. It is marked as mixed because the single trials split.",
   "Blood Glucose: people with fasting sugar over 100 improved more (about 4.5 points), but that number pools whey, casein and milk protein, so the grade stays on the whey result for everyone.",

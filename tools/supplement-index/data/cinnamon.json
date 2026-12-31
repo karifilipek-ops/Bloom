@@ -20,9 +20,9 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Fasting blood sugar drops in many trials, but reviews can't agree if it's about 5 or 15 points, so we call it small. A 2025 review rated the proof as very low quality, and its trials from the US and Europe showed no clear drop. The American Diabetes Association doesn't recommend cinnamon for blood sugar.",
+   "grade_reason": "Fasting blood sugar drops in many trials, but reviews can't agree if it's about 5 or 15 points, so we call it small. A 2025 review rated the proof as very low quality, and its trials from the US and Europe showed no clear drop. A 2025 review of 21 reviews was kinder and called the proof on fasting sugar suggestive. The American Diabetes Association doesn't recommend cinnamon for blood sugar.",
    "safety_label": null,
-   "effect_number": "Fasting glucose in type 2 diabetes: -15.3 mg/dL (95% CI -22.2 to -8.3; I² 88%) in de Moura 2025, 28 trials; -4.95 mg/dL (-11.27 to 1.36, not significant) in Yu 2023. HbA1c: -0.56 points in de Moura, -0.02 (not significant) in Yu. Jafari 2025, standardized: -1.90 in prediabetes or diabetes, -0.34 (-1.02 to 0.35) in other conditions, -0.27 (not significant) in Europe and America. By kind, in Jafari 2025, standardized: cassia -1.68 (-2.83 to -0.54), 9 comparisons; Ceylon +0.02 (1 trial) and -0.13 (-0.56 to 0.29, 3 trials). PCOS: -7.72 mg/dL (-12.33 to -3.12; I² 91%) in Xiaomei 2024.",
+   "effect_number": "Fasting glucose in type 2 diabetes: -15.3 mg/dL (95% CI -22.2 to -8.3; I² 88%) in de Moura 2025, 28 trials; -4.95 mg/dL (-11.27 to 1.36, not significant) in Yu 2023. HbA1c: -0.56 points in de Moura, -0.02 (not significant) in Yu. Jafari 2025, standardized: -1.90 in prediabetes or diabetes, -0.34 (-1.02 to 0.35) in other conditions, -0.27 (not significant) in Europe and America. By kind, in Jafari 2025, standardized: cassia -1.68 (-2.83 to -0.54), 9 comparisons; Ceylon +0.02 (1 trial) and -0.13 (-0.56 to 0.29, 3 trials). PCOS: -7.72 mg/dL (-12.33 to -3.12; I² 91%) in Xiaomei 2024. Gou 2025, a review of 21 reviews in people with metabolic diseases, rated the fasting glucose evidence \"suggestive\" at best, and \"highly suggestive\" when it pooled the original trials again.",
    "real_life": "If your fasting sugar is 150, the hopeful estimate brings it to about 135 and the cautious one to about 145. Keep checking your numbers and keep taking your medicine.",
    "groups": [
     {
@@ -76,6 +76,18 @@
      "type": "meta-analysis",
      "read": "full_text",
      "finding_quote": "with the quality of evidence rated as very low across all outcomes",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41256917",
+     "doi": "10.3389/fnut.2025.1683477",
+     "title": "The effects of cinnamon on patients with metabolic diseases: an umbrella review of meta-analyses of randomized controlled trials.",
+     "first_author": "Gou H",
+     "year": 2025,
+     "journal": "Front Nutr",
+     "type": "umbrella review",
+     "read": "full_text",
+     "finding_quote": "cinnamon supplementation may improve FBG in patients with metabolic diseases, with the highest level of evidence rated as “suggestive.”",
      "funding_or_coi": null
     },
     {
@@ -392,9 +404,9 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Two reviews put the drop at 6 to 7 points, and one found no clear drop. Trials in the US and Europe added up to zero. When cinnamon was tested next to a low-dose statin, it did nothing and the statin worked.",
+   "grade_reason": "Two reviews put the drop at 6 to 7 points, one found no clear drop, and a 2023 review of 11 reviews put it under 1 point. Trials in the US and Europe added up to zero. When cinnamon was tested next to a low-dose statin, it did nothing and the statin worked.",
    "safety_label": null,
-   "effect_number": "-6.78 mg/dL (95% CI -11.35 to -2.22) in Yu 2023; -6.49 (-12.69 to -0.29) with capsules in de Moura 2025; -2.48 (-9.70 to 4.72, not significant) in Fateh 2024. Jafari 2025, standardized: -0.56 overall, +0.05 (-0.20 to 0.31) in Europe and America, 6 trials. SPORT: rosuvastatin 5 mg lowered LDL 35.2% more than placebo. By kind: cassia -0.19 (-0.60 to 0.21), Ceylon +0.10 and -0.22 (neither significant), not stated -0.73 (-1.15 to -0.32).",
+   "effect_number": "-6.78 mg/dL (95% CI -11.35 to -2.22) in Yu 2023; -6.49 (-12.69 to -0.29) with capsules in de Moura 2025; -2.48 (-9.70 to 4.72, not significant) in Fateh 2024; -0.82 (-1.57 to -0.07) in Sarmadi 2023, a review of 11 reviews. Gou 2025, a review of 21 reviews, rated the evidence \"weak\". Jafari 2025, standardized: -0.56 overall, +0.05 (-0.20 to 0.31) in Europe and America, 6 trials. SPORT: rosuvastatin 5 mg lowered LDL 35.2% more than placebo. By kind: cassia -0.19 (-0.60 to 0.21), Ceylon +0.10 and -0.22 (neither significant), not stated -0.73 (-1.15 to -0.32).",
    "real_life": "If your LDL is 150, the best case is about 143. A low-dose statin takes off about a third.",
    "groups": [
     {
@@ -455,6 +467,18 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "41256917",
+     "doi": "10.3389/fnut.2025.1683477",
+     "title": "The effects of cinnamon on patients with metabolic diseases: an umbrella review of meta-analyses of randomized controlled trials.",
+     "first_author": "Gou H",
+     "year": 2025,
+     "journal": "Front Nutr",
+     "type": "umbrella review",
+     "read": "full_text",
+     "finding_quote": "improvements in CHOL, TG, and LDL, although the highest level of evidence supporting these effects was rated as “weak.”",
+     "funding_or_coi": null
+    },
+    {
      "pmid": "41412108",
      "doi": "10.1016/j.dsx.2025.103357",
      "title": "Efficacy and Safety of Cinnamomum zeylanicum (Ceylon cinnamon) for diabetes mellitus: a randomized, double blind, placebo-controlled clinical trial.",
@@ -467,7 +491,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2024 review found no clear effect, and neither did the trial that put cinnamon next to a statin.",
+   "counter_evidence": "A 2024 review found no clear effect, and neither did the trial that put cinnamon next to a statin. A 2023 review of 11 reviews found a drop of less than 1 point.",
    "counter_sources": [
     {
      "pmid": "38362130",
@@ -479,6 +503,18 @@
      "type": "meta-analysis",
      "read": "full_text",
      "finding_quote": "The meta-analysis on the impact of Cinnamon on lipid profiles indicates a non-significant overall effect on low-density lipoprotein",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37500345",
+     "doi": "10.1016/j.numecd.2023.03.010",
+     "title": "The effect of cinnamon consumption on lipid profile, oxidative stress, and inflammation biomarkers in adults: An umbrella meta-analysis of randomized controlled trials.",
+     "first_author": "Sarmadi B",
+     "year": 2023,
+     "journal": "Nutr Metab Cardiovasc Dis",
+     "type": "umbrella review",
+     "read": "abstract",
+     "finding_quote": "low-density lipoprotein-cholesterol (LDL-C) (WMD = -0.82 mg/dL; 95% CI: -1.57, -0.07, p = 0.032)",
      "funding_or_coi": null
     },
     {
@@ -522,9 +558,9 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The newest reviews all find a drop, but the size runs from about 7 points to about 20. The smaller figures would be too little to matter. Most trials were weak.",
+   "grade_reason": "Most of the newer reviews find a drop, but the size runs from about 7 points to about 20, and a 2023 review of 11 reviews found no clear drop. The smaller figures would be too little to matter. Most trials were weak.",
    "safety_label": null,
-   "effect_number": "-7.31 mg/dL (95% CI -12.37 to -2.25) in Yu 2023; -6.88 (-12.62 to -1.15) in Fateh 2024; -19.75 (-33.71 to -5.80) with capsules in de Moura 2025. Jafari 2025, standardized: -0.73 overall, -0.31 (-0.56 to -0.06) in Europe and America. By kind: cassia -0.23 (-0.50 to 0.04), Ceylon -0.07 and -0.03 (neither significant), not stated -1.06 (-1.54 to -0.58).",
+   "effect_number": "-7.31 mg/dL (95% CI -12.37 to -2.25) in Yu 2023; -6.88 (-12.62 to -1.15) in Fateh 2024; -19.75 (-33.71 to -5.80) with capsules in de Moura 2025; -0.13 (-0.58 to 0.32, not significant) in Sarmadi 2023, a review of 11 reviews. Gou 2025, a review of 21 reviews, rated the evidence \"weak\", and \"suggestive\" when it pooled the original trials again. Jafari 2025, standardized: -0.73 overall, -0.31 (-0.56 to -0.06) in Europe and America. By kind: cassia -0.23 (-0.50 to 0.04), Ceylon -0.07 and -0.03 (neither significant), not stated -1.06 (-1.54 to -0.58).",
    "real_life": "If your triglycerides are 200, that's roughly 180 to 193. You wouldn't feel it.",
    "groups": [
     {
@@ -546,7 +582,7 @@
    ],
    "dose": "1 to 3 g a day in most trials",
    "duration": "4 weeks to 4 months",
-   "plain_english": "Cinnamon seems to lower triglycerides, a fat in your blood, by a small amount. Reviews agree on the direction but not on the size. It's a nice extra at best, not a treatment.",
+   "plain_english": "Cinnamon seems to lower triglycerides, a fat in your blood, by a small amount. Most reviews agree on the direction, but not on the size. It's a nice extra at best, not a treatment.",
    "sources": [
     {
      "pmid": "37447309",
@@ -595,10 +631,34 @@
      "read": "full_text",
      "finding_quote": "with the quality of evidence rated as very low across all outcomes",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "41256917",
+     "doi": "10.3389/fnut.2025.1683477",
+     "title": "The effects of cinnamon on patients with metabolic diseases: an umbrella review of meta-analyses of randomized controlled trials.",
+     "first_author": "Gou H",
+     "year": 2025,
+     "journal": "Front Nutr",
+     "type": "umbrella review",
+     "read": "full_text",
+     "finding_quote": "improvements in CHOL, TG, and LDL, although the highest level of evidence supporting these effects was rated as “weak.”",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Two careful recent trials, one in Sri Lanka and one in Brazil, found no drop in triglycerides.",
+   "counter_evidence": "A 2023 review of 11 reviews found no clear drop. Two careful recent trials, one in Sri Lanka and one in Brazil, didn't find one either.",
    "counter_sources": [
+    {
+     "pmid": "37500345",
+     "doi": "10.1016/j.numecd.2023.03.010",
+     "title": "The effect of cinnamon consumption on lipid profile, oxidative stress, and inflammation biomarkers in adults: An umbrella meta-analysis of randomized controlled trials.",
+     "first_author": "Sarmadi B",
+     "year": 2023,
+     "journal": "Nutr Metab Cardiovasc Dis",
+     "type": "umbrella review",
+     "read": "abstract",
+     "finding_quote": "but not triglyceride (TG) levels (WMD = -0.13 mg/dL; 95% CI: -0.58, 0.32, p = 0.570)",
+     "funding_or_coi": null
+    },
     {
      "pmid": "39854533",
      "doi": "10.1371/journal.pone.0317904",
@@ -710,14 +770,14 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Two reviews found the top number falls 5 to 6 points, and a third found under 1 point. In the newest review, the drop stopped being clear once a single trial was taken out.",
+   "grade_reason": "Two reviews found the top number falls 5 to 6 points, and a third found under 1 point. In the newest review, the drop stopped being clear once a single trial was taken out. A 2025 review of 21 reviews rated most of the proof as weak.",
    "safety_label": null,
    "effect_number": "Top number: -6.23 mmHg (95% CI -10.69 to -1.77) in Mousavi 2020; -5.17 (-9.35 to -0.99) in Hadi 2020; -0.61 (-1.36 to 0.14, not significant) in Ghavami 2021; -2.36 in a 2024 review of reviews. Jafari 2025, standardized: -0.85 (-1.54 to -0.16), and not significant without one trial.",
    "real_life": "A drop of 5 points would be worth having, but we can't promise you'd get it.",
    "groups": [
     {
      "group": "High blood pressure",
-     "finding": "1.5 g a day for 90 days. By the end, blood pressure was no different from the dummy pill group."
+     "finding": "One trial gave 1.5 g a day for 90 days. The daytime top number fell more on cinnamon than on the dummy pill. But at the end, blood pressure in the two groups wasn't clearly different."
     },
     {
      "group": "Type 2 diabetes, 12 weeks",
@@ -730,7 +790,7 @@
    ],
    "dose": "1 to 3 g a day in most trials",
    "duration": "8 to 16 weeks",
-   "plain_english": "Cinnamon might lower blood pressure a little, but the reviews don't agree. The one trial done only in people with high blood pressure ended with no difference between the groups. Don't use it in place of your pills.",
+   "plain_english": "Cinnamon might lower blood pressure a little, but the reviews don't agree. In one trial of people with high blood pressure, the daytime top number fell more with cinnamon, but the two groups' final readings weren't clearly different. Don't use it in place of your pills.",
    "sources": [
     {
      "pmid": "32220351",
@@ -767,20 +827,17 @@
      "read": "full_text",
      "finding_quote": "with the quality of evidence rated as very low across all outcomes",
      "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "One review found no clear change in the top number, and two of the trials that looked hard at it weren't convinced.",
-   "counter_sources": [
+    },
     {
-     "pmid": "32727334",
-     "doi": "10.2174/1871530320666200729143614",
-     "title": "What is the Impact of Cinnamon Supplementation on Blood Pressure? A Systematic Review and Meta-Analysis.",
-     "first_author": "Ghavami A",
-     "year": 2021,
-     "journal": "Endocr Metab Immune Disord Drug Targets",
-     "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "The pooled effect size showed that SBP did not change following cinnamon supplementation.",
+     "pmid": "41256917",
+     "doi": "10.3389/fnut.2025.1683477",
+     "title": "The effects of cinnamon on patients with metabolic diseases: an umbrella review of meta-analyses of randomized controlled trials.",
+     "first_author": "Gou H",
+     "year": 2025,
+     "journal": "Front Nutr",
+     "type": "umbrella review",
+     "read": "full_text",
+     "finding_quote": "However, the quality of evidence was mostly rated as “weak.”",
      "funding_or_coi": null
     },
     {
@@ -792,7 +849,22 @@
      "journal": "Avicenna J Phytomed",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "On day 90, there was no significant difference between two study groups for lipid profile and blood pressure.",
+     "finding_quote": "A statistically significant decrease in mean change of day value of SBP was found in the cinnamon group, compared to the placebo.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One review found no clear change in the top number. In a trial of people with high blood pressure, final readings weren't clearly different from the dummy pill group's. And in a diabetes trial, the authors blamed their small drop on high starting numbers drifting back to normal.",
+   "counter_sources": [
+    {
+     "pmid": "32727334",
+     "doi": "10.2174/1871530320666200729143614",
+     "title": "What is the Impact of Cinnamon Supplementation on Blood Pressure? A Systematic Review and Meta-Analysis.",
+     "first_author": "Ghavami A",
+     "year": 2021,
+     "journal": "Endocr Metab Immune Disord Drug Targets",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The pooled effect size showed that SBP did not change following cinnamon supplementation.",
      "funding_or_coi": null
     },
     {
@@ -942,9 +1014,9 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Added together, trials show a drop in CRP, a blood marker of inflammation. But single trials split, and a 2024 review of reviews found no clear effect.",
+   "grade_reason": "Added together, trials show a drop in CRP, a blood marker of inflammation. But single trials split, and two reviews of reviews found no clear effect.",
    "safety_label": null,
-   "effect_number": "CRP: -0.81 mg/L (95% CI -1.36 to -0.26) in Vallianou 2019, 6 trials, 285 people; -1.33 (-2.66 to 0.00, not significant) in a 2024 review of reviews. Jafari 2025, standardized: -0.78 (-1.28 to -0.27), 7 trials; the other marker it pooled, IL-6, didn't clearly change.",
+   "effect_number": "CRP: -0.81 mg/L (95% CI -1.36 to -0.26) in Vallianou 2019, 6 trials, 285 people; -2.22 (-3.74 to -0.69) in Zhu 2020, a 12-trial review; -1.33 (-2.66 to 0.00, not significant) in two reviews of reviews, from 2023 and 2024. Jafari 2025, standardized: -0.78 (-1.28 to -0.27), 7 trials; the other marker it pooled, IL-6, didn't clearly change.",
    "real_life": "This is a blood marker. A lower number doesn't mean less pain or fewer sick days.",
    "groups": [
     {
@@ -978,6 +1050,18 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "Pooled analysis showed significant reductions in serum CRP (WMD: -0.81 mg/L, 95% CI: -1.36 to -0.26, p = 0.004)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33066854",
+     "doi": "10.1016/j.ctim.2020.102517",
+     "title": "Impact of Cinnamon Supplementation on cardiometabolic Biomarkers of Inflammation and Oxidative Stress: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Zhu C",
+     "year": 2020,
+     "journal": "Complement Ther Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Cinnamon supplementation resulted in a significant reduction of C-reactive protein (CRP) (weight mean difference (WMD): -2.22 mg/L, 95 % CI: -3.74, -0.69, P = 0.004)",
      "funding_or_coi": null
     },
     {
@@ -1017,7 +1101,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2024 review of reviews found no clear effect on CRP, and neither did a 116-person trial.",
+   "counter_evidence": "Two reviews of reviews, from 2023 and 2024, found no clear effect on CRP, and neither did a 116-person trial.",
    "counter_sources": [
     {
      "pmid": "39299867",
@@ -1029,6 +1113,18 @@
      "type": "umbrella review",
      "read": "abstract",
      "finding_quote": "the results did not show any significant effect of cinnamon on malondialdehyde",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37500345",
+     "doi": "10.1016/j.numecd.2023.03.010",
+     "title": "The effect of cinnamon consumption on lipid profile, oxidative stress, and inflammation biomarkers in adults: An umbrella meta-analysis of randomized controlled trials.",
+     "first_author": "Sarmadi B",
+     "year": 2023,
+     "journal": "Nutr Metab Cardiovasc Dis",
+     "type": "umbrella review",
+     "read": "abstract",
+     "finding_quote": "C-reactive protein (CRP) levels (WMD = -1.33; 95% CI: -2.66, 0.00, p = 0.051)",
      "funding_or_coi": null
     },
     {
@@ -2261,7 +2357,9 @@
   "The 2027 ADA Standards (10.2337/dc27-s005) came out in December 2026 and couldn't be opened (diabetesjournals.org is blocked). The page cites the 2026 edition.",
   "Period pain: Akhavan Amjadi 2009 is named in Cochrane 2016, but its result couldn't be seen, so it isn't counted.",
   "Jafari 2025's abstract and table give different pooled numbers for some outcomes (LDL -0.71 vs -0.56, fasting glucose -1.28 vs -1.45). The table's are used where shown.",
-  "Al Dhaheri 2024 has a correction (10.3390/nu16223791) to its baseline table."
+  "Al Dhaheri 2024 has a correction (10.3390/nu16223791) to its baseline table.",
+  "Sarmadi 2023 (abstract only) pools reviews and gives LDL -0.82 and triglycerides -0.13 mg/dL, far below the single reviews. Some of those reviews report standardized numbers, so the mg/dL label may be off. It's shown as printed.",
+  "Blood Pressure: Shirzad 2021 (abstract only) says two things: no difference between the groups on day 90, and a clearly bigger fall in the daytime top number with cinnamon. Both are on the page. In a count by hand it would be split. The row's count comes from Jafari 2025, so it doesn't change."
  ],
  "search_log": [
   {

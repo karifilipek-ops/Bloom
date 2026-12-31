@@ -176,7 +176,7 @@
    "direction": "improves",
    "studies": 19,
    "studies_min": true,
-   "studies_basis": "Trials of saw palmetto against a dummy pill or no treatment in the 2023 Cochrane review, leaving out blends. In four of them, everyone also took the drug tamsulosin. Nine trials (1,681 men) make up the main 3 to 6 month result. At least four small trials have come out since or fell outside it.",
+   "studies_basis": "Trials of saw palmetto against a dummy pill or no treatment in the 2023 Cochrane review, leaving out blends. In four of them, everyone also took the drug tamsulosin. Nine trials (1,681 men) make up the main 3 to 6 month result. At least four small trials, and a 300-man trial on top of the drug alfuzosin, have come out since or fell outside it.",
    "participants": null,
    "consistency": "moderate",
    "quality": "good",
@@ -305,7 +305,7 @@
      "finding_quote": "to rule out urinary tract infections or prostate cancer"
     }
    ],
-   "counter_evidence": "Reviews of the Permixon brand say it cuts night trips and works about as well as the drug tamsulosin, and a 354-man trial in China found a clear gain. A tie with a drug is weaker proof than beating a dummy pill.",
+   "counter_evidence": "Reviews of the Permixon brand say it cuts night trips and works about as well as the drug tamsulosin, and a 354-man trial in China found a clear gain. A tie with a drug is weaker proof than beating a dummy pill. A 2026 review of 16 recent studies in more than 3,000 people was kinder, mostly to hexane extracts and ones with extra beta-sitosterol. But only 5 of the 16 were randomized trials, and it gives no combined result. In a 300-man trial, taking saw palmetto with the drug alfuzosin for a year eased symptoms more than the drug alone, but no group got a dummy pill.",
    "counter_sources": [
     {
      "pmid": "28723522",
@@ -342,6 +342,30 @@
      "read": "abstract",
      "funding_or_coi": null,
      "finding_quote": "The Serenoa repens extract was effective, safe, well-tolerated, and clinically and statistically superior to placebo in the target LUTS/BPH population."
+    },
+    {
+     "pmid": "42157952",
+     "doi": "10.7573/dic.2025-10-2",
+     "title": "Efficacy and safety of Serenoa repens in benign prostatic disorders: a systematic review of recent clinical evidence.",
+     "first_author": "Schwartzmann I",
+     "year": 2026,
+     "journal": "Drugs Context",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "Signals of benefit appeared more consistently with hexanic lipidosterolic extracts and β-sitosterol-enriched preparations",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41098072",
+     "doi": "10.1002/pros.70071",
+     "title": "Efficacy of Serenoa repens Extract Combined With Alfuzosin Versus Alfuzosin Alone in Men With Lower Urinary Tract Symptoms Due to Benign Prostatic Hyperplasia: A Multicenter Randomized Study.",
+     "first_author": "Bevilacqua G",
+     "year": 2026,
+     "journal": "Prostate",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The combination of HESr and alfuzosin was significantly more effective than alfuzosin monotherapy in relieving LUTS, with greater benefits from Month 3 onward.",
+     "funding_or_coi": null
     },
     {
      "pmid": null,
@@ -2120,7 +2144,8 @@
   "Liver Injury: Rao 2026 also measured liver function, but its abstract gives no separate result, so it is not counted.",
   "Blood Test Errors: Ye 2019 measured PSA but its abstract gives no result, so it is not counted. A fourth trial would make this Safe by the rubric; Likely Safe is the careful label.",
   "Bleeding: Pecoraro 2004 and Anceschi 2010 compared pretreatment with no treatment, not a dummy pill, so less bleeding is not presented as a benefit.",
-  "Two saw palmetto papers are retracted (Iacono 2012 blend trial, PMID 23173650; Minutoli 2014 rat study). Neither is used."
+  "Two saw palmetto papers are retracted (Iacono 2012 blend trial, PMID 23173650; Minutoli 2014 rat study). Neither is used.",
+  "Urinary Symptoms: Bevilacqua 2026 (alfuzosin with or without saw palmetto) has a published correction (PMID 41664556, 10.1002/pros.70141). It has no abstract and its text couldn't be opened here, so what it changed isn't known. The page gives no number from the trial. Someone with access should read it."
  ],
  "search_log": [
   {
