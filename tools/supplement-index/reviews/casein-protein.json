@@ -1,12 +1,12 @@
 {
  "slug": "casein-protein",
  "reviewed": "2026-12-31",
- "visitor_conclusion": "",
- "right_conclusion": null,
+ "visitor_conclusion": "Casein is just protein: use it if my daily total is short, don't expect it to beat whey, and bedtime isn't special.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Muscle Mass",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed (small)",
    "my_studies": 7,
@@ -14,15 +14,15 @@
   },
   {
    "claim": "Muscle Strength",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 8,
-   "why_if_different": ""
+   "why_if_different": "Same grade. I counted Figueroa and Ormsbee as two trials; ours is right that they are one."
   },
   {
    "claim": "Recovery",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 8,
@@ -30,7 +30,7 @@
   },
   {
    "claim": "Muscle Soreness",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 6,
@@ -38,7 +38,7 @@
   },
   {
    "claim": "Endurance",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 6,
@@ -46,7 +46,7 @@
   },
   {
    "claim": "Body Fat",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 7,
@@ -54,7 +54,7 @@
   },
   {
    "claim": "Body Weight",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 7,
@@ -62,15 +62,15 @@
   },
   {
    "claim": "Appetite",
-   "ours": null,
+   "ours": "C",
    "mine": "D",
    "my_effect": "none (borderline mixed)",
    "my_studies": 16,
-   "why_if_different": ""
+   "why_if_different": "Same trials, different side of the two-thirds line. I weighed all of them together; ours splits the next few hours from the next morning, which is a fair reading."
   },
   {
    "claim": "Blood Glucose",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 4,
@@ -78,15 +78,15 @@
   },
   {
    "claim": "Blood Pressure",
-   "ours": null,
+   "ours": "D",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 3,
-   "why_if_different": ""
+   "why_if_different": "I read three conflicting trials plus a 2024 pooled drop for casein (Zhou 2024) as a real split, so mixed. Ours calls it too little research and doesn't mention that review."
   },
   {
    "claim": "LDL Cholesterol",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 4,
@@ -94,7 +94,7 @@
   },
   {
    "claim": "Triglycerides",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 4,
@@ -102,31 +102,31 @@
   },
   {
    "claim": "Sleep Quality",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 2,
-   "why_if_different": ""
+   "why_if_different": "Same grade, but two more trials measured sleep, so it should read 'no effect', 4 trials."
   },
   {
    "claim": "Bone Density",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research for casein alone; none for milk proteins together",
    "my_studies": 0,
-   "why_if_different": ""
+   "why_if_different": "Same grade."
   },
   {
    "claim": "Kidney Function",
-   "ours": null,
+   "ours": "Unclear",
    "mine": "Likely Safe",
    "my_effect": "no harm from higher-protein diets in healthy adults; casein itself barely tested",
    "my_studies": 28,
-   "why_if_different": ""
+   "why_if_different": "I leaned on 28 trials of high-protein diets. Ours keeps to casein itself. After re-reading RUBRIC.md, ours is the better fit, but its wording that nobody measured casein is wrong."
   },
   {
    "claim": "Allergic Reactions",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "milk allergy",
    "my_studies": 0,
@@ -134,14 +134,171 @@
   },
   {
    "claim": "Heavy Metals",
-   "ours": null,
+   "ours": "Unclear",
    "mine": "Unclear",
    "my_effect": "few casein powders tested",
    "my_studies": 0,
    "why_if_different": ""
   }
  ],
- "findings": [],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "rows/heavy-metals (plain_english, grade_reason, studies_basis)",
+   "problem": "Says no one has published numbers for casein by itself. Horváth 2025, already cited on the page but read only as an abstract, tested one: sample 1 is micellar casein with glutamine, and the paper calls it casein-based. Lead, cadmium, arsenic and mercury were below the detection limit in it and in the other 21 powders.",
+   "fix": "Say one casein powder has been tested and its lead and cadmium were too low to detect, and that one tub can't speak for every brand. Label 'Barely tested'. Keep Unclear.",
+   "evidence_pmids": [
+    "40703701"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "rows/sleep-quality, myth 'Casein helps you sleep'",
+   "problem": "'Only two small trials, 30 people in all' is untrue. Trommelen 2018 (36 men, 30 g casein or placebo) found no difference in sleep time or time to fall asleep, as reported by Paterson 2026 and by the authors' own 2019 review, both cited on the page. Valenzuela 2023 (24 cyclists, 40 g, already cited) rated sleep every morning and found no difference between groups.",
+   "fix": "Studies 4, all with none; effect 'none' instead of 'too_little_research'. Grade stays D. Reword the row and the myth.",
+   "evidence_pmids": [
+    "28536184",
+    "36686220",
+    "42897977",
+    "30895177"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "high",
+   "where": "rows/blood-pressure",
+   "problem": "Misses a newer review: Zhou 2024 (63 trials in people with metabolic disease) pools casein at -4.10 mmHg (-8.05 to -0.14) for the top number. The page says 'We can't say yet' and lists no evidence on the other side.",
+   "fix": "Cite it as the other side. With trials and a review pointing different ways the effect is 'mixed', which gives a C with 3 studies. Only the abstract could be read, so the second reader should check whether its casein group includes peptide pills.",
+   "evidence_pmids": [
+    "38924998",
+    "27797709",
+    "24300595"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "high",
+   "where": "rows/kidney-function/grade_reason and plain_english",
+   "problem": "'Nobody has measured this for casein itself' is untrue. A crossover trial in 30 older adults gave calcium caseinate for 14 days as the comparison for glutamine: estimated kidney filtering fell 2.9%, not a clear change. A second trial gave casein for 8 weeks to 14 men with diabetic kidney disease as the comparison for soy, and soy lowered urine albumin more.",
+   "fix": "Say casein has only been measured as the comparison drink in small trials, never against a drink without protein. The studies_basis line is worded correctly. Keep Unclear.",
+   "evidence_pmids": [
+    "19765954",
+    "15284369"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "high",
+   "where": "rows/blood-glucose/groups/People with diabetes",
+   "problem": "'We didn't find a trial of plain casein powder taken for weeks by people with diabetes' is untrue. Hermansen 2001 gave 20 people with type 2 diabetes 50 g a day of casein (with cellulose fiber) for 6 weeks, and Teixeira 2004 gave casein to 14 men for 8 weeks. Both used it as the comparison for soy.",
+   "fix": "Say it has only been tested as the comparison for soy, where fasting sugar came out the same, and never against a drink without protein.",
+   "evidence_pmids": [
+    "11213870",
+    "15284369"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "rows/blood-pressure/groups/Casein peptide pills",
+   "problem": "'Across 26 trials' is the number of papers. The blood pressure result pools 30 trials (1,824 people).",
+   "fix": "Change 26 to 30.",
+   "evidence_pmids": [
+    "36235859"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "rows/muscle-mass/groups (Bedtime; Against the same amount of another protein)",
+   "problem": "Two trials used a blend and aren't labeled. Burk 2009's supplement was 82% casein, and Fabre 2017's slow drink was 80% casein with 20% fast milk protein, which is the milk protein ratio. The house rule is to say so whenever a trial used it.",
+   "fix": "Add 'a mostly casein blend (82%)' to the 13-man bedtime trial, and say one of the five was a milk protein mix. Same for Burk under Muscle Strength.",
+   "evidence_pmids": [
+    "19628107",
+    "28422532"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "rows/muscle-mass, rows/endurance, forms/Hydrolyzed casein",
+   "problem": "Partly digested casein hides under 'casein'. The best-known bedtime trial (Snijders 2015) used half casein and half hydrolysate. Three of the eight endurance trials (Saunders 2009, Oosthuyse 2015 and 2021) used hydrolysate only. The Forms text says hydrolysate cancels the slow-release idea, so readers need to know this.",
+   "fix": "Say it once in the Hydrolyzed casein form and in the Snijders myth, and call it hydrolyzed casein in 'In your drink during exercise'.",
+   "evidence_pmids": [
+    "30895177",
+    "19478339",
+    "25941925",
+    "33927115"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "rows/muscle-mass/groups/Against the same amount of another protein",
+   "problem": "'Two others leaned toward casein' can't be traced. No source on this row shows it. One is probably Demling 2000 (lean mass +4 vs +2 kg), which used a casein hydrolysate and is cited only under Body Fat. I couldn't identify the second.",
+   "fix": "Name and cite both trials on the row, or change it to one. Cite Demling 2000 on Muscle Strength too, where the police officer trial is mentioned without a source.",
+   "evidence_pmids": [
+    "10838463"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "medium",
+   "where": "rows/ldl-cholesterol/plain_english; rows/muscle-soreness/plain_english",
+   "problem": "Both point buyers to whey ('whey and soy have better results', 'whey has looked a little better'), but the whey page gives whey a D with no effect for both LDL and soreness.",
+   "fix": "Drop whey from the LDL advice and keep soy. End the soreness text without recommending whey.",
+   "evidence_pmids": [
+    "20377924"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "medium",
+   "where": "rows/appetite",
+   "problem": "The trials sit on the two-thirds line: 10 of 15 found nothing, and Trommelen 2018 also reported no change in next-morning appetite, which makes it 11 of 16 (69%). Counted together that reads 'none' (D).",
+   "fix": "Second reader to decide. Keeping C is defensible because the few-hours and next-morning questions differ, and the whey and plant pages also have C. Add Trommelen 2018 to the count either way.",
+   "evidence_pmids": [
+    "28536184",
+    "30895177"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "low",
+   "where": "rows/body-weight/studies_basis",
+   "problem": "Counts only trials of 8 to 12 weeks while Body Fat counts 4 to 12. That leaves out Ormsbee 2015, and Jonvik 2019 (12 weeks) lists body mass in its supplement but isn't counted.",
+   "fix": "Use the same length for both rows, or say why not. The D doesn't depend on it.",
+   "evidence_pmids": [
+    "25409324",
+    "31525168"
+   ]
+  },
+  {
+   "id": "F13",
+   "severity": "low",
+   "where": "rows/muscle-mass/groups/Muscle repair overnight",
+   "problem": "The 22% rise in 16 young men only just reached the line for a real difference (P = 0.05).",
+   "fix": "Add 'only just clear of chance'.",
+   "evidence_pmids": [
+    "22330017"
+   ]
+  },
+  {
+   "id": "F14",
+   "severity": "low",
+   "where": "the three protein pages",
+   "problem": "Headings differ: 'Added or swapped?', 'Swapped or added', 'Added or swapped'. The whey page has no Allergic Reactions row, though whey carries the same milk allergy risk as casein.",
+   "fix": "Use one heading on all three pages. The lead should check that the whey page warns about milk allergy as clearly as this one.",
+   "evidence_pmids": []
+  }
+ ],
  "examine": [],
- "overall": {}
+ "overall": {
+  "accuracy": 7,
+  "clarity": 9,
+  "organization": 8,
+  "ready": "after fixes"
+ }
 }

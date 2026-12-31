@@ -1,0 +1,174 @@
+{
+ "slug": "valerian-root",
+ "checked": "2026-12-31",
+ "retracted": [
+  {
+   "pmid": "20462349",
+   "who": "Chung 2010, Valeriana fauriei essential oils against Aedes aegypti",
+   "in": "none of ours",
+   "effect_on_us": "The only Retraction Watch hit for valerian or valeriana is this insecticide paper. It is not a human trial, no review behind our rows includes it, and nothing changes. The PubMed retraction and expression-of-concern search for valerian returns nothing."
+  }
+ ],
+ "opened": [
+  {"pmid": "33086877", "doi": "10.1177/2515690X20967323", "how": "full_text", "for": "Sleep Quality, Anxiety, forms", "confirms": true, "note": "Pooled 0.36 (95% CI -0.08 to 0.81), I2 85%, funnel plot missing data; whole root 0.83 (0.03 to 1.62) against extract 0.10 (-0.02 to 0.22). No total participant count is given anywhere; its own table sums to about 1,310 for the 10 pooled trials, not 1,065."},
+  {"pmid": "17145239", "doi": "10.1016/j.amjmed.2006.02.026", "how": "abstract", "for": "Sleep Quality", "confirms": true, "note": "16 trials, 1,093 patients; dichotomous RR 1.8 (1.2 to 2.9) from 6 studies with publication bias. PMC holds no full text, so the per-trial outcome list could not be read."},
+  {"pmid": "20347389", "doi": "10.1016/j.sleep.2009.12.009", "how": "abstract", "for": "Falling Asleep, Sleep Quality", "confirms": true, "note": "18 RCTs selected; latency difference 0.70 min (95% CI -3.44 to 4.83), SQS SMD -0.02 (-0.35 to 0.31), RR of improved sleep 1.37 (1.05 to 1.78). The abstract does not say how many trials fed the latency pool and there is no PMC copy."},
+  {"pmid": "17486686", "doi": "10.1002/ptr.2167", "how": "abstract", "for": "Falling Asleep", "confirms": false, "note": "Missing trial. Placebo-controlled, three arms, primary outcome objectively recorded sleep latency: 'The fixed extract combination was significantly superior to the placebo in reducing the sleep latency whilst the single valerian extract failed to be superior to the placebo.' The 500 mg valerian-alone arm is countable and null."},
+  {"pmid": "33420602", "doi": "10.1007/s11655-020-2727-1", "how": "abstract", "for": "Falling Asleep, Sleep Duration, Sleep Quality", "confirms": false, "note": "Reports the PSQI sleep-latency dimension (P<0.01) as well as duration (P=0.020), so it belongs in the Falling Asleep count too; it is counted for duration only."},
+  {"pmid": "37899385", "doi": "10.1007/s12325-023-02708-6", "how": "full_text", "for": "Falling Asleep, Sleep Duration, Anxiety, Daytime Grogginess, Liver Injury", "confirms": true, "note": "200 mg of a 2% valerenic-acid extract, 80 randomized, 72 analyzed. Actigraphy Day 56: latency -48.03 against -11.73; actual sleep time +56.31 against +2.33. Liver chemistry (AST, ALT) in the safety panel, no clinically significant change. Sponsor supplied the extract."},
+  {"pmid": "24250592", "doi": null, "how": "full_text", "for": "Menopause Symptoms", "confirms": true, "note": "Frequency 7.91 to 4.83 against 7.73 to 7.75; severity 9.82 to 5.23 against 9.96 to 9.86; between-group Mann-Whitney p<0.001 at 4 and 8 weeks. Methods say 225 mg three times a day while the abstract says 255 mg, so our 765 mg a day is only one of the two figures the paper gives."},
+  {"pmid": "28278010", "doi": "10.1080/03630242.2017.1296058", "how": "abstract", "for": "Menopause Symptoms", "confirms": true, "note": "60 postmenopausal women, 530 mg twice daily, severity lower at 1 month (p=.048) and 2 months (p=.020), frequency lower at 2 months (p=.033). Both menopause trials have real between-group results, so C with 2 trials is earned under the under-4-trials cap."},
+  {"pmid": "27000311", "doi": "10.1002/14651858.CD002124.pub2", "how": "abstract", "for": "Period Pain", "confirms": true, "note": "Valerian against placebo MD -0.76 (95% CI -1.44 to -0.08, one RCT, 100 women) and against NSAIDs MD 0.62 (95% CI 0.03 to 1.21, one RCT, 99 women), the latter listed under 'no evidence of any difference'. All evidence low or very low quality."},
+  {"pmid": "40965071", "doi": "10.2174/0115748871387235250902123910", "how": "abstract", "for": "Period Pain", "confirms": true, "note": "5 controlled trials, 201 against 207, SMD -1.03 (95% CI -1.74 to -0.33), I2 90.4%, authors urge caution. No PMC copy, so the five trials could not be listed one by one."},
+  {"pmid": "27419099", "doi": "10.1016/j.jtcme.2015.09.001", "how": "full_text", "for": "PMS Symptoms", "confirms": true, "note": "Table 3: valerian 106.07 to 41.30, control 132.17 to 125.06, baseline gap 26 points unexplained; between-group independent t test P=0.001. Our numbers match."},
+  {"pmid": "24741279", "doi": "10.4103/0975-7406.129176", "how": "full_text", "for": "Anxiety", "confirms": false, "note": "Researcher's assessment 85% calm against 45% on placebo (P=0.022), not 80%. Surgeon's assessment not significant (P=0.102)."},
+  {"pmid": "38743126", "doi": "10.1007/s10006-024-01259-6", "how": "abstract", "for": "Anxiety", "confirms": false, "note": "Three parallel groups, 54 patients; only within-group change reported (herbs p<.05, placebo p=.129). Under the rubric this is 'none', not 'benefit', and it is not split-mouth."},
+  {"pmid": "27110643", "doi": "10.1016/j.aap.2016.01.019", "how": "abstract", "for": "Daytime Grogginess", "confirms": true, "note": "Quote verbatim; reaction test, sleepiness scales, field sobriety failure rates and simulator parameters all no different, with the authors noting possible underpowering."},
+  {"pmid": "42739461", "doi": "10.3390/plants15172694", "how": "full_text", "for": "Liver Injury, dosing, safety, forms", "confirms": true, "note": "Confirms the WHO's four multi-ingredient liver reports, the 20-fold overdose line, bradycardia and gut slowing at large doses, EMA 0.3 g minimum, Czech 1,000 mg cap, over-12s only, pregnancy advice, the lorazepam interaction and the oxazepam comparison. Contains no 1993 date."},
+  {"pmid": "17517355", "doi": "10.1016/j.smrv.2007.03.002", "how": "abstract", "for": "Sleep Quality, Liver Injury counter-evidence", "confirms": true, "note": "36 articles describing 37 studies, 29 controlled; most found no difference from placebo and the most rigorous found none."},
+  {"pmid": "42439713", "doi": "10.1080/14786419.2026.2697332", "how": "abstract", "for": "newer evidence check", "confirms": false, "note": "A 2026 review claims a pooling of 12 RCTs (n>1500) with PSQI change 3.8 and anxiety SMD -0.72, but it is about Valeriana jatamansi, a different species with different chemistry. Correctly outside our grades; do not borrow its numbers."},
+  {"pmid": "40054227", "doi": "10.1016/j.sleep.2025.02.027", "how": "abstract", "for": "Falling Asleep counter-evidence", "confirms": true, "note": "Scoping review of 51 trials, quote accurate; it rates evidence by volume, not by pooled effect, which is why it can call valerian 'substantial evidence' while the pooled numbers stay null."}
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows/falling-asleep/studies and rows/falling-asleep/counted_trials",
+   "now": "9 counted trials, studies_min true",
+   "should_be": "11, with {\"pmid\":\"17486686\",\"who\":\"Koetter 2007\",\"result\":\"none\"} and {\"pmid\":\"33420602\",\"who\":\"Zare Elmi 2021\",\"result\":\"benefit\"} added; studies_min stays true",
+   "why": "Both are placebo-controlled trials of valerian alone with a between-group sleep-latency result we can confirm, one of them in the review this page leans on. The grade stays D.",
+   "kind": "count",
+   "evidence": [
+    {"pmid": "17486686", "doi": "10.1002/ptr.2167", "quote": "The fixed extract combination was significantly superior to the placebo in reducing the sleep latency whilst the single valerian extract failed to be superior to the placebo."},
+    {"pmid": "33420602", "doi": "10.1007/s11655-020-2727-1", "quote": "in various dimensions including total sleep quality (P=0.001), sleep latency (P<0.01), sleep duration (P=0.020)"}
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows/falling-asleep/grade_reason",
+   "now": "Six of the 9 trials we counted found nothing, including every one that recorded sleep with electrodes. The two that found a gain were a questionnaire study from 1982 and a 2024 trial of a branded extract supplied by its maker.",
+   "should_be": "Seven of the 11 trials we counted found nothing, including every one that recorded sleep with electrodes or a home sleep monitor. The three that found a gain were a questionnaire study from 1982, a 2024 trial of a branded extract supplied by its maker, and a trial in people recovering from heart surgery.",
+   "why": "Follows c1; the old sentence becomes untrue once the two trials are counted.",
+   "kind": "wording",
+   "evidence": [
+    {"pmid": "17486686", "doi": "10.1002/ptr.2167", "quote": "Objective sleep parameters were registered by means of a transportable home recorder system (QUISI). The primary outcome was the reduction in sleep latency"}
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows/anxiety/counted_trials (Velasquez 2024) and rows/anxiety/grade_reason",
+   "now": "result 'benefit'; 'Five of the 8 trials we counted found less anxiety and 3 found none'",
+   "should_be": "result 'none'; 'Four of the 8 trials we counted found less anxiety than a dummy pill and 4 did not'",
+   "why": "The trial reports only within-group change; RUBRIC.md scores that as none. Effect stays mixed and the grade stays C.",
+   "kind": "count",
+   "evidence": [
+    {"pmid": "38743126", "doi": "10.1007/s10006-024-01259-6", "quote": "There was evidence that both Valeriana officinalis L. and Passiflora incarnata L., reduced STAY-S scores between T0 and T2 (p < .05), unlike placebo (p = .129)."}
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows/anxiety/effect_number",
+   "now": "In the dental trials, 100 mg an hour before surgery left 80% of patients rated calm by the researcher against 45% on placebo.",
+   "should_be": "In the dental trial, 100 mg an hour before surgery left 85% of patients rated calm by the researcher against 45% on placebo (p = 0.022).",
+   "why": "85% is the figure in the paper; 80% comes from the abstract's looser wording and does not pair with the 45%.",
+   "kind": "number",
+   "evidence": [
+    {"pmid": "24741279", "doi": "10.4103/0975-7406.129176", "quote": "In researcher's assessment, the patients medicated with Valerian were calmer and more relaxed (85%) in comparison to those medicated with the placebo (45%) (P = 0.022)."}
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows/anxiety/groups (Before dental surgery)",
+   "now": "Two split-mouth trials in adults having wisdom teeth out found patients calmer on a single 100 mg dose than on placebo.",
+   "should_be": "One split-mouth trial of a single 100 mg dose and one 54-person trial before wisdom tooth extraction found patients calmer than on placebo, though the second reported only the change within each group.",
+   "why": "Velasquez 2024 was a parallel three-group trial, not split-mouth, and its result is within-group only.",
+   "kind": "wording",
+   "evidence": [
+    {"pmid": "38743126", "doi": "10.1007/s10006-024-01259-6", "quote": "This study is a randomized, triple-blinded clinical trial. Fifty-four patients were allocated into three groups (Valeriana officinalis L., Passiflora incarnata L., and placebo)."}
+   ]
+  },
+  {
+   "id": "c6",
+   "where": "rows/sleep-quality/participants and rows/sleep-quality/effect_number",
+   "now": "participants 1065; 'Pooled effect on reported sleep quality 0.36 (95% CI -0.08 to 0.81; 10 trials, 1,065 people; I-squared 85%)'",
+   "should_be": "participants null; 'Pooled effect on reported sleep quality 0.36 (95% CI -0.08 to 0.81; 10 trials; I-squared 85%)'",
+   "why": "The review states no participant total and its own table sums to about 1,310 for those 10 trials, so 1,065 cannot be sourced.",
+   "kind": "number",
+   "evidence": [
+    {"pmid": "33086877", "doi": "10.1177/2515690X20967323", "quote": "10 randomized placebo-controlled trials reporting quantifiable results were included in the analysis. The combined effect size was 0.36 (95% CI: -0.08 to 0.81)"}
+   ]
+  },
+  {
+   "id": "c7",
+   "where": "rows/liver-injury/effect_number and rows/liver-injury/plain_english, myths 'Valerian wrecks your liver'",
+   "now": "6 published case reports since 1993 ...; 'in most of those cases they were taking several herbs at once'; 'in most of them the product held several herbs'",
+   "should_be": "6 published case reports since 1999 ...; 'in half of those cases they were taking several herbs at once'; 'in half of them the product held several herbs'",
+   "why": "No cited case predates 1999 and the 2026 review contains no 1993 date; the row's own count is 3 of 6 multi-herb, which is half, not most.",
+   "kind": "number",
+   "evidence": [
+    {"pmid": "42739461", "doi": "10.3390/plants15172694", "quote": "Four cases of liver damage were noted, and they were related to the use of valerian products; however, in all these cases, the patients were taking multi-ingredient plant products"}
+   ]
+  },
+  {
+   "id": "c8",
+   "where": "rows/period-pain/real_life and rows/period-pain/groups (Against painkillers)",
+   "now": "An ordinary painkiller did better.; In the one head-to-head trial, 99 women did slightly better on an anti-inflammatory than on valerian.",
+   "should_be": "Cochrane found no clear difference against an anti-inflammatory, with the numbers leaning slightly toward the painkiller.; In the one head-to-head trial in 99 women, Cochrane found no clear difference between valerian and an anti-inflammatory (0.62 points on a 0 to 10 scale, 95% CI 0.03 to 1.21, favoring the painkiller).",
+   "why": "Cochrane lists this comparison under 'no evidence of any difference', and the head-to-head trial's authors reported none; our wording is firmer than the source.",
+   "kind": "wording",
+   "evidence": [
+    {"pmid": "27000311", "doi": "10.1002/14651858.CD002124.pub2", "quote": "There was no evidence of any difference between NSAIDs and dill ... or valerian (MD points 0.62 , 95% CI 0.03 to 1.21; one RCT, 99 women),"}
+   ]
+  },
+  {
+   "id": "c9",
+   "where": "rows/sleep-duration/studies_basis and rows/sleep-duration/counter_evidence",
+   "now": "No meta-analysis has pooled sleep time ...; No pooled analysis of sleep time exists either way.",
+   "should_be": "We could not find a pooled figure for sleep time: the 2015 review pooled 13 measures of efficacy across herbal sleep remedies but we could not open it to see which, and the 2026 review reports no consistent effect on total sleep time.",
+   "why": "Leach 2015 pooled valerian trials across thirteen efficacy measures and its full text is not available, so the absolute statement cannot be stood behind.",
+   "kind": "wording",
+   "evidence": [
+    {"pmid": "25644982", "doi": "10.1016/j.smrv.2014.12.003", "quote": "There was no statistically significant difference between any herbal medicine and placebo, or any herbal medicine and active control, for any of the thirteen measures of clinical efficacy."}
+   ]
+  },
+  {
+   "id": "c10",
+   "where": "rows/menopause-symptoms/effect_number and rows/menopause-symptoms/plain_english",
+   "now": "765 mg of root a day ...; Both ran only 8 weeks and leaned on before-and-after comparisons inside each group.",
+   "should_be": "675 to 765 mg of root a day (the report gives both figures) ...; Both ran only 8 weeks, and neither reports how far apart the two groups ended up with a range around it.",
+   "why": "The trial's Methods say 225 mg three times a day while its abstract says 255 mg, and it does report between-group comparisons, so the second sentence understates what it did.",
+   "kind": "number",
+   "evidence": [
+    {"pmid": "24250592", "doi": null, "quote": "Capsules containing 225 mg of valerian root were prescribed 3 times a day for eight weeks for the case group."}
+   ]
+  },
+  {
+   "id": "c11",
+   "where": "rows/sleep-duration/sources finding_quote for Chandra Shekhar 2024",
+   "now": "A significant (p < 0.05) increase in total sleep time from baseline was seen in the VE group compared to placebo on Day 56 (75.21 +/- 34.05 in VE vs. - 74.58 +/- 31.33 placebo)",
+   "should_be": "A significant (p < 0.05) increase in the actual sleep time was recorded in the VE group compared to placebo from baseline on ... Day 56 (56.31 +/- 9.89 for VE vs. 2.33 +/- 9.84 placebo)",
+   "why": "The quote should back the number beside it; effect_number uses the wrist actigraphy result, not the 40-person polysomnography subset.",
+   "kind": "source",
+   "evidence": [
+    {"pmid": "37899385", "doi": "10.1007/s12325-023-02708-6", "quote": "A significant (p < 0.05) increase in the actual sleep time was recorded in the VE group compared to placebo from baseline on Day 3 ... and Day 56 (56.31 +/- 9.89 for VE vs. 2.33 +/- 9.84 placebo)"}
+   ]
+  }
+ ],
+ "unsure": [
+  {"line": "SAFETY: whether valerian on its own can injure the liver. 6 published case", "verdict": "accept", "note": "LiverTox and NIH ODS stay unreachable from this session and the case letters have no abstracts, so the share of single-herb cases cannot be settled. Caution with 1 trial is the right grade either way, but the 'since 1993' date and 'most of those cases' wording must be fixed (c7)."},
+  {"line": "SAFETY: dependence and withdrawal have never been studied. Only one 1998 ca", "verdict": "accept", "note": "Confirmed: the only record is Garges 1998 with no abstract; the myth already says dependence is unstudied rather than disproved."},
+  {"line": "SAFETY: nothing is known about use beyond 8 weeks, or about next-day functi", "verdict": "accept", "note": "True of every trial I opened; the Daytime Grogginess row says so in its 'What isn't known' group."},
+  {"line": "The 2010 meta-analysis does not state how many of its 18 trials contributed", "verdict": "matters", "note": "The floor is right in principle but set too low: Koetter 2007 and Zare Elmi 2021 are confirmable and uncounted (c1). Bent 2006 and the 2010 pooling have no readable full text, so the floor itself has to stay."},
+  {"line": "The 2020 meta-analysis reports its anxiety pooled effect only in a figure, ", "verdict": "accept", "note": "Confirmed in the full text: the anxiety forest plot is described but no combined number is printed."},
+  {"line": "The whole root against extract difference rests on a subgroup of 4 trials in", "verdict": "accept", "note": "Confirmed: 0.83 (0.03 to 1.62) against 0.10 (-0.02 to 0.22), with the funnel plot showing missing data. The forms section already presents it as the best available explanation."},
+  {"line": "Kohnen 1988 (valerian, propranolol and social stress) has no abstract in Pub", "verdict": "accept", "note": "Confirmed, PMID 3244789 returns 'Abstract not available'; the 2020 review reports it without a usable between-group anxiety result, so the rubric says leave it out."},
+  {"line": "Two positive trials of valerian for thinking skills (in hemodialysis and aft", "verdict": "accept", "note": "A reasonable scope call: both are medical-use populations and neither is why a buyer picks valerian."},
+  {"line": "Chandra Shekhar 2024, the only modern trial with clean positive results acro", "verdict": "settled", "note": "Read in full: the sponsor supplied Sleeproot and the authors' own limitation section notes baseline latency was higher than intended. The conflict is already disclosed in three rows and the forms section."}
+ ],
+ "blocked": [
+  {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4394901/", "would_settle": "Which of Bent 2006's 16 trials reported sleep latency, which would let the Falling Asleep count stop being a floor", "matters": true},
+  {"url": "https://doi.org/10.1016/j.sleep.2009.12.009", "would_settle": "How many of the 2010 meta-analysis's 18 trials fed its sleep-latency pool", "matters": true},
+  {"url": "https://doi.org/10.1016/j.smrv.2014.12.003", "would_settle": "Whether Leach 2015's thirteen pooled measures include total sleep time for valerian (see c9)", "matters": false},
+  {"url": "https://doi.org/10.2174/0115748871387235250902123910", "would_settle": "Which five trials the 2026 period-pain pooling includes and how many compared valerian with an NSAID rather than placebo", "matters": false}
+ ],
+ "grades": "All nine grades hold: Falling Asleep D, Sleep Quality C, Sleep Duration D, Anxiety C, Menopause Symptoms C, Period Pain C, PMS Symptoms D, Daytime Grogginess Safe, Liver Injury Caution. The two count corrections (c1, c3) change the trial tallies and two sentences but not a letter."
+}

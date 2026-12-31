@@ -1,0 +1,86 @@
+{
+ "slug": "carbohydrate-powder",
+ "reviewed": "2026-12-31",
+ "blind_grades": [
+  {
+   "claim": "Endurance",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small, improves; moderate consistency; some concerns",
+   "my_studies": 136,
+   "why_if_different": null
+  },
+  {
+   "claim": "Recovery",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "moderate, improves; moderate consistency; some concerns (A arguable: 4.0% [3.2-4.7], 45 trials)",
+   "my_studies": 45,
+   "why_if_different": null
+  },
+  {
+   "claim": "Muscle Endurance",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed; low consistency; some concerns (pooled 0.61 [0.11,1.11] against 13 of 19 null)",
+   "my_studies": 19,
+   "why_if_different": null
+  },
+  {
+   "claim": "Fatigue",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed; low consistency; some concerns (about a third of trials clearly lower, but a pooled drop exists, so not 'none')",
+   "my_studies": 45,
+   "why_if_different": null
+  },
+  {
+   "claim": "Sprint Performance",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none; about two thirds of trials found nothing and no pooled benefit (close call with mixed, C)",
+   "my_studies": 40,
+   "why_if_different": null
+  },
+  {
+   "claim": "Cognition",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed; low consistency; serious concerns",
+   "my_studies": 37,
+   "why_if_different": null
+  },
+  {
+   "claim": "Muscle Strength",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 8,
+   "why_if_different": null
+  },
+  {
+   "claim": "Muscle Mass",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none (pooled 0.15, p=0.23)",
+   "my_studies": 5,
+   "why_if_different": null
+  },
+  {
+   "claim": "Mood",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 31,
+   "why_if_different": null
+  },
+  {
+   "claim": "Respiratory Infections",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 2,
+   "why_if_different": null
+  }
+ ]
+}

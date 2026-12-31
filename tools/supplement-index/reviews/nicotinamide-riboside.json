@@ -239,5 +239,141 @@
   "clarity": 9,
   "organization": 9,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "partly",
+   "what": "Row added: D, trivial worsening, 3 trials, 460 people, with 'slightly worse', 2.72 points against the 5.2-point cut-off, and the 4.22-point worsening beyond movement. NOPARK opened on PubMed, PMC and jamanetwork.com: abstract only. One change to c3: NADPARK is counted 'none', not 'split'. Its abstract gives only a link among people whose brain NAD+ rose on NR, no result against placebo, and the rubric counts gains inside the supplement group as none. A 2023 review with full text describes it the same way. NR-SAFE stays split: total score p = 0.02 against placebo, no single part clear.",
+   "evidence_pmids": [
+    "42848371",
+    "38016950",
+    "35235774",
+    "37478182"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "partly",
+   "what": "Heart Disease row added, Unclear, 0 trials, near the nmn wording, and side_effects shortened. Two changes to c1. The mouse study found more plaque in the aortic root only; the whole-aorta measure showed no difference, and it cites one mouse study with less plaque, so the row says that. A 2026 heart failure review (NAD+ drips and NR pooled, hospital stays RR 0.63, 95% CI 0.36 to 1.09) is added as counter-evidence.",
+   "evidence_pmids": [
+    "38374343",
+    "31412242",
+    "40215896",
+    "40009360",
+    "41177359",
+    "40362700",
+    "43040090"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "partly",
+   "what": "Now 2 trials, 124 people. The proposed 'Only two trials asked' is also untrue: Martens 2018 used the Fatigue Severity Scale but prints no separate result. The row says two trials reported it, and studies_basis names Martens.",
+   "evidence_pmids": [
+    "42009009",
+    "41357333",
+    "29599478"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "partly",
+   "what": "Lin 2026 read in full and counted in all four rows. Muscle Mass: too little research to no effect (3 of 4 null). Body Fat went to 5 trials, not 4: Shoji 2025 measured belly fat too and found no clear change, so 3 of 5 are null, 149 people, no effect. No letter changes.",
+   "evidence_pmids": [
+    "42009009",
+    "40459998"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "The 'so' is gone. The gap is now given as about half of what doctors count as a meaningful worsening.",
+   "evidence_pmids": [
+    "42848371",
+    "35235774",
+    "38016950"
+   ]
+  },
+  {
+   "id": "c10",
+   "action": "fixed",
+   "what": "Lin 2026 marked full_text everywhere, with ChromaDex named as donor of the NR. Its subgroup result in children is added to Endurance as counter-evidence.",
+   "evidence_pmids": [
+    "42009009"
+   ]
+  },
+  {
+   "id": "Muscle Strength",
+   "action": "fixed",
+   "what": "6 trials, 152 people. Grip in Lin 2026: -0.2 kg (95% CI -2.5 to 2.1). D.",
+   "evidence_pmids": [
+    "42009009"
+   ]
+  },
+  {
+   "id": "Muscle Mass",
+   "action": "fixed",
+   "what": "4 trials, 125 people, effect none. D.",
+   "evidence_pmids": [
+    "42009009"
+   ]
+  },
+  {
+   "id": "Fatigue",
+   "action": "fixed",
+   "what": "2 trials, 124 people. D.",
+   "evidence_pmids": [
+    "42009009"
+   ]
+  },
+  {
+   "id": "Body Fat",
+   "action": "partly",
+   "what": "Effect none as proposed, but 5 trials. D. 3 of 5 null is a little under two thirds and there is no pooled result; graded none, not mixed, because both hints are tiny and one is an uncorrected side measure. Noted in unsure.",
+   "evidence_pmids": [
+    "42009009",
+    "40459998",
+    "32320006"
+   ]
+  },
+  {
+   "id": "Blood Glucose, Blood Pressure, Body Weight, LDL Cholesterol, Triglycerides",
+   "action": "disputed",
+   "what": "Same letters. Our higher counts stay, as the reviewer accepts: each trial is listed in counted_trials. Lin 2026 HbA1c (0.15 points lower on NR plus exercise than with neither) is added to Blood Glucose as counter-evidence.",
+   "evidence_pmids": [
+    "42009009"
+   ]
+  },
+  {
+   "id": "Parkinson's Symptoms",
+   "action": "fixed",
+   "what": "Added, see F1.",
+   "evidence_pmids": [
+    "42848371"
+   ]
+  },
+  {
+   "id": "Label test (found while fixing)",
+   "action": "fixed",
+   "what": "'39 products, only 5 with the full amount' was seen only in search summaries, and every page with it is blocked here. Taken off the page and noted in unsure.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "Doctor advice (found while fixing)",
+   "action": "fixed",
+   "what": "Liver disease was named with no source, so it was removed. Heart and kidney disease now cite a 2025 review.",
+   "evidence_pmids": [
+    "40362700"
+   ]
+  },
+  {
+   "id": "All-Cause Mortality (found while fixing)",
+   "action": "fixed",
+   "what": "'No human trial has checked' now says none was built to check, and the pooled heart failure deaths (RR 0.51, 95% CI 0.09 to 2.86, 238 people, NAD+ drips and NR mixed) are given. D, 0 trials.",
+   "evidence_pmids": [
+    "43040090"
+   ]
+  }
+ ]
 }

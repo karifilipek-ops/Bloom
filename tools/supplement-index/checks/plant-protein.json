@@ -1,0 +1,342 @@
+{
+ "slug": "plant-protein",
+ "checked": "2026-12-31",
+ "retracted": [
+  {
+   "pmid": "29468748",
+   "who": "Karamali 2018",
+   "in": "none of ours",
+   "effect_on_us": "None. Expression of concern (December 2024), not a retraction: soy diet in polycystic ovary syndrome. We don't cite it. Not checked: whether any pooled review we cite includes it."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "42625626",
+   "doi": "10.3389/fnut.2026.1860234",
+   "how": "full_text",
+   "for": "Muscle Mass",
+   "confirms": false,
+   "note": "Soy, pea, rice and whey figures match. The blend group is not a plant blend, and rice against placebo is indirect."
+  },
+  {
+   "pmid": "41635649",
+   "doi": "10.1155/tsm2/5557511",
+   "how": "full_text",
+   "for": "Muscle Mass, comparison with whey",
+   "confirms": true,
+   "note": "Whey clears zero against placebo (SMD 0.16, 0.05 to 0.28). Soy, pea and rice did not differ clearly from placebo."
+  },
+  {
+   "pmid": "39813010",
+   "doi": "10.1093/nutrit/nuae200",
+   "how": "full_text",
+   "for": "Muscle Mass, Muscle Strength",
+   "confirms": true,
+   "note": "17 soy against milk trials, no difference; 5 non-soy trials favored animal protein."
+  },
+  {
+   "pmid": "25628520",
+   "doi": "10.1186/s12970-014-0064-5",
+   "how": "full_text",
+   "for": "Muscle Mass, side effects",
+   "confirms": true,
+   "note": "Pea biceps figures and the weaker-half result match."
+  },
+  {
+   "pmid": "41059835",
+   "doi": "10.1080/15502783.2025.2568047",
+   "how": "full_text",
+   "for": "Muscle Mass, Muscle Strength",
+   "confirms": true,
+   "note": "Soy and pea blend against whey, 45 g a day."
+  },
+  {
+   "pmid": "23782948",
+   "doi": "10.1186/1475-2891-12-86",
+   "how": "full_text",
+   "for": "Muscle Mass",
+   "confirms": true,
+   "note": "Rice +2.5 kg, whey +3.2 kg. No placebo group."
+  },
+  {
+   "pmid": "33261645",
+   "doi": "10.1186/s12970-020-00394-1",
+   "how": "full_text",
+   "for": "Muscle Mass, rice against whey",
+   "confirms": true,
+   "note": "No placebo group."
+  },
+  {
+   "pmid": "43238662",
+   "doi": "10.3390/jfmk11040508",
+   "how": "full_text",
+   "for": "Muscle Mass",
+   "confirms": true,
+   "note": "The supplement contains soy with other ingredients, as the page says."
+  },
+  {
+   "pmid": "38999765",
+   "doi": "10.3390/nu16132017",
+   "how": "full_text",
+   "for": "Kidney Function, Muscle Strength",
+   "confirms": true,
+   "note": "Pea for 12 weeks, no worrying kidney change."
+  },
+  {
+   "pmid": "32784847",
+   "doi": "10.3390/nu12082382",
+   "how": "full_text",
+   "for": "Recovery, Muscle Soreness",
+   "confirms": true,
+   "note": "No effect of pea on soreness or performance."
+  },
+  {
+   "pmid": "36678213",
+   "doi": "10.3390/nu15020342",
+   "how": "full_text",
+   "for": "Recovery, Muscle Soreness",
+   "confirms": true,
+   "note": "No effect of pea on soreness or strength."
+  },
+  {
+   "pmid": "33726784",
+   "doi": "10.1186/s12970-021-00420-w",
+   "how": "full_text",
+   "for": "Recovery, Muscle Soreness",
+   "confirms": true,
+   "note": "Soreness no different on soy; some running measures better in the second session."
+  },
+  {
+   "pmid": "34578807",
+   "doi": "10.3390/nu13092929",
+   "how": "full_text",
+   "for": "Endurance, Recovery",
+   "confirms": true,
+   "note": "Marathon times no different."
+  },
+  {
+   "pmid": "21677076",
+   "doi": "10.3945/jn.111.139840",
+   "how": "full_text",
+   "for": "Body Weight, Body Fat",
+   "confirms": true,
+   "note": "Soy no different from carbohydrate over 23 weeks."
+  },
+  {
+   "pmid": "31731772",
+   "doi": "10.3390/nu11112790",
+   "how": "full_text",
+   "for": "Body Weight, Body Fat",
+   "confirms": true,
+   "note": "-0.34 kg (-0.60 to -0.08) is the all-trials figure, for soy products."
+  },
+  {
+   "pmid": "21325465",
+   "doi": "10.1210/jc.2010-2255",
+   "how": "abstract",
+   "for": "Soy in subclinical hypothyroidism",
+   "confirms": false,
+   "note": "Not on the page. 6 women progressed, rate ratio 3.6."
+  },
+  {
+   "pmid": "30254609",
+   "doi": "10.3389/fendo.2018.00531",
+   "how": "abstract",
+   "for": "Soy in subclinical hypothyroidism",
+   "confirms": false,
+   "note": "Not on the page. 2 of 44 progressed; no raised rate reported."
+  },
+  {
+   "pmid": "40288581",
+   "doi": "10.1016/j.ajcnut.2025.04.019",
+   "how": "abstract",
+   "for": "Kidney Function",
+   "confirms": true,
+   "note": "Not on the page. Kidney function unchanged over 10 days."
+  },
+  {
+   "pmid": "36986095",
+   "doi": "10.3390/nu15061365",
+   "how": "abstract",
+   "for": "Muscle Mass, Muscle Strength",
+   "confirms": true,
+   "note": "Not on the page. Chia flour no better than placebo."
+  },
+  {
+   "pmid": "33063541",
+   "doi": "10.1080/19390211.2020.1832640",
+   "how": "abstract",
+   "for": "Recovery",
+   "confirms": false,
+   "note": "Not on the page. Vegan-protein mix helped at 24 hours; 10 men."
+  },
+  {
+   "pmid": "41454445",
+   "doi": "10.1080/19390211.2025.2604679",
+   "how": "abstract",
+   "for": "Muscle Mass",
+   "confirms": true,
+   "note": "Not on the page. Soy: no significant effect on lean mass."
+  },
+  {
+   "pmid": "15235926",
+   "doi": "10.1007/s10157-004-0277-z",
+   "how": "abstract",
+   "for": "Kidney Function",
+   "confirms": true,
+   "note": "Not on the page. In 6 healthy men a single 86.9 g load of soy protein raised kidney filtering as much as beef. A normal short response, not harm."
+  }
+ ],
+ "changes": [
+  {
+   "id": "C1",
+   "where": "safety/talk_to_clinician_first",
+   "now": "Also ask if you take levothyroxine, warfarin or levodopa, or have had breast cancer.",
+   "should_be": "Also ask if you have an underactive thyroid, even a mild one, take levothyroxine, warfarin or levodopa, or have had breast cancer.",
+   "why": "Part of the field; the rest stays. A trial at a one-scoop dose saw mild cases turn into full hypothyroidism.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "21325465",
+     "doi": "10.1210/jc.2010-2255",
+     "quote": "Six female patients in the study progressed into overt hypothyroidism with a standardized rate ratio of 3.6 (95% confidence interval, 1.9, 6.2) after 16-mg phytoestrogen supplementation."
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "where": "myths/5/reality",
+   "now": "The real catch is thyroid pills:",
+   "should_be": "If your thyroid is already mildly underactive, ask your doctor first. In one trial of 60 such people, 6 women got worse on 30 g a day of soy protein that kept some of soy's plant estrogens. A later trial of 44 found no clear rise. The other catch is thyroid pills:",
+   "why": "The myth answers only for healthy people. Add both trials as sources.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "21325465",
+     "doi": "10.1210/jc.2010-2255",
+     "quote": "There is a 3-fold increased risk of developing overt hypothyroidism with dietary supplementation of 16 mg soy phytoestrogens with subclinical hypothyroidism."
+    },
+    {
+     "pmid": "30254609",
+     "doi": "10.3389/fendo.2018.00531",
+     "quote": "did not increase the overt thyroid failure rate or alter thyroid function tests in patients with subclinical hypothyroidism"
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "where": "rows/muscle-mass/effect_number",
+   "now": "rice +0.96 kg (-0.12 to 2.04; 2 studies), blends +0.62 kg (-0.34 to 1.58) (Li 2026, 36 trials of all protein types).",
+   "should_be": "rice +0.96 kg (-0.12 to 2.04; 2 studies, both against whey, so this is an indirect estimate) (Li 2026, 36 trials of all protein types).",
+   "why": "The review's blend group contains dairy, not a plant-only blend.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "42625626",
+     "doi": "10.3389/fnut.2026.1860234",
+     "quote": "Blend (Whey+Casein+Cr) vs. Whey+Cr vs. CHO"
+    }
+   ]
+  },
+  {
+   "id": "C4",
+   "where": "rows/kidney-function/studies",
+   "now": "5",
+   "should_be": "4",
+   "why": "Drop the diabetes trials (16047639, 12145221) from the count and counted_trials, and add 40288581 (27 adults aged 50 to 70, pea-supplemented diet, 10 days, none). Then studies_basis and grade_reason need the same change: 4 trials, 1 week to 6 months. Safe stays.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "40288581",
+     "doi": "10.1016/j.ajcnut.2025.04.019",
+     "quote": "Training and diet did not affect intracellular anabolic signaling, muscle architecture, strength, metabolic rate, renal function, or WBNB."
+    }
+   ]
+  },
+  {
+   "id": "C5",
+   "where": "rows/muscle-mass/studies_basis",
+   "now": "Left out: trials without a training program,",
+   "should_be": "Left out: trials without a training program, one small trial of chia flour that found no extra muscle,",
+   "why": "It had a protein-free placebo group and isn't accounted for. The strength row needs the same note.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "36986095",
+     "doi": "10.3390/nu15061365",
+     "quote": "neither chia flour nor whey protein supplementation elicited an enhanced effect on FFM and strength gains after an 8-week resistance training program"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "SAFETY: the newest US shop tests of lead in protein powders (Consumer Reports, October 2025; Clean Label Project, January 2025) blocked our access, so they were only seen in search summaries. They are said to show plant powders far above dairy. The one-scoop advice rests on a 30-product test from China and a 56-product test from Europe; someone should read the US reports before launch.",
+   "verdict": "matters",
+   "note": "Half settled. Clean Label Project opened: 160 products from 70 brands, plant powders with five times the cadmium of whey, matching our 2026 test. Consumer Reports still refuses (403); search summaries of news coverage say 23 products, plant about 9 times dairy for lead. Both point the same way as our Caution."
+  },
+  {
+   "line": "Muscle Mass is a D because 10 of 16 trials and every pooled number for soy, pea, rice and blends show no clear gain. All the averages lean about a pound the right way, so an expert could argue for a C. Whey sits at C with a pooled gain that does clear zero.",
+   "verdict": "settled",
+   "note": "D follows from RUBRIC.md: 10 of 16 null, and the soy, pea and rice ranges all touch zero. Whey's C also follows: its pooled gain clears zero. Take 'blends' out of this line (F2)."
+  },
+  {
+   "line": "Endurance is a C on the house rule that a gain seen only in rides to exhaustion counts as mixed. It rests on 8 cyclists and a review that mixes sprint-type and longer tests. A D would also be defensible.",
+   "verdict": "accept",
+   "note": "C fits the house rule. My blind grade was also C."
+  },
+  {
+   "line": "LDL Cholesterol: the two reviews closest to soy powder land just under the 5-point line (4.76 and 4.83) and two wider ones land above it, so the size is called small with low agreement. Calling it too small to matter gives the same C.",
+   "verdict": "accept",
+   "note": "C either way. My blind grade was also C, with a trivial effect."
+  },
+  {
+   "line": "Blood Pressure: 2.21 points in one review and 1.70 in another, on either side of the 2-point line. Same C either way.",
+   "verdict": "accept",
+   "note": "C either way."
+  },
+  {
+   "line": "The LDL, triglyceride, blood pressure, glucose and weight reviews mix soy powders with soy foods. No review gave clean numbers for scoops of powder alone.",
+   "verdict": "accept",
+   "note": "True, and the page says so: it names soy, and says foods and powders are mixed."
+  },
+  {
+   "line": "Several trials that favored pea or rice were paid for by the companies that make them (Roquette, Axiom Foods, Increnovo), and a whey industry group helped pay for one that favored whey (Baer 2011).",
+   "verdict": "accept",
+   "note": "Funding is noted on the sources."
+  },
+  {
+   "line": "Volek 2013, Hartman 2007, Candow 2006, Maesta 2007, Orsatti 2018, Roschel 2021, Maltais 2016, Thomson 2016, Imaoka 2026, Suzuki 2026 and Deibert 2011 were read as summaries only. Volek's strength result isn't in its summary, so it isn't counted there.",
+   "verdict": "accept",
+   "note": "The quotes used match the summaries. None would change a grade alone."
+  },
+  {
+   "line": "Two papers on allergic reactions (Lavine 2019 on pea, Stadtmauer 2003 on hemp) have no summary, so only their titles were used.",
+   "verdict": "accept",
+   "note": "Used only to show that reactions have been reported."
+  },
+  {
+   "line": "Appetite: which trials count as split was a judgment call for 4 of 13.",
+   "verdict": "accept",
+   "note": "My blind grade was also C. I didn't recount the four."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.consumerreports.org/lead/protein-powders-and-shakes-contain-high-levels-of-lead-a4206364640/",
+   "would_settle": "How much lead US plant powders carry per serving, and by brand.",
+   "matters": "Yes, for the size of the warning, not its direction. Someone should read it before launch."
+  },
+  {
+   "url": "https://www.npr.org/2025/10/16/nx-s1-5576294/protein-powder-lead-consumer-reports",
+   "would_settle": "The same Consumer Reports figures, second hand.",
+   "matters": "No, if the report itself is read."
+  },
+  {
+   "url": "https://www.cbsnews.com/news/protein-powders-shakes-lead-consumer-reports/",
+   "would_settle": "The same Consumer Reports figures, second hand.",
+   "matters": "No, if the report itself is read."
+  }
+ ],
+ "grades": "All hold. Kidney Function stays Safe only if its count is fixed (C4); on the trials now counted in healthy people it would be Likely Safe."
+}

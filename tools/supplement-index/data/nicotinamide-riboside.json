@@ -3,7 +3,7 @@
  "name": "Nicotinamide Riboside",
  "updated": "2026-12-31",
  "rubric": "1.3",
- "status": "draft",
+ "status": "reviewed",
  "one_liner": "Skip it for now. NR reliably raises NAD+ in your blood, but in trials that hasn't turned into better fitness, strength, blood sugar or memory. In the biggest and longest trial, people with early Parkinson's did slightly worse on it than on placebo.",
  "rows": [
   {
@@ -13,8 +13,8 @@
    "applies_to": "A blood test, not a benefit you'd feel",
    "effect": "large",
    "direction": "improves",
-   "studies": 13,
-   "studies_basis": "Counted by hand: randomized trials of NR on its own, with a control group, that measured NAD+ in blood or blood cells. 12 rose, 1 didn't. Trials of NR mixed with other ingredients are left out, and so is a Parkinson's trial that reported NAD+ in the brain. The number of people in Thomas 2026 isn't in its abstract, so there's no total.",
+   "studies": 14,
+   "studies_basis": "Counted by hand: randomized trials of NR on its own, with a control group, that measured NAD+ in blood or blood cells. 13 rose, 1 didn't. Trials of NR mixed with other ingredients are left out, and so is a Parkinson's trial that reported NAD+ in the brain. The number of people in Thomas 2026 isn't in its abstract, so there's no total.",
    "counted_trials": [
     {
      "pmid": "29599478",
@@ -77,6 +77,11 @@
      "result": "benefit"
     },
     {
+     "pmid": "42009009",
+     "who": "Lin 2026",
+     "result": "benefit"
+    },
+    {
      "pmid": "41502156",
      "who": "Thomas 2026",
      "result": "none"
@@ -87,7 +92,7 @@
    "quality": "some_concerns",
    "grade": "A",
    "grade_override": null,
-   "grade_reason": "12 of 13 trials found more NAD+ in the blood, usually about double at 1,000 mg a day. The A is only for that blood test. It doesn't mean NR slows aging or gives you energy.",
+   "grade_reason": "13 of 14 trials found more NAD+ in the blood, usually about double at 1,000 mg a day. The A is only for that blood test. It doesn't mean NR slows aging or gives you energy.",
    "safety_label": null,
    "effect_number": "Whole-blood NAD+ after 8 weeks: +22% at 100 mg, +51% at 300 mg, +142% at 1,000 mg a day (Conze 2019). About 2-fold at 1,000 mg for 14 days, +49.4 µM (95% CI 39.5 to 59.3) vs placebo (Christen 2026). 2.6 to 3.1-fold at 2,000 mg (Wu 2025). Up to 5-fold at 3,000 mg (Berven 2023). Null: no rise in plasma (Thomas 2026).",
    "real_life": "A NAD test will likely look better within two weeks. You can't feel that number, and trials that raised it mostly found no change in how people performed.",
@@ -146,6 +151,18 @@
      "funding_or_coi": "Partly funded by Niagen Bioscience, which sells NR. Its staff reviewed the paper."
     },
     {
+     "pmid": "42009009",
+     "doi": "10.1016/S1474-4422(26)00082-7",
+     "title": "Safety and efficacy of individualised exercise and NAD+ precursor supplementation in patients with Friedreich's ataxia in the USA: a single-centre, 2 × 2 factorial, randomised controlled trial.",
+     "first_author": "Lin KY",
+     "year": 2026,
+     "journal": "Lancet Neurol",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "increased whole blood NAD+ in those taking nicotinamide riboside as compared to placebo",
+     "funding_or_coi": "Funded by the NIH and the Friedreich's Ataxia Research Alliance. ChromaDex donated the NR."
+    },
+    {
      "pmid": "41655607",
      "doi": "10.1016/j.arr.2026.103057",
      "title": "NAD⁺ supplementation for anti-aging and wellness: A PRISMA-guided systematic review of preclinical and clinical evidence.",
@@ -194,7 +211,7 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 4,
-   "studies_basis": "Counted by hand: placebo-controlled trials that measured top aerobic fitness or time to exhaustion. None found a gain. Walking tests are counted under Physical Function. Dolopikou 2020 and Lin 2026 were read as abstracts.",
+   "studies_basis": "Counted by hand: placebo-controlled trials that measured top aerobic fitness or time to exhaustion. None found a gain. Walking tests are counted under Physical Function. Dolopikou 2020 was read as an abstract.",
    "counted_trials": [
     {
      "pmid": "29599478",
@@ -214,7 +231,9 @@
     {
      "pmid": "42009009",
      "who": "Lin 2026",
-     "result": "none"
+     "result": "none",
+     "read": "full_text",
+     "funding_or_coi": "Funded by the NIH and the Friedreich's Ataxia Research Alliance. ChromaDex donated the NR."
     }
    ],
    "participants": 139,
@@ -238,6 +257,10 @@
     {
      "group": "Alongside training",
      "finding": "In people with a rare nerve disease called Friedreich's ataxia, adding NR to 12 weeks of exercise was no better than the exercise alone."
+    },
+    {
+     "group": "Children with Friedreich's ataxia",
+     "finding": "In a side analysis of that trial, children seemed to get fitter on NR alone and adults didn't. That needs a trial of its own."
     }
    ],
    "dose": "One dose, or 300 to 1,000 mg a day",
@@ -276,9 +299,9 @@
      "year": 2026,
      "journal": "Lancet Neurol",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "Combination therapy was not statistically different from exercise alone",
-     "funding_or_coi": "Funded by the NIH and the Friedreich's Ataxia Research Alliance."
+     "funding_or_coi": "Funded by the NIH and the Friedreich's Ataxia Research Alliance. ChromaDex donated the NR."
     },
     {
      "pmid": "30725213",
@@ -293,7 +316,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "In the kidney disease trial, easy cycling took slightly less oxygen on NR. In 12 older men, one dose improved a muscle fatigue score by 15%.",
+   "counter_evidence": "In the kidney disease trial, easy cycling took slightly less oxygen on NR. In 12 older men, one dose improved a muscle fatigue score by 15%. In one rare nerve disease, children seemed to gain some fitness on NR, but adults didn't.",
    "counter_sources": [
     {
      "pmid": "37159264",
@@ -306,6 +329,18 @@
      "read": "full_text",
      "finding_quote": "6 weeks of NR improved submaximal exercise efficiency by reducing absolute VO2 at 30 W and 60 W",
      "funding_or_coi": "NIH funded. ChromaDex supplied the NR."
+    },
+    {
+     "pmid": "42009009",
+     "doi": "10.1016/S1474-4422(26)00082-7",
+     "title": "Safety and efficacy of individualised exercise and NAD+ precursor supplementation in patients with Friedreich's ataxia in the USA: a single-centre, 2 × 2 factorial, randomised controlled trial.",
+     "first_author": "Lin KY",
+     "year": 2026,
+     "journal": "Lancet Neurol",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "children demonstrating response to nicotinamide riboside alone but not exercise alone",
+     "funding_or_coi": "Funded by the NIH and the Friedreich's Ataxia Research Alliance. ChromaDex donated the NR."
     }
    ]
   },
@@ -444,8 +479,8 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 5,
-   "studies_basis": "Counted by hand: placebo-controlled trials that tested grip or leg strength. 4 found no benefit. Dolopikou 2020 is split: one of its strength tests improved in older men, the other didn't, and young men gained nothing.",
+   "studies": 6,
+   "studies_basis": "Counted by hand: placebo-controlled trials that tested grip or leg strength. 5 found no benefit. Dolopikou 2020 is split: one of its strength tests improved in older men, the other didn't, and young men gained nothing.",
    "counted_trials": [
     {
      "pmid": "29599478",
@@ -468,19 +503,24 @@
      "result": "none"
     },
     {
+     "pmid": "42009009",
+     "who": "Lin 2026",
+     "result": "none"
+    },
+    {
      "pmid": "30725213",
      "who": "Dolopikou 2020",
      "result": "split"
     }
    ],
-   "participants": 86,
+   "participants": 152,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "4 of 5 trials found nothing. The fifth found a gain on one test in 12 older men, but not on the other test and not in young men.",
+   "grade_reason": "5 of 6 trials found nothing. The sixth found a gain on one test in 12 older men, but not on the other test and not in young men.",
    "safety_label": null,
-   "effect_number": "Grip after 3 weeks: 32.5 kg on NR vs 34.7 kg on placebo (p = 0.96) (Elhassan 2019). One dose, older men: isometric torque +8% (P = 0.048), concentric torque unchanged (Dolopikou 2020).",
+   "effect_number": "Grip after 3 weeks: 32.5 kg on NR vs 34.7 kg on placebo (p = 0.96) (Elhassan 2019). One dose, older men: isometric torque +8% (P = 0.048), concentric torque unchanged (Dolopikou 2020). Friedreich's ataxia, 12 weeks: grip -0.2 kg vs control (95% CI -2.5 to 2.1, p = 0.89) (Lin 2026).",
    "real_life": "After 3 weeks, older men gripped about 72 lb on NR and 77 lb on placebo, a gap that could easily be chance.",
    "groups": [
     {
@@ -492,7 +532,7 @@
      "finding": "No effect at all."
     }
    ],
-   "dose": "One dose, or 1,000 mg a day",
+   "dose": "One dose, or 300 to 1,000 mg a day",
    "duration": "One dose, or 3 to 26 weeks",
    "plain_english": "NR hasn't made people stronger. Most trials tested grip or leg strength in older adults and found nothing. We didn't find a trial in people who lift.",
    "sources": [
@@ -531,6 +571,18 @@
      "read": "abstract",
      "finding_quote": "NR supplementation did not affect VO2max and concentric peak torque, but improved isometric peak torque by 8% (P = 0.048)",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "42009009",
+     "doi": "10.1016/S1474-4422(26)00082-7",
+     "title": "Safety and efficacy of individualised exercise and NAD+ precursor supplementation in patients with Friedreich's ataxia in the USA: a single-centre, 2 × 2 factorial, randomised controlled trial.",
+     "first_author": "Lin KY",
+     "year": 2026,
+     "journal": "Lancet Neurol",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Fatigue (Modified Fatigue Impact Scale) and muscle strength (dynamometry) were not changed.",
+     "funding_or_coi": "Funded by the NIH and the Friedreich's Ataxia Research Alliance. ChromaDex donated the NR."
     }
    ],
    "counter_evidence": "One dose helped 12 older men on one of two strength tests.",
@@ -554,10 +606,10 @@
    "claim": "Muscle Mass",
    "type": "benefit",
    "applies_to": null,
-   "effect": "too_little_research",
+   "effect": "none",
    "direction": "neutral",
-   "studies": 3,
-   "studies_basis": "Counted by hand: placebo-controlled trials that measured lean mass or a muscle index. 1 found a benefit and 2 found none.",
+   "studies": 4,
+   "studies_basis": "Counted by hand: placebo-controlled trials that measured lean mass or a muscle index. 1 found a benefit and 3 found none.",
    "counted_trials": [
     {
      "pmid": "29992272",
@@ -573,17 +625,22 @@
      "pmid": "40459998",
      "who": "Shoji 2025",
      "result": "none"
+    },
+    {
+     "pmid": "42009009",
+     "who": "Lin 2026",
+     "result": "none"
     }
    ],
-   "participants": 59,
-   "consistency": "low",
+   "participants": 125,
+   "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Only 3 small trials measured it. The one that found a gain had 13 people for 6 weeks, and the larger, longer one found none.",
+   "grade_reason": "3 of 4 small trials found no gain. The one that did had 13 people for 6 weeks, and two bigger, longer ones found nothing.",
    "safety_label": null,
    "effect_number": "Lean mass 62.65% of body weight on NR vs 61.32% on placebo after 6 weeks (P = 0.02), body weight unchanged (Remie 2020). No change in body composition over 12 weeks at 2,000 mg a day (Dollerup 2018).",
-   "real_life": "In the trial that found a gain, lean mass went from about 61% to 63% of body weight. The scale didn't move.",
+   "real_life": "In the trial that found a gain, lean mass was about 63% of body weight after NR and 61% after placebo. The scale showed no difference.",
    "groups": [
     {
      "group": "Overweight adults",
@@ -592,11 +649,15 @@
     {
      "group": "Men with obesity",
      "finding": "40 men took twice that dose for twice as long, and nothing changed."
+    },
+    {
+     "group": "People with Friedreich's ataxia",
+     "finding": "In 66 people with this rare nerve disease, 12 weeks of NR added no muscle, with or without exercise."
     }
    ],
-   "dose": "1,000 to 2,000 mg a day",
+   "dose": "300 to 2,000 mg a day",
    "duration": "6 to 26 weeks",
-   "plain_english": "One tiny trial hints at slightly more lean mass, but a bigger and longer one saw nothing. We didn't find a trial that paired NR with lifting to build muscle. Put your money into protein or creatine first.",
+   "plain_english": "One tiny trial hints at slightly more lean mass, but two bigger and longer ones saw nothing. We didn't find a trial in healthy people that paired NR with lifting to build muscle. Put your money into protein or creatine first.",
    "sources": [
     {
      "pmid": "32320006",
@@ -621,9 +682,21 @@
      "read": "abstract",
      "finding_quote": "NR supplementation had no effect on resting energy expenditure, lipolysis, oxidation of lipids, or body composition",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "42009009",
+     "doi": "10.1016/S1474-4422(26)00082-7",
+     "title": "Safety and efficacy of individualised exercise and NAD+ precursor supplementation in patients with Friedreich's ataxia in the USA: a single-centre, 2 × 2 factorial, randomised controlled trial.",
+     "first_author": "Lin KY",
+     "year": 2026,
+     "journal": "Lancet Neurol",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "We did not detect changes in appendicular lean muscle mass, reflecting mostly skeletal muscle, from any intervention.",
+     "funding_or_coi": "Funded by the NIH and the Friedreich's Ataxia Research Alliance. ChromaDex donated the NR."
     }
    ],
-   "counter_evidence": "One of the 3 trials did find slightly more lean mass.",
+   "counter_evidence": "One of the 4 trials did find slightly more lean mass.",
    "counter_sources": [
     {
      "pmid": "32320006",
@@ -826,8 +899,21 @@
      "funding_or_coi": "Funded by ChromaDex, which sells NR."
     }
    ],
-   "counter_evidence": "none found after searching: nicotinamide riboside AND (glucose OR diabetes); nicotinamide riboside randomized placebo trials",
-   "counter_sources": []
+   "counter_evidence": "In people with a rare nerve disease, long-term blood sugar (HbA1c) ended up 0.15 points lower on NR plus exercise than with neither. That can't tell the NR from the exercise, and everyone's sugar was normal to start with.",
+   "counter_sources": [
+    {
+     "pmid": "42009009",
+     "doi": "10.1016/S1474-4422(26)00082-7",
+     "title": "Safety and efficacy of individualised exercise and NAD+ precursor supplementation in patients with Friedreich's ataxia in the USA: a single-centre, 2 × 2 factorial, randomised controlled trial.",
+     "first_author": "Lin KY",
+     "year": 2026,
+     "journal": "Lancet Neurol",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Combination therapy resulted in a −0·15% decrease in HbA1c within the normal range versus control",
+     "funding_or_coi": "Funded by the NIH and the Friedreich's Ataxia Research Alliance. ChromaDex donated the NR."
+    }
+   ]
   },
   {
    "id": "blood-pressure",
@@ -1345,39 +1431,150 @@
    ]
   },
   {
+   "id": "parkinsons-symptoms",
+   "claim": "Parkinson's Symptoms",
+   "type": "benefit",
+   "applies_to": "People with Parkinson's",
+   "effect": "trivial",
+   "direction": "worsens",
+   "studies": 3,
+   "studies_basis": "Counted by hand: placebo-controlled trials of NR that scored Parkinson's symptoms. The largest found slightly worse scores. Berven 2023 is split: the total score beat placebo, no single part of it did, and the NR group had taken their Parkinson's medicine more recently. Brakedal 2022 reports a mild improvement only among people whose brain NAD+ rose on NR, with no result against placebo in its abstract, so it counts as no benefit.",
+   "counted_trials": [
+    {
+     "pmid": "42848371",
+     "who": "Brakedal 2026 (NOPARK)",
+     "result": "worse"
+    },
+    {
+     "pmid": "38016950",
+     "who": "Berven 2023 (NR-SAFE)",
+     "result": "split"
+    },
+    {
+     "pmid": "35235774",
+     "who": "Brakedal 2022 (NADPARK)",
+     "result": "none"
+    }
+   ],
+   "participants": 460,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "The one big, year-long trial found symptoms slightly worse on NR than on placebo. The gap was about half of what doctors count as a meaningful worsening, which is why this is a D and not an F.",
+   "safety_label": null,
+   "effect_number": "Total symptom score (MDS-UPDRS parts I to III, 0 to 236, higher is worse) after 52 weeks at 1,000 mg a day: 2.72 points worse than placebo (95% CI 0.47 to 4.98, P = .02); 5.2 points is a clinically important worsening. Symptoms beyond movement (NMSS, 0 to 360): 4.22 points worse (95% CI 1.07 to 7.37, P = .009) (Brakedal 2026). At 3,000 mg for 4 weeks (parts I to IV): -10.7 on NR vs 0 on placebo (p = 0.02), with a shorter gap since the last levodopa dose on NR (Berven 2023).",
+   "real_life": "Over a year, scores got about 2.5 points worse on NR and barely moved on placebo. Doctors count about 5 points as a worsening that matters.",
+   "groups": [
+    {
+     "group": "Symptoms beyond movement",
+     "finding": "These also got slightly worse on NR than on placebo in the year-long trial."
+    },
+    {
+     "group": "The two small trials",
+     "finding": "50 people in all, for about a month. Both hinted at milder symptoms, but in one the NR group had taken their Parkinson's medicine more recently before testing."
+    }
+   ],
+   "dose": "1,000 to 3,000 mg a day",
+   "duration": "4 to 52 weeks",
+   "plain_english": "Don't take NR for Parkinson's. In the best trial, 410 people with early Parkinson's took NR or placebo for a year, and symptoms ended up slightly worse on NR. The gap was small, but it pointed the wrong way. If you have Parkinson's and already take NR, talk to your doctor.",
+   "sources": [
+    {
+     "pmid": "42848371",
+     "doi": "10.1001/jama.2026.18828",
+     "title": "Nicotinamide Riboside for Patients With Early-Stage Parkinson Disease: The NOPARK Randomized Clinical Trial.",
+     "first_author": "Brakedal B",
+     "year": 2026,
+     "journal": "JAMA",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "nicotinamide riboside treatment for 52 weeks did not improve clinical outcomes and was associated with worse clinical outcomes than placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38016950",
+     "doi": "10.1038/s41467-023-43514-6",
+     "title": "NR-SAFE: a randomized, double-blind safety trial of high dose nicotinamide riboside in Parkinson's disease.",
+     "first_author": "Berven H",
+     "year": 2023,
+     "journal": "Nat Commun",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "NR therapy was associated with clinical improvement of total MDS-UPDRS scores. However, this change was also associated with a shorter interval since the last levodopa dose.",
+     "funding_or_coi": "The hospital has filed patents on NR for Parkinson's, with two authors as inventors."
+    },
+    {
+     "pmid": "35235774",
+     "doi": "10.1016/j.cmet.2022.02.001",
+     "title": "The NADPARK study: A randomized phase I trial of nicotinamide riboside supplementation in Parkinson's disease.",
+     "first_author": "Brakedal B",
+     "year": 2022,
+     "journal": "Cell Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "this was associated with mild clinical improvement",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two small trials of about a month hinted at milder symptoms on NR.",
+   "counter_sources": [
+    {
+     "pmid": "38016950",
+     "doi": "10.1038/s41467-023-43514-6",
+     "title": "NR-SAFE: a randomized, double-blind safety trial of high dose nicotinamide riboside in Parkinson's disease.",
+     "first_author": "Berven H",
+     "year": 2023,
+     "journal": "Nat Commun",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The MDS-UPDRS change in the NR-group was significantly higher compared to the placebo",
+     "funding_or_coi": "The hospital has filed patents on NR for Parkinson's, with two authors as inventors."
+    }
+   ]
+  },
+  {
    "id": "fatigue",
    "claim": "Fatigue",
    "type": "benefit",
    "applies_to": null,
    "effect": "too_little_research",
    "direction": "neutral",
-   "studies": 1,
-   "studies_basis": "Counted by hand: placebo-controlled trials of NR that scored how tired people felt day to day. We found one. Tests of how fast a muscle tires aren't counted here.",
+   "studies": 2,
+   "studies_basis": "Counted by hand: placebo-controlled trials of NR that reported how tired people felt day to day. We found two. Martens 2018 also used tiredness questionnaires, but the paper gives no separate result for them, so it isn't counted. Tests of how fast a muscle tires aren't counted here.",
    "counted_trials": [
     {
      "pmid": "41357333",
      "who": "Wu 2025 (long COVID)",
      "result": "none"
+    },
+    {
+     "pmid": "42009009",
+     "who": "Lin 2026",
+     "result": "none"
     }
    ],
-   "participants": 58,
+   "participants": 124,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Only one trial asked people how tired they felt. They were no less tired than on placebo, and about a third of the NR group had dropped out by week 10.",
+   "grade_reason": "Two trials reported how tired people felt, and neither beat placebo. In the long COVID trial, about a third of the NR group had dropped out by week 10.",
    "safety_label": null,
-   "effect_number": "Fatigue severity score vs placebo after 10 weeks: -1.45 points (95% CI -6.76 to 3.86, p = 0.59) (Wu 2025).",
+   "effect_number": "Fatigue severity score vs placebo after 10 weeks: -1.45 points (95% CI -6.76 to 3.86, p = 0.59) (Wu 2025). Friedreich's ataxia, fatigue impact scale, NR alone vs control after 12 weeks: +0.3 points (95% CI -7.2 to 7.8, p = 0.94) (Lin 2026).",
    "real_life": null,
    "groups": [
     {
      "group": "People with long COVID",
      "finding": "Tiredness eased a little after they started NR, but not clearly more than on placebo."
+    },
+    {
+     "group": "People with Friedreich's ataxia",
+     "finding": "In 66 people with this rare nerve disease, 12 weeks of NR didn't change how tired they felt."
     }
    ],
-   "dose": "2,000 mg a day",
-   "duration": "10 weeks on placebo or NR, then everyone took NR",
-   "plain_english": "\"More energy\" is the big selling point, and it has barely been tested. In 58 people with long COVID, NR didn't beat placebo for tiredness. A 2026 review of all NAD boosters found no clear drop in tiredness either.",
+   "dose": "300 to 900 mg a day by body weight, or 2,000 mg a day",
+   "duration": "10 to 12 weeks",
+   "plain_english": "\"More energy\" is the big selling point, and it has barely been tested. NR didn't beat placebo for tiredness in 58 people with long COVID, or in 66 people with a rare nerve disease. A 2026 review of all NAD boosters found no clear drop in tiredness either.",
    "sources": [
     {
      "pmid": "41357333",
@@ -1392,6 +1589,18 @@
      "funding_or_coi": "Partly funded by Niagen Bioscience, which sells NR. Its staff reviewed the paper."
     },
     {
+     "pmid": "42009009",
+     "doi": "10.1016/S1474-4422(26)00082-7",
+     "title": "Safety and efficacy of individualised exercise and NAD+ precursor supplementation in patients with Friedreich's ataxia in the USA: a single-centre, 2 × 2 factorial, randomised controlled trial.",
+     "first_author": "Lin KY",
+     "year": 2026,
+     "journal": "Lancet Neurol",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Fatigue (Modified Fatigue Impact Scale) and muscle strength (dynamometry) were not changed.",
+     "funding_or_coi": "Funded by the NIH and the Friedreich's Ataxia Research Alliance. ChromaDex donated the NR."
+    },
+    {
      "pmid": "42774067",
      "doi": "10.3389/fnut.2026.1890335",
      "title": "Domain-specific effects of NAD+ precursors on fatigue and functional performance: a systematic review and network meta-analysis.",
@@ -1404,7 +1613,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "In the same trial, tiredness fell while people were on NR, but there was no clear gap from placebo.",
+   "counter_evidence": "In the long COVID trial, tiredness fell while people were on NR, but there was no clear gap from placebo.",
    "counter_sources": [
     {
      "pmid": "41357333",
@@ -1588,10 +1797,10 @@
    "claim": "Body Fat",
    "type": "benefit",
    "applies_to": null,
-   "effect": "too_little_research",
+   "effect": "none",
    "direction": "neutral",
-   "studies": 3,
-   "studies_basis": "Counted by hand: placebo-controlled trials that measured body fat. 1 found a benefit and 2 found none.",
+   "studies": 5,
+   "studies_basis": "Counted by hand: placebo-controlled trials that measured body fat or belly fat. 3 found no clear change and 1 found a benefit. Lin 2026 is split: people on NR alone lost a little fat, but that was a side measure not corrected for chance, and the paper reports no such drop for NR plus exercise. Shoji 2025 measured only the fat around the organs.",
    "counted_trials": [
     {
      "pmid": "29599478",
@@ -1607,21 +1816,31 @@
      "pmid": "32320006",
      "who": "Remie 2020",
      "result": "benefit"
+    },
+    {
+     "pmid": "40459998",
+     "who": "Shoji 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "42009009",
+     "who": "Lin 2026",
+     "result": "split"
     }
    ],
-   "participants": 77,
+   "participants": 149,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Only 3 small trials, and 2 found nothing. The win was in 13 people for 6 weeks.",
+   "grade_reason": "3 of 5 small trials found no clear change. The other two saw tiny drops: one in 13 people, and one as a side measure in people with a rare nerve disease.",
    "safety_label": null,
-   "effect_number": "Body fat 37.35% on NR vs 38.68% on placebo after 6 weeks (P = 0.02) (Remie 2020). No change at 2,000 mg a day for 12 weeks (Dollerup 2018).",
-   "real_life": "In the one trial that found a drop, body fat went from about 39% to 37%, with no change on the scale.",
+   "effect_number": "Body fat 37.35% on NR vs 38.68% on placebo after 6 weeks (P = 0.02) (Remie 2020). No change at 2,000 mg a day for 12 weeks (Dollerup 2018). Fat around the organs: -0.08 kg on NR alone vs control after 12 weeks (95% CI -0.15 to -0.005, not corrected for multiple tests) (Lin 2026); no clear difference in Werner syndrome (p = 0.27, n = 6) (Shoji 2025).",
+   "real_life": "In one of the trials that found a drop, body fat was about 37% after NR and 39% after placebo, with no difference on the scale.",
    "groups": [],
-   "dose": "1,000 to 2,000 mg a day",
-   "duration": "6 to 12 weeks",
-   "plain_english": "One tiny trial found slightly less body fat on NR. A bigger one gave men with obesity twice the dose for twice as long and found nothing. Not a fat burner.",
+   "dose": "300 to 2,000 mg a day",
+   "duration": "6 to 26 weeks",
+   "plain_english": "Two small trials found slightly less body fat on NR, and the drops were tiny. Three others found no clear change, including one that gave men with obesity 2,000 mg a day for 12 weeks. Not a fat burner.",
    "sources": [
     {
      "pmid": "32320006",
@@ -1658,9 +1877,33 @@
      "read": "full_text",
      "finding_quote": "we observed no difference in body mass, body mass index (BMI) or percent body fat compared with the placebo arm",
      "funding_or_coi": "ChromaDex, which sells NR, supplied the pills and part of the funding."
+    },
+    {
+     "pmid": "42009009",
+     "doi": "10.1016/S1474-4422(26)00082-7",
+     "title": "Safety and efficacy of individualised exercise and NAD+ precursor supplementation in patients with Friedreich's ataxia in the USA: a single-centre, 2 × 2 factorial, randomised controlled trial.",
+     "first_author": "Lin KY",
+     "year": 2026,
+     "journal": "Lancet Neurol",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The nicotinamide riboside only group experienced a decrease in body fat, whether expressed as visceral fat (−0·08 kg; 95% CI: −0·15, −0·005) or fat mass index Z-score (−0·18; 95% CI: −0·33, −0·02) versus control.",
+     "funding_or_coi": "Funded by the NIH and the Friedreich's Ataxia Research Alliance. ChromaDex donated the NR."
+    },
+    {
+     "pmid": "40459998",
+     "doi": "10.1111/acel.70093",
+     "title": "Nicotinamide Riboside Supplementation Benefits in Patients With Werner Syndrome: A Double-Blind Randomized Crossover Placebo-Controlled Trial.",
+     "first_author": "Shoji M",
+     "year": 2025,
+     "journal": "Aging Cell",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the difference between the NR phase and the placebo phase was not statistically significant",
+     "funding_or_coi": "ChromaDex supplied the pills and had a study contract with the university."
     }
    ],
-   "counter_evidence": "One of the 3 trials did find slightly less body fat.",
+   "counter_evidence": "Two of the 5 trials did find slightly less body fat.",
    "counter_sources": [
     {
      "pmid": "32320006",
@@ -1673,6 +1916,18 @@
      "read": "full_text",
      "finding_quote": "percentage fat mass (FM) was significantly lower after NR than after placebo",
      "funding_or_coi": "Authors report no conflicts of interest."
+    },
+    {
+     "pmid": "42009009",
+     "doi": "10.1016/S1474-4422(26)00082-7",
+     "title": "Safety and efficacy of individualised exercise and NAD+ precursor supplementation in patients with Friedreich's ataxia in the USA: a single-centre, 2 × 2 factorial, randomised controlled trial.",
+     "first_author": "Lin KY",
+     "year": 2026,
+     "journal": "Lancet Neurol",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The nicotinamide riboside only group experienced a decrease in body fat, whether expressed as visceral fat (−0·08 kg; 95% CI: −0·15, −0·005) or fat mass index Z-score (−0·18; 95% CI: −0·33, −0·02) versus control.",
+     "funding_or_coi": "Funded by the NIH and the Friedreich's Ataxia Research Alliance. ChromaDex donated the NR."
     }
    ]
   },
@@ -1961,16 +2216,16 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 0,
-   "studies_basis": "We found no human trial of NR built to see whether people live longer. The longest trial we found ran 52 weeks.",
+   "studies_basis": "We found no human trial of NR built to see whether people live longer. The longest trial we found ran 52 weeks. A 2026 review in heart failure did count deaths, but it pools NAD+ drips with NR and its abstract doesn't split them, so it isn't counted.",
    "counted_trials": [],
    "participants": null,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "D here means not tested. No human trial has checked, and mouse studies mostly found no extra lifespan.",
+   "grade_reason": "D here means not tested. No human trial was built to check, and mouse studies mostly found no extra lifespan.",
    "safety_label": null,
-   "effect_number": "No human data on lifespan. Mice: no significant gain in either sex (Harrison 2021), no difference from placebo (Weiss 2026), longer life in one study (Zhang 2016).",
+   "effect_number": "No human data on lifespan. Mice: no significant gain in either sex (Harrison 2021), no difference from placebo (Weiss 2026), longer life in one study (Zhang 2016). Heart failure, NAD+ drips and NR pooled: deaths RR 0.51 (95% CI 0.09 to 2.86), 2 trials, 238 people, far too few to tell (Hamzah 2026).",
    "real_life": "Nobody can tell you NR will add a day to your life.",
    "groups": [
     {
@@ -1984,7 +2239,7 @@
    ],
    "dose": "No tested dose in people",
    "duration": "No tested length in people",
-   "plain_english": "Living longer is the big promise, and it's unproven. We found no human study that looked at how long people live on NR. One mouse study found longer lives, but two later ones didn't.",
+   "plain_english": "Living longer is the big promise, and it's unproven. We found no human study built to see how long people live on NR. One mouse study found longer lives, but two later ones didn't.",
    "sources": [
     {
      "pmid": "33788371",
@@ -2009,6 +2264,18 @@
      "read": "abstract",
      "finding_quote": "nicotinamide mononucleotide (NMN), and nicotinamide riboside (NR) did not show significant differences in median lifespan compared to placebo",
      "funding_or_coi": "Authors work for Seragon, which makes the rival product tested."
+    },
+    {
+     "pmid": "43040090",
+     "doi": "10.1007/s00228-026-04202-8",
+     "title": "Impact of exogenous nicotinamide adenine dinucleotide and its precursors supplementation in adults with heart failure: a systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Hamzah KA",
+     "year": 2026,
+     "journal": "Eur J Clin Pharmacol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "mortality (2 studies, 238 patients; RR = 0.51, 95% CI 0.09-2.86; P = 0.45; I2 = 0%)",
+     "funding_or_coi": null
     }
    ],
    "counter_evidence": "One 2016 mouse study found that NR did lengthen life.",
@@ -2087,6 +2354,136 @@
    ],
    "counter_evidence": "none found after searching: nicotinamide riboside AND (cancer OR tumor); nicotinamide riboside randomized placebo trials",
    "counter_sources": []
+  },
+  {
+   "id": "heart-disease",
+   "claim": "Heart Disease",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "No human trial of NR that we found was built to track heart attacks or strokes. The question comes from blood tests in people having their hearts checked, and from one mouse study.",
+   "counted_trials": [],
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "Unclear",
+   "grade_override": null,
+   "grade_reason": "NR raises two vitamin B3 leftovers that were tied to heart trouble in a 2024 study. A 2025 study of people taking nicotinamide, a similar vitamin, found no extra heart trouble. Nobody has measured it for NR itself.",
+   "safety_label": "Not measured for NR",
+   "effect_number": "No NR data on heart attacks or strokes. Blood levels in 12 older men, 1,000 mg of NR a day for 21 days vs placebo (Elhassan 2019): 2PY 7.69 vs 1.44 µM, 4PY 3.82 vs 0.48 µM (both p < 0.001). Highest vs lowest quarter of blood levels, death, heart attack or stroke over 3 years (Ferrell 2024): 4PY HR 1.89 (95% CI 1.26 to 2.84) in US patients and 1.99 (1.26 to 3.14) in Europeans; 2PY 1.64 (1.10 to 2.42) and 2.02 (1.29 to 3.18). A gene-based test in the same paper found no sign of cause, but it was too weak to rule one out. Nicotinamide users vs non-users (Wheless 2025): veterans with no earlier event HR 1.07 (0.75 to 1.17), with one 1.04 (0.53 to 2.06); hospital patients 2.02 (0.81 to 5.05) and 0.46 (0.22 to 0.95). Heart failure, NAD+ drips and NR pooled: hospital stays for heart failure RR 0.63 (0.36 to 1.09), 3 trials, 268 people (Hamzah 2026).",
+   "real_life": "Nobody can tell you yet whether NR is good, bad or neutral for your heart.",
+   "groups": [
+    {
+     "group": "People having their hearts checked",
+     "finding": "Those with the most of these leftovers in their blood were more likely to die or have a heart attack or stroke over 3 years. They weren't tested on NR, so this can't show that NR is to blame."
+    },
+    {
+     "group": "People taking nicotinamide",
+     "finding": "In the records of 13,108 patients, mostly older men, those who took this form of vitamin B3 had no more major heart problems than those who didn't."
+    },
+    {
+     "group": "People with heart failure",
+     "finding": "Across 3 small trials of NAD+ drips or NR, hospital stays for heart failure weren't more common than on placebo. Drips and NR are mixed together, so it says little about NR alone."
+    },
+    {
+     "group": "Mice prone to clogged arteries",
+     "finding": "After 12 weeks on a high dose of NR, they had more plaque where the main artery leaves the heart, but not along the rest of it. The authors note that another mouse study found less plaque on NR."
+    }
+   ],
+   "dose": "No tested dose in people",
+   "duration": "No tested length in people",
+   "plain_english": "Your body breaks down spare NR into two leftovers called 2PY and 4PY, and older men on NR had several times more of both. In one study, heart patients with more of them had more heart attacks, strokes and deaths. A later study of people taking nicotinamide, a similar vitamin, found no extra risk. Nobody has checked NR itself. If you have heart or kidney disease, ask your doctor before taking it.",
+   "sources": [
+    {
+     "pmid": "38374343",
+     "doi": "10.1038/s41591-023-02793-8",
+     "title": "A terminal metabolite of niacin promotes vascular inflammation and contributes to cardiovascular disease risk.",
+     "first_author": "Ferrell M",
+     "year": 2024,
+     "journal": "Nat Med",
+     "type": "observational",
+     "read": "full_text",
+     "finding_quote": "2PY and 4PY are also raised by the NAD-raising molecules nicotinamide riboside and nicotinamide mononucleotide",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31412242",
+     "doi": "10.1016/j.celrep.2019.07.043",
+     "title": "Nicotinamide Riboside Augments the Aged Human Skeletal Muscle NAD+ Metabolome and Induces Transcriptomic and Anti-inflammatory Signatures.",
+     "first_author": "Elhassan YS",
+     "year": 2019,
+     "journal": "Cell Rep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Me-2-py (NR 7.69 μM versus placebo 1.44 μM; p < 0.001), and Me-4-py (NR 3.82 μM versus placebo 0.48 μM; p < 0.001)",
+     "funding_or_coi": "ChromaDex supplied the capsules. One author owns ChromaDex stock and advises it."
+    },
+    {
+     "pmid": "40215896",
+     "doi": "10.1016/j.atherosclerosis.2025.119188",
+     "title": "NAD+ boosting increases atherosclerotic plaques and inflammation in Apoe knockout mice.",
+     "first_author": "Wang YJ",
+     "year": 2025,
+     "journal": "Atherosclerosis",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "High-dose NR supplementation in mice did not decrease but increase both aortic plaque lesions and systemic inflammation",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40362700",
+     "doi": "10.3390/ijms26094463",
+     "title": "High Concentrations of Circulating 2PY and 4PY-Potential Risk Factor of Cardiovascular Disease in Patients with Chronic Kidney Disease.",
+     "first_author": "Dettlaff-Pokora A",
+     "year": 2025,
+     "journal": "Int J Mol Sci",
+     "type": "review",
+     "read": "abstract",
+     "finding_quote": "Due to the increase in circulating 2PY and 4PY levels during treatment with NAD+ boosters, these precursors should be used with caution, especially in patients with increased CVD risk.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2025 study of 13,108 patients found no extra major heart problems in people who took nicotinamide. In a second study, skin patients who took it had fewer heart attacks of one serious type than those who didn't.",
+   "counter_sources": [
+    {
+     "pmid": "40009360",
+     "doi": "10.1001/jamadermatol.2025.0001",
+     "title": "Risk of Major Adverse Cardiovascular Events Following Nicotinamide Exposure.",
+     "first_author": "Wheless L",
+     "year": 2025,
+     "journal": "JAMA Dermatol",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "there was no increased risk of MACE in patients with nicotinamide exposure",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41177359",
+     "doi": "10.1016/j.jaad.2025.10.115",
+     "title": "Decreased risk of cardiovascular disease in dermatology patients taking niacinamide: A TriNetX cohort study.",
+     "first_author": "Salem Y",
+     "year": 2026,
+     "journal": "J Am Acad Dermatol",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Niacinamide supplementation is associated with reductions in certain types of cardiovascular events",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43040090",
+     "doi": "10.1007/s00228-026-04202-8",
+     "title": "Impact of exogenous nicotinamide adenine dinucleotide and its precursors supplementation in adults with heart failure: a systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Hamzah KA",
+     "year": 2026,
+     "journal": "Eur J Clin Pharmacol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "NAD⁺-related interventions did not significantly reduce HF hospitalization",
+     "funding_or_coi": null
+    }
+   ]
   }
  ],
  "dosing": {
@@ -2123,7 +2520,7 @@
  "forms": [
   {
    "form": "NR chloride capsules (Niagen, Tru Niagen)",
-   "what_we_know": "The plain form nearly every trial used, usually supplied by the company that sells it. Quality is the catch with other brands. That company tested 39 NR products in 2025 and said only 5 had the full amount on the label. It sells a rival product, so take that with some salt, but do look for a batch tested by an outside lab.",
+   "what_we_know": "The plain form nearly every trial used, usually supplied by the company that sells it. We didn't find an independent label test of NR brands in the medical journals, so look for one that shows a test from an outside lab.",
    "sources": [
     {
      "pmid": "31278280",
@@ -2238,9 +2635,9 @@
  ],
  "safety": {
   "upper_limit": "We didn't find an official US limit for NR itself. Europe's food safety agency judged up to 300 mg a day safe for healthy adults, and up to 230 mg if you're pregnant or breastfeeding. Trials have gone up to 3,000 mg a day, but only for 4 weeks. The longest trial gave 1,000 mg a day for a year.",
-  "side_effects": "Trials look reassuring for healthy adults. In 140 people over 8 weeks, side effects were about as common on NR as on placebo, and nobody got the skin flushing that niacin causes. Some people get mild nausea, stomach upset or headaches. In the year-long Parkinson's trial, serious health problems were less common on NR (8% vs 14%). At 3,000 mg a day, homocysteine (a blood marker tied to heart risk) rose a little. One open question: in a 2024 study, people with more of two niacin leftovers in their blood had more serious heart problems over 3 years. NR breaks down into those same leftovers, but nobody has shown NR itself harms the heart in people. In mice prone to clogged arteries, a high dose made the arteries worse.",
+  "side_effects": "Trials look reassuring for healthy adults. In 140 people over 8 weeks, side effects were about as common on NR as on placebo, and nobody got the skin flushing that niacin causes. Some people get mild nausea, stomach upset or headaches. In the year-long Parkinson's trial, serious health problems were less common on NR (8% vs 14%). At 3,000 mg a day, homocysteine (a blood marker tied to heart risk) rose a little. NR also raises two vitamin B3 leftovers that a 2024 study tied to heart trouble, which has its own row: Heart Disease.",
   "interactions": "We found no human study built to test NR with common medicines. Be most careful with cancer treatment: in the lab, NAD boosters helped pancreatic cancer cells survive chemo. It hasn't clearly changed blood pressure or blood sugar in trials, but still tell your doctor if you take medicine for either.",
-  "talk_to_clinician_first": "Parkinson's: don't take NR hoping to slow it. In a year-long trial of 410 people, symptoms ended up slightly worse on NR than on placebo. Ask your cancer doctor first if you have cancer or have had it. Check with a doctor if you have clogged arteries, heart, kidney or liver disease, or take daily medicine. Pregnant or breastfeeding: we found no trials of supplements in pregnancy, so leave it out unless your doctor says otherwise.",
+  "talk_to_clinician_first": "Parkinson's: don't take NR hoping to slow it. In a year-long trial of 410 people, symptoms ended up slightly worse on NR than on placebo. Ask your cancer doctor first if you have cancer or have had it. Check with a doctor if you have clogged arteries, heart or kidney disease, or take daily medicine. Pregnant or breastfeeding: we found no trials of supplements in pregnancy, so leave it out unless your doctor says otherwise.",
   "sources": [
    {
     "pmid": "42848371",
@@ -2298,7 +2695,7 @@
     "year": 2024,
     "journal": "Nat Med",
     "type": "observational",
-    "read": "abstract",
+    "read": "full_text",
     "finding_quote": "the terminal breakdown products of excess niacin, 2PY and 4PY, are both associated with residual CVD risk",
     "funding_or_coi": null
    },
@@ -2310,8 +2707,20 @@
     "year": 2025,
     "journal": "Atherosclerosis",
     "type": "other",
-    "read": "abstract",
+    "read": "full_text",
     "finding_quote": "Caution should be applied with presumed NAD+ boosters in patients with atherosclerosis",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40362700",
+    "doi": "10.3390/ijms26094463",
+    "title": "High Concentrations of Circulating 2PY and 4PY-Potential Risk Factor of Cardiovascular Disease in Patients with Chronic Kidney Disease.",
+    "first_author": "Dettlaff-Pokora A",
+    "year": 2025,
+    "journal": "Int J Mol Sci",
+    "type": "review",
+    "read": "abstract",
+    "finding_quote": "Due to the increase in circulating 2PY and 4PY levels during treatment with NAD+ boosters, these precursors should be used with caution, especially in patients with increased CVD risk.",
     "funding_or_coi": null
    },
    {
@@ -2343,7 +2752,7 @@
  "myths": [
   {
    "claim": "NR slows Parkinson's",
-   "reality": "It didn't. Two small trials looked hopeful, so researchers in Norway ran a proper one: 410 people with early Parkinson's, for a year. Symptoms ended up slightly worse on NR than on placebo. The gap was smaller than most people would notice, but it pointed the wrong way. It's a good lesson in why small early trials can fool you.",
+   "reality": "It didn't. Two small, short trials looked hopeful. Then came the big one: 410 people with early Parkinson's, for a year. Symptoms ended up slightly worse on NR than on placebo. The gap was about half of what doctors count as a meaningful worsening, but it pointed the wrong way. It's a good lesson in why small early trials can fool you.",
    "sources": [
     {
      "pmid": "42848371",
@@ -2485,29 +2894,26 @@
    "sources": []
   }
  ],
- "proposed_claims": [
-  {
-   "name": "Parkinson's Symptoms",
-   "why": "NR has the biggest and longest NAD-booster trial of all: 410 people for 52 weeks, slightly worse than placebo (PMID 42848371), after two small hopeful trials (35235774, 38016950). There's no claim for it, so it only appears in the one-liner, safety and myths."
-  }
- ],
+ "proposed_claims": [],
  "unsure": [
-  "SAFETY: Parkinson's. NOPARK (PMID 42848371) was read as an abstract only; PMC gives no full text. MDS-UPDRS 2.72 points worse vs placebo (95% CI 0.47 to 4.98), below the 5.2-point threshold for a clinically important worsening. Serious adverse events were fewer on NR (17 vs 29). A reviewer should decide whether it deserves its own Caution row.",
-  "SAFETY: niacin breakdown products 2PY and 4PY. Ferrell 2024 (PMID 38374343, has a published correction, 38448791, that we didn't read) links them to more major heart events over 3 years; NR raises both. High-dose NR also worsened plaques in Apoe knockout mice (PMID 40215896). No human trial shows harm. It's in side effects, as on the NMN page.",
+  "SAFETY: Parkinson's. NOPARK (PMID 42848371) could only be read as an abstract: PMC sends no full text and the JAMA page stops at a paywall. 2.72 points worse vs placebo (95% CI 0.47 to 4.98) against a 5.2-point cut-off, so the row is a trivial worsening, D. We couldn't see side effects by type, deaths or subgroups. Serious adverse events were fewer on NR (17 vs 29).",
+  "SAFETY: 2PY and 4PY now have a Heart Disease row, Unclear, same standard as NMN. Ferrell 2024 (PMID 38374343) has a published correction (38448791) that we couldn't read. The mouse study (40215896) found more plaque in the aortic root only, not across the whole aorta, and cites one mouse study with less plaque.",
   "SAFETY: cancer. The NR-specific evidence is one mouse study (Maric, PMID 36371959), read as an abstract. In Nakazzi 2026 (41724424) the mouse work used nicotinamide and NMN; NR was tested in cells. Graded Unclear.",
   "SAFETY: pregnancy. EFSA 2019 says up to 230 mg a day is safe, with no human pregnancy trial behind it. The page gives EFSA's number and still advises leaving it out.",
   "SAFETY: the NIH niacin upper limit (35 mg a day, for flushing) was seen only in a search summary because ods.od.nih.gov refused the page. It isn't on the page. NR didn't cause flushing in Conze 2019.",
-  "The 39-product label test (5 met label claim) is ChromaDex's own 2025 survey, seen only in a search summary of nutraingredients.com, which is blocked here. No DOI, so no source is attached. Re-check before going public.",
-  "FDA: the GRAS letter (GRN 635, 3 August 2016) was opened on fda.gov. It has no DOI, so the myth has no source attached. The FDA's NMN reversal of September 2025 is on the NMN page and isn't repeated here.",
+  "The 39-product label test (5 met the label) by ChromaDex was taken off the page: every page with the figure is blocked here, so it was only seen in search summaries. A 2026 edition covers 70 products. Add it back once a page can be opened.",
+  "FDA: the GRAS letter (GRN 635, 3 August 2016) was opened again on fda.gov on 2026-12-31 and says what the myth says. It has no DOI, so the myth has no source attached. The FDA's NMN reversal of September 2025 is on the NMN page and isn't repeated here.",
   "Physical Function: a D by the two-thirds rule (4 of 5 trials without a gain). An expert could argue for a C, mixed, because the one win (McDermott 2024) is the largest and longest trial. Its bar was one-sided P < 0.10. It has a publisher correction (PMID 39134546) that we didn't read.",
   "NAD Levels: Thomas 2026 found no rise in plasma, where NAD+ is hard to measure. Its dose isn't in the abstract.",
-  "Read as abstracts only: Orr 2024, Dollerup 2018, 2019 and 2020, Dolopikou 2020, Brakedal 2022 and 2026, Lin 2026 (Friedreich's), Thomas 2026, Gallagher 2026, Trętowicz 2026, Maric 2023, Nakazzi 2026, Nascimento 2021. Orr's grip, chair and balance results come from Prokopidis 2025.",
+  "Read as abstracts only: Orr 2024, Dollerup 2018, 2019 and 2020, Dolopikou 2020, Brakedal 2022 and 2026, Thomas 2026, Gallagher 2026, Hamzah 2026, Wheless 2025, Salem 2026, Dettlaff-Pokora 2025, Trętowicz 2026, Maric 2023, Nakazzi 2026, Nascimento 2021. Orr's grip, chair and balance results come from Prokopidis 2025.",
   "Dolopikou 2020: its abstract doesn't give the dose.",
   "Remie 2020 lean mass and body fat are shares of body weight, and they're the same measurement seen from two sides.",
   "Pooled reviews of 'NAD precursors' (Zhong 2022, Lei 2023, Sohouli 2024) report better blood fats, blood pressure and CRP. Those pools are mostly niacin, so they aren't used for NR.",
   "Not counted: mixes (Basis, combined metabolic activators, NR with ketones), studies with no control group (Airhart 2017, Trammell 2016, Zhou 2020), and Lapatto 2023, where only 4 twin pairs had a placebo.",
   "NCT03821623, a 94-person blood pressure trial (protocol PMID 35620522), has no published results that we found.",
-  "OpenAlex and PubMed showed no retraction notice on the trials we cite. Scite not used."
+  "OpenAlex and PubMed showed no retraction notice on the trials we cite. Scite not used.",
+  "Body Fat: 3 of 5 trials null is a little under two thirds, and there is no pooled result. Graded none, not mixed, because the two hints are a 13-person trial and an uncorrected side measure, both tiny. An expert could argue for a C.",
+  "Fatigue: Martens 2018 used the Fatigue Severity Scale, but its paper only says there was no effect on overall motor function. The supplement is blocked here. If it shows a result, the count becomes 3."
  ],
  "search_log": [
   {
@@ -2554,6 +2960,31 @@
    "tool": "Web",
    "query": "FDA GRAS notice 635; EFSA NR chloride opinion; NIH ODS niacin; NR label tests",
    "results": "FDA letter opened. EFSA abstract read on PubMed. NIH ODS refused the page."
+  },
+  {
+   "tool": "PubMed",
+   "query": "nicotinamide riboside AND (cardiovascular events OR myocardial infarction OR stroke) AND (trial OR cohort)",
+   "results": "9 hits. No NR trial built on heart events. Hamzah 2026 pools NAD+ drips and NR in heart failure."
+  },
+  {
+   "tool": "PubMed",
+   "query": "nicotinamide riboside AND Parkinson AND (randomized OR trial)",
+   "results": "13 hits. Three placebo-controlled NR trials scored symptoms: Brakedal 2022, Berven 2023, Brakedal 2026."
+  },
+  {
+   "tool": "PubMed",
+   "query": "nicotinamide riboside AND (fatigue OR tiredness OR vitality OR energy level) AND (placebo OR randomized)",
+   "results": "8 hits. No further trial with a tiredness score."
+  },
+  {
+   "tool": "PubMed",
+   "query": "\"nicotinamide riboside\" AND (body composition OR \"fat mass\" OR \"lean mass\" OR \"quality of life\")",
+   "results": "35 hits. One further trial, in ALS, uses NR mixed with pterostilbene, so it is not counted."
+  },
+  {
+   "tool": "PubMed Central",
+   "query": "Full texts of Lin 2026, Ferrell 2024 and Wang 2025 (mice)",
+   "results": "All three read. NOPARK returned the abstract only."
   }
  ]
 }

@@ -1,12 +1,12 @@
 {
  "slug": "plant-protein",
  "reviewed": "2026-12-31",
- "visitor_conclusion": "",
- "right_conclusion": null,
+ "visitor_conclusion": "A fair stand-in for whey if you skip dairy. It hasn't been shown to add muscle beyond lifting alone. Buy a powder tested by an outside lab, because plant powders carry more lead, and watch for allergies.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Muscle Mass",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 11,
@@ -14,7 +14,7 @@
   },
   {
    "claim": "Muscle Strength",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small",
    "my_studies": 11,
@@ -22,7 +22,7 @@
   },
   {
    "claim": "Recovery",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 5,
@@ -30,7 +30,7 @@
   },
   {
    "claim": "Muscle Soreness",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 5,
@@ -38,7 +38,7 @@
   },
   {
    "claim": "Endurance",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 8,
@@ -46,7 +46,7 @@
   },
   {
    "claim": "Body Fat",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 10,
@@ -54,7 +54,7 @@
   },
   {
    "claim": "Body Weight",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 24,
@@ -62,7 +62,7 @@
   },
   {
    "claim": "Appetite",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 8,
@@ -70,7 +70,7 @@
   },
   {
    "claim": "Blood Glucose",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 24,
@@ -78,7 +78,7 @@
   },
   {
    "claim": "Blood Pressure",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small",
    "my_studies": 27,
@@ -86,7 +86,7 @@
   },
   {
    "claim": "LDL Cholesterol",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "trivial",
    "my_studies": 41,
@@ -94,7 +94,7 @@
   },
   {
    "claim": "Triglycerides",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "trivial",
    "my_studies": 35,
@@ -102,7 +102,7 @@
   },
   {
    "claim": "Bone Density",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 7,
@@ -110,7 +110,7 @@
   },
   {
    "claim": "Testosterone",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 41,
@@ -118,15 +118,15 @@
   },
   {
    "claim": "Kidney Function",
-   "ours": null,
+   "ours": "Safe",
    "mine": "Likely Safe",
    "my_effect": "none",
    "my_studies": 3,
-   "why_if_different": null
+   "why_if_different": "Safe needs 4+ trials in healthy people. I count 3 (extra vegetable protein for a week, soy flour, pea for 12 weeks). The page reaches 5 by adding two trials in people with diabetes. A fourth healthy-adult trial exists (PMID 40288581), so Safe can be kept if it replaces them."
   },
   {
    "claim": "Heavy Metals",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "harm",
    "my_studies": 0,
@@ -134,14 +134,86 @@
   },
   {
    "claim": "Allergic Reactions",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "harm",
    "my_studies": 0,
    "why_if_different": null
   }
  ],
- "findings": [],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "safety/talk_to_clinician_first and myths ('Soy wrecks your thyroid')",
+   "problem": "No warning for people with a mildly underactive thyroid. The page clears soy for healthy people and warns only about thyroid pills. In a randomized trial of 60 patients with subclinical hypothyroidism on 30 g of soy protein a day, 6 women progressed to overt hypothyroidism on the version with 16 mg phytoestrogens (rate ratio 3.6, 1.9 to 6.2). A later trial of 44 patients by the same group, at 66 mg, saw 2 progress and reported no raised rate, so the risk is unsettled, but this is one-scoop dose in the people the myth is about.",
+   "fix": "Add 'an underactive thyroid, even a mild one' to the ask-first list, and give both trials in the myth.",
+   "evidence_pmids": [
+    "21325465",
+    "30254609"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "rows/muscle-mass/effect_number and unsure line 2",
+   "problem": "'Blends +0.62 kg (-0.34 to 1.58)' is shown among the plant sources, but the 'blend' group in Li 2026 holds no plant-only blend: a blend tested by Reidy 2016 (soy and dairy), whey plus casein with creatine (Kerksick 2007) and a mixed protein (Andersen 2005). A visitor will read it as a plant blend. It also clashes with the page's own line that no trial put a plant blend against a protein-free drink. Rice +0.96 is an indirect estimate: its two trials compared rice with whey.",
+   "fix": "Delete the blends figure, and say the rice figure is indirect. The D doesn't change.",
+   "evidence_pmids": [
+    "42625626"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "rows/kidney-function (grade basis)",
+   "problem": "Safe needs 4 or more trials in healthy people. Two of the 5 counted trials were in people with type 1 or type 2 diabetes, one of them with early kidney signs, which leaves 3 and makes the row Likely Safe. A fourth fits and is missing: 27 adults aged 50 to 70 on a pea-supplemented diet for 10 days, kidney function unchanged.",
+   "fix": "Move the two diabetes trials out of the count (keep them in their group line), add PMID 40288581, and count 4. Safe then holds, thinly: the four last from 1 week to 6 months.",
+   "evidence_pmids": [
+    "16047639",
+    "12145221",
+    "40288581",
+    "11744802",
+    "24877660",
+    "38999765"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "low",
+   "where": "rows/muscle-mass and rows/muscle-strength, studies_basis",
+   "problem": "A trial with a protein-free placebo arm is neither counted nor listed as left out: 18 young men, 8 weeks, chia flour with 20 g protein, no extra lean mass or strength.",
+   "fix": "Name it among the trials left out, as a flour and not a protein powder. Counting it would only strengthen the D.",
+   "evidence_pmids": [
+    "36986095"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "low",
+   "where": "rows/recovery/counter_evidence",
+   "problem": "The one small trial that points the other way isn't mentioned: 10 trained men had better jump and squat performance at 24 hours on a vegan-protein mix than on maltodextrin. Mixed supplements are counted under Muscle Mass.",
+   "fix": "Mention it as counter-evidence, saying it was a mix. The D holds.",
+   "evidence_pmids": [
+    "33063541"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "low",
+   "where": "rows/muscle-mass/sources",
+   "problem": "A 2026 meta-analysis of whey and soy with lifting in young adults (12 studies, 261 people, no significant effect of either on lean mass) isn't cited here.",
+   "fix": "Add it. It supports the D for soy.",
+   "evidence_pmids": [
+    "41454445"
+   ]
+  }
+ ],
  "examine": [],
- "overall": {}
+ "overall": {
+  "accuracy": 8,
+  "clarity": 9,
+  "organization": 9,
+  "ready": "after fixes"
+ }
 }
