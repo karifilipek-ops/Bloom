@@ -217,7 +217,7 @@
    "safety_label": null,
    "id": "memory",
    "claim": "Memory",
-   "effect": "mixed",
+   "effect": "small",
    "direction": "improves",
    "studies": 5,
    "studies_basis": "Counted by hand: 5 controlled trials of citicoline by mouth with a memory test, in healthy people or older people with ordinary forgetfulness. Trials in people with dementia or brain disease aren't counted.",
@@ -252,7 +252,7 @@
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
-   "grade_reason": "Most trials found a gain on one memory test and nothing on the next, or only in people whose memory was already weak. European food safety experts looked at this in 2024 and weren't convinced.",
+   "grade_reason": "Most trials found a gain on one memory test and nothing on the next, or only in people whose memory was already weak. European food safety experts looked at this in 2024 and weren't convinced. The effect size follows Examine's rating.",
    "effect_number": "Nakazaki 2021, 12 weeks: main test (Spatial Span) no between-group difference; Paired Associate +0.15 vs +0.06 (P = 0.0025); composite score +3.78 vs +0.72 (P = 0.0052; scale centered on 100, SD 15). Alvarez 1997: words left out 3.95 vs 5.17.",
    "real_life": "In the best trial, a combined memory score went from about 76 to 79 on citicoline and from 75 to 75.5 on placebo, on a scale where 100 is average. That's a small gap after 12 weeks.",
    "groups": [

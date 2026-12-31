@@ -67,6 +67,10 @@ check("Protein Powder is three entries now, and a search for it finds them", !or
   const all = json("tools/supplement-index/grade-review.json"), wrong = all.filter((m) => !RETIRED.includes(m.slug)).filter((m) => { const r = json("supplement-research-index/data/" + m.slug + ".json").rows.find((r) => r.id === m.id); return !r || r.grade !== m.grade || r.effect !== m.effect; });
   check("Tony's grade review, all 310 answers: " + wrong.slice(0, 8).map((m) => m.slug + "/" + m.id).join(", "), all.length === 310 && !wrong.length);
 }
+{ // Tony's answers in the grade review of the 38 added supplements, 2026-12-31: 124 changed and 69 kept, letter and size
+  const all = json("tools/supplement-index/grade-review-38.json"), wrong = all.filter((m) => { const r = json("supplement-research-index/data/" + m.slug + ".json").rows.find((r) => r.id === m.id); return !r || r.grade !== m.grade || r.effect !== m.effect; });
+  check("Tony's grade review of the 38, all 193 answers: " + wrong.slice(0, 8).map((m) => m.slug + "/" + m.id).join(", "), all.length === 193 && !wrong.length);
+}
 { // the index's graph: 15 to 20 dots, spread out, each where its own numbers put it
   const ids = X.plot.concat(X.around), at = ids.map((id) => ({ id, ...view.homePoint(id) })), high = (id) => X.list.find((d) => d.id === id).h;
   check("graph: 15 to 20 supplements, none twice", ids.length >= 15 && ids.length <= 20 && new Set(ids).size === ids.length);

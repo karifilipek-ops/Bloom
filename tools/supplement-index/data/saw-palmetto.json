@@ -680,8 +680,8 @@
    "claim": "Erectile Function",
    "type": "benefit",
    "applies_to": null,
-   "effect": "none",
-   "direction": "neutral",
+   "effect": "small",
+   "direction": "improves",
    "studies": 7,
    "studies_basis": "Counted by hand: placebo trials of saw palmetto on its own that scored erections or sexual function.",
    "counted_trials": [
@@ -725,8 +725,8 @@
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
-   "grade_override": null,
-   "grade_reason": "Five of seven placebo trials found no change, including the longest one. A 2026 review that pooled six trials found no clear effect either way.",
+   "grade_override": "Tony's call (2026-12-31), from the grade review of the 38. The rules give a B. Don't move it back in a later check.",
+   "grade_reason": "Any gain is small and unproven. Five of seven placebo trials found no change, including the longest one. A 2026 review that pooled six trials found no clear effect either way. The effect size follows Examine's rating.",
    "safety_label": null,
    "effect_number": "On a 30-point erection score, men on saw palmetto slipped 0.5 points and men on placebo 1.1 over 72 weeks. No real difference.",
    "real_life": null,
@@ -742,7 +742,7 @@
    ],
    "dose": "320 mg a day of extract in most trials, up to 960 mg",
    "duration": "3 to 17 months",
-   "plain_english": "It won't fix erections. Most trials found men on saw palmetto did the same as men on a dummy pill. Some people have reported sexual problems that lasted years after taking it, but they came from an online forum about finasteride problems, which is weak evidence and can't prove the cause. Stop and see a doctor if your sex life changes.",
+   "plain_english": "Don't expect it to fix erections. Most trials found men on saw palmetto did the same as men on a dummy pill. Some people have reported sexual problems that lasted years after taking it, but they came from an online forum about finasteride problems, which is weak evidence and can't prove the cause. Stop and see a doctor if your sex life changes.",
    "sources": [
     {
      "pmid": "42751554",

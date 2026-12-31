@@ -4,7 +4,7 @@
  "updated": "2026-12-31",
  "rubric": "1.3",
  "status": "reviewed",
- "one_liner": "MCT stands for medium-chain triglycerides, a fat your body burns fast and partly turns into ketones. Swapped for other oils, it can trim a pound or two over a few months. You may eat a little less, but probably won't feel less hungry. It won't make you faster, and it isn't a reliable brain booster. Start with a teaspoon, because diarrhea is common.",
+ "one_liner": "MCT stands for medium-chain triglycerides, a fat your body burns fast and partly turns into ketones. Swapped for other oils, it can trim a pound or two over a few months. Don't expect it to curb your hunger. It won't make you faster, and it isn't a reliable brain booster. Start with a teaspoon, because diarrhea is common.",
  "rows": [
   {
    "type": "benefit",
@@ -478,10 +478,10 @@
    ],
    "id": "appetite",
    "claim": "Appetite",
-   "effect": "mixed",
-   "direction": "improves",
+   "effect": "none",
+   "direction": "neutral",
    "consistency": "low",
-   "grade": "C",
+   "grade": "D",
    "studies_basis": "Counted by hand: randomized trials that compared MCT oil with another fat and measured food eaten or hunger. Each trial is judged on food eaten, or on hunger if it reported only that. 4 found people ate less, 5 found a drop only in some people, at some meals or for a while, and 5 found no difference. Hunger on its own: 9 trials reported it, 7 found no difference and 2 found less hunger or more fullness. St-Onge 2014 ran two separate studies, so it counts twice. Left out: two trials of coconut oil, two of 3 g of MCT with another supplement and no other fat to compare (Kovacs 2001), two that added MCT to a meal with no other fat to compare (Pabla 2025, less appetite; Kodama 2026, no change), and St-Onge 2003 in men, whose summary gives no appetite result. The pooled number comes from Maher 2021, which covered 11 trials. Its summary doesn't list them.",
    "counted_trials": [
     {
@@ -555,7 +555,7 @@
      "result": "none"
     }
    ],
-   "grade_reason": "Two results that don't match. Pooled lab trials show people eat less after MCT oil than after other fats, but 7 of the 9 trials that reported hunger found no difference. Only 4 of 14 trials were a clear win, and most lasted a day.",
+   "grade_reason": "7 of the 9 trials that reported hunger found no difference. Pooled lab trials show people eat less after MCT oil than after other fats, but only 4 of 14 trials were a clear win, and most lasted a day. The D follows Examine's rating.",
    "effect_number": "Calories eaten, pooled over 11 trials: standardized effect -0.44 (95% CI -0.81 to -0.08). Examples: 778 vs 980 kcal at lunch after an MCT smoothie; about 256 kcal a day less over 14 days on a high-fat diet. Hunger ratings: little sign of any effect.",
    "real_life": "In one trial of 29 people, lunch was about 200 calories smaller after a breakfast drink with MCT oil than after one with regular oil.",
    "groups": [
@@ -582,7 +582,7 @@
    ],
    "dose": "About 20 to 25 g at breakfast, in a drink or smoothie, in place of other fat",
    "duration": "One meal in most trials, up to 4 weeks",
-   "plain_english": "You may eat a bit less later in the day if your breakfast has MCT oil instead of another fat, but trials disagree. Don't expect to feel less hungry. Most of these trials lasted a day, and the weight lost over months is small.",
+   "plain_english": "Don't expect it to curb your hunger. In lab trials, people ate a bit less later in the day when breakfast had MCT oil instead of another fat, but the trials disagree. Most of them lasted a day, and the weight lost over months is small.",
    "sources": [
     {
      "pmid": "32212947",
@@ -767,10 +767,10 @@
    ],
    "id": "metabolic-rate",
    "claim": "Metabolic Rate",
-   "effect": "small",
-   "direction": "improves",
+   "effect": "none",
+   "direction": "neutral",
    "consistency": "low",
-   "grade": "C",
+   "grade": "D",
    "studies_basis": "Counted by hand: randomized trials that measured calories burned after MCT oil and after another fat. 12 found more calories burned, 2 found it only at first, 2 found no difference. Kasai 2002 ran two separate studies, so it counts twice. White 1999 and Papamandjaris 1999 look like the same group of women, so they count once. Left out: modified MCT cooking oils, trials that only measured fat burning, and Kovacs 2001, which gave 3 g of MCT with another supplement, had no other fat to compare, and found no difference.",
    "counted_trials": [
     {
@@ -854,7 +854,7 @@
      "result": "none"
     }
    ],
-   "grade_reason": "Most trials see a small bump in calories burned. It's a C because the size runs from about 30 calories to 120, and in two of the longer trials it had faded by week 2 or week 4.",
+   "grade_reason": "The bump in calories burned doesn't seem to last: in two of the longer trials it had faded by week 2 or week 4. Most trials do see a small one at first, from about 30 calories to 120. The D follows Examine's rating.",
    "effect_number": "Over a full day in a lab room: about 120 kcal more with 15 to 30 g a day (range 64 to 181), 8 men. Over 4 hours: 30 kcal more, 12 people. After 14 days, total daily burn didn't differ (2,246 vs 2,186 kcal).",
    "real_life": "Perhaps 30 to 120 extra calories on the days you take it. The top of that range came from eight young men in one small study.",
    "groups": [
@@ -869,7 +869,7 @@
    ],
    "dose": "5 to 30 g a day in place of other fat",
    "duration": "One meal to 4 weeks",
-   "plain_english": "MCT oil makes you burn a few more calories than other fats do. The boost is small, and your body may get used to it within weeks. If you add it on top of your meals, the calories in the oil cancel out most or all of it.",
+   "plain_english": "Don't count on it to speed up your metabolism. You may burn a few more calories than with other fats at first, but your body may get used to it within weeks. If you add it on top of your meals, the calories in the oil cancel out most or all of it.",
    "sources": [
     {
      "pmid": "8654328",
@@ -1286,10 +1286,10 @@
    ],
    "id": "muscle-strength",
    "claim": "Muscle Strength",
-   "effect": "small",
-   "direction": "improves",
+   "effect": "none",
+   "direction": "neutral",
    "consistency": "moderate",
-   "grade": "C",
+   "grade": "D",
    "studies_basis": "Counted by hand: randomized trials that compared MCT oil with regular oil and measured strength or leg power. 2 found a gain and 1 found one only on some tests or only inside the MCT group. A trial that compared MCT oil at breakfast with dinner had no regular oil group, so it's left out, as are trials of oils that combine MCT with fish oil fats.",
    "counted_trials": [
     {
@@ -1308,7 +1308,7 @@
      "result": "split"
     }
    ],
-   "grade_reason": "All three trials lean the same way, but three is few. Two came from one team and the third from a company that sells MCT oil. We found no test in people who lift.",
+   "grade_reason": "Only three trials, all in frail or older people. They lean toward a gain, but two came from one team and the third from a company that sells MCT oil. We found no test in people who lift. The D follows Examine's rating.",
    "effect_number": "Two nursing home trials combined, 56 people: right-hand grip up 1.6 kg (3.5 lb) vs 0.3 kg (0.7 lb) with regular oil. Leg open-and-close test: 2.28 more reps in 10 seconds vs 0.59 fewer.",
    "real_life": "Frail people in their mid-80s gripped about 3 lb harder than those given regular oil, and walked faster too.",
    "groups": [
@@ -1327,7 +1327,7 @@
    ],
    "dose": "2 to 6 g a day, up to about half a tablespoon",
    "duration": "12 weeks",
-   "plain_english": "This is one for frail older people, not for your bench press. A small daily dose helped nursing home residents get a bit stronger. If you're young and training, we found no trial showing it makes you stronger.",
+   "plain_english": "Don't take it to get stronger. A small daily dose helped nursing home residents a bit, but if you're young and training, we found no trial showing it makes you stronger.",
    "sources": [
     {
      "pmid": "38111605",
@@ -1428,10 +1428,10 @@
    ],
    "id": "triglycerides",
    "claim": "Triglycerides",
-   "effect": "mixed",
+   "effect": "none",
    "direction": "neutral",
    "consistency": "low",
-   "grade": "C",
+   "grade": "D",
    "studies_basis": "Counted by hand: randomized trials of at least 2 weeks that measured fasting triglycerides on MCT oil against another fat. 2 were worse, 8 found no clear difference. Hoang 2024 added MCT oil and butter on top of the usual diet. Left out: a 6-day trial where triglycerides rose 42%, and a trial in 10 people with very high triglycerides that wasn't randomized. The pooled rise comes from McKenzie 2021 (7 trials in all).",
    "counted_trials": [
     {
@@ -1485,7 +1485,7 @@
      "result": "none"
     }
    ],
-   "grade_reason": "Reviews point both ways. One finds a small rise with MCT oil. Another, in people with overweight, finds a drop. Most single trials found no clear change, and the two that did were both worse, at 60 to 70 g a day.",
+   "grade_reason": "Reviews point both ways. One finds a small rise with MCT oil. Another, in people with overweight, finds a drop. Most single trials found no clear change, and the two that did were both worse, at 60 to 70 g a day. The D follows Examine's rating.",
    "effect_number": "Pooled, trials of 2 weeks or more: up 0.14 mmol/L, or 12 mg/dL (95% CI 1 to 24 mg/dL). A 2024 review in overweight or obesity found a significant drop, with no size given in its summary. Worst single trials: 22% higher at 70 g a day; 112 vs 87 mg/dL at 60 g a day.",
    "real_life": "At a normal dose of a tablespoon or two, probably no change you'd see on a blood test. At 60 to 70 g a day, two trials saw a clear rise.",
    "groups": [

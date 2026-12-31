@@ -146,6 +146,10 @@ Sent twice. A correction from Tony is applied, or Tony is told plainly that it w
 - Protein Powder was split into Whey, Casein and Plant-Based Protein. Its research stays in `retired/` and is no longer built; its web address leads to the three.
 - The same rules, unchanged. New outcomes got the cut-offs above before any grading.
 - Blood markers a product is sold on (NAD+, DHT, folate, iodine or selenium levels) are rows of their own with `applies_to` saying it's a blood test. They never lift another row's grade.
+- **The grade review of the 38, 2026-12-31.** Tony answered every outcome where our grade or size differed from Examine's or from the old Protein Powder page, and approved the rest: 124 changed, 69 kept. `grade-review-38.json` holds every answer and a test checks them, so don't move any in a later check, whatever the letter rules give. Study counts stay ours, and where our own studies are weaker the row says so.
+- On ten supplements Tony also asked for "Studies disagree" to become a small change in the helpful direction, on every outcome not answered one by one (16 rows, in the same file). It doesn't cover safety rows: acne on whey stays a caution. An outcome answered one by one as "Studies disagree" stays that way.
+- Lemon balm Alertness is an F for a small decrease, at big doses. The review page showed it as "small increase" by mistake.
+- Casein Body Fat is a B at Tony's choice, from the milk proteins taken together. Casein alone shows almost nothing, and the row says so.
 
 ## Safety rows (`type: safety`)
 The studies number counts controlled trials that checked for the harm, never case reports, record studies or lab tests. If there are none it is 0, which the page shows as a
