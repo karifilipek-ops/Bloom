@@ -79,18 +79,18 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Pooling the randomized trials, the time people took to drop off was no different from a dummy pill. Eight of the 11 trials we counted found nothing, including every one that recorded sleep with electrodes or a home monitor. The three that found a gain were a questionnaire study from 1982, a 2024 trial of a branded extract supplied by its maker, and a trial in people recovering from heart surgery.",
+   "grade_reason": "Pooling the randomized trials, the time people took to drop off was no different from a dummy pill. Seven of the 11 trials we counted found nothing and another found a gain at home but not in the lab. Of the three that found a gain, one was a questionnaire study from 1982, one was in people recovering from heart surgery, and one was a 2024 trial of a branded extract supplied by its maker.",
    "safety_label": null,
    "effect_number": "Pooled difference in time to fall asleep 0.70 minutes (95% CI -3.44 to 4.83) in the 2010 meta-analysis, which selected 18 randomized placebo-controlled trials in all. In the largest single trial (405 people) sleep onset latency gave p = 0.89.",
    "real_life": "The gap is under a minute, and it could fall either side of no change. If you take 40 minutes to drop off now, expect about 40 minutes.",
    "groups": [
     {
-     "group": "Measured in a sleep lab or at home",
-     "finding": "Five trials that recorded sleep with electrodes or a home monitor found no shortening of sleep onset, after a single dose, 2 weeks or 4 weeks of nightly use."
+     "group": "Recorded, not reported",
+     "finding": "Five trials that recorded sleep with electrodes and one with a home sleep recorder found no shortening of sleep onset, after a single dose, 2 weeks or 4 weeks of nightly use. The 2024 trial is the exception: its wrist monitors and its sleep-lab subset both showed a gain."
     },
     {
      "group": "What people reported themselves",
-     "finding": "The gains are all here: a 1982 questionnaire study of single nights, and two trials where people scored their own sleep after weeks of use."
+     "finding": "Two of the three gains come from people scoring their own nights: single doses in 1982, and 30 nights after bypass surgery."
     },
     {
      "group": "The one positive modern trial",
@@ -99,7 +99,7 @@
    ],
    "dose": "300 to 600 mg of extract, or 400 to 900 mg of an older water-based extract, 30 to 60 minutes before bed",
    "duration": "One dose to 8 weeks",
-   "plain_english": "Valerian doesn't get you to sleep faster, as best the trials can tell. Put together, the time people took to drop off was the same as on a dummy pill. The gains that do show up come from people rating their own nights, not from the trials that recorded sleep with electrodes or a wrist monitor, and those are the careful ones.",
+   "plain_english": "Valerian doesn't get you to sleep faster, as best the trials can tell. Put together, the time people took to drop off was the same as on a dummy pill, and five trials that recorded sleep with electrodes found nothing at all. The one modern trial that did measure a gain was run with the maker's own extract.",
    "sources": [
     {
      "pmid": "20347389",
@@ -194,7 +194,7 @@
      "journal": "Adv Ther",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "A significant (p < 0.05) decrease in sleep latency from baseline was seen in the VE group compared to placebo on Day 56",
+     "finding_quote": "the VE group showed significant improvements (p < 0.05) in sleep latency and actual sleep time on Days 3, 14, 28, and 56, and sleep efficiency on Days 14, 28, and 56, as evaluated by WA",
      "funding_or_coi": "Tested Sleeproot, a valerian extract supplied by OmniActive Health Technologies"
     },
     {
@@ -521,7 +521,7 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Six of the 8 trials we counted found no extra sleep, including the lab recordings and the largest trial. The two that found more sleep were a trial of a branded extract paid for by its maker and a trial in people recovering from heart surgery.",
+   "grade_reason": "Six of the 8 trials we counted found no extra sleep, including every older trial that recorded sleep in a lab and the largest trial of all. The two that found more sleep were a trial of a branded extract paid for by its maker and a trial in people recovering from heart surgery.",
    "safety_label": null,
    "effect_number": "In the one positive trial in healthy adults, 56.31 more minutes of sleep a night by wrist monitor after 8 weeks against 2.33 minutes on placebo (72 people). In the largest trial, 7.5% more people reported longer sleep (95% CI -1.0 to 16.1; 405 people).",
    "real_life": "Expect the same number of hours you get now.",
@@ -537,7 +537,7 @@
    ],
    "dose": "200 to 600 mg of extract, or 530 mg of whole root",
    "duration": "Single nights to 8 weeks",
-   "plain_english": "Valerian hasn't been shown to add sleep time. Of the trials that measured it, almost all found people slept about as long as on a dummy pill. The one clear exception tested a branded extract and was run with the maker's product.",
+   "plain_english": "Valerian hasn't been shown to add sleep time. Of the trials that measured it, most found people slept about as long as on a dummy pill. The two exceptions were a trial run with the maker's own extract and one in people recovering from bypass surgery.",
    "sources": [
     {
      "pmid": "43077169",
@@ -2024,9 +2024,9 @@
   }
  ],
  "safety": {
-  "upper_limit": "No official upper limit. Reading a 2026 review of the European and WHO monographs rather than the monographs themselves: the EMA's traditional-use dose starts at 0.3 g of ground root a day, Czech rules cap a supplement at 1,000 mg of dried root, and the WHO reports that doses up to 20 times the recommended amount caused only mild symptoms that cleared within a day, The same review says large doses can slow the heart, upset its rhythm and slow the gut.",
+  "upper_limit": "No official upper limit. Reading a 2026 review of the European and WHO monographs rather than the monographs themselves: the EMA's traditional-use dose starts at 0.3 g of ground root a day, Czech rules cap a supplement at 1,000 mg of dried root, and the WHO reports that doses up to 20 times the recommended amount caused only mild symptoms that cleared within a day. The same review says large doses can slow the heart, upset its rhythm and slow the gut.",
   "side_effects": "Mild and usually no more common than on a dummy pill: headache, stomach upset, drowsiness, dizziness, nausea, irritability and vivid dreams. The list ESCOP publishes, as that 2026 review of the monographs quotes it, adds a dazed feeling in the morning. A minority get the opposite of what they came for and feel restless or agitated. One review of insomnia trials did count more side effects per person on valerian than on placebo. The root smells strongly, which is why valerian trials struggle to stay blind.",
-  "interactions": "Valerian adds to anything that calms the nervous system. The EMA and WHO advise against taking it with alcohol or synthetic sedatives, which we have from that 2026 review of their monographs, and older reviews warn against barbiturates and opioid painkillers. and a report blames a valerian and passionflower pill taken with lorazepam for tremor, dizziness and tiredness. On the other hand, 28 days of valerian in 12 volunteers did not change the activity of the main drug-handling liver enzymes, so it is less likely than some herbs to shift the levels of your other medicines. An analysis of 15 years of Australian side effect reports found that every life-threatening case involving these herbs happened in someone also taking prescription medicine.",
+  "interactions": "Valerian adds to anything that calms the nervous system. The EMA and WHO advise against taking it with alcohol or synthetic sedatives, which we have from that 2026 review of their monographs, and older reviews warn against barbiturates and opioid painkillers, and a report blames a valerian and passionflower pill taken with lorazepam for tremor, dizziness and tiredness. On the other hand, 28 days of valerian in 12 volunteers did not change the activity of the main drug-handling liver enzymes, so it is less likely than some herbs to shift the levels of your other medicines. An analysis of 15 years of Australian side effect reports found that every life-threatening case involving these herbs happened in someone also taking prescription medicine.",
   "talk_to_clinician_first": "Pregnancy and breastfeeding: the EMA does not recommend valerian without medical advice, because the data on reproduction and development are too thin, and its monograph is for adults and teenagers over 12 only. Both come from a 2026 review that quotes the monograph; we could not open the monograph itself. Liver disease, or taking other herbal supplements alongside it: a 2024 review of supplements before liver transplant lists valerian among those with a known potential to injure the liver. Surgery: an anesthesia review advises stopping herbal medicines up to 2 weeks beforehand. Anyone taking sedatives, sleeping pills or opioid painkillers, and anyone whose sleep problem has gone on for more than a few weeks, should talk to a clinician rather than treat it themselves.",
   "sources": [
    {

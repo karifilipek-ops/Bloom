@@ -101,6 +101,46 @@
    "for": "safety, pregnancy",
    "confirms": true,
    "note": "OECD 421 rat study to 2,500 mg/kg/day, no reproductive or developmental effects; all five authors work for Pharma Foods International, which the unsure line records."
+  },
+  {
+   "pmid": "40185824",
+   "doi": "10.1038/s41598-025-95751-y",
+   "how": "full_text",
+   "for": "Liver Injury, side effects",
+   "confirms": true,
+   "note": "Second reader. 30 of 33 with side effects; 9 with raised AST; one sevenfold AST and ALT rise at 200 mg a day, probably related; no placebo."
+  },
+  {
+   "pmid": "34635547",
+   "doi": "10.1136/bmjdrc-2021-002442",
+   "how": "full_text",
+   "for": "Liver Injury",
+   "confirms": true,
+   "note": "Second reader. Six men, up to 1,200 mg, 11 days, ALT and AST unaffected. Cites 3 g causing mild transaminase rises in 2 percent."
+  },
+  {
+   "pmid": "26870683",
+   "doi": "10.1016/j.jtcme.2014.11.022",
+   "how": "full_text",
+   "for": "Blood Pressure, Liver Injury",
+   "confirms": true,
+   "note": "Second reader. Clinic and evening readings no different, morning home readings lower. Liver tests flat. Potassium also differed between rices."
+  },
+  {
+   "pmid": "19590713",
+   "doi": "10.3164/jcbn.09-04",
+   "how": "full_text",
+   "for": "Blood Pressure, Liver Injury",
+   "confirms": true,
+   "note": "Second reader. -7.6 against -5.5 mmHg, not different. AST and ALT did not rise."
+  },
+  {
+   "pmid": "26579797",
+   "doi": "10.1097/MD.0000000000001807",
+   "how": "full_text",
+   "for": "Blood Pressure",
+   "confirms": true,
+   "note": "Second reader. No difference between breads. GABA bread also had ACE-inhibiting peptides."
   }
  ],
  "changes": [
@@ -289,5 +329,203 @@
    "matters": false
   }
  ],
- "grades": "All hold as graded, with one open case: Sleep Quality C becomes D (effect none) if Guimaraes 2024's sleep result turns out to be within-group only, since Byun, de Bie and Yamatsu 2015 are all null between groups and Yamatsu 2016's own sleep score was a trend. Blood Pressure stays C, but for the reasons in change c2, not the form claim it gives now. My blind B for Blood Pressure gives way to compare.py: every B on that claim has a pooled number and GABA has none."
+ "grades": "All hold as graded, with one open case: Sleep Quality C becomes D (effect none) if Guimaraes 2024's sleep result turns out to be within-group only, since Byun, de Bie and Yamatsu 2015 are all null between groups and Yamatsu 2016's own sleep score was a trend. Blood Pressure stays C, but for the reasons in change c2, not the form claim it gives now. My blind B for Blood Pressure gives way to compare.py: every B on that claim has a pooled number and GABA has none.",
+ "decisions": [
+  {
+   "id": "F1",
+   "verdict": "confirmed",
+   "why": "The USP review describes 80 mg a day of plain GABA tablets lowering readings about 5 percent. The fix is in the row.",
+   "evidence_pmids": [
+    "34444905"
+   ]
+  },
+  {
+   "id": "F2",
+   "verdict": "confirmed",
+   "why": "De Bie enrolled people for prediabetes, not raised readings. The nulls now sit in their own group.",
+   "evidence_pmids": [
+    "37495019",
+    "40345658"
+   ]
+  },
+  {
+   "id": "F3",
+   "verdict": "confirmed",
+   "why": "The quote is a cell of Hepsomali's table and is now credited to that review.",
+   "evidence_pmids": [
+    "33041752",
+    "22203366"
+   ]
+  },
+  {
+   "id": "F4",
+   "verdict": "confirmed",
+   "why": "Yamatsu 2016 is a split and Guimaraes 2024 never states a win over placebo in its abstract. See Sleep Quality.",
+   "evidence_pmids": [
+    "30263304",
+    "38321713"
+   ]
+  },
+  {
+   "id": "F5",
+   "verdict": "confirmed",
+   "why": "Byun: 13.4 to 5.7 minutes against 7.0 to 15.2, interaction p=0.009. The row gives both sides.",
+   "evidence_pmids": [
+    "29856155"
+   ]
+  },
+  {
+   "id": "F6",
+   "verdict": "confirmed",
+   "why": "The Leonte abstract gives no dose or number of people, and the page now gives neither.",
+   "evidence_pmids": [
+    "29222993"
+   ]
+  },
+  {
+   "id": "F7",
+   "verdict": "partly",
+   "why": "The finding holds, but the fix had only been made in some places. Abdou, the USP review and Gurley were still typed RCT or systematic review in forms, safety and myths. All are now 'other'.",
+   "evidence_pmids": [
+    "16971751",
+    "34444905",
+    "39197876"
+   ]
+  },
+  {
+   "id": "F8",
+   "verdict": "confirmed",
+   "why": "Okita 2009 is a source on the row.",
+   "evidence_pmids": [
+    "19483370"
+   ]
+  },
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Applied in substance: the row leads with plain GABA at 80 mg and no longer says capsules failed.",
+   "evidence_pmids": [
+    "34444905"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "confirmed",
+   "why": "Applied in substance in grade_reason. A PubMed search found no pooled analysis of GABA and blood pressure.",
+   "evidence_pmids": [
+    "34444905"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "Applied in groups.",
+   "evidence_pmids": [
+    "37495019",
+    "34444905"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "Same as F3.",
+   "evidence_pmids": [
+    "33041752"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "Same as F5.",
+   "evidence_pmids": [
+    "29856155"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "partly",
+   "why": "Done in the Stress row but not in myths until now.",
+   "evidence_pmids": [
+    "16971751"
+   ]
+  },
+  {
+   "id": "c7",
+   "verdict": "confirmed",
+   "why": "Same as F8.",
+   "evidence_pmids": [
+    "19483370"
+   ]
+  },
+  {
+   "id": "Sleep Quality",
+   "verdict": "confirmed",
+   "why": "D holds. Four of six trials found nothing and two found one item each, so two-thirds are null, with no pooled benefit. That is none, so D. If the paywalled Guimaraes trial turned out to be a real win over placebo it would be four of seven, which is mixed and C.",
+   "evidence_pmids": [
+    "29856155",
+    "37495019",
+    "26052150",
+    "30263304",
+    "33041752",
+    "38321713"
+   ]
+  },
+  {
+   "id": "Blood Pressure",
+   "verdict": "confirmed",
+   "why": "C holds against the blind B. Five lower, one split, two none, one higher, no pooled number: low consistency, so C. Counting only plain tablets leaves under four trials, also C. Read Nishimura, Tanaka and Becerra-Tomas in full: none and split are right. Added that seven of nine used foods and that some differed in more than GABA.",
+   "evidence_pmids": [
+    "12627188",
+    "19811362",
+    "26870683",
+    "26579797",
+    "19590713",
+    "34444905"
+   ]
+  },
+  {
+   "id": "Side-effect counts",
+   "verdict": "confirmed",
+   "why": "Byun: 3 of 30 on GABA (four symptoms) and 1 of 10 on placebo.",
+   "evidence_pmids": [
+    "29856155"
+   ]
+  },
+  {
+   "id": "Alcohol",
+   "verdict": "partly",
+   "why": "The product was a rice extract, and men went the other way (less sedated). Both are now said.",
+   "evidence_pmids": [
+    "26010143"
+   ]
+  },
+  {
+   "id": "Memory",
+   "verdict": "confirmed",
+   "why": "The seaweed trial did better on memory tests than placebo after 6 weeks. One trial, so Cognition stays D.",
+   "evidence_pmids": [
+    "30008787"
+   ]
+  },
+  {
+   "id": "Phenibut",
+   "verdict": "confirmed",
+   "why": "21 to 1,164 mg, more than 80 cases of coma and death, and not permitted all match the abstracts.",
+   "evidence_pmids": [
+    "34550038",
+    "39197876"
+   ]
+  },
+  {
+   "id": "Liver enzymes",
+   "verdict": "partly",
+   "why": "The page understated it. Full text: no placebo, 9 of 33 with raised AST, and one sevenfold rise at 200 mg a day reported as a serious reaction probably related to GABA, normal within days of stopping. Added a Liver Injury row at Caution, with the counter-evidence, and reworded the safety text.",
+   "evidence_pmids": [
+    "40185824",
+    "34635547",
+    "19590713",
+    "26870683"
+   ]
+  }
+ ]
 }

@@ -58,7 +58,7 @@
    ],
    "dose": "100 to 300 mg before bed; the 300 mg trial gave it 1 hour before sleeping",
    "duration": "1 to 4 weeks of nightly use",
-   "plain_english": "This is the one use with real measured support, and it is still thin. In two of three small trials, people who slept badly dropped off a few minutes sooner on 100 to 300 mg at night than on a dummy pill, measured with brain-wave recording rather than self-report. One of those trials had just 10 people in the comparison group, so treat it as a hint.",
+   "plain_english": "This is the best supported of GABA's sleep claims, and it is still thin. In two of three small trials, people who slept badly dropped off a few minutes sooner on 100 to 300 mg at night than on a dummy pill, measured with brain-wave recording rather than self-report. One of those trials had just 10 people in the comparison group, so treat it as a hint.",
    "sources": [
     {
      "pmid": "29856155",
@@ -538,7 +538,7 @@
    "direction": "improves",
    "studies": 9,
    "studies_min": true,
-   "studies_basis": "Counted by hand: controlled trials in people whose blood pressure was already high or a little high. Five found a drop against the comparison, one found it only in home readings taken in the morning, two found none, and one found slightly higher readings. Four were read through a 2021 United States Pharmacopeia review. We left out two more in that review because it doesn't say clearly that GABA beat the dummy product, so the count is a floor.",
+   "studies_basis": "Counted by hand: controlled trials in people whose blood pressure was already high or a little high. Five found a drop against the comparison, one found it only in home readings taken in the morning, two found none, and one found slightly higher readings. Seven of the nine used foods, and in a few of those GABA wasn't the only thing that differed. Four were read through a 2021 United States Pharmacopeia review. We left out two more in that review because it doesn't say clearly that GABA beat the dummy product, so the count is a floor.",
    "counted_trials": [
     {
      "pmid": "12627188",
@@ -724,7 +724,7 @@
      "year": 2015,
      "journal": "Medicine",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "funding_or_coi": null,
      "finding_quote": "no greater beneficial effects on 24-hour BP, endothelial function, or glucose metabolism were demonstrated after the consumption of LSB + G"
     },
@@ -994,6 +994,144 @@
    ]
   },
   {
+   "id": "liver-injury",
+   "claim": "Liver Injury",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 2,
+   "studies_min": true,
+   "studies_basis": "Two placebo-controlled trials reported liver blood tests by name, and neither saw a rise. Both used GABA foods with small amounts, about 17 and 70 mg a day. Other blood pressure trials ran general blood tests, but we couldn't confirm which ones, so the count is a floor. The caution comes from a 6-month trial with no dummy pill, which is not in the count. A third of the men in it also took a sedative for 3 months, but liver tests rose equally often without it.",
+   "counted_trials": [
+    {
+     "pmid": "19590713",
+     "who": "Tanaka 2009, fermented drink, 12 weeks",
+     "result": "none"
+    },
+    {
+     "pmid": "26870683",
+     "who": "Nishimura 2016, rice, 8 weeks",
+     "result": "none"
+    }
+   ],
+   "participants": 75,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "In one 6-month trial, nine of the 33 men taking GABA had a raised liver enzyme that doctors thought might come from it. One rise was sevenfold and was reported as a serious reaction. There was no dummy pill, all the men had type 1 diabetes, and the authors say hard exercise or alcohol could explain some of it. That is a signal, not proof.",
+   "safety_label": "Raised liver tests, unproven",
+   "effect_number": "Hill 2025, 200 or 600 mg a day for 6 months: a raised liver enzyme in 9 of 33 men, about the same at either dose. One reached seven times higher, on 200 mg a day. The other rises were smaller.",
+   "real_life": "The man with the sevenfold rise had no symptoms, so only a blood test caught it. His results were back to normal within a couple of days of stopping. A second man was also taken off GABA. In the rest, the rise passed while they kept taking it.",
+   "groups": [
+    {
+     "group": "People who train hard",
+     "finding": "Hard exercise can raise the same enzymes, and many men in the trial reported it. If you get a blood test, tell the doctor about both your training and the GABA."
+    },
+    {
+     "group": "Small amounts in food",
+     "finding": "About 17 to 70 mg a day from rice or a fermented drink didn't raise liver tests over 8 to 12 weeks (75 people)."
+    },
+    {
+     "group": "High doses",
+     "finding": "In an older study, 3 g a day was followed by mild rises in about 2 percent of people, according to a later paper."
+    }
+   ],
+   "dose": "200 to 600 mg a day, slow-release",
+   "duration": "6 months",
+   "plain_english": "One trial raised a flag here. Over 6 months, nine of 33 men on 200 to 600 mg a day had a raised liver enzyme, and one had a sevenfold rise that doctors called probably related to GABA. All of them had type 1 diabetes and nobody got a dummy pill, so it isn't proven. If you have a liver problem or plan to take it for months, talk to a doctor first.",
+   "sources": [
+    {
+     "pmid": "40185824",
+     "doi": "10.1038/s41598-025-95751-y",
+     "title": "Long-term gamma-aminobutyric acid (GABA) treatment fails to regain beta-cell function in longstanding type 1 diabetes in a randomized trial.",
+     "first_author": "Hill H",
+     "year": 2025,
+     "journal": "Scientific reports",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": null,
+     "finding_quote": "a severe idiosyncratic liver reaction deemed probably related to the GABA treatment (AST and ALT values increased sevenfold but without giving rise to any symptoms)"
+    },
+    {
+     "pmid": "40185824",
+     "doi": "10.1038/s41598-025-95751-y",
+     "title": "Long-term gamma-aminobutyric acid (GABA) treatment fails to regain beta-cell function in longstanding type 1 diabetes in a randomized trial.",
+     "first_author": "Hill H",
+     "year": 2025,
+     "journal": "Scientific reports",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": null,
+     "finding_quote": "Safety concerns included elevated aspartate aminotransferase (AST) in nine subjects, leading to the withdrawal of two subjects."
+    },
+    {
+     "pmid": "34635547",
+     "doi": "10.1136/bmjdrc-2021-002442",
+     "title": "GABA induces a hormonal counter-regulatory response in subjects with long-standing type 1 diabetes",
+     "first_author": "Espes D",
+     "year": 2021,
+     "journal": "BMJ open diabetes research & care",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "In another study, 3 g of GABA caused mild transaminase increases in 2% of study subjects.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two placebo-controlled trials found no rise in liver tests, though with far less GABA. In six men who took up to 1,200 mg a day for 11 days, liver enzymes didn't change. And the authors of the 6-month trial say exercise or alcohol may have caused some of the rises.",
+   "counter_sources": [
+    {
+     "pmid": "19590713",
+     "doi": "10.3164/jcbn.09-04",
+     "title": "The Effects of gamma-Aminobutyric Acid, Vinegar, and Dried Bonito on Blood Pressure in Normotensive and Mildly or Moderately Hypertensive Volunteers.",
+     "first_author": "Tanaka H",
+     "year": 2009,
+     "journal": "Journal of clinical biochemistry and nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": null,
+     "finding_quote": "In this study, no marked changes were observed in any of the hematologic or clinical chemistry indexes measured."
+    },
+    {
+     "pmid": "26870683",
+     "doi": "10.1016/j.jtcme.2014.11.022",
+     "title": "Effects of white rice containing enriched gamma-aminobutyric acid on blood pressure.",
+     "first_author": "Nishimura M",
+     "year": 2016,
+     "journal": "Journal of traditional and complementary medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": "Two authors worked for Satake, which developed the GABA rice tested.",
+     "finding_quote": "Minimal changes were seen in the parameters of liver function (aspartate aminotransferase, alkaline phosphatase, and glutamyl transpeptidase)"
+    },
+    {
+     "pmid": "34635547",
+     "doi": "10.1136/bmjdrc-2021-002442",
+     "title": "GABA induces a hormonal counter-regulatory response in subjects with long-standing type 1 diabetes",
+     "first_author": "Espes D",
+     "year": 2021,
+     "journal": "BMJ open diabetes research & care",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "ALT, AST, bilirubin and creatinine levels were unaffected, whereas alkaline phosphate levels slightly decreased during the high-dose treatment",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40185824",
+     "doi": "10.1038/s41598-025-95751-y",
+     "title": "Long-term gamma-aminobutyric acid (GABA) treatment fails to regain beta-cell function in longstanding type 1 diabetes in a randomized trial.",
+     "first_author": "Hill H",
+     "year": 2025,
+     "journal": "Scientific reports",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": null,
+     "finding_quote": "It is therefore possible that other causes than study drug intake caused these events, e.g. substantial physical exercise or alcohol intake"
+    }
+   ]
+  },
+  {
    "id": "daytime-grogginess",
    "claim": "Daytime Grogginess",
    "type": "safety",
@@ -1145,7 +1283,7 @@
      "first_author": "Oketch-Rabah HA",
      "year": 2021,
      "journal": "Nutrients",
-     "type": "systematic review",
+     "type": "other",
      "read": "full_text",
      "funding_or_coi": "Written by staff of the United States Pharmacopeia with co-authors from Procter & Gamble and the NIH Office of Dietary Supplements.",
      "finding_quote": "Microbial fermentation is the preferred manufacturing method for commercial use, and although bacteria and fungi are good sources of GABA production, lactic acid bacteria genera have been most extensively used for GABA production."
@@ -1175,7 +1313,7 @@
      "first_author": "Oketch-Rabah HA",
      "year": 2021,
      "journal": "Nutrients",
-     "type": "systematic review",
+     "type": "other",
      "read": "full_text",
      "funding_or_coi": "Written by staff of the United States Pharmacopeia with co-authors from Procter & Gamble and the NIH Office of Dietary Supplements.",
      "finding_quote": "The proposed USP monograph draft currently under development defines GABA to contain not less than (NLT) 98.0% and not more than (NMT) 102.0% of gamma-aminobutyric acid"
@@ -1259,7 +1397,7 @@
      "first_author": "Oketch-Rabah HA",
      "year": 2021,
      "journal": "Nutrients",
-     "type": "systematic review",
+     "type": "other",
      "read": "full_text",
      "funding_or_coi": "Written by staff of the United States Pharmacopeia with co-authors from Procter & Gamble and the NIH Office of Dietary Supplements.",
      "finding_quote": "The oral administration of a mixture of GABA and L-theanine (100/20 mg/kg) to ICR mice was found to decrease sleep latency and prolong sleep duration compared to GABA or L- theanine treatment alone"
@@ -1301,7 +1439,7 @@
      "first_author": "Gurley BJ",
      "year": 2024,
      "journal": "Basic & clinical pharmacology & toxicology",
-     "type": "systematic review",
+     "type": "other",
      "read": "abstract",
      "funding_or_coi": null,
      "finding_quote": "Available literature points to adverse side effects associated with intoxication, withdrawal, and addiction to phenibut."
@@ -1322,10 +1460,10 @@
   }
  ],
  "safety": {
-  "upper_limit": "We found no official US limit. A US Pharmacopeia review found no serious side effects at up to 18 g a day for 4 days, or 120 mg a day for 12 weeks, but also found no trial designed to test GABA's safety in healthy people. Health Canada's guidance is 50 to 3,000 mg a day with no more than 750 mg at once, and it says to check with a practitioner before taking 300 mg a day or more for longer than 4 weeks.",
-  "side_effects": "Usually mild: in the 4-week insomnia trial two people on GABA had stomach discomfort, one had a headache and one felt drowsy. Single doses of 5 g gave some people a burning throat, sometimes with brief shortness of breath, and some felt weak in the legs. In a 6-month trial of 200 or 600 mg a day in 35 men with type 1 diabetes, side effects were common and nine had a raised liver enzyme on blood tests; two of them were taken off it. Most of the rises were temporary.",
-  "interactions": "Blood pressure medicine: GABA lowered readings by up to about 10 percent in some trials, so the two together could in principle drop it too far. Sedatives: in mice, GABA with theanine made a sedative's sleep last longer. Epilepsy medicine: one study found that phosphatidylserine raised how much GABA reached the brain, so reviewers flag a possible clash. Alcohol: in one trial, 200 mg taken 2 hours before drinking made women feel both more stimulated and more sedated, so it isn't neutral.",
-  "talk_to_clinician_first": "Pregnancy and breastfeeding: skip it. Reviewers found no human studies, and GABA can raise growth hormone and prolactin, which is why they advise caution. A rat study at up to 2,500 mg per kg a day found no harm to fertility or pups, but that isn't human evidence. Ask first if you take medicine for blood pressure, sleep or epilepsy, if you have liver problems, or if you have type 1 diabetes: trials in children and adults didn't restore insulin production. Most labels are written for adults 18 and over.",
+  "upper_limit": "We found no official US limit. A 2021 US Pharmacopeia review found no serious side effects at up to 18 g a day for 4 days, or 120 mg a day for 12 weeks, but also found no trial designed to test GABA's safety in healthy people. Since then, a 2025 trial has reported one serious liver reaction, without symptoms, at 200 mg a day. Health Canada's guidance is 50 to 3,000 mg a day with no more than 750 mg at once, and it says to check with a practitioner before taking 300 mg a day or more for longer than 4 weeks.",
+  "side_effects": "Usually mild: in the 4-week insomnia trial two people on GABA had stomach discomfort, one had a headache and one felt drowsy. Single doses of 5 g gave some people a burning throat, sometimes with brief shortness of breath, and some felt weak in the legs. In a 6-month trial of 200 or 600 mg a day in men with type 1 diabetes, 30 of 33 had some side effect, mostly mild, with nausea, tiredness, dizziness and raised liver tests the most common. That trial had no dummy pill, so we can't tell how much was the GABA. The liver results have their own row in the table.",
+  "interactions": "Blood pressure medicine: GABA lowered readings by up to about 10 percent in some trials, so the two together could in principle drop it too far. Sedatives: in mice, GABA with theanine made a sedative's sleep last longer. Epilepsy medicine: one study found that phosphatidylserine raised how much GABA reached the brain, so reviewers flag a possible clash. Alcohol: in one trial, a rice extract with 200 mg of GABA, taken 2 hours before drinking, left women feeling more stimulated and more sedated, and men less sedated. So it can change how a drink hits you.",
+  "talk_to_clinician_first": "Pregnancy and breastfeeding: skip it. Reviewers found no human studies, and GABA can raise growth hormone and prolactin, which is why they advise caution. A rat study at up to 2,500 mg per kg a day found no harm to fertility or pups, but that isn't human evidence. Ask first if you take medicine for blood pressure, sleep or epilepsy, if you have liver problems, or if you plan to take it for months, because liver tests rose in some men in a 6-month trial. If you have type 1 diabetes, don't count on it: trials in children and adults didn't restore insulin production. Most labels are written for adults 18 and over.",
   "sources": [
    {
     "pmid": "34444905",
@@ -1334,7 +1472,7 @@
     "first_author": "Oketch-Rabah HA",
     "year": 2021,
     "journal": "Nutrients",
-    "type": "systematic review",
+    "type": "other",
     "read": "full_text",
     "funding_or_coi": "Written by staff of the United States Pharmacopeia with co-authors from Procter & Gamble and the NIH Office of Dietary Supplements.",
     "finding_quote": "no serious side effects were associated with the administration of pure GABA at doses of up to 18 g daily for 4 days"
@@ -1371,9 +1509,9 @@
     "year": 2025,
     "journal": "Scientific reports",
     "type": "RCT",
-    "read": "abstract",
+    "read": "full_text",
     "funding_or_coi": null,
-    "finding_quote": "Safety concerns included elevated aspartate aminotransferase (AST) in nine subjects, leading to the withdrawal of two subjects."
+    "finding_quote": "Thirty out of the 33 subjects included in the safety population experienced AEs during the study."
    },
    {
     "pmid": "36566274",
@@ -1413,7 +1551,7 @@
      "first_author": "Oketch-Rabah HA",
      "year": 2021,
      "journal": "Nutrients",
-     "type": "systematic review",
+     "type": "other",
      "read": "full_text",
      "funding_or_coi": "Written by staff of the United States Pharmacopeia with co-authors from Procter & Gamble and the NIH Office of Dietary Supplements.",
      "finding_quote": "the GABA efflux rate through the BBB of rats exceeded influx by approximately 16-fold"
@@ -1557,7 +1695,7 @@
      "first_author": "Abdou AM",
      "year": 2006,
      "journal": "BioFactors",
-     "type": "RCT",
+     "type": "other",
      "read": "abstract",
      "funding_or_coi": "Four of the six authors worked for Pharma Foods International, which sells the PharmaGABA ingredient.",
      "finding_quote": "After 60 minutes of administration, GABA significantly increases alpha waves and decreases beta waves compared to water or L-theanine."
@@ -1580,18 +1718,14 @@
  "proposed_claims": [],
  "unsure": [
   "SAFETY: there is no human pregnancy or breastfeeding data of any kind. The only reassurance is a 2026 rat study funded by the ingredient maker. Our text says skip it; confirm that is the line we want.",
+  "SAFETY: the Liver Injury row (Caution) was added by the second reader. It rests on Hill 2025: no placebo, 33 men with type 1 diabetes on a slow-release product, nine with raised AST and one serious liver reaction judged probably related at 200 mg a day. The older 3 g a day study was seen only as cited in Hill 2025 and Espes 2021. Confirm the row and its wording.",
   "SAFETY: the one serious adverse report found in a national database (a 23-year-old on 500 mg a day for 247 days, with anxiety, mood swings, pins and needles and withdrawal) also involved 5-HTP and a multi-ingredient product, so the role of GABA is unknown. Left out of the page; check whether it belongs in side effects.",
-  "The USP review states a no-adverse-effect level of 5 mg per kg a day for the 28-day and 90-day rat studies, which contradicts its own account of those studies finding 2,500 mg per kg a day well tolerated, and other papers cite 2,500 mg per kg. Looks like an error in the review, so the page cites no NOAEL figure.",
   "Guimarães 2024 (200 mg, 90 days, 30 women): the abstract describes gains in the GABA group without saying they beat placebo, and the full text is paywalled. It is counted nowhere and only mentioned in groups. If someone opens it and finds between-group results, Sleep Quality and Stress should be looked at again. It also looks like the same Brazilian trial as de Medeiros Pires 2025 (26 women), which neither abstract says.",
   "Yoto 2012's abstract says the brain-wave effect 'corresponded with the results of the POMS scores', while the Hepsomali 2020 table records tension/anxiety, arousal and relaxation as not significant. The paper was not free, so Stress and Anxiety follow the review's table.",
-  "Byun 2018: the only clear between-group result is the group-by-time test for sleep latency. The questionnaire scores improved inside the GABA group with no between-group difference, yet both the USP review and Hepsomali describe the trial as improving subjective sleep quality against placebo. Our rows follow the paper's own tables, not the reviews' summaries.",
   "Four counted blood pressure trials (88 people on tablets, 80 mg for 8 weeks, 177 people on soy sauce, 86 people on fermented milk) were read only through the USP review, which does not give the size of the 8-week trial, so participants is null. A 4-week dose-finding study and a 108-person fermented milk trial are left out because the review doesn't state a result against placebo.",
   "Okada 2000 and Yoshida 2015 (rice), the tension result of Kanehira 2011 and the between-group result of Yamatsu 2015 were read only through Hepsomali 2020. Yamatsu 2015's own abstract says GABA shortened the time to fall asleep by 5.3 minutes without giving a comparison; the review calls it a trend against control, so it counts as none.",
   "Steenbergen 2015 (PMID 26227783) was retracted in 2022 and is neither cited nor counted. Leonte 2018, which we do count, could be read only as an abstract that gives no dose and no number of people, so the page gives neither and Cognition participants is null.",
-  "Hinton 2019 (GABA oolong tea, 30 students) calls itself a pre-post cohort design and Hepsomali 2020 records its stress questionnaire as not significant, so it is not counted.",
   "Conflicts of interest run through this literature: Pharma Foods International, which sells PharmaGABA, employed authors of Yamatsu 2015 and 2016, Abdou 2006, Hara 2025, Sakashita 2019, Yoto 2012 and the 2026 rat study.",
-  "Whether the Daytime Grogginess safety row earns its place on one trial's side effect table, or should fold into side effects.",
-  "Blood Glucose was considered and left off: the only real evidence is one 95-day trial in 52 adults with prediabetes that found no change, plus the functional bread trial, and almost nobody buys GABA for blood sugar. Flagged for the reviewer in case it should be a D row.",
   "Deshpande 2025 (168 surgical patients, no dummy pill) found anxiety fell more on GABA than on theanine, which barely moved it. If theanine is accepted as a stand-in for a dummy pill, Anxiety would have one positive trial out of four. We kept it out because the rubric doesn't count trials without a placebo or control group.",
   "The USP review contradicts itself on labels: one section says most products suggest 100 mg a day, another says more than 70 percent of 38 sampled suggest 600 to 750 mg. The page gives only the top of the range."
  ],
