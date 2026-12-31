@@ -178,5 +178,96 @@
   "clarity": 9,
   "organization": 9,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Recounted all trials against RUBRIC.md. Food eaten: the pooled drop is clear (-0.44, -0.81 to -0.08). Hunger: 7 of 9 trials that reported it found no difference. The claim covers both, so the row is mixed, low, C, and tells the two apart. Queasiness from Maher 2021's full text is added. One-liner and summary changed. Covers c1, c2, c4.",
+   "evidence_pmids": [
+    "32212947",
+    "32248292",
+    "31319633",
+    "23179202"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "C8 reason and PMID 621424 removed. The warning now rests on Bach 1982 (abstract), and the page also says Morgan 1974 saw no harm. Bach also backs the ketoacidosis line. Covers c5 and part of c6.",
+   "evidence_pmids": [
+    "6814231",
+    "4841275",
+    "621424",
+    "12680910"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Juby 2022 added as split from the full text: MoCA 25.4 vs 18.6 (P=.04) in phase 1, no score clear in phase 2. Now 17 trials: 8 improved, 5 split, 4 none. Covers c7.",
+   "evidence_pmids": [
+    "35310527"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "partly",
+   "what": "0.64 removed. The proposed replacement, 0.29, has the same flaw: Avgerinos 2020's full text shows its four pooled trials include Yang 2015, a coconut oil trial. Its three MCT-only trials give -0.54 points (-1.24 to 0.16), not clear. The one clear MCT-only pool is 0.15, under the 0.2 line, so the effect is now trivial, not small. Still C. Differs from c8.",
+   "evidence_pmids": [
+    "31870908",
+    "37248908",
+    "42063954"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "partly",
+   "what": "Van Wymelbeke 2001 is now none, as asked. The total is 14, not 15 (4 less, 5 split, 5 none). The count is MCT against another fat, and the two Kovacs trials had no other fat to compare, so they are out. Clegg 2013 (MCT vs sunflower oil, no satiety difference) was missing and is in. Differs from c3.",
+   "evidence_pmids": [
+    "11684530",
+    "11443511",
+    "11790414",
+    "23179202"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Insulin group now says mixed and gives Yost 1994's result. Covers c9.",
+   "evidence_pmids": [
+    "7706596",
+    "17570262"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Dobrowolski 2017 added, read in full text. GeneReviews kept beside it. Covers the rest of c6.",
+   "evidence_pmids": [
+    "29285339",
+    "20301597"
+   ]
+  },
+  {
+   "id": "Appetite",
+   "action": "fixed",
+   "what": "B to C, see F1 and F5.",
+   "evidence_pmids": [
+    "32212947"
+   ]
+  },
+  {
+   "id": "Metabolic Rate",
+   "action": "disputed",
+   "what": "Blind B not applied: the size runs from about 30 to 120 kcal a day and it faded in longer trials, so consistency is low and C holds. The reviewer now agrees. Kovacs 2001 left this count too, for the same reason as in F5: 16 trials, 12 more, 2 split, 2 none.",
+   "evidence_pmids": [
+    "8654328",
+    "31690357",
+    "10232626",
+    "12634436",
+    "11443511"
+   ]
+  }
+ ]
 }

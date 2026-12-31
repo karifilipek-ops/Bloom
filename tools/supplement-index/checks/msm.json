@@ -553,5 +553,243 @@
    "matters": false
   }
  ],
- "grades": "all hold"
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1",
+   "verdict": "confirmed",
+   "why": "Opened Brien 2011 in full. Kim's pain score fell 14.6 on MSM and 7.3 on placebo: gap 7.3 (0.2 to 14.4). Debbi's 12.4 is a true gap (MSM fell 9.0, placebo rose 3.5).",
+   "evidence_pmids": [
+    "19474240",
+    "21708034"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "partly",
+   "why": "7 to 12 is right, but 'ended up better' was not: these are gaps in improvement, and Kim's groups ended 4.5 points apart. Now 'eased about 7 to 12 points more on MSM than on placebo'.",
+   "evidence_pmids": [
+    "19474240",
+    "21708034"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "Kim: 15.7 on MSM minus 8.8 on placebo is 6.9. Also gave Toguchi's daily life score its scale (out of 40) and direction: 0.6 points better, p = 0.30.",
+   "evidence_pmids": [
+    "19474240",
+    "21708034",
+    "37447322"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "partly",
+   "why": "7 to 15 is right. Reworded as improvement compared with placebo, for the reason in c2.",
+   "evidence_pmids": [
+    "19474240",
+    "21708034"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "partly",
+   "why": "Trial record and ulcer case both opened and right. The trial kept out people with ulcers or a history of bleeding disorders, so the page now says that instead of 'ulcers or bleeding'.",
+   "evidence_pmids": [
+    "42941743",
+    "31331587"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "confirmed",
+   "why": "Eda's abstract says 'divided equally into four groups', never by chance, and the control group took nothing. 6 is the right count.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c7",
+   "verdict": "confirmed",
+   "why": "Eda's abstract says 'divided equally into four groups', never by chance, and the control group took nothing. It is out of the list and the sources.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c8",
+   "verdict": "confirmed",
+   "why": "3 benefit, 2 split, 1 none adds up. No trial of a mix with glucosamine, collagen or herbs is counted in any row; the MSM-only arm of Usha 2004 is.",
+   "evidence_pmids": [
+    "17516722",
+    "16309928",
+    "21708034",
+    "37447322",
+    "29214616"
+   ]
+  },
+  {
+   "id": "c9",
+   "verdict": "confirmed",
+   "why": "The arthritis trials run from 50 to 118 people. Mixed results, low consistency and serious concerns give C.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c10",
+   "verdict": "partly",
+   "why": "Counts right. Now 'the gap from placebo was 12 points', because 12.4 is a gap in improvement.",
+   "evidence_pmids": [
+    "21708034"
+   ]
+  },
+  {
+   "id": "c11",
+   "verdict": "confirmed",
+   "why": "The hair study was never opened by anyone, so it stays off the page.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c12",
+   "verdict": "confirmed",
+   "why": "Opened the 2026 review's abstract. The quote is there and is given as counter-evidence. One placebo trial is still a D.",
+   "evidence_pmids": [
+    "32083522"
+   ]
+  },
+  {
+   "id": "c13",
+   "verdict": "confirmed",
+   "why": "The thesis is by Zahra Niknam and found no difference in LDH.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c14",
+   "verdict": "confirmed",
+   "why": "Same thesis, no difference in CRP.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "c15",
+   "verdict": "confirmed",
+   "why": "Brien 2011 names allergy, stomach upsets and rashes. The 16-week safety line now says 'in a 16-week trial', because the registry says pills stopped at week 12.",
+   "evidence_pmids": [
+    "19474240",
+    "31331587"
+   ]
+  },
+  {
+   "id": "c16",
+   "verdict": "confirmed",
+   "why": "Opened Ah-Kee 2015 in full. It supports eye pain, redness, blurred vision, nausea and the sulfa drug line.",
+   "evidence_pmids": [
+    "26535174"
+   ]
+  },
+  {
+   "id": "F1",
+   "verdict": "confirmed",
+   "why": "See c1 and c2. Every other number a visitor sees was checked: each is a gap from placebo, shows both groups, or says there was no placebo.",
+   "evidence_pmids": [
+    "19474240",
+    "21708034"
+   ]
+  },
+  {
+   "id": "F2",
+   "verdict": "confirmed",
+   "why": "See c3 and c4.",
+   "evidence_pmids": [
+    "19474240",
+    "21708034"
+   ]
+  },
+  {
+   "id": "F3",
+   "verdict": "confirmed",
+   "why": "See c5.",
+   "evidence_pmids": [
+    "31331587"
+   ]
+  },
+  {
+   "id": "F4",
+   "verdict": "confirmed",
+   "why": "See c6 to c10. If the paper proves randomized, the row becomes 4 of 7 and stays C.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F5",
+   "verdict": "confirmed",
+   "why": "Opened the case abstract: glucosamine with MSM, painkillers ruled out. The page says it was a mix.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F6",
+   "verdict": "confirmed",
+   "why": "See c11.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F7",
+   "verdict": "confirmed",
+   "why": "See c12.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F8",
+   "verdict": "partly",
+   "why": "Renamed. The fixer is right not to link PMID 24523764: it doesn't report CRP or LDH.",
+   "evidence_pmids": [
+    "24523764"
+   ]
+  },
+  {
+   "id": "F9",
+   "verdict": "confirmed",
+   "why": "See c15.",
+   "evidence_pmids": [
+    "19474240"
+   ]
+  },
+  {
+   "id": "blind-joint-pain",
+   "verdict": "confirmed",
+   "why": "6 trials, small, C. Gaps of 7.3 and 12.4 sit past the 5-point trivial line and average about 8.5, short of clearly passing 10, so 'small' holds.",
+   "evidence_pmids": [
+    "19474240",
+    "21708034",
+    "37447322"
+   ]
+  },
+  {
+   "id": "effect-physical-function",
+   "verdict": "confirmed",
+   "why": "Gaps of 6.9 and 14.6 average about 9.1, between the 5 and 10 lines, so 'small' holds. 5 trials, mixed, serious concerns: C.",
+   "evidence_pmids": [
+    "19474240",
+    "21708034"
+   ]
+  },
+  {
+   "id": "blind-muscle-damage",
+   "verdict": "refused",
+   "why": "4 trials and 'none', not 3 and 'too little research'. The thesis is a fourth placebo trial and found nothing. D either way.",
+   "evidence_pmids": [
+    "22525653",
+    "28736511",
+    "40757568"
+   ]
+  },
+  {
+   "id": "eye-pressure",
+   "verdict": "confirmed",
+   "why": "Opened the case report: every detail matches. One case is an unsettled signal, so Caution, with 0 controlled trials.",
+   "evidence_pmids": [
+    "26535174"
+   ]
+  },
+  {
+   "id": "upper-limit",
+   "verdict": "partly",
+   "why": "Not raised before: the 2025 Norwegian abstract also says a 2021 review set 0.2 g a day. Added to the safety text, because the suggested 1.5 to 3 g is well above it.",
+   "evidence_pmids": []
+  }
+ ]
 }
