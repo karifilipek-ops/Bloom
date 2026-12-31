@@ -944,3 +944,13 @@ body.hb-member .mb-tpl span:last-child { text-wrap: balance; line-height: 20px; 
 /* Habits' line icons follow their control's colour (a badge's category ink, a pressed check's white, the dark card's
    light ink), as they did before P12's shared svg.mb-lic rule set every inline line icon to Dusk Ink and display:block */
 body.habits svg.mb-lic { color: inherit; display: inline; }
+
+/* the main button: one key everywhere, the calculators' own (Starlight Lavender, a lavender edge, 12px corners, a 5px lip) */
+html body .mb-btn:not(.mb-ghost):not(.wt-btn-danger), html body .wt-ctabox .wt-cta { background: var(--mb-action, #bcb2f6); color: #1d1b2e; border: 1px solid #aa9ff0; border-radius: 12px; box-shadow: 0 5px 0 #8c80dc; min-height: 56px; font-size: 24px; letter-spacing: .06em; }
+html body .mb-btn:not(.mb-ghost):not(.wt-btn-danger):active, html body .mb-btn.mb-press:not(.mb-ghost):not(.wt-btn-danger), html body .wt-ctabox .wt-cta:active { transform: translateY(4px); box-shadow: 0 1px 0 #8c80dc; }
+@media (max-width: 360px) { html body .mb-btn:not(.mb-ghost):not(.wt-btn-danger) { font-size: 21px; letter-spacing: .04em; } }
+
+/* the logbook: one line a day (the pen keeps its 48px tap area); a note adds its own line */
+html body .mb-book td { padding: 1px 0; vertical-align: middle; line-height: 1.15; }
+html body .mb-book td small { margin: 0 0 6px; }
+html body .mb-book tr:has(small) td { padding-top: 7px; }

@@ -439,8 +439,12 @@ window.Bloom = (function () {
     if (under > 0) window.scrollBy({ top: under, behavior: window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     if (field) {
       field.classList.add("field-invalid");
-      var clear = function () { field.classList.remove("field-invalid"); box.hidden = true; input.removeEventListener("input", clear); };
-      input.addEventListener("input", clear);
+      var how = input.matches(".seg") ? "click" : "input";      // a choice is answered with a tap, a box by typing
+      var clear = function (e) {
+        if (how === "click" && !e.target.closest("button")) return;
+        field.classList.remove("field-invalid"); box.hidden = true; input.removeEventListener(how, clear);
+      };
+      input.addEventListener(how, clear);
     }
     return false;
   }

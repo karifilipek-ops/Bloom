@@ -10,7 +10,7 @@ const film = (p, act, look, ms) => p.evaluate(([act, look, ms]) => new Promise((
 (async () => {
   const browser = await chromium.launch();
   const open = async (calm, page = PAGE) => {
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 680 }, hasTouch: true, isMobile: true, reducedMotion: calm ? "reduce" : "no-preference" }), p = await ctx.newPage();
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 680 }, hasTouch: true, isMobile: true, reducedMotion: calm ? "reduce" : "no-preference" }), p = await ctx.newPage(); await ctx.addInitScript(require("./lib/choices.js").choices);
     await ctx.route("**/*", (r) => { const u = new URL(r.request().url()), f = path_.join(ROOT, path_.normalize(decodeURIComponent(u.pathname)), u.pathname.endsWith("/") ? "index.html" : ""); if (u.origin !== BASE || u.pathname.startsWith("/ingest")) return r.abort(); fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404, body: "" }); });
     p.on("pageerror", (e) => ok(false, page + ": " + e.message)); await p.goto(BASE + page); await p.waitForTimeout(1600); return p;
   };

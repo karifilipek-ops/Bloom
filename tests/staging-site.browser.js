@@ -149,8 +149,8 @@ const watchToasts = (p) => p.evaluate(() => {
     ok(stays, label + ": it stays hidden");
     const cls = await page.evaluate(() => document.documentElement.className);
     ok(!/\bmb-(on|pre)\b/.test(cls), label + ": <html> has neither mb-on nor mb-pre");
-    // the Calculators menu is only on pages without the sky (the calculators now have "Back to all tools"): use /privacy/
-    await page.goto(BASE + "/privacy/"); await sleep(600);
+    // the Calculators menu is only on pages without the sky (the calculators now have "Back to all tools"): use /workout-tracker/
+    await page.goto(BASE + "/workout-tracker/"); await sleep(600);
     await page.waitForFunction(() => window.BMAuth !== undefined, null, { timeout: 8000 }).catch(() => {});
     await sleep(500);
     await page.click(".nav-toggle").catch(() => {}); await sleep(300);
@@ -238,7 +238,7 @@ const watchToasts = (p) => p.evaluate(() => {
     await sleep(1500);
     const cls = await page.evaluate(() => document.documentElement.className);
     ok(/\bmb-on\b/.test(cls) && await page.isVisible("nav.mb-tabs"), "staging, a tab with a member shell: the tracker keeps the member chrome (" + cls + ")");
-    await page.goto(BASE + "/privacy/"); await sleep(600);
+    await page.goto(BASE + "/workout-tracker/"); await sleep(600);
     await page.waitForFunction(() => window.BMAuth !== undefined, null, { timeout: 8000 }).catch(() => {});
     await sleep(500);
     await page.click(".nav-toggle").catch(() => {}); await sleep(300);
@@ -250,7 +250,7 @@ const watchToasts = (p) => p.evaluate(() => {
     await page.waitForFunction(() => window.BMAuth !== undefined, null, { timeout: 8000 }).catch(() => {});
     await sleep(500);
     ok(await page.isVisible('a.tile[href="/trending-weight-tracker/"]'), "staging: the Trending Weight tile stays visible");
-    await page.goto(BASE + "/privacy/"); await sleep(600);
+    await page.goto(BASE + "/workout-tracker/"); await sleep(600);
     await page.waitForFunction(() => window.BMAuth !== undefined, null, { timeout: 8000 }).catch(() => {});
     await sleep(500);
     await page.click(".nav-toggle").catch(() => {}); await sleep(300);

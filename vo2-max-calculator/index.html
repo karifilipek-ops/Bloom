@@ -44,7 +44,7 @@
     </header>
     <p class="lede">Estimate how good your body is at using oxygen when things get uncomfortable.</p>
 
-    <form class="calc split" id="form" novalidate>
+    <form class="calc split form-left" id="form" novalidate>
       <section class="calc-sec" aria-labelledby="sec-1">
       <h2 id="sec-1">Your test</h2>
       <div class="field full" style="margin-bottom:16px">
@@ -67,8 +67,8 @@
       <div class="fields">
         <div class="field">
           <span class="label">Sex</span>
-          <div class="seg" data-name="sex">
-            <button data-value="m" aria-pressed="true">Male</button>
+          <div class="seg" id="sex" data-name="sex" data-unset>
+            <button data-value="m">Male</button>
             <button data-value="f">Female</button>
           </div>
         </div>
@@ -139,16 +139,15 @@
       <div class="results calc-sec" id="results" hidden aria-live="polite">
         <h2>Your results</h2>
         <div class="big main">
-          <div class="k">Estimated VO₂ max</div>
+          <div class="k">Estimated VO2 max</div>
           <div class="v"><span id="r-vo2"></span> <small>ml/kg/min</small></div>
           <div class="s" id="r-rating"></div>
         </div>
-        <div class="meter">
-          <div class="meter-track">
-            <span style="background:#ffffff"></span><span style="background:#e9e6f3"></span><span style="background:#c9c3e6"></span><span style="background:#b3a9d4"></span><span style="background:#9d91be"></span>
-            <i class="meter-pin" id="r-pin"></i>
-          </div>
-          <div class="meter-labels"><span>Poor</span><span>Fair</span><span>Good</span><span>Excellent</span><span>Superior</span></div>
+        <div class="v-scale" id="r-scale">
+          <div class="vs-track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b id="r-pin">You</b></div>
+          <div class="vs-at" id="r-at" aria-hidden="true"></div>
+          <div class="vs-names" aria-hidden="true"><span>Poor</span><span>Fair</span><span>Good</span><span>Excellent</span><span>Superior</span></div>
+          <p class="vs-next" id="r-next"></p>
         </div>
         <div class="stats">
           <div class="stat hl"><div class="k">Fitness age</div><div class="v" id="r-fitage"></div><div class="s" id="r-fitage-s"></div></div>
@@ -156,14 +155,14 @@
         </div>
         <p class="note" id="r-method"></p>
 
-        <h2>VO₂ max by age</h2>
+        <h2>VO2 max by age</h2>
         <div class="tbl-wrap">
           <table class="tbl">
             <thead><tr><th>Rating</th><th>20–29</th><th>30–39</th><th>40–49</th><th>50–59</th><th>60–69</th><th>70–79</th></tr></thead>
             <tbody id="r-norms"></tbody>
           </table>
         </div>
-        <p class="note">Minimum VO₂ max (ml/kg/min) for each rating. Superior = 95th percentile, Excellent = 80th, Good = 60th, Fair = 40th. Norms from the American College of Sports Medicine (ACSM), based on Cooper Institute data.</p>
+        <p class="note">Minimum VO2 max (ml/kg/min) for each rating. Superior = 95th percentile, Excellent = 80th, Good = 60th, Fair = 40th. Norms from the American College of Sports Medicine (ACSM), based on Cooper Institute data.</p>
         <a class="next-card" href="/1-rep-max-calculator/">
           <div class="next-k">Next up:</div>
           <span class="btn next-btn">Check my strength level &gt;</span>
@@ -178,7 +177,7 @@
         <summary>What is a good VO2 max?</summary>
         <div class="body">
           <p class="tldr"><span class="tldr-k">Short answer</span>It depends on your age and sex. For men in their 30s, about 44+ is good and 48+ is excellent. For women in their 30s, about 38+ is good and 42+ is excellent.</p>
-          <p>VO₂ max naturally drops with age, so “good” is a lower number at 60 than at 25. My calculator rates you against people your own age and sex, shows your percentile, and gives you a fitness age.</p>
+          <p>VO2 max naturally drops with age, so “good” is a lower number at 60 than at 25. My calculator rates you against people your own age and sex, shows your percentile, and gives you a fitness age.</p>
           <p>The full table by age is in your results above.</p>
         </div>
       </details>
@@ -210,7 +209,7 @@
         <summary>How accurate is Apple Watch VO2 max?</summary>
         <div class="body">
           <p class="tldr"><span class="tldr-k">Short answer</span>It's a reasonable estimate, but it can be off by several points for any one person.</p>
-          <p>Watches estimate VO₂ max from your heart rate and pace during outdoor walks or runs, not from measuring your oxygen directly. On average they land in the right ballpark, but an individual reading can be meaningfully high or low.</p>
+          <p>Watches estimate VO2 max from your heart rate and pace during outdoor walks or runs, not from measuring your oxygen directly. On average they land in the right ballpark, but an individual reading can be meaningfully high or low.</p>
           <p>Use the watch number for tracking trends over time. For a one-off check, a hard field test like the Cooper 12-minute run in my calculator is usually more accurate. Only a lab test measures it directly.</p>
         </div>
       </details>
@@ -229,7 +228,7 @@
           name: "Resting Heart Rate Test",
           about: "The quickest estimate: it only needs your resting pulse. It's the least accurate of the six, tends to flatter older or less active people, and works best for young, fit people.",
           how: ["Sit or lie down and relax for 5 minutes.", "Find your pulse on your wrist or neck.", "Count the beats for 15 seconds and enter that number."],
-          cite: "Uth et al. (2004): VO₂ max = 15.3 × max HR ÷ resting HR. Max HR is estimated with Tanaka et al. (2001): 208 − 0.7 × age, unless you enter your own."
+          cite: "Uth et al. (2004): VO2 max = 15.3 × max HR ÷ resting HR. Max HR is estimated with Tanaka et al. (2001): 208 − 0.7 × age, unless you enter your own."
         },
         walk1: {
           name: "Rockport 1-Mile Walk Test",
@@ -253,13 +252,13 @@
           name: "1.5-Mile Run Test",
           about: "A well-validated test for recreational runners and reasonably fit people, as long as you truly push the pace.",
           how: ["Warm up for a few minutes.", "Run (or run-walk) 1.5 miles as fast as you can, using a track or app to measure distance.", "Enter your finishing time."],
-          cite: "Standard 1.5-mile run equation: VO₂ max = 3.5 + 483 ÷ time (min)."
+          cite: "Standard 1.5-mile run equation: VO2 max = 3.5 + 483 ÷ time (min)."
         },
         cooper: {
           name: "Cooper 12-Minute Run Test",
           about: "One of the most accurate field tests, and also the hardest. Pace it so you're completely spent at 12 minutes.",
           how: ["Warm up for a few minutes.", "Run as far as you can in exactly 12 minutes, using a track or app to measure distance.", "Enter the distance."],
-          cite: "Cooper (1968): VO₂ max = (distance in meters − 504.9) ÷ 44.73."
+          cite: "Cooper (1968): VO2 max = (distance in meters − 504.9) ÷ 44.73."
         }
       };
 
@@ -295,7 +294,7 @@
         var m = method(), s = sex(), age = B.num("age"), metric = units() === "metric";
         var lb = metric ? B.num("weight") * B.LB_PER_KG : B.num("weight"), kg = lb / B.LB_PER_KG;
         var vo2, err = "";
-        if (!(age > 0)) err = "Please enter your age.";
+        if (!s) err = "Please pick male or female."; else if (!(age > 0)) err = "Please enter your age.";
 
         if (!err && m === "rest") {
           var rhr = B.num("rhr") * 4, mhr = B.num("mhr");
@@ -326,7 +325,7 @@
         // the first empty box the chosen test needs (max heart rate and seconds are optional)
         var firstEmpty = Array.prototype.filter.call(form.querySelectorAll(".field input[type=number]"), function (i) {
           return i.offsetParent && !i.value && i.id !== "mhr" && !/-sec$/.test(i.id); })[0];
-        if (!B.error(form, err, firstEmpty ? firstEmpty.id : null)) return;
+        if (!B.error(form, err, !s ? "sex" : firstEmpty ? firstEmpty.id : null)) return;
         if (!(vo2 > 5 && vo2 < 100)) { B.error(form, "That result doesn't look right. Double-check your numbers."); return; }
 
         // rating for this age/sex
@@ -351,10 +350,14 @@
         document.getElementById("r-vo2").textContent = vo2.toFixed(1);
         document.getElementById("r-rating").textContent = RATINGS[idx] + " for a " + (s === "m" ? "man" : "woman") + " aged " + (AGES[bi]) + "–" + (AGES[bi] + 9);
         var lo = [pts[0][0], band[3], band[2], band[1], band[0]][idx], hi = [band[3], band[2], band[1], band[0], band[0] * 1.12][idx];
-        document.getElementById("r-pin").style.left = ((idx + Math.max(0, Math.min(1, (vo2 - lo) / (hi - lo)))) / 5 * 100) + "%";
+        var at = (idx + Math.max(0, Math.min(1, (vo2 - lo) / (hi - lo)))) / 5;
+        document.getElementById("r-pin").style.left = Math.max(5, Math.min(95, at * 100)) + "%";
+        Array.prototype.forEach.call(document.querySelectorAll("#r-scale .vs-track i"), function (el, i) { el.style.setProperty("--fill", Math.max(0, Math.min(1, at * 5 - i))); });
+        document.getElementById("r-at").innerHTML = [3, 2, 1, 0].map(function (k, i) { return '<span style="left:' + (i + 1) * 20 + '%">' + band[k].toFixed(1) + "</span>"; }).join("");
+        document.getElementById("r-next").textContent = idx < 4 ? Math.max(.1, band[3 - idx] - vo2).toFixed(1) + " more to reach " + RATINGS[idx + 1] : "The top level for your age and sex";
         document.getElementById("r-fitage").textContent = fit;
         var diff = typeof fit === "number" ? fit - age : null;
-        document.getElementById("r-fitage-s").textContent = diff === null ? "Based on average VO₂ max by age" :
+        document.getElementById("r-fitage-s").textContent = diff === null ? "Based on average VO2 max by age" :
           (diff <= -1 ? Math.abs(diff) + " years younger than you" : diff >= 1 ? diff + " years older than you" : "Right on your real age");
         var pr = Math.round(pct), suf = (pr % 100 >= 11 && pr % 100 <= 13) ? "th" : ["th", "st", "nd", "rd"][pr % 10] || "th";
         document.getElementById("r-pct").textContent = pr + suf;

@@ -144,7 +144,7 @@ check("a suite whose BASE has no fallback to process.env.BASE fails",
   () => repoCopy(["tests/muscle-map.browser.js", sub("const BASE = process.env.BASE || 'http://localhost:8765';", "const BASE = 'http://localhost:8765';")]), oneCi,
   (r) => red(r, "FAIL tests/muscle-map.browser.js reads BASE", "FAIL tests/muscle-map.browser.js hard-codes no port"));
 check("a suite that opens a literal localhost:8765 URL fails",
-  () => repoCopy(["tests/accounts-switch.browser.js", sub('page.goto(BASE + "/privacy/"', 'page.goto("http://localhost:8765/privacy/"')]), oneCi,
+  () => repoCopy(["tests/accounts-switch.browser.js", sub('page.goto(BASE + "/workout-tracker/"', 'page.goto("http://localhost:8765/privacy/"')]), oneCi,
   (r) => red(r, "FAIL tests/accounts-switch.browser.js hard-codes no port"));
 check("a hard-coded port in a module the suites load (members-harness.js) fails",
   () => repoCopy(["tests/members-harness.js", (t) => t + '\nconst LEGACY = "http://127.0.0.1:8766/";\n']), oneCi,

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-31T15:30:00+00:00",
+  "generatedAt": "2026-12-31T17:01:26+00:00",
   "title": "Design System: Bodymath.io",
   "extensions": {
     "colorMeta": {
@@ -1094,9 +1094,9 @@
       }
     ],
     "verification": {
-      "date": "2026-12-11",
-      "fonts": "CDP getPlatformFontsForNode on TDEE, Protein, home, Supplement Check: all calculator text renders in VT323 or Jersey 10 webfonts, zero system fallback; Poppins 400 preloaded on calculators but no visible calculator text uses it.",
-      "accessibility": "axe-core 4 (WCAG 2.2 AA tags) at 390px on 5 pages: only color-contrast violations. Keyboard order logical; slider focus ring visible in Chromium; reduced motion stops all animation. Known gaps listed in DESIGN.md Accessibility."
+      "date": "2026-12-31",
+      "fonts": "CDP getPlatformFontsForNode on every calculator, home, member, legal and 404 pages: VT323 throughout, except Poppins on the legacy pages and system fallbacks for characters VT323 lacks (the VO2 subscript, the footer arrow, emoji).",
+      "accessibility": "axe-core 4 (WCAG 2.2 AA tags) at 390 and 1280px on 44 states: one violation, the home tagline on phones (4.04:1). Keyboard order logical; slider focus ring visible in Chromium; reduced motion stops all animation. Known gaps listed in DESIGN.md Accessibility."
     },
     "breakpoints": [
       {
@@ -1144,15 +1144,15 @@
       "refersTo": "input-field",
       "description": "White field with the unit pinned inside; lavender focus, red error.",
       "html": "<label class=\"ds-field\"><span class=\"ds-label\">Weight</span><span class=\"ds-unit-wrap\"><input class=\"ds-input\" type=\"number\" placeholder=\"e.g. 175\"><span class=\"ds-u\">lb</span></span></label>",
-      "css": ".ds-field { display: block; } .ds-label { display: block; text-align: center; font-family: \"Jersey 10\", \"VT323\", \"Courier New\", monospace; font-size: 19px; line-height: 24px; letter-spacing: .03em; color: #1d1b2e; margin: 0 0 10px; } .ds-unit-wrap { position: relative; display: block; } .ds-input { box-sizing: border-box; width: 100%; min-height: 48px; font-family: \"VT323\", \"Courier New\", monospace; font-size: 22px; line-height: 1.1; color: #1d1b2e; background: #fff; border: 1px solid #c9cad2; border-radius: 10px; padding: 11px 46px 11px 14px; -moz-appearance: textfield; } .ds-input::placeholder { color: #8d91ab; } .ds-input:hover { border-color: #b8b9c3; } .ds-input:focus, .ds-input:focus-visible { outline: 2px solid #aa9ff0; outline-offset: 0; border-color: #aa9ff0; } .ds-input:active { border-color: #aa9ff0; } .ds-u { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-family: \"VT323\", \"Courier New\", monospace; font-size: 19px; color: #6c7090; pointer-events: none; }"
+      "css": ".ds-field { display: block; } .ds-label { display: block; text-align: center; font-family: \"BM Pixel\", \"VT323\", \"Courier New\", monospace; font-size: 19px; line-height: 24px; letter-spacing: .03em; color: #1d1b2e; margin: 0 0 10px; } .ds-unit-wrap { position: relative; display: block; } .ds-input { box-sizing: border-box; width: 100%; min-height: 48px; font-family: \"VT323\", \"Courier New\", monospace; font-size: 22px; line-height: 1.1; color: #1d1b2e; background: #fff; border: 1px solid #c9cad2; border-radius: 10px; padding: 11px 46px 11px 14px; -moz-appearance: textfield; } .ds-input::placeholder { color: #8d91ab; } .ds-input:hover { border-color: #b8b9c3; } .ds-input:focus, .ds-input:focus-visible { outline: 2px solid #aa9ff0; outline-offset: 0; border-color: #aa9ff0; } .ds-input:active { border-color: #aa9ff0; } .ds-u { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-family: \"VT323\", \"Courier New\", monospace; font-size: 19px; color: #6c7090; pointer-events: none; }"
     },
     {
       "name": "Answer Card",
       "kind": "card",
       "refersTo": "answer-card",
-      "description": "The one main result: wash fill, 2px lavender edge, Jersey 10 number.",
+      "description": "The one main result: wash fill, 2px lavender edge, the number in VT323.",
       "html": "<div class=\"ds-answer\"><div class=\"ds-k\">Estimated TDEE</div><div class=\"ds-v\">2,126 <small>cal</small></div><p class=\"ds-s\">Your estimated maintenance calories per day</p></div>",
-      "css": ".ds-answer { text-align: center; background: #eeedfc; border: 2px solid #aa9ff0; border-radius: 14px; padding: 20px 16px; color: #1d1b2e; } .ds-k { font-family: \"Jersey 10\", \"VT323\", \"Courier New\", monospace; font-size: 17px; letter-spacing: .1em; text-transform: uppercase; } .ds-v { font-family: \"Jersey 10\", \"VT323\", \"Courier New\", monospace; font-size: clamp(56px, 15vw, 72px); line-height: 1.05; letter-spacing: .06em; } .ds-v small { font-size: .42em; letter-spacing: .15em; text-transform: uppercase; color: #6c7090; } .ds-s { margin: 6px 0 0; font-family: \"VT323\", \"Courier New\", monospace; font-size: 21px; line-height: 1.2; color: #4d5170; }"
+      "css": ".ds-answer { text-align: center; background: #eeedfc; border: 2px solid #aa9ff0; border-radius: 14px; padding: 20px 16px; color: #1d1b2e; } .ds-k { font-family: \"BM Pixel\", \"VT323\", \"Courier New\", monospace; font-size: 17px; letter-spacing: .1em; text-transform: uppercase; } .ds-v { font-family: \"BM Pixel\", \"VT323\", \"Courier New\", monospace; font-size: clamp(56px, 15vw, 72px); line-height: 1.05; letter-spacing: .06em; } .ds-v small { font-size: .42em; letter-spacing: .15em; text-transform: uppercase; color: #6c7090; } .ds-s { margin: 6px 0 0; font-family: \"VT323\", \"Courier New\", monospace; font-size: 21px; line-height: 1.2; color: #4d5170; }"
     },
     {
       "name": "Stat Card",
@@ -1160,7 +1160,7 @@
       "refersTo": "stat-card",
       "description": "Supporting numbers: flat white, thin border, two to a row.",
       "html": "<div class=\"ds-stats\"><div class=\"ds-stat\"><div class=\"ds-sk\">LBM</div><div class=\"ds-sv\">144 lbs</div><div class=\"ds-ss\">Lean body mass</div></div><div class=\"ds-stat\"><div class=\"ds-sk\">BMR</div><div class=\"ds-sv\">1,784 cal</div><div class=\"ds-ss\">Calories burned at complete rest</div></div></div>",
-      "css": ".ds-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .ds-stat { background: #fff; border: 1px solid #dcdde3; border-radius: 14px; padding: 12px; color: #1d1b2e; } .ds-sk { font-family: \"Jersey 10\", \"VT323\", \"Courier New\", monospace; font-size: 17px; letter-spacing: .1em; text-transform: uppercase; } .ds-sv { font-family: \"Jersey 10\", \"VT323\", \"Courier New\", monospace; font-size: 26px; line-height: 1.2; letter-spacing: .05em; text-transform: uppercase; } .ds-ss { font-family: \"VT323\", \"Courier New\", monospace; font-size: 17px; line-height: 1.2; color: #4d5170; }"
+      "css": ".ds-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .ds-stat { background: #fff; border: 1px solid #dcdde3; border-radius: 14px; padding: 12px; color: #1d1b2e; } .ds-sk { font-family: \"BM Pixel\", \"VT323\", \"Courier New\", monospace; font-size: 17px; letter-spacing: .1em; text-transform: uppercase; } .ds-sv { font-family: \"BM Pixel\", \"VT323\", \"Courier New\", monospace; font-size: 26px; line-height: 1.2; letter-spacing: .05em; text-transform: uppercase; } .ds-ss { font-family: \"VT323\", \"Courier New\", monospace; font-size: 17px; line-height: 1.2; color: #4d5170; }"
     },
     {
       "name": "Expandable Row",
@@ -1168,7 +1168,7 @@
       "refersTo": "",
       "description": "\"See what each part means\": white outlined row with a lavender +/- badge.",
       "html": "<details class=\"ds-more\"><summary>See what each part means</summary><p>BMR is what your body burns at complete rest.</p></details>",
-      "css": ".ds-more > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; min-height: 48px; box-sizing: border-box; padding: 12px 14px; font-family: \"VT323\", \"Courier New\", monospace; font-size: 21px; line-height: 1.2; color: #1d1b2e; background: #fff; border: 1px solid #c9cad2; border-radius: 12px; } .ds-more > summary::-webkit-details-marker { display: none; } .ds-more > summary::before { content: \"+\"; flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; font-family: \"Jersey 10\", \"VT323\", \"Courier New\", monospace; font-size: 20px; line-height: 1; color: #1d1b2e; background: #bcb2f6; border: 1px solid #aa9ff0; } .ds-more[open] > summary::before { content: \"\\2212\"; } .ds-more > summary:hover { border-color: #aeb3dc; } .ds-more > summary:focus-visible { outline: 2px solid #bcb2f6; outline-offset: 2px; } .ds-more > summary:active { background: #eeedfc; } .ds-more > p { font-family: \"VT323\", \"Courier New\", monospace; font-size: 21px; line-height: 1.3; color: #4d5170; margin: 16px 4px 0; }"
+      "css": ".ds-more > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; min-height: 48px; box-sizing: border-box; padding: 12px 14px; font-family: \"VT323\", \"Courier New\", monospace; font-size: 21px; line-height: 1.2; color: #1d1b2e; background: #fff; border: 1px solid #c9cad2; border-radius: 12px; } .ds-more > summary::-webkit-details-marker { display: none; } .ds-more > summary::before { content: \"+\"; flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; font-family: \"BM Pixel\", \"VT323\", \"Courier New\", monospace; font-size: 20px; line-height: 1; color: #1d1b2e; background: #bcb2f6; border: 1px solid #aa9ff0; } .ds-more[open] > summary::before { content: \"\\2212\"; } .ds-more > summary:hover { border-color: #aeb3dc; } .ds-more > summary:focus-visible { outline: 2px solid #bcb2f6; outline-offset: 2px; } .ds-more > summary:active { background: #eeedfc; } .ds-more > p { font-family: \"VT323\", \"Courier New\", monospace; font-size: 21px; line-height: 1.3; color: #4d5170; margin: 16px 4px 0; }"
     },
     {
       "name": "Back to All Tools",
@@ -1192,14 +1192,14 @@
       "refersTo": "form-error",
       "description": "Shown under Calculate when a field needs fixing; impossible to miss.",
       "html": "<p class=\"ds-err\" role=\"alert\">Enter your weight to calculate.</p>",
-      "css": ".ds-err { position: relative; margin: 16px 0 0; padding: 10px 12px 10px 40px; border-radius: 10px; font-family: \"VT323\", \"Courier New\", monospace; font-size: 20px; line-height: 1.15; color: #c42b3c; background: #fdecee; border: 2px solid #c42b3c; } .ds-err::before { content: \"!\"; position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-family: \"Jersey 10\", \"VT323\", \"Courier New\", monospace; font-size: 17px; line-height: 1; color: #fff; background: #c42b3c; }"
+      "css": ".ds-err { position: relative; margin: 16px 0 0; padding: 10px 12px 10px 40px; border-radius: 10px; font-family: \"VT323\", \"Courier New\", monospace; font-size: 20px; line-height: 1.15; color: #c42b3c; background: #fdecee; border: 2px solid #c42b3c; } .ds-err::before { content: \"!\"; position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-family: \"BM Pixel\", \"VT323\", \"Courier New\", monospace; font-size: 17px; line-height: 1; color: #fff; background: #c42b3c; }"
     }
   ],
   "narrative": {
     "northStar": "The Personal Stat Screen",
     "overview": "Bodymath is a premium fitness and nutrition platform inspired by RPG character progression, set in Bodymath's calm, lavender, pixel-art universe. Using it should feel like discovering, understanding and upgrading your own character in real life. Your TDEE, body fat, protein and 1RM are your stats. Tiny gets bigger as your training hours go up. The strength footer ranks up.\n\nThe interfaces are clean, sophisticated and science-driven, with subtle gaming influences, deliberate pixel-art details and a sense of discovery. Bodymath should feel like an exceptionally well-designed fitness and nutrition platform with gaming DNA, not a video game with fitness features. The game layer adds personality and never costs usability or makes the platform feel childish.\n\n**Retro, not arcade. Minimalist, not generic. Game-inspired, not cartoonish. Distinctive, not decorative.**\n\nThe existing aesthetic is the foundation, not the ceiling. This document records what is built, and it states which parts are permanent. New work should raise Bodymath's visual quality, originality, sophistication and usability, not just reproduce today's components. Bodymath's own identity takes precedence over generic recommendations from any design plugin.\n\n**Standing reference: Krillion.io** (inspected 2026-12-11). What to learn from it:\n- It sets everything in one pixel family (VT323, self-hosted, 11–34px) with deliberate tracking: about 0.06em on body text, about 0.14em on caps buttons, up to 0.3em on titles.\n- Its chrome is quiet and muted, so the illustrated pixel world carries the personality.\n- One scene leads each screen.\n\nWhat not to copy: its dark ocean palette, CRT scanlines, chromatic-aberration logo, sharp-cornered outlined boxes, and its 11–15px body sizes. Bodymath reads larger on purpose.",
     "keyCharacteristics": [
-      "Pixel type throughout (VT323 to read, Jersey 10 for numbers and labels), set large because pixel faces read small.",
+      "Pixel type throughout (VT323 for everything), set large because pixel faces read small.",
       "One sky, many islands: a fixed, animated pixel starfield with flat surfaces resting on it.",
       "Lavender means yours: your selection, your main action, your result.",
       "Tactile versus flat: a hard, blur-free lip marks what you press. Information stays clean and flat.",
@@ -1219,7 +1219,7 @@
       },
       {
         "name": "The Caps Mean Action Rule",
-        "body": "[Default] Wide-spaced caps are for things you press, for result keys and for FAQ questions. Labels, headings and body stay in sentence case. This deliberately overrides generic advice against all-caps labels. One exception, drawn by Tony (29 Dec 2026): the rank tool's entry form, whose toggles and button are in sentence case. Don't copy it elsewhere without asking him.",
+        "body": "[Default] Wide-spaced caps are for things you press and for result keys. FAQ questions, labels, headings and body stay in sentence case. This deliberately overrides generic advice against all-caps labels. One exception, drawn by Tony (29 Dec 2026): the rank tool's entry form, whose toggles and button are in sentence case. Don't copy it elsewhere without asking him.",
         "section": "typography"
       },
       {
@@ -1239,7 +1239,7 @@
       "**Do** keep Starlight Lavender (#bcb2f6) for selection, the main action and the answer.",
       "**Do** set words in Midnight Ink (#1d1b2e) or Dusk Ink (#4d5170). Use Haze (#6c7090) only on Paper or Island.",
       "**Do** give a solid lip only to pressables, and keep information flat.",
-      "**Do** keep the approved calculator typography (VT323 / Jersey 10 at the sizes above). Fix readability with size, spacing and contrast.",
+      "**Do** keep the approved calculator typography (VT323 at the sizes above). Fix readability with size, spacing and contrast.",
       "**Do** choose the layout that fits the feature, mobile-first, with 48px tap targets.",
       "**Do** keep pixel art simple, on one grid per family, at whole-pixel scale.",
       "**Do** introduce a secondary color only with a named job, a token, and passing contrast.",

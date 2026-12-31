@@ -18,8 +18,8 @@ const PAGES = {
 };
 (async () => {
   const browser = await chromium.launch();
-  const open = async (dir, width, base = BASE) => {
-    const ctx = await browser.newContext({ viewport: { width: width || 390, height: 844 }, reducedMotion: "reduce" }), p = await ctx.newPage();
+  const open = async (dir, width, base = BASE, asks = false) => {      // asks: leave the unanswered questions unanswered
+    const ctx = await browser.newContext({ viewport: { width: width || 390, height: 844 }, reducedMotion: "reduce" }), p = await ctx.newPage(); if (!asks) await ctx.addInitScript(require("./lib/choices.js").choices);
     await ctx.route("**/*", async (r) => { const u = new URL(r.request().url()), f = path_.join(ROOT, path_.normalize(decodeURIComponent(u.pathname)), u.pathname.endsWith("/") ? "index.html" : ""); if (u.origin !== base || u.pathname.startsWith("/ingest")) return r.abort();
       // Off the public hosts the launch branch turns accounts on only where /api/habits/env names a (staging) project;
       // nothing answers for it here (every request off this origin is refused), so only the page's own code runs.
@@ -147,6 +147,18 @@ const PAGES = {
       eq(await p.evaluate(() => [...document.querySelectorAll("#lvl-rungs li")].filter((l) => { if (l.children.length < 2) return false; const w = (e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }; return w(l.lastChild).left - w(l.firstChild).right < 6; }).map((l) => l.textContent)), [], "strength: a level's name and weight never touch, in kg");
       await p.context().close();
     },
+    async "Nothing is answered for the visitor: each choice starts empty and is asked for in turn"() {
+      const ASK = { sex: "Please pick male or female.", hours: "Please pick your weekly workout hours.", age: "Please pick your age range.", goal: "Please pick your goal." };
+      for (const [dir, names, typed] of [["protein-calculator-1", ["sex", "hours", "age", "goal"], { weight: "180" }], ["calorie-calculator-tdee", ["sex", "hours"], { weight: "180" }],
+        ["vo2-max-calculator", ["sex"], { age: "30", rhr: "17" }], ["how-long-should-i-diet-calculator", ["sex"], { weight: "200", goal: "15" }], ["muscle-gain-potential-calculator", ["sex"], PAGES["muscle-gain-potential-calculator"].fill]]) {
+        const p = await open(dir, 390, BASE, true), seg = (n) => `#form .seg[data-name="${n}"]`;
+        for (const n of names) eq(await p.locator(seg(n) + ' button[aria-pressed="true"]').count(), 0, `${dir}: ${n} starts empty`);
+        await fill(p, typed); if (dir.startsWith("muscle")) { await slide(p, "bf", "20"); await pick(p, "years", "0"); }
+        for (const n of names) { await go(p); const t = await p.innerText("#form"); ok(t.includes(ASK[n]) && !await shown(p), `${dir}: without ${n} it asks for it and gives no result`); await p.click(seg(n) + " button >> nth=0");
+          eq(await p.evaluate(() => [document.querySelectorAll("#form .field-invalid").length, [...document.querySelectorAll("#form .form-error")].filter((e) => e.offsetParent).length]), [0, 0], `${dir}: picking ${n} clears its mark and message`); }
+        await go(p); ok(await shown(p), `${dir}: with everything picked it answers`); await p.context().close();
+      }
+    },
     async "TDEE adds up: BMR + steps + workouts + food"() {
       const p = await open("calorie-calculator-tdee"), n = (id) => p.evaluate((i) => parseInt(document.getElementById(i).textContent.replace(/[^\d]/g, ""), 10), id);
       // [sex, lb, body fat, steps, hours]: worked out here from the formula on its own, everyday movement being 15% of BMR and digesting food 10% of the total.
@@ -177,7 +189,7 @@ const PAGES = {
       }));
     },
     async "Back between calculators: never two pages of text at once"() {
-      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }), p = await ctx.newPage();
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }), p = await ctx.newPage(); await ctx.addInitScript(require("./lib/choices.js").choices);
       await ctx.route("**/*", async (r) => { const u = new URL(r.request().url()), f = path_.join(ROOT, path_.normalize(decodeURIComponent(u.pathname)), u.pathname.endsWith("/") ? "index.html" : ""); if (u.origin !== BASE || u.pathname.startsWith("/ingest")) return r.abort(); await (fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404, body: "" })).catch(() => {}); });
       await p.addInitScript(() => addEventListener("pagereveal", (e) => { if (!e.viewTransition) return; const t = window.__seen = { over: [], done: false };
         const look = () => { const old = document.getAnimations().find((a) => a.effect && /view-transition-old\(page-/.test(a.effect.pseudoElement || "")); if (old && old.playState === "running" && old.effect.getComputedTiming().progress < 0.8) [...document.querySelectorAll("main.wrap > *:not(.hero)")].forEach((n) => { if (+getComputedStyle(n).opacity > 0.15) t.over.push(n.className); }); };

@@ -595,7 +595,7 @@
     var nv = rest("navtab");
     if (nv) play("navtab", function (r) {
       var gap = nv.top - (r.mark.top + r.mark.height);
-      var menu = r.nav * M.smooth((gap - 2) / 4);
+      var menu = r.nav * (look ? 1 : M.smooth((gap - 2) / 4));      // the Index's sits beside the wordmark, which never crosses it
       return { transform: tr(nv.left, nv.top + 4 * (1 - menu)), opacity: String(menu) };
     });
     // the calculator's header (icon, title, description): tucked behind the surface and revealed by its rising top

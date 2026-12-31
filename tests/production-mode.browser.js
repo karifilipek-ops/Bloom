@@ -67,6 +67,7 @@ async function setup(b, seed, o) {
     }
     route.fulfill({ response: res });
   });
+  await ctx.addInitScript(require("./lib/choices.js").choices);
   await ctx.addInitScript(({ s, key, signedIn }) => {
     if (location.hostname !== "www.bodymath.io") return;
     window.__BM_ANALYTICS_TEST = true;

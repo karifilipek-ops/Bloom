@@ -84,13 +84,13 @@ typography:
     lineHeight: 1.1
     letterSpacing: "0"
   answer:
-    fontFamily: "Jersey 10, VT323, Courier New, monospace"
+    fontFamily: "BM Pixel, VT323, Courier New, monospace"
     fontSize: "72px"
     fontWeight: 400
     lineHeight: 1.05
     letterSpacing: "0.06em"
   stat-value:
-    fontFamily: "Jersey 10, VT323, Courier New, monospace"
+    fontFamily: "BM Pixel, VT323, Courier New, monospace"
     fontSize: "26px"
     fontWeight: 400
     lineHeight: 1.2
@@ -102,13 +102,13 @@ typography:
     lineHeight: 1.3
     letterSpacing: "0"
   label:
-    fontFamily: "Jersey 10, VT323, Courier New, monospace"
+    fontFamily: "BM Pixel, VT323, Courier New, monospace"
     fontSize: "19px"
     fontWeight: 400
     lineHeight: "24px"
     letterSpacing: "0.03em"
   label-caps:
-    fontFamily: "Jersey 10, VT323, Courier New, monospace"
+    fontFamily: "BM Pixel, VT323, Courier New, monospace"
     fontSize: "17px"
     fontWeight: 400
     lineHeight: 1.2
@@ -271,7 +271,7 @@ Each rule below carries one of four tags.
 The frontmatter tokens are the values in use today. For existing surfaces they are binding. For new work they are the default palette and scale. New tokens are added to the frontmatter when they ship, following the rules below.
 
 **Key Characteristics:**
-- Pixel type throughout (VT323 to read, Jersey 10 for numbers and labels), set large because pixel faces read small.
+- Pixel type throughout (VT323 for everything), set large because pixel faces read small.
 - One sky, many islands: a fixed, animated pixel starfield with flat surfaces resting on it.
 - Lavender means yours: your selection, your main action, your result.
 - Tactile versus flat: a hard, blur-free lip marks what you press. Information stays clean and flat.
@@ -326,11 +326,13 @@ A cool, low-contrast daylight palette: periwinkle sky, near-white surfaces, one 
 
 ## Typography
 
-### Verified rendering (2026-12-11)
-Checked in Chromium through DevTools (`CSS.getPlatformFontsForNode`) on the TDEE, Protein, home and Supplement Check pages:
-- Every calculator element renders in the real **VT323** or **Jersey 10** webfont, with no system fallback glyphs. Both fonts are self-hosted WOFF2 in `assets/fonts/`, preloaded, and use `font-display: block`. The page holds until the fonts are ready (1.5s at most).
-- The fallback stacks are VT323 → Courier New → monospace and Jersey 10 → VT323.
-- Calculators and the home page render no visible text in Poppins. It appears only on Supplement Check hints and results, the privacy page and the Google sign-in button.
+### Verified rendering (2026-12-31)
+**VT323 is the site's only typeface.** Jersey 10 was retired in December 2026. `assets/css/fonts.css` serves VT323 under three names, all self-hosted WOFF2 with `font-display: block`:
+- **`VT323`**: the site's cut (0.06em spacing built in), drawn at 86% of the size asked for. So 21px text has letters about 18px tall: judge line spacing on the drawn letters, not on the CSS number.
+- **`BM Pixel`**: the same file at 96%, for the roles Jersey 10 used to fill (numbers, labels, section headings, buttons).
+- **`VT323 Native`**: the original VT323 at full size, for the wordmark, the member pages, the Supplement Research Index and the fiber food list.
+
+Checked in Chromium through DevTools on every calculator, the home, member, legal and 404 pages and the Supplement Index: text renders in VT323 apart from Poppins on the pages listed under Families, and a few characters VT323 doesn't have, which fall back to a system face: the subscript in "VO₂", the footer's "↗", and emoji. Write "VO2" in new copy.
 
 ### Principles
 - **[Principle] The calculator typography is the approved reference.** That means the TDEE results (answer number, stat values), section headings and supporting text. Preserve how it looks.
@@ -339,9 +341,9 @@ Checked in Chromium through DevTools (`CSS.getPlatformFontsForNode`) on the TDEE
 - **[Principle] Bodymath reads larger than its references.** Pixel faces read small, so body text sits at 21px, not Krillion's 17px or a web-default 16px. Never take sizes down to match a reference.
 
 ### Families
-- **VT323** (reading and headings): [Principle] a thin terminal pixel face for titles, body, inputs, buttons and FAQ text.
-- **Jersey 10** (numbers and labels): [Principle] a heavier pixel face for the answer number, stat values, field labels, result keys and the "Built by Tony" credit. Use it for numbers and labels. Don't use it for headlines or running text, where it tips into arcade.
-- **Poppins**: [Legacy] it remains the `body` default family in `site.css`. It is still preloaded on calculator pages even though no visible calculator text uses it (about 8KB), and it is still used on the surfaces listed above. Never use it in new work. Replacing it on those surfaces needs approval.
+- **VT323**: [Principle] the only face, for reading, headings, numbers, labels, inputs and buttons. Hierarchy comes from size, spacing, case and the hard lilac shadow, never from a second family.
+- **BM Pixel** (`--pixel`): [Default] VT323 drawn a step larger, for numbers, field labels, result keys and the "Built by Tony" credit. A size role, not a second font.
+- **Poppins**: [Legacy] it remains the `body` default family in `site.css`, and shows on Supplement Check, one line on Profile, parts of the Workout tracker and the Google sign-in button (Google's own brand rule). Never use it in new work. Replacing it on those surfaces needs approval.
 
 The odd sizes in the scale (16.667px, 33.333px, 41.667px) are the project's own tokens (`--fs-xs`, `--fs-xl`). [Default] Copy them exactly. Don't round them.
 
@@ -350,18 +352,18 @@ The odd sizes in the scale (16.667px, 33.333px, 41.667px) are the project's own 
 - **Page Title** (VT323, 34px): [Calculator] centred under the calculator's icon.
 - **Section Title** (VT323, 34px; 32px on phones): [Calculator] "Your body", "Your results", left-aligned in each section.
 - **Title** (VT323, 28px, line-height 1.1): [Default] sub-heads.
-- **Answer** (Jersey 10, `clamp(56px, 15vw, 72px)`, tracking 0.06em): [Default] the one main number on a screen. Nothing else is this big.
-- **Stat Value** (Jersey 10, 26px, tracking 0.05em): [Default] supporting numbers.
+- **Answer** (BM Pixel, `clamp(56px, 15vw, 72px)`, tracking 0.06em): [Default] the one main number on a screen. Nothing else is this big.
+- **Stat Value** (BM Pixel, 26px, tracking 0.05em): [Default] supporting numbers.
 - **Body** (VT323, 21px, line-height 1.3): [Default] descriptions and answers, in Dusk Ink.
-- **Label** (Jersey 10, 19px, sentence case, tracking 0.03em): [Default] field labels (centred on calculators).
-- **Label Caps** (Jersey 10, 17px, caps, tracking 0.1em): [Default] result keys like "ESTIMATED TDEE".
+- **Label** (BM Pixel, 19px, sentence case, tracking 0.03em): [Default] field labels, left-aligned with their control (Tony, 31 Dec 2026).
+- **Label Caps** (BM Pixel, 17px, caps, tracking 0.1em): [Default] result keys like "ESTIMATED TDEE".
 - **Button / Control** (VT323, 26px / 20px, caps, tracking 0.14em; 0.06em on phones): [Default] buttons, tabs, toggles, the nav tab. The tracking matches Krillion's.
-- **Question** (VT323, 21px, caps, tracking 0.06em): [Calculator] FAQ and "How this is calculated" rows.
+- **Question** (VT323, 23px, sentence case, tracking 0.01em): [Calculator] FAQ and "How this is calculated" rows.
 - **Input** (VT323, 22px; 24px on phones): [Default] typed values, with the unit in Haze inside the field.
 
 ### Named Rules
 
-**The Caps Mean Action Rule.** [Default] Wide-spaced caps are for things you press, for result keys and for FAQ questions. Labels, headings and body stay in sentence case. This deliberately overrides generic advice against all-caps labels. One exception, drawn by Tony (29 Dec 2026): the rank tool's entry form, whose toggles and button are in sentence case. Don't copy it elsewhere without asking him.
+**The Caps Mean Action Rule.** [Default] Wide-spaced caps are for things you press and for result keys. FAQ questions, labels, headings and body stay in sentence case. This deliberately overrides generic advice against all-caps labels. One exception, drawn by Tony (29 Dec 2026): the rank tool's entry form, whose toggles and button are in sentence case. Don't copy it elsewhere without asking him.
 
 ## Layout
 
@@ -369,7 +371,7 @@ The odd sizes in the scale (16.667px, 33.333px, 41.667px) are the project's own 
 - **[Principle] Group with space and type before boxes.** Don't chop content into a repetitive grid of rounded cards. A surface earns its border by holding something the visitor acts on, or a distinct unit of information.
 - **[Default] Phones (≤560px):** one 8 / 16 / 24px spacing scale, 36px between major sections. Every tap target is at least 48px, which is a house standard stricter than WCAG's 24px. Small phones (≤380px) step type down so labels stay on one line.
 - **[Calculator] The column:** `.wrap` is 820px max with 16px side padding. The home page column is 480px with a 34px gap. The header, icon and title are centred.
-- **[Calculator] Sections:** a vertical stack of separate sections ("Your body", "Your activity", "Your results"). Fields sit two-up on wide screens and one column on phones. About 10px from label to control, 24px between fields.
+- **[Calculator] Sections:** a vertical stack of separate sections ("Your body", "Your activity", "Your results"). Fields sit two-up on wide screens and one column on phones. About 10px from label to control, 24px between fields. From 700px up, a question with a single control sits in a 440px column in the middle, as wide as Calculate, with its label on the column's left edge; where questions sit two to a row it takes one of the two columns.
 - **[Calculator] Order:** inputs → results (answer first) → follow-up targets → "Next up" → learn section → FAQ → footer scene.
 - **[Default] The footer** reserves 96px of bottom padding for the sky's planet curve. On member screens it ends 24px above the tab bar instead, and always starts below the first view.
 
@@ -398,7 +400,7 @@ Depth comes from flat tonal layering (sky → island → paper) plus one kind of
 
 - **[Default] Rounded rectangles, radius stepping down as things nest:** island 18px → section 16px → card 14px → buttons, toggles and tiles 12px → inputs and nav tab 10px → tabs, slider handle and badges 8px → small tags 6px. Slider tracks are the only full pills. The signed-in avatar is the only circle. Vary radius with hierarchy, not one radius on everything. A new pattern may use a different form language when it has a reason.
 - **[Default] Pixel geometry for detail:** 7px square bullets with a 2px offset, the 10px section marker, and pixel checks, arrows and the ✦ logo drawn as `crispEdges` SVG on a small grid.
-- **[Calculator] Dividers:** 2px FAQ Divider between FAQ and method rows. Elsewhere, 1px hairlines. [Legacy] Dashed dividers belong to the older island style.
+- **[Calculator] Dividers:** 1px hairlines, FAQ and method rows included (#b9b6cc there). [Legacy] Dashed dividers belong to the older island style.
 
 ### Pixel art and iconography
 - **[Principle] Simple beats detailed:** clean silhouettes, minimal shading and a restrained palette. Every graphic must stay recognisable at its smallest size.
@@ -416,7 +418,7 @@ Depth comes from flat tonal layering (sky → island → paper) plus one kind of
 - **Primary (Calculate, Save):** [Default] Starlight Lavender with a Starlight Edge border, Midnight Ink caps (VT323 26px, tracking 0.14em), 12px radius, padding 11px 30px 10px, and the button lip.
   - Hover: `brightness(1.03)`.
   - Active: drops 3px onto a 1px lip.
-  - [Calculator] The button that ends a calculator form (Calculate) or a step inside a result (See my level) is the finish line: centred, up to 440px wide, 62px tall, 30px type and a 6px lip (pressed: drops 5px onto a 1px lip). On phones it runs full width at 58px tall (24px type on small phones).
+  - [Calculator] The button that ends a calculator form (Calculate) or a step inside a result (See my level) is the finish line: centred, up to 440px wide, full width on phones, at least 56px tall, 12px corners and a 5px lip (pressed: drops 4px onto a 1px lip). Save, the weigh-in buttons and "Start tracking free" are the same key: one main button everywhere (Tony, 31 Dec 2026).
 - **Small (Next up, Learn):** [Default] the same key cap at 20px, padding 8px 18px 7px.
 - **Sign in:** [Default] a small white key with a tab lip, centred in the footer under Tiny's lockup and above the legal links. It opens the sign-in sheet (Google and email), which slides up from the bottom of the screen, or to the middle of a wide one. Signed in, it is a 38px lavender circle top-right.
 
@@ -439,19 +441,22 @@ Depth comes from flat tonal layering (sky → island → paper) plus one kind of
 
 ### Results and information
 - **Answer card:** [Default] one per result. Nebula Wash, 2px Starlight Edge border, 14px radius. Label Caps key, then the Answer number, then one line of Dusk Ink.
-- **Stat card:** [Default] white, 1px border, 14px radius, flat, two to a row.
+- **Stat strip:** [Default] the figures under an answer share one white strip, 1px border, 14px radius, flat, a column each with a hairline between. Never separate boxes.
+- **VO2 scale:** [Calculator] five levels that fill up to the visitor in Accent Lip, a Midnight Ink "You" flag, the number each level starts at under the bar, and one line saying how far the next level is.
+- **Diet chart:** [Calculator] weight against weeks, from today to the goal, with the fast and slow finish marked by date. It draws itself once; reduced motion shows it finished.
 - **Section:** [Calculator] Island fill, 1px Quiet Edge, 16px radius, 24px 20px padding, flat.
 - **Next up card:** [Calculator] a flat white card holding only the label "Next up:" and one small button that names what you get ("Get my protein target"). No heading or description (Tony, Dec 23). [Legacy] On the home-style island it is a lavender tile with a lip.
+- **Unanswered questions:** [Calculator] sex, workout hours, age range and goal start empty (`data-unset`). Calculate asks for the first one missing, top to bottom, with the form error.
 - **Old answers:** [Calculator] changing any answer, the units included, hides the results until the button is pressed again. Switching units converts the numbers already typed; switching straight back restores them exactly. `calc.js` does both.
 - **Coming back:** [Calculator] Back, Forward or a refresh brings back every answer and the result, at once and where the visitor was. `calc.js` does it. Fiber stores nothing, so it starts over.
 - **Body fat slider:** [Calculator] starts at 20% for men and 28% for women, follows a change of sex, and stays put once it's set. `calc.js` does it.
 - **A choice that doesn't fit them:** [Calculator] grey (40% opacity) and not tappable, with one centered Haze line under the group saying which and why. See TDEE's pace buttons: a pace below BMR. Never grey out every choice: the gentlest stays and stops at the limit, and the line says so.
 - **Info popover:** [Default] a "?" badge opens a Midnight Ink bubble.
 - **Expandable row:** [Default] white, outlined, 48px tall, with a lavender `+` / `−` badge on the left.
-- **FAQ:** [Calculator] a flat accordion with 2px dividers and caps questions.
+- **FAQ:** [Calculator] a flat accordion with 1px dividers and sentence-case questions; the open one turns violet (#5a4aa8).
 
 ### Navigation
-- **Header:** [Default] the wordmark, centred, linking home, with a "Back to all tools" button under it (white, 10px radius, 3px lip, a line arrow ← in violet, VT323 sentence case at the secondary-action size, 40px tall with a 48px tap area). It stays narrower than the wordmark so it reads as a step below it. The bottom-of-page "Back to all tools" on the Coming soon and Supplement Research Index pages keeps the larger 49px size and uses the same arrow. It replaced the old "calculators" menu tab in Dec 2026; the home page lists every tool. Pages without the sky still use the old menu bar.
+- **Header:** [Default] the wordmark, centred, linking home, with a "Back to all tools" button under it (white, 10px radius, 3px lip, a line arrow ← in violet, VT323 sentence case at the secondary-action size, 40px tall with a 48px tap area). It stays narrower than the wordmark so it reads as a step below it. On the Supplement Research Index's list it sits at the left of the header: an arrow on phones, the full button from 860px. The bottom-of-page "Back to all tools" on the Coming soon and Supplement Research Index pages keeps the larger 49px size and uses the same arrow. It replaced the old "calculators" menu tab in Dec 2026; the home page lists every tool. Pages without the sky still use the old menu bar.
 - **Home sections:** [Default] (Tony, 29 Dec 2026) the home page has no header bar, because the tools are the navigation. One panel holds every tool in view, with no tabs or filter: Nutrition, Training, then Coming soon. Each section has its name in VT323 caps (22px), a 1px rule and a small square marker, then its tiles two to a row, 30px between sections. A tile left alone in the last row spans it. Future app-like areas may need persistent navigation (see Layout).
 - **Member tab bar:** [Default] the members' persistent navigation (Profile, Weight, Habits, Calculators): a white bar fixed to the bottom, opaque down through the home indicator (every member page is `viewport-fit=cover`), four equal cells, each the whole tap target (at least 48px). Each cell is a glyph from the tool icon family (26px box, Dusk Ink: Weight and Habits are `weight.svg` and `habit.svg`; Profile and Calculators are drawn in the same box, stroke and caps) over a 17px VT323 label. The selected tab has a 56 × 32 Starlight Lavender indicator with a 1.5px Midnight Ink edge behind its glyph (so it never relies on colour alone) and a Midnight Ink label; the others are Dusk Ink. A tap answers at once in the label; the indicator travels with the screens as one motion, never ahead of them (380ms, `cubic-bezier(.4, 0, .2, 1)`, transforms only, behind the glyphs). The slide sets off only once the new page has finished drawing itself (it stands at its start until then), and anything that redraws the page from its data waits for it to land: on an iPhone a slide that starts sooner shows up half way across. The new screen comes from the side its tab is on and pushes the old one out edge to edge, so the two are never on top of each other; from 720px wide the old one clears first and the new one settles in from 56px. The bar, the wordmark and the sky stay still (on a scrolled page the header travels with its page). The home tile, the wordmark, Back and Forward run the same trip, Back in reverse. The Profile ↔ Weight card grow plays only from the card's own link and Back from it. With reduced motion the indicator jumps and the swap is instant.
 - **Member night panels (Profile and Weight):** [Default] what a member reads about themself sits on one dark panel (`.mb-night`, and Your stats' `.pf-statlist`; Tony, 2026-12-31): #1d1b2e with a 2px edge of the same, 17px corners, the 6px lavender lip and `sky.js`'s stars. White for values, #e3defa for a sentence, #cfc8f5 for labels, units and dates, `rgba(255, 255, 255, .18)` for the rules between rows, #bcb2f6 for lines, marks and the focus ring, #ff9385 for a trend going the wrong way. On Profile that is Weight trend, Current goals and Your stats; on Weight it is Next milestone and Predictions, while the trend chart above them stays a white card. No text on them is under 17px. On Profile every title stands outside its panel, 12px above it and at least 28px below the block before, with its link at the right end of the same line.
@@ -507,7 +512,7 @@ Depth comes from flat tonal layering (sky → island → paper) plus one kind of
 - **Do** keep Starlight Lavender (#bcb2f6) for selection, the main action and the answer.
 - **Do** set words in Midnight Ink (#1d1b2e) or Dusk Ink (#4d5170). Use Haze (#6c7090) only on Paper or Island.
 - **Do** give a solid lip only to pressables, and keep information flat.
-- **Do** keep the approved calculator typography (VT323 / Jersey 10 at the sizes above). Fix readability with size, spacing and contrast.
+- **Do** keep the approved calculator typography (VT323 at the sizes above). Fix readability with size, spacing and contrast.
 - **Do** choose the layout that fits the feature, mobile-first, with 48px tap targets.
 - **Do** keep pixel art simple, on one grid per family, at whole-pixel scale.
 - **Do** introduce a secondary color only with a named job, a token, and passing contrast.

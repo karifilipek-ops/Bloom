@@ -10,7 +10,7 @@ const RANK = "/where-do-you-rank/";
 const sleep = (p, ms) => p.waitForTimeout(ms);
 const openHome = async (p, path) => { await p.goto(BASE + "/"); await sleep(p, 2500); await p.locator(`main.home > .panel a[href="${path}"]`).scrollIntoViewIfNeeded(); await sleep(p, 300); };
 const openTool = async (p) => { await p.goto(BASE + RANK); await sleep(p, 2600); };
-const goHome = (p) => p.locator(".site-header a.alltools:not([hidden])").evaluate((n) => n.click());      // (on the Supplement Research Index it only shows for a keyboard)
+const goHome = (p) => p.locator(".site-header a.alltools:not([hidden])").evaluate((n) => n.click());      // (on a supplement in the Research Index it only shows for a keyboard)
 const SX = "/supplement-research-index/", openIndex = async (p) => { await p.goto(BASE + SX); await sleep(p, 2600); }, openOne = async (p) => { await openIndex(p); await p.click('#sx-dir [data-do="open:creatine"]'); await sleep(p, 2200); };
 const openForm = async (p, id = "squat", cat = "strength") => { await openTool(p); if (cat !== "strength") { await p.click("#rk-tab-" + cat); await sleep(p, 500); } await p.click(`[data-test=${id}]`); await sleep(p, 700); };
 // A lift's weight and reps are the ruler and the stepper (dial.js): the exact weight is typed on its number.
@@ -129,6 +129,7 @@ const scene = (n) => { const m = n.match(/^(trip|back|direct|fwd):(\/.*)$/); if 
     const s = scene(name), ctx = await browser.newContext({ viewport: s.size ? { width: s.size[0], height: s.size[1] } : { width: WIDTH, height: WIDTH > 700 ? 900 : 844 }, isMobile: WIDTH < 500, hasTouch: WIDTH < 500, reducedMotion: process.env.CALM ? "reduce" : "no-preference" }), p = await ctx.newPage(); p.on("pageerror", (e) => console.log(name, "ERROR", e.message));
     if (process.env.PUBLIC) await ctx.route(LIVE + "/**", async (r) => { const u = new URL(r.request().url()); await r.fulfill({ response: await r.fetch({ url: LOCAL + u.pathname + u.search }) }).catch(() => {}); });
     await p.route(/supabase|ingest/, (r) => r.abort());
+    await ctx.addInitScript(require("../../tests/lib/choices.js").choices);      // the calculators open with nothing chosen: Calculate needs an answer to each
     await s.before(p);
     const cdp = await ctx.newCDPSession(p), shots = [];
     cdp.on("Page.screencastFrame", (f) => { shots.push({ t: f.metadata.timestamp, d: f.data }); cdp.send("Page.screencastFrameAck", { sessionId: f.sessionId }).catch(() => {}); });

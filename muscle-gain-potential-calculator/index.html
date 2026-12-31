@@ -45,7 +45,7 @@
     </header>
     <p class="lede">See how much muscle you can build naturally, and how close you are.</p>
 
-    <form class="calc split" id="form" novalidate>
+    <form class="calc split form-left" id="form" novalidate>
       <section class="calc-sec" aria-labelledby="sec-1">
       <h2 id="sec-1">Your body</h2>
       <div class="fields">
@@ -53,9 +53,9 @@
           <div class="unit-row solo"><span class="label" id="units-l">Units</span><div class="seg seg-tab" data-name="units" data-remember role="group" aria-labelledby="units-l"><button data-value="imperial" aria-pressed="true">lb / in</button><button data-value="metric">kg / cm</button></div></div>
         </div>
         <div class="field">
-          <span class="label">Gender</span>
-          <div class="seg" data-name="sex">
-            <button data-value="m" aria-pressed="true">Male</button>
+          <span class="label">Sex</span>
+          <div class="seg" id="sex" data-name="sex" data-unset>
+            <button data-value="m">Male</button>
             <button data-value="f">Female</button>
           </div>
         </div>
@@ -227,7 +227,7 @@
       var sex = B.seg("sex", function (v) {
         var low = document.getElementById("bf"), least = v === "f" ? 8 : 4;      // the slider only offers what the calculator accepts
         low.min = least; document.getElementById("bf-low").textContent = least + "%"; document.getElementById("bf-out").textContent = low.value;
-        bodyFat.render(v);
+        bodyFat.render(v || "m");
         var t = document.getElementById("tbf"); if (t.value === "10" || t.value === "20") t.value = v === "f" ? 20 : 10;
         rulers(true);
       });
@@ -257,7 +257,7 @@
         var wIn = lenIn("wrist"), aIn = lenIn("ankle");
         var lb = metric ? B.num("weight") * B.LB_PER_KG : B.num("weight");
         var tbf = B.num("tbf");
-        var missing = !(hIn > 0) ? (metric ? "height-cm" : "height-ft") : !metric && isNaN(B.num("height-in")) ? "height-in" : !(lb > 0) ? "weight" : !(wIn > 0) ? "wrist" : !(aIn > 0) ? "ankle" : "";
+        var missing = !s ? "sex" : !(hIn > 0) ? (metric ? "height-cm" : "height-ft") : !metric && isNaN(B.num("height-in")) ? "height-in" : !(lb > 0) ? "weight" : !(wIn > 0) ? "wrist" : !(aIn > 0) ? "ankle" : "";
         // Name the box that's empty; then catch typos, such as centimeters typed while the page is in inches.
         var wrong = missing || (!metric && B.num("height-in") >= 12 ? "height-in" : hIn < 48 || hIn > 90 ? (metric ? "height-cm" : "height-ft")
           : lb < 66 || lb > 661.5 ? "weight" : wIn < 4.5 || wIn > 9.5 ? "wrist" : aIn < 6 || aIn > 13 ? "ankle" : "");
@@ -266,7 +266,7 @@
         var thin = !wrong && !swapped && !unset && lb * (1 - bodyFat.value() / 100) / B.LB_PER_KG / Math.pow(hIn * 0.0254, 2) < 11;      // less lean weight than a body can live on: a typo or a slip of the slider
         var least = s === "f" ? 8 : 3;
         var tap = function (k) { return " If " + dials[k].says("weight").replace(/ /g, "\u00a0") + " is right, tap it."; }, tall = "Please set your height." + tap("height");
-        var EMPTY = { "height-in": tall, "height-ft": tall, "height-cm": tall, weight: "Please enter your weight.", wrist: "Please measure and set your wrist." + tap("wrist"), ankle: "Please measure and set your ankle." + tap("ankle") };
+        var EMPTY = { sex: "Please pick male or female.", "height-in": tall, "height-ft": tall, "height-cm": tall, weight: "Please enter your weight.", wrist: "Please measure and set your wrist." + tap("wrist"), ankle: "Please measure and set your ankle." + tap("ankle") };
         var LIMITS = {
           "height-ft": "height: it should be between 4 and 7.5 feet.", "height-cm": "height: it should be between 122 and 228 cm.", "height-in": "height: inches go from 0 to 11.",
           weight: "weight: it should be between " + (metric ? "30 and 300 kg." : "66 and 660 lb."),
