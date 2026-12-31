@@ -493,7 +493,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The exception is people who were short of iodine to start with. In 163 iodine-deficient overweight women, 200 mcg a day lowered TSH by a third and raised T4, which is why that trial is counted here. Pooled trials in iodine-deficient pregnant women show small drops in TSH and thyroglobulin.",
+   "counter_evidence": "The exception is people who were short of iodine to start with. In 163 iodine-deficient overweight women, 200 mcg a day lowered TSH by a third and raised T4, which is why that trial is counted here. Pooled trials in iodine-deficient pregnant women show small drops in TSH and thyroglobulin. And in children in a low-iodine area, far fewer ended up with an underactive thyroid on iodine than on placebo in one trial, which the 2026 Cochrane review rates as moderate certainty.",
    "counter_sources": [
     {
      "pmid": "26203098",
@@ -518,6 +518,18 @@
      "read": "full_text",
      "finding_quote": "Iodine supplementation was associated with reduced serum TSH and Tg levels in iodine-deficient pregnant women (TSH: SMD = -0.14, 95% CI: -0.23, -0.05; Pz = 0.002; Tg: SMD = -0.22, 95% CI: -0.32, -0.13; Pz < 0.001).",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "42720098",
+     "doi": "10.1002/14651858.CD014475.pub2",
+     "title": "Iodine supplementation for preventing iodine deficiency disorders in children and adolescents.",
+     "first_author": "Velasco I",
+     "year": 2026,
+     "journal": "Cochrane Database of Systematic Reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Iodine supplementation likely results in a large reduction in hypothyroidism compared to placebo (risk ratio (RR) 0.03, 95% CI 0.00 to 0.23; 1 study, 264 participants; moderate-certainty evidence).",
+     "funding_or_coi": "The review reports no dedicated funding."
     }
    ],
    "counted_trials": [
@@ -1522,7 +1534,7 @@
   }
  ],
  "dosing": {
-  "typical": "150 mcg a day is what an adult needs, and that is the amount in most multivitamins that contain it. Pregnant and breastfeeding people are usually told to take 150 mcg on top of what they eat, as potassium iodide in a prenatal rather than as kelp or sea moss. Keep the total from food and pills under 1,100 mcg a day, and count kelp, sea moss and bladderwrack toward it. If you eat iodized salt, dairy, eggs or fish, you are probably already there.",
+  "typical": "150 mcg a day is what an adult needs, and that is the amount in most multivitamins that contain it. The American Thyroid Association advises pregnant and breastfeeding people to take 150 mcg on top of what they eat, as potassium iodide in a prenatal rather than as kelp or sea moss. Keep the total from food and pills under 1,100 mcg a day, and count kelp, sea moss and bladderwrack toward it. If you eat iodized salt, dairy, eggs or fish, you are probably already there.",
   "timing": "The daily trials gave one dose a day, and nothing suggests the time of day matters. Some trials instead gave a single large capsule of iodized oil that lasted months, which is a public health measure rather than something on a shop shelf. Nothing tells us how many years of daily use is fine.",
   "with_food": "No trial compared taking it with food or on an empty stomach. Several gave the iodine inside a daily multivitamin. In pregnancy, upset stomachs were much more common on iodine than on placebo in one small trial.",
   "sources": [
@@ -1753,7 +1765,7 @@
   },
   {
    "form": "Kelp and seaweed capsules",
-   "what_we_know": "Amounts swing wildly. Across 14 seaweed supplements, a daily dose held anywhere from 5 to 5,600 mcg, and for 54 of 96 seaweed products one portion or dose went past Europe's 600 mcg limit. Four weeks of kelp raised the thyroid signal in healthy adults, and a 70-year-old with no thyroid history became overactive after three months of kelp tablets. One seaweed supplement also carried a high level of inorganic arsenic.",
+   "what_we_know": "Amounts swing wildly. Across 14 seaweed supplements, a daily dose held anywhere from 5 to 5,600 mcg, and for 54 of 96 seaweed products one portion or dose went past the stricter Nordic limit of 600 mcg. Four weeks of kelp raised the thyroid signal in healthy adults, and a 70-year-old with no thyroid history became overactive after three months of kelp tablets. One seaweed supplement also carried a high level of inorganic arsenic.",
    "sources": [
     {
      "pmid": "33889064",
@@ -1921,10 +1933,10 @@
   }
  ],
  "safety": {
-  "upper_limit": "1,100 mcg a day for adults from food and pills together. Europe uses a stricter 600 mcg. Adults need 150 mcg a day, so the gap between enough and too much is narrower than for most supplements. In pregnancy, a 2026 review gives the American Thyroid Association's ceiling as 500 mcg a day from everything.",
+  "upper_limit": "1,100 mcg a day for adults from food and pills together. Nordic nutrition guidance sets a stricter 600 mcg. Adults need 150 mcg a day, so the gap between enough and too much is narrower than for most supplements. In pregnancy, a 2026 review gives the American Thyroid Association's ceiling as 500 mcg a day from everything.",
   "side_effects": "At 150 mcg a day, trials report nothing: TSH and free T4 did not move over 24 weeks at that dose, and a review of the mild-shortage trials found no excess thyroid trouble in any of them. Higher doses can tip the thyroid either way. That is usually mild and passes after stopping, which is why it tends to show on a blood test before you feel it. In pregnancy, upset stomachs were much more common on iodine than on placebo in one small trial. Stop and see a doctor for a racing heart, shaking or weight loss you cannot explain.",
-  "interactions": "Thyroid medicine: ask first. Amiodarone, a heart rhythm drug, is 37% iodine by weight and already releases large amounts of it, and about one in five people taking it end up with a thyroid that is under or over active, so do not add iodine on top of it. Antithyroid pills such as methimazole: extra iodine can make an overactive thyroid worse and can work against the drug, and in one report a high-iodine product did exactly that in a woman taking methimazole. Lithium: it brings on an underactive thyroid in 5 to 15% of people who take it and a swollen thyroid in up to 37%, and iodine is one of the things that adds to that, so ask the doctor who prescribes it. Two people with Hashimoto's became badly underactive on a high-dose product. Count the iodine in any kelp, sea moss, bladderwrack or prenatal you already take, since the total is what matters.",
-  "talk_to_clinician_first": "Ask first if you have, or ever had, any thyroid problem, including Hashimoto's, Graves' disease, a goiter or a nodule, and if you have had thyroid surgery or radioactive iodine treatment. Those are the people who react at doses only a little above normal, and the ones in whom the thyroid's usual way of shrugging off a big iodine load can fail. If you are treated for an overactive thyroid or take thyroid hormone, ask before adding any. In pregnancy and breastfeeding, 150 mcg a day is the usual advice, and take it as potassium iodide in a prenatal rather than as kelp or sea moss, where a daily dose can hold anywhere from 5 to 5,600 mcg. Iodine passes into breast milk, and three breastfed babies needed treatment for a slow thyroid after their mothers ate seaweed soup daily. High-dose iodine is not for children, and newborns and babies are the most sensitive to its side effects.",
+  "interactions": "Thyroid medicine: ask first. Amiodarone, a heart rhythm drug, is 37% iodine by weight and already releases large amounts of it, and about one in five people taking it end up with a thyroid that is under or over active, so do not add iodine on top of it. Antithyroid pills such as methimazole and propylthiouracil: extra iodine can make an overactive thyroid worse and can work against the drug, and in one report a high-iodine product did exactly that in a woman taking methimazole. Lithium: it brings on an underactive thyroid in 5 to 15% of people who take it and a swollen thyroid in up to 37%, and iodine is one of the things that adds to that, so ask the doctor who prescribes it. Potassium-sparing water pills such as spironolactone, and ACE inhibitor blood pressure pills: supplement iodine is usually potassium iodide, and reviews of prescription-strength potassium iodide, where one dose runs to hundreds of milligrams, put both kinds of pill on the list of medicines that can push blood potassium too high when taken alongside it. That warning is written for those much larger doses, so if you take either pill, ask your doctor before adding iodine. Two people with Hashimoto's became badly underactive on a high-dose product. Count the iodine in any kelp, sea moss, bladderwrack or prenatal you already take, since the total is what matters.",
+  "talk_to_clinician_first": "Ask first if you have, or ever had, any thyroid problem, including Hashimoto's, Graves' disease, a goiter or a nodule, and if you have had thyroid surgery or radioactive iodine treatment. Those are the people who react at doses only a little above normal, along with anyone who went short of iodine for a long time, and the ones in whom the thyroid's usual way of shrugging off a big iodine load can fail. If you are treated for an overactive thyroid or take thyroid hormone, ask before adding any. In pregnancy and breastfeeding, the American Thyroid Association advises 150 mcg a day, with everything you take adding up to no more than 500 mcg, and take it as potassium iodide in a prenatal rather than as kelp or sea moss, where a daily dose can hold anywhere from 5 to 5,600 mcg. Iodine passes into breast milk, and three breastfed babies needed treatment for a slow thyroid after their mothers ate seaweed soup daily. High-dose iodine is not for children, and newborns and babies are the most sensitive to its side effects.",
   "sources": [
    {
     "pmid": "32803579",
@@ -2213,6 +2225,30 @@
     "read": "abstract",
     "funding_or_coi": null,
     "finding_quote": "increased the likelihood of the adverse effect of digestive intolerance in pregnancy by 15 times (average RR 15.33; 95% CI 2.07 to 113.70, one trial in a mild-deficiency setting, 76 women, very low-quality evidence)"
+   },
+   {
+    "pmid": "40487487",
+    "doi": "10.4103/ijd.ijd_508_24",
+    "title": "Potassium Iodide in Dermatology- Recent Advances in Mechanism of Action, Preparation, Uses and Adverse Effects",
+    "first_author": "Goel N",
+    "year": 2025,
+    "journal": "Indian Journal of Dermatology",
+    "type": "systematic review",
+    "read": "full_text",
+    "finding_quote": "Increased risk of hyperkalemia- Direct renin inhibitors (aliskiren), ACE inhibitors, angiotensin receptor blockers (ARBs), amiodarone, digoxin, beta-blockers, potassium-sparing diuretics (amiloride, triamterene, spironolactone, eplerenone)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40487487",
+    "doi": "10.4103/ijd.ijd_508_24",
+    "title": "Potassium Iodide in Dermatology- Recent Advances in Mechanism of Action, Preparation, Uses and Adverse Effects",
+    "first_author": "Goel N",
+    "year": 2025,
+    "journal": "Indian Journal of Dermatology",
+    "type": "systematic review",
+    "read": "full_text",
+    "finding_quote": "Increased risk of hypothyroidism- Propylthiouracil, lithium, iodoquinol, amiodarone and methimazole.",
+    "funding_or_coi": null
    }
   ]
  },
@@ -2309,7 +2345,7 @@
   },
   {
    "claim": "\"Everyone is iodine deficient, because the soil is depleted.\"",
-   "reality": "Who is short of iodine depends on where you live and what you eat. The general US population has tested as having enough since 2000. Pregnant women are the exception: recent national surveys put their median below the pregnancy target, and the main reason given is that people drink less milk. The trials that found a benefit were run where shortage was real, such as Albania and parts of New Zealand, in people whose urine tests confirmed it, and no single test settles it for one person, so ask a doctor rather than assume.",
+   "reality": "Who is short of iodine depends on where you live and what you eat. The US population as a whole tested as having enough from 2000 on, but intake has been sliding: 24% of women and girls aged 14 and up fell below the average daily need in 2017 to 2018, against 12% in 2001 to 2002. Pregnant women are shortest of all, with 23% to 59% of them below it in recent surveys and a median under the pregnancy target, and the main reason given is that people drink less milk. The trials that found a benefit were run where shortage was real, such as Albania and parts of New Zealand, in people whose urine tests confirmed it, and no single test settles it for one person, so ask a doctor rather than assume.",
    "sources": [
     {
      "pmid": "26891118",
@@ -2394,6 +2430,18 @@
      "read": "abstract",
      "funding_or_coi": null,
      "finding_quote": "In this population, 10 spot urine samples or 24-h urine samples were needed to assess individual iodine status with 20% precision."
+    },
+    {
+     "pmid": "40998125",
+     "doi": "10.1016/j.tjnut.2025.09.017",
+     "title": "Iodine Inadequacy Is Prevalent and Has Continuously Increased from 2001 to 2018 in the United States.",
+     "first_author": "Lieberman HR",
+     "year": 2025,
+     "journal": "The Journal of Nutrition",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Twenty-four percent of females aged ≥14 y had inadequate intakes in 2017-2018 compared with 12% in 2001-2002 (P < 0.001).",
+     "funding_or_coi": null
     }
    ]
   },
@@ -2467,10 +2515,10 @@
   }
  ],
  "unsure": [
-  "SAFETY: the NIH Office of Dietary Supplements iodine fact sheet refused to open from this session, so its list of medicine interactions could not be checked. The interactions here rest on reviews, trials and case reports.",
-  "SAFETY: the sea moss page warns about losartan, lisinopril and spironolactone because sea moss itself carries potassium. We found no source showing that an iodine supplement raises potassium, so that warning is not repeated here. A search for potassium iodide and high potassium returned one case of rebound high potassium after treatment for thyrotoxic paralysis, which is not an interaction.",
+  "SAFETY: the NIH Office of Dietary Supplements iodine fact sheet still refuses to open from this session, so its own list of medicine interactions could not be read. The interactions here rest on reviews, a drug label review, trials and case reports.",
+  "SAFETY: the potassium warning the sea moss page carries is now on this page too, from a review of prescription-strength potassium iodide that lists ACE inhibitors, angiotensin receptor blockers and potassium-sparing diuretics among the medicines that raise the risk of high potassium with it. No trial or report shows that a 150 mcg supplement does this, and the page says the warning is written for the much larger doses.",
   "SAFETY: no trial has tested an iodine supplement against amiodarone, antithyroid drugs or lithium, and none is likely. The warnings here come from reviews describing the mechanism and from one case series, not from trials.",
-  "SAFETY: propylthiouracil was asked for by name, but no source we opened names it, so the interactions line says antithyroid pills such as methimazole.",
+  "SAFETY: propylthiouracil is now named, from a review that lists it with lithium, amiodarone and methimazole as raising the risk of an underactive thyroid alongside potassium iodide. No trial has tested it with an iodine supplement.",
   "SAFETY: no source we opened gives a US emergency dose of potassium iodide in milligrams with a DOI or PMID. The indexed reviews give 100 mg blocking at least 95% of the thyroid dose and a World Health Organization scheme in tens of milligrams, so the page gives the size in general terms.",
   "Thyroid Function is graded D for no benefit, yet four of the seven counted trials found the thyroid signal rising at higher doses. The rubric puts a harm above the usual dose in the safety row, so that is where it sits. A reviewer may want the row renamed or the grade argued.",
   "The Iodine Levels count of 11 is a floor. It leaves out Herter-Aeberli 2015, where the urine rise is reported within the iodine group only, Soriguer 2011 and Antonangeli 2002, which had no placebo group, and two trials of multi-nutrient supplements where iodine was not the only difference.",
@@ -2478,7 +2526,9 @@
   "Birth Outcomes counts the 5 trials the 2021 review pooled for birth size, which is why the effect reads as no effect rather than too little research. The 2 trials behind early birth and low birth weight are the smaller set, and the row says both.",
   "The PoppiE trial of prenatal iodine has a published protocol and a 2025 analysis plan but no results yet. It is the next trial likely to change the pregnancy rows.",
   "Three of the four cognition trials that found nothing were in pregnancy, and the two that found gains gave iodine to the children themselves. Whether that is the reason for the split is a judgment, not a finding.",
-  "Farebrother 2018 on growth carries a published correction (Advances in Nutrition 2018;9(5):654) that we could not open. What we take from it comes from the abstract."
+  "Farebrother 2018 on growth carries a published correction (Advances in Nutrition 2018;9(5):654) that we could not open. What we take from it comes from the abstract.",
+  "The American Thyroid Association published new pregnancy and postpartum guidelines in 2026. Only the summary could be read, and it gives no iodine numbers, so the 150 mcg and 500 mcg figures on this page come from a 2026 review quoting the earlier guidance.",
+  "Bautista 1982, where 100 goitrous children given 475 mg of iodized oil by mouth did no better on thinking tests than 100 given mineral oil, is not in the Cognition count because the report does not say the children were randomly assigned. Counting it would leave the grade unchanged."
  ],
  "search_log": [
   {
@@ -2570,6 +2620,21 @@
    "tool": "PubMed",
    "query": "propylthiouracil OR methimazole AND iodine excess Graves antithyroid drug",
    "results": "3 hits; none names propylthiouracil with iodine, so it is left out of the interactions"
+  },
+  {
+   "tool": "WebSearch and WebFetch",
+   "query": "DailyMed potassium iodide oral solution label, drug interactions section",
+   "results": "label opened; it warns that potassium-containing medicines, potassium-sparing diuretics and ACE inhibitors may cause high potassium and heart rhythm trouble. Cited through an indexed review that says the same, since the label carries no DOI or PMID"
+  },
+  {
+   "tool": "PubMed",
+   "query": "potassium iodide hyperkalemia; potassium iodide dermatology review",
+   "results": "2 hits; Goel 2025 read in full and used for the potassium and antithyroid drug interactions"
+  },
+  {
+   "tool": "PubMed",
+   "query": "iodine inadequacy NHANES 2001 to 2018 United States women",
+   "results": "Lieberman 2025 read and now cited for the US trend"
   }
  ]
 }
