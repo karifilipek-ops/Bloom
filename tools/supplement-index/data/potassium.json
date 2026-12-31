@@ -3,7 +3,7 @@
  "name": "Potassium",
  "updated": "2026-12-31",
  "rubric": "1.4",
- "status": "draft",
+ "status": "reviewed",
  "one_liner": "Potassium can lower high blood pressure a little, and prescription potassium citrate can help stop kidney stones coming back. But both take far more than the 99 mg in a typical store-bought pill. It's unproven for cramps, and it can be dangerous if your kidneys are weak, you take certain medicines or you swallow a lot at once.",
  "rows": [
   {
@@ -23,11 +23,11 @@
    "grade_reason": "32 trials average out to a clear but small drop, and several other reviews land close to it. It isn't an A because the drop is under 5 points, only 5 of the trials ran 12 weeks or longer, and some good trials found nothing.",
    "safety_label": null,
    "effect_number": "Top number 3.9 points lower (95% CI 2.6 to 5.2) and bottom number 2.4 lower (1.1 to 3.8), 32 trials (Filippini 2020). In untreated high blood pressure: 5.3 and 4.5 points lower, 19 trials, 803 people; top number 2.8 lower when measured over 24 hours (Ravichagua Ashiyama 2026).",
-   "real_life": "About 4 points off the top number, like 138 down to 134. The smallest doses that were tested, about 1,200 mg extra a day, equal twelve 99 mg pills.",
+   "real_life": "About 4 points off the top number, like 138 down to 134. Even the smallest dose tested, about 1,200 mg extra a day, is far more than a store-bought pill holds. Don't stack pills to get there.",
    "groups": [
     {
      "group": "High blood pressure, no medicine yet",
-     "finding": "The best fit: about 5 points off the top number at the clinic, and about 3 when it was measured around the clock."
+     "finding": "The clearest results: about 5 points off the top number at the clinic, and about 3 when it was measured around the clock."
     },
     {
      "group": "Normal blood pressure",
@@ -35,11 +35,11 @@
     },
     {
      "group": "People who eat a lot of salt",
-     "finding": "The biggest drop: about 7 points off the top number in 5 trials where people ate more than 4,000 mg of sodium a day, compared with about 2 points in 15 trials at 2,000 to 4,000 mg. That gap could still be chance. A few of those trials used food, not pills."
+     "finding": "Might help more, but that isn't proven. In one review the top number fell about 7 points in 5 trials with more than 4,000 mg of sodium a day, and about 2 points in 15 trials with 2,000 to 4,000 mg. The gap could be chance. A few trials in that review used food, not pills."
     },
     {
      "group": "Already on blood pressure medicine",
-     "finding": "Smaller drops, and very high amounts looked like they might push it up. Some of these medicines also raise potassium, so ask first."
+     "finding": "Don't add potassium unless your doctor agrees. Many of these medicines raise potassium too, and adding more can be dangerous. The drops were also smaller, and very high amounts looked like they might push blood pressure up."
     },
     {
      "group": "Salt substitutes (not in the count)",
@@ -52,7 +52,7 @@
    ],
    "dose": "1,200 to 5,500 mg of potassium a day, mostly as potassium chloride",
    "duration": "4 to 15 weeks",
-   "plain_english": "Potassium can bring high blood pressure down a little. If yours is normal, don't expect much. The trials used far more than a store-bought pill holds, so talk to your doctor before trying to copy them. Food or a salt substitute is an easier way to get that much, as long as your kidneys are healthy and you don't take a medicine that raises potassium.",
+   "plain_english": "Potassium can bring high blood pressure down a little, but it doesn't replace blood pressure medicine. If yours is normal, don't expect much. The trials used far more than a store-bought pill holds, so don't try to copy them without a doctor. Food or a salt substitute is an easier way to get more, but ask first if you have kidney disease or take blood pressure or heart medicine.",
    "sources": [
     {
      "pmid": "32500831",
@@ -229,9 +229,9 @@
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "Six of 7 trials beat the comparison group, and the gap is big. It isn't an A because there are only 7 trials, most are small, and only 3 used potassium citrate by itself. The newest review, from 2026, only goes as far as saying it may help and rates the proof as weak.",
+   "grade_reason": "Six of 7 trials beat the comparison group, and the gap is big. It isn't an A because there are only 7 trials, most are small, and only 3 used potassium citrate by itself, though those 3 agree with the rest. The newest review, from 2026, only goes as far as saying it may help and rates the proof as weak.",
    "safety_label": null,
-   "effect_number": "New stones: 74% fewer people (RR 0.26, 95% CI 0.10 to 0.68), 7 trials, 324 people. Quitting because of side effects: about 4 times as likely (RR 4.45, 1.28 to 15.50).",
+   "effect_number": "New stones: 74% fewer people (RR 0.26, 95% CI 0.10 to 0.68), 7 trials, 324 people. Plain potassium citrate only: also 74% fewer (RR 0.26, 0.11 to 0.64), 3 trials, 144 people. Quitting because of side effects: about 4 times as likely (RR 4.45, 1.28 to 15.50).",
    "real_life": "In one 3-year trial, people on potassium citrate made about 1 new stone every 10 years. People on placebo made about 1 a year.",
    "groups": [
     {
@@ -239,8 +239,12 @@
      "finding": "Not for you. The US label for the prescription tablets says not to take them, because potassium can climb to a dangerous level."
     },
     {
+     "group": "On other blood pressure medicine, or regular ibuprofen",
+     "finding": "Tell the doctor who prescribes it. The US label says potassium has to be watched closely with medicines like lisinopril and with painkillers like ibuprofen."
+    },
+    {
      "group": "Plain potassium citrate",
-     "finding": "3 trials, 247 people. All 3 came out ahead."
+     "finding": "3 trials, 247 people. All 3 came out ahead, with about 74% fewer people getting new stones."
     },
     {
      "group": "Potassium-sodium citrate",
@@ -252,12 +256,12 @@
     },
     {
      "group": "Never had a stone",
-     "finding": "Not tested in these trials. Don't take it just in case."
+     "finding": "Not tested in these trials. Don't take it just in case. Potassium chloride and salt substitutes weren't tested for stones either."
     }
    ],
-   "dose": "1,200 to 3,200 mg of potassium a day as citrate. That's prescription strength.",
-   "duration": "1 to 3 years",
-   "plain_english": "The doses in these studies are prescription strength, so this is something to do with a doctor, not with store-bought pills. If you keep getting calcium kidney stones, potassium citrate can cut the odds of another one a lot. This is only about the citrate kind. Potassium chloride and salt substitutes weren't tested.",
+   "dose": "About 1,600 to 2,350 mg of potassium a day in the 3 trials of plain potassium citrate. That's prescription strength.",
+   "duration": "1 to 4 years",
+   "plain_english": "The doses in these studies are prescription strength, so this is something to do with a doctor, not with store-bought pills. If you keep getting calcium kidney stones, potassium citrate can cut the odds of another one a lot. Only 3 of the 7 trials used it by itself, while the other 4 mixed it with sodium or magnesium citrate, but those 3 found about the same drop as all 7 together.",
    "sources": [
     {
      "pmid": "26439475",
@@ -267,7 +271,7 @@
      "year": 2015,
      "journal": "Cochrane Database of Systematic Reviews",
      "type": "systematic review",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "New stone formation was significantly lower with citrate therapy compared to control (7 studies, 324 participants: RR 0.26, 95% CI 0.10 to 0.68).",
      "funding_or_coi": null
     },
@@ -443,7 +447,7 @@
    ],
    "dose": "No pill dose has been tested for this",
    "duration": "About 5 years in the salt substitute trial",
-   "plain_english": "We found no trial that tested whether potassium pills prevent strokes. A salt substitute did in one very large trial, mostly in people who'd already had a stroke. If your kidneys are healthy and you don't take a medicine that raises potassium, that swap makes more sense than a pill.",
+   "plain_english": "We found no trial that tested whether potassium pills prevent strokes. A salt substitute did in one very large trial, mostly in people who'd already had a stroke. That swap makes more sense than a pill, but ask first if you have kidney disease or take blood pressure or heart medicine.",
    "sources": [
     {
      "pmid": "34459569",
@@ -536,7 +540,7 @@
    ],
    "dose": "No pill dose has been tested for this",
    "duration": "About 3 to 5 years in the related trials",
-   "plain_english": "Potassium pills aren't proven to prevent heart disease. Swapping regular salt for a potassium salt substitute cut heart attacks and strokes in one very large trial of older people at high risk. If you have heart trouble, let your doctor manage your potassium, because too much can stop your heart.",
+   "plain_english": "Potassium pills aren't proven to prevent heart disease. Swapping regular salt for a potassium salt substitute cut heart attacks and strokes in one very large trial of older people at high risk. Ask before you try one if you have kidney disease or take blood pressure or heart medicine. If you have heart trouble, let your doctor manage your potassium, because too much can stop your heart.",
    "sources": [
     {
      "pmid": "34459569",
@@ -827,7 +831,7 @@
    "grade_reason": "Two trials, both run by the same group, found slightly denser bones. Three found nothing, including the largest one, which ran 2 years.",
    "safety_label": null,
    "effect_number": "Spine: +1.7% (95% CI 1.0 to 2.3) over placebo after 2 years in 201 older adults. +1.9% over potassium chloride after 1 year in 161 women. No difference in the other 3 trials.",
-   "real_life": "At best, a spine about 2% denser after a year or two. Nobody has shown that it prevents broken bones.",
+   "real_life": "At best, a spine about 2% denser after a year or two. We found no trial showing that it prevents broken bones.",
    "groups": [
     {
      "group": "Potassium citrate or bicarbonate",
@@ -1127,15 +1131,15 @@
    "grade_reason": "In trials of mostly healthy people the rise was small. But people have had cardiac arrests from supplements and salt substitutes, most often with weak kidneys or certain medicines.",
    "safety_label": "Risky with weak kidneys",
    "effect_number": "Blood potassium up 0.14 mmol/L (95% CI 0.09 to 0.19) in 20 trials of 22 to 140 mmol (860 to 5,500 mg) a day. Case reports from food, salt substitutes and pills: average 8.2 mEq/L at the hospital.",
-   "real_life": "Normal pills nudge a healthy person's level up a little. Weak muscles, vomiting, trouble breathing or a pounding heartbeat is a reason to go to the ER. Dangerous levels can also come with no warning signs.",
+   "real_life": "In trials, potassium pills nudged a healthy person's level up a little. Weak muscles, vomiting, trouble breathing or a pounding heartbeat is a reason to go to the ER. If you swallowed a lot at once, go even if you feel fine, because dangerous levels often come with no warning signs.",
    "groups": [
     {
      "group": "Kidney disease",
      "finding": "Don't take potassium pills or use a salt substitute unless your kidney doctor says yes."
     },
     {
-     "group": "On lisinopril, losartan, spironolactone or a similar medicine",
-     "finding": "Ask first. These raise potassium too, and people taking them have ended up in the hospital after adding potassium pills or a salt substitute."
+     "group": "On blood pressure or heart medicine",
+     "finding": "Don't add potassium unless your doctor agrees. Lisinopril, losartan, spironolactone and similar medicines raise it too, and people taking them have ended up in the hospital after adding potassium pills or a salt substitute."
     },
     {
      "group": "On an antibiotic for a bladder infection",
@@ -1143,16 +1147,16 @@
     },
     {
      "group": "Healthy kidneys",
-     "finding": "Serious cases are very rare and mostly come from taking a lot at once. Never swallow several pills together. After overdoses, people with healthy kidneys have had life-threatening heart changes or needed emergency dialysis, and some have died."
+     "finding": "Serious cases look rare, and the reported ones mostly came from taking a lot of a supplement or salt substitute. Never swallow several pills together. After overdoses, people with healthy kidneys have had life-threatening heart changes or needed emergency dialysis, and some have died."
     },
     {
      "group": "Salt substitutes in trials",
-     "finding": "No clear rise in high potassium in 5 trials of 22,849 people, but many of the trials left out people at risk."
+     "finding": "No clear rise in high potassium in 5 trials of 22,849 people, but the trials left out people known to be at risk. That says nothing about people with kidney disease."
     }
    ],
    "dose": "860 to 5,500 mg a day in the trials",
    "duration": "2 to 24 weeks",
-   "plain_english": "Your kidneys get rid of extra potassium. If they can't keep up, it builds up and can stop your heart. Healthy people handle normal doses fine, but never swallow several pills at once: overdoses have killed people, including some with healthy kidneys. If you have kidney disease or heart failure, or take blood pressure or heart medicine or an antibiotic, ask before any potassium pill or salt substitute.",
+   "plain_english": "Your kidneys get rid of extra potassium. If they can't keep up, it builds up and can stop your heart. Healthy people in trials handled normal doses, but never swallow several pills at once: overdoses have killed people, including some with healthy kidneys. If you have kidney disease or heart failure, or take blood pressure or heart medicine or an antibiotic for a bladder infection, ask before any potassium pill or salt substitute.",
    "sources": [
     {
      "pmid": "27566636",
@@ -1280,7 +1284,7 @@
      "title": "Trimethoprim-sulfamethoxazole induced hyperkalaemia in elderly patients receiving spironolactone: nested case-control study.",
      "first_author": "Antoniou T",
      "year": 2011,
-     "journal": "BMJ (Clinical research ed.)",
+     "journal": "BMJ",
      "type": "observational",
      "read": "full_text",
      "finding_quote": "Compared with amoxicillin, prescription of trimethoprim-sulfamethoxazole was associated with a marked increase in the risk of admission to hospital for hyperkalaemia (adjusted odds ratio 12.4, 95% confidence interval 7.1 to 21.6).",
@@ -1365,7 +1369,7 @@
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Three of the 5 found more sores with slow-release wax tablets than with placebo, and two found no difference. None found bleeding. Real bleeds and gut ulcers do happen, but rarely.",
+   "grade_reason": "Three of the 5 found more sores with slow-release wax tablets than with placebo, and two found no difference. None reported bleeding. Real bleeds and gut ulcers do happen, but rarely.",
    "safety_label": "Tablets can cause sores",
    "effect_number": "Sores after 2 weeks: 14 of 30 men on wax tablets, 7 of 30 on powder in liquid, 2 of 30 on coated beads in capsules and 1 of 30 on placebo (Sinar 1986). Bleeding in hospital patients on potassium chloride: 26 of 13,728 (0.2%).",
    "real_life": "Most sores didn't hurt, so you may not know you have one. Black stools, vomiting blood or strong belly pain means stop and get help right away.",
@@ -1389,7 +1393,7 @@
    ],
    "dose": "About 2,300 mg a day in the trial of 120 men",
    "duration": "1 to 2 weeks",
-   "plain_english": "Potassium chloride tablets can burn a sore into your stomach or throat if they sit in one spot. Actual bleeding is rare. Take them with food and a full glass of water, stay upright, and don't crush or chew slow-release ones.",
+   "plain_english": "Potassium chloride tablets can burn a sore into your stomach or throat if they sit in one spot. Actual bleeding is rare. If your doctor has you on them, take them with food and a full glass of water, stay upright, and don't crush or chew slow-release ones.",
    "sources": [
     {
      "pmid": "3698061",
@@ -1521,7 +1525,7 @@
   }
  ],
  "dosing": {
-  "typical": "Get it from food first. US goals are 3,400 mg a day for men and 2,600 mg for women, from everything you eat and drink. The blood pressure trials added about 1,200 to 5,500 mg a day on top. About 1,200 mg got most of the drop, and more didn't work better. Don't copy that with pills on your own. Let a doctor check your kidneys and blood first.",
+  "typical": "Get it from food first. If you have kidney disease, ask your doctor before eating more of it too. US goals are 3,400 mg a day for men and 2,600 mg for women, from everything you eat and drink. The blood pressure trials added about 1,200 to 5,500 mg a day on top. About 1,200 mg got most of the drop, and more didn't work better. Don't copy that with pills on your own. Let a doctor check your kidneys and blood first.",
   "timing": "Any time of day. If your doctor prescribes a big dose, split it up: the US label for the tablets caps it at 20 mEq (about 780 mg) at once.",
   "with_food": "Yes, with a meal and a full glass of water. That lowers the chance of an upset or damaged stomach.",
   "sources": [
@@ -1554,7 +1558,7 @@
  "forms": [
   {
    "form": "99 mg pills",
-   "what_we_know": "What most US stores sell. One pill is about 3% to 4% of what you need in a day, and the lowest blood pressure trials used about twelve times that much. We found no trial of a single 99 mg pill.",
+   "what_we_know": "What most US stores sell. One pill is about 3% to 4% of what you need in a day, and even the smallest dose in the blood pressure trials was far bigger. Don't stack pills to make up the gap. We found no trial of a single 99 mg pill.",
    "sources": [
     {
      "pmid": "32500831",
@@ -1612,7 +1616,7 @@
      "year": 2015,
      "journal": "Cochrane Database of Systematic Reviews",
      "type": "systematic review",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "New stone formation was significantly lower with citrate therapy compared to control (7 studies, 324 participants: RR 0.26, 95% CI 0.10 to 0.68).",
      "funding_or_coi": null
     },
@@ -1650,7 +1654,7 @@
   },
   {
    "form": "Salt substitutes",
-   "what_we_know": "Regular salt with some or all of the sodium swapped for potassium chloride. This has the best evidence for fewer strokes. One brand has 610 mg of potassium in a quarter teaspoon, so it adds up fast. Not for you if you have kidney disease or take a medicine that raises potassium, unless your doctor agrees.",
+   "what_we_know": "Regular salt with some or all of the sodium swapped for potassium chloride. This has the best evidence for fewer strokes. One brand has 610 mg of potassium in a quarter teaspoon, so it adds up fast. Not for you if you have kidney disease or take blood pressure or heart medicine, unless your doctor agrees.",
    "sources": [
     {
      "pmid": "34459569",
@@ -1680,7 +1684,7 @@
   },
   {
    "form": "Food",
-   "what_we_know": "The easy way to get a real amount. Potatoes, fruit, vegetables and milk are good sources. Two and a half servings of bananas have about 1,400 mg, the same as fourteen 99 mg pills.",
+   "what_we_know": "The easy way to get a real amount. Potatoes, fruit, vegetables and milk are good sources. Two and a half servings of bananas have about 1,400 mg. If you have kidney disease, ask your doctor first, because high potassium can come from food too.",
    "sources": [
     {
      "pmid": "23674806",
@@ -1705,15 +1709,27 @@
      "read": "abstract",
      "finding_quote": "A high potassium meal, which contains a similar amount of potassium as 2.5 serves of bananas, can lessen the postprandial reduction in brachial artery FMD when compared to a low potassium meal.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "29588531",
+     "doi": "10.1038/s41430-018-0154-6",
+     "title": "Review of case reports on hyperkalemia induced by dietary intake: not restricted to chronic kidney disease patients.",
+     "first_author": "Te Dorsthorst RPM",
+     "year": 2019,
+     "journal": "European Journal of Clinical Nutrition",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Main symptoms encompassed muscle weakness (29.5%), vomiting (20.4%), and dyspnea (15.9%).",
+     "funding_or_coi": null
     }
    ]
   }
  ],
  "safety": {
   "upper_limit": "We didn't find an official upper limit for healthy adults. That doesn't make big doses safe. Never swallow several potassium pills at once. After overdoses, people with healthy kidneys have had life-threatening heart changes or needed emergency dialysis, and some have died. Trials went up to about 5,500 mg a day for a few weeks, with blood tests along the way. In the blood pressure trials, adding more than about 3,100 mg a day looked like it might raise blood pressure instead of lowering it.",
-  "side_effects": "Mostly your stomach: nausea, belly pain, gas, diarrhea or vomiting. In blood pressure trials, about 13% of people on potassium had a side effect, compared with 3% without it. Tablets can also cause sores in your throat, stomach or gut. Stop and get help for black stools, vomiting blood or strong belly pain. Go to the ER for weak muscles, trouble breathing or a pounding heartbeat, which can mean too much potassium.",
-  "interactions": "Some blood pressure and heart medicines raise potassium: lisinopril and similar pills, losartan and similar pills, and the water pills spironolactone, eplerenone, triamterene and amiloride. So does trimethoprim, which comes inside a common antibiotic for bladder infections (Bactrim is one brand), and so does the blood thinner heparin. Adding potassium to any of these can be dangerous, and US labels say never to combine potassium chloride tablets with triamterene or amiloride. Regular use of ibuprofen, naproxen or similar painkillers can raise it too. Medicines that slow your gut can keep a tablet stuck in one place and raise the chance of bleeding.",
-  "talk_to_clinician_first": "Anyone with kidney disease, heart failure or diabetes, anyone taking the medicines above, and anyone who has had an ulcer or trouble swallowing pills. Ask before using a salt substitute too. If you're pregnant or breastfeeding, ask first, because we found no good research on the pills. If a doctor already prescribes you potassium, don't add more on your own.",
+  "side_effects": "Mostly your stomach: nausea, belly pain, gas, diarrhea or vomiting. In blood pressure trials, about 13% of people on potassium had a side effect, compared with 3% without it. Tablets can also cause sores in your throat, stomach or gut. Stop and get help for black stools, vomiting blood or strong belly pain. Go to the ER for weak muscles, vomiting, trouble breathing or a pounding heartbeat, which can mean too much potassium. If you swallowed a lot at once, go even if you feel fine.",
+  "interactions": "Some blood pressure and heart medicines raise potassium: lisinopril and similar pills, losartan and similar pills, and the water pills spironolactone, eplerenone, triamterene and amiloride. So does trimethoprim, which comes inside a common antibiotic for bladder infections (Bactrim is one brand), and so do the blood thinner heparin and the medicines cyclosporine and tacrolimus. Adding potassium to any of these can be dangerous, and US labels say never to combine potassium chloride tablets with triamterene or amiloride. Regular use of ibuprofen, naproxen or similar painkillers can raise it too, and so can beta blockers and verapamil, which are heart and blood pressure medicines. Medicines that slow your gut can keep a tablet stuck in one place and raise the chance of bleeding.",
+  "talk_to_clinician_first": "Anyone with kidney disease, heart failure or diabetes, anyone taking blood pressure or heart medicine or anything else listed above, and anyone who has had an ulcer or trouble swallowing pills. Ask before using a salt substitute too. If you're pregnant or breastfeeding, ask first, because we found no good research on the pills. If a doctor already prescribes you potassium, don't add more on your own.",
   "sources": [
    {
     "pmid": "21075579",
@@ -1757,7 +1773,7 @@
     "title": "Trimethoprim-sulfamethoxazole induced hyperkalaemia in elderly patients receiving spironolactone: nested case-control study.",
     "first_author": "Antoniou T",
     "year": 2011,
-    "journal": "BMJ (Clinical research ed.)",
+    "journal": "BMJ",
     "type": "observational",
     "read": "full_text",
     "finding_quote": "In combination with sulfamethoxazole, trimethoprim is commonly used for the treatment of urinary tract infections.",
@@ -2000,25 +2016,17 @@
   }
  ],
  "unsure": [
-  "Counting rule: every row counts potassium salts taken as a pill, capsule, powder or liquid. Salt substitutes and food are described in the groups with their own numbers and are never added to a count or a pooled figure. One exception inside a source: Filippini 2020 and Cappuccio 2016 are reviews of supplements, but Cappuccio includes one small mineral-salt trial (Geleijnse 1994, 100 people).",
-  "Kidney Stones: Cochrane pools all citrate salts. Only 3 of the 7 trials (247 people) used plain potassium citrate, and counting only those would give 3 studies and a C. We kept 7 because all of them gave potassium citrate salts against no citrate, and the row says so. The full Cochrane text wasn't available, so this rests on its abstract and the abstracts of all 7 trials.",
-  "Kidney Stones: Cicerello 1994 also had 30 people with infection stones, who aren't in the 477.",
+  "Kidney Stones, the one grade an expert could dispute: 7 trials counts every potassium citrate salt, as Cochrane does. Counting only the 3 trials of plain potassium citrate gives a C under our rules. We kept B because the full Cochrane text shows the plain kind did the same (RR 0.26, 0.11 to 0.64, 144 people) as all 7 together.",
   "Bone Density: the fifth trial is the California bicarbonate trial, which we only saw through Frassetto 2012 (266 women with the Scottish trial together). Its own head count wasn't given in the abstract, so participants covers the other four. Jehle 2006 compared citrate with chloride, not with a dummy pill.",
-  "Blood Flow: Dreier 2020 tested small arteries taken by biopsy, not an arm ultrasound. Without it the split is 2 and 2, and the grade stays C.",
-  "Hydration: no cut-off in the rubric. Pérez-Idárraga 2014 is counted as split because urine was lower than with water but fluid kept wasn't clearly higher. Its potassium drink may also have contained sodium.",
-  "Stomach Bleeding: head count adds Sinar 120, McMahon 225 plus 18, Lech 16, Alsop 90 and Kendall 30. Trials without a placebo group (McMahon 1982, Ryan 1984, McLoughlin 1985, Rider 1975, Tannen 1978, Patterson 1983) aren't counted; most also favored liquids or coated beads over wax tablets. \"Medicines that slow the gut\" is our plain wording for anticholinergics.",
   "Take with meals and a full glass of water, swallow whole, no more than 20 mEq at once, never with triamterene or amiloride, and the eplerenone and stomach warnings come from the US label for potassium chloride extended-release tablets on DailyMed, opened in this session (setid 02707146-331f-4511-a187-0152fc8bca85). It has no DOI or PMID, so it can't be listed as a source.",
   "Kidney Stones: 'prescription strength' and the warning about kidney disease, spironolactone, triamterene and amiloride come from the US label for Urocit-K potassium citrate tablets on DailyMed (setid 72cdea1b-2240-41db-987d-86d5c6aaa978), opened in this session: 'Rx only', 5, 10 and 15 mEq tablets, starting dose 30 or 60 mEq a day (about 1,170 or 2,350 mg of potassium). No DOI or PMID. We didn't check whether anyone sells similar amounts without a prescription.",
   "Kidney Stones: the newest review (Asher 2026) was read as an abstract only. It doesn't say how many of its 31 studies tested citrate or give a pooled number. A 2025 review of reviews rates the same evidence as high certainty, Fink 2013 as moderate. We went with the middle, some concerns. A lime-based supplement also cut stones in a 2025 trial of 173 people (PMID 41348736), and one trial in children (PMID 29117629) favored potassium citrate. Neither is in the 7.",
   "Trimethoprim: the brand name Bactrim and its use for urinary infections were checked on the US label on DailyMed (setid f59d0c04-9c66-4d53-a0e1-cb55570deb62), which also warns about high potassium. The hospital study (Antoniou 2011) was in people 66 and older on spironolactone, not people taking potassium pills.",
   "Overdoses: we left tablet counts off the page on purpose, because several cases were suicide attempts. We didn't add 'don't double up after a missed day' because no page we opened says it. The three deaths without kidney trouble (Te Dorsthorst 2019) come from an abstract covering food, salt substitutes and supplements, and it doesn't say which each person took.",
-  "Blood Pressure by salt intake: the numbers come from Aburto 2013 (21 trials, 19 with supplements). The difference between the salt groups wasn't statistically significant there. Filippini 2020 (32 trials) saw the same pattern, weakest under 3,000 mg of sodium a day, but only in a chart without numbers.",
   "The NIH potassium page refused to open (403). That US pills are usually 99 mg or less was seen only in search summaries of that page. The daily goals of 3,400 and 2,600 mg are quoted from Filippini 2020.",
   "SAFETY: search summaries say the 99 mg habit traces to an FDA rule asking for a bowel-ulcer warning on some potassium salts (21 CFR 201.306) and isn't a legal cap. We couldn't open the rule, so the page doesn't explain why pills are 99 mg. Worth checking by hand.",
-  "SAFETY: the page says we didn't find an official upper limit. The US, European and WHO pages could not be opened to confirm that wording.",
-  "SAFETY: WHO's January 2025 guideline suggests potassium salt substitutes for adults but not for pregnant women, children or people with kidney problems. Seen only in search summaries, so it isn't on the page.",
-  "Corrections: Dreier 2020 (corrected 2021) and Fink 2013 (corrected 2013) have published corrections whose text we couldn't open. No retraction touches a trial or review used here.",
-  "Mullen 1990, Barden 1986, Matthesen 2012 and Richards 1984 are single trials with no blood pressure drop; the last three sit inside the 32."
+  "SAFETY: the page says we didn't find an official upper limit. A search summary of the National Academies' 2019 report says none was set for healthy adults, but the US, European and WHO pages themselves could not be opened.",
+  "SAFETY: WHO's January 2025 guideline suggests potassium salt substitutes for adults but not for pregnant women, children or people with kidney problems. Seen only in search summaries, so it isn't on the page."
  ],
  "search_log": [
   {
@@ -2105,6 +2113,11 @@
    "tool": "WebSearch",
    "query": "potassium supplements 99 mg; WHO 2025 salt substitute guideline",
    "results": "Summaries only; official pages could not be opened"
+  },
+  {
+   "tool": "PubMed",
+   "query": "potassium citrate AND stones AND randomized; potassium AND fracture AND randomized; potassium in title AND cramps AND trial",
+   "results": "Second reading. Nothing that changes a row. Full Cochrane text of Phillips 2015 opened on PMC for doses and the plain-citrate subgroup"
   }
  ]
 }

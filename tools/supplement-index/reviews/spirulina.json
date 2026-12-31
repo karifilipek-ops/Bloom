@@ -440,5 +440,222 @@
   "clarity": 9,
   "organization": 7,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Table 2 opened in full: 1 of 14 spirulina products was over the adult daily limit (104%), and 3 of 4 AFA products were (138%, 188%, 683%). Corrected in the row, groups, forms and myth, with the full-text quote (also c1, c2).",
+   "evidence_pmids": [
+    "28245621"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "partly",
+   "what": "Now says studies with about 1,000 pregnant women looked at hemoglobin, that the summaries don't cover harm, and to ask first; Niang, Gunawan and LactMed are cited (also c4). Worded with care: the 1,070 is everyone in those studies, and in the largest 460 of 920 took spirulina. Both papers' sites were blocked, so only abstracts were read.",
+   "evidence_pmids": [
+    "30000909"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Machowiec 2021 is now a source and Pinto-Leite 2025 a counter source, with Fu 2025, which also found no clear drop in the top number. The count is 5+, leaving out the trial with an expression of concern, which found no drop. B stays: small, moderate consistency (also c6, c7).",
+   "evidence_pmids": [
+    "34578932",
+    "40289965",
+    "40655486",
+    "40726022",
+    "35154670"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "The number line says the powder and tablet went over the limit for children only and the foods for adults too, and that the quick test can read high.",
+   "evidence_pmids": [
+    "37317149",
+    "37368655"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Says four batches first tested over the limit and came in lower on the more exact retest (also c3).",
+   "evidence_pmids": [
+    "37368655"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Quote replaced by the spirulina subgroup, SMD -0.39, read in full text. The text gives no range for it, and the row says so (also c8).",
+   "evidence_pmids": [
+    "42075102"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Count is 7: the 5 randomized trials in Hatami plus Karizi 2023 and Rezaiyan 2023. The reason says 3 of the 8 pooled weren't randomized. C holds.",
+   "evidence_pmids": [
+    "34178867",
+    "36598187"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "No trial in Lak's table has more than 2 arms, so 8 arms are at least 4 trials. Shown as 4+. C holds.",
+   "evidence_pmids": [
+    "40528207"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "partly",
+   "what": "Shown as 9+, not 11 or 10: one trial for the 56 people listed twice, and one for the trial with an expression of concern. Both leave-one-out results are given. C holds (also c9).",
+   "evidence_pmids": [
+    "40528207",
+    "35154670"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Took 13 (Fu 2025, full text, the same count for all three fats) instead of 'up to 20', so c10 and c11 are not used: 13 is the only count seen per fat. Rahnama 2023 is no longer cited. Letters hold.",
+   "evidence_pmids": [
+    "40655486",
+    "40953712"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "partly",
+   "what": "The two trials support a C, but no approved claim name fits, so it stays in proposed_claims. The name wanted is Hay Fever. No third trial was found.",
+   "evidence_pmids": [
+    "18343939",
+    "32773785"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "24 rows. Memory, Muscle Soreness and Artery Stiffness are now lines inside Cognition, Muscle Damage and Blood Pressure. IBS Symptoms and Quality of Life are out. Sleep, Appetite, Stress, Anxiety and Depression stay, because buyers search for them.",
+   "evidence_pmids": [
+    "36145090",
+    "33808079"
+   ]
+  },
+  {
+   "id": "F13",
+   "action": "partly",
+   "what": "Not changed here: greens-powder belongs to another writer, so the lead decides. Noted in unsure.",
+   "evidence_pmids": [
+    "40087772"
+   ]
+  },
+  {
+   "id": "F14",
+   "action": "fixed",
+   "what": "The row is folded into Blood Pressure, where the line says no clear change and gives Miczke only as a slight improvement in one small trial.",
+   "evidence_pmids": [
+    "26813468"
+   ]
+  },
+  {
+   "id": "F15",
+   "action": "fixed",
+   "what": "Names dermatomyositis and blistering skin disease as the five cases, and lupus as a precaution with no case found (also c5).",
+   "evidence_pmids": [
+    "40087772"
+   ]
+  },
+  {
+   "id": "F16",
+   "action": "fixed",
+   "what": "Worded as a caution: lab tests show the blue pigment slows the cells that clot blood, 2 weeks of an extract changed nothing in 24 people, and no case was found. PKU is worded the same way.",
+   "evidence_pmids": [
+    "16190625",
+    "27362442"
+   ]
+  },
+  {
+   "id": "F17",
+   "action": "fixed",
+   "what": "Added China (34 of 36 had the toxin, at low levels) and Germany (only AFA tested positive).",
+   "evidence_pmids": [
+    "18569007",
+    "23064102"
+   ]
+  },
+  {
+   "id": "F18",
+   "action": "disputed",
+   "what": "Not counted: it's a master's thesis we couldn't open, and Wei 2026 says only that power went up, with no comparison against the control group. One more gain would leave 10 of 15 with nothing, still D.",
+   "evidence_pmids": [
+    "42075102"
+   ]
+  },
+  {
+   "id": "F19",
+   "action": "fixed",
+   "what": "The alias is gone. Seven remain.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "Endurance",
+   "action": "disputed",
+   "what": "D stays, as the reviewer says: 10 of 14 trials found no gain, which the rubric calls none.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "Fatigue",
+   "action": "disputed",
+   "what": "D stays, as the reviewer says: 3 of 4 trials found no difference.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "Sleep Quality",
+   "action": "disputed",
+   "what": "D stays, as the reviewer says: 2 trials that disagree are too little research.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "Anxiety",
+   "action": "disputed",
+   "what": "D stays, as the reviewer says: 3 of 4 trials found no difference between groups.",
+   "evidence_pmids": [
+    "43200976"
+   ]
+  },
+  {
+   "id": "Memory",
+   "action": "fixed",
+   "what": "No longer a row. Its one trial is a line inside Cognition.",
+   "evidence_pmids": [
+    "36145090"
+   ]
+  },
+  {
+   "id": "Cognition",
+   "action": "disputed",
+   "what": "D stays. The memory trial is now counted here on its overall score, which didn't differ (+1.58 vs +1.49, p = 0.746), so 3 of 4 trials found nothing.",
+   "evidence_pmids": [
+    "36145090",
+    "36861852",
+    "43200976",
+    "41657534"
+   ]
+  },
+  {
+   "id": "IBS Symptoms",
+   "action": "fixed",
+   "what": "Row taken out: one small trial.",
+   "evidence_pmids": [
+    "40259354"
+   ]
+  }
+ ]
 }

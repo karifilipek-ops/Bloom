@@ -1,20 +1,20 @@
 {
  "slug": "selenium",
  "reviewed": "2026-12-31",
- "visitor_conclusion": "",
- "right_conclusion": null,
+ "visitor_conclusion": "Most people can skip it. It fixes low selenium, but it doesn't prevent cancer or heart disease, and in Hashimoto's it changes antibodies without making people feel better. Years at 200 mcg a day may slightly raise the odds of type 2 diabetes. Stay under 255 mcg a day from food and pills together, and go easy on Brazil nuts.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Thyroid Function",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "trivial",
    "my_studies": 24,
-   "why_if_different": ""
+   "why_if_different": "Same letter, reached before I tested it against the rule that the main pooled range must be clear of no effect. On that rule the row comes out D (see F2). My blind grade is left as saved. The launch message had also named this grade."
   },
   {
    "claim": "Selenium Levels",
-   "ours": null,
+   "ours": "A",
    "mine": "A",
    "my_effect": "large",
    "my_studies": 15,
@@ -22,7 +22,7 @@
   },
   {
    "claim": "Cancer Risk",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 10,
@@ -30,7 +30,7 @@
   },
   {
    "claim": "Type 2 Diabetes Risk",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "worsens",
    "my_studies": 7,
@@ -38,55 +38,55 @@
   },
   {
    "claim": "Heart Disease",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 10,
-   "why_if_different": ""
+   "why_if_different": "Same letter. I counted the trials in the pooled reviews (about 10), the page hand-counts 3."
   },
   {
    "claim": "All-Cause Mortality",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 12,
-   "why_if_different": ""
+   "why_if_different": "Same letter. I counted the trials in pooled reviews, the page hand-counts 6."
   },
   {
    "claim": "Sperm Quality",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 4,
-   "why_if_different": ""
+   "why_if_different": "Same letter, given before I found that one of the two trials in the pooled motility gain used selenium with vitamin E. With that known I would give D (see F1). The launch message had also named this grade."
   },
   {
    "claim": "LDL Cholesterol",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 15,
-   "why_if_different": ""
+   "why_if_different": "Same letter, but I counted about 15 trials that measured it, not 25 (see F3)."
   },
   {
    "claim": "Triglycerides",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 15,
-   "why_if_different": ""
+   "why_if_different": "Same letter, but I counted about 15 trials that measured it, not 25 (see F3)."
   },
   {
    "claim": "HDL Cholesterol",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 15,
-   "why_if_different": ""
+   "why_if_different": "Same letter, but I counted about 15 trials that measured it, not 25 (see F3)."
   },
   {
    "claim": "Blood Glucose",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 28,
@@ -94,15 +94,15 @@
   },
   {
    "claim": "Insulin Sensitivity",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small",
    "my_studies": 18,
-   "why_if_different": ""
+   "why_if_different": "Same letter. I called it small, the page calls it mixed. Mixed is fair, since the longest trial found nothing."
   },
   {
    "claim": "Inflammation",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 13,
@@ -110,7 +110,7 @@
   },
   {
    "claim": "Cognition",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 3,
@@ -118,7 +118,7 @@
   },
   {
    "claim": "Dementia",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 1,
@@ -126,7 +126,7 @@
   },
   {
    "claim": "Cataracts",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 1,
@@ -134,7 +134,7 @@
   },
   {
    "claim": "Mood",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 3,
@@ -142,15 +142,15 @@
   },
   {
    "claim": "Depression Symptoms",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small",
    "my_studies": 5,
-   "why_if_different": ""
+   "why_if_different": "Same letter. The launch message had named this grade, so it was not fully blind."
   },
   {
    "claim": "Quality of Life",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 7,
@@ -158,7 +158,7 @@
   },
   {
    "claim": "Endurance",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 2,
@@ -166,7 +166,7 @@
   },
   {
    "claim": "Muscle Strength",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 1,
@@ -174,15 +174,15 @@
   },
   {
    "claim": "Bone Density",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 1,
-   "why_if_different": ""
+   "why_if_different": "Same letter. Only one trial measured density (see F8)."
   },
   {
    "claim": "Asthma Symptoms",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 2,
@@ -190,7 +190,7 @@
   },
   {
    "claim": "Joint Pain",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 5,
@@ -198,15 +198,15 @@
   },
   {
    "claim": "Migraines",
-   "ours": null,
+   "ours": "D",
    "mine": "C",
    "my_effect": "small",
    "my_studies": 1,
-   "why_if_different": ""
+   "why_if_different": "I gave C, small, for one clear placebo-controlled trial (72 people). The page calls one trial too little research. RUBRIC.md allows that under \"0 to 3 trials with no clear answer\", so D is fine and I ask for no change."
   },
   {
    "claim": "Preeclampsia",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 3,
@@ -214,14 +214,211 @@
   },
   {
    "claim": "Selenium Poisoning",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "worsens",
    "my_studies": 4,
    "why_if_different": ""
   }
  ],
- "findings": [],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "rows > Sperm Quality (grade, effect, studies, effect_number, grade_reason)",
+   "problem": "The one clear result holding this row at C isn't about selenium alone. Michaelsen 2025's selenium pool (+15.25 points of motility, 11.71 to 18.80) has two trials, its references 54 and 55. Reference 54 is Sabeti 2021, which gave selenium WITH vitamin E against placebo. Reference 55 is Scott 1998, where selenium alone was not clearly better, and the gain only appeared after the selenium arm was combined with a selenium plus vitamins arm. This also settles the 'couldn't identify one of the two trials' line. Second, the count of 5 breaks RUBRIC.md: Iwanier 1995 compared two forms of selenium and Alahmar 2021 compared selenium with CoQ10, so neither had a placebo group. That leaves 3: Scott 1998 (split), Hawkes 2009 (none), Hawkes 2001 (worse). Three trials with no clear answer is too little research, D. Both Hawkes trials were in healthy men, which doesn't fit applies_to 'Men with fertility problems'. Leaving out Safarinejad 2009 for its expression of concern is right.",
+   "fix": "Grade D, effect too_little_research, studies 3, applies_to null. Move the +15.3 out of the headline number or say in the same sentence that one of its two trials added vitamin E. grade_reason: 'Only three placebo-controlled trials tested selenium alone. One leaned positive, one found nothing, and in one, sperm swam worse.' Add Sabeti 2021 to the antioxidant blends group, along with Bahmyari 2021 (selenium, vitamin E and folic acid, 70 men, no gain).",
+   "evidence_pmids": [
+    "40431450",
+    "34516655",
+    "9698665",
+    "8575984",
+    "32572802",
+    "19342701",
+    "11545288",
+    "33497041"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "rows > Thyroid Function (grade, effect)",
+   "problem": "RUBRIC.md gives D here, not C. The row covers everyone with Hashimoto's and counts all 24 trials. The pool that matches that is Huwiler's all-patient TSH result, -0.21 (-0.43 to 0.01), which touches no effect, and 17 of 24 trials (71%) are null. That meets both halves of the rule for 'none', and the rule for 'trivial' says the main pooled range must be clear. The two clear results are a subgroup (people not on thyroid pills, 7 comparisons, 869 people) and one time point (6 months, Zhang 2025), which the rubric sends to groups. It is a close call: the untreated pool was Huwiler's planned main outcome, and I gave C blind. The count of 24 checks out, and a drop in antibodies is kept clearly apart from feeling better everywhere on the page.",
+   "fix": "Effect none, grade D. Keep the text almost as it is, and put the untreated finding in groups, where it already is. If C is kept, narrow the row to people not on thyroid pills and count only their trials.",
+   "evidence_pmids": [
+    "38243784",
+    "40898469",
+    "38215286"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "high",
+   "where": "rows > LDL Cholesterol, Triglycerides, HDL Cholesterol (studies, and \"Averaged over 25 trials\" in the LDL text)",
+   "problem": "25 is the number of trials in Saadh 2024 as a whole, for all its blood fats. RUBRIC.md says never the whole review's total. The rows admit this in the basis line but still show 25 on the page. Yang 2026's Table 1 lists which trials reported each fat: 17 for LDL, 19 for triglycerides, 18 for HDL. Letters don't change.",
+   "fix": "Use 17, 19 and 18 with studies_min true, and say the count comes from the trials listed in Yang 2026. In the LDL text, change 'Averaged over 25 trials' to 'Averaged over many trials'.",
+   "evidence_pmids": [
+    "42958331",
+    "39260819"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "safety > interactions / talk_to_clinician_first",
+   "problem": "A warning is missing: selenium when iodine is low. In 52 children short of both, 50 mcg a day of selenium dropped the thyroid hormone T4 from 73.1 to 48.3 nmol/L, and a later paper from the same setting says selenium shouldn't be given without iodine or thyroid hormone when both are low. People buy selenium for their thyroid, so this matters.",
+   "fix": "Add: 'If you're low in iodine too, selenium alone can lower your thyroid hormone. Sort out iodine first with a doctor.' Cite both papers.",
+   "evidence_pmids": [
+    "1424183",
+    "8427203"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "safety > interactions (cisplatin)",
+   "problem": "The page reports only a trial of a mix and a review's caution. It doesn't say that cisplatin can lower selenium levels, which is the interaction official pages describe. That page (NIH) refused to open for me, so I only saw it in search excerpts. The advice itself, ask your cancer team first, is right, and I found no human trial showing harm.",
+   "fix": "When the NIH professional sheet or a paper can be opened, add 'Cisplatin can lower selenium levels'. Until then leave the line as it is.",
+   "evidence_pmids": [
+    "15251161",
+    "22073154"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "rows > Type 2 Diabetes Risk (counter_evidence, grade_reason)",
+   "problem": "The wording matches a range that touches 1.00: 'may slightly raise', 'not fully settled'. But the page lists only the three reviews that call it unclear. It misses Vinceti 2018, the review in this line of work whose range is clear: 5 trials, RR 1.11 (1.01 to 1.22). As written, the reader hears one side.",
+   "fix": "Add: 'Another review of 5 trials put the rise at 11%, just clear of chance (1.01 to 1.22).' Caution stays.",
+   "evidence_pmids": [
+    "29974401",
+    "36698500"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "rows > Blood Glucose and Type 2 Diabetes Risk (type 2 diabetes groups and text)",
+   "problem": "One-sided for people who already have diabetes. The page cites one trial where sugar got worse. A 2026 placebo trial in 50 people with type 2 diabetes and nerve damage found the opposite at 200 mcg for 8 weeks: fasting sugar -33.95 mg/dL (-64.2 to -5.5) and HbA1c -1.20 points (-1.79 to -0.61). It is small and short, and the drop is surprisingly large. The count of 28 is right: it is the number of reports that measured fasting sugar.",
+   "fix": "Add one line to the type 2 diabetes group: 'A small 2026 trial found the opposite, a drop over 8 weeks.' D and Caution both stay.",
+   "evidence_pmids": [
+    "42631762",
+    "23633679",
+    "42958331"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "rows > Bone Density (studies, plain_english)",
+   "problem": "Only Walsh 2021 measured bone density. Perri 2022 measured four blood markers and nothing else, so 'They didn't help, even after 5 years' goes further than the data, because the 5-year result is markers only.",
+   "fix": "Studies 1, effect too_little_research, D stays. Text: 'One 26-week trial found no gain in bone density. A 5-year trial saw no change in blood markers of bone.' Or drop the row (see F15).",
+   "evidence_pmids": [
+    "33842907",
+    "36093566"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "rows > Preeclampsia (studies, groups, grade_reason)",
+   "problem": "'Two small trials' is out of date. The UK trial (230 women) did report cases: no clear difference among its secondary outcomes, and a lower risk only after leaving out women who skipped pills (OR 0.30, 0.09 to 1.00). A 2016 review pooled 3 trials with 439 women, RR 0.28 (0.09 to 0.84). A 2023 review set aside 11 reports after integrity checks. None of these is on the page.",
+   "fix": "Studies 3, add the 2016 and 2023 reviews and the UK case result, and change 'Two small trials' to 'Three small trials'. D stays: few cases and weak trials.",
+   "evidence_pmids": [
+    "25571960",
+    "24708917",
+    "26516080",
+    "37716440"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "medium",
+   "where": "rows > Joint Pain (studies)",
+   "problem": "7 studies and 367 people is the total for all of Long 2025, not for pain. The page also misses three things: Tarp 1985 (40 people, 6 months, no benefit), Heinle 1997 (70 people, positive on tender joints) and a 2007 review of 5 selenium trials that found no convincing evidence.",
+   "fix": "Count by hand the trials that measured pain or tender joints. I can confirm at least 3 (Peretz 2001, Heinle 1997, Mehrpooya 2023), so 3 with studies_min true, participants null. Add the three missing sources. C, mixed, stays.",
+   "evidence_pmids": [
+    "40695138",
+    "11578015",
+    "3909379",
+    "9417493",
+    "17522095",
+    "37306592"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "medium",
+   "where": "rows > Insulin Sensitivity (applies_to, grade_reason)",
+   "problem": "applies_to names people with type 2 diabetes, but in Yang 2026 they are the group WITHOUT a clear gain, -0.50 (-1.08 to 0.08). People without diabetes had the clear one, -0.62 (-0.94 to -0.29). And 'trials outside Asia don't' find a gain isn't what the review shows for insulin resistance: every trial in that pool was in Asia.",
+   "fix": "applies_to null. grade_reason: 'Short trials, all from Asia, find a gain. A US trial of almost 3 years didn't, and several papers in this area have been flagged for data problems.'",
+   "evidence_pmids": [
+    "42958331",
+    "30899530"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "medium",
+   "where": "proposed claim: Thyroid Eye Disease",
+   "problem": "Worth a row. People with Graves' disease buy selenium for this, and it has real trials: Marcocci 2011 (159 people, mild disease, better), Ahn 2025 (Korea, people with enough selenium, no quality of life gain) and others. A 2026 review pools 5 trials with 303 people: activity score -1.05 (-1.61 to -0.48), but quality of life RR 1.72 (0.43 to 6.92). The gain is in mild disease.",
+   "fix": "Add the row: C, mixed, low consistency, 5 studies, for people with thyroid eye disease. Say that it may help mild disease where selenium is low, and that an eye doctor should guide it.",
+   "evidence_pmids": [
+    "42355878",
+    "21591944",
+    "40014353"
+   ]
+  },
+  {
+   "id": "F13",
+   "severity": "low",
+   "where": "rows > Cancer Risk (counter_evidence, groups)",
+   "problem": "Grade, numbers and the 91% figure are right and described fairly as a side analysis. Two gaps. The 2026 SELECT follow-up is quoted only for fewer melanomas, not for the unclear leans the other way (for example myeloma HR 1.28, 0.73 to 2.26). And the prostate line uses 432 against 416 cases, when a longer follow-up has 575 cases on selenium, HR 1.09 (99% CI 0.93 to 1.27).",
+   "fix": "Use the longer follow-up for prostate cancer, and add 'some other cancers leaned the other way, but none clearly'. D stays.",
+   "evidence_pmids": [
+    "42581651",
+    "21990298"
+   ]
+  },
+  {
+   "id": "F14",
+   "severity": "low",
+   "where": "safety > upper_limit (US 400 mcg) and Brown 2001",
+   "problem": "Both 'second-hand' worries can be closed. EFSA 2023's Table 1, already a full-text source here, lists the US limit directly: 400 mcg a day for adults (IOM 2000). And Cheung 2001, from the same simvastatin and niacin trial, says in its abstract that the antioxidants were vitamins E and C, beta-carotene and selenium. The 255 mcg limit, the 330 mcg hair loss level, the limits for kids and the Brazil nut numbers all match their sources.",
+   "fix": "Cite EFSA 2023 for the 400 mcg, add Cheung 2001 for the ingredients, and drop both lines from unsure.",
+   "evidence_pmids": [
+    "36698500",
+    "11498460",
+    "11757504"
+   ]
+  },
+  {
+   "id": "F15",
+   "severity": "medium",
+   "where": "organization: 27 rows",
+   "problem": "Too many. The scope line asks about thyroid, long-term health, diabetes and the narrow safe range. Several rows are one-trial nulls few people would look up, and they bury the main ones.",
+   "fix": "Drop Muscle Strength, Endurance, Asthma Symptoms and Bone Density, or give them one shared line in the text. Fold Dementia into Cognition. Cataracts can go too. That leaves 21 rows, or 22 with Thyroid Eye Disease.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F16",
+   "severity": "low",
+   "where": "rows > Depression Symptoms, Mood, Asthma Symptoms, Endurance, Cognition",
+   "problem": "Small points. The migraine trial (Balali 2024) also measured depression and found no clear effect, but isn't counted in Depression (it would make 4 of 7 positive; C stays). Mood and Asthma say 'none' on 2 or 3 trials, where the rubric wants 4 or one very large one: 'too little research' fits, same D. The Cognition text calls the MoCA a memory test. It tests thinking more widely.",
+   "fix": "Add Balali to Depression, switch the two effects, and say 'thinking test'.",
+   "evidence_pmids": [
+    "38757125",
+    "16181615",
+    "17234657",
+    "25567069"
+   ]
+  }
+ ],
  "examine": [],
- "overall": {}
+ "overall": {
+  "accuracy": 7,
+  "clarity": 9,
+  "organization": 7,
+  "ready": "after fixes"
+ }
 }

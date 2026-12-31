@@ -1,6 +1,6 @@
 # Supplement Research Index: grading rules (v1.4)
 
-Status: method approved by Tony on 2026-12-23. Being used for the 62 launch supplements in `order.json`. Internal; `tools/` never deploys.
+Status: method approved by Tony on 2026-12-23. Used for the 62 launch supplements, then for the 38 added in Dec 2026 (99 in `order.json`, since Protein Powder became three). Internal; `tools/` never deploys.
 Replaces v0.2, which split "does it help" from "how sure are we" and confused readers.
 
 ## What a visitor sees

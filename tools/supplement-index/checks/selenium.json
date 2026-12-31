@@ -1,0 +1,598 @@
+{
+ "slug": "selenium",
+ "checked": "2026-12-31",
+ "retracted": [
+  {
+   "pmid": "34745288",
+   "who": "Sun 2021, Hashimoto's trial, retracted",
+   "in": "Huwiler 2024",
+   "effect_on_us": "Left out of our count of 24. Still inside Huwiler's pooled numbers. Its TSH result was null, so it doesn't prop up a benefit there."
+  },
+  {
+   "pmid": "30057015",
+   "who": "Raygan 2019, probiotic plus selenium, retracted",
+   "in": "none of ours",
+   "effect_on_us": "A mix. Not cited or counted."
+  },
+  {
+   "pmid": "19091331",
+   "who": "Safarinejad 2009, 468 infertile men, expression of concern (not retracted)",
+   "in": "none of ours; Michaelsen 2025 also shut out papers with a concern notice",
+   "effect_on_us": "Would be the largest positive sperm trial. Rightly left out of the count."
+  },
+  {
+   "pmid": "28528475",
+   "who": "One of seven Iranian metabolic trials with an expression of concern (also 26439877, 27647263, 26686847, 29936923, 27928721, 25510442)",
+   "in": "several sit inside Yang 2026 (blood sugar, insulin, CRP, blood fats)",
+   "effect_on_us": "None cited or counted one by one. They weaken the insulin and CRP gains. The page already warns, and neither row is above C."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "40431450",
+   "doi": "10.3390/nu17101710",
+   "how": "full_text",
+   "for": "Sperm Quality",
+   "confirms": false,
+   "note": "Motility +15.25 (11.71 to 18.80) matches, but the two trials are Sabeti 2021 (selenium plus vitamin E) and Scott 1998. Not a selenium-alone result."
+  },
+  {
+   "pmid": "34516655",
+   "doi": "10.22037/uj.v18i.6325",
+   "how": "abstract",
+   "for": "Sperm Quality",
+   "confirms": false,
+   "note": "60 men, selenium 200 mcg with vitamin E 400 units against placebo. A mix."
+  },
+  {
+   "pmid": "9698665",
+   "doi": "10.1046/j.1464-410x.1998.00683.x",
+   "how": "abstract",
+   "for": "Sperm Quality",
+   "confirms": true,
+   "note": "69 men. Selenium alone not clearly better; clear only once both selenium arms were combined."
+  },
+  {
+   "pmid": "38243784",
+   "doi": "10.1089/thy.2023.0556",
+   "how": "full_text",
+   "for": "Thyroid Function",
+   "confirms": true,
+   "note": "All page numbers match. My count from its table also gives 22 trials with a clear TSH result once Sun 2021 is left out."
+  },
+  {
+   "pmid": "19066370",
+   "doi": "10.1001/jama.2008.864",
+   "how": "full_text",
+   "for": "Cancer Risk, Type 2 Diabetes Risk, safety",
+   "confirms": true,
+   "note": "837 of 8,752 against 824 of 8,696; diabetes 724 against 669, RR 1.07 (99% CI 0.94 to 1.22); hair loss RR 1.28 (1.01 to 1.62)."
+  },
+  {
+   "pmid": "36698500",
+   "doi": "10.2903/j.efsa.2023.7704",
+   "how": "full_text",
+   "for": "Type 2 Diabetes Risk, Selenium Poisoning, safety",
+   "confirms": true,
+   "note": "RR 1.11 (1.00 to 1.24), all five trials lean up, SELECT 85% of the weight. Limit 255, hair loss level 330, kids 70 and 130, US 400 in Table 1."
+  },
+  {
+   "pmid": "42958331",
+   "doi": "10.1186/s12937-026-01376-w",
+   "how": "full_text",
+   "for": "Blood Glucose, Insulin Sensitivity, Inflammation, blood fats",
+   "confirms": false,
+   "note": "28 reports for fasting sugar and 18 for insulin resistance are right. Table 1 gives 17, 19 and 18 trials for LDL, triglycerides and HDL, not 25. The insulin resistance pool is all Asian."
+  },
+  {
+   "pmid": "42355878",
+   "doi": "10.3390/jcm15124710",
+   "how": "full_text",
+   "for": "proposed Thyroid Eye Disease",
+   "confirms": true,
+   "note": "5 trials, 303 people. Its Table 1 mislabels Marcocci 2011, so use it for the pools only."
+  },
+  {
+   "pmid": "29974401",
+   "doi": "10.1007/s10654-018-0422-8",
+   "how": "abstract",
+   "for": "Type 2 Diabetes Risk",
+   "confirms": false,
+   "note": "RR 1.11 (1.01 to 1.22), 5 trials. Missing from the page."
+  },
+  {
+   "pmid": "42631762",
+   "doi": "10.1007/s00394-026-04091-8",
+   "how": "abstract",
+   "for": "Blood Glucose",
+   "confirms": false,
+   "note": "50 people with diabetes, sugar fell. Opposite to the one trial we cite."
+  },
+  {
+   "pmid": "26516080",
+   "doi": "10.1007/s12011-015-0545-7",
+   "how": "abstract",
+   "for": "Preeclampsia",
+   "confirms": false,
+   "note": "3 trials, 439 women. Missing from the page."
+  },
+  {
+   "pmid": "37716440",
+   "doi": "10.1016/j.ajogmf.2023.101160",
+   "how": "abstract",
+   "for": "Preeclampsia",
+   "confirms": true,
+   "note": "11 reports set aside after integrity checks. Supports staying at D."
+  },
+  {
+   "pmid": "25571960",
+   "doi": "10.1017/S000711451400364X",
+   "how": "abstract",
+   "for": "Preeclampsia",
+   "confirms": false,
+   "note": "The UK trial did report cases of high blood pressure in pregnancy."
+  },
+  {
+   "pmid": "36093566",
+   "doi": "10.1002/jbmr.4703",
+   "how": "abstract",
+   "for": "Bone Density",
+   "confirms": false,
+   "note": "Blood markers only, no density."
+  },
+  {
+   "pmid": "1424183",
+   "doi": "10.1111/j.1365-2265.1992.tb02268.x",
+   "how": "abstract",
+   "for": "safety",
+   "confirms": false,
+   "note": "Thyroid hormone fell in children short of iodine and selenium. No warning on the page."
+  },
+  {
+   "pmid": "8427203",
+   "doi": "10.1093/ajcn/57.2.271S",
+   "how": "abstract",
+   "for": "safety",
+   "confirms": false,
+   "note": "Advises against selenium without iodine when both are low."
+  },
+  {
+   "pmid": "11498460",
+   "doi": "10.1161/hq0801.095151",
+   "how": "abstract",
+   "for": "safety",
+   "confirms": true,
+   "note": "Names selenium among the antioxidants in the simvastatin and niacin trial."
+  },
+  {
+   "pmid": "21990298",
+   "doi": "10.1001/jama.2011.1437",
+   "how": "abstract",
+   "for": "Cancer Risk",
+   "confirms": true,
+   "note": "Longer follow-up, still no benefit."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows > Sperm Quality > grade, effect",
+   "now": "C, mixed",
+   "should_be": "D, too_little_research",
+   "why": "The clear pooled gain mixes in a selenium plus vitamin E trial. Three placebo trials of selenium alone give no clear answer.",
+   "kind": "grade",
+   "evidence": [
+    {
+     "pmid": "34516655",
+     "doi": "10.22037/uj.v18i.6325",
+     "quote": "treatment group of oral Se (200 μg) in combination with vitamin E (400 units) for 3 months (n= 30) or placebo (n= 30)"
+    },
+    {
+     "pmid": "9698665",
+     "doi": "10.1046/j.1464-410x.1998.00683.x",
+     "quote": "Sperm motility increased in both selenium-treated groups, in contrast to a slight decline in the placebo group, but the difference was not significant."
+    },
+    {
+     "pmid": "40431450",
+     "doi": "10.3390/nu17101710",
+     "quote": "Two studies evaluated the effect of 100–200 µg/day of selenium for three months [54,55]."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows > Sperm Quality > studies, counted_trials",
+   "now": "5",
+   "should_be": "3: Scott 1998 (split), Hawkes 2009 (none), Hawkes 2001 (worse)",
+   "why": "Iwanier 1995 and Alahmar 2021 had no placebo group.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "8575984",
+     "doi": null,
+     "quote": "200 micrograms Se/day in the form of yeast-rich Se (group I, n = 16) or sodium selenite (group II, n = 17)"
+    },
+    {
+     "pmid": "32572802",
+     "doi": "10.1007/s12011-020-02251-3",
+     "quote": "randomly allocated to receive CoQ10 (200 mg/day) or selenium (200 μg/day) for 3 months"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows > Sperm Quality > applies_to",
+   "now": "Men with fertility problems",
+   "should_be": "null",
+   "why": "Two of the three counted trials were in healthy men.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "11545288",
+     "doi": null,
+     "quote": "Effects of dietary selenium on sperm motility in healthy men."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "rows > Thyroid Function > grade, effect",
+   "now": "C, trivial",
+   "should_be": "D, none",
+   "why": "The pool for everyone touches no effect and 17 of 24 trials are null. The clear results are a subgroup and one time point.",
+   "kind": "grade",
+   "evidence": [
+    {
+     "pmid": "38243784",
+     "doi": "10.1089/thy.2023.0556",
+     "quote": "All patients pooled, TSH: SMD -0.21 (95% CI -0.43 to 0.01; 26 cohorts, 2,063 people) (numbers from the full text, not a verbatim sentence)"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "rows > LDL Cholesterol > studies",
+   "now": "25",
+   "should_be": "17, studies_min true",
+   "why": "25 is a whole-review total. 17 trials list LDL in Yang 2026 Table 1.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "42958331",
+     "doi": "10.1186/s12937-026-01376-w",
+     "quote": "Table 1, outcomes column (hand count: 17 trials list LDL-C)"
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "where": "rows > Triglycerides > studies",
+   "now": "25",
+   "should_be": "19, studies_min true",
+   "why": "As above; 19 trials list triglycerides.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "42958331",
+     "doi": "10.1186/s12937-026-01376-w",
+     "quote": "Table 1, outcomes column (hand count: 19 trials list TG)"
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "where": "rows > HDL Cholesterol > studies",
+   "now": "25",
+   "should_be": "18, studies_min true",
+   "why": "As above; 18 trials list HDL.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "42958331",
+     "doi": "10.1186/s12937-026-01376-w",
+     "quote": "Table 1, outcomes column (hand count: 18 trials list HDL-C)"
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "where": "rows > LDL Cholesterol > plain_english",
+   "now": "Averaged over 25 trials, LDL stayed where it was.",
+   "should_be": "Averaged over many trials, LDL stayed about where it was.",
+   "why": "Not all 25 are known to have measured LDL.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "39260819",
+     "doi": "10.1016/j.prostaglandins.2024.106901",
+     "quote": "LDL-C (WMD: 1.60; 95 % CI: -4.26, 7.46)"
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "where": "safety > interactions, talk_to_clinician_first",
+   "now": "(nothing on iodine)",
+   "should_be": "Add: If you're low in iodine too, selenium alone can lower your thyroid hormone. Sort out iodine first with a doctor.",
+   "why": "Missing warning with human data.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "8427203",
+     "doi": "10.1093/ajcn/57.2.271S",
+     "quote": "Selenium supplementation is thus not indicated without iodine or thyroid hormone supplementation in cases of combined selenium and iodine deficiencies."
+    },
+    {
+     "pmid": "1424183",
+     "doi": "10.1111/j.1365-2265.1992.tb02268.x",
+     "quote": "T4 fell from 73.1 to 48.3 nmol/L in 52 children on 50 mcg a day (numbers from the abstract)"
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "where": "rows > Type 2 Diabetes Risk > counter_evidence",
+   "now": "Three other reviews found a similar small rise that could be chance.",
+   "should_be": "Three other reviews found a similar small rise that could be chance. A fourth, of 5 trials, put it at 11% and just clear of chance (1.01 to 1.22).",
+   "why": "A review that points the other way was left out.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "29974401",
+     "doi": "10.1007/s10654-018-0422-8",
+     "quote": "selenium supplementation increased the risk of diabetes by 11% (RR 1.11, 95% CI 1.01-1.22)"
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "where": "rows > Blood Glucose > groups > Type 2 diabetes",
+   "now": "In one trial, fasting sugar and HbA1c ended up higher on selenium than on placebo.",
+   "should_be": "Add: A small 2026 trial found the opposite, with sugar falling over 8 weeks.",
+   "why": "Newer placebo trial with the opposite result.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "42631762",
+     "doi": "10.1007/s00394-026-04091-8",
+     "quote": "Selenium supplementation significantly reduced FBS [adjusted mean difference (aMD) (95% CI): -33.95 mg/dL(- 64.2 to - 5.5); p=0.021]"
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "where": "rows > Insulin Sensitivity > applies_to",
+   "now": "People with type 2 diabetes or related conditions",
+   "should_be": "null",
+   "why": "In Yang 2026 the gain is unclear in diabetes and clear without it.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "42958331",
+     "doi": "10.1186/s12937-026-01376-w",
+     "quote": "HOMA-IR subgroups: T2DM/GDM -0.50 (-1.08, 0.08); non-diabetic -0.62 (-0.94, -0.29) (table values)"
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "where": "rows > Insulin Sensitivity > grade_reason",
+   "now": "Short trials, mostly from Iran, find a gain. Longer trials and trials outside Asia don't",
+   "should_be": "Short trials, all from Asia, find a gain. A US trial of almost 3 years didn't",
+   "why": "Every arm in the insulin resistance pool was in Asia.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "42958331",
+     "doi": "10.1186/s12937-026-01376-w",
+     "quote": "HOMA-IR region subgroup table: all 19 arms are in Asia (table reading)"
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "where": "rows > Bone Density > studies, effect, plain_english",
+   "now": "2, none; They didn't help, even after 5 years.",
+   "should_be": "1, too_little_research; One 26-week trial found no gain in bone density. A 5-year trial saw no change in blood markers of bone.",
+   "why": "Perri 2022 measured blood markers only.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "36093566",
+     "doi": "10.1002/jbmr.4703",
+     "quote": "There was no significant effect of selenium supplementation on OC (6 months p = 0.37; 5 years p = 0.63), PINP"
+    }
+   ]
+  },
+  {
+   "id": "c15",
+   "where": "rows > Preeclampsia > studies, grade_reason",
+   "now": "2; Two small trials with few cases",
+   "should_be": "3; Three small trials with few cases. A 2016 review of three trials found fewer cases (RR 0.28, 0.09 to 0.84), but the trials were small.",
+   "why": "Missed review and the UK trial's own case result.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "26516080",
+     "doi": "10.1007/s12011-015-0545-7",
+     "quote": "the relative risk for preeclampsia was 0.28 (0.09 to 0.84) for selenium supplementation (p = 0.02)"
+    },
+    {
+     "pmid": "24708917",
+     "doi": "10.1017/S0007114514000531",
+     "quote": "None of the secondary outcome measures was significantly affected by treatment."
+    },
+    {
+     "pmid": "25571960",
+     "doi": "10.1017/S000711451400364X",
+     "quote": "On excluding non-compliers with Se treatment, Se supplementation also significantly reduced the OR for PE/PIH (OR 0.30, 95% CI 0.09, 1.00, P= 0.049)"
+    }
+   ]
+  },
+  {
+   "id": "c16",
+   "where": "rows > Joint Pain > studies, participants",
+   "now": "7, 367",
+   "should_be": "3 with studies_min true, null, or a full hand count of trials that measured pain",
+   "why": "Whole-review total.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "40695138",
+     "doi": "10.1016/j.jtemb.2025.127695",
+     "quote": "7 studies, 367 people is the total for the whole review (abstract only)"
+    }
+   ]
+  },
+  {
+   "id": "c17",
+   "where": "proposed row: Thyroid Eye Disease",
+   "now": "not on the page",
+   "should_be": "Add: C, mixed, low consistency, 5 studies, people with thyroid eye disease",
+   "why": "A main reason people with Graves' disease buy selenium, with 5 trials.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "42355878",
+     "doi": "10.3390/jcm15124710",
+     "quote": "5 trials, 303 people: activity score -1.05 (-1.61 to -0.48); quality of life RR 1.72 (0.43 to 6.92) (numbers from the full text)"
+    }
+   ]
+  },
+  {
+   "id": "c18",
+   "where": "safety > upper_limit > sources",
+   "now": "US 400 mcg cited from MacFarquhar 2010",
+   "should_be": "Cite EFSA 2023 Table 1 (IOM 2000, 400 mcg a day for adults)",
+   "why": "More direct source, already on the page.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "36698500",
+     "doi": "10.2903/j.efsa.2023.7704",
+     "quote": "Table 1: IOM (2000), 19 years and over, 400 μg/day (table entry)"
+    }
+   ]
+  },
+  {
+   "id": "c19",
+   "where": "safety > interactions > sources",
+   "now": "Brown 2001 ingredients taken from subject tags",
+   "should_be": "Add Cheung 2001",
+   "why": "Same trial, and its abstract names selenium.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "11498460",
+     "doi": "10.1161/hq0801.095151",
+     "quote": "vitamins E and C, beta-carotene, and selenium"
+    }
+   ]
+  },
+  {
+   "id": "c20",
+   "where": "rows > Cancer Risk > groups > Prostate cancer",
+   "now": "432 cases on selenium, 416 on placebo",
+   "should_be": "Use the longer follow-up: 575 cases on selenium, HR 1.09 (99% CI 0.93 to 1.27)",
+   "why": "Later and larger data from the same trial.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "21990298",
+     "doi": "10.1001/jama.2011.1437",
+     "quote": "575 cancers in the selenium group, HR 1.09 (99% CI 0.93-1.27) (numbers from the abstract)"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Thyroid Function C or D",
+   "verdict": "matters",
+   "note": "Strict reading of RUBRIC.md gives D. See c4."
+  },
+  {
+   "line": "Sun 2021 inside Huwiler",
+   "verdict": "accept",
+   "note": "Null on TSH and left out of the count."
+  },
+  {
+   "line": "Type 2 Diabetes, EFSA against other reviews",
+   "verdict": "settled",
+   "note": "Wording fits the range. Add Vinceti 2018 for balance."
+  },
+  {
+   "line": "Sperm Quality C, and the trial we couldn't identify",
+   "verdict": "matters",
+   "note": "Identified: Sabeti 2021, selenium with vitamin E. The row should be D."
+  },
+  {
+   "line": "Cognition",
+   "verdict": "accept",
+   "note": "D either way. The Cardoso correction has no text on PubMed."
+  },
+  {
+   "line": "Blood fats, 25 trials",
+   "verdict": "matters",
+   "note": "Replace with 17, 19 and 18."
+  },
+  {
+   "line": "Joint Pain, 7",
+   "verdict": "matters",
+   "note": "Needs a count of trials that measured pain."
+  },
+  {
+   "line": "Integrity notices",
+   "verdict": "accept",
+   "note": "Handled fairly."
+  },
+  {
+   "line": "Endurance dose, 180 or 240 mcg",
+   "verdict": "accept",
+   "note": "No effect on the grade."
+  },
+  {
+   "line": "Muscle Strength, trials left out",
+   "verdict": "accept",
+   "note": "Right to leave out an IV trial and a mix."
+  },
+  {
+   "line": "Mood, Benton counted once",
+   "verdict": "accept",
+   "note": "Same 50 people."
+  },
+  {
+   "line": "Clark 1996 and Mao 2014 corrections",
+   "verdict": "accept",
+   "note": "Neither carries a grade."
+  },
+  {
+   "line": "SAFETY: NIH sheets blocked, US 400 mcg",
+   "verdict": "settled",
+   "note": "EFSA 2023 Table 1 lists it. The cisplatin line still needs the NIH page or a paper."
+  },
+  {
+   "line": "SAFETY: medical help advice",
+   "verdict": "accept",
+   "note": "Sensible caution, nothing overstated."
+  },
+  {
+   "line": "SAFETY: Brown 2001 ingredients",
+   "verdict": "settled",
+   "note": "Cheung 2001 names selenium."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://ods.od.nih.gov/factsheets/Selenium-HealthProfessional/",
+   "would_settle": "Cisplatin lowering selenium levels, and the US 400 mcg limit first-hand",
+   "matters": true
+  },
+  {
+   "url": "https://journals.sbmu.ac.ir/urolj/index.php/uj/article/download/6325/4103",
+   "would_settle": "Whether Sabeti 2021 had a selenium-only group. The abstract says two groups, so probably not.",
+   "matters": false
+  }
+ ],
+ "grades": "Two letters should change under RUBRIC.md: Sperm Quality C to D (the clear pool includes a mix, and only 3 placebo trials tested selenium alone) and Thyroid Function C to D (main pool touches no effect, 17 of 24 null; a close call). All others follow the rubric. Blind grades differed on 1 of 27 (Migraines, no change asked). Several grades had been named in the launch message, so the match is partly not blind."
+}
