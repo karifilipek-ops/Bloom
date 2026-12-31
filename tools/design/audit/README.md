@@ -14,6 +14,6 @@ node tools/design/audit/apply.mjs 01A 02 08A --root .
 ```
 
 Any mix applies, in any order. Don't rewrite them: what was approved is what the preview showed. Then:
-1. Update the tests in the list below that describe the old design, and `DESIGN.md` where a rule changed.
+1. Update the tests that describe the old design, and `DESIGN.md` where a rule changed. With **03**, a test has to pick male or female, hours, age and goal before it presses Calculate (`answers`, `save-consistency`, `calc-motion`, `members`). With **01**, A reads a resting pulse of 30 or less (55 or less after exercise) as a 15-second count and anything higher as beats per minute; B has a switch. With **06**, "the bar agrees with the numbers above it" in `answers` reads a bar that is no longer there.
 2. Do the "Motion and navigation check" and the "Fresh-eyes test" in CLAUDE.md before asking to launch.
 3. Once the picked ones are live, delete this folder.
