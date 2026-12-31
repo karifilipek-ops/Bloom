@@ -1,12 +1,12 @@
 {
  "slug": "apigenin",
  "reviewed": "2026-12-31",
- "visitor_conclusion": "",
- "right_conclusion": null,
+ "visitor_conclusion": "Nobody knows whether apigenin capsules do anything for sleep, calm, testosterone or NAD. The sleep research people quote is on chamomile, and the one blend trial found nothing. Ask a doctor first if I take a blood thinner.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Sleep Quality",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 0,
@@ -14,7 +14,7 @@
   },
   {
    "claim": "Falling Asleep",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 0,
@@ -22,7 +22,7 @@
   },
   {
    "claim": "Anxiety",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 0,
@@ -30,7 +30,7 @@
   },
   {
    "claim": "Testosterone",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 0,
@@ -38,7 +38,7 @@
   },
   {
    "claim": "NAD Levels",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 0,
@@ -46,14 +46,119 @@
   },
   {
    "claim": "Bleeding",
-   "ours": null,
+   "ours": "Unclear",
    "mine": "Unclear",
    "my_effect": "nobody has measured it with isolated apigenin; parsley and chamomile trials found no change in clotting",
    "my_studies": 0,
    "why_if_different": ""
   }
  ],
- "findings": [],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "copy/apigenin.json summary",
+   "problem": "\"No one has tested apigenin by itself in people\" is not true. A randomized trial of apigenin alone (NCT05999682, 50 mg a day by stomach tube for 4 days, 20 older sepsis patients) finished in January 2024 with no results posted; healthy men swallowed pure apigenin in the absorption study the page itself cites; and a cream with apigenin was tested against the same cream without it. What holds is narrower: no trial of apigenin alone for sleep, anxiety, testosterone or NAD was found.",
+   "fix": "Summary: \"No trial has tested apigenin alone for sleep, calm or testosterone. The sleep evidence everyone quotes is chamomile, a different product.\"",
+   "evidence_pmids": [
+    "35452808",
+    "27279007"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "sleep-quality, falling-asleep, anxiety, dosing, forms and safety: \"the one trial with apigenin in the bottle\"",
+   "problem": "There is a second one, and it points the other way. Gurney 2026 (preprint, SportRxiv, doi 10.51224/sportrxiv.1090) is a randomized, double-blind, placebo-controlled crossover in 14 active adults: two weeks of magnesium bisglycinate, L-theanine, apigenin, myo-inositol, tart cherry and BioPerine gave better self-rated sleep (GSQS -0.388, 95% CI -0.688 to -0.089, p=0.011) and less trouble falling asleep (p<0.001). The page shows only the trial that found nothing.",
+   "fix": "Say two blend trials exist and that they disagree. Put Gurney in counter_evidence for Sleep Quality and Falling Asleep, marked as a small preprint not yet peer reviewed. Do not count it: six ingredients. Grades stay D.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F3",
+   "severity": "high",
+   "where": "rows/falling-asleep counter_evidence and groups/2",
+   "problem": "The page says the placebo group \"improved just as much\". Zick 2011's table says otherwise: chamomile went from 50.3 to 34.2 minutes, placebo from 33.9 to 32.9. The gap was not statistically clear (p=0.41), and the chamomile group started out much worse, but placebo barely moved.",
+   "fix": "Say chamomile fell about 16 minutes and placebo about 1, the groups started far apart, and in 34 people the gap could still be chance.",
+   "evidence_pmids": [
+    "21939549"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "high",
+   "where": "rows/anxiety grade_reason, groups/0, studies_basis",
+   "problem": "The page uses the 2026 review as proof that no human trials exist (\"looking for exactly this counted 21 of them and no human trials\"). That review only accepted animal studies, so it could not have found one. Only 7 of its 21 studies measured anxiety; 14 were depression only.",
+   "fix": "Say the review looked only at animals and that 7 of its 21 studies measured anxiety. Rest the \"no human trial\" statement on our own search.",
+   "evidence_pmids": [
+    "42488186"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "high",
+   "where": "rows/sleep-quality groups/1 and counter_evidence",
+   "problem": "Wrong count. The 1.9-point result pools five trials, not \"ten chamomile trials in 772 people\". Ten trials and 772 people is the whole review.",
+   "fix": "\"A 2024 review found ten chamomile trials. In the five that could be pooled, sleep scores came out 1.9 points better than placebo on a 21-point scale...\"",
+   "evidence_pmids": [
+    "39106912"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "rows/bleeding plain_english, grade_reason, counter_evidence",
+   "problem": "A directly relevant trial is missing, and \"the one human measurement\" is wrong because of it. Schwartz 2023, randomized, placebo-controlled crossover, 12 healthy adults: a week of chamomile capsules standardized to 1.2% apigenin, or 9 tea bags a day, did not change prothrombin time, INR or other clotting tests. It did not test people on warfarin.",
+   "fix": "Add it as a source and a group. Say two small human studies, parsley and chamomile, found no change in healthy people, and neither covers people on blood thinners. Grade stays Unclear and the warfarin warning stays.",
+   "evidence_pmids": [
+    "37730613"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "sleep-quality groups/0, anxiety groups/3, forms/4, myths/2",
+   "problem": "\"In 103 adults the evening capsule...\" overstates the test. 103 is all four arms; 25 people took only the evening capsule and 27 took placebo, and 11 people were left out of the ring data. The myth also says time awake went up \"in that group\". That is a change over time, the morning group had it too, and the paper's own discussion says it went down.",
+   "fix": "Give the arm sizes (25 against 27). Drop the time-awake sentence.",
+   "evidence_pmids": [
+    "42829807"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "one_liner, plain_english, forms/1, myths/0: \"about 1% apigenin\"",
+   "problem": "True of some extracts, not of the insomnia trial's: 90 mg held 3.9 mg of apigenin, about 4%, so 540 mg a day gave roughly 23 mg, close to half a 50 mg capsule. The page leans on the 1% to call the two far apart.",
+   "fix": "\"Usually about 1%, though the extract in the insomnia trial held about 4%.\" The point that chamomile is a different product still stands.",
+   "evidence_pmids": [
+    "21939549",
+    "37730613"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "rows/nad-levels and rows/falling-asleep",
+   "problem": "Two rows don't earn a place. NAD Levels has no human data, is not on the claims list for this page, and repeats the NAD myth almost word for word. Falling Asleep repeats Sleep Quality: same missing trials, same blend trial, same chamomile, same D. Testosterone is thin too, but it is a listed claim that buyers ask about.",
+   "fix": "Drop NAD Levels and keep the myth. Fold Falling Asleep into Sleep Quality as a group, unless the claims list requires it. Keep Testosterone and Bleeding.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F10",
+   "severity": "low",
+   "where": "rows/anxiety plain_english; forms/3",
+   "problem": "The summary picks the one rat study that found no calming, while the review reports changes toward calm in most of the 7. And \"nobody has tested whether eating it does anything for sleep\" leaves out that the 2024 review the page cites reports a link between low apigenin intake and worse sleep in a survey.",
+   "fix": "Add both in half a sentence each; a survey link is not proof.",
+   "evidence_pmids": [
+    "42488186",
+    "38476603"
+   ]
+  }
+ ],
  "examine": [],
- "overall": {}
+ "overall": {
+  "accuracy": 6,
+  "clarity": 8,
+  "organization": 7,
+  "ready": "after fixes"
+ }
 }

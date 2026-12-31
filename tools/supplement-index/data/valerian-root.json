@@ -4,7 +4,7 @@
  "updated": "2026-12-31",
  "rubric": "1.4",
  "status": "draft",
- "one_liner": "Cheap, mild and low risk, but a weak sleep aid: it doesn't get you to sleep faster or keep you asleep longer, and the one thing it has going for it is that some people say their sleep feels better on it.",
+ "one_liner": "Cheap, mild and low risk, but a weak sleep aid: it won't get you to sleep faster or keep you asleep longer. The one thing in its favor is that some people say their sleep feels better on it.",
  "rows": [
   {
    "id": "falling-asleep",
@@ -45,7 +45,8 @@
     {
      "pmid": "17940604",
      "who": "Oxman 2007",
-     "result": "none"
+     "result": "none",
+     "funding_or_coi": "Tablets packaged and shipped by the manufacturer Cederroth International AB; trial run by a government health services research institute"
     },
     {
      "pmid": "18482867",
@@ -71,7 +72,7 @@
    "grade_reason": "Pooling the randomized trials, the time people took to drop off was no different from a dummy pill. Six of the 9 trials we counted found nothing, including every one that recorded sleep with electrodes. The two that found a gain were a questionnaire study from 1982 and a 2024 trial of a branded extract supplied by its maker.",
    "safety_label": null,
    "effect_number": "Pooled difference in time to fall asleep 0.70 minutes (95% CI -3.44 to 4.83) in the 2010 meta-analysis, which selected 18 randomized placebo-controlled trials in all. In the largest single trial (405 people) sleep onset latency gave p = 0.89.",
-   "real_life": "Less than a minute, and it could fall either side of no change. If you take 40 minutes to drop off now, expect about 40 minutes.",
+   "real_life": "The gap is under a minute, and it could fall either side of no change. If you take 40 minutes to drop off now, expect about 40 minutes.",
    "groups": [
     {
      "group": "Measured in a sleep lab",
@@ -136,7 +137,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "There were no statistically significant effects of treatment for any of the five outcome measures in the repeated measures analysis of variance (p = 0.06 for night awakenings to 0.89 for sleep onset latency",
-     "funding_or_coi": "Tablets supplied by the manufacturer Cederroth International AB; trial run by a public research centre"
+     "funding_or_coi": "Tablets packaged and shipped by the manufacturer Cederroth International AB; trial run by a government health services research institute"
     },
     {
      "pmid": "10761819",
@@ -337,7 +338,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "the difference between the valerian group (29%) and the placebo group (21%) was not statistically significant (difference 7.5%; 95% CI-0.9 to 15.9; p = 0.08)",
-     "funding_or_coi": "Tablets supplied by the manufacturer Cederroth International AB; trial run by a public research centre"
+     "funding_or_coi": "Tablets packaged and shipped by the manufacturer Cederroth International AB; trial run by a government health services research institute"
     },
     {
      "pmid": "37899385",
@@ -452,7 +453,8 @@
     {
      "pmid": "17940604",
      "who": "Oxman 2007",
-     "result": "none"
+     "result": "none",
+     "funding_or_coi": "Tablets packaged and shipped by the manufacturer Cederroth International AB; trial run by a government health services research institute"
     },
     {
      "pmid": "15022653",
@@ -537,7 +539,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "There were similar trends favouring the valerian group for night awakenings (difference = 6.0%, 95% CI-0.5 to 12.5) and sleep duration (difference = 7.5%, 95% CI-1.0 to 16.1)",
-     "funding_or_coi": "Tablets supplied by the manufacturer Cederroth International AB; trial run by a public research centre"
+     "funding_or_coi": "Tablets packaged and shipped by the manufacturer Cederroth International AB; trial run by a government health services research institute"
     },
     {
      "pmid": "15022653",
@@ -865,7 +867,7 @@
    ],
    "dose": "255 mg three times a day, or 530 mg twice a day",
    "duration": "8 weeks",
-   "plain_english": "Two small trials in Iran found fewer and milder hot flashes on valerian, and nothing of this size has been tried anywhere else. Both ran only 8 weeks and leaned on before-and-after comparisons inside each group. It's a promising maybe, not a settled answer, and it is not a stand-in for hormone therapy.",
+   "plain_english": "Two small trials in Iran found fewer and milder hot flashes on valerian, and nothing of this size has been tried anywhere else. Both ran only 8 weeks and leaned on before-and-after comparisons inside each group. It's a promising maybe rather than a settled answer.",
    "sources": [
     {
      "pmid": "24250592",
@@ -961,7 +963,7 @@
    ],
    "dose": "255 mg three times a day, started when bleeding begins",
    "duration": "3 days a cycle, for 2 cycles",
-   "plain_english": "Valerian may take a little off period cramps if you start it when bleeding begins. The trials are small, they disagree a lot, and the only one that compared it with an anti-inflammatory painkiller came out behind. Reviewers rate this evidence as low quality, so treat it as a mild option rather than a fix.",
+   "plain_english": "Valerian may take a little off period cramps if you start it when bleeding begins. The trials are small, they disagree a lot, and in the one trial against an anti-inflammatory painkiller it came out behind. Reviewers rate this evidence as low quality, so treat it as a mild option rather than a fix.",
    "sources": [
     {
      "pmid": "40965071",
@@ -1041,7 +1043,8 @@
     {
      "pmid": "27419099",
      "who": "Behboodi Moghadam 2016",
-     "result": "benefit"
+     "result": "benefit",
+     "funding_or_coi": "Authors report no conflict of interest"
     }
    ],
    "participants": 100,
@@ -1073,7 +1076,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "The results of this study showed that Valerian root extract may reduce emotional, physical, and behavioral symptoms of premenstrual syndrome.",
-     "funding_or_coi": null
+     "funding_or_coi": "Authors report no conflict of interest"
     },
     {
      "pmid": "33086877",
@@ -1533,7 +1536,7 @@
     "type": "RCT",
     "read": "full_text",
     "finding_quote": "Participants received a box with 60 tablets and instructions to swallow three tablets every night about one hour before going to bed for 14 days. The optimum dose of valerian is unknown",
-    "funding_or_coi": "Tablets supplied by the manufacturer Cederroth International AB; trial run by a public research centre"
+    "funding_or_coi": "Tablets packaged and shipped by the manufacturer Cederroth International AB; trial run by a government health services research institute"
    },
    {
     "pmid": "3936097",
@@ -1734,7 +1737,7 @@
  "myths": [
   {
    "claim": "Take it tonight and you'll sleep better tonight",
-   "reality": "Not how it behaved in the trials. Single doses did nothing in the sleep-lab studies, and the one trial that tested both a single dose and 2 weeks of nightly use only saw changes after the 2 weeks. If you're trying it, give it a fortnight.",
+   "reality": "Not how it behaved in the trials. Single doses did nothing in the sleep-lab studies, and the one trial that tested both a single dose and 2 weeks of nightly use only saw changes after the 2 weeks. If you're trying it, give it two weeks.",
    "sources": [
     {
      "pmid": "10761819",

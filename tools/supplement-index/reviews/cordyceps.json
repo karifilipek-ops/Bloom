@@ -218,5 +218,119 @@
   "clarity": 9,
   "organization": 9,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Jung 2019 (DOI 10.4163/jnh.2019.52.3.258) is counted as none and the text now says the one trial that counted colds found no clear drop. Also added a placebo trial of leftover COVID-19 symptoms, so the row has 3 trials (2 none, 1 benefit) and stays D. The misleading NK cell quote from the other Jung 2019 paper was replaced.",
+   "evidence_pmids": [
+    "36640004",
+    "30925876"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Checked the correction in full. The withdrawn eGFR figures are gone; the row now cites the correction and says it gives no end figure for placebo. Grade stays C.",
+   "evidence_pmids": [
+    "33354275"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Both trials opened as abstracts and counted as benefit: 4 trials, 3 better, 1 worse, mixed with low consistency, C.",
+   "evidence_pmids": [
+    "40726627",
+    "34858228"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Chen 2025 (DOI 10.15212/amm-2024-0089) counted as benefit, with the lack of a placebo stated. 3 trials, still D.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Both recoded none. Two more null trials were found (Yoon 2001; Paik 2006, DOI 10.5352/jls.2006.16.7.1090), so the row is now 13 trials: 4 benefit, 1 split, 8 none. Still mixed, low consistency, C.",
+   "evidence_pmids": [
+    "20804368"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Sentence added under interactions with its source. A probable hepatitis case was also found, so there is a new Liver Injury row: Caution, three published cases, five small trials with no change in liver tests.",
+   "evidence_pmids": [
+    "34889735",
+    "38033616"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "The page now says the single-dose result isn't published in a journal yet, in the Endurance group, the numbers and the timing advice.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Cognition row added: 1 trial, too little research, D.",
+   "evidence_pmids": [
+    "29199566"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Claim renamed Kidney Disease and proposed_claims emptied. Kidney Function is now a safety row: Caution, because 11 kidney injury cases were reported in Thailand (DOI 10.21203/rs.3.rs-1420916/v1, preprint) against five small trials with no change.",
+   "evidence_pmids": [
+    "41947147"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Now says about 70 to 80 thousandths of a second and gives both sets of numbers.",
+   "evidence_pmids": [
+    "42455764"
+   ]
+  },
+  {
+   "id": "Sleep Quality",
+   "action": "fixed",
+   "what": "D to C, as the reviewer graded it. See F3.",
+   "evidence_pmids": [
+    "40726627",
+    "34858228"
+   ]
+  },
+  {
+   "id": "Bronchitis (new)",
+   "action": "fixed",
+   "what": "Found in the extra search, not by the reviewer: a 238-person placebo trial and two trials without a placebo. New row, C, because fewer than 4 trials are counted and only one had a placebo.",
+   "evidence_pmids": [
+    "39193337",
+    "39460586"
+   ]
+  },
+  {
+   "id": "Asthma Symptoms (new)",
+   "action": "fixed",
+   "what": "Found in the extra search: two readable trials, neither with a placebo. New row, D.",
+   "evidence_pmids": [
+    "28050193",
+    "42759678"
+   ]
+  },
+  {
+   "id": "Heavy Metals",
+   "action": "fixed",
+   "what": "Text updated: 10 farmed samples in Korea had only trace metals (DOI 10.14480/jm.2026.24.2.42). Caution stays.",
+   "evidence_pmids": []
+  }
+ ]
 }
