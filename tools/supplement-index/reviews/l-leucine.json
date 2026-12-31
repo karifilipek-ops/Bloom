@@ -211,5 +211,96 @@
   "clarity": 9,
   "organization": 9,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Chaves Santos counted as no benefit for strength and for muscle (arm size, thumb muscle). A wider search found more missed trials: Backx 2018 and Sawicka 2022 (mass and strength, no benefit), Mendell 1984 (strength, no benefit) and La Bounty 2011 (conference summary: strength benefit, mass none). Strength is now 27 trials, 21 with no benefit. Mass is 29, 21 with no benefit. Both stay D.",
+   "evidence_pmids": [
+    "42785008",
+    "29772844",
+    "36259583",
+    "6399927"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "The newer pool inside the 12-month trial now leads the strength number and is added to the muscle number. The older pool stays beside it because it gives lean mass in kg and leg press.",
+   "evidence_pmids": [
+    "35174663",
+    "35845777"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Martínez-Arnau is now split: only the change from the start differed. 6 no benefit, 2 split.",
+   "evidence_pmids": [
+    "32230954"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Huang 2025 is named in Physical Function and in Muscle Strength, with the reason it doesn't change the grade: it counts protein drinks, and the results without vitamin D weren't clear.",
+   "evidence_pmids": [
+    "40805998"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Added the Cochrane review and the kidney nutrition guideline as sources. The wording of the caution stays.",
+   "evidence_pmids": [
+    "41542879",
+    "32829751"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Both places now say 4 of 15 on placebo refused their full amount. 'Strong taste' and 'some trials' became a taste of its own and one trial.",
+   "evidence_pmids": [
+    "25926725"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Kept 'three of four' and cited the fourth test, Newmire 2019, which found no change at about 16 g. The text says two of the three went in through a stomach tube.",
+   "evidence_pmids": [
+    "31689951",
+    "27655440",
+    "34064996"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Replaced the unsourced food line with the cited 0.7 to 3 g target. The same unsourced line in the dose section was replaced too.",
+   "evidence_pmids": [
+    "28642676"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Re-read the tables: arm muscle area favored leucine at 12 weeks (P=0.002), calf size didn't (P=0.071). Now counted as split in Muscle Mass, and explained in the unsure list.",
+   "evidence_pmids": [
+    "25926725"
+   ]
+  },
+  {
+   "id": "Endurance",
+   "action": "partly",
+   "what": "The reviewer's D matched ours at 3 trials. A fourth turned up (Iwashita 2006, conference summary, timed ride, no difference), so 'too little research' no longer fits. 1 benefit, 1 split and 2 nulls is mixed, a C, the same as Recovery. The advice stays: don't buy it for endurance.",
+   "evidence_pmids": [
+    "16265600",
+    "41745577",
+    "32191600"
+   ]
+  }
+ ]
 }
