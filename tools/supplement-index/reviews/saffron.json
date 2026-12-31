@@ -1,0 +1,187 @@
+{
+ "slug": "saffron",
+ "reviewed": "2026-12-31",
+ "visitor_conclusion": "",
+ "right_conclusion": null,
+ "blind_grades": [
+  {
+   "claim": "Depression Symptoms",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "moderate",
+   "my_studies": 22,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Sleep Quality",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 12,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Anxiety",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 14,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Mood",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 8,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Stress",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 7,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Appetite",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 3,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Body Weight",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "trivial",
+   "my_studies": 23,
+   "why_if_different": ""
+  },
+  {
+   "claim": "PMS Symptoms",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "moderate",
+   "my_studies": 3,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Period Pain",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 2,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Menopause Symptoms",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 2,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Erectile Function",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 4,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Libido",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 4,
+   "why_if_different": ""
+  },
+  {
+   "claim": "ADHD Symptoms",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "moderate",
+   "my_studies": 3,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Eye Disease",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 6,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Blood Glucose",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 10,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "trivial",
+   "my_studies": 9,
+   "why_if_different": ""
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 18,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Triglycerides",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "trivial",
+   "my_studies": 18,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Cognition",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 3,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Muscle Soreness",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "moderate",
+   "my_studies": 1,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Muscle Strength",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "moderate",
+   "my_studies": 1,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Bleeding",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "case report only; 2 to 3 short controlled trials show no clotting change",
+   "my_studies": 3,
+   "why_if_different": ""
+  }
+ ],
+ "findings": [],
+ "examine": [],
+ "overall": {}
+}

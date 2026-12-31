@@ -1,0 +1,368 @@
+{
+ "slug": "resveratrol",
+ "checked": "2026-12-31",
+ "retracted": [
+  {
+   "pmid": "35368930",
+   "who": "Fang 2022 (resveratrol with donepezil, Alzheimer's)",
+   "in": "none of our sources that we could see",
+   "effect_on_us": "None. We don't cite it."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "28989978",
+   "doi": "10.1038/s41698-017-0038-6",
+   "how": "full_text",
+   "for": "Safety: multiple myeloma",
+   "confirms": true,
+   "note": "Table 1: 24 patients, phase 2, about 4 months, 5.0 g SRT501, severe adverse events; text names renal failure. Doesn't say it was halted or how many."
+  },
+  {
+   "pmid": "32197410",
+   "doi": "10.3390/ijms21062084",
+   "how": "full_text",
+   "for": "Safety: multiple myeloma",
+   "confirms": true,
+   "note": "5.0 g daily, renal toxicity, one patient lost. Not cited on the page."
+  },
+  {
+   "pmid": "35153791",
+   "doi": "10.3389/fphar.2022.818179",
+   "how": "full_text",
+   "for": "Safety: multiple myeloma",
+   "confirms": true,
+   "note": "'even unexpected renal failure (Popat et al., 2013)'."
+  },
+  {
+   "pmid": "34052324",
+   "doi": "10.1016/j.canlet.2021.05.001",
+   "how": "abstract",
+   "for": "Safety: multiple myeloma",
+   "confirms": true,
+   "note": "Names resveratrol-induced kidney damage in multiple myeloma patients."
+  },
+  {
+   "pmid": "23205612",
+   "doi": "10.1111/bjh.12154",
+   "how": "abstract",
+   "for": "Safety: multiple myeloma",
+   "confirms": false,
+   "note": "Popat 2013, the trial itself: PubMed has no abstract, so nothing could be read."
+  },
+  {
+   "pmid": "20716633",
+   "doi": "10.1158/1940-6207.CAPR-09-0155",
+   "how": "full_text",
+   "for": "Safety: tamoxifen, warfarin, painkillers, diabetes pills; Bleeding",
+   "confirms": true,
+   "note": "CYP2C9 index +171%. States the tamoxifen concern outright."
+  },
+  {
+   "pmid": "38408073",
+   "doi": "10.1371/journal.pone.0297080",
+   "how": "full_text",
+   "for": "Safety: tamoxifen (other side)",
+   "confirms": false,
+   "note": "Cells only: resveratrol did not interfere with tamoxifen. No patient study found, so 'may' is right."
+  },
+  {
+   "pmid": "28315369",
+   "doi": "10.1016/j.fct.2017.03.024",
+   "how": "abstract",
+   "for": "Safety: hormone-sensitive cancer",
+   "confirms": true,
+   "note": "Mixed action on the estrogen receptor."
+  },
+  {
+   "pmid": null,
+   "doi": "10.2903/j.efsa.2016.4368",
+   "how": "abstract",
+   "for": "Safety: 150 mg a day, stomach trouble, CYP2C9",
+   "confirms": true,
+   "note": "Read through its OpenAlex record; every quote on the page matches."
+  },
+  {
+   "pmid": "24514907",
+   "doi": "10.1113/jphysiol.2013.270256",
+   "how": "abstract",
+   "for": "Endurance",
+   "confirms": true,
+   "note": "Not on the page. No effect of resveratrol on the training gain in time to exhaustion."
+  },
+  {
+   "pmid": "43245188",
+   "doi": "10.1097/MD.0000000000051994",
+   "how": "abstract",
+   "for": "Cognition, Alzheimer's brain volume",
+   "confirms": true,
+   "note": "Not on the page. Two trials with greater brain-volume loss."
+  },
+  {
+   "pmid": "41987155",
+   "doi": "10.1186/s12937-026-01319-5",
+   "how": "full_text",
+   "for": "Liver Enzymes and review-of-reviews numbers",
+   "confirms": true,
+   "note": "ALT pool 30 trials, not 37."
+  },
+  {
+   "pmid": "31429599",
+   "doi": "10.1080/14017431.2019.1657584",
+   "how": "abstract",
+   "for": "Blood Flow",
+   "confirms": true,
+   "note": "Not counted on the page; split result in 10 people."
+  },
+  {
+   "pmid": "29193562",
+   "doi": "10.1111/dth.12578",
+   "how": "abstract",
+   "for": "Bleeding",
+   "confirms": false,
+   "note": "Title only: a letter on low platelets with resveratrol. One case report, not mentioned on the page."
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "safety/talk_to_clinician_first",
+   "now": "a trial of 5,000 mg a day was stopped after several patients' kidneys failed",
+   "should_be": "in a trial of 5,000 mg a day, some patients' kidneys failed",
+   "why": "Says only what papers we opened support. That it was stopped, and how many were affected, was seen in news search results only.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "28989978",
+     "doi": "10.1038/s41698-017-0038-6",
+     "quote": "the clinical trial found that it caused several severe adverse events, the most prominent of which was renal failure"
+    },
+    {
+     "pmid": "32197410",
+     "doi": "10.3390/ijms21062084",
+     "quote": "In a phase II clinical trial on patients with refractory multiple myeloma, a daily dose of 5.0 g of RE was administered."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "safety/sources",
+   "now": "no source for the multiple myeloma warning",
+   "should_be": "add Berman AY 2017, NPJ Precis Oncol, 'The therapeutic potential of resveratrol: a review of clinical trials.' and Shaito A 2020, Int J Mol Sci, 'Potential Adverse Effects of Resveratrol: A Literature Review.' (both read in full text)",
+   "why": "Every fact a visitor reads needs a source.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "28989978",
+     "doi": "10.1038/s41698-017-0038-6",
+     "quote": "the clinical trial found that it caused several severe adverse events, the most prominent of which was renal failure"
+    },
+    {
+     "pmid": "32197410",
+     "doi": "10.3390/ijms21062084",
+     "quote": "In a phase II clinical trial on patients with refractory multiple myeloma, a daily dose of 5.0 g of RE was administered."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "safety/sources",
+   "now": "no source for the hormone-sensitive cancer caution",
+   "should_be": "add Alamolhodaei NS 2017, Food Chem Toxicol, 'Resveratrol as MDR reversion molecule in breast cancer: An overview.' (abstract)",
+   "why": "Resveratrol can act on and block estrogen receptors. The wording 'check first' stays.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "28315369",
+     "doi": "10.1016/j.fct.2017.03.024",
+     "quote": "The mixed agonist and antagonist role of resveratrol for the estrogen receptor makes it a controversial but interesting molecule in cancer therapy, especially in hormone dependent cancers."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "safety/sources (Chow HH 2010) finding_quote",
+   "now": "pharmacologic doses of resveratrol could potentially lead to increased adverse drug reactions or altered drug efficacy due to inhibition or induction of certain CYPs",
+   "should_be": "It is possible that resveratrol could decrease the formation of endoxifen, thus affecting the chemopreventive or anticancer activity of tamoxifen.",
+   "why": "The page's tamoxifen line rests on this paper; its own sentence shows it. Or list the paper twice with both quotes.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "20716633",
+     "doi": "10.1158/1940-6207.CAPR-09-0155",
+     "quote": "It is possible that resveratrol could decrease the formation of endoxifen, thus affecting the chemopreventive or anticancer activity of tamoxifen."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "one_liner",
+   "now": "Helps arteries open a little wider. No proof it slows aging or helps you live longer, and it can blunt the gains from training.",
+   "should_be": "Helps arteries open a little wider. No proof it slows aging or helps you live longer, and it may blunt the gains from training.",
+   "why": "Two small trials found it, a third similar one didn't see it in time to exhaustion.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "24514907",
+     "doi": "10.1113/jphysiol.2013.270256",
+     "quote": "time to exhaustion in the one-legged knee-extensor endurance exercise test by ∼1.2-fold, with no significant additive or adverse effects of resveratrol on these parameters"
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "where": "rows/endurance/counter_evidence",
+   "now": "In one 12-week trial, 30 older adults who trained on 500 mg a day got stronger and tired less in a muscle test than those on placebo.",
+   "should_be": "In one 12-week trial, 30 older adults who trained on 500 mg a day got stronger and tired less in a muscle test than those on placebo. And in another 8-week trial in older men, 250 mg a day neither helped nor hurt how much longer they could exercise after training.",
+   "why": "The other side of the training warning is missing its closest trial. Add Olesen 2014 to counter_sources.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "24514907",
+     "doi": "10.1113/jphysiol.2013.270256",
+     "quote": "time to exhaustion in the one-legged knee-extensor endurance exercise test by ∼1.2-fold, with no significant additive or adverse effects of resveratrol on these parameters"
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "where": "rows/cognition/groups/3/finding",
+   "now": "In a year-long trial of 119 people, brain volume shrank faster on resveratrol than on placebo. Nobody knows yet what that means.",
+   "should_be": "In a year-long trial of 119 people, brain volume shrank faster on resveratrol than on placebo. A 2026 review found the same in a second trial. Nobody knows yet what that means.",
+   "why": "The signal has now been seen twice. Add the review (43245188) to the row's sources.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "43245188",
+     "doi": "10.1097/MD.0000000000051994",
+     "quote": "Two trials reported greater brain-volume loss with RV, of uncertain cause and significance."
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "where": "rows/liver-enzymes/studies",
+   "now": "37",
+   "should_be": "30",
+   "why": "The ALT pool had 30 trials; 37 is the whole review.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "41987155",
+     "doi": "10.1186/s12937-026-01319-5",
+     "quote": "Alanine aminotransferase No limitation Soltani, 2023 [16] 30 (1747)"
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "where": "rows/liver-enzymes/studies_basis",
+   "now": "Soltani 2023, which pooled 37 trials.",
+   "should_be": "Soltani 2023: 30 of its 37 trials were pooled for ALT, the main liver enzyme.",
+   "why": "Matches the new count.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "41987155",
+     "doi": "10.1186/s12937-026-01319-5",
+     "quote": "Alanine aminotransferase No limitation Soltani, 2023 [16] 30 (1747)"
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "where": "rows/blood-flow/studies",
+   "now": "8",
+   "should_be": "9",
+   "why": "Diaz 2020 fits the row and wasn't counted: add {pmid 31429599, who 'Diaz 2020', result 'split'}; participants 229 becomes 239.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "31429599",
+     "doi": "10.1080/14017431.2019.1657584",
+     "quote": "RV improved FMD in patients who had undergone coronary artery bypass grafting (CABG; -1.4 vs. 5.0%; p = .004), but not in those who had undergone percutaneous coronary intervention"
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  {
+   "line": "Blood Flow is a B on 8 small trials, three of them single-dose, and one (Pollack",
+   "verdict": "accept",
+   "note": "8 or 9 small trials, two reviews clear of zero, one clear null: moderate consistency and B follow from RUBRIC.md. A close call."
+  },
+  {
+   "line": "Cognition is mixed rather than no effect because the longest and largest trial, ",
+   "verdict": "accept",
+   "note": "Mixed and C is fair: two trials positive, both from one team, the rest null."
+  },
+  {
+   "line": "Bone Density: the 2021 review that pooled trials may not handle the 24-month cro",
+   "verdict": "accept",
+   "note": "C either way."
+  },
+  {
+   "line": "Joint Pain: three positive trials come from one team (Karim), one was registered",
+   "verdict": "accept",
+   "note": "C either way."
+  },
+  {
+   "line": "Memory: the review behind this grade prints an impossible range for delayed reca",
+   "verdict": "settled",
+   "note": "Leaving the impossible number out is right."
+  },
+  {
+   "line": "Endurance: Storgaard 2022 and Løkken 2021 are in people with rare muscle and fat",
+   "verdict": "accept",
+   "note": "D either way."
+  },
+  {
+   "line": "SAFETY: The multiple myeloma warning rests on news reports of the company's stat",
+   "verdict": "matters",
+   "note": "Kidney failure on 5.0 g a day in 24 myeloma patients is now sourced from an opened paper. 'Stopped' and the number of patients are not: reword as in c1."
+  },
+  {
+   "line": "SAFETY: Europe's 150 mg limit covers synthetic trans-resveratrol for adults only",
+   "verdict": "settled",
+   "note": "EFSA's 150 mg for adults matches word for word. The EU label rule was seen only in a search summary of EUR-Lex (blocked), so keep it off the page or add it once opened."
+  },
+  {
+   "line": "SAFETY: Brain volume shrank faster on up to 2,000 mg a day in the Alzheimer's tr",
+   "verdict": "accept",
+   "note": "Right strength, but it is now two trials: c7."
+  },
+  {
+   "line": "SAFETY: The tamoxifen and hormone-sensitive cancer cautions come from enzyme stu",
+   "verdict": "settled",
+   "note": "Tamoxifen: stated in Chow 2010's full text. Hormone-sensitive cancer: source added in c3. No patient outcomes for either, and the page's wording fits that."
+  },
+  {
+   "line": "SAFETY: The US government's LiverTox page was blocked, so the liver wording rest",
+   "verdict": "accept",
+   "note": "The liver wording matches the trials cited."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://eur-lex.europa.eu (Decision (EU) 2016/1190)",
+   "would_settle": "The EU label rule: people on medicines should use it only under medical supervision.",
+   "matters": true
+  },
+  {
+   "url": "https://myelomabeacon.org",
+   "would_settle": "Whether the myeloma trial was halted, and that 5 of 24 patients had kidney failure.",
+   "matters": true
+  },
+  {
+   "url": "https://efsa.onlinelibrary.wiley.com/doi/10.2903/j.efsa.2016.4368",
+   "would_settle": "Full EFSA opinion. Its summary was read elsewhere and matches.",
+   "matters": false
+  },
+  {
+   "url": "https://www.mskcc.org",
+   "would_settle": "A cancer center's own advice on hormone-sensitive cancer.",
+   "matters": false
+  }
+ ],
+ "grades": "all hold"
+}

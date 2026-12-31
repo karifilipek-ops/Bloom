@@ -1,0 +1,3204 @@
+{
+ "slug": "l-arginine",
+ "name": "L-Arginine",
+ "updated": "2026-12-31",
+ "rubric": "1.3",
+ "status": "draft",
+ "one_liner": "It may bring blood pressure down a little and help men with mild erection problems. It won't add reps, strength or muscle, and you shouldn't take it after a heart attack.",
+ "rows": [
+  {
+   "id": "blood-flow",
+   "claim": "Blood Flow",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 35,
+   "studies_basis": "Counted by hand: controlled trials of arginine taken by mouth on its own that measured how far an artery widens, or blood flow in a limb or the heart. 12 beat the comparison group, 4 did so only at some times, in some people or on one measure, 18 found no clear difference and 1 found worse flow. Two reviews pooled 12 and 19 trials of artery widening.",
+   "counted_trials": [
+    {
+     "pmid": "8621785",
+     "who": "Clarkson 1996",
+     "result": "benefit"
+    },
+    {
+     "pmid": "9105569",
+     "who": "Adams 1997",
+     "result": "benefit"
+    },
+    {
+     "pmid": "14518608",
+     "who": "Bode-Böger 2003",
+     "result": "benefit"
+    },
+    {
+     "pmid": "12419572",
+     "who": "Lekakis 2002",
+     "result": "benefit"
+    },
+    {
+     "pmid": "19300425",
+     "who": "Siasos 2009",
+     "result": "benefit"
+    },
+    {
+     "pmid": "17659795",
+     "who": "Lin 2008",
+     "result": "benefit"
+    },
+    {
+     "pmid": "12504835",
+     "who": "Sydow 2003",
+     "result": "benefit"
+    },
+    {
+     "pmid": "8925582",
+     "who": "Rector 1996",
+     "result": "benefit"
+    },
+    {
+     "pmid": "19592054",
+     "who": "Lucotti 2009",
+     "result": "benefit"
+    },
+    {
+     "pmid": "10716474",
+     "who": "Hambrecht 2000",
+     "result": "benefit"
+    },
+    {
+     "pmid": "9626172",
+     "who": "Lerman 1998",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23040413",
+     "who": "Monti 2013",
+     "result": "benefit"
+    },
+    {
+     "pmid": "10892657",
+     "who": "Prior 2000",
+     "result": "split"
+    },
+    {
+     "pmid": "17588688",
+     "who": "Siasos 2008",
+     "result": "split"
+    },
+    {
+     "pmid": "27281800",
+     "who": "Deveaux 2016",
+     "result": "split"
+    },
+    {
+     "pmid": "41248623",
+     "who": "Borges 2026",
+     "result": "split"
+    },
+    {
+     "pmid": "7560599",
+     "who": "Adams 1995",
+     "result": "none"
+    },
+    {
+     "pmid": "8609344",
+     "who": "Chin-Dusting 1996 (heart failure)",
+     "result": "none"
+    },
+    {
+     "pmid": "8797150",
+     "who": "Chin-Dusting 1996 (healthy adults)",
+     "result": "none"
+    },
+    {
+     "pmid": "10676669",
+     "who": "Blum 2000 (women after menopause)",
+     "result": "none"
+    },
+    {
+     "pmid": "10801756",
+     "who": "Blum 2000 (heart disease)",
+     "result": "none"
+    },
+    {
+     "pmid": "11499744",
+     "who": "Walker 2001",
+     "result": "none"
+    },
+    {
+     "pmid": "10933350",
+     "who": "Mullen 2000",
+     "result": "none"
+    },
+    {
+     "pmid": "12660684",
+     "who": "Abdelhamed 2003",
+     "result": "none"
+    },
+    {
+     "pmid": "19651674",
+     "who": "Jahangir 2009",
+     "result": "none"
+    },
+    {
+     "pmid": "17662090",
+     "who": "Schwedhelm 2008",
+     "result": "none"
+    },
+    {
+     "pmid": "33207606",
+     "who": "Smeets 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "7711463",
+     "who": "Hind 1994",
+     "result": "none"
+    },
+    {
+     "pmid": "31156743",
+     "who": "Streeter 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "19276857",
+     "who": "Fahs 2009",
+     "result": "none"
+    },
+    {
+     "pmid": "21813912",
+     "who": "Willoughby 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "21191143",
+     "who": "Tang 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "26280946",
+     "who": "Aguiar 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "17592080",
+     "who": "Wilson 2007",
+     "result": "none"
+    },
+    {
+     "pmid": "30057253",
+     "who": "Beckman 2018",
+     "result": "worse"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "12 of 35 trials found better flow, 4 found it only some of the time and 19 didn't. Most of the good results are in people whose arteries already worked poorly.",
+   "safety_label": null,
+   "effect_number": "How far an arm artery widens: +0.53 percentage points before eating (95% CI 0.12 to 0.93, I² 92%, 2021 review of 19 trials) and +2.0 points after a meal (0.9 to 3.1). When it started above 7%: -0.27 points (-1.5 to 1.0), no clear change.",
+   "real_life": "If you're young and healthy, expect no extra flow. In 15 to 24 people per trial, 7 to 12 g around lifting didn't push more blood through the arm.",
+   "groups": [
+    {
+     "group": "Lifters and other active adults",
+     "finding": "Six trials measured blood flow around strength exercise, with 3 to 12 g. Five found no difference. In the sixth, an arm artery was slightly wider for a minute after the last set, but the flow through it didn't change."
+    },
+    {
+     "group": "People whose arteries work poorly",
+     "finding": "This is where it helps, if it does. In people with high cholesterol, 21 g a day for 4 weeks took artery widening from 1.7% to 5.6%. Others with heart disease or type 1 diabetes got nothing."
+    },
+    {
+     "group": "Older adults",
+     "finding": "Healthy people over 70 improved in one small trial. In another, 19 people around 75 with diabetes or high blood pressure ended up with worse flow in their fingers."
+    }
+   ],
+   "dose": "3 to 24 g a day",
+   "duration": "One dose to 6 months",
+   "plain_english": "This is what arginine is sold on: your body turns it into nitric oxide, which relaxes blood vessels. In healthy people that mostly hasn't led to more blood flow, probably because they already have enough arginine. It looks more useful when arteries aren't working well, and even there the trials disagree.",
+   "sources": [
+    {
+     "pmid": "32980186",
+     "doi": "10.1016/j.clnu.2020.09.015",
+     "title": "Effects of tree nut and groundnut consumption compared with those of l-arginine supplementation on fasting and postprandial flow-mediated vasodilation: Meta-analysis of human randomized controlled trials.",
+     "first_author": "Smeets ETHC",
+     "year": 2021,
+     "journal": "Clinical nutrition (Edinburgh, Scotland)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "l-arginine supplementation (daily range: 3-21 g) increased fasting FMD by 0.53 PP (95% CI: 0.12, 0.93; P = 0.012; I 2 : 91.6%, P < 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19056561",
+     "doi": "10.3945/ajcn.2008.26544",
+     "title": "Increase in fasting vascular endothelial function after short-term oral L-arginine is effective when baseline flow-mediated dilation is low: a meta-analysis of randomized controlled trials.",
+     "first_author": "Bai Y",
+     "year": 2009,
+     "journal": "The American journal of clinical nutrition",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "l-arginine supplementation significantly increased FMD when the baseline FMD levels were <7% (WMD: 2.56%; 95% CI: 0.87, 4.25; P = 0.003), but had no effect on FMD when baseline FMD was >7%",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "8621785",
+     "doi": "10.1172/jci118632",
+     "title": "Oral L-arginine improves endothelium-dependent dilation in hypercholesterolemic young adults.",
+     "first_author": "Clarkson P",
+     "year": 1996,
+     "journal": "The Journal of clinical investigation",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "EDD improved from 1.7+/-1.3 to 5.6+/-3.0% (P<0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "14518608",
+     "doi": "10.1191/1358863x03vm474oa",
+     "title": "Oral L-arginine improves endothelial function in healthy individuals older than 70 years.",
+     "first_author": "Bode-Böger SM",
+     "year": 2003,
+     "journal": "Vascular medicine (London, England)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "L-Arginine significantly improved FMD (to 5.7 +/- 1.2%, p < 0.0001), whereas placebo had no effect",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41248623",
+     "doi": "10.1123/ijsnem.2025-0125",
+     "title": "Effect of Arginine Supplementation on Vasodilation and Muscular Performance in Young Men: A Randomized, Double-Blind, Crossover Study.",
+     "first_author": "Borges CC",
+     "year": 2026,
+     "journal": "International journal of sport nutrition and exercise metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Short-term oral ARG supplementation did not enhance muscular endurance, systemic NO concentration, or vascular function during upper limb resistance exercise in healthy young men",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2018 review of people with heart or metabolic disease found no clear change in blood flow until it took out the most extreme trials. In people with narrowed leg arteries, 6 months of arginine didn't improve artery function, and they gained less walking distance than people on placebo.",
+   "counter_sources": [
+    {
+     "pmid": "30577559",
+     "doi": "10.3390/nu11010015",
+     "title": "Association of l-Arginine Supplementation with Markers of Endothelial Function in Patients with Cardiovascular or Metabolic Disorders: A Systematic Review and Meta-Analysis.",
+     "first_author": "Rodrigues-Krause J",
+     "year": 2018,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "oral l-arginine supplementation was not associated with improvements on selected variables in these patients",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21191143",
+     "doi": "10.3945/jn.110.130138",
+     "title": "Bolus arginine supplementation affects neither muscle blood flow nor muscle protein synthesis in young men at rest or after resistance exercise.",
+     "first_author": "Tang JE",
+     "year": 2011,
+     "journal": "The Journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "an oral bolus (10 g) of arginine does not increase NO synthesis or muscle blood flow",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19276857",
+     "doi": "10.1249/mss.0b013e3181909d9d",
+     "title": "Hemodynamic and vascular response to resistance exercise with L-arginine.",
+     "first_author": "Fahs CA",
+     "year": 2009,
+     "journal": "Medicine and science in sports and exercise",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "blood flow was not augmented with supplementation",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21813912",
+     "doi": "10.1123/ijsnem.21.4.291",
+     "title": "Effects of 7 days of arginine-alpha-ketoglutarate supplementation on blood flow, plasma L-arginine, nitric oxide metabolites, and asymmetric dimethyl arginine after resistance exercise.",
+     "first_author": "Willoughby DS",
+     "year": 2011,
+     "journal": "International journal of sport nutrition and exercise metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the effects observed in hemodynamics, brachial-artery blood flow, and NOx can only be attributed to the resistance exercise",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17592080",
+     "doi": "10.1161/circulationaha.106.683656",
+     "title": "L-arginine supplementation in peripheral arterial disease: no benefit and possible harm.",
+     "first_author": "Wilson AM",
+     "year": 2007,
+     "journal": "Circulation",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the improvement in the L-arginine-treated group was significantly less than that in the placebo group (28.3% versus 11.5%; P=0.024)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30057253",
+     "doi": "10.1016/j.jash.2018.07.002",
+     "title": "Arginine impairs endothelial and executive function in older subjects with cardiovascular risk.",
+     "first_author": "Beckman JA",
+     "year": 2018,
+     "journal": "Journal of the American Society of Hypertension : JASH",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "L-arginine treatment worsened digital microvascular and executive function in older subjects with cardiovascular risk factors",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26280946",
+     "doi": "10.1007/s00394-015-1019-6",
+     "title": "L-Arginine supplementation does not enhance blood flow and muscle performance in healthy and physically active older women.",
+     "first_author": "Aguiar AF",
+     "year": 2016,
+     "journal": "European journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "acute L-arg supplementation provides no ergogenic effect on blood flow and muscle performance in older women",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-pump",
+   "claim": "Muscle Pump",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 2,
+   "studies_basis": "Counted by hand: placebo-controlled trials that measured blood in the muscle or arm size around lifting. One found more blood in the muscle between sets, one found the arm grew just as much on placebo.",
+   "counted_trials": [
+    {
+     "pmid": "22251130",
+     "who": "Alvares 2012",
+     "result": "benefit"
+    },
+    {
+     "pmid": "19276857",
+     "who": "Fahs 2009",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only two small trials measured anything like a pump, and they don't agree.",
+   "safety_label": null,
+   "effect_number": "6 g raised blood volume in the arm muscle during rest between sets (P ≤ 0.05). 7 g didn't change the rise in arm size after lifting.",
+   "real_life": "You might hold a bit more blood in the muscle between sets. In that trial it didn't come with any extra strength.",
+   "groups": [
+    {
+     "group": "During rest between sets",
+     "finding": "6 g raised the amount of blood in the biceps between three sets of 10, compared with placebo."
+    },
+    {
+     "group": "Arm size after a workout",
+     "finding": "In 18 young men, arms got bigger after bench press and curls, but no more with 7 g of arginine than without."
+    }
+   ],
+   "dose": "6 to 7 g",
+   "duration": "One dose before lifting",
+   "plain_english": "The famous pump has hardly been measured. One small trial saw more blood sitting in the muscle between sets, and another saw no difference in arm size. Neither shows that a pump from arginine leads to more reps or more growth.",
+   "sources": [
+    {
+     "pmid": "22251130",
+     "doi": "10.1139/h11-144",
+     "title": "Acute l-arginine supplementation increases muscle blood volume but not strength performance.",
+     "first_author": "Alvares TS",
+     "year": 2012,
+     "journal": "Applied physiology, nutrition, and metabolism = Physiologie appliquee, nutrition et metabolisme",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "acute L-arg supplementation increases Mbv during recovery from sets of resistance exercise with no increase in strength performance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19276857",
+     "doi": "10.1249/mss.0b013e3181909d9d",
+     "title": "Hemodynamic and vascular response to resistance exercise with L-arginine.",
+     "first_author": "Fahs CA",
+     "year": 2009,
+     "journal": "Medicine and science in sports and exercise",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "an increase in arm circumference (P = 0.0001) after exercise",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The trial that found more blood in the muscle found no gain in strength or total work.",
+   "counter_sources": []
+  },
+  {
+   "id": "muscle-endurance",
+   "claim": "Muscle Endurance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 8,
+   "studies_basis": "Counted by hand: placebo-controlled trials of arginine or arginine AKG that counted reps, total work or repeated efforts. None clearly beat placebo on every test, 1 did on one test only, 6 found no difference and 1 found fewer reps.",
+   "counted_trials": [
+    {
+     "pmid": "38260064",
+     "who": "Zart 2023",
+     "result": "split"
+    },
+    {
+     "pmid": "22510253",
+     "who": "Wax 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "27623757",
+     "who": "Meirelles 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "29544063",
+     "who": "Andrade 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "41248623",
+     "who": "Borges 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "22251130",
+     "who": "Alvares 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "16928472",
+     "who": "Campbell 2006",
+     "result": "none"
+    },
+    {
+     "pmid": "21399536",
+     "who": "Greer 2011",
+     "result": "worse"
+    }
+   ],
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "7 of 8 trials found no extra reps or work, and one of those found slightly fewer.",
+   "safety_label": null,
+   "effect_number": "No pooled number for reps. Total reps in one trial: 138 with arginine AKG, 141 with placebo (P ≤ 0.05).",
+   "real_life": "In 12 trained men doing chin-ups and push-ups to failure, arginine AKG gave about 3 fewer reps over the whole session, not more.",
+   "groups": [
+    {
+     "group": "Trained lifters",
+     "finding": "Six grams an hour before bench press and leg extensions didn't add reps in 12 trained men."
+    },
+    {
+     "group": "The one hint of a gain",
+     "finding": "29 people held about 4% more average force over 40 hard leg extensions, but the total work they did was no different."
+    }
+   ],
+   "dose": "3 to 12 g a day, or 0.07 g per lb (0.15 g/kg) once",
+   "duration": "One dose before training in most trials, 8 weeks in one",
+   "plain_english": "Arginine won't get you extra reps. Eight small trials have looked, with one dose or weeks of use, and none found a convincing gain. If more reps are the goal, citrulline has a slightly better record and creatine a much better one.",
+   "sources": [
+    {
+     "pmid": "22510253",
+     "doi": "10.1186/1550-2783-9-17",
+     "title": "Acute L-arginine alpha ketoglutarate supplementation fails to improve muscular performance in resistance trained and untrained men.",
+     "first_author": "Wax B",
+     "year": 2012,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "acute AAKG supplementation provides no ergogenic benefit on 1RM or TLV as measured by the standard barbell bench press and leg press",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27623757",
+     "doi": "10.23736/s0022-4707.16.06680-9",
+     "title": "Acute supplementation of L-arginine affects neither strength performance nor nitric oxide production.",
+     "first_author": "Meirelles CM",
+     "year": 2018,
+     "journal": "The Journal of sports medicine and physical fitness",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "These results do not support the use of L-arginine as an ergogenic aid for strength performance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29544063",
+     "doi": "10.1139/apnm-2017-0594",
+     "title": "l-Arginine supplementation does not improve muscle function during recovery from resistance exercise.",
+     "first_author": "Andrade WB",
+     "year": 2018,
+     "journal": "Applied physiology, nutrition, and metabolism = Physiologie appliquee, nutrition et metabolisme",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "l-arginine supplementation does not improve muscle recovery following a high-intensity RE session in young adults",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21399536",
+     "doi": "10.1519/jsc.0b013e3181e07569",
+     "title": "Acute arginine supplementation fails to improve muscle endurance or affect blood pressure responses to resistance training.",
+     "first_author": "Greer BK",
+     "year": 2011,
+     "journal": "Journal of strength and conditioning research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Subjects performed fewer total chin-ups (23.75 ± 6.38 vs. 25.58 ± 7.18) and total trial repetitions (137.92 ± 28.18 vs. 141.08 ± 28.57) in the supplement trial",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27753625",
+     "doi": "10.1093/nutrit/nuw040",
+     "title": "Safety and performance benefits of arginine supplements for military personnel: a systematic review.",
+     "first_author": "Brooks JR",
+     "year": 2016,
+     "journal": "Nutrition reviews",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "l-Arginine supplementation provided little enhancement of athletic performance or improvements in recovery.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One trial of 29 people found about 4% more average force across a long set of leg extensions, but not more total work.",
+   "counter_sources": [
+    {
+     "pmid": "38260064",
+     "doi": "10.3389/fnut.2023.1303805",
+     "title": "Isolated but not combined ergogenic effects of caffeine and L-arginine during an isokinetic knee extension.",
+     "first_author": "Zart S",
+     "year": 2023,
+     "journal": "Frontiers in nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "caffeine (4.2%, p = 0.026) and also L-arginine (4.2%, p = 0.040) significantly increased Nm M over a complete set",
+     "funding_or_coi": "No funding; no conflicts declared."
+    }
+   ]
+  },
+  {
+   "id": "muscle-strength",
+   "claim": "Muscle Strength",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 10,
+   "studies_basis": "Counted by hand: placebo-controlled trials that tested maximum strength (one-rep max, peak force or grip). 1 beat placebo and 9 found no difference.",
+   "counted_trials": [
+    {
+     "pmid": "16928472",
+     "who": "Campbell 2006",
+     "result": "benefit"
+    },
+    {
+     "pmid": "22510253",
+     "who": "Wax 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "22251130",
+     "who": "Alvares 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "31156743",
+     "who": "Streeter 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "26280946",
+     "who": "Aguiar 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "27057140",
+     "who": "Bernardo 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "33815657",
+     "who": "Gambardella 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "38260064",
+     "who": "Zart 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "18510549",
+     "who": "Fricke 2008",
+     "result": "none"
+    },
+    {
+     "pmid": "39228968",
+     "who": "Kim 2024",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "9 of 10 trials found no strength gain. The one that did used 12 g of arginine AKG a day for 8 weeks, and nobody has repeated it.",
+   "safety_label": null,
+   "effect_number": "No pooled number. After 8 weeks of lifting, max strength was 47 kg (104 lb) with arginine and 48 kg (106 lb) with placebo in one trial of 20 people.",
+   "real_life": "Nothing you'd see on your bench or squat in 9 of the 10 trials.",
+   "groups": [
+    {
+     "group": "One dose before lifting",
+     "finding": "Five trials found no change in one-rep max or peak force."
+    },
+    {
+     "group": "Weeks of use while training",
+     "finding": "Out of three trials lasting 8 weeks, one found a bigger bench press gain with 12 g of arginine AKG a day. The other two found the same gains as placebo."
+    },
+    {
+     "group": "Women after menopause",
+     "finding": "Six months on about 14 g a day didn't improve grip strength."
+    }
+   ],
+   "dose": "3 to 14 g a day",
+   "duration": "One dose, or 4 weeks to 6 months",
+   "plain_english": "Arginine doesn't make you stronger. One 2006 trial found a better bench press and is still quoted on labels, but nine others found nothing. Training and enough protein do far more.",
+   "sources": [
+    {
+     "pmid": "22510253",
+     "doi": "10.1186/1550-2783-9-17",
+     "title": "Acute L-arginine alpha ketoglutarate supplementation fails to improve muscular performance in resistance trained and untrained men.",
+     "first_author": "Wax B",
+     "year": 2012,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "acute AAKG supplementation provides no ergogenic benefit on 1RM or TLV as measured by the standard barbell bench press and leg press",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22251130",
+     "doi": "10.1139/h11-144",
+     "title": "Acute l-arginine supplementation increases muscle blood volume but not strength performance.",
+     "first_author": "Alvares TS",
+     "year": 2012,
+     "journal": "Applied physiology, nutrition, and metabolism = Physiologie appliquee, nutrition et metabolisme",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "acute L-arg supplementation increases Mbv during recovery from sets of resistance exercise with no increase in strength performance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27057140",
+     "doi": "10.1590/1413-785220152306148249",
+     "title": "Influence of nitric oxide in the improvement of muscle power.",
+     "first_author": "Bernardo DN",
+     "year": 2015,
+     "journal": "Acta ortopedica brasileira",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no significant difference between groups, only a significant difference for both groups between moments",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39228968",
+     "doi": "10.12965/jer.2448400.200",
+     "title": "Effects of arginine intake during weight training on blood variables.",
+     "first_author": "Kim YC",
+     "year": 2024,
+     "journal": "Journal of exercise rehabilitation",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "with the arginine intake group reaching 47.40±8.71 kg and the placebo group reaching 48.10±6.76 kg",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31156743",
+     "doi": "10.70252/sqvu9671",
+     "title": "Endothelial, Cardiovascular, and Performance Responses to L-Arginine Intake and Resistance Exercise.",
+     "first_author": "Streeter DM",
+     "year": 2019,
+     "journal": "International journal of exercise science",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the increased vasodilation due to acute resistance exercise was not enhanced by acute supplementation with L-arginine nor was exercise performance augmented",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2006 trial of 35 trained men found a bigger bench press gain with 12 g of arginine AKG a day for 8 weeks.",
+   "counter_sources": [
+    {
+     "pmid": "16928472",
+     "doi": "10.1016/j.nut.2006.06.003",
+     "title": "Pharmacokinetics, safety, and effects on exercise performance of L-arginine alpha-ketoglutarate in trained adult men.",
+     "first_author": "Campbell B",
+     "year": 2006,
+     "journal": "Nutrition (Burbank, Los Angeles County, Calif.)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "AAKG supplementation appeared to be safe and well tolerated, and positively influenced 1RM bench press and Wingate peak power performance. AAKG did not influence body composition or aerobic capacity.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "power-output",
+   "claim": "Power Output",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 9,
+   "studies_basis": "Counted by hand: placebo-controlled trials that measured peak or average power, or jumps. 3 beat placebo, 2 did on some tests only and 4 found no difference. One is known only from a review.",
+   "counted_trials": [
+    {
+     "pmid": "16928472",
+     "who": "Campbell 2006",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41958907",
+     "who": "Uçar 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42783813",
+     "who": "Eken 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "39714103",
+     "who": "Kavcı 2025",
+     "result": "split"
+    },
+    {
+     "pmid": "18510549",
+     "who": "Fricke 2008",
+     "result": "split"
+    },
+    {
+     "pmid": "20308972",
+     "who": "Olek 2010",
+     "result": "none"
+    },
+    {
+     "pmid": "18708287",
+     "who": "Liu 2009",
+     "result": "none"
+    },
+    {
+     "pmid": "41245968",
+     "who": "Mardokhi 2025",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Hurst 2014 (from a review)",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "3 of 9 trials found more power, 2 found it on only some tests and 4 found none. The recent good results come from small studies, and two of them share a research team.",
+   "safety_label": null,
+   "effect_number": "2020 review, all short hard efforts together: SMD 0.24 (95% CI 0.05 to 0.43). Peak power in the 2026 trials: 677 vs 632 W, and 543 vs 495 W.",
+   "real_life": "In 16 taekwondo athletes, 6 g took peak power on an all-out bike sprint from 632 to 677 watts, about 7% more. Average power over the sprint didn't change.",
+   "groups": [
+    {
+     "group": "One 6 g dose before all-out efforts",
+     "finding": "Two 2026 trials, with 34 people in total, found higher peak power and jumps about 1 inch higher (2.5 to 3.3 cm)."
+    },
+    {
+     "group": "Several days or weeks",
+     "finding": "Three days at 6 g did nothing for trained judo athletes. Eight weeks at 12 g of arginine AKG a day raised peak power in one trial."
+    },
+    {
+     "group": "Alongside interval training",
+     "finding": "In trained female handball players, adding arginine gave nothing beyond the training itself."
+    }
+   ],
+   "dose": "2 to 12 g",
+   "duration": "One dose 1 to 3 hours before, or up to 8 weeks",
+   "plain_english": "A single 6 g dose might add a little to a jump or an all-out sprint on a bike. The trials that say so are small and new, and older ones found nothing. Creatine is the safer bet if power is what you want.",
+   "sources": [
+    {
+     "pmid": "41958907",
+     "doi": "10.3389/fnut.2026.1788549",
+     "title": "Acute effects of citrulline malate and L-arginine, alone and in combination, on anaerobic performance indicators in highly trained taekwondo athletes.",
+     "first_author": "Uçar H",
+     "year": 2026,
+     "journal": "Frontiers in nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Peak power (W) | 631.61 ± 108.40 | 676.71 ± 115.34",
+     "funding_or_coi": "Funded by Atatürk University; no conflicts declared."
+    },
+    {
+     "pmid": "42783813",
+     "doi": "10.3390/metabo16090688",
+     "title": "Acute Responses to Creatine Monohydrate and L-Arginine, Alone and Combined, on Repeated-Sprint Power, Countermovement Jump Height, and Stroop Reaction Time in Recreationally Active Men: A Randomized Double-Blind Crossover Trial.",
+     "first_author": "Eken Ö",
+     "year": 2026,
+     "journal": "Metabolites",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "LA+CR produced higher PP than CG (MD 99.01 W; p < 0.001), LA (MD 51.29 W; p = 0.002)",
+     "funding_or_coi": "No conflicts declared."
+    },
+    {
+     "pmid": "16928472",
+     "doi": "10.1016/j.nut.2006.06.003",
+     "title": "Pharmacokinetics, safety, and effects on exercise performance of L-arginine alpha-ketoglutarate in trained adult men.",
+     "first_author": "Campbell B",
+     "year": 2006,
+     "journal": "Nutrition (Burbank, Los Angeles County, Calif.)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "AAKG supplementation appeared to be safe and well tolerated, and positively influenced 1RM bench press and Wingate peak power performance. AAKG did not influence body composition or aerobic capacity.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32370176",
+     "doi": "10.3390/nu12051300",
+     "title": "Effects of Arginine Supplementation on Athletic Performance Based on Energy Metabolism: A Systematic Review and Meta-Analysis.",
+     "first_author": "Viribay A",
+     "year": 2020,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Arg supplementation could improve aerobic (SMD, 0.84; 95% CI, 0.12 to 1.56; magnitude of SMD (MSMD), large; I2, 89%; p = 0.02) and anaerobic (SMD, 0.24; 95% CI, 0.05 to 0.43",
+     "funding_or_coi": "No outside funding; no conflicts declared."
+    },
+    {
+     "pmid": "39714103",
+     "doi": "10.1080/15502783.2024.2445609",
+     "title": "Investigation of the effect of nitrate and L-arginine intake on aerobic, anaerobic performance, balance, agility, and recovery in elite taekwondo athletes.",
+     "first_author": "Kavcı Z",
+     "year": 2025,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "taking NIT and L-ARG supplements alone contributed to the improvement of improving athletes' performance in Wingate mean power values",
+     "funding_or_coi": "Funded by Atatürk University; no conflicts declared."
+    }
+   ],
+   "counter_evidence": "Trials in judo athletes, handball players and healthy volunteers found no gain in power. The 2020 review's number for short efforts mixes strength, reps and power tests.",
+   "counter_sources": [
+    {
+     "pmid": "18708287",
+     "doi": "10.1016/j.jnutbio.2008.05.005",
+     "title": "No effect of short-term arginine supplementation on nitric oxide production, metabolism and performance in intermittent exercise in athletes.",
+     "first_author": "Liu TH",
+     "year": 2009,
+     "journal": "The Journal of nutritional biochemistry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "short-term arginine supplementation had no effect on nitric oxide production, lactate and ammonia metabolism and performance in intermittent anaerobic exercise in well-trained male athletes",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20308972",
+     "doi": null,
+     "title": "A single oral intake of arginine does not affect performance during repeated Wingate anaerobic test.",
+     "first_author": "Olek RA",
+     "year": 2010,
+     "journal": "The Journal of sports medicine and physical fitness",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "2 g of arginine ingested in a single dose, neither induced nitrite/nitrate (NOx) concentrations changes, nor improved physical performance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41245968",
+     "doi": "10.5114/jhk/197336",
+     "title": "L-arginine Supplementation Does Not Enhance Anaerobic Performance in Trained Female Handball Players.",
+     "first_author": "Mardokhi M",
+     "year": 2025,
+     "journal": "Journal of human kinetics",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "L-Arg supplementation during HIIT does not confer additional performance benefits and may even exert detrimental effects",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "sprint-performance",
+   "claim": "Sprint Performance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 5,
+   "studies_basis": "Counted by hand: placebo-controlled trials with running sprints. 1 beat placebo and 4 found no difference. Two are known only from a review.",
+   "counted_trials": [
+    {
+     "pmid": "42783813",
+     "who": "Eken 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28349034",
+     "who": "Ermolao 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "41245968",
+     "who": "Mardokhi 2025",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Birol 2019 (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Mor 2018 (from a review)",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "4 of 5 trials found players sprinted no better on arginine than on placebo.",
+   "safety_label": null,
+   "effect_number": "No pooled number. The one positive trial found 543 W peak power over repeated sprints with 6 g, against 495 W with placebo.",
+   "real_life": "In 12 soccer players, arginine changed neither the best sprint nor the total time over repeated sprints.",
+   "groups": [
+    {
+     "group": "Soccer players",
+     "finding": "Three trials, with one dose or 14 days of use, found no gain in repeated sprints."
+    },
+    {
+     "group": "Recreationally active men",
+     "finding": "One 2026 trial in 18 men found more sprint power after 6 g."
+    }
+   ],
+   "dose": "6 g, or 0.07 g per lb (0.15 g/kg)",
+   "duration": "One dose to several weeks",
+   "plain_english": "Arginine probably won't make you faster. Four of five small trials, mostly in soccer and handball players, found the same sprints with or without it.",
+   "sources": [
+    {
+     "pmid": "28349034",
+     "doi": "10.12965/jer.1732722.361",
+     "title": "Repeated sprint ability is not enhanced by caffeine, arginine, and branched-chain amino acids in moderately trained soccer players.",
+     "first_author": "Ermolao A",
+     "year": 2017,
+     "journal": "Journal of exercise rehabilitation",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Data revealed no significant effects neither on physiological nor performance parameters with any of the supplements.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41245968",
+     "doi": "10.5114/jhk/197336",
+     "title": "L-arginine Supplementation Does Not Enhance Anaerobic Performance in Trained Female Handball Players.",
+     "first_author": "Mardokhi M",
+     "year": 2025,
+     "journal": "Journal of human kinetics",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "L-Arg supplementation during HIIT does not confer additional performance benefits and may even exert detrimental effects",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32370176",
+     "doi": "10.3390/nu12051300",
+     "title": "Effects of Arginine Supplementation on Athletic Performance Based on Energy Metabolism: A Systematic Review and Meta-Analysis.",
+     "first_author": "Viribay A",
+     "year": 2020,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Arg supplementation could improve aerobic (SMD, 0.84; 95% CI, 0.12 to 1.56; magnitude of SMD (MSMD), large; I2, 89%; p = 0.02) and anaerobic (SMD, 0.24; 95% CI, 0.05 to 0.43",
+     "funding_or_coi": "No outside funding; no conflicts declared."
+    }
+   ],
+   "counter_evidence": "A 2026 trial of 18 active men found more power over repeated running sprints after 6 g.",
+   "counter_sources": [
+    {
+     "pmid": "42783813",
+     "doi": "10.3390/metabo16090688",
+     "title": "Acute Responses to Creatine Monohydrate and L-Arginine, Alone and Combined, on Repeated-Sprint Power, Countermovement Jump Height, and Stroop Reaction Time in Recreationally Active Men: A Randomized Double-Blind Crossover Trial.",
+     "first_author": "Eken Ö",
+     "year": 2026,
+     "journal": "Metabolites",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "LA+CR produced higher PP than CG (MD 99.01 W; p < 0.001), LA (MD 51.29 W; p = 0.002)",
+     "funding_or_coi": "No conflicts declared."
+    }
+   ]
+  },
+  {
+   "id": "endurance",
+   "claim": "Endurance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 19,
+   "studies_basis": "Counted by hand: controlled trials in healthy people with a race, time trial, time to exhaustion or fitness (VO2max) test. 3 beat placebo, 1 did on one measure only, 14 found no difference and 1 found a slower marathon. One is known only from a review.",
+   "counted_trials": [
+    {
+     "pmid": "20724562",
+     "who": "Bailey 2010",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25177096",
+     "who": "Yavuz 2014",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28120856",
+     "who": "Pahlavani 2017",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Hurst 2014 (from a review)",
+     "result": "split"
+    },
+    {
+     "pmid": "15895316",
+     "who": "Abel 2005",
+     "result": "none"
+    },
+    {
+     "pmid": "24418244",
+     "who": "Alvares 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "24678288",
+     "who": "da Silva 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "26023227",
+     "who": "Bailey 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "23423302",
+     "who": "Vanhatalo 2013",
+     "result": "none"
+    },
+    {
+     "pmid": "20581700",
+     "who": "Sunderland 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "16928472",
+     "who": "Campbell 2006",
+     "result": "none"
+    },
+    {
+     "pmid": "35457330",
+     "who": "Esen 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "36093907",
+     "who": "Esen 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "33815657",
+     "who": "Gambardella 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "35308069",
+     "who": "Hiratsu 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "41245968",
+     "who": "Mardokhi 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "39714103",
+     "who": "Kavcı 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "25445632",
+     "who": "Sandbakk 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "10452229",
+     "who": "Buchman 1999",
+     "result": "worse"
+    }
+   ],
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "15 of 19 trials found no gain, and no trial found people finishing a race or time trial faster. The one review with a big positive number had errors in its math, which its authors have accepted.",
+   "safety_label": null,
+   "effect_number": "Finishing faster: 0 of 10 trials. Lasting longer at a set effort: 2 of 5. Fitness test (VO2max): 1 of 4. A 2021 review of VO2max found +0.11 L/min from arginine alone (95% CI 0.08 to 0.14).",
+   "real_life": "Runners' 5 km times and swimmers' 100 and 200 m times came out the same with arginine as with placebo.",
+   "groups": [
+    {
+     "group": "Races and time trials",
+     "finding": "Ten trials in runners, swimmers, skiers, cyclists and others found nobody finishing faster."
+    },
+    {
+     "group": "Lasting longer at a set pace",
+     "finding": "Two small trials found people lasted longer, about 6% in wrestlers and 26% in 9 men. The same lab that found the 26% later tested arginine twice more and found nothing."
+    },
+    {
+     "group": "Marathon runners",
+     "finding": "23 runners took 30 g a day of arginine or another amino acid for two weeks. The arginine group finished 23 minutes slower than they had predicted, the others 9 minutes slower."
+    }
+   ],
+   "dose": "2 to 30 g a day",
+   "duration": "One dose to 8 weeks",
+   "plain_english": "Save your money here. A 2010 study of 9 men got a lot of attention for longer time to exhaustion, but it hasn't held up. Runners, swimmers and cyclists on arginine have finished no faster than on placebo.",
+   "sources": [
+    {
+     "pmid": "24418244",
+     "doi": "10.1016/j.nutres.2013.10.006",
+     "title": "L-arginine does not improve biochemical and hormonal response in trained runners after 4 weeks of supplementation.",
+     "first_author": "Alvares TS",
+     "year": 2014,
+     "journal": "Nutrition research (New York, N.Y.)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Total running time did not differ significantly between the 2 tests, in either ARG or PLA.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35308069",
+     "doi": "10.1016/j.jesf.2022.02.003",
+     "title": "The effects of acute and chronic oral l-arginine supplementation on exercise-induced ammonia accumulation and exercise performance in healthy young men: A randomised, double-blind, cross-over, placebo-controlled trial.",
+     "first_author": "Hiratsu A",
+     "year": 2022,
+     "journal": "Journal of exercise science and fitness",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No differences were found in mean power output during the performance test between the chronic arginine and chronic placebo trials",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35457330",
+     "doi": "10.3390/ijerph19084462",
+     "title": "Eight Days of L-Citrulline or L-Arginine Supplementation Did Not Improve 200-m and 100-m Swimming Time Trials.",
+     "first_author": "Esen O",
+     "year": 2022,
+     "journal": "International journal of environmental research and public health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "8-day either L-citrulline or L-arginine supplementation did not enhance middle (200 m) and short-distance (100 m) swimming performance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23423302",
+     "doi": "10.1007/s00421-013-2593-z",
+     "title": "No effect of acute L-arginine supplementation on O₂ cost or exercise tolerance.",
+     "first_author": "Vanhatalo A",
+     "year": 2013,
+     "journal": "European journal of applied physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "PLA: 551 ± 140, ARG: 552 ± 150 s",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26023227",
+     "doi": "10.1152/japplphysiol.00192.2014",
+     "title": "l-Citrulline supplementation improves O2 uptake kinetics and high-intensity exercise performance in humans.",
+     "first_author": "Bailey SJ",
+     "year": 2015,
+     "journal": "Journal of applied physiology (Bethesda, Md. : 1985)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "short-term Cit, but not Arg, supplementation can improve blood pressure, V̇o2 kinetics, and exercise performance in healthy adults",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40733000",
+     "doi": "10.3390/nu17142375",
+     "title": "Common Errors in Sports Nutrition Meta-Analyses Lead to Distortion of Pooled Effect Estimates. Comment on Viribay et al. Effects of Arginine Supplementation on Athletic Performance Based on Energy Metabolism: A Systematic Review and Meta-Analysis. Nutrients 2020, 12, 1300.",
+     "first_author": "Trexler ET",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "the researchers made multiple errors that are common among meta-analyses in the field of sports nutrition",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27753625",
+     "doi": "10.1093/nutrit/nuw040",
+     "title": "Safety and performance benefits of arginine supplements for military personnel: a systematic review.",
+     "first_author": "Brooks JR",
+     "year": 2016,
+     "journal": "Nutrition reviews",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "l-Arginine supplementation provided little enhancement of athletic performance or improvements in recovery.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Three small trials found a gain: two in time to exhaustion and one in a fitness test after 45 days on 2 g a day. A 2020 review reported a large benefit, but a 2025 critique showed it had mixed up two kinds of numbers, which made some trials look far better than they were.",
+   "counter_sources": [
+    {
+     "pmid": "32370176",
+     "doi": "10.3390/nu12051300",
+     "title": "Effects of Arginine Supplementation on Athletic Performance Based on Energy Metabolism: A Systematic Review and Meta-Analysis.",
+     "first_author": "Viribay A",
+     "year": 2020,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Arg supplementation could improve aerobic (SMD, 0.84; 95% CI, 0.12 to 1.56; magnitude of SMD (MSMD), large; I2, 89%; p = 0.02) and anaerobic (SMD, 0.24; 95% CI, 0.05 to 0.43",
+     "funding_or_coi": "No outside funding; no conflicts declared."
+    },
+    {
+     "pmid": "20724562",
+     "doi": "10.1152/japplphysiol.00503.2010",
+     "title": "Acute L-arginine supplementation reduces the O2 cost of moderate-intensity exercise and enhances high-intensity exercise tolerance.",
+     "first_author": "Bailey SJ",
+     "year": 2010,
+     "journal": "Journal of applied physiology (Bethesda, Md. : 1985)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the time to exhaustion was extended (707 ± 232 and 562 ± 145 s in Arg and PL, respectively, P < 0.05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25177096",
+     "doi": "10.5604/20831862.1111436",
+     "title": "Pre-exercise arginine supplementation increases time to exhaustion in elite male wrestlers.",
+     "first_author": "Yavuz HU",
+     "year": 2014,
+     "journal": "Biology of sport",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Time to exhaustion was longer with arginine supplementation (1386.8±69.8 s) compared to placebo (1313±90.8 s) (p < 0.05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28120856",
+     "doi": "10.1038/ejcn.2016.266",
+     "title": "The effect of l-arginine supplementation on body composition and performance in male athletes: a double-blinded randomized clinical trial.",
+     "first_author": "Pahlavani N",
+     "year": 2017,
+     "journal": "European journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "significantly increased in l-arginine supplementation group (4.12±6.07) compared with placebo group (1.23±3.36) (P=0.03)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33587327",
+     "doi": "10.14814/phy2.14739",
+     "title": "The effect of L-arginine supplementation on maximal oxygen uptake: A systematic review and meta-analysis.",
+     "first_author": "Rezaei S",
+     "year": 2021,
+     "journal": "Physiological reports",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "arginine in the form of LAS significantly increased VO2 max compared to the other forms",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10452229",
+     "doi": "10.1055/s-2007-971137",
+     "title": "The effect of arginine or glycine supplementation on gastrointestinal function, muscle injury, serum amino acid concentrations and performance during a marathon run.",
+     "first_author": "Buchman AL",
+     "year": 1999,
+     "journal": "International journal of sports medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Finish times were longer than predicted (23+/-21 and 9+/-7 min for A and G groups, respectively, p = 0.049)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-mass",
+   "claim": "Muscle Mass",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 7,
+   "studies_basis": "Counted by hand: controlled trials that measured lean mass or muscle size. 2 found more than the comparison group and 5 found no difference.",
+   "counted_trials": [
+    {
+     "pmid": "36673550",
+     "who": "Busnatu 2023",
+     "result": "benefit"
+    },
+    {
+     "pmid": "16772327",
+     "who": "Lucotti 2006",
+     "result": "benefit"
+    },
+    {
+     "pmid": "16928472",
+     "who": "Campbell 2006",
+     "result": "none"
+    },
+    {
+     "pmid": "28120856",
+     "who": "Pahlavani 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "18510549",
+     "who": "Fricke 2008",
+     "result": "none"
+    },
+    {
+     "pmid": "25364661",
+     "who": "Fazelian 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "39228968",
+     "who": "Kim 2024",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "5 of 7 trials found no extra muscle. The one good result in lifters had no placebo, so everyone knew who was taking it.",
+   "safety_label": null,
+   "effect_number": "No pooled number. Muscle after 8 weeks of lifting: 37.4 kg (82 lb) with arginine and 37.4 kg with placebo in one trial of 20 people.",
+   "real_life": "After 8 weeks of lifting, people on arginine and people on placebo ended up with the same amount of muscle.",
+   "groups": [
+    {
+     "group": "People who lift",
+     "finding": "Two trials lasting 8 weeks found no extra muscle. One 6-month trial of 70 men found slightly more with 5 g before workouts, but it had no placebo."
+    },
+    {
+     "group": "People losing weight",
+     "finding": "In 33 people with type 2 diabetes on a low-calorie diet with exercise, 8.3 g a day helped keep lean mass over 3 weeks."
+    }
+   ],
+   "dose": "2 to 14 g a day",
+   "duration": "3 weeks to 6 months",
+   "plain_english": "Arginine doesn't build muscle in people who train. Even a 10 g dose after leg extensions did nothing extra for the muscle-building process when protein was already there. Eat enough protein instead.",
+   "sources": [
+    {
+     "pmid": "28120856",
+     "doi": "10.1038/ejcn.2016.266",
+     "title": "The effect of l-arginine supplementation on body composition and performance in male athletes: a double-blinded randomized clinical trial.",
+     "first_author": "Pahlavani N",
+     "year": 2017,
+     "journal": "European journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant effect of l-arginine supplementation was found on weight, BMI, BFM and LBM.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39228968",
+     "doi": "10.12965/jer.2448400.200",
+     "title": "Effects of arginine intake during weight training on blood variables.",
+     "first_author": "Kim YC",
+     "year": 2024,
+     "journal": "Journal of exercise rehabilitation",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the arginine intake group was 37.41± 9.51 kg and the placebo group was 37.36±4.17 kg",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16928472",
+     "doi": "10.1016/j.nut.2006.06.003",
+     "title": "Pharmacokinetics, safety, and effects on exercise performance of L-arginine alpha-ketoglutarate in trained adult men.",
+     "first_author": "Campbell B",
+     "year": 2006,
+     "journal": "Nutrition (Burbank, Los Angeles County, Calif.)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "AAKG supplementation appeared to be safe and well tolerated, and positively influenced 1RM bench press and Wingate peak power performance. AAKG did not influence body composition or aerobic capacity.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21191143",
+     "doi": "10.3945/jn.110.130138",
+     "title": "Bolus arginine supplementation affects neither muscle blood flow nor muscle protein synthesis in young men at rest or after resistance exercise.",
+     "first_author": "Tang JE",
+     "year": 2011,
+     "journal": "The Journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "arginine does not enhance mixed or myofibrillar MPS either at rest or after resistance exercise beyond that achieved by feeding alone",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One 6-month trial of 70 men who lift found a slightly bigger muscle gain with 5 g before workouts, without a placebo. One 3-week trial in people with type 2 diabetes on a diet found better-kept lean mass.",
+   "counter_sources": [
+    {
+     "pmid": "36673550",
+     "doi": "10.3390/healthcare11020182",
+     "title": "Oral Arginine Supplementation in Healthy Individuals Performing Regular Resistance Training.",
+     "first_author": "Busnatu ȘS",
+     "year": 2023,
+     "journal": "Healthcare (Basel, Switzerland)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There was also a 0.62% increase in muscle mass in the AG vs. the NAG (p < 0.05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16772327",
+     "doi": "10.1152/ajpendo.00002.2006",
+     "title": "Beneficial effects of a long-term oral L-arginine treatment added to a hypocaloric diet and exercise training program in obese, insulin-resistant type 2 diabetic patients.",
+     "first_author": "Lucotti P",
+     "year": 2006,
+     "journal": "American journal of physiology. Endocrinology and metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "L-arginine supplementation further decreased FM (P < 0.05) and waist circumference (P < 0.0001), preserving FFM (P < 0.03)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "blood-pressure",
+   "claim": "Blood Pressure",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 22,
+   "studies_basis": "A 2022 review of 22 placebo-controlled trials lasting at least 4 days.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "Three reviews agree that it lowers blood pressure, by 4 to 6 points on the top number. It stays a B because the results vary a lot and the drop is smaller when people wear a monitor all day.",
+   "safety_label": null,
+   "effect_number": "Top number -6.4 mmHg (95% CI -8.7 to -4.1), bottom number -2.6 (-3.9 to -1.4), 22 trials. Measured over 24 hours: -4.2 (-5.9 to -2.6), 5 trials, 202 people.",
+   "real_life": "Something like 130 going to 125 after a few weeks of daily use.",
+   "groups": [
+    {
+     "group": "Measured all day with a monitor",
+     "finding": "The top number fell by about 4 points across 5 trials with 202 people."
+    },
+    {
+     "group": "Normal or high blood pressure",
+     "finding": "The 2022 review found a drop in both groups."
+    },
+    {
+     "group": "After a single workout",
+     "finding": "Arginine plus exercise lowered the bottom number a little more than exercise alone. The top number didn't clearly change."
+    },
+    {
+     "group": "Dose",
+     "finding": "At least 4 g a day seemed to be needed. Going above 9 g a day didn't clearly help."
+    }
+   ],
+   "dose": "4 to 24 g a day",
+   "duration": "4 days to several months",
+   "plain_english": "This is the best-supported reason to take arginine. Taken every day, it brings blood pressure down a little, about as much as cutting back on salt might. It doesn't replace blood pressure medicine.",
+   "sources": [
+    {
+     "pmid": "34967840",
+     "doi": "10.1093/advances/nmab155",
+     "title": "Effect of l-Arginine Supplementation on Blood Pressure in Adults: A Systematic Review and Dose-Response Meta-analysis of Randomized Clinical Trials.",
+     "first_author": "Shiraseb F",
+     "year": 2022,
+     "journal": "Advances in nutrition (Bethesda, Md.)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "significant decreases in SBP (WMD = -6.40 mmHg; 95% CI: -8.74, -4.05; P < 0.001) and DBP (WMD = -2.64 mmHg; 95% CI: -3.94, -1.40; P < 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22137067",
+     "doi": "10.1016/j.ahj.2011.09.012",
+     "title": "Effect of oral L-arginine supplementation on blood pressure: a meta-analysis of randomized, double-blind, placebo-controlled trials.",
+     "first_author": "Dong JY",
+     "year": 2011,
+     "journal": "American heart journal",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "L-arginine intervention significantly lowered systolic BP by 5.39 mm Hg (95% CI -8.54 to -2.25, P = .001) and diastolic BP by 2.66 mm Hg",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42520885",
+     "doi": "10.1016/j.niox.2026.07.004",
+     "title": "Reassessment of the effect of oral l-arginine on blood pressure: A systematic review and meta-analysis based on ambulatory blood pressure monitoring.",
+     "first_author": "Shi Y",
+     "year": 2026,
+     "journal": "Nitric oxide : biology and chemistry",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "oral l-arginine significantly reduced 24h SBP (WMD = -4.23 mmHg, 95% CI [-5.87, -2.58]; P < 0.01)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In one 4-week trial only the 12 g dose lowered blood pressure, not 6 g. In resistance-trained men a dose before lifting changed nothing, and a 2026 review found no clear drop in the top number after a single workout.",
+   "counter_sources": [
+    {
+     "pmid": "20424555",
+     "doi": "10.1016/s1734-1140(10)71182-8",
+     "title": "Evaluation of the antihypertensive effect of L-arginine supplementation in patients with mild hypertension assessed with ambulatory blood pressure monitoring.",
+     "first_author": "Ast J",
+     "year": 2010,
+     "journal": "Medical science monitor : international medical journal of experimental and clinical research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "only in the subgroup of patients treated with 12 g of L-arginine daily",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43115272",
+     "doi": "10.3389/fcvm.2026.1997640",
+     "title": "Effects of oral L-arginine combined with exercise versus exercise alone on blood pressure: a systematic review and meta-analysis of acute and long-term interventions.",
+     "first_author": "Shi Y",
+     "year": 2026,
+     "journal": "Frontiers in cardiovascular medicine",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "the primary analysis showed no significant effect on acute post-exercise SBP",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21399536",
+     "doi": "10.1519/jsc.0b013e3181e07569",
+     "title": "Acute arginine supplementation fails to improve muscle endurance or affect blood pressure responses to resistance training.",
+     "first_author": "Greer BK",
+     "year": 2011,
+     "journal": "Journal of strength and conditioning research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The AAKG supplementation did not improve muscle endurance or significantly affect the BP response to anaerobic work.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "erectile-function",
+   "claim": "Erectile Function",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 7,
+   "studies_basis": "Counted by hand: randomized trials in men with erection problems where arginine was the only difference between two groups, either against placebo or added to a drug such as Cialis or Viagra. 5 found better erections, 1 found it on men's own ratings only and 1 found no difference.",
+   "counted_trials": [
+    {
+     "pmid": "34973154",
+     "who": "Menafra 2022",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31326304",
+     "who": "El Taieb 2019",
+     "result": "benefit"
+    },
+    {
+     "pmid": "32441833",
+     "who": "Abu El-Hamd 2020",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31267684",
+     "who": "El-Wakeel 2020",
+     "result": "benefit"
+    },
+    {
+     "pmid": "32192966",
+     "who": "Gallo 2020",
+     "result": "benefit"
+    },
+    {
+     "pmid": "10233492",
+     "who": "Chen 1999",
+     "result": "split"
+    },
+    {
+     "pmid": "10743698",
+     "who": "Klotz 1999",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "5 of 7 trials found better erections at 2.5 to 6 g a day, and a review agrees. The gain is modest, and several trials were small or not fully blinded.",
+   "safety_label": null,
+   "effect_number": "Best placebo trial (98 men, 6 g a day for 3 months): score from 20 to 24 out of 30, no change on placebo. 2019 review of 10 trials, some with mixtures: odds of improving 3.4 times higher (95% CI 1.3 to 8.8).",
+   "real_life": "After 3 months on 6 g a day, the typical man went from 20 to 24 on a 30-point erection score. About 1 in 4 was back in the normal range.",
+   "groups": [
+    {
+     "group": "Low doses",
+     "finding": "1.5 g a day for 17 days worked no better than placebo."
+    },
+    {
+     "group": "Mild to moderate problems",
+     "finding": "At 6 g a day the score rose by about 4 points. Men with severe blood flow problems gained too, but the blood flow itself didn't improve."
+    },
+    {
+     "group": "Against erection drugs",
+     "finding": "Drugs like Cialis work better than arginine alone. Adding arginine to them helped a little more, about 1 point out of 25 in one trial."
+    }
+   ],
+   "dose": "1.5 to 6 g a day",
+   "duration": "2 weeks to 3 months",
+   "plain_english": "Arginine may help men with mild to moderate erection problems, if they take enough of it every day for weeks. It's weaker than prescription drugs. Erection problems can be an early sign of heart disease or diabetes, so see a doctor before treating them yourself, and don't add it to other medicine without asking.",
+   "sources": [
+    {
+     "pmid": "34973154",
+     "doi": "10.1007/s40618-021-01704-3",
+     "title": "Long-term high-dose L-arginine supplementation in patients with vasculogenic erectile dysfunction: a multicentre, double-blind, randomized, placebo-controlled clinical trial.",
+     "first_author": "Menafra D",
+     "year": 2022,
+     "journal": "Journal of endocrinological investigation",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The relative changes (Δ%) from T0 to T1 in IIEF-6 score (p < 0.0001) and PSV values (p < 0.0001) were significantly higher in l-ARG compared to placebo groups",
+     "funding_or_coi": "No outside funding."
+    },
+    {
+     "pmid": "30770070",
+     "doi": "10.1016/j.jsxm.2018.12.002",
+     "title": "The Potential Role of Arginine Supplements on Erectile Dysfunction: A Systemic Review and Meta-Analysis.",
+     "first_author": "Rhim HC",
+     "year": 2019,
+     "journal": "The journal of sexual medicine",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The adverse effect rate in the arginine-treated group was 8.3%, and that in the placebo group was 2.3%, none of which were severe.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31326304",
+     "doi": "10.1016/j.jsxm.2019.06.009",
+     "title": "Daily Oral l-Arginine Plus Tadalafil in Diabetic Patients with Erectile Dysfunction: A Double-Blinded, Randomized, Controlled Clinical Trial.",
+     "first_author": "El Taieb M",
+     "year": 2019,
+     "journal": "The journal of sexual medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Erectile functions were significantly improved in all patients after treatment as compared with baseline and placebo (P < .001).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32192966",
+     "doi": "10.1016/j.esxm.2020.02.003",
+     "title": "The Daily Therapy With L-Arginine 2,500 mg and Tadalafil 5 mg in Combination and in Monotherapy for the Treatment of Erectile Dysfunction: A Prospective, Randomized Multicentre Study.",
+     "first_author": "Gallo L",
+     "year": 2020,
+     "journal": "Sexual medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Combination therapy was superior to monotherapies.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31267684",
+     "doi": "10.1111/andr.12671",
+     "title": "Efficacy and tolerability of sildenafil/l-arginine combination relative to sildenafil alone in patients with organic erectile dysfunction.",
+     "first_author": "El-Wakeel LM",
+     "year": 2020,
+     "journal": "Andrology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "(19.8 ± 2.2) vs. (18.5 ± 2.3) in sildenafil group with p value 0.05",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32441833",
+     "doi": "10.1111/and.13640",
+     "title": "Comparison of the clinical efficacy of daily use of L-arginine, tadalafil and combined L-arginine with tadalafil in the treatment of elderly patients with erectile dysfunction.",
+     "first_author": "Abu El-Hamd M",
+     "year": 2020,
+     "journal": "Andrologia",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "could significantly increase the SHIM scores and levels of total testosterone in comparison to L-arginine, or tadalafil alone",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33587304",
+     "doi": "10.1111/and.14007",
+     "title": "Comparison of efficacy and safety of daily oral L-arginine and PDE5Is alone or combination in treating erectile dysfunction: A systematic review and meta-analysis of randomised controlled trials.",
+     "first_author": "Xu Z",
+     "year": 2021,
+     "journal": "Andrologia",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "the combination of L-arginine and PDE5Is had no obvious difference relative to PDE5Is alone in terms of various adverse events",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A trial of 32 men on 1.5 g a day found no benefit. In another, 9 of 29 men on 5 g a day felt better, against 2 of 17 on placebo, but nothing the doctors measured had changed.",
+   "counter_sources": [
+    {
+     "pmid": "10743698",
+     "doi": "10.1159/000030454",
+     "title": "Effectiveness of oral L-arginine in first-line treatment of erectile dysfunction in a controlled crossover study.",
+     "first_author": "Klotz T",
+     "year": 1999,
+     "journal": "Urologia internationalis",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Oral L-arginine 3 x 500 mg/day is not better than placebo as a first-line treatment for mixed-type impotence.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10233492",
+     "doi": "10.1046/j.1464-410x.1999.00906.x",
+     "title": "Effect of oral administration of high-dose nitric oxide donor L-arginine in men with organic erectile dysfunction: results of a double-blind, randomized, placebo-controlled study.",
+     "first_author": "Chen J",
+     "year": 1999,
+     "journal": "BJU international",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Nine of 29 (31%) patients taking L-arginine and two of 17 controls reported a significant subjective improvement in sexual function. All objective variables assessed remained unchanged.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "preeclampsia",
+   "claim": "Preeclampsia",
+   "type": "benefit",
+   "applies_to": "Pregnant people at high risk",
+   "effect": "moderate",
+   "direction": "improves",
+   "studies": 3,
+   "studies_basis": "Counted by hand: placebo-controlled trials in high-risk pregnancies where arginine by mouth was the only difference and new cases were counted. 2 found fewer cases and 1 small trial found only a trend. A 2025 review pooled four trials, but one of them started arginine through a drip.",
+   "counted_trials": [
+    {
+     "pmid": "21596735",
+     "who": "Vadillo-Ortega 2011",
+     "result": "benefit"
+    },
+    {
+     "pmid": "27003763",
+     "who": "Camarena Pulido 2016",
+     "result": "benefit"
+    },
+    {
+     "pmid": "20958228",
+     "who": "Neri 2010",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "The results are promising, but they rest on very few trials, and the 2025 review rated the evidence as low certainty.",
+   "safety_label": null,
+   "effect_number": "2025 review, four trials, 745 women at high risk: risk 48% lower (RR 0.52, 95% CI 0.35 to 0.78). Largest trial: 13% with arginine plus vitamins, 23% with vitamins alone, 30% with placebo.",
+   "real_life": "In the largest trial, preeclampsia hit 13 of every 100 women on arginine plus vitamins, against 23 of every 100 on the vitamins alone.",
+   "groups": [
+    {
+     "group": "Starting before 24 weeks",
+     "finding": "In the largest trial, starting early worked best."
+    },
+    {
+     "group": "Women who already have preeclampsia",
+     "finding": "It's unproven as a treatment. In one trial, 12 g a day for up to 5 days didn't lower blood pressure."
+    },
+    {
+     "group": "Early births",
+     "finding": "In high-risk pregnancies, births before 37 weeks were also fewer (five trials, 852 women), but that evidence is weak too."
+    },
+    {
+     "group": "Side effects",
+     "finding": "Women on the arginine bars had more nausea, indigestion, dizziness, palpitations and headaches than women on placebo."
+    }
+   ],
+   "dose": "3 to 6.6 g a day",
+   "duration": "From about week 14 to 32 of pregnancy until birth",
+   "plain_english": "Preeclampsia is dangerous high blood pressure in pregnancy. In women at high risk, arginine looks like it may prevent some cases, but only a few trials have tested it. This isn't something to try on your own: talk to your doctor or midwife, who can also offer better-tested options.",
+   "sources": [
+    {
+     "pmid": "39800868",
+     "doi": "10.1111/1471-0528.18070",
+     "title": "L-Arginine and L-Citrulline for Prevention and Treatment of Pre-Eclampsia: A Systematic Review and Meta-Analysis.",
+     "first_author": "Makama M",
+     "year": 2025,
+     "journal": "BJOG : an international journal of obstetrics and gynaecology",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "L-arginine was associated with a reduced risk of pre-eclampsia (relative risk [RR] 0.52; 95% confidence interval [CI], 0.35, 0.78; low-certainty evidence, four trials)",
+     "funding_or_coi": "No conflicts declared."
+    },
+    {
+     "pmid": "21596735",
+     "doi": "10.1136/bmj.d2901",
+     "title": "Effect of supplementation during pregnancy with L-arginine and antioxidant vitamins in medical food on pre-eclampsia in high risk population: randomised controlled trial.",
+     "first_author": "Vadillo-Ortega F",
+     "year": 2011,
+     "journal": "BMJ (Clinical research ed.)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "L-arginine plus antioxidant vitamins compared with antioxidant vitamins alone resulted in a significant effect (P = 0.004; absolute risk reduction 0.09, 0.05 to 0.14)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27003763",
+     "doi": "10.3109/10641955.2015.1137586",
+     "title": "Efficacy of L-arginine for preventing preeclampsia in high-risk pregnancies: A double-blind, randomized, clinical trial.",
+     "first_author": "Camarena Pulido EE",
+     "year": 2016,
+     "journal": "Hypertension in pregnancy",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The placebo group had a higher number of cases of preeclampsia (11/47) compared with the L-arginine group (3/49, P = 0.01).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39564822",
+     "doi": "10.22074/ijfs.2024.2016433.1580",
+     "title": "Efficacy of L-Arginine for Preventing Preeclampsia and Improving Maternal and Neonatal Outcomes in High-Risk Pregnancies: A Systematic Review and Meta-Analysis.",
+     "first_author": "Naderipour F",
+     "year": 2024,
+     "journal": "International journal of fertility & sterility",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "L-arginine supplementation during pregnancy reduced the incidence of PE in high-risk pregnancies",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A small trial in women with long-standing high blood pressure found only a trend toward fewer cases. In women who already had preeclampsia, 12 g a day didn't help.",
+   "counter_sources": [
+    {
+     "pmid": "20958228",
+     "doi": "10.3109/14767051003677962",
+     "title": "L-arginine supplementation in women with chronic hypertension: impact on blood pressure and maternal and neonatal complications.",
+     "first_author": "Neri I",
+     "year": 2010,
+     "journal": "The journal of maternal-fetal & neonatal medicine : the official journal of the European Association of Perinatal Medicine, the Federation of Asia and Oceania Perinatal Societies, the International Society of Perinatal Obstetricians",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "does not significantly affect overall BP but is associated with less need for antihypertensive medications and a trend toward fewer maternal and neonatal complications",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "14678093",
+     "doi": "10.1080/j.1600-0412.2004.00321.x",
+     "title": "Dietary supplementation with L-arginine or placebo in women with pre-eclampsia.",
+     "first_author": "Staff AC",
+     "year": 2004,
+     "journal": "Acta obstetricia et gynecologica Scandinavica",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Oral L-arginine supplementation did not reduce mean diastolic blood pressure after 2 days of treatment compared with placebo in pre-eclamptic patients",
+     "funding_or_coi": null
+    }
+   ],
+   "studies_min": true
+  },
+  {
+   "id": "blood-glucose",
+   "claim": "Blood Glucose",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 12,
+   "studies_basis": "A 2023 review of 12 randomized trials.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "The newest review of 12 trials found no clear change in fasting blood sugar or in the 3-month average (HbA1c). An older one found a drop too small to matter.",
+   "safety_label": null,
+   "effect_number": "Fasting blood sugar -3.4 mg/dL (95% CI -6.8 to 0.04), not clear. HbA1c -0.04 points (-0.25 to 0.17), 12 trials.",
+   "real_life": "About 3 points off a fasting reading of 100, and that could be chance.",
+   "groups": [
+    {
+     "group": "People with prediabetes",
+     "finding": "144 people took 6.4 g a day or placebo for 18 months. About 21% in each group had diabetes by the end. More of the arginine group went back to normal blood sugar, 42% against 22%."
+    },
+    {
+     "group": "The same people years later",
+     "finding": "About 9 years after the start, 41% of the arginine group and 57% of the placebo group had diabetes. It's one study and nobody has repeated it."
+    },
+    {
+     "group": "Type 2 diabetes on a strict diet",
+     "finding": "8.3 g a day improved daily blood sugar in a 3-week trial of 33 people."
+    }
+   ],
+   "dose": "3 to 10 g a day",
+   "duration": "A few weeks to 18 months",
+   "plain_english": "Arginine isn't a blood sugar supplement. The average change is tiny and may be nothing. One long study in people with prediabetes had an interesting result years later, but it needs repeating. It doesn't replace diabetes medicine.",
+   "sources": [
+    {
+     "pmid": "33426939",
+     "doi": "10.1080/13813455.2020.1863991",
+     "title": "Effects of L-arginine supplementation on biomarkers of glycemic control: a systematic review and meta-analysis of randomised clinical trials.",
+     "first_author": "Karimi E",
+     "year": 2023,
+     "journal": "Archives of physiology and biochemistry",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "L-arginine had no significant effect on serum fasting blood sugar (FBS) (weighted mean difference [WMD]: -3.38 mg/dl, 95% CI: -6.79 to 0.04",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22553931",
+     "doi": "10.1111/j.1463-1326.2012.01615.x",
+     "title": "Effect of a long-term oral l-arginine supplementation on glucose metabolism: a randomized, double-blind, placebo-controlled trial.",
+     "first_author": "Monti LD",
+     "year": 2012,
+     "journal": "Diabetes, obesity & metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the supplementation of l-arg for 18 months does not significantly reduce the incidence of diabetes but does significantly increase regression to NGT",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29052766",
+     "doi": "10.1007/s00394-017-1548-2",
+     "title": "Decreased diabetes risk over 9 year after 18-month oral L-arginine treatment in middle-aged subjects with impaired glucose tolerance and metabolic syndrome (extension evaluation of L-arginine study).",
+     "first_author": "Monti LD",
+     "year": 2018,
+     "journal": "European journal of nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the cumulative incidence of diabetes was of 40.6% in the l-arginine group, and of 57.4% in the placebo group",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2020 review found a clear but tiny drop of about 3 mg/dL, and its authors said it may not matter in practice. A 3-week trial in people with type 2 diabetes on a strict diet found better daily blood sugar.",
+   "counter_sources": [
+    {
+     "pmid": "32561357",
+     "doi": "10.1016/j.joim.2020.05.001",
+     "title": "Effects of l-arginine supplementation on glycemic profile: Evidence from a systematic review and meta-analysis of clinical trials.",
+     "first_author": "Yousefi Rad E",
+     "year": 2020,
+     "journal": "Journal of integrative medicine",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "the clinical importance of this reduction may not be meaningful",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16772327",
+     "doi": "10.1152/ajpendo.00002.2006",
+     "title": "Beneficial effects of a long-term oral L-arginine treatment added to a hypocaloric diet and exercise training program in obese, insulin-resistant type 2 diabetic patients.",
+     "first_author": "Lucotti P",
+     "year": 2006,
+     "journal": "American journal of physiology. Endocrinology and metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "improved mean daily glucose profiles (P < 0.0001) and fructosamine (P < 0.03)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "body-weight",
+   "claim": "Body Weight",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 8,
+   "studies_basis": "A 2021 review of 8 randomized trials.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Eight trials pooled together found no clear weight loss.",
+   "safety_label": null,
+   "effect_number": "-0.57 kg, or 1.3 lb (95% CI -1.77 to 0.61), not clear. Waist -3.0 cm, or 1.2 inches (-4.8 to -1.2).",
+   "real_life": "About a pound on average, and that could be chance.",
+   "groups": [
+    {
+     "group": "Waist size",
+     "finding": "The same review found waists about 1.2 inches (3 cm) smaller. That's odd without weight loss, so don't count on it."
+    },
+    {
+     "group": "Active men",
+     "finding": "45 days on 2 g a day changed neither weight nor body fat in 56 soccer players."
+    }
+   ],
+   "dose": "2 to 10 g a day",
+   "duration": "A few weeks to several months",
+   "plain_english": "Arginine won't help you lose weight. Eight trials together found no real change on the scale. One review saw slightly smaller waists, which would need better trials to believe.",
+   "sources": [
+    {
+     "pmid": "30982445",
+     "doi": "10.1024/0300-9831/a000523",
+     "title": "The effect of L-arginine supplementation on obesity-related indices: A systematic review and meta-analysis of randomized clinical trials.",
+     "first_author": "Mousavi SM",
+     "year": 2021,
+     "journal": "International journal for vitamin and nutrition research. Internationale Zeitschrift fur Vitamin- und Ernahrungsforschung. Journal international de vitaminologie et de nutrition",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "L-arginine intervention had not elicited a significant effect on BMI (WMD: -0.51 kg/m 2 ; 95% CI: -1.11 to .08, P = 0.09) and body weight (WMD: -0.57 kg; 95% CI: -1.77 to 0.61, P = 0.34)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28120856",
+     "doi": "10.1038/ejcn.2016.266",
+     "title": "The effect of l-arginine supplementation on body composition and performance in male athletes: a double-blinded randomized clinical trial.",
+     "first_author": "Pahlavani N",
+     "year": 2017,
+     "journal": "European journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant effect of l-arginine supplementation was found on weight, BMI, BFM and LBM.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The review found smaller waists, and lower body weight in the trials that ran 8 weeks or longer.",
+   "counter_sources": [
+    {
+     "pmid": "30982445",
+     "doi": "10.1024/0300-9831/a000523",
+     "title": "The effect of L-arginine supplementation on obesity-related indices: A systematic review and meta-analysis of randomized clinical trials.",
+     "first_author": "Mousavi SM",
+     "year": 2021,
+     "journal": "International journal for vitamin and nutrition research. Internationale Zeitschrift fur Vitamin- und Ernahrungsforschung. Journal international de vitaminologie et de nutrition",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "longer-term interventions (≥8 weeks) had a positive effect on body weight",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "triglycerides",
+   "claim": "Triglycerides",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "trivial",
+   "direction": "improves",
+   "studies": 13,
+   "studies_basis": "A 2019 review that pooled 13 randomized trials on triglycerides.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Two reviews agree on a real drop, but it's too small to matter.",
+   "safety_label": null,
+   "effect_number": "-6 mg/dL (95% CI -12 to -0.07), 13 trials. A second 2019 review: -7 mg/dL (-11 to -3).",
+   "real_life": "About 150 going to 144. A doctor wouldn't treat that as a change.",
+   "groups": [
+    {
+     "group": "Cholesterol",
+     "finding": "The same reviews found no change in LDL (the bad kind) or HDL (the good kind)."
+    }
+   ],
+   "dose": "A few grams up to 20 g a day",
+   "duration": "Weeks to months",
+   "plain_english": "Triglycerides are a type of fat in your blood. Arginine lowers them by a hair, not enough to do anything for your heart that you could count on. It doesn't touch cholesterol.",
+   "sources": [
+    {
+     "pmid": "31442577",
+     "doi": "10.1016/j.phrs.2019.104407",
+     "title": "Effect of L-Arginine supplementation on lipid profiles and inflammatory markers: A systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Sepandi M",
+     "year": 2019,
+     "journal": "Pharmacological research",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "a borderline significant effect of the L-Arginine on TG values (WMD = -6.03 mg/dl; 95% CI: -12, -0.07, P = 0.04)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31922465",
+     "doi": "10.1017/s0007114519001855",
+     "title": "The effect of l-arginine supplementation on lipid profile: a systematic review and meta-analysis of randomised controlled trials.",
+     "first_author": "Hadi A",
+     "year": 2019,
+     "journal": "The British journal of nutrition",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "A significant reduction was observed only in serum TAG levels (WMD: -7·04 mg/dl; 95 % CI -11·42, -2·67; P < 0·001",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: arginine triglycerides meta-analysis; arginine lipid profile randomized",
+   "counter_sources": []
+  },
+  {
+   "id": "inflammation",
+   "claim": "Inflammation",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 11,
+   "studies_basis": "A 2019 review of 11 randomized trials that measured inflammation markers in blood.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Two reviews found no change in CRP or other markers of inflammation.",
+   "safety_label": null,
+   "effect_number": "No clear change in CRP, IL-6 or TNF-alpha across 11 trials.",
+   "real_life": "Nothing you'd feel or see on a blood test.",
+   "groups": [
+    {
+     "group": "People over 60, or with high CRP or cancer",
+     "finding": "CRP went up, not down, in these smaller groups. Some of those trials used a full feeding formula with arginine in it, so arginine may not be the cause."
+    }
+   ],
+   "dose": "Varied between trials",
+   "duration": "Weeks to months",
+   "plain_english": "Arginine doesn't calm inflammation. Two reviews looked at the usual blood markers and found no change. In people over 60 one marker even went up.",
+   "sources": [
+    {
+     "pmid": "31780028",
+     "doi": "10.1016/j.ctim.2019.102226",
+     "title": "Effect of l-arginine supplementation on C-reactive protein and other inflammatory biomarkers: A systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Nazarian B",
+     "year": 2019,
+     "journal": "Complementary therapies in medicine",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "L-arginine supplementation had no significant effect on inflammatory biomarkers including CRP, IL-6 and TNFα",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31442577",
+     "doi": "10.1016/j.phrs.2019.104407",
+     "title": "Effect of L-Arginine supplementation on lipid profiles and inflammatory markers: A systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Sepandi M",
+     "year": 2019,
+     "journal": "Pharmacological research",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "L-Arginine does not significantly affect CRP and TNFα indices",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One trial in 32 people recovering from heart bypass surgery found lower levels of two inflammation markers after 6 months on 6.4 g a day.",
+   "counter_sources": [
+    {
+     "pmid": "19592054",
+     "doi": "10.1016/j.metabol.2009.03.029",
+     "title": "Oral L-arginine supplementation improves endothelial function and ameliorates insulin sensitivity and inflammation in cardiopathic nondiabetic patients after an aortocoronary bypass.",
+     "first_author": "Lucotti P",
+     "year": 2009,
+     "journal": "Metabolism: clinical and experimental",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "decreased interleukin-6 and monocyte chemoattractant protein-1 levels",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "cognition",
+   "claim": "Cognition",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 4,
+   "studies_basis": "Counted by hand: placebo-controlled trials of plain arginine with a thinking test. 3 beat placebo and 1 found that people on arginine missed the gain seen with placebo.",
+   "counted_trials": [
+    {
+     "pmid": "42621366",
+     "who": "Teotia 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "35498050",
+     "who": "Mone 2022",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42783813",
+     "who": "Eken 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30057253",
+     "who": "Beckman 2018",
+     "result": "worse"
+    }
+   ],
+   "participants": 144,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Three small trials found better scores and one found worse. They tested very different people and doses.",
+   "safety_label": null,
+   "effect_number": "No pooled number. Normal score after 30 days in older adults with impairment: 37.5% with arginine, 5.3% with placebo (35 people).",
+   "real_life": "In 35 older adults with thinking problems, 6 of the 16 on arginine reached a normal score after a month, against 1 of the 19 on placebo.",
+   "groups": [
+    {
+     "group": "Older adults with memory or thinking problems",
+     "finding": "Two trials, with 107 people in total, found better scores after about a month on 3.3 to 6.4 g a day."
+    },
+    {
+     "group": "Older adults with diabetes or high blood pressure",
+     "finding": "On up to 21 g a day for 4 days, 19 people didn't get the improvement from practice that placebo gave them."
+    },
+    {
+     "group": "Healthy young men",
+     "finding": "18 men reacted faster on one focus test after a single 6 g dose. They made just as many mistakes."
+    }
+   ],
+   "dose": "3.3 to 21 g a day",
+   "duration": "One dose to 1 month",
+   "plain_english": "A few small studies suggest arginine might sharpen thinking in older people who are already struggling. Another found it did the opposite. For a healthy person who wants focus, caffeine is a far better-tested choice.",
+   "sources": [
+    {
+     "pmid": "42621366",
+     "doi": "10.7759/cureus.112987",
+     "title": "Comparison of the Safety and Efficacy of Oral L-arginine for the Treatment of Cognitive Impairment in Older Adults: A Prospective, Randomized, Placebo-Controlled Pilot Study.",
+     "first_author": "Teotia S",
+     "year": 2026,
+     "journal": "Cureus",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "significantly more patients in the L-arginine group achieved normal ACE-III scores (>82) compared to placebo (37.5% vs. 5.3%, p=0.032)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35498050",
+     "doi": "10.3389/fcvm.2022.868521",
+     "title": "L-Arginine Improves Cognitive Impairment in Hypertensive Frail Older Adults.",
+     "first_author": "Mone P",
+     "year": 2022,
+     "journal": "Frontiers in cardiovascular medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "we found a significant difference in the Montreal Cognitive Assessment (MoCA) test score between the L-Arginine treated group and placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42783813",
+     "doi": "10.3390/metabo16090688",
+     "title": "Acute Responses to Creatine Monohydrate and L-Arginine, Alone and Combined, on Repeated-Sprint Power, Countermovement Jump Height, and Stroop Reaction Time in Recreationally Active Men: A Randomized Double-Blind Crossover Trial.",
+     "first_author": "Eken Ö",
+     "year": 2026,
+     "journal": "Metabolites",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "All three active conditions produced significantly faster RTs than CG",
+     "funding_or_coi": "No conflicts declared."
+    }
+   ],
+   "counter_evidence": "In 19 people around age 75 with diabetes or high blood pressure, those on placebo got about 57 seconds faster at a thinking test over 4 days. Those on arginine didn't improve.",
+   "counter_sources": [
+    {
+     "pmid": "30057253",
+     "doi": "10.1016/j.jash.2018.07.002",
+     "title": "Arginine impairs endothelial and executive function in older subjects with cardiovascular risk.",
+     "first_author": "Beckman JA",
+     "year": 2018,
+     "journal": "Journal of the American Society of Hypertension : JASH",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "subjects treated with placebo decreased their TMTB times by 57.3 ± 52.5 seconds",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "fatigue",
+   "claim": "Fatigue",
+   "type": "benefit",
+   "applies_to": "People who are often tired",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 1,
+   "studies_basis": "Counted by hand: one placebo-controlled trial of arginine on its own for everyday tiredness.",
+   "counted_trials": [
+    {
+     "pmid": "42942946",
+     "who": "Kang 2026",
+     "result": "benefit"
+    }
+   ],
+   "participants": 119,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "One decent trial found a modest gain at the higher dose. It was paid for by a company, and nobody has repeated it.",
+   "safety_label": null,
+   "effect_number": "Fatigue score (9 to 63): -6.4 with 6 g a day, -2.2 with placebo. With 3 g a day, no difference from placebo.",
+   "real_life": "Tiredness fell by about 4 points more than on placebo, on a scale from 9 to 63. Most people were still tired at the end.",
+   "groups": [
+    {
+     "group": "6 g a day",
+     "finding": "Fatigue dropped more than on placebo over 8 weeks."
+    },
+    {
+     "group": "3 g a day",
+     "finding": "No better than placebo."
+    },
+    {
+     "group": "How hard exercise feels",
+     "finding": "Three small trials that asked people during or after exercise found it felt just as hard with arginine."
+    }
+   ],
+   "dose": "3 or 6 g a day",
+   "duration": "8 weeks",
+   "plain_english": "In one 2026 trial, adults aged 30 to 59 who were tired most of the time felt somewhat less tired after 8 weeks on 6 g a day. It's a first result, not proof. If you're tired all the time, see a doctor first, because there may be a cause you can treat.",
+   "sources": [
+    {
+     "pmid": "42942946",
+     "doi": "10.3390/nu18203375",
+     "title": "Effects of Oral L-Arginine on Everyday Persistent Fatigue, Sleep, and Post-Exercise Lactate Recovery in Community-Dwelling Working-Age Adults: A Double-Blind, Placebo-Controlled Randomized Trial.",
+     "first_author": "Kang EB",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "FSS decreased more with 6 g/day than with placebo (-6.41 vs. -2.23; Holm-adjusted p = 0.024), whereas 3 g/day did not differ from placebo",
+     "funding_or_coi": "Funded by ARI BnC Co.; Daesang Wellife supplied the products."
+    }
+   ],
+   "counter_evidence": "Workouts didn't feel easier in three small trials, and in the main trial tiredness was still above the starting cut-off for joining the study.",
+   "counter_sources": [
+    {
+     "pmid": "38260064",
+     "doi": "10.3389/fnut.2023.1303805",
+     "title": "Isolated but not combined ergogenic effects of caffeine and L-arginine during an isokinetic knee extension.",
+     "first_author": "Zart S",
+     "year": 2023,
+     "journal": "Frontiers in nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No single or combined supplement had an effect on muscle fatigue looking at the blockwise mean values of torque and work or RPE (all p > 0.05)",
+     "funding_or_coi": "No funding; no conflicts declared."
+    },
+    {
+     "pmid": "42942946",
+     "doi": "10.3390/nu18203375",
+     "title": "Effects of Oral L-Arginine on Everyday Persistent Fatigue, Sleep, and Post-Exercise Lactate Recovery in Community-Dwelling Working-Age Adults: A Double-Blind, Placebo-Controlled Randomized Trial.",
+     "first_author": "Kang EB",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "mean FSS scores remained above the enrollment threshold, indicating a reduction in, rather than resolution of, persistent fatigue",
+     "funding_or_coi": "Funded by ARI BnC Co.; Daesang Wellife supplied the products."
+    }
+   ]
+  },
+  {
+   "id": "heart-attack",
+   "claim": "Heart Attack",
+   "type": "safety",
+   "applies_to": "People who have had a heart attack",
+   "effect": "mixed",
+   "direction": "worsens",
+   "studies": 2,
+   "studies_basis": "Counted by hand: the two placebo-controlled trials that gave arginine by mouth right after a heart attack. One was stopped early because of deaths and one found no harm.",
+   "counted_trials": [
+    {
+     "pmid": "16391217",
+     "who": "Schulman 2006 (VINTAGE MI)",
+     "result": "worse"
+    },
+    {
+     "pmid": "15928719",
+     "who": "Bednarz 2005 (ARAMI)",
+     "result": "none"
+    }
+   ],
+   "participants": 945,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "One trial was stopped early after 6 deaths on arginine and none on placebo. A larger but shorter trial found no harm, so the risk isn't settled, and arginine didn't help in either.",
+   "safety_label": "Avoid after a heart attack",
+   "effect_number": "Deaths over 6 months: 6 (8.6%) with 9 g a day, 0 with placebo, 153 people (P = 0.01). In the 30-day trial of 792 people, serious heart problems: 24% with arginine, 27% with placebo.",
+   "real_life": "About 9 in 100 people on arginine died within 6 months, and none on placebo.",
+   "groups": [
+    {
+     "group": "6 months at 9 g a day",
+     "finding": "6 deaths on arginine and none on placebo among 153 people. The researchers stopped the trial and advised against arginine after a heart attack."
+    },
+    {
+     "group": "30 days at 9 g a day",
+     "finding": "792 people had about as many serious heart problems on arginine as on placebo."
+    },
+    {
+     "group": "Narrowed leg arteries",
+     "finding": "In 133 people, 6 months of arginine didn't help. Walking distance improved less than on placebo."
+    }
+   ],
+   "dose": "9 g a day",
+   "duration": "30 days to 6 months",
+   "plain_english": "If you've had a heart attack, don't take arginine unless your heart doctor tells you to. In one trial people taking it were more likely to die, and it didn't help their hearts. The trials didn't test healthy people, so this doesn't mean it causes heart attacks.",
+   "sources": [
+    {
+     "pmid": "16391217",
+     "doi": "10.1001/jama.295.1.58",
+     "title": "L-arginine therapy in acute myocardial infarction: the Vascular Interaction With Age in Myocardial Infarction (VINTAGE MI) randomized clinical trial.",
+     "first_author": "Schulman SP",
+     "year": 2006,
+     "journal": "JAMA",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "6 participants (8.6%) in the L-arginine group died during the 6-month study period vs none in the placebo group (P = .01)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19938054",
+     "doi": "10.1002/clc.20616",
+     "title": "Oral L-arginine supplementation in acute myocardial infarction therapy: a meta-analysis of randomized controlled trials.",
+     "first_author": "Sun T",
+     "year": 2009,
+     "journal": "Clinical cardiology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "None of the 2 studies showed a significant difference in event rate between the L-arginine and placebo groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17592080",
+     "doi": "10.1161/circulationaha.106.683656",
+     "title": "L-arginine supplementation in peripheral arterial disease: no benefit and possible harm.",
+     "first_author": "Wilson AM",
+     "year": 2007,
+     "journal": "Circulation",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the improvement in the L-arginine-treated group was significantly less than that in the placebo group (28.3% versus 11.5%; P=0.024)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The larger trial, with 792 people for 30 days, saw no serious side effects and slightly fewer heart problems on arginine, a gap that could be chance.",
+   "counter_sources": [
+    {
+     "pmid": "15928719",
+     "doi": null,
+     "title": "Efficacy and safety of oral l-arginine in acute myocardial infarction. Results of the multicenter, randomized, double-blind, placebo-controlled ARAMI pilot trial.",
+     "first_author": "Bednarz B",
+     "year": 2005,
+     "journal": "Kardiologia polska",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "oral L-arginine supplementation was well tolerated",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "kidney-function",
+   "claim": "Kidney Function",
+   "type": "safety",
+   "applies_to": "Healthy adults at usual doses",
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "Counted by hand: one controlled trial that checked kidney tests on purpose.",
+   "counted_trials": [
+    {
+     "pmid": "29858688",
+     "who": "McNeal 2018",
+     "result": "none"
+    }
+   ],
+   "participants": 101,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "Likely Safe",
+   "grade_override": null,
+   "grade_reason": "One 90-day trial checked kidney tests at 15 and 30 g a day, far above usual doses, and found no problem. A 2019 review of athletes' supplements thinks harm at routine doses is unlikely.",
+   "safety_label": "No kidney harm seen",
+   "effect_number": "Up to 30 g a day for 90 days without harmful changes in blood and urine tests, 101 adults.",
+   "real_life": "A usual dose of 3 to 6 g is a fraction of what was tested.",
+   "groups": [
+    {
+     "group": "People with kidney disease",
+     "finding": "Not covered by this trial. Ask your doctor first."
+    }
+   ],
+   "dose": "15 or 30 g a day",
+   "duration": "90 days",
+   "plain_english": "In healthy adults, large doses for three months didn't upset kidney tests. Nobody has checked for years of use, and people with kidney disease should ask their doctor before taking any amino acid supplement.",
+   "sources": [
+    {
+     "pmid": "29858688",
+     "doi": "10.1007/s00726-018-2594-7",
+     "title": "Safety of dietary supplementation with arginine in adult humans.",
+     "first_author": "McNeal CJ",
+     "year": 2018,
+     "journal": "Amino acids",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "study subjects tolerated oral administration of 15 and 30 g Arg/day without adverse events",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30341034",
+     "doi": "10.1053/j.jrn.2018.08.014",
+     "title": "The Renal Safety of L-Carnitine, L-Arginine, and Glutamine in Athletes and Bodybuilders.",
+     "first_author": "Davani-Davari D",
+     "year": 2019,
+     "journal": "Journal of renal nutrition : the official journal of the Council on Renal Nutrition of the National Kidney Foundation",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "adverse effects are unlikely to occur with the routine doses",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The 2019 review also says arginine can have both good and bad effects on the kidneys, without trials in athletes that settle it.",
+   "counter_sources": [
+    {
+     "pmid": "30341034",
+     "doi": "10.1053/j.jrn.2018.08.014",
+     "title": "The Renal Safety of L-Carnitine, L-Arginine, and Glutamine in Athletes and Bodybuilders.",
+     "first_author": "Davani-Davari D",
+     "year": 2019,
+     "journal": "Journal of renal nutrition : the official journal of the Council on Renal Nutrition of the National Kidney Foundation",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Arginine appears to have both beneficial and detrimental effects on kidney function.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "For blood pressure: 4 to 9 g a day, split into 2 or 3 doses. For erections, trials that worked used 2.5 to 6 g a day. For the gym, no dose is proven to add reps or strength. Trials mostly used about 6 g before training.",
+  "timing": "For blood pressure or erections, take it every day and give it several weeks. Before exercise, trials gave it 1 to 1.5 hours ahead.",
+  "with_food": "We found no trial that compared taking it with and without food. Keep each dose under about 9 g, because bigger single doses are what usually cause diarrhea.",
+  "sources": [
+   {
+    "pmid": "34967840",
+    "doi": "10.1093/advances/nmab155",
+    "title": "Effect of l-Arginine Supplementation on Blood Pressure in Adults: A Systematic Review and Dose-Response Meta-analysis of Randomized Clinical Trials.",
+    "first_author": "Shiraseb F",
+    "year": 2022,
+    "journal": "Advances in nutrition (Bethesda, Md.)",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "the effective dosage of l-arginine supplementation was detected to be ≥4 g/d for SBP (P = 0.034), independent of trial duration",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "34973154",
+    "doi": "10.1007/s40618-021-01704-3",
+    "title": "Long-term high-dose L-arginine supplementation in patients with vasculogenic erectile dysfunction: a multicentre, double-blind, randomized, placebo-controlled clinical trial.",
+    "first_author": "Menafra D",
+    "year": 2022,
+    "journal": "Journal of endocrinological investigation",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "The relative changes (Δ%) from T0 to T1 in IIEF-6 score (p < 0.0001) and PSV values (p < 0.0001) were significantly higher in l-ARG compared to placebo groups",
+    "funding_or_coi": "No outside funding."
+   },
+   {
+    "pmid": "32370176",
+    "doi": "10.3390/nu12051300",
+    "title": "Effects of Arginine Supplementation on Athletic Performance Based on Energy Metabolism: A Systematic Review and Meta-Analysis.",
+    "first_author": "Viribay A",
+    "year": 2020,
+    "journal": "Nutrients",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "Arg supplementation could improve aerobic (SMD, 0.84; 95% CI, 0.12 to 1.56; magnitude of SMD (MSMD), large; I2, 89%; p = 0.02) and anaerobic (SMD, 0.24; 95% CI, 0.05 to 0.43",
+    "funding_or_coi": "No outside funding; no conflicts declared."
+   },
+   {
+    "pmid": "17513449",
+    "doi": "10.1093/jn/137.6.1693s",
+    "title": "Adverse gastrointestinal effects of arginine and related amino acids.",
+    "first_author": "Grimble GK",
+    "year": 2007,
+    "journal": "The Journal of nutrition",
+    "type": "systematic review",
+    "read": "abstract",
+    "finding_quote": "Single doses of 3-6 g rarely provoked side effects",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "L-arginine powder or capsules",
+   "what_we_know": "The plain form, and the one with the best evidence for blood pressure and erections. Labels often say arginine HCl. That's arginine bound to a salt, so the scoop holds less than it says: 18 g of the HCl form gave about 14 g of arginine in one trial.",
+   "sources": [
+    {
+     "pmid": "18510549",
+     "doi": "10.1111/j.1475-097x.2008.00809.x",
+     "title": "The effect of L-arginine administration on muscle force and power in postmenopausal women.",
+     "first_author": "Fricke O",
+     "year": 2008,
+     "journal": "Clinical physiology and functional imaging",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "18 g L-arginine hydrochloride (equivalent of 14.2 g L-arginine)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34973154",
+     "doi": "10.1007/s40618-021-01704-3",
+     "title": "Long-term high-dose L-arginine supplementation in patients with vasculogenic erectile dysfunction: a multicentre, double-blind, randomized, placebo-controlled clinical trial.",
+     "first_author": "Menafra D",
+     "year": 2022,
+     "journal": "Journal of endocrinological investigation",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The relative changes (Δ%) from T0 to T1 in IIEF-6 score (p < 0.0001) and PSV values (p < 0.0001) were significantly higher in l-ARG compared to placebo groups",
+     "funding_or_coi": "No outside funding."
+    }
+   ]
+  },
+  {
+   "form": "Arginine AKG (AAKG)",
+   "what_we_know": "Common in pre-workouts. One 8-week trial found a better bench press and more peak power. Others found no extra strength, no extra blood flow, and in one case fewer reps. There's no good sign it beats plain arginine.",
+   "sources": [
+    {
+     "pmid": "16928472",
+     "doi": "10.1016/j.nut.2006.06.003",
+     "title": "Pharmacokinetics, safety, and effects on exercise performance of L-arginine alpha-ketoglutarate in trained adult men.",
+     "first_author": "Campbell B",
+     "year": 2006,
+     "journal": "Nutrition (Burbank, Los Angeles County, Calif.)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "AAKG supplementation appeared to be safe and well tolerated, and positively influenced 1RM bench press and Wingate peak power performance. AAKG did not influence body composition or aerobic capacity.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22510253",
+     "doi": "10.1186/1550-2783-9-17",
+     "title": "Acute L-arginine alpha ketoglutarate supplementation fails to improve muscular performance in resistance trained and untrained men.",
+     "first_author": "Wax B",
+     "year": 2012,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "acute AAKG supplementation provides no ergogenic benefit on 1RM or TLV as measured by the standard barbell bench press and leg press",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21399536",
+     "doi": "10.1519/jsc.0b013e3181e07569",
+     "title": "Acute arginine supplementation fails to improve muscle endurance or affect blood pressure responses to resistance training.",
+     "first_author": "Greer BK",
+     "year": 2011,
+     "journal": "Journal of strength and conditioning research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Subjects performed fewer total chin-ups (23.75 ± 6.38 vs. 25.58 ± 7.18) and total trial repetitions (137.92 ± 28.18 vs. 141.08 ± 28.57) in the supplement trial",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21813912",
+     "doi": "10.1123/ijsnem.21.4.291",
+     "title": "Effects of 7 days of arginine-alpha-ketoglutarate supplementation on blood flow, plasma L-arginine, nitric oxide metabolites, and asymmetric dimethyl arginine after resistance exercise.",
+     "first_author": "Willoughby DS",
+     "year": 2011,
+     "journal": "International journal of sport nutrition and exercise metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the effects observed in hemodynamics, brachial-artery blood flow, and NOx can only be attributed to the resistance exercise",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Arginine aspartate",
+   "what_we_know": "Sold to endurance athletes. In 30 trained athletes, four weeks at either of two doses did nothing for fitness or time to exhaustion.",
+   "sources": [
+    {
+     "pmid": "15895316",
+     "doi": "10.1055/s-2004-821111",
+     "title": "Influence of chronic supplementation of arginine aspartate in endurance athletes on performance and substrate metabolism - a randomized, double-blind, placebo-controlled study.",
+     "first_author": "Abel T",
+     "year": 2005,
+     "journal": "International journal of sports medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The chronic intake of arginine asparate during four weeks by male endurance athletes showed independent of dosage no influence on performance",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Nitrosigine (arginine silicate)",
+   "what_we_know": "A patented form used at just 1.5 g. A small trial in young adults found that arteries widened more an hour after a dose, and others found better scores on some thinking tests, one of them paid for by its maker. That isn't proof of better workouts, and none of it counts toward the grades here.",
+   "sources": [
+    {
+     "pmid": "32093766",
+     "doi": "10.1186/s12970-020-00343-y",
+     "title": "Acute effects of Nitrosigine® and citrulline malate on vasodilation in young adults",
+     "first_author": "Rogers JM",
+     "year": 2020,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Nitrosigine and CM increased FMD by 31 and 34%, respectively, compared to a decrease of 2% during the placebo trial",
+     "funding_or_coi": "University funding; no conflicts declared."
+    },
+    {
+     "pmid": "27869715",
+     "doi": "10.3390/nu8110736",
+     "title": "Randomized Prospective Double-Blind Studies to Evaluate the Cognitive Effects of Inositol-Stabilized Arginine Silicate in Healthy Physically Active Adults.",
+     "first_author": "Kalman D",
+     "year": 2016,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "ASI significantly improved the ability to perform complex cognitive tests",
+     "funding_or_coi": "Funded by Nutrition 21, the company behind Nitrosigine; two authors worked there."
+    },
+    {
+     "pmid": "34959823",
+     "doi": "10.3390/nu13124272",
+     "title": "Acute Inositol-Stabilized Arginine Silicate Improves Cognitive Outcomes in Healthy Adults.",
+     "first_author": "Gills JL",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Acute ASI ingestion increased overall RBANS scores and immediate memory scores in young adults",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "L-citrulline",
+   "what_we_know": "A different supplement that your body turns into arginine, and the better way to raise arginine in your blood. In one trial, 7 days of citrulline helped people cycle harder and longer while arginine did nothing. If you're buying for the gym, look at citrulline first.",
+   "sources": [
+    {
+     "pmid": "17662090",
+     "doi": "10.1111/j.1365-2125.2007.02990.x",
+     "title": "Pharmacokinetic and pharmacodynamic properties of oral L-citrulline and L-arginine: impact on nitric oxide metabolism.",
+     "first_author": "Schwedhelm E",
+     "year": 2008,
+     "journal": "British journal of clinical pharmacology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "L-Citrulline dose-dependently increased AUC and C(max) of plasma L-arginine concentration more effectively than L-arginine",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26023227",
+     "doi": "10.1152/japplphysiol.00192.2014",
+     "title": "l-Citrulline supplementation improves O2 uptake kinetics and high-intensity exercise performance in humans.",
+     "first_author": "Bailey SJ",
+     "year": 2015,
+     "journal": "Journal of applied physiology (Bethesda, Md. : 1985)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "short-term Cit, but not Arg, supplementation can improve blood pressure, V̇o2 kinetics, and exercise performance in healthy adults",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "We found no official limit. Two reviews list 20 g and 30 g a day as amounts with no harm seen in healthy adults. In the largest dose test, 101 adults took up to 30 g a day for 90 days without problems. Long-term use hasn't been studied well.",
+  "side_effects": "An upset stomach, nausea or diarrhea, more often with single doses over 9 g. Doses of 3 to 6 g rarely cause trouble. In erection trials, about 8 in 100 men had side effects, against 2 in 100 on placebo, none severe. Three people went to the ER with a racing heart, dizziness or fainting after \"nitric oxide\" products, though those products may have held other ingredients.",
+  "interactions": "It lowers blood pressure, so it can add to blood pressure medicine, nitrates for chest pain (like nitroglycerin) and erection drugs (like Viagra or Cialis). Four trials that added it to erection drugs saw no clear rise in side effects, but they don't prove it's safe for everyone. We found no trial that tested it safely with nitrates, so don't combine those unless your doctor says so.",
+  "talk_to_clinician_first": "Don't take it after a heart attack: in one trial 6 people on arginine died and none on placebo did. Ask a doctor first if you have heart disease, narrowed leg arteries, low blood pressure or kidney disease, take any medicine named above, or are pregnant. Herpes viruses need arginine to grow in the lab. We found two published reports of repeat shingles in the eye in lifters taking over 40 g a day, possibly the same person, and no trial on cold sores or genital herpes. If you get outbreaks, ask first and stop if they become more frequent.",
+  "sources": [
+   {
+    "pmid": "18325648",
+    "doi": "10.1016/j.yrtph.2008.01.004",
+    "title": "Risk assessment for the amino acids taurine, L-glutamine and L-arginine.",
+    "first_author": "Shao A",
+    "year": 2008,
+    "journal": "Regulatory toxicology and pharmacology : RTP",
+    "type": "systematic review",
+    "read": "abstract",
+    "finding_quote": "Arg at intakes up to 20 g/d, and these levels are identified as the respective OSLs for normal healthy adults",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "37062432",
+    "doi": "10.1016/j.advnut.2023.04.004",
+    "title": "Tolerable Upper Intake Level for Individual Amino Acids in Humans: A Narrative Review of Recent Clinical Studies.",
+    "first_author": "Elango R",
+    "year": 2023,
+    "journal": "Advances in nutrition (Bethesda, Md.)",
+    "type": "systematic review",
+    "read": "abstract",
+    "finding_quote": "NOAEL for arginine (30 g/d)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "29858688",
+    "doi": "10.1007/s00726-018-2594-7",
+    "title": "Safety of dietary supplementation with arginine in adult humans.",
+    "first_author": "McNeal CJ",
+    "year": 2018,
+    "journal": "Amino acids",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "study subjects tolerated oral administration of 15 and 30 g Arg/day without adverse events",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "17513449",
+    "doi": "10.1093/jn/137.6.1693s",
+    "title": "Adverse gastrointestinal effects of arginine and related amino acids.",
+    "first_author": "Grimble GK",
+    "year": 2007,
+    "journal": "The Journal of nutrition",
+    "type": "systematic review",
+    "read": "abstract",
+    "finding_quote": "Single doses of 3-6 g rarely provoked side effects",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "30770070",
+    "doi": "10.1016/j.jsxm.2018.12.002",
+    "title": "The Potential Role of Arginine Supplements on Erectile Dysfunction: A Systemic Review and Meta-Analysis.",
+    "first_author": "Rhim HC",
+    "year": 2019,
+    "journal": "The journal of sexual medicine",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "The adverse effect rate in the arginine-treated group was 8.3%, and that in the placebo group was 2.3%, none of which were severe.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "19755457",
+    "doi": "10.1177/0960327109104498",
+    "title": "Adverse effects associated with arginine alpha-ketoglutarate containing supplements.",
+    "first_author": "Prosser JM",
+    "year": 2009,
+    "journal": "Human & experimental toxicology",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "We report three patients presenting to the emergency department with adverse effects",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "33587304",
+    "doi": "10.1111/and.14007",
+    "title": "Comparison of efficacy and safety of daily oral L-arginine and PDE5Is alone or combination in treating erectile dysfunction: A systematic review and meta-analysis of randomised controlled trials.",
+    "first_author": "Xu Z",
+    "year": 2021,
+    "journal": "Andrologia",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "the combination of L-arginine and PDE5Is had no obvious difference relative to PDE5Is alone in terms of various adverse events",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "16391217",
+    "doi": "10.1001/jama.295.1.58",
+    "title": "L-arginine therapy in acute myocardial infarction: the Vascular Interaction With Age in Myocardial Infarction (VINTAGE MI) randomized clinical trial.",
+    "first_author": "Schulman SP",
+    "year": 2006,
+    "journal": "JAMA",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "6 participants (8.6%) in the L-arginine group died during the 6-month study period vs none in the placebo group (P = .01)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "17592080",
+    "doi": "10.1161/circulationaha.106.683656",
+    "title": "L-arginine supplementation in peripheral arterial disease: no benefit and possible harm.",
+    "first_author": "Wilson AM",
+    "year": 2007,
+    "journal": "Circulation",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "the improvement in the L-arginine-treated group was significantly less than that in the placebo group (28.3% versus 11.5%; P=0.024)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "31497676",
+    "doi": "10.1016/j.ajoc.2019.100547",
+    "title": "Recurrent herpes zoster ophthalmicus in a young, healthy individual taking high doses of l-Arginine.",
+    "first_author": "LoBue SA",
+    "year": 2019,
+    "journal": "American journal of ophthalmology case reports",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "an average intake of 46.5 g of l-arginine a day",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "33457029",
+    "doi": "10.1155/2020/8861892",
+    "title": "Recurrent Herpes Zoster Ophthalmicus Preceded by Anabolic Steroids and High-Dose L-Arginine.",
+    "first_author": "LoBue SA",
+    "year": 2020,
+    "journal": "Case reports in ophthalmological medicine",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "high-dose arginine supplementation averaging more than 40 grams a day",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "More arginine means a bigger pump and more reps",
+   "reality": "Healthy people mostly don't get more blood flow from it, and 7 of 8 trials found no extra reps or work. The one trial that found more blood in the muscle between sets found no gain in strength.",
+   "sources": [
+    {
+     "pmid": "21191143",
+     "doi": "10.3945/jn.110.130138",
+     "title": "Bolus arginine supplementation affects neither muscle blood flow nor muscle protein synthesis in young men at rest or after resistance exercise.",
+     "first_author": "Tang JE",
+     "year": 2011,
+     "journal": "The Journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "an oral bolus (10 g) of arginine does not increase NO synthesis or muscle blood flow",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22251130",
+     "doi": "10.1139/h11-144",
+     "title": "Acute l-arginine supplementation increases muscle blood volume but not strength performance.",
+     "first_author": "Alvares TS",
+     "year": 2012,
+     "journal": "Applied physiology, nutrition, and metabolism = Physiologie appliquee, nutrition et metabolisme",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "acute L-arg supplementation increases Mbv during recovery from sets of resistance exercise with no increase in strength performance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21399536",
+     "doi": "10.1519/jsc.0b013e3181e07569",
+     "title": "Acute arginine supplementation fails to improve muscle endurance or affect blood pressure responses to resistance training.",
+     "first_author": "Greer BK",
+     "year": 2011,
+     "journal": "Journal of strength and conditioning research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Subjects performed fewer total chin-ups (23.75 ± 6.38 vs. 25.58 ± 7.18) and total trial repetitions (137.92 ± 28.18 vs. 141.08 ± 28.57) in the supplement trial",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It boosts growth hormone when you lift",
+   "reality": "Lifting raises growth hormone by itself. In two trials, taking arginine first made that rise smaller, not bigger.",
+   "sources": [
+    {
+     "pmid": "24225560",
+     "doi": "10.1123/ijsnem.2013-0106",
+     "title": "Oral L-arginine before resistance exercise blunts growth hormone in strength trained males.",
+     "first_author": "Forbes SC",
+     "year": 2014,
+     "journal": "International journal of sport nutrition and exercise metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "integrated area under the curve for GH was blunted in the ARG condition",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16741262",
+     "doi": "10.1152/japplphysiol.00285.2006",
+     "title": "Oral arginine attenuates the growth hormone response to resistance exercise.",
+     "first_author": "Collier SR",
+     "year": 2006,
+     "journal": "Journal of applied physiology (Bethesda, Md. : 1985)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The combined effect of arginine before exercise attenuates the GH response",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "To raise arginine, take arginine",
+   "reality": "Oddly, citrulline does it better. Gram for gram, citrulline raised arginine in the blood more than arginine did.",
+   "sources": [
+    {
+     "pmid": "17662090",
+     "doi": "10.1111/j.1365-2125.2007.02990.x",
+     "title": "Pharmacokinetic and pharmacodynamic properties of oral L-citrulline and L-arginine: impact on nitric oxide metabolism.",
+     "first_author": "Schwedhelm E",
+     "year": 2008,
+     "journal": "British journal of clinical pharmacology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "L-Citrulline dose-dependently increased AUC and C(max) of plasma L-arginine concentration more effectively than L-arginine",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It's good for every heart",
+   "reality": "It can lower blood pressure a little, but after a heart attack it may be dangerous, and in people with narrowed leg arteries 6 months of it did no good.",
+   "sources": [
+    {
+     "pmid": "16391217",
+     "doi": "10.1001/jama.295.1.58",
+     "title": "L-arginine therapy in acute myocardial infarction: the Vascular Interaction With Age in Myocardial Infarction (VINTAGE MI) randomized clinical trial.",
+     "first_author": "Schulman SP",
+     "year": 2006,
+     "journal": "JAMA",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "6 participants (8.6%) in the L-arginine group died during the 6-month study period vs none in the placebo group (P = .01)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17592080",
+     "doi": "10.1161/circulationaha.106.683656",
+     "title": "L-arginine supplementation in peripheral arterial disease: no benefit and possible harm.",
+     "first_author": "Wilson AM",
+     "year": 2007,
+     "journal": "Circulation",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the improvement in the L-arginine-treated group was significantly less than that in the placebo group (28.3% versus 11.5%; P=0.024)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It's natural Viagra",
+   "reality": "It may help mild problems at 2.5 to 6 g a day over weeks. It doesn't work on demand, and drugs like Cialis beat it when the two were compared.",
+   "sources": [
+    {
+     "pmid": "33587304",
+     "doi": "10.1111/and.14007",
+     "title": "Comparison of efficacy and safety of daily oral L-arginine and PDE5Is alone or combination in treating erectile dysfunction: A systematic review and meta-analysis of randomised controlled trials.",
+     "first_author": "Xu Z",
+     "year": 2021,
+     "journal": "Andrologia",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "PDE5Is alone revealed a better effect than those treated with L-arginine alone for patients with ED",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34973154",
+     "doi": "10.1007/s40618-021-01704-3",
+     "title": "Long-term high-dose L-arginine supplementation in patients with vasculogenic erectile dysfunction: a multicentre, double-blind, randomized, placebo-controlled clinical trial.",
+     "first_author": "Menafra D",
+     "year": 2022,
+     "journal": "Journal of endocrinological investigation",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The relative changes (Δ%) from T0 to T1 in IIEF-6 score (p < 0.0001) and PSV values (p < 0.0001) were significantly higher in l-ARG compared to placebo groups",
+     "funding_or_coi": "No outside funding."
+    }
+   ]
+  },
+  {
+   "claim": "Arginine gives you cold sores",
+   "reality": "Nobody has tested it. The virus needs arginine to grow in the lab, but in one small diet study of 16 people with herpes, most were already eating more lysine than arginine. If you get outbreaks, it's reasonable to be careful with large doses.",
+   "sources": [
+    {
+     "pmid": "3117869",
+     "doi": "10.1016/s0002-8223(21)03361-7",
+     "title": "Assessment of dietary intake of lysine and arginine in patients with herpes simplex.",
+     "first_author": "Algert SJ",
+     "year": 1987,
+     "journal": "Journal of the American Dietetic Association",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "The mean daily intakes of lysine and arginine for the 16 subjects studied were 8.11 gm +/- 2.28 and 6.32 gm +/- 1.74, respectively",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31497676",
+     "doi": "10.1016/j.ajoc.2019.100547",
+     "title": "Recurrent herpes zoster ophthalmicus in a young, healthy individual taking high doses of l-Arginine.",
+     "first_author": "LoBue SA",
+     "year": 2019,
+     "journal": "American journal of ophthalmology case reports",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "an average intake of 46.5 g of l-arginine a day",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [],
+ "unsure": [
+  "SAFETY: herpes. Two case reports of repeat eye shingles (LoBue 2019, 46.5 g a day; LoBue 2020, over 40 g a day plus anabolic steroids) come from one group and may be the same man. No trial of arginine and cold sores or genital herpes found in PubMed or Europe PMC. The page says so and advises care.",
+  "SAFETY: nitrates (nitroglycerin) plus oral arginine. No trial of the combination's safety found, so the warning rests on both lowering blood pressure.",
+  "SAFETY: heart attack. Sun 2009 pooled VINTAGE MI and ARAMI and found no clear difference (RR 0.93, 0.74 to 1.17), which hides the 6 against 0 deaths in VINTAGE MI because ARAMI's combined end point is far bigger. Graded Caution on the single trial stopped for deaths.",
+  "Endurance could be called mixed: Rezaei 2021 found +0.11 L/min VO2max from five arginine-alone trials, and Viribay 2020 SMD 0.84. Trexler 2025 showed Viribay's number used standard errors as standard deviations; the authors accepted this. No trial shows faster finishing, so it's none.",
+  "Erectile Function counts add-on trials (same drug in both arms) as well as placebo trials. With placebo trials of arginine alone only (Menafra 2022, El Taieb 2019, Chen 1999, Klotz 1999) it would be 2 benefit, 1 split, 1 none, and a C is defensible.",
+  "Blood Flow: Böger 2007, Yin 2005 and Palloshi 2004 left out because no placebo comparison for arginine alone was reported. Lerman 1998 measured flow in heart arteries and Hambrecht 2000 had an untreated control group; both are counted.",
+  "Preeclampsia: the four trials in Makama 2025 include Vadillo-Ortega twice (BMJ 2011 and a 2012 Chilean paper that may describe the same women) and Facchinetti 2007, which began with a drip. Hand count uses trials by mouth only and may miss some, so it's marked as a floor.",
+  "Shiraseb 2022 (blood pressure) could be read only as an abstract. The abstract says both that the drop held regardless of duration and body weight, and that it wasn't clear over 24 days or in obese people.",
+  "Hurst 2014, Birol 2019 and Mor 2018 are known only from the tables of Viribay 2020. Bernardo 2015 calls its outcome muscular power; it's counted under strength.",
+  "Bailey 2010 used a drink that also held small amounts of vitamins, other amino acids and fructose (noted by Yavuz 2014). It's counted because arginine was the main ingredient.",
+  "Scite check pending. NIH ODS pages couldn't be opened from this environment, so no NIH limit is quoted."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "arginine meta-analysis and systematic review searches (performance, VO2max, blood pressure, flow-mediated dilation, erectile, preeclampsia, glucose, lipids, inflammation, weight)",
+   "results": "About 30 reviews opened as abstracts, 5 in full"
+  },
+  {
+   "tool": "PubMed and Europe PMC",
+   "query": "L-arginine, arginine alpha-ketoglutarate or arginine aspartate AND randomized AND exercise, strength, repetitions, Wingate, sprint, swimming, running; 1994 to 2026",
+   "results": "About 45 trials opened, 12 in full"
+  },
+  {
+   "tool": "Europe PMC",
+   "query": "oral arginine flow-mediated dilation / forearm blood flow randomized placebo",
+   "results": "About 40 trials opened; 35 counted"
+  },
+  {
+   "tool": "Europe PMC",
+   "query": "arginine muscle thickness / arm circumference / muscle pump exercise",
+   "results": "7 hits, 2 relevant trials"
+  },
+  {
+   "tool": "PubMed and Europe PMC",
+   "query": "arginine myocardial infarction mortality; peripheral arterial disease; herpes; shingles; case report; kidney; nitroglycerin; sildenafil",
+   "results": "2 heart attack trials, 1 leg artery trial, 2 shingles case reports, 1 three-patient emergency report, no trial with nitrates or cold sores"
+  },
+  {
+   "tool": "Retraction Watch data",
+   "query": "arginine",
+   "results": "None of the cited papers retracted"
+  }
+ ]
+}
