@@ -4,17 +4,17 @@
  "updated": "2026-12-31",
  "rubric": "1.4",
  "status": "reviewed",
- "one_liner": "It may ease achy, arthritic knees by about 1 point out of 10 within 1 to 3 months. Most of the trials are small and tied to the companies that make it, so the real gain could be smaller. Don't mix it with warfarin.",
+ "one_liner": "In trials it eased achy, arthritic knees by nearly 2 points out of 10 after 3 months. But most of the trials are small and tied to the companies that make it, so the real gain could be smaller. Don't mix it with warfarin.",
  "rows": [
   {
    "id": "joint-pain",
    "claim": "Joint Pain",
    "type": "benefit",
    "applies_to": "People with knee arthritis",
-   "effect": "small",
+   "effect": "moderate",
    "direction": "improves",
    "studies": 11,
-   "studies_basis": "Counted by hand: 11 placebo-controlled trials of boswellia on its own for knee arthritis or lasting knee pain. 10 beat placebo and 1 was split. Blends with turmeric or ginger aren't counted, and neither are trials that only compared it with a medicine. For one of the 10 (Karlapudi 2023) we could read only the summary, which doesn't spell out the comparison with placebo.",
+   "studies_basis": "Counted by hand: 11 placebo-controlled trials of boswellia on its own for knee arthritis or lasting knee pain. 10 beat placebo and 1 was split. Blends with turmeric or ginger aren't counted, and neither are trials that only compared it with a medicine. For one of the 10 (Karlapudi 2023) we could read only the summary, which doesn't spell out the comparison with placebo. We found no review that pools all 11 of them without blends, so the sizes come from the reviews' boswellia-only numbers.",
    "counted_trials": [
     {
      "pmid": "12622457",
@@ -77,14 +77,14 @@
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "Ten of 11 trials beat a dummy pill, by about 1 point out of 10 on average. It stops at a B because the trials are small, at least 7 were paid for or co-written by companies behind the product, and one review found signs that failed trials went unpublished.",
+   "grade_reason": "Ten of 11 trials beat a dummy pill, by nearly 2 points out of 10 where reviews combined the 3-month results. It stops at a B because the trials are small, at least 7 were paid for or co-written by companies behind the product, and one review found signs that failed trials went unpublished.",
    "safety_label": null,
-   "effect_number": "Pain on a 0 to 100 scale, against the comparison groups: 8.33 points lower (95% CI 5.46 to 11.19), 7 trials, 545 people, some of them on blends (Yu 2020). 10.71 lower, 9 trials, 712 people, in a review written by company staff (Dubey 2024). Highest: 17 lower than placebo (8 to 26) for strong extracts, 85 people (Cochrane 2014).",
-   "real_life": "If your knee pain is a 6 out of 10, the supplement itself might take it to about a 5. That's about the least you'd notice.",
+   "effect_number": "Pain on a 0 to 100 scale, against placebo: 17 points lower (95% CI 8 to 26) after 90 days on a strong extract, 2 trials, 85 people (Cochrane 2014). 19.37 lower (14.85 to 23.90) at 12 weeks, 2 trials, 127 people (Yu 2020). On an arthritis pain score, 6.91 lower (2.74 to 11.08) at 4 weeks, 3 trials, 186 people (Yu 2020).",
+   "real_life": "If your knee pain is a 6 out of 10, the trials suggest about a 4 after 3 months. You'd notice that. But expect less, since failed trials may be missing.",
    "groups": [
     {
      "group": "Aflapin and other strong extracts",
-     "finding": "The biggest drops came from Aflapin, about 16 points out of 100, against about 5 for the other extracts. But that review was written by company staff, and most of those trials have ties to the maker."
+     "finding": "The biggest drops came from Aflapin, about 16 points out of 100 in one review. But that review was written by company staff, and most of those trials have ties to the maker."
     },
     {
      "group": "Outside company-run trials in India",
@@ -105,7 +105,7 @@
    ],
    "dose": "100 to 250 mg a day of a strong extract, or 300 to 1,000 mg of others",
    "duration": "30 to 180 days",
-   "plain_english": "If your knees ache from arthritis, boswellia may take the edge off, by about 1 point out of 10 more than a dummy pill. Most of the trials were paid for or co-written by companies that make it, and failed ones may be missing. When one review took out the most lopsided results, the clear pain relief went away. If you want to try it, give it 1 to 3 months.",
+   "plain_english": "If your knees ache from arthritis, boswellia may take the edge off. In trials, pain fell nearly 2 points out of 10 more than on a dummy pill after 3 months, and less in the first month. The real gain could be smaller. Most of the trials were paid for or co-written by companies that make it, and failed ones may be missing. If you want to try it, give it 1 to 3 months.",
    "sources": [
     {
      "pmid": "32680575",
@@ -116,7 +116,7 @@
      "journal": "BMC Complement Med Ther",
      "type": "meta-analysis",
      "read": "full_text",
-     "finding_quote": "Boswellia and its extract may relieve the pain [VAS: (WMD -8.33; 95% CI -11.19, - 5.46; P<0.00001)",
+     "finding_quote": "VAS at 12 weeks −19.37 −23.90, − 14.85",
      "funding_or_coi": null
     },
     {
@@ -128,7 +128,7 @@
      "journal": "Explore (NY)",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "BS supplementation significantly reduced VAS (MD: -10.71; p<0.00001)",
+     "finding_quote": "supplementation showed greater reduction in VAS (MD: -16.09 vs -4.68)",
      "funding_or_coi": "All the authors work for a company, Sundyota Numandis Probioceuticals."
     },
     {
@@ -248,7 +248,7 @@
      "journal": "Medicine (Baltimore)",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "OLNP-27 also decreased the inflammatory marker high-sensitivity-CRP significantly compared to placebo group.",
+     "finding_quote": "there was a significant (P < .05) reduction in VAS, WOMAC pain, WOMAC stiffness, and physical function scores in the OLNP-27 group compared to the placebo group",
      "funding_or_coi": "The lead author works for Olene Life Sciences, the maker."
     },
     {
@@ -272,7 +272,7 @@
      "journal": "Nutrients",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "Consumption of Boswellia improved sleep latency.",
+     "finding_quote": "statistically significant differences in VAS scores of the three groups of Boswellia, AvailOm^®^, and Boswellia + AvailOm^®^ as compared to placebo",
      "funding_or_coi": "Two authors worked for Evonik, which supplied the products."
     },
     {
@@ -288,7 +288,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2024 review of 13 studies found signs that failed trials were missing. Once it took out the most lopsided results, pain relief was no longer clear. It also mixed in blends and comparisons with medicines. A bigger 2025 comparison ranked boswellia first for pain, then warned that this leans on weaker studies. In a 2026 review of 20 trials, boswellia did better on an arthritis questionnaire, but only a form of turmeric clearly lowered pain on a simple pain scale.",
+   "counter_evidence": "A 2024 review of 13 studies found signs that failed trials were missing. Once it took out the most lopsided results, pain relief was no longer clear. But most of what was left tested blends, not boswellia alone, so that doesn't settle it. A bigger 2025 comparison ranked boswellia first for pain, then warned that this leans on weaker studies. In a 2026 review of 20 trials, boswellia did better on an arthritis questionnaire, but only a form of turmeric clearly lowered pain on a simple pain scale.",
    "counter_sources": [
     {
      "pmid": "39314013",
@@ -461,7 +461,7 @@
    "grade_override": null,
    "grade_reason": "Eight of 11 trials found easier movement, and some timed it with walking tests. It stops at a B for the same reasons as pain: small trials, lots of company ties, and signs that failed trials went unpublished.",
    "safety_label": null,
-   "effect_number": "Trouble with daily movement, in points (several trials score it 0 to 100), against the comparison groups: 10.75 lower (95% CI 6.43 to 15.06), 7 trials, some on blends (Yu 2020). 10.69 lower, 9 trials, in a review written by company staff (Dubey 2024). 8 lower (2 to 14), 85 people (Cochrane 2014).",
+   "effect_number": "Trouble with daily movement, in points, against placebo: 8 lower (95% CI 2 to 14) on a 0 to 100 scale after 90 days on a strong extract, 2 trials, 85 people (Cochrane 2014). 8.95 lower (4.35 to 13.56) at 8 weeks, 2 trials, 127 people, and 7.18 lower (3.80 to 10.56) at 4 weeks, 3 trials, 186 people (Yu 2020).",
    "real_life": "In one 90-day trial, people on boswellia walked about 215 feet farther in 6 minutes than when they started. On placebo they gained about 25 feet.",
    "groups": [
     {
@@ -490,20 +490,8 @@
      "journal": "BMC Complement Med Ther",
      "type": "meta-analysis",
      "read": "full_text",
-     "finding_quote": "WOMAC function: (WMD -10.75; 95% CI -15.06, - 6.43; P<0. 00001)",
+     "finding_quote": "improve the joint’s function (WOMAC function and lequesne index)",
      "funding_or_coi": null
-    },
-    {
-     "pmid": "38365549",
-     "doi": "10.1016/j.explore.2024.02.001",
-     "title": "Efficacy evaluation of standardized Boswellia serrata extract (AflapinⓇ) in osteoarthritis: A systematic review and sub-group meta-analysis study.",
-     "first_author": "Dubey",
-     "year": 2024,
-     "journal": "Explore (NY)",
-     "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "WOMAC-function (MD: -10.69; p<0.00001)",
-     "funding_or_coi": "All the authors work for a company, Sundyota Numandis Probioceuticals."
     },
     {
      "pmid": "24848732",
@@ -638,7 +626,7 @@
      "funding_or_coi": "The lead author works for Olene Life Sciences, the maker."
     }
    ],
-   "counter_evidence": "The trial in Spain found no gain in movement or strength. In two older trials, one of the two doses or extracts didn't clearly beat placebo. A 2024 review found no clear effect once it took out the most lopsided results, though the trials against placebo alone still showed a benefit.",
+   "counter_evidence": "The trial in Spain found no gain in movement or strength. In two older trials, one of the two doses or extracts didn't clearly beat placebo. A 2024 review found no clear effect once it took out the most lopsided results. But much of what was left tested blends, and the trials against placebo alone still showed a benefit.",
    "counter_sources": [
     {
      "pmid": "37686880",
@@ -649,7 +637,7 @@
      "journal": "Nutrients",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "Consumption of Boswellia improved sleep latency.",
+     "finding_quote": "Significant differences in the other groups of Boswellia or placebo were not observed.",
      "funding_or_coi": "Two authors worked for Evonik, which supplied the products."
     },
     {
@@ -1621,7 +1609,7 @@
      "journal": "Inflammopharmacology",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "a significant decrease in CRP, LDH, IL - 6 and TNF - α levels was detected in the BAs group",
+     "finding_quote": "No significant changes were seen in other parameters.",
      "funding_or_coi": "Several authors work for Kondor Pharma or Behbalin, companies tied to the product."
     }
    ]
@@ -1709,7 +1697,7 @@
  "forms": [
   {
    "form": "Aflapin (also sold as AprèsFlex)",
-   "what_we_know": "The best-tested one for knees. It's made to have 20% AKBA, and trials used just 100 mg a day. In one review it eased pain more than other extracts did, but company staff wrote that review and most of those trials have ties to the maker.",
+   "what_we_know": "The best-tested one for knees. It's made to have 20% AKBA, and trials used just 100 mg a day. In one review it eased pain more than other boswellia products did, but company staff wrote that review and most of those trials have ties to the maker.",
    "sources": [
     {
      "pmid": "35512759",
@@ -1732,7 +1720,7 @@
      "journal": "Explore (NY)",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "AflapinⓇ supplementation showed greater reduction in VAS (MD: -16.09 vs -4.68)",
+     "finding_quote": "supplementation showed greater reduction in VAS (MD: -16.09 vs -4.68)",
      "funding_or_coi": "All the authors work for a company, Sundyota Numandis Probioceuticals."
     },
     {
@@ -2322,7 +2310,9 @@
   "SAFETY: a review of side effects (DOI 10.18502/tim.v10i3.19766, abstract only) lists one case of lung inflammation from an allergy to boswellia. We didn't find the original report, so it isn't on the page.",
   "SAFETY: liver. LiverTox (www.ncbi.nlm.nih.gov/books) couldn't be opened here. A PubMed search for liver injury case reports with boswellia gave no such case, so the page says nothing about the liver.",
   "SAFETY: people with brain tumors use 4,000 mg or more a day for brain swelling (PMID 39993542). That's medical use and isn't covered on the page. Add a line telling them to ask their team?",
-  "Joint Pain and Physical Function: the main pooled gains (8.3 to 10.8 of 100) don't clearly pass the 10-point line, so both are small. The independent review had moderate for both. The grade is B either way.",
+  "Joint Pain: moderate, not small, since the second read. The 'small' rested on Yu 2020 (8.33) and Dubey 2024 (10.71), and both pools contain blends (curcumin, MSM, Elaeagnus). The boswellia-only pools are 17 (Cochrane) and 19.37 (Yu, 12 weeks) on the pain scale, but 6.9 at 4 weeks and 11.05 at 8 weeks on WOMAC pain. The two 3-month pools probably share trials. B either way.",
+  "Joint Pain and Physical Function: a strict reader could give both a C. Bannuru 2018 rates the certainty 'Low' in its text but 'VERY LOW' in its table 5, and very low would mean serious concerns. Cochrane rates its two trials 'High' and others moderate to low. We went with some concerns.",
+  "Dubey 2024 is read only as an abstract. Its reference list includes curcumin and MSM blend trials, so its overall pools aren't used. Only its Aflapin figure is.",
   "Diarrhea: small and a C, because both trials lean the same way. A stricter reader would call one maker-tied trial and one unclear one too little research (D).",
   "Blood Glucose: Ahangarpour 2014 is counted because it was randomized with an untreated control group, the same rule as the open asthma trial. Leaving it out gives the same D.",
   "Joint Pain and Physical Function: 5 of the 11 trials (Kimmatkar, Karlapudi, Kumar, Jayaram, and the X-ray result in Majeed 2019) rest on abstracts or lack numbers.",
@@ -2441,6 +2431,36 @@
    "tool": "PubMed",
    "query": "(boswellia OR frankincense OR boswellic) AND (hyponatremia OR SIADH OR \"low sodium\")",
    "results": "1"
+  },
+  {
+   "tool": "PubMed",
+   "query": "boswellia AND knee AND (placebo OR meta-analysis)",
+   "results": "32"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(boswellia OR frankincense OR olibanum) AND (diarrhea OR diarrhoea OR colitis) AND (randomized OR placebo)",
+   "results": "20"
+  },
+  {
+   "tool": "PubMed",
+   "query": "boswellia[tiab] AND warfarin[tiab]",
+   "results": "1"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(boswellia OR frankincense OR olibanum) AND (pregnancy OR pregnant OR abortion OR breastfeeding)",
+   "results": "13"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(boswellia OR frankincense OR olibanum) AND (diabetes OR glucose OR HbA1c) AND (randomized OR trial)",
+   "results": "15"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "references of Dubey 2024 (W4391722853)",
+   "results": "43"
   }
  ]
 }

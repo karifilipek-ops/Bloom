@@ -191,5 +191,140 @@
   "clarity": 8,
   "organization": 9,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Safety text and myth now give the paper's two statements (people with cancer shouldn't take it by mouth; care with long-term use after cancer), call it an opinion paper and not a trial, and name the 2014 mouse test and its maker tie. 'No trial in people with cancer' was also wrong: small trials gave a mix containing it to people with bladder or prostate cancer for bladder symptoms, so the page now says no trial checked whether it affects cancer.",
+   "evidence_pmids": [
+    "26410544",
+    "24894153",
+    "35893598",
+    "34337507"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "The row now says about half the trials, and the copy line ties the not-noticing to the biggest trial.",
+   "evidence_pmids": [
+    "41422283",
+    "34933842"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Kajimoto 2001 is marked none: the moisture gain was before to after only, and the later table lists +9.2%, not significant. The count is now 5 better, 4 mixed, 2 nothing. The dermatologist's rating that did beat placebo is noted in unsure.",
+   "evidence_pmids": [
+    "25014997",
+    "41422283"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Both skin rows now say the second-hand results come from papers written mostly by makers' staff, and that makers' staff were authors on at least 6 of 11 and 6 of 13 trials.",
+   "evidence_pmids": [
+    "25014997",
+    "41422283",
+    "28761365",
+    "34203487",
+    "38009035",
+    "25834304",
+    "40498387"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Joint Pain now says 3 of 10 trials (2 of the 4 wins) used rooster comb extract, makers' staff were authors on at least 5 and a maker paid for a sixth. Physical Function says 2 of 7 used the extract, staff were authors on at least 4 and a maker paid for a fifth.",
+   "evidence_pmids": [
+    "24899570",
+    "25024048",
+    "18208600",
+    "38234616",
+    "41479667",
+    "23226979"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "The trial stays in the count and the text says why. The product is over 60% hyaluronic acid at 60 mg a day, so at most about 21 mg is collagen, against 5 g in the collagen trial on the page, and the knee extracts that count are the same kind of product. It found no moisture gain, so keeping it flatters nothing. C with or without it.",
+   "evidence_pmids": [
+    "40498387",
+    "38931263",
+    "18208600"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "The row and the funding notes now name the maker. Stronger than the review said: Bioiberica staff were authors on all three trials, Sánchez 2014 included, not on at least two.",
+   "evidence_pmids": [
+    "25024048",
+    "26302034",
+    "29888778"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "The 120 against 240 mg clause and its source are gone from the dosing text.",
+   "evidence_pmids": [
+    "25014997",
+    "41422283"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Now reads 'Two trials that found less pain'.",
+   "evidence_pmids": [
+    "32650511",
+    "38234616",
+    "24899570"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "The 2018 paper on 148 people is now named in the Joint Pain basis, with the reason it isn't counted again.",
+   "evidence_pmids": [
+    "29888778"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "partly",
+   "what": "The old sentence was unsupported and is gone. The proposed 'no trials in pregnancy' is disputed because it is false: Parente 2023 (250 pregnant women) and Porcaro 2024 (56, randomized) gave 200 mg a day in a mix with lipoic acid, magnesium and vitamins. The page now says so and still says to leave it out unless a doctor says otherwise.",
+   "evidence_pmids": [
+    "37736936",
+    "38337402"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "No change needed, as the review says.",
+   "evidence_pmids": [
+    "24899570"
+   ]
+  },
+  {
+   "id": "Skin Hydration",
+   "action": "disputed",
+   "what": "Stays C, not B. Quality is rated serious because makers' staff were authors on at least 6 of 11 trials and 3 of the 5 wins, four results are known only second-hand and most trials analyzed completers only. With that rating the rubric gives C, which the reviewer accepts.",
+   "evidence_pmids": [
+    "41422283",
+    "34203487",
+    "38009035",
+    "25834304",
+    "40498387",
+    "35719159"
+   ]
+  }
+ ]
 }

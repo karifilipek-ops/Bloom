@@ -1,0 +1,227 @@
+{
+ "slug": "selenium",
+ "reviewed": "2026-12-31",
+ "visitor_conclusion": "",
+ "right_conclusion": null,
+ "blind_grades": [
+  {
+   "claim": "Thyroid Function",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "trivial",
+   "my_studies": 24,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Selenium Levels",
+   "ours": null,
+   "mine": "A",
+   "my_effect": "large",
+   "my_studies": 15,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Cancer Risk",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 10,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Type 2 Diabetes Risk",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "worsens",
+   "my_studies": 7,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Heart Disease",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 10,
+   "why_if_different": ""
+  },
+  {
+   "claim": "All-Cause Mortality",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 12,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Sperm Quality",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 4,
+   "why_if_different": ""
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 15,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Triglycerides",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 15,
+   "why_if_different": ""
+  },
+  {
+   "claim": "HDL Cholesterol",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 15,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Blood Glucose",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 28,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Insulin Sensitivity",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 18,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Inflammation",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 13,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Cognition",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 3,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Dementia",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 1,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Cataracts",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 1,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Mood",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 3,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Depression Symptoms",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 5,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Quality of Life",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 7,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Endurance",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 2,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Muscle Strength",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 1,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Bone Density",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 1,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Asthma Symptoms",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 2,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Joint Pain",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 5,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Migraines",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 1,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Preeclampsia",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 3,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Selenium Poisoning",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "worsens",
+   "my_studies": 4,
+   "why_if_different": ""
+  }
+ ],
+ "findings": [],
+ "examine": [],
+ "overall": {}
+}

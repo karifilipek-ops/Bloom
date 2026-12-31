@@ -15,7 +15,7 @@ how-long-should-i-diet-calculator/index.html
 fiber-calculator/                       Fiber calculator (see "Fiber Calculator" below)
 where-do-you-rank/                      Percentile rank on 13 tests (see "Where Do You Rank?" below)
 workout-tracker/index.html              Workout tracker (mobile-first, saves on device)
-supplement-research-index/              Supplement Research Index: 62 supplements graded on human research (see below)
+supplement-research-index/              Supplement Research Index: 99 supplements graded on human research (see below)
 habits/                                 Bodymath Habits, the members' habit tracker (see "Habits" below)
 supplement-check/                       Supplement Check: has a supplement been independently tested? (see below)
 assets/css/site.css                     All styles (colors at the top in :root)
@@ -101,7 +101,7 @@ JSON in `supplement-check/data/`, generated from the NIH Dietary Supplement Labe
 
 ## Supplement Research Index
 
-`/supplement-research-index/` compares 62 supplements on what human research shows: an index with a graph, a search and a table by goal, and
+`/supplement-research-index/` compares 99 supplements on what human research shows: an index with a graph, a search and a table by goal, and
 one screen per supplement (`#creatine`). Built from Tony's approved design 04 (Dec 2026) with the page trips and motion of Where Do You Rank.
 
 | File | What it does |

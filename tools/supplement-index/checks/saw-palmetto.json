@@ -697,5 +697,226 @@
    "matters": true
   }
  ],
- "grades": "all hold"
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "F1/C1",
+   "verdict": "confirmed",
+   "why": "Table 1 of Sudeep 2020: 200 mg of oil in each 500 mg capsule, two a day. The fix is in the file and names the extract or oil.",
+   "evidence_pmids": [
+    "32620155"
+   ]
+  },
+  {
+   "id": "F2/C2",
+   "verdict": "confirmed",
+   "why": "\"Each 400 mg capsule contained 100 mg of VISPO.\" Every other dose on the page was checked: all name extract or oil.",
+   "evidence_pmids": [
+    "38021422"
+   ]
+  },
+  {
+   "id": "F3/C3",
+   "verdict": "confirmed",
+   "why": "Same capsule. In the file.",
+   "evidence_pmids": [
+    "38021422"
+   ]
+  },
+  {
+   "id": "F4/C4",
+   "verdict": "confirmed",
+   "why": "The 0.90 point result pools 9 trials, 1,681 men. In the file.",
+   "evidence_pmids": [
+    "38164033",
+    "37345871"
+   ]
+  },
+  {
+   "id": "F5/C6",
+   "verdict": "confirmed",
+   "why": "Authors rate the main comparison high certainty, which the rubric maps to good. No effect on the letter: trivial, range clear of zero, 4 or more trials gives C.",
+   "evidence_pmids": [
+    "38164033"
+   ]
+  },
+  {
+   "id": "F6/C7",
+   "verdict": "confirmed",
+   "why": "+18.6 on 300 against -10.1 on 306.9, and 70% against 65% in the self-rating table.",
+   "evidence_pmids": [
+    "41652806"
+   ]
+  },
+  {
+   "id": "F7/C8",
+   "verdict": "confirmed",
+   "why": "Numbers match. The fixer was right that it was a capsule or a drink. The 80-person trial was missing who paid: ISDIN, the maker. Added.",
+   "evidence_pmids": [
+    "43197375",
+    "39911983"
+   ]
+  },
+  {
+   "id": "F8/C9",
+   "verdict": "confirmed",
+   "why": "Rhodes is gone from the text and sources. The prostate tissue results are as stated.",
+   "evidence_pmids": [
+    "11337315",
+    "9759701",
+    "15114742"
+   ]
+  },
+  {
+   "id": "F9/C10",
+   "verdict": "confirmed",
+   "why": "634 reports, liver and bile problems a significant signal. In the file with the limit.",
+   "evidence_pmids": [
+    "42480876"
+   ]
+  },
+  {
+   "id": "F10/C11",
+   "verdict": "confirmed",
+   "why": "The caution is in the row and no stronger than its source. The fixer's own wording is better than the suggested one. Added under side effects that the doctors rated the cause probable in 54% of reports, so the page isn't weaker than the source either.",
+   "evidence_pmids": [
+    "41507085",
+    "42751554"
+   ]
+  },
+  {
+   "id": "F11/C13",
+   "verdict": "confirmed",
+   "why": "IPSS -37% and -39%. In the file.",
+   "evidence_pmids": [
+    "8876706"
+   ]
+  },
+  {
+   "id": "F12/C5",
+   "verdict": "partly",
+   "why": "Confirmed, but \"on its own\" wasn't quite right: some controls got no treatment, and in 4 of the 19 trials both groups also took tamsulosin (Table 1). Reworded.",
+   "evidence_pmids": [
+    "38164033"
+   ]
+  },
+  {
+   "id": "F13/C12",
+   "verdict": "confirmed",
+   "why": "The kind of forum is named.",
+   "evidence_pmids": [
+    "41507085"
+   ]
+  },
+  {
+   "id": "Urinary Symptoms count",
+   "verdict": "refused",
+   "why": "19 stays: Cochrane lists 19 trials of saw palmetto without other herbs. The page says 9 make the pooled number.",
+   "evidence_pmids": [
+    "38164033",
+    "37345871"
+   ]
+  },
+  {
+   "id": "Erectile Function count",
+   "verdict": "refused",
+   "why": "7 stays. Rao 2026 is a placebo trial with an erection score (doi 10.4236/fns.2026.173021). 5 of 7 found nothing, so the effect is none and the grade D.",
+   "evidence_pmids": [
+    "18534327",
+    "21954478",
+    "12887481",
+    "11744467",
+    "33452912",
+    "30880074"
+   ]
+  },
+  {
+   "id": "Liver Injury count",
+   "verdict": "confirmed",
+   "why": "4 is right. Both Sudeep trials ran liver blood tests with no change.",
+   "evidence_pmids": [
+    "32620155",
+    "38021422",
+    "23063633",
+    "18534327"
+   ]
+  },
+  {
+   "id": "Blood Test Errors grade",
+   "verdict": "refused",
+   "why": "Likely Safe stays: three trials with readable results, and one of them saw a small drop.",
+   "evidence_pmids": [
+    "23253958",
+    "16467543",
+    "32620155"
+   ]
+  },
+  {
+   "id": "S1 (second reader)",
+   "verdict": "confirmed",
+   "why": "Who paid. The 6-month hair trial was sponsored by Valensa, which its 90-day report says and the later one leaves out. One of the two Permixon reviews was funded by Pierre Fabre (OpenAlex and Europe PMC records). Both are now on the page.",
+   "evidence_pmids": [
+    "41319217",
+    "29694707"
+   ]
+  },
+  {
+   "id": "S2 (second reader)",
+   "verdict": "confirmed",
+   "why": "The hexane side is now told in full: European urology guidelines still suggest a hexane extract, weakly, and say the benefit may be modest. Read in the Cochrane paper.",
+   "evidence_pmids": [
+    "38164033"
+   ]
+  },
+  {
+   "id": "S3 (second reader)",
+   "verdict": "confirmed",
+   "why": "\"Most men couldn't tell it from a dummy pill\" was not a finding. Replaced with 0.9 points against the 3 men usually need to notice.",
+   "evidence_pmids": [
+    "38164033"
+   ]
+  },
+  {
+   "id": "S4 (second reader)",
+   "verdict": "confirmed",
+   "why": "Bent 2006 on erections was cited from the 2026 pooled review, which calls that trial's result different and seems to read its standard errors as standard deviations. Avins 2008 gives the real result: difference 0.08, range -0.31 to 0.49. Still none.",
+   "evidence_pmids": [
+    "18534327",
+    "42751554"
+   ]
+  },
+  {
+   "id": "S5 (second reader)",
+   "verdict": "confirmed",
+   "why": "A missed liver case: a man of 58, one week, 900 mg of extract plus 660 mg of berry powder a day, normal 10 days after stopping. Added.",
+   "evidence_pmids": [
+    "20573093"
+   ]
+  },
+  {
+   "id": "S6 (second reader)",
+   "verdict": "confirmed",
+   "why": "Pregnancy warning now says why (drugs that block DHT harm male animal babies), covers people who could become pregnant, and sits in the hair row where women read it. Warfarin is named.",
+   "evidence_pmids": [
+    "33150030"
+   ]
+  },
+  {
+   "id": "S7 (second reader)",
+   "verdict": "partly",
+   "why": "Birth control pills and hormone therapy: the page now says to ask first, resting on possible estrogen antagonism (doi 10.1201/9781003760719-23). The Merck Manual page that is said to warn of weaker birth control could not be opened.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "S8 (second reader)",
+   "verdict": "confirmed",
+   "why": "PSA: sources say no adjustment is needed, so telling the doctor is now tied to finasteride, which does lower PSA. Cataract surgery note added, with the study that found no proven link.",
+   "evidence_pmids": [
+    "23253958",
+    "8876706",
+    "33150030",
+    "19243826"
+   ]
+  }
+ ]
 }

@@ -4,7 +4,7 @@
  "updated": "2026-12-31",
  "rubric": "1.4",
  "status": "reviewed",
- "one_liner": "It might help thinning hair a little, but only two small trials say so. For prostate trouble, it barely beats a dummy pill. Skip it if you're pregnant or breastfeeding, and stop it 2 weeks before surgery.",
+ "one_liner": "It might help thinning hair a little, but only two small trials say so. For prostate trouble, it barely beats a dummy pill. Skip it if you're breastfeeding, pregnant or could be, and stop it 2 weeks before surgery.",
  "rows": [
   {
    "id": "hair-growth",
@@ -32,7 +32,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Only two small placebo trials tested it alone. Both came out ahead, but each tested a company's own branded extract, and neither ran past 6 months.",
+   "grade_reason": "Only two small placebo trials tested it alone. Both came out ahead, but one was paid for by the maker of the extract and staff of the maker helped run the other. Neither ran past 6 months.",
    "safety_label": null,
    "effect_number": "In two small spots of scalp, thick hairs went from about 300 to 319 on saw palmetto and fell by about 10 on placebo, over 6 months.",
    "real_life": "About 6 more thick hairs for every 100 you started with after 6 months, while people on the dummy pill lost about 3. That can be hard to see in a mirror: 70% on saw palmetto and 65% on the dummy pill felt their hair had grown.",
@@ -43,7 +43,7 @@
     },
     {
      "group": "Women",
-     "finding": "Half the people in the 6-month trial were women, and those past menopause gained hair too."
+     "finding": "Half the people in the 6-month trial were women, and those past menopause gained hair too. Don't take it if you're pregnant or could become pregnant."
     },
     {
      "group": "Hair oils and serums",
@@ -52,7 +52,7 @@
    ],
    "dose": "160 mg a day of a fatty acid extract, or 100 mg a day of an enriched oil (in a 400 mg capsule)",
    "duration": "4 to 6 months",
-   "plain_english": "It might help a little with thinning hair. Two small trials found more hair or less shedding than a dummy pill, but both tested a company's own product. Finasteride, a prescription hair loss drug, did clearly better in the one trial that compared them.",
+   "plain_english": "It might help a little with thinning hair. Two small trials found more hair or less shedding than a dummy pill, but both tested a company's own product, and the company paid for the trial or its staff helped run it. Finasteride, a prescription hair loss drug, did clearly better in the one trial that compared them.",
    "sources": [
     {
      "pmid": "41652806",
@@ -63,8 +63,20 @@
      "journal": "J Cosmet Dermatol",
      "type": "RCT",
      "read": "full_text",
-     "funding_or_coi": "Tested a branded extract sold by Valensa International. The author declared no conflict of interest.",
+     "funding_or_coi": "Sponsored by Valensa International, which sells the extract, according to the 90-day report of the same trial. The author declared no conflict of interest.",
      "finding_quote": "Mean (SD) change in baseline total terminal hair count was +18.6 (29.6) with active vs. -10.1 (30.5) with placebo"
+    },
+    {
+     "pmid": "41319217",
+     "doi": "10.1111/jocd.70585",
+     "title": "The Safety and Efficacy of a Proprietary Bioactive Fatty Acids Extract From Saw Palmetto (Serenoa repens) for Promoting Hair Growth and Reducing Hair Loss in Adults With Self-Perceived Thinning Hair: 90-Day Results.",
+     "first_author": "Ablon G",
+     "year": 2025,
+     "journal": "J Cosmet Dermatol",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": "Sponsored by Valensa International, which sells the extract. The author declared no conflict of interest.",
+     "finding_quote": "This study was sponsored by Valensa International, Eustis, FL."
     },
     {
      "pmid": "41652806",
@@ -75,7 +87,7 @@
      "journal": "J Cosmet Dermatol",
      "type": "RCT",
      "read": "full_text",
-     "funding_or_coi": "Tested a branded extract sold by Valensa International. The author declared no conflict of interest.",
+     "funding_or_coi": "Sponsored by Valensa International, which sells the extract, according to the 90-day report of the same trial. The author declared no conflict of interest.",
      "finding_quote": "Overall hair growth 20 (50) 28 (70) 28 (70) 9 (45) 10 (50) 13 (65)"
     },
     {
@@ -113,6 +125,18 @@
      "read": "abstract",
      "funding_or_coi": null,
      "finding_quote": "only 38% of patients treated with Serenoa repens had an increase in hair growth, while 68% of those treated with finasteride noted an improvement"
+    },
+    {
+     "pmid": "33150030",
+     "doi": "10.5826/dpc.1004a89",
+     "title": "Risks of Skin, Hair, and Nail Supplements.",
+     "first_author": "Burns EK",
+     "year": 2020,
+     "journal": "Dermatol Pract Concept",
+     "type": "other",
+     "read": "full_text",
+     "funding_or_coi": null,
+     "finding_quote": "The administration of 5-alpha-reductase inhibitors to pregnant animals is associated with male offspring with abnormal male genitalia."
     }
    ],
    "counter_evidence": "The 2-year comparison had no dummy pill and still found saw palmetto well behind finasteride. The 16-week trial found no clear change in the share of hairs in their growth phase.",
@@ -152,7 +176,7 @@
    "direction": "improves",
    "studies": 19,
    "studies_min": true,
-   "studies_basis": "Placebo trials of saw palmetto on its own in the 2023 Cochrane review. Nine of them (1,681 men) make up the main 3 to 6 month result. At least four small trials have come out since or fell outside it.",
+   "studies_basis": "Trials of saw palmetto against a dummy pill or no treatment in the 2023 Cochrane review, leaving out blends. In four of them, everyone also took the drug tamsulosin. Nine trials (1,681 men) make up the main 3 to 6 month result. At least four small trials have come out since or fell outside it.",
    "participants": null,
    "consistency": "moderate",
    "quality": "good",
@@ -161,11 +185,11 @@
    "grade_reason": "There are plenty of trials, and together they show a gain too small to notice. The two careful, government-funded trials of a year or more found nothing.",
    "safety_label": null,
    "effect_number": "About 0.9 points better than placebo on a 35-point symptom score at 3 to 6 months (range 0.1 to 1.7). People start to notice at about 3 points. No gain after a year or more.",
-   "real_life": "Most men couldn't tell it from a dummy pill. In a 72-week trial, men on placebo improved slightly more.",
+   "real_life": "The average gain over a dummy pill was less than a third of what men usually need to notice a difference. In a 72-week trial, men on placebo improved slightly more.",
    "groups": [
     {
      "group": "Permixon (hexane extract)",
-     "finding": "Reviews of this one brand found about one fewer night trip every 2 to 3 nights than placebo. Cochrane compared hexane extracts with the rest and found no clear difference."
+     "finding": "Two reviews of this one brand, one paid for by its maker, found about one fewer night trip every 2 to 3 nights than placebo. Cochrane compared hexane extracts with the rest and found no clear difference. European urology guidelines still suggest a hexane extract for men who want to avoid sexual side effects, and say the benefit may be modest."
     },
     {
      "group": "Higher doses",
@@ -281,7 +305,7 @@
      "finding_quote": "to rule out urinary tract infections or prostate cancer"
     }
    ],
-   "counter_evidence": "Reviews of the Permixon brand say it cuts night trips and works about as well as the drug tamsulosin, and a 354-man trial in China found a clear gain. Those head-to-head drug trials mostly had no dummy pill.",
+   "counter_evidence": "Reviews of the Permixon brand say it cuts night trips and works about as well as the drug tamsulosin, and a 354-man trial in China found a clear gain. A tie with a drug is weaker proof than beating a dummy pill.",
    "counter_sources": [
     {
      "pmid": "28723522",
@@ -304,7 +328,7 @@
      "journal": "BJU Int",
      "type": "meta-analysis",
      "read": "abstract",
-     "funding_or_coi": null,
+     "funding_or_coi": "Funded by Pierre Fabre, which makes Permixon.",
      "finding_quote": "the HESr (Permixon) reduced nocturia and improved Q_max_ compared with placebo and had a similar efficacy to tamsulosin"
     },
     {
@@ -378,6 +402,18 @@
      "read": "abstract",
      "funding_or_coi": null,
      "finding_quote": "CP/CPPS treated with saw palmetto had no appreciable long-term improvement."
+    },
+    {
+     "pmid": "38164033",
+     "doi": "10.5534/wjmh.230222",
+     "title": "Serenoa repens for the Treatment of Lower Urinary Tract Symptoms Due to Benign Prostatic Enlargement: An Updated Cochrane Review.",
+     "first_author": "Franco JVA",
+     "year": 2024,
+     "journal": "World J Mens Health",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "funding_or_coi": "Ten of the included trials were paid for by drug companies and two by government agencies.",
+     "finding_quote": "it is suggested to provide men with LUTS the hexane extract of Serenoa repens if they wish to avert potential adverse effects, particularly those tied to sexual function (with a weak recommendation)"
     }
    ]
   },
@@ -631,8 +667,8 @@
      "result": "none"
     },
     {
-     "pmid": "16467543",
-     "who": "225 men, 1 year (Bent 2006) (from a review)",
+     "pmid": "18534327",
+     "who": "225 men, 1 year (the Bent 2006 trial, sexual function reported in Avins 2008)",
      "result": "none"
     },
     {
@@ -779,6 +815,18 @@
      "read": "abstract",
      "funding_or_coi": null,
      "finding_quote": "Permixon fared better than finasteride in a sexual function questionnaire and gave rise to less complaints of decreased libido and impotence."
+    },
+    {
+     "pmid": "18534327",
+     "doi": "10.1016/j.ctim.2007.10.005",
+     "title": "A detailed safety assessment of a saw palmetto extract.",
+     "first_author": "Avins AL",
+     "year": 2008,
+     "journal": "Complement Ther Med",
+     "type": "RCT",
+     "read": "full_text",
+     "funding_or_coi": null,
+     "finding_quote": "No statistically significant differences were observed between the saw palmetto and placebo groups"
     }
    ],
    "counter_evidence": "A 24-week trial of 354 men in China and a 12-week trial of a branded extract both found better sexual function scores than placebo.",
@@ -860,7 +908,7 @@
    ],
    "dose": "160 to 320 mg a day of extract in the trials",
    "duration": "5 to 8 weeks",
-   "plain_english": "Trials don't show that it thins your blood, but a few people have bled badly while taking it. Stop it 2 weeks before any surgery, and check with your doctor if you take aspirin or a blood thinner. See a doctor if you spot blood in your urine, which happened to one man.",
+   "plain_english": "Trials don't show that it thins your blood, but a few people have bled badly while taking it. Stop it 2 weeks before any surgery, and ask your doctor before starting it if you take warfarin, another blood thinner or aspirin. See a doctor if you spot blood in your urine, which happened to one man.",
    "sources": [
     {
      "pmid": "11489067",
@@ -945,6 +993,18 @@
      "read": "abstract",
      "funding_or_coi": null,
      "finding_quote": "is best to discontinue nonessential supplement use 2 weeks prior to surgery"
+    },
+    {
+     "pmid": "33150030",
+     "doi": "10.5826/dpc.1004a89",
+     "title": "Risks of Skin, Hair, and Nail Supplements.",
+     "first_author": "Burns EK",
+     "year": 2020,
+     "journal": "Dermatol Pract Concept",
+     "type": "other",
+     "read": "full_text",
+     "funding_or_coi": null,
+     "finding_quote": "Reports in cardiology journals caution against the use of saw palmetto in patients taking warfarin due to the potential impacts on bleeding time."
     }
    ],
    "counter_evidence": "A 2022 review lists saw palmetto among supplements not linked to bleeding, and a test in 10 volunteers found no effect on clotting cells.",
@@ -1023,10 +1083,14 @@
     {
      "group": "Bad pain high in the belly",
      "finding": "Three men got a suddenly inflamed pancreas while taking it. If you get this pain with nausea or vomiting, get medical help fast."
+    },
+    {
+     "group": "Above the usual dose",
+     "finding": "A 58-year-old man had liver damage after a week on 900 mg of extract plus 660 mg of berry powder a day. His blood tests were normal 10 days after he stopped."
     }
    ],
    "dose": "320 to 960 mg a day of extract in the long trials",
-   "duration": "12 weeks to 18 months in the trials; one liver case came after about 4 months",
+   "duration": "12 weeks to 18 months in the trials; one liver case came after 1 week, another after about 4 months",
    "plain_english": "Liver trouble looks very rare, and long trials didn't see it. It has still happened to a few people, so stop if your skin or eyes turn yellow, you itch all over or your stools go pale, and get checked.",
    "sources": [
     {
@@ -1052,6 +1116,18 @@
      "read": "abstract",
      "funding_or_coi": null,
      "finding_quote": "Simultaneous and sustained response of hepatitis and pancreatitis to Saw palmetto abstinence with reoccurrence on reinstitution strongly favors drug effect."
+    },
+    {
+     "pmid": "20573093",
+     "doi": "10.1111/j.1365-2125.2010.03618.x",
+     "title": "Acute liver damage due to Serenoa repens: a case report.",
+     "first_author": "Lapi F",
+     "year": 2010,
+     "journal": "Br J Clin Pharmacol",
+     "type": "other",
+     "read": "full_text",
+     "funding_or_coi": "The authors declared no competing interests.",
+     "finding_quote": "equal to 900 mg of dried extract and 660 mg of berry powder"
     },
     {
      "pmid": "18534327",
@@ -1197,7 +1273,7 @@
    ],
    "dose": "320 to 960 mg a day of extract",
    "duration": "12 to 72 weeks",
-   "plain_english": "PSA is the blood test used to check for prostate problems, including cancer. Saw palmetto doesn't seem to hide a high result. Tell your doctor you take it anyway.",
+   "plain_english": "PSA is the blood test used to check for prostate problems, including cancer. Saw palmetto doesn't seem to hide a high result. Still tell your doctor everything you take before the test, because the drug finasteride does lower PSA.",
    "sources": [
     {
      "pmid": "23253958",
@@ -1279,7 +1355,7 @@
     "journal": "J Cosmet Dermatol",
     "type": "RCT",
     "read": "full_text",
-    "funding_or_coi": "Tested a branded extract sold by Valensa International. The author declared no conflict of interest.",
+    "funding_or_coi": "Sponsored by Valensa International, which sells the extract, according to the 90-day report of the same trial. The author declared no conflict of interest.",
     "finding_quote": "The formulation contained 160 mg of the concentrated extract per softgel"
    },
    {
@@ -1335,7 +1411,7 @@
  "forms": [
   {
    "form": "Hexane extract (Permixon)",
-   "what_we_know": "The brand with the most prostate research, and saw palmetto extract is sold as a medicine in Europe. Reviews of it look better than reviews of saw palmetto overall, but Cochrane found no clear difference between hexane extracts and the rest.",
+   "what_we_know": "The brand with the most prostate research, and saw palmetto extract is sold as a medicine in Europe. Reviews of it, one of them paid for by its maker, look better than reviews of saw palmetto overall, but Cochrane found no clear difference between hexane extracts and the rest.",
    "sources": [
     {
      "pmid": "28723522",
@@ -1358,7 +1434,7 @@
      "journal": "BJU Int",
      "type": "meta-analysis",
      "read": "abstract",
-     "funding_or_coi": null,
+     "funding_or_coi": "Funded by Pierre Fabre, which makes Permixon.",
      "finding_quote": "the HESr (Permixon) reduced nocturia and improved Q_max_ compared with placebo and had a similar efficacy to tamsulosin"
     },
     {
@@ -1509,7 +1585,7 @@
   },
   {
    "form": "Hair and prostate blends",
-   "what_we_know": "If a blend works, you can't tell which ingredient did it. In a 6-month trial of 264 people, a capsule or drink mixing saw palmetto with pumpkin seed, hops, frankincense and vitamins added about 8 hairs per square centimeter over a dummy version. Two of its authors work for a company, Lacer. A trial of 80 people on a different blend also found more hair.",
+   "what_we_know": "If a blend works, you can't tell which ingredient did it. In a 6-month trial of 264 people, a capsule or drink mixing saw palmetto with pumpkin seed, hops, frankincense and vitamins added about 8 hairs per square centimeter over a dummy version. Two of its authors work for a company, Lacer. A trial of 80 people on a different blend also found more hair, and the company that makes it paid for the trial.",
    "sources": [
     {
      "pmid": "43197375",
@@ -1531,8 +1607,8 @@
      "year": 2025,
      "journal": "Skin Appendage Disord",
      "type": "RCT",
-     "read": "abstract",
-     "funding_or_coi": null,
+     "read": "full_text",
+     "funding_or_coi": "Funded by ISDIN, which makes the product. Six of the ten authors work there and three more were paid by it.",
      "finding_quote": "Hair density increased by 9.9 hairs/cm^2^ after 3 months and 12.3 hairs/cm^2^ after 6 months in the oral supplement group"
     }
    ]
@@ -1569,7 +1645,7 @@
   },
   {
    "form": "Fakes",
-   "what_we_know": "Saw palmetto oil is expensive, and some of it is swapped for cheaper fat. One lab tested 9 store-bought extracts and none matched the real thing. Pick a brand with outside testing.",
+   "what_we_know": "Saw palmetto oil is expensive, and some of it is swapped for cheaper fat. One lab tested 9 commercial extracts and none matched the real thing. Pick a brand with outside testing.",
    "sources": [
     {
      "pmid": "30372936",
@@ -1600,9 +1676,9 @@
  ],
  "safety": {
   "upper_limit": "No official limit that we found. The highest dose tested for long was 960 mg of extract a day, for the last 24 weeks of a 72-week trial, with no more side effects than placebo.",
-  "side_effects": "Usually mild: stomach pain, diarrhea, nausea, tiredness, headache, a runny nose or a lower sex drive. Trials found these about as often on a dummy pill. Rarely, people have had liver injury, an inflamed pancreas or serious bleeding. Doctors in Italy also described people with sexual and mood problems that lasted years after taking it. They came from an online forum for people with lasting problems after finasteride, so this can't show how common it is or prove the cause. Stop and see a doctor if your sex drive, erections or mood change.",
-  "interactions": "Aspirin and blood thinners: ask your doctor first, because serious bleeding has been reported. Cyclosporine (a transplant drug): don't mix them. Finasteride: people who took both and had lasting sexual or mood problems tended to have worse ones. With most other medicines, a problem looks unlikely.",
-  "talk_to_clinician_first": "Skip it if you're pregnant, trying to get pregnant or breastfeeding, because it may act on hormones. Don't give it to children: two girls, aged 10 and 11, got hot flashes while taking it. Ask first if you've had liver or pancreas trouble, have a bleeding problem or have surgery coming up. If you have trouble peeing, get it checked before you try this.",
+  "side_effects": "Usually mild: stomach pain, diarrhea, nausea, tiredness, headache, a runny nose or a lower sex drive. Trials found these about as often on a dummy pill. Rarely, people have had liver injury, an inflamed pancreas or serious bleeding. Doctors in Italy also described people with sexual and mood problems that lasted years after taking it. The doctors judged saw palmetto a probable cause in about half the reports. But the people came from an online forum for lasting problems after finasteride, so this can't show how common it is or prove the cause. Stop and see a doctor if your sex drive, erections or mood change.",
+  "interactions": "Warfarin, other blood thinners and aspirin: don't start it without asking your doctor, because serious bleeding has been reported. Birth control pills and hormone therapy: ask first, because saw palmetto may act against estrogen. We found no trial that tested them together. Cyclosporine (a transplant drug): don't mix them. Finasteride: people who took both and had lasting sexual or mood problems tended to have worse ones. With most other medicines, a problem looks unlikely.",
+  "talk_to_clinician_first": "Skip it if you're breastfeeding, pregnant or could become pregnant. It may act on hormones, and drugs that block DHT have caused abnormal genitals in male babies of pregnant animals. Don't give it to children: two girls, aged 10 and 11, got hot flashes while taking it. Ask first if you've had liver or pancreas trouble, have a bleeding problem or have surgery coming up. Tell your eye surgeon before cataract surgery too: one report describes the iris going floppy during the operation, though a study of 660 patients found no proven link. If you have trouble peeing, get it checked before you try this.",
   "sources": [
    {
     "pmid": "23063633",
@@ -1771,6 +1847,78 @@
     "read": "abstract",
     "funding_or_coi": null,
     "finding_quote": "is best to discontinue nonessential supplement use 2 weeks prior to surgery"
+   },
+   {
+    "pmid": "33150030",
+    "doi": "10.5826/dpc.1004a89",
+    "title": "Risks of Skin, Hair, and Nail Supplements.",
+    "first_author": "Burns EK",
+    "year": 2020,
+    "journal": "Dermatol Pract Concept",
+    "type": "other",
+    "read": "full_text",
+    "funding_or_coi": null,
+    "finding_quote": "The administration of 5-alpha-reductase inhibitors to pregnant animals is associated with male offspring with abnormal male genitalia."
+   },
+   {
+    "pmid": "33150030",
+    "doi": "10.5826/dpc.1004a89",
+    "title": "Risks of Skin, Hair, and Nail Supplements.",
+    "first_author": "Burns EK",
+    "year": 2020,
+    "journal": "Dermatol Pract Concept",
+    "type": "other",
+    "read": "full_text",
+    "funding_or_coi": null,
+    "finding_quote": "Reports in cardiology journals caution against the use of saw palmetto in patients taking warfarin due to the potential impacts on bleeding time."
+   },
+   {
+    "pmid": "33150030",
+    "doi": "10.5826/dpc.1004a89",
+    "title": "Risks of Skin, Hair, and Nail Supplements.",
+    "first_author": "Burns EK",
+    "year": 2020,
+    "journal": "Dermatol Pract Concept",
+    "type": "other",
+    "read": "full_text",
+    "funding_or_coi": null,
+    "finding_quote": "intraoperative floppy iris syndrome during a cataract procedure"
+   },
+   {
+    "pmid": "19243826",
+    "doi": "10.1016/j.ophtha.2008.12.026",
+    "title": "Factors associated with intraoperative floppy iris syndrome.",
+    "first_author": "Neff KD",
+    "year": 2009,
+    "journal": "Ophthalmology",
+    "type": "observational",
+    "read": "abstract",
+    "funding_or_coi": null,
+    "finding_quote": "Saw palmetto showed a slight, but statistically insignificant, trend that current use or history of use may be associated with IFIS."
+   },
+   {
+    "pmid": null,
+    "doi": "10.1201/9781003760719-23",
+    "title": "Saw Palmetto",
+    "first_author": "Mahady GB",
+    "year": 2026,
+    "journal": "CRC Press (Botanical Dietary Supplements)",
+    "type": "other",
+    "read": "abstract",
+    "funding_or_coi": null,
+    "finding_quote": "due to possible estrogen and androgen antagonism by saw palmetto extract"
+   },
+   {
+    "pmid": "41507085",
+    "doi": "10.1002/bcp.70442",
+    "title": "Can we identify a post-Serenoa syndrome (PSS)? A case series on sexual and psychiatric side effects of Serenoa repens.",
+    "first_author": "Firenzuoli F",
+    "year": 2026,
+    "journal": "Br J Clin Pharmacol",
+    "type": "observational",
+    "read": "abstract",
+    "funding_or_coi": null,
+    "finding_quote": "According to the Naranjo Scale, causality was deemed 'probable' in 54% of reports"
    }
   ]
  },
@@ -1958,17 +2106,17 @@
  ],
  "unsure": [
   "SAFETY: lasting sexual and mood symptoms after saw palmetto rest on one case series of people recruited from an online post-finasteride forum (Firenzuoli 2026, abstract only) and a 2022 letter without an abstract (Gallo). The caution now sits in Erectile Function and under side effects, each with how weak the source is. It has no row of its own.",
-  "SAFETY: birth control pills, estrogen and hormone therapy. A second reader saw a search summary saying the Merck Manual warns about both. The page could not be opened, and a PubMed search (14 results) found no human study or case. Two systematic reviews of herb and drug interactions (Izzo 2001 and 2009) found none reported for saw palmetto. Left off the page. Someone with access should check merckmanuals.com and mskcc.org.",
-  "SAFETY: pregnancy and breastfeeding advice rests on a 2026 handbook chapter abstract (Mahady) that calls it contraindicated because of possible hormone effects. No human pregnancy data were found. \"Trying to get pregnant\" is our cautious extension.",
+  "SAFETY: birth control pills, estrogen and hormone therapy. A search summary of the Merck Manual pages says saw palmetto may make both less effective. The pages themselves could not be opened, and PubMed has no human study or case. The page now says to ask first, resting on Mahady 2026 (possible estrogen antagonism). Someone with access should read merckmanuals.com.",
+  "SAFETY: pregnancy and breastfeeding advice rests on Mahady 2026 (contraindicated, abstract) and Burns 2020 (severe risk of birth defects by the finasteride mechanism, from animal data on those drugs, full text). No human pregnancy data were found.",
   "SAFETY: pancreatitis has no vocabulary claim, so the three cases sit inside Liver Injury and side effects.",
   "SAFETY: the 2 weeks before surgery comes from a general review of supplements (Hatfield 2022), which itself lists saw palmetto as not linked to bleeding. Bleeding is Caution because of case reports and the FDA report database. The man with blood in his urine (Villanueva 2009) may also have been on aspirin and clopidogrel, going by the PubMed index terms.",
-  "SAFETY: people on blood thinners are told to ask first. This rests on case reports and the aspirin signal; no trial of saw palmetto with warfarin was found.",
+  "SAFETY: people on warfarin or other blood thinners are told not to start without asking. This rests on case reports, the aspirin signal and Burns 2020. A search summary says Memorial Sloan Kettering tells people on blood thinners not to take it at all; the page could not be opened. No trial with warfarin was found.",
   "NIH (NCCIH, LiverTox), Memorial Sloan Kettering, Merck Manual and European Medicines Agency pages could not be opened here (hosts blocked or captcha).",
   "Urinary Symptoms count is the 19 single-ingredient trials in Cochrane 2023; the 0.9 point result pools 9 of them. Outside it: Ishii 2020 (better at 8 weeks, not at 12), Sekikawa 2020 (no DOI or PMID), Hisajima 2024, Kimura 2025, Yamada 2022 in women and Rao 2026. All are short, small and mostly tied to a maker. Adding them would not change the letter.",
-  "Cochrane calls the 0.9 point result \"little to no difference\". Our rubric gives trivial, because the range just clears zero, and that makes a C. An expert could argue for no effect and D.",
+  "Cochrane calls the 0.9 point result \"little to no difference\". Our rubric gives trivial, because the range just clears zero (0.07), and that makes a C. An expert could argue for no effect and D: the 12 to 17 month result is flat and one 304-man trial explains all the disagreement between trials.",
   "Hair Growth: the 90-day and 180-day Ablon papers are one trial and counted once. The combined trial size counts only the oral arms of Sudeep 2023 (40 of 80 people). People in the Ablon trial rated thickness better on saw palmetto (62.5% against 35%) but shedding better on placebo (70% against 47.5%).",
   "DHT Levels: Rhodes 1993 describes a 7-day human trial that looks like the same one as Strauch 1994, so it is neither counted nor cited.",
-  "Erectile Function: Bent 2006 was read through the 2026 pooled review; Gerber 2001 and Ye 2019 used general sexual function questionnaires as well as or instead of erection scores. Sudeep 2020 measured an aging symptom scale and is left out. Rao 2026 is not in PubMed; without it the count is 6 and the grade is the same.",
+  "Erectile Function: the Bent 2006 trial was read in Avins 2008 (erection part of the score: difference 0.08, range -0.31 to 0.49). The 2026 pooled review seems to treat that trial's standard errors as standard deviations, so its pooled number is unreliable and is not shown; the grade rests on the trial count. Gerber 2001 and Ye 2019 used general sexual function questionnaires as well as or instead of erection scores. Sudeep 2020 measured an aging symptom scale and is left out. Rao 2026 is not in PubMed; without it the count is 6 and the grade is the same.",
   "Liver Injury: Rao 2026 also measured liver function, but its abstract gives no separate result, so it is not counted.",
   "Blood Test Errors: Ye 2019 measured PSA but its abstract gives no result, so it is not counted. A fourth trial would make this Safe by the rubric; Likely Safe is the careful label.",
   "Bleeding: Pecoraro 2004 and Anceschi 2010 compared pretreatment with no treatment, not a dummy pill, so less bleeding is not presented as a benefit.",

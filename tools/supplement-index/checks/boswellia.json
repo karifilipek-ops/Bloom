@@ -551,5 +551,330 @@
    "matters": true
   }
  ],
- "grades": "Nine of 10 letters follow from RUBRIC.md. Blood Glucose should be a D by the letter of the rules. Joint Pain stays B, moderate, at the edge once missing trials are weighed. Rheumatoid arthritis is handled the way the rubric asks: inside the knee arthritis row as its own group, and not counted."
+ "grades": "Nine of 10 letters follow from RUBRIC.md. Blood Glucose should be a D by the letter of the rules. Joint Pain stays B, moderate, at the edge once missing trials are weighed. Rheumatoid arthritis is handled the way the rubric asks: inside the knee arthritis row as its own group, and not counted.",
+ "decisions": [
+  {
+   "id": "F1",
+   "verdict": "partly",
+   "why": "Missing trials: true (p < 0.0001). But the null after trimming is mostly about blends. For pain, one boswellia-only data set was left. The page now says that.",
+   "evidence_pmids": [
+    "39314013"
+   ]
+  },
+  {
+   "id": "F2",
+   "verdict": "confirmed",
+   "why": "Full text: 250 mg twice a day for 5 days. Both places say so.",
+   "evidence_pmids": [
+    "35565826"
+   ]
+  },
+  {
+   "id": "F3",
+   "verdict": "confirmed",
+   "why": "All three authors work for Sundyota Numandis. The page says company staff wrote it.",
+   "evidence_pmids": [
+    "38365549"
+   ]
+  },
+  {
+   "id": "F4",
+   "verdict": "confirmed",
+   "why": "Three trials, one clear drop, two not clear against the comparison group. That is too little research, D.",
+   "evidence_pmids": [
+    "25276202",
+    "29774768",
+    "24495344"
+   ]
+  },
+  {
+   "id": "F5",
+   "verdict": "confirmed",
+   "why": "Three Indena authors. It's in the source, the grade reason and the plain text.",
+   "evidence_pmids": [
+    "35565826"
+   ]
+  },
+  {
+   "id": "F6",
+   "verdict": "confirmed",
+   "why": "MoCA gain wasn't clear. Counted as none: 7 trials, 433 people.",
+   "evidence_pmids": [
+    "41037121"
+   ]
+  },
+  {
+   "id": "F7",
+   "verdict": "confirmed",
+   "why": "Two of Zhang's 8 boswellia trials are blends. 17.26 is gone.",
+   "evidence_pmids": [
+    "40806131"
+   ]
+  },
+  {
+   "id": "F8",
+   "verdict": "confirmed",
+   "why": "The table lists moderate amounts as not harmful and warns about high doses. The page says both.",
+   "evidence_pmids": [
+    "29137614"
+   ]
+  },
+  {
+   "id": "F9",
+   "verdict": "confirmed",
+   "why": "p=0.100 and p=0.078 for movement in one arm each, so both are split.",
+   "evidence_pmids": [
+    "18667054",
+    "21060724"
+   ]
+  },
+  {
+   "id": "F10",
+   "verdict": "confirmed",
+   "why": "The ties are filled in.",
+   "evidence_pmids": [
+    "35201518"
+   ]
+  },
+  {
+   "id": "F11",
+   "verdict": "confirmed",
+   "why": "14.00 is gone from the page.",
+   "evidence_pmids": [
+    "40806131"
+   ]
+  },
+  {
+   "id": "F12",
+   "verdict": "confirmed",
+   "why": "Inprasit is in the counter evidence, with the right result.",
+   "evidence_pmids": [
+    "41082950"
+   ]
+  },
+  {
+   "id": "F13",
+   "verdict": "confirmed",
+   "why": "Intensive care, 3 weeks of treatment, full recovery. The page matches, and so does the vaccine line.",
+   "evidence_pmids": [
+    "38922237"
+   ]
+  },
+  {
+   "id": "c1",
+   "verdict": "partly",
+   "why": "Applied, then a line added: most of what was left tested blends.",
+   "evidence_pmids": [
+    "39314013"
+   ]
+  },
+  {
+   "id": "c2",
+   "verdict": "partly",
+   "why": "The missing-trials warning stays. The size is reworded, see S3.",
+   "evidence_pmids": [
+    "39314013"
+   ]
+  },
+  {
+   "id": "c3",
+   "verdict": "confirmed",
+   "why": "Twice a day.",
+   "evidence_pmids": [
+    "35565826"
+   ]
+  },
+  {
+   "id": "c4",
+   "verdict": "confirmed",
+   "why": "Twice a day.",
+   "evidence_pmids": [
+    "35565826"
+   ]
+  },
+  {
+   "id": "c5",
+   "verdict": "confirmed",
+   "why": "Indena tie filled in.",
+   "evidence_pmids": [
+    "35565826"
+   ]
+  },
+  {
+   "id": "c6",
+   "verdict": "confirmed",
+   "why": "Tie filled in on every copy.",
+   "evidence_pmids": [
+    "38365549"
+   ]
+  },
+  {
+   "id": "c7",
+   "verdict": "confirmed",
+   "why": "D holds, see F4.",
+   "evidence_pmids": [
+    "25276202",
+    "29774768",
+    "24495344"
+   ]
+  },
+  {
+   "id": "c8",
+   "verdict": "confirmed",
+   "why": "7 and 433.",
+   "evidence_pmids": [
+    "41037121"
+   ]
+  },
+  {
+   "id": "c9",
+   "verdict": "confirmed",
+   "why": "Wording matches the source.",
+   "evidence_pmids": [
+    "29137614"
+   ]
+  },
+  {
+   "id": "c10",
+   "verdict": "confirmed",
+   "why": "Wording matches the source.",
+   "evidence_pmids": [
+    "38922237"
+   ]
+  },
+  {
+   "id": "Joint Pain",
+   "verdict": "partly",
+   "why": "B stays: 11 trials, 10 beat placebo, moderate consistency, some concerns. The effect goes back to moderate, as the blind review had it. See S3 and S5.",
+   "evidence_pmids": [
+    "24848732",
+    "32680575",
+    "29622343",
+    "39314013"
+   ]
+  },
+  {
+   "id": "Physical Function",
+   "verdict": "partly",
+   "why": "B and small stay. The boswellia-only pools are 7, 9 and 8 points, all under the 10-point line. 11 trials, Karlapudi counted with a note.",
+   "evidence_pmids": [
+    "24848732",
+    "32680575"
+   ]
+  },
+  {
+   "id": "Inflammation",
+   "verdict": "confirmed",
+   "why": "Not a letter difference. 8 trials are named, and the split is real.",
+   "evidence_pmids": [
+    "39092235",
+    "42760675",
+    "39917273"
+   ]
+  },
+  {
+   "id": "Cartilage Loss",
+   "verdict": "confirmed",
+   "why": "Mixed C. X-ray gains in 41.9% and 44.1% against 13.3%, no change in the oldest trial.",
+   "evidence_pmids": [
+    "39092235",
+    "39700461",
+    "12622457"
+   ]
+  },
+  {
+   "id": "Muscle Soreness",
+   "verdict": "confirmed",
+   "why": "D. Gaps of 4.0, 5.4 and 8.0 of 100. At the peak that is under the 0.7-of-10 line, from one trial.",
+   "evidence_pmids": [
+    "39917273"
+   ]
+  },
+  {
+   "id": "Asthma Symptoms",
+   "verdict": "confirmed",
+   "why": "C with 2 weak trials. The letter was the same in both reads. I didn't reopen the two trials.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "Blood Glucose",
+   "verdict": "confirmed",
+   "why": "D, see F4.",
+   "evidence_pmids": [
+    "25276202",
+    "29774768",
+    "24495344"
+   ]
+  },
+  {
+   "id": "Cognition",
+   "verdict": "confirmed",
+   "why": "Mixed C with the added trial.",
+   "evidence_pmids": [
+    "41037121"
+   ]
+  },
+  {
+   "id": "Diarrhea",
+   "verdict": "confirmed",
+   "why": "C small on two trials. 3.08 against 4.44 days, and 43.8% against 26.7% (p=0.25) with everyone counted. Fewer than 4 trials gives a C.",
+   "evidence_pmids": [
+    "35565826",
+    "17764013"
+   ]
+  },
+  {
+   "id": "Bleeding",
+   "verdict": "confirmed",
+   "why": "Two women on warfarin, INR up at 10 days, rated probable, recovered on stopping.",
+   "evidence_pmids": [
+    "21274401",
+    "35201518"
+   ]
+  },
+  {
+   "id": "S1",
+   "verdict": "confirmed",
+   "why": "New. The lead numbers for both B rows (8.33 and 10.75, Yu 2020) included blends with curcumin, MSM and Elaeagnus, and trials against glucosamine or ibuprofen. The '7 trials, 545 people' was the whole review: the pools held 6 and 4. Replaced with boswellia-only pools.",
+   "evidence_pmids": [
+    "32680575"
+   ]
+  },
+  {
+   "id": "S2",
+   "verdict": "confirmed",
+   "why": "New. Dubey 2024's reference list includes curcumin and MSM blend trials, so 10.71 and 10.69 are off the page. Its Aflapin figure stays, with the company tie.",
+   "evidence_pmids": [
+    "38365549"
+   ]
+  },
+  {
+   "id": "S3",
+   "verdict": "confirmed",
+   "why": "New. Pain is moderate, not small. 17 and 19.37 of 100 clearly pass the 10-point line. One-liner, reasons, real life, plain text and summary changed to match.",
+   "evidence_pmids": [
+    "24848732",
+    "32680575"
+   ]
+  },
+  {
+   "id": "S4",
+   "verdict": "confirmed",
+   "why": "New. Four quotes weren't about the claim (sleep, CRP). Replaced with quotes on pain, movement and clotting tests.",
+   "evidence_pmids": [
+    "37686880",
+    "42760675",
+    "35201518"
+   ]
+  },
+  {
+   "id": "S5",
+   "verdict": "confirmed",
+   "why": "New. Bannuru 2018 says 'Low' in the text and 'VERY LOW' in table 5. Cochrane says 'High' for its two trials. Some concerns is the middle reading. Taking 'very low' would make both B rows a C.",
+   "evidence_pmids": [
+    "29622343",
+    "24848732"
+   ]
+  }
+ ]
 }

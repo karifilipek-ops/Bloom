@@ -1,0 +1,551 @@
+{
+ "slug": "spirulina",
+ "checked": "2026-12-31",
+ "retracted": [
+  {
+   "pmid": "35154670",
+   "who": "Mazloomi 2022 (expression of concern 39901988, not retracted)",
+   "in": "Lak 2025 (weight, body fat) and Casas-Agustench 2025 (blood pressure)",
+   "effect_on_us": "None on any letter. It found no blood pressure or weight effect. Not cited by us."
+  }
+ ],
+ "opened": [
+  {
+   "pmid": "28245621",
+   "doi": "10.3390/toxins9030076",
+   "how": "full_text",
+   "for": "Liver Injury",
+   "confirms": false,
+   "note": "4 of 18 over the limit, not 8; 1 of 14 spirulina, 3 of 4 AFA. The abstract and the full text disagree."
+  },
+  {
+   "pmid": "37317149",
+   "doi": "10.3390/microorganisms11051175",
+   "how": "full_text",
+   "for": "Liver Injury",
+   "confirms": false,
+   "note": "Powder and tablets over the limit only for infants and children"
+  },
+  {
+   "pmid": "37368655",
+   "doi": "10.3390/toxins15060354",
+   "how": "full_text",
+   "for": "Liver Injury",
+   "confirms": false,
+   "note": "Four batches first over 1 ppm on ELISA, lower on UHPLC-MS/MS"
+  },
+  {
+   "pmid": "39290841",
+   "doi": "10.1016/j.isci.2024.110845",
+   "how": "full_text",
+   "for": "Myth on liver toxins",
+   "confirms": true,
+   "note": "No microcystin genes; has a published correction (40124486)"
+  },
+  {
+   "pmid": "31643635",
+   "doi": null,
+   "how": "abstract",
+   "for": "Liver Injury",
+   "confirms": true,
+   "note": "Chapter itself blocked"
+  },
+  {
+   "pmid": "40289965",
+   "doi": "10.3390/nu17060943",
+   "how": "full_text",
+   "for": "Blood Pressure, LDL Cholesterol, Triglycerides",
+   "confirms": false,
+   "note": "Blood fats confirmed; its blood pressure result is missing from our row"
+  },
+  {
+   "pmid": "34578932",
+   "doi": "10.3390/nu13093054",
+   "how": "abstract",
+   "for": "Blood Pressure",
+   "confirms": true,
+   "note": "5 trials, 230 people, -4.59 and -7.02 mmHg; not cited by us"
+  },
+  {
+   "pmid": "39529406",
+   "doi": "10.1002/ptr.8377",
+   "how": "abstract",
+   "for": "Blood Pressure",
+   "confirms": true,
+   "note": "-4.41 (-6.74 to -2.07)"
+  },
+  {
+   "pmid": "40726022",
+   "doi": "10.1111/jhn.70095",
+   "how": "abstract",
+   "for": "Blood Pressure",
+   "confirms": true,
+   "note": "-5.28 is the spirulina subgroup, not all algae"
+  },
+  {
+   "pmid": "40953712",
+   "doi": "10.1016/j.ctim.2025.103242",
+   "how": "abstract",
+   "for": "LDL Cholesterol, Triglycerides",
+   "confirms": true,
+   "note": "Triglycerides moderate certainty, LDL low"
+  },
+  {
+   "pmid": "37263369",
+   "doi": "10.1016/j.phrs.2023.106802",
+   "how": "abstract",
+   "for": "LDL Cholesterol, Triglycerides, HDL Cholesterol",
+   "confirms": true,
+   "note": "20 is the whole review's total"
+  },
+  {
+   "pmid": "40655486",
+   "doi": "10.3389/fnut.2025.1624982",
+   "how": "full_text",
+   "for": "Blood fats, Body Weight",
+   "confirms": true,
+   "note": "13 trials each for LDL and triglycerides"
+  },
+  {
+   "pmid": "34178867",
+   "doi": "10.1007/s40200-021-00760-z",
+   "how": "abstract",
+   "for": "Blood Glucose",
+   "confirms": true,
+   "note": "Full text not available"
+  },
+  {
+   "pmid": "40528207",
+   "doi": "10.1186/s12986-025-00959-4",
+   "how": "full_text",
+   "for": "Body Weight, Body Fat",
+   "confirms": true,
+   "note": "Numbers match; 8 is arms, and one trial may be in twice"
+  },
+  {
+   "pmid": "42075102",
+   "doi": "10.3390/nu18081289",
+   "how": "full_text",
+   "for": "Muscle Damage, Endurance",
+   "confirms": false,
+   "note": "-0.78 is all algae; spirulina alone is -0.39"
+  },
+  {
+   "pmid": "40077730",
+   "doi": "10.3390/nu17050864",
+   "how": "full_text",
+   "for": "Blood Pressure, Artery Stiffness",
+   "confirms": true,
+   "note": "No overall difference in 120 people"
+  },
+  {
+   "pmid": "39232602",
+   "doi": "10.1016/j.ajcnut.2024.06.016",
+   "how": "abstract",
+   "for": "Respiratory Infections",
+   "confirms": true,
+   "note": "11.2% vs 8.1%, 1,126 people"
+  },
+  {
+   "pmid": "38655258",
+   "doi": "10.3389/fimmu.2024.1332425",
+   "how": "full_text",
+   "for": "Respiratory Infections, Safety",
+   "confirms": true,
+   "note": "Exclusions for PKU, lupus, warfarin and immune drugs confirmed"
+  },
+  {
+   "pmid": "28775657",
+   "doi": "10.1007/s10811-017-1079-5",
+   "how": "full_text",
+   "for": "Side effects, detox myth",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": "40087772",
+   "doi": "10.1186/s42358-025-00446-7",
+   "how": "full_text",
+   "for": "Safety: autoimmune disease",
+   "confirms": true,
+   "note": "Five cases, none with lupus"
+  },
+  {
+   "pmid": "38611357",
+   "doi": "10.3390/foods13071052",
+   "how": "full_text",
+   "for": "Allergic Reactions, PKU",
+   "confirms": true,
+   "note": "5 people, 4 anaphylaxis"
+  },
+  {
+   "pmid": "41226507",
+   "doi": "10.3390/ijms262110468",
+   "how": "full_text",
+   "for": "Heavy Metals",
+   "confirms": true,
+   "note": "52 products, 29 spirulina and 23 chlorella"
+  },
+  {
+   "pmid": "42968249",
+   "doi": "10.3177/jnsv.72.445",
+   "how": "abstract",
+   "for": "Interactions",
+   "confirms": true,
+   "note": "6 men; weak inhibition in the lab"
+  },
+  {
+   "pmid": "21793723",
+   "doi": "10.1080/10408391003721719",
+   "how": "abstract",
+   "for": "Safety",
+   "confirms": true,
+   "note": "31 reports, Class A"
+  },
+  {
+   "pmid": "30000909",
+   "doi": null,
+   "how": "abstract",
+   "for": "Safety: breastfeeding",
+   "confirms": true,
+   "note": "NIH LactMed; not cited by us yet"
+  },
+  {
+   "pmid": null,
+   "doi": "10.4236/ojog.2017.71016",
+   "how": "abstract",
+   "for": "Safety: pregnancy",
+   "confirms": false,
+   "note": "920 pregnant women; contradicts the impression that it's untested"
+  },
+  {
+   "pmid": null,
+   "doi": "10.22146/inajbcs.v58i1.23573",
+   "how": "abstract",
+   "for": "Safety: pregnancy",
+   "confirms": false,
+   "note": "4 studies, 1,070 pregnant women, hemoglobin only"
+  },
+  {
+   "pmid": "41657534",
+   "doi": "10.1002/fsn3.71521",
+   "how": "full_text",
+   "for": "Anxiety, Stress, Depression Symptoms",
+   "confirms": true,
+   "note": ""
+  },
+  {
+   "pmid": "18343939",
+   "doi": "10.1007/s00405-008-0642-8",
+   "how": "abstract",
+   "for": "Hay Fever (missing)",
+   "confirms": true,
+   "note": "Placebo-controlled"
+  }
+ ],
+ "changes": [
+  {
+   "id": "c1",
+   "where": "rows > liver-injury > effect_number",
+   "now": "Microcystin tests: all 5 products in a 2023 study (1 powder, 1 tablet and 3 foods) could push someone over a daily limit. In a 2017 study, 8 of 18 algae products had toxins over the limit. All 623 samples from small French farms passed.",
+   "should_be": "Microcystin tests: in a 2017 Canadian study, 1 of 14 spirulina products went slightly over the daily limit, against 3 of 4 AFA products, a different algae. In a 2023 study, a powder and a tablet went over the limit for children only, and 3 foods went over it for adults too. In France, 623 samples from small farms ended up within the limit.",
+   "why": "Findings F1, F4, F5. Per-product figures are in Table 2 of the 2017 paper.",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "28245621",
+     "doi": "10.3390/toxins9030076",
+     "quote": "Results showed that 8 brands out of 18 contained some levels of cyanotoxins both in Spirulina and A. flos-aquae supplements. From these brands, four were contaminated with microcystins at levels exceeding the TDI values"
+    },
+    {
+     "pmid": "37317149",
+     "doi": "10.3390/microorganisms11051175",
+     "quote": "Meanwhile, the spirulina powder and tablets exceeded the MCYSTs TDI set for infants and children"
+    },
+    {
+     "pmid": "37368655",
+     "doi": "10.3390/toxins15060354",
+     "quote": "In 2021, four ELISA assay results were above the regulatory level (1 ppm MC-LReq DW)."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "where": "rows > liver-injury > sources > 28245621 > finding_quote",
+   "now": "Out of the 18 products analyzed, 8 contained some cyanotoxins at levels exceeding the tolerable daily intake values.",
+   "should_be": "Results showed that 8 brands out of 18 contained some levels of cyanotoxins both in Spirulina and A. flos-aquae supplements. From these brands, four were contaminated with microcystins at levels exceeding the TDI values",
+   "why": "The abstract's count is contradicted by the paper's table, text and conclusion. Also set read to full_text.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "28245621",
+     "doi": "10.3390/toxins9030076",
+     "quote": "Results showed that 8 brands out of 18 contained some levels of cyanotoxins both in Spirulina and A. flos-aquae supplements. From these brands, four were contaminated with microcystins at levels exceeding the TDI values"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "where": "rows > liver-injury > groups > Small French farms",
+   "now": "All 623 samples passed the safety limit.",
+   "should_be": "All 623 samples ended up within the limit. Four first tested over it and passed a more exact retest.",
+   "why": "F5",
+   "kind": "number",
+   "evidence": [
+    {
+     "pmid": "37368655",
+     "doi": "10.3390/toxins15060354",
+     "quote": "In 2021, four ELISA assay results were above the regulatory level (1 ppm MC-LReq DW)."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "where": "safety > talk_to_clinician_first",
+   "now": "or are pregnant or breastfeeding: we found no safety trial in pregnancy, and some products carried harmful bacteria.",
+   "should_be": "or are pregnant or breastfeeding. Trials in about 1,000 pregnant women checked blood iron, not safety. A US government database found no data on breastfeeding, and some products carried harmful bacteria.",
+   "why": "F2. Add the three sources.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": null,
+     "doi": "10.22146/inajbcs.v58i1.23573",
+     "quote": "Four eligible studies involving 1,070 pregnant women were included."
+    },
+    {
+     "pmid": null,
+     "doi": "10.4236/ojog.2017.71016",
+     "quote": "The study was conducted among 920 women, evenly distributed among the groups."
+    },
+    {
+     "pmid": "30000909",
+     "doi": null,
+     "quote": "No data exist on the excretion of any components of spirulina into breastmilk or on the safety and efficacy of spirulina in nursing mothers or infants."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "where": "safety > talk_to_clinician_first (autoimmune)",
+   "now": "Skip it unless your doctor agrees if you have an autoimmune disease such as lupus, dermatomyositis or pemphigus. Five people had one start or flare after taking it.",
+   "should_be": "Skip it unless your doctor agrees if you have an autoimmune disease. Five people had dermatomyositis or a blistering skin disease such as pemphigus start or flare after taking it. Lupus is on the list as a precaution.",
+   "why": "F15. No published case was lupus.",
+   "kind": "warning",
+   "evidence": [
+    {
+     "pmid": "40087772",
+     "doi": "10.1186/s42358-025-00446-7",
+     "quote": "The search found four articles with five cases reported"
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "where": "rows > blood-pressure > grade_reason",
+   "now": "Four reviews land close together, at about 4 to 5 points off the top number. It's not an A because the drop comes mainly from people who start high, and two newer placebo trials found no overall change.",
+   "should_be": "Four reviews land close together, at about 4 to 5 points off the top number. It's not an A because a fifth found no clear drop there, the change comes mainly from people who start high, and two newer placebo trials found no overall change.",
+   "why": "F3. Add 34578932 as a source and 40289965 as a counter source.",
+   "kind": "wording",
+   "evidence": [
+    {
+     "pmid": "34578932",
+     "doi": "10.3390/nu13093054",
+     "quote": "Spirulina supplementation led to a significant lowering of SBP (Mean Difference (MD): -4.59 mmHg, 95% Confidence Interval (CI): -8.20 to -0.99"
+    },
+    {
+     "pmid": "40289965",
+     "doi": "10.3390/nu17060943",
+     "quote": "Spirulina intake significantly reduced diastolic BP (−0.42, 95% CI: −0.81 to −0.02, p = 0.04) but not systolic BP (−0.21, 95% CI: −0.66 to 0.23, p = 0.07)."
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "where": "rows > blood-pressure > counter_evidence",
+   "now": "Two newer placebo trials found no overall drop: 120 healthy older adults over 6 months, and overweight adults eating spirulina in a yogurt-like dessert for 8 weeks.",
+   "should_be": "A 2025 review of 9 spirulina trials found no clear drop in the top number, only in the bottom one. Two newer placebo trials found no overall drop: 120 healthy older adults over 6 months, and overweight adults eating spirulina in a yogurt-like dessert for 8 weeks.",
+   "why": "F3",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "40289965",
+     "doi": "10.3390/nu17060943",
+     "quote": "Spirulina intake significantly reduced diastolic BP (−0.42, 95% CI: −0.81 to −0.02, p = 0.04) but not systolic BP (−0.21, 95% CI: −0.66 to 0.23, p = 0.07)."
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "where": "rows > muscle-damage > sources > 42075102 > finding_quote",
+   "now": "CK concentrations were significantly reduced (SMD = -0.78, 95% CI: -1.28 to -0.28)",
+   "should_be": "Spirulina showed a modest beneficial effect (SMD = −0.39",
+   "why": "F6. The old quote is for all algae together. Set read to full_text.",
+   "kind": "source",
+   "evidence": [
+    {
+     "pmid": "42075102",
+     "doi": "10.3390/nu18081289",
+     "quote": "Spirulina showed a modest beneficial effect (SMD = −0.39"
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "where": "rows > body-weight > studies_basis",
+   "now": "The 11 trials pooled for body weight in Lak 2025.",
+   "should_be": "The 11 trials pooled for body weight in Lak 2025. Two of them list the same people, so it may really be 10.",
+   "why": "F9. Lak's table gives Shariat 2019 and Zeinalian 2017 the same size, ages and BMI.",
+   "kind": "count",
+   "evidence": [
+    {
+     "pmid": "40528207",
+     "doi": "10.1186/s12986-025-00959-4",
+     "quote": "when the studies of Miczke et al. [32] (WMD: -0.41; 95% CI: -0.88, 0.05) and Yousefi et al. (WMD: -0.90; 95% CI: -1.80, 0.00) were excluded, the overall results for body weight changed significantly"
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "where": "rows > ldl-cholesterol > studies_basis",
+   "now": "The 20 trials pooled for cholesterol and blood fats in Rahnama 2023.",
+   "should_be": "Up to 20 trials: that's the total for cholesterol and blood fats in Rahnama 2023, and not every one measured each fat.",
+   "why": "F10. The count for each fat wasn't readable; the fixer should check the same line in HDL.",
+   "kind": "count",
+   "evidence": []
+  },
+  {
+   "id": "c11",
+   "where": "rows > triglycerides > studies_basis",
+   "now": "The 20 trials pooled for cholesterol and blood fats in Rahnama 2023.",
+   "should_be": "Up to 20 trials: that's the total for cholesterol and blood fats in Rahnama 2023, and not every one measured each fat.",
+   "why": "F10. The count for each fat wasn't readable; the fixer should check the same line in HDL.",
+   "kind": "count",
+   "evidence": []
+  }
+ ],
+ "unsure": [
+  {
+   "line": "SAFETY: PKU. No PubMed case report or measured phenylalanine warning was found. The advice rests on spirulina containing phenylalanine (Gromek 2024) and on a COVID-19 trial that excluded people with PKU (Aghasadeghi 2024). Harvard Health and Mount Sinai pages say the same in search snippets, but both sites were blocked, so they are not cited.",
+   "verdict": "accept",
+   "note": "Phenylalanine content and the trial exclusion both confirmed in full text. No case found. Our wording is a caution, which fits."
+  },
+  {
+   "line": "SAFETY: pregnancy. MedlinePlus advises avoiding blue-green algae in pregnancy and breastfeeding because of toxins (seen only as a search snippet; site blocked). PubMed has no human safety trial. A 2012 letter reports severe high calcium in a newborn after the mother took a product containing spirulina (PMID 21842336, no abstract) and a 2019 case reports green breast milk (PMID 30785777).",
+   "verdict": "matters",
+   "note": "Change it: trials in pregnant women exist (c4). LactMed covers breastfeeding. The newborn case has no abstract, so leave it out."
+  },
+  {
+   "line": "SAFETY: blood thinners. No case report of a clash with warfarin was found. The only human clotting data are a 2-week trial of a phycocyanin extract (Jensen 2016), not whole spirulina with an anticoagulant.",
+   "verdict": "accept",
+   "note": "No case found in my searches either. Lab data on platelets exist (F16)."
+  },
+  {
+   "line": "SAFETY: LiverTox (PMID 31643635) was read as its abstract in OpenAlex. A search snippet says it scores spirulina D (possible rare cause); the chapter itself was blocked. The published liver case (Iwasa 2002, PMID 12492223) has no abstract.",
+   "verdict": "accept",
+   "note": "Abstract confirmed: very rare if at all. The D score wasn't seen, so keep it off the page."
+  },
+  {
+   "line": "SAFETY: the severe skin reaction (Stevens-Johnson syndrome, PMID 20527277) was in a person with Cushing's disease one week after a product described as from seaweed. One uncertain case.",
+   "verdict": "accept",
+   "note": "The page calls it one skin reaction, which is fair."
+  },
+  {
+   "line": "SAFETY: the 1.32 mg/kg lead maximum and the 3 mg/kg limit come from Masten Rutar 2022 (EU limits). The US has no matching limit in our sources.",
+   "verdict": "settled",
+   "note": "Confirmed in Masten Rutar 2022: 46 products, highest 1,320 µg/kg, limit 3,000."
+  },
+  {
+   "line": "Shiri 2025 (35 trials) could be read only as an abstract, so its trial count per outcome and its confidence intervals are unknown. Counts come from Rahnama 2023 (blood fats) and Casas-Agustench 2025 (blood pressure, 6 trials, a floor).",
+   "verdict": "accept",
+   "note": "Still abstract only. Counts are labeled as other reviews' (F10)."
+  },
+  {
+   "line": "LDL Cholesterol: held at low consistency because of the spread between reviews (about 8 to 41 mg/dL), a null review (Pinto-Leite 2025) and Shiri's low certainty rating. At moderate consistency it would be a B like triglycerides, which Shiri rates moderate.",
+   "verdict": "settled",
+   "note": "Low consistency holds: spread 8 to 41, a null review, low certainty. C."
+  },
+  {
+   "line": "Endurance: 10 of 14 trials found nothing (71%), so it is 'none'. Counting Lu 2006 and Johnson 2016 as benefits would still leave 71% null. Wei 2026 pools all algae: top fitness SMD 0.88 (0.00 to 1.75) and time to exhaustion 1.06 (0.16 to 1.96), time trials no change, and its spirulina subgroup is 0.23. Lu's gain is listed as inside the group by one review. Liu 2019 and Özkasap 2023 were read as abstracts.",
+   "verdict": "settled",
+   "note": "None and D hold at 10 of 14. One missed trial wouldn't change it (F18)."
+  },
+  {
+   "line": "Repeated sprints: one trial only (Gurney 2022), so it is described under Endurance instead of getting a Sprint Performance row.",
+   "verdict": "settled",
+   "note": "Right place for a single trial."
+  },
+  {
+   "line": "Muscle Damage: a boxers' thesis (Castro Zamora 2018, UANL, no DOI) reports creatine kinase rising later on spirulina. It is not counted. The Wei 2026 pool covers all algae; its spirulina subgroup is SMD -0.39.",
+   "verdict": "matters",
+   "note": "The pool isn't spirulina, so its quote must go (c8). C holds."
+  },
+  {
+   "line": "The fatty liver trial (Mazloomi 2022, PMID 35154670) carries an expression of concern (PMID 39901988). It gets no row and isn't cited. Meta-analyses here may include it.",
+   "verdict": "settled",
+   "note": "Expression of concern confirmed. It sits inside Lak 2025 and Casas-Agustench 2025; it showed no blood pressure or weight effect, so it isn't what lifts them."
+  },
+  {
+   "line": "Body Weight: Miczke 2016 lost 5 kg on 2 g a day, and removing it erases the result in both Lak 2025 and Fu 2025. Karimi 2025 (multiple sclerosis) found -2.85 kg and is not in these pools.",
+   "verdict": "accept",
+   "note": "True, and dropping Yousefi does the same (F9). C holds."
+  },
+  {
+   "line": "Body Fat: Lak 2025 reports 8 study arms, not trials.",
+   "verdict": "matters",
+   "note": "The rubric wants trials, so recount (F8)."
+  },
+  {
+   "line": "Blood Glucose: five of Hatami's 8 trials were randomized and two were blinded. Hatami prints an HDL change with the wrong sign, so its HDL figure is not used.",
+   "verdict": "matters",
+   "note": "The rubric counts randomized trials, so 5 from this review (F7). C holds."
+  },
+  {
+   "line": "Insulin Sensitivity: Shiri 2025 gives HOMA-IR -0.68 but no trial count could be read, so there is no row.",
+   "verdict": "accept",
+   "note": "No row is right without a count."
+  },
+  {
+   "line": "Fatigue: Karimi 2025 found more energy on one part of a quality of life score in multiple sclerosis. It is counted under Quality of Life only.",
+   "verdict": "accept",
+   "note": "Counting it once is right. Fatigue stays D."
+  },
+  {
+   "line": "A 2025 trial in healthy adults (DOI 10.1186/s41110-025-00386-8, Nutrire) reports better blood fats and lean mass by its title. No abstract or full text could be read, so it is not counted.",
+   "verdict": "accept",
+   "note": "Still unreadable. One trial of healthy adults wouldn't move C or B."
+  },
+  {
+   "line": "Quality of Life: Nasab 2025 and Karimi 2025 both have published corrections (PMID 40405211 and 41501852) that could not be read in full.",
+   "verdict": "accept",
+   "note": "Corrections not readable. The row is a C on weak trials either way."
+  },
+  {
+   "line": "Retraction check: no retraction among the sources used.",
+   "verdict": "settled",
+   "note": "Same result: none retracted. See Mazloomi above."
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK548906/",
+   "would_settle": "LiverTox's likelihood score for spirulina",
+   "matters": false
+  },
+  {
+   "url": "https://medlineplus.gov/druginfo/natural/923.html",
+   "would_settle": "Official wording on pregnancy, breastfeeding, PKU, autoimmune disease and blood thinners",
+   "matters": true
+  },
+  {
+   "url": "https://doi.org/10.1007/s40200-021-00760-z",
+   "would_settle": "Which 5 of Hatami's 8 trials were randomized",
+   "matters": true
+  },
+  {
+   "url": "https://doi.org/10.1016/j.ctim.2025.103242",
+   "would_settle": "Trial counts for LDL, triglycerides and blood sugar in the largest review",
+   "matters": true
+  }
+ ],
+ "grades": "all hold"
+}

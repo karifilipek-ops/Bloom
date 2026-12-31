@@ -42,8 +42,7 @@
   "dose_note": "There is no established best dose or official upper limit for a BCAA blend.",
   "aliases": [
    "bcaa",
-   "branched chain amino acids",
-   "leucine"
+   "branched chain amino acids"
   ]
  },
  "fish-oil": {
@@ -73,21 +72,57 @@
    "energy drinks"
   ]
  },
- "protein-powder": {
-  "lead": "muscle-mass",
-  "tag": "Pro",
+ "whey-protein": {
+  "tag": "Whey",
   "tone": 1,
-  "summary": "Protein powder can add a little muscle and strength if you lift and your food falls short. Beyond that, more does little.",
-  "dose_note": "Check with a clinician first if you have kidney disease, take levodopa or are pregnant. Avoid any powder made from a food you're allergic to.",
+  "summary": "Worth it if you lift and struggle to eat enough protein. The letdown: any extra muscle is small, about a pound, and it won't ease soreness.",
+  "dose_note": "Whey is milk: skip it if you have a milk allergy, and ask your doctor first if you have kidney disease.",
   "aliases": [
    "whey",
-   "whey protein",
+   "way protein",
+   "wey protein",
    "whey isolate",
-   "casein",
+   "wpi",
+   "whey concentrate",
    "protein shake",
+   "hydrolyzed whey",
+   "protein powder"
+  ],
+  "lead": "muscle-mass"
+ },
+ "casein-protein": {
+  "tag": "Casein",
+  "tone": 3,
+  "summary": "Casein helps you hit your daily protein. Taking it before bed hasn't built more muscle than having it earlier in the day.",
+  "dose_note": "Casein is a milk protein, so don't take it if you have a milk allergy. Ask your doctor first if you have kidney disease or take levodopa.",
+  "aliases": [
+   "micellar casein",
+   "caseinate",
+   "calcium caseinate",
+   "casein powder",
+   "casien",
+   "caesin",
+   "night protein",
+   "slow protein",
+   "protein powder"
+  ],
+  "lead": "muscle-mass"
+ },
+ "plant-protein": {
+  "tag": "Plant",
+  "tone": 2,
+  "summary": "A solid swap for whey if you skip dairy. The letdown: it hasn't clearly built more muscle than lifting alone.",
+  "dose_note": "Plant powders tend to carry more lead than whey, so pick a lab-tested one, and skip any made from a food you're allergic to.",
+  "aliases": [
+   "vegan protein",
    "plant protein",
    "pea protein",
-   "soy protein"
+   "soy protein",
+   "rice protein",
+   "hemp protein",
+   "soya protein",
+   "vegan protien",
+   "protein powder"
   ]
  },
  "beta-alanine": {
@@ -751,7 +786,6 @@
    "b vitamins",
    "vitamin b",
    "b6",
-   "folic acid",
    "niacin"
   ]
  },
@@ -884,6 +918,578 @@
    "griffonia",
    "griffonia simplicifolia",
    "griffonia seed extract"
+  ]
+ },
+ "l-leucine": {
+  "tag": "Leu",
+  "tone": 1,
+  "summary": "Leucine by itself doesn't add muscle or strength if you eat enough protein. It might help you recover after a brutal workout, but trials disagree.",
+  "dose_note": "No official limit exists. Don't take it if you have maple syrup urine disease, and ask your doctor first if you take levodopa for Parkinson's.",
+  "aliases": [
+   "leucine",
+   "l leucine",
+   "lucine",
+   "leucin",
+   "luecine",
+   "l-lucine",
+   "leu"
+  ]
+ },
+ "l-arginine": {
+  "tag": "Arg",
+  "tone": 2,
+  "summary": "Arginine may lower blood pressure a little and help mild erection problems. It doesn't add reps, strength or endurance.",
+  "dose_note": "Don't take it after a heart attack, and ask a doctor first if you take blood pressure medicine, nitrates for chest pain or erection drugs.",
+  "aliases": [
+   "arginine",
+   "l arginine",
+   "arganine",
+   "argenine",
+   "l-arganine",
+   "aakg",
+   "arginine alpha-ketoglutarate",
+   "arginine hcl"
+  ]
+ },
+ "glycerol": {
+  "tag": "Glycer",
+  "tone": 3,
+  "summary": "Glycerol helps you hold on to water before long, hot exercise. It hasn't been shown to add reps, and salt holds more water.",
+  "dose_note": "Large doses can cause headaches and nausea, so ask your doctor first if you have diabetes, kidney disease or migraines.",
+  "aliases": [
+   "glycerin",
+   "glycerine",
+   "vegetable glycerin",
+   "glycerol powder",
+   "hydromax",
+   "glycersize",
+   "glycerol monostearate",
+   "glicerol"
+  ]
+ },
+ "cordyceps": {
+  "tag": "Cordy",
+  "tone": 4,
+  "summary": "Cordyceps might help you last longer in a hard effort, but trained cyclists and college runners got no faster. It hasn't raised strength either.",
+  "dose_note": "No dose is proven. Skip it if you have kidney disease, and stop it 2 weeks before surgery. Ask a clinician first if you take a blood thinner or cancer medicine.",
+  "aliases": [
+   "cordyceps militaris",
+   "cordyceps sinensis",
+   "cs-4",
+   "cordycepin",
+   "caterpillar fungus",
+   "cordiceps",
+   "cordycep",
+   "dong chong xia cao"
+  ],
+  "lead": "endurance"
+ },
+ "citicoline": {
+  "tag": "Citi",
+  "tone": 0,
+  "summary": "Weeks of daily use may help attention a little, or memory if you're past 50 and forgetful. One dose isn't a proven focus boost.",
+  "dose_note": "Skip it if you're pregnant or breastfeeding. Ask a doctor first if you take levodopa, have had a stroke or want it for someone under 18.",
+  "aliases": [
+   "cdp-choline",
+   "cdp choline",
+   "citicholine",
+   "citocoline",
+   "cognizin",
+   "cytidine diphosphate choline",
+   "citicolin"
+  ],
+  "lead": "cognition"
+ },
+ "d-aspartic-acid": {
+  "tag": "DAA",
+  "tone": 1,
+  "summary": "Sold to boost testosterone, but it hasn't in men who train. It hasn't been shown to add muscle or strength either.",
+  "dose_note": "No dose is proven, and studies stop at about 3 months. In one trial, 6 g a day lowered testosterone, so don't go higher hoping for more.",
+  "aliases": [
+   "daa",
+   "d aspartic acid",
+   "d-aspartate",
+   "d-asp",
+   "aspartic acid",
+   "d aspartic",
+   "sodium d-aspartate",
+   "d-aspertic acid"
+  ],
+  "lead": "testosterone"
+ },
+ "saffron": {
+  "tag": "Saff",
+  "tone": 2,
+  "summary": "May lift low mood a little after 6 to 12 weeks, and might help poor sleep. It won't melt fat, and it isn't a swap for treatment.",
+  "dose_note": "Stay in milligrams. Grams may be dangerous. Skip it if you're pregnant or trying. Ask a doctor first with bipolar disorder, a blood thinner or an antidepressant.",
+  "aliases": [
+   "saffron extract",
+   "safron",
+   "saffran",
+   "affron",
+   "satiereal",
+   "crocus sativus",
+   "crocin",
+   "kesar"
+  ],
+  "lead": "depression"
+ },
+ "sea-moss": {
+  "tag": "Moss",
+  "tone": 3,
+  "summary": "Sea moss isn't proven for anything it's sold for. One small trial hints at better cardio. The letdown: we found no finished trial of the gel itself.",
+  "dose_note": "Iodine can be tiny or far too much, so skip it if you've had thyroid trouble, are pregnant or are breastfeeding.",
+  "aliases": [
+   "seamoss",
+   "irish moss",
+   "irish sea moss",
+   "sea moss gel",
+   "chondrus crispus",
+   "gracilaria",
+   "sea moss gummies",
+   "see moss"
+  ]
+ },
+ "nmn": {
+  "tag": "NMN",
+  "tone": 4,
+  "summary": "It raises NAD+ in your blood, but that hasn't led to more strength or endurance. Nobody has shown it slows aging in people.",
+  "dose_note": "Skip it if you're pregnant or breastfeeding. Ask your doctor first if you have cancer or have had it, or have heart or kidney disease. The longest trials ran 24 weeks.",
+  "aliases": [
+   "nicotinamide mononucleotide",
+   "beta-nmn",
+   "b-nmn",
+   "nad booster",
+   "nad+ precursor",
+   "nicotinomide mononucleotide",
+   "nmn powder",
+   "uthever"
+  ]
+ },
+ "nicotinamide-riboside": {
+  "tag": "NR",
+  "tone": 0,
+  "summary": "It raises NAD+ in your blood, but that hasn't led to better fitness, strength or memory. Nobody has shown it slows aging in people.",
+  "dose_note": "Don't take it for Parkinson's: people did slightly worse on it in a year-long trial. Ask your cancer doctor first if you have or have had cancer.",
+  "aliases": [
+   "nr",
+   "niagen",
+   "tru niagen",
+   "nicotinamide riboside chloride",
+   "nad booster",
+   "nad+ supplement",
+   "nicotinomide riboside",
+   "vitamin b3 riboside"
+  ]
+ },
+ "resveratrol": {
+  "tag": "Resv",
+  "tone": 1,
+  "summary": "May help arteries open a little wider. The letdown: nothing shows it slows aging or helps people live longer.",
+  "dose_note": "Skip it if you're pregnant or trying, and ask your doctor first if you take blood thinners or other regular medicine.",
+  "aliases": [
+   "trans-resveratrol",
+   "trans resveratrol",
+   "reservatrol",
+   "resveritrol",
+   "japanese knotweed",
+   "polygonum cuspidatum"
+  ]
+ },
+ "gaba": {
+  "tag": "GABA",
+  "tone": 2,
+  "summary": "Two small trials had poor sleepers dropping off a few minutes sooner. The calm and anxiety claims mostly came up empty.",
+  "dose_note": "Skip it in pregnancy and breastfeeding. Ask first if you take blood pressure medicine or have liver problems: one trial saw liver tests rise in some men.",
+  "aliases": [
+   "gaba",
+   "gamma-aminobutyric acid",
+   "gamma aminobutyric acid",
+   "pharmagaba",
+   "4-aminobutyric acid",
+   "gabba",
+   "gaba supplement"
+  ],
+  "lead": "falling-asleep"
+ },
+ "apigenin": {
+  "tag": "Apig",
+  "tone": 3,
+  "summary": "No trial we found tested apigenin alone for sleep, calm or testosterone. The sleep evidence everyone quotes is chamomile, a different product.",
+  "dose_note": "If you take warfarin or another blood thinner, ask a doctor first: in the lab apigenin slows an enzyme that clears warfarin. We found no test in people.",
+  "aliases": [
+   "apigenen",
+   "apigenine",
+   "apegenin",
+   "apiginin"
+  ]
+ },
+ "lemon-balm": {
+  "tag": "Lemon",
+  "tone": 4,
+  "summary": "May ease anxiety and help you feel you slept better, mostly if you're already stressed. The trials are small and weak.",
+  "dose_note": "Many trials used 400 to 1000 mg a day, split in two. Ask your doctor first if you have a thyroid condition or take sedatives.",
+  "aliases": [
+   "melissa",
+   "melissa officinalis",
+   "lemonbalm",
+   "lemon balm tea",
+   "balm mint",
+   "cyracos",
+   "relissa",
+   "bluenesse"
+  ],
+  "lead": "anxiety"
+ },
+ "valerian-root": {
+  "tag": "Val",
+  "tone": 0,
+  "summary": "Mild and cheap, but weak: it won't get you to sleep faster or keep you asleep longer. Some people do say their sleep feels better.",
+  "dose_note": "Don't mix it with alcohol, sleeping pills or sedatives, and skip it if you're pregnant, breastfeeding or under 12 unless a clinician says otherwise.",
+  "aliases": [
+   "valerian",
+   "valeriana",
+   "valeriana officinalis",
+   "valerian extract",
+   "valerenic acid",
+   "valarian",
+   "velerian",
+   "all-heal"
+  ],
+  "lead": "sleep-quality"
+ },
+ "bacopa-monnieri": {
+  "tag": "Baco",
+  "tone": 1,
+  "summary": "Taken daily for about 12 weeks, it may help memory, mostly if you're older. It's no proven quick fix for focus.",
+  "dose_note": "Skip it if you're pregnant or breastfeeding, and ask your doctor first if you take thyroid medicine, an antidepressant or any other daily medicine.",
+  "aliases": [
+   "brahmi",
+   "bacopa",
+   "bacopa monniera",
+   "bacopa monieri",
+   "bacoppa",
+   "water hyssop",
+   "keenmind",
+   "bacognize"
+  ],
+  "lead": "memory"
+ },
+ "panax-ginseng": {
+  "tag": "Panax",
+  "tone": 2,
+  "summary": "Red ginseng may help a little with erections and menopause symptoms. For energy it's hit or miss, and it won't boost your workouts.",
+  "dose_note": "Don't mix it with warfarin. Ask a doctor first if you take any daily medicine or have ever had mania. Skip it if you're pregnant or breastfeeding.",
+  "aliases": [
+   "panax ginseng",
+   "korean ginseng",
+   "red ginseng",
+   "korean red ginseng",
+   "asian ginseng",
+   "white ginseng",
+   "ginseng",
+   "g115"
+  ],
+  "lead": "erectile-function"
+ },
+ "carbohydrate-powder": {
+  "tag": "Carb",
+  "tone": 3,
+  "summary": "Carbs help you hold your pace when you go hard for well over an hour. For an ordinary gym session under an hour, they do little.",
+  "dose_note": "If you take insulin or a diabetes pill, or have any kind of diabetes, plan carbs with your care team. Start low, because too much can upset your stomach.",
+  "aliases": [
+   "maltodextrin",
+   "energy gels",
+   "intra workout carbs",
+   "cluster dextrin",
+   "waxy maize",
+   "dextrose powder",
+   "carb powder",
+   "maltodextrine"
+  ],
+  "lead": "endurance"
+ },
+ "exogenous-ketones": {
+  "tag": "Keto",
+  "tone": 4,
+  "summary": "Ketone esters may sharpen thinking a little for an hour or two, but most trials found ketone drinks don't make you faster.",
+  "dose_note": "Don't use ketones if you have type 1 diabetes or take Farxiga, Jardiance, Invokana or a similar drug, unless your diabetes doctor or prescriber agrees.",
+  "aliases": [
+   "ketones",
+   "ketone ester",
+   "ketone salts",
+   "bhb",
+   "beta-hydroxybutyrate",
+   "ketone iq",
+   "keto drinks",
+   "exogenus ketones",
+   "keto"
+  ],
+  "lead": "cognition"
+ },
+ "mct-oil": {
+  "tag": "MCT",
+  "tone": 0,
+  "summary": "Worth a try only as a swap for other fats. The letdown: a pound or two over months, no less hunger, and a real chance of diarrhea.",
+  "dose_note": "Start at a teaspoon, and never take it if you have MCAD deficiency, an inherited condition that stops the body breaking down this fat.",
+  "aliases": [
+   "mct",
+   "medium chain triglycerides",
+   "medium-chain triglycerides",
+   "c8 oil",
+   "caprylic acid",
+   "mct powder",
+   "mtc oil",
+   "bulletproof oil"
+  ],
+  "lead": "body-weight"
+ },
+ "alpha-lipoic-acid": {
+  "tag": "ALA",
+  "tone": 1,
+  "summary": "May ease diabetic nerve symptoms for a few weeks. Weight and blood sugar barely move. Rarely, it makes blood sugar crash.",
+  "dose_note": "Never take extra: three 600 mg pills put a teen in intensive care. Keep it away from children. Ask your doctor first if you take diabetes medicine or are pregnant.",
+  "aliases": [
+   "thioctic acid",
+   "lipoic acid",
+   "r-lipoic acid",
+   "r-ala",
+   "alpha lipolic acid",
+   "alpha lipoic",
+   "a-lipoic acid",
+   "ala supplement"
+  ],
+  "lead": "nerve-pain"
+ },
+ "chromium": {
+  "tag": "Chrom",
+  "tone": 2,
+  "summary": "Chromium won't build muscle, and weight loss is just 1 to 2 pounds. It may lower blood sugar in type 2 diabetes, but trials disagree.",
+  "dose_note": "Keep your total at or under 250 mcg a day, and ask a doctor first if you have kidney or liver disease or take diabetes or thyroid medicine.",
+  "aliases": [
+   "chromium picolinate",
+   "chromium polynicotinate",
+   "chromium nicotinate",
+   "cromium",
+   "chromium gtf",
+   "chrome picolinate",
+   "brewer's yeast chromium",
+   "chromium picolonate"
+  ],
+  "lead": "blood-glucose"
+ },
+ "cinnamon": {
+  "tag": "Cinn",
+  "tone": 3,
+  "summary": "May lower blood sugar a little if you have diabetes, but trials disagree. It won't melt fat, and it doesn't replace medicine.",
+  "dose_note": "For daily use pick Ceylon, because regular cassia cinnamon has coumarin, which can hurt the liver in some people.",
+  "aliases": [
+   "cinnamon extract",
+   "ceylon cinnamon",
+   "cassia",
+   "cinammon",
+   "cinnamin",
+   "cinnulin",
+   "true cinnamon",
+   "cinnamomum"
+  ],
+  "lead": "blood-glucose"
+ },
+ "ginger": {
+  "tag": "Ging",
+  "tone": 4,
+  "summary": "Eases morning sickness and period cramps. It's a weak bet for travel sickness, and it won't help you lose weight.",
+  "dose_note": "On a blood thinner like warfarin, don't add ginger supplements unless your doctor agrees. Pregnant? Ask your doctor or midwife before taking capsules.",
+  "aliases": [
+   "zingiber",
+   "ginger root",
+   "gingerol",
+   "giner",
+   "jinger",
+   "gingger"
+  ],
+  "lead": "nausea"
+ },
+ "lactase": {
+  "tag": "Lact",
+  "tone": 0,
+  "summary": "Helps you digest dairy if you're lactose intolerant, and may ease gas and cramps. Results for bloating are hit or miss.",
+  "dose_note": "It doesn't make dairy safe if you have a milk allergy. Get emergency help for hives, swelling or trouble breathing.",
+  "aliases": [
+   "lactaid",
+   "lactase enzyme",
+   "lactose pills",
+   "dairy pills",
+   "tilactase",
+   "lactrase",
+   "dairy ease",
+   "lactace"
+  ],
+  "lead": "lactose-digestion"
+ },
+ "peppermint-oil": {
+  "tag": "Mint",
+  "tone": 1,
+  "summary": "Coated capsules may ease IBS belly pain, but some of the best trials found no clear win. It can cause heartburn.",
+  "dose_note": "Swallow coated capsules whole, before meals. Skip it if you get acid reflux, and check for peanut oil if you're allergic.",
+  "aliases": [
+   "peppermint",
+   "peppermint capsules",
+   "mint oil",
+   "mentha piperita",
+   "ibgard",
+   "colpermin",
+   "pepermint oil",
+   "peppermint extract"
+  ],
+  "lead": "ibs-symptoms"
+ },
+ "spirulina": {
+  "tag": "Spiru",
+  "tone": 2,
+  "summary": "Spirulina can bring down triglycerides and high blood pressure a little. It hasn't made people faster, less tired or less likely to get sick.",
+  "dose_note": "Take 2 to 4 g a day from a brand tested for metals and toxins, and skip it if you have an autoimmune disease or PKU.",
+  "aliases": [
+   "arthrospira",
+   "blue spirulina",
+   "phycocyanin",
+   "spirulina powder",
+   "blue-green algae",
+   "spiralina",
+   "spirulena",
+   "limnospira"
+  ]
+ },
+ "msm": {
+  "tag": "MSM",
+  "tone": 3,
+  "summary": "Might ease knee arthritis pain a bit, though the trials are small. For soreness after lifting, it hasn't clearly beaten placebo.",
+  "dose_note": "Knee trials used 1.5 to 6 g a day for about 12 weeks. Ask your doctor first if you take a blood thinner or have had angle-closure glaucoma.",
+  "aliases": [
+   "methylsulfonylmethane",
+   "methyl sulfonyl methane",
+   "methylsulfonylmethan",
+   "optimsm",
+   "dimethyl sulfone",
+   "msm powder",
+   "organic sulfur"
+  ],
+  "lead": "joint-pain"
+ },
+ "boswellia": {
+  "tag": "Bosw",
+  "tone": 4,
+  "summary": "May ease achy, arthritic knees in 1 to 3 months, but most trials have maker ties. Not shown to rebuild cartilage or help rheumatoid arthritis.",
+  "dose_note": "Don't mix boswellia with warfarin unless your doctor agrees, because two people had their blood get too thin within 10 days.",
+  "aliases": [
+   "frankincense",
+   "boswellia serrata",
+   "boswelia",
+   "boswellic acid",
+   "aflapin",
+   "apresflex",
+   "5-loxin",
+   "akba"
+  ],
+  "lead": "joint-pain"
+ },
+ "hyaluronic-acid": {
+  "tag": "HA",
+  "tone": 0,
+  "summary": "May make facial skin a little moister, though people in the biggest trial didn't notice. Wrinkles and sore knees are hit or miss.",
+  "dose_note": "If you have or have had cancer, ask your cancer doctor first, and skip rooster comb products if you react to chicken or other bird protein.",
+  "aliases": [
+   "ha",
+   "hyaluronan",
+   "sodium hyaluronate",
+   "hyaluronic",
+   "hylauronic acid",
+   "hyularonic acid",
+   "hyaluronic acid pills",
+   "rooster comb extract"
+  ],
+  "lead": "skin-hydration"
+ },
+ "saw-palmetto": {
+  "tag": "Saw",
+  "tone": 1,
+  "summary": "It might help thinning hair a little, going by two small trials. For prostate symptoms, it barely beats a dummy pill.",
+  "dose_note": "Stop it 2 weeks before surgery, ask first if you take aspirin or a blood thinner, and skip it if you're breastfeeding, pregnant or could be.",
+  "aliases": [
+   "saw palmetto",
+   "serenoa repens",
+   "serenoa",
+   "permixon",
+   "saw palmeto",
+   "sabal serrulata",
+   "dwarf palm",
+   "saw palmetto extract"
+  ],
+  "lead": "hair-growth"
+ },
+ "folic-acid": {
+  "tag": "Folic",
+  "tone": 2,
+  "summary": "Worth taking if you could get pregnant: it prevents most cases of spina bifida. It won't protect your heart, and mood results are mixed.",
+  "dose_note": "400 to 800 mcg a day, from at least a month before trying. Above 1,000 mcg needs a doctor, because it can hide a B12 shortage.",
+  "aliases": [
+   "folate",
+   "vitamin b9",
+   "b9",
+   "methylfolate",
+   "5-mthf",
+   "l-methylfolate",
+   "follic acid",
+   "folic"
+  ]
+ },
+ "iodine": {
+  "tag": "Iodine",
+  "tone": 3,
+  "summary": "Fixes a real iodine shortage and can shrink a swollen thyroid. If you already get enough, it does nothing, and too much upsets the thyroid.",
+  "dose_note": "150 mcg a day is plenty, and the total from food and pills should stay under 1,100 mcg. Skip it if you have any thyroid condition unless your doctor says yes.",
+  "aliases": [
+   "potassium iodide",
+   "iodide",
+   "lugol's solution",
+   "lugols iodine",
+   "nascent iodine",
+   "iodine drops",
+   "iodin",
+   "idodine"
+  ]
+ },
+ "potassium": {
+  "tag": "K",
+  "tone": 4,
+  "summary": "Lowers high blood pressure about 4 points. The letdown: that takes about 12 times what a 99 mg pill holds, and it's unproven for cramps.",
+  "dose_note": "Ask a doctor first if you have kidney disease or take lisinopril, losartan or spironolactone, because too much potassium can stop your heart.",
+  "aliases": [
+   "potasium",
+   "potassium chloride",
+   "potassium citrate",
+   "potassium gluconate",
+   "salt substitute",
+   "k supplement",
+   "kcl",
+   "potassium pills"
+  ],
+  "lead": "blood-pressure"
+ },
+ "selenium": {
+  "tag": "Se",
+  "tone": 0,
+  "summary": "Most people get enough from food. Selenium won't prevent cancer or heart disease, and too much can make your hair fall out.",
+  "dose_note": "If your diet is low in it, about 50 mcg a day is plenty, and your total from food, nuts and pills should stay at or under 255 mcg.",
+  "aliases": [
+   "selenomethionine",
+   "selenium yeast",
+   "sodium selenite",
+   "brazil nuts",
+   "selinium",
+   "selenuim",
+   "sellenium",
+   "l-selenomethionine"
   ]
  }
 }
