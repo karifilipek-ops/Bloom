@@ -1,20 +1,20 @@
 {
  "slug": "whey-protein",
  "reviewed": "2026-12-31",
- "visitor_conclusion": "",
- "right_conclusion": null,
+ "visitor_conclusion": "Worth buying if I lift and don't eat enough protein: about a pound of extra muscle over a few months. If I already eat enough, skip it. It won't fix soreness or endurance. Buy a tested brand and avoid it with a milk allergy.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Muscle Mass",
-   "ours": null,
+   "ours": "C",
    "mine": "B",
    "my_effect": "small, moderate consistency, some concerns. Whey pools: +0.54 kg (network, healthy adults who train), +0.46 kg (touches zero), FFM +0.84 / LBM +0.33 (whey subgroups, all adults), +1.24 kg (Li Y 2026 network); none in adults over 60, women who train, or Davis 2025 young adults",
    "my_studies": "about 21 whey-with-training trials against placebo (Li 2019); 14 in the direct whey-placebo arm of Li Y 2026",
-   "why_if_different": ""
+   "why_if_different": "They call consistency low because 34 of 49 single trials were null. RUBRIC uses null-trial counts for `none` only when there is no clear pooled benefit, and there is one: +0.54, +0.84, +0.33 and +1.24 kg are clear of zero, +0.46 just touches it, and all five are over the 0.3 kg line. An interval clear of zero with some disagreement is `moderate`, which gives B. After seeing their count I still say B, but it is close: older adults, women who lift and two reviews show nothing, and SMD 0.16 is under 0.2."
   },
   {
    "claim": "Muscle Strength",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small, LOW consistency. Pools straddle the 0.2 trivial line: 0.15 (network), 0.16 lower / 0.06 upper body (older adults, Khalafi) under it; 0.25 to 0.30 (Li 2019), 0.25 lower body with training (Al-Rawhani) over it",
    "my_studies": "about 21",
@@ -22,7 +22,7 @@
   },
   {
    "claim": "Recovery",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small to moderate short-term effect on strength recovery (ES 0.4 to 0.7), low consistency: half the trials null, only <24 h and 72 h clear of zero, some controls were other proteins",
    "my_studies": "13 comparisons in 8 papers (Davies 2018), plus Davies 2020 (protein-matched control)",
@@ -30,7 +30,7 @@
   },
   {
    "claim": "Muscle Soreness",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": "4+ (Davies 2018 found none in any study; Barenie 2024, Nieman 2020 null)",
@@ -38,7 +38,7 @@
   },
   {
    "claim": "Endurance",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none on time trials",
    "my_studies": "4+ whey trials; Forbes 2019, Hansen 2016 null, Macdermid 2006 worse when it replaced carbs",
@@ -46,7 +46,7 @@
   },
   {
    "claim": "Body Fat",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "trivial: whey subgroup -0.70 kg (-1.02 to -0.38), Castro -0.96, Li -0.62; all under the 1 kg line. None in older adults or women",
    "my_studies": "59+ papers in Mohammadi 2025 for body fat %, 85 whey effect sizes for fat mass",
@@ -54,7 +54,7 @@
   },
   {
    "claim": "Body Weight",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none: whey -0.22 kg (-0.61 to 0.15)",
    "my_studies": "about 100 whey effect sizes",
@@ -62,7 +62,7 @@
   },
   {
    "claim": "Appetite",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed: 4 points of 100 over weeks (3 trials), nothing against carbs in single meals",
    "my_studies": "8",
@@ -70,7 +70,7 @@
   },
   {
    "claim": "Blood Glucose",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "trivial on fasting glucose (whey -2.0 mg/dL, -3.77 to -0.23); before a meal it blunts the spike, mostly in type 2 diabetes",
    "my_studies": "about 28 fasting, 16 crossover pre-meal",
@@ -78,7 +78,7 @@
   },
   {
    "claim": "Blood Pressure",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "trivial: -1.54 mmHg (-2.85 to -0.23)",
    "my_studies": "18",
@@ -86,7 +86,7 @@
   },
   {
    "claim": "LDL Cholesterol",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none in the main pools (Gataa, Zhang, all milk protein); drops only with exercise or under 50 (Prokopidis -5.4) and in metabolic syndrome (-8.5)",
    "my_studies": "about 19",
@@ -94,7 +94,7 @@
   },
   {
    "claim": "Triglycerides",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small, low consistency: -12.2 (Gataa) and -17 (Amirani, metabolic syndrome) over the 10 mg/dL line, -6.1, -6.6 and about -9.7 under it",
    "my_studies": "20",
@@ -102,7 +102,7 @@
   },
   {
    "claim": "Bone Density",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": "4 or fewer whey-only",
@@ -110,7 +110,7 @@
   },
   {
    "claim": "Physical Function",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": "9 (timed up and go)",
@@ -118,7 +118,7 @@
   },
   {
    "claim": "Kidney Function",
-   "ours": null,
+   "ours": "Safe",
    "mine": "Safe",
    "my_effect": "no harm seen in trials up to 18 months; mostly older adults; kidney disease not covered",
    "my_studies": "4+",
@@ -126,22 +126,220 @@
   },
   {
    "claim": "Heavy Metals",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Unclear",
    "my_effect": "contamination measured in products, dairy powders lowest; no trial or study measured harm",
    "my_studies": "0",
-   "why_if_different": ""
+   "why_if_different": "I read 'nobody measured harm, products mostly under limits' as Unclear. After opening the page I accept Caution: estimates pass the limit at the high end of heavy use (1.28), which RUBRIC calls harm at high dose or an unsettled signal. The problem is that casein has Unclear on the same dairy-powder data."
   },
   {
    "claim": "Acne",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "one 6-month RCT saw no worsening; case reports with rechallenge and case-control studies point the other way",
    "my_studies": "1",
    "why_if_different": ""
   }
  ],
- "findings": [],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Muscle Mass: effect_number, sources, unsure",
+   "problem": "The newest whey-against-placebo pool is missing. Li Y 2026 (36 trials, search to Feb 2026) puts whey at +1.24 kg lean mass (95% range 0.61 to 1.87; 14 direct whey-placebo trials: +1.21). The search_log names 'Li 2026', but the page never cites it or says why. The casein page rests its C on the same review (+0.92 kg) and the plant page prints whey's +1.24 kg. A visitor comparing pages sees whey at 'about a pound' here and 1.24 kg (2.7 lb) on the plant page.",
+   "fix": "Add it with its limits: the range expected in a new trial is -0.18 to 2.66 kg, and its trial table has errors (a trial of 327 middle-aged adults is listed as 34 young adults). Keep 'about a pound' as the main figure from Drummond and Li 2019, and say one newer review found more. Use one sentence about this review on all three pages.",
+   "evidence_pmids": [
+    "42625626",
+    "41635649",
+    "31041966"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "Muscle Mass: grade and consistency",
+   "problem": "The C doesn't follow from RUBRIC.md. Every whey-only pool in kg is over the 0.3 kg line and four of five are clear of zero, so consistency is `moderate`, not `low`, and 49 studies with a small effect and moderate consistency is a B. The page's reason counts null trials, which the rubric uses only when no clear pooled benefit exists. The 'one pool over the line, one under' rule doesn't apply in kg.",
+   "fix": "B, small, moderate consistency. If the lead keeps C, the reason must be that the standardized effect (0.16) is under 0.2 while the kg figure is over 0.3, and not the 34 of 49 count. B would also show the real order of the three pages: whey B, casein C, plant D.",
+   "evidence_pmids": [
+    "41635649",
+    "41470822",
+    "31041966",
+    "42625626"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "Muscle Soreness: counted_trials, counter_evidence, first group",
+   "problem": "A whey trial that did find less soreness is missing. In Martinez Galan 2021 (10 men, crossover) soreness was lower with whey than with placebo or casein. The casein page counts it and says whey 'cut soreness and casein didn't' in two small trials. The whey page says 'No difference' against other proteins and names only one 2026 exception.",
+   "fix": "Count it: 2 benefits, 2 split, 19 none, 1 worse, 24 trials. Still D. Add to the first group: 'In two trials of 9 and 10 people whey did better than casein.'",
+   "evidence_pmids": [
+    "34201617",
+    "42413910"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Endurance: grade against the house rule",
+   "problem": "RUBRIC says that if only time to exhaustion improves, the row is `mixed`, `low`, on every supplement. The whey page quotes a clear time-to-exhaustion gain (0.45, any protein) and gives D. The plant page has a pooled gain and one 8-person ride to exhaustion and gives C. A visitor would think plant protein beats whey for endurance.",
+   "fix": "Apply one reading to all three. My pick is D on all three: the whey number is for any protein, and the plant pool mixes sprint-type and longer tests. Otherwise say on each page why its letter differs.",
+   "evidence_pmids": [
+    "40851900",
+    "39203884",
+    "20601739"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "'In people already eating plenty' group: Muscle Mass and Muscle Strength",
+   "problem": "The heading is about people already at about 1.6 g/kg. The Pilates women ate 1.3 g/kg from food. In the 6-week trial the comparison diet was 1.0 g/kg, and in the 3.5 g/kg trial the other group ate about 1.2. Those trials test going up to or past 1.6, not adding whey on top of 1.6. The casein page uses the heading strictly.",
+   "fix": "Keep only trials whose comparison group was near 1.6 g/kg. Move the others to their own line ('Going from 1.0 to 1.6 g/kg') and write 'Not tested' where nothing is left. Check that the soldiers' carb group was near 1.6 too: the abstract doesn't say.",
+   "evidence_pmids": [
+    "40012045",
+    "40362749",
+    "30200582"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Missing safety row: Allergic Reactions",
+   "problem": "Milk allergy is an orange Caution row on the casein page ('Not safe with milk allergy') and the plant page has its own allergy row. Whey is also milk protein, but the page has no row, only the dose note and the doctor paragraph.",
+   "fix": "Add Allergic Reactions, Caution, 'Not safe with milk allergy', matching casein. The 1.9% figure is already sourced.",
+   "evidence_pmids": [
+    "30646188"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Heavy Metals: letter against casein",
+   "problem": "Whey is Caution and casein is Unclear on the same tests. The main one (Chen 2026) reports 'dairy-derived' powders, not whey or casein separately. Grey beside orange makes casein look less worrying for no reason.",
+   "fix": "Use one letter for both dairy powders. I'd use Caution on casein too, with 'not tested on its own' said inside the row.",
+   "evidence_pmids": [
+    "41655677",
+    "33005567"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "Kidney Function: 'Healthy adults'",
+   "problem": "The row is Safe for 'healthy adults at usual doses', but of the 6 trials two were in older adults with type 2 diabetes, one was in older adults with severe muscle loss, and two used whey with added leucine or vitamin D. None was in young lifters, who are most of the readers. In one diabetes trial whey was taken only twice a week and blood urea rose slightly.",
+   "fix": "Say most of the people were older adults and that young lifters are covered by the 28 pooled trials of high-protein diets (Devries 2018), not by whey trials. Safe can stay with that sentence.",
+   "evidence_pmids": [
+    "25844619",
+    "34520104",
+    "37239618",
+    "39214521",
+    "32162241",
+    "30383278"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "Blood Glucose: insulin resistance",
+   "problem": "The page gives the helpful insulin-resistance result (HOMA-IR -0.25) as a number but not the opposite one. Khalafi 2025 found HOMA-IR up in adults over 60 (SMD 0.41, 0.09 to 0.74; 4 trials). The page only says 'slightly higher insulin'.",
+   "fix": "Add to 'Adults over 60': a measure of insulin resistance also went up, in 4 trials. The letter stays C.",
+   "evidence_pmids": [
+    "41228181",
+    "37798798"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "medium",
+   "where": "Body Fat, Body Weight: after a diet",
+   "problem": "The page says whey didn't stop fat regain over 24 weeks. The casein page says people on casein or whey kept off about 4.9 lb more fat over 12 weeks than people on carbs (Claessens 2009). The whey page never mentions that trial, so the two pages contradict each other.",
+   "fix": "Name both trials on both pages: 12 weeks helped, 24 weeks with more people didn't.",
+   "evidence_pmids": [
+    "19153580",
+    "28679554"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "low",
+   "where": "Blood Pressure: what the 18 studies tested",
+   "problem": "The reference list of Vajdi 2023 includes trials of whey peptides, a fermented whey product and a special whey formulation, so the pool may not be plain whey powder only.",
+   "fix": "Add 'some may have used special whey products' to the basis line.",
+   "evidence_pmids": [
+    "37419751"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "low",
+   "where": "LDL Cholesterol: no mention of whey against casein",
+   "problem": "The casein page says whey lowered LDL more than casein in a 12-week trial of 70 people. In that trial whey also beat the sugar drink. The whey page doesn't mention it.",
+   "fix": "Add one line to the LDL row, or cut it from casein.",
+   "evidence_pmids": [
+    "20377924"
+   ]
+  },
+  {
+   "id": "F13",
+   "severity": "low",
+   "where": "Muscle and strength counts",
+   "problem": "Rosa 2026 (60 older men with type 2 diabetes, 12 weeks of lifting, 20 g whey or maltodextrin) isn't counted. No difference in muscle thickness.",
+   "fix": "Add as a null trial for Muscle Mass: 35 of 50. No letter changes.",
+   "evidence_pmids": [
+    "41931150"
+   ]
+  },
+  {
+   "id": "F14",
+   "severity": "medium",
+   "where": "Across the three pages: how trials were counted",
+   "problem": "Same rows, different counting. Muscle trials had to last 4 weeks on whey and casein and 6 weeks on plant. Whey leaves out mixes with leucine or creatine, while plant counts two mixed supplements. Whey Body Fat counts every trial in a review (75, with or without exercise), casein counts 6 by hand and plant 10 by hand.",
+   "fix": "Set one minimum length and one rule for mixes, and state both in each basis line.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F15",
+   "severity": "medium",
+   "where": "Across the three pages: null-trial rule",
+   "problem": "About two thirds null with no clear pooled gain should be `none`. Casein Muscle Strength (5 of 7 null) gets D for that, but casein Appetite (10 of 15 null, no pool) gets C, `mixed`.",
+   "fix": "Casein Appetite: D, or split it so the C clearly covers the next few hours only.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F16",
+   "severity": "medium",
+   "where": "Across the three pages: Kidney Function",
+   "problem": "Whey Safe, plant Safe, casein Unclear, and all three lean on the same 28-trial review. Plant's 5 trials include 2 of mixed plant protein from food, which RUBRIC doesn't allow in the count ('trials of the supplement itself').",
+   "fix": "Plant: 3 powder trials, so Likely Safe by the rubric. Casein: Unclear is right, but say the same general evidence covers it.",
+   "evidence_pmids": [
+    "30383278",
+    "12145221",
+    "11744802"
+   ]
+  },
+  {
+   "id": "F17",
+   "severity": "low",
+   "where": "Across the three pages: wording and warnings",
+   "problem": "The three fixed groups are present and worded the same on all five performance rows of every page. Differences elsewhere: 'Swapped or added' (whey), 'Added or swapped?' (casein), 'Added or swapped' (plant); the Appetite comparison has three names; the diabetes-medicine warning is only on whey though the plant page says pea blunts the sugar spike; the lead warning for pregnancy is in the doctor paragraph only on plant; whey allows 'a scoop or two' and plant 'one scoop', with no metals advice in casein's dosing; the daily target is worked out for 150 lb on two pages and 170 lb on casein.",
+   "fix": "Use one wording for each, and copy the diabetes and pregnancy lines across.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F18",
+   "severity": "low",
+   "where": "Across the three pages: rows on one or two pages only",
+   "problem": "All 15 shared claims are on all three pages. Extra rows: Acne and Physical Function (whey only), Sleep Quality (casein only), Testosterone (plant only), Allergic Reactions (casein and plant, not whey).",
+   "fix": "Only the allergy gap needs fixing.",
+   "evidence_pmids": []
+  }
+ ],
  "examine": [],
- "overall": {}
+ "overall": {
+  "accuracy": 7,
+  "clarity": 9,
+  "organization": 8,
+  "ready": "after fixes"
+ }
 }
