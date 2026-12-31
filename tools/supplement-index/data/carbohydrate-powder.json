@@ -3,15 +3,15 @@
  "name": "Carbohydrate Powders & Gels",
  "updated": "2026-12-31",
  "rubric": "1.3",
- "status": "draft",
- "one_liner": "Fuel for long, hard efforts. Carbs during a run, ride or match that lasts well over an hour help you hold your pace. For a normal lifting session after a meal, they do little, and they don't build extra muscle.",
+ "status": "reviewed",
+ "one_liner": "Fuel for long, hard efforts. If a run, ride or match lasts well over an hour, carbs during it help you hold your pace. In an ordinary gym session under an hour, after a meal, they do little, and they don't build extra muscle.",
  "rows": [
   {
    "id": "endurance",
    "claim": "Endurance",
    "type": "benefit",
    "applies_to": null,
-   "effect": "moderate",
+   "effect": "small",
    "direction": "improves",
    "studies": 136,
    "studies_basis": "The largest review of carbohydrate taken during endurance exercise, which combined 136 studies. Its summary doesn't give the number of people. A second review of 96 studies was read in full for the detail by time and amount.",
@@ -20,7 +20,7 @@
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "A review of 136 studies found a clear benefit, and it grows with the length of the effort. It isn't an A because the help fades out below about an hour, and trials that copied a real race, with fed athletes, were split down the middle.",
+   "grade_reason": "A review of 136 studies found a clear benefit, and it works best for efforts of 1 to 4 hours. It isn't an A because the gain is small overall, it fades out below about an hour, and trials that copied a real race, with fed athletes, were split down the middle.",
    "safety_label": null,
    "effect_number": "Across 96 studies the standardized effect was 0.43 (0.35 to 0.51). By length: 0.15 under 1 hour (could be zero), 0.41 at 1 to 2 hours, 0.51 at 2 to 4 hours. In an older review of 50 studies, time trials improved by about 2% and time to exhaustion by about 15%.",
    "real_life": "About 2% in a time trial, or roughly 2 and a half minutes off a 2-hour race. In one study, 11 trained runners did a 5K after 2 hours of running. They finished in 19:54 with a regular carb drink and 21:05 with a placebo.",
@@ -47,7 +47,7 @@
     },
     {
      "group": "Hot weather",
-     "finding": "5 of 9 trials improved and 4 didn't."
+     "finding": "Probably helps here too. A 2026 review pooled 15 studies in warm conditions, 72°F or hotter, and found a clear gain, though it called the evidence weak. Another 2026 review found 5 of 9 trials improved and 4 didn't."
     }
    ],
    "dose": "30 to 80 g an hour in most trials",
@@ -115,19 +115,19 @@
      "funding_or_coi": null
     },
     {
-     "pmid": "41885724",
-     "doi": "10.23736/S0022-4707.25.17488-4",
-     "title": "Interest of carbohydrate consumption during endurance exercise: a systematic review of systematic and meta-analyses of RCTs.",
-     "first_author": "Tarrit B",
+     "pmid": "42884651",
+     "doi": "10.3390/nu18193200",
+     "title": "Effects of Acute Carbohydrate-Electrolyte Supplementation on Exercise Performance in Moderate-to-Hot Ambient Conditions: A Systematic Review and Meta-Analysis.",
+     "first_author": "Wang X",
      "year": 2026,
-     "journal": "J Sports Med Phys Fitness",
-     "type": "umbrella review",
-     "read": "abstract",
-     "finding_quote": "A total of 102 studies (44%) revealed significant positive effect of CHO consumption on performance",
-     "funding_or_coi": "Two of the review's authors worked for companies that sell carbohydrate products (NIGAY SAS and Nutrifizz)"
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "CHO-E supplementation was associated with a positive average effect in aerobic endurance (15 studies, 21 effect sizes: Hedges’ g = 0.45 [95% CI, 0.26 to 0.64], p < 0.001).",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A review of race-like trials in fed athletes found half showed no gain, mostly the shorter ones. A 2026 review of reviews counted a clear benefit in 44% of trials and rated most of the reviews low quality. 4 of 9 trials in the heat found nothing.",
+   "counter_evidence": "A review of race-like trials in fed athletes found half showed no gain, mostly the shorter ones. A 2026 review of reviews counted a clear benefit in 44% of trials and rated most of the reviews low quality. An older review of 88 studies found anything from about 6% better to 2% worse, depending on the product and how it was taken.",
    "counter_sources": [
     {
      "pmid": "23356905",
@@ -176,6 +176,18 @@
      "read": "abstract",
      "finding_quote": "A total of 102 studies (44%) revealed significant positive effect of CHO consumption on performance",
      "funding_or_coi": "Two of the review's authors worked for companies that sell carbohydrate products (NIGAY SAS and Nutrifizz)"
+    },
+    {
+     "pmid": "21846165",
+     "doi": "10.2165/11590520-000000000-00000",
+     "title": "Effects of acute carbohydrate supplementation on endurance performance: a meta-analysis.",
+     "first_author": "Vandenbogaerde TJ",
+     "year": 2011,
+     "journal": "Sports Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "the meta-analysed performance effects of carbohydrate supplements ranged from clear large improvements of ∼6% to clear moderate impairments of ∼2%",
+     "funding_or_coi": null
     }
    ]
   },
@@ -327,8 +339,8 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 25,
-   "studies_basis": "Counted by hand from PubMed and two reviews: 25 trials that gave carbs alone before or during resistance exercise and measured reps, volume or time to failure. 7 found a benefit, 3 were split and 15 found none. 7 of them are known only through the reviews. Left out: carbs mixed with protein, mouth rinses, and meals compared only with water.",
+   "studies": 27,
+   "studies_basis": "Counted by hand from PubMed and two reviews: 27 trials that gave carbs alone before or during resistance exercise and measured reps, volume or time to failure. 8 found a benefit, 3 were split and 16 found none. 9 of them are known only through the reviews. Left out: carbs mixed with protein, mouth rinses, and meals compared only with water.",
    "counted_trials": [
     {
      "pmid": "11447365",
@@ -432,8 +444,18 @@
     },
     {
      "pmid": null,
+     "who": "Bird 2013 (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
      "who": "Welikonich (thesis) (from a review)",
      "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "Aoki (from a review)",
+     "result": "none"
     },
     {
      "pmid": null,
@@ -461,7 +483,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Only 7 of 25 trials found a clear benefit. The good results came mostly from long workouts, many sets, or people who hadn't eaten.",
+   "grade_reason": "Only 8 of 27 trials found a clear benefit. The good results came mostly from long workouts, many sets, or people who hadn't eaten.",
    "safety_label": null,
    "effect_number": "A review that combined 12 trials (121 people) found a standardized effect of 0.61 on total volume (0.11 to 1.11). Sessions over 45 minutes: 1.02 (0.07 to 1.97). Under 45 minutes: 0.23, which could be zero.",
    "real_life": "Nothing you'd notice in a normal workout after a meal. In one long test of light leg extensions, 12 people lasted 113 minutes with sugar and 81 without, but few gym sessions look like that.",
@@ -540,7 +562,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "15 trials found no benefit. In a review of 19 studies, no trial that matched calories favored carbs. Believing you had carbs helps too: men given a fake carb drink pushed about 6% harder on leg extensions.",
+   "counter_evidence": "16 trials found no benefit. In a review of 19 studies, none of the 3 comparisons that matched calories favored carbs. Believing you had carbs helps too: men given a fake carb drink pushed about 6% harder on leg extensions.",
    "counter_sources": [
     {
      "pmid": "35215506",
@@ -575,8 +597,9 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 49,
-   "studies_basis": "Counted by hand from PubMed: 49 trials that compared carbs with a placebo or water and asked how hard the exercise felt or how tired people were. 13 found it felt easier, 1 was split and 35 found no difference. Left out: carbs mixed with protein or caffeine, and mouth rinses.",
+   "studies": 94,
+   "studies_min": true,
+   "studies_basis": "Counted by hand from PubMed: 94 trials that compared carbs with a placebo or water and asked how hard the exercise felt or how tired people were. 26 found it felt easier, 4 were split and 64 found no difference. There are probably more. Some of the drinks also had electrolytes. Left out: carbs mixed with protein or caffeine, mouth rinses, and trials that asked but didn't say how carbs compared.",
    "counted_trials": [
     {
      "pmid": "15179174",
@@ -644,8 +667,88 @@
      "result": "benefit"
     },
     {
+     "pmid": "11083133",
+     "who": "MaClaren DPM 2000",
+     "result": "benefit"
+    },
+    {
+     "pmid": "1299501",
+     "who": "Wilber 1992",
+     "result": "benefit"
+    },
+    {
+     "pmid": "19924010",
+     "who": "Martínez-Lagunas 2010",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40727690",
+     "who": "Abdioglu 2025",
+     "result": "benefit"
+    },
+    {
+     "pmid": "35045098",
+     "who": "Dobbin 2022",
+     "result": "benefit"
+    },
+    {
+     "pmid": "9407253",
+     "who": "Davis 1997",
+     "result": "benefit"
+    },
+    {
+     "pmid": "9407254",
+     "who": "Utter 1997",
+     "result": "benefit"
+    },
+    {
+     "pmid": "8724922",
+     "who": "Kang 1996",
+     "result": "benefit"
+    },
+    {
+     "pmid": "18461208",
+     "who": "Sun 2008",
+     "result": "benefit"
+    },
+    {
+     "pmid": "16173217",
+     "who": "Byrne 2005",
+     "result": "benefit"
+    },
+    {
+     "pmid": "10647545",
+     "who": "Riddell 2000",
+     "result": "benefit"
+    },
+    {
+     "pmid": "11138587",
+     "who": "Riddell 2000",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31188694",
+     "who": "McCarthy 2020",
+     "result": "benefit"
+    },
+    {
      "pmid": "12739159",
      "who": "Carter 2003",
+     "result": "split"
+    },
+    {
+     "pmid": "33298104",
+     "who": "Lavoie 2020",
+     "result": "split"
+    },
+    {
+     "pmid": "37630800",
+     "who": "Noh 2023",
+     "result": "split"
+    },
+    {
+     "pmid": "22429229",
+     "who": "Oliver 2012",
      "result": "split"
     },
     {
@@ -822,6 +925,151 @@
      "pmid": "43209256",
      "who": "Ljung 2026",
      "result": "none"
+    },
+    {
+     "pmid": "2233201",
+     "who": "Millard-Stafford 1990",
+     "result": "none"
+    },
+    {
+     "pmid": "1406180",
+     "who": "Millard-Stafford 1992",
+     "result": "none"
+    },
+    {
+     "pmid": "20308695",
+     "who": "Millard-Stafford 2010",
+     "result": "none"
+    },
+    {
+     "pmid": "3431377",
+     "who": "Murray 1987",
+     "result": "none"
+    },
+    {
+     "pmid": "30739166",
+     "who": "Guth 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "28483560",
+     "who": "Harper 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "32722454",
+     "who": "McMahon 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "34044858",
+     "who": "Naderi 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "18059578",
+     "who": "Rotstein 2007",
+     "result": "none"
+    },
+    {
+     "pmid": "21913140",
+     "who": "Sari-Sarraf 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "23860288",
+     "who": "Gomes 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "41749472",
+     "who": "Fleitas-Paniagua 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "25884315",
+     "who": "Andrade-Souza 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "8425514",
+     "who": "Nishibata 1993",
+     "result": "none"
+    },
+    {
+     "pmid": "3569230",
+     "who": "Fielding 1987",
+     "result": "none"
+    },
+    {
+     "pmid": "30741860",
+     "who": "Chryssanthopoulos 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "40468684",
+     "who": "Ketelhut 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "1844999",
+     "who": "Fahey 1991",
+     "result": "none"
+    },
+    {
+     "pmid": "3220075",
+     "who": "Millard-Stafford 1988",
+     "result": "none"
+    },
+    {
+     "pmid": "40259503",
+     "who": "Mattsson 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "8953335",
+     "who": "Tarnopolsky 1996",
+     "result": "none"
+    },
+    {
+     "pmid": "33487101",
+     "who": "Baldassarre 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "21719902",
+     "who": "Carvalho 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "12800859",
+     "who": "Morris 2003",
+     "result": "none"
+    },
+    {
+     "pmid": "20086321",
+     "who": "Ishijima 2009",
+     "result": "none"
+    },
+    {
+     "pmid": "33322280",
+     "who": "Caris 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "42616106",
+     "who": "Richards 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "38458180",
+     "who": "de Oliveira 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "20521199",
+     "who": "Roberts 2010",
+     "result": "none"
     }
    ],
    "participants": null,
@@ -829,14 +1077,14 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "13 of 49 trials found exercise felt easier, mostly in long sessions, and 35 found no difference.",
+   "grade_reason": "26 of the 94 trials we found said exercise felt easier, mostly in long sessions, and 64 found no difference. It isn't a D because the largest review, of 136 endurance studies, still ties carbs to lower effort when everything is combined.",
    "safety_label": null,
-   "effect_number": "No good pooled number for felt effort. A review of 136 endurance studies linked carbs with lower felt effort but its summary gives no size.",
+   "effect_number": "A review of 136 endurance studies found clearly lower felt effort with carbs, but its summary gives no size. At high altitude, a review found ratings 0.77 points lower than with a placebo (0.09 to 1.83).",
    "real_life": "In a 3-hour run, 16 marathoners felt the last part was easier with carbs. In a simulated 90-minute soccer match, 22 players rated the end just as hard either way.",
    "groups": [
     {
      "group": "Long, steady efforts",
-     "finding": "This is where it shows up. Most of the wins came from sessions of about 90 minutes to 3 hours."
+     "finding": "This is where it shows up. Most of the wins came from sessions longer than an hour."
     },
     {
      "group": "Around an hour or less",
@@ -902,9 +1150,21 @@
      "read": "abstract",
      "finding_quote": "RPE increased (P < 0.05) over the course of the bout of cycling and was lower (P < 0.05) 75 min into exercise in the CHO trial.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "41262729",
+     "doi": "10.3389/fnut.2025.1658950",
+     "title": "Comparative efficacy of different dietary interventions for cardiopulmonary fitness at high altitude: a systematic review and network meta-analysis.",
+     "first_author": "Wang B",
+     "year": 2025,
+     "journal": "Front Nutr",
+     "type": "network meta-analysis",
+     "read": "abstract",
+     "finding_quote": "reduced RPE scores (MD = -0.77, 95% CrI: -1.83 to -0.09)",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "35 trials found no difference, including a soccer-match test of 22 players and a lifting study of 30 people. At rest, carbs made people feel more tired.",
+   "counter_evidence": "64 trials found no difference, including a soccer-match test of 22 players and a lifting study of 30 people. At rest, carbs made people feel more tired.",
    "counter_sources": [
     {
      "pmid": "24352094",
@@ -963,8 +1223,9 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 43,
-   "studies_basis": "Counted by hand from PubMed: 43 trials that compared carbs with a placebo or water and timed sprints or measured short all-out efforts. 13 found a benefit, 6 were split and 24 found none. Left out: carbs with caffeine or protein, and mouth rinses.",
+   "studies": 53,
+   "studies_min": true,
+   "studies_basis": "Counted by hand from PubMed: 53 trials that compared carbs with a placebo or water and timed sprints or measured short all-out efforts. 14 found a benefit, 6 were split and 33 found none. One is known only through a review. There are probably more. Some of the drinks also had electrolytes. Left out: carbs with caffeine or protein, and mouth rinses.",
    "counted_trials": [
     {
      "pmid": "17986904",
@@ -1029,6 +1290,11 @@
     {
      "pmid": "38306312",
      "who": "Ermidis 2024",
+     "result": "benefit"
+    },
+    {
+     "pmid": "17693688",
+     "who": "Gant 2007",
      "result": "benefit"
     },
     {
@@ -1180,6 +1446,51 @@
      "pmid": "33291535",
      "who": "Zhu 2020",
      "result": "none"
+    },
+    {
+     "pmid": "25884315",
+     "who": "Andrade-Souza 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "15142030",
+     "who": "Finn 2004",
+     "result": "none"
+    },
+    {
+     "pmid": "22616569",
+     "who": "Price 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "21801118",
+     "who": "Roberts 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "25029675",
+     "who": "Naclerio 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "22107883",
+     "who": "Jang 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "41618893",
+     "who": "Cheng 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "17596779",
+     "who": "Baker 2007",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Kingsley 2014 (from a review)",
+     "result": "none"
     }
    ],
    "participants": null,
@@ -1187,11 +1498,15 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "13 of 43 trials found faster or stronger sprints, 6 were split and 24 found nothing. The gains tend to come late in a long game, not when you're fresh.",
+   "grade_reason": "14 of the 53 trials we found saw faster or stronger sprints, 6 were split and 33 found nothing. The gains tend to come late in a long game, not when you're fresh.",
    "safety_label": null,
    "effect_number": "In 16 soccer players, sprints averaged 2.50 seconds with carbs and 2.53 without over 90 minutes of running, about 1% faster. We found no pooled number for sprints.",
    "real_life": "Maybe a small edge in the last quarter of a game. For a handful of fresh sprints, nothing you'd notice.",
    "groups": [
+    {
+     "group": "By sport",
+     "finding": "A 2015 review found no sprint benefit in 10 of 12 soccer, rugby and field hockey studies, but gains in 3 of 4 basketball studies. Most of its authors work for Gatorade's research institute."
+    },
     {
      "group": "Late in a game",
      "finding": "The best case. 10 players sprinted faster in the fourth quarter of a basketball-style test and then ran 37% longer before giving out."
@@ -1221,9 +1536,9 @@
      "year": 2015,
      "journal": "Nutrients",
      "type": "other",
-     "read": "abstract",
-     "finding_quote": "studies have shown mixed results with regards to the acute effects of carbohydrate intake on sprinting, jumping, skill, change of direction speed, and cognition",
-     "funding_or_coi": null
+     "read": "full_text",
+     "finding_quote": "at present, 10 out of 12 studies have found no significant benefit of carbohydrate ingestion on sprint performance in soccer, rugby and field hockey",
+     "funding_or_coi": "Three of the four authors work for the Gatorade Sports Science Institute (PepsiCo)"
     },
     {
      "pmid": "17986904",
@@ -1274,7 +1589,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "24 trials found no sprint benefit, including 18 academy soccer players who took 60 g before each half.",
+   "counter_evidence": "33 trials found no sprint benefit, including 18 academy soccer players who took 60 g before each half.",
    "counter_sources": [
     {
      "pmid": "30507267",
@@ -1895,7 +2210,7 @@
   }
  ],
  "dosing": {
-  "typical": "Regular gym workout, and you've eaten in the last few hours: you don't need any. Hard exercise for more than an hour: 30 to 60 g an hour, which is the usual sports nutrition advice. In a drink, that means mixing it at 6% to 8%, or about 14 to 19 g per 8 oz of water. For very long events you can work up to 90 g an hour, using a mix of glucose (or maltodextrin) and fructose. Going past 90 hasn't been shown to help. Check the label, because gels and scoops differ.",
+  "typical": "Ordinary gym session under an hour, and you've eaten in the last few hours: you don't need any. A long, hard effort of more than an hour: 30 to 60 g an hour, which is the usual sports nutrition advice. In a drink, that means mixing it at 6% to 8%, or about 14 to 19 g per 8 oz of water. For very long events you can work up to 90 g an hour, using a mix of glucose (or maltodextrin) and fructose. Going past 90 hasn't been shown to help. Check the label, because gels and scoops differ.",
   "timing": "Take it in small amounts during the effort, about every 10 to 15 minutes for a drink. Taking it during worked better than only taking it before. If you have a second hard session within 4 hours, the usual advice is about 0.5 g per lb each hour in between. A big sugary drink 15 to 75 minutes before you start can briefly drop your blood sugar. In one study of 8 cyclists that didn't hurt performance. In a basketball test, players sprinted slower at first.",
   "with_food": "A normal meal a few hours before does most of the job, and carbs help less when you've already eaten. Practice with the exact product in training before you use it in a race. Training your gut this way looks promising for cutting stomach trouble.",
   "sources": [
@@ -1933,6 +2248,30 @@
     "type": "meta-analysis",
     "read": "full_text",
     "finding_quote": "Overall, SMD [95% CI] of 0.43 [0.35, 0.51] was significant (p < 0.001).",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "35809162",
+    "doi": "10.1007/s40279-022-01716-w",
+    "title": "The Ergogenic Effects of Acute Carbohydrate Feeding on Resistance Exercise Performance: A Systematic Review and Meta-analysis",
+    "first_author": "King A",
+    "year": 2022,
+    "journal": "Sports Med",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "Sub-group analysis revealed a significant benefit of CHO ingestion during sessions longer than 45 min (SMD = 1.02) and after a fast duration of 8 h or longer (SMD = 0.39).",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40516036",
+    "doi": "10.1002/ejsc.12326",
+    "title": "Effect of Low-To-Moderate Exogenous Carbohydrate Supplementation on Time to Exhaustion During Constant Load Intense Cycling in Healthy Individuals. A Double-Blind, Randomised and Placebo-Controlled Crossover Trial.",
+    "first_author": "Schierbauer J",
+    "year": 2025,
+    "journal": "Eur J Sport Sci",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "when exercising for less than 60 min at high intensities, exogenous CHO supplementation is not necessary if a CHO rich diet is followed prior to exercise",
     "funding_or_coi": null
    },
    {
@@ -2034,9 +2373,9 @@
      "year": 2015,
      "journal": "Nutrients",
      "type": "other",
-     "read": "abstract",
-     "finding_quote": "studies have shown mixed results with regards to the acute effects of carbohydrate intake on sprinting, jumping, skill, change of direction speed, and cognition",
-     "funding_or_coi": null
+     "read": "full_text",
+     "finding_quote": "at present, 10 out of 12 studies have found no significant benefit of carbohydrate ingestion on sprint performance in soccer, rugby and field hockey",
+     "funding_or_coi": "Three of the four authors work for the Gatorade Sports Science Institute (PepsiCo)"
     }
    ]
   },
@@ -2270,10 +2609,10 @@
   }
  ],
  "safety": {
-  "upper_limit": "There's no set limit for carbs. During exercise, going past 90 g an hour hasn't been shown to help and is harder on your stomach unless you've trained for it. Outside of long training, treat it like any sugary food. US guidelines have said to keep added sugar under 10% of your calories, which is about 50 g on a 2,000-calorie day.",
+  "upper_limit": "There's no set limit for carbs. During exercise, going past 90 g an hour hasn't been shown to help and is harder on your stomach unless you've trained for it. Outside of long training, treat it like any sugary food. The newest US guidelines, released in January 2026, say to limit added sugar at each meal.",
   "side_effects": "Stomach trouble is the main one: bloating, cramps, nausea or a rush to the bathroom. In 10-mile runs with a lot of gels (60 g an hour or more), most people had mild symptoms, but about 10% to 20% had serious ones. Start low and practice. Some people get a short dip in blood sugar if they take a lot in the hour or so before exercise. Teeth: a review of 4 studies in 567 athletes didn't find that sports drinks alone wear down enamel, though one study of swimmers did, and the evidence is thin.",
-  "interactions": "If you take insulin, exercise can push your blood sugar too low, and extra carbs or a dose change can lower that risk. Work out both with your diabetes team, because the carbs also raise your sugar when you don't need them. Tested athletes: supplements sold in the US still turn up with banned substances in them. Pick a product that's been third-party tested.",
-  "talk_to_clinician_first": "Check with your doctor first if you have any kind of diabetes or get low blood sugar. If you have hereditary fructose intolerance, don't use anything with fructose or table sugar (sucrose), which rules out a lot of gels and drinks. The only treatment is avoiding both, so read every label. If you have hypokalemic periodic paralysis, a rare condition that causes sudden weakness, big carb loads and rest after exercise are known triggers. For kids, keep sports drinks occasional. Pediatricians warn that having them often can raise the risk of obesity.",
+  "interactions": "If you take insulin or a diabetes pill that can cause lows (a sulfonylurea or a meglitinide), exercise can push your blood sugar too low. Carry fast carbs, and work out carbs and doses with your diabetes team, because carbs also raise your sugar when you don't need them. If you take acarbose or miglitol, treat a low with plain glucose, not a gel, maltodextrin or table sugar. These drugs slow the breakdown of starches and table sugar, so those work too slowly. Tested athletes: supplements sold in the US still turn up with banned substances in them. Pick a product that's been third-party tested.",
+  "talk_to_clinician_first": "Check with your doctor first if you have any kind of diabetes, including diabetes in pregnancy, or get low blood sugar. If you're pregnant, ask before using these. We found no studies of them for exercise in pregnancy, and with diabetes in pregnancy, simple carbs push blood sugar up more after you eat. If you have hereditary fructose intolerance, don't use anything with fructose or table sugar (sucrose), which rules out a lot of gels and drinks. The only treatment is avoiding both, so read every label. If you have hypokalemic periodic paralysis, a rare condition that causes sudden weakness, big carb loads and rest after exercise are known triggers. For kids, keep sports drinks occasional. Pediatricians warn that having them often can raise the risk of obesity. Keep gels and chews away from toddlers. Choking on food is a real danger at age 3 and under, and the American Heart Association says to avoid added sugar before age 2.",
   "sources": [
    {
     "pmid": "42968311",
@@ -2288,15 +2627,27 @@
     "funding_or_coi": null
    },
    {
-    "pmid": "33573299",
-    "doi": "10.3390/nu13020471",
-    "title": "Added Sugars in School Meals and the Diets of School-Age Children.",
-    "first_author": "Fox MK",
-    "year": 2021,
-    "journal": "Nutrients",
-    "type": "observational",
+    "pmid": "42885610",
+    "doi": "10.1002/lipd.70088",
+    "title": "Point/Counterpoint on the Controversial 2025-2030 Dietary Guidelines for Americans.",
+    "first_author": "Brenna JT",
+    "year": 2026,
+    "journal": "Lipids",
+    "type": "other",
     "read": "abstract",
-    "finding_quote": "2015-2020 Dietary Guidelines for Americans (DGA) recommended that added sugars be limited to less than 10% of total calories",
+    "finding_quote": "The recommendations to limit ultra-processed foods and added sugars both per meal and per product have been well-received.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41887332",
+    "doi": "10.1016/j.ajcnut.2026.101295",
+    "title": "The 2025-2030 dietary guidelines for Americans: a pediatric review of recommendations for children under 5 years.",
+    "first_author": "Du N",
+    "year": 2026,
+    "journal": "Am J Clin Nutr",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "The 2025-2030 Dietary Guidelines for Americans, released in January 2026",
     "funding_or_coi": null
    },
    {
@@ -2348,6 +2699,18 @@
     "funding_or_coi": null
    },
    {
+    "pmid": "35029593",
+    "doi": "10.1249/MSS.0000000000002800",
+    "title": "Exercise/Physical Activity in Individuals with Type 2 Diabetes: A Consensus Statement from the American College of Sports Medicine.",
+    "first_author": "Kanaley JA",
+    "year": 2022,
+    "journal": "Med Sci Sports Exerc",
+    "type": "guideline",
+    "read": "full_text",
+    "finding_quote": "Particularly for anyone using insulin or taking sulfonylureas (and possibly meglitinides within 2-3 h of physical activity), it is important to carry rapid-acting carbohydrate sources during PA to treat hypoglycemia",
+    "funding_or_coi": null
+   },
+   {
     "pmid": "33047481",
     "doi": "10.1111/pedi.13105",
     "title": "Glucose management for exercise using continuous glucose monitoring (CGM) and intermittently scanned CGM (isCGM) systems in type 1 diabetes: position statement of the European Association for the Study of Diabetes (EASD) and of the International Society for Pediatric and Adolescent Diabetes (ISPAD) endorsed by JDRF and supported by the American Diabetes Association (ADA).",
@@ -2360,6 +2723,42 @@
     "funding_or_coi": null
    },
    {
+    "pmid": "41358894",
+    "doi": "10.2337/dc26-S006",
+    "title": "6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes-2026.",
+    "first_author": "American Diabetes Association Professional Practice Committee for Diabetes*",
+    "year": 2026,
+    "journal": "Diabetes Care",
+    "type": "guideline",
+    "read": "full_text",
+    "finding_quote": "People taking acarbose should treat hypoglycemia with only pure glucose, as acarbose inhibits sucrose breakdown",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "3286212",
+    "doi": "10.2165/00003495-198835030-00003",
+    "title": "Acarbose. A preliminary review of its pharmacodynamic and pharmacokinetic properties, and therapeutic potential.",
+    "first_author": "Clissold SP",
+    "year": 1988,
+    "journal": "Drugs",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "responsible for the digestion of complex polysaccharides and sucrose",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "1884880",
+    "doi": null,
+    "title": "Effect of Miglitol (Bay m1099), a new alpha-glucosidase inhibitor, on glucose, insulin, C-peptide and GIP responses to an oral sucrose load in patients with post-prandial hypoglycaemic symptoms.",
+    "first_author": "Renard E",
+    "year": 1991,
+    "journal": "Diabete Metab",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "The post-load rise in plasma glucose was significantly blunted by Miglitol",
+    "funding_or_coi": null
+   },
+   {
     "pmid": "28850291",
     "doi": "10.1177/1941738117727736",
     "title": "Prohibited Contaminants in Dietary Supplements.",
@@ -2369,6 +2768,18 @@
     "type": "other",
     "read": "abstract",
     "finding_quote": "Poor manufacturing processes and intentional contamination with many banned substances continue to occur in dietary supplements sold in the United States.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41358885",
+    "doi": "10.2337/dc26-S015",
+    "title": "15. Management of Diabetes in Pregnancy: Standards of Care in Diabetes-2026.",
+    "first_author": "American Diabetes Association Professional Practice Committee for Diabetes*",
+    "year": 2026,
+    "journal": "Diabetes Care",
+    "type": "guideline",
+    "read": "full_text",
+    "finding_quote": "Simple carbohydrates will result in higher postmeal excursions.",
     "funding_or_coi": null
    },
    {
@@ -2405,6 +2816,30 @@
     "type": "guideline",
     "read": "abstract",
     "finding_quote": "frequent or excessive intake of caloric sports drinks can substantially increase the risk for overweight or obesity in children and adolescents",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "20176668",
+    "doi": "10.1542/peds.2009-2862",
+    "title": "Prevention of choking among children.",
+    "first_author": "Committee on Injury, Violence, and Poison Prevention",
+    "year": 2010,
+    "journal": "Pediatrics",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": "Choking is a leading cause of morbidity and mortality among children, especially those aged 3 years or younger.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "27550974",
+    "doi": "10.1161/CIR.0000000000000439",
+    "title": "Added Sugars and Cardiovascular Disease Risk in Children: A Scientific Statement From the American Heart Association.",
+    "first_author": "Vos MB",
+    "year": 2017,
+    "journal": "Circulation",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": "to avoid added sugars for children <2 years of age",
     "funding_or_coi": null
    }
   ]
@@ -2563,19 +2998,20 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "SAFETY: acarbose (a diabetes drug) slows the breakdown of table sugar and starch, so low blood sugar on it is usually said to need plain glucose. The label pages were blocked and PubMed had nothing usable, so it isn't on the page. Should it be added from an official label?",
-  "SAFETY: pregnancy and gestational diabetes. No source on carb powders in pregnancy was found. The page only says to check with a doctor if you have any kind of diabetes.",
-  "SAFETY: gels and chews for toddlers. The CDC choking page lists gummy candies and chewy fruit snacks, but it has no DOI, so the validator can't take it as a source. Not on the page.",
-  "Endurance could be argued up to an A for efforts of 1 to 4 hours. It is held at B because under an hour the pooled effect could be zero, half of the race-like trials in fed athletes were null, and the 2026 umbrella review rates most reviews low quality.",
-  "Muscle Endurance: the pooled volume result favors carbs (0.61), but most single trials are null and the certainty was rated low, so it is mixed. Seven trials are known only through the two reviews.",
-  "Sprint and Fatigue counts come mostly from abstracts. A trial was called a benefit only if the abstract reported a clear difference against the comparison drink.",
+  "SAFETY: the miglitol label couldn't be opened. The page's advice rests on the drug being in the same class as acarbose (American Diabetes Association: pure glucose only) and on a trial where miglitol blunted the blood sugar rise from a table sugar drink (PMID 1884880).",
+  "Endurance is a small effect: 0.43 overall and about 2% in time trials don't clearly pass the lines in the rubric. Only 2 to 4 hours touches moderate (0.51). B stays because consistency is moderate.",
+  "Fatigue is a close call between C and D. 64 of 94 trials (68%) found nothing, which is past two thirds. It stays mixed because the 136-study review reports a clear pooled drop in felt effort. The size of that drop is only in the full paper, which couldn't be opened. If it turned out to be trivial, the letter would still be C.",
+  "Sprint Performance is a close call too: 33 of 53 trials (62%) found nothing, just short of two thirds, and there is no pooled number.",
+  "Sprint and Fatigue counts are floors and come mostly from abstracts. A trial was called a benefit only if the abstract reported a clear difference against the comparison drink.",
+  "Muscle Endurance: the pooled volume result favors carbs (0.61), but most single trials are null and the certainty was rated low, so it is mixed. Nine trials are known only through the two reviews.",
+  "The 2025 to 2030 US guidelines themselves couldn't be opened, so the page gives no gram figure for added sugar.",
   "Vijayakumar 2014 on thyrotoxic periodic paralysis (PMID 24695373) was retracted in 2021, so Tai 2023, a case report and literature review, supports that warning instead."
  ],
  "search_log": [
   {
    "tool": "PubMed",
    "query": "carbohydrate ingestion endurance performance meta-analysis / systematic review",
-   "results": "Ramos-Campo 2024 (136 studies), Bourdas 2021 (read in full), Temesi 2011, Stellingwerff 2014, Colombani 2013, Pochmuller 2016, Vandenbogaerde 2011, Tarrit 2026, two 2026 heat reviews"
+   "results": "Ramos-Campo 2024 (136 studies), Bourdas 2021 (read in full), Temesi 2011, Stellingwerff 2014, Colombani 2013, Pochmuller 2016, Vandenbogaerde 2011, Tarrit 2026, two 2026 heat reviews (Wang read in full)"
   },
   {
    "tool": "PubMed",
@@ -2585,12 +3021,12 @@
   {
    "tool": "PubMed",
    "query": "carbohydrate sprint / intermittent / soccer / rugby / basketball / Wingate placebo",
-   "results": "43 trials counted by hand"
+   "results": "53 trials counted by hand, one of them through Baker 2015 (read in full)"
   },
   {
    "tool": "PubMed",
    "query": "carbohydrate rating of perceived exertion / fatigue / mood",
-   "results": "49 trials counted by hand; Mantantzis 2019 for mood at rest"
+   "results": "94 trials counted by hand; Mantantzis 2019 for mood at rest"
   },
   {
    "tool": "PubMed",
@@ -2621,6 +3057,21 @@
    "tool": "PubMed",
    "query": "acarbose AND sucrose AND hypoglycemia; gestational diabetes AND sugar-sweetened beverages (titles)",
    "results": "0 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "carbohydrate AND (perceived exertion OR RPE) AND (placebo OR water), second aimed search in the fix round",
+   "results": "123 hits screened by abstract; added to the Fatigue count"
+  },
+  {
+   "tool": "PubMed",
+   "query": "pregnancy AND (maltodextrin OR sports drink OR energy gel OR carbohydrate drink/supplementation/ingestion) AND (exercise OR training OR sport)",
+   "results": "4 hits, by title and abstract"
+  },
+  {
+   "tool": "WebFetch",
+   "query": "American Diabetes Association Standards of Care 2026, chapters 6 and 15 (PMC)",
+   "results": "opened; used under Safety"
   },
   {
    "tool": "WebFetch",

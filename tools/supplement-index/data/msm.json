@@ -3,7 +3,7 @@
  "name": "MSM",
  "updated": "2026-12-31",
  "rubric": "1.3",
- "status": "draft",
+ "status": "reviewed",
  "one_liner": "Maybe worth a 12-week try if you have knee arthritis: most of the small trials found less pain. For soreness after lifting, skip it. The trials so far mostly can't tell it from placebo.",
  "rows": [
   {
@@ -13,21 +13,21 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 7,
-   "studies_basis": "Counted by hand: randomized trials that gave MSM by itself and scored joint pain against placebo or no supplement. 4 found less pain, 2 were split, 1 found no difference. Trials of mixes with glucosamine, chondroitin or herbs are left out.",
+   "studies": 6,
+   "studies_basis": "Counted by hand: randomized trials that gave MSM by itself and scored joint pain against placebo. 3 found less pain, 2 were split, 1 found no difference. Eda 2021 (120 people, no placebo) is left out because its summary doesn't say people were assigned by chance. Trials of mixes with glucosamine, chondroitin or herbs are left out.",
    "participants": null,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Four of 7 trials found less pain and two gave a mixed answer. But the arthritis trials had only 50 to 120 people each, and one had no placebo. In people without diagnosed arthritis, overall knee pain was no better than on placebo.",
+   "grade_reason": "Three of 6 trials found less pain and two gave a mixed answer. But the arthritis trials had only 50 to 118 people each. In people without diagnosed arthritis, overall knee pain was no better than on placebo.",
    "safety_label": null,
-   "effect_number": "Knee arthritis, difference from placebo on a 0 to 100 scale: Debbi 2011 12.4 points (95% CI 0.0 to 24.8; adjusted p = 0.08); Kim 2006 14.6 points. Mild knee pain: Toguchi 2023 0.7 points (-9.0 to 10.5; p = 0.88). Prevention in army trainees: no difference.",
-   "real_life": "In the two knee arthritis trials that gave clear numbers, people on MSM ended up about 12 to 15 points better than placebo on a 100-point pain scale. It takes about 10 to notice. In people with milder knee pain, the gap was less than 1 point.",
+   "effect_number": "Knee arthritis, difference from placebo on a 0 to 100 scale: Debbi 2011 12.4 points (95% CI 0.0 to 24.8; adjusted p = 0.08); Kim 2006 7.3 points (0.2 to 14.4; p = 0.041). Mild knee pain: Toguchi 2023 0.7 points (-9.0 to 10.5; p = 0.88). Prevention in army trainees: no difference.",
+   "real_life": "In the two knee arthritis trials that gave clear numbers, people on MSM ended up about 7 to 12 points better than placebo on a 100-point pain scale. It takes about 10 to notice. In people with milder knee pain, the gap was less than 1 point.",
    "groups": [
     {
      "group": "People with knee or hip arthritis",
-     "finding": "Four of 5 trials found less pain. In the fifth, the drop was 12 points out of 100, but that could still have been luck."
+     "finding": "Three of 4 trials found less pain. In the fourth, MSM came out 12 points better out of 100, but that could still have been luck."
     },
     {
      "group": "Mild knee pain, no arthritis diagnosis",
@@ -67,6 +67,18 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "19474240",
+     "doi": "10.1093/ecam/nep045",
+     "title": "Meta-Analysis of the Related Nutritional Supplements Dimethyl Sulfoxide and Methylsulfonylmethane in the Treatment of Osteoarthritis of the Knee",
+     "first_author": "Brien S",
+     "year": 2011,
+     "journal": "Evidence-based complementary and alternative medicine : eCAM",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "MSM significantly improved WOMAC pain (−14.6 versus −7.3, P = .041) & physical function (−15.7 versus −8.8, P = .045) compared to placebo.",
+     "funding_or_coi": null
+    },
+    {
      "pmid": "21708034",
      "doi": "10.1186/1472-6882-11-50",
      "title": "Efficacy of methylsulfonylmethane supplementation on osteoarthritis of the knee: a randomized controlled study.",
@@ -88,18 +100,6 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Compared to placebo the MSM group presented significant decreases in all subscales of WOMAC (P < 0.05) with improved performance of daily living activities on the SF-36 evaluation (P < 0.05).",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": null,
-     "doi": "10.18203/2320-6012.ijrms20215059",
-     "title": "Study of oral glucosamine, methylsulfonylmethane and their combination in osteoarthritis of the knee",
-     "first_author": "Eda S",
-     "year": 2021,
-     "journal": "International Journal of Research in Medical Sciences",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "there was significant decrease in mean WOMAC pain scores (27.29-39.13) and total aggregate scores (23.53-37.14%) in study groups (p<0.01-p<0.001) as compared to control group (14.28 % and 8.82% respectively)",
      "funding_or_coi": null
     },
     {
@@ -171,11 +171,6 @@
      "result": "benefit"
     },
     {
-     "pmid": null,
-     "who": "Eda 2021, knee arthritis, 12 weeks, no placebo (DOI 10.18203/2320-6012.ijrms20215059)",
-     "result": "benefit"
-    },
-    {
      "pmid": "21708034",
      "who": "Debbi 2011, 50 people with knee arthritis, 12 weeks",
      "result": "split"
@@ -208,8 +203,8 @@
    "grade_override": null,
    "grade_reason": "Three small arthritis trials found that daily tasks got easier, at least by people's own rating. When one of them timed people moving, the gain could have been luck. Two trials in people without diagnosed arthritis found no difference.",
    "safety_label": null,
-   "effect_number": "WOMAC function, 0 to 100, difference from placebo: Debbi 2011 14.6 points (95% CI 4.3 to 25.0; p = 0.04); Kim 2006 15.7 points. Timed movement tests in Debbi 2011: 7.6 seconds (2.9 to 12.2; adjusted p = 0.09). Toguchi 2023, daily life score: -0.6 (p = 0.30).",
-   "real_life": "In two knee arthritis trials, people rated their daily tasks about 15 points easier than the placebo group did, on a 100-point scale. It takes about 10 points to notice.",
+   "effect_number": "WOMAC function, 0 to 100, difference from placebo: Debbi 2011 14.6 points (95% CI 4.3 to 25.0; p = 0.04); Kim 2006 6.9 points (15.7 on MSM minus 8.8 on placebo; p = 0.045). Timed movement tests in Debbi 2011: 7.6 seconds (2.9 to 12.2; adjusted p = 0.09). Toguchi 2023, daily life score: -0.6 (p = 0.30).",
+   "real_life": "In two knee arthritis trials, people rated their daily tasks about 7 to 15 points easier than the placebo group did, on a 100-point scale. It takes about 10 points to notice.",
    "groups": [
     {
      "group": "People with knee or hip arthritis",
@@ -234,6 +229,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Compared to placebo, MSM produced significant decreases in WOMAC pain and physical function impairment (P<0.05). No notable changes were found in WOMAC stiffness and aggregated total symptoms scores.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19474240",
+     "doi": "10.1093/ecam/nep045",
+     "title": "Meta-Analysis of the Related Nutritional Supplements Dimethyl Sulfoxide and Methylsulfonylmethane in the Treatment of Osteoarthritis of the Knee",
+     "first_author": "Brien S",
+     "year": 2011,
+     "journal": "Evidence-based complementary and alternative medicine : eCAM",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "MSM significantly improved WOMAC pain (−14.6 versus −7.3, P = .041) & physical function (−15.7 versus −8.8, P = .045) compared to placebo.",
      "funding_or_coi": null
     },
     {
@@ -439,7 +446,7 @@
    "grade_override": null,
    "grade_reason": "Three of 4 trials saw no difference in blood signs of muscle damage. The one that did had 18 people. All four were small.",
    "safety_label": null,
-   "effect_number": "Barmaki 2012: CK rose more on placebo 24 hours after a 14 km run (p = 0.041). Withee 2017: no difference in CK or LDH. McFarlin 2023: no significant difference in CK. Nakhostin-Roohi 2009: no difference in LDH.",
+   "effect_number": "Barmaki 2012: CK rose more on placebo 24 hours after a 14 km run (p = 0.041). Withee 2017: no difference in CK or LDH. McFarlin 2023: no significant difference in CK. Niknam 2009: no difference in LDH.",
    "real_life": "In 22 half-marathon runners, two blood markers of muscle damage shot up after the race, and they rose about the same with MSM as with placebo.",
    "groups": [
     {
@@ -517,7 +524,7 @@
     },
     {
      "pmid": null,
-     "who": "Nakhostin-Roohi 2009, 16 untrained men, one dose, 45-minute run (university report, no DOI)",
+     "who": "Niknam 2009, 16 untrained men, one dose, 45-minute run (university thesis, no DOI)",
      "result": "none"
     }
    ]
@@ -589,7 +596,7 @@
    "grade_override": null,
    "grade_reason": "Four of 5 trials found no benefit in the blood. In the fifth, the MSM group didn't change and the placebo group got worse. All of them were small.",
    "safety_label": null,
-   "effect_number": "CRP: no difference in Toguchi 2023 (0.2 vs 0.1 mg/dL; p = 0.31), Kalman 2013 or Nakhostin-Roohi 2009. Miller 2021: lower than placebo at 16 weeks (p = 0.04), with no change inside the MSM group. IL-6 after exercise in Kalman 2013: +0.54 on MSM vs -0.58 on placebo (p = 0.006).",
+   "effect_number": "CRP: no difference in Toguchi 2023 (0.2 vs 0.1 mg/dL; p = 0.31), Kalman 2013 or Niknam 2009. Miller 2021: lower than placebo at 16 weeks (p = 0.04), with no change inside the MSM group. IL-6 after exercise in Kalman 2013: +0.54 on MSM vs -0.58 on placebo (p = 0.006).",
    "real_life": "After 12 weeks of 2 g a day, adults with mild knee pain had about the same level of CRP, a standard blood test for inflammation, as people on placebo.",
    "groups": [
     {
@@ -691,7 +698,7 @@
     },
     {
      "pmid": null,
-     "who": "Nakhostin-Roohi 2009, 16 untrained men, one dose (university report, no DOI)",
+     "who": "Niknam 2009, 16 untrained men, one dose (university thesis, no DOI)",
      "result": "none"
     },
     {
@@ -742,8 +749,21 @@
      "funding_or_coi": "A co-author worked at Bergstrom Nutrition, which makes the OptiMSM brand."
     }
    ],
-   "counter_evidence": "none found after searching: methylsulfonylmethane AND (skin OR wrinkles OR photoaging)",
-   "counter_sources": [],
+   "counter_evidence": "A 2026 review of MSM for skin is more hopeful: it calls sun-aged skin the best supported use of the pills. We still count only one trial against a placebo.",
+   "counter_sources": [
+    {
+     "pmid": null,
+     "doi": "10.1155/dth/8870221",
+     "title": "The Use of Methylsulfonylmethane‐Containing Products in Dermatology: An Evidence‐Based Systematic Review of Safety and Efficacy",
+     "first_author": "Abdul‐Rahman N",
+     "year": 2026,
+     "journal": "Dermatologic Therapy",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "The most reliable evidence supports oral MSM for photoaging",
+     "funding_or_coi": null
+    }
+   ],
    "counted_trials": [
     {
      "pmid": "32083522",
@@ -841,6 +861,18 @@
      "type": "other",
      "read": "abstract",
      "finding_quote": "Four days after discontinuation of the supplements, her angle closure and uveal effusion resolved, and her best-corrected vision recovered to 20/20 bilaterally.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26535174",
+     "doi": "10.5339/qmj.2015.6",
+     "title": "A review of drug-induced acute angle closure glaucoma for non-ophthalmologists.",
+     "first_author": "Ah-Kee EY",
+     "year": 2015,
+     "journal": "Qatar medical journal",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Typical presenting symptoms are acute onset of ocular pain, headache, blurred vision, nausea and vomiting.",
      "funding_or_coi": null
     }
    ],
@@ -1002,9 +1034,9 @@
  ],
  "safety": {
   "upper_limit": "We found no official US upper limit. Trials went up to 6 g a day for as long as 26 weeks. Norway's public health institute is more careful. In 2025 it worked out about 1.2 g a day as the highest dose it could call safe for adults, for up to 4 months. It wasn't sure either way about 1.5 to 3 g. We found no good data on years of use.",
-  "side_effects": "Mostly mild: nausea, bloating, an upset stomach, diarrhea, and now and then a headache or trouble sleeping. In one trial they were about as common on placebo. Blood tests for the liver, kidneys and blood cells were no different from placebo after 16 weeks of 6 g a day.",
-  "interactions": "No trial has tested MSM with common medicines. Be careful with blood thinners like warfarin: many joint pills pair MSM with glucosamine, and that one has been linked to bleeding. We found no bleeding case pinned on MSM by itself. Cleveland Clinic also lists ibuprofen and naproxen as possible clashes. In a lab test, MSM didn't block seven liver enzymes that break down medicines.",
-  "talk_to_clinician_first": "Ask first if you take a blood thinner, have kidney or liver disease, or have had angle-closure glaucoma. Tell your doctor or dentist you take it before a procedure. If you're pregnant or breastfeeding, skip it: it did no harm in pregnant rats, but we found no studies in pregnant women. Don't give it to kids. Norway's reviewers couldn't settle on a safe dose for anyone under 18. Get help fast for hives, a swollen face or throat, or sudden eye pain with blurry vision.",
+  "side_effects": "Mostly mild: nausea, bloating, an upset stomach, diarrhea, and now and then a headache or trouble sleeping. In one trial, side effects were about as common on placebo. Skin rashes and allergic reactions have been reported too. Blood tests for the liver, kidneys and blood cells were no different from placebo after 16 weeks of 6 g a day.",
+  "interactions": "Be careful with blood thinners like warfarin: many joint pills pair MSM with glucosamine, and that one has been linked to bleeding. We found no warfarin case pinned on MSM by itself, but that doesn't prove it's safe. One woman had bleeding ulcers in her small intestine while taking glucosamine with MSM, and her symptoms cleared up after she stopped. It was a mix, so we can't say MSM was the cause. In a trial of 100 people with back pain, everyone took naproxen, and side effects were as common with MSM as with placebo. But people who'd had ulcers or bleeding were kept out of it. In a lab test, MSM didn't block seven liver enzymes that break down medicines.",
+  "talk_to_clinician_first": "Ask first if you take a blood thinner, have kidney or liver disease, or have had angle-closure glaucoma. If you have surgery coming up, tell your care team you take it. If you're pregnant or breastfeeding, skip it: it did no harm in pregnant rats, but we found no studies in pregnant women. Don't give it to kids. Norway's reviewers couldn't settle on a safe dose for anyone under 18. Get help fast for hives, a swollen face or throat, or sudden eye pain with blurry vision.",
   "sources": [
    {
     "pmid": "31331587",
@@ -1067,6 +1099,30 @@
     "funding_or_coi": null
    },
    {
+    "pmid": "19474240",
+    "doi": "10.1093/ecam/nep045",
+    "title": "Meta-Analysis of the Related Nutritional Supplements Dimethyl Sulfoxide and Methylsulfonylmethane in the Treatment of Osteoarthritis of the Knee",
+    "first_author": "Brien S",
+    "year": 2011,
+    "journal": "Evidence-based complementary and alternative medicine : eCAM",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "Only minor adverse effects are associated with MSM administration in humans and include allergy, GI upsets and skin rashes",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42941743",
+    "doi": "10.3390/ijms27208967",
+    "title": "Methylsulfonylmethane as a Bioactive Nutraceutical: Molecular Mechanisms, Clinical Evidence, Combination Therapy, Dosing, and Safety.",
+    "first_author": "Yoon Y",
+    "year": 2026,
+    "journal": "International journal of molecular sciences",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "This absence of identified evidence should not be interpreted as proof that an interaction is impossible.",
+    "funding_or_coi": null
+   },
+   {
     "pmid": "24240884",
     "doi": "10.1097/IJG.0000000000000027",
     "title": "Methyl-sulfonyl-methane (MSM)-induced acute angle closure.",
@@ -1076,6 +1132,18 @@
     "type": "other",
     "read": "abstract",
     "finding_quote": "Four days after discontinuation of the supplements, her angle closure and uveal effusion resolved, and her best-corrected vision recovered to 20/20 bilaterally.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "26535174",
+    "doi": "10.5339/qmj.2015.6",
+    "title": "A review of drug-induced acute angle closure glaucoma for non-ophthalmologists.",
+    "first_author": "Ah-Kee EY",
+    "year": 2015,
+    "journal": "Qatar medical journal",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Typical presenting symptoms are acute onset of ocular pain, headache, blurred vision, nausea and vomiting.",
     "funding_or_coi": null
    }
   ]
@@ -1131,7 +1199,7 @@
   },
   {
    "claim": "It grows thicker hair and stronger nails",
-   "reality": "We found no placebo trial of MSM pills for hair or nails. The study sellers point to gave MSM to all 63 people in it, and the maker's head of research helped write it. Without a placebo group, you can't tell what the MSM did.",
+   "reality": "We found no placebo trial of MSM by itself for hair or nails. Without a placebo group, you can't tell what the MSM did and what would have happened anyway.",
    "sources": []
   },
   {
@@ -1196,14 +1264,15 @@
  "unsure": [
   "Back pain trial NCT02268305 (Crawford, 100 people, 6 g/day): pain results are posted on ClinicalTrials.gov but the site was blocked here, so the result is unread. Read it before adding a Back Pain row.",
   "SAFETY: Norway's 1.2 g/day figure (FHI 2025, hdl.handle.net/11250/5565877, no DOI) is below the dose most trials used. The page gives both. It was read as an abstract only.",
-  "SAFETY: Blood thinner and NSAID caution comes from Cleveland Clinic's MSM page, seen through a search summary, not opened. Yoon 2026 found no warfarin case clearly due to MSM alone.",
-  "FDA eye drop warning, August 22, 2023, opened at fda.gov/drugs/drug-alerts-and-statements (no DOI, so not in a source list). Emergency eye signs are from the National Eye Institute's glaucoma pages, seen through a search summary.",
-  "Hair and nail study (Muizzuddin and Benjamin 2019, Natural Medicine Journal) was seen through search summaries only; the site is blocked and no DOI was found. That it had no placebo comes from its 1 g vs 3 g design.",
+  "SAFETY: The bleeding ulcer case (Zuluaga Arbeláez 2011, Colombia, redalyc.org/articulo.oa?id=337731603009) was read as an abstract. The naproxen trial is the registry record NCT02268305: side effects in 2 of 50 people in each group, none serious. Neither has a DOI, so they aren't in a source list.",
+  "SAFETY: The Danish food agency's 0.2 g/day figure (October 2025) was seen only in a search extract; the site was blocked. It is not on the page. If it holds, it is far below Norway's 1.2 g.",
+  "FDA pages opened but without a DOI, so not in a source list: the eye drop warning of August 22, 2023 (fda.gov/drugs/drug-alerts-and-statements), allergic reaction signs (Food Allergies page) and telling your care team before surgery (Mixing Medications and Dietary Supplements page).",
+  "Hair and nails: a 2019 company study in Natural Medicine Journal could not be opened or found in PubMed or OpenAlex, so the page doesn't mention it.",
   "Melcher 2017 and van der Merwe 2016 look like the same 40 men (same lab, dose and exercise). They measure different things, so no row counts them twice.",
   "Melcher 2017 was read as the abstract shown by web search. Summaries differ on whether faster strength recovery was significant; the wording quoted says it wasn't.",
-  "Eda 2021: dose and blinding not stated in the abstract, and the control group took no placebo. Leaving it out gives 3 of 6 and still a C.",
-  "Pagonis 2014 and Kalman 2013 were read as abstracts only. Nakhostin-Roohi 2009 is a university report without a DOI (repository.uma.ac.ir), read as an abstract.",
-  "Kim 2006 point differences (14.6 pain, 15.7 function) are taken from the discussion in Debbi 2011, not from Kim's own abstract.",
+  "Eda 2021 (10.18203/2320-6012.ijrms20215059) is not counted: its abstract says 120 people were divided equally into four groups, never at random, and there was no placebo. The full text is blocked and no registration was found. If it proves to be randomized, Joint Pain becomes 4 of 7 and stays C.",
+  "Pagonis 2014 and Kalman 2013 were read as abstracts only. Niknam 2009 is a university thesis without a DOI (repository.uma.ac.ir), read as an abstract. PMID 24523764 (Nakhostin-Roohi 2013) looks like the same 16 men, but it doesn't report CRP or LDH, so it isn't given as the link.",
+  "Kim 2006 gaps from placebo (7.3 pain, 6.9 function) come from the tables in Brien 2011, not from Kim's own abstract. The 6.9 is 15.7 minus 8.8. Debbi 2011 calls 14.6 and 15.7 the gap from placebo, but those are the changes inside the MSM group.",
   "Anthonavage 2015 (Natural Medicine Journal) is treated as the same trial as part 1 of Muizzuddin 2022: same company, 20 people, 3 g, 16 weeks. The overlap isn't stated."
  ],
  "search_log": [

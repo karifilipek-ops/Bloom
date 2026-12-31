@@ -3,7 +3,7 @@
  "name": "Lemon Balm",
  "updated": "2026-12-31",
  "rubric": "1.4",
- "status": "draft",
+ "status": "reviewed",
  "one_liner": "A calming herb that may ease anxiety and help you feel you slept better, mostly if you're already stressed or unwell. The trials are small and weak.",
  "rows": [
   {
@@ -191,6 +191,18 @@
      "read": "full_text",
      "finding_quote": "Conversely at 1 h the 0.6 g lemon balm/artificial sweetener was associated with greater state anxiety.",
      "funding_or_coi": "Three authors work for the companies that make the products tested"
+    },
+    {
+     "pmid": null,
+     "doi": "10.22034/jiitm/16.2.5",
+     "title": "A comparative study of the effect of rose essential oil and lemon balm tea on stress reduction among gynecology residents",
+     "first_author": "Fatali S",
+     "year": 2025,
+     "journal": "J Islam Iran Tradit Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "neither lemon balm infusion nor aromatherapy with rose essential oil produced a satisfactory effect on reducing stress among obstetrics and gynecology residents",
+     "funding_or_coi": null
     }
    ]
   },
@@ -200,7 +212,7 @@
    "type": "benefit",
    "applies_to": null,
    "effect": "mixed",
-   "direction": "improves",
+   "direction": "neutral",
    "studies": 6,
    "studies_basis": "Counted by hand: randomized trials that gave lemon balm alone by mouth and compared a stress score, or calmness during a stress test, with a control group (placebo, ordinary tea, usual care or advice). 3 beat placebo and 3 found no difference. Trials that compared lemon balm only with another active treatment, blends and aromatherapy are left out.",
    "counted_trials": [
@@ -332,6 +344,18 @@
      "read": "full_text",
      "finding_quote": "No other mood effects were significant.",
      "funding_or_coi": "Three authors work for the companies that make the products tested"
+    },
+    {
+     "pmid": null,
+     "doi": "10.22034/jiitm/16.2.5",
+     "title": "A comparative study of the effect of rose essential oil and lemon balm tea on stress reduction among gynecology residents",
+     "first_author": "Fatali S",
+     "year": 2025,
+     "journal": "J Islam Iran Tradit Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No statistically significant difference was observed within either group before and after the intervention.",
+     "funding_or_coi": null
     }
    ]
   },
@@ -995,7 +1019,7 @@
    "grade_reason": "The trials point different ways. Two small ones found people less alert after 600 or 900 mg, one found them more alert after 300 mg in yogurt, and three found no difference, including the largest.",
    "safety_label": null,
    "effect_number": "No pooled number. Less alert in 2 trials, at 600 and 900 mg; no difference at 300 mg in the largest trial (106 people)",
-   "real_life": "At around 300 mg you probably won't notice a change. At 600 mg or more, some people may feel slower or sleepier, so try it at home before you drive on it.",
+   "real_life": "At around 300 mg you probably won't notice a change. At 600 mg or more, some people may feel less alert, so try it at home before you drive on it.",
    "groups": [
     {
      "group": "Single doses of 600 to 900 mg",
@@ -2087,7 +2111,7 @@
    "quality": "serious_concerns",
    "grade": "Unclear",
    "grade_override": null,
-   "grade_reason": "Laboratory work suggests lemon balm extracts can interfere with the signal that drives the thyroid, and three case reports describe thyroid levels shifting in people using products that included it. We found no controlled trial of lemon balm alone.",
+   "grade_reason": "Laboratory work suggests lemon balm extracts can interfere with the signal that drives the thyroid, and case reports of three people describe thyroid levels shifting while they used it with other things. We found no controlled trial of lemon balm alone.",
    "safety_label": "Thyroid effect not tested",
    "effect_number": "Not measured in a controlled trial of lemon balm alone",
    "real_life": "If you have a thyroid condition or take levothyroxine, ask your doctor before using lemon balm regularly.",
@@ -2351,7 +2375,7 @@
  ],
  "safety": {
   "upper_limit": "We didn't find an official upper limit. Trials have used 3000 mg of leaf a day for 8 weeks, and an extract providing 500 mg of rosmarinic acid a day for 96 weeks. A 2024 review says the effects of more than 5000 mg a day are unclear.",
-  "side_effects": "Side effects in trials were mostly mild: upset stomach, indigestion, bloating, nausea and a bigger appetite. In a small Alzheimer's trial, vomiting was more common than on placebo (3 people against 1), and wheezing and stomach pain came up only on lemon balm (2 people each). Some people feel less alert or drowsy, mainly at 600 mg or more.",
+  "side_effects": "Side effects in trials were mostly mild: upset stomach, indigestion, bloating, nausea and a bigger appetite. In a small Alzheimer's trial, vomiting was more common than on placebo (3 people against 1), and wheezing and stomach pain came up only on lemon balm (2 people each). Some people feel less alert or more tired, mainly at 600 mg or more.",
   "interactions": "It can be calming, so it may add to the effect of sleeping pills, other sedatives and alcohol. If you take blood pressure or diabetes medicine, watch your readings when you start. If you take thyroid medicine, ask your doctor first, because lab work suggests extracts can interfere with the signal that drives the thyroid. One case report describes a man who had restlessness, tremor and sweating after he stopped drinking lemon balm tea, which he had built up to four cups a day.",
   "talk_to_clinician_first": "Skip it if you're pregnant or breastfeeding, or for a child under 12: European guidance doesn't recommend it because there isn't enough safety data. Don't take it if you're allergic to it. Ask your doctor first if you have a thyroid, liver or kidney condition, or take sedatives, sleeping pills, or blood pressure or diabetes medicine. Don't drive or use machinery if it makes you less alert.",
   "sources": [

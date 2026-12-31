@@ -169,5 +169,96 @@
   "clarity": 8,
   "organization": 8,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Opened Brien 2011 in full: pain fell 14.6 on MSM and 7.3 on placebo, a gap of 7.3 (0.2 to 14.4). The page now says 'about 7 to 12 points better' and lists Brien 2011 as a source. The effect word 'small' still holds.",
+   "evidence_pmids": [
+    "19474240",
+    "21708034"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Kim's gap is now 6.9 points (15.7 minus 8.8) and the page says 'about 7 to 15 points easier'. 'Small' still holds. The other trials' numbers on the page are gaps from placebo or show both groups.",
+   "evidence_pmids": [
+    "19474240",
+    "21708034"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Opened the NCT02268305 record: all 100 people took naproxen, with side effects in 2 of 50 per group. The untrue line and the Cleveland Clinic line are gone. The page also says people with past ulcers or bleeding were kept out of that trial.",
+   "evidence_pmids": [
+    "31331587",
+    "42941743"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Re-read the abstract and searched for a registration: nothing says people were assigned at random, and there was no placebo. Eda 2021 is out: 6 trials, 3 better, 2 split, 1 no difference. Still a C.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Opened the case summary and added it, saying it was glucosamine with MSM, so we can't say MSM was the cause. It has no DOI, so it is listed in unsure.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "The 63-person hair study is off the page. What stays is that we found no placebo trial of MSM by itself for hair or nails.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Added the 2026 skin review as counter-evidence, with why the count is still one placebo trial. Still a D.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F8",
+   "action": "partly",
+   "what": "Renamed to Niknam 2009 (thesis) in both rows. PMID 24523764 is not given as its link: it looks like the same 16 men but reports oxidative stress markers, not the CRP and LDH these rows count.",
+   "evidence_pmids": [
+    "24523764"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Added skin rashes and allergic reactions, sourced to Brien 2011.",
+   "evidence_pmids": [
+    "19474240"
+   ]
+  },
+  {
+   "id": "Joint Pain",
+   "action": "fixed",
+   "what": "Accepted the count of 6. Same grade, C, and same effect, small.",
+   "evidence_pmids": [
+    "17516722",
+    "16309928",
+    "21708034",
+    "37447322",
+    "29214616"
+   ]
+  },
+  {
+   "id": "Muscle Damage",
+   "action": "disputed",
+   "what": "Kept 4 trials and 'none'. The fourth is the 2009 thesis, which found no difference in LDH; the reviewer opened it and agreed.",
+   "evidence_pmids": [
+    "22525653",
+    "28736511",
+    "40757568"
+   ]
+  }
+ ]
 }

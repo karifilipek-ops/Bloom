@@ -250,5 +250,145 @@
   "clarity": 9,
   "organization": 9,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "All the alertness trials were opened again: 2 worse (600 and 900 mg extract), 1 split, 3 no different, including the largest and Kennedy 2003, which neither the draft nor the review had counted. Now mixed, neutral, C, 6 trials, and the one-liner, myth and summary no longer say it dulls people.",
+   "evidence_pmids": [
+    "12062586",
+    "15272110",
+    "12888775",
+    "25360512",
+    "41782777",
+    "39458539"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "The number that fits is the end-of-trial gap between groups: 0.39 fewer a week (95% CI 6.49 fewer to 5.71 more), rank test P=0.01. P=0.0001 was a before-to-after result. Effect is now small.",
+   "evidence_pmids": [
+    "25680840",
+    "43092965"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "One rule for the whole page: any randomized trial with a real control group (placebo, ordinary drink, usual care or advice) counts; comparisons only with another active treatment don't. Heart Rhythm is 2 trials with the open-label one marked, and Rafieian-Kopaei 2018 now counts in Sleep. The mefenamic acid trial (Safdari 2016) stays out because its only comparison was a painkiller, and the row says so.",
+   "evidence_pmids": [
+    "34309987",
+    "25680840"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "partly",
+   "what": "The 2021 review is cited in both rows and the counter-evidence line is narrowed. Disputed: Mirabi 2017 and 2018 do look like one group, since both full texts give 620 screened, 304 with pain, 110 enrolled, 100 analyzed and identical ages. Akbarzadeh 2015 also does report a between-group test. The 7 pooled reports include a blend, active comparisons and overlapping reports, so PMS stays at 2 trials.",
+   "evidence_pmids": [
+    "29844788",
+    "31011354",
+    "26339667"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "The insomnia score from the crossover trial (6.8 against 9.7) now leads. The 3.1 point Pittsburgh gap is labeled unadjusted, with groups that slept differently at the start, and the 'change people notice' line is gone. Effect is now small.",
+   "evidence_pmids": [
+    "39683592",
+    "37927585",
+    "37131158",
+    "43092965"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "The converted 5 to 8 mmHg range and the 8 point before-to-after fall are gone. The row gives two pooled results, 0.89 mmHg and 0.56 standard deviations lower. The 15 point first-half gap in the crossover trial is shown with its high risk of bias.",
+   "evidence_pmids": [
+    "32614129",
+    "41101745",
+    "34766389",
+    "43092965"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Liao 2021 (DOI 10.12691/jfnr-9-7-5; 4 trials, 244 people) is cited or used in LDL, glucose, blood pressure and triglycerides. The LDL and HbA1c statements now give its figures.",
+   "evidence_pmids": [
+    "38575930",
+    "32614129"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "The 2012 record could only be seen as a title, so its details are off the page and it is only in the internal notes. A 2011 case report of a lavender and lemon balm tea (DOI 10.5262/tndt.2011.1002.15) was opened and is cited instead.",
+   "evidence_pmids": [
+    "38381912"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Period Pain is now small: 2.0 against 3.0 out of 10 in the second cycle and 2.8 against 3.5 in the first.",
+   "evidence_pmids": [
+    "29844788"
+   ]
+  },
+  {
+   "id": "Anxiety",
+   "action": "disputed",
+   "what": "Stays C. 13 trials (8 better, 1 split, 4 no different), serious bias concerns and low consistency give a C, and the reviewer accepts it.",
+   "evidence_pmids": [
+    "34449930",
+    "25360512",
+    "41782777"
+   ]
+  },
+  {
+   "id": "Sleep Quality",
+   "action": "disputed",
+   "what": "Stays C. 10 trials (8 better, 2 no different), but serious bias concerns cap it at C, and the reviewer accepts it.",
+   "evidence_pmids": [
+    "39683592",
+    "37927585",
+    "37131158"
+   ]
+  },
+  {
+   "id": "Alertness",
+   "action": "fixed",
+   "what": "F to C, mixed. See F1.",
+   "evidence_pmids": [
+    "12062586",
+    "15272110",
+    "12888775",
+    "25360512",
+    "41782777"
+   ]
+  },
+  {
+   "id": "PMS Symptoms",
+   "action": "disputed",
+   "what": "Stays C. Only 2 separate placebo trials of lemon balm alone could be confirmed, and fewer than 4 is a C. The reviewer accepts it.",
+   "evidence_pmids": [
+    "26339667"
+   ]
+  },
+  {
+   "id": "Blood Glucose",
+   "action": "disputed",
+   "what": "Stays D: both pooled analyses found no clear change in fasting sugar and half of the trials found nothing. The HbA1c drop in one of them is now stated.",
+   "evidence_pmids": [
+    "32614129",
+    "30548118",
+    "37131158"
+   ]
+  }
+ ]
 }

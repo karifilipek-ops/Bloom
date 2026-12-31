@@ -1,0 +1,104 @@
+{
+ "slug": "peppermint-oil",
+ "reviewed": "2026-12-31",
+ "blind_grades": [
+  {
+   "claim": "IBS Symptoms",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small-to-moderate benefit; very low certainty, big trials null",
+   "my_studies": "about 10",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Abdominal Pain",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small benefit; very low certainty",
+   "my_studies": "about 10",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Bloating",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed/small",
+   "my_studies": "4",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Indigestion",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too little research on peppermint alone",
+   "my_studies": "0-1",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Nausea",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small, few usable oral trials, poor blinding",
+   "my_studies": "3-4",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Endurance",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed (one time-to-exhaustion win, others none)",
+   "my_studies": "3-4",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "moderate benefit, few trials",
+   "my_studies": "2-3",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Period Pain",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small, few trials, mostly leaf or extract",
+   "my_studies": "2",
+   "why_if_different": ""
+  },
+  {
+   "claim": "PMS Symptoms",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "moderate, one trial, unequal at the start",
+   "my_studies": "1",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Cognition",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too little research, one single-dose trial",
+   "my_studies": "1",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Liver Injury",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "rare case reports",
+   "my_studies": "0",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Allergic Reactions",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "rare case reports",
+   "my_studies": "0",
+   "why_if_different": ""
+  }
+ ],
+ "findings": [],
+ "examine": []
+}

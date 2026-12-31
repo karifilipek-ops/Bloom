@@ -239,5 +239,145 @@
   "clarity": 9,
   "organization": 9,
   "ready": false
- }
+ },
+ "resolutions": [
+  {
+   "id": "f1",
+   "action": "fixed",
+   "what": "Interactions now names insulin, sulfonylureas and meglitinides, and tells people on acarbose to treat a low with plain glucose. Miglitol added: its label couldn't be opened, so it rests on the drug class and a trial where it blunted the rise from a table sugar drink.",
+   "evidence_pmids": [
+    "35029593",
+    "41358894",
+    "3286212",
+    "1884880"
+   ]
+  },
+  {
+   "id": "f2",
+   "action": "fixed",
+   "what": "Added diabetes in pregnancy, a line that no studies of these products for exercise in pregnancy were found, and gels and chews for toddlers (choking, no added sugar before age 2).",
+   "evidence_pmids": [
+    "41358885",
+    "20176668",
+    "27550974"
+   ]
+  },
+  {
+   "id": "f3",
+   "action": "fixed",
+   "what": "All 17 trials checked and added. A second aimed search found more, so the count is now 94: 26 benefit, 4 split, 64 none, shown as 94+. That is 68% null, past two thirds. It stays mixed and C because the 136-study review reports a clear pooled drop in felt effort; its size couldn't be opened.",
+   "evidence_pmids": [
+    "37449467",
+    "41262729",
+    "11083133",
+    "1299501",
+    "19924010",
+    "40727690",
+    "35045098"
+   ]
+  },
+  {
+   "id": "f4",
+   "action": "fixed",
+   "what": "The 10% and 50 g line and its source are gone. The page now cites the January 2026 guidelines for limiting added sugar at each meal, with no gram figure.",
+   "evidence_pmids": [
+    "42885610",
+    "41887332"
+   ]
+  },
+  {
+   "id": "f5",
+   "action": "fixed",
+   "what": "Effect set to small, B kept. The grade reason now says it works best for efforts of 1 to 4 hours.",
+   "evidence_pmids": [
+    "34959776",
+    "21411610"
+   ]
+  },
+  {
+   "id": "f6",
+   "action": "partly",
+   "what": "Added, but with 15 studies, not 21: the endurance result (g 0.45) rests on 15 of the 21, with low certainty and a prediction interval that crosses zero. The page says the authors call the evidence weak.",
+   "evidence_pmids": [
+    "42884651",
+    "42105255"
+   ]
+  },
+  {
+   "id": "f7",
+   "action": "fixed",
+   "what": "Both trials added, Baker 2015 read in full and its tally shown, with the authors' Gatorade jobs noted. Eight more trials found, so the count is 53: 14 benefit, 6 split, 33 none, shown as 53+. 62% null, so C holds narrowly.",
+   "evidence_pmids": [
+    "25884315",
+    "15142030",
+    "26184303",
+    "17693688",
+    "23702257",
+    "17596779",
+    "22616569",
+    "21801118",
+    "25029675",
+    "22107883",
+    "41618893"
+   ]
+  },
+  {
+   "id": "f8",
+   "action": "fixed",
+   "what": "Bird 2013 and Aoki confirmed in King 2022 and added: 27 trials, 8 benefit, 3 split, 16 none. C holds.",
+   "evidence_pmids": [
+    "35809162"
+   ]
+  },
+  {
+   "id": "f9",
+   "action": "fixed",
+   "what": "Now says none of the 3 comparisons that matched calories favored carbs, as the review states.",
+   "evidence_pmids": [
+    "35215506"
+   ]
+  },
+  {
+   "id": "f10",
+   "action": "fixed",
+   "what": "Added to the Endurance counter-evidence.",
+   "evidence_pmids": [
+    "21846165"
+   ]
+  },
+  {
+   "id": "f11",
+   "action": "fixed",
+   "what": "The dose note now covers insulin, diabetes pills and any kind of diabetes.",
+   "evidence_pmids": [
+    "35029593"
+   ]
+  },
+  {
+   "id": "f12",
+   "action": "fixed",
+   "what": "Added to how both rows were counted: some of the drinks also had electrolytes.",
+   "evidence_pmids": [
+    "17986904",
+    "16960527"
+   ]
+  },
+  {
+   "id": "Endurance",
+   "action": "fixed",
+   "what": "Same letter (B). Effect word changed from moderate to small.",
+   "evidence_pmids": [
+    "34959776",
+    "21411610"
+   ]
+  },
+  {
+   "id": "Sprint Performance",
+   "action": "disputed",
+   "what": "Kept at C, which the reviewer accepted. 33 of 53 trials (62%) found nothing, short of two thirds, and 14 found a benefit, so mixed fits better than none.",
+   "evidence_pmids": [
+    "26184303"
+   ]
+  }
+ ]
 }

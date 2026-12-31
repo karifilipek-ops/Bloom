@@ -1581,19 +1581,23 @@
    "direction": "improves",
    "studies": 22,
    "studies_basis": "A 2022 review of 22 placebo-controlled trials lasting at least 4 days.",
-   "participants": null,
+   "participants": 825,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "Three reviews agree that it lowers blood pressure, by 4 to 6 points on the top number. It stays a B because the results vary a lot, the drop is smaller when people wear a monitor all day, and it's unclear how long it lasts.",
+   "grade_reason": "Three reviews agree that it lowers blood pressure, by 4 to 6 points on the top number. It stays a B because the results vary a lot, the drop is smaller when people wear a monitor all day, and the largest review rated its own evidence as low certainty.",
    "safety_label": null,
-   "effect_number": "Top number -6.4 mmHg (95% CI -8.7 to -4.1), bottom number -2.6 (-3.9 to -1.4), 22 trials. Measured over 24 hours: -4.2 (-5.9 to -2.6), 5 trials, 202 people.",
-   "real_life": "Something like 130 going to 125 within the first few weeks of daily use.",
+   "effect_number": "Top number -6.4 mmHg (95% CI -8.7 to -4.1), bottom number -2.6 (-3.9 to -1.4), 22 trials, 825 people. Measured over 24 hours: -4.2 (-5.9 to -2.6), 5 trials, 202 people.",
+   "real_life": "Something like 130 going to 125 after a few weeks of daily use.",
    "groups": [
     {
      "group": "Measured all day with a monitor",
      "finding": "The top number fell by about 4 points across 5 trials with 202 people."
+    },
+    {
+     "group": "Longer trials",
+     "finding": "In trials that ran past 24 days, the top number fell about 5 points, against 9 in shorter ones. That gap could be chance."
     },
     {
      "group": "Normal or high blood pressure",
@@ -1605,12 +1609,12 @@
     },
     {
      "group": "Dose",
-     "finding": "At least 4 g a day seemed to be needed. Going above 9 g a day didn't clearly help."
+     "finding": "At least 4 g a day seemed to be needed. More isn't better: above 9 g a day, the trials together showed no clear drop."
     }
    ],
    "dose": "4 to 24 g a day",
    "duration": "4 days to several months",
-   "plain_english": "This is the best-supported reason to take arginine. Taken every day, it brings blood pressure down a little. It isn't clear how well the drop holds up over months. It doesn't replace blood pressure medicine.",
+   "plain_english": "This is the best-supported reason to take arginine. Taken every day, it brings blood pressure down a little. It still showed in trials that ran longer than 3 or 4 weeks, but only a few went past 3 months. It doesn't replace blood pressure medicine.",
    "sources": [
     {
      "pmid": "34967840",
@@ -1620,7 +1624,7 @@
      "year": 2022,
      "journal": "Advances in nutrition (Bethesda, Md.)",
      "type": "meta-analysis",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "significant decreases in SBP (WMD = -6.40 mmHg; 95% CI: -8.74, -4.05; P < 0.001) and DBP (WMD = -2.64 mmHg; 95% CI: -3.94, -1.40; P < 0.001)",
      "funding_or_coi": null
     },
@@ -1649,7 +1653,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The 2022 review contradicts itself on whether the drop holds past 24 days or in people with obesity: one line says yes, the next says there was no clear change. In one 4-week trial only the 12 g dose lowered blood pressure, not 6 g. In resistance-trained men a dose before lifting changed nothing, and a 2026 review found no clear drop in the top number after a single workout.",
+   "counter_evidence": "The 2022 review's authors say arginine stops working after 24 days, but their own table shows a clear drop of about 5 points in the longer trials. In people with obesity the drop was borderline. In one 4-week trial only the 12 g dose lowered blood pressure, not 6 g. In resistance-trained men a dose before lifting changed nothing, and a 2026 review found no clear drop in the top number after a single workout.",
    "counter_sources": [
     {
      "pmid": "34967840",
@@ -1659,8 +1663,8 @@
      "year": 2022,
      "journal": "Advances in nutrition (Bethesda, Md.)",
      "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "No significant changes were observed with dosages >9 g/d, trial duration >24 d, or in obese individuals.",
+     "read": "full_text",
+     "finding_quote": "daily oral l-arginine becomes ineffective in decreasing BP after 24 d of supplementation",
      "funding_or_coi": null
     },
     {
@@ -1764,11 +1768,11 @@
    "groups": [
     {
      "group": "Arginine on its own",
-     "finding": "Five placebo trials. The three that found better erections used 5 to 6 g a day for 2 to 3 months. In a fourth, 9 of 29 men on 5 g felt better, against 2 of 17 on placebo, but nothing the doctors measured had changed. The fifth gave just 1.5 g a day for 17 days, and it did nothing."
+     "finding": "Five placebo trials. The three that found better erections used 5 to 6 g a day for 1 to 3 months, and two of them were in men with diabetes. In a fourth, 9 of 29 men on 5 g felt better, against 2 of 17 on placebo, but nothing the doctors measured had changed. The fifth gave just 1.5 g a day for 17 days, and it did nothing."
     },
     {
      "group": "Added to Cialis or Viagra",
-     "finding": "Men who took 2.5 to 5 g a day with the drug did a little better than men on the drug alone. In the largest trial, with 100 men in each group, scores reached 22 out of 30 with both and 21 with Cialis alone. Nobody was blinded in that one."
+     "finding": "Men who took 2.5 to 5 g a day with the drug did a little better than men on the drug alone. In the largest trial, with 100 men in each group, scores reached 22 out of 30 with both and 21 with Cialis alone. Nobody was blinded in that one. In the Viagra trial the gap was borderline, 19.8 points against 18.5 on a shorter version of the score."
     },
     {
      "group": "Against erection drugs",
@@ -1781,7 +1785,7 @@
    ],
    "dose": "1.5 to 6 g a day",
    "duration": "17 days to 3 months",
-   "plain_english": "On its own, arginine helped men with erection problems in 3 of 5 placebo trials, and those three used 5 to 6 g every day for months. In three more trials it added a little to Cialis or Viagra. It's weaker than those drugs. Erection problems can be an early sign of heart disease or diabetes, so see a doctor before treating them yourself, and don't add it to other medicine without asking.",
+   "plain_english": "On its own, arginine helped men with erection problems in 3 of 5 placebo trials, and those three used 5 to 6 g every day for 1 to 3 months. In three more trials it added a little to Cialis or Viagra. It's weaker than those drugs. Erection problems can be an early sign of heart disease or diabetes, so see a doctor before treating them yourself, and don't add it to other medicine without asking.",
    "sources": [
     {
      "pmid": "34973154",
@@ -2592,9 +2596,9 @@
      "year": 2022,
      "journal": "The Journal of pharmacology and experimental therapeutics",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "we observed a significant improvement in the BRPE in patients treated with L-arginine but not in the placebo group",
-     "funding_or_coi": null
+     "funding_or_coi": "The arginine and placebo came from Farmaceutici Damor, a drug company, which the authors say had no role in the study."
     }
    ]
   },
@@ -2606,7 +2610,7 @@
    "effect": "mixed",
    "direction": "worsens",
    "studies": 3,
-   "studies_basis": "Counted by hand: the three placebo-controlled trials we found that gave arginine by mouth for weeks or months after a heart attack. A 3-day trial of 22 people is left out. One (153 people) was stopped early because of deaths. One (792 people) found no clear difference in heart problems. One (110 finished) found better walking, and its summary doesn't mention deaths.",
+   "studies_basis": "Counted by hand: the three placebo-controlled trials we found that gave arginine by mouth for weeks or months after a heart attack. A 3-day trial of 22 people is left out. One (153 people) was stopped early because of deaths. One (792 people) found no clear difference in heart problems. One (110 finished) found better walking and reported no serious side effects.",
    "counted_trials": [
     {
      "pmid": "16391217",
@@ -2644,7 +2648,7 @@
     },
     {
      "group": "3 weeks at 3.3 g a day, 110 people",
-     "finding": "These people were in rehab after a heart attack. Those on arginine walked farther in 6 minutes than those on placebo. That's too short to show it's safe."
+     "finding": "These people were in rehab after a heart attack. Those on arginine walked farther in 6 minutes than those on placebo. No serious side effects were reported, but that's too short and too small to show it's safe."
     },
     {
      "group": "Narrowed leg arteries",
@@ -2687,9 +2691,9 @@
      "year": 2022,
      "journal": "The Journal of pharmacology and experimental therapeutics",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "The 6MWT distance increased significantly in the L-arginine group compared with both baseline and placebo ( P < 0.0001).",
-     "funding_or_coi": null
+     "funding_or_coi": "The arginine and placebo came from Farmaceutici Damor, a drug company, which the authors say had no role in the study."
     },
     {
      "pmid": "17592080",
@@ -2847,7 +2851,7 @@
  ],
  "dosing": {
   "typical": "For blood pressure: 4 to 9 g a day, split into 2 or 3 doses. For erections, the trials of arginine on its own that worked used 5 to 6 g a day. For the gym, no dose is proven to add reps or strength. Trials mostly used about 6 g before training.",
-  "timing": "For blood pressure or erections, take it every day. Give erections 2 to 3 months. Blood pressure trials found a drop within the first few weeks, and it isn't clear it lasts. Before exercise, trials gave it 1 to 1.5 hours ahead.",
+  "timing": "For blood pressure or erections, take it every day. Give erections 1 to 3 months. Blood pressure fell within the first few weeks and was still lower in longer trials. Before exercise, trials gave it 1 to 1.5 hours ahead.",
   "with_food": "We found no trial that compared taking it with and without food. Keep each dose under about 9 g, because bigger single doses are what usually cause diarrhea.",
   "sources": [
    {
@@ -2858,7 +2862,7 @@
     "year": 2022,
     "journal": "Advances in nutrition (Bethesda, Md.)",
     "type": "meta-analysis",
-    "read": "abstract",
+    "read": "full_text",
     "finding_quote": "the effective dosage of l-arginine supplementation was detected to be ≥4 g/d for SBP (P = 0.034), independent of trial duration",
     "funding_or_coi": null
    },
@@ -3411,7 +3415,7 @@
   },
   {
    "claim": "It's natural Viagra",
-   "reality": "On its own it may help mild problems at 5 to 6 g a day over 2 to 3 months. Those trials used it daily, not as something to take right before sex, and drugs like Cialis beat it when the two were compared.",
+   "reality": "On its own it may help mild problems at 5 to 6 g a day over 1 to 3 months. Those trials used it daily, not as something to take right before sex, and drugs like Cialis beat it when the two were compared.",
    "sources": [
     {
      "pmid": "33587304",
@@ -3486,12 +3490,12 @@
  "unsure": [
   "SAFETY: herpes. Two case reports of repeat eye shingles (LoBue 2019, 46.5 g a day; LoBue 2020, over 40 g a day plus anabolic steroids) are two different men (aged 39 and 34) from one group. LoBue 2020 also says lab results conflict. No trial of arginine and cold sores or genital herpes found in PubMed or Europe PMC. The page says so and advises care.",
   "SAFETY: nitrates. Three small trials found: Stokes 2003 (isosorbide mononitrate, bigger drop in systolic pressure when no ACE inhibitor or ARB was taken), Kernohan 2005 (arginine glutamate plus yohimbine with nitroglycerin by vein, no clear extra drop) and Parker 2002 (patches in angina, blood pressure not given in the abstract). None settles safety; the warning stays.",
-  "SAFETY: heart attack. Sun 2009 pooled VINTAGE MI and ARAMI and found no clear difference (RR 0.93, 0.74 to 1.17), which hides the 6 against 0 deaths in VINTAGE MI because ARAMI's combined end point is far bigger. Mone 2022 is counted for its walking test; the full paper couldn't be opened, so deaths and side effects in it are unknown. Ceremuzynski 1997 (22 people with angina and a healed heart attack, 3 days, exercised longer) and Tripathi 2009 (20 people, 15 days, no placebo) are left out.",
+  "SAFETY: heart attack. Sun 2009 pooled VINTAGE MI and ARAMI and found no clear difference (RR 0.93, 0.74 to 1.17), which hides the 6 against 0 deaths in VINTAGE MI because ARAMI's combined end point is far bigger. Mone 2022, read in full: 'No serious adverse events were reported'; deaths, milder side effects and dropouts are not given. Ceremuzynski 1997 (22 people with angina and a healed heart attack, 3 days, exercised longer) and Tripathi 2009 (20 people, 15 days, no placebo) are left out.",
   "Endurance could be called mixed: Rezaei 2021 found +0.11 L/min VO2max from five arginine-alone trials, and Viribay 2020 SMD 0.84. Trexler 2025 showed Viribay's number used standard errors as standard deviations; the authors accepted this. No trial shows faster finishing, so it's none.",
-  "Erectile Function: the B does not rest on the add-on trials. Placebo trials of arginine alone are 5 (3 benefit, 1 split, 1 none), and Petre 2023 finds +3.22 (1.80 to 4.63) on the IIEF from two of them; the other two it pooled used different scales (KEED and O'Leary, also in favor). Mozaffari-Khosravi 2017 (5 g a day, 2 months, 69 men with type 2 diabetes) is known from Petre 2023's table; Menafra 2022 gives its length as 1 month. Abu El-Hamd 2020 had a placebo group, but its abstract gives no arginine against placebo result, so it's counted as an add-on trial.",
+  "Erectile Function: the B does not rest on the add-on trials. Placebo trials of arginine alone are 5 (3 benefit, 1 split, 1 none), and Petre 2023 finds +3.22 (1.80 to 4.63) on the IIEF from two of them; the other two it pooled used different scales (KEED and O'Leary, also in favor). Mozaffari-Khosravi 2017 (5 g a day, 2 months, 69 men with type 2 diabetes) is known from Petre 2023's table; Menafra 2022 and web search summaries of its own abstract give its length as 1 month, so the page says 1 to 3 months. A C is arguable, because Petre rates half its arginine evidence at high risk of bias. Abu El-Hamd 2020 had a placebo group, but its abstract gives no arginine against placebo result, so it's counted as an add-on trial.",
   "Blood Flow: Böger 2007, Yin 2005 and Palloshi 2004 left out because no placebo comparison for arginine alone was reported. Lerman 1998 measured flow in heart arteries and Hambrecht 2000 had an untreated control group; both are counted.",
   "Preeclampsia: the four trials in Makama 2025 include Vadillo-Ortega twice (BMJ 2011 and a 2012 Chilean paper that may describe the same women) and Facchinetti 2007, which began with a drip. Hand count uses trials by mouth only and may miss some, so it's marked as a floor.",
-  "Shiraseb 2022 (blood pressure) could be read only as an abstract. It says both that the drop held regardless of duration and body weight, and that it wasn't clear over 24 days or in obese people. The page now says so.",
+  "Shiraseb 2022 (blood pressure), read in full on PMC: Table 3 gives -5.26 mmHg (-7.66 to -2.87) past 24 days, -7.93 (-15.87 to 0.001) in obesity and -1.66 (-4.36 to 1.03) above 9 g a day. Its text says the effect is gone after 24 days, which its table doesn't support. GRADE low. The page follows the table.",
   "Hurst 2014, Birol 2019 and Mor 2018 are known only from the tables of Viribay 2020. Bernardo 2015 calls its outcome muscular power; it's counted under strength. Fricke 2008 is counted on grip under strength and on jump force under power. Radmilovic 2024 (single 500 mg dose, not randomized, no placebo) is left out of strength.",
   "Bailey 2010 used a drink that also held small amounts of vitamins, other amino acids and fructose (noted by Yavuz 2014). It's counted because arginine was the main ingredient.",
   "Walking with narrowed leg arteries has three trials by mouth that disagree (Wilson 2007 worse, Oka 2005 none, Micker 2025 better). It's told under Heart Attack and has no row of its own. NIH ODS pages couldn't be opened from this environment, so no NIH limit is quoted."

@@ -211,5 +211,102 @@
     "clarity": 9,
     "organization": 9,
     "ready": "after fixes"
-  }
+  },
+  "resolutions": [
+    {
+      "id": "F1",
+      "action": "fixed",
+      "what": "One-liner, plain text, grade reason and groups now say the longer trials disagree. ALADIN III is out of the pill count because it began with infusions, so it is 8 trials and 1,286 people; the C and mixed stay.",
+      "evidence_pmids": [
+        "32370731",
+        "38205823",
+        "10480774",
+        "21775755"
+      ]
+    },
+    {
+      "id": "F2",
+      "action": "fixed",
+      "what": "The number now leads with pills only, -1.54 (Shen 2026). Hsieh 2023 is out of the numbers, and the counter-evidence says it mixed in an infusion trial.",
+      "evidence_pmids": [
+        "42643396",
+        "37630823",
+        "12610036"
+      ]
+    },
+    {
+      "id": "F3",
+      "action": "fixed",
+      "what": "Side effects now give 38 in 100 against 28 in 100, the deaths, and what the authors said about the cause. Low Blood Sugar counter-evidence points to it.",
+      "evidence_pmids": [
+        "21775755"
+      ]
+    },
+    {
+      "id": "F4",
+      "action": "fixed",
+      "what": "The three-pill case is in the upper limit, the 'more can't hurt' myth and the dose note, with advice never to take extra pills.",
+      "evidence_pmids": [
+        "33061765"
+      ]
+    },
+    {
+      "id": "F5",
+      "action": "fixed",
+      "what": "Severe allergic reactions and the 911 signs are added, and the liver case is now 'a published case'.",
+      "evidence_pmids": [
+        "32778460",
+        "21672886"
+      ]
+    },
+    {
+      "id": "F6",
+      "action": "fixed",
+      "what": "The 42 mg stays, with where it comes from (a dose that didn't harm rats, divided by 100), that it isn't a dose shown to hurt people, and that most trials used 600 mg.",
+      "evidence_pmids": [
+        "34122657"
+      ]
+    },
+    {
+      "id": "F7",
+      "action": "fixed",
+      "what": "All seven effect numbers now say only the summary was open and that its 63 trials cover every outcome together.",
+      "evidence_pmids": [
+        "41077538"
+      ]
+    },
+    {
+      "id": "F8",
+      "action": "fixed",
+      "what": "Now about 6 mg/dL in type 2 diabetes, with the 140 to 134 example, and that figure leads the effect number.",
+      "evidence_pmids": [
+        "36006850",
+        "41077538"
+      ]
+    },
+    {
+      "id": "F9",
+      "action": "fixed",
+      "what": "Sperm Quality row added: C, mixed, 5 trials, 272 men (1 benefit, 2 split, 2 none). Haghighian 2015 is left out. Abbasi 2020 is split because Dong 2022's table gives P = 0.12 between groups while its own abstract gives P = 0.01.",
+      "evidence_pmids": [
+        "40327515",
+        "40431450",
+        "33032908",
+        "35023797",
+        "36259478",
+        "42571056",
+        "36476425",
+        "26051095"
+      ]
+    },
+    {
+      "id": "F10",
+      "action": "fixed",
+      "what": "The advice now says to bring the bottle and ask about insulin antibodies.",
+      "evidence_pmids": [
+        "43200105",
+        "40787001"
+      ]
+    }
+  ]
 }

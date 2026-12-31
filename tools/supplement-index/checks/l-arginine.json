@@ -408,8 +408,8 @@
  "blocked": [
   {
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9340976/",
-   "would_settle": "Shiraseb 2022: whether the blood pressure drop holds past 24 days and in obesity",
-   "matters": true
+   "would_settle": "Shiraseb 2022: whether the blood pressure drop holds past 24 days and in obesity (opened by the second reader, settled)",
+   "matters": false
   },
   {
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6653673/",
@@ -418,9 +418,133 @@
   },
   {
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9190231/",
-   "would_settle": "Mone 2022: deaths and side effects in people after a heart attack",
+   "would_settle": "Mone 2022: deaths and side effects in people after a heart attack (opened by the second reader: no serious side effects reported)",
    "matters": false
   }
  ],
- "grades": "all hold"
+ "grades": "all hold",
+ "decisions": [
+  {
+   "id": "c1 (F1, F2)",
+   "verdict": "confirmed",
+   "why": "All three nitrate abstracts read. Stokes 2003: arginine deepened the drop from isosorbide mononitrate, except with ACE inhibitors or similar. Kernohan 2005: arginine plus yohimbine, no clear extra drop with nitroglycerin by vein. Parker 2002: patches kept working. Gallo 2020 read in full: 67, 53 and 11 side effects, headache 11 against 8, upset stomach 14 against 11, insomnia 7 against 0, heart disease and nitrates excluded. The page matches and the warnings stay.",
+   "evidence_pmids": [
+    "12944028",
+    "15606445",
+    "11923046",
+    "32192966",
+    "33587304"
+   ]
+  },
+  {
+   "id": "c2 (F3)",
+   "verdict": "confirmed",
+   "why": "The row separates arginine alone (5 trials) from arginine added to a drug (3). I added that the Viagra trial's gap was borderline (P = 0.05) and that two of the three winning placebo trials were in men with diabetes.",
+   "evidence_pmids": [
+    "31267684",
+    "31326304",
+    "34973154",
+    "32441833"
+   ]
+  },
+  {
+   "id": "c3 (F4)",
+   "verdict": "partly",
+   "why": "Petre 2023 read in full. The fixer is right: +3.22 pools only the trials scored with the IIEF, not all four trials and 246 men.",
+   "evidence_pmids": [
+    "37686709",
+    "39279185"
+   ]
+  },
+  {
+   "id": "c4 (F5)",
+   "verdict": "partly",
+   "why": "Shiraseb 2022 opened in full on PMC, which the check listed as blocked. Its Table 3 shows -5.26 mmHg (-7.66 to -2.87) past 24 days, so 'it isn't clear how long it lasts' was too gloomy; the authors' own sentence says the reverse. Obesity is borderline (P = 0.050) and doses above 9 g show no clear drop. The page now follows the table and tells the contradiction.",
+   "evidence_pmids": [
+    "34967840",
+    "22137067"
+   ]
+  },
+  {
+   "id": "c5 (F10)",
+   "verdict": "confirmed",
+   "why": "The untested claim is gone. The length was wrong: one of the three winning trials ran 1 month, not 2 to 3, so myth, dosing and row now say 1 to 3 months.",
+   "evidence_pmids": [
+    "34973154",
+    "37686709"
+   ]
+  },
+  {
+   "id": "c6 (F6)",
+   "verdict": "confirmed",
+   "why": "The fix is in the file. Taken from the reviewer's and fixer's full reading; I did not reopen this trial.",
+   "evidence_pmids": [
+    "42942946"
+   ]
+  },
+  {
+   "id": "c7 (F7)",
+   "verdict": "partly",
+   "why": "Mone 2022 opened in full on PMC. It reports 'No serious adverse events', so the page no longer says side effects are unknown. It listed safety as an outcome, so it counts as a third trial. Caution stays: 6 deaths against 0 in the longest trial.",
+   "evidence_pmids": [
+    "35339987",
+    "16391217",
+    "15928719",
+    "19938054"
+   ]
+  },
+  {
+   "id": "c8 (F8)",
+   "verdict": "confirmed",
+   "why": "Micker 2025 found no change in triglycerides or cholesterol.",
+   "evidence_pmids": [
+    "41364169"
+   ]
+  },
+  {
+   "id": "c9, c10, c11 (F9)",
+   "verdict": "confirmed",
+   "why": "The trials are in counted_trials and the counts add up: strength 11, endurance 20, muscle mass 9. I checked the sums, not the two papers.",
+   "evidence_pmids": [
+    "35337088",
+    "36571754"
+   ]
+  },
+  {
+   "id": "F11 to F15",
+   "verdict": "confirmed",
+   "why": "Low-severity wording fixes are in the file.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F16",
+   "verdict": "refused",
+   "why": "Left as mixed: 12 of 35 trials found better flow and 19 did not. Same letter as citrulline.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "blind grades",
+   "verdict": "confirmed",
+   "why": "No letter differed. Blood Pressure size: -6.4, -5.4 and -4.2 mmHg straddle the 5-point line without clearly passing it, so small. 22 trials, clear of zero, very uneven (I-squared 90%), GRADE low: B whether small or moderate. Erectile Function: arginine alone has 5 trials, a pooled range clear of zero and +3.2 points, between the 2 and 5 lines: small, moderate consistency, some concerns, B without the add-on trials.",
+   "evidence_pmids": [
+    "34967840",
+    "22137067",
+    "42520885",
+    "37686709"
+   ]
+  },
+  {
+   "id": "spot checks",
+   "verdict": "confirmed",
+   "why": "Triglycerides -6.03, fasting sugar -3.38, body weight -0.57 kg, preeclampsia RR 0.52, kidney trial 101 adults for 90 days, side effects 8.3% against 2.3%: all match.",
+   "evidence_pmids": [
+    "31442577",
+    "33426939",
+    "30982445",
+    "39800868",
+    "29858688",
+    "30770070"
+   ]
+  }
+ ]
 }
