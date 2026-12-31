@@ -33,7 +33,7 @@ html.bm-a-in body.clean.sx .site-header .brand-mark .bm-source { letter-spacing:
 html.bm-a-in body.clean.sx .site-header .brand-mark .bm-source svg { width: .504em; height: .504em; }
 .sx .sx-at { grid-row: 1; grid-column: 1; display: flex; }
 .sx .sx-at + .sx-at { grid-column: 3; justify-self: end; }
-/* The design's way back to every tool is the wordmark. The site's own "Back to all tools" link stays for a keyboard or a
+/* On a supplement the way back is "Index". The site's own "Back to all tools" link stays there for a keyboard or a
    screen reader: out of sight until it has the focus. */
 html body.clean.sx .site-header .nav { position: absolute; left: 14px; top: calc(9px + env(safe-area-inset-top)); z-index: 2; margin: 0; }
 html body.clean.sx .site-header .nav:not(:focus-within) { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

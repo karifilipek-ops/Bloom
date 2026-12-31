@@ -294,7 +294,7 @@
     STATS.forEach(function (s) {
       if (s.key === "weight") return;                     // weight has its own panel above
       var e = sorted(s.entries(d))[0], label = s.key === "onerm" && e && e.lift ? cap(e.lift) + " 1RM" : s.label;
-      var lab = '<span class="mb-rl">' + (s.key === "vo2" ? "VO<sub>2</sub> max" : esc(label)) + "</span>";
+      var lab = '<span class="mb-rl">' + esc(label) + "</span>";
       h += e
         ? '<button type="button" class="mb-row" data-hist="s:' + s.key + '" data-hl="s:' + s.key + '">' + M.lic(STAT_LIC[s.key], 26) + lab + '<span class="mb-rv">' + valHTML(e) + '<span class="sr-only">. Show history</span></span>' + I.chev + "</button>"
         : '<a class="mb-row pf-add" href="' + s.url + '" aria-label="' + esc("Add your " + label) + '">' + M.lic(STAT_LIC[s.key], 26) + lab + '<span class="pf-plus" aria-hidden="true">+</span></a>';
